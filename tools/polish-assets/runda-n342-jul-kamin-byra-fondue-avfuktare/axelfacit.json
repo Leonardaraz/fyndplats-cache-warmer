@@ -1,0 +1,66 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "07a5a94d": {
+  "tyska": "80B x 40T x 109,2H cm",
+  "svenska": "80 x 40 x 109,2 cm",
+  "bokstaver": "BTH",
+  "djup": 40,
+  "hojd": 109.2,
+  "bredd": 80
+ },
+ "405e9f9b": {
+  "tyska": "98L x 25B x 80H cm",
+  "svenska": "98L x 25B x 80H cm",
+  "bokstaver": "LBH",
+  "hojd": 80,
+  "bredd": 98,
+  "djup": 25
+ },
+ "5bd2e51a": {
+  "tyska": "✔ Gesamthöhe: 90 cm",
+  "svenska": "40 x 40 x 90 cm",
+  "bokstaver": "H",
+  "hojd": 90,
+  "axelkalla": "tyska raden 'Gesamthöhe' (kallan har ingen totalmattrad)"
+ },
+ "74fc54f3": {
+  "tyska": "25L x 20B x 17H cm",
+  "svenska": "25 x 20 x 17 cm",
+  "bokstaver": "LBH",
+  "hojd": 17,
+  "bredd": 25,
+  "djup": 20
+ },
+ "d61cce8e": {
+  "tyska": "49,5B x 31T x 69H cm",
+  "svenska": "49,5L x 31B x 69H cm",
+  "bokstaver": "BTH",
+  "djup": 31,
+  "hojd": 69,
+  "bredd": 49.5
+ },
+ "d967f6fc": {
+  "tyska": "60B x 40T x 16H cm",
+  "svenska": "60L x 40B x 16H cm",
+  "bokstaver": "BTH",
+  "djup": 40,
+  "hojd": 16,
+  "bredd": 60
+ },
+ "f204283a": {
+  "tyska": "20L x 14,2B x 28,6H cm",
+  "svenska": "20 x 14,2 x 28,6 cm",
+  "bokstaver": "LBH",
+  "hojd": 28.6,
+  "bredd": 20,
+  "djup": 14.2
+ },
+ "f6bb08a8": {
+  "tyska": "45L x 45B x 10H cm",
+  "svenska": "45L x 45B x 10H cm",
+  "bokstaver": "LBH",
+  "hojd": 10,
+  "bredd": 45,
+  "djup": 45
+ }
+}
