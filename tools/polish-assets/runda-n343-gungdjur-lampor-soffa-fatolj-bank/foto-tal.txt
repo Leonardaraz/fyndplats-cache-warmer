@@ -1,0 +1,4 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i den tyska källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+10ffc386 2 levereras i två kartonger, avläst i leverantörens infografik (bild 3, struken som bild)
+735f2263 3 stativet har tre ben, räknat på produktfotot (bild 1)
