@@ -67,7 +67,7 @@ describe("filerna", () => {
 describe("skärmen i webbläsaren", () => {
   const t = utanKommentarer(kod("components/fyndfilm.tsx"));
 
-  it("ingenting hämtas i förväg: ingen src i sidan och preload none", () => {
+  it("ingenting hämtas med sidan: ingen src i sidan och preload none", () => {
     assert.match(t, /<video ref=\{video\} className=\{s\.video\} muted loop playsInline preload="none" aria-hidden="true" tabIndex=\{-1\} \/>/);
     assert.match(t, /<video\s+ref=\{stor\}[\s\S]*?preload="none"/);
     assert.doesNotMatch(t, /<video[^>]*\ssrc=/, "adressen sätts först i webbläsaren");
@@ -79,11 +79,33 @@ describe("skärmen i webbläsaren", () => {
     const effekt = t.slice(t.indexOf("useEffect(() => {"), t.indexOf("new IntersectionObserver"));
     assert.match(effekt, /if \(ingenRorelse\(\) \|\| sparlage\(\)\) return;/);
     assert.match(t, /prefersDataSaving\(n\.connection\)/);
+    // Spärren står före förvärmningen, så den hämtar inget åt dem heller.
+    assert.ok(t.indexOf("if (ingenRorelse() || sparlage()) return;") < t.indexOf("const varm = () => {"));
+  });
+
+  it("förvärmningen: först efter sidans load, först när kunden scrollat, och bara en skärmhöjd från skärmen (Leonard 2026-11-28)", () => {
+    const varm = t.slice(t.indexOf("const varm = () => {"), t.indexOf("};", t.indexOf("const varm = () => {")));
+    assert.match(
+      varm,
+      /if \(synlig \|\| !nara \|\| !scrollat \|\| document\.readyState !== "complete" \|\| v\.getAttribute\("src"\)\) return;\s*v\.preload = "auto";\s*sattKalla\(\);/,
+    );
+    assert.match(t, /let scrollat = window\.scrollY > 0;/);
+    assert.match(t, /const naraIo = new IntersectionObserver\([\s\S]*?\{ rootMargin: "100% 0px" \},\s*\);/);
+    assert.match(t, /window\.addEventListener\("scroll", scroll, \{ passive: true, once: true \}\);/);
+    assert.match(t, /window\.addEventListener\("load", varm, \{ once: true \}\);/);
+    // Allt städas bort när skärmen försvinner.
+    assert.match(t, /naraIo\.disconnect\(\);/);
+    assert.match(t, /window\.removeEventListener\("scroll", scroll\);/);
+    assert.match(t, /window\.removeEventListener\("load", varm\);/);
   });
 
   it("filmen tonas in först när den spelar, annars står stillbilden kvar", () => {
     assert.match(t, /v\.addEventListener\("playing", spelar\)/);
     assert.match(kod("components/fyndfilm.module.css"), /\.skarm\[data-spelar\] \.video \{\s*opacity: 1;/);
+  });
+
+  it("intoningen är kort: omslaget och filmens första bild är samma bild (2026-11-28)", () => {
+    assert.match(kod("components/fyndfilm.module.css"), /\.video \{\s*opacity: 0;\s*transition: opacity 0\.3s;\s*\}/);
   });
 
   it("☠️ lagret med ljud finns i sidan innan play() anropas, i samma tryck", () => {
@@ -107,6 +129,15 @@ describe("skärmen i webbläsaren", () => {
 });
 
 describe("sidorna", () => {
+  it("auktionssidan öppnar uppkopplingen till videovärden medan sidan laddar, bara när filmen visas (2026-11-28)", () => {
+    const t = utanKommentarer(kod("app/fyndauktion/page.tsx"));
+    assert.match(t, /import \{ preconnect \} from "react-dom";/);
+    assert.match(t, /const \{ nu, film \} = filmNu\(\);\s*if \(film\) preconnect\("https:\/\/video\.wixstatic\.com"\);/);
+    // Startsidans band ligger under vecket och förvärms vid scroll: ingen
+    // uppkoppling för den som aldrig når bandet.
+    assert.doesNotMatch(utanKommentarer(kod("app/page.tsx")), /preconnect|video\.wixstatic\.com/);
+  });
+
   it("auktionssidan: filmen bara när den gäller, och pillen utanför studion", () => {
     const t = utanKommentarer(kod("app/fyndauktion/page.tsx"));
     assert.match(t, /\{film && <FyndFilm film=\{film\} lage="studio" nuMs=\{nu\} \/>\}/);

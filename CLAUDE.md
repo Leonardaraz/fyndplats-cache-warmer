@@ -1136,8 +1136,25 @@ f002 visade "64 fynd").
 Hur skärmen hämtar (mätt för årsfilmen 2026-11-28: 360p 1,5 MB, 480p 2,0 MB, 720p
 3,5 MB, 1080p 19 MB; Wix "720p" är 406×720 för en stående film):
 
-- Ingenting förrän skärmen syns: ingen `src` i sidan, `preload="none"`, stillbilden lat
-  i bandet.
+- Ingenting hämtas med sidan: ingen `src` i sidan, `preload="none"`, stillbilden lat
+  i bandet. Den som aldrig scrollar hämtar ingen film på startsidan.
+- **Förvärmningen** (Leonard 2026-11-28: "Under black friday tog det några sekunder
+  innan den filmen började spela på startsida, går det o göra så den spelar snabbare
+  utan att sänka prestandan"): när kunden scrollar efter sidans `load` och skärmen är
+  högst en skärmhöjd bort sätts filmens adress med `preload="auto"`, så att
+  uppkopplingen och filmens början är hämtade när skärmen syns. Tre villkor, alla
+  låsta i `lib/fyndfilm.test.ts`: sidan har laddat klart (sidans egna bilder går
+  först, LCP rörs inte), kunden har scrollat (bandet ligger 1,4 skärmhöjder ner på en
+  telefon, så en ren marginal hade hämtat filmen åt alla), och skärmen är nära
+  (`rootMargin: "100% 0px"`). Spärren för mindre rörelse och sparläge står före den.
+- **Auktionssidan** öppnar uppkopplingen till `video.wixstatic.com` medan sidan laddar
+  (`preconnect` ur `react-dom`, bara när filmen visas): studion syns direkt, så filmen
+  hämtas på varje besök ändå. Startsidan gör det inte, för där når inte alla bandet.
+- Intoningen är 0,3 s (var 0,6 s): omslaget och filmens första bild är samma bild, så
+  rörelsen ska synas direkt.
+- ⚠️ **Det som inte blev snabbare:** scrollar kunden till bandet medan sidan
+  fortfarande laddar väntar filmen på sidans egen kod (hydreringen), som förut. Det
+  kräver ett skript som startar filmen före React, och det är inte gjort.
 - Utan ljud, bara medan skärmen och fliken syns, den minsta fil som räcker och aldrig
   1080p (`skarmKalla`): 360p på en telefon, 480p eller 720p på en dator.
 - Aldrig för den som bett om mindre rörelse eller sparar data: då står stillbilden kvar.

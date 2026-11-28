@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { cache } from "react";
+import { preconnect } from "react-dom";
 import { AuctionCard } from "../../components/auction-card";
 import { AuctionHeroCard } from "../../components/auction-hero-card";
 import { AuctionStage } from "../../components/auction-stage";
@@ -139,8 +140,12 @@ export default async function Fyndauktion() {
   // klocka efter mount (components/auction-empty.tsx).
   const { lage, dagText } = tomtLageNu();
 
-  // Reklamfilmen står i studion tills den slutar gälla.
+  // Reklamfilmen står i studion tills den slutar gälla. Studion syns direkt, så
+  // uppkopplingen till Wix videovärd öppnas medan sidan laddar: filmen spelar
+  // då så snart sidan är igång (2026-11-28). Startsidans band ligger under
+  // vecket och förvärms i stället när kunden scrollar (components/fyndfilm.tsx).
   const { nu, film } = filmNu();
+  if (film) preconnect("https://video.wixstatic.com");
 
   return (
     <>
