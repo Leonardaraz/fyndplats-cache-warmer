@@ -114,7 +114,9 @@ test("ett inlägg utan updated_date har inget uppdateringsdatum", async () => {
   const { getLocalPosts } = await import("./local-blog.ts");
   const alla = await getLocalPosts();
   const utan = alla.filter((p) => !p.updated);
-  assert.ok(utan.length >= 40);
+  // De flesta inlägg har aldrig skrivits om. Sex har det: tullinlägget och de
+  // fem köpguiderna som skrevs om 2026-11-28 (lib/kopguider-3d.test.ts).
+  assert.ok(utan.length >= 30);
   assert.ok(utan.every((p) => p.updated === undefined));
 });
 

@@ -4831,6 +4831,68 @@ sju regler för en önskelista inför julen.
 - Inlägget säger "från och med i dag" och är daterat 2026-11-26, dagen knappen
   går ut. Flyttas mergen ska datumet flyttas med.
 
+## Köpguiderna i 3D: de fem populäraste, enkla att följa (Leonard 2026-11-28)
+
+Leonard skickade tre exporter ur Search Console (webb, bild och AI-översikter,
+20–26 november) och bad: "kan du kolla vilka blogg/köpguider som är populära o
+välja ut de 5 som är bäst och göra dom enkla o förstå och följa så de leder
+till köp, och bilderna ska vara 3d kodade premium edition".
+
+**Urvalet, efter klick i webbsök under de sju dagarna:**
+
+| Guide | Klick | Visningar | Position | Övrigt |
+|---|---|---|---|---|
+| `hobby-for-vuxna` | 17 | 1 200 | 7,6 | 268 visningar i AI-översikter |
+| `julklappstips-2026` | 7 | 834 | 7,8 | 2 355 visningar i bildsök |
+| `elbil-akbil-barn-kopguide` | 5 | 310 | 8,6 | |
+| `presenter-till-hundalskaren` | 5 | 146 | 11,7 | |
+| `konstgjord-julgran-kopguide-2026` | 3 | 616 | 7,0 | 501 i bildsök, 76 i AI-översikter |
+
+Närmast efter kom `aktivera-hunden-inomhus` (3 klick, 186 visningar) och
+`baddfatolj-kopguide-2026` (3, 96). Julgranen gick före dem på visningarna och
+på att säsongen är nu.
+
+**Vad som ändrades.** Varje guide börjar med en ruta "Kort svar" före första
+mellanrubriken, sedan ett snabbval (tabell och 3D-bild), valet i tre steg,
+favoriterna i produktrader efter behov, när man senast ska beställa, och
+frågorna sist. De gamla guiderna länkade till 25–144 varor, och många var
+slutsålda eller borta: 7 av 25 i hobbyguiden, 11 av 110 i julklappsguiden, 14
+av 144 i elbilsguiden, 6 av 69 i hundguiden och 12 av 59 i julgransguiden. Nu
+bär de 19–44 varor, alla i lager 2026-11-28, kontrollerade mot
+`/api/search-index`, och kategorierna mot sitemapen.
+
+**Det som står kvar med flit:** adressen, rubriken, nyckelorden och frågorna
+(FAQPage), och hobbyguidens 15 hobbyer med kostnad, plats och "håll igång" för
+var och en. Det är den guide som syns i Googles AI-översikter, så innehållet är
+kortat men inte bytt.
+
+- ☠️ **Datumen åldras.** Julklapps-, hund- och julgransguiden säger "beställ
+  senast torsdag 10 december" (3–6 arbetsdagar, framme senast fredag 18
+  december), och julgranen också "senast torsdag 3 december" till lucia.
+  Efter jul behöver de tre nya datum, eller ett stycke utan datum.
+- ☠️ **Inga lagersiffror eller antal varor i texten** ("Just nu har vi 144
+  fordon"): de var fel inom några veckor. `lib/kopguider-3d.test.ts` fäller
+  formuleringarna. Inga priser heller: de står på produktsidan.
+- **3D-bilderna länkar till en kategori, aldrig till en vara.** En bildrad som
+  länkar till `/produkt/` blir en vara i ItemList, med scenen som varans bild
+  (`extractProducts`). Produktraderna under bär varornas egna bilder.
+
+**Bilderna** (`tools/bloggbild/`): `studio.html` är en studio i kod, med samma
+ljus som startsidans hjälte och auktionens studio: mörk vägg, ljuskägla,
+golv med ljuspöl, och varorna som brickor i perspektiv med spegling i golvet.
+Varubilderna är butikens egna i Wix Media. Tre sorter: `omslag` (1 800 × 945
+jpg, allt viktigt i mittkvadraten eftersom korten beskär), `val` (tre varor
+med etikett, namn och en fakta) och `steg` (piedestaler i stigande höjd med ett
+värde, som volt efter ålder eller höjd efter tak). `<guide>.json` beskriver
+varje bild, och `node tools/bloggbild/rita.cjs tools/bloggbild/<guide>.json`
+ritar om dem lokalt med Playwright, aldrig i bygget.
+
+- ☠️ **En ny bild får ett nytt filnamn**, som bilden i önskelisteinlägget:
+  bloggkort och delningar cachas per adress. De gamla omslagen ligger kvar i
+  `public/`, eftersom bildsöket kan ha dem.
+- En vara på en 3D-bild kan ta slut. Bilden står kvar, och länken går till
+  kategorin. Produktraderna fångas av veckans kontroll av döda länkar.
+
 ## Produkttextens länkar till syskon som flyttat, och slutsålda sidors länk (2026-11-11)
 
 Två notiser i Semrush hade en riktig orsak i butiken. Båda är lösta vid visningen,

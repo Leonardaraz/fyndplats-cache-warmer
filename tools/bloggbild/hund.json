@@ -1,0 +1,122 @@
+[
+ {
+  "ut": "public/blog-hundalskaren-3d.jpg",
+  "typ": "omslag",
+  "etikett": "PRESENTER 2026",
+  "rubrik": "Till hundälskaren",
+  "accent": "och hunden",
+  "form": 1.0,
+  "brickor": [
+   {
+    "x": 635,
+    "y": 815,
+    "storlek": 260,
+    "z": -60,
+    "ry": 16,
+    "bild": "https://static.wixstatic.com/media/b379ce_ec5ac223278840eda6abc5e95e014ee7~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 900,
+    "y": 840,
+    "storlek": 310,
+    "z": 30,
+    "ry": 0,
+    "bild": "https://static.wixstatic.com/media/b379ce_55d84e499718437098084f5fb8e6a866~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 1165,
+    "y": 815,
+    "storlek": 260,
+    "z": -60,
+    "ry": -16,
+    "bild": "https://static.wixstatic.com/media/b379ce_d1408b77abde43d78d3aac73a811dde5~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   }
+  ]
+ },
+ {
+  "ut": "public/blog-hundalskaren-snabbval.webp",
+  "typ": "val",
+  "etikett": "SNABBVALET",
+  "rubrik": "Tre presenter",
+  "accent": "som blir använda",
+  "form": 1.0,
+  "skyltTop": 945,
+  "brickor": [
+   {
+    "x": 250,
+    "y": 800,
+    "storlek": 300,
+    "z": -40,
+    "ry": 12,
+    "marke": "TRAPPA",
+    "namn": "Hundtrappa, fyra steg",
+    "fakta": "Når 54 cm, bär 30 kg",
+    "bild": "https://static.wixstatic.com/media/b379ce_ec5ac223278840eda6abc5e95e014ee7~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 600,
+    "y": 825,
+    "storlek": 335,
+    "z": 20,
+    "ry": 0,
+    "marke": "EGEN SOFFA",
+    "namn": "Hundsoffa XL",
+    "fakta": "För hundar upp till 35 kg",
+    "bild": "https://static.wixstatic.com/media/b379ce_55d84e499718437098084f5fb8e6a866~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 950,
+    "y": 800,
+    "storlek": 300,
+    "z": -40,
+    "ry": -12,
+    "marke": "AKTIVERING",
+    "namn": "Agilityset, åtta delar",
+    "fakta": "Tunnel, slalom och hinder",
+    "bild": "https://static.wixstatic.com/media/b379ce_d1408b77abde43d78d3aac73a811dde5~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   }
+  ]
+ },
+ {
+  "ut": "public/blog-hundalskaren-vikt.webp",
+  "typ": "steg",
+  "etikett": "VÄLJ EFTER VIKT",
+  "rubrik": "Hundens vikt",
+  "accent": "avgör storleken",
+  "pelare": [
+   {
+    "x": 250,
+    "y": 985,
+    "hojd": 130,
+    "bredd": 270,
+    "form": 1.0,
+    "varde": "10 kg",
+    "vardeStorlek": 56,
+    "rad": "Små hundar",
+    "bild": "https://static.wixstatic.com/media/b379ce_2ff0fce1a4244a2dbe736132f7f0f622~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 600,
+    "y": 985,
+    "hojd": 190,
+    "bredd": 280,
+    "form": 1.0,
+    "varde": "25 kg",
+    "vardeStorlek": 60,
+    "rad": "Mellanstora hundar",
+    "bild": "https://static.wixstatic.com/media/b379ce_64975fe81b8f4e3e921ff0b658a5b26e~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 950,
+    "y": 985,
+    "hojd": 250,
+    "bredd": 270,
+    "form": 1.0,
+    "varde": "35 kg",
+    "vardeStorlek": 56,
+    "rad": "Stora hundar",
+    "bild": "https://static.wixstatic.com/media/b379ce_55d84e499718437098084f5fb8e6a866~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   }
+  ]
+ }
+]
