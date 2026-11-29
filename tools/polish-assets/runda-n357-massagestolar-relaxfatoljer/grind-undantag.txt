@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+gate-lager.py Leonard 2026-11-29: produkter med tunt eller slut lager ska också poleras (edd8d79d har saldo 0 och visas som Slutsåld tills Aosom fyller på)

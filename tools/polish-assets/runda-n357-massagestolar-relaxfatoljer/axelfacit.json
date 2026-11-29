@@ -1,0 +1,51 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "1f0a1cbd": {
+  "tyska": "74B x 89T x 103H cm",
+  "svenska": "74 x 89 x 103 cm",
+  "bokstaver": "BTH",
+  "djup": 89,
+  "hojd": 103,
+  "bredd": 74
+ },
+ "4716003a": {
+  "tyska": "102B x 92T x 98H cm (aufrecht), 102B x 170T x 67H cm (zurückgelehnt), 103B x 85T x 138H cm (angehoben)",
+  "svenska": "102 x 92 x 98 cm",
+  "bokstaver": "BTHBTHBTH",
+  "djup": 92,
+  "hojd": 98,
+  "bredd": 102
+ },
+ "9996ea67": {
+  "tyska": "77B x 64T x 121-135H cm",
+  "svenska": "77 x 64 x 135 cm",
+  "bokstaver": "BTH",
+  "djup": 64,
+  "hojd": [
+   121,
+   135
+  ],
+  "bredd": 77
+ },
+ "da4a48db": {
+  "tyska": "",
+  "svenska": "70 x 83 x 118 cm",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Gesamtmaße (aufrecht): 70B x 83T x 112-118H cm | ✔ Gesamtmaße (in Liegeposition): 70B x 158T x 82H cm | ✔ Sitzmaße: 46B x 47T x 52-58H cm | ✔ Rückenlehnenmaße: 63B x 70H cm"
+ },
+ "edd8d79d": {
+  "tyska": "94B x 90T x 110H cm",
+  "svenska": "94 x 90 x 110 cm",
+  "bokstaver": "BTH",
+  "djup": 90,
+  "hojd": 110,
+  "bredd": 94
+ },
+ "f5acb491": {
+  "tyska": "84B x 95T x 106H cm",
+  "svenska": "84 x 95 x 106 cm",
+  "bokstaver": "BTH",
+  "djup": 95,
+  "hojd": 106,
+  "bredd": 84
+ }
+}
