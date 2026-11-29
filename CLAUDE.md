@@ -4818,6 +4818,32 @@ Mätt lokalt 2026-11-18: under 500 kr har 374 varor och under 1 000 kr 2 986.
 Två tryck ger 120 kort utan dubbletter, alla med bild, och alla 84 kategorier
 under 1 000 kr har en miniatyr.
 
+### Visa fler också på kategorisidorna under ett pris (Leonard 2026-11-29)
+
+*"Alla kategorier med under 1000 kr kategori måste ha en visa mer knapp så man
+kan bläddra mellan alla produkter under 1000 kr och inte bara första biten"*.
+`/under-{200,500,1000}-kr/{kategori}` bar bara de 24 första korten (till
+exempel 24 av 33 på hobby & musik).
+
+- **Samma knapp** (`PrisFler` med `kategori`) inne i rutnätet på
+  `components/price-tier-page.tsx`, och samma rutt: `/api/pris-lista` tar också
+  `k=<pris>-<kategori>-<sida>` (`k=1000-hobby-musik-1` är korten 25–72). Fortfarande
+  EN parameter; en kategori utan prissida eller ett påhittat sidnummer ger 404.
+- **Hela listan kommer ur samma `tierCore`** som sidan, sitemapen och
+  `resolvePriceTier`: `alla` i sidans ordning och `products = alla.slice(0, 24)`.
+  `resolvePriceTierList` lämnar `alla`, så knappen fortsätter där sidan slutar.
+- **Texten räknar hela listan**: antalet i ingressen och metabeskrivningen och
+  lägsta priset gäller alla varor under priset, inte bara de 24 på sidan.
+  Ordräkningen (thin content-spärren) räknar fortfarande bara sidans 24 namn.
+- Raden med knappen står över hela rutnätets bredd (`.prodgrid>.p2-fler` i
+  `app/globals.css`); översikternas egen regel i `app/under-pris.css` står kvar.
+
+Mätt lokalt 2026-11-29 på tio kategorisidor (mobil och dator): antalet kort
+efter sista trycket är 24 plus knappens "kvar" och samma tal som texten (33, 44,
+52, 55 och 76 på sidorna med fler än 24), inga dubbletter, bilden laddas på
+sista kortet och ingen sidledsscroll. Sidor med 24 eller färre varor har ingen
+knapp. `lib/seo/pris-oversikt.test.ts` prövar nyckeln, rutten och kopplingen.
+
 ## Hastigheten mätt 2026-11-10: startsidan byggdes om var 15:e sekund
 
 Lighthouse på mobil (strypt till långsam 4G) gav 81–86 i prestanda, med
