@@ -315,3 +315,25 @@ val och att Storlek låg på ~97. Uppmätt 2026-09-27: `Färg` (TEXT_CHOICES) ha
 **293** val och `Storlek` **203**, och importerna fungerar. Taket på 100 per
 delad option gäller alltså inte i dag. Nya storleksvärden tar ändå en plats var i
 den delade listan, så välj korta, återanvändbara etiketter där det går.
+
+#### Byt namn på ett val efter sammanslagningen (2026-11-29)
+
+Sammanslagningen sätter givarens val när en variant läggs till, men inget kunde ändra ett valnamn efteråt. Sidan
+med odlingskärl fick storleken "1 kärl" fast givarens utkast säljer ett set om två (utkastets egen text: två
+delar), så en kund som valde "1 kärl" fick två. Workflowen **"Valnamn — byt namn på ett val i en option på en
+produkt"** (`byt-valnamn.yml`, rutten `/api/admin/byt-valnamn`, `lib/wix/byt-valnamn.ts`) byter ETT valnamn.
+
+- **Bara namnet ändras.** Valets id (`choiceId`) står kvar, så varianterna, variantbilden och färgbilderna följer
+  med. Skrivningen skickar produktens egna `options` ur GET:en med exakt ett namn utbytt, med `visible`
+  oförändrad i fältmasken (en skrivning får aldrig ändra synligheten som bieffekt).
+- **Återläsningen jämför allt annat.** Variantlistan, SKU, pris, synlighet, bildkopplingar, galleri och lager ska
+  vara lika före och efter, och det nya namnet ska synas på varianterna som bär valet. Något annat som ändrats är
+  en avvikelse: körningen stannar och rapporterar fel, och mappningen rörs inte.
+- **Mappningens `choices` sparas om.** En orderrads val paras ihop med artikeln via mappningens `choices`
+  (`lib/aosom/artiklar.ts`, `sammaVal`), så mappningen ska säga samma namn som Wix. Faller sparandet efter en
+  lyckad Wix-skrivning säger svaret det ("Wix är bytt men …"), och en omkörning lagar bara mappningen
+  (`redan_bytt`).
+- **Torrt först.** `lage=torr` läser produkten och säger vad som skulle ändras. Skarpt väntar ut Aosoms
+  synkfönster (lagret jämförs före och efter, och synken ändrar det), och rutten vägrar skarpt där (409).
+- **Loggen är publik.** Svaret bär Wix-id, räknare och valnamnen, aldrig artikelnummer, priser eller kostnader,
+  och ett nytt namn med artikelnummerform vägras.

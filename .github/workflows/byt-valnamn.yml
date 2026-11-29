@@ -1,0 +1,158 @@
+name: Valnamn — byt namn på ett val i en option på en produkt
+
+# Sammanslagningen (aosom-sammanslagning) sätter givarens val när en variant läggs till, men inget kunde ändra ett
+# valnamn efteråt. Sidan med odlingskärl fick en storlek som hette "1 kärl" fast givarens utkast säljer ett set om
+# två (2026-11-29). Den här workflowen byter NAMNET på ett val via /api/admin/byt-valnamn (lib/wix/byt-valnamn.ts).
+#
+# ☠️ BARA NAMNET ÄNDRAS. Valets id står kvar, så varianterna, variantbilden och färgbilderna följer med. Rutten
+# läser tillbaka produkten och jämför allt annat (varianter, SKU, pris, synlighet, bildkopplingar, galleri, lager)
+# före och efter, och mappningens `choices` sparas om efter en verifierad Wix-skrivning (en orderrads val paras
+# ihop med artikeln via dem).
+#
+# Torrt först, alltid: `torr` läser produkten och säger vad som skulle ändras utan att skriva något.
+#
+# ☠️ Skriver aldrig inne i Aosoms synkfönster (xx:12–xx:29 UTC var tredje timme): jobbet väntar ut det, och rutten
+# vägrar skarpt där ändå (409). Lagret jämförs före och efter, och synken ändrar det.
+#
+# ☠️ LOGGEN ÄR PUBLIK. Svaret bär Wix-id, räknare och valnamnen (butikens egen publika text), aldrig artikelnummer,
+# priser eller kostnader.
+
+on:
+  workflow_dispatch:
+    inputs:
+      lage:
+        description: "torr = läs och säg vad som skulle ändras · skarp = byt namnet"
+        required: true
+        default: "torr"
+        type: choice
+        options:
+          - torr
+          - skarp
+      produkt:
+        description: "Wix-produktens id (uuid)"
+        required: true
+        type: string
+      option:
+        description: "Optionens namn, t.ex. Storlek eller Färg"
+        required: true
+        type: string
+      fran:
+        description: "Valets nuvarande namn, exakt, t.ex. 1 kärl"
+        required: true
+        type: string
+      till:
+        description: "Det nya namnet (högst 50 tecken, inget artikelnummer), t.ex. 2 kärl"
+        required: true
+        type: string
+
+concurrency:
+  # Samma grupp som polish-write: två skrivare mot samma sida samtidigt ger revisionskonflikter.
+  group: polish-write
+  cancel-in-progress: false
+
+jobs:
+  byt-valnamn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Kor
+        env:
+          BASE: ${{ secrets.POLL_TRACKING_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          LAGE: ${{ inputs.lage }}
+          PRODUKT: ${{ inputs.produkt }}
+          OPTION: ${{ inputs.option }}
+          FRAN: ${{ inputs.fran }}
+          TILL: ${{ inputs.till }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "${BASE:-}" ] || [ -z "${CRON_SECRET:-}" ]; then
+            echo "::error::POLL_TRACKING_URL eller CRON_SECRET saknas" >&2
+            exit 1
+          fi
+          if [ "${LAGE}" != "torr" ] && [ "${LAGE}" != "skarp" ]; then
+            echo "::error::lage ska vara torr eller skarp" >&2
+            exit 1
+          fi
+          if ! [[ "${PRODUKT}" =~ ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ ]]; then
+            echo "::error::produkt ska vara ett Wix-produkt-id (uuid)" >&2
+            exit 1
+          fi
+          if [ -z "${OPTION}" ] || [ -z "${FRAN}" ] || [ -z "${TILL}" ]; then
+            echo "::error::option, fran och till far inte vara tomma" >&2
+            exit 1
+          fi
+
+          # URL:en skrivs aldrig ut. Den ligger i en variabel och används bara av curl.
+          url="${BASE%/api/cron/poll-tracking}/api/admin/byt-valnamn"
+
+          # ☠️ SISTA SKYDDET MOT ETT ARTIKELNUMMER ELLER ETT BELOPP I LOGGEN. Rutten redigerar redan sina felkroppar,
+          # men fritext har ingen form att lita på.
+          redigera() {
+            perl -pe 's/\b(?:\d{2}[A-Z]|[A-Z]\d{2}|\d[A-Z]\d|\d{3})-\d{3}(?!\d)[A-Z0-9]*\b/‹REDIGERAT›/g; s/aosom:\S+/aosom:‹REDIGERAT›/g; s/\b(?=[A-Z0-9]*\d)(?=[A-Z0-9]*[A-Z])[A-Z0-9]{17,24}\b/‹REDIGERAT›/g; s/(?<![A-Za-z0-9.+-])(?=[A-Z0-9.+-]*\d)(?=[A-Z0-9.+-]*[A-Z])[A-Z0-9][A-Z0-9.+-]{15,22}[A-Z0-9](?![A-Za-z0-9.+-])/‹REDIGERAT›/g; s/vevor:\S+/vevor:‹REDIGERAT›/g'
+          }
+
+          # Aosoms synk skriver lager och priser runt :12–:29 UTC var tredje timme (00, 03, 06 …). Rutten vägrar
+          # skarpt där och från ungefär 90 sekunder före, så jobbet väntar ut hela fönstret i stället.
+          vanta_synk() {
+            local h m s
+            h="$(date -u +%-H)"; m="$(date -u +%-M)"; s="$(date -u +%-S)"
+            if [ $((h % 3)) -eq 0 ] && [ "${m}" -ge 10 ] && [ "${m}" -lt 30 ]; then
+              echo "synkfonster ($(date -u +%H:%M) UTC) — vantar till :30"
+              sleep $(( (30 - m) * 60 - s + 10 ))
+            fi
+          }
+
+          dry="true"; [ "${LAGE}" = "skarp" ] && dry="false"
+
+          HTTP=""
+          anropa() {
+            local svar
+            svar="$(curl -sS -G -w '\n%{http_code}' --max-time 90 \
+              -H "Authorization: Bearer ${CRON_SECRET}" \
+              --data-urlencode "produkt=${PRODUKT}" --data-urlencode "option=${OPTION}" \
+              --data-urlencode "fran=${FRAN}" --data-urlencode "till=${TILL}" \
+              --data-urlencode "dryRun=${dry}" "${url}")" || svar=$'\n000'
+            HTTP="$(printf '%s' "$svar" | tail -n1)"
+            printf '%s' "$svar" | sed '$d' > svar.json
+          }
+
+          [ "${LAGE}" = "skarp" ] && vanta_synk
+
+          for forsok in 1 2 3; do
+            anropa
+            # Rutten vägrade för att synkfönstret var nära: vänta ut det och försök igen.
+            if [ "${HTTP}" = "409" ] && jq -e '(.error // "") | startswith("synkfonster")' svar.json > /dev/null 2>&1; then
+              echo "rutten sa synkfonster — vantar 120 s"
+              sleep 120
+              continue
+            fi
+            break
+          done
+
+          if ! jq -e . svar.json > /dev/null 2>&1; then
+            echo "::error::HTTP ${HTTP}, svaret ar inte JSON: $(head -c 200 svar.json | redigera)" >&2
+            exit 1
+          fi
+
+          {
+            echo "### Valnamn — ${LAGE}"
+            echo ""
+            echo "HTTP ${HTTP}"
+          } >> "${GITHUB_STEP_SUMMARY}"
+
+          echo "HTTP ${HTTP}"
+          jq -r '.steg[]? | "  " + .' svar.json | redigera
+          jq -r '.plan // empty | "  plan: " + .tillstand + ", " + (.varianter|tostring) + " varianter bar valet, " + (.mappningsvarianter|tostring) + " i mappningen"' svar.json
+          jq -r '.avvikelser[]? | "  AVVIKELSE: " + .' svar.json | redigera
+
+          if [ "$(jq -r '.ok // false' svar.json)" != "true" ]; then
+            echo "::error::$(jq -r '(.hinder // .error // "okänt fel") + ": " + (.skal // .message // "")' svar.json | head -c 400 | redigera)" >&2
+            exit 1
+          fi
+          if [ "${LAGE}" = "torr" ]; then
+            echo "TORRKORNING: ingenting skrevs. Kör om med lage=skarp när planen ser rimlig ut."
+          else
+            echo "OK: namnet är bytt och återläst."
+          fi
