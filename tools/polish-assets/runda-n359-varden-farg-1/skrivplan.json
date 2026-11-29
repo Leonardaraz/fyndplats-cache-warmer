@@ -99,6 +99,7 @@
    ],
    "kat": [
     "Trädgård & Utemöbler",
+    "Odlingslådor",
     "Växthus & Odling"
    ],
    "varianter": 3,
@@ -473,7 +474,8 @@
     }
    ],
    "kat": [
-    "None"
+    "Möbler",
+    "Matbord & stolar"
    ],
    "varianter": 2,
    "textHash": "c8010a4ec8e7d903",
