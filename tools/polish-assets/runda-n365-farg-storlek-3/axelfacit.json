@@ -1,0 +1,33 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "083574bd": {
+  "tyska": "Ø135 x 210H cm. Vikt: 15,1 kg. Paketmått: 117 × 33 × 33 cm. Empfohlen 15 Minuten für das Formen.",
+  "svenska": "Ø117 × 180 cm",
+  "bokstaver": "H",
+  "hojd": 210
+ },
+ "49de42ad": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "640620af": {
+  "tyska": "",
+  "svenska": "150 × 62 × 30 cm (längd × bredd × höjd)"
+ },
+ "c37e0018": {
+  "tyska": "",
+  "svenska": "97 × 56,5 × 46 cm (längd × bredd × höjd)"
+ },
+ "e6d2e70b": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "fa508fd3": {
+  "tyska": "106,4B x 34T x 110H cm. Schuhkapazität: 3-4 Paare (pro Regal). Max Schuhgröße: EU 42. Belastbarkeit: 36 kg (gesamt), 10 kg (Ober-/Unterboden), 5 kg (Regal). Mått: 106,4 x 34 x 108,5 cm. Vikt: 48,3 kg.",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 34,
+  "hojd": 110,
+  "bredd": 106.4
+ }
+}
