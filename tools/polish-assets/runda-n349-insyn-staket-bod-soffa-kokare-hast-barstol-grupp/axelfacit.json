@@ -1,0 +1,61 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "09c08701": {
+  "tyska": "93L x 22B x 150H cm",
+  "svenska": "93L x 22B x 150H cm",
+  "bokstaver": "LBH",
+  "hojd": 150,
+  "bredd": 93,
+  "djup": 22
+ },
+ "0c0b824a": {
+  "tyska": "",
+  "svenska": "109L x 109B x 72H cm",
+  "axellos": "inget totalmått i källan; bara delmått: ✔Tischmaß: 109x109x72 cm (LxBxH) | ✔Stuhlmaß: 56x52x87 cm (LxBxH) | ✔Hockermaß: 41x41x31 cm (LxBxH)"
+ },
+ "6e2dec88": {
+  "tyska": "",
+  "svenska": "24,1cm x 19,5cm x 23,2cm",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Wasserkocher-Abmessungen: 24,1L x 19,5B x 23,2H cm (mit Basis) | ✔ Wasserkocher-Abmessungen: 24,1L x 19,5B x 21,7H cm (ohne Basis) | ✔ Wasserkocher-Kapazität: 1,7 L(Max), 500 ml(Min)"
+ },
+ "8f6d1dc1": {
+  "tyska": "95L x 20B x 23H cm",
+  "svenska": "95 x 20 x 23 cm",
+  "bokstaver": "LBH",
+  "hojd": 23,
+  "bredd": 95,
+  "djup": 20
+ },
+ "923e125c": {
+  "tyska": "140B x 75T x 157H cm",
+  "svenska": "140B x 75T x 157H cm",
+  "bokstaver": "BTH",
+  "djup": 75,
+  "hojd": 157,
+  "bredd": 140
+ },
+ "9fbdd1f9": {
+  "tyska": "122L x 45B x 198H cm",
+  "svenska": "122L x 45B x 198H cm",
+  "bokstaver": "LBH",
+  "hojd": 198,
+  "bredd": 122,
+  "djup": 45
+ },
+ "af30b253": {
+  "tyska": "114B x 147T x 86H cm",
+  "svenska": "147L x 114B x 86H cm",
+  "bokstaver": "BTH",
+  "djup": 147,
+  "hojd": 86,
+  "bredd": 114
+ },
+ "e10617c0": {
+  "tyska": "41,5B x 46,5T x 96H cm",
+  "svenska": "46,5L x 41,5B x 96H cm",
+  "bokstaver": "BTH",
+  "djup": 46.5,
+  "hojd": 96,
+  "bredd": 41.5
+ }
+}
