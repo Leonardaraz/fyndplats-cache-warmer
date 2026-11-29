@@ -1,0 +1,89 @@
+{
+  "49de42ad": {
+    "productId": "49de42ad-71e9-438f-a968-505d0a38eb98",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "083574bd": {
+    "productId": "083574bd-1845-4406-9743-17b6778ab021",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "fa508fd3": {
+    "productId": "fa508fd3-4a52-4ffd-afcd-189024e5d673",
+    "synliga": 4,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "e6d2e70b": {
+    "productId": "e6d2e70b-3b2d-4d80-838e-383286482b5a",
+    "synliga": 5,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-k7kw9e",
+        "betyg": 5,
+        "datum": "2024-03-27",
+        "sprak": "DE",
+        "foton": 0,
+        "text": "Estou muito satisfeito pela compra, entrega rápida , produto com boa qualidade,,,"
+      },
+      {
+        "id": "gen-y1krdz",
+        "betyg": 5,
+        "datum": "2024-03-22",
+        "sprak": "DE",
+        "foton": 0,
+        "text": "A encomenda chegou em boas condições, ainda não testei .\n Não recebi nenhum aviso de quando chegava a encomenda."
+      },
+      {
+        "id": "gen-anhs2j",
+        "betyg": 5,
+        "datum": "2023-11-29",
+        "sprak": "DE",
+        "foton": 3,
+        "text": "La nevera en general está bien aunque aún no la e probado, la agencia de transporte tenía q entregarla ayer y no lo hizo, hablé con un agente vuestro y quedaron en entregarme el pedido el viernes.\nEl pedido llegó hoy y el transportista lo trato fatal arrastrandolo y estaba lloviendo y todo, mi sorpresa al desembalar es q me encuentro la puerta con varias bolladuras, espero por favor me solucionen el problema, porque evidentemente no quiero un producto bollado"
+      },
+      {
+        "id": "gen-1i02rr6",
+        "betyg": 5,
+        "datum": "2023-11-21",
+        "sprak": "DE",
+        "foton": 0,
+        "text": "La nevera está muy bien para lo que quería. El servicio de entrega muy rápido. Muy contenta"
+      }
+    ]
+  },
+  "c37e0018": {
+    "productId": "c37e0018-74b2-4d03-9b9d-7b44fc18ba0f",
+    "synliga": 1,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "640620af": {
+    "productId": "640620af-1ddf-4031-a7b2-1645766cfdbd",
+    "synliga": 1,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
