@@ -1,0 +1,73 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "17493da7": {
+  "tyska": "Ø78 x 75H cm",
+  "svenska": "Ø78 x 75H cm",
+  "bokstaver": "H",
+  "hojd": 75
+ },
+ "18cad136": {
+  "tyska": "",
+  "svenska": "77L x 89B x 110H cm",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Aufrecht Abmessung: 77B x 89T x 110Hcm | ✔ Liegefläche: 85B x 118T x 95Hcm | ✔ Fußhocker Abmessung: 48B x 40T x 43Hcm | ✔ Sitzgröße: 48B x 50T x 48Hcm | ✔ Größe der Rückenlehne: 82L x 63B x 15Dcm"
+ },
+ "4215eb27": {
+  "tyska": "23,5L x 16B x 24,4H cm",
+  "svenska": "23,5 x 16 x 24,4 cm",
+  "axelkalla": "tyska raden 'Wasserkocher' (etiketten bar ett bestämningsord)",
+  "bokstaver": "LBH",
+  "hojd": 24.4,
+  "bredd": 23.5,
+  "djup": 16
+ },
+ "4403b71c": {
+  "tyska": "Ø100 x 86-122H cm",
+  "svenska": "Ø49,5 x 50H cm",
+  "axelkalla": "tyska raden 'Sonnenschirm' (etiketten bar ett bestämningsord)",
+  "bokstaver": "H",
+  "hojd": [
+   86,
+   122
+  ]
+ },
+ "706a662a": {
+  "tyska": "(Empfohlene ausgezogene Größe) Ø28 cm ; | 1 x Kunstpflanze; ; Tekniska specifikationer Mått: 28L x 28B x 83H cm ; Färg: Grün ; Material: Metall/Polyethylen ; Vikt: 2,2 kg ; Paketmått: 72 × 30 × 27 cm ;",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 83,
+  "bredd": 28,
+  "djup": 28
+ },
+ "72fc1f85": {
+  "tyska": "43L x 30B x 74H cm ; Regalabmessungen: 36L x 30B cm ; Höhe vom Boden: 7,5 cm ; Maximale Belastung: 100 kg ; | 1 x Brennholzregal ; 1 x Bürste ; 1 x Schaufel ; 1 x Zange ; 1 x Schürhaken ; 1 x Bedienungsanleitung ; Tekniska specifikationer Mått: 43L x 30B x 74H cm ; Färg: Kaffee-Braun ; Material: Metall ; Vikt: 7,2 kg ; Paketmått: 83 × 12 × 34 cm ;",
+  "svenska": "",
+  "bokstaver": "LBHLBLBH",
+  "hojd": 74,
+  "bredd": 43,
+  "djup": 30
+ },
+ "8b0b8e65": {
+  "tyska": "B96 x T66 x H98cm ; Sitzfläche: B52 x T48cm ; Sitzhöhe: 39cm ; Maße der Rückenlehne: B46 x H75cm ; Max. Belastbarkeit: 113kg ; | 1 x Schaukelstuhl ; Tekniska specifikationer Mått: B96 x D66 x H98cm ; Färg: Naturholz ; Material: Tannenholz ; Vikt: 16 kg ; Paketmått: 103 × 67 × 18 cm ;",
+  "svenska": "",
+  "bokstaver": "BTHBTBHBH",
+  "djup": 66,
+  "hojd": 98,
+  "bredd": 96
+ },
+ "97b060aa": {
+  "tyska": "58,5L x 51B x 59H cm",
+  "svenska": "58,5L x 51B x 59H cm",
+  "bokstaver": "LBH",
+  "hojd": 59,
+  "bredd": 58.5,
+  "djup": 51
+ },
+ "eeb5d794": {
+  "tyska": "77B x 51T x 80H cm ; Oberflächengröße: 63B x 51T x 3,5D cm ; Belastbarkeit: 75 kg (Gesamt), 55 kg (Tischplatte), 10 kg (Regal) ; | 1 x Grillwagen ; 1 x Bedienungsanleitung ; Tekniska specifikationer Mått: 77L x 51B x 80H cm ; Färg: Schwarz ; Material: Edelstahl/Metall ; Vikt: 10,5 kg ; Paketmått: 75 × 60 × 13 cm ;",
+  "svenska": "",
+  "bokstaver": "BTHBTLBH",
+  "djup": 51,
+  "hojd": 80,
+  "bredd": 77
+ }
+}
