@@ -1,0 +1,180 @@
+<!doctype html>
+<!--
+  Köpguidernas bilder: en studio i kod (Leonard 2026-11-28, "3d kodade premium
+  edition"). Varorna står som brickor i en mörk studio med ljuskägla, golv och
+  spegling, i samma ljus som startsidans hjälte och auktionens studio.
+  Ritas till en bild med rita.cjs, som lägger beskrivningen i window.BILD.
+  Tre sorter: "omslag" (1800 × 945), "val" och "steg" (1200 × 1200).
+-->
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:"Rubrik";src:url("../../app/typsnitt/newsreader-rak.woff2") format("woff2");font-weight:400 800;font-style:normal}
+@font-face{font-family:"Geist";src:url("../../public/fonts/geist-latin-v1.woff2") format("woff2");font-weight:100 900;font-style:normal}
+:root{
+  --ljus:255,226,200;
+  --glod:200,124,68;
+  --orange:#FF8A3D;
+  --orange-djup:#E8590C;
+  --text:#FFFAF5;
+  --dampad:#D9CBBE;
+  --bricka:linear-gradient(180deg,#FFFEFC 0%,#FFF9F2 56%,#F4E4D4 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow:hidden;background:#0A0909}
+body{font-family:"Geist",Arial,sans-serif;color:var(--text);position:relative;-webkit-font-smoothing:antialiased}
+
+/* ── Rummet ─────────────────────────────────────────────────────── */
+.vagg{position:absolute;inset:0;
+  background:
+    radial-gradient(58% 62% at 50% -6%,rgba(var(--ljus),.24),rgba(var(--ljus),0) 72%),
+    radial-gradient(44% 40% at 92% 4%,rgba(244,118,48,.20),rgba(244,118,48,0) 70%),
+    radial-gradient(40% 38% at 6% 8%,rgba(244,118,48,.12),rgba(244,118,48,0) 70%),
+    linear-gradient(180deg,#171311 0%,#110E0D 52%,#0B0A09 100%)}
+.kagla{position:absolute;left:50%;top:-4%;width:150%;height:96%;transform:translateX(-50%);
+  background:conic-gradient(from 180deg at 50% 0%,rgba(var(--ljus),0) 154deg,rgba(var(--ljus),.09) 165deg,rgba(var(--ljus),.19) 180deg,rgba(var(--ljus),.09) 195deg,rgba(var(--ljus),0) 206deg);
+  filter:blur(22px);mix-blend-mode:screen}
+.golv{position:absolute;left:0;right:0;bottom:0;
+  background:
+    radial-gradient(52% 42% at 50% 22%,rgba(var(--ljus),.20),rgba(var(--ljus),.05) 58%,rgba(var(--ljus),0) 78%),
+    linear-gradient(180deg,#1B1613 0%,#120F0D 46%,#0A0908 100%)}
+.golv::before{content:"";position:absolute;left:14%;right:14%;top:-1px;height:1px;
+  background:linear-gradient(90deg,rgba(var(--ljus),0),rgba(var(--ljus),.26),rgba(var(--ljus),0));filter:blur(.8px)}
+.spot{position:absolute;left:0;right:0;pointer-events:none}
+.stoft{position:absolute;inset:0;pointer-events:none;
+  background-image:
+    radial-gradient(circle,rgba(255,214,170,.55) 0 1.4px,transparent 2.2px),
+    radial-gradient(circle,rgba(255,214,170,.35) 0 1px,transparent 1.8px);
+  background-size:173px 141px,97px 113px;background-position:13px 29px,61px 7px;
+  -webkit-mask:radial-gradient(60% 55% at 50% 18%,#000 0%,rgba(0,0,0,.4) 55%,transparent 80%);opacity:.55}
+
+/* ── Huvudet ────────────────────────────────────────────────────── */
+.topp{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:12px}
+.topp img{display:block}
+.topp b{font-weight:700;letter-spacing:-.02em;color:var(--text)}
+.etikett{position:absolute;left:0;right:0;text-align:center;font-weight:600;letter-spacing:.3em;color:var(--orange)}
+h1,h2{position:absolute;left:0;right:0;margin:0 auto;text-align:center;font-family:"Rubrik",Georgia,serif;font-weight:600;letter-spacing:-.018em;color:var(--text);text-wrap:balance}
+h1 span,h2 span{display:block;color:var(--orange)}
+.ingress{position:absolute;left:0;right:0;margin:0 auto;text-align:center;color:var(--dampad);font-weight:450}
+
+/* ── Scenen med brickorna ───────────────────────────────────────── */
+.scen{position:absolute;left:0;right:0;perspective:1700px;perspective-origin:50% 18%;transform-style:preserve-3d}
+.plats{position:absolute;transform-style:preserve-3d}
+.skugga{position:absolute;left:50%;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(0,0,0,.78),rgba(0,0,0,.4) 55%,rgba(0,0,0,0));filter:blur(6px)}
+.pol{position:absolute;left:50%;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(var(--ljus),.30),rgba(var(--ljus),0));filter:blur(4px)}
+.bricka{position:absolute;left:0;top:0;border-radius:30px;background:var(--bricka);overflow:hidden;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 0 0 1px rgba(255,255,255,.55),
+    0 2px 0 rgba(120,72,40,.18),
+    0 46px 60px -34px rgba(0,0,0,.95),
+    0 0 130px -34px rgba(var(--glod),.75);
+  -webkit-box-reflect:below 12px linear-gradient(180deg,transparent 0%,transparent 64%,rgba(255,255,255,.17) 100%)}
+.bricka::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(122deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 72%,rgba(var(--glod),.10) 100%)}
+.bricka img{position:absolute;left:7%;top:7%;width:86%;height:86%;object-fit:contain;mix-blend-mode:multiply}
+.marke{position:absolute;left:18px;top:18px;z-index:2;padding:9px 14px 8px;border-radius:999px;
+  background:linear-gradient(100deg,#E8590C,#C2410C);color:#fff;font-weight:700;letter-spacing:.08em;font-size:17px;
+  box-shadow:0 8px 18px -8px rgba(194,65,12,.9)}
+.skylt{position:absolute;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.skylt b{display:block;font-weight:650;color:var(--text);letter-spacing:-.01em}
+.skylt i{display:block;font-style:normal;color:var(--dampad);margin-top:6px}
+
+/* ── Stegen: piedestaler med ett värde ──────────────────────────── */
+.pelare{position:absolute;left:0;bottom:0;border-radius:22px 22px 10px 10px;
+  background:linear-gradient(180deg,#3A2E27 0%,#241C18 60%,#1A1411 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.07),0 40px 60px -30px rgba(0,0,0,.95),0 0 110px -36px rgba(var(--glod),.65)}
+.pelare::before{content:"";position:absolute;left:10px;right:10px;top:0;height:1px;
+  background:linear-gradient(90deg,rgba(255,232,206,0),rgba(255,232,206,.45),rgba(255,232,206,0))}
+.varde{position:absolute;left:0;right:0;text-align:center;font-family:"Rubrik",Georgia,serif;font-weight:600;color:var(--text);letter-spacing:-.02em}
+.varde small{display:block;font-family:"Geist",Arial,sans-serif;font-weight:600;letter-spacing:.2em;color:var(--orange);margin-top:6px}
+.rad{position:absolute;left:0;right:0;text-align:center;color:var(--dampad);font-weight:450;line-height:1.3}
+.fot{position:absolute;left:0;right:0;text-align:center;color:rgba(255,250,245,.62);font-weight:500;letter-spacing:.02em}
+</style>
+</head>
+<body>
+<div class="vagg"></div><div class="kagla"></div><div class="golv"></div><div class="stoft"></div>
+<script>
+(() => {
+  const B = window.BILD;
+  if (!B) return;
+  const W = B.typ === "omslag" ? 1800 : 1200;
+  const H = B.typ === "omslag" ? 945 : 1200;
+  document.documentElement.style.width = document.body.style.width = W + "px";
+  document.documentElement.style.height = document.body.style.height = H + "px";
+  const el = (tag, cls, css, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (css) Object.assign(e.style, css); if (html != null) e.innerHTML = html; return e; };
+  const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const golvY = B.golv ?? (B.typ === "omslag" ? 640 : 760);
+  document.querySelector(".golv").style.top = golvY + "px";
+
+  // Huvudet: loggan, etiketten och rubriken.
+  const t = B.typ === "omslag" ? { logga: 40, ord: 34, ly: 54, ey: 122, es: 21, ry: 160, rs: B.rubrikStorlek || 84, rb: 980 }
+                               : { logga: 34, ord: 28, ly: 58, ey: 116, es: 19, ry: 152, rs: B.rubrikStorlek || 70, rb: 1000 };
+  const topp = el("div", "topp", { top: t.ly + "px" }, `<img src="kub.svg" alt="" width="${t.logga}" height="${t.logga}"><b style="font-size:${t.ord}px">Fyndplats</b>`);
+  document.body.append(topp);
+  if (B.etikett) document.body.append(el("div", "etikett", { top: t.ey + "px", fontSize: t.es + "px" }, esc(B.etikett)));
+  const rub = el(B.typ === "omslag" ? "h1" : "h2", "", { top: t.ry + "px", fontSize: t.rs + "px", lineHeight: 1.04, maxWidth: t.rb + "px" },
+    esc(B.rubrik) + (B.accent ? `<span>${esc(B.accent)}</span>` : ""));
+  document.body.append(rub);
+  if (B.ingress) document.body.append(el("p", "ingress", { top: (B.ingressY || 360) + "px", fontSize: "30px", lineHeight: 1.35, maxWidth: "940px" }, esc(B.ingress)));
+
+  document.body.append(el("div", "spot", { top: golvY - 40 + "px", height: H - golvY + 40 + "px",
+    background: `radial-gradient(${B.typ === "omslag" ? "34% 46%" : "48% 40%"} at 50% 34%,rgba(var(--ljus),.22),rgba(var(--ljus),.07) 52%,rgba(var(--ljus),0) 76%)` }));
+  // Ett varmt sken bakom varorna, som ljuset i startsidans studio.
+  document.body.append(el("div", "spot", { top: "0px", height: H + "px",
+    background: `radial-gradient(${B.typ === "omslag" ? "26% 30%" : "40% 26%"} at 50% ${golvY - (B.typ === "omslag" ? 90 : 150)}px,rgba(244,118,48,.17),rgba(244,118,48,0) 100%)` }));
+  const scen = el("div", "scen", { top: "0px", height: H + "px" });
+  document.body.append(scen);
+
+  // Brickorna står på golvet: x är mitten, y underkanten, z djupet (negativt = längre bort).
+  const lagg = (b) => {
+    const s = b.storlek;
+    const h = s * (b.form || B.form || 1.08);
+    const p = el("div", "plats", { left: b.x - s / 2 + "px", top: b.y - h + "px", width: s + "px", height: h + "px",
+      transform: `translateZ(${b.z || 0}px) rotateY(${b.ry || 0}deg) rotateX(${b.rx ?? 2}deg)` });
+    if (!b.paPelare) {
+      p.append(el("div", "pol", { bottom: -s * 0.2 + "px", width: s * 1.5 + "px", height: s * 0.34 + "px" }));
+      p.append(el("div", "skugga", { bottom: -s * 0.05 + "px", width: s * 0.96 + "px", height: s * 0.14 + "px" }));
+    }
+    const k = el("div", "bricka", { width: s + "px", height: h + "px" });
+    if (b.paPelare) k.style.webkitBoxReflect = "unset";
+    const img = el("img"); img.src = b.bild; img.alt = ""; img.decoding = "sync";
+    k.append(img);
+    if (b.marke) k.append(el("span", "marke", { fontSize: (b.markeStorlek || 17) + "px" }, esc(b.marke)));
+    p.append(k);
+    scen.append(p);
+    if (b.namn || b.fakta) {
+      const top = B.skyltTop != null ? B.skyltTop : b.y + s * 0.42 + (b.skyltY || 0);
+      const sk = el("div", "skylt", { left: b.x + "px", top: top + "px" },
+        (b.namn ? `<b style="font-size:${b.namnStorlek || B.namnStorlek || 30}px">${esc(b.namn)}</b>` : "") + (b.fakta ? `<i style="font-size:${b.faktaStorlek || B.faktaStorlek || 22}px">${esc(b.fakta)}</i>` : ""));
+      document.body.append(sk);
+    }
+  };
+
+  // Stegen: piedestaler i stigande höjd med ett värde och en rad under.
+  const pelare = (p) => {
+    const w = p.bredd || 250;
+    const wrap = el("div", "plats", { left: p.x - w / 2 + "px", top: p.y - p.hojd + "px", width: w + "px", height: p.hojd + "px",
+      transform: `translateZ(${p.z || 0}px) rotateX(2deg)` });
+    wrap.append(el("div", "pol", { bottom: -w * 0.16 + "px", width: w * 1.6 + "px", height: w * 0.32 + "px" }));
+    wrap.append(el("div", "skugga", { bottom: -w * 0.04 + "px", width: w * 1.02 + "px", height: w * 0.12 + "px" }));
+    wrap.append(el("div", "pelare", { width: w + "px", height: p.hojd + "px" }));
+    wrap.append(el("div", "varde", { top: (p.vardeY ?? 22) + "px", fontSize: (p.vardeStorlek || 64) + "px", lineHeight: 1 },
+      esc(p.varde) + (p.enhet ? `<small style="font-size:${p.enhetStorlek || 17}px">${esc(p.enhet)}</small>` : "")));
+    scen.append(wrap);
+    if (p.bild) lagg({ x: p.x, y: p.y - p.hojd - 10, storlek: p.bildStorlek || w * 0.9, form: p.form, bild: p.bild, z: p.z, rx: 0, paPelare: true });
+    if (p.rad) document.body.append(el("div", "rad", { top: p.y + 30 + "px", left: p.x - 190 + "px", width: "380px", right: "auto", fontSize: (p.radStorlek || B.radStorlek || 27) + "px" }, p.rad));
+  };
+
+  (B.brickor || []).forEach(lagg);
+  (B.pelare || []).forEach(pelare);
+  if (B.fot) document.body.append(el("div", "fot", { bottom: (B.fotY || 46) + "px", fontSize: (B.fotStorlek || 22) + "px" }, esc(B.fot)));
+
+  window.KLAR = Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode().catch(() => null))]);
+})();
+</script>
+</body>
+</html>

@@ -10,23 +10,28 @@ const ROT = join(import.meta.dirname, "..");
 const kod = (rel: string) => readFileSync(join(ROT, rel), "utf8");
 const utanKommentarer = (t: string) => t.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
 
-describe("filmens slut", () => {
-  it("☠️ filmen slutar när Black Friday-auktionen stänger: fredag 27 november kl 19 svensk tid", () => {
-    const svensk = new Intl.DateTimeFormat("sv-SE", {
-      timeZone: "Europe/Stockholm",
-      dateStyle: "short",
-      timeStyle: "short",
-    }).format(new Date(FYNDFILM.slutarMs));
-    assert.equal(svensk, "2026-11-27 19:00");
+describe("när filmen visas", () => {
+  it("årsfilmen är fyndplats-fyndauktionen.mp4: 25 s, utan datum och antal i namnet (Leonard 2026-11-28)", () => {
+    assert.equal(FYNDFILM.id, "b379ce_8b8f49a744af4c1f97c59a11866af4dd");
+    assert.equal(FYNDFILM.langdSek, 25);
+    assert.doesNotMatch(FYNDFILM.namn, /black|friday|week|\d/i);
   });
 
-  it("visas före slutet och aldrig efter", () => {
-    assert.equal(aktivFilm(FYNDFILM.slutarMs - 1), FYNDFILM);
-    assert.equal(aktivFilm(Date.UTC(2026, 10, 27, 2, 5)), FYNDFILM, "efter nattens deploy");
-    assert.equal(aktivFilm(FYNDFILM.slutarMs), null);
-    assert.equal(aktivFilm(FYNDFILM.slutarMs + 3_600_000), null);
-    assert.equal(aktivFilm(Number.NaN), null);
+  it("årsfilmen har inget slut och visas året runt", () => {
+    assert.equal(FYNDFILM.slutarMs, null);
+    for (const nu of [Date.UTC(2026, 10, 28, 9), Date.UTC(2027, 5, 21, 12), Date.UTC(2027, 11, 24, 23, 59)]) {
+      assert.equal(aktivFilm(nu), FYNDFILM);
+    }
     assert.equal(aktivFilm(0, null), null);
+  });
+
+  it("☠️ en film med datum eller antal har ett slut: visas före det och aldrig efter", () => {
+    const slut = Date.UTC(2026, 10, 27, 18, 0, 0);
+    const daterad = { ...FYNDFILM, slutarMs: slut };
+    assert.equal(aktivFilm(slut - 1, daterad), daterad);
+    assert.equal(aktivFilm(slut, daterad), null);
+    assert.equal(aktivFilm(slut + 3_600_000, daterad), null);
+    assert.equal(aktivFilm(Number.NaN, daterad), null);
   });
 });
 
@@ -51,18 +56,18 @@ describe("filerna", () => {
     assert.equal(skarmKalla([], 100), null);
   });
 
-  it("☠️ stillbilden är filmens första bild, aldrig räkneverket mitt i en siffra (f002)", () => {
-    assert.equal(FYNDFILM.stillbild, "f000");
+  it("☠️ stillbilden är filmens omslag, aldrig en av Wix bildrutor ur filmen (f000–f003)", () => {
+    assert.equal(FYNDFILM.omslag, "b379ce_1d95b733fe224497876b412cf4d679ea~mv2.jpg");
     const u = filmStillbild(FYNDFILM, 280);
-    assert.match(u, /^https:\/\/static\.wixstatic\.com\/media\/b379ce_[0-9a-f]{32}f000\.jpg\/v1\/fill\/w_280,h_498,al_c,q_80,enc_auto\/fyndfilm\.jpg$/);
-    assert.doesNotMatch(u, /f002/);
+    assert.equal(u, "https://static.wixstatic.com/media/b379ce_1d95b733fe224497876b412cf4d679ea~mv2.jpg/v1/fill/w_280,h_498,al_c,q_80,enc_auto/fyndfilm.jpg");
+    assert.doesNotMatch(u, /f00[0-3]\.jpg/);
   });
 });
 
 describe("skärmen i webbläsaren", () => {
   const t = utanKommentarer(kod("components/fyndfilm.tsx"));
 
-  it("ingenting hämtas i förväg: ingen src i sidan och preload none", () => {
+  it("ingenting hämtas med sidan: ingen src i sidan och preload none", () => {
     assert.match(t, /<video ref=\{video\} className=\{s\.video\} muted loop playsInline preload="none" aria-hidden="true" tabIndex=\{-1\} \/>/);
     assert.match(t, /<video\s+ref=\{stor\}[\s\S]*?preload="none"/);
     assert.doesNotMatch(t, /<video[^>]*\ssrc=/, "adressen sätts först i webbläsaren");
@@ -74,11 +79,33 @@ describe("skärmen i webbläsaren", () => {
     const effekt = t.slice(t.indexOf("useEffect(() => {"), t.indexOf("new IntersectionObserver"));
     assert.match(effekt, /if \(ingenRorelse\(\) \|\| sparlage\(\)\) return;/);
     assert.match(t, /prefersDataSaving\(n\.connection\)/);
+    // Spärren står före förvärmningen, så den hämtar inget åt dem heller.
+    assert.ok(t.indexOf("if (ingenRorelse() || sparlage()) return;") < t.indexOf("const varm = () => {"));
+  });
+
+  it("förvärmningen: först efter sidans load, först när kunden scrollat, och bara en skärmhöjd från skärmen (Leonard 2026-11-28)", () => {
+    const varm = t.slice(t.indexOf("const varm = () => {"), t.indexOf("};", t.indexOf("const varm = () => {")));
+    assert.match(
+      varm,
+      /if \(synlig \|\| !nara \|\| !scrollat \|\| document\.readyState !== "complete" \|\| v\.getAttribute\("src"\)\) return;\s*v\.preload = "auto";\s*sattKalla\(\);/,
+    );
+    assert.match(t, /let scrollat = window\.scrollY > 0;/);
+    assert.match(t, /const naraIo = new IntersectionObserver\([\s\S]*?\{ rootMargin: "100% 0px" \},\s*\);/);
+    assert.match(t, /window\.addEventListener\("scroll", scroll, \{ passive: true, once: true \}\);/);
+    assert.match(t, /window\.addEventListener\("load", varm, \{ once: true \}\);/);
+    // Allt städas bort när skärmen försvinner.
+    assert.match(t, /naraIo\.disconnect\(\);/);
+    assert.match(t, /window\.removeEventListener\("scroll", scroll\);/);
+    assert.match(t, /window\.removeEventListener\("load", varm\);/);
   });
 
   it("filmen tonas in först när den spelar, annars står stillbilden kvar", () => {
     assert.match(t, /v\.addEventListener\("playing", spelar\)/);
     assert.match(kod("components/fyndfilm.module.css"), /\.skarm\[data-spelar\] \.video \{\s*opacity: 1;/);
+  });
+
+  it("intoningen är kort: omslaget och filmens första bild är samma bild (2026-11-28)", () => {
+    assert.match(kod("components/fyndfilm.module.css"), /\.video \{\s*opacity: 0;\s*transition: opacity 0\.3s;\s*\}/);
   });
 
   it("☠️ lagret med ljud finns i sidan innan play() anropas, i samma tryck", () => {
@@ -91,8 +118,8 @@ describe("skärmen i webbläsaren", () => {
     assert.match(t, /document\.body,\s*\)/);
   });
 
-  it("efter filmens slut ritas ingenting, också ur en sida i cachen", () => {
-    assert.match(t, /const \{ nowMs \} = useClientNow\(nuMs, 60_000\);\s*if \(!\(nowMs < film\.slutarMs\)\) return null;/);
+  it("en film med slut ritas inte efter slutet, också ur en sida i cachen (samma regel som servern)", () => {
+    assert.match(t, /const \{ nowMs \} = useClientNow\(nuMs, 60_000\);\s*if \(!aktivFilm\(nowMs, film\)\) return null;/);
   });
 
   it("bandets skärm är dekor i länken; studions är en knapp med namn", () => {
@@ -102,6 +129,15 @@ describe("skärmen i webbläsaren", () => {
 });
 
 describe("sidorna", () => {
+  it("auktionssidan öppnar uppkopplingen till videovärden medan sidan laddar, bara när filmen visas (2026-11-28)", () => {
+    const t = utanKommentarer(kod("app/fyndauktion/page.tsx"));
+    assert.match(t, /import \{ preconnect \} from "react-dom";/);
+    assert.match(t, /const \{ nu, film \} = filmNu\(\);\s*if \(film\) preconnect\("https:\/\/video\.wixstatic\.com"\);/);
+    // Startsidans band ligger under vecket och förvärms vid scroll: ingen
+    // uppkoppling för den som aldrig når bandet.
+    assert.doesNotMatch(utanKommentarer(kod("app/page.tsx")), /preconnect|video\.wixstatic\.com/);
+  });
+
   it("auktionssidan: filmen bara när den gäller, och pillen utanför studion", () => {
     const t = utanKommentarer(kod("app/fyndauktion/page.tsx"));
     assert.match(t, /\{film && <FyndFilm film=\{film\} lage="studio" nuMs=\{nu\} \/>\}/);

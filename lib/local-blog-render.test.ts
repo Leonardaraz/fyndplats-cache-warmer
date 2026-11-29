@@ -93,7 +93,7 @@ test("tullinlägget: uppdaterat, utan handplockade produkter och med frågor och
   const p = await getLocalPost("nya-tullreglerna-2026-eu-lager");
   assert.ok(p, "inlägget ska finnas");
   assert.equal(p.date, "2026-06-30");
-  assert.equal(p.updated, "2026-11-10");
+  assert.equal(p.updated, "2026-11-28");
   // De tre handplockade varorna stod kvar i månader, och en av dem var slutsåld.
   assert.deepEqual(p.products, []);
   assert.ok(!p.contentHtml.includes("blog-product-img"));
@@ -114,7 +114,9 @@ test("ett inlägg utan updated_date har inget uppdateringsdatum", async () => {
   const { getLocalPosts } = await import("./local-blog.ts");
   const alla = await getLocalPosts();
   const utan = alla.filter((p) => !p.updated);
-  assert.ok(utan.length >= 40);
+  // De flesta inlägg har aldrig skrivits om. Sex har det: tullinlägget och de
+  // fem köpguiderna som skrevs om 2026-11-28 (lib/kopguider-3d.test.ts).
+  assert.ok(utan.length >= 30);
   assert.ok(utan.every((p) => p.updated === undefined));
 });
 

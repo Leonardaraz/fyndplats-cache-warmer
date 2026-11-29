@@ -1,0 +1,122 @@
+[
+ {
+  "ut": "public/blog-hobby-for-vuxna-3d.jpg",
+  "typ": "omslag",
+  "etikett": "15 IDÉER ATT PROVA HEMMA",
+  "rubrik": "Hobby för vuxna",
+  "accent": "hitta din grej",
+  "form": 1.08,
+  "brickor": [
+   {
+    "x": 635,
+    "y": 825,
+    "storlek": 255,
+    "z": -60,
+    "ry": 16,
+    "bild": "https://static.wixstatic.com/media/b379ce_ee66ce226cb8490585315763f0f08e53~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 900,
+    "y": 850,
+    "storlek": 300,
+    "z": 30,
+    "ry": 0,
+    "bild": "https://static.wixstatic.com/media/b379ce_986366e43c15464fac1a94a3abdb655e~mv2.jpg/v1/fit/w_800,h_800,q_90/file.jpg"
+   },
+   {
+    "x": 1165,
+    "y": 825,
+    "storlek": 255,
+    "z": -60,
+    "ry": -16,
+    "bild": "https://static.wixstatic.com/media/b379ce_6c39ea6f44304540bda3440b3417e541~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   }
+  ]
+ },
+ {
+  "ut": "public/blog-hobby-grupper.webp",
+  "typ": "val",
+  "etikett": "TRE SORTERS HOBBYER",
+  "rubrik": "Skapa, lära",
+  "accent": "eller varva ner",
+  "form": 1.0,
+  "skyltTop": 945,
+  "brickor": [
+   {
+    "x": 250,
+    "y": 800,
+    "storlek": 300,
+    "z": -40,
+    "ry": 12,
+    "marke": "SKAPA",
+    "namn": "V8-motor att bygga",
+    "fakta": "478 delar",
+    "bild": "https://static.wixstatic.com/media/b379ce_c69f88ce65c8479082e5728855d8a5fa~mv2.jpg/v1/fit/w_800,h_800,q_90/file.jpg"
+   },
+   {
+    "x": 600,
+    "y": 825,
+    "storlek": 335,
+    "z": 20,
+    "ry": 0,
+    "marke": "LÄRA",
+    "namn": "Elektronisk darttavla",
+    "fakta": "27 spel, räknar själv",
+    "bild": "https://static.wixstatic.com/media/b379ce_6c39ea6f44304540bda3440b3417e541~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 950,
+    "y": 800,
+    "storlek": 300,
+    "z": -40,
+    "ry": -12,
+    "marke": "VARVA NER",
+    "namn": "Pokerset",
+    "fakta": "Med kortblandare",
+    "bild": "https://static.wixstatic.com/media/b379ce_bc6e8a98b22e43c58659bd3a88ec0a82~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   }
+  ]
+ },
+ {
+  "ut": "public/blog-hobby-hall-igang.webp",
+  "typ": "steg",
+  "etikett": "SÅ HÅLLER DU IGÅNG",
+  "rubrik": "Lite varje dag",
+  "accent": "slår mycket ibland",
+  "pelare": [
+   {
+    "x": 250,
+    "y": 985,
+    "hojd": 240,
+    "bredd": 300,
+    "varde": "15 min",
+    "vardeStorlek": 62,
+    "vardeY": 34,
+    "enhet": "OM DAGEN",
+    "rad": "slår fyra timmar<br>en gång i månaden"
+   },
+   {
+    "x": 600,
+    "y": 985,
+    "hojd": 320,
+    "bredd": 300,
+    "varde": "2 veckor",
+    "vardeStorlek": 62,
+    "vardeY": 34,
+    "enhet": "PROVTID",
+    "rad": "innan du<br>bestämmer dig"
+   },
+   {
+    "x": 950,
+    "y": 985,
+    "hojd": 400,
+    "bredd": 300,
+    "varde": "6 timmar",
+    "vardeStorlek": 62,
+    "vardeY": 34,
+    "enhet": "SAMMANLAGT",
+    "rad": "räcker för att veta<br>om den håller"
+   }
+  ]
+ }
+]

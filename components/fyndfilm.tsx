@@ -13,8 +13,13 @@
 //   filmen med ljud i ett eget lager över sidan.
 //
 // Sex saker som inte ska ändras:
-// 1. Ingenting hämtas förrän skärmen syns: ingen src i sidan, preload="none",
-//    och stillbilden är en vanlig bild. I bandet laddas den lat.
+// 1. Ingenting hämtas förrän skärmen syns, eller förrän kunden scrollar mot
+//    den efter att sidan laddat klart: ingen src i sidan, preload="none", och
+//    stillbilden är en vanlig bild. I bandet laddas den lat. Förvärmningen
+//    (Leonard 2026-11-28: filmen ska starta snabbare utan att sänka
+//    prestandan) hämtar filmens början när skärmen är högst en skärmhöjd bort,
+//    så att den spelar direkt när den syns. Den som aldrig scrollar hämtar
+//    ingenting, och inget hämtas före sidans load (sidans egna bilder först).
 // 2. Skärmen spelar bara utan ljud, bara medan den syns och bara medan fliken
 //    syns. Aldrig för den som bett om mindre rörelse eller sparar data: då står
 //    stillbilden kvar.
@@ -28,13 +33,13 @@
 // 5. Lagret ligger i <body> (createPortal). Inne i studion hade sidhuvudet
 //    kunnat lägga sig över stängknappen, och en video med kontroller får inte
 //    ligga i en knapp.
-// 6. Efter filmens slut (lib/fyndfilm.ts, slutarMs) ritas ingenting, också
-//    när sidan legat kvar i en cache: klockan är klientens efter första
-//    renderingen (useClientNow), serverns i den.
+// 6. En film med slut (lib/fyndfilm.ts, slutarMs) ritas inte efter slutet,
+//    också när sidan legat kvar i en cache: klockan är klientens efter första
+//    renderingen (useClientNow), serverns i den. Årsfilmen har inget slut.
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal, flushSync } from "react-dom";
-import { type Fyndfilm, filmKallor, filmStillbild, skarmKalla } from "../lib/fyndfilm";
+import { type Fyndfilm, aktivFilm, filmKallor, filmStillbild, skarmKalla } from "../lib/fyndfilm";
 import { langdTal, langdText, valjKalla } from "../lib/produkt-video";
 import { prefersDataSaving } from "../lib/gallery-preload";
 import { useClientNow } from "./use-client-now";
@@ -60,9 +65,9 @@ const ingenRorelse = () =>
   typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function FyndFilm({ film, lage, nuMs }: { film: Fyndfilm; lage: Lage; nuMs: number }) {
-  // Minuttakt räcker: filmen slutar på en hel timme.
+  // Minuttakt räcker: en film med slut slutar på en hel timme.
   const { nowMs } = useClientNow(nuMs, 60_000);
-  if (!(nowMs < film.slutarMs)) return null;
+  if (!aktivFilm(nowMs, film)) return null;
   return <Skarm film={film} lage={lage} />;
 }
 
@@ -75,20 +80,32 @@ function Skarm({ film, lage }: { film: Fyndfilm; lage: Lage }) {
   const [oppen, setOppen] = useState(false);
   const oppenRef = useRef(false);
 
-  // Skärmen spelar utan ljud när den syns.
+  // Skärmen spelar utan ljud när den syns, och förvärms när kunden scrollar mot den.
   useEffect(() => {
     const v = video.current;
     const r = rot.current;
     if (!v || !r || typeof IntersectionObserver === "undefined") return;
     if (ingenRorelse() || sparlage()) return;
     let synlig = false;
+    let nara = false;
+    let scrollat = window.scrollY > 0;
+    const sattKalla = () => {
+      if (v.getAttribute("src")) return true;
+      const k = skarmKalla(filmKallor(film), r.clientWidth * Math.min(2, window.devicePixelRatio || 1));
+      if (!k) return false;
+      v.src = k.url;
+      return true;
+    };
+    // Förvärmning: uppkopplingen och filmens början hämtas medan kunden
+    // scrollar, så att filmen spelar direkt när skärmen syns.
+    const varm = () => {
+      if (synlig || !nara || !scrollat || document.readyState !== "complete" || v.getAttribute("src")) return;
+      v.preload = "auto";
+      sattKalla();
+    };
     const spela = () => {
       if (!synlig || document.hidden || oppenRef.current) return;
-      if (!v.getAttribute("src")) {
-        const k = skarmKalla(filmKallor(film), r.clientWidth * Math.min(2, window.devicePixelRatio || 1));
-        if (!k) return;
-        v.src = k.url;
-      }
+      if (!sattKalla()) return;
       v.play().catch(() => {});
     };
     const io = new IntersectionObserver(
@@ -99,7 +116,21 @@ function Skarm({ film, lage }: { film: Fyndfilm; lage: Lage }) {
       },
       { rootMargin: "80px 0px", threshold: 0.01 },
     );
+    const naraIo = new IntersectionObserver(
+      (poster) => {
+        nara = poster.some((p) => p.isIntersecting);
+        varm();
+      },
+      { rootMargin: "100% 0px" },
+    );
     io.observe(r);
+    naraIo.observe(r);
+    const scroll = () => {
+      scrollat = true;
+      varm();
+    };
+    window.addEventListener("scroll", scroll, { passive: true, once: true });
+    window.addEventListener("load", varm, { once: true });
     const flik = () => (document.hidden ? v.pause() : spela());
     const spelar = () => {
       r.dataset.spelar = "";
@@ -108,6 +139,9 @@ function Skarm({ film, lage }: { film: Fyndfilm; lage: Lage }) {
     document.addEventListener("visibilitychange", flik);
     return () => {
       io.disconnect();
+      naraIo.disconnect();
+      window.removeEventListener("scroll", scroll);
+      window.removeEventListener("load", varm);
       document.removeEventListener("visibilitychange", flik);
       v.removeEventListener("playing", spelar);
       v.pause();

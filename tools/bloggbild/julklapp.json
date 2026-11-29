@@ -1,0 +1,166 @@
+[
+ {
+  "ut": "public/blog-julklappstips-3d.jpg",
+  "typ": "omslag",
+  "etikett": "JULKLAPPSTIPS 2026",
+  "rubrik": "Julklappar till",
+  "accent": "hela familjen",
+  "form": 1.08,
+  "brickor": [
+   {
+    "x": 640,
+    "y": 830,
+    "storlek": 255,
+    "z": -60,
+    "ry": 16,
+    "bild": "https://static.wixstatic.com/media/b379ce_51d2ed4bd9c1444483a25689f2f19c0e~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 900,
+    "y": 855,
+    "storlek": 300,
+    "z": 30,
+    "ry": 0,
+    "bild": "https://static.wixstatic.com/media/b379ce_cd9e4b0c3f0b41f7a5c9ac2b915eaf4f~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 1160,
+    "y": 830,
+    "storlek": 255,
+    "z": -60,
+    "ry": -16,
+    "bild": "https://static.wixstatic.com/media/b379ce_f773e66e2b2d44548183ad1a084b31a4~mv2.jpg/v1/fit/w_900,h_900,q_90/file.jpg"
+   }
+  ]
+ },
+ {
+  "ut": "public/blog-julklapp-barn.webp",
+  "typ": "steg",
+  "etikett": "JULKLAPP EFTER ÅLDER",
+  "rubrik": "Till barnen,",
+  "accent": "steg för steg",
+  "pelare": [
+   {
+    "x": 250,
+    "y": 985,
+    "hojd": 130,
+    "bredd": 270,
+    "form": 1.0,
+    "varde": "1–3 år",
+    "vardeStorlek": 52,
+    "rad": "Något att gunga,<br>klättra och åka på",
+    "bild": "https://static.wixstatic.com/media/b379ce_a770b385edc842de996be3597e35c4a6~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 600,
+    "y": 985,
+    "hojd": 190,
+    "bredd": 280,
+    "form": 1.0,
+    "varde": "3–6 år",
+    "vardeStorlek": 56,
+    "rad": "Rollek, musik<br>och första elbilen",
+    "bild": "https://static.wixstatic.com/media/b379ce_2f4e070b30de4bf7915f91a313d428ce~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 950,
+    "y": 985,
+    "hojd": 250,
+    "bredd": 270,
+    "form": 1.0,
+    "varde": "6–12 år",
+    "vardeStorlek": 52,
+    "rad": "Fart, hopp<br>och kompisar",
+    "bild": "https://static.wixstatic.com/media/b379ce_b7fefe48982b4a25a21c4ae9656d4905~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   }
+  ]
+ },
+ {
+  "ut": "public/blog-julklapp-vuxna.webp",
+  "typ": "val",
+  "etikett": "TILL VUXNA",
+  "rubrik": "Det man önskar sig",
+  "accent": "men sällan köper",
+  "form": 1.08,
+  "skyltTop": 965,
+  "brickor": [
+   {
+    "x": 250,
+    "y": 810,
+    "storlek": 300,
+    "z": -40,
+    "ry": 12,
+    "marke": "SMYCKEN",
+    "namn": "Smyckesskåp med spegel",
+    "fakta": "LED som går att dimra",
+    "bild": "https://static.wixstatic.com/media/b379ce_39fc7911489a4203929a5fc8df19b7d3~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 600,
+    "y": 835,
+    "storlek": 335,
+    "z": 20,
+    "ry": 0,
+    "marke": "KAFFE",
+    "namn": "Espressomaskin",
+    "fakta": "20 bar och ångrör",
+    "bild": "https://static.wixstatic.com/media/b379ce_4d827c175b2a4fb9a5c6abf432837361~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 950,
+    "y": 810,
+    "storlek": 300,
+    "z": -40,
+    "ry": -12,
+    "marke": "VILA",
+    "namn": "Relaxfåtölj",
+    "fakta": "Massage i tio punkter",
+    "bild": "https://static.wixstatic.com/media/b379ce_80c72ff7a7ac4b0e85ca5c9f7dd7717e~mv2.jpg/v1/fit/w_900,h_900,q_90/file.jpg"
+   }
+  ]
+ },
+ {
+  "ut": "public/blog-julklapp-spel.webp",
+  "typ": "val",
+  "etikett": "SPELKVÄLLEN",
+  "rubrik": "En julklapp",
+  "accent": "till hela familjen",
+  "form": 1.08,
+  "skyltTop": 965,
+  "brickor": [
+   {
+    "x": 250,
+    "y": 810,
+    "storlek": 300,
+    "z": -40,
+    "ry": 12,
+    "marke": "DART",
+    "namn": "Elektronisk darttavla",
+    "fakta": "27 spel, räknar själv",
+    "bild": "https://static.wixstatic.com/media/b379ce_6c39ea6f44304540bda3440b3417e541~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 600,
+    "y": 835,
+    "storlek": 335,
+    "z": 20,
+    "ry": 0,
+    "marke": "13 SPEL I 1",
+    "namn": "Spelbord 13 i 1",
+    "fakta": "Fotboll, biljard, pingis",
+    "bild": "https://static.wixstatic.com/media/b379ce_3ab4ebc8fa3247f3a8e062d0d789e00d~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 950,
+    "y": 810,
+    "storlek": 300,
+    "z": -40,
+    "ry": -12,
+    "marke": "POKER",
+    "namn": "Pokerset i koffert",
+    "fakta": "Marker och spelmatta",
+    "bild": "https://static.wixstatic.com/media/b379ce_9507c52e4b084c12bf1b98cc2a773e0b~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   }
+  ]
+ }
+]

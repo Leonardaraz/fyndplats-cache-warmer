@@ -1,0 +1,122 @@
+[
+ {
+  "ut": "public/blog-elbil-barn-3d.jpg",
+  "typ": "omslag",
+  "etikett": "KÖPGUIDE 2026",
+  "rubrik": "Elbil för barn",
+  "accent": "rätt efter ålder",
+  "form": 1.0,
+  "brickor": [
+   {
+    "x": 635,
+    "y": 815,
+    "storlek": 260,
+    "z": -60,
+    "ry": 16,
+    "bild": "https://static.wixstatic.com/media/b379ce_3d626c16842d49f79d152bd4c5ba69ab~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 900,
+    "y": 840,
+    "storlek": 310,
+    "z": 30,
+    "ry": 0,
+    "bild": "https://static.wixstatic.com/media/b379ce_22b3f0c71234454a9e9086c8d690f33b~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 1165,
+    "y": 815,
+    "storlek": 260,
+    "z": -60,
+    "ry": -16,
+    "bild": "https://static.wixstatic.com/media/b379ce_b7fefe48982b4a25a21c4ae9656d4905~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   }
+  ]
+ },
+ {
+  "ut": "public/blog-elbil-volt.webp",
+  "typ": "steg",
+  "etikett": "VOLT EFTER ÅLDER",
+  "rubrik": "Mer kraft",
+  "accent": "när barnet växer",
+  "pelare": [
+   {
+    "x": 250,
+    "y": 985,
+    "hojd": 130,
+    "bredd": 270,
+    "form": 1.0,
+    "varde": "6 V",
+    "vardeStorlek": 60,
+    "rad": "18 mån–3 år,<br>i gångfart",
+    "bild": "https://static.wixstatic.com/media/b379ce_ad434e6825c142db8e92ac25c2051b5f~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 600,
+    "y": 985,
+    "hojd": 190,
+    "bredd": 280,
+    "form": 1.0,
+    "varde": "12 V",
+    "vardeStorlek": 64,
+    "rad": "Från 3 år, med<br>fjärrkontroll",
+    "bild": "https://static.wixstatic.com/media/b379ce_f82ee99324704fd6a9d5ca2568897279~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 950,
+    "y": 985,
+    "hojd": 250,
+    "bredd": 270,
+    "form": 1.0,
+    "varde": "24 V",
+    "vardeStorlek": 60,
+    "rad": "6–12 år,<br>på inhägnad yta",
+    "bild": "https://static.wixstatic.com/media/b379ce_b7fefe48982b4a25a21c4ae9656d4905~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   }
+  ]
+ },
+ {
+  "ut": "public/blog-elbil-snabbval.webp",
+  "typ": "val",
+  "etikett": "SNABBVALET",
+  "rubrik": "Tre fordon",
+  "accent": "för tre åldrar",
+  "form": 1.0,
+  "skyltTop": 945,
+  "brickor": [
+   {
+    "x": 250,
+    "y": 800,
+    "storlek": 300,
+    "z": -40,
+    "ry": 12,
+    "marke": "UTAN MOTOR",
+    "namn": "Gåbil 3-i-1",
+    "fakta": "Från 12 månader",
+    "bild": "https://static.wixstatic.com/media/b379ce_3d626c16842d49f79d152bd4c5ba69ab~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 600,
+    "y": 825,
+    "storlek": 335,
+    "z": 20,
+    "ry": 0,
+    "marke": "FÖRSTA ELBILEN",
+    "namn": "SUV på 12 V",
+    "fakta": "Fjärrkontroll och bälte",
+    "bild": "https://static.wixstatic.com/media/b379ce_42e9f2f84d3f403d8d8cf4dd1e8cb0c5~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 950,
+    "y": 800,
+    "storlek": 300,
+    "z": -40,
+    "ry": -12,
+    "marke": "TVÅ SÄTEN",
+    "namn": "Toyota FJ",
+    "fakta": "24 V, för 3–8 år",
+    "bild": "https://static.wixstatic.com/media/b379ce_6f8feb51edba492fa60320564a41ec2e~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   }
+  ]
+ }
+]
