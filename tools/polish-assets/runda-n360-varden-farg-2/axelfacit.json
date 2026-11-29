@@ -1,0 +1,44 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "0a263fdb": {
+  "tyska": "L40 x B40 x H44 cm. Lieferumfang: 2 x Hochbeet, 1 x Montageanleitung. Vikt: 4,7 kg. Paketmått: 47 × 46 × 23 cm. 2-teilig.",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 44,
+  "bredd": 40,
+  "djup": 40
+ },
+ "14fb0f98": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "1f0a1cbd": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "615e7b54": {
+  "tyska": "",
+  "svenska": "117 × 56,5 × 77 cm (bredd × djup × höjd)"
+ },
+ "8875798b": {
+  "tyska": "",
+  "svenska": "140 × 48 × 74,2 cm (bredd × djup × höjd)"
+ },
+ "95c2008d": {
+  "tyska": "",
+  "svenska": "117 × 56,5 × 77 cm"
+ },
+ "b568e33f": {
+  "tyska": "77B x 44,5T x 19H cm. Grillfläche: 73B x 34T cm. Fettfangbox: 9,5B x 7,5T x 4,5H cm. Belastbarkeit: 10 kg. Vikt: 13,5 kg. Paketmått: 83,5 × 46 × 25 cm. 2 cm verstellbare Beine.",
+  "svenska": "44 × 44,5 × 19 cm",
+  "bokstaver": "BTHBTBTH",
+  "djup": 44.5,
+  "hojd": 19,
+  "bredd": 77
+ },
+ "b5ba12b8": {
+  "tyska": "",
+  "svenska": "190 x 252 x 201 cm",
+  "axellos": "inget totalmått i källan; bara delmått: Totalmått: 190L x 252B x 201H cm | Fönsterstorlek: 60,2L x 60B cm | Dörrstorlek: 60L x 161,5H cm"
+ }
+}
