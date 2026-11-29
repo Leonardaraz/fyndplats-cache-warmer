@@ -1,0 +1,91 @@
+{
+  "8875798b": {
+    "productId": "8875798b-5b11-4ed0-85ae-d17ae591f1e3",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "95c2008d": {
+    "productId": "95c2008d-e70f-469e-979c-e769075e1cfc",
+    "synliga": 8,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1tujue9",
+        "betyg": 4,
+        "datum": "2025-02-26",
+        "sprak": "DE",
+        "foton": 0,
+        "text": "Ist dieses kleine Sofa. Bin sehr positiv überrascht von der schnellen Lieferung und der Qualität. Hab gleich ein zweites bestellt."
+      },
+      {
+        "id": "gen-15610wa",
+        "betyg": 4,
+        "datum": "2025-02-26",
+        "sprak": "DE",
+        "foton": 0,
+        "text": "Le canapé est montable facilement. Belle couleur mais un peu clair"
+      }
+    ]
+  },
+  "14fb0f98": {
+    "productId": "14fb0f98-7b44-4396-9cca-2438cc40cb72",
+    "synliga": 1,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "b5ba12b8": {
+    "productId": "b5ba12b8-7b0f-416e-8077-15785ec32f85",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "b568e33f": {
+    "productId": "b568e33f-1d2f-4508-83d3-4f8e0c76b609",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "0a263fdb": {
+    "productId": "0a263fdb-d8cf-48aa-bad8-8dbbc4c92597",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "615e7b54": {
+    "productId": "615e7b54-9a7b-4f42-b955-70d42a655127",
+    "synliga": 5,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "1f0a1cbd": {
+    "productId": "1f0a1cbd-eeb5-4acb-86ba-97bfb93c658e",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
