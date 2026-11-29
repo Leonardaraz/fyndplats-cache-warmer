@@ -158,7 +158,8 @@
    "kat": [
     "Hem & Inredning",
     "Möbler",
-    "Fåtöljer"
+    "Fåtöljer",
+    "Uppresningsfåtöljer"
    ],
    "sku": "FP-uppresningsfatolj-liggfunktion",
    "variantId": "e3058d3a-c06f-407c-86ff-c62da9f0afd9",
@@ -238,6 +239,7 @@
     "Hem & Inredning",
     "Möbler",
     "Fåtöljer",
+    "Uppresningsfåtöljer",
     "Massagestolar"
    ],
    "sku": "FP-uppresningsfatolj-massage-frotte",
