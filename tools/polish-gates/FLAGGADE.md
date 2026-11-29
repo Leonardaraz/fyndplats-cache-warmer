@@ -7176,3 +7176,57 @@ beslut — se den samlade frågan om detta.
 (290) **T113 (2026-11-04): rosenträdets adress utan `2-pack` (Leonards *"3 fixa"*).** Värden `9eec6413` bytte adress från `konstgjorda-rosentrad-vita-rosor-kruka-2-pack-90-cm` till `konstgjorda-rosentrad-vita-rosor-kruka-90-cm` (ledig, ingen annan produkt bar den). Gjort som en liten runda med bara värden (`runda-t113-rosentrad-adress`: T112-rundans filer filtrerade till kortet, en enda ändring i `slugs.txt`, alla grindar rena, plan `3567ca2b…`), enligt runbookens regel för ändrad publicerad slug. (1) **Ordningen:** torr 18:19 UTC (1 av 1 i alla steg); 301 från den gamla adressen skriven FÖRE skrivningen med `force` (18:30, utanför synkfönstret, återläst i Wix Data); skriv 18:33–18:34 (text, media, kategorier och SKU ok, variantbilderna rättade på 1 sida utan avvikelser, 1 av 1 helt verifierad och stämplad, recensioner fel 0); därefter givarens 301 (`konstgjord-stamros-vita-rosor-kruka`) flyttad till den nya adressen med `?variant=42aed61e-…` i normalt läge, så att ingen kedja av två 308:or uppstår. Av 566 rader i `FyndplatsRedirects` var det den enda som pekade på den gamla adressen (hela samlingen lästes ur Wix Data, eftersom workflowens listläge bara tar de 200 senaste). (2) **Återläst i Wix:** slugen ny (revision 12 → 15), galleriet (9 bilder, samma ordning), länkarna (`2 träd` plats 1–2, `1 träd` plats 5–8; **mediasteget och variantbilderna rörde dem inte**), varianternas bilder, SKU:erna, priserna (979 och 599 kr) och lagret oförändrade, och ingen produkt har den gamla slugen. (3) **Live 18:36:** nya adressen svarar 200 (canonical, `og:url` och JSON-LD bär den nya); gamla adressen 308 till den nya; givarens adress 308 rakt till `…-90-cm?variant=42aed61e-…` (butikens cache serverade först den gamla 308:an en kort stund); `live-bilder.mjs`: `2 träd` 5 bilder, `1 träd` 7, 9 unika, som före bytet. (4) **Att veta:** butikens cachade lista *Liknande produkter* på sidan listade sidan själv under den gamla adressen (länken ger 308 till sidan) tills listorna räknas om. Runbooken har fått en kort beskrivning av hur en publicerad slug byts (`docs/polish/runbook/05-skriv-texten.md`). T112-rundans `slugs.txt` bär fortfarande den gamla adressen: kör inte om den rundans plan.
 
 (291) **fargtillagg-26 (2026-11-04): Mercedes Rosa får fyra rena bilder (Leonards *"04. Fixa"*).** Rosa på `88140d98` hade två egna bilder (tre i vyn med måttbilden) mot fem eller sex hos de andra färgerna. Feedens position 1–10 för Rosas artikel hämtades (`aosom-fargtillagg`, `kandidater`, skarp 18:38 UTC utanför synkfönstret: 10 uppladdade, noll missar) och granskades med OCR-förgranskning (`ocr-yta.py`) och sedan med ögat i full upplösning (`tools/polish-assets/fargtillagg-26/granskning.tsv`). Valda: position 2 (barn i bilen på en gångväg i en park), 10 (bilen med skjutstång och solskydd vid en häck), 8 (ratten) och 9 (ett hjul). Strukna: 1 är samma studiofoto som färgens befintliga huvudbild (dubblett), 3 en måttbild med tysk text, 4 en närbild med en stor tysk rubrik över nedre tredjedelen och 5–7 kollage med tyska rubriker och bildtexter. `plan` (18:42: galleri 16 → 20, ett val, alla fyra källor matchar färgens artikel) och `skriv` (planens sha `c0c1d51d…`, 18:43 UTC, utanför synkfönstret): galleri 16 → 20, länkar skrivna, återläst, variantbilderna rättade (3 varianter) och kopplingen sparad (4 filer). **Återläst i Wix:** Rosa visar sex egna bilder (plats 14–19) och den gemensamma måttbilden sist (20); Svart 4, Röd 4 och Vit 5 länkade bilder oförändrade; varje färgs variantbild är dess första bild (plats 1, 5, 9 och 14); priserna (1 179, 1 019, 1 369 och 1 399 kr), synligheten och lagret oförändrade (revision 30 → 33). **Live 18:49 UTC (`live-bilder.mjs`):** Rosa 7 bilder i vyn (sex egna och måttbilden), Svart 5, Röd 5 och Vit 6, 20 unika bilder, varje färg börjar på sin egen bild; mätt direkt efter skrivningen (18:43) låg den gamla vyn kvar i butikens cache (Rosa 3). (1) **Position 2 bär en svag genomskinlig gnistersymbol nere till vänster** (troligen en AI-generators märke), samma som Vits publicerade miljöbild från feeden; bilden följer sidans praxis, men vill Leonard ha bort sådana bilder gäller det alla sidor med en miljöbild ur feeden. (2) Position 1 och 3–7 ligger kvar i Media Manager (ingenting raderas). (3) **Ingen av feedens bilder fanns på sidan** (`okanda_kallor 3`: de tre bilderna i vyn hade ingen känd källa, eftersom färgen kom med en ommappad AliExpress-sida). Av feedens tio bilder var fyra rena och nya för sidan (2, 8, 9 och 10), en var en dubblett av huvudbilden (1) och fem bar tysk text (3–7).
+
+## Aosom-utkasten 24–28 nov: de som hoppades över i N342–N355 (2026-11-29)
+
+170 dolda Aosom-utkast skapades 2026-11-24…28. Rundorna N342–N355 polerade och publicerade 92 av dem (se commit-
+meddelandena). De 78 nedan är orörda utkast som inte publicerades, och skälen skiljer sig åt. Rör dem inte utan
+att läsa raden. Ingenting är raderat, och inget Aosom-artikelnummer står här.
+
+**Syskon till en publicerad sida (hör till sammanslagningsflödet som färg- eller storleksval, inte egna sidor):**
+- `d45e6ec5` (renen, 25,5 × 19,5 × 52): färgsyskon (röd) till publicerade `f675c117` (grå), samma form och mått.
+- `0617ba01` (skoskåp 30 par, svart högglans): färgsyskon till publicerade `fa508fd3` (vit).
+- `4f500e70` (vattenkokare 1,7 L): samma mått som publicerade `acc9ab97`.
+- `688f81db` (4-skivors brödrost): matchar publicerade `2b27c2a4` (grå, vågmönster), färgsyskon.
+- `4cec2aff`, `0325796c`, `d9c819c2`, `4f61fb4b`, `bfa83602` (balanscykel): samma familj som publicerade `2cf4c918`.
+- `ad45f22a` (minikylskåp 91 L): exakt samma mått som publicerade `e6d2e70b`.
+- `eb60ecee` (oval sittbänk i chenille): nästan samma mått som publicerade `f2957b3f` (linnelook); annat material, så en egen sida kan gå, men bildkontrollen mot `f2957b3f` är inte gjord.
+- `2e64e5b1` (VW): syskon till publicerade `c37e0018`.
+- `98e5812f`: syskon till `179a6ce2` (publicerad i N352).
+- `7e51e49d` (växthus 245): syskon till `9480e62f` (N352).
+- `cf288361` (ekbord): syskon till `123881ed` (N352).
+- `34eb0238` (svart kylskåp): syskon till `197de187` (N352).
+- `6488634a`: syskon till `65baee2b` (N347).
+- `113be84a`: syskon till `49de42ad` (N348).
+- `333bbb71` (bord Ø70): syskon till `4112f2c3` (N348).
+- `0d9b01c1` (grått 2-skivsset): samma mått som ett publicerat matt-svart set.
+- `46e4806e` (gasolgrill med fyra brännare): storleksyskon till `b568e33f` (publicerad i N353).
+- `cfb19109` (julgran 210 cm, 2 445 spetsar): storleksyskon till `083574bd` (publicerad i N354); de två delar feedens bild 4 och 5 byte för byte.
+- `000e0b6e`, `b1c8740e` (ersättningspresenning till trampolin Ø244 respektive Ø366): samma varutyp som den publicerade sidan om kantskydd till studsmatta; hör till en sammanslagning. Bildkandidater hämtades för `000e0b6e` (föräldralösa filer i Media Manager, inget raderat).
+
+**Dubbletter eller syskon enligt måttsvepet (jämförda på mått och namn mot publicerade eller köade sidor, inte ett och ett med ögat):**
+`0e42291e`, `fbc41b51`, `ca3fc762`, `8f89d092`, `d6a90422`, `a01e994f`, `7ae0cfc4`, `edd8d79d`, `28f60173`, `c0080beb`,
+`5d642c57`, `97198572`, `483a6a8c` och `a6424b28` (datorbord), `f20aa188` (hörnsoffa), `a30910fc` och `f16687c0` (golvlampa med
+hyllor), `0bfc89a7` och `4f377ba0` (2-sitssoffa), `d648b0d4` och `d93a3a7b` (matbord 70 × 70). Kolla varje par innan en sida byggs.
+
+**Elektrisk massage mot kroppen, hålls tills Leonard bestämt:** `da4a48db`, `f894c97c`, `ac62dd6b`, `4716003a`, `1f0a1cbd`, `f3aae4ab`,
+`f5acb491`, `6abacbda` (massagestolar), och kontorsstolen med vibrationsmassage `9996ea67`.
+
+**För få rena bilder (kravet är fem; bildkandidater ur feedens position 4–7 och 10 är hämtade där det gick):**
+- `90feb6df` (stolpstöd): bara fyra rena bilder.
+- `2953c4db` (kattgrind 180): bildkandidater svarar HINDER `utan_artikel`, tre rena bilder.
+- `8849f05b` (uppblåsbar hoppborg med raketer): bara fyra rena bilder, fem av tio i feeden bär tysk text. Bildkandidater hämtades (föräldralösa filer).
+- `e655466d` (två matstolar i chenille, cremevita): fyra rena bilder (1, 2, 3 och feedens 10); bild 4 och 5 och feedens 4–7 bär tysk text. Hör ihop med `a4183821` men har andra mått, så den är en egen sida när en femte ren bild finns.
+- `28023f6b` (julgran, 1 660 spetsar, 100 × 180 cm): fyra rena bilder, bild 4 och 5 och feedens 4–7 bär tysk text.
+- `a34b34b6` (flockad julgran, 1 815 spetsar): tre rena bilder; måttbilden bär tyska ordet "Breite Form".
+- `496d6321` (julgran, 1 050 spetsar): fyra olika rena bilder, för feedens position 10 är samma rum och vinkel som bild 2.
+
+**Tunt lager (saldo under 4):** `8b0b8e65` (2), `eeb5d794` (3), `72fc1f85` (3), `706a662a` (0), `d793b134` (0), `6a06645c` (0),
+`17493da7` (0), `18cad136` (0), `4215eb27` (0), `97b060aa` (0), `399ade3b` (0), `4403b71c` (1), `edd8d79d` (0, och syskon enligt ovan).
+
+**Övriga skäl:**
+- `d1833d18` (L-skrivbord): uppgiften "AC 125 V" i ingående el är fel nätspänning för Sverige, så frågan går till Leonard. Polera inte.
+- `70bd03ef` (hamsterbur): djurboende, SJVFS-frågan är inte prövad.
+- `43c3126e` (smart fågelmatare): påståenden som hänger på leverantörens app och molntjänst.
+- `1cf9757a` (ersättningspresenning till växthus): extrabilderna bär tysk eller engelsk text, och källan pekar ut en växthusmodell med artikelnummer som inte får skrivas ut.
+- `8ddbec86` (upphöjd odlingslåda): utkastet gick inte att läsa (404) när det skulle hämtas, och det har inte kontrollerats vad som hände.
