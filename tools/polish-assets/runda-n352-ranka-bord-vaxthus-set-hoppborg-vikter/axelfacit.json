@@ -1,0 +1,53 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "123881ed": {
+  "tyska": "120B x 80T x 75H cm (nicht ausgezogen), 160B x 80T x 75H cm (ausgezogen)",
+  "svenska": "120-160 x 80 x 75 cm",
+  "bokstaver": "BTHBTH",
+  "djup": 80,
+  "hojd": 75,
+  "bredd": 120
+ },
+ "179a6ce2": {
+  "tyska": "64L x 28B x 120H cm",
+  "svenska": "64L x 28B x 120H cm",
+  "bokstaver": "LBH",
+  "hojd": 120,
+  "bredd": 64,
+  "djup": 28
+ },
+ "197de187": {
+  "tyska": "45,5B x 50T x 86,5H cm",
+  "svenska": "45.5 x 50 x 86.5 cm",
+  "bokstaver": "BTH",
+  "djup": 50,
+  "hojd": 86.5,
+  "bredd": 45.5
+ },
+ "328dc88c": {
+  "tyska": "",
+  "svenska": "L66 x B47 x H4,2 cm",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Maße pro Stück: L66 x B47 x H4,2 cm"
+ },
+ "6311ca2a": {
+  "tyska": "",
+  "svenska": "24,1L x 19,5B x 23,2H cm",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Wasserkocher Abmessungen: 24,1L x 19,5B x 23,2H cm (mit Basis), 24,1L x 19,5B x 21,7H cm (ohne Basis) | ✔ Toaster Abmessungen: 29,2L x 27,5B x 18,9H cm | ✔ Größe jedes Schlitzes: 13,5L x 3,5B x 13,5H cm | ✔ Maximale Größe für Brot: 12L x 12B x 1,5T cm | ✔ Wasserkocher Kapazität: 1,7 L"
+ },
+ "9480e62f": {
+  "tyska": "350L x 200B x 200H cm",
+  "svenska": "L350 x B200 x H200 cm",
+  "bokstaver": "LBH",
+  "hojd": 200,
+  "bredd": 350,
+  "djup": 200
+ },
+ "d5c16d17": {
+  "tyska": "390L x 300B x 197H cm",
+  "svenska": "390 x 300 x 197 cm",
+  "bokstaver": "LBH",
+  "hojd": 197,
+  "bredd": 390,
+  "djup": 300
+ }
+}
