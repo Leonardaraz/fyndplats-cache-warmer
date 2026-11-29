@@ -7177,10 +7177,10 @@ beslut — se den samlade frågan om detta.
 
 (291) **fargtillagg-26 (2026-11-04): Mercedes Rosa får fyra rena bilder (Leonards *"04. Fixa"*).** Rosa på `88140d98` hade två egna bilder (tre i vyn med måttbilden) mot fem eller sex hos de andra färgerna. Feedens position 1–10 för Rosas artikel hämtades (`aosom-fargtillagg`, `kandidater`, skarp 18:38 UTC utanför synkfönstret: 10 uppladdade, noll missar) och granskades med OCR-förgranskning (`ocr-yta.py`) och sedan med ögat i full upplösning (`tools/polish-assets/fargtillagg-26/granskning.tsv`). Valda: position 2 (barn i bilen på en gångväg i en park), 10 (bilen med skjutstång och solskydd vid en häck), 8 (ratten) och 9 (ett hjul). Strukna: 1 är samma studiofoto som färgens befintliga huvudbild (dubblett), 3 en måttbild med tysk text, 4 en närbild med en stor tysk rubrik över nedre tredjedelen och 5–7 kollage med tyska rubriker och bildtexter. `plan` (18:42: galleri 16 → 20, ett val, alla fyra källor matchar färgens artikel) och `skriv` (planens sha `c0c1d51d…`, 18:43 UTC, utanför synkfönstret): galleri 16 → 20, länkar skrivna, återläst, variantbilderna rättade (3 varianter) och kopplingen sparad (4 filer). **Återläst i Wix:** Rosa visar sex egna bilder (plats 14–19) och den gemensamma måttbilden sist (20); Svart 4, Röd 4 och Vit 5 länkade bilder oförändrade; varje färgs variantbild är dess första bild (plats 1, 5, 9 och 14); priserna (1 179, 1 019, 1 369 och 1 399 kr), synligheten och lagret oförändrade (revision 30 → 33). **Live 18:49 UTC (`live-bilder.mjs`):** Rosa 7 bilder i vyn (sex egna och måttbilden), Svart 5, Röd 5 och Vit 6, 20 unika bilder, varje färg börjar på sin egen bild; mätt direkt efter skrivningen (18:43) låg den gamla vyn kvar i butikens cache (Rosa 3). (1) **Position 2 bär en svag genomskinlig gnistersymbol nere till vänster** (troligen en AI-generators märke), samma som Vits publicerade miljöbild från feeden; bilden följer sidans praxis, men vill Leonard ha bort sådana bilder gäller det alla sidor med en miljöbild ur feeden. (2) Position 1 och 3–7 ligger kvar i Media Manager (ingenting raderas). (3) **Ingen av feedens bilder fanns på sidan** (`okanda_kallor 3`: de tre bilderna i vyn hade ingen känd källa, eftersom färgen kom med en ommappad AliExpress-sida). Av feedens tio bilder var fyra rena och nya för sidan (2, 8, 9 och 10), en var en dubblett av huvudbilden (1) och fem bar tysk text (3–7).
 
-## Aosom-utkasten 24–28 nov: de som hoppades över i N342–N355 (2026-11-29)
+## Aosom-utkasten 24–28 nov: de som hoppades över i N342–N356 (2026-11-29)
 
-170 dolda Aosom-utkast skapades 2026-11-24…28. Rundorna N342–N355 polerade och publicerade 92 av dem (se commit-
-meddelandena). De 78 nedan är orörda utkast som inte publicerades, och skälen skiljer sig åt. Rör dem inte utan
+170 dolda Aosom-utkast skapades 2026-11-24…28. Rundorna N342–N356 polerade och publicerade 94 av dem (se commit-
+meddelandena). De 76 nedan är orörda utkast som inte publicerades, och skälen skiljer sig åt. Rör dem inte utan
 att läsa raden. Ingenting är raderat, och inget Aosom-artikelnummer står här.
 
 **Syskon till en publicerad sida (hör till sammanslagningsflödet som färg- eller storleksval, inte egna sidor):**
@@ -7190,8 +7190,11 @@ att läsa raden. Ingenting är raderat, och inget Aosom-artikelnummer står här
 - `688f81db` (4-skivors brödrost): matchar publicerade `2b27c2a4` (grå, vågmönster), färgsyskon.
 - `4cec2aff`, `0325796c`, `d9c819c2`, `4f61fb4b`, `bfa83602` (balanscykel): samma familj som publicerade `2cf4c918`.
 - `ad45f22a` (minikylskåp 91 L): exakt samma mått som publicerade `e6d2e70b`.
-- `eb60ecee` (oval sittbänk i chenille): nästan samma mått som publicerade `f2957b3f` (linnelook); annat material, så en egen sida kan gå, men bildkontrollen mot `f2957b3f` är inte gjord.
 - `2e64e5b1` (VW): syskon till publicerade `c37e0018`.
+- `4f377ba0` (tvåsitssoffa 117 cm i rosa manchesterlook): syskon till publicerade `95c2008d`; samma mått, och bild 3 är samma foto som `95c2008d` bild 19 (bilddubblettgrinden, 0,015).
+- `d6a90422` (växthus 190 × 252 × 201 cm): publicerade `premiumvaxthus-takfonster-skjutdorr-190x252x201-cm` har samma mått och typ.
+- `7ae0cfc4` (sittbänk med förvaring 102 × 40 × 44, cremevit linnelook): publicerade `forvaringsbank-102-cm-linnelook` är samma mått och typ. Dessutom säger bild 3 tål 220 kg medan källan säger 150 kg.
+- `c0080beb` (dynbox 112 L, 56 × 41 × 50): publicerade `forvaringsbox-tradgard-112l-handtag-hanglasogla` är samma vara.
 - `98e5812f`: syskon till `179a6ce2` (publicerad i N352).
 - `7e51e49d` (växthus 245): syskon till `9480e62f` (N352).
 - `cf288361` (ekbord): syskon till `123881ed` (N352).
@@ -7205,9 +7208,11 @@ att läsa raden. Ingenting är raderat, och inget Aosom-artikelnummer står här
 - `000e0b6e`, `b1c8740e` (ersättningspresenning till trampolin Ø244 respektive Ø366): samma varutyp som den publicerade sidan om kantskydd till studsmatta; hör till en sammanslagning. Bildkandidater hämtades för `000e0b6e` (föräldralösa filer i Media Manager, inget raderat).
 
 **Dubbletter eller syskon enligt måttsvepet (jämförda på mått och namn mot publicerade eller köade sidor, inte ett och ett med ögat):**
-`0e42291e`, `fbc41b51`, `ca3fc762`, `8f89d092`, `d6a90422`, `a01e994f`, `7ae0cfc4`, `edd8d79d`, `28f60173`, `c0080beb`,
-`5d642c57`, `97198572`, `483a6a8c` och `a6424b28` (datorbord), `f20aa188` (hörnsoffa), `a30910fc` och `f16687c0` (golvlampa med
-hyllor), `0bfc89a7` och `4f377ba0` (2-sitssoffa), `d648b0d4` och `d93a3a7b` (matbord 70 × 70). Kolla varje par innan en sida byggs.
+`0e42291e` (matchar publicerade `45822d9c`), `fbc41b51` (`c4981165`), `ca3fc762` (`ad49c6d5`), `8f89d092` (`640620af`), `a01e994f` (`cc3846b8`),
+`edd8d79d`, `28f60173` (`79b4295e`), `97198572` (`272d57f6`), `483a6a8c` och `a6424b28` (datorbord 140 × 48 × 74,2 cm; publicerade
+`datorbord-vitt-atta-tyglador-stalram-x-stod` är samma vara), `f20aa188` (hörnsoffa, `fe56b0e6`), `a30910fc` och `f16687c0` (golvlampa med
+hyllor, publicerade `fd221e07` m.fl.), `d648b0d4` och `d93a3a7b` (matbord 70 × 70, `f5a39919`). Träffarna är jämförda på mått, namn och
+slugs; bildjämförelse är gjord bara för `4f377ba0` ovan.
 
 **Elektrisk massage mot kroppen, hålls tills Leonard bestämt:** `da4a48db`, `f894c97c`, `ac62dd6b`, `4716003a`, `1f0a1cbd`, `f3aae4ab`,
 `f5acb491`, `6abacbda` (massagestolar), och kontorsstolen med vibrationsmassage `9996ea67`.
@@ -7226,7 +7231,7 @@ hyllor), `0bfc89a7` och `4f377ba0` (2-sitssoffa), `d648b0d4` och `d93a3a7b` (mat
 
 **Övriga skäl:**
 - `d1833d18` (L-skrivbord): uppgiften "AC 125 V" i ingående el är fel nätspänning för Sverige, så frågan går till Leonard. Polera inte.
-- `70bd03ef` (hamsterbur): djurboende, SJVFS-frågan är inte prövad.
+- `70bd03ef` (hamsterbur) och `5d642c57` (fågelbur i vintagedesign): djurboende, SJVFS-frågan är inte prövad.
 - `43c3126e` (smart fågelmatare): påståenden som hänger på leverantörens app och molntjänst.
 - `1cf9757a` (ersättningspresenning till växthus): extrabilderna bär tysk eller engelsk text, och källan pekar ut en växthusmodell med artikelnummer som inte får skrivas ut.
 - `8ddbec86` (upphöjd odlingslåda): utkastet gick inte att läsa (404) när det skulle hämtas, och det har inte kontrollerats vad som hände.
