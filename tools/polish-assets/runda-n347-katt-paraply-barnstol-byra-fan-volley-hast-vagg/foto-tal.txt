@@ -1,0 +1,6 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i den tyska källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+072fadcb 30 de tre mindre lådorna i övre raden är 30 cm breda, avläst på måttbilden (bild 3)
+072fadcb 3 tre mindre lådor ovanpå två större, räknat på produktfotot (bild 1)
+34a12004 228 höjdläge avläst på måttbilden (bild 3)
+34a12004 238 höjdläge avläst på måttbilden (bild 3)
