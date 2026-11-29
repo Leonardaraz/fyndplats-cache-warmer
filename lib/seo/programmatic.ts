@@ -440,7 +440,10 @@ type TierCore = {
   price: number;
   path: string;
   seed: number;
+  /** Korten som står på sidan: de MAX_TIER_LIST första i `alla`. */
   products: Product[];
+  /** Hela listan i sidans ordning. Resten hämtar "Visa fler" (resolvePriceTierList). */
+  alla: Product[];
   minPrice: string;
   intro: string[];
   bodyWords: number;
@@ -448,19 +451,26 @@ type TierCore = {
 
 function tierCore(products: Product[], collections: Collection[], cat: Collection, price: number): TierCore | null {
   const inCat = productsInCategory(products, collections, cat).filter((p) => p.priceNum > 0 && p.priceNum <= price);
-  const list = dedupeProducts([...inCat].sort((a, b) => b.imageScore - a.imageScore || a.priceNum - b.priceNum)).slice(0, MAX_TIER_LIST);
+  // Leonard 2026-11-29: "Alla kategorier med under 1000 kr kategori måste ha en
+  // visa mer knapp så man kan bläddra mellan alla produkter under 1000 kr och
+  // inte bara första biten". Sidan bär de första korten; hela listan står i
+  // samma ordning, så att knappen fortsätter där sidan slutar.
+  const alla = dedupeProducts([...inCat].sort((a, b) => b.imageScore - a.imageScore || a.priceNum - b.priceNum));
+  const list = alla.slice(0, MAX_TIER_LIST);
   if (list.length < MIN_PRODUCTS) return null;
 
   const path = `/under-${price}-kr/${cat.slug}`;
   const seed = T.hashSeed(path);
-  const minPrice = fmtKr(Math.min(...list.map((p) => p.priceNum)));
-  const intro = T.priceTierIntro({ categoryName: cat.name, price, count: list.length, minPrice, seed });
+  // Antalet och lägsta priset gäller hela listan: med "Visa fler" når besökaren
+  // alla, och texten ska inte säga 24 när knappen säger att det finns fler.
+  const minPrice = fmtKr(Math.min(...alla.map((p) => p.priceNum)));
+  const intro = T.priceTierIntro({ categoryName: cat.name, price, count: alla.length, minPrice, seed });
   const bodyWords = wordCount(intro) + listWords(list);
   // Samma ordkrav som alla andra mönster — INGEN bypass för långa produktlistor.
   // En lista med ≥6 produkter men tunn brödtext är fortfarande thin content
   // i Googles ögon och ska 404:a + falla ur sitemap.
   if (bodyWords < MIN_BODY_WORDS) return null;
-  return { cat, price, path, seed, products: list, minPrice, intro, bodyWords };
+  return { cat, price, path, seed, products: list, alla, minPrice, intro, bodyWords };
 }
 
 export const getValidPriceTierParams = cache(async (): Promise<{ price: number; categorySlug: string }[]> => {
@@ -523,7 +533,7 @@ export const resolvePriceTier = cache(async (price: number, categorySlug: string
     price,
     h1: T.priceTierH1(cat.name, price, core.seed),
     metaTitle: T.priceTierMetaTitle(cat.name, price, core.seed),
-    metaDescription: T.priceTierMetaDesc(cat.name, price, core.products.length, core.seed),
+    metaDescription: T.priceTierMetaDesc(cat.name, price, core.alla.length, core.seed),
     intro: core.intro,
     minPrice: core.minPrice,
     products: core.products,
@@ -531,6 +541,23 @@ export const resolvePriceTier = cache(async (price: number, categorySlug: string
     schemas,
     bodyWords: core.bodyWords,
   };
+});
+
+/** Så många kort står redan på en kategorisida under ett pris (Pattern 2). */
+export const PRIS_TIER_PA_SIDAN = MAX_TIER_LIST;
+
+/**
+ * Hela listan för /under-{pris}-kr/{kategori}, i sidans ordning, eller null när
+ * sidan inte finns. "Visa fler" (components/pris-fler.tsx) hämtar resten härifrån
+ * via /api/pris-lista. Samma tierCore som sidan, sitemapen och resolvePriceTier,
+ * så listan börjar alltid med sidans egna kort.
+ */
+export const resolvePriceTierList = cache(async (price: number, categorySlug: string): Promise<Product[] | null> => {
+  if (!PRICE_TIERS.includes(price as (typeof PRICE_TIERS)[number])) return null;
+  const [products, collections] = await Promise.all([getHelaKatalogen(), getCollections()]);
+  const cat = collections.find((c) => c.slug === categorySlug);
+  if (!cat) return null;
+  return tierCore(products, collections, cat, price)?.alla ?? null;
 });
 
 // ─────────────────────────────────────────────────────────────────────────────

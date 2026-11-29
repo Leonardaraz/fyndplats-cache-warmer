@@ -11,11 +11,12 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { pageMeta } from "../lib/seo";
-import { getValidPriceTierParams, resolvePriceTier } from "../lib/seo/programmatic";
+import { getValidPriceTierParams, resolvePriceTier, resolvePriceTierList } from "../lib/seo/programmatic";
 import { ProductCard } from "./productcard";
 import { attachRatings } from "../lib/review-aggregates";
 import { kategoriIMening } from "../lib/kategori-i-mening";
 import { ProgSchemas, ProgHero, ProgCrossLinks } from "./programmatic";
+import { PrisFler } from "./pris-fler";
 
 export async function priceTierStaticParams(price: number): Promise<{ category: string }[]> {
   const params = await getValidPriceTierParams();
@@ -51,6 +52,10 @@ export async function PriceTierPage({ price, category }: { price: number; catego
   if (!view) redirect(`/kategori/${category}`);
 
   const produkter = await attachRatings(view.products);
+  // "Visa fler" (Leonard 2026-11-29): så många varor till finns under priset i
+  // kategorin. Knappen hämtar dem 48 i taget (components/pris-fler.tsx).
+  const helaListan = await resolvePriceTierList(price, category);
+  const flerKvar = Math.max(0, (helaListan?.length ?? 0) - produkter.length);
 
   return (
     <>
@@ -72,6 +77,7 @@ export async function PriceTierPage({ price, category }: { price: number; catego
             {produkter.map((p) => (
               <ProductCard p={p} key={p.slug} tvaKolumner />
             ))}
+            {flerKvar > 0 && <PrisFler pris={price} kategori={view.categorySlug} kvar={flerKvar} />}
           </div>
         </div>
       </section>

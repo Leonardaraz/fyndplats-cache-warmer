@@ -918,6 +918,9 @@ h1,h2,h3{text-wrap:balance}
 .loadmore:hover{background:var(--ink);color:#fff}
 .loadmore:disabled{opacity:.6;cursor:progress;background:none;color:var(--ink)}
 .loadmore-rem{font-weight:500;opacity:.7}
+/* "Visa fler" inne i ett produktrutnät (components/pris-fler.tsx) står på en egen
+   rad över hela bredden, på prisöversikterna och på kategorisidorna under ett pris. */
+.prodgrid>.p2-fler{grid-column:1/-1;margin-top:8px}
 
 .why{background:var(--warm)}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
