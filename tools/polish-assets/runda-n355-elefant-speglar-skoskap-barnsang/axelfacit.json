@@ -1,0 +1,35 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "1488453c": {
+  "tyska": "100x35x87,5 cm (B x T x H)",
+  "svenska": "100x35x87.5 cm",
+  "bokstaver": "BTH",
+  "djup": 35,
+  "hojd": 87.5,
+  "bredd": 100
+ },
+ "2d2ceeb1": {
+  "tyska": "42B x 40H cm (groß), 33B x 31H cm (mittel), 27,5B x 26,5H cm (klein)",
+  "svenska": "42 x 1,5 x 40 cm",
+  "bokstaver": "BHBHBH",
+  "hojd": 40,
+  "bredd": 42,
+  "djup": 33
+ },
+ "9d3850bb": {
+  "tyska": "217L x 94,5B x 140H cm",
+  "svenska": "217L x 94,5B x 140H cm",
+  "bokstaver": "LBH",
+  "hojd": 140,
+  "bredd": 217,
+  "djup": 94.5
+ },
+ "aed3100d": {
+  "tyska": "64L x 33B x 50H cm",
+  "svenska": "64 x 33 x 50 cm",
+  "bokstaver": "LBH",
+  "hojd": 50,
+  "bredd": 64,
+  "djup": 33
+ }
+}
