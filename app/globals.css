@@ -3134,9 +3134,13 @@ body:has(.drawer.show) .cookiebar,body:has(.mobilemenu.open) .cookiebar{visibili
    Med ram gick korten ut till 12 px från kanten. En platta utan ram ska
    linjera med rubriken och verktygsraden ovanför, så rutnätet håller sig
    inom containern (26 px): plattorna är 164 px breda på en iPhone, som på
-   startsidan. Bildernas `sizes` följer med (ProductCard tvaKolumner). */
+   startsidan. Bildernas `sizes` följer med (ProductCard tvaKolumner).
+   minmax(0,1fr): kolumnerna är alltid lika breda. Med 1fr kunde ett kort
+   vars innehåll inte går att bryta göra sin kolumn bredare än halva
+   rutnätet, och kortet bredvid sköt ut förbi skärmens kant (/rea vid
+   320 px, mätt 2026-11-29: kolumnerna 162 och 139 px i 276 px). */
 @media(max-width:540px){
-  .prodgrid.listgrid{grid-template-columns:repeat(2,1fr);gap:24px 12px}
+  .prodgrid.listgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
   .listgrid .prod .pbody{padding:10px 2px 0}
 }
 @media(max-width:880px){.prod .pprice{font-size:var(--text-base)}}

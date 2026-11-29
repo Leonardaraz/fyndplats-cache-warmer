@@ -431,13 +431,13 @@ describe("Cyber Monday-temat byter nattens variabler", () => {
     for (const h of hex(v("--glod-ord"))) assert.ok(kontrast(h, ljusast) >= 3, `#${h}`);
   });
 
-  it("stoftet står stilla på mobilen och vid mindre rörelse", () => {
+  it("gnistorna står stilla på mobilen och vid mindre rörelse, och studions ljus driver inte", () => {
     const mobilen = utan.slice(utan.indexOf("@media(max-width:880px){", a));
-    assert.ok(mobilen.includes(':root[data-tema="cybermonday"] .herogrid::before'));
     assert.match(mobilen, /:root\[data-tema="cybermonday"\] \.hero::after\{animation:none;will-change:auto\}/);
     const lugn = [...utan.slice(a).matchAll(/@media\(prefers-reduced-motion:reduce\)\{([\s\S]*?\})\s*\}/g)].map((m) => m[1]).join("\n");
-    assert.ok(lugn.includes(':root[data-tema="cybermonday"] .herogrid::before'));
     assert.match(lugn, /:root\[data-tema="cybermonday"\] \.hero::after\{animation:none\}/);
+    // Ljuslagret (.herogrid::before) får ingen egen drift i temat: det hade blivit en egen yta på grafikkortet för ingenting.
+    assert.doesNotMatch(utan.slice(a), /:root\[data-tema="cybermonday"\] \.herogrid::before\{[^}]*animation:(?!none)/);
   });
 });
 

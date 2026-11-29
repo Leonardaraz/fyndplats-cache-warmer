@@ -207,7 +207,7 @@ test("bildrutorna: 35 % av galleriets bredd på telefon, 36 % upp till 760 px (.
 
 test("kortet: rutnätets kolumnbredd i varje brytpunkt", () => {
   // .prodgrid.listgrid upp till 540 px: inom sidans marginal, 12 px mellanrum.
-  const listGap = tal(/\.prodgrid\.listgrid\{grid-template-columns:repeat\(2,1fr\);gap:\d+px (\d+)px\}/, ".prodgrid.listgrid gap");
+  const listGap = tal(/\.prodgrid\.listgrid\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\);gap:\d+px (\d+)px\}/, ".prodgrid.listgrid gap");
   for (const vw of [360, 390, 414, 430, 540]) nara(visad(kortSizes(true), vw), (vw - MARGINAL_MOBIL - listGap) / 2, `två kort ${vw}`);
   // Ett kort i full bredd.
   nara(visad(kortSizes(false), 390), 390 - MARGINAL_MOBIL, "ett kort 390");
