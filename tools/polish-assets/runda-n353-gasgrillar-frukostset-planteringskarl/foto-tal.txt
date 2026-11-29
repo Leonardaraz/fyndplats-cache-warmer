@@ -1,0 +1,4 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i den tyska källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+0a263fdb 26 höjd utan ben avläst på måttbilden (bild 3)
+0a263fdb 80 två sammansatta kärl, avläst på måttbilden (bild 3)

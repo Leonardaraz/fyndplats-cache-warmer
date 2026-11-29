@@ -1,0 +1,28 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "0a263fdb": {
+  "tyska": "L40 x B40 x H44 cm(1*Hochbeete)",
+  "svenska": "4-teilig",
+  "bokstaver": "LBH",
+  "hojd": 44,
+  "bredd": 40,
+  "djup": 40
+ },
+ "b568e33f": {
+  "tyska": "44B x 44,5T x 19H cm",
+  "svenska": "44L x 44,5B x 19H cm",
+  "bokstaver": "BTH",
+  "djup": 44.5,
+  "hojd": 19,
+  "bredd": 44
+ },
+ "cf92bc3e": {
+  "tyska": "23,5L x 16B x 24,4H cm",
+  "svenska": "23,5 x 16 x 24,4 cm",
+  "axelkalla": "tyska raden 'Wasserkocher' (etiketten bar ett bestämningsord)",
+  "bokstaver": "LBH",
+  "hojd": 24.4,
+  "bredd": 23.5,
+  "djup": 16
+ }
+}
