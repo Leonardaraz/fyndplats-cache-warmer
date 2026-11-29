@@ -93,8 +93,10 @@ export function filmStillbild(film: Fyndfilm, bredd: number): string {
 /**
  * Filen för skärmen som spelar utan ljud: den minsta som räcker för
  * `behovPx` bildpunkter i bredd, men aldrig 1080p. Skärmen är 96–250 px bred,
- * och behovet räknas med högst dubbel pixeltäthet: en telefon får 360p
- * (1,5 MB), en dator med vanlig skärm 480p och en med tät skärm 720p.
+ * och behovet räknas med högst dubbel pixeltäthet: studion på en telefon får
+ * 360p (1,5 MB), startsidans band på en telefon 480p (2,0 MB, skärmen är
+ * 96–128 px sedan 2026-11-29), en dator med vanlig skärm 480p och en med tät
+ * skärm 480p i bandet och 720p i studion.
  */
 export function skarmKalla(kallor: readonly VideoKalla[], behovPx: number): VideoKalla | null {
   const inom = [...kallor].filter((k) => k.bredd <= SKARM_MAX_BREDD).sort((a, b) => a.bredd - b.bredd);

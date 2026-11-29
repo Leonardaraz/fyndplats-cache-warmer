@@ -138,6 +138,6 @@ describe("rader som rullar i sidled", () => {
   });
 
   it("genvägarnas rad sträcker sig över hela bredden, så att den rullar i stället för att bredda sidan", () => {
-    assert.match(css, /\.butik2 \.b2-genvagar\{[^}]*align-self:stretch;margin-inline:-26px/);
+    assert.match(css, /\.butik2 \.b2-genvagar\{[^}]*align-self:stretch;margin-inline:calc\(-1\*var\(--sidkant\)\)/);
   });
 });

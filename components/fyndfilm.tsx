@@ -49,7 +49,7 @@ type Lage = "band" | "studio";
 
 /** Skärmens bredd i CSS-pixlar per läge och skärmbredd. Måste stämma med fyndfilm.module.css. */
 const SIZES: Record<Lage, string> = {
-  band: "(max-width: 600px) 92px, 118px",
+  band: "(max-width: 600px) 32vw, 134px",
   studio: "(max-width: 600px) 96px, (max-width: 900px) 150px, 236px",
 };
 

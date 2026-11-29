@@ -165,7 +165,14 @@ button,input,select,textarea{font-family:inherit}
 img{display:block;max-width:100%}
 /* Branded textmarkering (i stället för default-blå) — liten premium-detalj. */
 ::selection{background:var(--peach);color:var(--ink)}
-.container{max-width:1180px;margin:0 auto;padding:0 26px}
+/* Sidans kant: 26 px, och 16 px på en telefon (Leonard 2026-11-29: "på min
+   skärm på iphone 16 så finns det en del dö yta till vänster och höger").
+   Raderna som rullar i sidled kant i kant med skärmen tar samma variabel,
+   så att de aldrig sticker ut förbi kanten när den ändras, och
+   lib/bild-sizes.ts räknar bildernas bredder ur samma två tal. */
+:root{--sidkant:26px}
+@media(max-width:600px){:root{--sidkant:16px}}
+.container{max-width:1180px;margin:0 auto;padding:0 var(--sidkant)}
 
 /* ── Natten: butikens mörka ton (Leonard 2026-11-16) ─────────────────────
    Singles Week-temat (app/sasongstema.css) var natt med glöd, och Leonard
@@ -922,7 +929,7 @@ h1,h2,h3{text-wrap:balance}
 .card p{font-size:var(--text-sm);color:var(--soft);line-height:1.6}
 
 .band{background:linear-gradient(120deg,var(--orange-fill),#9E320A);color:#fff;border-radius:var(--r-lg);padding:48px 40px;text-align:center}
-.bandwrap{max-width:1180px;margin:0 auto;padding:0 26px}
+.bandwrap{max-width:1180px;margin:0 auto;padding:0 var(--sidkant)}
 .band h2{font-family:var(--font-display),Georgia,serif;font-size:clamp(26px,3.4vw,38px);font-weight:600;letter-spacing:-.015em;margin-bottom:10px}
 .band p{opacity:.92;font-size:var(--text-base);margin-bottom:24px}
 .band .btn-white{background:#fff;color:var(--brand);font-weight:700;padding:14px 30px;border-radius:var(--r-md);display:inline-block}
@@ -1811,6 +1818,10 @@ html[data-mp] .mp-plats:empty::before{content:"";position:absolute;inset:0 0 aut
      margin:0 → första pillens vänsterkant i linje med hero-bilden och titeln. */
   .varswatches{flex-wrap:wrap;padding:4px 0;margin:0}
 }
+/* Med telefonens smalare kant (16 px, --sidkant) är galleriet 20 px bredare.
+   35 % håller rutan på högst 128 px upp till 400 px skärm, så att en iPhone i
+   3x fortfarande hämtar 384w och inte 640w (lib/bild-sizes.ts, TILE_SIZES). */
+@media(max-width:600px){.gtile{flex-basis:35%}}
 
 /* ── Mobil: produkten först (2026-11-10) ─────────────────────────────────────
    69 % av besöken börjar på en produktsida, och 87 % av dem på en telefon
@@ -2249,10 +2260,10 @@ body:has(.drawer.show) .cookiebar,body:has(.mobilemenu.open) .cookiebar{visibili
 @media(max-width:700px){
   /* En rad i sidled, kant i kant med skärmen: chipsen fortsätter under kanten
      och visar att raden går att svepa. Alla syns — ingen "Visa alla" här. */
-  .subnav{display:block;margin:0 -26px 14px} /* 26px = .container */
-  .subnav-label{display:block;padding:0 26px 8px}
+  .subnav{display:block;margin:0 calc(-1*var(--sidkant)) 14px} /* = .container */
+  .subnav-label{display:block;padding:0 var(--sidkant) 8px}
   .subchips{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;
-    -webkit-overflow-scrolling:touch;padding:0 26px 2px;scroll-padding:0 26px}
+    -webkit-overflow-scrolling:touch;padding:0 var(--sidkant) 2px;scroll-padding:0 var(--sidkant)}
   .subchips::-webkit-scrollbar{display:none}
   .subchip{min-height:44px;flex:0 0 auto}
   .subnav:not(.alla) .subchip-mer{display:inline-flex}
@@ -2273,7 +2284,7 @@ body:has(.drawer.show) .cookiebar,body:has(.mobilemenu.open) .cookiebar{visibili
    större än förut. Mellanrubrikerna i löptexten är kvar i sans. */
 .pagehero h1{font-family:var(--font-display),Georgia,serif;font-size:clamp(30px,4.3vw,46px);font-weight:600;letter-spacing:-.02em;line-height:1.1}
 .pagelede{margin:14px auto 0;max-width:60ch;color:var(--soft);font-size:var(--text-base);line-height:1.55}
-.container-narrow{max-width:760px;margin:0 auto;padding:0 26px}
+.container-narrow{max-width:760px;margin:0 auto;padding:0 var(--sidkant)}
 .prose{padding:48px 0 16px}
 .prose h2{font-size:var(--text-xl);font-weight:800;letter-spacing:-.02em;margin:36px 0 12px}
 .prose h3{font-size:var(--text-lg);font-weight:700;margin:26px 0 8px}
@@ -3671,7 +3682,7 @@ body:has(.drawer.show) .cookiebar,body:has(.mobilemenu.open) .cookiebar{visibili
    De 4 px uppe och nere ger plats åt fokusramen, som raden annars klipper. */
 @media(max-width:700px){
   .prog-links-svep{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;
-    -webkit-overflow-scrolling:touch;margin:-4px -26px;padding:4px 26px;scroll-padding:0 26px}
+    -webkit-overflow-scrolling:touch;margin:-4px calc(-1*var(--sidkant));padding:4px var(--sidkant);scroll-padding:0 var(--sidkant)}
   .prog-links-svep::-webkit-scrollbar{display:none}
   .prog-links-svep .prog-link-chip{flex:0 0 auto;white-space:nowrap}
 }
@@ -4096,7 +4107,7 @@ main:has(.a-stage)+footer{margin-top:0}
 
   /* Hur-stegen: en svepbar rad i stället för tre staplade pills */
   .a-stage .a-how{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:8px;
-    margin:18px -22px 4px;padding:2px 22px 8px;scroll-snap-type:x proximity;scrollbar-width:none;scroll-padding-inline:22px}
+    margin:18px calc(4px - var(--sidkant)) 4px;padding:2px calc(var(--sidkant) - 4px) 8px;scroll-snap-type:x proximity;scrollbar-width:none;scroll-padding-inline:calc(var(--sidkant) - 4px)}
   .a-stage .a-how::-webkit-scrollbar{display:none}
   .a-stage .a-how div{flex:0 0 auto;scroll-snap-align:start;font-size:var(--text-xs);padding:8px 12px;white-space:nowrap}
 

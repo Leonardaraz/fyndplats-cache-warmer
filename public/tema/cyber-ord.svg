@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 470 126" role="img" aria-hidden="true">
+<style>use,path{vector-effect:non-scaling-stroke}</style>
+<defs>
+<path id="o" fill-rule="evenodd" d="M12 0 L80 0 L80 20 L27 20 L22 25 L22 75 L27 80 L80 80 L80 100 L12 100 L0 88 L0 12 Z M92 0 L116 0 L134 31 L152 0 L176 0 L145 53 L145 100 L123 100 L123 53 Z M188 0 L254 0 L268 14 L268 38 L259 50 L268 62 L268 86 L254 100 L188 100 ZM210 20 L246 20 L246 40 L210 40 ZM210 60 L246 60 L246 80 L210 80 Z M280 0 L352 0 L352 20 L302 20 L302 40 L342 40 L342 60 L302 60 L302 80 L352 80 L352 100 L280 100 Z M364 0 L430 0 L444 14 L444 46 L432 58 L447 100 L423 100 L410 62 L386 62 L386 100 L364 100 ZM386 20 L422 20 L422 42 L386 42 Z"/>
+<linearGradient id="yta" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100">
+<stop offset="0" stop-color="#2D5BB4"/><stop offset=".42" stop-color="#14205E"/><stop offset="1" stop-color="#0C0A33"/>
+</linearGradient>
+<linearGradient id="glans" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100">
+<stop offset="0" stop-color="#C9FBFF" stop-opacity=".4"/><stop offset=".13" stop-color="#7DEBFF" stop-opacity=".12"/><stop offset=".26" stop-color="#7DEBFF" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="kant" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="460" y2="100">
+<stop offset="0" stop-color="#A5F3FC"/><stop offset=".55" stop-color="#67E8F9"/><stop offset="1" stop-color="#C4B5FD"/>
+</linearGradient>
+<pattern id="rader" width="8" height="5" patternUnits="userSpaceOnUse"><rect width="8" height="1" fill="#67E8F9" fill-opacity=".10"/></pattern>
+</defs>
+<use href="#o" x="8.68" y="13.30" fill="#060821" stroke="#8B5CF6" stroke-opacity=".55" stroke-width="1.2"/><use href="#o" x="8.06" y="12.35" fill="#0A0B2B"/><use href="#o" x="7.44" y="11.40" fill="#0E0D34"/><use href="#o" x="6.82" y="10.45" fill="#12103E"/><use href="#o" x="6.20" y="9.50" fill="#161247"/><use href="#o" x="5.58" y="8.55" fill="#1A1551"/><use href="#o" x="4.96" y="7.60" fill="#1E185B"/><use href="#o" x="4.34" y="6.65" fill="#231A64"/><use href="#o" x="3.72" y="5.70" fill="#271D6E"/><use href="#o" x="3.10" y="4.75" fill="#2B2078"/><use href="#o" x="2.48" y="3.80" fill="#2F2281"/><use href="#o" x="1.86" y="2.85" fill="#33258B"/><use href="#o" x="1.24" y="1.90" fill="#372794"/><use href="#o" x="0.62" y="0.95" fill="#3B2A9E"/>
+<use href="#o" fill="none" stroke="#38BDF8" stroke-opacity=".28" stroke-width="7"/>
+<use href="#o" fill="url(#yta)"/>
+<use href="#o" fill="url(#rader)"/>
+<use href="#o" fill="url(#glans)"/>
+<use href="#o" fill="none" stroke="url(#kant)" stroke-width="1.5"/>
+</svg>

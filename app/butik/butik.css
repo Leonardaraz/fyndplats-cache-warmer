@@ -209,8 +209,8 @@
   .butik2 .b2-fakta li{flex:1 1 0;min-width:0;padding:0 0 0 14px}
   .butik2 .b2-tal{font-size:20px}
   /* Genvägarna som en rad i sidled, som startsidans rader. */
-  .butik2 .b2-genvagar{position:relative;flex-wrap:nowrap;align-self:stretch;margin-inline:-26px;padding:0 26px 2px;
-    overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding-inline:26px}
+  .butik2 .b2-genvagar{position:relative;flex-wrap:nowrap;align-self:stretch;margin-inline:calc(-1*var(--sidkant));padding:0 var(--sidkant) 2px;
+    overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding-inline:var(--sidkant)}
   .butik2 .b2-genvagar::-webkit-scrollbar{display:none}
   .butik2 .sec{padding:44px 0}
   /* Etiketten och länken delar första raden, rubriken får hela bredden under. */
@@ -233,8 +233,8 @@
   .butik2 .b2-register{columns:auto}
   .butik2 .b2-grupp{margin-bottom:22px}
   .butik2 .b2-grupp-rubrik{border-bottom:0;padding-bottom:4px;margin-bottom:6px}
-  .butik2 .b2-grupp-lista{position:relative;display:flex;gap:8px;margin-inline:-26px;padding:2px 26px 4px;overflow-x:auto;
-    scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding-inline:26px}
+  .butik2 .b2-grupp-lista{position:relative;display:flex;gap:8px;margin-inline:calc(-1*var(--sidkant));padding:2px var(--sidkant) 4px;overflow-x:auto;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding-inline:var(--sidkant)}
   .butik2 .b2-grupp-lista::-webkit-scrollbar{display:none}
   .butik2 .b2-grupp-lista li{flex:0 0 auto}
   .butik2 .b2-grupp-lista a{min-height:40px;padding:0 15px;border:1px solid var(--line);border-radius:var(--r-pill);background:#fff;

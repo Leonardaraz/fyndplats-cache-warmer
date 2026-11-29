@@ -110,12 +110,49 @@ describe("Black Week, Black Friday och helgen efter", () => {
     assert.equal(aktivtTema(ms(fredag.till) - 1), "blackfriday"); // fredag 23:59:59
     for (const d of ["28", "29"]) assert.equal(aktivtTema(ms(`2026-11-${d}T11:00:00Z`)), "blackweekend", d);
     assert.equal(aktivtTema(ms(helg.till) - 1), "blackweekend"); // söndag 23:59:59
-    assert.equal(aktivtTema(ms(helg.till)), null); // måndag 30 november 00:00
+    // Måndag 30 november 00:00 tar Cyber Monday vid (Leonard 2026-11-29).
+    assert.equal(aktivtTema(ms(helg.till)), "cybermonday");
     assert.equal(aktivtTema(ms("2027-11-27T11:00:00Z")), null);
   });
 
   it("skriptet sätter samma tema som aktivtTema, minut för minut över alla fyra skiftena", () => {
     for (const mitt of [vecka.fran, vecka.till, fredag.till, helg.till]) {
+      for (let m = -3; m <= 3; m++) {
+        const nu = ms(mitt) + m * 60_000;
+        const vantat = aktivtTema(nu);
+        assert.deepEqual(korSkript(TEMA_SKRIPT, nu), vantat ? { "data-tema": vantat } : {}, `${mitt} ${m} min`);
+      }
+    }
+  });
+});
+
+describe("Cyber Monday", () => {
+  const helg = SASONGSTEMAN.find((t) => t.namn === "blackweekend")!;
+  const cm = SASONGSTEMAN.find((t) => t.namn === "cybermonday")!;
+
+  it("måndag 30 november 00:00 till tisdag 1 december 02:00 svensk tid", () => {
+    // Leonard 2026-11-29: "efter dagen är slut så säg 02:00 på tisdag natt".
+    assert.equal(svenskTid(cm.fran), "2026-11-30 00:00");
+    assert.equal(svenskTid(cm.till), "2026-12-01 02:00");
+    assert.equal(new Date(cm.fran).getUTCDay(), 0, "23:00 UTC en söndag är måndag 00:00 i Sverige");
+  });
+
+  it("tar vid i samma ögonblick som Black Week slutar", () => {
+    assert.equal(cm.fran, helg.till);
+  });
+
+  it("gäller hela måndagen och natten efter, sedan är butiken som vanligt", () => {
+    for (const t of ["2026-11-29T23:00:00Z", "2026-11-30T02:05:00Z", "2026-11-30T11:00:00Z", "2026-11-30T22:59:59Z", "2026-11-30T23:30:00Z"]) {
+      assert.equal(aktivtTema(ms(t)), "cybermonday", t);
+    }
+    assert.equal(aktivtTema(ms(cm.till) - 1), "cybermonday"); // tisdag 01:59:59
+    assert.equal(aktivtTema(ms(cm.till)), null); // tisdag 02:00
+    assert.equal(aktivtTema(ms("2026-12-01T11:00:00Z")), null);
+    assert.equal(aktivtTema(ms("2027-11-29T11:00:00Z")), null);
+  });
+
+  it("skriptet sätter samma tema som aktivtTema, minut för minut över båda skiftena", () => {
+    for (const mitt of [cm.fran, cm.till]) {
       for (let m = -3; m <= 3; m++) {
         const nu = ms(mitt) + m * 60_000;
         const vantat = aktivtTema(nu);
@@ -284,6 +321,22 @@ describe("app/sasongstema.css", () => {
     // Raden över rubriken tar butiksnamnets plats, men namnet står kvar i rubrikens text.
     assert.match(CSS, /:root\[data-tema="blackweekend"\] \.h1-marke\{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset\(50%\);white-space:nowrap\}/);
     assert.doesNotMatch(CSS, /\.h1-marke\{[^}]*display:none/);
+  });
+
+  it("Cyber Monday skriver ut sitt namn, och golvet och ordet är bilder bara under temat", () => {
+    const text = [...CSS.matchAll(/content:"([^"]*)"/g)].map((m) => m[1]).filter((t) => t !== "");
+    for (const t of ["Cyber Monday · i dag", "Cyber Monday"]) assert.ok(text.includes(t), `"${t}" saknas: ${text.join(" | ")}`);
+    assert.match(CSS, /:root\[data-tema="cybermonday"\] \.h1-marke\{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset\(50%\);white-space:nowrap\}/);
+    const utan = CSS.replace(/\/\*[\s\S]*?\*\//g, "");
+    const regler = [...utan.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => ({ valjare: m[1].trim(), kropp: m[2] }));
+    for (const bild of ["cyber-golv.svg", "cyber-ord.svg", "cyber-blixt.svg"]) {
+      const med = regler.filter((r) => r.kropp.includes(`/tema/${bild}`));
+      assert.ok(med.length > 0, bild);
+      for (const r of med) for (const v of r.valjare.split(",")) assert.match(v.trim(), /^:root\[data-tema="cybermonday"\]/, bild);
+    }
+    // Golvet ritas i 2D mot en flyktpunkt: inget 3D-lager och inget filter i hjälten.
+    const golv = utan.slice(utan.indexOf(':root[data-tema="cybermonday"] .hero::before{'));
+    assert.doesNotMatch(golv.slice(0, golv.indexOf("}")), /transform|perspective|filter/);
   });
 
   it("animationerna har egna namn, inte butikens (@keyframes gäller överallt, temat eller ej)", () => {

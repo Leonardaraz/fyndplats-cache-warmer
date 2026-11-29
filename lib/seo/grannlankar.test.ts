@@ -182,9 +182,10 @@ describe("☠️ många länkar blir en rad i sidled på mobilen (mätt: 19 län
     assert.match(lank, /white-space:nowrap/);
     // Kant i kant: radens negativa marginal i sidled är behållarens luft, och
     // samma luft står som padding, så första länken börjar där rubriken börjar.
-    const luft = css.match(/^\.container\{[^}]*padding:0 (\d+)px\}/m);
-    assert.ok(luft, ".container ska ha en fast luft i sidled");
-    assert.match(rad, new RegExp(`margin:-4px -${luft![1]}px;padding:4px ${luft![1]}px`));
+    // Luften är en variabel sedan 2026-11-29 (--sidkant: 26 px, 16 px på en
+    // telefon), och raden tar samma variabel, så att den följer med.
+    assert.match(css, /^\.container\{[^}]*padding:0 var\(--sidkant\)\}/m, ".container ska ha sidans kant som luft i sidled");
+    assert.match(rad, /margin:-4px calc\(-1\*var\(--sidkant\)\);padding:4px var\(--sidkant\)/);
     // Utanför mobilblocket finns ingen regel för klassen: på datorn radbryts länkarna.
     assert.equal((css.match(/\.prog-links-svep/g) || []).length, 3);
   });
