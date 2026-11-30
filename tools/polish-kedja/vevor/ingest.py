@@ -19,7 +19,7 @@ def hamta(url, fil):
     if os.path.exists(fil) and os.path.getsize(fil) > 2000:
         return True
     for n in range(3):
-        r = subprocess.run(['curl', '-sS', '-L', '--max-time', '45', '-A', 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36', '-o', fil, url], capture_output=True, text=True)
+        r = subprocess.run(['curl', '-sS', '-L', '--max-time', '45', '-o', fil, url], capture_output=True, text=True)   # ärlig klient: ingen låtsad webbläsare (2026-11-30, den fungerar utan)
         if r.returncode == 0 and os.path.exists(fil) and os.path.getsize(fil) > 2000:
             try:
                 Image.open(fil).verify()
