@@ -1,0 +1,20 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "3c2f62cc": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "663ccfc0": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Image, dimensions: 21.77 in / 553 mm; 9.25 in / 235 mm; 16.93 in / 430 mm; 19.68 in / 500 mm; 22.32 in / 567 mm; 6.20 in / 157.48 mm; number of steps 3; step material AL6063; step deployment manual; load capacity 440 lbs / 199.58 kg; side plate material Q235B; net weight 30.20 lbs / 13.7 kg; product dimensions 21.77 x 16.93 x 9.25 in / 553 x 430 x 235 mm; note ensure the RV mounting height is greater than the step height."
+ },
+ "8e587038": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "a6383bf8": {
+  "tyska": "",
+  "svenska": ""
+ }
+}
