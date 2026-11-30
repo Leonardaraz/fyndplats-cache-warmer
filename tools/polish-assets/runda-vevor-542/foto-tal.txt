@@ -1,0 +1,7 @@
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+00b6232a 225 lägsta av 225, 226 och 226,79 kg i källan (text, spec och bild), vilket är det som står i texten
+d19481d0 24,1 241,3 mm i specifikationen och på måttbilden, avrundat till 24,1 cm; titeln anger 23 cm och det större värdet gäller
+d19481d0 15 den smalare skivtjockleken ur punkterna, 1,5 cm
+d19481d0 35 den smalare skivtjockleken ur punkterna, 3,5 cm
+37798160 9,9 lägsta av 9,9 kg i specifikationen, 10 kg i punkterna och 22 lbs på bilden
