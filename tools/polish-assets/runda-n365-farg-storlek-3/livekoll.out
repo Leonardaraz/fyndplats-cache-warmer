@@ -1,0 +1,7 @@
+49de42ad  OK   brödsmula='Trädgård & Utemöbler'  pris=1369  
+083574bd  OK   brödsmula='Jul & Högtider'  pris=1179  
+fa508fd3  OK   brödsmula='Möbler'  pris=2839  
+e6d2e70b  OK   brödsmula='Kök & Husgeråd'  pris=2499  
+c37e0018  FEL  brödsmula='Barn & Familj'  pris=1569  availability 'https://schema.org/OutOfStock' på en variant
+640620af  FEL  brödsmula='Trädgård & Utemöbler'  pris=649  availability 'https://schema.org/OutOfStock' på en variant
+SAMMANFATTNING: 4 av 6 OK, alt-texter 39 av 39 (varav 16 bara i färgvalens data)

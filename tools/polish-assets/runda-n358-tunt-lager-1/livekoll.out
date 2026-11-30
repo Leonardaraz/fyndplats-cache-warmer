@@ -1,0 +1,10 @@
+8b0b8e65  OK   brödsmula='Trädgård & Utemöbler'  pris=1499  
+eeb5d794  OK   brödsmula='Trädgård & Utemöbler'  pris=1069  
+72fc1f85  OK   brödsmula='Trädgård & Utemöbler'  pris=699  
+706a662a  FEL  brödsmula='Hem & Inredning'  pris=519  availability 'https://schema.org/OutOfStock'
+17493da7  FEL  brödsmula='Möbler'  pris=1359  availability 'https://schema.org/OutOfStock'
+18cad136  FEL  brödsmula='Möbler'  pris=2619  availability 'https://schema.org/OutOfStock'
+4215eb27  FEL  brödsmula='Kök & Husgeråd'  pris=1039  availability 'https://schema.org/OutOfStock'
+97b060aa  FEL  brödsmula='Barn & Familj'  pris=669  availability 'https://schema.org/OutOfStock'
+4403b71c  OK   brödsmula='Barn & Familj'  pris=679  
+SAMMANFATTNING: 4 av 9 OK, alt-texter 45 av 45

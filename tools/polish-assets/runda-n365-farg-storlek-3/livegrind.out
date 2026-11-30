@@ -1,0 +1,10 @@
+49de42ad solstolar-2-pack-dynor-gron-vit-fallbara-120-kg: ord=381 diff=0 -> REN
+083574bd julgran-180-cm-1821-grenspetsar: ord=395 diff=0 -> REN
+fa508fd3 skoskap-106-cm-30-par-vit-hogglans: ord=593 diff=0 -> REN
+e6d2e70b kylskap-91-liter-frysfack: ord=356 diff=0 -> REN
+c37e0018 elbil-volkswagen-beetle-dune-barn-3-5-ar-fjarrkontroll: ord=547 diff=0 -> 1 FEL
+    ! SLUTSALD: sidan ar publicerad men renderar OutOfStock. Tva mojliga orsaker — (a) saldot ar 0, och da ar sidan korrekt; (b) variantens `visible` ar false trots saldo, och da ar den okopbar. Las lagret innan du lagar nagot.
+640620af oval-odlingslada-galvaniserat-stal-150-62: ord=382 diff=0 -> 1 FEL
+    ! SLUTSALD: sidan ar publicerad men renderar OutOfStock. Tva mojliga orsaker — (a) saldot ar 0, och da ar sidan korrekt; (b) variantens `visible` ar false trots saldo, och da ar den okopbar. Las lagret innan du lagar nagot.
+
+TOTALT: 2 avvikelser i den PUBLICERADE texten

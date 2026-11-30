@@ -1,0 +1,16 @@
+8b0b8e65 gungstol-grantra-tradgard-balkong-hog-rygg: ord=314 diff=0 -> REN
+eeb5d794 grillvagn-arbetsyta-rostfritt-stal-tva-hyllor-hjul-broms: ord=373 diff=0 -> REN
+72fc1f85 vedstall-tva-hyllor-fyra-eldstadsverktyg-43-30-74-cm: ord=359 diff=0 -> REN
+706a662a konstgjord-buxbom-hareform-hog: ord=285 diff=0 -> 1 FEL
+    ! SLUTSALD: sidan ar publicerad men renderar OutOfStock. Tva mojliga orsaker — (a) saldot ar 0, och da ar sidan korrekt; (b) variantens `visible` ar false trots saldo, och da ar den okopbar. Las lagret innan du lagar nagot.
+17493da7 runt-matbord-78-cm-ekfarg-svarta-stalben: ord=293 diff=0 -> 1 FEL
+    ! SLUTSALD: sidan ar publicerad men renderar OutOfStock. Tva mojliga orsaker — (a) saldot ar 0, och da ar sidan korrekt; (b) variantens `visible` ar false trots saldo, och da ar den okopbar. Las lagret innan du lagar nagot.
+18cad136 relaxfatolj-fotpall-svart-konstlader-snurrar: ord=388 diff=0 -> 1 FEL
+    ! SLUTSALD: sidan ar publicerad men renderar OutOfStock. Tva mojliga orsaker — (a) saldot ar 0, och da ar sidan korrekt; (b) variantens `visible` ar false trots saldo, och da ar den okopbar. Las lagret innan du lagar nagot.
+4215eb27 frukostset-vattenkokare-4-skivors-brodrost-rostfritt-stal: ord=383 diff=0 -> 1 FEL
+    ! SLUTSALD: sidan ar publicerad men renderar OutOfStock. Tva mojliga orsaker — (a) saldot ar 0, och da ar sidan korrekt; (b) variantens `visible` ar false trots saldo, och da ar den okopbar. Las lagret innan du lagar nagot.
+97b060aa barnstol-inbyggt-bord-forvaringslada-2-i-1-3-5-ar: ord=440 diff=0 -> 1 FEL
+    ! SLUTSALD: sidan ar publicerad men renderar OutOfStock. Tva mojliga orsaker — (a) saldot ar 0, och da ar sidan korrekt; (b) variantens `visible` ar false trots saldo, och da ar den okopbar. Las lagret innan du lagar nagot.
+4403b71c barnsittgrupp-bord-tva-fallstolar-parasoll-hajmonster: ord=410 diff=0 -> REN
+
+TOTALT: 5 avvikelser i den PUBLICERADE texten
