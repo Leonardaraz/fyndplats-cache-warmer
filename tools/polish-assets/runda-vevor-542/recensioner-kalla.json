@@ -1,0 +1,69 @@
+{
+  "00b6232a": {
+    "productId": "00b6232a-552e-43bc-8e28-322ec89b2165",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1lf827p",
+        "betyg": 5,
+        "datum": "2026-09-19",
+        "foton": 0,
+        "text": "was a little tedious to put together, but not terribly hard decent quality the side rails that snap in are slightly loose, but that’s no big Deal this whole work for everything I need to haul around the property while doing the yardwork"
+      }
+    ]
+  },
+  "d19481d0": {
+    "productId": "d19481d0-9798-4a42-8b17-3cbe5f1ed4de",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "e37e1e02": {
+    "productId": "e37e1e02-9635-49d7-a236-2cc5a8fee049",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-9516yt",
+        "betyg": 4,
+        "datum": "2026-03-22",
+        "foton": 0,
+        "text": "Tissu pas trés épais, le sac ne tient pas trop bien sur le chariot. Correct pour le prix"
+      }
+    ]
+  },
+  "37798160": {
+    "productId": "37798160-656a-4b0b-ba10-802bce22072e",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": [
+      {
+        "id": "gen-1p28wcb",
+        "betyg": 5,
+        "datum": "2026-09-03",
+        "foton": 0,
+        "text": "Rigtig god at transportere kanin i og køre Rigtig godt på vejen."
+      },
+      {
+        "id": "gen-1b59n35",
+        "betyg": 4,
+        "datum": "2026-08-02",
+        "foton": 0,
+        "text": "Una maravilla, se puede llevar con suavidad, no tienes que hacer fuerza al tirar de él. Doy 4 estrellas solo por la inestabilidad, mi gato es grande y si se mueve lo puede volcar"
+      }
+    ]
+  }
+}
