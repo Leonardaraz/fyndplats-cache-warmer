@@ -99,6 +99,15 @@ Kontrollen i efterhand gav nio äldre utsnitt där varan kapas i kvadraten: `4d8
 `80512112` 3, `08dba609` 10 och `bb7853f1` 10. De två sista går att skära om till en kvadrat
 med hela skåpet. De andra sju går inte utan att texten kommer tillbaka.
 
+### Fotopanelen ur en infografik (2026-11-29)
+
+Många av feedens extra bilder (position 4–7) är infografik: en rubrik på tyska och ett eller flera foton i ramar. Fotot i en
+panel går att skära ut utan att texten följer med, och bilderna är 2000 × 2000 så utsnittet blir skarpt. Tolv sidor hade för få
+rena bilder vid första genomgången, och fyra av dem fick så sina femte bilder (`eeb5d794`, `e655466d`, `8849f05b`, `90feb6df`).
+Mät panelens kanter på ett kontaktark, skär några pixlar innanför och titta på utsnittets övre och undre kant i full storlek.
+Kasta ett utsnitt som har en kantgrafik eller en bildtext kvar. Se `docs/claude/48-de-76-utkasten.md` för vad som gick fel med
+uppladdningen (publik gren i stället för Wix `/v1/crop/`) och att ingen OCR kördes.
+
 ### Förslag på utsnitt ur bilder som ströks för text (`krop-forslag.py`, 2026-10-22)
 
 `tools/polish-gates/krop-forslag.py <boxar.txt> <lista.json> <ut-katalog> [min-andel]` föreslår kvadratiska utsnitt ur bilder som ströks automatiskt för textyta, så att en färgvy på tre bilder eller färre

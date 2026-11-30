@@ -7179,6 +7179,12 @@ beslut — se den samlade frågan om detta.
 
 ## Aosom-utkasten 24–28 nov: de som hoppades över i N342–N356 (2026-11-29)
 
+> **Uppdaterat 2026-11-30: 62 av de 76 är lösta, 14 står kvar.** Leonard bad 2026-11-29 att alla 76 skulle göras:
+> syskon sammanslås, för få rena bilder löses genom att beskära ut text ur leverantörens bilder, massagestolarna
+> poleras (hälsopåståenden står kvar spärrade) och sidor med tunt eller slut lager poleras också. Raden under
+> *Uppföljning* längst ner i det här avsnittet säger vad som hände med varje utkast. Listorna nedan är
+> utgångsläget 2026-11-29 och står kvar orörda som historik.
+
 170 dolda Aosom-utkast skapades 2026-11-24…28. Rundorna N342–N356 polerade och publicerade 94 av dem (se commit-
 meddelandena). De 76 nedan är orörda utkast som inte publicerades, och skälen skiljer sig åt. Rör dem inte utan
 att läsa raden. Ingenting är raderat, och inget Aosom-artikelnummer står här.
@@ -7235,3 +7241,46 @@ slugs; bildjämförelse är gjord bara för `4f377ba0` ovan.
 - `43c3126e` (smart fågelmatare): påståenden som hänger på leverantörens app och molntjänst.
 - `1cf9757a` (ersättningspresenning till växthus): extrabilderna bär tysk eller engelsk text, och källan pekar ut en växthusmodell med artikelnummer som inte får skrivas ut.
 - `8ddbec86` (upphöjd odlingslåda): utkastet gick inte att läsa (404) när det skulle hämtas, och det har inte kontrollerats vad som hände.
+
+### Uppföljning 2026-11-29/30: de 76 utkasten (Leonards uppdrag)
+
+**Beslut (Leonard 2026-11-29):** *"Jag vill att du gör alla 76 också och du gör det ordentligt, sammaslå med syskon om det
+behövs, om det är för få rena bilder lös det genom att koda bilderna premium nivå så de går att använda, elmassage gör dom
+och de med tunt saldo alla ska fixas amk!"* Följden för poleringen står i `docs/claude/48-de-76-utkasten.md`.
+
+**Slutsålda sidor förblir publicerade** (husregeln, `docs/claude/33-slutsalda-sidor-med-trafik.md`). Fem av sidorna
+(`706a662a`, `17493da7`, `18cad136`, `4215eb27`, `97b060aa`) har saldo 0 och visas som *Slutsåld* tills Aosom fyller på.
+Livekollen markerar dem som fel (`availability OutOfStock`), och det är rätt svar, inte ett fel i sidan.
+
+**36 utkast slogs ihop som färg- eller storleksval på en publicerad sida** (givaren pensionerad, inte raderad, en variant per
+givare): `0d9b01c1`, `7ae0cfc4`, `f894c97c`, `6abacbda`, `6488634a`, `f3aae4ab`, `b1c8740e`, `8ddbec86`, `46e4806e`,
+`d6a90422`, `000e0b6e`, `4f377ba0`, `a6424b28`, `483a6a8c`, `ca3fc762`, `d648b0d4`, `fbc41b51`, `a01e994f`, `97198572`,
+`34eb0238`, `98e5812f`, `cf288361`, `0e42291e`, `0325796c`, `7e51e49d`, `f16687c0`, `d45e6ec5`, `d9c819c2`, `4f61fb4b`,
+`c0080beb` (var redan en variant på sin sida), `0617ba01`, `cfb19109`, `113be84a`, `8f89d092`, `2e64e5b1` och `ad45f22a`.
+Värdsidornas namn rensades först från färg och storlek (rutten vägrar annars, `namnet_bar_farg` och `namnet_bar_storlek`),
+och texten, specifikationen och bildernas alt-texter skrevs om efter varje sammanslagning så att den gäller alla val.
+
+**26 utkast publicerades som egna sidor** (alla gates gröna, återlästa i Wix, livekollade): `edd8d79d`, `da4a48db`, `1f0a1cbd`,
+`f5acb491`, `4716003a`, `9996ea67` (massagestolar och kontorsstol), `8b0b8e65`, `eeb5d794`, `72fc1f85`, `706a662a`, `17493da7`,
+`18cad136`, `4215eb27`, `97b060aa`, `4403b71c` (tunt eller slut lager), `4f500e70`, `688f81db`, `ac62dd6b`, `d93a3a7b`,
+`e655466d`, `bfa83602` (värd för balanscykelns färger), `4cec2aff`, `28f60173`, `8849f05b`, `90feb6df` och `a30910fc`.
+Fem av dem hade för få rena bilder: `eeb5d794`, `4403b71c`, `e655466d`, `8849f05b` och `90feb6df`. De fick en eller flera rena
+bilder ur leverantörens position 4–7 och 10, och `eeb5d794`, `e655466d`, `8849f05b` och `90feb6df` dessutom utsnitt av fotot
+ur infografikbilder med tysk text (metod B, se `docs/polish/bildmetoder.md`). Ingen bild är retuscherad eller genererad.
+
+**14 står kvar, med skäl:**
+- `333bbb71` (runt bord Ø70): artikeln sitter redan på en annan sida (`artikeln_upptagen`), alltså en äkta dubblett. Publiceras inte.
+- `399ade3b` (kindertisch rosa): hör som färg till `97b060aa`, men utkastet saknas i leverantörens feed just nu
+  (`utkast_saknas_i_feeden`, saldo 0). Slå ihop när artikeln är tillbaka.
+- `d1833d18` (L-skrivbord): uppgiften *AC 125 V* i ingående el är fel nätspänning för Sverige. Ett uttagsblock med fel spänning
+  säljs inte utan Leonards ord.
+- `70bd03ef` (hamsterbur) och `5d642c57` (fågelbur): djurboende, SJVFS-frågan är inte prövad.
+- `43c3126e` (smart fågelmatare): påståenden som hänger på leverantörens app och molntjänst.
+- `1cf9757a` (ersättningsduk till växthus): bild 1 bär leverantörens förpackningsetikett med engelsk text och bild 2 en tysk
+  anmärkning inne i bilden. Rena bilder är tre, och utkastet pekar ut en växthusmodell som inte får nämnas.
+- `2953c4db` (kattgrind 180) och `f20aa188` (hörnsoffa): tre respektive fyra rena bilder, och inga fler går att hämta
+  (`utan_artikel` respektive inga fler positioner med ren bild).
+- `d793b134`, `a34b34b6`, `28023f6b`, `496d6321` (konstgjorda julgranar) och `6a06645c` (snurrstol): fyra eller färre rena
+  bilder. Leverantörens extra bilder är infografik med tysk text över hela bilden, och för `6a06645c` och `d793b134` finns
+  inga kandidater alls (artikeln saknas just nu i feeden, `saknas_i_feeden`). Stolens bild 4 och 5 visar en stol i fel färg.
+

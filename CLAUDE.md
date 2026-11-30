@@ -316,6 +316,10 @@ underrubrik.
   - Rätta publicerade sidor: `seo-titel.yml`
   - De 66 sidorna: `semrush-1` och `semrush-2`
   - Inte gjort
+- `48-de-76-utkasten.md`: De 76 hoppade utkasten: syskon, tunt lager och beskurna bilder (Leonard 2026-11-29)
+  - Vad beslutet ändrade
+  - Bilder: beskärning ur leverantörens infografik
+  - Nya verktyg i samma omgång
 - `44-mediainventering.md`: Mediainventering: "utan katalogreferens" är inte "oanvänd"
 - `45-fyndauktionens-antal-och-sparr.md`: Fyndauktionen: tio fynd om dagen och 30-dagarsspärren (2026-11-04)
   - Antalet per dag (`lib/auction/antal.ts`)
