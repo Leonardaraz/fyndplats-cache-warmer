@@ -42,7 +42,9 @@ ANVÄNDNING (från rundans katalog):  python3 ../../polish-gates/bygg-media.py
   bilder.tsv       "kort  position  wix-fil-id"
   alt.tsv          "kort  position  alt-text"  (position = KÄLLposition)
   bilder-bort.tsv  VALFRI: "kort  position  skäl"
-  behall-bildordning.tsv  VALFRI: "kort  skäl" — ordningen följer positionen
+  behall-bildordning.tsv  VALFRI: "kort  skäl" — ordningen följer positionen, också när en måttbild finns
+  ordning-kallan.txt  VALFRI: "kort  skäl"  — källordningen behålls när ingen alt-text börjar på Måttbild (se nedan)
+  ordning-sist.txt    VALFRI: "kort  pos[,pos]  skäl"  — källpositioner som läggs sist i galleriet, så att de kan strykas efteråt
   -> nyttolast-media.json
 """
 import json, os, re, sys, collections
@@ -121,20 +123,63 @@ def ar_mattbild(alt):
     return re.match(r"\s*(Måttbild|Måttskiss|Måttritning)\b", alt, re.I) is not None
 
 
+# ☠️ KÄLLORDNINGEN BEHÅLLS när position 3 inte är en måttbild (runda vevor-384, 2026-11-19). Utan en alt-text som börjar på
+# Måttbild/Måttskiss/Måttritning gäller den gamla regeln "källposition 3 sist". På en sammanslagen möbelsida är position 3 ett
+# vanligt foto (bänken med locket lyft åt sidan): skrivningen flyttade det sist i galleriet, efter de andra färgernas bilder,
+# och ingen grind sa något, eftersom planen redan hade den ordningen. Valfri fil i rundans katalog:
+#   ordning-kallan.txt   "kort  skäl"  — de produkterna sorteras på källposition, ingen bild flyttas sist. Skälet är obligatoriskt.
+kallordning = {}
+if os.path.exists("ordning-kallan.txt"):
+    for r in open("ordning-kallan.txt", encoding="utf-8"):
+        if r.strip() and not r.lstrip().startswith("#"):
+            d = r.rstrip("\n").split(None, 1)
+            if len(d) == 2 and d[1].strip():
+                kallordning[d[0]] = d[1].strip()
+            else:
+                print(f"ordning-kallan.txt: raden {r.strip()!r} saknar skäl")
+                sys.exit(1)
+
+# ☠️ BILDER SOM STRYKS EFTERÅT LÄGGS SIST (runda vevor-455, 2026-11-20). Galleriets första bild är huvudbilden, och *Bilder bort* tar aldrig bort
+# huvudbilden (`huvudbilden_far_inte_tas_bort`, torrkörningen 11:33). En bild med engelsk säljtext på källposition 1 kan alltså inte strykas
+# i efterhand, och galleriet följer visningsordningen i den här filen. Valfri fil i rundans katalog:
+#   ordning-sist.txt   "kort  pos[,pos]  skäl"  — de källpositionerna läggs sist i galleriet, i den ordningen, efter måttbildsregeln.
+#                      Skälet är obligatoriskt. En position som står i bilder-bort.tsv (redan struken) hoppas över, så att slutplanen går att bygga.
+sist = {}
+if os.path.exists("ordning-sist.txt"):
+    for r in open("ordning-sist.txt", encoding="utf-8"):
+        if r.strip() and not r.lstrip().startswith("#"):
+            d = r.rstrip("\n").split(None, 2)
+            if len(d) == 3 and d[2].strip():
+                sist[d[0]] = [p for p in d[1].split(",") if p.strip()]
+            else:
+                print(f"ordning-sist.txt: raden {r.strip()!r} saknar skäl")
+                sys.exit(1)
+
 ut = collections.OrderedDict()
 for kort, rader in vis.items():
     # ☠️ MÅTTBILDEN SIST — avgjord på alt-texten, inte på position 3 (2026-10-21). Regeln "källposition 3 sist" stämmer
     # bara när måttbilden råkar ligga på position 3. I T78 låg den på 5 (agilityvärden) och 4 (hindersetet), så en
     # närbild på ett rör hamnade sist och måttbilden mitt i galleriet. Finns ingen alt-text som börjar på Måttbild/
     # Måttskiss/Måttritning gäller den gamla regeln (position 3), så äldre rundor bygger som förut.
+    har_matt = any(ar_mattbild(a) for _, _, a in rader)
     if kort in behall:
         rader.sort(key=lambda t: int(t[0]))   # den publicerade ordningen, se behall-bildordning.tsv
+    elif kort in kallordning and not har_matt:
+        rader.sort(key=lambda t: int(t[0]))   # källordningen, med skäl i ordning-kallan.txt
     else:
-        har_matt = any(ar_mattbild(a) for _, _, a in rader)
         rader.sort(key=lambda t: ((ar_mattbild(t[2]) if har_matt else t[0] == "3"), int(t[0])))   # måttbilden sist
+    if kort in sist:
+        pp = [p for p in sist[kort] if (kort, p) not in struken]
+        for p in pp:
+            if not any(t[0] == p for t in rader):
+                print(f"ordning-sist.txt: {kort} saknar källposition {p} i alt.tsv")
+                sys.exit(1)
+        rader = [t for t in rader if t[0] not in pp] + [t for p in pp for t in rader if t[0] == p]
+        vis[kort] = rader
     ut[kort] = [{"id": f, "altText": a} for _, f, a in rader]
 
 json.dump(ut, open("nyttolast-media.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 for k, v in ut.items():
     print(f"{k}  {len(v)} bilder  ordning {' '.join(p for p, _, _ in vis[k])}"
-          + ("  (behållen, behall-bildordning.tsv)" if k in behall else ""))
+          + ("  (behållen, behall-bildordning.tsv)" if k in behall else "")
+          + ("  (källordning, ordning-kallan.txt)" if k in kallordning and k not in behall else ""))

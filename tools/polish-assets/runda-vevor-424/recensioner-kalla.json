@@ -1,0 +1,45 @@
+{
+  "b651c335": {
+    "productId": "b651c335-04fa-46cf-bb31-a8b13a8802c1",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-7s49dr",
+        "betyg": 5,
+        "datum": "2024-09-16",
+        "foton": 2,
+        "text": "cortador para verduras de buena calidad, lo uso para picar cebolla y jitomate. lo recomiendo. llego en 5 días, bien empaquetado y con todos los aditamentos. muy satisfecha con la compra."
+      }
+    ]
+  },
+  "a89d11a5": {
+    "productId": "a89d11a5-2b06-427d-a431-1bb069636f69",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "a6ac2d3b": {
+    "productId": "a6ac2d3b-dc3b-4fb2-af9c-a622f269fcde",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-x8d1kx",
+        "betyg": 5,
+        "datum": "2026-09-29",
+        "foton": 0,
+        "text": "Much easier than mixing by hand. Works awesome for making sausage."
+      }
+    ]
+  }
+}
