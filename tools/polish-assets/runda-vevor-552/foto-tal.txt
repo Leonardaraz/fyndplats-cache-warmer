@@ -1,0 +1,3 @@
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+5d4df802 272 lägsta av 276 kg per bänk i punkterna och 600 lb (272 kg) på bilden, vilket är det som står i texten
