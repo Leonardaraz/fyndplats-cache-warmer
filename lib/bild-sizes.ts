@@ -60,8 +60,10 @@
 // därför borttagen (app/globals.css). Hela mätningen står i CLAUDE.md,
 // "Bildernas skärpa på datorn".
 
-/** Sidans marginal (.container): 26 px på var sida. */
+/** Sidans marginal (.container, --sidkant i app/globals.css): 26 px på var sida. */
 const MARGINAL = 52;
+/** På en telefon (upp till 600 px) är kanten 16 px (Leonard 2026-11-29: mindre död yta på iPhone). */
+const MARGINAL_MOBIL = 32;
 
 /** Från den här fönsterbredden är sidan fast 1180 px bred (.container). */
 export const FAST_FRAN = 1180;
@@ -79,18 +81,20 @@ export const BILD_BREDDER_SMA = [32, 48, 64, 96, 128, KORT_DATOR, 384, 2 * KORT_
 export const BILD_BREDDER_STORA = [640, 750, 828, 2 * HJALTE_DATOR, 1200, 1920, 2048, 3840] as const;
 
 /** Hjältebilden på produktsidan. Två spalter från 761 px, fast bredd från 1180. */
-export const HERO_SIZES = `(max-width:760px) calc( 100vw - ${MARGINAL}px), (max-width:${FAST_FRAN - 1}px) calc( 50vw - 48px), ${HJALTE_DATOR}px`;
+export const HERO_SIZES = `(max-width:600px) calc( 100vw - ${MARGINAL_MOBIL}px), (max-width:760px) calc( 100vw - ${MARGINAL}px), (max-width:${FAST_FRAN - 1}px) calc( 50vw - 48px), ${HJALTE_DATOR}px`;
 
-/** Bildrutorna under hjälten: 36 % av galleriets bredd i mobilens svepbara
- *  rad (.gtile), tre i bredd på dator (172,67 px: de går inte jämnt ut, så
+/** Bildrutorna under hjälten: 35 % av galleriets bredd på en telefon och 36 %
+ *  upp till 760 px i mobilens svepbara rad (.gtile), tre i bredd på dator (172,67 px: de går inte jämnt ut, så
  *  filen kan inte bli exakt och 180 px får stå kvar). */
-export const TILE_SIZES = `(max-width:760px) calc(( 100vw - ${MARGINAL}px) * 0.36), (max-width:1180px) 15vw, 180px`;
+export const TILE_SIZES = `(max-width:600px) calc(( 100vw - ${MARGINAL_MOBIL}px) * 0.35), (max-width:760px) calc(( 100vw - ${MARGINAL}px) * 0.36), (max-width:1180px) 15vw, 180px`;
 
 /**
  * Produktkortets bild (components/card-gallery.tsx).
  *
- *   upp till 540 px   två kort i bredd inom sidans marginal (.listgrid: 12 px
- *                     mellanrum), eller ett kort i full bredd
+ *   upp till 540 px   två kort i bredd inom sidans marginal (16 px på en
+ *                     telefon, .listgrid: 12 px mellanrum), eller ett kort i
+ *                     full bredd
+ *   upp till 600 px   två kort, 20 px mellanrum, 16 px kant
  *   upp till 900 px   två kort, 20 px mellanrum
  *   upp till 1179 px  fyra kort, 20 px mellanrum, ram på 1 px
  *   bredare           fyra kort i den 1180 px breda sidan: 265 px
@@ -102,6 +106,6 @@ export const TILE_SIZES = `(max-width:760px) calc(( 100vw - ${MARGINAL}px) * 0.3
  * exakt 265 px och beskärs av rutan (se ovan), så strängen stämmer på pixeln.
  */
 export function kortSizes(tvaKolumner: boolean): string {
-  const mobil = tvaKolumner ? "calc( 50vw - 32px)" : `calc( 100vw - ${MARGINAL}px)`;
-  return `(max-width:540px) ${mobil}, (max-width:900px) calc( 50vw - 36px), (max-width:${FAST_FRAN - 1}px) calc( 25vw - 30px), ${KORT_DATOR}px`;
+  const mobil = tvaKolumner ? "calc( 50vw - 22px)" : `calc( 100vw - ${MARGINAL_MOBIL}px)`;
+  return `(max-width:540px) ${mobil}, (max-width:600px) calc( 50vw - 26px), (max-width:900px) calc( 50vw - 36px), (max-width:${FAST_FRAN - 1}px) calc( 25vw - 30px), ${KORT_DATOR}px`;
 }

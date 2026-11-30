@@ -164,8 +164,8 @@
      den tredje brickan sticker fram i kanten så att det syns att raden
      fortsätter. Samma mönster som kategorisidans underkategorier. */
   .hem2 .heromosaic{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;
-    margin-inline:-26px;padding:2px 26px 10px;scrollbar-width:none;animation:none;
-    -webkit-overflow-scrolling:touch;scroll-padding-inline:26px}
+    margin-inline:calc(-1*var(--sidkant));padding:2px var(--sidkant) 10px;scrollbar-width:none;animation:none;
+    -webkit-overflow-scrolling:touch;scroll-padding-inline:var(--sidkant)}
   .hem2 .heromosaic::-webkit-scrollbar{display:none}
   .hem2 .mcol{display:contents}
   .hem2 .herotile{flex:0 0 41%;scroll-snap-align:start;aspect-ratio:auto;box-shadow:0 14px 26px -18px rgba(120,58,20,.45);
@@ -235,8 +235,8 @@
 /* Datorn visar åtta. Mobilens rad visar alla. */
 .hem2 .kat:nth-child(n+9){display:none}
 @media(max-width:880px){
-  .hem2 .katrad{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-26px;
-    padding:0 26px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding-inline:26px}
+  .hem2 .katrad{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(-1*var(--sidkant));
+    padding:0 var(--sidkant) 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding-inline:var(--sidkant)}
   .hem2 .katrad::-webkit-scrollbar{display:none}
   .hem2 .kat,.hem2 .kat:nth-child(n+9){display:block;flex:0 0 148px;scroll-snap-align:start}
   .hem2 .kat-text{flex-direction:column;gap:2px;padding-top:9px}
@@ -338,8 +338,8 @@
 .hem2 .guide:focus-visible .guide-titel{color:var(--brand)}
 @media(max-width:880px){
   /* Raden rullar redan (regeln ovan); här bara mobilens mått och kant till kant. */
-  .hem2 .guider{gap:14px;scroll-snap-type:x proximity;margin-inline:-26px;
-    padding:0 26px 4px;-webkit-overflow-scrolling:touch;scroll-padding-inline:26px}
+  .hem2 .guider{gap:14px;scroll-snap-type:x proximity;margin-inline:calc(-1*var(--sidkant));
+    padding:0 var(--sidkant) 4px;-webkit-overflow-scrolling:touch;scroll-padding-inline:var(--sidkant)}
   .hem2 .guide{flex:0 0 78%;scroll-snap-align:start}
   /* På en pekskärm sveper man: pilarna hör till datorn. */
   .hem2 .guide-pil{display:none}
@@ -373,8 +373,8 @@
    tangentbordet ska nå alla tre omdömena. */
 .hem2 .roster:focus-visible{outline:2px solid var(--brand);outline-offset:6px;border-radius:var(--r-lg)}
 @media(max-width:880px){
-  .hem2 .roster{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-26px;
-    padding:2px 26px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding-inline:26px}
+  .hem2 .roster{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(-1*var(--sidkant));
+    padding:2px var(--sidkant) 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding-inline:var(--sidkant)}
   .hem2 .roster::-webkit-scrollbar{display:none}
   .hem2 .rost{flex:0 0 84%;scroll-snap-align:start;padding:20px 20px 16px}
 }

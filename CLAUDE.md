@@ -1104,6 +1104,15 @@ ställen (nedan).
   (2026-11-26). Nu har den 18 px luft runt om, bandet är så högt som skärmen kräver
   (246 px på datorn, oförändrat på mobilen) och texten står samlad i mitten bredvid
   den. `lib/fyndfilm.test.ts` fäller en marginal på skärmen.
+  **Större sedan 2026-11-29** (Leonard: "Video klippet på fyndaktionen skulle kunna
+  vara större också i rutan den är mycket mindre än vad den behöver vara"): 134 px
+  bred på dator och surfplatta (förr 118) och `clamp(96px, 31.5vw, 128px)` på mobilen,
+  124 px på en iPhone 16 (förr 92). Bandet blir så högt som skärmen kräver. ☠️ Bredden
+  styr filmens fil (`skarmKalla`, behovet räknas med högst dubbel täthet): 134 px ger
+  268 px och 480p (270 px) räcker på en tät datorskärm, men 136 px hade gett 720p
+  (3,5 MB). Telefonen får nu 480p (2,0 MB) i stället för 360p (1,5 MB); filmen hämtas
+  först när kunden scrollar mot bandet. `SIZES.band` i `components/fyndfilm.tsx`
+  följer bredderna.
 - **Auktionssidans studio**: till höger om rubriken på dator och surfplatta, i
   rubrikens övre högra hörn på mobilen (utanför flödet, så att dagens fynd står lika
   högt som utan film). Ett tryck spelar filmen med ljud i ett lager över sidan.
@@ -4642,6 +4651,107 @@ koden inte i skriptet; `lib/sasongstema.test.ts` fäller om den gör det.
 **Inte provat:** Safari och en riktig telefon (speglingen, perspektivet och
 textskärpan på de vinklade brickorna), och Firefox, som inte ritar speglingen.
 
+### Cyber Monday (Leonard 2026-11-29)
+
+*"Det är cyber monday imorgon så vi behöver cyber monday tema för våran
+startsidas hero sektion, vill ha sådär 3d kodat premium känsla brutalt snyggt.
+Som är bara under cyber monday sen efter dagen är slut så säg 02:00 på tisdag
+natt så är vi tillbaka till orginal tema"*.
+
+`cybermonday` i `SASONGSTEMAN`: måndag 30 november 00:00 (samma ögonblick som
+Black Week slutar) till **tisdag 1 december 02:00 svensk tid**. "02:00 på tisdag
+natt" är läst som natten efter måndagen, två timmar efter att dagen slutat
+(01:00 UTC, vintertid). Mergen var 03:00 på måndagen, så temat syntes från
+första sidan efter deployen, och det slocknar av sig självt utan deploy.
+
+Utseendet står sist i `app/sasongstema.css`: natt i djupblått med neon i cyan
+och violett. Som Black Week byter temat nattens och studions variabler, så
+toppremsan (en blixt och "Cyber Monday" på dator), sidhuvudets linje, hjälten,
+löftesremsan, auktionsbandet, nyhetsbrevet och sidfoten följer med. Eget för
+temat, bara i hjälten:
+
+- **Golvet**: ett neonrutnät i perspektiv (`public/tema/cyber-golv.svg`) som
+  varorna står på, med en glödande horisont. ☠️ Rutnätet är **ritat i 2D mot
+  en flyktpunkt**, inte en yta vriden i 3D: strecken är skarpa på varje skärm
+  (`vector-effect:non-scaling-stroke`, bilden sträcks till lagrets mått) och
+  lagret blir ingen egen yta på grafikkortet. Lagret (`.hero::before`) är 2 000
+  px brett med flyktpunkten 300 px till höger om hjältens mitt, där varuväggen
+  står på datorn (1 024–1 920 px), och tonar bort åt vänster så att inget streck
+  står bakom texten och glasskivan. På mobilen ligger det under brickraden,
+  150 px högt, med flyktpunkten mitt på skärmen.
+- **Ordet CYBER i 3D** bakom rubriken (`public/tema/cyber-ord.svg`, 2,6 kB):
+  mörkt blått glas med neonkant, svepande rader och ett violett djup i 14 lager.
+  Ytan är mörk, så att rubrikens ljusa text står mot mörkt. Ordet börjar under
+  raden "Cyber Monday · i dag", står på 72 % och tonar bort nedåt. På dator är
+  det högst 600 px brett, så att det slutar före varuväggen (bredare stack ett
+  avklippt E fram mellan rubriken och brickorna).
+- Neonkant på brickorna och glasskivan, och gnistor i cyan, violett och rosa
+  som driver på dator och står stilla på mobilen och vid mindre rörelse. ☠️
+  Black Weeks ringar (`--studio-stoft`) är inte med: i cyan blev de platta blå
+  bubblor.
+- ☠️ Knappen är ljus neon (#22D3EE → #818CF8), så texten är mörk (#050B24):
+  6,3:1 i den mörkaste änden. `lib/natten.test.ts` räknar om kontrasten.
+
+Bilderna ritas av `tools/tema/cyber-svg.py` (`python3 -I tools/tema/cyber-svg.py
+public/tema`) och checkas in; de hämtas bara när temat gäller. Provläget:
+`?tema=cybermonday` på förhandsvisningen. I en lokal build: Playwrights
+`page.clock.setFixedTime("2026-11-30T11:00:00Z")`.
+
+**Mätt 2026-11-29, lokal build i Chromium:** temat slås på och av rätt vid
+söndag 12:00 (Black Week), måndag 00:00, måndag 12:00, tisdag 01:59 och tisdag
+02:00 (inget tema); 14 bredder från 320 till 1 920 px utan sidledsscroll och
+utan sidfel; utan tema hämtas ingen av temats bilder.
+
+**Inte provat:** Safari och en riktig iPhone (ordets glas och golvets streck
+ritas av Safaris SVG-motor).
+
+## Sidans kant på telefon: 16 px (Leonard 2026-11-29)
+
+*"På min skärm på iphone 16 så finns det en del dö yta till vänster och höger
+går det inte att göra allt lite större så allt känns mer premium ... Kategorisidorna
+har samma problem tänker jag"*.
+
+☠️ **Leonards skärmbilder var tagna med Safari förminskad till 75 %.** Ur
+bilderna (1 179 px breda, iPhone 16): auktionsbandets film är 92 px bred i
+koden men 69 px på skärmen, sidans kant 26 px i koden men 19,5 px, och rubriken
+"Priset sjunker varje timme" stod på en rad, vilket den bara gör när sidan är
+524 px bred (393 / 0,75). Allt på hans skärm var alltså en tredjedel mindre än
+för en kund med vanliga inställningar. Safari minns zoomen per webbplats
+(aA-menyn, eller Inställningar → Safari → Sidzoom). **Jämför måtten i en
+skärmbild med koden innan du drar slutsatser om storlekar.**
+
+Kanten var ändå generös: 26 px på var sida av en 393 px bred telefon. Nu:
+
+- **`--sidkant`** i `app/globals.css`: 26 px, och **16 px upp till 600 px**.
+  `.container`, `.container-narrow` och `.bandwrap` tar variabeln.
+- ☠️ **Varje rad som rullar kant i kant med skärmen tar samma variabel**
+  (`margin-inline:calc(-1*var(--sidkant))` och `padding`/`scroll-padding` lika
+  stor): hjältens brickrad, kategoriraden, köpguiderna och omdömena på
+  startsidan, underkategorierna, grannlänkarna, /butiks genvägar och register,
+  och auktionssidans steg (som står 4 px innanför kanten:
+  `calc(4px - var(--sidkant))`). En rad med fast -26 px hade stuckit ut 10 px
+  förbi kanten på en telefon.
+- **Bildernas `sizes` följer med** (`lib/bild-sizes.ts`, vaktas av
+  `lib/bild-sizes.test.ts`, som läser båda kanterna ur CSS:en): kortet är
+  `calc( 50vw - 22px)` på en telefon (förr 32), produktsidans huvudbild
+  `calc( 100vw - 32px)`. Galleriets små rutor är 35 % av raden upp till 600 px
+  (förr 36), så att en iPhone i 3x fortfarande hämtar 384w och inte 640w.
+- **Mobilens listrutnät har `minmax(0,1fr)`.** Med `1fr` kunde ett kort som
+  inte går att bryta göra sin kolumn bredare än halva rutnätet, och grannen
+  sköt ut förbi skärmens kant (/rea vid 320 px: 162 och 139 px i 276 px). Med
+  26 px kant stack den 12 px in i kanten, med 16 px 9 px förbi skärmen.
+
+Sidhuvudets rad är som förut: den har ingen egen sidomarginal på mobilen
+(se "Smal telefon" i `app/globals.css`).
+
+**Mätt 2026-11-29, lokal build, iPhone 16 (393 px):** produktkorten 175 px
+breda (förr 165), kategoriraden och hjältens brickor börjar 16 px från kanten.
+15 sidtyper (startsidan, kategori, /butik, /fyndauktion, /alla-produkter, /rea,
+/blogg, en köpguide, sökning, kassan, /omoss, Vanliga frågor, prissida,
+kontakt och en produktsida) i 320, 360, 393, 430, 600 och 768 px: ingen sidas
+dokument är bredare än skärmen och inga sidfel. Auktionssidans dekorklot
+(`.a-blob`) ligger utanför skärmen som förut och klipps av sidan.
+
 ## Kassan nekar e-postadresser som inte kan finnas (2026-11-18)
 
 En order lades med en adress som slutade på `.con`: bekräftelsen, kvittot
@@ -4707,6 +4817,32 @@ så man kan se alla och kategorierna borde ha minityr bilder som menyn har".
 Mätt lokalt 2026-11-18: under 500 kr har 374 varor och under 1 000 kr 2 986.
 Två tryck ger 120 kort utan dubbletter, alla med bild, och alla 84 kategorier
 under 1 000 kr har en miniatyr.
+
+### Visa fler också på kategorisidorna under ett pris (Leonard 2026-11-29)
+
+*"Alla kategorier med under 1000 kr kategori måste ha en visa mer knapp så man
+kan bläddra mellan alla produkter under 1000 kr och inte bara första biten"*.
+`/under-{200,500,1000}-kr/{kategori}` bar bara de 24 första korten (till
+exempel 24 av 33 på hobby & musik).
+
+- **Samma knapp** (`PrisFler` med `kategori`) inne i rutnätet på
+  `components/price-tier-page.tsx`, och samma rutt: `/api/pris-lista` tar också
+  `k=<pris>-<kategori>-<sida>` (`k=1000-hobby-musik-1` är korten 25–72). Fortfarande
+  EN parameter; en kategori utan prissida eller ett påhittat sidnummer ger 404.
+- **Hela listan kommer ur samma `tierCore`** som sidan, sitemapen och
+  `resolvePriceTier`: `alla` i sidans ordning och `products = alla.slice(0, 24)`.
+  `resolvePriceTierList` lämnar `alla`, så knappen fortsätter där sidan slutar.
+- **Texten räknar hela listan**: antalet i ingressen och metabeskrivningen och
+  lägsta priset gäller alla varor under priset, inte bara de 24 på sidan.
+  Ordräkningen (thin content-spärren) räknar fortfarande bara sidans 24 namn.
+- Raden med knappen står över hela rutnätets bredd (`.prodgrid>.p2-fler` i
+  `app/globals.css`); översikternas egen regel i `app/under-pris.css` står kvar.
+
+Mätt lokalt 2026-11-29 på tio kategorisidor (mobil och dator): antalet kort
+efter sista trycket är 24 plus knappens "kvar" och samma tal som texten (33, 44,
+52, 55 och 76 på sidorna med fler än 24), inga dubbletter, bilden laddas på
+sista kortet och ingen sidledsscroll. Sidor med 24 eller färre varor har ingen
+knapp. `lib/seo/pris-oversikt.test.ts` prövar nyckeln, rutten och kopplingen.
 
 ## Hastigheten mätt 2026-11-10: startsidan byggdes om var 15:e sekund
 

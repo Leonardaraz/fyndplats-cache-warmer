@@ -245,14 +245,53 @@ describe("Visa fler och miniatyrerna är inkopplade", () => {
   });
 
   it("rutten tar EN parameter, nekar påhittade sidor och ger samma ordning som sidan", () => {
-    assert.match(rutt, /params\.length === 1 \? \/\^\(\\d\{2,5\}\)-\(\\d\{1,3\}\)\$\//);
-    assert.match(rutt, /const fran = PRIS_PA_SIDAN \+ \(sida - 1\) \* PRIS_SIDA;/);
-    assert.match(rutt, /if \(sida < 1 \|\| fran >= lista\.length\) return NextResponse\.json\(\{ error: "okänd sida" \}, \{ status: 404/);
+    assert.match(rutt, /const k = params\.length === 1 \? \(req\.nextUrl\.searchParams\.get\("k"\) \?\? ""\) : "";/);
+    assert.match(rutt, /const fran = paSidan \+ \(sida - 1\) \* PRIS_SIDA;/);
+    assert.match(rutt, /const paSidan = oversikt \? PRIS_PA_SIDAN : PRIS_TIER_PA_SIDAN;/);
+    assert.match(rutt, /if \(sida < 1 \|\| fran >= lista\.length\) return NextResponse\.json\(\{ error: "okänd sida" \}, SAKNAS\);/);
+    assert.match(rutt, /const SAKNAS = \{ status: 404,/);
     assert.match(prog, /export const PRIS_PA_SIDAN = MAX_HUB_LIST;/);
+    assert.match(prog, /export const PRIS_TIER_PA_SIDAN = MAX_TIER_LIST;/);
     // Högst så många kort per hämtning som listans första grupp med bilder (lib/list-payload.ts).
     const per = Number(prog.match(/export const PRIS_SIDA = (\d+);/)?.[1]);
     const medBild = Number(las("lib", "list-payload.ts").match(/export const FORSTA_MED_BILD = (\d+);/)?.[1]);
     assert.ok(per > 0 && per <= medBild, `${per} kort per hämtning, men bara de ${medBild} första får bild`);
+  });
+
+  it("nyckeln: <pris>-<sida> för översikten och <pris>-<kategori>-<sida> för kategorisidan (Leonard 2026-11-29)", () => {
+    const regex = (namn: string) => {
+      const m = rutt.match(new RegExp(`const ${namn} = /(.+)/;`));
+      assert.ok(m, `${namn} saknas i rutten`);
+      return new RegExp(m[1]);
+    };
+    const oversikt = regex("OVERSIKT");
+    const kategori = regex("KATEGORI");
+    assert.deepEqual(oversikt.exec("500-1")?.slice(1), ["500", "1"]);
+    assert.deepEqual(kategori.exec("1000-hobby-musik-1")?.slice(1), ["1000", "hobby-musik", "1"]);
+    assert.deepEqual(kategori.exec("200-bil-cykel-12")?.slice(1), ["200", "bil-cykel", "12"]);
+    // Översiktens nyckel tas först; den har bara två led och är aldrig en kategori.
+    assert.equal(kategori.exec("1000-2"), null);
+    for (const fel of ["1000-hobby-musik", "1000--1", "1000-Hobby-1", "1000-hobby_musik-1", "1000-hobby-musik-1&x=1", "x-hobby-1"]) {
+      assert.equal(oversikt.exec(fel), null, fel);
+      assert.equal(kategori.exec(fel), null, fel);
+    }
+  });
+
+  it("kategorisidan under ett pris har knappen inne i rutnätet, med hela listan i sidans ordning", () => {
+    const tier = las("components", "price-tier-page.tsx");
+    assert.match(tier, /const helaListan = await resolvePriceTierList\(price, category\);/);
+    assert.match(tier, /const flerKvar = Math\.max\(0, \(helaListan\?\.length \?\? 0\) - produkter\.length\);/);
+    assert.match(tier, /\{flerKvar > 0 && <PrisFler pris=\{price\} kategori=\{view\.categorySlug\} kvar=\{flerKvar\} \/>\}\s*<\/div>/);
+    // Sidans kort är de första i hela listan, så knappen fortsätter där sidan slutar.
+    assert.match(prog, /const alla = dedupeProducts\(\[\.\.\.inCat\]\.sort\(/);
+    assert.match(prog, /const list = alla\.slice\(0, MAX_TIER_LIST\);/);
+    assert.match(prog, /return tierCore\(products, collections, cat, price\)\?\.alla \?\? null;/);
+    // Texten räknar hela listan, inte bara korten på sidan.
+    assert.match(prog, /T\.priceTierIntro\(\{ categoryName: cat\.name, price, count: alla\.length, minPrice, seed \}\)/);
+    assert.match(prog, /metaDescription: T\.priceTierMetaDesc\(cat\.name, price, core\.alla\.length, core\.seed\)/);
+    // Knappen bygger nyckeln med kategorin, och raden står över hela rutnätets bredd.
+    assert.match(knapp, /const nyckel = kategori \? `\$\{pris\}-\$\{kategori\}-\$\{sida\.current\}` : `\$\{pris\}-\$\{sida\.current\}`;/);
+    assert.match(las("app", "globals.css"), /\n\.prodgrid>\.p2-fler\{grid-column:1\/-1;margin-top:8px\}/);
   });
 
   it("knappen hämtar en sida en gång, tål ett fel och lägger inte samma vara två gånger", () => {

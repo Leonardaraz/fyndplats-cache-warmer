@@ -131,8 +131,12 @@
 }
 
 /* ── Bandet på startsidan ─────────────────────────────────────────── */
+/* Leonard 2026-11-29: "Video klippet på fyndaktionen skulle kunna vara större
+   också i rutan". 134 px (förr 118) på dator och surfplatta: i en tät skärm
+   behöver skärmen 268 px film, och 480p (270 px) räcker, så filen blir inte
+   tyngre. Bandet blir så högt som skärmen kräver (app/startsida.css). */
 .band {
-  --ff-b: 118px;
+  --ff-b: 134px;
 }
 
 /* ── Lagret med ljud ──────────────────────────────────────────────── */
@@ -205,8 +209,12 @@
   .studio {
     --ff-b: 96px;
   }
+  /* Mobilen: 31,5 % av skärmen, 124 px på en iPhone 16 (förr 92), mellan 96
+     och 128 px. Skärmen är lika hög som texten bredvid, så bandet växer
+     bara lite. Telefonen får 480p (2,0 MB) i stället för 360p (1,5 MB):
+     filmen hämtas först när kunden scrollar mot bandet. */
   .band {
-    --ff-b: 92px;
+    --ff-b: clamp(96px, 31.5vw, 128px);
   }
   .ram {
     border-radius: 11px;

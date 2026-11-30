@@ -395,6 +395,52 @@ describe("Black Week-temat byter nattens variabler", () => {
   });
 });
 
+describe("Cyber Monday-temat byter nattens variabler", () => {
+  const utan = tema.replace(/\/\*[\s\S]*?\*\//g, "");
+  const a = utan.indexOf(':root[data-tema="cybermonday"]{');
+  const block = utan.slice(a, utan.indexOf("}", a));
+  const v = (namn: string) => {
+    const m = block.match(new RegExp(`${namn}:([^;]+);`));
+    assert.ok(m, `${namn} saknas i temat`);
+    return m[1];
+  };
+
+  it("varje variabel som natten och studion bär finns i temat", () => {
+    assert.ok(a > -1, "blocket saknas");
+    for (const namn of ["--natt", "--natt-remsa", "--natt-golv", "--natt-ljus", "--natt-dampad", "--natt-knapp", "--natt-knapp-over", "--natt-knapp-text",
+      "--natt-knapp-kant", "--natt-knapp-skugga", "--studio-ljus", "--studio-glod", "--studio-bricka", "--glod", "--glod-svag", "--glod-sken", "--glod-stark",
+      "--glod-lugn", "--glod-sken-stark", "--glod-a", "--glod-ljus", "--glod-linje", "--glod-ord"]) v(namn);
+    for (const namn of ["--studio-ljus", "--studio-glod"]) assert.match(v(namn), /^\d{1,3},\d{1,3},\d{1,3}$/, namn);
+  });
+
+  it("mörk text på neonknappen klarar 4,5:1 i båda ändar, också när pekaren är över", () => {
+    const text = hex(v("--natt-knapp-text"))[0];
+    for (const namn of ["--natt-knapp", "--natt-knapp-over"]) {
+      const andar = hex(v(namn));
+      assert.equal(andar.length, 2);
+      for (const h of andar) assert.ok(kontrast(text, h) >= 4.5, `${namn} #${h}: ${kontrast(text, h).toFixed(2)}:1`);
+    }
+  });
+
+  it("ljus, dämpad och neonfärgad text klarar 7:1 mot temats ljusaste ton, och accentordet 3:1", () => {
+    const ljusast = hex(v("--natt")).sort((x, y) => lum(y) - lum(x))[0];
+    for (const namn of ["--natt-ljus", "--natt-dampad", "--glod-ljus"]) {
+      const k = kontrast(hex(v(namn))[0], ljusast);
+      assert.ok(k >= 7, `${namn}: ${k.toFixed(2)}:1`);
+    }
+    for (const h of hex(v("--glod-ord"))) assert.ok(kontrast(h, ljusast) >= 3, `#${h}`);
+  });
+
+  it("gnistorna står stilla på mobilen och vid mindre rörelse, och studions ljus driver inte", () => {
+    const mobilen = utan.slice(utan.indexOf("@media(max-width:880px){", a));
+    assert.match(mobilen, /:root\[data-tema="cybermonday"\] \.hero::after\{animation:none;will-change:auto\}/);
+    const lugn = [...utan.slice(a).matchAll(/@media\(prefers-reduced-motion:reduce\)\{([\s\S]*?\})\s*\}/g)].map((m) => m[1]).join("\n");
+    assert.match(lugn, /:root\[data-tema="cybermonday"\] \.hero::after\{animation:none\}/);
+    // Ljuslagret (.herogrid::before) får ingen egen drift i temat: det hade blivit en egen yta på grafikkortet för ingenting.
+    assert.doesNotMatch(utan.slice(a), /:root\[data-tema="cybermonday"\] \.herogrid::before\{[^}]*animation:(?!none)/);
+  });
+});
+
 describe("studiobandet på listsidorna", () => {
   const utan = css.replace(/\/\*[\s\S]*?\*\//g, "");
   const butik = las("app/butik/butik.css").replace(/\/\*[\s\S]*?\*\//g, "");

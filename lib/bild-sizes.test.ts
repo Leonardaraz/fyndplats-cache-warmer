@@ -64,8 +64,12 @@ const tal = (re: RegExp, vad: string): number => {
   assert.ok(m, `hittar inte ${vad} i app/globals.css`);
   return Number(m[1]);
 };
-const SIDA = tal(/\n\.container\{max-width:(\d+)px;margin:0 auto;padding:0 26px\}/, ".container max-width");
-const MARGINAL = 2 * tal(/\n\.container\{max-width:\d+px;margin:0 auto;padding:0 (\d+)px\}/, ".container padding");
+const SIDA = tal(/\n\.container\{max-width:(\d+)px;margin:0 auto;padding:0 var\(--sidkant\)\}/, ".container max-width");
+// Sidans kant är en variabel (Leonard 2026-11-29): 26 px, och 16 px upp till 600 px.
+const MARGINAL = 2 * tal(/\n:root\{--sidkant:(\d+)px\}/, "--sidkant");
+const KANT_TILL = tal(/\n@media\(max-width:(\d+)px\)\{:root\{--sidkant:\d+px\}\}/, "telefonens --sidkant");
+const MARGINAL_MOBIL = 2 * tal(/\n@media\(max-width:\d+px\)\{:root\{--sidkant:(\d+)px\}\}/, "telefonens --sidkant");
+const marg = (vw: number) => (vw <= KANT_TILL ? MARGINAL_MOBIL : MARGINAL);
 const KORT_GAP = tal(/\n\.prodgrid\{display:grid;grid-template-columns:repeat\(4,1fr\);gap:\d+px (\d+)px\}/, ".prodgrid gap");
 const KORT_GAP_LUFTIG = tal(/\n\.alla-prod \.prodgrid\{gap:\d+px (\d+)px\}/, ".alla-prod .prodgrid gap");
 const KORT_RAM = tal(/@media\(min-width:881px\)\{\s*\.prod:not\(\.auction-card\):not\(\.blogg-kort\) \.pimg\{border:(\d+)px solid/, "kortets ram");
@@ -77,6 +81,8 @@ const nara = (a: number, b: number, vad: string) => assert.ok(Math.abs(a - b) < 
 test("☠️ rutornas mått på datorn är layoutens: ändras CSS:en ska bildbredderna ändras", () => {
   assert.equal(SIDA, FAST_FRAN);
   assert.equal(MARGINAL, 52);
+  assert.equal(MARGINAL_MOBIL, 32);
+  assert.equal(KANT_TILL, 600);
   // Fyra kort i sidans bredd, minus ramen på var sida.
   assert.equal((SIDA - MARGINAL - 3 * KORT_GAP) / 4 - 2 * KORT_RAM, KORT_DATOR);
   // Två spalter på produktsidan, minus ramen runt bilden.
@@ -182,8 +188,8 @@ test("mellan 125 och 175 % skalning väljs närmaste större fil, aldrig en mind
 test("hjältebilden: sidans bredd minus marginalen på mobil, spalten mellan 761 och 1179 px", () => {
   // Mobilen: rutan är sidans bredd minus marginalen och ramen. Strängen säger
   // två pixlar mer (ramen), aldrig mindre.
-  for (const vw of [360, 390, 414, 430, 760]) {
-    const ruta = vw - MARGINAL - 2 * HJALTE_RAM;
+  for (const vw of [360, 390, 414, 430, 600, 601, 760]) {
+    const ruta = vw - marg(vw) - 2 * HJALTE_RAM;
     assert.ok(visad(HERO_SIZES, vw) >= ruta && visad(HERO_SIZES, vw) - ruta <= 2, `hjälte ${vw}`);
   }
   // Två spalter: (bredden − marginalen − mellanrummet) / 2, minus ramen.
@@ -192,20 +198,22 @@ test("hjältebilden: sidans bredd minus marginalen på mobil, spalten mellan 761
   assert.equal(visad(HERO_SIZES, 1440), HJALTE_DATOR);
 });
 
-test("bildrutorna: 36 % av galleriets bredd på mobil (.gtile)", () => {
-  for (const vw of [360, 390, 430]) nara(visad(TILE_SIZES, vw), (vw - MARGINAL) * 0.36, `ruta ${vw}`);
+test("bildrutorna: 35 % av galleriets bredd på telefon, 36 % upp till 760 px (.gtile)", () => {
+  assert.match(css, /\n@media\(max-width:600px\)\{\.gtile\{flex-basis:35%\}\}/);
+  for (const vw of [360, 390, 430, 600]) nara(visad(TILE_SIZES, vw), (vw - MARGINAL_MOBIL) * 0.35, `ruta ${vw}`);
+  for (const vw of [601, 700, 760]) nara(visad(TILE_SIZES, vw), (vw - MARGINAL) * 0.36, `ruta ${vw}`);
   assert.equal(visad(TILE_SIZES, 1440), 180);
 });
 
 test("kortet: rutnätets kolumnbredd i varje brytpunkt", () => {
   // .prodgrid.listgrid upp till 540 px: inom sidans marginal, 12 px mellanrum.
-  const listGap = tal(/\.prodgrid\.listgrid\{grid-template-columns:repeat\(2,1fr\);gap:\d+px (\d+)px\}/, ".prodgrid.listgrid gap");
-  for (const vw of [360, 390, 414, 430, 540]) nara(visad(kortSizes(true), vw), (vw - MARGINAL - listGap) / 2, `två kort ${vw}`);
+  const listGap = tal(/\.prodgrid\.listgrid\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\);gap:\d+px (\d+)px\}/, ".prodgrid.listgrid gap");
+  for (const vw of [360, 390, 414, 430, 540]) nara(visad(kortSizes(true), vw), (vw - MARGINAL_MOBIL - listGap) / 2, `två kort ${vw}`);
   // Ett kort i full bredd.
-  nara(visad(kortSizes(false), 390), 390 - MARGINAL, "ett kort 390");
+  nara(visad(kortSizes(false), 390), 390 - MARGINAL_MOBIL, "ett kort 390");
   // Två kort med 20 px mellanrum, upp till 900 px. Från 881 px har kortet ram,
   // och strängen säger då två pixlar mer än rutan, aldrig mindre.
-  for (const vw of [600, 768, 880]) nara(visad(kortSizes(true), vw), (vw - MARGINAL - KORT_GAP) / 2, `två kort ${vw}`);
+  for (const vw of [541, 600, 601, 768, 880]) nara(visad(kortSizes(true), vw), (vw - marg(vw) - KORT_GAP) / 2, `två kort ${vw}`);
   // Fyra kort med ram, upp till 1179 px, och sedan fast bredd.
   for (const vw of [901, 1000, 1100, 1179]) nara(visad(kortSizes(true), vw), (vw - MARGINAL - 3 * KORT_GAP) / 4 - 2 * KORT_RAM, `fyra kort ${vw}`);
   for (const vw of [1180, 1181, 1440, 1920, 2560]) assert.equal(visad(kortSizes(true), vw), KORT_DATOR);
@@ -219,7 +227,7 @@ test("/alla-produkter och /rea: samma kort, men tre i bredd mellan 761 och 900 p
   const s = kortSizes(true);
   for (const vw of [761, 800, 900]) assert.ok(visad(s, vw) >= (vw - MARGINAL - 2 * 20) / 3, `tre kort ${vw}`);
   // Två kort med 16 px mellanrum: rutan är 2 px bredare än strängen säger (0,7 %).
-  for (const vw of [600, 760]) assert.ok((vw - MARGINAL - 16) / 2 - visad(s, vw) <= 2, `två kort ${vw}`);
+  for (const vw of [600, 760]) assert.ok((vw - marg(vw) - 16) / 2 - visad(s, vw) <= 2, `två kort ${vw}`);
   // Fyra kort från 901 px, med 28 px mellanrum: rutan är 6 px smalare än
   // strängen säger. Filen blir aldrig för liten, och högst 6 px för stor.
   for (const vw of [901, 1000, 1179]) {
@@ -232,7 +240,7 @@ test("telefonen får aldrig en för liten fil, och en lättare än förut", () =
   // iPhone 390 px i 3x: hjälten 1084w, bildrutorna 384w.
   assert.equal(vald(HERO_SIZES, 390, 3), 1084);
   assert.equal(vald(TILE_SIZES, 390, 3), 384);
-  // Kortet på telefon: rutan är 163 px på en iPhone (390 px), 489 px i 3x.
+  // Kortet på telefon: rutan är 173 px på en iPhone (390 px), 519 px i 3x (16 px kant sedan 2026-11-29).
   // Förut valdes 640w, nu 530w: 31 % färre pixlar.
   assert.equal(vald(kortSizes(true), 390, 3), 530);
   assert.equal(vald(kortSizes(true), 430, 3), 640);

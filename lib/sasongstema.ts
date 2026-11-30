@@ -50,6 +50,14 @@ export const SASONGSTEMAN: readonly Sasongstema[] = [
   { namn: "blackweek", fran: "2026-11-22T23:00:00Z", till: "2026-11-26T23:00:00Z" },
   { namn: "blackfriday", fran: "2026-11-26T23:00:00Z", till: "2026-11-27T23:00:00Z" },
   { namn: "blackweekend", fran: "2026-11-27T23:00:00Z", till: "2026-11-29T23:00:00Z" },
+  // Cyber Monday (Leonard 2026-11-29: "cyber monday tema för våran startsidas
+  // hero sektion ... efter dagen är slut så säg 02:00 på tisdag natt så är vi
+  // tillbaka till orginal tema"). Tar vid i samma ögonblick som Black Week
+  // slutar, måndag 30 november 00:00 svensk tid, och slutar tisdag 1 december
+  // 02:00 svensk tid, natten efter måndagen. Vintertid (UTC+1): 02:00 är
+  // 01:00 UTC. Mergen är 03:00 på måndagen, så temat syns från första sidan
+  // efter deployen.
+  { namn: "cybermonday", fran: "2026-11-29T23:00:00Z", till: "2026-12-01T01:00:00Z" },
 ];
 
 const NAMN = /^[a-z]+$/;

@@ -151,7 +151,7 @@ describe("stilen: raderna gäller datorn, telefonen sveper som förut", () => {
 
   it("telefonens register är orört: en rad man sveper, utan antal i knapparna", () => {
     const mobil = css.slice(css.indexOf("@media(max-width:880px){"));
-    assert.match(mobil, /\.butik2 \.b2-grupp-lista\{position:relative;display:flex;gap:8px;margin-inline:-26px;padding:2px 26px 4px;overflow-x:auto;/);
+    assert.match(mobil, /\.butik2 \.b2-grupp-lista\{position:relative;display:flex;gap:8px;margin-inline:calc\(-1\*var\(--sidkant\)\);padding:2px var\(--sidkant\) 4px;overflow-x:auto;/);
     assert.match(mobil, /\.butik2 \.b2-sub-antal\{display:none\}/);
     assert.doesNotMatch(mobil.slice(0, mobil.indexOf("\n}\n")), /b2-rader|b2-vaxla|b2-fler/);
   });

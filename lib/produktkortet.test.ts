@@ -79,7 +79,8 @@ describe("produktkortet är en bricka utan ram och utan knapp", () => {
   });
 
   it("mobilens rutnät håller sig inom containern, så plattorna linjerar med rubriken", () => {
-    assert.match(css, /@media\(max-width:540px\)\{\s*\.prodgrid\.listgrid\{grid-template-columns:repeat\(2,1fr\);gap:24px 12px\}\s*\.listgrid \.prod \.pbody\{padding:10px 2px 0\}\s*\}/);
+    // minmax(0,1fr) sedan 2026-11-29: ett kort som inte går att bryta får inte göra sin kolumn bredare.
+    assert.match(css, /@media\(max-width:540px\)\{\s*\.prodgrid\.listgrid\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\);gap:24px 12px\}\s*\.listgrid \.prod \.pbody\{padding:10px 2px 0\}\s*\}/);
     assert.doesNotMatch(css, /\.prodgrid\.listgrid\{[^}]*margin-inline/);
   });
 });
