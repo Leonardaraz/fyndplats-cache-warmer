@@ -102,7 +102,7 @@ med hela skåpet. De andra sju går inte utan att texten kommer tillbaka.
 ### Fotopanelen ur en infografik (2026-11-29)
 
 Många av feedens extra bilder (position 4–7) är infografik: en rubrik på tyska och ett eller flera foton i ramar. Fotot i en
-panel går att skära ut utan att texten följer med, och bilderna är 2000 × 2000 så utsnittet blir skarpt. Tolv sidor hade för få
+panel går att skära ut utan att texten följer med, och bilderna är 2000 × 2000 så utsnittet blir skarpt. Sju utkast hade för få
 rena bilder vid första genomgången, och fyra av dem fick så sina femte bilder (`eeb5d794`, `e655466d`, `8849f05b`, `90feb6df`).
 Mät panelens kanter på ett kontaktark, skär några pixlar innanför och titta på utsnittets övre och undre kant i full storlek.
 Kasta ett utsnitt som har en kantgrafik eller en bildtext kvar. Se `docs/claude/48-de-76-utkasten.md` för vad som gick fel med
