@@ -1,0 +1,4 @@
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+8504a05b 940 94 cm i punkten för den mellanstora modellen och 1000 mm på bilden: det lägre talet, skrivet som 940 mm
+8504a05b 6 0,5–0,6 cm i punkten och 5–15 mm i specifikationen och på bilden: det lägre talet, skrivet som 5–6 mm

@@ -46,7 +46,10 @@ def main():
     for p in S['produkter']:
         k = p['id8']
         d = json.load(open(f'{arb}/cand/{k}/data.json', encoding='utf-8'))
-        u = json.load(open(f'{arb}/cand/{k}/ut.json', encoding='utf-8'))
+        ut_fil = f'{arb}/cand/{k}/ut.json'
+        if not os.path.exists(ut_fil):
+            ut_fil = f'{arb}/cand/{k}/ut_0.json'   # en familjesida (`ingest_familj.py`): en avläsning per variant, ut_0 är den första varianten
+        u = json.load(open(ut_fil, encoding='utf-8'))
         v = d['variants'][0]
         sam = p.get('sammanslagen')   # en sammanslagen sida: antal varianter; ingen rad i sku.tsv och variant.tsv
         if sam:
@@ -94,6 +97,16 @@ def main():
         pk = [x for x in (u.get('punkter') or []) if not MODELL.search(x)]
         if pk:
             txt += '=== källa: punkter på VEVOR:s sida ===\n' + '\n'.join(pk) + '\n'
+        # En familjesida (`ingest_familj.py`): varje varians egen avläsning är en källa, så att siffergrinden ser varje varians tal (mått, vikt, last)
+        i_var = 0
+        while os.path.exists(f'{arb}/cand/{k}/ut_{i_var}.json'):
+            ui = json.load(open(f'{arb}/cand/{k}/ut_{i_var}.json', encoding='utf-8'))
+            val = ' / '.join(str(c) for c in d['variants'][i_var]['ch']) if i_var < len(d['variants']) else str(i_var + 1)
+            txt += f'=== källa: variant {i_var + 1} ({val}), VEVOR:s namn, punkter och specifikation ===\n'
+            txt += re.sub(r'\b(\d{3})-(\d{3})\b', r'\1 till \2', str(ui.get('namn') or '')) + '\n'
+            txt += '\n'.join(x for x in (ui.get('punkter') or []) if not MODELL.search(x)) + '\n'
+            txt += '\n'.join(f'{r[0]}: {r[1]}' for r in (ui.get('spec') or []) if not MODELL.search(str(r[0]))) + '\n'
+            i_var += 1
         matt = p.get('matt', [])
         for i, r in enumerate(matt, 1):
             if MODELL.search(r) or r.startswith('=== '):
