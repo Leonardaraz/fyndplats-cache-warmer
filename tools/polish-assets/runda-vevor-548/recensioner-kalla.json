@@ -1,0 +1,76 @@
+{
+  "663ccfc0": {
+    "productId": "663ccfc0-9fde-4366-8fbe-8b2b97beae8e",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "8e587038": {
+    "productId": "8e587038-b513-4ff5-b309-32ee79cdd096",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 5,
+    "attBesluta": [
+      {
+        "id": "gen-89tvms",
+        "betyg": 4,
+        "datum": "2026-08-04",
+        "foton": 0,
+        "text": "It's a pretty good battery box. The main issue is that the packaging is sub-standard. Mine arrived with zero external damage, but inside one of the latches chewed the he** out of one side panel. And there was a dent in the top panel. If that doesn't bother you, then this a a fantastic battery box. Just don't expect perfection when you open the package."
+      }
+    ]
+  },
+  "3c2f62cc": {
+    "productId": "3c2f62cc-0935-4f2a-a0e9-d326edd3e209",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": [
+      {
+        "id": "gen-1cskdxf",
+        "betyg": 4,
+        "datum": "2026-04-26",
+        "foton": 0,
+        "text": "La caja esta bastante bien, la he usado para meter un cargador de un coche eléctrico para que no se moje es perfecta el cierre está un poco duro pero es bueno para que no le entre agua."
+      },
+      {
+        "id": "gen-13bhnj2",
+        "betyg": 4,
+        "datum": "2025-05-23",
+        "foton": 0,
+        "text": "Le boîtier est de bonne qualité: solide, bien conçu et parfaitement étanche. La visserie fournie, en revanche, n’était pas adaptée, je l’ai remplacée. J’avais profité d’une promotion lors de l’achat, ce qui ramenait le prix à un niveau juste et cohérent avec le produit. J’aurais aimé en commander d’autres, car j’en ai réellement besoin, mais à son tarif hors promotion, c’est tout simplement dissuasif. Dommage."
+      }
+    ]
+  },
+  "a6383bf8": {
+    "productId": "a6383bf8-eb85-4fb1-82d0-bdfa727a3d36",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1ujajye",
+        "betyg": 4,
+        "datum": "2026-09-21",
+        "foton": 0,
+        "text": "Used it once one two tyres, took me a bit to find the “sweet spot” also pose massive risk of damaging alloys. Nothing wrong with the product, if I had an off roader etc I wouldn’t mind that so something to keep in mind. It will get the job done at home but there’s better and more straightforward ones available"
+      },
+      {
+        "id": "gen-it8855",
+        "betyg": 4,
+        "datum": "2026-08-26",
+        "foton": 0,
+        "text": "Good heavy construction just right for the demanding task."
+      }
+    ]
+  }
+}
