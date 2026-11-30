@@ -1,0 +1,58 @@
+{
+  "80c39dc1": {
+    "productId": "80c39dc1-b84c-4ee0-bb2e-70d9f0bfa0e3",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "9280575a": {
+    "productId": "9280575a-48ee-4b8f-9e2a-9cfb621e78f5",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-qtxkks",
+        "betyg": 5,
+        "datum": "2026-04-22",
+        "foton": 0,
+        "text": "These worked perfect. Adjustable to any angle and can use in flats to match the stairs. Great!"
+      },
+      {
+        "id": "gen-reu3y2",
+        "betyg": 5,
+        "datum": "2026-02-19",
+        "foton": 0,
+        "text": "Excellent value, now just hope I can find the right stock to use em with. Plan to use them to hold mini studs for creating individual stalls to slide screens into."
+      },
+      {
+        "id": "gen-110tsuh",
+        "betyg": 5,
+        "datum": "2025-09-26",
+        "foton": 0,
+        "text": "Mooi materiaal, vrij licht van uitvoering, maar bruikbaar om een mooi werk te leveren aan budget prijs. En dat was voor ons het belangrijkste. Mooi maar betaalbaar en kwalitatief absoluut in orde. Heb net mijn 2e bestelling geplaatst nadat de eerste voor herhaling was beoordeeld door de familie."
+      },
+      {
+        "id": "gen-ggoy0y",
+        "betyg": 5,
+        "datum": "2024-08-22",
+        "foton": 0,
+        "text": "J'ai bien eu du mal à trouver un système de fixation pour des barreaux sans avoir à souder ni percer. Très bon produit."
+      }
+    ]
+  },
+  "0c25d3fe": {
+    "productId": "0c25d3fe-6b2e-4af2-9b55-68b41720beb5",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  }
+}
