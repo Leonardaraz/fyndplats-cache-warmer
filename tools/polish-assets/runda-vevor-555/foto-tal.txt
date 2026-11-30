@@ -1,0 +1,4 @@
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+0cdbce93 6 0,5–0,6 cm i punkterna och 5–15 mm i specifikationen och på bilden: det lägre talet, skrivet som 5–6 mm
+429b4839 1981 78 tum i specifikationen och 1981 mm på bilden (handtagets höjd): skrivet som 78 tum (1981 mm)
