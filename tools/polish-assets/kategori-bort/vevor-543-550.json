@@ -1,0 +1,120 @@
+{
+ "namn": "vevor-543-550",
+ "rader": [
+  {
+   "kort": "edfaa922",
+   "pid": "edfaa922-b213-4aad-a83f-999d32af11bb",
+   "bort": [
+    "Bil & Garage > Takräcken & lastbärare"
+   ],
+   "behall": [
+    "Bil & Garage",
+    "Bil & Garage > Domkrafter & billyftar"
+   ]
+  },
+  {
+   "kort": "4d768412",
+   "pid": "4d768412-d8eb-4a3a-a070-44a943e4d8d2",
+   "bort": [
+    "Bygg & Renovering > VVS & vatten",
+    "Bygg & Renovering"
+   ],
+   "behall": [
+    "Verktyg & Maskiner",
+    "Verktyg & Maskiner > Svetsning"
+   ]
+  },
+  {
+   "kort": "7bb7decd",
+   "pid": "7bb7decd-03af-4932-8703-8f7c99f7bdbb",
+   "bort": [
+    "Bygg & Renovering > VVS & vatten",
+    "Bygg & Renovering"
+   ],
+   "behall": [
+    "Verktyg & Maskiner",
+    "Verktyg & Maskiner > Svetsning"
+   ]
+  },
+  {
+   "kort": "9bd14c06",
+   "pid": "9bd14c06-0e69-4368-8e5d-eb4bc6d323e1",
+   "bort": [
+    "Kök & Husgeråd > Köksredskap & Tillbehör",
+    "Kök & Husgeråd"
+   ],
+   "behall": [
+    "Verktyg & Maskiner",
+    "Verktyg & Maskiner > Verktygstillbehör"
+   ]
+  },
+  {
+   "kort": "ed62c46e",
+   "pid": "ed62c46e-a231-4646-886a-7b82a13a79a9",
+   "bort": [
+    "Bil & Garage > Bilverktyg"
+   ],
+   "behall": [
+    "Bil & Garage",
+    "Bil & Garage > Verkstadsutrustning"
+   ]
+  },
+  {
+   "kort": "508a9097",
+   "pid": "508a9097-ea7c-4d43-b12d-e64d32523b9f",
+   "bort": [
+    "Kök & Husgeråd > Köksredskap & Tillbehör",
+    "Kök & Husgeråd"
+   ],
+   "behall": [
+    "Verktyg & Maskiner",
+    "Verktyg & Maskiner > Verktygstillbehör"
+   ]
+  },
+  {
+   "kort": "53f1ead9",
+   "pid": "53f1ead9-778b-4bf9-8de3-f866c9563a13",
+   "bort": [
+    "Trädgård & Utemöbler > Trädgårdsmaskiner",
+    "Trädgård & Utemöbler"
+   ],
+   "behall": [
+    "Verktyg & Maskiner",
+    "Verktyg & Maskiner > Verktygstillbehör"
+   ]
+  },
+  {
+   "kort": "421b170c",
+   "pid": "421b170c-6b93-4860-80cf-b04535007fe2",
+   "bort": [
+    "Bil & Garage > Husbil & husvagn"
+   ],
+   "behall": [
+    "Bil & Garage",
+    "Bil & Garage > Bil & släp"
+   ]
+  },
+  {
+   "kort": "79a8f4fe",
+   "pid": "79a8f4fe-7843-44d1-956e-7e136d96e7a9",
+   "bort": [
+    "Bil & Garage > Bildelar"
+   ],
+   "behall": [
+    "Bil & Garage",
+    "Bil & Garage > Bil & släp"
+   ]
+  },
+  {
+   "kort": "663ccfc0",
+   "pid": "663ccfc0-9fde-4366-8fbe-8b2b97beae8e",
+   "bort": [
+    "Bil & Garage > Husbil & husvagn"
+   ],
+   "behall": [
+    "Bil & Garage",
+    "Bil & Garage > Bil & släp"
+   ]
+  }
+ ]
+}
