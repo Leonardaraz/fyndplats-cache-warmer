@@ -1,3 +1,2 @@
 # <kort>  <källpositioner>  <skäl>
-ce4a4e15  1,2  tillbehörsfotot och en miljöbild läggs sist, så att en produktbild blir huvudbild och delningsbild
 2753d6b5  1,2  tillbehörsfotot och en miljöbild läggs sist, så att en produktbild blir huvudbild och delningsbild

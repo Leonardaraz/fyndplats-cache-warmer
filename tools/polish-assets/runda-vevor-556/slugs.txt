@@ -1,3 +1,2 @@
 fbdbc73c manuell-kakelskarare-infraror-positionering-tre-langder
-ce4a4e15 manuell-kakelskarare-laserpositionering-aluminiumram-tre-langder
 2753d6b5 manuell-kakelskarare-dubbla-skenor-laserpositionering
