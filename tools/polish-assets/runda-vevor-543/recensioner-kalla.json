@@ -1,0 +1,85 @@
+{
+  "232a963a": {
+    "productId": "232a963a-2d92-4975-b57d-94d00d5f3aa2",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 6,
+    "attBesluta": []
+  },
+  "a4445b12": {
+    "productId": "a4445b12-3f46-44cc-b7eb-70718e440c87",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": [
+      {
+        "id": "gen-al7ic",
+        "betyg": 5,
+        "datum": "2026-10-29",
+        "foton": 0,
+        "text": "Works well loaded to capacity and would recommend them to anyone moving lathes"
+      },
+      {
+        "id": "gen-1wppuc2",
+        "betyg": 5,
+        "datum": "2026-10-04",
+        "foton": 0,
+        "text": "Needed to put my big mobile generator around my building inside on the concert and did a great job"
+      }
+    ]
+  },
+  "edfaa922": {
+    "productId": "edfaa922-b213-4aad-a83f-999d32af11bb",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-l4k6hc",
+        "betyg": 5,
+        "datum": "2026-10-24",
+        "foton": 0,
+        "text": "Absolut gute Qualität! Heber hat gute Führung damit er nicht wackelt! Perfekt zu empfehlen"
+      }
+    ]
+  },
+  "c6182d83": {
+    "productId": "c6182d83-b90a-47cd-b89e-bbca78fce124",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-13jkjvr",
+        "betyg": 5,
+        "datum": "2026-08-25",
+        "foton": 0,
+        "text": "Really happy with this purchase. Feels precise and trustworthy in use. Recommended."
+      },
+      {
+        "id": "gen-16645bk",
+        "betyg": 5,
+        "datum": "2026-08-09",
+        "foton": 0,
+        "text": "Got it a year ago, used it every day for a week. It takes some time to dial in the settings so the thing runs smoothly, but when its done correct, the thing flies. Got about 40kg of pure copper from this machine. Not a bad investment."
+      }
+    ]
+  },
+  "a8b6e69a": {
+    "productId": "a8b6e69a-8928-4a56-8a89-07806903fa51",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 6,
+    "attBesluta": []
+  }
+}
