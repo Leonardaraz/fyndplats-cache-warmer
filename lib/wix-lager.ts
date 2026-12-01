@@ -1273,19 +1273,33 @@ export const fraktmejlKo = {
 // ── Avikön → FyndplatsAvier (lib/avi-ko.ts, app/api/cron/avier) ─────────────
 
 export const avier = {
-  /** Rader som ingen körning har tagit, äldst först. */
+  /**
+   * Rader utan utfall, äldst först. Också de som en körning tog men aldrig blev
+   * klar med: anroparen skiljer dem åt med `radLage` (lib/avi-ko.ts).
+   */
   async vantande(max: number): Promise<Rad[]> {
     return fraga(K.avier, {
-      filter: { handledAt: { $exists: false } },
+      filter: { doneAt: { $exists: false } },
       sort: [{ fieldName: "_createdDate", order: "ASC" }],
       limit: max,
     });
   },
 
-  /** Tar raden villkorat, så att två samtidiga körningar aldrig skickar samma avi. */
-  async ta(id: string): Promise<boolean> {
-    const p = await patcha(K.avier, id, [satt("handledAt", nu())], { handledAt: { $exists: false } });
-    return p.utfall === "applied";
+  /**
+   * Tar raden villkorat, så att två samtidiga körningar aldrig skickar samma
+   * avi. En övergiven rad tas på sin gamla stämpel och räknar körningen som
+   * dog som ett försök. Raden som den ser ut efter, eller null om en annan
+   * körning hann före.
+   */
+  async ta(id: string, rad: Rad, lage: "ny" | "overgiven"): Promise<Rad | null> {
+    const tid = nu();
+    if (lage === "ny") {
+      const p = await patcha(K.avier, id, [satt("handledAt", tid)], { handledAt: { $exists: false } });
+      return p.utfall === "applied" ? { ...rad, handledAt: tid } : null;
+    }
+    const attempts = (typeof rad.attempts === "number" ? rad.attempts : 0) + 1;
+    const p = await patcha(K.avier, id, [satt("handledAt", tid), satt("attempts", attempts)], { handledAt: rad.handledAt });
+    return p.utfall === "applied" ? { ...rad, handledAt: tid, attempts } : null;
   },
 
   /** Raden är klar: skickad eller nekad, med skälet. */

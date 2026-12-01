@@ -27,6 +27,65 @@ export const AVI_MAX_FORSOK = 3;
 /** Högst så många rader per körning (cronen går var 15:e minut). */
 export const AVI_MAX_PER_KORNING = 20;
 
+/**
+ * En tagen rad utan utfall efter så här lång tid är övergiven. Körningen lever
+ * högst en minut (maxDuration 60), så den som tog raden dog innan den hann
+ * skriva utfallet eller lämna tillbaka raden. Utan en väg tillbaka hade raden
+ * legat kvar för alltid och kunden aldrig fått sin avi.
+ */
+export const AVI_OVERGIVEN_MS = 10 * 60_000;
+
+/** ny: aldrig tagen, eller lämnad tillbaka. overgiven: tagen av en körning som dog. pagar: tagen just nu. */
+export type RadLage = "ny" | "overgiven" | "pagar";
+
+/** Läget för en rad som saknar `doneAt`. */
+export function radLage(rad: Record<string, unknown>, nuMs: number): RadLage {
+  const tagen = rad.handledAt;
+  if (tagen === undefined || tagen === null || tagen === "") return "ny";
+  const ms = typeof tagen === "string" ? Date.parse(tagen) : Number.NaN;
+  // En tid som inte går att läsa bevisar ingen levande körning.
+  if (!Number.isFinite(ms)) return "overgiven";
+  return nuMs - ms >= AVI_OVERGIVEN_MS ? "overgiven" : "pagar";
+}
+
+/**
+ * Radens egna nummer, för loggen och larmet. Raden är främmande indata, så
+ * bara siffror respektive bokstäver och siffror följer med, och bara korta.
+ */
+export function aviEtikett(rad: Record<string, unknown>): { order?: string; sparning?: string } {
+  const o = typeof rad.orderNumber === "number" ? String(rad.orderNumber) : typeof rad.orderNumber === "string" ? rad.orderNumber.trim() : "";
+  const s = typeof rad.trackingNumber === "string" ? rad.trackingNumber.replace(/\s+/g, "") : "";
+  return {
+    order: /^\d{1,12}$/.test(o) ? o : undefined,
+    sparning: /^[A-Za-z0-9]{1,40}$/.test(s) ? s : undefined,
+  };
+}
+
+/** Utfall där kunden inte fick avin: någon måste skicka den för hand. */
+export function larmas(resultat: string): boolean {
+  return /^(nekad|fel)\b/.test(resultat);
+}
+
+/** Ett mejl till Leonard om körningens avier som inte nådde kunden, eller null. */
+export function aviLarm(utfall: { order?: string; sparning?: string; resultat: string }[]): { amne: string; text: string } | null {
+  const larm = utfall.filter((u) => larmas(u.resultat));
+  if (larm.length === 0) return null;
+  const amne = larm.length === 1 ? "Avikön: en avi nådde inte kunden" : `Avikön: ${larm.length} avier nådde inte kunden`;
+  const rader = larm.map((u) => {
+    const vem = [u.order ? `order ${u.order}` : "okänd order", u.sparning ? `spårning ${u.sparning}` : null].filter(Boolean).join(", ");
+    return `- ${vem}: ${u.resultat}`;
+  });
+  const text = [
+    "Avikön kunde inte skicka de här avierna till kunden. Transportörens mejl ligger",
+    "kvar i inkorgen: skicka avin för hand.",
+    "",
+    ...rader,
+    "",
+    "Utfallet står också på raden i FyndplatsAvier (result).",
+  ].join("\n");
+  return { amne, text };
+}
+
 /** Transportörernas domäner. En underdomän räknas (l.postnord.com, hamta.dhl.com). */
 export const TILLATNA_DOMANER = [
   "postnord.com",

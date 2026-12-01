@@ -6,7 +6,18 @@
 // från en läsning av främmande mejl, så den granskas här innan något skickas.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { AVI_MAX_FORSOK, granskaAvi, ordernummerStammer, tillatenLank } from "./avi-ko.ts";
+import { readFileSync } from "node:fs";
+import {
+  AVI_MAX_FORSOK,
+  AVI_OVERGIVEN_MS,
+  aviEtikett,
+  aviLarm,
+  granskaAvi,
+  larmas,
+  ordernummerStammer,
+  radLage,
+  tillatenLank,
+} from "./avi-ko.ts";
 
 const HEL = {
   trackingNumber: " 01200000000017 ",
@@ -156,4 +167,67 @@ test("ordernumret jämförs med Wix-orderns nummer", () => {
 
 test("ett fel hos Resend prövas om, men inte i evighet", () => {
   assert.equal(AVI_MAX_FORSOK, 3);
+});
+
+test("☠️ en rad som en körning tog men aldrig blev klar med tas tillbaka", () => {
+  const nu = Date.parse("2026-12-02T08:40:00.000Z");
+  const tagen = (msSedan: number) => ({ handledAt: new Date(nu - msSedan).toISOString() });
+  assert.equal(radLage({}, nu), "ny");
+  assert.equal(radLage({ handledAt: "" }, nu), "ny");
+  assert.equal(radLage(tagen(30_000), nu), "pagar", "en levande körning får vara i fred");
+  assert.equal(radLage(tagen(AVI_OVERGIVEN_MS - 1), nu), "pagar");
+  assert.equal(radLage(tagen(AVI_OVERGIVEN_MS), nu), "overgiven");
+  assert.equal(radLage({ handledAt: "inte en tid" }, nu), "overgiven", "en oläslig stämpel bevisar ingen levande körning");
+  // Funktionen lever högst 60 sekunder: marginalen ska vara stor.
+  assert.ok(AVI_OVERGIVEN_MS >= 5 * 60_000);
+});
+
+test("radens nummer i loggen och larmet: bara korta siffror och tecken", () => {
+  assert.deepEqual(aviEtikett(HEL), { order: "10001", sparning: "01200000000017" });
+  assert.deepEqual(aviEtikett({ orderNumber: 10001, trackingNumber: "CC 0000 0001 2DE" }), { order: "10001", sparning: "CC000000012DE" });
+  assert.deepEqual(aviEtikett({ orderNumber: "#10001<b>", trackingNumber: "1Z<script>" }), { order: undefined, sparning: undefined });
+  assert.deepEqual(aviEtikett({ trackingNumber: "A".repeat(41) }), { order: undefined, sparning: undefined });
+});
+
+test("☠️ varje avi som inte når kunden larmas, i ett mejl per körning", () => {
+  for (const r of ["nekad: ombudet godtas inte", "nekad: spårningsnumret finns inte hos oss", "fel efter 3 försök: Resend svarade fel (x)"]) {
+    assert.equal(larmas(r), true, r);
+  }
+  for (const r of ["skickad (01200000000017, resendId=abc)", "redan skickad", "prövas igen: ordern gick inte att hämta"]) {
+    assert.equal(larmas(r), false, r);
+  }
+  assert.equal(aviLarm([{ resultat: "redan skickad" }, { order: "10001", resultat: "skickad (1, resendId=a)" }]), null);
+  const larm = aviLarm([
+    { order: "10001", sparning: "01200000000017", resultat: "nekad: spårningsnumret finns inte hos oss" },
+    { resultat: "nekad: ordernumret ser inte ut som ett" },
+    { order: "10002", resultat: "prövas igen: ordern gick inte att hämta" },
+  ]);
+  assert.ok(larm);
+  assert.equal(larm.amne, "Avikön: 2 avier nådde inte kunden");
+  assert.match(larm.text, /- order 10001, spårning 01200000000017: nekad: spårningsnumret finns inte hos oss/);
+  assert.match(larm.text, /- okänd order: nekad: ordernumret ser inte ut som ett/);
+  assert.doesNotMatch(larm.text, /10002/, "en rad som prövas igen är inte klar");
+  assert.equal(aviLarm([{ order: "10001", resultat: "fel efter 3 försök: x" }])?.amne, "Avikön: en avi nådde inte kunden");
+});
+
+test("cronen går fyra gånger i timmen, på minuter som ingen annan cron har", () => {
+  const cfg = JSON.parse(readFileSync(new URL("../vercel.json", import.meta.url), "utf8")) as { crons: { path: string; schedule: string }[] };
+  const minuter = (schema: string): Set<number> => {
+    const ut = new Set<number>();
+    for (const del of schema.split(" ")[0].split(",")) {
+      const [bas, steg] = del.split("/");
+      const [fran, till] = bas === "*" ? [0, 59] : bas.includes("-") ? bas.split("-").map(Number) : [Number(bas), steg ? 59 : Number(bas)];
+      for (let m = fran; m <= till; m += steg ? Number(steg) : 1) ut.add(m);
+    }
+    return ut;
+  };
+  const egen = cfg.crons.filter((c) => c.path === "/api/cron/avier");
+  assert.equal(egen.length, 1, "/api/cron/avier står en gång i vercel.json");
+  const mina = minuter(egen[0].schedule);
+  assert.equal(mina.size, 4, egen[0].schedule);
+  for (const c of cfg.crons) {
+    if (c.path === "/api/cron/avier") continue;
+    const krock = [...minuter(c.schedule)].filter((m) => mina.has(m));
+    assert.deepEqual(krock, [], `${c.path} (${c.schedule}) går samma minut som avikön`);
+  }
 });
