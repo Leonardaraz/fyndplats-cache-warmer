@@ -5005,7 +5005,8 @@ kortat men inte bytt.
 - ☠️ **Datumen åldras.** Julklapps-, hund- och julgransguiden säger "beställ
   senast torsdag 10 december" (3–6 arbetsdagar, framme senast fredag 18
   december), och julgranen också "senast torsdag 3 december" till lucia.
-  Efter jul behöver de tre nya datum, eller ett stycke utan datum.
+  Efter jul behöver de tre nya datum, eller ett stycke utan datum. Samma sak
+  gäller elkaminguiden (se "Köpguiden om elkaminer" nedan).
 - ☠️ **Inga lagersiffror eller antal varor i texten** ("Just nu har vi 144
   fordon"): de var fel inom några veckor. `lib/kopguider-3d.test.ts` fäller
   formuleringarna. Inga priser heller: de står på produktsidan.
@@ -5028,6 +5029,41 @@ ritar om dem lokalt med Playwright, aldrig i bygget.
   `public/`, eftersom bildsöket kan ha dem.
 - En vara på en 3D-bild kan ta slut. Bilden står kvar, och länken går till
   kategorin. Produktraderna fångas av veckans kontroll av döda länkar.
+
+## Köpguiden om elkaminer: vald ur besöken (Leonard 2026-12-01)
+
+"hitta ett bra ämne att göra en 10/10 köpguide som leder till köp och bra
+läsning." Guiden är `content/blog/elkamin-kopguide-2026.md`, i samma form som
+de fem 3D-guiderna ovan, och proven står i `lib/kopguide-elkamin.test.ts`.
+
+**Varför elkaminer.** Search Console och GA4 gick inte att läsa (ingen sida
+eller egenskap vald i HYPD), Semrush hade inga API-enheter kvar, och HYPD:s
+sökvolymer ingår inte i planen. Underlaget blev därför Vercels besöksstatistik
+för november och katalogen:
+
+- `/kategori/elkaminer` hade 66 besökare och 173 sidvisningar, flest av alla
+  varukategorier utom julgranarna, möblerna och hemmet, och 2,6 visningar per
+  besökare. Ingen guide fanns om elkaminer.
+- 36 elkaminer i lager 2026-12-01 i alla sorter: med omramning, för vägg och
+  inbyggnad, TV-bänk, glas på tre sidor, kaminstil och minikaminer.
+- Säsongen är nu, och sökrutan rättar redan "ellamin" till "elkamin".
+
+**Innehållet.** Kort svar, snabbval, tre steg (platsen med djupet från väggen,
+värmen och lågan), produktrader efter plats, vad värmen kostar, säkerhet,
+beställningsdag, elkamin mot etanol och ved, och åtta frågor. 24 varor, alla
+i lager 2026-12-01, kontrollerade mot `/api/search-index`. Fakta om varje vara
+kommer ur dess egen titel och beskrivning. Tillverkarnas rumsstorlekar står som
+tillverkarnas (20–37 m² för 1 800–2 000 W), med rådet att räkna med den lägre
+siffran i ett dragigt hus.
+
+**Bilderna** ritas av `tools/bloggbild/elkamin.json`: omslaget, snabbvalet,
+djupet från väggen (8,3, 22 och 30 cm) och lågan.
+
+- ☠️ **Datumet åldras:** "beställ senast torsdag 10 december" står i guiden,
+  som i julklapps-, hund- och julgransguiden. Efter jul behöver den ett nytt
+  datum eller ett stycke utan datum. Provet fäller när raden försvinner, så
+  att bytet blir ett medvetet val.
+- Elpriset i räkneexemplet (2 kronor per kWh) är ett exempel, inget löfte.
 
 ## Produkttextens länkar till syskon som flyttat, och slutsålda sidors länk (2026-11-11)
 
@@ -5425,6 +5461,58 @@ fokus.
 2,1 MB JSON). På ett svagt nät dröjer första förslagen 2–4 s efter att fingret
 landat i fältet; under tiden visar sökläget kortens platser. Ett svar från
 servern för de första bokstäverna medan indexet hämtas vore nästa steg.
+
+## Datorns sökpanel: en bred panel med varorna i ett rutnät (Leonard 2026-12-01)
+
+Leonards skärmbild visade datorns sökruta med tomt fält: senaste sökningarna
+och exemplen som chips, och under dem fyra varor med bilder på 46 px. "kan du
+göra sökfältet för dator i samma nivå och funktionell som på telefonen för
+just nu är den skit." Panelen var en lista lika bred som fältet (640 px), sju
+rader där chipsen tog plats från varorna.
+
+Nu öppnar rutan i sidhuvudets rad (`<SearchBox bred />` i
+`components/site.tsx`) en bred panel (`components/searchbox.tsx`, `bred`;
+stilen under "DATORNS SÖKPANEL" i `app/globals.css`). Proven står i
+`lib/sok-dator.test.ts` och `lib/sok-tangenter.test.ts`.
+
+- **Panelen är lika bred som sidhuvudets rad**, från loggans vänsterkant till
+  kundvagnens högerkant. Bredden och vänsterkanten mäts mot `.hrow` i samma
+  effekt som mäter höjden (`--sok-vanster`, `--sok-bredd`).
+- **Vänsterspalten** (246 px) bär sökförslagen, kategorierna, senaste
+  sökningarna och exemplen som rader. Finns inget av dem står "Tips" där (pris
+  i sökningen och "Se alla kategorier"), så att rutnätet behåller sin bredd.
+- **Varorna** står åtta i taget, fyra i bredd: samma kort som mobilens sökläge
+  (`kortet`), med stor bild, priset på bilden och namnet under. Rankningen
+  ombeds om åtta (`varorFor`, `DATOR_VAROR`), och ingenting tar plats från
+  dem. Rubriken bär "Visa alla N →", och foten är en knapp.
+- **Bilden:** `DATOR_SIZES` säger 192 px från 1 180 px skärm och annars
+  `calc( 25vw - 103px)`. Kortet blir 192 px av panelens mått (1 128 px rad,
+  1 px ram och 21 px kant, spalten, 28 px mellanrum och 14 px mellan korten),
+  och bilden 190 px innanför kortets ram. En Retina-skärm väljer då 384-filen,
+  samma som mobilens rutnät och listornas kort, och en vanlig skärm 265.
+  `lib/sok-dator.test.ts` räknar om bredden ur stilmallen.
+- **Pilarna går dit de pekar** (`nastaIRutnat` i `lib/sok-tangenter.ts`): upp
+  och ner byter rad, höger och vänster byter kort, upp från översta raden går
+  till fältet. Vänster och höger med markören i fältet flyttar markören i
+  texten. Musen väljer kortet den står på. Kategorierna står i spalten och är
+  inga val för pilarna (`katRader` är tom i panelen).
+- **Sidan under skuggas** medan panelen syns (`html[data-sok-dator]`,
+  `body::after` med z-index 49, under sidhuvudets 50). Ett klick på skuggan
+  stänger panelen utan att nå det som står under.
+- **Mobilens sökläge och mobilmenyns ruta är som förut.** Sidhuvudets rad
+  syns bara över 900 px.
+
+Mätt i Chromium mot det lokala bygget på 1 440, 1 280, 1 024 och 901 px:
+panelen linjerar med raden på pixeln, åtta kort i fyra kolumner, alla bilder
+laddade, ingen sidledsscroll, och panelen slutar ovanför skärmens nederkant
+("soffa" på 1 280 × 720: 713 av 720 px). Pilarna gav rätt kort i sex steg,
+Enter öppnade det valda kortets vara, Esc och ett klick på skuggan stängde
+panelen, axe: inga fel. Retina 1 440: 384-filen. Telefonen (393 px): sökläget
+som förut, utan bred panel och skugga. 58 kontroller, alla gröna.
+
+☠️ **Den lokala servern laddar hela katalogen vid första sidan som byggs vid
+behov** (cirka 20 s). Ett prov som trycker Enter på en vara måste vänta på det
+lokalt; på www är sidan redan byggd.
 
 ## Produktsidans huvudbild: tre fall där den syntes sent (Leonard 2026-11-20)
 
