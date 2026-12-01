@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py bördlingssatsens, flaklådans, tältets, lastbilsställens och hylsornas mått står som tal ur specifikationsraderna och måttbilderna i källans ordning, utan axelord där källan inte har några, och de axelord som står (lådans och tältets längd, bredd och höjd samt ställens bredd och höjd) står som källan och måttbilderna visar dem, så ingen axel påstås utan stöd
