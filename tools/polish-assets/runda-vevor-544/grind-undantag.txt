@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py isfisketältets, fotbollsmålets, båttrailerstyrningarnas, sprutpistolsetets och kulskruvstädets mått står som tal ur specifikationsraderna och måttbilderna i källans ordning, utan axelord där källan inte har några, och de axelord som står (isfisketältets höjd, båttrailerstyrningarnas höjd och bredd, sprutpistolernas höjd och längd samt kopptoppens bredd och kulskruvstädets bredd, djup och höjd) står som måttbilderna visar dem, så ingen axel påstås utan stöd
