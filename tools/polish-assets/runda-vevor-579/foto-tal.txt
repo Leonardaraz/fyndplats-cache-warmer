@@ -1,0 +1,4 @@
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+e09e9525 2 två tomtomtrummor räknade på dimensionsbilden
+48e79395 3 skyddsräcken på tre sidor, sett på fotona

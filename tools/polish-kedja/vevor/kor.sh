@@ -12,9 +12,14 @@ if [ "$lage" = skriv ]; then
   if [ $m -ge 41 ] && [ $m -lt 58 ]; then echo "VEVOR-synkfönster ($h:$m UTC): skriver inte"; exit 2; fi
   if [ $((h % 3)) -eq 0 ] && [ $m -ge 8 ] && [ $m -lt 33 ]; then echo "Aosoms synkfönster ($h:$m UTC): skriver inte"; exit 2; fi
 fi
+# ☠️ Följ bara körningar på DIN gren: två poleringssessioner delar repot, och den senaste körningen i hela listan kan vara den andras (runda 578, 2026-12-01 22:41:
+# den andra sessionens dispatch kom tre sekunder efter min, och torrkörningens logg som skrevs ut var deras). Vänta också tills en NY körning syns på grenen.
+RUNS="repos/$R/actions/workflows/polish-write.yml/runs?per_page=1&event=workflow_dispatch&branch=$BRANCH"
+prev=$(gh api "$RUNS" --jq '.workflow_runs[0].id')
 gh api -X POST repos/$R/actions/workflows/polish-write.yml/dispatches -f ref="$BRANCH" -f "inputs[runda]=$runda" -f "inputs[plan_sha256]=$sha" -f "inputs[lage]=$lage" || exit 3
-sleep 8
-r=$(gh api "repos/$R/actions/workflows/polish-write.yml/runs?per_page=1" --jq '.workflow_runs[0].id')
+r="$prev"
+for i in $(seq 1 30); do sleep 4; r=$(gh api "$RUNS" --jq '.workflow_runs[0].id'); [ "$r" != "$prev" ] && break; done
+[ "$r" != "$prev" ] || { echo "ingen ny körning syns på $BRANCH efter dispatchen"; exit 3; }
 until [ "$(gh api repos/$R/actions/runs/$r --jq .status)" = completed ]; do sleep 8; done
 c=$(gh api repos/$R/actions/runs/$r --jq .conclusion)
 j=$(gh api repos/$R/actions/runs/$r/jobs --jq '.jobs[0].id')
