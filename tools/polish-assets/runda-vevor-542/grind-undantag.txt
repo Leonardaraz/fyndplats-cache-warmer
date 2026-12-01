@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py avdragarens, hönsholkarnas, tältets, chuckens och plattformens mått står som tal ur specifikationsraderna och måttbilderna i källans ordning, utan axelord där källan inte har några, och de axelord som står (avdragarens produktmått och tältets arbetsyta som L × B × H, plattformens bordsyta som L × B samt chuckens diameter och höjd) står som källans specifikationsrader och bilder har dem, så ingen axel påstås utan stöd

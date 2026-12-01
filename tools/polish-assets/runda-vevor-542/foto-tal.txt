@@ -1,0 +1,3 @@
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+5931e54e 2500 r/min, tryckt märkning på chuckens ovansida i produktfotona (inte i källtexten)
