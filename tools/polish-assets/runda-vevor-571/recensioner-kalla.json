@@ -1,0 +1,36 @@
+{
+  "a937136e": {
+    "productId": "a937136e-fcd5-44d6-a0b5-903b66921d4d",
+    "synliga": 24,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-1gvd9ij",
+        "betyg": 5,
+        "datum": "2026-10-13",
+        "kopt": "2,4 m",
+        "foton": 0,
+        "text": "Conforme à mon besoin, j ai équipé l escalier habitation accès garage avec cette rampe, à notre goût trés pratique."
+      },
+      {
+        "id": "gen-niewoh",
+        "betyg": 5,
+        "datum": "2026-10-06",
+        "kopt": "2,4 m",
+        "foton": 0,
+        "text": "Great price for very nice handrail. Sturdy and nice looking"
+      },
+      {
+        "id": "gen-1ta9pb7",
+        "betyg": 4,
+        "datum": "2026-10-11",
+        "kopt": "2,7 m",
+        "foton": 0,
+        "text": "la qualité d'assemblage est moyenne mais aspect correct et qualité correct"
+      }
+    ]
+  }
+}
