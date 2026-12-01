@@ -1,16 +1,27 @@
 // emails/delivery-notification.tsx
 //
-// Branded delivery notification triggered by /api/sms-inbound. Replaces the
-// carrier's "Ditt paket från AliExpress C/o ..." SMS with a Fyndplats-branded
-// email so the customer never sees the dropshipping origin.
+// Fyndplats leveransmejl: "kan hämtas" från avikön (app/api/cron/avier),
+// levererat och på väg från spårningen (lib/delivery-notify.ts) och
+// /api/admin/send-delivery. Kunden ser aldrig transportörens eget mejl eller
+// SMS, som kan bära leverantörens namn. SMS-vägen (app/api/sms-inbound) finns
+// i koden men används inte (Leonard 2026-12-01).
 //
 // Layout: reuses _layout EmailShell (same orange/char palette as the rest of
 // the order/shipping/refund mails). Status drives the headline, body copy, and
 // whether the pickup-code card is shown.
+//
+// AVIN ("kan hämtas", Leonard 2026-12-01): kort ämne med koden, rubriken
+// "Ditt paket kan hämtas" och ombudet i texten under, hämtkoden stor med
+// sista hämtdagen under, och EN knapp som säger vems sida den öppnar ("Visa
+// hos PostNord"). Transportören står en gång. Förr tävlade två orange knappar
+// ("Hämta ditt paket" och "Spåra ditt paket"), transportören stod två gånger
+// och hela adressen stod i rubriken (i versaler) och i ämnet. Levererat och på
+// väg ser ut som förut.
 
 import { Column, Img, Link, Row, Section, Text } from "@react-email/components";
 import { BRAND, EmailShell, block, text } from "./_layout";
 import type { OrderLineItem } from "./order-confirmation";
+import { lankensTransportor } from "../lib/avi-ko";
 
 // Mirrors lib/sms-parser SmsStatus — duplicated here so the email package has
 // no upstream dependency on the parser internals.
@@ -26,9 +37,13 @@ export interface DeliveryNotificationProps {
   status: DeliveryStatus;
   pickupLocation?: string;
   pickupCode?: string;
-  /** Upphämtningslänk från transportören (t.ex. PostNords l.postnord.com-länk) när
-   *  SMS:et saknar sifferkod. Renderas som en "Hämta ditt paket"-knapp. */
+  /** Upphämtningslänk från transportören (t.ex. PostNords l.postnord.com-länk).
+   *  Avin visar den som knappen "Visa hos PostNord" (namnet ur länkens domän,
+   *  lib/avi-ko.ts), de andra mejlen som "Hämta ditt paket". */
   pickupUrl?: string;
+  /** Sista dagen paketet kan hämtas, färdig text ("fredag 11 december"). Avin
+   *  visar "Hämta senast …" under hämtkoden. Utelämnas → raden visas inte. */
+  pickupDeadline?: string;
   trackingNumber?: string;
   carrier?: string;
   /** Orderns läsbara nummer, t.ex. "10042". Utelämnas → ordersammanfattningen
@@ -44,12 +59,12 @@ export interface DeliveryNotificationProps {
   flera?: boolean;
 }
 
-function statusHeadline(status: DeliveryStatus, pickupLocation?: string, flera?: boolean): string {
+function statusHeadline(status: DeliveryStatus, flera?: boolean): string {
   switch (status) {
     case "available_for_pickup":
-      return pickupLocation
-        ? `Ditt paket är nu vid ${pickupLocation}!`
-        : "Ditt paket är nu redo att hämtas!";
+      // Kort: ombudet står i texten under. En hel adress här blev tunga rader
+      // på telefonen.
+      return "Ditt paket kan hämtas";
     case "delivered":
       return flera ? "Dina paket har levererats!" : "Ditt paket har levererats!";
     case "out_for_delivery":
@@ -65,8 +80,8 @@ function statusBody(status: DeliveryStatus, pickupLocation?: string): string {
   switch (status) {
     case "available_for_pickup":
       return pickupLocation
-        ? `Ditt paket finns nu att hämta vid ${pickupLocation}. Glöm inte legitimation.`
-        : "Ditt paket finns nu redo för upphämtning hos ditt valda ombud. Glöm inte legitimation.";
+        ? `Det väntar på dig hos ${pickupLocation}. Ta med legitimation när du hämtar det.`
+        : "Det väntar på dig hos ditt ombud. Ta med legitimation när du hämtar det.";
     case "delivered":
       return "Vi hoppas att du blir nöjd! Saknas något eller stämmer inte ordern – svara på det här mejlet.";
     case "out_for_delivery":
@@ -81,13 +96,12 @@ function statusBody(status: DeliveryStatus, pickupLocation?: string): string {
 export function deliverySubject(props: Pick<DeliveryNotificationProps, "status" | "pickupLocation" | "pickupCode" | "flera">): string {
   // Email subject for Resend. Keep it short — Swedish phones truncate at ~40
   // chars on lock-screen previews.
-  const { status, pickupLocation, pickupCode, flera } = props;
+  const { status, pickupCode, flera } = props;
   switch (status) {
-    case "available_for_pickup": {
-      const loc = pickupLocation ?? "ombudet";
-      const codeFragment = pickupCode ? ` (hämtkod ${pickupCode})` : "";
-      return `Ditt paket är nu vid ${loc}${codeFragment}`;
-    }
+    case "available_for_pickup":
+      // "Ditt paket kan hämtas – kod 4821" (32 tecken): koden syns på
+      // låsskärmen. Ombudet står i mejlet; en lång adress här kapades.
+      return pickupCode ? `Ditt paket kan hämtas – kod ${pickupCode}` : "Ditt paket kan hämtas";
     case "delivered":
       return flera ? "Dina paket har levererats!" : "Ditt paket har levererats!";
     case "out_for_delivery":
@@ -105,6 +119,7 @@ export default function DeliveryNotificationEmail({
   pickupLocation,
   pickupCode,
   pickupUrl,
+  pickupDeadline,
   trackingNumber,
   carrier,
   orderNumber,
@@ -112,15 +127,25 @@ export default function DeliveryNotificationEmail({
   reviewUrl,
   flera,
 }: DeliveryNotificationProps) {
-  const headline = statusHeadline(status, pickupLocation, flera);
+  const headline = statusHeadline(status, flera);
   const body = statusBody(status, pickupLocation);
   const trackingUrl = trackingNumber
     ? `${BRAND.siteUrl}/sparning?tn=${encodeURIComponent(trackingNumber)}`
     : null;
   const visarOmdomesfraga = Boolean(reviewUrl) && status === "delivered";
+  const arAvi = status === "available_for_pickup";
+  // Avins knapp öppnar transportörens sida och säger vems ("Visa hos PostNord").
+  // Okänd domän: "Visa hos transportören", och transportören står på raden under.
+  const lankensBud = arAvi && pickupUrl ? lankensTransportor(pickupUrl) : null;
+  const sistaDag = arAvi ? pickupDeadline : undefined;
+  // Raden i inkorgen under ämnet. Ämnet säger redan att paketet kan hämtas, så
+  // avins rad säger var och hur länge.
+  const forhandstext = arAvi
+    ? `${sistaDag ? `Hämta senast ${sistaDag} hos` : "Det väntar på dig hos"} ${pickupLocation ?? "ditt ombud"}`
+    : headline;
 
   return (
-    <EmailShell preview={headline}>
+    <EmailShell preview={forhandstext}>
       <Text style={text.h1}>Hej {firstName}!</Text>
       <Text style={text.h2}>{headline}</Text>
       <Text style={text.body}>{body}</Text>
@@ -171,24 +196,35 @@ export default function DeliveryNotificationEmail({
         </Section>
       ) : null}
 
-      {pickupCode ? (
+      {/* Hämtkoden stor, och på avin sista hämtdagen under. Avin har ombudet
+          i texten under rubriken, så det står inte här en gång till. */}
+      {pickupCode || sistaDag ? (
         <Section style={block.card}>
-          <Text style={{ ...text.muted, margin: 0 }}>Hämtkod</Text>
-          <Text
-            style={{
-              fontSize: "36px",
-              fontWeight: 900,
-              margin: "6px 0 0 0",
-              color: BRAND.cta,
-              letterSpacing: "0.12em",
-              textAlign: "center",
-            }}
-          >
-            {pickupCode}
-          </Text>
-          {pickupLocation ? (
+          {pickupCode ? (
+            <>
+              <Text style={{ ...text.muted, margin: 0 }}>Hämtkod</Text>
+              <Text
+                style={{
+                  fontSize: "36px",
+                  fontWeight: 900,
+                  margin: "6px 0 0 0",
+                  color: BRAND.cta,
+                  letterSpacing: "0.12em",
+                  textAlign: "center",
+                }}
+              >
+                {pickupCode}
+              </Text>
+            </>
+          ) : null}
+          {pickupCode && pickupLocation && !arAvi ? (
             <Text style={{ ...text.muted, margin: "12px 0 0 0", textAlign: "center" }}>
               Hämtas vid <strong style={{ color: BRAND.ink }}>{pickupLocation}</strong>
+            </Text>
+          ) : null}
+          {sistaDag ? (
+            <Text style={{ fontSize: "15px", color: BRAND.ink, margin: pickupCode ? "12px 0 0 0" : 0, textAlign: "center" }}>
+              Hämta senast <strong>{sistaDag}</strong>
             </Text>
           ) : null}
         </Section>
@@ -197,9 +233,9 @@ export default function DeliveryNotificationEmail({
       {pickupUrl ? (
         <Section style={{ margin: "16px 0" }}>
           <Link href={pickupUrl} style={block.ctaButton}>
-            Hämta ditt paket
+            {arAvi ? `Visa hos ${lankensBud ?? "transportören"}` : "Hämta ditt paket"}
           </Link>
-          {carrier ? (
+          {carrier && !lankensBud ? (
             <Text style={{ ...text.muted, margin: "10px 0 0 0" }}>
               Transportör: <strong style={{ color: BRAND.ink }}>{carrier}</strong>
             </Text>
@@ -207,7 +243,8 @@ export default function DeliveryNotificationEmail({
         </Section>
       ) : null}
 
-      {trackingUrl ? (
+      {/* Avin med en länk har en enda knapp: kunden ska hämta paketet, inte spåra det. */}
+      {trackingUrl && !(arAvi && pickupUrl) ? (
         <Section style={{ margin: "16px 0" }}>
           {/* Sekundär när omdömesfrågan står i samma mejl: paketet är redan
               framme, så spårningen är uppslagsverk, inte det vi ber om. Två

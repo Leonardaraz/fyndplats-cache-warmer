@@ -113,6 +113,17 @@ const avi = (nr, over = {}) => ({
   ...over,
 });
 const sedan = (ms) => new Date(Date.now() - ms).toISOString();
+/** Dagens datum i Sverige flyttat `dagar` dagar, som ÅÅÅÅ-MM-DD (samma som lib/avi-ko.ts). */
+const svenskDagOm = (dagar) => {
+  const idag = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Stockholm", year: "numeric", month: "2-digit", day: "2-digit" }).format(Date.now());
+  const [a, m, d] = idag.split("-").map(Number);
+  return new Date(Date.UTC(a, m - 1, d + dagar)).toISOString().slice(0, 10);
+};
+/** "fredag 11 december" ur webbläsarens svenska kalender, att jämföra med mallens egen. */
+const svensktDatum = (iso) => new Intl.DateTimeFormat("sv-SE", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+/** Mejlets synliga text: utan taggar och utan länkarnas adresser. */
+const synligt = (html) => (html ?? "").replace(/<[^>]*>/g, " ").replace(/&nbsp;|&#xA0;/g, " ").replace(/\s+/g, " ");
+const antal = (text, re) => (text.match(re) ?? []).length;
 /** Dedup-anspråkets id, exakt som lib/wix-lager.ts räknar det (sammansatt → wixNyckel). */
 const wixNyckel = (nyckel) =>
   /^[A-Za-z0-9._@:+\-]{1,128}$/.test(nyckel) && !nyckel.startsWith("h:")
@@ -173,8 +184,14 @@ const skarpLogg = await medServer("skarpt lokalt (AVI_SKARP=1)", { AVI_SKARP: "1
     const m = km[0] ?? {};
     k(km.length === 1 && m.to === "kund@exempel.se", `C: ett mejl till kunden i spårningen (${km.map((x) => x.to).join(", ")})`);
     k(m.from === "Fyndplats <orders@fyndplats.se>" && m.replyTo === "info@fyndplats.com", "C: avsändare och svarsadress");
-    k(/ICA Nära Hållplatsen/.test(m.subject ?? "") && /4821/.test(m.subject ?? ""), `C: ämnet bär ombud och kod: "${m.subject}"`);
+    k(m.subject === "Ditt paket kan hämtas – kod 4821", `C: kort ämne med koden: "${m.subject}"`);
     k(/l\.postnord\.com\/AbC123xyz/.test(m.html ?? "") && /4821/.test(m.html ?? "") && /10001/.test(m.html ?? ""), "C: mejlet bär länken, koden och ordernumret");
+    const t = synligt(m.html);
+    k(/Ditt paket kan hämtas/.test(t) && /Det väntar på dig hos ICA Nära Hållplatsen, Storgatan 4\. Ta med legitimation/.test(t), "C: rubriken och ombudet i texten under");
+    k(antal(t, /Visa hos PostNord/g) === 1 && !/Spåra ditt paket|Hämta ditt paket/.test(t), "C: en enda knapp, Visa hos PostNord");
+    k(antal(t, /PostNord/g) === 1 && !/Transportör:/.test(t), `C: transportören står en gång (${antal(t, /PostNord/g)})`);
+    k(antal(t, /ICA Nära Hållplatsen/g) === 2 && !/Hämtas vid/.test(t), "C: ombudet i förhandstexten och texten, inte en gång till i kortet");
+    k(!/Hämta senast/.test(t), "C: utan datum ingen rad om sista hämtdagen");
     k(!/annan@exempel|vevor|aosom/i.test(m.html ?? ""), "C: ingen främmande adress eller leverantör i mejlet");
     const rad = r.rader[a._id];
     k(Boolean(rad?.doneAt) && /^skickad \(01200000000017, resendId=mock-1\)$/.test(rad?.result ?? "") && rad?.resendId === "mock-1", `C: raden avslutad: ${rad?.result}`);
@@ -292,6 +309,58 @@ const skarpLogg = await medServer("skarpt lokalt (AVI_SKARP=1)", { AVI_SKARP: "1
     const a = avi(nr, { orderNumber: "#10001" });
     const r = await kor("P ordernummer med #", tillstand({ avier: [a], sparning: [sparningRad(nr)] }));
     k(/^skickad/.test(r.rader[a._id]?.result ?? "") && kundmejl(r.mejl).length === 1, `P: ${r.rader[a._id]?.result}`);
+  }
+  {
+    // Sista hämtdagen om tre dagar: "Hämta senast <veckodag> <dag> <månad>".
+    const nr = "01200000000165";
+    const datum = svenskDagOm(3);
+    const a = avi(nr, { lastPickupDate: datum });
+    const r = await kor("Q sista hämtdag", tillstand({ avier: [a], sparning: [sparningRad(nr)] }));
+    const m = kundmejl(r.mejl)[0] ?? {};
+    const t = synligt(m.html);
+    const vantat = svensktDatum(datum);
+    k(new RegExp(`Hämta senast ${vantat}`).test(t), `Q: "Hämta senast ${vantat}" i mejlet`);
+    k(new RegExp(`Hämta senast ${vantat} hos ICA Nära Hållplatsen, Storgatan 4`).test(t), "Q: datumet också i förhandstexten i inkorgen");
+    k(/^skickad \(01200000000165, resendId=mock-\d+\)$/.test(r.rader[a._id]?.result ?? "") && larmmejl(r.mejl).length === 0, `Q: ${r.rader[a._id]?.result}`);
+  }
+  {
+    // Sista hämtdagen har passerat: paketet ligger inte kvar, så avin nekas och larmas.
+    const nr = "01200000000172";
+    const datum = svenskDagOm(-2);
+    const a = avi(nr, { lastPickupDate: datum });
+    const r = await kor("R sista hämtdagen passerad", tillstand({ avier: [a], sparning: [sparningRad(nr)] }));
+    k(r.rader[a._id]?.result === `nekad: sista hämtdagen (${datum}) har passerat` && kundmejl(r.mejl).length === 0 && r.notiser === 0, `R: ${r.rader[a._id]?.result}`);
+    const l = larmmejl(r.mejl);
+    k(l.length === 1 && new RegExp(`spårning ${nr}: nekad: sista hämtdagen \\(${datum}\\) har passerat`).test(l[0]?.text ?? ""), "R: larmet säger varför");
+  }
+  {
+    // Ett datum som inte går att läsa stoppar inte avin: den går utan raden, och utfallet säger det.
+    const nr = "01200000000189";
+    const a = avi(nr, { lastPickupDate: "11/12" });
+    const r = await kor("S oläsligt datum", tillstand({ avier: [a], sparning: [sparningRad(nr)] }));
+    const t = synligt(kundmejl(r.mejl)[0]?.html);
+    k(kundmejl(r.mejl).length === 1 && !/Hämta senast/.test(t) && larmmejl(r.mejl).length === 0, "S: avin skickad utan datum, inget larm");
+    k(/^skickad \(01200000000189, resendId=mock-\d+\); utan sista hämtdag: datumet står inte som ÅÅÅÅ-MM-DD$/.test(r.rader[a._id]?.result ?? ""), `S: ${r.rader[a._id]?.result}`);
+  }
+  {
+    // Ingen länk: Spåra-knappen står kvar, och transportören en gång under den.
+    const nr = "01200000000196";
+    const a = avi(nr, { pickupUrl: undefined, lastPickupDate: svenskDagOm(5) });
+    const r = await kor("V utan länk", tillstand({ avier: [a], sparning: [sparningRad(nr)] }));
+    const t = synligt(kundmejl(r.mejl)[0]?.html);
+    k(antal(t, /Spåra ditt paket/g) === 1 && !/Visa hos/.test(t), "V: Spåra ditt paket, ingen Visa hos-knapp");
+    // Provets nummer ser ut som DPD:s, så raden blir "DPD, delas ut av PostNord i Sverige" (lib/carrier-mask.ts).
+    k(antal(t, /Transportör: /g) === 1 && antal(t, /PostNord/g) === 1, `V: transportören en gång (${(t.match(/Transportör: [^.]*?Sverige|Transportör: \S+/) ?? [""])[0]})`);
+    k(/4821/.test(t) && /Hämta senast/.test(t), "V: koden och datumet i kortet");
+  }
+  {
+    // Länken går till en annan transportör: knappen säger vems sida den öppnar.
+    const nr = "01200000000202";
+    const a = avi(nr, { pickupUrl: "https://track.instabox.se/AbC", carrier: undefined, pickupCode: undefined });
+    const r = await kor("W Instabox utan kod", tillstand({ avier: [a], sparning: [sparningRad(nr)] }));
+    const m = kundmejl(r.mejl)[0] ?? {};
+    const t = synligt(m.html);
+    k(m.subject === "Ditt paket kan hämtas" && antal(t, /Visa hos Instabox/g) === 1 && !/Spåra ditt paket|Hämtkod|Transportör:/.test(t), `W: "${m.subject}", Visa hos Instabox, inget kort och ingen spårning`);
   }
 });
 k(!/Error|TypeError/.test(skarpLogg.replace(/Wix Data patch FyndplatsAvier \(500 WDE0000\)[^\n]*/g, "")), "skarpt: inga oväntade fel i serverns logg");
