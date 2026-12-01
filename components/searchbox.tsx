@@ -246,6 +246,8 @@ export function SearchBox({ onNavigate, helskarm = false, bred = false }: {
   const [popular, setPopular] = useState<Hit[]>([]);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
+  // Sant när valet flyttades med pilarna: bara då rullas raden fram (se radId nedan).
+  const pilFlytt = useRef(false);
   // Sant medan indexet hämtas. Utan det skulle panelen — som nu öppnas direkt —
   // hinna visa "Inga produkter matchade" innan vi ens har något att matcha mot.
   // Att ljuga om noll träffar är sämre än att säga att vi letar.
@@ -715,7 +717,10 @@ export function SearchBox({ onNavigate, helskarm = false, bred = false }: {
   // Panelen ritas när den syns och har något att visa.
   const panelSyns = visas && (showing.length > 0 || laddar || soker || indexFel || visaTidigare || visaExempel || q.trim().length >= 2);
   // Datorns panel skuggar sidan under (html[data-sok-dator] i app/globals.css).
-  const skugga = bred && panelSyns;
+  // ☠️ Inte i telefonbredd: där är rutan i sidhuvudet dold (globals.css,
+  // max-width 900px), och krympte fönstret med panelen öppen blev sidan mörk
+  // utan någon panel (uppmätt 2026-12-01).
+  const skugga = bred && panelSyns && !smal;
   // Mobilens sökläge: sökningen täcker skärmen så länge panelen är öppen.
   const sokLage = rutnat && visas;
   const stang = () => { setOpen(false); inputRef.current?.blur(); };
@@ -740,17 +745,26 @@ export function SearchBox({ onNavigate, helskarm = false, bred = false }: {
     else goSearch(visar || undefined);
   };
 
+  // Pilarna flyttar valet och rullar fram det (radId nedan). Står valet redan
+  // där, som pil höger på sista kortet, sätts ingen flagga: utan ny ritning körs
+  // effekten inte, och flaggan låg kvar och lät nästa musrörelse rulla panelen.
+  const pilTill = (i: number) => {
+    if (i === active) return;
+    pilFlytt.current = true;
+    setActive(i);
+  };
+
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Escape") { setOpen(false); return; }
     if (!visas || rader === 0) return;
     // Datorns rutnät: pilarna går dit de pekar (lib/sok-tangenter.ts).
     if (bred && arPil(e.key)) {
       const nasta = nastaIRutnat(active, e.key, rader, DATOR_KOLUMNER);
-      if (nasta !== null) { e.preventDefault(); setActive(nasta); }
+      if (nasta !== null) { e.preventDefault(); pilTill(nasta); }
       return;
     }
-    if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => Math.min(a + 1, rader - 1)); }
-    else if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => Math.max(a - 1, -1)); }
+    if (e.key === "ArrowDown") { e.preventDefault(); pilTill(Math.min(active + 1, rader - 1)); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); pilTill(Math.max(active - 1, -1)); }
   };
 
   // PANELEN SLUTAR OVANFÖR TANGENTBORDET (2026-11-19). 100dvh krymper inte när
@@ -888,9 +902,14 @@ export function SearchBox({ onNavigate, helskarm = false, bred = false }: {
   };
 
   // Raden som piltangenterna står på ska synas: listan har en högsta höjd och rullar.
+  // ☠️ BARA PILARNA RULLAR (2026-12-01). Musen väljer kortet eller raden den står
+  // på (onMouseEnter), och rullades den då fram hoppade panelen under musen: på
+  // en låg skärm (1 280 × 560, datorns andra rad halvt dold) gick panelen
+  // 0 → 111 → 54 px när musen gick mellan raderna. pilFlytt sätts av pilarna.
   const radId = (i: number) => `${uid}-rad-${i}`;
   useEffect(() => {
-    if (active >= 0) document.getElementById(`${uid}-rad-${active}`)?.scrollIntoView({ block: "nearest" });
+    if (active >= 0 && pilFlytt.current) document.getElementById(`${uid}-rad-${active}`)?.scrollIntoView({ block: "nearest" });
+    pilFlytt.current = false;
   }, [active, uid]);
 
   // Panelens fot. ORDNINGEN ÄR VIKTIG. Panelen öppnas innan indexet finns, så

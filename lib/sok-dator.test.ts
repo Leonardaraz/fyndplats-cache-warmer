@@ -104,7 +104,7 @@ describe("panelen är lika bred som sidhuvudets rad", () => {
 
 describe("pilarna, skuggan och tangentraden", () => {
   it("pilarna går dit de pekar i datorns rutnät (lib/sok-tangenter.ts)", () => {
-    assert.match(ruta, /if \(bred && arPil\(e\.key\)\) \{\s+const nasta = nastaIRutnat\(active, e\.key, rader, DATOR_KOLUMNER\);\s+if \(nasta !== null\) \{ e\.preventDefault\(\); setActive\(nasta\); \}\s+return;\s+\}/);
+    assert.match(ruta, /if \(bred && arPil\(e\.key\)\) \{\s+const nasta = nastaIRutnat\(active, e\.key, rader, DATOR_KOLUMNER\);\s+if \(nasta !== null\) \{ e\.preventDefault\(\); pilTill\(nasta\); \}\s+return;\s+\}/);
     // Kategorierna står i vänsterspalten, inte bland valen: varje val är en vara.
     assert.match(ruta, /const katRader = rutnat \|\| bred \? \[\] : kategorier;/);
   });
@@ -113,8 +113,25 @@ describe("pilarna, skuggan och tangentraden", () => {
     assert.match(ruta, /<span><kbd>←<\/kbd><kbd>↑<\/kbd><kbd>↓<\/kbd><kbd>→<\/kbd> bläddra<\/span>/);
   });
 
+  it("☠️ bara pilarna rullar fram valet: musen över korten får inte panelen att hoppa", () => {
+    // Uppmätt 2026-12-01: 1 280 × 560, panelen hoppade 0 → 111 → 54 px under musen.
+    assert.match(ruta, /if \(active >= 0 && pilFlytt\.current\) document\.getElementById\(`\$\{uid\}-rad-\$\{active\}`\)\?\.scrollIntoView\(\{ block: "nearest" \}\);\s+pilFlytt\.current = false;/);
+    // Varje pil går genom pilTill, i rutnätet och i listan, och pilTill sätter
+    // flaggan bara när valet faktiskt flyttas: annars körs effekten inte och
+    // flaggan ligger kvar till nästa musrörelse.
+    const tangent = ruta.slice(ruta.indexOf("const onKeyDown = "), ruta.indexOf("// PANELEN SLUTAR OVANFÖR TANGENTBORDET"));
+    assert.doesNotMatch(tangent, /setActive\(/);
+    assert.equal((tangent.match(/pilTill\(/g) ?? []).length, 3);
+    assert.match(ruta, /const pilTill = \(i: number\) => \{\s+if \(i === active\) return;\s+pilFlytt\.current = true;\s+setActive\(i\);\s+\};/);
+    // Musen sätter valet utan flaggan.
+    assert.doesNotMatch(ruta, /onMouseEnter=\{[^}]*(pilFlytt|pilTill)/);
+  });
+
   it("skuggan sätts medan panelen syns och tas bort när den stängs", () => {
-    assert.match(ruta, /const skugga = bred && panelSyns;/);
+    // ☠️ Inte i telefonbredd: där är sidhuvudets ruta dold, och sidan blev mörk utan panel.
+    assert.match(ruta, /const skugga = bred && panelSyns && !smal;/);
+    assert.match(css, /@media\(max-width:900px\)\{[^@]*\.hrow \.searchwrap\{display:none\}/);
+    assert.match(ruta, /const SOKLAGE_MEDIA = "\(max-width: 900px\)";/);
     assert.match(ruta, /rot\.setAttribute\("data-sok-dator", ""\);\s+return \(\) => rot\.removeAttribute\("data-sok-dator"\);\s+\}, \[skugga\]\);/);
   });
 
