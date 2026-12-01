@@ -117,31 +117,120 @@ export function aviLarm(utfall: { order?: string; sparning?: string; resultat: s
   return { amne, text };
 }
 
-/** Transportörernas domäner. En underdomän räknas (l.postnord.com, hamta.dhl.com). */
-export const TILLATNA_DOMANER = [
-  "postnord.com",
-  "postnord.se",
-  "dhl.com",
-  "dhl.se",
-  "dhl.de",
-  "dsv.com",
-  "gls-group.eu",
-  "gls-group.com",
-  "ups.com",
-  "bring.se",
-  "bring.com",
-  "budbee.com",
-  "instabox.se",
-  "instabox.io",
-  "airmee.com",
-  "dpd.com",
-  "dpd.se",
+/**
+ * Transportörernas domäner och namnet kunden känner igen (samma etiketter som
+ * lib/carrier-mask.ts). En underdomän räknas (l.postnord.com, hamta.dhl.com).
+ * Listan säger både vilka länkar som godtas och vad avins knapp heter ("Visa
+ * hos PostNord"), så att de två aldrig kan glida isär.
+ */
+export const TRANSPORTORER: readonly { doman: string; namn: string }[] = [
+  { doman: "postnord.com", namn: "PostNord" },
+  { doman: "postnord.se", namn: "PostNord" },
+  { doman: "dhl.com", namn: "DHL" },
+  { doman: "dhl.se", namn: "DHL" },
+  { doman: "dhl.de", namn: "DHL" },
+  { doman: "dsv.com", namn: "DSV" },
+  { doman: "gls-group.eu", namn: "GLS" },
+  { doman: "gls-group.com", namn: "GLS" },
+  { doman: "ups.com", namn: "UPS" },
+  { doman: "bring.se", namn: "Bring" },
+  { doman: "bring.com", namn: "Bring" },
+  { doman: "budbee.com", namn: "Budbee" },
+  { doman: "instabox.se", namn: "Instabox" },
+  { doman: "instabox.io", namn: "Instabox" },
+  { doman: "airmee.com", namn: "Airmee" },
+  { doman: "dpd.com", namn: "DPD" },
+  { doman: "dpd.se", namn: "DPD" },
   // Samma bud som maskningen släpper igenom (lib/carrier-mask.ts): Schenker kör
   // VEVOR:s och Aosoms skrymmande paket till ombud.
-  "dbschenker.com",
-  "fedex.com",
-  "tnt.com",
+  { doman: "dbschenker.com", namn: "Schenker" },
+  { doman: "fedex.com", namn: "FedEx" },
+  { doman: "tnt.com", namn: "TNT" },
+];
+
+/** Transportören vars domän länken går till, eller null. */
+function transportorForVard(vard: string): { doman: string; namn: string } | null {
+  const v = vard.toLowerCase();
+  return TRANSPORTORER.find((t) => v === t.doman || v.endsWith(`.${t.doman}`)) ?? null;
+}
+
+/**
+ * Namnet på transportören som länken går till ("PostNord" för
+ * https://l.postnord.com/…), eller null för en okänd eller trasig länk. Avins
+ * knapp säger "Visa hos PostNord": den öppnar transportörens sida, så knappen
+ * ska säga vems sida det är.
+ */
+export function lankensTransportor(url: unknown): string | null {
+  if (typeof url !== "string") return null;
+  try {
+    return transportorForVard(new URL(url).hostname)?.namn ?? null;
+  } catch {
+    return null;
+  }
+}
+
+// ── Sista hämtdagen ─────────────────────────────────────────────────────────
+//
+// Transportörens avi säger hur länge paketet ligger kvar hos ombudet, oftast
+// 7–14 dagar. Hämtas det inte går det tillbaka till avsändaren och kostar
+// pengar. Körningen skriver dagen i `lastPickupDate` som ÅÅÅÅ-MM-DD, och avin
+// säger "Hämta senast fredag 11 december". ☠️ Alltid ett datum, aldrig "i
+// morgon": mejlet kan läsas en annan dag än det skickades.
+
+/** Längre bort än så är en felläsning (fel år eller månad), inte en hämttid. */
+export const AVI_SISTA_DAG_MAX_DAGAR = 45;
+
+const VECKODAGAR = ["söndag", "måndag", "tisdag", "onsdag", "torsdag", "fredag", "lördag"] as const;
+const MANADER = [
+  "januari", "februari", "mars", "april", "maj", "juni",
+  "juli", "augusti", "september", "oktober", "november", "december",
 ] as const;
+
+// Skapas första gången den behövs: mallen för alla leveransmejl importerar den
+// här filen (knappens namn), och inget i den får kunna fälla de andra mejlen.
+let svenskKalender: Intl.DateTimeFormat | undefined;
+
+/** Dagens datum i Sverige som ÅÅÅÅ-MM-DD (ombudet stänger efter svensk tid). */
+export function svenskDag(nuMs: number): string {
+  svenskKalender ??= new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Stockholm",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  });
+  const del = Object.fromEntries(svenskKalender.formatToParts(nuMs).map((p) => [p.type, p.value]));
+  return `${del.year}-${del.month}-${del.day}`;
+}
+
+export type SistaHamtdag =
+  | { lage: "saknas" }
+  | { lage: "ok"; datum: string; text: string }
+  | { lage: "passerad"; datum: string }
+  | { lage: "olaslig"; skal: string };
+
+/** Radens `lastPickupDate`, prövad mot dagens datum i Sverige. */
+export function sistaHamtdag(v: unknown, nuMs: number): SistaHamtdag {
+  if (v === undefined || v === null) return { lage: "saknas" };
+  if (typeof v !== "string") return { lage: "olaslig", skal: "datumet är inte text" };
+  const t = v.trim();
+  if (!t) return { lage: "saknas" };
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(t);
+  if (!m) return { lage: "olaslig", skal: "datumet står inte som ÅÅÅÅ-MM-DD" };
+  const ar = Number(m[1]);
+  const man = Number(m[2]);
+  const dag = Number(m[3]);
+  const ms = Date.UTC(ar, man - 1, dag);
+  const d = new Date(ms);
+  if (d.getUTCFullYear() !== ar || d.getUTCMonth() !== man - 1 || d.getUTCDate() !== dag) {
+    return { lage: "olaslig", skal: "datumet finns inte" };
+  }
+  const idag = svenskDag(nuMs);
+  if (t < idag) return { lage: "passerad", datum: t };
+  const [ia, im, id] = idag.split("-").map(Number);
+  const dagar = Math.round((ms - Date.UTC(ia, im - 1, id)) / 86_400_000);
+  if (dagar > AVI_SISTA_DAG_MAX_DAGAR) return { lage: "olaslig", skal: `datumet ligger ${dagar} dagar bort` };
+  return { lage: "ok", datum: t, text: `${VECKODAGAR[d.getUTCDay()]} ${dag} ${MANADER[man - 1]}` };
+}
 
 /** Leverantörernas och deras märkens namn får aldrig stå i ett kundmejl. */
 const LEVERANTOR = /vevor|aosom|mh\s*handel|aliexpress|cainiao|homcom|outsunny|pawhut|kleankin|vinsetto|zonekiz/i;
@@ -154,6 +243,10 @@ export interface GranskadAvi {
   pickupCode: string | undefined;
   pickupUrl: string | undefined;
   carrier: string | undefined;
+  /** "fredag 11 december", eller undefined när datumet saknas eller inte gick att läsa. */
+  sistaHamtdag: string | undefined;
+  /** Varför ett datum som stod på raden inte följde med, för radens utfall. */
+  sistaHamtdagUtelamnad: string | undefined;
 }
 
 export type Granskning = { ok: true; avi: GranskadAvi } | { ok: false; skal: string };
@@ -179,15 +272,16 @@ export function tillatenLank(url: unknown): boolean {
     return false;
   }
   if (u.protocol !== "https:" || u.username || u.password) return false;
-  const vard = u.hostname.toLowerCase();
-  return TILLATNA_DOMANER.some((d) => vard === d || vard.endsWith(`.${d}`));
+  return transportorForVard(u.hostname) !== null;
 }
 
 function ombud(v: unknown): { ok: true; varde: string | undefined } | { ok: false } {
   if (v === undefined || v === null) return { ok: true, varde: undefined };
   if (typeof v !== "string") return { ok: false };
   if (/[\r\n]/.test(v)) return { ok: false };
-  const t = v.replace(/\s+/g, " ").trim();
+  // Ombudet står mitt i en mening i avin ("Det väntar på dig hos X."), så en
+  // avslutande punkt eller komma tas bort.
+  const t = v.replace(/\s+/g, " ").trim().replace(/[\s.,;:]+$/, "");
   if (!t) return { ok: true, varde: undefined };
   if (t.length < 2 || t.length > 120) return { ok: false };
   if (/:\/\/|www\.|[<>@]/i.test(t)) return { ok: false };
@@ -211,7 +305,7 @@ function transportor(v: unknown): string | undefined {
 }
 
 /** Granskar en rad ur kön. Allt som inte står här följer inte med. */
-export function granskaAvi(rad: Record<string, unknown>): Granskning {
+export function granskaAvi(rad: Record<string, unknown>, nuMs: number = Date.now()): Granskning {
   // Ett tal har tappat sina inledande nollor och kan inte bli rätt nummer igen.
   if (typeof rad.trackingNumber === "number") return { ok: false, skal: "spårningsnumret skrevs som ett tal, inte som text" };
   if (typeof rad.trackingNumber !== "string") return { ok: false, skal: "spårningsnummer saknas" };
@@ -235,6 +329,12 @@ export function granskaAvi(rad: Record<string, unknown>): Granskning {
 
   if (!plats.varde && !kod.varde && !lank) return { ok: false, skal: "varken ombud, kod eller länk" };
 
+  // ☠️ Har sista hämtdagen passerat ligger paketet inte kvar: avin hade skickat
+  // kunden till ombudet i onödan. Raden nekas och larmas, och Leonard avgör.
+  // Ett datum som inte går att läsa stoppar inte avin, det utelämnas bara.
+  const sista = sistaHamtdag(rad.lastPickupDate, nuMs);
+  if (sista.lage === "passerad") return { ok: false, skal: `sista hämtdagen (${sista.datum}) har passerat` };
+
   return {
     ok: true,
     avi: {
@@ -245,6 +345,8 @@ export function granskaAvi(rad: Record<string, unknown>): Granskning {
       pickupCode: kod.varde,
       pickupUrl: lank,
       carrier: transportor(rad.carrier),
+      sistaHamtdag: sista.lage === "ok" ? sista.text : undefined,
+      sistaHamtdagUtelamnad: sista.lage === "olaslig" ? sista.skal : undefined,
     },
   };
 }

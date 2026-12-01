@@ -10,17 +10,23 @@ import { readFileSync } from "node:fs";
 import {
   AVI_MAX_FORSOK,
   AVI_OVERGIVEN_MS,
+  AVI_SISTA_DAG_MAX_DAGAR,
+  TRANSPORTORER,
   aviBehorig,
   aviEtikett,
   aviKanal,
   aviLarm,
   aviSkarp,
   granskaAvi,
+  lankensTransportor,
   larmas,
   ordernummerStammer,
   radLage,
+  sistaHamtdag,
+  svenskDag,
   tillatenLank,
 } from "./avi-ko.ts";
+import { maskCarrier } from "./carrier-mask.ts";
 
 const HEL = {
   trackingNumber: " 01200000000017 ",
@@ -44,6 +50,8 @@ test("en hel avi godkänns och städas", () => {
     pickupCode: "4821",
     pickupUrl: "https://l.postnord.com/AbC123xyz",
     carrier: "PostNord",
+    sistaHamtdag: undefined,
+    sistaHamtdagUtelamnad: undefined,
   });
 });
 
@@ -62,6 +70,8 @@ test("☠️ raden kan aldrig styra mottagaren: adressfält följer inte med", (
     "pickupCode",
     "pickupLocation",
     "pickupUrl",
+    "sistaHamtdag",
+    "sistaHamtdagUtelamnad",
     "status",
     "trackingNumber",
   ]);
@@ -152,6 +162,112 @@ test("☠️ ombudet får inte bära länkar, kod eller leverantörens namn", ()
     "AliExpress",
   ]) {
     assert.equal(granskaAvi({ ...HEL, pickupLocation: loc }).ok, false, `ombud ${JSON.stringify(loc)}`);
+  }
+});
+
+test("ombudet står mitt i en mening: en avslutande punkt eller komma tas bort", () => {
+  for (const [loc, rent] of [
+    ["ICA Nära Hållplatsen.", "ICA Nära Hållplatsen"],
+    ["ICA Nära Hållplatsen, Storgatan 4, ", "ICA Nära Hållplatsen, Storgatan 4"],
+    ["Coop Konsum ;", "Coop Konsum"],
+  ]) {
+    const g = granskaAvi({ ...HEL, pickupLocation: loc });
+    assert.equal(g.ok && g.avi.pickupLocation, rent, JSON.stringify(loc));
+  }
+  const tom = granskaAvi({ ...HEL, pickupLocation: " . " });
+  assert.equal(tom.ok && tom.avi.pickupLocation, undefined, "bara en punkt är inget ombud");
+});
+
+// ── Sista hämtdagen ──────────────────────────────────────────────────────────
+// Tisdag 1 december 2026, kl 21 svensk tid.
+const NU = Date.UTC(2026, 11, 1, 20, 0);
+
+test("sista hämtdagen blir veckodag, dag och månad på svenska", () => {
+  assert.deepEqual(sistaHamtdag("2026-12-11", NU), { lage: "ok", datum: "2026-12-11", text: "fredag 11 december" });
+  assert.deepEqual(sistaHamtdag(" 2026-12-02 ", NU), { lage: "ok", datum: "2026-12-02", text: "onsdag 2 december" });
+  assert.equal((sistaHamtdag("2027-01-04", NU) as { text: string }).text, "måndag 4 januari", "över årsskiftet");
+  // Samma veckodagar och månader som webbläsarens svenska kalender, varje dag i 45 dagar.
+  const intl = new Intl.DateTimeFormat("sv-SE", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+  for (let i = 0; i <= AVI_SISTA_DAG_MAX_DAGAR; i++) {
+    const d = new Date(Date.UTC(2026, 11, 1 + i));
+    const iso = d.toISOString().slice(0, 10);
+    const r = sistaHamtdag(iso, NU);
+    assert.equal(r.lage === "ok" && r.text, intl.format(d), iso);
+  }
+});
+
+test("sista hämtdagen: i dag gäller hela dagen i Sverige, i går har passerat", () => {
+  assert.equal(sistaHamtdag("2026-12-01", NU).lage, "ok");
+  assert.deepEqual(sistaHamtdag("2026-11-30", NU), { lage: "passerad", datum: "2026-11-30" });
+  // 23:59 svensk tid är det fortfarande den 1:a; 00:00 är det den 2:a.
+  assert.equal(sistaHamtdag("2026-12-01", Date.UTC(2026, 11, 1, 22, 59)).lage, "ok");
+  assert.equal(sistaHamtdag("2026-12-01", Date.UTC(2026, 11, 1, 23, 0)).lage, "passerad");
+  // Sommartid: UTC+2.
+  assert.equal(sistaHamtdag("2026-06-30", Date.UTC(2026, 5, 30, 21, 59)).lage, "ok");
+  assert.equal(sistaHamtdag("2026-06-30", Date.UTC(2026, 5, 30, 22, 0)).lage, "passerad");
+  assert.equal(svenskDag(Date.UTC(2026, 11, 31, 23, 30)), "2027-01-01");
+});
+
+test("sista hämtdagen: saknas, eller går inte att läsa", () => {
+  for (const v of [undefined, null, "", "   "]) assert.deepEqual(sistaHamtdag(v, NU), { lage: "saknas" }, JSON.stringify(v));
+  const olaslig: [unknown, string][] = [
+    ["11/12/2026", "datumet står inte som ÅÅÅÅ-MM-DD"],
+    ["2026-12-1", "datumet står inte som ÅÅÅÅ-MM-DD"],
+    ["2026-12-11T00:00:00Z", "datumet står inte som ÅÅÅÅ-MM-DD"],
+    ["fredag 11 december", "datumet står inte som ÅÅÅÅ-MM-DD"],
+    ["2026-02-30", "datumet finns inte"],
+    ["2026-13-01", "datumet finns inte"],
+    [20261211, "datumet är inte text"],
+    [{ $date: "2026-12-11" }, "datumet är inte text"],
+  ];
+  for (const [v, skal] of olaslig) assert.deepEqual(sistaHamtdag(v, NU), { lage: "olaslig", skal }, JSON.stringify(v));
+  // Högst 45 dagar bort: längre är fel år eller månad.
+  assert.equal(sistaHamtdag("2027-01-15", NU).lage, "ok");
+  assert.deepEqual(sistaHamtdag("2027-01-16", NU), { lage: "olaslig", skal: "datumet ligger 46 dagar bort" });
+  assert.deepEqual(sistaHamtdag("2027-12-11", NU), { lage: "olaslig", skal: "datumet ligger 375 dagar bort" });
+});
+
+test("☠️ en avi vars sista hämtdag har passerat nekas och larmas", () => {
+  const g = granskaAvi({ ...HEL, lastPickupDate: "2026-11-30" }, NU);
+  assert.deepEqual(g, { ok: false, skal: "sista hämtdagen (2026-11-30) har passerat" });
+  assert.equal(larmas(`nekad: ${g.ok ? "" : g.skal}`), true);
+  // Fel år från körningen (december läst som förra året) stoppas på samma sätt.
+  assert.equal(granskaAvi({ ...HEL, lastPickupDate: "2025-12-11" }, NU).ok, false);
+});
+
+test("sista hämtdagen följer med avin, och ett oläsligt datum stoppar den inte", () => {
+  const ok = granskaAvi({ ...HEL, lastPickupDate: "2026-12-11" }, NU);
+  assert.equal(ok.ok && ok.avi.sistaHamtdag, "fredag 11 december");
+  assert.equal(ok.ok && ok.avi.sistaHamtdagUtelamnad, undefined);
+  const utan = granskaAvi(HEL, NU);
+  assert.equal(utan.ok && utan.avi.sistaHamtdag, undefined);
+  assert.equal(utan.ok && utan.avi.sistaHamtdagUtelamnad, undefined, "saknat datum är inget att anmärka på");
+  const olaslig = granskaAvi({ ...HEL, lastPickupDate: "11/12" }, NU);
+  assert.equal(olaslig.ok, true);
+  assert.equal(olaslig.ok && olaslig.avi.sistaHamtdag, undefined);
+  assert.equal(olaslig.ok && olaslig.avi.sistaHamtdagUtelamnad, "datumet står inte som ÅÅÅÅ-MM-DD");
+  // Radens främmande text följer aldrig med, bara skälet.
+  const konstig = granskaAvi({ ...HEL, lastPickupDate: "<b>imorgon</b>" }, NU);
+  assert.doesNotMatch(JSON.stringify(konstig), /imorgon|<b>/);
+});
+
+test("avins knapp: namnet på transportören som länken går till", () => {
+  assert.equal(lankensTransportor("https://l.postnord.com/AbC123xyz"), "PostNord");
+  assert.equal(lankensTransportor("https://www.postnord.se/x"), "PostNord");
+  assert.equal(lankensTransportor("https://hamta.dhl.com/abc"), "DHL");
+  assert.equal(lankensTransportor("https://www.dbschenker.com/app/tracking-public/"), "Schenker");
+  assert.equal(lankensTransportor("https://track.instabox.se/abc"), "Instabox");
+  assert.equal(lankensTransportor("https://TRACKING.BUDBEE.COM/abc"), "Budbee");
+  for (const nej of ["https://evil.example/x", "https://postnord.com.evil.io/x", "https://evilpostnord.com/x", "inte en länk", undefined, 42]) {
+    assert.equal(lankensTransportor(nej), null, String(nej));
+  }
+});
+
+test("transportörernas namn är maskningens egna etiketter", () => {
+  // Knappen får aldrig visa ett namn som maskningen (lib/carrier-mask.ts) inte släpper igenom.
+  for (const { doman, namn } of TRANSPORTORER) {
+    assert.equal(maskCarrier(namn), namn, `${doman} → ${namn}`);
+    assert.equal(tillatenLank(`https://${doman}/x`), true, doman);
   }
 });
 
@@ -277,4 +393,19 @@ test("☠️ cronen: mottagaren ur spårningen, behörighet, torr utanför produ
   assert.ok(torr > 0 && torr < kod.indexOf("avier.ta("), "torr-grenen kommer före första tagningen");
   assert.match(kod, /claimDeliveryNotification\(nummer, avi\.status, aviKanal\(id\)/);
   assert.match(kod, /skickaOpsMejl\(larm\.amne, larm\.text\)/);
+  // Sista hämtdagen går till mallen, och ett utelämnat datum står i utfallet.
+  assert.match(kod, /pickupDeadline: avi\.sistaHamtdag,/);
+  assert.match(kod, /utan sista hämtdag: \$\{avi\.sistaHamtdagUtelamnad\}/);
+});
+
+test("avimejlet: kort ämne, en knapp och transportören en gång (emails/delivery-notification.tsx)", () => {
+  const mall = readFileSync(new URL("../emails/delivery-notification.tsx", import.meta.url), "utf8");
+  assert.match(mall, /return pickupCode \? `Ditt paket kan hämtas – kod \$\{pickupCode\}` : "Ditt paket kan hämtas";/);
+  assert.match(mall, /\{arAvi \? `Visa hos \$\{lankensBud \?\? "transportören"\}` : "Hämta ditt paket"\}/);
+  // Ingen Spåra-knapp på en avi med länk, och transportören under knappen bara när knappen inte redan säger vem.
+  assert.match(mall, /\{trackingUrl && !\(arAvi && pickupUrl\) \? \(/);
+  assert.match(mall, /\{carrier && !lankensBud \? \(/);
+  assert.match(mall, /Hämta senast <strong>\{sistaDag\}<\/strong>/);
+  // Sista hämtdagen visas bara på avin.
+  assert.match(mall, /const sistaDag = arAvi \? pickupDeadline : undefined;/);
 });

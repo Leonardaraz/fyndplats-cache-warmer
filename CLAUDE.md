@@ -972,8 +972,9 @@ avsändare och skickas därför aldrig vidare.
 - Claudes schemalagda körning ("Fyndplats fraktmejl och avier", 08:33, 12:33
   och 19:33 svensk tid) läser mejlen och lägger en rad i `FyndplatsAvier`:
   `trackingNumber`, `orderNumber`, `status` (bara `available_for_pickup` än),
-  `pickupLocation`, `pickupCode`, `pickupUrl` och `carrier`.
-- ☠️ Raden skrivs med de sju fälten och inga andra. `handledAt`, `doneAt`,
+  `pickupLocation`, `pickupCode`, `pickupUrl`, `carrier` och
+  `lastPickupDate` (sista hämtdagen som text, `ÅÅÅÅ-MM-DD`, när avin har en).
+- ☠️ Raden skrivs med de åtta fälten och inga andra. `handledAt`, `doneAt`,
   `attempts`, `result` och `resendId` är cronens, och skrivs aldrig av den som
   lägger raden, inte ens som null: `$exists: false` matchar inte null, och en
   rad med `doneAt: null` hade aldrig blivit läst.
@@ -1010,6 +1011,20 @@ avsändare och skickas därför aldrig vidare.
   till Leonard (`OPS_ALERT_EMAIL`) i ett mejl per körning, med ordernummer,
   spårningsnummer och skäl (`aviLarm`). Förut skickade han avierna för hand,
   och en nekad rad hade annars inte märkts. "redan skickad" larmas inte.
+- Avimejlet (Leonard 2026-12-01): ämnet "Ditt paket kan hämtas – kod 4821",
+  rubriken "Ditt paket kan hämtas" med ombudet i texten under, hämtkoden stor
+  med "Hämta senast fredag 11 december" under, och en enda knapp som säger vems
+  sida den öppnar ("Visa hos PostNord", namnet ur länkens domän i
+  `TRANSPORTORER`, samma etiketter som maskningen). Transportören står en
+  gång, och Spåra-knappen visas bara när avin saknar länk. Förut tävlade två
+  orange knappar, transportören stod två gånger och adressen stod i rubriken
+  och ämnet. Levererat och på väg ser ut som förut (jämfört tecken för tecken).
+- ☠️ Sista hämtdagen (`sistaHamtdag` i `lib/avi-ko.ts`) prövas mot dagens
+  datum i Sverige. Har den passerat ligger paketet inte kvar: raden nekas och
+  larmas. Ett datum som inte går att läsa (fel form, finns inte, mer än 45
+  dagar bort) stoppar inte avin: den går utan raden, och utfallet slutar med
+  "; utan sista hämtdag: <skäl>". Mejlet säger alltid ett datum, aldrig "i
+  morgon": det kan läsas en annan dag än det skickades.
 - ☠️ Kollektionen ska bara gå att läsa och skriva för admin: raden är indata
   från främmande mejl. En länk måste gå till en känd transportör (samma bud
   som maskningen i `lib/carrier-mask.ts`, Schenker med), och ombudet får inte
@@ -1017,7 +1032,11 @@ avsändare och skickas därför aldrig vidare.
 - Skicka om en avi som nekades eller gav upp: rätta det som var fel (till
   exempel spårningen) och lägg en ny rad. En nekad rad har aldrig gjort något
   anspråk, så den nya raden skickas; en avi som redan gått iväg stoppas av
-  dedupen.
+  dedupen. ☠️ En rad som slutade "oklart om avin gick iväg" äger fortfarande
+  anspråket, så en ny rad blir "redan skickad": titta i Resend och skicka avin
+  för hand om den inte gick iväg. Dedupen minns också sina anspråk i den varma
+  instansens minne (`lib/delivery-dedup.ts`), så ett prov som tömmer Wix men
+  inte startar om servern får "redan skickad" på samma spårningsnummer.
 - Synkfönstret: cronen skriver bara sina egna köposter och dedup-anspråk,
   aldrig produkter eller lager, så Aosoms synkfönster gäller inte den (samma
   som fraktmejlet, som går minut 15).
@@ -1028,7 +1047,9 @@ avsändare och skickas därför aldrig vidare.
   hel avi, samma avi två gånger, nekade avier, delat nummer, Resend-fel som går
   över och som inte gör det, en övergiven och en pågående rad, en rad som gett
   upp, ett Wix-fel när raden tas, en körning som dog efter sitt anspråk, en
-  annan rad före, ordernummer med #, torr kö på förhandsbygget och behörigheten.
+  annan rad före, ordernummer med #, sista hämtdag, passerad och oläslig, avi
+  utan länk, en annan transportörs länk, torr kö på förhandsbygget och
+  behörigheten.
 
 ## Trustpilot: bara gratisdelen är på (2026-10-22)
 

@@ -164,6 +164,7 @@ async function skickaAvi(id: string, rad: Rad, resendKey: string): Promise<Utfal
     pickupLocation: avi.pickupLocation,
     pickupCode: avi.pickupCode,
     pickupUrl: avi.pickupUrl,
+    pickupDeadline: avi.sistaHamtdag,
     trackingNumber: nummer,
     // Maskas som i de andra leveransmejlen: bara allowlistade bud, aldrig leverantören.
     carrier: transportorText(nummer, maskCarrierOrUndefined(avi.carrier)),
@@ -185,7 +186,9 @@ async function skickaAvi(id: string, rad: Rad, resendKey: string): Promise<Utfal
     // Spårningsradens status lämnas orörd: står den kvar i luften fortsätter
     // AliExpress-pollen fråga efter paketet, och kunden får sitt levererat-mejl
     // (med omdömesknappen) även när 17TRACK inte känner igen budet.
-    return avslutat(id, rad, `skickad (${nummer}, resendId=${sent.data?.id ?? "?"})`, sent.data?.id);
+    // Ett datum som inte gick att läsa stoppade inte avin, men utfallet säger det.
+    const utanDatum = avi.sistaHamtdagUtelamnad ? `; utan sista hämtdag: ${avi.sistaHamtdagUtelamnad}` : "";
+    return avslutat(id, rad, `skickad (${nummer}, resendId=${sent.data?.id ?? "?"})${utanDatum}`, sent.data?.id);
   } catch (err) {
     await releaseDeliveryNotification(nummer, avi.status);
     return provaIgen(id, rad, `oväntat fel (${fel(err)})`);
