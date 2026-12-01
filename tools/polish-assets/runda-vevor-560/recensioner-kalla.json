@@ -1,0 +1,47 @@
+{
+  "cb89e8b2": {
+    "productId": "cb89e8b2-5d35-4e7a-a0f5-71ff6f8ce6da",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 5,
+    "attBesluta": [
+      {
+        "id": "gen-b9shkx",
+        "betyg": 5,
+        "datum": "2026-10-02",
+        "kopt": "500x400x200 mm",
+        "foton": 0,
+        "namn": true,
+        "text": "As an ‹NAMN› contractor with 24 years of experience, I can say this is an excellent product. The junction box is well built, durable, competitively priced, and exactly as described. The built-in ventilation fans work very well and help keep the enclosure cool and properly ventilated. Delivery was quick, and the product arrived in good condition. Installation was straightforward, and the overall quality is very good for the price. I am very satisfied with this purchase and would definitely recommend it."
+      },
+      {
+        "id": "gen-mo1b8i",
+        "betyg": 4,
+        "datum": "2026-08-02",
+        "kopt": "600x600x300 mm",
+        "foton": 0,
+        "text": "Non standard 30mm holes are a bit annoying, build seems decent for price. Shelf a bit flimsy for my use case but box overall is quiet heavy. See how it stands up over time. Freight was biggest hassle with 2 x 3rd party carriers getting involved before I got it over a week late:/"
+      }
+    ]
+  },
+  "5f637b05": {
+    "productId": "5f637b05-27f3-4707-922d-0a53a3e046a3",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-x9cyme",
+        "betyg": 5,
+        "datum": "2026-08-18",
+        "kopt": "7 fot",
+        "foton": 0,
+        "text": "Love this smaller version of shuffleboard. If you’re looking to play shuffleboard but do not have room for a 9 foot or longer larger shuffleboard then this is the way to go. It comes with ball bearing pucks that play similar to the regular pucks/rocks. It is only 7 feet long and 2 feet wide which is the perfect size for smaller family rooms etc. We were going to build one, and were so happy to find the exact size we needed. Board flips over for curling on the other side. This also gives you the option to make another centre board the same size, using a different finish and then you could play with regular rocks/pucks and wax that you would have to swe to clean up."
+      }
+    ]
+  }
+}
