@@ -1,0 +1,77 @@
+{
+  "43943bb9": {
+    "productId": "43943bb9-9c24-4609-96b8-8ba23ba9f87d",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "cb2f11ac": {
+    "productId": "cb2f11ac-8587-44b4-91cf-20c75296de60",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "810bd669": {
+    "productId": "810bd669-d7cb-4ee4-a814-c216e544e92f",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-mctgcw",
+        "betyg": 5,
+        "datum": "2026-10-14",
+        "foton": 3,
+        "text": "Calitatea foarte bună, transport rapid. Recomand 100%."
+      }
+    ]
+  },
+  "a9350d6e": {
+    "productId": "a9350d6e-0534-4dee-8670-850d034fb830",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": [
+      {
+        "id": "gen-iqk1b1",
+        "betyg": 5,
+        "datum": "2026-10-08",
+        "foton": 0,
+        "text": "muy buena calidad, aunque si llenas el vaso de la pistola, pesa mucho."
+      },
+      {
+        "id": "gen-1tfyion",
+        "betyg": 5,
+        "datum": "2026-10-08",
+        "foton": 0,
+        "text": "Nagyon jó szórópisztoly. Nekem bevált. Bútorlakkozásra használom."
+      },
+      {
+        "id": "gen-7c93r7",
+        "betyg": 4,
+        "datum": "2026-10-11",
+        "foton": 0,
+        "text": "bien je ne me suis pas encore servie justes les buses trop dur a déserré pour le nettoyage. sans quoi bon matériel."
+      }
+    ]
+  },
+  "868fb484": {
+    "productId": "868fb484-db80-4f75-8185-edaf597a353b",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  }
+}
