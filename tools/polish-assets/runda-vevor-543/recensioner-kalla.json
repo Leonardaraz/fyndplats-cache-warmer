@@ -1,0 +1,77 @@
+{
+  "3a27cc3d": {
+    "productId": "3a27cc3d-e6a5-41c4-8303-bfd5a6da076d",
+    "synliga": 0,
+    "dolda": 7,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-3ypap",
+        "betyg": 5,
+        "datum": "2026-10-03",
+        "foton": 0,
+        "text": "Ottimo prodotto, robusta struttura, facile da montare. Sono soddisfatto"
+      },
+      {
+        "id": "gen-10ecr5c",
+        "betyg": 4,
+        "datum": "2026-09-28",
+        "foton": 0,
+        "text": "Very easy to put together, has built in roof so to me that was the selling point... I didn't want a canvas color. Roof could be better, it is corrugated plastic like a cheap yard sign, cheap and junkie. But overall I would 100% buy it again and I will most likely buy another."
+      }
+    ]
+  },
+  "cf627a37": {
+    "productId": "cf627a37-5afc-45f7-b207-4ca97a29fa56",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "f8719256": {
+    "productId": "f8719256-32c1-48d9-9300-57b7e802c3fa",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "9a34a053": {
+    "productId": "9a34a053-ac5d-4624-8341-1cabffd32e21",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "fcdd05e2": {
+    "productId": "fcdd05e2-8484-4f03-8471-e0c6cb99ea9e",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-2m46e7",
+        "betyg": 5,
+        "datum": "2026-06-19",
+        "foton": 0,
+        "text": "I mounted my 14\" chop saw on this stand when it arrived it took about 30 minutes. Seems like the stand should be stable but i have not used the saw yet. The extending material support arms seem a little flimsy but i think they will work fine. Overall first impression is that the stand is going to work fine and I may buy another one for my smaller chop saw."
+      },
+      {
+        "id": "gen-1d98ll2",
+        "betyg": 4,
+        "datum": "2026-09-07",
+        "foton": 0,
+        "text": "Very simple design but very effective to get the job done, light & easy for transport. Great stand for the weekend warrior & I'm sure it would hold up well for everyday use. Only gripe would be the extending arms but they're not even bad."
+      }
+    ]
+  }
+}
