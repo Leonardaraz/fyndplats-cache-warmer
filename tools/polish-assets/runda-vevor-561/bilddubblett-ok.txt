@@ -1,0 +1,3 @@
+24ec7a1f 1 6 samma bild i galleriet för setet med 4 och setet med 6 stolpar, och varje set visar bara sina egna fem bilder, så ingen kund ser paret; en strykning hade lämnat setet med 6 stolpar med fyra bilder
+24ec7a1f 4 9 samma bild i galleriet för setet med 4 och setet med 6 stolpar, och varje set visar bara sina egna fem bilder, så ingen kund ser paret; en strykning hade lämnat setet med 6 stolpar med fyra bilder
+24ec7a1f 5 10 samma bild i galleriet för setet med 4 och setet med 6 stolpar, och varje set visar bara sina egna fem bilder, så ingen kund ser paret; en strykning hade lämnat setet med 6 stolpar med fyra bilder

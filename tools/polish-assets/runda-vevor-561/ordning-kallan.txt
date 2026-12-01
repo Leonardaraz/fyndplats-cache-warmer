@@ -1,0 +1,3 @@
+# <kort>  <skäl>
+24ec7a1f  position 3 är ett vanligt foto och ingen måttbild: källordningen behålls
+61e3254b  position 3 är ett vanligt foto och ingen måttbild: källordningen behålls
