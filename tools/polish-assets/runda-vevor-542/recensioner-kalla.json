@@ -1,0 +1,78 @@
+{
+  "398808ba": {
+    "productId": "398808ba-ac92-4795-b104-46b73e81a82e",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-4itajr",
+        "betyg": 5,
+        "datum": "2026-09-29",
+        "foton": 0,
+        "text": "Très efficace pour enlever les poteaux. La conception semble solide. Je recommande"
+      },
+      {
+        "id": "gen-5fjbz7",
+        "betyg": 5,
+        "datum": "2026-09-11",
+        "foton": 0,
+        "text": "A good strong product. Made the job of pulling timber posts from the ground so much easier. Fast delivery and a good price. Totally worth buying, I should have got years ago"
+      }
+    ]
+  },
+  "8e99c32c": {
+    "productId": "8e99c32c-3abb-4abc-b251-a0359ebf505b",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "3cd3ed17": {
+    "productId": "3cd3ed17-c962-4536-bce0-9381d801bc15",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-1kqukgl",
+        "betyg": 5,
+        "datum": "2026-10-06",
+        "foton": 0,
+        "text": "Za ty peníze super, nalakoval jsem vsechny dily na mx-5 vcetne hardtopu. Doporučuji"
+      }
+    ]
+  },
+  "5931e54e": {
+    "productId": "5931e54e-4276-4421-af48-b5fc1532a6cd",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "49493dc8": {
+    "productId": "49493dc8-6c03-4c8b-a5bf-b665ebb7dafa",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-4qflki",
+        "betyg": 4,
+        "datum": "2026-08-11",
+        "foton": 0,
+        "text": "Produit conforme, parfait pour peinture et jardinage. Un peut lourd quand même"
+      }
+    ]
+  }
+}
