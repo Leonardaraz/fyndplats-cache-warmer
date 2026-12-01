@@ -962,6 +962,28 @@ tillbaka skriver mot en databas som inte finns.
 före växlingen: ett paket som SMS:et sagt är framme lämnar AliExpress-pollens
 och FIFO-gissningens urval.
 
+## Avikön: transportörens avier till kunden (2026-12-01)
+
+Leonard 2026-12-01: avier som kommer till info@fyndplats.com, för att VEVOR
+och Aosom har vår adress på sändningen (kan hämtas, hämtkod, sista dag), ska
+nå kunden automatiskt. Transportörens mejl visar ofta leverantören som
+avsändare och skickas därför aldrig vidare.
+
+- Claudes schemalagda körning ("Fyndplats fraktmejl och avier", 08:33, 12:33
+  och 19:33 svensk tid) läser mejlen och lägger en rad i `FyndplatsAvier`:
+  `trackingNumber`, `orderNumber`, `status` (bara `available_for_pickup` än),
+  `pickupLocation`, `pickupCode`, `pickupUrl` och `carrier`.
+- `/api/cron/avier` (var 15:e minut) granskar raden i `lib/avi-ko.ts`, slår
+  upp kunden i `FyndplatsSparning` (aldrig ur raden), kräver att ordernumret
+  hör till spårningsnumret och skickar `emails/delivery-notification` med
+  samma maskning och dedup som SMS-flödet. Utfallet skrivs på raden
+  (`result`, `resendId`, `doneAt`), och loggraderna börjar med `[avier]`. Ett
+  Resend-fel prövas om, högst tre gånger.
+- ☠️ Kollektionen ska bara gå att läsa och skriva för admin: raden är indata
+  från främmande mejl. En länk måste gå till en känd transportör, och ombudet
+  får inte bära länkar eller leverantörens namn (`lib/avi-ko.test.ts` fäller
+  annars).
+
 ## Trustpilot: bara gratisdelen är på (2026-10-22)
 
 Leonard ville ha Trustpilot på omdömessidan. Kontot är på gratisplanen, och

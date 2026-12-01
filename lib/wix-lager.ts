@@ -45,6 +45,9 @@ export const K = {
   fraktmejlKo: "FyndplatsFraktmejlKo",
   /** Stripe-kassans lås, en rad per PaymentIntent (lib/kassa/stripe-las.ts). */
   kassaBetalningar: "FyndplatsKassaBetalningar",
+  /** Avikön: transportörens avier som ska nå kunden (lib/avi-ko.ts). Raderna
+   *  skrivs av Claudes schemalagda körning, bara admin får läsa och skriva. */
+  avier: "FyndplatsAvier",
 } as const;
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1264,5 +1267,34 @@ export const fraktmejlKo = {
       if (ut.length >= max) break;
     }
     return ut;
+  },
+};
+
+// ── Avikön → FyndplatsAvier (lib/avi-ko.ts, app/api/cron/avier) ─────────────
+
+export const avier = {
+  /** Rader som ingen körning har tagit, äldst först. */
+  async vantande(max: number): Promise<Rad[]> {
+    return fraga(K.avier, {
+      filter: { handledAt: { $exists: false } },
+      sort: [{ fieldName: "_createdDate", order: "ASC" }],
+      limit: max,
+    });
+  },
+
+  /** Tar raden villkorat, så att två samtidiga körningar aldrig skickar samma avi. */
+  async ta(id: string): Promise<boolean> {
+    const p = await patcha(K.avier, id, [satt("handledAt", nu())], { handledAt: { $exists: false } });
+    return p.utfall === "applied";
+  },
+
+  /** Raden är klar: skickad eller nekad, med skälet. */
+  async avsluta(id: string, v: { result: string; resendId?: string }): Promise<void> {
+    await patcha(K.avier, id, andringar({ result: v.result, resendId: v.resendId, doneAt: nu() }));
+  },
+
+  /** Lämnar tillbaka raden efter ett tillfälligt fel, så att nästa körning prövar igen. */
+  async slapp(id: string, forsok: number): Promise<void> {
+    await patcha(K.avier, id, [taBortFalt("handledAt"), satt("attempts", forsok)]);
   },
 };

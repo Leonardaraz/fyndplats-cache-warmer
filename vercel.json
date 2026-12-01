@@ -13,6 +13,10 @@
       "schedule": "*/15 * * * *"
     },
     {
+      "path": "/api/cron/avier",
+      "schedule": "7,22,37,52 * * * *"
+    },
+    {
       "path": "/api/cron/warm-and-ping",
       "schedule": "0 * * * *"
     },
