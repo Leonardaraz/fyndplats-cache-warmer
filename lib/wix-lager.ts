@@ -975,6 +975,12 @@ export const leveransnotiser = {
     return (await hamta(K.leveransnotiser, sammansatt(trackingNumber, status))) !== null;
   },
 
+  /** Kanalen som äger anspråket ("track17", "ae-poll", "avi-mejl:<rad>" …), eller null om det inte finns. */
+  async kanal(trackingNumber: string, status: string): Promise<string | null> {
+    const rad = await hamta(K.leveransnotiser, sammansatt(trackingNumber, status));
+    return rad && typeof rad.channel === "string" ? rad.channel : null;
+  },
+
   /** Vilka av nycklarna har en notis med status `status`. */
   async medStatus(nycklar: string[], status: string): Promise<Set<string>> {
     const ut = new Set<string>();

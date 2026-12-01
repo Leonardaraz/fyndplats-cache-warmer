@@ -7,7 +7,7 @@
 // Flödet: Claudes schemalagda körning läser transportörens mejl, kopplar
 // spårningsnumret till ordern och lägger en rad i kön. /api/cron/avier tar
 // raden, slår upp kunden i FyndplatsSparning och skickar VÅR maskade avi
-// (samma mall och samma dedup som SMS-flödet). Transportörens mejl skickas
+// (samma mall och dedup-tabell som de andra leveransmejlen). Transportörens mejl skickas
 // aldrig vidare: det bär ofta "Paket från VEVOR" eller "MH Handel GmbH".
 //
 // ☠️ Raden är indata från en läsning av främmande mejl. Den styr aldrig vem
@@ -53,13 +53,44 @@ export function radLage(rad: Record<string, unknown>, nuMs: number): RadLage {
  * bara siffror respektive bokstäver och siffror följer med, och bara korta.
  */
 export function aviEtikett(rad: Record<string, unknown>): { order?: string; sparning?: string } {
-  const o = typeof rad.orderNumber === "number" ? String(rad.orderNumber) : typeof rad.orderNumber === "string" ? rad.orderNumber.trim() : "";
+  const o = ordernummer(rad.orderNumber);
   const s = typeof rad.trackingNumber === "string" ? rad.trackingNumber.replace(/\s+/g, "") : "";
   return {
     order: /^\d{1,12}$/.test(o) ? o : undefined,
     sparning: /^[A-Za-z0-9]{1,40}$/.test(s) ? s : undefined,
   };
 }
+
+/** `process.env` eller en hand ihopsatt miljö i testerna. */
+type Miljo = Readonly<Record<string, string | undefined>>;
+
+/**
+ * Vercel Cron skickar "Authorization: Bearer $CRON_SECRET". Saknas hemligheten
+ * släpps bara anrop utanför produktionen igenom: i produktionen stänger rutten
+ * hellre än att låta vem som helst mejla kunderna (samma regel som kassans nät).
+ */
+export function aviBehorig(authorization: string | null, env: Miljo): boolean {
+  if (!env.CRON_SECRET) return env.VERCEL_ENV !== "production";
+  return authorization === `Bearer ${env.CRON_SECRET}`;
+}
+
+/**
+ * Skickar körningen på riktigt? Bara produktionen gör det. Ett förhandsbygge
+ * delar Wix med produktionen och saknar CRON_SECRET, så där läses kön utan att
+ * något tas, skrivs eller skickas. AVI_SKARP=1 gäller bara utanför Vercel, för
+ * det lokala provet mot en låtsad Wix och Resend (tools/avikon-prov).
+ */
+export function aviSkarp(env: Miljo): boolean {
+  if (env.VERCEL_ENV === "production") return true;
+  return !env.VERCEL_ENV && env.AVI_SKARP === "1";
+}
+
+/**
+ * Kanalen på dedup-anspråket. Radens id följer med, så att en körning som tar
+ * tillbaka en övergiven rad ser om anspråket är radens eget: då kan den döda
+ * körningen ha hunnit skicka eller inte, och det går inte att veta.
+ */
+export const aviKanal = (id: string): string => `avi-mejl:${id}`;
 
 /** Utfall där kunden inte fick avin: någon måste skicka den för hand. */
 export function larmas(resultat: string): boolean {
@@ -105,6 +136,11 @@ export const TILLATNA_DOMANER = [
   "airmee.com",
   "dpd.com",
   "dpd.se",
+  // Samma bud som maskningen släpper igenom (lib/carrier-mask.ts): Schenker kör
+  // VEVOR:s och Aosoms skrymmande paket till ombud.
+  "dbschenker.com",
+  "fedex.com",
+  "tnt.com",
 ] as const;
 
 /** Leverantörernas och deras märkens namn får aldrig stå i ett kundmejl. */
@@ -126,6 +162,12 @@ function text(v: unknown): string | undefined {
   if (typeof v !== "string") return undefined;
   const t = v.trim();
   return t ? t : undefined;
+}
+
+/** Ordernumret som text. Wix visar det som "#10293", så ett inledande # tas bort. */
+function ordernummer(v: unknown): string {
+  const t = typeof v === "number" ? String(v) : text(v) ?? "";
+  return t.replace(/^#(?=\d)/, "");
 }
 
 export function tillatenLank(url: unknown): boolean {
@@ -170,11 +212,13 @@ function transportor(v: unknown): string | undefined {
 
 /** Granskar en rad ur kön. Allt som inte står här följer inte med. */
 export function granskaAvi(rad: Record<string, unknown>): Granskning {
+  // Ett tal har tappat sina inledande nollor och kan inte bli rätt nummer igen.
+  if (typeof rad.trackingNumber === "number") return { ok: false, skal: "spårningsnumret skrevs som ett tal, inte som text" };
   if (typeof rad.trackingNumber !== "string") return { ok: false, skal: "spårningsnummer saknas" };
   const trackingNumber = rad.trackingNumber.replace(/\s+/g, "");
   if (!/^[A-Za-z0-9]{6,40}$/.test(trackingNumber)) return { ok: false, skal: "spårningsnumret ser inte ut som ett" };
 
-  const orderNumber = typeof rad.orderNumber === "number" ? String(rad.orderNumber) : text(rad.orderNumber) ?? "";
+  const orderNumber = ordernummer(rad.orderNumber);
   if (!/^\d{3,10}$/.test(orderNumber)) return { ok: false, skal: "ordernumret ser inte ut som ett" };
 
   const status = typeof rad.status === "string" ? rad.status.trim().toLowerCase() : "";
