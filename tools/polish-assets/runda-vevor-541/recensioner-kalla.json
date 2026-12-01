@@ -1,0 +1,70 @@
+{
+  "74123634": {
+    "productId": "74123634-5c8a-4b5b-888d-ab263f8ced55",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "be8b48fd": {
+    "productId": "be8b48fd-dcb9-4b63-9545-197441e49277",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-hpbtze",
+        "betyg": 5,
+        "datum": "2026-09-30",
+        "foton": 0,
+        "text": "Perfect for my needs. Shipped quickly, good quality, great price. If needed, I’d purchase again."
+      },
+      {
+        "id": "gen-14sj5kd",
+        "betyg": 4,
+        "datum": "2026-09-03",
+        "foton": 0,
+        "text": "Une belle boîte solide avec le petit soucis que les outils à l’intérieur peuvent déranger le mécanisme de fermeture qui est ouvert à l’intérieur."
+      }
+    ]
+  },
+  "4136fd3d": {
+    "productId": "4136fd3d-a234-4711-921a-88cff9025bb0",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 2,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "a78b1481": {
+    "productId": "a78b1481-e1bc-4cd3-86d2-22361941843c",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-11kqc2d",
+        "betyg": 4,
+        "datum": "2026-08-04",
+        "foton": 0,
+        "text": "good quality good price, but bolt back on on one. Could have been a improper installed lock washer though."
+      }
+    ]
+  },
+  "0d52d720": {
+    "productId": "0d52d720-1ca2-4dc6-ad47-cb2096de937a",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
