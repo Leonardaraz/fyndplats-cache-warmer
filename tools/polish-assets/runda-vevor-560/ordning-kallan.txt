@@ -1,0 +1,3 @@
+# <kort>  <skäl>
+cb89e8b2  position 3 är en luftflödesbild med monteringsdelar och ingen måttbild: källordningen behålls
+5f637b05  position 3 är ett vanligt foto och ingen måttbild: källordningen behålls
