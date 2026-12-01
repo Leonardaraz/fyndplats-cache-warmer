@@ -45,6 +45,9 @@ export const K = {
   fraktmejlKo: "FyndplatsFraktmejlKo",
   /** Stripe-kassans lås, en rad per PaymentIntent (lib/kassa/stripe-las.ts). */
   kassaBetalningar: "FyndplatsKassaBetalningar",
+  /** Avikön: transportörens avier som ska nå kunden (lib/avi-ko.ts). Raderna
+   *  skrivs av Claudes schemalagda körning, bara admin får läsa och skriva. */
+  avier: "FyndplatsAvier",
 } as const;
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1264,5 +1267,48 @@ export const fraktmejlKo = {
       if (ut.length >= max) break;
     }
     return ut;
+  },
+};
+
+// ── Avikön → FyndplatsAvier (lib/avi-ko.ts, app/api/cron/avier) ─────────────
+
+export const avier = {
+  /**
+   * Rader utan utfall, äldst först. Också de som en körning tog men aldrig blev
+   * klar med: anroparen skiljer dem åt med `radLage` (lib/avi-ko.ts).
+   */
+  async vantande(max: number): Promise<Rad[]> {
+    return fraga(K.avier, {
+      filter: { doneAt: { $exists: false } },
+      sort: [{ fieldName: "_createdDate", order: "ASC" }],
+      limit: max,
+    });
+  },
+
+  /**
+   * Tar raden villkorat, så att två samtidiga körningar aldrig skickar samma
+   * avi. En övergiven rad tas på sin gamla stämpel och räknar körningen som
+   * dog som ett försök. Raden som den ser ut efter, eller null om en annan
+   * körning hann före.
+   */
+  async ta(id: string, rad: Rad, lage: "ny" | "overgiven"): Promise<Rad | null> {
+    const tid = nu();
+    if (lage === "ny") {
+      const p = await patcha(K.avier, id, [satt("handledAt", tid)], { handledAt: { $exists: false } });
+      return p.utfall === "applied" ? { ...rad, handledAt: tid } : null;
+    }
+    const attempts = (typeof rad.attempts === "number" ? rad.attempts : 0) + 1;
+    const p = await patcha(K.avier, id, [satt("handledAt", tid), satt("attempts", attempts)], { handledAt: rad.handledAt });
+    return p.utfall === "applied" ? { ...rad, handledAt: tid, attempts } : null;
+  },
+
+  /** Raden är klar: skickad eller nekad, med skälet. */
+  async avsluta(id: string, v: { result: string; resendId?: string }): Promise<void> {
+    await patcha(K.avier, id, andringar({ result: v.result, resendId: v.resendId, doneAt: nu() }));
+  },
+
+  /** Lämnar tillbaka raden efter ett tillfälligt fel, så att nästa körning prövar igen. */
+  async slapp(id: string, forsok: number): Promise<void> {
+    await patcha(K.avier, id, [taBortFalt("handledAt"), satt("attempts", forsok)]);
   },
 };
