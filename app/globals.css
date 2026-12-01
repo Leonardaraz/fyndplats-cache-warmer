@@ -441,6 +441,44 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdro
   .hsearch-mobile .sugg [role="listbox"],.hsearch-mobile .sugg-skelett{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){.sugg-skelett span{animation:none}.sugg-kort-bild,.sugg-kort,.sugg-item,.sugg-chip-kat{transition:none}}
+/* DATORNS SÖKPANEL (Leonard 2026-12-01: "kan du göra sökfältet för dator i
+   samma nivå och funktionell som på telefonen för just nu är den skit").
+   Rutan i sidhuvudets rad (`bred` i components/site.tsx) öppnar en panel lika
+   bred som raden, från loggans vänsterkant till kundvagnens högerkant
+   (--sok-vanster och --sok-bredd mäts i components/searchbox.tsx). Till
+   vänster sökförslagen, kategorierna, senaste sökningarna och exemplen som
+   rader; till höger varorna i fyra kolumner med samma kort som mobilens
+   sökläge. Spalten är 246 px, mellanrummet 28 px och kanten 21 px plus
+   panelens ram, så att kortet blir 192 px från 1 180 px skärm (DATOR_SIZES). Sidan under skuggas medan
+   panelen syns: skuggan ligger under sidhuvudet (z-index 49 mot 50), så
+   fältet och panelen står i full färg. */
+.sugg-bred{left:calc(-1 * var(--sok-vanster,0px));right:auto;width:var(--sok-bredd,100%);display:grid;grid-template-columns:246px minmax(0,1fr);column-gap:28px;align-items:start;padding:20px 21px 16px;max-height:min(860px,var(--sok-max,calc(100dvh - 160px)))}
+.sugg-bred-v{align-self:stretch;min-width:0;padding-right:18px;border-right:1px solid var(--line)}
+.sugg-bred-grupp{margin-bottom:16px}
+.sugg-bred-grupp:last-child{margin-bottom:0}
+.sugg-bred-v .sugg-head{padding:2px 10px 6px}
+.sugg-bred-rad{display:flex;align-items:center;gap:10px;width:100%;min-height:38px;padding:7px 10px;border:0;border-radius:var(--r-sm);background:none;font-family:inherit;font-size:var(--text-sm);font-weight:500;line-height:1.3;color:var(--ink);text-align:left;cursor:pointer;transition:background .12s ease,color .12s ease}
+.sugg-bred-rad>span{min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
+.sugg-bred-rad svg{flex:none;color:var(--soft)}
+.sugg-bred-rad b{font-weight:800}
+.sugg-bred-rad:hover,.sugg-bred-rad:focus-visible,.sugg-bred-visas{background:var(--warm);color:var(--brand);outline:none}
+.sugg-bred-rad:hover svg,.sugg-bred-rad:focus-visible svg,.sugg-bred-kat svg{color:var(--brand)}
+.sugg-bred-kat{font-weight:700;color:var(--brand)}
+.sugg-bred-rad>.sugg-bred-pil{flex:none;display:block;margin-left:auto;padding-left:6px;font-weight:700;overflow:visible}
+.sugg-bred-h{min-width:0}
+.sugg-bred .sugg-fortsatt{padding:0 0 12px}
+.sugg-bred .sugg-rubrik{padding:2px 0 14px}
+.sugg-bred-rutnat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 14px}
+.sugg-bred .sugg-skelett{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 14px;padding:0}
+.sugg-bred .sugg-kort{cursor:pointer}
+.sugg-bred .sugg-kort:hover .sugg-kort-namn{color:var(--brand)}
+.sugg-bred .sugg-tangenter{padding:14px 0 0}
+.sugg-bred .sugg-all{position:static;margin-top:16px;padding:13px 16px;border:1px solid var(--line);border-radius:var(--r-pill);text-align:center;font-size:var(--text-sm)}
+.sugg-bred .sugg-all:hover{border-color:var(--brand)}
+.sugg-bred .sugg-empty{padding:28px 12px}
+html[data-sok-dator] body::after{content:"";position:fixed;inset:0;z-index:49;background:rgba(26,20,14,.36);animation:sokSkugga .16s ease}
+@keyframes sokSkugga{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){html[data-sok-dator] body::after{animation:none}.sugg-bred-rad{transition:none}}
 .nav{display:flex;gap:20px;font-size:var(--text-sm);font-weight:500;color:#3a352f;margin-left:auto;align-items:center}
 /* Tryckytan upp till 44px. Gapet på 20px är bredare än den vertikala
    utvidgningen, så grannlänkarnas ytor kan inte överlappa. */

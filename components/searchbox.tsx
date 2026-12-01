@@ -13,6 +13,7 @@ import { gorBakomInert } from "../lib/bakom-inert";
 import { prefersDataSaving } from "../lib/gallery-preload";
 import { rullaDirekt } from "./use-landa-vid-bilder";
 import { lasSokmarke, medSokmarke, utanSokmarke, type Sokmarke } from "../lib/sok-atervand";
+import { arPil, nastaIRutnat } from "../lib/sok-tangenter";
 import type { Fonster } from "../lib/sidminne";
 
 // Hur många förslag vi visar (sökträffar + tomt-fält-lägets populära). 7, inte
@@ -92,6 +93,28 @@ const RUTNAT_SIZES = "(-webkit-min-device-pixel-ratio:2.5) 128px, (min-resolutio
 const BILDER_DIREKT = 6;
 const ALLA_BILDER_EFTER_MS = 250;
 
+// DATORNS SÖKPANEL (Leonard 2026-12-01: "kan du göra sökfältet för dator i
+// samma nivå och funktionell som på telefonen för just nu är den skit").
+// Datorns förslag var en lista lika bred som fältet: sju rader med bilder på
+// 46 px, och med senaste sökningarna och exemplen överst syntes fyra varor.
+// Nu öppnas en bred panel under sidhuvudets rad, från loggans vänsterkant
+// till kundvagnens högerkant (`bred`, components/site.tsx):
+//   • Till vänster en spalt med sökförslagen, kategorierna, senaste
+//     sökningarna och exemplen, som rader.
+//   • Till höger varorna i ett rutnät med fyra kort i bredd: samma kort som i
+//     mobilens sökläge, med stor bild och priset på bilden.
+//   • Sidan under skuggas, och pilarna går dit de pekar (lib/sok-tangenter.ts).
+// Åtta varor: två hela rader. Mobilmenyns ruta är en lista som förut.
+const DATOR_VAROR = 8;
+const DATOR_KOLUMNER = 4;
+// Kortets bredd i datorns panel: panelen är sidhuvudets rad (1 128 px från
+// 1 180 px skärm, annars skärmen minus 52), med 1 px ram och 21 px kant, en
+// vänsterspalt på 246 px och 28 px mellanrum, och fyra kort med 14 px mellan. Från 1 180 px är
+// kortet 192 px, och då väljer en Retina-skärm 384-filen, samma som mobilens
+// rutnät och listornas kort. ☠️ Mellanslaget efter "calc(" är med flit (se
+// RUTNAT_SIZES): annars skrivs alla bredder ut från 640 och uppåt.
+const DATOR_SIZES = "(min-width:1180px) 192px, calc( 25vw - 103px)";
+
 const prenumereraSmal = (lyssnare: () => void) => {
   const mq = window.matchMedia(SOKLAGE_MEDIA);
   mq.addEventListener("change", lyssnare);
@@ -134,6 +157,10 @@ const Lupp = () => (
 
 const Rutor = ({ storlek = 18 }: { storlek?: number }) => (
   <svg width={storlek} height={storlek} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>
+);
+
+const Klocka = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
 );
 
 const regexSakert = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -179,11 +206,19 @@ function markeHar(): Sokmarke | null {
 // inget bort och listan ser ut som förut.
 const inStockOnly = (hits: Hit[]) => hits.filter((h) => !h.o);
 
-export function SearchBox({ onNavigate, helskarm = false }: { onNavigate?: () => void; /** Mobilens sökrad: sökningen tar över skärmen (se RUTNAT ovan). */ helskarm?: boolean } = {}) {
+export function SearchBox({ onNavigate, helskarm = false, bred = false }: {
+  onNavigate?: () => void;
+  /** Mobilens sökrad: sökningen tar över skärmen (se RUTNAT ovan). */ helskarm?: boolean;
+  /** Datorns ruta i sidhuvudet: en bred panel med varorna i ett rutnät (se DATOR_VAROR ovan). */ bred?: boolean;
+} = {}) {
   const [q, setQ] = useState("");
   // Sant i mobilens sökrad under 900 px: förslagen ritas som ett rutnät.
   const smal = useSyncExternalStore(prenumereraSmal, arSmal, inteSmal);
   const rutnat = helskarm && smal;
+  // Hur många varor en sökning ska ge. Bredden läses när sökningen görs, inte
+  // ur renderingen: sökläget kan ställas tillbaka från en lyssnare som skapades
+  // när skärmen var en annan (onPop, och effekten vid start).
+  const varorFor = () => (helskarm && arSmal() ? RUTNAT : bred ? DATOR_VAROR : SUGGESTION_COUNT);
   const [hits, setHits] = useState<Hit[]>([]);
   const [kat, setKat] = useState<SokKategori[]>([]);
   // Hur många varor som matchar, också de som inte får plats i listan.
@@ -365,10 +400,8 @@ export function SearchBox({ onNavigate, helskarm = false }: { onNavigate?: () =>
       else void laddaMotor().then((m) => { if (m && senaste.current === val) setKat(kategorierFor(m)); });
     }
     if (!sokIndexHamtat() || !motor) setLaddar(true);
-    // Rutnätet i mobilens sökläge rymmer fler varor än listan. Bredden läses
-    // nu, inte ur renderingen: sökläget kan ställas tillbaka från en lyssnare
-    // som skapades när skärmen var en annan (onPop, och effekten vid start).
-    const antal = helskarm && arSmal() ? RUTNAT : SUGGESTION_COUNT;
+    // Rutnäten (mobilens sökläge och datorns panel) rymmer fler varor än listan.
+    const antal = varorFor();
     const [idx, m] = await Promise.all([laddaSokIndex(), laddaMotor()]);
     if (senaste.current !== val) return; // en nyare tangent tar över
     // ☠️ BOKSTAVEN SKA SYNAS INNAN RANKNINGEN BÖRJAR (2026-11-19). Är indexet
@@ -476,7 +509,7 @@ export function SearchBox({ onNavigate, helskarm = false }: { onNavigate?: () =>
     setIndexFel(!idx || !m);
     // Populära visas bara med tomt fält (showing), så de kan sättas oavsett.
     if (idx && m) {
-      setPopular(inStockOnly(idx).slice(0, helskarm && arSmal() ? RUTNAT : SUGGESTION_COUNT));
+      setPopular(inStockOnly(idx).slice(0, varorFor()));
       setExempel(m.sokexempelFor(idx, SOKEXEMPEL));
     }
   };
@@ -577,9 +610,11 @@ export function SearchBox({ onNavigate, helskarm = false }: { onNavigate?: () =>
   const iListan: Hit[] = isPopular
     ? popular.slice(0, SUGGESTION_COUNT - (visaTidigare ? RADER_SENASTE : 0) - (visaExempel ? RADER_CHIPS : 0))
     : hits.slice(0, SUGGESTION_COUNT - kategorier.length - (visaForslag ? RADER_CHIPS : 0));
-  const showing: Hit[] = rutnat ? (isPopular ? popular : hits).slice(0, RUTNAT) : iListan;
-  // Kategorierna som rader i listan (datorn) eller som chips ovanför rutnätet (mobilens sökläge).
-  const katRader = rutnat ? [] : kategorier;
+  const showing: Hit[] = rutnat ? (isPopular ? popular : hits).slice(0, RUTNAT) : bred ? (isPopular ? popular : hits).slice(0, DATOR_VAROR) : iListan;
+  // Kategorierna som rader i listan (mobilmenyns ruta), som chips ovanför
+  // rutnätet (mobilens sökläge) eller i vänsterspalten (datorns panel). Bara i
+  // listan är de val bland varorna för piltangenterna.
+  const katRader = rutnat || bred ? [] : kategorier;
   // Piltangenterna går över kategorierna först, sedan varorna.
   const rader = katRader.length + showing.length;
 
@@ -677,6 +712,10 @@ export function SearchBox({ onNavigate, helskarm = false }: { onNavigate?: () =>
   // och är borta i samma rendering som den nya sidan ritas.
   const framme = pavag !== null && !gar;
   const visas = open && !(skickad && !soker) && !framme;
+  // Panelen ritas när den syns och har något att visa.
+  const panelSyns = visas && (showing.length > 0 || laddar || soker || indexFel || visaTidigare || visaExempel || q.trim().length >= 2);
+  // Datorns panel skuggar sidan under (html[data-sok-dator] i app/globals.css).
+  const skugga = bred && panelSyns;
   // Mobilens sökläge: sökningen täcker skärmen så länge panelen är öppen.
   const sokLage = rutnat && visas;
   const stang = () => { setOpen(false); inputRef.current?.blur(); };
@@ -704,6 +743,12 @@ export function SearchBox({ onNavigate, helskarm = false }: { onNavigate?: () =>
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Escape") { setOpen(false); return; }
     if (!visas || rader === 0) return;
+    // Datorns rutnät: pilarna går dit de pekar (lib/sok-tangenter.ts).
+    if (bred && arPil(e.key)) {
+      const nasta = nastaIRutnat(active, e.key, rader, DATOR_KOLUMNER);
+      if (nasta !== null) { e.preventDefault(); setActive(nasta); }
+      return;
+    }
     if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => Math.min(a + 1, rader - 1)); }
     else if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => Math.max(a - 1, -1)); }
   };
@@ -740,6 +785,16 @@ export function SearchBox({ onNavigate, helskarm = false }: { onNavigate?: () =>
     };
   }, [sokLage]);
 
+  // DATORNS PANEL SKUGGAR SIDAN UNDER. Skuggan ligger under sidhuvudet, så
+  // fältet och panelen står i full färg, och ett klick på den stänger panelen
+  // utan att nå det som står under (mousedown utanför rutan, se ovan).
+  useLayoutEffect(() => {
+    if (!skugga) return;
+    const rot = document.documentElement;
+    rot.setAttribute("data-sok-dator", "");
+    return () => rot.removeAttribute("data-sok-dator");
+  }, [skugga]);
+
   // Platsen i listan ställs tillbaka i samma rendering som listan för ordet
   // ritas: kunden ser aldrig listan från början först. Väntar medan listan
   // räknas om (`laddar`).
@@ -769,6 +824,17 @@ export function SearchBox({ onNavigate, helskarm = false }: { onNavigate?: () =>
       }
       // Listan hänger 8 px under rutan och slutar 8 px över tangentbordet.
       if (vv) wrap.style.setProperty("--sok-max", `${Math.max(160, Math.round(vv.height + vv.offsetTop - ruta.bottom - 16))}px`);
+      // Datorns panel är lika bred som sidhuvudets rad, från loggans
+      // vänsterkant till kundvagnens högerkant: mätt här, för rutan står var
+      // loggan och knapparna till höger lämnar plats.
+      if (bred) {
+        const rad = wrap.closest(".hrow");
+        if (!rad) return;
+        const r = rad.getBoundingClientRect(), stil = getComputedStyle(rad);
+        const fran = r.left + parseFloat(stil.paddingLeft);
+        wrap.style.setProperty("--sok-vanster", `${Math.round(ruta.left - fran)}px`);
+        wrap.style.setProperty("--sok-bredd", `${Math.round(r.width - parseFloat(stil.paddingLeft) - parseFloat(stil.paddingRight))}px`);
+      }
     };
     // Skärmens höjd för webbläsare utan dvh (Safari före 15.4): mätt när
     // sökläget öppnas, innan tangentbordet kommit, och sedan bara när rutan
@@ -793,7 +859,7 @@ export function SearchBox({ onNavigate, helskarm = false }: { onNavigate?: () =>
       window.removeEventListener("scroll", satt);
       window.removeEventListener("resize", nyHojd);
     };
-  }, [visas, sokLage]);
+  }, [visas, sokLage, bred]);
 
   // Kortens bilder: de första direkt, resten när listan stått still en stund
   // (se BILDER_DIREKT). `allaBilderFor` är listan som har stått still: en ny
@@ -906,6 +972,45 @@ export function SearchBox({ onNavigate, helskarm = false }: { onNavigate?: () =>
     : kategorier.length > 0 ? "Inga varor i namnet. Titta i kategorin ovan."
     : indexFel ? "" : "Inga träffar";
 
+  // Kortet i rutnäten, mobilens sökläge och datorns panel: stor bild, priset
+  // på bilden och namnet under. Ordningen här är den som läses upp: namn,
+  // pris, slutsåld. Priset och märket läggs på bilden av kortets rutnät
+  // (.sugg-kort i app/globals.css), så att det upplästa namnet är den synliga
+  // texten. På datorn står alla åtta kort i bild direkt, och bilderna hämtas
+  // på en gång; musen väljer kortet den står på, som raderna i listan.
+  const kortet = (h: Hit, hi: number) => {
+    const i = hi + katRader.length;
+    return (
+      <a
+        key={h.s}
+        id={radId(i)}
+        href={`/produkt/${h.s}`}
+        className={`sugg-kort${i === active ? " active" : ""}${pavag === `/produkt/${h.s}` ? " pavag" : ""}`}
+        onClick={(e) => { e.preventDefault(); goProduct(h.s, h.i, e.currentTarget); }}
+        onTouchStart={() => forhamta(`/produkt/${h.s}`)}
+        onPointerEnter={(e) => { if (e.pointerType === "mouse") forhamta(`/produkt/${h.s}`); }}
+        onMouseEnter={bred ? () => setActive(i) : undefined}
+        role="option"
+        aria-selected={i === active}
+      >
+        <span className="sugg-kort-bild">
+          {h.i && <Image src={tightFillUrl(h.i, 600, 600)} alt="" fill sizes={bred ? DATOR_SIZES : RUTNAT_SIZES} loading={bred || hi < BILDER_DIREKT || allaBilder ? "eager" : "lazy"} />}
+        </span>
+        <span className="sugg-kort-namn">{highlight(h.n)}</span>
+        {h.p && <span className="sugg-kort-pris">{h.p}</span>}
+        {h.o && <span className="sugg-kort-slut">Slutsåld</span>}
+        {/* Vårt namn på varan är ett annat än jämförelsesajtens: märket
+            säger att kortet är varan kunden sökte. Slutsåld går före. */}
+        {hi < soktaVaror && !h.o && <span className="sugg-kort-sokt">Varan du sökte</span>}
+      </a>
+    );
+  };
+
+  // Datorns vänsterspalt: tomt fält visar senaste sökningarna och exemplen,
+  // en sökning visar sökförslagen och kategorierna. Finns inget av dem står
+  // två vägar där som alltid fungerar, så att rutnätet behåller sin bredd.
+  const vanstraTom = !visaForslag && kategorier.length === 0 && !visaTidigare && !visaExempel;
+
   return (
     <div className="searchwrap" ref={wrapRef} onBlur={onBlur}>
       {/* action+method+name ger progressiv förbättring: utan JS submittar Enter
@@ -947,7 +1052,82 @@ export function SearchBox({ onNavigate, helskarm = false }: { onNavigate?: () =>
       {/* Sökläget lämnas med knappen: där finns inget "utanför" att trycka på. */}
       {sokLage && <button type="button" className="search-stang" onClick={stang}>Stäng</button>}
 
-      {visas && (showing.length > 0 || laddar || soker || indexFel || visaTidigare || visaExempel || q.trim().length >= 2) && (
+      {/* Datorns panel: vänsterspalten och rutnätet (se DATOR_VAROR). */}
+      {panelSyns && bred && (
+        <div className="sugg sugg-bred" ref={panelRef} data-pavag={pavag ? "" : undefined} aria-busy={pavag ? true : undefined}>
+          <div className="sugg-bred-v">
+            {visaForslag && (
+              <div className="sugg-bred-grupp">
+                <div className="sugg-head">Sökförslag</div>
+                {forslag.map((t) => (
+                  <button type="button" className={`sugg-bred-rad${t === visar ? " sugg-bred-visas" : ""}`} key={t} onClick={() => goSearch(t)}><Lupp /><span>{tillagg(t)}</span></button>
+                ))}
+              </div>
+            )}
+            {kategorier.length > 0 && (
+              <div className="sugg-bred-grupp">
+                <div className="sugg-head">Kategorier</div>
+                {kategorier.map((k) => (
+                  <a key={k.slug} href={`/kategori/${k.slug}`} className={`sugg-bred-rad sugg-bred-kat${pavag === `/kategori/${k.slug}` ? " pavag" : ""}`} onPointerEnter={() => forhamta(`/kategori/${k.slug}`)} onClick={(e) => { e.preventDefault(); goKategori(k.slug); }}><Rutor storlek={16} /><span>{rentNamn(k.name)}</span><span className="sugg-bred-pil" aria-hidden="true">→</span></a>
+                ))}
+              </div>
+            )}
+            {visaTidigare && (
+              <div className="sugg-bred-grupp">
+                <div className="sugg-head sugg-head-rad">
+                  Senaste sökningar
+                  <button type="button" className="sugg-rensa" onClick={() => setTidigare(glomSokningar())}>Rensa</button>
+                </div>
+                {tidigare.map((t) => (
+                  <button type="button" className="sugg-bred-rad" key={t} onClick={() => goSearch(t)}><Klocka /><span>{t}</span></button>
+                ))}
+              </div>
+            )}
+            {visaExempel && (
+              <div className="sugg-bred-grupp">
+                <div className="sugg-head">Sök till exempel</div>
+                {exempel.map((t) => (
+                  <button type="button" className="sugg-bred-rad" key={t} onClick={() => goSearch(t)}><Lupp /><span>{t}</span></button>
+                ))}
+              </div>
+            )}
+            {vanstraTom && (
+              <div className="sugg-bred-grupp">
+                <div className="sugg-head">Tips</div>
+                <button type="button" className="sugg-bred-rad" onClick={() => goSearch("soffa under 3000")}><Lupp /><span>Skriv ett pris: <b>soffa under 3000</b></span></button>
+                <a href="/butik" className="sugg-bred-rad sugg-bred-kat" onPointerEnter={() => forhamta("/butik")} onClick={(e) => { e.preventDefault(); ga("/butik"); }}><Rutor storlek={16} /><span>Se alla kategorier</span><span className="sugg-bred-pil" aria-hidden="true">→</span></a>
+              </div>
+            )}
+          </div>
+          <div className="sugg-bred-h">
+            {fortsatt && q.trim().length >= 2 && <div className="sugg-fortsatt" role="status">Skriv lite till, så visar vi förslag.</div>}
+            {/* Rubriken står utanför listboxen, för den bär en knapp. */}
+            {showing.length > 0 && (
+              <div className="sugg-rubrik">
+                <span className="sugg-rubrik-text">{isPopular ? "Populära produkter" : varuRubrik}</span>
+                {!isPopular && totalt > showing.length && (
+                  <button type="button" className="sugg-alla-lank" onClick={() => goSearch(visar || undefined)} disabled={soker}>Visa alla {totalt} →</button>
+                )}
+              </div>
+            )}
+            <div role="listbox" id={listaId} aria-label="Förslag" className="sugg-bred-rutnat">
+              {showing.map((h, hi) => kortet(h, hi))}
+            </div>
+            <div className="sr-only" role="status" aria-live="polite">{upplast}</div>
+            {/* Medan indexet hämtas: kortens platser, två rader. */}
+            {laddar && showing.length === 0 && (
+              <div className="sugg-skelett" aria-hidden="true"><span /><span /><span /><span /><span /><span /><span /><span /></div>
+            )}
+            {rader > 0 && (
+              <div className="sugg-tangenter" aria-hidden="true">
+                <span><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> bläddra</span><span><kbd>Enter</kbd> välj</span><span><kbd>Esc</kbd> stäng</span>
+              </div>
+            )}
+            {fot()}
+          </div>
+        </div>
+      )}
+      {panelSyns && !bred && (
         <div className="sugg" ref={panelRef} data-pavag={pavag ? "" : undefined} aria-busy={pavag ? true : undefined} onTouchStart={rutnat ? onDragStart : undefined} onTouchMove={rutnat ? onDrag : undefined}>
           {fortsatt && q.trim().length >= 2 && <div className="sugg-fortsatt" role="status">Skriv lite till, så visar vi förslag.</div>}
           {visaTidigare && (
@@ -1023,31 +1203,8 @@ export function SearchBox({ onNavigate, helskarm = false }: { onNavigate?: () =>
             <div className="sugg-head" role="presentation">{varuRubrik}</div>
           )}
           {showing.map((h, hi) => { const i = hi + katRader.length; return rutnat ? (
-            // Sökläget: ett kort med stor bild, priset på bilden och namnet under.
-            // Ordningen här är den som läses upp: namn, pris, slutsåld. Priset
-            // och märket läggs på bilden av kortets rutnät (.sugg-kort i
-            // app/globals.css), så att det upplästa namnet är den synliga texten.
-            <a
-              key={h.s}
-              id={radId(i)}
-              href={`/produkt/${h.s}`}
-              className={`sugg-kort${i === active ? " active" : ""}${pavag === `/produkt/${h.s}` ? " pavag" : ""}`}
-              onClick={(e) => { e.preventDefault(); goProduct(h.s, h.i, e.currentTarget); }}
-              onTouchStart={() => forhamta(`/produkt/${h.s}`)}
-              onPointerEnter={(e) => { if (e.pointerType === "mouse") forhamta(`/produkt/${h.s}`); }}
-              role="option"
-              aria-selected={i === active}
-            >
-              <span className="sugg-kort-bild">
-                {h.i && <Image src={tightFillUrl(h.i, 600, 600)} alt="" fill sizes={RUTNAT_SIZES} loading={hi < BILDER_DIREKT || allaBilder ? "eager" : "lazy"} />}
-              </span>
-              <span className="sugg-kort-namn">{highlight(h.n)}</span>
-              {h.p && <span className="sugg-kort-pris">{h.p}</span>}
-              {h.o && <span className="sugg-kort-slut">Slutsåld</span>}
-              {/* Vårt namn på varan är ett annat än jämförelsesajtens: märket
-                  säger att kortet är varan kunden sökte. Slutsåld går före. */}
-              {hi < soktaVaror && !h.o && <span className="sugg-kort-sokt">Varan du sökte</span>}
-            </a>
+            // Sökläget: samma kort som datorns panel (`kortet` ovan).
+            kortet(h, hi)
           ) : (
             <a
               key={h.s}

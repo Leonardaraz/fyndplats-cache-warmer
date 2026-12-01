@@ -86,7 +86,7 @@ export async function SiteHeader() {
             app/globals.css. */}
         <div className="container hrow">
           <HemLank className="brand"><Mark />Fyndplats</HemLank>
-          <SearchBox />
+          <SearchBox bred />
           <KontoLank />
           <WishlistButton />
           <CartButton />
