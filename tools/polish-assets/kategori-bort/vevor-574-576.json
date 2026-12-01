@@ -1,5 +1,5 @@
 {
- "namn": "vevor-574",
+ "namn": "vevor-574-576",
  "rader": [
   {
    "kort": "69940876",
@@ -16,6 +16,18 @@
   {
    "kort": "46ed3539",
    "pid": "46ed3539-19ed-4966-a696-ef797cee199f",
+   "bort": [
+    "Bil & Garage > Garageinredning",
+    "Bil & Garage"
+   ],
+   "behall": [
+    "Hem & Inredning",
+    "Hem & Inredning > Förvaring & Organisering"
+   ]
+  },
+  {
+   "kort": "2fde5acf",
+   "pid": "2fde5acf-9e87-4a7a-948d-5fb586fdb4e3",
    "bort": [
     "Bil & Garage > Garageinredning",
     "Bil & Garage"
