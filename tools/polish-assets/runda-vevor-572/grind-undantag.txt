@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py sidan har en enda variant och en enda förpackning, och måtten står som tal ur specifikationsraderna i källans ordning, så ingen axel påstås utan stöd
