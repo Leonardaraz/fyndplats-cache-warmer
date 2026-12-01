@@ -1,0 +1,4 @@
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+f7c7b0aa 3 tre monteringshål anges i ord av källans fjärde punkt och av en säljbild (inte som siffra)
+7316905a 3 tre kameraobjektiv räknade på bild 2 (det öppna fodralet på gräsmattan)
