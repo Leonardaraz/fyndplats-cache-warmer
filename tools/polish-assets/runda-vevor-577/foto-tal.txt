@@ -1,0 +1,4 @@
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+fc591245 2,31 2,31 m² yta enligt VEVOR:s titel
+93bd02f1 3,13 3,13 m² yta enligt VEVOR:s titel, 34 kvadratfot i säljbilden
