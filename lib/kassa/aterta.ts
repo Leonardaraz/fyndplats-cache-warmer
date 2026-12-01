@@ -4,8 +4,9 @@
 // (Leonard 2026-11-06: "Ska du inte fixa övergiven kundvagn mail för vår nya
 // kassa?").
 //
-// Mejlen (lib/abandoned-cart.ts, mejl 1–3) köas ur Wix övergivna kassor
-// (lib/abandoned-checkout-poll.ts). Två saker fungerade inte med vår kassa:
+// Påminnelsen (lib/abandoned-cart.ts, ett mejl sedan 2026-12-01) köas ur Wix
+// övergivna kassor (lib/abandoned-checkout-poll.ts). Två saker fungerade inte
+// med vår kassa:
 //
 //   1. Wix skapar en övergiven kassa bara när korgen har köparens e-post. Wix
 //      egen kassa fick den när kunden gick vidare från kontaktsteget; vår kassa
@@ -14,8 +15,9 @@
 //      till korgen när kunden lämnar fältet (/api/kassa/kontakt).
 //   2. Mejlets knapp ledde till Wix kassa (checkoutUrl). När vår kassa är på
 //      leder den hit i stället: /kassa/aterta lägger korgens varor i
-//      besökarens varukorg och öppnar /kassa, och rabattkoden i mejl 3 följer
-//      med (`medKod`) och läggs på i kassan.
+//      besökarens varukorg och öppnar /kassa. En rabattkod i länken följer med
+//      (`medKod`) och läggs på i kassan; kundvagnsflödets egen kod på 5 % i
+//      mejl 3 togs bort 2026-12-01.
 //
 // Länken bär korgens id och en HMAC av det. Ett id som läckt eller gissats
 // räcker alltså inte för att hämta någon annans varor.

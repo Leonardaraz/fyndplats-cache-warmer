@@ -6,11 +6,13 @@
 //   1. Verifies the Vercel cron secret header (defence in depth, Vercel signs but also
 //      sets `x-vercel-cron`).
 //   2. Loads up to 25 carts where status='pending' and next_step_at <= NOW().
-//   3. Processes each one (sends the due email and advances state).
+//   3. Processes each one: sends the reminder ("Du glömde något i kundvagnen")
+//      and closes the cart. Since 2026-12-01 that is the only email; a cart left
+//      on step 2 or 3 from before is closed without one (lib/abandoned-cart.ts).
 //
 // Idempotency: every (cart_id, step) tuple is unique in sent_emails. If Resend or the
-// DB updates fail mid-flight, the cart row stays at the same next_step and we retry
-// next tick — duplicate sent_emails inserts are silently swallowed.
+// DB updates fail mid-flight, the cart row stays pending and we retry next tick —
+// duplicate sent_emails inserts are silently swallowed.
 
 import { NextResponse } from 'next/server';
 import { fetchDueCarts, processDueCart } from '@/lib/abandoned-cart';
@@ -45,7 +47,7 @@ export async function GET(request: Request) {
   // alls gick inte att skilja från att inget skickats). Tyst när kön är tom,
   // och aldrig adresser.
   if (results.length) {
-    const skickade = results.filter((r) => r.action === 'sent' || r.action === 'sent_no_code').length;
+    const skickade = results.filter((r) => r.action === 'sent').length;
     const fel = results.filter((r) => r.action === 'error').length;
     console.info(`[abandoned-cart] ${skickade} skickade, ${results.length - skickade - fel} utan mejl, ${fel} fel`);
   }

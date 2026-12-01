@@ -2998,7 +2998,26 @@ påminnelsemejl.
 
 ### Påminnelsen om en övergiven varukorg (Leonard 2026-11-06: "Ska du inte fixa övergiven kundvagn mail för vår nya kassa?")
 
-Mejlen (mejl 1–3, `lib/abandoned-cart.ts`) köas ur Wix övergivna kassor
+☠️ **Bara första mejlet sedan 2026-12-01** (Leonard: "Det räcker med första
+mailet att du glömde något i kundvagnen mailet. Dom andra 2 påminnelserna
+inklusive rabattkoden kan du ta bort"). Påminnelsen "Du glömde något i
+kundvagnen" går en timme efter att korgen lämnades, med en push samtidigt, och
+vagnen avslutas (`done`). Mejl 2 (+24 h, "Vi sparade din kundvagn — fri frakt")
+och mejl 3 (+72 h, en unik kod på 5 %, eller "Vi saknar dig" utan kod) är borta,
+liksom kodtillverkningen (`mintAbandonedCartCoupon`, `lib/rabattkupong.ts`) och
+registret över använda adresser och nummer som skyddade koden
+(`FyndplatsAnvandaAdresser` läses och skrivs inte längre). En vagn som stod på
+steg 2 eller 3 när ändringen gick ut avslutas utan mejl, och en kod som skapats
+åt den men aldrig skickats återkallas. Admins förhandsvisning
+(`/admin/email-test`) och provrutten (`/api/dev/test-abandoned-cart`) har bara
+det första mejlet. Allt borttaget finns i git före mergen av PR #946.
+☠️ Ett fel från Resend räknas som fel, inte som skickat: förut loggades det som
+skickat och förbrukade kundens 30 dagar, vilket mejl 2 och 3 dolde. Nu syns det
+i cronens rad (`… 1 fel`), nästa korg inom 30 dagar får en påminnelse, och
+vagnen stängs ändå så att en adress Resend aldrig godtar inte prövas om och om
+igen.
+
+Påminnelsen (`lib/abandoned-cart.ts`) köas ur Wix övergivna kassor
 (`lib/abandoned-checkout-poll.ts`, var femtonde minut). Två saker fungerade inte
 med vår kassa (`lib/kassa/aterta.ts`):
 
@@ -3015,8 +3034,9 @@ med vår kassa (`lib/kassa/aterta.ts`):
    (`valjAterLank`). Sidan frågar `/api/kassa/aterta`, som läser korgen och prövar
    varorna mot katalogen som "Köp igen". Det som saknas i besökarens varukorg
    läggs i (`attLaggaI`, så att en andra öppning inte ger dubbletter), och kunden
-   går till `/kassa`. Rabattkoden i mejl 3 följer med som `?kod=` (`medKod`) och
-   läggs på i kassans första räkning. Är kassan avstängd öppnas varukorgen i
+   går till `/kassa`. En rabattkod i länken följer med som `?kod=` (`medKod`) och
+   läggs på i kassans första räkning; flödets egen kod i mejl 3 finns inte sedan
+   2026-12-01. Är kassan avstängd öppnas varukorgen i
    stället; är en vara slut eller borta står det på sidan, med en knapp vidare.
 
 3. **Mejlet gick ut efter köpet när köpet gjordes med en annan e-post.**

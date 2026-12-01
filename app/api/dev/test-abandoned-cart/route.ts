@@ -1,21 +1,20 @@
 // app/api/dev/test-abandoned-cart/route.ts
 // Dev-only end-to-end simulator. Gated behind X-Dev-Secret matching DEV_ENDPOINT_SECRET.
-// Lets us validate the 3-email flow inline (without waiting 1h / 24h / 72h).
+// Lets us validate the reminder inline (without waiting the hour). Since
+// 2026-12-01 the flow is ONE email (lib/abandoned-cart.ts); mail 2 and 3 and
+// the 5 % code are gone.
 //
 // Modes (?action=...):
-//   simulate             — enqueue a fake cart and run all 3 steps immediately
-//   simulate_no_code     — enqueue a fake cart whose address hash is pre-seeded into
-//                           used_addresses so step 3 falls through to the no-code variant
-//   simulate_below_min   — enqueue a fake cart with subtotal < 200 kr (no code at step 3)
-//   simulate_cooldown    — enqueue, send step 1, then try to enqueue again -> blocked
-//   simulate_conversion  — enqueue, send step 1, simulate order_created -> cancels flow
+//   simulate             — enqueue a fake cart and send the reminder immediately
+//   simulate_cooldown    — enqueue, send the reminder, then try to enqueue again -> blocked
+//   simulate_conversion  — enqueue, send the reminder, simulate order_created -> no more sends
 //
 // When `?dry=1` is passed we DO NOT actually call resend.emails.send — instead we just
 // render the email and return the html/text for inspection. The default (`dry=0`) DOES
 // send via Resend, which is what you'd run against a sandbox inbox.
 
 import { NextResponse } from 'next/server';
-import { anvandaAdresser, kundvagnMejl, kundvagnar } from '@/lib/wix-lager';
+import { kundvagnMejl, kundvagnar } from '@/lib/wix-lager';
 import {
   enqueueAbandonedCart,
   fetchDueCarts,
@@ -23,7 +22,6 @@ import {
   onOrderConverted,
 } from '@/lib/abandoned-cart';
 import { pollAbandonedCheckouts } from '@/lib/abandoned-checkout-poll';
-import { hashAddress } from '@/lib/address-hash';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -52,9 +50,9 @@ const sampleCart = (overrides: Partial<{ id: string; email: string; phone: strin
   subtotalMinor: overrides.subtotalMinor ?? 29700,
   currency: 'SEK',
   recoverUrl: 'https://fyndplats.se/cart?recover=test',
-  abandonedAt: new Date(Date.now() - 2 * 60 * 1000), // 2 min ago so step 1 is overdue
-  // Crucial: collapse the delays so processDueCart returns the next step on each tick.
-  delaysMsOverride: { 1: 1_000, 2: 2_000, 3: 3_000 } as Record<1 | 2 | 3, number>,
+  abandonedAt: new Date(Date.now() - 2 * 60 * 1000), // 2 min ago so the reminder is overdue
+  // Crucial: collapse the hour so the reminder is due right away.
+  delayMsOverride: 1_000,
 });
 
 // Vagnen ur Wix (lib/wix-lager.ts), i CartRow-form.
@@ -62,7 +60,7 @@ async function lasVagn(cartId: string) {
   return kundvagnar.hamta(cartId);
 }
 
-// Run every due step until the cart is done or skipped. Used by the simulator.
+// Run the due reminder until the cart is done or skipped. Used by the simulator.
 async function runUntilDone(cartId: string, max = 5) {
   const out = [];
   for (let i = 0; i < max; i++) {
@@ -92,23 +90,6 @@ export async function POST(request: Request) {
     const cart = sampleCart();
     const enq = await enqueueAbandonedCart(cart);
     if (!enq.enqueued) return NextResponse.json({ ok: false, enq });
-    const results = await runUntilDone(cart.cartId);
-    return NextResponse.json({ ok: true, cartId: cart.cartId, enq, results });
-  }
-
-  if (action === 'simulate_no_code') {
-    // Pre-seed the used addresses with the shipping hash so step 3 falls to no-code variant.
-    const cart = sampleCart({ id: `test-nc-${Date.now()}` });
-    const hash = hashAddress(cart.shippingAddress);
-    if (hash) await anvandaAdresser.registrera(hash, null, null);
-    const enq = await enqueueAbandonedCart(cart);
-    const results = await runUntilDone(cart.cartId);
-    return NextResponse.json({ ok: true, cartId: cart.cartId, enq, results, seededHash: hash });
-  }
-
-  if (action === 'simulate_below_min') {
-    const cart = sampleCart({ id: `test-bm-${Date.now()}`, subtotalMinor: 15000 });
-    const enq = await enqueueAbandonedCart(cart);
     const results = await runUntilDone(cart.cartId);
     return NextResponse.json({ ok: true, cartId: cart.cartId, enq, results });
   }

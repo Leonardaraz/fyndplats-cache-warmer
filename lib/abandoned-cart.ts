@@ -1,43 +1,39 @@
 // lib/abandoned-cart.ts
-// Orchestrates the abandoned-cart flow:
-//   step 1  +1h   reminder       (no code)
-//   step 2  +24h  free shipping  (universal, not a code)
-//   step 3  +72h  5% off         (unique per-cart code, anti-abuse gated)
+// Påminnelsen om en övergiven kundvagn: ETT mejl, "Du glömde något i
+// kundvagnen", en timme efter att korgen lämnades, med en push samtidigt.
 //
-// Anti-abuse rules implemented here:
-//   * One full flow per email per 30 days     -> enqueue() refuses duplicates
-//   * Step 3 skipped (no code) if:
-//       - shipping_addr_hash is in used_addresses
-//       - phone (normalised) is in used_addresses
-//       - subtotal_minor < 200_00
-//     -> in those cases, send the "we miss you" no-code variant instead
-//   * Code TTL 24h, single-use, scoped via mintAbandonedCartCoupon
-//   * Convert event cancels pending sends and revokes any minted code
+// ☠️ BARA FÖRSTA MEJLET (Leonard 2026-12-01: "Det räcker med första mailet att
+// du glömde något i kundvagnen mailet. Dom andra 2 påminnelserna inklusive
+// rabattkoden kan du ta bort"). Förut gick tre: +1 h påminnelsen, +24 h "Vi
+// sparade din kundvagn — fri frakt" och +72 h en unik kod på 5 % (eller "Vi
+// saknar dig" utan kod). Mejl 2 och 3, rabattkoden och registret över använda
+// adresser som skyddade koden är borta. En vagn som stod på steg 2 eller 3 när
+// ändringen gick ut avslutas utan mejl, och en kod som skapats men aldrig
+// skickats återkallas.
+//
+// Regler som gäller:
+//   * Ett mejl per e-post på 30 dagar            -> enqueue() och utskicket vägrar
+//   * Inget mejl om kunden avregistrerat sig, om Wix markerat kassan som
+//     återvunnen eller om kunden handlat sedan korgen lämnades
+//   * En order stoppar en väntande påminnelse
 
 import { Resend } from 'resend';
-import { anvandaAdresser, kundvagnMejl, kundvagnar, ordrar } from './wix-lager';
+import { kundvagnMejl, kundvagnar, ordrar } from './wix-lager';
 import { hashAddress, normalisePhone, type NormalisableAddress } from './address-hash';
-import { mintAbandonedCartCoupon, revokeCoupon } from './discount-codes';
+import { revokeCoupon } from './discount-codes';
 import { renderAbandonedCart1 } from '../emails/abandoned-cart-1';
-import { renderAbandonedCart2 } from '../emails/abandoned-cart-2';
-import { renderAbandonedCart3 } from '../emails/abandoned-cart-3';
-import { renderAbandonedCart3NoCode } from '../emails/abandoned-cart-3-no-code';
 import { unsubscribeUrl, isSuppressed } from './newsletter';
 import { firePush } from './push-send';
-import { aterVunnenIWix, kopSparrSedan, medKod } from './kassa/aterta';
+import { aterVunnenIWix, kopSparrSedan } from './kassa/aterta';
 import { WixApiError, wixFetch } from './wix-client';
 
 const ONE_HOUR_MS = 60 * 60 * 1000;
-const STEP_DELAYS_MS: Record<1 | 2 | 3, number> = {
-  1: 1 * ONE_HOUR_MS,
-  2: 24 * ONE_HOUR_MS,
-  3: 72 * ONE_HOUR_MS,
-};
+/** Påminnelsen går en timme efter att korgen lämnades. */
+export const PAMINNELSE_EFTER_MS = 1 * ONE_HOUR_MS;
 
 const FROM = 'Fyndplats <orders@fyndplats.se>';
 const REPLY_TO = 'info@fyndplats.com';
 const COOLDOWN_DAYS = 30;
-const MIN_SUBTOTAL_FOR_CODE_MINOR = 200_00; // 200 SEK in öre
 
 export type CartItem = {
   name: string;
@@ -56,10 +52,10 @@ export interface AbandonedCartInput {
   currency?: string;
   recoverUrl?: string | null;
   abandonedAt: Date;
-  /** Inject a now() for tests so we can simulate the 72h flow inline. */
+  /** Inject a now() for tests. */
   nowOverride?: Date;
-  /** Inject step delays (ms) for tests so we don't have to wait hours. */
-  delaysMsOverride?: Record<1 | 2 | 3, number>;
+  /** Fördröjningen före påminnelsen (ms), för prov som inte kan vänta en timme. */
+  delayMsOverride?: number;
 }
 
 export interface EnqueueResult {
@@ -92,19 +88,14 @@ async function mejladNyligen(emailLower: string, cutoff: Date, utomCartId?: stri
   return kundvagnMejl.nyligen(emailLower, cutoff.toISOString(), utomCartId);
 }
 
-/** Loggar mejlet, en rad per (vagn, steg); en befintlig rad skrivs inte om. */
-async function loggaMejl(cart: CartRow, step: 1 | 2 | 3, resendId: string | null, discountCode: string | null = null): Promise<void> {
-  await kundvagnMejl.logga({ cartId: cart.id, step, resendId, email: cart.email, discountCode });
+/** Loggar mejlet, en rad per vagn och steg; en befintlig rad skrivs inte om. */
+async function loggaMejl(cart: CartRow, resendId: string | null): Promise<void> {
+  await kundvagnMejl.logga({ cartId: cart.id, step: 1, resendId, email: cart.email, discountCode: null });
 }
 
 /** Sätter vagnens status (och updated_at). */
 async function sattStatus(cartId: string, status: string): Promise<void> {
   await kundvagnar.uppdatera(cartId, { status });
-}
-
-/** Flyttar vagnen till nästa steg. */
-async function sattNastaSteg(cartId: string, nextStep: number, nextStepAt: string): Promise<void> {
-  await kundvagnar.uppdatera(cartId, { nextStep, nextStepAt });
 }
 
 // ---------------------------------------------------------------------------
@@ -120,7 +111,7 @@ export async function enqueueAbandonedCart(input: AbandonedCartInput): Promise<E
   const phone = normalisePhone(input.phone);
   const addrHash = hashAddress(input.shippingAddress);
   const now = input.nowOverride ?? new Date();
-  const delays = input.delaysMsOverride ?? STEP_DELAYS_MS;
+  const delay = input.delayMsOverride ?? PAMINNELSE_EFTER_MS;
 
   // 30-day cooldown: if we have *any* sent_emails row for this email in the window, refuse.
   const cooldownCutoff = new Date(now.getTime() - COOLDOWN_DAYS * 24 * ONE_HOUR_MS);
@@ -128,7 +119,7 @@ export async function enqueueAbandonedCart(input: AbandonedCartInput): Promise<E
     return { enqueued: false, reason: 'cooldown', cartId: input.cartId };
   }
 
-  const nextStepAt = new Date(input.abandonedAt.getTime() + delays[1]);
+  const nextStepAt = new Date(input.abandonedAt.getTime() + delay);
 
   // Idempotent på cartId: en vagn som redan finns skapas inte igen.
   const ny = await kundvagnar.skapa({
@@ -161,18 +152,16 @@ export interface OrderConversionInput {
 
 /**
  * Called from the existing order_created webhook handler.
- *  1. Mark matching cart as 'converted'
- *  2. Revoke any minted discount code
- *  3. Record shipping address + phone in used_addresses so future flows skip the code
+ *  1. Mark matching cart as 'converted', so the reminder never goes out
+ *  2. Revoke a discount code that a cart still carries from before 2026-12-01
+ *     (the flow no longer creates codes; see the top of the file)
  */
 export async function onOrderConverted(input: OrderConversionInput): Promise<{
   cancelledCart: boolean;
   revokedCode: boolean;
-  recordedAddress: boolean;
 }> {
   let cancelledCart = false;
   let revokedCode = false;
-  let recordedAddress = false;
 
   if (input.cartId) {
     const k = await kundvagnar.konvertera(input.cartId);
@@ -200,15 +189,7 @@ export async function onOrderConverted(input: OrderConversionInput): Promise<{
     }
   }
 
-  const addrHash = hashAddress(input.shippingAddress);
-  const phone = normalisePhone(input.phone);
-  const email = input.email?.toLowerCase().trim() ?? null;
-  if (addrHash) {
-    await anvandaAdresser.registrera(addrHash, email, phone);
-    recordedAddress = true;
-  }
-
-  return { cancelledCart, revokedCode, recordedAddress };
+  return { cancelledCart, revokedCode };
 }
 
 // ---------------------------------------------------------------------------
@@ -240,21 +221,25 @@ export async function fetchDueCarts(limit = 25, nowOverride?: Date): Promise<Car
 export interface ProcessResult {
   cartId: string;
   step: number;
-  action: 'sent' | 'sent_no_code' | 'skipped_cooldown' | 'skipped_unsubscribed' | 'skipped_recovered' | 'skipped_bought' | 'skipped_below_min' | 'completed' | 'error';
+  action: 'sent' | 'skipped_cooldown' | 'skipped_unsubscribed' | 'skipped_recovered' | 'skipped_bought' | 'completed' | 'error';
   resendId?: string;
-  discountCode?: string;
   error?: string;
 }
 
-export async function processDueCart(
-  cart: CartRow,
-  opts: { now?: Date; delaysMsOverride?: Record<1 | 2 | 3, number> } = {},
-): Promise<ProcessResult> {
-  const step = cart.next_step as 1 | 2 | 3;
+export async function processDueCart(cart: CartRow, opts: { now?: Date } = {}): Promise<ProcessResult> {
+  const step = cart.next_step;
   const now = opts.now ?? new Date();
-  const delays = opts.delaysMsOverride ?? STEP_DELAYS_MS;
 
   try {
+    // ☠️ Steg 2 och 3 finns inte längre (2026-12-01). En vagn som stod på dem
+    // när ändringen gick ut avslutas utan mejl. En kod som skapades men aldrig
+    // skickades (mejlet föll efter att koden gjorts) återkallas.
+    if (step !== 1) {
+      if (cart.discount_code_wix_id) await revokeCoupon(cart.discount_code_wix_id);
+      await sattStatus(cart.id, 'done');
+      return { cartId: cart.id, step, action: 'completed' };
+    }
+
     // Cooldown re-check: another flow for this email may have started since we enqueued.
     const cooldownCutoff = new Date(now.getTime() - COOLDOWN_DAYS * 24 * ONE_HOUR_MS);
     if (await mejladNyligen(cart.email.toLowerCase(), cooldownCutoff, cart.id)) {
@@ -290,28 +275,10 @@ export async function processDueCart(
       return { cartId: cart.id, step, action: 'skipped_bought' };
     }
 
-    if (step === 1) {
-      const result = await sendStep1(cart);
-      // delays here are relative to abandoned_at; for tests we simply advance from now.
-      const scheduledNext = new Date(now.getTime() + (delays[2] - delays[1])).toISOString();
-      await sattNastaSteg(cart.id, 2, scheduledNext);
-      return result;
-    }
-
-    if (step === 2) {
-      const result = await sendStep2(cart);
-      const scheduledNext = new Date(now.getTime() + (delays[3] - delays[2])).toISOString();
-      await sattNastaSteg(cart.id, 3, scheduledNext);
-      return result;
-    }
-
-    if (step === 3) {
-      const result = await sendStep3(cart);
-      await sattStatus(cart.id, 'done');
-      return result;
-    }
-
-    return { cartId: cart.id, step, action: 'error', error: 'unexpected step' };
+    // Påminnelsen är det enda mejlet: efter den är vagnen klar.
+    const result = await sendStep1(cart);
+    await sattStatus(cart.id, 'done');
+    return result;
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
     // Don't kill the cron — log and leave the cart status as-is so we retry next tick.
@@ -357,7 +324,15 @@ async function sendStep1(cart: CartRow): Promise<ProcessResult> {
     text,
     headers: unsubHeaders(cart.email),
   });
-  await loggaMejl(cart, 1, send.data?.id ?? null);
+  // ☠️ Ett fel från Resend är inget skickat mejl (2026-12-01). Förut loggades det
+  // som skickat och förbrukade kundens 30 dagar; med mejl 2 och 3 kvar märktes det
+  // inte, men nu är påminnelsen den enda. Felet syns i cronens rad som fel, och
+  // nästa korg inom 30 dagar får en påminnelse. Vagnen stängs ändå
+  // (processDueCart), så att en adress som Resend aldrig godtar inte prövas var
+  // femtonde minut. Pushen går som förut.
+  const resendFel = send.error ? String(send.error.name ?? send.error.message ?? 'okänt') : null;
+  if (resendFel) console.error('[abandoned-cart] Resend svarade fel', cart.id, resendFel);
+  else await loggaMejl(cart, send.data?.id ?? null);
   // Push parallellt med +1h-mejlet (snabb påminnelse; mejlet är backup).
   // Fire-and-forget — får aldrig fälla eller fördröja cron-flödet. Kanal 'cart'
   // respekterar mottagarens cartReminders-preferens.
@@ -368,115 +343,6 @@ async function sendStep1(cart: CartRow): Promise<ProcessResult> {
     body: 'Din kundvagn väntar på dig — slutför köpet innan varorna tar slut.',
     data: { type: 'abandoned_cart', cartId: cart.id, recoverUrl: cart.recover_url ?? undefined },
   });
+  if (resendFel) return { cartId: cart.id, step: 1, action: 'error', error: `resend: ${resendFel}` };
   return { cartId: cart.id, step: 1, action: 'sent', resendId: send.data?.id };
-}
-
-async function sendStep2(cart: CartRow): Promise<ProcessResult> {
-  const subject = 'Vi sparade din kundvagn — fri frakt';
-  const { html, text } = await renderAbandonedCart2({
-    items: cart.items_json,
-    recoverUrl: cart.recover_url ?? 'https://www.fyndplats.se',
-    subtotalMinor: cart.subtotal_minor,
-    currency: cart.currency,
-    unsubscribeUrl: unsubscribeUrl(cart.email),
-  });
-  const send = await resend().emails.send({
-    from: FROM,
-    to: cart.email,
-    replyTo: REPLY_TO,
-    subject,
-    html,
-    text,
-    headers: unsubHeaders(cart.email),
-  });
-  await loggaMejl(cart, 2, send.data?.id ?? null);
-  return { cartId: cart.id, step: 2, action: 'sent', resendId: send.data?.id };
-}
-
-async function sendStep3NoCode(cart: CartRow): Promise<ProcessResult> {
-  const subject = 'Vi saknar dig — din kundvagn väntar';
-  const { html, text } = await renderAbandonedCart3NoCode({
-    items: cart.items_json,
-    recoverUrl: cart.recover_url ?? 'https://www.fyndplats.se',
-    subtotalMinor: cart.subtotal_minor,
-    currency: cart.currency,
-    unsubscribeUrl: unsubscribeUrl(cart.email),
-  });
-  const send = await resend().emails.send({
-    from: FROM,
-    to: cart.email,
-    replyTo: REPLY_TO,
-    subject,
-    html,
-    text,
-    headers: unsubHeaders(cart.email),
-  });
-  await loggaMejl(cart, 3, send.data?.id ?? null);
-  return { cartId: cart.id, step: 3, action: 'sent_no_code', resendId: send.data?.id };
-}
-
-async function sendStep3(cart: CartRow): Promise<ProcessResult> {
-  // Anti-abuse gate for the discount code -----------------------------------
-  const belowMin = cart.subtotal_minor < MIN_SUBTOTAL_FOR_CODE_MINOR;
-
-  let addressKnown = false;
-  if (cart.shipping_addr_hash) {
-    addressKnown = await anvandaAdresser.finnsHash(cart.shipping_addr_hash);
-  }
-
-  let phoneKnown = false;
-  const phoneNorm = normalisePhone(cart.phone);
-  if (phoneNorm) {
-    phoneKnown = await anvandaAdresser.finnsTelefon(phoneNorm);
-  }
-
-  const shouldSendNoCode = belowMin || addressKnown || phoneKnown;
-
-  if (shouldSendNoCode) {
-    return sendStep3NoCode(cart);
-  }
-
-  // Mint and send the 5% code -----------------------------------------------
-  // If coupon minting fails (e.g. a transient Wix Coupons API error), we must
-  // still send email 3 — fall back to the no-code variant rather than dropping
-  // the whole step and retrying forever.
-  const subtotalSek = Math.round(cart.subtotal_minor / 100);
-  let minted;
-  try {
-    minted = await mintAbandonedCartCoupon({ cartId: cart.id, subtotalSek });
-  } catch (err) {
-    console.error('[abandoned-cart] coupon mint failed, sending no-code variant', cart.id, err instanceof Error ? err.message : err);
-    return sendStep3NoCode(cart);
-  }
-
-  await kundvagnar.uppdatera(cart.id, { discountCode: minted.code, discountCodeWixId: minted.wixCouponId });
-
-  const subject = '5% extra för att slutföra';
-  const { html, text } = await renderAbandonedCart3({
-    items: cart.items_json,
-    // Vår kassa lägger på koden själv (lib/kassa/aterta.ts); Wix länk tar ingen kod.
-    recoverUrl: medKod(cart.recover_url ?? 'https://www.fyndplats.se', minted.code),
-    subtotalMinor: cart.subtotal_minor,
-    currency: cart.currency,
-    discountCode: minted.code,
-    expiresAt: minted.expiresAt,
-    unsubscribeUrl: unsubscribeUrl(cart.email),
-  });
-  const send = await resend().emails.send({
-    from: FROM,
-    to: cart.email,
-    replyTo: REPLY_TO,
-    subject,
-    html,
-    text,
-    headers: unsubHeaders(cart.email),
-  });
-  await loggaMejl(cart, 3, send.data?.id ?? null, minted.code);
-  return {
-    cartId: cart.id,
-    step: 3,
-    action: 'sent',
-    resendId: send.data?.id,
-    discountCode: minted.code,
-  };
 }
