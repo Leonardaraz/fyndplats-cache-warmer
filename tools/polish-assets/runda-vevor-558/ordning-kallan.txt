@@ -1,0 +1,4 @@
+# <kort>  <skäl>
+92a8feb7  position 3 är ett vanligt foto med bärväska och ingen måttbild: källordningen behålls
+21886b74  position 3 är ett vanligt foto och ingen måttbild: källordningen behålls
+110743fc  position 3 är ett vanligt foto och ingen måttbild: källordningen behålls
