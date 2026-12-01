@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py stegens, lastnätets, gängreparationssatsens och dragbrädornas mått står som tal ur specifikationsraderna och måttbilderna i källans ordning, utan axelord där källan inte har några, och de axelord som står (stegens översta steg och fotbollsbänkens längd, djup och höjd) står som måttbilderna visar dem, så ingen axel påstås utan stöd
