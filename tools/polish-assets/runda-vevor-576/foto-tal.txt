@@ -1,0 +1,6 @@
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+20a541e3 66 26 tum mankhöjd enligt säljbilden, avrundat till cm
+20a541e3 1228 48,35 tum enligt säljbilden, omräknat till mm
+20a541e3 1852 72,9 tum enligt säljbilden, omräknat till mm
+a24d4159 4,5 48 kvadratfot enligt måttbilden, omräknat till m²
