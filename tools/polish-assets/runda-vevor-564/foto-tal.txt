@@ -1,0 +1,7 @@
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+d8ce2191 317 700 pund på bordsskivan på de två minsta borden, avrundat nedåt till kilo
+d8ce2191 244 540 pund på underhyllan på de två minsta borden, avrundat nedåt till kilo
+d8ce2191 362 800 pund på bordsskivan på bordet 762 × 914 mm, avrundat nedåt till kilo
+d8ce2191 281 620 pund på underhyllan på de tre största borden, avrundat nedåt till kilo
+d8ce2191 408 900 pund på bordsskivan på de två största borden, avrundat nedåt till kilo
