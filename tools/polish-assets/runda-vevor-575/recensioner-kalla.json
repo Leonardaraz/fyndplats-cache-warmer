@@ -1,0 +1,88 @@
+{
+  "5ec8d5d9": {
+    "productId": "5ec8d5d9-fe89-4cb0-9d92-20be5b0dd635",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "244b0b57": {
+    "productId": "244b0b57-0576-4c59-9929-7e387da3a17c",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "b17d863e": {
+    "productId": "b17d863e-2052-4552-a643-5a780007c325",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "3af6c00e": {
+    "productId": "3af6c00e-0c17-4e56-ac83-afc90f568cbc",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 1,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "a7f15fb5": {
+    "productId": "a7f15fb5-f87c-433a-9bee-08531ea0e706",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-ebk2sf",
+        "betyg": 5,
+        "datum": "2026-07-02",
+        "foton": 0,
+        "text": "Bought this tilting milling table for my drill press. Solid cast iron, no wobble, and the worm gear crank adjusts smoothly. The engraved scale makes angle setup quick. Great addition to my workshop."
+      }
+    ]
+  },
+  "70f08067": {
+    "productId": "70f08067-25e1-4351-bbe2-397ee4cccf33",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-18flxb2",
+        "betyg": 5,
+        "datum": "2026-09-27",
+        "foton": 0,
+        "text": "I bought this tool to do my own toe adjustments. This tool made the job very easy and accurate!"
+      },
+      {
+        "id": "gen-as59fo",
+        "betyg": 5,
+        "datum": "2026-09-23",
+        "foton": 0,
+        "text": "I actually bought this for a friend's van but he blew the transmission before I got a chance to used it but they do look handy and easy to used"
+      }
+    ]
+  },
+  "e56cc55e": {
+    "productId": "e56cc55e-7bd5-47d5-b6c6-32640ed36d21",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
