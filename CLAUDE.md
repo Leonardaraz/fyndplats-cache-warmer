@@ -981,27 +981,54 @@ avsändare och skickas därför aldrig vidare.
   nät går 7, 22, 37 och 52) granskar raden i `lib/avi-ko.ts`, slår upp kunden
   i `FyndplatsSparning` (aldrig ur raden), kräver att ordernumret hör till
   spårningsnumret och skickar `emails/delivery-notification` med samma
-  maskning och dedup som SMS-flödet. Utfallet skrivs på raden (`result`,
+  maskning och dedup-tabell som de andra leveransmejlen. SMS-vägen
+  (`app/api/sms-inbound`) finns i koden men används aldrig (Leonard
+  2026-12-01), så avikön är den enda som skickar "kan hämtas". Utfallet skrivs på raden (`result`,
   `resendId`, `doneAt`), och loggraderna börjar med `[avier]`. Ett Resend-fel
-  prövas om, högst tre gånger.
+  prövas om, högst tre gånger. Ordernumret får stå som "#10293", som i Wix;
+  ett spårningsnummer skrivet som tal nekas, för det har tappat sina nollor.
+- ☠️ Bara produktionen skickar (`aviSkarp`). Ett förhandsbygge delar Wix med
+  produktionen och har ingen `CRON_SECRET`, så där läses kön torrt: inget
+  tas, skrivs eller skickas, och svaret är bara antal (`torr: true`). Saknas
+  `CRON_SECRET` i produktionen stänger rutten (`aviBehorig`, samma regel som
+  kassans nät). `VERCEL_ENV` är `production` i produktionens körningar
+  (uppmätt 2026-12-01: `uppdatera-andrade` värmer bara då, och den värmer).
 - ☠️ Ingen avi försvinner tyst (granskningen 2026-12-01). Cronen tar raden
   villkorat (`handledAt`) innan den skickar. Dör körningen innan utfallet är
   skrivet stod raden förut tagen för alltid; nu läser kön alla rader utan
   `doneAt`, och en rad som varit tagen i tio minuter (`AVI_OVERGIVEN_MS`,
   funktionen lever högst en minut) tas tillbaka på sin gamla stämpel och
   räknas som ett försök. Dedupen gör att kunden ändå aldrig får två mejl.
+- ☠️ Dedup-anspråket bär radens id (`avi-mejl:<id>`, `aviKanal`). Är
+  anspråket radens eget blev ett tidigare försök aldrig klart: körningen dog
+  efter anspråket, eller anspråket gick inte att släppa efter ett fel. Avin kan
+  ha gått iväg eller inte, och det går inte att veta: raden avslutas då som
+  "fel: … oklart om avin gick iväg" och larmas, i stället för att tyst bli
+  "redan skickad". Äger en annan rad anspråket (samma avi lagd två gånger)
+  har kunden fått avin.
 - ☠️ Varje avi som inte når kunden, nekad eller fel efter tre försök, går
   till Leonard (`OPS_ALERT_EMAIL`) i ett mejl per körning, med ordernummer,
   spårningsnummer och skäl (`aviLarm`). Förut skickade han avierna för hand,
   och en nekad rad hade annars inte märkts. "redan skickad" larmas inte.
 - ☠️ Kollektionen ska bara gå att läsa och skriva för admin: raden är indata
-  från främmande mejl. En länk måste gå till en känd transportör, och ombudet
-  får inte bära länkar eller leverantörens namn (`lib/avi-ko.test.ts` fäller
-  annars).
-- Provat 2026-12-01 i ett lokalt bygge mot en låtsad Wix och Resend (inget
-  riktigt anrop): saknad kollektion, tom kö, hel avi, samma avi två gånger,
-  nekade avier, Resend-fel som går över och som inte gör det, en övergiven
-  och en pågående rad, och ett Wix-fel när raden tas.
+  från främmande mejl. En länk måste gå till en känd transportör (samma bud
+  som maskningen i `lib/carrier-mask.ts`, Schenker med), och ombudet får inte
+  bära länkar eller leverantörens namn (`lib/avi-ko.test.ts` fäller annars).
+- Skicka om en avi som nekades eller gav upp: rätta det som var fel (till
+  exempel spårningen) och lägg en ny rad. En nekad rad har aldrig gjort något
+  anspråk, så den nya raden skickas; en avi som redan gått iväg stoppas av
+  dedupen.
+- Synkfönstret: cronen skriver bara sina egna köposter och dedup-anspråk,
+  aldrig produkter eller lager, så Aosoms synkfönster gäller inte den (samma
+  som fraktmejlet, som går minut 15).
+- Provet: `npx next build` och sedan `node tools/avikon-prov/kor.mjs` i
+  butikens rot. Det startar bygget skarpt lokalt, som förhandsbygge och som
+  produktion, med Wix och Resend låtsade i `tools/avikon-prov/mock-natet.mjs`
+  (inget riktigt anrop går ut), och kör scenarierna: saknad kollektion, tom kö,
+  hel avi, samma avi två gånger, nekade avier, delat nummer, Resend-fel som går
+  över och som inte gör det, en övergiven och en pågående rad, en rad som gett
+  upp, ett Wix-fel när raden tas, en körning som dog efter sitt anspråk, en
+  annan rad före, ordernummer med #, torr kö på förhandsbygget och behörigheten.
 
 ## Trustpilot: bara gratisdelen är på (2026-10-22)
 

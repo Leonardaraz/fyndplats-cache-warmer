@@ -10,8 +10,11 @@ import { readFileSync } from "node:fs";
 import {
   AVI_MAX_FORSOK,
   AVI_OVERGIVEN_MS,
+  aviBehorig,
   aviEtikett,
+  aviKanal,
   aviLarm,
+  aviSkarp,
   granskaAvi,
   larmas,
   ordernummerStammer,
@@ -72,10 +75,19 @@ test("spårningsnumret måste finnas och se ut som ett", () => {
 });
 
 test("ordernumret måste vara siffror", () => {
-  for (const nr of [undefined, "", "#10001", "10001a", "1", "12345678901"]) {
+  for (const nr of [undefined, "", "#", "##10001", "10001a", "1", "12345678901"]) {
     assert.equal(granskaAvi({ ...HEL, orderNumber: nr }).ok, false, `ordernummer ${String(nr)}`);
   }
   assert.equal(granskaAvi({ ...HEL, orderNumber: 10001 }).ok, true);
+  // Wix visar ordern som "#10001": brädgården tas bort, numret jämförs ändå med ordern.
+  const g = granskaAvi({ ...HEL, orderNumber: " #10001 " });
+  assert.equal(g.ok && g.avi.orderNumber, "10001");
+});
+
+test("ett spårningsnummer skrivet som tal nekas med ett eget skäl", () => {
+  const g = granskaAvi({ ...HEL, trackingNumber: 1200000000017 });
+  assert.equal(g.ok, false);
+  assert.match(!g.ok ? g.skal : "", /tal/);
 });
 
 test("bara upphämtning skickas än så länge", () => {
@@ -106,6 +118,7 @@ test("länken: bara https till kända transportörer", () => {
     "https://tracking.budbee.com/abc",
     "https://track.instabox.se/abc",
     "https://www.dpd.com/se/sv/",
+    "https://www.dbschenker.com/app/tracking-public/?refNumber=1",
   ]) {
     assert.equal(tillatenLank(ok), true, ok);
   }
@@ -230,4 +243,38 @@ test("cronen går fyra gånger i timmen, på minuter som ingen annan cron har", 
     const krock = [...minuter(c.schedule)].filter((m) => mina.has(m));
     assert.deepEqual(krock, [], `${c.path} (${c.schedule}) går samma minut som avikön`);
   }
+});
+
+test("☠️ i produktionen stänger cronen om CRON_SECRET saknas", () => {
+  assert.equal(aviBehorig(null, { VERCEL_ENV: "production" }), false);
+  assert.equal(aviBehorig("Bearer x", { VERCEL_ENV: "production" }), false);
+  assert.equal(aviBehorig(null, { VERCEL_ENV: "preview" }), true, "förhandsbygget är torrt ändå");
+  assert.equal(aviBehorig("Bearer hemlig", { CRON_SECRET: "hemlig", VERCEL_ENV: "production" }), true);
+  assert.equal(aviBehorig("Bearer fel", { CRON_SECRET: "hemlig", VERCEL_ENV: "production" }), false);
+  assert.equal(aviBehorig(null, { CRON_SECRET: "hemlig" }), false);
+});
+
+test("☠️ bara produktionen skickar: ett förhandsbygge delar Wix men läser kön torrt", () => {
+  assert.equal(aviSkarp({ VERCEL_ENV: "production" }), true);
+  assert.equal(aviSkarp({ VERCEL_ENV: "preview" }), false);
+  assert.equal(aviSkarp({ VERCEL_ENV: "preview", AVI_SKARP: "1" }), false, "förhandsbygget kan aldrig slås på");
+  assert.equal(aviSkarp({ VERCEL_ENV: "development", AVI_SKARP: "1" }), false);
+  assert.equal(aviSkarp({}), false, "en lokal körning är torr");
+  assert.equal(aviSkarp({ AVI_SKARP: "1" }), true, "utom provet mot den låtsade Wix (tools/avikon-prov)");
+});
+
+test("anspråkets kanal bär radens id", () => {
+  assert.equal(aviKanal("abc-123"), "avi-mejl:abc-123");
+  assert.notEqual(aviKanal("a"), aviKanal("b"));
+});
+
+test("☠️ cronen: mottagaren ur spårningen, behörighet, torr utanför produktionen och larm", () => {
+  const kod = readFileSync(new URL("../app/api/cron/avier/route.ts", import.meta.url), "utf8");
+  assert.match(kod, /aviBehorig\(request\.headers\.get\("authorization"\), process\.env\)/);
+  assert.match(kod, /to: mapping\.customer_email/, "mottagaren kommer bara ur FyndplatsSparning");
+  assert.doesNotMatch(kod, /to: (avi|rad|g)\./, "aldrig en adress ur raden");
+  const torr = kod.indexOf("aviSkarp(process.env)");
+  assert.ok(torr > 0 && torr < kod.indexOf("avier.ta("), "torr-grenen kommer före första tagningen");
+  assert.match(kod, /claimDeliveryNotification\(nummer, avi\.status, aviKanal\(id\)/);
+  assert.match(kod, /skickaOpsMejl\(larm\.amne, larm\.text\)/);
 });

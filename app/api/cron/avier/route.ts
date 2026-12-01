@@ -8,13 +8,16 @@
 // kundens telefonnummer saknas eller är fel. Leonard vidarebefordrade dem för
 // hand. Transportörens mejl visar ofta leverantören som avsändare, så det
 // skickas aldrig vidare. I stället lägger Claudes schemalagda körning en rad i
-// FyndplatsAvier, och den här cronen skickar VÅR avi: samma mall, samma
-// maskning och samma dedup som SMS-flödet (app/api/sms-inbound).
+// FyndplatsAvier, och den här cronen skickar VÅR avi: samma mall
+// (emails/delivery-notification), samma maskning av transportören och samma
+// dedup-tabell som de andra leveransmejlen. SMS-vägen (app/api/sms-inbound)
+// finns i koden men används inte (Leonard 2026-12-01), så avikön är den enda
+// som skickar "kan hämtas".
 //
 // ☠️ Mottagaren kommer bara ur vår egen spårningstabell (FyndplatsSparning),
 // aldrig ur raden, och radens ordernummer måste höra till spårningsnumret.
-// Raden granskas i lib/avi-ko.ts. Har SMS-flödet redan skickat avin för numret
-// vinner det anspråket och raden avslutas som "redan skickad".
+// Raden granskas i lib/avi-ko.ts. Ligger samma avi två gånger i kön vinner den
+// första raden dedup-anspråket, och den andra avslutas som "redan skickad".
 //
 // ☠️ Ingen avi försvinner tyst. En rad som en körning tog men aldrig blev klar
 // med (funktionen dog) tas tillbaka efter tio minuter och räknas som ett
@@ -22,18 +25,23 @@
 // larmas till Leonard, ett mejl per körning, så att han kan skicka den för
 // hand som förut.
 //
-// Auth: Vercel Cron skickar "Authorization: Bearer $CRON_SECRET". Saknas
-// CRON_SECRET i miljön släpper vi igenom (samma mönster som övriga cron-routes).
+// Behörighet: Vercel Cron skickar "Authorization: Bearer $CRON_SECRET". Saknas
+// hemligheten stänger rutten i produktionen (aviBehorig, samma regel som
+// kassans nät). Bara produktionen skickar: ett förhandsbygge delar Wix med
+// produktionen och har ingen CRON_SECRET, så där läses kön torrt (aviSkarp).
 
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { render } from "@react-email/render";
-import { avier, sparning, WixDataFel, type Rad } from "@/lib/wix-lager";
+import { avier, leveransnotiser, sparning, WixDataFel, type Rad } from "@/lib/wix-lager";
 import {
   AVI_MAX_FORSOK,
   AVI_MAX_PER_KORNING,
+  aviBehorig,
   aviEtikett,
+  aviKanal,
   aviLarm,
+  aviSkarp,
   granskaAvi,
   ordernummerStammer,
   radLage,
@@ -59,12 +67,6 @@ const LOGG = "[avier]";
  * maxDuration. Det som inte hinns med tar nästa körning.
  */
 const TIDSBUDGET_MS = 40_000;
-
-function isAuthorised(request: Request): boolean {
-  const expected = process.env.CRON_SECRET;
-  if (!expected) return true; // dev fallback
-  return request.headers.get("authorization") === `Bearer ${expected}`;
-}
 
 const fel = (err: unknown) => (err instanceof Error ? err.message : String(err));
 
@@ -131,8 +133,26 @@ async function skickaAvi(id: string, rad: Rad, resendKey: string): Promise<Utfal
   }
 
   const nummer = mapping.tracking_number;
-  const won = await claimDeliveryNotification(nummer, avi.status, "avi-mejl", mapping.customer_email);
-  if (!won) return avslutat(id, rad, "redan skickad");
+  const won = await claimDeliveryNotification(nummer, avi.status, aviKanal(id), mapping.customer_email);
+  if (!won) {
+    // ☠️ Är anspråket radens eget blev ett tidigare försök med raden aldrig
+    // klart: körningen dog efter anspråket, eller anspråket gick inte att släppa
+    // efter ett fel. Avin kan ha gått iväg eller inte, och det går inte att veta,
+    // så Leonard får avgöra i stället för att raden tyst blir "redan skickad".
+    // Ett läsfel räknas som radens eget: hellre ett larm för mycket än en avi
+    // som aldrig kom. Äger en annan rad anspråket (samma avi lagd två gånger)
+    // har kunden fått avin.
+    let kanal: string | null;
+    try {
+      kanal = await leveransnotiser.kanal(nummer, avi.status);
+    } catch {
+      kanal = aviKanal(id);
+    }
+    if (kanal === aviKanal(id)) {
+      return avslutat(id, rad, "fel: ett tidigare försök blev aldrig klart, oklart om avin gick iväg (se Resend)");
+    }
+    return avslutat(id, rad, "redan skickad");
+  }
 
   const byggd = buildOrderConfirmationProps(order);
   const props = {
@@ -145,7 +165,7 @@ async function skickaAvi(id: string, rad: Rad, resendKey: string): Promise<Utfal
     pickupCode: avi.pickupCode,
     pickupUrl: avi.pickupUrl,
     trackingNumber: nummer,
-    // Maskas som i SMS-flödet: bara allowlistade bud, aldrig leverantören.
+    // Maskas som i de andra leveransmejlen: bara allowlistade bud, aldrig leverantören.
     carrier: transportorText(nummer, maskCarrierOrUndefined(avi.carrier)),
   };
 
@@ -173,13 +193,8 @@ async function skickaAvi(id: string, rad: Rad, resendKey: string): Promise<Utfal
 }
 
 export async function GET(request: Request) {
-  if (!isAuthorised(request)) {
+  if (!aviBehorig(request.headers.get("authorization"), process.env)) {
     return NextResponse.json({ ok: false, error: "unauthorised" }, { status: 401 });
-  }
-  const resendKey = process.env.RESEND_API_KEY;
-  if (!resendKey) {
-    console.error(`${LOGG} RESEND_API_KEY saknas, kan inte mejla`);
-    return NextResponse.json({ ok: false, error: "resend_not_configured" }, { status: 500 });
   }
 
   let rader: Rad[];
@@ -194,6 +209,18 @@ export async function GET(request: Request) {
     }
     console.error(`${LOGG} kunde inte läsa kön`, fel(err));
     return NextResponse.json({ ok: false, error: "ko_read_failed" }, { status: 500 });
+  }
+
+  // Utanför produktionen: läs och granska, men ta, skriv och skicka ingenting.
+  if (!aviSkarp(process.env)) {
+    const godkanda = rader.filter((r) => granskaAvi(r).ok).length;
+    return NextResponse.json({ ok: true, torr: true, vantande: rader.length, godkanda, nekade: rader.length - godkanda });
+  }
+
+  const resendKey = process.env.RESEND_API_KEY;
+  if (!resendKey) {
+    console.error(`${LOGG} RESEND_API_KEY saknas, kan inte mejla`);
+    return NextResponse.json({ ok: false, error: "resend_not_configured" }, { status: 500 });
   }
 
   const start = Date.now();
