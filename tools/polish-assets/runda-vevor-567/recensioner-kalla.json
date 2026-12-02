@@ -1,0 +1,71 @@
+{
+  "05f977c1": {
+    "productId": "05f977c1-620f-40b1-aa41-0c0e0a001adf",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 5,
+    "attBesluta": []
+  },
+  "744b0c2a": {
+    "productId": "744b0c2a-1271-4019-b202-fc84b1e731eb",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": [
+      {
+        "id": "gen-1psowp5",
+        "betyg": 5,
+        "datum": "2026-10-19",
+        "foton": 0,
+        "text": "Put about 25 hours on it since I bought it. Works great. Just be sure to grease it before you use it. I don’t trust the grease in it from assembly"
+      }
+    ]
+  },
+  "bc0a3d46": {
+    "productId": "bc0a3d46-2491-4ea2-a46c-8aa74742dddc",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": []
+  },
+  "753cc972": {
+    "productId": "753cc972-d4f4-44cf-9976-a3370bb5b657",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": [
+      {
+        "id": "gen-14yacdy",
+        "betyg": 5,
+        "datum": "2026-09-27",
+        "foton": 0,
+        "text": "J'ai acheté cette monobrosse il y a plus d'un mois pour nettoyer mon sol en travertin sur 130 m2 après des travaux de rénovation de ma maison. Elle nettoie super bien et cela m'a énormément aidé, le nettoyage a été plus rapide, plus efficace et beaucoup moins fatiguant. J'ai utilisé plusieurs des brosses qui fonctionnent effectivement sauf pour le disque en microfibre qui lorsque je l'ai positionné comme expliqué dans le manuel c'est envolé contre un mur vu qu'il n'accroche pas au tampon rouge qu'il faut utiliser avec le disque microfibre. Va falloir que je trouve une astuce 😁 Mais c'est un produit facile d'utilisation et très efficace je le répète! A ce prix là pas d'hésitation. Prévoyez un aspirateur à eau ou une serpillière pour ramasser l'eau utilisée pour le lavage du sol."
+      }
+    ]
+  },
+  "755a31a0": {
+    "productId": "755a31a0-d133-4046-9837-5bb056f879e3",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1e0qye",
+        "betyg": 5,
+        "datum": "2026-08-19",
+        "foton": 0,
+        "text": "la madera se ve de calidad, facil de armar y muy util"
+      }
+    ]
+  }
+}
