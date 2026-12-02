@@ -1,0 +1,28 @@
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+50bf792c 246,9 säljbilderna v04 och v07 anger >=246.9 lbs / >=112 kg lastkapacitet
+50bf792c 30,9 säljbilderna v04 och v07 anger varje våning >=30.9 lbs / >=14 kg
+50bf792c 21,4 säljbilden v07 anger Net Weight 21.4 lbs / 9.7 kg
+50bf792c 3,35 säljbilden v02 noterar att flaskans diameter måste vara mindre än 3.35 in / 85 mm
+299c0624 6,8 säljbilden v07 anger Product Weight 6.8 lbs / 3.1 kg
+299c0624 6,34 säljbilderna v04 och v07 anger 6.34 gal / 24 L
+299c0624 9,8 säljbilderna v03 och v07 anger 9.8 FT / 3000 mm slang
+299c0624 3000 säljbilden v07 anger slangen 3000 mm
+299c0624 2 säljbilden v05 anger 2 mm Thickened Body
+299c0624 18,1 säljbilden v07 anger Product Size 18.1 x 12.8 x 10.2 in / 460 x 325 x 260 mm
+299c0624 12,8 säljbilden v07, samma rad
+299c0624 10,2 säljbilden v07, samma rad
+299c0624 80 den femte punkten rekommenderar att tanken fylls till 80 % av kapaciteten
+06b84434 235 säljbilden v02 anger Yield Strength <= 235 Mpa
+06b84434 65,9 säljbilden v07 anger Net Weight 65.9 lbs / 29.9 kg
+06b84434 48,4 säljbilden v07 anger 48.4 in / 1230 mm
+06b84434 47,0 säljbilden v07 anger 47.0 in / 1195 mm
+06b84434 17,7 säljbilden v07 anger 17.7 in / 450 mm
+06b84434 2 säljbilden v07 anger Max. Bending Width 2 inch
+fa487416 81 180 lb × 0,4536 = 81,65 kg, avrundat nedåt till hela kg
+fa487416 230 säljbilden v07 anger 230mm / 9.06 in
+fa487416 9,06 säljbilden v07 anger 230mm / 9.06 in
+fa487416 250 säljbilden v07 anger 250mm / 9.84 in
+fa487416 9,84 säljbilden v07 anger 250mm / 9.84 in
+71f9a329 13,45 säljbilden v07 anger Product Weight 13.45lbs / 6.1kg
+71f9a329 4 säljbilderna v04 och v07 markerar 4in vid krökens inre del
