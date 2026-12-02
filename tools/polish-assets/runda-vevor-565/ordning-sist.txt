@@ -1,0 +1,2 @@
+47cecf7f	1,2	position 1 visar en annan vev (en rak stång med ögla och en svart topplatta) än de övriga fotona och position 2 är en miljöbild, så foto 3 blir huvudbild
+a9d225ab	1,2	position 3 visar hela kitet och blir huvudbild, och position 1 (en enskild rem) och position 2 (en miljöbild) läggs sist

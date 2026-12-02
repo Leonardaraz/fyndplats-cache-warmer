@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py släpvagnsdomkraftens produktstorlek, poolrengörarens produktmått, bärgningskitets ryckblocksmått och proteinskimmerns höjd och bottenmått står som tal ur källan utan egna axelord, eftersom källans specifikationsrader saknar en måttrad med axelbokstäver i värdet; sidorna skriver inga axelord för de måtten, så ingen axel påstås utan stöd

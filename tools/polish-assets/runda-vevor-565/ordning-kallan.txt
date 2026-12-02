@@ -1,0 +1,5 @@
+47cecf7f	position 3 är ett vanligt produktfoto (domkraften med veven), inte en måttbild
+a9d225ab	position 3 är kitfotot med hela innehållet, inte en måttbild
+90d1fc15	position 3 är ett vanligt foto (remmen med förvaringsväskan), inte en måttbild
+93115218	position 3 är ett vanligt foto (rengöraren med delarna), inte en måttbild
+9f010588	position 3 är ett vanligt foto (skimmern med styrenheten), inte en måttbild
