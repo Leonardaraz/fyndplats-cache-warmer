@@ -1,0 +1,94 @@
+{
+  "10759001": {
+    "productId": "10759001-6846-4a98-8b5f-e1aa47f5a0ab",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-160fzx5",
+        "betyg": 5,
+        "datum": "2026-10-11",
+        "foton": 0,
+        "text": "es ist funktionell in Ordnung, lässt sich gut installieren, die Bedienung ist selbst erklärend,"
+      },
+      {
+        "id": "gen-io6ku0",
+        "betyg": 4,
+        "datum": "2026-09-28",
+        "foton": 0,
+        "text": "Arrivato un paio di giorni fa, il prodotto è arrivato integro e ben imballato l'abbiamo messo subito in funzione, ora speriamo di cucinare per molto tempo."
+      }
+    ]
+  },
+  "d151d05f": {
+    "productId": "d151d05f-c563-4501-83f2-b3651bb469ca",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-10433ae",
+        "betyg": 5,
+        "datum": "2026-09-24",
+        "foton": 0,
+        "text": "Kuukausia käytössä ollut sekoittaja ja ainut miinus on juoksuputken puuttuminen mutta asiaan on jo ehtinyt tottua"
+      }
+    ]
+  },
+  "48dc6a27": {
+    "productId": "48dc6a27-384c-4a24-9b42-c89ee59fc6a8",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1px5ik",
+        "betyg": 5,
+        "datum": "2026-09-02",
+        "foton": 0,
+        "text": "Il marche depuis 1 mois et nous en sommes tout à fait satisfaits. En vitesse maximum, il est un peu plus bruyant. Il vaut mieux surdimensionner le diamètre du ventilateur par rapport à la taille de la pièce"
+      }
+    ]
+  },
+  "4084b331": {
+    "productId": "4084b331-03bc-4eb2-a2f1-3ac15747394c",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-6zwoew",
+        "betyg": 5,
+        "datum": "2026-06-13",
+        "foton": 0,
+        "text": "Creates clean sharp edges effortlessly. Water tank prevents overheating during continuous woodworking tasks."
+      }
+    ]
+  },
+  "fd2323e2": {
+    "productId": "fd2323e2-6851-4435-9b0c-fd0e99072001",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-7ix6pc",
+        "betyg": 4,
+        "datum": "2026-08-28",
+        "foton": 0,
+        "text": "Bon appareil le seul truc que je pourrais reprocher, c’est que la cuve ne s’enlève pas"
+      }
+    ]
+  }
+}
