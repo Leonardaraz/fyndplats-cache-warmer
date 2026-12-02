@@ -1,0 +1,5 @@
+05f977c1	position 3 är ett vanligt foto (domkraften med en spak genom gängstången), inte en måttbild
+744b0c2a	position 3 är ett vanligt foto (axeln vågrät sedd från sidan), inte en måttbild
+bc0a3d46	position 3 är ett vanligt foto (automaten snett från vänster), inte en måttbild
+753cc972	position 3 är ett vanligt foto (samma man med maskinen som position 2), inte en måttbild
+755a31a0	position 3 är ett vanligt foto (en samling med barn vid tavla, bord och barnstol), inte en måttbild

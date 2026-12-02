@@ -1,0 +1,48 @@
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+05f977c1 10 titeln anger 10 x 10 cm
+05f977c1 24700 säljbilden v02 och v07 anger 24700 lbs / 11203.73 kg
+05f977c1 1060 titeln anger 1060 kg max lastkapacitet
+05f977c1 33 titeln anger 33-46 cm höjd
+05f977c1 46 titeln anger 33-46 cm höjd
+05f977c1 13,2 säljbilden v03 anger 13.2 in och v07 anger 13.2-18.7 in
+05f977c1 18,7 säljbilden v03 anger 18.7 in och v07 anger 13.2-18.7 in
+744b0c2a 43 säljbilden v04 och v07 anger Collapsed Length 43in
+744b0c2a 61 säljbilden v04 och v07 anger Extended Length 61in
+744b0c2a 110 säljbilden v07 anger 43 in / 110 cm
+744b0c2a 155 säljbilden v07 anger 61 in / 155 cm
+744b0c2a 112 beskrivningens rubrik anger 112-162 cm
+744b0c2a 162 beskrivningens rubrik anger 112-162 cm
+bc0a3d46 1500 säljbilden v02 anger 1500W High Power
+bc0a3d46 12 säljbilden v05 anger About 12 Cups of Water
+bc0a3d46 8 säljbilden v05 anger 8oz per Cup
+bc0a3d46 101 titeln och säljbilden v05 anger 101oz
+bc0a3d46 1,5 säljbilden v07 anger Net Weight 3.31lbs / 1.5kg
+bc0a3d46 3,31 säljbilden v07 anger Net Weight 3.31lbs / 1.5kg
+bc0a3d46 250 säljbilden v07 anger 9.84 in / 250 mm
+bc0a3d46 140 säljbilden v07 anger 5.57 in / 140 mm
+bc0a3d46 286 säljbilden v07 anger 11.26 in / 286 mm
+bc0a3d46 9,84 säljbilden v07 anger 9.84 in
+bc0a3d46 5,51 säljbilden v07 anger 9.84 x 5.51 x 11.26 in
+bc0a3d46 11,26 säljbilden v07 anger 11.26 in / 286 mm
+753cc972 33,18 säljbilden v07 anger Net Weight 33.18 lbs / 15.05 kg
+753cc972 43,70 säljbilden v07 anger 43.70 in / 1110 mm
+753cc972 12,80 säljbilden v07 anger 12.80 in / 325 mm
+753cc972 7,87 säljbilden v07 anger 7.87 in / 200 mm
+753cc972 13 säljbilden v03 anger 13in
+753cc972 1900 säljbilden v02 anger 1900 rpm/min
+753cc972 2000 beskrivningen anger upp till 2000 varv/min
+755a31a0 84 säljbilden v02 anger 33.1 in (84 cm)
+755a31a0 57 säljbilden v02 anger 22.44 in (57 cm)
+755a31a0 49,5 säljbilden v02 anger 19.49 in (49.5 cm)
+755a31a0 68 säljbilden v02 anger 26.8 in (68 cm)
+755a31a0 44 säljbilden v02 anger 17.3 in (44 cm)
+755a31a0 42 säljbilden v02 anger 16.5 in och 16.54 in (42 cm)
+755a31a0 37,7 säljbilden v02 anger 14.8 in (37.7 cm)
+755a31a0 37,6 säljbilden v02 anger 14.8 in (37.6 cm)
+755a31a0 24,8 säljbilden v02 anger 9.76 in (24.8 cm)
+755a31a0 132 säljbilden v02 anger 132 lbs Desk Load
+755a31a0 88 säljbilden v02 anger 88 lbs Single Chair Load
+755a31a0 15 säljbilden v07 anger 15 mm Thick Tabletop
+755a31a0 1 titeln och säljbilden v02 anger Ages 1-5
+755a31a0 5 titeln och säljbilden v02 anger Ages 1-5

@@ -1,0 +1,2 @@
+bc0a3d46 1 3 två olika renderingar av automaten: position 3 har en något rakare front, en annan vinkel på droppbrickan och en golvskugga, och båda behålls
+753cc972 2 3 samma foto i två positioner (avstånd 0,000), position 3 stryks med Bilder bort efter skrivningen
