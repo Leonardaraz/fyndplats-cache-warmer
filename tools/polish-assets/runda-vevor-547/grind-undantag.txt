@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py betongavjämningsplattans, prishjulets, linjemarkeringsmaskinens, köttblandarens och skohyllans mått står som tal ur specifikationsraderna och måttbilderna i källans ordning, utan axelord där källan inte har några, och de axelord som står (betongavjämningsplattans ramlängd, prishjulets hjuldiameter och linjemarkeringsmaskinens linjebredd enligt specifikationsraderna samt skohyllans höjd enligt måttbildens lodräta pil och hyllhöjd enligt specifikationen) står som källan visar dem, så ingen axel påstås utan stöd
