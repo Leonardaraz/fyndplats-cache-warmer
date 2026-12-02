@@ -1,0 +1,63 @@
+{
+  "76d6314d": {
+    "productId": "76d6314d-b673-484b-a781-a81c472950e0",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-g07yvm",
+        "betyg": 5,
+        "datum": "2026-10-11",
+        "foton": 0,
+        "text": "Bought this desk for my laptop and crafts but my cats won't let me use it. It's nice and spacious for various crafts but can be tucked away in a corner when not in use"
+      }
+    ]
+  },
+  "a0a073d7": {
+    "productId": "a0a073d7-3395-4919-a4fe-131cb3fdfa80",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "46853ce6": {
+    "productId": "46853ce6-f80d-41b8-b8b8-76b18ba4edf5",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "4d1560da": {
+    "productId": "4d1560da-45b4-4241-91dc-08ff90a82b61",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1gl0ujm",
+        "betyg": 5,
+        "datum": "2026-10-17",
+        "foton": 0,
+        "text": "Je pense que ce câble est parfait, sauf que je me suis trompé"
+      }
+    ]
+  },
+  "1c76b56e": {
+    "productId": "1c76b56e-38df-4b07-9f3b-b2d75a030db2",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
