@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py spishällens, svetshjälmens, doftdiffusorns och skoskåpets mått står som tal ur specifikationsraderna i källans ordning (Produktmått, Produktstorlek), utan axelord, eftersom källans rader inte har några axelord, och borrpressens källa anger inga produktmått alls; sidorna skriver inga axelord för sina mått, så ingen axel påstås utan stöd
