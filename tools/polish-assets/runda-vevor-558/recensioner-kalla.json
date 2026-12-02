@@ -1,0 +1,107 @@
+{
+  "7ea3f56e": {
+    "productId": "7ea3f56e-8fef-4af2-88e9-655536444271",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "2b930dd3": {
+    "productId": "2b930dd3-5e7e-442d-ba07-5d962f731cb3",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": [
+      {
+        "id": "gen-3o2k08",
+        "betyg": 4,
+        "datum": "2026-01-25",
+        "foton": 0,
+        "text": "Worked and fit well, I had to make a different bracket to hold the roller flairhead- badlands 2500lbs winch- also had to drill differnt mounting holes for the winch it self"
+      }
+    ]
+  },
+  "1ceeafb4": {
+    "productId": "1ceeafb4-5c09-4c9e-be7a-06feb3a81b3f",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1q9zw29",
+        "betyg": 5,
+        "datum": "2026-09-21",
+        "foton": 0,
+        "text": "Perfect fit for VEVOR Electric Winch, 13500 lbs Load Capacity"
+      },
+      {
+        "id": "gen-4iiqf0",
+        "betyg": 5,
+        "datum": "2026-09-15",
+        "foton": 0,
+        "text": "A very well constructed, strong attachment frame for the VEVOR Winch I bought. Very pleased with this unit and it's pricing."
+      },
+      {
+        "id": "gen-adj7l8",
+        "betyg": 5,
+        "datum": "2026-09-11",
+        "foton": 0,
+        "text": "Perfect fit for my 13,500 vevor winch. Accomodates easy receiver hitch attachment."
+      }
+    ]
+  },
+  "1e3d3a01": {
+    "productId": "1e3d3a01-6449-425c-b1fa-c3d2c458d976",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-ikqo49",
+        "betyg": 5,
+        "datum": "2026-10-30",
+        "foton": 0,
+        "text": "I needed this to rehab and repair mini splits! Good price, shipped quick, great quality!"
+      },
+      {
+        "id": "gen-1kirwlk",
+        "betyg": 5,
+        "datum": "2026-09-19",
+        "foton": 0,
+        "text": "super Acurate nice add to my tools thanks would Buy again"
+      },
+      {
+        "id": "gen-85vaef",
+        "betyg": 5,
+        "datum": "2026-09-08",
+        "foton": 0,
+        "text": "A little small but for the price you can’t complain and is accurate"
+      }
+    ]
+  },
+  "9aa8add7": {
+    "productId": "9aa8add7-418d-413b-b64e-2463c5c48d12",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-gev5j0",
+        "betyg": 4,
+        "datum": "2026-04-24",
+        "foton": 0,
+        "text": "Machine simple qui correspond a mon besoin avec une utilusation occasionnelle. Le gabarit est assez imposant ca qui lumite la maniabilité en tranchée profonde. Demarre trés bien. Silencieuse. Tres bon rapport qualité/prix."
+      }
+    ]
+  }
+}
