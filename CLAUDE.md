@@ -962,6 +962,95 @@ tillbaka skriver mot en databas som inte finns.
 före växlingen: ett paket som SMS:et sagt är framme lämnar AliExpress-pollens
 och FIFO-gissningens urval.
 
+## Avikön: transportörens avier till kunden (2026-12-01)
+
+Leonard 2026-12-01: avier som kommer till info@fyndplats.com, för att VEVOR
+och Aosom har vår adress på sändningen (kan hämtas, hämtkod, sista dag), ska
+nå kunden automatiskt. Transportörens mejl visar ofta leverantören som
+avsändare och skickas därför aldrig vidare.
+
+- Claudes schemalagda körning ("Fyndplats fraktmejl och avier", 08:33, 12:33
+  och 19:33 svensk tid) läser mejlen och lägger en rad i `FyndplatsAvier`:
+  `trackingNumber`, `orderNumber`, `status` (bara `available_for_pickup` än),
+  `pickupLocation`, `pickupCode`, `pickupUrl`, `carrier` och
+  `lastPickupDate` (sista hämtdagen som text, `ÅÅÅÅ-MM-DD`, när avin har en).
+- ☠️ Raden skrivs med de åtta fälten och inga andra. `handledAt`, `doneAt`,
+  `attempts`, `result` och `resendId` är cronens, och skrivs aldrig av den som
+  lägger raden, inte ens som null: `$exists: false` matchar inte null, och en
+  rad med `doneAt: null` hade aldrig blivit läst.
+- `/api/cron/avier` (minut 9, 24, 39 och 54, som ingen annan cron har: kassans
+  nät går 7, 22, 37 och 52) granskar raden i `lib/avi-ko.ts`, slår upp kunden
+  i `FyndplatsSparning` (aldrig ur raden), kräver att ordernumret hör till
+  spårningsnumret och skickar `emails/delivery-notification` med samma
+  maskning och dedup-tabell som de andra leveransmejlen. SMS-vägen
+  (`app/api/sms-inbound`) finns i koden men används aldrig (Leonard
+  2026-12-01), så avikön är den enda som skickar "kan hämtas". Utfallet skrivs på raden (`result`,
+  `resendId`, `doneAt`), och loggraderna börjar med `[avier]`. Ett Resend-fel
+  prövas om, högst tre gånger. Ordernumret får stå som "#10293", som i Wix;
+  ett spårningsnummer skrivet som tal nekas, för det har tappat sina nollor.
+- ☠️ Bara produktionen skickar (`aviSkarp`). Ett förhandsbygge delar Wix med
+  produktionen och har ingen `CRON_SECRET`, så där läses kön torrt: inget
+  tas, skrivs eller skickas, och svaret är bara antal (`torr: true`). Saknas
+  `CRON_SECRET` i produktionen stänger rutten (`aviBehorig`, samma regel som
+  kassans nät). `VERCEL_ENV` är `production` i produktionens körningar
+  (uppmätt 2026-12-01: `uppdatera-andrade` värmer bara då, och den värmer).
+- ☠️ Ingen avi försvinner tyst (granskningen 2026-12-01). Cronen tar raden
+  villkorat (`handledAt`) innan den skickar. Dör körningen innan utfallet är
+  skrivet stod raden förut tagen för alltid; nu läser kön alla rader utan
+  `doneAt`, och en rad som varit tagen i tio minuter (`AVI_OVERGIVEN_MS`,
+  funktionen lever högst en minut) tas tillbaka på sin gamla stämpel och
+  räknas som ett försök. Dedupen gör att kunden ändå aldrig får två mejl.
+- ☠️ Dedup-anspråket bär radens id (`avi-mejl:<id>`, `aviKanal`). Är
+  anspråket radens eget blev ett tidigare försök aldrig klart: körningen dog
+  efter anspråket, eller anspråket gick inte att släppa efter ett fel. Avin kan
+  ha gått iväg eller inte, och det går inte att veta: raden avslutas då som
+  "fel: … oklart om avin gick iväg" och larmas, i stället för att tyst bli
+  "redan skickad". Äger en annan rad anspråket (samma avi lagd två gånger)
+  har kunden fått avin.
+- ☠️ Varje avi som inte når kunden, nekad eller fel efter tre försök, går
+  till Leonard (`OPS_ALERT_EMAIL`) i ett mejl per körning, med ordernummer,
+  spårningsnummer och skäl (`aviLarm`). Förut skickade han avierna för hand,
+  och en nekad rad hade annars inte märkts. "redan skickad" larmas inte.
+- Avimejlet (Leonard 2026-12-01): ämnet "Ditt paket kan hämtas – kod 4821",
+  rubriken "Ditt paket kan hämtas" med ombudet i texten under, hämtkoden stor
+  med "Hämta senast fredag 11 december" under, och en enda knapp som säger vems
+  sida den öppnar ("Visa hos PostNord", namnet ur länkens domän i
+  `TRANSPORTORER`, samma etiketter som maskningen). Transportören står en
+  gång, och Spåra-knappen visas bara när avin saknar länk. Förut tävlade två
+  orange knappar, transportören stod två gånger och adressen stod i rubriken
+  och ämnet. Levererat och på väg ser ut som förut (jämfört tecken för tecken).
+- ☠️ Sista hämtdagen (`sistaHamtdag` i `lib/avi-ko.ts`) prövas mot dagens
+  datum i Sverige. Har den passerat ligger paketet inte kvar: raden nekas och
+  larmas. Ett datum som inte går att läsa (fel form, finns inte, mer än 45
+  dagar bort) stoppar inte avin: den går utan raden, och utfallet slutar med
+  "; utan sista hämtdag: <skäl>". Mejlet säger alltid ett datum, aldrig "i
+  morgon": det kan läsas en annan dag än det skickades.
+- ☠️ Kollektionen ska bara gå att läsa och skriva för admin: raden är indata
+  från främmande mejl. En länk måste gå till en känd transportör (samma bud
+  som maskningen i `lib/carrier-mask.ts`, Schenker med), och ombudet får inte
+  bära länkar eller leverantörens namn (`lib/avi-ko.test.ts` fäller annars).
+- Skicka om en avi som nekades eller gav upp: rätta det som var fel (till
+  exempel spårningen) och lägg en ny rad. En nekad rad har aldrig gjort något
+  anspråk, så den nya raden skickas; en avi som redan gått iväg stoppas av
+  dedupen. ☠️ En rad som slutade "oklart om avin gick iväg" äger fortfarande
+  anspråket, så en ny rad blir "redan skickad": titta i Resend och skicka avin
+  för hand om den inte gick iväg. Dedupen minns också sina anspråk i den varma
+  instansens minne (`lib/delivery-dedup.ts`), så ett prov som tömmer Wix men
+  inte startar om servern får "redan skickad" på samma spårningsnummer.
+- Synkfönstret: cronen skriver bara sina egna köposter och dedup-anspråk,
+  aldrig produkter eller lager, så Aosoms synkfönster gäller inte den (samma
+  som fraktmejlet, som går minut 15).
+- Provet: `npx next build` och sedan `node tools/avikon-prov/kor.mjs` i
+  butikens rot. Det startar bygget skarpt lokalt, som förhandsbygge och som
+  produktion, med Wix och Resend låtsade i `tools/avikon-prov/mock-natet.mjs`
+  (inget riktigt anrop går ut), och kör scenarierna: saknad kollektion, tom kö,
+  hel avi, samma avi två gånger, nekade avier, delat nummer, Resend-fel som går
+  över och som inte gör det, en övergiven och en pågående rad, en rad som gett
+  upp, ett Wix-fel när raden tas, en körning som dog efter sitt anspråk, en
+  annan rad före, ordernummer med #, sista hämtdag, passerad och oläslig, avi
+  utan länk, en annan transportörs länk, torr kö på förhandsbygget och
+  behörigheten.
+
 ## Trustpilot: bara gratisdelen är på (2026-10-22)
 
 Leonard ville ha Trustpilot på omdömessidan. Kontot är på gratisplanen, och
@@ -2909,7 +2998,26 @@ påminnelsemejl.
 
 ### Påminnelsen om en övergiven varukorg (Leonard 2026-11-06: "Ska du inte fixa övergiven kundvagn mail för vår nya kassa?")
 
-Mejlen (mejl 1–3, `lib/abandoned-cart.ts`) köas ur Wix övergivna kassor
+☠️ **Bara första mejlet sedan 2026-12-01** (Leonard: "Det räcker med första
+mailet att du glömde något i kundvagnen mailet. Dom andra 2 påminnelserna
+inklusive rabattkoden kan du ta bort"). Påminnelsen "Du glömde något i
+kundvagnen" går en timme efter att korgen lämnades, med en push samtidigt, och
+vagnen avslutas (`done`). Mejl 2 (+24 h, "Vi sparade din kundvagn — fri frakt")
+och mejl 3 (+72 h, en unik kod på 5 %, eller "Vi saknar dig" utan kod) är borta,
+liksom kodtillverkningen (`mintAbandonedCartCoupon`, `lib/rabattkupong.ts`) och
+registret över använda adresser och nummer som skyddade koden
+(`FyndplatsAnvandaAdresser` läses och skrivs inte längre). En vagn som stod på
+steg 2 eller 3 när ändringen gick ut avslutas utan mejl, och en kod som skapats
+åt den men aldrig skickats återkallas. Admins förhandsvisning
+(`/admin/email-test`) och provrutten (`/api/dev/test-abandoned-cart`) har bara
+det första mejlet. Allt borttaget finns i git före mergen av PR #946.
+☠️ Ett fel från Resend räknas som fel, inte som skickat: förut loggades det som
+skickat och förbrukade kundens 30 dagar, vilket mejl 2 och 3 dolde. Nu syns det
+i cronens rad (`… 1 fel`), nästa korg inom 30 dagar får en påminnelse, och
+vagnen stängs ändå så att en adress Resend aldrig godtar inte prövas om och om
+igen.
+
+Påminnelsen (`lib/abandoned-cart.ts`) köas ur Wix övergivna kassor
 (`lib/abandoned-checkout-poll.ts`, var femtonde minut). Två saker fungerade inte
 med vår kassa (`lib/kassa/aterta.ts`):
 
@@ -2926,8 +3034,9 @@ med vår kassa (`lib/kassa/aterta.ts`):
    (`valjAterLank`). Sidan frågar `/api/kassa/aterta`, som läser korgen och prövar
    varorna mot katalogen som "Köp igen". Det som saknas i besökarens varukorg
    läggs i (`attLaggaI`, så att en andra öppning inte ger dubbletter), och kunden
-   går till `/kassa`. Rabattkoden i mejl 3 följer med som `?kod=` (`medKod`) och
-   läggs på i kassans första räkning. Är kassan avstängd öppnas varukorgen i
+   går till `/kassa`. En rabattkod i länken följer med som `?kod=` (`medKod`) och
+   läggs på i kassans första räkning; flödets egen kod i mejl 3 finns inte sedan
+   2026-12-01. Är kassan avstängd öppnas varukorgen i
    stället; är en vara slut eller borta står det på sidan, med en knapp vidare.
 
 3. **Mejlet gick ut efter köpet när köpet gjordes med en annan e-post.**
@@ -5005,7 +5114,8 @@ kortat men inte bytt.
 - ☠️ **Datumen åldras.** Julklapps-, hund- och julgransguiden säger "beställ
   senast torsdag 10 december" (3–6 arbetsdagar, framme senast fredag 18
   december), och julgranen också "senast torsdag 3 december" till lucia.
-  Efter jul behöver de tre nya datum, eller ett stycke utan datum.
+  Efter jul behöver de tre nya datum, eller ett stycke utan datum. Samma sak
+  gäller elkaminguiden (se "Köpguiden om elkaminer" nedan).
 - ☠️ **Inga lagersiffror eller antal varor i texten** ("Just nu har vi 144
   fordon"): de var fel inom några veckor. `lib/kopguider-3d.test.ts` fäller
   formuleringarna. Inga priser heller: de står på produktsidan.
@@ -5028,6 +5138,41 @@ ritar om dem lokalt med Playwright, aldrig i bygget.
   `public/`, eftersom bildsöket kan ha dem.
 - En vara på en 3D-bild kan ta slut. Bilden står kvar, och länken går till
   kategorin. Produktraderna fångas av veckans kontroll av döda länkar.
+
+## Köpguiden om elkaminer: vald ur besöken (Leonard 2026-12-01)
+
+"hitta ett bra ämne att göra en 10/10 köpguide som leder till köp och bra
+läsning." Guiden är `content/blog/elkamin-kopguide-2026.md`, i samma form som
+de fem 3D-guiderna ovan, och proven står i `lib/kopguide-elkamin.test.ts`.
+
+**Varför elkaminer.** Search Console och GA4 gick inte att läsa (ingen sida
+eller egenskap vald i HYPD), Semrush hade inga API-enheter kvar, och HYPD:s
+sökvolymer ingår inte i planen. Underlaget blev därför Vercels besöksstatistik
+för november och katalogen:
+
+- `/kategori/elkaminer` hade 66 besökare och 173 sidvisningar, flest av alla
+  varukategorier utom julgranarna, möblerna och hemmet, och 2,6 visningar per
+  besökare. Ingen guide fanns om elkaminer.
+- 36 elkaminer i lager 2026-12-01 i alla sorter: med omramning, för vägg och
+  inbyggnad, TV-bänk, glas på tre sidor, kaminstil och minikaminer.
+- Säsongen är nu, och sökrutan rättar redan "ellamin" till "elkamin".
+
+**Innehållet.** Kort svar, snabbval, tre steg (platsen med djupet från väggen,
+värmen och lågan), produktrader efter plats, vad värmen kostar, säkerhet,
+beställningsdag, elkamin mot etanol och ved, och åtta frågor. 24 varor, alla
+i lager 2026-12-01, kontrollerade mot `/api/search-index`. Fakta om varje vara
+kommer ur dess egen titel och beskrivning. Tillverkarnas rumsstorlekar står som
+tillverkarnas (20–37 m² för 1 800–2 000 W), med rådet att räkna med den lägre
+siffran i ett dragigt hus.
+
+**Bilderna** ritas av `tools/bloggbild/elkamin.json`: omslaget, snabbvalet,
+djupet från väggen (8,3, 22 och 30 cm) och lågan.
+
+- ☠️ **Datumet åldras:** "beställ senast torsdag 10 december" står i guiden,
+  som i julklapps-, hund- och julgransguiden. Efter jul behöver den ett nytt
+  datum eller ett stycke utan datum. Provet fäller när raden försvinner, så
+  att bytet blir ett medvetet val.
+- Elpriset i räkneexemplet (2 kronor per kWh) är ett exempel, inget löfte.
 
 ## Produkttextens länkar till syskon som flyttat, och slutsålda sidors länk (2026-11-11)
 
@@ -5425,6 +5570,58 @@ fokus.
 2,1 MB JSON). På ett svagt nät dröjer första förslagen 2–4 s efter att fingret
 landat i fältet; under tiden visar sökläget kortens platser. Ett svar från
 servern för de första bokstäverna medan indexet hämtas vore nästa steg.
+
+## Datorns sökpanel: en bred panel med varorna i ett rutnät (Leonard 2026-12-01)
+
+Leonards skärmbild visade datorns sökruta med tomt fält: senaste sökningarna
+och exemplen som chips, och under dem fyra varor med bilder på 46 px. "kan du
+göra sökfältet för dator i samma nivå och funktionell som på telefonen för
+just nu är den skit." Panelen var en lista lika bred som fältet (640 px), sju
+rader där chipsen tog plats från varorna.
+
+Nu öppnar rutan i sidhuvudets rad (`<SearchBox bred />` i
+`components/site.tsx`) en bred panel (`components/searchbox.tsx`, `bred`;
+stilen under "DATORNS SÖKPANEL" i `app/globals.css`). Proven står i
+`lib/sok-dator.test.ts` och `lib/sok-tangenter.test.ts`.
+
+- **Panelen är lika bred som sidhuvudets rad**, från loggans vänsterkant till
+  kundvagnens högerkant. Bredden och vänsterkanten mäts mot `.hrow` i samma
+  effekt som mäter höjden (`--sok-vanster`, `--sok-bredd`).
+- **Vänsterspalten** (246 px) bär sökförslagen, kategorierna, senaste
+  sökningarna och exemplen som rader. Finns inget av dem står "Tips" där (pris
+  i sökningen och "Se alla kategorier"), så att rutnätet behåller sin bredd.
+- **Varorna** står åtta i taget, fyra i bredd: samma kort som mobilens sökläge
+  (`kortet`), med stor bild, priset på bilden och namnet under. Rankningen
+  ombeds om åtta (`varorFor`, `DATOR_VAROR`), och ingenting tar plats från
+  dem. Rubriken bär "Visa alla N →", och foten är en knapp.
+- **Bilden:** `DATOR_SIZES` säger 192 px från 1 180 px skärm och annars
+  `calc( 25vw - 103px)`. Kortet blir 192 px av panelens mått (1 128 px rad,
+  1 px ram och 21 px kant, spalten, 28 px mellanrum och 14 px mellan korten),
+  och bilden 190 px innanför kortets ram. En Retina-skärm väljer då 384-filen,
+  samma som mobilens rutnät och listornas kort, och en vanlig skärm 265.
+  `lib/sok-dator.test.ts` räknar om bredden ur stilmallen.
+- **Pilarna går dit de pekar** (`nastaIRutnat` i `lib/sok-tangenter.ts`): upp
+  och ner byter rad, höger och vänster byter kort, upp från översta raden går
+  till fältet. Vänster och höger med markören i fältet flyttar markören i
+  texten. Musen väljer kortet den står på. Kategorierna står i spalten och är
+  inga val för pilarna (`katRader` är tom i panelen).
+- **Sidan under skuggas** medan panelen syns (`html[data-sok-dator]`,
+  `body::after` med z-index 49, under sidhuvudets 50). Ett klick på skuggan
+  stänger panelen utan att nå det som står under.
+- **Mobilens sökläge och mobilmenyns ruta är som förut.** Sidhuvudets rad
+  syns bara över 900 px.
+
+Mätt i Chromium mot det lokala bygget på 1 440, 1 280, 1 024 och 901 px:
+panelen linjerar med raden på pixeln, åtta kort i fyra kolumner, alla bilder
+laddade, ingen sidledsscroll, och panelen slutar ovanför skärmens nederkant
+("soffa" på 1 280 × 720: 713 av 720 px). Pilarna gav rätt kort i sex steg,
+Enter öppnade det valda kortets vara, Esc och ett klick på skuggan stängde
+panelen, axe: inga fel. Retina 1 440: 384-filen. Telefonen (393 px): sökläget
+som förut, utan bred panel och skugga. 58 kontroller, alla gröna.
+
+☠️ **Den lokala servern laddar hela katalogen vid första sidan som byggs vid
+behov** (cirka 20 s). Ett prov som trycker Enter på en vara måste vänta på det
+lokalt; på www är sidan redan byggd.
 
 ## Produktsidans huvudbild: tre fall där den syntes sent (Leonard 2026-11-20)
 

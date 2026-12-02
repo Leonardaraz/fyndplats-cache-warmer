@@ -421,7 +421,8 @@ test("sökrutan: antal i knappen, kryss, alla sökord i fetstil och uppläst rad
   assert.match(ruta, /enterKeyHint="search"/);
   assert.match(ruta, /aria-activedescendant=\{visas && active >= 0 && active < rader \? radId\(active\) : undefined\}/);
   // Antalet är listans sju, eller rutnätets tolv i mobilens sökläge (lib/sok-lage.test.ts).
-  assert.match(ruta, /const antal = helskarm && arSmal\(\) \? RUTNAT : SUGGESTION_COUNT;/);
+  assert.match(ruta, /const varorFor = \(\) => \(helskarm && arSmal\(\) \? RUTNAT : bred \? DATOR_VAROR : SUGGESTION_COUNT\);/);
+  assert.match(ruta, /const antal = varorFor\(\);/);
   assert.match(ruta, /m\.rankaForslagMedAntal\(idx, pris\.fraga, antal, harPris\(pris\) \?/);
   assert.match(ruta, /className="sugg-chip" key=\{t\} onClick=\{\(\) => goSearch\(t\)\}/);
   // Senaste sökningar, exemplen och sökförslagen tar plats från varorna: panelen blir inte högre.
@@ -728,7 +729,7 @@ test("sökrutan visar förslagets varor och säger vilket ord det gäller", asyn
   // Rubriken, foten och Enter gäller ordet som visas.
   // Sedan 2026-11-26 också märket, när sökningen bara var det (lib/sok-2026-11-26.test.ts).
   assert.match(ruta, /const varuRubrik = visar \? `Visar “\$\{visar\}”` : marke \? \(rutnat \? `Säljs som \$\{marke\}` : `Säljs som \$\{marke\} hos prisjämförelsesajterna`\) : liknande \? "Närmast i stavning" : harPris\(pris\)/);
-  assert.equal(ruta.split("varuRubrik}").length - 1, 2, "listans rubrik och söklägets");
+  assert.equal(ruta.split("varuRubrik}").length - 1, 3, "listans rubrik, söklägets och datorns panels");
   // En rättad stavning sägs på samma sätt, och bara stavningsnära träffar får sin egen rubrik.
   assert.match(ruta, /if \(!visar && svar\.rattat\) visar = svar\.rattat;/);
   assert.match(ruta, /setLiknandeFor\(!visar && svar\.liknande \? val : null\);/);

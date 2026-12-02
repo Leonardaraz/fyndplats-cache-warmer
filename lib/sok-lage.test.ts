@@ -40,7 +40,8 @@ describe("sökläget gäller bara mobilens sökrad, under 900 px", () => {
     const sida = las("components", "site.tsx");
     assert.match(sida, /<div className="hsearch-mobile">\s*<div className="container"><SearchBox helskarm \/><\/div>/);
     assert.equal(sida.split("<SearchBox").length - 1, 2, "datorns ruta och mobilens sökrad");
-    assert.match(sida, /<HemLank className="brand"><Mark \/>Fyndplats<\/HemLank>\s*<SearchBox \/>/);
+    // Datorns ruta i sidhuvudets rad öppnar den breda panelen (Leonard 2026-12-01).
+    assert.match(sida, /<HemLank className="brand"><Mark \/>Fyndplats<\/HemLank>\s*<SearchBox bred \/>/);
     // Mobilmenyns ruta ligger i en låda som redan täcker skärmen.
     assert.doesNotMatch(las("components", "mobilenav.tsx"), /<SearchBox[^>]*helskarm/);
   });
@@ -77,7 +78,7 @@ describe("sökläget tar över skärmen och släpper den igen", () => {
     const matning = ruta.indexOf("const vv = window.visualViewport;");
     assert.ok(lage > 0 && matning > lage, "effekten som sätter läget ska stå före den som mäter");
     assert.match(ruta, /useLayoutEffect\(\(\) => \{\s+const vv = window\.visualViewport;/);
-    assert.match(ruta, /\}, \[visas, sokLage\]\);/);
+    assert.match(ruta, /\}, \[visas, sokLage, bred\]\);/);
     // Sökläget börjar vid sidhuvudets underkant (sökradens 12 px) och går ända ner.
     assert.match(ruta, /if \(sokLage\) \{[\s\S]{0,700}wrap\.style\.setProperty\("--sok-topp", `\$\{Math\.max\(0, Math\.round\(ruta\.bottom \+ 12\)\)\}px`\);\s+wrap\.style\.setProperty\("--sok-kant", `\$\{Math\.max\(0, Math\.round\(ruta\.left\)\)\}px`\);\s+return;/);
     // Datorns lista hänger 8 px under rutan och slutar 8 px över tangentbordet, som förut.
@@ -135,26 +136,29 @@ describe("varorna står i ett rutnät med stora bilder", () => {
   it("tolv varor: jämna rader med två, tre och fyra kort", () => {
     assert.match(ruta, /const RUTNAT = 12;/);
     assert.equal(12 % 2 + 12 % 3 + 12 % 4, 0);
-    assert.match(ruta, /const antal = helskarm && arSmal\(\) \? RUTNAT : SUGGESTION_COUNT;/);
-    assert.match(ruta, /const showing: Hit\[\] = rutnat \? \(isPopular \? popular : hits\)\.slice\(0, RUTNAT\) : iListan;/);
+    assert.match(ruta, /const varorFor = \(\) => \(helskarm && arSmal\(\) \? RUTNAT : bred \? DATOR_VAROR : SUGGESTION_COUNT\);/);
+    assert.match(ruta, /const antal = varorFor\(\);/);
+    assert.match(ruta, /const showing: Hit\[\] = rutnat \? \(isPopular \? popular : hits\)\.slice\(0, RUTNAT\) : bred \? \(isPopular \? popular : hits\)\.slice\(0, DATOR_VAROR\) : iListan;/);
     assert.match(css, /\.hsearch-mobile \.sugg \[role="listbox"\]\{display:grid;grid-template-columns:repeat\(2,minmax\(0,1fr\)\);gap:20px 10px;padding:0 16px\}/);
     assert.match(css, /@media\(min-width:600px\) and \(max-width:900px\)\{\s*\.hsearch-mobile \.sugg \[role="listbox"\],\.hsearch-mobile \.sugg-skelett\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)\}/);
     assert.match(css, /@media\(min-width:800px\) and \(max-width:900px\)\{\s*\.hsearch-mobile \.sugg \[role="listbox"\],\.hsearch-mobile \.sugg-skelett\{grid-template-columns:repeat\(4,minmax\(0,1fr\)\)\}/);
   });
 
-  it("datorns lista ber om sju och sökläget om tolv: båda är början på resultatsidans lista", () => {
+  it("listan ber om sju, datorns panel om åtta och sökläget om tolv: alla är början på resultatsidans lista", () => {
     // Det köpbara läggs först bland alla träffar och sedan klipps listan
     // (lib/sok-ordning.ts), så de sju är de tolvs första sju.
     // Bredden läses när sökningen görs, inte ur renderingen: sökläget kan
     // ställas tillbaka från en lyssnare som skapades med en annan bredd.
-    assert.match(ruta, /const antal = helskarm && arSmal\(\) \? RUTNAT : SUGGESTION_COUNT;/);
+    assert.match(ruta, /const varorFor = \(\) => \(helskarm && arSmal\(\) \? RUTNAT : bred \? DATOR_VAROR : SUGGESTION_COUNT\);/);
+    assert.match(ruta, /const antal = varorFor\(\);/);
+    assert.match(ruta, /setPopular\(inStockOnly\(idx\)\.slice\(0, varorFor\(\)\)\);/);
     assert.doesNotMatch(ruta, /const antal = rutnat \?/);
-    assert.doesNotMatch(ruta, /rankaForslagMedAntal\([^)]*RUTNAT/);
+    assert.doesNotMatch(ruta, /rankaForslagMedAntal\([^)]*(RUTNAT|DATOR_VAROR)/);
   });
 
   it("kortet: bild, och sedan namn, pris och slutsåld i den ordning de läses upp", () => {
     assert.match(ruta, /className=\{`sugg-kort\$\{i === active \? " active" : ""\}\$\{pavag === `\/produkt\/\$\{h\.s\}` \? " pavag" : ""\}`\}/);
-    assert.match(ruta, /<span className="sugg-kort-bild">\s+\{h\.i && <Image src=\{tightFillUrl\(h\.i, 600, 600\)\} alt="" fill sizes=\{RUTNAT_SIZES\} loading=\{hi < BILDER_DIREKT \|\| allaBilder \? "eager" : "lazy"\} \/>\}\s+<\/span>\s+<span className="sugg-kort-namn">\{highlight\(h\.n\)\}<\/span>\s+\{h\.p && <span className="sugg-kort-pris">\{h\.p\}<\/span>\}\s+\{h\.o && <span className="sugg-kort-slut">Slutsåld<\/span>\}/);
+    assert.match(ruta, /<span className="sugg-kort-bild">\s+\{h\.i && <Image src=\{tightFillUrl\(h\.i, 600, 600\)\} alt="" fill sizes=\{bred \? DATOR_SIZES : RUTNAT_SIZES\} loading=\{bred \|\| hi < BILDER_DIREKT \|\| allaBilder \? "eager" : "lazy"\} \/>\}\s+<\/span>\s+<span className="sugg-kort-namn">\{highlight\(h\.n\)\}<\/span>\s+\{h\.p && <span className="sugg-kort-pris">\{h\.p\}<\/span>\}\s+\{h\.o && <span className="sugg-kort-slut">Slutsåld<\/span>\}/);
     assert.match(css, /\.sugg-kort-bild\{position:relative;display:block;aspect-ratio:1;/);
   });
 
@@ -193,8 +197,8 @@ describe("varorna står i ett rutnät med stora bilder", () => {
     assert.equal(128 * 3, 384);
   });
 
-  it("kategorierna står som chips i sökläget, och som rader i datorns lista", () => {
-    assert.match(ruta, /const katRader = rutnat \? \[\] : kategorier;/);
+  it("kategorierna står som chips i sökläget, i datorns vänsterspalt och som rader i mobilmenyns lista", () => {
+    assert.match(ruta, /const katRader = rutnat \|\| bred \? \[\] : kategorier;/);
     assert.match(ruta, /const rader = katRader\.length \+ showing\.length;/);
     assert.match(ruta, /\{rutnat && kategorier\.map\(\(k\) => \(\s+<a key=\{k\.slug\} href=\{`\/kategori\/\$\{k\.slug\}`\} className=\{`sugg-chip sugg-chip-kat\$\{pavag === `\/kategori\/\$\{k\.slug\}` \? " pavag" : ""\}`\}/);
     assert.match(ruta, /\{\(visaForslag \|\| \(rutnat && kategorier\.length > 0\)\) && \(/);
@@ -260,7 +264,8 @@ describe("☠️ trycket på en vara går direkt till varan, inte via sidan unde
     // Kortet i sökläget: fingret, och musen (en surfplatta med mus). Raden i datorns lista: pekaren.
     assert.match(ruta, /onTouchStart=\{\(\) => forhamta\(`\/produkt\/\$\{h\.s\}`\)\}\s+onPointerEnter=\{\(e\) => \{ if \(e\.pointerType === "mouse"\) forhamta\(`\/produkt\/\$\{h\.s\}`\); \}\}/);
     assert.match(ruta, /onPointerEnter=\{\(\) => forhamta\(`\/produkt\/\$\{h\.s\}`\)\}\s+onTouchStart=\{\(\) => forhamta\(`\/produkt\/\$\{h\.s\}`\)\}/);
-    assert.equal(ruta.split("forhamta(`/kategori/${k.slug}`)").length - 1, 3);
+    // Kategorin: söklägets chip (fingret), listans rad (pekaren och fingret) och datorns vänsterspalt (pekaren).
+    assert.equal(ruta.split("forhamta(`/kategori/${k.slug}`)").length - 1, 4);
   });
 
   it("det tryckta kortet syns som tryckt medan sidan hämtas, och resten tonas ner", () => {

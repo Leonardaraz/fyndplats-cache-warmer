@@ -1,0 +1,166 @@
+[
+ {
+  "ut": "public/blog-elkamin-3d.jpg",
+  "typ": "omslag",
+  "etikett": "KÖPGUIDE 2026",
+  "rubrik": "Elkamin",
+  "accent": "så väljer du rätt",
+  "form": 1.0,
+  "brickor": [
+   {
+    "x": 640,
+    "y": 820,
+    "storlek": 260,
+    "z": -60,
+    "ry": 16,
+    "bild": "https://static.wixstatic.com/media/b379ce_f112848dccf2475db83d28832d49ecaa~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 900,
+    "y": 845,
+    "storlek": 300,
+    "z": 30,
+    "ry": 0,
+    "bild": "https://static.wixstatic.com/media/b379ce_afe1a6b6ebdb47359f385d590dfad351~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 1160,
+    "y": 820,
+    "storlek": 260,
+    "z": -60,
+    "ry": -16,
+    "bild": "https://static.wixstatic.com/media/b379ce_d9785b3e15f64f7c8e09b0d8ad513fef~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   }
+  ]
+ },
+ {
+  "ut": "public/blog-elkamin-snabbval.webp",
+  "typ": "val",
+  "etikett": "SNABBVALET",
+  "rubrik": "Tre elkaminer som passar",
+  "accent": "de flesta hem",
+  "form": 1.0,
+  "skyltTop": 965,
+  "brickor": [
+   {
+    "x": 250,
+    "y": 810,
+    "storlek": 300,
+    "z": -40,
+    "ry": 12,
+    "marke": "TUNNAST",
+    "namn": "Ultratunn elkamin 92 cm",
+    "fakta": "8,3 cm djup",
+    "bild": "https://static.wixstatic.com/media/b379ce_f112848dccf2475db83d28832d49ecaa~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 600,
+    "y": 835,
+    "storlek": 335,
+    "z": 20,
+    "ry": 0,
+    "marke": "KLASSISK",
+    "namn": "Elkamin med mantel",
+    "fakta": "Glas på tre sidor",
+    "bild": "https://static.wixstatic.com/media/b379ce_afe1a6b6ebdb47359f385d590dfad351~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 950,
+    "y": 810,
+    "storlek": 300,
+    "z": -40,
+    "ry": -12,
+    "marke": "TV OCH ELD",
+    "namn": "TV-bänk med elkamin",
+    "fakta": "Kristaller i 12 färger",
+    "bild": "https://static.wixstatic.com/media/b379ce_d9785b3e15f64f7c8e09b0d8ad513fef~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   }
+  ]
+ },
+ {
+  "ut": "public/blog-elkamin-djup.webp",
+  "typ": "steg",
+  "etikett": "DJUP FRÅN VÄGGEN",
+  "rubrik": "Så mycket golv",
+  "accent": "tar kaminen",
+  "pelare": [
+   {
+    "x": 250,
+    "y": 985,
+    "hojd": 130,
+    "bredd": 270,
+    "form": 1.0,
+    "varde": "8,3 cm",
+    "vardeStorlek": 56,
+    "rad": "Väggkamin,<br>på eller i väggen",
+    "bild": "https://static.wixstatic.com/media/b379ce_f112848dccf2475db83d28832d49ecaa~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 600,
+    "y": 985,
+    "hojd": 190,
+    "bredd": 280,
+    "form": 1.0,
+    "varde": "22 cm",
+    "vardeStorlek": 60,
+    "rad": "Smal omramning,<br>mot väggen",
+    "bild": "https://static.wixstatic.com/media/b379ce_598bf51a0e0f4902abd30ab2237282ec~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 950,
+    "y": 985,
+    "hojd": 250,
+    "bredd": 270,
+    "form": 1.0,
+    "varde": "30 cm",
+    "vardeStorlek": 60,
+    "rad": "Klassisk omramning,<br>som en spis",
+    "bild": "https://static.wixstatic.com/media/b379ce_1ff2cf33445a47628bf6b10fdd2776cc~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   }
+  ]
+ },
+ {
+  "ut": "public/blog-elkamin-lagan.webp",
+  "typ": "val",
+  "etikett": "LÅGAN",
+  "rubrik": "Tre sätt",
+  "accent": "att se elden",
+  "form": 1.0,
+  "skyltTop": 965,
+  "brickor": [
+   {
+    "x": 250,
+    "y": 810,
+    "storlek": 300,
+    "z": -40,
+    "ry": 12,
+    "marke": "GLAS PÅ TRE SIDOR",
+    "namn": "Panoramakamin",
+    "fakta": "127 cm, glas på tre sidor",
+    "bild": "https://static.wixstatic.com/media/b379ce_f74b58fd00eb44f48d5d1233a550f170~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 600,
+    "y": 835,
+    "storlek": 335,
+    "z": 20,
+    "ry": 0,
+    "marke": "KRISTALLBÄDD",
+    "namn": "TV-bänk med eld",
+    "fakta": "Kristaller i 12 färger",
+    "bild": "https://static.wixstatic.com/media/b379ce_d9785b3e15f64f7c8e09b0d8ad513fef~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 950,
+    "y": 810,
+    "storlek": 300,
+    "z": -40,
+    "ry": -12,
+    "marke": "KAMINSTIL",
+    "namn": "Spröjsad elkamin",
+    "fakta": "39 cm bred, i kaminstil",
+    "bild": "https://static.wixstatic.com/media/b379ce_3947b936b2c14dbcb3362f8868ba15c2~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   }
+  ]
+ }
+]

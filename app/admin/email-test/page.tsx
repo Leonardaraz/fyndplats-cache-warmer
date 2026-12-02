@@ -19,9 +19,6 @@ const TEMPLATES: { key: string; label: string; note?: string }[] = [
   { key: "withdrawal-receipt-utan-adress", label: "Mottagningskvitto, utan returadress", note: "/api/angra" },
   { key: "newsletter-welcome", label: "Nyhetsbrev-välkomst", note: "/api/newsletter-signup" },
   { key: "abandoned-cart-1", label: "Övergiven kundvagn – 1h", note: "poller+sender" },
-  { key: "abandoned-cart-2", label: "Övergiven kundvagn – 24h", note: "poller+sender" },
-  { key: "abandoned-cart-3", label: "Övergiven kundvagn – 72h (5% kod)", note: "poller+sender" },
-  { key: "abandoned-cart-3-no-code", label: "Övergiven kundvagn – 72h (utan kod)", note: "poller+sender" },
 ];
 
 type Result = { template: string; ok: boolean; resendId?: string; error?: string };

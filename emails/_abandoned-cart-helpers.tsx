@@ -1,5 +1,7 @@
 // emails/_abandoned-cart-helpers.tsx
-// Shared helpers for the 4 abandoned-cart templates (1h, 24h, 72h-code, 72h-no-code).
+// Helpers for the abandoned-cart reminder (emails/abandoned-cart-1.tsx). The 24h
+// and 72h templates (free shipping, 5 % code, no-code) were removed 2026-12-01;
+// the layout keeps its optional banner.
 //
 // These now build on the SAME brand shell as every transactional/lifecycle email
 // (emails/_layout.tsx → EmailShell): the white email-logo on the dark header bar,

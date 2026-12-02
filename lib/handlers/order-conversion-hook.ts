@@ -1,8 +1,8 @@
 // lib/handlers/order-conversion-hook.ts
 // Called from the existing order_created handler (Phase 2) so that an abandoned cart
-// that converts to a real order has its pending sends cancelled and its discount code
-// revoked. Also seeds used_addresses so the shipping address / phone are remembered as
-// "known returning" customers for future flows.
+// that converts to a real order never gets its reminder, and a discount code it still
+// carries from before 2026-12-01 is revoked. (The address registry that protected the
+// old 5 % code is gone with the code; see lib/abandoned-cart.ts.)
 //
 // IMPORTANT — wiring: in app/api/wix-webhook/route.ts, inside the existing
 // case 'order_created' (or wherever the order_created branch lives), add:
