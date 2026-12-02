@@ -1,0 +1,3 @@
+727726e8 3 5 samma bild från samma vinkel, position 5 stryks med Bilder bort efter skrivningen
+84ab1cec 5 6 spegelvänd kopia av samma bild, position 6 stryks med Bilder bort efter skrivningen
+ce3d8152 3 4 samma uppställning av pumpen från samma vinkel, foto 3 har också fettsprutan och tillbehören bredvid, position 4 stryks med Bilder bort efter skrivningen

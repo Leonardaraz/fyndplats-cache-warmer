@@ -1,0 +1,20 @@
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+ce3d8152 500 säljbilden v02 anger fast grease output (500~740g/min), ingen omräkning
+ce3d8152 180 säljbilden v04 anger Max 180Mpa vid slangens arbetstryck, ingen omräkning
+ce3d8152 348 säljbilden v07 anger Φ279 x 348 x 0.7 mm, utkastets text anger 345
+727726e8 16 000 säljbilderna v02 och v07 anger 16000 lbs / 7.3 T arbetsbelastning
+727726e8 7 257 16 000 lb × 0,4536 = 7 257,6 kg, avrundat nedåt till hela kg
+727726e8 5,3 säljbilden v07 anger Product Weight 5.3 lbs / 2.4 kg
+727726e8 10 räknat på fotona: skivan har tio runda hål
+6f679967 120 säljbilden v02 anger Automatically release pressure when it exceeds 120 PSI, ingen omräkning
+6f679967 6 säljbilden v02 anger 6 - 25 CFM Air Consumption, ingen omräkning
+6f679967 25 säljbilden v02 anger 6 - 25 CFM Air Consumption, ingen omräkning
+6f679967 2,0 säljbilden v05 anger 3/32 tum (2.0mm), ingen omräkning
+6f679967 2,5 säljbilden v05 anger 7/64 tum (2.5mm), ingen omräkning
+6f679967 3,0 säljbilden v05 anger 1/8 tum (3.0mm), ingen omräkning
+6f679967 3,5 säljbilden v05 anger 9/64 tum (3.5mm), ingen omräkning
+6f679967 8 säljbilden v06 anger 8FT ULTRA-LONG HOSE och 8.0ft (2.45m), ingen omräkning
+6f679967 2,45 säljbilden v06 anger 8.0ft (2.45m), ingen omräkning
+6f679967 39,9 säljbilden v07 anger Product Weight 39.9 lbs / 18.12 kg
+6f679967 4 räknat på foto 3 och säljbilden v05: fyra munstycken, och titeln anger 4 munstycken

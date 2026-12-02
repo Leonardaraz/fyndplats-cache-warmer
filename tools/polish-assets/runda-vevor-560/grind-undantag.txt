@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py fettpumpens, etiketteringsmaskinens, ryckblockets, sandblästrarens och mobilskåpets mått står som tal ur specifikationsraderna i källans ordning (Produktstorlek, Produktmått), utan axelord, eftersom källans rader inte har några axelord; sidorna skriver inga axelord för de måtten, så ingen axel påstås utan stöd
