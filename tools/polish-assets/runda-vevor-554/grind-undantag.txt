@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py spishällens, duschkranventilens och sågbladsslipens mått står som tal ur specifikationsraderna i källans ordning, utan axelord där källan inte har några; sågbladsslipens längd, djup och höjd, degblandarens bredd, djup och höjd och skålens diameter och höjd samt takfläktens diameter och höjd är de axelord som måttbilderna själva ritar med pilar, och spishällens och duschkranventilens sidor skriver inga axelord för sina mått, så ingen axel påstås utan stöd
