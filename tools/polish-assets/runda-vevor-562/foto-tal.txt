@@ -1,7 +1,5 @@
 # Form: <kort> <tal> <vad som lästes av eller räknades>
 # Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
-acf39e32 24,0 säljbilden v07 anger Net Weight 24.0 lbs / 10.9 kg
-acf39e32 5 säljbilden v04 anger Base Thickness 5mm
 c4bb8cb4 95 säljbilden v07 anger Product Dimension 14.41 x 10.39 x 3.74 in / 366 x 264 x 95 mm
 c4bb8cb4 3,74 säljbilden v07 anger djupet 3.74 in / 95 mm
 c4bb8cb4 4,7 säljbilden v07 anger Item Weight 10.36 lbs / 4.7 kg

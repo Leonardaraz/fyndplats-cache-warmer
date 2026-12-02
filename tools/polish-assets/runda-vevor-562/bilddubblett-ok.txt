@@ -1,2 +1,1 @@
-acf39e32 1 6 spegelvänd kopia av samma bild (domkraften med handtagsarmen åt vänster, bara vänd i sidled), position 6 stryks med Bilder bort efter skrivningen
 79cea45f 1 6 samma bild byte för byte (0,000 rakt), position 6 stryks med Bilder bort efter skrivningen
