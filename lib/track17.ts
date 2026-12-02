@@ -53,6 +53,54 @@ export interface CarrierHint {
 const POSTNORD_SE: CarrierHint = { key: 19241, name: "PostNord Sweden" };
 const DPD: CarrierHint = { key: 100007, name: "DPD" };
 const PPL_CZ: CarrierHint = { key: 100176, name: "PPL CZ" };
+const GLS: CarrierHint = { key: 100005, name: "GLS" };
+const UPS: CarrierHint = { key: 100002, name: "UPS" };
+
+/**
+ * Budet som står på sändningen i Wix (maskerat, lib/carrier-mask
+ * maskCarrierOrUndefined) → 17TRACK-nyckel. Nycklarna står i 17TRACK:s
+ * officiella lista (apicarrier.all.json, läst 2026-12-02). Bara bud med en
+ * entydig nyckel: DHL har flera (DHL Paket 7041, DHL Express 100001, DHL
+ * 101266), och de numren känner 17TRACK igen själv.
+ *
+ * ☠️ Varför (2026-12-02): ett GLS-paket med 11 siffror (VEVOR, order #10340)
+ * registrerades som PPL CZ, för 17TRACK kände inte igen numret och
+ * formgissningen nedan säger PPL för 11 siffror. Det stod GLS i Wix hela
+ * tiden. Budet i Wix väger därför tyngre än formen.
+ */
+const BUD_HINT: ReadonlyArray<[string, CarrierHint]> = [
+  ["gls", GLS],
+  ["ppl", PPL_CZ],
+  ["dpd", DPD],
+  ["ups", UPS],
+  ["postnord", POSTNORD_SE],
+];
+
+/** 17TRACK-nyckeln för budet i Wix, eller null när budet saknas eller är tvetydigt. */
+export function hintForBud(bud: string | null | undefined): CarrierHint | null {
+  const namn = (bud || "").trim().toLowerCase();
+  if (!namn) return null;
+  return BUD_HINT.find(([b]) => b === namn)?.[1] ?? null;
+}
+
+/**
+ * Registrerar numret direkt hos budets transportör, utan 17TRACK:s egen
+ * gissning först. Bara när budet är bekräftat: /api/track anropar den när GLS
+ * egen spårning hittade paketet med numret och mottagarens postnummer, men
+ * 17TRACK hade det hos någon annan (order #10340 låg hos PPL). Redan
+ * registrerat hos budet är tyst. Kastar aldrig.
+ */
+export async function registerHosBud(trackingNumber: string, bud: string): Promise<void> {
+  const apiKey = process.env.TRACK17_API_KEY;
+  const hint = hintForBud(bud);
+  if (!apiKey || !trackingNumber || !hint) return;
+  const code = await registerAttempt(trackingNumber, null, apiKey, hint.key);
+  if (code === null) {
+    console.log(`[track17] register ${trackingNumber}: registrerad hos ${hint.name} (${hint.key}), bekräftad av transportörens egen spårning`);
+  } else if (code !== ERR_ALREADY_REGISTERED) {
+    console.warn(`[track17] register ${trackingNumber}: ${hint.name} avvisade numret (kod ${code})`);
+  }
+}
 
 /** Mönster → carrier. FÖRSTA träff vinner — specifika mönster först. */
 const CARRIER_PATTERNS: Array<[RegExp, CarrierHint]> = [
@@ -85,12 +133,11 @@ const CARRIER_PATTERNS: Array<[RegExp, CarrierHint]> = [
   // PPL (tjeckiska Professional Parcel Logistic, DHL-gruppen): 11 siffror.
   // Ett riktigt VEVOR-paket 2026-11-07: PPL:s egen spårning hittade numret,
   // men 17TRACK vägrade registrera det utan carrier (-18019903), så ingen push
-  // fyrade. Sist, för det är det bredaste mönstret. 11 siffror kan också vara
-  // ett GLS-nummer (lib/gls-track.ts), men hinten används bara när 17TRACK
-  // själv inte kunde avgöra carriern: ett nummer som 17TRACK känner igen
-  // berörs inte, och ett GLS-nummer som det inte känner igen fick ingen push
-  // förut heller. Pushen mejlar bara vid "ute för leverans" och "levererat"
-  // (lib/delivery-status.ts), så en felgissning mejlar aldrig kunden.
+  // fyrade. Sist, för det är det bredaste mönstret. ☠️ 11 siffror kan också
+  // vara ett GLS-nummer (lib/gls-track.ts), och det hände: VEVOR-ordern #10340
+  // registrerades som PPL 2026-12-02. Budet i Wix (hintForBud) går därför före
+  // formen, och formen gäller bara när budet saknas, som när en kund frågar
+  // /sparning om ett nummer som aldrig registrerats.
   [/^\d{11}$/, PPL_CZ],
 ];
 
@@ -212,8 +259,16 @@ async function registerAttempt(
  * 17TRACK nycklar på nummer och transportör (lib/track17-registreringar), och
  * /api/track läser raden som har händelserna. Avvisar 17TRACK PostNord provas
  * den vanliga vägen, som förut.
+ *
+ * `bud` är budet som står på sändningen i Wix (maskerat, t.ex. "GLS"). Känner
+ * 17TRACK inte igen numret går budet före formgissningen (hintForBud), så att
+ * ett GLS-paket med 11 siffror inte registreras som PPL (order #10340).
  */
-export async function registerWith17Track(trackingNumber: string, orderId?: string | null): Promise<void> {
+export async function registerWith17Track(
+  trackingNumber: string,
+  orderId?: string | null,
+  bud?: string | null,
+): Promise<void> {
   const apiKey = process.env.TRACK17_API_KEY;
   if (!apiKey || !trackingNumber) return;
 
@@ -228,19 +283,21 @@ export async function registerWith17Track(trackingNumber: string, orderId?: stri
   if (code === null || code === ERR_ALREADY_REGISTERED) return;
 
   if (code === ERR_CARRIER_UNDETECTED) {
-    const hint = detect17TrackCarrier(trackingNumber);
+    const franBud = hintForBud(bud);
+    const hint = franBud ?? detect17TrackCarrier(trackingNumber);
     if (!hint) {
       console.warn(`[track17] register ${trackingNumber}: carrier odetekterad, inget format-mönster matchar — ingen push för detta paket`);
       return;
     }
-    if (postnord) {
+    if (postnord && hint.key === POSTNORD_SE.key) {
       // Hinten är PostNord, och PostNord avvisade numret nyss.
       console.warn(`[track17] register ${trackingNumber}: carrier odetekterad och PostNord avvisad — ingen push för detta paket`);
       return;
     }
     const retryCode = await registerAttempt(trackingNumber, orderId, apiKey, hint.key);
     if (retryCode === null || retryCode === ERR_ALREADY_REGISTERED) {
-      console.log(`[track17] register ${trackingNumber}: registrerad med carrier-hint ${hint.name} (${hint.key})`);
+      const kalla = franBud ? "budet i Wix" : "numrets form";
+      console.log(`[track17] register ${trackingNumber}: registrerad med carrier-hint ${hint.name} (${hint.key}) ur ${kalla}`);
     } else {
       console.warn(`[track17] register ${trackingNumber}: hint ${hint.name} avvisades också (kod ${retryCode})`);
     }

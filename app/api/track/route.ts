@@ -21,7 +21,7 @@
 // Env-krav (i Vercel project settings → Environment Variables):
 //   TRACK17_API_KEY  — API-key från https://api.17track.net/
 
-import { NextResponse, type NextRequest } from "next/server";
+import { NextResponse, after, type NextRequest } from "next/server";
 import {
   matchPhrase, matchPhraseForStage, NOTISFRASER, statusUtanNotis, svLocation, svCountry, svenskVaggklocka, dedupeEvents, tidForHandelse,
   rimligTid, rattaPlatser, orderEventsNewestFirst, textUtanFras, loggtext,
@@ -32,7 +32,7 @@ import { fetchAliExpressEvents, fmtEtaSv } from "@/lib/ae-source";
 import { fetchGlsSparning } from "@/lib/gls-source";
 import { liknarGlsNummer, type GlsSparning } from "@/lib/gls-track";
 import { dsvLed, sistaLedInfoFor, transportorLankar } from "@/lib/sista-led";
-import { POSTNORD_SE_NYCKEL, postnordForm, registerWith17Track } from "@/lib/track17";
+import { POSTNORD_SE_NYCKEL, postnordForm, registerHosBud, registerWith17Track } from "@/lib/track17";
 import { bastForst, sammanfoga } from "@/lib/track17-registreringar";
 
 export const runtime = "nodejs";
@@ -533,6 +533,17 @@ export async function GET(req: NextRequest) {
     );
     const body = gls ? buildGlsBody(tn, gls, eta) : null;
     if (body && body.events.length > 0 && body.events.length >= (ti17 ? allEventsOf(ti17).length : 0)) {
+      // ☠️ GLS egen spårning har bekräftat paketet (numret och mottagarens
+      // postnummer). Har 17TRACK det hos någon annan läggs GLS till efter
+      // svaret, så att pushen följer GLS: order #10340 registrerades som PPL
+      // 2026-12-02 (lib/track17 hintForBud). Redan hos GLS är tyst.
+      if (maskCarrier(leverantor17) !== "GLS") {
+        try {
+          after(() => registerHosBud(tn, "GLS"));
+        } catch {
+          // Utan after() blir det ingen registrering, men svaret går som förut.
+        }
+      }
       cacheSet(tn, body, 200);
       return NextResponse.json(body, { status: 200 });
     }

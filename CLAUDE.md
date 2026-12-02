@@ -559,6 +559,46 @@ PostNords händelser, eller 202 med en loggrad som säger vilka transportörer
 17TRACK har numret hos. Har 17TRACK numret hos PostNord men ändå inga händelser
 ligger felet i 17TRACK:s hämtning från PostNord, och då hjälper inte detta.
 
+### ☠️ Och ett GLS-paket registrerades som PPL (VEVOR #10340, auditen 2026-12-02)
+
+Leonard bad om en audit av de senaste VEVOR-ordrarna. De tre nyaste var inte
+skickade, så de sju senaste skickade provades på www /api/track: sex visade
+händelser och #10322 (UPS) svarade 202 utan en enda (numret har rätt
+kontrollsiffra; vad 17TRACK har syns i loggraden ovan efter deployen).
+
+Under auditen syntes felet i loggen: GLS-paketet i #10340, 11 siffror,
+registrerades vid utskicket som **PPL CZ** (`[track17] register …:
+registrerad med carrier-hint PPL CZ`). 17TRACK kände inte igen numret, och
+formgissningen säger PPL för 11 siffror. Det stod GLS i Wix hela tiden.
+/sparning visade ändå rätt, för GLS egen spårning tar över (lib/gls-source),
+men 17TRACK följde PPL, så leveransmejlen hade aldrig kommit.
+
+Ändringen:
+
+- **Budet i Wix går före formen** (`hintForBud` i `lib/track17.ts`). När
+  17TRACK inte känner igen numret registreras det hos budets transportör:
+  GLS 100005, PPL 100176, DPD 100007, UPS 100002, PostNord 19241. Nycklarna
+  står i 17TRACK:s officiella lista (apicarrier.all.json, läst 2026-12-02).
+  DHL har flera nycklar och lämnas åt 17TRACK. Känner 17TRACK igen numret rör
+  budet ingenting, och PostNords former går fortfarande först till PostNord.
+- **Webhooken skickar med budet** vid utskicket: fulfillment-vägen tar budet
+  på den sändning som bär numret (`budForNummer`), order_shipped-vägen
+  `built.bud`.
+- **GLS bekräftad på /sparning registreras hos GLS.** Hittar GLS egen
+  spårning paketet (numret och mottagarens postnummer) men 17TRACK har det hos
+  någon annan, registreras GLS efter svaret (`registerHosBud` i `after()`). Det
+  rättar nummer som redan ligger fel, som #10340.
+- Följden: GLS-paket som 17TRACK inte känner igen, också med 12 siffror (som
+  förut inte fick någon hint alls), registreras nu hos GLS och får
+  leveransmejlen som andra paket.
+
+Proven: `lib/track17-bud.test.ts` (10). Fyra avsiktliga fel (budet efter
+formen, webhooken utan bud, ingen GLS-registrering på /sparning, fel
+GLS-nyckel) fäller proven.
+
+**Kvittot efter deployen:** en fråga på /sparning om #10340 ska ge loggraden
+`registrerad hos GLS (100005), bekräftad av transportörens egen spårning`.
+
 ## Grannlänkar och korta stycken: Semrush-kategorin AI Search (2026-11-11)
 
 Semrush kategori "AI Search" har bara notiser. Två av dem hade fynd, och båda
