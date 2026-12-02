@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py keramikskivans mått står som ett enda diametertal ur specifikationen (aluminiumskivan 28 cm) och induktionshällens, glassmaskinens, avfallskvarnens och skrivbordsramens mått står som tal ur specifikationsraderna och måttbilderna i källans ordning, utan axelord där källan inte har några, så ingen axel påstås utan stöd
