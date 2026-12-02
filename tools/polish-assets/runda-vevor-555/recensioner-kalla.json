@@ -1,0 +1,98 @@
+{
+  "6c205e4d": {
+    "productId": "6c205e4d-8ba9-4b40-bc68-a677b7b7d8f4",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "e8bfdd9c": {
+    "productId": "e8bfdd9c-6c3b-4222-af55-7bbaccd13ea3",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 7,
+    "attBesluta": []
+  },
+  "7a2d1a2f": {
+    "productId": "7a2d1a2f-f054-4734-9545-9077a89fb931",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "fd7bf266": {
+    "productId": "fd7bf266-82a2-42e7-ae13-c88975bec24a",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-10p7iy4",
+        "betyg": 5,
+        "datum": "2026-10-25",
+        "foton": 0,
+        "text": "Akkurat som beskrevet fungere helt fint godt kjøp."
+      }
+    ]
+  },
+  "a46141c8": {
+    "productId": "a46141c8-e187-4881-98bb-dc39e7d69fd1",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-vak9xo",
+        "betyg": 5,
+        "datum": "2025-05-04",
+        "foton": 0,
+        "text": "Versatile and easy to put together, get organized with this shoe holder!"
+      },
+      {
+        "id": "gen-10bicf8",
+        "betyg": 5,
+        "datum": "2025-04-29",
+        "foton": 0,
+        "text": "Really Good item If You Want To See Your Spaces organize, you can put every kind of shoes here including boots, looks really nice and minimalistic"
+      },
+      {
+        "id": "gen-oc1si9",
+        "betyg": 5,
+        "datum": "2025-04-05",
+        "foton": 0,
+        "text": "I love it. I was able to assemble it by myself. It can fit 6 pairs per shelf but maybe summer shoes and not so much bulky shoes. You can remove the middle partition on each shelf to fit big shoes/boots. It’s perfect for small spaces and looks so clean. 10/10 will recommend"
+      },
+      {
+        "id": "gen-1jvodip",
+        "betyg": 5,
+        "datum": "2025-04-05",
+        "foton": 0,
+        "text": "The package arrived safely and clean, everything good, easily assembled."
+      },
+      {
+        "id": "gen-g29psz",
+        "betyg": 5,
+        "datum": "2023-12-01",
+        "foton": 2,
+        "text": "NO POWER TOOLS FOR ASSEMBLY - Only use hand tools. Assembling for me was slow but I took my time. It looks fantastic and works great! I'm 71 and it took me a little over 3 hours to assemble. It fits perfectly in my travel trailer. Highly recommend. NOTE: NO POWER TOOLS - ONLY HAND TOOLS."
+      },
+      {
+        "id": "gen-ly4u15",
+        "betyg": 4,
+        "datum": "2025-04-05",
+        "foton": 0,
+        "text": "Smaller than I thought and don’t hold as many shoes as stated but cute and tidy"
+      }
+    ]
+  }
+}
