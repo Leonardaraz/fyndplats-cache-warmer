@@ -284,6 +284,20 @@ mejlet och `/admin/dashboard`. I dag larmar bara ej återhämtade kundvagnar.
 Lagersiffrorna står kvar i statusraden. Lägg inte tillbaka en varning som är
 sann varje dag: ett larm som alltid fyrar lär mottagaren att sluta läsa.
 
+## ☠️ Morgonmejlet skickas inte längre (Leonard 2026-12-02)
+
+Leonard 2026-12-02 om "God morgon"-mejlet (08:00) och motorns morgonkoll
+(05:45): *"vi behöver det inte"*. Cronen `/api/cron/morning-email` är borttagen
+ur `vercel.json`. Rutten, `lib/dashboard-email.ts` och knappen **Skicka
+morgonmail nu** i `/admin/dashboard` står kvar, så mejlet går att få på
+begäran. Mejlets enda varning gällde ej återhämtade kundvagnar, och siffrorna
+står kvar i `/admin/dashboard`. `lib/morgonmejl.test.ts` fäller om cronen kommer
+tillbaka.
+
+Motorns morgonkoll (`/api/cron/order-guard` på `main`) kör fortfarande varje
+morgon men mejlar bara på begäran. Följderna står i motorns
+`docs/claude/39-orderpipelinen.md`.
+
 ## Länkar som bara renderas vid hovring finns inte för Google (2026-09-24)
 
 Mega-menyn renderade bara den hovrade panelen. Googlebot hovrar och klickar

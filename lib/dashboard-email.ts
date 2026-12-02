@@ -1,7 +1,9 @@
 // lib/dashboard-email.ts
 // Renderar morgonmejlet (tl;dr av dashboarden) från DashboardData. Inga charts —
 // 7-dagars trend visas som ren ASCII-sparkline (▁▂▃▄▅▆▇█) som renderar i alla
-// mejlklienter. Skickas ALLTID, även när allt är 0, så Leonard vet att cronet kör.
+// mejlklienter. Skickas bara på begäran sedan 2026-12-02 (knappen i
+// /admin/dashboard); det dagliga schemat är borttaget, se
+// app/api/cron/morning-email/route.ts.
 
 import { sek, type DashboardData } from "./dashboard";
 

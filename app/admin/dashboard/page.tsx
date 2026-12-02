@@ -267,7 +267,7 @@ export default async function DashboardPage() {
       {!newsletter.available && <Note>Nyhetsbrev: {newsletter.note}</Note>}
 
       <p style={{ marginTop: 40, fontSize: 12, color: COLORS.muted }}>
-        Order-källa: <code>{orders.source}</code>. Daglig kopia kl 08:00 (svensk sommartid) via /api/cron/morning-email.
+        Order-källa: <code>{orders.source}</code>. Morgonmejlet skickas inte längre automatiskt (sedan 2026-12-02); knappen Skicka morgonmail nu skickar det på begäran.
       </p>
     </section>
   );
