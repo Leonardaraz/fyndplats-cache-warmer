@@ -1,0 +1,63 @@
+{
+  "5138d151": {
+    "productId": "5138d151-c28c-46d3-94dd-c4276166a9b3",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "7d62c3f6": {
+    "productId": "7d62c3f6-d01d-4fef-8ac6-786d2ec3bac5",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "348607bf": {
+    "productId": "348607bf-958a-44b3-9eb7-496d7eb239df",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "87ffcfb1": {
+    "productId": "87ffcfb1-25c0-43f3-baf8-d51fd874c2ea",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-10nrida",
+        "betyg": 5,
+        "datum": "2026-10-03",
+        "foton": 0,
+        "text": "This helped make the softest meatballs. It mixes evenly without the hard outcome of hand mixing."
+      }
+    ]
+  },
+  "f7fd547f": {
+    "productId": "f7fd547f-6b77-43f3-a0ce-a09ad4612537",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-8u57s",
+        "betyg": 5,
+        "datum": "2026-01-18",
+        "foton": 0,
+        "text": "This white wheeled shoe rack has been such a lifesaver for my messy hallway! The wheels glide really smoothly across the floor, it holds all the family’s shoes with plenty of room to spare, and it’s really sturdy too. The white finish looks lovely with my decor and it’s made the whole space so much neater."
+      }
+    ]
+  }
+}
