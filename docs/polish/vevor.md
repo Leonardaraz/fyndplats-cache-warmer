@@ -175,6 +175,13 @@ Planen visade 0 att rätta 2026-10-31.
   ger hög korrelation hur man än vrider den. Se varje listad rad med ögonen. Efter strykningen
   höll hörnskydden bara fyra olika rena bilder (position 1 är dessutom ett montage), och de hålls
   (se (86) i *Öppet för Leonard* i (szzj)).
+- **Fil-id:t som stryks efter skrivningen läser du ur `bilder.tsv`, aldrig ur en plats i `nyttolast-media.json`** *(runda 562,
+  `FLAGGADE-VEVOR.md` (szzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz), *Verktyg och fällor* (1))*. Nyttolasten är omsorterad: `bygg-media.py`
+  lägger källposition 3 sist (och positioner i `ordning-sist.txt` efter den), så plats 6 är inte säkert utkastets foto 6.
+  På växthuset var plats 6 foto 3 (timern), och dubbletten på plats 5 blev kvar när `bilder-bort.yml` tog bort fel bild; torren
+  (*galleri 6 till 5, plats 6, 0 hinder*) kan inte se det. Slå upp källpositionen i `bilder.tsv`, kontrollera att filnamnet i Media
+  Manager slutar på samma nummer (`site-media/v1/files/<id>`), och läs återläsningens `bildordningen skiljer` som ett fel. Rättas
+  med `polish-bilder.yml` och en bildplan med den rätta listan (`bygg-bildplan.py`): filen finns kvar i Media Manager.
 - **Tvillingkontrollen hämtar publicerade sidor en i taget** *(runda 293)*. Fem `twin16.py` i
   parallell gav 403 från butiken och "0 bilder" för sex av sexton adresser. En tom träff är
   inget kvitto: kör om de adresser som gav noll, en och en, och kontrollera att antalet bilder
