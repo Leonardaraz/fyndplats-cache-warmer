@@ -388,6 +388,8 @@ den förra, hela sidan och försöker igen vid nästa besök.
 - **Produktsidan, sidhuvudet, varukorgen och kontot läser `getProducts()` som
   förut.** Produktsidan läser sin vara direkt ur Wix och ska gå att köpa från
   också när katalogen i minnet är reservlistan. Där gäller `kortLivslangd()`.
+  Men produktsidan säger aldrig att en vara inte finns när Wix inte svarade:
+  se nästa avsnitt.
   Startsidan, `/butik` och `/alla-produkter` läser `getCollections()` som
   förut: utan kategorier tappar de sina kategorirutor i fem minuter, men
   varorna står kvar och sidan går att indexera.
@@ -419,6 +421,60 @@ på porten, den nya servern dog på `EADDRINUSE`, och hämtningarna träffade de
 gamla. Varken `ss` (finns inte) eller `lsof` (ser ingenting) hittar lyssnaren i
 molnbehållaren. Läs porten ur `/proc/net/tcp`, och lita aldrig på ett prov vars
 serverlogg säger `EADDRINUSE`.
+
+## ☠️ Produktsidan säger aldrig 404 när Wix inte svarade (2026-12-02)
+
+**Mätt 2026-12-02.** Nattens bygge var ute 02:06:53 UTC. Strax efter kom en våg
+av besök på några hundra produktsidor, troligen en sökrobot (loggen visar inte
+vem). Produktsidorna förbyggs inte, så varje ny instans hämtade hela katalogen
+(92 anrop). Mellan 02:17:59 och 02:20:20 UTC svarade Wix 502, 504 (`deadline
+exceeded`) och 429.
+
+- 206 produktsidor loggade `[wix] getProduct failed` och svarade ur instansens
+  katalogkopia.
+- Där kopian var reservlistan (`products.json`, 452 varor) saknades varan. Sidan
+  svarade då 404 med `noindex`.
+- 37 sådana 404 sparades i cachen, fast varorna fanns. De läktes för hand
+  02:32–02:41 UTC: ett besök per sida bygger om en sparad 404 i bakgrunden, och
+  därefter svarade alla 206 med 200.
+
+**Regeln.** `getProduct()` minns om Wix-uppslaget kastade (`wixSvaradeInte`).
+Saknas varan då också i katalogkopian kastar den `ProduktenEjHamtad`
+(`lib/hel-katalog.ts`). Vi vet ju inte om varan finns.
+
+- En ombyggnad i bakgrunden som kastar behåller den förra sidan.
+- En första rendering blir ett 500 som inte sparas. Google läser 5xx som
+  tillfälligt.
+- Svarar Wix att varan inte finns blir det omdirigering eller 404 som förut.
+- Finns varan i katalogkopian byggs sidan på den som förut, med fem minuters
+  livslängd.
+- Startsidan läser `getProduct(p.slug).catch(() => undefined)` och klarar
+  felet. `lib/hel-katalog.test.ts` läser källtexten och fäller också ett nytt
+  anrop till `getProduct` någon annanstans.
+
+**Så syns det i drift.** `[produkt] <slug> byggs inte: Wix svarade inte …` i
+körloggen betyder att en produktsida avstod från att byggas. Den gamla sidan
+visas. En sida som aldrig byggts svarar i stället med Nexts enkla text
+"Internal Server Error" (inte `app/error.tsx`) tills Wix svarar igen.
+
+**Provat lokalt 2026-12-02** med `next start`, produktsidans livslängd sänkt
+till 20 sekunder bara i provet. Ett förladdat nät släppte igenom Wix-läsningar
+i läge `pass` och svarade 504 på varje Wix-anrop i läge `fail`. Allt annat nät
+var stängt, och inga skrivningar gick igenom.
+
+| Fall | Svar |
+|---|---|
+| Wix faller, varan saknas i reservlistan, sidan aldrig byggd | 500 två gånger i rad, inget sparat; 200 direkt när Wix svarar igen |
+| Wix faller, varan finns i reservlistan | 200, byggd på reservlistan |
+| Wix svarar att varan inte finns | 404 med `noindex`, som förut |
+| Sparad sida blir gammal på en ny instans medan Wix faller | den gamla sidan (200) tre gånger på 30 s, sedan ombyggd (HIT) när Wix svarade |
+
+Ett riktigt Wix-avbrott i produktionen är inte provat med spärren.
+
+**Inte löst: stormen själv.** Varje ny instans hämtar hela katalogen från Wix,
+och efter en deploy startar många på en gång. Menyn läser redan en färdig kopia
+(`sidhuvud-meny-production`). Samma sak för katalogen skulle ta bort stormen,
+men det är en större ändring som inte är gjord.
 
 ## Grannlänkar och korta stycken: Semrush-kategorin AI Search (2026-11-11)
 
