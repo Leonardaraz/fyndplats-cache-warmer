@@ -1,0 +1,5 @@
+7a2c2c51	position 3 är ett vanligt foto (maskinen snett framifrån med tre tejprullar och en utdragen bit tejp), inte en måttbild
+1c7b3d3c	position 3 är ett vanligt foto (samma foto som position 1, maskinen med öppen dörr, polletter och nycklar), inte en måttbild
+90096b95	position 3 är ett vanligt foto (stället med upphöjda siffror ovanför plattan), inte en måttbild
+fbb95bcf	position 3 är ett vanligt foto (brickan snett framifrån med öppet lock, samma foto som position 4), inte en måttbild
+9ee85c7b	position 3 är ett vanligt foto (de två rampenheterna snett från sidan med en liten bild av en pickup), inte en måttbild

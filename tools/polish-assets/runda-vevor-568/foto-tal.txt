@@ -1,0 +1,40 @@
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+7a2c2c51 1,57 säljbilden v07 anger Compatible Tape Width 1.57-3.94 in
+7a2c2c51 3,94 säljbilden v07 anger Compatible Tape Width 1.57-3.94 in
+7a2c2c51 280 säljbilden v07 anger 10.35 in / 280 mm
+7a2c2c51 19,33 säljbilden v07 anger 19.33 in / 491 mm
+7a2c2c51 10,87 säljbilden v07 anger 10.87 in / 276 mm
+7a2c2c51 10,35 säljbilden v07 anger 10.35 in / 280 mm
+7a2c2c51 360 säljbilden v04 anger shoe box 360 mm / 14.2 in
+7a2c2c51 60 säljbilden v05 visar rullar på 40mm, 60mm, 80mm och 100mm
+7a2c2c51 80 säljbilden v05 visar rullar på 40mm, 60mm, 80mm och 100mm
+7a2c2c51 15 etiketten på maskinen i foto 1 anger soaking for more than 15 minutes
+7a2c2c51 50 säljbilden v07 anger AC220V 50Hz (EU)
+1c7b3d3c 8 säljbilden v07 anger Screws x 8
+1c7b3d3c 19,09 säljbilden v07 anger 19.09 inches / 485 mm
+1c7b3d3c 12,6 säljbilden v07 anger 12.6 in / 320 mm
+1c7b3d3c 33,46 säljbilden v07 anger 33.46 in / 850 mm
+90096b95 499 titelns 1100 lbs omräknat till kg (1100 × 0,4536)
+90096b95 16 specifikationen anger 16,0 tum och säljbilden v03 anger Max Height 16 inch
+fbb95bcf 530 säljbilden v07 anger 20.9 in / 530 mm
+fbb95bcf 325 säljbilden v07 anger 12.8 in / 325 mm
+fbb95bcf 150 säljbilden v07 anger 5.9 in / 150 mm
+fbb95bcf 20,9 säljbilden v07 anger 20.9 in / 530 mm
+fbb95bcf 12,8 säljbilden v07 anger 12.8 in / 325 mm
+fbb95bcf 5,9 säljbilden v07 anger 5.9 in / 150 mm
+fbb95bcf 11 säljbilden v07 anger 2 x 4.4 in / 11 cm Serving Tongs
+fbb95bcf 4,4 säljbilden v07 anger 4.4 in / 11 cm Serving Tongs
+fbb95bcf 13 säljbilden v07 anger 6 x 5.2 in / 13 cm Forks
+fbb95bcf 5,2 säljbilden v07 anger 5.2 in / 13 cm Forks
+fbb95bcf 16 säljbilden v07 anger 6 x 6.3 in / 16 cm Spoons
+fbb95bcf 6,3 säljbilden v07 anger 6.3 in / 16 cm Spoons
+fbb95bcf 21,5 säljbilden v07 anger Item Dimensions 21.5 x 14.4 x 12.2 inch
+fbb95bcf 14,4 säljbilden v07 anger Item Dimensions 21.5 x 14.4 x 12.2 inch
+fbb95bcf 12,2 säljbilden v07 anger Item Dimensions 21.5 x 14.4 x 12.2 inch
+9ee85c7b 7,5 säljbilden v03 anger Min Height 7.5 in
+9ee85c7b 12,6 säljbilderna v03 och v07 anger Max Height 12.6 in / 320 mm
+9ee85c7b 36,61 säljbilden v07 anger 36.61 in / 930 mm
+9ee85c7b 13,98 säljbilden v07 anger 13.98 in / 355 mm
+9ee85c7b 8,66 säljbilden v07 anger Product Dimensions 36.61 x 13.98 x 8.66 inch
+9ee85c7b 3 säljbilden v07 anger 3 X 1/4-Inch European Couplers och 3 X 1/4-Inch American Couplers
