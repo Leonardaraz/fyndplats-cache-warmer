@@ -1,0 +1,26 @@
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+acf39e32 24,0 säljbilden v07 anger Net Weight 24.0 lbs / 10.9 kg
+acf39e32 5 säljbilden v04 anger Base Thickness 5mm
+c4bb8cb4 95 säljbilden v07 anger Product Dimension 14.41 x 10.39 x 3.74 in / 366 x 264 x 95 mm
+c4bb8cb4 3,74 säljbilden v07 anger djupet 3.74 in / 95 mm
+c4bb8cb4 4,7 säljbilden v07 anger Item Weight 10.36 lbs / 4.7 kg
+c4bb8cb4 10,36 säljbilden v07 anger Item Weight 10.36 lbs / 4.7 kg
+93277280 340 säljbilden v07 anger 13.4 inch / 340 mm
+93277280 13,4 säljbilden v07 anger 13.4 inch / 340 mm
+93277280 310 säljbilden v07 anger 12.2 inch / 310 mm
+93277280 12,2 säljbilden v07 anger 12.2 inch / 310 mm
+93277280 300 säljbilden v07 anger 11.8 inch / 300 mm
+93277280 11,8 säljbilden v07 anger 11.8 inch / 300 mm
+93277280 200 etiketten på framsidan (foto 1) anger mer än 200 mm fritt utrymme
+93277280 35 etiketten på framsidan anger högst 35 °C för en golvmodell
+93277280 30 etiketten på framsidan anger högst 30 °C för en bordsmodell och 30-60 minuters avstängning
+93277280 60 etiketten på framsidan anger 30-60 minuters avstängning
+79cea45f 335,2 säljbilden v03 anger 4 inch 335.2 µmol/m²/s
+79cea45f 162 säljbilden v03 anger 8 inch 162 µmol/m²/s
+79cea45f 103 säljbilden v03 anger 12 inch 103 µmol/m²/s
+79cea45f 4 säljbilden v03 anger ljusintensiteten på 4 inch
+79cea45f 8 säljbilden v03 anger ljusintensiteten på 8 inch
+79cea45f 12 säljbilden v03 anger ljusintensiteten på 12 inch
+79cea45f 330 säljbilderna v05 och v07 anger Supports Up to 330 lbs/149.69 kg
+79cea45f 25,71 säljbilden v07 anger Net Weight 25.71 lbs/11.66 kg
