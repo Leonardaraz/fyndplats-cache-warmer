@@ -1,0 +1,33 @@
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+20e986dd 16 säljbilden v04 anger Pedals 0-16 Angle Selection
+20e986dd 31,5 säljbilden v07 anger 31.5 in / 800 mm
+20e986dd 28,35 säljbilden v07 anger 28.35 in / 720 mm
+20e986dd 32,68 säljbilden v07 anger 32.68 in / 830 mm
+20e986dd 800 säljbilden v07 anger Item Dimensions 800 x 720 x 830 mm
+20e986dd 720 säljbilden v07 anger Item Dimensions 800 x 720 x 830 mm
+20e986dd 18,18 säljbilden v07 anger Net Weight 18.18 lbs / 8.25 kg
+65230e11 2 säljbilden v05 visar två stånglängder, Max. 6.3 ft och Max. 4.7 ft
+65230e11 26 säljbilderna v02 och v07 anger 26 Gallons/min (100 L/min)
+65230e11 4,7 säljbilderna v05 och v07 anger Max. 4.7 ft / 1420 mm
+65230e11 6,3 säljbilden v05 anger Max. 6.3 ft
+65230e11 95 säljbilden v06 anger Max. Temp 95 °F för bubbelpooler och spabad
+65230e11 35 omräkning av 95 °F till cirka 35 °C
+65230e11 16,9 säljbilden v02 anger 16.9 in / 43 cm djup
+ad057eab 5,5 den första punkten anger maximal vindhastighet 5,5 m/s
+ad057eab 9,7 säljbilden v07 anger Net Weight 9.7 lbs / 4.4 kg
+ad057eab 8,9 säljbilden v07 anger Ø8.9 in / 225 mm
+ad057eab 41,3 säljbilden v07 anger 41.3 in / 1050 mm
+ad057eab 225 säljbilden v07 anger Ø225 mm
+ad057eab 1050 säljbilden v07 anger 1050 mm
+2155bf94 2 fotona visar två svarta spindlar, en på vardera sidan om motorn
+2155bf94 230 säljbilden v03 visar motorns märkning 230V ~ 50Hz 200W
+2155bf94 50 säljbilden v03 visar motorns märkning 230V ~ 50Hz 200W
+2155bf94 19,3 säljbilden v08 anger 19.3 in
+2155bf94 13,4 säljbilden v08 anger 13.4 in
+2155bf94 10,2 säljbilden v08 anger 10.2 in
+2155bf94 49 omräkning av 19,3 tum till cirka 49 cm
+2155bf94 34 omräkning av 13,4 tum till cirka 34 cm
+2155bf94 26 omräkning av 10,2 tum till cirka 26 cm
+2155bf94 1 säljbilden v03 visar Ø1-6mm på motorns märkning
+2155bf94 6 säljbilden v03 visar Ø1-6mm på motorns märkning
