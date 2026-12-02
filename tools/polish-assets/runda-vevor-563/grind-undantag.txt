@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py rattstativets, etikettdispenserns och kabelboxens mått står som tal ur specifikationsraderna i källans ordning (Basstorlek, Hjulhållarens storlek, Vikbar storlek, Produktstorlek, Yttermått, Innermått), utan axelord, eftersom raderna har axelbokstäver bara i etiketten (L x B, L x B x H, H x B x D) och inte i värdet; sidorna skriver inga axelord för de måtten, så ingen axel påstås utan stöd
