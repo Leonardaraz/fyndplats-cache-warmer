@@ -1,2 +1,0 @@
-7536be7b 5 6 samma bild i två positioner, position 6 stryks med Bilder bort efter skrivningen
-63602be0 1 6 samma bild i två skalor, position 6 stryks med Bilder bort efter skrivningen
