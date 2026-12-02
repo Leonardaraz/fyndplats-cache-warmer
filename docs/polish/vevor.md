@@ -49,7 +49,7 @@ sida och `fields: ["wixProductId", "seoTitle", "variants", "vevorArtiklar",
 `fields` tar hundra rader omkring nio sekunder och bara 300 rader ryms i en körning, med
 `fields` tar de 0,3 sekunder och alla 10 845 rader ryms på 16 sekunder. Behåll
 `needsAiPolish: true`, `draftStatus: pending_review`, en variant, högst en artikel,
-`supplierProductId` som börjar med `vevor:` och ingen av granskningsflaggorna ovan. Räkna
+`supplierProductId` som börjar med `vevor:` och ingen av granskningsflaggorna ovan. ☠️ Registret har inget `visible`: en sida kan ha `needsAiPolish: true` och `draftStatus: pending_review` och ändå vara publicerad (koppförslutningsmaskinen `8e4a59a3` i runda 563 hade en ren adress, SKU `FP-helautomatisk` och en text på 1 879 tecken, och jag läste in 36 bilder innan jag såg det). Läs `visible` ur produkten före inläsningen och ta bara `visible: false` (se *Kön ljuger* i steg 1). Räkna
 titelstammarna över alla rader (första ordet på minst fyra bokstäver som inte är *elektrisk*,
 *kraftig*, *bärbar* och liknande) och behåll bara de som har högst två rader: en stam som
 många delar är en familj, ett syskon eller en tvilling. En familj av samma vara i olika färg,
@@ -182,6 +182,7 @@ Planen visade 0 att rätta 2026-10-31.
   (*galleri 6 till 5, plats 6, 0 hinder*) kan inte se det. Slå upp källpositionen i `bilder.tsv`, kontrollera att filnamnet i Media
   Manager slutar på samma nummer (`site-media/v1/files/<id>`), och läs återläsningens `bildordningen skiljer` som ett fel. Rättas
   med `polish-bilder.yml` och en bildplan med den rätta listan (`bygg-bildplan.py`): filen finns kvar i Media Manager.
+- **`polish-write.yml` skriver först cirka 2,5 minuter efter dispatch** *(runda 563, `FLAGGADE-VEVOR.md` (szzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz), *Verktyg och fällor* (6))*. Torren dispatchades 16:18:57 och läste text 16:21:30, den skarpa körningen dispatchades 16:21:55 och skrev text 16:24:24 (text, media, kategorier och SKU tog 7 sekunder), medan `kategori-bort.yml` skrev 38 sekunder efter dispatch. Räkna in tiden mot VEVOR-synkens :50 till :54: dispatcha skrivningen senast :47 eller tidigast :52, och mot Aosoms fönster (:12 till :29 vid 00, 03 till 21) före :09 eller efter :27.
 - **Tvillingkontrollen hämtar publicerade sidor en i taget** *(runda 293)*. Fem `twin16.py` i
   parallell gav 403 från butiken och "0 bilder" för sex av sexton adresser. En tom träff är
   inget kvitto: kör om de adresser som gav noll, en och en, och kontrollera att antalet bilder
