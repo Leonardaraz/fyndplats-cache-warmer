@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py skoskåpets, vasernas, soffbordets, bordsbenens och studsmattans mått står som tal ur specifikationsraderna i källans ordning (Produktmått, Produktstorlek), utan axelord, eftersom källans rader inte har några axelord; sidorna skriver inga axelord för de måtten, utom att titeln och en säljbild anger höjden 74 cm respektive 740 mm på bordsbenen och att specifikationen har egna rader för vasens höjd och basdiameter, så ingen axel påstås utan stöd
