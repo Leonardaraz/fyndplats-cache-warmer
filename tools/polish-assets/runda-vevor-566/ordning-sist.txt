@@ -1,0 +1,1 @@
+701228a5	1,4	position 2 och 3 visar innehållet och blir de två första fotona, och position 1 och 4 (den hoprullade väskan från sidan) läggs sist

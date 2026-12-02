@@ -1,0 +1,38 @@
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+3eb95ec5 6,11 säljbilden v07 anger Net Weight 6.11 lbs / 2.77 kg
+82510cef 120 säljbilden v07 anger Load Capacity 120 lbs / 54.43 kg
+82510cef 60 säljbilden v02 anger 60 lbs Weight capacity på varje stenblock
+82510cef 41,67 säljbilden v07 anger Net Weight 41.67 lbs / 18.90 kg
+82510cef 2 säljbilden v03 och v07 anger Aeration Depth 2 in / 50 mm
+82510cef 1180 säljbilden v07 anger 46.46 in / 1180 mm
+82510cef 415 säljbilden v07 anger 16.34 in / 415 mm
+82510cef 46,46 säljbilden v07 anger 46.46 in
+82510cef 16,34 säljbilden v07 anger 16.34 in
+82510cef 8,66 säljbilden v07 anger 8.66 in / 220 mm
+82510cef 755 säljbilden v07 anger 29.72 in / 755 mm
+82510cef 1000 säljbilden v07 anger 39.37 in / 1000 mm
+82510cef 10 säljbilden v07 anger 10 x Spikes
+82510cef 40 titeln anger 40-tums och säljbilden v02 anger 40 inch
+82510cef 150 titeln anger 150 kg viktkapacitet
+82510cef 8 punkten och säljbilden v04 anger 8 tum
+c42fe14f 14,29 säljbilden v05 anger 14.29 in på basens båda sidor
+c42fe14f 36,3 14,29 tum omräknat (14,29 x 2,54) till cirka 36,3 cm
+c42fe14f 36 titeln anger 36 tum och beskrivningen anger Storlek 36 tum
+c42fe14f 91 titeln och beskrivningen anger 91 cm
+2da26c8d 30 säljbilden v02 anger 30-45 min Continuous Use
+2da26c8d 4 säljbilden v02 anger Milks 4-6 Goats per Charge
+2da26c8d 6 säljbilden v02 anger Milks 4-6 Goats per Charge
+2da26c8d 38 säljbilden v04 anger Let-down Stage 35-38 kPa och Stripping Stage 38-42 kPa
+2da26c8d 42 säljbilden v04 anger Main Milking Stage 42-45 kPa och Stripping Stage 38-42 kPa
+2da26c8d 60 säljbilden v05 anger About 60-80 Times Per Minute Pulsation Rate
+2da26c8d 80 säljbilden v05 anger About 60-80 Times Per Minute Pulsation Rate
+701228a5 3,31 säljbilden v07 anger Product Weight 3.31 lbs / 1.5 kg
+701228a5 27,1 säljbilden v07 anger 27.1 in / 688 mm
+701228a5 13,5 säljbilden v07 anger 13.5 in / 343 mm
+701228a5 0,1 säljbilden v07 anger 0.1 in
+701228a5 20 säljbilden v02 anger 20 x Stamping Tools och 20 x Sewing Needles
+701228a5 4 säljbilden v02 anger 4 x Edge Bevelers
+701228a5 6 säljbilden v02 anger 6 x Waxed Threads och v05 anger 6-Color Waxed Thread
+701228a5 3 säljbilden v02 anger 3 x Awls, 3 x Wool Balls och 3 x Sanding Sheets
+701228a5 2 säljbilden v02 anger 2 x Tracing Wheels, 2 x Wooden Strops, 2 x Thimble Finger Protectors och 2 x Thimbles

@@ -1,0 +1,5 @@
+3eb95ec5	position 3 är ett vanligt foto (fatet rakt framifrån), inte en måttbild
+82510cef	position 3 är ett vanligt foto (luftaren snett bakifrån), inte en måttbild
+c42fe14f	position 3 är ett vanligt foto (två koner på staplade baser), inte en måttbild
+2da26c8d	position 3 är ett vanligt foto (maskinen med tillbehör), inte en måttbild
+701228a5	position 3 är ett vanligt foto (väskan uppvikt med verktygen), inte en måttbild
