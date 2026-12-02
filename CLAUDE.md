@@ -5296,6 +5296,8 @@ ger samma siffror som efter auditen. Det nya är beskedet:
 - `telefonForslag` ger "Menade du 070 123 45 67?" bara när siffrorna säkert är
   ett svenskt mobilnummer (`utland` och `nolla`). Knappen står på felets rad
   som e-postens förslag, och ett tryck rättar numret och släcker felet.
+  Bredvid förslaget står felet utan meningen "Ett mobilnummer skrivs som …"
+  (`telefonFelUtanForm`, som `epostFelUtanForslag`): förslaget visar formen.
   Förslaget räknas ur felet i `kassa.tsx` (inget eget tillstånd): felet släcks
   när kunden skriver, så förslaget gäller alltid numret i fältet.
 - Hjälptexten `TELEFON_HJALP` står fast: "Transportören aviserar dit. Utländskt

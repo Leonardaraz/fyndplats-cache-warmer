@@ -72,7 +72,7 @@ describe("rutten och kassan", () => {
   it("förslaget står kvar bredvid felet", () => {
     assert.match(kassa, /const epostTips = rorda\.has\("epost"\) \? epostForslag\(varden\.epost\) : null;/);
     // Telefonens "Menade du …?" (lib/kassa/telefon.test.ts) står i samma uttryck, efter e-postens.
-    assert.match(kassa, /f === "epost" && epostTips \? <>\{epostFelUtanForslag\(felText \?\? ""\)\} \{hjalp\}<\/> : (?:f === "telefon" && telefonTipsKnapp \? <>\{felText\} \{telefonTipsKnapp\}<\/> : )?felText/);
+    assert.match(kassa, /f === "epost" && epostTips \? <>\{epostFelUtanForslag\(felText \?\? ""\)\} \{hjalp\}<\/> : (?:f === "telefon" && telefonTipsKnapp \? <>\{telefonFelUtanForm\(felText \?\? ""\)\} \{telefonTipsKnapp\}<\/> : )?felText/);
   });
 
   it("den inloggade medlemmens e-post följer med till kassan och skrivs efter de sparade uppgifterna", () => {

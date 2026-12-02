@@ -303,6 +303,15 @@ export function telefonForslag(v: unknown): string | null {
   return nsn ? snyggtTelefon(`0${nsn}`) : null;
 }
 
+/**
+ * Felet utan meningen om hur ett mobilnummer skrivs, när kassan visar "Menade
+ * du 070 …?" bredvid: förslaget visar formen, och den ska inte stå två gånger
+ * (som epostFelUtanForslag). Kvar blir vad som hänt, och raden blir kortare.
+ */
+export function telefonFelUtanForm(text: string): string {
+  return text.replace(/ Ett (?:svenskt )?mobilnummer skrivs som [^.]*\.$/, "");
+}
+
 export const KASSA_TEXT: Record<Falt, { saknas: string; fel?: string }> = {
   epost: { saknas: "Skriv din e-postadress.", fel: "Skriv den som namn@exempel.se." },
   fornamn: { saknas: "Skriv ditt förnamn." },

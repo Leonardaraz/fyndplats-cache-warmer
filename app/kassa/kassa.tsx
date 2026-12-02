@@ -42,7 +42,7 @@ import { tightFillUrl } from "../../lib/wix-image";
 import { valdaAlternativ } from "../../lib/cart-shape";
 import { DELIVERY_MAX_DAYS, DELIVERY_MIN_DAYS, DELIVERY_TIME, FREE_SHIPPING_FROM_KR, fraktKr } from "../../lib/shipping";
 import { leveransIntervall } from "../../lib/leveransdatum";
-import { ADRESS_FALT, LAN, adressFranStripe, epostDoman, epostFelText, epostFelUtanForslag, faltGiltigt, forstaFel, kundFranPlanbok, lanFranPostnr, provaKassa, normalPostnr, normalTelefon, snyggtTelefon, telefonFelText, telefonForslag, TELEFON_HJALP, type Falt } from "../../lib/kassa/formular";
+import { ADRESS_FALT, LAN, adressFranStripe, epostDoman, epostFelText, epostFelUtanForslag, faltGiltigt, forstaFel, kundFranPlanbok, lanFranPostnr, provaKassa, normalPostnr, normalTelefon, snyggtTelefon, telefonFelText, telefonFelUtanForm, telefonForslag, TELEFON_HJALP, type Falt } from "../../lib/kassa/formular";
 import { visaTomKorg } from "../../lib/kassa/vy";
 import { epostForslag } from "../../lib/kassa/epost-forslag";
 import {
@@ -1373,7 +1373,7 @@ export function Kassa({
         </div>
         {harRad ? (
           <div id={textId} className={visaFelText ? s.felText : s.hjalpText} aria-live="polite">
-            {visaFelText ? (f === "epost" && epostTips ? <>{epostFelUtanForslag(felText ?? "")} {hjalp}</> : f === "telefon" && telefonTipsKnapp ? <>{felText} {telefonTipsKnapp}</> : felText) : hjalp}
+            {visaFelText ? (f === "epost" && epostTips ? <>{epostFelUtanForslag(felText ?? "")} {hjalp}</> : f === "telefon" && telefonTipsKnapp ? <>{telefonFelUtanForm(felText ?? "")} {telefonTipsKnapp}</> : felText) : hjalp}
           </div>
         ) : null}
       </div>

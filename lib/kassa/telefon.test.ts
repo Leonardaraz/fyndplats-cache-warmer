@@ -8,7 +8,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { faltGiltigt, kontaktUrKropp, normalTelefon, provaKassa, snyggtTelefon, telefonFelText, telefonForslag, tolkaTelefon, KASSA_TEXT, TELEFON_HJALP } from "./formular.ts";
+import { faltGiltigt, kontaktUrKropp, normalTelefon, provaKassa, snyggtTelefon, telefonFelText, telefonFelUtanForm, telefonForslag, tolkaTelefon, KASSA_TEXT, TELEFON_HJALP } from "./formular.ts";
 import { PLANBOK_TEXT } from "./snabbkassa.ts";
 
 const las = (...delar: string[]) => readFileSync(join(import.meta.dirname, "..", "..", ...delar), "utf8");
@@ -328,6 +328,20 @@ test("kassan visar \"Menade du …?\" vid telefonens fel, räknat ur felet, och 
   assert.match(knapp, /setVarden\(\(x\) => \(\{ \.\.\.x, telefon: telefonTips \}\)\);/);
   assert.match(knapp, /setFel\(\(x\) => \(x\.telefon \? \{ \.\.\.x, telefon: "" \} : x\)\);/);
   assert.match(knapp, /skickaKontakt\(\{ \.\.\.varden, telefon: telefonTips \}\);/);
-  // Knappen står på felets rad, bredvid felet.
-  assert.match(src, /f === "telefon" && telefonTipsKnapp \? <>\{felText\} \{telefonTipsKnapp\}<\/> : felText/);
+  // Knappen står på felets rad, bredvid felet, och felet står utan formmeningen (förslaget visar formen).
+  assert.match(src, /f === "telefon" && telefonTipsKnapp \? <>\{telefonFelUtanForm\(felText \?\? ""\)\} \{telefonTipsKnapp\}<\/> : felText/);
+});
+
+test("bredvid förslaget står felet utan formmeningen: förslaget visar formen, som e-postens förslag", () => {
+  assert.equal(telefonFelUtanForm(NOLLA), "Numret börjar med en nolla för mycket: 00 betyder ett utländskt nummer.");
+  assert.equal(telefonFelUtanForm(FEL_LANDSNUMMER), "Numret ser ut som ett svenskt mobilnummer med fel landsnummer.");
+  // Varje nummer som får ett förslag får också ett fel som kortas.
+  for (const v of ["0070 123 45 67", "0078 123 45 67", "+47 70 123 45 67", "+4 70 123 45 67", "+1 70 123 45 67", "0047 70 123 45 67", "+0070 123 45 67"]) {
+    assert.ok(telefonForslag(v), v);
+    const felText = telefonFelText(v) ?? "";
+    assert.ok(telefonFelUtanForm(felText).length < felText.length, v);
+    assert.doesNotMatch(telefonFelUtanForm(felText), /skrivs som/, v);
+  }
+  // Andra fel står som de är.
+  for (const t of [`Det fattas en siffra. ${MOBIL_FORM}`, EJ07, BETAL, FAST, PREFIX, TECKEN]) assert.equal(telefonFelUtanForm(t), t);
 });
