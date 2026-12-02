@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py sliparens, fläktens, tårtdekoreringsmaskinens och CPU-kylarens mått står som tal ur specifikationsraderna och måttbilderna i källans ordning, utan axelord där källan inte har några, och de ord som står (sliparens framsida, sida och höjd, fläktens höjd i det lägsta och det högsta läget, tårtdekoreringsmaskinens framsida, djup och höjd och CPU-kylarens längd längs de tre fläktarna och bredd, alla enligt måttbilderna) står som källan visar dem, så ingen axel påstås utan stöd
