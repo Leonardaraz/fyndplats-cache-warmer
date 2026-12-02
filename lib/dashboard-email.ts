@@ -30,7 +30,7 @@ export function renderMorningEmailText(d: DashboardData): string {
   const orderSpark = asciiSparkline(d.orders.trend7d.map((p) => p.orders));
   const revSpark = asciiSparkline(d.orders.trend7d.map((p) => p.revenueMinor));
   const lines: string[] = [];
-  lines.push("GOD MORGON ☀️  — Fyndplats daglig sammanfattning");
+  lines.push("GOD MORGON ☀️  — Fyndplats sammanfattning av senaste dygnet");
   lines.push(new Date(d.generatedAt).toLocaleString("sv-SE", { timeZone: "Europe/Stockholm" }));
   lines.push("");
   lines.push("── SENASTE 24H ─────────────────────────");
@@ -90,7 +90,7 @@ export function renderMorningEmailHtml(d: DashboardData): string {
   return `<!doctype html><html><body style="margin:0;background:#faf8f6;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;">
   <div style="max-width:600px;margin:0 auto;padding:24px;">
     <h1 style="font-size:22px;margin:0 0 2px;color:#1c1c1c;">God morgon ☀️</h1>
-    <p style="font-size:12px;color:#777;margin:0 0 16px;">${new Date(d.generatedAt).toLocaleString("sv-SE", { timeZone: "Europe/Stockholm" })} · daglig sammanfattning</p>
+    <p style="font-size:12px;color:#777;margin:0 0 16px;">${new Date(d.generatedAt).toLocaleString("sv-SE", { timeZone: "Europe/Stockholm" })} · sammanfattning av senaste dygnet</p>
 
     <div style="background:${d.warnings.length ? "#fff5f5" : "#f0fdf4"};border:1px solid ${d.warnings.length ? "#f3c2c2" : "#bbf7d0"};border-radius:10px;padding:12px 16px;margin-bottom:16px;">
       <strong style="color:${d.warnings.length ? "#b42318" : "#166534"};">${d.warnings.length ? `⚠️ ${d.warnings.length} sak(er) att kolla` : "Allt lugnt"}</strong>
@@ -124,7 +124,7 @@ export function renderMorningEmailHtml(d: DashboardData): string {
     <p style="margin:24px 0 0;">
       <a href="${SITE}/admin/dashboard" style="display:inline-block;background:#1c1c1c;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;">Öppna full dashboard →</a>
     </p>
-    <p style="font-size:11px;color:#aaa;margin:20px 0 0;">Order-källa: ${d.orders.source}. Detta mejl skickas varje morgon, även när alla siffror är 0.</p>
+    <p style="font-size:11px;color:#aaa;margin:20px 0 0;">Order-källa: ${d.orders.source}. Skickat på begäran från /admin/dashboard.</p>
   </div></body></html>`;
 }
 

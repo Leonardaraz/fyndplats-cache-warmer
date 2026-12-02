@@ -65,8 +65,8 @@ const UPS: CarrierHint = { key: 100002, name: "UPS" };
  *
  * ☠️ Varför (2026-12-02): ett GLS-paket med 11 siffror (VEVOR, order #10340)
  * registrerades som PPL CZ, för 17TRACK kände inte igen numret och
- * formgissningen nedan säger PPL för 11 siffror. Det stod GLS i Wix hela
- * tiden. Budet i Wix väger därför tyngre än formen.
+ * formgissningen nedan sa då PPL för alla 11 siffror (nu bara ^21). Det stod
+ * GLS i Wix hela tiden. Budet i Wix väger därför tyngre än formen.
  */
 const BUD_HINT: ReadonlyArray<[string, CarrierHint]> = [
   ["gls", GLS],
@@ -130,15 +130,21 @@ const CARRIER_PATTERNS: Array<[RegExp, CarrierHint]> = [
   // händelser, så /sparning visade bara "Registrerat" (Leonard 2026-12-02).
   // Medvetet smalt, som de andra: ett riktigt paket, 14 siffror, ^10.
   [/^10\d{12}$/, POSTNORD_SE],
-  // PPL (tjeckiska Professional Parcel Logistic, DHL-gruppen): 11 siffror.
-  // Ett riktigt VEVOR-paket 2026-11-07: PPL:s egen spårning hittade numret,
-  // men 17TRACK vägrade registrera det utan carrier (-18019903), så ingen push
-  // fyrade. Sist, för det är det bredaste mönstret. ☠️ 11 siffror kan också
-  // vara ett GLS-nummer (lib/gls-track.ts), och det hände: VEVOR-ordern #10340
-  // registrerades som PPL 2026-12-02. Budet i Wix (hintForBud) går därför före
-  // formen, och formen gäller bara när budet saknas, som när en kund frågar
-  // /sparning om ett nummer som aldrig registrerats.
-  [/^\d{11}$/, PPL_CZ],
+  // GLS: 11 siffror som börjar på 90. Alla sex GLS-nummer bland butikens 362
+  // spårningsnummer 2026-12-02 har formen, med GLS i Wix (order #10021,
+  // #10071, #10072, #10236, #10305, #10340). 17TRACK kände inte igen #10340,
+  // och då registrerades det som PPL med det breda mönstret som stod här förut.
+  [/^90\d{9}$/, GLS],
+  // PPL (tjeckiska Professional Parcel Logistic, DHL-gruppen): 11 siffror som
+  // börjar på 21. Ett riktigt VEVOR-paket 2026-11-07: PPL:s egen spårning
+  // hittade numret, men 17TRACK vägrade registrera det utan carrier
+  // (-18019903), så ingen push fyrade. ☠️ Förut gällde alla 11 siffror, men av
+  // butikens 14 elvasiffriga nummer 2026-12-02 var bara två PPL (båda ^21,
+  // #10181 och #10234); sex var GLS (^90, ovan) och sex AliExpress (^31, som
+  // AliExpress-källan täcker). Budet i Wix (hintForBud) går dessutom före
+  // formen, så formen gäller bara när budet saknas: när en kund frågar
+  // /sparning och 17TRACK inte har några händelser.
+  [/^21\d{9}$/, PPL_CZ],
 ];
 
 /**

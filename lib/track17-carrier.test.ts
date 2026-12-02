@@ -44,7 +44,18 @@ test("DPD Polska: 14 siffror som börjar på 13 → PostNord Sweden (19241)", ()
   assert.equal(detect17TrackCarrier("131234567890123"), null); // 15 siffror
 });
 
-test("PPL: 11 siffror → PPL CZ (100176)", () => {
+test("11 siffror: GLS på 90, PPL på 21, resten ingen gissning (butikens 14 nummer 2026-12-02)", () => {
+  // Sex GLS-nummer började på 90, två PPL-nummer på 21 och sex AliExpress-
+  // nummer på 31. Förut blev alla 11 siffror PPL, och GLS-paketet i order
+  // #10340 registrerades hos fel transportör. Påhittade nummer.
+  assert.deepEqual(detect17TrackCarrier("90123456789"), { key: 100005, name: "GLS" });
+  assert.deepEqual(detect17TrackCarrier("21012345678"), { key: 100176, name: "PPL CZ" });
+  for (const nummer of ["31234567890", "12345678901", "40123456789", "9012345678", "901234567890"]) {
+    assert.equal(detect17TrackCarrier(nummer), null, nummer);
+  }
+});
+
+test("PPL: 11 siffror som börjar på 21 → PPL CZ (100176)", () => {
   // Ett riktigt VEVOR-paket med PPL (2026-11-07) som 17TRACK inte kunde
   // registrera utan carrier. Påhittat nummer.
   assert.deepEqual(detect17TrackCarrier("21012345678"), { key: 100176, name: "PPL CZ" });

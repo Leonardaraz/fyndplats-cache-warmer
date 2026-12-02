@@ -75,19 +75,29 @@ test("registerWith17Track: ett GLS-nummer med 11 siffror blir GLS när Wix säge
   assert.ok(loggar.some((l) => l.includes("carrier-hint GLS (100005) ur budet i Wix")), loggar.join("\n"));
 });
 
-test("registerWith17Track: utan bud gäller formen som förut (11 siffror → PPL)", async () => {
-  const { anrop, loggar } = await medFejk17Track(
-    [avvisad("90123456789", OKAND), godtagen("90123456789", 100176)],
+test("registerWith17Track: utan bud gäller formen (21 → PPL, 90 → GLS, 31 → ingen gissning)", async () => {
+  const ppl = await medFejk17Track(
+    [avvisad("21012345678", OKAND), godtagen("21012345678", 100176)],
+    () => registerWith17Track("21012345678"),
+  );
+  assert.deepEqual(ppl.anrop.map((a) => a.carrier), [undefined, 100176]);
+  assert.ok(ppl.loggar.some((l) => l.includes("ur numrets form")), ppl.loggar.join("\n"));
+  // Sista auditen 2026-12-02: ett GLS-nummer (^90) blev PPL med det gamla breda
+  // mönstret också när en kund frågade /sparning, där budet saknas.
+  const gls = await medFejk17Track(
+    [avvisad("90123456789", OKAND), godtagen("90123456789", 100005)],
     () => registerWith17Track("90123456789"),
   );
-  assert.deepEqual(anrop.map((a) => a.carrier), [undefined, 100176]);
-  assert.ok(loggar.some((l) => l.includes("ur numrets form")), loggar.join("\n"));
+  assert.deepEqual(gls.anrop.map((a) => a.carrier), [undefined, 100005]);
+  // AliExpress-nummer (^31) gissas inte alls.
+  const ae = await medFejk17Track([avvisad("31234567890", OKAND)], () => registerWith17Track("31234567890"));
+  assert.deepEqual(ae.anrop.map((a) => a.carrier), [undefined]);
 });
 
 test("registerWith17Track: ett tvetydigt bud (DHL) lämnar valet åt formen", async () => {
   const { anrop } = await medFejk17Track(
-    [avvisad("90123456789", OKAND), godtagen("90123456789", 100176)],
-    () => registerWith17Track("90123456789", null, "DHL"),
+    [avvisad("21012345678", OKAND), godtagen("21012345678", 100176)],
+    () => registerWith17Track("21012345678", null, "DHL"),
   );
   assert.deepEqual(anrop.map((a) => a.carrier), [undefined, 100176]);
 });

@@ -28,3 +28,12 @@ test("ingen text lovar längre en daglig kopia", () => {
   assert.doesNotMatch(las("lib/dashboard-email.ts"), /Skickas ALLTID/);
   assert.doesNotMatch(las("app/api/cron/morning-email/route.ts"), /Skickas ALLTID/);
 });
+
+test("själva mejlet säger inte att det kommer varje dag (sista auditen 2026-12-02)", () => {
+  // Sidfoten sa "Detta mejl skickas varje morgon" efter att cronen tagits bort.
+  // lib/dashboard-email.ts importerar utan filändelse, så provet läser texten.
+  const mejl = las("lib/dashboard-email.ts");
+  assert.doesNotMatch(mejl, /skickas varje morgon/i);
+  assert.doesNotMatch(mejl, /daglig sammanfattning/i);
+  assert.match(mejl, /Skickat på begäran från \/admin\/dashboard\./);
+});

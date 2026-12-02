@@ -492,6 +492,17 @@ function sparningsinfo(
 // "Transportör: Cainiao" i fraktmejlet och dropship-ursprunget läckt. Samma
 // fail-safe-maskering som notis-/push-flödena (lib/carrier-mask): okänd/
 // ursprungs-carrier → undefined (transportör-raden döljs helt).
+function maskatBud(fulfillment: Record<string, unknown> | undefined, order: Record<string, unknown>): string | undefined {
+  const trackingInfo = sparningsinfo(fulfillment, order);
+  return maskCarrierOrUndefined(
+    firstStr(
+      trackingInfo?.shippingProvider as string,
+      trackingInfo?.carrier as string,
+      fulfillment?.shippingProvider as string,
+    ),
+  );
+}
+
 /**
  * Budet på den sändning i Wix som bär numret (maskerat, maskatBud), eller
  * undefined när ingen sändning bär det. För 17TRACK-registreringen.
@@ -503,17 +514,6 @@ function budForNummer(
 ): string | undefined {
   const f = fulfillments.find((x) => sandningarIFulfillment(x).some((s) => s.trackingNumber === trackingNumber));
   return f ? maskatBud(f, order) : undefined;
-}
-
-function maskatBud(fulfillment: Record<string, unknown> | undefined, order: Record<string, unknown>): string | undefined {
-  const trackingInfo = sparningsinfo(fulfillment, order);
-  return maskCarrierOrUndefined(
-    firstStr(
-      trackingInfo?.shippingProvider as string,
-      trackingInfo?.carrier as string,
-      fulfillment?.shippingProvider as string,
-    ),
-  );
 }
 
 function buildShippingProps(

@@ -569,7 +569,8 @@ kontrollsiffra; vad 17TRACK har syns i loggraden ovan efter deployen).
 Under auditen syntes felet i loggen: GLS-paketet i #10340, 11 siffror,
 registrerades vid utskicket som **PPL CZ** (`[track17] register …:
 registrerad med carrier-hint PPL CZ`). 17TRACK kände inte igen numret, och
-formgissningen säger PPL för 11 siffror. Det stod GLS i Wix hela tiden.
+formgissningen sa då PPL för alla 11 siffror (nu smalare, se nästa avsnitt).
+Det stod GLS i Wix hela tiden.
 /sparning visade ändå rätt, för GLS egen spårning tar över (lib/gls-source),
 men 17TRACK följde PPL, så leveransmejlen hade aldrig kommit.
 
@@ -598,6 +599,37 @@ GLS-nyckel) fäller proven.
 
 **Kvittot efter deployen:** en fråga på /sparning om #10340 ska ge loggraden
 `registrerad hos GLS (100005), bekräftad av transportörens egen spårning`.
+
+### ☠️ Formgissningen för 11 siffror var fel 12 gånger av 14 (sista auditen 2026-12-02)
+
+Budet i Wix räcker inte ensamt. /api/track registrerar numret på nytt vid
+varje fråga utan händelser, och då utan bud: 17TRACK svarar -18019903 för ett
+nummer det inte känner igen, också när det redan är registrerat, och då
+gissar formen. Med det gamla mönstret (alla 11 siffror = PPL) hade varje
+sådan fråga om ett GLS-paket lagt till en PPL-registrering.
+
+Butikens 362 spårningsnummer (FyndplatsSparning, läst 2026-12-02) med budet
+i Wix: av 14 elvasiffriga var sex GLS (alla börjar på 90), sex AliExpress
+(alla på 31) och två PPL (båda på 21). Mönstren är nu smala:
+
+| Form | Gissning |
+|---|---|
+| 11 siffror, `^90` | GLS (100005) |
+| 11 siffror, `^21` | PPL CZ (100176) |
+| övriga 11 siffror | ingen (AliExpress-källan täcker `^31`) |
+
+Samma läsning visade att `^10\d{12}` (PostNord) bara bär två nummer, båda
+VEVOR med budet DPD i Wix: #10313 och det ena paketet i #10303. Båda svarade
+202 utan händelser före deployen.
+
+Rättat i samma pass: morgonmejlets sidfot sa fortfarande "Detta mejl skickas
+varje morgon" (nu "Skickat på begäran från /admin/dashboard.", och
+"daglig sammanfattning" heter "sammanfattning av senaste dygnet"), med prov i
+`lib/morgonmejl.test.ts`.
+
+**Inte utrett:** #10322 (UPS) och det andra paketet i #10303 (DPD, `^01`)
+svarar 202 utan händelser, med giltiga nummer. Loggraden "17TRACK har numret
+hos …" efter deployen visar vilken transportör 17TRACK har dem hos.
 
 ## Grannlänkar och korta stycken: Semrush-kategorin AI Search (2026-11-11)
 
