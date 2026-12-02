@@ -1,0 +1,7 @@
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+8aa85bd2 0,4 säljbilden v06 anger at least 0.4 MPa air pressure
+8aa85bd2 1,3 säljbilden v06 anger a 1.3 mm nozzle
+61264c44 1000 titeln och säljbilden v02 anger 1000 LBS max capacity
+61264c44 43,3 titeln och säljbilden v03 anger Extendable 43.3 till 63.0 inch
+61264c44 63 titeln och säljbilden v03 anger Extendable 43.3 till 63.0 inch

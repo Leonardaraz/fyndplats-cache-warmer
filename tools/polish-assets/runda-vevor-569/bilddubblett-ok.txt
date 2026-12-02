@@ -1,0 +1,2 @@
+8aa85bd2 2 3 samma foto i två positioner (avstånd 0,000), position 3 stryks med Bilder bort efter skrivningen
+61264c44 4 5 samma foto i två positioner (avstånd 0,000), position 5 stryks med Bilder bort efter skrivningen

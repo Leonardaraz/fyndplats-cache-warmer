@@ -1,0 +1,4 @@
+27c1e42a	position 3 är ett vanligt foto (däckkantbrytaren snett uppifrån med skruven till vänster), inte en måttbild
+8aa85bd2	position 3 är ett vanligt foto (samma foto som position 2, sandblästraren snett framifrån med fotpedal och slang), inte en måttbild
+61264c44	position 3 är ett vanligt foto (en genomskinlig pickup med lastbilsstället och en närbild av två J-krokar), inte en måttbild
+4a24f0e2	position 3 är ett vanligt foto (två plattor med två övergångsbryggor och två hjulklossar och två förstoringar), inte en måttbild
