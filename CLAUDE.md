@@ -490,6 +490,44 @@ och efter en deploy startar många på en gång. Menyn läser redan en färdig k
 (`sidhuvud-meny-production`). Samma sak för katalogen skulle ta bort stormen,
 men det är en större ändring som inte är gjord.
 
+## Katalogens kopia: en ny instans väntar inte på Wix (2026-12-02)
+
+**Mätt 2026-12-02 kl. 20:16 UTC.** En ny instans fick en begäran på
+`/under-1000-kr/nattduksbord` och hämtade hela katalogen innan den kunde rita
+sidan: `[wix] live products loaded: 9210 — 93 sidor på 13.6 s, allt på 33.4 s`.
+Svaret tog 41 s. Sex av sitemapens 368 listsidor svarade inte inom 25 s när de
+hämtades en i taget, som en sökrobot gör. Efter en deploy startar många
+instanser på en gång och gör samma hämtning (stormen ovan), och Google läser
+långsamma svar och fel som ett skäl att hämta färre sidor.
+
+**Regeln (`lib/katalog-kopia.ts`, `hamtaKatalog` i `lib/products.ts`).**
+
+- En hämtning från Wix som blev hel, med försäljningen och färgvalen, sparas
+  som kopia i Vercels Runtime Cache: gzip i bitar om 512 kB med en pekare som
+  bär längd och kontrollsumma, samma teknik som flödenas kopior
+  (`lib/feed/flodeslager.ts`). Sparningen görs efter svaret (`waitUntil`).
+- En ny instans läser kopian först, om den är yngre än två timmar. Varje vara
+  prövas mot de fält listorna läser (`arProdukt`). Katalogens ålder blir
+  kopians, så `getProductsFarska` hämtar om när den är äldre än en timme, och
+  warm-and-ping gör det varje timme och sparar en ny kopia.
+- Hämtar en annan instans redan katalogen (låset `katalog:v1:<deploy>:hamtar`)
+  väntar den nya på den instansens kopia, högst 45 s efter att låset sattes.
+  Faller hämtningen släpps låset, och den som väntar hämtar själv.
+- Nyckeln bär driftsättningen: en ny deploy läser aldrig en katalog som äldre
+  kod byggde. Vercels bygge når samma cache (paketets byggklient), så
+  katalogen som bygget hämtar kan finnas när deployen går ut. Det är inte
+  mätt.
+- Förnyelsen (`farskEllerBehallen`) går alltid till Wix, aldrig till kopian.
+- Kopian kan göra katalogen snabbare, aldrig fel. En kopia som saknar en bit,
+  inte stämmer med kontrollsumman eller är för gammal används inte, och då
+  hämtas katalogen från Wix som förut.
+
+**Så syns det i körloggen.** `[katalog] ny instans: katalogen lästes ur
+kopian (9210 varor, byggd för 12 min sedan, 1,1 s)` när det fungerar,
+`[katalog] kopian sparad: … MB i … delar` efter en hel hämtning, och
+`[katalog] en annan instans hämtar katalogen …; väntar på dess kopia` när
+låset gäller. Prov: `lib/katalog-kopia.test.ts`.
+
 ## ☠️ Spårningen: 17TRACK gissade fel transportör och sidan stod tom (order #10313, 2026-12-02)
 
 Leonard 2026-12-02: kunden i order #10313 (VEVOR, skickat från Frankrike) såg
@@ -1684,6 +1722,39 @@ utan indrag (−1,4 MB) och inga extrabilder (−5 MB) gav 9,30 MB med 6 818 var
 (2026-10-28). **Sedan 2026-10-28 strömmas båda Prisjakt-rutternas svar**
 (`lib/feed/prisjakt-svar.ts`, bitar om 64 kB utan Content-Length), så gränsen är
 20 MB. Över 19 MB loggar rutterna en varning.
+
+## Search Console 2026-12-02: sitemapen, robots.txt och två guideadresser
+
+Leonard skickade sex exporter ur Search Console (täckning, genomsökt men inte
+indexerad, Merchant listings, webb, bild och AI-funktioner) och bad om
+ordentliga lösningar på det som behövde fixas.
+
+- ☠️ **Sitemapen förnyades aldrig.** `app/sitemap.ts` hade `revalidate =
+  3600`, men den nyaste ändringen i `/sitemap.xml` var 03:18 samma morgon,
+  CDN:en svarade HIT med 14 timmars ålder (flödesvärmningen loggade `HIT
+  50425 s`), och 80 varor som låg ute saknades. Rutter med egen GET och
+  `revalidate` förnyas som de ska (llms.txt och sökindexet var minuter gamla
+  samma kväll). Sitemapen är därför `app/sitemap.xml/route.ts`, med XML:en i
+  Nexts egen form (`lib/sitemap-xml.ts`, provet jämför tecken för tecken med
+  Nexts `resolveSitemap`). `app/sitemap.ts` får inte komma tillbaka.
+- **Medlemsprisets adress är stängd i robots.txt.** Produktsidans HTML bär
+  `/api/medlem/priser?p=…` som text i ett skript, så Google hämtade en adress
+  per produkt. Den svarar 200 med `{"medlemspris":false,"skal":"utloggad"}`,
+  och 71 av de 1 000 adresserna i "Genomsökt – inte indexerad" var sådana.
+  `Disallow: /api/medlem/` (`app/robots.ts`). Stäng aldrig hela `/api/`:
+  bildsitemapen och `/api/lista` ligger där.
+- **Två gamla guideadresser går i ett steg till rätt sida.**
+  `/basta-i-test/nattlampor-och-projektorer` (21 klick på tre månader) går till
+  stjärnprojektorguiden och `/basta-i-test/koksredskap` till
+  `/kategori/koksredskap-tillbehor`, båda med sin `/kopguider/`-adress. Förut
+  gick de 308 → 307 → `/butik`. Laddare och kablar står kvar: butiken har inga.
+- **Det som ser värre ut än det är.** I stickprovet av "Genomsökt – inte
+  indexerad" var 40 av 1 000 produktsidor; resten var JavaScript-filer (688,
+  ny adress vid varje deploy genom `?dpl=`), typsnitt och bilder (141),
+  medlemspriset (71), favicon (31), delningsbilder (18) och `/api/lista` (11).
+  Merchant listings varningar (24 och 65 objekt) är gamla läsningar: 40
+  slumpvalda produktsidor bar alla fält. Av 1 785 sidor med visningar svarade
+  bara två 404.
 
 ## Flödena och sitemapen hålls färska, och Semrush-rättelserna (Leonard 2026-11-11)
 
@@ -5115,6 +5186,27 @@ stod kvar under en rättad adress.
 
 Inte provat: DNS-frågan mot riktiga domäner i produktionen (beslutet är prövat
 med låtsassvar), och kassan i Safari.
+
+## ☠️ Kassan nekar mobilnummer med fel antal siffror (Leonard 2026-12-02)
+
+En kund skrev ett mobilnummer med en siffra för lite, och kassan tog emot det:
+ordern fick +46 och åtta siffror, och transportören kunde inte avisera till
+det. Kassan tog förr emot +46 följt av 7–10 siffror.
+
+- Ett svenskt mobilnummer (070, 072, 073, 076, 079) har alltid tio siffror,
+  nio efter +46. Fel antal ger texten "Det fattas en siffra. Ett mobilnummer
+  har tio siffror, som 070 123 45 67." (två och tre i ord, fler som "Numret är
+  för kort."), och samma sak för siffror för mycket (`tolkaTelefon` och
+  `telefonFelText` i `lib/kassa/formular.ts`).
+- Felet visas när kunden lämnar fältet, som e-posten, och på servern
+  (`provaKassa`) i både formuläret och plånboken. Plånbokens text säger "Lägg
+  till eller rätta det".
+- Bara det som säkert är fel nekas: fasta nummer (08-12 34 56 till 0910-123
+  456) och utländska nummer prövas som förut. Ett mobilnummer utan nollan
+  ("70 123 45 67") tas emot och får nollan.
+- Ett felaktigt nummer sparas inte på korgen (`/api/kassa/kontakt`).
+
+Prov: `lib/kassa/telefon.test.ts`.
 
 ## Prissidorna: Visa fler och miniatyrer (2026-11-18)
 

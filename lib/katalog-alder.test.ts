@@ -40,8 +40,12 @@ describe("behallNy", () => {
 describe("katalogen i minnet förnyas för flödena", () => {
   const produkter = las("lib", "products.ts");
 
-  it("getProducts stämplar när katalogen hämtades", () => {
-    assert.match(produkter, /if \(!productsPromise\) \{\s*productsPromise = fetchProducts\(\);\s*katalogHamtad = Date\.now\(\);\s*\}/);
+  it("getProducts stämplar när katalogen hämtades, och kopian med sin egen ålder", () => {
+    // Sedan 2026-12-02 läser en ny instans först katalogens kopia
+    // (lib/katalog-kopia.ts). Då är katalogen lika gammal som kopian, så att
+    // förnyelsen nedan hämtar om den i tid.
+    assert.match(produkter, /if \(!productsPromise\) \{[^}]*katalogHamtad = Date\.now\(\);\s*productsPromise = hamtaKatalog\(\);\s*\}/);
+    assert.match(produkter, /function franKopian[\s\S]*?katalogHamtad = k\.byggd;/);
   });
 
   it("förnyelsen behåller den gamla listan när den nya inte är hel", () => {

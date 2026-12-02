@@ -29,6 +29,8 @@ import { forstaVideo, type ProduktVideo } from "./produkt-video";
 import { rattaProduktlankar } from "./interna-lankar";
 import { behallNy, forGammal, KATALOG_FARSK_MS } from "./katalog-alder";
 import { kravHel, ProduktenEjHamtad, TOM_KATEGORILISTA } from "./hel-katalog";
+import { lasKatalogKopia, markeraHamtning, pagaendeHamtning, slappHamtning, sparaKatalogKopia, vantaPaKatalogKopia, type Kopia } from "./katalog-kopia";
+import { waitUntil } from "@vercel/functions";
 import gamlaWixMal from "../data/legacy-wix-redirects.json";
 
 // De gamla Wix-produkterna som next.config.ts skickar till en kategori. En länk
@@ -607,16 +609,22 @@ async function fetchProducts(): Promise<Product[]> {
     const byId = new Map<string, Product>();
     for (const p of mapped) if (p.id && !byId.has(p.id)) byId.set(p.id, p);
     const unique = [...byId.values()];
+    // Kom försäljningen och färgvalen hem? Bara en sådan katalog sparas som
+    // kopia (lib/katalog-kopia.ts): utan dem saknar listorna popularitet och
+    // färgfilter, och det ska inte spridas till andra instanser.
+    let sidovagnarHela = true;
     // Popularitet (verkliga ordrar, 90 d) → "Populärast"/"Rekommenderat".
     // Fail-open: otillgänglig orderdata → alla 0 (sorteringen faller på nyhet).
     try {
       const sold = await sidovagnar.salda;
+      if (!sold) sidovagnarHela = false;
       if (sold?.size) for (const p of unique) p.popularity = sold.get(p.id) ?? 0;
-    } catch { /* popularitet får aldrig fälla produktlistan */ }
+    } catch { sidovagnarHela = false; /* popularitet får aldrig fälla produktlistan */ }
     // Färgval (V3-sidovagn) → färgfiltret på listsidorna. Samma fail-open:
     // uteblir datan renderas facetten helt enkelt inte.
     try {
       const farger = await sidovagnar.farger;
+      if (!farger) sidovagnarHela = false;
       if (farger) {
         const [colors, fargBilder] = farger;
         if (colors.size) for (const p of unique) {
@@ -626,7 +634,7 @@ async function fetchProducts(): Promise<Product[]> {
           if (bild) p.fargBild = bild;
         }
       }
-    } catch { /* färger får aldrig fälla produktlistan */ }
+    } catch { sidovagnarHela = false; /* färger får aldrig fälla produktlistan */ }
     // Reserv: färgen ur produktnamnet. Bara ~130 produktgrupper har färg som
     // variantval, men namnen bär den för över tusen ("…i beige sammet",
     // "…– svart"). Variantvalen vinner alltid: de är kompletta, medan namnet
@@ -659,12 +667,104 @@ async function fetchProducts(): Promise<Product[]> {
       productsPromise = null;
       DEGRADERADE.add(unique);
     }
+    // Bara en hel katalog blir kopia för nästa nya instans (lib/katalog-kopia.ts).
+    if (unique.length && !DEGRADERADE.has(unique) && sidovagnarHela) sparaKopianIBakgrunden(unique, start);
     return unique.length ? unique : FALLBACK_PRODUCTS;
   } catch (e) {
     console.error("[wix] live fetch failed, using local fallback:", (e as Error).message);
     productsPromise = null; // allow retry on a later request
     return FALLBACK_PRODUCTS;
   }
+}
+
+/**
+ * Sparar katalogen som kopia efter svaret (waitUntil håller funktionen vid liv
+ * tills sparningen är klar; utanför en förfrågan, som i bygget, går den ändå).
+ * `byggd` är när hämtningen från Wix började.
+ */
+function sparaKopianIBakgrunden(lista: Product[], byggd: number): void {
+  const t0 = Date.now();
+  const sparning = sparaKatalogKopia(lista, byggd).then((s) => {
+    if (s?.status === "sparad") {
+      console.log(`[katalog] kopian sparad: ${lista.length} varor, ${(s.gzByte / 1e6).toFixed(1)} MB i ${s.delar} delar på ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+    } else if (!s) {
+      console.warn("[katalog] kopian sparades inte; nästa hela hämtning försöker igen");
+    }
+  });
+  try {
+    waitUntil(sparning);
+  } catch {
+    /* utanför en förfrågan: sparningen går ändå */
+  }
+}
+
+/** En vara ur kopian har de fält som listorna och sorteringen läser. */
+function arProdukt(x: unknown): x is Product {
+  if (!x || typeof x !== "object") return false;
+  const p = x as Record<string, unknown>;
+  return (
+    typeof p.id === "string" && p.id.length > 0 &&
+    typeof p.slug === "string" && p.slug.length > 0 &&
+    typeof p.name === "string" &&
+    typeof p.img === "string" && p.img.length > 0 &&
+    typeof p.price === "string" &&
+    typeof p.priceNum === "number" &&
+    typeof p.inStock === "boolean" &&
+    typeof p.createdAt === "number" &&
+    typeof p.updatedAt === "number" &&
+    typeof p.popularity === "number" &&
+    typeof p.imageScore === "number" &&
+    Array.isArray(p.gallery) &&
+    Array.isArray(p.collectionIds) &&
+    Array.isArray(p.variants) &&
+    Array.isArray(p.imageFlags)
+  );
+}
+
+/** Kopians varor som Product, när varje vara har formen. Annars null och katalogen hämtas från Wix. */
+function produkterUrKopia(k: Kopia | null): { lista: Product[]; byggd: number } | null {
+  if (!k) return null;
+  if (!k.lista.every(arProdukt)) {
+    console.warn("[katalog] kopian har varor utan de fält listorna läser och används inte. Katalogen hämtas från Wix.");
+    return null;
+  }
+  return { lista: k.lista, byggd: k.byggd };
+}
+
+function franKopian(k: { lista: Product[]; byggd: number }, t0: number, hur: string): Product[] {
+  // Katalogens ålder är kopians: getProductsFarska hämtar om när den är för gammal.
+  katalogHamtad = k.byggd;
+  console.info(
+    `[katalog] ny instans: katalogen lästes ur kopian${hur} (${k.lista.length} varor, byggd för `
+      + `${Math.round((Date.now() - k.byggd) / 60000)} min sedan, ${((Date.now() - t0) / 1000).toFixed(1)} s) i stället för att hämtas från Wix`,
+  );
+  return k.lista;
+}
+
+/**
+ * En ny instans katalog (lib/katalog-kopia.ts, mätt 2026-12-02: 93 Wix-anrop
+ * och 33 s): först kopian, sedan en annan instans pågående hämtning, sist Wix
+ * själv. Förnyelsen (farskEllerBehallen) går alltid till Wix.
+ */
+async function hamtaKatalog(): Promise<Product[]> {
+  if (!wix) return FALLBACK_PRODUCTS;
+  const t0 = Date.now();
+  const kopia = produkterUrKopia(await lasKatalogKopia());
+  if (kopia) return franKopian(kopia, t0, "");
+  // En annan instans hämtar redan: vänta på dess kopia i stället för att
+  // fråga Wix samtidigt (stormen efter en deploy, lib/hel-katalog.ts).
+  const startad = await pagaendeHamtning();
+  if (startad !== null) {
+    console.info(`[katalog] en annan instans hämtar katalogen sedan ${Math.round((Date.now() - startad) / 1000)} s; väntar på dess kopia`);
+    const vantad = produkterUrKopia(await vantaPaKatalogKopia(startad));
+    if (vantad) return franKopian(vantad, t0, " efter väntan");
+    console.info(`[katalog] ingen kopia kom på ${((Date.now() - t0) / 1000).toFixed(1)} s; hämtar själv från Wix`);
+  }
+  await markeraHamtning();
+  const lista = await fetchProducts();
+  // Föll hämtningen ska ingen vänta på den.
+  if (DEGRADERADE.has(lista)) await slappHamtning();
+  return lista;
 }
 
 // Promise-cached so concurrent callers (page + header) share ONE request, not parallel ones.
@@ -678,8 +778,9 @@ async function fetchProducts(): Promise<Product[]> {
 // timmar. Kollen görs därför på VÄRDET, i varje anropares rendering.
 export const getProducts = cache(async (): Promise<Product[]> => {
   if (!productsPromise) {
-    productsPromise = fetchProducts();
+    // Kopian sätter katalogHamtad till sin egen ålder när den läses.
     katalogHamtad = Date.now();
+    productsPromise = hamtaKatalog();
   }
   const lista = await productsPromise;
   laddadKatalog = lista;

@@ -58,19 +58,79 @@ export function normalPostnr(v: unknown): string | null {
   return /^[1-9]\d{4}$/.test(s) ? `${s.slice(0, 3)} ${s.slice(3)}` : null;
 }
 
-/**
- * Telefonnumret i E.164. Svenska nummer skrivs ofta med nolla först
- * ("070-123 45 67"), utländska med + eller 00. Annars null.
- */
-export function normalTelefon(v: unknown): string | null {
+// ── Mobilnumret ────────────────────────────────────────────────────────────
+//
+// ☠️ Ett svenskt mobilnummer har alltid tio siffror: 07X-XXX XX XX, nio efter
+// +46 (PTS nummerplan: 070, 072, 073, 076 och 079). Kassan tog förr emot +46
+// följt av 7–10 siffror, och en kund skrev ett mobilnummer med en siffra för
+// lite: ordern fick +46 och åtta siffror, och transportören kunde inte avisera
+// till det (Leonard 2026-12-02). Nu nekas ett mobilnummer med fel antal siffror,
+// med en text som säger hur många som fattas eller är för många.
+//
+// Bara det som SÄKERT är fel nekas, samma princip som e-posten nedan. Fasta
+// nummer har olika längd (08-12 34 56 till 0910-123 456) och prövas som förut,
+// liksom utländska nummer (+ eller 00).
+//
+// Ett mobilnummer utan nollan ("70 123 45 67") tas emot och får nollan: nio
+// siffror som börjar på 70, 72, 73, 76 eller 79 kan inte vara något annat.
+
+/** Ett svenskt mobilnummer efter +46: 7 och 0, 2, 3, 6 eller 9. */
+const SVENSKT_MOBILNUMMER = /^7[02369]/;
+/** Siffror i ett svenskt mobilnummer efter +46. Tio med nollan. */
+const MOBIL_SIFFROR = 9;
+
+/** Numret tolkat: E.164, eller varför det inte går. `antal` är siffrorna som fattas eller är för många. */
+export type Telefontolkning =
+  | { ok: true; e164: string }
+  | { ok: false; skal: "form" }
+  | { ok: false; skal: "kort" | "lang"; antal: number };
+
+/** Numret som kassan läser det. Se blocket ovan. */
+export function tolkaTelefon(v: unknown): Telefontolkning {
   let s = text(v).replace(/[\s\-().]/g, "");
   if (s.startsWith("00")) s = `+${s.slice(2)}`;
   else if (/^0\d/.test(s)) s = `+46${s.slice(1)}`;
-  if (!/^\+\d{7,15}$/.test(s)) return null;
+  else if (/^7[02369]\d*$/.test(s)) s = `+46${s}`;
+  if (!/^\+\d+$/.test(s)) return { ok: false, skal: "form" };
   // +460… är ett felskrivet svenskt nummer (nollan följde med).
   if (s.startsWith("+460")) s = `+46${s.slice(4)}`;
-  if (s.startsWith("+46") && !/^\+46\d{7,10}$/.test(s)) return null;
-  return s;
+  if (!s.startsWith("+46")) return /^\+\d{7,15}$/.test(s) ? { ok: true, e164: s } : { ok: false, skal: "form" };
+  const nsn = s.slice(3);
+  if (SVENSKT_MOBILNUMMER.test(nsn)) {
+    if (nsn.length < MOBIL_SIFFROR) return { ok: false, skal: "kort", antal: MOBIL_SIFFROR - nsn.length };
+    if (nsn.length > MOBIL_SIFFROR) return { ok: false, skal: "lang", antal: nsn.length - MOBIL_SIFFROR };
+    return { ok: true, e164: s };
+  }
+  return /^\d{7,10}$/.test(nsn) ? { ok: true, e164: s } : { ok: false, skal: "form" };
+}
+
+/**
+ * Telefonnumret i E.164. Svenska nummer skrivs ofta med nolla först
+ * ("070-123 45 67"), utländska med + eller 00. Ett svenskt mobilnummer ska ha
+ * tio siffror. Annars null.
+ */
+export function normalTelefon(v: unknown): string | null {
+  const t = tolkaTelefon(v);
+  return t.ok ? t.e164 : null;
+}
+
+const RAKNEORD = ["", "en", "två", "tre"];
+const MOBIL_FORM = "Ett mobilnummer har tio siffror, som 070 123 45 67.";
+
+/**
+ * Felet under fältet när numret inte går att använda, eller null när det går
+ * (eller är tomt: då gäller "Skriv ditt mobilnummer."). Ett mobilnummer med
+ * fel antal siffror får veta hur många som fattas eller är för många.
+ */
+export function telefonFelText(v: unknown): string | null {
+  if (!text(v)) return null;
+  const t = tolkaTelefon(v);
+  if (t.ok) return null;
+  if (t.skal === "form") return KASSA_TEXT.telefon.fel ?? MOBIL_FORM;
+  const ord = RAKNEORD[t.antal];
+  if (!ord) return `Numret är för ${t.skal === "kort" ? "kort" : "långt"}. ${MOBIL_FORM}`;
+  const siffror = t.antal === 1 ? "siffra" : "siffror";
+  return t.skal === "kort" ? `Det fattas ${ord} ${siffror}. ${MOBIL_FORM}` : `Det är ${ord} ${siffror} för mycket. ${MOBIL_FORM}`;
 }
 
 export const KASSA_TEXT: Record<Falt, { saknas: string; fel?: string }> = {
@@ -368,7 +428,7 @@ export function provaKassa(inn: KassaIn): KassaProv {
   const telRa = r("telefon");
   const telefon = normalTelefon(telRa);
   if (!telRa) fel.telefon = KASSA_TEXT.telefon.saknas;
-  else if (!telefon) fel.telefon = KASSA_TEXT.telefon.fel;
+  else if (!telefon) fel.telefon = telefonFelText(telRa) ?? KASSA_TEXT.telefon.fel;
 
   const pnRa = r("postnr");
   const postnr = normalPostnr(pnRa);

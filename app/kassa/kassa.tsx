@@ -42,7 +42,7 @@ import { tightFillUrl } from "../../lib/wix-image";
 import { valdaAlternativ } from "../../lib/cart-shape";
 import { DELIVERY_MAX_DAYS, DELIVERY_MIN_DAYS, DELIVERY_TIME, FREE_SHIPPING_FROM_KR, fraktKr } from "../../lib/shipping";
 import { leveransIntervall } from "../../lib/leveransdatum";
-import { ADRESS_FALT, LAN, adressFranStripe, epostDoman, epostFelText, epostFelUtanForslag, faltGiltigt, forstaFel, kundFranPlanbok, lanFranPostnr, provaKassa, normalPostnr, normalTelefon, snyggtTelefon, type Falt } from "../../lib/kassa/formular";
+import { ADRESS_FALT, LAN, adressFranStripe, epostDoman, epostFelText, epostFelUtanForslag, faltGiltigt, forstaFel, kundFranPlanbok, lanFranPostnr, provaKassa, normalPostnr, normalTelefon, snyggtTelefon, telefonFelText, type Falt } from "../../lib/kassa/formular";
 import { visaTomKorg } from "../../lib/kassa/vy";
 import { epostForslag } from "../../lib/kassa/epost-forslag";
 import {
@@ -647,7 +647,14 @@ export function Kassa({
   /** Kunden lämnar ett fält: bocken och förslagen visas, numret skrivs snyggt. */
   const lamna = (f: FormFalt) => () => {
     setRorda((r) => (r.has(f) ? r : new Set(r).add(f)));
-    if (f === "telefon") setVarden((x) => ({ ...x, telefon: snyggtTelefon(x.telefon.trim()) }));
+    if (f === "telefon") {
+      setVarden((x) => ({ ...x, telefon: snyggtTelefon(x.telefon.trim()) }));
+      // Ett nummer som inte går att använda visas direkt när kunden lämnar
+      // fältet, som e-posten (Leonard 2026-12-02: ett mobilnummer med en siffra
+      // för lite gick igenom). Ett tomt fält får sitt fel först vid köpet.
+      const felText = telefonFelText(varden.telefon);
+      if (felText) setFel((x) => ({ ...x, telefon: felText }));
+    }
     if (f === "epost") {
       setVarden((x) => ({ ...x, epost: x.epost.trim() }));
       provaEpost(varden.epost.trim());

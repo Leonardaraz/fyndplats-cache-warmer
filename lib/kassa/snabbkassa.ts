@@ -300,7 +300,8 @@ type Orsak = NonNullable<Parameters<StripeExpressCheckoutElementConfirmEvent["pa
 /** Plånbokens fel, med kundens ord. Kunden rättar i Apple Pay eller Google Pay, inte i formuläret. */
 export const PLANBOK_TEXT: Partial<Record<Falt, string>> = {
   epost: "Plånboken gav ingen giltig e-postadress. Lägg till en och försök igen.",
-  telefon: "Plånboken gav inget mobilnummer som transportören kan avisera till. Lägg till ett och försök igen.",
+  // Gäller både ett saknat nummer och ett med fel antal siffror (lib/kassa/formular.ts, tolkaTelefon).
+  telefon: "Plånboken gav inget mobilnummer som transportören kan avisera till. Ett mobilnummer har tio siffror, som 070 123 45 67. Lägg till eller rätta det och försök igen.",
   fornamn: "Leveransadressen saknar namn. Skriv för- och efternamn och försök igen.",
   efternamn: "Leveransadressen saknar efternamn. Skriv för- och efternamn och försök igen.",
   gata: "Leveransadressen saknar gatuadress. Lägg till den och försök igen.",
