@@ -16,6 +16,17 @@
 // bakgrunden. Search Console har en egen timeout och ska aldrig vänta på ett
 // bygge (mätt 2026-08-24: 24,4 s med kalla Wix-cachar).
 //
+// Mätt på förhandsbygget 2026-12-02: första hämtningen MISS, sedan HIT med
+// växande ålder, fortfarande HIT efter elva minuter. Byggets tabell visar
+// "10m": bildbetygen (lib/image-scores.ts) hämtas med revalidate 600, och den
+// tiden räknas in när sitemapen ritas i samma körning som katalogen hämtas
+// från Wix. Läses katalogen ur minnet eller ur kopian gäller timmen här.
+// ☠️ Tabellen bevisar inget: den gamla app/sitemap.ts stod också som "10m" och
+// svarade ändå HIT med 15 timmars ålder. Beviset är att sökindexet, en rutt av
+// samma slag, svarade STALE efter sin timme och var 16 s gammalt nästa gång.
+// Storleken är ingen spärr: sitemapen är 1,9 MB och sökindexet 2,6 MB, medan
+// flödena som route-ISR aldrig byggde om var 10–19 MB (CLAUDE.md).
+//
 // Listan byggs på en färsk katalog som kastar på reservkatalogen
 // (lib/site-urls.ts): en ombyggnad som kastar behåller den förra sitemapen
 // (lib/hel-katalog.ts).

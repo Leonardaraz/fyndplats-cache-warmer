@@ -1737,6 +1737,12 @@ ordentliga lösningar på det som behövde fixas.
   samma kväll). Sitemapen är därför `app/sitemap.xml/route.ts`, med XML:en i
   Nexts egen form (`lib/sitemap-xml.ts`, provet jämför tecken för tecken med
   Nexts `resolveSitemap`). `app/sitemap.ts` får inte komma tillbaka.
+  ☠️ Byggets tabell bevisar inget: den gamla sitemapen stod som `○ /sitemap.xml
+  10m 1y` och svarade ändå HIT med 15 timmars ålder. Beviset är att
+  `/api/search-index`, en rutt av samma slag, svarade STALE efter sin timme och
+  var 16 s gammal vid nästa hämtning (www 2026-12-02 21:58). Storleken spärrar
+  inte: sitemapen är 1,9 MB och sökindexet 2,6 MB, medan flödena som route-ISR
+  aldrig byggde om var 10–19 MB.
 - **Medlemsprisets adress är stängd i robots.txt.** Produktsidans HTML bär
   `/api/medlem/priser?p=…` som text i ett skript, så Google hämtade en adress
   per produkt. Den svarar 200 med `{"medlemspris":false,"skal":"utloggad"}`,
@@ -5204,7 +5210,17 @@ det. Kassan tog förr emot +46 följt av 7–10 siffror.
 - Bara det som säkert är fel nekas: fasta nummer (08-12 34 56 till 0910-123
   456) och utländska nummer prövas som förut. Ett mobilnummer utan nollan
   ("70 123 45 67") tas emot och får nollan.
+- Auditen samma kväll hittade två former som säkert är rätt men nekades, både
+  före och efter ändringen: landsnumret utan plus ("46 70 123 45 67") och
+  tankstreck eller snedstreck i numret ("070–123 45 67", vanligt när numret
+  klistras in ur ett dokument). Båda tas nu emot. 46 följt av sju till tio
+  siffror kan bara vara +46, eftersom ett svenskt nummer annars skrivs med nolla
+  först.
 - Ett felaktigt nummer sparas inte på korgen (`/api/kassa/kontakt`).
+- Mätt i Chromium som iPhone 13 mot förhandsbygget: en siffra för lite och en
+  för mycket ger rätt text och `aria-invalid`, felet släcks medan kunden
+  skriver, rätt nummer får bocken och skrivs "070 123 45 67", fast nummer och
+  tomt fält som förut, inga fel i sidan.
 
 Prov: `lib/kassa/telefon.test.ts`.
 

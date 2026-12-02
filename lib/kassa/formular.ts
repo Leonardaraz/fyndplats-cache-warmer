@@ -73,6 +73,11 @@ export function normalPostnr(v: unknown): string | null {
 //
 // Ett mobilnummer utan nollan ("70 123 45 67") tas emot och får nollan: nio
 // siffror som börjar på 70, 72, 73, 76 eller 79 kan inte vara något annat.
+// Landsnumret utan plus ("46 70 123 45 67") tas också emot: ett svenskt nummer
+// skrivs annars med nolla först, så 46 följt av sju till tio siffror kan bara
+// vara +46. Och tankstreck och snedstreck räknas som mellanrum, som bindestreck
+// alltid gjort: ett nummer som klistras in ur ett dokument har ofta "–" (auditen
+// 2026-12-02, båda nekades förut med "Skriv det som 070 123 45 67.").
 
 /** Ett svenskt mobilnummer efter +46: 7 och 0, 2, 3, 6 eller 9. */
 const SVENSKT_MOBILNUMMER = /^7[02369]/;
@@ -87,10 +92,12 @@ export type Telefontolkning =
 
 /** Numret som kassan läser det. Se blocket ovan. */
 export function tolkaTelefon(v: unknown): Telefontolkning {
-  let s = text(v).replace(/[\s\-().]/g, "");
+  // Mellanrum, bindestreck, parenteser, punkter, snedstreck, tankstreck (U+2010–2015) och minustecken.
+  let s = text(v).replace(/[\s\-().\/‐-―−]/g, "");
   if (s.startsWith("00")) s = `+${s.slice(2)}`;
   else if (/^0\d/.test(s)) s = `+46${s.slice(1)}`;
   else if (/^7[02369]\d*$/.test(s)) s = `+46${s}`;
+  else if (/^46\d{7,10}$/.test(s)) s = `+${s}`;
   if (!/^\+\d+$/.test(s)) return { ok: false, skal: "form" };
   // +460… är ett felskrivet svenskt nummer (nollan följde med).
   if (s.startsWith("+460")) s = `+46${s.slice(4)}`;

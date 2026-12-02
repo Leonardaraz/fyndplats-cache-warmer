@@ -49,6 +49,33 @@ test("ett mobilnummer utan nollan får nollan, och skrivs som kunden känner ige
   assert.equal(telefonFelText("70 123 45 6"), `Det fattas en siffra. ${MOBIL_FORM}`);
 });
 
+test("landsnumret utan plus, tankstreck och snedstreck tas emot (auditen 2026-12-02)", () => {
+  // Förut nekades alla med "Skriv det som 070 123 45 67." fast numret säkert är rätt.
+  const former = [
+    "46 70 123 45 67",
+    "46701234567",
+    "46 (0)70 123 45 67",
+    "070–123 45 67", // tankstreck, vanligt i ett nummer som klistras in ur ett dokument
+    "070—123 45 67", // långt tankstreck
+    "070‐123 45 67", // typografiskt bindestreck
+    "070−123 45 67", // minustecken
+    "070/123 45 67",
+    "+46 70 123 45 67", // hårda mellanslag
+  ];
+  for (const v of former) {
+    assert.equal(normalTelefon(v), "+46701234567", v);
+    assert.equal(faltGiltigt("telefon", v), true, v);
+  }
+  assert.equal(snyggtTelefon("46701234567"), "070 123 45 67");
+  assert.equal(normalTelefon("46 8 123 456 78"), "+46812345678");
+  // Med en siffra för lite: samma fel som i de andra formerna.
+  assert.equal(telefonFelText("46 70 123 45 6"), `Det fattas en siffra. ${MOBIL_FORM}`);
+  assert.equal(telefonFelText("070–123 45 6"), `Det fattas en siffra. ${MOBIL_FORM}`);
+  // 46 med för få siffror för ett helt nummer läses inte som +46.
+  assert.equal(telefonFelText("46 12 34"), KASSA_TEXT.telefon.fel);
+  assert.equal(normalTelefon("461234"), null);
+});
+
 test("fasta nummer och utländska nummer prövas som förut", () => {
   assert.equal(normalTelefon("08-12 34 56"), "+468123456");
   assert.equal(normalTelefon("08-123 456 78"), "+46812345678");
