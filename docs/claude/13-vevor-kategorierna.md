@@ -92,7 +92,8 @@ avdelning och underkategori. Första regel som passar vinner.
   dryckesdispenser är värme. Märkningen görs som för vapenskåpen, på alla
   VEVOR-rader och i samma steg, och en publicerad spritapparat räknas i
   `spritapparat.publicerade`. Morgonmejlet listar synliga vapenskåp och
-  spritapparater för sig ("VEVOR-SIDOR SOM INTE FÅR SÄLJAS"). Bryggutrustning
+  spritapparater för sig ("VEVOR-SIDOR SOM INTE FÅR SÄLJAS"), men mejlas bara på
+  begäran sedan 2026-12-02 (39-orderpipelinen.md). Bryggutrustning
   utan destillator (jästankar, bryggsystem, kittlar) säljs som vanligt.
 - **Publiceringsspärren** (`lib/publicering.ts`) vägrar ett märkt vapenskåp och
   en märkt spritapparat på alla vägar, före GPSR, och kön visar "🔒 Vapenskåp,

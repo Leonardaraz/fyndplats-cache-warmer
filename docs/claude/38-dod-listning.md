@@ -106,6 +106,9 @@ Den läker INTE av sig själv. Enda vägen tillbaka är ny OAuth för hand:
 öppna **`/api/aliexpress/auth`** i en webbläsare, godkänn hos AliExpress, klart
 (callbacken sparar de nya tokens). Rutten kräver ingen hemlighet.
 
+Sedan 2026-12-02 mejlar morgonkollen inte av sig själv: raderna nedan står i
+mejlet på begäran (39-orderpipelinen.md, "Morgonkollen mejlar inte längre").
+
 Morgonmejlet larmar sedan dess på utgången token, och varnar när mindre än
 ETT schemaintervall (12 h) återstår — då har den automatiska förnyelsen redan
 haft minst ett försök och missat, alltså är något verkligt fel. Ett tidigare
@@ -187,7 +190,8 @@ nu torrkörningar och statusraden säger det rakt ut.
   EN `consecutiveFails`-räknare och EN larm-strypning, så en Wix-utage och en
   stannad synk hade delat tillstånd och larm. Kräver egen state-nyckel.
   Morgonmejlet larmar däremot sedan 2026-08-28 (se nästa avsnitt) — det är
-  billigare och räckte för att fånga fallet.
+  billigare och räckte för att fånga fallet. Sedan 2026-12-02 mejlas det bara
+  på begäran (39-orderpipelinen.md).
 
 ### ☠️ Synken låg nere i 57 timmar och ingenting sa till (2026-08-28)
 
