@@ -1,2 +1,3 @@
 # Form: <kort> <tal> <vad som lästes av eller räknades>
 # Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+4963fe62 68 150 lb × 0,4536 = 68,04 kg, avrundat nedåt
