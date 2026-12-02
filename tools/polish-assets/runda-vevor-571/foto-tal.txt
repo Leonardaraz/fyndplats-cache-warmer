@@ -1,0 +1,6 @@
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+7cd7035c 100 specifikationens 220 lbs omräknat till kg (220 × 0,4536 = 99,8)
+7cd7035c 8 antalet mått som säljbildens måttritning visar (åtta mått räknade i bilden)
+33919105 100 säljbildens 220 lbs omräknat till kg (220 × 0,4536 = 99,8)
+ef1a1bc7 100 säljbildens 220 lbs omräknat till kg (220 × 0,4536 = 99,8)
