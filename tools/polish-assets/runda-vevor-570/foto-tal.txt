@@ -1,0 +1,8 @@
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+f8beb9db 10 säljbilden v02 anger Air Supply Pressure 3-10 bar
+f8beb9db 3,3 säljbilden v07 anger Ice outlet hose 3.3 m
+f8beb9db 48,13 säljbilden v07 anger Net Weight 48.13 kg med EU 42.9 kg
+45f539dd 3700 säljbilden v07 anger 12 ft / 3700 mm
+45f539dd 342 säljbilden v07 anger 13.5 in / 342 mm
+45f539dd 5,8 säljbilden v07 anger Product Weight 12.8 lbs / 5.8 kg

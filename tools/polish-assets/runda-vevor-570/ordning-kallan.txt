@@ -1,0 +1,5 @@
+c30dbb20	position 3 är ett vanligt foto (maskinen snett från höger med orange sidopanel och tillbehör bredvid), inte en måttbild
+96127cf8	position 3 är ett vanligt foto (maskinen snett från höger med tillbehören uppställda uppe till vänster), inte en måttbild
+f8beb9db	position 3 är ett vanligt foto (maskinen med uppfällt lock och en slang med pistol och tillbehör bredvid), inte en måttbild
+45f539dd	position 3 är ett vanligt foto (alla delar i satsen utlagda på vit botten), inte en måttbild
+e208a62b	position 3 är ett vanligt foto (skåpet med de två nedre lådorna utdragna och fyllda med hängmappar), inte en måttbild

@@ -1,0 +1,2 @@
+45f539dd 1 5 spegelvänd kopia av position 1 (spegelvänt avstånd 0,000), position 5 stryks med Bilder bort efter skrivningen
+e208a62b 1 5 spegelvänd kopia av position 1 (spegelvänt avstånd 0,002), position 5 stryks med Bilder bort efter skrivningen

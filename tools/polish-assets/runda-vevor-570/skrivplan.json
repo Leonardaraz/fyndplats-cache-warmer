@@ -1,0 +1,222 @@
+{
+ "runda": "runda-vevor-570",
+ "produkter": [
+  {
+   "kort": "c30dbb20",
+   "pid": "c30dbb20-236b-4ea7-bff3-b29eaf7693a6",
+   "namn": "Rengörare för bränsleinsprutare med ultraljud och 9 testfunktioner, 4 cylindrar",
+   "slug": "rengorare-bransleinsprutare-ultraljud-9-testfunktioner-4-cylindrar",
+   "html": "<p>Det här är en rengörare och testare för bränsleinsprutare som enligt källan rengör med ultraljud och testar fyra insprutare åt gången med nio testfunktioner. Specifikationen anger AC 110 till 220 V och 50/60 Hz, 70 W ultraljudseffekt, en rengöringstank på 2000 ml, vikten 9,1 kg och måtten 345 × 265 × 335 mm.</p>\n\n<h2>Rengöring med ultraljud</h2>\n<p>Texten och punkterna anger att ultraljudsvågor tränger in i insprutarnas inre hål för att rengöra kolavlagringar. Specifikationen anger ultraljudseffekten 70 W, frekvensen 28 kHz ± 0,5 kHz och en rengöringstank på 2000 ml, och texten anger tre rengöringslägen. Rengöringstiden är 0 till 10 min enligt specifikationen. Källan innehåller inget prov av hur mycket avlagringar som tas bort.</p>\n\n<h2>Fyra cylindrar och nio testfunktioner</h2>\n<p>Specifikationen anger fyra cylindrar på 110 ml vardera, och texten anger att fyra insprutare testas samtidigt. Texten anger nio testfunktioner som simulerar olika motorförhållanden, så att man kan se finfördelning, droppbildning, igensättning, sprutvinkel och jämnhet och jämföra före och efter rengöringen. En säljbild listar tomgångstest, test vid medelvarv, test vid högvarv, accelerationstest, test vid varierande varv, läckagetest och sprutprov vid tomgång, medelvarv och högvarv. Källan nämner inga gränsvärden för ett godkänt resultat.</p>\n\n<h2>Spänning, tryck och styrning</h2>\n<p>Specifikationen anger matningen AC 110 till 220 V och 50/60 Hz. Insprutarna drivs med DC 12 V, och som kompatibel injektortyp anger specifikationen standard 12 V-drivna bränsleinsprutare. Systemets driftstryck är 0 till 0,6 MPa, och PWM-pulsen går att ställa från 0 till 20,0 ms i steg om 0,1 ms. Källan nämner inte hur matningsspänningen väljs och innehåller ingen uppgift om stickproppen.</p>\n\n<h2>Kontakter och tillbehör</h2>\n<p>Punkterna anger att maskinen levereras med kontakter och tillbehör i olika storlekar för olika insprutare. Fotona visar adaptrar, tätningsringar och fyra kablar med röda klämmor. Källan innehåller ingen innehållslista, så sidan anger inte hur många adaptrar som ingår eller vilka insprutare de passar.</p>\n\n<h2>Dräneringsventil</h2>\n<p>Texten anger en dräneringsventil som tömmer ut använda rengörings- och testvätskor, och fotot av baksidan visar en ventil med röd spak. Källan nämner inte vilka vätskor som ska användas och innehåller inga anvisningar för hanteringen av dem.</p>\n\n<h2>Mått och vikt</h2>\n<p>Specifikationen anger nettovikten 9,1 kg och produktmåtten 345 × 265 × 335 mm, och en säljbild visar samma mått.</p>\n\n<h2>Det som syns på bilderna</h2>\n<p>Fotona visar en maskin med svart front och orange sidopaneler, fyra graderade cylindrar, en tryckmätare och en tjock svart slang över toppen, en kontrollpanel med röda siffror, knappar och ett vridreglage, kablar med röda klämmor på sidan, ventilationsspringor och en dräneringsventil på baksidan och tillbehör bredvid. Märket och etiketterna på maskinen återges inte här.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Ultraljudsrengöring och test av fyra bränsleinsprutare åt gången</p></li>\n<li><p>Nio testfunktioner och tre rengöringslägen enligt källan</p></li>\n<li><p>AC 110 till 220 V, 50/60 Hz och 70 W ultraljudseffekt</p></li>\n<li><p>Rengöringstank på 2000 ml och 110 ml per cylinder</p></li>\n<li><p>Tryck 0 till 0,6 MPa och rengöringstid 0 till 10 min</p></li>\n<li><p>Vikt 9,1 kg och mått 345 × 265 × 335 mm</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Matning:</span> AC 110 till 220 V, 50/60 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Ultraljudseffekt:</span> 70 W</p></li>\n<li><p><span style=\"font-weight: 700\">Ultraljudsfrekvens:</span> 28 kHz ± 0,5 kHz</p></li>\n<li><p><span style=\"font-weight: 700\">Antal cylindrar:</span> 4</p></li>\n<li><p><span style=\"font-weight: 700\">Kapacitet per cylinder:</span> 110 ml</p></li>\n<li><p><span style=\"font-weight: 700\">Rengöringstank:</span> 2000 ml</p></li>\n<li><p><span style=\"font-weight: 700\">Kompatibel injektortyp:</span> Standard 12 V-driven bränsleinsprutare</p></li>\n<li><p><span style=\"font-weight: 700\">Systemets driftspänning:</span> DC 12 V</p></li>\n<li><p><span style=\"font-weight: 700\">Systemets driftstryck:</span> 0 till 0,6 MPa</p></li>\n<li><p><span style=\"font-weight: 700\">Rengöringstid:</span> 0 till 10 min</p></li>\n<li><p><span style=\"font-weight: 700\">PWM-puls och steg:</span> 0 till 20,0 ms och 0,1 ms</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 9,1 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Produktmått:</span> 345 × 265 × 335 mm</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Källan innehåller inga skötselråd. Texten anger en dräneringsventil för att tömma ut använda rengörings- och testvätskor.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur många insprutare kan testas åt gången?</span></p>\n<p>Fyra. Specifikationen anger fyra cylindrar på 110 ml vardera, och texten anger att fyra insprutare testas samtidigt.</p>\n<p><span style=\"font-weight: 700\">Vilka tester finns?</span></p>\n<p>Texten anger nio testfunktioner. En säljbild listar tomgångstest, test vid medelvarv, test vid högvarv, accelerationstest, test vid varierande varv, läckagetest och sprutprov vid tomgång, medelvarv och högvarv.</p>\n<p><span style=\"font-weight: 700\">Vilken spänning behövs?</span></p>\n<p>Specifikationen anger AC 110 till 220 V och 50/60 Hz för maskinen och DC 12 V för insprutarna. Källan nämner inte hur matningsspänningen väljs och innehåller ingen uppgift om stickproppen.</p>\n<p><span style=\"font-weight: 700\">Vilka insprutare passar?</span></p>\n<p>Specifikationen anger standard 12 V-drivna bränsleinsprutare. Källan innehåller ingen lista över fordon, motorer eller märken.</p>\n<p><span style=\"font-weight: 700\">Vilka vätskor ska användas?</span></p>\n<p>Källan nämner inte det och innehåller inga anvisningar för hanteringen av vätskorna.</p>\n<p><span style=\"font-weight: 700\">Vad väger maskinen?</span></p>\n<p>9,1 kg enligt specifikationen, och måtten är 345 × 265 × 335 mm.</p>\n\n<h2>Produktsäkerhet</h2><ul><li>Källan innehåller inga säkerhetsanvisningar för arbete med bränsle, bränsleinsprutare eller vätskor under tryck, och inget intyg, ingen norm och inget prov av maskinen. Sidan bekräftar inte att maskinen passar ett visst fordon eller en viss insprutare.</li></ul>",
+   "seoTitel": "Rengörare för bränsleinsprutare, 4 cylindrar | Fyndplats",
+   "seoBesk": "Rengörare och testare för bränsleinsprutare med ultraljud, nio testfunktioner och fyra cylindrar. AC 110 till 220 V, 70 W, 28 kHz och 9,1 kg.",
+   "media": [
+    {
+     "id": "b379ce_386e816420594d62bd1ca1037d00363f~mv2.jpg",
+     "altText": "Maskinen sedd framifrån med fyra cylindrar och en tryckmätare, med adaptrar, tätningsringar och kablar bredvid, på vit botten"
+    },
+    {
+     "id": "b379ce_23bff8c089544cc59035d33394348741~mv2.jpg",
+     "altText": "Maskinen sedd rakt framifrån mot mörk bakgrund, med fyra graderade cylindrar, tryckmätare och kontrollpanel med röda siffror"
+    },
+    {
+     "id": "b379ce_3bb970c00d8144879a16279a8721baed~mv2.jpg",
+     "altText": "Maskinen sedd snett från höger med orange sidopanel, fyra insprutare med röda klämmor och tillbehör bredvid, på vit botten"
+    },
+    {
+     "id": "b379ce_b0d8ab75744645928b9df0fe54c0086e~mv2.jpg",
+     "altText": "Maskinen sedd snett från vänster med orange sidopanel och en handtagsöppning, med slangen i en båge över toppen, på vit botten"
+    },
+    {
+     "id": "b379ce_a4547c0aa2254f1e83742646b8446c15~mv2.jpg",
+     "altText": "Maskinens baksida med ventilationsspringor, en dräneringsventil med röd spak och två etiketter längst ned, på vit botten"
+    },
+    {
+     "id": "b379ce_96e696197d54473293b160fc7e97309d~mv2.jpg",
+     "altText": "Maskinen sedd framifrån med fyra insprutare, svarta kablar med röda klämmor på höger sida och kontrollpanelen, på vit botten"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Verkstadsutrustning"
+   ],
+   "sku": "FP-injektortestare-4-cylindrar",
+   "variantId": "920a62d5-4c30-49d8-8851-7ac419a6efdc",
+   "textHash": "14f78238f27edba8",
+   "textTecken": 6270
+  },
+  {
+   "kort": "96127cf8",
+   "pid": "96127cf8-815b-4dcb-afa0-3ce6db735e19",
+   "namn": "Rengörare för bränsleinsprutare med ultraljud och 9 testfunktioner, 6 cylindrar",
+   "slug": "rengorare-bransleinsprutare-ultraljud-9-testfunktioner-6-cylindrar",
+   "html": "<p>Det här är en rengörare och testare för bränsleinsprutare som enligt källan rengör med ultraljud och testar sex insprutare åt gången med nio testfunktioner. Specifikationen anger AC 220 till 240 V och 50 Hz, 70 W ultraljudseffekt, en rengöringstank på 2000 ml, vikten 15,7 kg och måtten 370 × 370 × 405 mm.</p>\n\n<h2>Rengöring med ultraljud</h2>\n<p>Texten och punkterna anger att ultraljudsvågor tränger in i insprutarnas inre hål för att rengöra kolavlagringar. Specifikationen anger ultraljudseffekten 70 W, frekvensen 28 kHz och en rengöringstank på 2000 ml, och texten anger tre rengöringslägen. Rengöringstiden är 0 till 10 min enligt specifikationen. Källan innehåller inget prov av hur mycket avlagringar som tas bort.</p>\n\n<h2>Sex cylindrar och nio testfunktioner</h2>\n<p>Specifikationen anger sex cylindrar på 110 ml vardera, och texten anger att sex insprutare testas samtidigt. Texten anger nio testfunktioner som simulerar olika motorförhållanden, så att man kan se finfördelning, droppbildning, igensättning, sprutvinkel och jämnhet och jämföra före och efter rengöringen. En säljbild listar tomgångstest, test vid medelvarv, test vid högvarv, accelerationstest, test vid varierande varv, läckagetest och sprutprov vid tomgång, medelvarv och högvarv. Källan nämner inga gränsvärden för ett godkänt resultat.</p>\n\n<h2>Tre valbara spänningar för insprutarna</h2>\n<p>Specifikationen anger systemets driftspänning DC 12 V, 70 V och 120 V, och punkterna och texten anger tre valbara spänningar för insprutare av typerna EFI, FSI och GDI. En säljbild anger 12 V för EFI och 70 V och 120 V för FSI och GDI. Texten nämner flera bilmärken med direktinsprutningsmotorer, och märkena återges inte här. Källan innehåller inga säkerhetsanvisningar för spänningarna 70 V och 120 V och ingen lista över motorer.</p>\n\n<h2>Matning och tryck</h2>\n<p>Specifikationen anger matningen AC 220 till 240 V och 50 Hz. Systemets driftstryck är 0 till 0,6 MPa, och PWM-pulsen går att ställa från 0 till 20,0 ms i steg om 0,1 ms enligt specifikationen. Källan innehåller ingen uppgift om stickproppen.</p>\n\n<h2>Kontakter, tillbehör och låda</h2>\n<p>Punkterna anger att maskinen levereras med kontakter och tillbehör i olika storlekar och en nedre låda för förvaring och snabb åtkomst till smådelar. Fotona visar en utdragen låda full av adaptrar, adaptrar i grupper, tätningsringar och sex kablar med röda klämmor. Källan innehåller ingen innehållslista, så sidan anger inte hur många adaptrar som ingår eller vilka insprutare de passar.</p>\n\n<h2>Mått och vikt</h2>\n<p>Specifikationen anger nettovikten 15,7 kg och produktmåtten 370 × 370 × 405 mm, och en säljbild visar samma mått.</p>\n\n<h2>Det som syns på bilderna</h2>\n<p>Fotona visar en maskin med svart front och orange sidopaneler, en metalltank med lock och bygel överst, sex graderade cylindrar, en tryckmätare och en svart slang över toppen, en kontrollpanel med röda siffror, knappar och en väljare för injektortyp, kablar med röda klämmor, en utdragen låda med adaptrar och ett fläktgaller på sidan. Märket och etiketterna på maskinen återges inte här.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Ultraljudsrengöring och test av sex bränsleinsprutare åt gången</p></li>\n<li><p>Nio testfunktioner och tre rengöringslägen enligt källan</p></li>\n<li><p>AC 220 till 240 V, 50 Hz och 70 W ultraljudseffekt</p></li>\n<li><p>Insprutartyperna EFI, GDI och FSI med DC 12 V, 70 V och 120 V</p></li>\n<li><p>Rengöringstank på 2000 ml och 110 ml per cylinder</p></li>\n<li><p>Nedre låda för kontakter, vikt 15,7 kg och mått 370 × 370 × 405 mm</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Matning:</span> AC 220 till 240 V, 50 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Ultraljudseffekt:</span> 70 W</p></li>\n<li><p><span style=\"font-weight: 700\">Ultraljudsfrekvens:</span> 28 kHz</p></li>\n<li><p><span style=\"font-weight: 700\">Antal cylindrar:</span> 6</p></li>\n<li><p><span style=\"font-weight: 700\">Kapacitet per cylinder:</span> 110 ml</p></li>\n<li><p><span style=\"font-weight: 700\">Rengöringstank:</span> 2000 ml</p></li>\n<li><p><span style=\"font-weight: 700\">Kompatibla injektortyper:</span> EFI, GDI och FSI</p></li>\n<li><p><span style=\"font-weight: 700\">Systemets driftspänning:</span> DC 12 V, 70 V och 120 V</p></li>\n<li><p><span style=\"font-weight: 700\">Systemets driftstryck:</span> 0 till 0,6 MPa</p></li>\n<li><p><span style=\"font-weight: 700\">Rengöringstid:</span> 0 till 10 min</p></li>\n<li><p><span style=\"font-weight: 700\">PWM-puls och steg:</span> 0 till 20,0 ms och 0,1 ms</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 15,7 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Produktmått:</span> 370 × 370 × 405 mm</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Källan innehåller inga skötselråd.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur många insprutare kan testas åt gången?</span></p>\n<p>Sex. Specifikationen anger sex cylindrar på 110 ml vardera, och texten anger att sex insprutare testas samtidigt.</p>\n<p><span style=\"font-weight: 700\">Vilka insprutartyper stöds?</span></p>\n<p>EFI, GDI och FSI enligt specifikationen. Texten nämner bilmärken som inte återges här, och källan innehåller ingen lista över motorer.</p>\n<p><span style=\"font-weight: 700\">Vilka spänningar använder insprutarna?</span></p>\n<p>DC 12 V, 70 V och 120 V enligt specifikationen, och punkterna anger att de är valbara. Källan innehåller inga säkerhetsanvisningar för spänningarna.</p>\n<p><span style=\"font-weight: 700\">Vilken spänning behövs för maskinen?</span></p>\n<p>AC 220 till 240 V och 50 Hz enligt specifikationen. Källan innehåller ingen uppgift om stickproppen.</p>\n<p><span style=\"font-weight: 700\">Vilka vätskor ska användas?</span></p>\n<p>Källan nämner inte det och innehåller inga anvisningar för hanteringen av vätskorna.</p>\n<p><span style=\"font-weight: 700\">Vad väger maskinen?</span></p>\n<p>15,7 kg enligt specifikationen, och måtten är 370 × 370 × 405 mm.</p>\n\n<h2>Produktsäkerhet</h2><ul><li>Källan innehåller inga säkerhetsanvisningar för arbete med bränsle, bränsleinsprutare eller vätskor under tryck eller för spänningarna 70 V och 120 V, och inget intyg, ingen norm och inget prov av maskinen. Sidan bekräftar inte att maskinen passar ett visst fordon eller en viss insprutare.</li></ul>",
+   "seoTitel": "Rengörare för bränsleinsprutare, 6 cylindrar | Fyndplats",
+   "seoBesk": "Rengörare och testare för bränsleinsprutare med ultraljud, nio testfunktioner och sex cylindrar. AC 220 till 240 V, 70 W, 28 kHz och 15,7 kg.",
+   "media": [
+    {
+     "id": "b379ce_56f968af4fd34429a7f2a07bc1288fed~mv2.jpg",
+     "altText": "Maskinen med en utdragen låda full av adaptrar och en metalltank med lock överst, med tillbehör framför, på vit botten"
+    },
+    {
+     "id": "b379ce_3544c9ffbd5147368f96499596ef0f5f~mv2.jpg",
+     "altText": "Maskinen sedd rakt framifrån mot mörk bakgrund, med sex insprutare på en skena överst, tryckmätare och kontrollpanel"
+    },
+    {
+     "id": "b379ce_228c1a2d6956479482e03eaf1004ba84~mv2.jpg",
+     "altText": "Maskinen sedd snett från höger med sex insprutare med röda klämmor och tillbehör uppställda uppe till vänster, på vit botten"
+    },
+    {
+     "id": "b379ce_24969c9c547b46f389d2b6f75c02e758~mv2.jpg",
+     "altText": "Maskinen sedd uppifrån och framifrån med metalltanken överst och den utdragna lådan med adaptrar i rader, på vit botten"
+    },
+    {
+     "id": "b379ce_d51724a3f907452fb9ee26a0d651817d~mv2.jpg",
+     "altText": "Maskinen sedd snett från vänster med sex insprutare med röda klämmor och en orange sida med fläktgaller, på vit botten"
+    },
+    {
+     "id": "b379ce_b1513b5a22734a9ab88592aa24f90cbd~mv2.jpg",
+     "altText": "Maskinen sedd rakt framifrån med sex insprutare och sex genomskinliga cylindrar och kontrollpanelen nedtill, på vit botten"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Verkstadsutrustning"
+   ],
+   "sku": "FP-injektortestare-6-cylindrar",
+   "variantId": "8f1a378e-c069-4f01-a6ee-d427d44d2963",
+   "textHash": "44274039f51f5c33",
+   "textTecken": 6275
+  },
+  {
+   "kort": "f8beb9db",
+   "pid": "f8beb9db-f2aa-4cd8-ac82-ccab96dae0a9",
+   "namn": "Torrisblästrare med 5 kg torriskapacitet, 600 W, 220 till 240 V, 42,9 kg",
+   "slug": "torrisblastrare-5-kg-torriskapacitet-600-w",
+   "html": "<p>Det här är en torrisblästringsmaskin som enligt källan driver torrispartiklar med tryckluft mot ytan som ska rengöras. Specifikationen anger torriskapaciteten 5 kg, effekten 600 W, nettovikten 42,9 kg och måtten 600 × 420 × 665 mm, och punkterna anger 220 till 240 V och 50 Hz. Torris och kompressor ingår inte.</p>\n\n<h2>Torris och tryckluft</h2>\n<p>Punkterna anger att maskinen accelererar torrispartiklar med högtrycksluft för att stöta bort och ta bort kolavlagringar utan demontering. Specifikationen anger torriskapaciteten 5 kg, torrismängden 0 till 3,2 kg/min och lufttrycket 0,3 till 1 MPa, och en säljbild anger lufttrycket 3 till 10 bar. Partiklarna ska enligt specifikationen och punkterna vara 2 till 4 mm i diameter och 3 till 8 mm långa.</p>\n\n<h2>Kompressor</h2>\n<p>Punkterna och texten anger att maskinen kräver en extern luftkompressor med ytterdiameter över DN20 och nominellt tryck över 6 bar. Specifikationen anger tryckluftsflödet 1 till 3,0 m³/min. Källan innehåller ingen kompressor, och sidan anger inte vilken kompressor som passar utöver uppgifterna här.</p>\n\n<h2>Torris ingår inte</h2>\n<p>Texten, punkterna och en säljbild anger att torrispartiklar inte ingår och ska köpas separat.</p>\n\n<h2>Munstycken, slangar och hjul</h2>\n<p>Texten och punkterna anger fyra utbytbara munstycken för olika uppgifter och fyra mjukrullande hjul. En säljbild anger munstyckena som flerfunktionsmunstycken med 5 mm innerdiameter och hjulen som svängbara och låsbara med broms, och anger torrisslangens längd som 3,3 m och luftslangens längd som 3 m. Källan innehåller ingen innehållslista, så sidan kan inte säga exakt vilka delar som följer med.</p>\n\n<h2>Reglage</h2>\n<p>Texten och punkterna anger en intelligent kontrollpanel för att justera spruttrycket och torrisvolymen. Fotona och en säljbild visar en tryckmätare, ett vridreglage för torrismängden, en röd nödstoppsknapp, en grön lampa och en huvudströmbrytare.</p>\n\n<h2>Användning</h2>\n<p>Texten och punkterna anger att maskinen tar bort kolavlagringar, silikon- och gummirester, olja, fett, smuts, bläck, harts, lim, vax, färg och tuggummi, bland annat i motorrum, ventiler och spjällhus. Texten nämner användning inom elkraft, formsprutning, gjutning, bilar, flyg och sjöfart, och en säljbild visar före- och efterbilder av ett insugsrör, ett motorrum, en insugsventil och ett spjällhus. Källan innehåller inga prov av detta.</p>\n\n<h2>El, vikt och mått</h2>\n<p>Punkterna anger matningen 220 till 240 V och 50 Hz, och specifikationen anger effekten 600 W. Nettovikten är 42,9 kg enligt specifikationen, och en säljbild anger 48,13 kg och 42,9 kg för EU-versionen. Produktmåtten är 600 × 420 × 665 mm.</p>\n\n<h2>Det som syns på bilderna</h2>\n<p>Fotona visar en maskin med rött lock med handtag, svart överdel med tryckmätare, vridreglage, röd nödstoppsknapp, grön lampa och en gul och röd huvudströmbrytare, röd underdel med en varningsetikett och luftanslutningar nederst, hjul, ett foto med locket uppfällt över torrispellets och en skopa och ett foto med en slang med pistol, skyddsglasögon, handskar och tillbehör bredvid. Torrisen ingår inte enligt källan, och källan listar inte skopan, skyddsglasögonen eller handskarna. Märket och etiketterna på maskinen återges inte här.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Torriskapacitet 5 kg och torrismängd 0 till 3,2 kg/min</p></li>\n<li><p>Lufttryck 0,3 till 1 MPa och tryckluftsflöde 1 till 3,0 m³/min, extern kompressor krävs</p></li>\n<li><p>Fyra munstycken och fyra hjul</p></li>\n<li><p>600 W, 220 till 240 V och 50 Hz</p></li>\n<li><p>Nettovikt 42,9 kg och mått 600 × 420 × 665 mm</p></li>\n<li><p>Torris ingår inte</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 600 W</p></li>\n<li><p><span style=\"font-weight: 700\">Matning:</span> 220 till 240 V, 50 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Torriskapacitet:</span> 5 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Tryckluftsflöde:</span> 1 till 3,0 m³/min</p></li>\n<li><p><span style=\"font-weight: 700\">Lufttryck:</span> 0,3 till 1 MPa (3 till 10 bar enligt en säljbild)</p></li>\n<li><p><span style=\"font-weight: 700\">Torrispartiklar:</span> 2 till 4 mm i diameter, 3 till 8 mm i längd</p></li>\n<li><p><span style=\"font-weight: 700\">Torrismängd:</span> 0 till 3,2 kg/min</p></li>\n<li><p><span style=\"font-weight: 700\">Munstycken:</span> 4</p></li>\n<li><p><span style=\"font-weight: 700\">Hjul:</span> 4</p></li>\n<li><p><span style=\"font-weight: 700\">Slangar enligt en säljbild:</span> Torrisslang 3,3 m och luftslang 3 m</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 42,9 kg (en säljbild anger 48,13 kg och 42,9 kg för EU)</p></li>\n<li><p><span style=\"font-weight: 700\">Produktmått:</span> 600 × 420 × 665 mm</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Källan innehåller inga skötselråd.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Ingår torris?</span></p>\n<p>Nej. Texten, punkterna och en säljbild anger att torrispartiklar inte ingår och ska köpas separat.</p>\n<p><span style=\"font-weight: 700\">Vilken kompressor behövs?</span></p>\n<p>Punkterna och texten anger en extern luftkompressor med ytterdiameter över DN20 och nominellt tryck över 6 bar. Specifikationen anger tryckluftsflödet 1 till 3,0 m³/min och lufttrycket 0,3 till 1 MPa.</p>\n<p><span style=\"font-weight: 700\">Hur stora ska torrispartiklarna vara?</span></p>\n<p>2 till 4 mm i diameter och 3 till 8 mm i längd enligt specifikationen och punkterna.</p>\n<p><span style=\"font-weight: 700\">Hur mycket torris rymmer maskinen?</span></p>\n<p>5 kg enligt specifikationen, och torrismängden är 0 till 3,2 kg/min.</p>\n<p><span style=\"font-weight: 700\">Vilken spänning behövs?</span></p>\n<p>220 till 240 V och 50 Hz enligt punkterna, och effekten är 600 W enligt specifikationen.</p>\n<p><span style=\"font-weight: 700\">Vad väger maskinen?</span></p>\n<p>42,9 kg enligt specifikationen. En säljbild anger 48,13 kg och 42,9 kg för EU-versionen.</p>\n\n<h2>Produktsäkerhet</h2><ul><li>Källan innehåller inga säkerhetsanvisningar för hantering av torris, för ventilation, för hörselskydd eller för skyddsglasögon, och inget intyg, ingen norm och inget prov av maskinen. Sidan bekräftar inte att blästringen är lämplig för en viss yta eller att den är säker.</li></ul>",
+   "seoTitel": "Torrisblästrare med 5 kg torriskapacitet | Fyndplats",
+   "seoBesk": "Torrisblästrare för 5 kg torris, 600 W, 220 till 240 V och 50 Hz, med fyra munstycken och fyra hjul. Kompressor behövs och torris köps separat.",
+   "media": [
+    {
+     "id": "b379ce_79e30a59a0574d2ebdf92d2b631b25dd~mv2.jpg",
+     "altText": "Torrisblästrare sedd rakt framifrån med rött lock, tryckmätare, vridreglage, nödstopp och strömbrytare, på vit botten"
+    },
+    {
+     "id": "b379ce_5ceaaba7aae44a0cbcaeee1242f166da~mv2.jpg",
+     "altText": "Närbild av det uppfällda locket med torrispellets och en skopa i behållaren, mot mörk bakgrund"
+    },
+    {
+     "id": "b379ce_14e85f05fbe245b391bc923667fe3cac~mv2.jpg",
+     "altText": "Torrisblästrare med uppfällt lock, en slang med pistol och tillbehör som glasögon, handskar och skopa bredvid, på vit botten"
+    },
+    {
+     "id": "b379ce_35adca1ff4b34019ba2a1e60c685757e~mv2.jpg",
+     "altText": "Torrisblästrarens svarta vänstersida med en handtagsfördjupning och hjul, på vit botten"
+    },
+    {
+     "id": "b379ce_b3596e0348324d60b3706c2851ad9a9f~mv2.jpg",
+     "altText": "Torrisblästrare sedd snett framifrån med handtag över toppen, ett hållarfäste på sidan och luftanslutningar, på vit botten"
+    },
+    {
+     "id": "b379ce_6e1f0feee59c46ce92092153e94a3055~mv2.jpg",
+     "altText": "Torrisblästrare sedd snett från vänster med den svarta sidan, ett handtag i röd ram bakom och hjul, på vit botten"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Verkstadsmaskiner"
+   ],
+   "sku": "FP-torrisblastrare-5-kg",
+   "variantId": "62f7c5e5-69ce-4559-9d18-22f8082eb85c",
+   "textHash": "08916617ac0078cc",
+   "textTecken": 6237
+  },
+  {
+   "kort": "45f539dd",
+   "pid": "45f539dd-b174-4cbb-9853-0c194a57dca7",
+   "namn": "Båtstyrning med roterande styrväxel, styrvajer och ratt på 13,5 tum",
+   "slug": "batstyrning-roterande-styrvaxel-styrvajer-ratt",
+   "html": "<p>Det här är en mekanisk båtstyrning med en roterande styrväxel, en styrvajer, en ratt och monteringsdelar. Punkterna anger en styrvajer på 12 fot, en konisk standardaxel på 3/4 tum, en ratt på 13,5 tum och en bezelsats på 90 grader, och en säljbild anger vikten 5,8 kg.</p>\n\n<h2>Det som ingår</h2>\n<p>Punkterna anger att satsen levereras med en styrvajer på 12 fot, en konisk standardaxel på 3/4 tum, en roterande styrväxel, en ratt på 13,5 tum, en bezelsats på 90 grader och monteringsdelar, och att den har en snap-in-kabelanslutning. En säljbild anger även ett skyddsrör, ett monteringsskruvkit och en bruksanvisning. Källan innehåller ingen innehållslista, så sidan kan inte säga exakt vilka delar som följer med.</p>\n\n<h2>Styrvajer och längd</h2>\n<p>Specifikationen anger styrvajern som 3,36 m, punkterna anger 12 fot, och en säljbild anger 12 ft och 3700 mm. Sidan anger alla tre uppgifterna. Punkterna anger att vajerns längd ska kontrolleras mot den egna tillämpningen, och en säljbild visar en skiss där längden ska vara minst summan av sträckorna A, B och C, avrundat uppåt till nästa fot.</p>\n\n<h2>Ratt</h2>\n<p>Ratten är på 13,5 tum enligt specifikationen och punkterna, och en säljbild anger 342 mm. Texten anger att ratten är av plast med en halkfri vågdesign, och en säljbild anger plasten PP.</p>\n\n<h2>Styrväxel och material</h2>\n<p>Specifikationen anger materialet gjutstål och rostfritt stål. Texten anger att den roterande styrväxeln är av aluminiumlegering och att kombinationen av gjutstål och rostfritt stål gör satsen hållbar, och en säljbild anger aluminiumlegering för styrväxeln och legerat stål för vajern. Justerbara muttrar används enligt punkterna och texten för att säkra styrväxeln och ratten, och en säljbild visar en låsmutter på axeln. Sidan anger alla uppgifterna.</p>\n\n<h2>Rattvarv</h2>\n<p>En säljbild anger tre hela rattvarv utan att förklara vad måttet avser.</p>\n\n<h2>Avsedd användning</h2>\n<p>Texten kallar satsen ett paket för utombordsstyrning och anger att den huvudsakligen används för mekanisk eller manuell styrning av yachter, fiskebåtar och andra vattenfordon. Källan innehåller ingen uppgift om motoreffekt, båtstorlek eller vilken typ av motor satsen passar.</p>\n\n<h2>Vikt</h2>\n<p>En säljbild anger vikten 5,8 kg, och specifikationen innehåller ingen vikt.</p>\n\n<h2>Det som syns på bilderna</h2>\n<p>Fotona visar en silverfärgad styrväxel i gjutet utförande med bottenplatta och en lång axel med mutter överst, en svart ratt med en orange mittplatta, en hoprullad svart styrvajer med orange etikett, en svart kopp, en svart perforerad platta, ett metallrör, skruvar och brickor, och ett foto där delarna står framför en motoryacht på turkost vatten. Båten ingår inte. Märket på dekalen, ratten och etiketten återges inte här.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Roterande styrväxel, styrvajer, ratt och monteringsdelar</p></li>\n<li><p>Styrvajer på 12 fot enligt punkterna, 3,36 m enligt specifikationen</p></li>\n<li><p>Ratt på 13,5 tum och konisk axel på 3/4 tum</p></li>\n<li><p>Bezelsats på 90 grader och snap-in-kabelanslutning</p></li>\n<li><p>Gjutstål och rostfritt stål enligt specifikationen, aluminiumlegering i styrväxeln enligt texten</p></li>\n<li><p>Vikt 5,8 kg enligt en säljbild</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Material:</span> Gjutstål och rostfritt stål enligt specifikationen, aluminiumlegering i styrväxeln, plast (PP) i ratten och legerat stål i vajern enligt texten och en säljbild</p></li>\n<li><p><span style=\"font-weight: 700\">Styrvajer:</span> 3,36 m enligt specifikationen, 12 fot enligt punkterna, 12 ft och 3700 mm enligt en säljbild</p></li>\n<li><p><span style=\"font-weight: 700\">Styraxel:</span> 3/4 tum, konisk</p></li>\n<li><p><span style=\"font-weight: 700\">Ratt:</span> 13,5 tum, 342 mm enligt en säljbild</p></li>\n<li><p><span style=\"font-weight: 700\">Bezelsats:</span> 90 grader</p></li>\n<li><p><span style=\"font-weight: 700\">Rattvarv:</span> 3 hela varv enligt en säljbild</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 5,8 kg enligt en säljbild</p></li>\n<li><p><span style=\"font-weight: 700\">Innehåll enligt en säljbild:</span> Ratt, styrväxel med bezelsats, styrvajer, skyddsrör, monteringsskruvkit och bruksanvisning</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Källan innehåller inga skötselråd.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur lång är styrvajern?</span></p>\n<p>Specifikationen anger 3,36 m, punkterna anger 12 fot och en säljbild anger 12 ft och 3700 mm. Sidan anger alla tre. Punkterna anger att vajerns längd ska kontrolleras mot den egna tillämpningen.</p>\n<p><span style=\"font-weight: 700\">Hur väljer jag vajerlängd?</span></p>\n<p>En säljbild visar en skiss där längden ska vara minst summan av sträckorna A, B och C, avrundat uppåt till nästa fot.</p>\n<p><span style=\"font-weight: 700\">Hur stor är ratten?</span></p>\n<p>13,5 tum enligt specifikationen och punkterna, och 342 mm enligt en säljbild.</p>\n<p><span style=\"font-weight: 700\">Vilken motor och vilken båt passar?</span></p>\n<p>Källan innehåller ingen uppgift om motoreffekt eller båtstorlek. Texten anger mekanisk eller manuell styrning av yachter, fiskebåtar och andra vattenfordon.</p>\n<p><span style=\"font-weight: 700\">Vad väger satsen?</span></p>\n<p>5,8 kg enligt en säljbild. Specifikationen innehåller ingen vikt.</p>\n<p><span style=\"font-weight: 700\">Vilket material är det?</span></p>\n<p>Gjutstål och rostfritt stål enligt specifikationen, och aluminiumlegering i styrväxeln enligt texten. Sidan anger alla uppgifterna.</p>\n\n<h2>Produktsäkerhet</h2><ul><li>Källan innehåller ingen norm, inget prov och inget intyg för satsen och ingen uppgift om största motoreffekt eller båtstorlek, och sidan bekräftar inte att satsen passar en viss båt eller motor.</li></ul>",
+   "seoTitel": "Båtstyrning med styrväxel, vajer och ratt | Fyndplats",
+   "seoBesk": "Mekanisk båtstyrning med roterande styrväxel, styrvajer på 12 fot, ratt på 13,5 tum, konisk axel på 3/4 tum och monteringsdelar. 5,8 kg.",
+   "media": [
+    {
+     "id": "b379ce_4da4baf973b5494f813f83ea706b6c00~mv2.jpg",
+     "altText": "Silverfärgad styrväxel med bottenplatta och en lång konisk axel med mutter överst, sedd från sidan, på vit botten"
+    },
+    {
+     "id": "b379ce_cb372ad6c32b46899009eb2f0b17b195~mv2.jpg",
+     "altText": "Ratt, styrväxel, styrvajer och monteringsdelar uppställda framför en motoryacht på turkost vatten"
+    },
+    {
+     "id": "b379ce_fe5238dfa4ac40ee993beee7de788254~mv2.jpg",
+     "altText": "Ratt, styrväxel, hoprullad styrvajer med orange etikett, en svart kopp, en svart platta, ett rör och skruvar, på vit botten"
+    },
+    {
+     "id": "b379ce_6882f31c0fab458fa7418fb0041c85d7~mv2.jpg",
+     "altText": "Styrväxeln sedd rakt framifrån med fästöron i bottenplattans kanter och axeln med mutter överst, på vit botten"
+    },
+    {
+     "id": "b379ce_1edd561884de4aed871431f64364ee34~mv2.jpg",
+     "altText": "Styrväxeln sedd från sidan med axeln uppåt, spegelvänd mot den första bilden, på vit botten"
+    },
+    {
+     "id": "b379ce_0d02b9332d5b499cb20478ba12ffb662~mv2.jpg",
+     "altText": "Styrväxeln sedd snett uppifrån med axeln pekande nedåt åt höger och en gul rund dekal på huset, på vit botten"
+    }
+   ],
+   "kat": [
+    "Sport & Fritid",
+    "Båt & vattensport"
+   ],
+   "sku": "FP-batstyrning-styrvaxel-ratt",
+   "variantId": "a41410ac-c7c8-4417-bc95-c095319c3867",
+   "textHash": "858a665350555ac7",
+   "textTecken": 5777
+  },
+  {
+   "kort": "e208a62b",
+   "pid": "e208a62b-4870-4704-a2ad-9a532c25f810",
+   "namn": "Arkivskåp i MDF med tre lådor och lås, hängmappar i A4, 410 × 400 × 1030 mm",
+   "slug": "arkivskap-mdf-tre-lador-las-hangmappar",
+   "html": "<p>Det här är ett vertikalt arkivskåp i MDF med tre lådor, lås och fullutdragsskenor för hängmappar i A4 och Letter. Specifikationen anger produktstorleken 410 × 400 × 1030 mm, produktvikten 25,5 kg och maximal viktkapacitet 49,90 kg.</p>\n\n<h2>Tre lådor för dokument och mappar</h2>\n<p>Skåpet har tre lådor som enligt punkterna rymmer dagliga kontorsdokument, kontrakt, fakturor och papper i A4-format. Specifikationen anger lådans innermått 320 × 335 × 260 mm.</p>\n\n<h2>Hängstänger för A4 och Letter</h2>\n<p>Punkterna och texten anger justerbara upphängningsstänger i lådorna, så att mappar i A4- eller Letter-format kan hängas horisontellt. Specifikationen anger en justerbar låda med två nivåer för innerstorlekarna A4 och Letter, och en säljbild visar hängstången i de två lägena.</p>\n\n<h2>Fullutdragsskenor</h2>\n<p>Texten anger fullutdragsskenor som låter lådorna dras ut helt och gör hela lådan åtkomlig, och punkterna anger att varje par skenor är av höghållfast material. En säljbild visar skenorna på en utdragen låda. Källan nämner inte vad en enskild låda tål.</p>\n\n<h2>Lås</h2>\n<p>Varje låda har ett lås, och fotona och en säljbild visar lås med nycklar. Punkterna anger att låset skyddar privata dokument mot obehörig åtkomst. Källan innehåller ingen säkerhetsklass och inget prov av låsen.</p>\n\n<h2>MDF och ribbad ram</h2>\n<p>Punkterna anger att skåpet är tillverkat av MDF, och texten anger en invändig ribbad ramkonstruktion som ska göra skåpet stabilt och undvika vinglar även när tunga saker förvaras. Specifikationen anger maximal viktkapacitet 49,90 kg, och en säljbild anger att det är lasten på toppen. En säljbild visar ett tippskydd, men källan innehåller ingen innehållslista och inget prov av stabiliteten.</p>\n\n<h2>Montering</h2>\n<p>Texten anger att skåpet levereras med en detaljerad monteringsmanual. Källan innehåller ingen uppgift om monteringstiden.</p>\n\n<h2>Mått och vikt</h2>\n<p>Specifikationen anger produktstorleken 410 × 400 × 1030 mm och produktvikten 25,5 kg. En säljbild visar samma mått.</p>\n\n<h2>Användning</h2>\n<p>Punkterna anger att skåpet passar kontors- och hemmiljöer, och en säljbild visar det på ett kontor, i ett arbetsrum och i ett vardagsrum.</p>\n\n<h2>Det som syns på bilderna</h2>\n<p>Fotona visar ett skåp med tre lådor i en mörkbrun träliknande yta, svarta handtag och ett lås på varje låda, sett framifrån och snett från båda sidorna, med två lådor utdragna och fyllda med orange och blå hängmappar, och ett foto där skåpet står bredvid en grå soffa i ett rum. Mapparna, soffan och mattan ingår inte.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Tre lådor med lås på fullutdragsskenor</p></li>\n<li><p>Hängstänger i två lägen för mappar i A4 och Letter</p></li>\n<li><p>MDF med invändig ribbad ramkonstruktion</p></li>\n<li><p>Lådans innermått 320 × 335 × 260 mm</p></li>\n<li><p>Maximal viktkapacitet 49,90 kg enligt specifikationen</p></li>\n<li><p>Mått 410 × 400 × 1030 mm och vikt 25,5 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Typ:</span> Vertikalt arkivskåp med tre lådor</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> MDF</p></li>\n<li><p><span style=\"font-weight: 700\">Lådor:</span> 3, med lås och fullutdragsskenor</p></li>\n<li><p><span style=\"font-weight: 700\">Lådans innermått:</span> 320 × 335 × 260 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Hängstänger:</span> Justerbara i två lägen för A4 och Letter</p></li>\n<li><p><span style=\"font-weight: 700\">Maximal viktkapacitet:</span> 49,90 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Produktstorlek:</span> 410 × 400 × 1030 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Produktvikt:</span> 25,5 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Källan innehåller inga skötselråd.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur stort är skåpet?</span></p>\n<p>410 × 400 × 1030 mm enligt specifikationen, och det väger 25,5 kg.</p>\n<p><span style=\"font-weight: 700\">Vilka mappar passar?</span></p>\n<p>Hängmappar i A4 och Letter, med hängstängerna i två lägen enligt specifikationen och punkterna.</p>\n<p><span style=\"font-weight: 700\">Går det att låsa?</span></p>\n<p>Ja, varje låda har ett lås enligt punkterna och fotona. Källan innehåller ingen säkerhetsklass.</p>\n<p><span style=\"font-weight: 700\">Hur mycket tål skåpet?</span></p>\n<p>Specifikationen anger maximal viktkapacitet 49,90 kg, och en säljbild anger att det är lasten på toppen. Källan nämner inte vad en enskild låda tål.</p>\n<p><span style=\"font-weight: 700\">Ingår en monteringsanvisning?</span></p>\n<p>Ja, texten anger en detaljerad monteringsmanual. Källan innehåller ingen innehållslista.</p>\n<p><span style=\"font-weight: 700\">Av vilket material är skåpet?</span></p>\n<p>MDF enligt punkterna, med en invändig ribbad ramkonstruktion enligt texten.</p>\n\n<h2>Produktsäkerhet</h2><ul><li>Källan innehåller ingen säkerhetsklass för låsen och ingen uppgift om hur skåpet ska förankras. En säljbild visar ett tippskydd, men källan innehåller ingen innehållslista och inget prov av stabiliteten, och sidan bekräftar inte att skåpet inte välter.</li></ul>",
+   "seoTitel": "Arkivskåp i MDF med tre lådor och lås | Fyndplats",
+   "seoBesk": "Arkivskåp i MDF med tre lådor, lås och fullutdragsskenor för hängmappar i A4 och Letter. Mått 410 × 400 × 1030 mm och vikt 25,5 kg.",
+   "media": [
+    {
+     "id": "b379ce_70db2f30f288413aa856b461add07a61~mv2.jpg",
+     "altText": "Arkivskåp med tre lådor i mörkbrun träliknande yta med svarta handtag och lås, sett snett från vänster, på vit botten"
+    },
+    {
+     "id": "b379ce_363eccd8bdb441058c682750c98119ae~mv2.jpg",
+     "altText": "Arkivskåp med tre lådor bredvid en grå soffa i ett rum med ljust golv och en ljus matta"
+    },
+    {
+     "id": "b379ce_341a34ca402d4f798d430970ef16dd55~mv2.jpg",
+     "altText": "Arkivskåp med de två nedre lådorna utdragna och fyllda med orange och blå hängmappar, på vit botten"
+    },
+    {
+     "id": "b379ce_87e4122640ef4260a58754fb96faad26~mv2.jpg",
+     "altText": "Arkivskåp sett rakt framifrån med tre lådor, svarta handtag och ett lås på varje låda, på vit botten"
+    },
+    {
+     "id": "b379ce_ae1026653ee048afbf27e80de59253e4~mv2.jpg",
+     "altText": "Arkivskåp med tre lådor sett snett från höger med svarta handtag och lås, på vit botten"
+    },
+    {
+     "id": "b379ce_9b6dee10ff74434cad295022e8ab0907~mv2.jpg",
+     "altText": "Arkivskåp med den nedersta lådan utdragen och fylld med blå mappar, sett snett från vänster, på vit botten"
+    }
+   ],
+   "kat": [
+    "Möbler",
+    "Kontorstillbehör",
+    "Hem & Inredning",
+    "Förvaring & Organisering"
+   ],
+   "sku": "FP-arkivskap-mdf-tre-lador",
+   "variantId": "1713c7af-9e9e-40b5-be2e-a608b58e5cce",
+   "textHash": "5b39ab523eef7d7c",
+   "textTecken": 5063
+  }
+ ]
+}
