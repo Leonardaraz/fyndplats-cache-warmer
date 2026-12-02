@@ -42,7 +42,7 @@ import { tightFillUrl } from "../../lib/wix-image";
 import { valdaAlternativ } from "../../lib/cart-shape";
 import { DELIVERY_MAX_DAYS, DELIVERY_MIN_DAYS, DELIVERY_TIME, FREE_SHIPPING_FROM_KR, fraktKr } from "../../lib/shipping";
 import { leveransIntervall } from "../../lib/leveransdatum";
-import { ADRESS_FALT, LAN, adressFranStripe, epostDoman, epostFelText, epostFelUtanForslag, faltGiltigt, forstaFel, kundFranPlanbok, lanFranPostnr, provaKassa, normalPostnr, normalTelefon, snyggtTelefon, telefonFelText, type Falt } from "../../lib/kassa/formular";
+import { ADRESS_FALT, LAN, adressFranStripe, epostDoman, epostFelText, epostFelUtanForslag, faltGiltigt, forstaFel, kundFranPlanbok, lanFranPostnr, provaKassa, normalPostnr, normalTelefon, snyggtTelefon, telefonFelText, telefonForslag, TELEFON_HJALP, type Falt } from "../../lib/kassa/formular";
 import { visaTomKorg } from "../../lib/kassa/vy";
 import { epostForslag } from "../../lib/kassa/epost-forslag";
 import {
@@ -1317,6 +1317,27 @@ export function Kassa({
   // "Menade du …?" när kunden lämnat fältet. Står på hjälptextens rad, så att inget flyttar.
   // Förslaget står kvar bredvid felet: "…slutar på .con, som inte finns" och "Menade du namn@gmail.com?".
   const epostTips = rorda.has("epost") ? epostForslag(varden.epost) : null;
+  // "Menade du 070 123 45 67?" bredvid telefonens fel, som e-postens förslag: ett
+  // tryck rättar numret. Räknas ur felet: det släcks när kunden skriver, så
+  // förslaget gäller alltid numret som står i fältet.
+  const telefonTips = fel.telefon ? telefonForslag(varden.telefon) : null;
+  const telefonTipsKnapp = telefonTips ? (
+    <span className={s.forslag}>
+      Menade du{" "}
+      <button
+        type="button"
+        onClick={() => {
+          setVarden((x) => ({ ...x, telefon: telefonTips }));
+          // Felet gällde det felskrivna numret: det släcks med förslaget.
+          setFel((x) => (x.telefon ? { ...x, telefon: "" } : x));
+          skickaKontakt({ ...varden, telefon: telefonTips });
+        }}
+      >
+        {telefonTips}
+      </button>
+      ?
+    </span>
+  ) : null;
   const friFraktAndel = Math.max(0, Math.min(1, (delsummaOre - (summa?.rabattOre ?? 0)) / (FREE_SHIPPING_FROM_KR * 100)));
 
   /**
@@ -1352,7 +1373,7 @@ export function Kassa({
         </div>
         {harRad ? (
           <div id={textId} className={visaFelText ? s.felText : s.hjalpText} aria-live="polite">
-            {visaFelText ? (f === "epost" && epostTips ? <>{epostFelUtanForslag(felText ?? "")} {hjalp}</> : felText) : hjalp}
+            {visaFelText ? (f === "epost" && epostTips ? <>{epostFelUtanForslag(felText ?? "")} {hjalp}</> : f === "telefon" && telefonTipsKnapp ? <>{felText} {telefonTipsKnapp}</> : felText) : hjalp}
           </div>
         ) : null}
       </div>
@@ -1617,7 +1638,7 @@ export function Kassa({
             <section className={s.kort} aria-labelledby="kassa-kontakt">
               <h2 id="kassa-kontakt" className={s.steg}><span className={s.nr}>1</span> Kontakt</h2>
               {falt("epost", "E-postadress", { type: "email", autoComplete: "email", inputMode: "email", autoCapitalize: "none", spellCheck: false, enterKeyHint: "next" }, epostHjalp)}
-              {falt("telefon", "Mobilnummer", { type: "tel", autoComplete: "tel", inputMode: "tel", enterKeyHint: "next" }, "Transportören aviserar dit.")}
+              {falt("telefon", "Mobilnummer", { type: "tel", autoComplete: "tel", inputMode: "tel", enterKeyHint: "next" }, TELEFON_HJALP)}
             </section>
 
             <section className={s.kort} aria-labelledby="kassa-leverans">

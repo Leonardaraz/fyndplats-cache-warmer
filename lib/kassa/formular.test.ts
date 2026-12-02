@@ -40,7 +40,9 @@ test("fel form ger formtexten, inte saknas-texten", () => {
   assert.equal(r.ok, false);
   if (r.ok) return;
   assert.equal(r.fel.epost, KASSA_TEXT.epost.fel);
-  assert.equal(r.fel.telefon, KASSA_TEXT.telefon.fel);
+  // Telefonen får besked om vad som är fel (lib/kassa/telefon.test.ts), aldrig saknas-texten.
+  assert.equal(r.fel.telefon, "Börja numret med 0 om det är svenskt, som 070 123 45 67, eller med landsnumret om det är utländskt, som +47 912 34 567.");
+  assert.notEqual(r.fel.telefon, KASSA_TEXT.telefon.saknas);
   assert.equal(r.fel.postnr, KASSA_TEXT.postnr.fel);
 });
 

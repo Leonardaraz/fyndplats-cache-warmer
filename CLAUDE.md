@@ -5263,6 +5263,65 @@ nummer.
 
 Prov: `lib/kassa/telefon.test.ts`.
 
+### Varje fel får sitt eget besked, och plånboken säger vad som är fel (samma kväll)
+
+Leonard: "gör det super tydligt som proffsigaste sidorna i världen har … Kolla
+att allt funkar med google pay och apple pay med!". Förebilderna:
+
+- **Baymard, adaptiva felmeddelanden:** 98 % av de stora butikerna ger samma
+  text för alla fel, fast butiken vet vilket det är. Kassan gav "Skriv det som
+  070 123 45 67." för allt utom fel antal siffror.
+- **GOV.UK:s mönster för telefonnummer:** en hjälptext som säger hur ett
+  utländskt nummer skrivs, ett eget besked per fel, och numret skrivs inte om
+  med landsnummer (det förvirrar).
+- **E-postens "Menade du …?"** (`epostForslag`), som kassan redan har.
+
+Vilka nummer som tas emot är oförändrat. Differentialproven mot libphonenumber
+ger samma siffror som efter auditen. Det nya är beskedet:
+
+- `tolkaTelefon` säger varför (`skal`). Svenskt 07-nummer med fel antal siffror
+  (`kort`/`lang`, som förut), bokstäver (`tecken`), varken 0, + eller 00 först
+  (`prefix`), 00 framför ett mobilnummer (`nolla`), en 07-serie som inte finns
+  (`ej07`), betalnummer 0900/0939/0944/099 (`betal`), fel längd för ett svenskt
+  nummer (`fast`) och ett utländskt nummer som inte kan finnas (`utland`).
+  Bara "+46" eller "07" är `kort`, inte ett fel riktnummer. Tomt är `saknas`
+  som förut.
+- `telefonFelText` ger ett besked per fel. Norge, Danmark, Nordamerika samt
+  Ryssland och Kazakstan får landets namn, längd och ett exempel ("Ett nummer i
+  Norge har åtta siffror efter +47, som +47 912 34 567."). Rätt längd med fel
+  första siffra får just det besked ("kan inte börja med 1 efter +47"). Ett
+  svenskt mobilnummer bakom fel landsnummer ("+47 70 …", "+4 70 …") får "Numret
+  ser ut som ett svenskt mobilnummer med fel landsnummer." Beskeden upprepar
+  aldrig kundens nummer, bara exemplen.
+- `telefonForslag` ger "Menade du 070 123 45 67?" bara när siffrorna säkert är
+  ett svenskt mobilnummer (`utland` och `nolla`). Knappen står på felets rad
+  som e-postens förslag, och ett tryck rättar numret och släcker felet.
+  Förslaget räknas ur felet i `kassa.tsx` (inget eget tillstånd): felet släcks
+  när kunden skriver, så förslaget gäller alltid numret i fältet.
+- Hjälptexten `TELEFON_HJALP` står fast: "Transportören aviserar dit. Utländskt
+  nummer: börja med landsnumret, som +47." Prövat och förkastat: en text som
+  bytte vid blur ("Nummer i Norge (+47).") visade fel land medan kunden rättade
+  numret, och när den blev kortare flyttade allt under fältet just när kunden
+  tryckte där (ett tryck på knappen nedanför kan då missa). Beskeden är ungefär
+  lika långa som hjälptexten, så raden byter inte höjd när felet kommer.
+- **Plånboken (Apple Pay och Google Pay).** Numret ur plånboken
+  (`billingDetails.phone`) går genom samma `tolkaTelefon`
+  (`kundFranPlanbok` → `provaKassa`). `planbokFel(fel, planbokensTelefon)` ger
+  nu formulärets besked: "Mobilnumret i plånboken går inte att använda. Det
+  fattas en siffra. … Rätta det i plånboken och försök igen." Saknas numret:
+  `PLANBOK_SAKNAR_TELEFON` ("Lägg till ditt mobilnummer i plånboken"). Serverns
+  nej (`forberedFel`) vet inte vilket nummer plånboken gav och får reservtexten
+  `PLANBOK_TEXT.telefon` som förut. Beskedet når både bladet (`paymentFailed`)
+  och raden under knapparna.
+- Apple Pay och Google Pay går inte att öppna i en webbläsare utan plånbok
+  (Chromium i provmiljön). Kvittot är proven genom den riktiga `snabbBekrafta`
+  med falska Stripe-beroenden: sju former av numret går igenom som E.164 till
+  servern, och fel antal siffror, fel landsnummer och inget nummer stoppas i
+  bladet innan servern frågas.
+
+Prov: `lib/kassa/telefon.test.ts` och `lib/kassa/snabbkassa.test.ts`
+(plånboken). Proven fäller den förra koden.
+
 ## Prissidorna: Visa fler och miniatyrer (2026-11-18)
 
 Leonard om /under-500-kr och /under-1000-kr: "det borde finnas visa mera knapp
