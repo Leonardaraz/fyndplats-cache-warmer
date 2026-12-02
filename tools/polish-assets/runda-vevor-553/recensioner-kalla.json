@@ -1,0 +1,70 @@
+{
+  "7daa456a": {
+    "productId": "7daa456a-8de5-48e9-8f1b-ad9bbfc44410",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "4567ab08": {
+    "productId": "4567ab08-15c1-4e0e-aaaa-e3ef34a156d7",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-9pe513",
+        "betyg": 5,
+        "datum": "2026-07-28",
+        "foton": 0,
+        "text": "The touch control is extremely responsive, and the integrated controls are clear at a glance. It fits perfectly on a narrow 60cm countertop, instantly elevating the look of my kitchen."
+      }
+    ]
+  },
+  "68705297": {
+    "productId": "68705297-2b83-4f07-9a9f-52ffaed3e3b9",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-1j9n01e",
+        "betyg": 5,
+        "datum": "2026-09-08",
+        "foton": 0,
+        "text": "Aparelho de fácil manuseamento, intuitivo,eficaz para uso caseiro e silencioso. É pena a tijela ser tão pequena, líquidos até 400 g o que para uma família de 5 pessoas parece-me pouco... mas tirando isso, muito funcional, experimentei alguns gelados Vegan que ficaram muito bons. Recomendado para pessoas que querem fazer poucas quantidades, para 2 pessoas..."
+      },
+      {
+        "id": "gen-1r3rh08",
+        "betyg": 4,
+        "datum": "2026-09-11",
+        "foton": 0,
+        "text": "Ma première sorbetière, facile à utiliser, robuste."
+      }
+    ]
+  },
+  "006fba21": {
+    "productId": "006fba21-6267-4524-bf56-7858e6455b8a",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "a8c47933": {
+    "productId": "a8c47933-1646-4648-8ee1-3d331adbfc59",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  }
+}
