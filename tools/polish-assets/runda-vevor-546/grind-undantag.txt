@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py ståbordets, trap barens, korvfyllarens, vinschvajerns och stolsvagnens mått står som tal ur specifikationsraderna och måttbilderna i källans ordning, utan axelord där källan inte har några, och de axelord som står (ståbordets, korvfyllarens och stolsvagnens höjd enligt måttbildernas lodräta pilar, korvfyllarens cylinder- och rörlängd, stolsvagnens bredd enligt en säljbild och handtagets längd enligt måttbilden) står som källan visar dem, så ingen axel påstås utan stöd
