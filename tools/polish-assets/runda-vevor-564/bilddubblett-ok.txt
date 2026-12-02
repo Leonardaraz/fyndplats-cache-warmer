@@ -1,2 +1,0 @@
-af09ff8e 2 3 samma foto i två positioner (avstånd 0,000), position 3 stryks med Bilder bort efter skrivningen
-65230e11 4 6 spegelvänd kopia av samma foto (avstånd 0,001 mot spegelbilden), position 6 stryks med Bilder bort efter skrivningen
