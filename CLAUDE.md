@@ -490,6 +490,75 @@ och efter en deploy startar många på en gång. Menyn läser redan en färdig k
 (`sidhuvud-meny-production`). Samma sak för katalogen skulle ta bort stormen,
 men det är en större ändring som inte är gjord.
 
+## ☠️ Spårningen: 17TRACK gissade fel transportör och sidan stod tom (order #10313, 2026-12-02)
+
+Leonard 2026-12-02: kunden i order #10313 (VEVOR, skickat från Frankrike) såg
+bara "Registrerat" på /sparning, utan en enda händelse. PostNord, som delar ut
+paketet i Sverige med samma nummer, hade en föravisering sedan 2026-11-28
+(parcelsapp). VEVOR kallade transportören DPD.
+
+**Mätt:** /api/track svarade 202 (väntar) med alla sex fraktbolagens knappar,
+och rutten skrev ingenting i loggen. Ett nummer som 17TRACK avvisar loggas, så
+17TRACK hade godtagit numret: det låg hos en transportör som inte hade paketet.
+
+**Inte mätt:** vilken transportör 17TRACK gissade på. 17TRACK-nyckeln finns
+bara i produktionen (typen sensitive), så 17TRACK gick inte att fråga direkt.
+Rutten loggar det nu (nedan).
+
+17TRACK:s dokumentation (läst 2026-12-02, api.17track.net/en/doc):
+
+- Ett nummer kan ha flera transportörer: `changecarrier` tar `carrier_old`
+  "if you have assigned multiple carriers to a single tracking number", och
+  kvotregeln säger "If the carrier is changed for the same tracking number,
+  registration will still be accepted, and one shipment will be charged". Att
+  en ny registrering hos PostNord blir en rad till bredvid gissningen är vår
+  läsning av det, inte prövat. Blir den inte det säger loggraden nedan vilken
+  transportör numret ligger hos, och då är `changecarrier` nästa steg.
+- `gettrackinfo` utan `carrier` svarar med en rad per registrering. Rutten
+  läste bara den första.
+- En transportör som skickas med kan 17TRACK "rätta" till sin egen ("the
+  system will correct it and returned the right one").
+
+Ändringen:
+
+- **14 siffror som börjar på 10 är en PostNord-form**, i `lib/track17.ts` och
+  i `POSTNORD_NUMMER` i `lib/carrier-mask.ts` (provet fäller om de glider
+  isär). Ett riktigt paket bakom mönstret, medvetet smalt som de andra.
+  /sparning visar då bara PostNords knapp medan paketet väntar.
+- **PostNords former registreras hos PostNord i första försöket**
+  (`registerWith17Track`), vid fulfillment och i /api/track. Förut bara när
+  17TRACK inte kände igen numret alls. Avvisar 17TRACK PostNord provas
+  17TRACK:s egen gissning som förut. Formerna är S10 från Sverige, 07, 13 och
+  10; för de tre första blev det PostNord redan förut.
+- **`gettrackinfo` lägger raden med flest händelser först** (`bastForst` i
+  `lib/track17-registreringar.ts`), så resten av rutten, som läser
+  `accepted[0]`, ser den.
+- **För PostNords former hämtas PostNords rad uttryckligen** (`gettrackinfo`
+  med `carrier` 19241, `medPostNord`) innan något registreras, och igen efter
+  registreringen. Den läggs in bland de andra raderna (`sammanfoga`), så ingen
+  rad försvinner.
+- **Loggen:** ett väntande svar skriver vilka transportörer 17TRACK har numret
+  hos (`[track] <nummer>: väntar på händelser; 17TRACK har numret hos …`), och
+  registreringen skriver när 17TRACK byter transportören vi bad om (`bad om
+  transportör 19241, 17TRACK valde …`).
+
+Kostnad: ett paket som redan låg hos fel transportör får en registrering till
+hos PostNord, en kvot en gång. Den felaktiga registreringen ligger kvar. Den har
+inga händelser och ger inga mejl, och leveransmejlen spärras per nummer och
+status (`lib/delivery-dedup.ts`).
+
+Proven: `lib/track17-registreringar.test.ts` (14: valet av rad,
+sammanslagningen, registreringen mot en fejkad 17TRACK och rutten),
+`lib/track17-carrier.test.ts` och `lib/carrier-mask.test.ts`. Fyra avsiktliga
+fel (formen bort ur ena listan, ur den andra, PostNord inte först, ingen
+sortering) fäller proven.
+
+**Inte provat mot riktiga 17TRACK:** förhandsbyggena har ingen 17TRACK-nyckel.
+Kvittot är order #10313 på www efter deployen: /api/track ska svara 200 med
+PostNords händelser, eller 202 med en loggrad som säger vilka transportörer
+17TRACK har numret hos. Har 17TRACK numret hos PostNord men ändå inga händelser
+ligger felet i 17TRACK:s hämtning från PostNord, och då hjälper inte detta.
+
 ## Grannlänkar och korta stycken: Semrush-kategorin AI Search (2026-11-11)
 
 Semrush kategori "AI Search" har bara notiser. Två av dem hade fynd, och båda

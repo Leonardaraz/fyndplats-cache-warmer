@@ -20,10 +20,15 @@ const ERR_ALREADY_REGISTERED = -18019901; // ofarligt — idempotent
 const ERR_CARRIER_UNDETECTED = -18019903; // auto-detektering gick bet → prova hint
 
 // ---------------------------------------------------------------------------
-// Carrier-gissning ur spårningsnumrets format. Används BARA som andra försök
-// när 17TRACK:s auto-detektering misslyckats (-18019903 — drabbade PostNord
+// Carrier-gissning ur spårningsnumrets format. Används som andra försök när
+// 17TRACK:s auto-detektering misslyckats (-18019903 — drabbade PostNord
 // parcel connect skarpt 2026-07: paketet gick att spåra hos PostNord men
 // 17TRACK vägrade registrera det, så leveransnotiserna uteblev).
+//
+// Undantag sedan 2026-12-02: PostNords former (postnordForm) registreras hos
+// PostNord direkt, i första försöket. 17TRACK kan gissa fel utan att säga det:
+// order #10313 godtogs hos en transportör som inte hade paketet, och då kom
+// varken händelser till /sparning eller push.
 //
 // Konservativ efter design: hellre null (samma läge som idag — AliExpress-
 // källan täcker /sparning ändå) än en fel-gissning som registrerar numret hos
@@ -70,6 +75,13 @@ const CARRIER_PATTERNS: Array<[RegExp, CarrierHint]> = [
   // /sparning stod tom. Registreras som PostNord och inte som DPD (PL), eftersom
   // det är PostNords spårning som visar hela vägen (Leonard 2026-10-27).
   [/^13\d{12}$/, POSTNORD_SE],
+  // VEVOR från Frankrike: 14 siffror som börjar på 10. PostNord delar ut
+  // paketet i Sverige med samma nummer och har det i sin egen spårning
+  // (föravisering 2026-11-28, order #10313; VEVOR kallade bolaget DPD).
+  // 17TRACK gissade på en annan transportör och godtog numret där utan
+  // händelser, så /sparning visade bara "Registrerat" (Leonard 2026-12-02).
+  // Medvetet smalt, som de andra: ett riktigt paket, 14 siffror, ^10.
+  [/^10\d{12}$/, POSTNORD_SE],
   // PPL (tjeckiska Professional Parcel Logistic, DHL-gruppen): 11 siffror.
   // Ett riktigt VEVOR-paket 2026-11-07: PPL:s egen spårning hittade numret,
   // men 17TRACK vägrade registrera det utan carrier (-18019903), så ingen push
@@ -93,6 +105,18 @@ export function detect17TrackCarrier(trackingNumber: string): CarrierHint | null
     if (re.test(tn)) return hint;
   }
   return null;
+}
+
+/** 17TRACK:s nyckel för PostNord Sweden (gettrackinfo med `carrier`). */
+export const POSTNORD_SE_NYCKEL = POSTNORD_SE.key;
+
+/**
+ * Numret har en form som PostNord delar ut i Sverige med samma nummer: UPU S10
+ * utfärdat i Sverige, parcel connect (07), DPD Polska (13) och VEVOR från
+ * Frankrike (10). Samma former som POSTNORD_NUMMER i lib/carrier-mask.ts.
+ */
+export function postnordForm(trackingNumber: string): boolean {
+  return detect17TrackCarrier(trackingNumber)?.key === POSTNORD_SE.key;
 }
 
 /**
@@ -152,8 +176,15 @@ async function registerAttempt(
       return null;
     }
     const json = (await res.json().catch(() => null)) as
-      | { data?: { rejected?: Array<{ error?: { code?: number } }> } }
+      | { data?: { accepted?: Array<{ carrier?: number }>; rejected?: Array<{ error?: { code?: number } }> } }
       | null;
+    // 17TRACK "rättar" en transportör som den tror är fel och godtar numret
+    // hos sin egen i stället (dokumentationen: "the system will correct it and
+    // returned the right one"). Det syns bara här, så det loggas.
+    const vald = json?.data?.accepted?.[0]?.carrier;
+    if (carrierKey && typeof vald === "number" && vald !== carrierKey) {
+      console.warn(`[track17] register ${trackingNumber}: bad om transportör ${carrierKey}, 17TRACK valde ${vald}`);
+    }
     return json?.data?.rejected?.[0]?.error?.code ?? null;
   } catch (err) {
     console.warn(`[track17] register ${trackingNumber} fel:`, err instanceof Error ? err.message : err);
@@ -173,10 +204,25 @@ async function registerAttempt(
  * (-18019903 — skarpt fall: PostNord parcel connect) görs ETT nytt försök med
  * en format-gissad carrier (lib/carrier-detect). Utan lyckad registrering
  * fyrar aldrig push-webhooken → inga "ute för leverans"/"levererat"-mejl.
+ *
+ * PostNords former (postnordForm) registreras hos PostNord i första försöket,
+ * inte efter 17TRACK:s gissning: gissningen kan godtas hos en transportör som
+ * inte har paketet, utan felkod (order #10313, 2026-12-02). Finns numret redan
+ * hos en annan transportör blir PostNord en registrering till, eftersom
+ * 17TRACK nycklar på nummer och transportör (lib/track17-registreringar), och
+ * /api/track läser raden som har händelserna. Avvisar 17TRACK PostNord provas
+ * den vanliga vägen, som förut.
  */
 export async function registerWith17Track(trackingNumber: string, orderId?: string | null): Promise<void> {
   const apiKey = process.env.TRACK17_API_KEY;
   if (!apiKey || !trackingNumber) return;
+
+  const postnord = postnordForm(trackingNumber);
+  if (postnord) {
+    const pnCode = await registerAttempt(trackingNumber, orderId, apiKey, POSTNORD_SE.key);
+    if (pnCode === null || pnCode === ERR_ALREADY_REGISTERED) return;
+    console.warn(`[track17] register ${trackingNumber}: PostNord avvisade numret (kod ${pnCode}), provar 17TRACK:s egen gissning`);
+  }
 
   const code = await registerAttempt(trackingNumber, orderId, apiKey);
   if (code === null || code === ERR_ALREADY_REGISTERED) return;
@@ -185,6 +231,11 @@ export async function registerWith17Track(trackingNumber: string, orderId?: stri
     const hint = detect17TrackCarrier(trackingNumber);
     if (!hint) {
       console.warn(`[track17] register ${trackingNumber}: carrier odetekterad, inget format-mönster matchar — ingen push för detta paket`);
+      return;
+    }
+    if (postnord) {
+      // Hinten är PostNord, och PostNord avvisade numret nyss.
+      console.warn(`[track17] register ${trackingNumber}: carrier odetekterad och PostNord avvisad — ingen push för detta paket`);
       return;
     }
     const retryCode = await registerAttempt(trackingNumber, orderId, apiKey, hint.key);

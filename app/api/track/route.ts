@@ -32,7 +32,8 @@ import { fetchAliExpressEvents, fmtEtaSv } from "@/lib/ae-source";
 import { fetchGlsSparning } from "@/lib/gls-source";
 import { liknarGlsNummer, type GlsSparning } from "@/lib/gls-track";
 import { dsvLed, sistaLedInfoFor, transportorLankar } from "@/lib/sista-led";
-import { registerWith17Track } from "@/lib/track17";
+import { POSTNORD_SE_NYCKEL, postnordForm, registerWith17Track } from "@/lib/track17";
+import { bastForst, sammanfoga } from "@/lib/track17-registreringar";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -110,7 +111,9 @@ interface Track17Track {
 interface Track17Response {
   code?: number;
   data?: {
-    accepted?: Array<{ number?: string; track_info?: Track17Track }>;
+    // `carrier`: 17TRACK:s nyckel för transportören raden gäller. Ett nummer kan
+    // ha en rad per transportör (lib/track17-registreringar).
+    accepted?: Array<{ number?: string; carrier?: number; track_info?: Track17Track }>;
     rejected?: Array<{ number?: string; error?: { code?: number; message?: string } }>;
   };
 }
@@ -261,14 +264,37 @@ function mapStatus(status: string | undefined): string {
   }
 }
 
-async function gettrackinfo(tn: string, apiKey: string): Promise<Track17Response> {
+async function gettrackinfo(tn: string, apiKey: string, carrier?: number): Promise<Track17Response> {
   const res = await fetch(GETINFO_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json", "17token": apiKey },
-    body: JSON.stringify([{ number: tn }]),
+    body: JSON.stringify([carrier ? { number: tn, carrier } : { number: tn }]),
     cache: "no-store",
   });
-  return (await res.json()) as Track17Response;
+  const json = (await res.json()) as Track17Response;
+  // Är numret registrerat hos flera transportörer kommer en rad per
+  // registrering, och resten av rutten läser bara den första. Raden med
+  // händelserna läggs först (lib/track17-registreringar, order #10313).
+  const rader = json.data?.accepted;
+  if (rader && rader.length > 1) json.data = { ...json.data, accepted: bastForst(rader) };
+  return json;
+}
+
+/**
+ * PostNords rad för numret, inlagd bland de rader 17TRACK redan gav. För
+ * PostNords former (lib/track17 postnordForm): 17TRACK kan ha numret hos en
+ * transportör som inte har paketet och svarar då utan händelser, fast PostNord
+ * har dem (order #10313). Kastar aldrig; utan svar blir det som förut.
+ */
+async function medPostNord(json: Track17Response, tn: string, apiKey: string): Promise<Track17Response> {
+  try {
+    const pn = await gettrackinfo(tn, apiKey, POSTNORD_SE_NYCKEL);
+    const rader = pn.data?.accepted ?? [];
+    if (rader.length === 0) return json;
+    return { ...json, data: { ...json.data, accepted: sammanfoga(json.data?.accepted ?? [], rader) } };
+  } catch {
+    return json;
+  }
 }
 
 // Registrering delas med wix-webhookens proaktiva väg via lib/track17:s
@@ -458,6 +484,13 @@ export async function GET(req: NextRequest) {
     return allEventsOf(a).length > 0 || Boolean(a.latest_event?.time_iso);
   }
 
+  // Lager 2b: PostNords former. ☠️ 17TRACK godtog numret i order #10313 hos en
+  // transportör som inte hade paketet, utan felkod, och svarade utan händelser
+  // fast PostNord hade en föravisering (Leonard 2026-12-02). PostNords rad
+  // hämtas därför innan något registreras; finns den med händelser räcker det.
+  const postnord = postnordForm(tn);
+  if (!hasRealEvents(json) && postnord) json = await medPostNord(json, tn, apiKey);
+
   // Lager 3: auto-register. Om gettrackinfo INTE gav riktiga events (oavsett
   // om numret hamnade i rejected ELLER accepted-utan-events) → registrera och
   // försök igen. Bredare än tidigare (som bara kollade en specifik felkod) —
@@ -465,6 +498,8 @@ export async function GET(req: NextRequest) {
   // carrier, och paket som PostNord pre-registrerar hamnar i "accepted" utan
   // events istället för "rejected". Format-filtret (VALID_TN) + cache skyddar
   // quota; en enstaka register på ett format-giltigt men okänt nummer är OK.
+  // PostNords former registreras hos PostNord (lib/track17), och PostNords rad
+  // hämtas igen efteråt, för 17TRACK:s svar utan transportör kan sakna den.
   let justRegistered = false;
   if (!hasRealEvents(json)) {
     try {
@@ -474,6 +509,7 @@ export async function GET(req: NextRequest) {
       // — typiskt 30 sek till 2 min. Kort delay (3s) ger oftast första-status.
       await new Promise((r) => setTimeout(r, 3000));
       json = await gettrackinfo(tn, apiKey);
+      if (!hasRealEvents(json) && postnord) json = await medPostNord(json, tn, apiKey);
     } catch {
       // Tystna — fallback till pending-meddelande nedan.
     }
@@ -527,6 +563,10 @@ export async function GET(req: NextRequest) {
     // vi precis registrerade det utan hårt fel.
     const known = Boolean(accepted0) || justRegistered;
     if (known) {
+      // En rad per väntande svar: vilka transportörer 17TRACK har numret hos.
+      // Utan den gick det inte att se varför order #10313 stod tom.
+      const hos = (json.data?.accepted ?? []).map((r) => r.carrier ?? "?").join(", ");
+      console.log(`[track] ${tn}: väntar på händelser; 17TRACK har numret hos ${hos || "ingen transportör"}`);
       const kand = transportorAvNummer(tn);
       return NextResponse.json(
         {

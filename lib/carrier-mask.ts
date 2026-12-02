@@ -94,10 +94,12 @@ export const UPS_NUMMER = /^1Z[0-9A-Z]{16}$/;
  * Nummer som PostNords spårning visar hela vägen: UPU S10 utfärdat i Sverige,
  * parcel connect (14 siffror som börjar på 07) och DPD Polska (14 siffror som
  * börjar på 13), som PostNord delar ut i Sverige med samma nummer
- * (2026-10-27). Samma mönster som lib/track17.ts registrerar som PostNord, och
- * carrier-mask.test.ts fäller om de glider isär, som för DPD_NUMMER.
+ * (2026-10-27), och VEVOR från Frankrike (14 siffror som börjar på 10, order
+ * #10313, 2026-12-02). Samma mönster som lib/track17.ts registrerar som
+ * PostNord, och carrier-mask.test.ts fäller om de glider isär, som för
+ * DPD_NUMMER.
  */
-const POSTNORD_NUMMER = [/^[A-Z]{2}\d{9}SE$/, /^07\d{12}$/, /^13\d{12}$/];
+const POSTNORD_NUMMER = [/^[A-Z]{2}\d{9}SE$/, /^07\d{12}$/, /^13\d{12}$/, /^10\d{12}$/];
 
 /**
  * Fraktbolaget när numret ensamt avgör det. /sparning visar då bara det

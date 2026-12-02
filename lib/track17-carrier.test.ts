@@ -57,3 +57,17 @@ test("PPL: 11 siffror → PPL CZ (100176)", () => {
   assert.equal(detect17TrackCarrier("07084026870677")?.key, 19241);
   assert.equal(detect17TrackCarrier("13123456789012")?.key, 19241);
 });
+
+test("VEVOR från Frankrike: 14 siffror som börjar på 10 → PostNord Sweden (19241)", () => {
+  // Order #10313 (2026-11-28): PostNord delar ut paketet med samma nummer och
+  // hade en föravisering, men 17TRACK gissade på en annan transportör och
+  // /sparning stod tom (Leonard 2026-12-02). Påhittat nummer.
+  assert.deepEqual(detect17TrackCarrier("10123456789012"), { key: 19241, name: "PostNord Sweden" });
+  assert.equal(detect17TrackCarrier("1012345678901"), null); // 13 siffror
+  assert.equal(detect17TrackCarrier("101234567890123"), null); // 15 siffror
+  assert.equal(detect17TrackCarrier("1012345678901A"), null);
+  // Grannarna med 14 siffror är oförändrade.
+  assert.equal(detect17TrackCarrier("11123456789012"), null);
+  assert.equal(detect17TrackCarrier("12123456789012"), null);
+  assert.equal(detect17TrackCarrier("01497067378460")?.key, 100007);
+});
