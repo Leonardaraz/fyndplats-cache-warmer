@@ -5199,24 +5199,63 @@ En kund skrev ett mobilnummer med en siffra för lite, och kassan tog emot det:
 ordern fick +46 och åtta siffror, och transportören kunde inte avisera till
 det. Kassan tog förr emot +46 följt av 7–10 siffror.
 
-- Ett svenskt mobilnummer (070, 072, 073, 076, 079) har alltid tio siffror,
-  nio efter +46. Fel antal ger texten "Det fattas en siffra. Ett mobilnummer
-  har tio siffror, som 070 123 45 67." (två och tre i ord, fler som "Numret är
-  för kort."), och samma sak för siffror för mycket (`tolkaTelefon` och
-  `telefonFelText` i `lib/kassa/formular.ts`).
+- Ett svenskt mobilnummer (070, 072, 073, 076, 078, 079) har alltid tio
+  siffror, nio efter +46. Fel antal ger texten "Det fattas en siffra. Ett
+  mobilnummer har tio siffror, som 070 123 45 67." (två och tre i ord, fler som
+  "Numret är för kort."), och samma sak för siffror för mycket (`tolkaTelefon`
+  och `telefonFelText` i `lib/kassa/formular.ts`).
 - Felet visas när kunden lämnar fältet, som e-posten, och på servern
   (`provaKassa`) i både formuläret och plånboken. Plånbokens text säger "Lägg
   till eller rätta det".
-- Bara det som säkert är fel nekas: fasta nummer (08-12 34 56 till 0910-123
-  456) och utländska nummer prövas som förut. Ett mobilnummer utan nollan
-  ("70 123 45 67") tas emot och får nollan.
-- Auditen samma kväll hittade två former som säkert är rätt men nekades, både
-  före och efter ändringen: landsnumret utan plus ("46 70 123 45 67") och
-  tankstreck eller snedstreck i numret ("070–123 45 67", vanligt när numret
-  klistras in ur ett dokument). Båda tas nu emot. 46 följt av sju till tio
-  siffror kan bara vara +46, eftersom ett svenskt nummer annars skrivs med nolla
-  först.
+- Bara det som säkert är fel nekas. Ett mobilnummer utan nollan ("70 123 45
+  67") och med landsnumret utan plus ("46 70 123 45 67") tas emot, liksom
+  tankstreck och snedstreck i numret ("070–123 45 67", vanligt när numret
+  klistras in ur ett dokument).
 - Ett felaktigt nummer sparas inte på korgen (`/api/kassa/kontakt`).
+
+### ☠️ Nummerplanen är libphonenumbers (sista auditen samma kväll)
+
+Leonard: "gör en sista djup audit … kolla hur proffsiga sidor har". De stora
+kassorna (och Android) prövar nummer med Googles libphonenumber. Auditen körde
+vår tolkning mot libphonenumber-js 1.13.17 på 5 400 inmatningar och 20 000
+slumpade svenska nummer, och hittade sex hål:
+
+- **078 är mobil.** PTS har flyttat 078-serien till mobiltelefoni (start hösten
+  2026). Kassan kände bara 070, 072, 073, 076 och 079, så ett 078-nummer med
+  fel antal siffror gick igenom som ett fast nummer: kundens fel, i den nya
+  serien.
+- **Felskrivningar blev utländska nummer.** "0070 …" (en nolla för mycket, 00 är
+  utlandsprefixet) blev +7 …, "+47 70 …" och "+45 70 …" (fel landsnummer) och
+  "+070 …" (plus framför nollan) togs emot. Nu prövas Danmark och Norge (åtta
+  siffror), Ryssland och Kazakstan (tio) och Nordamerika (tio) mot landets
+  längd, och ett plus framför en nolla läses som ett svenskt nummer (ingen
+  landskod börjar på 0).
+- **Nummer ur Kontakter nekades.** Kontakter på Mac lägger de osynliga tecknen
+  U+202D och U+202C runt ett kopierat nummer: numret såg rätt ut men nekades.
+  Osynliga tecken (`\p{Cf}`) räknas nu bort.
+- **Arabiska, persiska och breda siffror nekades.** De blir 0–9 (NFKC och
+  Unicodes sifferserier).
+- **"46 123 45 67" kan vara Lund.** Landsnumret utan plus tas bara emot framför
+  ett mobilnummer med minst åtta siffror efter 46; kortare kan vara ett nummer
+  i Lund (046) utan nollan, och det gissar kassan inte.
+- **Fasta nummer och övriga 07-serier.** Fasta nummer prövas mot riktnumrets
+  egna längder (libphonenumbers mönster, ur metadatan maskinellt), 074, 075 och
+  077 har tio siffror som mobilnumren, och 071 (maskiner) tas inte emot. 010 och
+  020 tas emot; betalnummer (09…) och röstbrevlådor är inga kontaktnummer.
+
+Dessutom: ord runt numret ("Mobil: 070 …", "tel:+46 …") räknas bort som i
+libphonenumber, och bara mobilnummer skrivs om på blur ("0771-23 45 67" står
+kvar). Efter rättelsen ger 20 000 slumpade svenska nummer med nolla eller +46
+exakt samma svar som libphonenumber. Skillnaderna som är kvar är val: fasta
+nummer utan nollan och korta "46 …" nekas (libphonenumber gissar), och "+070 …"
+tas emot (libphonenumber nekar).
+
+Baymards riktlinjer som kassan redan följde: förklara varför numret behövs
+("Transportören aviserar dit."), pröva när kunden lämnar fältet och inte medan
+hen skriver, släck felet när det är rättat, visa en bock när fältet är rätt,
+`type="tel"` och `autocomplete="tel"`, ingen `maxlength` som kapar ett inklistrat
+nummer.
+
 - Mätt i Chromium som iPhone 13 mot förhandsbygget: en siffra för lite och en
   för mycket ger rätt text och `aria-invalid`, felet släcks medan kunden
   skriver, rätt nummer får bocken och skrivs "070 123 45 67", fast nummer och
