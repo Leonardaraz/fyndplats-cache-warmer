@@ -1,0 +1,135 @@
+{
+  "7a2c2c51": {
+    "productId": "7a2c2c51-91fe-4ea7-8a94-ec541237f963",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "1c7b3d3c": {
+    "productId": "1c7b3d3c-134a-4220-ab4c-a2421da5ccc0",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": [
+      {
+        "id": "gen-oaukgv",
+        "betyg": 4,
+        "datum": "2026-03-05",
+        "foton": 1,
+        "text": "Prima ontvangen, stekkers insteken en klaar. Werkt goed op de bijgeleverde muntjes. Kleinkinderen dolblij. Geweldig."
+      }
+    ]
+  },
+  "90096b95": {
+    "productId": "90096b95-061b-4f4a-ba15-7e37ca17a61d",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-nw8cg3",
+        "betyg": 5,
+        "datum": "2026-04-11",
+        "foton": 0,
+        "text": "Excellent dirt bike stand! Very sturdy with 1100 lb load capacity. The non-slip design keeps the bike secure during maintenance. Heavy duty steel construction, fits all my bikes perfectly. Great value for the price."
+      },
+      {
+        "id": "gen-q5zfjs",
+        "betyg": 5,
+        "datum": "2026-04-07",
+        "foton": 0,
+        "text": "Son bought for his new dirt bike, easy to put together and sturdy"
+      },
+      {
+        "id": "gen-1nt36au",
+        "betyg": 5,
+        "datum": "2026-03-27",
+        "foton": 0,
+        "text": "Great price for a stand that I have had no problems with, assembling it was very easy. It’s very durable and stable."
+      },
+      {
+        "id": "gen-ufbumw",
+        "betyg": 5,
+        "datum": "2026-03-26",
+        "foton": 0,
+        "text": "Great deal.. great quality 👌. Im very satisfied and would buy another if I needed it"
+      },
+      {
+        "id": "gen-dieje1",
+        "betyg": 5,
+        "datum": "2026-03-07",
+        "foton": 0,
+        "text": "Good quality. Well priced. Arrived sooner than expected."
+      },
+      {
+        "id": "gen-an9akr",
+        "betyg": 5,
+        "datum": "2026-02-24",
+        "foton": 0,
+        "text": "Just what I was looking for. Light weight and sturdy. Would buy again"
+      },
+      {
+        "id": "gen-d8s7t6",
+        "betyg": 5,
+        "datum": "2025-12-29",
+        "foton": 0,
+        "text": "Super rendu et costaud à voir à l’usage mais satisfaisait de ma commande"
+      }
+    ]
+  },
+  "fbb95bcf": {
+    "productId": "fbb95bcf-e08d-4037-960e-2ae32bd76042",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-1fcdg5w",
+        "betyg": 5,
+        "datum": "2026-10-05",
+        "foton": 0,
+        "text": "Très bon produit qualitatif. Les aliments restent au frais très longtemps. Pour info: il faut mettre le séparateur au milieu du grand bac pour permettre aux bacs de reposer dessus car ce n'est pas expliqué dans le colis."
+      },
+      {
+        "id": "gen-ca6ear",
+        "betyg": 5,
+        "datum": "2026-10-04",
+        "foton": 0,
+        "text": "I originally bought this to chill fruit, but it’s a bit too big for everyday use. The quality is really nice, though, so I decided to keep it for parties and special occasions."
+      }
+    ]
+  },
+  "9ee85c7b": {
+    "productId": "9ee85c7b-8e50-45f5-a8d8-d787286dde0c",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1du65f1",
+        "betyg": 4,
+        "datum": "2026-10-17",
+        "foton": 0,
+        "text": "It works great, but one extended ramp is missing. Kindly send it to me to complete the delivered item. How was then the missing part?"
+      },
+      {
+        "id": "gen-1dcamhb",
+        "betyg": 4,
+        "datum": "2026-09-20",
+        "foton": 0,
+        "text": "Borderline retarded to send a kit with both european and US pneumatic couplers, but a control box that uses the japanese type. I had to buy two 5mm compressor hoses (8mm outside diameter), cut off one of the connectors and replace the enclosed hoses (at the conrol box). The plastic handle covers are dangerously loose (they actually fall off if you hold them with the handle downwards), so I had to use glue. Apart from that, build quality and functionality is very good - I love it."
+      }
+    ]
+  }
+}
