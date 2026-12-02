@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py bandslipmaskinens källa anger inga produktmått, och bastuns, vattenpannans, snömaskinens och pizzaugnens mått står som tal ur specifikationsraderna och måttbilderna i källans ordning, utan axelord där källan inte har några, och de ord som står (bastuns framsida och sidor och glasens mått enligt måttbilden, vattenpannans mått vid kranen enligt måttbilden och pizzaugnens framsida och sida enligt måttbilden) står som källan visar dem, så ingen axel påstås utan stöd
