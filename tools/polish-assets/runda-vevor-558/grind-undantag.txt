@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py skarvens, vinschfästenas, köldmedieskalans och stampens mått står som tal ur specifikationsraderna i källans ordning (Produktmått, Produktens maxstorlek, Produktstorlek, Monteringsplattans storlek, Vinschbulthålsstorlek, Mottagarstorlek), utan axelord, eftersom källans rader inte har några axelord; sidorna skriver inga axelord för de måtten, så ingen axel påstås utan stöd
