@@ -1,8 +1,8 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { EJ_HEL_KATALOG, KatalogenEjHel, kravHel, LISTSIDOR, TOM_KATEGORILISTA } from "./hel-katalog.ts";
+import { EJ_HEL_KATALOG, KatalogenEjHel, kravHel, LISTSIDOR, ProduktenEjHamtad, TOM_KATEGORILISTA } from "./hel-katalog.ts";
 
 const las = (...delar: string[]) => readFileSync(join(import.meta.dirname, "..", ...delar), "utf8");
 /** Källtexten utan radkommentarer, så att ett namn i en kommentar inte räknas. */
@@ -149,6 +149,60 @@ describe("det som INTE ska kasta", () => {
     const k = kod("lib/sidhuvud-data.ts");
     assert.match(k, /katalogenArDegraderad\(produkter\)/);
     assert.doesNotMatch(k, /getHelaKatalogen/);
+  });
+});
+
+describe("☠️ produktsidan säger aldrig 404 när Wix inte svarade (mätt 2026-12-02: 37 sparade 404 med noindex)", () => {
+  const m = kod("lib/products.ts").match(
+    /export const getProduct = cache\(async \(slug: string\): Promise<Product \| undefined> => \{[\s\S]*?\n\}\);/,
+  );
+
+  it("felet säger vilken sida som inte byggdes, varför och att den förra ligger kvar", () => {
+    const e = new ProduktenEjHamtad("bilbana-med-5-banor-vikbar");
+    assert.equal(e.name, "ProduktenEjHamtad");
+    assert.ok(e instanceof Error);
+    assert.match(
+      e.message,
+      /^\[produkt\] bilbana-med-5-banor-vikbar byggs inte: Wix svarade inte och varan finns inte i katalogkopian\. Den förra versionen ligger kvar/,
+    );
+  });
+
+  it("flaggan börjar falsk och sätts bara när Wix-uppslaget kastar", () => {
+    assert.ok(m, "hittar inte getProduct");
+    assert.match(m[0], /=> \{\s*let wixSvaradeInte = false;\s*if \(wix\) \{\s*try \{/);
+    assert.match(m[0], /\} catch \(e\) \{\s*wixSvaradeInte = true;\s*console\.error\("\[wix\] getProduct failed:", \(e as Error\)\.message\);\s*\}/);
+    assert.equal(m[0].match(/wixSvaradeInte = true/g)?.length, 1, "flaggan sätts på ett enda ställe");
+  });
+
+  it("kastar bara när varan saknas i katalogkopian OCH uppslaget kastade; annars som förut", () => {
+    assert.ok(m, "hittar inte getProduct");
+    assert.match(
+      m[0],
+      /await kortLivslangd\(\);\s*const list = await getProducts\(\);\s*const reserv = list\.find\(\(p\) => p\.slug === slug\);\s*if \(!reserv && wixSvaradeInte\) throw new ProduktenEjHamtad\(slug\);\s*return reserv;\s*\}\);$/,
+    );
+  });
+
+  it("produktsidan svarar fortfarande omdirigering eller 404 när Wix SVARAR att varan inte finns", () => {
+    const sida = kod("app/produkt/[slug]/page.tsx");
+    assert.match(
+      sida,
+      /const p = await getProduct\(slug\);\s*if \(!p\) \{\s*const target = await getProductRedirect\(slug\);\s*if \(target\) permanentRedirect\(target\);\s*notFound\(\);\s*\}/,
+    );
+    // generateMetadata läser samma getProduct (React cache): kastar sidan, kastar den också.
+    assert.equal(sida.match(/await getProduct\(slug\)/g)?.length, 2);
+  });
+
+  it("startsidan fångar felet, och ingen annan del av butiken anropar getProduct", () => {
+    assert.match(kod("app/page.tsx"), /getProduct\(p\.slug\)\.catch\(\(\) => undefined\)/);
+    const rot = join(import.meta.dirname, "..");
+    const anropare: string[] = [];
+    for (const dir of ["app", "components", "lib"]) {
+      for (const f of readdirSync(join(rot, dir), { recursive: true }) as string[]) {
+        if (!/\.tsx?$/.test(f) || /\.test\.tsx?$/.test(f)) continue;
+        if (/\bgetProduct\(/.test(kod(`${dir}/${f}`))) anropare.push(`${dir}/${f}`);
+      }
+    }
+    assert.deepEqual(anropare.sort(), ["app/page.tsx", "app/produkt/[slug]/page.tsx"]);
   });
 });
 

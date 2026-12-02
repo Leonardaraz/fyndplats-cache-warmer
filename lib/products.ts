@@ -28,7 +28,7 @@ import { markeUrV3, svepaVarumarken } from "./varumarken-svep";
 import { forstaVideo, type ProduktVideo } from "./produkt-video";
 import { rattaProduktlankar } from "./interna-lankar";
 import { behallNy, forGammal, KATALOG_FARSK_MS } from "./katalog-alder";
-import { kravHel, TOM_KATEGORILISTA } from "./hel-katalog";
+import { kravHel, ProduktenEjHamtad, TOM_KATEGORILISTA } from "./hel-katalog";
 import gamlaWixMal from "../data/legacy-wix-redirects.json";
 
 // De gamla Wix-produkterna som next.config.ts skickar till en kategori. En länk
@@ -945,6 +945,8 @@ async function produktGrund(slug: string): Promise<{ prod: Product; item: any } 
 // Per-request dedup: if two RSCs on the same product page both call getProduct(slug),
 // React reuses the in-flight Promise instead of round-tripping to Wix twice.
 export const getProduct = cache(async (slug: string): Promise<Product | undefined> => {
+  // Kastade Wix-uppslaget vet vi inte om varan finns (se slutet).
+  let wixSvaradeInte = false;
   if (wix) {
     try {
       const grund = await produktGrund(slug);
@@ -1042,14 +1044,24 @@ export const getProduct = cache(async (slug: string): Promise<Product | undefine
         prod.imageKopplingar = medAgareUrAltText(await fetchV3Kopplingar(prod.id, etikett), prod.imageOwners);
         return prod;
       }
-    } catch (e) { console.error("[wix] getProduct failed:", (e as Error).message); }
+    } catch (e) {
+      wixSvaradeInte = true;
+      console.error("[wix] getProduct failed:", (e as Error).message);
+    }
   }
   // RESERVVÄGEN: Wix-uppslaget föll eller hittade inget, och instansens
   // katalogkopia får svara. Den kan vara timmar gammal och saknar variantpriserna
   // från V3, så en sida byggd på den ska inte ligga i sex timmar.
   await kortLivslangd();
   const list = await getProducts();
-  return list.find((p) => p.slug === slug);
+  const reserv = list.find((p) => p.slug === slug);
+  // ☠️ ALDRIG 404 PÅ ETT WIX SOM INTE SVARADE (mätt 2026-12-02: 37 sparade 404
+  // med noindex fast varorna fanns). Saknas varan i kopian och kastade
+  // uppslaget, kasta vidare: Next behåller då den förra sidan, och en första
+  // rendering blir ett 500 som inte sparas. Startsidan fångar felet själv.
+  // Svarar Wix att varan inte finns blir det 404 som förut.
+  if (!reserv && wixSvaradeInte) throw new ProduktenEjHamtad(slug);
+  return reserv;
 });
 
 /**

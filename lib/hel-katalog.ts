@@ -31,9 +31,11 @@
 // kastar på en tom lista. En okänd adress ger 404 och en känd men tom kategori
 // 307 som förut: de fallen har en kategorilista att fråga.
 //
-// PRODUKTSIDAN ANVÄNDER INTE DET HÄR. Den läser sin vara direkt ur Wix och ska
+// PRODUKTSIDAN ANVÄNDER INTE kravHel. Den läser sin vara direkt ur Wix och ska
 // gå att köpa från också när katalogen i minnet är reservlistan. Där gäller
 // kortLivslangd() som förut. Samma sak för sidhuvudet, varukorgen och kontot.
+// Den har en egen spärr, ProduktenEjHamtad nedan: svarade Wix inte och finns
+// varan inte i katalogkopian, säger sidan aldrig att varan inte finns.
 //
 // LÖVMODUL med flit, så att `node --test` kan ladda den.
 
@@ -50,6 +52,30 @@ export class KatalogenEjHel extends Error {
         "Den förra versionen ligger kvar, och nästa besök försöker igen.",
     );
     this.name = "KatalogenEjHel";
+  }
+}
+
+/**
+ * Produktsidans spärr (mätt 2026-12-02). Efter nattens deploy svarade Wix
+ * 502/504 och 429 i två minuter när en våg av besök startade nya instanser.
+ * 206 produktsidor föll i Wix-uppslaget och fick svara ur instansens
+ * katalogkopia. Var kopian reservlistan (452 varor) saknades varan, sidan
+ * svarade 404 med `noindex`, och 37 sådana 404 sparades i cachen fast varorna
+ * fanns.
+ *
+ * getProduct kastar därför det här när Wix-uppslaget kastade OCH varan inte
+ * finns i kopian. Vi vet då inte om varan finns. En ombyggnad i bakgrunden som
+ * kastar behåller den förra sidan. En första rendering blir ett 500 som inte
+ * sparas, och Google läser 5xx som tillfälligt. Ett Wix som SVARAR att varan
+ * inte finns ger 404 som förut.
+ */
+export class ProduktenEjHamtad extends Error {
+  constructor(slug: string) {
+    super(
+      `[produkt] ${slug} byggs inte: Wix svarade inte och varan finns inte i katalogkopian. ` +
+        "Den förra versionen ligger kvar, och nästa besök försöker igen.",
+    );
+    this.name = "ProduktenEjHamtad";
   }
 }
 
