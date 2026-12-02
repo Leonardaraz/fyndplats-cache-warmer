@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py hörnhyllans, skrivbordsramens och bordsbenens mått står som tal ur specifikationsraderna i källans ordning (Produktmått, Skrivbordsstorlek), utan axelord, eftersom källans rader inte har några axelord; sidorna skriver inga axelord för de måtten, utom att måttbilderna anger höjden 178 cm på hörnhyllan, 740 mm på bordsbenen och att specifikationen har egna rader för ramens höjd- och längdområden, så ingen axel påstås utan stöd
