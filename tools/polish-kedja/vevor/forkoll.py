@@ -15,7 +15,9 @@ exitkod 1 om något hittades. Kör den på alla moduler direkt efter att de skri
 import re
 import sys
 
-BRED = re.compile(r"(?<![0-9A-Za-z_])[0-9A-Za-z]{3}-[0-9A-Za-z]{3,}(?![0-9A-Za-z_])")
+# Samma form och samma undantag som `bygg_runda.py` (BRED_FORM och TILLATEN_FORM): ett rent talspann som *600-510* släpps igenom.
+BRED = re.compile(r"\b[0-9A-Za-z]{3}-[0-9A-Za-z]{3,}\b")
+TILLATEN = re.compile(r"^\d{2,4}-\d{2,4}(V|W|HZ|MM|CM)?$", re.I)
 FRAS = re.compile(r"\b(?:anger|anges)\s+ingen", re.I)
 ADRESS = re.compile(r"""\b(slug|sku)\s*=\s*["']([^"']+)["']""")
 
@@ -27,7 +29,7 @@ for fil in sys.argv[1:]:
             fel += 1
         for m in ADRESS.finditer(rad):
             for b in BRED.finditer(m.group(2)):
-                if re.search(r"\d", b.group(0)):
+                if re.search(r"\d", b.group(0)) and not TILLATEN.match(b.group(0)):
                     print(f"{fil}:{nr}: {m.group(1)} bär artikelnummerformen {b.group(0)}: skriv talet före sin enhet eller efter ett längre ord")
                     fel += 1
 print("FÖRKONTROLL:", "ren" if not fel else f"{fel} fynd")
