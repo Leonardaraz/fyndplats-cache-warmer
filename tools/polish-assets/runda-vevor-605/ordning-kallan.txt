@@ -1,0 +1,5 @@
+5c7eebce	position 3 är ett vanligt foto (vagnen på en grå balk med en andra vagn bredvid), inte en måttbild
+ab05bb06	position 3 är ett vanligt foto (rullen med ett par vita handskar och en liten ögla bredvid, på vit botten), inte en måttbild
+8adbd288	position 3 är ett vanligt foto (den öppna blå lådan sedd uppifrån med skivorna i storleksordning och handtagsaxeln, på vit botten), inte en måttbild
+177534e2	position 3 är ett vanligt foto (en man som ror på roddmaskinen med en telefon som visar träningsdata ovanför maskinen), inte en måttbild
+6331a48c	position 3 är ett vanligt foto (kammaren med slangen lindad framför, på vit botten), inte en måttbild
