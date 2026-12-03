@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py stativets, nyckelns, behållarens, tankens och sätets mått står som tal ur källan, och sidorna skriver inga axelord för produktmåtten (källan skriver inte vilket mått som är längd, bredd och höjd); stativets monteringshöjd, tankens diameter, sätets glidområde och munstyckets längd är egna mått med eget namn i källan

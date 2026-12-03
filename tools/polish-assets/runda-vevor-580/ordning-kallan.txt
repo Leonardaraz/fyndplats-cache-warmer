@@ -1,0 +1,5 @@
+b00a423f	position 3 är ett vanligt foto (stativet sett snett från sidan med bärväskan och bruksanvisningen), inte en måttbild
+57b28d3e	position 3 är ett vanligt foto (nyckeln med fodralet och adaptern och förlängningsstängerna), inte en måttbild
+72da797c	position 3 är ett vanligt foto (arbetaren med behållaren hållen vågrätt mot däckkanten), inte en måttbild
+a5c80217	position 3 är ett vanligt foto (tanken med en etikett som anger 15 gallon och ett vätskestänk), inte en måttbild
+9bc0f2e3	position 3 är ett vanligt foto (sätet sett snett framifrån från vänster), inte en måttbild
