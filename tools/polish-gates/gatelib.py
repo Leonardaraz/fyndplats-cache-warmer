@@ -560,8 +560,21 @@ TILLATNA_TECKEN = "ÅÄÖåäöÉéÜü×—–…°§²³Ø"
 _TUSENTAL = re.compile(r"(?<=\d)[ \u00a0.](\d{3})(?!\d)")
 
 
+# ☠️ ETT TAL SOM BÖRJAR PÅ NOLL OCH PUNKT ÄR EN DECIMAL, ALDRIG ETT TUSENTAL.
+# `_TUSENTAL` slog ihop "0.038" till "0038" och "0.047 in" till "0047", så
+# källans decimal med punkt och exakt tre decimaler fälldes mot sidans
+# "0,038" och "0,047" som [SIFFRA UTAN KÄLLA] fast talet stod ordagrant i
+# `matt`. Uppmätt i runda 591 (0,038 procent) och 592 (0,047 tum): samma fälla
+# två rundor i rad, och regeln "skriv decimaler med komma i matt" hjälpte inte
+# eftersom den var lätt att glömma. En tusentalsgrupp kan aldrig föregås av en
+# ensam nolla, så "0.xxx" skyddas innan sammanslagningen. "10.038" och "30.000"
+# rörs inte: de föregås av en siffra, och där är en punkt ett tusental.
+_NOLLDECIMAL = re.compile(r"(?<![\d.,])0\.(\d{3})(?!\d)")
+
+
 def tal(text):
     """Alla tal, normaliserade så 44,5 och 44.5 — och 30 000 och 30.000 — jämförs lika."""
+    text = _NOLLDECIMAL.sub(r"0,\1", text)
     text = _TUSENTAL.sub(r"\1", text)
     return {t.replace(".", ",").rstrip(",") for t in re.findall(r"\d+(?:[.,]\d+)?", text)}
 
