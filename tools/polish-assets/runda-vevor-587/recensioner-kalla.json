@@ -1,0 +1,55 @@
+{
+  "2b180e9a": {
+    "productId": "2b180e9a-d763-443b-8100-fef7edac64fe",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-mklmz5",
+        "betyg": 5,
+        "datum": "2026-07-24",
+        "foton": 0,
+        "text": "The steps are exactly what I needed. of course I would have liked it to be cheaper. I am human after all."
+      }
+    ]
+  },
+  "e2bc576d": {
+    "productId": "e2bc576d-1adb-4411-b76d-40273d1730d8",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "8d44f80a": {
+    "productId": "8d44f80a-0181-44ca-922f-bfe7ce90bafe",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "162b8ed2": {
+    "productId": "162b8ed2-9274-4bad-b435-a4fb9d211919",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "fa51514d": {
+    "productId": "fa51514d-a6d0-440a-98f9-099fbdd802d9",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
