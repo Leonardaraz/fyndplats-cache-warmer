@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py domkraftens, släpvagnsdomkraftens, däckkantsätarens, pallgaffelns och verktygslådans mått står som tal ur källan, och sidorna skriver inga axelord för produktmåtten (källan skriver inte vilket mått som är längd, bredd och höjd, utom domkraftens och däckkantsätarens produktmått med bokstäverna L, B och H, som sidorna återger som bokstäver); slaglängd, lyftområde, lägsta och högsta höjd, gaffellängd, gaffelavstånd, tankmått, munstyckets längd och lådornas inre mått är egna mått med eget namn i källan
