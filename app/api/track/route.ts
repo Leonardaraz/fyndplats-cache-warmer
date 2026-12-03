@@ -30,6 +30,7 @@ import { maskCarrier, transportorAvNummer, transportorForNummer } from "@/lib/ca
 import { LEAKY_PATTERN } from "@/lib/ae-track";
 import { fetchAliExpressEvents, fmtEtaSv } from "@/lib/ae-source";
 import { fetchGlsSparning } from "@/lib/gls-source";
+import { ombudsLage } from "@/lib/delivery-status";
 import { liknarGlsNummer, type GlsSparning } from "@/lib/gls-track";
 import { dsvLed, sistaLedInfoFor, transportorLankar } from "@/lib/sista-led";
 import { POSTNORD_SE_NYCKEL, postnordForm, registerHosBud, registerWith17Track } from "@/lib/track17";
@@ -401,7 +402,12 @@ function buildResponse(json: Track17Response, tn: string): { body: unknown; stat
 
   const rawStatus = ti.latest_status?.status;
   // Ett mejl eller en avi till kunden är ingen avvikelse (statusUtanNotis).
-  const status = statusUtanNotis(mapStatus(rawStatus), orderEventsNewestFirst(visibleEvents)[0]?.description);
+  const bas = statusUtanNotis(mapStatus(rawStatus), orderEventsNewestFirst(visibleEvents)[0]?.description);
+  // ☠️ Ett paket hos ett ombud heter Delivered hos 17TRACK. Samma regel som
+  // leveransmejlen (lib/delivery-status ombudsLage), så att /sparning och
+  // mejlet "kan hämtas" säger samma sak (2026-12-03).
+  const ombud = ombudsLage([ti.latest_event?.description, ...allEventsOf(ti).map((ev) => ev.description)]);
+  const status = ombud === "vantar" && (bas === "Delivered" || bas === "OutForDelivery") ? "AvailableForPickup" : bas;
   const provider = ti.tracking?.providers?.[0]?.provider;
   const carrier = cleanCarrier(provider?.name || "");
   const eta = fmtEtaSv(
@@ -491,6 +497,14 @@ export async function GET(req: NextRequest) {
   const postnord = postnordForm(tn);
   if (!hasRealEvents(json) && postnord) json = await medPostNord(json, tn, apiKey);
 
+  // ☠️ EN UPPSLAGNING HÄR KAN GE ETT KUNDMEJL. Registreringen nedan (och
+  // registerHosBud för GLS längre ner) får 17TRACK att hämta läget och pusha
+  // det till /api/track17-webhook, som mejlar kunden om läget inte mejlats
+  // förut. Uppmätt 2026-12-03: en genomgång som slog upp alla paket på
+  // /sparning gav "levererat" till 10280, 10285 och 10305, en till tre dagar
+  // efter leveransen. Beskeden stämde, men slå inte upp kunders paket här
+  // för att prova något.
+  //
   // Lager 3: auto-register. Om gettrackinfo INTE gav riktiga events (oavsett
   // om numret hamnade i rejected ELLER accepted-utan-events) → registrera och
   // försök igen. Bredare än tidigare (som bara kollade en specifik felkod) —

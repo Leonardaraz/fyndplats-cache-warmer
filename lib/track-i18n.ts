@@ -31,6 +31,31 @@ function levererat(re: RegExp): RegExp {
 /** Ett mejl från transportören till mottagaren. Se NOTISFRASER. */
 export const MEJL_FRAS = "Du har fått ett mejl om paketet.";
 
+/**
+ * Ombudet (2026-12-03). "Delivered to UPS Access Point™ location and awaiting
+ * customer pickup" och GLS "delivered at the ParcelShop" stod på /sparning som
+ * "Paketet är levererat." medan paketet låg hos ombudet. Tvillingar till
+ * mönstren i lib/delivery-status.ts (den här modulen får inte importera
+ * därifrån), och lib/track-i18n.test.ts fäller om de glider isär.
+ */
+export const OMBUD_HAMTAT =
+  /\b(?:picked up|collected)\b[^.]*\bfrom\b[^.]*\b(?:parcel ?shop|pick[- ]?up point|service ?point|access point|parcel ?locker|ooh[- ]?point|out[- ]of[- ]home)|\b(?:picked up|collected) by (?:the )?(?:consignee|recipient|receiver|customer)\b|\b(?:consignee|recipient|receiver|customer) (?:has )?(?:picked up|collected)\b|\butlämnad till mottagaren\b|\bhar hämtats (?:ut )?(?:hos|på|från|vid) (?:ombudet|utlämningsstället|servicestället)\b/i;
+
+export const OMBUD_VANTAR =
+  /\b(?:delivered|handed over)\b[^.]*\b(?:at|to)\b[^.]*\b(?:parcel ?shop|pick[- ]?up point|service ?point|access point|parcel ?locker|ooh[- ]?point|out[- ]of[- ]home)|\b(?:reached|arrived (?:at|in)|is (?:now )?at|waiting at)\b[^.]*\b(?:parcel ?shop|pick[- ]?up point|service ?point|access point|parcel ?locker|ooh[- ]?point|out[- ]of[- ]home)|\bavailable for (?:pick[- ]?up|collection)\b|\bready (?:for|to be) (?:pick[- ]?up|picked up|collection|collected)\b|\bawaiting (?:your |the )?(?:customer'?s? )?(?:collection|pick[- ]?up)\b|\b(?:finns|ligger) (?:att hämta|för upphämtning|hos ombudet|på utlämningsstället)\b|\bkan hämtas\b|\b(?:anlänt|ankommit|kommit) till (?:ditt )?(?:ombud(?:et)?|utlämningsstället|servicestället)\b/i;
+
+export const OMBUD_AVSANDARE = /\b(?:sender|shipper|avsändaren?)\b/i;
+
+/**
+ * Hos ombudet, men inte avsändarens inlämning i början av resan, och inte en
+ * avi: "The recipient has been notified and the item delivered to the service
+ * point" visas som AVI_FRAS, som förut (matchPhraseForStage).
+ */
+const HOS_OMBUDET = new RegExp(
+  `^(?![\\s\\S]*(?:${OMBUD_AVSANDARE.source}|\\b(?:notif(?:y|ied|ication)|notice|reminder)\\b))[\\s\\S]*(?:${OMBUD_VANTAR.source})`,
+  "i",
+);
+
 export const PHRASE_SV: Array<[RegExp, string]> = [
   // — Förberedelse / registrering —
   [/we have received a notification from your shipper.*preparing an item/i,
@@ -59,6 +84,12 @@ export const PHRASE_SV: Array<[RegExp, string]> = [
     "Paketet är färdigpackat och väntar på transportören."],
   [/left (the )?warehouse|departed[^.]*warehouse|dispatched from[^.]*warehouse|shipped (out )?from[^.]*warehouse/i,
     "Paketet har lämnat avsändarens lager."],
+  // — Ombudet — FÖRE upphämtningen och inlämningen: "picked up by the
+  // consignee" innehåller "picked up by", och "handed over to the ParcelShop"
+  // innehåller "handed over to". Hämtat före "hos ombudet", för båda nämner
+  // ombudet.
+  [OMBUD_HAMTAT, "Paketet är hämtat hos ombudet."],
+  [HOS_OMBUDET, "Paketet finns för upphämtning hos ditt ombud."],
   // — Upphämtning / inlämning till transportör —
   [/item.*(picked up|collected)|picked up by|has been collected|pickup scan/i,
     "Paketet har hämtats av transportören."],

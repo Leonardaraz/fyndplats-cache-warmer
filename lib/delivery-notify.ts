@@ -1,6 +1,8 @@
 // lib/delivery-notify.ts
 //
-// Skickar leveransnotisen ("ute för leverans" / "levererat") till kunden.
+// Skickar leveransnotisen till kunden: ute för leverans, levererat, kan
+// hämtas (utan kod) och leveransen misslyckades. Vilket läge som ger vilket
+// mejl avgör lib/delivery-status (leveransBeslut), inte sändaren.
 // EN sändare för båda källorna:
 //   - 17TRACK-push        (app/api/track17-webhook)
 //   - AliExpress-pollen   (app/api/cron/ae-delivery-poll)
@@ -25,7 +27,7 @@ import { reviewFormUrl } from "@/lib/review-token";
 import { fetchWixOrder, buildOrderConfirmationProps } from "@/app/api/wix-webhook/route";
 import type { OrderLineItem } from "@/emails/order-confirmation";
 import DeliveryNotificationEmail, { deliverySubject } from "@/emails/delivery-notification";
-import { levereratBeslut, orderNyckel, type NotisStatus } from "@/lib/delivery-status";
+import { dedupStatus, levereratBeslut, orderNyckel, type NotisStatus } from "@/lib/delivery-status";
 
 const FROM = "Fyndplats <orders@fyndplats.se>";
 const REPLY_TO = "info@fyndplats.com";
@@ -133,6 +135,14 @@ export async function sendDeliveryNotification(args: {
     }
   }
 
+  // Kan hämtas utan kod: har avikön (eller SMS-vägen) redan skickat avin MED
+  // kod finns inget att tillägga. Den omvända ordningen är tillåten: en avi
+  // med kod efter den här är en komplettering (AVI_UTAN_KOD i
+  // lib/delivery-status).
+  if (status === "available_for_pickup" && (await redanSkickad(trackingNumber, "available_for_pickup"))) {
+    return { sent: false, reason: "duplicate_suppressed" };
+  }
+
   // Null utan REVIEW_TOKEN_SECRET → ingen knapp. Mallen visar den dessutom
   // bara vid levererat, så "på väg"-mejlet frågar aldrig om omdöme.
   const reviewUrl = mottagare.order_id
@@ -144,7 +154,8 @@ export async function sendDeliveryNotification(args: {
   // vilket paket eller vilken kanal som kom sist. Allt tungt är gjort —
   // härifrån till send() är det bara rendering.
   const nyckel = perOrder ? orderNyckel(mottagare.order_id!) : trackingNumber;
-  const won = await claimDeliveryNotification(nyckel, status, channel, mottagare.customer_email);
+  const spärr = dedupStatus(status);
+  const won = await claimDeliveryNotification(nyckel, spärr, channel, mottagare.customer_email);
   if (!won) return { sent: false, reason: "duplicate_suppressed" };
 
   const props = {
@@ -158,6 +169,8 @@ export async function sendDeliveryNotification(args: {
     // Samma ord som /sparning och fraktmejlet (transportorText).
     carrier: flera ? undefined : transportorText(trackingNumber, maskCarrierOrUndefined(args.rawCarrier)),
     flera,
+    // Kan hämtas och misslyckad leverans säger hur just det budet gör.
+    ombudsbud: status === "available_for_pickup" || status === "delivery_failed" ? maskCarrierOrUndefined(args.rawCarrier) : undefined,
   };
 
   try {
@@ -172,14 +185,14 @@ export async function sendDeliveryNotification(args: {
     });
     if (sent.error) {
       // Släpp anspråket så en retry (eller den andra kanalen) kan ta över.
-      await releaseDeliveryNotification(nyckel, status);
+      await releaseDeliveryNotification(nyckel, spärr);
       console.error(`${logg} Resend-fel`, sent.error);
       return { sent: false, reason: "resend_failed" };
     }
     console.log(`${logg} notis skickad: ${trackingNumber} → ${mottagare.customer_email} (${status}, via ${channel}, resendId=${sent.data?.id})`);
     return { sent: true, resendId: sent.data?.id };
   } catch (err) {
-    await releaseDeliveryNotification(nyckel, status);
+    await releaseDeliveryNotification(nyckel, spärr);
     console.error(`${logg} oväntat fel under email-send`, err);
     return { sent: false, reason: "internal_error" };
   }

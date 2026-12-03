@@ -22,6 +22,15 @@
 // pushas (carrier-datalucka). Priset är ett AliExpress-anrop per paket och
 // körning — ~10 paket × 12 körningar per dygn. Cache-warmern cachar 5 min.
 //
+// ☠️ GLS-PAKET FRÅGAR GLS (2026-12-03). AliExpress text för ett GLS-paket som
+// DSV lämnat hos ett ombud är bara "Package delivered.", och pollen mejlade då
+// "levererat" (10279, som två dygn senare fortfarande låg hos ombudet). GLS
+// egen status skiljer ombudet (DELIVEREDPS) från levererat, och den frågas för
+// varje nummer med GLS form. Svarar GLS gäller GLS, annars AliExpress som
+// förut. Paket hos ett ombud pollas vidare (POLL_STATUSAR), så levererat-mejlet
+// går när kunden har hämtat paketet. Vilket läge som ger vilket mejl avgör
+// lib/delivery-status (leveransBeslut), samma som för pushen.
+//
 // Auth: Vercel Cron skickar "Authorization: Bearer $CRON_SECRET". Saknas
 // CRON_SECRET i miljön släpper vi igenom (samma mönster som övriga cron-routes).
 
@@ -30,12 +39,16 @@ import { sparning } from "@/lib/wix-lager";
 import { fetchAliExpressEvents } from "@/lib/ae-source";
 import { sendDeliveryNotification } from "@/lib/delivery-notify";
 import { ordrarAttSvepa } from "@/lib/delivery-order";
+import { fetchGlsStatus } from "@/lib/gls-source";
+import { liknarGlsNummer } from "@/lib/gls-track";
+import { larmaLeverans } from "@/lib/leveranslarm";
 import {
   POLL_MAX_PER_KÖRNING,
   POLL_MAX_ÅLDER_DAGAR,
   POLL_PAUS_MS,
   POLL_STATUSAR,
-  notisStatusFör,
+  leveransBeslut,
+  mappningsStatus,
   skaSkrivaStatus,
 } from "@/lib/delivery-status";
 
@@ -111,13 +124,29 @@ export async function GET(request: Request) {
     summering.granskade++;
 
     const ae = await fetchAliExpressEvents(rad.tracking_number);
-    if (!ae) {
+    // GLS egen status för nummer med GLS form (se huvudet). Null när GLS inte
+    // svarar eller inte känner numret: då gäller AliExpress som förut.
+    const gls = liknarGlsNummer(rad.tracking_number) ? await fetchGlsStatus(rad.tracking_number) : null;
+    if (!ae && !gls) {
       summering.utanKälla++;
       await paus(POLL_PAUS_MS);
       continue;
     }
 
-    const status = notisStatusFör(ae.status);
+    const rawCarrier = gls ? "GLS" : ae?.carrier;
+    const beslut = leveransBeslut({ status: gls ?? ae?.status, transportor: rawCarrier });
+    if (beslut.typ === "larm" && !dryRun) {
+      await larmaLeverans({ trackingNumber: rad.tracking_number, orderId: rad.order_id, lage: beslut.lage, transportor: rawCarrier });
+      // Paketet är på väg tillbaka eller borta: lämna urvalet. Urvalet tar de
+      // äldsta först (högst POLL_MAX_PER_KÖRNING), och ett paket som låg kvar
+      // som in_transit i 45 dagar hade tagit en plats från ett nytt.
+      try {
+        await sparning.sattStatus(rad.tracking_number, "exception");
+      } catch (err) {
+        console.error(`[ae-delivery-poll] statusskrivning ${rad.tracking_number} misslyckades`, err);
+      }
+    }
+    const status = beslut.typ === "mejl" ? beslut.status : null;
     if (!status || status === rad.status) {
       // Inget att mejla, eller redan på den status vi skulle mejla om
       // (out_for_delivery igen). Delivered efter out_for_delivery går vidare.
@@ -136,10 +165,19 @@ export async function GET(request: Request) {
       trackingNumber: rad.tracking_number,
       mottagare: rad,
       status,
-      rawCarrier: ae.carrier,
+      rawCarrier,
       channel: "ae-poll",
       logg: "[ae-delivery-poll]",
     });
+    if (status === "delivery_failed") {
+      await larmaLeverans({
+        trackingNumber: rad.tracking_number,
+        orderId: rad.order_id,
+        lage: "DeliveryFailure",
+        transportor: rawCarrier,
+        kundmejl: utfall.sent ? "har fått mejlet \"Leveransen misslyckades\"" : `fick inget mejl (${utfall.reason})`,
+      });
+    }
 
     if (utfall.sent) summering.skickade.push({ tn: rad.tracking_number, status });
     else if (utfall.reason === "duplicate_suppressed") summering.dubbletter++;
@@ -151,7 +189,7 @@ export async function GET(request: Request) {
     // fått mejlet — pollen ÄR återförsöket. Se lib/delivery-status.
     if (skaSkrivaStatus(utfall)) {
       try {
-        await sparning.sattStatus(rad.tracking_number, status);
+        await sparning.sattStatus(rad.tracking_number, mappningsStatus(beslut, null) ?? status);
       } catch (err) {
         console.error(`[ae-delivery-poll] statusskrivning ${rad.tracking_number} misslyckades`, err);
       }

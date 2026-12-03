@@ -49,6 +49,37 @@ export function glsSokUrl(sparningsnummer: string, postnummer: string, nu: numbe
   return `${GLS_SOK_URL}?${p.toString()}`;
 }
 
+/**
+ * GLS status med bara numret (rstt029). Svaret har ingen historik, men
+ * statusen skiljer "ligger hos ombudet" (DELIVEREDPS, "Delivered to OOH Point")
+ * från levererat, och det gör varken 17TRACK eller AliExpress: båda sa
+ * levererat om 10279 och 10290, som GLS två dygn senare fortfarande kallade
+ * DELIVEREDPS (uppmätt 2026-12-03 på åtta GLS-paket). Leveransbeskeden frågar
+ * därför GLS innan "levererat" går för ett GLS-paket (lib/delivery-status.ts,
+ * medGlsStatus). Postnumret behövs inte, så ordern slås inte upp.
+ */
+export const GLS_STATUS_URL = "https://gls-group.eu/app/service/open/rest/GROUP/en/rstt029";
+
+/** Adressen till GLS statusfråga, samma parametrar som sökningen utom postnumret. */
+export function glsStatusUrl(sparningsnummer: string, nu: number = Date.now()): string {
+  const p = new URLSearchParams({
+    match: sparningsnummer.trim().toUpperCase(),
+    type: "",
+    caller: "witt002",
+    millis: String(nu),
+  });
+  return `${GLS_STATUS_URL}?${p.toString()}`;
+}
+
+/** Statusen ur GLS svar på rstt029, eller null när svaret inte har någon. */
+export function tolkaGlsStatus(svar: unknown): GlsStatus | null {
+  const lista = obj(svar)?.tuStatus;
+  const tu = Array.isArray(lista) ? obj(lista[0]) : undefined;
+  const progress = obj(tu?.progressBar);
+  if (!progress || !str(progress.statusInfo)) return null;
+  return glsStatus(progress.statusInfo, progress.retourFlag);
+}
+
 /** Status i samma form som 17TRACK-vägen, så att /sparning inte ser skillnad. */
 export type GlsStatus =
   | "InfoReceived"

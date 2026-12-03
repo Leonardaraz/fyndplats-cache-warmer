@@ -30,7 +30,8 @@ export type DeliveryStatus =
   | "available_for_pickup"
   | "delivered"
   | "in_transit"
-  | "exception";
+  | "exception"
+  | "delivery_failed";
 
 export interface DeliveryNotificationProps {
   firstName: string;
@@ -57,6 +58,10 @@ export interface DeliveryNotificationProps {
   /** Ordern gick i flera paket och alla är framme: rubriken och ämnesraden
    *  säger "Dina paket". Levererat-mejlet går en gång per order. */
   flera?: boolean;
+  /** Det maskerade budet ("GLS", "UPS", "PostNord" …) när spårningen säger
+   *  att paketet ligger hos ett ombud men avin med kod inte finns hos oss
+   *  (lib/delivery-notify). Texten säger då hur kunden får koden. */
+  ombudsbud?: string;
 }
 
 function statusHeadline(status: DeliveryStatus, flera?: boolean): string {
@@ -73,15 +78,41 @@ function statusHeadline(status: DeliveryStatus, flera?: boolean): string {
       return "Ditt paket är på väg!";
     case "exception":
       return "Det har hänt något med ditt paket";
+    case "delivery_failed":
+      return "Leveransen misslyckades";
   }
 }
 
-function statusBody(status: DeliveryStatus, pickupLocation?: string): string {
+/**
+ * Ombudet utan kod (2026-12-03): spårningen säger att paketet ligger hos ett
+ * ombud, men koden kommer bara i transportörens sms eller avi. Texten säger
+ * därför hur kunden får den. GLS lämnar alla paket i Sverige till DSV, och
+ * PostNord delar ut DPD-paketen.
+ */
+function ombudstext(bud?: string): string {
+  switch (bud) {
+    case "GLS":
+    case "DSV":
+    case "Schenker":
+      return "Det finns hos ett DSV-ombud. DSV skickar ett sms med koden och ombudets adress – vänta in det innan du hämtar paketet. Ta med legitimation.";
+    case "UPS":
+      return "Det finns hos ett UPS-ombud (UPS Access Point). Ta med legitimation och spårningsnumret när du hämtar det.";
+    case "PostNord":
+    case "DPD":
+      return "Det finns hos ditt PostNord-ombud. PostNord skickar koden i ett sms. Ta med legitimation när du hämtar det.";
+    case "DHL":
+      return "Det finns hos ditt ombud. Ta med legitimation och koden från sms:et eller avin när du hämtar det.";
+    default:
+      return "Det väntar på dig hos ditt ombud. Ta med legitimation när du hämtar det.";
+  }
+}
+
+function statusBody(status: DeliveryStatus, pickupLocation?: string, ombudsbud?: string): string {
   switch (status) {
     case "available_for_pickup":
       return pickupLocation
         ? `Det väntar på dig hos ${pickupLocation}. Ta med legitimation när du hämtar det.`
-        : "Det väntar på dig hos ditt ombud. Ta med legitimation när du hämtar det.";
+        : ombudstext(ombudsbud);
     case "delivered":
       return "Vi hoppas att du blir nöjd! Saknas något eller stämmer inte ordern – svara på det här mejlet.";
     case "out_for_delivery":
@@ -90,6 +121,10 @@ function statusBody(status: DeliveryStatus, pickupLocation?: string): string {
       return "Vi har just fått besked att paketet är på väg till dig. Vi mejlar igen så fort det är framme.";
     case "exception":
       return "Transportören har rapporterat en händelse på ditt paket. Vi kollar redan vad som hänt – behöver du hjälp svarar du bara på det här mejlet.";
+    case "delivery_failed":
+      return ombudsbud === "UPS"
+        ? "UPS kunde inte lämna paketet, till exempel för att det krävs en underskrift. UPS försöker igen nästa vardag eller lämnar det hos ett UPS-ombud nära dig. Följ paketet här nedanför för att se vad som händer nu."
+        : "Transportören kunde inte lämna paketet. Oftast försöker de igen nästa vardag eller lämnar det hos ett ombud nära dig. Följ paketet här nedanför för att se vad som händer nu.";
   }
 }
 
@@ -110,6 +145,8 @@ export function deliverySubject(props: Pick<DeliveryNotificationProps, "status" 
       return "Ditt paket är på väg!";
     case "exception":
       return "Uppdatering om ditt paket";
+    case "delivery_failed":
+      return "Leveransen misslyckades";
   }
 }
 
@@ -126,9 +163,10 @@ export default function DeliveryNotificationEmail({
   items,
   reviewUrl,
   flera,
+  ombudsbud,
 }: DeliveryNotificationProps) {
   const headline = statusHeadline(status, flera);
-  const body = statusBody(status, pickupLocation);
+  const body = statusBody(status, pickupLocation, ombudsbud);
   const trackingUrl = trackingNumber
     ? `${BRAND.siteUrl}/sparning?tn=${encodeURIComponent(trackingNumber)}`
     : null;

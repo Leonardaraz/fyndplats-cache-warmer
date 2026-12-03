@@ -21,7 +21,7 @@
 import { sparning } from "./wix-lager";
 import { resolveOrderId } from "./wix-order-lookup";
 import { orderPostnummer } from "./wix-order-fields";
-import { glsSokUrl, tolkaGlsSvar, type GlsSparning } from "./gls-track";
+import { glsSokUrl, glsStatusUrl, tolkaGlsStatus, tolkaGlsSvar, type GlsSparning, type GlsStatus } from "./gls-track";
 
 const WIX_BASE = "https://www.wixapis.com";
 
@@ -73,6 +73,32 @@ export async function fetchGlsSparning(sparningsnummer: string): Promise<GlsSpar
     return sparning;
   } catch (err) {
     console.warn(`[gls] ${sparningsnummer}: ${steg} föll: ${err instanceof Error ? err.name : "fel"}`);
+    return null;
+  }
+}
+
+/**
+ * GLS egen status för numret (rstt029), utan postnummer och utan ordern. Null
+ * när GLS inte svarar eller inte känner numret. Kastar aldrig: anroparen
+ * beslutar då som om GLS inte frågats.
+ */
+export async function fetchGlsStatus(sparningsnummer: string): Promise<GlsStatus | null> {
+  try {
+    const res = await fetch(glsStatusUrl(sparningsnummer), {
+      headers: {
+        Accept: "application/json",
+        "User-Agent": "Fyndplats/1.0 (+https://www.fyndplats.se/sparning)",
+      },
+      cache: "no-store",
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) {
+      console.warn(`[gls] status ${sparningsnummer}: GLS svarade HTTP ${res.status}`);
+      return null;
+    }
+    return tolkaGlsStatus(await res.json());
+  } catch (err) {
+    console.warn(`[gls] status ${sparningsnummer}: föll: ${err instanceof Error ? err.name : "fel"}`);
     return null;
   }
 }
