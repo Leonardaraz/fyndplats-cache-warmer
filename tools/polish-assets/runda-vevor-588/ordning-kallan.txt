@@ -1,0 +1,5 @@
+f039c84d	position 3 är ett vanligt foto (strykjärnet snett från höger med blå vattentank, svart handtag och sladd på vit botten), inte en måttbild
+85025614	position 3 är ett vanligt foto (aggregatet framifrån med två kablar med klämmor, en nätadapter med eurokontakt och en gul varningsskylt på vit botten), inte en måttbild
+aece85a6	position 3 är struken (samma scen som position 2 med en något annan beskärning) och ingen måttbild finns bland fotona, så källordningen behålls
+2249a8c0	position 3 är struken (samma foto som position 1) och ingen måttbild finns bland fotona, så källordningen behålls
+283bb75b	position 3 är ett vanligt foto (domkraften upprätt med en orange etikett märkt 13000lbs på handtaget och en liten bild av domkraften under en bil), inte en måttbild

@@ -1,0 +1,3 @@
+85025614	5	samma rendering och samma vinkel som position 3, som också visar tillbehören (medelskillnad 36,9 av 255 vid diffbild.py), så en kund ser samma aggregat i samma vinkel två gånger
+aece85a6	3	samma scen och samma rendering som position 2, med en något annan beskärning (medelskillnad 20,5 av 255 vid diffbild.py), så en kund ser två nästan lika bilder
+2249a8c0	3	samma foto som position 1 (rakt 0,000 i bildkoll_fore.py)

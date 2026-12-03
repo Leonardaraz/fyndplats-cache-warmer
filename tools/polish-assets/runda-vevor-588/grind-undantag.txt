@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py ångstrykjärnets mått står som tal ur källan med axlarna längd, bredd och höjd i källans rad, medan elstängselaggregatets, hallträdets och luftdomkraftens mått står som tal ur källan utan axelord (källan skriver inte vilket mått som är längd, bredd och höjd) och tryckmätaren har ingen måttrad; hallträdets fackmått, luftdomkraftens lyftområde och lägsta och högsta höjd är egna mått med eget namn i källan
