@@ -1,0 +1,5 @@
+7185f2d4	position 3 är ett vanligt foto (domkraften med de två handtagsdelarna utlagda till vänster), inte en måttbild
+f3178f60	position 3 är ett vanligt foto (vagnen med ett surrband med krok nere till vänster), inte en måttbild
+87979cd5	position 3 är ett vanligt foto (maskinen med viktskivor monterade på stolpen), inte en måttbild
+bc6c4987	position 3 är ett vanligt foto (vagnen sedd från andra sidan med klockan och pennhållaren på toppen, struket som spegelvänd kopia av position 1), inte en måttbild
+7539831a	position 3 är ett vanligt foto (vagnen med utfällt lastdäck och tillbehören uppe till höger), inte en måttbild

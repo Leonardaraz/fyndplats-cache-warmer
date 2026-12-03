@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py domkraftens, vagnarnas, maskinens och rullvagnens mått står som tal ur källan, och sidorna skriver inga axelord för produktmåtten (källan skriver inte vilket mått som är längd, bredd och höjd), så ingen axel påstås utan stöd; lägsta och högsta höjd på domkraften och handtagets höjd på strandvagnen är egna mått med eget namn i källan
