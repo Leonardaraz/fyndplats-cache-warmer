@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py fördelarnas, lyftbordets och motorcykellyftarnas mått står som tal ur källan utan egna axelord, eftersom källans specifikationsrader saknar en måttrad med axelbokstäver i värdet; sidorna skriver inga axelord för måtten, så ingen axel påstås utan stöd
