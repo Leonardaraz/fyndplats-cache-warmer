@@ -1,0 +1,5 @@
+e28e6f1b	position 3 är ett vanligt foto (organisatören snett från vänster med fack fyllda av papper, kuvert, häftapparat och miniräknare på vit botten), inte en måttbild
+f570c3b5	position 3 är ett vanligt foto (kaffe som rinner ur kranen ned i en vit kopp på ett fat på vit botten), inte en måttbild
+3689964a	position 3 är ett vanligt foto (hyllan fylld med DVD-skivor, böcker, figurer, en skivspelare och spelkontroller på vit botten), inte en måttbild
+f320228c	position 3 är ett vanligt foto (hyllan snett från vänster med fyra nivelleringsfötter bredvid på vit botten), inte en måttbild
+b7e38384	position 3 är ett vanligt foto som är struket (en trädgård med personer i tältet och en orange textlapp med engelsk säljtext), inte en måttbild

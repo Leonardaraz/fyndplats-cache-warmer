@@ -1,0 +1,25 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "3689964a": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "b7e38384": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "e28e6f1b": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "f320228c": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Source images (six photos and twelve sales pictures): 5-Tier, 12-Bin Single-Side Rack (effortless sorting and storage for all items; a bin marked 7 in / 176 mm, 14.5 in / 370 mm and 8.5 in / 215 mm, 3.7 gal / 14 L, x12; label slots included, tag and identify fast); Reinforced Frame for Heavy Loads (575 lbs static capacity, 115 lbs per tier, 4 leveling feet reduce wobble and boost stability); Height-Adjustable Shelving (fits bins of varying sizes with ease, clip-in adjustment, against a traditional fixed rack); Floor-Friendly, Easy Mobility (4 rubber casters, 2 x 360 degree swivel for agile steering, 2 x brake casters with quick lock to avoid roll); Built to Resist Corrosion and Deformation (heavy-duty Q195 steel, powder-coated finish, thickened PP bins); a dimension picture with 42 in / 1065 mm, 14 in / 355 mm and 27.2 in / 690 mm and a table: max load per tier 115 lbs / 52.2 kg, medium bin sizes 8.5 x 14.5 x 7 in / 215 x 370 x 176 mm, product dimensions 27.2 x 14 x 42 inch / 690 x 355 x 1065 mm, tiers 5, total bins 12, main materials frame Q195 steel with powder coating and bins PP, net weight 36.6 lbs / 16.6 kg, max load capacity static (with feet) 575 lbs / 261 kg, static (with casters) 360 lbs / 163 kg, dynamic (with casters) 260 lbs / 117.93 kg, accessories 1 x user manual, 8 x uprights, 42 x sleeves, 5 x wire shelves, 4 x swivel casters, 4 x leveling feet, 1 x wrench, 12 x label cards and 12 x medium bins. The sales pictures carry a model row, a row of webbing length that is not written and a brand logo that are not written. | Specification rows (Swedish, from the source reading): levels 5; total bins 12; max load capacity static (with feet); max load per level 52.2 kg; medium bins 8.5 x 14.5 x 7 in / 215 x 370 x 176 mm; main material frame; net weight 17 kg; product dimensions 690 x 355 x 1065 mm. Conflicts stated and the lowest used: load per level 50 kg in the bullets against 52.2 kg (115 lbs) in the specification and on a sales picture; static load 225 kg in the bullets against 261 kg (575 lbs) in the table; rolling load 114 kg in the bullets against 117.93 kg (260 lbs) in the table; net weight 16.6 kg (36.6 lbs) on a sales picture against 17 kg in the specification (the lower is used). Conversions: 27.2 in is 690 mm, 14 in is 355 mm and 42 in is 1065 mm; 8.5 in is 215 mm, 14.5 in is 370 mm and 7 in is 176 mm; 3.7 gal is 14 L; 115 lbs is 52.2 kg; 575 lbs is 261 kg; 360 lbs is 163 kg; 260 lbs is 117.93 kg; 36.6 lbs is 16.6 kg. The product row has no axis letters, and the picture marks 690 mm as the width, 355 mm as the depth and 1065 mm as the height. The twelve bins are on four of the five shelves, three per shelf, as the photos show."
+ },
+ "f570c3b5": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Source images (six photos and twelve sales pictures): 1.5 GAL Large Capacity Beverage Dispenser (approximately 20 cups of 10oz drinks); 4-6H Long-Lasting Insulation (interior 304 stainless steel, exterior 201 stainless steel, insulation layer 22 mm / 0.87 in thick PU material, a caliper comparison with other brands that is not written); One-Piece Leak-Proof Design (groove design ensures complete water drainage, rotating sealed top cover, inner casing); Drip-Proof Two-Stage Spigot (automatically stays open when pressed); Easy to Transport (portable handle for easy lifting by one person, 0.3 in thick handle, weighs only 3.97 lbs); a dimension picture with 14.6 inch / 370 mm height and diameter 9.4 inch / 240 mm and a table: interior material 304 stainless steel, exterior material 201 stainless steel, insulation layer 22 mm / 0.87 in thick PU material, capacity 1.5 Gal / 6 L, net weight 1.8 kg / 3.97 lbs, product dimensions (diameter x height) 240 x 370 mm / 9.4 x 14.6 in, package content 1 x spout (kran). The sales pictures carry a model row and a brand logo that are not written; the height 370 mm is drawn from the top of the handle to the underside of the feet."
+ }
+}
