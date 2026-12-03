@@ -1,0 +1,5 @@
+b3809241	position 3 är ett vanligt foto (väskan med dragkedja, fyra upprullade remmar med D-ring och fyra remmar med spärr och platt krok utlagda på vit botten), inte en måttbild
+2e9642d2	position 3 är ett vanligt foto (pallgafflarna med klämfästen och stabilisatorstång snett från sidan med en skopa upptill till vänster på vit botten), inte en måttbild
+9835ac34	position 3 är ett vanligt foto (västen med midjebälte, sexton svarta järnblock i två rader och en man som springer med västen sedd bakifrån på vit botten), inte en måttbild
+5182949a	position 3 är ett vanligt foto (två styrningar ovanför och två monterade på en ljus släpvagnsram med hjul på vit botten), inte en måttbild, och position 6 är struken (spegelvänd kopia av position 1)
+bae14196	position 3 är ett vanligt foto (tanken stängd med grått lock och två lås snett framifrån med gaffelfickor under tanken på vit botten), inte en måttbild, och position 5 är struken (samma foto som position 3)
