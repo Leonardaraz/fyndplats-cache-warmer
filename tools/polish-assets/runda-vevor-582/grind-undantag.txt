@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py handtruckens, lyftkrokens, tankens, avloppssatsens och vagnens mått står som tal ur källan, och sidorna skriver inga axelord för produktmåtten (källan skriver inte vilket mått som är längd, bredd och höjd, utom handtruckens mått med bokstäverna L, B och H); lyftkrokens gaffelfickor, tankens tratt och slang, avloppssatsens hål och vagnens fack och hyllavstånd är egna mått med eget namn i källan

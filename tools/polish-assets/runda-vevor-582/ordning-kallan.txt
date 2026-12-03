@@ -1,0 +1,5 @@
+096af371	position 3 är ett vanligt foto (plattformsvagnen med en genomskinlig låda märkt 800 lbs och en person med en handtruck i bakgrunden), inte en måttbild
+673441af	position 3 är ett vanligt foto (lyftkroken med en svart last hängande i en lina från kroken), inte en måttbild
+aa67d1f0	position 3 är ett vanligt foto (tanken från sidan med tryckmätare, tratt, slangar och hjul på vit botten), inte en måttbild
+a5f6dfe6	position 3 är ett vanligt foto (samma tillbehörsbild som position 1 med avloppet vridet och struken), inte en måttbild
+ac5f76ba	position 3 är ett vanligt foto (vagnen lastad med polermaskiner, trasor, en hink och flaskor), inte en måttbild
