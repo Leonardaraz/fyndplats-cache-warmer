@@ -18,7 +18,7 @@ i motorn som gör en produkt synlig:
 | poleringens stämpel | `needsAiPolish: false`, men inte `draftStatus: "published"` |
 | köns knapp och API | aldrig, inte ens komplett: den publiceras genom poleringen |
 | `/api/admin/mapping` | `draftStatus: "published"` svarar 409 |
-| för hand i Wix | går inte att stoppa; morgonmejlet listar sidan med Wix-id |
+| för hand i Wix | går inte att stoppa; morgonkollen listar sidan med Wix-id (mejlas bara på begäran sedan 2026-12-02) |
 
 Aosom, AliExpress och okända leverantörer har inget hinder.
 

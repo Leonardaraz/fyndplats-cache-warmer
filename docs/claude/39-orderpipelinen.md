@@ -402,3 +402,38 @@ avsnitt.
 **Regeln: en pipeline med exakt en väg in behöver ett nät under sig.** Och den
 gamla, åttonde gången: ett fel som bara syns som en 500 i en cron ingen läser
 är ett fel ingen upptäcker.
+
+### ☠️ Morgonkollen mejlar inte längre (Leonard 2026-12-02)
+
+Leonard 2026-12-02 om morgonkollens dagliga mejl: *"vi behöver det inte"*.
+Han valde "inga mejl alls" framför "bara när något behöver dig", sedan han fått
+veta att november gav 10 gröna mejl och 11 "⚠️ behöver dig" (bland annat
+AliExpress-ordrar som väntade på att läggas, en publicerad VEVOR-sida som inte
+får säljas och återbetalningar att granska).
+
+**Så fungerar det nu.** `/api/cron/order-guard` körs varje morgon 04:45 UTC som
+förut: fynden byggs, audit-raden `order-guard` skrivs med räknarna, och svaret
+bär ämnesraden. Men cronen skickar inget mejl (`email: "avstängt"` i
+audit-raden). Mejlet går bara att få på begäran med `?mejla=1`: workflowen
+**"Order guard (manuell trigger)"** med `mejla` ikryssat. Workflowens logg är
+publik och visar bara ämnesrad och räknare. Detaljerna finns bara i mejlet.
+
+**Följden, uttryckligen.** Inget av det här når längre Leonard av sig självt:
+
+- betalda ordrar utan leveransuppgift, ordrar som väntar på att läggas eller
+  betalas hos AliExpress (som annullerar obetalda efter ungefär ett dygn),
+  sena leveranser och ordrar som kräver granskning. De syns i `/admin`.
+- spårningsfel, en synk som inte kört, en utgången AliExpress-token och
+  VEVOR-sidor som är publicerade utan produktsäkerhet eller inte får säljas.
+  De syns bara i mejlet på begäran.
+- att vakten själv dött. Förr var ett uteblivet morgonmejl larmet. Nu syns det
+  bara som en saknad audit-rad eller i Vercels körlogg.
+
+Nätet under orderpipelinen (`/api/cron/order-backfill`) larmar fortfarande via
+mejl när det hittar en order som saknas: det är ett händelselarm, inte ett
+dagligt mejl. Butikens dagliga "God morgon"-mejl (`/api/cron/morning-email` i
+butikens `vercel.json`) togs bort samma dag.
+
+`lib/orders/morgonkoll-mejlar-inte.test.ts` fäller om cronen börjar mejla igen,
+om vakten slutar köra eller om workflowen mejlar utan att `mejla` är ikryssat.
+Ska mejlet tillbaka är det ett beslut av Leonard, inte en lagning.

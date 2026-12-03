@@ -16,10 +16,19 @@
 //   - VEVOR-sidor publicerade utan komplett produktsäkerhet (GPSR), med Wix-id
 //   - Status: synk-rollup, öppna sync-larm, auktionens live/kö
 //
-// Mejlet skickas ÄVEN när allt är grönt — uteblivet morgonmejl är i sig
-// larmet om att vakten/cronen dött. Datakällorna läses var för sig
-// (best-effort): en trasig källa blir en egen rad i mejlet i stället för
-// att tysta hela vakten.
+// ☠️ CRONEN MEJLAR INTE (Leonard 2026-12-02: "vi behöver det inte"). Vakten
+// kör varje morgon som förut, skriver sin audit-rad och svarar med ämnesraden
+// och räknarna, men skickar inget mejl. Mejlet går att få på begäran med
+// `?mejla=1`, till exempel via workflowen "Order guard (manuell trigger)" med
+// `mejla` ikryssat. Förr skickades det varje dag, också när allt var grönt.
+//
+// Följden: inget når längre Leonard av sig självt om fastnade ordrar, obetalda
+// AliExpress-ordrar, spårningsfel, en synk som inte kört, en utgången
+// AliExpress-token eller VEVOR-sidor som inte får säljas. Ordrarna syns i
+// /admin, resten i mejlet på begäran (docs/claude/39-orderpipelinen.md).
+//
+// Datakällorna läses var för sig (best-effort): en trasig källa blir en egen
+// rad i rapporten i stället för att tysta hela vakten.
 
 import { NextResponse, type NextRequest } from "next/server";
 import { isAuthorized } from "@/lib/auth";
@@ -186,20 +195,26 @@ export async function GET(req: NextRequest) {
     const findings = buildGuardFindings({ orders, tasks, auditEntries, nowMs: now });
     const email = buildGuardEmail(findings, extras, now);
 
-    const to =
-      process.env.OPS_ALERT_EMAIL
-      ?? process.env.HEALTH_ALERT_EMAIL
-      ?? "info@fyndplats.com";
+    // Bara på begäran (se huvudet): cronen skickar aldrig `mejla`.
+    const mejla = req.nextUrl.searchParams.get("mejla") === "1";
     let emailResult: { id?: string; skipped?: string } = {};
-    try {
-      emailResult = await sendEmail({
-        to,
-        subject: email.subject,
-        bodyHtml: email.html,
-        bodyText: email.text,
-      });
-    } catch (err) {
-      emailResult = { skipped: `send-fel: ${(err as Error).message.slice(0, 150)}` };
+    if (!mejla) {
+      emailResult = { skipped: "avstängt" };
+    } else {
+      const to =
+        process.env.OPS_ALERT_EMAIL
+        ?? process.env.HEALTH_ALERT_EMAIL
+        ?? "info@fyndplats.com";
+      try {
+        emailResult = await sendEmail({
+          to,
+          subject: email.subject,
+          bodyHtml: email.html,
+          bodyText: email.text,
+        });
+      } catch (err) {
+        emailResult = { skipped: `send-fel: ${(err as Error).message.slice(0, 150)}` };
+      }
     }
 
     const counts = {
