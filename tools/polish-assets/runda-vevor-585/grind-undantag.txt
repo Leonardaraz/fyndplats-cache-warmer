@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py lyftmagneternas, cylinderns och grävmaskinstummans mått står som tal ur källan, och sidorna skriver inga axelord för produktmåtten (källan skriver inte vilket mått som är längd, bredd och höjd, utom lyftmagneternas mått med bokstäverna L, B och H, som sidan återger som bokstäver); cylinderns minhöjd, slaglängd och totalhöjd och grävmaskinstummans tandplatta (längd, bredd och tjocklek) och svetsplatta är egna mått med eget namn i källan

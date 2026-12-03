@@ -1,0 +1,6 @@
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+97d400d0 100 etiketten på magnetens sida (foto 1) visar 100 procent mot en plan stålyta
+97d400d0 50 etiketten på magnetens sida (foto 1) visar 50 procent mot en rund stång
+f211b464 100 etiketten på magnetens sida (foto 1) visar 100 procent mot en plan stålyta
+f211b464 50 etiketten på magnetens sida (foto 1) visar 50 procent mot en rund stång

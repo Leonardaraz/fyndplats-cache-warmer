@@ -1,0 +1,4 @@
+97d400d0 permanentmagnetisk-lyftmagnet-stal-1000-kg-nominell-belastning-29-9-kg
+f211b464 permanentmagnetisk-lyftmagnet-stal-600-kg-nominell-belastning-20-kg
+16c31838 hydraulisk-cylinderdomkraft-ihalig-kolv-30-ton-slaglangd-50-mm
+a82be20c hydraulisk-gravmaskinstumme-stal-18-tum-tandplatta-1-2-tum-28-7-kg
