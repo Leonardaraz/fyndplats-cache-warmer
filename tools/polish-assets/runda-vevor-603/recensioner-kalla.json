@@ -1,0 +1,63 @@
+{
+  "13d02382": {
+    "productId": "13d02382-a144-4055-8c4c-a8aba962c23b",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "71049592": {
+    "productId": "71049592-f282-4641-ad69-e8b78c02b2f1",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-uec7v9",
+        "betyg": 4,
+        "datum": "2026-10-27",
+        "foton": 3,
+        "text": "Bonjour. Je suis très déçu de ce que j'ai trouvé à l'intérieur de la partie qui pivote concernant les roulement à l'intérieur! Des micro billes à l'intérieur qui aurait pu abîmé les roulement. Voir photos"
+      }
+    ]
+  },
+  "36605640": {
+    "productId": "36605640-5f2d-4cee-b62a-95d731c66d07",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "0d4aa1e9": {
+    "productId": "0d4aa1e9-eb5d-461d-aaa8-f900da3c40ee",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-1ebmotv",
+        "betyg": 5,
+        "datum": "2026-09-16",
+        "foton": 0,
+        "text": "Great product. Seems to be made really tough. Bought it for the grandkids and it was a big splash lol."
+      }
+    ]
+  },
+  "099c97e8": {
+    "productId": "099c97e8-3e87-44ee-8461-a625b7c2a6d7",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
