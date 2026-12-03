@@ -31,6 +31,10 @@ import sys
 
 MODELLRAD = re.compile(r'^\s*(artikel[a-zåäö]*nummer|artikelmodell[a-zåäö]*|modell|modellnummer|produktmodell)\s*:', re.I)
 MODELL = re.compile(r'model\s*(number|no\b)|modell|artikel|item\s*no', re.I)
+# Speglar BRED_FORM och TILLATEN_FORM i polish-gates/gate-sku.py och FORM i lib/polish/skrivplan.ts. Bygget vägrar en slug eller SKU med formen direkt, i
+# stället för att `gate-sku.py` fäller den efteråt: slugen fick *hal-127* (runda 582) och *bas-500* (runda 583), två gånger samma fälla.
+BRED_FORM = re.compile(r'\b[0-9A-Za-z]{3}-[0-9A-Za-z]{3,}\b')
+TILLATEN_FORM = re.compile(r'^\d{2,4}-\d{2,4}(V|W|HZ|MM|CM)?$', re.I)
 RUB_MATT = '=== källa: VEVOR:s måttbild och funktionsbilder (siffror och etiketter lästa ur bilderna, som inte ligger i galleriet) ==='
 
 
@@ -57,6 +61,9 @@ def main():
         assert len(p['seo'][0]) <= 60, (k, 'SEO-titeln över 60 tecken', len(p['seo'][0]))
         assert len(p['seo'][1]) <= 155, (k, 'metan över 155 tecken', len(p['seo'][1]))
         assert sam or (len(p['sku']) <= 40 and re.fullmatch(r'FP-[a-z0-9-]+', p['sku'])), (k, 'SKU', p.get('sku'))
+        for falt, varde in (('slug', p['slug']), ('SKU', p.get('sku', ''))):
+            bred = [m.group(0) for m in BRED_FORM.finditer(varde) if re.search(r'\d', m.group(0)) and not TILLATEN_FORM.match(m.group(0))]
+            assert not bred, (k, falt + ' bär en artikelnummerform som rutten vägrar (tre tecken, bindestreck, minst tre till med en siffra): skriv talet efter ett längre ord eller före sin enhet', bred)
         assert os.path.exists(f'{rot}/{k}.html'), (k, 'texten saknas')
         n = len(d['items'])
         assert set(p['alt']) | set(p.get('bort', {})) == {str(i) for i in range(1, n + 1)}, (k, 'alt och bort täcker inte alla positioner')
