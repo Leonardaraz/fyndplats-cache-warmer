@@ -1,0 +1,54 @@
+{
+  "fd0f111e": {
+    "productId": "fd0f111e-a325-48cf-8f2e-fee14614f95c",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "1cb823be": {
+    "productId": "1cb823be-553f-426f-945a-2db23846446d",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-dwamgc",
+        "betyg": 5,
+        "datum": "2025-11-24",
+        "foton": 0,
+        "text": "Very happy with this purchase. The ice chest worked so well for our ice for the frappes, smoothies etc."
+      }
+    ]
+  },
+  "12cf6797": {
+    "productId": "12cf6797-ac74-4785-8fa8-aced04328850",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "8923334d": {
+    "productId": "8923334d-e93c-4ff2-86f4-951e658e5146",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-wqo1ul",
+        "betyg": 5,
+        "datum": "2026-10-28",
+        "foton": 1,
+        "text": "Used the tent for a retreat for our church. Unbelievably easy to set up. It got down to upper 30’s and a little buddy heater worked great at night to knock the chill off. It held up all weekend, did not lose air at all. It did rain very hard one night and it was bone dry inside the tent. Highly recommend this tent. Comes with a pump and patch kit and a good heavy duty bag which I was able to fold tent up and place back into the bag with ease."
+      }
+    ]
+  }
+}
