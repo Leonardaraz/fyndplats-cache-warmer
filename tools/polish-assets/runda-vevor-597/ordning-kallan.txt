@@ -1,0 +1,5 @@
+2394d30f	position 3 är ett vanligt foto (den svarta ogräskratten med ett grönt nät och en rulle rött rep nedanför på vit botten), inte en måttbild
+11a4c40a	position 3 är ett vanligt foto (arbetaren som riktar munstycket mot en däckkant på en lastbilsfälg i ett garage, en bildruta efter foto 2), inte en måttbild
+afc4e925	position 3 är ett vanligt foto (vagnen med sänkt svart plattform och en genomskinlig bild av den höjda plattformen ovanför på vit botten), inte en måttbild
+f94c5a69	position 3 är ett vanligt foto (staketet uppställt i U-form sett snett framifrån på vit botten), inte en måttbild
+ab1ac2c5	position 3 är ett vanligt foto (stället med hängande ritningar och svarta klämmor på rad på vit botten), inte en måttbild
