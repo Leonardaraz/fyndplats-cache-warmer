@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py nätets, cylindrarnas, knappmaskinens och lyftmagnetens mått står som tal ur källan, och sidorna skriver inga axelord för produktmåtten (källan skriver inte vilket mått som är längd, bredd och höjd, utom lyftmagnetens mått med bokstäverna L, B och H, som sidan återger som bokstäver); cylindrarnas minhöjd, slaglängd och totala höjd och nätets maskstorlek är egna mått med eget namn i källan
