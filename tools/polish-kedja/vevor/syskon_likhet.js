@@ -11,7 +11,12 @@
 // KAND är kandidaternas id8 (de åtta första tecknen i Wix-id:t, ur `pool.tsv`). Titlarna delas i ord om minst fyra bokstäver utan enheter,
 // färger och vanliga adjektiv (STOP), och likheten är Jaccard över de två ordmängderna. Per kandidat skrivs
 //   id8|bästa likhet i procent|rader med minst 0,3|rader med minst 0,4|antal ord i titeln|status, id8 och titel på den mest lika raden
-// där status är de två första tecknen i `draftStatus` (pu = publicerad, pe = väntande utkast). Med DETALJ = true skrivs i stället varje rad
+// där status är de två första tecknen i `draftStatus` (pu = publicerad, pe = väntande utkast). *(runda 583, 2026-12-03)* Sist på raden står
+//   |tal=id8:status:talet:antal delade ord,…
+// för rader som delar ett SÄLLSYNT TAL med kandidaten (talet står i högst åtta titlar, minst tre siffror eller en decimal) och minst ett ord. Orden jämförs
+// utan tal, så en storleksfamilj med olika tal i titeln (9U, 12U och 15U) får låg titellikhet men delar ändå ett mått som 68,04 kg: väggracket `040d272a` hade
+// syskon i samma serie som varken titellikheten (under 0,4) eller fotona (66 steg, olika höjd ger olika bildförhållande) såg. En rad i `tal=` är ett skäl att
+// läsa syskonets sida och jämföra fotona med ögonen innan kandidaten väljs. Med DETALJ = true skrivs i stället varje rad
 // med minst 0,4 (id8:status:needsAiPolish:antal varianter:antal artiklar:likhet:titel), vilket visar om syskonen är enkla utkast
 // (needsAiPolish 1, en variant, en artikel) eller redan publicerade sidor och sammanslagna sidor. Håll svaret under 100 000 tecken
 // (ungefär 750 kandidater utan DETALJ, 200 med DETALJ): datadelen måste ligga före `pad`, som i `pool.js`.
@@ -59,6 +64,14 @@ async function () {
   const T = rows.map(function (r) { r.tk = tok(r.t); return r; });
   const idx = {};
   T.forEach(function (r, i) { r.tk.forEach(function (w) { (idx[w] = idx[w] || []).push(i); }); });
+  function tal(t) {
+    const m = String(t || "").match(/\d+(?:[.,]\d+)?/g) || [];
+    const out = [];
+    m.forEach(function (x) { if (x.replace(/[.,]/g, "").length >= 3 || /[.,]/.test(x)) out.push(x.replace(".", ",")); });
+    return Array.from(new Set(out));
+  }
+  const nidx = {};
+  T.forEach(function (r, i) { r.nt = tal(r.t); r.nt.forEach(function (x) { (nidx[x] = nidx[x] || []).push(i); }); });
   const set = new Set(KAND);
   const ut = [];
   T.forEach(function (c, ci) {
@@ -76,10 +89,22 @@ async function () {
       if (J >= 0.4) { n4++; sib.push(r.id + ":" + r.st + ":" + r.np + ":" + r.nv + ":" + r.na + ":" + Math.round(J * 100) + ":" + r.t.replace(/^VEVOR\s+/i, "").slice(0, 64)); }
       if (J > best) { best = J; bj = Number(j); }
     });
+    const delat = [];
+    c.nt.forEach(function (x) {
+      const lista = nidx[x];
+      if (lista.length > 8) return;
+      lista.forEach(function (j) {
+        if (j === ci) return;
+        const r = T[j];
+        const gemensamma = c.tk.filter(function (w) { return r.tk.indexOf(w) >= 0; }).length;
+        if (gemensamma >= 1) delat.push(r.id + ":" + r.st + ":" + x + ":" + gemensamma);
+      });
+    });
+    const talrad = Array.from(new Set(delat)).slice(0, 6).join(",");
     if (DETALJ) {
-      ut.push(c.id + "#" + c.nv + "#" + c.na + "#" + c.t.replace(/^VEVOR\s+/i, "").slice(0, 64) + "#" + sib.join("#"));
+      ut.push(c.id + "#" + c.nv + "#" + c.na + "#" + c.t.replace(/^VEVOR\s+/i, "").slice(0, 64) + "#" + sib.join("#") + "#TAL#" + talrad);
     } else {
-      ut.push(c.id + "|" + Math.round(best * 100) + "|" + n3 + "|" + n4 + "|" + c.tk.length + "|" + (bj >= 0 ? T[bj].st + "|" + T[bj].id + "|" + T[bj].t.replace(/^VEVOR\s+/i, "").slice(0, 40) : "-"));
+      ut.push(c.id + "|" + Math.round(best * 100) + "|" + n3 + "|" + n4 + "|" + c.tk.length + "|" + (bj >= 0 ? T[bj].st + "|" + T[bj].id + "|" + T[bj].t.replace(/^VEVOR\s+/i, "").slice(0, 40) : "-") + "|tal=" + talrad);
     }
   });
   return { nRows: rows.length, nKand: ut.length, fel: fel, ms: Date.now() - t0, klar: klar, ut: ut, pad: "x".repeat(101000) };
