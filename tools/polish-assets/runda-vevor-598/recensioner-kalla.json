@@ -1,0 +1,63 @@
+{
+  "3a39b3fd": {
+    "productId": "3a39b3fd-6923-4793-8202-0ff18dd162c3",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "3c8e8d92": {
+    "productId": "3c8e8d92-5184-48f7-b7d8-2f938a2e10bc",
+    "synliga": 0,
+    "dolda": 7,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "52a71e8b": {
+    "productId": "52a71e8b-f2ad-4621-b4a9-c10289505722",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "12dbe458": {
+    "productId": "12dbe458-3f25-4b06-b7c5-4f883e8cc07b",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 1,
+    "okandArtikel": 4,
+    "attBesluta": [
+      {
+        "id": "gen-1p3pulp",
+        "betyg": 4,
+        "datum": "2026-09-20",
+        "foton": 0,
+        "text": "Quality of the product seems good. Easy to put up. The instructions sheet on how to fold is not accurate. I found a online video that demonstrated an easier way to fold back into the tight circle. Once I spent an hour figuring that out. It will easy moving forward."
+      }
+    ]
+  },
+  "d79be80c": {
+    "productId": "d79be80c-606b-47a3-b198-002937ced3f8",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-1i89cue",
+        "betyg": 5,
+        "datum": "2026-10-02",
+        "foton": 0,
+        "text": "packaged better than past boxes ordered in the past. Good Build"
+      }
+    ]
+  }
+}
