@@ -1,0 +1,5 @@
+187f2f23	position 3 är ett vanligt foto (västen rakt framifrån med nätficka och reflexränder samt en kvinna som springer med västen sedd bakifrån), inte en måttbild
+469d1619	position 3 är ett vanligt foto (stocklyftaren från sidan med kroken åt vänster, handtaget åt höger och två T-formade fötter på vit botten), inte en måttbild
+93d414b1	position 3 är ett vanligt foto (isolatorn, ett minirelä med kablar, dubbelvoltmetern, kablar, kabelskor, skydd och skruvar utlagda på vit botten), inte en måttbild
+b4316ce8	position 3 är ett vanligt foto (smedsstädet med hornet åt vänster snett från sidan på vit botten), inte en måttbild
+27c5b40b	position 3 är ett vanligt foto (viltlyften med en uthängd hjort i hängaren och vinschen på stolpen på vit botten), inte en måttbild, och position 5 är struken (samma foto som position 1)

@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py viktvästens, stocklyftarens, batteriisolatorns, smedsstädets och viltlyftens mått står som tal ur källan: byggaren hittar ingen måttrad med axelbokstäver i någon av de fem källorna, och sidorna skriver inga axelord för produktmåtten som står som tre tal (stocklyftarens, isolatorns och viltlyftens); viktvästens höjd och bredd och viltlyftens höjd och bredd är mått som en säljbild ritar med egen siffra, och smedsstädets längd, bredd och höjd är egna mått med eget namn i källan
