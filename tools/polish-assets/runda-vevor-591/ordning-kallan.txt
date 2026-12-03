@@ -1,0 +1,5 @@
+f364ef8d	position 3 är ett vanligt foto (förstärkaren från kortsidan med anslutningar och en bladsäkring och en skruv bredvid på vit botten), inte en måttbild
+932f112e	position 3 är ett vanligt foto (pumpen snett från sidan med svart ljuddämpare och fötter på vit botten), inte en måttbild, och position 4 är struken (spegelvänd kopia av position 3)
+8533bdcc	position 3 är ett vanligt foto (pumpen snett framifrån med en liten snabbkoppling bredvid på vit botten), inte en måttbild, och position 6 är struken (samma foto som position 4)
+bb35ac42	position 3 är ett vanligt foto (den öppna väskan snett framifrån med borrar, bits, mutterdragare och tre flatborrar i facken på vit botten), inte en måttbild
+24bf3116	position 3 är ett vanligt foto (väskan på ett bakre räcke på en ljus motorcykel sedd från sidan), inte en måttbild
