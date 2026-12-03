@@ -1,0 +1,105 @@
+{
+  "f364ef8d": {
+    "productId": "f364ef8d-a7a5-42d4-80e7-918afa7be530",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "932f112e": {
+    "productId": "932f112e-4bd2-44a3-9fa6-9dbb49d10e3c",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1ad70gb",
+        "betyg": 5,
+        "datum": "2026-08-03",
+        "foton": 0,
+        "text": "Al principio no le funcionaba, el sistema es sencillo hablé con el equipo de vevor, pero necesitaba que funcionara no podía esperar a una solución tardía ya que era para el trabajo. La desmonté, y la engrase el eje interior la volví a montar y funcionó. Por lo demás la bomba es sencilla tal vez se me queda un poco corta de caudal, a futuro compraré el modelo superior."
+      },
+      {
+        "id": "gen-1hxvsgv",
+        "betyg": 5,
+        "datum": "2026-06-07",
+        "foton": 1,
+        "text": "I use this pump on my maple syrup press and haven’t had an issue with it at all, great pump and works with hot and cold maple syrup"
+      },
+      {
+        "id": "gen-11dgeu",
+        "betyg": 5,
+        "datum": "2025-11-24",
+        "foton": 0,
+        "text": "premier essai concluant un peu petite le modèle au dessus devrai mieux me convenir."
+      },
+      {
+        "id": "gen-rv24wp",
+        "betyg": 5,
+        "datum": "2024-11-17",
+        "foton": 0,
+        "text": "So far it’s working perfectly and smooth operating. Its quality seems as advertised. Running it to feed waste oil into a centrifuge"
+      },
+      {
+        "id": "gen-dfjszr",
+        "betyg": 5,
+        "datum": "2023-11-10",
+        "foton": 0,
+        "text": "I used this pump for pumping Bentonite (drill mud), which is significantly thicker than water, and it worked quite well. I put a regulator and a valve to control the air and pressure, and between the two I had all the control I needed for the pump. I had all the flow I required without running the pump at full capacity. Your application and results may differ. Worked flawlessly for me and I could not beat the price."
+      },
+      {
+        "id": "gen-1u7c6kc",
+        "betyg": 4,
+        "datum": "2025-06-13",
+        "foton": 0,
+        "text": "La bomba funciona bien solo que al inicio. Hubo problemas con una fuga de aire debido a tornillos flojos"
+      }
+    ]
+  },
+  "8533bdcc": {
+    "productId": "8533bdcc-6eac-4be9-a6ae-b5131ac6bfaf",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-o345vp",
+        "betyg": 5,
+        "datum": "2026-09-25",
+        "foton": 0,
+        "text": "Super Quality! I have used for Glue transport on 3/4 \" pipe!"
+      },
+      {
+        "id": "gen-1atibkq",
+        "betyg": 5,
+        "datum": "2026-09-14",
+        "foton": 0,
+        "text": "We use these in systems we build and at this price point it is a huge win, not only for us, but we also pass the cost savings onto our customers. www.autolube.ca"
+      }
+    ]
+  },
+  "bb35ac42": {
+    "productId": "bb35ac42-d5ff-499d-848a-b9696a5607fe",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "24bf3116": {
+    "productId": "24bf3116-bd96-4279-a740-3b61b9229809",
+    "synliga": 0,
+    "dolda": 7,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
