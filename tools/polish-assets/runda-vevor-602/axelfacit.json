@@ -1,0 +1,24 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "347b1e99": {
+  "tyska": "",
+  "svenska": "600 x 510 x 640 mm / 23,62 x 20,08 x 25,20 tum"
+ },
+ "aaee3a7c": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "b230ee2a": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "d56e0656": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Source images (six photos and twelve sales pictures): Minimize Leaks, Keep Your Line Running (1 fully bolted sealing, 2 aluminum alloy pump body, 3 aluminum alloy air valve, 4 triple-layer rubber diaphragms); Transfer Liquids in Minutes (35 GPM, 114 PSI, 262 FT; greenhouse irrigation, small-scale wastewater treatment, marine/vehicle liquid supply); One Pump Handles All Liquids (industrial water, milk, juice, batter, jam, ceramic slurry, edible oil, paraffin, adhesives, malt syrup; not acids and alkalis, not corrosive liquids, not liquids above 140 F); Seamless Fit with Your Piping (outlet port size NPT 1 in, inlet size NPT 1 in, air inlet NPT 1/2 in); Fit Small Production and Home Use (wastewater treatment, daily cleaning, food and beverage, printing and dyeing); a dimension picture and table. The dimension picture draws 12.6 inch / 320 mm vertically and 8.66 inch / 220 mm horizontally. The table reads maximum flow rate 35 GPM / 132 L/min; maximum pressure 114 PSI; maximum head lift 262 ft / 79.86 m; max suspended solids 0.1 in / 2.5 mm; material aluminum alloy; net weight 16.76 lbs / 7.6 kg; product dimensions 8.66 x 8.66 x 12.60 in / 220 x 220 x 320 mm; accessories 1 x user manual. The sales pictures carry a model row that is not written. | Specification rows (Swedish, from the source reading): maximum flow rate 35 GPM / 132 L/min; maximum pressure 114 PSI; maximum head lift 79.86 m; max suspended solids 0.1 in / 2.5 mm; material aluminium alloy. Conversions: 114 psi is 7.86 bar (written as about 7.9 bar), 262 ft is 79.86 m, 0.1 in is 2.5 mm, 16.76 lbs is 7.6 kg, 8.66 in is 220 mm, 12.60 in is 320 mm, 140 F is 60 C. The product row has no axis letters, and the dimension picture draws 220 mm as the horizontal and 320 mm as the vertical measure. The specification and bullets give no port size while the sales picture gives NPT 1 in for the inlet and outlet and NPT 1/2 in for the air inlet; the page writes the sales-picture values as such and tells the buyer to check the threads."
+ },
+ "e5e25e20": {
+  "tyska": "",
+  "svenska": ""
+ }
+}

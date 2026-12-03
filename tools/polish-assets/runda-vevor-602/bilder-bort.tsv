@@ -1,0 +1,3 @@
+d56e0656	6	samma foto som position 4 (rakt 0,024 och spegelvänt 0,045 vid bildkoll_fore.py, och 2,2 av 255 med diffbild.py normera), så en kund ser samma pump i samma vinkel två gånger
+aaee3a7c	3	samma rendering som position 1 med en resväska och ett tillbehörskit tillagda (vagnens bredd genom höjd 2,863 mot 2,862 och 9 till 11 av 255 i skillnad efter skalning, mot 58 till 84 för andra vyer), så en kund ser samma vagn i samma vinkel två gånger
+e5e25e20	3	samma foto som position 1 (rakt 0,000 vid bildkoll_fore.py), så en kund ser samma tre delar i samma uppställning två gånger

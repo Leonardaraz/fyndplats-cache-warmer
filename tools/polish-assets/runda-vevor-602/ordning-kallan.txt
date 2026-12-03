@@ -1,0 +1,3 @@
+347b1e99	position 3 är ett vanligt foto (sätet snett framifrån från vänster med armstöd och en liten bild av en man som sitter i sätet uppe till höger på vit botten), inte en måttbild
+d56e0656	position 3 är ett vanligt foto (pumpen snett framifrån med ett mässingsfärgat rör i mitten på vit botten), inte en måttbild
+b230ee2a	position 3 är ett vanligt foto (domkraften med två blå pilar runt sig som visar rotationen på vit botten), inte en måttbild
