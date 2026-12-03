@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py domkraftens, pärlbrytarens, blandarens, väggrackets och brädans mått står som tal ur källan, och sidorna skriver inga axelord för produktmåtten (källan skriver inte vilket mått som är längd, bredd och höjd, utom väggrackets mått med bokstäverna L, B och H); pärlbrytarens arbetsområde, blandarens pipens höjd, hålens mått och väggrackets monteringsbredd och hyllors djup och brädans bas och nivåer är egna mått med eget namn i källan

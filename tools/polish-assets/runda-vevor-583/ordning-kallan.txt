@@ -1,0 +1,4 @@
+441efaa9	position 3 är ett vanligt foto (domkraften snett framifrån med handtaget uppåt åt höger och en detaljbild av ventilerna), inte en måttbild
+b41c0554	position 3 är ett vanligt foto (blandaren med den utdragna sprutan hängande i den svarta slangen på vit botten), inte en måttbild
+040d272a	position 3 är ett vanligt foto (racket med dörren utsvängd sett snett framifrån på vit botten), inte en måttbild
+5eb97c6b	position 3 är ett vanligt foto (brädan snett från vänster med kanten som visar träskikten på vit botten), inte en måttbild

@@ -1,0 +1,24 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "040d272a": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "13bef214": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "441efaa9": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Modell: 5T Pneumatic Jack | Arbetsbesparande domkraft: Den pneumatiska domkraften: 11 000 lbs/5T. Minsta höjd: 6,3\"/ 160 mm. Maxhöjd: 15,75\"/400 mm. Det tar bara 5 sekunder att lyfta. Arbetstemperatur: -60 ℃ ~ 50 ℃. Luftintag: G1/4. Vår trippelväska domkraft är det enklaste och snabbaste sättet att få bilen att lyfta. | Source bullets (Swedish, from the source reading): labor-saving jack, the pneumatic jack 11 000 lbs / 5T, minimum height 6.3 in / 160 mm, maximum height 15.75 in / 400 mm, it only takes 5 seconds to lift, working temperature -60 to 50 degrees C, air inlet G1/4, the triple bag jack is the easiest and fastest way to lift the car; heavy construction, high-strength steel, very tight airbags will not leak or scratch, the wheels are better suited for terrain; safe use, keep the red valve closed first, open the green valve and feed in the compressed air, when inflated to the height close the green valve, after use open the red valve to empty the air, the safety valve in the middle ensures that the injected gas is not excessive; handle, a long handle that can be taken apart from the middle to save space in the trunk; wide use, for a single wheel to be lifted on soft terrain or muddy roads for family cars, minibuses, SUVs and off-road vehicles."
+ },
+ "5eb97c6b": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "b41c0554": {
+  "tyska": "",
+  "svenska": ""
+ }
+}
