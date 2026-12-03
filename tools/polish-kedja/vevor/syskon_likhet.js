@@ -12,7 +12,8 @@
 // färger och vanliga adjektiv (STOP), och likheten är Jaccard över de två ordmängderna. Per kandidat skrivs
 //   id8|bästa likhet i procent|rader med minst 0,3|rader med minst 0,4|antal ord i titeln|status, id8 och titel på den mest lika raden
 // där status är de två första tecknen i `draftStatus` (pu = publicerad, pe = väntande utkast). *(runda 583, 2026-12-03)* Sist på raden står
-//   |tal=id8:status:talet:antal delade ord,…
+//   |tal=id8:status:talet:antal delade ord,…|egen=kandidatens egen titel (de 40 första tecknen)
+// *egen=* finns eftersom titeln mitt på raden är SYSKONETS: runda 582 läste den som kandidatens och skrev att `07e33fd6` var ett vattenpass (det är en elektrisk smyckespolerare).
 // för rader som delar ett SÄLLSYNT TAL med kandidaten (talet står i högst åtta titlar, minst tre siffror eller en decimal) och minst ett ord. Orden jämförs
 // utan tal, så en storleksfamilj med olika tal i titeln (9U, 12U och 15U) får låg titellikhet men delar ändå ett mått som 68,04 kg: väggracket `040d272a` hade
 // syskon i samma serie som varken titellikheten (under 0,4) eller fotona (66 steg, olika höjd ger olika bildförhållande) såg. En rad i `tal=` är ett skäl att
@@ -104,7 +105,7 @@ async function () {
     if (DETALJ) {
       ut.push(c.id + "#" + c.nv + "#" + c.na + "#" + c.t.replace(/^VEVOR\s+/i, "").slice(0, 64) + "#" + sib.join("#") + "#TAL#" + talrad);
     } else {
-      ut.push(c.id + "|" + Math.round(best * 100) + "|" + n3 + "|" + n4 + "|" + c.tk.length + "|" + (bj >= 0 ? T[bj].st + "|" + T[bj].id + "|" + T[bj].t.replace(/^VEVOR\s+/i, "").slice(0, 40) : "-") + "|tal=" + talrad);
+      ut.push(c.id + "|" + Math.round(best * 100) + "|" + n3 + "|" + n4 + "|" + c.tk.length + "|" + (bj >= 0 ? T[bj].st + "|" + T[bj].id + "|" + T[bj].t.replace(/^VEVOR\s+/i, "").slice(0, 40) : "-") + "|tal=" + talrad + "|egen=" + c.t.replace(/^VEVOR\s+/i, "").slice(0, 40));
     }
   });
   return { nRows: rows.length, nKand: ut.length, fel: fel, ms: Date.now() - t0, klar: klar, ut: ut, pad: "x".repeat(101000) };
