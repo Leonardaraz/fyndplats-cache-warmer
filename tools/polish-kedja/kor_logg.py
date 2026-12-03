@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """kor_logg.py <workflow.yml> <ref> <utfil> [nyckel=värde ...]: kör en workflow, väntar ut den och sparar jobbloggen (utan tidsstämplar) i <utfil>."""
 import json, os, re, subprocess, sys
-SP='/tmp/claude-0/-home-user-fyndplats-cache-warmer/fb0002bf-5601-54fa-ae29-3d067e6665d6/scratchpad'
-sys.path.insert(0, SP+'/familj')
+# kor_wf.py och kor_lankar.py ligger bredvid den här filen (en tidigare version pekade på scratchpad-kataloger som inte finns i en ny session).
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 import kor_lankar
 wf, ref, ut = sys.argv[1:4]
-p = subprocess.run([sys.executable, SP+'/kor_wf.py', wf, ref] + sys.argv[4:], capture_output=True, text=True)
+p = subprocess.run([sys.executable, os.path.join(HERE, 'kor_wf.py'), wf, ref] + sys.argv[4:], capture_output=True, text=True)
 try:
     r = json.loads(p.stdout.strip().splitlines()[-1])
 except Exception:
