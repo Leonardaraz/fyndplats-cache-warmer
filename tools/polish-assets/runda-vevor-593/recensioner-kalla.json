@@ -1,0 +1,77 @@
+{
+  "3c0c9faf": {
+    "productId": "3c0c9faf-86e2-4cc6-8b46-c4e890e829d2",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1vaf7jb",
+        "betyg": 5,
+        "datum": "2026-10-07",
+        "foton": 0,
+        "text": "I had bought one of the larger ones for my truck and was so impressed, I got this one for our other vehicle. So far it’s been great."
+      },
+      {
+        "id": "gen-19np8rq",
+        "betyg": 5,
+        "datum": "2026-09-13",
+        "foton": 0,
+        "text": "This Jump Start works great even if the battery is completely dead"
+      }
+    ]
+  },
+  "5f8e9b41": {
+    "productId": "5f8e9b41-7f29-4960-ae0c-5e80dcb77dd6",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "8cb90c63": {
+    "productId": "8cb90c63-b918-43ee-8980-e23c8899d7a6",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1m3dj8o",
+        "betyg": 5,
+        "datum": "2026-08-02",
+        "foton": 0,
+        "text": "Very easy to set up. Nice size for 2 of us and 2 dogs. Perfect price too."
+      },
+      {
+        "id": "gen-1d28o4w",
+        "betyg": 5,
+        "datum": "2026-02-26",
+        "foton": 0,
+        "text": "Best beach tent ever. We set this tent up it has great spikes to anchor it. Nice to have full privacy on public beach."
+      }
+    ]
+  },
+  "f257c280": {
+    "productId": "f257c280-ef8a-49aa-bca3-a5c7a7a63c28",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "e7659db9": {
+    "productId": "e7659db9-5bab-4dfa-a093-72d8c845bde1",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  }
+}
