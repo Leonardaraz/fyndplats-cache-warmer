@@ -1,0 +1,77 @@
+{
+  "30f5448a": {
+    "productId": "30f5448a-89ab-4362-bc87-eb0b28c3385c",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "01d4a7e8": {
+    "productId": "01d4a7e8-fb72-4b0d-b76b-1b498ab784aa",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1y992ru",
+        "betyg": 5,
+        "datum": "2026-10-26",
+        "foton": 0,
+        "text": "Gave these as a xmas gift, I know they will use these alot."
+      },
+      {
+        "id": "gen-156bdy2",
+        "betyg": 5,
+        "datum": "2026-10-19",
+        "foton": 0,
+        "text": "Super calitative pentru lemn și plastic sunt fenomenale… și pentru rigips merge foarte bine…"
+      },
+      {
+        "id": "gen-1b1skc1",
+        "betyg": 5,
+        "datum": "2026-10-08",
+        "foton": 0,
+        "text": "Purchased these a few weeks ago looking for some descent blades for my dewalt and these were on sale. I am building cabinets for my shop. I used these a couple of times now and they work flawless. I'm still on the same blade, so they seem to stay sharp for a while. I recommend these to any of the top brands."
+      }
+    ]
+  },
+  "fd850ac1": {
+    "productId": "fd850ac1-f489-443a-a4e1-3e40466ca436",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-b580jq",
+        "betyg": 5,
+        "datum": "2026-10-21",
+        "foton": 0,
+        "text": "Very easy to put together and makes the kitchen pop, would definitely recommend"
+      }
+    ]
+  },
+  "011a3bef": {
+    "productId": "011a3bef-0e44-4542-baef-0a1e39be79e9",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "0d375ea1": {
+    "productId": "0d375ea1-9f04-4ecd-ac2c-edb27949c4a4",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
