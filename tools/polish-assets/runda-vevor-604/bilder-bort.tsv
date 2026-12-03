@@ -1,0 +1,4 @@
+93f50161	2	AI-märkt scen (Generated Character and Scene nere till höger), rummet och inredningen är genererade, och husregeln stryker foton med AI-märke (hörnmatrisen visar märket på position 2 och inget märke på de andra); fem foton återstår
+9c4bb068	4	samma foto som position 3 (rakt 0,000 vid bildkoll_fore.py), så en kund ser samma uppställning av klämmorna två gånger
+e36641b1	6	samma foto som position 4 spegelvänt (rakt 0,249 och spegelvänt 0,002 vid bildkoll_fore.py), så en kund ser samma öppna fodral två gånger
+be4c89af	6	samma foto som position 1 (rakt 0,000 vid bildkoll_fore.py), så en kund ser samma 26 nycklar i samma uppställning två gånger
