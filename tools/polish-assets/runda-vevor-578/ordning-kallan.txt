@@ -1,0 +1,4 @@
+9ada7d19	position 3 är ett vanligt foto (skåpet med en hand som lägger en sedel i brickan), inte en måttbild
+bfa7df8b	position 3 är ett vanligt foto (skåpet med öppen dörr och en hand som lägger en sedel i springan), inte en måttbild
+4db5f94d	position 3 är ett vanligt foto (skåpet med öppna dörrar och föremål i facken, struket), inte en måttbild
+dcf57aa5	position 3 är ett vanligt foto (slangvindan på en fotplatta med fyra expansionsbultar), inte en måttbild

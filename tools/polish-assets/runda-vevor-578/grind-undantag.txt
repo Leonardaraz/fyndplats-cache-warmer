@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py kassaskåpens och slangvindornas mått står som tal ur källan, och de axelord som finns (djup, bredd och höjd för insättningsskåpen och höjd i det ena namnet) står i källans specifikationsrad Produktmått (D x B x H) och Innermått (B x H x D); de andra sidorna skriver inga axelord för måtten, så ingen axel påstås utan stöd
