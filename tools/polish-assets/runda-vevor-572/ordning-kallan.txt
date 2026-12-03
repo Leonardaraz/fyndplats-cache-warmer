@@ -1,0 +1,4 @@
+a3f9ab11	position 3 är ett vanligt foto (däckstället med fyra genomskinligt gråa däck), inte en måttbild
+b1c22468	position 3 är ett vanligt foto (fördelaren rakt framifrån med ventilerna till vänster), inte en måttbild
+11641bdc	position 3 är ett vanligt foto (maskinen med tre små bilder av en man som tränar), inte en måttbild
+57e895bd	position 3 är ett vanligt foto (en kvinna på knä i en bakåtböjd ställning vid brädan), inte en måttbild
