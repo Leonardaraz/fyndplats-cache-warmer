@@ -1,0 +1,5 @@
+47a3bd9e	position 3 är ett vanligt foto (vagnen lastad med en svart resväska och fällstolar med två svarta band bredvid på vit botten), inte en måttbild
+116f4801	position 3 är ett vanligt foto (hyllan fylld med DVD-skivor med en spelkonsol och hörlurar överst på lådorna på vit botten), inte en måttbild
+7ef6bb17	position 3 är ett vanligt foto (domkraften under en grå bil snett framifrån med handtaget uppåt), inte en måttbild
+dec35548	position 3 är ett vanligt foto (arbetsbordet sett från ena sidan på vit botten), inte en måttbild
+f2dfff89	position 3 är ett vanligt foto (hyllan framifrån med fyra nivelleringsfötter nere till höger på vit botten), inte en måttbild
