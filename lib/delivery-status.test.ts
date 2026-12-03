@@ -1,8 +1,10 @@
 // Run: node --test --experimental-strip-types lib/delivery-status.test.ts
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import {
   AVI_UTAN_KOD,
+  GLS_VANTAN_MAX_MS,
   POLL_MAX_PER_KÖRNING,
   POLL_MAX_ÅLDER_DAGAR,
   POLL_STATUSAR,
@@ -13,6 +15,7 @@ import {
   medGlsStatus,
   ombudsLage,
   skaSkrivaStatus,
+  väntaPåGls,
   ärTerminalStatus,
 } from "./delivery-status.ts";
 import type { DeliveryStatus } from "../emails/delivery-notification.tsx";
@@ -103,11 +106,48 @@ test("☠️ medGlsStatus – GLS egen status avgör för GLS-paket (10279 och 1
   assert.deepEqual(medGlsStatus(mejl("delivered") as never, "Delivered"), mejl("delivered"));
   // GLS ser paketet på väg: inget förrän de är överens.
   assert.deepEqual(medGlsStatus(mejl("delivered") as never, "InTransit"), { typ: "inget" });
-  // GLS svarade inte: beslutet står kvar.
+  // GLS kände inte numret (eller webhooken fick inget svar): beslutet står kvar.
   assert.deepEqual(medGlsStatus(mejl("delivered") as never, null), mejl("delivered"));
   // Bara levererat och kan hämtas rörs.
   assert.deepEqual(medGlsStatus(mejl("delivery_failed") as never, "Delivered"), mejl("delivery_failed"));
   assert.deepEqual(medGlsStatus({ typ: "inget" }, "Delivered"), { typ: "inget" });
+});
+
+test("☠️ väntaPåGls – GLS svarade inte: AliExpress-pollen väntar med levererat och kan hämtas i högst 48 timmar", () => {
+  const nu = Date.parse("2026-12-04T02:20:00.000Z");
+  const timmarSedan = (h: number) => new Date(nu - h * 60 * 60 * 1000).toISOString();
+  // AliExpress "Package delivered." för två timmar sedan: vänta, fråga GLS igen.
+  assert.equal(väntaPåGls(mejl("delivered") as never, [timmarSedan(2), timmarSedan(30)], nu), true);
+  assert.equal(väntaPåGls(mejl("available_for_pickup") as never, [timmarSedan(2)], nu), true);
+  // Den nyaste händelsen avgör, var den än står i listan.
+  assert.equal(väntaPåGls(mejl("delivered") as never, [timmarSedan(60), timmarSedan(1)], nu), true);
+  // 48 timmar: källan gäller, så att ett GLS som aldrig svarar inte stoppar mejlet för gott.
+  assert.equal(GLS_VANTAN_MAX_MS, 48 * 60 * 60 * 1000);
+  assert.equal(väntaPåGls(mejl("delivered") as never, [timmarSedan(47.9)], nu), true);
+  assert.equal(väntaPåGls(mejl("delivered") as never, [timmarSedan(48)], nu), false);
+  assert.equal(väntaPåGls(mejl("delivered") as never, [timmarSedan(72)], nu), false);
+  // Ingen tid som går att läsa, eller en tid långt fram: källan gäller som förut.
+  assert.equal(väntaPåGls(mejl("delivered") as never, [], nu), false);
+  assert.equal(väntaPåGls(mejl("delivered") as never, ["", undefined, "inte ett datum"], nu), false);
+  assert.equal(väntaPåGls(mejl("delivered") as never, [new Date(nu + 3 * 24 * 60 * 60 * 1000).toISOString()], nu), false);
+  // AliExpress gamla form utan tidszon går också att läsa.
+  assert.equal(väntaPåGls(mejl("delivered") as never, ["2026-12-03 22:15:00"], nu), true);
+  // Bara de två mejl som GLS rättar väntar. Ute för leverans, misslyckat, larm och inget går som förut.
+  assert.equal(väntaPåGls(mejl("out_for_delivery") as never, [timmarSedan(1)], nu), false);
+  assert.equal(väntaPåGls(mejl("delivery_failed") as never, [timmarSedan(1)], nu), false);
+  assert.equal(väntaPåGls({ typ: "larm", lage: "Returning" }, [timmarSedan(1)], nu), false);
+  assert.equal(väntaPåGls({ typ: "inget" }, [timmarSedan(1)], nu), false);
+});
+
+test("☠️ väntaPåGls – bara pollen väntar, och bara när GLS inte svarade alls", () => {
+  const poll = readFileSync(new URL("../app/api/cron/ae-delivery-poll/route.ts", import.meta.url), "utf8");
+  assert.match(poll, /const gls = glsSvar === GLS_INGET_SVAR \? null : glsSvar;/);
+  assert.match(poll, /if \(glsSvar === GLS_INGET_SVAR && väntaPåGls\(beslut, ae\?\.events\.map\(\(e\) => e\.time\) \?\? \[\], Date\.now\(\)\)\) \{/);
+  assert.match(poll, /\$\{summering\.väntarPåGls\} väntar på GLS/);
+  // Webhooken väntar inte: den har ingen egen omkörning, och ett GLS som inte svarar får inte stoppa mejlet.
+  const webhook = readFileSync(new URL("../app/api/track17-webhook/route.ts", import.meta.url), "utf8");
+  assert.match(webhook, /medGlsStatus\(beslut, glsSvar === GLS_INGET_SVAR \? null : glsSvar\)/);
+  assert.doesNotMatch(webhook, /väntaPåGls\(/);
 });
 
 test("☠️ mappningsStatus – ett paket hos ett ombud blir aldrig 'delivered'", () => {

@@ -31,6 +31,13 @@
 // går när kunden har hämtat paketet. Vilket läge som ger vilket mejl avgör
 // lib/delivery-status (leveransBeslut), samma som för pushen.
 //
+// ☠️ GLS SOM INTE SVARAR VÄNTAR IN (förslag 2026-12-03). Föll GLS på tid,
+// nätfel eller 5xx (GLS_INGET_SVAR) hade AliExpress "Package delivered." gällt,
+// och just det mejlet var felet ovan. Pollen hoppar då över paketet och frågar
+// GLS igen nästa körning, tills AliExpress senaste händelse är 48 timmar gammal
+// (väntaPåGls). Svarar GLS att numret är okänt gäller AliExpress direkt:
+// numret behöver inte vara GLS.
+//
 // Auth: Vercel Cron skickar "Authorization: Bearer $CRON_SECRET". Saknas
 // CRON_SECRET i miljön släpper vi igenom (samma mönster som övriga cron-routes).
 
@@ -40,7 +47,7 @@ import { fetchAliExpressEvents } from "@/lib/ae-source";
 import { sendDeliveryNotification } from "@/lib/delivery-notify";
 import { ordrarAttSvepa } from "@/lib/delivery-order";
 import { fetchGlsStatus } from "@/lib/gls-source";
-import { liknarGlsNummer } from "@/lib/gls-track";
+import { GLS_INGET_SVAR, liknarGlsNummer } from "@/lib/gls-track";
 import { larmaLeverans } from "@/lib/leveranslarm";
 import {
   POLL_MAX_PER_KÖRNING,
@@ -50,6 +57,7 @@ import {
   leveransBeslut,
   mappningsStatus,
   skaSkrivaStatus,
+  väntaPåGls,
 } from "@/lib/delivery-status";
 
 export const runtime = "nodejs";
@@ -112,6 +120,8 @@ export async function GET(request: Request) {
     dubbletter: 0,
     misslyckade: [] as Array<{ tn: string; reason: string }>,
     väntarPåÖvrigaPaket: 0,
+    /** Levererat eller kan hämtas som väntar för att GLS inte svarade (väntaPåGls). */
+    väntarPåGls: 0,
     ordrar: { granskade: 0, skickade: [] as string[], väntar: 0, misslyckade: [] as Array<{ order: string; reason: string }> },
     avbrutenAvTid: false,
   };
@@ -125,8 +135,9 @@ export async function GET(request: Request) {
 
     const ae = await fetchAliExpressEvents(rad.tracking_number);
     // GLS egen status för nummer med GLS form (se huvudet). Null när GLS inte
-    // svarar eller inte känner numret: då gäller AliExpress som förut.
-    const gls = liknarGlsNummer(rad.tracking_number) ? await fetchGlsStatus(rad.tracking_number) : null;
+    // känner numret, GLS_INGET_SVAR när GLS inte svarade alls.
+    const glsSvar = liknarGlsNummer(rad.tracking_number) ? await fetchGlsStatus(rad.tracking_number) : null;
+    const gls = glsSvar === GLS_INGET_SVAR ? null : glsSvar;
     if (!ae && !gls) {
       summering.utanKälla++;
       await paus(POLL_PAUS_MS);
@@ -135,6 +146,15 @@ export async function GET(request: Request) {
 
     const rawCarrier = gls ? "GLS" : ae?.carrier;
     const beslut = leveransBeslut({ status: gls ?? ae?.status, transportor: rawCarrier });
+
+    // GLS svarade inte: levererat och kan hämtas väntar till nästa körning, så
+    // att AliExpress "Package delivered." inte blir fel mejl om ett paket hos
+    // ombudet (se huvudet). Raden står kvar i urvalet.
+    if (glsSvar === GLS_INGET_SVAR && väntaPåGls(beslut, ae?.events.map((e) => e.time) ?? [], Date.now())) {
+      summering.väntarPåGls++;
+      await paus(POLL_PAUS_MS);
+      continue;
+    }
     if (beslut.typ === "larm" && !dryRun) {
       await larmaLeverans({ trackingNumber: rad.tracking_number, orderId: rad.order_id, lage: beslut.lage, transportor: rawCarrier });
       // Paketet är på väg tillbaka eller borta: lämna urvalet. Urvalet tar de
@@ -232,7 +252,8 @@ export async function GET(request: Request) {
   console.log(
     `[ae-delivery-poll] ${summering.granskade} granskade, ${summering.skickade.length} skickade, `
       + `${summering.dubbletter} dubbletter, ${summering.misslyckade.length} misslyckade, `
-      + `${summering.utanKälla} utan källa, ${summering.väntarPåÖvrigaPaket} väntar på övriga paket; `
+      + `${summering.utanKälla} utan källa, ${summering.väntarPåÖvrigaPaket} väntar på övriga paket, `
+      + `${summering.väntarPåGls} väntar på GLS; `
       + `ordrar: ${summering.ordrar.granskade} granskade, ${summering.ordrar.skickade.length} skickade, `
       + `${summering.ordrar.väntar} väntar, ${summering.ordrar.misslyckade.length} misslyckade${dryRun ? " (torr)" : ""}${summering.avbrutenAvTid ? " — AVBRUTEN AV TID" : ""}`,
   );

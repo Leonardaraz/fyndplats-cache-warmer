@@ -291,3 +291,18 @@ test("DSV påverkas inte av om paketet syns i Sverige", () => {
     assert.deepEqual(ruta, sistaLedRuta(info, { transportor: "GLS", status: "InTransit" }), String(iSverige));
   }
 });
+
+test("☠️ budetsSida – knappen i kan hämtas och misslyckad leverans går till UPS eller DSV (förslag 2026-12-03)", async () => {
+  const { budetsSida } = await import("./sista-led.ts");
+  // UPS söker på spårningsnumret.
+  assert.equal(budetsSida("UPS", ` ${UPS_NR.toLowerCase()} `), UPS_SPARNING + UPS_NR);
+  // GLS-paket delas ut av DSV, som söker på sitt eget nummer ur GLS-uppslaget.
+  assert.equal(budetsSida("GLS", "00000000001", DSV_NR), DSV_SPARNING + DSV_NR);
+  // Utan DSV:s nummer ingen länk: då har mejlet Spåra-knappen som förut.
+  assert.equal(budetsSida("GLS", "00000000001"), undefined);
+  assert.equal(budetsSida("GLS", "00000000001", ""), undefined);
+  // Andra bud får ingen länk härifrån.
+  for (const bud of ["PostNord", "DPD", "DHL", "DSV", "Schenker", "Transportör", undefined]) {
+    assert.equal(budetsSida(bud, "00000000001", DSV_NR), undefined, String(bud));
+  }
+});

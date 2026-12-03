@@ -78,6 +78,26 @@ export function transportorLankar(sparningsnummer: string, kand?: string): Array
   return egen.length > 0 ? egen : alla;
 }
 
+/**
+ * Budets egen sida för paketet, till knappen "Visa hos UPS" eller "Visa hos
+ * DSV" när mejlet säger att paketet kan hämtas utan kod eller att leveransen
+ * misslyckades (lib/delivery-notify, förslag 2026-12-03). Där ser kunden
+ * ombudet, och vad som händer efter ett misslyckat försök. Samma sidor som
+ * /sparning och avikön redan länkar till.
+ *
+ * - UPS: spårningsnumret.
+ * - GLS: DSV:s sändnings-id ur GLS-uppslaget (GlsSparning.sistaLedNummer).
+ *   DSV delar ut varje GLS-paket i Sverige och söker på sitt eget nummer, så
+ *   utan det numret blir det ingen länk.
+ *
+ * Undefined för alla andra bud: mejlet har då Spåra-knappen till /sparning.
+ */
+export function budetsSida(bud: string | undefined, sparningsnummer: string, dsvNummer?: string): string | undefined {
+  if (bud === "UPS") return UPS_SPARNING + encodeURIComponent(sparningsnummer.trim().toUpperCase());
+  if (bud === "GLS" && dsvNummer) return DSV_SPARNING + encodeURIComponent(dsvNummer);
+  return undefined;
+}
+
 export function dsvLed(nummer?: string, satt?: "ombud" | "bokad"): SistaLedInfo {
   return {
     namn: "DSV",

@@ -1258,8 +1258,19 @@ bort:
 2. ☠️ **GLS-paket frågar GLS** (`fetchGlsStatus` i `lib/gls-source.ts`,
    rstt029, `medGlsStatus`). Webhooken frågar innan levererat eller kan hämtas
    går för ett GLS-paket. Pollen frågar för varje nummer med GLS form och
-   låter GLS gälla när GLS svarar. Svarar GLS inte står beslutet kvar som
-   förut: ett fel hos GLS får inte stoppa levererat-mejlen.
+   låter GLS gälla när GLS svarar. `fetchGlsStatus` skiljer två fel: null när
+   GLS svarade men inte känner numret (404, ett annat 4xx, ett svar utan
+   status), och `GLS_INGET_SVAR` när GLS inte svarade alls (tidsgräns, nätfel,
+   5xx, 408, 429). **Bara pollen väntar** (`väntaPåGls`, förslag 2026-12-03):
+   när GLS inte svarade hoppar den över levererat och kan hämtas och frågar
+   igen nästa körning, tills AliExpress nyaste händelse är 48 timmar gammal.
+   Därefter gäller AliExpress, så att ett GLS som aldrig svarar inte stoppar
+   mejlen för gott. Ett okänt nummer väntar inte: `liknarGlsNummer` tar varje
+   nummer med 11–12 siffror, också andra buds, och de hade annars fått
+   levererat två dygn för sent. Webhooken väntar inte heller: den har ingen
+   egen omkörning, och 17TRACK bär GLS egna texter, som `ombudsLage` läser.
+   Senaste dygnet före ändringen svarade GLS 404 två gånger och föll aldrig på
+   tid. Loggraden heter "… väntar på GLS".
 3. ☠️ **Ett paket hos ett ombud blir aldrig `delivered` på raden**
    (`mappningsStatus`). Det blir `available_for_pickup`. Annars hade
    leveranssvepet skickat orderns levererat-mejl ändå.
@@ -1279,10 +1290,36 @@ bort:
    bara en försening.
 
 Mejlen (`emails/delivery-notification.tsx`): "kan hämtas" utan kod säger hur
-just det budet gör (`ombudstext`): DSV skickar koden i ett sms, UPS vill se
-legitimation och spårningsnumret, PostNord skickar koden i ett sms (också för
+just det budet gör (`ombudstext`), PostNord skickar koden i ett sms (också för
 DPD). "Leveransen misslyckades" är ett nytt läge, med en egen rad för UPS
 (underskrift). Levererat och ute för leverans är som förut.
+
+Förslagen från en annan chatt, granskade och förbättrade (2026-12-03):
+
+- ☠️ **Knappen går till budets egen sida** när paketet kan hämtas utan kod
+  eller leveransen misslyckades (`budetsSida` i `lib/sista-led.ts`, byggd i
+  `lib/delivery-notify.ts` före dedup-anspråket). UPS: spårningsnumret. GLS:
+  DSV:s sändnings-id ur GLS-uppslaget med postnummer (`fetchGlsSparning`),
+  eftersom DSV delar ut paketet och söker på sitt eget nummer. Utan numret
+  blir det Spåra-knappen till /sparning som förut. Mallen visar då en enda
+  knapp, "Visa hos UPS" eller "Visa hos DSV" (`knappHosBudet`), samma form
+  som avin. 17TRACK:s text om ett Access Point blev hos oss bara "Paketet finns
+  för upphämtning hos ditt ombud", och adressen gick förlorad.
+- ☠️ **UPS kräver fotolegitimation och spårningsnumret** (UPS egen sida), så
+  mejlet skriver ut numret i texten (det står också i fraktmejlet), och säger
+  att paketet går tillbaka om det inte hämtas inom 5–7 dagar. Den andra chatten
+  ville stryka numret; det hade varit fel.
+- ☠️ **DSV:s kod står inte på DSV:s sida.** DSV skriver att koden (fyra
+  siffror, också på lappen på paketet) kommer i sms:et, och att BankID via
+  sms:ets länk ger en QR-kod i stället för legitimation. Mejlet säger därför
+  "vänta in sms:et", och nämner ombudets adress och öppettider hos DSV bara
+  när knappen dit finns. Påståendet att kunden ser koden hos DSV saknade
+  grund och står inte i mejlet.
+- ☠️ **Loggen bär ordernumret, aldrig kundens mejladress.** Raden "notis
+  skickad" skrev mejladressen vid varje notis sedan 2026-09-01.
+- Sitemapen i samma PR bryter inte mot regeln om en eller två deploys per
+  dag: mergen 03:00 den 4 december är dagens enda deploy, och en uppdelning
+  hade gett två byggen.
 
 /sparning säger samma sak som mejlet: `buildResponse` i `app/api/track` gör
 Delivered och OutForDelivery till AvailableForPickup när ombudet är senast, och

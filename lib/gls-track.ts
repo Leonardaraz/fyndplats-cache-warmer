@@ -71,6 +71,26 @@ export function glsStatusUrl(sparningsnummer: string, nu: number = Date.now()): 
   return `${GLS_STATUS_URL}?${p.toString()}`;
 }
 
+/**
+ * Vad lib/gls-source fetchGlsStatus ger när GLS inte svarade alls: tidsgräns,
+ * nätfel, 5xx, 408 eller 429. Skilt från null, som betyder att GLS svarade men
+ * inte känner numret (404, ett annat 4xx eller ett svar utan status). Ett
+ * nummer med GLS form behöver inte vara GLS (liknarGlsNummer tar varje nummer
+ * med 11–12 siffror), så de två fallen ska inte behandlas lika: bara när GLS
+ * inte svarade väntar AliExpress-pollen på GLS (väntaPåGls i
+ * lib/delivery-status, förslag 2026-12-03). Senaste dygnet före ändringen
+ * svarade GLS 404 två gånger och föll aldrig på tid.
+ */
+export const GLS_INGET_SVAR = "ingetSvar" as const;
+
+/** Svaret från fetchGlsStatus: statusen, null (okänt nummer) eller GLS_INGET_SVAR. */
+export type GlsSvar = GlsStatus | null | typeof GLS_INGET_SVAR;
+
+/** Om ett HTTP-fel från GLS betyder att GLS inte svarade, i stället för "okänt nummer". */
+export function glsSvaradeInte(httpStatus: number): boolean {
+  return httpStatus >= 500 || httpStatus === 408 || httpStatus === 429;
+}
+
 /** Statusen ur GLS svar på rstt029, eller null när svaret inte har någon. */
 export function tolkaGlsStatus(svar: unknown): GlsStatus | null {
   const lista = obj(svar)?.tuStatus;

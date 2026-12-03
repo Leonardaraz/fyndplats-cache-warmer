@@ -21,7 +21,16 @@
 import { sparning } from "./wix-lager";
 import { resolveOrderId } from "./wix-order-lookup";
 import { orderPostnummer } from "./wix-order-fields";
-import { glsSokUrl, glsStatusUrl, tolkaGlsStatus, tolkaGlsSvar, type GlsSparning, type GlsStatus } from "./gls-track";
+import {
+  GLS_INGET_SVAR,
+  glsSokUrl,
+  glsStatusUrl,
+  glsSvaradeInte,
+  tolkaGlsStatus,
+  tolkaGlsSvar,
+  type GlsSparning,
+  type GlsSvar,
+} from "./gls-track";
 
 const WIX_BASE = "https://www.wixapis.com";
 
@@ -78,11 +87,19 @@ export async function fetchGlsSparning(sparningsnummer: string): Promise<GlsSpar
 }
 
 /**
- * GLS egen status för numret (rstt029), utan postnummer och utan ordern. Null
- * när GLS inte svarar eller inte känner numret. Kastar aldrig: anroparen
- * beslutar då som om GLS inte frågats.
+ * GLS egen status för numret (rstt029), utan postnummer och utan ordern.
+ *
+ * - Statusen när GLS svarar med en.
+ * - Null när GLS svarade men inte känner numret (404, ett annat 4xx eller ett
+ *   svar utan status). Numret behöver inte vara GLS.
+ * - GLS_INGET_SVAR när GLS inte svarade alls (tidsgräns, nätfel, 5xx, 408,
+ *   429 eller ett svar som inte går att läsa). AliExpress-pollen väntar då och
+ *   frågar igen (väntaPåGls i lib/delivery-status); webhooken beslutar som om
+ *   GLS inte frågats.
+ *
+ * Kastar aldrig.
  */
-export async function fetchGlsStatus(sparningsnummer: string): Promise<GlsStatus | null> {
+export async function fetchGlsStatus(sparningsnummer: string): Promise<GlsSvar> {
   try {
     const res = await fetch(glsStatusUrl(sparningsnummer), {
       headers: {
@@ -94,11 +111,11 @@ export async function fetchGlsStatus(sparningsnummer: string): Promise<GlsStatus
     });
     if (!res.ok) {
       console.warn(`[gls] status ${sparningsnummer}: GLS svarade HTTP ${res.status}`);
-      return null;
+      return glsSvaradeInte(res.status) ? GLS_INGET_SVAR : null;
     }
     return tolkaGlsStatus(await res.json());
   } catch (err) {
     console.warn(`[gls] status ${sparningsnummer}: föll: ${err instanceof Error ? err.name : "fel"}`);
-    return null;
+    return GLS_INGET_SVAR;
   }
 }

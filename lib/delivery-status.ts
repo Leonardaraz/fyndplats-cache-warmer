@@ -199,9 +199,11 @@ export function leveransBeslut(args: {
  * OOH Point", och AliExpress text var bara "Package delivered." (2026-12-03).
  *
  * Gäller levererat och kan hämtas. Ser GLS paketet som på väg medan källan
- * säger levererat blir det inget, tills de två är överens. Null (GLS svarade
- * inte) lämnar beslutet som det var: ett fel hos GLS ska inte stoppa
- * levererat-mejlen.
+ * säger levererat blir det inget, tills de två är överens. Null (GLS känner
+ * inte numret, eller svarade inte och anroparen inte väntar) lämnar beslutet
+ * som det var: ett fel hos GLS ska inte stoppa levererat-mejlen. Webhooken
+ * skickar därför null också när GLS inte svarade; AliExpress-pollen väntar i
+ * stället (väntaPåGls).
  */
 export function medGlsStatus(beslut: LeveransBeslut, gls: string | null): LeveransBeslut {
   if (gls === null || beslut.typ !== "mejl") return beslut;
@@ -209,6 +211,38 @@ export function medGlsStatus(beslut: LeveransBeslut, gls: string | null): Levera
   if (gls === "AvailableForPickup") return { typ: "mejl", status: "available_for_pickup" };
   if (gls === "Delivered") return { typ: "mejl", status: "delivered" };
   return { typ: "inget" };
+}
+
+/** Längst AliExpress-pollen väntar på GLS när GLS inte svarar (väntaPåGls). */
+export const GLS_VANTAN_MAX_MS = 48 * 60 * 60 * 1000;
+
+/**
+ * Ska AliExpress-pollen vänta med levererat eller kan hämtas, för att GLS inte
+ * svarade alls (GLS_INGET_SVAR i lib/gls-track)? AliExpress text för ett
+ * GLS-paket hos ett ombud är bara "Package delivered." (10279), så utan GLS
+ * hade pollen mejlat "levererat" om ett paket som ligger hos ombudet. Pollen
+ * går varannan timme och frågar GLS igen nästa gång (förslag 2026-12-03).
+ *
+ * Ja när beslutet är levererat eller kan hämtas och källans nyaste händelse är
+ * yngre än 48 timmar. Därefter gäller källan, så att ett GLS som aldrig svarar
+ * inte stoppar mejlen för gott. En tid som inte går att läsa, eller som ligger
+ * mer än ett dygn fram, väntar inte: då gäller källan som förut. Svarade GLS
+ * att numret är okänt väntar pollen inte heller (anroparen frågar bara vid
+ * GLS_INGET_SVAR): numret behöver inte vara GLS.
+ *
+ * Bara pollen väntar. 17TRACK-pushen bär GLS egna texter (ombudsLage fångar
+ * ombudet), och pushen har ingen egen omkörning.
+ */
+export function väntaPåGls(beslut: LeveransBeslut, källansTider: ReadonlyArray<string | undefined>, nu: number): boolean {
+  if (beslut.typ !== "mejl") return false;
+  if (beslut.status !== "delivered" && beslut.status !== "available_for_pickup") return false;
+  let nyast = Number.NEGATIVE_INFINITY;
+  for (const tid of källansTider) {
+    const ms = tid ? Date.parse(tid) : Number.NaN;
+    if (Number.isFinite(ms) && ms > nyast) nyast = ms;
+  }
+  if (!Number.isFinite(nyast) || nyast > nu + 24 * 60 * 60 * 1000) return false;
+  return nu - nyast < GLS_VANTAN_MAX_MS;
 }
 
 /**

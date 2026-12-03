@@ -38,9 +38,11 @@ export interface DeliveryNotificationProps {
   status: DeliveryStatus;
   pickupLocation?: string;
   pickupCode?: string;
-  /** Upphämtningslänk från transportören (t.ex. PostNords l.postnord.com-länk).
-   *  Avin visar den som knappen "Visa hos PostNord" (namnet ur länkens domän,
-   *  lib/avi-ko.ts), de andra mejlen som "Hämta ditt paket". */
+  /** Upphämtningslänk från transportören (t.ex. PostNords l.postnord.com-länk),
+   *  eller budets spårning när paketet kan hämtas utan kod eller leveransen
+   *  misslyckades (lib/sista-led budetsSida: UPS, DSV). Avin och den
+   *  misslyckade leveransen visar den som knappen "Visa hos UPS" (namnet ur
+   *  länkens domän, lib/avi-ko.ts), de andra mejlen som "Hämta ditt paket". */
   pickupUrl?: string;
   /** Sista dagen paketet kan hämtas, färdig text ("fredag 11 december"). Avin
    *  visar "Hämta senast …" under hämtkoden. Utelämnas → raden visas inte. */
@@ -86,17 +88,31 @@ function statusHeadline(status: DeliveryStatus, flera?: boolean): string {
 /**
  * Ombudet utan kod (2026-12-03): spårningen säger att paketet ligger hos ett
  * ombud, men koden kommer bara i transportörens sms eller avi. Texten säger
- * därför hur kunden får den. GLS lämnar alla paket i Sverige till DSV, och
- * PostNord delar ut DPD-paketen.
+ * därför hur kunden får den, och vad budets egen sida visar när mejlet har en
+ * knapp dit (`sidansBud`, "UPS" eller "DSV"). GLS lämnar alla paket i Sverige
+ * till DSV, och PostNord delar ut DPD-paketen.
+ *
+ * Vad buden själva skriver (deras sidor, läst 2026-12-03):
+ *   • UPS: ta med fotolegitimation och spårningsnumret (eller numret på UPS
+ *     avi). Paketet går tillbaka om det inte hämtas inom 5–7 dagar. Mejlet
+ *     skriver därför ut numret; det står också i fraktmejlet.
+ *   • DSV: sms:et har en länk och en kod (fyra siffror, samma som på lappen på
+ *     paketet). Med BankID via länken blir det en QR-kod och ingen
+ *     legitimation, annars legitimation. Koden står inte på DSV:s spårning;
+ *     där syns ombudets adress och öppettider (mätt 2026-10-15).
  */
-function ombudstext(bud?: string): string {
+function ombudstext(bud: string | undefined, sparningsnummer: string | undefined, sidansBud: string | null): string {
   switch (bud) {
     case "GLS":
     case "DSV":
     case "Schenker":
-      return "Det finns hos ett DSV-ombud. DSV skickar ett sms med koden och ombudets adress – vänta in det innan du hämtar paketet. Ta med legitimation.";
+      return "Det finns hos ett DSV-ombud. DSV skickar ett sms med koden – vänta in det innan du hämtar paketet. "
+        + "Med BankID via länken i sms:et får du en QR-kod, annars visar du legitimation."
+        + (sidansBud === "DSV" ? " Ombudets adress och öppettider ser du redan nu hos DSV." : "");
     case "UPS":
-      return "Det finns hos ett UPS-ombud (UPS Access Point). Ta med legitimation och spårningsnumret när du hämtar det.";
+      return `Det finns hos ett UPS-ombud (UPS Access Point). Ta med giltig fotolegitimation och spårningsnumret${sparningsnummer ? ` ${sparningsnummer}` : ""} när du hämtar det. `
+        + "Hämta det inom 5–7 dagar, annars skickar UPS tillbaka det."
+        + (sidansBud === "UPS" ? " Ombudets adress ser du hos UPS." : "");
     case "PostNord":
     case "DPD":
       return "Det finns hos ditt PostNord-ombud. PostNord skickar koden i ett sms. Ta med legitimation när du hämtar det.";
@@ -107,12 +123,20 @@ function ombudstext(bud?: string): string {
   }
 }
 
-function statusBody(status: DeliveryStatus, pickupLocation?: string, ombudsbud?: string): string {
+function statusBody(
+  status: DeliveryStatus,
+  pickupLocation: string | undefined,
+  ombudsbud: string | undefined,
+  sparningsnummer: string | undefined,
+  sidansBud: string | null,
+): string {
+  // Knappen under texten: budets egen sida när mejlet har en, annars Spåra.
+  const sePaketet = sidansBud ? `Hos ${sidansBud} ser du vad som händer nu.` : "Följ paketet här nedanför för att se vad som händer nu.";
   switch (status) {
     case "available_for_pickup":
       return pickupLocation
         ? `Det väntar på dig hos ${pickupLocation}. Ta med legitimation när du hämtar det.`
-        : ombudstext(ombudsbud);
+        : ombudstext(ombudsbud, sparningsnummer, sidansBud);
     case "delivered":
       return "Vi hoppas att du blir nöjd! Saknas något eller stämmer inte ordern – svara på det här mejlet.";
     case "out_for_delivery":
@@ -123,8 +147,8 @@ function statusBody(status: DeliveryStatus, pickupLocation?: string, ombudsbud?:
       return "Transportören har rapporterat en händelse på ditt paket. Vi kollar redan vad som hänt – behöver du hjälp svarar du bara på det här mejlet.";
     case "delivery_failed":
       return ombudsbud === "UPS"
-        ? "UPS kunde inte lämna paketet, till exempel för att det krävs en underskrift. UPS försöker igen nästa vardag eller lämnar det hos ett UPS-ombud nära dig. Följ paketet här nedanför för att se vad som händer nu."
-        : "Transportören kunde inte lämna paketet. Oftast försöker de igen nästa vardag eller lämnar det hos ett ombud nära dig. Följ paketet här nedanför för att se vad som händer nu.";
+        ? `UPS kunde inte lämna paketet, till exempel för att det krävs en underskrift. UPS försöker igen nästa vardag eller lämnar det hos ett UPS-ombud nära dig. ${sePaketet}`
+        : `Transportören kunde inte lämna paketet. Oftast försöker de igen nästa vardag eller lämnar det hos ett ombud nära dig. ${sePaketet}`;
   }
 }
 
@@ -166,15 +190,18 @@ export default function DeliveryNotificationEmail({
   ombudsbud,
 }: DeliveryNotificationProps) {
   const headline = statusHeadline(status, flera);
-  const body = statusBody(status, pickupLocation, ombudsbud);
   const trackingUrl = trackingNumber
     ? `${BRAND.siteUrl}/sparning?tn=${encodeURIComponent(trackingNumber)}`
     : null;
   const visarOmdomesfraga = Boolean(reviewUrl) && status === "delivered";
   const arAvi = status === "available_for_pickup";
-  // Avins knapp öppnar transportörens sida och säger vems ("Visa hos PostNord").
-  // Okänd domän: "Visa hos transportören", och transportören står på raden under.
-  const lankensBud = arAvi && pickupUrl ? lankensTransportor(pickupUrl) : null;
+  // Avin och den misslyckade leveransen har EN knapp när länken finns: den
+  // öppnar budets sida och säger vems ("Visa hos PostNord" från avikön, "Visa
+  // hos UPS" och "Visa hos DSV" från lib/delivery-notify). Okänd domän: "Visa
+  // hos transportören", och transportören står på raden under.
+  const knappHosBudet = (arAvi || status === "delivery_failed") && Boolean(pickupUrl);
+  const lankensBud = knappHosBudet ? lankensTransportor(pickupUrl) : null;
+  const body = statusBody(status, pickupLocation, ombudsbud, trackingNumber, lankensBud);
   const sistaDag = arAvi ? pickupDeadline : undefined;
   // Raden i inkorgen under ämnet. Ämnet säger redan att paketet kan hämtas, så
   // avins rad säger var och hur länge.
@@ -271,7 +298,7 @@ export default function DeliveryNotificationEmail({
       {pickupUrl ? (
         <Section style={{ margin: "16px 0" }}>
           <Link href={pickupUrl} style={block.ctaButton}>
-            {arAvi ? `Visa hos ${lankensBud ?? "transportören"}` : "Hämta ditt paket"}
+            {knappHosBudet ? `Visa hos ${lankensBud ?? "transportören"}` : "Hämta ditt paket"}
           </Link>
           {carrier && !lankensBud ? (
             <Text style={{ ...text.muted, margin: "10px 0 0 0" }}>
@@ -281,8 +308,10 @@ export default function DeliveryNotificationEmail({
         </Section>
       ) : null}
 
-      {/* Avin med en länk har en enda knapp: kunden ska hämta paketet, inte spåra det. */}
-      {trackingUrl && !(arAvi && pickupUrl) ? (
+      {/* Avin och den misslyckade leveransen med en länk har en enda knapp:
+          budets sida visar ombudet eller nästa försök, så Spåra blir den andra
+          knappen som bara tävlar. */}
+      {trackingUrl && !knappHosBudet ? (
         <Section style={{ margin: "16px 0" }}>
           {/* Sekundär när omdömesfrågan står i samma mejl: paketet är redan
               framme, så spårningen är uppslagsverk, inte det vi ber om. Två

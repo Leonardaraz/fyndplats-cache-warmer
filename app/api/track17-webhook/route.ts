@@ -39,7 +39,7 @@ import { sendDeliveryNotification } from "@/lib/delivery-notify";
 import { leveransBeslut, mappningsStatus, medGlsStatus } from "@/lib/delivery-status";
 import { maskCarrier } from "@/lib/carrier-mask";
 import { fetchGlsStatus } from "@/lib/gls-source";
-import { liknarGlsNummer } from "@/lib/gls-track";
+import { GLS_INGET_SVAR, liknarGlsNummer } from "@/lib/gls-track";
 import { larmaLeverans } from "@/lib/leveranslarm";
 
 export const runtime = "nodejs";
@@ -141,13 +141,17 @@ export async function POST(req: NextRequest) {
 
   // ☠️ GLS-paket: 17TRACK säger Delivered när DSV lämnat paketet hos ett ombud,
   // och texten nämner inte alltid ombudet. GLS egen status gör det
-  // (DELIVEREDPS). Svarar GLS inte står beslutet kvar (lib/delivery-status).
+  // (DELIVEREDPS). Känner GLS inte numret, eller svarar inte alls
+  // (GLS_INGET_SVAR), står beslutet kvar (lib/delivery-status). Pushen väntar
+  // inte på GLS: den har ingen egen omkörning, och 17TRACK bär GLS egna texter.
+  // Det är AliExpress-pollen som väntar (väntaPåGls).
   if (
     beslut.typ === "mejl"
     && (beslut.status === "delivered" || beslut.status === "available_for_pickup")
     && (transportor === "GLS" || liknarGlsNummer(trackingNumber))
   ) {
-    beslut = medGlsStatus(beslut, await fetchGlsStatus(trackingNumber));
+    const glsSvar = await fetchGlsStatus(trackingNumber);
+    beslut = medGlsStatus(beslut, glsSvar === GLS_INGET_SVAR ? null : glsSvar);
   }
 
   // Slå upp kunden (exakt — spårnumret 17TRACK pushar ÄR det registrerade).
