@@ -1,7 +1,7 @@
 // lib/site-urls.ts
 // Single source of truth for the site's indexable, public URLs.
 //
-// app/sitemap.xml/route.ts, the IndexNow ping (lib/indexnow.ts) and the SEO health check
+// app/api/sidkarta/route.ts (/sitemap.xml), the IndexNow ping (lib/indexnow.ts) and the SEO health check
 // (lib/seo-health.ts) all derive their URL list from here, so the sitemap, the
 // search-engine pings and the health dashboard can never drift apart.
 //
@@ -44,7 +44,7 @@ export type SiteUrl = {
 };
 
 // Evergreen static pages (excl. home/butik/alla-produkter which get their own
-// type + cadence). Mirrors the curated list that ships in app/sitemap.xml/route.ts.
+// type + cadence). Mirrors the curated list that ships in the sitemap (app/api/sidkarta/route.ts).
 const STATIC_INFO_PATHS = [
   "/omoss",
   "/omdomen",

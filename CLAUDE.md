@@ -1851,6 +1851,21 @@ ordentliga lösningar på det som behövde fixas.
   var 16 s gammal vid nästa hämtning (www 2026-12-02 21:58). Storleken spärrar
   inte: sitemapen är 1,9 MB och sökindexet 2,6 MB, medan flödena som route-ISR
   aldrig byggde om var 10–19 MB.
+  ☠️ **Och `app/sitemap.xml/route.ts` förnyades inte heller** (nattkollen
+  2026-12-03). Kl. 16:37 svensk tid svarade `/sitemap.xml` HIT med 13,5
+  timmars ålder, aldrig STALE, och huvudet var `public, max-age=0,
+  must-revalidate`: Nexts huvud för fasta metadatafiler, inte ruttens eget.
+  Samtidigt bar `/api/search-index` och `/llms.txt` sina egna huvuden och var
+  minuter gamla. **Next gör en rutt vars adress heter sitemap.xml till den fasta
+  metadatafilen**, byggd en gång vid deployen. Sitemapen byggs därför av
+  `app/api/sidkarta/route.ts` (samma `revalidate` och samma Cache-Control som
+  sökindexet), och `/sitemap.xml` pekas dit med en rewrite i `next.config.ts`.
+  Adressen för Google, robots.txt och Search Console är densamma.
+  `lib/sitemap-xml.test.ts` fäller om en fil eller rutt som heter sitemap
+  kommer tillbaka någonstans under `app/`, eller om en `public/sitemap.xml`
+  dyker upp. Beviset efter deployen är att `/sitemap.xml` bär sökindexets huvud
+  (`public, max-age=3600`) och har en ålder under en timme, eller svarar STALE,
+  mer än en timme efter bygget.
 - **Medlemsprisets adress är stängd i robots.txt.** Produktsidans HTML bär
   `/api/medlem/priser?p=…` som text i ett skript, så Google hämtade en adress
   per produkt. Den svarar 200 med `{"medlemspris":false,"skal":"utloggad"}`,

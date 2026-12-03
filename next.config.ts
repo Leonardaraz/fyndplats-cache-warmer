@@ -125,6 +125,10 @@ const nextConfig: NextConfig = {
       // mappar som börjar med "_" som privata → ingen riktig route kan ligga
       // där; därför en rewrite i stället för en fil under app/_functions/.)
       { source: "/_functions/track_webhook", destination: "/api/track17-webhook" },
+      // ☠️ Sitemapen byggs av /api/sidkarta. En rutt som HETER sitemap.xml gör
+      // Next till en fast fil som byggs vid deployen och aldrig förnyas (mätt
+      // på www 2026-12-03: HIT med 13,5 timmars ålder). Se app/api/sidkarta.
+      { source: "/sitemap.xml", destination: "/api/sidkarta" },
       ],
     };
   },

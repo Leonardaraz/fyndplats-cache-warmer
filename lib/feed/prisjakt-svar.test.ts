@@ -254,7 +254,11 @@ describe("omskrivningen i next.config.ts", () => {
   it("Prisjakt-flödena och den gamla webhooken är orörda", async () => {
     const { beforeFiles, afterFiles } = await regler();
     assert.ok(!beforeFiles.some((r) => r.source.includes("prisjakt")));
-    assert.deepEqual(afterFiles, [{ source: "/_functions/track_webhook", destination: "/api/track17-webhook" }]);
+    // Sitemapens omdirigering sedan 2026-12-03 (app/api/sidkarta, lib/sitemap-xml.test.ts).
+    assert.deepEqual(afterFiles, [
+      { source: "/_functions/track_webhook", destination: "/api/track17-webhook" },
+      { source: "/sitemap.xml", destination: "/api/sidkarta" },
+    ]);
   });
 
   it("rutten bygger samma flöden, och jobbet håller samma flöden färska", () => {
