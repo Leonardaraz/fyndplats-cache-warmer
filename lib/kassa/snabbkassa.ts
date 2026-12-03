@@ -300,7 +300,9 @@ type Orsak = NonNullable<Parameters<StripeExpressCheckoutElementConfirmEvent["pa
 /** Plånbokens fel, med kundens ord. Kunden rättar i Apple Pay eller Google Pay, inte i formuläret. */
 export const PLANBOK_TEXT: Partial<Record<Falt, string>> = {
   epost: "Plånboken gav ingen giltig e-postadress. Lägg till en och försök igen.",
-  telefon: "Plånboken gav inget mobilnummer som transportören kan avisera till. Lägg till ett och försök igen.",
+  // När numret plånboken gav inte är känt (serverns nej). Med numret känt säger
+  // planbokFel exakt vad som är fel med det, som formuläret.
+  telefon: "Plånboken gav inget mobilnummer som transportören kan avisera till. Ett mobilnummer har tio siffror, som 070 123 45 67. Lägg till eller rätta det och försök igen.",
   fornamn: "Leveransadressen saknar namn. Skriv för- och efternamn och försök igen.",
   efternamn: "Leveransadressen saknar efternamn. Skriv för- och efternamn och försök igen.",
   gata: "Leveransadressen saknar gatuadress. Lägg till den och försök igen.",
@@ -312,11 +314,24 @@ export const PLANBOK_TEXT: Partial<Record<Falt, string>> = {
 /** Ordningen felen visas i: samma som formulärets. */
 const ORDNING: readonly Falt[] = ["epost", "telefon", "fornamn", "efternamn", "gata", "rad2", "co", "postnr", "ort", "lan", "kupong"];
 
-/** Det första felet i plånbokens uppgifter, med orsaken Stripe visar i bladet. */
-export function planbokFel(fel: Partial<Record<Falt, string>>): { orsak: Orsak; text: string } {
+/** Plånboken gav inget telefonnummer alls. */
+export const PLANBOK_SAKNAR_TELEFON = "Plånboken gav inget telefonnummer. Lägg till ditt mobilnummer i plånboken och försök igen.";
+
+/**
+ * Det första felet i plånbokens uppgifter, med orsaken Stripe visar i bladet.
+ * `planbokensTelefon` är numret plånboken gav (billingDetails.phone): med det
+ * säger felet exakt vad som är fel med numret, med formulärets ord
+ * (telefonFelText), i stället för en text som passar alla fel.
+ */
+export function planbokFel(fel: Partial<Record<Falt, string>>, planbokensTelefon?: string | null): { orsak: Orsak; text: string } {
   const f = ORDNING.find((x) => Boolean(fel[x]));
   if (f === "kupong") return { orsak: "fail", text: fel.kupong ?? "Rabattkoden gäller inte." };
   // E-post och telefon hör till leveranskontakten i Apple Pay: där rättar kunden dem.
+  if (f === "telefon" && planbokensTelefon !== undefined) {
+    const harNummer = typeof planbokensTelefon === "string" && planbokensTelefon.trim() !== "";
+    const text = harNummer ? `Mobilnumret i plånboken går inte att använda. ${fel.telefon} Rätta det i plånboken och försök igen.` : PLANBOK_SAKNAR_TELEFON;
+    return { orsak: "invalid_shipping_address", text };
+  }
   return { orsak: "invalid_shipping_address", text: (f && (PLANBOK_TEXT[f] ?? fel[f])) || "Kontrollera leveransadressen och försök igen." };
 }
 
@@ -419,7 +434,7 @@ export async function snabbBekrafta(deps: SnabbDeps, h: PlanbokHandelse): Promis
   }
   const prov = deps.prova(h);
   if (!prov.ok) {
-    const f = planbokFel(prov.fel);
+    const f = planbokFel(prov.fel, h.billingDetails?.phone ?? "");
     h.paymentFailed({ reason: f.orsak, message: f.text });
     return { gor: "fel", text: f.text };
   }

@@ -147,7 +147,7 @@ Full värme på 2 000 W drar 2 kWh i timmen. Med ett elpris på 2 kronor per kWh
 
 Beräknad leverans är 3–6 arbetsdagar. Det är fri frakt över 499 kr och 30 dagars öppet köp.
 
-- **Till julafton:** beställ senast torsdag 10 december. Då hinner kaminen packas upp, monteras och tändas före helgerna.
+- **Till julafton:** beställ senast tisdag 15 december. Då är kaminen hemma senast onsdag 23 december och hinner tändas till jul.
 
 ## Elkamin, etanolkamin eller riktig kamin?
 
@@ -187,4 +187,4 @@ En elkamin går på el och ger lågans sken med ljus, med eller utan värme. En 
 
 ### När ska jag beställa för att ha kaminen hemma till jul?
 
-Beräknad leverans är 3–6 arbetsdagar. Beställ senast torsdag 10 december, så är kaminen hemma före julafton.
+Beräknad leverans är 3–6 arbetsdagar. Beställ senast tisdag 15 december, så är kaminen hemma före julafton.

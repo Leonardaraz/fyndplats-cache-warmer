@@ -148,7 +148,8 @@ En liten gran passar i studentrummet, på kontoret eller som andragran i barnrum
 Beräknad leverans är 3–6 arbetsdagar. Det är fri frakt över 499 kr och 30 dagars öppet köp.
 
 - **Till lucia, söndag 13 december:** beställ senast torsdag 3 december.
-- **Till fjärde advent och julafton:** beställ senast torsdag 10 december. Då är granen hemma i god tid och du hinner forma den i lugn och ro.
+- **Till fjärde advent, söndag 20 december:** beställ senast torsdag 10 december. Då är granen hemma i god tid och du hinner forma den i lugn och ro.
+- **Till julafton:** beställ senast tisdag 15 december. Då är granen hemma senast onsdag 23 december.
 
 ## Så sätter du upp granen
 
@@ -176,7 +177,7 @@ Alla granar finns under [Julgranar](/kategori/julgranar), och mer pynt under [Ju
 
 ### När ska jag beställa min konstgjorda julgran?
 
-Beräknad leverans är 3–6 arbetsdagar. Ska granen stå till lucia, beställ senast torsdag 3 december. Till fjärde advent och julafton, senast torsdag 10 december.
+Beräknad leverans är 3–6 arbetsdagar. Ska granen stå till lucia, beställ senast torsdag 3 december. Till fjärde advent, senast torsdag 10 december, och till julafton senast tisdag 15 december.
 
 ### Hur hög julgran ska jag välja?
 

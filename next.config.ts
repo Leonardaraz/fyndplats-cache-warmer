@@ -349,6 +349,19 @@ const nextConfig: NextConfig = {
       // sig. Bloggens guide svarar på samma fråga.
       { source: "/basta-i-test/massagepistoler", destination: "/blogg/massagepistol-kopguide-2026", permanent: true },
       { source: "/kopguider/massagepistoler", destination: "/blogg/massagepistol-kopguide-2026", permanent: true },
+      // Samma sak för två guider till (Search Console 2026-12-02, tre månader):
+      // /basta-i-test/nattlampor-och-projektorer hade 21 klick och 515
+      // visningar ("stjärnprojektor vuxen bäst i test" på plats 5,8), och
+      // /basta-i-test/koksredskap 1 klick och 108 visningar. Båda är tunna som
+      // köpguider och gick 308 → 307 → /butik, som Google läser som en sida
+      // som inte finns. Nu går de i ett steg till det som svarar på frågan:
+      // bloggens stjärnprojektorguide och kategorin för köksredskap.
+      // /basta-i-test/laddare-och-kablar (7 klick) står kvar på den generella
+      // regeln: butiken har inga mobilladdare eller kablar att visa.
+      { source: "/basta-i-test/nattlampor-och-projektorer", destination: "/blogg/stjarnprojektor-kopguide-2026", permanent: true },
+      { source: "/kopguider/nattlampor-och-projektorer", destination: "/blogg/stjarnprojektor-kopguide-2026", permanent: true },
+      { source: "/basta-i-test/koksredskap", destination: "/kategori/koksredskap-tillbehor", permanent: true },
+      { source: "/kopguider/koksredskap", destination: "/kategori/koksredskap-tillbehor", permanent: true },
       { source: "/basta-i-test/:type", destination: "/kopguider/:type", permanent: true },
 
       // PUNKT 16: rean har fått en egen permanent adress, /rea.

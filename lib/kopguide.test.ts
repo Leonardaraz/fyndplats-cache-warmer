@@ -117,3 +117,26 @@ test("massagepistolerna går till bloggens guide, och regeln står före den gen
   // Målet måste finnas, annars blir lagningen en 404 i stället för en 307.
   assert.ok(statSync("content/blog/massagepistol-kopguide-2026.md").isFile());
 });
+
+test("nattlampor och köksredskap går i ett steg till guiden och kategorin (Search Console 2026-12-02)", () => {
+  // Båda gick 308 → 307 → /butik, som Google läser som en sida som inte finns.
+  // Reglerna måste stå före den generella /basta-i-test/:type, och
+  // /kopguider/<typ> ska ha samma mål, annars blir det två steg igen.
+  const cfg = readFileSync("next.config.ts", "utf8");
+  const generell = cfg.indexOf('source: "/basta-i-test/:type"');
+  const mal: Record<string, string> = {
+    "/basta-i-test/nattlampor-och-projektorer": "/blogg/stjarnprojektor-kopguide-2026",
+    "/kopguider/nattlampor-och-projektorer": "/blogg/stjarnprojektor-kopguide-2026",
+    "/basta-i-test/koksredskap": "/kategori/koksredskap-tillbehor",
+    "/kopguider/koksredskap": "/kategori/koksredskap-tillbehor",
+  };
+  for (const [src, dest] of Object.entries(mal)) {
+    const plats = cfg.indexOf(`source: "${src}"`);
+    assert.ok(plats >= 0, `saknar regeln för ${src}`);
+    assert.ok(plats < generell, `${src} måste stå före /basta-i-test/:type`);
+    assert.match(cfg, new RegExp(`source:\\s*"${src}"\\s*,\\s*destination:\\s*"${dest}"\\s*,\\s*permanent:\\s*true`), `${src} ska gå permanent till ${dest}`);
+  }
+  // Målen måste finnas: guiden som fil, kategorin i butikens kategoritexter.
+  assert.ok(statSync("content/blog/stjarnprojektor-kopguide-2026.md").isFile());
+  assert.match(readFileSync("lib/category-content.ts", "utf8"), /"koksredskap-tillbehor":\s*\{/);
+});

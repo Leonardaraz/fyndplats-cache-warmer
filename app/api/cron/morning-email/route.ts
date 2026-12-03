@@ -1,15 +1,18 @@
 // app/api/cron/morning-email/route.ts
-// Vercel Cron entry: GET /api/cron/morning-email
-// Schedule: "0 6,7 * * *" (06:00 + 07:00 UTC, se vercel.json). Vercel Cron körs i
-// fast UTC utan tidszonsstöd, så vi fyrar på BÅDA timmarna och grindar i koden mot
-// svensk lokaltid (lib/cron-time) så mejlet alltid går 08:00 svensk — sommar som
-// vinter. På sommaren träffar 06 UTC = 08:00, på vintern 07 UTC = 08:00; den andra
-// firningen kortsluts med 200 (skipped).
+// GET /api/cron/morning-email
+//
+// ☠️ INGET SCHEMA SEDAN 2026-12-02 (Leonard: "vi behöver det inte"). Cronen
+// "0 6,7 * * *" är borttagen ur vercel.json, så mejlet går inte längre varje
+// morgon. lib/morgonmejl.test.ts fäller om den kommer tillbaka. Mejlet går att
+// skicka på begäran: knappen "Skicka morgonmail nu" i /admin/dashboard (via
+// /api/admin/run-job), eller den här rutten med `?force=1` och CRON_SECRET.
+//
+// Grinden nedan släpper bara igenom 08:00 svensk tid (lib/cron-time), en kvarleva
+// från schemat som fyrade både 06 och 07 UTC. Utan schema har den bara betydelse
+// för ett anrop utan `?force=1`.
 //
 // Bygger dashboard-datat (lib/dashboard) och mejlar en tl;dr till OPS_ALERT_EMAIL
-// (fallback info@fyndplats.com) via Resend. Skickas ALLTID — även när allt är 0 —
-// så Leonard vet att cronet kör. Manuell körning går via /api/admin/run-job (som
-// inte träffar denna route, så grinden påverkar inte den).
+// (fallback info@fyndplats.com) via Resend.
 //
 // Auth: Vercel Cron skickar "Authorization: Bearer $CRON_SECRET". Om CRON_SECRET
 // saknas i miljön släpper vi igenom (samma mönster som seo-weekly-email).

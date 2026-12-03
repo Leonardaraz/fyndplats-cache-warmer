@@ -58,19 +58,258 @@ export function normalPostnr(v: unknown): string | null {
   return /^[1-9]\d{4}$/.test(s) ? `${s.slice(0, 3)} ${s.slice(3)}` : null;
 }
 
+// ── Mobilnumret ────────────────────────────────────────────────────────────
+//
+// ☠️ Ett svenskt mobilnummer har alltid tio siffror: 07X-XXX XX XX, nio efter
+// +46. Kassan tog förr emot +46 följt av 7–10 siffror, och en kund skrev ett
+// mobilnummer med en siffra för lite: ordern fick +46 och åtta siffror, och
+// transportören kunde inte avisera till det (Leonard 2026-12-02). Nu nekas ett
+// mobilnummer med fel antal siffror, med en text som säger hur många som fattas
+// eller är för många.
+//
+// ☠️ Nummerplanen är libphonenumbers (Googles, samma data som Android och de
+// stora kassorna; mönstren nedan är ur libphonenumber-js 1.13.17, MIT). Mobil är
+// 070, 072, 073, 076, 078 och 079: PTS har flyttat 078-serien till
+// mobiltelefoni (start hösten 2026), och kassan kände inte till den, så ett
+// 078-nummer med fel antal siffror gick igenom (auditen 2026-12-02). Övriga
+// 07-serier (074, 075, 077) har också tio siffror, och fasta nummer prövas mot
+// riktnumrets egna längder.
+//
+// Bara det som SÄKERT är fel nekas, samma princip som e-posten nedan:
+// - Det ett nummer kan klistras in med räknas bort: mellanrum, bindestreck,
+//   tankstreck, snedstreck, parenteser, punkter, osynliga tecken (ett nummer
+//   kopierat ur Kontakter på Mac bär U+202D och U+202C runt sig), ord runt
+//   numret ("Mobil: …", "tel:…"). Arabiska, persiska och breda siffror blir 0–9.
+// - Ett mobilnummer utan nollan ("70 123 45 67") tas emot och får nollan, och
+//   landsnumret utan plus ("46 70 123 45 67") likaså, men bara framför ett
+//   mobilnummer med minst åtta siffror: "46 123 45 67" kan vara ett nummer i
+//   Lund (046) utan nollan, och det gissar kassan inte.
+// - Ett plus framför en nolla ("+070 …") är ett svenskt nummer: ingen landskod
+//   börjar på 0.
+//
+// Utländska nummer tas emot med 7–15 siffror, utom där landets längd är känd och
+// en felskrivning av ett svenskt nummer annars hade gått igenom: "0070 …" blir
+// +7 (Ryssland och Kazakstan, tio siffror), "+47 70 …" och "+45 70 …" (Norge
+// och Danmark, åtta siffror), och Nordamerika (tio siffror).
+//
+// Auditen 2026-12-02 körde 5 400 inmatningar mot libphonenumber; de få
+// skillnader som är kvar är val och står i lib/kassa/telefon.test.ts.
+
+/** Mobil efter +46: 70, 72, 73, 76, 78 och 79 (libphonenumber MOBIL). */
+const SVENSKT_MOBILNUMMER = /^7[023689]/;
+/** Övriga 07-serier: personsökning, personliga nummer och delad kostnad. Också nio siffror efter +46. */
+const ANDRA_07 = /^7(?:4[02-9]|5[1-8]|7[0-7])/;
+/** Siffror efter +46 i ett 07-nummer. Tio med nollan. */
+const MOBIL_SIFFROR = 9;
+/** Fasta nummer efter +46, med riktnumrets egna längder (libphonenumber FIXED_LINE). */
+const SVENSKA_FASTA = /^(?:(?:(?:[12][136]|3[356]|4[0246]|6[03]|8\d)\d|90[1-9])\d{4,6}|(?:1(?:2[0-35]|4[0-4]|5[0-25-9]|7[13-6]|[89]\d)|2(?:2[0-7]|4[0136-8]|5[0138]|7[018]|8[01]|9[0-57])|3(?:0[0-4]|1\d|2[0-25]|4[056]|7[0-2]|8[0-3]|9[023])|4(?:1[013-8]|3[0135]|5[14-79]|7[0-246-9]|8[0156]|9[0-689])|5(?:0[0-6]|[15][0-5]|2[0-68]|3[0-4]|4\d|6[03-5]|7[013]|8[0-79]|9[01])|6(?:1[1-3]|2[0-4]|4[02-57]|5[0-37]|6[0-3]|7[0-2]|8[0247]|9[0-356])|9(?:1[0-68]|2\d|3[02-5]|4[0-3]|5[0-4]|[68][01]|7[0135-8]))\d{5,6})$/;
+/** 020 (avgiftsfritt) och 010 (rikstäckande nummer, vanligt hos företag). Betalnummer och röstbrevlådor är inga kontaktnummer. */
+const SVENSKA_TJANSTER = /^(?:20\d{4,7}|10[1-8]\d{6})$/;
+/** Siffrorna efter landsnumret, där en felskrivning av ett svenskt nummer annars hade gått igenom. */
+const UTLANDSKA: readonly (readonly [string, RegExp])[] = [
+  ["1", /^[2-9]\d{9}$/], // Nordamerika
+  ["7", /^[3-9]\d{9}$/], // Ryssland och Kazakstan: "0070 123 45 67" blir +7 0…
+  ["45", /^[2-9]\d{7}$/], // Danmark
+  ["47", /^[2-9]\d{7}$/], // Norge
+];
+/** Hur ett nummer skrivs i länderna ovan, för felet under fältet. */
+const UTLANDSKA_FORM: Readonly<Record<string, { land: string; siffror: string; exempel: string }>> = {
+  "1": { land: "Nordamerika", siffror: "tio", exempel: "+1 212 555 0123" },
+  "7": { land: "Ryssland och Kazakstan", siffror: "tio", exempel: "+7 912 345 67 89" },
+  "45": { land: "Danmark", siffror: "åtta", exempel: "+45 32 12 34 56" },
+  "47": { land: "Norge", siffror: "åtta", exempel: "+47 912 34 567" },
+};
+
+/** Ett utländskt nummer i E.164 som kan finnas. */
+function utlandskt(e164: string): boolean {
+  const siffror = e164.slice(1);
+  for (const [kod, nsn] of UTLANDSKA) if (siffror.startsWith(kod)) return nsn.test(siffror.slice(kod.length));
+  // Ingen landskod börjar på 0, och E.164 har högst 15 siffror.
+  return /^[1-9]\d{6,14}$/.test(siffror);
+}
+
+/** En siffra ur vilken skrift som helst som 0–9. Unicode lägger varje sifferserie i följd med nollan först. */
+function asciiSiffra(c: string): string {
+  const kod = c.codePointAt(0) ?? 48;
+  if (kod >= 48 && kod <= 57) return c;
+  let forsta = kod;
+  while (/\p{Nd}/u.test(String.fromCodePoint(forsta - 1))) forsta--;
+  return String((kod - forsta) % 10);
+}
+
+/** Numrets tecken som kassan läser dem. Se blocket ovan. */
+function telefonTecken(v: unknown): string {
+  // NFKC gör breda siffror, plus och bindestreck till vanliga; \p{Cf} är osynliga tecken.
+  let s = text(v).normalize("NFKC").replace(/\p{Cf}/gu, "").replace(/\p{Nd}/gu, asciiSiffra);
+  // Ord runt numret: det börjar vid första siffran eller plustecknet och slutar vid sista siffran.
+  const borjan = s.search(/[\d+]/);
+  if (borjan > 0) s = s.slice(borjan);
+  s = s.replace(/\D+$/, "");
+  // Mellanrum, bindestreck, parenteser, punkter, snedstreck, tankstreck (U+2010–2015) och minustecken.
+  return s.replace(/[\s\-().\/\u2010-\u2015\u2212]/g, "");
+}
+
 /**
- * Telefonnumret i E.164. Svenska nummer skrivs ofta med nolla först
- * ("070-123 45 67"), utländska med + eller 00. Annars null.
+ * Numret tolkat: E.164, eller varför det inte går, så att kunden får veta
+ * exakt vad som är fel och hur det rättas (telefonFelText). Baymard: 98 % av
+ * de stora butikerna ger samma text för alla fel, fast butiken vet vilket det är.
  */
-export function normalTelefon(v: unknown): string | null {
-  let s = text(v).replace(/[\s\-().]/g, "");
-  if (s.startsWith("00")) s = `+${s.slice(2)}`;
-  else if (/^0\d/.test(s)) s = `+46${s.slice(1)}`;
-  if (!/^\+\d{7,15}$/.test(s)) return null;
+export type Telefontolkning =
+  | { ok: true; e164: string }
+  /** Ett svenskt 07-nummer med fel antal siffror: `antal` fattas eller är för många. */
+  | { ok: false; skal: "kort" | "lang"; antal: number }
+  /** Ett utländskt nummer som inte kan finnas. `siffror` är allt efter plustecknet. */
+  | { ok: false; skal: "utland"; siffror: string }
+  /**
+   * tecken: annat än siffror. prefix: varken 0, + eller 00 först. nolla: 00
+   * framför ett mobilnummer. ej07: en 07-serie som inte finns. betal:
+   * betalnummer. fast: fel längd för ett svenskt nummer. form: inget nummer.
+   */
+  | { ok: false; skal: "tecken" | "prefix" | "nolla" | "ej07" | "betal" | "fast" | "form" };
+
+/** Numret som kassan läser det. Se blocket ovan. Vilka nummer som tas emot är prövat mot libphonenumber. */
+export function tolkaTelefon(v: unknown): Telefontolkning {
+  const tecken = telefonTecken(v);
+  let s = tecken;
+  // 00 är utlandsprefixet, och ett plus framför en nolla är ett plus för mycket.
+  for (let i = 0; i < 3; i++) {
+    if (s.startsWith("00")) s = `+${s.slice(2)}`;
+    else if (s.startsWith("+0")) s = s.slice(1);
+    else break;
+  }
+  if (/^0\d/.test(s)) s = `+46${s.slice(1)}`;
+  else if (/^7[023689]\d*$/.test(s)) s = `+46${s}`;
+  else if (/^460?7[023689]\d{6,}$/.test(s)) s = `+${s}`;
+  if (!/^\+\d+$/.test(s)) {
+    // Bara siffror utan 0, + eller 00 först. En ensam nolla är bara början på ett nummer.
+    if (/^\d+$/.test(s)) return { ok: false, skal: s === "0" ? "form" : "prefix" };
+    if (/\d/.test(s) || /\p{L}/u.test(text(v))) return { ok: false, skal: "tecken" };
+    return { ok: false, skal: "form" };
+  }
   // +460… är ett felskrivet svenskt nummer (nollan följde med).
   if (s.startsWith("+460")) s = `+46${s.slice(4)}`;
-  if (s.startsWith("+46") && !/^\+46\d{7,10}$/.test(s)) return null;
-  return s;
+  if (!s.startsWith("+46")) {
+    if (utlandskt(s)) return { ok: true, e164: s };
+    // 00 framför ett mobilnummer utan nolla är en nolla för mycket, inte ett nummer i Ryssland.
+    if (/^007[023689]/.test(tecken)) return { ok: false, skal: "nolla" };
+    return { ok: false, skal: "utland", siffror: s.slice(1) };
+  }
+  const nsn = s.slice(3);
+  // Bara "+46" eller "07": början på ett mobilnummer.
+  if (nsn === "" || nsn === "7") return { ok: false, skal: "kort", antal: MOBIL_SIFFROR - nsn.length };
+  if (SVENSKT_MOBILNUMMER.test(nsn) || ANDRA_07.test(nsn)) {
+    if (nsn.length < MOBIL_SIFFROR) return { ok: false, skal: "kort", antal: MOBIL_SIFFROR - nsn.length };
+    if (nsn.length > MOBIL_SIFFROR) return { ok: false, skal: "lang", antal: nsn.length - MOBIL_SIFFROR };
+    return { ok: true, e164: s };
+  }
+  if (nsn.startsWith("7")) return { ok: false, skal: "ej07" };
+  if (SVENSKA_FASTA.test(nsn) || SVENSKA_TJANSTER.test(nsn)) return { ok: true, e164: s };
+  // Betalnummer (0900, 0939, 0944, 099…) är inga kontaktnummer.
+  return /^(?:9(?:00|39|44)|99)/.test(nsn) ? { ok: false, skal: "betal" } : { ok: false, skal: "fast" };
+}
+
+/**
+ * Telefonnumret i E.164. Svenska nummer skrivs ofta med nolla först
+ * ("070-123 45 67"), utländska med + eller 00. Ett svenskt mobilnummer ska ha
+ * tio siffror. Annars null.
+ */
+export function normalTelefon(v: unknown): string | null {
+  const t = tolkaTelefon(v);
+  return t.ok ? t.e164 : null;
+}
+
+const RAKNEORD = ["", "en", "två", "tre"];
+const MOBIL_FORM = "Ett mobilnummer har tio siffror, som 070 123 45 67.";
+/** Exemplet på ett utländskt nummer: Norge, det vanligaste utländska numret i en svensk kassa. */
+const UTLAND_EXEMPEL = "+47 912 34 567";
+
+/**
+ * Hjälptexten under fältet. Den står fast, som i GOV.UK:s mönster för
+ * telefonnummer: varför numret behövs och hur ett utländskt nummer skrivs. En
+ * text som byter vid blur visar fel land medan kunden rättar numret, och blir
+ * den kortare flyttar allt under fältet just när kunden trycker där.
+ */
+export const TELEFON_HJALP = "Transportören aviserar dit. Utländskt nummer: börja med landsnumret, som +47.";
+
+/** Ett svenskt mobilnummer med fel landsnummer eller en nolla för mycket ("+47 70 …", "0070 …"): siffrorna efter. */
+function svensktMobilnummerSist(v: unknown): string | null {
+  const siffror = telefonTecken(v).replace(/\D/g, "");
+  const m = /(7[023689]\d{7})$/.exec(siffror);
+  const fore = siffror.length - 9;
+  return m && fore >= 1 && fore <= 4 ? m[1] : null;
+}
+
+/** Felet för ett utländskt nummer som inte kan finnas. `siffror` är allt efter plustecknet. */
+function utlandFelText(v: unknown, siffror: string): string {
+  if (svensktMobilnummerSist(v)) return "Numret ser ut som ett svenskt mobilnummer med fel landsnummer. Ett svenskt mobilnummer skrivs som 070 123 45 67 eller +46 70 123 45 67.";
+  const kod = UTLANDSKA.map(([k]) => k).find((k) => siffror.startsWith(k));
+  if (kod) {
+    const { land, siffror: antal, exempel } = UTLANDSKA_FORM[kod];
+    const efter = siffror.slice(kod.length);
+    // Rätt antal siffror men en första siffra som inte finns ("+47 0123 4567").
+    if (efter.length === (antal === "tio" ? 10 : 8)) return `Ett nummer i ${land} kan inte börja med ${efter[0]} efter +${kod}. Det skrivs som ${exempel}.`;
+    return `Ett nummer i ${land} har ${antal} siffror efter +${kod}, som ${exempel}. Kontrollera numret.`;
+  }
+  if (siffror.length < 7) return `Numret är för kort. Skriv hela numret med landsnumret först, som ${UTLAND_EXEMPEL}.`;
+  return "Numret är för långt. Ett telefonnummer har högst 15 siffror, landsnumret medräknat.";
+}
+
+/**
+ * Felet under fältet när numret inte går att använda, eller null när det går
+ * (eller är tomt: då gäller "Skriv ditt mobilnummer."). Felet säger exakt vad
+ * som är fel och hur det rättas (Baymard: adaptiva felmeddelanden), och samma
+ * text kommer från servern (provaKassa) och i plånboken (snabbkassa.ts).
+ */
+export function telefonFelText(v: unknown): string | null {
+  if (!text(v)) return null;
+  const t = tolkaTelefon(v);
+  if (t.ok) return null;
+  switch (t.skal) {
+    case "kort":
+    case "lang": {
+      const ord = RAKNEORD[t.antal];
+      if (!ord) return `Numret är för ${t.skal === "kort" ? "kort" : "långt"}. ${MOBIL_FORM}`;
+      const siffror = t.antal === 1 ? "siffra" : "siffror";
+      return t.skal === "kort" ? `Det fattas ${ord} ${siffror}. ${MOBIL_FORM}` : `Det är ${ord} ${siffror} för mycket. ${MOBIL_FORM}`;
+    }
+    case "utland":
+      return utlandFelText(v, t.siffror);
+    case "tecken":
+      return "Numret får bara innehålla siffror. Skriv det som 070 123 45 67.";
+    case "prefix":
+      return `Börja numret med 0 om det är svenskt, som 070 123 45 67, eller med landsnumret om det är utländskt, som ${UTLAND_EXEMPEL}.`;
+    case "nolla":
+      return "Numret börjar med en nolla för mycket: 00 betyder ett utländskt nummer. Ett mobilnummer skrivs som 070 123 45 67.";
+    case "ej07":
+      return "Ett mobilnummer börjar med 070, 072, 073, 076, 078 eller 079. Kontrollera numret.";
+    case "betal":
+      return "Ett betalnummer går inte att använda här. Skriv ditt mobilnummer, som 070 123 45 67.";
+    case "fast":
+      return `Numret har fel antal siffror för ett svenskt nummer. Kontrollera riktnumret, eller börja med landsnumret om numret är utländskt, som ${UTLAND_EXEMPEL}.`;
+    default:
+      return KASSA_TEXT.telefon.fel ?? MOBIL_FORM;
+  }
+}
+
+/**
+ * "Menade du 070 123 45 67?" när numret säkert är ett svenskt mobilnummer med
+ * fel landsnummer eller en nolla för mycket ("+47 70 123 45 67", "0070 123 45
+ * 67"), som e-postens förslag (epostForslag). Annars null.
+ */
+export function telefonForslag(v: unknown): string | null {
+  const t = tolkaTelefon(v);
+  if (t.ok || (t.skal !== "utland" && t.skal !== "nolla")) return null;
+  const nsn = svensktMobilnummerSist(v);
+  return nsn ? snyggtTelefon(`0${nsn}`) : null;
+}
+
+/**
+ * Felet utan meningen om hur ett mobilnummer skrivs, när kassan visar "Menade
+ * du 070 …?" bredvid: förslaget visar formen, och den ska inte stå två gånger
+ * (som epostFelUtanForslag). Kvar blir vad som hänt, och raden blir kortare.
+ */
+export function telefonFelUtanForm(text: string): string {
+  return text.replace(/ Ett (?:svenskt )?mobilnummer skrivs som [^.]*\.$/, "");
 }
 
 export const KASSA_TEXT: Record<Falt, { saknas: string; fel?: string }> = {
@@ -150,11 +389,12 @@ export function kontaktUrKropp(b: unknown): Kontakt | null {
 /**
  * Ett svenskt mobilnummer som kunden känner igen det: "0701234567",
  * "+46 70 123 45 67" och "070-123 45 67" blir "070 123 45 67". Allt annat
- * (fasta nummer, utländska, ofullständiga) lämnas som kunden skrev det.
+ * (fasta nummer, andra 07-nummer som "0771-23 45 67", utländska, ofullständiga)
+ * lämnas som kunden skrev det.
  */
 export function snyggtTelefon(v: string): string {
   const e164 = normalTelefon(v);
-  if (!e164 || !/^\+467\d{8}$/.test(e164)) return v;
+  if (!e164 || !e164.startsWith("+46") || !SVENSKT_MOBILNUMMER.test(e164.slice(3))) return v;
   const d = `0${e164.slice(3)}`;
   return `${d.slice(0, 3)} ${d.slice(3, 6)} ${d.slice(6, 8)} ${d.slice(8)}`;
 }
@@ -368,7 +608,7 @@ export function provaKassa(inn: KassaIn): KassaProv {
   const telRa = r("telefon");
   const telefon = normalTelefon(telRa);
   if (!telRa) fel.telefon = KASSA_TEXT.telefon.saknas;
-  else if (!telefon) fel.telefon = KASSA_TEXT.telefon.fel;
+  else if (!telefon) fel.telefon = telefonFelText(telRa) ?? KASSA_TEXT.telefon.fel;
 
   const pnRa = r("postnr");
   const postnr = normalPostnr(pnRa);

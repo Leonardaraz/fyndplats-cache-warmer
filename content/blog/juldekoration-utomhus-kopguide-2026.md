@@ -24,7 +24,7 @@ Första advent infaller söndagen den 29 november i år, och det är då trädg�
 
 ## Beställ i god tid
 
-Beräknad leverans är 3–6 arbetsdagar. Beställer du senast tisdagen den 17 november är paketet framme senast onsdagen den 25 november, även om leveransen tar alla sex dagarna – då har du helgen före första advent på dig att förankra, provtända och flytta om det som inte blev som du tänkt. Vill du bara ha allt uppe till jul räcker det att beställa senast torsdagen den 10 december. Då är det framme senast fredagen den 18 december, före fjärde advent den 20 december och med marginal till julafton torsdagen den 24 december. Det är fri frakt över 499 kr och 30 dagars öppet köp.
+Beräknad leverans är 3–6 arbetsdagar. Beställer du senast tisdagen den 17 november är paketet framme senast onsdagen den 25 november, även om leveransen tar alla sex dagarna – då har du helgen före första advent på dig att förankra, provtända och flytta om det som inte blev som du tänkt. Ska allt vara uppe till fjärde advent den 20 december, beställ senast torsdagen den 10 december. Räcker det med julafton torsdagen den 24 december, beställ senast tisdagen den 15 december, så är det framme senast onsdagen den 23 december. Det är fri frakt över 499 kr och 30 dagars öppet köp.
 
 ## Sex saker att kolla innan du köper juldekoration utomhus
 
@@ -176,7 +176,7 @@ Fler figurer och ljus hittar du under [Juldekoration](/kategori/juldekoration), 
 
 ### När ska jag beställa juldekoration utomhus?
 
-Senast tisdagen den 17 november om allt ska stå på plats till första advent den 29 november. Beräknad leverans är 3–6 arbetsdagar, så då är paketet framme senast den 25 november. Räcker det med jul, beställ senast torsdagen den 10 december.
+Senast tisdagen den 17 november om allt ska stå på plats till första advent den 29 november. Beräknad leverans är 3–6 arbetsdagar, så då är paketet framme senast den 25 november. Räcker det med jul, beställ senast tisdagen den 15 december.
 
 ### Måste fläkten vara på hela tiden?
 

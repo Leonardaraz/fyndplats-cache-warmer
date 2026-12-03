@@ -15,7 +15,7 @@ alt: "Tre julklappar som brickor i en mörk studio: en gunghäst i trä, en svar
 
 En bra julklapp blir använd långt efter julafton. Här är våra julklappstips för 2026, sorterade så att du hittar rätt på några minuter: först årets tio, sedan efter ålder och mottagare.
 
-> **Kort svar:** Välj efter vad mottagaren gör hemma. De minsta vill röra på sig, 3–6-åringen leker rollek eller vill köra själv, tonåringen sitter vid datorn och vuxna önskar sig vila, gott kaffe eller en spelkväll. Beställ senast torsdag 10 december, så hinner paketet fram före julafton.
+> **Kort svar:** Välj efter vad mottagaren gör hemma. De minsta vill röra på sig, 3–6-åringen leker rollek eller vill köra själv, tonåringen sitter vid datorn och vuxna önskar sig vila, gott kaffe eller en spelkväll. Beställ senast tisdag 15 december, så hinner paketet fram före julafton.
 
 ## Snabbval: vilken julklapp passar?
 
@@ -155,7 +155,7 @@ Priset står på varje produktsida. Vill du hålla dig under en summa, börja h�
 
 ## Beställ i god tid
 
-Julafton infaller torsdag 24 december. Beräknad leverans är 3–6 arbetsdagar, så **beställ senast torsdag 10 december.** Då är paketet framme senast fredag 18 december. Det är fri frakt över 499 kr och 30 dagars öppet köp.
+Julafton infaller torsdag 24 december. Beräknad leverans är 3–6 arbetsdagar, så **beställ senast tisdag 15 december.** Då är paketet framme senast onsdag 23 december. Det är fri frakt över 499 kr och 30 dagars öppet köp.
 
 Stora paket, som spelbord, elbilar och massagefåtöljer, kan behöva monteras. Titta på produktsidan, så hinner du sätta ihop presenten före julafton.
 
@@ -196,7 +196,7 @@ Det står på produktsidan. Batterierna ingår till exempel i gunghästarna med 
 
 ### När måste jag beställa för att julklappen ska hinna fram?
 
-Senast torsdag 10 december. Beräknad leverans är 3–6 arbetsdagar, så då är paketet framme senast fredag 18 december.
+Senast tisdag 15 december. Beräknad leverans är 3–6 arbetsdagar, så då är paketet framme senast onsdag 23 december.
 
 ### Kan julklappen lämnas tillbaka?
 

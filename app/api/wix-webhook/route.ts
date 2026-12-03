@@ -503,6 +503,19 @@ function maskatBud(fulfillment: Record<string, unknown> | undefined, order: Reco
   );
 }
 
+/**
+ * Budet på den sändning i Wix som bär numret (maskerat, maskatBud), eller
+ * undefined när ingen sändning bär det. För 17TRACK-registreringen.
+ */
+function budForNummer(
+  fulfillments: Record<string, unknown>[],
+  trackingNumber: string,
+  order: Record<string, unknown>,
+): string | undefined {
+  const f = fulfillments.find((x) => sandningarIFulfillment(x).some((s) => s.trackingNumber === trackingNumber));
+  return f ? maskatBud(f, order) : undefined;
+}
+
 function buildShippingProps(
   payload: Record<string, unknown>,
 ): { props: ShippingConfirmationProps; email: string; nummer: string[]; bud?: string } | null {
@@ -680,6 +693,8 @@ async function upsertTrackingMapping(opts: {
   customerPhone: string | null;
   /** false: anroparen registrerar hos 17TRACK själv, efter mejlet (taEmotFulfillments). */
   registrera?: boolean;
+  /** Budet på sändningen i Wix (maskerat). 17TRACK-registreringen går efter det (lib/track17 hintForBud). */
+  bud?: string;
 }): Promise<"new" | "duplicate" | "error" | "collision"> {
   try {
     // Anspråket är en insert som vägrar ett nummer som finns (lib/wix-lager.ts).
@@ -698,7 +713,7 @@ async function upsertTrackingMapping(opts: {
       // push-webhooken (app/api/track17-webhook) fyrar PROAKTIVT vid Delivered/
       // OutForDelivery — inte först när kunden råkar öppna /sparning. Velo-style.
       // Idempotent på 17TRACK-sidan; aldrig kastande (fångar internt + 3s timeout).
-      if (opts.registrera !== false) await registerWith17Track(opts.trackingNumber, opts.orderId);
+      if (opts.registrera !== false) await registerWith17Track(opts.trackingNumber, opts.orderId, opts.bud);
       return "new";
     }
     // Konflikt på tracking_number. Antingen en benign Wix-omfyrning av SAMMA
@@ -1571,8 +1586,11 @@ export async function POST(req: NextRequest) {
             customerPhone,
             registrera: false,
           }),
+        // Budet på sändningen i Wix följer med, så att 17TRACK registrerar numret
+        // hos rätt transportör när det inte känner igen det (order #10340: ett
+        // GLS-nummer med 11 siffror blev PPL, lib/track17 hintForBud).
         registrera: async (nummer) => {
-          for (const tn of nummer) await registerWith17Track(tn, mappadOrder);
+          for (const tn of nummer) await registerWith17Track(tn, mappadOrder, budForNummer(fulfillmentsArr, tn, order));
         },
         transportor: (trackingNumber, f) => transportorText(trackingNumber, maskatBud(f, order)) ?? null,
         koa: (s) => koaSandning(orderId, s),
@@ -1636,6 +1654,7 @@ export async function POST(req: NextRequest) {
           customerEmail: built.email,
           customerName: built.props.firstName === "kund" ? null : built.props.firstName,
           customerPhone: extractCustomerPhone(orderForCustomer) ?? null,
+          bud: built.bud,
         });
         if (mappad === "duplicate") continue;
         attMejla.push(trackingNumber);

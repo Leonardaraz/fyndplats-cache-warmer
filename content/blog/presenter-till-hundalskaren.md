@@ -15,7 +15,7 @@ alt: "Tre presenter till hundälskaren som brickor i en mörk studio: en hundsof
 
 Den bästa presenten till en hundälskare gör vardagen med hunden lite enklare. Presenten går till två på en gång: hunden och den som har den. Här hittar du rätt på några minuter.
 
-> **Kort svar:** Ta reda på hur mycket hunden väger, för nästan allt har en högsta hundvikt. En egen hundsoffa blir använd varje dag, en trappa hjälper en liten eller äldre hund upp i soffan, och ett agilityset passar den som vill aktivera hunden. Beställ senast torsdag 10 december, så hinner presenten fram före julafton.
+> **Kort svar:** Ta reda på hur mycket hunden väger, för nästan allt har en högsta hundvikt. En egen hundsoffa blir använd varje dag, en trappa hjälper en liten eller äldre hund upp i soffan, och ett agilityset passar den som vill aktivera hunden. Beställ senast tisdag 15 december, så hinner presenten fram före julafton.
 
 ## Snabbval: vilken present passar?
 
@@ -113,7 +113,7 @@ Misstänker du att hunden har ätit något farligt, kontakta veterinär eller dj
 
 ## Beställ i god tid
 
-Julafton infaller torsdag 24 december. Beräknad leverans är 3–6 arbetsdagar, så **beställ senast torsdag 10 december.** Då är paketet framme senast fredag 18 december. Det är fri frakt över 499 kr och 30 dagars öppet köp. Hundsoffor, cykelvagnar och agilityset kan behöva monteras, så titta på produktsidan.
+Julafton infaller torsdag 24 december. Beräknad leverans är 3–6 arbetsdagar, så **beställ senast tisdag 15 december.** Då är paketet framme senast onsdag 23 december. Det är fri frakt över 499 kr och 30 dagars öppet köp. Hundsoffor, cykelvagnar och agilityset kan behöva monteras, så titta på produktsidan.
 
 Vill du hålla dig under en summa: [husdjur under 1 000 kr](/under-1000-kr/husdjur) och [hundbäddar och hundsoffor under 1 000 kr](/under-1000-kr/hundbaddar-hundsoffor).
 
@@ -143,7 +143,7 @@ Det beror på hunden. Upphöjda skålar lyfter maten från golvet, men för stor
 
 ### När måste jag beställa för att presenten ska hinna fram till jul?
 
-Senast torsdag 10 december. Beräknad leverans är 3–6 arbetsdagar, så då är paketet framme senast fredag 18 december.
+Senast tisdag 15 december. Beräknad leverans är 3–6 arbetsdagar, så då är paketet framme senast onsdag 23 december.
 
 ### Kan presenten lämnas tillbaka?
 

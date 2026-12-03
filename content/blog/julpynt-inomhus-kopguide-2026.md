@@ -24,7 +24,7 @@ Julpynt inomhus handlar sällan om en enda stor sak. Det är fönsterbänken som
 
 ## Beställ i god tid
 
-Första advent infaller söndagen den 29 november 2026. Beräknad leverans är 3–6 arbetsdagar, så beställ helst senast måndagen den 16 november – då är paketet hemma senast tisdagen den 24 november, även om leveransen tar hela sex arbetsdagar, och du har en hel helg på dig att packa upp och forma grenar. Vill du bara ha allt på plats till fjärde advent (20 december) och julafton (torsdag 24 december) räcker det att beställa senast torsdagen den 10 december. Det är fri frakt över 499 kr och 30 dagars öppet köp.
+Första advent infaller söndagen den 29 november 2026. Beräknad leverans är 3–6 arbetsdagar, så beställ helst senast måndagen den 16 november – då är paketet hemma senast tisdagen den 24 november, även om leveransen tar hela sex arbetsdagar, och du har en hel helg på dig att packa upp och forma grenar. Vill du ha allt på plats till fjärde advent (20 december) räcker det att beställa senast torsdagen den 10 december, och till julafton (torsdag 24 december) senast tisdagen den 15 december. Det är fri frakt över 499 kr och 30 dagars öppet köp.
 
 ## Julpynt inomhus – fem saker att kolla innan du köper
 
@@ -146,7 +146,7 @@ Allt julpynt samlar vi under [Juldekoration](/kategori/juldekoration), och grana
 
 ### När ska jag beställa julpyntet?
 
-Helst senast måndagen den 16 november om allt ska vara på plats till första advent den 29 november. Beräknad leverans är 3–6 arbetsdagar. Till fjärde advent och julafton räcker det att beställa senast torsdagen den 10 december.
+Helst senast måndagen den 16 november om allt ska vara på plats till första advent den 29 november. Beräknad leverans är 3–6 arbetsdagar. Till fjärde advent räcker det att beställa senast torsdagen den 10 december, och till julafton senast tisdagen den 15 december.
 
 ### Ingår batterier?
 

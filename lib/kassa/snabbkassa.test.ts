@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   FRAKT_ID,
+  PLANBOK_SAKNAR_TELEFON,
   PLANBOK_TEXT,
   SNABB_HOJD,
   SNABB_MAX_RADER,
@@ -819,4 +820,87 @@ test("bekräftelsen: Stripes nej efter bekräftelsen ger kassans text (bladet st
     const w = await snabbBekrafta(falsk(l, { bekrafta: async () => ({ status }) }), handelse(APPLE_PAY, l));
     assert.equal(w.gor, "slutfor");
   }
+});
+
+// ── Mobilnumret i Apple Pay och Google Pay (Leonard 2026-12-02) ─────────────
+// Plånbokens nummer går genom samma tolkning som formuläret (kundFranPlanbok →
+// provaKassa → tolkaTelefon). Ett nummer som inte går stoppas i bladet med
+// formulärets besked, och servern frågas inte. Numren är ur PTS serie för
+// fiktiva nummer (070-174 06 05 – 070-174 06 99) eller exemplen i kassan.
+
+/** Bekräftelsen med ett visst nummer i plånboken: utfallet, loggen och numret servern fick. */
+async function medTelefon(phone: string | null | undefined) {
+  const logg: Logg = { steg: [], misslyckat: [] };
+  const deps = falsk(logg);
+  let tillServern: string | null = null;
+  const forbered = deps.forbered;
+  deps.forbered = async (kund) => {
+    tillServern = kund.telefon;
+    return forbered(kund);
+  };
+  const billingDetails = { ...APPLE_PAY.billingDetails, phone };
+  if (phone === undefined) delete (billingDetails as { phone?: unknown }).phone;
+  const u = await snabbBekrafta(deps, handelse({ ...APPLE_PAY, billingDetails }, logg));
+  return { u, logg, tillServern: tillServern as string | null };
+}
+
+test("plånboken: mobilnumret i alla former som Apple Pay och Google Pay ger går igenom, som E.164 till servern", async () => {
+  const fall: [string, string][] = [
+    ["+46 70 174 06 05", "+46701740605"],
+    ["+46701740605", "+46701740605"],
+    ["070-174 06 05", "+46701740605"],
+    ["0701740605", "+46701740605"],
+    ["0046 70 174 06 05", "+46701740605"],
+    // Kontakter på Mac lägger osynliga riktningstecken runt numret.
+    ["\u202D+46 70 174 06 05\u202C", "+46701740605"],
+    // Ett utländskt nummer går, leveransen är ändå i Sverige.
+    ["+47 912 34 567", "+4791234567"],
+  ];
+  for (const [phone, e164] of fall) {
+    const { u, logg, tillServern } = await medTelefon(phone);
+    assert.deepEqual(u, { gor: "slutfor", avsiktId: "pi_123" }, phone);
+    assert.deepEqual(logg.misslyckat, [], phone);
+    assert.equal(tillServern, e164, phone);
+  }
+});
+
+test("plånboken: ett nummer med fel antal siffror stoppas i bladet med formulärets besked, servern frågas inte", async () => {
+  const { u, logg, tillServern } = await medTelefon("+46 70 174 06 0");
+  const text = "Mobilnumret i plånboken går inte att använda. Det fattas en siffra. Ett mobilnummer har tio siffror, som 070 123 45 67. Rätta det i plånboken och försök igen.";
+  assert.deepEqual(u, { gor: "fel", text });
+  assert.deepEqual(logg.misslyckat, [{ reason: "invalid_shipping_address", message: text }]);
+  assert.deepEqual(logg.steg, ["submit"]);
+  assert.equal(tillServern, null);
+  const lang = await medTelefon("070-174 06 055");
+  assert.equal(lang.u.gor, "fel");
+  assert.match(lang.logg.misslyckat[0].message ?? "", /^Mobilnumret i plånboken går inte att använda\. Det är en siffra för mycket\./);
+});
+
+test("plånboken: ett svenskt mobilnummer med fel landsnummer får besked om just det", async () => {
+  const { u, logg } = await medTelefon("+47 70 174 06 05");
+  const text = "Mobilnumret i plånboken går inte att använda. Numret ser ut som ett svenskt mobilnummer med fel landsnummer. Ett svenskt mobilnummer skrivs som 070 123 45 67 eller +46 70 123 45 67. Rätta det i plånboken och försök igen.";
+  assert.deepEqual(u, { gor: "fel", text });
+  assert.deepEqual(logg.steg, ["submit"]);
+  // Beskedet upprepar inte kundens nummer.
+  assert.doesNotMatch(text.replace(/\D/g, ""), /1740605/);
+});
+
+test("plånboken: inget nummer alls ger \"lägg till\", inte \"rätta\"", async () => {
+  for (const phone of [undefined, null, "", "   "]) {
+    const { u, logg, tillServern } = await medTelefon(phone);
+    assert.deepEqual(u, { gor: "fel", text: PLANBOK_SAKNAR_TELEFON }, String(phone));
+    assert.deepEqual(logg.misslyckat, [{ reason: "invalid_shipping_address", message: PLANBOK_SAKNAR_TELEFON }], String(phone));
+    assert.equal(tillServern, null);
+  }
+  assert.match(PLANBOK_SAKNAR_TELEFON, /Lägg till ditt mobilnummer i plånboken/);
+});
+
+test("planbokFel: telefonens besked bara när telefonen är det första felet, och reservtexten när numret är okänt", () => {
+  assert.equal(planbokFel({ telefon: "Det fattas en siffra." }, "070").text, "Mobilnumret i plånboken går inte att använda. Det fattas en siffra. Rätta det i plånboken och försök igen.");
+  assert.equal(planbokFel({ telefon: "Skriv ditt mobilnummer." }, null).text, PLANBOK_SAKNAR_TELEFON);
+  // E-posten kommer före telefonen, som i formuläret.
+  assert.equal(planbokFel({ epost: "x", telefon: "y" }, "070").text, PLANBOK_TEXT.epost);
+  // Serverns nej (forberedFel) vet inte vilket nummer plånboken gav: reservtexten.
+  assert.equal(planbokFel({ telefon: "y" }).text, PLANBOK_TEXT.telefon);
+  assert.equal(forberedFel(400, { fel: { telefon: "y" } }).text, PLANBOK_TEXT.telefon);
 });

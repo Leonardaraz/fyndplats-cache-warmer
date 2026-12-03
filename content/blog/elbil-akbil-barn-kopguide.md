@@ -134,7 +134,7 @@ Transportstyrelsen räknar ett fordon som lekfordon om det inte kan eller får k
 
 ## Beställ, montera och ladda
 
-Beräknad leverans är 3–6 arbetsdagar. Ska fordonet ligga under granen, beställ senast torsdag 10 december. Fordonen kommer i delar och monteras av en vuxen, så gör det några dagar innan, och ladda batteriet fullt före första turen. Första laddningen tar 2–12 timmar beroende på modell.
+Beräknad leverans är 3–6 arbetsdagar. Ska fordonet ligga under granen, beställ senast tisdag 15 december, så är det framme senast onsdag 23 december. Fordonen kommer i delar och monteras av en vuxen, och batteriet ska laddas fullt före första turen, så beställ gärna några dagar tidigare om du vill ha god tid. Första laddningen tar 2–12 timmar beroende på modell.
 
 Förvara fordonet torrt och inomhus på vintern, och ladda batteriet minst en gång i månaden medan det står. Ett batteri som får stå urladdat tappar kapacitet för gott.
 

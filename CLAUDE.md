@@ -284,6 +284,20 @@ mejlet och `/admin/dashboard`. I dag larmar bara ej återhämtade kundvagnar.
 Lagersiffrorna står kvar i statusraden. Lägg inte tillbaka en varning som är
 sann varje dag: ett larm som alltid fyrar lär mottagaren att sluta läsa.
 
+## ☠️ Morgonmejlet skickas inte längre (Leonard 2026-12-02)
+
+Leonard 2026-12-02 om "God morgon"-mejlet (08:00) och motorns morgonkoll
+(05:45): *"vi behöver det inte"*. Cronen `/api/cron/morning-email` är borttagen
+ur `vercel.json`. Rutten, `lib/dashboard-email.ts` och knappen **Skicka
+morgonmail nu** i `/admin/dashboard` står kvar, så mejlet går att få på
+begäran. Mejlets enda varning gällde ej återhämtade kundvagnar, och siffrorna
+står kvar i `/admin/dashboard`. `lib/morgonmejl.test.ts` fäller om cronen kommer
+tillbaka.
+
+Motorns morgonkoll (`/api/cron/order-guard` på `main`) kör fortfarande varje
+morgon men mejlar bara på begäran. Följderna står i motorns
+`docs/claude/39-orderpipelinen.md`.
+
 ## Länkar som bara renderas vid hovring finns inte för Google (2026-09-24)
 
 Mega-menyn renderade bara den hovrade panelen. Googlebot hovrar och klickar
@@ -475,6 +489,185 @@ Ett riktigt Wix-avbrott i produktionen är inte provat med spärren.
 och efter en deploy startar många på en gång. Menyn läser redan en färdig kopia
 (`sidhuvud-meny-production`). Samma sak för katalogen skulle ta bort stormen,
 men det är en större ändring som inte är gjord.
+
+## Katalogens kopia: en ny instans väntar inte på Wix (2026-12-02)
+
+**Mätt 2026-12-02 kl. 20:16 UTC.** En ny instans fick en begäran på
+`/under-1000-kr/nattduksbord` och hämtade hela katalogen innan den kunde rita
+sidan: `[wix] live products loaded: 9210 — 93 sidor på 13.6 s, allt på 33.4 s`.
+Svaret tog 41 s. Sex av sitemapens 368 listsidor svarade inte inom 25 s när de
+hämtades en i taget, som en sökrobot gör. Efter en deploy startar många
+instanser på en gång och gör samma hämtning (stormen ovan), och Google läser
+långsamma svar och fel som ett skäl att hämta färre sidor.
+
+**Regeln (`lib/katalog-kopia.ts`, `hamtaKatalog` i `lib/products.ts`).**
+
+- En hämtning från Wix som blev hel, med försäljningen och färgvalen, sparas
+  som kopia i Vercels Runtime Cache: gzip i bitar om 512 kB med en pekare som
+  bär längd och kontrollsumma, samma teknik som flödenas kopior
+  (`lib/feed/flodeslager.ts`). Sparningen görs efter svaret (`waitUntil`).
+- En ny instans läser kopian först, om den är yngre än två timmar. Varje vara
+  prövas mot de fält listorna läser (`arProdukt`). Katalogens ålder blir
+  kopians, så `getProductsFarska` hämtar om när den är äldre än en timme, och
+  warm-and-ping gör det varje timme och sparar en ny kopia.
+- Hämtar en annan instans redan katalogen (låset `katalog:v1:<deploy>:hamtar`)
+  väntar den nya på den instansens kopia, högst 45 s efter att låset sattes.
+  Faller hämtningen släpps låset, och den som väntar hämtar själv.
+- Nyckeln bär driftsättningen: en ny deploy läser aldrig en katalog som äldre
+  kod byggde. Vercels bygge når samma cache (paketets byggklient), så
+  katalogen som bygget hämtar kan finnas när deployen går ut. Det är inte
+  mätt.
+- Förnyelsen (`farskEllerBehallen`) går alltid till Wix, aldrig till kopian.
+- Kopian kan göra katalogen snabbare, aldrig fel. En kopia som saknar en bit,
+  inte stämmer med kontrollsumman eller är för gammal används inte, och då
+  hämtas katalogen från Wix som förut.
+
+**Så syns det i körloggen.** `[katalog] ny instans: katalogen lästes ur
+kopian (9210 varor, byggd för 12 min sedan, 1,1 s)` när det fungerar,
+`[katalog] kopian sparad: … MB i … delar` efter en hel hämtning, och
+`[katalog] en annan instans hämtar katalogen …; väntar på dess kopia` när
+låset gäller. Prov: `lib/katalog-kopia.test.ts`.
+
+## ☠️ Spårningen: 17TRACK gissade fel transportör och sidan stod tom (order #10313, 2026-12-02)
+
+Leonard 2026-12-02: kunden i order #10313 (VEVOR, skickat från Frankrike) såg
+bara "Registrerat" på /sparning, utan en enda händelse. PostNord, som delar ut
+paketet i Sverige med samma nummer, hade en föravisering sedan 2026-11-28
+(parcelsapp). VEVOR kallade transportören DPD.
+
+**Mätt:** /api/track svarade 202 (väntar) med alla sex fraktbolagens knappar,
+och rutten skrev ingenting i loggen. Ett nummer som 17TRACK avvisar loggas, så
+17TRACK hade godtagit numret: det låg hos en transportör som inte hade paketet.
+
+**Inte mätt:** vilken transportör 17TRACK gissade på. 17TRACK-nyckeln finns
+bara i produktionen (typen sensitive), så 17TRACK gick inte att fråga direkt.
+Rutten loggar det nu (nedan).
+
+17TRACK:s dokumentation (läst 2026-12-02, api.17track.net/en/doc):
+
+- Ett nummer kan ha flera transportörer: `changecarrier` tar `carrier_old`
+  "if you have assigned multiple carriers to a single tracking number", och
+  kvotregeln säger "If the carrier is changed for the same tracking number,
+  registration will still be accepted, and one shipment will be charged". Att
+  en ny registrering hos PostNord blir en rad till bredvid gissningen är vår
+  läsning av det, inte prövat. Blir den inte det säger loggraden nedan vilken
+  transportör numret ligger hos, och då är `changecarrier` nästa steg.
+- `gettrackinfo` utan `carrier` svarar med en rad per registrering. Rutten
+  läste bara den första.
+- En transportör som skickas med kan 17TRACK "rätta" till sin egen ("the
+  system will correct it and returned the right one").
+
+Ändringen:
+
+- **14 siffror som börjar på 10 är en PostNord-form**, i `lib/track17.ts` och
+  i `POSTNORD_NUMMER` i `lib/carrier-mask.ts` (provet fäller om de glider
+  isär). Ett riktigt paket bakom mönstret, medvetet smalt som de andra.
+  /sparning visar då bara PostNords knapp medan paketet väntar.
+- **PostNords former registreras hos PostNord i första försöket**
+  (`registerWith17Track`), vid fulfillment och i /api/track. Förut bara när
+  17TRACK inte kände igen numret alls. Avvisar 17TRACK PostNord provas
+  17TRACK:s egen gissning som förut. Formerna är S10 från Sverige, 07, 13 och
+  10; för de tre första blev det PostNord redan förut.
+- **`gettrackinfo` lägger raden med flest händelser först** (`bastForst` i
+  `lib/track17-registreringar.ts`), så resten av rutten, som läser
+  `accepted[0]`, ser den.
+- **För PostNords former hämtas PostNords rad uttryckligen** (`gettrackinfo`
+  med `carrier` 19241, `medPostNord`) innan något registreras, och igen efter
+  registreringen. Den läggs in bland de andra raderna (`sammanfoga`), så ingen
+  rad försvinner.
+- **Loggen:** ett väntande svar skriver vilka transportörer 17TRACK har numret
+  hos (`[track] <nummer>: väntar på händelser; 17TRACK har numret hos …`), och
+  registreringen skriver när 17TRACK byter transportören vi bad om (`bad om
+  transportör 19241, 17TRACK valde …`).
+
+Kostnad: ett paket som redan låg hos fel transportör får en registrering till
+hos PostNord, en kvot en gång. Den felaktiga registreringen ligger kvar. Den har
+inga händelser och ger inga mejl, och leveransmejlen spärras per nummer och
+status (`lib/delivery-dedup.ts`).
+
+Proven: `lib/track17-registreringar.test.ts` (14: valet av rad,
+sammanslagningen, registreringen mot en fejkad 17TRACK och rutten),
+`lib/track17-carrier.test.ts` och `lib/carrier-mask.test.ts`. Fyra avsiktliga
+fel (formen bort ur ena listan, ur den andra, PostNord inte först, ingen
+sortering) fäller proven.
+
+**Inte provat mot riktiga 17TRACK:** förhandsbyggena har ingen 17TRACK-nyckel.
+Kvittot är order #10313 på www efter deployen: /api/track ska svara 200 med
+PostNords händelser, eller 202 med en loggrad som säger vilka transportörer
+17TRACK har numret hos. Har 17TRACK numret hos PostNord men ändå inga händelser
+ligger felet i 17TRACK:s hämtning från PostNord, och då hjälper inte detta.
+
+### ☠️ Och ett GLS-paket registrerades som PPL (VEVOR #10340, auditen 2026-12-02)
+
+Leonard bad om en audit av de senaste VEVOR-ordrarna. De tre nyaste var inte
+skickade, så de sju senaste skickade provades på www /api/track: sex visade
+händelser och #10322 (UPS) svarade 202 utan en enda (numret har rätt
+kontrollsiffra; vad 17TRACK har syns i loggraden ovan efter deployen).
+
+Under auditen syntes felet i loggen: GLS-paketet i #10340, 11 siffror,
+registrerades vid utskicket som **PPL CZ** (`[track17] register …:
+registrerad med carrier-hint PPL CZ`). 17TRACK kände inte igen numret, och
+formgissningen sa då PPL för alla 11 siffror (nu smalare, se nästa avsnitt).
+Det stod GLS i Wix hela tiden.
+/sparning visade ändå rätt, för GLS egen spårning tar över (lib/gls-source),
+men 17TRACK följde PPL, så leveransmejlen hade aldrig kommit.
+
+Ändringen:
+
+- **Budet i Wix går före formen** (`hintForBud` i `lib/track17.ts`). När
+  17TRACK inte känner igen numret registreras det hos budets transportör:
+  GLS 100005, PPL 100176, DPD 100007, UPS 100002, PostNord 19241. Nycklarna
+  står i 17TRACK:s officiella lista (apicarrier.all.json, läst 2026-12-02).
+  DHL har flera nycklar och lämnas åt 17TRACK. Känner 17TRACK igen numret rör
+  budet ingenting, och PostNords former går fortfarande först till PostNord.
+- **Webhooken skickar med budet** vid utskicket: fulfillment-vägen tar budet
+  på den sändning som bär numret (`budForNummer`), order_shipped-vägen
+  `built.bud`.
+- **GLS bekräftad på /sparning registreras hos GLS.** Hittar GLS egen
+  spårning paketet (numret och mottagarens postnummer) men 17TRACK har det hos
+  någon annan, registreras GLS efter svaret (`registerHosBud` i `after()`). Det
+  rättar nummer som redan ligger fel, som #10340.
+- Följden: GLS-paket som 17TRACK inte känner igen, också med 12 siffror (som
+  förut inte fick någon hint alls), registreras nu hos GLS och får
+  leveransmejlen som andra paket.
+
+Proven: `lib/track17-bud.test.ts` (10). Fyra avsiktliga fel (budet efter
+formen, webhooken utan bud, ingen GLS-registrering på /sparning, fel
+GLS-nyckel) fäller proven.
+
+**Kvittot efter deployen:** en fråga på /sparning om #10340 ska ge loggraden
+`registrerad hos GLS (100005), bekräftad av transportörens egen spårning`.
+
+### ☠️ Formgissningen för 11 siffror var fel 12 gånger av 14 (sista auditen 2026-12-02)
+
+Budet i Wix räcker inte ensamt. /api/track registrerar numret på nytt vid
+varje fråga utan händelser, och då utan bud: 17TRACK svarar -18019903 för ett
+nummer det inte känner igen, också när det redan är registrerat, och då
+gissar formen. Med det gamla mönstret (alla 11 siffror = PPL) hade varje
+sådan fråga om ett GLS-paket lagt till en PPL-registrering.
+
+Butikens 362 spårningsnummer (FyndplatsSparning, läst 2026-12-02) med budet
+i Wix: av 14 elvasiffriga var sex GLS (alla börjar på 90), sex AliExpress
+(alla på 31) och två PPL (båda på 21). Mönstren är nu smala:
+
+| Form | Gissning |
+|---|---|
+| 11 siffror, `^90` | GLS (100005) |
+| 11 siffror, `^21` | PPL CZ (100176) |
+| övriga 11 siffror | ingen (AliExpress-källan täcker `^31`) |
+
+Samma läsning visade att `^10\d{12}` (PostNord) bara bär två nummer, båda
+VEVOR med budet DPD i Wix: #10313 och det ena paketet i #10303. Båda svarade
+202 utan händelser före deployen.
+
+Rättat i samma pass: morgonmejlets sidfot sa fortfarande "Detta mejl skickas
+varje morgon" (nu "Skickat på begäran från /admin/dashboard.", och
+"daglig sammanfattning" heter "sammanfattning av senaste dygnet"), med prov i
+`lib/morgonmejl.test.ts`.
+
+**Inte utrett:** #10322 (UPS) och det andra paketet i #10303 (DPD, `^01`)
+svarar 202 utan händelser, med giltiga nummer. Loggraden "17TRACK har numret
+hos …" efter deployen visar vilken transportör 17TRACK har dem hos.
 
 ## Grannlänkar och korta stycken: Semrush-kategorin AI Search (2026-11-11)
 
@@ -1529,6 +1722,45 @@ utan indrag (−1,4 MB) och inga extrabilder (−5 MB) gav 9,30 MB med 6 818 var
 (2026-10-28). **Sedan 2026-10-28 strömmas båda Prisjakt-rutternas svar**
 (`lib/feed/prisjakt-svar.ts`, bitar om 64 kB utan Content-Length), så gränsen är
 20 MB. Över 19 MB loggar rutterna en varning.
+
+## Search Console 2026-12-02: sitemapen, robots.txt och två guideadresser
+
+Leonard skickade sex exporter ur Search Console (täckning, genomsökt men inte
+indexerad, Merchant listings, webb, bild och AI-funktioner) och bad om
+ordentliga lösningar på det som behövde fixas.
+
+- ☠️ **Sitemapen förnyades aldrig.** `app/sitemap.ts` hade `revalidate =
+  3600`, men den nyaste ändringen i `/sitemap.xml` var 03:18 samma morgon,
+  CDN:en svarade HIT med 14 timmars ålder (flödesvärmningen loggade `HIT
+  50425 s`), och 80 varor som låg ute saknades. Rutter med egen GET och
+  `revalidate` förnyas som de ska (llms.txt och sökindexet var minuter gamla
+  samma kväll). Sitemapen är därför `app/sitemap.xml/route.ts`, med XML:en i
+  Nexts egen form (`lib/sitemap-xml.ts`, provet jämför tecken för tecken med
+  Nexts `resolveSitemap`). `app/sitemap.ts` får inte komma tillbaka.
+  ☠️ Byggets tabell bevisar inget: den gamla sitemapen stod som `○ /sitemap.xml
+  10m 1y` och svarade ändå HIT med 15 timmars ålder. Beviset är att
+  `/api/search-index`, en rutt av samma slag, svarade STALE efter sin timme och
+  var 16 s gammal vid nästa hämtning (www 2026-12-02 21:58). Storleken spärrar
+  inte: sitemapen är 1,9 MB och sökindexet 2,6 MB, medan flödena som route-ISR
+  aldrig byggde om var 10–19 MB.
+- **Medlemsprisets adress är stängd i robots.txt.** Produktsidans HTML bär
+  `/api/medlem/priser?p=…` som text i ett skript, så Google hämtade en adress
+  per produkt. Den svarar 200 med `{"medlemspris":false,"skal":"utloggad"}`,
+  och 71 av de 1 000 adresserna i "Genomsökt – inte indexerad" var sådana.
+  `Disallow: /api/medlem/` (`app/robots.ts`). Stäng aldrig hela `/api/`:
+  bildsitemapen och `/api/lista` ligger där.
+- **Två gamla guideadresser går i ett steg till rätt sida.**
+  `/basta-i-test/nattlampor-och-projektorer` (21 klick på tre månader) går till
+  stjärnprojektorguiden och `/basta-i-test/koksredskap` till
+  `/kategori/koksredskap-tillbehor`, båda med sin `/kopguider/`-adress. Förut
+  gick de 308 → 307 → `/butik`. Laddare och kablar står kvar: butiken har inga.
+- **Det som ser värre ut än det är.** I stickprovet av "Genomsökt – inte
+  indexerad" var 40 av 1 000 produktsidor; resten var JavaScript-filer (688,
+  ny adress vid varje deploy genom `?dpl=`), typsnitt och bilder (141),
+  medlemspriset (71), favicon (31), delningsbilder (18) och `/api/lista` (11).
+  Merchant listings varningar (24 och 65 objekt) är gamla läsningar: 40
+  slumpvalda produktsidor bar alla fält. Av 1 785 sidor med visningar svarade
+  bara två 404.
 
 ## Flödena och sitemapen hålls färska, och Semrush-rättelserna (Leonard 2026-11-11)
 
@@ -4961,6 +5193,137 @@ stod kvar under en rättad adress.
 Inte provat: DNS-frågan mot riktiga domäner i produktionen (beslutet är prövat
 med låtsassvar), och kassan i Safari.
 
+## ☠️ Kassan nekar mobilnummer med fel antal siffror (Leonard 2026-12-02)
+
+En kund skrev ett mobilnummer med en siffra för lite, och kassan tog emot det:
+ordern fick +46 och åtta siffror, och transportören kunde inte avisera till
+det. Kassan tog förr emot +46 följt av 7–10 siffror.
+
+- Ett svenskt mobilnummer (070, 072, 073, 076, 078, 079) har alltid tio
+  siffror, nio efter +46. Fel antal ger texten "Det fattas en siffra. Ett
+  mobilnummer har tio siffror, som 070 123 45 67." (två och tre i ord, fler som
+  "Numret är för kort."), och samma sak för siffror för mycket (`tolkaTelefon`
+  och `telefonFelText` i `lib/kassa/formular.ts`).
+- Felet visas när kunden lämnar fältet, som e-posten, och på servern
+  (`provaKassa`) i både formuläret och plånboken. Plånbokens text säger "Lägg
+  till eller rätta det".
+- Bara det som säkert är fel nekas. Ett mobilnummer utan nollan ("70 123 45
+  67") och med landsnumret utan plus ("46 70 123 45 67") tas emot, liksom
+  tankstreck och snedstreck i numret ("070–123 45 67", vanligt när numret
+  klistras in ur ett dokument).
+- Ett felaktigt nummer sparas inte på korgen (`/api/kassa/kontakt`).
+
+### ☠️ Nummerplanen är libphonenumbers (sista auditen samma kväll)
+
+Leonard: "gör en sista djup audit … kolla hur proffsiga sidor har". De stora
+kassorna (och Android) prövar nummer med Googles libphonenumber. Auditen körde
+vår tolkning mot libphonenumber-js 1.13.17 på 5 400 inmatningar och 20 000
+slumpade svenska nummer, och hittade sex hål:
+
+- **078 är mobil.** PTS har flyttat 078-serien till mobiltelefoni (start hösten
+  2026). Kassan kände bara 070, 072, 073, 076 och 079, så ett 078-nummer med
+  fel antal siffror gick igenom som ett fast nummer: kundens fel, i den nya
+  serien.
+- **Felskrivningar blev utländska nummer.** "0070 …" (en nolla för mycket, 00 är
+  utlandsprefixet) blev +7 …, "+47 70 …" och "+45 70 …" (fel landsnummer) och
+  "+070 …" (plus framför nollan) togs emot. Nu prövas Danmark och Norge (åtta
+  siffror), Ryssland och Kazakstan (tio) och Nordamerika (tio) mot landets
+  längd, och ett plus framför en nolla läses som ett svenskt nummer (ingen
+  landskod börjar på 0).
+- **Nummer ur Kontakter nekades.** Kontakter på Mac lägger de osynliga tecknen
+  U+202D och U+202C runt ett kopierat nummer: numret såg rätt ut men nekades.
+  Osynliga tecken (`\p{Cf}`) räknas nu bort.
+- **Arabiska, persiska och breda siffror nekades.** De blir 0–9 (NFKC och
+  Unicodes sifferserier).
+- **"46 123 45 67" kan vara Lund.** Landsnumret utan plus tas bara emot framför
+  ett mobilnummer med minst åtta siffror efter 46; kortare kan vara ett nummer
+  i Lund (046) utan nollan, och det gissar kassan inte.
+- **Fasta nummer och övriga 07-serier.** Fasta nummer prövas mot riktnumrets
+  egna längder (libphonenumbers mönster, ur metadatan maskinellt), 074, 075 och
+  077 har tio siffror som mobilnumren, och 071 (maskiner) tas inte emot. 010 och
+  020 tas emot; betalnummer (09…) och röstbrevlådor är inga kontaktnummer.
+
+Dessutom: ord runt numret ("Mobil: 070 …", "tel:+46 …") räknas bort som i
+libphonenumber, och bara mobilnummer skrivs om på blur ("0771-23 45 67" står
+kvar). Efter rättelsen ger 20 000 slumpade svenska nummer med nolla eller +46
+exakt samma svar som libphonenumber. Skillnaderna som är kvar är val: fasta
+nummer utan nollan och korta "46 …" nekas (libphonenumber gissar), och "+070 …"
+tas emot (libphonenumber nekar).
+
+Baymards riktlinjer som kassan redan följde: förklara varför numret behövs
+("Transportören aviserar dit."), pröva när kunden lämnar fältet och inte medan
+hen skriver, släck felet när det är rättat, visa en bock när fältet är rätt,
+`type="tel"` och `autocomplete="tel"`, ingen `maxlength` som kapar ett inklistrat
+nummer.
+
+- Mätt i Chromium som iPhone 13 mot förhandsbygget: en siffra för lite och en
+  för mycket ger rätt text och `aria-invalid`, felet släcks medan kunden
+  skriver, rätt nummer får bocken och skrivs "070 123 45 67", fast nummer och
+  tomt fält som förut, inga fel i sidan.
+
+Prov: `lib/kassa/telefon.test.ts`.
+
+### Varje fel får sitt eget besked, och plånboken säger vad som är fel (samma kväll)
+
+Leonard: "gör det super tydligt som proffsigaste sidorna i världen har … Kolla
+att allt funkar med google pay och apple pay med!". Förebilderna:
+
+- **Baymard, adaptiva felmeddelanden:** 98 % av de stora butikerna ger samma
+  text för alla fel, fast butiken vet vilket det är. Kassan gav "Skriv det som
+  070 123 45 67." för allt utom fel antal siffror.
+- **GOV.UK:s mönster för telefonnummer:** en hjälptext som säger hur ett
+  utländskt nummer skrivs, ett eget besked per fel, och numret skrivs inte om
+  med landsnummer (det förvirrar).
+- **E-postens "Menade du …?"** (`epostForslag`), som kassan redan har.
+
+Vilka nummer som tas emot är oförändrat. Differentialproven mot libphonenumber
+ger samma siffror som efter auditen. Det nya är beskedet:
+
+- `tolkaTelefon` säger varför (`skal`). Svenskt 07-nummer med fel antal siffror
+  (`kort`/`lang`, som förut), bokstäver (`tecken`), varken 0, + eller 00 först
+  (`prefix`), 00 framför ett mobilnummer (`nolla`), en 07-serie som inte finns
+  (`ej07`), betalnummer 0900/0939/0944/099 (`betal`), fel längd för ett svenskt
+  nummer (`fast`) och ett utländskt nummer som inte kan finnas (`utland`).
+  Bara "+46" eller "07" är `kort`, inte ett fel riktnummer. Tomt är `saknas`
+  som förut.
+- `telefonFelText` ger ett besked per fel. Norge, Danmark, Nordamerika samt
+  Ryssland och Kazakstan får landets namn, längd och ett exempel ("Ett nummer i
+  Norge har åtta siffror efter +47, som +47 912 34 567."). Rätt längd med fel
+  första siffra får just det besked ("kan inte börja med 1 efter +47"). Ett
+  svenskt mobilnummer bakom fel landsnummer ("+47 70 …", "+4 70 …") får "Numret
+  ser ut som ett svenskt mobilnummer med fel landsnummer." Beskeden upprepar
+  aldrig kundens nummer, bara exemplen.
+- `telefonForslag` ger "Menade du 070 123 45 67?" bara när siffrorna säkert är
+  ett svenskt mobilnummer (`utland` och `nolla`). Knappen står på felets rad
+  som e-postens förslag, och ett tryck rättar numret och släcker felet.
+  Bredvid förslaget står felet utan meningen "Ett mobilnummer skrivs som …"
+  (`telefonFelUtanForm`, som `epostFelUtanForslag`): förslaget visar formen.
+  Förslaget räknas ur felet i `kassa.tsx` (inget eget tillstånd): felet släcks
+  när kunden skriver, så förslaget gäller alltid numret i fältet.
+- Hjälptexten `TELEFON_HJALP` står fast: "Transportören aviserar dit. Utländskt
+  nummer: börja med landsnumret, som +47." Prövat och förkastat: en text som
+  bytte vid blur ("Nummer i Norge (+47).") visade fel land medan kunden rättade
+  numret, och när den blev kortare flyttade allt under fältet just när kunden
+  tryckte där (ett tryck på knappen nedanför kan då missa). Beskeden är ungefär
+  lika långa som hjälptexten, så raden byter inte höjd när felet kommer.
+- **Plånboken (Apple Pay och Google Pay).** Numret ur plånboken
+  (`billingDetails.phone`) går genom samma `tolkaTelefon`
+  (`kundFranPlanbok` → `provaKassa`). `planbokFel(fel, planbokensTelefon)` ger
+  nu formulärets besked: "Mobilnumret i plånboken går inte att använda. Det
+  fattas en siffra. … Rätta det i plånboken och försök igen." Saknas numret:
+  `PLANBOK_SAKNAR_TELEFON` ("Lägg till ditt mobilnummer i plånboken"). Serverns
+  nej (`forberedFel`) vet inte vilket nummer plånboken gav och får reservtexten
+  `PLANBOK_TEXT.telefon` som förut. Beskedet når både bladet (`paymentFailed`)
+  och raden under knapparna.
+- Apple Pay och Google Pay går inte att öppna i en webbläsare utan plånbok
+  (Chromium i provmiljön). Kvittot är proven genom den riktiga `snabbBekrafta`
+  med falska Stripe-beroenden: sju former av numret går igenom som E.164 till
+  servern, och fel antal siffror, fel landsnummer och inget nummer stoppas i
+  bladet innan servern frågas.
+
+Prov: `lib/kassa/telefon.test.ts` och `lib/kassa/snabbkassa.test.ts`
+(plånboken). Proven fäller den förra koden.
+
 ## Prissidorna: Visa fler och miniatyrer (2026-11-18)
 
 Leonard om /under-500-kr och /under-1000-kr: "det borde finnas visa mera knapp
@@ -5168,8 +5531,15 @@ var och en. Det är den guide som syns i Googles AI-översikter, så innehållet
 kortat men inte bytt.
 
 - ☠️ **Datumen åldras.** Julklapps-, hund- och julgransguiden säger "beställ
-  senast torsdag 10 december" (3–6 arbetsdagar, framme senast fredag 18
-  december), och julgranen också "senast torsdag 3 december" till lucia.
+  senast tisdag 15 december" (3–6 arbetsdagar, framme senast onsdag 23
+  december), och julgranen också "senast torsdag 3 december" till lucia och
+  "senast torsdag 10 december" till fjärde advent (söndag 20 december).
+  Datumet var torsdag 10 december till 2026-12-03, då Leonard flyttade det
+  till den 15:e: butikens eget leveransdatum (`lib/leveransdatum.ts`) visar
+  "fre 18 – ons 23 december" för en beställning den 15:e, och först från den
+  16:e når intervallet julafton. Samma datum i inomhus-, utomhus-, elbils- och
+  elkaminguiden. Fjärde advent står kvar på den 10:e, för den hinns inte med
+  den 15:e.
   Efter jul behöver de tre nya datum, eller ett stycke utan datum. Samma sak
   gäller elkaminguiden (se "Köpguiden om elkaminer" nedan).
 - ☠️ **Inga lagersiffror eller antal varor i texten** ("Just nu har vi 144
@@ -5224,7 +5594,7 @@ siffran i ett dragigt hus.
 **Bilderna** ritas av `tools/bloggbild/elkamin.json`: omslaget, snabbvalet,
 djupet från väggen (8,3, 22 och 30 cm) och lågan.
 
-- ☠️ **Datumet åldras:** "beställ senast torsdag 10 december" står i guiden,
+- ☠️ **Datumet åldras:** "beställ senast tisdag 15 december" står i guiden,
   som i julklapps-, hund- och julgransguiden. Efter jul behöver den ett nytt
   datum eller ett stycke utan datum. Provet fäller när raden försvinner, så
   att bytet blir ett medvetet val.

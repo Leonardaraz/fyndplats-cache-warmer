@@ -3,7 +3,7 @@
 // Datalagret för det programmatiska SEO-ramverket. Löser config (types/interests)
 // + LIVE-katalogen (getProducts/getCollections, redan promise-cachade) till
 // render-färdiga vy-modeller, OCH bestämmer vilka URL:er som är giltiga (quality-
-// guards). app/sitemap.ts → lib/site-urls.ts hämtar URL-listan härifrån, så
+// guards). app/sitemap.xml/route.ts → lib/site-urls.ts hämtar URL-listan härifrån, så
 // sitemap, IndexNow och sidorna kan aldrig drifta isär.
 //
 // EN SANNINGSKÄLLA FÖR GILTIGHET: varje mönster har en ren "core"-byggare

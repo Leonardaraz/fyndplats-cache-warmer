@@ -44,7 +44,18 @@ test("DPD Polska: 14 siffror som börjar på 13 → PostNord Sweden (19241)", ()
   assert.equal(detect17TrackCarrier("131234567890123"), null); // 15 siffror
 });
 
-test("PPL: 11 siffror → PPL CZ (100176)", () => {
+test("11 siffror: GLS på 90, PPL på 21, resten ingen gissning (butikens 14 nummer 2026-12-02)", () => {
+  // Sex GLS-nummer började på 90, två PPL-nummer på 21 och sex AliExpress-
+  // nummer på 31. Förut blev alla 11 siffror PPL, och GLS-paketet i order
+  // #10340 registrerades hos fel transportör. Påhittade nummer.
+  assert.deepEqual(detect17TrackCarrier("90123456789"), { key: 100005, name: "GLS" });
+  assert.deepEqual(detect17TrackCarrier("21012345678"), { key: 100176, name: "PPL CZ" });
+  for (const nummer of ["31234567890", "12345678901", "40123456789", "9012345678", "901234567890"]) {
+    assert.equal(detect17TrackCarrier(nummer), null, nummer);
+  }
+});
+
+test("PPL: 11 siffror som börjar på 21 → PPL CZ (100176)", () => {
   // Ett riktigt VEVOR-paket med PPL (2026-11-07) som 17TRACK inte kunde
   // registrera utan carrier. Påhittat nummer.
   assert.deepEqual(detect17TrackCarrier("21012345678"), { key: 100176, name: "PPL CZ" });
@@ -56,4 +67,18 @@ test("PPL: 11 siffror → PPL CZ (100176)", () => {
   assert.equal(detect17TrackCarrier("01497067378460")?.key, 100007);
   assert.equal(detect17TrackCarrier("07084026870677")?.key, 19241);
   assert.equal(detect17TrackCarrier("13123456789012")?.key, 19241);
+});
+
+test("VEVOR från Frankrike: 14 siffror som börjar på 10 → PostNord Sweden (19241)", () => {
+  // Order #10313 (2026-11-28): PostNord delar ut paketet med samma nummer och
+  // hade en föravisering, men 17TRACK gissade på en annan transportör och
+  // /sparning stod tom (Leonard 2026-12-02). Påhittat nummer.
+  assert.deepEqual(detect17TrackCarrier("10123456789012"), { key: 19241, name: "PostNord Sweden" });
+  assert.equal(detect17TrackCarrier("1012345678901"), null); // 13 siffror
+  assert.equal(detect17TrackCarrier("101234567890123"), null); // 15 siffror
+  assert.equal(detect17TrackCarrier("1012345678901A"), null);
+  // Grannarna med 14 siffror är oförändrade.
+  assert.equal(detect17TrackCarrier("11123456789012"), null);
+  assert.equal(detect17TrackCarrier("12123456789012"), null);
+  assert.equal(detect17TrackCarrier("01497067378460")?.key, 100007);
 });
