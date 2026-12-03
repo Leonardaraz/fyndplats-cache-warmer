@@ -1,0 +1,84 @@
+{
+  "93f50161": {
+    "productId": "93f50161-bded-418a-b8ec-e14422156780",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "83cf33f1": {
+    "productId": "83cf33f1-fc97-4ed6-88d9-8791e4fe300d",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "9c4bb068": {
+    "productId": "9c4bb068-cd9e-4320-a016-2867c6c71c40",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-165quxw",
+        "betyg": 5,
+        "datum": "2026-10-22",
+        "foton": 0,
+        "text": "I have bought several brands of clamps over the years. These are the most robust for the price point. Smooth working mechanism and solid clamping pressure. I have yet to be disappointed with a Vevor product."
+      },
+      {
+        "id": "gen-1vl44xm",
+        "betyg": 5,
+        "datum": "2026-09-30",
+        "foton": 0,
+        "text": "I use these clamps often. They are good quality and release easily. I wish that there was an attachment for clamping corners."
+      },
+      {
+        "id": "gen-d5ympl",
+        "betyg": 5,
+        "datum": "2026-09-07",
+        "foton": 0,
+        "text": "insanely strong, durable, smooth & easy to use. very affordable price.Ii put them on an 8 foot wide x 30\" deep x 37\" high garage work table & they've been nothing short of spectacular!"
+      }
+    ]
+  },
+  "e36641b1": {
+    "productId": "e36641b1-3ceb-4676-82d5-27777b2d50c9",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "be4c89af": {
+    "productId": "be4c89af-a54a-4626-9f44-d096b653178a",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-9sp3mc",
+        "betyg": 5,
+        "datum": "2026-10-14",
+        "foton": 0,
+        "text": "Great quality even came with maintenance instructions"
+      },
+      {
+        "id": "gen-1tehvgz",
+        "betyg": 5,
+        "datum": "2026-09-28",
+        "foton": 0,
+        "text": "I been looking for ratchet wrench set and finally found them and loving these sets"
+      }
+    ]
+  }
+}
