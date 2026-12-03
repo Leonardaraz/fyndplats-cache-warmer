@@ -1,0 +1,76 @@
+{
+  "2a8b0a41": {
+    "productId": "2a8b0a41-b32e-4b9d-8051-3cf61de6fa97",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-mpckdy",
+        "betyg": 5,
+        "datum": "2026-10-20",
+        "foton": 0,
+        "text": "Super Teil zum fairen Preis. Fingerabdruck wird ordentlich und zuverlässig erkannt."
+      },
+      {
+        "id": "gen-qs7d0m",
+        "betyg": 4,
+        "datum": "2026-10-14",
+        "foton": 0,
+        "text": "Für den Gebrauch sehr zu empfehlen. Gute Handhabung."
+      }
+    ]
+  },
+  "f6cfdce3": {
+    "productId": "f6cfdce3-3538-47b1-aeeb-aaa54228c958",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "f0728077": {
+    "productId": "f0728077-3104-49da-b39b-795e7a95305f",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-z9jp9c",
+        "betyg": 5,
+        "datum": "2026-10-26",
+        "foton": 0,
+        "text": "Der Wagenheber für 20 Tonnen macht genau was er muss!"
+      },
+      {
+        "id": "gen-wtlrsy",
+        "betyg": 4,
+        "datum": "2026-03-03",
+        "foton": 0,
+        "text": "Utilisé 2 fois pour réparer un pneu AR d'un tracteur agricole - fonctionne bien avec l'alimentation pneumatique - évite de se coucher sous la machine pour actionner le cric et avec moins d'effort conforme au descriptif - pas encore utilisé à pleine charge de 20T"
+      }
+    ]
+  },
+  "dc627db0": {
+    "productId": "dc627db0-9015-45ad-91b4-ccb42415c4ae",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1nq7ycp",
+        "betyg": 5,
+        "datum": "2026-10-17",
+        "foton": 0,
+        "text": "Il est bien mais je pensais faire une presse pour des boîtes conservés mais le diamètre est plus gros avec le bouton pour relâcher"
+      }
+    ]
+  }
+}
