@@ -1,0 +1,2 @@
+dd809915	5	samma foto som position 3 i en något annan beskärning (bildkoll_fore.py rakt 0,015, och diffbild.py normera ger 6,9 av 255 med tunna konturer och rutor med lika förhållande), och husregeln kräver olika foton; fem foton återstår
+c5ff3a9d	6	spegelvänd kopia av position 4 (diffbild.py spegla ger 0,0 av 255 utan förskjutning), och husregeln kräver olika foton; fem foton återstår

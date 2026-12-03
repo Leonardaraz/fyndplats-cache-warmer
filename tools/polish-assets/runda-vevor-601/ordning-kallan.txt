@@ -1,0 +1,5 @@
+346e7005	position 3 är ett vanligt foto (fyra stolpbaser sedda snett uppifrån med fästmaterialet i rader under på vit botten), inte en måttbild
+fc8895be	position 3 är ett vanligt foto (diskhon sedd rakt framifrån med öppen låda på vit botten och ett tillbehörskit med skruvar och slangar nere till höger), inte en måttbild
+10a21a12	position 3 är ett vanligt foto (plattvibratorn sedd snett framifrån med handtaget åt vänster på vit botten), inte en måttbild
+dd809915	position 3 är ett vanligt foto (svetsbordet sett snett framifrån från vänster med sidopanel, krokstång och hyllplan på vit botten), inte en måttbild
+c5ff3a9d	position 3 är ett vanligt foto (två hopvikta röda svetsgardiner och ett knippe svarta buntband på vit botten), inte en måttbild
