@@ -1,0 +1,113 @@
+{
+  "7185f2d4": {
+    "productId": "7185f2d4-bd93-43b6-8a79-1a8933652e21",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-z88an6",
+        "betyg": 5,
+        "datum": "2026-09-26",
+        "foton": 0,
+        "text": "ZEER tevreden met deze hydraulische rolkrik"
+      },
+      {
+        "id": "gen-mow76x",
+        "betyg": 4,
+        "datum": "2026-10-18",
+        "foton": 0,
+        "text": "Voor zijn prijs is dit topmateriaal"
+      },
+      {
+        "id": "gen-y9in09",
+        "betyg": 4,
+        "datum": "2026-08-03",
+        "foton": 0,
+        "text": "Good quality light weight jack"
+      }
+    ]
+  },
+  "f3178f60": {
+    "productId": "f3178f60-b805-4244-9dc1-5c30db83a7a8",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "87979cd5": {
+    "productId": "87979cd5-66ad-426f-9063-2debf123010f",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-31noxz",
+        "betyg": 5,
+        "datum": "2026-09-14",
+        "foton": 0,
+        "text": "Received my parcel after 3 days. Easy to install, very clear instructions. Sturdy machine, happy to add to my home gym"
+      },
+      {
+        "id": "gen-1fr39kp",
+        "betyg": 5,
+        "datum": "2026-07-13",
+        "foton": 0,
+        "text": "Funcionamiento idóneo, con gran versatilidad. Perfecto para un gimnasio en casa, te da un plus a un precio muy competitivo"
+      },
+      {
+        "id": "gen-1sromdq",
+        "betyg": 4,
+        "datum": "2026-08-30",
+        "foton": 0,
+        "text": "Ottimo prodotto.....ben fatto,do le 4 stelle xche x i femorali un po difficile....consiglio il modello base che costa meno"
+      }
+    ]
+  },
+  "bc6c4987": {
+    "productId": "bc6c4987-bc62-4fb5-99d6-fcd0e93b4cac",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "7539831a": {
+    "productId": "7539831a-526d-4c2b-bbcc-f73024a01a3f",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-kk9150",
+        "betyg": 5,
+        "datum": "2026-10-13",
+        "foton": 0,
+        "text": "Foarte bun o sa fie la vara la carat bagaje pe plaja. Excelenta achizitie"
+      },
+      {
+        "id": "gen-e7b9xa",
+        "betyg": 5,
+        "datum": "2026-09-15",
+        "foton": 0,
+        "text": "Worked great for carrying our loads back and forth to the beach. So easy to push with the tires. Great purchase we are very happy with it!"
+      },
+      {
+        "id": "gen-1ncdfx2",
+        "betyg": 5,
+        "datum": "2026-09-12",
+        "foton": 0,
+        "text": "Might wish I would have sprung for the actual cart but this folds well and fits perfectly in my trunk"
+      }
+    ]
+  }
+}
