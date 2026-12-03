@@ -1,0 +1,5 @@
+72476fde	position 3 är ett vanligt foto (den öppna väskan rakt framifrån på vit botten; position 4 är samma foto och struken), inte en måttbild
+827428a1	position 3 är ett vanligt foto (en bild med engelsk text om stålet, bordet i ett grått rum med tre detaljbilder), inte en måttbild
+d890429f	position 3 är ett vanligt foto (satsen med pallbockarna, domkraften och handtaget utlagda), inte en måttbild
+40fa51da	position 3 är ett vanligt foto (paret med spikskydd och band utlagda; position 4 är samma foto och struken), inte en måttbild
+6a2376b5	position 3 är ett vanligt foto (skåpet med dörren öppen och guldtackor, en krona och en klocka inuti), inte en måttbild

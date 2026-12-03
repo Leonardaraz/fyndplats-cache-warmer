@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py testsatsens, bordets, domkraftens, klätterspikarnas och skåpets mått står som tal ur källan, och sidorna skriver inga axelord för produktmåtten (källan skriver inte vilket mått som är längd, bredd och höjd, utom bordets rad med L, B och H); bordets bakstänkskydd och bendiameter, domkraftens handtagslängd och skåpets inre mått och hyllmått är egna mått med eget namn i källan
