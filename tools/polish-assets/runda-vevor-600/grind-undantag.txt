@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py byggaren hittar ingen måttrad med axelbokstäver för borrhålsmätaren och diskbänken: borrhålsmätarens innerlådemått 370 × 145 × 60 mm och diskbänkens produktmått 1200 × 500 × 940 mm står som tre tal utan axelord i specifikationen, och sidorna skriver axelorden bara där en måttbild ritar måtten (diskbänkens höjd, ryggkant och arbetshöjd, diskhons längd och bredd och djup, sågbladens längd och bredd och mätstångens längd och diameter), medan hyllornas mått skrivs som bredd, djup och höjd efter punkterna

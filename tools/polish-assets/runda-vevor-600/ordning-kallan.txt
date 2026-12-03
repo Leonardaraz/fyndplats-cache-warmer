@@ -1,0 +1,5 @@
+30f5448a	position 3 är ett vanligt foto (mätklockan, det öppna fodralet, tolv mätpinnar i en rad, fyra brickor, ett förlängningsstycke och mätarmen utlagda på vit botten), inte en måttbild
+01d4a7e8	position 3 är ett foto som stryks (alla 50 blad i rader med texten 50 PCS på vit botten), inte en måttbild
+fd850ac1	position 3 är ett vanligt foto (diskbänken sedd framifrån på vit botten med ett tillbehörskit med skruvar och slangar nere till höger), inte en måttbild
+011a3bef	position 3 är ett vanligt foto (hyllan med bilderböcker, kramdjur, en korg och en leksaksbuss på hyllorna med en regnbågsstapel överst), inte en måttbild
+0d375ea1	position 3 är ett vanligt foto (skåpet i ett barnrum med kramdjur, böcker, leksaker och två beige lådor på hyllorna med en lampa och en regnbågsstapel överst), inte en måttbild

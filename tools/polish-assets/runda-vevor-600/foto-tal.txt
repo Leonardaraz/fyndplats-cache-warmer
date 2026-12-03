@@ -1,0 +1,7 @@
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+30f5448a 2 etiketten på mätarmens handtag på foto 3 och 5 läser 2 till 6 tum
+30f5448a 6 samma etikett läser 2 till 6 tum
+30f5448a 0,001 samma etikett läser 0,001 tum efter 2 till 6 tum
+01d4a7e8 34 bladens tryck på foto 1, 4 och 6 läser SIZE 34 x 40 MM
+01d4a7e8 40 samma tryck läser 34 x 40 MM, och millimeterskalan på bladet slutar på 40
