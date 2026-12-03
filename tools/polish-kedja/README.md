@@ -184,6 +184,7 @@ körningar av samma workflowfil samtidigt.
 | `leak.py`, `nyaord.py` | läckagegrind (leverantörsord och artikelnummerform) och stavningskoll |
 | `bygg_aterlas.py`, `mkaterlas2.py` | återläsningskoden för ExecuteWixAPI |
 | `commit_push.sh` | committar rundans rotfiler och pushar med omförsök |
+| `live_fran_vercel.py` | lägger sidor hämtade med Vercel-kopplingens `web_fetch_vercel_url` i `live/<id8>.html` när butikens adress svarar med Vercels utmaning (403, `x-vercel-mitigated: challenge`); id8 ur `<link rel="canonical">` och `slugs.txt` (runda 584) |
 | `las_enkel.py`, `las_ids.py` | `las` för flera id8 på en gång (fyra åt gången), full id ur `t15/data` eller `sweep/full_ids_1016.json` |
 | `bildtvilling.py`, `ark_tvilling.py`, `dhash_jamfor.py` | dHash-jämförelse och kontaktark mellan ett utkasts bilder och publicerade sidors bilder (läses ur live-HTML) |
 | `kor_bildkandidater.py` | laddar upp feedens positioner till Media Manager (`aosom-bildkandidater.yml`) och skriver ut fil-id |
