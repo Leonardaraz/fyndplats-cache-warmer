@@ -1,0 +1,91 @@
+{
+  "096af371": {
+    "productId": "096af371-e37a-4653-b460-f71baa70bfa3",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "673441af": {
+    "productId": "673441af-b48a-44d3-acb2-c9fe7e6ce067",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-frzbmq",
+        "betyg": 5,
+        "datum": "2026-08-31",
+        "foton": 0,
+        "text": "Preislich unschlagbar. Für meine private Anwendung genau das richtige."
+      },
+      {
+        "id": "gen-1lu86sq",
+        "betyg": 5,
+        "datum": "2026-05-01",
+        "foton": 1,
+        "text": "Macht einen sehr stabilen Eindruck. Schwere Ausführung. Bei der Lieferung gab es ein Problem. Der Kontakt mit dem Kundenservice war einfach. Die Reaktion schnell und das Problem wurde zufriedenstellend gelöst."
+      }
+    ]
+  },
+  "aa67d1f0": {
+    "productId": "aa67d1f0-5df5-434e-84ab-2aae027d2336",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "a5f6dfe6": {
+    "productId": "a5f6dfe6-7e40-4a53-b26f-e069ff7b11bb",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-558v08",
+        "betyg": 5,
+        "datum": "2026-05-11",
+        "foton": 0,
+        "text": "Installed this under my center drain tub in my master bath. Was a super tight fit, but works amazing, no leaks for 6 months so far. It looks identical to the one I could buy at the big box store for 3 times the price."
+      },
+      {
+        "id": "gen-rjpinh",
+        "betyg": 5,
+        "datum": "2025-10-22",
+        "foton": 0,
+        "text": "I have used many OS&B products and Oatey products of this nature, and it is very very close replication of those brands at half the cost. I was pleased. (Although I think it should come with lubricant for the tail piece, for those who haven’t used a tub island drain before. It could be disastrous trying to set the tub without lube or tear the gasket)"
+      },
+      {
+        "id": "gen-1byr5qf",
+        "betyg": 5,
+        "datum": "2025-09-03",
+        "foton": 0,
+        "text": "Très satisfait de ce drain. L’installation a été simple et rapide, sans complications. Après 3 mois d’utilisation, aucune fuite à signaler, ce qui inspire confiance dans la qualité. J’apprécie aussi le fait de pouvoir retirer et remettre facilement le bain pour ajuster les pattes au besoin, sans avoir à tout démonter. Un produit bien pensé, pratique et fiable"
+      },
+      {
+        "id": "gen-gpla6n",
+        "betyg": 5,
+        "datum": "2024-11-21",
+        "foton": 0,
+        "text": "A little pricey, but worth using when putting in a soaker tub drain"
+      }
+    ]
+  },
+  "ac5f76ba": {
+    "productId": "ac5f76ba-3b6a-4a64-ac26-c7206c68dcf8",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
