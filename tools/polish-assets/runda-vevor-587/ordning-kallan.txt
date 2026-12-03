@@ -1,0 +1,5 @@
+2b180e9a	position 3 är ett vanligt foto (den utfällda husbilstrappan med en liten bild av den ihopfällda trappan uppe till vänster på vit botten), inte en måttbild
+e2bc576d	position 3 är ett vanligt foto (alla 23 spännhylsor i fem rader på vit botten med storlekarna märkta på de koniska ändarna), inte en måttbild
+8d44f80a	position 3 är ett vanligt foto (kranen med en svart vikt märkt 500 lbs hängande i kroken på vit botten), inte en måttbild
+162b8ed2	position 3 är ett vanligt foto (domkraften med tre orange handtagsstänger bredvid, en svart luftslang och en snabbkoppling på vit botten), inte en måttbild
+fa51514d	position 3 är ett vanligt foto (golvdomkraften märkt 3 Ton på sidoplåten med förlängningsstolpe och handtag på vit botten), inte en måttbild

@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py husbilstrappans, spännhylsornas, kranens, flaskdomkraftens och golvdomkraftens mått står som tal ur källan, och sidorna skriver inga axelord för produktmåtten (källan skriver inte vilket mått som är längd, bredd och höjd); trappans stegbredd, ihopfällda och utfällda höjd, hylsans längd och diameter, kranens bomlängd, bomhöjd och benhöjd, domkraftens lyftområde och lägsta och högsta höjd är egna mått med eget namn i källan
