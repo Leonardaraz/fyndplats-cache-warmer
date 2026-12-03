@@ -1,0 +1,5 @@
+d1203577	position 3 är ett vanligt foto (maskinen på vit botten med en vit skiva och ett häfte ovanför), inte en måttbild
+e03a98a8	position 3 är ett vanligt foto (skärmen på vit botten med en svart förvaringsväska och sex markpinnar bredvid), inte en måttbild
+5e6a6770	position 3 är ett vanligt foto (den öppna väskan med en borrmaskin och verktyg i fickorna, en svart axelrem och en andra väska ovanför på vit botten), inte en måttbild
+7eba30fb	position 3 är ett vanligt foto (bänken framifrån med en bärväska och en hopfälld bänk bredvid på vit botten), inte en måttbild
+edddf0d0	position 3 är struken (samma foto som position 1) och inget kvarvarande foto är en måttbild, så ingen bild flyttas sist
