@@ -1,0 +1,4 @@
+2a8b0a41 kassaskap-fingeravtryckslas-kod-60-l
+f6cfdce3 kassaskap-fingeravtryckslas-kod-22-l
+f0728077 lufthydraulisk-flaskdomkraft-20-ton
+dc627db0 lufthydraulisk-flaskdomkraft-32-ton
