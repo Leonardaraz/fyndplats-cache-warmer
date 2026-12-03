@@ -1,0 +1,5 @@
+11fee061	position 3 är ett vanligt foto (skåpet med öppen dörr och två nycklar och två expansionsbultar nedanför), inte en måttbild
+579d7769	position 3 är ett vanligt foto (skåpet med öppna fack och en hand som lägger en sedel i brickan), inte en måttbild
+ed52c57f	position 3 är ett vanligt foto (skåpet med öppna dörrar och föremål i facken, struket), inte en måttbild
+81671c56	position 3 är ett vanligt foto (skåpet med öppna dörrar och föremål i facken, struket), inte en måttbild
+8768e9f9	position 3 är ett vanligt foto (domkraften snett framifrån med etiketten), inte en måttbild
