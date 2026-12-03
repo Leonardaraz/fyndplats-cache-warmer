@@ -110,5 +110,7 @@ test("☠️ inga priser, inga lagersiffror och inga antal varor i texten: de å
 
 test("☠️ beställningsdagen före jul står i texten och måste bytas efter jul", () => {
   // Samma dag som julklapps-, hund- och julgransguiden (CLAUDE.md, "Datumen åldras").
-  assert.match(kropp, /beställ senast torsdag 10 december/i);
+  // Leonard 2026-12-03: 15 december (förut 10). Beställt då visar butiken leverans fre 18 – ons 23 december.
+  assert.match(kropp, /beställ senast tisdag 15 december/i);
+  assert.doesNotMatch(kropp, /10 december/);
 });

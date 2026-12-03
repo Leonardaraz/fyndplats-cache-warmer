@@ -176,7 +176,7 @@ Fler figurer och ljus hittar du under [Juldekoration](/kategori/juldekoration), 
 
 ### När ska jag beställa juldekoration utomhus?
 
-Senast tisdagen den 17 november om allt ska stå på plats till första advent den 29 november. Beräknad leverans är 3–6 arbetsdagar, så då är paketet framme senast den 25 november. Räcker det med jul, beställ senast torsdagen den 10 december.
+Senast tisdagen den 17 november om allt ska stå på plats till första advent den 29 november. Beräknad leverans är 3–6 arbetsdagar, så då är paketet framme senast den 25 november. Räcker det med jul, beställ senast tisdagen den 15 december.
 
 ### Måste fläkten vara på hela tiden?
 

@@ -146,7 +146,7 @@ Allt julpynt samlar vi under [Juldekoration](/kategori/juldekoration), och grana
 
 ### När ska jag beställa julpyntet?
 
-Helst senast måndagen den 16 november om allt ska vara på plats till första advent den 29 november. Beräknad leverans är 3–6 arbetsdagar. Till fjärde advent och julafton räcker det att beställa senast torsdagen den 10 december.
+Helst senast måndagen den 16 november om allt ska vara på plats till första advent den 29 november. Beräknad leverans är 3–6 arbetsdagar. Till fjärde advent räcker det att beställa senast torsdagen den 10 december, och till julafton senast tisdagen den 15 december.
 
 ### Ingår batterier?
 

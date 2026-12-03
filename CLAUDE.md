@@ -5531,8 +5531,15 @@ var och en. Det är den guide som syns i Googles AI-översikter, så innehållet
 kortat men inte bytt.
 
 - ☠️ **Datumen åldras.** Julklapps-, hund- och julgransguiden säger "beställ
-  senast torsdag 10 december" (3–6 arbetsdagar, framme senast fredag 18
-  december), och julgranen också "senast torsdag 3 december" till lucia.
+  senast tisdag 15 december" (3–6 arbetsdagar, framme senast onsdag 23
+  december), och julgranen också "senast torsdag 3 december" till lucia och
+  "senast torsdag 10 december" till fjärde advent (söndag 20 december).
+  Datumet var torsdag 10 december till 2026-12-03, då Leonard flyttade det
+  till den 15:e: butikens eget leveransdatum (`lib/leveransdatum.ts`) visar
+  "fre 18 – ons 23 december" för en beställning den 15:e, och först från den
+  16:e når intervallet julafton. Samma datum i inomhus-, utomhus-, elbils- och
+  elkaminguiden. Fjärde advent står kvar på den 10:e, för den hinns inte med
+  den 15:e.
   Efter jul behöver de tre nya datum, eller ett stycke utan datum. Samma sak
   gäller elkaminguiden (se "Köpguiden om elkaminer" nedan).
 - ☠️ **Inga lagersiffror eller antal varor i texten** ("Just nu har vi 144
@@ -5587,7 +5594,7 @@ siffran i ett dragigt hus.
 **Bilderna** ritas av `tools/bloggbild/elkamin.json`: omslaget, snabbvalet,
 djupet från väggen (8,3, 22 och 30 cm) och lågan.
 
-- ☠️ **Datumet åldras:** "beställ senast torsdag 10 december" står i guiden,
+- ☠️ **Datumet åldras:** "beställ senast tisdag 15 december" står i guiden,
   som i julklapps-, hund- och julgransguiden. Efter jul behöver den ett nytt
   datum eller ett stycke utan datum. Provet fäller när raden försvinner, så
   att bytet blir ett medvetet val.
