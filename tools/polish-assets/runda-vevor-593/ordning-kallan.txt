@@ -1,0 +1,5 @@
+3c0c9faf	position 3 är ett vanligt foto (starthjälpen större med röda och svarta klämmor, en USB-kabel och en svart bärväska på vit botten), inte en måttbild
+5f8e9b41	position 3 är ett vanligt foto (maskinen med slangar, en flaska, klämmor, en kon, en blåsbälg och en svart påse utlagda på vit botten), inte en måttbild
+8cb90c63	position 3 är ett vanligt foto (en familj på fyra som sitter i tältet på vit botten), inte en måttbild
+f257c280	position 3 är ett vanligt foto (tången med märken på handtaget snett från sidan på vit botten), inte en måttbild
+e7659db9	position 3 är ett vanligt foto (ett rum med panelgardinerna framför en glasdörr), inte en måttbild
