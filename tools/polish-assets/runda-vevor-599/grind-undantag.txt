@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py byggaren hittar ingen måttrad med axelbokstäver för köksvagnen, islådan, bandvagnen och tältet: produktmåtten står som tre tal utan axelord i specifikationen, namnet eller en måttbild (köksvagnens 890 × 453 × 1040 mm, bandvagnens 440 × 670 × 1000 mm och tältets 118,11 × 78,74 × 78,74 tum), och sidorna skriver längd, bredd, djup och höjd bara där en säljbild ritar eller anger måtten (islådans bredd, djup och höjd 610 × 457 × 331 mm och tältets längd, bredd och höjd)

@@ -1,0 +1,4 @@
+fd0f111e	position 3 är ett vanligt foto (vagnen fylld med matvaror, flaskor, burkar, en mikrovågsugn och en ångkokare på vit botten), inte en måttbild
+1cb823be	position 3 är ett vanligt foto (islådan med lockets ena halva öppen och fylld med isbitar och en kolumn med avloppsdelar till höger på vit botten), inte en måttbild
+12cf6797	position 3 är ett vanligt foto (vagnen sedd snett framifrån med en liten bild av en stålbandsrulle med en orange bock uppe till vänster på vit botten), inte en måttbild
+8923334d	position 3 är ett vanligt foto (tältet på en äng med ett bord och stolar inne i tältet och tillbehören på en rad under), inte en måttbild
