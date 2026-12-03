@@ -1,0 +1,5 @@
+abb71510	position 3 är ett vanligt foto (maskinen snett framifrån med två små bilder av en kvinna som tränar), inte en måttbild
+d42cefa7	position 3 är ett vanligt foto (däckstället med fyra genomskinligt gråa däck), inte en måttbild
+940f77c9	position 3 är ett vanligt foto (fördelaren rakt framifrån med ventilerna till vänster), inte en måttbild
+0bccb3b7	position 3 är ett vanligt foto (låset med ett hänglås och två nyckelknippor bredvid), inte en måttbild
+0296be61	position 3 är ett vanligt foto (låset snett framifrån med knoppen åt vänster), inte en måttbild
