@@ -1,0 +1,120 @@
+{
+  "5c7eebce": {
+    "productId": "5c7eebce-960c-47f8-beef-1f86826dc60b",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "ab05bb06": {
+    "productId": "ab05bb06-2fb2-44ca-ab89-d01ae6f35c6f",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1wzj207",
+        "betyg": 5,
+        "datum": "2027-05-06",
+        "foton": 0,
+        "text": "I routed Cat6 ethernet wires inside wall voids, no snags or damaged cables at all."
+      },
+      {
+        "id": "gen-ur3ym0",
+        "betyg": 5,
+        "datum": "2027-03-17",
+        "foton": 0,
+        "text": "This tool solved all my wiring troubles, I will buy another one as a spare later."
+      },
+      {
+        "id": "gen-tf5xm1",
+        "betyg": 5,
+        "datum": "2027-03-14",
+        "foton": 0,
+        "text": "Matching fastener and cotton gloves come with the set. I can start wiring right away without buying extra parts."
+      }
+    ]
+  },
+  "8adbd288": {
+    "productId": "8adbd288-9cbf-4a01-9092-618272029be3",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "177534e2": {
+    "productId": "177534e2-f04d-42de-9875-a373d1eea2af",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-16in3wc",
+        "betyg": 5,
+        "datum": "2026-10-01",
+        "foton": 0,
+        "text": "Relacion calidad precio buena. Para uso profesional no, pero para personal cumple bien su funcion. Comoda y silenciosa."
+      },
+      {
+        "id": "gen-jra3tw",
+        "betyg": 5,
+        "datum": "2026-09-19",
+        "foton": 0,
+        "text": "Les délais de livraison sont toujours respectés et la marchandise est conforme à la commande."
+      },
+      {
+        "id": "gen-tgiwco",
+        "betyg": 5,
+        "datum": "2026-07-21",
+        "foton": 0,
+        "text": "Desde la compra hasta su llegada fue todo perfecto, fácil montaje y va estupendamente. Gracias"
+      },
+      {
+        "id": "gen-t79oj4",
+        "betyg": 4,
+        "datum": "2026-07-04",
+        "foton": 0,
+        "text": "Easy to assembly, works fine. I would prefer more hard resistance and scalable height of the handle. For me it's a very good choise. Recommended!"
+      }
+    ]
+  },
+  "6331a48c": {
+    "productId": "6331a48c-4916-4800-a349-3b6f51d69616",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-135ruze",
+        "betyg": 5,
+        "datum": "2026-10-14",
+        "foton": 0,
+        "text": "Super Verarbeitung. Für das Geld kann man nicht meckern. Konnte alle meine Projekte super damit verwirklichen"
+      },
+      {
+        "id": "gen-15uk2xi",
+        "betyg": 5,
+        "datum": "2026-08-28",
+        "foton": 0,
+        "text": "Good quality vacuum chamber. I used it for resin degassing. No problems."
+      },
+      {
+        "id": "gen-d5jgwl",
+        "betyg": 4,
+        "datum": "2026-06-28",
+        "foton": 0,
+        "text": "kann ich leider nichts zu sagen. Hatte ich für meinen Sohn bestellt. Scheint aber bisher ok zu sein."
+      }
+    ]
+  }
+}
