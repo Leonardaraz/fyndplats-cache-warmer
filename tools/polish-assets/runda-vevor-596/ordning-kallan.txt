@@ -1,0 +1,5 @@
+3eebf469	position 3 är ett vanligt foto (det gröna akrylbordet med blommor, en tidskrift, en kaka och en kopp på bordsskivan och böcker och hörlurar på nedre hyllan på vit botten), inte en måttbild
+58692e16	position 3 är ett vanligt foto (det grå tältet på en mörk pickup med en vit bärväska och en handpump bredvid på vit botten), inte en måttbild
+acc7c21f	position 3 är ett vanligt foto (kajakvagnen snett framifrån från vänster med orange hjul och svarta stödpelare på vit botten), inte en måttbild
+a655f1a9	position 3 är ett vanligt foto (den vita byrån med blommor, böcker och en tavla ovanpå sedd framifrån på vit botten), inte en måttbild
+0ba95b1d	position 3 är ett vanligt foto (stativet snett framifrån med tillbehören bredvid på vit botten), inte en måttbild
