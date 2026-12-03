@@ -415,7 +415,8 @@ test("avimejlet: kort ämne, en knapp och transportören en gång (emails/delive
 test("☠️ kan hämtas utan kod och misslyckad leverans: budets sida, rätt krav och ingen mejladress i loggen (förslag 2026-12-03)", () => {
   const mall = readFileSync(new URL("../emails/delivery-notification.tsx", import.meta.url), "utf8");
   // UPS kräver fotolegitimation och spårningsnumret (UPS egen sida), så numret står i texten.
-  assert.match(mall, /Ta med giltig fotolegitimation och spårningsnumret\$\{sparningsnummer \? ` \$\{sparningsnummer\}` : ""\} när du hämtar det\. /);
+  // Numret bara när det är ett UPS-nummer (granskningen 2026-12-03); annars legitimationen ensam.
+  assert.match(mall, /sparningsnummer && arUpsNummer\(sparningsnummer\)\n\s+\? `Ta med giltig fotolegitimation och spårningsnumret \$\{sparningsnummer\.trim\(\)\.toUpperCase\(\)\} när du hämtar det\. `\n\s+: "Ta med giltig fotolegitimation när du hämtar det\. "\)/);
   assert.match(mall, /Hämta det inom 5–7 dagar, annars skickar UPS tillbaka det\./);
   assert.match(mall, /sidansBud === "UPS" \? " Ombudets adress ser du hos UPS\." : ""/);
   // DSV:s kod kommer i sms:et, inte på DSV:s sida. Adress och öppettider syns hos DSV när knappen finns.

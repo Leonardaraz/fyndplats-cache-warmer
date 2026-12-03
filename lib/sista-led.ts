@@ -51,6 +51,23 @@ export const POSTNORD_SPARNING = "https://www.postnord.se/vara-verktyg/spara-bre
 export const UPS_SPARNING = "https://www.ups.com/track?loc=sv_SE&tracknum=";
 
 /**
+ * UPS:s nummer: "1Z" och sexton tecken. Tvilling till UPS_NUMMER i
+ * lib/carrier-mask.ts (den här modulen har inga importer), och
+ * lib/sista-led.test.ts fäller om de glider isär.
+ */
+export const UPS_NUMMER = /^1Z[0-9A-Z]{16}$/;
+
+/**
+ * Om numret är ett UPS-nummer, som UPS spårning och UPS ombud känner. Ett
+ * AliExpress-paket kan ha UPS som sista bud men ett annat nummer
+ * (granskningen 2026-12-03): då varken länkar mejlet till UPS eller ber
+ * kunden ta med numret.
+ */
+export function arUpsNummer(sparningsnummer: string | undefined): boolean {
+  return UPS_NUMMER.test((sparningsnummer ?? "").trim().toUpperCase());
+}
+
+/**
  * PPL:s spårning (tjeckiska PPL, DHL-gruppen). VEVOR skickade ett paket med
  * PPL 2026-11-07. Sidan finns på engelska och tjeckiska, inte på svenska, och
  * läser numret ur adressen: prövat 2026-11-08 med ett riktigt PPL-nummer, och
@@ -85,7 +102,8 @@ export function transportorLankar(sparningsnummer: string, kand?: string): Array
  * ombudet, och vad som händer efter ett misslyckat försök. Samma sidor som
  * /sparning och avikön redan länkar till.
  *
- * - UPS: spårningsnumret.
+ * - UPS: spårningsnumret, när det är ett UPS-nummer (arUpsNummer). I
+ *   AliExpress-pollen kommer budet ur AliExpress namn, inte ur numret.
  * - GLS: DSV:s sändnings-id ur GLS-uppslaget (GlsSparning.sistaLedNummer).
  *   DSV delar ut varje GLS-paket i Sverige och söker på sitt eget nummer, så
  *   utan det numret blir det ingen länk.
@@ -93,7 +111,7 @@ export function transportorLankar(sparningsnummer: string, kand?: string): Array
  * Undefined för alla andra bud: mejlet har då Spåra-knappen till /sparning.
  */
 export function budetsSida(bud: string | undefined, sparningsnummer: string, dsvNummer?: string): string | undefined {
-  if (bud === "UPS") return UPS_SPARNING + encodeURIComponent(sparningsnummer.trim().toUpperCase());
+  if (bud === "UPS" && arUpsNummer(sparningsnummer)) return UPS_SPARNING + encodeURIComponent(sparningsnummer.trim().toUpperCase());
   if (bud === "GLS" && dsvNummer) return DSV_SPARNING + encodeURIComponent(dsvNummer);
   return undefined;
 }

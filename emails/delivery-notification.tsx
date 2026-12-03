@@ -22,6 +22,7 @@ import { Column, Img, Link, Row, Section, Text } from "@react-email/components";
 import { BRAND, EmailShell, block, text } from "./_layout";
 import type { OrderLineItem } from "./order-confirmation";
 import { lankensTransportor } from "../lib/avi-ko";
+import { arUpsNummer } from "../lib/sista-led";
 
 // Mirrors lib/sms-parser SmsStatus — duplicated here so the email package has
 // no upstream dependency on the parser internals.
@@ -95,7 +96,9 @@ function statusHeadline(status: DeliveryStatus, flera?: boolean): string {
  * Vad buden själva skriver (deras sidor, läst 2026-12-03):
  *   • UPS: ta med fotolegitimation och spårningsnumret (eller numret på UPS
  *     avi). Paketet går tillbaka om det inte hämtas inom 5–7 dagar. Mejlet
- *     skriver därför ut numret; det står också i fraktmejlet.
+ *     skriver därför ut numret; det står också i fraktmejlet. Bara ett
+ *     UPS-nummer (arUpsNummer): ett AliExpress-paket med UPS som sista bud
+ *     kan ha ett annat nummer, som UPS ombud inte känner.
  *   • DSV: sms:et har en länk och en kod (fyra siffror, samma som på lappen på
  *     paketet). Med BankID via länken blir det en QR-kod och ingen
  *     legitimation, annars legitimation. Koden står inte på DSV:s spårning;
@@ -110,7 +113,10 @@ function ombudstext(bud: string | undefined, sparningsnummer: string | undefined
         + "Med BankID via länken i sms:et får du en QR-kod, annars visar du legitimation."
         + (sidansBud === "DSV" ? " Ombudets adress och öppettider ser du redan nu hos DSV." : "");
     case "UPS":
-      return `Det finns hos ett UPS-ombud (UPS Access Point). Ta med giltig fotolegitimation och spårningsnumret${sparningsnummer ? ` ${sparningsnummer}` : ""} när du hämtar det. `
+      return "Det finns hos ett UPS-ombud (UPS Access Point). "
+        + (sparningsnummer && arUpsNummer(sparningsnummer)
+          ? `Ta med giltig fotolegitimation och spårningsnumret ${sparningsnummer.trim().toUpperCase()} när du hämtar det. `
+          : "Ta med giltig fotolegitimation när du hämtar det. ")
         + "Hämta det inom 5–7 dagar, annars skickar UPS tillbaka det."
         + (sidansBud === "UPS" ? " Ombudets adress ser du hos UPS." : "");
     case "PostNord":

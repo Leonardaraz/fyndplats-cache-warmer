@@ -296,6 +296,9 @@ test("☠️ budetsSida – knappen i kan hämtas och misslyckad leverans går t
   const { budetsSida } = await import("./sista-led.ts");
   // UPS söker på spårningsnumret.
   assert.equal(budetsSida("UPS", ` ${UPS_NR.toLowerCase()} `), UPS_SPARNING + UPS_NR);
+  // Bara ett UPS-nummer: ett AliExpress-paket med UPS som sista bud kan ha ett annat (granskningen 2026-12-03).
+  assert.equal(budetsSida("UPS", "LP00000000000001"), undefined);
+  assert.equal(budetsSida("UPS", "00000000001"), undefined);
   // GLS-paket delas ut av DSV, som söker på sitt eget nummer ur GLS-uppslaget.
   assert.equal(budetsSida("GLS", "00000000001", DSV_NR), DSV_SPARNING + DSV_NR);
   // Utan DSV:s nummer ingen länk: då har mejlet Spåra-knappen som förut.
@@ -305,4 +308,15 @@ test("☠️ budetsSida – knappen i kan hämtas och misslyckad leverans går t
   for (const bud of ["PostNord", "DPD", "DHL", "DSV", "Schenker", "Transportör", undefined]) {
     assert.equal(budetsSida(bud, "00000000001", DSV_NR), undefined, String(bud));
   }
+});
+
+test("☠️ UPS_NUMMER är samma mönster som i lib/carrier-mask.ts (tvillingar)", async () => {
+  const { UPS_NUMMER, arUpsNummer } = await import("./sista-led.ts");
+  const mask = await import("./carrier-mask.ts");
+  assert.equal(UPS_NUMMER.source, mask.UPS_NUMMER.source);
+  assert.equal(UPS_NUMMER.flags, mask.UPS_NUMMER.flags);
+  assert.equal(arUpsNummer(UPS_NR), true);
+  assert.equal(arUpsNummer(` ${UPS_NR.toLowerCase()} `), true);
+  assert.equal(arUpsNummer("LP00000000000001"), false);
+  assert.equal(arUpsNummer(undefined), false);
 });

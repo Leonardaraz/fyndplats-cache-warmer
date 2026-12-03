@@ -1321,6 +1321,34 @@ Förslagen från en annan chatt, granskade och förbättrade (2026-12-03):
   dag: mergen 03:00 den 4 december är dagens enda deploy, och en uppdelning
   hade gett två byggen.
 
+Granskningen av hela PR:en före mergen (2026-12-03 kväll) hittade åtta fel,
+alla rättade med prov:
+
+- ☠️ **En misslyckad leverans stannar i pollen.** Raden blir
+  `delivery_failed` (i `POLL_STATUSAR`), inte `exception`, som lämnade urvalet
+  för gott: budet försöker igen eller lämnar paketet hos ett ombud, och "kan
+  hämtas" eller "levererat" ska gå då. Samma status igen ger inget nytt mejl.
+- ☠️ **Ett försök som inte lyckades eller ska ske är inte ombudet.** "could not
+  be delivered to the ParcelShop" blev "kan hämtas" i stället för "Leveransen
+  misslyckades", och "expected to be delivered to the ParcelShop" blev "kan
+  hämtas" medan paketet var i bilen. `ombudsLage` prövar nu `INTE_LEVERERAT`
+  (en tredje tvilling i `lib/delivery-status.ts`).
+- ☠️ **Budets upphämtning hos ett ombud är inte kundens.** "picked up from the
+  ParcelShop by GLS" och "picked up from service point by courier" blev
+  levererat på dag ett. `OMBUD_AV_BUDET` (tvillingar i alla tre modulerna)
+  och avsändaren räknas bort.
+- **ae-track:s ombudsfraser ligger först**, som i track-i18n. De låg efter
+  "handed over to" och "at the pick-up point" och nåddes aldrig, så texten på
+  /sparning motsade statusen. `AE_PHRASE_SV` är exporterad igen.
+- ☠️ **UPS-länken och numret i texten bara för UPS-nummer** (`arUpsNummer`,
+  tvilling till `UPS_NUMMER` i `lib/carrier-mask.ts`). I AliExpress-pollen
+  kommer budet ur AliExpress namn, och numret kan vara ett annat.
+- Larmet vid misslyckad leverans går från kanalen som vann dedup-anspråket.
+  Förloraren kunde larma först med "fick inget mejl" fast kunden fick det.
+- /sparning läser ombudet i samma ordning som mejlet: alla transportörers
+  händelser på tid (`texterNyastForst` i `lib/delivery-status.ts`, delad av
+  webhooken och `/api/track`).
+
 /sparning säger samma sak som mejlet: `buildResponse` i `app/api/track` gör
 Delivered och OutForDelivery till AvailableForPickup när ombudet är senast, och
 texterna har egna fraser ("Paketet finns för upphämtning hos ditt ombud.",

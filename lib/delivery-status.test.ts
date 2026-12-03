@@ -15,6 +15,7 @@ import {
   medGlsStatus,
   ombudsLage,
   skaSkrivaStatus,
+  texterNyastForst,
   väntaPåGls,
   ärTerminalStatus,
 } from "./delivery-status.ts";
@@ -154,7 +155,8 @@ test("☠️ mappningsStatus – ett paket hos ett ombud blir aldrig 'delivered'
   // Annars hade leveranssvepet skickat orderns levererat-mejl ändå.
   assert.equal(mappningsStatus(mejl("available_for_pickup") as never, "Delivered"), "available_for_pickup");
   assert.equal(mappningsStatus(mejl("delivered") as never, "Delivered"), "delivered");
-  assert.equal(mappningsStatus(mejl("delivery_failed") as never, "DeliveryFailure"), "exception");
+  // Misslyckad leverans stannar i pollen: budet försöker igen eller lämnar paketet hos ett ombud (granskningen 2026-12-03).
+  assert.equal(mappningsStatus(mejl("delivery_failed") as never, "DeliveryFailure"), "delivery_failed");
   assert.equal(mappningsStatus({ typ: "inget" }, "OutForDelivery"), "out_for_delivery");
   assert.equal(mappningsStatus({ typ: "larm", lage: "Returning" }, "Returning"), "exception");
   assert.equal(mappningsStatus({ typ: "inget" }, "NotFound"), "exception");
@@ -195,7 +197,7 @@ test("☠️ NotisStatus är en delmängd av mallens DeliveryStatus", () => {
 
 test("☠️ pollen tittar på out_for_delivery och available_for_pickup också — annars omöjliggör första mejlet det andra", () => {
   // Ett paket hos ombudet ska få levererat-mejlet när kunden hämtat det.
-  assert.deepEqual([...POLL_STATUSAR], ["in_transit", "out_for_delivery", "available_for_pickup"]);
+  assert.deepEqual([...POLL_STATUSAR], ["in_transit", "out_for_delivery", "available_for_pickup", "delivery_failed"]);
 });
 
 test("pollens tal är rimliga och positiva", () => {
@@ -283,4 +285,53 @@ test("svepKandidater: order med nyligen levererat paket, kunden från senaste pa
     customer_name: "N",
     nycklar: [orderNyckel("o1"), "A1", "A2"],
   });
+});
+
+test("☠️ ombudsLage – ett försök som inte lyckades eller ska ske är inte ombudet (granskningen 2026-12-03)", () => {
+  // Nekande och framtida: raden säger ingenting om ombudet, och statusen avgör.
+  assert.equal(ombudsLage(["The parcel could not be delivered to the ParcelShop."]), null);
+  assert.equal(ombudsLage(["The parcel is expected to be delivered to the ParcelShop during the day"]), null);
+  assert.equal(ombudsLage(["The receiver requested the package be delivered to a UPS Access Point"]), null);
+  // Ett misslyckat försök till ombudet blir alltså "Leveransen misslyckades", inte "kan hämtas".
+  assert.deepEqual(
+    leveransBeslut({ status: "DeliveryFailure", texterNyastForst: ["The parcel could not be delivered to the ParcelShop."], transportor: "GLS" }),
+    mejl("delivery_failed"),
+  );
+  // De riktiga ombudstexterna som förut.
+  assert.equal(ombudsLage([GLS_HOS_OMBUDET]), "vantar");
+  assert.equal(ombudsLage([UPS_HOS_OMBUDET]), "vantar");
+  assert.equal(ombudsLage([GLS_OOH]), "vantar");
+});
+
+test("☠️ ombudsLage – budet som hämtar hos ett ombud i början av resan är inte kundens hämtning (granskningen 2026-12-03)", () => {
+  assert.equal(ombudsLage(["The parcel has been picked up from the ParcelShop by GLS"]), null);
+  assert.equal(ombudsLage(["Shipment picked up from service point by courier"]), null);
+  assert.equal(ombudsLage(["Picked up from the sender's service point"]), null);
+  // Kundens hämtning som förut.
+  assert.equal(ombudsLage([GLS_HAMTAT]), "hamtat");
+  assert.equal(ombudsLage(["The parcel was collected by the recipient at the pick-up point"]), "hamtat");
+});
+
+test("☠️ texterNyastForst – alla transportörers händelser på tid, den senaste först", () => {
+  const texter = texterNyastForst({ description: "Customer notified by SMS" }, [
+    { description: "Departed from origin facility", time_iso: "2026-11-28T08:00:00+08:00" },
+    { description: "The parcel has been delivered at the ParcelShop.", time_utc: "2026-12-02T09:00:00Z" },
+    { description: "", time_utc: "2026-12-02T10:00:00Z" },
+    { description: "Arrived in Sweden", time_utc: "2026-12-01T09:00:00Z" },
+  ]);
+  assert.deepEqual(texter, ["Customer notified by SMS", "The parcel has been delivered at the ParcelShop.", "Arrived in Sweden", "Departed from origin facility"]);
+  // Meddelandet överst hoppas över, och den nyaste riktiga raden avgör (som i mejlet).
+  assert.equal(ombudsLage(texter), "vantar");
+  // /api/track och webhooken läser samma ordning.
+  const track = readFileSync(new URL("../app/api/track/route.ts", import.meta.url), "utf8");
+  assert.match(track, /ombudsLage\(texterNyastForst\(ti\.latest_event, allEventsOf\(ti\)\)\)/);
+  const webhook = readFileSync(new URL("../app/api/track17-webhook/route.ts", import.meta.url), "utf8");
+  assert.match(webhook, /const texter = texterNyastForst\(ti\?\.latest_event, /);
+});
+
+test("☠️ larmet vid misslyckad leverans går från kanalen som vann anspråket", () => {
+  for (const fil of ["../app/api/track17-webhook/route.ts", "../app/api/cron/ae-delivery-poll/route.ts"]) {
+    const kod = readFileSync(new URL(fil, import.meta.url), "utf8");
+    assert.match(kod, /=== "delivery_failed" && \(utfall\.sent \|\| utfall\.reason !== "duplicate_suppressed"\)\) \{/, fil);
+  }
 });

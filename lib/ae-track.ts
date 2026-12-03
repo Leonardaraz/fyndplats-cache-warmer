@@ -42,6 +42,8 @@ export const OMBUD_VANTAR =
 
 export const OMBUD_AVSANDARE = /\b(?:sender|shipper|avsändaren?)\b/i;
 
+export const OMBUD_AV_BUDET = /\bby (?:the )?(?:courier|carrier|driver|gls|dhl|ups|dsv|schenker|postnord|dpd|bring|budbee|instabox|fedex|tnt)\b/i;
+
 export const OMBUD_BRUS = /\b(?:notif(?:y|ied|ication)|notice|reminder|e-?mail|sms)\b|shipping update|transport(?:ation)? update/i;
 
 /** Samma regel som ombudsLage i lib/delivery-status.ts. */
@@ -49,8 +51,8 @@ export function ombudsLage(texterNyastForst: ReadonlyArray<string | null | undef
   for (const t of texterNyastForst) {
     const s = (t ?? "").trim();
     if (!s) continue;
-    if (OMBUD_HAMTAT.test(s)) return "hamtat";
-    if (OMBUD_VANTAR.test(s) && !OMBUD_AVSANDARE.test(s)) return "vantar";
+    if (OMBUD_HAMTAT.test(s) && !OMBUD_AV_BUDET.test(s) && !OMBUD_AVSANDARE.test(s)) return "hamtat";
+    if (OMBUD_VANTAR.test(s) && !OMBUD_AVSANDARE.test(s) && !INTE_LEVERERAT.test(s)) return "vantar";
     if (OMBUD_BRUS.test(s)) continue;
     return null;
   }
@@ -67,12 +69,18 @@ function levererat(re: RegExp): RegExp {
   return new RegExp(`^(?![\\s\\S]*(?:${INTE_LEVERERAT.source}))[\\s\\S]*(?:${re.source})`, "i");
 }
 
-export /** Mönstret, men inte när texten handlar om avsändarens inlämning. */
-function utanAvsandare(re: RegExp): RegExp {
-  return new RegExp(`^(?![\\s\\S]*(?:${OMBUD_AVSANDARE.source}))[\\s\\S]*(?:${re.source})`, "i");
+/** Mönstret, men inte när texten också matchar något av undantagen. */
+function utan(re: RegExp, ...undantag: RegExp[]): RegExp {
+  const sparr = undantag.map((u) => `(?![\\s\\S]*(?:${u.source}))`).join("");
+  return new RegExp(`^${sparr}[\\s\\S]*(?:${re.source})`, "i");
 }
 
-const AE_PHRASE_SV: Array<[RegExp, string]> = [
+/** Kunden har hämtat paketet: samma undantag som ombudsLage (budet eller avsändaren hämtar). */
+const KUNDEN_HAMTADE = utan(OMBUD_HAMTAT, OMBUD_AV_BUDET, OMBUD_AVSANDARE);
+/** Paketet ligger hos ombudet: inte avsändarens inlämning, och inte en leverans dit som inte skett. */
+const HOS_OMBUDET = utan(OMBUD_VANTAR, OMBUD_AVSANDARE, INTE_LEVERERAT);
+
+export const AE_PHRASE_SV: Array<[RegExp, string]> = [
   // — Lagerhantering hos avsändaren —
   // ☠️ MÅSTE ligga FÖRST. Alla fyra stegen sker innan transportören rör
   // paketet, och "picked and ready for packing" innehåller ordet "picked" —
@@ -99,6 +107,13 @@ const AE_PHRASE_SV: Array<[RegExp, string]> = [
   // inte säljaren som skickat — och 17TRACK-flödet säger redan så här.
   [/left (the )?warehouse|departed[^.]*warehouse|dispatched from[^.]*warehouse|shipped (out )?from[^.]*warehouse/i,
     "Paketet har lämnat avsändarens lager."],
+  // — Ombudet — FÖRE avsändningen och sista milen, som i lib/track-i18n.ts:
+  // "handed over to the ParcelShop" innehåller "handed over to", och "collected
+  // by the recipient at the pick-up point" innehåller "at the pick-up point".
+  // Låg de efter fick /sparning en text som motsade statusen (granskningen
+  // 2026-12-03). Hämtat före "hos ombudet", för båda nämner ombudet.
+  [KUNDEN_HAMTADE, "Paketet är hämtat hos ombudet"],
+  [HOS_OMBUDET, "Paketet finns för upphämtning hos ditt ombud"],
   // — Förberedelse / avsändning —
   [/(order|package) information received|awaiting shipment/i, "Fraktsedel skapad – paketet förbereds"],
   [/order shipped|seller has shipped/i, "Säljaren har skickat ditt paket"],
@@ -117,9 +132,6 @@ const AE_PHRASE_SV: Array<[RegExp, string]> = [
   // kvar på engelska: bindestrecket föll utanför både "pick ?up" och "pickup".
   [/available for pick[- ]?up|ready for pick[- ]?up|awaiting (your )?collection|at (the )?(pick[- ]?up|service) point/i,
     "Paketet finns för upphämtning hos ditt ombud"],
-  // Hämtat hos ombudet före "hos ombudet": texterna nämner båda ombudet.
-  [OMBUD_HAMTAT, "Paketet är hämtat hos ombudet"],
-  [utanAvsandare(OMBUD_VANTAR), "Paketet finns för upphämtning hos ditt ombud"],
   [UTE_FOR_LEVERANS, "Paketet är ute för leverans"],
   [levererat(/delivered|delivery (completed|successful)/), "Paketet är levererat"],
   [/returned to (seller|sender)|being returned/i, "Paketet returneras till avsändaren"],

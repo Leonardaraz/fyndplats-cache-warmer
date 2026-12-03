@@ -79,6 +79,24 @@ export const OMBUD_VANTAR =
 /** Avsändarens inlämning hos ett ombud, i början av resan. */
 export const OMBUD_AVSANDARE = /\b(?:sender|shipper|avsändaren?)\b/i;
 
+/**
+ * Budet som hämtar paketet hos ett ombud i början av resan: "picked up from the
+ * ParcelShop by GLS", "picked up from service point by courier". Det är inte
+ * kundens hämtning, och var levererat på dag ett (granskningen 2026-12-03).
+ */
+export const OMBUD_AV_BUDET = /\bby (?:the )?(?:courier|carrier|driver|gls|dhl|ups|dsv|schenker|postnord|dpd|bring|budbee|instabox|fedex|tnt)\b/i;
+
+/**
+ * "delivered" som inte har skett eller ska ske: "could not be delivered to the
+ * ParcelShop", "is expected to be delivered to the ParcelShop", "requested the
+ * package be delivered to a UPS Access Point". Då ligger paketet inte hos
+ * ombudet, och ett misslyckat försök blev annars "kan hämtas" (granskningen
+ * 2026-12-03). Tvilling till INTE_LEVERERAT i lib/track-i18n.ts och
+ * lib/ae-track.ts; proven fäller om de glider isär.
+ */
+export const INTE_LEVERERAT =
+  /\bundelivered\b|(?:\b(?:not|never|cannot)\b|n['’]t\b)[^.;]*\bdelivered\b|\b(?:be|being)\s+delivered\b/i;
+
 /** Rader som inte säger var paketet är: ett meddelande till kunden, eller en tom uppdatering. */
 export const OMBUD_BRUS = /\b(?:notif(?:y|ied|ication)|notice|reminder|e-?mail|sms)\b|shipping update|transport(?:ation)? update/i;
 
@@ -89,17 +107,39 @@ export type OmbudsLage = "vantar" | "hamtat" | null;
  * ombud ("vantar"), hämtat där ("hamtat"), eller ingetdera (null). Ett
  * meddelande till kunden eller en tom uppdatering ovanpå hoppas över, för de
  * säger inte att paketet har flyttat.
+ *
+ * Hämtat räknas inte när budet eller avsändaren är den som hämtar (början av
+ * resan), och "hos ombudet" inte när leveransen dit inte har skett eller bara
+ * ska ske. Raden säger då ingenting om ombudet, och statusen avgör.
  */
 export function ombudsLage(texterNyastForst: ReadonlyArray<string | null | undefined>): OmbudsLage {
   for (const t of texterNyastForst) {
     const s = (t ?? "").trim();
     if (!s) continue;
-    if (OMBUD_HAMTAT.test(s)) return "hamtat";
-    if (OMBUD_VANTAR.test(s) && !OMBUD_AVSANDARE.test(s)) return "vantar";
+    if (OMBUD_HAMTAT.test(s) && !OMBUD_AV_BUDET.test(s) && !OMBUD_AVSANDARE.test(s)) return "hamtat";
+    if (OMBUD_VANTAR.test(s) && !OMBUD_AVSANDARE.test(s) && !INTE_LEVERERAT.test(s)) return "vantar";
     if (OMBUD_BRUS.test(s)) continue;
     return null;
   }
   return null;
+}
+
+/** En händelse som 17TRACK skickar den: text och tid. */
+export type SparHandelse = { description?: string | null; time_utc?: string | null; time_iso?: string | null };
+
+/**
+ * Transportörens texter, nyast först: den senaste händelsen och sedan alla
+ * transportörers händelser sorterade på tid. 17TRACK skickar händelserna per
+ * transportör, så en rad ur den första transportören kunde läsas före en nyare
+ * ur den andra. Webhooken och /api/track läser ombudet ur samma ordning, så
+ * att mejlet och /sparning säger samma sak (granskningen 2026-12-03).
+ */
+export function texterNyastForst(senaste: SparHandelse | null | undefined, handelser: ReadonlyArray<SparHandelse>): string[] {
+  const tid = (e: SparHandelse) => Date.parse(e.time_utc ?? e.time_iso ?? "") || 0;
+  const sorterade = [...handelser].sort((a, b) => tid(b) - tid(a));
+  return [senaste?.description, ...sorterade.map((e) => e.description)].filter(
+    (t): t is string => typeof t === "string" && t.trim() !== "",
+  );
 }
 
 /**
@@ -249,9 +289,15 @@ export function väntaPåGls(beslut: LeveransBeslut, källansTider: ReadonlyArra
  * Statusen som mappningen (FyndplatsSparning) ska få efter beslutet, eller
  * null när den ska stå kvar. Ett paket hos ett ombud blir aldrig "delivered":
  * då hade leveranssvepet skickat orderns levererat-mejl ändå.
+ *
+ * ☠️ En misslyckad leverans blir "delivery_failed", inte "exception"
+ * (granskningen 2026-12-03). Budet försöker igen eller lämnar paketet hos ett
+ * ombud, och pollen ska se det och skicka "kan hämtas" eller "levererat"
+ * (POLL_STATUSAR). "exception" lämnade urvalet för gott. Raden är inte heller
+ * "in_transit", så SMS-gissningen tar den inte.
  */
 export function mappningsStatus(beslut: LeveransBeslut, rawStatus: string | null | undefined): string | null {
-  if (beslut.typ === "mejl") return beslut.status === "delivery_failed" ? "exception" : beslut.status;
+  if (beslut.typ === "mejl") return beslut.status;
   if (rawStatus === "OutForDelivery") return "out_for_delivery";
   if (beslut.typ === "larm" || ärTerminalStatus(rawStatus)) return "exception";
   return null;
@@ -290,8 +336,11 @@ export function ärTerminalStatus(raw: string | undefined | null): boolean {
  * är levererat — annars hade det första mejlet gjort det andra omöjligt.
  * 'available_for_pickup' av samma skäl: paketet ligger hos ombudet, och
  * levererat-mejlet går när kunden har hämtat det (2026-12-03).
+ * 'delivery_failed' också: budet försöker igen eller lämnar paketet hos ett
+ * ombud, och "kan hämtas" eller "levererat" ska gå då (granskningen
+ * 2026-12-03). Samma status igen ger inget nytt mejl (pollen jämför med raden).
  */
-export const POLL_STATUSAR = ["in_transit", "out_for_delivery", "available_for_pickup"] as const;
+export const POLL_STATUSAR = ["in_transit", "out_for_delivery", "available_for_pickup", "delivery_failed"] as const;
 
 /** Äldre mappningar pollas inte. Ett paket som inte levererats på sex veckor
  *  är en avvikelse, inte en leverans som väntar — och varje rad kostar ett

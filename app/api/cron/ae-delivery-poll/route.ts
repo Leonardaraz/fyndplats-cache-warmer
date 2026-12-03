@@ -189,7 +189,9 @@ export async function GET(request: Request) {
       channel: "ae-poll",
       logg: "[ae-delivery-poll]",
     });
-    if (status === "delivery_failed") {
+    // Larmet från kanalen som vann anspråket (se webhooken): förloraren vet inte
+    // om kunden fick mejlet.
+    if (status === "delivery_failed" && (utfall.sent || utfall.reason !== "duplicate_suppressed")) {
       await larmaLeverans({
         trackingNumber: rad.tracking_number,
         orderId: rad.order_id,

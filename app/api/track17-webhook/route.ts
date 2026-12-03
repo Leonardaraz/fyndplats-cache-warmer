@@ -36,7 +36,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { sparning } from "@/lib/wix-lager";
 import { verify17TrackSign } from "@/lib/track17";
 import { sendDeliveryNotification } from "@/lib/delivery-notify";
-import { leveransBeslut, mappningsStatus, medGlsStatus } from "@/lib/delivery-status";
+import { leveransBeslut, mappningsStatus, medGlsStatus, texterNyastForst } from "@/lib/delivery-status";
 import { maskCarrier } from "@/lib/carrier-mask";
 import { fetchGlsStatus } from "@/lib/gls-source";
 import { GLS_INGET_SVAR, liknarGlsNummer } from "@/lib/gls-track";
@@ -61,16 +61,6 @@ interface Track17PushRoot {
     latest_event?: Track17PushEvent;
     tracking?: { providers?: Array<{ provider?: { name?: string }; events?: Track17PushEvent[] }> };
   };
-}
-
-/** Transportörens texter, nyast först: senaste händelsen och sedan historiken. */
-function texterNyastForst(ti: Track17PushRoot["track_info"]): string[] {
-  const handelser = (ti?.tracking?.providers ?? []).flatMap((p) => p.events ?? []);
-  const tid = (e: Track17PushEvent) => Date.parse(e.time_utc ?? e.time_iso ?? "") || 0;
-  handelser.sort((a, b) => tid(b) - tid(a));
-  return [ti?.latest_event?.description, ...handelser.map((e) => e.description)].filter(
-    (t): t is string => typeof t === "string" && t.trim() !== "",
-  );
 }
 
 interface TrackingMappingRow {
@@ -136,7 +126,8 @@ export async function POST(req: NextRequest) {
   const rawStatus = ti?.latest_status?.status;
   const rawCarrier = ti?.tracking?.providers?.[0]?.provider?.name;
   const transportor = maskCarrier(rawCarrier);
-  const texter = texterNyastForst(ti);
+  // Transportörens texter, nyast först, i samma ordning som /api/track läser dem.
+  const texter = texterNyastForst(ti?.latest_event, (ti?.tracking?.providers ?? []).flatMap((p) => p.events ?? []));
   let beslut = leveransBeslut({ status: rawStatus, subStatus: ti?.latest_status?.sub_status, texterNyastForst: texter, transportor });
 
   // ☠️ GLS-paket: 17TRACK säger Delivered när DSV lämnat paketet hos ett ombud,
@@ -160,7 +151,8 @@ export async function POST(req: NextRequest) {
   // Spegla läget i mappningen oavsett om vi mejlar (driver bl.a. /sparning OCH
   // håller SMS-FIFO-poolen ren). Terminala status flyttas till 'exception' så
   // döda paket inte ligger kvar som in_transit och gissas i FIFO. Ett paket
-  // hos ett ombud blir 'available_for_pickup', aldrig 'delivered'.
+  // hos ett ombud blir 'available_for_pickup', aldrig 'delivered', och en
+  // misslyckad leverans 'delivery_failed', som pollen fortsätter följa.
   if (mapping) {
     const ny = mappningsStatus(beslut, rawStatus);
     if (ny) await updateMappingStatus(trackingNumber, ny);
@@ -189,7 +181,10 @@ export async function POST(req: NextRequest) {
     channel: "track17",
     logg: "[track17-webhook]",
   });
-  if (beslut.status === "delivery_failed") {
+  // Larmet går från kanalen som vann anspråket: förloraren vet inte om kunden
+  // fick mejlet, och larmet går bara en gång per paket och läge (granskningen
+  // 2026-12-03). Ett misslyckat utskick larmar med sitt skäl.
+  if (beslut.status === "delivery_failed" && (utfall.sent || utfall.reason !== "duplicate_suppressed")) {
     await larmaLeverans({
       trackingNumber,
       orderId: mapping.order_id,

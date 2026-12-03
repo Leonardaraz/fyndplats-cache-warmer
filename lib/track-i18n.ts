@@ -46,13 +46,28 @@ export const OMBUD_VANTAR =
 
 export const OMBUD_AVSANDARE = /\b(?:sender|shipper|avsändaren?)\b/i;
 
+export const OMBUD_AV_BUDET = /\bby (?:the )?(?:courier|carrier|driver|gls|dhl|ups|dsv|schenker|postnord|dpd|bring|budbee|instabox|fedex|tnt)\b/i;
+
 /**
- * Hos ombudet, men inte avsändarens inlämning i början av resan, och inte en
- * avi: "The recipient has been notified and the item delivered to the service
- * point" visas som AVI_FRAS, som förut (matchPhraseForStage).
+ * Hos ombudet, men inte avsändarens inlämning i början av resan, inte en
+ * leverans dit som inte har skett eller bara ska ske ("could not be delivered
+ * to the ParcelShop", granskningen 2026-12-03), och inte en avi: "The
+ * recipient has been notified and the item delivered to the service point"
+ * visas som AVI_FRAS, som förut (matchPhraseForStage).
  */
 const HOS_OMBUDET = new RegExp(
-  `^(?![\\s\\S]*(?:${OMBUD_AVSANDARE.source}|\\b(?:notif(?:y|ied|ication)|notice|reminder)\\b))[\\s\\S]*(?:${OMBUD_VANTAR.source})`,
+  `^(?![\\s\\S]*(?:${OMBUD_AVSANDARE.source}|${INTE_LEVERERAT.source}|\\b(?:notif(?:y|ied|ication)|notice|reminder)\\b))[\\s\\S]*(?:${OMBUD_VANTAR.source})`,
+  "i",
+);
+
+/**
+ * Kunden har hämtat paketet, men inte när budet eller avsändaren är den som
+ * hämtar hos ett ombud i början av resan ("picked up from the ParcelShop by
+ * GLS", granskningen 2026-12-03). Samma regel som ombudsLage i
+ * lib/delivery-status.ts.
+ */
+const KUNDEN_HAMTADE = new RegExp(
+  `^(?![\\s\\S]*(?:${OMBUD_AV_BUDET.source}|${OMBUD_AVSANDARE.source}))[\\s\\S]*(?:${OMBUD_HAMTAT.source})`,
   "i",
 );
 
@@ -88,7 +103,7 @@ export const PHRASE_SV: Array<[RegExp, string]> = [
   // consignee" innehåller "picked up by", och "handed over to the ParcelShop"
   // innehåller "handed over to". Hämtat före "hos ombudet", för båda nämner
   // ombudet.
-  [OMBUD_HAMTAT, "Paketet är hämtat hos ombudet."],
+  [KUNDEN_HAMTADE, "Paketet är hämtat hos ombudet."],
   [HOS_OMBUDET, "Paketet finns för upphämtning hos ditt ombud."],
   // — Upphämtning / inlämning till transportör —
   [/item.*(picked up|collected)|picked up by|has been collected|pickup scan/i,

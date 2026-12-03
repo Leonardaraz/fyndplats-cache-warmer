@@ -515,7 +515,7 @@ test("statusUtanNotis – ett meddelande till kunden gör inte paketet till en a
 test("☠️ ombudsmönstren i track-i18n och delivery-status är samma (tvillingar)", async () => {
   const i18n = await import("./track-i18n.ts");
   const ds = await import("./delivery-status.ts");
-  for (const namn of ["OMBUD_HAMTAT", "OMBUD_VANTAR", "OMBUD_AVSANDARE"] as const) {
+  for (const namn of ["OMBUD_HAMTAT", "OMBUD_VANTAR", "OMBUD_AVSANDARE", "OMBUD_AV_BUDET", "INTE_LEVERERAT"] as const) {
     assert.equal(i18n[namn].source, ds[namn].source, namn);
     assert.equal(i18n[namn].flags, ds[namn].flags, namn);
   }
@@ -533,4 +533,18 @@ test("☠️ matchPhrase – ett paket hos ett ombud är inte 'levererat' på /s
   assert.notEqual(matchPhrase("The parcel was handed over to the ParcelShop by the sender."), hos);
   // Vanligt levererat som förut.
   assert.equal(matchPhrase("The parcel has been delivered."), "Paketet är levererat.");
+});
+
+test("☠️ matchPhrase – ett misslyckat försök till ombudet och budets upphämtning är inte ombudet (granskningen 2026-12-03)", async () => {
+  const { matchPhrase } = await import("./track-i18n.ts");
+  const hos = "Paketet finns för upphämtning hos ditt ombud.";
+  const hamtat = "Paketet är hämtat hos ombudet.";
+  assert.notEqual(matchPhrase("The parcel could not be delivered to the ParcelShop."), hos);
+  assert.notEqual(matchPhrase("The parcel is expected to be delivered to the ParcelShop during the day"), hos);
+  assert.notEqual(matchPhrase("The parcel has been picked up from the ParcelShop by GLS"), hamtat);
+  assert.notEqual(matchPhrase("Shipment picked up from service point by courier"), hamtat);
+  // Som förut.
+  assert.equal(matchPhrase("The parcel has been picked up from the ParcelShop."), hamtat);
+  assert.equal(matchPhrase("The parcel was collected by the recipient at the pick-up point"), hamtat);
+  assert.equal(matchPhrase("The parcel has been handed over to the GLS ParcelShop"), hos);
 });
