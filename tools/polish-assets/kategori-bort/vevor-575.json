@@ -1,0 +1,41 @@
+{
+ "namn": "vevor-575",
+ "rader": [
+  {
+   "kort": "8d03fd12",
+   "pid": "8d03fd12-d3db-4a0b-bbf7-3200dcd69fa0",
+   "bort": [
+    "Trädgård & Utemöbler > Pool & spa",
+    "Trädgård & Utemöbler"
+   ],
+   "behall": [
+    "Bygg & Renovering",
+    "Bygg & Renovering > Värme, ventilation & AC"
+   ]
+  },
+  {
+   "kort": "d02316de",
+   "pid": "d02316de-664e-4481-9323-aa806897e43c",
+   "bort": [
+    "Trädgård & Utemöbler > Pool & spa",
+    "Trädgård & Utemöbler"
+   ],
+   "behall": [
+    "Bygg & Renovering",
+    "Bygg & Renovering > Värme, ventilation & AC"
+   ]
+  },
+  {
+   "kort": "9c38d313",
+   "pid": "9c38d313-b9fe-4f30-b901-a0ec2b23bb03",
+   "bort": [
+    "Trädgård & Utemöbler > Pool & spa",
+    "Trädgård & Utemöbler"
+   ],
+   "behall": [
+    "Bygg & Renovering",
+    "Bygg & Renovering > Värme, ventilation & AC"
+   ]
+  }
+ ]
+}
