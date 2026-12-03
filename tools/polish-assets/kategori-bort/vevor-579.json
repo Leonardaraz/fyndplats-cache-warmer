@@ -1,0 +1,29 @@
+{
+  "namn": "vevor-579",
+  "rader": [
+    {
+      "kort": "bc6c4987",
+      "pid": "bc6c4987-bc62-4fb5-99d6-fcd0e93b4cac",
+      "bort": [
+        "Sport & Fritid > Hantverk & sömnad",
+        "Sport & Fritid"
+      ],
+      "behall": [
+        "Hem & Inredning",
+        "Hem & Inredning > Förvaring & Organisering"
+      ]
+    },
+    {
+      "kort": "7539831a",
+      "pid": "7539831a-526d-4c2b-bbcc-f73024a01a3f",
+      "bort": [
+        "Trädgård & Utemöbler > Trädgårdsskötsel & Bevattning",
+        "Trädgård & Utemöbler"
+      ],
+      "behall": [
+        "Sport & Fritid",
+        "Sport & Fritid > Friluftsliv & Resa"
+      ]
+    }
+  ]
+}
