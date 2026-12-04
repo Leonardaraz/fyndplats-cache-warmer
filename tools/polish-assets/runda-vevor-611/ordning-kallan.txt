@@ -1,0 +1,5 @@
+7bf0c3da	position 3 är ett vanligt foto (lyftbordsvagnen sedd snett från höger med handtag och pedal, på vit botten), inte en måttbild
+42057c6e	position 3 är ett vanligt foto (tanken sedd snett från vänster med fästen på höger sida, på vit botten), inte en måttbild
+17a25daf	position 3 är en sammansatt bild (en hängare på en träbalk i ett tak överst och en hängare med små hängare och skruvar nederst), inte en måttbild
+e2a0b282	position 3 är ett vanligt foto (dörrskyddet sett snett framifrån med spegling, på vit botten), inte en måttbild
+133e114c	position 3 är ett vanligt foto (två uppfällda bord med ett hopfällt bord på högkant bakom, på vit botten), inte en måttbild
