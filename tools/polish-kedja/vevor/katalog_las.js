@@ -5,7 +5,7 @@
 // Mätt 2026-12-04 (runda vevor-630): hela katalogen via markörsidor tog 22 s med sex parallella strömmar, men `numericId` och `slug` går inte att
 // filtrera på, så markörerna måste sparas ur en första seriell läsning. Det här sättet slipper det och läser bara VEVOR-sidorna.
 //
-// Tre lägen (ändra konstanterna överst):
+// Fyra lägen (ändra konstanterna överst):
 //   fingeravtryck  Per sida `id8|texthash|textlängd|namnhash`, avgränsat med `~`, där texthash är FNV-1a över 64 bitar av UTF-8 i
 //                  `plainDescription` (butikens lagrade text, med taggar) och namnhash är samma hash över `namn\nadress\nSEO-titel\nmetabeskrivning`.
 //                  Samma hash som `fnv` i `tools/polish-gates/gatelib.py`, så `vantat-hash.tsv` går att jämföra rakt av. Sidorna delas i DELAR delar
