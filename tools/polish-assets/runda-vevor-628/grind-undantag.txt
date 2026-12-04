@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py knappmaskinens mått står som tal ur källan, och sidan skriver inga axelord för produktmåtten (källan skriver inte vilket mått som är längd, bredd och höjd)
