@@ -1,0 +1,29 @@
+{
+  "namn": "vevor-613",
+  "rader": [
+    {
+      "kort": "01dea958",
+      "pid": "01dea958-07cd-4d03-9458-a1ff04f5859b",
+      "bort": [
+        "Trädgård & Utemöbler > Trädgårdsmaskiner",
+        "Trädgård & Utemöbler"
+      ],
+      "behall": [
+        "Bil & Garage",
+        "Bil & Garage > Verkstadsutrustning"
+      ]
+    },
+    {
+      "kort": "301b15b8",
+      "pid": "301b15b8-61b3-48f5-96da-f2d2cbf8c5d8",
+      "bort": [
+        "Bygg & Renovering > Värme, ventilation & AC",
+        "Bygg & Renovering"
+      ],
+      "behall": [
+        "Bil & Garage",
+        "Bil & Garage > Husbil & husvagn"
+      ]
+    }
+  ]
+}
