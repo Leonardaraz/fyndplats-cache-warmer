@@ -14,6 +14,9 @@
 //                  samt grupper med lika SEO-titel, metabeskrivning eller namn.
 //   media          Listar sidor med färre än MINST bilder (`id8:antal:varianter`) och ett histogram. Kräver `fields` med MEDIA_ITEMS_INFO (utan det
 //                  ser varje sida ut att ha 0 bilder).
+//   valbilder      Räknar de foton varje val visar på sidor med ETT val: länkade foton plus de delade (foton som inget val länkar), eller hela
+//                  galleriet för ett val utan länkade foton. Listar val som visar färre än MINST (`id8:val:länkade+delade/galleri`). Sidor med
+//                  två val (5 av 201 med val 2026-12-04) räknas inte, eftersom en variant där visar unionen av båda valens foton.
 //
 // PAD lägger fältet `pad` sist i svaret så att Claude Codes verktyg sparar det i en fil (ett kortare svar kommer inline och kan inte sparas).
 // Klipp före fältet *pad* när filen läses i Python (`drift.py` gör det själv).
@@ -61,7 +64,7 @@ async function () {
     del = ids.slice(DEL * per, (DEL + 1) * per);
   }
   // 2. produkterna
-  const fields = LAGE === "fingeravtryck" ? ["PLAIN_DESCRIPTION"] : LAGE === "media" ? ["MEDIA_ITEMS_INFO"] : [];
+  const fields = LAGE === "fingeravtryck" ? ["PLAIN_DESCRIPTION"] : LAGE === "media" ? ["MEDIA_ITEMS_INFO"] : LAGE === "valbilder" ? ["MEDIA_ITEMS_INFO", "VARIANT_OPTION_CHOICE_NAMES"] : [];
   const grupper = [];
   for (let i = 0; i < del.length; i += 100) grupper.push(del.slice(i, i + 100));
   const produkter = [];
@@ -127,6 +130,40 @@ async function () {
     ut.histogram = hist;
     ut.antalUnderMinst = lag.length;
     ut.underMinst = lag.join(",");
+  } else if (LAGE === "valbilder") {
+    let enAxel = 0;
+    let flerAxlar = 0;
+    let valUtanLank = 0;
+    const hist = {};
+    const lag = [];
+    produkter.forEach(function (p) {
+      const opts = p.options || [];
+      if (!opts.length) return;
+      const items = (p.media && p.media.itemsInfo && p.media.itemsInfo.items) || [];
+      const lankade = new Set();
+      opts.forEach(function (o) {
+        ((o.choicesSettings && o.choicesSettings.choices) || []).forEach(function (c) {
+          (c.linkedMedia || []).forEach(function (m) { lankade.add(String(m.id || "")); });
+        });
+      });
+      if (opts.length > 1) { flerAxlar += 1; return; }
+      enAxel += 1;
+      const delade = items.filter(function (i) { return !lankade.has(String(i.id || "")); }).length;
+      ((opts[0].choicesSettings && opts[0].choicesSettings.choices) || []).forEach(function (c) {
+        const l = (c.linkedMedia || []).length;
+        if (l === 0) valUtanLank += 1;
+        const synliga = l > 0 ? l + delade : items.length;
+        const k = Math.min(synliga, 12);
+        hist[k] = (hist[k] || 0) + 1;
+        if (synliga < MINST) lag.push(String(p.id).slice(0, 8) + ":" + String(c.name).slice(0, 20) + ":" + l + "+" + delade + "/" + items.length);
+      });
+    });
+    ut.sidorMedEttVal = enAxel;
+    ut.sidorMedFlerVal = flerAxlar;
+    ut.valUtanLankadeBilder = valUtanLank;
+    ut.histogramSynligaPerVal = hist;
+    ut.antalValUnderMinst = lag.length;
+    ut.valUnderMinst = lag.join(",");
   }
   ut.ms = Date.now() - t0;
   if (PAD) ut.pad = "x".repeat(30000);
