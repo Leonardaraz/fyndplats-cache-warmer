@@ -110,3 +110,17 @@ på alla 20 produkterna. Det som lärdes:
    beröm av en namngiven medarbetare (*bär ett namn*).
 5. **Ta bort ett husdjurs namn och initialer sist i texten** i översättningen. Det stör inte
    grinden men är personuppgifter i en publik logg.
+
+**Runda 3 (`runda-recensioner-3`, 2026-12-04).** De 20 nästa (180 recensioner, 153 översatta och
+27 dolda): `torr` 23:45 och skrivning 23:46:14 till 23:48:32 (körning 47449361747) gav 0 fel och
+0 avvikelser. Samma regler gäller, och tre mönster återkom:
+
+1. **Kontorsstolar och gungstolar drar till sig nästan likadana tyska recensioner** med samma
+   uppbyggnad: beröm, *Dank verstellbarer ...*, ett litet minus som *Einziger Wermutstropfen* eller
+   *Kleiner Kritikpunkt* och ett avslut med *Aber sonst ...*. Två till fem per sida döljs som
+   *låter som reklamtext, inte som en kund*, medan konkreta recensioner på samma sida står kvar.
+2. **En signatur med namn och hemort sist i en text** (förnamn, initial och stad efter en
+   hälsning) och en brevsignatur med fullt namn döljs, också när `namn: true` saknas.
+3. **Sidans storleksgräns för husdjur** är en källa till motsägelser: en klöstunna för katter under
+   4,5 kg hade två recensioner om stora katter, och två hundvagnar hade recensioner om hundar över
+   sidans gräns. De döljs och listas åt Leonard i `FLAGGADE.md`.

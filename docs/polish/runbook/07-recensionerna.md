@@ -102,9 +102,9 @@ produkter (workflowens tak): `ids.tsv`, `las`, `recensioner.json`, `torr` och `s
 samma workflow.
 Mätt 2026-10-30, innan steget fanns: 263 publicerade produkter hade 1 451 sådana
 recensioner, alla från Aosom.
-Mätt 2026-12-04: 482 publicerade produkter hade 1 920 sådana recensioner. `runda-recensioner-1`
-och `runda-recensioner-2` tog de 40 med flest (507 recensioner, 438 översatta och 69 dolda), och
-442 produkter med 1 413 recensioner återstår (9 till 10 per produkt). Lärdomarna från rundan, bland dem att grinden fäller
+Mätt 2026-12-04: 482 publicerade produkter hade 1 920 sådana recensioner. `runda-recensioner-1` till
+`runda-recensioner-3` tog de 60 med flest (687 recensioner, 591 översatta och 96 dolda), och 422
+produkter med 1 233 recensioner återstår (9 per produkt eller färre). Lärdomarna från rundan, bland dem att grinden fäller
 *förhållandet mellan pris och kvalitet* och att en översättning under 0,4 gånger
 originalets längd vägras, står i `docs/claude/26-recensionerna-poleras-med-produkten.md`.
 Kör `python3 tools/polish-kedja/rec_langd.py <rundkatalog>` före pushen.
