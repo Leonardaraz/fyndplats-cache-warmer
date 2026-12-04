@@ -1,0 +1,2 @@
+19636e1f	galleriet behåller källordningen: ingen bild är en måttbild (säljbildens ritning med mått ligger inte i galleriet), och position 2 är struken
+ce31e6b8	galleriet behåller källordningen: ingen bild är en måttbild (säljbildens ritning och tabell med mått ligger inte i galleriet), och position 4 är struken
