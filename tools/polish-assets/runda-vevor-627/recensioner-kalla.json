@@ -1,0 +1,43 @@
+{
+  "19636e1f": {
+    "productId": "19636e1f-97c3-4d14-8c89-dac4a7597cca",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-tekql1",
+        "betyg": 5,
+        "datum": "2026-10-03",
+        "foton": 3,
+        "text": "Great product! Bought for making spirit buttons for a local school. Very easy to put together and use. Thankful for the cutting circles that is included. I made several buttons in a matter of minutes! This product includes enough supplies to make 300 different size buttons and costs pennies to make. Which means a higher profit margin for my business"
+      },
+      {
+        "id": "gen-3p6w7c",
+        "betyg": 5,
+        "datum": "2026-09-10",
+        "foton": 1,
+        "text": "Perfect! Product has no issues. Works exactly as described. Would highly recommend."
+      }
+    ]
+  },
+  "ce31e6b8": {
+    "productId": "ce31e6b8-94b5-4cde-a88a-1f97cea3ce77",
+    "synliga": 0,
+    "dolda": 9,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-f8hp0x",
+        "betyg": 5,
+        "datum": "2026-09-03",
+        "foton": 2,
+        "text": "Wenn man etwas kreativ ist, kann man unendliche Sachen Zaubern. Ich bin mehr als zufrieden"
+      }
+    ]
+  }
+}
