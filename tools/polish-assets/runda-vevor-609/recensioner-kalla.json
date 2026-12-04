@@ -1,0 +1,91 @@
+{
+  "57b689c4": {
+    "productId": "57b689c4-1c7e-46a0-b046-b5e5de3cd15f",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "bd92dfda": {
+    "productId": "bd92dfda-8f41-4e4d-9522-e3083de98f34",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "1ae5a341": {
+    "productId": "1ae5a341-d6a0-43d9-86f4-68ad86e8bb64",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1ab4yo",
+        "betyg": 5,
+        "datum": "2025-09-10",
+        "foton": 0,
+        "text": "Sturdy structure, easy to install, great helper for matches and training!"
+      }
+    ]
+  },
+  "47c69444": {
+    "productId": "47c69444-a5df-41e0-9290-3b81905ce72d",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1c1vgf3",
+        "betyg": 5,
+        "datum": "2026-09-12",
+        "foton": 0,
+        "text": "Perfekt!! leicht zusammen zu bauen und super Ergebnisse mit dieser Maschine!"
+      },
+      {
+        "id": "gen-1ucs6ag",
+        "betyg": 5,
+        "datum": "2026-07-18",
+        "foton": 0,
+        "text": "Easy to put together and easy to use. I highly recommend to anyone."
+      },
+      {
+        "id": "gen-166357y",
+        "betyg": 5,
+        "datum": "2026-05-07",
+        "foton": 0,
+        "text": "Rapport qualité/prix imbattable, excellent pour commencer la sérigraphie."
+      },
+      {
+        "id": "gen-3i90pw",
+        "betyg": 4,
+        "datum": "2026-08-02",
+        "foton": 1,
+        "text": "Toimiva laite harrastajalle kun ei vaadita erittäin suurta tarkkuutta. Vaatii jonkin verran työtä kokoamisvaiheessa, jotta saadaan riittävän tarkat ja stabiilit kääntövarret. Riittää hyvin omaan käyttöön. Kuvassa pala ensimmäisestä 2-väripainatuskokeilusta."
+      },
+      {
+        "id": "gen-1a72g3p",
+        "betyg": 4,
+        "datum": "2025-05-07",
+        "foton": 0,
+        "text": "The four color carousel is very sturdy. It was easy to set up, but it takes some adjustment to get the arms to go down at the exact right position. Alll the tools were included and every little bolt was there.The price is really impressive. I'm very satisfied with this product."
+      }
+    ]
+  },
+  "8b8432d8": {
+    "productId": "8b8432d8-57e8-4608-b450-7a69e1be6ad6",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
