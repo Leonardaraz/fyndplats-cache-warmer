@@ -89,3 +89,24 @@ på alla 20 produkterna. Det som lärdes:
 6. **Dölj det som bara är butiken eller leveransen.** En recension om sökning, beställning,
    pris och fri frakt, en om en misslyckad leverans med budfirman och en fråga om en order
    eller en faktura är inga omdömen om varan.
+
+**Runda 2 (`runda-recensioner-2`, 2026-12-04).** De 20 nästa produkterna (195 recensioner, 160
+översatta och 35 dolda): `las` 23:23:50, `torr` 23:32:54 (75 s) och skrivning 23:34:17 till
+23:36:44 (körning 47447807939) gav 0 fel och 0 avvikelser. Det nya:
+
+1. **Läs sidans fakta före besluten.** Ett kort läsanrop mot Wix (`GET /stores/v3/products/<id>`
+   med `fields=PLAIN_DESCRIPTION`, som returnerar namn, val och de meningar som matchar ett
+   uttryck som *kg*, *hjul*, *färg* eller *termostat*) fångade tolv recensioner som säger emot
+   sidan: en hundvagn med högst 20 kg som en 25 kilos spaniel och fem pudlar fick plats i, en
+   husdjurssoffa med högst 4,5 kg som två recensioner kallade lagom för medelstora hundar, en
+   grillvagn med 15 kg på skivan och 10 kg i skåpet vars ägare tänkte ställa in en 11 kilos
+   gasolflaska, en elkamin utan termostat som en kund berömde för termostaten och en etanolbrasa
+   på 0,9 liter som en kund ville ha 1,5 liter av. De döljs och står i `FLAGGADE.md` åt Leonard.
+2. **Dölj ett säkerhetspåstående som sidan inte bekräftar**, till exempel att en kamins ovansida
+   förblir kall så att man kan ställa en kopp på den, eller att en etanolbrasa används på camping.
+3. **Ta bort tredjepartsmärken i översättningen** (en grill, en kamera och ett möbelhus nämndes),
+   fast grinden bara känner leverantörernas märken.
+4. **Dölj det som inte är ett omdöme:** en returfråga, en produkt som inte packats upp ännu, och
+   beröm av en namngiven medarbetare (*bär ett namn*).
+5. **Ta bort ett husdjurs namn och initialer sist i texten** i översättningen. Det stör inte
+   grinden men är personuppgifter i en publik logg.
