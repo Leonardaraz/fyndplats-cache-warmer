@@ -1,7 +1,8 @@
 # Förslag till fråga 604: en rad som heter *Kompatibel knappstorlek* är en storleksrad
 
-*(Claude, 2026-12-04, runda vevor-626 och 627. **Inte applicerat.** Patchen ändrar `lib/vevor/axelklass.ts` och ger en deploy,
-så den väntar på Leonards ja. Fråga 604 står i `tools/polish-gates/FLAGGADE-VEVOR.md`, blocken för runda 626 och 627.)*
+*(Claude, 2026-12-04, runda vevor-626 och 627. **Applicerad 2026-12-04 20:35 UTC** som en egen liten PR (#952, merge-commit `009f21aa6`),
+eftersom Leonard sa samma dag att en deploy är okej när den inte nollar hemsidans cache. Patchen ändrar `lib/vevor/axelklass.ts`.
+Fråga 604 står i `tools/polish-gates/FLAGGADE-VEVOR.md`, blocken för runda 626 och 627, och ligger kvar där som historik.)*
 
 ## Problemet
 
@@ -70,3 +71,11 @@ behandla en familj med olika *Kompatibel knappstorlek* som en storleksfamilj, vi
    andra ändringar (`docs/claude/01-bunta-ihop-deploys.md`). Workflowen läser koden på main, så en ändring på en gren hjälper inte.
 3. Kör `vevor-sammanslagning.yml` i läget `plan` för varje linje ovan (se *Syskon som återstår* i runda 627). Planen visar annars
    en rad som fortfarande räknas som funktion.
+
+## Utfall (2026-12-04, runda vevor-631)
+
+Merge-commiten fick sitt produktionsbygge för motorn 20:37, och butiksprojektets bygge hoppades över av `ignoreCommand`
+(*Canceled by Ignored Build Step*). Sex butikssidor mättes före och efter (20:30 och 20:39 UTC): samma `date`-stämpel på alla sex och
+åldrar som växte med de gångna sekunderna, ingen MISS, alltså ingen nollad cache. `plan` på servern för den gröna plastlinjen gick
+igenom direkt efter (körning 47421037996, 20:41), där den före patchen stoppade med `funktion_skiljer:Kompatibel knappstorlek`.
+Den gröna linjen (tre storlekar) och lådskenorna blev sammanslagna sidor i runda vevor-631.

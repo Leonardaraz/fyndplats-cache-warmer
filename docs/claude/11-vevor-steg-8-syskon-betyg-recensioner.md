@@ -567,3 +567,45 @@ nästa familj kan hoppa över:
     en handduschens närbild som båda har). Samma rullfoto kan stå två gånger på en sida (en med
     ett litet underlägg i hörnet): strykningen valde den med underlägget. Utfallet står i
     `tools/polish-gates/FLAGGADE-VEVOR.md` (rx).
+
+**☠️ Butikens delade alternativ *Storlek* är full: ett nytt värde får inte plats (mätt 2026-12-04,
+runda vevor-631).** `byt` med den nya axeln *Storlek* föll två gånger när värdena inte fanns
+sedan förut (träningsskorna `92621717` och `333dcc59` med *UK 7 / US 8* och *UK 11 / US 12*,
+bågstativen `b798ce58` och `d7511754` med *2,4 × 2,4 m* och *2 × 2 m*) med `variantskrivningen
+föll: Wix 400 ... CHOICES_LIMIT_EXCEEDED` (*Choices limit exceeded, more then 1000 choices per
+customization*). Ingenting skrevs, och bilderna som hunnit läggas till rullades tillbaka
+(bågstativets galleri 6 → 11 → 6). Orsaken är inte värdenas tecken: en option med samma namn och
+render-typ är en **delad customization för hela butiken** (`lib/wix/limits.ts`,
+`lib/wix/prune-customizations.ts`), och *Storlek* (TEXT_CHOICES) hade **999 av 1 000 val**, varav
+909 används av en produkt och 86 är föräldralösa enligt nattens prune. Ett värde som redan finns
+i hinken kostar inget: de gröna maskinernas *25 mm*, *32 mm* och *58 mm* gick direkt, och
+lådskenornas axel *Längd* (127 av 1 000) har gott om plats. Ett nytt namn tar en av de få lediga
+platserna, och två nya ryms inte. Före en sammanslagning på *Storlek*: läs hinken
+(`POST /stores/v3/customizations/query`, bara läsning, räkna `choicesSettings.choices`) och
+kontrollera att varje värde, exakt stavat, redan finns, eller välj en axel med eget namn och plats
+(*Längd*, *Förpackning*), eller låt sidan vänta. Att frigöra de 86 kräver att Leonard slår på
+pruningen (`PRUNE_DRY_RUN=false` i Vercel, nattens `prune-customizations.yml` är en torrkörning
+som skulle ta 965 föräldralösa val och 33 tomma customizations i hela butiken), och det gjordes
+inte. Värdet får inte ha parenteser (`varde_ogiltigt`).
+
+**Fler fällor i verktygen (runda vevor-631).**
+
+1. **`sku_upptagen` gäller också givarens egen SKU.** Lådskenornas givare hade importens SKU
+   `FP-6-par-ladskenor-406-4-mm`, och `byt` med `sku=` på samma SKU föll, eftersom givarens
+   produkt fortfarande bär den. Lämna `sku` tomt (standard är sidans SKU plus de nya värdena)
+   eller välj ett namn som ingen produkt har. Standardnamnet kan också vara taget: på
+   snabbbytesmaskinerna var `FP-knappmaskin-58-mm-75-mm` upptaget av stålmaskinens variant.
+2. **`kor_wf.py` väntar ut den senaste körningen.** Tre `plan` som dispatchades samtidigt fångade
+   alla samma körning, så två av tre planer visade fel sidas svar. Kör `plan` en i taget
+   (cirka 35 sekunder var).
+3. **En jobblista som läses med `IFS=$'\t' read` slår ihop tomma fält** (tab räknas som
+   blanktecken), så `bilder` fick värdet *nej* och jq föll före anropet. Använd `|` som avgränsare.
+4. **Läs givarna före `byt`** (`hamta_vevor.js` och `ingest.py`): efteråt är givarens artikel tömd
+   ur mappningen, och `kallor_extra.py` får ingen avläsning.
+5. **Scenfotot kan bära märkningen *AI-Generated Character and Scene* nederst i hörnet**, och den syns
+   inte på kontaktarket. Alla fem snabbbytesmaskinerna hade den på position 2. Kör `horn.py` på varje
+   scenfoto, stryk fotot på värden med *Bilder bort* före sammanslagningen och lämna det utanför
+   givarna med `bilder=1,3,4,5,6`.
+6. **En säljbild kan säga emot specifikationen.** Säljbild 7 på 75 mm-maskinen `f4e8b5db` skriver
+   *Compatible Badge Mold Φ25 + Φ32 + Φ58 + Φ75 Round (each set)* och 4 kg, medan titeln och
+   specifikationen bara säger Φ75, så sidan hålls tills det är avgjort.
