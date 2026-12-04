@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py byggaren hittar ingen måttrad med axelbokstäver och tolkar därför inget facit: sidan har inget produktmått med bredd, djup eller höjd, för kabelns enda mått är längden. Siffrorna på sidan är längderna (6,1, 19,81 och 30,48 m och 20, 65 och 100 fot), trådtjockleken (10 AWG och 6 mm²), spänningen och strömmen (1500 V och 30 A), temperaturerna (105, 221, 90 och 194 grader), vikterna (1,02 och 5,19 kg), livslängden på över 25 år och texten 65FT på etiketten på ett foto
