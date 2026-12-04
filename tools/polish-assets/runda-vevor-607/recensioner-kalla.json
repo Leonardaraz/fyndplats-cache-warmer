@@ -1,0 +1,98 @@
+{
+  "ba7f471f": {
+    "productId": "ba7f471f-438f-4f54-8865-9351128cf8f2",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "cf23b850": {
+    "productId": "cf23b850-34da-4b26-ae31-8bb78b06babd",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-jfiux4",
+        "betyg": 5,
+        "datum": "2026-09-03",
+        "foton": 0,
+        "text": "My husband cut one of the cables a bit too short, so we had to order a couple more couplers so we could finish the project. The couplers need to be crimped to the cable pieces. Overall, I am happy with the railing because it is cost effective."
+      },
+      {
+        "id": "gen-upopvg",
+        "betyg": 5,
+        "datum": "2026-08-02",
+        "foton": 0,
+        "text": "Really love it, great product, recommend it to everyone who want simplicité and great design!"
+      },
+      {
+        "id": "gen-1g0fsnq",
+        "betyg": 5,
+        "datum": "2026-07-28",
+        "foton": 1,
+        "text": "Was very happy with the quality and the finish. We did change the top of the railing and replaced it with dressed jarrah which we varnished with a satin finish and that really set it off"
+      },
+      {
+        "id": "gen-1jy4bd9",
+        "betyg": 5,
+        "datum": "2026-03-27",
+        "foton": 0,
+        "text": "Very hard to believe you get this kind of quality for this price"
+      },
+      {
+        "id": "gen-15jkhcm",
+        "betyg": 4,
+        "datum": "2026-06-20",
+        "foton": 0,
+        "text": "Si vous voulez acheter des câbles en plus, il n'est pas mentionné que le cable fournie a un diamètre de 5/32 (3.9mm). Et que dans les tubes, les troues pour le cable a un diamètre de 10mm. Il vienne avec les caches troue. Mais juste pour l'assemblage mentionné."
+      },
+      {
+        "id": "gen-1yd97xm",
+        "betyg": 3,
+        "datum": "2026-05-15",
+        "foton": 0,
+        "text": "I'm sure this is a great product. However, they've been sold out for months. So, I'm stuck with half as much railing as I need."
+      }
+    ]
+  },
+  "66e3f8ff": {
+    "productId": "66e3f8ff-ccc8-4001-a7cb-94b1ab2208aa",
+    "synliga": 0,
+    "dolda": 7,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "8b73a524": {
+    "productId": "8b73a524-9632-4f64-83ae-8f45aebde341",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "6500eb3a": {
+    "productId": "6500eb3a-5fa0-4d76-8c53-051289ed6786",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-15mclld",
+        "betyg": 5,
+        "datum": "2023-12-08",
+        "foton": 0,
+        "text": "It did exactly what it was made for. I hauled an 9000 lbs travel trailer 400 km from Cape Breton to Mainland Nova Scotia. It was perfect. Thanks"
+      }
+    ]
+  }
+}
