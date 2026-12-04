@@ -1,0 +1,1 @@
+1c80c0b2	galleriet behåller källordningen: inget foto är en måttbild (säljbildernas tabell med mått ligger inte i galleriet), och varje storlek har sina foton i samma ordning, huvudbilden först
