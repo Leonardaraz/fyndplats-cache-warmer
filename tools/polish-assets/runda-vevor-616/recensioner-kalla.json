@@ -1,0 +1,28 @@
+{
+  "8286b0c3": {
+    "productId": "8286b0c3-a52d-43a0-be48-e3a3dcda89ea",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "9c034cc4": {
+    "productId": "9c034cc4-f972-4f77-9997-cfaa36c47bff",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-etwdz8",
+        "betyg": 5,
+        "datum": "2024-03-12",
+        "foton": 0,
+        "text": "I live in the country and my place loses power often I work on my trucks in the barn and when the power goes out i tend to be in the barn and it's always super dark with no light"
+      }
+    ]
+  }
+}
