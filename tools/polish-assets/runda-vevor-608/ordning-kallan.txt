@@ -1,0 +1,5 @@
+50e46b02	position 3 är ett vanligt foto (domkraften sedd snett framifrån med sadeln uppåt, på vit botten), inte en måttbild
+4ec076f1	position 3 är ett vanligt foto (verktyget med en liten flaska, en sexkantsnyckel, en luftkoppling och två små ringar framför, på vit botten), inte en måttbild
+f690eb6f	position 3 är ett vanligt foto (mattan i ett vardagsrum med en soffa och två fåtöljer), inte en måttbild
+21f82bec	position 3 är ett vanligt foto (två svarta rampar bredvid varandra, på vit botten), inte en måttbild
+06ce6638	position 3 är ett vanligt foto (hyllan med dekorerade dörrar i ett barnrum med leksaker), inte en måttbild
