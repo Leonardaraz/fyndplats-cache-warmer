@@ -1,0 +1,8 @@
+ba5a1555 1 6 position 1 hör till storleken 25 mm och position 6 till storleken 32 mm, och butiken visar bara den valda storlekens foton, så paret visas aldrig tillsammans
+ba5a1555 2 7 position 2 hör till storleken 25 mm och position 7 till storleken 32 mm, och butiken visar bara den valda storlekens foton, så paret visas aldrig tillsammans
+ba5a1555 3 8 position 3 hör till storleken 25 mm och position 8 till storleken 32 mm, och butiken visar bara den valda storlekens foton, så paret visas aldrig tillsammans
+ba5a1555 4 9 position 4 hör till storleken 25 mm och position 9 till storleken 32 mm, och butiken visar bara den valda storlekens foton, så paret visas aldrig tillsammans
+ba5a1555 4 14 position 4 hör till storleken 25 mm och position 14 till storleken 58 mm, och butiken visar bara den valda storlekens foton, så paret visas aldrig tillsammans
+ba5a1555 5 10 position 5 hör till storleken 25 mm och position 10 till storleken 32 mm, och butiken visar bara den valda storlekens foton, så paret visas aldrig tillsammans
+ba5a1555 7 12 position 7 hör till storleken 32 mm och position 12 till storleken 58 mm, och butiken visar bara den valda storlekens foton, så paret visas aldrig tillsammans
+ba5a1555 9 14 position 9 hör till storleken 32 mm och position 14 till storleken 58 mm, och butiken visar bara den valda storlekens foton, så paret visas aldrig tillsammans

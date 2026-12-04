@@ -1,0 +1,2 @@
+ba5a1555	galleriet behåller källordningen: inget foto är en måttbild (säljbildernas tabell med mått ligger inte i galleriet), och varje storlek har sina foton i samma ordning, huvudbilden först
+44977f42	galleriet behåller källordningen: inget foto är en måttbild (säljbildernas tabell med mått ligger inte i galleriet), och båda längderna delar samma sex foton, huvudbilden först
