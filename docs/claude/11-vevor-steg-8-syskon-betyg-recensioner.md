@@ -609,3 +609,10 @@ inte. Värdet får inte ha parenteser (`varde_ogiltigt`).
 6. **En säljbild kan säga emot specifikationen.** Säljbild 7 på 75 mm-maskinen `f4e8b5db` skriver
    *Compatible Badge Mold Φ25 + Φ32 + Φ58 + Φ75 Round (each set)* och 4 kg, medan titeln och
    specifikationen bara säger Φ75, så sidan hålls tills det är avgjort.
+
+**Fler fällor i verktygen (runda vevor-633).**
+
+1. **Formen tre tecken, bindestreck och tre till med en siffra vägras i varje fält som går till rutten** (text, alt-text, SEO-beskrivning och slug). Solkabelns *MC4-kontakter* och sluggen *mc4-svart* stoppades av `gate-form.py` och `bygg_runda.py`, så sidan skriver *kontakter av typen MC4*.
+2. **Standard-SKU:n (värdens SKU plus det nya värdet) kan vara ogiltig** (`sku_ogiltig`, mätt 2026-12-04 21:55 på `FP-30-48-m-100-fot` plus *6-1-m*). Ge då `sku` en egen kort SKU, till exempel `FP-solkabel-dubbel-6-1-m`, som ingen produkt har.
+3. **Ett foto kan ha två ägare i samma option, och ett foto utan ägare (`-`) är gemensamt.** På en sida med en enda option (*Längd*) ger en lista i `agare` ett foto åt två längder, och torrkörningen visar vyn per längd med butikens nya regel (`kombinationer`). Det kräver att butiksändringen *en bild per kombination* är ute, och `bygg-agare.py` kontrollerar att sidan bär `imageKopplingar` före en skarp körning.
+4. **Mät fotona före `plan`:** en familj vars foton bara är två olika vyer per färg kan inte nå fem foton per val och hålls (`06ff5f32` och `b9d0bc26`, de enkla solkablarna).
