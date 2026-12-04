@@ -1,0 +1,10 @@
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+ef46725b 16 trycket 16 till 20 MPa på etiketten på behållaren, läsbar på fotot position 3
+ef46725b 20 trycket 16 till 20 MPa på etiketten på behållaren, läsbar på fotot position 3 (200 bar och 160 bar står i källan)
+ef46725b 2,1 pumpvolymen 2,1 ml per varv på etiketten på behållaren, läsbar på fotot position 3
+ef46725b 200 strömmen 200 A i batteriraden på etiketten på behållaren, läsbar på fotot position 3
+ef46725b 30 tiden 30 sekunder för att starta på etiketten på behållaren, läsbar på fotot position 3
+ef46725b 270 tiden 270 sekunder för att stanna på etiketten på behållaren, läsbar på fotot position 3
+ef46725b 180 längsta driftstid 180 sekunder på etiketten på behållaren, läsbar på fotot position 3
+ef46725b 360 sammanhängande driftstid 360 sekunder som är för lång på etiketten på behållaren, läsbar på fotot position 3

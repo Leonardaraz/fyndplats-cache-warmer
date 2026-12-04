@@ -1,0 +1,5 @@
+2417dd34	position 3 är ett vanligt foto (pumpen snett framifrån med en rad tillbehör nedanför, på vit botten), inte en måttbild
+ef46725b	position 3 är ett vanligt foto (aggregatet snett framifrån med en etikett på behållaren, fyra kontakter och fjärrkontrollen, på vit botten), inte en måttbild
+878397f6	position 3 är ett vanligt foto (mottagaren och sändaren med en svart väska och ett par hörlurar, på vit botten), inte en måttbild
+96a384c4	position 3 är ett vanligt foto (solpanelen i fästet på en vit stolpe med tillbehören utlagda nedanför, på vit botten), inte en måttbild
+f514a357	position 3 är ett vanligt foto (solpanelen med stödben och plattan med två fläktar bredvid, på vit botten), inte en måttbild

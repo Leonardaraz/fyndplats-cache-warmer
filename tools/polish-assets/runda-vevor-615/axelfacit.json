@@ -1,0 +1,24 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "2417dd34": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "878397f6": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "96a384c4": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "ef46725b": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Label on the goods (photo 3, legible at full size): the black label on the front of the reservoir reads the type name Hydraulic Power Unit with a model code (not written), Double Action DC12V 1.6KW 16~20MPa and 4.5Quart (about 4.5L) 2.1mL/r, a company name and address (not written), and WARNING 1 The battery power must be sufficient, current 200A, voltage to match with the machine; 2 This vehicle hydraulic pump is a working system with a duty class name (not written), not continuous operation, 30 seconds to start, 270 seconds to stop, the maximum working time of 180 seconds, intermittent 360 seconds continuous working time is too long, will cause motor short circuit or damage. The label also carries representative addresses, conformity and recycling marks, a made-in line and a support web address, none of which are written."
+ },
+ "f514a357": {
+  "tyska": "",
+  "svenska": ""
+ }
+}
