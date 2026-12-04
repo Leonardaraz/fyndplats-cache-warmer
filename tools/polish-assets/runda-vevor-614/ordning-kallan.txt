@@ -1,0 +1,5 @@
+71be8bcf	position 3 är ett vanligt foto (pumpen sedd framifrån på sin fästplatta med tillbehören nedanför, på vit botten), inte en måttbild
+7b3f13b3	position 3 är ett vanligt foto (tanken med uppfälld lock, elpump, munstycke och uppsnodd slang på vit botten, samma foto som position 1 och struket), inte en måttbild
+b84a8348	position 3 är ett vanligt foto (rökmaskinen med förvaringsväska, flaska, batteriklämmor, kabel och slang utlagda på vit botten), inte en måttbild
+acd26610	position 3 är ett vanligt foto (solpanelen i fästet snett uppifrån med en kabel med kontakt och nedanför en kabel med krokodilklämmor, på vit botten), inte en måttbild
+5206d1d1	position 3 är ett vanligt foto (solpanelen med stödben och två svarta fläktar bredvid, på vit botten), inte en måttbild

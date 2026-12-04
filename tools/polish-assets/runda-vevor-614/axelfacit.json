@@ -1,0 +1,24 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "5206d1d1": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "71be8bcf": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "7b3f13b3": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "acd26610": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "b84a8348": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Sales pictures (twelve; pictures 1, 8, 9, 10, 11 and 12 are photos): picture 2 reads Pinpoint Leaks in Minutes, Meets various routine inspection needs, 1 PSI Low Pressure, 7 PSI Medium Pressure, Quick, Accurate, DC12V Power Supply and Mode Knob; picture 3 reads One Machine Detects Multiple Issues with six symptoms (check engine light on, intake hissing sound, rough idle, increased fuel use, loss of power, minor exhaust abnormalities) and three vehicle icons (motorcycle, car, truck); picture 4 reads Adjustable Output Pressure, Fully fills mid- and low-sensitivity systems with smoke, a knob marked EVAP and Normal with the label Pressure Regulation, 1 PSI Low Pressure and 7 PSI Medium Pressure; picture 5 reads Built-in Air Pump, No extra equipment purchase required, Automatic and Efficient Operation, 6-8 L/min Output Flow Rate and a comparison with an External Air Pump; picture 6 reads Hang It Up, Better Access and Clearer Readings, Lightweight, Compact and Detachable Hook. | Source bullets, specification and title (Swedish, from the source reading): the title says a leak detector for car smoke machines, DC 12V EVAP vacuum diagnostic tester with built-in air pump and adjustable pressure; bullet one says it supports leak detection for evaporation systems, vacuum hoses, intake channels and light exhaust leaks and suits cars, boats and motorcycles for daily diagnostic use; bullet two says smoke mode emits smoke directly to quickly indicate and trace leaks and suits routine inspections and practical maintenance; bullet three says the built-in air pump delivers low to medium pressure so the smoke can fill the system completely while staying suitable for sensitive components; bullet four says the sealing kit contains 1 adapter fitting and 1 EVAP adapter for sealing lines and ports; bullet five says it works from -4F to 167F / -20C to 75C, has an overheat indicator and automatic shut-off, and that 10-20 ml of smoke fluid, massage oil or glycerin is added before use. Specification rows: voltage DC 12V; smoke mode current 3A; output pressure (2 levels) 1 PSI / 0.07 bar, 7 PSI / 0.48 bar; output flow rate 6 L/min; rated power 35W; operating temperature -4F to 167F / -20C to 75C; color black, orange; main material steel, aluminum, brass, silicone; product weight 1.71 kg; product size 6.9 x 5.0 x 6.4 in / 175 x 128 x 162 mm."
+ }
+}

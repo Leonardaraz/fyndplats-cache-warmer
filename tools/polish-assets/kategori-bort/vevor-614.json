@@ -1,0 +1,28 @@
+{
+  "namn": "vevor-614",
+  "rader": [
+    {
+      "kort": "71be8bcf",
+      "pid": "71be8bcf-10b4-44e2-9fb5-ea5c39e4c7bd",
+      "bort": [
+        "Bygg & Renovering > Pumpar",
+        "Bygg & Renovering"
+      ],
+      "behall": [
+        "Bil & Garage",
+        "Bil & Garage > Husbil & husvagn"
+      ]
+    },
+    {
+      "kort": "b84a8348",
+      "pid": "b84a8348-12d8-474b-bff3-d66ce51e5edd",
+      "bort": [
+        "Bil & Garage > Bildelar"
+      ],
+      "behall": [
+        "Bil & Garage",
+        "Bil & Garage > Verkstadsutrustning"
+      ]
+    }
+  ]
+}

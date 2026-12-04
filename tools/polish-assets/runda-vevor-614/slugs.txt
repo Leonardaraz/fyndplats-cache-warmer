@@ -1,0 +1,5 @@
+71be8bcf maceratorpump-husbil-12-v-3-m-lyfthojd-45-l-min
+7b3f13b3 dieseltank-48-gallon-12-v-pump-4-m-slang-orange
+b84a8348 rokmaskin-lacksokning-bil-12-v-luftpump
+acd26610 solcellsladdare-20-w-12-v-mppt-justerbart-faste
+5206d1d1 soldriven-flakt-30-w-solpanel-tva-flaktar

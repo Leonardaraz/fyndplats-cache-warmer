@@ -1,0 +1,4 @@
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+71be8bcf 144 effekten på etiketten på pumpen, läsbar på fotot position 6
+71be8bcf 12 märkströmmen 12 A på etiketten på pumpen, läsbar på fotot position 6 (12 V och 12 gallon per minut står i källan)
