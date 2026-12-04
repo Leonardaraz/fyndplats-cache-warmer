@@ -1,0 +1,28 @@
+{
+  "ad9310b1": {
+    "productId": "ad9310b1-bfdc-4c2d-b446-3d9cf6b86fc9",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1qxkuw",
+        "betyg": 5,
+        "datum": "2026-10-24",
+        "kopt": "32 mm",
+        "foton": 0,
+        "text": "Ya habíamos comprado chapas de 32mm aquí y estábamos muy contentos, pero estas últimas que hemos comprado son diferentes. Estas son más altas con lo que hay que ejercer más presión y cuenta más realizar las chapas. Pero bueno... hacen su función."
+      },
+      {
+        "id": "gen-69yt6g",
+        "betyg": 5,
+        "datum": "2026-08-23",
+        "kopt": "58 mm",
+        "foton": 0,
+        "text": "My items arrived quickly and well packaged. Great Value!"
+      }
+    ]
+  }
+}
