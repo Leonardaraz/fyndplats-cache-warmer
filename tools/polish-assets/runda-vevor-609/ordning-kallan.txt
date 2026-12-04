@@ -1,0 +1,5 @@
+57b689c4	position 3 är ett vanligt foto (en hopfälld vagn bredvid en uppfälld vagn fylld med grönsaker, frukt, drycker och konservburkar, på vit botten), inte en måttbild
+bd92dfda	position 3 är en sammansatt bild (stället med ett genomskinligt hjul framför och en liten bild av ett hjul som spolas av), inte en måttbild
+1ae5a341	position 3 är ett vanligt foto (en spelare i svart tröja som skjuter mot målet, på vit botten), inte en måttbild
+47c69444	position 3 är ett vanligt foto (maskinen med en skiftnyckel, en sexkantsnyckel och en skruvmejsel, en tröja och en affisch) och används inte, inte en måttbild
+8b8432d8	position 3 är ett vanligt foto (hagen med en öppen dörr i ett vardagsrum med en hund och leksaker), inte en måttbild
