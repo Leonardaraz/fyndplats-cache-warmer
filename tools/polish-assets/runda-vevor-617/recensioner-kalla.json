@@ -1,0 +1,79 @@
+{
+  "a4b7ae9f": {
+    "productId": "a4b7ae9f-f823-4ffe-9871-91fbe3a966f9",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "354ba28d": {
+    "productId": "354ba28d-0344-4abe-92c2-d06c3b69743a",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-1bopyc5",
+        "betyg": 5,
+        "datum": "2026-06-04",
+        "foton": 0,
+        "text": "I got this printer when I started this journey and it was easy to learn and printed good. The only problem I ever had is that it would do charater artifacts in a line if I had pictures overlapping or going off the sheet but thats a user error just thought I would drop that here incase others have the problem"
+      },
+      {
+        "id": "gen-1uw0dbv",
+        "betyg": 5,
+        "datum": "2026-05-26",
+        "foton": 0,
+        "text": "Really easy to use. I’m not very tech savvy and even I can figure this out. Still figuring out how to best the best quality but for a stencil but I’m sure I can get it. Great product so far."
+      },
+      {
+        "id": "gen-1sn0dy5",
+        "betyg": 5,
+        "datum": "2026-02-17",
+        "foton": 0,
+        "text": "ik heb r 3 in gebruik en ben meer dan tevreden....en zeker voor deze prijs.. de kwaliteit van de afdrukken is vlekkeloos en erg scherp......de app werkt makkelijk zelfs voor mij..... ben niet erg handig met dit soort zaken..kortom een echte aanrader voor beginners en de professionele onder ons"
+      },
+      {
+        "id": "gen-adbhap",
+        "betyg": 5,
+        "datum": "2025-08-18",
+        "foton": 0,
+        "text": "It was actually really good, hard to find any this price point that performs. Im actually super happy with this purchase"
+      },
+      {
+        "id": "gen-uwts05",
+        "betyg": 5,
+        "datum": "2025-02-24",
+        "foton": 0,
+        "text": "Helppo, kätevä ja yksinkertainen käyttää hyvillä ominaisuuksilla. Olen tyytyväinen tähän. Hinta ja laatusuhde on kohdalla."
+      },
+      {
+        "id": "gen-u6otum",
+        "betyg": 5,
+        "datum": "2024-12-05",
+        "foton": 0,
+        "text": "Tökéletesen működik, 20 db indigó papírt is tartalmaz a készlet! A szállitás nem volt tűpontos pár napot csúszott, de ez a posta hibája volt!"
+      },
+      {
+        "id": "gen-u1zywx",
+        "betyg": 5,
+        "datum": "2024-09-16",
+        "foton": 0,
+        "text": "This printer is awesome! I have been able to become a better artist with this addition to my work! Thank you"
+      }
+    ]
+  },
+  "55cbefcf": {
+    "productId": "55cbefcf-cf8d-41a8-a8aa-7abc3736b5b9",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  }
+}
