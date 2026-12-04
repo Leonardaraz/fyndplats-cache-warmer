@@ -1,0 +1,8 @@
+7259b7e5 1 7 position 1 hör till seten 4 och position 7 till seten 1, och butiken visar bara det valda setets foton, så paret visas aldrig tillsammans
+7259b7e5 2 6 position 2 hör till seten 1 och position 6 till seten 1, och butiken visar bara det valda setets foton, så paret visas aldrig tillsammans
+7259b7e5 3 9 position 3 hör till seten 4 och position 9 till seten 1, och butiken visar bara det valda setets foton, så paret visas aldrig tillsammans
+7259b7e5 4 10 position 4 hör till seten 4 och position 10 till seten 1, och butiken visar bara det valda setets foton, så paret visas aldrig tillsammans
+7259b7e5 5 11 position 5 hör till seten 4 och position 11 till seten 1, och butiken visar bara det valda setets foton, så paret visas aldrig tillsammans
+7259b7e5 6 12 position 6 hör till seten 1 och position 12 till seten 1, och butiken visar bara det valda setets foton, så paret visas aldrig tillsammans
+7259b7e5 6 13 position 6 hör till seten 1 och position 13 till seten 1, och butiken visar bara det valda setets foton, så paret visas aldrig tillsammans
+7259b7e5 2 13 position 2 hör till seten 1 och position 13 till seten 1, och butiken visar bara det valda setets foton, så paret visas aldrig tillsammans

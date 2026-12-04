@@ -1,0 +1,1 @@
+7259b7e5	galleriet behåller källordningen: inget foto är en måttbild (säljbildernas tabeller ligger inte i galleriet), värdens fem foton först och därefter givarnas foton i den ordning sammanslagningarna kördes
