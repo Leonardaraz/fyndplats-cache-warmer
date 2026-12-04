@@ -27,6 +27,38 @@ export const LEAKY_PATTERN =
 export const INTE_LEVERERAT =
   /\bundelivered\b|(?:\b(?:not|never|cannot)\b|n['’]t\b)[^.;]*\bdelivered\b|\b(?:be|being)\s+delivered\b/i;
 
+// ☠️ Ombudet (2026-12-03). "Delivered to parcel locker" och liknande gjorde
+// deriveAeStatus till Delivered, och pollen mejlade "levererat" om ett paket
+// som låg hos ett ombud. Tvillingar till mönstren och ombudsLage i
+// lib/delivery-status.ts (den här modulen får inte importera därifrån), och
+// lib/ae-track.test.ts fäller om de glider isär. OBS: AliExpress text för
+// GLS-paket till DSV:s ombud är bara "Package delivered.", så för dem frågar
+// pollen GLS i stället (lib/gls-source fetchGlsStatus).
+export const OMBUD_HAMTAT =
+  /\b(?:picked up|collected)\b[^.]*\bfrom\b[^.]*\b(?:parcel ?shop|pick[- ]?up point|service ?point|access point|parcel ?locker|ooh[- ]?point|out[- ]of[- ]home)|\b(?:picked up|collected) by (?:the )?(?:consignee|recipient|receiver|customer)\b|\b(?:consignee|recipient|receiver|customer) (?:has )?(?:picked up|collected)\b|\butlämnad till mottagaren\b|\bhar hämtats (?:ut )?(?:hos|på|från|vid) (?:ombudet|utlämningsstället|servicestället)\b/i;
+
+export const OMBUD_VANTAR =
+  /\b(?:delivered|handed over)\b[^.]*\b(?:at|to)\b[^.]*\b(?:parcel ?shop|pick[- ]?up point|service ?point|access point|parcel ?locker|ooh[- ]?point|out[- ]of[- ]home)|\b(?:reached|arrived (?:at|in)|is (?:now )?at|waiting at)\b[^.]*\b(?:parcel ?shop|pick[- ]?up point|service ?point|access point|parcel ?locker|ooh[- ]?point|out[- ]of[- ]home)|\bavailable for (?:pick[- ]?up|collection)\b|\bready (?:for|to be) (?:pick[- ]?up|picked up|collection|collected)\b|\bawaiting (?:your |the )?(?:customer'?s? )?(?:collection|pick[- ]?up)\b|\b(?:finns|ligger) (?:att hämta|för upphämtning|hos ombudet|på utlämningsstället)\b|\bkan hämtas\b|\b(?:anlänt|ankommit|kommit) till (?:ditt )?(?:ombud(?:et)?|utlämningsstället|servicestället)\b/i;
+
+export const OMBUD_AVSANDARE = /\b(?:sender|shipper|avsändaren?)\b/i;
+
+export const OMBUD_AV_BUDET = /\bby (?:the )?(?:courier|carrier|driver|gls|dhl|ups|dsv|schenker|postnord|dpd|bring|budbee|instabox|fedex|tnt)\b/i;
+
+export const OMBUD_BRUS = /\b(?:notif(?:y|ied|ication)|notice|reminder|e-?mail|sms)\b|shipping update|transport(?:ation)? update/i;
+
+/** Samma regel som ombudsLage i lib/delivery-status.ts. */
+export function ombudsLage(texterNyastForst: ReadonlyArray<string | null | undefined>): "vantar" | "hamtat" | null {
+  for (const t of texterNyastForst) {
+    const s = (t ?? "").trim();
+    if (!s) continue;
+    if (OMBUD_HAMTAT.test(s) && !OMBUD_AV_BUDET.test(s) && !OMBUD_AVSANDARE.test(s)) return "hamtat";
+    if (OMBUD_VANTAR.test(s) && !OMBUD_AVSANDARE.test(s) && !INTE_LEVERERAT.test(s)) return "vantar";
+    if (OMBUD_BRUS.test(s)) continue;
+    return null;
+  }
+  return null;
+}
+
 // GLS skriver "The parcel is expected to be delivered during the day." när
 // paketet är ute för leverans. Delas av översättningen och statusen.
 const UTE_FOR_LEVERANS =
@@ -36,6 +68,17 @@ const UTE_FOR_LEVERANS =
 function levererat(re: RegExp): RegExp {
   return new RegExp(`^(?![\\s\\S]*(?:${INTE_LEVERERAT.source}))[\\s\\S]*(?:${re.source})`, "i");
 }
+
+/** Mönstret, men inte när texten också matchar något av undantagen. */
+function utan(re: RegExp, ...undantag: RegExp[]): RegExp {
+  const sparr = undantag.map((u) => `(?![\\s\\S]*(?:${u.source}))`).join("");
+  return new RegExp(`^${sparr}[\\s\\S]*(?:${re.source})`, "i");
+}
+
+/** Kunden har hämtat paketet: samma undantag som ombudsLage (budet eller avsändaren hämtar). */
+const KUNDEN_HAMTADE = utan(OMBUD_HAMTAT, OMBUD_AV_BUDET, OMBUD_AVSANDARE);
+/** Paketet ligger hos ombudet: inte avsändarens inlämning, och inte en leverans dit som inte skett. */
+const HOS_OMBUDET = utan(OMBUD_VANTAR, OMBUD_AVSANDARE, INTE_LEVERERAT);
 
 export const AE_PHRASE_SV: Array<[RegExp, string]> = [
   // — Lagerhantering hos avsändaren —
@@ -64,6 +107,13 @@ export const AE_PHRASE_SV: Array<[RegExp, string]> = [
   // inte säljaren som skickat — och 17TRACK-flödet säger redan så här.
   [/left (the )?warehouse|departed[^.]*warehouse|dispatched from[^.]*warehouse|shipped (out )?from[^.]*warehouse/i,
     "Paketet har lämnat avsändarens lager."],
+  // — Ombudet — FÖRE avsändningen och sista milen, som i lib/track-i18n.ts:
+  // "handed over to the ParcelShop" innehåller "handed over to", och "collected
+  // by the recipient at the pick-up point" innehåller "at the pick-up point".
+  // Låg de efter fick /sparning en text som motsade statusen (granskningen
+  // 2026-12-03). Hämtat före "hos ombudet", för båda nämner ombudet.
+  [KUNDEN_HAMTADE, "Paketet är hämtat hos ombudet"],
+  [HOS_OMBUDET, "Paketet finns för upphämtning hos ditt ombud"],
   // — Förberedelse / avsändning —
   [/(order|package) information received|awaiting shipment/i, "Fraktsedel skapad – paketet förbereds"],
   [/order shipped|seller has shipped/i, "Säljaren har skickat ditt paket"],
@@ -116,8 +166,14 @@ export type AeStatus = "Delivered" | "OutForDelivery" | "AvailableForPickup" | "
 export function deriveAeStatus(rawDescriptionsNewestFirst: string[]): AeStatus {
   const DELIVERED = /\bdelivered\b|delivery (completed|successful)/i;
   const FAILED = /delivery (attempt )?(failed|unsuccessful)|unable to deliver/i;
+  // Ombudet först: den senaste raden som säger något avgör om paketet ligger
+  // hos ett ombud eller är hämtat där. "Delivered to parcel locker" är inte
+  // levererat, och räknas inte som det i slingan nedan heller.
+  const ombud = ombudsLage(rawDescriptionsNewestFirst);
+  if (ombud === "vantar") return "AvailableForPickup";
+  if (ombud === "hamtat") return "Delivered";
   for (const d of rawDescriptionsNewestFirst) {
-    if (DELIVERED.test(d) && !FAILED.test(d) && !INTE_LEVERERAT.test(d)) return "Delivered";
+    if (DELIVERED.test(d) && !FAILED.test(d) && !INTE_LEVERERAT.test(d) && !OMBUD_VANTAR.test(d)) return "Delivered";
   }
   const newest = rawDescriptionsNewestFirst[0] ?? "";
   if (UTE_FOR_LEVERANS.test(newest) && !FAILED.test(newest)) return "OutForDelivery";

@@ -401,11 +401,39 @@ test("☠️ cronen: mottagaren ur spårningen, behörighet, torr utanför produ
 test("avimejlet: kort ämne, en knapp och transportören en gång (emails/delivery-notification.tsx)", () => {
   const mall = readFileSync(new URL("../emails/delivery-notification.tsx", import.meta.url), "utf8");
   assert.match(mall, /return pickupCode \? `Ditt paket kan hämtas – kod \$\{pickupCode\}` : "Ditt paket kan hämtas";/);
-  assert.match(mall, /\{arAvi \? `Visa hos \$\{lankensBud \?\? "transportören"\}` : "Hämta ditt paket"\}/);
-  // Ingen Spåra-knapp på en avi med länk, och transportören under knappen bara när knappen inte redan säger vem.
-  assert.match(mall, /\{trackingUrl && !\(arAvi && pickupUrl\) \? \(/);
+  // Avin, och sedan 2026-12-03 den misslyckade leveransen, med en länk: en knapp som säger vems sida den öppnar.
+  assert.match(mall, /const knappHosBudet = \(arAvi \|\| status === "delivery_failed"\) && Boolean\(pickupUrl\);/);
+  assert.match(mall, /\{knappHosBudet \? `Visa hos \$\{lankensBud \?\? "transportören"\}` : "Hämta ditt paket"\}/);
+  // Ingen Spåra-knapp då, och transportören under knappen bara när knappen inte redan säger vem.
+  assert.match(mall, /\{trackingUrl && !knappHosBudet \? \(/);
   assert.match(mall, /\{carrier && !lankensBud \? \(/);
   assert.match(mall, /Hämta senast <strong>\{sistaDag\}<\/strong>/);
   // Sista hämtdagen visas bara på avin.
   assert.match(mall, /const sistaDag = arAvi \? pickupDeadline : undefined;/);
+});
+
+test("☠️ kan hämtas utan kod och misslyckad leverans: budets sida, rätt krav och ingen mejladress i loggen (förslag 2026-12-03)", () => {
+  const mall = readFileSync(new URL("../emails/delivery-notification.tsx", import.meta.url), "utf8");
+  // UPS kräver fotolegitimation och spårningsnumret (UPS egen sida), så numret står i texten.
+  // Numret bara när det är ett UPS-nummer (granskningen 2026-12-03); annars legitimationen ensam.
+  assert.match(mall, /sparningsnummer && arUpsNummer\(sparningsnummer\)\n\s+\? `Ta med giltig fotolegitimation och spårningsnumret \$\{sparningsnummer\.trim\(\)\.toUpperCase\(\)\} när du hämtar det\. `\n\s+: "Ta med giltig fotolegitimation när du hämtar det\. "\)/);
+  assert.match(mall, /Hämta det inom 5–7 dagar, annars skickar UPS tillbaka det\./);
+  assert.match(mall, /sidansBud === "UPS" \? " Ombudets adress ser du hos UPS\." : ""/);
+  // DSV:s kod kommer i sms:et, inte på DSV:s sida. Adress och öppettider syns hos DSV när knappen finns.
+  assert.match(mall, /DSV skickar ett sms med koden – vänta in det innan du hämtar paketet\. /);
+  assert.match(mall, /Med BankID via länken i sms:et får du en QR-kod, annars visar du legitimation\./);
+  assert.match(mall, /sidansBud === "DSV" \? " Ombudets adress och öppettider ser du redan nu hos DSV\." : ""/);
+  assert.doesNotMatch(mall, /kod(?:en)? (?:syns|står) (?:också )?hos DSV/);
+  // Den misslyckade leveransen pekar på knappen den har.
+  assert.match(mall, /const sePaketet = sidansBud \? `Hos \$\{sidansBud\} ser du vad som händer nu\.` : "Följ paketet här nedanför för att se vad som händer nu\.";/);
+  assert.match(mall, /const body = statusBody\(status, pickupLocation, ombudsbud, trackingNumber, lankensBud\);/);
+
+  const notis = readFileSync(new URL("./delivery-notify.ts", import.meta.url), "utf8");
+  // Knappen byggs ur budet, och DSV-numret ur GLS-uppslaget, före dedup-anspråket.
+  assert.match(notis, /const dsvNummer = ombudsbud === "GLS" \? \(await fetchGlsSparning\(trackingNumber\)\)\?\.sistaLedNummer : undefined;/);
+  assert.match(notis, /const pickupUrl = budetsSida\(ombudsbud, trackingNumber, dsvNummer\);/);
+  assert.ok(notis.indexOf("const pickupUrl = budetsSida(") < notis.indexOf("await claimDeliveryNotification("), "länken byggs före anspråket");
+  // Loggen bär ordernumret, aldrig kundens mejladress.
+  assert.match(notis, /notis skickad: \$\{trackingNumber\} → order \$\{mottagare\.order_id \?\? "utan order"\}/);
+  assert.doesNotMatch(notis, /console\.[a-z]+\([^)]*customer_email/);
 });

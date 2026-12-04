@@ -21,7 +21,16 @@
 import { sparning } from "./wix-lager";
 import { resolveOrderId } from "./wix-order-lookup";
 import { orderPostnummer } from "./wix-order-fields";
-import { glsSokUrl, tolkaGlsSvar, type GlsSparning } from "./gls-track";
+import {
+  GLS_INGET_SVAR,
+  glsSokUrl,
+  glsStatusUrl,
+  glsSvaradeInte,
+  tolkaGlsStatus,
+  tolkaGlsSvar,
+  type GlsSparning,
+  type GlsSvar,
+} from "./gls-track";
 
 const WIX_BASE = "https://www.wixapis.com";
 
@@ -74,5 +83,39 @@ export async function fetchGlsSparning(sparningsnummer: string): Promise<GlsSpar
   } catch (err) {
     console.warn(`[gls] ${sparningsnummer}: ${steg} föll: ${err instanceof Error ? err.name : "fel"}`);
     return null;
+  }
+}
+
+/**
+ * GLS egen status för numret (rstt029), utan postnummer och utan ordern.
+ *
+ * - Statusen när GLS svarar med en.
+ * - Null när GLS svarade men inte känner numret (404, ett annat 4xx eller ett
+ *   svar utan status). Numret behöver inte vara GLS.
+ * - GLS_INGET_SVAR när GLS inte svarade alls (tidsgräns, nätfel, 5xx, 408,
+ *   429 eller ett svar som inte går att läsa). AliExpress-pollen väntar då och
+ *   frågar igen (väntaPåGls i lib/delivery-status); webhooken beslutar som om
+ *   GLS inte frågats.
+ *
+ * Kastar aldrig.
+ */
+export async function fetchGlsStatus(sparningsnummer: string): Promise<GlsSvar> {
+  try {
+    const res = await fetch(glsStatusUrl(sparningsnummer), {
+      headers: {
+        Accept: "application/json",
+        "User-Agent": "Fyndplats/1.0 (+https://www.fyndplats.se/sparning)",
+      },
+      cache: "no-store",
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) {
+      console.warn(`[gls] status ${sparningsnummer}: GLS svarade HTTP ${res.status}`);
+      return glsSvaradeInte(res.status) ? GLS_INGET_SVAR : null;
+    }
+    return tolkaGlsStatus(await res.json());
+  } catch (err) {
+    console.warn(`[gls] status ${sparningsnummer}: föll: ${err instanceof Error ? err.name : "fel"}`);
+    return GLS_INGET_SVAR;
   }
 }

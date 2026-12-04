@@ -379,3 +379,43 @@ test("☠️ en GLS-text som tabellen inte känner går aldrig genom den allmän
   assert.match(bygg, /h\.beskrivning \?\? h\.original/, "en okänd GLS-text visas inte som GLS skrev den");
   assert.doesNotMatch(bygg, /toSwedish\(|PHRASE_SV|matchPhrase\(/, "GLS-texten går genom den allmänna översättningen igen");
 });
+
+test("☠️ tolkaGlsStatus – DSV:s ombud är AvailableForPickup (rstt029, 10279 och 10290, 2026-12-03)", async () => {
+  const { tolkaGlsStatus } = await import("./gls-track.ts");
+  const svar = (statusInfo: string, statusText: string) => ({ tuStatus: [{ progressBar: { statusInfo, statusText, retourFlag: false } }] });
+  assert.equal(tolkaGlsStatus(svar("DELIVEREDPS", "Delivered to OOH Point")), "AvailableForPickup");
+  assert.equal(tolkaGlsStatus(svar("DELIVERED", "Delivered")), "Delivered");
+  assert.equal(tolkaGlsStatus(svar("INDELIVERY", "In delivery")), "OutForDelivery");
+  assert.equal(tolkaGlsStatus({ tuStatus: [{ progressBar: { statusInfo: "INTRANSIT", retourFlag: true } }] }), "Returning");
+  assert.equal(tolkaGlsStatus({ tuStatus: [] }), null);
+  assert.equal(tolkaGlsStatus({}), null);
+  assert.equal(tolkaGlsStatus(null), null);
+});
+
+test("glsStatusUrl – bara numret, inget postnummer", async () => {
+  const { glsStatusUrl, GLS_STATUS_URL } = await import("./gls-track.ts");
+  const url = new URL(glsStatusUrl(" zwlp0000 ", 1));
+  assert.equal(`${url.origin}${url.pathname}`, GLS_STATUS_URL);
+  assert.equal(url.searchParams.get("match"), "ZWLP0000");
+  assert.equal(url.searchParams.has("postalCode"), false);
+});
+
+test("☠️ GLS_INGET_SVAR – bara när GLS inte svarade alls, inte när GLS inte känner numret (förslag 2026-12-03)", async () => {
+  const { GLS_INGET_SVAR, glsSvaradeInte, glsStatus } = await import("./gls-track.ts");
+  // Tidsgräns och överbelastning: GLS svarade inte.
+  for (const s of [500, 502, 503, 504, 408, 429]) assert.equal(glsSvaradeInte(s), true, String(s));
+  // 404 är GLS svar på ett okänt nummer, och nummer med GLS form behöver inte vara GLS.
+  for (const s of [400, 401, 403, 404, 410]) assert.equal(glsSvaradeInte(s), false, String(s));
+  // Värdet kan aldrig förväxlas med en status.
+  for (const info of ["DELIVERED", "DELIVEREDPS", "INDELIVERY", "NOTDELIVERED", "PREADVICE", "INTRANSIT", ""]) {
+    assert.notEqual(glsStatus(info, false), GLS_INGET_SVAR);
+  }
+});
+
+test("☠️ fetchGlsStatus skiljer på okänt nummer (null) och inget svar (GLS_INGET_SVAR)", () => {
+  const kalla = readFileSync(join(process.cwd(), "lib/gls-source.ts"), "utf8");
+  assert.match(kalla, /export async function fetchGlsStatus\(sparningsnummer: string\): Promise<GlsSvar>/);
+  assert.match(kalla, /return glsSvaradeInte\(res\.status\) \? GLS_INGET_SVAR : null;/);
+  // Ett kast (tidsgräns, nätfel, ett svar som inte går att läsa) är inget svar.
+  assert.match(kalla, /föll: \$\{err instanceof Error \? err\.name : "fel"\}`\);\n    return GLS_INGET_SVAR;/);
+});

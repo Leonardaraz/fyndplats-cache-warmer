@@ -1211,6 +1211,179 @@ tillbaka skriver mot en databas som inte finns.
 före växlingen: ett paket som SMS:et sagt är framme lämnar AliExpress-pollens
 och FIFO-gissningens urval.
 
+## ☠️ Leveransbeskeden: ombudet, misslyckad leverans och retur (audit 2026-12-03)
+
+En genomgång av alla 102 paket med spårning som skickades 20/11–3/12 (en
+annan chatt, verifierad i den här) visade att vi skickade fel besked när
+paketet gick till ett ombud.
+
+**Mätt i Wix 2026-12-03** (FyndplatsLeveransnotiser sedan 19/11): 105 besked,
+68 levererat och 30 ute för leverans via 17TRACK, 2 levererat och 3 ute för
+leverans via AliExpress-pollen, 2 levererat via ordersvepet. Inget enda "kan
+hämtas". FyndplatsAvier hade noll rader: avikön har aldrig fått en avi.
+
+**Mätt hos GLS samma dag** (rstt029, bara numret, inget postnummer): 10279 och
+10290 svarade `DELIVEREDPS` ("Delivered to OOH Point"), alltså hos ombudet,
+fast kunderna fick "Ditt paket har levererats!" med en fråga om omdöme den 1
+och 2 december. Sex andra GLS-paket svarade `DELIVERED`. AliExpress text för
+de fyra AliExpress-GLS-paketen var bara "Package out for delivery" och
+"Package delivered." och nämnde aldrig ombudet. Texten ensam räcker alltså
+inte för GLS: GLS egen status gör det.
+
+Rotorsakerna i koden:
+
+- 17TRACK-webhooken och AliExpress-pollen gjorde levererat-mejl av varje
+  "Delivered", också när paketet lämnats hos ett ombud.
+- AvailableForPickup gav aldrig något mejl: SMS-vägen skulle äga "kan
+  hämtas", men den används inte (Leonard 2026-12-01).
+- DeliveryFailure, retur, förlust och skada skrev bara `exception` på raden.
+  Ingen fick veta (10249 med fel telefonnummer, 10325 där UPS krävde
+  underskrift).
+- Tre kunder fick "på väg till dig idag" om GLS-paket på väg till DSV:s ombud.
+
+**Beslutet bor på ett ställe** (`leveransBeslut` i `lib/delivery-status.ts`),
+och både webhooken och pollen frågar det. Sju egenskaper som inte ska tas
+bort:
+
+1. ☠️ **Ombudet först.** `ombudsLage` läser transportörens senaste text som
+   säger något: "delivered at the ParcelShop", "Delivered to OOH Point", "UPS
+   Access Point", "service point", "finns att hämta". Då blir levererat, ute
+   för leverans och ett misslyckat försök "kan hämtas". Levererat först när
+   kunden hämtat det ("picked up from the ParcelShop", "picked up by the
+   recipient"). Avsändarens inlämning hos ett ombud i början av resan räknas
+   inte, och ett meddelande till kunden ovanpå hoppas över. Mönstren finns i
+   tre tvillingar (`lib/delivery-status.ts`, `lib/ae-track.ts`,
+   `lib/track-i18n.ts`, rena moduler som inte får importera varandra), och
+   proven fäller om de glider isär.
+2. ☠️ **GLS-paket frågar GLS** (`fetchGlsStatus` i `lib/gls-source.ts`,
+   rstt029, `medGlsStatus`). Webhooken frågar innan levererat eller kan hämtas
+   går för ett GLS-paket. Pollen frågar för varje nummer med GLS form och
+   låter GLS gälla när GLS svarar. `fetchGlsStatus` skiljer två fel: null när
+   GLS svarade men inte känner numret (404, ett annat 4xx, ett svar utan
+   status), och `GLS_INGET_SVAR` när GLS inte svarade alls (tidsgräns, nätfel,
+   5xx, 408, 429). **Bara pollen väntar** (`väntaPåGls`, förslag 2026-12-03):
+   när GLS inte svarade hoppar den över levererat och kan hämtas och frågar
+   igen nästa körning, tills AliExpress nyaste händelse är 48 timmar gammal.
+   Därefter gäller AliExpress, så att ett GLS som aldrig svarar inte stoppar
+   mejlen för gott. Ett okänt nummer väntar inte: `liknarGlsNummer` tar varje
+   nummer med 11–12 siffror, också andra buds, och de hade annars fått
+   levererat två dygn för sent. Webhooken väntar inte heller: den har ingen
+   egen omkörning, och 17TRACK bär GLS egna texter, som `ombudsLage` läser.
+   Senaste dygnet före ändringen svarade GLS 404 två gånger och föll aldrig på
+   tid. Loggraden heter "… väntar på GLS".
+3. ☠️ **Ett paket hos ett ombud blir aldrig `delivered` på raden**
+   (`mappningsStatus`). Det blir `available_for_pickup`. Annars hade
+   leveranssvepet skickat orderns levererat-mejl ändå.
+4. ☠️ **Avin utan kod har en egen dedup-nyckel** (`pickup_utan_kod`,
+   `AVI_UTAN_KOD`). Avikön spärrar på `available_for_pickup` och kan därför
+   skicka avin MED kod efteråt som komplettering. Har avin med kod redan gått
+   skickas ingen utan kod.
+5. ☠️ **Inget "ute för leverans" för GLS** (`SISTA_BITEN_MED_EGNA_SMS`). GLS
+   lämnar alla paket i Sverige till DSV, som ofta kör till ett ombud och själv
+   skickar sms om dag och ombud. Inget mejl hellre än fel mejl.
+6. **Pollen pollar `available_for_pickup`** (`POLL_STATUSAR`), så att
+   levererat-mejlet går när kunden har hämtat paketet.
+7. **Misslyckad leverans ger mejl till kunden och larm till Leonard.** Retur,
+   förlust, skada och nekat ger bara larm (`lib/leveranslarm.ts`, ett mejl per
+   paket och läge via `larmaEnGang`). NotFound, Expired och Exception_Delayed
+   larmar inte: de kommer från en registrering hos fel transportör eller är
+   bara en försening.
+
+Mejlen (`emails/delivery-notification.tsx`): "kan hämtas" utan kod säger hur
+just det budet gör (`ombudstext`), PostNord skickar koden i ett sms (också för
+DPD). "Leveransen misslyckades" är ett nytt läge, med en egen rad för UPS
+(underskrift). Levererat och ute för leverans är som förut.
+
+Förslagen från en annan chatt, granskade och förbättrade (2026-12-03):
+
+- ☠️ **Knappen går till budets egen sida** när paketet kan hämtas utan kod
+  eller leveransen misslyckades (`budetsSida` i `lib/sista-led.ts`, byggd i
+  `lib/delivery-notify.ts` före dedup-anspråket). UPS: spårningsnumret. GLS:
+  DSV:s sändnings-id ur GLS-uppslaget med postnummer (`fetchGlsSparning`),
+  eftersom DSV delar ut paketet och söker på sitt eget nummer. Utan numret
+  blir det Spåra-knappen till /sparning som förut. Mallen visar då en enda
+  knapp, "Visa hos UPS" eller "Visa hos DSV" (`knappHosBudet`), samma form
+  som avin. 17TRACK:s text om ett Access Point blev hos oss bara "Paketet finns
+  för upphämtning hos ditt ombud", och adressen gick förlorad.
+- ☠️ **UPS kräver fotolegitimation och spårningsnumret** (UPS egen sida), så
+  mejlet skriver ut numret i texten (det står också i fraktmejlet), och säger
+  att paketet går tillbaka om det inte hämtas inom 5–7 dagar. Den andra chatten
+  ville stryka numret; det hade varit fel.
+- ☠️ **DSV:s kod står inte på DSV:s sida.** DSV skriver att koden (fyra
+  siffror, också på lappen på paketet) kommer i sms:et, och att BankID via
+  sms:ets länk ger en QR-kod i stället för legitimation. Mejlet säger därför
+  "vänta in sms:et", och nämner ombudets adress och öppettider hos DSV bara
+  när knappen dit finns. Påståendet att kunden ser koden hos DSV saknade
+  grund och står inte i mejlet.
+- ☠️ **Loggen bär ordernumret, aldrig kundens mejladress.** Raden "notis
+  skickad" skrev mejladressen vid varje notis sedan 2026-09-01.
+- Sitemapen i samma PR bryter inte mot regeln om en eller två deploys per
+  dag: mergen 03:00 den 4 december är dagens enda deploy, och en uppdelning
+  hade gett två byggen.
+
+Granskningen av hela PR:en före mergen (2026-12-03 kväll) hittade åtta fel,
+alla rättade med prov:
+
+- ☠️ **En misslyckad leverans stannar i pollen.** Raden blir
+  `delivery_failed` (i `POLL_STATUSAR`), inte `exception`, som lämnade urvalet
+  för gott: budet försöker igen eller lämnar paketet hos ett ombud, och "kan
+  hämtas" eller "levererat" ska gå då. Samma status igen ger inget nytt mejl.
+- ☠️ **Ett försök som inte lyckades eller ska ske är inte ombudet.** "could not
+  be delivered to the ParcelShop" blev "kan hämtas" i stället för "Leveransen
+  misslyckades", och "expected to be delivered to the ParcelShop" blev "kan
+  hämtas" medan paketet var i bilen. `ombudsLage` prövar nu `INTE_LEVERERAT`
+  (en tredje tvilling i `lib/delivery-status.ts`).
+- ☠️ **Budets upphämtning hos ett ombud är inte kundens.** "picked up from the
+  ParcelShop by GLS" och "picked up from service point by courier" blev
+  levererat på dag ett. `OMBUD_AV_BUDET` (tvillingar i alla tre modulerna)
+  och avsändaren räknas bort.
+- **ae-track:s ombudsfraser ligger först**, som i track-i18n. De låg efter
+  "handed over to" och "at the pick-up point" och nåddes aldrig, så texten på
+  /sparning motsade statusen. `AE_PHRASE_SV` är exporterad igen.
+- ☠️ **UPS-länken och numret i texten bara för UPS-nummer** (`arUpsNummer`,
+  tvilling till `UPS_NUMMER` i `lib/carrier-mask.ts`). I AliExpress-pollen
+  kommer budet ur AliExpress namn, och numret kan vara ett annat.
+- Larmet vid misslyckad leverans går från kanalen som vann dedup-anspråket.
+  Förloraren kunde larma först med "fick inget mejl" fast kunden fick det.
+- /sparning läser ombudet i samma ordning som mejlet: alla transportörers
+  händelser på tid (`texterNyastForst` i `lib/delivery-status.ts`, delad av
+  webhooken och `/api/track`).
+
+/sparning säger samma sak som mejlet: `buildResponse` i `app/api/track` gör
+Delivered och OutForDelivery till AvailableForPickup när ombudet är senast, och
+texterna har egna fraser ("Paketet finns för upphämtning hos ditt ombud.",
+"Paketet är hämtat hos ombudet."). En avi ("The recipient has been notified
+and the item delivered to the service point") visas som avi, som förut.
+
+☠️ **En uppslagning på /sparning kan ge ett kundmejl.** `/api/track`
+registrerar numret hos 17TRACK när det saknar händelser, och 17TRACK pushar då
+läget till webhooken. Genomgången 2026-12-03 gav på så sätt "levererat" till
+10280, 10285 och 10305, en till tre dagar efter leveransen. Beskeden stämde,
+men slå inte upp kunders paket där för att prova något. Står i rutten också.
+
+**Efter deployen** frågar första pollen GLS om varje GLS-paket i luften. Paket
+som GLS kallar levererade och som inte fått mejlet får det då, och paket hos
+ett ombud får "kan hämtas". 10279 och 10290 står redan som levererade och
+får inget nytt besked: de fick det felaktiga levererat-mejlet, och ett besked
+till dem är Leonards beslut.
+
+**Inte gjort, med flit:**
+
+- Levererat per paket i ordrar med flera paket ("paket 1 av 2"): det strider
+  mot Leonards regel 2026-10-07 (ett levererat-mejl per order). Hans beslut.
+- Nya lägen i avikön (omdirigerad, nytt datum, misslyckat försök): kräver att
+  Claudes schemalagda körning "Fyndplats fraktmejl och avier" skriver dem.
+- Datum och en rad per transportör i fraktmejlet.
+- En daglig lista till Leonard över paket som stått still i tre dagar:
+  Leonard stängde de dagliga mejlen 2026-12-02 (morgonkollen och "God
+  morgon"), så en ny daglig lista är hans beslut.
+- Att butiken läser info@ själv: kräver en app i Microsoft 365 som Leonard
+  skapar.
+
+Proven: `lib/delivery-status.test.ts` (beslutet, ombudet, GLS, raden, nyckeln,
+larmtexterna), `lib/ae-track.test.ts` och `lib/track-i18n.test.ts`
+(tvillingarna och fraserna), `lib/gls-track.test.ts` (statusfrågan).
+
 ## Avikön: transportörens avier till kunden (2026-12-01)
 
 Leonard 2026-12-01: avier som kommer till info@fyndplats.com, för att VEVOR
@@ -1743,6 +1916,21 @@ ordentliga lösningar på det som behövde fixas.
   var 16 s gammal vid nästa hämtning (www 2026-12-02 21:58). Storleken spärrar
   inte: sitemapen är 1,9 MB och sökindexet 2,6 MB, medan flödena som route-ISR
   aldrig byggde om var 10–19 MB.
+  ☠️ **Och `app/sitemap.xml/route.ts` förnyades inte heller** (nattkollen
+  2026-12-03). Kl. 16:37 svensk tid svarade `/sitemap.xml` HIT med 13,5
+  timmars ålder, aldrig STALE, och huvudet var `public, max-age=0,
+  must-revalidate`: Nexts huvud för fasta metadatafiler, inte ruttens eget.
+  Samtidigt bar `/api/search-index` och `/llms.txt` sina egna huvuden och var
+  minuter gamla. **Next gör en rutt vars adress heter sitemap.xml till den fasta
+  metadatafilen**, byggd en gång vid deployen. Sitemapen byggs därför av
+  `app/api/sidkarta/route.ts` (samma `revalidate` och samma Cache-Control som
+  sökindexet), och `/sitemap.xml` pekas dit med en rewrite i `next.config.ts`.
+  Adressen för Google, robots.txt och Search Console är densamma.
+  `lib/sitemap-xml.test.ts` fäller om en fil eller rutt som heter sitemap
+  kommer tillbaka någonstans under `app/`, eller om en `public/sitemap.xml`
+  dyker upp. Beviset efter deployen är att `/sitemap.xml` bär sökindexets huvud
+  (`public, max-age=3600`) och har en ålder under en timme, eller svarar STALE,
+  mer än en timme efter bygget.
 - **Medlemsprisets adress är stängd i robots.txt.** Produktsidans HTML bär
   `/api/medlem/priser?p=…` som text i ett skript, så Google hämtade en adress
   per produkt. Den svarar 200 med `{"medlemspris":false,"skal":"utloggad"}`,

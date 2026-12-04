@@ -10,7 +10,8 @@
 // aldrig: den nyaste ändringen i den var 03:18 samma morgon, CDN:en svarade HIT
 // med 14 timmars ålder, och 80 varor som låg ute saknades. Rutter med egen
 // GET och `revalidate` förnyas som de ska (llms.txt, sökindexet), så sitemapen
-// är nu en sådan: app/sitemap.xml/route.ts.
+// är nu en sådan: app/api/sidkarta/route.ts, som /sitemap.xml pekas om till
+// (en rutt som heter sitemap.xml blir en fast fil, se rutten).
 //
 // Lövmodul utan importer, så att node --test kan ladda den.
 

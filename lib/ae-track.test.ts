@@ -1,8 +1,28 @@
 // Run: node --test --experimental-strip-types lib/ae-track.test.ts
 import test from "node:test";
 import assert from "node:assert/strict";
-import { INTE_LEVERERAT as AE_INTE_LEVERERAT, deriveAeStatus, translateAeDescription } from "./ae-track.ts";
+import {
+  AE_PHRASE_SV,
+  INTE_LEVERERAT as AE_INTE_LEVERERAT,
+  OMBUD_AVSANDARE as AE_AVSANDARE,
+  OMBUD_AV_BUDET as AE_AV_BUDET,
+  OMBUD_BRUS as AE_BRUS,
+  OMBUD_HAMTAT as AE_HAMTAT,
+  OMBUD_VANTAR as AE_VANTAR,
+  deriveAeStatus,
+  ombudsLage as aeOmbudsLage,
+  translateAeDescription,
+} from "./ae-track.ts";
 import { INTE_LEVERERAT, matchPhrase } from "./track-i18n.ts";
+import {
+  INTE_LEVERERAT as DS_INTE_LEVERERAT,
+  OMBUD_AVSANDARE,
+  OMBUD_AV_BUDET,
+  OMBUD_BRUS,
+  OMBUD_HAMTAT,
+  OMBUD_VANTAR,
+  ombudsLage,
+} from "./delivery-status.ts";
 
 test("translateAeDescription – verkliga AliExpress-fraser (order #10012)", () => {
   assert.equal(translateAeDescription("The seller has shipped your package."), "Säljaren har skickat ditt paket");
@@ -152,4 +172,69 @@ test("☠️ de två INTE_LEVERERAT är samma mönster", () => {
   // gånger. Glider de isär kallas samma text levererat i den ena kanalen.
   assert.equal(AE_INTE_LEVERERAT.source, INTE_LEVERERAT.source);
   assert.equal(AE_INTE_LEVERERAT.flags, INTE_LEVERERAT.flags);
+});
+
+test("☠️ ombudsmönstren i ae-track och delivery-status är samma (tvillingar)", () => {
+  // ae-track.ts får inte importera från delivery-status.ts. Glider de isär
+  // kallar pollen ett paket hos ombudet levererat medan pushen säger kan hämtas.
+  for (const [a, b] of [[AE_HAMTAT, OMBUD_HAMTAT], [AE_VANTAR, OMBUD_VANTAR], [AE_AVSANDARE, OMBUD_AVSANDARE], [AE_BRUS, OMBUD_BRUS], [AE_AV_BUDET, OMBUD_AV_BUDET], [AE_INTE_LEVERERAT, DS_INTE_LEVERERAT]] as const) {
+    assert.equal(a.source, b.source);
+    assert.equal(a.flags, b.flags);
+  }
+  const korpus = [
+    ["The parcel has been delivered at the ParcelShop (see ParcelShop information)."],
+    ["The parcel has been picked up from the ParcelShop.", "The parcel has been delivered at the ParcelShop."],
+    ["Shipping update", "Delivered to parcel locker"],
+    ["The parcel was handed over to the ParcelShop by the sender."],
+    ["Package delivered."],
+    ["The parcel could not be delivered to the ParcelShop."],
+    ["The parcel has been picked up from the ParcelShop by GLS"],
+    [],
+  ];
+  for (const texter of korpus) assert.equal(aeOmbudsLage(texter), ombudsLage(texter), JSON.stringify(texter));
+});
+
+test("☠️ deriveAeStatus – ett paket hos ett ombud är AvailableForPickup, inte Delivered (2026-12-03)", () => {
+  assert.equal(deriveAeStatus(["Delivered to parcel locker"]), "AvailableForPickup");
+  assert.equal(deriveAeStatus(["Delivered to OOH Point", "Package out for delivery"]), "AvailableForPickup");
+  assert.equal(deriveAeStatus(["Shipping update", "The parcel has been delivered at the ParcelShop."]), "AvailableForPickup");
+  assert.equal(deriveAeStatus(["The parcel has been picked up from the ParcelShop.", "The parcel has been delivered at the ParcelShop."]), "Delivered");
+  // En vanlig levererat-rad ovanpå ombudet: hämtat, som GLS skriver det.
+  assert.equal(deriveAeStatus(["Package delivered.", "Delivered to parcel locker"]), "Delivered");
+});
+
+test("☠️ deriveAeStatus – AliExpress text för GLS-paket till DSV:s ombud nämner inte ombudet", () => {
+  // Ordagrant för 10279 (2026-12-01), som GLS två dygn senare kallade
+  // DELIVEREDPS. Texten ensam kan inte se ombudet; pollen frågar GLS.
+  assert.equal(deriveAeStatus(["Package delivered.", "Package out for delivery", "Package arrived at carrier facility."]), "Delivered");
+});
+
+test("translateAeDescription – ombudet och hämtningen på svenska", () => {
+  assert.equal(translateAeDescription("Delivered to parcel locker"), "Paketet finns för upphämtning hos ditt ombud");
+  assert.equal(translateAeDescription("The parcel has been picked up from the ParcelShop."), "Paketet är hämtat hos ombudet");
+  // Vanligt levererat och avsändarens inlämning som förut.
+  assert.equal(translateAeDescription("Package delivered."), "Paketet är levererat");
+  assert.notEqual(translateAeDescription("The parcel was handed over to the ParcelShop by the sender."), "Paketet finns för upphämtning hos ditt ombud");
+});
+
+test("☠️ deriveAeStatus – ett misslyckat eller framtida försök och budets upphämtning är varken ombud eller levererat (granskningen 2026-12-03)", () => {
+  assert.equal(deriveAeStatus(["The parcel could not be delivered to the ParcelShop."]), "InTransit");
+  assert.equal(deriveAeStatus(["The parcel is expected to be delivered to the ParcelShop during the day"]), "InTransit");
+  assert.equal(deriveAeStatus(["The parcel has been picked up from the ParcelShop by GLS"]), "InTransit");
+  assert.equal(deriveAeStatus(["Shipment picked up from service point by courier"]), "InTransit");
+  assert.equal(deriveAeStatus(["The parcel was collected by the recipient at the pick-up point"]), "Delivered");
+});
+
+test("☠️ translateAeDescription – texten säger samma sak som statusen (ombudsfraserna först, granskningen 2026-12-03)", () => {
+  // Låg förut efter "handed over to" och "at the pick-up point" och nåddes aldrig.
+  assert.equal(translateAeDescription("The parcel was collected by the recipient at the pick-up point"), "Paketet är hämtat hos ombudet");
+  assert.equal(translateAeDescription("The parcel has been handed over to the GLS ParcelShop"), "Paketet finns för upphämtning hos ditt ombud");
+  // Budets upphämtning och avsändarens inlämning är inte ombudet hos kunden.
+  assert.notEqual(translateAeDescription("The parcel has been picked up from the ParcelShop by GLS"), "Paketet är hämtat hos ombudet");
+  assert.notEqual(translateAeDescription("The parcel was handed over to the ParcelShop by the sender."), "Paketet finns för upphämtning hos ditt ombud");
+  assert.notEqual(translateAeDescription("The parcel could not be delivered to the ParcelShop."), "Paketet finns för upphämtning hos ditt ombud");
+  // Lagret först, som förut: "picked and ready for packing" är inte en hämtning.
+  assert.equal(translateAeDescription("Picked and ready for packing"), "Varan är plockad och klar för packning.");
+  // Tabellen är exporterad igen.
+  assert.ok(Array.isArray(AE_PHRASE_SV) && AE_PHRASE_SV.length > 20);
 });

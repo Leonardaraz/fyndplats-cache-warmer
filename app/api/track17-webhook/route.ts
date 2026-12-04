@@ -22,20 +22,25 @@
 // Ordersammanfattningen (ordernummer + rader) hämtas ur VÅR Wix-order, alltså
 // svenska titlar och vår egen media — den bär ingen leverantörsdata.
 //
-// Dedup: delar lib/delivery-dedup med SMS-flödet (app/api/sms-inbound) så att
-// kunden aldrig får två "levererat"-mejl (ett per kanal) för samma paket.
+// Dedup: delar lib/delivery-dedup med AliExpress-pollen, avikön och SMS-flödet
+// så att kunden aldrig får samma besked två gånger (ett per kanal).
 //
-// Ansvarsfördelning push vs SMS:
-//   - PUSH  → Delivered + OutForDelivery (milstolpar UTAN hämtkod).
-//   - SMS   → AvailableForPickup MED hämtkod (koden finns bara i carrier-SMS:et,
-//             aldrig i 17TRACK) → SMS äger upphämtning, push rör den inte.
-// Därför kan de två aldrig kollidera på samma (number, status)-nyckel.
+// Vilket läge som ger vilket mejl avgör lib/delivery-status (leveransBeslut):
+// levererat, ute för leverans, kan hämtas UTAN kod och leveransen
+// misslyckades. ☠️ Ett paket hos ett ombud heter "Delivered" hos 17TRACK
+// (audit 2026-12-03): beslutet läser därför transportörens senaste text, och
+// för GLS-paket GLS egen status (medGlsStatus), innan "levererat" går. Retur,
+// förlust och skada larmar Leonard (lib/leveranslarm).
 
 import { NextResponse, type NextRequest } from "next/server";
 import { sparning } from "@/lib/wix-lager";
 import { verify17TrackSign } from "@/lib/track17";
 import { sendDeliveryNotification } from "@/lib/delivery-notify";
-import { notisStatusFör, ärTerminalStatus } from "@/lib/delivery-status";
+import { leveransBeslut, mappningsStatus, medGlsStatus, texterNyastForst } from "@/lib/delivery-status";
+import { maskCarrier } from "@/lib/carrier-mask";
+import { fetchGlsStatus } from "@/lib/gls-source";
+import { GLS_INGET_SVAR, liknarGlsNummer } from "@/lib/gls-track";
+import { larmaLeverans } from "@/lib/leveranslarm";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -43,11 +48,18 @@ export const dynamic = "force-dynamic";
 // Status → mejl och terminal-listan bor i lib/delivery-status — delade med
 // AliExpress-pollen så de två källorna aldrig mejlar på olika status.
 
+interface Track17PushEvent {
+  description?: string;
+  time_iso?: string;
+  time_utc?: string;
+}
+
 interface Track17PushRoot {
   number?: string;
   track_info?: {
     latest_status?: { status?: string; sub_status?: string };
-    tracking?: { providers?: Array<{ provider?: { name?: string } }> };
+    latest_event?: Track17PushEvent;
+    tracking?: { providers?: Array<{ provider?: { name?: string }; events?: Track17PushEvent[] }> };
   };
 }
 
@@ -110,21 +122,43 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "number saknas" }, { status: 400 });
   }
 
-  const rawStatus = root.track_info?.latest_status?.status;
-  const deliveryStatus = notisStatusFör(rawStatus);
+  const ti = root.track_info;
+  const rawStatus = ti?.latest_status?.status;
+  const rawCarrier = ti?.tracking?.providers?.[0]?.provider?.name;
+  const transportor = maskCarrier(rawCarrier);
+  // Transportörens texter, nyast först, i samma ordning som /api/track läser dem.
+  const texter = texterNyastForst(ti?.latest_event, (ti?.tracking?.providers ?? []).flatMap((p) => p.events ?? []));
+  let beslut = leveransBeslut({ status: rawStatus, subStatus: ti?.latest_status?.sub_status, texterNyastForst: texter, transportor });
+
+  // ☠️ GLS-paket: 17TRACK säger Delivered när DSV lämnat paketet hos ett ombud,
+  // och texten nämner inte alltid ombudet. GLS egen status gör det
+  // (DELIVEREDPS). Känner GLS inte numret, eller svarar inte alls
+  // (GLS_INGET_SVAR), står beslutet kvar (lib/delivery-status). Pushen väntar
+  // inte på GLS: den har ingen egen omkörning, och 17TRACK bär GLS egna texter.
+  // Det är AliExpress-pollen som väntar (väntaPåGls).
+  if (
+    beslut.typ === "mejl"
+    && (beslut.status === "delivered" || beslut.status === "available_for_pickup")
+    && (transportor === "GLS" || liknarGlsNummer(trackingNumber))
+  ) {
+    const glsSvar = await fetchGlsStatus(trackingNumber);
+    beslut = medGlsStatus(beslut, glsSvar === GLS_INGET_SVAR ? null : glsSvar);
+  }
 
   // Slå upp kunden (exakt — spårnumret 17TRACK pushar ÄR det registrerade).
   const mapping = await findMapping(trackingNumber);
 
-  // Spegla status i mappningen oavsett om vi mejlar (driver bl.a. /sparning OCH
+  // Spegla läget i mappningen oavsett om vi mejlar (driver bl.a. /sparning OCH
   // håller SMS-FIFO-poolen ren). Terminala status flyttas till 'exception' så
-  // döda paket inte ligger kvar som in_transit och gissas i FIFO.
+  // döda paket inte ligger kvar som in_transit och gissas i FIFO. Ett paket
+  // hos ett ombud blir 'available_for_pickup', aldrig 'delivered', och en
+  // misslyckad leverans 'delivery_failed', som pollen fortsätter följa.
   if (mapping) {
-    if (deliveryStatus) await updateMappingStatus(trackingNumber, deliveryStatus);
-    else if (ärTerminalStatus(rawStatus)) await updateMappingStatus(trackingNumber, "exception");
+    const ny = mappningsStatus(beslut, rawStatus);
+    if (ny) await updateMappingStatus(trackingNumber, ny);
   }
 
-  if (!deliveryStatus) {
+  if (beslut.typ === "inget") {
     return NextResponse.json({ ok: true, tracked: trackingNumber, status: rawStatus, sent: false, reason: "non_push_status" }, { status: 200 });
   }
   if (!mapping) {
@@ -132,20 +166,38 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true, tracked: trackingNumber, sent: false, reason: "no_mapping" }, { status: 200 });
   }
 
-  // Sändaren (ordersammanfattning, omdömeslänk, maskering, dedup mot SMS och
+  if (beslut.typ === "larm") {
+    const larmat = await larmaLeverans({ trackingNumber, orderId: mapping.order_id, lage: beslut.lage, transportor, senasteText: texter[0] });
+    return NextResponse.json({ ok: true, tracked: trackingNumber, status: rawStatus, sent: false, reason: "larm", larmat }, { status: 200 });
+  }
+
+  // Sändaren (ordersammanfattning, omdömeslänk, maskering, dedup mot avikön och
   // mot AliExpress-pollen) bor i lib/delivery-notify — samma för båda källorna.
   const utfall = await sendDeliveryNotification({
     trackingNumber,
     mottagare: mapping,
-    status: deliveryStatus,
-    rawCarrier: root.track_info?.tracking?.providers?.[0]?.provider?.name,
+    status: beslut.status,
+    rawCarrier,
     channel: "track17",
     logg: "[track17-webhook]",
   });
+  // Larmet går från kanalen som vann anspråket: förloraren vet inte om kunden
+  // fick mejlet, och larmet går bara en gång per paket och läge (granskningen
+  // 2026-12-03). Ett misslyckat utskick larmar med sitt skäl.
+  if (beslut.status === "delivery_failed" && (utfall.sent || utfall.reason !== "duplicate_suppressed")) {
+    await larmaLeverans({
+      trackingNumber,
+      orderId: mapping.order_id,
+      lage: "DeliveryFailure",
+      transportor,
+      senasteText: texter[0],
+      kundmejl: utfall.sent ? "har fått mejlet \"Leveransen misslyckades\"" : `fick inget mejl (${utfall.reason})`,
+    });
+  }
   if (!utfall.sent) {
     return NextResponse.json({ ok: true, tracked: trackingNumber, sent: false, reason: utfall.reason }, { status: 200 });
   }
-  return NextResponse.json({ ok: true, tracked: trackingNumber, sent: true, status: deliveryStatus, resendId: utfall.resendId }, { status: 200 });
+  return NextResponse.json({ ok: true, tracked: trackingNumber, sent: true, status: beslut.status, resendId: utfall.resendId }, { status: 200 });
 }
 
 // Health-check (läcker inget): bekräftar bara att routen är deployad och om

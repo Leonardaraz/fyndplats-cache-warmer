@@ -1,6 +1,8 @@
 // lib/delivery-notify.ts
 //
-// Skickar leveransnotisen ("ute för leverans" / "levererat") till kunden.
+// Skickar leveransnotisen till kunden: ute för leverans, levererat, kan
+// hämtas (utan kod) och leveransen misslyckades. Vilket läge som ger vilket
+// mejl avgör lib/delivery-status (leveransBeslut), inte sändaren.
 // EN sändare för båda källorna:
 //   - 17TRACK-push        (app/api/track17-webhook)
 //   - AliExpress-pollen   (app/api/cron/ae-delivery-poll)
@@ -14,18 +16,25 @@
 // Maskering: mejlet visar generisk status + (allowlistad) transportör + ev.
 // /sparning-länk. Inga händelser, ingen ursprungs-carrier, inget land → kan
 // inte läcka dropship-ursprunget. Ordersammanfattningen hämtas ur VÅR
-// Wix-order, alltså svenska titlar och vår egen media.
+// Wix-order, alltså svenska titlar och vår egen media. Kan hämtas och
+// misslyckad leverans får i stället en knapp till budets egen sida när den
+// visar paketet (UPS, och DSV för GLS-paket; lib/sista-led budetsSida), samma
+// sidor som /sparning och avikön redan länkar till.
+//
+// ☠️ Loggen bär ordernumret, aldrig kundens mejladress (förslag 2026-12-03).
 
 import { Resend } from "resend";
 import { render } from "@react-email/render";
 import { maskCarrierOrUndefined, transportorText } from "@/lib/carrier-mask";
 import { claimDeliveryNotification, redanSkickad, releaseDeliveryNotification } from "@/lib/delivery-dedup";
 import { läsOrderPaket, markeraLevererad } from "@/lib/delivery-order";
+import { fetchGlsSparning } from "@/lib/gls-source";
 import { reviewFormUrl } from "@/lib/review-token";
+import { budetsSida } from "@/lib/sista-led";
 import { fetchWixOrder, buildOrderConfirmationProps } from "@/app/api/wix-webhook/route";
 import type { OrderLineItem } from "@/emails/order-confirmation";
 import DeliveryNotificationEmail, { deliverySubject } from "@/emails/delivery-notification";
-import { levereratBeslut, orderNyckel, type NotisStatus } from "@/lib/delivery-status";
+import { dedupStatus, levereratBeslut, orderNyckel, type NotisStatus } from "@/lib/delivery-status";
 
 const FROM = "Fyndplats <orders@fyndplats.se>";
 const REPLY_TO = "info@fyndplats.com";
@@ -133,18 +142,39 @@ export async function sendDeliveryNotification(args: {
     }
   }
 
+  // Kan hämtas utan kod: har avikön (eller SMS-vägen) redan skickat avin MED
+  // kod finns inget att tillägga. Den omvända ordningen är tillåten: en avi
+  // med kod efter den här är en komplettering (AVI_UTAN_KOD i
+  // lib/delivery-status).
+  if (status === "available_for_pickup" && (await redanSkickad(trackingNumber, "available_for_pickup"))) {
+    return { sent: false, reason: "duplicate_suppressed" };
+  }
+
   // Null utan REVIEW_TOKEN_SECRET → ingen knapp. Mallen visar den dessutom
   // bara vid levererat, så "på väg"-mejlet frågar aldrig om omdöme.
   const reviewUrl = mottagare.order_id
     ? reviewFormUrl(mottagare.order_id, "https://www.fyndplats.se", process.env.REVIEW_TOKEN_SECRET) ?? undefined
     : undefined;
 
+  // Kan hämtas och misslyckad leverans säger hur just det budet gör, och får
+  // en knapp till budets egen sida när den visar paketet ("Visa hos UPS",
+  // "Visa hos DSV"): där ser kunden ombudet, eller vad som händer efter
+  // försöket (förslag 2026-12-03). GLS-paket delas ut av DSV, som söker på sitt
+  // eget nummer ur GLS-uppslaget. Utan numret blir det Spåra-knappen som förut.
+  // Före anspråket, av samma skäl som orderuppslaget ovan.
+  const ombudsbud = status === "available_for_pickup" || status === "delivery_failed"
+    ? maskCarrierOrUndefined(args.rawCarrier)
+    : undefined;
+  const dsvNummer = ombudsbud === "GLS" ? (await fetchGlsSparning(trackingNumber))?.sistaLedNummer : undefined;
+  const pickupUrl = budetsSida(ombudsbud, trackingNumber, dsvNummer);
+
   // Dedup mot SMS-flödet OCH mellan push och poll: först till nyckeln vinner.
   // Levererat med order: nyckeln är ordern, alltså ett mejl per order oavsett
   // vilket paket eller vilken kanal som kom sist. Allt tungt är gjort —
   // härifrån till send() är det bara rendering.
   const nyckel = perOrder ? orderNyckel(mottagare.order_id!) : trackingNumber;
-  const won = await claimDeliveryNotification(nyckel, status, channel, mottagare.customer_email);
+  const spärr = dedupStatus(status);
+  const won = await claimDeliveryNotification(nyckel, spärr, channel, mottagare.customer_email);
   if (!won) return { sent: false, reason: "duplicate_suppressed" };
 
   const props = {
@@ -158,6 +188,8 @@ export async function sendDeliveryNotification(args: {
     // Samma ord som /sparning och fraktmejlet (transportorText).
     carrier: flera ? undefined : transportorText(trackingNumber, maskCarrierOrUndefined(args.rawCarrier)),
     flera,
+    ombudsbud,
+    pickupUrl,
   };
 
   try {
@@ -172,14 +204,15 @@ export async function sendDeliveryNotification(args: {
     });
     if (sent.error) {
       // Släpp anspråket så en retry (eller den andra kanalen) kan ta över.
-      await releaseDeliveryNotification(nyckel, status);
+      await releaseDeliveryNotification(nyckel, spärr);
       console.error(`${logg} Resend-fel`, sent.error);
       return { sent: false, reason: "resend_failed" };
     }
-    console.log(`${logg} notis skickad: ${trackingNumber} → ${mottagare.customer_email} (${status}, via ${channel}, resendId=${sent.data?.id})`);
+    // Ordernumret, aldrig mejladressen: loggen behöver inte veta vem kunden är.
+    console.log(`${logg} notis skickad: ${trackingNumber} → order ${mottagare.order_id ?? "utan order"} (${status}, via ${channel}, resendId=${sent.data?.id})`);
     return { sent: true, resendId: sent.data?.id };
   } catch (err) {
-    await releaseDeliveryNotification(nyckel, status);
+    await releaseDeliveryNotification(nyckel, spärr);
     console.error(`${logg} oväntat fel under email-send`, err);
     return { sent: false, reason: "internal_error" };
   }
