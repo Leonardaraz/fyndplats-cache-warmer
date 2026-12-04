@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { axelklass, familjensKlass, namndelar } from "./axelklass";
+import { arFunktionsrad, axelklass, familjensKlass, namndelar } from "./axelklass";
 
 // Axelnamn och värden ur de länkade VEVOR-familjerna, uppmätta 2026-10-30.
 describe("axelklass", () => {
@@ -85,5 +85,29 @@ describe("familjensKlass", () => {
   });
   it("en oklar axel utan funktion är oklar", () => {
     expect(familjensKlass([{ namn: "Färg", varden: ["Röd", "Blå"] }, { namn: "Material", varden: ["Trä", "Metall"] }])).toBe("oklar");
+  });
+});
+
+// Specifikationsrader ur VEVOR-knappmaskinernas familjer, uppmätta 2026-12-04 (runda vevor-626 och 627): en etikett med
+// "kompatibel" och en storlek är storleken på det maskinen gör, inte en funktion som skiljer. "Kompatibel modell" och
+// "Kompatibla fordon" är fortfarande funktion.
+describe("arFunktionsrad: kompatibel storlek", () => {
+  it.each([
+    ["Kompatibel knappstorlek", ["0,98 tum / 25 mm", "1,26 tum / 32 mm", "2,28 tum / 58 mm"]],
+    ["Kompatibla knappstorlekar", ["32 mm, 58 mm", "58 mm, 75 mm"]],
+    ["Kompatibel märkesform", ["Φ25 rund", "Φ32 rund", "Φ58 rund"]],
+  ])("%s är inte en funktionsrad", (namn, varden) => {
+    expect(arFunktionsrad(namn, varden)).toBe(false);
+  });
+
+  it.each([
+    ["Kompatibel modell", ["A", "B"]],
+    ["Kompatibla fordon", ["Volvo", "Saab"]],
+    ["Kompatibel med", ["iPhone", "Android"]],
+    ["Kompatibelt batteri", ["18V", "20V"]],
+    ["Kompatibel storlek på fordon", ["liten", "stor"]],
+    ["Effekt", ["500 W", "800 W"]],
+  ])("%s är fortfarande en funktionsrad", (namn, varden) => {
+    expect(arFunktionsrad(namn, varden)).toBe(true);
   });
 });

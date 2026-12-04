@@ -49,7 +49,7 @@ const FORPACKNING =
   /^(antal|kvantitet|quantity|pack|förpackning|förpackningsstorlek|paket|paketstorlek|antal stycken|antal st|antal paket|antal per (låda|förpackning|paket)|antal i (förpackningen|paketet)|antal uppsättningar|uppsättningar|totalt antal artiklar|antal artiklar|set|setstorlek|bitar|stycken|st)$/;
 /** Namn som är en funktion. */
 const FUNKTION =
-  /effekt|kraft|watt|driva|spänning|volt|ström|batteri|kapacitet|last|bär(ande|förmåga)|belastning|vridmoment|hastighet|varv|tryck|flöde|motor|modell|version|typ|tpye|program|funktion|fungera|tillbehör|utrustning|konfiguration|kompatib|tillämplig (fordon|modell|bil)|passar (bil|fordon)|fordon|uppvärmning|kontroll|styrning|växl|redskap|\bmed\b|\butan\b|eller (inte|ej)|ja\/nej/;
+  /effekt|kraft|watt|driva|spänning|volt|ström|batteri|kapacitet|last|bär(ande|förmåga)|belastning|vridmoment|hastighet|varv|tryck|flöde|motor|modell|version|typ|tpye|program|funktion|fungera|tillbehör|utrustning|konfiguration|kompatib(?!(?:el|elt|la|le)?\s+(?:knapp|märkes)?(?:storlek(?:ar)?|mått|form|diameter))|tillämplig (fordon|modell|bil)|passar (bil|fordon)|fordon|uppvärmning|kontroll|styrning|växl|redskap|\bmed\b|\butan\b|eller (inte|ej)|ja\/nej/;
 /** "Antal X" där X är en del av varan, inte förpackningen. */
 const ANTAL_DEL = /^antal\s+\S/;
 
