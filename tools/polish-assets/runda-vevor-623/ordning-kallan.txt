@@ -1,0 +1,1 @@
+76725d81	galleriet behåller källordningen: inget foto är en måttbild (säljbildernas tabell med mått ligger inte i galleriet), och varje färg har sina foton i samma ordning, huvudbilden först

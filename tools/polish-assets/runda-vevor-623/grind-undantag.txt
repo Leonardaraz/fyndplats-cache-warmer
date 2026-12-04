@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py byggaren hittar ingen måttrad med axelbokstäver och tolkar därför inget facit: sidans specifikation skriver produktmåttet 285 × 90 × 345 mm utan axelord, och sidan skriver det likadant, utan axelord. Säljbilden med innehållet ritar 345 mm som höjd, 285 mm som längd och 90 mm som djup, och siffrorna 285, 90 och 345 är lästa ur specifikationen och den bilden. De övriga talen är knappens storlekar (25, 32 och 58 mm), antalen i setet och papprets vikt

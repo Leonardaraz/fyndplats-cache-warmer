@@ -1,0 +1,4 @@
+76725d81 7 12 position 7 hör till färgen rosa och position 12 till färgen blå, och butiken visar bara den valda färgens foton, så paret visas aldrig tillsammans
+76725d81 9 14 position 9 hör till färgen rosa och position 14 till färgen blå, och butiken visar bara den valda färgens foton, så paret visas aldrig tillsammans
+76725d81 10 15 position 10 hör till färgen rosa och position 15 till färgen blå, och butiken visar bara den valda färgens foton, så paret visas aldrig tillsammans
+76725d81 11 16 position 11 hör till färgen rosa och position 16 till färgen blå, och butiken visar bara den valda färgens foton, så paret visas aldrig tillsammans
