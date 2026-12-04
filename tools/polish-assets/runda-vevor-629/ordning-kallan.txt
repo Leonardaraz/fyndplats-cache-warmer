@@ -1,0 +1,1 @@
+40291c46	galleriet behåller källordningen: inget foto är en måttbild (säljbildernas ritningar med mått ligger inte i galleriet), och varje storlek har sina fem foton i samma ordning, huvudbilden först
