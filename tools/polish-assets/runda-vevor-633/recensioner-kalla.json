@@ -1,0 +1,28 @@
+{
+  "66f23017": {
+    "productId": "66f23017-a18a-4679-9af7-4967cd6edc06",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-121tgvy",
+        "betyg": 5,
+        "datum": "2026-10-04",
+        "kopt": "30,48 m",
+        "foton": 0,
+        "text": "Πολύ καλό και ποιοτικό καλώδιο,το χρειάστικα για να συνδέσω τα δύο πάνελ ecoflow με το powerstation"
+      },
+      {
+        "id": "gen-1uo0sgq",
+        "betyg": 4,
+        "datum": "2026-07-30",
+        "kopt": "6,1 m",
+        "foton": 0,
+        "text": "RAS.BIEN REÇU. Mais toujours pas reçu mon deuxieme colis?(mes panneau solaire) Cordialement"
+      }
+    ]
+  }
+}
