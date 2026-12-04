@@ -1,0 +1,120 @@
+{
+  "9d2d4cc4": {
+    "productId": "9d2d4cc4-9cdc-4245-b21c-5a6c3182c9a3",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "51f88c56": {
+    "productId": "51f88c56-ccb2-4f87-bfca-9fb610e339fb",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "ca6d32cf": {
+    "productId": "ca6d32cf-2a78-41e8-8a0b-f09b67df1617",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-fu8c42",
+        "betyg": 5,
+        "datum": "2026-10-22",
+        "foton": 1,
+        "text": "Ghidaj de o calitate foarte buna, s-a adaptat perfect la barca mea. livrarea normala pentru Europa. pret foarte bun. multumesc"
+      },
+      {
+        "id": "gen-j91kdl",
+        "betyg": 5,
+        "datum": "2026-10-14",
+        "foton": 0,
+        "text": "Purchased this fall as I just traded my wood splitter for a boat trailer and motor, anyway I'm just getting everything ready for next season the rollers are heavy gauge easily assembled"
+      },
+      {
+        "id": "gen-1agibj1",
+        "betyg": 5,
+        "datum": "2026-05-19",
+        "foton": 0,
+        "text": "This was exactly what I needed to load the boat by myself. Can be adjusted to fit about any situatuion. Installed easily and after a few adjustments worked perfectly. Well worth the money."
+      },
+      {
+        "id": "gen-baiuqi",
+        "betyg": 5,
+        "datum": "2026-05-18",
+        "foton": 0,
+        "text": "I installed these on a boat lift. These were designed for a trailer so I had to fabricate an attachment for the lift. I was impressed with the quality. They work great!!"
+      },
+      {
+        "id": "gen-1nptcmj",
+        "betyg": 5,
+        "datum": "2026-04-13",
+        "foton": 0,
+        "text": "I would recommend this item if you need guides for your boat. Easy to install and works perfectly"
+      },
+      {
+        "id": "gen-1sgo5zf",
+        "betyg": 4,
+        "datum": "2026-04-16",
+        "foton": 0,
+        "text": "Găurile nu se suprapun perfect, șuruburi prea scurte cu aproape 1 cm. In rest un produs excelent. Daca comandați, cumparati șuruburi m10 de 7 cm"
+      }
+    ]
+  },
+  "f121baf5": {
+    "productId": "f121baf5-1e04-47f5-bffb-a2cc2f761894",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": [
+      {
+        "id": "gen-vztoav",
+        "betyg": 5,
+        "datum": "2026-10-15",
+        "foton": 0,
+        "text": "Nice to have a tent that I can stand up in. It is big enough for a queen sized mattress and still have access to the back of the Forester. Fairly easy to set up and take down but getting it back into the storage bag is a challenge."
+      },
+      {
+        "id": "gen-1u67z0v",
+        "betyg": 5,
+        "datum": "2026-10-09",
+        "foton": 1,
+        "text": "This tent is perfect. Fits on the back of my RAV4 perfect. Time arrived was quick. Thank you."
+      },
+      {
+        "id": "gen-156050r",
+        "betyg": 5,
+        "datum": "2026-08-08",
+        "foton": 0,
+        "text": "Funkade riktigt bra! Använde det tillsammans med vår Tesla Model Y som förvaring och vardagsrum. Perfekt att kunna byta om i och äta i utan behöva bli uttittad av grannarna på campingen. Efter lite övande satte min fru och jag upp det på 12min. Jag hade möjligen önskat en annan lösning på ”kopplingen” mellan tält och bil då det inte gick att öppna bagageluckan helt när tältet var anslutet men en detalj sett till helheten."
+      }
+    ]
+  },
+  "b6129ab6": {
+    "productId": "b6129ab6-6260-44c2-a4db-5bc2d864c95c",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-k4on8j",
+        "betyg": 5,
+        "datum": "2025-07-20",
+        "foton": 0,
+        "text": "Doesn't shake or tip over. Good quality materials."
+      }
+    ]
+  }
+}
