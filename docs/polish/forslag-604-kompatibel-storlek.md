@@ -27,7 +27,7 @@ räknas som funktion utom när det följs direkt av en storleksuppgift (*knappst
 *Kompatibelt batteri*, *Kompatibel storlek på fordon*). Patchen (`docs/polish/forslag-604-kompatibel-storlek.patch`, 48 rader)
 lägger också till tester i `lib/vevor/axelklass.test.ts`.
 
-Provat med Node 22 mot den oförändrade filen (ingen `node_modules` fanns i sessionen, så `vitest` kördes inte):
+Provat först med Node 22 mot den oförändrade filen och därefter med vitest (se *Provat med vitest* nedan):
 
 | Etikett | Före | Efter |
 |---|---|---|
@@ -40,6 +40,21 @@ Provat med Node 22 mot den oförändrade filen (ingen `node_modules` fanns i ses
 | Kompatibelt batteri | funktion | funktion |
 | Kompatibel storlek på fordon | funktion | funktion |
 | Effekt | funktion | funktion |
+
+## Provat med vitest (2026-12-04, runda vevor-628)
+
+Körd i en scratch-installation (`vitest@2.1.8`, en git-worktree på main med patchen applicerad, `vitest run lib/vevor`):
+**562 av 562 tester passerar med patchen** (553 före och 9 nya: de tre etiketter som släpps och de sex som förblir funktion).
+27 av 29 testfiler laddas. De två som inte gör det (`spec-ratta.test.ts` och `spec-ratta-sparr.test.ts`) saknar `@anthropic-ai/sdk` i
+scratch-installationen och ger samma fel före och efter patchen, så patchen påverkar dem inte.
+
+**Med verkliga specifikationsrader** ur utkastens avläsningar och den riktiga `funktionSomSkiljer` i `lib/vevor/sammanslagning.ts`:
+utan patchen ger alla tre paren i den gröna linjen (`ba5a1555` och `a204f689`, `ba5a1555` och `dd5ac0a6`, `a204f689` och `dd5ac0a6`)
+`Kompatibel knappstorlek` i båda riktningarna, och `98600783` mot `ba5a1555` likaså. Med patchen ger alla fyra paren en tom lista. De
+nitton andra paren som provades (flerstorleksmaskinerna `220cbece`, `2ae1cf98`, `7259b7e5`, `c689fe83` och `17f78e26` sinsemellan och ett
+urval blandade par) gav en tom lista redan före patchen och ändras inte. Snabbbytesmaskinerna (`b746e356` med flera) och de färgade
+utkasten lästes inte in här och är inte provade. Efter ett ja återstår att köra `plan` på main, eftersom andra hinder
+(`familjeregeln_*`, `sku_upptagen` med flera) inte går att prova utanför servern.
 
 ## Vad den påverkar
 
