@@ -1,0 +1,25 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "285dc5db": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "3a7c3b9a": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Dimension picture and table: it draws 19.5 in / 495 mm (the height), 26.6 in / 675 mm (the length) and 17.7 in / 450 mm (the depth), and shows a black divider and seven ice packs beside the cooler. The table reads a model row (not written); capacity 45 QT / 42.57 L; net weight 29.8 lbs / 13.5 kg; product dimensions 26.6 x 17.7 x 19.5 in / 675 x 450 x 495 mm. | Source bullets and title (Swedish, from the source reading): 45 QT organized capacity (holds up to 74 cans of 12 oz, a smart shelf design protects fruit and soft foods from being crushed); dry and wet two-zone drawer (a two-layer design, the lower drawer is cooled by cold air from the ice above, the roomy upper compartment has a divider); long-lasting ice retention (ice for up to 48 hours at temperatures of 0 C / 32 F or below and up to 8 hours at 20 C / 68 F or above when the ice melts into ice water, do not expose to direct sunlight and use at least 40 percent ice of the total volume); 6.9 in wheels and a telescopic handle (easy to move over different surfaces, ideal for camping, picnics, fishing, car trips); leak-proof sealing (a secure locking system helps avoid spills, the tight seal keeps the cold in, two built-in cup holders on the lid). Specification rows: capacity 45 qt / 42.57 L; net weight 13.5 kg; product dimensions 675 x 450 x 495 mm. The title says 42.6 L hard cooler, portable cooler with wheels, leak-proof cooler box keeps the contents cool for 48 hours, ice-retaining insulated boxes, ultralight for outdoor picnics, barbecue and camping. Conflicts stated: the capacity 42.6 L (title) against 45 qt / 42.57 L (specification, bullet and dimension picture), the page uses the lowest, 42.57 L. | Images: six photos, six different photos according to bildkoll_fore.py; no dimension picture among the photos (sales picture 7 is the dimension picture); no English sales text burned into the photos (the brand is printed on the cooler and the label on the ice packs is a package print, neither is written); no AI label in any corner of the six photos; the closest sibling photos are 57 steps away (a 47 L hard cooler) and 66 steps away (a published rolling cooler of 43 L), so no twin."
+ },
+ "57fa6dad": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "964975f0": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Dimension picture and table: it draws 9.7 in / 245 mm (the height), 13.6 in / 345 mm (the width) and 10.9 in / 276 mm (the depth), a flat food tray of 12.8 x 10.5 x 0.8 in / 325 x 265 x 20 mm and a deeper tray of 12.8 x 10.5 x 2.6 in / 325 x 265 x 65 mm. The table reads a model row (not written); number of compartments 1 x 1/2; compartment capacity 1.0 L; food tray dimensions 12.8 x 10.5 x 0.8 in / 325 x 265 x 20 mm; item dimensions 13.6 x 10.9 x 9.7 in / 345 x 276 x 245 mm; accessories 1 x Ice Tray, 1 x Serving Tong, 2 x Fruit Forks; ice tray capacity 3.8 L; item net weight 4.5 lbs / 2.0 kg. | Source bullets and title (Swedish, from the source reading): premium material (the food tray and the water container are made of high quality food grade stainless steel that meets safety standards, removable for cleaning); a transparent lid (made of durable PC so you can see the food, easy access thanks to the roll-top design, seals tightly against dust); heating and cooling functions (just add hot water, ice trays or ice cubes to keep the food at its ideal temperature, warm or cool for longer periods); an elegant and practical set (3 ice trays, 2 stainless steel tongs, 6 fruit forks and 2 spoons, the steel grade is not written); a wide range of use (indoors or outdoors, family meals, parties, picnics, barbecues and camping). Specification rows: number of compartments 1 x 1/2; compartment capacity 1.0 L; ice tray capacity 3.8 L; food tray size 325 x 265 x 20 mm. The title says a counter food server with a 1 x 1/2 size serving tray in stainless steel, a buffet condiment dispenser with a transparent lid and an ice tray, for restaurants, hotel kitchens and parties. Conflicts stated: the accessories 1 ice tray, 1 tong and 2 forks (dimension table and a sales picture) against 3 ice trays, 2 tongs, 6 forks and 2 spoons (bullet), the page uses the lowest, 1, 1 and 2."
+ },
+ "fd239490": {
+  "tyska": "",
+  "svenska": ""
+ }
+}

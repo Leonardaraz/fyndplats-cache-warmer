@@ -1,0 +1,5 @@
+285dc5db	position 3 är ett vanligt foto (toaletten med uppfällt lock bredvid en svart förvaringsväska med tryck och en svart rulle, på vit botten), inte en måttbild
+57fa6dad	position 3 är ett vanligt foto (spjutramen med det orange spjutet snett uppåt höger sedd snett framifrån, på vit botten), inte en måttbild
+964975f0	position 3 är ett vanligt foto (serveringsboxen med uppfällt lock och sushi sedd snett framifrån, på vit botten), inte en måttbild
+fd239490	position 3 är ett vanligt foto (samma bild som position 1 med plattformarna lite förskjutna, struken), inte en måttbild
+3a7c3b9a	position 3 är ett vanligt foto (kylväskan med en utdragen svart låda med smörgåsar och druvor, en avdelare och sju kylklampar, på vit botten), inte en måttbild
