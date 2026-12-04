@@ -1,0 +1,48 @@
+--- a/lib/vevor/axelklass.ts
++++ b/lib/vevor/axelklass.ts
+@@ -49,7 +49,7 @@
+   /^(antal|kvantitet|quantity|pack|förpackning|förpackningsstorlek|paket|paketstorlek|antal stycken|antal st|antal paket|antal per (låda|förpackning|paket)|antal i (förpackningen|paketet)|antal uppsättningar|uppsättningar|totalt antal artiklar|antal artiklar|set|setstorlek|bitar|stycken|st)$/;
+ /** Namn som är en funktion. */
+ const FUNKTION =
+-  /effekt|kraft|watt|driva|spänning|volt|ström|batteri|kapacitet|last|bär(ande|förmåga)|belastning|vridmoment|hastighet|varv|tryck|flöde|motor|modell|version|typ|tpye|program|funktion|fungera|tillbehör|utrustning|konfiguration|kompatib|tillämplig (fordon|modell|bil)|passar (bil|fordon)|fordon|uppvärmning|kontroll|styrning|växl|redskap|\bmed\b|\butan\b|eller (inte|ej)|ja\/nej/;
++  /effekt|kraft|watt|driva|spänning|volt|ström|batteri|kapacitet|last|bär(ande|förmåga)|belastning|vridmoment|hastighet|varv|tryck|flöde|motor|modell|version|typ|tpye|program|funktion|fungera|tillbehör|utrustning|konfiguration|kompatib(?!(?:el|elt|la|le)?\s+(?:knapp|märkes)?(?:storlek(?:ar)?|mått|form|diameter))|tillämplig (fordon|modell|bil)|passar (bil|fordon)|fordon|uppvärmning|kontroll|styrning|växl|redskap|\bmed\b|\butan\b|eller (inte|ej)|ja\/nej/;
+ /** "Antal X" där X är en del av varan, inte förpackningen. */
+ const ANTAL_DEL = /^antal\s+\S/;
+ 
+--- a/lib/vevor/axelklass.test.ts
++++ b/lib/vevor/axelklass.test.ts
+@@ -1,5 +1,5 @@
+ import { describe, expect, it } from "vitest";
+-import { axelklass, familjensKlass, namndelar } from "./axelklass";
++import { arFunktionsrad, axelklass, familjensKlass, namndelar } from "./axelklass";
+ 
+ // Axelnamn och värden ur de länkade VEVOR-familjerna, uppmätta 2026-10-30.
+ describe("axelklass", () => {
+@@ -87,3 +87,27 @@
+     expect(familjensKlass([{ namn: "Färg", varden: ["Röd", "Blå"] }, { namn: "Material", varden: ["Trä", "Metall"] }])).toBe("oklar");
+   });
+ });
++
++// Specifikationsrader ur VEVOR-knappmaskinernas familjer, uppmätta 2026-12-04 (runda vevor-626 och 627): en etikett med
++// "kompatibel" och en storlek är storleken på det maskinen gör, inte en funktion som skiljer. "Kompatibel modell" och
++// "Kompatibla fordon" är fortfarande funktion.
++describe("arFunktionsrad: kompatibel storlek", () => {
++  it.each([
++    ["Kompatibel knappstorlek", ["0,98 tum / 25 mm", "1,26 tum / 32 mm", "2,28 tum / 58 mm"]],
++    ["Kompatibla knappstorlekar", ["32 mm, 58 mm", "58 mm, 75 mm"]],
++    ["Kompatibel märkesform", ["Φ25 rund", "Φ32 rund", "Φ58 rund"]],
++  ])("%s är inte en funktionsrad", (namn, varden) => {
++    expect(arFunktionsrad(namn, varden)).toBe(false);
++  });
++
++  it.each([
++    ["Kompatibel modell", ["A", "B"]],
++    ["Kompatibla fordon", ["Volvo", "Saab"]],
++    ["Kompatibel med", ["iPhone", "Android"]],
++    ["Kompatibelt batteri", ["18V", "20V"]],
++    ["Kompatibel storlek på fordon", ["liten", "stor"]],
++    ["Effekt", ["500 W", "800 W"]],
++  ])("%s är fortfarande en funktionsrad", (namn, varden) => {
++    expect(arFunktionsrad(namn, varden)).toBe(true);
++  });
++});
