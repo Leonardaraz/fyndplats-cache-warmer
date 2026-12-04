@@ -124,3 +124,12 @@ på alla 20 produkterna. Det som lärdes:
 3. **Sidans storleksgräns för husdjur** är en källa till motsägelser: en klöstunna för katter under
    4,5 kg hade två recensioner om stora katter, och två hundvagnar hade recensioner om hundar över
    sidans gräns. De döljs och listas åt Leonard i `FLAGGADE.md`.
+
+**Runda 4 (`runda-recensioner-4`, 2026-12-04).** De 20 nästa (161 recensioner, 128 översatta och
+33 dolda): `torr` 23:54 och skrivning (körning 47450476154, 126 s) gav 0 fel och 0 avvikelser.
+Nytt i rundan: (1) en recension som inte gäller varan, till exempel om något man *tar på sig* på
+en massagefåtölj eller en trumma som rullas ihop på en solsäng, döljs som *gäller en annan vara*.
+(2) En recension som använder en hundgrind som barngrind döljs, eftersom sidans användning är en
+hundgrind med 5 cm mellan spjälorna. (3) Ett pris i euro skrivs om utan siffra (*sämre stolar som
+kostat mycket mer*), eftersom grinden fäller en siffra följd av *€* eller *euro*. (4) En smilis
+som `;0)` fäller semikolonregeln, så skriv `;)`.
