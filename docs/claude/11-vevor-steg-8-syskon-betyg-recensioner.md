@@ -435,11 +435,13 @@ Ordningen är därför:
 5. **301:orna direkt efter skrivningen** med `redirect-add.yml` (`batch`): värdens gamla adress
    till den nya, och varje givares adress till den nya med `?variant=` så att rätt färg är
    förvald. Verktyget upsertar rader, och målet måste vara en levande produkt, så de skrivs
-   efter textsteget. Butikens sidcache för de gamla adresserna går oftast om inom en timme (26
-   minuter mättes 2026-12-01), men stålmaskinens gamla adress svarade fortfarande 200 med en
-   gammal render (gammal titel och `canonical` på den gamla adressen) 67 minuter efter 301:an
-   (runda vevor-630). Kontrollera då raden i `FyndplatsRedirects` och att Wix ger 404 för den
-   gamla sluggen i stället för att vänta på 308: ett 200 betyder inte att 301:an saknas.
+   efter textsteget. Butikens produktsida cachas i sex timmar (`revalidate = 21600`), och ändringscronen
+   tömmer bara produktens nuvarande adress. En gammal adress kan därför svara 200 med en gammal
+   render (gammal titel och `canonical` på den gamla adressen) i upp till sex timmar efter
+   301:an: 26 minuter mättes 2026-12-01 och 67 till 112 minuter för stålmaskinen (runda
+   vevor-630). Redirect-rutten tömmer ingen cache. Kontrollera under tiden raden i
+   `FyndplatsRedirects` och att Wix ger 404 för den gamla sluggen i stället för att vänta på
+   308: ett 200 betyder inte att 301:an saknas.
 6. Läs sidorna live när cachen gått om (`hamta-live.sh`, `livegrind.py`, `livekoll.py`).
 
 Mätt 2026-11-08: registret har 755 publicerade VEVOR-rader, och 233 familjegrupper (titel utan
