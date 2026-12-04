@@ -1,0 +1,101 @@
+{
+  "01dea958": {
+    "productId": "01dea958-07cd-4d03-9458-a1ff04f5859b",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": []
+  },
+  "83bcdef9": {
+    "productId": "83bcdef9-e455-4f04-922f-de44a030cc8a",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-63m0l8",
+        "betyg": 5,
+        "datum": "2026-09-16",
+        "foton": 0,
+        "text": "This charger works the best I have seen a solar charger work. It charges my 12 volt battery within 2 hours or less plus it has a place to plug your use B cable to charge your phone or run your blue tooth speaker. The only thing I wish it came with an adjustable mount. But I made one to secure it to my golf cart roof. So now anytime I’m driving my golf cart during the day it charges my 12 volt battery to my accessories."
+      },
+      {
+        "id": "gen-7tviqx",
+        "betyg": 5,
+        "datum": "2026-09-07",
+        "foton": 1,
+        "text": "I purchased this item to power my gate opener battery. It works perfectly and was a very easy install."
+      },
+      {
+        "id": "gen-fi0vrp",
+        "betyg": 5,
+        "datum": "2026-09-06",
+        "foton": 0,
+        "text": "I have 4 50 watt panels set up for the power of my garage. I don't use my garage regularly so they keep my battery's charged."
+      },
+      {
+        "id": "gen-c2ntfs",
+        "betyg": 4,
+        "datum": "2026-06-24",
+        "foton": 0,
+        "text": "Impressed with how simple it was to set up and how good it's working ☺️ for sure will order another"
+      }
+    ]
+  },
+  "301b15b8": {
+    "productId": "301b15b8-61b3-48f5-96da-f2d2cbf8c5d8",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-nj12xb",
+        "betyg": 5,
+        "datum": "2026-10-16",
+        "foton": 1,
+        "text": "Meine Erwartungen sind erfüllt, nur leider kleiner als original Wohnmobil dachfenster.Bischen Arbeit schadet nicht."
+      },
+      {
+        "id": "gen-x82kzu",
+        "betyg": 5,
+        "datum": "2026-09-16",
+        "foton": 0,
+        "text": "The vent fan was easy to install. It functions very well with 10 fwd and reverse speeds for the fan and a remote opening and closing roof vent. It has the rain sensor, which I have not been able to test yet but everything else seems to work as advertised. The price was great for what you’re getting and VEVOR did a good job on this product."
+      },
+      {
+        "id": "gen-1bs829e",
+        "betyg": 5,
+        "datum": "2026-09-05",
+        "foton": 0,
+        "text": "Installed and hooked up so far I love em! Put 2 on my enclosed trailer"
+      },
+      {
+        "id": "gen-5kfnf5",
+        "betyg": 5,
+        "datum": "2026-08-05",
+        "foton": 1,
+        "text": "Je suis très très très satisfaite de mon achat.. que lanterneau ventilo est au delà de mes espérances.. Je vais en racheter un 2ème.. Il a changé ma vie dans mon poids lourd aménagé m.. Mille Merciii"
+      },
+      {
+        "id": "gen-1ll699n",
+        "betyg": 4,
+        "datum": "2026-10-12",
+        "foton": 0,
+        "text": "Funziona bene, ventola trasparente in plastica delicata, non è possibile chiudere ilpassaggio dell'aria, passa anche quando il coperchio è chiuso."
+      },
+      {
+        "id": "gen-1ge7uuy",
+        "betyg": 4,
+        "datum": "2026-06-30",
+        "foton": 0,
+        "text": "Fan is really nice in bathroom for venting anytime w/o concern for rain. Disappointing that there is no retention of settings on power interruption. You always have to start over using ceiling buttons or remote - annoying. But fan itself is quiet and dumps a lot of air. No backflow blocker so wind does come in which is noticeable when cold."
+      }
+    ]
+  }
+}
