@@ -1,0 +1,5 @@
+ba7f471f	position 3 är ett vanligt foto (stålplattan sedd snett från baksidan med mottagarröret mitt på, på vit botten), inte en måttbild
+cf23b850	position 3 är ett vanligt foto (kabelräcket med en rulle kabel, en påse skruvar och en tång liggande framför och en liten bild av räcket i ett rum), inte en måttbild
+66e3f8ff	position 3 är ett vanligt foto (samma bild som position 4 med markpinnar, gummirep och krokar tillagda, struken), inte en måttbild
+8b73a524	position 3 är ett vanligt foto (konferensbordet sett snett ovanifrån med kabelpanelen, på vit botten), inte en måttbild
+6500eb3a	position 3 är ett vanligt foto (viktfördelningsdraget med en separat platt stång liggande framför, på vit botten), inte en måttbild
