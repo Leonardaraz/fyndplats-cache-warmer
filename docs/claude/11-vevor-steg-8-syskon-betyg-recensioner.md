@@ -616,3 +616,21 @@ inte. Värdet får inte ha parenteser (`varde_ogiltigt`).
 2. **Standard-SKU:n (värdens SKU plus det nya värdet) kan vara ogiltig** (`sku_ogiltig`, mätt 2026-12-04 21:55 på `FP-30-48-m-100-fot` plus *6-1-m*). Ge då `sku` en egen kort SKU, till exempel `FP-solkabel-dubbel-6-1-m`, som ingen produkt har.
 3. **Ett foto kan ha två ägare i samma option, och ett foto utan ägare (`-`) är gemensamt.** På en sida med en enda option (*Längd*) ger en lista i `agare` ett foto åt två längder, och torrkörningen visar vyn per längd med butikens nya regel (`kombinationer`). Det kräver att butiksändringen *en bild per kombination* är ute, och `bygg-agare.py` kontrollerar att sidan bär `imageKopplingar` före en skarp körning.
 4. **Mät fotona före `plan`:** en familj vars foton bara är två olika vyer per färg kan inte nå fem foton per val och hålls (`06ff5f32` och `b9d0bc26`, de enkla solkablarna).
+
+**Fler fällor i verktygen (runda vevor-634).**
+
+1. **Förpackning-hinken har plats: 26 av 1 000 val efter rundan, 21 före.** Mätt 2026-12-04 23:15 med
+   `POST /stores/v3/customizations/query` (bara läsning). Fem nya set tog fem platser. *Storlek* är
+   fortfarande 999 av 1 000, *Längd* har 128 och *Färg* som text 522, så träningsskorna och
+   bågstativen väntar kvar på *Storlek*.
+2. **Flera givare på en värd tar en `byt` var, och den första måste namnge värdens eget värde.**
+   Sidan får axeln *Förpackning* först i den första körningen, så `varden_behall` ska vara
+   *Förpackning=25, 32 och 58 mm, 300 delar*. Ge varje givare en egen kort SKU (standard är värdens
+   SKU plus värdet och kan vara ogiltig, se runda 633). Planerna tog 31 till 34 s och `byt` 34
+   till 40 s.
+3. **Ett foto kan ägas av flera set, och setet med en annan maskin har bara egna foton.** I `agare`
+   ger en lista ett foto flera ägare i samma option. Fyra set delade fyra maskinfoton, och
+   skrivningen (revision 18 till 19) gav fem foton under varje set utan avvikelser.
+4. **Butikens sida är cachad några minuter efter en ägarskrivning.** `kolla-agare.py` 23:13
+   (ålder 144 s) läste den gamla sidan och gav fyra avvikelser, och 23:17 (ålder 99 s) stämde allt.
+   Läs åldern på raden *HTTP 200* före tolkningen.

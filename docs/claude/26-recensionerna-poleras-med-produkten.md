@@ -62,3 +62,30 @@ Restlistan läser de väntande per produkt i ett anrop (`vantandePerProdukt`, Wi
 aggregering sorterad på grupperingsfälten) och synligheten bara för de produkterna,
 hundra åt gången. ☠️ Den kastar om Wix svarar om en produkt utanför frågan: ett filter
 som inte bet hade gett en restlista som är tom av fel skäl.
+
+**Första rundan över de publicerade produkterna (`runda-recensioner-1`, 2026-12-04).** `kvar`
+räknade 1 920 väntande recensioner på 482 publicerade produkter. Rundan tog de 20 produkter
+som hade flest (312 recensioner, på tyska, franska, italienska, spanska, portugisiska,
+rumänska och engelska): 278 översattes och 34 dolde. `las` 22:48:53 (51 s), `torr` 23:05:37
+(41 s) och skrivning 23:06:48 till 23:10:22 (körning 47444015190) gav 0 fel och 0 avvikelser
+på alla 20 produkterna. Det som lärdes:
+
+1. **Skriv om en fras som grinden kallar AI-fras innan du pushar.** *Förhållandet mellan pris
+   och kvalitet* och *sammantaget* är på listan, så skriv *bra värde för pengarna* och *allt
+   som allt*. En enstaka engelsk markör går igenom (*fast* är också svenska), två fäller.
+2. **Översättningen måste vara minst 0,4 gånger originalets längd.** En lång recension som
+   mest handlar om leveransen eller om butiken går därför inte att korta till produktdelen:
+   dölj den. Kör `python3 tools/polish-kedja/rec_langd.py <rundkatalog>` före pushen, som
+   räknar kvoten (golv 0,45) och kör husets stilregler på `recensioner.json`.
+3. **Dölj det som låter som reklamtext, inte som en kund.** Två nästan likadana tyska
+   recensioner av samma fåtölj och två av en trädgårdsbänk nämnde märket och skrev som en
+   produktbeskrivning (*ein wahres Schmuckstück*, *die Bank vereint Design und
+   Funktionalität*). Skäl i loggen: *låter som reklamtext, inte som en kund*.
+4. **Dölj en recension med en signatur eller hälsouppgift även när `namn: true` saknas.**
+   En avslutande signatur utan hälsning (*M.Hodgson*) fångas inte av `utanNamn`, och en
+   diagnos (diskbråck) eller en graviditet bär hälsouppgifter.
+5. **Dölj en recension som säger emot sidan.** En fåtöljs recension talade om hjul på en
+   snurrfot som sidan säger saknar hjul (foten är av böjt trä med halkskydd).
+6. **Dölj det som bara är butiken eller leveransen.** En recension om sökning, beställning,
+   pris och fri frakt, en om en misslyckad leverans med budfirman och en fråga om en order
+   eller en faktura är inga omdömen om varan.
