@@ -442,6 +442,16 @@ Mätt 2026-11-08: registret har 755 publicerade VEVOR-rader, och 233 familjegrup
 siffror, enheter och färgord) har minst en publicerad sida, 65 av dem med två eller fler. Många
 av dem är olika varor med olika effekt eller kapacitet, och verktygets familjeregel stoppar dem.
 
+**Storleksvärd, mätt 2026-12-04 (stålmaskinerna `40291c46` och `bfec74fc`, runda vevor-628
+och 629).** Samma sex steg gäller när axeln är storlek: `plan` visar bara
+`namnet_bar_varde:Storlek`, namnet görs storleksneutralt i en egen liten runda (filerna ur
+rundan som skrev sidan, texten LIKA mot facit), och när givaren är ett utkast behövs ingen
+301 för den, bara för värdens gamla adress. Kör `plan` med den SKU som ska användas före
+`byt` (`sku_upptagen` syns bara där), stäng ute givarens dubbletter med `bilder=` och bygg
+texten mot en syntetisk sammanslagen ingest (värdens `data.json` med givarens foton och två
+varianter) före `byt`, så att alla grindar har körts och den publicerade sidan bara står med
+en gammal text några minuter.
+
 **En hel katalog av säkra familjer på en dag (Leonard 2026-11-08: *"Kör alla säkra familjer o dom
 som är osäkra kolla upp"*).** Samma steg gjordes för 23 värdar och 28 givare (runda vevor-87 till
 94, utfallet står i `tools/polish-gates/FLAGGADE-VEVOR.md` (mu)). Det som kostade tid, och som
