@@ -1,0 +1,3 @@
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+ad9310b1 10 tio skal är räknade på fotot med skalen utlagda mot vit botten (position 5, 10 och 15), där inget annat anger antalet

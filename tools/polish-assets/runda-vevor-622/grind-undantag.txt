@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py byggaren hittar ingen måttrad med axelbokstäver och tolkar därför inget facit: sidans specifikation skriver bara knappens färdiga storlek (diametern i mm och tum) och inga produktmått med axelord, och siffrorna för filmens och pappers diameter, vikterna och antalen är lästa ur säljbildernas tabeller

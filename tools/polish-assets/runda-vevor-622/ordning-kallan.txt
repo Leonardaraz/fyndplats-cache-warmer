@@ -1,0 +1,1 @@
+ad9310b1	galleriet behåller källordningen: inget foto är en måttbild (säljbildernas tabeller ligger inte i galleriet), och varje storlek har sina fem foton i samma ordning
