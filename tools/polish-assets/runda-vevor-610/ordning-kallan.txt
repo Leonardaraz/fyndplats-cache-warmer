@@ -1,0 +1,5 @@
+9d2d4cc4	position 3 är ett vanligt foto (ett stängt skåp bredvid ett öppet skåp fyllt med burkar, porslin och köksmaskiner, på vit botten), inte en måttbild
+51f88c56	position 3 är ett vanligt foto (bordet bredvid ett hopfällt bord på högkant, på vit botten), inte en måttbild
+ca6d32cf	position 3 är en sammansatt bild (styrningarna framför en nedtonad båt med monteringsdelarna nedanför), inte en måttbild
+f121baf5	position 3 är ett vanligt foto (tältet fäst vid en silverfärgad bil, på vit botten), inte en måttbild
+b6129ab6	position 3 är ett vanligt foto (panelen snett från höger med platta vita fötter, på vit botten), inte en måttbild
