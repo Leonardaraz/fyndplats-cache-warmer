@@ -1,0 +1,29 @@
+{
+  "ba5a1555": {
+    "productId": "ba5a1555-73e2-4fe3-ab38-6b78930178fd",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-xscb5",
+        "betyg": 5,
+        "datum": "2026-10-14",
+        "kopt": "58 mm",
+        "foton": 0,
+        "text": "Ottimo articolo. Facile da utilizzare"
+      }
+    ]
+  },
+  "44977f42": {
+    "productId": "44977f42-f2c4-45c1-bf18-f64b90ae2e26",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
