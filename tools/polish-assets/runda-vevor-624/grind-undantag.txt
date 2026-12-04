@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py byggaren hittar ingen måttrad med axelbokstäver och tolkar därför inget facit: specifikationen skriver basstorleken 16 × 29 cm utan axelord, handtagets längd 30 cm och förpackningen som längd, bredd och höjd (44, 30 och 30 cm) med ord, och sidan skriver dem likadant. Säljbild 7 ritar 48,5 cm som höjd med handtaget uppe, 30 cm som handtagets längd och 16 × 29 cm som bas, och siffrorna 16, 29, 30, 44 och 48,5 är lästa ur specifikationen och den bilden
