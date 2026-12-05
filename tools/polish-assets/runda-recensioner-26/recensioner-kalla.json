@@ -1,0 +1,54 @@
+{
+  "26de23c7": {
+    "productId": "26de23c7-2c7a-47f3-82bc-d65e50bed8b5",
+    "synliga": 3,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-1t6yn24",
+        "betyg": 5,
+        "datum": "2026-07-14",
+        "foton": 0,
+        "text": "For the price compared to any other handle like this, buy it now. It looks good and works as it should."
+      }
+    ]
+  },
+  "5ffc6da0": {
+    "productId": "5ffc6da0-9f25-4546-b524-cac2636270f2",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-o220v9",
+        "betyg": 5,
+        "datum": "2026-08-07",
+        "foton": 0,
+        "text": "Sehr schnelle Lieferung und einwandfreie Ware. Passt auf meine Steinel SH4. Größer wäre unhandlich."
+      }
+    ]
+  },
+  "f83e9f58": {
+    "productId": "f83e9f58-598f-4e0e-9758-5a8472d078fe",
+    "synliga": 7,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-16e76l0",
+        "betyg": 5,
+        "datum": "2025-12-17",
+        "kopt": "160 cm",
+        "foton": 0,
+        "text": "Its weight is moderate, I can move it to different positions in the courtyard freely according to my own needs. It will not be too heavy to carry, and it will not be blown away easily by wind after being placed well."
+      }
+    ]
+  }
+}
