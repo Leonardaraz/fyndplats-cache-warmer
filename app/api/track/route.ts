@@ -30,7 +30,7 @@ import { maskCarrier, transportorAvNummer, transportorForNummer } from "@/lib/ca
 import { LEAKY_PATTERN } from "@/lib/ae-track";
 import { fetchAliExpressEvents, fmtEtaSv } from "@/lib/ae-source";
 import { fetchGlsSparning } from "@/lib/gls-source";
-import { ombudsLage, texterNyastForst } from "@/lib/delivery-status";
+import { ombudsLage, sistaLedetsHandelser, sparningsStatus, texterAv } from "@/lib/delivery-status";
 import { liknarGlsNummer, type GlsSparning } from "@/lib/gls-track";
 import { dsvLed, sistaLedInfoFor, transportorLankar } from "@/lib/sista-led";
 import { POSTNORD_SE_NYCKEL, postnordForm, registerHosBud, registerWith17Track } from "@/lib/track17";
@@ -405,10 +405,11 @@ function buildResponse(json: Track17Response, tn: string): { body: unknown; stat
   const bas = statusUtanNotis(mapStatus(rawStatus), orderEventsNewestFirst(visibleEvents)[0]?.description);
   // ☠️ Ett paket hos ett ombud heter Delivered hos 17TRACK. Samma regel som
   // leveransmejlen (lib/delivery-status ombudsLage), så att /sparning och
-  // mejlet "kan hämtas" säger samma sak (2026-12-03). Texterna i samma
-  // ordning som webhooken läser dem: alla transportörers händelser på tid.
-  const ombud = ombudsLage(texterNyastForst(ti.latest_event, allEventsOf(ti)));
-  const status = ombud === "vantar" && (bas === "Delivered" || bas === "OutForDelivery") ? "AvailableForPickup" : bas;
+  // mejlet "kan hämtas" säger samma sak (2026-12-03). Bara sista ledets texter,
+  // som webhooken läser dem (sistaLedetsHandelser, 10327 2026-12-04), och
+  // samma rättning av statusen (sparningsStatus).
+  const ombud = ombudsLage(texterAv(sistaLedetsHandelser(ti.latest_event, ti.tracking?.providers)));
+  const status = sparningsStatus(bas, ombud);
   const provider = ti.tracking?.providers?.[0]?.provider;
   const carrier = cleanCarrier(provider?.name || "");
   const eta = fmtEtaSv(

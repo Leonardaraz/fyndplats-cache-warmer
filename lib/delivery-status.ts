@@ -37,7 +37,7 @@
 /** Leveransmejlen som push och poll får skicka. Speglad här i stället för
  *  importerad så modulen förblir beroendefri; ett test låser att värdena finns
  *  i mallens union (emails/delivery-notification). */
-export type NotisStatus = "delivered" | "out_for_delivery" | "available_for_pickup" | "delivery_failed";
+export type NotisStatus = "delivered" | "out_for_delivery" | "available_for_pickup" | "delivery_failed" | "pickup_reminder";
 
 /**
  * Dedup-nyckelns status för avin utan kod. Avikön och SMS-vägen spärrar på
@@ -47,9 +47,14 @@ export type NotisStatus = "delivered" | "out_for_delivery" | "available_for_pick
  */
 export const AVI_UTAN_KOD = "pickup_utan_kod";
 
+/** Dedup-nyckelns status för påminnelsen om ett paket som väntar hos ombudet. */
+export const PAMINNELSE = "pickup_paminnelse";
+
 /** Statusen som mejlets dedup-anspråk görs på. */
 export function dedupStatus(status: NotisStatus): string {
-  return status === "available_for_pickup" ? AVI_UTAN_KOD : status;
+  if (status === "available_for_pickup") return AVI_UTAN_KOD;
+  if (status === "pickup_reminder") return PAMINNELSE;
+  return status;
 }
 
 // ---------------------------------------------------------------------------
@@ -65,7 +70,7 @@ export function dedupStatus(status: NotisStatus): string {
  * by GLS") är början av resan.
  */
 export const OMBUD_HAMTAT =
-  /\b(?:picked up|collected)\b[^.]*\bfrom\b[^.]*\b(?:parcel ?shop|pick[- ]?up point|service ?point|access point|parcel ?locker|ooh[- ]?point|out[- ]of[- ]home)|\b(?:picked up|collected) by (?:the )?(?:consignee|recipient|receiver|customer)\b|\b(?:consignee|recipient|receiver|customer) (?:has )?(?:picked up|collected)\b|\butlämnad till mottagaren\b|\bhar hämtats (?:ut )?(?:hos|på|från|vid) (?:ombudet|utlämningsstället|servicestället)\b/i;
+  /\b(?:picked up|collected)\b[^.]*\bfrom\b[^.]*\b(?:parcel ?shop|pick[- ]?up point|service ?point|access point|parcel ?locker|ooh[- ]?point|out[- ]of[- ]home)|\b(?:picked up|collected) by (?:the )?(?:consignee|recipient|receiver|customer)\b|\b(?:consignee|recipient|receiver|customer) (?:has )?(?:picked up|collected)\b|\butlämnad till mottagaren\b|\bhar hämtats (?:ut )?(?:hos|på|från|vid) (?:ombudet|utlämningsstället|servicestället)\b|\bpick ?up from (?:the |a )?(?:dpd[- ]?)?parcel ?shop by (?:the )?(?:consignee|recipient|receiver|customer)\b/i;
 
 /**
  * Paketet ligger hos ett ombud och väntar på kunden. GLS skriver "delivered
@@ -74,7 +79,7 @@ export const OMBUD_HAMTAT =
  * awaiting customer pickup", DHL och PostNord "service point".
  */
 export const OMBUD_VANTAR =
-  /\b(?:delivered|handed over)\b[^.]*\b(?:at|to)\b[^.]*\b(?:parcel ?shop|pick[- ]?up point|service ?point|access point|parcel ?locker|ooh[- ]?point|out[- ]of[- ]home)|\b(?:reached|arrived (?:at|in)|is (?:now )?at|waiting at)\b[^.]*\b(?:parcel ?shop|pick[- ]?up point|service ?point|access point|parcel ?locker|ooh[- ]?point|out[- ]of[- ]home)|\bavailable for (?:pick[- ]?up|collection)\b|\bready (?:for|to be) (?:pick[- ]?up|picked up|collection|collected)\b|\bawaiting (?:your |the )?(?:customer'?s? )?(?:collection|pick[- ]?up)\b|\b(?:finns|ligger) (?:att hämta|för upphämtning|hos ombudet|på utlämningsstället)\b|\bkan hämtas\b|\b(?:anlänt|ankommit|kommit) till (?:ditt )?(?:ombud(?:et)?|utlämningsstället|servicestället)\b/i;
+  /\b(?:delivered|handed over)\b[^.]*\b(?:at|to)\b[^.]*\b(?:parcel ?shop|pick[- ]?up point|service ?point|access point|parcel ?locker|ooh[- ]?point|out[- ]of[- ]home)|\b(?:reached|arrived (?:at|in)|is (?:now )?at|waiting at)\b[^.]*\b(?:parcel ?shop|pick[- ]?up point|service ?point|access point|parcel ?locker|ooh[- ]?point|out[- ]of[- ]home)|\bavailable for (?:pick[- ]?up|collection)\b|\bready (?:for|to be) (?:pick[- ]?up|picked up|collection|collected)\b|\bawaiting (?:your |the )?(?:customer'?s? )?(?:collection|pick[- ]?up)\b|\b(?:finns|ligger) (?:att hämta|för upphämtning|hos ombudet|på utlämningsstället)\b|\bkan hämtas\b|\b(?:anlänt|ankommit|kommit) till (?:ditt |ett )?(?:ombud(?:et)?|utlämningsställe(?:t)?|serviceställe(?:t)?)\b|(?<!\b(?:inte|ej|aldrig) )\blevererats till (?:ett |ditt |valt |närmaste )?(?:paketombud(?:et)?|ombud(?:et)?|utlämningsställe(?:t)?|serviceställe(?:t)?)\b|\bdelivery to (?:the |a )?(?:dpd[- ]?)?(?:pick[- ]?up )?parcel ?shop\b(?![^.]*\b(?:not|failed|unsuccessful|impossible|planned|scheduled|expected|requested|refused|rejected|cancell?ed)\b)/i;
 
 /** Avsändarens inlämning hos ett ombud, i början av resan. */
 export const OMBUD_AVSANDARE = /\b(?:sender|shipper|avsändaren?)\b/i;
@@ -113,33 +118,95 @@ export type OmbudsLage = "vantar" | "hamtat" | null;
  * ska ske. Raden säger då ingenting om ombudet, och statusen avgör.
  */
 export function ombudsLage(texterNyastForst: ReadonlyArray<string | null | undefined>): OmbudsLage {
+  return ombudsRad(texterNyastForst).lage;
+}
+
+/**
+ * Samma regel som ombudsLage, med raden som avgjorde: den första raden som
+ * säger något om var paketet är, eller null när ingen rad gör det. Loggen
+ * visar raden, så att ett stoppat "kan hämtas" går att följa i efterhand
+ * (förslag 5, 2026-12-05).
+ */
+export function ombudsRad(texterNyastForst: ReadonlyArray<string | null | undefined>): { lage: OmbudsLage; rad: string | null } {
   for (const t of texterNyastForst) {
     const s = (t ?? "").trim();
     if (!s) continue;
-    if (OMBUD_HAMTAT.test(s) && !OMBUD_AV_BUDET.test(s) && !OMBUD_AVSANDARE.test(s)) return "hamtat";
-    if (OMBUD_VANTAR.test(s) && !OMBUD_AVSANDARE.test(s) && !INTE_LEVERERAT.test(s)) return "vantar";
+    if (OMBUD_HAMTAT.test(s) && !OMBUD_AV_BUDET.test(s) && !OMBUD_AVSANDARE.test(s)) return { lage: "hamtat", rad: s };
+    if (OMBUD_VANTAR.test(s) && !OMBUD_AVSANDARE.test(s) && !INTE_LEVERERAT.test(s)) return { lage: "vantar", rad: s };
     if (OMBUD_BRUS.test(s)) continue;
-    return null;
+    return { lage: null, rad: s };
   }
-  return null;
+  return { lage: null, rad: null };
 }
 
 /** En händelse som 17TRACK skickar den: text och tid. */
 export type SparHandelse = { description?: string | null; time_utc?: string | null; time_iso?: string | null };
 
+/** Händelsens tid i ms, eller NaN när den saknas eller inte går att läsa. */
+export function handelseTid(e: SparHandelse | null | undefined): number {
+  return Date.parse(e?.time_utc ?? e?.time_iso ?? "");
+}
+
+/** Ett led i 17TRACK:s spårning (track_info.tracking.providers[]). */
+export type SparLed = { events?: ReadonlyArray<SparHandelse> | null } | null | undefined;
+
 /**
- * Transportörens texter, nyast först: den senaste händelsen och sedan alla
- * transportörers händelser sorterade på tid. 17TRACK skickar händelserna per
- * transportör, så en rad ur den första transportören kunde läsas före en nyare
- * ur den andra. Webhooken och /api/track läser ombudet ur samma ordning, så
- * att mejlet och /sparning säger samma sak (granskningen 2026-12-03).
+ * ☠️ Bara SISTA LEDETS händelser, nyast först (10327, 2026-12-04).
+ *
+ * 17TRACK listar transportörerna "in ascending order, with 0 being the second
+ * carrier, 1 being the first", och för ett postpaket är providers[0] "the
+ * destination carrier" (API-dokumentationen v2.2, läst 2026-12-05). 10327 gick
+ * med DHL till PostNord. DHL skrev "The shipment is ready for collection from
+ * a pick-up location." medan PostNord höll paketet på terminalen för en bokad
+ * hemleverans, och kunden fick "kan hämtas". Var paketet ligger vet bara den
+ * som delar ut det. 17TRACK:s latest_event kan komma från ett tidigare led och
+ * används därför bara när det inte finns något annat led att hämta den ur.
+ * Webhooken, pollen och /api/track läser samma händelser, så att mejlet och
+ * /sparning säger samma sak.
  */
-export function texterNyastForst(senaste: SparHandelse | null | undefined, handelser: ReadonlyArray<SparHandelse>): string[] {
-  const tid = (e: SparHandelse) => Date.parse(e.time_utc ?? e.time_iso ?? "") || 0;
-  const sorterade = [...handelser].sort((a, b) => tid(b) - tid(a));
-  return [senaste?.description, ...sorterade.map((e) => e.description)].filter(
-    (t): t is string => typeof t === "string" && t.trim() !== "",
-  );
+export function sistaLedetsHandelser(senaste: SparHandelse | null | undefined, led: ReadonlyArray<SparLed> | null | undefined): SparHandelse[] {
+  const alla = led ?? [];
+  const egna = alla[0]?.events ?? [];
+  const valda = egna.length > 0 ? [...egna] : alla.length <= 1 && senaste ? [senaste] : [];
+  const tid = (e: SparHandelse) => handelseTid(e) || 0;
+  return valda.sort((a, b) => tid(b) - tid(a));
+}
+
+/** Händelsernas texter i samma ordning, utan tomma. */
+export function texterAv(handelser: ReadonlyArray<SparHandelse>): string[] {
+  return handelser.map((e) => e.description).filter((t): t is string => typeof t === "string" && t.trim() !== "");
+}
+
+/** Den nyaste tiden som går att läsa (ms), eller null. */
+export function nyastTid(tider: ReadonlyArray<string | number | null | undefined>): number | null {
+  let nyast = Number.NEGATIVE_INFINITY;
+  for (const t of tider) {
+    const ms = typeof t === "number" ? t : t ? Date.parse(t) : Number.NaN;
+    if (Number.isFinite(ms) && ms > nyast) nyast = ms;
+  }
+  return Number.isFinite(nyast) ? nyast : null;
+}
+
+// Skapas första gången de behövs, som i lib/avi-ko.ts: modulen läses av alla
+// leveransvägar, och inget i den får fälla dem när den laddas.
+let svenskKalender: Intl.DateTimeFormat | undefined;
+let svenskKlocka: Intl.DateTimeFormat | undefined;
+
+/**
+ * Kalenderdagen i Sverige ("2026-12-05") för en tidpunkt i ms. Samma som
+ * svenskDag i lib/avi-ko.ts (ingen av modulerna får importera den andra), och
+ * lib/delivery-status.test.ts fäller om de skiljer sig.
+ */
+export function svenskDag(ms: number): string {
+  svenskKalender ??= new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Stockholm", year: "numeric", month: "2-digit", day: "2-digit" });
+  const del = Object.fromEntries(svenskKalender.formatToParts(ms).map((p) => [p.type, p.value]));
+  return `${del.year}-${del.month}-${del.day}`;
+}
+
+/** Timmen i Sverige (0–23) för en tidpunkt i ms. */
+export function svenskTimme(ms: number): number {
+  svenskKlocka ??= new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Stockholm", hour: "2-digit", hourCycle: "h23" });
+  return Number(svenskKlocka.formatToParts(ms).find((d) => d.type === "hour")?.value ?? Number.NaN);
 }
 
 /**
@@ -183,6 +250,8 @@ export function larmText(lage: string): string {
       return "Paketet har förstörts";
     case "Exception_Rejected":
       return "Paketet nekades";
+    case OMBUDSLARM:
+      return `Paketet har väntat hos ombudet i ${OMBUDSLARM_EFTER_DAGAR} dygn`;
     default:
       return `Paketet har läget ${lage}`;
   }
@@ -200,10 +269,14 @@ export type LeveransBeslut =
  * texter och `transportor` det maskerade budet ("GLS", "UPS").
  *
  *   - Ombudet först: ligger paketet hos ett ombud blir levererat, ute för
- *     leverans och ett misslyckat försök "kan hämtas".
- *   - Levererat → levererat. Kan hämtas → kan hämtas, utom när texten redan
- *     säger att kunden har hämtat det (då kommer levererat strax).
- *   - Ute för leverans → mejl, utom för bud med egna sms (DSV).
+ *     leverans och ett misslyckat försök "kan hämtas". Har kunden hämtat det
+ *     blir det levererat, vad statusen än säger.
+ *   - Levererat → levererat.
+ *   - Kan hämtas → kan hämtas bara med bevis: en ombudsrad i sista ledet,
+ *     eller transportörens egen status (`egenOmbudsstatus`). 17TRACK:s
+ *     AvailableForPickup ensam ger inget (10327, 2026-12-04).
+ *   - Ute för leverans → mejl, utom för bud med egna sms (DSV) och när den
+ *     nyaste händelsen är från en annan dag än i dag.
  *   - Leveransen misslyckades → mejl till kunden. Anroparen larmar dessutom.
  *   - Retur, förlust, skada och nekat → bara larm.
  */
@@ -212,23 +285,99 @@ export function leveransBeslut(args: {
   subStatus?: string | null;
   texterNyastForst?: ReadonlyArray<string | null | undefined>;
   transportor?: string | null;
+  /**
+   * Statusen AvailableForPickup är transportörens egen (GLS) eller härledd ur
+   * en ombudsrad (AliExpress, lib/ae-track deriveAeStatus), inte 17TRACK:s
+   * tolkning. Då räcker statusen som bevis.
+   */
+  egenOmbudsstatus?: boolean;
+  /** Den nyaste händelsens tid i ms, och klockan. Båda behövs för regeln om "ute för leverans". */
+  handelseTid?: number | null;
+  nu?: number;
 }): LeveransBeslut {
   const status = args.status ?? "";
   const ombud = ombudsLage(args.texterNyastForst ?? []);
   const sistaBiten = status === "Delivered" || status === "OutForDelivery" || status === "AvailableForPickup" || status === "DeliveryFailure";
   if (ombud === "vantar" && sistaBiten) return { typ: "mejl", status: "available_for_pickup" };
+  // ☠️ Hämtat hos ombudet är levererat (2026-12-05). 17TRACK står kvar på
+  // OutForDelivery för DPD-paket hos ett ombud, också sedan kunden hämtat dem,
+  // och på AvailableForPickup för andra. Förut blev hämtningen ett nytt "på
+  // väg"-beslut, som bara dubblettspärren stoppade, eller ingenting alls: då
+  // kom levererat-mejlet aldrig, och paketet stod kvar som "kan hämtas".
+  if (ombud === "hamtat" && sistaBiten) return { typ: "mejl", status: "delivered" };
   switch (status) {
     case "Delivered":
       return { typ: "mejl", status: "delivered" };
     case "AvailableForPickup":
-      return ombud === "hamtat" ? { typ: "inget" } : { typ: "mejl", status: "available_for_pickup" };
+      // ☠️ 10327 (2026-12-04): 17TRACK satte AvailableForPickup på DHL:s rad
+      // medan PostNord höll paketet för hemleverans, och kunden fick "kan
+      // hämtas". Utan en ombudsrad i sista ledet (ovan) räcker statusen bara
+      // när den är transportörens egen.
+      return args.egenOmbudsstatus ? { typ: "mejl", status: "available_for_pickup" } : { typ: "inget" };
     case "OutForDelivery":
-      return SISTA_BITEN_MED_EGNA_SMS.has(args.transportor ?? "") ? { typ: "inget" } : { typ: "mejl", status: "out_for_delivery" };
+      if (SISTA_BITEN_MED_EGNA_SMS.has(args.transportor ?? "")) return { typ: "inget" };
+      return uteForLeveransIdag(args.handelseTid, args.nu) ? { typ: "mejl", status: "out_for_delivery" } : { typ: "inget" };
     case "DeliveryFailure":
       return { typ: "mejl", status: "delivery_failed" };
   }
   const lage = args.subStatus && LARMLAGEN.has(args.subStatus) ? args.subStatus : LARMLAGEN.has(status) ? status : null;
   return lage ? { typ: "larm", lage } : { typ: "inget" };
+}
+
+/**
+ * Statusen /sparning visar för 17TRACK-paket, rättad efter sista ledets texter
+ * med samma regler som mejlen (webhooken och pollen):
+ *   - ombudsrad på sista biten → kan hämtas
+ *   - kunden har hämtat paketet → levererat (DPD-paket står kvar som "ute för
+ *     leverans" hos 17TRACK, 2026-12-05)
+ *   - 17TRACK:s AvailableForPickup utan ombudsrad → på väg. Mejlet går inte
+ *     heller då, och paketet kan ligga på terminalen för hemleverans (10327).
+ */
+export function sparningsStatus(bas: string, ombud: OmbudsLage): string {
+  const sistaBiten = bas === "Delivered" || bas === "OutForDelivery" || bas === "AvailableForPickup";
+  if (ombud === "vantar" && sistaBiten) return "AvailableForPickup";
+  if (ombud === "hamtat" && sistaBiten) return "Delivered";
+  if (bas === "AvailableForPickup") return "InTransit";
+  return bas;
+}
+
+/**
+ * Från den här timmen (svensk tid) säger "ute för leverans"-mejlet inte "i
+ * dag" (lib/delivery-notify). 27 av 132 "på väg"-mejl gick kl 16 eller senare,
+ * och bara 10 av de paketen kom fram samma dag (FyndplatsLeveransnotiser mot
+ * FyndplatsSparning, 2026-12-05). Före kl 16 kom 75 av 105 fram samma dag.
+ */
+export const UTE_FOR_LEVERANS_SEN_TIMME = 16;
+
+/**
+ * Varför ett beslut blev inget, för loggen (förslag 5, 2026-12-05). Null när
+ * beslutet blev ett mejl eller ett larm, eller när statusen aldrig ger mejl.
+ */
+export function stoppSkal(a: {
+  status: string | null | undefined;
+  beslut: LeveransBeslut;
+  transportor?: string | null;
+  handelseTid?: number | null;
+  nu?: number;
+}): string | null {
+  if (a.beslut.typ !== "inget") return null;
+  if (a.status === "AvailableForPickup") return "AvailableForPickup utan ombudsrad i sista ledet";
+  if (a.status === "OutForDelivery") {
+    if (SISTA_BITEN_MED_EGNA_SMS.has(a.transportor ?? "")) return "budet skickar egna sms";
+    if (!uteForLeveransIdag(a.handelseTid, a.nu)) return "händelsen är inte från i dag";
+  }
+  return null;
+}
+
+/**
+ * "Ute för leverans" gäller bara den dag händelsen skedde (2026-12-05). Mejlet
+ * säger "i dag", och pollen läser paket som har stått på OutForDelivery i
+ * flera dagar. En händelse från en annan svensk kalenderdag ger inget mejl.
+ * Saknas tiden eller klockan avgör statusen som förut.
+ */
+export function uteForLeveransIdag(handelseTidMs: number | null | undefined, nuMs: number | undefined): boolean {
+  if (nuMs === undefined || handelseTidMs == null || !Number.isFinite(handelseTidMs)) return true;
+  return svenskDag(handelseTidMs) === svenskDag(nuMs);
 }
 
 /**
@@ -244,10 +393,15 @@ export function leveransBeslut(args: {
  * som det var: ett fel hos GLS ska inte stoppa levererat-mejlen. Webhooken
  * skickar därför null också när GLS inte svarade; AliExpress-pollen väntar i
  * stället (väntaPåGls).
+ *
+ * `kallansStatus` är källans egen status. Stoppades 17TRACK:s
+ * AvailableForPickup för att ombudsraden saknades (leveransBeslut) avgör GLS
+ * egen status i stället: den är bevis nog.
  */
-export function medGlsStatus(beslut: LeveransBeslut, gls: string | null): LeveransBeslut {
-  if (gls === null || beslut.typ !== "mejl") return beslut;
-  if (beslut.status !== "delivered" && beslut.status !== "available_for_pickup") return beslut;
+export function medGlsStatus(beslut: LeveransBeslut, gls: string | null, kallansStatus?: string | null): LeveransBeslut {
+  if (gls === null) return beslut;
+  const stoppadAvi = beslut.typ === "inget" && kallansStatus === "AvailableForPickup";
+  if (!stoppadAvi && (beslut.typ !== "mejl" || (beslut.status !== "delivered" && beslut.status !== "available_for_pickup"))) return beslut;
   if (gls === "AvailableForPickup") return { typ: "mejl", status: "available_for_pickup" };
   if (gls === "Delivered") return { typ: "mejl", status: "delivered" };
   return { typ: "inget" };
@@ -391,6 +545,102 @@ export const VÄNTA_PÅ_ÖVRIGA_DAGAR = 4;
 /** Dedup-nyckeln för orderns levererat-mejl i delivery_notifications. */
 export function orderNyckel(orderId: string): string {
   return `order:${orderId}`;
+}
+
+// ---------------------------------------------------------------------------
+// "Ute för leverans" och "kan hämtas" en gång per order och dag (2026-12-05).
+//
+// ☠️ Order 10161 gick i tio DPD-paket och kunden fick tio "på väg" mellan
+// 09:34 och 10:06 den 9 november. Sju ordrar till fick två samma dag (10047,
+// 10078, 10110, 10135, 10162, 10196, 10250): 16 mejl för mycket. Spärren per
+// paket står kvar, så att ett paket som står kvar på "på väg" i flera dagar
+// (DPD hos ombud) aldrig får ett andra. Ovanpå den går ordern och den svenska
+// dagen. "Kan hämtas" har också budet i nyckeln: två ombud samma dag är två
+// besked.
+// ---------------------------------------------------------------------------
+
+/** Nyckeln för orderns "ute för leverans" eller "kan hämtas" en viss svensk dag. */
+export function orderDagNyckel(orderId: string, dag: string, bud?: string | null): string {
+  return `order:${orderId}:${dag}${bud ? `:${bud}` : ""}`;
+}
+
+/**
+ * Anspråken ett mejl tar i FyndplatsLeveransnotiser, i ordning. Mejlet går
+ * bara när alla vinns (lib/delivery-notify). Levererat och påminnelsen tar
+ * orderns nyckel när ordern är känd. Ute för leverans och kan hämtas tar
+ * paketets nyckel och sedan orderns för dagen (`dag`, svensk). Kan hämtas har
+ * budet i dagens nyckel.
+ */
+export function notisNycklar(a: {
+  status: NotisStatus;
+  trackingNumber: string;
+  orderId: string | null;
+  dag: string;
+  bud?: string | null;
+}): Array<{ nyckel: string; sparr: string }> {
+  const sparr = dedupStatus(a.status);
+  if (a.orderId && (a.status === "delivered" || a.status === "pickup_reminder")) return [{ nyckel: orderNyckel(a.orderId), sparr }];
+  const paket = { nyckel: a.trackingNumber, sparr };
+  if (a.orderId && (a.status === "out_for_delivery" || a.status === "available_for_pickup")) {
+    return [paket, { nyckel: orderDagNyckel(a.orderId, a.dag, a.status === "available_for_pickup" ? a.bud : null), sparr }];
+  }
+  return [paket];
+}
+
+// ---------------------------------------------------------------------------
+// Påminnelsen om ett paket som väntar hos ombudet (2026-12-05).
+//
+// ☠️ 10258 låg hos ett DPD-ombud från 28 november, med sista dag 7 december,
+// och kunden hade bara fått "på väg". Efter fyra dygn med "kan hämtas" får
+// kunden en påminnelse, en gång per order. Efter sex dygn får Leonard ett
+// larm. Påminnelsen går bara när transportören fortfarande säger att paketet
+// ligger hos ombudet (pollen läser om det), och tiden räknas från det första
+// "kan hämtas"-beskedet: ett datum vi vet.
+// ---------------------------------------------------------------------------
+
+export const PAMINNELSE_EFTER_DAGAR = 4;
+export const OMBUDSLARM_EFTER_DAGAR = 6;
+/** Larmets läge (lib/leveranslarm, en gång per paket och läge). */
+export const OMBUDSLARM = "VantarHosOmbudet";
+
+/** Ska påminnelsen och larmet gå, räknat från första "kan hämtas"? */
+export function paminnelseLage(hosOmbudetSedanMs: number | null, nuMs: number): { paminnelse: boolean; larm: boolean } {
+  if (hosOmbudetSedanMs === null || !Number.isFinite(hosOmbudetSedanMs)) return { paminnelse: false, larm: false };
+  const t = nuMs - hosOmbudetSedanMs;
+  return { paminnelse: t >= PAMINNELSE_EFTER_DAGAR * 86_400_000, larm: t >= OMBUDSLARM_EFTER_DAGAR * 86_400_000 };
+}
+
+/** Längst ett levererat-beslut väntar på bevis för hämtningen (levereratUtanHamtning). */
+export const HAMTNING_VANTAN_MAX_DAGAR = 14;
+
+/**
+ * ☠️ Ska ett levererat-beslut vänta, för att paketet ligger hos ett ombud och
+ * källan inte visar att kunden har hämtat det? (10299, 2026-12-04.)
+ *
+ * 10299 fick "kan hämtas" via 17TRACK 09:36 och "levererat" med fråga om
+ * omdöme från AliExpress-pollen 10:20. AliExpress text skiljer inte ett
+ * paket som lämnats hos ett ombud från ett levererat (samma fel som
+ * GLS-paketen hade). Står raden på "kan hämtas" räcker därför inte ett
+ * "delivered": antingen säger texten att kunden har hämtat paketet, eller så
+ * är händelsen nyare än det första "kan hämtas"-beskedet. Annars väntar
+ * beslutet, högst 14 dygn. Utan känd tid för beskedet gäller källan som förut.
+ */
+export function levereratUtanHamtning(args: {
+  beslut: LeveransBeslut;
+  mappningsStatus: string | null | undefined;
+  ombud: OmbudsLage;
+  hosOmbudetSedanMs: number | null;
+  handelseTidMs: number | null;
+  nuMs: number;
+}): boolean {
+  if (args.beslut.typ !== "mejl" || args.beslut.status !== "delivered") return false;
+  if (args.mappningsStatus !== "available_for_pickup" || args.ombud === "hamtat") return false;
+  const sedan = args.hosOmbudetSedanMs;
+  if (sedan === null || !Number.isFinite(sedan)) return false;
+  if (args.nuMs - sedan > HAMTNING_VANTAN_MAX_DAGAR * 86_400_000) return false;
+  const tid = args.handelseTidMs;
+  if (tid === null || !Number.isFinite(tid)) return true;
+  return tid <= sedan;
 }
 
 export type LevereratBeslut = "skicka" | "vänta";

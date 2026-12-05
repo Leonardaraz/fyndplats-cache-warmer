@@ -44,6 +44,10 @@ export type AeTracking = {
   status: AeStatus;
   /** Översatta, ursprungs-skrubbade händelser, nyast först. */
   events: Array<{ time: string; description: string; location: string; status: string }>;
+  /** AliExpress RÅA texter i källans ordning, som statusen härleddes ur. Bara
+   *  för beslutet och loggen i AliExpress-pollen (ombudsrad, hämtat), aldrig
+   *  för kunden: de är varken översatta eller skrubbade. */
+  texter: string[];
 };
 
 /**
@@ -86,8 +90,9 @@ export async function fetchAliExpressEvents(
     const eta = body.etaTimestamp ? fmtEtaSv(new Date(body.etaTimestamp).toISOString()) : null;
     // Status härleds ur RÅA texterna (före översättning) — levererade paket
     // ska visa "Levererad", inte fastna på "På väg" (AliExpress saknar enum).
-    const status = deriveAeStatus(rawEvents.map((e) => e.description ?? ""));
-    return { carrier, eta, status, events };
+    const texter = rawEvents.map((e) => e.description ?? "");
+    const status = deriveAeStatus(texter);
+    return { carrier, eta, status, events, texter };
   } catch {
     return null;
   }

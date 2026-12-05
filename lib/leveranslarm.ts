@@ -24,11 +24,14 @@ export async function larmaLeverans(a: {
   senasteText?: string | null;
   /** Vad kunden fick, när läget också ger ett kundmejl. */
   kundmejl?: string;
+  /** En rad till om läget, t.ex. sedan när paketet väntar hos ombudet. */
+  detalj?: string;
 }): Promise<boolean> {
   const order = a.orderId ? `order ${a.orderId}` : "okänd order";
   const vad = larmText(a.lage);
   const rad = [
     `${vad}: ${order}, spårning ${a.trackingNumber}${a.transportor ? ` (${a.transportor})` : ""}.`,
+    a.detalj ?? null,
     a.senasteText ? `Transportörens senaste text: "${loggtext(a.senasteText)}"` : null,
     a.kundmejl ? `Kunden: ${a.kundmejl}.` : null,
   ]
