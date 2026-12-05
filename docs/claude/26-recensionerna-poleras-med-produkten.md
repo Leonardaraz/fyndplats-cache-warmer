@@ -181,3 +181,27 @@ efter omskrivningen gav `torr` (66 s, körning 47454356409) och skrivning (126 s
    en skyddslins passar en namngiven hjälmserie och att en ljudplanka styrs med en tv-fjärrkontroll.
 7. **Ett omdöme som källan märkt `namn: true` hör till de dolda** (*bär ett namn*), också när
    texten i övrigt är en vanlig recension.
+
+**Runda 7 och 8 (`runda-recensioner-7` och `-8`, 2026-12-05).** 40 produkter och 196 recensioner
+(149 översatta och 47 dolda). Runda 7: `torr` (48 s, körning 47455520023) och skrivning (100 s,
+körning 47455618030). Runda 8: `torr` (48 s, körning 47456352209) och skrivning (83 s, körning
+47456453572). Båda gav 0 fel och 0 avvikelser, och `rec_langd.py` med artikelnummerkontrollen
+fällde inget före pushen. Det nya:
+
+1. **Vattenfilter:** ett påstående om vattenkvalitet som sidan inte bekräftar (*tog bort
+   svavellukten ur brunnsvattnet*, *vattnet testades perfekt*) stryks ur översättningen eller
+   döljer omdömet, eftersom sidan bara säger att tillverkaren anger att patronen minskar klor och
+   vissa tungmetaller.
+2. **Hälsouppgifter gäller också skribentens barn eller släkting** (autism, sensoriska behov,
+   en mor på vårdhem, ryggen efter en operation). Är det omdömets innehåll döljs det som
+   *innehåller hälsouppgifter*, annars stryks uppgiften och resten översätts.
+3. **Ett omdöme som redan är på svenska** skrivs som `oversatt` med den svenska texten, rättad
+   för stavning och förkortningar.
+4. **Fot och tum** (*5 fot 1 tum*) skrivs om till centimeter, eftersom citattecken fäller.
+5. **Ett omdöme med ‹REDIGERAT› och tekniska råd** (en kvävgastest för en vakuumpump) döljs.
+6. **Ett antal platser, ett mått eller en höjd som säger emot sidan** döljs och står i
+   `FLAGGADE.md`: åtta personer vid ett bord för fyra, och ett arbetsbord som en recension kallar
+   några tum under 36 tum när sidan anger 914 mm.
+7. **Handlar det mesta om ett leveransproblem eller kundtjänst** (en bruten sats, en skadad
+   ismaskin) och produktdelen blir kortare än 0,45 gånger källan, döljs omdömet i stället för
+   att fyllas ut.
