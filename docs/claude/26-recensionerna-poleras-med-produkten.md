@@ -205,3 +205,23 @@ fällde inget före pushen. Det nya:
 7. **Handlar det mesta om ett leveransproblem eller kundtjänst** (en bruten sats, en skadad
    ismaskin) och produktdelen blir kortare än 0,45 gånger källan, döljs omdömet i stället för
    att fyllas ut.
+
+**Runda 9 och 10 (`runda-recensioner-9` och `-10`, 2026-12-05).** 40 produkter och 154 recensioner
+(118 översatta och 36 dolda). Runda 9: `torr` (48 s, körning 47457117459) och skrivning (83 s,
+körning 47457211917). Runda 10: `torr` (57 s, körning 47457821704) och skrivning (83 s, körning
+47457941370). Båda gav 0 fel och 0 avvikelser. Det nya:
+
+1. **En användning som sidan inte bekräftar döljer omdömet**: en skribent som själv bytt ut en
+   bärande del på en vattenskotervagn mot reglar och förstärkt den, och sågbockar som används för
+   att klyva ved. Det går inte att stryka uppgiften, eftersom omdömet då blir tomt.
+2. **Egna ändringar stryks och resten behålls**: att ta bort sex gummirep på en trampolin så att
+   den blir hårdare, och att bygga om ett vedställ i höjd.
+3. **Hälsouppgiften stryks i en mening om vem produkten passar** (*för dem med problem med
+   benen*), och en äldre persons ålder stryks (*en person på 90 år*).
+4. **Tredjepartsmärken och butiker tas bort även när de bara är exempel** (ett smörjmedel, en
+   kanadensisk kedja, en jetskitillverkare, ett möbelhus). Ett omdöme som nämner en annan butik
+   och inte går att tyda döljs som *går inte att tyda*.
+5. **Antal steg på ett trappräcke** som en recension använt för fler steg än sidans fyra eller
+   fem döljs och står i `FLAGGADE.md`.
+6. **Handlar det mesta om en tjänst, en återbetalning eller en försenad leverans** döljs omdömet
+   när produktdelen blir kortare än 0,45 gånger källan, i stället för att fyllas ut.
