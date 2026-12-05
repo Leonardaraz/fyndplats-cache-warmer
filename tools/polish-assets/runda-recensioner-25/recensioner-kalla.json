@@ -1,0 +1,36 @@
+{
+  "fad102e6": {
+    "productId": "fad102e6-5265-41d1-bf06-947197e1f2d2",
+    "synliga": 1,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-laomsr",
+        "betyg": 5,
+        "datum": "2026-09-01",
+        "foton": 0,
+        "text": "It came in pieces, I don't know why I didn't expect that. Assembly was fine, but I used my own tools. My wife took it outside and has abused it for a while. I asked her what she thinks and she said \"I like it.\" That is a 10/10 review from her."
+      }
+    ]
+  },
+  "fb93adf3": {
+    "productId": "fb93adf3-df52-44cb-8dd5-e8792fdbb862",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1eothw9",
+        "betyg": 5,
+        "datum": "2026-08-26",
+        "foton": 0,
+        "text": "Lett og bruke og snill mot steinene."
+      }
+    ]
+  }
+}
