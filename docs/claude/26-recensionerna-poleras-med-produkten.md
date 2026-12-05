@@ -252,3 +252,72 @@ recensioner (175 översatta och 39 dolda). `torr` och skrivning: runda 11 körni
    får inte fyllas ut om det hamnar under 0,45 gånger källan.
 7. **Husdjurets namn och exakt ålder stryks** (*Lucy*, *13 år*), likaså ett tredjepartsmärke i en
    jämförelse (*min förra* i stället för en namngiven verktygstillverkare).
+
+**Runda 15 till 18 (`runda-recensioner-15` till `-18`, 2026-12-05).** 80 produkter och 126
+recensioner (99 översatta och 27 dolda). `torr` och skrivning: runda 15 körning 47461839886 och
+47461994204, runda 16 körning 47462193003 och 47462300664, runda 17 körning 47463100217 och
+47463200888, runda 18 körning 47463318198 och 47463427165. Alla gav 0 avvikelser. Det nya:
+
+1. **Ett omdöme om en vara som köparen inte hunnit prova eller sätta ihop döljs** (*köparen har
+   inte provat varan än*), likaså ett som är en fråga eller säger att köparen inte själv tagit emot
+   varan. Från runda 17 har produkter med en enda recension tagit över, och en produkt kan då
+   sakna väntande recensioner när rundan läses in: den får ingen rad.
+2. **En användning av en bärande eller lyftande del som sidan inte anger döljs**: en lastplattform
+   som sägs passa en truck när sidan anger teleskoplastare, en stödstolpe som ersätter en bärande
+   stolpe i ett gammalt hus, och en vattentank på bilens sida med hållare som en metallbyggare
+   gjort. I ett omdöme om en portalkran stryks rådet att flytta kranen med last och berättelsen om
+   hur den restes med en minigrävare, och resten står kvar.
+3. **Ett omdöme som låter som reklam döljs**: *storleken anpassar sig till olika föremål*, en
+   uppräkning av ismaskinens egenskaper och en hyllning *för pensionärerna*. Ett omdöme som inte
+   gäller varan alls döljs också (*fungerar med andra enheter och är helt säkert för daglig
+   användning* om ett sedimentfilter).
+4. **Märken stryks även som jämförelse eller exempel**: ett svetsmärke, ett verktygsmärke, ett
+   flygbolag och en bilmodell som bar en hållare. *Frapochino* blir *frappé*, eftersom den
+   stavningen är ett varumärke. En bilmodell som sidan själv anger för passformen (*RAV4* på ett
+   lastskydd) får stå kvar.
+5. **Pris mot kvalitet på andra språk blir *bra värde för pengarna***, aldrig *förhållandet mellan
+   pris och kvalitet* (*Relación calidad/precio*, *Preis Leistung*, *rapport qualité prix*,
+   *qualità prezzo*), och *Insgesamt* blir *överlag*, aldrig *sammantaget*.
+6. **En mening riktad till säljaren stryks** (*sluta inte ha den i lager*), liksom ett tack till
+   teamet, kundtjänst och service. Handlar omdömet mest om leveransen, ett returärende eller
+   transportören döljs det (*handlar mest om leveransen*), och en kort rad som *snabb leverans*
+   står kvar när omdömet också gäller varan.
+7. **Ett omdöme på svenska måste ändras något för att grinden ska ta det**: *Detta var* blir *Det
+   här var*. Ett långt svenskt omdöme med ett klagomål på en transportör får klagomålet struket och
+   resten kvar.
+8. **Ett omdöme som säger emot sidan döljs och står i `FLAGGADE.md`** (runda 17): en ismaskin som
+   enligt köparen gör is ungefär var 13:e minut, medan sidan anger 8 till 10 minuter.
+
+**Runda 19 till 26 (`runda-recensioner-19` till `-26`, 2026-12-05).** 125 produkter med en
+recension var (89 översatta och 36 dolda). `torr` och skrivning: runda 19 körning 47463994743 och
+47464082662, runda 20 körning 47464195667 och 47464293130, runda 21 körning 47464907033 och
+47465014056, runda 22 körning 47465120875 och 47465213648, runda 23 körning 47465800381 och
+47465884400, runda 24 körning 47466003817 och 47466093488, runda 25 (två produkter) körning
+47466354517 och 47466466170, runda 26 (tre produkter) körning 47467000744 och 47467084858. Alla gav
+0 avvikelser. Med runda 25 var de 482 produkterna från mätningen 2026-12-04 klara, och
+restlistan (`kvar`) gav då tre recensioner på tre produkter som kommit till efteråt: de blev
+runda 26. Det nya:
+
+1. **Samma recension kan vänta på flera produkter i en familj** (*gen-gmynnp*, om ett barnbarn och
+   leksakerna, väntade på tre leksakskök). Varje produkt får ett eget beslut, och texten kan vara
+   densamma.
+2. **Ett barn yngre än sidans åldersgräns döljer omdömet** (ett barn på ett år mot sidans 3 till 8
+   år). En sida utan åldersgräns ger ingen grund: ett omdöme om en barnklätterställning där barnet
+   var tolv månader översattes, med åldern struken.
+3. **Ett omdöme med ett namn döljs** (`namn: true`, ‹NAMN› i läsningen).
+4. **En egenskap som sidan inte anger döljs när den rör säkerheten eller användningen**: en
+   hängmatta som sägs ge *mer säkerhet*, en barngrind som sägs *stänga automatiskt*, ett tv-stativ
+   som sägs luta, en inomhuskattbur som står i trädgården (den står i `FLAGGADE.md`).
+5. **Ett omdöme som verkar gälla en annan vara döljs**: en *kratta* om en ogräsklippare, ett golvskydd
+   som *suger* om en husdjurssoffa, *reklamgrejer med en flerfunktionsmaskin* om en koppförslutare
+   och *fungerar med andra enheter* om ett sedimentfilter.
+6. **Ett eget bygge eller en egen ombyggnad döljs**: en bärgningskran med hydraulventil, en motor på en
+   annan tillverkares fordon med lånade batterier och en kattlucka som kapats till rätt storlek.
+7. **Ett omdöme som säger att maskinen inte klarar sidans kapacitet, eller att beskrivningen hade ett
+   fel, döljs och står i `FLAGGADE.md`** (runda 21 och 22).
+8. **Uppgifter om tro stryks** (*som någon som inte firar jul*) och kritiken mot julmotiven på de
+   medföljande stansarna står kvar. Namn på märken och transportörer stryks även som exempel
+   (ett verktygsmärke, ett bilmärke, ett möbelhus, två transportörer).
+9. **Kör `kvar` en sista gång (tre minuter) innan en backlog förklaras tom.** Nya importer fyller på:
+   efter runda 25 fanns tre nya recensioner. VEVOR-recensioner om en annan artikel (22) och utan
+   känd artikel (1 767) får inget beslut av den här vägen, och det är avsikten.
