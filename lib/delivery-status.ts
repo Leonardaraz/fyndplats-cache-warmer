@@ -610,6 +610,22 @@ export function paminnelseLage(hosOmbudetSedanMs: number | null, nuMs: number): 
   return { paminnelse: t >= PAMINNELSE_EFTER_DAGAR * 86_400_000, larm: t >= OMBUDSLARM_EFTER_DAGAR * 86_400_000 };
 }
 
+/**
+ * ☠️ Ett levererat som pollen hittar hos 17TRACK och som är äldre än så här ger
+ * inget mejl, bara raden (2026-12-05). Pollen läser 17TRACK för paket som stått
+ * på "på väg" utan push, några sedan mitten av november. Ett "Ditt paket har
+ * levererats!" med fråga om omdöme veckor efteråt, mitt i natten efter
+ * deployen, är fel besked. Pushen gäller som förut: den kommer när det händer.
+ */
+export const GAMMAL_LEVERANS_DAGAR = 3;
+
+/** Är levererat-beslutet för gammalt för ett mejl (GAMMAL_LEVERANS_DAGAR)? Utan tid: nej. */
+export function gammalLeverans(beslut: LeveransBeslut, handelseTidMs: number | null, nuMs: number): boolean {
+  if (beslut.typ !== "mejl" || beslut.status !== "delivered") return false;
+  if (handelseTidMs === null || !Number.isFinite(handelseTidMs)) return false;
+  return nuMs - handelseTidMs > GAMMAL_LEVERANS_DAGAR * 86_400_000;
+}
+
 /** Längst ett levererat-beslut väntar på bevis för hämtningen (levereratUtanHamtning). */
 export const HAMTNING_VANTAN_MAX_DAGAR = 14;
 

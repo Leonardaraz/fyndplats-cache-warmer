@@ -81,6 +81,7 @@ import {
   POLL_MAX_ÅLDER_DAGAR,
   POLL_PAUS_MS,
   POLL_STATUSAR,
+  gammalLeverans,
   leveransBeslut,
   levereratUtanHamtning,
   mappningsStatus,
@@ -225,6 +226,8 @@ export async function GET(request: Request) {
     via17track: 0,
     /** Levererat som väntar på bevis för hämtningen (levereratUtanHamtning). */
     väntarPåHämtning: 0,
+    /** Gamla levererat ur 17TRACK-läsningen: raden levererad, inget mejl (gammalLeverans). */
+    gamlaLeveranser: 0,
     påminnelser: { skickade: 0, torra: 0, larm: 0 },
     ordrar: { granskade: 0, skickade: [] as string[], väntar: 0, misslyckade: [] as Array<{ order: string; reason: string }> },
     avbrutenAvTid: false,
@@ -326,6 +329,21 @@ export async function GET(request: Request) {
       beslut = { typ: "inget" };
       skal = "levererat utan bevis för hämtning, raden står på kan hämtas";
       summering.väntarPåHämtning++;
+    }
+
+    // ☠️ Ett gammalt levererat ur 17TRACK-läsningen: raden blir levererad, men
+    // inget mejl (GAMMAL_LEVERANS_DAGAR). Pushen hade kommit när det hände.
+    if (kalla === "17TRACK" && gammalLeverans(beslut, handelseTid, nu)) {
+      beslut = { typ: "inget" };
+      skal = "levererat för mer än tre dygn sedan, raden blir levererad utan mejl";
+      summering.gamlaLeveranser++;
+      if (!dryRun) {
+        try {
+          await sparning.sattStatus(rad.tracking_number, "delivered");
+        } catch (err) {
+          console.error(`[ae-delivery-poll] statusskrivning ${rad.tracking_number} misslyckades`, err);
+        }
+      }
     }
 
     const sistaBiten = status === "Delivered" || status === "OutForDelivery" || status === "AvailableForPickup" || status === "DeliveryFailure";
@@ -450,7 +468,7 @@ export async function GET(request: Request) {
     `[ae-delivery-poll] ${summering.granskade} granskade, ${summering.skickade.length} skickade, `
       + `${summering.dubbletter} dubbletter, ${summering.misslyckade.length} misslyckade, `
       + `${summering.utanKälla} utan källa, ${summering.väntarPåÖvrigaPaket} väntar på övriga paket, `
-      + `${summering.väntarPåGls} väntar på GLS, ${summering.via17track} via 17TRACK, ${summering.väntarPåHämtning} väntar på hämtning; `
+      + `${summering.väntarPåGls} väntar på GLS, ${summering.via17track} via 17TRACK, ${summering.väntarPåHämtning} väntar på hämtning, ${summering.gamlaLeveranser} gamla levererat utan mejl; `
       + `påminnelser: ${summering.påminnelser.skickade} skickade, ${summering.påminnelser.torra} torra, ${summering.påminnelser.larm} larm; `
       + `ordrar: ${summering.ordrar.granskade} granskade, ${summering.ordrar.skickade.length} skickade, `
       + `${summering.ordrar.väntar} väntar, ${summering.ordrar.misslyckade.length} misslyckade${dryRun ? " (torr)" : ""}${summering.avbrutenAvTid ? " — AVBRUTEN AV TID" : ""}`,

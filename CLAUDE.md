@@ -1443,7 +1443,9 @@ FyndplatsSparning och Vercels logg (inga paket uppslagna):
   och GLS egen status gäller som den är.
 - **Pollen läser 17TRACK** (`lib/track17-las`, gettrackinfo i klump, aldrig
   register) för paket som varken AliExpress eller GLS känner, och samma
-  beslut avgör. Kanalen heter `track17-poll`. AliExpress-källan ger nu sina
+  beslut avgör. Kanalen heter `track17-poll`. Ett levererat därifrån som är
+  äldre än tre dygn (`gammalLeverans`) ger inget mejl, bara raden: 49 paket
+  stod på "på väg" när det byggdes, några sedan mitten av november. AliExpress-källan ger nu sina
   råa texter (`texter`) till beslutet, aldrig till kunden.
 - **Påminnelsen**: fyra dygn efter första "kan hämtas", en per order, bara
   när källan just nu säger att paketet ligger hos ombudet: "Ditt paket har
