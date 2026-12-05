@@ -238,3 +238,15 @@ test("☠️ translateAeDescription – texten säger samma sak som statusen (om
   // Tabellen är exporterad igen.
   assert.ok(Array.isArray(AE_PHRASE_SV) && AE_PHRASE_SV.length > 20);
 });
+
+test("☠️ DPD:s ombud (10258, 2026-12-05): status och svensk text i AliExpress-källan och på /sparning", () => {
+  assert.equal(deriveAeStatus(["Delivery to parcelshop", "Parcel at delivery centre"]), "AvailableForPickup");
+  assert.equal(deriveAeStatus(["Pickup from parcelshop by consignee", "Delivery to parcelshop"]), "Delivered");
+  assert.equal(translateAeDescription("Delivery to parcelshop"), "Paketet finns för upphämtning hos ditt ombud");
+  assert.equal(translateAeDescription("Pickup from parcelshop by consignee"), "Paketet är hämtat hos ombudet");
+  assert.notEqual(translateAeDescription("Delivery to parcelshop not possible"), "Paketet finns för upphämtning hos ditt ombud");
+  assert.equal(matchPhrase("Delivery to parcelshop"), "Paketet finns för upphämtning hos ditt ombud.");
+  assert.equal(matchPhrase("Pickup from parcelshop by consignee"), "Paketet är hämtat hos ombudet.");
+  assert.equal(matchPhrase("Försändelsen har levererats till ett serviceställe"), "Paketet finns för upphämtning hos ditt ombud.");
+  assert.notEqual(matchPhrase("Delivery to parcelshop planned"), "Paketet finns för upphämtning hos ditt ombud.");
+});

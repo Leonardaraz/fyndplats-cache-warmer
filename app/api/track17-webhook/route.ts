@@ -31,12 +31,28 @@
 // (audit 2026-12-03): beslutet läser därför transportörens senaste text, och
 // för GLS-paket GLS egen status (medGlsStatus), innan "levererat" går. Retur,
 // förlust och skada larmar Leonard (lib/leveranslarm).
+//
+// ☠️ Bara SISTA LEDETS texter (10327, 2026-12-04): DHL:s "ready for
+// collection" gav "kan hämtas" medan PostNord höll paketet för hemleverans.
+// 17TRACK:s AvailableForPickup räcker inte heller ensam, och ett levererat
+// efter "kan hämtas" kräver att kunden har hämtat paketet (10299). Varje
+// beslut på sista biten loggas med raden som avgjorde (beslutsrad).
 
 import { NextResponse, type NextRequest } from "next/server";
 import { sparning } from "@/lib/wix-lager";
 import { verify17TrackSign } from "@/lib/track17";
-import { sendDeliveryNotification } from "@/lib/delivery-notify";
-import { leveransBeslut, mappningsStatus, medGlsStatus, texterNyastForst } from "@/lib/delivery-status";
+import { beslutsrad, hosOmbudetSedan, sendDeliveryNotification } from "@/lib/delivery-notify";
+import {
+  leveransBeslut,
+  levereratUtanHamtning,
+  mappningsStatus,
+  medGlsStatus,
+  nyastTid,
+  ombudsRad,
+  sistaLedetsHandelser,
+  stoppSkal,
+  texterAv,
+} from "@/lib/delivery-status";
 import { maskCarrier } from "@/lib/carrier-mask";
 import { fetchGlsStatus } from "@/lib/gls-source";
 import { GLS_INGET_SVAR, liknarGlsNummer } from "@/lib/gls-track";
@@ -124,29 +140,79 @@ export async function POST(req: NextRequest) {
 
   const ti = root.track_info;
   const rawStatus = ti?.latest_status?.status;
+  const subStatus = ti?.latest_status?.sub_status;
   const rawCarrier = ti?.tracking?.providers?.[0]?.provider?.name;
   const transportor = maskCarrier(rawCarrier);
-  // Transportörens texter, nyast först, i samma ordning som /api/track läser dem.
-  const texter = texterNyastForst(ti?.latest_event, (ti?.tracking?.providers ?? []).flatMap((p) => p.events ?? []));
-  let beslut = leveransBeslut({ status: rawStatus, subStatus: ti?.latest_status?.sub_status, texterNyastForst: texter, transportor });
+  // Sista ledets händelser, nyast först, samma som /api/track och pollen läser.
+  const handelser = sistaLedetsHandelser(ti?.latest_event, ti?.tracking?.providers);
+  const texter = texterAv(handelser);
+  const handelseTid = nyastTid(handelser.map((e) => e.time_utc ?? e.time_iso));
+  const nu = Date.now();
+  let beslut = leveransBeslut({ status: rawStatus, subStatus, texterNyastForst: texter, transportor, handelseTid, nu });
+  let skal = stoppSkal({ status: rawStatus, beslut, transportor, handelseTid, nu });
 
   // ☠️ GLS-paket: 17TRACK säger Delivered när DSV lämnat paketet hos ett ombud,
   // och texten nämner inte alltid ombudet. GLS egen status gör det
   // (DELIVEREDPS). Känner GLS inte numret, eller svarar inte alls
   // (GLS_INGET_SVAR), står beslutet kvar (lib/delivery-status). Pushen väntar
   // inte på GLS: den har ingen egen omkörning, och 17TRACK bär GLS egna texter.
-  // Det är AliExpress-pollen som väntar (väntaPåGls).
+  // Det är AliExpress-pollen som väntar (väntaPåGls). GLS frågas också när
+  // 17TRACK:s AvailableForPickup stoppades för att ombudsraden saknades.
+  let glsSvarade = false;
   if (
-    beslut.typ === "mejl"
-    && (beslut.status === "delivered" || beslut.status === "available_for_pickup")
-    && (transportor === "GLS" || liknarGlsNummer(trackingNumber))
+    (transportor === "GLS" || liknarGlsNummer(trackingNumber))
+    && ((beslut.typ === "mejl" && (beslut.status === "delivered" || beslut.status === "available_for_pickup"))
+      || (beslut.typ === "inget" && rawStatus === "AvailableForPickup"))
   ) {
     const glsSvar = await fetchGlsStatus(trackingNumber);
-    beslut = medGlsStatus(beslut, glsSvar === GLS_INGET_SVAR ? null : glsSvar);
+    const gls = glsSvar === GLS_INGET_SVAR ? null : glsSvar;
+    glsSvarade = gls !== null;
+    beslut = medGlsStatus(beslut, gls, rawStatus);
+    if (glsSvarade) skal = `GLS egen status ${gls}`;
   }
 
   // Slå upp kunden (exakt — spårnumret 17TRACK pushar ÄR det registrerade).
   const mapping = await findMapping(trackingNumber);
+  const ombud = ombudsRad(texter);
+
+  // ☠️ Levererat efter "kan hämtas" kräver att kunden har hämtat paketet
+  // (10299): en hämtat-rad, eller en händelse som är nyare än första "kan
+  // hämtas". Annars blir det inget, och raden står kvar på "kan hämtas".
+  if (
+    mapping
+    && !glsSvarade
+    && beslut.typ === "mejl"
+    && beslut.status === "delivered"
+    && mapping.status === "available_for_pickup"
+    && levereratUtanHamtning({
+      beslut,
+      mappningsStatus: mapping.status,
+      ombud: ombud.lage,
+      hosOmbudetSedanMs: await hosOmbudetSedan(trackingNumber),
+      handelseTidMs: handelseTid,
+      nuMs: nu,
+    })
+  ) {
+    beslut = { typ: "inget" };
+    skal = "levererat utan bevis för hämtning, raden står på kan hämtas";
+  }
+
+  // En rad per beslut på sista biten, och för varje mejl eller larm.
+  const sistaBiten = rawStatus === "Delivered" || rawStatus === "OutForDelivery" || rawStatus === "AvailableForPickup" || rawStatus === "DeliveryFailure";
+  if (sistaBiten || beslut.typ !== "inget") {
+    console.log(beslutsrad({
+      logg: "[track17-webhook]",
+      trackingNumber,
+      orderId: mapping?.order_id ?? null,
+      kalla: "17TRACK",
+      status: rawStatus,
+      subStatus,
+      sistaLed: rawCarrier,
+      beslut,
+      ombud,
+      skal,
+    }));
+  }
 
   // Spegla läget i mappningen oavsett om vi mejlar (driver bl.a. /sparning OCH
   // håller SMS-FIFO-poolen ren). Terminala status flyttas till 'exception' så

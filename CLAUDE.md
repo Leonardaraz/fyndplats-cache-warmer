@@ -1384,6 +1384,93 @@ Proven: `lib/delivery-status.test.ts` (beslutet, ombudet, GLS, raden, nyckeln,
 larmtexterna), `lib/ae-track.test.ts` och `lib/track-i18n.test.ts`
 (tvillingarna och fraserna), `lib/gls-track.test.ts` (statusfrågan).
 
+### ☠️ Leveransmejlen rätt: sista ledet, bevis, en gång per order och dag (2026-12-05)
+
+En granskning av en annan chatts förslag, mätt i FyndplatsLeveransnotiser,
+FyndplatsSparning och Vercels logg (inga paket uppslagna):
+
+- **10327** fick "kan hämtas" 4/12 19:31 UTC. Paketet gick med DHL till
+  PostNord. DHL skrev "The shipment is ready for collection from a pick-up
+  location." medan PostNord höll paketet på terminalen för bokad hemleverans.
+  17TRACK satte AvailableForPickup, och den statusen räckte ensam för mejlet.
+- **10161** fick tio "på väg" 9/11 09:34–10:06, ett per DPD-paket. Sju ordrar
+  till fick två samma dag (10047, 10078, 10110, 10135, 10162, 10196, 10250):
+  16 mejl för mycket av 132.
+- **10258** låg hos ett DPD-ombud från 28/11 med bara "på väg". DPD:s rader
+  ("Delivery to parcelshop", "Pickup from parcelshop by consignee") kändes
+  inte igen, och 17TRACK står kvar på OutForDelivery, så ingen push kommer.
+- **10299** fick "kan hämtas" via 17TRACK 09:36 och "levererat" från
+  AliExpress-pollen 10:20, på AliExpress "Package delivered.".
+- 27 av 132 "på väg till dig idag" gick kl 16 svensk tid eller senare, och
+  bara 10 av de paketen kom fram samma dag (före kl 16: 75 av 105).
+
+**Reglerna (lib/delivery-status, delade av webhooken, pollen och /api/track):**
+
+- **Bara sista ledets rader** (`sistaLedetsHandelser`). 17TRACK:s
+  `tracking.providers` är "in ascending order, with 0 being the second
+  carrier", och för postpaket är providers[0] "the destination carrier"
+  (API-dokumentationen v2.2). `latest_event` används bara när det inte finns
+  något annat led, för den kan komma från DHL.
+- **Kan hämtas kräver bevis**: en ombudsrad i sista ledet, eller
+  transportörens egen status (GLS, och AliExpress härledning som bara ger
+  AvailableForPickup ur en ombudsrad: `egenOmbudsstatus`). 17TRACK:s
+  AvailableForPickup ensam ger inget mejl, och raden i Sparning ändras inte.
+  /sparning visar då "på väg" (`sparningsStatus`). Ingen stopplista: PostNords
+  rader för hemleverans och terminal säger inget om ett ombud, och "Delivery
+  option made by receiver" kommer också när mottagaren valt ett ombud.
+- **Hämtat är levererat** på sista biten, vad statusen än säger. Förut blev
+  "på väg" plus en hämtat-rad ett nytt "på väg"-beslut, och "kan hämtas" plus
+  en hämtat-rad ingenting.
+- DPD:s rader och de svenska ("har levererats till ett serviceställe",
+  "ankommit till utlämningsställe") står i alla tre tvillingarna. Mönstren är
+  snäva: "not possible", "failed", "planned", "requested" och liknande blir
+  inget ombud, och "Pickup" ensamt (budets upphämtning) blir inget hämtat.
+- **"Ute för leverans" bara samma svenska dag** som den nyaste händelsen
+  (`uteForLeveransIdag`). Rubriken och ämnet säger "Ditt paket körs ut i
+  dag" före kl 16 svensk tid och "Ditt paket är ute för leverans" efter
+  (`UTE_FOR_LEVERANS_SEN_TIMME`). Texten säger "hem till dig eller till ett
+  ombud nära dig" och lovar bara transportörens besked om var, för vårt "kan
+  hämtas" säger inte alltid var. Kvittensmeningen är borta.
+- **En gång per paket OCH en gång per order och svensk dag** för "ute för
+  leverans" och "kan hämtas" (`notisNycklar`, `orderDagNyckel`). Paketets
+  nyckel först: förlorar paketet dagens nyckel står paketets kvar, så ett
+  paket som står kvar på "på väg" aldrig får ett nytt i morgon. "Kan hämtas"
+  har budet i dagens nyckel. Avin utan kod har kvar sin egen spärr mot
+  avikön (AVI_UTAN_KOD).
+- **Levererat efter "kan hämtas" kräver hämtning** (`levereratUtanHamtning`):
+  en hämtat-rad, eller en händelse nyare än första "kan hämtas"
+  (FyndplatsLeveransnotiser `sentAt`, `hosOmbudetSedan`). Högst 14 dygn,
+  och GLS egen status gäller som den är.
+- **Pollen läser 17TRACK** (`lib/track17-las`, gettrackinfo i klump, aldrig
+  register) för paket som varken AliExpress eller GLS känner, och samma
+  beslut avgör. Kanalen heter `track17-poll`. Ett levererat därifrån som är
+  äldre än tre dygn (`gammalLeverans`) ger inget mejl, bara raden: 49 paket
+  stod på "på väg" när det byggdes, några sedan mitten av november. AliExpress-källan ger nu sina
+  råa texter (`texter`) till beslutet, aldrig till kunden.
+- **Påminnelsen**: fyra dygn efter första "kan hämtas", en per order, bara
+  när källan just nu säger att paketet ligger hos ombudet: "Ditt paket har
+  väntat hos ombudet sedan {dag}. Hämta det snart, annars skickas det tillbaka
+  till avsändaren." Med sista hämtdagen ur avikön blir det "Hämta det senast
+  …". Växeln är `FyndplatsButikInstallningar/leveranspaminnelse`, fältet
+  `lage`: saknas raden eller står annat än `pa` är den **torr** (loggar
+  "påminnelse (torr)" en gång per order). Leonard slår på den. Efter sex dygn
+  larmas Leonard (läget `VantarHosOmbudet`), en gång per paket, i båda lägena.
+- **Loggen**: en rad per beslut på sista biten, i webhooken och pollen
+  (`beslutsrad`): spårnummer, order, källa och läge, sista ledets
+  transportör, beslutet med skäl och raden som avgjorde, genom `loggtext`.
+  Stoppade AvailableForPickup syns som "inget (AvailableForPickup utan
+  ombudsrad i sista ledet)": läs dem och lägg till ombudsrader vi missar.
+
+**Inte gjort:** raderna i FyndplatsLeveransnotiser för 1–4 december kan inte
+köras om genom de nya ombudsreglerna: tabellen har inga transportörsrader.
+Dubblettspärren ändrar ingen av dem (december hade inga dubbletter). Av de
+tre "kan hämtas" 4 december hade 10327 stoppats, 10309 gått som förut och
+10299 berott på raderna.
+
+Proven: `lib/delivery-status.test.ts` (10327, 10309, DPD, 10161, 10299,
+påminnelsen och larmet med falsk klocka, svensk dag mot avikön, mallens
+texter), `lib/ae-track.test.ts` (DPD i AliExpress-källan och på /sparning).
+
 ## Avikön: transportörens avier till kunden (2026-12-01)
 
 Leonard 2026-12-01: avier som kommer till info@fyndplats.com, för att VEVOR
