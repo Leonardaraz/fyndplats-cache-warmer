@@ -133,3 +133,28 @@ en massagefåtölj eller en trumma som rullas ihop på en solsäng, döljs som *
 hundgrind med 5 cm mellan spjälorna. (3) Ett pris i euro skrivs om utan siffra (*sämre stolar som
 kostat mycket mer*), eftersom grinden fäller en siffra följd av *€* eller *euro*. (4) En smilis
 som `;0)` fäller semikolonregeln, så skriv `;)`.
+
+**Runda 5 (`runda-recensioner-5`, 2026-12-05).** De 20 nästa (135 recensioner, 99 översatta och
+36 dolda): `torr` (58 s, körning 47452617931) och skrivning (140 s, körning 47452757551) gav 0 fel
+och 0 avvikelser. `rec_langd.py` fällde det första utkastet på fyra sätt, och torrkörningen hade
+fällt samma fyra: (1) tre punkter gäller också tecknet `…` och en uppräkning som *kvalitet!... ett
+bra köp* (byt mot punkt eller komma), (2) ett tankstreck i ett spann som *15–30 minuter* (skriv
+*15 till 30 minuter*), (3) *kan varmt rekommenderas* är en AI-fras (skriv *rekommenderas starkt*)
+och (4) en översättning under 0,45 gånger källans längd. För (4) gäller regeln i skriptets
+rubrik: säg mer om varan med kundens egna ord, och finns inget mer att säga döljs omdömet (en
+recension som mest handlade om en transport med problem och om supporten dolde vi, i stället för
+att fylla ut den). Nytt i rundan:
+
+1. **Ta inte med uppgifter som sidan inte bekräftar, men behåll resten.** En ljudplanka som styrs
+   med kundens egen tv-fjärrkontroll och *passar de flesta tv-apparater*, en ringgravör som
+   *levererades med allt man behöver* (innehållet är gravören, teckenskivan och bruksanvisningen)
+   och en barnfåtölj som sidan mäter för ett och ett halvt till tre år men som en recension ger
+   ett barn på fjorton månader: uppgiften stryks i översättningen.
+2. **Ta bort en släktings exakta ålder** (*min 83-åriga mamma* blir *min mamma*).
+3. **Dölj hälsouppgifter**, till exempel skribentens ryggproblem tillsammans med att värmen
+   hjälper mot ryggvärk, som *innehåller hälsouppgifter om skribenten*.
+4. **Ett omdöme som nämner leverantören vid namn hör till de dolda**: grinden fäller namnet i en
+   översättning, och resten av texten handlade om transport och service.
+5. **Tre dolda recensioner säger emot sidan** och står i `FLAGGADE.md`: ett pulpettak mot sidans
+   sadeltak, ett slätt sammetsöverdrag mot sidans teddyfleece och tre övningsringar som sidan inte
+   listar.
