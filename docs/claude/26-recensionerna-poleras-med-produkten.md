@@ -158,3 +158,26 @@ att fylla ut den). Nytt i rundan:
 5. **Tre dolda recensioner säger emot sidan** och står i `FLAGGADE.md`: ett pulpettak mot sidans
    sadeltak, ett slätt sammetsöverdrag mot sidans teddyfleece och tre övningsringar som sidan inte
    listar.
+
+**Runda 6 (`runda-recensioner-6`, 2026-12-05).** De 20 nästa (124 recensioner, 99 översatta och
+25 dolda): första `torr` vägrades av *artikelnummerform* (en översättning med *2x4-reglar*), och
+efter omskrivningen gav `torr` (66 s, körning 47454356409) och skrivning (126 s, körning
+47454502096) 0 fel och 0 avvikelser. Nytt i rundan:
+
+1. **Artikelnummerformen fäller också ett mått med bindestreck**: tre tecken, bindestreck och
+   minst tre till med en siffra, till exempel *2x4-reglar* eller *100-pack*. Skriv *furureglar
+   (2x4)*. `rec_langd.py` kontrollerar den nu (kod 4), så den fälls före pushen.
+2. **Citattecken fäller**, också en tumbeteckning som 2"x4": skriv 2x4.
+3. **En uppgift om vad som ingår som sidan säger nej till** döljer omdömet och listas i
+   `FLAGGADE.md`: batterierna som följde med en fjärrkontroll vars sida anger att batteri inte
+   ingår.
+4. **En värmeuppgift eller en lystid över sidans** döljs: en etanolbrasa med uppvärmningsyta 20 m²
+   som två recensioner säger värmer ett rum på 22 m² till 29 grader och två rum samtidigt, och en
+   solcellslampa som sidan ger sex timmar och som en recension säger lyser till morgonen.
+5. **Ett omdöme som handlar om en annan vara på samma sida döljs** (*snabb mörkläggning* och
+   *sensorer* hör till en svetshjälm, inte till skyddslinserna i paketet).
+6. **Stryk det som sidan inte bekräftar, men behåll omdömet:** att en odlingslåda eller en lykta
+   *klarar storm*, att en sågbock förstärkts av skribenten och används som byggställning, att
+   en skyddslins passar en namngiven hjälmserie och att en ljudplanka styrs med en tv-fjärrkontroll.
+7. **Ett omdöme som källan märkt `namn: true` hör till de dolda** (*bär ett namn*), också när
+   texten i övrigt är en vanlig recension.

@@ -103,8 +103,8 @@ samma workflow.
 Mätt 2026-10-30, innan steget fanns: 263 publicerade produkter hade 1 451 sådana
 recensioner, alla från Aosom.
 Mätt 2026-12-04: 482 publicerade produkter hade 1 920 sådana recensioner. `runda-recensioner-1` till
-`runda-recensioner-5` tog de 100 med flest (983 recensioner, 818 översatta och 165 dolda), och 382
-produkter med 937 recensioner återstår (7 per produkt eller färre, och 155 av dem har en enda). Lärdomarna från rundan, bland dem att grinden fäller
+`runda-recensioner-6` tog de 120 med flest (1 107 recensioner, 917 översatta och 190 dolda), och 362
+produkter med 813 recensioner återstår (6 per produkt eller färre, och 155 av dem har en enda). Lärdomarna från rundan, bland dem att grinden fäller
 *förhållandet mellan pris och kvalitet* och att en översättning under 0,4 gånger
 originalets längd vägras, står i `docs/claude/26-recensionerna-poleras-med-produkten.md`.
 Kör `python3 tools/polish-kedja/rec_langd.py <rundkatalog>` före pushen.
