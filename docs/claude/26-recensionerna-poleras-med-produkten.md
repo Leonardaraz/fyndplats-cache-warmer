@@ -225,3 +225,30 @@ körning 47457211917). Runda 10: `torr` (57 s, körning 47457821704) och skrivni
    fem döljs och står i `FLAGGADE.md`.
 6. **Handlar det mesta om en tjänst, en återbetalning eller en försenad leverans** döljs omdömet
    när produktdelen blir kortare än 0,45 gånger källan, i stället för att fyllas ut.
+
+**Runda 11 till 14 (`runda-recensioner-11` till `-14`, 2026-12-05).** 80 produkter och 214
+recensioner (175 översatta och 39 dolda). `torr` och skrivning: runda 11 körning 47458525598 och
+47458659042, runda 12 körning 47459134204 och 47459251649, runda 13 körning 47460140455 och
+47460241608, runda 14 körning 47460575910 och 47460671743. Alla gav 0 avvikelser. Det nya:
+
+1. **Grinden *engelska-kvar* räknar det svenska ordet *fast* som engelskt.** Markörorden i
+   `lib/reviews/translate.ts` är *the, and, very, good, quality, shipping, delivery, product,
+   received, recommend, thanks, fast*, och två träffar fäller hela rundan. Runda 13 fälldes av
+   *skruvade fast den ... skruva fast den* i ett långt omdöme om serverhyllor. Skriv *fäste den*,
+   *skruvade i den* eller *få i skruvarna*. `rec_langd.py` kontrollerar markörorden sedan runda 13.
+2. **Förkortningen *UPS* (avbrottsfri strömförsörjning) träffar budfirmaregeln.** Skriv
+   *strömförsörjning* eller *enheten*.
+3. **Användningar som sidan inte anger döljs**: ett varmt gevärspipa som täcks med svetsärmar,
+   en fristående elkamin som hängs upp eller sätts i en öppen spis, barn som använder en
+   hundsoffa, polering av smycken i en stentumlare och en inomhusväxt som sägs passa ute.
+4. **Kritik mot det sidan lovar döljs och listas i `FLAGGADE.md`** (runda 14): kantlister som inte
+   går att böja så lätt som sidan säger, en tumlare vars motor sägs vara för svag för trummorna och
+   en växt som sidan anger för inomhusbruk. Ett omdöme på svenska går inte att lämna som det är,
+   eftersom grinden vägrar en oöversatt text, så det döljs eller skrivs om.
+5. **Ett omdöme om en vara som köparen inte hunnit prova döljs** (*köparen har inte provat varan än*).
+6. **Leveransraden står kvar när omdömet också gäller varan** (*snabb leverans, kom väl förpackad,
+   kom dagen efter beställningen*), och ett omdöme som bara gäller leveransen, förpackningen eller
+   transportören döljs. *Service* i ett kort omdöme stryks som kundtjänst, och det som blir kvar
+   får inte fyllas ut om det hamnar under 0,45 gånger källan.
+7. **Husdjurets namn och exakt ålder stryks** (*Lucy*, *13 år*), likaså ett tredjepartsmärke i en
+   jämförelse (*min förra* i stället för en namngiven verktygstillverkare).

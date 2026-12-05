@@ -11,7 +11,7 @@ och med kod 2 om ett omdöme som ska beslutas saknar beslut eller ett beslut sak
 källan märkt `namn: true` (originalet bär ett namn) ligger bland de översatta i stället för bland de dolda: torrkörningen vägrar det
 (*originalet bär ett namn, dölj recensionen*, runda vevor-456), och en vägrad torrkörning kostar en push och en körning. Den slutar med kod 4 när en
 översättning bryter husets stilregler (tankstreck, semikolon, citattecken, tre punkter, AI-fraser som *sammantaget*, marknadsplats eller leverantör,
-budfirma, pris, säljare eller kundtjänst, och en artikelnummerform: tre tecken, bindestreck, minst tre till och en siffra, till exempel *2x4-reglar* eller *100-pack*, skriv *reglar (2x4)* och *paket om 100*): torrkörningen vägrar det (*recensioner FEL <id8>/<id>: AI-fras*, runda vevor-459), och reglerna är en
+budfirma, pris, säljare eller kundtjänst, en artikelnummerform: tre tecken, bindestreck, minst tre till och en siffra, till exempel *2x4-reglar* eller *100-pack*, skriv *reglar (2x4)* och *paket om 100*, och två av de engelska markörorden *the, and, very, good, quality, shipping, delivery, product, received, recommend, thanks, fast*, där det svenska *fast* räknas): torrkörningen vägrar det (*recensioner FEL <id8>/<id>: AI-fras*, runda vevor-459), och reglerna är en
 kopia av `STIL` i `lib/reviews/polering.ts`, så ändras de där ska de ändras här. Kör med python3.
 """
 import json
@@ -36,6 +36,10 @@ STIL = [
 FORM = re.compile(r"\b[0-9A-Za-z]{3}-[0-9A-Za-z]{3,}\b")
 TILLATEN_FORM = re.compile(r"^\d{2,4}-\d{2,4}(V|W|HZ|MM|CM)?$", re.I)
 ARTNR = re.compile(r"\b\d{2}[A-Z]-\d{3}(?!\d)[A-Z0-9]*\b|\b[A-Z]\d{2}-\d{3}(?!\d)[A-Z0-9]*\b|\b\d{3}-\d{3}(?!\d)[A-Z0-9]{2,}\b|\b(?=[A-Z0-9]*\d)(?=[A-Z0-9]*[A-Z])(?:[A-Z0-9]{22}|[A-Z0-9]{19})\b")
+
+# En kopia av ENGELSKA_MARKÖRER i lib/reviews/translate.ts (runda recensioner-13: *skruvade fast ... skruva fast* fälldes av torrkörningen som
+# *engelska-kvar*, för att det svenska ordet *fast* står i listan). Två träffar av något av orden räcker, så skriv *fäste*, *satte dit* eller *stadigt* i stället.
+ENGELSKA = re.compile(r"\b(the|and|very|good|quality|shipping|delivery|product|received|recommend|thanks|fast)\b", re.I)
 
 MIN = 0.45  # spärren är 0,4; en marginal för att räkningen kan skilja något mellan Python och TypeScript
 
@@ -71,6 +75,9 @@ for k, v in kalla.items():
                 kod = max(kod, 4)
         if ARTNR.search(t) or any(re.search(r"\d", m.group(0)) and not TILLATEN_FORM.match(m.group(0)) for m in FORM.finditer(t)):
             flagga += "  <-- STILFEL: artikelnummerform"
+            kod = max(kod, 4)
+        if len(ENGELSKA.findall(t)) >= 2:
+            flagga += "  <-- STILFEL: engelska-kvar (två av the/and/very/good/quality/shipping/delivery/product/received/recommend/thanks/fast)"
             kod = max(kod, 4)
         print(k, rid, "källa", n, "översättning", len(t), "kvot", round(q, 2), flagga)
 sys.exit(kod)
