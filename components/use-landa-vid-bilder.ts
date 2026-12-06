@@ -36,18 +36,21 @@ export function useLandaVidBilder(): void {
     // Mikrouppgiften körs när hela renderingen är klar men före nästa bild.
     // Nexts egen scroll till sidans topp görs i samma rendering, efter den här
     // effekten, och hade annars ätit upp vår.
+    //
+    // ☠️ SIDHUVUDETS HÖJD, INTE VAR DET STÅR (2026-12-06). Mitt i sidbytet står
+    // sidhuvudet där förra sidans läge lämnade det, ofta delvis undanglidet
+    // (components/huvud-gom.tsx), men det ställs helt framme så fort den nya
+    // sidan landat. Mättes nederkanten räknades bilden in under ett sidhuvud
+    // som inte stod där än: efter "Nästa" började bilden 109 px ner, under ett
+    // sidhuvud som slutade på 133 (Leonard: "inte lika centrerat på första
+    // bilden"). Med höjden står bilden alltid LUFT px under sidhuvudet.
+    // Galleriets läge i sidan påverkas inte av glidet: omslaget kring
+    // sidhuvudet tar alltid lika mycket plats.
     queueMicrotask(() => {
       const g = document.querySelector<HTMLElement>(".pdp > .gallery");
       if (!g) return;
-      const till = () => {
-        const huvud = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
-        return Math.max(0, Math.round(scrollY + g.getBoundingClientRect().top - Math.max(0, huvud) - LUFT));
-      };
-      // Sidhuvudet sitter under kampanjraden tills sidan rullats, så avståndet
-      // mäts om en gång efter första flytten.
-      rullaDirekt(till());
-      const igen = till();
-      if (Math.abs(igen - scrollY) > 1) rullaDirekt(igen);
+      const huvud = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
+      rullaDirekt(scrollY + g.getBoundingClientRect().top - huvud - LUFT);
     });
   }, []);
 }

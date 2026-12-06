@@ -6471,6 +6471,38 @@ fyra dubbletterna i spalten. 960 px hög vid 390 px mot 1 068 px förut.
 
 Prov: `lib/produktsida-sidfot.test.ts` och `lib/foto-matt-analys.test.ts`.
 
+**Efter "Nästa" stod bilden bakom sidhuvudet** (Leonard samma kväll: "inte lika
+centrerat på första bilden som förut"). Ett tryck på en produkt rullar sidan så
+att bilderna står 12 px under sidhuvudet (`components/use-landa-vid-bilder.ts`).
+Rullningen räknades från sidhuvudets nederkant mitt i sidbytet, men då står
+sidhuvudet där förra sidan lämnade det, ofta delvis undanglidet, och ställs helt
+framme först när den nya sidan landat (`components/huvud-gom.tsx`). Med
+Föregående/Nästa ovanför bilden blev rullningen längre och felet 24 px: bilden
+började 109 px ner under ett sidhuvud som slutade på 133. Nu räknas med
+sidhuvudets höjd, och bilden står 145 px ner (www före ändringen: 147).
+
+**☠️ iOS 26.0: köpraden mitt på skärmen** (ett klipp från en kunds iPhone samma
+kväll, på www). Så fort Safaris verktygsfält fälldes ihop stod köpraden ungefär
+370 px ovanför skärmens nederkant, och varukorgen som öppnades visade bara sin
+nedre halva. Felet är Safaris: efter att tangentbordet stängts nollställs inte
+`visualViewport.offsetTop`, och allt med `position:fixed` räknas från en ruta
+som ligger lika mycket ovanför det kunden ser (WebKit bugg 297779; Apple: fel i
+en systemkomponent, rättat i iOS 26.1). Det sitter kvar tills Safari startas
+om. `lib/ios-forskjutning.ts` (skript i `app/layout.tsx`) läser förskjutningen
+och sätter `data-vv-ned` och `--vv-ned` på `<html>`, och de fasta elementen
+flyttas ned lika mycket med `translate` (`app/globals.css`), så deras egna
+`transform` står kvar. Bara när ingen textruta har fokus och sidan inte är
+inzoomad, och värdet läses en stund efter rörelsen. I en frisk webbläsare är
+förskjutningen 0 och ingenting sätts. ☠️ Inte provat på en riktig iPhone med
+felet: det går inte att framkalla i Chromium.
+
+**Varukorgen öppnades igen av sig själv** (samma klipp). Lådan öppnas vid
+trycket och öppnades förut en gång till när Wix svarat, också om kunden hunnit
+stänga den. Nu räknar `add()` kundens stängningar (`components/cart.tsx`); ett
+fel öppnar lådan ändå.
+
+Prov: `lib/ios-forskjutning.test.ts`.
+
 ## Produktsidans bilder: rätt bild direkt, PNG som JPEG och kundbilderna (Leonard 2026-12-06)
 
 "Tror du det finns något du kan göra för att bilderna på produkterna laddas upp

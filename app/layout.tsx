@@ -25,6 +25,7 @@ import { HeylinkKlick } from "../components/heylink-klick";
 import { KlarnaSDK } from "../components/klarna-sdk";
 import { consentBootstrapScript, taggLaddare } from "../lib/consent";
 import { TIDIGA_KLICK_SKRIPT } from "../lib/tidiga-klick";
+import { IOS_FORSKJUTNING_SKRIPT } from "../lib/ios-forskjutning";
 import { IOS_FOKUSZOOM_SKRIPT } from "../lib/ios-fokuszoom";
 import { TRUSTPILOT_PROFIL_URL } from "../lib/trustpilot-profil";
 import { TEMA_SKRIPT } from "../lib/sasongstema";
@@ -334,6 +335,9 @@ export default async function RootLayout({
         {/* Filterknapparna syns innan de fungerar; trycken sparas och görs
             om när sidan är redo (lib/tidiga-klick.ts). */}
         <script dangerouslySetInnerHTML={{ __html: TIDIGA_KLICK_SKRIPT }} />
+        {/* iOS 26.0: köpraden och varukorgen hamnade för högt efter tangentbordet
+            (lib/ios-forskjutning.ts). Gör ingenting i en frisk webbläsare. */}
+        <script dangerouslySetInnerHTML={{ __html: IOS_FORSKJUTNING_SKRIPT }} />
         <CartProvider>
           <WishlistProvider>
             <SiteHeader />
