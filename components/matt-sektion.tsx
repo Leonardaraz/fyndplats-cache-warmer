@@ -1,36 +1,25 @@
+import Image from "next/image";
 import type { MattUppgifter } from "../lib/spec-facets";
+import type { MattFoto } from "../lib/foto-matt";
+import { mattRitning } from "../lib/foto-matt-analys";
 
-// Produktsidans måttsektion (Leonard 2026-12-06): en enkel, generisk lådskiss
-// med de tre måtten och en tabell med måtten, vikten och materialet ur varans
-// egna specifikationer (lib/spec-facets.ts, mattUppgifter). Skissen är inte
-// skalenlig och visas bara när alla tre måtten finns. Texterna räknas ut på
-// servern, så att läsaren av specifikationerna inte följer med till webbläsaren.
+// Produktsidans måttsektion (Leonard 2026-12-06): varans egen huvudbild med
+// måttlinjer runt varan, och en tabell med måtten, vikten och materialet ur
+// varans egna specifikationer (lib/spec-facets.ts, mattUppgifter).
+//
+// Linjerna ritas runt varans ram i bilden, som servern läst ur en liten kopia
+// (lib/foto-matt.ts). Spärrarna står i lib/foto-matt-analys.ts; klarar bilden
+// dem inte är `foto` null och bara tabellen visas. Den vågräta linjen bär det
+// första måttet och den lodräta höjden; det tredje står i tabellen. Bilden är
+// ofta tagen snett, så linjerna visar ungefär var måtten går, och talen är
+// varans egna. Figuren upprepar tabellen och döljs därför för skärmläsare.
 
-export function MattSektion({ matt }: { matt: MattUppgifter }) {
+export function MattSektion({ matt, foto }: { matt: MattUppgifter; foto: MattFoto | null }) {
   const s = matt.skiss;
   return (
     <div className="pdp-section pdp-matt">
       <h2>Mått</h2>
-      {s && (
-        <svg
-          className="pdp-matt-skiss"
-          viewBox="0 26 320 172"
-          role="img"
-          aria-label={`Skiss med måtten: ${s.forsta.etikett.toLowerCase()} ${s.forsta.text}, ${s.andra.etikett.toLowerCase()} ${s.andra.text}, ${s.hojd.etikett.toLowerCase()} ${s.hojd.text}`}
-        >
-          {/* Lådan: framsida, ovansida och högersida. */}
-          <path className="ms-topp" d="M52 74 L202 74 L262 36 L112 36 Z" />
-          <path className="ms-sida" d="M202 74 L262 36 L262 116 L202 154 Z" />
-          <rect className="ms-fram" x="52" y="74" width="150" height="80" />
-          {/* Måttlinjer med ändstreck. */}
-          <path className="ms-linje" d="M52 170 L202 170 M52 164 L52 176 M202 164 L202 176" />
-          <path className="ms-linje" d="M212 162 L272 124 M209 157 L215 167 M269 119 L275 129" />
-          <path className="ms-linje" d="M36 74 L36 154 M30 74 L42 74 M30 154 L42 154" />
-          <text className="ms-text" x="127" y="189" textAnchor="middle">{s.forsta.text}</text>
-          <text className="ms-text" x="250" y="162" textAnchor="start">{s.andra.text}</text>
-          <text className="ms-text" x="24" y="114" textAnchor="middle" transform="rotate(-90 24 114)">{s.hojd.text}</text>
-        </svg>
-      )}
+      {s && foto && <MattBild foto={foto} vagrat={s.forsta.text} lodrat={s.hojd.text} />}
       <dl className="pdp-matt-tabell">
         {matt.rader.map((r) => (
           <div key={r.etikett}>
@@ -40,5 +29,42 @@ export function MattSektion({ matt }: { matt: MattUppgifter }) {
         ))}
       </dl>
     </div>
+  );
+}
+
+const andel = (del: number, helt: number) => `${(del / helt) * 100}%`;
+
+function MattBild({ foto, vagrat, lodrat }: { foto: MattFoto; vagrat: string; lodrat: string }) {
+  const { ruta, bild, vagrat: v, lodrat: l } = mattRitning(foto.format, foto.ram, vagrat, lodrat);
+  const mittX = (v.x1 + v.x2) / 2;
+  const mittY = (l.y1 + l.y2) / 2;
+  return (
+    <figure className="pdp-matt-foto" aria-hidden="true">
+      <div className="pmf-ruta" style={{ maxWidth: `${ruta.w}px`, aspectRatio: `${ruta.w} / ${ruta.h}` }}>
+        <div
+          className="pmf-bild"
+          style={{
+            left: andel(bild.x - ruta.x, ruta.w),
+            top: andel(bild.y - ruta.y, ruta.h),
+            width: andel(bild.w, ruta.w),
+            height: andel(bild.h, ruta.h),
+          }}
+        >
+          <Image src={foto.src} alt="" fill sizes={`${Math.ceil(bild.w)}px`} />
+        </div>
+        <svg viewBox={`${ruta.x} ${ruta.y} ${ruta.w} ${ruta.h}`}>
+          <path
+            className="pmf-linje"
+            d={`M${v.x1} ${v.y}H${v.x2}M${v.x1} ${v.y - 5}v10M${v.x2} ${v.y - 5}v10M${l.x} ${l.y1}V${l.y2}M${l.x - 5} ${l.y1}h10M${l.x - 5} ${l.y2}h10`}
+          />
+          <text className="pmf-text" x={mittX} y={v.y} dy="0.35em" textAnchor="middle">
+            {vagrat}
+          </text>
+          <text className="pmf-text" x={l.x} y={mittY} dy="0.35em" textAnchor="middle" transform={`rotate(-90 ${l.x} ${mittY})`}>
+            {lodrat}
+          </text>
+        </svg>
+      </div>
+    </figure>
   );
 }

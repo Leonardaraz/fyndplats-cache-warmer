@@ -1142,10 +1142,11 @@ export function specUndre(lo: number, skala: SpecSkala): number {
 // parentes i nyckeln får bestämma vilket mått som är vilket.
 
 export type MattDel = { etikett: string; cm: Varde };
-/** Ett mått på skissen, färdigt att skriva ut ("40,5 cm"). */
-export type SkissDel = { etikett: string; text: string };
+/** Ett mått på bilden: färdigt att skriva ut ("40,5 cm") och som tal i cm
+ *  (ett spann räknas som sitt mittvärde). */
+export type SkissDel = { etikett: string; text: string; cm: number };
 export type MattUppgifter = {
-  /** Skissens tre mått: två vågräta och höjden. Null när något av dem saknas. */
+  /** Bildens tre mått: två vågräta och höjden. Null när något av dem saknas. */
   skiss: { forsta: SkissDel; andra: SkissDel; hojd: SkissDel } | null;
   /** Tabellens rader: måtten i cm, vikten och materialet som de står. */
   rader: { etikett: string; varde: string }[];
@@ -1254,7 +1255,11 @@ export function mattUppgifter(namn: string, html: string, specLines: readonly st
   const material = hitta("material");
   if (material && material.length <= 120) ut.push({ etikett: "Material", varde: material.replace(/\.$/, "") });
 
-  const del = (d: MattDel): SkissDel => ({ etikett: d.etikett, text: cmText(d.cm) });
+  const del = (d: MattDel): SkissDel => ({
+    etikett: d.etikett,
+    text: cmText(d.cm),
+    cm: Array.isArray(d.cm) ? runda((d.cm[0] + d.cm[1]) / 2) : d.cm,
+  });
   return { skiss: forsta && andra && hojd ? { forsta: del(forsta), andra: del(andra), hojd: del(hojd) } : null, rader: ut };
 }
 

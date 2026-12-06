@@ -6412,9 +6412,9 @@ Produktsidan (gäller alla bredder utom punkt 1):
    `fraktKr` som varukorgen): "Fri frakt på den här varan" från 500 kr för det
    valda alternativet, annars "Fri frakt över 499 kr". Okänt pris ger gränsen.
 9. **Måttsektionen före beskrivningen** (`components/matt-sektion.tsx`,
-   `mattUppgifter` i `lib/spec-facets.ts`): generisk lådskiss (inte skalenlig)
-   när längd, bredd och höjd finns, och en tabell med mått, vikt och material
-   ur varans egna specifikationer. mm och m räknas om till cm med decimalkomma
+   `mattUppgifter` i `lib/spec-facets.ts`): varans huvudbild med måttlinjer
+   runt varan när längd, bredd och höjd finns (se nedan), och en tabell med
+   mått, vikt och material ur varans egna specifikationer. mm och m räknas om till cm med decimalkomma
    (405 mm → 40,5 cm). En egen läsning, inte `lasSpec`: filtren rörs inte.
    ☠️ `specRader` läste inte rader med × i nyckeln ("Mått med skivan nere
    (längd × bredd × höjd): …"), så soffbordet hade fått inga mått alls.
@@ -6430,6 +6430,35 @@ Produktsidan (gäller alla bredder utom punkt 1):
     (`lib/betygsfordelning.ts`), räknad på alla omdömen som snittet bygger på.
     Trustpilot-grenen (`PdpReviewsSection`) är orörd.
 
+**Måttlinjerna på huvudbilden** (Leonard samma kväll: "desginen blir på en låda
+går det inte bättre? typ att den automatisk plockar huvudbildens linjer och
+ritar måttlinjer automatisk?"). Lådskissen är borta. Servern hämtar en 120 px
+PNG av huvudbilden (`fit`, hela bilden) och läser varans ram med sharp: allt
+som inte är vitt är varan (`lib/foto-matt.ts`, logiken i den rena
+`lib/foto-matt-analys.ts`). Figuren visar samma fil i en ruta på 250 px med en
+vågrät linje under varan (första måttet) och en lodrät till vänster (höjden);
+det tredje måttet står i tabellen. Hämtningen går samtidigt som huvudbildens
+blur, har 2 s timeout, och ett fel ger tabellen utan bild. Svaret sparas per
+bildnyckel (högst 5 000) mellan anropen.
+
+☠️ Spärrarna, för en linje som ljuger är värre än ingen. Prov på nio möbler
+gav fyra fel som nu fångas: 2-pack barstolar (en linje över båda, märkt med en
+stols bredd), fåtölj med fotpall (bredden tog med pallen), lyftbart soffbord
+med skivan uppfälld och vitt lyftbord på vit botten (ramen hade fel form).
+Linjer ritas bara när (1) hörnen är vita, (2) varan är EN sammanhängande del
+(ytor under 3 % räknas inte) som är minst 90 % av allt som inte är vitt och
+minst en fjärdedel av bilden åt båda hållen, (3) ramens form delat med
+måttens (första måttet / höjden) är 0,65–1,55, och (4) namnet inte säger
+pack, st, set, sats, grupp eller fotpall. Bara huvudbilden prövas: andra
+bilden är miljöbilden och längre bak finns närbilder av detaljer, där
+linjerna skulle ljuga om hela varan. Inte "par" i namnspärren: i möblernas
+namn är det vad varan rymmer ("skoskåp för 16 par"). Mätt på 80 varor på www
+(45 möbelliknande och 35 slumpvisa): 26 får linjer, 51 får bara tabellen
+och 3 har inga mått.
+
+Bilden är ofta tagen snett, så linjerna visar ungefär var måtten går; talen
+är varans egna. Figuren upprepar tabellen och är `aria-hidden`.
+
 Sidfoten (`components/site.tsx`), bara upp till 760 px: loggan och raden om
 butiken, betyget och Följ oss på samma rad, fyra stora hjälpknappar (Spåra
 paket, Returer & ångerrätt, Kontakta oss, Vanliga frågor), Handla och Mer
@@ -6440,7 +6469,7 @@ fyra dubbletterna i spalten. 960 px hög vid 390 px mot 1 068 px förut.
 ☠️ `.container` ger sidmarginalen med padding: en regel på `.fgrid` som sätter
 `padding: X 0` tar bort den. Använd `var(--sidkant)`.
 
-Prov: `lib/produktsida-sidfot.test.ts`.
+Prov: `lib/produktsida-sidfot.test.ts` och `lib/foto-matt-analys.test.ts`.
 
 ## Produktsidans bilder: rätt bild direkt, PNG som JPEG och kundbilderna (Leonard 2026-12-06)
 

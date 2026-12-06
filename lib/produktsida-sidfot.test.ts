@@ -48,9 +48,9 @@ describe("måttsektionen: mm och m blir cm med decimalkomma", () => {
       { etikett: "Material", varde: "Massiv furu, MDF och PVC-yta" },
     ]);
     assert.deepEqual(m.skiss, {
-      forsta: { etikett: "Längd", text: "100 cm" },
-      andra: { etikett: "Bredd", text: "48 cm" },
-      hojd: { etikett: "Höjd", text: "40,5 cm" },
+      forsta: { etikett: "Längd", text: "100 cm", cm: 100 },
+      andra: { etikett: "Bredd", text: "48 cm", cm: 48 },
+      hojd: { etikett: "Höjd", text: "40,5 cm", cm: 40.5 },
     });
   });
 
@@ -72,6 +72,7 @@ describe("måttsektionen: mm och m blir cm med decimalkomma", () => {
     const m = mattUppgifter("Pall", "<ul><li>Bredd: 60 cm</li><li>Djup: 30 cm</li><li>Höjd: 450–600 mm</li></ul>");
     assert.deepEqual(m.rader.map((r) => `${r.etikett} ${r.varde}`), ["Bredd 60 cm", "Djup 30 cm", "Höjd 45–60 cm"]);
     assert.equal(m.skiss?.hojd.text, "45–60 cm");
+    assert.equal(m.skiss?.hojd.cm, 52.5, "spannets mittvärde, för bildens proportioner");
   });
 
   it("☠️ flera storlekar i samma värde: inga mått alls, hellre än fel", () => {

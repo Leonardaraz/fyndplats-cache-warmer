@@ -29,6 +29,7 @@ import { KONTAKT_FLIK_HTML, kontaktFlikLankar, normVariant } from "../lib/kontak
 import { fraktRad } from "../lib/shipping";
 import { delaBeskrivning } from "../lib/om-produkten";
 import type { MattUppgifter } from "../lib/spec-facets";
+import type { MattFoto } from "../lib/foto-matt";
 import { MattSektion } from "./matt-sektion";
 
 // V1-sajten visade dessa fyra sektioner som expanderbara accordion-flikar
@@ -296,6 +297,7 @@ export function ProductView({
   harLiknande = false,
   nyckelfakta = [],
   matt = null,
+  mattFoto = null,
 }: {
   productId: string;
   /** Produktens adress. Fliken "Kontakta oss" länkar till formuläret med den förvald. */
@@ -343,6 +345,9 @@ export function ProductView({
   // Måttsektionen före beskrivningen (lib/spec-facets.ts, mattUppgifter).
   // Null när varans val gäller storlek: då gäller måtten bara ett av valen.
   matt?: MattUppgifter | null;
+  // Huvudbilden med varans ram för måttlinjerna (lib/foto-matt.ts). Null när
+  // bilden inte klarar spärrarna: då visas bara tabellen.
+  mattFoto?: MattFoto | null;
 }) {
   const { add, busy } = useCart();
   const ratingHead = ratingSummary(reviewCount ?? 0, reviewAverage ?? null);
@@ -1046,7 +1051,7 @@ export function ProductView({
           const beskrivning = delaBeskrivning(split.mainHtml);
           return (
             <>
-              {matt && matt.rader.length > 0 && <MattSektion matt={matt} />}
+              {matt && matt.rader.length > 0 && <MattSektion matt={matt} foto={mattFoto} />}
               <div className="pdp-section pdp-om">
                 <h2>Om produkten</h2>
                 {descriptionHtml ? (
