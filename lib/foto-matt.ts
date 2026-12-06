@@ -40,21 +40,28 @@ const sparade = new Map<string, { analys: Analys; w: number; h: number }>();
 /** Ritningar per bildnyckel; null betyder rörig (fotot), och sparas också. */
 const ritningar = new Map<string, Linjeritning | null>();
 
+/**
+ * Kopian från Wix, eller null. ☠️ Wix svarar ibland 400 första gången en
+ * storlek av en bild begärs, och sekunden efter 200 (mätt 2026-12-06), så ett
+ * snabbt nej prövas en gång till efter 300 ms. En timeout eller ett nätfel
+ * prövas inte igen: sidan ska inte vänta dubbelt.
+ */
 async function hamta(nyckel: string, storlek: number): Promise<Buffer | null> {
-  const ctrl = new AbortController();
-  const t = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
-  try {
-    const res = await fetch(
-      `https://static.wixstatic.com/media/${nyckel}/v1/fit/w_${storlek},h_${storlek}/file.png`,
-      { signal: ctrl.signal },
-    );
-    if (!res.ok) return null;
-    return Buffer.from(await res.arrayBuffer());
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(t);
+  const url = `https://static.wixstatic.com/media/${nyckel}/v1/fit/w_${storlek},h_${storlek}/file.png`;
+  for (let forsok = 1; forsok <= 2; forsok++) {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
+    try {
+      const res = await fetch(url, { signal: ctrl.signal });
+      if (res.ok) return Buffer.from(await res.arrayBuffer());
+    } catch {
+      return null;
+    } finally {
+      clearTimeout(t);
+    }
+    if (forsok === 1) await new Promise((klar) => setTimeout(klar, 300));
   }
+  return null;
 }
 
 async function lasBild(nyckel: string): Promise<{ analys: Analys; w: number; h: number } | null> {

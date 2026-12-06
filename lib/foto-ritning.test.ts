@@ -129,6 +129,13 @@ describe("banan", () => {
 });
 
 describe("produktsidan: ritningen när den blir ren, annars fotot", () => {
+  it("☠️ ett snabbt nej från Wix prövas en gång till, en timeout inte", async () => {
+    const kod = las("lib", "foto-matt.ts");
+    assert.match(kod, /for \(let forsok = 1; forsok <= 2; forsok\+\+\)/);
+    assert.match(kod, /if \(res\.ok\) return Buffer\.from\(await res\.arrayBuffer\(\)\);/);
+    assert.match(kod, /catch \{\s*return null;\s*\} finally \{\s*clearTimeout\(t\);\s*\}\s*if \(forsok === 1\) await new Promise/);
+  });
+
   it("servern ritar bara bilder som klarat spärrarna, i 400 px, och sparar svaret", () => {
     const kod = las("lib", "foto-matt.ts");
     assert.match(kod, /const RITKOPIA = 400;/);
@@ -141,7 +148,7 @@ describe("produktsidan: ritningen när den blir ren, annars fotot", () => {
   it("3D-studion: fotot i lerton under strecken, skuggan bara med ritningen, jämntjocka streck", () => {
     const sektion = las("components", "matt-sektion.tsx");
     // Fotot ritas alltid; med en ritning får figuren pmf-ritad och fotot lertonen ur CSS.
-    assert.match(sektion, /<div\s+className="pmf-bild"/);
+    assert.match(sektion, /<div\s+ref=\{bildRef\}\s+className="pmf-bild"/);
     assert.doesNotMatch(sektion, /\{!r && \(\s*<div\s+className="pmf-bild"/);
     assert.match(sektion, /\{r && \(\s*<>\s*<defs>\s*<radialGradient id="pmf-skugga">/);
     assert.match(sektion, /translate\(\$\{bild\.x\} \$\{bild\.y\}\) scale\(\$\{skala\(bild\.w, r\.w\)\} \$\{skala\(bild\.h, r\.h\)\}\)/);
@@ -152,6 +159,25 @@ describe("produktsidan: ritningen när den blir ren, annars fotot", () => {
     assert.doesNotMatch(css, /\.pmf-[a-z]+[^{}]*\{[^}]*(mix-blend-mode|radial-gradient)/);
     assert.match(css, /\.pmf-kontur,\.pmf-inre\{fill:none;vector-effect:non-scaling-stroke;/);
     assert.match(css, /\.pmf-kontur\{stroke:var\(--ink\);/);
+  });
+
+  it("☠️ ett foto som inte laddar döljs: ritningen står kvar, utan ritning försvinner figuren (Wix svarade 400 en gång 2026-12-06)", () => {
+    const sektion = las("components", "matt-sektion.tsx");
+    assert.match(sektion, /onError=\{\(\) => setFotoFel\(true\)\}/);
+    assert.match(sektion, /if \(fotoFel && !r\) return null;/);
+    assert.match(sektion, /\{!fotoFel && \(\s*<div\s+ref=\{bildRef\}/);
+    // Ett fel före hydreringen spelas inte upp av React: fotot läses av en gång efter start.
+    assert.match(sektion, /im\.complete && im\.naturalWidth === 0 && im\.currentSrc\) setFotoFel\(true\)/);
+  });
+
+  it("datorn: figuren 30 % större, och fotots sizes följer med så att det inte förstoras upp", () => {
+    const sektion = las("components", "matt-sektion.tsx");
+    const css = las("app", "globals.css");
+    const skala = Number(/const FIGUR_DATOR = ([\d.]+);/.exec(sektion)?.[1]);
+    assert.equal(skala, 1.3);
+    assert.match(css, new RegExp(`@media \\(min-width:761px\\)\\{\\.pmf-ruta\\{max-width:calc\\(var\\(--pmf-w\\) \\* ${skala}\\)\\}\\}`));
+    assert.match(css, /\.pmf-ruta\{position:relative;width:100%;margin:0 auto;max-width:var\(--pmf-w\)\}/);
+    assert.match(sektion, /sizes=\{`\(min-width: 761px\) \$\{Math\.ceil\(bild\.w \* FIGUR_DATOR\)\}px, \$\{Math\.ceil\(bild\.w\)\}px`\}/);
   });
 
   it("lertonen: svart blir mellangrått, och fotots botten blir vit (contrast .3, brightness 1.57)", () => {

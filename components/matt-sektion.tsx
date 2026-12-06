@@ -1,4 +1,6 @@
+"use client";
 import Image from "next/image";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { MattUppgifter } from "../lib/spec-facets";
 import type { MattFoto } from "../lib/foto-matt";
 import { ETIKETT, etikettBredd, mattRitning } from "../lib/foto-matt-analys";
@@ -23,6 +25,17 @@ import { ETIKETT, etikettBredd, mattRitning } from "../lib/foto-matt-analys";
 //
 // Måttlinjerna som på en måttritning: hjälplinjer från varans kanter, pilar i
 // ändarna och måttet i en vit etikett (ETIKETT i lib/foto-matt-analys.ts).
+//
+// ☠️ Wix svarar ibland 400 första gången en ny storlek av en bild begärs
+// (mätt 2026-12-06: w_266 gav 400, sekunden efter 200). Ett trasigt foto
+// under ritningen visade då webbläsarens ikon för trasig bild och en ram. Ett
+// foto som inte laddar döljs: ritningen står kvar ensam, och utan ritning
+// döljs hela figuren så att bara tabellen står kvar. React spelar inte upp
+// ett fel som kom före hydreringen, så fotot läses av en gång efter start
+// (samma fälla som i components/ProductReviews.tsx).
+//
+// På datorn är figuren 30 % större (FIGUR_DATOR), annars blev den liten i sin
+// ruta. Fotots sizes följer med, så att det aldrig förstoras upp.
 
 export function MattSektion({ matt, foto }: { matt: MattUppgifter; foto: MattFoto | null }) {
   const s = matt.skiss;
@@ -49,7 +62,19 @@ const r1 = (n: number) => Math.round(n * 10) / 10;
 const pil = (x: number, y: number, dx: number, dy: number) =>
   `M${x} ${y}L${r1(x + dx * 6 - dy * 3)} ${r1(y + dy * 6 - dx * 3)}L${r1(x + dx * 6 + dy * 3)} ${r1(y + dy * 6 + dx * 3)}Z`;
 
+/** Hur mycket större figuren är från 761 px (som `.pmf-ruta` i app/globals.css). */
+const FIGUR_DATOR = 1.3;
+
 function MattBild({ foto, vagrat, lodrat }: { foto: MattFoto; vagrat: string; lodrat: string }) {
+  const [fotoFel, setFotoFel] = useState(false);
+  const bildRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const t = setTimeout(() => {
+      const im = bildRef.current?.querySelector("img");
+      if (im && im.complete && im.naturalWidth === 0 && im.currentSrc) setFotoFel(true);
+    }, 0);
+    return () => clearTimeout(t);
+  }, []);
   const { ruta, bild, vagrat: v, lodrat: l } = mattRitning(foto.format, foto.ram, vagrat, lodrat);
   const mittX = r1((v.x1 + v.x2) / 2);
   const mittY = r1((l.y1 + l.y2) / 2);
@@ -60,20 +85,30 @@ function MattBild({ foto, vagrat, lodrat }: { foto: MattFoto; vagrat: string; lo
   const bv = etikettBredd(vagrat);
   const bl = etikettBredd(lodrat);
   const r = foto.ritning;
+  if (fotoFel && !r) return null;
   return (
     <figure className={r ? "pdp-matt-foto pmf-ritad" : "pdp-matt-foto"} aria-hidden="true">
-      <div className="pmf-ruta" style={{ maxWidth: `${ruta.w}px`, aspectRatio: `${ruta.w} / ${ruta.h}` }}>
-        <div
-          className="pmf-bild"
-          style={{
-            left: andel(bild.x - ruta.x, ruta.w),
-            top: andel(bild.y - ruta.y, ruta.h),
-            width: andel(bild.w, ruta.w),
-            height: andel(bild.h, ruta.h),
-          }}
-        >
-          <Image src={foto.src} alt="" fill sizes={`${Math.ceil(bild.w)}px`} />
-        </div>
+      <div className="pmf-ruta" style={{ "--pmf-w": `${ruta.w}px`, aspectRatio: `${ruta.w} / ${ruta.h}` } as CSSProperties}>
+        {!fotoFel && (
+          <div
+            ref={bildRef}
+            className="pmf-bild"
+            style={{
+              left: andel(bild.x - ruta.x, ruta.w),
+              top: andel(bild.y - ruta.y, ruta.h),
+              width: andel(bild.w, ruta.w),
+              height: andel(bild.h, ruta.h),
+            }}
+          >
+            <Image
+              src={foto.src}
+              alt=""
+              fill
+              sizes={`(min-width: 761px) ${Math.ceil(bild.w * FIGUR_DATOR)}px, ${Math.ceil(bild.w)}px`}
+              onError={() => setFotoFel(true)}
+            />
+          </div>
+        )}
         <svg viewBox={`${ruta.x} ${ruta.y} ${ruta.w} ${ruta.h}`}>
           {r && (
             <>

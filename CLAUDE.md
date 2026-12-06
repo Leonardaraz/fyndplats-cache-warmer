@@ -6484,6 +6484,19 @@ fotot. Det fälldes av `lib/vit-platta.test.ts` (vit bakgrund bakom varje
 produktbild, Leonard 2026-11-25), så rutan är vit och fotots botten blir vit av
 lertonen.
 
+☠️ Wix svarade 400 på en ny storlek av en bild (w_266) och 200 sekunden efter
+(mätt 2026-12-06). Under ritningen visade ett sådant foto webbläsarens ikon för
+trasig bild och en ram. Nu döljs ett foto som inte laddar: ritningen står kvar
+ensam, och utan ritning döljs figuren så att bara tabellen står kvar. React
+spelar inte upp ett fel som kom före hydreringen, så fotot läses av en gång
+efter start (samma fälla som i `components/ProductReviews.tsx`). Servern prövar
+ett snabbt nej från Wix en gång till efter 300 ms (`hamta` i
+`lib/foto-matt.ts`), men inte en timeout. Provat i webbläsaren med figurens
+foto nekat (400): 8 av 8.
+
+På datorn (från 761 px) är figuren 30 % större (`FIGUR_DATOR`, `.pmf-ruta`),
+och fotots `sizes` följer med så att det inte förstoras upp.
+
 ☠️ En rörig ritning är sämre än fotot. Mätt på de 25 varor som fick linjer: 18
 blev rena ritningar, sju blev röriga (blommor i två odlingslådor, kläder och
 korgar på klädstället, skor på skobänken, växthusets plast,
