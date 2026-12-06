@@ -3,11 +3,12 @@
 import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { ProductReview } from "../lib/reviews";
-import { ratingSummary } from "../lib/rating";
+import { ratingSummary, reviewCountLabel } from "../lib/rating";
 import { klamppas, klampenDoljer, visaUtfallningsknapp } from "../lib/review-utfallning";
 import { delaIStycken } from "../lib/stycken";
 import { lasSidan } from "../lib/las-sidan";
 import { FIT_KANT, recensionsbildUrl } from "../lib/wix-media-key";
+import { betygsFordelning, stapelProcent } from "../lib/betygsfordelning";
 import { Stars } from "./stars";
 
 export function ProductReviews({
@@ -91,10 +92,31 @@ export function ProductReviews({
         </div>
 
         {summary && (
-          <div className="rev-summary">
-            <Stars rating={summary.exact} />
-            <strong>{summary.value}</strong> av 5
-            <span className="rev-count"> · {summary.label}</span>
+          // Fördelningen per betyg bredvid snittet (Leonard 2026-12-06), räknad
+          // på alla omdömen som snittet bygger på, inte bara de som visas.
+          <div className="rev-overblick">
+            <div className="rev-summary">
+              <strong className="rev-snitt">{summary.value}</strong>
+              <Stars rating={summary.exact} />
+              <span className="rev-count">av 5 · {summary.label}</span>
+            </div>
+            <ul className="rev-fordelning" aria-label="Omdömen per betyg">
+              {betygsFordelning(reviews.map((r) => r.rating)).map((antal, i) => {
+                const stjarnor = 5 - i;
+                return (
+                  <li key={stjarnor}>
+                    <span className="rev-ford-betyg" aria-hidden="true">{stjarnor}★</span>
+                    <span className="rev-ford-stapel" aria-hidden="true">
+                      <span style={{ width: `${stapelProcent(antal, reviews.length)}%` }} />
+                    </span>
+                    <span className="rev-ford-antal" aria-hidden="true">{antal}</span>
+                    <span className="sr-only">
+                      {stjarnor} {stjarnor === 1 ? "stjärna" : "stjärnor"}: {reviewCountLabel(antal)}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         )}
 

@@ -120,8 +120,13 @@ export async function SiteFooter() {
   const proof = await getSocialProof();
   return (
     <footer>
+      {/* Mobilen (upp till 760 px) har en egen ordning sedan 2026-12-06 (Leonard):
+          loggan och betyget överst, fyra stora hjälpknappar, Handla och Mer hjälp
+          i två kolumner med Kontakt under Mer hjälp, sist betalmärkena. Datorn är
+          som förut: hjälpknapparna är dolda där, och Hjälp-spalten har kvar alla
+          sina länkar. Se "Sidfoten på mobilen" i app/globals.css. */}
       <div className="container fgrid">
-        <div>
+        <div className="fbrandblock">
           <div className="fbrand"><Mark size={30} idPrefix="fpmk-fot" />Fyndplats</div>
           <p style={{ fontSize: 14, color: "#a39c93", maxWidth: "30ch" }}>Trygg svensk e-handel med ett brett sortiment till låga priser.</p>
           {/* Betyget går till omdömessidan där siffran kan granskas. En påstådd
@@ -154,9 +159,48 @@ export async function SiteFooter() {
             <Social className="footer-social" />
           </div>
         </div>
-        <div className="fcol"><div className="fhead">Handla</div><a href="/butik">Butik</a><a href="/fyndauktion">Fyndauktionen</a><KontoFotLank /><ForetagFotLank /><a href="/omoss">Om oss</a><a href="/omdomen">Omdömen</a>{hasBlog && <a href="/blogg">Blogg</a>}</div>
-        <div className="fcol"><div className="fhead">Hjälp</div><a href="/vanliga-fragor">Vanliga frågor</a><a href="/returer">Returer &amp; ångerrätt</a><a href="/angra-kop">Ångra köp</a><a href="/eu-lager-garanti">EU-lager &amp; tull</a><a href="/kopvillkor">Köpvillkor</a><a href="/sparning">Spåra paket</a><a href="/kontaktaoss">Kontakta oss</a><a href="/kundtjanst">Kundtjänst</a></div>
-        <div className="fcol"><div className="fhead">Kontakt &amp; betalning</div><a href="mailto:info@fyndplats.com">info@fyndplats.com</a><a href="tel:+46736630990">+46 73 663 09 90</a><div className="fpay"><span className="fsocial-rubrik">Betala tryggt</span><PaymentMarks /></div></div>
+        {/* Mobilens fyra stora hjälpknappar. På datorn dolda: där står samma
+            länkar i Hjälp-spalten, som på mobilen i stället döljer dem. */}
+        <nav className="fhjalp" aria-label="Hjälp">
+          <div className="fhead">Hjälp</div>
+          <div className="fhjalp-rutnat">
+            <a className="fhjalp-knapp" href="/sparning">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z" /><path d="M3 8v8l9 5 9-5V8" /><path d="M12 13v8" /></svg>
+              Spåra paket
+            </a>
+            <a className="fhjalp-knapp" href="/returer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5" /><path d="M4 9h11a5 5 0 0 1 5 5v1" /></svg>
+              Returer &amp; ångerrätt
+            </a>
+            <a className="fhjalp-knapp" href="/kontaktaoss">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 20l1.1-4.5A8.4 8.4 0 0 1 3 11.5 8.5 8.5 0 0 1 12 3a8.5 8.5 0 0 1 9 8.5z" /></svg>
+              Kontakta oss
+            </a>
+            <a className="fhjalp-knapp" href="/vanliga-fragor">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.4-2.5 4" /><path d="M12 17.2h.01" /></svg>
+              Vanliga frågor
+            </a>
+          </div>
+        </nav>
+        <div className="fcol fcol-handla"><div className="fhead">Handla</div><a href="/butik">Butik</a><a href="/fyndauktion">Fyndauktionen</a><KontoFotLank /><ForetagFotLank /><a href="/omoss">Om oss</a><a href="/omdomen">Omdömen</a>{hasBlog && <a href="/blogg">Blogg</a>}</div>
+        <div className="fcol fcol-hjalp">
+          <div className="fhead"><span className="fhead-dator">Hjälp</span><span className="fhead-mobil">Mer hjälp</span></div>
+          <a className="fhjalp-dubbel" href="/vanliga-fragor">Vanliga frågor</a><a className="fhjalp-dubbel" href="/returer">Returer &amp; ångerrätt</a><a href="/angra-kop">Ångra köp</a><a href="/eu-lager-garanti">EU-lager &amp; tull</a><a href="/kopvillkor">Köpvillkor</a><a className="fhjalp-dubbel" href="/sparning">Spåra paket</a><a className="fhjalp-dubbel" href="/kontaktaoss">Kontakta oss</a><a href="/kundtjanst">Kundtjänst</a>
+        </div>
+        <div className="fcol fcol-kontakt">
+          <div className="fkontakt">
+            <div className="fhead"><span className="fhead-dator">Kontakt &amp; betalning</span><span className="fhead-mobil">Kontakt</span></div>
+            <a href="mailto:info@fyndplats.com">
+              <svg className="fkontakt-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></svg>
+              info@fyndplats.com
+            </a>
+            <a href="tel:+46736630990">
+              <svg className="fkontakt-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></svg>
+              +46 73 663 09 90
+            </a>
+          </div>
+          <div className="fpay"><span className="fsocial-rubrik">Betala tryggt</span><PaymentMarks /></div>
+        </div>
       </div>
       {/* Två led: uppgiften och länkarna. På mobilen står de på var sin rad och
           länkarna skiljs åt med luft i stället för prickar. Förut bröts raden mitt

@@ -22,7 +22,10 @@ test("raden med Google-betyget finns inte vid köpknappen", () => {
 });
 
 test("de tre andra raderna står kvar", () => {
-  for (const rad of ["Fri frakt över 499 kr", "30 dagars öppet köp", "Trygg betalning med Klarna"]) {
+  // Fraktraden räknas sedan 2026-12-06 ur varans pris (lib/shipping.ts,
+  // fraktRad): "Fri frakt på den här varan" eller "Fri frakt över 499 kr".
+  assert.ok(utanKommentarer.includes("{fraktRad(currentPriceNum)}"), "fraktraden");
+  for (const rad of ["30 dagars öppet köp", "Trygg betalning med Klarna"]) {
     assert.ok(utanKommentarer.includes(rad), rad);
   }
 });

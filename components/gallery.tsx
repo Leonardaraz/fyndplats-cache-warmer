@@ -795,6 +795,14 @@ export function Gallery({
         })}
         {waiting && <span className="ghero-spin" aria-hidden />}
         <span className="gmain-zoom" aria-hidden>⤢</span>
+        {/* Räknaren nere till höger följer vald bild (Leonard 2026-12-06).
+            Bara när det finns fler än en bild. Dekorativ: bildraden bär redan
+            vald bild för skärmläsaren (aria-selected). */}
+        {imgs.length > 1 && (
+          <span className="gmain-rakn" aria-hidden>
+            {active + 1} / {imgs.length}
+          </span>
+        )}
       </button>
 
       {/* Spelaren ligger över hjältebilden med samma ruta (globals.css,

@@ -6382,6 +6382,66 @@ använda.
 vänsterkant, och de enda träffytorna under 44 px är textlänkar i löpande
 text. Inget ändrades där utöver köpraden och ordvalet ovan.
 
+## Produktsidan och sidfoten på mobilen (Leonard 2026-12-06)
+
+Byggd efter två skisser i 390 px bredd (produktsida och sidfot). Kortnamn,
+nyckelrad och en egen samling för dem gjordes INTE (Leonards beslut samma
+kväll): rubriken är hela namnet som förut, överallt.
+
+Produktsidan (gäller alla bredder utom punkt 1):
+
+1. **Föregående/Nästa ovanför bilden på mobilen**, mellan brödsmulan och
+   galleriet ("Mobil: produkten först" i `app/globals.css`). Leonard valde det
+   fast bilden hamnar ungefär 130 px längre ner.
+2. **Räknaren "1 / 6"** nere till höger på huvudbilden (`.gmain-rakn` i
+   `components/gallery.tsx`), bara med fler än en bild.
+3. **Raden "Fyndplats" ovanför namnet är borta.**
+4. **Ordinarie pris svart**, så att köpknappen är det enda orange. Reapriset
+   har kvar sin färg (`.pdp-price-rea`).
+5. **Nyckelfakta**: ljus ruta mellan Klarna-raden och köpknappen med de fyra
+   första punkterna under "Egenskaper", ordagrant (`lib/om-produkten.ts`,
+   `forstaEgenskaper`). Ingen lista, ingen ruta.
+6. **Antalväljaren är borta.** Köpknappen lägger alltid en; antalet ändras i
+   varukorgen.
+7. **"Spara" bredvid hjärtat** (`FavoritKnapp medText`). Knappen heter "Spara i
+   favoriter" för skärmläsaren. ☠️ Ordet tar ~46 px av köpknappen, och "✓
+   Tillagd i varukorgen" ska stå på en rad: i en köprad under 350 px (en
+   telefon under 390 px) står bara hjärtat, som förut. Mätt: köpknappen 198 px
+   vid 390, 231 vid 375, 220 vid 360, 184 vid 320 utan sidledsscroll.
+8. **Fraktraden räknas ur varans pris** (`fraktRad` i `lib/shipping.ts`, samma
+   `fraktKr` som varukorgen): "Fri frakt på den här varan" från 500 kr för det
+   valda alternativet, annars "Fri frakt över 499 kr". Okänt pris ger gränsen.
+9. **Måttsektionen före beskrivningen** (`components/matt-sektion.tsx`,
+   `mattUppgifter` i `lib/spec-facets.ts`): generisk lådskiss (inte skalenlig)
+   när längd, bredd och höjd finns, och en tabell med mått, vikt och material
+   ur varans egna specifikationer. mm och m räknas om till cm med decimalkomma
+   (405 mm → 40,5 cm). En egen läsning, inte `lasSpec`: filtren rörs inte.
+   ☠️ `specRader` läste inte rader med × i nyckeln ("Mått med skivan nere
+   (längd × bredd × höjd): …"), så soffbordet hade fått inga mått alls.
+   Förklaringen i nyckeln avgör vilket tal som är höjden och vad måtten heter
+   (Längd/Bredd eller Bredd/Djup). ☠️ Flera storlekar i samma värde, kartongens
+   mått och varor vars val gäller storlek (`harMattVal`) ger ingen sektion:
+   måtten gäller då bara ett av valen.
+10. **"Om produkten"** i stället för "Beskrivning": första stycket syns, resten
+    bakom "Läs mer" (`delaBeskrivning`). ☠️ Resten står kvar i HTML:en med
+    `hidden`, så ingen text försvinner för Google, och delningen sker aldrig
+    inne i en lista eller ett block.
+11. **Fördelningen per betyg** bredvid snittet i kundrecensionerna
+    (`lib/betygsfordelning.ts`), räknad på alla omdömen som snittet bygger på.
+    Trustpilot-grenen (`PdpReviewsSection`) är orörd.
+
+Sidfoten (`components/site.tsx`), bara upp till 760 px: loggan och raden om
+butiken, betyget och Följ oss på samma rad, fyra stora hjälpknappar (Spåra
+paket, Returer & ångerrätt, Kontakta oss, Vanliga frågor), Handla och Mer
+hjälp i två kolumner med Kontakt under Mer hjälp, Betala tryggt och sist
+copyright-raden, vänsterställt. Datorn och plattan är som förut: knapparna är
+dolda där och Hjälp-spalten har kvar alla åtta länkar; på mobilen döljs de
+fyra dubbletterna i spalten. 960 px hög vid 390 px mot 1 068 px förut.
+☠️ `.container` ger sidmarginalen med padding: en regel på `.fgrid` som sätter
+`padding: X 0` tar bort den. Använd `var(--sidkant)`.
+
+Prov: `lib/produktsida-sidfot.test.ts`.
+
 ## Produktsidans bilder: rätt bild direkt, PNG som JPEG och kundbilderna (Leonard 2026-12-06)
 
 "Tror du det finns något du kan göra för att bilderna på produkterna laddas upp

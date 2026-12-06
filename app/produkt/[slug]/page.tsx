@@ -17,6 +17,8 @@ import { categoryIndexable, countPerCategoryPage } from "../../../lib/category-t
 import { pickRelated } from "../../../lib/related-pick";
 import { produktGrannar } from "../../../lib/product-neighbours";
 import { ProductBrowse } from "../../../components/product-browse";
+import { harMattVal, mattUppgifter } from "../../../lib/spec-facets";
+import { forstaEgenskaper } from "../../../lib/om-produkten";
 import { getBlurDataURL } from "../../../lib/lqip";
 import { getProductReviews } from "../../../lib/reviews";
 import { getGpsr } from "../../../lib/gpsr";
@@ -364,6 +366,16 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   };
 
   const specLines = p.specs ? p.specs.split(/(?=[A-ZÅÄÖ][a-zåäö]+:)/).map((s) => s.trim()).filter(Boolean) : [];
+  // Nyckelfakta vid priset och måttsektionen (Leonard 2026-12-06). Båda läses
+  // ur varans egen text och specifikationer; inget nytt påstås. Måtten visas
+  // inte när varans val gäller storlek: beskrivningens mått gäller då bara ett
+  // av valen (lib/spec-facets.ts, harMattVal).
+  const nyckelfakta = forstaEgenskaper(p.descriptionHtml || "");
+  const mattVal = harMattVal(
+    [p.options?.name ?? "", ...(p.variantAxes ?? []).map((a) => a.name)],
+    [...p.variants.map((v) => v.label), ...(p.options?.choices ?? []).map((c) => c.label), ...(p.variantAxes ?? []).flatMap((a) => a.choices.map((c) => c.label))],
+  );
+  const matt = mattVal ? null : mattUppgifter(p.name, p.descriptionHtml || "", specLines);
   const images = Array.from(new Set([p.img, ...p.gallery].filter(Boolean)));
   // Äkta low-res blur (16×16 webp från Wix-CDN) för galleriets HUVUDbild. Den
   // är LCP-elementet och optimerades tidigare med en generisk shimmer som såg
@@ -539,6 +551,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           // Samma villkor som sektionen nedan: länken i Slutsåld-rutan får
           // aldrig peka på en sektion som inte renderas.
           harLiknande={related.length >= 2}
+          nyckelfakta={nyckelfakta}
+          matt={matt}
         />
       </div>
 

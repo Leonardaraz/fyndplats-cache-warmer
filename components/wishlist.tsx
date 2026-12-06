@@ -336,11 +336,25 @@ export function WishlistHeart({ slug }: { slug: string }) {
 }
 
 /** Hjärtat bredvid köpknappen på produktsidan. Sidan vet varans namn, pris och bild och skickar dem med. */
-export function FavoritKnapp({ slug, namn, pris, bild }: { slug: string; namn: string; pris?: string; bild?: string }) {
+export function FavoritKnapp({ slug, namn, pris, bild, medText = false }: { slug: string; namn: string; pris?: string; bild?: string; medText?: boolean }) {
   const h = useHjarta(slug, { n: namn, ...(pris ? { p: pris } : {}), ...(bild ? { b: bild } : {}) });
+  // medText: ordet "Spara" bredvid hjärtat (produktsidan, Leonard 2026-12-06).
+  // Det synliga ordet ska ingå i knappens namn (WCAG 2.5.3), så knappen heter
+  // då "Spara i favoriter", också i en smal köprad där ordet döljs, och
+  // aria-pressed säger om varan är sparad.
   return (
-    <button type="button" className={`fav-knapp ${h.on ? "on" : ""}`} data-nyss={h.nyss ? "" : undefined} onClick={h.tryck} onAnimationEnd={h.slut} aria-label={h.text} aria-pressed={h.on} title={h.text}>
+    <button
+      type="button"
+      className={`fav-knapp ${medText ? "fav-knapp-text" : ""} ${h.on ? "on" : ""}`}
+      data-nyss={h.nyss ? "" : undefined}
+      onClick={h.tryck}
+      onAnimationEnd={h.slut}
+      aria-label={medText ? "Spara i favoriter" : h.text}
+      aria-pressed={h.on}
+      title={h.text}
+    >
       <HjartIkon fylld={h.on} storlek={22} />
+      {medText && <span className="fav-text" aria-hidden="true">Spara</span>}
     </button>
   );
 }

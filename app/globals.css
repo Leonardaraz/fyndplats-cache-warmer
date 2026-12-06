@@ -1073,6 +1073,52 @@ a.grat:hover,a.grat:focus-visible{background:rgba(255,255,255,.10);border-color:
   .fbar .fbar-topp{display:inline-block}
 }
 
+/* ── Sidfoten på mobilen (Leonard 2026-12-06) ───────────────────────────────
+   Upp till 760 px, samma gräns som produktsidans kolumner. Datorn och
+   plattan är som förut. Ordningen: loggan och raden om butiken; Google-betyget
+   till vänster och Följ oss till höger på samma rad; rubriken Hjälp med fyra
+   stora knappar två och två; Handla och Mer hjälp i två vänsterställda
+   kolumner med Kontakt under Mer hjälp; Betala tryggt; sist raden med
+   copyright, länkarna och Till toppen. Alla länkar från förut finns kvar.
+   Hjälpknapparnas fyra länkar står också i Hjälp-spalten: på datorn syns
+   spalten och knapparna är dolda, på mobilen tvärtom. Kontakt-spalten får
+   display:contents här, så att Kontakt och betalmärkena kan placeras var för
+   sig i rutnätet. */
+.fhjalp,.fhead-mobil,.fkontakt-ikon{display:none}
+@media(max-width:760px){
+  .fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"brand brand" "hjalp hjalp" "handla mer" "handla kontakt" "betala betala";gap:0 18px;padding:30px var(--sidkant) 18px;text-align:left}
+  .fgrid>.fbrandblock{grid-area:brand;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:12px;margin-bottom:22px}
+  .fbrandblock>.fbrand,.fbrandblock>p,.fbrandblock>.footer-trustbox{grid-column:1/-1}
+  .fbrandblock>.fbrand{justify-content:flex-start;margin-bottom:8px}
+  .fbrandblock>p{max-width:34ch;margin:0 0 16px}
+  .fbrandblock>.grat{grid-column:1;justify-self:start;margin-top:0}
+  .fbrandblock>.fsocial{grid-column:2;margin-top:0;text-align:right}
+  .fbrandblock .fsocial-rubrik{margin-bottom:6px}
+  .fbrandblock .footer-social{justify-content:flex-end}
+  .fgrid>.fhjalp{grid-area:hjalp;display:block;margin-bottom:20px}
+  .fhjalp .fhead{color:#fff;font-size:var(--text-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px;opacity:.85}
+  .fhjalp-rutnat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .fhjalp-knapp{display:flex;align-items:center;gap:10px;min-height:60px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#fff;font-size:var(--text-sm);font-weight:700;line-height:1.25;text-decoration:none}
+  .fhjalp-knapp:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22)}
+  .fhjalp-knapp svg{flex:none;width:22px;height:22px;color:var(--orange)}
+  .fgrid>.fcol-handla{grid-area:handla}
+  .fgrid>.fcol-hjalp{grid-area:mer}
+  .fcol .fhead{margin-bottom:4px}
+  .fcol a{padding:10px 0}
+  .fcol-hjalp .fhjalp-dubbel{display:none}
+  .fhead-dator{display:none}
+  .fhead-mobil{display:inline}
+  .fgrid>.fcol-kontakt{display:contents}
+  .fkontakt{grid-area:kontakt;margin-top:16px;min-width:0}
+  .fkontakt a{display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}
+  .fkontakt-ikon{display:block;flex:none;width:16px;height:16px;color:#a39c93}
+  .fcol-kontakt>.fpay{grid-area:betala;margin-top:20px}
+  .fpay .paymarks{justify-content:flex-start}
+  .fbar{text-align:left;padding:14px var(--sidkant) 18px}
+  .fbar-lankar{justify-content:flex-start}
+  .fbar .fbar-topp{flex:0 0 100%;text-align:left}
+}
+
 /* social + mobile nav */
 .promorow{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .promotext{flex:1;text-align:center}
@@ -1259,16 +1305,8 @@ a.grat:hover,a.grat:focus-visible{background:rgba(255,255,255,.10);border-color:
 }
 @media(max-width:540px){
   .catgrid,.cards,.prodgrid{grid-template-columns:1fr}
-  /* Footer: allt centrerat. Handla + Hjälp delar en rad (2-koll) → kortare
-     sidfot; brand-block och Kontakt & betalning spänner full bredd, centrerade. */
-  .fgrid{grid-template-columns:1fr 1fr;gap:30px 18px;padding:36px 0 26px;text-align:center}
-  .fgrid>div:first-child{grid-column:1/-1;display:flex;flex-direction:column;align-items:center}
-  .fgrid>.fcol:last-child{grid-column:1/-1}
-  .fbrand{justify-content:center}
-  .fgrid>div:first-child p{max-width:34ch}
-  .grat{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
-  .footer-social{display:flex;justify-content:center}
-  .fcol a{margin:0}
+  /* Sidfoten på mobilen har sitt eget block sedan 2026-12-06, se "Sidfoten
+     på mobilen" längre ner. Den centrerade uppställningen här är borta. */
   .paymarks{justify-content:center}
   .herogrid{padding:40px 0 48px}
 }
@@ -1412,6 +1450,8 @@ a.grat:hover,a.grat:focus-visible{background:rgba(255,255,255,.10);border-color:
 .gallery .gmain{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--surface-2);position:relative;cursor:zoom-in;aspect-ratio:1}
 .gmain-zoom{position:absolute;top:12px;right:12px;z-index:2;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:var(--text-base);box-shadow:var(--e2);opacity:0;transition:opacity .2s;pointer-events:none}
 .gallery .gmain:hover .gmain-zoom{opacity:1}
+/* "1 / 6" nere till höger på huvudbilden, följer vald bild (Leonard 2026-12-06). */
+.gmain-rakn{position:absolute;right:10px;bottom:10px;z-index:3;padding:3px 10px;border-radius:999px;background:rgba(28,28,28,.66);color:#fff;font-size:var(--text-xs);font-weight:600;line-height:1.5;font-variant-numeric:tabular-nums;pointer-events:none}
 /* position:relative+z-index lyfter hjältebilden (och dess inline-blur) ÖVER
    shimmer-::before:t nedan. Galleriets huvudbild är non-fill (block, oposition-
    erad) → utan detta målas den absolutpositionerade shimmern OVANPÅ bilden och
@@ -1526,7 +1566,10 @@ a.grat:hover,a.grat:focus-visible{background:rgba(255,255,255,.10);border-color:
 .pdp-rating:hover .pdp-rating-count{color:var(--ink);text-decoration-color:var(--ink)}
 .pdp-rating:hover .pdp-rating-arrow{color:var(--ink);transform:translateX(2px)}
 @media (prefers-reduced-motion:reduce){.pdp-rating-arrow{transition:none}.pdp-rating:hover .pdp-rating-arrow{transform:none}}
-.pdp-price{font-size:var(--text-2xl);font-weight:800;color:var(--brand);margin-bottom:10px}
+.pdp-price{font-size:var(--text-2xl);font-weight:800;color:var(--ink);margin-bottom:10px}
+/* Ordinarie pris svart, så att köpknappen är det enda orange (Leonard
+   2026-12-06). Reapriset har kvar sin färg. */
+.pdp-price.pdp-price-rea{color:var(--brand)}
 /* Det tidigare priset står på egen rad under priset, med Konsumentverkets uttryck
    framför det överstrukna beloppet (components/tidigare-pris.tsx). */
 .pdp-price-old{display:block;margin:-4px 0 10px;font-size:var(--text-sm);font-weight:600;color:#5f574f;line-height:1.4}
@@ -1782,6 +1825,29 @@ html[data-mp] .mp-plats:empty::before{content:"";position:absolute;inset:0 0 aut
 .pdp-flik-body a{color:var(--brand);text-decoration:underline}
 .pdp-section{margin-top:26px;border-top:1px solid var(--line);padding-top:20px}
 .pdp-section h2{font-size:var(--text-lg);font-weight:800;color:var(--ink);margin-bottom:12px}
+/* ── Produktsidan 2026-12-06 (Leonard): nyckelfakta, mått, "Om produkten" ──
+   Nyckelfakta är en ljus ruta mellan Klarna-raden och köpknappen med de fyra
+   första punkterna under Egenskaper. Måttsektionen står före beskrivningen,
+   med en generisk lådskiss (inte skalenlig) och en tabell. Beskrivningen visar
+   första stycket och resten bakom "Läs mer"; resten står kvar i HTML:en. */
+.pdp-nyckel{list-style:none;margin:14px 0 2px;padding:12px 14px;background:var(--surface-1);border:1px solid var(--line);border-radius:var(--r-md);display:flex;flex-direction:column;gap:7px}
+.pdp-nyckel li{display:flex;align-items:flex-start;gap:9px;font-size:var(--text-sm);line-height:1.4;color:var(--ink)}
+.pdp-nyckel svg{flex:none;width:16px;height:16px;margin-top:2px;color:var(--brand)}
+.pdp-matt-skiss{display:block;width:100%;max-width:340px;height:auto;margin:0 auto 14px}
+.pdp-matt-skiss .ms-fram{fill:#FFFFFF;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round}
+.pdp-matt-skiss .ms-topp{fill:var(--surface-1);stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round}
+.pdp-matt-skiss .ms-sida{fill:#F1EAE1;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round}
+.pdp-matt-skiss .ms-linje{fill:none;stroke:var(--brand);stroke-width:1.3}
+.pdp-matt-skiss .ms-text{fill:var(--ink);font-size:13px;font-weight:700;font-family:inherit}
+.pdp-matt-tabell{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:0;background:var(--line);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.pdp-matt-tabell>div{background:#fff;padding:10px 12px;min-width:0}
+.pdp-matt-tabell>div:last-child:nth-child(odd){grid-column:1/-1}
+.pdp-matt-tabell dt{font-size:var(--text-xs);color:var(--soft)}
+.pdp-matt-tabell dd{margin:2px 0 0;font-size:var(--text-sm);font-weight:700;color:var(--ink);overflow-wrap:anywhere}
+.pdp-desc-resten:focus{outline:none}
+.pdp-las-mer{display:inline-flex;align-items:center;min-height:44px;margin:-6px 0 0;padding:0;background:none;border:0;font:inherit;font-size:var(--text-sm);font-weight:700;color:var(--brand);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.pdp-las-mer:hover{color:var(--ink)}
+.pdp-las-mer:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:3px}
 /* Lagerstatus bor i leveransboxen (delivery-callout) sedan 2026-08-04 —
    den gamla fristående .stock-pillen är borttagen. */
 .delivery-callout-stock{color:#157a43;font-weight:800}
@@ -1882,10 +1948,13 @@ html[data-mp] .mp-plats:empty::before{content:"";position:absolute;inset:0 0 aut
    Upp till 760 px, samma gräns som kolumnlayouten ovan:
    - Brödsmulan slutar vid kategorin. Produktnamnet står i rubriken strax
      nedanför, och det ligger kvar i HTML:en och i BreadcrumbList.
-   - Bläddringsraden visas mellan köpdelen och beskrivningen. Produktblocket
-     får display:contents, så dess delar och raden blir syskon i samma kolumn
-     och kan ordnas med order. Blockets egen luft upptill och nedtill
-     försvinner då och läggs i stället på galleriet och beskrivningen.
+   - Bläddringsraden (Föregående/Nästa) står ovanför produktbilden, mellan
+     brödsmulan och galleriet (Leonards val 2026-12-06, fast bilden hamnar
+     ungefär 130 px längre ner). Från 2026-11-10 till dess stod den mellan
+     köpdelen och beskrivningen. Produktblocket får display:contents, så dess
+     delar och raden blir syskon i samma kolumn och kan ordnas med order.
+     Blockets egen luft upptill och nedtill försvinner då och läggs i stället
+     på galleriet och beskrivningen.
    DOM:en är orörd: länkarna står kvar i HTML:en från början (CLAUDE.md,
    "Länkar som bara renderas vid hovring"). Datorlayouten är oförändrad. */
 @media(max-width:760px){
@@ -1895,7 +1964,7 @@ html[data-mp] .mp-plats:empty::before{content:"";position:absolute;inset:0 0 aut
   .pdp-sida>*{min-width:0}
   .pdp-sida>.pdp{display:contents}
   .pdp-sida>.pdp>.gallery{margin-top:8px}
-  .pdp-sida>.pbrowse{order:5;margin:24px 0 0;padding:12px 0 0;border-top:1px solid var(--line);border-bottom:0}
+  .pdp-sida>.pbrowse{margin:0 0 4px;padding:0 0 10px}
   .pdp-sida .pdp-detail{order:6;padding-bottom:40px}
   .pdp-sida .pdp-detail>.pdp-section:first-child{margin-top:8px}
 }
@@ -2807,6 +2876,16 @@ body:has(.drawer.show) .cookiebar,body:has(.mobilemenu.open) .cookiebar{visibili
 .fav-knapp{flex:none;display:inline-flex;align-items:center;justify-content:center;width:54px;min-height:52px;border:1.5px solid #D8CFC5;border-radius:var(--r-md);background:#fff;color:var(--ink);cursor:pointer;transition:border-color .15s,color .15s,background .15s}
 .fav-knapp:hover{border-color:var(--brand);color:var(--brand)}
 .fav-knapp.on{border-color:rgba(194,65,12,.4);background:#FFF6F1;color:var(--brand)}
+/* "Spara" bredvid hjärtat på produktsidan (Leonard 2026-12-06). Ordet tar
+   ungefär 46 px av köpknappen, och "✓ Tillagd i varukorgen" ska stå på en rad
+   (se resonemanget ovan): i en köprad smalare än 350 px står bara hjärtat,
+   som förut. Knappens namn är "Spara i favoriter" i båda lägena. */
+.buy-rad{container-type:inline-size}
+.buy-rad .fav-knapp.fav-knapp-text{width:auto;gap:6px;padding:0 13px;font-size:var(--text-sm);font-weight:700}
+@container (max-width:349px){
+  .buy-rad .fav-knapp.fav-knapp-text{width:48px;padding:0}
+  .fav-knapp-text .fav-text{display:none}
+}
 .fav-knapp:focus-visible{outline:none;box-shadow:var(--e-ring)}
 @media (prefers-reduced-motion:reduce){
   .wl-heart[data-nyss] svg,.fav-knapp[data-nyss] svg,.fav-rad[data-lage="laddar"] .fav-streck,.fav-rad[data-lage="laddar"] .fav-kop-vantar,.fav-rad[data-lage="laddar"] div.fav-bild-img{animation:none}
@@ -3752,6 +3831,18 @@ body:has(.drawer.show) .cookiebar,body:has(.mobilemenu.open) .cookiebar{visibili
 .revsec{padding:48px 0;border-top:1px solid var(--line)}
 .rev-summary{display:flex;align-items:center;gap:8px;font-size:var(--text-base);color:var(--ink);margin-bottom:20px}
 .rev-summary strong{font-size:var(--text-lg)}
+/* Snittet och fördelningen per betyg i en ruta (Leonard 2026-12-06). Snittet
+   till vänster, staplarna 5 till 1 till höger. Staplarna räknas på alla
+   omdömen som snittet bygger på. */
+.rev-overblick{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px 22px;margin-bottom:20px;padding:16px 18px;background:var(--surface-1);border:1px solid var(--line);border-radius:var(--r-lg)}
+.rev-overblick .rev-summary{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:0}
+.rev-overblick .rev-snitt{font-size:40px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.rev-overblick .rev-count{font-size:var(--text-xs);color:var(--soft)}
+.rev-fordelning{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.rev-fordelning li{display:grid;grid-template-columns:26px minmax(0,1fr) 22px;align-items:center;gap:8px;font-size:var(--text-xs);color:var(--soft);line-height:1.2}
+.rev-ford-stapel{display:block;height:7px;border-radius:999px;background:#E9E1D7;overflow:hidden}
+.rev-ford-stapel>span{display:block;height:100%;border-radius:inherit;background:#F0A01E}
+.rev-ford-antal{text-align:right;font-variant-numeric:tabular-nums}
 .rev-count{color:var(--soft)}
 /* Stjärnraden: två lager, grått i botten och gult ovanpå klippt med width i
    procent (se components/stars.tsx). Topplagret måste ha exakt samma text,
@@ -4526,7 +4617,6 @@ body:has([data-kassa-sida]){background:var(--surface-1)}
   .fpay .paymarks{display:grid;grid-template-columns:repeat(3,60px);justify-content:start}
   .fpay .paymarks .pay{width:100%}
 }
-@media(max-width:768px){@container (max-width:326px){.fpay .paymarks{justify-content:center}}}
 /* "Tillbaka till bloggen" under en köpguide: 21 px hög. */
 .blogg-tillbaka{display:inline-block;padding:12px 0;margin:-12px 0}
 

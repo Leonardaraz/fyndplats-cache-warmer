@@ -26,6 +26,10 @@ import { GPSR_FLIK_RE, GPSR_FLIK_TITEL } from "../lib/gpsr-flik";
 import { useLandaVidBilder } from "./use-landa-vid-bilder";
 import { LANDA_SKRIPT } from "../lib/sidminne";
 import { KONTAKT_FLIK_HTML, kontaktFlikLankar, normVariant } from "../lib/kontakt/kontakt";
+import { fraktRad } from "../lib/shipping";
+import { delaBeskrivning } from "../lib/om-produkten";
+import type { MattUppgifter } from "../lib/spec-facets";
+import { MattSektion } from "./matt-sektion";
 
 // V1-sajten visade dessa fyra sektioner som expanderbara accordion-flikar
 // under produktbeskrivningen. Migrationen fogade in dem som H2-block i
@@ -290,6 +294,8 @@ export function ProductView({
   reviewAverage,
   gpsrHtml,
   harLiknande = false,
+  nyckelfakta = [],
+  matt = null,
 }: {
   productId: string;
   /** Produktens adress. Fliken "Kontakta oss" länkar till formuläret med den förvald. */
@@ -331,6 +337,12 @@ export function ProductView({
   // Sant när sidan renderar "Liknande produkter" (id="liknande"). Slutsåld-rutan
   // länkar då dit: urvalet är redan bara varor i lager (lib/related-pick.ts).
   harLiknande?: boolean;
+  // Rutan vid priset: de fyra första punkterna under "Egenskaper", ordagrant
+  // (lib/om-produkten.ts, forstaEgenskaper). Tom lista = ingen ruta.
+  nyckelfakta?: string[];
+  // Måttsektionen före beskrivningen (lib/spec-facets.ts, mattUppgifter).
+  // Null när varans val gäller storlek: då gäller måtten bara ett av valen.
+  matt?: MattUppgifter | null;
 }) {
   const { add, busy } = useCart();
   const ratingHead = ratingSummary(reviewCount ?? 0, reviewAverage ?? null);
@@ -342,7 +354,8 @@ export function ProductView({
   const forstaVal = forvalIndex(options?.choices, images[0]);
   const [sel, setSel] = useState(forstaVal);
   const [added, setAdded] = useState(false);
-  const [qty, setQty] = useState(1); // antal-väljare vid köp
+  // Beskrivningen efter första stycket, bakom "Läs mer" (Leonard 2026-12-06).
+  const [helaBeskrivningen, setHelaBeskrivningen] = useState(false);
 
   // Multi-axel (Färg × Storlek): en väljare per axel. `picked` = valt val per axel
   // (startar på första variant i lager). currentVariant = varianten för hela den
@@ -618,14 +631,15 @@ export function ProductView({
     requestAnimationFrame(() => setTimeout(() => trackAddToCart({ id: productId, name, priceNum: itemPrice, category }), 0));
     // Lådan öppnas direkt med varan som väntande rad (components/cart.tsx).
     setAdded(true);
-    const ok = await add(productId, variantId || undefined, qty, {
+    // Alltid en: antalväljaren togs bort 2026-12-06 (Leonard), antalet ändras
+    // i varukorgen.
+    const ok = await add(productId, variantId || undefined, 1, {
       // Bilden som redan står i galleriet, ur webbläsarens cache.
       namn: name, val: valtNamn || undefined, prisNum: itemPrice || undefined,
       bild: [...document.querySelectorAll<HTMLImageElement>(".pdp .gmain img.is-shown")].pop()?.currentSrc
         || (galleryImages[0] ? tightFillUrl(galleryImages[0], 160, 160) : undefined),
     });
     if (!ok) { setAdded(false); return; }
-    setQty(1); // nollställ antal efter tillagt → nästa köp börjar om på 1
     setTimeout(() => setAdded(false), 1500);
   };
   // Kassans kod (forvarmKundvagn i components/cart.tsx) hämtas när sidan är
@@ -845,7 +859,7 @@ export function ProductView({
 
       <div className="pinfo">
         <div className="pdp-head">
-          <div className="eyebrow" style={{ marginBottom: 10 }}>Fyndplats</div>
+          {/* Raden "Fyndplats" ovanför namnet togs bort 2026-12-06 (Leonard). */}
           <h1>{name}</h1>
           {/* Betyget hör hemma FÖRE köpknappen. Länken hoppar till sektionen
               med själva omdömena, som ligger längre ner på sidan. */}
@@ -883,7 +897,9 @@ export function ProductView({
               )}
             </div>
           )}
-          <div className="pdp-price">
+          {/* Det ordinarie priset är svart, så att köpknappen är det enda
+              orange (Leonard 2026-12-06). Reapriset är som förut. */}
+          <div className={ordinarie > 0 ? "pdp-price pdp-price-rea" : "pdp-price"}>
             {displayPrice}
             {ordinarie > 0 && <span className="pdp-sale">Rea</span>}
           </div>
@@ -901,6 +917,20 @@ export function ProductView({
           {buyable && typeof stockQuantity === "number" && stockQuantity > 0 && stockQuantity <= 5 && (
             <div className="low-stock-warn">🔥 Endast <strong>{stockQuantity}</strong> kvar i lager</div>
           )}
+          {/* Nyckelfakta: de fyra första punkterna under Egenskaper, ordagrant.
+              Finns inga punkter visas ingen ruta. */}
+          {nyckelfakta.length > 0 && (
+            <ul className="pdp-nyckel" aria-label="Det viktigaste">
+              {nyckelfakta.map((f, i) => (
+                <li key={i}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M5 12.5l4.5 4.5L19 7.5" />
+                  </svg>
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
         {multiAxis ? multiVariantPicker : variantPicker}
@@ -911,16 +941,8 @@ export function ProductView({
               <strong>{fmtDim(variantLabel)}</strong> är slut just nu. Välj ett annat alternativ, eller bevaka varan nedan så hör vi av oss.
             </p>
           )}
-          {buyable && (
-            <div className="pdp-qty">
-              <span className="pdp-qty-label">Antal</span>
-              <div className="qstep" role="group" aria-label="Antal">
-                <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} disabled={qty <= 1 || busy} aria-label="Minska antal">−</button>
-                <span className="qstep-num" aria-live="polite">{qty}</span>
-                <button type="button" onClick={() => setQty((q) => Math.min(99, q + 1))} disabled={busy} aria-label="Öka antal">+</button>
-              </div>
-            </div>
-          )}
+          {/* Antalväljaren togs bort 2026-12-06 (Leonard): köpknappen lägger
+              alltid en, och antalet ändras i varukorgen. */}
           {/* Hjärtat står bredvid köpknappen (components/wishlist.tsx). Varans
               namn och bild följer med till favoriternas låda; priset bara när
               varan saknar val, annars visar lådan "Från …" ur butikens svar. */}
@@ -940,6 +962,7 @@ export function ProductView({
               namn={name}
               pris={!options && !multiAxis && priceNum ? formatPrice(priceNum) : undefined}
               bild={images[0] ? tightFillUrl(images[0], FAVORITBILD_KANT, FAVORITBILD_KANT) : undefined}
+              medText
             />
             {/* GoWish önskelista, en ruta bredvid hjärtat
                 (components/gowish-knapp.tsx). Bara när varan finns i lager: en
@@ -966,7 +989,9 @@ export function ProductView({
                 <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
                 <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
               </svg>
-              Fri frakt över 499 kr
+              {/* Varans eget pris för det valda alternativet avgör (fraktKr i
+                  lib/shipping.ts): "Fri frakt på den här varan" eller gränsen. */}
+              {fraktRad(currentPriceNum)}
             </span>
             <span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -1015,12 +1040,45 @@ export function ProductView({
             variantId: harVal ? normVariant(variantId) : undefined,
             val: valtNamn || null,
           };
+          // Första stycket syns, resten (mellanrubriker och Egenskaper) ligger
+          // bakom "Läs mer" (Leonard 2026-12-06). Resten står kvar i HTML:en,
+          // dold med hidden, så ingen text försvinner för Google.
+          const beskrivning = delaBeskrivning(split.mainHtml);
           return (
             <>
-              <div className="pdp-section">
-                <h2>Beskrivning</h2>
+              {matt && matt.rader.length > 0 && <MattSektion matt={matt} />}
+              <div className="pdp-section pdp-om">
+                <h2>Om produkten</h2>
                 {descriptionHtml ? (
-                  <div className="pdp-desc" dangerouslySetInnerHTML={{ __html: split.mainHtml }} />
+                  <>
+                    <div className="pdp-desc" dangerouslySetInnerHTML={{ __html: beskrivning.forsta }} />
+                    {beskrivning.resten && (
+                      <>
+                        <div
+                          id="pdp-om-resten"
+                          className="pdp-desc pdp-desc-resten"
+                          hidden={!helaBeskrivningen}
+                          tabIndex={-1}
+                          dangerouslySetInnerHTML={{ __html: beskrivning.resten }}
+                        />
+                        {!helaBeskrivningen && (
+                          <button
+                            type="button"
+                            className="pdp-las-mer"
+                            aria-expanded={false}
+                            aria-controls="pdp-om-resten"
+                            onClick={() => {
+                              setHelaBeskrivningen(true);
+                              // Knappen försvinner; fokus till texten den fällde ut.
+                              requestAnimationFrame(() => document.getElementById("pdp-om-resten")?.focus({ preventScroll: true }));
+                            }}
+                          >
+                            Läs mer
+                          </button>
+                        )}
+                      </>
+                    )}
+                  </>
                 ) : blurb ? (
                   <p className="pdp-blurb">{blurb}</p>
                 ) : null}
