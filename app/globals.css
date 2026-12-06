@@ -1436,10 +1436,18 @@ a.grat:hover,a.grat:focus-visible{background:rgba(255,255,255,.10);border-color:
    går att förstora; förstoringsläget har sin egen högupplösta fil. */
 /* Variant-swap-spinner: visas bara om man bytt till en bild som ännu inte
    dekodats (efter den ivriga förladdningen normalt aldrig). Mjuk, centrerad,
-   ovanpå det gamla bildlagret så det syns att något händer. */
-.gallery .gmain .ghero-spin{position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;z-index:4;border-radius:50%;border:3px solid rgba(0,0,0,.12);border-top-color:var(--brand);animation:gheroSpin .7s linear infinite;pointer-events:none}
+   ovanpå det gamla bildlagret så det syns att något händer.
+   Den tonar in först efter 0,25 s (2026-12-06): har bildrutan under redan
+   bilden visar galleriet den efter 0,12 s i stället (components/gallery.tsx,
+   "Rätt bild direkt"), och en fil som kommer fort ska inte ge en blinkande
+   snurra. FORHAND_PAUS_MS i galleriet måste vara kortare än fördröjningen. */
+.gallery .gmain .ghero-spin{position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;z-index:4;border-radius:50%;border:3px solid rgba(0,0,0,.12);border-top-color:var(--brand);opacity:0;animation:gheroSpin .7s linear infinite,gheroSpinIn .2s ease .25s forwards;pointer-events:none}
 @keyframes gheroSpin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.gallery .gmain .ghero-spin{animation-duration:1.6s}}
+@keyframes gheroSpinIn{to{opacity:1}}
+/* Minska rörelse: den globala regeln som stänger av alla animationer (sök på
+   prefers-reduced-motion ovan) hade lämnat snurran osynlig. Här tonar den in
+   som för alla andra, men snurrar inte. */
+@media(prefers-reduced-motion:reduce){.gallery .gmain .ghero-spin{animation:gheroSpinIn .2s ease .25s forwards!important}}
 /* Bildlös produkt: vänlig platshållare i stället för tom gräddvit ruta. */
 .gallery .gmain-empty{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;cursor:default;color:#b8ab9b}
 .gallery .gmain-empty svg{width:64px;height:64px}

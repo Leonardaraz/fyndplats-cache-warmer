@@ -6382,6 +6382,72 @@ använda.
 vänsterkant, och de enda träffytorna under 44 px är textlänkar i löpande
 text. Inget ändrades där utöver köpraden och ordvalet ovan.
 
+## Produktsidans bilder: rätt bild direkt, PNG som JPEG och kundbilderna (Leonard 2026-12-06)
+
+"Tror du det finns något du kan göra för att bilderna på produkterna laddas upp
+snabbare? Och när man väljer andra bilden så tuggar det inte?" Mätt på www i
+Chromium som iPhone 15, med Safaris tidsregler (ingen requestIdleCallback):
+
+| Vad | Före |
+|---|---|
+| Tryck på bild 2 innan dess stora fil kommit | gamla bilden och en snurra: 0,3–1 s på bra 4G, 2,1–2,7 s på svagt 4G (1,6 Mbit/s) |
+| Wix skalar en storlek första gången | 0,6–1,0 s extra (0,59 s kall mot 0,07 s varm, mätt på samma fil) |
+| Grannarna (bild 2, 3 och sista) började hämtas | 0,4 s efter att sidan hydrerats: Safaris fasta 300 ms i `onIdle` plus renderingen |
+| PNG-original | förlustfri WebP: 438 kB i snitt i 1084 px, som mest 992 kB, mot 52 kB för ett JPEG-original |
+| Kundbilderna i recensionerna | originalet: 1,1 MB i median och 4,6 MB som mest, i en ruta på 120 px |
+
+Fyra ändringar, alla vaktade av `lib/produktbilder-fart.test.ts`:
+
+- **Rätt bild direkt** (`components/gallery.tsx`). Trycker man på en bild vars
+  stora fil inte är framme visar lagret bildrutans redan hämtade fil (384 px på
+  en iPhone, samma foto och samma kvadratiska beskärning) efter 0,12 s, och blir
+  skarpt när den stora filen kommit. Samma teknik som kortets bild sedan
+  2026-11-20, och ingen ny hämtning. Snurran tonar in först efter 0,25 s
+  (`app/globals.css`), så den blinkar inte under pausen; den syns bara när
+  rutans fil saknas. ☠️ `FORHAND_PAUS_MS` måste vara kortare än snurrans
+  fördröjning, och den globala regeln för minska rörelse stänger av alla
+  animationer: snurran har därför en egen regel som tonar in utan att snurra.
+  ☠️ next/image lägger sin skimmer-bakgrund ovanpå `style`, så ett lager med
+  egen bakgrund måste ha `placeholder="empty"`.
+- **Grannarna direkt, den tryckta bilden först.** Fas 1 startar när den visade
+  bilden är framme (`aktivKlar`), utan Safaris 300 ms. Både grannarna och
+  bulken väntar på den visade bilden, så att en tryckt bild får linan för sig
+  själv: förut tog överföringen av bild 2 på svagt 4G 1,6 s, mot 0,6 s som
+  linan räcker till. En bild som inte gick att hämta (`felade`) räknas som klar,
+  så att den inte stoppar resten.
+- **Täckande PNG som JPEG q85** (`lib/png-jpeg.ts`, `lib/hjalte-loader.ts`).
+  Wix gör en PNG till förlustfri WebP oavsett `q_`, och ingen parameter ändrar
+  det. Som JPEG q85 blir bilderna 147 kB i snitt (−66 %) med samma återgivning
+  som katalogens övriga bilder (40,4 dB mot 39,6 dB), och sida vid sida syns
+  ingen skillnad, inte heller i texten på måttkorten. Gäller galleriet, korten,
+  förhämtningen och sidans tidiga skript, som alla går genom `wixMainLoader`;
+  `tightFillUrl` (flöden, mejl, delningsbilder) är orörd.
+  ☠️ **Wix gör genomskinliga pixlar SVARTA i JPEG**, och ingen parameter ändrar
+  det (prövat bg_, bgc_, b_, c_ m.fl.). Därför gäller bytet bara PNG som står i
+  `lib/png-tackande.ts`: färgtyp 0 eller 2 utan tRNS, läst ur filens huvud av
+  `scripts/png-tackande.mjs`. 1 294 av katalogens 1 296 PNG stod där
+  2026-12-06; en RGBA och en fil som bara heter .png gör det inte. En PNG som
+  laddats upp efter att listan skrevs hämtas som förut, så listan kan bli
+  gammal men aldrig fel. Kör `node scripts/png-tackande.mjs` (läser
+  bildsitemapen på www) när många nya PNG-produkter kommit, och committa
+  listan med annan kod: den bygger.
+- **Kundbilderna skalade hos Wix** (`recensionsbildUrl` i
+  `lib/wix-media-key.ts`, `components/ProductReviews.tsx`): 360 px i rutan
+  (14 kB i median) och 1 400 px i förstoringen (121 kB i median), WebP så att
+  en genomskinlig skärmdump inte blir svart. Nekar Wix en skalning (en av 29
+  gav 400 en gång) visas originalet, och först om även det felar döljs
+  knappen. ☠️ Ett fel som kommer innan sidan hydrerats når aldrig `onError`;
+  sådana bilder läses av en gång när komponenten startat. Utan den
+  avläsningen blev det en tom knapp i det lokala provet.
+
+Mätt mot ett lokalt bygge med provsidor (Chromium som iPhone, svagt 4G och
+processor ÷4), 23 av 23 kontroller: bild 2 syns 0,18–0,20 s efter trycket med
+rutans fil och blir skarp när filen kommer, snurran syns aldrig, rutans fil
+hämtas en gång, grannarna monteras 0,07 s efter hydreringen (www: 0,40 s),
+bild 2:s nya grannar väntar tills den är skarp, PNG-bilderna hämtas som JPEG
+q85 (206 kB för den tyngsta, förut 681 kB), kundbilderna som 360 och 1 400 px,
+och originalet tar över när skalningen nekas, också före hydreringen.
+
 ## Sökningen svarar direkt: bilderna, ordningen och hoppet till sidfoten (Leonard 2026-11-20)
 
 Leonard provade sökläget på sin iPhone samma morgon som det gick ut: "Det blev

@@ -7,6 +7,7 @@ import { ratingSummary } from "../lib/rating";
 import { klamppas, klampenDoljer, visaUtfallningsknapp } from "../lib/review-utfallning";
 import { delaIStycken } from "../lib/stycken";
 import { lasSidan } from "../lib/las-sidan";
+import { FIT_KANT, recensionsbildUrl } from "../lib/wix-media-key";
 import { Stars } from "./stars";
 
 export function ProductReviews({
@@ -33,6 +34,33 @@ export function ProductReviews({
   // renderas <button> med en brusten bild inuti: en tom, klickbar knapp.
   // Precis den symptombilden rapporterades 2026-08-22.
   const [trasigaBilder, setTrasigaBilder] = useState<Set<string>>(() => new Set());
+  // Kundbilderna visas skalade hos Wix (recensionsbildUrl): originalen vägde
+  // 1,1 MB i median för en ruta på 120 px. Nekar Wix en skalning visas
+  // originalet, som förut, och först om även det felar räknas bilden som trasig.
+  const [originalFor, setOriginalFor] = useState<Set<string>>(() => new Set());
+  const rutansBild = (url: string) => (originalFor.has(url) ? url : recensionsbildUrl(url));
+  const bildFelade = (url: string) => {
+    if (!originalFor.has(url) && recensionsbildUrl(url) !== url) setOriginalFor((f) => new Set(f).add(url));
+    else setTrasigaBilder((f) => (f.has(url) ? f : new Set(f).add(url)));
+  };
+  // Förstoringen: samma reserv, för den bild som är öppen.
+  const [storOriginal, setStorOriginal] = useState<string | null>(null);
+  // ☠️ Ett fel som kommer innan sidan hydrerats når aldrig onError: React
+  // kopplar händelsen först vid hydreringen och spelar inte upp den (samma
+  // fälla som galleriets lager, components/gallery.tsx). Mätt 2026-12-06 mot
+  // ett lokalt bygge: en nekad skalning gav då en tom knapp i stället för
+  // originalet. Bilder som redan är trasiga när sidan startat läses därför av
+  // här, en gång.
+  const sektionRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const t = setTimeout(() => {
+      sektionRef.current?.querySelectorAll<HTMLImageElement>("img.rev-photo[data-url]").forEach((im) => {
+        if (im.complete && im.naturalWidth === 0 && im.dataset.url) bildFelade(im.dataset.url);
+      });
+    }, 0);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const close = useCallback(() => setPhoto(null), []);
 
   useEffect(() => {
@@ -55,7 +83,7 @@ export function ProductReviews({
   const summary = ratingSummary(count, average);
 
   return (
-    <section className="sec revsec" id="recensioner">
+    <section className="sec revsec" id="recensioner" ref={sektionRef}>
       <div className="container">
         <div className="sechead">
           <div className="eyebrow">Vad kunderna säger</div>
@@ -137,12 +165,11 @@ export function ProductReviews({
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           className="rev-photo"
-                          src={url}
+                          src={rutansBild(url)}
+                          data-url={url}
                           alt={alt}
                           loading="lazy"
-                          onError={() =>
-                            setTrasigaBilder((f) => (f.has(url) ? f : new Set(f).add(url)))
-                          }
+                          onError={() => bildFelade(url)}
                         />
                       </button>
                       ));
@@ -182,9 +209,12 @@ export function ProductReviews({
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 className="rev-lb-img"
-                src={photo.url}
+                src={storOriginal === photo.url ? photo.url : recensionsbildUrl(photo.url, FIT_KANT)}
                 alt={photo.alt}
                 onClick={(e) => e.stopPropagation()}
+                onError={() => {
+                  if (storOriginal !== photo.url && recensionsbildUrl(photo.url, FIT_KANT) !== photo.url) setStorOriginal(photo.url);
+                }}
               />
             </div>,
             document.body,
