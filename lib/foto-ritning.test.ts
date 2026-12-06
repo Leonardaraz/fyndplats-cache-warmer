@@ -138,13 +138,34 @@ describe("produktsidan: ritningen när den blir ren, annars fotot", () => {
     assert.match(kod, /\.\.\.\(ritning \? \{ ritning \} : \{\}\)/);
   });
 
-  it("figuren ritar banorna i bildens ruta, med jämntjocka streck, och fotot bara utan ritning", () => {
+  it("3D-studion: fotot i lerton under strecken, skuggan bara med ritningen, jämntjocka streck", () => {
     const sektion = las("components", "matt-sektion.tsx");
-    assert.match(sektion, /\{!r && \(\s*<div\s+className="pmf-bild"/);
+    // Fotot ritas alltid; med en ritning får figuren pmf-ritad och fotot lertonen ur CSS.
+    assert.match(sektion, /<div\s+className="pmf-bild"/);
+    assert.doesNotMatch(sektion, /\{!r && \(\s*<div\s+className="pmf-bild"/);
+    assert.match(sektion, /\{r && \(\s*<>\s*<defs>\s*<radialGradient id="pmf-skugga">/);
     assert.match(sektion, /translate\(\$\{bild\.x\} \$\{bild\.y\}\) scale\(\$\{skala\(bild\.w, r\.w\)\} \$\{skala\(bild\.h, r\.h\)\}\)/);
     assert.match(sektion, /className="pmf-kontur" d=\{r\.kontur\} vectorEffect="non-scaling-stroke"/);
     const css = las("app", "globals.css");
+    assert.match(css, /\.pmf-ritad \.pmf-bild img\{filter:grayscale\(1\) contrast\(\.3\) brightness\(1\.57\)\}/);
+    // ☠️ Inget blandningsläge och ingen tonad botten: vit bakgrund bakom varje produktbild (lib/vit-platta.test.ts).
+    assert.doesNotMatch(css, /\.pmf-[a-z]+[^{}]*\{[^}]*(mix-blend-mode|radial-gradient)/);
     assert.match(css, /\.pmf-kontur,\.pmf-inre\{fill:none;vector-effect:non-scaling-stroke;/);
     assert.match(css, /\.pmf-kontur\{stroke:var\(--ink\);/);
+  });
+
+  it("lertonen: svart blir mellangrått, och fotots botten blir vit (contrast .3, brightness 1.57)", () => {
+    const ton = (v: number) => Math.min(1, ((v - 0.5) * 0.3 + 0.5) * 1.57);
+    assert.ok(Math.abs(ton(0) - 0.55) < 0.01);
+    assert.ok(ton(0.5) > 0.75 && ton(0.5) < 0.8);
+    for (const v of [0.957, 0.97, 1]) assert.equal(ton(v), 1, `${v} blir vitt`);
+    assert.ok(ton(0.95) < 1, "0,95 är fortfarande en ton");
+  });
+
+  it("måttlinjerna: hjälplinjer, linjer, fyra pilar och två etiketter, både med ritning och med foto", () => {
+    const sektion = las("components", "matt-sektion.tsx");
+    for (const klass of ["pmf-hjalp", "pmf-linje", "pmf-pil"]) assert.match(sektion, new RegExp(`<path\\s+className="${klass}"`));
+    assert.equal((sektion.match(/className="pmf-lapp"/g) ?? []).length, 2);
+    assert.equal((sektion.match(/\bpil\(/g) ?? []).length, 4, "fyra pilar");
   });
 });

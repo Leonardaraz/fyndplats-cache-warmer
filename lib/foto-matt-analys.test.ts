@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
-import { analysera, dugerForLinjer, FLERA_I_NAMNET, mattRitning, PROPORTION, type Ram } from "./foto-matt-analys.ts";
+import { analysera, dugerForLinjer, ETIKETT, etikettBredd, FLERA_I_NAMNET, mattRitning, PROPORTION, type Ram } from "./foto-matt-analys.ts";
 
 const las = (...delar: string[]) => readFileSync(join(import.meta.dirname, "..", ...delar), "utf8");
 
@@ -157,6 +157,27 @@ describe("ritningen: linjerna runt varan, allt inne i figuren", () => {
     assert.deepEqual(r.bild, { x: 0, y: 0, w: 125, h: 250 });
     assert.ok(r.vagrat.y > ram.b * 250 && r.lodrat.x < ram.l * 125);
     inne(r);
+  });
+
+  it("etiketternas kapslar ryms i figuren, för korta och långa mått", () => {
+    for (const [format, ram] of [
+      [1, { l: 0.12, r: 0.88, t: 0.12, b: 0.88 }],
+      [1, { l: 0, r: 1, t: 0, b: 1 }],
+      [0.5, { l: 0.2, r: 0.7, t: 0.15, b: 0.8 }],
+      [1.6, { l: 0.47, r: 0.53, t: 0.05, b: 0.95 }],
+    ] as [number, Ram][]) {
+      for (const [v, l] of [["9 cm", "5 cm"], ["100 cm", "40,5 cm"], ["40,5–54,5 cm", "100–107,5 cm"]]) {
+        const r = mattRitning(format, ram, v, l);
+        const { ruta } = r;
+        const iX = (x: number) => x >= ruta.x - 0.05 && x <= ruta.x + ruta.w + 0.05;
+        const iY = (y: number) => y >= ruta.y - 0.05 && y <= ruta.y + ruta.h + 0.05;
+        const mx = (r.vagrat.x1 + r.vagrat.x2) / 2;
+        const my = (r.lodrat.y1 + r.lodrat.y2) / 2;
+        const h = ETIKETT.hojd / 2;
+        assert.ok(iX(mx - etikettBredd(v) / 2) && iX(mx + etikettBredd(v) / 2) && iY(r.vagrat.y - h) && iY(r.vagrat.y + h), `vågrät ${v}`);
+        assert.ok(iX(r.lodrat.x - h) && iX(r.lodrat.x + h) && iY(my - etikettBredd(l) / 2) && iY(my + etikettBredd(l) / 2), `lodrät ${l}`);
+      }
+    }
   });
 
   it("en lång etikett på en smal vara ryms också", () => {

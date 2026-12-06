@@ -6471,6 +6471,19 @@ hamnar likadant: konturen i `--ink` 1,25 px, de inre linjerna i `--soft`
 0,75 px, jämntjocka (`vector-effect: non-scaling-stroke`). Banorna är 2–10 kB
 per vara. Svaret sparas per bildnyckel (högst 500).
 
+**3D-studion** (Leonard valde den av tre stilprov samma kväll: "Dom i mitten va
+bäst"). Med en ritning ligger varans eget foto i ljus lerton under strecken
+(`filter: grayscale(1) contrast(.3) brightness(1.57)`: svart blir 0,55, allt
+från 0,957 och uppåt blir vitt), med en mjuk skugga under varan. Konturen är
+1 px `--ink` (85 %), de inre linjerna 0,6 px `--soft`. Måttlinjerna är som på en
+måttritning, också på fotot i färg när ritningen blir rörig: hjälplinjer från
+varans kanter, pilar i ändarna och måttet i en vit etikett (`ETIKETT` i
+`lib/foto-matt-analys.ts`, smalare än platsen layouten håller åt texten). ☠️
+Stilprovet hade en tonad studiobakgrund och `mix-blend-mode: multiply` på
+fotot. Det fälldes av `lib/vit-platta.test.ts` (vit bakgrund bakom varje
+produktbild, Leonard 2026-11-25), så rutan är vit och fotots botten blir vit av
+lertonen.
+
 ☠️ En rörig ritning är sämre än fotot. Mätt på de 25 varor som fick linjer: 18
 blev rena ritningar, sju blev röriga (blommor i två odlingslådor, kläder och
 korgar på klädstället, skor på skobänken, växthusets plast,
@@ -6478,7 +6491,7 @@ grönsaksskärarens delar och trädgårdsskåpets spjälor). De känns igen på
 antalet kedjor: de röriga hade 23–155 korta kedjor (under 20 px) eller 129
 kedjor och fler, de rena högst 12 korta och 58 kedjor. Spärren (`RORIG`) går
 vid 20 korta eller 100 kedjor (eller 4 000 punkter), och då visar figuren
-fotot med linjer som förut. Går 400 px-kopian inte att hämta visas också
+fotot i färg med måttlinjerna. Går 400 px-kopian inte att hämta visas också
 fotot. ☠️ Krämvit lack på vit botten: ljusa ytor inne i byrån räknades först
 som botten, och konturen ritade fläckar över lådorna. En ljus yta som inte
 når bildens kant är bara botten om den i snitt är kritvit (minsta kanalen
