@@ -9,8 +9,13 @@
 // Defensiv som getBlurDataURL (lib/lqip.ts): kort timeout, och ett fel ger
 // null, vilket betyder tabellen utan bild. Svaret sparas per bildnyckel i en
 // begränsad karta mellan anropen; ett misslyckat svar sparas inte.
+//
+// Klarar bilden spärrarna hämtas en större kopia (400 px) och ritas som streck
+// (lib/foto-ritning.ts, Leonard 2026-12-06: "mer som i ritnings"). Blir
+// ritningen rörig, eller går kopian inte att hämta, visar figuren fotot.
 
 import { analysera, dugerForLinjer, FLERA_I_NAMNET, type Analys, type Ram } from "./foto-matt-analys";
+import { linjeritning, type Linjeritning } from "./foto-ritning";
 import type { MattUppgifter } from "./spec-facets";
 import { wixMediaKey } from "./wix-media-key";
 
@@ -21,25 +26,43 @@ export type MattFoto = {
   format: number;
   /** Varans ram i andelar (0–1) av bildens bredd och höjd. */
   ram: Ram;
+  /** Bilden ritad som streck; saknas när figuren ska visa fotot. */
+  ritning?: Linjeritning;
 };
 
 const KOPIA = 120;
+/** Ritningens kopia: spärren mot röriga ritningar (RORIG) är mätt i den här storleken. */
+const RITKOPIA = 400;
 const TIMEOUT_MS = 2000;
 const MAX_SPARADE = 5000;
+const MAX_RITNINGAR = 500;
 const sparade = new Map<string, { analys: Analys; w: number; h: number }>();
+/** Ritningar per bildnyckel; null betyder rörig (fotot), och sparas också. */
+const ritningar = new Map<string, Linjeritning | null>();
 
-async function lasBild(nyckel: string): Promise<{ analys: Analys; w: number; h: number } | null> {
-  const sparad = sparade.get(nyckel);
-  if (sparad) return sparad;
+async function hamta(nyckel: string, storlek: number): Promise<Buffer | null> {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
   try {
     const res = await fetch(
-      `https://static.wixstatic.com/media/${nyckel}/v1/fit/w_${KOPIA},h_${KOPIA}/file.png`,
+      `https://static.wixstatic.com/media/${nyckel}/v1/fit/w_${storlek},h_${storlek}/file.png`,
       { signal: ctrl.signal },
     );
     if (!res.ok) return null;
-    const buf = Buffer.from(await res.arrayBuffer());
+    return Buffer.from(await res.arrayBuffer());
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+async function lasBild(nyckel: string): Promise<{ analys: Analys; w: number; h: number } | null> {
+  const sparad = sparade.get(nyckel);
+  if (sparad) return sparad;
+  try {
+    const buf = await hamta(nyckel, KOPIA);
+    if (!buf) return null;
     const { default: sharp } = await import("sharp");
     const { data, info } = await sharp(buf).raw().toBuffer({ resolveWithObject: true });
     const ut = { analys: analysera(data, info.width, info.height, info.channels), w: info.width, h: info.height };
@@ -48,8 +71,23 @@ async function lasBild(nyckel: string): Promise<{ analys: Analys; w: number; h: 
     return ut;
   } catch {
     return null;
-  } finally {
-    clearTimeout(t);
+  }
+}
+
+async function lasRitning(nyckel: string): Promise<Linjeritning | null> {
+  const sparad = ritningar.get(nyckel);
+  if (sparad !== undefined) return sparad;
+  try {
+    const buf = await hamta(nyckel, RITKOPIA);
+    if (!buf) return null;
+    const { default: sharp } = await import("sharp");
+    const { data, info } = await sharp(buf).flatten({ background: "#ffffff" }).raw().toBuffer({ resolveWithObject: true });
+    const ut = linjeritning(data, info.width, info.height, info.channels);
+    if (ritningar.size >= MAX_RITNINGAR) ritningar.clear();
+    ritningar.set(nyckel, ut);
+    return ut;
+  } catch {
+    return null;
   }
 }
 
@@ -66,9 +104,11 @@ export async function mattFoto(namn: string, bild: string | undefined, skiss: Ma
   const ram = last?.analys.ram;
   if (!last || !ram || !dugerForLinjer(last.analys, last.w, last.h, skiss.forsta.cm, skiss.hojd.cm)) return null;
   const { w, h } = last;
+  const ritning = await lasRitning(nyckel);
   return {
     src: `https://static.wixstatic.com/media/${nyckel}/v1/fit/w_640,h_640,q_80/file.webp`,
     format: w / h,
     ram: { l: ram.l / w, r: (ram.r + 1) / w, t: ram.t / h, b: (ram.b + 1) / h },
+    ...(ritning ? { ritning } : {}),
   };
 }

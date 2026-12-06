@@ -6459,6 +6459,33 @@ och 3 har inga mått.
 Bilden är ofta tagen snett, så linjerna visar ungefär var måtten går; talen
 är varans egna. Figuren upprepar tabellen och är `aria-hidden`.
 
+**Bilden som ritning** (Leonard samma kväll, med ett foto av en skiss: "Går det
+att göra så den där bilden med mått blir huvudbilden men mer som i
+ritnings"). När huvudbilden klarat spärrarna ovan hämtar servern en 400 px PNG
+av samma fil och ritar den som streck (`lib/foto-ritning.ts`, ren modul):
+konturen är gränsen mellan vit botten och varan (marching squares på en lätt
+suddad mask) och de inre linjerna är Canny-kanter i ljusheten inne i varan;
+båda förenklas till raka sträckor och skickas som SVG-banor i varans egna
+bildpunkter. Figuren lägger banorna där fotot skulle ha legat, så måttlinjerna
+hamnar likadant: konturen i `--ink` 1,25 px, de inre linjerna i `--soft`
+0,75 px, jämntjocka (`vector-effect: non-scaling-stroke`). Banorna är 2–10 kB
+per vara. Svaret sparas per bildnyckel (högst 500).
+
+☠️ En rörig ritning är sämre än fotot. Mätt på de 25 varor som fick linjer: 18
+blev rena ritningar, sju blev röriga (blommor i två odlingslådor, kläder och
+korgar på klädstället, skor på skobänken, växthusets plast,
+grönsaksskärarens delar och trädgårdsskåpets spjälor). De känns igen på
+antalet kedjor: de röriga hade 23–155 korta kedjor (under 20 px) eller 129
+kedjor och fler, de rena högst 12 korta och 58 kedjor. Spärren (`RORIG`) går
+vid 20 korta eller 100 kedjor (eller 4 000 punkter), och då visar figuren
+fotot med linjer som förut. Går 400 px-kopian inte att hämta visas också
+fotot. ☠️ Krämvit lack på vit botten: ljusa ytor inne i byrån räknades först
+som botten, och konturen ritade fläckar över lådorna. En ljus yta som inte
+når bildens kant är bara botten om den i snitt är kritvit (minsta kanalen
+minst 251), som öppningarna i en ram; annars hör den till varan. ☠️ Ett snett
+ben som bara är en bildpunkt brett försvann med suddningen 0,8 och nivån 0,5;
+nu 0,6 och 0,35.
+
 Sidfoten (`components/site.tsx`), bara upp till 760 px: loggan och raden om
 butiken, betyget och Följ oss på samma rad, fyra stora hjälpknappar (Spåra
 paket, Returer & ångerrätt, Kontakta oss, Vanliga frågor), Handla och Mer
@@ -6469,7 +6496,8 @@ fyra dubbletterna i spalten. 960 px hög vid 390 px mot 1 068 px förut.
 ☠️ `.container` ger sidmarginalen med padding: en regel på `.fgrid` som sätter
 `padding: X 0` tar bort den. Använd `var(--sidkant)`.
 
-Prov: `lib/produktsida-sidfot.test.ts` och `lib/foto-matt-analys.test.ts`.
+Prov: `lib/produktsida-sidfot.test.ts`, `lib/foto-matt-analys.test.ts` och
+`lib/foto-ritning.test.ts`.
 
 **Efter "Nästa" stod bilden bakom sidhuvudet** (Leonard samma kväll: "inte lika
 centrerat på första bilden som förut"). Ett tryck på en produkt rullar sidan så

@@ -183,7 +183,7 @@ describe("produktsidan: bara huvudbilden, samtidigt som bluren", () => {
 
   it("figuren upprepar tabellen och döljs för skärmläsare; lådskissen är borta", () => {
     const sektion = las("components", "matt-sektion.tsx");
-    assert.match(sektion, /<figure className="pdp-matt-foto" aria-hidden="true">/);
+    assert.match(sektion, /<figure className=\{r \? "pdp-matt-foto pmf-ritad" : "pdp-matt-foto"\} aria-hidden="true">/);
     assert.match(sektion, /\{s && foto && <MattBild/);
     assert.doesNotMatch(sektion, /ms-topp|ms-fram|ms-sida/);
     assert.doesNotMatch(las("app", "globals.css"), /pdp-matt-skiss/);
