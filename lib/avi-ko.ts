@@ -202,6 +202,12 @@ export function svenskDag(nuMs: number): string {
   return `${del.year}-${del.month}-${del.day}`;
 }
 
+/** Dag och månad i Sverige, "4 december", för en tidpunkt i ms (påminnelsen i lib/delivery-notify). */
+export function dagOchManad(ms: number): string {
+  const [, man, dag] = svenskDag(ms).split("-").map(Number);
+  return `${dag} ${MANADER[man - 1]}`;
+}
+
 export type SistaHamtdag =
   | { lage: "saknas" }
   | { lage: "ok"; datum: string; text: string }

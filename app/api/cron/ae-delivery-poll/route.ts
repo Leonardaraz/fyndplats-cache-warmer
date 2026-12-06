@@ -38,26 +38,63 @@
 // (väntaPåGls). Svarar GLS att numret är okänt gäller AliExpress direkt:
 // numret behöver inte vara GLS.
 //
+// ☠️ 17TRACK FÖR PAKET UTAN ANNAN KÄLLA (2026-12-05). Pushen kommer bara när
+// 17TRACK:s status ändras, och ett DPD-paket hos ett ombud står kvar på
+// OutForDelivery, också sedan kunden hämtat det: 10258 fick bara "på väg" och
+// låg hos ombudet i en vecka. Pollen läser därför 17TRACK själv (lib/track17-las,
+// bara läsning, ingen registrering) för paket som varken AliExpress eller GLS
+// känner, och samma beslut som pushen avgör: sista ledets texter, kan hämtas
+// bara med en ombudsrad, hämtat blir levererat.
+//
+// ☠️ LEVERERAT EFTER "KAN HÄMTAS" KRÄVER HÄMTNING (10299, 2026-12-04): kunden
+// fick "kan hämtas" via 17TRACK och "levererat" från pollen 44 minuter senare,
+// på AliExpress "delivered". Står raden på "kan hämtas" går levererat bara med
+// en hämtat-rad eller en händelse nyare än första beskedet
+// (levereratUtanHamtning).
+//
+// PÅMINNELSEN (2026-12-05): ligger paketet kvar hos ombudet fyra dygn efter
+// första "kan hämtas" får kunden en påminnelse, en per order, och efter sex
+// dygn får Leonard ett larm. Påminnelsen går bara när källan just nu säger att
+// paketet ligger hos ombudet, och bara när växeln står på "pa"
+// (lib/leveranspaminnelse). Annars loggas den torrt.
+//
 // Auth: Vercel Cron skickar "Authorization: Bearer $CRON_SECRET". Saknas
 // CRON_SECRET i miljön släpper vi igenom (samma mönster som övriga cron-routes).
 
 import { NextResponse } from "next/server";
-import { sparning } from "@/lib/wix-lager";
+import { fraga, K, sparning } from "@/lib/wix-lager";
 import { fetchAliExpressEvents } from "@/lib/ae-source";
-import { sendDeliveryNotification } from "@/lib/delivery-notify";
+import { dagOchManad, sistaHamtdag } from "@/lib/avi-ko";
+import { maskCarrier } from "@/lib/carrier-mask";
+import { claimDeliveryNotification } from "@/lib/delivery-dedup";
+import { beslutsrad, hosOmbudetSedan, sendDeliveryNotification } from "@/lib/delivery-notify";
 import { ordrarAttSvepa } from "@/lib/delivery-order";
 import { fetchGlsStatus } from "@/lib/gls-source";
 import { GLS_INGET_SVAR, liknarGlsNummer } from "@/lib/gls-track";
 import { larmaLeverans } from "@/lib/leveranslarm";
+import { paminnelseVaxel } from "@/lib/leveranspaminnelse";
+import { lasSparInfo } from "@/lib/track17-las";
 import {
+  OMBUDSLARM,
+  PAMINNELSE,
   POLL_MAX_PER_KÖRNING,
   POLL_MAX_ÅLDER_DAGAR,
   POLL_PAUS_MS,
   POLL_STATUSAR,
+  gammalLeverans,
   leveransBeslut,
+  levereratUtanHamtning,
   mappningsStatus,
+  nyastTid,
+  ombudsRad,
+  orderNyckel,
+  paminnelseLage,
+  sistaLedetsHandelser,
   skaSkrivaStatus,
+  stoppSkal,
+  texterAv,
   väntaPåGls,
+  type LeveransBeslut,
 } from "@/lib/delivery-status";
 
 export const runtime = "nodejs";
@@ -83,6 +120,69 @@ interface MappingRad {
 }
 
 const paus = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** Sista hämtdagen ur avikön (FyndplatsAvier) för numret, färdig text, när den finns och inte har passerat. */
+async function sistaHamtdagFor(trackingNumber: string, nuMs: number): Promise<string | undefined> {
+  try {
+    const rader = await fraga(K.avier, { filter: { trackingNumber }, limit: 5 });
+    for (const rad of rader) {
+      const sista = sistaHamtdag(rad.lastPickupDate, nuMs);
+      if (sista.lage === "ok") return sista.text;
+    }
+  } catch (err) {
+    console.warn("[ae-delivery-poll] kunde inte läsa avikön", err instanceof Error ? err.message : err);
+  }
+  return undefined;
+}
+
+/**
+ * Påminnelsen och larmet för ett paket som källan just nu säger ligger hos
+ * ombudet (se huvudet). Räknas från första "kan hämtas"-beskedet. Påminnelsen
+ * går en gång per order, och bara när växeln står på "pa"; annars loggas den
+ * torrt, också det en gång per order. Larmet går en gång per paket.
+ */
+async function paminnOmOmbudet(
+  rad: MappingRad,
+  rawCarrier: string | undefined,
+  kalla: string,
+  nuMs: number,
+  vaxel: "torr" | "pa",
+  rakna: { skickade: number; torra: number; larm: number },
+): Promise<void> {
+  const sedan = await hosOmbudetSedan(rad.tracking_number);
+  const lage = paminnelseLage(sedan, nuMs);
+  if (!lage.paminnelse || sedan === null) return;
+  const order = rad.order_id ? `order ${rad.order_id}` : "utan order";
+  if (lage.larm) {
+    const larmat = await larmaLeverans({
+      trackingNumber: rad.tracking_number,
+      orderId: rad.order_id,
+      lage: OMBUDSLARM,
+      transportor: rawCarrier,
+      detalj: `Hos ombudet sedan ${dagOchManad(sedan)} (första "kan hämtas", ${kalla}). Påminnelsen till kunden: ${vaxel === "pa" ? "på" : "torr, inte skickad"}.`,
+    });
+    if (larmat) rakna.larm++;
+  }
+  const sistaDag = await sistaHamtdagFor(rad.tracking_number, nuMs);
+  const nyckel = rad.order_id ? orderNyckel(rad.order_id) : rad.tracking_number;
+  if (vaxel !== "pa") {
+    if (await claimDeliveryNotification(nyckel, `${PAMINNELSE}_torr`, "ae-poll", null)) {
+      rakna.torra++;
+      console.log(`[ae-delivery-poll] påminnelse (torr): ${rad.tracking_number} → ${order}, hos ombudet sedan ${dagOchManad(sedan)}${sistaDag ? `, sista hämtdag ${sistaDag}` : ""}`);
+    }
+    return;
+  }
+  const utfall = await sendDeliveryNotification({
+    trackingNumber: rad.tracking_number,
+    mottagare: rad,
+    status: "pickup_reminder",
+    rawCarrier,
+    channel: "ae-poll",
+    logg: "[ae-delivery-poll]",
+    paminnelse: { sedanMs: sedan, sistaHamtdag: sistaDag },
+  });
+  if (utfall.sent) rakna.skickade++;
+}
 
 export async function GET(request: Request) {
   if (!isAuthorised(request)) {
@@ -122,9 +222,21 @@ export async function GET(request: Request) {
     väntarPåÖvrigaPaket: 0,
     /** Levererat eller kan hämtas som väntar för att GLS inte svarade (väntaPåGls). */
     väntarPåGls: 0,
+    /** Paket som bara 17TRACK kände (lib/track17-las). */
+    via17track: 0,
+    /** Levererat som väntar på bevis för hämtningen (levereratUtanHamtning). */
+    väntarPåHämtning: 0,
+    /** Gamla levererat ur 17TRACK-läsningen: raden levererad, inget mejl (gammalLeverans). */
+    gamlaLeveranser: 0,
+    påminnelser: { skickade: 0, torra: 0, larm: 0 },
     ordrar: { granskade: 0, skickade: [] as string[], väntar: 0, misslyckade: [] as Array<{ order: string; reason: string }> },
     avbrutenAvTid: false,
   };
+
+  // 17TRACK:s läge för hela urvalet i ett eller två anrop. Används bara för
+  // paket som varken AliExpress eller GLS känner (se huvudet).
+  const sparInfo = await lasSparInfo(rader.map((r) => r.tracking_number));
+  const vaxel = await paminnelseVaxel();
 
   for (const rad of rader) {
     if (Date.now() - start > TIDSBUDGET_MS) {
@@ -138,23 +250,119 @@ export async function GET(request: Request) {
     // känner numret, GLS_INGET_SVAR när GLS inte svarade alls.
     const glsSvar = liknarGlsNummer(rad.tracking_number) ? await fetchGlsStatus(rad.tracking_number) : null;
     const gls = glsSvar === GLS_INGET_SVAR ? null : glsSvar;
-    if (!ae && !gls) {
+    const t17 = !ae && !gls ? sparInfo.get(rad.tracking_number.trim().toUpperCase()) ?? null : null;
+    if (!ae && !gls && !t17) {
       summering.utanKälla++;
       await paus(POLL_PAUS_MS);
       continue;
     }
 
-    const rawCarrier = gls ? "GLS" : ae?.carrier;
-    const beslut = leveransBeslut({ status: gls ?? ae?.status, transportor: rawCarrier });
+    // Källan och dess underlag. GLS egen status och AliExpress härledda status
+    // är transportörens egna (egenOmbudsstatus). 17TRACK:s är en tolkning, och
+    // där krävs sista ledets ombudsrad för "kan hämtas".
+    const nu = Date.now();
+    let kalla: "GLS" | "AliExpress" | "17TRACK";
+    let rawCarrier: string | undefined;
+    let status: string | undefined;
+    let subStatus: string | undefined;
+    let texter: string[] = [];
+    let handelseTid: number | null;
+    if (gls) {
+      kalla = "GLS";
+      rawCarrier = "GLS";
+      status = gls;
+      handelseTid = nyastTid(ae?.events.map((e) => e.time) ?? []);
+    } else if (ae) {
+      kalla = "AliExpress";
+      rawCarrier = ae.carrier;
+      status = ae.status;
+      texter = ae.texter;
+      handelseTid = nyastTid(ae.events.map((e) => e.time));
+    } else {
+      kalla = "17TRACK";
+      summering.via17track++;
+      const handelser = sistaLedetsHandelser(t17?.latest_event, t17?.tracking?.providers);
+      rawCarrier = t17?.tracking?.providers?.[0]?.provider?.name;
+      status = t17?.latest_status?.status;
+      subStatus = t17?.latest_status?.sub_status;
+      texter = texterAv(handelser);
+      handelseTid = nyastTid(handelser.map((e) => e.time_utc ?? e.time_iso));
+    }
+    const transportor = kalla === "17TRACK" ? maskCarrier(rawCarrier) : rawCarrier;
+    let beslut: LeveransBeslut = leveransBeslut({
+      status,
+      subStatus,
+      texterNyastForst: texter,
+      transportor,
+      egenOmbudsstatus: kalla !== "17TRACK",
+      handelseTid,
+      nu,
+    });
+    let skal = stoppSkal({ status, beslut, transportor, handelseTid, nu });
+    const ombud = ombudsRad(texter);
 
     // GLS svarade inte: levererat och kan hämtas väntar till nästa körning, så
     // att AliExpress "Package delivered." inte blir fel mejl om ett paket hos
     // ombudet (se huvudet). Raden står kvar i urvalet.
-    if (glsSvar === GLS_INGET_SVAR && väntaPåGls(beslut, ae?.events.map((e) => e.time) ?? [], Date.now())) {
+    if (glsSvar === GLS_INGET_SVAR && väntaPåGls(beslut, ae?.events.map((e) => e.time) ?? [], nu)) {
       summering.väntarPåGls++;
       await paus(POLL_PAUS_MS);
       continue;
     }
+
+    // ☠️ Levererat efter "kan hämtas" kräver hämtning (10299, se huvudet). GLS
+    // egen status skiljer redan ombudet från levererat och gäller som den är.
+    if (
+      !gls
+      && beslut.typ === "mejl"
+      && beslut.status === "delivered"
+      && rad.status === "available_for_pickup"
+      && levereratUtanHamtning({
+        beslut,
+        mappningsStatus: rad.status,
+        ombud: ombud.lage,
+        hosOmbudetSedanMs: await hosOmbudetSedan(rad.tracking_number),
+        handelseTidMs: handelseTid,
+        nuMs: nu,
+      })
+    ) {
+      beslut = { typ: "inget" };
+      skal = "levererat utan bevis för hämtning, raden står på kan hämtas";
+      summering.väntarPåHämtning++;
+    }
+
+    // ☠️ Ett gammalt levererat ur 17TRACK-läsningen: raden blir levererad, men
+    // inget mejl (GAMMAL_LEVERANS_DAGAR). Pushen hade kommit när det hände.
+    if (kalla === "17TRACK" && gammalLeverans(beslut, handelseTid, nu)) {
+      beslut = { typ: "inget" };
+      skal = "levererat för mer än tre dygn sedan, raden blir levererad utan mejl";
+      summering.gamlaLeveranser++;
+      if (!dryRun) {
+        try {
+          await sparning.sattStatus(rad.tracking_number, "delivered");
+        } catch (err) {
+          console.error(`[ae-delivery-poll] statusskrivning ${rad.tracking_number} misslyckades`, err);
+        }
+      }
+    }
+
+    const sistaBiten = status === "Delivered" || status === "OutForDelivery" || status === "AvailableForPickup" || status === "DeliveryFailure";
+    if (beslut.typ === "mejl" && beslut.status === rad.status) skal = "samma läge som förut, inget nytt mejl";
+    if (sistaBiten || beslut.typ !== "inget") {
+      console.log(beslutsrad({
+        logg: "[ae-delivery-poll]",
+        trackingNumber: rad.tracking_number,
+        orderId: rad.order_id,
+        kalla,
+        status,
+        subStatus,
+        sistaLed: rawCarrier,
+        beslut,
+        ombud,
+        skal,
+      }));
+    }
+
     if (beslut.typ === "larm" && !dryRun) {
       await larmaLeverans({ trackingNumber: rad.tracking_number, orderId: rad.order_id, lage: beslut.lage, transportor: rawCarrier });
       // Paketet är på väg tillbaka eller borta: lämna urvalet. Urvalet tar de
@@ -166,32 +374,37 @@ export async function GET(request: Request) {
         console.error(`[ae-delivery-poll] statusskrivning ${rad.tracking_number} misslyckades`, err);
       }
     }
-    const status = beslut.typ === "mejl" ? beslut.status : null;
-    if (!status || status === rad.status) {
+    const mejlStatus = beslut.typ === "mejl" ? beslut.status : null;
+    if (!mejlStatus || mejlStatus === rad.status) {
       // Inget att mejla, eller redan på den status vi skulle mejla om
       // (out_for_delivery igen). Delivered efter out_for_delivery går vidare.
+      // Ligger paketet fortfarande hos ombudet prövas påminnelsen.
+      if (mejlStatus === "available_for_pickup" && rad.status === "available_for_pickup" && !dryRun) {
+        await paminnOmOmbudet(rad, rawCarrier, kalla, nu, vaxel, summering.påminnelser);
+      }
       summering.iTransit++;
       await paus(POLL_PAUS_MS);
       continue;
     }
 
     if (dryRun) {
-      summering.skickade.push({ tn: rad.tracking_number, status: `${status} (torr)` });
+      summering.skickade.push({ tn: rad.tracking_number, status: `${mejlStatus} (torr)` });
       await paus(POLL_PAUS_MS);
       continue;
     }
 
+    const channel = kalla === "17TRACK" ? "track17-poll" : "ae-poll";
     const utfall = await sendDeliveryNotification({
       trackingNumber: rad.tracking_number,
       mottagare: rad,
-      status,
+      status: mejlStatus,
       rawCarrier,
-      channel: "ae-poll",
+      channel,
       logg: "[ae-delivery-poll]",
     });
     // Larmet från kanalen som vann anspråket (se webhooken): förloraren vet inte
     // om kunden fick mejlet.
-    if (status === "delivery_failed" && (utfall.sent || utfall.reason !== "duplicate_suppressed")) {
+    if (mejlStatus === "delivery_failed" && (utfall.sent || utfall.reason !== "duplicate_suppressed")) {
       await larmaLeverans({
         trackingNumber: rad.tracking_number,
         orderId: rad.order_id,
@@ -201,7 +414,7 @@ export async function GET(request: Request) {
       });
     }
 
-    if (utfall.sent) summering.skickade.push({ tn: rad.tracking_number, status });
+    if (utfall.sent) summering.skickade.push({ tn: rad.tracking_number, status: mejlStatus });
     else if (utfall.reason === "duplicate_suppressed") summering.dubbletter++;
     else if (utfall.reason === "vantar_pa_ovriga_paket") summering.väntarPåÖvrigaPaket++;
     else summering.misslyckade.push({ tn: rad.tracking_number, reason: utfall.reason });
@@ -211,7 +424,7 @@ export async function GET(request: Request) {
     // fått mejlet — pollen ÄR återförsöket. Se lib/delivery-status.
     if (skaSkrivaStatus(utfall)) {
       try {
-        await sparning.sattStatus(rad.tracking_number, mappningsStatus(beslut, null) ?? status);
+        await sparning.sattStatus(rad.tracking_number, mappningsStatus(beslut, null) ?? mejlStatus);
       } catch (err) {
         console.error(`[ae-delivery-poll] statusskrivning ${rad.tracking_number} misslyckades`, err);
       }
@@ -255,7 +468,8 @@ export async function GET(request: Request) {
     `[ae-delivery-poll] ${summering.granskade} granskade, ${summering.skickade.length} skickade, `
       + `${summering.dubbletter} dubbletter, ${summering.misslyckade.length} misslyckade, `
       + `${summering.utanKälla} utan källa, ${summering.väntarPåÖvrigaPaket} väntar på övriga paket, `
-      + `${summering.väntarPåGls} väntar på GLS; `
+      + `${summering.väntarPåGls} väntar på GLS, ${summering.via17track} via 17TRACK, ${summering.väntarPåHämtning} väntar på hämtning, ${summering.gamlaLeveranser} gamla levererat utan mejl; `
+      + `påminnelser: ${summering.påminnelser.skickade} skickade, ${summering.påminnelser.torra} torra, ${summering.påminnelser.larm} larm; `
       + `ordrar: ${summering.ordrar.granskade} granskade, ${summering.ordrar.skickade.length} skickade, `
       + `${summering.ordrar.väntar} väntar, ${summering.ordrar.misslyckade.length} misslyckade${dryRun ? " (torr)" : ""}${summering.avbrutenAvTid ? " — AVBRUTEN AV TID" : ""}`,
   );

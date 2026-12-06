@@ -402,7 +402,7 @@ test("avimejlet: kort ämne, en knapp och transportören en gång (emails/delive
   const mall = readFileSync(new URL("../emails/delivery-notification.tsx", import.meta.url), "utf8");
   assert.match(mall, /return pickupCode \? `Ditt paket kan hämtas – kod \$\{pickupCode\}` : "Ditt paket kan hämtas";/);
   // Avin, och sedan 2026-12-03 den misslyckade leveransen, med en länk: en knapp som säger vems sida den öppnar.
-  assert.match(mall, /const knappHosBudet = \(arAvi \|\| status === "delivery_failed"\) && Boolean\(pickupUrl\);/);
+  assert.match(mall, /const knappHosBudet = \(arAvi \|\| arPaminnelse \|\| status === "delivery_failed"\) && Boolean\(pickupUrl\);/);
   assert.match(mall, /\{knappHosBudet \? `Visa hos \$\{lankensBud \?\? "transportören"\}` : "Hämta ditt paket"\}/);
   // Ingen Spåra-knapp då, och transportören under knappen bara när knappen inte redan säger vem.
   assert.match(mall, /\{trackingUrl && !knappHosBudet \? \(/);
@@ -426,7 +426,7 @@ test("☠️ kan hämtas utan kod och misslyckad leverans: budets sida, rätt kr
   assert.doesNotMatch(mall, /kod(?:en)? (?:syns|står) (?:också )?hos DSV/);
   // Den misslyckade leveransen pekar på knappen den har.
   assert.match(mall, /const sePaketet = sidansBud \? `Hos \$\{sidansBud\} ser du vad som händer nu\.` : "Följ paketet här nedanför för att se vad som händer nu\.";/);
-  assert.match(mall, /const body = statusBody\(status, pickupLocation, ombudsbud, trackingNumber, lankensBud\);/);
+  assert.match(mall, /const body = statusBody\(status, pickupLocation, ombudsbud, trackingNumber, lankensBud, idag, hosOmbudetSedan, arPaminnelse \? pickupDeadline : undefined\);/);
 
   const notis = readFileSync(new URL("./delivery-notify.ts", import.meta.url), "utf8");
   // Knappen byggs ur budet, och DSV-numret ur GLS-uppslaget, före dedup-anspråket.

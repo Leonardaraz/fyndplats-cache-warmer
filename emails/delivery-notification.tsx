@@ -32,7 +32,8 @@ export type DeliveryStatus =
   | "delivered"
   | "in_transit"
   | "exception"
-  | "delivery_failed";
+  | "delivery_failed"
+  | "pickup_reminder";
 
 export interface DeliveryNotificationProps {
   firstName: string;
@@ -65,9 +66,17 @@ export interface DeliveryNotificationProps {
    *  att paketet ligger hos ett ombud men avin med kod inte finns hos oss
    *  (lib/delivery-notify). Texten säger då hur kunden får koden. */
   ombudsbud?: string;
+  /** "Ute för leverans": rubriken och ämnet säger "i dag" bara när mejlet går
+   *  före kl 16 svensk tid (lib/delivery-notify). 27 av 132 "på väg"-mejl gick
+   *  senare, och bara 10 av de paketen kom fram samma dag (mätt 2026-12-05).
+   *  Utelämnas → "i dag". */
+  idag?: boolean;
+  /** Påminnelsen: dagen paketet har väntat hos ombudet sedan, färdig text
+   *  ("4 december"). Det första "kan hämtas"-beskedet, ett datum vi vet. */
+  hosOmbudetSedan?: string;
 }
 
-function statusHeadline(status: DeliveryStatus, flera?: boolean): string {
+function statusHeadline(status: DeliveryStatus, flera?: boolean, idag = true): string {
   switch (status) {
     case "available_for_pickup":
       // Kort: ombudet står i texten under. En hel adress här blev tunga rader
@@ -76,13 +85,15 @@ function statusHeadline(status: DeliveryStatus, flera?: boolean): string {
     case "delivered":
       return flera ? "Dina paket har levererats!" : "Ditt paket har levererats!";
     case "out_for_delivery":
-      return "Ditt paket är på väg till dig idag!";
+      return idag ? "Ditt paket körs ut i dag" : "Ditt paket är ute för leverans";
     case "in_transit":
       return "Ditt paket är på väg!";
     case "exception":
       return "Det har hänt något med ditt paket";
     case "delivery_failed":
       return "Leveransen misslyckades";
+    case "pickup_reminder":
+      return "Ditt paket väntar hos ombudet";
   }
 }
 
@@ -135,6 +146,9 @@ function statusBody(
   ombudsbud: string | undefined,
   sparningsnummer: string | undefined,
   sidansBud: string | null,
+  idag = true,
+  hosOmbudetSedan?: string,
+  sistaDag?: string,
 ): string {
   // Knappen under texten: budets egen sida när mejlet har en, annars Spåra.
   const sePaketet = sidansBud ? `Hos ${sidansBud} ser du vad som händer nu.` : "Följ paketet här nedanför för att se vad som händer nu.";
@@ -146,7 +160,18 @@ function statusBody(
     case "delivered":
       return "Vi hoppas att du blir nöjd! Saknas något eller stämmer inte ordern – svara på det här mejlet.";
     case "out_for_delivery":
-      return "Paketet ligger på leveransbilen och beräknas levereras under dagen. Var beredd om du beställt mot kvittens.";
+      // ☠️ Inte "till dig": 30 av 76 "på väg"-paket gick till ett ombud
+      // (andra chattens genomgång 2026-12-05), och kan hämtas-mejlet säger
+      // inte alltid var. Transportörens eget besked gör det.
+      return (idag
+        ? "Transportören kör ut paketet i dag, hem till dig eller till ett ombud nära dig."
+        : "Transportören har paketet ute för leverans, hem till dig eller till ett ombud nära dig.")
+        + " Hamnar det hos ett ombud skickar transportören besked om var du hämtar det.";
+    case "pickup_reminder":
+      return `${hosOmbudetSedan ? `Ditt paket har väntat hos ombudet sedan ${hosOmbudetSedan}.` : "Ditt paket väntar fortfarande hos ombudet."} `
+        + (sistaDag
+          ? `Hämta det senast ${sistaDag}, annars skickas det tillbaka till avsändaren.`
+          : "Hämta det snart, annars skickas det tillbaka till avsändaren.");
     case "in_transit":
       return "Vi har just fått besked att paketet är på väg till dig. Vi mejlar igen så fort det är framme.";
     case "exception":
@@ -158,10 +183,10 @@ function statusBody(
   }
 }
 
-export function deliverySubject(props: Pick<DeliveryNotificationProps, "status" | "pickupLocation" | "pickupCode" | "flera">): string {
+export function deliverySubject(props: Pick<DeliveryNotificationProps, "status" | "pickupLocation" | "pickupCode" | "flera" | "idag">): string {
   // Email subject for Resend. Keep it short — Swedish phones truncate at ~40
   // chars on lock-screen previews.
-  const { status, pickupCode, flera } = props;
+  const { status, pickupCode, flera, idag = true } = props;
   switch (status) {
     case "available_for_pickup":
       // "Ditt paket kan hämtas – kod 4821" (32 tecken): koden syns på
@@ -170,13 +195,15 @@ export function deliverySubject(props: Pick<DeliveryNotificationProps, "status" 
     case "delivered":
       return flera ? "Dina paket har levererats!" : "Ditt paket har levererats!";
     case "out_for_delivery":
-      return "Ditt paket är på väg!";
+      return idag ? "Ditt paket körs ut i dag" : "Ditt paket är ute för leverans";
     case "in_transit":
       return "Ditt paket är på väg!";
     case "exception":
       return "Uppdatering om ditt paket";
     case "delivery_failed":
       return "Leveransen misslyckades";
+    case "pickup_reminder":
+      return "Ditt paket väntar hos ombudet";
   }
 }
 
@@ -194,8 +221,10 @@ export default function DeliveryNotificationEmail({
   reviewUrl,
   flera,
   ombudsbud,
+  idag,
+  hosOmbudetSedan,
 }: DeliveryNotificationProps) {
-  const headline = statusHeadline(status, flera);
+  const headline = statusHeadline(status, flera, idag);
   const trackingUrl = trackingNumber
     ? `${BRAND.siteUrl}/sparning?tn=${encodeURIComponent(trackingNumber)}`
     : null;
@@ -205,9 +234,10 @@ export default function DeliveryNotificationEmail({
   // öppnar budets sida och säger vems ("Visa hos PostNord" från avikön, "Visa
   // hos UPS" och "Visa hos DSV" från lib/delivery-notify). Okänd domän: "Visa
   // hos transportören", och transportören står på raden under.
-  const knappHosBudet = (arAvi || status === "delivery_failed") && Boolean(pickupUrl);
+  const arPaminnelse = status === "pickup_reminder";
+  const knappHosBudet = (arAvi || arPaminnelse || status === "delivery_failed") && Boolean(pickupUrl);
   const lankensBud = knappHosBudet ? lankensTransportor(pickupUrl) : null;
-  const body = statusBody(status, pickupLocation, ombudsbud, trackingNumber, lankensBud);
+  const body = statusBody(status, pickupLocation, ombudsbud, trackingNumber, lankensBud, idag, hosOmbudetSedan, arPaminnelse ? pickupDeadline : undefined);
   const sistaDag = arAvi ? pickupDeadline : undefined;
   // Raden i inkorgen under ämnet. Ämnet säger redan att paketet kan hämtas, så
   // avins rad säger var och hur länge.
