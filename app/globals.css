@@ -3843,6 +3843,11 @@ body:has(.drawer.show) .cookiebar,body:has(.mobilemenu.open) .cookiebar{visibili
 
 /* --- Kundrecensioner (importerade AliExpress-omdömen) -------------------- */
 .revsec{padding:48px 0;border-top:1px solid var(--line)}
+/* Telefonen: produktinfon slutar med raden Kontakta oss och dess linje, och
+   recensionerna följer direkt. 40 px luft, en linje till och 48 px var för
+   mycket (Leonard 2026-12-07: "Den där luckan mellan kontakta oss och
+   recensioner är lite för stor"): 96 px från linjen till rubriken, nu 56. */
+@media(max-width:760px){.revsec{border-top:0;padding-top:16px}}
 .rev-summary{display:flex;align-items:center;gap:8px;font-size:var(--text-base);color:var(--ink);margin-bottom:20px}
 .rev-summary strong{font-size:var(--text-lg)}
 /* Snittet och fördelningen per betyg i en ruta (Leonard 2026-12-06). Snittet

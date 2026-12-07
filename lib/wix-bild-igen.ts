@@ -15,13 +15,19 @@
 // adress senare i samma element syns den igen.
 //
 // Bilder med egen felhantering är inte med: galleriets stora bild (lagren byter
-// själva), omdömenas foton (byter till originalet), Google-omdömena och
-// måttfiguren (döljer fotot).
+// själva), omdömenas foton (byter till originalet) och Google-omdömena.
+//
+// Måttfiguren är med sedan 2026-12-07 (Leonard: "Det är ganska ofta den där
+// nya måttbilden inte laddas upp"). Dess foto har en egen storlek hos Wix
+// (fit, q_80) som ingen annan bild på sidan begär, så första besöket på en
+// vara är en kall begäran, och ett nej dolde förut hela figuren direkt. Nu
+// döljer figuren sig först när också det nya försöket fallerat, alltså när
+// data-fp-dold står på fotot (components/matt-sektion.tsx).
 //
 // Gamla Safari: ingen pilfunktion, inget let/const.
 
-/** Var en bild får ett nytt försök: produktkort, galleriets bildrad och stora visning. */
-export const IGEN_INOM = ".pimg, .gtile, .lightbox:not(.rev-lightbox)";
+/** Var en bild får ett nytt försök: produktkort, galleriets bildrad och stora visning, och måttfiguren. */
+export const IGEN_INOM = ".pimg, .gtile, .lightbox:not(.rev-lightbox), .pdp-matt-foto";
 /** Väntan före det nya försöket. */
 export const IGEN_MS = 400;
 

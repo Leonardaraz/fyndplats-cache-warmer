@@ -247,6 +247,11 @@ describe("produktsidans övriga ändringar", () => {
     assert.match(sida, /name: p\.name,/);
     assert.match(sida, /position: breadcrumbItems\.length \+ 1, name: p\.name/);
   });
+
+  it("luckan ovanför recensionerna på telefonen: ingen andra linje och 16 px i stället för 48 (Leonard 2026-12-07)", () => {
+    assert.match(css, /\.revsec\{padding:48px 0;border-top:1px solid var\(--line\)\}/, "datorn som förut");
+    assert.match(css, /@media\(max-width:760px\)\{\.revsec\{border-top:0;padding-top:16px\}\}/);
+  });
 });
 
 describe("sidfoten på mobilen", () => {

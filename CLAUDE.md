@@ -6476,12 +6476,29 @@ Leonard 2026-11-25): rutan är vit.
 
 ☠️ Wix svarade 400 på en ny storlek av en bild (w_266) och 200 sekunden efter
 (mätt 2026-12-06). Ett sådant foto visade webbläsarens ikon för trasig bild och
-en ram under måttlinjerna. Nu döljer ett foto som inte laddar hela figuren, så
-att bara tabellen står kvar. React spelar inte upp ett fel som kom före
+en ram under måttlinjerna. Fotot får ett nytt försök med `fp=1` (skriptet
+nedan, `lib/wix-bild-igen.ts`), och först när också det fallerar
+(`data-fp-dold` på fotot) döljs hela figuren, så att bara tabellen står kvar.
+☠️ Förut dolde redan första nejet figuren (Leonard 2026-12-07: "Det är ganska
+ofta den där nya måttbilden inte laddas upp"). Figurens foto har en egen
+storlek hos Wix (`fit … q_80`) som ingen annan bild på sidan begär, så första
+besöket på en vara är alltid en kall begäran. Mätt på www samma morgon: de 25
+varor som fått figuren natten innan laddade fotot 50 av 50 gånger, och 39
+varor som aldrig visats förut 78 av 78, men det runda matbordet tappade
+figuren en gång på datorn. Wix svarade 200 på kalla storlekar från servern,
+ibland först efter 3,4 s. React spelar inte upp ett fel som kom före
 hydreringen, så fotot läses av en gång efter start (samma fälla som i
-`components/ProductReviews.tsx`). Servern prövar ett snabbt nej från Wix en
-gång till efter 300 ms (`hamta` i `lib/foto-matt.ts`), men inte en timeout.
-Provat i webbläsaren med figurens foto nekat (400): 8 av 8.
+`components/ProductReviews.tsx`); står ett nytt försök på tur väntar figuren på
+det. Servern prövar ett snabbt nej från Wix en gång till efter 300 ms (`hamta`
+i `lib/foto-matt.ts`), men inte en timeout. Provat i webbläsaren med figurens
+foto nekat (400): 8 av 8.
+
+Varor utan figur har oftast en spärr, inte ett laddningsfel. Av 60 slumpvisa
+möbler på www (2026-12-07) hade 39 figuren; 10 stoppades av namnet (2-pack,
+set, grupp, fotpall), 8 saknade mått som går att läsa (uppresningsfåtöljen i
+svart konstläder saknar hela måttsektionen), 2 visade flera delar och 1 hade
+fel proportion. Fler figurer kräver alltså fler lästa måttformat, inte
+lösare spärrar.
 
 På datorn (från 761 px) är figuren 30 % större (`FIGUR_DATOR`, `.pmf-ruta`),
 och fotots `sizes` följer med så att det inte förstoras upp.
@@ -6494,9 +6511,32 @@ bildrad (`.gtile`) eller i galleriets stora visning ger ett nytt försök efter
 400 ms med `fp=1` på adressen (Wix svarar samma bild), i src och srcset; ett
 andra fel döljer bilden. Lyssnaren sitter i fångstfasen, så fel före
 hydreringen fångas också. Bilder med egen felhantering (galleriets stora
-bild, omdömenas foton, Google-omdömena, måttfiguren) är inte med. Provat i
-webbläsaren med korten nekade (400) första gången: de hämtas igen och syns;
-nekade varje gång: dolda. 6 av 6.
+bild, omdömenas foton, Google-omdömena) är inte med. Måttfiguren (`.pdp-matt-foto`)
+är med sedan 2026-12-07 och döljer sig först när det nya försöket fallerat.
+Provat i webbläsaren med korten nekade (400) första gången: de hämtas igen och
+syns; nekade varje gång: dolda. 6 av 6.
+
+**Hoppet till recensionerna** (Leonard 2026-12-07: "När jag trycker på omdömes
+knappen väldigt fort kommer jag jätte långt ner i sidan ibland; långt under
+recensionerna"). Länken "N omdömen →" var en vanlig ankarlänk med
+`scroll-behavior: smooth`, och färden gjordes av webbläsaren. I Chromium gick
+felet inte att återskapa (www, strypt telefon, tryck före och efter
+hydreringen, från en lista och med scroll anchoring avstängd som i Safari):
+sidan landade rätt varje gång, men med rubriken under sidhuvudet. Safari håller
+fast vid ankaret medan sidan ritas om, har ingen scroll anchoring, och ett
+andra tryck under glidet räknas där från fel läge. Nu tar `lib/ankare-hopp.ts`
+(skriptet i `app/layout.tsx`, som fångar trycket redan före hydreringen) över
+länkar med `data-hopp`: ett eget glid utan fragment i adressen, ett tryck till
+under färden gör ingenting, och när sidan står still mäts målet igen och läget
+rättas direkt, högst tre gånger och upp till 1,2 s efter framkomsten, aldrig
+efter att kunden själv rullat (fingret mer än 10 px). Rubriken hamnar 16 px
+under sidhuvudet; på telefonen, där sidhuvudet glider undan nedåt och fram
+uppåt, räknas det med. Inte provat på en riktig iPhone.
+
+Luckan ovanför recensionerna på telefonen (Leonard samma morgon: "lite för
+stor") var 96 px från linjen under Kontakta oss till rubriken, med en egen
+linje 40 px ner. Nu ingen andra linje och 16 px i stället för 48: 56 px.
+Datorn som förut.
 
 Sidfoten (`components/site.tsx`), bara upp till 760 px: loggan och raden om
 butiken, betyget och Följ oss på samma rad, fyra stora hjälpknappar (Spåra
@@ -6508,8 +6548,8 @@ fyra dubbletterna i spalten. 960 px hög vid 390 px mot 1 068 px förut.
 ☠️ `.container` ger sidmarginalen med padding: en regel på `.fgrid` som sätter
 `padding: X 0` tar bort den. Använd `var(--sidkant)`.
 
-Prov: `lib/produktsida-sidfot.test.ts`, `lib/foto-matt-analys.test.ts` och
-`lib/wix-bild-igen.test.ts`.
+Prov: `lib/produktsida-sidfot.test.ts`, `lib/foto-matt-analys.test.ts`,
+`lib/wix-bild-igen.test.ts` och `lib/ankare-hopp.test.ts`.
 
 **Efter "Nästa" stod bilden bakom sidhuvudet** (Leonard samma kväll: "inte lika
 centrerat på första bilden som förut"). Ett tryck på en produkt rullar sidan så

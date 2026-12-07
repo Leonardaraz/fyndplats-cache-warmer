@@ -27,6 +27,7 @@ import { consentBootstrapScript, taggLaddare } from "../lib/consent";
 import { TIDIGA_KLICK_SKRIPT } from "../lib/tidiga-klick";
 import { IOS_FORSKJUTNING_SKRIPT } from "../lib/ios-forskjutning";
 import { WIX_BILD_IGEN_SKRIPT } from "../lib/wix-bild-igen";
+import { ANKARE_HOPP_SKRIPT } from "../lib/ankare-hopp";
 import { IOS_FOKUSZOOM_SKRIPT } from "../lib/ios-fokuszoom";
 import { TRUSTPILOT_PROFIL_URL } from "../lib/trustpilot-profil";
 import { TEMA_SKRIPT } from "../lib/sasongstema";
@@ -343,6 +344,10 @@ export default async function RootLayout({
             som inte laddar hämtas en gång till, annars döljs den (lib/wix-bild-igen.ts).
             Före allt innehåll, så att fel som kommer före hydreringen också fångas. */}
         <script dangerouslySetInnerHTML={{ __html: WIX_BILD_IGEN_SKRIPT }} />
+        {/* Länkar med data-hopp (produktsidans "N omdömen →") rullar till målet
+            och rättas när sidan stannat; ett tryck till under färden gör
+            ingenting (lib/ankare-hopp.ts). Fångar trycket redan före hydreringen. */}
+        <script dangerouslySetInnerHTML={{ __html: ANKARE_HOPP_SKRIPT }} />
         <CartProvider>
           <WishlistProvider>
             <SiteHeader />

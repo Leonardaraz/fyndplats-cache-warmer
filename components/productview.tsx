@@ -867,9 +867,12 @@ export function ProductView({
           {/* Raden "Fyndplats" ovanför namnet togs bort 2026-12-06 (Leonard). */}
           <h1>{name}</h1>
           {/* Betyget hör hemma FÖRE köpknappen. Länken hoppar till sektionen
-              med själva omdömena, som ligger längre ner på sidan. */}
+              med själva omdömena, som ligger längre ner på sidan. data-hopp:
+              skriptet i layouten gör färden och rättar landningen (Leonard
+              2026-12-07: ett snabbt tryck hamnade ibland långt under
+              recensionerna; lib/ankare-hopp.ts). */}
           {ratingHead && (
-            <a className="pdp-rating" href="#recensioner">
+            <a className="pdp-rating" href="#recensioner" data-hopp="">
               <Stars rating={ratingHead.exact} />
               <strong>{ratingHead.value}</strong>
               {/* Skiljetecken: utan det står "5,0" och "11" intill varandra och

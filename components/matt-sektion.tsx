@@ -26,10 +26,14 @@ import { ETIKETT, etikettBredd, mattRitning } from "../lib/foto-matt-analys";
 //
 // ☠️ Wix svarar ibland 400 första gången en ny storlek av en bild begärs
 // (mätt 2026-12-06: w_266 gav 400, sekunden efter 200). Ett sådant foto visade
-// webbläsarens ikon för trasig bild under måttlinjerna. Ett foto som inte
-// laddar döljer hela figuren, så att bara tabellen står kvar. React spelar
-// inte upp ett fel som kom före hydreringen, så fotot läses av en gång efter
-// start (samma fälla som i components/ProductReviews.tsx).
+// webbläsarens ikon för trasig bild under måttlinjerna. Fotot får ett nytt
+// försök av skriptet i layouten (lib/wix-bild-igen.ts, data-fp), och först
+// när också det fallerat (data-fp-dold) döljs hela figuren, så att bara
+// tabellen står kvar. Förut dolde redan första nejet figuren, och fotots
+// storlek är alltid kall hos Wix vid första besöket på en vara (Leonard
+// 2026-12-07: "ganska ofta den där nya måttbilden inte laddas upp"). React
+// spelar inte upp ett fel som kom före hydreringen, så fotot läses av en gång
+// efter start (samma fälla som i components/ProductReviews.tsx).
 //
 // På datorn är figuren 30 % större (FIGUR_DATOR), annars blev den liten i sin
 // ruta. Fotots sizes följer med, så att det aldrig förstoras upp.
@@ -61,13 +65,18 @@ const pil = (x: number, y: number, dx: number, dy: number) =>
 /** Hur mycket större figuren är från 761 px (som `.pmf-ruta` i app/globals.css). */
 const FIGUR_DATOR = 1.3;
 
+/** Har skriptet i layouten gett upp fotot? Ett nytt försök pågår så länge
+ *  data-fp står utan data-fp-dold. Utan skriptet (inget data-fp) räknas
+ *  första felet, som förut. */
+const gavUpp = (im: HTMLImageElement) => im.hasAttribute("data-fp-dold") || !im.hasAttribute("data-fp");
+
 function MattBild({ foto, vagrat, lodrat }: { foto: MattFoto; vagrat: string; lodrat: string }) {
   const [fotoFel, setFotoFel] = useState(false);
   const bildRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const t = setTimeout(() => {
       const im = bildRef.current?.querySelector("img");
-      if (im && im.complete && im.naturalWidth === 0 && im.currentSrc) setFotoFel(true);
+      if (im && im.complete && im.naturalWidth === 0 && im.currentSrc && gavUpp(im)) setFotoFel(true);
     }, 0);
     return () => clearTimeout(t);
   }, []);
@@ -99,7 +108,9 @@ function MattBild({ foto, vagrat, lodrat }: { foto: MattFoto; vagrat: string; lo
             alt=""
             fill
             sizes={`(min-width: 761px) ${Math.ceil(bild.w * FIGUR_DATOR)}px, ${Math.ceil(bild.w)}px`}
-            onError={() => setFotoFel(true)}
+            onError={(e) => {
+              if (gavUpp(e.currentTarget)) setFotoFel(true);
+            }}
           />
         </div>
         <svg viewBox={`${ruta.x} ${ruta.y} ${ruta.w} ${ruta.h}`}>
