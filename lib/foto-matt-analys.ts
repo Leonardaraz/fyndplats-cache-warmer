@@ -130,9 +130,9 @@ const TECKEN = 7.4;
 const KANT = 4;
 
 /**
- * Måttens etiketter: en vit kapsel runt texten (11,5 px halvfet, Leonard valde
- * 3D-studion 2026-12-06). Kapseln är smalare än platsen som TECKEN och KANT
- * håller åt etiketten, och lägre än HALV_HOJD + KANT åt båda hållen.
+ * Måttens etiketter: en vit kapsel runt texten (11,5 px halvfet, 2026-12-06).
+ * Kapseln är smalare än platsen som TECKEN och KANT håller åt etiketten, och
+ * lägre än HALV_HOJD + KANT åt båda hållen.
  */
 export const ETIKETT = { hojd: 19, tecken: 6.7, luft: 16 } as const;
 export const etikettBredd = (text: string) => Math.round((text.length * ETIKETT.tecken + ETIKETT.luft) * 10) / 10;
