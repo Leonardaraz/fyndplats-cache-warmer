@@ -1,14 +1,18 @@
 # Motorn: orderuppslaget öppnar variantens VEVOR-sida (order 10383, 2026-12-07)
 
-Patch mot `main` (bas `009f21aa6`), nu också **PR #958** (gren
-`claude/motor-orderlank-vevor`, 2026-12-07). Förhandsbygget är READY, testerna
-13 av 13 och `tsc --noEmit` utan fel. **Inte mergad:** auto-lägets
-behörighetskontroll nekade mergen till `main` utan ett uttryckligt ja från
-Leonard. Motorkoden får inte ligga på poleringsgrenen: den ligger en månad efter
-`main` i koden och PR #896 har mergekonflikter (`mergeable_state: dirty`).
-Ett motorbygge tömmer inte butikens cache (`vercel.json` avbryter butikens
-bygge på `main`-mergar, mätt 2026-09-27 och 2026-10-28), så den kan gå ut när
-som helst utanför Aosoms synkfönster (:12–:29 UTC var tredje timme).
+Patch mot `main` (bas `009f21aa6`), **PR #958** (gren
+`claude/motor-orderlank-vevor`, 2026-12-07). Förhandsbygget var READY, testerna
+13 av 13 och `tsc --noEmit` utan fel. **Mergad 2026-12-07 11:29:42 UTC som
+`b029917e1`** efter Leonards ja ("merga 958 om den inte nollar butikens cache").
+Bygget på merge-commiten kontrollerades i commit-statusen: motorprojektet
+*Deployment has completed*, butiksprojektet *Canceled by Ignored Build Step*, så
+butikens cache är orörd. Motorkoden fick inte ligga på poleringsgrenen: den
+ligger en månad efter `main` i koden och PR #896 har mergekonflikter
+(`mergeable_state: dirty`). Ett motorbygge tömmer inte butikens cache
+(`vercel.json` avbryter butikens bygge på `main`-mergar, mätt 2026-09-27,
+2026-10-28 och nu på #958), så en sådan merge kan göras utanför Aosoms
+synkfönster (:12–:29 UTC var tredje timme). Patchfilen nedan finns kvar som
+spår; den ska inte tillämpas en gång till.
 
 ## Felet
 

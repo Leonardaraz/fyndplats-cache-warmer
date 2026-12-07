@@ -646,13 +646,19 @@ Storlek*, kunden köpte *4 st - H71 x B20 tum*, 1 029 kr) och fick huvudartikeln
    artikeln, avläsningens `sokvag`, `sidadress` (`lib/vevor/variant-lank.ts`). Aosoms
    `lankaVarianter` får inte ta VEVOR-rader, för den laddar ner Aosoms flöde: raderna delas
    före länkningen. Datavägen är kontrollerad mot skarpa data (variant `eafdf6fc` → SKU →
-   artikel → avläsning, i lager). Rättningen ligger som PR #958 mot `main`
+   artikel → avläsning, i lager). Rättningen låg som PR #958 mot `main`
    (gren `claude/motor-orderlank-vevor`, förhandsbygget READY, 13 av 13 tester, `tsc` utan fel;
-   patchen finns också i `tools/polish-assets/motor-orderlank-vevor-2026-12-07/`) och är inte
-   mergad: auto-lägets behörighetskontroll nekade mergen till `main` utan ett uttryckligt ja
-   från Leonard. Den får inte ligga på poleringsgrenen, som ligger en månad efter `main` i koden
-   (PR #896 har konflikter). ☠️ **Tills den är mergad ger
-   uppslaget fel länk för varje order på en sammanslagen VEVOR-sida.** Läs variantens artikel ur
+   patchen finns också i `tools/polish-assets/motor-orderlank-vevor-2026-12-07/`). Auto-lägets
+   behörighetskontroll nekade först mergen till `main` utan ett uttryckligt ja. Leonard gav det
+   samma dag ("merga 958 om den inte nollar butikens cache") och PR:en **mergades 2026-12-07
+   11:29:42 UTC som `b029917e1`**. Bygget kontrollerades på merge-commiten (commit-statusen,
+   11:32): motorprojektet *Deployment has completed* och butiksprojektet *Canceled by Ignored
+   Build Step*. Butikens ISR-cache är alltså orörd, samma utfall som på #950 och #952. Rättningen
+   fick inte ligga på poleringsgrenen, som ligger en månad efter `main` i koden (PR #896 har
+   konflikter). Orderuppslag före den tiden gav fel länk för varje orderrad på en sammanslagen
+   VEVOR-sida; slå upp om en sådan order om länken ska litas på. Att uppslaget nu ger rätt länk
+   är mätt mot skarpa data och i tester, inte i den deployade admin-sidan (den kräver inloggning):
+   kolla order 10383 där första gången. Behöver du länken innan dess: läs variantens artikel ur
    mappningen (`variants[].supplierVariantId`) och dess sida ur `FyndplatsVevorAvlasningar`.
 2. ☠️ **Butiken kapade valen till "38 cm" och "51 cm".** `appendCmToInch` såg inte `H71 x B20`
    som ett mått (bokstaven står emellan), så bara det sista talet fick cm, och `utanTum` kastade
