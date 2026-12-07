@@ -1,9 +1,10 @@
 # Butiken: valetiketter med bokstavsmått i tum (order 10383, 2026-12-07)
 
-Patch mot `headless-site` (bas `ec73a795b`). Inte pushad och ingen PR öppnad: en
-merge till `headless-site` deployar butiken och tömmer dess ISR-cache, och
-nattens deploy (en per dag) gick redan 2026-12-07 03:38 UTC. Patchen bör följa
-med nästa butiksdeploy.
+Patch mot `headless-site` (bas `ec73a795b`), nu också **PR #959** (draft, gren
+`claude/butik-valetiketter`, 2026-12-07). En merge till `headless-site` deployar
+butiken och tömmer dess ISR-cache, och nattens deploy (en per dag) gick redan
+2026-12-07 03:38 UTC. PR:en ska mergas i nästa nattliga butiksdeploy, inte i
+dagtid.
 
 ## Felet
 

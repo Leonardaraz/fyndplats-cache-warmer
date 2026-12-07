@@ -646,9 +646,12 @@ Storlek*, kunden köpte *4 st - H71 x B20 tum*, 1 029 kr) och fick huvudartikeln
    artikeln, avläsningens `sokvag`, `sidadress` (`lib/vevor/variant-lank.ts`). Aosoms
    `lankaVarianter` får inte ta VEVOR-rader, för den laddar ner Aosoms flöde: raderna delas
    före länkningen. Datavägen är kontrollerad mot skarpa data (variant `eafdf6fc` → SKU →
-   artikel → avläsning, i lager). Rättningen ligger som patch mot `main` i
-   `tools/polish-assets/motor-orderlank-vevor-2026-12-07/` och är inte mergad: poleringsgrenen
-   ligger en månad efter `main` i koden och PR #896 har konflikter. ☠️ **Tills den är mergad ger
+   artikel → avläsning, i lager). Rättningen ligger som PR #958 mot `main`
+   (gren `claude/motor-orderlank-vevor`, förhandsbygget READY, 13 av 13 tester, `tsc` utan fel;
+   patchen finns också i `tools/polish-assets/motor-orderlank-vevor-2026-12-07/`) och är inte
+   mergad: auto-lägets behörighetskontroll nekade mergen till `main` utan ett uttryckligt ja
+   från Leonard. Den får inte ligga på poleringsgrenen, som ligger en månad efter `main` i koden
+   (PR #896 har konflikter). ☠️ **Tills den är mergad ger
    uppslaget fel länk för varje order på en sammanslagen VEVOR-sida.** Läs variantens artikel ur
    mappningen (`variants[].supplierVariantId`) och dess sida ur `FyndplatsVevorAvlasningar`.
 2. ☠️ **Butiken kapade valen till "38 cm" och "51 cm".** `appendCmToInch` såg inte `H71 x B20`
@@ -656,9 +659,12 @@ Storlek*, kunden köpte *4 st - H71 x B20 tum*, 1 029 kr) och fick huvudartikeln
    sedan allt före ordet *tum*. Fem av sju val blev likadana, för varor på 649 till 1 419 kr.
    Skanning av alla 19 192 produkter (9 480 synliga): två synliga sidor (spaljén och
    trädgårdsbänken `e4aec6ef`, där *Metall 50 tum* och *Trä 50 tum* båda blev *127 cm*) och fyra
-   utkast. Patchen mot `headless-site` ligger i `tools/polish-assets/butik-valetiketter-2026-12-07/`
-   och är inte deployad, eftersom en butiksdeploy tömmer ISR-cachen och nattens gick 03:38 UTC.
-   Den ska med nästa butiksdeploy.
+   utkast. Rättningen ligger som PR #959 mot `headless-site` (draft, gren
+   `claude/butik-valetiketter`; patchen finns också i
+   `tools/polish-assets/butik-valetiketter-2026-12-07/`) och är inte deployad, eftersom en
+   butiksdeploy tömmer ISR-cachen och nattens gick 03:38 UTC. Den ska med nästa nattliga
+   butiksdeploy, inte i dagtid. Mätt live 2026-12-07 08:44 UTC: spaljén visade fortfarande
+   `38 cm` och `51 cm` i väljaren.
 3. ☠️ **Ett valnamn går inte att byta i efterhand**, och en ombyggd option byter variant-id och
    tömmer lagerposterna (`docs/polish/varianter.md`). Ett visningsfel av det här slaget rättas i
    butikens kod, inte i datan, och på en sida med en betald order vore ombyggnaden en risk.

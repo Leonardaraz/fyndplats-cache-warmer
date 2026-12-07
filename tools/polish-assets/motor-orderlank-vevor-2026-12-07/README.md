@@ -1,8 +1,11 @@
 # Motorn: orderuppslaget öppnar variantens VEVOR-sida (order 10383, 2026-12-07)
 
-Patch mot `main` (bas `009f21aa6`). Inte pushad som gren och ingen PR öppnad:
-poleringsgrenen ligger en månad efter `main` i koden och PR #896 har
-mergekonflikter (`mergeable_state: dirty`), så motorkoden får inte ligga där.
+Patch mot `main` (bas `009f21aa6`), nu också **PR #958** (gren
+`claude/motor-orderlank-vevor`, 2026-12-07). Förhandsbygget är READY, testerna
+13 av 13 och `tsc --noEmit` utan fel. **Inte mergad:** auto-lägets
+behörighetskontroll nekade mergen till `main` utan ett uttryckligt ja från
+Leonard. Motorkoden får inte ligga på poleringsgrenen: den ligger en månad efter
+`main` i koden och PR #896 har mergekonflikter (`mergeable_state: dirty`).
 Ett motorbygge tömmer inte butikens cache (`vercel.json` avbryter butikens
 bygge på `main`-mergar, mätt 2026-09-27 och 2026-10-28), så den kan gå ut när
 som helst utanför Aosoms synkfönster (:12–:29 UTC var tredje timme).
