@@ -42,6 +42,8 @@
 #
 # ⚠️ Butiken delar upp beskrivningen i flikar (pdp-flikar/details/summary), sa
 # HTML:en ar med flit INTE identisk med kallfilen. Jamfor BRODTEXT, inte markup.
+# Sedan 2026-12-07 star dessutom butikens knapp "Las mer" mellan beskrivningen
+# och flikarna. Den klipps bort fore orddiffen (LAS_MER nedan).
 #
 # ⚠️ ALT-TEXTER MASTE SVEPAS SEPARAT. Sidsvepet strippar taggar, sa alt="" ar
 # osynligt for det — och det ar just dar de tyska resterna sitter kvar efter en
@@ -97,6 +99,21 @@ GPSR_BRUKSANVISNING = "Läs bruksanvisningen som följer med varan före monteri
 GPSR_BRUKSANVISNING_OM = "Följer en bruksanvisning med varan: läs den före montering och användning, och spara den."
 GPSR_BUTIKENS_RADER = {GPSR_BRUKSANVISNING, GPSR_BRUKSANVISNING_OM}
 
+# ☠️ BUTIKENS "LAS MER" (2026-12-07). Den nya produktsidan visar bara
+# beskrivningens forsta stycke. Resten ligger dolt (hidden) och foljs av knappen
+# "Las mer" fore flikarna (headless-site lib/om-produkten.ts och
+# components/productview.tsx). Knappen star inte i kallfilen, och orddiffen
+# fallde darfor VARJE sida med "+ Läs", "+ mer" och tva avklippta ord sist:
+# 16 av 16 sidor ur vevor-81 och vevor-82 pa www samma dag. "Visa mindre" ritas
+# forst efter ett tryck och finns aldrig i den hamtade sidan, men klipps av
+# samma regel. Den dolda texten star kvar: den ar var och ska jamforas.
+LAS_MER = re.compile(r'<button\b[^>]*\bclass="[^"]*\bpdp-las-mer\b[^"]*"[^>]*>.*?</button>', re.S)
+
+
+def utan_las_mer(live):
+    """Sidan utan butikens Las mer-knapp."""
+    return LAS_MER.sub(" ", live)
+
 
 def gpsr_har_tillverkare(kropp):
     """Aosoms flik har EN part, "Tillverkare och ansvarig i EU". VEVOR:s har tva,
@@ -144,15 +161,21 @@ def _prov():
             fel.append(f"{namn}: tillverkaren {'saknas' if vantat else 'hittades'}")
         if rader != ["Maxbelastning: 120 kg."]:
             fel.append(f"{namn}: raderna blev {rader!r}")
+    # Las mer: knappen bort, den dolda resten kvar, i kallfilens ordning.
+    sida = ('<div class="pdp-desc"><p>Ingress om varan.</p></div>'
+            '<div id="pdp-om-resten" class="pdp-desc pdp-desc-resten" hidden="" tabindex="-1">'
+            '<h2>Egenskaper</h2><ul><li>Fyra hjul</li></ul></div>'
+            '<button type="button" class="pdp-las-mer" aria-expanded="false" aria-controls="pdp-om-resten">Läs mer</button>'
+            '<div class="pdp-flikar"><details class="pdp-flik"><summary>Tekniska specifikationer</summary></details></div>')
+    kalla = "<p>Ingress om varan.</p><h2>Egenskaper</h2><ul><li>Fyra hjul</li></ul><h2>Tekniska specifikationer</h2>"
+    if brodtext(utan_las_mer(sida)) != brodtext(kalla):
+        fel.append(f"las mer: {brodtext(utan_las_mer(sida))!r}")
     if fel:
         print("PROV FALLER:\n  " + "\n  ".join(fel))
         sys.exit(1)
-    print("PROV OK: Aosoms och VEVOR:s flik")
+    print("PROV OK: Aosoms och VEVOR:s flik, och butikens Las mer")
     sys.exit(0)
 
-
-if len(sys.argv) > 1 and sys.argv[1] == "--prov":
-    _prov()
 
 LIVE_GRINDAR = [("HUSMARKE", MARKEN), ("ARTIKELNUMMER", ARTNR), ("LAND", LAND),
                 ("LEVERANTOR", LEV), ("TYSKT", TYSKA), ("HOMOGLYF", HOMO)]
@@ -173,6 +196,11 @@ def brodtext(s):
     s = re.sub(r"<[^>]+>", " ", s)
     return " ".join(html.unescape(s).split())
 
+
+# Sjalvprovet kors har, efter brodtext, som det anvander.
+if len(sys.argv) > 1 and sys.argv[1] == "--prov":
+    _prov()
+
 # seo.tsv ar VALFRI: aldre rundor har ingen. Finns den blir SEO-svepet en exakt
 # jamforelse i stallet for en monstergissning.
 VANTAT_SEO = {}
@@ -191,6 +219,7 @@ for rad in open("slugs.txt", encoding="utf-8"):
     live = open(f"live/{p}.html", encoding="utf-8").read()
     problem = []
     live, gpsr_rader, gpsr_flik, gpsr_tillverkare = gpsr_utklipp(live)
+    live = utan_las_mer(live)
 
     # ☠️ EN BACKFILL-RUNDA HAR INGEN KALLFIL. Da ar brodtexten inte skriven i
     # den har rundan — bara SEO-faltet ar det — och orddiffen har ingenting att
