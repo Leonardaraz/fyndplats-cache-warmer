@@ -60,11 +60,28 @@ export function variantLage(namn: string, val: Val[]): VariantLage {
  *   "31.5 tum ( 800mm )"                     → "800 mm"
  */
 export function utanTum(etikett: string): string {
-  const m = (etikett || "").match(/^.*?\btum\b\s*(.*?)\s*\(\s*≈?\s*([^()]*?\d)\s*(cm|mm)\s*\)\s*$/i);
+  const m = (etikett || "").match(/^(.*?)\btum\b\s*(.*?)\s*\(\s*≈?\s*([^()]*?\d)\s*(cm|mm)\s*\)\s*$/i);
   if (!m) return etikett;
-  const extra = m[1].trim();
-  const matt = `${m[2].trim()} ${m[3].toLowerCase()}`;
-  return extra ? `${matt} · ${extra}` : matt;
+  const fore = textForeTummatt(m[1]);
+  const extra = m[2].trim();
+  const matt = `${m[3].trim()} ${m[4].toLowerCase()}`;
+  return [fore, matt, extra].filter(Boolean).join(" · ");
+}
+
+// Tum-måttet sist i texten före "tum": tal (gärna ett intervall, "62-65"), "x"
+// och en versal framför varje tal ("38.6x15.2", "H71 x B20"). Det som står FÖRE
+// det ("4 st -", "Svart") är text som ska följa med. Förut kastades allt före
+// "tum" bort, så "4 st - H71 x B20 tum (51 cm)" blev "51 cm" och fem olika
+// förpackningar på trädgårdsspaljén fick samma val (order 10383, 2026-12-07).
+// Måttet måste börja vid en token-gräns; ingen lookbehind, filen går också till
+// webbläsare (iOS < 16.4).
+const TUMTAL = String.raw`(?:\(\s*\d+(?:[.,]\d+)?(?:\s*[-–—]\s*\d+(?:[.,]\d+)?)?\s*\)|(?:[A-ZÅÄÖØ]\s?)?\d+(?:[.,]\d+)?(?:\s*[-–—‒−]\s*\d+(?:[.,]\d+)?)?)`;
+const TUMMATT = `${TUMTAL}(?:\\s*[xX×]\\s*${TUMTAL})*`;
+const FORE_TUMMATT = new RegExp(`^(.*?)(?:^|[\\s–—·,(/-])(${TUMMATT})\\s*$`, "u");
+
+function textForeTummatt(fore: string): string {
+  const m = FORE_TUMMATT.exec(fore);
+  return (m ? m[1] : fore).replace(/\s*[-–—,:·]\s*$/, "").trim();
 }
 
 // Valnamn som de står i Wix men inte ska visas så. Wix API kan inte byta namn
