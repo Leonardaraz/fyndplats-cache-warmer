@@ -26,6 +26,7 @@ import { KlarnaSDK } from "../components/klarna-sdk";
 import { consentBootstrapScript, taggLaddare } from "../lib/consent";
 import { TIDIGA_KLICK_SKRIPT } from "../lib/tidiga-klick";
 import { IOS_FORSKJUTNING_SKRIPT } from "../lib/ios-forskjutning";
+import { WIX_BILD_IGEN_SKRIPT } from "../lib/wix-bild-igen";
 import { IOS_FOKUSZOOM_SKRIPT } from "../lib/ios-fokuszoom";
 import { TRUSTPILOT_PROFIL_URL } from "../lib/trustpilot-profil";
 import { TEMA_SKRIPT } from "../lib/sasongstema";
@@ -338,6 +339,10 @@ export default async function RootLayout({
         {/* iOS 26.0: köpraden och varukorgen hamnade för högt efter tangentbordet
             (lib/ios-forskjutning.ts). Gör ingenting i en frisk webbläsare. */}
         <script dangerouslySetInnerHTML={{ __html: IOS_FORSKJUTNING_SKRIPT }} />
+        {/* Wix svarar ibland 400 på en ny bildstorlek: en kort- eller galleribild
+            som inte laddar hämtas en gång till, annars döljs den (lib/wix-bild-igen.ts).
+            Före allt innehåll, så att fel som kommer före hydreringen också fångas. */}
+        <script dangerouslySetInnerHTML={{ __html: WIX_BILD_IGEN_SKRIPT }} />
         <CartProvider>
           <WishlistProvider>
             <SiteHeader />

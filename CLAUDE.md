@@ -6497,6 +6497,18 @@ foto nekat (400): 8 av 8.
 På datorn (från 761 px) är figuren 30 % större (`FIGUR_DATOR`, `.pmf-ruta`),
 och fotots `sizes` följer med så att det inte förstoras upp.
 
+**Wix-bilder som inte laddar hämtas en gång till** (`lib/wix-bild-igen.ts`,
+skriptet i `app/layout.tsx`). Wix svarade 400 på en ny bildstorlek tre gånger
+på två timmar samma kväll, och ett produktkort under "Liknande produkter"
+visade en trasig bild. Ett bildfel i ett produktkort (`.pimg`), i galleriets
+bildrad (`.gtile`) eller i galleriets stora visning ger ett nytt försök efter
+400 ms med `fp=1` på adressen (Wix svarar samma bild), i src och srcset; ett
+andra fel döljer bilden. Lyssnaren sitter i fångstfasen, så fel före
+hydreringen fångas också. Bilder med egen felhantering (galleriets stora
+bild, omdömenas foton, Google-omdömena, måttfiguren) är inte med. Provat i
+webbläsaren med korten nekade (400) första gången: de hämtas igen och syns;
+nekade varje gång: dolda. 6 av 6.
+
 ☠️ En rörig ritning är sämre än fotot. Mätt på de 25 varor som fick linjer: 18
 blev rena ritningar, sju blev röriga (blommor i två odlingslådor, kläder och
 korgar på klädstället, skor på skobänken, växthusets plast,
@@ -6522,8 +6534,8 @@ fyra dubbletterna i spalten. 960 px hög vid 390 px mot 1 068 px förut.
 ☠️ `.container` ger sidmarginalen med padding: en regel på `.fgrid` som sätter
 `padding: X 0` tar bort den. Använd `var(--sidkant)`.
 
-Prov: `lib/produktsida-sidfot.test.ts`, `lib/foto-matt-analys.test.ts` och
-`lib/foto-ritning.test.ts`.
+Prov: `lib/produktsida-sidfot.test.ts`, `lib/foto-matt-analys.test.ts`,
+`lib/foto-ritning.test.ts` och `lib/wix-bild-igen.test.ts`.
 
 **Efter "Nästa" stod bilden bakom sidhuvudet** (Leonard samma kväll: "inte lika
 centrerat på första bilden som förut"). Ett tryck på en produkt rullar sidan så
