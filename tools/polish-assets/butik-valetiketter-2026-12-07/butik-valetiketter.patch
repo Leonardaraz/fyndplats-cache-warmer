@@ -1,0 +1,239 @@
+diff --git a/lib/option-i18n.test.ts b/lib/option-i18n.test.ts
+new file mode 100644
+index 000000000..9e235d9b4
+--- /dev/null
++++ b/lib/option-i18n.test.ts
+@@ -0,0 +1,109 @@
++// Tum → cm i valnamnen (lib/option-i18n). Trädgårdsspaljén (order 10383,
++// 2026-12-07): VEVOR skriver "4 st - H71 x B20 tum", dimensionsvakten såg inget
++// "N x N" (bokstaven står emellan), och bara det sista måttet fick en cm-siffra.
++// Butiken visade "51 cm" för fem olika förpackningar på 649 till 1 419 kr.
++import test from "node:test";
++import assert from "node:assert/strict";
++import { appendCmToInch, swedishChoiceValue } from "./option-i18n.ts";
++import { visaValnamn } from "./variant-lage.ts";
++
++const SPALJEN = [
++  "1 st - H60 x B15 tum",
++  "2 st - H60 x B15 tum",
++  "2 st - H71 x B20 tum",
++  "2 st - H87 x B20 tum",
++  "4 st - H71 x B20 tum",
++  "4 st - H87 x B20 tum",
++  "6 st - H71 x B20 tum",
++];
++
++test("mått med bokstavsprefix: varje tal blir cm och texten före följer med", () => {
++  assert.equal(appendCmToInch("4 st - H71 x B20 tum"), "4 st · H180 × B51 cm");
++  assert.equal(appendCmToInch("1 st - H60 x B15 tum"), "1 st · H152 × B38 cm");
++  assert.equal(appendCmToInch("H71 x B20 tum"), "H180 × B51 cm");
++  assert.equal(appendCmToInch("L22 x B22 x H14 tum"), "L56 × B56 × H36 cm");
++  assert.equal(appendCmToInch("B16,93 x D15,75 x H44,49 tum"), "B43 × D40 × H113 cm");
++  assert.equal(appendCmToInch("W12.44 x H9.69 in"), "W32 × H25 cm");
++  assert.equal(appendCmToInch("Öppning B30 x H20 tum"), "Öppning · B76 × H51 cm");
++  assert.equal(appendCmToInch("H71 x B20 tum 4 st"), "H180 × B51 cm · 4 st");
++});
++
++test("spaljén: sju förpackningar ger sju olika val på sidan", () => {
++  const visade = SPALJEN.map((n) => visaValnamn(swedishChoiceValue(n)));
++  assert.deepEqual(visade, [
++    "1 st · H152 × B38 cm",
++    "2 st · H152 × B38 cm",
++    "2 st · H180 × B51 cm",
++    "2 st · H221 × B51 cm",
++    "4 st · H180 × B51 cm",
++    "4 st · H221 × B51 cm",
++    "6 st · H180 × B51 cm",
++  ]);
++  assert.equal(new Set(visade).size, SPALJEN.length);
++});
++
++test("ett enda tal med text före behåller texten (förut blev '4 st - 20 tum' bara '51 cm')", () => {
++  assert.equal(visaValnamn(swedishChoiceValue("4 st - 20 tum")), "4 st · 51 cm");
++  assert.equal(visaValnamn(swedishChoiceValue("2 st - 20 tum")), "2 st · 51 cm");
++  assert.equal(visaValnamn(swedishChoiceValue("Svart 20 tum")), "Svart · 51 cm");
++});
++
++test("vanliga mått rörs som förut", () => {
++  assert.equal(appendCmToInch("62 tum"), "62 tum (157 cm)");
++  assert.equal(appendCmToInch("62-65 tum"), "62-65 tum (157-165 cm)");
++  assert.equal(appendCmToInch("10 inch"), "10 inch (25 cm)");
++  assert.equal(visaValnamn(swedishChoiceValue("62 tum")), "157 cm");
++  assert.equal(visaValnamn(swedishChoiceValue("62-65 tum")), "157-165 cm");
++});
++
++test("dimensioner utan bokstav lämnas orörda, som förut", () => {
++  for (const s of ["18x12 tum", "18 x 12 tum", "4 st - 18 x 12 tum", "2 st - 2 x 4 tum", '10" x 12"']) {
++    assert.equal(appendCmToInch(s), s, s);
++  }
++});
++
++test("redan cm, 'in' som antal och 'tumme' lämnas orörda", () => {
++  for (const s of ["205 cm", "H180 × B51 cm", "42x42 tum (≈107 × 107 cm)", "4 in 1", "4 in 1 tum", "Tumme", "15 tumme", "H2 x B4 in 1"]) {
++    assert.equal(appendCmToInch(s), s, s);
++  }
++});
++
++test("idempotent: ett konverterat mått konverteras inte igen", () => {
++  for (const s of SPALJEN) {
++    const en = appendCmToInch(s);
++    assert.equal(appendCmToInch(en), en, s);
++  }
++});
++
++test("en versal inuti ett ord är inget mått-prefix", () => {
++  assert.equal(appendCmToInch("4 ST 20 tum"), "4 ST 20 tum (51 cm)");
++});
++
++// Riktiga valnamn ur katalogen (skanning 2026-12-07 av 19 192 produkter): två
++// synliga sidor och fyra dolda utkast fick fel etikett.
++
++test("trädgårdsbänken: material och mått visas, så att 'Metall 50 tum' och 'Trä 50 tum' inte blir lika", () => {
++  const namn = ["Metall 46 tum", "Metall 40 tum", "Metall 50 tum", "Trä 48 tum", "Trä 50 tum", "Trä 63 tum"];
++  const visade = namn.map((n) => visaValnamn(swedishChoiceValue(n)));
++  assert.deepEqual(visade, [
++    "Metall · 117 cm",
++    "Metall · 102 cm",
++    "Metall · 127 cm",
++    "Trä · 122 cm",
++    "Trä · 127 cm",
++    "Trä · 160 cm",
++  ]);
++  assert.equal(new Set(visade).size, namn.length);
++});
++
++test("intervall inom parentes och bokstavsmått i utkasten", () => {
++  assert.equal(appendCmToInch("(15-16) x 40 tum"), "(38-41) × 102 cm");
++  assert.equal(appendCmToInch("(15-16) x 48 tum"), "(38-41) × 122 cm");
++  assert.equal(visaValnamn(swedishChoiceValue("(15-16) x 40 tum")), "(38-41) × 102 cm");
++  assert.equal(visaValnamn(swedishChoiceValue("L12 x B12 x H2 tum")), "L30 × B30 × H5 cm");
++  assert.equal(visaValnamn(swedishChoiceValue("L48 x B24 x H2 tum")), "L122 × B61 × H5 cm");
++  assert.equal(visaValnamn(swedishChoiceValue("Rotunditet-20 tum")), "Rotunditet · 51 cm");
++  assert.equal(visaValnamn(swedishChoiceValue("Kvadrat-25 tum")), "Kvadrat · 64 cm");
++  assert.equal(visaValnamn(swedishChoiceValue("25cc-12 tum")), "25cc · 30 cm");
++  assert.equal(visaValnamn(swedishChoiceValue("40cc-14 tum")), "40cc · 36 cm");
++});
+diff --git a/lib/option-i18n.ts b/lib/option-i18n.ts
+index 1ef291d39..603218103 100644
+--- a/lib/option-i18n.ts
++++ b/lib/option-i18n.ts
+@@ -116,6 +116,44 @@ function inchToCm(numStr: string): number | null {
+   return Number.isFinite(n) ? Math.round(n * INCH_TO_CM) : null;
+ }
+ 
++// Mått med bokstavsprefix i tum: "H71 x B20 tum", "L22 x B22 x H14 tum",
++// "B16,93 x D15,75 x H44,49 tum" (VEVOR skriver så), eller med ett intervall
++// inom parentes: "(15-16) x 40 tum". Varje tal har en versal framför sig
++// (H = höjd, B = bredd, D = djup, L = längd) eller står inom parentes, och talen
++// sitter ihop med "x". Prefixet är EN versal efter en token-gräns, så "st 20" aldrig blir
++// ett mått. Ingen lookbehind: filen går också till webbläsare (iOS < 16.4).
++const MATT_TAL = String.raw`(?:\(\s*\d+(?:[.,]\d+)?(?:\s*[-–—]\s*\d+(?:[.,]\d+)?)?\s*\)|(?:[A-ZÅÄÖØ]\s?)?\d+(?:[.,]\d+)?)`;
++const MATT_GRANS = String.raw`[\s–—·,(/-]`;
++const BOKSTAVSMATT = new RegExp(
++  `(^|${MATT_GRANS})(${MATT_TAL}(?:\\s*[x×]\\s*${MATT_TAL})+)\\s?([tT][uU][mM]|[iI][nN][cC][hH]|[iI][nN]|")(?![\\p{L}\\d])`,
++  "u",
++);
++
++/**
++ * "4 st - H71 x B20 tum" → "4 st · H180 × B51 cm". Varje tal i måttet blir cm,
++ * texten före ("4 st") och efter följer med. Null när strängen inte har ett
++ * sådant mått (då gäller den vanliga vägen i `appendCmToInch`).
++ *
++ * Vanliga "NxN"-mått utan bokstav rörs inte här: de lämnas orörda, som förut.
++ */
++function bokstavsmattTillCm(str: string): string | null {
++  const m = BOKSTAVSMATT.exec(str);
++  if (!m) return null;
++  // Minst ett tal måste bära en versal framför sig eller stå inom parentes ("(15-16) x 40 tum"),
++  // annars är det ett vanligt NxN-mått.
++  if (!/[A-ZÅÄÖØ]\s?\d|\(/.test(m[2])) return null;
++  const start = m.index + m[1].length;
++  const slut = m.index + m[0].length;
++  // "in" som antal, inte tum: "H2 x B4 in 1 …".
++  if (m[3].toLowerCase() === "in" && /^\s+\d/.test(str.slice(slut))) return null;
++  const cm = m[2]
++    .replace(/\s*[x×]\s*/g, " × ")
++    .replace(/\d+(?:[.,]\d+)?/g, (n) => String(inchToCm(n) ?? n));
++  const fore = str.slice(0, start).replace(/\s*[-–—]\s*$/, "").trim();
++  const efter = str.slice(slut).trim();
++  return [fore, `${cm} cm`, efter].filter(Boolean).join(" · ");
++}
++
+ export function appendCmToInch(s: string): string {
+   const str = typeof s === "string" ? s : "";
+   if (!str) return s;
+@@ -123,6 +161,14 @@ export function appendCmToInch(s: string): string {
+   // Idempotent: redan en cm-siffra någonstans → rör inget.
+   if (/cm/i.test(str)) return str;
+ 
++  // Mått med bokstavsprefix ("H71 x B20 tum"): varje tal blir cm. Utan det här
++  // såg dimensionsvakten nedan inget "N x N" (bokstaven står emellan), och bara
++  // det SISTA måttet fick sin cm-siffra: "4 st - H71 x B20 tum" blev "… tum
++  // (51 cm)" och visades som "51 cm" — samma text för fem olika förpackningar
++  // på trädgårdsspaljén (order 10383, 2026-12-07).
++  const bokstavsmatt = bokstavsmattTillCm(str);
++  if (bokstavsmatt) return bokstavsmatt;
++
+   // Enhetstoken: svenska "tum", engelska "inch"/"in", eller tum-symbolen (").
+   const UNIT = String.raw`(?:tum|inch|in|")`;
+   // Mått: heltal eller decimal (punkt eller komma).
+diff --git a/lib/variant-lage.test.ts b/lib/variant-lage.test.ts
+index 61d48c5a8..ba6fba3c3 100644
+--- a/lib/variant-lage.test.ts
++++ b/lib/variant-lage.test.ts
+@@ -97,3 +97,18 @@ test("visaAxelnamn: Antal heter Förpackning, så att den inte förväxlas med k
+   assert.equal(visaAxelnamn("Antal personer"), "Antal personer");
+   assert.equal(visaAxelnamn(""), "");
+ });
++
++test("texten före tum-måttet följer med, så att förpackningarna förblir olika (trädgårdsspaljén, order 10383)", () => {
++  assert.equal(utanTum("4 st - 20 tum (51 cm)"), "4 st · 51 cm");
++  assert.equal(utanTum("2 st - 20 tum (51 cm)"), "2 st · 51 cm");
++  assert.equal(utanTum("Svart 18x12 tum (≈46 × 30 cm)"), "Svart · 46 × 30 cm");
++  assert.equal(utanTum("2 L - 15 tum (38 cm)"), "2 L · 38 cm");
++  assert.equal(utanTum("Grå, 30 tum (76 cm)"), "Grå · 76 cm");
++});
++
++test("ett rent tum-mått, också ett intervall, visas som förut", () => {
++  assert.equal(utanTum("62 tum (157 cm)"), "157 cm");
++  assert.equal(utanTum("62-65 tum (157-165 cm)"), "157-165 cm");
++  assert.equal(utanTum("62 - 65 tum (157-165 cm)"), "157-165 cm");
++  assert.equal(utanTum("H71 x B20 tum (≈180 × 51 cm)"), "180 × 51 cm");
++});
+diff --git a/lib/variant-lage.ts b/lib/variant-lage.ts
+index 5457cb120..8704997cd 100644
+--- a/lib/variant-lage.ts
++++ b/lib/variant-lage.ts
+@@ -60,11 +60,28 @@ export function variantLage(namn: string, val: Val[]): VariantLage {
+  *   "31.5 tum ( 800mm )"                     → "800 mm"
+  */
+ export function utanTum(etikett: string): string {
+-  const m = (etikett || "").match(/^.*?\btum\b\s*(.*?)\s*\(\s*≈?\s*([^()]*?\d)\s*(cm|mm)\s*\)\s*$/i);
++  const m = (etikett || "").match(/^(.*?)\btum\b\s*(.*?)\s*\(\s*≈?\s*([^()]*?\d)\s*(cm|mm)\s*\)\s*$/i);
+   if (!m) return etikett;
+-  const extra = m[1].trim();
+-  const matt = `${m[2].trim()} ${m[3].toLowerCase()}`;
+-  return extra ? `${matt} · ${extra}` : matt;
++  const fore = textForeTummatt(m[1]);
++  const extra = m[2].trim();
++  const matt = `${m[3].trim()} ${m[4].toLowerCase()}`;
++  return [fore, matt, extra].filter(Boolean).join(" · ");
++}
++
++// Tum-måttet sist i texten före "tum": tal (gärna ett intervall, "62-65"), "x"
++// och en versal framför varje tal ("38.6x15.2", "H71 x B20"). Det som står FÖRE
++// det ("4 st -", "Svart") är text som ska följa med. Förut kastades allt före
++// "tum" bort, så "4 st - H71 x B20 tum (51 cm)" blev "51 cm" och fem olika
++// förpackningar på trädgårdsspaljén fick samma val (order 10383, 2026-12-07).
++// Måttet måste börja vid en token-gräns; ingen lookbehind, filen går också till
++// webbläsare (iOS < 16.4).
++const TUMTAL = String.raw`(?:\(\s*\d+(?:[.,]\d+)?(?:\s*[-–—]\s*\d+(?:[.,]\d+)?)?\s*\)|(?:[A-ZÅÄÖØ]\s?)?\d+(?:[.,]\d+)?(?:\s*[-–—‒−]\s*\d+(?:[.,]\d+)?)?)`;
++const TUMMATT = `${TUMTAL}(?:\\s*[xX×]\\s*${TUMTAL})*`;
++const FORE_TUMMATT = new RegExp(`^(.*?)(?:^|[\\s–—·,(/-])(${TUMMATT})\\s*$`, "u");
++
++function textForeTummatt(fore: string): string {
++  const m = FORE_TUMMATT.exec(fore);
++  return (m ? m[1] : fore).replace(/\s*[-–—,:·]\s*$/, "").trim();
+ }
+ 
+ // Valnamn som de står i Wix men inte ska visas så. Wix API kan inte byta namn

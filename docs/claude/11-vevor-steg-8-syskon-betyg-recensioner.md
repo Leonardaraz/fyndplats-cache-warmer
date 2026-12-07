@@ -634,3 +634,36 @@ inte. Värdet får inte ha parenteser (`varde_ogiltigt`).
 4. **Butikens sida är cachad några minuter efter en ägarskrivning.** `kolla-agare.py` 23:13
    (ålder 144 s) läste den gamla sidan och gav fyra avvikelser, och 23:17 (ålder 99 s) stämde allt.
    Läs åldern på raden *HTTP 200* före tolkningen.
+
+**Order 10383 (2026-12-07): fel länk i uppslaget och val som blev "51 cm".** Leonard bad om
+länken till leverantören för trädgårdsspaljén (`165fce9c`, sju förpackningar i axeln *Bitar -
+Storlek*, kunden köpte *4 st - H71 x B20 tum*, 1 029 kr) och fick huvudartikelns sida, 1 st
+60 × 15 tum. Han skrev att allt kändes fel och att sidan såg rörig ut. Han hade rätt på båda.
+
+1. ☠️ **Orderuppslaget räknade bara ut artikeln per orderrad för Aosom.** `kallaFor` i
+   `app/admin/source-lookup/actions.ts` gav en sammanslagen VEVOR-sida mappningens `sourceUrl`,
+   alltså huvudartikelns. Rätt väg: orderradens variant, `artikelForTask(…, VEVOR_ID_PREFIX)`,
+   artikeln, avläsningens `sokvag`, `sidadress` (`lib/vevor/variant-lank.ts`). Aosoms
+   `lankaVarianter` får inte ta VEVOR-rader, för den laddar ner Aosoms flöde: raderna delas
+   före länkningen. Datavägen är kontrollerad mot skarpa data (variant `eafdf6fc` → SKU →
+   artikel → avläsning, i lager). Rättningen ligger som patch mot `main` i
+   `tools/polish-assets/motor-orderlank-vevor-2026-12-07/` och är inte mergad: poleringsgrenen
+   ligger en månad efter `main` i koden och PR #896 har konflikter. ☠️ **Tills den är mergad ger
+   uppslaget fel länk för varje order på en sammanslagen VEVOR-sida.** Läs variantens artikel ur
+   mappningen (`variants[].supplierVariantId`) och dess sida ur `FyndplatsVevorAvlasningar`.
+2. ☠️ **Butiken kapade valen till "38 cm" och "51 cm".** `appendCmToInch` såg inte `H71 x B20`
+   som ett mått (bokstaven står emellan), så bara det sista talet fick cm, och `utanTum` kastade
+   sedan allt före ordet *tum*. Fem av sju val blev likadana, för varor på 649 till 1 419 kr.
+   Skanning av alla 19 192 produkter (9 480 synliga): två synliga sidor (spaljén och
+   trädgårdsbänken `e4aec6ef`, där *Metall 50 tum* och *Trä 50 tum* båda blev *127 cm*) och fyra
+   utkast. Patchen mot `headless-site` ligger i `tools/polish-assets/butik-valetiketter-2026-12-07/`
+   och är inte deployad, eftersom en butiksdeploy tömmer ISR-cachen och nattens gick 03:38 UTC.
+   Den ska med nästa butiksdeploy.
+3. ☠️ **Ett valnamn går inte att byta i efterhand**, och en ombyggd option byter variant-id och
+   tömmer lagerposterna (`docs/polish/varianter.md`). Ett visningsfel av det här slaget rättas i
+   butikens kod, inte i datan, och på en sida med en betald order vore ombyggnaden en risk.
+4. **Jag gick på en fälla som runbooken redan beskriver** (*Wix-läsfällor*): `products/query`
+   utan `{ "query": { … } }` ignorerar sidningen och ger första sidan igen. Min första skanning
+   läste samma 100 produkter 60 gånger (`nextCursor` oförändrad, 240 synliga av 6 000), och ett
+   anrop med 70 sidor gav tidsgräns efter 60 s. Läs `scanned` mot en känd totalsumma och kör
+   högst 30 sidor per anrop.

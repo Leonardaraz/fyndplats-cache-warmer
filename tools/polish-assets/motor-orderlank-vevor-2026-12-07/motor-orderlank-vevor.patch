@@ -1,0 +1,270 @@
+diff --git a/app/admin/source-lookup/actions.ts b/app/admin/source-lookup/actions.ts
+index 77e0453b7..b20924071 100644
+--- a/app/admin/source-lookup/actions.ts
++++ b/app/admin/source-lookup/actions.ts
+@@ -5,10 +5,13 @@ import type { ProductMappingRecord } from "@/lib/store";
+ import { getV3ProductBySlug } from "@/lib/wix/v3-products";
+ import { fetchOrderByNumber } from "@/lib/wix/orders";
+ import { parseLookupInput, leverantorskallaFor } from "@/lib/import/source-link";
+-import { aosomArtikelForTask } from "@/lib/aosom/artiklar";
++import { aosomArtikelForTask, artikelForTask } from "@/lib/aosom/artiklar";
+ import { unstable_cache } from "next/cache";
+ import { lankaVarianter, feedLankar } from "@/lib/aosom/variant-lank";
+ import { fetchAosomFeed } from "@/lib/aosom/feed";
++import { VEVOR_ID_PREFIX } from "@/lib/store/leverantorsprefix";
++import { WixVevorLager } from "@/lib/vevor/lager";
++import { lankaVevorVarianter, type Artikelsida } from "@/lib/vevor/variant-lank";
+ 
+ /** Leverantörskällan för EN produkt (och, vid ordernummer, en orderrad). */
+ export interface KallRad {
+@@ -26,7 +29,7 @@ export interface KallRad {
+   orderrad?: { sku?: string; quantity: number; productName?: string };
+   /** Något att kontrollera innan beställning (t.ex. färgen gick inte att avgöra). */
+   varning?: string;
+-  /** Mappningens egen Aosom-artikel, när raden kom från en orderrad. */
++  /** Mappningens egen artikel (Aosom eller VEVOR), när raden kom från en orderrad. */
+   huvudartikel?: string;
+ }
+ 
+@@ -58,7 +61,8 @@ function kallaFor(
+   const kalla = leverantorskallaFor(mapping);
+   let artikelnummer = kalla.artikelnummer;
+   let varning: string | undefined;
+-  const huvudartikel = rad && kalla.leverantor === "aosom" ? kalla.artikelnummer : undefined;
++  const huvudartikel =
++    rad && (kalla.leverantor === "aosom" || kalla.leverantor === "vevor") ? kalla.artikelnummer : undefined;
+   // En sammanslagen Aosom-sida bär en artikel per färg. Orderradens variant
+   // avgör vilken; går den inte att avgöra sägs det, i stället för att gissa.
+   if (rad && kalla.leverantor === "aosom") {
+@@ -66,6 +70,14 @@ function kallaFor(
+     if ("artikel" in svar) artikelnummer = svar.artikel;
+     else varning = `Kontrollera färgen hos Aosom: ${svar.skal}. Numret nedan är sidans huvudartikel.`;
+   }
++  // Det gör en sammanslagen VEVOR-sida också, med en artikel per storlek,
++  // förpackning eller färg. Order 10383 (2026-12-07): kunden köpte 4 st
++  // H71 x B20 tum, och knappen öppnade huvudartikeln, 1 st H60 x B15 tum.
++  if (rad && kalla.leverantor === "vevor") {
++    const svar = artikelForTask({ wixVariantId: rad.variantId, sku: rad.sku, variantChoices: {} }, mapping, VEVOR_ID_PREFIX);
++    if ("artikel" in svar) artikelnummer = svar.artikel;
++    else varning = `Kontrollera varianten hos VEVOR: ${svar.skal}. Länken nedan är sidans huvudartikel.`;
++  }
+   return {
+     wixProductId,
+     title: mapping.seoTitle,
+@@ -93,6 +105,17 @@ const cachadeFeedLankar = unstable_cache(
+   { revalidate: 6 * 60 * 60, tags: ["aosom-feed-lankar"] },
+ );
+ 
++/**
++ * Var VEVOR-artiklarnas sidor ligger, ur läsarens avläsningar (artikel →
++ * sökväg). En läsning per uppslag: bara de artiklar en orderrad behöver.
++ */
++async function lasVevorSidor(artiklar: string[]): Promise<Map<string, Artikelsida>> {
++  const avlasningar = await new WixVevorLager().avlasningar(artiklar);
++  const ut = new Map<string, Artikelsida>();
++  for (const [artikel, a] of avlasningar) ut.set(artikel, { sokvag: a.sokvag, borta: a.borta });
++  return ut;
++}
++
+ const SAKNAR_MAPPNING = (id: string) =>
+   `Produkten (${id.slice(0, 8)}…) saknar leverantörsmappning i FyndplatsMappings. ` +
+   "Importerades den inte via verktyget? Mappa den i så fall via /admin/mappning.";
+@@ -145,12 +168,20 @@ export async function lookupSourceAction(input: string): Promise<LookupResult> {
+       );
+       // Aosom har en egen adress per artikel. Utan den öppnade knappen sidans
+       // förvalda variant, inte den kunden köpte (order 10052, 2026-09-30).
+-      const kallor = await lankaVarianter(
+-        rader.filter((r): r is KallRad => !("fel" in r)),
+-        cachadeFeedLankar,
+-      );
+-      let i = 0;
+-      const lankade = rader.map((r) => ("fel" in r ? r : kallor[i++]));
++      // VEVOR också, ur läsarens avläsningar (order 10383, 2026-12-07). Raderna
++      // delas först: Aosoms funktion laddar ner Aosoms flöde så fort en rad
++      // bär en annan artikel än huvudartikeln, även en VEVOR-rad.
++      const kallrader = rader.filter((r): r is KallRad => !("fel" in r));
++      const vevorRader = kallrader.filter((r) => r.leverantor === "VEVOR");
++      const ovrigaRader = kallrader.filter((r) => r.leverantor !== "VEVOR");
++      const [ovrigaLankade, vevorLankade] = await Promise.all([
++        lankaVarianter(ovrigaRader, cachadeFeedLankar),
++        lankaVevorVarianter(vevorRader, lasVevorSidor),
++      ]);
++      const ersatt = new Map<KallRad, KallRad>();
++      ovrigaRader.forEach((r, i) => ersatt.set(r, ovrigaLankade[i]));
++      vevorRader.forEach((r, i) => ersatt.set(r, vevorLankade[i]));
++      const lankade = rader.map((r) => ("fel" in r ? r : (ersatt.get(r) ?? r)));
+       return { ok: true, matchedBy: "order", order: order.number, rader: lankade };
+     } else if (target.kind === "sku") {
+       // ⚠️ EN SKU KAN SITTA PÅ FLERA PRODUKTER. Importen härleder variant-SKU:n
+diff --git a/lib/vevor/variant-lank.test.ts b/lib/vevor/variant-lank.test.ts
+new file mode 100644
+index 000000000..c5c31b339
+--- /dev/null
++++ b/lib/vevor/variant-lank.test.ts
+@@ -0,0 +1,86 @@
++import { describe, it, expect, vi } from "vitest";
++import { lankaVevorVarianter, type Artikelsida } from "./variant-lank";
++import type { LankbarRad } from "../aosom/variant-lank";
++
++const HUVUD = "https://eur.vevor.com/exempel-c_1/vevor-exempel-1-st-p_000000000001?lang=sv&currency=SEK";
++const FYRA = "/exempel-c_1/vevor-exempel-4-pack-p_000000000002";
++
++const sidor = (r: Record<string, Artikelsida>) => async () => new Map(Object.entries(r));
++const rad = (r: LankbarRad): LankbarRad => r;
++
++describe("lankaVevorVarianter", () => {
++  it("byter till variantens egen VEVOR-adress när kunden köpte en annan artikel än huvudartikeln", async () => {
++    const hamta = vi.fn(sidor({ B2: { sokvag: FYRA, borta: false } }));
++    const [r] = await lankaVevorVarianter([rad({ artikelnummer: "B2", huvudartikel: "A1", kallUrl: HUVUD })], hamta);
++    expect(r.kallUrl).toBe(`https://eur.vevor.com${FYRA}?lang=sv&currency=SEK`);
++    expect(r.varning).toBeUndefined();
++    expect(hamta).toHaveBeenCalledWith(["B2"]);
++  });
++
++  it("hämtar inte avläsningarna när raden redan är huvudartikeln eller saknar huvudartikel", async () => {
++    const hamta = vi.fn(sidor({}));
++    const rader = [
++      { artikelnummer: "A1", huvudartikel: "A1", kallUrl: HUVUD },
++      { artikelnummer: "X", kallUrl: null },
++    ];
++    expect(await lankaVevorVarianter(rader, hamta)).toBe(rader);
++    expect(hamta).not.toHaveBeenCalled();
++  });
++
++  it("jämför artikelnumret utan hänsyn till versaler", async () => {
++    const [r] = await lankaVevorVarianter(
++      [rad({ artikelnummer: "b2", huvudartikel: "a1", kallUrl: HUVUD })],
++      sidor({ B2: { sokvag: FYRA, borta: false } }),
++    );
++    expect(r.kallUrl).toContain("p_000000000002");
++  });
++
++  it("hämtar en gång för flera rader, och bara de artiklar som behövs", async () => {
++    const hamta = vi.fn(sidor({ B2: { sokvag: FYRA, borta: false }, C3: { sokvag: "/x/y-p_0123456789", borta: false } }));
++    const ut = await lankaVevorVarianter(
++      [
++        { artikelnummer: "B2", huvudartikel: "A1", kallUrl: HUVUD },
++        { artikelnummer: "A1", huvudartikel: "A1", kallUrl: HUVUD },
++        { artikelnummer: "C3", huvudartikel: "A1", kallUrl: HUVUD },
++        { artikelnummer: "B2", huvudartikel: "A1", kallUrl: HUVUD },
++      ],
++      hamta,
++    );
++    expect(hamta).toHaveBeenCalledTimes(1);
++    expect(hamta).toHaveBeenCalledWith(["B2", "C3"]);
++    expect(ut.map((r) => r.kallUrl)).toEqual([
++      `https://eur.vevor.com${FYRA}?lang=sv&currency=SEK`,
++      HUVUD,
++      "https://eur.vevor.com/x/y-p_0123456789?lang=sv&currency=SEK",
++      `https://eur.vevor.com${FYRA}?lang=sv&currency=SEK`,
++    ]);
++  });
++
++  it("varnar och behåller huvudsidan när artikeln saknas bland avläsningarna", async () => {
++    const [r] = await lankaVevorVarianter([rad({ artikelnummer: "B2", huvudartikel: "A1", kallUrl: HUVUD })], sidor({}));
++    expect(r.kallUrl).toBe(HUVUD);
++    expect(r.varning).toMatch(/Välj varianten med artikelnummer B2/);
++    expect(r.varning).toMatch(/VEVOR-avläsningarna/);
++    expect(r.varning).not.toMatch(/Aosom/);
++  });
++
++  it("varnar när avläsningarna inte går att hämta, och behåller en tidigare varning", async () => {
++    const [r] = await lankaVevorVarianter(
++      [{ artikelnummer: "B2", huvudartikel: "A1", kallUrl: HUVUD, varning: "Tidigare." }],
++      async () => {
++        throw new Error("503");
++      },
++    );
++    expect(r.kallUrl).toBe(HUVUD);
++    expect(r.varning).toMatch(/^Tidigare\. Länken öppnar produktens huvudsida \(VEVOR-avläsningarna gick inte att hämta\)/);
++  });
++
++  it("ger länken men varnar när artikeln står som borta", async () => {
++    const [r] = await lankaVevorVarianter(
++      [rad({ artikelnummer: "B2", huvudartikel: "A1", kallUrl: HUVUD })],
++      sidor({ B2: { sokvag: FYRA, borta: true } }),
++    );
++    expect(r.kallUrl).toContain("p_000000000002");
++    expect(r.varning).toMatch(/borta hos VEVOR/);
++  });
++});
+diff --git a/lib/vevor/variant-lank.ts b/lib/vevor/variant-lank.ts
+new file mode 100644
+index 000000000..2d1452a89
+--- /dev/null
++++ b/lib/vevor/variant-lank.ts
+@@ -0,0 +1,74 @@
++// lib/vevor/variant-lank.ts
++//
++// Länken "Öppna hos VEVOR" till den artikel kunden köpte, inte sidans huvudartikel.
++//
++// VARFÖR (Leonard 2026-12-07, order 10383). En sammanslagen VEVOR-sida bär en
++// artikel per variant (`supplierVariantId`), och uppslaget kunde redan räkna ut
++// rätt artikel per orderrad (`artikelForTask`). Men länken var mappningens
++// `sourceUrl`, alltså huvudartikelns sida: kunden hade köpt "4 st, H71 x B20
++// tum" och knappen öppnade "1 st, H60 x B15 tum". Leonard bad om länken, fick
++// fel sida och skrev att allt kändes fel.
++//
++// VEVOR har en egen adress per artikel (`…-p_<webbid>`), precis som Aosom. Den
++// står i läsarens avläsning (`FyndplatsVevorAvlasningar`, fältet `sokvag`), så
++// länken byggs av avläsningen med samma `sidadress` som läsaren själv använder.
++// Avläsningarna hämtas bara när en rad faktiskt behöver dem (varianten är en
++// annan än huvudartikeln), på samma sätt som Aosoms flöde i
++// lib/aosom/variant-lank.ts.
++//
++// ☠️ HELLRE VARNING ÄN FEL SIDA. Finns artikeln inte bland avläsningarna, eller
++// går de inte att hämta, står huvudsidans länk kvar med en varning som säger
++// vilken artikel som ska väljas där.
++//
++// ☠️ DEN HÄR FUNKTIONEN TAR BARA VEVOR-RADER. Aosoms `lankaVarianter` laddar
++// ner Aosoms flöde så fort en rad bär en huvudartikel som skiljer sig från
++// artikeln: gav man den en VEVOR-rad blev det en tung nedladdning och en
++// varning om "Aosoms flöde" på en VEVOR-order. Anroparen delar raderna först.
++
++import type { LankbarRad } from "../aosom/variant-lank";
++import { sidadress } from "./sida";
++
++/** Vad läsaren vet om en artikels sida: var den ligger och om den är borta. */
++export interface Artikelsida {
++  sokvag: string;
++  borta: boolean;
++}
++
++const nyckel = (s: string) => s.trim().toUpperCase();
++
++export async function lankaVevorVarianter<T extends LankbarRad>(
++  rader: T[],
++  hamtaSidor: (artiklar: string[]) => Promise<Map<string, Artikelsida>>,
++): Promise<T[]> {
++  const behover = (r: T) =>
++    !!r.huvudartikel && !!r.artikelnummer && nyckel(r.artikelnummer) !== nyckel(r.huvudartikel);
++  if (!rader.some(behover)) return rader;
++
++  const artiklar = [...new Set(rader.filter(behover).map((r) => r.artikelnummer.trim()))];
++  let sidor: Map<string, Artikelsida> | null = null;
++  let fel: string | null = null;
++  try {
++    sidor = await hamtaSidor(artiklar);
++  } catch (e) {
++    fel = e instanceof Error ? e.message : String(e);
++  }
++  // Läsarens nycklar är artikelnumret som det lästes; jämför utan hänsyn till
++  // versaler så att en annan stavning i mappningen inte tappar länken.
++  const perNyckel = new Map<string, Artikelsida>();
++  for (const [artikel, sida] of sidor ?? []) perNyckel.set(nyckel(artikel), sida);
++
++  return rader.map((r) => {
++    if (!behover(r)) return r;
++    const sida = perNyckel.get(nyckel(r.artikelnummer));
++    if (sida?.sokvag) {
++      const kallUrl = sidadress(sida.sokvag);
++      if (!sida.borta) return { ...r, kallUrl };
++      const borta = `Artikeln står som borta hos VEVOR, så sidan kan svara 404. Kontrollera innan du beställer.`;
++      return { ...r, kallUrl, varning: r.varning ? `${r.varning} ${borta}` : borta };
++    }
++    const skal = fel ? "VEVOR-avläsningarna gick inte att hämta" : "artikeln finns inte bland VEVOR-avläsningarna just nu";
++    const varning =
++      `Länken öppnar produktens huvudsida (${skal}). Välj varianten med artikelnummer ${r.artikelnummer} där.`;
++    return { ...r, varning: r.varning ? `${r.varning} ${varning}` : varning };
++  });
++}
