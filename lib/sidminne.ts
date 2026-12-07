@@ -21,8 +21,12 @@
 //   window.__fpNy       = t         en ny post lades i historiken (pushState)
 //   window.__fpStart    = adress    sidan dokumentet laddades på
 //
-// Bara ett tryck flyttar produktsidan. Bakåt, framåt, en omladdning och en
-// landning från Google lämnar webbläsarens egen plats orörd.
+// Ett tryck flyttar produktsidan till bilderna, och sedan 2026-12-07 gör en ny
+// landning det också: från Google, en annan sajt, ett bokmärke eller en länk
+// som laddar om hela sidan (Leonard: "när man klickar från google eller annat
+// … hamnar man centrerat på produktbilderna, samma princip" som efter Nästa).
+// Bakåt, framåt, en omladdning och en adress med # lämnar webbläsarens egen
+// plats orörd, och på datorn flyttas ingenting.
 //
 // ☠️ EN SÖKNING STRAX EFTER BAKÅT ÅTERSTÄLLDE ETT GAMMALT LÄGE (2026-11-20).
 // Sökrutan byter sida med router.push från en knapp, ett chip eller Enter, och
@@ -88,22 +92,30 @@ export function laddadesOm(w: Fonster, navigeringstyp: string | undefined, adres
 
 // ── Produktsidan efter en hel sidladdning ────────────────────────────────────
 //
-// Några länkar till produkter är vanliga <a> (förslagen i varukorgen,
-// auktionskorten, köpguidernas produkter) och laddar om hela sidan. Då finns
-// window.__fpKlick inte kvar, så sidhuvudets skript sparar trycket även i
-// sessionStorage. Skriptet nedan ligger sist i produktvyn och körs bara vid en
-// hel sidladdning (React kör inte skript den lägger in själv), innan sidan
-// ritats färdigt. Det ligger sist och inte direkt efter galleriet: först då
-// är sidan lång nog att rullas ner till bilderna utan att stanna för tidigt.
+// Skriptet nedan ligger sist i produktvyn och körs bara vid en hel sidladdning
+// (React kör inte skript den lägger in själv), innan sidan ritats färdigt. Det
+// ligger sist och inte direkt efter galleriet: först då är sidan lång nog att
+// rullas ner till bilderna utan att stanna för tidigt.
+//
+// ☠️ VARJE NY LANDNING PÅ MOBILEN, INTE BARA EFTER ETT TRYCK (Leonard
+// 2026-12-07). Förut krävdes ett tryck i butiken (sidhuvudets skript sparar det
+// i sessionStorage, eftersom window.__fpKlick inte överlever en hel
+// sidladdning), och den som kom från Google landade överst: brödsmulan och
+// föregående/nästa-raden ovanför bilden, och på en iPhone 13 syntes två
+// tredjedelar av bilden. Nu räcker det att dokumentet laddades som en ny
+// navigering ("navigate"). Trycket läses inte längre här, bara städas bort.
+// Ingen rullning vid omladdning eller bakåt/framåt (webbläsaren ställer
+// tillbaka sin plats), med # i adressen (#recensioner och andra mål), när
+// kunden redan hunnit rulla själv (scrollY över 4 px på en långsam
+// förbindelse), eller bredare än 760 px.
 
 export const KLICK_NYCKEL = "fp-klick";
 
 export const LANDA_SKRIPT =
-  "(function(){try{var r=sessionStorage.getItem('" + KLICK_NYCKEL + "');if(!r)return;" +
-  "sessionStorage.removeItem('" + KLICK_NYCKEL + "');var k=JSON.parse(r),nu=Date.now()," +
-  "n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];" +
-  "if(!k||k.p!==location.pathname||nu<k.t||nu-k.t>" + SIGNAL_MS + "||location.hash||" +
-  "n&&n.type!=='navigate'||!matchMedia('(max-width: 760px)').matches)return;" +
+  "(function(){try{try{sessionStorage.removeItem('" + KLICK_NYCKEL + "')}catch(e){}" +
+  "var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];" +
+  "if(n?n.type!=='navigate':performance.navigation&&performance.navigation.type!==0)return;" +
+  "if(location.hash||scrollY>4||!matchMedia('(max-width: 760px)').matches)return;" +
   "var g=document.querySelector('.pdp > .gallery');if(!g)return;" +
   "var h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';" +
   "var till=function(){var e=document.querySelector('header'),u=e?Math.max(0,e.getBoundingClientRect().bottom):0;" +

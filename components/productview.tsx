@@ -23,7 +23,7 @@ import { formatPrice } from "../lib/price-range";
 import { ratingSummary } from "../lib/rating";
 import { Stars } from "./stars";
 import { GPSR_FLIK_RE, GPSR_FLIK_TITEL } from "../lib/gpsr-flik";
-import { useLandaVidBilder } from "./use-landa-vid-bilder";
+import { rullaDirekt, useLandaVidBilder } from "./use-landa-vid-bilder";
 import { LANDA_SKRIPT } from "../lib/sidminne";
 import { KONTAKT_FLIK_HTML, kontaktFlikLankar, normVariant } from "../lib/kontakt/kontakt";
 import { fraktRad } from "../lib/shipping";
@@ -361,6 +361,27 @@ export function ProductView({
   const [added, setAdded] = useState(false);
   // Beskrivningen efter första stycket, bakom "Läs mer" (Leonard 2026-12-06).
   const [helaBeskrivningen, setHelaBeskrivningen] = useState(false);
+  // "Visa mindre" fäller ihop texten igen (Leonard 2026-12-07: "det går inte
+  // att backa så det blir lite text igen"). Knappen står under den utfällda
+  // texten, så kunden står långt ner när den trycks: utan att flytta sidan låg
+  // hen kvar bland recensionerna när texten krympte. Om produkten ställs då
+  // under sidhuvudet, och fokus går tillbaka till "Läs mer".
+  const omRef = useRef<HTMLDivElement>(null);
+  const lasMerRef = useRef<HTMLButtonElement>(null);
+  const fallIhop = useRef(false);
+  useLayoutEffect(() => {
+    if (helaBeskrivningen || !fallIhop.current) return;
+    fallIhop.current = false;
+    const sek = omRef.current;
+    if (sek) {
+      // Sidhuvudets höjd, som i components/use-landa-vid-bilder.ts: på mobilen
+      // glider det fram när sidan rullar uppåt, och rubriken ska stå under det.
+      const huvud = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
+      const topp = sek.getBoundingClientRect().top;
+      if (topp < huvud) rullaDirekt(scrollY + topp - huvud - 16);
+    }
+    lasMerRef.current?.focus({ preventScroll: true });
+  }, [helaBeskrivningen]);
 
   // Multi-axel (Färg × Storlek): en väljare per axel. `picked` = valt val per axel
   // (startar på första variant i lager). currentVariant = varianten för hela den
@@ -1055,7 +1076,7 @@ export function ProductView({
           return (
             <>
               {matt && matt.rader.length > 0 && <MattSektion matt={matt} foto={mattFoto} />}
-              <div className="pdp-section pdp-om">
+              <div className="pdp-section pdp-om" ref={omRef}>
                 <h2>Om produkten</h2>
                 {descriptionHtml ? (
                   <>
@@ -1071,6 +1092,7 @@ export function ProductView({
                         />
                         {!helaBeskrivningen && (
                           <button
+                            ref={lasMerRef}
                             type="button"
                             className="pdp-las-mer"
                             aria-expanded={false}
@@ -1082,6 +1104,20 @@ export function ProductView({
                             }}
                           >
                             Läs mer
+                          </button>
+                        )}
+                        {helaBeskrivningen && (
+                          <button
+                            type="button"
+                            className="pdp-las-mer"
+                            aria-expanded={true}
+                            aria-controls="pdp-om-resten"
+                            onClick={() => {
+                              fallIhop.current = true;
+                              setHelaBeskrivningen(false);
+                            }}
+                          >
+                            Visa mindre
                           </button>
                         )}
                       </>

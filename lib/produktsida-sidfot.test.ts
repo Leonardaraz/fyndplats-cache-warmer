@@ -170,6 +170,21 @@ describe("Om produkten: första stycket syns, resten bakom Läs mer", () => {
     // Måtten står före beskrivningen.
     assert.ok(vy.indexOf("<MattSektion") > -1 && vy.indexOf("<MattSektion") < vy.indexOf("<h2>Om produkten</h2>"));
   });
+
+  it("☠️ Visa mindre fäller ihop texten och ställer Om produkten under sidhuvudet (Leonard 2026-12-07)", () => {
+    const vy = las("components", "productview.tsx");
+    // Knappen finns bara när texten är utfälld, under den, och styr samma ruta.
+    assert.match(vy, /\{helaBeskrivningen && \(\s*<button\s+type="button"\s+className="pdp-las-mer"\s+aria-expanded=\{true\}\s+aria-controls="pdp-om-resten"/);
+    assert.match(vy, /fallIhop\.current = true;\s*setHelaBeskrivningen\(false\);\s*\}\}\s*>\s*Visa mindre/);
+    const knapp = vy.search(/>\s*Visa mindre\s*<\/button>/);
+    assert.ok(knapp > -1 && vy.indexOf('id="pdp-om-resten"') < knapp, "knappen står under den utfällda texten");
+    // Före nästa bild (useLayoutEffect), och bara om rubriken hamnat ovanför sidhuvudet.
+    assert.match(vy, /useLayoutEffect\(\(\) => \{\s*if \(helaBeskrivningen \|\| !fallIhop\.current\) return;/);
+    assert.match(vy, /const huvud = document\.querySelector\("header"\)\?\.getBoundingClientRect\(\)\.height \?\? 0;\s*const topp = sek\.getBoundingClientRect\(\)\.top;\s*if \(topp < huvud\) rullaDirekt\(scrollY \+ topp - huvud - 16\);/);
+    assert.match(vy, /lasMerRef\.current\?\.focus\(\{ preventScroll: true \}\);/);
+    assert.match(vy, /<div className="pdp-section pdp-om" ref=\{omRef\}>/);
+    assert.match(vy, /ref=\{lasMerRef\}\s+type="button"\s+className="pdp-las-mer"\s+aria-expanded=\{false\}/);
+  });
 });
 
 describe("nyckelfakta: de fyra första punkterna under Egenskaper, ordagrant", () => {

@@ -6461,7 +6461,8 @@ Produktsidan (gäller alla bredder utom punkt 1):
 10. **"Om produkten"** i stället för "Beskrivning": första stycket syns, resten
     bakom "Läs mer" (`delaBeskrivning`). ☠️ Resten står kvar i HTML:en med
     `hidden`, så ingen text försvinner för Google, och delningen sker aldrig
-    inne i en lista eller ett block.
+    inne i en lista eller ett block. Sedan 2026-12-07 fäller "Visa mindre"
+    under texten ihop den igen (se nedan).
 11. **Fördelningen per betyg** bredvid snittet i kundrecensionerna
     (`lib/betygsfordelning.ts`), räknad på alla omdömen som snittet bygger på.
     Trustpilot-grenen (`PdpReviewsSection`) är orörd.
@@ -6603,6 +6604,29 @@ framme först när den nya sidan landat (`components/huvud-gom.tsx`). Med
 Föregående/Nästa ovanför bilden blev rullningen längre och felet 24 px: bilden
 började 109 px ner under ett sidhuvud som slutade på 133. Nu räknas med
 sidhuvudets höjd, och bilden står 145 px ner (www före ändringen: 147).
+
+**Också den som kommer från Google landar vid bilderna** (Leonard 2026-12-07:
+"när man klickar från google eller annat för en produktsida så hamnar man
+centrerat på produktbilderna … samma princip"). Förut gällde det bara efter ett
+tryck i butiken, med flit sedan 2026-10-07. En landning utifrån började överst,
+med brödsmulan och Föregående/Nästa ovanför bilden: på www i iPhone 13-storlek
+började bilden 367 px ner, två tredjedelar av den syntes ovanför den fasta
+köpraden, och på en iPhone SE en tredjedel. Nu rullar `LANDA_SKRIPT`
+(`lib/sidminne.ts`, sist i produktvyn, innan sidan ritats färdigt) vid varje
+hel sidladdning som är en ny navigering: från Google, en annan sajt, ett
+bokmärke eller en länk som laddar om hela sidan. ☠️ Inte vid omladdning eller
+bakåt/framåt (webbläsaren ställer tillbaka sin plats), inte med # i adressen,
+inte om kunden hunnit rulla själv (över 4 px), och inte bredare än 760 px.
+Trycket i sessionStorage läses inte längre där, bara städas bort; mjuka
+sidbyten inne i butiken går som förut genom `useLandaVidBilder`. Äldre Safari
+utan navigeringsposten avgörs med `performance.navigation`.
+
+**"Visa mindre" under den utfällda texten** (Leonard samma dag: "det går inte
+att backa så det blir lite text igen"). Knappen fäller ihop "Om produkten"
+igen. Den står under texten, så kunden står långt ner när den trycks; när
+texten krymper hade hen annars legat kvar bland recensionerna. Om produkten
+ställs därför under sidhuvudet, före nästa bild (`useLayoutEffect`), men bara
+när rubriken hamnat ovanför det, och fokus går tillbaka till "Läs mer".
 
 **☠️ iOS 26.0: köpraden mitt på skärmen** (ett klipp från en kunds iPhone samma
 kväll, på www). Så fort Safaris verktygsfält fälldes ihop stod köpraden ungefär
