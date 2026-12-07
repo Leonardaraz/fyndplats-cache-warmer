@@ -1,0 +1,42 @@
+{
+  "2ce89fd7": {
+    "productId": "2ce89fd7-3b64-4b58-800d-012bb05c8544",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-mc9r2f",
+        "betyg": 5,
+        "datum": "2026-06-09",
+        "foton": 0,
+        "text": "Facile à utiliser et très solide je l utilise 12 fois par mois pour tout mes déplacements. je le recommande fortement"
+      },
+      {
+        "id": "gen-d8i8if",
+        "betyg": 5,
+        "datum": "2025-06-10",
+        "foton": 3,
+        "text": "excelente producto justo lo que buscaba aunque mi necesidades eran un poco mas chica de altura ya que es la unica mas chica en su estilo me queda 12\" de espacio libre tendre que buscar algo para rellenar ese espacio opte por comprar otra para mi otra spot ligth. Excellent product, just what I was looking for. Although I needed a slightly shorter height, since it's the only smaller model in its class, I still have 12 inches of clearance left. I'll have to find something to fill that space. I opted to buy another one for my other light."
+      },
+      {
+        "id": "gen-2osx99",
+        "betyg": 4,
+        "datum": "2025-04-12",
+        "foton": 0,
+        "text": "Bought this for my photography business, very well made, does the job"
+      }
+    ]
+  },
+  "68be8941": {
+    "productId": "68be8941-54f0-4249-919c-5b3060a921fb",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
