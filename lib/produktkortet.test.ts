@@ -196,7 +196,10 @@ describe("ett ord för kundtjänsten", () => {
 
   it("sidfotens spalt heter Hjälp och bär länken Kundtjänst", () => {
     const sidfot = las("components", "site.tsx");
-    assert.match(sidfot, /<div className="fcol"><div className="fhead">Hjälp<\/div><a href="\/vanliga-fragor">Vanliga frågor<\/a>/);
+    // Sedan 2026-12-06 heter spalten "Mer hjälp" på mobilen, där de fyra
+    // vanligaste länkarna står som stora knappar under rubriken Hjälp.
+    assert.match(sidfot, /<div className="fcol fcol-hjalp">\s*<div className="fhead"><span className="fhead-dator">Hjälp<\/span><span className="fhead-mobil">Mer hjälp<\/span><\/div>/);
+    assert.match(sidfot, /<nav className="fhjalp" aria-label="Hjälp">\s*<div className="fhead">Hjälp<\/div>/);
     assert.match(sidfot, /<a href="\/kundtjanst">Kundtjänst<\/a>/);
     assert.doesNotMatch(sidfot, /Kundservice<\/div>/);
   });

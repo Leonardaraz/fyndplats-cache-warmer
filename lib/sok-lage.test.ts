@@ -387,10 +387,14 @@ describe("produktsidans huvudbild börjar hämtas i trycket", () => {
     assert.match(varm, /if \(!url \|\| !img\.complete \|\| img\.naturalWidth === 0\) continue;\s+if \(wixMediaKey\(url\) !== nyckel \|\| wixUtbredd\(url\) < KORTBILD_MINSTA_BREDD\) continue;/);
     assert.match(varm, /const KORTBILD_MINSTA_BREDD = 250;/);
     assert.match(varm, /if \(!bild \|\| !kortbild \|\| Date\.now\(\) - kortbild\.nar > KORTBILD_GALLER_MS\) return null;\s+return wixMediaKey\(bild\) === kortbild\.nyckel \? kortbild\.url : null;/);
-    // Galleriet: bara det första lagret, och utan kortbild är allt som förut.
+    // Galleriet: kortets bild bara under det första lagret. Andra lager kan få
+    // bildrutans fil på samma sätt (lib/produktbilder-fart.test.ts); utan någon
+    // av dem är allt som förut.
     assert.match(galleri, /const \[kortbild\] = useState\(\(\) => kortbildFor\(main\)\);/);
-    assert.match(galleri, /placeholder=\{isInitial && kortbild \? "empty" : "blur"\}/);
-    assert.match(galleri, /style=\{isInitial && kortbild \? \{ backgroundImage: `url\("\$\{kortbild\.replace\(\/"\/g, "%22"\)\}"\)`, backgroundSize: "cover", backgroundPosition: "center" \} : undefined\}/);
+    assert.match(galleri, /const underBild = isInitial && kortbild \? kortbild : forhand\[src\];/);
+    assert.match(galleri, /placeholder=\{underBild \? "empty" : "blur"\}/);
+    assert.match(galleri, /style=\{underBild \? somBakgrund\(underBild\) : undefined\}/);
+    assert.match(galleri, /const somBakgrund = \(url: string\) => \(\{\s+backgroundImage: `url\("\$\{url\.replace\(\/"\/g, "%22"\)\}"\)`,\s+backgroundSize: "cover",\s+backgroundPosition: "center",\s+\}\);/);
   });
 
   it("☠️ anslutningen till Wix bildserver öppnas utan crossOrigin: bilder hämtas utan CORS", () => {

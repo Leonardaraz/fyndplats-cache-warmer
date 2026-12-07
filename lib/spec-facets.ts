@@ -1132,3 +1132,140 @@ export function specOvre(hi: number, skala: SpecSkala): number {
 export function specUndre(lo: number, skala: SpecSkala): number {
   return lo <= skala.min ? -Infinity : lo;
 }
+
+// ── Måttsektionen på produktsidan (Leonard 2026-12-06) ─────────────────────
+//
+// En egen läsning, inte lasSpec: filtren rörs inte. Raden "Mått med skivan
+// nere (längd × bredd × höjd): 1000 × 480 × 405 mm" har ett × i nyckeln, och
+// specRader läser den inte som en rad, så soffbordet fick inga mått alls.
+// Här räcker det att nyckeln BÖRJAR med ett måttord, och förklaringen inom
+// parentes i nyckeln får bestämma vilket mått som är vilket.
+
+export type MattDel = { etikett: string; cm: Varde };
+/** Ett mått på bilden: färdigt att skriva ut ("40,5 cm") och som tal i cm
+ *  (ett spann räknas som sitt mittvärde). */
+export type SkissDel = { etikett: string; text: string; cm: number };
+export type MattUppgifter = {
+  /** Bildens tre mått: två vågräta och höjden. Null när något av dem saknas. */
+  skiss: { forsta: SkissDel; andra: SkissDel; hojd: SkissDel } | null;
+  /** Tabellens rader: måtten i cm, vikten och materialet som de står. */
+  rader: { etikett: string; varde: string }[];
+};
+
+/** Ett mått i cm med decimalkomma: 40,5 cm, 40,5–54,5 cm. */
+export function cmText(v: Varde): string {
+  const t = (n: number) => String(runda(n)).replace(".", ",");
+  return Array.isArray(v) ? `${t(v[0])}–${t(v[1])} cm` : `${t(v)} cm`;
+}
+
+/** Alla "Nyckel: värde"-rader i ordning, också med × och parentes i nyckeln. */
+function allaRader(html: string, extra: readonly string[]): [string, string][] {
+  const ut: [string, string][] = [];
+  for (const [, k, v] of html.matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>\s*<td[^>]*>([\s\S]*?)<\/td>/gi)) {
+    ut.push([utanTaggar(k), utanTaggar(v)]);
+  }
+  const text = avkoda(html.replace(/<(br|\/p|\/li|\/div|\/h\d|\/tr)[^>]*>/gi, "\n").replace(/<[^>]+>/g, ""));
+  for (const rad of [...text.split("\n"), ...extra]) {
+    const m = /^\s*[•·\-–]?\s*([A-ZÅÄÖ][^:\n]{0,60}?)\s*:\s*(\S.*)$/.exec(rad);
+    if (m) ut.push([m[1].trim(), m[2].trim()]);
+  }
+  return ut;
+}
+
+const MATTRAD = /^(?:mått|yttermått|totalmått|produktmått|dimensioner|storlek)(?![a-zåäö])/;
+/** Rader om något annat än själva varan: kartongen, en låda, insidan. */
+const INTE_VARAN = /paket|kartong|förpackning|emballage|frakt|låd|innermått|insida|öppning|sitt/;
+const DECIMAL_EJ_SKILJE = /[;,](?!\d)/;
+
+/** Står flera mått i samma värde är det flera storlekar: inget gissas. */
+function flerStorlekar(varde: string): boolean {
+  return varde.split(DECIMAL_EJ_SKILJE).filter((d) => /\d\s*(?:mm|cm|m)?\s*[×xX*]\s*[\dØø]/.test(d)).length >= 2;
+}
+
+/**
+ * Måtten, vikten och materialet ur produktens egna specifikationer, för
+ * produktsidans måttsektion. mm och m räknas om till cm. Tomt (inga rader, ingen
+ * skiss) när inget gick att läsa.
+ */
+export function mattUppgifter(namn: string, html: string, specLines: readonly string[] = []): MattUppgifter {
+  const rader = allaRader(html || "", specLines);
+  const hitta = (...nycklar: string[]) => rader.find(([k]) => nycklar.includes(k.toLowerCase()))?.[1];
+
+  let forsta: MattDel | undefined;
+  let andra: MattDel | undefined;
+  let hojd: MattDel | undefined;
+
+  const mattrad = rader.find(([k, v]) => {
+    const n = k.toLowerCase();
+    return MATTRAD.test(n) && !INTE_VARAN.test(n) && /\d/.test(v);
+  });
+  if (mattrad && !flerStorlekar(mattrad[1])) {
+    const [nyckel, varde] = mattrad;
+    // Förklaringen inom parentes i nyckeln: "(längd × bredd × höjd)".
+    const legend = (/\(([^)]*[×xX][^)]*)\)/.exec(nyckel)?.[1] ?? "")
+      .split(/\s*[×xX]\s*/)
+      .map((w) => w.trim().toLowerCase())
+      .filter(Boolean);
+    const m = lasMatt(varde);
+    if (m) {
+      // lasMatt läser tal utan förklaring i ordning: första, andra, höjd. Står
+      // höjden någon annanstans i nyckelns förklaring flyttas talen dit.
+      const hojdPlats = legend.length === 3 ? legend.findIndex((w) => w === "höjd" || w === "h") : -1;
+      const v: Matt = hojdPlats === 0 ? { b: m.d, d: m.h, h: m.b } : hojdPlats === 1 ? { b: m.b, d: m.h, h: m.d } : m;
+      const vagrata = legend.filter((w) => w !== "höjd" && w !== "h");
+      const namnPa = (w: string | undefined) =>
+        w === "l" || w === "längd" ? "Längd" : w === "b" || w === "bredd" ? "Bredd" : w === "d" || w === "djup" || w === "t" ? "Djup" : null;
+      let e1 = namnPa(vagrata[0]);
+      let e2 = namnPa(vagrata[1]);
+      if (!e1 || !e2) {
+        // Ingen förklaring i nyckeln: bokstäverna i värdet ("B80 × D40 × H180").
+        const ord = varde.toLowerCase();
+        const harL = /längd/.test(ord) || /(?:^|[\s(×x*])l\s?\d|\d\s?l\b/.test(ord);
+        const harD = /djup/.test(ord) || /(?:^|[\s(×x*])[dt]\s?\d|\d\s?[dt]\b/.test(ord);
+        [e1, e2] = harD && !harL ? ["Bredd", "Djup"] : ["Längd", "Bredd"];
+      }
+      if (v.b !== undefined) forsta = { etikett: e1, cm: v.b };
+      if (v.d !== undefined) andra = { etikett: e2, cm: v.d };
+      if (v.h !== undefined) hojd = { etikett: "Höjd", cm: v.h };
+    }
+  }
+  if (!mattrad) {
+    const l = lasCm(hitta("längd")), b = lasCm(hitta("bredd")), d = lasCm(hitta("djup")), h = lasCm(hitta("höjd", "total höjd"));
+    if (l && b) { forsta = { etikett: "Längd", cm: l }; andra = { etikett: "Bredd", cm: b }; }
+    else if (b && d) { forsta = { etikett: "Bredd", cm: b }; andra = { etikett: "Djup", cm: d }; }
+    else if (l) forsta = { etikett: "Längd", cm: l };
+    else if (b) forsta = { etikett: "Bredd", cm: b };
+    if (h) hojd = { etikett: "Höjd", cm: h };
+    if (!forsta && !andra && !hojd) {
+      // Sist namnet och beskrivningens vanliga måttrader, samma läsning som filtren.
+      const s = lasSpec(namn, html || "");
+      if (s?.b !== undefined && s.d !== undefined && s.h !== undefined) {
+        forsta = { etikett: "Längd", cm: s.b };
+        andra = { etikett: "Bredd", cm: s.d };
+        hojd = { etikett: "Höjd", cm: s.h };
+      }
+    }
+  }
+
+  const ut: MattUppgifter["rader"] = [];
+  for (const del of [forsta, andra, hojd]) if (del) ut.push({ etikett: del.etikett, varde: cmText(del.cm) });
+  const vikt = hitta("vikt", "nettovikt", "produktvikt", "vikt netto");
+  const kg = vikt ? new RegExp(`(${TAL})\\s*(kg|g)\\b`).exec(vikt) : null;
+  if (kg) ut.push({ etikett: "Vikt", varde: `${kg[1].replace(".", ",")} ${kg[2]}` });
+  const material = hitta("material");
+  if (material && material.length <= 120) ut.push({ etikett: "Material", varde: material.replace(/\.$/, "") });
+
+  const del = (d: MattDel): SkissDel => ({
+    etikett: d.etikett,
+    text: cmText(d.cm),
+    cm: Array.isArray(d.cm) ? runda((d.cm[0] + d.cm[1]) / 2) : d.cm,
+  });
+  return { skiss: forsta && andra && hojd ? { forsta: del(forsta), andra: del(andra), hojd: del(hojd) } : null, rader: ut };
+}
+
+/** Sant när varans val gäller storlek eller mått. Beskrivningens mått gäller
+ *  då bara ett av valen, och måttsektionen visas inte alls. */
+export function harMattVal(axelnamn: readonly string[], etiketter: readonly string[]): boolean {
+  if (axelnamn.some((n) => /storlek|mått|längd|bredd|djup|höjd|diameter|dimension|size/i.test(n))) return true;
+  return etiketter.some((e) => /\d\s*(?:mm|cm|m)\b|\d\s*[×xX]\s*\d/.test(e));
+}

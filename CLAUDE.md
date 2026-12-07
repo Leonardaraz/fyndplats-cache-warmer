@@ -6382,6 +6382,259 @@ använda.
 vänsterkant, och de enda träffytorna under 44 px är textlänkar i löpande
 text. Inget ändrades där utöver köpraden och ordvalet ovan.
 
+## Produktsidan och sidfoten på mobilen (Leonard 2026-12-06)
+
+Byggd efter två skisser i 390 px bredd (produktsida och sidfot). Kortnamn,
+nyckelrad och en egen samling för dem gjordes INTE (Leonards beslut samma
+kväll): rubriken är hela namnet som förut, överallt.
+
+Produktsidan (gäller alla bredder utom punkt 1):
+
+1. **Föregående/Nästa ovanför bilden på mobilen**, mellan brödsmulan och
+   galleriet ("Mobil: produkten först" i `app/globals.css`). Leonard valde det
+   fast bilden hamnar ungefär 130 px längre ner.
+2. **Räknaren "1 / 6"** nere till höger på huvudbilden (`.gmain-rakn` i
+   `components/gallery.tsx`), bara med fler än en bild.
+3. **Raden "Fyndplats" ovanför namnet är borta.**
+4. **Ordinarie pris svart**, så att köpknappen är det enda orange. Reapriset
+   har kvar sin färg (`.pdp-price-rea`).
+5. **Nyckelfakta**: ljus ruta mellan Klarna-raden och köpknappen med de fyra
+   första punkterna under "Egenskaper", ordagrant (`lib/om-produkten.ts`,
+   `forstaEgenskaper`). Ingen lista, ingen ruta.
+6. **Antalväljaren är borta.** Köpknappen lägger alltid en; antalet ändras i
+   varukorgen.
+7. **"Spara" bredvid hjärtat** (`FavoritKnapp medText`). Knappen heter "Spara i
+   favoriter" för skärmläsaren. ☠️ Ordet tar ~46 px av köpknappen, och "✓
+   Tillagd i varukorgen" ska stå på en rad: i en köprad under 350 px (en
+   telefon under 390 px) står bara hjärtat, som förut. Mätt: köpknappen 198 px
+   vid 390, 231 vid 375, 220 vid 360, 184 vid 320 utan sidledsscroll.
+8. **Fraktraden räknas ur varans pris** (`fraktRad` i `lib/shipping.ts`, samma
+   `fraktKr` som varukorgen): "Fri frakt på den här varan" från 500 kr för det
+   valda alternativet, annars "Fri frakt över 499 kr". Okänt pris ger gränsen.
+9. **Måttsektionen före beskrivningen** (`components/matt-sektion.tsx`,
+   `mattUppgifter` i `lib/spec-facets.ts`): varans huvudbild med måttlinjer
+   runt varan när längd, bredd och höjd finns (se nedan), och en tabell med
+   mått, vikt och material ur varans egna specifikationer. mm och m räknas om till cm med decimalkomma
+   (405 mm → 40,5 cm). En egen läsning, inte `lasSpec`: filtren rörs inte.
+   ☠️ `specRader` läste inte rader med × i nyckeln ("Mått med skivan nere
+   (längd × bredd × höjd): …"), så soffbordet hade fått inga mått alls.
+   Förklaringen i nyckeln avgör vilket tal som är höjden och vad måtten heter
+   (Längd/Bredd eller Bredd/Djup). ☠️ Flera storlekar i samma värde, kartongens
+   mått och varor vars val gäller storlek (`harMattVal`) ger ingen sektion:
+   måtten gäller då bara ett av valen.
+10. **"Om produkten"** i stället för "Beskrivning": första stycket syns, resten
+    bakom "Läs mer" (`delaBeskrivning`). ☠️ Resten står kvar i HTML:en med
+    `hidden`, så ingen text försvinner för Google, och delningen sker aldrig
+    inne i en lista eller ett block.
+11. **Fördelningen per betyg** bredvid snittet i kundrecensionerna
+    (`lib/betygsfordelning.ts`), räknad på alla omdömen som snittet bygger på.
+    Trustpilot-grenen (`PdpReviewsSection`) är orörd.
+
+**Måttlinjerna på huvudbilden** (Leonard samma kväll: "desginen blir på en låda
+går det inte bättre? typ att den automatisk plockar huvudbildens linjer och
+ritar måttlinjer automatisk?"). Lådskissen är borta. Servern hämtar en 120 px
+PNG av huvudbilden (`fit`, hela bilden) och läser varans ram med sharp: allt
+som inte är vitt är varan (`lib/foto-matt.ts`, logiken i den rena
+`lib/foto-matt-analys.ts`). Figuren visar samma fil i en ruta på 250 px med en
+vågrät linje under varan (första måttet) och en lodrät till vänster (höjden);
+det tredje måttet står i tabellen. Hämtningen går samtidigt som huvudbildens
+blur, har 2 s timeout, och ett fel ger tabellen utan bild. Svaret sparas per
+bildnyckel (högst 5 000) mellan anropen.
+
+☠️ Spärrarna, för en linje som ljuger är värre än ingen. Prov på nio möbler
+gav fyra fel som nu fångas: 2-pack barstolar (en linje över båda, märkt med en
+stols bredd), fåtölj med fotpall (bredden tog med pallen), lyftbart soffbord
+med skivan uppfälld och vitt lyftbord på vit botten (ramen hade fel form).
+Linjer ritas bara när (1) hörnen är vita, (2) varan är EN sammanhängande del
+(ytor under 3 % räknas inte) som är minst 90 % av allt som inte är vitt och
+minst en fjärdedel av bilden åt båda hållen, (3) ramens form delat med
+måttens (första måttet / höjden) är 0,65–1,55, och (4) namnet inte säger
+pack, st, set, sats, grupp eller fotpall. Bara huvudbilden prövas: andra
+bilden är miljöbilden och längre bak finns närbilder av detaljer, där
+linjerna skulle ljuga om hela varan. Inte "par" i namnspärren: i möblernas
+namn är det vad varan rymmer ("skoskåp för 16 par"). Mätt på 80 varor på www
+(45 möbelliknande och 35 slumpvisa): 26 får linjer, 51 får bara tabellen
+och 3 har inga mått.
+
+Bilden är ofta tagen snett, så linjerna visar ungefär var måtten går; talen
+är varans egna. Figuren upprepar tabellen och är `aria-hidden`.
+
+**Bilden som ritning** (Leonard samma kväll, med ett foto av en skiss: "Går det
+att göra så den där bilden med mått blir huvudbilden men mer som i
+ritnings"). När huvudbilden klarat spärrarna ovan hämtar servern en 400 px PNG
+av samma fil och ritar den som streck (`lib/foto-ritning.ts`, ren modul):
+konturen är gränsen mellan vit botten och varan (marching squares på en lätt
+suddad mask) och de inre linjerna är Canny-kanter i ljusheten inne i varan;
+båda förenklas till raka sträckor och skickas som SVG-banor i varans egna
+bildpunkter. Figuren lägger banorna där fotot skulle ha legat, så måttlinjerna
+hamnar likadant: konturen i `--ink` 1,25 px, de inre linjerna i `--soft`
+0,75 px, jämntjocka (`vector-effect: non-scaling-stroke`). Banorna är 2–10 kB
+per vara. Svaret sparas per bildnyckel (högst 500).
+
+**3D-studion** (Leonard valde den av tre stilprov samma kväll: "Dom i mitten va
+bäst"). Med en ritning ligger varans eget foto i ljus lerton under strecken
+(`filter: grayscale(1) contrast(.3) brightness(1.57)`: svart blir 0,55, allt
+från 0,957 och uppåt blir vitt), med en mjuk skugga under varan. Konturen är
+1 px `--ink` (85 %), de inre linjerna 0,6 px `--soft`. Måttlinjerna är som på en
+måttritning, också på fotot i färg när ritningen blir rörig: hjälplinjer från
+varans kanter, pilar i ändarna och måttet i en vit etikett (`ETIKETT` i
+`lib/foto-matt-analys.ts`, smalare än platsen layouten håller åt texten). ☠️
+Stilprovet hade en tonad studiobakgrund och `mix-blend-mode: multiply` på
+fotot. Det fälldes av `lib/vit-platta.test.ts` (vit bakgrund bakom varje
+produktbild, Leonard 2026-11-25), så rutan är vit och fotots botten blir vit av
+lertonen.
+
+☠️ Wix svarade 400 på en ny storlek av en bild (w_266) och 200 sekunden efter
+(mätt 2026-12-06). Under ritningen visade ett sådant foto webbläsarens ikon för
+trasig bild och en ram. Nu döljs ett foto som inte laddar: ritningen står kvar
+ensam, och utan ritning döljs figuren så att bara tabellen står kvar. React
+spelar inte upp ett fel som kom före hydreringen, så fotot läses av en gång
+efter start (samma fälla som i `components/ProductReviews.tsx`). Servern prövar
+ett snabbt nej från Wix en gång till efter 300 ms (`hamta` i
+`lib/foto-matt.ts`), men inte en timeout. Provat i webbläsaren med figurens
+foto nekat (400): 8 av 8.
+
+På datorn (från 761 px) är figuren 30 % större (`FIGUR_DATOR`, `.pmf-ruta`),
+och fotots `sizes` följer med så att det inte förstoras upp.
+
+**Wix-bilder som inte laddar hämtas en gång till** (`lib/wix-bild-igen.ts`,
+skriptet i `app/layout.tsx`). Wix svarade 400 på en ny bildstorlek tre gånger
+på två timmar samma kväll, och ett produktkort under "Liknande produkter"
+visade en trasig bild. Ett bildfel i ett produktkort (`.pimg`), i galleriets
+bildrad (`.gtile`) eller i galleriets stora visning ger ett nytt försök efter
+400 ms med `fp=1` på adressen (Wix svarar samma bild), i src och srcset; ett
+andra fel döljer bilden. Lyssnaren sitter i fångstfasen, så fel före
+hydreringen fångas också. Bilder med egen felhantering (galleriets stora
+bild, omdömenas foton, Google-omdömena, måttfiguren) är inte med. Provat i
+webbläsaren med korten nekade (400) första gången: de hämtas igen och syns;
+nekade varje gång: dolda. 6 av 6.
+
+☠️ En rörig ritning är sämre än fotot. Mätt på de 25 varor som fick linjer: 18
+blev rena ritningar, sju blev röriga (blommor i två odlingslådor, kläder och
+korgar på klädstället, skor på skobänken, växthusets plast,
+grönsaksskärarens delar och trädgårdsskåpets spjälor). De känns igen på
+antalet kedjor: de röriga hade 23–155 korta kedjor (under 20 px) eller 129
+kedjor och fler, de rena högst 12 korta och 58 kedjor. Spärren (`RORIG`) går
+vid 20 korta eller 100 kedjor (eller 4 000 punkter), och då visar figuren
+fotot i färg med måttlinjerna. Går 400 px-kopian inte att hämta visas också
+fotot. ☠️ Krämvit lack på vit botten: ljusa ytor inne i byrån räknades först
+som botten, och konturen ritade fläckar över lådorna. En ljus yta som inte
+når bildens kant är bara botten om den i snitt är kritvit (minsta kanalen
+minst 251), som öppningarna i en ram; annars hör den till varan. ☠️ Ett snett
+ben som bara är en bildpunkt brett försvann med suddningen 0,8 och nivån 0,5;
+nu 0,6 och 0,35.
+
+Sidfoten (`components/site.tsx`), bara upp till 760 px: loggan och raden om
+butiken, betyget och Följ oss på samma rad, fyra stora hjälpknappar (Spåra
+paket, Returer & ångerrätt, Kontakta oss, Vanliga frågor), Handla och Mer
+hjälp i två kolumner med Kontakt under Mer hjälp, Betala tryggt och sist
+copyright-raden, vänsterställt. Datorn och plattan är som förut: knapparna är
+dolda där och Hjälp-spalten har kvar alla åtta länkar; på mobilen döljs de
+fyra dubbletterna i spalten. 960 px hög vid 390 px mot 1 068 px förut.
+☠️ `.container` ger sidmarginalen med padding: en regel på `.fgrid` som sätter
+`padding: X 0` tar bort den. Använd `var(--sidkant)`.
+
+Prov: `lib/produktsida-sidfot.test.ts`, `lib/foto-matt-analys.test.ts`,
+`lib/foto-ritning.test.ts` och `lib/wix-bild-igen.test.ts`.
+
+**Efter "Nästa" stod bilden bakom sidhuvudet** (Leonard samma kväll: "inte lika
+centrerat på första bilden som förut"). Ett tryck på en produkt rullar sidan så
+att bilderna står 12 px under sidhuvudet (`components/use-landa-vid-bilder.ts`).
+Rullningen räknades från sidhuvudets nederkant mitt i sidbytet, men då står
+sidhuvudet där förra sidan lämnade det, ofta delvis undanglidet, och ställs helt
+framme först när den nya sidan landat (`components/huvud-gom.tsx`). Med
+Föregående/Nästa ovanför bilden blev rullningen längre och felet 24 px: bilden
+började 109 px ner under ett sidhuvud som slutade på 133. Nu räknas med
+sidhuvudets höjd, och bilden står 145 px ner (www före ändringen: 147).
+
+**☠️ iOS 26.0: köpraden mitt på skärmen** (ett klipp från en kunds iPhone samma
+kväll, på www). Så fort Safaris verktygsfält fälldes ihop stod köpraden ungefär
+370 px ovanför skärmens nederkant, och varukorgen som öppnades visade bara sin
+nedre halva. Felet är Safaris: efter att tangentbordet stängts nollställs inte
+`visualViewport.offsetTop`, och allt med `position:fixed` räknas från en ruta
+som ligger lika mycket ovanför det kunden ser (WebKit bugg 297779; Apple: fel i
+en systemkomponent, rättat i iOS 26.1). Det sitter kvar tills Safari startas
+om. `lib/ios-forskjutning.ts` (skript i `app/layout.tsx`) läser förskjutningen
+och sätter `data-vv-ned` och `--vv-ned` på `<html>`, och de fasta elementen
+flyttas ned lika mycket med `translate` (`app/globals.css`), så deras egna
+`transform` står kvar. Bara när ingen textruta har fokus och sidan inte är
+inzoomad, och värdet läses en stund efter rörelsen. I en frisk webbläsare är
+förskjutningen 0 och ingenting sätts. ☠️ Inte provat på en riktig iPhone med
+felet: det går inte att framkalla i Chromium.
+
+**Varukorgen öppnades igen av sig själv** (samma klipp). Lådan öppnas vid
+trycket och öppnades förut en gång till när Wix svarat, också om kunden hunnit
+stänga den. Nu räknar `add()` kundens stängningar (`components/cart.tsx`); ett
+fel öppnar lådan ändå.
+
+Prov: `lib/ios-forskjutning.test.ts`.
+
+## Produktsidans bilder: rätt bild direkt, PNG som JPEG och kundbilderna (Leonard 2026-12-06)
+
+"Tror du det finns något du kan göra för att bilderna på produkterna laddas upp
+snabbare? Och när man väljer andra bilden så tuggar det inte?" Mätt på www i
+Chromium som iPhone 15, med Safaris tidsregler (ingen requestIdleCallback):
+
+| Vad | Före |
+|---|---|
+| Tryck på bild 2 innan dess stora fil kommit | gamla bilden och en snurra: 0,3–1 s på bra 4G, 2,1–2,7 s på svagt 4G (1,6 Mbit/s) |
+| Wix skalar en storlek första gången | 0,6–1,0 s extra (0,59 s kall mot 0,07 s varm, mätt på samma fil) |
+| Grannarna (bild 2, 3 och sista) började hämtas | 0,4 s efter att sidan hydrerats: Safaris fasta 300 ms i `onIdle` plus renderingen |
+| PNG-original | förlustfri WebP: 438 kB i snitt i 1084 px, som mest 992 kB, mot 52 kB för ett JPEG-original |
+| Kundbilderna i recensionerna | originalet: 1,1 MB i median och 4,6 MB som mest, i en ruta på 120 px |
+
+Fyra ändringar, alla vaktade av `lib/produktbilder-fart.test.ts`:
+
+- **Rätt bild direkt** (`components/gallery.tsx`). Trycker man på en bild vars
+  stora fil inte är framme visar lagret bildrutans redan hämtade fil (384 px på
+  en iPhone, samma foto och samma kvadratiska beskärning) efter 0,12 s, och blir
+  skarpt när den stora filen kommit. Samma teknik som kortets bild sedan
+  2026-11-20, och ingen ny hämtning. Snurran tonar in först efter 0,25 s
+  (`app/globals.css`), så den blinkar inte under pausen; den syns bara när
+  rutans fil saknas. ☠️ `FORHAND_PAUS_MS` måste vara kortare än snurrans
+  fördröjning, och den globala regeln för minska rörelse stänger av alla
+  animationer: snurran har därför en egen regel som tonar in utan att snurra.
+  ☠️ next/image lägger sin skimmer-bakgrund ovanpå `style`, så ett lager med
+  egen bakgrund måste ha `placeholder="empty"`.
+- **Grannarna direkt, den tryckta bilden först.** Fas 1 startar när den visade
+  bilden är framme (`aktivKlar`), utan Safaris 300 ms. Både grannarna och
+  bulken väntar på den visade bilden, så att en tryckt bild får linan för sig
+  själv: förut tog överföringen av bild 2 på svagt 4G 1,6 s, mot 0,6 s som
+  linan räcker till. En bild som inte gick att hämta (`felade`) räknas som klar,
+  så att den inte stoppar resten.
+- **Täckande PNG som JPEG q85** (`lib/png-jpeg.ts`, `lib/hjalte-loader.ts`).
+  Wix gör en PNG till förlustfri WebP oavsett `q_`, och ingen parameter ändrar
+  det. Som JPEG q85 blir bilderna 147 kB i snitt (−66 %) med samma återgivning
+  som katalogens övriga bilder (40,4 dB mot 39,6 dB), och sida vid sida syns
+  ingen skillnad, inte heller i texten på måttkorten. Gäller galleriet, korten,
+  förhämtningen och sidans tidiga skript, som alla går genom `wixMainLoader`;
+  `tightFillUrl` (flöden, mejl, delningsbilder) är orörd.
+  ☠️ **Wix gör genomskinliga pixlar SVARTA i JPEG**, och ingen parameter ändrar
+  det (prövat bg_, bgc_, b_, c_ m.fl.). Därför gäller bytet bara PNG som står i
+  `lib/png-tackande.ts`: färgtyp 0 eller 2 utan tRNS, läst ur filens huvud av
+  `scripts/png-tackande.mjs`. 1 294 av katalogens 1 296 PNG stod där
+  2026-12-06; en RGBA och en fil som bara heter .png gör det inte. En PNG som
+  laddats upp efter att listan skrevs hämtas som förut, så listan kan bli
+  gammal men aldrig fel. Kör `node scripts/png-tackande.mjs` (läser
+  bildsitemapen på www) när många nya PNG-produkter kommit, och committa
+  listan med annan kod: den bygger.
+- **Kundbilderna skalade hos Wix** (`recensionsbildUrl` i
+  `lib/wix-media-key.ts`, `components/ProductReviews.tsx`): 360 px i rutan
+  (14 kB i median) och 1 400 px i förstoringen (121 kB i median), WebP så att
+  en genomskinlig skärmdump inte blir svart. Nekar Wix en skalning (en av 29
+  gav 400 en gång) visas originalet, och först om även det felar döljs
+  knappen. ☠️ Ett fel som kommer innan sidan hydrerats når aldrig `onError`;
+  sådana bilder läses av en gång när komponenten startat. Utan den
+  avläsningen blev det en tom knapp i det lokala provet.
+
+Mätt mot ett lokalt bygge med provsidor (Chromium som iPhone, svagt 4G och
+processor ÷4), 23 av 23 kontroller: bild 2 syns 0,18–0,20 s efter trycket med
+rutans fil och blir skarp när filen kommer, snurran syns aldrig, rutans fil
+hämtas en gång, grannarna monteras 0,07 s efter hydreringen (www: 0,40 s),
+bild 2:s nya grannar väntar tills den är skarp, PNG-bilderna hämtas som JPEG
+q85 (206 kB för den tyngsta, förut 681 kB), kundbilderna som 360 och 1 400 px,
+och originalet tar över när skalningen nekas, också före hydreringen.
+
 ## Sökningen svarar direkt: bilderna, ordningen och hoppet till sidfoten (Leonard 2026-11-20)
 
 Leonard provade sökläget på sin iPhone samma morgon som det gick ut: "Det blev

@@ -17,6 +17,9 @@ import { categoryIndexable, countPerCategoryPage } from "../../../lib/category-t
 import { pickRelated } from "../../../lib/related-pick";
 import { produktGrannar } from "../../../lib/product-neighbours";
 import { ProductBrowse } from "../../../components/product-browse";
+import { harMattVal, mattUppgifter } from "../../../lib/spec-facets";
+import { mattFoto } from "../../../lib/foto-matt";
+import { forstaEgenskaper } from "../../../lib/om-produkten";
 import { getBlurDataURL } from "../../../lib/lqip";
 import { getProductReviews } from "../../../lib/reviews";
 import { getGpsr } from "../../../lib/gpsr";
@@ -364,12 +367,27 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   };
 
   const specLines = p.specs ? p.specs.split(/(?=[A-ZÅÄÖ][a-zåäö]+:)/).map((s) => s.trim()).filter(Boolean) : [];
+  // Nyckelfakta vid priset och måttsektionen (Leonard 2026-12-06). Båda läses
+  // ur varans egen text och specifikationer; inget nytt påstås. Måtten visas
+  // inte när varans val gäller storlek: beskrivningens mått gäller då bara ett
+  // av valen (lib/spec-facets.ts, harMattVal).
+  const nyckelfakta = forstaEgenskaper(p.descriptionHtml || "");
+  const mattVal = harMattVal(
+    [p.options?.name ?? "", ...(p.variantAxes ?? []).map((a) => a.name)],
+    [...p.variants.map((v) => v.label), ...(p.options?.choices ?? []).map((c) => c.label), ...(p.variantAxes ?? []).flatMap((a) => a.choices.map((c) => c.label))],
+  );
+  const matt = mattVal ? null : mattUppgifter(p.name, p.descriptionHtml || "", specLines);
   const images = Array.from(new Set([p.img, ...p.gallery].filter(Boolean)));
   // Äkta low-res blur (16×16 webp från Wix-CDN) för galleriets HUVUDbild. Den
   // är LCP-elementet och optimerades tidigare med en generisk shimmer som såg
   // tom ut medan Vercel-bildoptimeraren kallstartade (1–3 s, Leonards rapport).
   // En riktig blur av produktbilden visar en igenkännbar förhandsbild direkt.
-  const mainBlur = await getBlurDataURL(images[0] || "");
+  // Måttlinjerna läser varans ram ur en liten kopia av samma huvudbild
+  // (lib/foto-matt.ts), samtidigt som bluren hämtas.
+  const [mainBlur, mattBild] = await Promise.all([
+    getBlurDataURL(images[0] || ""),
+    matt && matt.rader.length > 0 ? mattFoto(p.name, images[0], matt.skiss) : null,
+  ]);
 
   // "Liknande produkter": samma sorts vara först, sedan kategori, pris och
   // variation, bara varor i lager och aldrig ett annat djurslag. All logik i den
@@ -539,6 +557,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           // Samma villkor som sektionen nedan: länken i Slutsåld-rutan får
           // aldrig peka på en sektion som inte renderas.
           harLiknande={related.length >= 2}
+          nyckelfakta={nyckelfakta}
+          matt={matt}
+          mattFoto={mattBild}
         />
       </div>
 

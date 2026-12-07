@@ -12,14 +12,24 @@
 // ☠️ Laddaren står i en egen fil för att lib/hjaltebild-varm.ts ska bygga
 // EXAKT samma adress som galleriet. Skiljer de sig åt hämtas bilden två
 // gånger, och förhämtningen kostar i stället för att hjälpa.
+//
+// Ett täckande PNG-original hämtas som JPEG q85 (lib/png-jpeg.ts): Wix gör
+// annars en förlustfri WebP av det, i snitt 438 kB i stället för 147 kB i
+// telefonens storlek (mätt 2026-12-06). Galleriet, korten, förhämtningen och
+// sidans tidiga skript (lib/pdp-val-bild.ts) går alla genom den här laddaren
+// och begär därför samma fil.
 import type { ImageLoaderProps } from "next/image";
+import { arTackandePng, PNG_JPEG_KVALITET, somJpeg } from "./png-jpeg";
+import { PNG_TACKANDE } from "./png-tackande";
 import { medSkarpning } from "./wix-crop";
 import { tightFillUrl } from "./wix-image";
+import { wixMediaKey } from "./wix-media-key";
 
 export function wixMainLoader({ src, width, quality }: ImageLoaderProps): string {
   if (!(src || "").includes("static.wixstatic.com")) return src; // icke-Wix (ska inte hända för katalogbilder) → orört
   // Skärpningen (lib/wix-crop.ts) står i laddaren och inte i tightFillUrl:
   // den adressen används också i flöden, mejl och delningsbilder, som inte ska
-  // byta adress.
+  // byta adress. Samma sak gäller JPEG-bytet för PNG-originalen.
+  if (arTackandePng(wixMediaKey(src), PNG_TACKANDE)) return somJpeg(medSkarpning(tightFillUrl(src, width, width, PNG_JPEG_KVALITET)));
   return medSkarpning(tightFillUrl(src, width, width, quality || 72));
 }

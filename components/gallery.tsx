@@ -6,7 +6,8 @@ import { SHIMMER_BLUR } from "../lib/lqip";
 import { medSkarpning } from "../lib/wix-crop";
 import { tightFillUrl } from "../lib/wix-image";
 import { wixMainLoader } from "../lib/hjalte-loader";
-import { kortbildFor } from "../lib/hjaltebild-varm";
+import { KORTBILD_MINSTA_BREDD, kortbildFor, wixUtbredd } from "../lib/hjaltebild-varm";
+import { wixMediaKey } from "../lib/wix-media-key";
 import { altForImage } from "../lib/image-alt";
 import { kandidatBredd, nearWindow, prefersDataSaving } from "../lib/gallery-preload";
 import { langdTal, langdText, valjKalla, type ProduktVideo } from "../lib/produkt-video";
@@ -34,6 +35,18 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
 // Förstoringens hi-res-lager: fast bredd, delas av zoomen och öppningen så att
 // båda träffar samma adress i cachen.
 const LB_HI = 1600;
+
+// Så länge får en tryckt bilds stora fil på sig innan bildrutans fil visas i
+// dess ställe (effekten "Rätt bild direkt"). Kortare än snurrans fördröjning i
+// app/globals.css (0,25 s), så att snurran aldrig blinkar till först.
+const FORHAND_PAUS_MS = 120;
+
+/** En redan hämtad bild som bakgrund i ett lager, under lagrets egen fil. */
+const somBakgrund = (url: string) => ({
+  backgroundImage: `url("${url.replace(/"/g, "%22")}")`,
+  backgroundSize: "cover",
+  backgroundPosition: "center",
+});
 
 // Hjältelagrens sizes (HERO_SIZES, lib/bild-sizes.ts) — desktopkolumnen är FAST
 // 544 px (.container 1180 − padding 52 − gap 40, ÷2; box-sizing:border-box), och
@@ -246,6 +259,12 @@ export function Gallery({
   const [mounted, setMounted] = useState<string[]>(main ? [main] : []);
   const [loaded, setLoaded] = useState<Record<string, boolean>>({});
   const [shown, setShown] = useState(main);
+  // Lager vars bild inte gick att hämta. De räknas som klara i förladdningens
+  // ordning nedan, så att en trasig bild inte stoppar grannarna.
+  const [felade, setFelade] = useState<Record<string, boolean>>({});
+  // Förhandsbild per lager: bildens adress → bildrutans redan hämtade fil
+  // (effekten "Rätt bild direkt" nedan).
+  const [forhand, setForhand] = useState<Record<string, string>>({});
   const [glomSedd, setGlomSedd] = useState(glomVisad);
   // Förvalets bild ska försvinna direkt, inte tonas ut: den hör till en annan
   // färg än den kunden klickade på i annonsen.
@@ -285,6 +304,39 @@ export function Gallery({
     addMounted([main]);
     if (loaded[main]) setShown(main); // byt först när målbilden är dekodad
   }, [main, loaded, addMounted]);
+
+  // ── Rätt bild direkt (Leonard 2026-12-06: "när man väljer andra bilden så
+  //    tuggar det"). Trycker man på en bild vars stora fil inte är hämtad låg den
+  //    gamla bilden kvar med en snurra tills filen kom: mätt på www som iPhone
+  //    upp till 1 s på bra 4G för en bild Wix inte skalat förut, och 2–3 s på
+  //    svagt 4G. Bildrutan under har redan samma foto hämtat, i samma kvadratiska
+  //    beskärning (384 px på en iPhone). Den visas nu i lagret, och lagret blir
+  //    skarpt när den stora filen kommit: samma teknik som kortets bild
+  //    (lib/hjaltebild-varm.ts), och ingen ny hämtning, för adressen är rutans
+  //    egen. Pausen FORHAND_PAUS_MS låter en fil som nästan är framme tona in
+  //    skarp direkt i stället för att blinka suddig först; snurran syns först
+  //    efter 0,25 s (app/globals.css), så den blinkar inte heller under pausen.
+  //    Annonslänkens väg (glomt) har en egen förhandsbild (lib/pdp-val-bild.ts)
+  //    och rörs inte.
+  useEffect(() => {
+    if (shown === main || glomt) return;
+    const nyckel = wixMediaKey(main);
+    if (!nyckel) return;
+    const t = setTimeout(() => {
+      for (const im of gmainRef.current?.querySelectorAll<HTMLImageElement>("img.ghero-layer[data-src]") ?? []) {
+        if (im.dataset.src === main && im.complete && im.naturalWidth > 0) return; // tonar över som vanligt
+      }
+      for (const im of tilesRef.current?.querySelectorAll<HTMLImageElement>(".gtile img") ?? []) {
+        const url = im.currentSrc;
+        if (!url || !im.complete || im.naturalWidth === 0) continue;
+        if (wixMediaKey(url) !== nyckel || wixUtbredd(url) < KORTBILD_MINSTA_BREDD) continue;
+        setForhand((f) => (f[main] === url ? f : { ...f, [main]: url }));
+        setShown(main);
+        return;
+      }
+    }, FORHAND_PAUS_MS);
+    return () => clearTimeout(t);
+  }, [main, shown, glomt]);
 
   // Pålitlig "dekodad"-detektering. next/image:s onLoad fyrar INTE för en bild
   // som redan låg i webbläsarcachen när lagret mountas (klassisk next/image-fälla,
@@ -327,19 +379,31 @@ export function Gallery({
   //    omschemaläggs idle-callbacken varje gång NÅGON bild laddar, vilket kan
   //    skjuta grannarna på obestämd tid medan galleriet strömmar.
   const lcpDone = !!loaded[initialSrc];
+  // Den visade bildens fil är framme, eller gick inte att hämta. Grannarna och
+  // bulken väntar på den (Leonard 2026-12-06): trycker kunden på en bild som
+  // inte är hämtad får den linan för sig själv. Förut startade den tryckta
+  // bildens grannar och bulken medan den själv hämtades: på svagt 4G (1,6
+  // Mbit/s) tog överföringen av bild 2 då 1,6 s, mot 0,6 s som linan räcker
+  // till för en ensam fil på 114 kB.
+  const aktivKlar = !!loaded[main] || !!felade[main];
 
   // Fas 1 — GRANNARNA, retriggas vid varje bildbyte. Fönster: 2 framåt, 1 bakåt
   // (nearWindow). Ignorerar eagerCount helt: även produkter utan bildvarianter
   // (eagerCount=1, där Fas 2 är en ren no-op) får sina grannar varma → svep utan
-  // spinner. Grunt idle (timeout 600) så fönstret alltid vinner bandbredden över
-  // bulk-fasen nedan. Lagren initieras dessutom på fetchPriority "auto" i stället
-  // för "low" (se render) — webbläsare OMPRIORITERAR inte en pågående fetch, så
-  // grannarna får aldrig starta strypta.
+  // spinner. Startar DIREKT när den visade bilden är klar (2026-12-06). Förut
+  // väntade fasen på idle, i Safari en fast paus på 300 ms efter att huvudbilden
+  // laddat; den behövdes inte, för grinden ovan skyddar redan huvudbilden (LCP).
+  // Lagren initieras dessutom på fetchPriority "auto" i stället för "low" (se
+  // render) — webbläsare OMPRIORITERAR inte en pågående fetch, så grannarna får
+  // aldrig starta strypta.
   useEffect(() => {
-    if (!lcpDone || imgs.length <= 1 || skipSpeculative()) return;
-    return onIdle(() => addMounted(nearWindow(active, imgs.length).map((i) => imgs[i])), 600);
+    if (!lcpDone || !aktivKlar || imgs.length <= 1 || skipSpeculative()) return;
+    // Nästa varv i händelseloopen och inte i effekten själv: setState direkt i
+    // en effekt ger en extra rendering i samma commit (react-hooks/set-state-in-effect).
+    const t = setTimeout(() => addMounted(nearWindow(active, imgs.length).map((i) => imgs[i])), 0);
+    return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [active, lcpDone, imgs.join("\n"), addMounted]);
+  }, [active, lcpDone, aktivKlar, imgs.join("\n"), addMounted]);
 
   // Fas 2 — BULK-WARM av variantserien (bevarad från variantfixen). Behövs
   // fortfarande: ett variantklick kan hoppa VAR SOM HELST i galleriet
@@ -361,11 +425,13 @@ export function Gallery({
   // `active` som dep är avsiktligt: skipSpeculative() läses vid körning, så en
   // TILLFÄLLIG 2g-/sparläges-avläsning vid sidladdning får inte stänga av bulk-
   // värmningen för hela sidvisningen — nästa bildbyte omprövar vakten (samma
-  // återhämtning som Fas 1 har). preloadedAll spärrar dubbelkörning.
+  // återhämtning som Fas 1 har). preloadedAll spärrar dubbelkörning. Väntar
+  // också på den visade bilden (aktivKlar), och idle-pausen ger grannarna, som
+  // startar direkt, ett försprång.
   useEffect(() => {
-    if (!lcpDone || skipSpeculative()) return;
+    if (!lcpDone || !aktivKlar || skipSpeculative()) return;
     return onIdle(doPreload, 3000);
-  }, [lcpDone, doPreload, active]);
+  }, [lcpDone, aktivKlar, doPreload, active]);
 
   // ── Produktvideon (lib/produkt-video.ts) ────────────────────────────────────
   // Spelas ÖVER hjältebilden i en egen ruta. En <video controls> får inte ligga
@@ -691,6 +757,9 @@ export function Gallery({
           const isInitial = src === initialSrc;
           const i = imgs.indexOf(src);
           const isActive = src === main;
+          // Kortets bild under det första lagret, annars bildrutans fil under
+          // ett lager som visades innan dess stora fil kom.
+          const underBild = isInitial && kortbild ? kortbild : forhand[src];
           return (
             <Image
               key={src}
@@ -711,18 +780,29 @@ export function Gallery({
                       | "auto"
                       | "low",
                   })}
-              placeholder={isInitial && kortbild ? "empty" : "blur"}
+              // next/image lägger sin skimmer-bakgrund OVANPÅ style, så en egen
+              // bakgrund kräver placeholder="empty".
+              placeholder={underBild ? "empty" : "blur"}
               blurDataURL={isInitial ? (mainBlur || SHIMMER_BLUR) : SHIMMER_BLUR}
-              style={isInitial && kortbild ? { backgroundImage: `url("${kortbild.replace(/"/g, "%22")}")`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}
+              style={underBild ? somBakgrund(underBild) : undefined}
               sizes={HERO_SIZES}
               className={`ghero-layer ${isInitial ? "ghero-base" : ""} ${src === shown ? "is-shown" : ""}`}
               draggable={false}
               onLoad={() => setLoaded((l) => (l[src] ? l : { ...l, [src]: true }))}
+              onError={() => setFelade((f) => (f[src] ? f : { ...f, [src]: true }))}
             />
           );
         })}
         {waiting && <span className="ghero-spin" aria-hidden />}
         <span className="gmain-zoom" aria-hidden>⤢</span>
+        {/* Räknaren nere till höger följer vald bild (Leonard 2026-12-06).
+            Bara när det finns fler än en bild. Dekorativ: bildraden bär redan
+            vald bild för skärmläsaren (aria-selected). */}
+        {imgs.length > 1 && (
+          <span className="gmain-rakn" aria-hidden>
+            {active + 1} / {imgs.length}
+          </span>
+        )}
       </button>
 
       {/* Spelaren ligger över hjältebilden med samma ruta (globals.css,

@@ -61,3 +61,13 @@ export function fraktKr(beloppKr: number): number {
   return beloppKr >= FREE_SHIPPING_FROM_KR ? 0 : STANDARD_SHIPPING_KR;
 }
 export const SHIPPING_SERVICE = "Spårbar frakt";
+
+/** Raden under leveransrutan på produktsidan (Leonard 2026-12-06). Kostar
+ *  varan ensam så mycket att ordern får fri frakt enligt fraktKr() står det om
+ *  varan, annars gränsen som förut. Priset är det kunden betalar för det valda
+ *  alternativet; ett okänt pris (0) ger gränsen. */
+export const FRI_FRAKT_VARAN = "Fri frakt på den här varan";
+export const FRI_FRAKT_GRANS = `Fri frakt över ${FREE_SHIPPING_OVER_KR} kr`;
+export function fraktRad(prisKr: number): string {
+  return Number.isFinite(prisKr) && prisKr > 0 && fraktKr(prisKr) === 0 ? FRI_FRAKT_VARAN : FRI_FRAKT_GRANS;
+}

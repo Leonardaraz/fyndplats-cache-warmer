@@ -359,6 +359,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const [cart, setCart] = useState<any>(null);
   const [open, setOpen] = useState(false);
+  // Hur många gånger kunden stängt lådan. add() läser den: en låda som kunden
+  // stängde medan varan lades i ska inte öppnas igen när Wix svarar.
+  const stangningar = useRef(0);
   const [busy, setBusy] = useState(false);
   const [vantande, setVantande] = useState<Vantande[]>([]);
   const [fel, setFel] = useState<string | null>(null);
@@ -447,6 +450,10 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     // Wix svar gör samma rad bekräftad i en och samma rendering (React
     // batchar setCart och borttagningen nedan, och raden behåller sin nyckel).
     if (forhand) { setVantande((v) => [...v, { ...forhand, id, variantId, nyckel, antal }]); setOpen(true); }
+    // ☠️ Lådan öppnades redan vid trycket. Stängde kunden den medan Wix svarade
+    // öppnades den förut igen av sig själv en sekund senare (ett klipp från en
+    // iPhone 2026-12-06: öppen, stängd, öppen, stängd). Ett fel visas ändå.
+    const stangdaFore = stangningar.current;
     try {
       const { client } = await getClient();
       await sakraBesokare(client);
@@ -460,7 +467,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         const ny = nyRadEfterTillagg(fore, normaliseraKundvagn(res)?.lineItems ?? [], id, variantId);
         if (ny) radnycklar.current.set(ny, vantandeNyckel(nyckel));
       }
-      visaVagn(res); persistTokens(client); setOpen(true);
+      visaVagn(res); persistTokens(client);
+      if (!forhand || stangningar.current === stangdaFore) setOpen(true);
       return true;
     } catch {
       // Förut kastades felet vidare utan att kunden såg något. Nu står det i
@@ -635,7 +643,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     + vantande.reduce((n, v) => n + v.antal, 0);
 
   // Ett fel står kvar tills lådan stängs, inte till nästa gång den öppnas.
-  const oppna = useCallback((b: boolean) => { setOpen(b); if (!b) setFel(null); }, []);
+  const oppna = useCallback((b: boolean) => {
+    if (!b) stangningar.current++;
+    setOpen(b);
+    if (!b) setFel(null);
+  }, []);
 
   return <CartCtx.Provider value={{ cart, count, open, setOpen: oppna, add, addMany, vantande, radNyckel, fel, remove, updateQty, checkout, busy, tillKassan, forskottLagd, forskottKlar }}>{children}</CartCtx.Provider>;
 }

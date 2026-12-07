@@ -33,7 +33,8 @@ const varmade = new Set<string>();
 // bild på datorn började hämtas i exakt rutans bredd, 259 eller 265 px
 // (lib/bild-sizes.ts, 2026-11-25): med 300 hade datorn tappat kortets bild.
 const KORTBILD_GALLER_MS = 15_000;
-const KORTBILD_MINSTA_BREDD = 250;
+/** Minsta bredd för en redan hämtad bild i produktsidans stora bildruta. Galleriets förhandsbild (components/gallery.tsx) har samma gräns. */
+export const KORTBILD_MINSTA_BREDD = 250;
 let kortbild: { nyckel: string; url: string; nar: number } | null = null;
 
 /** Utdatabredden i en Wix-adress: sista w_ (en crop-del har sin egen w_ före). */

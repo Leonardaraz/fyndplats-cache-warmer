@@ -54,6 +54,36 @@ export function wixFitUrl(url: string, kant: number = FIT_KANT): string {
   return `https://static.wixstatic.com/media/${nyckel}/v1/fit/w_${kant},h_${kant},q_85/file.jpg`;
 }
 
+/** Kundbildens ruta i recensionerna: högst 120 × 120 px, gånger tre för en iPhone. */
+export const RECENSIONSBILD_RUTA = 360;
+
+/**
+ * Kundbilden i recensionerna i den storlek den visas, skalad hos Wix.
+ *
+ * VARFÖR (mätt 2026-12-06). Rutorna visade originalet: på 150 slumpade
+ * produktsidor vägde en kundbild 1,1 MB i median och 4,6 MB som mest, för en
+ * ruta på 120 px. Skalad till 360 px väger den 14 kB i median (högst 39 kB),
+ * och i förstoringens 1 400 px (FIT_KANT) 121 kB i median. På ett snabbt nät
+ * hämtades originalen redan medan galleriet laddade, och tog bandbredd från det.
+ *
+ * `fit` behåller bildens form, så rutan ritas lika stor som förut. WebP och
+ * inte JPG som wixFitUrl: Wix gör genomskinliga pixlar svarta i JPEG
+ * (lib/png-jpeg.ts), och en kunds skärmdump kan vara genomskinlig. Bara en
+ * naken Wix-adress skalas; en adress som redan har en transform, eller en annan
+ * värd, lämnas orörd.
+ *
+ * ☠️ Wix kan neka en enstaka skalning (en av 29 gav 400 en gång och svarade 200
+ * strax efter). Den som visar bilden måste då visa originalet, som förut
+ * (components/ProductReviews.tsx).
+ */
+export function recensionsbildUrl(url: string, kant: number = RECENSIONSBILD_RUTA): string {
+  if (!/^https:\/\/static\.wixstatic\.com\/media\/[^/?#]+\/?$/.test(url)) return url;
+  const nyckel = wixMediaKey(url);
+  if (!nyckel) return url;
+  const kvalitet = kant > RECENSIONSBILD_RUTA ? 85 : 80;
+  return `https://static.wixstatic.com/media/${nyckel}/v1/fit/w_${kant},h_${kant},q_${kvalitet}/file.webp`;
+}
+
 /**
  * Samma bild som en liten kvadratisk JPG för ett mejl, till exempel produkten
  * överst i kontaktformulärets mejl till kundtjänst (lib/kontakt/kontakt.ts).
