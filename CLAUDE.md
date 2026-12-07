@@ -6490,8 +6490,10 @@ ibland först efter 3,4 s. React spelar inte upp ett fel som kom före
 hydreringen, så fotot läses av en gång efter start (samma fälla som i
 `components/ProductReviews.tsx`); står ett nytt försök på tur väntar figuren på
 det. Servern prövar ett snabbt nej från Wix en gång till efter 300 ms (`hamta`
-i `lib/foto-matt.ts`), men inte en timeout. Provat i webbläsaren med figurens
-foto nekat (400): 8 av 8.
+i `lib/foto-matt.ts`), men inte en timeout. Provat på förhandsbygget med
+figurens foto nekat (400): nekat första gången står figuren kvar med fotot från
+det nya försöket, nekat varje gång försvinner den utan trasig bild och tabellen
+står kvar. 16 av 16, två varor, telefon och dator.
 
 Varor utan figur har oftast en spärr, inte ett laddningsfel. Av 60 slumpvisa
 möbler på www (2026-12-07) hade 39 figuren; 10 stoppades av namnet (2-pack,
