@@ -97,3 +97,18 @@ test("visaAxelnamn: Antal heter Förpackning, så att den inte förväxlas med k
   assert.equal(visaAxelnamn("Antal personer"), "Antal personer");
   assert.equal(visaAxelnamn(""), "");
 });
+
+test("texten före tum-måttet följer med, så att förpackningarna förblir olika (trädgårdsspaljén, order 10383)", () => {
+  assert.equal(utanTum("4 st - 20 tum (51 cm)"), "4 st · 51 cm");
+  assert.equal(utanTum("2 st - 20 tum (51 cm)"), "2 st · 51 cm");
+  assert.equal(utanTum("Svart 18x12 tum (≈46 × 30 cm)"), "Svart · 46 × 30 cm");
+  assert.equal(utanTum("2 L - 15 tum (38 cm)"), "2 L · 38 cm");
+  assert.equal(utanTum("Grå, 30 tum (76 cm)"), "Grå · 76 cm");
+});
+
+test("ett rent tum-mått, också ett intervall, visas som förut", () => {
+  assert.equal(utanTum("62 tum (157 cm)"), "157 cm");
+  assert.equal(utanTum("62-65 tum (157-165 cm)"), "157-165 cm");
+  assert.equal(utanTum("62 - 65 tum (157-165 cm)"), "157-165 cm");
+  assert.equal(utanTum("H71 x B20 tum (≈180 × 51 cm)"), "180 × 51 cm");
+});
