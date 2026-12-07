@@ -6539,8 +6539,9 @@ uppåt, räknas det med. Inte provat på en riktig iPhone.
 
 Luckan ovanför recensionerna på telefonen (Leonard samma morgon: "lite för
 stor") var 96 px från linjen under Kontakta oss till rubriken, med en egen
-linje 40 px ner. Nu ingen andra linje och 16 px i stället för 48: 56 px.
-Datorn som förut.
+linje 40 px ner. Nu ingen andra linje och 16 px i stället för 48: 63 px,
+mätt på förhandsbygget i iPhone 13-storlek (40 + 16 och rubrikradens egna
+7 px). Datorn som förut, 120 px.
 
 Sidfoten (`components/site.tsx`), bara upp till 760 px: loggan och raden om
 butiken, betyget och Följ oss på samma rad, fyra stora hjälpknappar (Spåra
