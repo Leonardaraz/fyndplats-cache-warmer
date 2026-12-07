@@ -188,6 +188,33 @@ describe("nyckelfakta: de fyra första punkterna under Egenskaper, ordagrant", (
     assert.deepEqual(forstaEgenskaper(""), []);
   });
 
+  it("☠️ Wix-redigerarens fetstil (span med font-weight) räknas som rubrik: 6 av 150 sidor saknade rutan", () => {
+    // Som paviljongen på www 2026-12-07: rubriken och punkternas början i fet stil via style.
+    const html =
+      '<p>Inledning.</p><p><span style="font-weight: 700">Egenskaper</span></p><ul>' +
+      '<li><p><span style="font-weight: 700">3 × 3 meter</span> – gott om plats.</p></li>' +
+      '<li><p><span style="font-weight: 700">Stålstomme</span> – stabil.</p></li></ul>';
+    assert.deepEqual(forstaEgenskaper(html), ["3 × 3 meter – gott om plats.", "Stålstomme – stabil."]);
+    assert.deepEqual(forstaEgenskaper('<p><span style="font-weight:bold">Egenskaper:</span></p><ul><li>A</li></ul>'), ["A"]);
+    assert.deepEqual(forstaEgenskaper('<p><span style="color: #000"><span style="font-weight: 600">Egenskaper</span></span></p><ul><li>A</li></ul>'), ["A"]);
+    assert.deepEqual(forstaEgenskaper("<h5>Egenskaper</h5><ul><li>A</li></ul>"), ["A"]);
+    // Inte fet: inget rubrikstycke.
+    assert.deepEqual(forstaEgenskaper('<p><span style="color: red">Egenskaper</span></p><ul><li>A</li></ul>'), []);
+    assert.deepEqual(forstaEgenskaper('<p><span style="font-weight: 400">Egenskaper</span></p><ul><li>A</li></ul>'), []);
+  });
+
+  it("☠️ listan måste stå före nästa rubrik, också en rubrik i form av ett fetstilat stycke", () => {
+    // Rubriken utan egen lista: listan under nästa rubrik är inte varans egenskaper.
+    const span = '<p><span style="font-weight: 700">Egenskaper</span></p><p>Text.</p><p><span style="font-weight: 700">I förpackningen</span></p><ul><li>Skruvar</li></ul>';
+    assert.deepEqual(forstaEgenskaper(span), []);
+    assert.deepEqual(forstaEgenskaper("<h3>Egenskaper</h3><p>Text.</p><p><strong>I förpackningen</strong></p><ul><li>Skruvar</li></ul>"), []);
+    assert.deepEqual(forstaEgenskaper("<h3>Egenskaper</h3><p>Text.</p><h5>I förpackningen</h5><ul><li>Skruvar</li></ul>"), []);
+    // Fetstilade stycken inne i listan bryter den inte.
+    assert.deepEqual(forstaEgenskaper("<h3>Egenskaper</h3><ul><li><p><strong>Robust</strong></p></li><li>B</li></ul>"), ["Robust", "B"]);
+    // Ett vanligt stycke mellan rubriken och listan går bra, som förut.
+    assert.deepEqual(forstaEgenskaper("<h3>Egenskaper</h3><p>Det här får du:</p><ul><li>A</li></ul>"), ["A"]);
+  });
+
   it("rutan står mellan Klarna-raden och köpknappen och syns bara med punkter", () => {
     const vy = las("components", "productview.tsx");
     const klarna = vy.indexOf("<KlarnaOSM");

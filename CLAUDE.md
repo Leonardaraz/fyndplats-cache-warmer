@@ -6353,7 +6353,12 @@ Tre ändringar, alla vaktade av `lib/sok-lage.test.ts` och
   galleriet sedan begär. ☠️ Listsidorna skickar bilden som en naken nyckel
   utan värddel: adressen byggs om från nyckeln, annars gjorde förhämtningen
   ingenting just på korten i listorna. Mätt lokalt: bilden begärs 113–151 ms
-  efter klicket, en gång, och är klar när sidan byts.
+  efter klicket, en gång, och är klar när sidan byts. ☠️ Förhämtningen har
+  `fetchpriority="high"` (2026-12-07): listans egna bilder kan fortfarande
+  vara på väg när man trycker, över samma förbindelse till Wix, och en bild
+  från `new Image()` delade annars bandbredden lika med dem. Mätt i Chromium
+  som iPhone 13 på 4G med tolv av listans bilder på väg: huvudbilden klar
+  efter 344 ms i median med "high" mot 503 ms utan (24 bilder, varannan med).
 - **Kortets bild visas medan den stora hämtas.** Kortet man tryckte på har
   samma foto i webbläsarens minne. Galleriet lägger det som bakgrund i sitt
   första lager (`kortbildFor`), så bildrutan visar varan direkt och blir
@@ -6376,6 +6381,27 @@ Dessutom öppnas anslutningen till Wix bildserver utan `crossOrigin`
 (`app/layout.tsx`). Bilder hämtas utan CORS, och en anslutning som öppnats
 med `crossOrigin="anonymous"` ligger i en annan pott som bilderna inte får
 använda.
+
+**Huvudbildens väg, mätt igen 2026-12-07** (Leonard: "känns som att
+huvudbilden kan laddas snabbare"), i Chromium som iPhone 13 på 4G med
+processorn ÷4, mot www:
+
+- En direkt landning: bilden begärs 120–245 ms in (förladdningen i `<head>`,
+  hög prioritet) och sidans LCP är huvudbilden efter 0,6–0,8 s när Wix har
+  filen. Typsnitt, CSS och skript (~460 kB) går samtidigt över förbindelsen
+  till www, så bilden får inte hela bandbredden, men den kommer före dem.
+- ☠️ Första besöket på en vara kostar 0,2–0,7 s extra: Wix skapar varje
+  storlek första gången den begärs (CloudFront → Google → `image-manipulator`,
+  `x-cache: Miss`). Alla 24 slumpvisa varor var kalla hos Wix: 180–750 ms till
+  svar, mot ~40 ms när filen finns. Att värma filerna från Vercel hjälpte i 1
+  av 3 prov (Wix delar inte cachen pålitligt mellan CloudFronts noder), så
+  någon förvärmning är inte byggd.
+- Från en lista: bilden är klar när sidan ritas (förhämtningen i trycket).
+  Det som tar tid är sidbytet, 1,2–1,8 s med processorn ÷4, inte bilden.
+- Inte gjort, Leonards beslut: huvudbilden i två gånger skärmens täthet i
+  stället för tre på telefonen. 828 px väger 37 % mindre och 750 px 47 %
+  mindre än 1084 px (summan för de 24 varorna), men bilden blir något mjukare
+  på en iPhone.
 
 **Produktsidans utseende** gicks igenom på mobil och dator samtidigt (390 och
 1 440 px, tre varor): inget sticker ut i sidled, köpdelens block har samma
@@ -6400,7 +6426,17 @@ Produktsidan (gäller alla bredder utom punkt 1):
    har kvar sin färg (`.pdp-price-rea`).
 5. **Nyckelfakta**: ljus ruta mellan Klarna-raden och köpknappen med de fyra
    första punkterna under "Egenskaper", ordagrant (`lib/om-produkten.ts`,
-   `forstaEgenskaper`). Ingen lista, ingen ruta.
+   `forstaEgenskaper`). Ingen lista, ingen ruta. ☠️ Rubriken kan vara fet på
+   tre sätt: `<strong>`, `<b>` och Wix-redigerarens `<span style="font-weight:
+   700">`. Det sista missades, och rutan saknades fast listan fanns (Leonard
+   2026-12-07: "ibland finns inte egenskapsfunktionen med"). Listan räknas bara
+   om den står före nästa rubrik, och ett stycke med bara fet text räknas som
+   rubrik. Av 150 slumpvisa produktsidor på www samma dag visade 124 rutan; 6
+   hade listan under en sådan rubrik (130 med rättelsen, och de andra 144 gav
+   samma punkter som förut, jämfört sida för sida på beskrivningen ur sidans
+   data); 19 har bara mellanrubriker och stycken utan lista, och 1 har en lista
+   under en annan rubrik. De 20 får ingen ruta: det finns inga punkter under
+   Egenskaper att visa ordagrant.
 6. **Antalväljaren är borta.** Köpknappen lägger alltid en; antalet ändras i
    varukorgen.
 7. **"Spara" bredvid hjärtat** (`FavoritKnapp medText`). Knappen heter "Spara i
