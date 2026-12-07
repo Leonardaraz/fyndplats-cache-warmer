@@ -321,3 +321,15 @@ runda 26. Det nya:
 9. **Kör `kvar` en sista gång (tre minuter) innan en backlog förklaras tom.** Nya importer fyller på:
    efter runda 25 fanns tre nya recensioner. VEVOR-recensioner om en annan artikel (22) och utan
    känd artikel (1 767) får inget beslut av den här vägen, och det är avsikten.
+10. **Ta varje rad ur `kvar`, också ett id som stod i en tidigare runda** (2026-12-07). Av elva produkter
+    hade tre redan haft ett omdöme i en äldre runda och fått ett nytt väntande efter den. Stryk inget id
+    för att det redan står i en äldre `ids.tsv`. Runda 27 tog dem alla elva (11 översatta, 0 dolda).
+    Det som ströks: ett märke på en barstol, ett skruvantal (10) som sidans innehållslista inte stöder
+    (4 skruvar) och den andra leverantören som en köpare hittade. En gallonuppgift behåller kundens enhet
+    med ungefärligt värde i liter inom parentes.
+11. **Efter en omstart mitt i `kor.sh`: läs körningarna innan du kör om något.** Under runda 27 dog
+    arbetsprocessen efter att besluten pushats och både `torr` och `skriv` hade körts färdigt, så
+    inget skulle köras om. Listan över körningar (`gh api
+    repos/Leonardaraz/fyndplats-cache-warmer/actions/workflows/polish-recensioner.yml/runs`) visade två
+    lyckade körningar efter varandra, `skriv`-loggen visade `avvikelser 0` för alla elva, och en ny
+    `kvar` visade 0 att besluta.
