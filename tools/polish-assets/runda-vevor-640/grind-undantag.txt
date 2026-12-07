@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py byggaren hittar ingen måttrad med axelbokstäver och tolkar därför inget facit: specifikationen skriver produktmåtten 300 x 275 x 181 mm utan axelord, och sidan skriver måtten på samma sätt
