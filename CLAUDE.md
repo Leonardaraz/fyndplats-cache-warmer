@@ -6455,7 +6455,15 @@ Produktsidan (gäller alla bredder utom punkt 1):
    ☠️ `specRader` läste inte rader med × i nyckeln ("Mått med skivan nere
    (längd × bredd × höjd): …"), så soffbordet hade fått inga mått alls.
    Förklaringen i nyckeln avgör vilket tal som är höjden och vad måtten heter
-   (Längd/Bredd eller Bredd/Djup). ☠️ Flera storlekar i samma värde, kartongens
+   (Längd/Bredd eller Bredd/Djup). ☠️ Förklaringen kan också stå sist i
+   värdet, som runbooken skriver den ("80 × 35 × 180 cm (B × D × H)"); talen
+   ordnade `lasMatt` redan efter den, men etiketterna såg bara hela ord. Med
+   enstaka bokstäver stod det "Längd 180 cm, Bredd 1,7 cm" på rumsavdelaren och
+   "Längd 58 · Bredd 81" på en hundvagn som är 81 djup (rättat 2026-12-07: 322
+   av 5 209 polerade sidor fick andra etiketter, talen samma). Utan förklaring
+   heter de fortfarande Längd och Bredd. Materialet får stor första bokstav i
+   tabellen (Leonard samma dag), bara när det börjar med en gemen.
+   ☠️ Flera storlekar i samma värde, kartongens
    mått och varor vars val gäller storlek (`harMattVal`) ger ingen sektion:
    måtten gäller då bara ett av valen.
 10. **"Om produkten"** i stället för "Beskrivning": första stycket syns, resten
@@ -6627,6 +6635,17 @@ igen. Den står under texten, så kunden står långt ner när den trycks; när
 texten krymper hade hen annars legat kvar bland recensionerna. Om produkten
 ställs därför under sidhuvudet, före nästa bild (`useLayoutEffect`), men bara
 när rubriken hamnat ovanför det, och fokus går tillbaka till "Läs mer".
+
+**Upp-pilen göms över de fällbara raderna** (Leonard samma dag, skärmbild där
+pilen låg över plustecknet på "Tekniska specifikationer"). Raderna har sitt
+plus längst till höger, där den flytande knappen står 16 px från kanten och
+84 px upp. `components/backtotop.tsx` bevakar sidans `<summary>`-rader med ett
+IntersectionObserver vars ruta är knappens egen ruta (`lib/upp-knapp.ts`), och
+`.backtotop.over-rad` gömmer knappen som vid sidfoten medan en rad passerar
+under den. Gäller alla fällbara rader (produktsidan, Om oss, frågesidorna) och
+alla bredder; på en bred skärm når raderna aldrig in under knappen. Knappen
+står kvar i layouten vid sidbyten, så rullningen bygger om bevakningen när
+sidans rader har bytts ut (en levande `getElementsByTagName`-lista).
 
 **☠️ iOS 26.0: köpraden mitt på skärmen** (ett klipp från en kunds iPhone samma
 kväll, på www). Så fort Safaris verktygsfält fälldes ihop stod köpraden ungefär

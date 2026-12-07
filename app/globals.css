@@ -2687,6 +2687,11 @@ body:has(.drawer.show) .cookiebar,body:has(.mobilemenu.open) .cookiebar{visibili
    sin egen "Till toppen" (.fbar-topp). Ett dolt element (visibility) går inte
    att nå med tangentbordet, så tabIndex behöver inte följa med. */
 @media(max-width:768px){.backtotop.vid-fot{opacity:0;visibility:hidden;transform:translateY(12px)}}
+/* Över en fällbar rad (<summary>) göms knappen, på alla bredder: raderna har sitt
+   plus längst till höger, och på telefonen låg knappen ovanpå det (Leonard
+   2026-12-07). Bevakningen ser bara rader som når in under knappen
+   (components/backtotop.tsx), så på en bred skärm göms den aldrig. */
+.backtotop.over-rad{opacity:0;visibility:hidden;transform:translateY(12px)}
 @media(prefers-reduced-motion:reduce){.backtotop{transition:opacity .2s,visibility .2s}}
 
 /* #6 Hover-alt-image on product cards */

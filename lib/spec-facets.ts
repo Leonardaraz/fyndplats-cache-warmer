@@ -1218,11 +1218,18 @@ export function mattUppgifter(namn: string, html: string, specLines: readonly st
       let e1 = namnPa(vagrata[0]);
       let e2 = namnPa(vagrata[1]);
       if (!e1 || !e2) {
-        // Ingen förklaring i nyckeln: bokstäverna i värdet ("B80 × D40 × H180").
+        // Ingen förklaring i nyckeln: bokstäverna i värdet ("B80 × D40 × H180")
+        // eller förklaringen sist i värdet ("80 × 40 × 180 cm (B × D × H)"), som
+        // lasMatt redan har ordnat talen efter. Står ingenting heter de längd och bredd.
+        // ☠️ Förklaringen sist med enstaka bokstäver lästes inte förut: garderoben
+        // 103 × 43 × 162,5 cm (b × d × h) fick "Längd 103 cm, Bredd 43 cm" på www,
+        // och rumsavdelaren "Bredd 1,7 cm" (2026-12-07).
         const ord = varde.toLowerCase();
-        const harL = /längd/.test(ord) || /(?:^|[\s(×x*])l\s?\d|\d\s?l\b/.test(ord);
-        const harD = /djup/.test(ord) || /(?:^|[\s(×x*])[dt]\s?\d|\d\s?[dt]\b/.test(ord);
-        [e1, e2] = harD && !harL ? ["Bredd", "Djup"] : ["Längd", "Bredd"];
+        const sist = (/\(\s*([a-zåäö]+(?:\s*[×x*]\s*[a-zåäö]+){1,2})\s*\)/.exec(ord)?.[1] ?? "").split(/\s*[×x*]\s*/);
+        const harL = /längd/.test(ord) || /(?:^|[\s(×x*])l\s?\d|\d\s?l\b/.test(ord) || sist.includes("l");
+        const harB = /bredd/.test(ord) || /(?:^|[\s(×x*])[bw]\s?\d|\d\s?[bw]\b/.test(ord) || sist.includes("b") || sist.includes("w");
+        const harD = /djup/.test(ord) || /(?:^|[\s(×x*])[dt]\s?\d|\d\s?[dt]\b/.test(ord) || sist.includes("d") || sist.includes("t");
+        [e1, e2] = harL ? ["Längd", harD && !harB ? "Djup" : "Bredd"] : harB || harD ? ["Bredd", "Djup"] : ["Längd", "Bredd"];
       }
       if (v.b !== undefined) forsta = { etikett: e1, cm: v.b };
       if (v.d !== undefined) andra = { etikett: e2, cm: v.d };
@@ -1253,7 +1260,12 @@ export function mattUppgifter(namn: string, html: string, specLines: readonly st
   const kg = vikt ? new RegExp(`(${TAL})\\s*(kg|g)\\b`).exec(vikt) : null;
   if (kg) ut.push({ etikett: "Vikt", varde: `${kg[1].replace(".", ",")} ${kg[2]}` });
   const material = hitta("material");
-  if (material && material.length <= 120) ut.push({ etikett: "Material", varde: material.replace(/\.$/, "") });
+  // Stor första bokstav i tabellen, som etiketterna (Leonard 2026-12-07):
+  // "fiberduk, plast och stålrör" blir "Fiberduk, plast och stålrör". Bara en
+  // gemen först ändras, så "100 % polyester" och "MDF" står som de är.
+  if (material && material.length <= 120) {
+    ut.push({ etikett: "Material", varde: material.replace(/\.$/, "").replace(/^\p{Ll}/u, (c) => c.toLocaleUpperCase("sv-SE")) });
+  }
 
   const del = (d: MattDel): SkissDel => ({
     etikett: d.etikett,
