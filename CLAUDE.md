@@ -6459,40 +6459,29 @@ och 3 har inga mått.
 Bilden är ofta tagen snett, så linjerna visar ungefär var måtten går; talen
 är varans egna. Figuren upprepar tabellen och är `aria-hidden`.
 
-**Bilden som ritning** (Leonard samma kväll, med ett foto av en skiss: "Går det
-att göra så den där bilden med mått blir huvudbilden men mer som i
-ritnings"). När huvudbilden klarat spärrarna ovan hämtar servern en 400 px PNG
-av samma fil och ritar den som streck (`lib/foto-ritning.ts`, ren modul):
-konturen är gränsen mellan vit botten och varan (marching squares på en lätt
-suddad mask) och de inre linjerna är Canny-kanter i ljusheten inne i varan;
-båda förenklas till raka sträckor och skickas som SVG-banor i varans egna
-bildpunkter. Figuren lägger banorna där fotot skulle ha legat, så måttlinjerna
-hamnar likadant: konturen i `--ink` 1,25 px, de inre linjerna i `--soft`
-0,75 px, jämntjocka (`vector-effect: non-scaling-stroke`). Banorna är 2–10 kB
-per vara. Svaret sparas per bildnyckel (högst 500).
-
-**3D-studion** (Leonard valde den av tre stilprov samma kväll: "Dom i mitten va
-bäst"). Med en ritning ligger varans eget foto i ljus lerton under strecken
-(`filter: grayscale(1) contrast(.3) brightness(1.57)`: svart blir 0,55, allt
-från 0,957 och uppåt blir vitt), med en mjuk skugga under varan. Konturen är
-1 px `--ink` (85 %), de inre linjerna 0,6 px `--soft`. Måttlinjerna är som på en
-måttritning, också på fotot i färg när ritningen blir rörig: hjälplinjer från
-varans kanter, pilar i ändarna och måttet i en vit etikett (`ETIKETT` i
+**Originalfotot i färg, inte en ritning** (Leonard 2026-12-07: "Jag ångra mig
+kör en bild på orginalet istället för den där ritningen"). Figuren visar
+varans eget foto i färg, som galleriet. Kvällen innan ritades fotot som streck
+(kontur och inre linjer ur en 400 px kopia, `lib/foto-ritning.ts`) över fotot i
+ljus lerton med en skugga under ("3D-studion", Leonard valde den av tre
+stilprov). Den var live några timmar natten till 2026-12-07 och är borttagen
+helt: servern hämtar ingen 400 px-kopia längre, och figuren har inget filter.
+Koden finns i historiken (commit fbf129a4 och e9f545fe) om den behövs igen.
+Måttlinjerna är kvar som på en måttritning: hjälplinjer från varans kanter,
+pilar i ändarna och måttet i en vit etikett (`ETIKETT` i
 `lib/foto-matt-analys.ts`, smalare än platsen layouten håller åt texten). ☠️
-Stilprovet hade en tonad studiobakgrund och `mix-blend-mode: multiply` på
-fotot. Det fälldes av `lib/vit-platta.test.ts` (vit bakgrund bakom varje
-produktbild, Leonard 2026-11-25), så rutan är vit och fotots botten blir vit av
-lertonen.
+Ett stilprov med tonad studiobakgrund och `mix-blend-mode: multiply` på fotot
+fälldes av `lib/vit-platta.test.ts` (vit bakgrund bakom varje produktbild,
+Leonard 2026-11-25): rutan är vit.
 
 ☠️ Wix svarade 400 på en ny storlek av en bild (w_266) och 200 sekunden efter
-(mätt 2026-12-06). Under ritningen visade ett sådant foto webbläsarens ikon för
-trasig bild och en ram. Nu döljs ett foto som inte laddar: ritningen står kvar
-ensam, och utan ritning döljs figuren så att bara tabellen står kvar. React
-spelar inte upp ett fel som kom före hydreringen, så fotot läses av en gång
-efter start (samma fälla som i `components/ProductReviews.tsx`). Servern prövar
-ett snabbt nej från Wix en gång till efter 300 ms (`hamta` i
-`lib/foto-matt.ts`), men inte en timeout. Provat i webbläsaren med figurens
-foto nekat (400): 8 av 8.
+(mätt 2026-12-06). Ett sådant foto visade webbläsarens ikon för trasig bild och
+en ram under måttlinjerna. Nu döljer ett foto som inte laddar hela figuren, så
+att bara tabellen står kvar. React spelar inte upp ett fel som kom före
+hydreringen, så fotot läses av en gång efter start (samma fälla som i
+`components/ProductReviews.tsx`). Servern prövar ett snabbt nej från Wix en
+gång till efter 300 ms (`hamta` i `lib/foto-matt.ts`), men inte en timeout.
+Provat i webbläsaren med figurens foto nekat (400): 8 av 8.
 
 På datorn (från 761 px) är figuren 30 % större (`FIGUR_DATOR`, `.pmf-ruta`),
 och fotots `sizes` följer med så att det inte förstoras upp.
@@ -6509,21 +6498,6 @@ bild, omdömenas foton, Google-omdömena, måttfiguren) är inte med. Provat i
 webbläsaren med korten nekade (400) första gången: de hämtas igen och syns;
 nekade varje gång: dolda. 6 av 6.
 
-☠️ En rörig ritning är sämre än fotot. Mätt på de 25 varor som fick linjer: 18
-blev rena ritningar, sju blev röriga (blommor i två odlingslådor, kläder och
-korgar på klädstället, skor på skobänken, växthusets plast,
-grönsaksskärarens delar och trädgårdsskåpets spjälor). De känns igen på
-antalet kedjor: de röriga hade 23–155 korta kedjor (under 20 px) eller 129
-kedjor och fler, de rena högst 12 korta och 58 kedjor. Spärren (`RORIG`) går
-vid 20 korta eller 100 kedjor (eller 4 000 punkter), och då visar figuren
-fotot i färg med måttlinjerna. Går 400 px-kopian inte att hämta visas också
-fotot. ☠️ Krämvit lack på vit botten: ljusa ytor inne i byrån räknades först
-som botten, och konturen ritade fläckar över lådorna. En ljus yta som inte
-når bildens kant är bara botten om den i snitt är kritvit (minsta kanalen
-minst 251), som öppningarna i en ram; annars hör den till varan. ☠️ Ett snett
-ben som bara är en bildpunkt brett försvann med suddningen 0,8 och nivån 0,5;
-nu 0,6 och 0,35.
-
 Sidfoten (`components/site.tsx`), bara upp till 760 px: loggan och raden om
 butiken, betyget och Följ oss på samma rad, fyra stora hjälpknappar (Spåra
 paket, Returer & ångerrätt, Kontakta oss, Vanliga frågor), Handla och Mer
@@ -6534,8 +6508,8 @@ fyra dubbletterna i spalten. 960 px hög vid 390 px mot 1 068 px förut.
 ☠️ `.container` ger sidmarginalen med padding: en regel på `.fgrid` som sätter
 `padding: X 0` tar bort den. Använd `var(--sidkant)`.
 
-Prov: `lib/produktsida-sidfot.test.ts`, `lib/foto-matt-analys.test.ts`,
-`lib/foto-ritning.test.ts` och `lib/wix-bild-igen.test.ts`.
+Prov: `lib/produktsida-sidfot.test.ts`, `lib/foto-matt-analys.test.ts` och
+`lib/wix-bild-igen.test.ts`.
 
 **Efter "Nästa" stod bilden bakom sidhuvudet** (Leonard samma kväll: "inte lika
 centrerat på första bilden som förut"). Ett tryck på en produkt rullar sidan så

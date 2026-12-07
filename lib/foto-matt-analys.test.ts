@@ -5,7 +5,7 @@
 // Run: node --test --experimental-strip-types lib/foto-matt-analys.test.ts
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
 import { analysera, dugerForLinjer, ETIKETT, etikettBredd, FLERA_I_NAMNET, mattRitning, PROPORTION, type Ram } from "./foto-matt-analys.ts";
@@ -204,9 +204,55 @@ describe("produktsidan: bara huvudbilden, samtidigt som bluren", () => {
 
   it("figuren upprepar tabellen och döljs för skärmläsare; lådskissen är borta", () => {
     const sektion = las("components", "matt-sektion.tsx");
-    assert.match(sektion, /<figure className=\{r \? "pdp-matt-foto pmf-ritad" : "pdp-matt-foto"\} aria-hidden="true">/);
+    assert.match(sektion, /<figure className="pdp-matt-foto" aria-hidden="true">/);
     assert.match(sektion, /\{s && foto && <MattBild/);
     assert.doesNotMatch(sektion, /ms-topp|ms-fram|ms-sida/);
     assert.doesNotMatch(las("app", "globals.css"), /pdp-matt-skiss/);
+  });
+});
+
+describe("måttfiguren: originalfotot i färg (Leonard 2026-12-07)", () => {
+  it("☠️ ingen ritning: fotot i färg, utan filter, streck eller skugga, och ingen andra hämtning på servern", () => {
+    const sektion = las("components", "matt-sektion.tsx");
+    assert.doesNotMatch(sektion, /foto\.ritning|pmf-ritad|pmf-kontur|pmf-inre|radialGradient|foto-ritning/);
+    assert.doesNotMatch(las("lib", "foto-matt.ts"), /lasRitning|RITKOPIA|linjeritning|foto-ritning/);
+    assert.equal(existsSync(join(import.meta.dirname, "foto-ritning.ts")), false);
+    const css = las("app", "globals.css");
+    assert.match(css, /\.pmf-bild img\{object-fit:contain\}/);
+    // Vit bakgrund bakom varje produktbild (lib/vit-platta.test.ts): inget filter, blandningsläge eller tonad botten.
+    assert.doesNotMatch(css, /\.pmf-[a-z]+[^{}]*\{[^}]*(filter|mix-blend-mode|radial-gradient)/);
+  });
+
+  it("☠️ ett snabbt nej från Wix prövas en gång till, en timeout inte", () => {
+    const kod = las("lib", "foto-matt.ts");
+    assert.match(kod, /for \(let forsok = 1; forsok <= 2; forsok\+\+\)/);
+    assert.match(kod, /if \(res\.ok\) return Buffer\.from\(await res\.arrayBuffer\(\)\);/);
+    assert.match(kod, /catch \{\s*return null;\s*\} finally \{\s*clearTimeout\(t\);\s*\}\s*if \(forsok === 1\) await new Promise/);
+  });
+
+  it("☠️ ett foto som inte laddar döljer figuren, så att bara tabellen står kvar (Wix svarade 400 en gång 2026-12-06)", () => {
+    const sektion = las("components", "matt-sektion.tsx");
+    assert.match(sektion, /onError=\{\(\) => setFotoFel\(true\)\}/);
+    assert.match(sektion, /if \(fotoFel\) return null;/);
+    assert.ok(sektion.indexOf("useEffect(() => {") < sektion.indexOf("if (fotoFel) return null;"), "hookarna före det tidiga svaret");
+    // Ett fel före hydreringen spelas inte upp av React: fotot läses av en gång efter start.
+    assert.match(sektion, /im\.complete && im\.naturalWidth === 0 && im\.currentSrc\) setFotoFel\(true\)/);
+  });
+
+  it("datorn: figuren 30 % större, och fotots sizes följer med så att det inte förstoras upp", () => {
+    const sektion = las("components", "matt-sektion.tsx");
+    const css = las("app", "globals.css");
+    const skala = Number(/const FIGUR_DATOR = ([\d.]+);/.exec(sektion)?.[1]);
+    assert.equal(skala, 1.3);
+    assert.match(css, new RegExp(`@media \\(min-width:761px\\)\\{\\.pmf-ruta\\{max-width:calc\\(var\\(--pmf-w\\) \\* ${skala}\\)\\}\\}`));
+    assert.match(css, /\.pmf-ruta\{position:relative;width:100%;margin:0 auto;max-width:var\(--pmf-w\)\}/);
+    assert.match(sektion, /sizes=\{`\(min-width: 761px\) \$\{Math\.ceil\(bild\.w \* FIGUR_DATOR\)\}px, \$\{Math\.ceil\(bild\.w\)\}px`\}/);
+  });
+
+  it("måttlinjerna: hjälplinjer, linjer, fyra pilar och två etiketter", () => {
+    const sektion = las("components", "matt-sektion.tsx");
+    for (const klass of ["pmf-hjalp", "pmf-linje", "pmf-pil"]) assert.match(sektion, new RegExp(`<path\\s+className="${klass}"`));
+    assert.equal((sektion.match(/className="pmf-lapp"/g) ?? []).length, 2);
+    assert.equal((sektion.match(/\bpil\(/g) ?? []).length, 4, "fyra pilar");
   });
 });

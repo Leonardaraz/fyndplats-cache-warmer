@@ -16,23 +16,20 @@ import { ETIKETT, etikettBredd, mattRitning } from "../lib/foto-matt-analys";
 // ofta tagen snett, så linjerna visar ungefär var måtten går, och talen är
 // varans egna. Figuren upprepar tabellen och döljs därför för skärmläsare.
 //
-// Bilden visas som en ritning (Leonard 2026-12-06: "mer som i ritnings") när
-// servern kunnat rita den rent (lib/foto-ritning.ts), i den stil Leonard valde
-// av tre ("3D-studion"): varans eget foto i ljus lerton under konturen och de
-// inre linjerna, en mjuk skugga under varan och en ljus studiobakgrund. Fotot
-// och strecken ligger i samma ruta, så måttlinjerna hamnar likadant. Blir
-// ritningen rörig visas fotot i färg, utan streck.
+// Fotot visas i färg, som i galleriet. ☠️ En ritning av fotot (streck över
+// fotot i lerton, med skugga) var live några timmar och togs bort på Leonards
+// begäran (2026-12-07: "kör en bild på orginalet istället för den där
+// ritningen"). Historiken står i CLAUDE.md.
 //
 // Måttlinjerna som på en måttritning: hjälplinjer från varans kanter, pilar i
 // ändarna och måttet i en vit etikett (ETIKETT i lib/foto-matt-analys.ts).
 //
 // ☠️ Wix svarar ibland 400 första gången en ny storlek av en bild begärs
-// (mätt 2026-12-06: w_266 gav 400, sekunden efter 200). Ett trasigt foto
-// under ritningen visade då webbläsarens ikon för trasig bild och en ram. Ett
-// foto som inte laddar döljs: ritningen står kvar ensam, och utan ritning
-// döljs hela figuren så att bara tabellen står kvar. React spelar inte upp
-// ett fel som kom före hydreringen, så fotot läses av en gång efter start
-// (samma fälla som i components/ProductReviews.tsx).
+// (mätt 2026-12-06: w_266 gav 400, sekunden efter 200). Ett sådant foto visade
+// webbläsarens ikon för trasig bild under måttlinjerna. Ett foto som inte
+// laddar döljer hela figuren, så att bara tabellen står kvar. React spelar
+// inte upp ett fel som kom före hydreringen, så fotot läses av en gång efter
+// start (samma fälla som i components/ProductReviews.tsx).
 //
 // På datorn är figuren 30 % större (FIGUR_DATOR), annars blev den liten i sin
 // ruta. Fotots sizes följer med, så att det aldrig förstoras upp.
@@ -56,7 +53,6 @@ export function MattSektion({ matt, foto }: { matt: MattUppgifter; foto: MattFot
 }
 
 const andel = (del: number, helt: number) => `${(del / helt) * 100}%`;
-const skala = (till: number, fran: number) => Math.round((till / fran) * 1e4) / 1e4;
 const r1 = (n: number) => Math.round(n * 10) / 10;
 /** En pil, 6 lång och 6 bred, med spetsen i (x, y) och riktad mot (dx, dy). */
 const pil = (x: number, y: number, dx: number, dy: number) =>
@@ -75,63 +71,38 @@ function MattBild({ foto, vagrat, lodrat }: { foto: MattFoto; vagrat: string; lo
     }, 0);
     return () => clearTimeout(t);
   }, []);
+  if (fotoFel) return null;
   const { ruta, bild, vagrat: v, lodrat: l } = mattRitning(foto.format, foto.ram, vagrat, lodrat);
   const mittX = r1((v.x1 + v.x2) / 2);
   const mittY = r1((l.y1 + l.y2) / 2);
-  // Varans nederkant och vänsterkant: där hjälplinjerna börjar och skuggan ligger.
+  // Varans nederkant och vänsterkant: där hjälplinjerna börjar.
   const golv = l.y2;
   const vanster = v.x1;
   const halv = ETIKETT.hojd / 2;
   const bv = etikettBredd(vagrat);
   const bl = etikettBredd(lodrat);
-  const r = foto.ritning;
-  if (fotoFel && !r) return null;
   return (
-    <figure className={r ? "pdp-matt-foto pmf-ritad" : "pdp-matt-foto"} aria-hidden="true">
+    <figure className="pdp-matt-foto" aria-hidden="true">
       <div className="pmf-ruta" style={{ "--pmf-w": `${ruta.w}px`, aspectRatio: `${ruta.w} / ${ruta.h}` } as CSSProperties}>
-        {!fotoFel && (
-          <div
-            ref={bildRef}
-            className="pmf-bild"
-            style={{
-              left: andel(bild.x - ruta.x, ruta.w),
-              top: andel(bild.y - ruta.y, ruta.h),
-              width: andel(bild.w, ruta.w),
-              height: andel(bild.h, ruta.h),
-            }}
-          >
-            <Image
-              src={foto.src}
-              alt=""
-              fill
-              sizes={`(min-width: 761px) ${Math.ceil(bild.w * FIGUR_DATOR)}px, ${Math.ceil(bild.w)}px`}
-              onError={() => setFotoFel(true)}
-            />
-          </div>
-        )}
+        <div
+          ref={bildRef}
+          className="pmf-bild"
+          style={{
+            left: andel(bild.x - ruta.x, ruta.w),
+            top: andel(bild.y - ruta.y, ruta.h),
+            width: andel(bild.w, ruta.w),
+            height: andel(bild.h, ruta.h),
+          }}
+        >
+          <Image
+            src={foto.src}
+            alt=""
+            fill
+            sizes={`(min-width: 761px) ${Math.ceil(bild.w * FIGUR_DATOR)}px, ${Math.ceil(bild.w)}px`}
+            onError={() => setFotoFel(true)}
+          />
+        </div>
         <svg viewBox={`${ruta.x} ${ruta.y} ${ruta.w} ${ruta.h}`}>
-          {r && (
-            <>
-              <defs>
-                <radialGradient id="pmf-skugga">
-                  <stop offset="0" stopColor="#1c1c1c" stopOpacity=".2" />
-                  <stop offset=".55" stopColor="#1c1c1c" stopOpacity=".08" />
-                  <stop offset="1" stopColor="#1c1c1c" stopOpacity="0" />
-                </radialGradient>
-              </defs>
-              <ellipse
-                cx={mittX}
-                cy={r1(golv - 1)}
-                rx={r1((v.x2 - v.x1) / 2)}
-                ry={r1(Math.max(4, (v.x2 - v.x1) * 0.05))}
-                fill="url(#pmf-skugga)"
-              />
-              <g transform={`translate(${bild.x} ${bild.y}) scale(${skala(bild.w, r.w)} ${skala(bild.h, r.h)})`}>
-                {r.inre && <path className="pmf-inre" d={r.inre} vectorEffect="non-scaling-stroke" />}
-                <path className="pmf-kontur" d={r.kontur} vectorEffect="non-scaling-stroke" />
-              </g>
-            </>
-          )}
           <path
             className="pmf-hjalp"
             d={`M${v.x1} ${r1(golv + 3)}V${r1(v.y + 4)}M${v.x2} ${r1(golv + 3)}V${r1(v.y + 4)}M${r1(vanster - 3)} ${l.y1}H${r1(l.x - 4)}M${r1(vanster - 3)} ${l.y2}H${r1(l.x - 4)}`}
