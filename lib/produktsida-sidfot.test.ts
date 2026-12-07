@@ -11,6 +11,7 @@ import { fraktRad, FRI_FRAKT_GRANS, FRI_FRAKT_VARAN, FREE_SHIPPING_FROM_KR } fro
 import { cmText, harMattVal, mattUppgifter } from "./spec-facets.ts";
 import { betygsFordelning, stapelProcent } from "./betygsfordelning.ts";
 import { delaBeskrivning, forstaEgenskaper } from "./om-produkten.ts";
+import { knappensRuta } from "./upp-knapp.ts";
 
 const las = (...delar: string[]) => readFileSync(join(import.meta.dirname, "..", ...delar), "utf8");
 
@@ -66,6 +67,31 @@ describe("måttsektionen: mm och m blir cm med decimalkomma", () => {
     assert.deepEqual(l.rader.map((r) => `${r.etikett} ${r.varde}`), ["Längd 245 cm", "Bredd 200 cm", "Höjd 198 cm"]);
     const meter = mattUppgifter("Tält", "<ul><li>Mått: 3 × 3 × 2,6 m</li></ul>");
     assert.deepEqual(meter.rader.map((r) => r.varde), ["300 cm", "300 cm", "260 cm"]);
+  });
+
+  it("☠️ förklaringen sist i värdet ger etiketterna, också med enstaka bokstäver (2026-12-07)", () => {
+    // Runbooken skriver förklaringen efter talen. Med B × D × H stod det förut
+    // "Längd 103 cm, Bredd 43 cm" på garderoben och "Bredd 1,7 cm" på rumsavdelaren.
+    const rad = (v: string) => mattUppgifter("Vara", `<ul><li>Mått: ${v}</li></ul>`).rader.map((r) => `${r.etikett} ${r.varde}`);
+    assert.deepEqual(rad("103 × 43 × 162,5 cm (b × d × h)"), ["Bredd 103 cm", "Djup 43 cm", "Höjd 162,5 cm"]);
+    assert.deepEqual(rad("180 × 1,7 × 180 cm (B × D × H), utfälld"), ["Bredd 180 cm", "Djup 1,7 cm", "Höjd 180 cm"]);
+    assert.deepEqual(rad("80 × 35 × 180 cm (bredd × djup × höjd)"), ["Bredd 80 cm", "Djup 35 cm", "Höjd 180 cm"]);
+    assert.deepEqual(rad("180 × 60 × 2 cm (H × B × D)"), ["Bredd 60 cm", "Djup 2 cm", "Höjd 180 cm"]);
+    assert.deepEqual(rad("40 × 80 × 180 cm (D × B × H)"), ["Bredd 80 cm", "Djup 40 cm", "Höjd 180 cm"]);
+    assert.deepEqual(rad("200 × 90 × 45 cm (L × B × H)"), ["Längd 200 cm", "Bredd 90 cm", "Höjd 45 cm"]);
+    assert.deepEqual(rad("200 × 60 × 75 cm (längd × djup × höjd)"), ["Längd 200 cm", "Djup 60 cm", "Höjd 75 cm"]);
+    assert.deepEqual(rad("120 × 79 cm (bredd × höjd)"), ["Bredd 120 cm", "Höjd 79 cm"]);
+    // Utan förklaring som förut, och en parentes utan × är ingen förklaring.
+    assert.deepEqual(rad("90 × 60 × 75 cm"), ["Längd 90 cm", "Bredd 60 cm", "Höjd 75 cm"]);
+    assert.deepEqual(rad("90 × 60 × 75 cm (ca)"), ["Längd 90 cm", "Bredd 60 cm", "Höjd 75 cm"]);
+  });
+
+  it("materialet börjar med stor bokstav, och bara en gemen först ändras (Leonard 2026-12-07)", () => {
+    const mat = (v: string) => mattUppgifter("Vara", `<ul><li>Material: ${v}</li></ul>`).rader.find((r) => r.etikett === "Material")?.varde;
+    assert.equal(mat("fiberduk, plast och stålrör"), "Fiberduk, plast och stålrör");
+    assert.equal(mat("återvunnen plast."), "Återvunnen plast");
+    assert.equal(mat("MDF och stål"), "MDF och stål");
+    assert.equal(mat("100 % polyester"), "100 % polyester");
   });
 
   it("separata rader, och ett spann blir från–till", () => {
@@ -170,6 +196,21 @@ describe("Om produkten: första stycket syns, resten bakom Läs mer", () => {
     // Måtten står före beskrivningen.
     assert.ok(vy.indexOf("<MattSektion") > -1 && vy.indexOf("<MattSektion") < vy.indexOf("<h2>Om produkten</h2>"));
   });
+
+  it("☠️ Visa mindre fäller ihop texten och ställer Om produkten under sidhuvudet (Leonard 2026-12-07)", () => {
+    const vy = las("components", "productview.tsx");
+    // Knappen finns bara när texten är utfälld, under den, och styr samma ruta.
+    assert.match(vy, /\{helaBeskrivningen && \(\s*<button\s+type="button"\s+className="pdp-las-mer"\s+aria-expanded=\{true\}\s+aria-controls="pdp-om-resten"/);
+    assert.match(vy, /fallIhop\.current = true;\s*setHelaBeskrivningen\(false\);\s*\}\}\s*>\s*Visa mindre/);
+    const knapp = vy.search(/>\s*Visa mindre\s*<\/button>/);
+    assert.ok(knapp > -1 && vy.indexOf('id="pdp-om-resten"') < knapp, "knappen står under den utfällda texten");
+    // Före nästa bild (useLayoutEffect), och bara om rubriken hamnat ovanför sidhuvudet.
+    assert.match(vy, /useLayoutEffect\(\(\) => \{\s*if \(helaBeskrivningen \|\| !fallIhop\.current\) return;/);
+    assert.match(vy, /const huvud = document\.querySelector\("header"\)\?\.getBoundingClientRect\(\)\.height \?\? 0;\s*const topp = sek\.getBoundingClientRect\(\)\.top;\s*if \(topp < huvud\) rullaDirekt\(scrollY \+ topp - huvud - 16\);/);
+    assert.match(vy, /lasMerRef\.current\?\.focus\(\{ preventScroll: true \}\);/);
+    assert.match(vy, /<div className="pdp-section pdp-om" ref=\{omRef\}>/);
+    assert.match(vy, /ref=\{lasMerRef\}\s+type="button"\s+className="pdp-las-mer"\s+aria-expanded=\{false\}/);
+  });
 });
 
 describe("nyckelfakta: de fyra första punkterna under Egenskaper, ordagrant", () => {
@@ -186,6 +227,33 @@ describe("nyckelfakta: de fyra första punkterna under Egenskaper, ordagrant", (
     assert.deepEqual(forstaEgenskaper("<ul><li>A</li></ul>"), []);
     assert.deepEqual(forstaEgenskaper("<h2>Egenskaper</h2><p>Text.</p><h2>Annat</h2><ul><li>A</li></ul>"), []);
     assert.deepEqual(forstaEgenskaper(""), []);
+  });
+
+  it("☠️ Wix-redigerarens fetstil (span med font-weight) räknas som rubrik: 6 av 150 sidor saknade rutan", () => {
+    // Som paviljongen på www 2026-12-07: rubriken och punkternas början i fet stil via style.
+    const html =
+      '<p>Inledning.</p><p><span style="font-weight: 700">Egenskaper</span></p><ul>' +
+      '<li><p><span style="font-weight: 700">3 × 3 meter</span> – gott om plats.</p></li>' +
+      '<li><p><span style="font-weight: 700">Stålstomme</span> – stabil.</p></li></ul>';
+    assert.deepEqual(forstaEgenskaper(html), ["3 × 3 meter – gott om plats.", "Stålstomme – stabil."]);
+    assert.deepEqual(forstaEgenskaper('<p><span style="font-weight:bold">Egenskaper:</span></p><ul><li>A</li></ul>'), ["A"]);
+    assert.deepEqual(forstaEgenskaper('<p><span style="color: #000"><span style="font-weight: 600">Egenskaper</span></span></p><ul><li>A</li></ul>'), ["A"]);
+    assert.deepEqual(forstaEgenskaper("<h5>Egenskaper</h5><ul><li>A</li></ul>"), ["A"]);
+    // Inte fet: inget rubrikstycke.
+    assert.deepEqual(forstaEgenskaper('<p><span style="color: red">Egenskaper</span></p><ul><li>A</li></ul>'), []);
+    assert.deepEqual(forstaEgenskaper('<p><span style="font-weight: 400">Egenskaper</span></p><ul><li>A</li></ul>'), []);
+  });
+
+  it("☠️ listan måste stå före nästa rubrik, också en rubrik i form av ett fetstilat stycke", () => {
+    // Rubriken utan egen lista: listan under nästa rubrik är inte varans egenskaper.
+    const span = '<p><span style="font-weight: 700">Egenskaper</span></p><p>Text.</p><p><span style="font-weight: 700">I förpackningen</span></p><ul><li>Skruvar</li></ul>';
+    assert.deepEqual(forstaEgenskaper(span), []);
+    assert.deepEqual(forstaEgenskaper("<h3>Egenskaper</h3><p>Text.</p><p><strong>I förpackningen</strong></p><ul><li>Skruvar</li></ul>"), []);
+    assert.deepEqual(forstaEgenskaper("<h3>Egenskaper</h3><p>Text.</p><h5>I förpackningen</h5><ul><li>Skruvar</li></ul>"), []);
+    // Fetstilade stycken inne i listan bryter den inte.
+    assert.deepEqual(forstaEgenskaper("<h3>Egenskaper</h3><ul><li><p><strong>Robust</strong></p></li><li>B</li></ul>"), ["Robust", "B"]);
+    // Ett vanligt stycke mellan rubriken och listan går bra, som förut.
+    assert.deepEqual(forstaEgenskaper("<h3>Egenskaper</h3><p>Det här får du:</p><ul><li>A</li></ul>"), ["A"]);
   });
 
   it("rutan står mellan Klarna-raden och köpknappen och syns bara med punkter", () => {
@@ -247,6 +315,11 @@ describe("produktsidans övriga ändringar", () => {
     assert.match(sida, /name: p\.name,/);
     assert.match(sida, /position: breadcrumbItems\.length \+ 1, name: p\.name/);
   });
+
+  it("luckan ovanför recensionerna på telefonen: ingen andra linje och 16 px i stället för 48 (Leonard 2026-12-07)", () => {
+    assert.match(css, /\.revsec\{padding:48px 0;border-top:1px solid var\(--line\)\}/, "datorn som förut");
+    assert.match(css, /@media\(max-width:760px\)\{\.revsec\{border-top:0;padding-top:16px\}\}/);
+  });
 });
 
 describe("sidfoten på mobilen", () => {
@@ -284,5 +357,31 @@ describe("sidfoten på mobilen", () => {
     assert.match(mobil, /grid-template-areas:"brand brand" "hjalp hjalp" "handla mer" "handla kontakt" "betala betala"/);
     assert.match(mobil, /\.fpay \.paymarks\{justify-content:flex-start\}/);
     assert.match(mobil, /\.fbar\{text-align:left;/);
+  });
+});
+
+describe("upp-pilen göms över de fällbara raderna (Leonard 2026-12-07)", () => {
+  it("bevakningens ruta är knappens egen ruta", () => {
+    // iPhone 13: 44 px knapp 16 px från höger och 84 px upp.
+    assert.equal(knappensRuta(16, 84, 44, 44, 390, 664), "-536px -16px -84px -330px");
+    // Dator: 48 px knapp 22 px från höger och 26 px upp.
+    assert.equal(knappensRuta(22, 26, 48, 48, 1440, 900), "-826px -22px -26px -1370px");
+  });
+
+  it("knappen bevakar sidans <summary>-rader och får klassen over-rad", () => {
+    const knapp = las("components", "backtotop.tsx");
+    assert.match(knapp, /const rader = document\.getElementsByTagName\("summary"\);/);
+    assert.match(knapp, /knappensRuta\(parseFloat\(stil\.right\) \|\| 0, parseFloat\(stil\.bottom\) \|\| 0, bredd, hojd, vy\.clientWidth, vy\.clientHeight\)/);
+    assert.match(knapp, /setOverRad\(under\.size > 0\);/);
+    assert.match(knapp, /\$\{overRad \? " over-rad" : ""\}/);
+    // Sidbyten byter raderna medan knappen står kvar: rullningen bygger om bevakningen.
+    assert.match(knapp, /window\.addEventListener\("scroll", folj, \{ passive: true \}\);/);
+  });
+
+  it("over-rad gömmer knappen som vid sidfoten, och står efter .show så att den vinner", () => {
+    const css = las("app", "globals.css");
+    const dold = css.indexOf(".backtotop.over-rad{opacity:0;visibility:hidden;transform:translateY(12px)}");
+    assert.ok(dold > 0, "regeln saknas");
+    assert.ok(dold > css.indexOf(".backtotop.show{"), "over-rad måste stå efter .show");
   });
 });

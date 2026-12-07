@@ -116,12 +116,58 @@ function inchToCm(numStr: string): number | null {
   return Number.isFinite(n) ? Math.round(n * INCH_TO_CM) : null;
 }
 
+// Mått med bokstavsprefix i tum: "H71 x B20 tum", "L22 x B22 x H14 tum",
+// "B16,93 x D15,75 x H44,49 tum" (VEVOR skriver så), eller med ett intervall
+// inom parentes: "(15-16) x 40 tum". Varje tal har en versal framför sig
+// (H = höjd, B = bredd, D = djup, L = längd) eller står inom parentes, och talen
+// sitter ihop med "x". Prefixet är EN versal efter en token-gräns, så "st 20" aldrig blir
+// ett mått. Ingen lookbehind: filen går också till webbläsare (iOS < 16.4).
+const MATT_TAL = String.raw`(?:\(\s*\d+(?:[.,]\d+)?(?:\s*[-–—]\s*\d+(?:[.,]\d+)?)?\s*\)|(?:[A-ZÅÄÖØ]\s?)?\d+(?:[.,]\d+)?)`;
+const MATT_GRANS = String.raw`[\s–—·,(/-]`;
+const BOKSTAVSMATT = new RegExp(
+  `(^|${MATT_GRANS})(${MATT_TAL}(?:\\s*[x×]\\s*${MATT_TAL})+)\\s?([tT][uU][mM]|[iI][nN][cC][hH]|[iI][nN]|")(?![\\p{L}\\d])`,
+  "u",
+);
+
+/**
+ * "4 st - H71 x B20 tum" → "4 st · H180 × B51 cm". Varje tal i måttet blir cm,
+ * texten före ("4 st") och efter följer med. Null när strängen inte har ett
+ * sådant mått (då gäller den vanliga vägen i `appendCmToInch`).
+ *
+ * Vanliga "NxN"-mått utan bokstav rörs inte här: de lämnas orörda, som förut.
+ */
+function bokstavsmattTillCm(str: string): string | null {
+  const m = BOKSTAVSMATT.exec(str);
+  if (!m) return null;
+  // Minst ett tal måste bära en versal framför sig eller stå inom parentes ("(15-16) x 40 tum"),
+  // annars är det ett vanligt NxN-mått.
+  if (!/[A-ZÅÄÖØ]\s?\d|\(/.test(m[2])) return null;
+  const start = m.index + m[1].length;
+  const slut = m.index + m[0].length;
+  // "in" som antal, inte tum: "H2 x B4 in 1 …".
+  if (m[3].toLowerCase() === "in" && /^\s+\d/.test(str.slice(slut))) return null;
+  const cm = m[2]
+    .replace(/\s*[x×]\s*/g, " × ")
+    .replace(/\d+(?:[.,]\d+)?/g, (n) => String(inchToCm(n) ?? n));
+  const fore = str.slice(0, start).replace(/\s*[-–—]\s*$/, "").trim();
+  const efter = str.slice(slut).trim();
+  return [fore, `${cm} cm`, efter].filter(Boolean).join(" · ");
+}
+
 export function appendCmToInch(s: string): string {
   const str = typeof s === "string" ? s : "";
   if (!str) return s;
 
   // Idempotent: redan en cm-siffra någonstans → rör inget.
   if (/cm/i.test(str)) return str;
+
+  // Mått med bokstavsprefix ("H71 x B20 tum"): varje tal blir cm. Utan det här
+  // såg dimensionsvakten nedan inget "N x N" (bokstaven står emellan), och bara
+  // det SISTA måttet fick sin cm-siffra: "4 st - H71 x B20 tum" blev "… tum
+  // (51 cm)" och visades som "51 cm" — samma text för fem olika förpackningar
+  // på trädgårdsspaljén (order 10383, 2026-12-07).
+  const bokstavsmatt = bokstavsmattTillCm(str);
+  if (bokstavsmatt) return bokstavsmatt;
 
   // Enhetstoken: svenska "tum", engelska "inch"/"in", eller tum-symbolen (").
   const UNIT = String.raw`(?:tum|inch|in|")`;

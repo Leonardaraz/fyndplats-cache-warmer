@@ -219,11 +219,11 @@ test("skriptet i sidhuvudet: pushState går fram som förut och lämnar en tidss
   assert.equal(window.__fpNy, T + 7);
 });
 
-function korLanda(o: { lagrat: unknown; sokvag: string; typ: string; smal?: boolean; hash?: string; nu?: number }) {
+function korLanda(o: { lagrat: unknown; sokvag: string; typ: string; smal?: boolean; hash?: string; nu?: number; y0?: number }) {
   const m = new Map<string, string>();
   if (o.lagrat !== undefined) m.set("fp-klick", JSON.stringify(o.lagrat));
   const rullat: number[] = [];
-  let y = 0;
+  let y = o.y0 ?? 0;
   const galleri = { getBoundingClientRect: () => ({ top: 435 - y }) };
   const huvud = { getBoundingClientRect: () => ({ bottom: y > 46 ? 133 : 179 - y }) };
   const sessionStorage = { getItem: (k: string) => m.get(k) ?? null, removeItem: (k: string) => void m.delete(k) };
@@ -243,14 +243,46 @@ test("hel sidladdning efter ett tryck: sidan rullas till bilderna, signalen för
   assert.equal(r.kvar, false);
 });
 
-test("hel sidladdning utan tryck, vid omladdning, bakåt, annan sida eller på dator: ingen rullning", () => {
+test("☠️ en ny landning utan tryck rullas också till bilderna: Google, en annan sajt, ett gammalt tryck (Leonard 2026-12-07)", () => {
   for (const o of [
     { lagrat: undefined, sokvag: "/produkt/stol", typ: "navigate" },
-    { lagrat: { p: "/produkt/stol", t: T }, sokvag: "/produkt/stol", typ: "reload" },
-    { lagrat: { p: "/produkt/stol", t: T }, sokvag: "/produkt/stol", typ: "back_forward" },
     { lagrat: { p: "/produkt/bord", t: T }, sokvag: "/produkt/stol", typ: "navigate" },
-    { lagrat: { p: "/produkt/stol", t: T }, sokvag: "/produkt/stol", typ: "navigate", smal: false },
-    { lagrat: { p: "/produkt/stol", t: T }, sokvag: "/produkt/stol", typ: "navigate", hash: "#recensioner" },
     { lagrat: { p: "/produkt/stol", t: T }, sokvag: "/produkt/stol", typ: "navigate", nu: T + SIGNAL_MS + 1 },
+  ]) {
+    const r = korLanda(o);
+    assert.equal(r.rullat.at(-1), 435 - 133 - 12, `bilderna 12 px under sidhuvudet: ${JSON.stringify(o)}`);
+    assert.equal(r.kvar, false, "ett sparat tryck städas bort");
+  }
+});
+
+test("vid omladdning, bakåt, med # i adressen, när kunden redan rullat eller på dator: ingen rullning", () => {
+  for (const o of [
+    { lagrat: { p: "/produkt/stol", t: T }, sokvag: "/produkt/stol", typ: "reload" },
+    { lagrat: undefined, sokvag: "/produkt/stol", typ: "reload" },
+    { lagrat: { p: "/produkt/stol", t: T }, sokvag: "/produkt/stol", typ: "back_forward" },
+    { lagrat: undefined, sokvag: "/produkt/stol", typ: "back_forward" },
+    { lagrat: { p: "/produkt/stol", t: T }, sokvag: "/produkt/stol", typ: "navigate", smal: false },
+    { lagrat: undefined, sokvag: "/produkt/stol", typ: "navigate", smal: false },
+    { lagrat: { p: "/produkt/stol", t: T }, sokvag: "/produkt/stol", typ: "navigate", hash: "#recensioner" },
+    { lagrat: undefined, sokvag: "/produkt/stol", typ: "navigate", hash: "#recensioner" },
+    { lagrat: undefined, sokvag: "/produkt/stol", typ: "navigate", y0: 40 },
   ]) assert.deepEqual(korLanda(o).rullat, [], JSON.stringify(o));
+});
+
+test("utan navigeringsposten (äldre Safari) avgör performance.navigation: bara en ny navigering rullas", () => {
+  const kor = (typ: number | undefined) => {
+    let y = 0;
+    const rullat: number[] = [];
+    const galleri = { getBoundingClientRect: () => ({ top: 435 - y }) };
+    const huvud = { getBoundingClientRect: () => ({ bottom: y > 46 ? 133 : 179 - y }) };
+    const doc = { documentElement: { style: { scrollBehavior: "" } }, querySelector: (s: string) => (s === "header" ? huvud : galleri) };
+    new Function("sessionStorage", "performance", "location", "matchMedia", "document", "scrollTo", "__Y", LANDA_SKRIPT.replace(/scrollY/g, "__Y()"))(
+      { removeItem: () => {} }, typ === undefined ? {} : { navigation: { type: typ } }, { pathname: "/produkt/stol", hash: "" },
+      () => ({ matches: true }), doc, (_x: number, v: number) => { y = v; rullat.push(v); }, () => y);
+    return rullat;
+  };
+  assert.equal(kor(0).at(-1), 435 - 133 - 12, "TYPE_NAVIGATE");
+  assert.deepEqual(kor(1), [], "TYPE_RELOAD");
+  assert.deepEqual(kor(2), [], "TYPE_BACK_FORWARD");
+  assert.equal(kor(undefined).at(-1), 435 - 133 - 12, "ingen uppgift alls: som en ny navigering");
 });

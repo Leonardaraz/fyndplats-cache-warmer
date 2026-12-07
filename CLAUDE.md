@@ -6353,7 +6353,12 @@ Tre ändringar, alla vaktade av `lib/sok-lage.test.ts` och
   galleriet sedan begär. ☠️ Listsidorna skickar bilden som en naken nyckel
   utan värddel: adressen byggs om från nyckeln, annars gjorde förhämtningen
   ingenting just på korten i listorna. Mätt lokalt: bilden begärs 113–151 ms
-  efter klicket, en gång, och är klar när sidan byts.
+  efter klicket, en gång, och är klar när sidan byts. ☠️ Förhämtningen har
+  `fetchpriority="high"` (2026-12-07): listans egna bilder kan fortfarande
+  vara på väg när man trycker, över samma förbindelse till Wix, och en bild
+  från `new Image()` delade annars bandbredden lika med dem. Mätt i Chromium
+  som iPhone 13 på 4G med tolv av listans bilder på väg: huvudbilden klar
+  efter 344 ms i median med "high" mot 503 ms utan (24 bilder, varannan med).
 - **Kortets bild visas medan den stora hämtas.** Kortet man tryckte på har
   samma foto i webbläsarens minne. Galleriet lägger det som bakgrund i sitt
   första lager (`kortbildFor`), så bildrutan visar varan direkt och blir
@@ -6376,6 +6381,27 @@ Dessutom öppnas anslutningen till Wix bildserver utan `crossOrigin`
 (`app/layout.tsx`). Bilder hämtas utan CORS, och en anslutning som öppnats
 med `crossOrigin="anonymous"` ligger i en annan pott som bilderna inte får
 använda.
+
+**Huvudbildens väg, mätt igen 2026-12-07** (Leonard: "känns som att
+huvudbilden kan laddas snabbare"), i Chromium som iPhone 13 på 4G med
+processorn ÷4, mot www:
+
+- En direkt landning: bilden begärs 120–245 ms in (förladdningen i `<head>`,
+  hög prioritet) och sidans LCP är huvudbilden efter 0,6–0,8 s när Wix har
+  filen. Typsnitt, CSS och skript (~460 kB) går samtidigt över förbindelsen
+  till www, så bilden får inte hela bandbredden, men den kommer före dem.
+- ☠️ Första besöket på en vara kostar 0,2–0,7 s extra: Wix skapar varje
+  storlek första gången den begärs (CloudFront → Google → `image-manipulator`,
+  `x-cache: Miss`). Alla 24 slumpvisa varor var kalla hos Wix: 180–750 ms till
+  svar, mot ~40 ms när filen finns. Att värma filerna från Vercel hjälpte i 1
+  av 3 prov (Wix delar inte cachen pålitligt mellan CloudFronts noder), så
+  någon förvärmning är inte byggd.
+- Från en lista: bilden är klar när sidan ritas (förhämtningen i trycket).
+  Det som tar tid är sidbytet, 1,2–1,8 s med processorn ÷4, inte bilden.
+- Inte gjort, Leonards beslut: huvudbilden i två gånger skärmens täthet i
+  stället för tre på telefonen. 828 px väger 37 % mindre och 750 px 47 %
+  mindre än 1084 px (summan för de 24 varorna), men bilden blir något mjukare
+  på en iPhone.
 
 **Produktsidans utseende** gicks igenom på mobil och dator samtidigt (390 och
 1 440 px, tre varor): inget sticker ut i sidled, köpdelens block har samma
@@ -6400,7 +6426,17 @@ Produktsidan (gäller alla bredder utom punkt 1):
    har kvar sin färg (`.pdp-price-rea`).
 5. **Nyckelfakta**: ljus ruta mellan Klarna-raden och köpknappen med de fyra
    första punkterna under "Egenskaper", ordagrant (`lib/om-produkten.ts`,
-   `forstaEgenskaper`). Ingen lista, ingen ruta.
+   `forstaEgenskaper`). Ingen lista, ingen ruta. ☠️ Rubriken kan vara fet på
+   tre sätt: `<strong>`, `<b>` och Wix-redigerarens `<span style="font-weight:
+   700">`. Det sista missades, och rutan saknades fast listan fanns (Leonard
+   2026-12-07: "ibland finns inte egenskapsfunktionen med"). Listan räknas bara
+   om den står före nästa rubrik, och ett stycke med bara fet text räknas som
+   rubrik. Av 150 slumpvisa produktsidor på www samma dag visade 124 rutan; 6
+   hade listan under en sådan rubrik (130 med rättelsen, och de andra 144 gav
+   samma punkter som förut, jämfört sida för sida på beskrivningen ur sidans
+   data); 19 har bara mellanrubriker och stycken utan lista, och 1 har en lista
+   under en annan rubrik. De 20 får ingen ruta: det finns inga punkter under
+   Egenskaper att visa ordagrant.
 6. **Antalväljaren är borta.** Köpknappen lägger alltid en; antalet ändras i
    varukorgen.
 7. **"Spara" bredvid hjärtat** (`FavoritKnapp medText`). Knappen heter "Spara i
@@ -6419,13 +6455,22 @@ Produktsidan (gäller alla bredder utom punkt 1):
    ☠️ `specRader` läste inte rader med × i nyckeln ("Mått med skivan nere
    (längd × bredd × höjd): …"), så soffbordet hade fått inga mått alls.
    Förklaringen i nyckeln avgör vilket tal som är höjden och vad måtten heter
-   (Längd/Bredd eller Bredd/Djup). ☠️ Flera storlekar i samma värde, kartongens
+   (Längd/Bredd eller Bredd/Djup). ☠️ Förklaringen kan också stå sist i
+   värdet, som runbooken skriver den ("80 × 35 × 180 cm (B × D × H)"); talen
+   ordnade `lasMatt` redan efter den, men etiketterna såg bara hela ord. Med
+   enstaka bokstäver stod det "Längd 180 cm, Bredd 1,7 cm" på rumsavdelaren och
+   "Längd 58 · Bredd 81" på en hundvagn som är 81 djup (rättat 2026-12-07: 322
+   av 5 209 polerade sidor fick andra etiketter, talen samma). Utan förklaring
+   heter de fortfarande Längd och Bredd. Materialet får stor första bokstav i
+   tabellen (Leonard samma dag), bara när det börjar med en gemen.
+   ☠️ Flera storlekar i samma värde, kartongens
    mått och varor vars val gäller storlek (`harMattVal`) ger ingen sektion:
    måtten gäller då bara ett av valen.
 10. **"Om produkten"** i stället för "Beskrivning": första stycket syns, resten
     bakom "Läs mer" (`delaBeskrivning`). ☠️ Resten står kvar i HTML:en med
     `hidden`, så ingen text försvinner för Google, och delningen sker aldrig
-    inne i en lista eller ett block.
+    inne i en lista eller ett block. Sedan 2026-12-07 fäller "Visa mindre"
+    under texten ihop den igen (se nedan).
 11. **Fördelningen per betyg** bredvid snittet i kundrecensionerna
     (`lib/betygsfordelning.ts`), räknad på alla omdömen som snittet bygger på.
     Trustpilot-grenen (`PdpReviewsSection`) är orörd.
@@ -6476,12 +6521,31 @@ Leonard 2026-11-25): rutan är vit.
 
 ☠️ Wix svarade 400 på en ny storlek av en bild (w_266) och 200 sekunden efter
 (mätt 2026-12-06). Ett sådant foto visade webbläsarens ikon för trasig bild och
-en ram under måttlinjerna. Nu döljer ett foto som inte laddar hela figuren, så
-att bara tabellen står kvar. React spelar inte upp ett fel som kom före
+en ram under måttlinjerna. Fotot får ett nytt försök med `fp=1` (skriptet
+nedan, `lib/wix-bild-igen.ts`), och först när också det fallerar
+(`data-fp-dold` på fotot) döljs hela figuren, så att bara tabellen står kvar.
+☠️ Förut dolde redan första nejet figuren (Leonard 2026-12-07: "Det är ganska
+ofta den där nya måttbilden inte laddas upp"). Figurens foto har en egen
+storlek hos Wix (`fit … q_80`) som ingen annan bild på sidan begär, så första
+besöket på en vara är alltid en kall begäran. Mätt på www samma morgon: de 25
+varor som fått figuren natten innan laddade fotot 50 av 50 gånger, och 39
+varor som aldrig visats förut 78 av 78, men det runda matbordet tappade
+figuren en gång på datorn. Wix svarade 200 på kalla storlekar från servern,
+ibland först efter 3,4 s. React spelar inte upp ett fel som kom före
 hydreringen, så fotot läses av en gång efter start (samma fälla som i
-`components/ProductReviews.tsx`). Servern prövar ett snabbt nej från Wix en
-gång till efter 300 ms (`hamta` i `lib/foto-matt.ts`), men inte en timeout.
-Provat i webbläsaren med figurens foto nekat (400): 8 av 8.
+`components/ProductReviews.tsx`); står ett nytt försök på tur väntar figuren på
+det. Servern prövar ett snabbt nej från Wix en gång till efter 300 ms (`hamta`
+i `lib/foto-matt.ts`), men inte en timeout. Provat på förhandsbygget med
+figurens foto nekat (400): nekat första gången står figuren kvar med fotot från
+det nya försöket, nekat varje gång försvinner den utan trasig bild och tabellen
+står kvar. 16 av 16, två varor, telefon och dator.
+
+Varor utan figur har oftast en spärr, inte ett laddningsfel. Av 60 slumpvisa
+möbler på www (2026-12-07) hade 39 figuren; 10 stoppades av namnet (2-pack,
+set, grupp, fotpall), 8 saknade mått som går att läsa (uppresningsfåtöljen i
+svart konstläder saknar hela måttsektionen), 2 visade flera delar och 1 hade
+fel proportion. Fler figurer kräver alltså fler lästa måttformat, inte
+lösare spärrar.
 
 På datorn (från 761 px) är figuren 30 % större (`FIGUR_DATOR`, `.pmf-ruta`),
 och fotots `sizes` följer med så att det inte förstoras upp.
@@ -6492,11 +6556,39 @@ på två timmar samma kväll, och ett produktkort under "Liknande produkter"
 visade en trasig bild. Ett bildfel i ett produktkort (`.pimg`), i galleriets
 bildrad (`.gtile`) eller i galleriets stora visning ger ett nytt försök efter
 400 ms med `fp=1` på adressen (Wix svarar samma bild), i src och srcset; ett
-andra fel döljer bilden. Lyssnaren sitter i fångstfasen, så fel före
-hydreringen fångas också. Bilder med egen felhantering (galleriets stora
-bild, omdömenas foton, Google-omdömena, måttfiguren) är inte med. Provat i
-webbläsaren med korten nekade (400) första gången: de hämtas igen och syns;
-nekade varje gång: dolda. 6 av 6.
+fel också på adressen med `fp=1` döljer bilden. Lyssnaren sitter i
+fångstfasen, så fel före hydreringen fångas också. ☠️ Bara felet på `fp=1`
+räknas som det andra: next/image sätter `img.src = img.src` när en bild med
+onError monteras efter hydreringen, och den adressen felade igen innan det
+nya försöket gjorts. Förut doldes bilden då, och på förhandsbygget försvann
+måttfiguren fast `fp=1` hade laddat (2026-12-07). Bilder med egen felhantering (galleriets stora
+bild, omdömenas foton, Google-omdömena) är inte med. Måttfiguren (`.pdp-matt-foto`)
+är med sedan 2026-12-07 och döljer sig först när det nya försöket fallerat.
+Provat i webbläsaren med korten nekade (400) första gången: de hämtas igen och
+syns; nekade varje gång: dolda. 6 av 6.
+
+**Hoppet till recensionerna** (Leonard 2026-12-07: "När jag trycker på omdömes
+knappen väldigt fort kommer jag jätte långt ner i sidan ibland; långt under
+recensionerna"). Länken "N omdömen →" var en vanlig ankarlänk med
+`scroll-behavior: smooth`, och färden gjordes av webbläsaren. I Chromium gick
+felet inte att återskapa (www, strypt telefon, tryck före och efter
+hydreringen, från en lista och med scroll anchoring avstängd som i Safari):
+sidan landade rätt varje gång, men med rubriken under sidhuvudet. Safari håller
+fast vid ankaret medan sidan ritas om, har ingen scroll anchoring, och ett
+andra tryck under glidet räknas där från fel läge. Nu tar `lib/ankare-hopp.ts`
+(skriptet i `app/layout.tsx`, som fångar trycket redan före hydreringen) över
+länkar med `data-hopp`: ett eget glid utan fragment i adressen, ett tryck till
+under färden gör ingenting, och när sidan står still mäts målet igen och läget
+rättas direkt, högst tre gånger och upp till 1,2 s efter framkomsten, aldrig
+efter att kunden själv rullat (fingret mer än 10 px). Rubriken hamnar 16 px
+under sidhuvudet; på telefonen, där sidhuvudet glider undan nedåt och fram
+uppåt, räknas det med. Inte provat på en riktig iPhone.
+
+Luckan ovanför recensionerna på telefonen (Leonard samma morgon: "lite för
+stor") var 96 px från linjen under Kontakta oss till rubriken, med en egen
+linje 40 px ner. Nu ingen andra linje och 16 px i stället för 48: 63 px,
+mätt på förhandsbygget i iPhone 13-storlek (40 + 16 och rubrikradens egna
+7 px). Datorn som förut, 120 px.
 
 Sidfoten (`components/site.tsx`), bara upp till 760 px: loggan och raden om
 butiken, betyget och Följ oss på samma rad, fyra stora hjälpknappar (Spåra
@@ -6508,8 +6600,8 @@ fyra dubbletterna i spalten. 960 px hög vid 390 px mot 1 068 px förut.
 ☠️ `.container` ger sidmarginalen med padding: en regel på `.fgrid` som sätter
 `padding: X 0` tar bort den. Använd `var(--sidkant)`.
 
-Prov: `lib/produktsida-sidfot.test.ts`, `lib/foto-matt-analys.test.ts` och
-`lib/wix-bild-igen.test.ts`.
+Prov: `lib/produktsida-sidfot.test.ts`, `lib/foto-matt-analys.test.ts`,
+`lib/wix-bild-igen.test.ts` och `lib/ankare-hopp.test.ts`.
 
 **Efter "Nästa" stod bilden bakom sidhuvudet** (Leonard samma kväll: "inte lika
 centrerat på första bilden som förut"). Ett tryck på en produkt rullar sidan så
@@ -6520,6 +6612,40 @@ framme först när den nya sidan landat (`components/huvud-gom.tsx`). Med
 Föregående/Nästa ovanför bilden blev rullningen längre och felet 24 px: bilden
 började 109 px ner under ett sidhuvud som slutade på 133. Nu räknas med
 sidhuvudets höjd, och bilden står 145 px ner (www före ändringen: 147).
+
+**Också den som kommer från Google landar vid bilderna** (Leonard 2026-12-07:
+"när man klickar från google eller annat för en produktsida så hamnar man
+centrerat på produktbilderna … samma princip"). Förut gällde det bara efter ett
+tryck i butiken, med flit sedan 2026-10-07. En landning utifrån började överst,
+med brödsmulan och Föregående/Nästa ovanför bilden: på www i iPhone 13-storlek
+började bilden 367 px ner, två tredjedelar av den syntes ovanför den fasta
+köpraden, och på en iPhone SE en tredjedel. Nu rullar `LANDA_SKRIPT`
+(`lib/sidminne.ts`, sist i produktvyn, innan sidan ritats färdigt) vid varje
+hel sidladdning som är en ny navigering: från Google, en annan sajt, ett
+bokmärke eller en länk som laddar om hela sidan. ☠️ Inte vid omladdning eller
+bakåt/framåt (webbläsaren ställer tillbaka sin plats), inte med # i adressen,
+inte om kunden hunnit rulla själv (över 4 px), och inte bredare än 760 px.
+Trycket i sessionStorage läses inte längre där, bara städas bort; mjuka
+sidbyten inne i butiken går som förut genom `useLandaVidBilder`. Äldre Safari
+utan navigeringsposten avgörs med `performance.navigation`.
+
+**"Visa mindre" under den utfällda texten** (Leonard samma dag: "det går inte
+att backa så det blir lite text igen"). Knappen fäller ihop "Om produkten"
+igen. Den står under texten, så kunden står långt ner när den trycks; när
+texten krymper hade hen annars legat kvar bland recensionerna. Om produkten
+ställs därför under sidhuvudet, före nästa bild (`useLayoutEffect`), men bara
+när rubriken hamnat ovanför det, och fokus går tillbaka till "Läs mer".
+
+**Upp-pilen göms över de fällbara raderna** (Leonard samma dag, skärmbild där
+pilen låg över plustecknet på "Tekniska specifikationer"). Raderna har sitt
+plus längst till höger, där den flytande knappen står 16 px från kanten och
+84 px upp. `components/backtotop.tsx` bevakar sidans `<summary>`-rader med ett
+IntersectionObserver vars ruta är knappens egen ruta (`lib/upp-knapp.ts`), och
+`.backtotop.over-rad` gömmer knappen som vid sidfoten medan en rad passerar
+under den. Gäller alla fällbara rader (produktsidan, Om oss, frågesidorna) och
+alla bredder; på en bred skärm når raderna aldrig in under knappen. Knappen
+står kvar i layouten vid sidbyten, så rullningen bygger om bevakningen när
+sidans rader har bytts ut (en levande `getElementsByTagName`-lista).
 
 **☠️ iOS 26.0: köpraden mitt på skärmen** (ett klipp från en kunds iPhone samma
 kväll, på www). Så fort Safaris verktygsfält fälldes ihop stod köpraden ungefär

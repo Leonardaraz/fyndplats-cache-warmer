@@ -84,6 +84,19 @@ describe("skriptet", () => {
     assert.equal(im.hasAttribute("data-fp-dold"), false);
   });
 
+  it("☠️ samma adress felar igen innan det nya försöket gjorts (next/image sätter src på nytt efter hydreringen): inget döljs, försöket görs", () => {
+    const m = miljo();
+    const im = m.bild(KORT, null);
+    m.fel(im);
+    m.fel(im);
+    assert.equal(im.style.visibility, "");
+    assert.equal(im.hasAttribute("data-fp-dold"), false);
+    m.tick();
+    assert.equal(im.getAttribute("src"), `${KORT}?fp=1`);
+    m.fel(im);
+    assert.equal(im.style.visibility, "hidden", "först när försöket med fp=1 felar");
+  });
+
   it("en ny adress i samma element räknas som ett första fel", () => {
     const m = miljo();
     const im = m.bild(KORT, null);
@@ -105,8 +118,17 @@ describe("skriptet", () => {
     m.fel({ tagName: "SCRIPT" });
   });
 
-  it("bara kort, bildrad och galleriets stora visning; omdömenas visning har egen felhantering", () => {
-    assert.equal(IGEN_INOM, ".pimg, .gtile, .lightbox:not(.rev-lightbox)");
+  it("kort, bildrad, galleriets stora visning och måttfiguren; omdömenas visning har egen felhantering", () => {
+    assert.equal(IGEN_INOM, ".pimg, .gtile, .lightbox:not(.rev-lightbox), .pdp-matt-foto");
+  });
+
+  it("☠️ måttfiguren döljer sig först när det nya försöket också fallerat (data-fp-dold), inte vid första nejet", () => {
+    const sektion = las("components", "matt-sektion.tsx");
+    // Utan skriptet (inget data-fp alls) döljs figuren som förut.
+    assert.match(sektion, /const gavUpp = \(im: HTMLImageElement\) => im\.hasAttribute\("data-fp-dold"\) \|\| !im\.hasAttribute\("data-fp"\);/);
+    assert.match(sektion, /onError=\{\(e\) => \{\s*if \(gavUpp\(e\.currentTarget\)\) setFotoFel\(true\);\s*\}\}/);
+    assert.match(sektion, /im\.complete && im\.naturalWidth === 0 && im\.currentSrc && gavUpp\(im\)\) setFotoFel\(true\)/);
+    assert.doesNotMatch(sektion, /onError=\{\(\) => setFotoFel\(true\)\}/);
   });
 });
 

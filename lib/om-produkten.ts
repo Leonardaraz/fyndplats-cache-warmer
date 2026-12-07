@@ -61,23 +61,43 @@ function avkoda(s: string): string {
 const textUr = (html: string) => avkoda(html.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
 const synligText = (html: string) => textUr(html).length > 0;
 
-/** Rubriken "Egenskaper" som h2–h4, eller som ett stycke med bara fet text. */
-const EGENSKAPER = /<(h[2-4])\b[^>]*>\s*(?:<[^>]+>\s*)*egenskaper\s*:?\s*(?:<\/[^>]+>\s*)*<\/\1>|<p\b[^>]*>\s*<(strong|b)\b[^>]*>\s*egenskaper\s*:?\s*<\/\2>\s*<\/p>/i;
+/** Fet stil: `<strong>`, `<b>` eller en tagg med font-weight bold eller 600–900.
+ *  Wix-redigeraren skriver fet text som `<span style="font-weight: 700">`. */
+const FET = /<(?:strong|b)\b|font-weight\s*:\s*(?:bold|[6-9]00)\b/i;
+
+/** Rubriken "Egenskaper" som h2–h6. */
+const EGENSKAPER_H = /<(h[2-6])\b[^>]*>\s*(?:<[^>]+>\s*)*egenskaper\s*:?\s*(?:<\/[^>]+>\s*)*<\/\1>/i;
+/** Ett stycke med bara ordet "Egenskaper" inuti taggar. Räknas när en av taggarna är fet. */
+const EGENSKAPER_P = /<p\b[^>]*>\s*((?:<[a-z][^>]*>\s*)+)egenskaper\s*:?\s*(?:<\/[a-z][a-z0-9]*>\s*)+<\/p>/gi;
+/** Ett stycke där hela texten är en enda fet bit: en rubrik i form av ett stycke. */
+const FET_STYCKE = /<p\b[^>]*>\s*((?:<[a-z][^>]*>\s*)+)[^<]+(?:<\/[a-z][a-z0-9]*>\s*)+<\/p>/gi;
+
+function forstaFeta(re: RegExp, s: string): { index: number; langd: number } | null {
+  for (const m of s.matchAll(re)) if (FET.test(m[1])) return { index: m.index ?? 0, langd: m[0].length };
+  return null;
+}
 
 /**
  * Upp till `antal` punkter ur listan under rubriken "Egenskaper", ordagrant
- * (taggarna bort, tecknen avkodade). Bara den första listan efter rubriken och
- * före nästa rubrik räknas. Tom lista när rubriken eller listan saknas.
+ * (taggarna bort, tecknen avkodade). Bara den första listan efter rubriken
+ * räknas, och bara om den kommer före nästa rubrik (h1–h6 eller ett stycke med
+ * bara fet text). Tom lista när rubriken eller listan saknas.
+ *
+ * ☠️ Rubriken kan vara fet på tre sätt: `<strong>`, `<b>` och Wix-redigerarens
+ * `<span style="font-weight: 700">`. Det sista missades förut, och rutan saknades
+ * på 6 av 150 slumpvisa produktsidor på www fast listan fanns (2026-12-07).
  */
 export function forstaEgenskaper(html: string, antal = 4): string[] {
   const s = html || "";
-  const rubrik = EGENSKAPER.exec(s);
+  const h = EGENSKAPER_H.exec(s);
+  const p = forstaFeta(EGENSKAPER_P, s);
+  const rubrik = h && (!p || h.index <= p.index) ? { index: h.index, langd: h[0].length } : p;
   if (!rubrik) return [];
-  const efter = s.slice(rubrik.index + rubrik[0].length);
-  const nastaRubrik = efter.search(/<h[1-4]\b/i);
-  const avsnitt = nastaRubrik >= 0 ? efter.slice(0, nastaRubrik) : efter;
-  const lista = /<ul\b[^>]*>([\s\S]*?)<\/ul>/i.exec(avsnitt);
+  const efter = s.slice(rubrik.index + rubrik.langd);
+  const lista = /<ul\b[^>]*>([\s\S]*?)<\/ul>/i.exec(efter);
   if (!lista) return [];
+  const fore = efter.slice(0, lista.index);
+  if (/<h[1-6]\b/i.test(fore) || forstaFeta(FET_STYCKE, fore)) return [];
   const punkter: string[] = [];
   for (const [, li] of lista[1].matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)) {
     const t = textUr(li);

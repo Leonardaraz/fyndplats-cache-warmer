@@ -91,6 +91,14 @@ export function varmHjaltebild(bild: string | null | undefined, kortet?: Element
     const k = hjaltebildKandidater(`https://static.wixstatic.com/media/${nyckel}`);
     const im = new Image();
     im.decoding = "async";
+    // Hög prioritet: när man trycker kan listans egna bilder fortfarande vara
+    // på väg, och de går över samma förbindelse till Wix. En bild från new
+    // Image() får annars låg prioritet och delar bandbredden lika med dem.
+    // Mätt 2026-12-07 i Chromium som iPhone 13 på 4G mot Wix, med tolv av
+    // listans bilder på väg samtidigt: huvudbilden klar efter 344 ms i median
+    // med "high" mot 503 ms utan (24 bilder, varannan med). Galleriets första
+    // lager har redan fetchpriority=high, och adressen är densamma.
+    im.setAttribute("fetchpriority", "high");
     // sizes FÖRE srcset: annars väljer webbläsaren kandidat för 100vw.
     if (k.sizes) im.sizes = k.sizes;
     if (k.srcSet) im.srcset = k.srcSet;

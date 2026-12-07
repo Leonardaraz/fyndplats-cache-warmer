@@ -230,13 +230,14 @@ describe("måttfiguren: originalfotot i färg (Leonard 2026-12-07)", () => {
     assert.match(kod, /catch \{\s*return null;\s*\} finally \{\s*clearTimeout\(t\);\s*\}\s*if \(forsok === 1\) await new Promise/);
   });
 
-  it("☠️ ett foto som inte laddar döljer figuren, så att bara tabellen står kvar (Wix svarade 400 en gång 2026-12-06)", () => {
+  it("☠️ ett foto som inte laddar, inte heller efter det nya försöket, döljer figuren så att bara tabellen står kvar", () => {
     const sektion = las("components", "matt-sektion.tsx");
-    assert.match(sektion, /onError=\{\(\) => setFotoFel\(true\)\}/);
+    // Det nya försöket görs av lib/wix-bild-igen.ts; figuren väntar på det (lib/wix-bild-igen.test.ts).
+    assert.match(sektion, /onError=\{\(e\) => \{\s*if \(gavUpp\(e\.currentTarget\)\) setFotoFel\(true\);\s*\}\}/);
     assert.match(sektion, /if \(fotoFel\) return null;/);
     assert.ok(sektion.indexOf("useEffect(() => {") < sektion.indexOf("if (fotoFel) return null;"), "hookarna före det tidiga svaret");
     // Ett fel före hydreringen spelas inte upp av React: fotot läses av en gång efter start.
-    assert.match(sektion, /im\.complete && im\.naturalWidth === 0 && im\.currentSrc\) setFotoFel\(true\)/);
+    assert.match(sektion, /im\.complete && im\.naturalWidth === 0 && im\.currentSrc && gavUpp\(im\)\) setFotoFel\(true\)/);
   });
 
   it("datorn: figuren 30 % större, och fotots sizes följer med så att det inte förstoras upp", () => {

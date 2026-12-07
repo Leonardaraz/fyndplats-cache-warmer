@@ -358,6 +358,12 @@ describe("produktsidans huvudbild börjar hämtas i trycket", () => {
     assert.match(las("lib", "hjalte-loader.ts"), /return medSkarpning\(tightFillUrl\(src, width, width, quality \|\| 72\)\);/);
   });
 
+  it("☠️ förhämtningen har hög prioritet och sätts före adressen (listans bilder delar förbindelsen)", () => {
+    const prio = varm.indexOf('im.setAttribute("fetchpriority", "high");');
+    assert.ok(prio > -1, "fetchpriority=high på förhämtningen");
+    assert.ok(prio < varm.indexOf("im.srcset = k.srcSet") && prio < varm.indexOf("im.src = k.src"), "prioriteten måste stå innan hämtningen börjar");
+  });
+
   it("sizes sätts före srcset, och en bild hämtas bara en gång", () => {
     assert.ok(varm.indexOf("im.sizes = k.sizes") < varm.indexOf("im.srcset = k.srcSet"));
     assert.ok(varm.indexOf("im.srcset = k.srcSet") < varm.indexOf("im.src = k.src"));
