@@ -6509,8 +6509,12 @@ på två timmar samma kväll, och ett produktkort under "Liknande produkter"
 visade en trasig bild. Ett bildfel i ett produktkort (`.pimg`), i galleriets
 bildrad (`.gtile`) eller i galleriets stora visning ger ett nytt försök efter
 400 ms med `fp=1` på adressen (Wix svarar samma bild), i src och srcset; ett
-andra fel döljer bilden. Lyssnaren sitter i fångstfasen, så fel före
-hydreringen fångas också. Bilder med egen felhantering (galleriets stora
+fel också på adressen med `fp=1` döljer bilden. Lyssnaren sitter i
+fångstfasen, så fel före hydreringen fångas också. ☠️ Bara felet på `fp=1`
+räknas som det andra: next/image sätter `img.src = img.src` när en bild med
+onError monteras efter hydreringen, och den adressen felade igen innan det
+nya försöket gjorts. Förut doldes bilden då, och på förhandsbygget försvann
+måttfiguren fast `fp=1` hade laddat (2026-12-07). Bilder med egen felhantering (galleriets stora
 bild, omdömenas foton, Google-omdömena) är inte med. Måttfiguren (`.pdp-matt-foto`)
 är med sedan 2026-12-07 och döljer sig först när det nya försöket fallerat.
 Provat i webbläsaren med korten nekade (400) första gången: de hämtas igen och

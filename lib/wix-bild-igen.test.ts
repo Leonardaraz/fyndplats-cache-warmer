@@ -84,6 +84,19 @@ describe("skriptet", () => {
     assert.equal(im.hasAttribute("data-fp-dold"), false);
   });
 
+  it("☠️ samma adress felar igen innan det nya försöket gjorts (next/image sätter src på nytt efter hydreringen): inget döljs, försöket görs", () => {
+    const m = miljo();
+    const im = m.bild(KORT, null);
+    m.fel(im);
+    m.fel(im);
+    assert.equal(im.style.visibility, "");
+    assert.equal(im.hasAttribute("data-fp-dold"), false);
+    m.tick();
+    assert.equal(im.getAttribute("src"), `${KORT}?fp=1`);
+    m.fel(im);
+    assert.equal(im.style.visibility, "hidden", "först när försöket med fp=1 felar");
+  });
+
   it("en ny adress i samma element räknas som ett första fel", () => {
     const m = miljo();
     const im = m.bild(KORT, null);
