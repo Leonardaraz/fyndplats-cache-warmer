@@ -89,6 +89,38 @@ storlekslänkarna på en sammanslagen sida (mätt: länkarna oförändrade efter
 - **Inga länkar i produkttexten.** Karusellen *Liknande produkter* länkar mellan
   produktsidorna och menyn till kategorierna. `gate.py` fäller en länk.
 
+#### Så visar produktsidan texten (2026-12-07)
+
+Produktsidan visar inte beskrivningen uppifrån och ned. Den plockar ut fyra delar, och det
+mesta som kunden läser utan att trycka kommer ur dem:
+
+| Del på sidan | Var den står | Kommer ur |
+|---|---|---|
+| **Det viktigaste**, en ruta med fyra bockar | vid priset, ovanför köpknappen | de fyra första `<li>` under `<h2>Egenskaper</h2>`, ordagrant |
+| **Måtten**, en tabell och ibland en ritning på huvudbilden | före *Om produkten* | raderna `Mått`, `Vikt` och `Material` i *Tekniska specifikationer* |
+| **Om produkten** | under måtten | ingressen, alltså det första `<p>`. Resten ligger bakom *Läs mer* |
+| Fällbara rader med plus | under *Om produkten* | flikrubrikerna, med samma regler som ovan |
+
+- **Ingressen är det enda stycket som kunden ser utan att trycka.** Skriv den som ett
+  enda `<p>` som säger vad varan är och varför den är bra, med fokussökordet, och skriv
+  ingenting före den. Allt efter den första `</p>` ligger bakom *Läs mer*, alltså
+  säljavsnitten och *Egenskaper*. Den texten står kvar i sidans HTML, så Google läser den
+  som förut. Delas ingressen i två stycken syns bara det första.
+- **De fyra första punkterna under *Egenskaper* är de som säljer.** Lägg de fyra starkaste
+  först: skälen att köpa, som vad som ingår, kapaciteten, den viktigaste funktionen eller
+  måttet som avgör. Varje punkt ska gå att förstå utan texten runt omkring. Håll den under
+  ungefär 45 tecken, så ryms den på en rad på telefonen. Mätt 2026-12-07: 34 tecken på den
+  minsta telefonen, 45 på en iPhone 13 och 51 på den största. Längre punkter bryts på flera
+  rader och trycker ned köpknappen. Listan ska stå direkt under rubriken: en annan rubrik
+  eller ett fetstilt stycke emellan gör att rutan uteblir, och utan lista finns ingen ruta.
+- **Måtten läses ur *Tekniska specifikationer*.** `Mått: 90 × 60 × 75 cm` blir Längd 90,
+  Bredd 60 och Höjd 75 i tabellen. När talen är bredd och djup (skåp, hyllor, soffor)
+  skriver du axlarna efter talen, `Mått: 80 × 40 × 180 cm (B × D × H)`, så står det Bredd
+  och Djup. Filtren läser båda formerna likadant. Ritningen kräver alla tre talen. `Vikt`
+  är varans egen vikt; `Fraktvikt` och `Paketmått` visas aldrig. `Material` visas med stor
+  första bokstav när raden har högst 120 tecken. En sida där valen gäller storlek eller mått
+  får ingen måttsektion, eftersom beskrivningens mått då bara gäller ett av valen.
+
 #### Filtren på kategorisidorna läser texten (2026-09-27)
 
 Kategorisidorna filtrerar på mått, material, klädsel, antal, form, placering och

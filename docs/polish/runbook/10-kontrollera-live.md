@@ -25,6 +25,10 @@ python3 ../../polish-gates/livekoll.py       # InStock, brödsmula, <title> och 
   Är sidan fortfarande fel efter det, jämför med Wix.
 - Slår `livegrind.py` till på något som inte står i dina filer, jämför med en publicerad
   sida som rundan inte rört. Finns det där hör det till butikens ram.
+- Produktsidan visar bara ingressen, och butikens knapp *Läs mer* står mellan den dolda
+  resten och flikarna. Knappen står inte i källfilen, och `livegrind.py` klipper bort den
+  före orddiffen (2026-12-07). Den dolda texten jämförs som förut. Ser du `ORDDIFF + Läs`
+  och `ORDDIFF + mer` på varje sida är grinden äldre än så: hämta `main`.
 - På en sida med flera färger ritar butiken bara den förvalda färgens bilder som
   alt-attribut i HTML:en. De andra färgernas alt-texter ligger i sidans data, i en karta
   fil → alt. `livekoll.py` letar där också och skriver i summeringen hur många alt-texter
@@ -33,4 +37,7 @@ python3 ../../polish-gates/livekoll.py       # InStock, brödsmula, <title> och 
   `recensioner: butiken` i steg 9:s körning. Föll anropet till butiken syns de först när dess cache gått ut,
   efter sex timmar.
 - Öppna till sist en av rundans sidor och läs den som kund. Var avsnitten och bilderna
-  hamnar syns bara där.
+  hamnar syns bara där. Rutan vid priset ska visa de fyra punkter som du lade först under
+  *Egenskaper*. Måttsektionen ska visa rätt tal med rätt ord: Bredd och Djup när raden har
+  `(B × D × H)`, annars Längd och Bredd. En sida vars val gäller storlek har ingen
+  måttsektion. *Läs mer* ska fälla ut resten av texten.

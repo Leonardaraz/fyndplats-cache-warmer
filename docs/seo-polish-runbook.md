@@ -133,6 +133,10 @@ punkterna under *Efter skriv* kontrollerar du efteråt.
   (textsteget vägrar annars planen). Inget husmärke, inget artikelnummer och inget
   `Skickas från`.
 - Ingen tysk text finns kvar, inte heller i `Färg`-värdet.
+- Ingressen är ett enda `<p>` som säger vad varan är och varför den är bra: det är den enda
+  text som kunden ser utan att trycka på *Läs mer*. De fyra första punkterna under
+  `Egenskaper` är de starkaste, korta och begripliga var för sig, eftersom de står i rutan
+  vid priset (steg 5, *Så visar produktsidan texten*).
 - De tre flikrubrikerna står ordagrant, i rätt ordning och som rena `<h2>`. Allt innehåll
   i brödtexten står före den första.
 - Skötseltexten är konkret. Vanliga frågor har fyra till åtta verkliga frågor, högst en som
