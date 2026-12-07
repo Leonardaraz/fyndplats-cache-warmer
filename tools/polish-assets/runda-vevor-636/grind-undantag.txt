@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py byggaren hittar ingen måttrad med axelbokstäver och tolkar därför inget facit: specifikationerna skriver produktmåtten 9,3 x 9,4 x 4,7 tum / 235 x 240 x 120 mm på vinschen och bordets mått 63 x 39,4 x 30 tum / 1600 x 1000 x 760 mm på brädspelsbordet utan axelord, och sidorna skriver måtten i samma ordning utan axelord. Säljbildens ritning anger 63 tum som längd, 39,4 tum som djup och 30 tum som höjd på bordet.
