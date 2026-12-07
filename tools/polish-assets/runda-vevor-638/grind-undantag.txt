@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py byggaren hittar ingen måttrad med axelbokstäver och tolkar därför inget facit: specifikationerna skriver yttermåtten 910 x 300 x 355 mm och innermåtten 840 x 310 x 240 mm på väskan och artikelmåtten 996 x 500 x 180 mm på lådorna utan axelord, och sidorna skriver måtten i samma ordning utan axelord. Väskans måttritning anger 910 mm, 300 mm och 355 mm och lådornas ritning anger 996 mm som längd, 500 mm som bredd och 180 mm som höjd.
