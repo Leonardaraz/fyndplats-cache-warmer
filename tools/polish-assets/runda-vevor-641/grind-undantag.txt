@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py byggaren tolkar inget facit: specifikationen skriver produktmåtten som tre tal med både tum och cm utan axelord, och sidan skriver bredd × djup × höjd efter säljbildens ritning
