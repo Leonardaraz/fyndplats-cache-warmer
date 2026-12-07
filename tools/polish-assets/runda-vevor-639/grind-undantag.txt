@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py byggaren hittar ingen måttrad med axelbokstäver och tolkar därför inget facit: specifikationen skriver kabellängden 8,6 m och inga mått på kontrollboxen, och sidan skriver kabellängden utan axelord
