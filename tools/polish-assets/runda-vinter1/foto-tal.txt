@@ -1,0 +1,5 @@
+# <kort> <tal> <vad som räknades eller lästes på bilden>
+0fb57fae 3 tre staplade delar syns i bild 1 och i måttbilden
+0fb57fae 2 hjul: källan anger två hjul (Rädern)
+0fb57fae 92 måttbilden anger 92 cm höjd med teleskophandtaget uppdraget
+2b845278 2 bild 1 och 3 visar två upphängningslinor

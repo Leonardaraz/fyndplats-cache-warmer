@@ -1,0 +1,24 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "0fb57fae": {
+  "tyska": "58B x 36T x 67H cm",
+  "svenska": "58x36x67 cm",
+  "bokstaver": "BTH",
+  "djup": 36,
+  "hojd": 67,
+  "bredd": 58
+ },
+ "100fa797": {
+  "tyska": "",
+  "svenska": "Ø2,5 x 36Lcm",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Abmessungen: Zugseil: Φ0,5 x 200Lcm, Φ0,5 x 165Lcm. Griffstange: Φ2,5 x 36Lcm. Griffband: Φ2,5 x 68Lcm. Ladebolzen: Φ5 x 35Lcm. Rolle: Φ8cm"
+ },
+ "2b845278": {
+  "tyska": "114L x 3,8B x 150H cm",
+  "svenska": "114cm x 3,8cm x 150cm",
+  "bokstaver": "LBH",
+  "hojd": 150,
+  "bredd": 114,
+  "djup": 3.8
+ }
+}
