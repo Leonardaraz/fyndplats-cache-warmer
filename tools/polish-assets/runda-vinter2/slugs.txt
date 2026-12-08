@@ -1,3 +1,3 @@
 9b80c2f2 hantelstall-fyra-nivaer-atta-hantlar
 daf5ec28 viktskivestall-fem-hallare-triangelram-stal
-f5bc519b hantelstall-tre-nivaer-hantlar-kettlebells
+f5bc519b hantelstall-tre-vinklade-nivaer-hantlar-kettlebells
