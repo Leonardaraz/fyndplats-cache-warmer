@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { jsonLdString } from "../../lib/seo";
 import { TrackingWidget } from "../../components/tracking";
 import { DELIVERY_TIME, FREE_SHIPPING_OVER_KR } from "../../lib/shipping";
+import { EJ_UTHAMTAT_SVAR } from "../../lib/retur-policy";
 import s from "./sparning.module.css";
 
 // Spåra paket (2026-09-30). Formuläret (components/tracking.tsx) är oförändrat
@@ -50,7 +51,7 @@ const FRAGOR: { q: string; a: string }[] = [
   },
   {
     q: "Vad händer om jag inte hämtar ut paketet?",
-    a: "Paket som inte hämtas inom utlämningstiden skickas tillbaka till oss. Vi kan då ta ut en administrativ avgift på upp till 160 kr för leverantörens hanterings- och fraktkostnad. Avgiften gäller inte om du har ångrat köpet. Hör av dig direkt om du har fått förhinder.",
+    a: EJ_UTHAMTAT_SVAR,
   },
   {
     q: "Paketet kom fram skadat. Vad gör jag?",

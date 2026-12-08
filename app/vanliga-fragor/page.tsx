@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { TOTAL_SUMMARY, TOTAL_SHORT, COMPLAINT, AVGIFT_SENTENCE, RETURLAGER, RETURADRESS_NAR } from "../../lib/retur-policy";
+import { TOTAL_SUMMARY, TOTAL_SHORT, COMPLAINT, AVGIFT_SENTENCE, RETURLAGER, RETURADRESS_NAR, EJ_UTHAMTAT_SVAR } from "../../lib/retur-policy";
 import { SKRYMMANDE_RETURKOSTNAD } from "../../lib/retur-frakt";
 import { DELIVERY_TIME, DELIVERY_MIN_DAYS, DELIVERY_MAX_DAYS, STANDARD_SHIPPING_KR, FREE_SHIPPING_OVER_KR } from "../../lib/shipping";
 import { jsonLdString } from "../../lib/seo";
@@ -74,7 +74,7 @@ const AMNEN: Amne[] = [
       { q: "Vad kostar frakten?", a: "Standardfrakt är 19 kr inom Sverige. Vid köp över 499 kr är frakten helt fri. Vi skickar med spårbar leverans hela vägen hem." },
       { q: "Hur lång är leveranstiden?", a: "Vanlig leveranstid är 3–6 arbetsdagar från beställning. Du får en spårningskod via mejl så snart paketet lämnar lagret. Under storhelger kan det ta något längre." },
       { q: "Hur spårar jag min beställning?", a: "När ditt paket lämnar lagret skickar vi en mejlbekräftelse med en spårningskod. Klicka på länken i mejlet, eller ange spårningskoden på fyndplats.se/sparning så ser du var paketet är." },
-      { q: "Vad händer om jag inte hämtar mitt paket?", a: "Paket som inte hämtas inom utlämningstiden returneras till oss. Vi kan då ta ut en administrativ avgift på upp till 160 kr för leverantörens hanterings- och fraktkostnad. Avgiften gäller dock inte om du har ångrat köpet – då är det en retur enligt din ångerrätt. Hör av dig direkt om du fått förhinder." },
+      { q: "Vad händer om jag inte hämtar mitt paket?", a: EJ_UTHAMTAT_SVAR },
       { q: "Skickar ni utanför Sverige?", a: "För närvarande skickar vi bara inom Sverige. Vi tittar på att utöka till resten av Norden – håll utkik på vår Facebook- och Instagramsida." },
     ],
   },
