@@ -1,0 +1,85 @@
+{
+  "846257f4": {
+    "productId": "846257f4-10fc-4835-8456-b77ea2794258",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "4dd871ad": {
+    "productId": "4dd871ad-1a87-4988-b514-a8a72fe7cc2e",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-139hh2z",
+        "betyg": 4,
+        "datum": "2024-12-07",
+        "foton": 0,
+        "text": "El plato de calidad precio no está mal, lo único es la tapa trasera es de plástico pero el resto calidad precio está muy bien."
+      }
+    ]
+  },
+  "aed05a8d": {
+    "productId": "aed05a8d-fdec-4db8-9dd3-8c30d4ea20d2",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "d2900c5a": {
+    "productId": "d2900c5a-c4b0-4606-b286-91a34863e700",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-j8i3k2",
+        "betyg": 5,
+        "datum": "2026-09-25",
+        "foton": 0,
+        "text": "Preso per un negozio di frutta e verdura, tengo lì la cassa e pos.. molto carino 😊"
+      },
+      {
+        "id": "gen-jb2xz5",
+        "betyg": 5,
+        "datum": "2026-09-09",
+        "foton": 0,
+        "text": "Il est miniscule ce comptoir, mais pour petite espace ça convient."
+      }
+    ]
+  },
+  "70f9ee00": {
+    "productId": "70f9ee00-66ee-4a3b-8c3e-a99429379d7f",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-uzbnuk",
+        "betyg": 5,
+        "datum": "2026-11-20",
+        "foton": 0,
+        "text": "Kit complet pour cacher proprement les tuyauteries de climatisation. Facilement montable."
+      },
+      {
+        "id": "gen-1xcp8nz",
+        "betyg": 5,
+        "datum": "2026-09-30",
+        "foton": 0,
+        "text": "Super article, mes liaisons frigo qui passaient par le dressing de mon Client était à la base sans protection mais quand j’ai vu mon Client pas super content du résultat, j’ai opté pour ce matériel est vraiment c’est super, aussi bien les fixations que la finition, vraiment parfait, je recommande vivement et moi-même je rachèterais cet article sans hésiter."
+      }
+    ]
+  }
+}
