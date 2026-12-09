@@ -1,0 +1,30 @@
+{
+  "namn": "vevor-110",
+  "rader": [
+    {
+      "kort": "919c3927",
+      "pid": "919c3927-d195-465e-a1e2-7253c8e99a91",
+      "bort": [
+        "Bygg & Renovering > VVS & vatten",
+        "Bygg & Renovering"
+      ],
+      "behall": [
+        "Verktyg & Maskiner",
+        "Verktyg & Maskiner > Handverktyg"
+      ]
+    },
+    {
+      "kort": "715e777d",
+      "pid": "715e777d-8a0e-4f1e-9cf6-321d42f013ef",
+      "bort": [
+        "Verktyg & Maskiner > Elverktyg"
+      ],
+      "behall": [
+        "Verktyg & Maskiner",
+        "Verktyg & Maskiner > Handverktyg",
+        "Bygg & Renovering",
+        "Bygg & Renovering > VVS & vatten"
+      ]
+    }
+  ]
+}
