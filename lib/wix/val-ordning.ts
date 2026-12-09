@@ -7,17 +7,28 @@
 // 58, 25, 32 mm. Kunden såg det största först.
 //
 // Det här är ren logik utan importer, så den används på samma sätt av importen
-// (lib/wix/client.ts), av båda sammanslagningarna och av omsorteringen av
-// befintliga sidor (lib/wix/valordning-kor.ts).
+// (`deriveOptions` i lib/import/pipeline.ts), av båda sammanslagningarna och av
+// omsorteringen av befintliga sidor (lib/wix/valordning-kor.ts).
 //
 // ☠️ HELLRE ORÖRD ÄN FEL. Ett värde som inte går att läsa säkert ("15 och
 // 30 cm", "Metall 40 tum", "4 par, 1–4 kg", "16,4 fot (sidostolpe)") gör att
 // HELA optionen lämnas i sin ordning. En option sorteras bara när varje värde
 // är ett mått eller ett antal av samma slag och med lika många led.
 //
-// Storleken är längden, arean eller volymen (produkten av leden, i mm), och
-// vid lika storlek avgör leden i tur och ordning. 50 × 70, 60 × 90 och
-// 50 × 110 cm står alltså i den ordningen (3 500, 5 400 och 5 500 cm²).
+// ☠️ ETT VAL ÄR MINDRE BARA NÄR VARJE LED ÄR LIKA ELLER MINDRE (2026-12-09).
+// Första versionen jämförde ytan eller volymen. Mätt mot katalogen samma
+// kväll gav det ordningar som såg fel ut för en kund: "1212x610x838,
+// 1400x726x864, 1372x737x878 mm" (volymerna skiljer en procent), "40 × 150"
+// före "60 × 100 cm" (lika yta), och en rad mattor där 914 × 1219 hamnade före
+// 762 × 1524 mm. Nu rättas bara det som är fel för alla: ett val som är större
+// i varje led står före ett som är mindre. Två val där det ena är längre och
+// det andra bredare går inte att jämföra, och de behåller sin ordning. Längder
+// och antal har ett led, så där blir det en vanlig sortering.
+//
+// Ordningen som byggs är den som ligger närmast den gamla: ta alltid det
+// tidigaste valet som inget återstående val är mindre än. En option som redan
+// står rätt får exakt samma ordning tillbaka.
+//
 // Står måttet både i tum och mm ("4 tum / 100 mm", "18x12x14 tum (≈46 × 30 ×
 // 36 cm)") räknas det metriska. Färgaxlar sorteras aldrig.
 
@@ -103,27 +114,30 @@ export function storleksnyckel(namn: string): Storleksnyckel | null {
   return { kategori: "langd", matt: vald.matt };
 }
 
-function storlek(n: Storleksnyckel): number {
-  return n.matt.reduce((a, b) => a * b, 1);
+/** Två led som borde vara lika (2 m och 200 cm, tum omräknat) kan skilja i sista decimalen. */
+function lika(x: number, y: number): boolean {
+  return Math.abs(x - y) <= 1e-9 * Math.max(x, y);
 }
 
-function jamfor(a: Storleksnyckel, b: Storleksnyckel): number {
-  const sa = storlek(a);
-  const sb = storlek(b);
-  // Areor som borde vara lika (1219,2 × 1219,2 och 609,6 × 2438,4) kan skilja i sista decimalen.
-  if (Math.abs(sa - sb) > 1e-9 * Math.max(sa, sb)) return sa - sb;
+/** Är `a` mindre än `b`: inget led större, och minst ett mindre? */
+function mindre(a: Storleksnyckel, b: Storleksnyckel): boolean {
+  let nagotMindre = false;
   for (let i = 0; i < a.matt.length; i++) {
-    const d = a.matt[i] - b.matt[i];
-    if (Math.abs(d) > 1e-9 * Math.max(a.matt[i], b.matt[i])) return d;
+    if (lika(a.matt[i], b.matt[i])) continue;
+    if (a.matt[i] > b.matt[i]) return false;
+    nagotMindre = true;
   }
-  return 0;
+  return nagotMindre;
 }
 
 /**
  * Index i ordningen minst till störst, eller null när optionen inte ska
  * sorteras: en färgaxel, färre än två val, ett värde som inte går att läsa,
  * eller värden av olika slag (mått och antal) eller med olika många led.
- * Lika storlekar behåller sin inbördes ordning.
+ *
+ * Ett val hamnar aldrig efter ett som är större i varje led. Lika val, och val
+ * som inte går att jämföra (det ena längre, det andra bredare), behåller sin
+ * inbördes ordning så långt det går.
  */
 export function ordnadeIndex(axel: string, namn: readonly string[]): number[] | null {
   if (namn.length < 2 || FARGAXEL.test(axel)) return null;
@@ -131,7 +145,15 @@ export function ordnadeIndex(axel: string, namn: readonly string[]): number[] | 
   if (nycklar.some((n) => n === null)) return null;
   const forsta = nycklar[0]!;
   if (nycklar.some((n) => n!.kategori !== forsta.kategori || n!.matt.length !== forsta.matt.length)) return null;
-  return namn.map((_, i) => i).sort((a, b) => jamfor(nycklar[a]!, nycklar[b]!) || a - b);
+  // Ta alltid det tidigaste kvarvarande valet som inget kvarvarande val är
+  // mindre än. "Mindre" är en strikt delordning, så ett sådant val finns alltid.
+  const kvar = namn.map((_, i) => i);
+  const ut: number[] = [];
+  while (kvar.length > 0) {
+    const plats = kvar.findIndex((i) => !kvar.some((j) => j !== i && mindre(nycklar[j]!, nycklar[i]!)));
+    ut.push(kvar.splice(plats, 1)[0]);
+  }
+  return ut;
 }
 
 /** Sant när optionen redan står från minst till störst, eller inte går att sortera. */

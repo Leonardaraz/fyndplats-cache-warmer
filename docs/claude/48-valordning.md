@@ -5,25 +5,31 @@ ordning från minst till störst. Så inte största storlek eller antal är för
 alternativet". Och efter svaret: "Ja fixa noggrant, inga buggar".
 
 Butiken sorterar inte valen. Den visar dem i den ordning Wix har dem i
-`options[].choicesSettings.choices`. En katalogsökning samma dag hittade 64
-storleks- och antalsoptioner i en ordning som inte gick från minst till störst,
-varav ett trettiotal på publicerade sidor. Där stod till exempel "4 kärl" före
-"1 kärl", eller den största burens mått först.
+`options[].choicesSettings.choices`. Hela katalogen samma kväll: 19 270
+produkter, 705 storleks- och antalsoptioner, och 25 optioner på 24 publicerade
+sidor (och 7 utkast) där ett större val stod före ett mindre. Till exempel "4
+kärl" före "1 kärl", "100 st, 50 st, 30 st" och "1200, 1000, 800 mm".
 
 Orsaken var två saker. Sammanslagningarna (`lib/vevor/sammanslagning.ts` och
 `lib/aosom/sammanslagning.ts`) la ett nytt värde SIST: `[...valAv(o), valBody(nytt)]`.
 Och importens sortering (`lib/import/variant-sort.ts`, 2026-06-15) läste inte
-"fötter", sorterade inte "6-pack" eller "Set med 60 delar", och jämförde två mått
-på första talet: "50 × 110 cm" hamnade före "60 × 90 cm".
+"fötter" och sorterade inte "6-pack" eller "Set med 60 delar"; "10 fötter"
+hamnade före "12 tum".
 
 ### Regeln (`lib/wix/val-ordning.ts`)
 
 En enda modul avgör ordningen, och alla vägar använder den: importen,
 båda sammanslagningarna och omsorteringen av befintliga sidor.
 
-- Ett mått räknas om till millimeter (mm, cm, m, tum, fot, fötter). Flera mått
-  jämförs på ytan eller volymen, inte på första talet. Lika stora jämförs mått
-  för mått. Står både tum och millimeter i samma val gäller millimetern.
+- Ett mått räknas om till millimeter (mm, cm, m, tum, fot, fötter). Står både
+  tum och millimeter i samma val gäller millimetern.
+- ☠️ Ett val är mindre än ett annat bara när VARJE led är lika eller mindre.
+  Bara det rättas: ett val som är större i varje led står aldrig före ett som
+  är mindre. Två val där det ena är längre och det andra bredare går inte att
+  jämföra, och de behåller sin ordning. Ordningen som byggs ligger så nära den
+  gamla som möjligt (ta alltid det tidigaste valet som inget kvarvarande är
+  mindre än), så en option som redan står rätt får samma ordning tillbaka.
+  Längder och antal har ett led, och där blir det en vanlig sortering.
 - Ett antal: "100 st", "6-pack", "2 pack", "4 kärl", "Set med 60 delar",
   "56-delars set", "1 förpackning", "10 nivåer". Rackhöjd: "15U".
 - ☠️ HELLRE ORÖRD ÄN FEL. En option sorteras bara när VARJE val går att läsa,
@@ -34,8 +40,14 @@ båda sammanslagningarna och omsorteringen av befintliga sidor.
 - Kan regeln inte avgöra en axel vid importen tar den gamla sorteringen över
   (volym, vikt, el, klädskala). Det är bara där den nya inte har något svar.
 
-Volym är regeln också när den ser udda ut: på en hundbur står "27x10x10 tum"
-(≈69 × 25 × 25 cm) först, för den rymmer minst.
+☠️ FÖRSTA VERSIONEN JÄMFÖRDE YTA OCH VOLYM, och det var fel. Mätt mot hela
+katalogen samma kväll (19 270 produkter, 705 storleks- och antalsoptioner)
+flyttade den mått som skilde en procent i volym ("1212x610x838, 1400x726x864,
+1372x737x878 mm"), bytte plats på två lika stora ytor ("40 × 150" före "60 ×
+100 cm"), och la en rad mattor i en ordning som såg rörigare ut än förut. Ingen
+sida hann skrivas med den. Med regeln ovan blir mattorna 355, 406, 609, 762,
+914 × 1219, 914 × 1371, 1016, 1219, 1371 mm, och hundburen behåller "27x10x10
+tum" som tvåa.
 
 ### Sammanslagningarna
 

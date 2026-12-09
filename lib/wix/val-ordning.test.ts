@@ -116,19 +116,59 @@ describe("ordnaEfterStorlek: sidorna som stod fel 2026-12-09", () => {
 });
 
 describe("ordnaEfterStorlek: rätt ordning lämnas orörd", () => {
-  it("storleken är arean: 50 × 70, 60 × 90 och 50 × 110 cm står redan rätt", () => {
-    const v = ["50 × 70 cm", "60 × 90 cm", "50 × 110 cm"];
-    expect(ordna("Storlek", v)).toEqual(v);
-    expect(iStorleksordning("Storlek", v)).toBe(true);
+  it("två mått där det ena är längre och det andra bredare behåller sin ordning", () => {
+    for (const v of [
+      ["50 × 70 cm", "60 × 90 cm", "50 × 110 cm"],
+      ["50 × 70 cm", "50 × 110 cm", "60 × 90 cm"],
+      ["7 × 8 m", "6 × 10 m", "8 × 10 m"],
+      ["24 x 12 tum (≈61 × 30 cm)", "30 x 12 tum (≈76 × 30 cm)", "24 x 18 tum (≈61 × 46 cm)", "30 x 18 tum (≈76 × 46 cm)"],
+    ]) {
+      expect(ordna("Storlek", v)).toEqual(v);
+      expect(iStorleksordning("Storlek", v)).toBe(true);
+    }
   });
 
-  it("lika area: det första ledet avgör", () => {
-    expect(ordna("Storlek", ["60 × 100 cm", "40 × 150 cm", "40 × 100 cm"])).toEqual([
-      "40 × 100 cm",
-      "40 × 150 cm",
-      "60 × 100 cm",
+  it("☠️ nästan lika volym är ingen anledning att flytta (katalogen 2026-12-09)", () => {
+    // Volymerna skiljer en och två procent; ytan och volymen hade bytt plats på dem.
+    for (const v of [
+      ["1212x610x838 mm", "1372x737x878 mm", "1400x726x864 mm", "1400x745x880 mm"],
+      ["674x540x796 mm", "696x510x800 mm"],
+      ["40 × 100 cm", "60 × 100 cm", "40 × 150 cm"],
+      ["40x40x160 cm", "60x60x180 cm", "80x80x180 cm", "100x100x200 cm", "120x60x180 cm", "120x120x200 cm", "150x150x200 cm"],
+    ]) {
+      expect(ordna("Storlek", v)).toEqual(v);
+    }
+  });
+
+  it("☠️ hundburen: 27x10x10 tum är smalare men längre, och står kvar som tvåa", () => {
+    const v = [
+      "18x12x14 tum (≈46 × 30 × 36 cm)",
+      "27x10x10 tum (≈69 × 25 × 25 cm)",
+      "24x12x14 tum (≈61 × 30 × 36 cm)",
+      "24x18x18 tum (≈61 × 46 × 46 cm)",
+      "36x24x24 tum (≈91 × 61 × 61 cm)",
+      "48x18x18 tum (≈122 × 46 × 46 cm)",
+    ];
+    expect(ordna("Storlek", v)).toEqual(v);
+  });
+
+  it("ett val som är mindre i varje led flyttas fram, och resten ligger så nära som möjligt", () => {
+    expect(ordna("Storlek", ["60 × 100 cm", "40 × 150 cm", "40 × 100 cm"])).toEqual(["40 × 100 cm", "60 × 100 cm", "40 × 150 cm"]);
+    // Mattorna: fyra fel för alla (ett större i varje led före ett mindre).
+    expect(ordna("Storlek", [
+      "355,6 x 609,6 mm", "609,6 x 2438,4 mm", "762 x 1524 mm", "914,4 x 1371,6 mm", "914,4 x 1219,2 mm",
+      "406,4 x 812,8 mm", "1016 x 1524 mm", "1371,6 x 1371,6 mm", "1219,2 x 1219,2 mm",
+    ])).toEqual([
+      "355,6 x 609,6 mm", "406,4 x 812,8 mm", "609,6 x 2438,4 mm", "762 x 1524 mm", "914,4 x 1219,2 mm",
+      "914,4 x 1371,6 mm", "1016 x 1524 mm", "1219,2 x 1219,2 mm", "1371,6 x 1371,6 mm",
     ]);
-    expect(ordna("Storlek", ["1219,2 x 1219,2 mm", "609,6 x 2438,4 mm"])).toEqual(["609,6 x 2438,4 mm", "1219,2 x 1219,2 mm"]);
+  });
+
+  it("resultatet är stabilt: en sorterad option sorteras till samma ordning igen", () => {
+    const v = ["2,44 x 3,05 m", "1,52 x 2,13 m", "2,74 x 3,66 m", "0,91 x 1,52 m", "1,52 x 3,05 m"];
+    const en = ordna("Storlek", v);
+    expect(ordna("Storlek", en)).toEqual(en);
+    expect(iStorleksordning("Storlek", en)).toBe(true);
   });
 
   it("blandade enheter jämförs i mm: 30 cm, 14, 16 och 18 tum står rätt", () => {
@@ -184,5 +224,33 @@ describe("ordnaEfterStorlek: optioner som inte rörs", () => {
     expect(ut).toEqual([val[1], val[0]]);
     expect(ut[0]).toBe(val[1]);
     expect(val[0].name).toBe("800 mm");
+  });
+});
+
+describe("ordnadeIndex: egenskaper på slumpade mått", () => {
+  // Ett fast frö: samma tusen listor varje körning.
+  let fro = 20261209;
+  const slump = (n: number) => {
+    fro = (fro * 1103515245 + 12345) % 2147483648;
+    return fro % n;
+  };
+  const stor = (namn: string) => storleksnyckel(namn)!.matt;
+  const mindre = (a: number[], b: number[]) => a.every((x, i) => x <= b[i]) && a.some((x, i) => x < b[i]);
+
+  it("samma val i ny ordning, aldrig ett större före ett mindre, och stabilt", () => {
+    for (let varv = 0; varv < 1000; varv++) {
+      const led = 1 + slump(3);
+      const antal = 2 + slump(7);
+      const namn = [...new Set(Array.from({ length: antal }, () =>
+        `${Array.from({ length: led }, () => 10 * (1 + slump(6))).join(" x ")} cm`))];
+      if (namn.length < 2) continue;
+      const idx = ordnadeIndex("Storlek", namn)!;
+      expect([...idx].sort((a, b) => a - b)).toEqual(namn.map((_, i) => i));
+      const ut = idx.map((i) => namn[i]);
+      for (let i = 0; i < ut.length; i++) {
+        for (let j = i + 1; j < ut.length; j++) expect(mindre(stor(ut[j]), stor(ut[i]))).toBe(false);
+      }
+      expect(ordnadeIndex("Storlek", ut)).toEqual(ut.map((_, i) => i));
+    }
   });
 });
