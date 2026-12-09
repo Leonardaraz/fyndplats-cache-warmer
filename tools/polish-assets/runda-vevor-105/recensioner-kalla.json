@@ -1,11 +1,11 @@
 {
- "dbe0f8a2": {
-  "productId": "dbe0f8a2-8ab0-4586-b340-c593979f4381",
-  "synliga": 0,
-  "dolda": 2,
-  "kundVantar": 0,
-  "annanArtikel": 0,
-  "okandArtikel": 0,
-  "attBesluta": []
- }
+  "dbe0f8a2": {
+    "productId": "dbe0f8a2-8ab0-4586-b340-c593979f4381",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
 }
