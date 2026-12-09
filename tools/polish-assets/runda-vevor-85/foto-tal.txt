@@ -1,0 +1,7 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i den tyska källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+c5a03126 6 sex trappsteg räknade på foto 3, 4 och 6
+c5a03126 225 etiketten på foto 3 anger 500 LBS (cirka 227 kg); sidan anger 225 kg, det lägsta av källans värden 225, 230 och 500 lb
+564d6306 4 fyra stolpar räknade på foto 2, 3, 7 och 8
+564d6306 3 tre rep räknade på foto 2 och 3 (paketet med tre rep)
+564d6306 2 två rep räknade på foto 7 och 8 (paketet med två rep)
