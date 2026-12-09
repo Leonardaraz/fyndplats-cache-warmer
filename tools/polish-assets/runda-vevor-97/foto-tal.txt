@@ -1,0 +1,5 @@
+b646aac6 1 en dubbelsidig klösborste är en enhet; avläsningens titel beskriver en klösborste med två borstar
+eb071a73 38 dörrtjockleken 3,8 cm står i avläsningens punkter, omräknat till mm
+eb071a73 4 fyra spindlar står i avläsningens punkter
+f4e8b5db 1 en knappmaskin är en enhet; avläsningens titel
+f4e8b5db 100 100 knappdelar står i avläsningens titel

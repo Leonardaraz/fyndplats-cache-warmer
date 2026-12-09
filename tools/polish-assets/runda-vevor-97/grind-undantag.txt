@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py källan är VEVOR:s svenska utkast: ingen tysk totalmåttrad med axelord att bygga ett facit ur; måtten ges som i källans spec-rader (klösborstens 650 × 620 × 130 mm och fäste utan axelord) och kodlåset och knappmaskinen har ingen måttrad
