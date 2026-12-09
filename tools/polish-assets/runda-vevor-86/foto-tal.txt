@@ -1,0 +1,13 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i den tyska källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+42f27d81 60 leverantörens måttbild anger 16 gal / 60 L; källans punkttext säger 70 liter och är fel, sidan anger 60
+42f27d81 0,7 leverantörens bild anger gods 0,7 mm och specifikationen 0,7 mm; punkttexten säger 0,5 mm och är fel
+42f27d81 40 termometerns skala är avläst på foto 1: 0 till 40 °C och 32 till 104 °F
+42f27d81 16 leverantörens måttbild anger 16 gal (US-gallon) bredvid 60 L
+0bfb7149 3,7 avrundat ur måttbildens 3,66 m (12 fot) på artikelns foto
+0bfb7149 14,6 avrundat ur måttbildens 14,63 m (48 fot)
+0bfb7149 21,9 avrundat ur måttbildens 21,95 m (72 fot)
+0bfb7149 29,3 avrundat ur måttbildens 29,26 m (96 fot)
+0bfb7149 32,9 avrundat ur måttbildens 32,91 m (108 fot)
+0bfb7149 16 stolparnas diameter 16 mm står på måttbilden (0,63 tum)
+92a8a919 12 förpackningsetiketten på fotona 3 och 9 anger 12 st

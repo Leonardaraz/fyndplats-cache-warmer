@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py källan är VEVOR:s svenska utkast: ingen tysk totalmåttrad med axelord att bygga ett facit ur; jäskärlets mått 480 × 425 × 775 mm och mattornas 30 × 30 cm ges som i källan, poolstaketets längder och höjd är artikelspecifika
