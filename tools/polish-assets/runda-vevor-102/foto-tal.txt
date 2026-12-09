@@ -1,0 +1,2 @@
+# <id8> <tal> <skäl> — se gate.py
+c7fe7dd9 0,07 avläsningens punkt anger bladgapet som under 0,07 mm (precisionsgap)

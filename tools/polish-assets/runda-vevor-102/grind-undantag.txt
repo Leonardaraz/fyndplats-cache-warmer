@@ -1,0 +1,1 @@
+bygg-axelfacit.py källans måttrader har axelbokstäverna i etiketten och inte vid talen, och skriptet letar efter tyska Abmessungen-rader; båda sidorna skriver bara källans egna produktmått i källans ordning (620 × 385 × 260 mm respektive 220 × 170 × 290 mm och 220 × 170 × 600 mm med handtaget i lägsta och högsta läge)
