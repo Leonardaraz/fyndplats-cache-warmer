@@ -1,0 +1,16 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "0bfb7149": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "42f27d81": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Produktkapacitet: 60L ±10%"
+ },
+ "92a8a919": {
+  "tyska": "",
+  "svenska": ""
+ }
+}

@@ -1,1 +1,4 @@
 # kort:pos kort:pos skäl (kvitterar ett par mellan sidor som gate-bilddubblett.py flaggar men som visar olika varor)
+0bfb7149:8 0bfb7149:11 olika artiklar: en rektangel respektive en nästan kvadratisk inhägnad med olika antal fält, sedda med ögonen
+0bfb7149:8 0bfb7149:15 olika artiklar: olika form och antal fält, 15 är sedd lågt från ett annat hörn
+0bfb7149:11 0bfb7149:15 olika artiklar: olika form och antal fält, sedda med ögonen
