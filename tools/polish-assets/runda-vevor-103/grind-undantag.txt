@@ -1,0 +1,1 @@
+bygg-axelfacit.py källan har ingen måttrad med axelord att bygga ett facit ur: pallens mått står som en rad utan axelbokstäver (1000 × 500 × 136 mm, skrivs i källans ordning), och rullarnas mått står som en rad utan axelord (505 × 505 × 40 mm respektive 380 × 380 × 19 mm, skrivs i källans ordning)
