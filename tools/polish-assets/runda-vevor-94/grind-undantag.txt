@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py källan är VEVOR:s svenska utkast: ingen tysk totalmåttrad med axelord att bygga ett facit ur; måtten ges som i källans spec-rader utan axelord (bäddarna diameter 600 mm och höjd 300 mm som i titeln, bromstankens 175 × 155 × 400 mm och avfallsflaskans 80 × 80 × 228 mm, svarvchuckens ytterdiameter och hål, receptionsdisken 600 × 400 × 960 mm omräknat från källans 60 × 40 × 96 cm, ledningsskyddets kanalöppning 75 × 60 mm) och ledstängerna och styrstängerna anges bara med längd och höjd

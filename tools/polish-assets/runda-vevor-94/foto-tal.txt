@@ -1,0 +1,12 @@
+846257f4 57,5 adapterstorleken står i källans punkt (avläsningen) och i titeln
+846257f4 45 adapterstorleken står i källans punkt (avläsningen)
+846257f4 43,2 adapterstorleken står i källans punkt (avläsningen)
+846257f4 41,4 adapterstorleken står i källans punkt (avläsningen)
+846257f4 32 adapterstorleken 32–55 mm står i källans punkt (avläsningen)
+846257f4 55 adapterstorleken 32–55 mm står i källans punkt (avläsningen)
+aed05a8d 25 höjdlägen i steg om 25 mm står i källans punkt (avläsningen)
+aed05a8d 80 sido- och dragkraften 80 kg står i källans punkt (avläsningen); specraden säger 90 kg och det lägre värdet skrivs
+d2900c5a 15 spånskivans tjocklek 15 mm står i källans punkt (avläsningen)
+d2900c5a 600 bredden 60 cm står i källans spec-rad (Produktmått 60 x 40 x 96 cm) och i titeln, omräknat till mm
+d2900c5a 400 djupet 40 cm står i källans spec-rad (Produktmått 60 x 40 x 96 cm), omräknat till mm
+d2900c5a 960 höjden 96 cm står i källans spec-rad (Produktmått 60 x 40 x 96 cm), omräknat till mm
