@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py källan är VEVOR:s svenska utkast: ingen tysk totalmåttrad med axelord att bygga ett facit ur; måtten ges som i källans Produktmått-rader och i spec-tabellen (tatamimattan 2032 × 1397 mm, dokumentlådan 340 × 397 × 260 mm, brödlådan 420 × 250 × 260 mm, kylboxen 425 × 300 × 345 mm, vinylremsan 9900 × 600 mm) och dunkhållaren har inga mått i källan, bara belastningar och antal

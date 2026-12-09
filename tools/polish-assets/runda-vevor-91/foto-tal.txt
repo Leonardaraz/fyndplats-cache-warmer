@@ -1,0 +1,7 @@
+5b3771af 8 isen håller upp till 8 timmar vid 20 °C eller varmare, i utkastets punkt om ishållning
+5b3771af 30 isoleringen 30 mm PU-skum och upp till 30 burkar, i utkastets punkter
+5b3771af 40 minst 40 procent is av volymen, i utkastets punkt om ishållning
+9c5dbe95 5,9 täckyta 5,9 m² = 9,9 m × 0,6 m, och 64 kvadratfot ur källans specifikation
+d01670ac 11 dunkar på 11 liter, 3 gallon i utkastets punkt och 11 l i utkastets rubrik
+d01670ac 19 dunkar på 19 liter, 5 gallon i utkastets punkt och 19 l i utkastets rubrik
+d01670ac 74 total belastning 74 kg i utkastets punkt, medan specifikationen säger 76 kg: det mindre talet skrivs
