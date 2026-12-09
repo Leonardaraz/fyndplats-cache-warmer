@@ -1,0 +1,66 @@
+{
+  "713cab77": {
+    "productId": "713cab77-6ca6-4574-8f7f-8e6cd266100b",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "8547faba": {
+    "productId": "8547faba-1507-4e8b-b780-7cfc7c0818e9",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1p8satg",
+        "betyg": 5,
+        "datum": "2026-10-28",
+        "foton": 0,
+        "text": "Très satisfaite de mon achat chez VEVOR! Les verres sont de très bonne qualité, solides et parfaits pour la personnalisation. Le résultat est magnifique, notamment pour la sublimation. Excellent rapport qualité-prix, emballage soigné et livraison satisfaisante. Je recommande vivement ces produits aux professionnels de la personnalisation!"
+      },
+      {
+        "id": "gen-10o8zkl",
+        "betyg": 5,
+        "datum": "2026-10-14",
+        "foton": 0,
+        "text": "The sublimation coating is smooth and even, so my designs transferred beautifully with vibrant colors and sharp details. They’re a great blank for personalized kids’ gifts, birthday favors, team gifts, or custom orders. The 12-pack is also excellent value, especially since the lids come in different colors. Overall, these are cute, practical, and easy to customize. I would definitely purchase them again for my small business."
+      },
+      {
+        "id": "gen-qfi1i0",
+        "betyg": 5,
+        "datum": "2026-08-09",
+        "foton": 2,
+        "text": "Davvero bello apena lo preso lo messo sul social e tutti mi lo hanno ordinato lo venduto in una settimana"
+      },
+      {
+        "id": "gen-l2kh3i",
+        "betyg": 4,
+        "datum": "2026-04-07",
+        "foton": 1,
+        "text": "These tumblers are great and quick shipping! The lids only go on one way so make sure you line up your image first"
+      }
+    ]
+  },
+  "f01a1700": {
+    "productId": "f01a1700-86d8-4f88-b3dc-ee0b7589da6f",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1jshpo",
+        "betyg": 4,
+        "datum": "2026-10-06",
+        "foton": 0,
+        "text": "So zariadením som momentálne spokojný. Možno mi chýba kontrolka nastavenia danej teploty. Ináč spokojnosť."
+      }
+    ]
+  }
+}
