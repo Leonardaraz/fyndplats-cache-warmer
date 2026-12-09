@@ -393,7 +393,9 @@ namnets huvudfras (texten före första *med*, *för*, *i*, *på*, *till*, *och*
 raden. "Uppresningsfåtölj" kräver Uppresningsfåtöljer; "fåtöljskydd" och "med pall" kräver
 ingenting (`lib/polish/typkategori.ts`). Ska produkten medvetet inte ligga där skriver du
 `kort ⇥ kategori ⇥ skäl` i `kategori-undantag.tsv`, och `bygg-skrivplan.py` lägger det i
-planens `katUndantag`. Skälet står kvar i rundans katalog.
+planens `katUndantag`. Skälet står kvar i rundans katalog. Skriv skälet i vanliga ord, utan
+filsökvägar och utan siffror, eftersom planen avvisas med *katUndantag 1 har artikelnummerform*
+om skälet liknar ett artikelnummer (vinter3, 2026-12-09: ett skäl som nämnde en facitfil).
 
 Sökordskategorin är den sida som rankar på huvudordet. **Dess text beskriver varutypen och
 aldrig sortimentet** *(Leonard 2026-11-04: "Fixa kategoribeskrivningarna och skriv så det
