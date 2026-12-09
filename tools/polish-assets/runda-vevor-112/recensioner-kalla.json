@@ -1,0 +1,55 @@
+{
+  "d62f96ad": {
+    "productId": "d62f96ad-c6fa-4464-83e3-2a5d1d0d2991",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "481dd1e3": {
+    "productId": "481dd1e3-ce6e-499f-884e-517278c12b68",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "e6348613": {
+    "productId": "e6348613-a1f1-4016-8c8c-3031d667cccd",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-3g7r79",
+        "betyg": 5,
+        "datum": "2026-08-26",
+        "foton": 0,
+        "text": "Purtroppo non sono riuscito ad avere l'articolo. Sono andato alla sede del gls ma il pacco era tornato indietro. Ho contattato l'assistenza per spiegazione e hanno risposto tempestivamente cosi ho avuto il rimborso per intero entro due giorni. Adesso devo fare un riordino. Grazie Vevor"
+      }
+    ]
+  },
+  "061109ed": {
+    "productId": "061109ed-5721-45a3-ac48-ae6d1b7aed49",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "1e76df32": {
+    "productId": "1e76df32-9dd9-4e47-aeb4-91ad262ff3bd",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
