@@ -170,8 +170,9 @@ describe("deriveOptions — integration", () => {
     expect(deriveOptions(variants)[0].choices.map((c) => c.name)).toEqual(["2-pack", "6-pack", "10-pack"]);
   });
 
-  it("två mått jämförs på ytan, som på de befintliga sidorna", () => {
-    const variants = [mk({ Storlek: "50 × 110 cm" }, "1"), mk({ Storlek: "50 × 70 cm" }, "2"), mk({ Storlek: "60 × 90 cm" }, "3")];
-    expect(deriveOptions(variants)[0].choices.map((c) => c.name)).toEqual(["50 × 70 cm", "60 × 90 cm", "50 × 110 cm"]);
+  it("två mått: ett som är mindre i varje led flyttas fram, de andra behåller leverantörens ordning", () => {
+    // 50 × 70 är mindre än båda. 50 × 110 och 60 × 90 går inte att jämföra (längre mot bredare).
+    const variants = [mk({ Storlek: "50 × 110 cm" }, "1"), mk({ Storlek: "60 × 90 cm" }, "2"), mk({ Storlek: "50 × 70 cm" }, "3")];
+    expect(deriveOptions(variants)[0].choices.map((c) => c.name)).toEqual(["50 × 70 cm", "50 × 110 cm", "60 × 90 cm"]);
   });
 });

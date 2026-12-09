@@ -304,8 +304,8 @@ export function deriveOptions(
     //
     // Mått och antal sorteras först med `val-ordning.ts` (Leonard 2026-12-09),
     // samma regel som sammanslagningarna och omsorteringen av befintliga sidor
-    // använder: mått efter yta eller volym, metriskt före tum, "fötter" och
-    // "6-pack" tolkade. Kan den inte avgöra axeln tar den äldre sorteringen
+    // använder: ett mått som är mindre i varje led först, metriskt före tum,
+    // "fötter" och "6-pack" tolkade. Kan den inte avgöra axeln tar den äldre sorteringen
     // över (volym, vikt, el, klädskala).
     if (!isColorAxis(values)) {
       try {
