@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py källan är VEVOR:s svenska utkast: ingen tysk totalmåttrad med axelord att bygga ett facit ur; måtten ges som i källans spec-rader (utfälld 920 × 735 × 1165 mm och hopfälld 1165 × 735 × 280 mm) utan axelord
