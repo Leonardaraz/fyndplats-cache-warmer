@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py källan är VEVOR:s svenska utkast: ingen tysk totalmåttrad med axelord att bygga ett facit ur; måtten ges som i källans Storlek- och Artikelmått-rader (hörnbarskåpets 500 × 500 × 1700 mm, tröjlådans 925 × 718 × 40 mm och skafferiskåpets 600 × 300 × 1100 mm)

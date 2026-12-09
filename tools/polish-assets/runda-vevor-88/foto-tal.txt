@@ -1,0 +1,25 @@
+c4091186 10 stift (10 x Pins) i tillbehörslistan, tio stift på bilden
+c4091186 2 väggfästen (2 x Mountain Clips) i tillbehörslistan, två på bilden
+c4091186 5 skruvar och 5 väggpluggar (5 x Expansion Screws, 5 x Expansion Tubes) i tillbehörslistan, fem av vardera på bilden
+c4091186 1 metallbygel (1 x Metal Hanger) i tillbehörslistan
+c4091186 2 kartongbyglar (2 x Cardboard Hanger) i tillbehörslistan, två på bilden
+cdfad1b7 60 bredd 600 mm i källans spec
+cdfad1b7 110 höjd 1100 mm i källans spec (namnet säger 109 cm, det större yttermåttet gäller)
+cdfad1b7 2 dörrar i övre skåpet och 2 i nedre, på bilderna
+cdfad1b7 5 knoppar (5 x Handles) i bildens tillbehörslista, en per dörr och en på lådan
+d6c394bb 50 bredd och djup 500 mm i källans spec
+d6c394bb 170 höjd 1700 mm i källans spec
+d6c394bb 2 glasdörrar på bilderna
+d6c394bb 4 tippskyddsremmar i källans punkter (fyra tippskyddsremmar)
+1aa19455 31 stolsryggens bredd 31–33 cm i bildtext (Compatible Chair Back Size 12-13 in / 31-33 cm); spec och punkter säger 30–33, det smalare intervallet gäller
+1aa19455 22,5 namnfickans bredd 225 mm i källans spec (bilden säger 23 cm, det lägre måttet gäller)
+1aa19455 9,5 namnfickans höjd 95 mm i källans spec (bilden säger 10 cm, det lägre måttet gäller)
+1aa19455 35,6 fickans bredd 356 mm i källans spec (14 tum)
+2b926658 95 läder 95–120 °C i bildtext (Easy Stamping on Multiple Materials)
+2b926658 120 läder 95–120 °C i bildtext
+2b926658 110 papper och trä 110–150 °C i bildtext
+2b926658 150 papper och trä 110–150 °C i bildtext
+2b926658 200 plast 150–200 °C i bildtext
+2b926658 8 läder och trä 8–12 sekunder i bildtext
+2b926658 12 läder och trä 8–12 sekunder i bildtext
+2b926658 5 papper och plast 3–5 sekunder i bildtext
