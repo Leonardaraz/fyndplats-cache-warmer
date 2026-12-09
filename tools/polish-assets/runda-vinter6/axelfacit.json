@@ -1,0 +1,47 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "4a8a98dd": {
+  "tyska": "",
+  "svenska": "80L x 42,5B x 96,5H cm",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Maße des Schminktischs: 80L x 42,5B x 96,5H cm | ✔ Maße des Stuhls: 29B x 32,3T x 52H cm | ✔ Maße der Tischplatte: 77,5L x 38B cm | ✔ Sitzmaße: 26,5B x 25T cm | ✔ Maße des Spiegels: 43L x 33B cm | ✔ Innenmaße der linken Schublade: 23,5B x 28,8T x 7,3H cm | ✔ Innenmaße der rechten Schublade: 47B x 28,8T x 7,3H cm | ✔ Innenmaße der Tischplattenablage: 25,2B x 9,7T x 10H cm (unten links), 25,2B x 10,5T x 12H cm (oben links)"
+ },
+ "5de07afc": {
+  "tyska": "",
+  "svenska": "99,4 x 215 x 93 cm",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Dim. totales : 99,4l x 215P x 93H cm | ✔ Dim. matelas adaptées : 90l x 200L cm | ✔ Dim. tête de lit : 99,4l x 11P x 93H cm | ✔ Dim. pied de lit : 96l x 3,7P x 45H cm | ✔ Dim. intérieures du tiroir : 93,4l x 58,8P x 11,5H cm | ✔ Dim. compartiment : 47,2l x 8,8P x 18H cm, 96l x 8,8P x 18H cm"
+ },
+ "6a06645c": {
+  "tyska": "57L x 63B x 93H cm",
+  "svenska": "57L x 63B x 93H cm",
+  "bokstaver": "LBH",
+  "hojd": 93,
+  "bredd": 57,
+  "djup": 63
+ },
+ "a2910607": {
+  "tyska": "36L x 31B x 56H cm",
+  "svenska": "36 x 31 x 56 cm",
+  "bokstaver": "LBH",
+  "hojd": 56,
+  "bredd": 36,
+  "djup": 31
+ },
+ "ac2b61dd": {
+  "tyska": "",
+  "svenska": "82,5L x 40B x 94H cm",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Schminktischmaße: 82,5L x 40B x 94H cm | ✔ Stuhlmaße: 29B x 32,3T x 52H cm | ✔ Tischplattenmaße: 80L x 38,5B cm | ✔ Sitzmaße: 26,5B x 25T cm | ✔ Spiegelmaße: 41,5L x 35,5B cm | ✔ Kunststoff-Aufbewahrungsbox: 37,5B x 29,5T x 9,5H cm"
+ },
+ "c93c93f3": {
+  "tyska": "140B x 39,8T x 185H cm",
+  "svenska": "140 x 39,8 x 185 cm",
+  "bokstaver": "BTH",
+  "djup": 39.8,
+  "hojd": 185,
+  "bredd": 140
+ },
+ "f1ad57e2": {
+  "tyska": "",
+  "svenska": "241L x 147B x 85H cm",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Sofaabmessungen: 241B x 147T x 85H cm | ✔ Bettabmessungen (ohne Armlehnen): 217B x 171T x 45H cm | ✔ Sitzgröße: 217B x 54T x 45H cm | ✔ Rückenlehne Größe: 206B x 44H cm | ✔ Armlehne Größe: 13B x 77T cm | ✔ Kissengröße: 58L x 23B x 10T cm | ✔ Stauraumgröße: 49B x 124T x 16H cm | ✔ Seitentasche Größe: 26L x 54B cm"
+ }
+}
