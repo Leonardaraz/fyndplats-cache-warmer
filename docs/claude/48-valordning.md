@@ -120,7 +120,9 @@ Första utkastet, `ed5bc697` (21:58 UTC), stoppades av kontrollen på
 `physicalProperties ?? {}`, och Wix svarade med `{}`. Ett tomt och ett saknat
 fält betyder samma sak (ingen vikt, inga mått), och inget annat ändrades.
 Utkastet är sorterat och fortfarande dolt. Kontrollen räknar nu saknat och tomt
-`physicalProperties` som lika, och bara det fältet.
+`physicalProperties` som lika, och bara det fältet (#967). Efter det: 6 utkast
+sorterade och kontrollerade (22:08 UTC), alla fortfarande dolda, och en slutlig
+`plan` på alla 31 sidor gav 31 redan rätt.
 
 ### Inte gjort
 
