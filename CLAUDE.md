@@ -328,4 +328,5 @@ underrubrik.
   - Regeln (`lib/wix/val-ordning.ts`)
   - Sammanslagningarna
   - Befintliga sidor: `valordning.yml` (`lib/wix/valordning-kor.ts`)
+  - Körningen 2026-12-09: 24 sidor
   - Inte gjort

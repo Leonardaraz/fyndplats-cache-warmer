@@ -87,6 +87,30 @@ per körning, en i taget.
 - Svaret bär produktens namn och valens namn, aldrig SKU, kostnad eller
   artikelnummer: loggen är publik.
 
+### Körningen 2026-12-09: 24 sidor
+
+- Katalogen lästes med `products/search` (19 270 produkter), och listan räknades
+  fram med samma modul lokalt: 25 optioner på 24 publicerade sidor.
+- `plan` på alla 24: 24 skulle sorteras, inga hinder (ingen variantbild avvek).
+- `skriv` på kakelskäraren `ce4a4e15` först (21:30 UTC): stoppad på
+  `entityEventSequence`, se ovan. Allt annat lika. Rättat i #965.
+- `skriv` på alla 24 (21:37 UTC): 23 sorterade och kontrollerade, en redan rätt
+  (kakelskäraren). Ingen avvikelse.
+- Läst om i Wix efteråt, oberoende av verktyget: alla 24 i den planerade
+  ordningen, fortfarande publicerade, ingen variant dold, varje variant med sin
+  bild. Bordsdukarnas färg (Vit, Svart) orörd.
+- Live (`/api/cron/uppdatera-andrade` tömmer en ändrad sida inom fem minuter, inte
+  hela cachen): kakelskäraren 600, 800, 1000, 1200 mm; bordsdukarna 2286, 3048,
+  3352 mm och 2-pack, 6-pack, 10-pack, med "finns inte i" som förut;
+  uppfartsmarkörerna 30, 50, 100 st; bordsskyddet i den nya ordningen.
+
+☠️ FÖRVALET FÖLJER HUVUDBILDEN, INTE ORDNINGEN. Butiken förväljer valet vars bild
+är produktens huvudbild (`lib/pdp-forval.ts` på `headless-site`), annars det
+första i lager. På kakelskäraren blev förvalet 600 mm (det första), men på
+uppfartsmarkörerna är "100 st" fortfarande förvalt, för huvudbilden är dess
+foto. Ordningen är rätt; vilket val som är markerat när sidan öppnas är en
+annan fråga.
+
 ### Inte gjort
 
 - Utkasten. De sorteras när de poleras eller slås ihop, och importen sorterar
