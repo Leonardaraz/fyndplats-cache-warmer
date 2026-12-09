@@ -1,0 +1,5 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i den tyska källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+38f19e1a 2,85 total höjd i meter står på måttbilden (feedposition 3), motsvarar 285 cm i källan
+38f19e1a 2,05 höjd till takkanten i meter står på måttbilden (feedposition 3), motsvarar 205 cm i källan
+38f19e1a 2,6 avstånd mellan benen i meter står på måttbilden (feedposition 3), motsvarar 260,5 cm i källan
