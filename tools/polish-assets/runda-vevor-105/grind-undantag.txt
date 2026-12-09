@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py källan har ingen måttrad med axelord att bygga ett facit ur: pallens mått står som en rad utan axelbokstäver (1000 × 500 × 136 mm, skrivs i källans ordning)
