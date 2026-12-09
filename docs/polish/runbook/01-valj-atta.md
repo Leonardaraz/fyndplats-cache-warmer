@@ -252,6 +252,10 @@ Gör sedan två kontroller, i den här ordningen:
    vara kan heta `redskapsbod`, `redskapsskap`, `förråd` och `skjul`. Karusellen *Liknande
    produkter* på en publicerad syskonsida hittar dubbletter under andra namn.
    `https://www.fyndplats.se/sitemap.xml` listar de publicerade sidorna utan något Wix-anrop.
+   Familjesvepet gav inget syskon till golvlampan `0bde8a20` (vinter4, 2026-12-09), men dess totalmått
+   stod ordagrant i texten på den publicerade sidan `74ae8f13`, samma vara i svart. Sök därför varje
+   kandidats totalmått som text i de publicerade sidornas beskrivningar i samma varutyp, och lita inte
+   på svepet ensamt.
 2. **Bilderna avgör.** Lägg varje träffs bilder sida vid sida. Är medelavståndet under 1,0
    på 320 × 320 i gråskala (`dubblettgrind.py`, med kandidaternas bilder i `img/` och de
    publicerade i `pub/`) är det samma foto. Ett högre avstånd
