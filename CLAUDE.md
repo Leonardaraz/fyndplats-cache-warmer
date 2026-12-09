@@ -1501,9 +1501,15 @@ för att `COMMON` läser talet när modulen laddas.
 `checkoutPolicies.termsAndConditions` och `.returnPolicy`, länkar i kassans
 sidfot). Ingenting synkar dem med butikens sidor: kopian var från 18 oktober
 2026 och hade både 160 kr-avgiften och den gamla betalningstexten (bara
-Klarna) kvar 2026-12-09. Ändras köpvillkoren eller returtexterna ska kopian
-rättas samma dag, med Leonards ja (en skrivning dit stoppades av
-säkerhetskontrollen i chatten 2026-12-09).
+Klarna) kvar 2026-12-09. Rättad 2026-12-09 20:21 UTC med Leonards ja: fem
+meningar i villkoren (sammanfattningens betalning och ej uthämtade paket,
+punkt 4, punkt 6, datumet 9 december 2026) och två i returpolicyn (punkten
+om att ta emot paketet, svarstiden), bytta ordagrant mot www och bara om
+meningen fanns exakt en gång. Kontrollerat efteråt: integritetspolicyn,
+kontakt, kassans fält och utseende orörda, ingen "160 kr" eller
+"administrativ avgift" kvar. Ändras köpvillkoren eller returtexterna ska
+kopian rättas samma dag, med Leonards ja (den första skrivningen stoppades av
+säkerhetskontrollen i chatten tills han svarat).
 
 ## Avikön: transportörens avier till kunden (2026-12-01)
 
