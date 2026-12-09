@@ -9049,13 +9049,33 @@ andra tätheter en fil som är 1,5–2 gånger det som ritas.
 **Lösningen, bara i `sizes`** (`lib/bild-sizes.ts`): datorns gren säger rutan
 vid `(resolution:1dppx)` och `(resolution:2dppx)`, och annars en större bredd.
 Bilden ritas i rutans storlek som förut; det är bara filen ur srcset som blir
-större. Inga nya bredder i srcset, inga nya bildadresser (384–1200 finns och
-är värmda).
+större. Inga nya bredder i srcset: 384–1200 fanns redan. Samma villkor står en
+gång till som `(-webkit-device-pixel-ratio:1)` och `:2`, för Safari före 16,
+som inte förstår `resolution` och annars hade fått den större filen också vid
+1x och 2x (provet räknar som en sådan webbläsare).
 
 | | 90 % | 110 % | 125 % | 150 % | 175 % |
 |---|---|---|---|---|---|
 | Kortet (ber om 424 px) | 265 → **384** | 384 → **530** | 384 → **530** | 530 → **640** | 530 → **750** |
 | Huvudbilden (868 px, 800 från 1,45 dppx) | 530 → **828** | 640 → **1084** | 750 → **1200** | 828 → **1200** | 1084 → 1920 |
+
+175 % gäller en skärm som är minst 2 065 px bred. På en skärm som är 1 920 px
+bred blir sidan bara 1 097 px bred vid 175 %, och då gäller mellanbreddens
+regler (`max-width:1179px`), som inte är ändrade. Provet mot förhandsbygget
+fällde först 175 % av just det skälet: provets fönster var för smalt.
+
+☠️ **Alla filerna är inte varma hos Wix.** Wix gör en fil vid första hämtningen
+(0,2–0,6 s) och glömmer den efter 30 dagar utan besök, så värmningen från
+2026-11-25 har gått ut. Mätt 2026-12-09 på 24 kort: 828 kall för 14, 1084 för
+6 och 1200 för 9. Första kunden med zoom eller skalning på en sida kan vänta
+lite längre på bilden, en gång per fil. Inte värmt.
+
+Prov mot förhandsbygget: `skarpa/zoomprov.cjs` (filval vid 0,9–2 dppx och på
+telefon, skärpa mot www) och `skarpa/svep-kort.cjs` (alla kort på sju sidtyper
+vid 1, 0,9 och 1,25 dppx). ☠️ Töm webbläsarens cache efter inloggningen med
+delningslänken: den öppnar startsidan, och Chrome återanvänder en större fil
+som redan ligger i minnet, så ett kort som också syns på startsidan fick 384
+i stället för 265 i första körningen.
 
 ☠️ Kvar utanför bandet, med flit: 67 % zoom (kortet 2,16x), huvudbilden vid
 160–175 % (det finns ingen bredd mellan 1200 och 1920) och 3x på datorn. Lägg

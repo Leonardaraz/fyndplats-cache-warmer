@@ -253,7 +253,9 @@ export const REFUND_SENTENCE =
 // (Konsumentverket, "Får företaget ta ut en hanteringsavgift …"). Avgiften dras
 // från återbetalningen, så kunden betalar aldrig mer än köpet. Samma regel på
 // köpvillkoren, Vanliga frågor, Spåra paket, Returer och Ångra köp (punkten om
-// att ta emot paketet i COMMON), och i Wix-kassans villkor och returpolicy.
+// att ta emot paketet i COMMON). ☠️ Wix-kassans villkor och returpolicy är en
+// egen kopia som ingenting synkar: ändras texten här ska den rättas där också
+// (CLAUDE.md, "Ej uthämtade paket").
 // Står här, före COMMON, för att COMMON använder talet när filen läses in.
 export const EJ_UTHAMTAT_AVGIFT_KR = 199;
 

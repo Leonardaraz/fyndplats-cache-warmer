@@ -50,12 +50,14 @@ function visad(sizes: string, vw: number, dpr = 1): number {
     return Function(`"use strict";return (${js})`)() as number;
   };
   for (const del of sizes.split(",").map((s) => s.trim())) {
-    const m = del.match(/^\((max-width|resolution|min-resolution):([\d.]+)(px|dppx)\)\s+(.*)$/);
+    const m = del.match(/^\((max-width|resolution|min-resolution|-webkit-device-pixel-ratio):([\d.]+)(px|dppx)?\)\s+(.*)$/);
     if (!m) return langd(del);
     const [, villkor, varde, , resten] = m;
     const tal = Number(varde);
     const sant =
-      villkor === "max-width" ? vw <= tal : villkor === "resolution" ? Math.abs(dpr - tal) < 1e-9 : dpr >= tal;
+      villkor === "max-width" ? vw <= tal
+      : villkor === "min-resolution" ? dpr >= tal
+      : Math.abs(dpr - tal) < 1e-9; // resolution och -webkit-device-pixel-ratio
     if (sant) return langd(resten);
   }
   throw new Error("ingen gren utan villkor");
@@ -227,8 +229,24 @@ test("zoomens villkor står bara i datorns gren, och 1x och 2x säger rutan", ()
     // Inget vw i datorns del: Next läser vw-termerna för att stryka kandidater.
     assert.ok(delar.slice(forsta).every((d) => !/vw/.test(d)), s);
   }
-  assert.match(kortSizes(true), /\(resolution:1dppx\) 265px, \(resolution:2dppx\) 265px, 424px$/);
-  assert.match(HERO_SIZES, /\(resolution:1dppx\) 542px, \(resolution:2dppx\) 542px, \(min-resolution:1\.45dppx\) 800px, 868px$/);
+  const ex = "(-webkit-device-pixel-ratio:1) 265px, (-webkit-device-pixel-ratio:2) 265px";
+  assert.ok(kortSizes(true).endsWith(`(resolution:1dppx) 265px, (resolution:2dppx) 265px, ${ex}, 424px`), kortSizes(true));
+  assert.ok(
+    HERO_SIZES.endsWith("(resolution:1dppx) 542px, (resolution:2dppx) 542px, (-webkit-device-pixel-ratio:1) 542px, (-webkit-device-pixel-ratio:2) 542px, (min-resolution:1.45dppx) 800px, 868px"),
+    HERO_SIZES,
+  );
+});
+
+test("Safari före 16 (utan `resolution`) får rutans fil vid 1x och 2x genom -webkit-villkoren", () => {
+  // En webbläsare som inte förstår ett villkor räknar det som falskt. Stryk
+  // resolution-villkoren och räkna som den: 1x och 2x ska ändå bli exakta.
+  const utanResolution = (s: string) => s.split(", ").filter((d) => !/^\((min-)?resolution:/.test(d)).join(", ");
+  for (const vw of [1180, 1440, 1920]) {
+    for (const dpr of [1, 2]) {
+      assert.equal(vald(utanResolution(kortSizes(true)), vw, dpr), KORT_DATOR * dpr, `kort ${vw}@${dpr}`);
+      assert.equal(vald(utanResolution(HERO_SIZES), vw, dpr), HJALTE_DATOR * dpr, `hjälte ${vw}@${dpr}`);
+    }
+  }
 });
 
 test("hjältebilden: sidans bredd minus marginalen på mobil, spalten mellan 761 och 1179 px", () => {

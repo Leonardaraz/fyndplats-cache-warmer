@@ -95,8 +95,18 @@ export const HJALTE_DATOR = 542;
 // `sizes` säger därför rutans bredd bara vid (resolution:1dppx) och
 // (resolution:2dppx), och annars en större bredd, så att webbläsaren väljer en
 // större fil ur samma srcset. Inga nya bredder: 384, 530, 640, 750, 828, 1084
-// och 1200 finns redan, och Wix har dem varma. Bilden RITAS i rutans storlek
-// som förut (CSS), det är bara filen som väljs annorlunda.
+// och 1200 finns redan i srcset. Bilden RITAS i rutans storlek som förut
+// (CSS), det är bara filen som väljs annorlunda.
+//
+// ☠️ Varma är de inte alla. Wix gör en fil vid första hämtningen (0,2–0,6 s)
+// och glömmer den efter 30 dagar utan besök. Mätt 2026-12-09 på 24 kort:
+// 828 kall för 14, 1084 för 6, 1200 för 9. Första kunden med zoom eller
+// skalning på en sida kan alltså vänta lite längre på bilden, en gång.
+//
+// Safari före 16 känner inte `resolution` i en mediefråga. Ett villkor den
+// inte förstår räknas som falskt, och då hade den fått den större filen också
+// vid 1x och 2x. Därför står samma villkor en gång till som
+// -webkit-device-pixel-ratio, som alla webbläsare förstår.
 //
 // Kortet ber om 424 px (1,6 × 265): 90 % zoom får 384 (1,61x), 110 % 530
 // (1,82x), 125 % skalning 530 (1,60x), 150 % 640 (1,61x), 175 % 750 (1,62x).
@@ -113,8 +123,8 @@ export const HJALTE_OMSKALAD = 868;
 /** Huvudbildens bredd i `sizes` från 1,45 dppx (utom 2x), så att 150 % får 1200-filen. */
 export const HJALTE_OMSKALAD_HOG = 800;
 /** `sizes` på datorn: rutan vid 1x och 2x, annars en större fil (se ovan). */
-const pDatorn = (ruta: number, omskalad: string) =>
-  `(resolution:1dppx) ${ruta}px, (resolution:2dppx) ${ruta}px, ${omskalad}`;
+const datornsSizes = (ruta: number, omskalad: string) =>
+  `(resolution:1dppx) ${ruta}px, (resolution:2dppx) ${ruta}px, (-webkit-device-pixel-ratio:1) ${ruta}px, (-webkit-device-pixel-ratio:2) ${ruta}px, ${omskalad}`;
 
 /**
  * Bredderna i srcset, samma tal som i next.config.ts (provet jämför dem).
@@ -124,7 +134,7 @@ export const BILD_BREDDER_SMA = [32, 48, 64, 96, 128, KORT_DATOR, 384, 2 * KORT_
 export const BILD_BREDDER_STORA = [640, 750, 828, 2 * HJALTE_DATOR, 1200, 1920, 2048, 3840] as const;
 
 /** Hjältebilden på produktsidan. Två spalter från 761 px, fast bredd från 1180. */
-export const HERO_SIZES = `(max-width:600px) calc( 100vw - ${MARGINAL_MOBIL}px), (max-width:760px) calc( 100vw - ${MARGINAL}px), (max-width:${FAST_FRAN - 1}px) calc( 50vw - 48px), ${pDatorn(HJALTE_DATOR, `(min-resolution:1.45dppx) ${HJALTE_OMSKALAD_HOG}px, ${HJALTE_OMSKALAD}px`)}`;
+export const HERO_SIZES = `(max-width:600px) calc( 100vw - ${MARGINAL_MOBIL}px), (max-width:760px) calc( 100vw - ${MARGINAL}px), (max-width:${FAST_FRAN - 1}px) calc( 50vw - 48px), ${datornsSizes(HJALTE_DATOR, `(min-resolution:1.45dppx) ${HJALTE_OMSKALAD_HOG}px, ${HJALTE_OMSKALAD}px`)}`;
 
 /** Bildrutorna under hjälten: 35 % av galleriets bredd på en telefon och 36 %
  *  upp till 760 px i mobilens svepbara rad (.gtile), tre i bredd på dator (172,67 px: de går inte jämnt ut, så
@@ -150,5 +160,5 @@ export const TILE_SIZES = `(max-width:600px) calc(( 100vw - ${MARGINAL_MOBIL}px)
  */
 export function kortSizes(tvaKolumner: boolean): string {
   const mobil = tvaKolumner ? "calc( 50vw - 22px)" : `calc( 100vw - ${MARGINAL_MOBIL}px)`;
-  return `(max-width:540px) ${mobil}, (max-width:600px) calc( 50vw - 26px), (max-width:900px) calc( 50vw - 36px), (max-width:${FAST_FRAN - 1}px) calc( 25vw - 30px), ${pDatorn(KORT_DATOR, `${KORT_OMSKALAD}px`)}`;
+  return `(max-width:540px) ${mobil}, (max-width:600px) calc( 50vw - 26px), (max-width:900px) calc( 50vw - 36px), (max-width:${FAST_FRAN - 1}px) calc( 25vw - 30px), ${datornsSizes(KORT_DATOR, `${KORT_OMSKALAD}px`)}`;
 }
