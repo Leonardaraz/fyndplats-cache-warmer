@@ -1,0 +1,1 @@
+bygg-axelfacit.py källan är VEVOR:s svenska utkast: ingen tysk totalmåttrad med axelord att bygga ett facit ur; färgsprutans mått ges som i källans spec-rad (440 × 325 × 415 mm) utan axelord och skyddshylsorna har bara diameter och längd
