@@ -1,1 +1,2 @@
 # <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py källan har ingen måttrad med axelord att bygga ett facit ur: måtten står som en rad utan axelbokstäver i källans ordning, och sidorna skriver dem som källan har dem
