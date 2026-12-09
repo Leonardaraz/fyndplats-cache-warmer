@@ -1,0 +1,53 @@
+{
+  "namn": "vevor-107",
+  "rader": [
+    {
+      "kort": "f803013c",
+      "pid": "f803013c-2825-4313-b1ac-6e2ea0acd8f2",
+      "bort": [
+        "Företag & Proffs > Storkök & restaurang"
+      ],
+      "behall": [
+        "Företag & Proffs",
+        "Företag & Proffs > Butik, evenemang & trafik",
+        "Hem & Inredning",
+        "Hem & Inredning > Dekoration & Prydnad"
+      ]
+    },
+    {
+      "kort": "f4fcecfe",
+      "pid": "f4fcecfe-da42-4bb7-8f0c-824fa3c3276b",
+      "bort": [
+        "Företag & Proffs > Storkök & restaurang"
+      ],
+      "behall": [
+        "Företag & Proffs",
+        "Företag & Proffs > Butik, evenemang & trafik"
+      ]
+    },
+    {
+      "kort": "45616d48",
+      "pid": "45616d48-46ca-4577-91d2-76c64264284d",
+      "bort": [
+        "Trädgård & Utemöbler > Odlingslådor"
+      ],
+      "behall": [
+        "Trädgård & Utemöbler",
+        "Trädgård & Utemöbler > Trädgårdsskötsel & Bevattning"
+      ]
+    },
+    {
+      "kort": "a6ac1428",
+      "pid": "a6ac1428-26ca-4c75-baa8-1446d901ac3f",
+      "bort": [
+        "Sport & Fritid > Spel & bordsspel"
+      ],
+      "behall": [
+        "Sport & Fritid",
+        "Sport & Fritid > Båt & vattensport",
+        "Barn & Familj",
+        "Barn & Familj > Utelek & Spel"
+      ]
+    }
+  ]
+}
