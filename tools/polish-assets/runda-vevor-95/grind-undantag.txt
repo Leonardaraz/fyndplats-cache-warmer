@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py källan är VEVOR:s svenska utkast: ingen tysk totalmåttrad med axelord att bygga ett facit ur; måtten ges som i källans spec-rader (paketlådan B530 × D410 × H1100 mm som i källan, rattstativets 147 × 61 × 112 cm och jordborrens 55 × 27 × 40 cm utan axelord, markisens bredd 1987, utsprång 965 och höjd 275 mm ur källans 965 × 1987 × 275 mm med bilden som stöd: två paneler på bredden och två på djupet) och biminitoppens längd, däcksbredd och höjd står i avläsningens titel

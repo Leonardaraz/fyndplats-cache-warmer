@@ -1,0 +1,21 @@
+89829777 4 fyra bogar och fyra remmar står i avläsningens titel och fyra remmar syns i bild 1
+89829777 142 höjden 142 cm står i avläsningens titel (236 cm L x 162–198 cm B x 142 cm H)
+89829777 162 däcksbredden 162–198 cm står i avläsningens titel
+89829777 198 däcksbredden 162–198 cm står i avläsningens titel
+89829777 236 längden 236 cm står i avläsningens titel
+b86d0153 1 blandningskannan på 1,2 l står i avläsningens punkt (1,2L oljekanna)
+b86d0153 1,2 blandningskannan på 1,2 l står i avläsningens punkt (1,2L oljekanna)
+beb677b8 85 larmgränsen 85 °C står i avläsningens punkt om linstemperaturen
+beb677b8 720 kamerans upplösning 1280 × 720 står i avläsningens punkt
+beb677b8 1280 kamerans upplösning 1280 × 720 står i avläsningens punkt
+2eda648c 3 modellnamnet står i avläsningens titel (Logitech G25, G27, G29, G920, G923, Thrustmaster T300RS, TX F458, T500RS, T3PA-PRO)
+2eda648c 25 modellnamnet står i avläsningens titel (Logitech G25, G27, G29, G920, G923, Thrustmaster T300RS, TX F458, T500RS, T3PA-PRO)
+2eda648c 27 modellnamnet står i avläsningens titel (Logitech G25, G27, G29, G920, G923, Thrustmaster T300RS, TX F458, T500RS, T3PA-PRO)
+2eda648c 29 modellnamnet står i avläsningens titel (Logitech G25, G27, G29, G920, G923, Thrustmaster T300RS, TX F458, T500RS, T3PA-PRO)
+2eda648c 300 modellnamnet står i avläsningens titel (Logitech G25, G27, G29, G920, G923, Thrustmaster T300RS, TX F458, T500RS, T3PA-PRO)
+2eda648c 458 modellnamnet står i avläsningens titel (Logitech G25, G27, G29, G920, G923, Thrustmaster T300RS, TX F458, T500RS, T3PA-PRO)
+2eda648c 500 modellnamnet står i avläsningens titel (Logitech G25, G27, G29, G920, G923, Thrustmaster T300RS, TX F458, T500RS, T3PA-PRO)
+2eda648c 920 modellnamnet står i avläsningens titel (Logitech G25, G27, G29, G920, G923, Thrustmaster T300RS, TX F458, T500RS, T3PA-PRO)
+2eda648c 923 modellnamnet står i avläsningens titel (Logitech G25, G27, G29, G920, G923, Thrustmaster T300RS, TX F458, T500RS, T3PA-PRO)
+2eda648c 175 avläsningens punkt anger 175 kg medan källans spec-rad anger 180 kg; det lägre, skyddande värdet skrivs
+89829777 2 två stödstänger står i avläsningens punkt
