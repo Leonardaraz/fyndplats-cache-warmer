@@ -1,0 +1,14 @@
+3e82393e 1 en lågprofilsdomkraft och en förvaringsväska syns på bild 3 och avläsningens punkter nämner väskan
+3e82393e 2 två svängbara och två riktningsbara hjul står i avläsningens punkter
+3e82393e 1,5 lastkapaciteten 1,5 ton står i avläsningens titel och punkter
+3e82393e 130 lyftområdet 130–310 mm står i avläsningens titel och punkter
+3e82393e 310 lyftområdet 130–310 mm står i avläsningens titel och punkter
+6dac4ae3 1 en styrcylinder, en hydraulpump och ett tillbehörskit står i beskrivningens innehållsmening
+6dac4ae3 2 två hydraulslangar står i beskrivningens innehållsmening och bild 4 visar slangen
+6dac4ae3 200 arbetstrycket 200 bar för slangarna står i avläsningens punkter
+98796f5d 38 fritöser på 38 och 55 liter står i avläsningens titel
+98796f5d 55 fritöser på 38 och 55 liter står i avläsningens titel
+98796f5d 98 filtreringsgraden 98 % står i avläsningens punkter
+9ef0dc5f 17 håldiametern 1,7 cm i källans spec omräknat till mm
+9ef0dc5f 28 kolvstångens diameter 2,8 cm i källans spec omräknat till mm
+9ef0dc5f 70 diametern 7 cm i källans spec omräknat till mm

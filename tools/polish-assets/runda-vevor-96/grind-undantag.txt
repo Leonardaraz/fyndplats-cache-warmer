@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py källan är VEVOR:s svenska utkast: ingen tysk totalmåttrad med axelord att bygga ett facit ur; måtten ges som i källans spec-rader (domkraftens 420 × 200 × 120 mm, rökdetektorns 145 × 155 × 242 mm och filterarkets 380 × 330 mm utan axelord) och styrkitet har ingen måttrad
