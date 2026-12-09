@@ -104,7 +104,11 @@ aldrig i galleriet. Dubbletterna sitter nästan alltid mellan utkastets position
 kan ha syskonens bilder blandade: kör **"VEVOR — rätta familjernas bilder"** (`plan`) först.
 Planen visade 0 att rätta 2026-10-31.
 
-- VEVOR-loggan på varan får stå *(Leonard 2026-10-28)*.
+- VEVOR-loggan på varan får stå *(Leonard 2026-10-28)*. Det gäller varje logga som sitter på själva
+  varan *(Leonard 2026-12-09, "Ja alla loggor som är på produkt får finnas")*. En logga, vattenstämpel
+  eller teckenrest i bakgrunden eller som grafik ovanpå bilden räknas inte som en logga på varan och
+  stryks som förut: 2-pack-bilden av plastpallen `dbe0f8a2` bar en blek kinesisk teckenrest i vänstra
+  kanten (`bygg-ghost.py` visade den) och ströks med **"Bilder bort"** 2026-12-09.
 - **Etiketter och typskyltar på själva varan får stå kvar i fotona, också när de visar
   modellbeteckning och serienummer** *(Leonard 2026-11-02, "Ja" på frågan efter att fyra
   dieselvärmare lyfts ur runda 17 av just det skälet)*. Det gäller bilden av varan: modellnumret
@@ -282,6 +286,17 @@ metabeskrivningen (runbookens steg 5, regel 2).
 Leonards beslut 2026-10-29). Säkerhetsavsnittet skriver du som vanligt, ur källans text.
 VEVOR-varor har ingen förhandsöversättning, så utan ditt avsnitt har fliken ingen
 säkerhetsinformation.
+
+**Försiktighetsrader som källan inte har** *(Leonard 2026-12-09, "Ja" på frågan om
+insprutningstestaren `d7517da6` och plåtsaxarna `c7fe7dd9` och `4d4e894b`)*. Säkerhetsavsnittet
+skrivs annars bara ur källan. För de tre varorna fick det också bära allmänna
+försiktighetsrader, eftersom en insprutningstestare sprutar bränsle under högt tryck och en
+plåtsax har vassa blad: skyddsglasögon och skyddshandskar, händerna borta från munstycket eller
+bladen och ett stadigt underlag. Gränsvärden skrivs bara när källan har dem (60 MPa på manometern,
+2 mm plåt och rundstål, 1,9 mm på den halslösa saxen). Beslutet gäller de tre. För en annan vara med
+vassa blad eller högt tryck frågar du Leonard först eller skriver bara det källan säger, och varje
+rad som inte kommer ur källan skrivs upp i `FLAGGADE-VEVOR.md`. Formen är som förut: `<h2>Produktsäkerhet</h2>`
+sist i texten, en `<li>` per fakta, högst tolv rader.
 
 **Recensionerna.** Steg 7 tar bara med recensioner om produktens egna artiklar. De andra
 räknas och kräver inget beslut. Recensionerna om en annan artikel är dolda och kundernas foton
