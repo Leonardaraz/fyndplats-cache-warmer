@@ -1,0 +1,6 @@
+# <id8> <tal> <skäl> — se gate.py
+37d9e5e9 5 avläsningens punkt anger duschkarets lutning 5° från fyra sidor mot mitten
+37d9e5e9 114 specifikationen anger duschkantens bredd 114,3 mm (4,5 tum); skrivs avrundat 114 mm
+37d9e5e9 152 specifikationen anger duschkantens höjd 152,4 mm (6 tum); skrivs avrundat 152 mm
+37d9e5e9 12,7 avläsningens punkt anger den lilla membranrullens mått 12,7 cm × 10 m (5 tum × 32,8 fot)
+37d9e5e9 1219 specifikationen anger 1219,2 mm (48 tum) för duschkarets sidor och duschkantens längd; skrivs avrundat 1219 mm

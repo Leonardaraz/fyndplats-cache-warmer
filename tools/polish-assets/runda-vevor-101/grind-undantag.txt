@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py källans måttrader har axelbokstäverna i etiketten och inte vid talen, så generatorn hittar ingen axelmärkt rad: duschkarets sidor är lika (1219 × 1219 mm) och duschkantens mått skrivs i källans ordning L × B × H (1219 × 114 × 152 mm); mejselsetet skriver bara lådans längd (34 cm) och bladbredder, och insprutningstestaren bara förpackningens mått 48 × 26 × 17 cm i källans ordning utan axelord
