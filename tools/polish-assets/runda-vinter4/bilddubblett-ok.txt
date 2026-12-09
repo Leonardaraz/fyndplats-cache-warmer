@@ -1,0 +1,3 @@
+# kort:pos kort:pos skäl (kvitterar ett par mellan sidor som gate-bilddubblett.py flaggar men som visar olika lampor)
+05fadba5:1 19ca674f:1 olika varor: en smal beige pelarlampa med furufot mot en guldfärgad lampa med kristallskärm; båda står smalt mot vit bakgrund, därför det låga måttet
+19ca674f:1 c1ba6abf:1 olika varor: en guldfärgad lampa med kristallskärm mot en svart lampa med krämvit kupolskärm; båda är smala lampor mot vit bakgrund, därför det låga måttet
