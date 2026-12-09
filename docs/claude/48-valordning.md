@@ -111,9 +111,18 @@ uppfartsmarkörerna är "100 st" fortfarande förvalt, för huvudbilden är dess
 foto. Ordningen är rätt; vilket val som är markerat när sidan öppnas är en
 annan fråga.
 
+☠️ UTKASTEN SORTERAS INTE AV POLERINGEN. Poleringen rör inte valens ordning,
+bara sammanslagningarna och importen gör det. Ett utkast som publiceras utan att
+slås ihop behåller sin ordning, så de sju utkasten med fel ordning sorteras med
+verktyget också (utkast är prövade: `visible: false` följer med och kontrolleras).
+Första utkastet, `ed5bc697` (21:58 UTC), stoppades av kontrollen på
+`physicalProperties`: varianterna saknade fältet, receptet skickar
+`physicalProperties ?? {}`, och Wix svarade med `{}`. Ett tomt och ett saknat
+fält betyder samma sak (ingen vikt, inga mått), och inget annat ändrades.
+Utkastet är sorterat och fortfarande dolt. Kontrollen räknar nu saknat och tomt
+`physicalProperties` som lika, och bara det fältet.
+
 ### Inte gjort
 
-- Utkasten. De sorteras när de poleras eller slås ihop, och importen sorterar
-  nya rätt.
 - Optioner med blandade sorter (mått och antal i samma val, två storlekar i ett
   val). De lämnas orörda med flit.

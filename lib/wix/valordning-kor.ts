@@ -199,6 +199,19 @@ export function omsorteradeOptioner(p: Obj, axlar: ValordningAxel[]): Obj[] {
  */
 const UTANFOR_KONTROLLEN = new Set(["revision", "updatedDate", "entityEventSequence", "options", "variantsInfo"]);
 
+/**
+ * Ett fält på varianten att jämföra. Ett saknat `physicalProperties` är ett
+ * tomt: receptet skickar `physicalProperties ?? {}` (`byggVariantbildKropp`), och
+ * Wix svarar sedan med `{}` där fältet saknades förut. Mätt 2026-12-09 på
+ * VEVOR-utkastet ed5bc697: fyra varianter utan fältet fick `{}`, och inget
+ * annat ändrades. Ett tomt objekt och inget objekt betyder samma sak: ingen
+ * vikt och inga mått. Har fältet ett innehåll jämförs det som vanligt.
+ */
+function variantFalt(v: Obj, k: string): unknown {
+  if (k === "physicalProperties" && v[k] === undefined) return {};
+  return v[k];
+}
+
 /** Valen i en variant som en mängd: ordningen läggs om med flit (färgen först). */
 function variantensVal(v: Obj): string[] {
   return lista(v.choices).map((c) => kanonisk(c)).sort();
@@ -267,7 +280,7 @@ export function kontrollera(
       for (const k of [...nycklarV].sort()) {
         if (k === "choices" || k === "media") continue;
         // Fältets NAMN, aldrig värdet: SKU och kostnad får inte nå loggen.
-        if (kanonisk(v[k]) !== kanonisk(w[k])) ut.push(`variant ${kort}: ${k} ändrades`);
+        if (kanonisk(variantFalt(v, k)) !== kanonisk(variantFalt(w, k))) ut.push(`variant ${kort}: ${k} ändrades`);
       }
     }
   }

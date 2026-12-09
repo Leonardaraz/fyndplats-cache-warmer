@@ -125,7 +125,8 @@ function fejkWix(produkter: Record<string, Obj>, b: Beteende = {}) {
           if (v.inventoryItem !== undefined) throw new Error("testet: inventoryItem får inte skickas");
           if ((v.choices as Obj[]).some((c) => c.optionChoiceIds)) throw new Error("testet: valen ska skickas med namn");
           const gammal = fore.find((x) => x.id === v.id)!;
-          const ut = { ...structuredClone(gammal), price: structuredClone(v.price), sku: v.sku, visible: v.visible };
+          // Som Wix: det som skickas sparas, också ett tomt physicalProperties där fältet saknades.
+          const ut = { ...structuredClone(gammal), price: structuredClone(v.price), sku: v.sku, visible: v.visible, physicalProperties: structuredClone(v.physicalProperties) };
           if (b.andraPris && v.id === "v2") ut.price = { ...(ut.price as Obj), actualPrice: { amount: "1" } };
           return ut;
         }),
@@ -221,6 +222,18 @@ describe("valordning — körningen", () => {
     expect(svar.utfall[0].status).toBe("sorterad");
     expect((patchar(w)[0].kropp as { product: Obj }).product.visible).toBe(false);
     expect(produkter["prod-1"].visible).toBe(false);
+  });
+
+  it("☠️ ett utkast vars varianter saknar physicalProperties sorteras ändå (ed5bc697)", async () => {
+    const p = produkt({ visible: false });
+    for (const v of (p.variantsInfo as { variants: Obj[] }).variants) delete v.physicalProperties;
+    const produkter = { "prod-1": p };
+    const w = fejkWix(produkter);
+    const svar = await korValordning(["prod-1"], deps(w), { apply: true });
+    expect(svar.ok).toBe(true);
+    expect(svar.utfall[0].status).toBe("sorterad");
+    expect(produkter["prod-1"].visible).toBe(false);
+    expect(((produkter["prod-1"].variantsInfo as { variants: Obj[] }).variants[0]).physicalProperties).toEqual({});
   });
 
   it("en sida som redan står rätt skrivs inte", async () => {
@@ -321,6 +334,24 @@ describe("valordning — kontrollen", () => {
     const axlar = (fore.options as Obj[]).map(planeraAxel);
     const efter = { ...structuredClone(fore), revision: "8", entityEventSequence: "45", updatedDate: "2026-12-09T21:30:37Z" };
     expect(kontrollera({ produkt: fore, lager: [] }, { produkt: efter, lager: [] }, axlar).join(" ")).not.toMatch(/produktens/);
+  });
+
+  it("☠️ ett saknat physicalProperties som blir tomt är ingen skillnad — men ett ändrat innehåll är det (utkastet ed5bc697)", () => {
+    const fore = produkt();
+    for (const v of (fore.variantsInfo as { variants: Obj[] }).variants) delete v.physicalProperties;
+    // Ingen planerad ordning: här prövas bara variantens fält.
+    const axlar: ReturnType<typeof planeraAxel>[] = [];
+    const efter = structuredClone(fore);
+    for (const v of (efter.variantsInfo as { variants: Obj[] }).variants) v.physicalProperties = {};
+    expect(kontrollera({ produkt: fore, lager: [] }, { produkt: efter, lager: [] }, axlar)).toEqual([]);
+    ((efter.variantsInfo as { variants: Obj[] }).variants[0]).physicalProperties = { weight: 2 };
+    expect(kontrollera({ produkt: fore, lager: [] }, { produkt: efter, lager: [] }, axlar)).toEqual(["variant v1: physicalProperties ändrades"]);
+    // Och ett innehåll som försvinner fälls också.
+    const med = produkt();
+    ((med.variantsInfo as { variants: Obj[] }).variants[0]).physicalProperties = { weight: 2 };
+    const utan = structuredClone(med);
+    delete ((utan.variantsInfo as { variants: Obj[] }).variants[0]).physicalProperties;
+    expect(kontrollera({ produkt: med, lager: [] }, { produkt: utan, lager: [] }, axlar)).toEqual(["variant v1: physicalProperties ändrades"]);
   });
 
   it("ett ändrat namn, en ändrad beskrivning eller en ny bild på produkten fälls", () => {
