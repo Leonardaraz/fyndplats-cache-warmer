@@ -1,0 +1,37 @@
+{
+  "eb071a73": {
+    "productId": "eb071a73-843d-4b9d-9efc-9e26b389f190",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "b646aac6": {
+    "productId": "b646aac6-17d4-4245-9ea4-91213c1b58f7",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-yvdv57",
+        "betyg": 5,
+        "datum": "2026-10-25",
+        "foton": 0,
+        "text": "Perfekt, meine Schweine sind begeistert, super Stabil."
+      }
+    ]
+  },
+  "f4e8b5db": {
+    "productId": "f4e8b5db-9e49-4e09-b0f6-f262a3476895",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
