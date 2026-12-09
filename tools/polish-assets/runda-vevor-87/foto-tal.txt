@@ -1,0 +1,10 @@
+713cab77 76 mellan nivåerna i bildtext
+713cab77 70 last vid förflyttning i bildtext
+713cab77 330 plåtmått halv i bildtext
+713cab77 457 plåtmått halv i bildtext
+713cab77 229 plåtmått kvarts i bildtext
+8547faba 175 muggpress grader i bildtext
+8547faba 50 sekunder och vattentemperatur i bildtext
+8547faba 150 ugn grader i bildtext
+8547faba 200 ugn grader i bildtext
+8547faba 5 ugn minuter i bildtext

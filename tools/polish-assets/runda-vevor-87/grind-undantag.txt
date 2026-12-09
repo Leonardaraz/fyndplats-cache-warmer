@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py källan är VEVOR:s svenska utkast: ingen tysk totalmåttrad med axelord att bygga ett facit ur; måtten ges som i källans Storlek-rader (bakplåtsställets 435 × 390 × 970 mm, muggens Ø 70 × 194 mm och chokladsmältarens 350 × 230 × 155 mm)
