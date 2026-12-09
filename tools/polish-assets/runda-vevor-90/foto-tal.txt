@@ -1,0 +1,26 @@
+1ef8248a 304 rostfritt stål 304 för oljekopp, pressstav och presskammare i källans bild
+34fdb24c 86 stativhöjd 860 mm i källans ritning (860 mm = 86 cm)
+34fdb24c 137 stativhöjd 1370 mm i källans ritning (1370 mm = 137 cm)
+34fdb24c 860 stativets lägsta höjd 860 mm i källans ritning
+34fdb24c 1370 stativets högsta höjd 1370 mm i källans ritning
+34fdb24c 2,5 vattenslang 2,5 m i källans innehållsbild
+34fdb24c 240 maskinens djup 240 mm i källans ritning
+34fdb24c 266 maskinens höjd 266 mm i källans ritning
+34fdb24c 288 maskinens längd 288 mm i källans ritning
+34fdb24c 3,6 vikt 3,6 kg i källans ritning
+34fdb24c 540 stativets fotavtryck 540 × 540 mm i källans ritning
+76f7f87c 1 1 manual i källans innehållsbild
+87147b40 12 12 väggkrokar i källans innehållslista
+87147b40 24 24 skruvar och 24 plastpluggar i källans innehållslista
+956be2ea 60 skenornas höjd 60 cm i källans ritning
+956be2ea 12,2 kontrollboxens mått 12,2 × 12,2 cm i källans ritning
+f1905642 1 1 skruvmejsel och 1 manual i källans innehållsbild
+f1905642 6 skruvgänga M6 i källans innehållsbild
+f1905642 14 skruvlängd 14 mm för försänkta skruvar M6 i källans innehållsbild
+f1905642 18 diameter 18 mm för massiva runda stödstänger i källans ritning
+f1905642 20 20 hyllplan i källans innehållsbild
+f1905642 22 bredd och djup 22 cm = 220 mm i källans spec
+f1905642 25 skruvlängd 25 mm för skruvar M6 i källans innehållsbild
+f1905642 40 40 skruvar M6 × 25 i källans innehållsbild
+f1905642 80 80 stödstänger och 80 försänkta skruvar i källans innehållsbild
+f1905642 4,3 hyllplan i dubbla lager, 4,3 mm i källans ritning

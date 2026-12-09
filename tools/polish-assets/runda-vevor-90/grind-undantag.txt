@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py källan är VEVOR:s svenska utkast: ingen tysk totalmåttrad med axelord att bygga ett facit ur; måtten ges som i källans Produktmått- och Artikelmått-rader och i måttritningarna (glascylindern diameter 65 mm och 350 mm hög, akrylkolumnen 220 × 220 × 500 mm, skummaskinen 288 × 240 × 266 mm ur ritningen, rutnätspanelen 610 × 11 × 1828 mm, oljepressen 500 × 210 × 290 mm, hönsluckans dörr 30 × 30 cm ur ritningen, ogräsduken 2 × 50 m)
