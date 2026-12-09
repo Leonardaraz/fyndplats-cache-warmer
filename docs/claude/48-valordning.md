@@ -77,6 +77,11 @@ per körning, en i taget.
   kostnad, synlighet, bild, valen som mängd) och lagrets poster med revision.
   Den enda tillåtna skillnaden är valens ordning, och den ska vara exakt den
   planerade. Minsta avvikelse stoppar körningen, och resten listas som ej nådda.
+- Första skarpa skrivningen (kakelskäraren `ce4a4e15`, 2026-12-09 21:30 UTC)
+  stoppades av kontrollen på `entityEventSequence`: en räknare som Wix räknar
+  upp vid varje skrivning, som revisionen (44 → 45). Allt annat var lika, och
+  ordningen var den planerade. Fältet står nu bredvid `revision` och
+  `updatedDate` bland det som får ändras.
 - ☠️ Aldrig i ett synkfönster: Aosoms :12–:29 var tredje timme och
   VEVOR-synkens minut 45–57. Prövas före varje skrivning.
 - Svaret bär produktens namn och valens namn, aldrig SKU, kostnad eller

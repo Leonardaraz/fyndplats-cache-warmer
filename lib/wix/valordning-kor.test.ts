@@ -133,6 +133,8 @@ function fejkWix(produkter: Record<string, Obj>, b: Beteende = {}) {
       if (b.rorLager) (lager[id][0] as Obj).revision = "4";
       p.revision = String(Number(p.revision) + 1);
       p.updatedDate = "2026-12-09T20:00:00Z";
+      // Wix räknar upp händelseräknaren vid varje skrivning (mätt 2026-12-09).
+      p.entityEventSequence = String(Number(p.entityEventSequence ?? "44") + 1);
       return { product: structuredClone(p) };
     }
     throw new Error(`oväntat anrop ${metod} ${sokvag}`);
@@ -312,6 +314,13 @@ describe("valordning — kontrollen", () => {
     // En annan ordning än den planerade fälls.
     (efter.options as Obj[])[1] = { ...(efter.options as Obj[])[1], choicesSettings: { choices: [val[2], val[1], val[0]] } };
     expect(kontrollera({ produkt: fore, lager: [] }, { produkt: efter, lager: [] }, axlar).join(" ")).toMatch(/fel ordning/);
+  });
+
+  it("revisionen, tidsstämpeln och händelseräknaren får gå fram", () => {
+    const fore: Obj = { ...produkt(), entityEventSequence: "44", updatedDate: "2026-12-09T20:00:00Z" };
+    const axlar = (fore.options as Obj[]).map(planeraAxel);
+    const efter = { ...structuredClone(fore), revision: "8", entityEventSequence: "45", updatedDate: "2026-12-09T21:30:37Z" };
+    expect(kontrollera({ produkt: fore, lager: [] }, { produkt: efter, lager: [] }, axlar).join(" ")).not.toMatch(/produktens/);
   });
 
   it("ett ändrat namn, en ändrad beskrivning eller en ny bild på produkten fälls", () => {

@@ -25,7 +25,7 @@
 //
 // ☠️ KONTROLLEN EFTER ÄR HELA PRODUKTEN. Efter skrivningen läses produkten och
 // lagret om, och allt jämförs med läget före: varje fält på produkten utom
-// revisionen och tidsstämpeln, varje option och varje val (på val-id, med
+// revisionen, tidsstämpeln och Wix händelseräknare, varje option och varje val (på val-id, med
 // kopplade bilder), varje variant (id, SKU, pris, kostnad, synlighet, bild och
 // valen som en mängd), och lagrets poster med revision. Den enda tillåtna
 // skillnaden är valens ordning, och den ska vara exakt den planerade. Minsta
@@ -191,7 +191,13 @@ export function omsorteradeOptioner(p: Obj, axlar: ValordningAxel[]): Obj[] {
 
 // ── Kontrollen efter ─────────────────────────────────────────────────────
 
-const UTANFOR_KONTROLLEN = new Set(["revision", "updatedDate", "options", "variantsInfo"]);
+/**
+ * Fälten på produkten som får ändras av en skrivning. `revision`,
+ * `updatedDate` och `entityEventSequence` räknas upp av Wix vid varje
+ * skrivning (det sista mätt 2026-12-09 på kakelskäraren ce4a4e15: 44 → 45,
+ * allt annat lika). Optionerna och varianterna kontrolleras för sig nedan.
+ */
+const UTANFOR_KONTROLLEN = new Set(["revision", "updatedDate", "entityEventSequence", "options", "variantsInfo"]);
 
 /** Valen i en variant som en mängd: ordningen läggs om med flit (färgen först). */
 function variantensVal(v: Obj): string[] {
