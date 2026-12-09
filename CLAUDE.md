@@ -1471,6 +1471,26 @@ Proven: `lib/delivery-status.test.ts` (10327, 10309, DPD, 10161, 10299,
 påminnelsen och larmet med falsk klocka, svensk dag mot avikön, mallens
 texter), `lib/ae-track.test.ts` (DPD i AliExpress-källan och på /sparning).
 
+## Ej uthämtade paket: 199 kr plus faktisk returfrakt (Leonard 2026-12-08)
+
+Ett paket som inte hämtas ut, eller inte tas emot vid hemleverans, går i retur
+och köpet räknas som hävt. Kunden får tillbaka det hen betalat, minus den
+faktiska returfrakten och en hanteringsavgift på 199 kr (förut "upp till
+160 kr" i en administrativ avgift). Har kunden meddelat att hen ångrar köpet
+innan dess dras bara returfrakten av, aldrig hanteringsavgiften:
+Konsumentverket säger att ett företag vid ångerrätt inte får ta ut
+administrativa avgifter eller hantering, bara returfrakt som stått i villkoren.
+Utan ånger är kunden troligen betalningsskyldig för en avgift som stod i
+köpvillkoren före köpet, och rimligheten prövas från fall till fall. Kom
+paketet för sent från oss tas inget ut. Avgiften dras från återbetalningen,
+så kunden betalar aldrig mer än köpet. Gäller beställningar efter ändringen.
+
+Texterna står på ett ställe, `EJ_UTHAMTAT_*` i `lib/retur-policy.ts`, och
+används av köpvillkoren (sammanfattningen och punkt 6), Vanliga frågor och
+Spåra paket (`lib/ej-uthamtat.test.ts`). ☠️ "Avgiften gäller inte om du har
+ångrat köpet" på /sparning lästes i en annan chatt som att returen är gratis
+vid ånger. Den nya texten säger uttryckligen att returfrakten dras av även då.
+
 ## Avikön: transportörens avier till kunden (2026-12-01)
 
 Leonard 2026-12-01: avier som kommer till info@fyndplats.com, för att VEVOR

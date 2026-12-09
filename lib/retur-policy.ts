@@ -301,3 +301,21 @@ export const TIMELINE: { range: string; label: string }[] = [
   { range: STATUTORY.range, label: STATUTORY.label },
   { range: VOLUNTARY.range, label: VOLUNTARY.label },
 ];
+
+// ── Ej uthämtade paket (Leonard 2026-12-08: "hanteringsavgift 199 kr plus faktisk
+// returfrakt") ─────────────────────────────────────────────────────────────────
+// Ett paket som inte hämtas ut, eller inte tas emot, går i retur och köpet räknas
+// som hävt. Står avgiften i köpvillkoren före köpet är kunden troligen
+// betalningsskyldig (Konsumentverket, "Vad händer om man inte hämtat ut sitt
+// paket?"). Har kunden meddelat att hen ångrar köpet gäller ångerrätten: då får
+// bara returfrakten dras av, aldrig en hanterings- eller administrativ avgift
+// (Konsumentverket, "Får företaget ta ut en hanteringsavgift …"). Avgiften dras
+// från återbetalningen, så kunden betalar aldrig mer än köpet. Samma text på
+// köpvillkoren, Vanliga frågor och Spåra paket.
+export const EJ_UTHAMTAT_AVGIFT_KR = 199;
+
+export const EJ_UTHAMTAT_SVAR =
+  `Paket som inte hämtas ut inom utlämningstiden, eller inte tas emot vid leverans, går i retur och köpet räknas som hävt. Vi betalar då tillbaka det du betalat, minus den faktiska returfrakten och en hanteringsavgift på ${EJ_UTHAMTAT_AVGIFT_KR} kr. Har du meddelat att du ångrar köpet innan dess drar vi bara av returfrakten, utan hanteringsavgift. Hör av dig direkt om du har fått förhinder.`;
+
+export const EJ_UTHAMTAT_KORT =
+  `Hämtas paketet inte ut drar vi av den faktiska returfrakten och en hanteringsavgift på ${EJ_UTHAMTAT_AVGIFT_KR} kr. Har du ångrat köpet dras bara returfrakten av.`;

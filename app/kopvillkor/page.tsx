@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { TOTAL_SUMMARY, TOTAL_SHORT, RETURLAGER, RETURADRESS_NAR } from "../../lib/retur-policy";
+import { TOTAL_SUMMARY, TOTAL_SHORT, RETURLAGER, RETURADRESS_NAR, EJ_UTHAMTAT_AVGIFT_KR, EJ_UTHAMTAT_KORT } from "../../lib/retur-policy";
 import { SKRYMMANDE_RETURKOSTNAD } from "../../lib/retur-frakt";
 import { delaIStycken } from "../../lib/stycken";
 import { jsonLdString } from "../../lib/seo";
@@ -82,7 +82,7 @@ const KORTHET: { rubrik: string; text: React.ReactNode; punkt: string }[] = [
   },
   {
     rubrik: "Ej uthämtade paket",
-    text: "En administrativ avgift på upp till 160 kr kan tas ut, men inte om du har meddelat att du ångrar köpet.",
+    text: EJ_UTHAMTAT_KORT,
     punkt: "ej-uthamtade",
   },
 ];
@@ -198,7 +198,8 @@ export default function Kopvillkor() {
             <p>Du kan häva direkt om vi meddelar att vi inte kan leverera, om du före köpet sagt till oss att leverans senast en viss dag var avgörande, eller om förseningen annars har väsentlig betydelse för dig. Har du inte fått varan inom <strong>30 dagar</strong> från beställningen kan du alltid häva utan att först ge oss extra tid. Vid hävning får du tillbaka hela beloppet, inklusive frakt. Du kan också använda ångerrätten redan innan varan levererats. Kontakta oss på <a href="mailto:info@fyndplats.com">info@fyndplats.com</a>.</p>
 
             <h2 id="ej-uthamtade" className={s.anker}>6. Ej uthämtade paket</h2>
-            <p>Du ansvarar för att hämta ut ditt paket inom angiven tid (normalt 7–14 dagar hos ombud). Om paketet inte hämtas ut och returneras till oss förbehåller vi oss rätten att ta ut en administrativ avgift på upp till <strong>160 kr</strong> för att täcka leverantörens kostnader för hantering och returfrakt. Avgiften gäller dock <strong>inte</strong> om du har meddelat att du ångrar köpet (se punkt 7) – då hanteras paketet som en retur enligt din ångerrätt.</p>
+            <p>Du ansvarar för att hämta ut ditt paket inom angiven tid (normalt 7–14 dagar hos ombud) och för att ta emot det vid hemleverans. Hämtas paketet inte ut, eller tas det inte emot, går det i retur till leverantörens lager och köpet räknas som hävt. Vi betalar då tillbaka det du betalat, minus den <strong>faktiska returfrakten</strong> (det fraktbolaget tar för att skicka tillbaka paketet) och en <strong>hanteringsavgift på {EJ_UTHAMTAT_AVGIFT_KR} kr</strong>. Vi visar gärna vad returfrakten kostade.</p>
+            <p>Har du meddelat att du ångrar köpet (se punkt 7) innan paketet gick i retur gäller ångerrätten: då drar vi bara av returfrakten och tar <strong>ingen</strong> hanteringsavgift. Kom paketet för sent från oss, eller berodde det på oss att det inte gick att hämta ut, tar vi inte ut något.</p>
 
             <h2 id="angerratt" className={s.anker}>7. Ångerrätt och öppet köp</h2>
             <p>{TOTAL_SUMMARY}</p>
