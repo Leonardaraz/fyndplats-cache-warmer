@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py källan är VEVOR:s svenska utkast: ingen tysk totalmåttrad med axelord att bygga ett facit ur; måtten ges som i källans spec-rader utan axelord (plattorna 295 × 230 × 15 mm, golvplattorna 513 × 513 × 5 mm, kabelsaxen 245 × 105 × 28 mm) och lacrossenätets mått med axelorden B × H × D som i källans Produktmått-rad; gängsatsen och kråkfotsnycklarna har inga måttrader

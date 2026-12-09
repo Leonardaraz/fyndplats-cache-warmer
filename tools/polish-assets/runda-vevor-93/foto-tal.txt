@@ -1,0 +1,32 @@
+4fa81338 3 storleken eller delningen står stämplad på gängsnitten i bilden och i källans storlekslista
+4fa81338 4 storleken eller delningen står stämplad på gängsnitten i bilden och i källans storlekslista
+4fa81338 5 storleken eller delningen står stämplad på gängsnitten i bilden och i källans storlekslista
+4fa81338 6 storleken eller delningen står stämplad på gängsnitten i bilden och i källans storlekslista
+4fa81338 7 storleken eller delningen står stämplad på gängsnitten i bilden och i källans storlekslista
+4fa81338 8 storleken eller delningen står stämplad på gängsnitten i bilden och i källans storlekslista
+4fa81338 10 storleken eller delningen står stämplad på gängsnitten i bilden och i källans storlekslista
+4fa81338 12 storleken eller delningen står stämplad på gängsnitten i bilden och i källans storlekslista
+4fa81338 27 storleken eller delningen står stämplad på gängsnitten i bilden och i källans storlekslista
+4fa81338 0,5 storleken eller delningen står stämplad på gängsnitten i bilden och i källans storlekslista
+4fa81338 0,6 storleken eller delningen står stämplad på gängsnitten i bilden och i källans storlekslista
+4fa81338 0,7 storleken eller delningen står stämplad på gängsnitten i bilden och i källans storlekslista
+4fa81338 0,8 storleken eller delningen står stämplad på gängsnitten i bilden och i källans storlekslista
+4fa81338 0,9 storleken eller delningen står stämplad på gängsnitten i bilden och i källans storlekslista
+4fa81338 1,0 storleken eller delningen står stämplad på gängsnitten i bilden och i källans storlekslista
+4fa81338 1,5 storleken eller delningen står stämplad på gängsnitten i bilden och i källans storlekslista
+4fa81338 0,75 storleken eller delningen står stämplad på gängsnitten i bilden och i källans storlekslista
+4fa81338 1,25 storleken eller delningen står stämplad på gängsnitten i bilden och i källans storlekslista
+4fa81338 1,75 storleken eller delningen står stämplad på gängsnitten i bilden och i källans storlekslista
+4fa81338 2 dubbel poleringsprocess står i källans punkt
+67436f86 4,5 4,5 kg står präglat på plattan i bilden (4.5 KG) och i källans punkt
+67436f86 4 fyra sidospår räknade i bilden: två spår på var sida av plattan
+f3ef0924 8000 maxlasten 8000 kg/m² står i källans punkt (avläsningen)
+251fc174 7000 två snören på 7000 mm står i källans punkt och titel (avläsningen)
+251fc174 2 två snören ingår enligt källans punkt och syns i bilden på position 3 och 6
+251fc174 4 förstärkta kanter på fyra sidor står i källans punkt (avläsningen)
+34345254 21 storleken är stämplad på nyckeln och märkt i lådan i bilden; 21 nycklar står i titeln och räknas i lådans fack
+34345254 24 storleken är stämplad på nyckeln och märkt i lådan i bilden; 21 nycklar står i titeln och räknas i lådans fack
+34345254 26 storleken är stämplad på nyckeln och märkt i lådan i bilden; 21 nycklar står i titeln och räknas i lådans fack
+34345254 27 storleken är stämplad på nyckeln och märkt i lådan i bilden; 21 nycklar står i titeln och räknas i lådans fack
+34345254 30 storleken är stämplad på nyckeln och märkt i lådan i bilden; 21 nycklar står i titeln och räknas i lådans fack
+34345254 32 storleken är stämplad på nyckeln och märkt i lådan i bilden; 21 nycklar står i titeln och räknas i lådans fack
