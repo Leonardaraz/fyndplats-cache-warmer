@@ -1,0 +1,51 @@
+b297c0ae 68 viktkapacitet 150 lb i källans spec (150 lb × 0,4536 = 68,0 kg, avrundat nedåt)
+b297c0ae 140 bredd 1400 mm i källans spec (55,1 tum)
+b297c0ae 40 djup 400 mm i källans spec (15,8 tum)
+b297c0ae 50 höjd 500 mm i källans spec (19,7 tum)
+b297c0ae 16 benhöjd 160 mm i källans spec (6,3 tum)
+b297c0ae 44,4 skåpets inre bredd 444 mm i källans spec (17,5 tum)
+b297c0ae 38,6 skåpets inre djup 386 mm i källans spec (15,2 tum)
+b297c0ae 28,8 skåpets inre höjd 288 mm i källans spec (11,3 tum)
+b297c0ae 6,4 mittfackets hylla 0–64 mm i källans punkter
+388f37a9 105 djup 105 mm i måttritningen (4,13 tum)
+388f37a9 273 bredd och djup 273 mm i måttritningen och källans spec
+388f37a9 245 utskärning 245 mm i källans spec (9,65 tum)
+388f37a9 1 mallen, kroken och manualen i ritningens tillbehörslista (1 x Mounting Hole Template, 1 x Grille Removal Tool, 1 x User Manual)
+388f37a9 2 två högtalare enligt Antal i källans spec
+bc8b31a7 132 bredd 1320 mm i måttritningen (51,8 tum)
+bc8b31a7 92 djup 920 mm i måttritningen (36,2 tum)
+bc8b31a7 215 höjd 2150 mm i måttritningen (84,7 tum)
+bc8b31a7 136 paketets längd 1360 mm i källans spec (53,5 tum; samma rad ger 640 × 220 mm, ritningens produkt är 2150 mm hög)
+bc8b31a7 64 paketets bredd 640 mm i källans spec (25,2 tum)
+bc8b31a7 22 paketets höjd 220 mm i källans spec (8,7 tum)
+bc8b31a7 57 nettovikt 57 kg i källans spec och ritningen (125,7 lb); punkterna säger 56 kg, det tyngre gäller
+bc8b31a7 2 fotremmar (2 x Ankle Straps) i ritningens tillbehörslista och på bilden; punkterna säger en
+bc8b31a7 6 stora och 6 små skivlås (6 x Large Barbell Plate Clips, 6 x Small Barbell Plate Clips) i ritningens tillbehörslista
+bc8b31a7 12 skivlås totalt: 6 stora och 6 små i ritningens tillbehörslista
+a0ddb5c8 4 svänghjul i källans punkter (fyra svänghjul av PP och PVC)
+a0ddb5c8 43,5 korgens bredd och djup i måttritningen (källans spec säger 43, det större yttermåttet gäller)
+e6bce405 52 bredd 520 mm i källans spec och ritningen (20,4 tum)
+e6bce405 41 höjd 410 mm i källans spec och ritningen (16,1 tum; punkterna säger 41,5, namnet och ritningen 410 mm)
+e6bce405 23,4 fackets bredd 234 mm i källans spec (9,2 tum)
+e6bce405 28,2 fackets djup 282 mm i källans spec (11,1 tum)
+e6bce405 5,5 fackets höjd 55 mm i källans spec (2,2 tum)
+e6bce405 15 stödens tjocklek 15 mm i ritningen (0,6 tum)
+e6bce405 9 skiljeväggarnas tjocklek 9 mm i ritningen (0,35 tum)
+e6bce405 5 bakstyckets tjocklek 5 mm i ritningen (0,2 tum)
+e6bce405 12,3 vikt 12,3 kg i ritningen (27,11 lb)
+66b5b387 21,8 bredd 218 mm i källans spec och ritningen (8,6 tum)
+66b5b387 11,8 djup 118 mm i källans spec och ritningen (4,6 tum)
+66b5b387 20,5 höjd 205 mm i källans spec och ritningen (8,1 tum)
+66b5b387 16,8 lådans bredd 168 mm i källans spec och ritningen (6,61 tum)
+66b5b387 9,6 lådans djup 96 mm i källans spec och ritningen (3,78 tum)
+66b5b387 2,2 lådans höjd 22 mm i källans spec och ritningen (0,87 tum); vikten 2,2 kg i punkterna (spec säger 2,1, det tyngre gäller)
+66b5b387 1 last 1 kg per låda i punkterna och ritningen (2,2 lb/1 kg)
+2f91c628 51 bredd 510 mm i källans spec och ritningen (20,1 tum)
+2f91c628 46 djup 460 mm i källans spec och ritningen (18,1 tum)
+2f91c628 70 höjd 700 mm i källans spec och ritningen (27,6 tum)
+2f91c628 136 last 300 lb i ritningen och bildtexten (300 lb × 0,4536 = 136,1 kg, avrundat nedåt); källans text säger 226,8 kg, den lägre lasten gäller
+2f91c628 19 rackbredd 19 tum (Width: 19") i bildtext
+2f91c628 45 invändigt djup upp till 45 cm i källans punkter
+2f91c628 40 skruvar M5 × 10 i källans punkter
+2f91c628 12 korgmuttrar M6 × 12 i källans punkter; 12U i spec
+2f91c628 4 hjul i källans punkter

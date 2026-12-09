@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py källan är VEVOR:s svenska utkast: ingen tysk totalmåttrad med axelord att bygga ett facit ur; måtten ges som i källans Produktstorlek- och Produktmått-rader och i måttritningarna (TV-bänken 1400 × 400 × 500 mm, takhögtalaren 273 × 273 × 105 mm, hävstångsgymmet 1320 × 920 × 2150 mm ur ritningen medan källans spec-rad 1360 × 640 × 220 mm är kartongen och skrivs som Paketmått, tvättkorgen 43,5 × 43,5 × 61,5 cm, sorteringsfacket 520 × 305 × 410 mm, verktygslådan 218 × 118 × 205 mm och rackstativet 510 × 460 × 700 mm)
