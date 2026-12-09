@@ -1,1 +1,2 @@
 c549556c 207 omräkning av källans maxtryck 3000 PSI till bar
+ef22000a 10,5 källans punkt anger hålet som 0,41 tum / 10,5 mm, och en kunds recension anger hålets diameter 0,41 tum
