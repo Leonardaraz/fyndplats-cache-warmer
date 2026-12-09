@@ -1,0 +1,7 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i den tyska källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+ca571d9e 89,7 hyllplanets bredd står på måttbilden (feedposition 3)
+ca571d9e 36,2 hyllplanets djup står på måttbilden (feedposition 3)
+ca571d9e 45 dörrens bredd står på måttbilden (feedposition 3)
+ca571d9e 81,5 dörrens höjd står på måttbilden (feedposition 3)
+ca571d9e 1 ett löst hyllplan syns på måttbilden (feedposition 3) och på feedposition 9
