@@ -1,0 +1,53 @@
+{
+  "63b9fa2c": {
+    "productId": "63b9fa2c-235f-48c8-8020-3e4b96c9526a",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-crzwr5",
+        "betyg": 4,
+        "datum": "2026-09-11",
+        "foton": 2,
+        "text": "Envío puntual. Buen rebote. No es como el de la foto, es como el de diez kilos y me ha fastidiado el anclaje que le iba a hacer. le quito una estrella."
+      }
+    ]
+  },
+  "9fd28772": {
+    "productId": "9fd28772-fc77-44da-a9f8-357b0202feb7",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": [
+      {
+        "id": "gen-td0vmy",
+        "betyg": 4,
+        "datum": "2026-10-04",
+        "foton": 0,
+        "text": "Achat fin septembre 2026. Les premiers essais sont concluants. Cela paraît solide. Le 4 marches est un minimum pour atteindre le haut d'un carport par exemple."
+      }
+    ]
+  },
+  "90cba4ff": {
+    "productId": "90cba4ff-137c-4944-9da8-3d4d6c05450d",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-t6bg6z",
+        "betyg": 5,
+        "datum": "2026-04-25",
+        "foton": 0,
+        "text": "Boa relação preço qualidade,o envio foi rápido e foi bem embalado. A caixa para guardar dá jeito para manter tudo organizado e arrumado."
+      }
+    ]
+  }
+}
