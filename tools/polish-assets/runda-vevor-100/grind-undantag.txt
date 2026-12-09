@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py källan har ingen totalmåttrad med axelord att bygga ett facit ur: städets mått står som egna rader (längd, bredd, höjd), stegens mått står som siffror utan axelord (utfälld 496 × 916 × 1450 mm och hopfälld 1622 × 496 × 96 mm i källans ordning) och hylsornas mått är diametrar

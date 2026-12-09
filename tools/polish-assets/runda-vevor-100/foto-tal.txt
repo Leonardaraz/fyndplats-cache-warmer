@@ -1,0 +1,9 @@
+# <id8> <tal> <skäl> — se gate.py
+90cba4ff 65 avläsningens punkt listar hylsornas storlekar (65/67, 68, 73, 74/76, 75/77, 76, 80, 80–82, 90, 93, 100 mm); den minsta diametern är 65 mm och skrivs som start på intervallet
+90cba4ff 100 avläsningens punkt listar hylsornas storlekar; den största diametern är 100 mm och skrivs som slut på intervallet
+9fd28772 1 avläsningens punkt anger stålrör med tjockleken 1 mm (varmvalsat stål med pulverlack)
+9fd28772 96 avläsningens punkt anger hopfälld tjocklek 9,6 cm och specifikationen 95 mm: det större värdet för ett yttermått skrivs, 96 mm
+9fd28772 150 avläsningens punkt anger lastkapaciteten 150 kg; Wix-texten anger 275 kg och specifikationen 272 kg (max statiskt stöd): det lägsta värdet för en last skrivs, 150 kg
+9fd28772 496 avläsningens punkt anger bredden 49,6 cm (utfälld) och 49,6 cm (hopfälld), specifikationen 465 mm: det större värdet för ett yttermått skrivs, 496 mm
+9fd28772 916 avläsningens punkt anger djupet 91,6 cm och specifikationen 910 mm: det större värdet för ett yttermått skrivs, 916 mm
+9fd28772 1622 avläsningens punkt anger hopfälld längd 162,2 cm och specifikationen 1580 mm: det större värdet för ett yttermått skrivs, 1622 mm
