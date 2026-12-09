@@ -61,11 +61,14 @@ function kallaFor(
   const kalla = leverantorskallaFor(mapping);
   let artikelnummer = kalla.artikelnummer;
   let varning: string | undefined;
-  const huvudartikel =
-    rad && (kalla.leverantor === "aosom" || kalla.leverantor === "vevor") ? kalla.artikelnummer : undefined;
+  // Sidans huvudartikel, bara på en orderrad hos en leverantör med en artikel
+  // per variant. Sätts i grenarna nedan: ett `?:` på leverantören fäller
+  // leverantörsgrinden (lib/store/leverantorsval-grind.test.ts, R1).
+  let huvudartikel: string | undefined;
   // En sammanslagen Aosom-sida bär en artikel per färg. Orderradens variant
   // avgör vilken; går den inte att avgöra sägs det, i stället för att gissa.
   if (rad && kalla.leverantor === "aosom") {
+    huvudartikel = kalla.artikelnummer;
     const svar = aosomArtikelForTask({ wixVariantId: rad.variantId, sku: rad.sku, variantChoices: {} }, mapping);
     if ("artikel" in svar) artikelnummer = svar.artikel;
     else varning = `Kontrollera färgen hos Aosom: ${svar.skal}. Numret nedan är sidans huvudartikel.`;
@@ -74,6 +77,7 @@ function kallaFor(
   // förpackning eller färg. Order 10383 (2026-12-07): kunden köpte 4 st
   // H71 x B20 tum, och knappen öppnade huvudartikeln, 1 st H60 x B15 tum.
   if (rad && kalla.leverantor === "vevor") {
+    huvudartikel = kalla.artikelnummer;
     const svar = artikelForTask({ wixVariantId: rad.variantId, sku: rad.sku, variantChoices: {} }, mapping, VEVOR_ID_PREFIX);
     if ("artikel" in svar) artikelnummer = svar.artikel;
     else varning = `Kontrollera varianten hos VEVOR: ${svar.skal}. Länken nedan är sidans huvudartikel.`;

@@ -324,3 +324,8 @@ underrubrik.
   - Strömbrytaren och första påslaget
   - ☠️ Kön stod still 12–14/11: skyddsräcket räknade spärrens avslag (2026-11-14)
   - Pristaket: inget fynd över 2 000 kr (`lib/auction/pristak.ts`, 2026-11-18)
+- `48-valordning.md`: Valens ordning: storlekar och antal från minst till störst (2026-12-09)
+  - Regeln (`lib/wix/val-ordning.ts`)
+  - Sammanslagningarna
+  - Befintliga sidor: `valordning.yml` (`lib/wix/valordning-kor.ts`)
+  - Inte gjort

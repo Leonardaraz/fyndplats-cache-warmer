@@ -827,6 +827,19 @@ describe("sammanslagning — storlek", () => {
     ]);
   });
 
+  it("☠️ valen läggs minst först, också när givaren är den mindre storleken (Leonard 2026-12-09)", async () => {
+    const { deps, rader, w } = miljo();
+    const svar = await korSammanslagning({ ...STORLEK, storlekBehall: "110 × 85 cm", storlekUtkast: "90 × 70 cm" }, deps, { apply: true });
+    expect(svar.ok).toBe(true);
+    expect(svar.plan.varden.Storlek).toEqual(["90 × 70 cm", "110 × 85 cm"]);
+    expect(valPa(w).map((c) => c.name)).toEqual(["90 × 70 cm", "110 × 85 cm"]);
+    // Varianterna och mappningen följer artiklarna, inte valens ordning.
+    expect(rader.get("sida")!.variants.map((v) => [v.supplierVariantId, v.choices])).toEqual([
+      ["A-1", { Storlek: "110 × 85 cm" }],
+      ["G-7", { Storlek: "90 × 70 cm" }],
+    ]);
+  });
+
   it("varnar alltid att måtten i texten bara gäller en storlek, och tar tankstreck", async () => {
     const { deps } = miljo();
     const svar = await korSammanslagning({ ...STORLEK, storlekUtkast: "120–160 cm" }, deps);
@@ -1148,6 +1161,25 @@ describe("sammanslagning — färg och storlek på samma sida", () => {
     expect(axelVal(w, "Storlek").map((c) => c.name)).toEqual(["90 cm", "110 cm"]);
     expect(platsPa(varianterPa(w).at(-1)!)).toEqual({ Färg: "Grå", Storlek: "110 cm" });
     expect(rader.get("sida")!.variants.at(-1)).toMatchObject({ supplierVariantId: "J-9", choices: { Färg: "Grå", Storlek: "110 cm" } });
+  });
+
+  it("☠️ en ny storlek som är mindre än sidans läggs först, inte sist (`utoka`)", async () => {
+    const { deps, w } = fyra();
+    await korSammanslagning(PAR, deps, { apply: true });
+    await korSammanslagning({ ...NY_STORLEK, storlekUtkast: "70 cm" }, deps, { apply: true });
+    expect(axelVal(w, "Storlek").map((c) => c.name)).toEqual(["70 cm", "90 cm"]);
+    const GRA_MITT: SammanslagningInput = { behall: "sida", utkast: "utkast3", fargUtkast: "grå", storlekUtkast: "80 cm" };
+    const plan = (await korSammanslagning(GRA_MITT, deps)).plan;
+    expect(plan.tillstand).toBe("utoka");
+    expect(plan.varden.Storlek).toEqual(["70 cm", "80 cm", "90 cm"]);
+    const fore = axelVal(w, "Storlek").map((c) => [c.name, c.choiceId]);
+    const svar = await korSammanslagning(GRA_MITT, deps, { apply: true });
+    expect(svar.ok).toBe(true);
+    const efter = axelVal(w, "Storlek");
+    expect(efter.map((c) => c.name)).toEqual(["70 cm", "80 cm", "90 cm"]);
+    // De gamla valen behåller sina id.
+    for (const [namn, id] of fore) expect(efter.find((c) => c.name === namn)!.choiceId).toBe(id);
+    expect(platsPa(varianterPa(w).at(-1)!)).toEqual({ Färg: "Grå", Storlek: "80 cm" });
   });
 
   it("☠️ en storlekssida som får färg behåller storlekarnas bilder — sidans färg får ingen", async () => {
