@@ -243,13 +243,27 @@ export const REFUND_BANK_TIME = "2–3 bankdagar";
 export const REFUND_SENTENCE =
   "Vi betalar tillbaka inom 2–3 arbetsdagar efter att vi tagit emot och kontrollerat returen. Pengarna går till ditt ursprungliga betalmedel; hur snabbt de syns på kontot beror sedan på din bank.";
 
+// ── Ej uthämtade paket (Leonard 2026-12-08: "hanteringsavgift 199 kr plus faktisk
+// returfrakt") ─────────────────────────────────────────────────────────────────
+// Ett paket som inte hämtas ut, eller inte tas emot, går i retur och köpet räknas
+// som hävt. Står avgiften i köpvillkoren före köpet är kunden troligen
+// betalningsskyldig (Konsumentverket, "Vad händer om man inte hämtat ut sitt
+// paket?"). Har kunden meddelat att hen ångrar köpet gäller ångerrätten: då får
+// bara returfrakten dras av, aldrig en hanterings- eller administrativ avgift
+// (Konsumentverket, "Får företaget ta ut en hanteringsavgift …"). Avgiften dras
+// från återbetalningen, så kunden betalar aldrig mer än köpet. Samma regel på
+// köpvillkoren, Vanliga frågor, Spåra paket, Returer och Ångra köp (punkten om
+// att ta emot paketet i COMMON), och i Wix-kassans villkor och returpolicy.
+// Står här, före COMMON, för att COMMON använder talet när filen läses in.
+export const EJ_UTHAMTAT_AVGIFT_KR = 199;
+
 /** Gäller båda perioderna. */
 export const COMMON: string[] = [
   `Returfrakten betalas av dig som kund. ${RETURLAGER} Du bokar själv hos valfri transportör som tar emot varans storlek och vikt — vi rekommenderar spårbar leverans så du har bevis på avsändning.`,
   RETURADRESS_NAR,
   "Är varan trasig eller felaktig är det en reklamation, inte en ångran. Då står Fyndplats för returkostnaden.",
   "Vid fel eller transportskada: mejla oss först med ordernummer och foton, och vänta med att skicka tillbaka tills vi hört av oss. Då slipper du lägga ut för en frakt i onödan, och vi kan ofta lösa det snabbare på annat sätt.",
-  "Ta emot paketet även om du redan bestämt dig för att ångra köpet, och anmäl returen till oss. Ett paket som vägras i dörren eller lämnas outhämtat blir dyrare att hantera och tar längre tid innan pengarna är tillbaka hos dig.",
+  `Ta emot paketet även om du redan bestämt dig för att ångra köpet, och anmäl returen till oss. Ett paket som vägras i dörren eller lämnas outhämtat går i retur, och det tar längre tid innan pengarna är tillbaka hos dig. Har du inte meddelat att du ångrar köpet drar vi då av den faktiska returfrakten och en hanteringsavgift på ${EJ_UTHAMTAT_AVGIFT_KR} kr (se köpvillkoren, punkt 6).`,
 ];
 
 /**
@@ -302,18 +316,7 @@ export const TIMELINE: { range: string; label: string }[] = [
   { range: VOLUNTARY.range, label: VOLUNTARY.label },
 ];
 
-// ── Ej uthämtade paket (Leonard 2026-12-08: "hanteringsavgift 199 kr plus faktisk
-// returfrakt") ─────────────────────────────────────────────────────────────────
-// Ett paket som inte hämtas ut, eller inte tas emot, går i retur och köpet räknas
-// som hävt. Står avgiften i köpvillkoren före köpet är kunden troligen
-// betalningsskyldig (Konsumentverket, "Vad händer om man inte hämtat ut sitt
-// paket?"). Har kunden meddelat att hen ångrar köpet gäller ångerrätten: då får
-// bara returfrakten dras av, aldrig en hanterings- eller administrativ avgift
-// (Konsumentverket, "Får företaget ta ut en hanteringsavgift …"). Avgiften dras
-// från återbetalningen, så kunden betalar aldrig mer än köpet. Samma text på
-// köpvillkoren, Vanliga frågor och Spåra paket.
-export const EJ_UTHAMTAT_AVGIFT_KR = 199;
-
+// ── Ej uthämtade paket: texterna (avgiften står ovanför COMMON) ───────────────
 export const EJ_UTHAMTAT_SVAR =
   `Paket som inte hämtas ut inom utlämningstiden, eller inte tas emot vid leverans, går i retur och köpet räknas som hävt. Vi betalar då tillbaka det du betalat, minus den faktiska returfrakten och en hanteringsavgift på ${EJ_UTHAMTAT_AVGIFT_KR} kr. Har du meddelat att du ångrar köpet innan dess drar vi bara av returfrakten, utan hanteringsavgift. Hör av dig direkt om du har fått förhinder.`;
 

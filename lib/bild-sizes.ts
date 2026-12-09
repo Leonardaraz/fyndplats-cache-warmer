@@ -73,6 +73,49 @@ export const KORT_DATOR = 265;
 /** Produktsidans huvudbild på datorn: halva sidan minus 40 px mellanrum och ramen. */
 export const HJALTE_DATOR = 542;
 
+// ☠️ ZOOM OCH SKALNING: DÄR SKA FILEN VARA 1,5–2 GÅNGER RUTAN (2026-12-09).
+//
+// Leonard: "det ser lite suddigare ut på bilderna på datorn, det blir klarare
+// när man klickar". Hans Chrome stod på 90 % zoom. Då är kortets ruta 238,5
+// skärmpixlar, och srcset gav 265-filen: 11 % för bred, alltså just en fil
+// som nästan passar. Exakt bredd går inte att träffa där (en halv pixel blir
+// kvar och bilden skalas ändå om). Mätt på www, kantskärpa i det som ritas,
+// median av åtta kort och sex huvudbilder, 100 % = filen srcset gav:
+//
+//   zoom 90 %, kortet          1,00x 94 %  1,61x 143 %  1,78x 163 %  2,22x 79 %
+//   zoom 90 %, huvudbilden     1,00x 73 %  1,54x 152 %  1,70x 167 %  2,22x 87 %
+//   skalning 125 %, kortet     1,00x 86 %  1,28x 125 %  1,60x 159 %  1,93x 184 %
+//   skalning 125 %, huvudbild  1,00x 86 %  1,60x 160 %  1,77x 177 %  2,83x 105 %
+//   skalning 150 %, huvudbild  1,02x 100 % 1,48x 130 %  1,85x 152 %  2,36x 99 %
+//   zoom 100 %, kortet         1,00x 100 % 1,45x 73 %   1,60x 88 %   2,00x 82 %
+//
+// Vid exakt 1x och 2x är filen i rutans bredd bäst, som förut. Vid alla andra
+// tätheter ska filen vara 1,5–2 gånger det som ritas. Över 2 gånger byter
+// Chrome till ett grövre nedskalningsfilter och bilden blir mjuk igen.
+// `sizes` säger därför rutans bredd bara vid (resolution:1dppx) och
+// (resolution:2dppx), och annars en större bredd, så att webbläsaren väljer en
+// större fil ur samma srcset. Inga nya bredder: 384, 530, 640, 750, 828, 1084
+// och 1200 finns redan, och Wix har dem varma. Bilden RITAS i rutans storlek
+// som förut (CSS), det är bara filen som väljs annorlunda.
+//
+// Kortet ber om 424 px (1,6 × 265): 90 % zoom får 384 (1,61x), 110 % 530
+// (1,82x), 125 % skalning 530 (1,60x), 150 % 640 (1,61x), 175 % 750 (1,62x).
+// Huvudbilden ber om 868 px (1,6 × 542) upp till 1,45 dppx: 90 % får 828
+// (1,70x), 110 % 1084 (1,82x), 125 % 1200 (1,77x). Mellan 1200 och 1920 finns
+// ingen bredd, så från 1,45 dppx ber den om 800 px: 150 % får 1200 (1,48x) i
+// stället för 1920 (2,36x). Kvar utanför bandet: 67 % zoom, 160–175 % och 3x
+// på datorn (provet listar dem). Lägg inte till en bredd för dem utan att mäta:
+// varje bredd skrivs ut i varje bilds srcset.
+/** Kortets bredd i `sizes` vid zoom och skalning som inte är 1x eller 2x. */
+export const KORT_OMSKALAD = 424;
+/** Huvudbildens bredd i `sizes` vid zoom och skalning under 1,45 dppx. */
+export const HJALTE_OMSKALAD = 868;
+/** Huvudbildens bredd i `sizes` från 1,45 dppx (utom 2x), så att 150 % får 1200-filen. */
+export const HJALTE_OMSKALAD_HOG = 800;
+/** `sizes` på datorn: rutan vid 1x och 2x, annars en större fil (se ovan). */
+const pDatorn = (ruta: number, omskalad: string) =>
+  `(resolution:1dppx) ${ruta}px, (resolution:2dppx) ${ruta}px, ${omskalad}`;
+
 /**
  * Bredderna i srcset, samma tal som i next.config.ts (provet jämför dem).
  * Nexts egna 256 och 1080 är utbytta mot rutornas mått i 1x och 2x.
@@ -81,7 +124,7 @@ export const BILD_BREDDER_SMA = [32, 48, 64, 96, 128, KORT_DATOR, 384, 2 * KORT_
 export const BILD_BREDDER_STORA = [640, 750, 828, 2 * HJALTE_DATOR, 1200, 1920, 2048, 3840] as const;
 
 /** Hjältebilden på produktsidan. Två spalter från 761 px, fast bredd från 1180. */
-export const HERO_SIZES = `(max-width:600px) calc( 100vw - ${MARGINAL_MOBIL}px), (max-width:760px) calc( 100vw - ${MARGINAL}px), (max-width:${FAST_FRAN - 1}px) calc( 50vw - 48px), ${HJALTE_DATOR}px`;
+export const HERO_SIZES = `(max-width:600px) calc( 100vw - ${MARGINAL_MOBIL}px), (max-width:760px) calc( 100vw - ${MARGINAL}px), (max-width:${FAST_FRAN - 1}px) calc( 50vw - 48px), ${pDatorn(HJALTE_DATOR, `(min-resolution:1.45dppx) ${HJALTE_OMSKALAD_HOG}px, ${HJALTE_OMSKALAD}px`)}`;
 
 /** Bildrutorna under hjälten: 35 % av galleriets bredd på en telefon och 36 %
  *  upp till 760 px i mobilens svepbara rad (.gtile), tre i bredd på dator (172,67 px: de går inte jämnt ut, så
@@ -107,5 +150,5 @@ export const TILE_SIZES = `(max-width:600px) calc(( 100vw - ${MARGINAL_MOBIL}px)
  */
 export function kortSizes(tvaKolumner: boolean): string {
   const mobil = tvaKolumner ? "calc( 50vw - 22px)" : `calc( 100vw - ${MARGINAL_MOBIL}px)`;
-  return `(max-width:540px) ${mobil}, (max-width:600px) calc( 50vw - 26px), (max-width:900px) calc( 50vw - 36px), (max-width:${FAST_FRAN - 1}px) calc( 25vw - 30px), ${KORT_DATOR}px`;
+  return `(max-width:540px) ${mobil}, (max-width:600px) calc( 50vw - 26px), (max-width:900px) calc( 50vw - 36px), (max-width:${FAST_FRAN - 1}px) calc( 25vw - 30px), ${pDatorn(KORT_DATOR, `${KORT_OMSKALAD}px`)}`;
 }

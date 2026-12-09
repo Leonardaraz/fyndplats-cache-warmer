@@ -265,7 +265,7 @@ export default function Kopvillkor() {
               <li><a href="/kontaktaoss">Kontakta oss</a></li>
             </ul>
 
-            <p style={{ fontSize: 14, color: "var(--soft)", marginTop: 24 }}>Senast uppdaterad: 12 november 2026</p>
+            <p style={{ fontSize: 14, color: "var(--soft)", marginTop: 24 }}>Senast uppdaterad: 9 december 2026</p>
           </article>
         </div>
       </section>
