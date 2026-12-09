@@ -1,0 +1,29 @@
+{
+  "namn": "vevor-88",
+  "rader": [
+    {
+      "kort": "d6c394bb",
+      "pid": "d6c394bb-4de4-4944-8d26-a2f3f3f68743",
+      "bort": [
+        "Kök & Husgeråd > Vinställ & vinkylar",
+        "Kök & Husgeråd"
+      ],
+      "behall": [
+        "Möbler",
+        "Möbler > Sideboards & vitrinskåp"
+      ]
+    },
+    {
+      "kort": "1aa19455",
+      "pid": "1aa19455-3720-434f-9780-332c883bf7c2",
+      "bort": [
+        "Möbler > Kontorstillbehör",
+        "Möbler"
+      ],
+      "behall": [
+        "Hem & Inredning",
+        "Hem & Inredning > Förvaring & Organisering"
+      ]
+    }
+  ]
+}
