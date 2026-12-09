@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py källan är VEVOR:s svenska utkast: ingen tysk totalmåttrad med axelord att bygga ett facit ur; måtten ges som i källans Produktmått-rader och spec-tabellen (vattenpåsarna 1210 × 220 mm, soplådan 344 × 498 × 659 mm med utskärning 326 × 500 × 615 mm, handpumpen 230 × 180 × 400 mm, rörskruvstycket 270 × 115 × 130 mm) och bollvagnen och kundvagnen har inga mått i källan, bara kapacitet i bollar eller liter och hjulstorlekar

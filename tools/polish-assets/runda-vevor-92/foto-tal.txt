@@ -1,0 +1,16 @@
+5461c48a 117 260 lb × 0,4536 = 117,9 kg avrundat nedåt, källan anger också 118 kg
+80b337ec 326 32,60 i källans utskärningsrad avser cm (326 mm), det större av 326 och 320 skrivs
+80b337ec 659 65,9 cm i källans produktstorlek = 659 mm, det större av 655 och 659 skrivs
+80b337ec 28 28,4 cm i källans passformsuppgift avrundat nedåt
+80b337ec 41 41,4 cm i källans passformsuppgift avrundat nedåt
+80b337ec 51 51,6 cm i källans passformsuppgift avrundat nedåt
+5461c48a 100 framhjulens diameter 100 mm i avläsningens punkter
+5461c48a 190 bakhjulens diameter 190 mm i avläsningens punkter
+5461c48a 600 tyget 600D Oxford i avläsningens punkter
+80b337ec 23 skenornas bärförmåga 23 kg i avläsningens punkter (spec säger 25), det lägre skrivs
+80b337ec 12,5 handtagets längd 12,5 cm i avläsningens punkter
+94408b0c 7,5 lyfthöjd 7,5 m i avläsningens punkter (spec säger 7,6), det lägre skrivs
+d67a5fd4 50 fyllnadsgrad 50–70 procent i avläsningens punkter
+d67a5fd4 70 fyllnadsgrad 50–70 procent i avläsningens punkter
+7722b814 4 fyra svänghjul, två med broms, i källans hjultyp och bilderna
+34779836 4 fyra gummikuddar under foten i bilderna
