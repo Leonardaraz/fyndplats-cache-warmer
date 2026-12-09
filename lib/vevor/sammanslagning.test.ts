@@ -590,6 +590,70 @@ describe("VEVOR-sammanslagning — skrivningen", () => {
     expect(artikelbild(efter, PREFIX)).toMatchObject({ typ: "flera" });
   });
 
+  it("valen läggs minst först, även när givaren är den mindre (`ny`, Leonard 2026-12-09)", async () => {
+    const m = miljo({
+      avlasningar: [
+        avlasning("XQSIDA1", { spec: [["Höjd", "913 mm"], ["Material", "Stål"]] }),
+        avlasning("XQGIV7", { saldo: 61, spec: [["Höjd", "813 mm"], ["Material", "Stål"]] }),
+      ],
+    });
+    const svar = await korVevorSammanslagning({ ...PAR, vardenBehall: { Storlek: "913 mm" } }, m.deps, { apply: true });
+    expect(svar.ok).toBe(true);
+    expect(svar.plan.varden.Storlek).toEqual(["813 mm", "913 mm"]);
+    const option = (m.w.produkter.sida.options as Obj[])[0];
+    expect(((option.choicesSettings as { choices: Obj[] }).choices).map((c) => c.name)).toEqual(["813 mm", "913 mm"]);
+    // Varianterna pekar fortfarande på sina egna värden: sidans variant är 913 mm.
+    const valPa = (v: Obj) => ((v.choices as Obj[])[0].optionChoiceNames as Obj).choiceName;
+    expect(varianterPa(m.w).map((v) => [v.id, valPa(v)])).toEqual([["var-sida", "913 mm"], [expect.any(String), "813 mm"]]);
+  });
+
+  it("☠️ ett nytt värde läggs där det hör hemma, inte sist, och de gamla valen behåller id och bilder (`utoka`)", async () => {
+    const w = fejkWix({
+      sida: {
+        options: [{
+          name: "Storlek",
+          optionRenderType: "TEXT_CHOICES",
+          choicesSettings: { choices: [
+            { choiceId: "c1", name: "610 mm", linkedMedia: [{ id: "bild-s1" }] },
+            { choiceId: "c2", name: "913 mm", linkedMedia: [{ id: "bild-s2" }] },
+          ] },
+        }],
+        variantsInfo: {
+          variants: [
+            { id: "var-a", visible: true, sku: "FP-hundgrind-610-mm", price: { actualPrice: { amount: "873" } }, choices: [{ optionChoiceNames: { optionName: "Storlek", choiceName: "610 mm" } }] },
+            { id: "var-b", visible: true, sku: "FP-hundgrind-913-mm", price: { actualPrice: { amount: "1271" } }, choices: [{ optionChoiceNames: { optionName: "Storlek", choiceName: "913 mm" } }] },
+          ],
+        },
+      },
+    });
+    w.lager.sida = [{ id: "inv-a", variantId: "var-a", quantity: 64 }, { id: "inv-b", variantId: "var-b", quantity: 71 }];
+    const sida = mappning("XQSIDA1", "sida", {
+      vevorArtiklar: ["vevor:XQSIDA1", "vevor:XQSYS2"],
+      variants: [
+        { supplierVariantId: "XQSIDA1", sku: "FP-hundgrind-610-mm", wixVariantId: "var-a", choices: { Storlek: "610 mm" }, costUsd: 30, landedCostSek: 300, grossSek: 873 },
+        { supplierVariantId: "XQSYS2", sku: "FP-hundgrind-913-mm", wixVariantId: "var-b", choices: { Storlek: "913 mm" }, costUsd: 50, landedCostSek: 520, grossSek: 1271 },
+      ],
+    });
+    const m = miljo({
+      wix: w,
+      mappningar: [sida, mappning("XQGIV7", "utkast")],
+      avlasningar: [avlasning("XQSIDA1"), avlasning("XQSYS2"), avlasning("XQGIV7")],
+    });
+    const svar = await korVevorSammanslagning({ behall: "sida", utkast: "utkast", varden: { Storlek: "813 mm" }, sku: "FP-hundgrind-813-mm-hog" }, m.deps, { apply: true });
+    expect(svar.ok).toBe(true);
+    expect(svar.plan.tillstand).toBe("utoka");
+    const val = ((w.produkter.sida.options as Obj[])[0].choicesSettings as { choices: Obj[] }).choices;
+    expect(val.map((c) => c.name)).toEqual(["610 mm", "813 mm", "913 mm"]);
+    expect(val.find((c) => c.name === "610 mm")).toMatchObject({ choiceId: "c1" });
+    expect(val.find((c) => c.name === "913 mm")).toMatchObject({ choiceId: "c2" });
+    expect(((val.find((c) => c.name === "610 mm")!.linkedMedia ?? []) as Obj[]).map((x) => x.id)).toContain("bild-s1");
+    // Varianterna och deras priser är orörda; bara valens ordning ändrades.
+    const varianter = varianterPa(w);
+    const prisFor = (id: string) => ((varianter.find((v) => v.id === id)!.price as { actualPrice: { amount: string } }).actualPrice.amount);
+    expect(prisFor("var-a")).toBe("873");
+    expect(prisFor("var-b")).toBe("1271");
+  });
+
   it("en publicerad givare: 301 till givarens variant, avpublicering, recensionerna med", async () => {
     const w = fejkWix({ sida: { visible: true }, utkast: { visible: true } });
     const om = fejkOmdirigeringar([], w.logg);

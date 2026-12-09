@@ -1,0 +1,98 @@
+name: Valordning — storlekar och antal från minst till störst
+
+# Leonard 2026-12-09: "Kolla om de nya produkterna med storlekar är i rätt
+# ordning från minst till störst" och sedan "Ja fixa noggrant, inga buggar".
+# Butiken visar valen i den ordning Wix har dem. Sammanslagningarna la ett nytt
+# värde sist, så största storleken kunde stå först. Motorn sorterar nu själv
+# (lib/wix/val-ordning.ts). Det här rättar sidor som redan finns.
+#
+# Hela förloppet står i lib/wix/valordning-kor.ts.
+#
+# ☠️ TORRKÖRNING ÄR DEFAULT (läget `plan`). Läs planen innan du kör `skriv`.
+# ☠️ Bara storleks- och antalsoptioner där VARJE val går att läsa som ett mått
+#    eller ett antal. Färger rörs aldrig, och en option som inte går att avgöra
+#    lämnas som den är.
+# ☠️ Efter varje skrivning läses produkten och lagret om och jämförs med läget
+#    före. Den enda tillåtna skillnaden är valens ordning. Minsta avvikelse
+#    stoppar körningen, och resten listas som ej nådda.
+# ☠️ Aldrig i ett synkfönster: Aosoms :12–:29 var tredje timme och VEVOR-synkens
+#    minut 45–57 vägras.
+# ☠️ Svaret bär aldrig SKU, kostnad eller artikelnummer — loggen är PUBLIK.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "plan = torrkörning (skriver inget) · skriv = sortera om"
+        required: true
+        default: "plan"
+        type: choice
+        options:
+          - plan
+          - skriv
+      ids:
+        description: "Wix-produkt-id, kommaseparerade (högst 40)"
+        required: true
+        type: string
+
+jobs:
+  valordning:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kör
+        env:
+          BASE: ${{ secrets.POLL_TRACKING_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          MODE: ${{ inputs.mode }}
+          IDS: ${{ inputs.ids }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "${BASE:-}" ] || [ -z "${CRON_SECRET:-}" ]; then
+            # ☠️ TILL STDERR — en ::error::-rad på stdout slukas av en
+            # kommandosubstitution.
+            echo "::error::POLL_TRACKING_URL eller CRON_SECRET saknas" >&2
+            exit 1
+          fi
+
+          url="${BASE%/api/cron/poll-tracking}/api/admin/valordning"
+          apply=false
+          [ "${MODE}" = "skriv" ] && apply=true
+          kropp=$(jq -nc --arg ids "${IDS}" --argjson apply "${apply}" '{ids: $ids, apply: $apply}')
+
+          echo "Läge: ${MODE} (apply=${apply})"
+          svar=$(curl -sS --max-time 320 -X POST \
+            -H "Authorization: Bearer ${CRON_SECRET}" \
+            -H "Content-Type: application/json" \
+            -d "${kropp}" \
+            "${url}")
+
+          # ☠️ HELA jq-PROGRAMMET INDENTERAT — en rad med mindre indrag än
+          # blocket avslutar YAML:ens `run: |`.
+          echo "$svar" | jq -r '
+            .utfall[]? |
+            "\(.productId[0:8])  \(.status)  \(if .synlig == true then "publicerad" elif .synlig == false then "utkast" else "–" end)  \(.namn)",
+            (.axlar[]? | select(.beslut != "farg") |
+              "    \(.axel) [\(.beslut)]  \(.fore | join(" · "))\(if .efter then "\n      → \(.efter | join(" · "))" else "" end)"),
+            (.hinder[]? | "    [hinder] \(.)"),
+            (.avvikelser[]? | "    [AVVIKELSE] \(.)"),
+            (if .fel then "    [fel] \(.fel)" else empty end)
+          ' || true
+          echo "$svar" | jq -r '
+            "",
+            "Sorterade: \([.utfall[]? | select(.status == "sorterad")] | length)",
+            "Skulle sorteras: \([.utfall[]? | select(.status == "skulle_sorteras")] | length)",
+            "Redan rätt: \([.utfall[]? | select(.status == "redan_ratt")] | length)",
+            "Inget att sortera: \([.utfall[]? | select(.status == "inget_att_sortera")] | length)",
+            "Hinder: \([.utfall[]? | select(.status == "hinder")] | length)"
+          ' || true
+
+          if [ "$(echo "$svar" | jq -r '.ok')" != "true" ]; then
+            echo "::error::$(echo "$svar" | jq -r '.stoppad // .error // "körningen stannade"')" >&2
+            echo "$svar" | jq -r '.ejNadda[]? | "    [ej nådd] \(.)"' >&2 || true
+            exit 1
+          fi
+          if [ "${MODE}" = "plan" ]; then
+            echo "TORRKÖRNING: ingenting skrevs. Kör om med läge 'skriv' när planen ser rimlig ut." || true
+          fi
+          exit 0

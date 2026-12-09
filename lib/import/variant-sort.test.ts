@@ -152,4 +152,26 @@ describe("deriveOptions — integration", () => {
     const opts = deriveOptions(variants);
     expect(opts[0].choices.map((c) => c.name)).toEqual(["8x10 tum 24 st", "11x14 tum 12 st"]);
   });
+
+  // Mått och antal går genom `val-ordning.ts` först (Leonard 2026-12-09), samma
+  // regel som sammanslagningarna och omsorteringen av befintliga sidor.
+  it("☠️ \"fötter\" är fot: tio fot hamnar sist, inte först", () => {
+    const variants = [
+      mk({ Längd: "10 fötter" }, "1"),
+      mk({ Längd: "12 tum" }, "2"),
+      mk({ Längd: "7 fot" }, "3"),
+      mk({ Längd: "8 fot" }, "4"),
+    ];
+    expect(deriveOptions(variants)[0].choices.map((c) => c.name)).toEqual(["12 tum", "7 fot", "8 fot", "10 fötter"]);
+  });
+
+  it("antal med bindestreck sorteras också: 2-pack före 10-pack", () => {
+    const variants = [mk({ Förpackning: "6-pack" }, "1"), mk({ Förpackning: "10-pack" }, "2"), mk({ Förpackning: "2-pack" }, "3")];
+    expect(deriveOptions(variants)[0].choices.map((c) => c.name)).toEqual(["2-pack", "6-pack", "10-pack"]);
+  });
+
+  it("två mått jämförs på ytan, som på de befintliga sidorna", () => {
+    const variants = [mk({ Storlek: "50 × 110 cm" }, "1"), mk({ Storlek: "50 × 70 cm" }, "2"), mk({ Storlek: "60 × 90 cm" }, "3")];
+    expect(deriveOptions(variants)[0].choices.map((c) => c.name)).toEqual(["50 × 70 cm", "60 × 90 cm", "50 × 110 cm"]);
+  });
 });

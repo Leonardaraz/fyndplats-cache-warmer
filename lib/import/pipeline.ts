@@ -66,6 +66,7 @@ import {
 } from "./description";
 import { matchesColorName, isColorAxis } from "./color-match";
 import { sortedSizeChoices } from "./variant-sort";
+import { ordnadeIndex } from "../wix/val-ordning";
 import { buildVariantSkus } from "./sku";
 import { audit } from "../audit";
 import { aliExpressIdFromListing, arAliExpressListningsId } from "@/lib/aliexpress/product-id";
@@ -300,9 +301,16 @@ export function deriveOptions(
     // linkedMedia) matchas på värde, inte ordning, och är orörda. try/catch:
     // sorteringen får ALDRIG fälla en import (Leonards krav) — oväntat fel →
     // behåll originalordningen.
+    //
+    // Mått och antal sorteras först med `val-ordning.ts` (Leonard 2026-12-09),
+    // samma regel som sammanslagningarna och omsorteringen av befintliga sidor
+    // använder: mått efter yta eller volym, metriskt före tum, "fötter" och
+    // "6-pack" tolkade. Kan den inte avgöra axeln tar den äldre sorteringen
+    // över (volym, vikt, el, klädskala).
     if (!isColorAxis(values)) {
       try {
-        const sorted = sortedSizeChoices(values, name);
+        const idx = ordnadeIndex(name, values);
+        const sorted = idx ? idx.map((i) => values[i]) : sortedSizeChoices(values, name);
         if (sorted) values = sorted;
       } catch {
         /* behåll originalordningen */

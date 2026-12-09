@@ -55,6 +55,7 @@ import { redigera, felText, type WixAnrop } from "../polish/skrivplan";
 import { KOSTNAD_EJ_LASBAR, lasMedKostnad, variantsInfoMedKostnad } from "../wix/produkt-kostnad";
 import { refreshVariantMedia, variantbildSteg } from "../wix/variant-media";
 import { iSynkfonster } from "../wix/synkfonster";
+import { ordnaEfterStorlek } from "../wix/val-ordning";
 import { SKU_MAX } from "../import/sku";
 import { artikelUtanPrefix, artikelbild, artiklarPaRaden } from "../aosom/artiklar";
 import { pensioneraDubblett } from "../aosom/remap";
@@ -621,7 +622,8 @@ export function planeraVevorSammanslagning(
     const stavat = fanns.find((x) => lika(x, givet)) ?? givet;
     if (stavat) nyttVal[a] = stavat;
     if (stavat && !fanns.some((x) => lika(x, stavat))) nyaVarden.push(a);
-    varden[a] = unika([...fanns, stavat]);
+    // Minst först (Leonard 2026-12-09): planen visar valen i den ordning sidan får dem.
+    varden[a] = ordnaEfterStorlek(a, unika([...fanns, stavat]), (x) => x);
   }
   const familjeregel: Record<string, Axelklass> = {};
   for (const a of axlar) familjeregel[a] = axelklass(a, varden[a] ?? []);
@@ -896,8 +898,9 @@ function valBody(varde: string): Obj {
   return { choiceType: "CHOICE_TEXT", name: varde };
 }
 
+/** En ny option, valen minst först (`val-ordning.ts`). */
 function nyOption(axel: string, varden: string[]): Obj {
-  return { name: axel, optionRenderType: RENDER, choicesSettings: { choices: varden.map(valBody) } };
+  return { name: axel, optionRenderType: RENDER, choicesSettings: { choices: ordnaEfterStorlek(axel, varden, (x) => x).map(valBody) } };
 }
 
 function valReferenser(axlar: string[], val: Koordinat): Obj[] {
@@ -1194,7 +1197,10 @@ export async function korVevorSammanslagning(
             ...o,
             choicesSettings: {
               ...((o.choicesSettings as Obj | undefined) ?? {}),
-              choices: [...valAv(o), valBody(plan.nyttVal[a]!)],
+              // Det nya valet läggs inte sist utan där det hör hemma, minst
+              // först (Leonard 2026-12-09). Valobjekten följer med hela, med
+              // sina kopplade bilder; bara ordningen ändras.
+              choices: ordnaEfterStorlek(a, [...valAv(o), valBody(plan.nyttVal[a]!)], (c) => String(c.name ?? "")),
             },
           };
         }),
