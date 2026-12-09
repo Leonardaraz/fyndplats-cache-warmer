@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py källan är VEVOR:s svenska utkast: bryggstegen har Produktmått utan axelord och ingen tysk totalmåttrad att bygga ett facit ur, och texten ger måtten som i källan utan axelord; avspärrningsstolparna har ingen totalmåttrad alls, bara höjd och rördiameter
