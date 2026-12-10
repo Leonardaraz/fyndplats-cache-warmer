@@ -1,0 +1,84 @@
+{
+  "5460fdff": {
+    "productId": "5460fdff-f7a1-43b7-a491-c8e9b4bb75c5",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "07a42150": {
+    "productId": "07a42150-e77c-4b57-90a3-5afa1d260bb9",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-evgq0f",
+        "betyg": 5,
+        "datum": "2026-07-03",
+        "foton": 0,
+        "text": "We purchased the climbing dome and toddler slide. Both pieces are very sturdy. The climbing dome exceeded expectations! Would recommend!"
+      }
+    ]
+  },
+  "287b81ec": {
+    "productId": "287b81ec-e382-4fec-93dd-84eb430c27f8",
+    "synliga": 0,
+    "dolda": 7,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "c5ccd011": {
+    "productId": "c5ccd011-4227-408a-a32e-cb387494884c",
+    "synliga": 0,
+    "dolda": 7,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "c6c57215": {
+    "productId": "c6c57215-a4e9-46c3-a149-dc41425919fc",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-ljmd9x",
+        "betyg": 5,
+        "datum": "2026-05-19",
+        "foton": 0,
+        "text": "My niece's 3 young children are enjoying the climbing dome with sling. The youngest can't climb too good but enjoys being in the sling with her brothers. Sent them a swing set from Vevor last year and they are still enjoying that as well!"
+      },
+      {
+        "id": "gen-5s536b",
+        "betyg": 5,
+        "datum": "2026-05-07",
+        "foton": 0,
+        "text": "Tolles, hochwertiges Klettergerüst, die Kinder lieben es."
+      },
+      {
+        "id": "gen-16nw2uw",
+        "betyg": 5,
+        "datum": "2026-01-06",
+        "foton": 0,
+        "text": "Great piece of equipment. Very strong and sturdy. Definitely use YouTube for instructions to assemble, the ones supplied are not sufficient"
+      },
+      {
+        "id": "gen-mui1or",
+        "betyg": 5,
+        "datum": "2025-10-21",
+        "foton": 0,
+        "text": "De très bonne qualité, bien solide. Les adultes aussi peuvent l'utiliser en même temps que les enfants (escalade et hamac). Le montage s'est bien passé. Je recommande."
+      }
+    ]
+  }
+}
