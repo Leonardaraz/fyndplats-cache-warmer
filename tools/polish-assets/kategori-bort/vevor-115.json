@@ -1,0 +1,65 @@
+{
+ "namn": "vevor-115",
+ "rader": [
+  {
+   "kort": "3d7240ab",
+   "pid": "3d7240ab-2a11-457e-9b49-19ca005f3698",
+   "bort": [
+    "Bygg & Renovering > VVS & vatten",
+    "Bygg & Renovering"
+   ],
+   "behall": [
+    "Verktyg & Maskiner",
+    "Verktyg & Maskiner > Elverktyg"
+   ]
+  },
+  {
+   "kort": "c4beec8f",
+   "pid": "c4beec8f-1015-40df-8a16-e1171e3c2bab",
+   "bort": [
+    "Bygg & Renovering > Golv & golvverktyg",
+    "Bygg & Renovering"
+   ],
+   "behall": [
+    "Verktyg & Maskiner",
+    "Verktyg & Maskiner > Lyft & transport"
+   ]
+  },
+  {
+   "kort": "06347c81",
+   "pid": "06347c81-0df1-40ce-86b2-612e2a869805",
+   "bort": [
+    "Kök & Husgeråd > Glass-, is- & dessertmaskiner",
+    "Kök & Husgeråd"
+   ],
+   "behall": [
+    "Företag & Proffs",
+    "Företag & Proffs > Storkök & restaurang"
+   ]
+  },
+  {
+   "kort": "b217e277",
+   "pid": "b217e277-00bf-42c6-ad7f-cf47744a6848",
+   "bort": [
+    "Hem & Inredning > Hemelektronik & tillbehör",
+    "Hem & Inredning"
+   ],
+   "behall": [
+    "Bygg & Renovering",
+    "Bygg & Renovering > El & installation"
+   ]
+  },
+  {
+   "kort": "4ff38bc7",
+   "pid": "4ff38bc7-f05b-4565-b447-3ab9521cbd29",
+   "bort": [
+    "Kök & Husgeråd > Glass-, is- & dessertmaskiner",
+    "Kök & Husgeråd"
+   ],
+   "behall": [
+    "Bygg & Renovering",
+    "Bygg & Renovering > Pumpar"
+   ]
+  }
+ ]
+}
