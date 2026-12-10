@@ -1,0 +1,28 @@
+{
+  "ca4a2dbb": {
+    "productId": "ca4a2dbb-e131-474b-a6c1-9e06c08d47bd",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-8y3rdl",
+        "betyg": 5,
+        "datum": "2026-07-24",
+        "kopt": "3,6 m",
+        "foton": 0,
+        "text": "Nice value for the $. Pole has worked out well so far"
+      },
+      {
+        "id": "gen-1pbdoaf",
+        "betyg": 4,
+        "datum": "2026-09-16",
+        "kopt": "4,5 m",
+        "foton": 0,
+        "text": "This is a pretty good pole for a great price. I got this to help clean my neighbor's large and deep pool and it definitely does a good job of getting to the bottom of the deep end, although it is a little flimsy when fully extended. Overall a good value for a basic pole and it gets the job done."
+      }
+    ]
+  }
+}
