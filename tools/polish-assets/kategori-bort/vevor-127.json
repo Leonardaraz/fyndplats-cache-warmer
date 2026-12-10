@@ -1,0 +1,29 @@
+{
+  "namn": "vevor-127",
+  "rader": [
+    {
+      "kort": "0723d45d",
+      "pid": "0723d45d-b688-4a22-b4fc-2b12ab92357b",
+      "bort": [
+        "Jul & Högtider > Kalas & Fest",
+        "Jul & Högtider"
+      ],
+      "behall": [
+        "Företag & Proffs",
+        "Företag & Proffs > Butik, evenemang & trafik"
+      ]
+    },
+    {
+      "kort": "f9ea7ed7",
+      "pid": "f9ea7ed7-1328-4890-a26a-26b016505f8a",
+      "bort": [
+        "Bygg & Renovering > Beslag & järnvaror",
+        "Bygg & Renovering"
+      ],
+      "behall": [
+        "Verktyg & Maskiner",
+        "Verktyg & Maskiner > Lyft & transport"
+      ]
+    }
+  ]
+}
