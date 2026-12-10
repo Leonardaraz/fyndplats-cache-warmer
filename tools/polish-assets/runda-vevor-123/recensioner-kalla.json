@@ -1,0 +1,104 @@
+{
+  "3936cf10": {
+    "productId": "3936cf10-a461-49f6-815d-d3af007a96e4",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "dd17cdd8": {
+    "productId": "dd17cdd8-939e-4099-84ab-f7d6ce33186b",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "144eaa93": {
+    "productId": "144eaa93-82df-4f6e-836b-31820e25e72f",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "11b9f2e4": {
+    "productId": "11b9f2e4-15e2-42fe-a29e-0cb326f72c15",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "110d38dc": {
+    "productId": "110d38dc-c6ff-410c-b99d-aae8d7a4fa0b",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "702f8ba0": {
+    "productId": "702f8ba0-a331-4cff-9bf2-add3f0edba80",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "8bf95e3d": {
+    "productId": "8bf95e3d-b952-47ae-b859-52cc0abde897",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-3og1rp",
+        "betyg": 3,
+        "datum": "2026-09-06",
+        "foton": 0,
+        "text": "The frame flexes enough under my 220lbs that the casters don't want to pivot when changing direction. The parking brake is a good idea but the control knob is so large that it drags on the floor. The end caps fall out."
+      }
+    ]
+  },
+  "04d39ded": {
+    "productId": "04d39ded-bd5a-4360-b3d8-f1233a0c6794",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-10hut5o",
+        "betyg": 5,
+        "datum": "2026-07-12",
+        "foton": 0,
+        "text": "Vouwbijzet tafel precies zoals op de foto leuk voor de camping"
+      },
+      {
+        "id": "gen-1yugxnu",
+        "betyg": 5,
+        "datum": "2026-03-01",
+        "foton": 0,
+        "text": "Very good quality and easy to unfold. Steady and very practical. It's used during on sand beach. Sun and salt didn't affect it at all"
+      },
+      {
+        "id": "gen-17eeoi8",
+        "betyg": 5,
+        "datum": "2024-06-18",
+        "foton": 0,
+        "text": "Table pliante qui prend très peu de place, le plateau est très plat (bien que légèrement difficile à accrocher). Petit plus pour les caches trous!"
+      }
+    ]
+  }
+}
