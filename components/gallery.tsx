@@ -189,6 +189,7 @@ export function Gallery({
     // decode() saknas i mycket gamla webbläsare, och Safari har avvisat den för
     // bilder som ändå laddats: då avgör load-händelsen och bildens mått.
     const laddad = new Promise<void>((ja, nej) => { im.onload = () => ja(); im.onerror = () => nej(); });
+    laddad.catch(() => {}); // hanterad nedan; utan detta loggas ett avvisat löfte innan decode() svarat
     im.src = zoomAdress(src);
     (typeof im.decode === "function" ? im.decode().catch(() => laddad) : laddad).then(
       () => (im.naturalWidth > 0 ? klar() : fel()),
@@ -639,10 +640,11 @@ export function Gallery({
     const g = gesture.current; if (!g) return;
     if (g.mode === "pinch" && ptrs.current.size >= 2) {
       const [a, b] = [...ptrs.current.values()];
-      // Aldrig mer än den skarpa filen räcker till (lib/zoom-bild.ts). Innan den
-      // är klar går det inte att nypa större än 1: då hade basen förstorats.
+      // Aldrig mer än den skarpa filen räcker till (lib/zoom-bild.ts), och inte
+      // alls när den inte räcker till en synlig zoom (som klicket). Innan den är
+      // klar går det inte att nypa större än 1: då hade basen förstorats.
       const tak = zoomGrans((e.currentTarget as HTMLElement).getBoundingClientRect());
-      const s = clamp(g.startScale * (dist(a, b) / g.startDist), 1, Math.max(1, tak));
+      const s = clamp(g.startScale * (dist(a, b) / g.startDist), 1, kanZooma(tak) ? tak : 1);
       setView((v) => ({ ...v, s }));
     } else if (g.mode === "pan") {
       // Klampa panoreringen så bildlagret ALLTID täcker scenen. Utan gräns kunde

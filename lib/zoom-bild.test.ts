@@ -132,7 +132,7 @@ describe("galleriet och förstoringen använder adresserna", () => {
   it("☠️ zoomen väntar på den skarpa filen och förstorar aldrig mer än den räcker till", () => {
     assert.match(galleri, /if \(!skarpKlar\) \{[\s\S]{0,200}setVantarZoom\(\{ src: main, px, py, b: r\.width, h: r\.height \}\);\s+laddaZoom\(main\);\s+return;\s+\}/);
     assert.match(galleri, /const s = zoomGrans\(r\);\s+if \(!kanZooma\(s\)\) return;/);
-    assert.match(galleri, /const s = clamp\(g\.startScale \* \(dist\(a, b\) \/ g\.startDist\), 1, Math\.max\(1, tak\)\);/);
+    assert.match(galleri, /const s = clamp\(g\.startScale \* \(dist\(a, b\) \/ g\.startDist\), 1, kanZooma\(tak\) \? tak : 1\);/);
     assert.doesNotMatch(galleri, /const s = 2\.5;|, 1, 4\);/);
     // Den väntande zoomen släpps när förstoringen stängs eller bilden byts.
     assert.match(galleri, /if \(!lightbox \|\| vantarZoom\.src !== main\) setVantarZoom\(null\);/);

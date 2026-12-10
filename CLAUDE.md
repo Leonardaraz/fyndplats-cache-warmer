@@ -9200,12 +9200,48 @@ färre pixlar med fit); bäddfåtöljen 8,3→10,4 · 12,4→15,8 · 24,5→36,4
   nyp-tipset säger bara "Svep ned för att stänga".
 - Klickar man innan den skarpa filen är klar väntar zoomen på den (snurra,
   pekaren `progress`); ett klick till ångrar. Nyp går inte över 1 förrän filen
-  är klar. Den väntande zoomen avgörs under renderingen, inte i en effekt.
+  är klar, och inte alls när filen inte räcker till en synlig zoom (som
+  klicket). Den väntande zoomen avgörs under renderingen, inte i en effekt.
 
 | Zoomen nu (scenen i css px) | 1x (880 × 738) | 1,25x (880 × 708) | 1,5x (880 × 656) | 2x (880 × 738) | 75 % (880 × 880) |
 |---|---|---|---|---|---|
 | Aosom 2000 × 2000 | 2,5 | 2,26 | 2,03 | 1,36 | 2,5 |
-| Arkivskåpet 1200 × 1500 | 2,03 | 1,69 | 1,52 | ingen (1,02) | 2,5 |
+| Arkivskåpet 1200 × 1500 | 2,03 | 1,69 | 1,52 | ingen (1,02) | 2,27 |
+
+**Prov i webbläsare** (`provzoom.cjs`: 1x, 1,25x, 1,5x, 2x och Chrome 75 %
+på dator, iPhone 13 med nyp via två fingrar, och den skarpa filen fördröjd;
+samma prov mot www först, med de tre produkterna):
+
+| | www | Förhandsbygget |
+|---|---|---|
+| Basen förstorad vid bläddra och zooma direkt | 8 av 15 datorprov | 0 av 15 |
+| Den skarpa bildens mått | 1600 × 1600 (förstorad, beskuren) | 1200 × 1500, 2000 × 2000 |
+| Skärmpixlar per bildpixel i zoomen | 1,03–2,31 | 0,83–1,00 |
+| Skarp fil fördröjd 1,5 s | — | skala 1 och snurra, sedan zoomen själv |
+| Telefonens nyp | till 4 gånger (2,6 skärmpixlar per bildpixel) | 1,95 (Aosom), 1,17 (arkivskåpet): 1,0 |
+| Telefonens nyp före den skarpa filen | — | skala 1, snurra |
+
+Stickprov ur sökindexet (400 slumpvisa av 9 711 produkter): 395 av 397
+huvudbilder är kvadratiska. För dem är huvudbilden samma utsnitt som förut,
+bara q_80. De höga (4:5, som arkivskåpet) visas hela med vita kanter.
+
+**Laddtiden** (`lcp-ab2.cjs`): A/B på www, samma sida och driftsättning, bara
+huvudbildens fil bytt i webbläsaren, med samma avlyssning i båda armarna;
+median av fem med tom webbläsarcache och varma Wix-filer.
+
+| LCP, ms (förut → q_80 fit) | Dator 2x | Telefon, 1,6 Mbit/s, 150 ms, processor ÷4 |
+|---|---|---|
+| Bäddfåtöljen (+12 kB i 1084 px) | 380 → 344 | 2 040 → 2 048 |
+| Fåtöljen petrol (+24 kB i 1084 px) | 344 → 304 | 2 272 → 2 124 |
+
+LCP flyttar sig inte utöver bruset (±50 ms på dator, ±150 ms på den strypta
+telefonen). Fåtöljen petrols fil kommer fram 120 ms senare på den strypta
+telefonen, precis vad 24 kB kostar i 1,6 Mbit/s, men efter att LCP redan är
+satt. ☠️ Jämför inte förhandsbygget med www för LCP: förhandsbygget var
+10–170 ms långsammare också där filen var lika stor, och skillnaden är
+driftsättningen, inte bilden. Och skriv inte om adressen bara i den ena armen:
+avlyssningen kostade 290 ms på den strypta telefonen för en fil som var lika
+stor (arkivskåpet, 21,5 mot 22,2 kB).
 
 ☠️ **Regler:**
 
