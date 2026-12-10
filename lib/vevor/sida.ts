@@ -18,6 +18,19 @@
 // (lib/sync/leverantorsrad.ts). En sida som "nästan" gick att läsa är exakt
 // den som ljuger: VEVOR kan ha bytt layout, valuta eller språk för just oss.
 //
+// ☠️ UTGÅNGEN ÄR SLUT, INTE OKÄND (2026-12-10). VEVOR märker en vara som inte
+// säljs längre med availability `Discontinued` och visar "Avbryta" i stället
+// för köpknappen. Läsaren kände bara InStock och OutOfStock, så en utgången
+// sida blev ett tolkningsfel, och tolkningsfelet rörde aldrig lagret. Uppmätt
+// 2026-12-10 (Leonards knappmaskin): 257 sidor, 135 av dem med 115 av våra
+// produkter, och 36 av de produkterna stod i lager, nio av dem synliga, fast
+// den utgångna artikeln inte gick att beställa. Alla 135 sidorna bar
+// `Discontinued`, och 28 av dem `stock` över noll (upp till 1 360). Tre av
+// dem renderade i Chromium, två med lager kvar (stock 192 och 115): ingen
+// köpknapp, bara "Avbryta". Siffran på en utgången sida är alltså inget
+// lager: saldot blir 0 och avläsningen bär `utgatt`. Allt annat än InStock,
+// OutOfStock och Discontinued är fortfarande okänt.
+//
 // ☠️ PRISET LÄSES UR JSON-LD:s `price` MED `priceCurrency: "SEK"`, ALDRIG UR
 // `shopPrice` (sidans `PRODUCT_DATA_PRICE` är euro i base64). Leonard 2026-10-28.
 
@@ -112,8 +125,13 @@ export interface Sidinnehall {
   namn: string;
   /** Kronor inklusive moms, ur JSON-LD. */
   prisSek: number;
-  /** VEVOR:s eget saldo. */
+  /** VEVOR:s eget saldo. 0 på en utgången vara, vad sidan än skriver. */
   saldo: number;
+  /**
+   * True när VEVOR visar varan som utgången (availability `Discontinued`).
+   * Fältet sätts bara då: en sida i lager eller slutsåld bär det inte.
+   */
+  utgatt?: true;
   /** VEVOR:s lagerflöde. "EU" för allt som mätts. */
   flode: string | null;
   /** Finns Sverige bland fraktländerna i JSON-LD? */
@@ -644,11 +662,13 @@ export function tolkaProduktsida(html: string): Tolkning {
   if (saldo === null || saldo < 0 || !Number.isInteger(saldo)) return { ok: false, fel: "saknar_lager" };
 
   const tillganglighet = strang(offer.availability) ?? "";
+  // Utgången är slut, och siffran på sidan är inget lager (se filens huvud).
+  const utgatt = /Discontinued$/.test(tillganglighet);
   let iLager: boolean;
   if (/InStock$/.test(tillganglighet)) iLager = true;
-  else if (/OutOfStock$/.test(tillganglighet)) iLager = false;
+  else if (/OutOfStock$/.test(tillganglighet) || utgatt) iLager = false;
   else return { ok: false, fel: "okand_tillganglighet" };
-  if (iLager !== saldo > 0) return { ok: false, fel: "motsagelse_lager" };
+  if (!utgatt && iLager !== saldo > 0) return { ok: false, fel: "motsagelse_lager" };
 
   const namn = strang(produkt.name) ?? strang(pd.title);
   if (!namn) return { ok: false, fel: "ej_produktsida" };
@@ -661,7 +681,8 @@ export function tolkaProduktsida(html: string): Tolkning {
       spu: strang(pd.goodsSpu),
       namn: avkoda(namn),
       prisSek: pris,
-      saldo,
+      saldo: utgatt ? 0 : saldo,
+      ...(utgatt ? { utgatt: true as const } : {}),
       flode: strang(pd.pipelineCode),
       levererasTillSe: se.finns,
       fraktSe: se.frakt,
