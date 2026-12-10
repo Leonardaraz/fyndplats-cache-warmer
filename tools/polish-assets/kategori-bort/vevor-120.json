@@ -1,0 +1,39 @@
+{
+ "namn": "vevor-120",
+ "rader": [
+  {
+   "kort": "120acbb8",
+   "pid": "120acbb8-d8d0-4ab1-b0ed-c98eb1d2427c",
+   "bort": [
+    "Verktyg & Maskiner",
+    "Verktyg & Maskiner > Lyft & transport"
+   ],
+   "behall": [
+    "Hem & Inredning",
+    "Hem & Inredning > Förvaring & Organisering"
+   ]
+  },
+  {
+   "kort": "ee95c4a3",
+   "pid": "ee95c4a3-15bf-45de-b2d2-eee80570187a",
+   "bort": [
+    "Barn & Familj > Utelek & Spel"
+   ],
+   "behall": [
+    "Barn & Familj",
+    "Barn & Familj > Leksaker & Spel"
+   ]
+  },
+  {
+   "kort": "871a1829",
+   "pid": "871a1829-bdac-440c-a56b-57c843bac071",
+   "bort": [
+    "Barn & Familj > Utelek & Spel"
+   ],
+   "behall": [
+    "Barn & Familj",
+    "Barn & Familj > Leksaker & Spel"
+   ]
+  }
+ ]
+}
