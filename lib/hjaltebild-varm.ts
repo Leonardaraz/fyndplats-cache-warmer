@@ -16,16 +16,19 @@
 import { getImageProps } from "next/image";
 import { HERO_SIZES } from "./bild-sizes";
 import { prefersDataSaving } from "./gallery-preload";
-import { wixMainLoader } from "./hjalte-loader";
+import { wixHjalteLoader } from "./hjalte-loader";
 import { wixMediaKey } from "./wix-media-key";
 
 const varmade = new Set<string>();
 
 // KORTETS BILD VISAS MEDAN HUVUDBILDEN HÄMTAS (2026-11-20). Kortet man tryckte
-// på har redan samma foto i webbläsarens minne, i kortets storlek och med
-// samma kvadratiska beskärning. Galleriet lägger den som bakgrund i sitt
-// första lager (components/gallery.tsx), så bildrutan är aldrig tom efter ett
-// tryck: först kortets bild, sedan samma bild skarp när huvudbilden kommit.
+// på har redan samma foto i webbläsarens minne, i kortets storlek. Galleriet
+// lägger den som bakgrund i sitt första lager (components/gallery.tsx), så
+// bildrutan är aldrig tom efter ett tryck: först kortets bild, sedan samma
+// bild skarp när huvudbilden kommit. Kortet är kvadratiskt beskuret och
+// huvudbilden visar sedan 2026-12-10 hela bilden: för ett avlångt foto syns
+// därför hela fotot först när huvudbildens fil kommit, och då tas kortets
+// bild bort (annars hade den synts i de vita kanterna).
 //
 // Bara samma foto (samma fil-id), bara en bild som faktiskt är hämtad och
 // minst 250 px bred (sökförslagens 46 px-ruta duger inte i en bildruta på
@@ -65,7 +68,7 @@ export function kortbildFor(bild: string | null | undefined): string | null {
 export function hjaltebildKandidater(bild: string): { src: string; srcSet?: string; sizes?: string } {
   // Samma mått som galleriets lager (components/gallery.tsx): med `sizes` styr
   // de inte srcset, men adressen i `src` ska vara densamma.
-  const { props } = getImageProps({ src: bild, alt: "", width: 800, height: 800, sizes: HERO_SIZES, loader: wixMainLoader });
+  const { props } = getImageProps({ src: bild, alt: "", width: 800, height: 800, sizes: HERO_SIZES, loader: wixHjalteLoader });
   return { src: props.src, srcSet: props.srcSet, sizes: props.sizes };
 }
 

@@ -3,13 +3,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { SHIMMER_BLUR } from "../lib/lqip";
-import { medSkarpning } from "../lib/wix-crop";
 import { tightFillUrl } from "../lib/wix-image";
-import { wixMainLoader } from "../lib/hjalte-loader";
+import { wixHjalteLoader, wixMainLoader, zoomAdress } from "../lib/hjalte-loader";
 import { KORTBILD_MINSTA_BREDD, kortbildFor, wixUtbredd } from "../lib/hjaltebild-varm";
 import { wixMediaKey } from "../lib/wix-media-key";
 import { altForImage } from "../lib/image-alt";
-import { kandidatBredd, nearWindow, prefersDataSaving } from "../lib/gallery-preload";
+import { nearWindow, prefersDataSaving } from "../lib/gallery-preload";
+import { kanZooma, zoomSkala } from "../lib/zoom-bild";
 import { langdTal, langdText, valjKalla, type ProduktVideo } from "../lib/produkt-video";
 import { HERO_SIZES, TILE_SIZES } from "../lib/bild-sizes";
 import { lasSidan } from "../lib/las-sidan";
@@ -31,10 +31,6 @@ import { lasSidan } from "../lib/las-sidan";
 // — och de två får inte kombineras (get-img-props kastar).
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
-
-// Förstoringens hi-res-lager: fast bredd, delas av zoomen och öppningen så att
-// båda träffar samma adress i cachen.
-const LB_HI = 1600;
 
 // Så länge får en tryckt bilds stora fil på sig innan bildrutans fil visas i
 // dess ställe (effekten "Rätt bild direkt"). Kortare än snurrans fördröjning i
@@ -157,76 +153,104 @@ export function Gallery({
   const resetView = useCallback(() => setView({ s: 1, x: 0, y: 0 }), []);
   const main = imgs[active] || imgs[0] || "";
 
-  // ── Progressiv lightbox-upplösning ──────────────────────────────────────────
-  // Lightboxen hämtade tidigare en EGEN jätte-URL per öppning: den globala
-  // loadern (lib/image-loader.ts) skalade om fill/w_1600 till srcset-kandidaten,
-  // som vid 92vw på retina-desktop blev w_3840 — trots att hjältebildens w_1200
-  // redan låg dekodad i cachen. Nu i två lager:
-  //   Bas   — SAMMA URL som hjältelagret (loader + HERO_SIZES → samma srcset-
-  //           kandidat) → öppning och pilnavigering är rena cache-träffar,
-  //           bilden syns direkt (grannarna är redan varma via förladdningen).
-  //   Hi-res — fast w_1600 (unoptimized → ingen loader-uppskalning), tonas in
-  //           när den dekodats. Monteras när man zoomar (s > 1.05) OCH direkt
-  //           vid öppning om scenen behöver fler pixlar än baslagret har (se
-  //           effekten nedan). Baslagret är valt för hjältens 544 px-kolumn,
-  //           scenen är upp till 880 px: på dator och surfplatta sträcktes
-  //           bilden ut 1,15–2 gånger och såg suddig ut tills man zoomat
-  //           (Leonard 2026-10-02). På mobil räcker baslagret och inget nytt
-  //           hämtas. Sparläge får hi-res bara vid zoom, som förut.
-  // Hi-res spåras per BILD-URL (inte som boolean): en boolean överlever bildbytet
-  // en render för länge — pilnavigering efter en zoom monterade då ett hi-res-
-  // lager för den NYA bilden och sköt iväg en bortkastad w_1600-fetch innan
-  // reset-effekten hann köra (uppmätt på preview). Med URL:en som nyckel blir
-  // render-villkoret `lbHiFor === main` falskt I SAMMA render som bytet — ingen
-  // effekt-race, ingen spökfetch.
-  const [lbHiFor, setLbHiFor] = useState<string | null>(null);
-  const [lbHiReadyFor, setLbHiReadyFor] = useState<string | null>(null);
-  const lbWrapRef = useRef<HTMLDivElement>(null);
+  // ── Förstoringens skarpa bild (Leonard 2026-12-10) ──────────────────────────
+  // Två lager. Basen är huvudbildens EXAKTA fil (samma laddare och sizes, alltså
+  // en cache-träff som syns direkt). Den skarpa är originalets egen storlek,
+  // hela bilden, q_90 (zoomAdress, lib/zoom-bild.ts). Mätt på www före bytet:
+  //   - den skarpa var fill/w_1600,q_72: förstorad och beskuren (arkivskåpets
+  //     1200 × 1500 blev 1600 × 1600), och Aosoms 2000 px användes inte;
+  //   - klickzoomen var alltid 2,5 gånger: 1,15 skärmpixlar per bildpixel i 1x
+  //     och 2,31 i 2x;
+  //   - den skarpa tonades in först efter laddning, så bläddra-och-zooma visade
+  //     basen förstorad 2,5 gånger i 0,3–0,8 s.
+  // Nu:
+  //   - den skarpa hämtas och avkodas (new Image + decode) när förstoringen
+  //     öppnas, och på datorn för nästa bild när den är klar;
+  //   - zoomen väntar på den (snurra) och förstorar aldrig mer än filen räcker
+  //     till: som mest en bildpixel per skärmpixel (zoomSkala, devicePixelRatio);
+  //   - räcker filen inte till en synlig zoom (under ZOOM_MINST) går det inte att
+  //     zooma, och pekaren och nyp-tipset säger det.
+  // Sparläge (datasparläge, 2g): ingen förladdning. Den skarpa hämtas när man
+  // zoomar, och zoomen väntar på den.
+  // Nyckeln är huvudbildens adress (`main`), inte den skarpa filens.
+  const [zoomFiler, setZoomFiler] = useState<Record<string, { b: number; h: number } | "fel">>({});
+  const zoomLaddas = useRef(new Set<string>());
+  const laddaZoom = useCallback((src: string) => {
+    if (!src || zoomLaddas.current.has(src)) return;
+    zoomLaddas.current.add(src);
+    const im = new window.Image();
+    im.decoding = "async";
+    const klar = () => setZoomFiler((f) => ({ ...f, [src]: { b: im.naturalWidth, h: im.naturalHeight } }));
+    const fel = () => {
+      // Ett nytt försök när man zoomar nästa gång.
+      zoomLaddas.current.delete(src);
+      setZoomFiler((f) => ({ ...f, [src]: "fel" }));
+    };
+    // decode() saknas i mycket gamla webbläsare, och Safari har avvisat den för
+    // bilder som ändå laddats: då avgör load-händelsen och bildens mått.
+    const laddad = new Promise<void>((ja, nej) => { im.onload = () => ja(); im.onerror = () => nej(); });
+    im.src = zoomAdress(src);
+    (typeof im.decode === "function" ? im.decode().catch(() => laddad) : laddad).then(
+      () => (im.naturalWidth > 0 ? klar() : fel()),
+      fel,
+    );
+  }, []);
+  const zoomFil = zoomFiler[main];
+  const skarpKlar = Boolean(zoomFil && zoomFil !== "fel");
+  // Zoom som väntar på den skarpa filen: klickpunkten relativt scenens mitt och
+  // scenens storlek vid klicket.
+  type VantandeZoom = { src: string; px: number; py: number; b: number; h: number };
+  const [vantarZoom, setVantarZoom] = useState<VantandeZoom | null>(null);
+  // Nyp innan den skarpa filen är klar: snurran visas tills den är det.
+  const [nypVantar, setNypVantar] = useState<string | null>(null);
+  const lbStageRef = useRef<HTMLDivElement>(null);
+  /** Hur mycket den skarpa filen räcker till i förstoringens ruta just nu. */
+  const zoomGrans = useCallback((scen: { width: number; height: number }): number => {
+    const fil = zoomFiler[main];
+    return fil && fil !== "fel" ? zoomSkala(fil.b, fil.h, scen.width, scen.height, window.devicePixelRatio || 1) : 1;
+  }, [zoomFiler, main]);
+  // Den väntande zoomen avgörs under renderingen, inte i en effekt: stängd
+  // förstoring eller en annan bild släpper den, en klar fil gör zoomen. Samma
+  // mönster som glomVisad nedan (React: "adjusting state when a prop changes").
+  if (vantarZoom) {
+    const fil = zoomFiler[vantarZoom.src];
+    if (!lightbox || vantarZoom.src !== main) setVantarZoom(null);
+    else if (fil) {
+      setVantarZoom(null);
+      const s = fil === "fel" ? 1 : zoomSkala(fil.b, fil.h, vantarZoom.b, vantarZoom.h, window.devicePixelRatio || 1);
+      if (kanZooma(s)) setView({ s, x: -vantarZoom.px * (s - 1), y: -vantarZoom.py * (s - 1) });
+    }
+  }
+  if (nypVantar && !lightbox) setNypVantar(null);
+  const snurrar = Boolean(vantarZoom) || (nypVantar === main && !skarpKlar && zoomFil !== "fel");
+  /** En fil som felade förra gången får ett nytt försök (bara i en händelse). */
+  const glomFel = () => {
+    if (zoomFil === "fel") setZoomFiler((f) => { const n = { ...f }; delete n[main]; return n; });
+  };
+  // Förladdning: bilden man står på, och på datorn nästa när den är klar. På
+  // telefonen bara bilden man står på: filerna väger 0,05–0,65 MB.
   useEffect(() => {
-    if (!lightbox) { setLbHiFor(null); setLbHiReadyFor(null); }
+    if (!lightbox || !main || skipSpeculative()) return;
+    laddaZoom(main);
+    if (skarpKlar && imgs.length > 1 && window.matchMedia?.("(pointer: fine)").matches) {
+      laddaZoom(imgs[(active + 1) % imgs.length]);
+    }
+  }, [lightbox, main, active, imgs, skarpKlar, laddaZoom]);
+  // Förstoringens ruta och skärmens täthet, mätta när rutan ändras (öppning,
+  // fönster, webbläsarzoom). Räcker bilden till en synlig zoom? Okänt (filen
+  // laddas, rutan inte mätt) = ja, så att klicket väntar på filen i stället för
+  // att ingenting händer.
+  const [scen, setScen] = useState<{ b: number; h: number; dpr: number } | null>(null);
+  useEffect(() => {
+    const el = lbStageRef.current;
+    if (!lightbox || !el) return;
+    const mat = () => setScen({ b: el.clientWidth, h: el.clientHeight, dpr: window.devicePixelRatio || 1 });
+    const ro = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(mat);
+    ro?.observe(el);
+    window.addEventListener("resize", mat);
+    return () => { ro?.disconnect(); window.removeEventListener("resize", mat); };
   }, [lightbox]);
-  useEffect(() => {
-    if (lightbox && view.s > 1.05) setLbHiFor(main); // no-op-render när oförändrad
-  }, [lightbox, view.s, main]);
-  // Räcker baslagret för den ozoomade scenen? Mätt på preview (pixlar som
-  // behövs / baslagrets kandidat): dator 738/640, 125 % skalning 885/750,
-  // retina 1476/1200, surfplatta 1508/750, mobil 1026/1200. Bara mobilen
-  // räckte. Avgörs när baslagret valt kandidat (currentSrc satt); vid en
-  // cache-träff direkt, annars vid de sena sveparna.
-  useEffect(() => {
-    if (!lightbox) return;
-    const avgor = () => {
-      const wrap = lbWrapRef.current;
-      const im = wrap?.querySelector<HTMLImageElement>("img.lb-base");
-      const har = im ? kandidatBredd(im) : 0;
-      if (!wrap || !har) return;
-      // offsetWidth/-Height ignorerar zoomens transform. Bilden är kvadratisk
-      // och visas med object-fit:contain, alltså i scenens kortaste sida.
-      const behov = Math.min(wrap.offsetWidth, wrap.offsetHeight) * (window.devicePixelRatio || 1);
-      // har < LB_HI: på en skärm med mycket hög pixeltäthet kan baslagret redan
-      // vara större än hi-res, och då vore bytet en försämring.
-      if (behov > har * 1.05 && har < LB_HI && !skipSpeculative()) setLbHiFor(main);
-    };
-    avgor();
-    const t1 = setTimeout(avgor, 60);
-    const t2 = setTimeout(avgor, 400);
-    return () => { clearTimeout(t1); clearTimeout(t2); };
-  }, [lightbox, main]);
-  // Cache-träffs-detektering för hi-res-lagret: onLoad fyrar inte för en bild som
-  // redan låg i cachen vid mount (samma next/image-fälla som hjältelagren, samma
-  // botemedel: synk-scan + sena svep med setTimeout — inte rAF, som pausas i dold
-  // flik).
-  useEffect(() => {
-    if (!lbHiFor) return;
-    const scan = () => {
-      const im = lbWrapRef.current?.querySelector<HTMLImageElement>("img.lb-hi");
-      if (im && im.complete && im.naturalWidth > 0) setLbHiReadyFor(lbHiFor);
-    };
-    scan();
-    const t1 = setTimeout(scan, 60);
-    const t2 = setTimeout(scan, 400);
-    return () => { clearTimeout(t1); clearTimeout(t2); };
-  }, [lbHiFor]);
+  const zoombar = !(zoomFil && zoomFil !== "fel" && scen) || kanZooma(zoomSkala(zoomFil.b, zoomFil.h, scen.b, scen.h, scen.dpr));
 
   // ── Hjälte-crossfade (ersätter <Image key={main}>) ──────────────────────────
   // Tidigare remountade en enda <Image> via key={src} vid varje variant-/bildbyte.
@@ -601,6 +625,8 @@ export function Gallery({
     if (ptrs.current.size === 2) {
       const [a, b] = [...ptrs.current.values()];
       gesture.current = { mode: "pinch", startDist: dist(a, b) || 1, startScale: view.s };
+      if (!skarpKlar) { glomFel(); setNypVantar(main); }
+      laddaZoom(main); // i sparläge hämtas den skarpa först nu
     } else if (ptrs.current.size === 1) {
       gesture.current = view.s > 1
         ? { mode: "pan", sx: e.clientX, sy: e.clientY, bx: view.x, by: view.y, moved: false }
@@ -613,7 +639,10 @@ export function Gallery({
     const g = gesture.current; if (!g) return;
     if (g.mode === "pinch" && ptrs.current.size >= 2) {
       const [a, b] = [...ptrs.current.values()];
-      const s = clamp(g.startScale * (dist(a, b) / g.startDist), 1, 4);
+      // Aldrig mer än den skarpa filen räcker till (lib/zoom-bild.ts). Innan den
+      // är klar går det inte att nypa större än 1: då hade basen förstorats.
+      const tak = zoomGrans((e.currentTarget as HTMLElement).getBoundingClientRect());
+      const s = clamp(g.startScale * (dist(a, b) / g.startDist), 1, Math.max(1, tak));
       setView((v) => ({ ...v, s }));
     } else if (g.mode === "pan") {
       // Klampa panoreringen så bildlagret ALLTID täcker scenen. Utan gräns kunde
@@ -660,13 +689,24 @@ export function Gallery({
     ptrs.current.delete(e.pointerId);
     if (ptrs.current.size === 0) { setGesturing(false); gesture.current = null; }
   };
-  // Toggla mellan 1× och 2.5×; vid inzoom centreras tap-punkten.
+  // Toggla mellan 1× och så mycket den skarpa filen räcker till (högst 2,5×);
+  // vid inzoom centreras tap-punkten. Är filen inte klar väntar zoomen på den
+  // (snurra) i stället för att förstora basen. Ett klick till ångrar väntan.
   const toggleZoomAt = (e: React.PointerEvent) => {
     if (view.s > 1.05) { resetView(); return; }
+    if (vantarZoom) { setVantarZoom(null); return; }
     const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
-    const s = 2.5;
     const px = e.clientX - (r.left + r.width / 2);
     const py = e.clientY - (r.top + r.height / 2);
+    if (!skarpKlar) {
+      // Utan att ett gammalt "fel" tas bort hade väntan släppts direkt.
+      glomFel();
+      setVantarZoom({ src: main, px, py, b: r.width, h: r.height });
+      laddaZoom(main);
+      return;
+    }
+    const s = zoomGrans(r);
+    if (!kanZooma(s)) return;
     setView({ s, x: -px * (s - 1), y: -py * (s - 1) });
   };
 
@@ -770,7 +810,7 @@ export function Gallery({
               width={800}
               height={800}
               data-src={src}
-              loader={isWix ? wixMainLoader : undefined}
+              loader={isWix ? wixHjalteLoader : undefined}
               {...(isInitial
                 ? { preload: true as const, fetchPriority: "high" as const }
                 : {
@@ -784,7 +824,9 @@ export function Gallery({
               // bakgrund kräver placeholder="empty".
               placeholder={underBild ? "empty" : "blur"}
               blurDataURL={isInitial ? (mainBlur || SHIMMER_BLUR) : SHIMMER_BLUR}
-              style={underBild ? somBakgrund(underBild) : undefined}
+              // Bara tills lagrets egen fil kommit: den visas hel (contain), och
+              // kortets kvadratiska fil hade annars synts i de vita kanterna.
+              style={underBild && !loaded[src] ? somBakgrund(underBild) : undefined}
               sizes={HERO_SIZES}
               className={`ghero-layer ${isInitial ? "ghero-base" : ""} ${src === shown ? "is-shown" : ""}`}
               draggable={false}
@@ -928,7 +970,8 @@ export function Gallery({
             <button className="lb-nav lb-prev" onClick={(e) => { e.stopPropagation(); go(-1); }} aria-label="Föregående bild">‹</button>
           )}
           <div
-            className={`lb-stage ${view.s > 1 ? "zoomed" : ""}`}
+            ref={lbStageRef}
+            className={`lb-stage ${view.s > 1 ? "zoomed" : ""} ${zoombar ? "" : "ingen-zoom"} ${vantarZoom ? "vantar" : ""}`}
             onClick={(e) => e.stopPropagation()}
             onPointerDown={onStageDown}
             onPointerMove={onStageMove}
@@ -937,18 +980,17 @@ export function Gallery({
           >
             <div
               className="lb-imgwrap"
-              ref={lbWrapRef}
               style={{
                 transform: `translate(${view.x}px, ${view.y}px) scale(${view.s})`,
                 transition: gesturing ? "none" : "transform .28s cubic-bezier(.2,.7,.2,1)",
               }}
             >
-              {/* Bas: hjältens exakta URL (cache-träff → syns direkt). Samma
-                  kvadratiska fill-familj som hi-res → pixeljusterad uppgradering. */}
+              {/* Bas: hjältens exakta URL (cache-träff → syns direkt). Hela
+                  bilden, som den skarpa, så bytet sker utan att bilden flyttar sig. */}
               <Image
                 key={"b" + main}
                 src={main}
-                loader={main.includes("static.wixstatic.com") ? wixMainLoader : undefined}
+                loader={main.includes("static.wixstatic.com") ? wixHjalteLoader : undefined}
                 alt={altForImage(main, active, alt, imageAlts)}
                 fill
                 sizes={HERO_SIZES}
@@ -957,31 +999,31 @@ export function Gallery({
                 loading="eager"
                 draggable={false}
               />
-              {/* Hi-res: monteras vid zoom, eller direkt när scenen behöver fler
-                  pixlar än baslagret har. Tonas in när den dekodats.
-                  unoptimized → src:en används ordagrant (w_1600), den globala
-                  loadern får inte skala upp den till w_3840 igen. Tom alt —
-                  baslagret bär bildens alt-text. */}
-              {lbHiFor === main && (
+              {/* Skarp: originalets egen storlek, hela bilden, q_90 (zoomAdress).
+                  Visas först när den är hämtad och avkodad (laddaZoom), så den
+                  ligger redan i minnet. unoptimized → adressen används ordagrant.
+                  Tom alt: baslagret bär bildens alt-text. */}
+              {skarpKlar && (
                 <Image
                   key={"h" + main}
-                  src={medSkarpning(tightFillUrl(main, LB_HI, LB_HI))}
+                  src={zoomAdress(main)}
                   unoptimized
                   alt=""
                   fill
+                  loading="eager"
                   className="lb-hi"
-                  style={{ objectFit: "contain", opacity: lbHiReadyFor === main ? 1 : 0, transition: "opacity .25s ease" }}
-                  onLoad={() => setLbHiReadyFor(main)}
+                  style={{ objectFit: "contain" }}
                   draggable={false}
                 />
               )}
             </div>
+            {snurrar && <span className="lb-spin" aria-hidden />}
           </div>
           {imgs.length > 1 && (
             <button className="lb-nav lb-next" onClick={(e) => { e.stopPropagation(); go(1); }} aria-label="Nästa bild">›</button>
           )}
           {imgs.length > 1 && <div className="lb-count">{active + 1} / {imgs.length}</div>}
-          <div className="lb-hint" aria-hidden>Nyp för att zooma · svep ned för att stänga</div>
+          <div className="lb-hint" aria-hidden>{zoombar ? "Nyp för att zooma · svep ned för att stänga" : "Svep ned för att stänga"}</div>
         </div>,
         document.body
       )}

@@ -93,7 +93,8 @@ export function valBilder(
  * `kandidater` är [src, srcset] per bild, byggda med galleriets egen laddare
  * (lib/hjaltebild-varm.ts), så att webbläsaren väljer samma fil som galleriet
  * sedan begär. Bilden visas som bakgrund i .gmain medan sidans egna bilder är
- * dolda, och galleriet tar bort den när dess eget lager visas.
+ * dolda, och galleriet tar bort den när dess eget lager visas. Hela bilden på
+ * vit platta (contain), som huvudbilden (lib/zoom-bild.ts, 2026-12-10).
  */
 export function valBildSkript(vb: ValBilder, kandidater: ReadonlyArray<readonly [string, string]>, sizes: string): string {
   if (vb.bilder.length === 0) return "";
@@ -104,7 +105,7 @@ export function valBildSkript(vb: ValBilder, kandidater: ReadonlyArray<readonly 
     `im.sizes=${j(sizes)};if(b[1])im.srcset=b[1];` +
     "im.onload=function(){if(!document.getElementById('pdp-val-vantar'))return;" +
     "var t=document.createElement('style');t.id='pdp-val-bild';" +
-    "t.textContent='.pdp .gallery .gmain{background-image:url(\"'+(im.currentSrc||im.src)+'\");background-size:cover;background-position:center}.pdp .gallery .gmain .ghero-spin{display:none}';" +
+    "t.textContent='.pdp .gallery .gmain{background-image:url(\"'+(im.currentSrc||im.src)+'\");background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#fff}.pdp .gallery .gmain .ghero-spin{display:none}';" +
     "document.head.appendChild(t);setTimeout(function(){t.remove()},8000)};" +
     "im.src=b[0]}"
   );

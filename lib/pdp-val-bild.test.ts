@@ -161,6 +161,8 @@ describe("sidans tidiga skript hämtar och visar valets bild", () => {
     assert.match(skript, /t\.id='pdp-val-bild';/);
     assert.match(skript, /setTimeout\(function\(\)\{t\.remove\(\)\},8000\)/);
     assert.match(skript, /\.pdp \.gallery \.gmain\{background-image:url\(/);
+    // Hela bilden på vit platta, som huvudbilden (lib/zoom-bild.ts, 2026-12-10).
+    assert.match(skript, /background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#fff\}/);
   });
 
   it("☠️ skriptet går att köra: en riktig bild väljs och ritas som bakgrund", () => {

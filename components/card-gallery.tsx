@@ -201,13 +201,14 @@ const arPekskarm = () =>
 // Kortets `sizes` (kortSizes, lib/bild-sizes.ts) delas med förladdningen nedan,
 // så att båda väljer samma bild.
 //
-// ☠️ KORTETS BILDER HAR HUVUDBILDENS LADDARE (wixMainLoader), inte den globala
+// ☠️ KORTETS BILDER HAR wixMainLoader (lib/hjalte-loader.ts), inte den globala
 // (2026-11-25). På datorn är rutan 265 px bred, och filen ska vara exakt 265
 // eller 530 px: den globala laddaren ger 640 px för 530w, eftersom alla andra
-// bilder ska ha de filstorlekar de alltid haft (lib/image-loader.ts). Samma
-// laddare som huvudbilden ger dessutom samma adresser, så ett kort man tryckt
-// på har redan huvudbildens fil i minnet. Förladdningen nedan MÅSTE använda
-// samma laddare, annars hämtas bilden två gånger.
+// bilder ska ha de filstorlekar de alltid haft (lib/image-loader.ts).
+// Huvudbilden har sedan 2026-12-10 en egen laddare (wixHjalteLoader: hela
+// bilden, q_80); ett kort man tryckt på visas under den medan den hämtas
+// (kortbildFor, lib/hjaltebild-varm.ts). Förladdningen nedan MÅSTE använda
+// kortets laddare, annars hämtas bilden två gånger.
 
 const forladdade = new Set<string>();
 /** Hämtar kortets huvudbild till webbläsarens cache innan kortet visas: samma

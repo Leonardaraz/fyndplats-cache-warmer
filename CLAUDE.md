@@ -9143,6 +9143,95 @@ srcset och flyttar andra rutors val. `lib/bild-sizes.test.ts` fäller om ett
 vanligt läge hamnar utanför 1,45–1,98x, och om villkoren hamnar före en
 `max-width`-gren eller får en vw-term (Next läser vw-termerna).
 
+## Produktsidans huvudbild och förstoringens zoom: hela bilden, skarp zoom (Leonard 2026-12-10)
+
+Leonard: produktbilderna ser mjuka ut på datorn, och särskilt suddiga när man
+zoomar i förstoringen. Mätt på www 2026-12-10 med arkivskåpet (VEVOR) och två
+Aosom-fåtöljer (`/produkt/baddfatolj-med-armstod`,
+`/produkt/fatolj-petrolbla-manchester-fotpall`), vid 1x, 1,25x, 1,5x, 2x och
+Chrome 75 %:
+
+- **Förstoringens skarpa lager var `fill/w_1600,h_1600,al_c,q_72`.** Wix
+  `fill` FÖRSTORAR och beskär: arkivskåpets original är 1200 × 1500, och filen
+  blev 1600 × 1600 av en kvadrat ur mitten (topp och botten bortskurna).
+  Aosom-originalen är 2000 × 2000, och zoomen använde bara 1600 px av dem.
+- **Klickzoomen var alltid 2,5 gånger.** Scenen är 880 × 738 css px på en
+  skärm som är 900 px hög. Zoomad blev det 1,15 skärmpixlar per bildpixel i 1x,
+  1,38 i 1,25x, 1,54 i 1,5x och 2,31 i 2x, av en fil som redan var förstorad.
+- **Den skarpa tonades in först när den laddats.** Bläddrade man och zoomade
+  direkt syntes huvudbildens fil (542–1200 px) förstorad 2,5 gånger i 0,3–0,8 s.
+- **Huvudbilden var `fill` med q_72**, samma som korten. En hög bild beskars
+  till en kvadrat, och q_72 gjorde mörka jämna ytor grumliga.
+- Huvudbildens `sizes` var redan rätt (542 i 1x, 1084 i 2x, 1200 i 1,25x och
+  1,5x, 750 i 75 %), se avsnittet ovan. Det var inte filvalet som var felet.
+
+**Wix `fit` förstorar aldrig och beskär aldrig** (mätt): `fit/w_3000,h_3000`
+ger originalet i dess egen storlek, 1200 × 1500 och 2000 × 2000. För en
+kvadratisk bild ger `fit` och `fill` samma pixlar.
+
+| Fil | Original | Zoom förut (fill 1600 q72) | Zoom nu (fit 3000 q90) |
+|---|---|---|---|
+| Arkivskåpet | 1200 × 1500, 86 kB | 1600 × 1600, 32 kB | 1200 × 1500, 48 kB |
+| Bäddfåtöljen | 2000 × 2000, 979 kB | 1600 × 1600, 70 kB | 2000 × 2000, 364 kB |
+| Fåtöljen petrol | 2000 × 2000, 1 248 kB | 1600 × 1600, 282 kB | 2000 × 2000, 643 kB |
+
+Huvudbilden, fill q_72 → fit q_80, med skärpningen (kB, 542 · 750 · 1084 ·
+1200 px): arkivskåpet 8,1→8,6 · 13→13,3 · 20,9→21,5 · 25→24,7 (en hög bild får
+färre pixlar med fit); bäddfåtöljen 8,3→10,4 · 12,4→15,8 · 24,5→36,4 ·
+30,9→46,2; fåtöljen petrol 13,2→17,5 · 33,4→43,6 · 109,7→133,9 · 143→173,6.
+
+**Lösningen** (`lib/zoom-bild.ts`, `lib/hjalte-loader.ts`,
+`components/gallery.tsx`, `app/globals.css`):
+
+- `wixHjalteLoader`: huvudbilden och förstoringens baslager. Hela bilden
+  (`fit`), q_80, med skärpningen och PNG→JPEG som förut. Visas med
+  `object-fit:contain` på vit platta. `lib/hjaltebild-varm.ts` (förhämtningen
+  i trycket och sidans tidiga variantskript) bygger med samma laddare.
+- `zoomAdress`: förstoringens skarpa bild, originalets egen storlek (högst
+  3 000 px), hela bilden, q_90, utan skärpning. Den hämtas och avkodas
+  (`new Image` + `decode()`) när förstoringen öppnas, och visas först då, utan
+  intoning. På datorn (`pointer: fine`) hämtas också nästa bild när den
+  aktuella är klar; på telefonen bara den aktuella. Sparläge: ingenting förrän
+  man zoomar.
+- `zoomSkala`: zoomen förstorar som mest en bildpixel per skärmpixel
+  (`devicePixelRatio`, som också följer Chromes zoom), och högst 2,5 gånger.
+  Bilden räknas i sin egen form (contain), inte som en kvadrat. Under 1,15
+  gånger (`ZOOM_MINST`) går det inte att zooma: pekaren blir en vanlig pil och
+  nyp-tipset säger bara "Svep ned för att stänga".
+- Klickar man innan den skarpa filen är klar väntar zoomen på den (snurra,
+  pekaren `progress`); ett klick till ångrar. Nyp går inte över 1 förrän filen
+  är klar. Den väntande zoomen avgörs under renderingen, inte i en effekt.
+
+| Zoomen nu (scenen i css px) | 1x (880 × 738) | 1,25x (880 × 708) | 1,5x (880 × 656) | 2x (880 × 738) | 75 % (880 × 880) |
+|---|---|---|---|---|---|
+| Aosom 2000 × 2000 | 2,5 | 2,26 | 2,03 | 1,36 | 2,5 |
+| Arkivskåpet 1200 × 1500 | 2,03 | 1,69 | 1,52 | ingen (1,02) | 2,5 |
+
+☠️ **Regler:**
+
+- Använd aldrig `fill` för huvudbilden eller zoomen: den förstorar och
+  beskär. `fit` ger hela bilden och aldrig fler pixlar än originalet.
+- Korten och bildrutorna under huvudbilden har kvar `wixMainLoader` (fill,
+  q_72), med flit. q_80 hade gjort listsidorna 20–50 % tyngre, och en hög bild
+  hade fått vita kanter i varje kort. Huvudbilden, förstoringens bas och
+  förhämtningen MÅSTE ha samma laddare och `sizes`, annars hämtas bilden två
+  gånger (`lib/zoom-bild.test.ts` och `lib/sok-lage.test.ts` fäller).
+- Kortets och bildrutans förhandsbild (bakgrunden under ett lager) tas bort
+  när lagrets egen fil kommit: den är kvadratiskt beskuren och hade synts i de
+  vita kanterna på en hög bild.
+- Höj inte zoomens tak utan att mäta: över en bildpixel per skärmpixel blir
+  det bara suddigare.
+
+**Kvar, och kan inte rättas i koden:**
+
+- VEVOR:s original är svaga: arkivskåpets är 1200 × 1500 och 86 kB. På en
+  2x-skärm visas det redan med en bildpixel per skärmpixel, så zoomen stängs
+  av där. Bättre bilder kräver bättre original.
+- Telefonens egen sidzoom (nyp på sidan, utanför förstoringen) förstorar
+  huvudbildens fil. Den styr webbläsaren, inte vi.
+- De nya adresserna är kalla hos Wix: första besökaren per bild och storlek
+  väntar 0,2–0,6 s längre, en gång (som i avsnittet ovan). Inte värmt.
+
 ## Startsidans hjälte: samma vinklade vägg, skarpa bilder (Leonard 2026-11-26)
 
 Leonard, med en skärmbild av hjältens tre brickor inringade: "vi gjorde

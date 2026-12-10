@@ -348,14 +348,14 @@ describe("produktsidans huvudbild börjar hämtas i trycket", () => {
   const galleri = las("components", "gallery.tsx");
 
   it("☠️ förhämtningen och galleriet bygger adressen med samma laddare, sizes och mått", () => {
-    assert.match(varm, /getImageProps\(\{ src: bild, alt: "", width: 800, height: 800, sizes: HERO_SIZES, loader: wixMainLoader \}\)/);
+    assert.match(varm, /getImageProps\(\{ src: bild, alt: "", width: 800, height: 800, sizes: HERO_SIZES, loader: wixHjalteLoader \}\)/);
     assert.match(galleri, /width=\{800\}\s+height=\{800\}/);
-    assert.match(galleri, /loader=\{isWix \? wixMainLoader : undefined\}/);
+    assert.match(galleri, /loader=\{isWix \? wixHjalteLoader : undefined\}/);
     assert.match(galleri, /sizes=\{HERO_SIZES\}/);
-    assert.match(galleri, /import \{ wixMainLoader \} from "\.\.\/lib\/hjalte-loader";/);
-    assert.doesNotMatch(galleri, /function wixMainLoader/);
+    assert.match(galleri, /import \{[^}]*\bwixHjalteLoader\b[^}]*\} from "\.\.\/lib\/hjalte-loader";/);
+    assert.doesNotMatch(galleri, /function wixMainLoader|function wixHjalteLoader/);
     // Skärpningen (lib/wix-crop.ts) ligger i laddaren, så att båda får den.
-    assert.match(las("lib", "hjalte-loader.ts"), /return medSkarpning\(tightFillUrl\(src, width, width, quality \|\| 72\)\);/);
+    assert.match(las("lib", "hjalte-loader.ts"), /return medSkarpning\(helBildUrl\(nyckel, width, quality \|\| HJALTE_KVALITET, crop\)\);/);
   });
 
   it("☠️ förhämtningen har hög prioritet och sätts före adressen (listans bilder delar förbindelsen)", () => {
@@ -399,7 +399,7 @@ describe("produktsidans huvudbild börjar hämtas i trycket", () => {
     assert.match(galleri, /const \[kortbild\] = useState\(\(\) => kortbildFor\(main\)\);/);
     assert.match(galleri, /const underBild = isInitial && kortbild \? kortbild : forhand\[src\];/);
     assert.match(galleri, /placeholder=\{underBild \? "empty" : "blur"\}/);
-    assert.match(galleri, /style=\{underBild \? somBakgrund\(underBild\) : undefined\}/);
+    assert.match(galleri, /style=\{underBild && !loaded\[src\] \? somBakgrund\(underBild\) : undefined\}/);
     assert.match(galleri, /const somBakgrund = \(url: string\) => \(\{\s+backgroundImage: `url\("\$\{url\.replace\(\/"\/g, "%22"\)\}"\)`,\s+backgroundSize: "cover",\s+backgroundPosition: "center",\s+\}\);/);
   });
 
