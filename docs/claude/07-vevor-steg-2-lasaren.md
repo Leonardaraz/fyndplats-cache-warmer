@@ -286,7 +286,7 @@ Mätt samma kväll, bara läsning:
 | 135 av 135 | hade availability `Discontinued` när de hämtades |
 | 28 | av dem hade `stock` över noll, upp till 1 360 |
 | 36 | av de 115 produkterna stod i lager hos oss, helt eller för någon variant |
-| 9 | av dem synliga i butiken (för tre av dem gällde det en variant av flera) |
+| 9 | av dem synliga i butiken (för två av dem gällde det en variant av flera) |
 | 190 | artiklar med okänt besked i varje synkkörning (`okantBesked`) |
 
 Tre av sidorna renderades i Chromium: knappmaskinen (`stock` 0), odlingstältet
