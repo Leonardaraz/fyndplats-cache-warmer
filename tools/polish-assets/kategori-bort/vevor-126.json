@@ -1,0 +1,29 @@
+{
+  "namn": "vevor-126",
+  "rader": [
+    {
+      "kort": "25a26ad7",
+      "pid": "25a26ad7-7991-43ce-9582-e39212257a58",
+      "bort": [
+        "Bygg & Renovering > Beslag & järnvaror",
+        "Bygg & Renovering"
+      ],
+      "behall": [
+        "Verktyg & Maskiner",
+        "Verktyg & Maskiner > Lyft & transport"
+      ]
+    },
+    {
+      "kort": "78bd83c4",
+      "pid": "78bd83c4-6086-4198-965a-548fcbc70bce",
+      "bort": [
+        "Bygg & Renovering > El & installation",
+        "Bygg & Renovering"
+      ],
+      "behall": [
+        "Verktyg & Maskiner",
+        "Verktyg & Maskiner > Verkstadsmaskiner"
+      ]
+    }
+  ]
+}
