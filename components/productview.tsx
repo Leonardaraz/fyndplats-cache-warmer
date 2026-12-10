@@ -17,7 +17,7 @@ import { flestaHarBild, variantLage, visaAxelnamn, visaValnamn } from "../lib/va
 import { DeliveryEstimate } from "./delivery-estimate";
 import { PaymentMarks } from "./payment-marks";
 import { KlarnaOSM } from "./klarna-osm";
-import { Medlemspris } from "./medlemspris";
+import { Medlemspris, type VisatMedlemspris } from "./medlemspris";
 import { TidigarePris } from "./tidigare-pris";
 import { formatPrice } from "../lib/price-range";
 import { ratingSummary } from "../lib/rating";
@@ -358,6 +358,9 @@ export function ProductView({
   // fast kortet visade svart (2026-10-01).
   const forstaVal = forvalIndex(options?.choices, images[0]);
   const [sel, setSel] = useState(forstaVal);
+  // Medlemspriset rutan visar, så att mobilens fasta köprad säger samma pris
+  // (components/medlemspris.tsx). Null för alla andra: då står listpriset.
+  const [medlemsVisat, setMedlemsVisat] = useState<VisatMedlemspris | null>(null);
   const [added, setAdded] = useState(false);
   // Beskrivningen efter första stycket, bakom "Läs mer" (Leonard 2026-12-06).
   const [helaBeskrivningen, setHelaBeskrivningen] = useState(false);
@@ -938,7 +941,13 @@ export function ProductView({
           {ordinarie > 0 && <TidigarePris belopp={formatPrice(ordinarie)} className="pdp-price-old" />}
           {/* Medlemspriset hämtas i webbläsaren för en inloggad medlem; sidan
               själv är densamma för alla (medlemskapet E2-2). */}
-          <Medlemspris produktId={productId} variantId={variantId} varianter={medlemsVarianter} rea={Boolean(onSale)} />
+          <Medlemspris
+            produktId={productId}
+            variantId={variantId}
+            varianter={medlemsVarianter}
+            rea={Boolean(onSale)}
+            onVisat={setMedlemsVisat}
+          />
           <KlarnaOSM priceNum={currentPriceNum} />
           {/* Lagerstatus visas i leveransboxen ("✓ I lager · Beräknad leverans…")
               — en fristående pill här såg övergiven ut. Slut-i-lager-läget bärs
@@ -1160,8 +1169,16 @@ export function ProductView({
     <div className={`sticky-buy-mobile${kopSyns ? " is-gomd" : ""}`} aria-hidden={!buyable || kopSyns}>
       <div className="sticky-buy-inner">
         <div className="sticky-buy-info">
-          <div className="sticky-buy-price">{displayPrice}</div>
-          <div className="sticky-buy-name">{variantLabel ? `${name} · ${fmtDim(variantLabel)}` : name}</div>
+          {/* En medlem med medlemspris ser rutans belopp, och etiketten
+              framför valet i stället för varans namn; alla andra som förut. */}
+          <div className="sticky-buy-price">{medlemsVisat ? medlemsVisat.belopp : displayPrice}</div>
+          <div className="sticky-buy-name">
+            {medlemsVisat
+              ? `${medlemsVisat.etikett} · ${variantLabel ? fmtDim(variantLabel) : name}`
+              : variantLabel
+                ? `${name} · ${fmtDim(variantLabel)}`
+                : name}
+          </div>
         </div>
         <button
           className="buy sticky-buy-btn"

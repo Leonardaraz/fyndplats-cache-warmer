@@ -3879,6 +3879,31 @@ medlemmar med `testare: true`) eller `pa`. Den är skild från `lage`.
     förhandsbygget. Rean ligger i `breakdown.fullPrice` (mätt: 1 519 mot
     styckpriset 1 029), så en reavara får fortfarande inget medlemspris.
 
+**Mobilens fasta köprad visar medlemmens pris** (granskningen av produktsidan
+för medlemmar, 2026-12-10). Köpraden längst ner på telefonen visade alltid
+listpriset, också när rutan ovanför sa "Ditt medlemspris". Nu skickar rutan
+sitt belopp till produktsidan (`onVisat` i `components/medlemspris.tsx`), och
+köpraden visar det, med etiketten framför valet i stället för varans namn:
+"Ditt medlemspris · Gräddvit", för företaget "Ditt företagspris, exkl. moms"
+eller "Pris för företaget, exkl. moms". Rean, en vara som inte omfattas, Brons
+och ett fel ger listpriset som förut.
+- ☠️ Beloppet sätts i samma gren i `rutan()` som ritar rutan, så att de två
+  aldrig kan säga olika (`lib/medlem/kopraden.test.ts` kräver ett `visat` per
+  utfall). Procenten står aldrig i köpraden: regeln om det tidigare priset
+  (`jamforelse.ts`) avgör den i rutan.
+- Beroendet är en sträng (`visatText`), så att ett nytt svar med samma pris
+  inte ritar om sidan, och utan medlem sätts samma null som sidan redan har.
+
+**Så provas produktsidan som medlem utan att logga in** (granskningen
+2026-12-10): sätt kakan `fp_medlem_inne` (`1` privat, `f` företag) och byt
+svaret från `/api/medlem/priser` i webbläsaren (Playwright `route`), med
+variant-id:na ur frågans `v`. Sidan, skriptet i HTML, rutan och stilarna är
+då butikens riktiga kod, och ingenting skrivs i Wix. Använd nivåernas riktiga
+procent (`REGLER_V1`: Brons 0, Silver 1, Guld 2, Platina 3, Diamant 4, VIP 5)
+och ordertrappan ur `pris.ts`; påhittade tal i en skärmbild ser ut som fel.
+☠️ En reavara får aldrig ett medlemspris av servern (`orsak: "rea"`), så ett
+prov med medlemspris på en reavara visar ett läge som inte finns.
+
 Före `test`: Leonards medlemsrad med `testare: true` och ett prov på en
 förhandslänk fram till Wix-kassan. Leonard lägger ingen provorder (2026-11-05:
 "Du får testa så det funkar på annat sätt"); att Wix behåller vårt pris genom
