@@ -130,14 +130,14 @@ describe("galleriet och förstoringen använder adresserna", () => {
   });
 
   it("☠️ zoomen väntar på den skarpa filen och förstorar aldrig mer än den räcker till", () => {
-    assert.match(galleri, /if \(!skarpKlar\) \{[\s\S]{0,200}setVantarZoom\(\{ src: main, px, py, b: r\.width, h: r\.height \}\);\s+laddaZoom\(main\);\s+return;\s+\}/);
+    assert.match(galleri, /if \(!skarpKlar\) \{[\s\S]{0,200}setVantarZoom\(\{ src: main, px, py, b: r\.width, h: r\.height \}\);\s+laddaZoom\(main, "high"\);\s+return;\s+\}/);
     assert.match(galleri, /const s = zoomGrans\(r\);\s+if \(!kanZooma\(s\)\) return;/);
     assert.match(galleri, /const s = clamp\(g\.startScale \* \(dist\(a, b\) \/ g\.startDist\), 1, kanZooma\(tak\) \? tak : 1\);/);
     assert.doesNotMatch(galleri, /const s = 2\.5;|, 1, 4\);/);
     // Den väntande zoomen släpps när förstoringen stängs eller bilden byts.
     assert.match(galleri, /if \(!lightbox \|\| vantarZoom\.src !== main\) setVantarZoom\(null\);/);
     // Nyp före filen: snurran visas, och en fil som felat får ett nytt försök.
-    assert.match(galleri, /if \(!skarpKlar\) \{ glomFel\(\); setNypVantar\(main\); \}\s+laddaZoom\(main\);/);
+    assert.match(galleri, /if \(!skarpKlar\) \{ glomFel\(\); setNypVantar\(main\); \}\s+laddaZoom\(main, "high"\);/);
     assert.match(galleri, /const snurrar = Boolean\(vantarZoom\) \|\| \(nypVantar === main && !skarpKlar && zoomFil !== "fel"\);/);
     assert.match(galleri, /\{snurrar && <span className="lb-spin" aria-hidden \/>\}/);
   });
@@ -148,7 +148,25 @@ describe("galleriet och förstoringen använder adresserna", () => {
   });
 
   it("förladdningen: bilden man står på, och på datorn nästa; inget i sparläge", () => {
-    assert.match(galleri, /if \(!lightbox \|\| !main \|\| skipSpeculative\(\)\) return;\s+laddaZoom\(main\);\s+if \(skarpKlar && imgs\.length > 1 && window\.matchMedia\?\.\("\(pointer: fine\)"\)\.matches\) \{/);
+    assert.match(galleri, /if \(!lightbox \|\| !main \|\| skipSpeculative\(\)\) return;\s+laddaZoom\(main, "high"\);\s+if \(skarpKlar && imgs\.length > 1 && window\.matchMedia\?\.\("\(pointer: fine\)"\)\.matches\) \{\s+laddaZoom\(imgs\[\(active \+ 1\) % imgs\.length\], "low"\);/);
+  });
+
+  it("☠️ prioriteten sätts före adressen: hög för bilden man väntar på, låg bara för nästa", () => {
+    // En pågående hämtning byter inte prioritet: attributet måste komma först.
+    assert.ok(galleri.indexOf('im.setAttribute("fetchpriority", prio);') > 0);
+    assert.ok(galleri.indexOf('im.setAttribute("fetchpriority", prio);') < galleri.indexOf("im.src = zoomAdress(src);"));
+    const anrop = galleri.match(/laddaZoom\([^;]*?, "(?:high|low)"\)/g) ?? [];
+    assert.equal(galleri.split("laddaZoom(").length - 1, anrop.length, "varje anrop anger en prioritet");
+    assert.deepEqual(anrop.filter((a) => a.endsWith('"low")')), ['laddaZoom(imgs[(active + 1) % imgs.length], "low")']);
+  });
+
+  it("☠️ datorn: den skarpa hämtas när musen vilar på huvudbilden, aldrig med finger, i sparläge eller före LCP", () => {
+    assert.match(galleri, /const FORVARM_ZOOM_MS = 150;/);
+    assert.match(galleri, /if \(e\.pointerType !== "mouse" \|\| forvarmTimer\.current \|\| zoomFiler\[main\] \|\| zoomLaddas\.current\.has\(main\)\) return;\s+if \(!lcpDone \|\| skipSpeculative\(\)\) return;/);
+    assert.match(galleri, /forvarmTimer\.current = setTimeout\(\(\) => \{\s+forvarmTimer\.current = null;\s+laddaZoom\(src, "high"\);\s+\}, FORVARM_ZOOM_MS\);/);
+    // En pekare som redan vilade på bilden när sidan laddade får ingen pointerenter.
+    assert.match(galleri, /onPointerEnter=\{onHeroPekare\}\s+onPointerMove=\{onHeroPekare\}\s+onPointerLeave=\{slappForvarm\}/);
+    assert.match(galleri, /useEffect\(\(\) => slappForvarm, \[\]\);/);
   });
 
   it("☠️ hela bilden på vit platta: contain i galleriet och förstoringen", () => {

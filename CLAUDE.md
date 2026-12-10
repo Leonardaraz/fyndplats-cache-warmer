@@ -9258,6 +9258,55 @@ stor (arkivskåpet, 21,5 mot 22,2 kB).
 - Höj inte zoomens tak utan att mäta: över en bildpixel per skärmpixel blir
   det bara suddigare.
 
+**Hastigheten utan att röra kvaliteten** (Leonard 2026-12-10: "optimerar
+hastigheten så mycket det går utan att påverka kvaliten negativt"). Mätt mot
+Wix bild-CDN samma dag:
+
+- En adress som ingen bett om förut (ny storlek, kvalitet eller form) räknas
+  fram vid första hämtningen: 0,42–0,53 s till första byten. Sedan sparar Wix
+  filen bakom CloudFront: 0,15–0,19 s när CloudFront-noden saknar den, omkring
+  0,07 s när noden har den.
+- ☠️ `HEAD` värmer inte, och inte heller en `GET` som avbryts efter
+  svarshuvudena. Bara en hel hämtning sparar filen.
+- AVIF (`file.avif`) blev större än WebP, 59,5 mot omkring 39 kB för samma
+  bild, och Wix väljer inte format efter webbläsarens `Accept`. Inte bytt.
+- Lägre kvalitet eller färre pixlar: nej. Det var skärpan uppdraget gällde.
+
+Gjort:
+
+- **Huvudbildens nya adresser värmdes före mergen.** Annars hade varje adress
+  varit kall för första besökaren och för Googles robot efter deployen. Varje
+  produkts bild i sökindexet (9 710 unika filer), i de fem bredder som vanliga
+  skärmar väljer ur huvudbildens srcset (542, 750, 828, 1084 och 1200 px;
+  srcset har elva, de andra väljs av ovanliga kombinationer som 175 %
+  skalning): 48 550 adresser, tolv åt gången, hela filen. Adresserna byggdes
+  med samma funktioner som `wixHjalteLoader` och var tecken för tecken samma
+  som förhandsbyggets egen preload-srcset (33 av 33). Körd 2026-12-10
+  15:14–15:50 UTC: omkring 46 000 av adresserna räknades fram först då, alltså
+  var de nya hos Wix, och 57 svarade 400 för stunden (Wix gör så ibland första
+  gången en storlek begärs, se `lib/wix-bild-igen.ts`). Ett andra svep bad
+  sedan om första byten av varje adress: 48 537 svarade direkt, och de 13 som
+  svarade 400 gav 200 vid en hel hämtning, liksom deras gamla adresser. Alla
+  48 550 svarar. Skriptet låg i sessionens kladdkatalog, inte i repot. Nya
+  produkter värms inte i förväg: deras första besökare väntar en gång.
+- **Datorn hämtar förstoringens skarpa fil när musen vilar på huvudbilden**
+  (150 ms, `FORVARM_ZOOM_MS`). Bara med mus, först när huvudbilden laddat
+  (LCP), aldrig i sparläge, och inte för en mus som bara passerar. Rörelse
+  räknas också: en pekare som redan vilade på bilden när sidan laddade får
+  ingen `pointerenter`. En fil som redan är hämtad, eller som felat, hämtas
+  inte av musen (klicket försöker igen). Förut började filen hämtas när
+  förstoringen öppnades. Mätt på förhandsbygget före ändringen (`hovring.cjs`,
+  tre produkter, 1x och 2x, musen vilande 200, 400 och 800 ms före klicket,
+  filerna varma hos Wix): den skarpa var klar vid öppningen i 0 av 18 prov och
+  kom 48–317 ms efter klicket, med låg prioritet. En kall fil kan ta 0,6 s.
+  Under tiden syntes baslagret. Telefonen hämtar som förut när förstoringen
+  öppnas: ett finger som landar för att rulla sidan ska inte hämta en fil på
+  0,05–0,65 MB.
+- **Prioriteten:** filen kunden väntar på hämtas med `fetchpriority="high"`,
+  nästa bild med `"low"`. En bild som inte ligger i sidan får annars låg
+  prioritet i Chrome. ☠️ Attributet sätts före adressen: webbläsaren byter
+  inte prioritet på en pågående hämtning (`lib/zoom-bild.test.ts` fäller).
+
 **Kvar, och kan inte rättas i koden:**
 
 - VEVOR:s original är svaga: arkivskåpets är 1200 × 1500 och 86 kB. På en
@@ -9265,8 +9314,9 @@ stor (arkivskåpet, 21,5 mot 22,2 kB).
   av där. Bättre bilder kräver bättre original.
 - Telefonens egen sidzoom (nyp på sidan, utanför förstoringen) förstorar
   huvudbildens fil. Den styr webbläsaren, inte vi.
-- De nya adresserna är kalla hos Wix: första besökaren per bild och storlek
-  väntar 0,2–0,6 s längre, en gång (som i avsnittet ovan). Inte värmt.
+- Förstoringens zoomfiler är inte värmda: de är en per bild i varje galleri,
+  inte en per produkt. Datorns hämtning vid musens vila döljer det mesta av
+  väntan; på telefonen hämtas filen när förstoringen öppnas, före nypet.
 
 ## Startsidans hjälte: samma vinklade vägg, skarpa bilder (Leonard 2026-11-26)
 

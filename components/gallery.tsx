@@ -32,6 +32,10 @@ import { lasSidan } from "../lib/las-sidan";
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
+// Så länge ska muspekaren vila på huvudbilden innan förstoringens skarpa fil
+// börjar hämtas: en mus som bara passerar på väg någon annanstans hämtar inget.
+const FORVARM_ZOOM_MS = 150;
+
 // Så länge får en tryckt bilds stora fil på sig innan bildrutans fil visas i
 // dess ställe (effekten "Rätt bild direkt"). Kortare än snurrans fördröjning i
 // app/globals.css (0,25 s), så att snurran aldrig blinkar till först.
@@ -175,11 +179,14 @@ export function Gallery({
   // Nyckeln är huvudbildens adress (`main`), inte den skarpa filens.
   const [zoomFiler, setZoomFiler] = useState<Record<string, { b: number; h: number } | "fel">>({});
   const zoomLaddas = useRef(new Set<string>());
-  const laddaZoom = useCallback((src: string) => {
+  // Prioriteten sätts före adressen (en pågående hämtning byter inte): "high"
+  // för filen kunden väntar på eller strax klickar fram, "low" för nästa bild.
+  const laddaZoom = useCallback((src: string, prio: "high" | "low") => {
     if (!src || zoomLaddas.current.has(src)) return;
     zoomLaddas.current.add(src);
     const im = new window.Image();
     im.decoding = "async";
+    im.setAttribute("fetchpriority", prio);
     const klar = () => setZoomFiler((f) => ({ ...f, [src]: { b: im.naturalWidth, h: im.naturalHeight } }));
     const fel = () => {
       // Ett nytt försök när man zoomar nästa gång.
@@ -232,9 +239,9 @@ export function Gallery({
   // telefonen bara bilden man står på: filerna väger 0,05–0,65 MB.
   useEffect(() => {
     if (!lightbox || !main || skipSpeculative()) return;
-    laddaZoom(main);
+    laddaZoom(main, "high");
     if (skarpKlar && imgs.length > 1 && window.matchMedia?.("(pointer: fine)").matches) {
-      laddaZoom(imgs[(active + 1) % imgs.length]);
+      laddaZoom(imgs[(active + 1) % imgs.length], "low");
     }
   }, [lightbox, main, active, imgs, skarpKlar, laddaZoom]);
   // Förstoringens ruta och skärmens täthet, mätta när rutan ändras (öppning,
@@ -606,6 +613,27 @@ export function Gallery({
     resetView();
     setLightbox(true);
   };
+  // Datorn: den skarpa zoomfilen börjar hämtas när muspekaren vilar på
+  // huvudbilden, så att förstoringen redan är skarp när man klickar (mätt:
+  // 0,1–0,6 s väntan annars). Bara en mus, bara efter att huvudbilden laddat
+  // (LCP), aldrig i sparläge, och inte för en mus som bara passerar.
+  // Rörelse räknas också: en pekare som redan vilade på bilden när sidan
+  // laddade får aldrig någon pointerenter. En fil som redan är hämtad, eller
+  // som felat, hämtas inte av musen (klicket försöker igen, se glomFel).
+  const forvarmTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const slappForvarm = () => {
+    if (forvarmTimer.current) { clearTimeout(forvarmTimer.current); forvarmTimer.current = null; }
+  };
+  const onHeroPekare = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse" || forvarmTimer.current || zoomFiler[main] || zoomLaddas.current.has(main)) return;
+    if (!lcpDone || skipSpeculative()) return;
+    const src = main;
+    forvarmTimer.current = setTimeout(() => {
+      forvarmTimer.current = null;
+      laddaZoom(src, "high");
+    }, FORVARM_ZOOM_MS);
+  };
+  useEffect(() => slappForvarm, []);
 
   // ── Lightbox: pinch-zoom + panorering + svep (pointer events) ───────────────
   const ptrs = useRef(new Map<number, { x: number; y: number }>());
@@ -627,7 +655,7 @@ export function Gallery({
       const [a, b] = [...ptrs.current.values()];
       gesture.current = { mode: "pinch", startDist: dist(a, b) || 1, startScale: view.s };
       if (!skarpKlar) { glomFel(); setNypVantar(main); }
-      laddaZoom(main); // i sparläge hämtas den skarpa först nu
+      laddaZoom(main, "high"); // i sparläge hämtas den skarpa först nu
     } else if (ptrs.current.size === 1) {
       gesture.current = view.s > 1
         ? { mode: "pan", sx: e.clientX, sy: e.clientY, bx: view.x, by: view.y, moved: false }
@@ -704,7 +732,7 @@ export function Gallery({
       // Utan att ett gammalt "fel" tas bort hade väntan släppts direkt.
       glomFel();
       setVantarZoom({ src: main, px, py, b: r.width, h: r.height });
-      laddaZoom(main);
+      laddaZoom(main, "high");
       return;
     }
     const s = zoomGrans(r);
@@ -779,6 +807,9 @@ export function Gallery({
         className={`gmain ${glomt ? "ghero-glomt" : ""}`}
         ref={gmainRef}
         onClick={onHeroClick}
+        onPointerEnter={onHeroPekare}
+        onPointerMove={onHeroPekare}
+        onPointerLeave={slappForvarm}
         onTouchStart={onHeroTouchStart}
         onTouchMove={onHeroTouchMove}
         onTouchEnd={onHeroTouchEnd}
