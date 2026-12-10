@@ -169,6 +169,7 @@ function tomSummering(start: number, dryRun: boolean): Importsummering {
       borta: 0,
       misslyckad: 0,
       gammal: 0,
+      utgatt: 0,
       lagt_betyg: 0,
       betyg_okant: 0,
       spec_okant: 0,

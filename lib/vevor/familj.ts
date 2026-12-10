@@ -23,7 +23,8 @@
 // 3. ☠️ Ett syskon som redan sitter på en produkt följer inte med. Det hade
 //    blivit samma vara på två sidor.
 // 4. Ett syskon som är slut följer med med saldo 0. Annars hade det blivit en
-//    egen produkt när det kommer tillbaka.
+//    egen produkt när det kommer tillbaka. ☠️ Ett utgånget syskon (`utgatt`)
+//    följer inte med: det kommer inte tillbaka (`medlemshinder`, 2026-12-10).
 // 5. ☠️ Ett syskon vars avläsning saknar betyg (läst före steg 8), specifikation
 //    eller recensionernas artikel (läst före 2026-10-30) gör att hela familjen
 //    väntar på nästa läsning. Annars hade det lämnats utanför familjen och

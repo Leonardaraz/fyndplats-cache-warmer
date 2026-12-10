@@ -277,6 +277,13 @@ säljs längre med availability `Discontinued` i JSON-LD. Läsaren kände bara
 `okand_tillganglighet`, och ett tolkningsfel rör aldrig lagret (egenskap 4
 ovan). Varan stod kvar i lager så länge den varit utgången.
 
+Knappmaskinen är en familj med fyra artiklar. Två är slutsålda och lästes rätt
+(saldo 0). De två andra är utgångna: senaste giltiga läsningen var 24 november
+med saldo 18 och 61, och varje läsning sedan dess var tolkningsfelet. Synken
+fick beskedet okänt för dem och lät 18 och 61 stå kvar, så produkten stod i
+lager. På VEVOR:s engelska sida står "Out of stock", på den svenska "Avbryta",
+och ingen av dem har köpknapp.
+
 Mätt samma kväll, bara läsning:
 
 | | |
@@ -287,13 +294,16 @@ Mätt samma kväll, bara läsning:
 | 28 | av dem hade `stock` över noll, upp till 1 360 |
 | 36 | av de 115 produkterna stod i lager hos oss, helt eller för någon variant |
 | 9 | av dem synliga i butiken (för två av dem gällde det en variant av flera) |
-| 190 | artiklar med okänt besked i varje synkkörning (`okantBesked`) |
+| 215 | avläsningar där senaste försöket var tolkningsfelet; 21 av dem sa i lager vid den förra giltiga läsningen, 194 slut |
 
 Tre av sidorna renderades i Chromium: knappmaskinen (`stock` 0), odlingstältet
 (192) och elhyveln (115). Ingen hade en köpknapp, alla tre visade bara
-"Avbryta", alltså också de två med lager kvar. I odlingstältets familj länkar syskonet som fortfarande säljs
-inte den utgångna storleken (`DETAIL_ATTR_LINK`), så en familj tar inte in den
-(mätt på den familjen).
+"Avbryta", alltså också de två med lager kvar. I odlingstältets familj länkar
+syskonet som fortfarande säljs inte den utgångna storleken (`DETAIL_ATTR_LINK`).
+
+Läsarens alla 16 354 sidor samma kväll: 15 590 `ok`, 482 `saknas` (480 aldrig
+lästa, 479 redan borta, ingen synlig produkt i lager), 257 utgångna och 25
+`saknar_sku` (aldrig lästa, ingen produkt). Inga andra tolkningsfel.
 
 Regeln sedan dess (`tolkaProduktsida`, `lib/vevor/sida.ts`):
 
@@ -307,11 +317,21 @@ Regeln sedan dess (`tolkaProduktsida`, `lib/vevor/sida.ts`):
 3. Spärrarna gäller utgångna sidor som slutsålda: tre utgångna kontrollsidor i
    en körning, eller fler än 40 % slutsålda bland varor som var i lager förut,
    stoppar körningen. Ett VEVOR som plötsligt visar allt som utgånget fångas
-   alltså av samma spärr som ett som visar allt som slutsålt.
+   alltså av samma spärr som ett som visar allt som slutsålt. Bara 21 av de
+   utgångna var i lager vid förra giltiga läsningen, så spärren mot slutsålda
+   (fler än 40 % av minst 20) nås inte av dem.
+4. ☠️ En utgången artikel importeras inte och följer inte med i en familj
+   (hindret `utgatt`, `importhinder` i `lib/vevor/to-product.ts`), och
+   sammanslagningen tar den inte som givare (`utkast_utgangen_hos_vevor`). En
+   slutsåld syskon följer fortfarande med med saldo 0, för den kan komma
+   tillbaka. En utgången gör det inte.
 
 Efter deployen: de utgångna sidorna läses om i sin vanliga takt (heta varje
 timme, publicerade var fjärde, utkast en gång per dygn), och synken nollar
-lagret i körningen efter. `okantBesked` i synkens rad ska falla från ~190 mot
-noll inom ett dygn. **Inte gjort, med flit:** en egen etikett "Utgått" i
+lagret i körningen efter. Avläsningarna vars senaste försök var tolkningsfelet
+ska falla från 215 mot noll inom ett dygn. ☠️ `okantBesked` i synkens rad
+faller bara med de utgångna: de flesta okända beskeden är utkast som läses en
+gång per dygn, och en avläsning äldre än tolv timmar är okänd med flit (6 185
+av 15 807 avläsningar vid mätningen, 39 %). **Inte gjort, med flit:** en egen etikett "Utgått" i
 butiken eller att bevakare av en utgången vara får besked. Varan visas som slut
 i lager tills Leonard bestämt något annat.
