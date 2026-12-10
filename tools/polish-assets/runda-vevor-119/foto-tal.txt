@@ -1,0 +1,9 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i den tyska källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+a2d7615d 2 två långa rör och två plattor räknade på bilden med utlagda delar
+a2d7615d 3 tre kortare förlängningsrör räknade på bilden med utlagda delar
+9cf93ed7 2 två långa rör och två plattor räknade på bilden med utlagda delar
+9cf93ed7 3 tre kortare förlängningsrör räknade på bilden med utlagda delar
+bad711ba 2 två långa rör och två plattor räknade på bilden med utlagda delar
+bad711ba 4 fyra kortare förlängningsrör räknade på bilden med utlagda delar
+5433b2c9 3 tre personer räknade på miljöbilden

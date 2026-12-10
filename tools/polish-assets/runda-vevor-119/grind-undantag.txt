@@ -1,0 +1,1 @@
+bygg-axelfacit.py källan har ingen måttrad med axelord att bygga ett facit ur: stängerna, borden och listerna anger höjd, diameter och dörrbredd var för sig utan axelbokstäver, och sidorna skriver dem som källan har dem
