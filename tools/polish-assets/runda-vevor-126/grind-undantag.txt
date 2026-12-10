@@ -1,0 +1,1 @@
+bygg-axelfacit.py källan har ingen måttrad med axelord att bygga ett facit ur: sidorna anger mått som källan har dem, som ett enda totalmått utan axelbokstäver

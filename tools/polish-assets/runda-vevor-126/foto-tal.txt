@@ -1,0 +1,1 @@
+28cc7b84 90,7 200 lbs omräknat till kg (200 x 0,4536)
