@@ -1,0 +1,7 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i den tyska källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+8d692d3d 615 höjd utfälld, avläst på måttbilden (produktbild position 2)
+8d692d3d 1645 längd utfälld, avläst på måttbilden (produktbild position 2)
+8d692d3d 495 bredd utfälld och hopfälld, avläst på måttbilden (produktbild position 2)
+8d692d3d 435 djup hopfälld, avläst på måttbilden (produktbild position 2)
+8d692d3d 175 höjd hopfälld, avläst på måttbilden (produktbild position 2)
