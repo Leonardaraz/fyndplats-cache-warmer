@@ -1491,6 +1491,26 @@ Spåra paket (`lib/ej-uthamtat.test.ts`). ☠️ "Avgiften gäller inte om du ha
 ångrat köpet" på /sparning lästes i en annan chatt som att returen är gratis
 vid ånger. Den nya texten säger uttryckligen att returfrakten dras av även då.
 
+**Samma regel på alla sidor (Leonard 2026-12-09: "så att alla sidor har samma
+regler").** Punkten om att ta emot paketet i `COMMON` (Returer och Ångra köp)
+säger nu vad ett vägrat eller outhämtat paket kostar, och köpvillkorens datum
+är 9 december 2026. `EJ_UTHAMTAT_AVGIFT_KR` står ovanför `COMMON` i filen,
+för att `COMMON` läser talet när modulen laddas.
+
+☠️ **Wix-kassans villkor och returpolicy är en egen kopia** (Checkout Settings,
+`checkoutPolicies.termsAndConditions` och `.returnPolicy`, länkar i kassans
+sidfot). Ingenting synkar dem med butikens sidor: kopian var från 18 oktober
+2026 och hade både 160 kr-avgiften och den gamla betalningstexten (bara
+Klarna) kvar 2026-12-09. Rättad 2026-12-09 20:21 UTC med Leonards ja: fem
+meningar i villkoren (sammanfattningens betalning och ej uthämtade paket,
+punkt 4, punkt 6, datumet 9 december 2026) och två i returpolicyn (punkten
+om att ta emot paketet, svarstiden), bytta ordagrant mot www och bara om
+meningen fanns exakt en gång. Kontrollerat efteråt: integritetspolicyn,
+kontakt, kassans fält och utseende orörda, ingen "160 kr" eller
+"administrativ avgift" kvar. Ändras köpvillkoren eller returtexterna ska
+kopian rättas samma dag, med Leonards ja (den första skrivningen stoppades av
+säkerhetskontrollen i chatten tills han svarat).
+
 ## Avikön: transportörens avier till kunden (2026-12-01)
 
 Leonard 2026-12-01: avier som kommer till info@fyndplats.com, för att VEVOR
@@ -8990,7 +9010,8 @@ fram innan provet tittade. Andra gången gick det igenom (se nedan).
 - Bara Chromium är mätt. Safari och Firefox väljer fil på samma sätt enligt
   standarden, men ingen av dem har körts här.
 - Vid 125, 150 och 175 % skalning kan rutan inte träffas exakt (265 × 1,25 är
-  inte ett heltal). Där väljs närmaste större fil, som förut, nu skärpt.
+  inte ett heltal). Där valdes närmaste större fil. ☠️ Det var för lite:
+  se "Zoom och skalning" nedan (2026-12-09).
 - Ett fönster som är 1 181–1 197 px brett med synlig rullningslist har en
   sida som är några pixlar smalare än 1 180, och då passar inte filen exakt.
 - Bildrutorna under huvudbilden (172,67 px) och kategorirutorna (268,5 px)
@@ -9000,6 +9021,74 @@ fram innan provet tittade. Andra gången gick det igenom (se nedan).
   en ruta på 91 × 120). Det är tyngd, inte suddighet, och är inte rört.
 - Bloggomslagen som ligger i `/public` (`blog-*.jpg`) skickas i full storlek
   (1 800 × 945 px) till en ruta på 267 px. Inte rört.
+
+### Zoom och skalning: filen 1,5–2 gånger det som ritas (Leonard 2026-12-09)
+
+Leonard: "varför jag upplever att det ser lite suddigare ut på bilderna på
+datorn, det blir klarare när man klickar på bilden men annars ser de lite
+suddiga ut, men på mobil är det inte så". Förstoringsglaset i hans adressfält
+och korten på 239 px i skärmbilden (265 i CSS) visade **90 % zoom** i Chrome.
+Då är kortets ruta 238,5 skärmpixlar, srcset gav 265-filen (11 % för bred)
+och huvudbilden 530-filen i en ruta på 487,8 (9 %): båda i zonen där en fil
+som nästan passar ritas mjukast. Samma sak vid 110 % zoom och vid 125, 150 och
+175 % skalning i Windows. Förstoringen (helskärmen) hämtar en stor fil och var
+därför skarp. Telefonen har 3x och påverkades inte.
+
+**Mätt på www** (`skarpa/zoomfil.cjs` och `skarpa/zoomhjalte.cjs`: samma kort
+eller huvudbild, filen bytt till en given bredd, kantskärpa i skärmbilden av
+det ritade; median av åtta kort och sex produkter; 100 % = filen srcset gav):
+
+| Läge | Filens bredd mot det som ritas → skärpa |
+|---|---|
+| 90 % zoom, kortet | 1,00x 94 % · 1,34x 120 % · 1,61x 143 % · 1,78x 163 % · 2,22x 79 % |
+| 90 % zoom, huvudbilden | 1,00x 73 % · 1,31x 129 % · 1,54x 152 % · 1,70x 167 % · 2,22x 87 % |
+| 125 %, kortet | 1,00x 86 % · 1,28x 125 % · 1,60x 159 % · 1,93x 184 % |
+| 125 %, huvudbilden | 1,00x 86 % · 1,60x 160 % · 1,77x 177 % · 2,83x 105 % |
+| 150 %, huvudbilden | 1,02x 100 % · 1,33x 120 % · 1,48x 130 % · 1,85x 152 % · 2,36x 99 % |
+| 100 %, kortet | 1,00x 100 % · 1,45x 73 % · 1,60x 88 % · 2,00x 82 % |
+
+Exakt bredd hjälper inte vid zoom (en halv pixel blir kvar och bilden skalas
+om ändå), och över 2 gånger byter Chrome till ett grövre nedskalningsfilter.
+**Regeln:** vid exakt 1x och 2x filen i rutans bredd, som förut; vid alla
+andra tätheter en fil som är 1,5–2 gånger det som ritas.
+
+**Lösningen, bara i `sizes`** (`lib/bild-sizes.ts`): datorns gren säger rutan
+vid `(resolution:1dppx)` och `(resolution:2dppx)`, och annars en större bredd.
+Bilden ritas i rutans storlek som förut; det är bara filen ur srcset som blir
+större. Inga nya bredder i srcset: 384–1200 fanns redan. Samma villkor står en
+gång till som `(-webkit-device-pixel-ratio:1)` och `:2`, för Safari före 16,
+som inte förstår `resolution` och annars hade fått den större filen också vid
+1x och 2x (provet räknar som en sådan webbläsare).
+
+| | 90 % | 110 % | 125 % | 150 % | 175 % |
+|---|---|---|---|---|---|
+| Kortet (ber om 424 px) | 265 → **384** | 384 → **530** | 384 → **530** | 530 → **640** | 530 → **750** |
+| Huvudbilden (868 px, 800 från 1,45 dppx) | 530 → **828** | 640 → **1084** | 750 → **1200** | 828 → **1200** | 1084 → 1920 |
+
+175 % gäller en skärm som är minst 2 065 px bred. På en skärm som är 1 920 px
+bred blir sidan bara 1 097 px bred vid 175 %, och då gäller mellanbreddens
+regler (`max-width:1179px`), som inte är ändrade. Provet mot förhandsbygget
+fällde först 175 % av just det skälet: provets fönster var för smalt.
+
+☠️ **Alla filerna är inte varma hos Wix.** Wix gör en fil vid första hämtningen
+(0,2–0,6 s) och glömmer den efter 30 dagar utan besök, så värmningen från
+2026-11-25 har gått ut. Mätt 2026-12-09 på 24 kort: 828 kall för 14, 1084 för
+6 och 1200 för 9. Första kunden med zoom eller skalning på en sida kan vänta
+lite längre på bilden, en gång per fil. Inte värmt.
+
+Prov mot förhandsbygget: `skarpa/zoomprov.cjs` (filval vid 0,9–2 dppx och på
+telefon, skärpa mot www) och `skarpa/svep-kort.cjs` (alla kort på sju sidtyper
+vid 1, 0,9 och 1,25 dppx). ☠️ Töm webbläsarens cache efter inloggningen med
+delningslänken: den öppnar startsidan, och Chrome återanvänder en större fil
+som redan ligger i minnet, så ett kort som också syns på startsidan fick 384
+i stället för 265 i första körningen.
+
+☠️ Kvar utanför bandet, med flit: 67 % zoom (kortet 2,16x), huvudbilden vid
+160–175 % (det finns ingen bredd mellan 1200 och 1920) och 3x på datorn. Lägg
+inte till en bredd för dem utan att mäta: varje bredd skrivs ut i varje bilds
+srcset och flyttar andra rutors val. `lib/bild-sizes.test.ts` fäller om ett
+vanligt läge hamnar utanför 1,45–1,98x, och om villkoren hamnar före en
+`max-width`-gren eller får en vw-term (Next läser vw-termerna).
 
 ## Startsidans hjälte: samma vinklade vägg, skarpa bilder (Leonard 2026-11-26)
 

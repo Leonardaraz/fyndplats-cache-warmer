@@ -6,7 +6,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { EJ_UTHAMTAT_AVGIFT_KR, EJ_UTHAMTAT_KORT, EJ_UTHAMTAT_SVAR } from "./retur-policy.ts";
+import { COMMON, EJ_UTHAMTAT_AVGIFT_KR, EJ_UTHAMTAT_KORT, EJ_UTHAMTAT_SVAR } from "./retur-policy.ts";
 
 const las = (...delar: string[]) => readFileSync(join(import.meta.dirname, "..", ...delar), "utf8");
 
@@ -37,5 +37,20 @@ describe("ej uthämtade paket", () => {
     for (const fil of [villkor, las("app", "vanliga-fragor", "page.tsx"), las("app", "sparning", "page.tsx")]) {
       assert.doesNotMatch(fil, /160 kr|upp till <strong>160/);
     }
+  });
+
+  it("Returer och Ångra köp säger samma regel i punkten om att ta emot paketet (2026-12-09)", () => {
+    // Leonard: "så att alla sidor har samma regler". Punkten stod förut bara
+    // som "blir dyrare att hantera", utan vad det kostar.
+    const punkt = COMMON.find((p) => p.startsWith("Ta emot paketet"));
+    assert.ok(punkt, "punkten om att ta emot paketet saknas i COMMON");
+    assert.match(punkt, /Har du inte meddelat att du ångrar köpet drar vi då av den faktiska returfrakten och en hanteringsavgift på 199 kr/);
+    assert.doesNotMatch(punkt, /blir dyrare att hantera/);
+    assert.match(las("app", "returer", "page.tsx"), /COMMON\.map/);
+    assert.match(las("app", "angra-kop", "page.tsx"), /COMMON\.map/);
+  });
+
+  it("köpvillkorens datum följer den senaste ändringen", () => {
+    assert.match(las("app", "kopvillkor", "page.tsx"), /Senast uppdaterad: 9 december 2026/);
   });
 });

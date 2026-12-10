@@ -34,8 +34,13 @@ const kod = (...delar: string[]) =>
     .replace(/\/\*[\s\S]*?\*\//g, "")
     .replace(/^\s*\/\/.*$/gm, "");
 
-/** Bredden en webbläsare läser ur `sizes` vid en viss skärmbredd. */
-function visad(sizes: string, vw: number): number {
+/**
+ * Bredden en webbläsare läser ur `sizes` vid en viss skärmbredd och täthet.
+ * Utan täthet räknas 1x, och då är det bredden bilden visas i. Vid zoom och
+ * skalning (inte 1x eller 2x) ber strängen på datorn om en större fil än
+ * rutan, med flit (lib/bild-sizes.ts, "ZOOM OCH SKALNING").
+ */
+function visad(sizes: string, vw: number, dpr = 1): number {
   const langd = (uttryck: string) => {
     const js = uttryck
       .replace(/calc/g, "")
@@ -45,17 +50,23 @@ function visad(sizes: string, vw: number): number {
     return Function(`"use strict";return (${js})`)() as number;
   };
   for (const del of sizes.split(",").map((s) => s.trim())) {
-    const m = del.match(/^\(max-width:(\d+)px\)\s+(.*)$/);
+    const m = del.match(/^\((max-width|resolution|min-resolution|-webkit-device-pixel-ratio):([\d.]+)(px|dppx)?\)\s+(.*)$/);
     if (!m) return langd(del);
-    if (vw <= Number(m[1])) return langd(m[2]);
+    const [, villkor, varde, , resten] = m;
+    const tal = Number(varde);
+    const sant =
+      villkor === "max-width" ? vw <= tal
+      : villkor === "min-resolution" ? dpr >= tal
+      : Math.abs(dpr - tal) < 1e-9; // resolution och -webkit-device-pixel-ratio
+    if (sant) return langd(resten);
   }
   throw new Error("ingen gren utan villkor");
 }
 
 // Kandidaterna i srcset: butikens egna (next.config.ts, speglade i lib/bild-sizes.ts).
 const KANDIDATER: number[] = [...BILD_BREDDER_SMA, ...BILD_BREDDER_STORA];
-/** Filen webbläsaren väljer: den minsta som har minst så många pixlar som rutan behöver. */
-const vald = (sizes: string, vw: number, dpr: number) => KANDIDATER.find((k) => k >= visad(sizes, vw) * dpr - 1e-6)!;
+/** Filen webbläsaren väljer: den minsta som har minst så många pixlar som strängen ber om. */
+const vald = (sizes: string, vw: number, dpr: number) => KANDIDATER.find((k) => k >= visad(sizes, vw, dpr) * dpr - 1e-6)!;
 
 // Layoutens tal, lästa ur app/globals.css.
 const css = las("app", "globals.css");
@@ -175,12 +186,65 @@ test("☠️ på datorn väljs en fil som är exakt så bred som rutan, i 1x och
   }
 });
 
-test("mellan 125 och 175 % skalning väljs närmaste större fil, aldrig en mindre", () => {
-  for (const dpr of [1.25, 1.5, 1.75, 2.5, 3]) {
-    for (const [namn, s, ruta] of [["kort", kortSizes(true), KORT_DATOR], ["hjälte", HERO_SIZES, HJALTE_DATOR]] as const) {
-      const fil = vald(s, 1536, dpr);
-      assert.ok(fil >= ruta * dpr, `${namn}@${dpr}: ${fil} px för ${ruta * dpr}`);
-      assert.ok(fil <= ruta * dpr * 1.65, `${namn}@${dpr}: ${fil} px är mer än 65 % för mycket`);
+test("☠️ vid zoom och skalning väljs en fil som är 1,5–2 gånger det som ritas (2026-12-09)", () => {
+  // Leonard såg korten mjuka på datorn: hans Chrome stod på 90 % zoom och
+  // fick en fil som var 11 % för bred. Mätt: 1,5–1,95 gånger det som ritas
+  // är skarpast, en fil som nästan passar och en över 2 gånger är mjuka.
+  // Chromes zoomsteg (75–110 %), Windows skalning (125–175 %), de två
+  // tillsammans, och en Mac (2x) på 80, 90 och 110 %.
+  const vanliga = [0.75, 0.8, 0.9, 1.1, 1.125, 1.25, 1.35, 1.375, 1.5, 1.6, 1.8, 2.2, 2.5];
+  const fall = [
+    ["kort", kortSizes(true), KORT_DATOR, [...vanliga, 1.75]],
+    ["kort ensam", kortSizes(false), KORT_DATOR, [...vanliga, 1.75]],
+    // Huvudbilden har ingen bredd mellan 1200 och 1920: 160 % på en Mac
+    // (1,6 dppx) får 1920 (2,21x) och står därför inte här, liksom 175 %.
+    ["hjälte", HERO_SIZES, HJALTE_DATOR, vanliga.filter((d) => d !== 1.6)],
+  ] as const;
+  for (const [namn, s, ruta, tatheter] of fall) {
+    for (const vw of [1180, 1440, 1920, 2560]) {
+      for (const dpr of tatheter) {
+        const ritas = ruta * dpr;
+        const fil = vald(s, vw, dpr);
+        assert.ok(fil >= ritas * 1.45 && fil < ritas * 1.98, `${namn} ${vw}@${dpr}: ${fil} px för ${ritas.toFixed(1)} (${(fil / ritas).toFixed(2)}x)`);
+      }
+    }
+  }
+  // Det Leonard såg: 90 % zoom. Förut 265 och 530, nu 384 och 828.
+  assert.equal(vald(kortSizes(true), 2133, 0.9), 384);
+  assert.equal(vald(HERO_SIZES, 2133, 0.9), 828);
+  // 125 % i Windows, den vanligaste skalningen på en bärbar: 530 och 1200.
+  assert.equal(vald(kortSizes(true), 1536, 1.25), 530);
+  assert.equal(vald(HERO_SIZES, 1536, 1.25), 1200);
+  // 150 %: huvudbilden får 1200, inte 1920.
+  assert.equal(vald(HERO_SIZES, 1280, 1.5), 1200);
+});
+
+test("zoomens villkor står bara i datorns gren, och 1x och 2x säger rutan", () => {
+  for (const s of [kortSizes(true), kortSizes(false), HERO_SIZES]) {
+    const delar = s.split(",").map((d) => d.trim());
+    const forsta = delar.findIndex((d) => d.includes("resolution"));
+    // Alla max-width-grenar kommer före: mobilen och mellanbredderna rörs inte.
+    assert.ok(delar.slice(0, forsta).every((d) => d.startsWith("(max-width:")), s);
+    assert.ok(delar.slice(forsta).every((d) => !d.includes("max-width")), s);
+    // Inget vw i datorns del: Next läser vw-termerna för att stryka kandidater.
+    assert.ok(delar.slice(forsta).every((d) => !/vw/.test(d)), s);
+  }
+  const ex = "(-webkit-device-pixel-ratio:1) 265px, (-webkit-device-pixel-ratio:2) 265px";
+  assert.ok(kortSizes(true).endsWith(`(resolution:1dppx) 265px, (resolution:2dppx) 265px, ${ex}, 424px`), kortSizes(true));
+  assert.ok(
+    HERO_SIZES.endsWith("(resolution:1dppx) 542px, (resolution:2dppx) 542px, (-webkit-device-pixel-ratio:1) 542px, (-webkit-device-pixel-ratio:2) 542px, (min-resolution:1.45dppx) 800px, 868px"),
+    HERO_SIZES,
+  );
+});
+
+test("Safari före 16 (utan `resolution`) får rutans fil vid 1x och 2x genom -webkit-villkoren", () => {
+  // En webbläsare som inte förstår ett villkor räknar det som falskt. Stryk
+  // resolution-villkoren och räkna som den: 1x och 2x ska ändå bli exakta.
+  const utanResolution = (s: string) => s.split(", ").filter((d) => !/^\((min-)?resolution:/.test(d)).join(", ");
+  for (const vw of [1180, 1440, 1920]) {
+    for (const dpr of [1, 2]) {
+      assert.equal(vald(utanResolution(kortSizes(true)), vw, dpr), KORT_DATOR * dpr, `kort ${vw}@${dpr}`);
+      assert.equal(vald(utanResolution(HERO_SIZES), vw, dpr), HJALTE_DATOR * dpr, `hjälte ${vw}@${dpr}`);
     }
   }
 });
