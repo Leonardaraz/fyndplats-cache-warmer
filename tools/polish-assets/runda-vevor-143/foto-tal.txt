@@ -1,0 +1,5 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+3fd25940 40 märkningen 40-400 N.m på nyckelns skaft (bilderna 1, 3 och 4), den undre gränsen i momentområdet
+3fd25940 400 märkningen 40-400 N.m på nyckelns skaft (bilderna 1, 3 och 4), den övre gränsen i momentområdet
+da2f6a28 18 räknade 18 pinnar på gaffelhuvudet i bild 6, där kantstagen på var sida går ihop med den yttersta pinnen

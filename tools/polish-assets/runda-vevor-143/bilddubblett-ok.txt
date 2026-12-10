@@ -1,0 +1,2 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+32f41197 4 6 position 4 visar käften upphöjd med ett svart stift synligt vid vridpunkten, position 6 samma vinkel med käften i ett annat läge och utan stiftet; olika information (0,039, över gränsen 0,02)
