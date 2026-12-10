@@ -1,0 +1,99 @@
+{
+  "0c1cf76b": {
+    "productId": "0c1cf76b-04d7-44f0-8b1e-724a278a6c0f",
+    "synliga": 0,
+    "dolda": 9,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "304cb571": {
+    "productId": "304cb571-a6e1-4f2f-ac7a-1a6aaefcf8f6",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-1x5l2s8",
+        "betyg": 5,
+        "datum": "2026-10-10",
+        "kopt": "8,5 tum",
+        "foton": 0,
+        "text": "très beau pare battage qui ont l air de bonne qualité. Dommage qi ils ne soient pas proposés en blanc pour le même prix."
+      }
+    ]
+  },
+  "120acbb8": {
+    "productId": "120acbb8-d8d0-4ab1-b0ed-c98eb1d2427c",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-1fj6w6a",
+        "betyg": 5,
+        "datum": "2026-09-01",
+        "foton": 0,
+        "text": "ITEM ARRIVED AS ADVERTISED WITH RAPID SHIPMENT. GREAT BARGAIN."
+      },
+      {
+        "id": "gen-acvom1",
+        "betyg": 5,
+        "datum": "2026-02-21",
+        "foton": 0,
+        "text": "Lot de 6 rouleaux de ruban adhésif pratique et économique. Très bien, conforme à la description et qui répond à mon attente."
+      },
+      {
+        "id": "gen-1fc5sv9",
+        "betyg": 5,
+        "datum": "2026-01-09",
+        "foton": 0,
+        "text": "Great deal on quality tape. Each roll of tape came with its own dispenser. I will definitely buy it again when the time comes."
+      },
+      {
+        "id": "gen-1ui1l3r",
+        "betyg": 5,
+        "datum": "2025-04-29",
+        "foton": 0,
+        "text": "Well made, thick clear tape for packaging. The dispenser is ok, not great, but functional. the tape is strong, the adhesive is good and secure. The rolls are 2\\\" wide but small in diameter, making the easy to manage and manipulate. overall, a good product."
+      },
+      {
+        "id": "gen-1elpyfe",
+        "betyg": 5,
+        "datum": "2025-04-07",
+        "foton": 0,
+        "text": "This tape works really well and sticks nicely on all of my packages. It has a good thickness and it easy to break apart from the roll. Definitely going to order again."
+      },
+      {
+        "id": "gen-ewynpv",
+        "betyg": 4,
+        "datum": "2025-08-15",
+        "foton": 0,
+        "text": "These are my favourite kind of tape dispenser and I needed 6 to have them in various rooms while packing and moving. THe tape is very clear, not at all yellow. The glue is very firm and sticky. As others have mentioned the tape is smelly unlke name-brand tape, for example, from Costco. I'd buy again. The smell doesn't bother us much. The dispensers can be easily re-used for other standard size tape rolls."
+      }
+    ]
+  },
+  "ee95c4a3": {
+    "productId": "ee95c4a3-15bf-45de-b2d2-eee80570187a",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "871a1829": {
+    "productId": "871a1829-bdac-440c-a56b-57c843bac071",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
