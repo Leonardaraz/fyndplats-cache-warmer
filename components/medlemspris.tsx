@@ -218,7 +218,7 @@ function rutan(
       utfall: utan ? "text" : "ruta",
       visat: {
         belopp: kronorText(rabatt ? v.pOreExMoms : v.aOreExMoms),
-        etikett: rabatt ? "Företagspris exkl. moms" : "Pris exkl. moms",
+        etikett: rabatt ? "Exkl. moms, företagspris" : "Exkl. moms",
       },
       innehall: (
         <div className="medlemspris-foretag">

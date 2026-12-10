@@ -43,9 +43,10 @@ describe("köpraden visar rutans pris", () => {
     assert.match(kropp, /<span className="medlemspris-belopp">\{kronorText\(v\.pOre\)\}<\/span>/);
     assert.match(kropp, /belopp: kronorText\(rabatt \? v\.pOreExMoms : v\.aOreExMoms\),/);
     assert.match(kropp, /\{kronorText\(rabatt \? v\.pOreExMoms : v\.aOreExMoms\)\} <small>exkl\. moms<\/small>/);
-    // "exkl. moms" först: köpraden klipper med … i slutet (360 och 320 px
-    // klippte "Ditt företagspris, exkl. mo…", förhandsbygget 2026-12-10).
-    assert.match(kropp, /etikett: rabatt \? "Företagspris exkl\. moms" : "Pris exkl\. moms",/);
+    // "Exkl. moms" först: köpraden klipper med … i slutet. Raden är 114 px
+    // på en 320 px bred telefon, och "Företagspris exkl. moms" behövde 133 px
+    // innan "moms" stod med (mätt på förhandsbygget 2026-12-10).
+    assert.match(kropp, /etikett: rabatt \? "Exkl\. moms, företagspris" : "Exkl\. moms",/);
   });
 
   it("rean, en vara utan medlemspris och en nivå utan rabatt ger listpriset", () => {

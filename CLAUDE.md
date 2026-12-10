@@ -3884,13 +3884,14 @@ för medlemmar, 2026-12-10). Köpraden längst ner på telefonen visade alltid
 listpriset, också när rutan ovanför sa "Ditt medlemspris". Nu skickar rutan
 sitt belopp till produktsidan (`onVisat` i `components/medlemspris.tsx`), och
 köpraden visar det, med etiketten framför valet i stället för varans namn:
-"Ditt medlemspris · Gräddvit", för företaget "Företagspris exkl. moms ·
-Gräddvit" eller "Pris exkl. moms · Gräddvit". Rean, en vara som inte omfattas,
+"Ditt medlemspris · Gräddvit", för företaget "Exkl. moms, företagspris ·
+Gräddvit" eller "Exkl. moms · Gräddvit". Rean, en vara som inte omfattas,
 Brons och ett fel ger listpriset som förut.
-- ☠️ "exkl. moms" står tidigt i etiketten: raden klipper med … i slutet, och
-  "Ditt företagspris, exkl. moms" klipptes till "Ditt företagspris, exkl. mo…"
-  på 360 och 320 px (förhandsbygget 2026-12-10). Beloppet är exkl. moms, så
-  det får aldrig klippas bort.
+- ☠️ "Exkl. moms" står först i etiketten: raden klipper med … i slutet och
+  är bara 114 px bred på en 320 px telefon. "Ditt företagspris, exkl. moms"
+  blev "Ditt företagspris, exkl. mo…" på 360 px, och "Företagspris exkl.
+  moms" behövde 133 px (mätt på förhandsbygget 2026-12-10). Beloppet är
+  exkl. moms, så det får aldrig klippas bort.
 - ☠️ Beloppet sätts i samma gren i `rutan()` som ritar rutan, så att de två
   aldrig kan säga olika (`lib/medlem/kopraden.test.ts` kräver ett `visat` per
   utfall). Procenten står aldrig i köpraden: regeln om det tidigare priset
