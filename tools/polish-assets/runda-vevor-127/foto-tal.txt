@@ -1,0 +1,4 @@
+dca5318b 20 omräknat ur minus 4 grader Fahrenheit ((-4 - 32) x 5/9)
+dca5318b 45 omräknat ur 113 grader Fahrenheit ((113 - 32) x 5/9)
+dca5318b 20,7 omräknat ur 300 PSI (300 x 0,0689)
+1a6c91e5 5 omräknat ur 50166 kvadratcentimeter (50166 / 10000)
