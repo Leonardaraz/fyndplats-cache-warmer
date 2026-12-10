@@ -1,0 +1,29 @@
+{
+  "namn": "vevor-143",
+  "rader": [
+    {
+      "kort": "32f41197",
+      "pid": "32f41197-8bcc-4b90-a8a1-021495a3b386",
+      "bort": [
+        "Bygg & Renovering > VVS & vatten",
+        "Bygg & Renovering"
+      ],
+      "behall": [
+        "Verktyg & Maskiner",
+        "Verktyg & Maskiner > Handverktyg"
+      ]
+    },
+    {
+      "kort": "1c3b5ad0",
+      "pid": "1c3b5ad0-1650-45d9-8309-091b6669f526",
+      "bort": [
+        "Trädgård & Utemöbler > Grill & Utekök",
+        "Trädgård & Utemöbler"
+      ],
+      "behall": [
+        "Företag & Proffs",
+        "Företag & Proffs > Storkök & restaurang"
+      ]
+    }
+  ]
+}
