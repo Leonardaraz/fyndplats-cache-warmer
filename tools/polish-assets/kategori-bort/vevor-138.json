@@ -1,0 +1,29 @@
+{
+  "namn": "vevor-138",
+  "rader": [
+    {
+      "kort": "d29eaa25",
+      "pid": "d29eaa25-b42d-4b7e-9adb-d9680d28b273",
+      "bort": [
+        "Sport & Fritid > Spel & bordsspel",
+        "Sport & Fritid"
+      ],
+      "behall": [
+        "Barn & Familj",
+        "Barn & Familj > Utelek & Spel"
+      ]
+    },
+    {
+      "kort": "1f7beb88",
+      "pid": "1f7beb88-3255-462b-be1e-9a427a129b98",
+      "bort": [
+        "Verktyg & Maskiner > Verktygsvagnar & verktygslådor",
+        "Verktyg & Maskiner"
+      ],
+      "behall": [
+        "Sport & Fritid",
+        "Sport & Fritid > Friluftsliv & Resa"
+      ]
+    }
+  ]
+}
