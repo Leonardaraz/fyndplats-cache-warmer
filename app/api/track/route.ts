@@ -309,7 +309,8 @@ async function medPostNord(json: Track17Response, tn: string, apiKey: string): P
 /**
  * Transportören och sista ledet, med var kunden följer sista biten när den
  * går att följa (lib/sista-led): PostNord med samma nummer efter DPD och
- * DHL. DSV efter GLS kommer från GLS egen spårning, i buildGlsBody.
+ * DHL. Rutan för DSV efter GLS kommer från GLS egen spårning, i buildGlsBody;
+ * raden "GLS, delas ut av DSV i Sverige" står alltid (transportorForNummer).
  */
 function medSistaLed(tn: string, t: { carrier: string; sistaLed?: string }) {
   const info = sistaLedInfoFor(t.sistaLed, tn);
@@ -366,10 +367,11 @@ function buildGlsBody(tn: string, gls: GlsSparning, eta: string | null) {
     status: gls.status,
     delivered: gls.status === "Delivered",
     eta,
-    carrier: "GLS",
-    ...(gls.sistaLed === "DSV"
-      ? { sistaLed: gls.sistaLed, sistaLedInfo: dsvLed(gls.sistaLedNummer, gls.satt) }
-      : {}),
+    // "Levereras med GLS, delas ut av DSV i Sverige" på varje GLS-paket, samma
+    // ord som mejlen (Leonard 2026-12-10). Rutan med DSV:s nummer och knapp
+    // kräver fortfarande att GLS själv nämner DSV (lib/gls-track tolkaGlsSvar).
+    ...transportorForNummer(tn, "GLS"),
+    ...(gls.sistaLed === "DSV" ? { sistaLedInfo: dsvLed(gls.sistaLedNummer, gls.satt) } : {}),
     trackingNumber: tn,
     updatedAt: orderEventsNewestFirst(events).find((ev) => ev.time)?.time || new Date().toISOString(),
   };

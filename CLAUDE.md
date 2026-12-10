@@ -1471,6 +1471,59 @@ Proven: `lib/delivery-status.test.ts` (10327, 10309, DPD, 10161, 10299,
 påminnelsen och larmet med falsk klocka, svensk dag mot avikön, mallens
 texter), `lib/ae-track.test.ts` (DPD i AliExpress-källan och på /sparning).
 
+### ☠️ Transportörsraden: GLS delas ut av DSV, DHL från Tyskland av PostNord (Leonard 2026-12-10)
+
+Fraktmejlet sa "Transportör: GLS" för alla 45 GLS-paket och "Transportör:
+DHL" för alla 47 DHL-paket med tyska postens nummer 1 oktober – 10 december
+(FyndplatsFraktmejlKo mot Wix egna sändningar: samma siffror, alla mejl
+skickade). Kunden fick sms:et och avin från DSV eller PostNord. Sändningen i
+Wix säger bara "GLS" eller "DHL", och sista ledet stod bara när källan sa det.
+
+Fakta, lästa hos transportörerna 2026-12-10:
+
+- **GLS:** GLS egen partnerlista (gls-group.com, "GLS partners") anger DSV
+  Road AB i Malmö som GLS i Sverige. DSV:s sida för privatpersoner: ett sms
+  med BankID-länk när paketet kan hämtas, och ett löpnummer på fyra siffror i
+  aviseringen. Granskningen 2026-10-15 såg åtta paket av åtta gå till DSV.
+- **DHL:** DHL:s sida om paket till Sverige (dhl.de, "Schweden"): "Die
+  Zustellung erfolgt durch PostNord", som standard till ett ombud. 17TRACK:s
+  sista led var "PostNord Sweden" för alla sex sådana paket i loggen samma
+  dag.
+
+Regeln, i `transportorForNummer` (lib/carrier-mask.ts), som fraktmejlet,
+leveransmejlen, avierna och Spåra paket delar:
+
+- **Tyska postens form** (två bokstäver, nio siffror, DE; de 47 hade CA, CC,
+  CI, CJ, CQ och CR) ger alltid "DHL, delas ut av PostNord i Sverige", vad
+  källan än säger. ☠️ 17TRACK kan kalla första ledet "Deutsche Post", och
+  förut stod det då "delas ut av Deutsche Post i Sverige".
+- **Budet GLS** ger "GLS, delas ut av DSV i Sverige", vilken form numret än
+  har. Säger källan DSV eller Schenker, som avin från DSV, står det som förut:
+  DSV kör också egna paket.
+- **Andra DHL-nummer** (JJD…, 11 siffror) behåller "DHL". Vem som delar ut
+  dem vet vi inte.
+- **Spåra paket:** GLS egen väg (`buildGlsBody` i app/api/track) har samma
+  rad på varje GLS-paket. Rutan med DSV:s nummer och knapp kräver fortfarande
+  att GLS själv nämner DSV eller DB Schenker (`tolkaGlsSvar`). DHL-paket får
+  PostNord-rutan redan innan paketet är i Sverige; den säger då att PostNord
+  visar paketet först när det kommit hit.
+- Ett fraktmejl med flera paket skriver "Paket 1 av 2 · GLS, delas ut av DSV
+  i Sverige", två rader i telefonbredd (provat i 390 px).
+
+Det som redan stod rätt före ändringen (audit 2026-12-10): DHL i
+leveransmejlen när 17TRACK anger PostNord (sedan 2026-10-16), kan
+hämtas-texten för GLS ("Det finns hos ett DSV-ombud …", sedan 2026-12-04),
+alla tre avier för de här paketen, och Spåra paket när källan nämnde PostNord
+eller DSV. Ändringen gäller framför allt fraktmejlet.
+
+**Inte gjort:** "i Sverige" står utan att landet kontrolleras, som för DPD.
+Alla 83 ordrar gick till Sverige. Skickas GLS- eller DHL-paket utomlands
+måste raden ta hänsyn till landet.
+
+Proven: `lib/carrier-mask.test.ts` (DHL med alla sex prefix, "Deutsche Post"
+och AliExpress-källans namn, GLS med båda nummerformerna, DSV-avin, andra
+DHL-nummer, samma rad i mejlen och på sidan).
+
 ## Ej uthämtade paket: 199 kr plus faktisk returfrakt (Leonard 2026-12-08)
 
 Ett paket som inte hämtas ut, eller inte tas emot vid hemleverans, går i retur

@@ -133,6 +133,20 @@ export function transportorAvNummer(trackingNumber: string): "UPS" | "DPD" | "Po
  * Bara ett bud ur listan ovan är ett besked. Källornas neutrala ord säger inget
  * om vem som kör: AliExpress-källan skriver "Transportör" för "Seller
  * Shipping …" (lib/ae-source.ts), och maskeringen "Fraktpartner".
+ *
+ * ☠️ Sista ledet står ALLTID för DHL från Tyskland och för GLS (Leonard
+ * 2026-12-10). Förut stod det bara när källan sa det, och sändningen i Wix
+ * säger bara "DHL" eller "GLS". Fraktmejlet sa därför "Transportör: DHL" för
+ * alla 47 DHL-paket och "Transportör: GLS" för alla 45 GLS-paket 1 oktober –
+ * 10 december, medan kunden fick sms:et från PostNord eller DSV.
+ *   • DHL: "Die Zustellung erfolgt durch PostNord" (DHL:s sida om paket till
+ *     Sverige, läst 2026-12-10). 17TRACK:s sista led var "PostNord Sweden"
+ *     för alla sex sådana paket i loggen samma dag. Alltid PostNord, vad
+ *     källan än säger: 17TRACK kan kalla första ledet "Deutsche Post", och då
+ *     hade det stått "delas ut av Deutsche Post i Sverige".
+ *   • GLS: GLS egen partnerlista anger DSV Road AB i Malmö som GLS i Sverige
+ *     (läst 2026-12-10), och DSV skickar sms:et och avin. Säger källan DSV,
+ *     som avin från DSV gör, står det DSV som förut: DSV kör också egna paket.
  */
 export function transportorForNummer(
   trackingNumber: string,
@@ -140,18 +154,18 @@ export function transportorForNummer(
 ): { carrier: string; sistaLed?: string } {
   const nummer = trackingNumber.trim().toUpperCase();
   const bud = maskCarrierOrUndefined(carrier);
-  if (/^[A-Z]{2}\d{9}DE$/.test(nummer)) {
-    return bud && bud !== "DHL" ? { carrier: "DHL", sistaLed: bud } : { carrier: "DHL" };
-  }
+  if (/^[A-Z]{2}\d{9}DE$/.test(nummer)) return { carrier: "DHL", sistaLed: "PostNord" };
   if (bud === "DPD" || (DPD_NUMMER.test(nummer) && (!bud || bud === "PostNord"))) {
     return { carrier: "DPD", sistaLed: "PostNord" };
   }
+  if (bud === "GLS") return { carrier: "GLS", sistaLed: "DSV" };
   return { carrier };
 }
 
 /**
- * "DPD, delas ut av PostNord i Sverige". Samma ord på /sparning och i
- * kundmejlen, så de två aldrig säger olika saker om samma paket.
+ * "DPD, delas ut av PostNord i Sverige", "GLS, delas ut av DSV i Sverige".
+ * Samma ord på /sparning och i kundmejlen, så de två aldrig säger olika saker
+ * om samma paket.
  */
 export function transportorRad(carrier: string, sistaLed?: string): string {
   return sistaLed ? `${carrier}, delas ut av ${sistaLed} i Sverige` : carrier;
