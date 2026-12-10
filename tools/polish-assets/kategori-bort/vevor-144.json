@@ -1,0 +1,51 @@
+{
+  "namn": "vevor-144",
+  "rader": [
+    {
+      "kort": "36d20481",
+      "pid": "36d20481-0922-488d-a315-117c1ce1b13b",
+      "bort": [
+        "Bygg & Renovering > VVS & vatten",
+        "Bygg & Renovering"
+      ],
+      "behall": [
+        "Verktyg & Maskiner",
+        "Verktyg & Maskiner > Handverktyg"
+      ]
+    },
+    {
+      "kort": "0611ca22",
+      "pid": "0611ca22-ae75-4c4a-902f-79230e182927",
+      "bort": [
+        "Verktyg & Maskiner > Lyft & transport"
+      ],
+      "behall": [
+        "Verktyg & Maskiner",
+        "Verktyg & Maskiner > Handverktyg"
+      ]
+    },
+    {
+      "kort": "fa2189e9",
+      "pid": "fa2189e9-41a3-4b15-a863-96e73d8b3b5d",
+      "bort": [
+        "Kök & Husgeråd > Köksredskap & Tillbehör",
+        "Kök & Husgeråd"
+      ],
+      "behall": [
+        "Företag & Proffs",
+        "Företag & Proffs > Storkök & restaurang"
+      ]
+    },
+    {
+      "kort": "9c9f5b48",
+      "pid": "9c9f5b48-3eff-4937-94f3-b487bc99293c",
+      "bort": [
+        "Kök & Husgeråd > Matförvaring & köksorganisering"
+      ],
+      "behall": [
+        "Kök & Husgeråd",
+        "Kök & Husgeråd > Soptunnor"
+      ]
+    }
+  ]
+}
