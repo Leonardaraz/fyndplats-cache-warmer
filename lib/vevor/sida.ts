@@ -24,12 +24,12 @@
 // sida blev ett tolkningsfel, och tolkningsfelet rörde aldrig lagret. Uppmätt
 // 2026-12-10 (Leonards knappmaskin): 257 sidor, 135 av dem med 115 av våra
 // produkter, och 36 av de produkterna stod i lager, nio av dem synliga, fast
-// den utgångna artikeln inte gick att beställa. Alla 135 sidorna bar
-// `Discontinued`, och 28 av dem `stock` över noll (upp till 1 360). Tre av
-// dem renderade i Chromium, två med lager kvar (stock 192 och 115): ingen
-// köpknapp, bara "Avbryta". Siffran på en utgången sida är alltså inget
-// lager: saldot blir 0 och avläsningen bär `utgatt`. Allt annat än InStock,
-// OutOfStock och Discontinued är fortfarande okänt.
+// den utgångna artikeln inte gick att beställa. Alla 257 sidorna bar
+// `Discontinued`, och 31 av dem `stock` över noll (upp till 1 360). Alla 31
+// renderade i Chromium: ingen köpknapp, bara "Avbryta". Siffran på en
+// utgången sida är alltså inget lager: saldot blir 0 och avläsningen bär
+// `utgatt`. Allt annat än InStock, OutOfStock och Discontinued är
+// fortfarande okänt.
 //
 // ☠️ PRISET LÄSES UR JSON-LD:s `price` MED `priceCurrency: "SEK"`, ALDRIG UR
 // `shopPrice` (sidans `PRODUCT_DATA_PRICE` är euro i base64). Leonard 2026-10-28.

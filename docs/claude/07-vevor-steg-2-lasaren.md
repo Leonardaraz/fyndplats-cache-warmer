@@ -288,22 +288,23 @@ Mätt samma kväll, bara läsning:
 
 | | |
 |--:|---|
-| 257 | sidor med `tolkningsfel:okand_tillganglighet` (inga andra tolkningsfel, 15 590 `ok`) |
-| 135 | av dem bär våra produkter, 115 produkter i Wix |
-| 135 av 135 | hade availability `Discontinued` när de hämtades |
-| 28 | av dem hade `stock` över noll, upp till 1 360 |
+| 257 | sidor med `tolkningsfel:okand_tillganglighet` (15 590 `ok`) |
+| 257 av 257 | hade availability `Discontinued` när de hämtades, och den nya läsaren läser alla 257 som slut |
+| 31 | av dem visar `stock` över noll, upp till 1 360 |
+| 135 | av de 257 bär våra produkter, 115 produkter i Wix |
 | 36 | av de 115 produkterna stod i lager hos oss, helt eller för någon variant |
 | 9 | av dem synliga i butiken (för två av dem gällde det en variant av flera) |
 | 215 | avläsningar där senaste försöket var tolkningsfelet; 21 av dem sa i lager vid den förra giltiga läsningen, 194 slut |
 
-Tre av sidorna renderades i Chromium: knappmaskinen (`stock` 0), odlingstältet
-(192) och elhyveln (115). Ingen hade en köpknapp, alla tre visade bara
-"Avbryta", alltså också de två med lager kvar. I odlingstältets familj länkar
-syskonet som fortfarande säljs inte den utgångna storleken (`DETAIL_ATTR_LINK`).
+Alla 31 utgångna sidor med lager kvar renderades i Chromium: ingen hade en
+köpknapp, alla 31 visade "Avbryta". 40 vanliga publicerade sidor tolkas exakt
+likadant med och utan rättelsen. I odlingstältets familj länkar syskonet som
+fortfarande säljs inte den utgångna storleken (`DETAIL_ATTR_LINK`).
 
 Läsarens alla 16 354 sidor samma kväll: 15 590 `ok`, 482 `saknas` (480 aldrig
 lästa, 479 redan borta, ingen synlig produkt i lager), 257 utgångna och 25
-`saknar_sku` (aldrig lästa, ingen produkt). Inga andra tolkningsfel.
+`saknar_sku` (aldrig lästa, ingen produkt: 13 med plus i artikelnumret och 12
+med andra tecken, som läsaren avvisar med flit). Inga andra tolkningsfel.
 
 Regeln sedan dess (`tolkaProduktsida`, `lib/vevor/sida.ts`):
 

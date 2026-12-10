@@ -122,7 +122,7 @@ describe("tolkaProduktsida", () => {
     });
 
     it("☠️ siffran på en utgången sida är inget lager: 192 blir 0", () => {
-      // Uppmätt: 28 av 135 utgångna sidor bar stock över noll. De två som renderades hade ingen köpknapp.
+      // Uppmätt: 31 av 257 utgångna sidor bar stock över noll, och ingen av de 31 hade en köpknapp.
       for (const lager of [1, 192, 1360, "115"]) {
         const t = tolkaProduktsida(testsida({ lager, tillganglighet: UTGATT }));
         expect(t.ok && [t.sida.saldo, t.sida.utgatt], String(lager)).toEqual([0, true]);
