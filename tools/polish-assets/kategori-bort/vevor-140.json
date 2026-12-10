@@ -1,0 +1,27 @@
+{
+  "namn": "vevor-140",
+  "rader": [
+    {
+      "kort": "22d49b3b",
+      "pid": "22d49b3b-a6ef-4678-a09c-9c1c34755f6b",
+      "bort": [
+        "Kök & Husgeråd > Matförvaring & köksorganisering"
+      ],
+      "behall": [
+        "Kök & Husgeråd",
+        "Kök & Husgeråd > Soptunnor"
+      ]
+    },
+    {
+      "kort": "99cfb17d",
+      "pid": "99cfb17d-efbb-4c6e-9f28-cad068c9660d",
+      "bort": [
+        "Verktyg & Maskiner > Verktygstillbehör"
+      ],
+      "behall": [
+        "Verktyg & Maskiner",
+        "Verktyg & Maskiner > Verktyg & Hemmafix"
+      ]
+    }
+  ]
+}
