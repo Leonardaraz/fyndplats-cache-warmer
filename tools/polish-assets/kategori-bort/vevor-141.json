@@ -1,0 +1,27 @@
+{
+  "namn": "vevor-141",
+  "rader": [
+    {
+      "kort": "cb8e5945",
+      "pid": "cb8e5945-ab55-49f0-9bc8-f0b43fef1885",
+      "bort": [
+        "Kök & Husgeråd > Matförvaring & köksorganisering"
+      ],
+      "behall": [
+        "Kök & Husgeråd",
+        "Kök & Husgeråd > Soptunnor"
+      ]
+    },
+    {
+      "kort": "23d8ea3b",
+      "pid": "23d8ea3b-27b9-4f9e-b8bd-66a4e095affa",
+      "bort": [
+        "Verktyg & Maskiner > Verktygstillbehör"
+      ],
+      "behall": [
+        "Verktyg & Maskiner",
+        "Verktyg & Maskiner > Verktyg & Hemmafix"
+      ]
+    }
+  ]
+}
