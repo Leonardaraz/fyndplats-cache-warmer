@@ -1,0 +1,6 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+bda7128e 5 märkningen 5-45 FT.LB på den mellersta nyckelns skaft (bilderna 3 och 4), den undre gränsen i dess momentområde
+bda7128e 45 märkningen 5-45 FT.LB på den mellersta nyckelns skaft (bilderna 3 och 4), den övre gränsen i dess momentområde
+bda7128e 20 märkningen 20-240 IN.LB på den minsta nyckelns skaft (bilderna 3 och 5), den undre gränsen i dess momentområde
+bda7128e 240 märkningen 20-240 IN.LB på den minsta nyckelns skaft (bilderna 3 och 5), den övre gränsen i dess momentområde
