@@ -1,0 +1,5 @@
+c4beec8f 200 största lyftlast i kg på etiketten på sugkoppen, bild 4
+c4beec8f 160 säker lyftlast i kg på etiketten på sugkoppen, bild 4
+b217e277 5 detekteringsavstånd i fot (5 till 6) på etiketten på mottagarens baksida, bild 4
+b217e277 6 detekteringsavstånd i fot (5 till 6) på etiketten på mottagarens baksida, bild 4
+b217e277 3280 sondlängd i fot på etiketten på mottagarens baksida, bild 4
