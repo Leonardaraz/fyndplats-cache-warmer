@@ -1,0 +1,29 @@
+{
+  "namn": "vevor-125",
+  "rader": [
+    {
+      "kort": "43275873",
+      "pid": "43275873-b098-45b4-84e6-de89f278f525",
+      "bort": [
+        "Hem & Inredning > Hemelektronik & tillbehör",
+        "Hem & Inredning"
+      ],
+      "behall": [
+        "Sport & Fritid",
+        "Sport & Fritid > Spel & bordsspel"
+      ]
+    },
+    {
+      "kort": "3b443aed",
+      "pid": "3b443aed-c78b-4103-a2ec-924a31ca5df6",
+      "bort": [
+        "Kök & Husgeråd > Köksredskap & Tillbehör",
+        "Kök & Husgeråd"
+      ],
+      "behall": [
+        "Företag & Proffs",
+        "Företag & Proffs > Storkök & restaurang"
+      ]
+    }
+  ]
+}
