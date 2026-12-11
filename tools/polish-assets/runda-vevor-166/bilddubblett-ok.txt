@@ -1,0 +1,2 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+decefeb4 3 4 position 3 visar bänken lågt snett framifrån med korta änden till vänster, position 4 visar den från högre kamerahöjd och närmare med en annan perspektivlinje
