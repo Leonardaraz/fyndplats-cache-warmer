@@ -1,0 +1,37 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "00152ee5": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "03ca71a3": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Halkfri fastspänningsrem: (B38*L1250mm)*2"
+ },
+ "3277c01d": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "3fec5938": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "9a6ce044": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "a78aa91c": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "a8b6fc65": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Modellnummer: TC5001H"
+ },
+ "eb573303": {
+  "tyska": "",
+  "svenska": ""
+ }
+}
