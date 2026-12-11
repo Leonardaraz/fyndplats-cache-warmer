@@ -1,0 +1,42 @@
+{
+  "namn": "vevor-149",
+  "rader": [
+    {
+      "kort": "41bb7c82",
+      "pid": "41bb7c82-2bcd-4d97-9e11-5e1247908c7e",
+      "bort": [
+        "Möbler > Kontorstillbehör",
+        "Möbler"
+      ],
+      "behall": [
+        "Hem & Inredning",
+        "Hem & Inredning > Förvaring & Organisering"
+      ]
+    },
+    {
+      "kort": "4411c291",
+      "pid": "4411c291-a389-4ec5-9218-9b07e53b8ed4",
+      "bort": [
+        "Trädgård & Utemöbler > Trädgårdsanläggning & konstgräs",
+        "Trädgård & Utemöbler"
+      ],
+      "behall": [
+        "Hem & Inredning",
+        "Hem & Inredning > Dekoration & Prydnad"
+      ]
+    },
+    {
+      "kort": "5913c165",
+      "pid": "5913c165-11b0-4ea3-9ec4-4f38ae68be87",
+      "bort": [
+        "Möbler > TV-bänkar"
+      ],
+      "behall": [
+        "Möbler",
+        "Möbler > Bokhyllor",
+        "Hem & Inredning",
+        "Hem & Inredning > Förvaring & Organisering"
+      ]
+    }
+  ]
+}
