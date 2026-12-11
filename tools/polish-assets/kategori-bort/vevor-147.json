@@ -1,0 +1,29 @@
+{
+  "namn": "vevor-147",
+  "rader": [
+    {
+      "kort": "ec146b00",
+      "pid": "ec146b00-89df-4d3f-9f6f-7a150d0eafe7",
+      "bort": [
+        "Bygg & Renovering > El & installation",
+        "Bygg & Renovering"
+      ],
+      "behall": [
+        "Verktyg & Maskiner",
+        "Verktyg & Maskiner > Handverktyg"
+      ]
+    },
+    {
+      "kort": "96b035c1",
+      "pid": "96b035c1-f75f-4479-98dc-a235fcc564df",
+      "bort": [
+        "Jul & Högtider > Kalas & Fest",
+        "Jul & Högtider"
+      ],
+      "behall": [
+        "Sport & Fritid",
+        "Sport & Fritid > Hobby & musik"
+      ]
+    }
+  ]
+}
