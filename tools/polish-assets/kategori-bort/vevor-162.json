@@ -1,0 +1,41 @@
+{
+ "namn": "vevor-162",
+ "rader": [
+  {
+   "kort": "28007928",
+   "pid": "28007928-8a1d-465d-b5b4-dcea8fc1d644",
+   "bort": [
+    "Kök & Husgeråd > Köksredskap & Tillbehör",
+    "Kök & Husgeråd"
+   ],
+   "behall": [
+    "Hem & Inredning",
+    "Hem & Inredning > Badrum & Hemtextil"
+   ]
+  },
+  {
+   "kort": "631fe98e",
+   "pid": "631fe98e-6674-46f0-a78f-8050c6b79ae6",
+   "bort": [
+    "Hem & Inredning > Förvaring & Organisering",
+    "Hem & Inredning"
+   ],
+   "behall": [
+    "Företag & Proffs",
+    "Företag & Proffs > Butik, evenemang & trafik"
+   ]
+  },
+  {
+   "kort": "83136b67",
+   "pid": "83136b67-9331-44c8-9b60-5daeb27c8c98",
+   "bort": [
+    "Sport & Fritid > Bollsport",
+    "Sport & Fritid"
+   ],
+   "behall": [
+    "Trädgård & Utemöbler",
+    "Trädgård & Utemöbler > Utemöbler"
+   ]
+  }
+ ]
+}
