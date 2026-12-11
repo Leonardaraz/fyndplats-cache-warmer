@@ -1,0 +1,2 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+778aaeec 1 5 position 1 visar kakelskäraren med en rak ljus platta under skenan och handtaget uppåt höger, position 5 visar den från en annan vinkel med plattan vriden diagonalt och handtaget längre till höger
