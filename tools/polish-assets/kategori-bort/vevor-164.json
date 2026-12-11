@@ -1,0 +1,52 @@
+{
+ "namn": "vevor-164",
+ "rader": [
+  {
+   "kort": "ea42ab8a",
+   "pid": "ea42ab8a-deb1-4d7e-a71c-a75072d6b373",
+   "bort": [
+    "Verktyg & Maskiner",
+    "Verktyg & Maskiner > Verktygsvagnar & verktygslådor"
+   ],
+   "behall": [
+    "Hem & Inredning",
+    "Hem & Inredning > Förvaring & Organisering"
+   ]
+  },
+  {
+   "kort": "b844b9af",
+   "pid": "b844b9af-6153-486f-ab2b-cab2b9b10ef8",
+   "bort": [
+    "Kök & Husgeråd",
+    "Kök & Husgeråd > Köksredskap & Tillbehör"
+   ],
+   "behall": [
+    "Hem & Inredning",
+    "Hem & Inredning > Badrum & Hemtextil"
+   ]
+  },
+  {
+   "kort": "f0146eb9",
+   "pid": "f0146eb9-1ec0-42f9-936e-ce9be54678a5",
+   "bort": [
+    "Trädgård & Utemöbler > Trädgårdsanläggning & konstgräs"
+   ],
+   "behall": [
+    "Trädgård & Utemöbler",
+    "Trädgård & Utemöbler > Trädgårdsskötsel & Bevattning"
+   ]
+  },
+  {
+   "kort": "fa7c25df",
+   "pid": "fa7c25df-e7c4-45c7-8efb-d948870af810",
+   "bort": [
+    "Bygg & Renovering",
+    "Bygg & Renovering > El & installation"
+   ],
+   "behall": [
+    "Verktyg & Maskiner",
+    "Verktyg & Maskiner > Verktygsvagnar & verktygslådor"
+   ]
+  }
+ ]
+}
