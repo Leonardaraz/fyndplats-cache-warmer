@@ -332,6 +332,12 @@
     "Trädgård & Utemöbler",
     "Utemöbler"
    ],
+   "katUndantag": [
+    {
+     "kat": "Matgrupper",
+     "skal": "matgruppen är till uteplatsen och hör till Utemöbler, kategorin Matgrupper är för inomhusmöbler"
+    }
+   ],
    "sku": "FP-matgrupp-uteplats-hips-fem-delar",
    "variantId": "06618ae3-84d0-41ec-a4d8-5f2a9b83fe97",
    "textHash": "2b64d5ca178c0a78",
