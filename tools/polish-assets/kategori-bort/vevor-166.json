@@ -1,0 +1,41 @@
+{
+ "namn": "vevor-166",
+ "rader": [
+  {
+   "kort": "134b7569",
+   "pid": "134b7569-ed65-446a-9510-57fcc2780597",
+   "bort": [
+    "Husdjur > Lek & Tillbehör för husdjur"
+   ],
+   "behall": [
+    "Husdjur",
+    "Husdjur > Hamsterburar & gnagarburar"
+   ]
+  },
+  {
+   "kort": "decefeb4",
+   "pid": "decefeb4-3450-46d5-b1c5-85ce7bfa82c3",
+   "bort": [
+    "Möbler > Sängar & sovrum"
+   ],
+   "behall": [
+    "Möbler",
+    "Möbler > Sittpuffar & fotpallar",
+    "Hem & Inredning",
+    "Hem & Inredning > Förvaring & Organisering"
+   ]
+  },
+  {
+   "kort": "65f03ac9",
+   "pid": "65f03ac9-5be0-47dd-903e-18eba8ab35f1",
+   "bort": [
+    "Verktyg & Maskiner",
+    "Verktyg & Maskiner > Verktygsvagnar & verktygslådor"
+   ],
+   "behall": [
+    "Hem & Inredning",
+    "Hem & Inredning > Förvaring & Organisering"
+   ]
+  }
+ ]
+}
