@@ -64,23 +64,51 @@ Läsande, utom borttagningen nedan.
 - Render-typen (text eller färgrutor) räknas på ett ställe, `lib/wix/option-render.ts`, för både
   create-product och förkontrollen. Räknade de olika skulle kontrollen titta i fel lista.
 
+### Steg 2: namn efter vad valet är
+
+Två listor kan inte heta likadant, så en ny produkt får ett namn som säger vad valet är när varje
+värde är samma sort (`lib/import/valnamn.ts`):
+
+- mått i flera led ("120 × 60 cm", "Ø38 × 90 cm") → "Mått". 568 av de 913 använda valen i
+  "Storlek" var sådana.
+- volymer ("500 ml") → "Volym", vikter ("5 kg") → "Vikt", diametrar ("Ø 60 cm") → "Diameter".
+- ☠️ Ett ensamt mått ("75 mm"), klädstorlekar och blandade sorter heter "Storlek" som förut. Ett
+  ensamt mått kan vara en längd, en bredd eller en diameter, och ett fel namn är värre än ett vagt.
+- Ett namn som en annan axel på produkten redan har tas inte, och ett manuellt namn från
+  importverktyget rörs aldrig.
+
+Regeln körs på två ställen: i översättningen av axelnamn (`buildTranslatorFromBase`, för
+AliExpress) och när en VEVOR-familj byggs (`vevorFamiljeProdukt`). VEVOR:s axelnamn skickas som
+manuella namn och går förbi översättningen, därför behövs båda.
+
+- Listorna fanns redan 2026-12-11: "Mått" 11 val, "Diameter" 4, "Volym" 30 och "Vikt" 4, av
+  1 000 var.
+- ☠️ Befintliga sidor rörs inte. Namnet sätts bara när en ny produkt skapas, och synken matchar
+  varianter på sparade kopplingar, inte på namn.
+- VEVOR-sammanslagningen får skapa axlarna "Mått" och "Diameter" (`NYA_AXLAR`). En sida som redan
+  har "Mått" behåller namnet, och givarens värde anges då under "Mått".
+- Aosom berörs inte: en Aosom-artikel importeras utan val, och storleksvalen läggs till av
+  Aosom-sammanslagningen, som fortfarande heter "Storlek".
+- Butiken klarar namnen utan ändring. Valen ritas som text (`lib/variant-lage.ts` känner igen
+  mått, volym, vikt och diameter). Google-flödet lägger ett okänt axelvärde i `g:size` när
+  storlek saknas. Den strukturerade datan behandlar "Mått" som "Längd": namnet står i variantens
+  namn och inte i `variesBy`.
+
 ### Vad som återstår
 
 - **Städningen på riktigt.** `PRUNE_DRY_RUN=false` i motorns Vercel-miljö slår på
   `prune-customizations`. Den tar bara bort val som ingen produkt använder, avbryter om
   produktläsningen inte blir komplett, och Wix nekar dessutom val i bruk. Gäller från nästa bygge.
   Kräver Leonards ja.
-- **Namn efter vad valet är (förslag B).** Eftersom två listor inte kan heta likadant måste nya
-  produkter få andra namn när "Storlek" är full: "Mått" för flera mått, "Längd" eller "Diameter"
-  för ett mått, "Volym", "Vikt", och "Storlek" kvar för riktiga storlekar. Varje namn ger 1 000
-  platser. Butiken läser namnen (Google-flödet Storlek/Längd → size, kassans valtext, väljaren och
-  förvalet), och sammanslagningarna matchar axlar på namn, så det kräver ändringar där och
-  Leonards besked om namnen. Inte byggt.
+- **Butiken kan lära sig namnen.** `googleAttr` i Google-flödet och `variesBy` i den strukturerade
+  datan kan räkna "Mått", "Diameter", "Volym" och "Vikt" som storlek. Inte nödvändigt: för en
+  produkt med en axel blir flödet detsamma. Inte byggt.
 - **Samma form på måtten.** Ett nytt mått som bara skiljer sig i formen från ett befintligt val
   borde återanvända det valet. Inte byggt.
 - **Sammanslagningarna** (`lib/vevor/sammanslagning.ts`, `lib/aosom/sammanslagning.ts`) lägger nya
   val på befintliga sidor och går inte genom förkontrollen. När listan är full nekar Wix
-  skrivningen som förut. Inte ändrat.
+  skrivningen som förut. Aosom-sammanslagningen döper dessutom alla storleksaxlar till "Storlek"
+  (`AXLAR`), också mått i flera led. Inte ändrat.
 - **Två körningar samtidigt.** Minnet av listorna finns per funktion. Tar en VEVOR- och en
   Aosom-körning den sista platsen i samma lista samtidigt, nekar Wix den ena efter bilderna, som
   förut. Ovanligt, och inte ändrat.

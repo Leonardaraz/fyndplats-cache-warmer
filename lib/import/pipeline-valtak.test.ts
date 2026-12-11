@@ -73,7 +73,10 @@ const RULES: PricingRules = {
   rounding: "none",
 };
 
-/** En produkt med två storlekar som Storlek-listan inte har. */
+/**
+ * En produkt med två storlekar som Storlek-listan inte har. Ett ensamt mått ("90 cm")
+ * heter Storlek; ett mått i flera led ("90x30 cm") heter Mått (lib/import/valnamn.ts).
+ */
 function storleksprodukt(id: string, storlekar: [string, string]): AliExpressProduct {
   return {
     supplierProductId: id,
@@ -149,7 +152,7 @@ async function valSomSkickas(produkt: AliExpressProduct): Promise<{ namn: string
 describe("importProduct — valtakskontrollen", () => {
   it("en produkt som får plats importeras som förut: bilder upp, produkten skapad", async () => {
     queryCustomizations.mockResolvedValue([storleksLista(913)]);
-    await importProduct(storleksprodukt("AE-1", ["90x30 cm", "120x40 cm"]), RULES, undefined, { enableAI: false });
+    await importProduct(storleksprodukt("AE-1", ["90 cm", "120 cm"]), RULES, undefined, { enableAI: false });
     expect(importMediaUrls).toHaveBeenCalledTimes(1);
     expect(createProduct).toHaveBeenCalledTimes(1);
     const input = createProduct.mock.calls[0][0] as unknown as { options: { name: string; choices: unknown[] }[] };
@@ -159,7 +162,7 @@ describe("importProduct — valtakskontrollen", () => {
 
   it("☠️ en produkt som inte får plats laddar inte upp en enda bild och skapas inte", async () => {
     queryCustomizations.mockResolvedValue([storleksLista(1000)]);
-    const fel = await importProduct(storleksprodukt("AE-2", ["90x30 cm", "120x40 cm"]), RULES, undefined, { enableAI: false }).catch(
+    const fel = await importProduct(storleksprodukt("AE-2", ["90 cm", "120 cm"]), RULES, undefined, { enableAI: false }).catch(
       (e) => e,
     );
     expect(fel).toBeInstanceOf(ValtakFulltError);
@@ -169,7 +172,7 @@ describe("importProduct — valtakskontrollen", () => {
   });
 
   it("storlekar som redan finns i listan tar ingen ny plats, också när listan är full", async () => {
-    const produkt = storleksprodukt("AE-3", ["90x30 cm", "120x40 cm"]);
+    const produkt = storleksprodukt("AE-3", ["90 cm", "120 cm"]);
     const { namn, val } = await valSomSkickas(produkt);
     expect(namn).toBe("Storlek");
     queryCustomizations.mockResolvedValue([storleksLista(1000, val)]);
@@ -179,27 +182,37 @@ describe("importProduct — valtakskontrollen", () => {
 
   it("nästa produkt i samma körning räknar med den förras nya storlekar", async () => {
     queryCustomizations.mockResolvedValue([storleksLista(998)]);
-    await importProduct(storleksprodukt("AE-4", ["90x30 cm", "120x40 cm"]), RULES, undefined, { enableAI: false });
+    await importProduct(storleksprodukt("AE-4", ["90 cm", "120 cm"]), RULES, undefined, { enableAI: false });
     expect(createProduct).toHaveBeenCalledTimes(1);
     // 998 + 2 = 1 000: två till får inte plats.
     await expect(
-      importProduct(storleksprodukt("AE-5", ["150x50 cm", "180x60 cm"]), RULES, undefined, { enableAI: false }),
+      importProduct(storleksprodukt("AE-5", ["150 cm", "180 cm"]), RULES, undefined, { enableAI: false }),
     ).rejects.toBeInstanceOf(ValtakFulltError);
     expect(createProduct).toHaveBeenCalledTimes(1);
     expect(importMediaUrls).toHaveBeenCalledTimes(1);
     expect(queryCustomizations).toHaveBeenCalledTimes(1);
   });
 
+  it("☠️ mått i flera led hamnar i Mått och får plats fast Storlek är full (förslag B)", async () => {
+    queryCustomizations.mockResolvedValue([storleksLista(1000)]);
+    await importProduct(storleksprodukt("AE-8", ["90x30 cm", "120x40 cm"]), RULES, undefined, { enableAI: false });
+    expect(importMediaUrls).toHaveBeenCalledTimes(1);
+    expect(createProduct).toHaveBeenCalledTimes(1);
+    const input = createProduct.mock.calls[0][0] as unknown as { options: { name: string; choices: { name: string }[] }[] };
+    expect(input.options[0].name).toBe("Mått");
+    expect(input.options[0].choices).toHaveLength(2);
+  });
+
   it("går listorna inte att läsa skapas produkten som förut, utan kontroll", async () => {
     vi.spyOn(console, "warn").mockImplementation(() => {});
     queryCustomizations.mockRejectedValue(new Error("Wix customizations/query misslyckades (429)"));
-    await importProduct(storleksprodukt("AE-6", ["90x30 cm", "120x40 cm"]), RULES, undefined, { enableAI: false });
+    await importProduct(storleksprodukt("AE-6", ["90 cm", "120 cm"]), RULES, undefined, { enableAI: false });
     expect(importMediaUrls).toHaveBeenCalledTimes(1);
     expect(createProduct).toHaveBeenCalledTimes(1);
   });
 
   it("en produkt utan val läser inga listor", async () => {
-    const enkel = storleksprodukt("AE-7", ["90x30 cm", "90x30 cm"]);
+    const enkel = storleksprodukt("AE-7", ["90 cm", "90 cm"]);
     enkel.variants = [enkel.variants[0]];
     await importProduct(enkel, RULES, undefined, { enableAI: false });
     expect(queryCustomizations).not.toHaveBeenCalled();

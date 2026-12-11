@@ -335,4 +335,5 @@ underrubrik.
   - Så fungerar listorna
   - Vad som mättes 2026-12-11
   - Vad som byggdes
+  - Steg 2: namn efter vad valet är
   - Vad som återstår

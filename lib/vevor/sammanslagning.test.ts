@@ -275,8 +275,8 @@ describe("VEVOR-sammanslagning — rena delar", () => {
     expect(iVevorSynkfonster(new Date("2026-11-07T10:58:00Z"))).toBe(false);
   });
 
-  it("de nya axlarna är familjeregelns tillåtna: färg, mönster, storlek, längd och förpackning", () => {
-    expect([...NYA_AXLAR]).toEqual(["Färg", "Mönster", "Storlek", "Längd", "Förpackning"]);
+  it("de nya axlarna är familjeregelns tillåtna: färg, mönster, storlek (också mått och diameter), längd och förpackning", () => {
+    expect([...NYA_AXLAR]).toEqual(["Färg", "Mönster", "Storlek", "Mått", "Diameter", "Längd", "Förpackning"]);
   });
 
   it("etiketten följer axlarnas ordning, som importens `kopt`", () => {

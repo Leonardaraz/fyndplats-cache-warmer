@@ -476,3 +476,25 @@ describe("SPU-grupper: syskon utan länkar (Leonard 2026-10-30)", () => {
     expect(familjeVarden({ egenskaper: [], spec: [] }, ["Färg"])).toEqual({});
   });
 });
+
+describe("vevorFamiljeProdukt — valnamn efter sort (förslag B, 2026-12-11)", () => {
+  const produkt = (v1: string, v2: string) => {
+    const b1 = artikel(1, [["Storlek", v1]], { spec: [["Material", "Stål"]] });
+    const b2 = artikel(2, [["Storlek", v2]], { spec: [["Material", "Stål"]] });
+    const f = byggFamilj(b1, lasta(b2), NU, ledig);
+    if (f.typ !== "familj") throw new Error("ska bli en familj");
+    return vevorFamiljeProdukt(f, PRIS, valjVevorBilder(b1.bilder), (m) => valjVevorBilder(m.bilder));
+  };
+
+  it("☠️ Storlek med mått i flera led heter Mått i Wix, på varianterna och i de manuella namnen", () => {
+    const p = produkt("120 x 60 cm", "140 x 70 cm");
+    expect(p.variants.map((v) => Object.keys(v.options))).toEqual([["Mått"], ["Mått"]]);
+    expect(p.axisNameOverrides).toEqual({ Mått: "Mått" });
+  });
+
+  it("ett ensamt mått heter Storlek som förut", () => {
+    const p = produkt("90 cm", "120 cm");
+    expect(p.variants.map((v) => Object.keys(v.options))).toEqual([["Storlek"], ["Storlek"]]);
+    expect(p.axisNameOverrides).toEqual({ Storlek: "Storlek" });
+  });
+});

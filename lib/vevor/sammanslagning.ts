@@ -25,7 +25,7 @@
 //   - Sidan vi behåller får vara ett OPOLERAT UTKAST: två syskonutkast slås ihop
 //     till ett, och poleringen skriver sedan sidan som en sammanslagen sida
 //     (`sammanslagna.tsv`). En publicerad sida går också.
-//   - Axlarna heter Färg, Mönster, Storlek, Längd eller Förpackning när de är nya. En
+//   - Axlarna heter Färg, Mönster, Storlek, Mått, Diameter, Längd eller Förpackning när de är nya. En
 //     familj som importen byggde behåller sina egna axelnamn ("Kvantitet").
 //   - Bilderna känns igen på sitt INNEHÅLL (Wix `hash`): VEVOR lägger samma foto
 //     under olika adresser för varje artikel (lib/vevor/bildinnehall.ts). Ett
@@ -75,7 +75,10 @@ type Obj = Record<string, unknown>;
 type MappningsVariant = ProductMappingRecord["variants"][number];
 
 /** Axlarna en sida kan FÅ här, i den ordning en ny sida får dem. */
-export const NYA_AXLAR = ["Färg", "Mönster", "Storlek", "Längd", "Förpackning"] as const;
+// "Mått" och "Diameter" (2026-12-11) är storleksaxlar i familjeregeln (lib/vevor/axelklass.ts)
+// och samma namn som importen ger mått i flera led och diametrar (lib/import/valnamn.ts):
+// Wix delade lista "Storlek" blev full 2026-12-11 (docs/claude/49-valtaket.md).
+export const NYA_AXLAR = ["Färg", "Mönster", "Storlek", "Mått", "Diameter", "Längd", "Förpackning"] as const;
 
 /** Ett värde per axel: en variants plats bland valen. */
 export type Koordinat = Record<string, string>;
