@@ -1,0 +1,29 @@
+{
+  "namn": "vevor-145",
+  "rader": [
+    {
+      "kort": "3667f8aa",
+      "pid": "3667f8aa-94a5-49df-b6ca-9e757ed17f2f",
+      "bort": [
+        "Kök & Husgeråd > Köksredskap & Tillbehör",
+        "Kök & Husgeråd"
+      ],
+      "behall": [
+        "Företag & Proffs",
+        "Företag & Proffs > Storkök & restaurang"
+      ]
+    },
+    {
+      "kort": "573fdd52",
+      "pid": "573fdd52-a262-459e-b6ea-65cc63fffcbd",
+      "bort": [
+        "Bygg & Renovering > VVS & vatten",
+        "Bygg & Renovering"
+      ],
+      "behall": [
+        "Verktyg & Maskiner",
+        "Verktyg & Maskiner > Verktygstillbehör"
+      ]
+    }
+  ]
+}
