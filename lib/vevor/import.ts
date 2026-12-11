@@ -42,6 +42,12 @@
 //    till på familjen för hand.
 // 9. Recensionerna är bara ett tillägg. Ett fel där fäller inte importen och
 //    räknas för sig.
+// 10. ☠️ En artikel som inte får plats i Wix delade vallistor (ValtakFulltError,
+//    lib/wix/valtak.ts, docs/claude/49-valtaket.md) hoppas över och räknas i
+//    `valtak`, inte som fel. Ingen bild har laddats upp och ingen produkt skapats.
+//    Markören flyttas och artikeln prövas igen i nästa varv. Räknades den som fel
+//    hade fem sådana i rad stoppat körningen med markören före dem (punkt 5), och
+//    importen hade fastnat på samma artiklar i varje körning.
 
 import { randomUUID } from "node:crypto";
 import type { AliExpressProduct } from "@/lib/import/types";
@@ -51,6 +57,7 @@ import type { ProductMappingRecord } from "@/lib/store";
 import { VEVOR_ID_PREFIX } from "@/lib/store/leverantorsprefix";
 import { artiklarPaRaden } from "@/lib/aosom/artiklar";
 import { WIX_MAX_PRODUKTER } from "@/lib/wix/limits";
+import { arValtakFullt } from "@/lib/wix/valtak";
 import { RabattFel } from "./pris";
 import { valjVevorBilder } from "./bilder";
 import { vevorGranskning } from "./granskning";
@@ -178,6 +185,7 @@ function tomSummering(start: number, dryRun: boolean): Importsummering {
       syskon_vantar: 0,
     } satisfies Record<Hinder, number>,
     fel: 0,
+    valtak: 0,
     foraldralosa: [],
     bilder: { ny: 0, gammal: 0, okant: 0, utanEgna: 0 },
     medicinteknik: 0,
@@ -202,7 +210,7 @@ export function importloggrad(s: Importsummering): string {
   return (
     `[vevor-import] ${s.utfall}${s.dryRun ? " (torr)" : ""}${s.skal ? ` (${s.skal})` : ""}: ` +
     `${s.granskade} granskade, ${s.importerade} importerade, ${s.redanImporterade} fanns redan, ` +
-    `${s.fel} fel, ${s.foraldralosa.length} föräldralösa, ` +
+    `${s.fel} fel, ${s.valtak ?? 0} utan plats i Wix vallistor, ${s.foraldralosa.length} föräldralösa, ` +
     `hinder ${Object.entries(s.hinder).map(([k, v]) => `${k} ${v}`).join(", ")}, ` +
     `bilder ny ${s.bilder.ny} gammal ${s.bilder.gammal} okänt ${s.bilder.okant} utan egna ${s.bilder.utanEgna}, ` +
     `medicinteknik ${s.medicinteknik}, ` +
@@ -455,6 +463,14 @@ export async function korVevorImport(deps: ImportDeps, val: Importval): Promise<
           markor = a.sku;
           markorForeFelen = markor;
         } catch (err) {
+          if (arValtakFullt(err) && !resultat) {
+            // ☠️ Punkt 10: Wix delade vallista är full. Ingen bild uppladdad, ingen
+            // produkt skapad. Inte ett fel i följd: då hade körningen fastnat här.
+            console.warn("[vevor-import] hoppar över:", err.message);
+            s.valtak = (s.valtak ?? 0) + 1;
+            markor = a.sku;
+            continue;
+          }
           // Hela felet bara i Vercels logg: pipelinens fel bär produktens id.
           console.error("[vevor-import] importen föll:", err instanceof Error ? err.message : String(err));
           s.fel++;

@@ -1,15 +1,16 @@
-// Read-only observability för Wix Stores V3:s butiks-globala val-tak (100 val per delad
-// customization). Fas 0 av den varaktiga planen: BARA query + rapport — INGA mutationer.
+// Read-only observability för Wix Stores V3:s butiks-globala val-tak (1 000 val per delad
+// customization sedan hösten 2026; det var 100 i juni, se WIX_MAX_CHOICES_PER_CUSTOMIZATION).
+// Fas 0 av den varaktiga planen: BARA query + rapport — INGA mutationer.
 // Senare faser (auto-prune-cron, self-heal) lägger till skrivande funktioner här, var och
 // en bakom dry-run + audit-gate. Datakällan (global fyllnadsgrad per hink) som denna modul
 // ger behövs av alla efterföljande faser.
 //
 // Bakgrund: varje produkts option länkas till en delad, butiks-global customization matchad
-// på (name + customizationRenderType). När en sådan hink når 100 val nekas VARJE ny import
-// vars option landar där — även en produkt med 1 val. Se lib/wix/customization-identity.ts.
+// på (name + customizationRenderType). När en sådan hink är full nekas varje ny import
+// som behöver ett NYTT val där. Se lib/wix/customization-identity.ts och lib/wix/valtak.ts.
 
 import { WIX_BASE, wixHeaders } from "./client";
-import { KATALOG_SIDTAK, WIX_MAX_CHOICES_PER_CUSTOMIZATION } from "./limits";
+import { KATALOG_SIDTAK, WIX_MAX_CHOICES_PER_CUSTOMIZATION, WIX_VALTAK_LARM } from "./limits";
 import { customizationIdentityKey, type WixCustomizationRenderType } from "./customization-identity";
 
 /** Ett enskilt val i en customization (id behövs för att kunna ta bort det). */
@@ -123,7 +124,7 @@ export function buildHeadroomReport(
   customizations: WixCustomization[],
   opts: { warnAt?: number; limit?: number } = {},
 ): CustomizationHeadroomReport {
-  const warnAt = opts.warnAt ?? 85;
+  const warnAt = opts.warnAt ?? WIX_VALTAK_LARM;
   const limit = opts.limit ?? WIX_MAX_CHOICES_PER_CUSTOMIZATION;
   const options = customizations.filter((c) => c.customizationType === "PRODUCT_OPTION");
 
@@ -143,7 +144,9 @@ export function buildHeadroomReport(
     })
     .sort((a, b) => b.choiceCount - a.choiceCount || a.name.localeCompare(b.name));
 
-  // Anomali-detektor: två customization-id med samma (name+renderType) borde inte finnas.
+  // Anomali-detektor: två customization-id med samma (name+renderType) kan inte finnas –
+  // Wix svarar 409 ALREADY_EXISTS på ett sådant försök (prov 2026-12-11). Dyker en upp
+  // ändå har Wix ändrat regeln, och då ska customization-identity.ts ses över.
   const seen = new Map<string, number>();
   for (const b of buckets) seen.set(b.key, (seen.get(b.key) ?? 0) + 1);
   const duplicateKeys = [...seen.entries()].filter(([, n]) => n > 1).map(([k]) => k);
@@ -174,6 +177,29 @@ export function formatHeadroomWarnings(report: CustomizationHeadroomReport): str
       `[wix-headroom] VARNING: "${b.name}" (${b.renderType}) ${b.choiceCount}/${report.limit} val` +
       ` — ${b.headroom} kvar${b.atLimit ? " — TAKET NÅTT, nya importer hit nekas" : ""}.`,
   );
+}
+
+/**
+ * Larmmejlet när en delad lista ligger på/över larmnivån. Null när ingen gör det.
+ * Bär bara listnamn och antal, aldrig valens namn (ett val kan vara ett mått som
+ * pekar ut en vara). Se docs/claude/49-valtaket.md.
+ */
+export function headroomLarm(report: CustomizationHeadroomReport): { amne: string; text: string } | null {
+  if (report.nearLimit.length === 0) return null;
+  const forsta = report.nearLimit[0];
+  const rader = report.nearLimit.map(
+    (b) =>
+      `${b.name} (${b.renderType === "SWATCH_CHOICES" ? "färgrutor" : "text"}): ${b.choiceCount} av ${report.limit} val, ${b.headroom} kvar` +
+      (b.atLimit ? " – full, nya produkter som behöver ett nytt värde här hoppas över" : ""),
+  );
+  return {
+    amne: `Wix vallista nära taket: ${forsta.name} ${forsta.choiceCount} av ${report.limit}`,
+    text: [
+      "En eller flera av butikens delade vallistor i Wix närmar sig taket. När en lista är full nekar Wix varje ny produkt som behöver ett nytt värde i den, och importen hoppar över den produkten utan att ladda upp några bilder.",
+      rader.join("\n"),
+      "Vad som går att göra står i docs/claude/49-valtaket.md i motorns repo.",
+    ].join("\n\n"),
+  };
 }
 
 // ───────────────────────── Fas 3: auto-prune (MUTATION, dry-run default PÅ) ─────────────────────────

@@ -1,0 +1,86 @@
+## Wix delade vallistor: "Storlek" blev full (2026-12-11)
+
+VEVOR-importen nekades två gånger 2026-12-11 (04:00 och 04:10 UTC) med `400 Choices limit
+exceeded, more then 1000 choices per customization`. Wix sparar inte en produkts val på
+produkten. Varje option hör till en **delad lista över hela butiken** (en "customization"),
+och listan "Storlek" hade 999 av 1 000 val. En ny produkt med två storlekar som listan inte
+hade fick inte plats.
+
+☠️ Importen hade redan laddat upp produktens bilder när Wix sa nej, så varje nekat försök
+lämnade bilder i Media Manager utan produkt. Varan prövades igen nästa varv och lämnade nya.
+
+### Så fungerar listorna
+
+- En option som skickas med bara namn (`{ name: "Storlek", optionRenderType: "TEXT_CHOICES" }`)
+  hamnar i den befintliga listan med samma namn och render-typ. Wix lägger till de val som
+  saknas. Dokumenterat i Customizations API:s Sample Flows: "if an option with option.name
+  already exists, it will assign the existing option to the product".
+- En produkt kan också peka på en bestämd lista med listans id (`ConnectedOption.id`).
+- Taket är 1 000 val per lista (`WIX_MAX_CHOICES_PER_CUSTOMIZATION`). Det var 100 i juni 2026.
+- ☠️ Två listor kan inte heta likadant. Wix svarar `409 ALREADY_EXISTS` ("Unique constraint
+  violation" på name + customizationType + customizationRenderType). Provat mot live-butiken
+  2026-12-11 med en provlista som raderades direkt. En full "Storlek" kan alltså inte avlastas
+  av en andra "Storlek". "Färg" som text och "Färg" som färgrutor är två olika listor.
+- Ett val som en produkt använder går inte att ta bort (Wix nekar). Oanvända val går att ta bort
+  med `POST /stores/v3/customizations/{id}/remove-choices`.
+
+### Vad som mättes 2026-12-11
+
+Läsande, utom borttagningen nedan.
+
+- 305 listor. "Storlek" (text): 999 val, 411 produkter (Aosom 171, VEVOR 186 varav 110 utkast,
+  AliExpress 54). 913 val användes, 86 användes inte.
+- **"Storlek" är lagring för varje produkts egna mått.** 773 av de 913 använda valen hör till en
+  enda produkt, 98 till två, 31 till tre–fem och 11 till sex eller fler. 568 är flera mått
+  ("350 × 200 cm"), 256 ett mått ("75 mm"), resten tal med text, volym, vikt och klädstorlekar.
+  Varje ny produkt med storlekar tar alltså drygt två nya platser.
+- 14 par skiljer sig bara i formen: "×" mot "x", "Ø 60 cm" mot "Ø60 cm", "20m" mot "20 m".
+- Tillväxten ur veckorapporten: 203 (09-14), 296 (10-05), 427 (10-26), 850 (11-02, VEVOR-importen
+  +423 på en vecka), 921 (11-16), 987 (11-23), 999 (12-07). "Färg" (text) 293 → 522.
+- ☠️ **Larmet var blint.** Koden räknade med taket 100, så veckorapporten
+  (`customization-headroom.yml`) visade alla stora listor som fulla varje vecka från september,
+  och bara i en Actions-logg. När "Storlek" verkligen blev full märktes det inte.
+- Städjobbet (`prune-customizations.yml`) har bara gått som torrkörning (`PRUNE_DRY_RUN` saknas i
+  Vercel). 2026-12-10 hittade det 964 oanvända val i 135 listor, 86 av dem i "Storlek".
+- De 86 oanvända valen i "Storlek" togs bort 2026-12-11 09:53 UTC med Leonards ja: alla 411
+  produkter som använder listan lästes först, 913 använda val stod kvar och produktantalet var
+  oförändrat. "Storlek" har 87 lediga platser efter det.
+
+### Vad som byggdes
+
+- **Förkontrollen** (`lib/wix/valtak.ts`): `importProduct` räknar, när valen är klara men innan
+  bilderna laddas upp, hur många nya val produkten behöver i varje lista. Får den inte plats kastas
+  `ValtakFulltError` och ingen bild laddas upp. Ett val som redan finns tar ingen plats. Listorna
+  läses en gång per tio minuter, och en skapad produkt lägger sina nya val i minnet så att nästa
+  produkt räknar rätt. Går listorna inte att läsa skapas produkten som förut, utan kontroll.
+- **VEVOR-importen** räknar en sådan artikel i `valtak`, inte som fel, och flyttar markören. Annars
+  hade fem i rad stoppat körningen med markören före dem, och importen fastnat på samma artiklar.
+  Aosom-importen flyttar markören vid alla fel och behövde ingen ändring.
+- **Taket och larmet**: `WIX_MAX_CHOICES_PER_CUSTOMIZATION` 100 → 1 000, larmnivå
+  `WIX_VALTAK_LARM` 900. Veckorapporten mejlar ett larm till `OPS_ALERT_EMAIL` när en lista ligger
+  på eller över 900, med bara listnamn och antal.
+- `WIX_MAX_CHOICES_PER_OPTION` (per produkt) står kvar på 100 med flit, fast Wix nu tar 1 000: en
+  överlastad AliExpress-axel hade annars fyllt en delad lista på en enda produkt.
+- Render-typen (text eller färgrutor) räknas på ett ställe, `lib/wix/option-render.ts`, för både
+  create-product och förkontrollen. Räknade de olika skulle kontrollen titta i fel lista.
+
+### Vad som återstår
+
+- **Städningen på riktigt.** `PRUNE_DRY_RUN=false` i motorns Vercel-miljö slår på
+  `prune-customizations`. Den tar bara bort val som ingen produkt använder, avbryter om
+  produktläsningen inte blir komplett, och Wix nekar dessutom val i bruk. Gäller från nästa bygge.
+  Kräver Leonards ja.
+- **Namn efter vad valet är (förslag B).** Eftersom två listor inte kan heta likadant måste nya
+  produkter få andra namn när "Storlek" är full: "Mått" för flera mått, "Längd" eller "Diameter"
+  för ett mått, "Volym", "Vikt", och "Storlek" kvar för riktiga storlekar. Varje namn ger 1 000
+  platser. Butiken läser namnen (Google-flödet Storlek/Längd → size, kassans valtext, väljaren och
+  förvalet), och sammanslagningarna matchar axlar på namn, så det kräver ändringar där och
+  Leonards besked om namnen. Inte byggt.
+- **Samma form på måtten.** Ett nytt mått som bara skiljer sig i formen från ett befintligt val
+  borde återanvända det valet. Inte byggt.
+- **Sammanslagningarna** (`lib/vevor/sammanslagning.ts`, `lib/aosom/sammanslagning.ts`) lägger nya
+  val på befintliga sidor och går inte genom förkontrollen. När listan är full nekar Wix
+  skrivningen som förut. Inte ändrat.
+- **Två körningar samtidigt.** Minnet av listorna finns per funktion. Tar en VEVOR- och en
+  Aosom-körning den sista platsen i samma lista samtidigt, nekar Wix den ena efter bilderna, som
+  förut. Ovanligt, och inte ändrat.

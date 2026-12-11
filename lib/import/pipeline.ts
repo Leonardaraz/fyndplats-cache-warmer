@@ -41,6 +41,8 @@ import {
   type WixVariantInput,
 } from "../wix/client";
 import { importMediaByUrl, importMediaUrls } from "../wix/media";
+import { optionRenderType } from "../wix/option-render";
+import { forkontrolleraValtak, noteraSkapadeVal, type ValtakOption } from "../wix/valtak";
 import {
   analyzeImages,
   suggestCategory,
@@ -885,17 +887,6 @@ export async function importProduct(
   // lite text än att stå utan bilder helt.
   const orderedImageUrls = premiumOrderedUrls ?? orderImagesByVerdict(product.imageUrls, imageVerdicts);
 
-  // Ladda upp samtliga (omsorterade) bilder till Wix Media Manager parallellt med
-  // variant-/options-bygget.
-  // Missar samlas i stället för att försvinna — se ImportResult.missadeBilder.
-  // delayMs håller takten under Wix tålamodsgräns; utan den svarar den 429 och
-  // bilderna tystnar en efter en (Aosom-svepet 2026-08-27).
-  const missadeBilder: string[] = [];
-  const mediaPromise = importMediaUrls(
-    orderedImageUrls.map((url, i) => ({ url, displayName: `${seo.slug || "produkt"}-${i + 1}` })),
-    { delayMs: mediaDelayMs(), onMiss: (url) => missadeBilder.push(url) },
-  );
-
   // Options härleds ur de varianter som faktiskt importeras (default: bara valda;
   // legacy-läget IMPORT_KEEP_DESELECTED_VARIANTS=true tar med avbockade som döljs
   // med visible:false). MEN en överlastad AE-axel (100-tals värden under t.ex.
@@ -940,6 +931,29 @@ export async function importProduct(
       );
     }
   }
+
+  // ☠️ Wix delade vallistor kontrolleras INNAN bilderna laddas upp (lib/wix/valtak.ts,
+  // docs/claude/49-valtaket.md). 2026-12-11 var "Storlek" full: create-product nekades,
+  // och bilderna som redan låg i Media Manager blev kvar utan produkt. Får produkten
+  // inte plats kastas ValtakFulltError här, och ingen bild laddas upp. Valen är klara
+  // redan nu (ovan), och inget i valbygget väntar på bilderna.
+  const valtakOptions: ValtakOption[] = options.map((o) => ({
+    name: o.name,
+    renderType: optionRenderType(o),
+    choiceNames: o.choices.map((c) => c.name),
+  }));
+  await forkontrolleraValtak(valtakOptions);
+
+  // Ladda upp samtliga (omsorterade) bilder till Wix Media Manager parallellt med
+  // resten av bygget. Startas efter valtakskontrollen ovan, aldrig före.
+  // Missar samlas i stället för att försvinna — se ImportResult.missadeBilder.
+  // delayMs håller takten under Wix tålamodsgräns; utan den svarar den 429 och
+  // bilderna tystnar en efter en (Aosom-svepet 2026-08-27).
+  const missadeBilder: string[] = [];
+  const mediaPromise = importMediaUrls(
+    orderedImageUrls.map((url, i) => ({ url, displayName: `${seo.slug || "produkt"}-${i + 1}` })),
+    { delayMs: mediaDelayMs(), onMiss: (url) => missadeBilder.push(url) },
+  );
 
   // Per-val bilder (linkedMedia): plocka ut de swatch-bilder vars axel+val faktiskt
   // finns bland de härledda optionsvalen, ladda upp dem till Wix Media Manager och
@@ -1210,6 +1224,8 @@ export async function importProduct(
       `variants=${wixInput.variants.length}`,
   );
   const created = await createProduct(wixInput);
+  // Produktens nya val finns nu i Wix listor: nästa produkt i samma körning räknar med dem.
+  noteraSkapadeVal(valtakOptions);
 
   // Koppla Wix-tilldelade variant-id:n till våra mappningar via SKU.
   const skuToWixId = new Map(created.variants.map((v) => [v.sku, v.id]));

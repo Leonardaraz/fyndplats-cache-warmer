@@ -331,3 +331,8 @@ underrubrik.
   - Befintliga sidor: `valordning.yml` (`lib/wix/valordning-kor.ts`)
   - Körningen 2026-12-09: 24 sidor
   - Inte gjort
+- `49-valtaket.md`: Wix delade vallistor: "Storlek" blev full (2026-12-11)
+  - Så fungerar listorna
+  - Vad som mättes 2026-12-11
+  - Vad som byggdes
+  - Vad som återstår

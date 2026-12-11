@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   buildHeadroomReport,
   formatHeadroomWarnings,
+  headroomLarm,
   planCustomizationPrune,
   executePrune,
   type ChoiceUsage,
@@ -53,13 +54,37 @@ describe("buildHeadroomReport", () => {
     expect(r.duplicateKeys).toHaveLength(0); // ingen anomali
   });
 
-  it("flaggar nära-taket-hinkar (Storlek 97 ≥ 85) och beräknar headroom", () => {
+  it("flaggar nära-taket-hinkar med egen larmnivå (Storlek 97 ≥ 85) och räknar mot taket 1 000", () => {
     const r = buildHeadroomReport(live, { warnAt: 85 });
+    expect(r.limit).toBe(1000);
     expect(r.maxChoiceCount).toBe(97);
     expect(r.nearLimit.map((b) => b.name)).toEqual(["Storlek"]);
     const storlek = r.buckets.find((b) => b.name === "Storlek")!;
-    expect(storlek.headroom).toBe(3);
+    expect(storlek.headroom).toBe(903);
     expect(storlek.atLimit).toBe(false);
+  });
+
+  // Live-läget 2026-12-11. Med taket 100 stod ALLA stora listor som fulla varje
+  // vecka från september, så larmet sa ingenting när Storlek verkligen blev full.
+  it("default: larm vid 900 av 1 000 – Storlek larmar, Färg och Modell gör det inte", () => {
+    const dec = [
+      c("Storlek", "TEXT_CHOICES", 913),
+      c("Färg", "TEXT_CHOICES", 522),
+      c("Modell", "TEXT_CHOICES", 161),
+      c("Längd", "TEXT_CHOICES", 136),
+    ];
+    const r = buildHeadroomReport(dec);
+    expect(r.warnAt).toBe(900);
+    expect(r.nearLimit.map((b) => b.name)).toEqual(["Storlek"]);
+    expect(r.buckets.find((b) => b.name === "Storlek")!.headroom).toBe(87);
+    expect(r.buckets.find((b) => b.name === "Färg")!.atLimit).toBe(false);
+  });
+
+  it("Storlek på 999 (morgonen 2026-12-11) är nära men inte full – en plats kvar", () => {
+    const r = buildHeadroomReport([c("Storlek", "TEXT_CHOICES", 999)]);
+    expect(r.buckets[0].headroom).toBe(1);
+    expect(r.buckets[0].atLimit).toBe(false);
+    expect(r.buckets[0].nearLimit).toBe(true);
   });
 
   it("räknar tomma hinkar (skräp-axlar)", () => {
@@ -71,8 +96,27 @@ describe("buildHeadroomReport", () => {
     expect(names[0]).toBe("Storlek");
   });
 
+  it("larmmejlet: bara listnamn och antal, och inget mejl när ingen lista är nära", () => {
+    const listor: WixCustomization[] = [
+      { ...c("Storlek", "TEXT_CHOICES", 913), choices: [{ choiceId: "x", name: "hemligt mått 123 x 45 cm" }] },
+      c("Färg", "TEXT_CHOICES", 522),
+    ];
+    const larm = headroomLarm(buildHeadroomReport(listor))!;
+    expect(larm.amne).toBe("Wix vallista nära taket: Storlek 913 av 1000");
+    expect(larm.text).toContain("Storlek (text): 913 av 1000 val, 87 kvar");
+    expect(larm.text).not.toContain("Färg");
+    expect(larm.text).not.toContain("hemligt");
+    expect(larm.text).toContain("docs/claude/49-valtaket.md");
+    expect(headroomLarm(buildHeadroomReport([c("Färg", "TEXT_CHOICES", 522)]))).toBeNull();
+  });
+
+  it("larmmejlet säger när en lista är full", () => {
+    const larm = headroomLarm(buildHeadroomReport([c("Storlek", "TEXT_CHOICES", 1000)]))!;
+    expect(larm.text).toContain("0 kvar – full, nya produkter som behöver ett nytt värde här hoppas över");
+  });
+
   it("atLimit + war-text när taket nåtts", () => {
-    const r = buildHeadroomReport([c("Färg", "TEXT_CHOICES", 100)], { warnAt: 85 });
+    const r = buildHeadroomReport([c("Färg", "TEXT_CHOICES", 1000)]);
     const b = r.buckets[0];
     expect(b.atLimit).toBe(true);
     expect(b.headroom).toBe(0);

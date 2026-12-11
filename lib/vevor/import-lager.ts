@@ -31,6 +31,12 @@ export interface Importsummering {
   redanImporterade: number;
   hinder: Record<Hinder, number>;
   fel: number;
+  /**
+   * Artiklar som hoppades över för att en delad vallista i Wix är full
+   * (lib/wix/valtak.ts). Inga bilder uppladdade, prövas igen i nästa varv.
+   * Saknas i körningar från före 2026-12-11.
+   */
+  valtak?: number;
   /** Wix-id för produkter som skapades men inte fick någon mappningsrad. */
   foraldralosa: string[];
   bilder: Record<Bildmonster, number> & { utanEgna: number };
