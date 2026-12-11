@@ -354,13 +354,25 @@ export interface PruneResult {
   emptyDeleted: number;
   choicesRemoved: number;
   failures: string[];
+  /** Skälet när körningen avbröts före en skrivning (ett synkfönster öppnade). Resten tas nästa körning. */
+  stoppad?: string;
 }
 
 /**
  * Verkställer en plan. dryRun=true (DEFAULT) muterar INGET — bara rapporterar vad som SKULLE
  * tas bort. Sätt PRUNE_DRY_RUN=false (i routen) för skarp drift. Hårdfaller aldrig — samlar fel.
  */
-export async function executePrune(plan: PrunePlan, opts: { dryRun: boolean }): Promise<PruneResult> {
+export async function executePrune(
+  plan: PrunePlan,
+  opts: {
+    dryRun: boolean;
+    /**
+     * Frågas före varje skrivning. Ett skäl (till exempel att Aosoms synkfönster har öppnat,
+     * lib/wix/synkfonster.ts) stoppar körningen innan nästa skrivning. Det som är gjort står kvar.
+     */
+    avbryt?: () => string | null;
+  },
+): Promise<PruneResult> {
   if (opts.dryRun) {
     return {
       dryRun: true,
@@ -372,12 +384,16 @@ export async function executePrune(plan: PrunePlan, opts: { dryRun: boolean }): 
   const failures: string[] = [];
   let choicesRemoved = 0;
   for (const cp of plan.choicePrunes) {
+    const skal = opts.avbryt?.() ?? null;
+    if (skal) return { dryRun: false, emptyDeleted: 0, choicesRemoved, failures, stoppad: skal };
     const r = await removeChoices(cp.id, cp.orphanChoiceIds, cp.revision);
     choicesRemoved += r.removed;
     failures.push(...r.failures);
   }
   let emptyDeleted = 0;
   for (const e of plan.emptyToDelete) {
+    const skal = opts.avbryt?.() ?? null;
+    if (skal) return { dryRun: false, emptyDeleted, choicesRemoved, failures, stoppad: skal };
     const r = await deleteCustomization(e.id);
     if (r.ok) emptyDeleted++;
     else if (r.error) failures.push(`delete ${e.name}: ${r.error}`);

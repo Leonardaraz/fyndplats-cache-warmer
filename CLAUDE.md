@@ -336,4 +336,5 @@ underrubrik.
   - Vad som mättes 2026-12-11
   - Vad som byggdes
   - Steg 2: namn efter vad valet är
+  - Steg 3: larm samma dag och städjobbet utanför synkfönstren
   - Vad som återstår

@@ -101,6 +101,11 @@ export interface Importtillstand {
   /** Körningar i följd som stoppats av fel. Larmet går vid tre. */
   stoppIFoljd: number;
   larmAt: string | null;
+  /**
+   * Senaste larmet om att körningen hoppat över artiklar för att en Wix-vallista
+   * är full (punkt 10 i lib/vevor/import.ts). Högst ett om dygnet.
+   */
+  valtakLarmAt: string | null;
   senasteKorning: Importsummering | null;
 }
 
@@ -114,6 +119,7 @@ export const TOMT_IMPORTTILLSTAND: Importtillstand = {
   foraldralosa: [],
   stoppIFoljd: 0,
   larmAt: null,
+  valtakLarmAt: null,
   senasteKorning: null,
 };
 

@@ -94,21 +94,42 @@ manuella namn och går förbi översättningen, därför behövs båda.
   storlek saknas. Den strukturerade datan behandlar "Mått" som "Längd": namnet står i variantens
   namn och inte i `variesBy`.
 
+### Steg 3: larm samma dag och städjobbet utanför synkfönstren
+
+- **Larm samma dag.** VEVOR-importen mejlar `OPS_ALERT_EMAIL` när en körning hoppat över artiklar
+  för att en lista saknar plats, högst en gång per dygn (`valtakLarmAt` i importens tillstånd).
+  Mejlet har listans namn och antal, aldrig ett artikelnummer. Förut syntes det bara i timraden och
+  i måndagens veckorapport.
+- **Städjobbet stannar före varje skrivning** om Aosoms eller VEVOR:s synkfönster är öppet
+  (`lib/wix/synkfonster.ts`, `iVevorSynkfonster`), och resten tas nästa natt. Det gick 03:00 UTC,
+  tolv minuter före Aosoms fönster 03:12–03:29. Katalogsvepet tar runt fyra minuter, och GitHub
+  startar ofta schemat sent, så skrivningarna kunde hamna i fönstret. Nu går det 04:58 UTC.
+- **VEVOR-sammanslagningen döper en ny axel efter sort**, som importen (`dopNyaAxlar`): "Storlek"
+  med mått i flera led blir "Mått", med en varning i planen. Bara till namn i `NYA_AXLAR`: "6 L"
+  heter "Storlek" och stoppas av familjeregeln som funktion. En sida som redan har "Mått" kräver
+  givarens värde under "Mått" (`saknar_varde_utkast:Mått`), så en andra storleksaxel kan inte
+  skapas av misstag.
+- Kontrollerat 2026-12-11: båda sammanslagningarna nekas utan skada när en lista är full. Inga nya
+  bilder laddas upp, ingenting skrivs, och en tillagd bildlista rullas tillbaka. Aosom-
+  sammanslagningen godtar bara Aosom-sidor och nekar en sida med en axel utanför "Färg" och
+  "Storlek" (`annan_axel`).
+
 ### Vad som återstår
 
 - **Städningen på riktigt.** `PRUNE_DRY_RUN=false` i motorns Vercel-miljö slår på
-  `prune-customizations`. Den tar bara bort val som ingen produkt använder, avbryter om
-  produktläsningen inte blir komplett, och Wix nekar dessutom val i bruk. Gäller från nästa bygge.
-  Kräver Leonards ja.
+  `prune-customizations` (04:58 UTC varje natt). Den tar bara bort val som ingen produkt använder,
+  avbryter om produktläsningen inte blir komplett, skriver aldrig i ett synkfönster, och Wix nekar
+  dessutom val i bruk. Gäller från nästa bygge. Kräver Leonards ja.
 - **Butiken kan lära sig namnen.** `googleAttr` i Google-flödet och `variesBy` i den strukturerade
   datan kan räkna "Mått", "Diameter", "Volym" och "Vikt" som storlek. Inte nödvändigt: för en
   produkt med en axel blir flödet detsamma. Inte byggt.
 - **Samma form på måtten.** Ett nytt mått som bara skiljer sig i formen från ett befintligt val
-  borde återanvända det valet. Inte byggt.
-- **Sammanslagningarna** (`lib/vevor/sammanslagning.ts`, `lib/aosom/sammanslagning.ts`) lägger nya
-  val på befintliga sidor och går inte genom förkontrollen. När listan är full nekar Wix
-  skrivningen som förut. Aosom-sammanslagningen döper dessutom alla storleksaxlar till "Storlek"
-  (`AXLAR`), också mått i flera led. Inte ändrat.
+  borde återanvända det valet. Liten vinst: 14 par av 913 val. Inte byggt.
+- **Aosom-sammanslagningen döper alla storleksaxlar till "Storlek"** (`AXLAR`), också mått i flera
+  led, och är nu den största källan till nya val i "Storlek". Att låta den använda "Mått" kräver
+  omskrivning på 19 ställen i en modul som skriver direkt till publicerade sidor, och namnet syns
+  för kunden där. Sammanslagningarna går inte heller genom förkontrollen, men de nekas utan skada
+  när listan är full (steg 3). Inte ändrat, kräver Leonards besked.
 - **Två körningar samtidigt.** Minnet av listorna finns per funktion. Tar en VEVOR- och en
   Aosom-körning den sista platsen i samma lista samtidigt, nekar Wix den ena efter bilderna, som
   förut. Ovanligt, och inte ändrat.

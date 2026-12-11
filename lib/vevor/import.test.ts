@@ -333,6 +333,39 @@ describe("fel", () => {
     vi.restoreAllMocks();
   });
 
+  it("☠️ en full vallista larmar samma dag, högst en gång per dygn, och utan artikelnummer", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    for (let n = 1; n <= 3; n++) lagg(n);
+    importera.mockImplementation(async () => {
+      throw new ValtakFulltError([{ name: "Storlek", renderType: "TEXT_CHOICES", befintliga: 1000, nya: 2, tak: 1000 }]);
+    });
+    await korVevorImport(deps(), schema);
+    expect(larma).toHaveBeenCalledTimes(1);
+    const [amne, text] = larma.mock.calls[0] as [string, string];
+    expect(amne).toContain("vallista full");
+    expect(text).toContain('"Storlek" (1000 av 1000 val)');
+    expect(text).toContain("hoppade över 3 artiklar");
+    for (let n = 1; n <= 3; n++) expect(text).not.toContain(sku(n));
+    expect(lager.tillstand.valtakLarmAt).toBe(new Date(NU).toISOString());
+    // Samma dygn: inget nytt larm, fast artiklarna hoppas över igen.
+    klocka = NU + 3_600_000;
+    await korVevorImport(deps(), { ...schema, manuell: true });
+    expect(larma).toHaveBeenCalledTimes(1);
+    // Ett dygn senare: ett nytt.
+    klocka = NU + 25 * 3_600_000;
+    await korVevorImport(deps(), { ...schema, manuell: true });
+    expect(larma).toHaveBeenCalledTimes(2);
+    vi.restoreAllMocks();
+  });
+
+  it("en körning utan full vallista larmar inte, och torrläget larmar aldrig", async () => {
+    lagg(1);
+    await korVevorImport(deps(), schema);
+    await korVevorImport(deps(), { ...schema, dryRun: true, manuell: true });
+    expect(larma).not.toHaveBeenCalled();
+    expect(lager.tillstand.valtakLarmAt).toBeNull();
+  });
+
   it("ett enstaka fel flyttar markören, och artikeln prövas igen i nästa varv", async () => {
     lagg(1);
     lagg(2);
