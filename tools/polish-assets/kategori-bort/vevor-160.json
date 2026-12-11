@@ -1,0 +1,29 @@
+{
+ "namn": "vevor-160",
+ "rader": [
+  {
+   "kort": "7643dd18",
+   "pid": "7643dd18-2eb0-42c1-b58a-cd9c3e4bfd54",
+   "bort": [
+    "Bil & Garage > Garageinredning",
+    "Bil & Garage"
+   ],
+   "behall": [
+    "Hem & Inredning",
+    "Hem & Inredning > Förvaring & Organisering"
+   ]
+  },
+  {
+   "kort": "b8f43c5c",
+   "pid": "b8f43c5c-7df7-4d58-8844-285bfa82112b",
+   "bort": [
+    "Företag & Proffs > Vård & labb",
+    "Företag & Proffs"
+   ],
+   "behall": [
+    "Bil & Garage",
+    "Bil & Garage > Verkstadsutrustning"
+   ]
+  }
+ ]
+}
