@@ -1,0 +1,2 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+ac08a146 3 4 position 3 visar höns och ett öppnat äggfack med ägg, position 4 visar framsidan utan höns
