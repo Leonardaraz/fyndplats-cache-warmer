@@ -1,0 +1,40 @@
+{
+ "namn": "vevor-151",
+ "rader": [
+  {
+   "kort": "56a71dac",
+   "pid": "56a71dac-860f-49c0-bf4b-544952d55f80",
+   "bort": [
+    "Bygg & Renovering",
+    "Bygg & Renovering > Beslag & järnvaror"
+   ],
+   "behall": [
+    "Möbler"
+   ]
+  },
+  {
+   "kort": "46606d3e",
+   "pid": "46606d3e-0324-419a-9aeb-1fb318dc609e",
+   "bort": [
+    "Verktyg & Maskiner",
+    "Verktyg & Maskiner > Lyft & transport"
+   ],
+   "behall": [
+    "Hem & Inredning",
+    "Hem & Inredning > Förvaring & Organisering"
+   ]
+  },
+  {
+   "kort": "4d5a407c",
+   "pid": "4d5a407c-0c2f-4ab3-a303-7b5e6f7c5b94",
+   "bort": [
+    "Hem & Inredning",
+    "Hem & Inredning > Konstväxter"
+   ],
+   "behall": [
+    "Jul & Högtider",
+    "Jul & Högtider > Kalas & Fest"
+   ]
+  }
+ ]
+}
