@@ -1471,6 +1471,59 @@ Proven: `lib/delivery-status.test.ts` (10327, 10309, DPD, 10161, 10299,
 påminnelsen och larmet med falsk klocka, svensk dag mot avikön, mallens
 texter), `lib/ae-track.test.ts` (DPD i AliExpress-källan och på /sparning).
 
+### ☠️ Transportörsraden: GLS delas ut av DSV, DHL från Tyskland av PostNord (Leonard 2026-12-10)
+
+Fraktmejlet sa "Transportör: GLS" för alla 45 GLS-paket och "Transportör:
+DHL" för alla 47 DHL-paket med tyska postens nummer 1 oktober – 10 december
+(FyndplatsFraktmejlKo mot Wix egna sändningar: samma siffror, alla mejl
+skickade). Kunden fick sms:et och avin från DSV eller PostNord. Sändningen i
+Wix säger bara "GLS" eller "DHL", och sista ledet stod bara när källan sa det.
+
+Fakta, lästa hos transportörerna 2026-12-10:
+
+- **GLS:** GLS egen partnerlista (gls-group.com, "GLS partners") anger DSV
+  Road AB i Malmö som GLS i Sverige. DSV:s sida för privatpersoner: ett sms
+  med BankID-länk när paketet kan hämtas, och ett löpnummer på fyra siffror i
+  aviseringen. Granskningen 2026-10-15 såg åtta paket av åtta gå till DSV.
+- **DHL:** DHL:s sida om paket till Sverige (dhl.de, "Schweden"): "Die
+  Zustellung erfolgt durch PostNord", som standard till ett ombud. 17TRACK:s
+  sista led var "PostNord Sweden" för alla sex sådana paket i loggen samma
+  dag.
+
+Regeln, i `transportorForNummer` (lib/carrier-mask.ts), som fraktmejlet,
+leveransmejlen, avierna och Spåra paket delar:
+
+- **Tyska postens form** (två bokstäver, nio siffror, DE; de 47 hade CA, CC,
+  CI, CJ, CQ och CR) ger alltid "DHL, delas ut av PostNord i Sverige", vad
+  källan än säger. ☠️ 17TRACK kan kalla första ledet "Deutsche Post", och
+  förut stod det då "delas ut av Deutsche Post i Sverige".
+- **Budet GLS** ger "GLS, delas ut av DSV i Sverige", vilken form numret än
+  har. Säger källan DSV eller Schenker, som avin från DSV, står det som förut:
+  DSV kör också egna paket.
+- **Andra DHL-nummer** (JJD…, 11 siffror) behåller "DHL". Vem som delar ut
+  dem vet vi inte.
+- **Spåra paket:** GLS egen väg (`buildGlsBody` i app/api/track) har samma
+  rad på varje GLS-paket. Rutan med DSV:s nummer och knapp kräver fortfarande
+  att GLS själv nämner DSV eller DB Schenker (`tolkaGlsSvar`). DHL-paket får
+  PostNord-rutan redan innan paketet är i Sverige; den säger då att PostNord
+  visar paketet först när det kommit hit.
+- Ett fraktmejl med flera paket skriver "Paket 1 av 2 · GLS, delas ut av DSV
+  i Sverige", två rader i telefonbredd (provat i 390 px).
+
+Det som redan stod rätt före ändringen (audit 2026-12-10): DHL i
+leveransmejlen när 17TRACK anger PostNord (sedan 2026-10-16), kan
+hämtas-texten för GLS ("Det finns hos ett DSV-ombud …", sedan 2026-12-04),
+alla tre avier för de här paketen, och Spåra paket när källan nämnde PostNord
+eller DSV. Ändringen gäller framför allt fraktmejlet.
+
+**Inte gjort:** "i Sverige" står utan att landet kontrolleras, som för DPD.
+Alla 83 ordrar gick till Sverige. Skickas GLS- eller DHL-paket utomlands
+måste raden ta hänsyn till landet.
+
+Proven: `lib/carrier-mask.test.ts` (DHL med alla sex prefix, "Deutsche Post"
+och AliExpress-källans namn, GLS med båda nummerformerna, DSV-avin, andra
+DHL-nummer, samma rad i mejlen och på sidan).
+
 ## Ej uthämtade paket: 199 kr plus faktisk returfrakt (Leonard 2026-12-08)
 
 Ett paket som inte hämtas ut, eller inte tas emot vid hemleverans, går i retur
@@ -3825,6 +3878,36 @@ medlemmar med `testare: true`) eller `pa`. Den är skild från `lage`.
     korgen för hand. Hittat i den visuella auditen 2026-11-06 på
     förhandsbygget. Rean ligger i `breakdown.fullPrice` (mätt: 1 519 mot
     styckpriset 1 029), så en reavara får fortfarande inget medlemspris.
+
+**Mobilens fasta köprad visar medlemmens pris** (granskningen av produktsidan
+för medlemmar, 2026-12-10). Köpraden längst ner på telefonen visade alltid
+listpriset, också när rutan ovanför sa "Ditt medlemspris". Nu skickar rutan
+sitt belopp till produktsidan (`onVisat` i `components/medlemspris.tsx`), och
+köpraden visar det, med etiketten framför valet i stället för varans namn:
+"Ditt medlemspris · Gräddvit", för företaget "Exkl. moms, företagspris ·
+Gräddvit" eller "Exkl. moms · Gräddvit". Rean, en vara som inte omfattas,
+Brons och ett fel ger listpriset som förut.
+- ☠️ "Exkl. moms" står först i etiketten: raden klipper med … i slutet och
+  är bara 114 px bred på en 320 px telefon. "Ditt företagspris, exkl. moms"
+  blev "Ditt företagspris, exkl. mo…" på 360 px, och "Företagspris exkl.
+  moms" behövde 133 px (mätt på förhandsbygget 2026-12-10). Beloppet är
+  exkl. moms, så det får aldrig klippas bort.
+- ☠️ Beloppet sätts i samma gren i `rutan()` som ritar rutan, så att de två
+  aldrig kan säga olika (`lib/medlem/kopraden.test.ts` kräver ett `visat` per
+  utfall). Procenten står aldrig i köpraden: regeln om det tidigare priset
+  (`jamforelse.ts`) avgör den i rutan.
+- Beroendet är en sträng (`visatText`), så att ett nytt svar med samma pris
+  inte ritar om sidan, och utan medlem sätts samma null som sidan redan har.
+
+**Så provas produktsidan som medlem utan att logga in** (granskningen
+2026-12-10): sätt kakan `fp_medlem_inne` (`1` privat, `f` företag) och byt
+svaret från `/api/medlem/priser` i webbläsaren (Playwright `route`), med
+variant-id:na ur frågans `v`. Sidan, skriptet i HTML, rutan och stilarna är
+då butikens riktiga kod, och ingenting skrivs i Wix. Använd nivåernas riktiga
+procent (`REGLER_V1`: Brons 0, Silver 1, Guld 2, Platina 3, Diamant 4, VIP 5)
+och ordertrappan ur `pris.ts`; påhittade tal i en skärmbild ser ut som fel.
+☠️ En reavara får aldrig ett medlemspris av servern (`orsak: "rea"`), så ett
+prov med medlemspris på en reavara visar ett läge som inte finns.
 
 Före `test`: Leonards medlemsrad med `testare: true` och ett prov på en
 förhandslänk fram till Wix-kassan. Leonard lägger ingen provorder (2026-11-05:
@@ -9089,6 +9172,181 @@ inte till en bredd för dem utan att mäta: varje bredd skrivs ut i varje bilds
 srcset och flyttar andra rutors val. `lib/bild-sizes.test.ts` fäller om ett
 vanligt läge hamnar utanför 1,45–1,98x, och om villkoren hamnar före en
 `max-width`-gren eller får en vw-term (Next läser vw-termerna).
+
+## Produktsidans huvudbild och förstoringens zoom: hela bilden, skarp zoom (Leonard 2026-12-10)
+
+Leonard: produktbilderna ser mjuka ut på datorn, och särskilt suddiga när man
+zoomar i förstoringen. Mätt på www 2026-12-10 med arkivskåpet (VEVOR) och två
+Aosom-fåtöljer (`/produkt/baddfatolj-med-armstod`,
+`/produkt/fatolj-petrolbla-manchester-fotpall`), vid 1x, 1,25x, 1,5x, 2x och
+Chrome 75 %:
+
+- **Förstoringens skarpa lager var `fill/w_1600,h_1600,al_c,q_72`.** Wix
+  `fill` FÖRSTORAR och beskär: arkivskåpets original är 1200 × 1500, och filen
+  blev 1600 × 1600 av en kvadrat ur mitten (topp och botten bortskurna).
+  Aosom-originalen är 2000 × 2000, och zoomen använde bara 1600 px av dem.
+- **Klickzoomen var alltid 2,5 gånger.** Scenen är 880 × 738 css px på en
+  skärm som är 900 px hög. Zoomad blev det 1,15 skärmpixlar per bildpixel i 1x,
+  1,38 i 1,25x, 1,54 i 1,5x och 2,31 i 2x, av en fil som redan var förstorad.
+- **Den skarpa tonades in först när den laddats.** Bläddrade man och zoomade
+  direkt syntes huvudbildens fil (542–1200 px) förstorad 2,5 gånger i 0,3–0,8 s.
+- **Huvudbilden var `fill` med q_72**, samma som korten. En hög bild beskars
+  till en kvadrat, och q_72 gjorde mörka jämna ytor grumliga.
+- Huvudbildens `sizes` var redan rätt (542 i 1x, 1084 i 2x, 1200 i 1,25x och
+  1,5x, 750 i 75 %), se avsnittet ovan. Det var inte filvalet som var felet.
+
+**Wix `fit` förstorar aldrig och beskär aldrig** (mätt): `fit/w_3000,h_3000`
+ger originalet i dess egen storlek, 1200 × 1500 och 2000 × 2000. För en
+kvadratisk bild ger `fit` och `fill` samma pixlar.
+
+| Fil | Original | Zoom förut (fill 1600 q72) | Zoom nu (fit 3000 q90) |
+|---|---|---|---|
+| Arkivskåpet | 1200 × 1500, 86 kB | 1600 × 1600, 32 kB | 1200 × 1500, 48 kB |
+| Bäddfåtöljen | 2000 × 2000, 979 kB | 1600 × 1600, 70 kB | 2000 × 2000, 364 kB |
+| Fåtöljen petrol | 2000 × 2000, 1 248 kB | 1600 × 1600, 282 kB | 2000 × 2000, 643 kB |
+
+Huvudbilden, fill q_72 → fit q_80, med skärpningen (kB, 542 · 750 · 1084 ·
+1200 px): arkivskåpet 8,1→8,6 · 13→13,3 · 20,9→21,5 · 25→24,7 (en hög bild får
+färre pixlar med fit); bäddfåtöljen 8,3→10,4 · 12,4→15,8 · 24,5→36,4 ·
+30,9→46,2; fåtöljen petrol 13,2→17,5 · 33,4→43,6 · 109,7→133,9 · 143→173,6.
+
+**Lösningen** (`lib/zoom-bild.ts`, `lib/hjalte-loader.ts`,
+`components/gallery.tsx`, `app/globals.css`):
+
+- `wixHjalteLoader`: huvudbilden och förstoringens baslager. Hela bilden
+  (`fit`), q_80, med skärpningen och PNG→JPEG som förut. Visas med
+  `object-fit:contain` på vit platta. `lib/hjaltebild-varm.ts` (förhämtningen
+  i trycket och sidans tidiga variantskript) bygger med samma laddare.
+- `zoomAdress`: förstoringens skarpa bild, originalets egen storlek (högst
+  3 000 px), hela bilden, q_90, utan skärpning. Den hämtas och avkodas
+  (`new Image` + `decode()`) när förstoringen öppnas, och visas först då, utan
+  intoning. På datorn (`pointer: fine`) hämtas också nästa bild när den
+  aktuella är klar; på telefonen bara den aktuella. Sparläge: ingenting förrän
+  man zoomar.
+- `zoomSkala`: zoomen förstorar som mest en bildpixel per skärmpixel
+  (`devicePixelRatio`, som också följer Chromes zoom), och högst 2,5 gånger.
+  Bilden räknas i sin egen form (contain), inte som en kvadrat. Under 1,15
+  gånger (`ZOOM_MINST`) går det inte att zooma: pekaren blir en vanlig pil och
+  nyp-tipset säger bara "Svep ned för att stänga".
+- Klickar man innan den skarpa filen är klar väntar zoomen på den (snurra,
+  pekaren `progress`); ett klick till ångrar. Nyp går inte över 1 förrän filen
+  är klar, och inte alls när filen inte räcker till en synlig zoom (som
+  klicket). Den väntande zoomen avgörs under renderingen, inte i en effekt.
+
+| Zoomen nu (scenen i css px) | 1x (880 × 738) | 1,25x (880 × 708) | 1,5x (880 × 656) | 2x (880 × 738) | 75 % (880 × 880) |
+|---|---|---|---|---|---|
+| Aosom 2000 × 2000 | 2,5 | 2,26 | 2,03 | 1,36 | 2,5 |
+| Arkivskåpet 1200 × 1500 | 2,03 | 1,69 | 1,52 | ingen (1,02) | 2,27 |
+
+**Prov i webbläsare** (`provzoom.cjs`: 1x, 1,25x, 1,5x, 2x och Chrome 75 %
+på dator, iPhone 13 med nyp via två fingrar, och den skarpa filen fördröjd;
+samma prov mot www först, med de tre produkterna):
+
+| | www | Förhandsbygget |
+|---|---|---|
+| Basen förstorad vid bläddra och zooma direkt | 8 av 15 datorprov | 0 av 15 |
+| Den skarpa bildens mått | 1600 × 1600 (förstorad, beskuren) | 1200 × 1500, 2000 × 2000 |
+| Skärmpixlar per bildpixel i zoomen | 1,03–2,31 | 0,83–1,00 |
+| Skarp fil fördröjd 1,5 s | — | skala 1 och snurra, sedan zoomen själv |
+| Telefonens nyp | till 4 gånger (2,6 skärmpixlar per bildpixel) | 1,95 (Aosom), 1,17 (arkivskåpet): 1,0 |
+| Telefonens nyp före den skarpa filen | — | skala 1, snurra |
+
+Stickprov ur sökindexet (400 slumpvisa av 9 711 produkter): 395 av 397
+huvudbilder är kvadratiska. För dem är huvudbilden samma utsnitt som förut,
+bara q_80. De höga (4:5, som arkivskåpet) visas hela med vita kanter.
+
+**Laddtiden** (`lcp-ab2.cjs`): A/B på www, samma sida och driftsättning, bara
+huvudbildens fil bytt i webbläsaren, med samma avlyssning i båda armarna;
+median av fem med tom webbläsarcache och varma Wix-filer.
+
+| LCP, ms (förut → q_80 fit) | Dator 2x | Telefon, 1,6 Mbit/s, 150 ms, processor ÷4 |
+|---|---|---|
+| Bäddfåtöljen (+12 kB i 1084 px) | 380 → 344 | 2 040 → 2 048 |
+| Fåtöljen petrol (+24 kB i 1084 px) | 344 → 304 | 2 272 → 2 124 |
+
+LCP flyttar sig inte utöver bruset (±50 ms på dator, ±150 ms på den strypta
+telefonen). Fåtöljen petrols fil kommer fram 120 ms senare på den strypta
+telefonen, precis vad 24 kB kostar i 1,6 Mbit/s, men efter att LCP redan är
+satt. ☠️ Jämför inte förhandsbygget med www för LCP: förhandsbygget var
+10–170 ms långsammare också där filen var lika stor, och skillnaden är
+driftsättningen, inte bilden. Och skriv inte om adressen bara i den ena armen:
+avlyssningen kostade 290 ms på den strypta telefonen för en fil som var lika
+stor (arkivskåpet, 21,5 mot 22,2 kB).
+
+☠️ **Regler:**
+
+- Använd aldrig `fill` för huvudbilden eller zoomen: den förstorar och
+  beskär. `fit` ger hela bilden och aldrig fler pixlar än originalet.
+- Korten och bildrutorna under huvudbilden har kvar `wixMainLoader` (fill,
+  q_72), med flit. q_80 hade gjort listsidorna 20–50 % tyngre, och en hög bild
+  hade fått vita kanter i varje kort. Huvudbilden, förstoringens bas och
+  förhämtningen MÅSTE ha samma laddare och `sizes`, annars hämtas bilden två
+  gånger (`lib/zoom-bild.test.ts` och `lib/sok-lage.test.ts` fäller).
+- Kortets och bildrutans förhandsbild (bakgrunden under ett lager) tas bort
+  när lagrets egen fil kommit: den är kvadratiskt beskuren och hade synts i de
+  vita kanterna på en hög bild.
+- Höj inte zoomens tak utan att mäta: över en bildpixel per skärmpixel blir
+  det bara suddigare.
+
+**Hastigheten utan att röra kvaliteten** (Leonard 2026-12-10: "optimerar
+hastigheten så mycket det går utan att påverka kvaliten negativt"). Mätt mot
+Wix bild-CDN samma dag:
+
+- En adress som ingen bett om förut (ny storlek, kvalitet eller form) räknas
+  fram vid första hämtningen: 0,42–0,53 s till första byten. Sedan sparar Wix
+  filen bakom CloudFront: 0,15–0,19 s när CloudFront-noden saknar den, omkring
+  0,07 s när noden har den.
+- ☠️ `HEAD` värmer inte, och inte heller en `GET` som avbryts efter
+  svarshuvudena. Bara en hel hämtning sparar filen.
+- AVIF (`file.avif`) blev större än WebP, 59,5 mot omkring 39 kB för samma
+  bild, och Wix väljer inte format efter webbläsarens `Accept`. Inte bytt.
+- Lägre kvalitet eller färre pixlar: nej. Det var skärpan uppdraget gällde.
+
+Gjort:
+
+- **Huvudbildens nya adresser värmdes före mergen.** Annars hade varje adress
+  varit kall för första besökaren och för Googles robot efter deployen. Varje
+  produkts bild i sökindexet (9 710 unika filer), i de fem bredder som vanliga
+  skärmar väljer ur huvudbildens srcset (542, 750, 828, 1084 och 1200 px;
+  srcset har elva, de andra väljs av ovanliga kombinationer som 175 %
+  skalning): 48 550 adresser, tolv åt gången, hela filen. Adresserna byggdes
+  med samma funktioner som `wixHjalteLoader` och var tecken för tecken samma
+  som förhandsbyggets egen preload-srcset (33 av 33). Körd 2026-12-10
+  15:14–15:50 UTC: omkring 46 000 av adresserna räknades fram först då, alltså
+  var de nya hos Wix, och 57 svarade 400 för stunden (Wix gör så ibland första
+  gången en storlek begärs, se `lib/wix-bild-igen.ts`). Ett andra svep bad
+  sedan om första byten av varje adress: 48 537 svarade direkt, och de 13 som
+  svarade 400 gav 200 vid en hel hämtning, liksom deras gamla adresser. Alla
+  48 550 svarar. Skriptet låg i sessionens kladdkatalog, inte i repot. Nya
+  produkter värms inte i förväg: deras första besökare väntar en gång.
+- **Datorn hämtar förstoringens skarpa fil när musen vilar på huvudbilden**
+  (150 ms, `FORVARM_ZOOM_MS`). Bara med mus, först när huvudbilden laddat
+  (LCP), aldrig i sparläge, och inte för en mus som bara passerar. Rörelse
+  räknas också: en pekare som redan vilade på bilden när sidan laddade får
+  ingen `pointerenter`. En fil som redan är hämtad, eller som felat, hämtas
+  inte av musen (klicket försöker igen). Förut började filen hämtas när
+  förstoringen öppnades. Mätt på förhandsbygget före ändringen (`hovring.cjs`,
+  tre produkter, 1x och 2x, musen vilande 200, 400 och 800 ms före klicket,
+  filerna varma hos Wix): den skarpa var klar vid öppningen i 0 av 18 prov och
+  kom 48–317 ms efter klicket, med låg prioritet. En kall fil kan ta 0,6 s.
+  Under tiden syntes baslagret. Telefonen hämtar som förut när förstoringen
+  öppnas: ett finger som landar för att rulla sidan ska inte hämta en fil på
+  0,05–0,65 MB.
+- **Prioriteten:** filen kunden väntar på hämtas med `fetchpriority="high"`,
+  nästa bild med `"low"`. En bild som inte ligger i sidan får annars låg
+  prioritet i Chrome. ☠️ Attributet sätts före adressen: webbläsaren byter
+  inte prioritet på en pågående hämtning (`lib/zoom-bild.test.ts` fäller).
+
+**Kvar, och kan inte rättas i koden:**
+
+- VEVOR:s original är svaga: arkivskåpets är 1200 × 1500 och 86 kB. På en
+  2x-skärm visas det redan med en bildpixel per skärmpixel, så zoomen stängs
+  av där. Bättre bilder kräver bättre original.
+- Telefonens egen sidzoom (nyp på sidan, utanför förstoringen) förstorar
+  huvudbildens fil. Den styr webbläsaren, inte vi.
+- Förstoringens zoomfiler är inte värmda: de är en per bild i varje galleri,
+  inte en per produkt. Datorns hämtning vid musens vila döljer det mesta av
+  väntan; på telefonen hämtas filen när förstoringen öppnas, före nypet.
 
 ## Startsidans hjälte: samma vinklade vägg, skarpa bilder (Leonard 2026-11-26)
 

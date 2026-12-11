@@ -99,11 +99,21 @@ export function Ordertrappa({ trappa, hogsta }: { trappa: Trappsteg[]; hogsta?: 
 /** Vad rutan visar, för att veta vilken plats nästa sida ska hålla. */
 type Utfall = "ruta" | "text" | "inget" | "okant";
 
+/**
+ * Priset rutan visar, till mobilens fasta köprad (components/productview.tsx).
+ * Köpraden visade förut alltid listpriset, också när rutan ovanför sa "Ditt
+ * medlemspris" (granskningen 2026-12-10). Beloppet är rutans, med ören, och
+ * etiketten säger vilket pris det är; procenten står bara i rutan, där regeln
+ * om det tidigare priset avgör om den får stå (lib/medlem/jamforelse.ts).
+ */
+export type VisatMedlemspris = { belopp: string; etikett: string };
+
 export function Medlemspris({
   produktId,
   variantId,
   varianter,
   rea = false,
+  onVisat,
 }: {
   produktId: string;
   variantId?: string | null;
@@ -111,6 +121,8 @@ export function Medlemspris({
   varianter?: readonly string[];
   /** Reavara: där står en kortare rad, så ingen plats hålls i rutans höjd. */
   rea?: boolean;
+  /** Får priset rutan visar, eller null när rutan inte visar något pris. */
+  onVisat?: (visat: VisatMedlemspris | null) => void;
 }) {
   const [las, setLas] = useState<{ produktId: string; svar: Svar | null } | null>(null);
   const plats = useRef<HTMLDivElement>(null);
@@ -139,7 +151,17 @@ export function Medlemspris({
   }, [produktId, variantNyckel, rea]);
 
   const svar = las && las.produktId === produktId ? las.svar : null;
-  const { innehall, utfall } = rutan(svar, variantId);
+  const { innehall, utfall, visat } = rutan(svar, variantId);
+
+  // Köpraden får samma pris som rutan. Beroendet är en sträng, så ett nytt
+  // svar med samma pris inte ritar om sidan; utan medlem är den tom, och då
+  // sätts samma null som sidan redan har (ingen ny rendering).
+  const visatText = visat ? `${visat.belopp}\n${visat.etikett}` : "";
+  useEffect(() => {
+    if (!onVisat) return;
+    const [belopp, etikett] = visatText.split("\n");
+    onVisat(visatText ? { belopp, etikett } : null);
+  }, [visatText, onVisat]);
 
   // Samma ritning som svaret: platsen släpps när innehållet står där, och
   // måtten sparas till nästa sida. Bara en riktig ruta sätter höjden; en
@@ -163,17 +185,21 @@ export function Medlemspris({
   );
 }
 
-function rutan(svar: Svar | null, variantId: string | null | undefined): { innehall: ReactNode; utfall: Utfall } {
-  if (!svar) return { innehall: null, utfall: "okant" };
-  if (!svar.medlemspris) return { innehall: null, utfall: "inget" };
+function rutan(
+  svar: Svar | null,
+  variantId: string | null | undefined,
+): { innehall: ReactNode; utfall: Utfall; visat: VisatMedlemspris | null } {
+  if (!svar) return { innehall: null, utfall: "okant", visat: null };
+  if (!svar.medlemspris) return { innehall: null, utfall: "inget", visat: null };
   const v =
     svar.varianter.find((x) => x.variantId === variantId) ?? (svar.varianter.length === 1 ? svar.varianter[0] : null);
-  if (!v) return { innehall: null, utfall: "okant" };
+  if (!v) return { innehall: null, utfall: "okant", visat: null };
 
   // 2.1: rean först, för både privatpersoner och företag.
   if (v.orsak === "rea") {
     return {
       utfall: "text",
+      visat: null,
       innehall: (
         <p className="medlemspris-utan" role="status">
           {svar.profil === "foretag"
@@ -190,6 +216,10 @@ function rutan(svar: Svar | null, variantId: string | null | undefined): { inneh
     const rabatt = !utan && v.pOre < v.aOre;
     return {
       utfall: utan ? "text" : "ruta",
+      visat: {
+        belopp: kronorText(rabatt ? v.pOreExMoms : v.aOreExMoms),
+        etikett: rabatt ? "Exkl. moms, företagspris" : "Exkl. moms",
+      },
       innehall: (
         <div className="medlemspris-foretag">
           <div className="medlemspris" data-niva={nivaNyckel(svar.niva)} role="status">
@@ -215,6 +245,7 @@ function rutan(svar: Svar | null, variantId: string | null | undefined): { inneh
   if (v.begransning === "ej-berattigad" || (v.begransning === "golv" && v.pOre >= v.aOre)) {
     return {
       utfall: "text",
+      visat: null,
       innehall: (
         <p className="medlemspris-utan" role="status">
           Den här varan omfattas inte av medlemspriset.
@@ -224,10 +255,11 @@ function rutan(svar: Svar | null, variantId: string | null | undefined): { inneh
   }
   // Ingen rabatt på nivån (Brons, lib/medlem/pris.ts radpris): ingen ruta,
   // och ingen plats nästa gång.
-  if (v.pOre >= v.aOre) return { innehall: null, utfall: v.begransning === "ingen-rabatt" ? "inget" : "okant" };
+  if (v.pOre >= v.aOre) return { innehall: null, utfall: v.begransning === "ingen-rabatt" ? "inget" : "okant", visat: null };
 
   return {
     utfall: "ruta",
+    visat: { belopp: kronorText(v.pOre), etikett: "Ditt medlemspris" },
     innehall: (
       <div className="medlemspris" data-niva={nivaNyckel(svar.niva)} role="status">
         <span className="medlemspris-etikett">Ditt medlemspris</span>

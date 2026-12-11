@@ -9,9 +9,9 @@
 // Det ger fortfarande en responsiv `srcset` (loadern anropas per bredd), till
 // skillnad från `unoptimized` som ger en enda fast storlek.
 //
-// Galleriets explicita `loader={wixMainLoader}` (Client Component) fortsätter
-// att åsidosätta denna globala loader lokalt — identiskt beteende, så LCP-vägen
-// rörs inte.
+// Galleriets och produktkortens egna laddare (lib/hjalte-loader.ts:
+// wixHjalteLoader för huvudbilden, wixMainLoader för kort och bildrutor)
+// åsidosätter denna globala loader lokalt.
 //
 // En global loader gäller VARJE <Image>, så den måste hantera alla källor:
 //   1. Wix (static.wixstatic.com)  → skala den befintliga fill/fit-transformens

@@ -64,8 +64,12 @@ describe("täckande PNG hämtas som JPEG", () => {
     );
     // Adressbyggaren som flöden, mejl och delningsbilder använder rörs inte.
     assert.doesNotMatch(las("lib", "wix-image.ts"), /png-jpeg|png-tackande|somJpeg/);
-    // Förhämtningen vid tryck och sidans tidiga skript bygger med samma laddare.
-    assert.match(las("lib", "hjaltebild-varm.ts"), /loader: wixMainLoader/);
+    // Huvudbildens laddare och förstoringens skarpa bild byter för samma lista
+    // (2026-12-10: hela bilden, lib/zoom-bild.ts).
+    assert.match(laddare, /if \(arTackandePng\(nyckel, PNG_TACKANDE\)\) return somJpeg\(medSkarpning\(helBildUrl\(nyckel, width, PNG_JPEG_KVALITET, crop\)\)\);/);
+    assert.match(laddare, /return arTackandePng\(nyckel, PNG_TACKANDE\) \? somJpeg\(url\) : url;/);
+    // Förhämtningen vid tryck och sidans tidiga skript bygger med huvudbildens laddare.
+    assert.match(las("lib", "hjaltebild-varm.ts"), /loader: wixHjalteLoader/);
     assert.match(las("app", "produkt", "[slug]", "page.tsx"), /hjaltebildKandidater\(b\)/);
   });
 });
@@ -134,7 +138,8 @@ describe("galleriet: rätt bild direkt och grannarna i rätt ordning", () => {
   it("☠️ förhandsbilden ligger som bakgrund under lagrets egen fil, med placeholder empty", () => {
     assert.match(galleri, /const underBild = isInitial && kortbild \? kortbild : forhand\[src\];/);
     assert.match(galleri, /placeholder=\{underBild \? "empty" : "blur"\}/);
-    assert.match(galleri, /style=\{underBild \? somBakgrund\(underBild\) : undefined\}/);
+    // Bara tills lagrets egen fil kommit: den visas hel, och förhandsbilden är kvadratisk.
+    assert.match(galleri, /style=\{underBild && !loaded\[src\] \? somBakgrund\(underBild\) : undefined\}/);
   });
 
   it("snurran tonar in efter 0,25 s, också med minska rörelse", () => {

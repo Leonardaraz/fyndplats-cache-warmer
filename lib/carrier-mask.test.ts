@@ -84,12 +84,40 @@ test("PPL: bud och mejlrad, men inget besked ur numret ensamt", () => {
   assert.equal(transportorAvNummer("21012345678"), undefined);
 });
 
-test("DHL-nummer från Tyskland visas som DHL, med PostNord som sista led", () => {
-  assert.deepEqual(transportorForNummer("CC145357991DE", "PostNord"), { carrier: "DHL", sistaLed: "PostNord" });
-  assert.deepEqual(transportorForNummer("cc145357991de", ""), { carrier: "DHL" });
-  assert.deepEqual(transportorForNummer("CC145357991DE", MASKED_CARRIER), { carrier: "DHL" });
+// ☠️ Sista ledet står alltid (Leonard 2026-12-10). Sändningen i Wix säger bara
+// "DHL", så fraktmejlet sa "Transportör: DHL" för alla 47 paket 1 oktober –
+// 10 december. DHL:s sida om paket till Sverige: "Die Zustellung erfolgt durch
+// PostNord". Numren är påhittade.
+test("DHL-nummer från Tyskland: DHL, delas ut av PostNord, vad källan än säger", () => {
+  const dhl = { carrier: "DHL", sistaLed: "PostNord" };
+  assert.deepEqual(transportorForNummer("CC145357991DE", "PostNord"), dhl);
+  assert.deepEqual(transportorForNummer("CC145357991DE", "PostNord Sweden"), dhl);
+  assert.deepEqual(transportorForNummer("CC145357991DE", "DHL"), dhl, "sändningen i Wix");
+  assert.deepEqual(transportorForNummer("CC145357991DE", "DHL PL Pan-European"), dhl, "AliExpress-källan");
+  assert.deepEqual(transportorForNummer("cc145357991de", ""), dhl);
+  assert.deepEqual(transportorForNummer("CC145357991DE", MASKED_CARRIER), dhl);
+  // 17TRACK kan kalla första ledet så. Aldrig "delas ut av Deutsche Post i Sverige".
+  assert.deepEqual(transportorForNummer("CC145357991DE", "Deutsche Post"), dhl);
+  // Alla prefix i de 47 paketen (CA, CC, CI, CJ, CQ, CR).
+  for (const p of ["CA", "CI", "CJ", "CQ", "CR"]) assert.deepEqual(transportorForNummer(`${p}145357991DE`, "DHL"), dhl, p);
   // Svenska S10 och övriga nummer lämnas som 17TRACK sa.
   assert.deepEqual(transportorForNummer("RR123456789SE", "PostNord"), { carrier: "PostNord" });
+  // Andra DHL-nummer har inte tyska postens form: vem som delar ut dem vet vi inte.
+  assert.deepEqual(transportorForNummer("JJD000000000000000000001", "DHL"), { carrier: "DHL" });
+  assert.deepEqual(transportorForNummer("31234567890", "DHL"), { carrier: "DHL" });
+});
+
+// GLS egen partnerlista: DSV Road AB i Malmö är GLS i Sverige, och DSV skickar
+// sms:et och avin. Fraktmejlet sa "Transportör: GLS" för alla 45 paket
+// 1 oktober – 10 december (Leonard 2026-12-10). Numren är påhittade.
+test("GLS: GLS, delas ut av DSV, oavsett nummerform", () => {
+  const gls = { carrier: "GLS", sistaLed: "DSV" };
+  assert.deepEqual(transportorForNummer("ZZTEST01", "GLS"), gls);
+  assert.deepEqual(transportorForNummer("90123456789", "GLS"), gls);
+  assert.deepEqual(transportorForNummer("90123456789", "GLS-Business Parcel International"), gls);
+  // Säger källan DSV (avin från DSV) står DSV kvar: DSV kör också egna paket.
+  assert.deepEqual(transportorForNummer("ZZTEST01", "DSV"), { carrier: "DSV" });
+  assert.deepEqual(transportorForNummer("ZZTEST01", "Schenker"), { carrier: "Schenker" });
 });
 
 // DPD lämnar över till PostNord i Sverige med samma nummer (Leonard
@@ -110,15 +138,16 @@ test("DPD-nummer: DPD, med PostNord som sista led, vad källan än kallar det", 
 
 test("DPD-formen tar inte över ett uttryckligt annat bud", () => {
   // Mönstret är bara prövat på DPD:s egna paket.
-  assert.deepEqual(transportorForNummer("01234567890123", "GLS"), { carrier: "GLS" });
+  assert.deepEqual(transportorForNummer("01234567890123", "GLS"), { carrier: "GLS", sistaLed: "DSV" });
   assert.deepEqual(transportorForNummer("01234567890123", "DHL"), { carrier: "DHL" });
   assert.deepEqual(transportorForNummer("01234567890123", "Bring"), { carrier: "Bring" });
 });
 
 test("ett neutralt ord blir aldrig sista led", () => {
-  // Förut: "Levereras med DHL, delas ut av Transportör i Sverige".
-  assert.deepEqual(transportorForNummer("CC123456789DE", "Transportör"), { carrier: "DHL" });
-  assert.deepEqual(transportorForNummer("CC123456789DE", "Fraktpartner"), { carrier: "DHL" });
+  // Förut: "Levereras med DHL, delas ut av Transportör i Sverige". Nu PostNord,
+  // som DHL själva anger.
+  assert.deepEqual(transportorForNummer("CC123456789DE", "Transportör"), { carrier: "DHL", sistaLed: "PostNord" });
+  assert.deepEqual(transportorForNummer("CC123456789DE", "Fraktpartner"), { carrier: "DHL", sistaLed: "PostNord" });
   // Ett annat nummer behåller källans ord, som förut.
   assert.deepEqual(transportorForNummer("12345678901", "Transportör"), { carrier: "Transportör" });
 });
@@ -129,7 +158,7 @@ test("PostNords egna nummer förblir PostNord", () => {
   // 13 och 15 siffror är inte DPD-formen.
   assert.deepEqual(transportorForNummer("0123456789012", "PostNord"), { carrier: "PostNord" });
   assert.deepEqual(transportorForNummer("012345678901234", "PostNord"), { carrier: "PostNord" });
-  assert.deepEqual(transportorForNummer("12345678901", "GLS"), { carrier: "GLS" });
+  assert.deepEqual(transportorForNummer("12345678901", "GLS"), { carrier: "GLS", sistaLed: "DSV" });
 });
 
 test("transportorText: samma ord i mejlen som på /sparning", () => {
@@ -139,9 +168,15 @@ test("transportorText: samma ord i mejlen som på /sparning", () => {
   assert.equal(transportorText("01234567890123", undefined), dpd, "numret räcker");
   assert.equal(transportorText(" 01234567890123 ", null), dpd);
   assert.equal(transportorText("CC123456789DE", "PostNord"), "DHL, delas ut av PostNord i Sverige");
+  // Fraktmejlet: sändningen i Wix säger bara DHL eller GLS.
+  assert.equal(transportorText("CC123456789DE", "DHL"), "DHL, delas ut av PostNord i Sverige");
   assert.equal(transportorText("07123456789012", "PostNord"), "PostNord");
-  assert.equal(transportorText("12345678901", "GLS"), "GLS");
-  assert.equal(transportorText(null, "GLS"), "GLS");
+  assert.equal(transportorText("12345678901", "GLS"), "GLS, delas ut av DSV i Sverige");
+  assert.equal(transportorText("ZZTEST01", "GLS"), "GLS, delas ut av DSV i Sverige");
+  assert.equal(transportorText(null, "GLS"), "GLS, delas ut av DSV i Sverige");
+  // Avin från DSV, och andra DHL-nummer, som förut.
+  assert.equal(transportorText("ZZTEST01", "DSV"), "DSV");
+  assert.equal(transportorText("JJD000000000000000000001", "DHL"), "DHL");
   assert.equal(transportorText(undefined, "Budbee"), "Budbee");
 });
 
@@ -153,6 +188,10 @@ test("transportorRad: samma ord på /sparning som i mejlen", () => {
   // Mejlets rad är sidans rad för samma paket.
   const t = transportorForNummer("01234567890123", "PostNord");
   assert.equal(transportorText("01234567890123", "PostNord"), transportorRad(t.carrier, t.sistaLed));
+  for (const [nr, bud] of [["CC123456789DE", "DHL"], ["ZZTEST01", "GLS"]]) {
+    const s = transportorForNummer(nr, bud);
+    assert.equal(transportorText(nr, bud), transportorRad(s.carrier, s.sistaLed), nr);
+  }
 });
 
 test("transportorText: ingen rad när varken bud eller nummer säger något", () => {
