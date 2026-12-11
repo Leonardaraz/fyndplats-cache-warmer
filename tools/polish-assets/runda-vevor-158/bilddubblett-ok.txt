@@ -1,0 +1,2 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+a9864e50 1 3 handfatet sett snett framifrån från höger respektive från vänster
