@@ -1,0 +1,104 @@
+{
+  "8d51f7c9": {
+    "productId": "8d51f7c9-a041-4fa3-aae2-a3b1dc759d53",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": []
+  },
+  "9689b0cc": {
+    "productId": "9689b0cc-bfa3-4cf5-9dc7-fa4d7b1a5a67",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1i2l3m6",
+        "betyg": 5,
+        "datum": "2026-08-06",
+        "foton": 0,
+        "text": "Billig og bra! Men det kom toll og fortollingsgebyr i tillegg!"
+      },
+      {
+        "id": "gen-l6nkfn",
+        "betyg": 5,
+        "datum": "2026-07-15",
+        "foton": 0,
+        "text": "come al solito il materiale è conforme alle aspettative e di ottima qualità"
+      },
+      {
+        "id": "gen-4xsyvt",
+        "betyg": 5,
+        "datum": "2026-07-15",
+        "foton": 0,
+        "text": "Super materiel, comme toujours avec VEVOR, très visible, facile à utiliser indispensable sur les chantiers"
+      }
+    ]
+  },
+  "bd5bb43c": {
+    "productId": "bd5bb43c-e21b-48fa-b023-8da02dc9d83f",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "86223d8e": {
+    "productId": "86223d8e-6249-406f-a307-109b009facf7",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "c0a71930": {
+    "productId": "c0a71930-19ec-41bf-abb9-12211ec07535",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "b000d4c8": {
+    "productId": "b000d4c8-9d45-4c0d-b4cb-b80a1f7fec51",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "0ad8b3b7": {
+    "productId": "0ad8b3b7-417e-4de0-9f37-1b5cb946258c",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-remnkk",
+        "betyg": 5,
+        "datum": "2026-10-26",
+        "foton": 0,
+        "text": "Conforme à la description, bonne partie autocollante."
+      }
+    ]
+  },
+  "bdcfefc9": {
+    "productId": "bdcfefc9-9138-4dd3-a5ae-f01ecdfdd9ad",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
