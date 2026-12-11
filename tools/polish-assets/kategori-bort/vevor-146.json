@@ -1,0 +1,29 @@
+{
+  "namn": "vevor-146",
+  "rader": [
+    {
+      "kort": "db93e010",
+      "pid": "db93e010-8fd8-4b0d-8a97-73122875642d",
+      "bort": [
+        "Verktyg & Maskiner > Lyft & transport",
+        "Verktyg & Maskiner"
+      ],
+      "behall": [
+        "Hem & Inredning",
+        "Hem & Inredning > Förvaring & Organisering"
+      ]
+    },
+    {
+      "kort": "4ea218d7",
+      "pid": "4ea218d7-9b6a-4149-9d51-0490b1e8a1c7",
+      "bort": [
+        "Hem & Inredning > Mattor",
+        "Hem & Inredning"
+      ],
+      "behall": [
+        "Bygg & Renovering",
+        "Bygg & Renovering > Golv & golvverktyg"
+      ]
+    }
+  ]
+}
