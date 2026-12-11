@@ -1,15 +1,16 @@
-// Read-only observability för Wix Stores V3:s butiks-globala val-tak (100 val per delad
-// customization). Fas 0 av den varaktiga planen: BARA query + rapport — INGA mutationer.
+// Read-only observability för Wix Stores V3:s butiks-globala val-tak (1 000 val per delad
+// customization sedan hösten 2026; det var 100 i juni, se WIX_MAX_CHOICES_PER_CUSTOMIZATION).
+// Fas 0 av den varaktiga planen: BARA query + rapport — INGA mutationer.
 // Senare faser (auto-prune-cron, self-heal) lägger till skrivande funktioner här, var och
 // en bakom dry-run + audit-gate. Datakällan (global fyllnadsgrad per hink) som denna modul
 // ger behövs av alla efterföljande faser.
 //
 // Bakgrund: varje produkts option länkas till en delad, butiks-global customization matchad
-// på (name + customizationRenderType). När en sådan hink når 100 val nekas VARJE ny import
-// vars option landar där — även en produkt med 1 val. Se lib/wix/customization-identity.ts.
+// på (name + customizationRenderType). När en sådan hink är full nekas varje ny import
+// som behöver ett NYTT val där. Se lib/wix/customization-identity.ts och lib/wix/valtak.ts.
 
 import { WIX_BASE, wixHeaders } from "./client";
-import { KATALOG_SIDTAK, WIX_MAX_CHOICES_PER_CUSTOMIZATION } from "./limits";
+import { KATALOG_SIDTAK, WIX_MAX_CHOICES_PER_CUSTOMIZATION, WIX_VALTAK_LARM } from "./limits";
 import { customizationIdentityKey, type WixCustomizationRenderType } from "./customization-identity";
 
 /** Ett enskilt val i en customization (id behövs för att kunna ta bort det). */
@@ -123,7 +124,7 @@ export function buildHeadroomReport(
   customizations: WixCustomization[],
   opts: { warnAt?: number; limit?: number } = {},
 ): CustomizationHeadroomReport {
-  const warnAt = opts.warnAt ?? 85;
+  const warnAt = opts.warnAt ?? WIX_VALTAK_LARM;
   const limit = opts.limit ?? WIX_MAX_CHOICES_PER_CUSTOMIZATION;
   const options = customizations.filter((c) => c.customizationType === "PRODUCT_OPTION");
 
@@ -143,7 +144,9 @@ export function buildHeadroomReport(
     })
     .sort((a, b) => b.choiceCount - a.choiceCount || a.name.localeCompare(b.name));
 
-  // Anomali-detektor: två customization-id med samma (name+renderType) borde inte finnas.
+  // Anomali-detektor: två customization-id med samma (name+renderType) kan inte finnas –
+  // Wix svarar 409 ALREADY_EXISTS på ett sådant försök (prov 2026-12-11). Dyker en upp
+  // ändå har Wix ändrat regeln, och då ska customization-identity.ts ses över.
   const seen = new Map<string, number>();
   for (const b of buckets) seen.set(b.key, (seen.get(b.key) ?? 0) + 1);
   const duplicateKeys = [...seen.entries()].filter(([, n]) => n > 1).map(([k]) => k);
@@ -328,13 +331,25 @@ export interface PruneResult {
   emptyDeleted: number;
   choicesRemoved: number;
   failures: string[];
+  /** Skälet när körningen avbröts före en skrivning (ett synkfönster öppnade). Resten tas nästa körning. */
+  stoppad?: string;
 }
 
 /**
  * Verkställer en plan. dryRun=true (DEFAULT) muterar INGET — bara rapporterar vad som SKULLE
  * tas bort. Sätt PRUNE_DRY_RUN=false (i routen) för skarp drift. Hårdfaller aldrig — samlar fel.
  */
-export async function executePrune(plan: PrunePlan, opts: { dryRun: boolean }): Promise<PruneResult> {
+export async function executePrune(
+  plan: PrunePlan,
+  opts: {
+    dryRun: boolean;
+    /**
+     * Frågas före varje skrivning. Ett skäl (till exempel att Aosoms synkfönster har öppnat,
+     * lib/wix/synkfonster.ts) stoppar körningen innan nästa skrivning. Det som är gjort står kvar.
+     */
+    avbryt?: () => string | null;
+  },
+): Promise<PruneResult> {
   if (opts.dryRun) {
     return {
       dryRun: true,
@@ -346,12 +361,16 @@ export async function executePrune(plan: PrunePlan, opts: { dryRun: boolean }): 
   const failures: string[] = [];
   let choicesRemoved = 0;
   for (const cp of plan.choicePrunes) {
+    const skal = opts.avbryt?.() ?? null;
+    if (skal) return { dryRun: false, emptyDeleted: 0, choicesRemoved, failures, stoppad: skal };
     const r = await removeChoices(cp.id, cp.orphanChoiceIds, cp.revision);
     choicesRemoved += r.removed;
     failures.push(...r.failures);
   }
   let emptyDeleted = 0;
   for (const e of plan.emptyToDelete) {
+    const skal = opts.avbryt?.() ?? null;
+    if (skal) return { dryRun: false, emptyDeleted, choicesRemoved, failures, stoppad: skal };
     const r = await deleteCustomization(e.id);
     if (r.ok) emptyDeleted++;
     else if (r.error) failures.push(`delete ${e.name}: ${r.error}`);

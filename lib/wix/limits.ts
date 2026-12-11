@@ -12,10 +12,14 @@
 // Schemats 200 är en fälla — följer man det och höjer capen återinförs exakt kraschen.
 //
 // VIKTIGT: detta är per produkt. Den FARLIGA gränsen är den BUTIKS-GLOBALA: varje delad
-// "customization" (option matchad på name + customizationRenderType) cappas också på 100
-// val över HELA butiken. capOptionsAndVariants ser bara per-produkt-bilden och kan
-// strukturellt aldrig se den globala hinken — den hanteras separat (se
-// lib/wix/customization-identity.ts + lib/wix/prune-customizations.ts).
+// "customization" (option matchad på name + customizationRenderType) har ett eget tak över
+// HELA butiken (WIX_MAX_CHOICES_PER_CUSTOMIZATION nedan). capOptionsAndVariants ser bara
+// per-produkt-bilden och kan strukturellt aldrig se den globala hinken — den hanteras
+// separat (se lib/wix/valtak.ts, customization-identity.ts och prune-customizations.ts).
+//
+// 2026-12-11: Wix tillåter numera 1 000 val per option även på en produkt, men 100 står
+// kvar med flit. Det är vårt eget tak: en överlastad AE-axel med hundratals värden hade
+// annars fyllt butikens delade lista på en enda produkt.
 export const WIX_MAX_CHOICES_PER_OPTION = 100;
 export const WIX_MAX_OPTIONS_PER_PRODUCT = 6;
 export const WIX_MAX_VARIANTS_PER_PRODUCT = 1000;
@@ -30,10 +34,28 @@ export const WIX_MAX_VALNAMN = 50;
 
 /**
  * Butiks-global gräns: max antal val i EN delad customization (option matchad på
- * name + customizationRenderType) över hela butiken. Samma 100 som per produkt, men
- * en helt annan, ackumulerande gräns. Se customization-identity.ts.
+ * name + customizationRenderType) över hela butiken. En ackumulerande gräns: varje
+ * produkt som får ett nytt värde under "Storlek" tar en plats i samma lista.
+ *
+ * ☠️ Det var 100 i juni 2026 ("Number of choices exceeded the limit of 100 per
+ * customization"). Wix har sedan höjt taket till 1 000: VEVOR-importen fick
+ * 2026-12-11 "Choices limit exceeded, more then 1000 choices per customization"
+ * med "Storlek" på 999 val, och Customizations-API:t säger `maxItems 1000`. Med
+ * 100 här stod alla stora listor som fulla i veckorapporten från september, så
+ * larmet betydde ingenting när "Storlek" verkligen blev full.
+ *
+ * Två listor får inte heta likadant: Wix svarar 409 ALREADY_EXISTS på samma
+ * name + customizationType + customizationRenderType (prov 2026-12-11, raderat
+ * direkt). Se docs/claude/49-valtaket.md.
  */
-export const WIX_MAX_CHOICES_PER_CUSTOMIZATION = 100;
+export const WIX_MAX_CHOICES_PER_CUSTOMIZATION = 1000;
+
+/**
+ * Larmnivån för en delad lista: veckorapporten och larmmejlet slår till här.
+ * 100 platser kvar räcker till ungefär 40 produkter med storlekar (mätt
+ * 2026-12-11: 913 använda storlekar på 411 produkter).
+ */
+export const WIX_VALTAK_LARM = 900;
 
 /**
  * Media per produkt (`media.itemsInfo.items`).

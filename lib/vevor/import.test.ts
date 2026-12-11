@@ -7,6 +7,7 @@ import { MinnesVevorImportLager } from "./import-lager";
 import type { Sidrad } from "./lager";
 import { FEL_I_FOLJD, STOPP_FOR_LARM, TAK_MARGINAL, VILA_MS, VILA_VANTAR_MS, WIX_MAX_PRODUKTER, korVevorImport, type ImportDeps } from "./import";
 import { testAvlasning, testgalleri } from "./testsida";
+import { ValtakFulltError } from "@/lib/wix/valtak";
 
 // Påhittade artikelnummer, priser och rabatter.
 const sku = (n: number) => `TESTSKUIMPORT${String(n).padStart(6, "0")}`;
@@ -291,6 +292,78 @@ describe("fel", () => {
     expect(s).toMatchObject({ utfall: "stoppad", stoppadAv: "fel_i_foljd", importerade: 1, fel: FEL_I_FOLJD });
     expect(lager.tillstand.markor).toBe(sku(1));
     expect(lager.tillstand.stoppIFoljd).toBe(1);
+  });
+
+  it("☠️ en full vallista i Wix är inget fel: fem i rad stoppar inte körningen", async () => {
+    // 2026-12-11: "Storlek" var full. Räknades varje nekad artikel som fel hade fem i
+    // rad stoppat körningen med markören före dem, och importen fastnat där.
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    for (let n = 1; n <= 8; n++) lagg(n);
+    const brist = { name: "Storlek", renderType: "TEXT_CHOICES", befintliga: 1000, nya: 2, tak: 1000 };
+    importera.mockImplementation(async (p: AliExpressProduct) => {
+      if (p.supplierProductId === `vevor:${sku(1)}`) return resultat(p);
+      throw new ValtakFulltError([brist]);
+    });
+    const s = await korVevorImport(deps(), schema);
+    expect(s).toMatchObject({ utfall: "klar", stoppadAv: "klart", varvKlart: true, importerade: 1, fel: 0, valtak: 7 });
+    expect(warn).toHaveBeenCalledWith("[vevor-import] hoppar över:", expect.stringContaining("Storlek"));
+    expect(error).not.toHaveBeenCalled();
+    // Ingen av dem fick en mappning eller spärr: de prövas igen i nästa varv.
+    importera.mockClear();
+    await korVevorImport(deps(), { ...schema, manuell: true });
+    expect(importera).toHaveBeenCalledTimes(7);
+    warn.mockRestore();
+    error.mockRestore();
+  });
+
+  it("ett vanligt fel efter en full vallista räknas fortfarande som fel", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    for (let n = 1; n <= 3; n++) lagg(n);
+    importera
+      .mockImplementationOnce(async () => {
+        throw new ValtakFulltError([{ name: "Storlek", renderType: "TEXT_CHOICES", befintliga: 1000, nya: 1, tak: 1000 }]);
+      })
+      .mockImplementationOnce(async () => {
+        throw new Error("Wix svarar 503");
+      });
+    const s = await korVevorImport(deps(), schema);
+    expect(s).toMatchObject({ importerade: 1, fel: 1, valtak: 1 });
+    vi.restoreAllMocks();
+  });
+
+  it("☠️ en full vallista larmar samma dag, högst en gång per dygn, och utan artikelnummer", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    for (let n = 1; n <= 3; n++) lagg(n);
+    importera.mockImplementation(async () => {
+      throw new ValtakFulltError([{ name: "Storlek", renderType: "TEXT_CHOICES", befintliga: 1000, nya: 2, tak: 1000 }]);
+    });
+    await korVevorImport(deps(), schema);
+    expect(larma).toHaveBeenCalledTimes(1);
+    const [amne, text] = larma.mock.calls[0] as [string, string];
+    expect(amne).toContain("vallista full");
+    expect(text).toContain('"Storlek" (1000 av 1000 val)');
+    expect(text).toContain("hoppade över 3 artiklar");
+    for (let n = 1; n <= 3; n++) expect(text).not.toContain(sku(n));
+    expect(lager.tillstand.valtakLarmAt).toBe(new Date(NU).toISOString());
+    // Samma dygn: inget nytt larm, fast artiklarna hoppas över igen.
+    klocka = NU + 3_600_000;
+    await korVevorImport(deps(), { ...schema, manuell: true });
+    expect(larma).toHaveBeenCalledTimes(1);
+    // Ett dygn senare: ett nytt.
+    klocka = NU + 25 * 3_600_000;
+    await korVevorImport(deps(), { ...schema, manuell: true });
+    expect(larma).toHaveBeenCalledTimes(2);
+    vi.restoreAllMocks();
+  });
+
+  it("en körning utan full vallista larmar inte, och torrläget larmar aldrig", async () => {
+    lagg(1);
+    await korVevorImport(deps(), schema);
+    await korVevorImport(deps(), { ...schema, dryRun: true, manuell: true });
+    expect(larma).not.toHaveBeenCalled();
+    expect(lager.tillstand.valtakLarmAt).toBeNull();
   });
 
   it("ett enstaka fel flyttar markören, och artikeln prövas igen i nästa varv", async () => {

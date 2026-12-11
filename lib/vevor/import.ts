@@ -42,6 +42,12 @@
 //    till på familjen för hand.
 // 9. Recensionerna är bara ett tillägg. Ett fel där fäller inte importen och
 //    räknas för sig.
+// 10. ☠️ En artikel som inte får plats i Wix delade vallistor (ValtakFulltError,
+//    lib/wix/valtak.ts, docs/claude/49-valtaket.md) hoppas över och räknas i
+//    `valtak`, inte som fel. Ingen bild har laddats upp och ingen produkt skapats.
+//    Markören flyttas och artikeln prövas igen i nästa varv. Räknades den som fel
+//    hade fem sådana i rad stoppat körningen med markören före dem (punkt 5), och
+//    importen hade fastnat på samma artiklar i varje körning.
 
 import { randomUUID } from "node:crypto";
 import type { AliExpressProduct } from "@/lib/import/types";
@@ -51,6 +57,7 @@ import type { ProductMappingRecord } from "@/lib/store";
 import { VEVOR_ID_PREFIX } from "@/lib/store/leverantorsprefix";
 import { artiklarPaRaden } from "@/lib/aosom/artiklar";
 import { WIX_MAX_PRODUKTER } from "@/lib/wix/limits";
+import { arValtakFullt, type ValtakBrist } from "@/lib/wix/valtak";
 import { RabattFel } from "./pris";
 import { valjVevorBilder } from "./bilder";
 import { vevorGranskning } from "./granskning";
@@ -178,6 +185,7 @@ function tomSummering(start: number, dryRun: boolean): Importsummering {
       syskon_vantar: 0,
     } satisfies Record<Hinder, number>,
     fel: 0,
+    valtak: 0,
     foraldralosa: [],
     bilder: { ny: 0, gammal: 0, okant: 0, utanEgna: 0 },
     medicinteknik: 0,
@@ -202,7 +210,7 @@ export function importloggrad(s: Importsummering): string {
   return (
     `[vevor-import] ${s.utfall}${s.dryRun ? " (torr)" : ""}${s.skal ? ` (${s.skal})` : ""}: ` +
     `${s.granskade} granskade, ${s.importerade} importerade, ${s.redanImporterade} fanns redan, ` +
-    `${s.fel} fel, ${s.foraldralosa.length} föräldralösa, ` +
+    `${s.fel} fel, ${s.valtak ?? 0} utan plats i Wix vallistor, ${s.foraldralosa.length} föräldralösa, ` +
     `hinder ${Object.entries(s.hinder).map(([k, v]) => `${k} ${v}`).join(", ")}, ` +
     `bilder ny ${s.bilder.ny} gammal ${s.bilder.gammal} okänt ${s.bilder.okant} utan egna ${s.bilder.utanEgna}, ` +
     `medicinteknik ${s.medicinteknik}, ` +
@@ -262,6 +270,8 @@ export async function korVevorImport(deps: ImportDeps, val: Importval): Promise<
     // Artiklar som sitter på en produkt med fler än en artikel (en familj).
     const iFamilj = new Set<string>();
     const nyaForaldralosa: Foraldralos[] = [];
+    // Listorna som saknade plats i körningen, för larmet (punkt 10). Bara namn och antal.
+    const valtakBrister = new Map<string, ValtakBrist>();
     let markor = t.markor;
     let varvImporterade = t.varvImporterade;
     let varvGranskade = t.varvGranskade;
@@ -455,6 +465,15 @@ export async function korVevorImport(deps: ImportDeps, val: Importval): Promise<
           markor = a.sku;
           markorForeFelen = markor;
         } catch (err) {
+          if (arValtakFullt(err) && !resultat) {
+            // ☠️ Punkt 10: Wix delade vallista är full. Ingen bild uppladdad, ingen
+            // produkt skapad. Inte ett fel i följd: då hade körningen fastnat här.
+            console.warn("[vevor-import] hoppar över:", err.message);
+            s.valtak = (s.valtak ?? 0) + 1;
+            for (const b of err.brister) valtakBrister.set(b.name, b);
+            markor = a.sku;
+            continue;
+          }
           // Hela felet bara i Vercels logg: pipelinens fel bär produktens id.
           console.error("[vevor-import] importen föll:", err instanceof Error ? err.message : String(err));
           s.fel++;
@@ -527,6 +546,7 @@ export async function korVevorImport(deps: ImportDeps, val: Importval): Promise<
       andring.varvGranskade = varvGranskade;
       andring.varvVantande = varvVantande;
     }
+    await larmaOmValtak(deps, t, s, valtakBrister, nu, andring);
     if (s.stoppadAv === "fel_i_foljd") {
       avsluta("stoppad", `${FEL_I_FOLJD} fel i följd, markören står kvar före felen`);
       return await stoppa(deps, t, val, s, nu, andring);
@@ -571,6 +591,38 @@ function raknaUtkast(
   if (g.medicinteknik) s.medicinteknik++;
   if (g.gpsr === "manual_ej_last") s.gpsr.manualEjLast++;
   else s.gpsr.ingenManual++;
+}
+
+/**
+ * ☠️ Punkt 10, larmet: hoppade körningen över artiklar för att en Wix-vallista
+ * saknar plats mejlas det samma dag, högst en gång per dygn
+ * (docs/claude/49-valtaket.md). Förut syntes det bara i timraden och i
+ * veckorapporten. Bara listornas namn och antal, aldrig ett artikelnummer.
+ * Torrläget når aldrig hit.
+ */
+async function larmaOmValtak(
+  deps: ImportDeps,
+  t: Importtillstand,
+  s: Importsummering,
+  brister: ReadonlyMap<string, ValtakBrist>,
+  nu: () => number,
+  andring: Partial<Importtillstand>,
+): Promise<void> {
+  if (!s.valtak || brister.size === 0) return;
+  const tid = nu();
+  const sista = t.valtakLarmAt ? Date.parse(t.valtakLarmAt) : 0;
+  if (tid - sista < LARM_MELLANRUM_MS) return;
+  const listor = [...brister.values()].map((b) => `"${b.name}" (${b.befintliga} av ${b.tak} val)`).join(", ");
+  await deps
+    .larma(
+      "VEVOR-importen hoppar över varor: Wix vallista full",
+      `Importen hoppade över ${s.valtak} artiklar i senaste körningen eftersom Wix delade vallista saknar plats: ${listor}.\n\n` +
+        "Inga bilder laddades upp och inga produkter skapades. Artiklarna prövas igen i nästa varv.\n\n" +
+        "Plats frigörs när städjobbet tar bort oanvända val (prune-customizations) eller när produkterna får " +
+        "ett annat valnamn. Se docs/claude/49-valtaket.md.",
+    )
+    .catch((err) => console.error("[vevor-import] valtakslarmet gick inte:", err instanceof Error ? err.message : String(err)));
+  andring.valtakLarmAt = new Date(tid).toISOString();
 }
 
 /**

@@ -970,3 +970,54 @@ describe("VALUE_TRANSLATIONS — fäste-/stativ-familjen (Sångarbracket-inciden
     expect(residualEnglishTokens("Roble")).toEqual([]);
   });
 });
+
+describe("buildTranslatorFromBase — valnamn efter sort (förslag B, 2026-12-11)", () => {
+  it("☠️ Storlek med mått i flera led heter Mått, och valen följer med", () => {
+    const t = buildVariantTranslator([
+      { options: { Size: "120x60 cm" } },
+      { options: { Size: "140x70 cm" } },
+    ]);
+    expect(t.axisNames.get("Size")).toBe("Mått");
+    const ut = t.options({ Size: "120x60 cm" });
+    expect(Object.keys(ut)).toEqual(["Mått"]);
+    expect(t.axisKeyedMap({ Size: { "120x60 cm": "#bild" } })).toHaveProperty("Mått");
+  });
+
+  it("ett ensamt mått och klädstorlekar heter Storlek som förut", () => {
+    expect(buildVariantTranslator([{ options: { Size: "90 cm" } }, { options: { Size: "120 cm" } }]).axisNames.get("Size")).toBe(
+      "Storlek",
+    );
+    expect(buildVariantTranslator([{ options: { Size: "S" } }, { options: { Size: "M" } }]).axisNames.get("Size")).toBe("Storlek");
+  });
+
+  it("volymer och vikter får sortens namn", () => {
+    expect(buildVariantTranslator([{ options: { Size: "500ml" } }, { options: { Size: "1L" } }]).axisNames.get("Size")).toBe("Volym");
+    expect(buildVariantTranslator([{ options: { Size: "5kg" } }, { options: { Size: "10kg" } }]).axisNames.get("Size")).toBe("Vikt");
+  });
+
+  it("☠️ ett manuellt namn rörs inte", () => {
+    const t = buildTranslatorFromBase(
+      [{ options: { Size: "120x60 cm" } }, { options: { Size: "140x70 cm" } }],
+      translateValue,
+      translateAxisName,
+      undefined,
+      new Map([["Size", "Storlek"]]),
+    );
+    expect(t.axisNames.get("Size")).toBe("Storlek");
+  });
+
+  it("☠️ tar inte ett namn som en annan axel redan har", () => {
+    const t = buildTranslatorFromBase(
+      [
+        { options: { Size: "120x60 cm", Typ: "A" } },
+        { options: { Size: "140x70 cm", Typ: "B" } },
+      ],
+      translateValue,
+      translateAxisName,
+      undefined,
+      new Map([["Typ", "Mått"]]),
+    );
+    expect(t.axisNames.get("Size")).toBe("Storlek");
+    expect(t.axisNames.get("Typ")).toBe("Mått");
+  });
+});

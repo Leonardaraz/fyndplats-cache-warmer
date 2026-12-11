@@ -1,0 +1,173 @@
+## Wix delade vallistor: "Storlek" blev full (2026-12-11)
+
+VEVOR-importen nekades två gånger 2026-12-11 (04:00 och 04:10 UTC) med `400 Choices limit
+exceeded, more then 1000 choices per customization`. Wix sparar inte en produkts val på
+produkten. Varje option hör till en **delad lista över hela butiken** (en "customization"),
+och listan "Storlek" hade 999 av 1 000 val. En ny produkt med två storlekar som listan inte
+hade fick inte plats.
+
+☠️ Importen hade redan laddat upp produktens bilder när Wix sa nej, så varje nekat försök
+lämnade bilder i Media Manager utan produkt. Varan prövades igen nästa varv och lämnade nya.
+
+### Så fungerar listorna
+
+- En option som skickas med bara namn (`{ name: "Storlek", optionRenderType: "TEXT_CHOICES" }`)
+  hamnar i den befintliga listan med samma namn och render-typ. Wix lägger till de val som
+  saknas. Dokumenterat i Customizations API:s Sample Flows: "if an option with option.name
+  already exists, it will assign the existing option to the product".
+- En produkt kan också peka på en bestämd lista med listans id (`ConnectedOption.id`).
+- Taket är 1 000 val per lista (`WIX_MAX_CHOICES_PER_CUSTOMIZATION`). Det var 100 i juni 2026.
+- ☠️ Två listor kan inte heta likadant. Wix svarar `409 ALREADY_EXISTS` ("Unique constraint
+  violation" på name + customizationType + customizationRenderType). Provat mot live-butiken
+  2026-12-11 med en provlista som raderades direkt. En full "Storlek" kan alltså inte avlastas
+  av en andra "Storlek". "Färg" som text och "Färg" som färgrutor är två olika listor.
+- Ett val som en produkt använder går inte att ta bort (Wix nekar). Oanvända val går att ta bort
+  med `POST /stores/v3/customizations/{id}/remove-choices`.
+
+### Vad som mättes 2026-12-11
+
+Läsande, utom borttagningen nedan.
+
+- 305 listor. "Storlek" (text): 999 val, 411 produkter (Aosom 171, VEVOR 186 varav 110 utkast,
+  AliExpress 54). 913 val användes, 86 användes inte.
+- **"Storlek" är lagring för varje produkts egna mått.** 773 av de 913 använda valen hör till en
+  enda produkt, 98 till två, 31 till tre–fem och 11 till sex eller fler. 568 är flera mått
+  ("350 × 200 cm"), 256 ett mått ("75 mm"), resten tal med text, volym, vikt och klädstorlekar.
+  Varje ny produkt med storlekar tar alltså drygt två nya platser.
+- 14 par skiljer sig bara i formen: "×" mot "x", "Ø 60 cm" mot "Ø60 cm", "20m" mot "20 m".
+- Tillväxten ur veckorapporten: 203 (09-14), 296 (10-05), 427 (10-26), 850 (11-02, VEVOR-importen
+  +423 på en vecka), 921 (11-16), 987 (11-23), 999 (12-07). "Färg" (text) 293 → 522.
+- ☠️ **Larmet var blint.** Koden räknade med taket 100, så veckorapporten
+  (`customization-headroom.yml`) visade alla stora listor som fulla varje vecka från september,
+  och bara i en Actions-logg. När "Storlek" verkligen blev full märktes det inte.
+- Städjobbet (`prune-customizations.yml`) har bara gått som torrkörning (`PRUNE_DRY_RUN` saknas i
+  Vercel). 2026-12-10 hittade det 964 oanvända val i 135 listor, 86 av dem i "Storlek".
+- De 86 oanvända valen i "Storlek" togs bort 2026-12-11 09:53 UTC med Leonards ja: alla 411
+  produkter som använder listan lästes först, 913 använda val stod kvar och produktantalet var
+  oförändrat. "Storlek" har 87 lediga platser efter det.
+
+### Vad som byggdes
+
+- **Förkontrollen** (`lib/wix/valtak.ts`): `importProduct` räknar, när valen är klara men innan
+  bilderna laddas upp, hur många nya val produkten behöver i varje lista. Får den inte plats kastas
+  `ValtakFulltError` och ingen bild laddas upp. Ett val som redan finns tar ingen plats. Listorna
+  läses en gång per tio minuter, och en skapad produkt lägger sina nya val i minnet så att nästa
+  produkt räknar rätt. Går listorna inte att läsa skapas produkten som förut, utan kontroll.
+- **VEVOR-importen** räknar en sådan artikel i `valtak`, inte som fel, och flyttar markören. Annars
+  hade fem i rad stoppat körningen med markören före dem, och importen fastnat på samma artiklar.
+  Aosom-importen flyttar markören vid alla fel och behövde ingen ändring.
+- **Taket och larmet**: `WIX_MAX_CHOICES_PER_CUSTOMIZATION` 100 → 1 000, larmnivå
+  `WIX_VALTAK_LARM` 900. Veckorapporten mejlar ett larm till `OPS_ALERT_EMAIL` när en lista ligger
+  på eller över 900, med bara listnamn och antal. Sedan 2026-12-11 bara när det finns något nytt
+  (se "Måndagslarmet" nedan).
+- `WIX_MAX_CHOICES_PER_OPTION` (per produkt) står kvar på 100 med flit, fast Wix nu tar 1 000: en
+  överlastad AliExpress-axel hade annars fyllt en delad lista på en enda produkt.
+- Render-typen (text eller färgrutor) räknas på ett ställe, `lib/wix/option-render.ts`, för både
+  create-product och förkontrollen. Räknade de olika skulle kontrollen titta i fel lista.
+
+### Steg 2: namn efter vad valet är
+
+Två listor kan inte heta likadant, så en ny produkt får ett namn som säger vad valet är när varje
+värde är samma sort (`lib/import/valnamn.ts`):
+
+- mått i flera led ("120 × 60 cm", "Ø38 × 90 cm") → "Mått". 568 av de 913 använda valen i
+  "Storlek" var sådana.
+- volymer ("500 ml") → "Volym", vikter ("5 kg") → "Vikt", diametrar ("Ø 60 cm") → "Diameter".
+- ☠️ Ett ensamt mått ("75 mm"), klädstorlekar och blandade sorter heter "Storlek" som förut. Ett
+  ensamt mått kan vara en längd, en bredd eller en diameter, och ett fel namn är värre än ett vagt.
+- Ett namn som en annan axel på produkten redan har tas inte, och ett manuellt namn från
+  importverktyget rörs aldrig.
+
+Regeln körs på två ställen: i översättningen av axelnamn (`buildTranslatorFromBase`, för
+AliExpress) och när en VEVOR-familj byggs (`vevorFamiljeProdukt`). VEVOR:s axelnamn skickas som
+manuella namn och går förbi översättningen, därför behövs båda.
+
+- ☠️ En VEVOR-familj får bara ett namn som familjeregeln godkänner (`lib/vevor/axelklass.ts`), alltså
+  "Mått" och "Diameter". Sammanslagningen och familjeplanen (`lib/vevor/familjeregel-plan.ts`) läser
+  sidans axlar med Wix-namnet, och där är "Vikt" och "Volym" oklara. En sida med en sådan axel hade
+  inte gått att slå ihop med ett syskon (`familjeregeln_oklar`), och familjeplanen hade listat den
+  som gränsfall. Vikter och volymer heter därför "Storlek" på VEVOR-sidor. De återkommer på många
+  varor och fyller knappt listan. Hittat i granskningen 2026-12-11, innan någon sådan sida skapats.
+
+- Listorna fanns redan 2026-12-11: "Mått" 11 val, "Diameter" 4, "Volym" 30 och "Vikt" 4, av
+  1 000 var.
+- ☠️ Befintliga sidor rörs inte. Namnet sätts bara när en ny produkt skapas, och synken matchar
+  varianter på sparade kopplingar, inte på namn.
+- VEVOR-sammanslagningen får skapa axlarna "Mått" och "Diameter" (`NYA_AXLAR`). En sida som redan
+  har "Mått" behåller namnet, och givarens värde anges då under "Mått".
+- Aosom berörs inte: en Aosom-artikel importeras utan val, och storleksvalen läggs till av
+  Aosom-sammanslagningen, som fortfarande heter "Storlek".
+- Butiken klarar namnen utan ändring. Valen ritas som text (`lib/variant-lage.ts` känner igen
+  mått, volym, vikt och diameter). Google-flödet lägger ett okänt axelvärde i `g:size` när
+  storlek saknas. Den strukturerade datan behandlar "Mått" som "Längd": namnet står i variantens
+  namn och inte i `variesBy`.
+
+### Steg 3: larm samma dag och städjobbet utanför synkfönstren
+
+- **Larm samma dag.** VEVOR-importen mejlar `OPS_ALERT_EMAIL` när en körning hoppat över artiklar
+  för att en lista saknar plats, högst en gång per dygn (`valtakLarmAt` i importens tillstånd).
+  Mejlet har listans namn och antal, aldrig ett artikelnummer. Förut syntes det bara i timraden och
+  i måndagens veckorapport.
+- **Städjobbet stannar före varje skrivning** om Aosoms eller VEVOR:s synkfönster är öppet
+  (`lib/wix/synkfonster.ts`, `iVevorSynkfonster`), och resten tas nästa natt. Det gick 03:00 UTC,
+  tolv minuter före Aosoms fönster 03:12–03:29. Katalogsvepet tar runt fyra minuter, och GitHub
+  startar ofta schemat sent, så skrivningarna kunde hamna i fönstret. Nu står det på 04:58 UTC.
+- ☠️ **Klockslaget i schemat skyddar inte, vakten gör det.** GitHub startar schemat timmar sent:
+  de tio senaste städkörningarna (schemat 03:00 UTC) startade mellan 01:44 och 20:33 UTC, och
+  måndagsrapporten (schemat 06:00) mellan 12:42 och 18:58. Mätt 2026-12-11 i Actions-historiken.
+- **Städningen är påslagen sedan 2026-12-11** (Leonards ja). `PRUNE_DRY_RUN=false` sattes i motorns
+  Vercel-miljö (production) i samma veva som PR #972 mergades, så att första bygget med variabeln
+  också hade fönstervakten. ☠️ Koden före PR #972 skrev utan vakt. Städningen går en gång om dygnet
+  (schemat säger 04:58 UTC, men GitHub startar det ofta timmar sent). Den tar bara bort val som
+  ingen produkt använder, avbryter om produktläsningen inte blir komplett, och Wix nekar dessutom
+  val i bruk. Torrkörning igen: ta bort variabeln, eller sätt den till något annat än `false`, och
+  bygg om.
+- **VEVOR-sammanslagningen döper en ny axel efter sort**, som importen (`dopNyaAxlar`): "Storlek"
+  med mått i flera led blir "Mått", med en varning i planen. Bara till namn i `NYA_AXLAR`: "6 L"
+  heter "Storlek" och stoppas av familjeregeln som funktion. En sida som redan har "Mått" kräver
+  givarens värde under "Mått" (`saknar_varde_utkast:Mått`), så en andra storleksaxel kan inte
+  skapas av misstag.
+- Kontrollerat 2026-12-11: båda sammanslagningarna nekas utan skada när en lista är full. Inga nya
+  bilder laddas upp, ingenting skrivs, och en tillagd bildlista rullas tillbaka. Aosom-
+  sammanslagningen godtar bara Aosom-sidor och nekar en sida med en axel utanför "Färg" och
+  "Storlek" (`annan_axel`).
+
+### Måndagslarmet: bara när det finns något nytt
+
+Veckorapporten mejlade varje gång en lista låg på 900 eller mer. "Storlek" har 913 val som används,
+och städningen tar bara bort oanvända val, så samma mejl hade kommit varje vecka på obestämd tid.
+Ett larm som upprepas utan något nytt slutar man läsa (`03-tom-cron-tugga-tyst.md`). Sedan
+2026-12-11 (Leonards ja) mejlar den bara när en lista (`lib/wix/headroom-larm.ts`):
+
+- når 900 (första gången, eller igen efter att ha legat under),
+- har fått minst 10 val till sedan förra larmet (`HEADROOM_LARM_STEG`), eller
+- är full. Då kommer mejlet varje gång, för då hoppas produkter över.
+
+Annars står läget bara i rapportens logg. Fyra saker att inte ta bort:
+
+- ☠️ Läget flyttas bara av ett mejl som gick iväg. Ett mejl som inte gick (fel, eller
+  `OPS_ALERT_EMAIL` saknas) försöks igen nästa gång.
+- ☠️ Går läget inte att läsa larmas varje lista på 900 eller mer, som första gången. Hellre ett
+  mejl för mycket än ett larm som uteblir. En gissning skrivs aldrig över raden.
+- En lista som sjunker under 900 glöms, så att den larmar när den når dit igen.
+- Läget är raden `vallistor` i `FyndplatsSyncMarkor`, bredvid synkernas markörer, med listans namn,
+  render-typ och antal vid förra larmet. En egen kollektion hade krävt ett steg i Wix för en rad.
+  Raden rör ingen produkt och skrivs utan hänsyn till synkfönstren, som synkernas egna markörer.
+
+Rutten svarar med `larmade`: vilka listor som larmades och varför (`forsta`, `vaxt`, `full`).
+
+### Vad som återstår
+
+- **Butiken kan lära sig namnen.** `googleAttr` i Google-flödet och `variesBy` i den strukturerade
+  datan kan räkna "Mått", "Diameter", "Volym" och "Vikt" som storlek. Inte nödvändigt: för en
+  produkt med en axel blir flödet detsamma. Inte byggt.
+- **Samma form på måtten.** Ett nytt mått som bara skiljer sig i formen från ett befintligt val
+  borde återanvända det valet. Liten vinst: 14 par av 913 val. Inte byggt.
+- **Aosom-sammanslagningen döper alla storleksaxlar till "Storlek"** (`AXLAR`), också mått i flera
+  led, och är nu den största källan till nya val i "Storlek". Att låta den använda "Mått" kräver
+  omskrivning på 19 ställen i en modul som skriver direkt till publicerade sidor, och namnet syns
+  för kunden där. Sammanslagningarna går inte heller genom förkontrollen, men de nekas utan skada
+  när listan är full (steg 3). Inte ändrat, kräver Leonards besked.
+- **Två körningar samtidigt.** Minnet av listorna finns per funktion. Tar en VEVOR- och en
+  Aosom-körning den sista platsen i samma lista samtidigt, nekar Wix den ena efter bilderna, som
+  förut. Ovanligt, och inte ändrat.

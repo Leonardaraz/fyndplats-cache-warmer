@@ -66,6 +66,10 @@ vi.mock("../wix/media", () => ({
 
 vi.mock("../audit", () => ({ audit: vi.fn(async () => undefined) }));
 
+// Valtakskontrollen (lib/wix/valtak.ts) läser Wix delade vallistor; här släpper den
+// igenom allt. Själva kontrollen provas i pipeline-valtak.test.ts och valtak.test.ts.
+vi.mock("../wix/valtak", () => ({ forkontrolleraValtak: vi.fn(async () => undefined), noteraSkapadeVal: vi.fn() }));
+
 import { importProduct } from "./pipeline";
 
 const RULES: PricingRules = {

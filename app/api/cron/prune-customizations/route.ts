@@ -2,7 +2,7 @@
 //
 // Auto-prune (Fas 3): städar SKRÄP ur butikens delade variant-listor — tomma customizations
 // (0 val) + föräldralösa val (val som INGEN produkt använder). Håller listorna lean så de
-// inte kryper mot Wix:s 100-vals-tak. Rör ALDRIG val i bruk (Wix nekar dessutom).
+// inte kryper mot Wix tak på 1 000 val per lista. Rör ALDRIG val i bruk (Wix nekar dessutom).
 //
 // SÄKERHET:
 //   • DRY-RUN DEFAULT PÅ. Muterar bara om PRUNE_DRY_RUN === "false" är satt i miljön.
@@ -11,6 +11,7 @@
 //     (queryProductChoiceUsage kastar hellre än returnerar ofullständigt → routen 500:ar, ingen prune).
 //   • Dolda/utkast-produkter räknas som användning.
 //   • Wix backstop: remove-choices nekar val i bruk, delete nekar tilldelad customization.
+//   • Ingen skrivning inne i Aosoms eller VEVOR:s synkfönster (synkfonsterSkal nedan).
 //
 // Triggas av GitHub Actions (.github/workflows/prune-customizations.yml), samma external-cron-
 // mönster som /api/aliexpress/refresh. Auth: `Authorization: Bearer <CRON_SECRET>`.
@@ -23,6 +24,8 @@ import {
   planCustomizationPrune,
   executePrune,
 } from "@/lib/wix/prune-customizations";
+import { iSynkfonster } from "@/lib/wix/synkfonster";
+import { iVevorSynkfonster } from "@/lib/vevor/sammanslagning";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -31,6 +34,17 @@ export const dynamic = "force-dynamic";
 // en sekund per sida om 100 produkter, och de lyckade körningarna tog 59–66
 // sekunder. Efter VEVOR-importen är katalogen ~220 sidor.
 export const maxDuration = 300;
+
+/**
+ * ☠️ Ingen skrivning inne i Aosoms eller VEVOR:s synkfönster (lib/wix/synkfonster.ts): städningen
+ * skriver i stora mängder och hade tagit Wix tempo från synken. Frågas före varje skrivning, så en
+ * försenad körning stannar när ett fönster öppnar, och resten tas nästa natt.
+ */
+function synkfonsterSkal(nu: Date): string | null {
+  if (iSynkfonster(nu)) return "Aosoms synkfönster är öppet";
+  if (iVevorSynkfonster(nu)) return "VEVOR:s synkfönster är öppet";
+  return null;
+}
 
 function isAuthorized(req: NextRequest): boolean {
   const expected = process.env.CRON_SECRET;
@@ -70,7 +84,10 @@ export async function POST(req: NextRequest) {
       console.log(`[wix-prune] tomma hinkar: ${plan.emptyToDelete.map((e) => `"${e.name}"`).join(", ")}.`);
     }
 
-    const result = await executePrune(plan, { dryRun });
+    const result = await executePrune(plan, { dryRun, avbryt: () => synkfonsterSkal(new Date()) });
+    if (result.stoppad) {
+      console.warn(`[wix-prune] avbruten före en skrivning: ${result.stoppad}. Resten tas nästa körning.`);
+    }
     if (result.failures.length) {
       console.warn(`[wix-prune] ${result.failures.length} fel: ${result.failures.slice(0, 5).join(" | ")}`);
     }

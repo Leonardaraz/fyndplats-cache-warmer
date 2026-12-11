@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   NYA_AXLAR,
+  dopNyaAxlar,
   etikett,
   fordelaBilder,
   funktionSomSkiljer,
@@ -275,8 +276,8 @@ describe("VEVOR-sammanslagning — rena delar", () => {
     expect(iVevorSynkfonster(new Date("2026-11-07T10:58:00Z"))).toBe(false);
   });
 
-  it("de nya axlarna är familjeregelns tillåtna: färg, mönster, storlek, längd och förpackning", () => {
-    expect([...NYA_AXLAR]).toEqual(["Färg", "Mönster", "Storlek", "Längd", "Förpackning"]);
+  it("de nya axlarna är familjeregelns tillåtna: färg, mönster, storlek (också mått och diameter), längd och förpackning", () => {
+    expect([...NYA_AXLAR]).toEqual(["Färg", "Mönster", "Storlek", "Mått", "Diameter", "Längd", "Förpackning"]);
   });
 
   it("etiketten följer axlarnas ordning, som importens `kopt`", () => {
@@ -669,5 +670,37 @@ describe("VEVOR-sammanslagning — skrivningen", () => {
     expect(om.rader[0].toPath).toMatch(/^\/produkt\/fristaende-hundgrind\?variant=var-ny-1$/);
     // 301:an skrivs före avpubliceringen.
     expect(w.logg.findIndex((x) => x.startsWith("omdirigering"))).toBeLessThan(w.logg.findIndex((x) => x.startsWith("synlighet")));
+  });
+});
+
+describe("VEVOR-sammanslagning — namn efter sort på nya axlar (2026-12-11)", () => {
+  it("☠️ en ny axel Storlek med mått i flera led heter Mått, också på sidans värde, och ordningen står kvar", () => {
+    const d = dopNyaAxlar({ Storlek: "120 × 60 cm", Färg: "Grå" }, { Storlek: "100 × 50 cm", Färg: "Svart" }, []);
+    expect(d.utkast).toEqual({ Mått: "120 × 60 cm", Färg: "Grå" });
+    expect(Object.keys(d.utkast)).toEqual(["Mått", "Färg"]);
+    expect(d.behall).toEqual({ Mått: "100 × 50 cm", Färg: "Svart" });
+    expect(d.omdopta).toEqual([["Storlek", "Mått"]]);
+  });
+
+  it("☠️ en axel som sidan redan har behåller sitt namn", () => {
+    const d = dopNyaAxlar({ Storlek: "120 × 60 cm" }, {}, ["Storlek"]);
+    expect(d.utkast).toEqual({ Storlek: "120 × 60 cm" });
+    expect(d.omdopta).toEqual([]);
+  });
+
+  it("ett ensamt mått heter Storlek, och ett namn som redan finns tas inte", () => {
+    expect(dopNyaAxlar({ Storlek: "813 mm" }, { Storlek: "753 mm" }, []).omdopta).toEqual([]);
+    expect(dopNyaAxlar({ Storlek: "120 × 60 cm" }, { Storlek: "100 × 50 cm" }, ["Mått"]).omdopta).toEqual([]);
+  });
+
+  it("☠️ inte till ett namn som en ny axel inte får ha: 6 L heter Storlek och familjeregeln säger funktion", () => {
+    expect(dopNyaAxlar({ Storlek: "6 L" }, { Storlek: "3 L" }, []).omdopta).toEqual([]);
+  });
+
+  it("planen visar den nya axeln som Mått och säger det i en varning", async () => {
+    const { deps } = miljo();
+    const svar = await korVevorSammanslagning({ ...PAR, varden: { Storlek: "120 × 60 cm" }, vardenBehall: { Storlek: "100 × 50 cm" } }, deps);
+    expect(svar.plan).toMatchObject({ axlar: ["Mått"], nyaAxlar: ["Mått"], familjeregel: { Mått: "storlek" } });
+    expect(svar.plan?.varningar.some((v) => v.includes('heter "Mått" i Wix'))).toBe(true);
   });
 });

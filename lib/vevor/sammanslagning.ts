@@ -25,7 +25,7 @@
 //   - Sidan vi behåller får vara ett OPOLERAT UTKAST: två syskonutkast slås ihop
 //     till ett, och poleringen skriver sedan sidan som en sammanslagen sida
 //     (`sammanslagna.tsv`). En publicerad sida går också.
-//   - Axlarna heter Färg, Mönster, Storlek, Längd eller Förpackning när de är nya. En
+//   - Axlarna heter Färg, Mönster, Storlek, Mått, Diameter, Längd eller Förpackning när de är nya. En
 //     familj som importen byggde behåller sina egna axelnamn ("Kvantitet").
 //   - Bilderna känns igen på sitt INNEHÅLL (Wix `hash`): VEVOR lägger samma foto
 //     under olika adresser för varje artikel (lib/vevor/bildinnehall.ts). Ett
@@ -57,6 +57,7 @@ import { refreshVariantMedia, variantbildSteg } from "../wix/variant-media";
 import { iSynkfonster } from "../wix/synkfonster";
 import { ordnaEfterStorlek } from "../wix/val-ordning";
 import { SKU_MAX } from "../import/sku";
+import { valnamnEfterSort } from "../import/valnamn";
 import { artikelUtanPrefix, artikelbild, artiklarPaRaden } from "../aosom/artiklar";
 import { pensioneraDubblett } from "../aosom/remap";
 import { WIX_BILDTAK } from "../aosom/fargbilder";
@@ -75,7 +76,10 @@ type Obj = Record<string, unknown>;
 type MappningsVariant = ProductMappingRecord["variants"][number];
 
 /** Axlarna en sida kan FÅ här, i den ordning en ny sida får dem. */
-export const NYA_AXLAR = ["Färg", "Mönster", "Storlek", "Längd", "Förpackning"] as const;
+// "Mått" och "Diameter" (2026-12-11) är storleksaxlar i familjeregeln (lib/vevor/axelklass.ts)
+// och samma namn som importen ger mått i flera led och diametrar (lib/import/valnamn.ts):
+// Wix delade lista "Storlek" blev full 2026-12-11 (docs/claude/49-valtaket.md).
+export const NYA_AXLAR = ["Färg", "Mönster", "Storlek", "Mått", "Diameter", "Längd", "Förpackning"] as const;
 
 /** Ett värde per axel: en variants plats bland valen. */
 export type Koordinat = Record<string, string>;
@@ -367,6 +371,34 @@ function giltigtVarde(axel: string, v: string, farg: boolean): boolean {
   return /^[0-9A-Za-zÅÄÖåäöÉéØø][0-9A-Za-zÅÄÖåäöÉéØø ×x,./–-]*$/.test(v) && redigera(v) === v && !!axel;
 }
 
+/**
+ * Namn efter sort på de axlar sidan FÅR (lib/import/valnamn.ts): "Storlek" med
+ * mått i flera led blir "Mått", som när importen bygger en familj. Bara till ett
+ * namn i `NYA_AXLAR`. Sidans egna axlar (`fore`) rörs inte, och ett namn som
+ * redan finns tas inte. Ordningen mellan axlarna behålls.
+ */
+export function dopNyaAxlar(
+  utkast: Koordinat,
+  behall: Koordinat,
+  fore: readonly string[],
+): { utkast: Koordinat; behall: Koordinat; omdopta: [string, string][] } {
+  const tagna = new Set([...fore, ...Object.keys(utkast), ...Object.keys(behall)]);
+  const namn = new Map<string, string>();
+  const omdopta: [string, string][] = [];
+  for (const a of Object.keys(utkast)) {
+    if (fore.includes(a)) continue;
+    const nytt = valnamnEfterSort(a, [utkast[a], behall[a] ?? ""].filter(Boolean));
+    // Bara till ett namn som en ny axel får ha. "6 L" heter Storlek och stoppas av
+    // familjeregeln som funktion, med det beskedet, i stället för att bli "Volym".
+    if (nytt === a || tagna.has(nytt) || !(NYA_AXLAR as readonly string[]).includes(nytt)) continue;
+    namn.set(a, nytt);
+    tagna.add(nytt);
+    omdopta.push([a, nytt]);
+  }
+  const dop = (k: Koordinat): Koordinat => Object.fromEntries(Object.entries(k).map(([a, v]) => [namn.get(a) ?? a, v]));
+  return { utkast: dop(utkast), behall: dop(behall), omdopta };
+}
+
 /** "Storlek 120 cm, Färg Grå" — för steg, audit och loggrader. */
 export function beskrivVal(val: Koordinat, axlar?: string[]): string {
   const ordning = axlar ?? Object.keys(val);
@@ -568,8 +600,8 @@ export function planeraVevorSammanslagning(
     if (!hinder.includes(h)) hinder.push(h);
   };
   const varningar: string[] = [];
-  const givetUtkast = rensa(input.varden);
-  const givetBehall = rensa(input.vardenBehall);
+  const givetUtkastRa = rensa(input.varden);
+  const givetBehallRa = rensa(input.vardenBehall);
 
   const pmV = l.pm?.variants ?? [];
   const a1 = l.pm ? artikelUtanPrefix(l.pm, VEVOR_ID_PREFIX) : "";
@@ -595,6 +627,15 @@ export function planeraVevorSammanslagning(
     return i < 0 ? 100 + nycklar.indexOf(a) : i;
   };
   const fore = [...nycklar].sort((a, b) => plats(a) - plats(b));
+  // ☠️ En NY axel får namn efter sort, som i importen (lib/import/valnamn.ts,
+  // docs/claude/49-valtaket.md): "Storlek" med mått i flera led blir "Mått". Sidans
+  // befintliga axlar behåller sina namn.
+  const nyaNamn = dopNyaAxlar(givetUtkastRa, givetBehallRa, fore);
+  const givetUtkast = nyaNamn.utkast;
+  const givetBehall = nyaNamn.behall;
+  for (const [fran, till] of nyaNamn.omdopta) {
+    varningar.push(`den nya axeln heter "${till}" i Wix, inte "${fran}": varje värde är samma sort (lib/import/valnamn.ts)`);
+  }
   const nyaAxlar = Object.keys(givetUtkast).filter((a) => !fore.some((f) => f === a));
   const axlar = [...fore, ...nyaAxlar];
 
