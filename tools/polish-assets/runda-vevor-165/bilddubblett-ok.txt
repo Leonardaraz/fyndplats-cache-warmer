@@ -1,0 +1,2 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+96a6021e 4 5 position 4 visar bordsskivan utan föremål, position 5 visar samma vinkel med blommor och en flaska på bordet
