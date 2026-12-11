@@ -62,7 +62,7 @@ import type { AliExpressProduct } from "@/lib/import/types";
 import type { Avlasning, Sidrad } from "./lager";
 import { medlemshinder, specifikation, kostnadUsd, vevorProdukt, type Prisunderlag } from "./to-product";
 import { BILDER_PER_PRODUKT, type Bildval } from "./bilder";
-import { arFunktionsrad, familjensKlass } from "./axelklass";
+import { TILLATNA, arFunktionsrad, axelklass, familjensKlass } from "./axelklass";
 import { radHarModellnummer } from "@/lib/polish/modellnummer";
 import { valnamnFor } from "@/lib/import/valnamn";
 
@@ -394,7 +394,16 @@ export function vevorFamiljeProdukt(
   // VEVOR:s "Storlek" med bara mått i flera led heter "Mått" i Wix, så att den
   // delade listan "Storlek" inte fylls igen. Namnen skickas som manuella namn
   // nedan och går förbi översättningens egen omdöpning, därför görs den här.
-  const valnamn = valnamnFor(f.axlar, (k) => vardenPerMedlem.map((v) => v[k] ?? ""));
+  // ☠️ Bara ett namn som familjeregeln godkänner. Sammanslagningen
+  // (lib/vevor/sammanslagning.ts) och familjeplanen (lib/vevor/familjeregel-plan.ts)
+  // läser sidans axlar med Wix-namnet. "Mått" och "Diameter" är storlek där.
+  // "Vikt" och "Volym" är oklara och hade stoppat sidan, så de axlarna heter
+  // Storlek. Vikter och volymer återkommer på många varor och fyller knappt listan.
+  const valnamn = valnamnFor(
+    f.axlar,
+    (k) => vardenPerMedlem.map((v) => v[k] ?? ""),
+    (namn, varden) => TILLATNA.has(axelklass(namn, varden)),
+  );
   const iWix = (k: string) => valnamn.get(k) ?? k;
   const varianter = f.medlemmar.map((m, i) => {
     const v = vardenPerMedlem[i];

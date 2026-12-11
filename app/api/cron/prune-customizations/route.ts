@@ -2,7 +2,7 @@
 //
 // Auto-prune (Fas 3): städar SKRÄP ur butikens delade variant-listor — tomma customizations
 // (0 val) + föräldralösa val (val som INGEN produkt använder). Håller listorna lean så de
-// inte kryper mot Wix:s 100-vals-tak. Rör ALDRIG val i bruk (Wix nekar dessutom).
+// inte kryper mot Wix tak på 1 000 val per lista. Rör ALDRIG val i bruk (Wix nekar dessutom).
 //
 // SÄKERHET:
 //   • DRY-RUN DEFAULT PÅ. Muterar bara om PRUNE_DRY_RUN === "false" är satt i miljön.

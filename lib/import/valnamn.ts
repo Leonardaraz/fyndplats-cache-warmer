@@ -77,16 +77,20 @@ export function valnamnEfterSort(namn: string, varden: readonly string[]): strin
 /**
  * Namnet per axel på en produkt. Ett sortnamn som en annan axel redan bär, eller
  * som en tidigare axel fick, tas inte (egenskap 3): axeln heter då som förut.
+ * `far` svarar på om axeln får heta det nya namnet med sina värden. Svarar den
+ * nej heter axeln som förut (VEVOR: familjeregeln, lib/vevor/familj.ts).
  */
 export function valnamnFor(
   axlar: readonly string[],
   vardenFor: (axel: string) => readonly string[],
+  far: (namn: string, varden: readonly string[]) => boolean = () => true,
 ): Map<string, string> {
   const ut = new Map<string, string>();
   const tagna = new Set(axlar);
   for (const axel of axlar) {
-    const nytt = valnamnEfterSort(axel, vardenFor(axel));
-    if (nytt !== axel && !tagna.has(nytt)) {
+    const varden = vardenFor(axel);
+    const nytt = valnamnEfterSort(axel, varden);
+    if (nytt !== axel && !tagna.has(nytt) && far(nytt, varden)) {
       ut.set(axel, nytt);
       tagna.add(nytt);
     } else {

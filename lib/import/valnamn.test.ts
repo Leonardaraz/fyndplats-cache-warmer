@@ -96,4 +96,17 @@ describe("valnamnFor", () => {
     expect(m.get("Storlek")).toBe("Storlek");
     expect(m.get("Mått")).toBe("Mått");
   });
+
+  it("☠️ ett namn som regeln nekar tas inte: axeln heter som förut (VEVOR: familjeregeln)", () => {
+    const vikter = () => ["5 kg", "10 kg"];
+    expect(valnamnFor(["Storlek"], vikter).get("Storlek")).toBe("Vikt");
+    const fraga: Array<[string, readonly string[]]> = [];
+    const m = valnamnFor(["Storlek"], vikter, (namn, v) => {
+      fraga.push([namn, v]);
+      return namn !== "Vikt";
+    });
+    expect(m.get("Storlek")).toBe("Storlek");
+    // Regeln får det nya namnet och axelns egna värden.
+    expect(fraga).toEqual([["Vikt", ["5 kg", "10 kg"]]]);
+  });
 });

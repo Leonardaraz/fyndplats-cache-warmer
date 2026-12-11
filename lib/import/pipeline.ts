@@ -257,7 +257,7 @@ export function makeSku(supplierProductId: string, supplierVariantId: string): s
  * Tidigare skapades de dolda (visible:false) "för komplett variantuppsättning",
  * men de saknar leverantörsmappning (kan aldrig fulfillas om de slås på), räknas
  * mot Wix hårda gränser (≤100 val/option, ≤1000 varianter) och fyller butikens
- * DELADE customization-listor mot 100-taket (se lib/wix/customization-identity.ts)
+ * DELADE customization-listor mot taket på 1 000 val (lib/wix/limits.ts)
  * — ren dödvikt. Legacy-beteendet återställs med IMPORT_KEEP_DESELECTED_VARIANTS=true.
  */
 export function keepDeselectedVariants(): boolean {
@@ -654,7 +654,7 @@ export async function importProduct(
   // är ingen variant → plocka ut dem som SPEC-rader i stället för döda 1-vals-rullistor.
   // prunedVariants matar options/cap/wixVariants (rena produktsidor); constantAxisSpecs
   // fogas in i spec-fliken nedan. Premium + hindrar att fasta mått fyller den delade
-  // "Storlek"-listan mot Wix 100-vals-taket. Se lib/import/constant-axes.ts.
+  // "Storlek"-listan mot Wix tak på 1 000 val. Se lib/import/constant-axes.ts.
   // Körs EFTER urval + trim (2026-07-02): en axel som blir enväljare av att kunden
   // bockade av resten kollapsar då också till spec — ingen död väljare på PDP:n.
   // (Fixar även en vilande bugg: trim-demoteringen nådde aldrig prunedVariants-

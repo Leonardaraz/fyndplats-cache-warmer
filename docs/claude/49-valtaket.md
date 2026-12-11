@@ -81,6 +81,13 @@ Regeln körs på två ställen: i översättningen av axelnamn (`buildTranslator
 AliExpress) och när en VEVOR-familj byggs (`vevorFamiljeProdukt`). VEVOR:s axelnamn skickas som
 manuella namn och går förbi översättningen, därför behövs båda.
 
+- ☠️ En VEVOR-familj får bara ett namn som familjeregeln godkänner (`lib/vevor/axelklass.ts`), alltså
+  "Mått" och "Diameter". Sammanslagningen och familjeplanen (`lib/vevor/familjeregel-plan.ts`) läser
+  sidans axlar med Wix-namnet, och där är "Vikt" och "Volym" oklara. En sida med en sådan axel hade
+  inte gått att slå ihop med ett syskon (`familjeregeln_oklar`), och familjeplanen hade listat den
+  som gränsfall. Vikter och volymer heter därför "Storlek" på VEVOR-sidor. De återkommer på många
+  varor och fyller knappt listan. Hittat i granskningen 2026-12-11, innan någon sådan sida skapats.
+
 - Listorna fanns redan 2026-12-11: "Mått" 11 val, "Diameter" 4, "Volym" 30 och "Vikt" 4, av
   1 000 var.
 - ☠️ Befintliga sidor rörs inte. Namnet sätts bara när en ny produkt skapas, och synken matchar

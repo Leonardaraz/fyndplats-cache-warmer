@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { WIX_MAX_BILDER_PER_PRODUKT, WIX_MAX_OPTIONS_PER_PRODUCT, WIX_MAX_VALNAMN } from "@/lib/wix/limits";
 import { valjVevorBilder } from "./bilder";
+import { TILLATNA, axelklass } from "./axelklass";
 import type { Avlasning } from "./lager";
 import {
   arPaVag,
@@ -496,5 +497,36 @@ describe("vevorFamiljeProdukt — valnamn efter sort (förslag B, 2026-12-11)", 
     const p = produkt("90 cm", "120 cm");
     expect(p.variants.map((v) => Object.keys(v.options))).toEqual([["Storlek"], ["Storlek"]]);
     expect(p.axisNameOverrides).toEqual({ Storlek: "Storlek" });
+  });
+
+  it("☠️ en vikt heter Storlek: familjeregeln kallar Vikt oklar, och sammanslagningen hade stoppat sidan", () => {
+    expect(axelklass("Vikt", ["5 kg", "10 kg"])).toBe("oklar");
+    const p = produkt("5 kg", "10 kg");
+    expect(p.variants.map((v) => Object.keys(v.options))).toEqual([["Storlek"], ["Storlek"]]);
+    expect(p.axisNameOverrides).toEqual({ Storlek: "Storlek" });
+  });
+
+  it("en diameter heter Diameter", () => {
+    const p = produkt("Ø 60 cm", "Ø 80 cm");
+    expect(p.variants.map((v) => Object.keys(v.options))).toEqual([["Diameter"], ["Diameter"]]);
+    expect(p.axisNameOverrides).toEqual({ Diameter: "Diameter" });
+  });
+
+  it("☠️ varje namn importen ger klarar familjeregeln med sina värden", () => {
+    const par: Array<[string, string]> = [
+      ["120 x 60 cm", "140 x 70 cm"],
+      ["90 cm", "120 cm"],
+      ["5 kg", "10 kg"],
+      ["500 g", "750 g"],
+      ["Ø 60 cm", "Ø 80 cm"],
+      ["S (120 × 60 cm)", "M (140 × 70 cm)"],
+    ];
+    for (const [v1, v2] of par) {
+      const p = produkt(v1, v2);
+      for (const namn of Object.keys(p.axisNameOverrides ?? {})) {
+        const varden = p.variants.map((v) => v.options[namn] ?? "");
+        expect(TILLATNA.has(axelklass(namn, varden)), `${namn}: ${varden.join(", ")}`).toBe(true);
+      }
+    }
   });
 });
