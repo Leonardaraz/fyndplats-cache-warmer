@@ -115,6 +115,13 @@ manuella namn och går förbi översättningen, därför behövs båda.
 - ☠️ **Klockslaget i schemat skyddar inte, vakten gör det.** GitHub startar schemat timmar sent:
   de tio senaste städkörningarna (schemat 03:00 UTC) startade mellan 01:44 och 20:33 UTC, och
   måndagsrapporten (schemat 06:00) mellan 12:42 och 18:58. Mätt 2026-12-11 i Actions-historiken.
+- **Städningen är påslagen sedan 2026-12-11** (Leonards ja). `PRUNE_DRY_RUN=false` sattes i motorns
+  Vercel-miljö (production) i samma veva som PR #972 mergades, så att första bygget med variabeln
+  också hade fönstervakten. ☠️ Koden före PR #972 skrev utan vakt. Städningen går en gång om dygnet
+  (schemat säger 04:58 UTC, men GitHub startar det ofta timmar sent). Den tar bara bort val som
+  ingen produkt använder, avbryter om produktläsningen inte blir komplett, och Wix nekar dessutom
+  val i bruk. Torrkörning igen: ta bort variabeln, eller sätt den till något annat än `false`, och
+  bygg om.
 - **VEVOR-sammanslagningen döper en ny axel efter sort**, som importen (`dopNyaAxlar`): "Storlek"
   med mått i flera led blir "Mått", med en varning i planen. Bara till namn i `NYA_AXLAR`: "6 L"
   heter "Storlek" och stoppas av familjeregeln som funktion. En sida som redan har "Mått" kräver
@@ -151,10 +158,6 @@ Rutten svarar med `larmade`: vilka listor som larmades och varför (`forsta`, `v
 
 ### Vad som återstår
 
-- **Städningen på riktigt.** `PRUNE_DRY_RUN=false` i motorns Vercel-miljö slår på
-  `prune-customizations` en gång om dygnet (schemat säger 04:58 UTC, men GitHub startar det ofta timmar sent). Den tar bara bort val som ingen produkt använder,
-  avbryter om produktläsningen inte blir komplett, skriver aldrig i ett synkfönster, och Wix nekar
-  dessutom val i bruk. Gäller från nästa bygge. Kräver Leonards ja.
 - **Butiken kan lära sig namnen.** `googleAttr` i Google-flödet och `variesBy` i den strukturerade
   datan kan räkna "Mått", "Diameter", "Volym" och "Vikt" som storlek. Inte nödvändigt: för en
   produkt med en axel blir flödet detsamma. Inte byggt.
