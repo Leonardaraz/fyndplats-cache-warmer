@@ -126,7 +126,7 @@ export interface VevorSammanslagningInput {
 }
 
 /** Det ur VEVOR-avläsningen sammanslagningen läser. */
-export type VevorAvlasning = Pick<Avlasning, "sku" | "status" | "saldo" | "borta" | "levererasTillSe" | "spec">;
+export type VevorAvlasning = Pick<Avlasning, "sku" | "status" | "saldo" | "borta" | "levererasTillSe" | "spec" | "utgatt">;
 
 export interface VevorSammanslagningDeps {
   wix: WixAnrop;
@@ -746,6 +746,8 @@ export function planeraVevorSammanslagning(
   if (!avlD) hindra("utkast_saknar_avlasning");
   else {
     if (avlD.borta || avlD.status === "borta") hindra("utkast_borta_hos_vevor");
+    // En utgången givare blir en variant som aldrig går att köpa (2026-12-10).
+    else if (avlD.utgatt) hindra("utkast_utgangen_hos_vevor");
     else if (avlD.status === "ej_levererbar" || avlD.levererasTillSe === false) hindra("utkast_levereras_inte_till_sverige");
     else if (avlD.status === "slut") varningar.push("givaren är slutsåld hos VEVOR just nu — varianten syns som slut tills synken ser lager");
   }

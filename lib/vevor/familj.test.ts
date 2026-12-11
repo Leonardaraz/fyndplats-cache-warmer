@@ -62,6 +62,13 @@ describe("byggFamilj", () => {
     expect(f.typ === "familj" && f.medlemmar.map((m) => m.saldo)).toEqual([12, 0]);
   });
 
+  it("☠️ ett utgånget syskon följer inte med: det kommer inte tillbaka (2026-12-10)", () => {
+    const utgangen = { ...a3, utgatt: true as const };
+    const f = byggFamilj(a1, lasta(a2, utgangen), NU, ledig);
+    expect(f.typ === "familj" && f.medlemmar.map((m) => m.sku)).toEqual([sku(1), sku(2)]);
+    expect(byggFamilj(a1, lasta(utgangen), NU, ledig)).toEqual({ typ: "ensam" });
+  });
+
   it("utan syskon, eller utan deras avläsningar, är artikeln ensam", () => {
     expect(byggFamilj(artikel(1, [["Färg", "Svart"]], { syskon: [] }), new Map(), NU, ledig)).toEqual({ typ: "ensam" });
     expect(byggFamilj(a1, new Map(), NU, ledig)).toEqual({ typ: "ensam" });

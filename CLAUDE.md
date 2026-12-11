@@ -193,6 +193,7 @@ underrubrik.
 - `07-vevor-steg-2-lasaren.md`: VEVOR: steg 2, läsaren av produktsidorna (2026-10-29)
   - ☠️ VEVOR visar två sidmallar, och läsaren kände bara den ena (2026-10-30)
   - Familjens specifikation per variant (2026-10-30)
+  - ☠️ En utgången vara (`Discontinued`) är slut, inte okänd (2026-12-10)
 - `08-vevor-steg-4-importen.md`: VEVOR: steg 4, importen som osynliga utkast (2026-10-29)
 - `09-vevor-steg-5-synken.md`: VEVOR: steg 5, synken (2026-10-29)
   - Katalogtaken

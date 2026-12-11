@@ -41,7 +41,9 @@ Sju egenskaper som inte ska tas bort:
    varianternas artiklar genom `vevorArtiklar` på mappningen (`$hasSome`,
    uppmätt mot skarpa Wix 2026-10-29).
 4. **Ett syskon som är slut följer med med saldo 0**, så att det inte blir en
-   egen produkt när det kommer tillbaka.
+   egen produkt när det kommer tillbaka. ☠️ Ett utgånget syskon (`utgatt`,
+   VEVOR:s `Discontinued`) följer inte med: det kommer inte tillbaka
+   (2026-12-10, steg 2-avsnittet om utgångna varor).
 5. ☠️ **Ett syskon utan betyg gör att hela familjen väntar**, och så gör ett
    syskon som inte lästs alls men står i läsarens kö (`arPaVag`, sedan
    2026-10-30, Leonard: *"Gör det som blir proffsigast och effektivare"*).

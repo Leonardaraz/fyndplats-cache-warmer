@@ -406,6 +406,7 @@ describe("VEVOR-sammanslagning — planen", () => {
     ["artikeln_upptagen", { mappningar: [mappning("XQSIDA1", "sida"), mappning("XQGIV7", "utkast"), mappning("XQANNAN", "annan", { vevorArtiklar: ["vevor:XQANNAN", "vevor:XQGIV7"] })] }],
     ["utkast_saknar_avlasning", { avlasningar: [avlasning("XQSIDA1")] }],
     ["utkast_borta_hos_vevor", { avlasningar: [avlasning("XQSIDA1"), avlasning("XQGIV7", { borta: true, status: "borta" })] }],
+    ["utkast_utgangen_hos_vevor", { avlasningar: [avlasning("XQSIDA1"), avlasning("XQGIV7", { status: "slut", saldo: 0, utgatt: true })] }],
     ["utkast_levereras_inte_till_sverige", { avlasningar: [avlasning("XQSIDA1"), avlasning("XQGIV7", { levererasTillSe: false })] }],
     ["utkast_publicerat", { wix: fejkWix({ utkast: { visible: true } }) }],
     ["namnet_bar_varde:Storlek", { wix: fejkWix({ sida: { visible: true, name: "Hundgrind 753 mm hög" } }) }],
