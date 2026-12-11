@@ -1,0 +1,28 @@
+{
+ "namn": "vevor-159",
+ "rader": [
+  {
+   "kort": "3277c01d",
+   "pid": "3277c01d-d9f1-467c-94eb-241e60bdb8fb",
+   "bort": [
+    "Verktyg & Maskiner > Handverktyg"
+   ],
+   "behall": [
+    "Verktyg & Maskiner",
+    "Verktyg & Maskiner > Verkstadsmaskiner"
+   ]
+  },
+  {
+   "kort": "3fec5938",
+   "pid": "3fec5938-f66a-4af3-9f2f-e1bc595e2705",
+   "bort": [
+    "Hem & Inredning > Konstväxter",
+    "Hem & Inredning"
+   ],
+   "behall": [
+    "Trädgård & Utemöbler",
+    "Trädgård & Utemöbler > Staket & grindar"
+   ]
+  }
+ ]
+}
