@@ -58,7 +58,8 @@ Läsande, utom borttagningen nedan.
   Aosom-importen flyttar markören vid alla fel och behövde ingen ändring.
 - **Taket och larmet**: `WIX_MAX_CHOICES_PER_CUSTOMIZATION` 100 → 1 000, larmnivå
   `WIX_VALTAK_LARM` 900. Veckorapporten mejlar ett larm till `OPS_ALERT_EMAIL` när en lista ligger
-  på eller över 900, med bara listnamn och antal.
+  på eller över 900, med bara listnamn och antal. Sedan 2026-12-11 bara när det finns något nytt
+  (se "Måndagslarmet" nedan).
 - `WIX_MAX_CHOICES_PER_OPTION` (per produkt) står kvar på 100 med flit, fast Wix nu tar 1 000: en
   överlastad AliExpress-axel hade annars fyllt en delad lista på en enda produkt.
 - Render-typen (text eller färgrutor) räknas på ett ställe, `lib/wix/option-render.ts`, för både
@@ -110,7 +111,10 @@ manuella namn och går förbi översättningen, därför behövs båda.
 - **Städjobbet stannar före varje skrivning** om Aosoms eller VEVOR:s synkfönster är öppet
   (`lib/wix/synkfonster.ts`, `iVevorSynkfonster`), och resten tas nästa natt. Det gick 03:00 UTC,
   tolv minuter före Aosoms fönster 03:12–03:29. Katalogsvepet tar runt fyra minuter, och GitHub
-  startar ofta schemat sent, så skrivningarna kunde hamna i fönstret. Nu går det 04:58 UTC.
+  startar ofta schemat sent, så skrivningarna kunde hamna i fönstret. Nu står det på 04:58 UTC.
+- ☠️ **Klockslaget i schemat skyddar inte, vakten gör det.** GitHub startar schemat timmar sent:
+  de tio senaste städkörningarna (schemat 03:00 UTC) startade mellan 01:44 och 20:33 UTC, och
+  måndagsrapporten (schemat 06:00) mellan 12:42 och 18:58. Mätt 2026-12-11 i Actions-historiken.
 - **VEVOR-sammanslagningen döper en ny axel efter sort**, som importen (`dopNyaAxlar`): "Storlek"
   med mått i flera led blir "Mått", med en varning i planen. Bara till namn i `NYA_AXLAR`: "6 L"
   heter "Storlek" och stoppas av familjeregeln som funktion. En sida som redan har "Mått" kräver
@@ -121,10 +125,34 @@ manuella namn och går förbi översättningen, därför behövs båda.
   sammanslagningen godtar bara Aosom-sidor och nekar en sida med en axel utanför "Färg" och
   "Storlek" (`annan_axel`).
 
+### Måndagslarmet: bara när det finns något nytt
+
+Veckorapporten mejlade varje gång en lista låg på 900 eller mer. "Storlek" har 913 val som används,
+och städningen tar bara bort oanvända val, så samma mejl hade kommit varje vecka på obestämd tid.
+Ett larm som upprepas utan något nytt slutar man läsa (`03-tom-cron-tugga-tyst.md`). Sedan
+2026-12-11 (Leonards ja) mejlar den bara när en lista (`lib/wix/headroom-larm.ts`):
+
+- når 900 (första gången, eller igen efter att ha legat under),
+- har fått minst 10 val till sedan förra larmet (`HEADROOM_LARM_STEG`), eller
+- är full. Då kommer mejlet varje gång, för då hoppas produkter över.
+
+Annars står läget bara i rapportens logg. Fyra saker att inte ta bort:
+
+- ☠️ Läget flyttas bara av ett mejl som gick iväg. Ett mejl som inte gick (fel, eller
+  `OPS_ALERT_EMAIL` saknas) försöks igen nästa gång.
+- ☠️ Går läget inte att läsa larmas varje lista på 900 eller mer, som första gången. Hellre ett
+  mejl för mycket än ett larm som uteblir. En gissning skrivs aldrig över raden.
+- En lista som sjunker under 900 glöms, så att den larmar när den når dit igen.
+- Läget är raden `vallistor` i `FyndplatsSyncMarkor`, bredvid synkernas markörer, med listans namn,
+  render-typ och antal vid förra larmet. En egen kollektion hade krävt ett steg i Wix för en rad.
+  Raden rör ingen produkt och skrivs utan hänsyn till synkfönstren, som synkernas egna markörer.
+
+Rutten svarar med `larmade`: vilka listor som larmades och varför (`forsta`, `vaxt`, `full`).
+
 ### Vad som återstår
 
 - **Städningen på riktigt.** `PRUNE_DRY_RUN=false` i motorns Vercel-miljö slår på
-  `prune-customizations` (04:58 UTC varje natt). Den tar bara bort val som ingen produkt använder,
+  `prune-customizations` en gång om dygnet (schemat säger 04:58 UTC, men GitHub startar det ofta timmar sent). Den tar bara bort val som ingen produkt använder,
   avbryter om produktläsningen inte blir komplett, skriver aldrig i ett synkfönster, och Wix nekar
   dessutom val i bruk. Gäller från nästa bygge. Kräver Leonards ja.
 - **Butiken kan lära sig namnen.** `googleAttr` i Google-flödet och `variesBy` i den strukturerade

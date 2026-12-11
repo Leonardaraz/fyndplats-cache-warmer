@@ -337,4 +337,5 @@ underrubrik.
   - Vad som byggdes
   - Steg 2: namn efter vad valet är
   - Steg 3: larm samma dag och städjobbet utanför synkfönstren
+  - Måndagslarmet: bara när det finns något nytt
   - Vad som återstår

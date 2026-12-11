@@ -1,10 +1,12 @@
 // POST /api/cron/customization-headroom
 //
-// READ-ONLY observability-cron (Fas 0 av den varaktiga val-tak-planen). Frågar Wix efter
+// Observability-cron som bara läser butiken (Fas 0 av den varaktiga val-tak-planen). Frågar Wix efter
 // alla delade customizations och loggar fyllnadsgraden per hink, med VARNING för dem som
 // närmar sig det butiks-globala taket (1 000 val sedan hösten 2026). Muterar INGENTING i
-// Wix — läser, loggar och mejlar ett larm till OPS_ALERT_EMAIL när en lista ligger på
-// eller över larmnivån (docs/claude/49-valtaket.md).
+// Wix-butiken — läser, loggar och mejlar ett larm till OPS_ALERT_EMAIL när en lista på
+// larmnivån har något nytt: når nivån, har fått minst 10 val till sedan förra larmet,
+// eller är full (lib/wix/headroom-larm.ts, docs/claude/49-valtaket.md). Det enda den
+// skriver är larmets läge, en rad i FyndplatsSyncMarkor.
 //
 // ☠️ Med taket 100 i koden stod alla stora listor som fulla varje vecka från september,
 // och bara i en Actions-logg. När "Storlek" verkligen blev full (2026-12-11) märkte ingen.
@@ -15,7 +17,8 @@
 
 import { type NextRequest, NextResponse } from "next/server";
 import { timingSafeEqual } from "node:crypto";
-import { customizationHeadroomReport, formatHeadroomWarnings, headroomLarm } from "@/lib/wix/prune-customizations";
+import { customizationHeadroomReport, formatHeadroomWarnings } from "@/lib/wix/prune-customizations";
+import { getHeadroomLarmLager, larmaOmHeadroom } from "@/lib/wix/headroom-larm";
 import { WIX_VALTAK_LARM } from "@/lib/wix/limits";
 import { escapeHtml } from "@/lib/email/html";
 import { sendEmail } from "@/lib/email/resend";
@@ -83,14 +86,22 @@ export async function POST(req: NextRequest) {
         `${report.nearLimit.length} nära taket (≥${warnAt}), ${report.emptyCount} tomma.`,
     );
 
-    const larm = headroomLarm(report);
-    const larmet = larm ? await skickaLarm(larm.amne, larm.text) : "inget";
+    // Ett mejl bara när en lista har något nytt (lib/wix/headroom-larm.ts).
+    const { larm: larmet, rader } = await larmaOmHeadroom(report, { lager: getHeadroomLarmLager(), skicka: skickaLarm });
 
     return NextResponse.json({
       ok: true,
       limit: report.limit,
       warnAt,
       larm: larmet,
+      // Listorna som larmades nu, och varför. Bara namn och antal: loggen är publik.
+      larmade: rader.map((r) => ({
+        name: r.bucket.name,
+        renderType: r.bucket.renderType,
+        choiceCount: r.bucket.choiceCount,
+        skal: r.skal,
+        forra: r.forra,
+      })),
       maxChoiceCount: report.maxChoiceCount,
       nearLimit: report.nearLimit.map((b) => ({
         name: b.name,

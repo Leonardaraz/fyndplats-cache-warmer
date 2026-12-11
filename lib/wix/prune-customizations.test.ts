@@ -2,7 +2,6 @@ import { describe, it, expect } from "vitest";
 import {
   buildHeadroomReport,
   formatHeadroomWarnings,
-  headroomLarm,
   planCustomizationPrune,
   executePrune,
   type ChoiceUsage,
@@ -94,25 +93,6 @@ describe("buildHeadroomReport", () => {
   it("sorterar störst först", () => {
     const names = buildHeadroomReport(live).buckets.map((b) => b.name);
     expect(names[0]).toBe("Storlek");
-  });
-
-  it("larmmejlet: bara listnamn och antal, och inget mejl när ingen lista är nära", () => {
-    const listor: WixCustomization[] = [
-      { ...c("Storlek", "TEXT_CHOICES", 913), choices: [{ choiceId: "x", name: "hemligt mått 123 x 45 cm" }] },
-      c("Färg", "TEXT_CHOICES", 522),
-    ];
-    const larm = headroomLarm(buildHeadroomReport(listor))!;
-    expect(larm.amne).toBe("Wix vallista nära taket: Storlek 913 av 1000");
-    expect(larm.text).toContain("Storlek (text): 913 av 1000 val, 87 kvar");
-    expect(larm.text).not.toContain("Färg");
-    expect(larm.text).not.toContain("hemligt");
-    expect(larm.text).toContain("docs/claude/49-valtaket.md");
-    expect(headroomLarm(buildHeadroomReport([c("Färg", "TEXT_CHOICES", 522)]))).toBeNull();
-  });
-
-  it("larmmejlet säger när en lista är full", () => {
-    const larm = headroomLarm(buildHeadroomReport([c("Storlek", "TEXT_CHOICES", 1000)]))!;
-    expect(larm.text).toContain("0 kvar – full, nya produkter som behöver ett nytt värde här hoppas över");
   });
 
   it("atLimit + war-text när taket nåtts", () => {

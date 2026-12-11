@@ -179,29 +179,6 @@ export function formatHeadroomWarnings(report: CustomizationHeadroomReport): str
   );
 }
 
-/**
- * Larmmejlet när en delad lista ligger på/över larmnivån. Null när ingen gör det.
- * Bär bara listnamn och antal, aldrig valens namn (ett val kan vara ett mått som
- * pekar ut en vara). Se docs/claude/49-valtaket.md.
- */
-export function headroomLarm(report: CustomizationHeadroomReport): { amne: string; text: string } | null {
-  if (report.nearLimit.length === 0) return null;
-  const forsta = report.nearLimit[0];
-  const rader = report.nearLimit.map(
-    (b) =>
-      `${b.name} (${b.renderType === "SWATCH_CHOICES" ? "färgrutor" : "text"}): ${b.choiceCount} av ${report.limit} val, ${b.headroom} kvar` +
-      (b.atLimit ? " – full, nya produkter som behöver ett nytt värde här hoppas över" : ""),
-  );
-  return {
-    amne: `Wix vallista nära taket: ${forsta.name} ${forsta.choiceCount} av ${report.limit}`,
-    text: [
-      "En eller flera av butikens delade vallistor i Wix närmar sig taket. När en lista är full nekar Wix varje ny produkt som behöver ett nytt värde i den, och importen hoppar över den produkten utan att ladda upp några bilder.",
-      rader.join("\n"),
-      "Vad som går att göra står i docs/claude/49-valtaket.md i motorns repo.",
-    ].join("\n\n"),
-  };
-}
-
 // ───────────────────────── Fas 3: auto-prune (MUTATION, dry-run default PÅ) ─────────────────────────
 //
 // Tar bort SKRÄP: (a) helt tomma PRODUCT_OPTION-customizations (0 val), (b) föräldralösa val
