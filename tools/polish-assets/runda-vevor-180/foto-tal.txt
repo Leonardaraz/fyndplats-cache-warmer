@@ -1,0 +1,4 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+a28fcaf7 3 tre personer som syns i poolen på bild 2
+4647ef45 2 två rottingstolar som syns på terrassen på bild 2

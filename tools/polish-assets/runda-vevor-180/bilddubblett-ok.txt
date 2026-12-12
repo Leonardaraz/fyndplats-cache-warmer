@@ -1,0 +1,14 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+a28fcaf7 4 10 de två storlekarna har var sin uppifrånbild med lite olika vinkel och varje val behåller sin egen bild
+a28fcaf7 5 11 de två storlekarna har var sin sidobild med lite olika vinkel och varje val behåller sin egen bild
+d4521d3c 7 13 måtten 40 cm och 35 cm delar samma produktfoto och varje val behåller sin egen bild
+4647ef45 6 11 olika render med annan ram och en liten blå etikett på en led, sedd från en lite annan vinkel
+aa7460f2 10 16 olika längder visar nät med olika bredd på nätrullen och varje val behåller sin egen bild
+292e684d 7 19 olika mått visar rutmönstret i olika skala och varje val behåller sin egen bild
+292e684d 10 22 olika mått visar rutmönstret i olika skala och varje val behåller sin egen bild
+292e684d 11 24 olika mått visar rutmönstret i olika skala
+292e684d 12 23 olika mått visar rutmönstret i olika skala och varje val behåller sin egen bild
+9d5979d1 1 7 olika mått visar tältet med olika proportioner och varje val behåller sin egen bild
+9d5979d1 4 10 olika mått visar tältet med olika proportioner och varje val behåller sin egen bild
+9d5979d1 5 11 olika mått visar gaveln med olika bredd och varje val behåller sin egen bild
+9d5979d1 6 12 olika mått delar samma ritning av sidotäcket och varje val behåller sin egen bild
