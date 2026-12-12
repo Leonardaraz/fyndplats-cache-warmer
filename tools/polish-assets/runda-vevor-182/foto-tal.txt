@@ -1,0 +1,3 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+686a830c 3 bilder med hängetikett på position 3, 9 och 12 och bilder med två små fjäderklämmor på position 7, 9 och 12, räknade på kontaktarket
