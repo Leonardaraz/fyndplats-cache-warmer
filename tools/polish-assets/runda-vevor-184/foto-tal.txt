@@ -1,0 +1,7 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+87645fc6 4 fyra stolar runt bordet på position 11 och 17, räknade på kontaktarket
+54faf9ef 8 åtta rullar på position 3, räknade på kontaktarket
+54faf9ef 2 två rullar bredvid asken på position 8 och 12, räknade på kontaktarket
+fa173fac 5 fem profiler i högen på position 1 och 7, räknade på kontaktarket
+fa173fac 4 fyra profiler i två grupper på position 9, räknade på kontaktarket

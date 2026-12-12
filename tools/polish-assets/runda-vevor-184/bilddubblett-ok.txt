@@ -1,0 +1,22 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+87645fc6 7 16 samma vy för två storlekar, tältets proportioner skiljer
+fa173fac 1 7 samma uppställning fotograferad för två längder, varje längd har bara en egen bild kvar
+54faf9ef 1 7 samma vy för två förpackningar, varje förpackning har egna bilder
+54faf9ef 4 9 samma vy för två förpackningar, rullens storlek skiljer
+54faf9ef 6 11 samma vy för två förpackningar, rullens storlek skiljer
+0c40df74 5 17 samma vy för olika storlekar, dörrens proportioner skiljer
+0c40df74 17 35 samma vy för olika storlekar, dörrens proportioner skiljer
+0c40df74 29 35 samma vy för olika storlekar, dörrens proportioner skiljer
+0c40df74 4 16 samma vy för olika storlekar, dörrens proportioner skiljer
+0c40df74 5 29 samma vy för olika storlekar, dörrens proportioner skiljer
+0c40df74 5 35 samma vy för olika storlekar, dörrens proportioner skiljer
+0c40df74 5 41 samma vy för olika storlekar, dörrens proportioner skiljer
+0c40df74 7 13 samma vy för olika storlekar, dörrens proportioner skiljer
+0c40df74 13 19 samma vy för olika storlekar, dörrens proportioner skiljer
+0c40df74 13 31 samma vy för olika storlekar, dörrens proportioner skiljer
+0c40df74 16 34 samma vy för olika storlekar, dörrens proportioner skiljer
+0c40df74 17 29 samma vy för olika storlekar, dörrens proportioner skiljer
+0c40df74 17 41 samma vy för olika storlekar, dörrens proportioner skiljer
+0c40df74 18 36 samma vy för olika storlekar, dörrens proportioner skiljer
+0c40df74 29 41 samma vy för olika storlekar, dörrens proportioner skiljer
+0c40df74 35 41 samma vy för olika storlekar, dörrens proportioner skiljer
