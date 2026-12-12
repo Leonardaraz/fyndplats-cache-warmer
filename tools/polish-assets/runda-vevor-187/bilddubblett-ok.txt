@@ -1,0 +1,8 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+bc59e32b 1 4 skenan visas ihoptryckt i bild 1 och helt utdragen i bild 4, olika lägen av samma skena
+491cd348 1 7 ramar i olika höjd, 65 tum respektive 47 tum, för två olika val
+491cd348 3 9 ramar i olika höjd för två olika val, med olika uppställning av tillbehören
+491cd348 4 10 ramar i olika höjd för två olika val
+491cd348 5 11 ramar i olika höjd för två olika val
+491cd348 5 16 ramar i olika höjd och bredd för två olika val
+491cd348 10 15 ramar i olika bredd för två olika val
