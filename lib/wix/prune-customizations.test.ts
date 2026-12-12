@@ -143,32 +143,55 @@ describe("planCustomizationPrune", () => {
     const plan = planCustomizationPrune([cust], usage);
     expect(plan.choicePrunes).toHaveLength(0);
     expect(plan.emptyToDelete).toHaveLength(0);
+    expect(plan.unusedToDelete).toHaveLength(0);
   });
 
-  it("hink utan användnings-post → ALLA dess val räknas som föräldralösa", () => {
-    // (Hela hinken oanvänd — t.ex. efter att produkterna strippats.)
+  it("☠️ hink utan användnings-post raderas hel — Wix nekar att tömma den val för val", () => {
+    // (Hela hinken oanvänd — t.ex. efter att produkterna strippats.) Första skarpa körningen
+    // 2026-12-12: 110 sådana listor fick 400 "must keep at least 1 choice" på remove-choices.
     const cust = withChoices("x", "Variant", ["a", "b"]);
     const plan = planCustomizationPrune([cust], new Map());
+    expect(plan.unusedToDelete).toEqual([{ id: "x", name: "Variant", renderType: "TEXT_CHOICES", choiceCount: 2 }]);
+    expect(plan.choicePrunes).toHaveLength(0);
+    expect(plan.totalOrphanChoices).toBe(0);
+  });
+
+  it("hink där användningen bara gäller andra val-id raderas också hel", () => {
+    // Produkterna använder listan i skanningen, men inget av listans nuvarande val.
+    const cust = withChoices("k", "Kontakt", ["EU", "UK"]);
+    const plan = planCustomizationPrune([cust], new Map([["k", new Set(["k:Borttagen"])]]));
+    expect(plan.unusedToDelete.map((u) => u.name)).toEqual(["Kontakt"]);
+    expect(plan.choicePrunes).toHaveLength(0);
+  });
+
+  it("ett enda använt val räcker för att listan ska vara kvar och prune:as val för val", () => {
+    const cust = withChoices("t", "Typ", ["A", "B", "C"]);
+    const plan = planCustomizationPrune([cust], new Map([["t", new Set(["t:B"])]]));
+    expect(plan.unusedToDelete).toHaveLength(0);
+    expect(plan.choicePrunes[0]).toMatchObject({ orphanNames: ["A", "C"], keepCount: 1 });
     expect(plan.totalOrphanChoices).toBe(2);
   });
 
-  it("exkluderar MODIFIER", () => {
+  it("☠️ exkluderar MODIFIER — också när inget val används (Wix plockar bort en raderad MODIFIER ur produkterna)", () => {
     const cust = withChoices("g", "Gravyr", ["Text1"], "MODIFIER");
-    const plan = planCustomizationPrune([cust], new Map());
+    const tom = withChoices("h", "Tom gravyr", [], "MODIFIER");
+    const plan = planCustomizationPrune([cust, tom], new Map());
     expect(plan.choicePrunes).toHaveLength(0);
     expect(plan.emptyToDelete).toHaveLength(0);
+    expect(plan.unusedToDelete).toHaveLength(0);
   });
 });
 
 describe("executePrune (dry-run)", () => {
   it("dry-run muterar inget men rapporterar vad som SKULLE tas bort", async () => {
     const plan = planCustomizationPrune(
-      [withChoices("s", "Storlek", ["S", "M"]), withChoices("e", "Tom", [])],
+      [withChoices("s", "Storlek", ["S", "M"]), withChoices("e", "Tom", []), withChoices("o", "Oanvänd", ["X", "Y"])],
       new Map([["s", new Set(["s:S"])]]),
     );
     const r = await executePrune(plan, { dryRun: true });
     expect(r.dryRun).toBe(true);
     expect(r.emptyDeleted).toBe(1); // skulle radera "Tom"
+    expect(r.unusedDeleted).toBe(1); // skulle radera "Oanvänd" hel
     expect(r.choicesRemoved).toBe(1); // skulle ta bort "M"
     expect(r.failures).toHaveLength(0);
   });
