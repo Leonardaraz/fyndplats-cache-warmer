@@ -1,0 +1,5 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+8e3a72fc 3 tre färgval som syns på bilderna: svart, svart med blå kant och svart med vit kant
+df55c8dd 3 tre bilder med julpynt på position 2, 8 och 11, räknade på kontaktarket
+df55c8dd 2 två av dem med träden vid en vit dörr på position 2 och 8, räknade på kontaktarket

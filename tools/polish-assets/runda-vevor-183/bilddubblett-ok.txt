@@ -1,0 +1,16 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+8e3a72fc 3 9 samma vy i olika färgval, väskans kantfärg skiljer
+8e3a72fc 4 10 samma vy i olika färgval, väskans kantfärg skiljer
+8e3a72fc 4 16 samma vy i olika färgval, väskans kantfärg skiljer
+8e3a72fc 10 16 samma vy i olika färgval, väskans kantfärg skiljer
+94b7e622 1 7 samma vy i olika färgval, prickarnas färg skiljer
+94b7e622 4 10 samma vy i olika färgval, prickarnas färg skiljer
+94b7e622 5 11 samma vy i olika färgval, prickarnas färg skiljer
+94b7e622 6 12 samma vy i olika färgval, prickarnas färg skiljer
+12c2ce13 6 31 samma vy för olika storlekar, plattformens proportioner och längd skiljer
+12c2ce13 7 19 samma vy för olika storlekar, plattformens proportioner och längd skiljer
+12c2ce13 7 25 samma vy för olika storlekar, plattformens proportioner och längd skiljer
+12c2ce13 9 15 samma vy för olika storlekar, plattformens proportioner och längd skiljer
+12c2ce13 11 17 samma vy för olika storlekar, plattformens proportioner och längd skiljer
+12c2ce13 12 18 samma vy för olika storlekar, plattformens proportioner och längd skiljer
+12c2ce13 17 30 samma vy för olika storlekar, plattformens proportioner och längd skiljer
