@@ -1,0 +1,5 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+73b4c1b4 4 fyra fötter, källans punktlista skriver talet med bokstäver
+98facf65 4 fyra hjul, källans beskrivning och punktlista skriver talet med bokstäver
+b01a45d4 2 två musiker, källans beskrivning och punktlista skriver talet med bokstäver
