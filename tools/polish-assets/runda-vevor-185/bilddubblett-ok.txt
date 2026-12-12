@@ -1,0 +1,2 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+8c9bb92c 19 24 olika vinklar, position 19 är sedd snett uppifrån och position 24 från sidan
