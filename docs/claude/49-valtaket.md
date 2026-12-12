@@ -173,27 +173,34 @@ GitHub hade inte kört schemat en enda gång sedan städningen slogs på. Den st
   gick från 523 till 372 val, Modell från 161 till 72.
 - ☠️ **Wix tömmer inte en lista.** `remove-choices` som skulle lämna noll val svarar 400 "A
   customization with choices must keep at least 1 choice". Det gällde 110 listor med 372 val, där
-  ingen produkt använder något val. Rättat: planeraren lägger en sådan lista i `unusedToDelete`, och
-  den raderas hel. Enligt Wix dokumentation för Delete Customization går en `PRODUCT_OPTION`-lista
-  inte att radera medan den är tilldelad en produkt, så Wix nekar om en produkt hunnit börja använda
-  listan efter läsningen.
+  ingen produkt använder något val. Rättat i PR #974: planeraren lägger en sådan lista i
+  `unusedToDelete`, och den raderas hel. Enligt Wix dokumentation för Delete Customization går en
+  `PRODUCT_OPTION`-lista inte att radera medan den är tilldelad en produkt, så Wix nekar om en
+  produkt hunnit börja använda listan efter läsningen.
+- **Andra körningen raderade alla 110** (17:01:12–17:05:50 UTC, på bygget med PR #974): planen 110
+  oanvända listor med 372 val, 0 tomma listor och 0 oanvända val, utfallet 110 raderade och 0 fel.
+  Wix raderar alltså en otilldelad lista som fortfarande har val, mätt. Efteråt 162 listor och 2 435
+  val. Butiken har inga `MODIFIER`-listor alls.
 - ☠️ **Rör aldrig en `MODIFIER`-lista.** Wix raderar en tillvalslista utan att fråga och plockar då
   bort den från alla produkter som använder den. Produktläsningen läser bara `options`, inte
   tillvalen, så städningen kan inte se om ett tillval används. Planeraren hoppar över allt som
   inte är `PRODUCT_OPTION`, och det provas.
-- **Kvittot: 0 av 5 634.** Efteråt lästes alla 19 414 produkter: inget av de 5 634 val de använder
-  saknas i sin lista, och ingen lista de pekar på saknas.
-- **Tiden: 247 av 300 sekunder.** Produktläsningen tog cirka 200 sekunder (12:58:20–13:01:40) och
-  skrivningarna 47. Läsningen växer med katalogen. Vid ungefär 28 000 produkter räcker inte 300
-  sekunder, och Vercel avbryter rutten innan den har skrivit något. Det skadar inget i butiken, men
-  städningen slutar fungera. Workflowen blir röd (rutten svarar inte 200).
-- **Storlek städas inte.** Alla 920 val används. Skyddet för "Storlek" är namnen efter sort i steg
-  2, inte städningen.
+- **Kvittot: 0 av 5 634, och sedan 0 av 5 694.** Efter båda körningarna lästes alla 19 414
+  produkter: inget av valen de använder saknas i sin lista, och ingen lista de pekar på saknas.
+- **Tiden: 247 och 272 av 300 sekunder.** Första körningen: produktläsningen cirka 200 sekunder
+  (12:58:20–13:01:40) och skrivningarna 47. Andra: läsningen 229 sekunder (17:01:16–17:05:05) och
+  raderingarna 43, med samma katalog. Läsningen varierar alltså med minst 15 procent mellan
+  körningar och växer med katalogen. Vid ungefär 25 000 produkter räcker inte 300 sekunder, och
+  Vercel avbryter rutten innan den har skrivit något. Det skadar inget i butiken, men städningen
+  slutar fungera. Workflowen blir röd (rutten svarar inte 200).
+- **Storlek städas inte.** Alla val i "Storlek" används: 920 klockan 13:03 och 925 klockan 17:07.
+  Skyddet för "Storlek" är namnen efter sort i steg 2, inte städningen.
 - **Vem skrev dagens nya val är inte känt.** "Storlek" växte med 7 och "Mått" med 28 mellan 08:03
-  och 12:39 UTC, och "Mått" med 8 till före 16:40. Tio publicerade VEVOR-sidor från oktober bar
-  Mått-val som inte fanns i någon lista på morgonen. Motorn skrev dem inte: ingen sammanslagning
-  kördes, och poleringens skrivsteg skickar produktens egna `options` oförändrade
-  (`lib/polish/skrivplan.ts`, SKU-steget). Skrivningar direkt i Wix syns inte i motorns logg.
+  och 12:39 UTC, "Mått" med 8 till före 16:40 och "Storlek" med 5 till 17:07. Tio publicerade
+  VEVOR-sidor från oktober bar Mått-val som inte fanns i någon lista på morgonen. Motorn skrev dem
+  inte: ingen sammanslagning kördes, och poleringens skrivsteg skickar produktens egna `options`
+  oförändrade (`lib/polish/skrivplan.ts`, SKU-steget). Skrivningar direkt i Wix syns inte i
+  motorns logg.
 
 ### Vad som återstår
 
@@ -216,5 +223,5 @@ GitHub hade inte kört schemat en enda gång sedan städningen slogs på. Den st
   workflowens hjälptext): givarens värde skrivs med sidans axelnamn, `Mått=…` på en sida med Mått.
   `docs/polish/syskon.md` säger att Aosom-verktyget lägger mått i "Storlek", att listan nästan är
   full, att ett befintligt val ska stavas exakt, och att en sida flaggas när Wix nekar.
-- **Läsningen behöver delas före ungefär 28 000 produkter** (se tiden ovan). Till exempel en sida
+- **Läsningen behöver delas före ungefär 25 000 produkter** (se tiden ovan). Till exempel en sida
   i taget över flera anrop med markören sparad mellan dem. Inte byggt.
