@@ -187,9 +187,13 @@ GitHub hade inte kört schemat en enda gång sedan städningen slogs på. Den st
   skrivningarna 47. Läsningen växer med katalogen. Vid ungefär 28 000 produkter räcker inte 300
   sekunder, och Vercel avbryter rutten innan den har skrivit något. Det skadar inget i butiken, men
   städningen slutar fungera. Workflowen blir röd (rutten svarar inte 200).
-- **Storlek städas inte.** Alla 920 val används, och listan växte med 7 under dagen. Det kommer från
-  poleringsrundorna, som skriver nya valnamn (`polish-write` skickar produktens `options` som de
-  är). Skyddet för "Storlek" är namnen efter sort i steg 2, inte städningen.
+- **Storlek städas inte.** Alla 920 val används. Skyddet för "Storlek" är namnen efter sort i steg
+  2, inte städningen.
+- **Vem skrev dagens nya val är inte känt.** "Storlek" växte med 7 och "Mått" med 28 mellan 08:03
+  och 12:39 UTC, och "Mått" med 8 till före 16:40. Tio publicerade VEVOR-sidor från oktober bar
+  Mått-val som inte fanns i någon lista på morgonen. Motorn skrev dem inte: ingen sammanslagning
+  kördes, och poleringens skrivsteg skickar produktens egna `options` oförändrade
+  (`lib/polish/skrivplan.ts`, SKU-steget). Skrivningar direkt i Wix syns inte i motorns logg.
 
 ### Vad som återstår
 
@@ -206,8 +210,11 @@ GitHub hade inte kört schemat en enda gång sedan städningen slogs på. Den st
 - **Två körningar samtidigt.** Minnet av listorna finns per funktion. Tar en VEVOR- och en
   Aosom-körning den sista platsen i samma lista samtidigt, nekar Wix den ena efter bilderna, som
   förut. Ovanligt, och inte ändrat.
-- **Poleringen döper inte efter sort.** `polish-write` skriver de `options` som poleringen ger, och
-  varken runbooken eller `docs/polish/` nämner regeln i steg 2. Nya valnamn på en storleksaxel
-  hamnar alltså i "Storlek" så länge poleringen kallar axeln så. Kräver Leonards besked.
+- **Poleringen skriver valnamn bara genom sammanslagningarna.** Skrivsteget rör inte valen.
+  VEVOR-sammanslagningen döper en ny axel efter sort, och sedan 2026-12-12 säger poleringens
+  dokument det (`docs/polish/vevor.md`, `docs/claude/11-vevor-steg-8-syskon-betyg-recensioner.md`,
+  workflowens hjälptext): givarens värde skrivs med sidans axelnamn, `Mått=…` på en sida med Mått.
+  `docs/polish/syskon.md` säger att Aosom-verktyget lägger mått i "Storlek", att listan nästan är
+  full, att ett befintligt val ska stavas exakt, och att en sida flaggas när Wix nekar.
 - **Läsningen behöver delas före ungefär 28 000 produkter** (se tiden ovan). Till exempel en sida
   i taget över flera anrop med markören sparad mellan dem. Inte byggt.
