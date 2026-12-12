@@ -1,0 +1,5 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+ddd021c1 2 två dörrar räknade på bilderna, skjulet visas framifrån med två dörrar
+f4798d43 4 fyra steg, källans punktlista skriver talet med bokstäver
+f4798d43 2 två korgar räknade på bilden i köksskåpet
