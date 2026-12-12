@@ -1,0 +1,8 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+200b21dd 6 sex expansionsskruvar räknade på bilden i position 3
+200b21dd 2 två orange kablar räknade på bilden i position 4 och två parkerade bilar räknade på bilden i position 2
+293a240d 2 två hylsor och två små fötter räknade på bilden i position 1
+ae95cdec 4 fyra markspikar räknade på bilden i position 3, stämmer med punktlistan
+ccf9eb9b 2 två schacklar räknade på bilden i position 3, stämmer med punktlistan
+ccf9eb9b 4 fyra svarta ringar räknade på bilden i position 3
