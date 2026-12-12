@@ -1,0 +1,30 @@
+{
+  "namn": "vevor-184",
+  "rader": [
+    {
+      "kort": "87645fc6",
+      "pid": "87645fc6-8184-4269-812f-8e76c3581173",
+      "bort": [
+        "Trädgård & Utemöbler > Solskydd & Paviljonger",
+        "Trädgård & Utemöbler"
+      ],
+      "behall": [
+        "Sport & Fritid",
+        "Sport & Fritid > Friluftsliv & Resa",
+        "Sport & Fritid > Camping & kylboxar"
+      ]
+    },
+    {
+      "kort": "fa173fac",
+      "pid": "fa173fac-338f-49aa-be6f-d7974f588564",
+      "bort": [
+        "Verktyg & Maskiner > Verktygstillbehör",
+        "Verktyg & Maskiner"
+      ],
+      "behall": [
+        "Bygg & Renovering",
+        "Bygg & Renovering > Byggmaterial & byggverktyg"
+      ]
+    }
+  ]
+}
