@@ -1,0 +1,7 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+b9953337 6 metallstift som syns bredvid de två förpackningarna på bild 3
+b9953337 4 metallstift som syns bredvid de två förpackningarna på bild 7
+6b4a4220 4 fyra skruvar, källans punktlista skriver talet med bokstäver
+88a5b994 2 nätkombinationer, källans beskrivning skriver talet med bokstäver
+d172be9d 4 fyra säkerhetslås, källans punktlista skriver talet med bokstäver

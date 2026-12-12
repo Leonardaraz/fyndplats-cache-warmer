@@ -1,0 +1,6 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+a2979bae 3 7 etiketten på säckarna anger olika förpackning och varje val behåller sin egen enda bild
+a2979bae 3 8 etiketten på säckarna anger olika förpackning och varje val behåller sin egen enda bild
+a2979bae 7 8 etiketten på säckarna anger olika förpackning och varje val behåller sin egen enda bild
+b9953337 3 7 etiketten på förpackningarna anger olika bredd och varje val behåller sin egen enda bild
+5f92b0fd 1 11 olika bredder delar samma produktfoto och varje val behåller sin egen bild
