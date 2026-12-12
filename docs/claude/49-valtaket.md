@@ -125,10 +125,10 @@ manuella namn och går förbi översättningen, därför behövs båda.
 - **Städningen är påslagen sedan 2026-12-11** (Leonards ja). `PRUNE_DRY_RUN=false` sattes i motorns
   Vercel-miljö (production) i samma veva som PR #972 mergades, så att första bygget med variabeln
   också hade fönstervakten. ☠️ Koden före PR #972 skrev utan vakt. Städningen går en gång om dygnet
-  (schemat säger 04:58 UTC, men GitHub startar det ofta timmar sent). Den tar bara bort val som
-  ingen produkt använder, avbryter om produktläsningen inte blir komplett, och Wix nekar dessutom
-  val i bruk. Torrkörning igen: ta bort variabeln, eller sätt den till något annat än `false`, och
-  bygg om.
+  (schemat säger 04:58 UTC, men GitHub startar det ofta timmar sent). Den tar bara bort val och
+  listor som ingen produkt använder, avbryter om produktläsningen inte blir komplett, och Wix nekar
+  dessutom val och listor i bruk. Torrkörning igen: ta bort variabeln, eller sätt den till något
+  annat än `false`, och bygg om.
 - **VEVOR-sammanslagningen döper en ny axel efter sort**, som importen (`dopNyaAxlar`): "Storlek"
   med mått i flera led blir "Mått", med en varning i planen. Bara till namn i `NYA_AXLAR`: "6 L"
   heter "Storlek" och stoppas av familjeregeln som funktion. En sida som redan har "Mått" kräver
@@ -163,6 +163,38 @@ Annars står läget bara i rapportens logg. Fyra saker att inte ta bort:
 
 Rutten svarar med `larmade`: vilka listor som larmades och varför (`forsta`, `vaxt`, `full`).
 
+### Första skarpa städningen (2026-12-12)
+
+GitHub hade inte kört schemat en enda gång sedan städningen slogs på. Den startades för hand
+(Leonards ja) 12:58:16 UTC, efter VEVOR:s fönster, på bygget med PR #973.
+
+- Planen: 33 tomma listor och 878 oanvända val i 134 listor. Utfallet: 33 listor raderade och 506
+  val borttagna i 24 listor. Efteråt 272 listor och 2 772 val, förut 305 och 3 278. Färg (text)
+  gick från 523 till 372 val, Modell från 161 till 72.
+- ☠️ **Wix tömmer inte en lista.** `remove-choices` som skulle lämna noll val svarar 400 "A
+  customization with choices must keep at least 1 choice". Det gällde 110 listor med 372 val, där
+  ingen produkt använder något val. Rättat: planeraren lägger en sådan lista i `unusedToDelete`, och
+  den raderas hel. Enligt Wix dokumentation för Delete Customization går en `PRODUCT_OPTION`-lista
+  inte att radera medan den är tilldelad en produkt, så Wix nekar om en produkt hunnit börja använda
+  listan efter läsningen.
+- ☠️ **Rör aldrig en `MODIFIER`-lista.** Wix raderar en tillvalslista utan att fråga och plockar då
+  bort den från alla produkter som använder den. Produktläsningen läser bara `options`, inte
+  tillvalen, så städningen kan inte se om ett tillval används. Planeraren hoppar över allt som
+  inte är `PRODUCT_OPTION`, och det provas.
+- **Kvittot: 0 av 5 634.** Efteråt lästes alla 19 414 produkter: inget av de 5 634 val de använder
+  saknas i sin lista, och ingen lista de pekar på saknas.
+- **Tiden: 247 av 300 sekunder.** Produktläsningen tog cirka 200 sekunder (12:58:20–13:01:40) och
+  skrivningarna 47. Läsningen växer med katalogen. Vid ungefär 28 000 produkter räcker inte 300
+  sekunder, och Vercel avbryter rutten innan den har skrivit något. Det skadar inget i butiken, men
+  städningen slutar fungera. Workflowen blir röd (rutten svarar inte 200).
+- **Storlek städas inte.** Alla 920 val används. Skyddet för "Storlek" är namnen efter sort i steg
+  2, inte städningen.
+- **Vem skrev dagens nya val är inte känt.** "Storlek" växte med 7 och "Mått" med 28 mellan 08:03
+  och 12:39 UTC, och "Mått" med 8 till före 16:40. Tio publicerade VEVOR-sidor från oktober bar
+  Mått-val som inte fanns i någon lista på morgonen. Motorn skrev dem inte: ingen sammanslagning
+  kördes, och poleringens skrivsteg skickar produktens egna `options` oförändrade
+  (`lib/polish/skrivplan.ts`, SKU-steget). Skrivningar direkt i Wix syns inte i motorns logg.
+
 ### Vad som återstår
 
 - **Butiken kan lära sig namnen.** `googleAttr` i Google-flödet och `variesBy` i den strukturerade
@@ -178,3 +210,11 @@ Rutten svarar med `larmade`: vilka listor som larmades och varför (`forsta`, `v
 - **Två körningar samtidigt.** Minnet av listorna finns per funktion. Tar en VEVOR- och en
   Aosom-körning den sista platsen i samma lista samtidigt, nekar Wix den ena efter bilderna, som
   förut. Ovanligt, och inte ändrat.
+- **Poleringen skriver valnamn bara genom sammanslagningarna.** Skrivsteget rör inte valen.
+  VEVOR-sammanslagningen döper en ny axel efter sort, och sedan 2026-12-12 säger poleringens
+  dokument det (`docs/polish/vevor.md`, `docs/claude/11-vevor-steg-8-syskon-betyg-recensioner.md`,
+  workflowens hjälptext): givarens värde skrivs med sidans axelnamn, `Mått=…` på en sida med Mått.
+  `docs/polish/syskon.md` säger att Aosom-verktyget lägger mått i "Storlek", att listan nästan är
+  full, att ett befintligt val ska stavas exakt, och att en sida flaggas när Wix nekar.
+- **Läsningen behöver delas före ungefär 28 000 produkter** (se tiden ovan). Till exempel en sida
+  i taget över flera anrop med markören sparad mellan dem. Inte byggt.

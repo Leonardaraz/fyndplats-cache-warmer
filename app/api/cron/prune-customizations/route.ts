@@ -1,8 +1,10 @@
 // POST /api/cron/prune-customizations
 //
 // Auto-prune (Fas 3): städar SKRÄP ur butikens delade variant-listor — tomma customizations
-// (0 val) + föräldralösa val (val som INGEN produkt använder). Håller listorna lean så de
-// inte kryper mot Wix tak på 1 000 val per lista. Rör ALDRIG val i bruk (Wix nekar dessutom).
+// (0 val), oanvända customizations (inget val används; raderas hela eftersom Wix nekar att
+// tömma en lista, 2026-12-12) + föräldralösa val (val som INGEN produkt använder). Håller
+// listorna lean så de inte kryper mot Wix tak på 1 000 val per lista. Rör ALDRIG val i bruk
+// (Wix nekar dessutom) och aldrig en MODIFIER-lista.
 //
 // SÄKERHET:
 //   • DRY-RUN DEFAULT PÅ. Muterar bara om PRUNE_DRY_RUN === "false" är satt i miljön.
@@ -72,8 +74,10 @@ export async function POST(req: NextRequest) {
     ]);
     const plan = planCustomizationPrune(customizations, usage);
 
+    const unusedChoices = plan.unusedToDelete.reduce((n, u) => n + u.choiceCount, 0);
     console.log(
       `[wix-prune] plan: ${plan.emptyToDelete.length} tomma hinkar att radera, ` +
+        `${plan.unusedToDelete.length} oanvända hinkar (${unusedChoices} val) att radera hela, ` +
         `${plan.totalOrphanChoices} föräldralösa val över ${plan.choicePrunes.length} hinkar` +
         ` — dryRun=${dryRun}.`,
     );
@@ -82,6 +86,11 @@ export async function POST(req: NextRequest) {
     }
     if (plan.emptyToDelete.length) {
       console.log(`[wix-prune] tomma hinkar: ${plan.emptyToDelete.map((e) => `"${e.name}"`).join(", ")}.`);
+    }
+    if (plan.unusedToDelete.length) {
+      console.log(
+        `[wix-prune] oanvända hinkar: ${plan.unusedToDelete.map((u) => `"${u.name}" (${u.choiceCount})`).join(", ")}.`,
+      );
     }
 
     const result = await executePrune(plan, { dryRun, avbryt: () => synkfonsterSkal(new Date()) });
@@ -93,7 +102,8 @@ export async function POST(req: NextRequest) {
     }
     console.log(
       `[wix-prune] ${dryRun ? "DRY-RUN (inget muterat)" : "SKARP"}: ` +
-        `${result.emptyDeleted} tomma raderade, ${result.choicesRemoved} val borttagna, ${result.failures.length} fel.`,
+        `${result.emptyDeleted} tomma raderade, ${result.unusedDeleted} oanvända raderade, ` +
+        `${result.choicesRemoved} val borttagna, ${result.failures.length} fel.`,
     );
 
     return NextResponse.json({
@@ -101,6 +111,8 @@ export async function POST(req: NextRequest) {
       dryRun,
       plan: {
         emptyToDelete: plan.emptyToDelete.length,
+        unusedToDelete: plan.unusedToDelete.length,
+        unusedChoices,
         orphanChoices: plan.totalOrphanChoices,
         affectedCustomizations: plan.choicePrunes.length,
         topPrunes: plan.choicePrunes

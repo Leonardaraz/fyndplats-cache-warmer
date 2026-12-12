@@ -201,7 +201,11 @@ Sammanslagningsverktyget i *Syskon blir val på sidan* tar bara Aosom-artiklar
 färg, ett annat mönster, en annan storlek, längd eller förpackning, läggs i stället på sidan med
 **"VEVOR — lägg ett syskon som färg, storlek, längd eller förpackning på en annan VEVOR-sida"**
 (`vevor-sammanslagning.yml`, `plan` och sedan `byt`), en givare per körning, innan sidan poleras.
-Sidan vi behåller får vara ett utkast. Verktyget håller familjeregeln själv och vägrar syskon med
+Skriv givarens värde med det axelnamn sidan redan har (`Storlek=…` eller `Mått=…`). Saknas ett
+värde på en av sidans axlar stoppar `saknar_varde_utkast:<axel>`. En ny axel döper verktyget
+efter sort, som importen: `Storlek` med mått i flera led blir `Mått`, och planen säger det i en
+varning. Skälet är att listan `Storlek` delas av hela butiken och nästan är full (920 av 1 000
+val den 2026-12-12, se `docs/claude/49-valtaket.md`). Sidan vi behåller får vara ett utkast. Verktyget håller familjeregeln själv och vägrar syskon med
 olika effekt, kapacitet eller modell: de får egna sidor och poleras var för sig. Se *Syskon som
 importen inte slog ihop* i `docs/claude/11-vevor-steg-8-syskon-betyg-recensioner.md`.
 

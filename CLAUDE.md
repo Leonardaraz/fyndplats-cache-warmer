@@ -338,4 +338,5 @@ underrubrik.
   - Steg 2: namn efter vad valet är
   - Steg 3: larm samma dag och städjobbet utanför synkfönstren
   - Måndagslarmet: bara när det finns något nytt
+  - Första skarpa städningen (2026-12-12)
   - Vad som återstår

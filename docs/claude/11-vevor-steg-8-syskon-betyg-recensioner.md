@@ -340,8 +340,12 @@ Sju egenskaper som inte ska tas bort:
    också (`funktion_skiljer:<etikett>`). Artikelns egna rader (modell, artikelnummer, vikt,
    förpackning, EAN, garanti) räknas inte, med samma lista som importen (`INTE_AXEL` i
    `lib/vevor/familj.ts`). Utan den stoppade raden *Modell* varje par i den första
-   torrkörningen (2026-11-07, ledstången). En ny axel heter Färg, Mönster, Storlek, Längd eller
-   Förpackning; en familj från importen behåller sina axelnamn.
+   torrkörningen (2026-11-07, ledstången). En ny axel heter Färg, Mönster, Storlek, Mått,
+   Diameter, Längd eller Förpackning (`NYA_AXLAR`), och verktyget döper den efter sort som
+   importen (`dopNyaAxlar`, sedan 2026-12-11): `Storlek` med mått i flera led blir `Mått`, med en
+   varning i planen. Sidans egna axlar behåller sina namn, så givarens värde anges med sidans
+   axelnamn: `Mått=…` på en sida med Mått, annars stoppar `saknar_varde_utkast:Mått`. En familj
+   från importen behåller sina axelnamn. Se `docs/claude/49-valtaket.md`.
 2. **Sidan vi behåller får vara ett opolerat utkast.** Två syskonutkast blir ett, och poleringen
    skriver sedan sidan som en sammanslagen sida (`sammanslagna.tsv`). En publicerad sida går
    också, men där stoppar ett namn som bär sidans värde (`namnet_bar_varde:<axel>`). På ett
