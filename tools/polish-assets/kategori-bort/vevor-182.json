@@ -1,0 +1,51 @@
+{
+  "namn": "vevor-182",
+  "rader": [
+    {
+      "kort": "b20b57b6",
+      "pid": "b20b57b6-3d78-4473-984c-bfd9e3757298",
+      "bort": [
+        "Sport & Fritid > Bollsport"
+      ],
+      "behall": [
+        "Sport & Fritid",
+        "Sport & Fritid > Friluftsliv & Resa"
+      ]
+    },
+    {
+      "kort": "0f6da190",
+      "pid": "0f6da190-0837-4290-baec-b3aed85406db",
+      "bort": [
+        "Trädgård & Utemöbler > Staket & grindar",
+        "Trädgård & Utemöbler"
+      ],
+      "behall": [
+        "Bil & Garage",
+        "Bil & Garage > Elbilsladdning & solenergi"
+      ]
+    },
+    {
+      "kort": "53328ae8",
+      "pid": "53328ae8-a744-4501-abfb-68da74180d87",
+      "bort": [
+        "Verktyg & Maskiner > Verktygsvagnar & verktygslådor",
+        "Verktyg & Maskiner"
+      ],
+      "behall": [
+        "Hem & Inredning",
+        "Hem & Inredning > Förvaring & Organisering"
+      ]
+    },
+    {
+      "kort": "4878bd7e",
+      "pid": "4878bd7e-fff9-49ad-82b8-5cc39a401951",
+      "bort": [
+        "Bygg & Renovering > Beslag & järnvaror",
+        "Bygg & Renovering"
+      ],
+      "behall": [
+        "Möbler"
+      ]
+    }
+  ]
+}
