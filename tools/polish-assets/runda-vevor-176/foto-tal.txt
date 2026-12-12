@@ -1,0 +1,4 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+9c6afe56 4 fyra nivåer, källans punktlista skriver talet med bokstäver
+e7328eb5 2 två skenor räknade på bilden i position 5
