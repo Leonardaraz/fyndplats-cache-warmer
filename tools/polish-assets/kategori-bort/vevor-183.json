@@ -1,0 +1,27 @@
+{
+  "namn": "vevor-183",
+  "rader": [
+    {
+      "kort": "93de225a",
+      "pid": "93de225a-e67e-4274-9799-e4913a2e78cf",
+      "bort": [
+        "Trädgård & Utemöbler > Solskydd & Paviljonger"
+      ],
+      "behall": [
+        "Trädgård & Utemöbler",
+        "Trädgård & Utemöbler > Skärmtak & entrétak"
+      ]
+    },
+    {
+      "kort": "8315c0c2",
+      "pid": "8315c0c2-0398-4935-a6f9-f0afb313e382",
+      "bort": [
+        "Bygg & Renovering > Beslag & järnvaror",
+        "Bygg & Renovering"
+      ],
+      "behall": [
+        "Möbler"
+      ]
+    }
+  ]
+}
