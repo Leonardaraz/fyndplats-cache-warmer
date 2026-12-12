@@ -1,0 +1,29 @@
+{
+  "namn": "vevor-181",
+  "rader": [
+    {
+      "kort": "fa22ad06",
+      "pid": "fa22ad06-05e6-4ad6-a987-84bf52ec67fb",
+      "bort": [
+        "Bygg & Renovering > Byggmaterial & byggverktyg",
+        "Bygg & Renovering"
+      ],
+      "behall": [
+        "Hem & Inredning",
+        "Hem & Inredning > Dekoration & Prydnad"
+      ]
+    },
+    {
+      "kort": "78efb349",
+      "pid": "78efb349-43fe-48e7-b8d8-be33132768f9",
+      "bort": [
+        "Sport & Fritid > Spel & bordsspel",
+        "Sport & Fritid"
+      ],
+      "behall": [
+        "Barn & Familj",
+        "Barn & Familj > Utelek & Spel"
+      ]
+    }
+  ]
+}
