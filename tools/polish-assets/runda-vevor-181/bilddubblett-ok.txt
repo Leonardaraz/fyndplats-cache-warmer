@@ -1,0 +1,22 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+fa22ad06 1 7 olika färg: panelen har olika trälameller och olika färg, och varje val behåller sin egen bild
+fa22ad06 4 10 olika färg: panelen har olika trälameller och olika färg, och varje val behåller sin egen bild
+fa22ad06 6 12 olika färg: panelen har olika trälameller och olika färg, och varje val behåller sin egen bild
+fa22ad06 16 22 olika färg: panelen har olika trälameller och olika färg, och varje val behåller sin egen bild
+5bac17e6 4 9 rullar med olika bredd och lite olika vinkel, och varje val behåller sin egen bild
+5bac17e6 5 10 rullar med olika bredd och lite olika vinkel, och varje val behåller sin egen bild
+5bac17e6 6 11 rullar med olika bredd och lite olika vinkel, och varje val behåller sin egen bild
+da5d5933 10 11 rullar med olika bredd och lite olika vinkel, och varje val behåller sin egen bild
+5bac17e6:10 da5d5933:10 olika rullar: rullarna har olika bredd och proportioner och visas från olika vinklar, så de är inte samma foto
+5bac17e6:10 da5d5933:11 olika rullar: rullarna har olika bredd och proportioner och visas från olika vinklar, så de är inte samma foto
+5bac17e6:10 da5d5933:4 olika rullar: rullarna har olika bredd och proportioner och visas från olika vinklar, så de är inte samma foto
+5bac17e6:11 da5d5933:12 olika rullar: rullarna har olika bredd och proportioner och visas från olika vinklar, så de är inte samma foto
+5bac17e6:4 da5d5933:10 olika rullar: rullarna har olika bredd och proportioner och visas från olika vinklar, så de är inte samma foto
+5bac17e6:4 da5d5933:11 olika rullar: rullarna har olika bredd och proportioner och visas från olika vinklar, så de är inte samma foto
+5bac17e6:4 da5d5933:4 olika rullar: rullarna har olika bredd och proportioner och visas från olika vinklar, så de är inte samma foto
+5bac17e6:5 da5d5933:10 olika rullar: rullarna har olika bredd och proportioner och visas från olika vinklar, så de är inte samma foto
+5bac17e6:5 da5d5933:11 olika rullar: rullarna har olika bredd och proportioner och visas från olika vinklar, så de är inte samma foto
+5bac17e6:5 da5d5933:4 olika rullar: rullarna har olika bredd och proportioner och visas från olika vinklar, så de är inte samma foto
+5bac17e6:9 da5d5933:10 olika rullar: rullarna har olika bredd och proportioner och visas från olika vinklar, så de är inte samma foto
+5bac17e6:9 da5d5933:11 olika rullar: rullarna har olika bredd och proportioner och visas från olika vinklar, så de är inte samma foto
+5bac17e6:9 da5d5933:4 olika rullar: rullarna har olika bredd och proportioner och visas från olika vinklar, så de är inte samma foto
