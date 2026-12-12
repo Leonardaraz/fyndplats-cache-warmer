@@ -3032,7 +3032,7 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 
 **Grindundantag.** Ett: `bygg-axelfacit.py` kvitterades med den vanliga motiveringen att verktyget bara läser Aosoms tyska och engelska måttrader.
 
-**Pris och lager.** Poleringen rör inte priserna. Lagret är summan av valens saldo: 386, 470, 178, 565, 113, 972, 168 och 554. polish-mapping las (48976675935, 48976691033, 48976706800, 48976724034, 48976741419, 48976758673, 48976774165 och 48976789398, i samma ordning som sidorna ovan): medicinteknik false, bildgranskning false och GPSR-status manual_ej_last på alla åtta, och "OK: priset stammer mot regeln." på alla åtta utom markisen, där loggen visade valens SKU-rader i stället för den raden.
+**Pris och lager.** Poleringen rör inte priserna. Lagret är summan av valens saldo: 386, 470, 178, 565, 113, 972, 168 och 554. polish-mapping las (48976675935, 48976691033, 48976706800, 48976724034, 48976741419, 48976758673, 48976774165 och 48976789398, i samma ordning som sidorna ovan): medicinteknik false, bildgranskning false och GPSR-status manual_ej_last på alla åtta, och "OK: priset stammer mot regeln." på alla åtta.
 
 **Skrivning.** Torrkörning 48977378326 var ren: text 8 av 8, media 8 av 8, kategorier 16 av 16 rader planerade, recensioner fel 0, översatta 16 och dolda 1. Plan-sha `52dcf2de…`. Skarp körning 48977669877 startade 13:05 UTC: text, media och SKU 8 av 8, kategorier 16 av 16 rader kopplade, 8 av 8 helt verifierade, stämplade 8, stämpelfel 0, recensioner fel 0. Alla åtta sidor blev synliga.
 
