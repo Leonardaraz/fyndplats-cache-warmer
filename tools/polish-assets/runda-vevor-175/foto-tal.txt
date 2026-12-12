@@ -1,0 +1,7 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+09d9c149 2 två små hål räknade på locket på bilden i position 1
+2191a783 4 fyra typer av krokar, källans punktlista skriver talet med bokstäver
+541dcf26 2 två fickor, källans punktlista skriver dubbla förvaringsfickor med en avtagbar framficka och en nätficka bak
+b2836bdd 3 tre bilder med kartongvagnen räknade i position 4, 5 och 6
+ef1b3323 3 tre bilder med plattformsvagnen räknade i position 4, 5 och 6
