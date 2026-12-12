@@ -72,6 +72,13 @@ värde är samma sort (`lib/import/valnamn.ts`):
 
 - mått i flera led ("120 × 60 cm", "Ø38 × 90 cm") → "Mått". 568 av de 913 använda valen i
   "Storlek" var sådana.
+- ☠️ **Hela värdet ska vara mått** (skärpt 2026-12-12). Första natten fick en VEVOR-familj axeln
+  "Mått" för sidoväggar till ett taktält: "3 sidoväggar för 3,05x3,05 m taktält". Värdet nämner ett
+  mått men väljer antal väggar. Nu får bara tal, enheter, ledbokstäver (L, B, H, D) och skiljetecken
+  stå i ett mått. Mätt mot "Storlek" i Wix: 498 av 913 värden är rena mått (förut räknades 533).
+  De 35 som föll bort nämner bara ett mått: sängstorlekar ("King, 2095 × 1930 mm"), "Passar till
+  4x6 m pooler", färger ("350x250x73 mm (Orange)"), former ("Oval 12x24 fot"), antal ("1 st",
+  "1 fack – 59 × 30 × 40 cm") och paneler. De heter "Storlek" som förut.
 - volymer ("500 ml") → "Volym", vikter ("5 kg") → "Vikt", diametrar ("Ø 60 cm") → "Diameter".
 - ☠️ Ett ensamt mått ("75 mm"), klädstorlekar och blandade sorter heter "Storlek" som förut. Ett
   ensamt mått kan vara en längd, en bredd eller en diameter, och ett fel namn är värre än ett vagt.

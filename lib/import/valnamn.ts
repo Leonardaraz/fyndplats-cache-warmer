@@ -11,7 +11,7 @@
 //   Vikt      en vikt ("5 kg", "500 g")
 //   Diameter  en diameter ("Ø 60 cm")
 //
-// Fem egenskaper som inte ska tas bort:
+// Sex egenskaper som inte ska tas bort:
 //
 // 1. ☠️ Bara axeln "Storlek" byter namn, och bara när VARJE värde är samma sort.
 //    Ett ensamt mått ("75 mm") kan vara en längd, en bredd eller en diameter och
@@ -22,6 +22,13 @@
 // 4. En klädstorlek med mått inom parentes ("S (120 × 60 cm)") är en storlek.
 // 5. Ett mått med flera led måste ha en längdenhet ("120 × 60" utan enhet kan
 //    vara en modellbeteckning).
+// 6. ☠️ HELA värdet ska vara mått (2026-12-12). Första natten fick en VEVOR-familj
+//    axeln "Mått" för "3 sidoväggar för 3,05x3,05 m taktält": värdet nämner ett
+//    mått men väljer antal väggar. Bara tal, enheter, ledbokstäver (L, B, H, D)
+//    och skiljetecken får stå i ett mått. Mätt mot "Storlek" i Wix: 498 av 913
+//    värden är rena mått, och de 35 som bara nämner ett ("King, 2095 × 1930 mm",
+//    "Passar till 4x6 m pooler", "350x250x73 mm (Orange)", "1 fack – 59 × 30 ×
+//    40 cm") heter Storlek som förut.
 //
 // Ren modul.
 
@@ -44,10 +51,26 @@ const DIAMETER = new RegExp(String.raw`^(?:Ø|⌀|diameter|dia\.?)\s*${TAL}\s*(?
 
 const ren = (v: string) => v.replace(/\s+/g, " ").trim();
 
+/**
+ * Det som får stå i ett mått (egenskap 6): tal, längdenheter, ledbokstäverna
+ * L, B, H, D och W, "ca", Ø, och skiljetecken som ×, /, parenteser, ±, ≈ och
+ * tankstreck. En enhet eller ledbokstav räknas bara när den står för sig själv,
+ * inte inuti ett ord.
+ */
+const MATTETS_DELAR = new RegExp(
+  String.raw`${TAL}|(?<![a-zåäö])${LANGDENHET}(?![a-zåäö])|(?<![a-zåäö])(?:l|b|h|d|w|ca)(?![a-zåäö])\.?|[ø⌀x×*\/()\[\],.:;+±≈~–—-]|\s`,
+  "gi",
+);
+
+/** Står det bara mått i värdet: blir inga bokstäver kvar när måttets delar tas bort? */
+function arBaraMatt(s: string): boolean {
+  return !/[a-zåäöéü]/i.test(s.replace(MATTETS_DELAR, ""));
+}
+
 /** "120 × 60 cm", "80 x 30 x 1,38 tum / 2035 x 765 x 35 mm", "Ø38 × 90 cm". */
 export function arMattMedFleraLed(v: string): boolean {
   const s = ren(v);
-  return KEDJA.test(s) && HAR_LANGDENHET.test(s) && !KLADSTORLEK_FORST.test(s);
+  return KEDJA.test(s) && HAR_LANGDENHET.test(s) && !KLADSTORLEK_FORST.test(s) && arBaraMatt(s);
 }
 
 export function arVolym(v: string): boolean {

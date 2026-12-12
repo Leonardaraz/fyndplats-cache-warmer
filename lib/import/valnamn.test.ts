@@ -29,6 +29,35 @@ describe("arMattMedFleraLed", () => {
   ])("%s är inget mått med flera led", (v) => {
     expect(arMattMedFleraLed(v)).toBe(false);
   });
+
+  // Egenskap 6 (2026-12-12): riktiga värden ur Wix lista "Storlek" och nattens familj.
+  it.each([
+    "26x5,8x4 tum ± 0,4 tum / 660x147x102 mm ±10 mm",
+    "1180–5550 x 600 x 155 mm",
+    "18x12x14 tum (≈46 × 30 × 36 cm)",
+    "8 fot 10 tum x 22 fot",
+    "70X50Cm",
+    "3x2.1m",
+    "ca 120 x 60 cm",
+  ])("☠️ %s är ett rent mått och heter Mått", (v) => {
+    expect(arMattMedFleraLed(v)).toBe(true);
+  });
+
+  it.each([
+    "3 sidoväggar för 3,05x3,05 m taktält",
+    "1 sidovägg med fönster för 3,05x3,05 m taktält",
+    "Passar till 4x6 m pooler",
+    "King, 2095 × 1930 mm",
+    "350x250x73 mm (Orange)",
+    "Oval 12x24 fot",
+    "68 × 80 cm paneler",
+    "1 fack – 59 × 30 × 40 cm",
+    "38.6x15.2 tum 1 st (≈98 × 39 cm)",
+    "590x790x40 mm-1 st",
+    "6x50 ft-10 mil",
+  ])("☠️ %s nämner ett mått men väljer något annat, och heter Storlek", (v) => {
+    expect(arMattMedFleraLed(v)).toBe(false);
+  });
 });
 
 describe("volym, vikt och diameter", () => {
