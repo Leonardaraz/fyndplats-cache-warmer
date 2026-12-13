@@ -28,7 +28,7 @@ test("sidans literal och konstanten är samma tal", () => {
   const m = sida.match(/export const revalidate = (\d+);/);
   assert.ok(m, "hittade ingen `export const revalidate = <tal>;` i produktsidan");
   assert.equal(Number(m[1]), PRODUKTSIDA_SEKUNDER);
-  assert.equal(PRODUKTSIDA_SEKUNDER, 6 * 3600, "säkerhetsnätet är sex timmar tills Leonard sagt annat");
+  assert.equal(PRODUKTSIDA_SEKUNDER, 24 * 3600, "säkerhetsnätet är ett dygn (Leonard 2026-12-13)");
 });
 
 test("inga produktsidor förbyggs (de kallstartade och hämtade hela katalogen)", () => {
@@ -48,8 +48,13 @@ test("produktsidans hämtningar använder sidans livslängd och egna taggar", ()
   );
   assert.match(las("lib/review-aggregates.ts"), /revalidate: PRODUKTSIDA_SEKUNDER/);
   assert.match(las("lib/gpsr.ts"), /tags: \["gpsr", gpsrTagg\(productId\)\]/);
-  // Sidfotens Google-betyg: token-hämtningen (50 min) ligger inne i unstable_cache.
-  assert.match(las("lib/google-reviews.ts"), /unstable_cache\(hamtaGoogleReviews, \["google-reviews-v1"\], \{\s*revalidate: 21600,/);
+  // ☠️ Sidfotens Google-betyg finns på varje produktsida, och unstable_cache:s
+  // revalidate sänker sidans tid. Med sex timmar här stannade produktsidan på
+  // sex timmar fast den sade ett dygn (2026-12-13). Token-hämtningen (50 min)
+  // ligger inne i cachen och räknas inte.
+  const google = las("lib/google-reviews.ts");
+  assert.match(google, /unstable_cache\(hamtaGoogleReviews, \["google-reviews-v1"\], \{\s*revalidate: PRODUKTSIDA_SEKUNDER,/);
+  assert.match(google, /next: \{ revalidate: PRODUKTSIDA_SEKUNDER, tags: \["google-reviews"\] \}/);
 });
 
 test("ingen annan modul har en kort revalidate utan att stå på listan", () => {

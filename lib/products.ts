@@ -169,7 +169,7 @@ const WIX_SITE_ID = process.env.WIX_SITE_ID || "e6d27e90-4749-4720-9afe-0bbe91c1
 // tömmer /api/cron/uppdatera-andrade posten.
 //
 // Fail-open: ingen nyckel / fel → null. Då får alla varianter baspriset, så
-// sidan byggs om efter fem minuter i stället för sex timmar (kortLivslangd).
+// sidan byggs om efter fem minuter i stället för ett dygn (kortLivslangd).
 const fetchV3ProductRaw = cache(async (productId: string): Promise<any | null> => {
   if (!WIX_API_KEY || !productId) return null;
   try {
@@ -527,7 +527,7 @@ const FALLBACK_PRODUCTS: Product[] = (local as Array<Record<string, unknown>>)
 
 // Kataloger som inte är hela sanningen: reservlistan och en kapad hämtning.
 // En sida som byggs på en sådan (tom meny, inga liknande produkter) får bara
-// leva fem minuter, inte produktsidans sex timmar — se getProducts.
+// leva fem minuter, inte produktsidans dygn — se getProducts.
 const DEGRADERADE = new WeakSet<Product[]>([FALLBACK_PRODUCTS]);
 
 /** Sant för reservlistan och en kapad hämtning. Varukorgens förslag sparar
@@ -771,11 +771,11 @@ async function hamtaKatalog(): Promise<Product[]> {
 // React cache() adds per-request memoisation on top of the module-level promise — harmless
 // here (the module cache short-circuits the body) but makes the dedupe semantics explicit.
 //
-// ☠️ EN DEGRADERAD KATALOG FÅR INTE LEVA SEX TIMMAR PÅ EN SIDA. Hämtningen sker
+// ☠️ EN DEGRADERAD KATALOG FÅR INTE LEVA ETT DYGN PÅ EN SIDA. Hämtningen sker
 // en gång per instans, så felet syns bara i den request som gjorde den — men
 // varje sida som byggs på reservlistan eller en kapad lista (tom meny, inga
-// liknande produkter, fel brödsmulor) hade annars cachats i produktsidans sex
-// timmar. Kollen görs därför på VÄRDET, i varje anropares rendering.
+// liknande produkter, fel brödsmulor) hade annars cachats i produktsidans
+// dygn. Kollen görs därför på VÄRDET, i varje anropares rendering.
 export const getProducts = cache(async (): Promise<Product[]> => {
   if (!productsPromise) {
     // Kopian sätter katalogHamtad till sin egen ålder när den läses.
@@ -1152,7 +1152,7 @@ export const getProduct = cache(async (slug: string): Promise<Product | undefine
   }
   // RESERVVÄGEN: Wix-uppslaget föll eller hittade inget, och instansens
   // katalogkopia får svara. Den kan vara timmar gammal och saknar variantpriserna
-  // från V3, så en sida byggd på den ska inte ligga i sex timmar.
+  // från V3, så en sida byggd på den ska inte ligga ett dygn.
   await kortLivslangd();
   const list = await getProducts();
   const reserv = list.find((p) => p.slug === slug);
@@ -1563,7 +1563,7 @@ export async function fetchAllVariantsRaw(): Promise<any[]> {
  * Bara för flödena: produktsidan läser varans eget märke ur sin V3-rad
  * (`marke`, produktGrund) och anropar inte det här.
  *
- * Hela kartan är EN cachepost i sex timmar (unstable_cache). Inne i cachen
+ * Hela kartan är EN cachepost i ett dygn (unstable_cache). Inne i cachen
  * hämtar Next varje sida utan egen cache (patch-fetch.js, 'unstable-cache'), så
  * markörkedjan ger inga cache-missar längre. Svepet (lib/varumarken-svep.ts)
  * kastar vid fel i stället för att lämna en delvis karta: då står den förra
@@ -1909,7 +1909,7 @@ async function fetchCollections(): Promise<Collection[]> {
 export const getCollections = cache(async (): Promise<Collection[]> => {
   if (!collectionsPromise) collectionsPromise = fetchCollections();
   const lista = await collectionsPromise;
-  // Tomt betyder fel (se ovan). Sidan byggs då om efter fem minuter, inte sex timmar.
+  // Tomt betyder fel (se ovan). Sidan byggs då om efter fem minuter, inte ett dygn.
   if (lista.length === 0) await kortLivslangd();
   return lista;
 });

@@ -27,10 +27,21 @@ fort någon tittade (kund, sökmotor, länkförladdning).
 
 **Så fungerar det nu** (`lib/produkt-cache.ts` har detaljerna):
 
-- Produktsidan och varje hämtning på dess väg lever **sex timmar** — ett
+- Produktsidan och varje hämtning på dess väg lever **ett dygn** — ett
   säkerhetsnät, inte färskheten. `lib/produkt-cache.test.ts` fäller en ny modul
   i `lib/` eller `components/` med kortare `revalidate` som inte står på den
   granskade listan.
+- **Ett dygn sedan 2026-12-13** (Leonard; sex timmar dessförinnan). Mätt samma
+  dag: produktsidan byggdes om ungefär 32 000 gånger per dygn, och ungefär tre
+  av fyra ombyggnader var tidsstyrda (säkerhetsnätet gick ut), inte ändringar.
+  ☠️ Sidfotens Google-betyg (`lib/google-reviews.ts`) låg på sex timmar i
+  `unstable_cache` och hade hållit kvar varje produktsida på sex timmar:
+  `unstable_cache` sänker sidans tid precis som `fetch`
+  (`node_modules/next/dist/server/web/spec-extension/unstable-cache.js`). Det
+  läser nu `PRODUKTSIDA_SEKUNDER`. Hämtningar utan cache-val (menyn,
+  populariteten, katalogen, bilderna) sänker inte tiden: i en ISR-ombyggnad
+  hämtas de om men räknas inte (`autoNoCache` i
+  `node_modules/next/dist/server/lib/patch-fetch.js`).
 - **En ändring tömmer bara sin egen produkt.** `/api/cron/uppdatera-andrade`
   (var femte minut, fönster elva minuter) läser Wix `updatedDate`, nya ordrar
   och motorns `/api/review-andringar`, tömmer `produkt-<id>` eller
@@ -49,13 +60,13 @@ fort någon tittade (kund, sökmotor, länkförladdning).
   utkast gav förut "värmde 0 av 74 (fel 74)" i varje körning.
 - ☠️ **Cronen kräver `CRON_SECRET`.** Saknas den svarar
   `/api/cron/uppdatera-andrade` 503 och ingenting töms — då gäller bara
-  säkerhetsnätet på sex timmar.
+  säkerhetsnätet på ett dygn.
 - ☠️ **Töm aldrig med en global tagg** (`reviews`, `gpsr`): den sitter på varje
   produktsida och tömmer alla ~3 700 på en gång.
 - ☠️ **Aldrig `cache: "no-store"` i en sidrendering** — det gör ISR-sidan
   dynamisk och Next svarar 500 (se `lib/popularity.ts`).
 - En sida byggd på reservdata (Wix eller motorn svarade inte, en kapad katalog,
-  tomma kategorier) lever fem minuter, inte sex timmar: `kortLivslangd()` i
+  tomma kategorier) lever fem minuter, inte ett dygn: `kortLivslangd()` i
   `lib/kort-livslangd.ts`.
 - En produkt som raderas i Wix utan att döljas först syns inte i `updatedDate`
   och töms inte — dess sida ligger kvar tills säkerhetsnätet går ut. Dölj först.
@@ -271,8 +282,9 @@ Fem egenskaper som inte ska tas bort:
    kategorier ordnas med `MAIN_ORDER` som förut (`populara()`). Provet fäller
    en katalogläsning i filen.
 
-En cachad produktsida bär redan i dag ett sidhuvud som kan vara sex timmar
-gammalt, så den färdiga menyns högst 15 minuter ändrar ingenting kunden ser.
+En cachad produktsida bär redan i dag ett sidhuvud som kan vara ett dygn
+gammalt (sex timmar före 2026-12-13), så den färdiga menyns högst 15 minuter
+ändrar ingenting kunden ser.
 
 ## Morgonmejlets ⚠️-ruta: bara avvikelser (2026-10-29)
 
@@ -4343,7 +4355,7 @@ periodens slut.
   VEVOR). I produktion var 4 049 av 4 051 felrader på ett dygn
   `fetchVarumarken failed: HTTP 429`, och ett fel gav en delvis karta, så att
   VEVOR-varor fick märket Fyndplats. Flödena läser kartan ur EN cachepost
-  (`unstable_cache`, sex timmar). Svepet (`lib/varumarken-svep.ts`) väntar ut
+  (`unstable_cache`, ett dygn sedan 2026-12-13). Svepet (`lib/varumarken-svep.ts`) väntar ut
   429 och kastar hellre än lämnar en delvis karta, så att den förra hela kartan
   står kvar. `lib/varumarken-svep.test.ts` vaktar.
 - **Två kort i bredd på mobil** också på startsidan, /butik, "Liknande

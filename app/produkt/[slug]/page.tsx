@@ -40,7 +40,7 @@ import { hjaltebildKandidater } from "../../../lib/hjaltebild-varm";
 import { HERO_SIZES } from "../../../lib/bild-sizes";
 import "./gowish.css";
 
-// ISR: produktsidan cachas i SEX TIMMAR, och det är ett säkerhetsnät — inte
+// ISR: produktsidan cachas i ETT DYGN, och det är ett säkerhetsnät — inte
 // färskheten. En ändring på produkten (pris, lager, synlighet, text, bilder,
 // recensioner) tömmer sidan direkt: /api/cron/uppdatera-andrade läser Wix
 // updatedDate och motorns recensionsändringar var femte minut, motorn säger
@@ -53,7 +53,7 @@ import "./gowish.css";
 // sidan: V3-hämtningens 300 s gjorde att sidan i praktiken byggdes om var femte
 // minut (mätt 2026-09-30, ~24 000 ombyggnader per dygn). Reservdata förkortar
 // livslängden till fem minuter via lib/kort-livslangd.ts, med flit.
-export const revalidate = 21600;
+export const revalidate = 86400;
 // dynamicParams=true: produkter utanför generateStaticParams (long-tail + nya
 // efter deploy) renderas on-demand vid första träffen och cachas sen.
 export const dynamicParams = true;

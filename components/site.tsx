@@ -115,7 +115,7 @@ export async function SiteFooter() {
   // Vercel. Tom env → ingen widget, inget Trustpilot-script (noll extra request).
   const trustpilotBU = (process.env.TRUSTPILOT_BUSINESS_UNIT_ID || "").trim();
   // Google-betyget: live när Business Profile-API:t svarar, annars reserven.
-  // ISR-cachat i 6 h och delat med startsidan/omdömessidan → inget extra anrop
+  // Cachat ett dygn och delat med startsidan/omdömessidan → inget extra anrop
   // trots att sidfoten renderas på varje sida.
   const proof = await getSocialProof();
   return (
