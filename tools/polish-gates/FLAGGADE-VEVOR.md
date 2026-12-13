@@ -3824,11 +3824,11 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 
 **Sammanslagningar.** Inga. Åtta fristående sidor med ett val var: `74a2d837`, `3bda604d`, `73c9ecb0`, `7d3eaeb7`, `78af8b88`, `ab76d52f`, `cff612eb` och `9a9dbb41`.
 
-**SKU-krockar.** Åtta egna SKU:er i `sku.tsv`. Slug-kontrollen gav 0 träffar. `7d3eaeb7` fick ändrad slug och SKU efter att `gate-sku.py` fällde den första formen.
+**SKU-krockar.** Åtta egna SKU:er i `sku.tsv`. `gate-sku.py` gav 0 fynd. `7d3eaeb7` fick ändrad slug och SKU efter att `gate-sku.py` fällde den första formen.
 
 **Bilder.** Fyra struket: `74a2d837` position 3 (inbränd röd skylt med "30s Breaking" i grafiken), `73c9ecb0` position 4 (samma bild från samma vinkel som 3), `cff612eb` position 6 (samma som 4) och `9a9dbb41` position 5 (samma som 3). Alla andra bilder behölls, 44 bilder totalt. Inga tal avlästa på foton.
 
-**Källkonflikter.** `74a2d837`: effekten står som 2000 W på ett ställe och 2200 W på ett annat, och spänningen som 110 V i en punkt och 220 V i en annan. Sidan använder 220 V och 2000 W. Leonard kan vilja kontrollera spänningen mot en riktig vara. `73c9ecb0`: volymen står som 7,5 l, 75 l och 1,8 gallon, så sidan nämner ingen volym. `78af8b88`: vikten är 14 respektive 14,3 kg (det lägre värdet användes) och ett påstående om brandfarlighet stämde inte med resten av källan och utelämnades. `ab76d52f`: volymen står som 13, 23 och 18,9 l, bredden som 64 cm och 650 mm, vikten som 9 och 9,1 kg (de lägsta användes). `9a9dbb41`: verkningsgraden står som 99 % och 93 %, och sidan använder 93 %. `3bda604d`: tomgångseffekten 2000 W utelämnades. `cff612eb`: vikten är fraktvikt och står som "Fraktvikt" 24,65 kg.
+**Källkonflikter.** `74a2d837`: effekten står som 2000 W på ett ställe och 2200 W på ett annat, och spänningen som 110 V i en punkt och 220 V i en annan. Sidan använder 220 V och 2000 W. Leonard kan vilja kontrollera spänningen mot en riktig vara. `73c9ecb0`: kapaciteten står som 7,5 l, 75 l och 1,8 gallon i källan, och sidan använder 1,8 gallon utan omräkning. `78af8b88`: vikten är 14 respektive 14,3 kg och sidan använder 14 kg och ett påstående om brandfarlighet stämde inte med resten av källan och utelämnades. `ab76d52f`: volymen står som 13, 23 och 18,9 l och utelämnades på sidan, svepbredden är 64 cm (650 mm är ytterbredden i måttraden) och vikten står som 9 och 9,1 kg, där sidan använder 9 kg. `9a9dbb41`: verkningsgraden står som 99 % och 93 %, och sidan använder 93 %. `3bda604d`: tomgångseffekten 2000 W utelämnades. `cff612eb`: vikten är fraktvikt och står som "Fraktvikt" 24,65 kg.
 
 **Avvisade och uteslutna kandidater.** `46fb2bc4` hade bara fyra rena bilder och `6475964f` delar fotona med `78af8b88`, så båda byttes ut. Lämnade åt Leonard: alkoholdestillationsapparaterna `a540cffe` och `c18f20cc`, manometersetet för köldmedium `4cb82726` samt syskonen `d560ad30`, `8454ea06` och `dc491bc7`.
 
@@ -3840,7 +3840,7 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 
 **Kategorier.** Planerade: Verktyg & Maskiner › Elverktyg (`74a2d837`, `3bda604d`), Verktyg & Maskiner › Verkstadsmaskiner (`73c9ecb0`), Hem & Inredning › Kassaskåp (`7d3eaeb7`), Bil & Garage › Bilverktyg och Bygg & Renovering › Värme, ventilation & AC (`78af8b88`), Hem & Inredning › Tvätt & städ (`ab76d52f`), Bil & Garage › Domkrafter & billyftar (`cff612eb`) och Bil & Garage › Elbilsladdning & solenergi (`9a9dbb41`). **Borttagna länkar:** importens felaktiga länkar till Bygg & Renovering och Bygg & Renovering › Färg & tapet togs bort på `73c9ecb0` med `kategori-bort.yml` (plan `vevor-211-1`, torrkörning 49144444553, skarp körning 49145005279, 2 länkar). Leonards ja 2026-11-02 gäller den här sortens rättning.
 
-**Pris och lager.** Priskontrollen (polish-mapping, läge `las`) gav STÄMMER på alla åtta. Poleringen rör inte priserna: 2769, 3179, 1339, 2379, 5159, 1239, 1999 och 3899 kr. Lagret är 491, 375, 466, 457, 454, 378, 421 och 405. GPSR-läget är i huvudsak "manual_ej_last", så sidorna skrivs men publiceras inte.
+**Pris och lager.** Poleringen rör inte priserna: 2769, 3179, 1339, 2379, 5159, 1239, 1999 och 3899 kr (som i registret vid urvalet). Lagret är 491, 375, 466, 457, 454, 378, 421 och 405. GPSR-läget i registret är "manual_ej_last" på alla åtta.
 
 **Skrivning.** Plan-sha `bc767819...`. Torrkörning 49141383643 gick rent. Skarp körning 49143766373 startade 17:58 UTC, utanför Aosoms och VEVOR:s synkfönster. Verifierade 8 av 8, stämplade 8, stämpelfel 0.
 
