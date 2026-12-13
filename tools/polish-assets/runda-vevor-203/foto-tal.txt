@@ -1,0 +1,5 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+dc59bfb6 10 antal sandsäckar, klämmor och pålar, avläst på den första produktbilden
+dc59bfb6 2 antal skruvnycklar, avläst på den första produktbilden
+dc59bfb6 15 antal bultar, avläst på den första produktbilden
