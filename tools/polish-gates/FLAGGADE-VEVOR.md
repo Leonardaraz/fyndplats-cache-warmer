@@ -3791,3 +3791,31 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** Orddiffen mot planen är 0 på alla åtta (526, 538, 500, 437, 466, 426, 464 och 485 ord), alt-texter 45 av 45, livegrinden 0 avvikelser och livekollen 8 av 8 OK med rätt brödsmula. Alla åtta sidor gav HTTP 200.
 
 **Urvalet.** Åtta fristående sidor ur de förgranskade enkelartikelsidorna. Alla var `visible: false` med pending_review före skrivningen.
+
+(rl) **Runda vevor-210 (2026-12-13): gravitationsfilter, uppblåsbar filmduk, racingcockpit, däckblåsare, cirkulationspump, kassaskåp, garageportsöppnare och arbetsbord, åtta egna sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor med ett val var: `d6e6b707`, `c6a2e019`, `7b9c3e1f`, `ac3bee1b`, `6241549a`, `877e622c`, `4e7e4859` och `48034d7a`.
+
+**SKU-krockar.** Åtta egna SKU:er i `sku.tsv`: `FP-vattenfilter-gravitation-2-25g`, `FP-filmduk-uppblasbar-3190x1820`, `FP-racingcockpit-sits-1430x640`, `FP-dackblasare-8-liter`, `FP-cirkulationspump-gjutjarn-92w`, `FP-kassaskap-dubbeldorr-5-5cf`, `FP-garageportsoppnare-600n` och `FP-arbetsbord-rostfritt-457x914`. Slug-kontrollen gav 0 träffar.
+
+**Bilder.** Tre struket: `d6e6b707` position 2 (visar en andra, lägre filtertunna, alltså en annan konfiguration), `c6a2e019` position 3 (inbränd text "16ft" i grafiken) och `4e7e4859` position 2 (inbränd text "AI-Generated Character and Scene"). Alla andra bilder behölls, 45 bilder totalt. Inga tal avlästa på foton.
+
+**Källkonflikter.** `c6a2e019`: "16 fot" i titeln stämmer inte med någon mått i källan, så den utelämnades. `877e622c`: titelns "1,6 m²" går inte ihop med 5,5 kubikfot och bultantalet (5, 6 eller 2+4), så sidan använder 5,5 kubikfot och utelämnar bultantalet. `6241549a`: källan säger 220 V (etikettens 220–240 V användes inte), gängan står som "1½ tum (38 mm)" på sidan och "38 mm" i SEO-fälten, NPT och modellnumret på etiketten utelämnades. `7b9c3e1f`: maxbelastning 330 lbs utan kg-omräkning, toleranserna ±2 %, ±5 och ±2 är ur källan. `d6e6b707`: filtren anges 2750 och 2600 liter i källan, sidan använder det lägre värdet 2600 liter. `48034d7a`: NSF-påståendet upprepades inte. `ac3bee1b`: gängan och "120 psi" i namnet gav en SKU-form som grinden fällde, så SKU:n skrevs utan trycksiffran.
+
+**Avvisad kandidat.** `443e14c9` (manuell bladtrimmer) valdes bort: bilderna visar cannabisplantor, vilket är en Google Merchant-risk, och position 6 var samma bild som 5, så färre än fem rena bilder kvarstod.
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterades med den vanliga motiveringen att verktyget bara läser Aosoms tyska och engelska måttrader.
+
+**Texterna.** Skrevs enligt husregeln från 2026-12-13: inga negativa meningar om vad sidan saknar och inget källprat. Livegrinden gav 0 avvikelser i den publicerade texten på alla åtta.
+
+**Recensionerna.** 3 översatta och 3 dolda: `d6e6b707` 1 översatt, `ac3bee1b` 1 översatt och 1 dold (gäller en annan storlek), `48034d7a` 1 översatt, `c6a2e019` 1 dold (säger emot "skrynkelfritt") och `877e622c` 1 dold (tvivlar på brandsäkerheten). Läsning 49137424197 och torrkörning 49137587540 (0 avvikelser).
+
+**Kategorier.** Planerade: Kök & Husgeråd › Köksmaskiner & Apparater (`d6e6b707`), Hem & Inredning › Projektordukar (`c6a2e019`), Hem & Inredning › Hemelektronik & tillbehör (`7b9c3e1f`), Bil & Garage › Bilverktyg (`ac3bee1b`), Bygg & Renovering › Pumpar (`6241549a`), Hem & Inredning › Kassaskåp (`877e622c`), Bil & Garage › Garageinredning (`4e7e4859`) och Företag & Proffs › Storkök & restaurang (`48034d7a`). Inga länkar behövde tas bort: de planerade kategorierna lägger bara till länkar och de nuvarande var förenliga med dem.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`) gav STÄMMER på alla åtta och inga vevorGranskning-flaggor. Poleringen rör inte priserna: 1199, 1239, 5129, 929, 499, 3319, 1699 och 1269 kr. Lagret är 471, 429, 413, 394, 368, 369, 419 och 376. `c6a2e019` har GPSR-läget "ingen_manual", de andra "manual_ej_last".
+
+**Skrivning.** Plan-sha `f96dc4d0...`. Torrkörning 49138337390 gick rent. Skarp körning 49138799237 startade 17:11 UTC, utanför Aosoms och VEVOR:s synkfönster. Verifierade 8 av 8, stämplade 8, stämpelfel 0.
+
+**Live.** Orddiffen mot planen är 0 på alla åtta (601, 570, 515, 494, 547, 590, 462 och 454 ord), alt-texter 45 av 45, livegrinden 0 avvikelser och livekollen 8 av 8 OK med rätt brödsmula. Alla åtta sidor gav HTTP 200.
+
+**Urvalet.** Åtta fristående sidor ur de förgranskade enkelartikelsidorna. Alla var `visible: false` med pending_review före skrivningen.
