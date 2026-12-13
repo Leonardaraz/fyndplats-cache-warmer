@@ -56,7 +56,7 @@
 
 import os, re, sys, unicodedata, html, difflib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gatelib import TILLATNA_TECKEN, MARKEN, ARTNR, LAND, LEV, TYSKA, HOMO
+from gatelib import TILLATNA_TECKEN, MARKEN, ARTNR, LAND, LEV, NEGATIV, TYSKA, HOMO
 
 # ☠️ ORDLISTORNA KOMMER FRAN gatelib — den har filen bar inga egna.
 #
@@ -178,7 +178,7 @@ def _prov():
 
 
 LIVE_GRINDAR = [("HUSMARKE", MARKEN), ("ARTIKELNUMMER", ARTNR), ("LAND", LAND),
-                ("LEVERANTOR", LEV), ("TYSKT", TYSKA), ("HOMOGLYF", HOMO)]
+                ("LEVERANTOR", LEV), ("NEGATIV", NEGATIV), ("TYSKT", TYSKA), ("HOMOGLYF", HOMO)]
 
 
 def svep(prefix, text, klipp=90, undantag=frozenset()):
