@@ -1,0 +1,8 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+4cec4cad 3 5 position 3 visar en kvinna i badkläder som duschar i dörröppningen och position 5 visar tältet tomt
+09f4bbe9:4 d0eae538:4 olika stångsågar, en grön glasfiberstång mot en silverfärgad aluminiumstång med orange ändar, matchningen beror på den långa smala stången mot vit bakgrund
+09f4bbe9:4 d0eae538:5 olika stångsågar, en grön glasfiberstång mot en silverfärgad aluminiumstång med orange ändar, matchningen beror på den långa smala stången mot vit bakgrund
+09f4bbe9:4 d0eae538:6 olika stångsågar, en grön glasfiberstång mot en silverfärgad aluminiumstång med orange ändar, matchningen beror på den långa smala stången mot vit bakgrund
+09f4bbe9:5 d0eae538:4 olika stångsågar, en grön glasfiberstång mot en silverfärgad aluminiumstång med orange ändar, matchningen beror på den långa smala stången mot vit bakgrund
+09f4bbe9:5 d0eae538:5 olika stångsågar, en grön glasfiberstång mot en silverfärgad aluminiumstång med orange ändar, matchningen beror på den långa smala stången mot vit bakgrund
+09f4bbe9:5 d0eae538:6 olika stångsågar, en grön glasfiberstång mot en silverfärgad aluminiumstång med orange ändar, matchningen beror på den långa smala stången mot vit bakgrund
