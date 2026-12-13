@@ -1,0 +1,3 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+ea1c4fea 3 6 i position 6 är gungan vinklad i en lutande ställning med sätet uppåt, medan den hänger rakt i position 3
+b8cd34b7:6 bf171bd6:6 olika produkter, ett fiskespö och en hundlucka, likheten kommer av tunna linjer mot vit bakgrund
