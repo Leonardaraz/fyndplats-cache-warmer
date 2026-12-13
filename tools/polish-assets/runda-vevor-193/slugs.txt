@@ -1,0 +1,8 @@
+e060049f rullvagn-tolv-lador-kromad-stalram
+a83ffbc0 rullvagn-tio-lador-traskiva-stalram
+69cbce08 rullvagn-fyra-lador-stalram-rosenrod
+1400a36c rullvagn-fem-lador-traskiva-vit
+e45e8d13 dubbel-overhylla-stal-fyrtioatta-tum
+93671e0a dubbel-overhylla-stal-sextio-tum
+8c7d9946 hopfallbar-skjutvagn-plattform-pu-hjul
+a6e9d41c hopfallbar-skjutvagn-justerbart-handtag
