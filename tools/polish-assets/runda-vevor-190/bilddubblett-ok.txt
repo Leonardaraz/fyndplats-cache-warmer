@@ -1,0 +1,2 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+73db3b10:6 905b32a2:6 tunnans skalmarkeringar skiljer mellan 250 och 380 liter
