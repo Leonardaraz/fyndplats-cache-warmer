@@ -1543,10 +1543,14 @@ sidans JavaScript 2026-12-13). Från en server svarar det JSON utan
 inloggning, och ett okänt nummer ger 404. Varianten med postnummer används
 inte.
 
-- **Vilka nummer.** Kollinumret (NVE) är ett SSCC: 18 siffror med GS1:s
-  kontrollsiffra, eller samma med 00 framför. DHL och PostNord har också
-  sådana kolli. Hellmann frågas därför bara när 17TRACK och de andra källorna
-  saknar händelser för numret. I `/api/track` sker det efter 17TRACK och
+- ☠️ **Vilka nummer.** Ett kollinummer (NVE) är 18–20 siffror och skickas
+  exakt som det står. Uppslaget av order 10398 visade två kollinummer på 19
+  siffror som börjar på 00, utan GS1:s kontrollsiffra, och samma nummer i
+  tracking_mapping. Hellmanns sökning hittade sändningen bara med numret som
+  det stod: utan 00 svarade den 404. Första versionen krävde ett SSCC med
+  kontrollsiffra och hade aldrig frågat Hellmann om 10398. DHL och PostNord
+  har också kolli med 18–20 siffror. Hellmann frågas därför bara när 17TRACK
+  och de andra källorna saknar händelser för numret. I `/api/track` sker det efter 17TRACK och
   PostNords former och före registreringen hos 17TRACK (lager 2c). I pollen
   sker det efter AliExpress, GLS och 17TRACK-läsningen. Ett nummer som
   Hellmann inte känner kommer källan ihåg i 30 minuter.
@@ -1585,11 +1589,16 @@ gäller alla fraktbolag, inte bara Hellmann.
 att Wix-sändningens bud går igenom maskeringen. Leverantörens namn visas
 aldrig.
 
+**Prövat mot en riktig sändning** (order 10398, ett uppslag med Leonards ja
+2026-12-13, bara fältnamn, format och ja/nej utskrivna). Detaljerna och
+sökningen på kollinumret gav samma sändning, med `roadStatusFilter`
+DELIVERED och tider i ISO utan tidszon. Butikens egen källa
+(`fetchHellmannSparning`) gav Levererad med fem steg för båda kollina. Steget
+Ute för leverans saknade datum i den sändningen. Kollinumren hade egen
+status (`collis[].status`), som inte används.
+
 **Inte gjort:**
 
-- Ingen riktig Hellmann-sändning är uppslagen. Svarets form är byggd ur
-  fältnamnen i Hellmanns JavaScript och provad mot en påhittad fixture. Det
-  första riktiga svaret ska kontrolleras.
 - DSV Road och andra styckegodsbolag har ingen källa. De får vänteläget efter
   två dygn.
 - Wix-webhooken registrerar fortfarande Hellmanns kolli hos 17TRACK. Det

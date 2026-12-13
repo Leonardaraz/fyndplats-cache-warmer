@@ -24,12 +24,15 @@
 //    referens, kolli- och godsuppgifterna och Hellmanns sändningsnummer
 //    stannar i svaret från Hellmann. Hellmanns detaljsida visar avsändaren,
 //    och vår sida finns för att inte göra det.
-// 2. Ett kollinummer (NVE, samma sak som SSCC) är 18 siffror med GS1:s
-//    kontrollsiffra, eller samma sak med AI-prefixet 00 framför. Bara sådana
-//    nummer frågas hos Hellmann. Formen är inte Hellmanns egen, men ett SSCC
-//    är unikt i världen: känner Hellmann numret är det samma kolli. DHL och
-//    PostNord har också kolli med formen, så anroparna frågar Hellmann först
-//    när 17TRACK och de andra källorna saknar händelser för numret.
+// 2. ☠️ Ett kollinummer (NVE) är 18–20 siffror och skickas EXAKT som det
+//    står. Prövat med ett uppslag av order 10398 (Leonards ja 2026-12-13):
+//    båda kollinumren var 19 siffror som börjar på 00, utan GS1:s
+//    kontrollsiffra, och Hellmanns sökning hittade sändningen bara med numret
+//    som det stod. Utan 00 framför svarade den 404. Den första versionen
+//    krävde ett SSCC med kontrollsiffra och tog bort 00, och hade aldrig
+//    frågat Hellmann om 10398. DHL och PostNord har också kolli med 18–20
+//    siffror, så anroparna frågar Hellmann först när 17TRACK och de andra
+//    källorna saknar händelser för numret.
 // 3. ☠️ En retur är inte levererad. Hellmann sätter DELIVERED också när en
 //    retur kommit fram till avsändaren (returnShipmentOriginal), och deras
 //    egen sida skriver då "Return".
@@ -70,27 +73,16 @@ export interface HellmannSparning {
   handelser: HellmannHandelse[];
 }
 
-/** GS1:s kontrollsiffra för de första 17 siffrorna i ett SSCC. */
-function kontrollsiffra(sjutton: string): number {
-  let summa = 0;
-  for (let i = 0; i < sjutton.length; i++) {
-    // Siffran närmast kontrollsiffran väger 3, nästa 1, och så vidare.
-    const vikt = (sjutton.length - i) % 2 === 1 ? 3 : 1;
-    summa += Number(sjutton[i]) * vikt;
-  }
-  return (10 - (summa % 10)) % 10;
-}
-
 /**
- * Kollinumret (18 siffror) när spårningsnumret har ett SSCC:s form, annars
- * null. Tar också emot formen med AI-prefixet 00 framför (20 siffror).
+ * Kollinumret när spårningsnumret har ett kollinummers form (18–20 siffror),
+ * annars null. Numret lämnas som det står: ingen kontrollsiffra krävs och
+ * inget 00 tas bort (egenskap 2).
  */
 export function hellmannKollinummer(sparningsnummer: string): string | null {
   const s = sparningsnummer.trim();
-  const arton = /^\d{20}$/.test(s) && s.startsWith("00") ? s.slice(2) : s;
-  if (!/^\d{18}$/.test(arton)) return null;
-  if (/^0+$/.test(arton)) return null;
-  return kontrollsiffra(arton.slice(0, 17)) === Number(arton[17]) ? arton : null;
+  if (!/^\d{18,20}$/.test(s)) return null;
+  if (/^0+$/.test(s)) return null;
+  return s;
 }
 
 /** Hellmanns sökning på ett kollinummer. */

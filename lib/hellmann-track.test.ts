@@ -56,17 +56,20 @@ const LEVERERAD = {
   },
 };
 
-test("kollinummer: 18 siffror med giltig kontrollsiffra, också med 00 framför", () => {
+test("kollinummer: 18–20 siffror skickas exakt som de står, med 00 kvar och utan kontrollsiffra", () => {
   assert.equal(hellmannKollinummer(KOLLI), KOLLI);
   assert.equal(hellmannKollinummer(` ${KOLLI_2} `), KOLLI_2);
-  assert.equal(hellmannKollinummer(`00${KOLLI}`), KOLLI);
-  assert.equal(hellmannKollinummer("399999999999999993"), "399999999999999993");
+  // ☠️ Formen från order 10398 (påhittade siffror): 19 siffror som börjar på
+  // 00, utan GS1:s kontrollsiffra. Hellmann hittar den bara med 00 kvar.
+  assert.equal(hellmannKollinummer("0034000000000000001"), "0034000000000000001");
+  assert.equal(hellmannKollinummer(`00${KOLLI}`), `00${KOLLI}`);
+  assert.equal(hellmannKollinummer("300000000000000019"), "300000000000000019");
+  assert.equal(hellmannSokUrl("0034000000000000001"), `${HELLMANN_API}/search?hps.collino=0034000000000000001`);
 });
 
-test("kollinummer: fel kontrollsiffra, fel längd, bokstäver och bara nollor frågas inte", () => {
-  assert.equal(hellmannKollinummer("300000000000000019"), null);
+test("kollinummer: fel längd, bokstäver och bara nollor frågas inte", () => {
   assert.equal(hellmannKollinummer("30000000000000001"), null);
-  assert.equal(hellmannKollinummer("3000000000000000180"), null);
+  assert.equal(hellmannKollinummer("300000000000000000001"), null);
   assert.equal(hellmannKollinummer("1Z0000000000000000"), null);
   assert.equal(hellmannKollinummer("000000000000000000"), null);
   // Paketbolagens former är inga kollinummer: DPD 14 siffror, GLS 11.
