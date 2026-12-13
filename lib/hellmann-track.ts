@@ -114,12 +114,20 @@ function obj(v: unknown): Obj | null {
 
 /**
  * En tid ur svaret: ISO-text som den är (också ett datum utan klockslag),
- * millisekunder som ISO, annars null.
+ * ett tal som ISO, annars null. Svarets form är inte prövad mot en riktig
+ * sändning, så de vanliga avvikelserna tas om hand: mellanslag i stället för
+ * T, tysk form (11.12.2026 08:37) och sekunder i stället för millisekunder.
  */
 function tidAv(v: unknown): string | null {
-  if (typeof v === "number" && Number.isFinite(v) && v > 0) return new Date(v).toISOString();
+  if (typeof v === "number" && Number.isFinite(v) && v > 0) return new Date(v < 1e11 ? v * 1000 : v).toISOString();
   if (typeof v !== "string") return null;
-  const s = v.trim();
+  let s = v.trim();
+  const tysk = /^(\d{2})\.(\d{2})\.(\d{4})(?:,?\s+(\d{2}):(\d{2})(?::(\d{2}))?)?$/.exec(s);
+  if (tysk) {
+    const [, d, m, y, h, min, sek] = tysk;
+    s = h ? `${y}-${m}-${d}T${h}:${min}:${sek ?? "00"}` : `${y}-${m}-${d}`;
+  }
+  s = s.replace(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})/, "$1T$2");
   if (!/^\d{4}-\d{2}-\d{2}(?:$|T\d{2}:\d{2})/.test(s)) return null;
   return Number.isNaN(Date.parse(s)) ? null : s;
 }

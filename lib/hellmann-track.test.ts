@@ -199,6 +199,26 @@ test("tider: ett datum utan klockslag räknas, och samma tid följer transportpl
   assert.equal(hellmannDatumUtanTid("2026-01-07T08:37:00"), false);
 });
 
+test("tider: mellanslag, tysk form och sekunder blir samma ISO som Hellmanns vanliga", () => {
+  const s = tolkaHellmannSvar({
+    roadStatusFilter: "DELIVERED",
+    roadTransportPlanIcons: {
+      shipmentInDbDate: Date.UTC(2026, 0, 5, 9, 0) / 1000,
+      shipmentWasTakenOverIconDate: "2026-01-05 15:30:00",
+      shipmentOnRouteToDepotIconDate: "05.01.2026 21:15",
+      shipmentDischargedIconDate: "06.01.2026",
+      shipmentDeliveredIconDate: "2026-13-45T08:37:00",
+    },
+  });
+  assert.ok(s);
+  assert.deepEqual(s.handelser.map((h) => [h.etikett, h.tid]), [
+    ["Ankommen till terminal", "2026-01-06"],
+    ["På väg", "2026-01-05T21:15:00"],
+    ["Hämtad", "2026-01-05T15:30:00"],
+    ["Registrerad", "2026-01-05T09:00:00.000Z"],
+  ]);
+});
+
 test("svar som inte är en sändning ger null", () => {
   for (const svar of [null, undefined, "", 404, {}, [], { error: true, code: 404, message: "Not Found" }]) {
     assert.equal(tolkaHellmannSvar(svar), null, JSON.stringify(svar));
