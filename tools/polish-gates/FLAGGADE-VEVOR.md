@@ -3765,3 +3765,29 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** Orddiffen mot planen är 0 på alla åtta (465, 429, 464, 504, 446, 423, 567 och 367 ord), alt-texter 48 av 48, livegrinden 0 avvikelser och livekollen 8 av 8 OK med rätt brödsmula. Alla åtta sidor gav HTTP 200.
 
 **Urvalet.** Åtta fristående sidor ur de förgranskade enkelartikelsidorna. Alla var `visible: false` med pending_review före skrivningen.
+
+(rk) **Runda vevor-209 (2026-12-13): våffeljärn, poffertjesjärn, två glassmaskiner, köttkvarn, buljongkastrull, hopfällbart piano och bakverksdisplay, åtta egna sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor med ett val var: `318dba91`, `7f4937bf`, `52f10ff4`, `690e4df8`, `70fd2d3c`, `4983dce1`, `e10e77f6` och `cfe87f4a`.
+
+**SKU-krockar.** Åtta egna SKU:er i `sku.tsv`: `FP-vaffeljarn-2000w-2-vaffor`, `FP-poffertjesjarn-25-1700w`, `FP-glassmaskin-kompressor-2l`, `FP-glassmaskin-7-i-1-800w`, `FP-kottkvarn-manuell-klamma`, `FP-buljongkastrull-53-qt`, `FP-hopfallbart-piano-88` och `FP-bakverksdisplay-akryl-2`. Slug-kontrollen gav 0 träffar.
+
+**Bilder.** Tre struket: `690e4df8` position 2 (inbränd engelsk text och säljord i bilden), `52f10ff4` position 6 (samma bild från samma vinkel som position 4) och `cfe87f4a` position 4 (samma bild som position 3). Alla andra bilder behölls. Inga tal avlästa på foton.
+
+**Källkonflikter.** `52f10ff4`: beskrivningen säger fyra lägen men resten tre, så sidan säger tre. `cfe87f4a`: fackstorleken 510 × 350 × 35 mm, brickornas 59,5 × 33,5 cm och namnets yttermått 52,6 × 33,5 × 30,2 cm går inte ihop, så sidan använder bara yttermåtten och utelämnar brickornas mått. `70fd2d3c`: kaliber och modell "#8" utelämnades. `4983dce1`: inga CE- eller standardpåståenden, volymen 50,1 l (inte 50) i sluggen och SEO-titeln. `e10e77f6`: måttet 1260 × 210 × 70 mm anges utan hopfällt eller utfällt läge. `690e4df8`: "RESPEN" i källan är RESPIN på panelen.
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterades med den vanliga motiveringen att verktyget bara läser Aosoms tyska och engelska måttrader.
+
+**Texterna.** Skrevs enligt husregeln från 2026-12-13: inga negativa meningar om vad sidan saknar och inget källprat. Livegrinden gav 0 avvikelser i den publicerade texten på alla åtta.
+
+**Recensionerna.** 13 översatta och 4 dolda: `318dba91` 3 översatta, `7f4937bf` 1 översatt och 1 dold (gäller en annan vara), `52f10ff4` 2 översatta och 2 dolda (säger emot sidans tid för glassen), `690e4df8` 2, `70fd2d3c` 3, `4983dce1` 1 dold (handlar om säljarens kundtjänst) och `e10e77f6` 2. Läsning 49135191554 och torrkörning 49135434412 (0 avvikelser).
+
+**Kategorier.** Planerade: Kök & Husgeråd › Köksmaskiner & Apparater (`318dba91` och `7f4937bf`), › Glass-, is- & dessertmaskiner (`52f10ff4` och `690e4df8`), › Köttkvarnar & charkuteri (`70fd2d3c`), Företag & Proffs › Storkök & restaurang (`4983dce1` och `cfe87f4a`) och Sport & Fritid › Hobby & musik (`e10e77f6`). **Länk borttagen** (Leonards ja 2026-11-02 till att importens felaktiga kategorilänkar tas bort): Kök & Husgeråd › Miniugnar & airfryers på `318dba91` och `7f4937bf`, med `kategori-bort.yml`, plan `vevor-209-1`, körning 49138113511. Kvar efteråt: Kök & Husgeråd, Köksmaskiner & Apparater och All Products. Verifierat: 2 av 2 rader, 3 direkta länkar var.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`) gav STÄMMER på alla åtta och inga vevorGranskning-flaggor. Poleringen rör inte priserna: 1449, 1559, 2379, 1999, 829, 1269, 1599 och 1199 kr. Lagret är 401, 372, 438, 361, 352, 344, 331 och 454.
+
+**Skrivning.** Plan-sha `bcc90e03...`. Torrkörning 49135537828 gick rent. Skarp körning 49137397743 startade 16:58 UTC, utanför Aosoms och VEVOR:s synkfönster. Verifierade 8 av 8, stämplade 8, stämpelfel 0.
+
+**Live.** Orddiffen mot planen är 0 på alla åtta (526, 538, 500, 437, 466, 426, 464 och 485 ord), alt-texter 45 av 45, livegrinden 0 avvikelser och livekollen 8 av 8 OK med rätt brödsmula. Alla åtta sidor gav HTTP 200.
+
+**Urvalet.** Åtta fristående sidor ur de förgranskade enkelartikelsidorna. Alla var `visible: false` med pending_review före skrivningen.
