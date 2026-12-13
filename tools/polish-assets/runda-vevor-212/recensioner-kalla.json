@@ -1,0 +1,105 @@
+{
+  "eeaeaa58": {
+    "productId": "eeaeaa58-5708-422e-b035-7d97ab171a89",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "f32a6153": {
+    "productId": "f32a6153-0c39-411e-bf72-99999094ad11",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-xjb5v",
+        "betyg": 5,
+        "datum": "2026-10-15",
+        "foton": 0,
+        "text": "pratique pour repeindre une voiture entiere:)"
+      }
+    ]
+  },
+  "ae101bdd": {
+    "productId": "ae101bdd-5cb0-4731-9df7-8b47a759e944",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "b5821f00": {
+    "productId": "b5821f00-3ff2-47b5-9d63-775debefa5f6",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": []
+  },
+  "910b0da9": {
+    "productId": "910b0da9-c2a5-4176-99d5-7e3581281244",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "7ce5ff71": {
+    "productId": "7ce5ff71-bee2-4ff5-8169-ca5e754a6a71",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-loysku",
+        "betyg": 4,
+        "datum": "2026-10-29",
+        "foton": 0,
+        "text": "Kjøpt sommer 2026. Har brukt alle redskaper, og alt fungerer tilfredsstillende."
+      }
+    ]
+  },
+  "76ca76a3": {
+    "productId": "76ca76a3-abff-4fd8-87ee-526707162adc",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "801a8c2b": {
+    "productId": "801a8c2b-c42e-40fe-90ae-59c5f8e883b9",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1mozmiq",
+        "betyg": 5,
+        "datum": "2026-10-30",
+        "foton": 0,
+        "text": "Great machine, very reliable. Just add oil and use. Perfect."
+      },
+      {
+        "id": "gen-xysl4",
+        "betyg": 4,
+        "datum": "2026-10-01",
+        "foton": 1,
+        "text": "Bueno no la he usado todavía pero ya se ve que es un buen producto.lo único que el envellecedor frontal tiene unas fisuras pero no influye en uso ni manejo."
+      }
+    ]
+  }
+}
