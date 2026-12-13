@@ -55,6 +55,8 @@ test("Known EU carriers pass through with a normalised label", () => {
     ["Bpost", "Bpost"],
     ["PPL", "PPL"],
     ["PPL CZ", "PPL"],
+    ["Hellmann", "Hellmann"],
+    ["Hellmann Worldwide Logistics", "Hellmann"],
   ];
   for (const [input, expected] of cases) {
     assert.equal(maskCarrier(input), expected, `${input} → ${expected}`);

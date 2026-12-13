@@ -1524,6 +1524,85 @@ Proven: `lib/carrier-mask.test.ts` (DHL med alla sex prefix, "Deutsche Post"
 och AliExpress-källans namn, GLS med båda nummerformerna, DSV-avin, andra
 DHL-nummer, samma rad i mejlen och på sidan).
 
+### ☠️ Styckegods med Hellmann: Spåra paket och levererat-mejlet (order 10398, 2026-12-13)
+
+Aosoms stora möbler kan gå som styckegods med Hellmann (road), inte med ett
+paketbolag. Order 10398 skickades 9 december i två kolli och levererades 11
+december 08:37 enligt Hellmann. Spåra paket stod kvar på "Registrerat … den
+första skanningen brukar synas här inom ett dygn" den 13 december, och inget
+levererat-mejl gick. 17TRACK följer inte Hellmanns road-nummer, och
+AliExpress-källan och GLS känner inte paketet. Wix-sändningar sedan 1
+september: en av 373 gick med Hellmann.
+
+**Källan** är `lib/hellmann-track.ts` (regeln, ren) och `lib/hellmann-source.ts`
+(nätet), samma uppdelning som GLS. Hellmanns publika spårningssida slår upp en
+sändning på kollinumret: `GET
+https://public-road.tracking.hellmann.net/public/api/v1/road/search?hps.collino=<NVE>`.
+Det är inget dokumenterat API, utan det deras egen sida använder (läst ur
+sidans JavaScript 2026-12-13). Från en server svarar det JSON utan
+inloggning, och ett okänt nummer ger 404. Varianten med postnummer används
+inte.
+
+- **Vilka nummer.** Kollinumret (NVE) är ett SSCC: 18 siffror med GS1:s
+  kontrollsiffra, eller samma med 00 framför. DHL och PostNord har också
+  sådana kolli. Hellmann frågas därför bara när 17TRACK och de andra källorna
+  saknar händelser för numret. I `/api/track` sker det efter 17TRACK och
+  PostNords former och före registreringen hos 17TRACK (lager 2c). I pollen
+  sker det efter AliExpress, GLS och 17TRACK-läsningen. Ett nummer som
+  Hellmann inte känner kommer källan ihåg i 30 minuter.
+- ☠️ **Bara transportläget lämnar modulen:** status och en händelse per steg,
+  med tid och egen svensk text ("Hellmann har hämtat sändningen från
+  EU-lagret."). Avsändarens filial, ort, namn och referens, godsuppgifterna och
+  Hellmanns sändningsnummer stannar i Hellmanns svar. Hellmanns detaljsida
+  visar avsändaren, så Spåra paket länkar inte dit. Provet fäller om fälten
+  läcker.
+- **Stegen.** Registrerad, Hämtad, På väg, Ankommen till terminal, Ute för
+  leverans och Levererad, ur `roadTransportPlanIcons`. `roadStatusFilter`
+  avgör statusen: DELIVERED blir Delivered, IN_DELIVERY OutForDelivery och
+  IN_CLARIFICATION Exception, som är en avvikelse utan mejl och utan larm.
+  Annars gäller det senaste steget. ☠️ DELIVERED med `returnShipmentOriginal`
+  är en retur som kommit fram till avsändaren. Den blir Returning, och pollen
+  larmar som för andra returer.
+- **Tiderna.** Hellmanns tider är tyska, alltså samma som svenska, och kan
+  sakna tidszon (`svenskVaggklocka(…, "Tyskland", true)`). Ett datum utan
+  klockslag visas som "11 december", och två steg samma dag står i
+  transportplanens ordning.
+
+**Levererat-mejlet.** Pollen (`app/api/cron/ae-delivery-poll`) mejlar via
+kanalen `hellmann-poll`, med samma dedup som de andra. Ute för leverans mejlas
+bara samma dag, som förut. Hellmann står inte i `SISTA_BITEN_MED_EGNA_SMS`,
+för vi vet inte om de skickar egna sms. ☠️ Ett levererat som är äldre än tre
+dygn ger inget mejl, som i 17TRACK-läsningen (`gammalLeverans`), utan raden
+blir bara levererad.
+
+**Vänteläget** (`lib/sparning-vantan.ts`). Har paketet varit skickat i två
+dygn utan en enda händelse visar Spåra paket "Skickad" och "Vi kan inte visa
+händelser för det här paketet ännu. Det betyder inte att något är fel." i
+stället för "Registrerat". Tiden räknas från raden i tracking_mapping. Det
+gäller alla fraktbolag, inte bara Hellmann.
+
+**Fraktbolaget.** "Hellmann" står i allow-listan i `lib/carrier-mask.ts`, så
+att Wix-sändningens bud går igenom maskeringen. Leverantörens namn visas
+aldrig.
+
+**Inte gjort:**
+
+- Ingen riktig Hellmann-sändning är uppslagen. Svarets form är byggd ur
+  fältnamnen i Hellmanns JavaScript och provad mot en påhittad fixture. Det
+  första riktiga svaret ska kontrolleras.
+- DSV Road och andra styckegodsbolag har ingen källa. De får vänteläget efter
+  två dygn.
+- Wix-webhooken registrerar fortfarande Hellmanns kolli hos 17TRACK. Det
+  kostar en registrering och ger inget.
+- Hellmanns villkor för den publika spårningen är inte lästa. Takten är låg:
+  ett uppslag per kundsökning som inte ligger i cachen, och ett per paket och
+  pollkörning (varannan timme), bara för nummer utan andra händelser.
+
+Proven: `lib/hellmann-track.test.ts` (kollinummer, stegen, retur, läckage,
+tider, ordningen i /api/track och i pollen), `lib/sparning-vantan.test.ts`,
+`lib/carrier-mask.test.ts` och `lib/delivery-status.test.ts` (gamla
+levererat).
+
 ## Ej uthämtade paket: 199 kr plus faktisk returfrakt (Leonard 2026-12-08)
 
 Ett paket som inte hämtas ut, eller inte tas emot vid hemleverans, går i retur
