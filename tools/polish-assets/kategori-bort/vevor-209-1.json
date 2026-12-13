@@ -1,0 +1,27 @@
+{
+  "namn": "vevor-209-1",
+  "rader": [
+    {
+      "kort": "318dba91",
+      "pid": "318dba91-551d-4f04-80d3-4eb620789949",
+      "bort": [
+        "Kök & Husgeråd > Miniugnar & airfryers"
+      ],
+      "behall": [
+        "Kök & Husgeråd",
+        "Kök & Husgeråd > Köksmaskiner & Apparater"
+      ]
+    },
+    {
+      "kort": "7f4937bf",
+      "pid": "7f4937bf-037e-4eb9-9cca-b4d4127ff83f",
+      "bort": [
+        "Kök & Husgeråd > Miniugnar & airfryers"
+      ],
+      "behall": [
+        "Kök & Husgeråd",
+        "Kök & Husgeråd > Köksmaskiner & Apparater"
+      ]
+    }
+  ]
+}
