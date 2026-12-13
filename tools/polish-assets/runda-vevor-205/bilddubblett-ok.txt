@@ -1,0 +1,3 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+f98a9d69 4 5 position 5 är en vy snett uppifrån från ett hörn, position 4 är en lägre vy mot en sida
+f98a9d69 4 6 bordet är vridet åt ett annat håll i position 6 så att en annan sida vetter mot kameran
