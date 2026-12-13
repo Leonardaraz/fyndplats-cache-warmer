@@ -1,0 +1,2 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+3ab078ad 4 6 i position 6 är väggen längst fram till vänster delvis uppdragen så att en öppning syns, och en flik syns på högra väggen, medan båda är stängda i position 4
