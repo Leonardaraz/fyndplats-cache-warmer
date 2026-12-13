@@ -40,9 +40,13 @@
   `livegrind.py`) fäller de vanliga formerna, inte alla, så läs sidan som kund (steg 6) med
   samma fråga. De drygt 1 300 sidor som redan hade sådana meningar städades 2026-12-13 med
   `tools/seo-negativt/negativt.js` (verktyget går att köra torrt mot en sida). Två genomgångar
-  av hela butiken efteråt gav inga fler träffar. Medvetet orörda tills Leonard beslutat:
-  meningar som börjar "Uppgifterna skiljer sig åt" och äldre sidor som skriver "källan" eller
-  "punkterna" som avsändare.
+  av hela butiken efteråt gav inga fler träffar. Meningar som börjar "Uppgifterna skiljer sig åt"
+  togs bort 2026-12-13 med `tools/seo-negativt/skiljer.js`, och de vanliga formerna av
+  källhänvisning ("Specifikationen anger att …", "enligt punkterna", "står olika") städades
+  samma dag med `tools/seo-negativt/kallprat.js` (prov: `node tools/seo-negativt/prov-kallprat.js`).
+  Nya texter nämner aldrig källan, punkterna eller specifikationen som avsändare. Kvar tills
+  Leonard beslutat: längre meningar där källorna jämförs ("Specifikationen anger …, och
+  punkterna anger …"). De går inte att städa maskinellt och skrivs om sida för sida.
 - **Rör inte priset.** Prissättningen är Leonards beslut.
 - Butiken är headless Next.js på Vercel och uppdateras utan ny deploy. Produktsidan cachas i
   sex timmar, men butikens cron `uppdatera-andrade` bygger om en ändrad sida inom fem minuter.
