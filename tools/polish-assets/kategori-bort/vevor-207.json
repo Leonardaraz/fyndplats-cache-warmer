@@ -1,0 +1,29 @@
+{
+  "namn": "vevor-207",
+  "rader": [
+    {
+      "kort": "dd10110c",
+      "pid": "dd10110c-46d1-4536-b654-e2f747958702",
+      "bort": [
+        "Verktyg & Maskiner > Verktygsvagnar & verktygslådor",
+        "Verktyg & Maskiner"
+      ],
+      "behall": [
+        "Sport & Fritid",
+        "Sport & Fritid > Friluftsliv & Resa"
+      ]
+    },
+    {
+      "kort": "cac70d2b",
+      "pid": "cac70d2b-84f5-45ac-9349-375c7dc69473",
+      "bort": [
+        "Bygg & Renovering > Badrumsrenovering",
+        "Bygg & Renovering"
+      ],
+      "behall": [
+        "Sport & Fritid",
+        "Sport & Fritid > Friluftsliv & Resa"
+      ]
+    }
+  ]
+}
