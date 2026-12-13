@@ -3739,3 +3739,29 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** Orddiffen mot planen är 0 på alla åtta (460, 514, 458, 480, 567, 452, 445 och 436 ord), alt-texter 44 av 44, livegrinden 0 avvikelser och livekollen 8 av 8 OK med rätt brödsmula efter kategoristädningen. Alla åtta sidor gav HTTP 200.
 
 **Urvalet.** Åtta fristående sidor ur de förgranskade enkelartikelsidorna. Alla var `visible: false` med pending_review före skrivningen.
+
+(rj) **Runda vevor-208 (2026-12-13): chiminea, vedeldad eldstad, gjutjärnspannor, kassaskåp, konstgjorda rosarrangemang, poolfoder, isolerad matlåda och mattunderlägg, åtta egna sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor med ett val var: `7f24308b`, `6bfe3c8f`, `9c89c9c2`, `b9543f8a`, `9ba8d83b`, `c4cdf29a`, `3d1df60f` och `9fe67869`. `3d1df60f` har en väntande syskonsida `0ae6c6a2` (svart, med hjul) som inte slogs ihop.
+
+**SKU-krockar.** Åtta egna SKU:er i `sku.tsv`: `FP-chiminea-20-tum`, `FP-vedeldad-eldstad-710`, `FP-gjutjarnspannor-3-delar`, `FP-kassaskap-1-2-kubikfot`, `FP-rosarrangemang-10-st-bla-vit`, `FP-poolfoder-rund-12-fot-90`, `FP-isolerad-matlada-95-qt` och `FP-mattunderlagg-635-2400`. Slug-kontrollen gav 0 träffar.
+
+**Bilder.** Inget struket (`bilder-bort.tsv` är tom): alla åtta har sex rena bilder. Bortvalda kandidater: `97821468` (spegeldiskokula, inbränd text och AI-märkning, färre än fem rena bilder) och `fa25f2b4` (ljusstakar, dubbletter gav bara fyra bilder). Inga tal avlästa på foton (`foto-tal.txt` är tom).
+
+**Källkonflikter.** `6bfe3c8f`: specifikationen säger Q235A rostfritt stål men texten säger kolstål, så ytterväggen beskrivs som kolstål och ordet rökfri undveks. `b9543f8a`: källan säger 2 låsbultar men fotot visar 3, så antalet utelämnades; hyllans mått krockar med innerdjupet och utelämnades; CE-påståendet upprepades inte. `c4cdf29a`: specifikationen anger poolstorlek 3600 mm mot 365,7 cm och 12 fot, så 3600 utelämnades. `9ba8d83b`: punkterna säger 49 × 21 × 11 cm mot specifikationens 500 × 220 × 120 mm, specifikationen användes. `9c89c9c2`: kockpannställ i titeln är en felöversättning, inget ställ ingår. `3d1df60f`: hjulen sitter i basen enligt källa och foto 3.
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterades med den vanliga motiveringen att verktyget bara läser Aosoms tyska och engelska måttrader.
+
+**Texterna.** Skrevs enligt husregeln från 2026-12-13: inga negativa meningar om vad sidan saknar och inget källprat. Livegrinden gav 0 avvikelser i den publicerade texten på alla åtta.
+
+**Recensionerna.** 12 översatta och 1 dold: `7f24308b` 5 översatta och 1 dold (påstod att eldstaden är barnsäker), `9fe67869` 2, `9c89c9c2` 2, `b9543f8a` 2 och `3d1df60f` 1. De övriga tre hade inga omdömen att besluta. Läsning 49131407423 och torrkörning 49131640538 (0 avvikelser), skrivning i polish-write.
+
+**Kategorier.** Planerade: Trädgård & Utemöbler › Eldkorgar & eldstäder (`7f24308b` och `6bfe3c8f`), Kök & Husgeråd › Köksredskap & Tillbehör (`9c89c9c2`) och › Matförvaring & köksorganisering (`3d1df60f`), Hem & Inredning › Kassaskåp (`b9543f8a`), › Konstväxter (`9ba8d83b`) och › Mattor (`9fe67869`) samt Trädgård & Utemöbler › Pool & spa (`c4cdf29a`). Alla nuvarande länkar kontrollerades mot kategoriträdet (203 kategorier) och var passande, så ingen `kategori-bort` behövdes.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`, körningarna 49131361455 till 49131375441) gav STÄMMER på alla åtta och inga vevorGranskning-flaggor. Poleringen rör inte priserna: 1669, 6699, 779, 1299, 1019, 1099, 2479 och 379 kr. Lagret är 190, 136, 132, 466, 164, 313, 216 och 190.
+
+**Skrivning.** Plan-sha `54f1d860...`. Torrkörning 49131754732 gick rent (0 avvikelser). Skarp körning 49132159872 startade 16:08 UTC, utanför Aosoms och VEVOR:s synkfönster. Verifierade 8 av 8, stämplade 8, stämpelfel 0.
+
+**Live.** Orddiffen mot planen är 0 på alla åtta (465, 429, 464, 504, 446, 423, 567 och 367 ord), alt-texter 48 av 48, livegrinden 0 avvikelser och livekollen 8 av 8 OK med rätt brödsmula. Alla åtta sidor gav HTTP 200.
+
+**Urvalet.** Åtta fristående sidor ur de förgranskade enkelartikelsidorna. Alla var `visible: false` med pending_review före skrivningen.
