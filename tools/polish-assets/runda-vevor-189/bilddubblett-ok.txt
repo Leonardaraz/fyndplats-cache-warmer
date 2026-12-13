@@ -1,0 +1,7 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+c0dda234 1 7 storleksmärket tryckt på brädans sida skiljer mellan längderna
+c0dda234 1 13 storleksmärket tryckt på brädans sida skiljer mellan längderna
+c0dda234 7 13 storleksmärket tryckt på brädans sida skiljer mellan längderna
+c0dda234 6 12 storleksmärket tryckt på brädans sida skiljer mellan längderna
+c0dda234 6 18 storleksmärket tryckt på brädans sida skiljer mellan längderna
+c0dda234 12 18 storleksmärket tryckt på brädans sida skiljer mellan längderna
