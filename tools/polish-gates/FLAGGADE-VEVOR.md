@@ -3715,3 +3715,27 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** Orddiffen mot planen är 0 på alla åtta (530, 505, 499, 565, 600, 505, 519 och 447 ord), alt-texter 47 av 47, "enligt uppgift" och "kan inte garantera" 0 gånger, livegrinden 0 avvikelser och livekollen 8 av 8 OK med rätt brödsmula (Verktyg & Maskiner, Bil & Garage på tre, Sport & Fritid på tre och Hem & Inredning). Alla åtta sidor gav HTTP 200 i den skarpa hämtningen.
 
 **Urvalet.** Åtta fristående sidor ur de förgranskade enkelartikelsidorna med lager på minst fem. Alla var `visible: false` med pending_review före skrivningen.
+
+(ri) **Runda vevor-207 (2026-12-13): hårt fodral, E-spårsset, ogräsduk, avspärrningsstolpar, campingtoalett, vedeldad eldstad, kodlås och bogserrep, åtta egna sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor med ett val var: `dd10110c`, `e8f7d73d`, `a62bcae3`, `7f325dc1`, `cac70d2b`, `585f6451`, `3e1b6cfa` och `cfd329a8`.
+
+**SKU-krockar.** Åtta egna SKU:er i `sku.tsv`: `FP-hart-fodral-ip67`, `FP-e-sparsset-30-delar`, `FP-ograsduk-1-8-x-30-5`, `FP-avsparrningsstolpar-8-st`, `FP-campingtoalett-12-liter`, `FP-vedeldad-eldstad-380`, `FP-mekaniskt-kodlas-14` och `FP-kinetiskt-bogserrep-9-1`. Slug-kontrollen gav 0 träffar.
+
+**Bilder.** Struket (`bilder-bort.tsv`, 4 rader): `e8f7d73d` position 5 (samma skenor som position 4, vridna och beskurna), `7f325dc1` position 5 (samma två stolpar som position 4, spegelvända), `585f6451` position 6 (samma bild från samma vinkel som position 5) och `3e1b6cfa` position 2 (bild med engelsk säljtext). Ett tal är avläst på fotot och inte hämtat ur källtexten: arean 54,9 kvadratmeter på `a62bcae3`, räknad ur rullens mått (`foto-tal.txt`).
+
+**Texterna.** Skrevs enligt husregeln från 2026-12-13: inga negativa meningar om vad sidan saknar. Livegrinden gav 0 avvikelser i den publicerade texten på alla åtta.
+
+**Recensionerna.** 11 översatta och 0 dolda: `e8f7d73d` 3, `7f325dc1` 5, `3e1b6cfa` 1 och `cfd329a8` 2. De övriga fyra hade inga omdömen att besluta. Läsning 49115540896 och torrkörning 49115729766 (0 avvikelser), skrivning i polish-write.
+
+**Kategorier.** Planerade: Sport & Fritid › Friluftsliv & Resa (`dd10110c` och `cac70d2b`), Bil & Garage › Bil & släp (`e8f7d73d` och `cfd329a8`), Trädgård & Utemöbler › Trädgårdsskötsel & Bevattning (`a62bcae3`) och › Eldkorgar & eldstäder (`585f6451`), Företag & Proffs › Butik, evenemang & trafik (`7f325dc1`) och Bygg & Renovering › Dörrar & dörrbeslag (`3e1b6cfa`). Livekollen visade först FEL på brödsmulan för `dd10110c` (Verktyg & Maskiner) och `cac70d2b` (Bygg & Renovering), eftersom importens extralänkar satt kvar. De fyra länkarna (Verktyg & Maskiner med › Verktygsvagnar & verktygslådor på `dd10110c`, Bygg & Renovering med › Badrumsrenovering på `cac70d2b`) togs bort med `kategori-bort` `vevor-207` (plan-sha `536afec4...`, torr 49121257900, skriv 49121400154 kl 14:26 UTC, 4 länkar borttagna, 0 fel, verifierat 2 av 2). Leonards standing ja 2026-11-02 och hans ja 2026-12-13.
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterades med den vanliga motiveringen att verktyget bara läser Aosoms tyska och engelska måttrader.
+
+**Pris och lager.** Poleringen rör inte priserna: 439, 1049, 449, 2429, 1079, 1019, 559 och 829 kr. Lagret är 333, 210, 443, 379, 276, 374, 422 och 389.
+
+**Skrivning.** Första planen föll i torrkörningen 49115898430 på att SEO-titeln för `dd10110c` redan användes av `7316905a`. Titeln byttes till `IP67-fodral med skumfoder och hänglåshål | Fyndplats`, och den nya planen gick rent i torrkörning 49116235451. Skarp körning 49116570707 startade 13:39 UTC, utanför Aosoms och VEVOR:s synkfönster. Verifierade 8 av 8, stämplade 8, stämpelfel 0.
+
+**Live.** Orddiffen mot planen är 0 på alla åtta (460, 514, 458, 480, 567, 452, 445 och 436 ord), alt-texter 44 av 44, livegrinden 0 avvikelser och livekollen 8 av 8 OK med rätt brödsmula efter kategoristädningen. Alla åtta sidor gav HTTP 200.
+
+**Urvalet.** Åtta fristående sidor ur de förgranskade enkelartikelsidorna. Alla var `visible: false` med pending_review före skrivningen.
