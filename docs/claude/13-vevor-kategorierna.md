@@ -183,7 +183,8 @@ Kvar, med flit:
 flyttar produktens `updatedDate` (inte mätt) ser butikens cron
 `uppdatera-andrade` tusentals ändrade produkter, och över 3 000 på elva minuter
 kapar den fönstret: de äldsta ändringarna, också prisändringar på synliga
-sidor, väntar då på säkerhetsnätet (sex timmar). Mät `updatedDate` på en
+sidor, väntar då på säkerhetsnätet (ett dygn sedan 2026-12-13, sex timmar
+dessförinnan). Mät `updatedDate` på en
 kopplad produkt efter första varvet och läs butikens logg efter `[uppdatera]
 fler än`.
 

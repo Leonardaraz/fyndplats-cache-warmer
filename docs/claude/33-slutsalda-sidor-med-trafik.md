@@ -45,7 +45,7 @@ Så görs det, och tre saker att inte missa:
   Publiceras en sådan sida igen: kontrollera varianten, annars visar sidan
   "Slutsåld" med fullt lager.
 - ⚠️ **Räkna med en kvart innan en dold sida pekar vidare.** Produktsidan
-  cachas i sex timmar, och butikens cron `uppdatera-andrade` (var femte
+  cachas i ett dygn (sex timmar före 2026-12-13), och butikens cron `uppdatera-andrade` (var femte
   minut) bygger om sidor vars `updatedDate` flyttats. Tio av tolv adresser
   pekade rätt inom fem minuter och de sista två efter fjorton. Att tömma
   sidan för hand (restock-provets läge `sidan`) behövs inte: två sidor
