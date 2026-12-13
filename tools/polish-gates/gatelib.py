@@ -106,7 +106,7 @@ HOMO = r"[Ѐ-ӿͰ-Ͽ]"
 # ☠️ INGA NEGATIVA MENINGAR OM VAD SIDAN SAKNAR (Leonard 2026-12-13: "du skriver inte det
 # finns ingen uppgift om", "vi skriver inte negativa saker"). Serveringsbrickans flik
 # Produktsäkerhet sa att källan saknade intyg och att sidan inte bekräftade något, och
-# samma slags meningar låg på ca 1 700 sidor (VEVOR-rundorna 199 och framåt och de
+# samma slags meningar låg på drygt 1 300 sidor (VEVOR-rundorna 199 och framåt och de
 # äldre Aosom-sidorna). De städades 2026-12-13 (tools/seo-negativt/negativt.js).
 # LEV ovan tog "framgår inte", "anges inte" och "kan inte garantera", men inte
 # "Det finns ingen uppgift om", "Källan innehåller ingen" eller "Sidan lovar ingen".

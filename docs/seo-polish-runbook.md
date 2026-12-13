@@ -38,8 +38,11 @@
   ("Batterier ingår inte", "Ingen montering krävs", "Stolen saknar armstöd"). Grinden
   **NEGATIV** (`gatelib.NEGATIV`, kör i `gate.py`, `gate-seo.py`, `gate-kategori.py` och
   `livegrind.py`) fäller de vanliga formerna, inte alla, så läs sidan som kund (steg 6) med
-  samma fråga. De ~1 700 sidor som redan hade sådana meningar städades 2026-12-13 med
-  `tools/seo-negativt/negativt.js` (verktyget går att köra torrt mot en sida).
+  samma fråga. De drygt 1 300 sidor som redan hade sådana meningar städades 2026-12-13 med
+  `tools/seo-negativt/negativt.js` (verktyget går att köra torrt mot en sida). Två genomgångar
+  av hela butiken efteråt gav inga fler träffar. Medvetet orörda tills Leonard beslutat:
+  meningar som börjar "Uppgifterna skiljer sig åt" och äldre sidor som skriver "källan" eller
+  "punkterna" som avsändare.
 - **Rör inte priset.** Prissättningen är Leonards beslut.
 - Butiken är headless Next.js på Vercel och uppdateras utan ny deploy. Produktsidan cachas i
   sex timmar, men butikens cron `uppdatera-andrade` bygger om en ändrad sida inom fem minuter.
