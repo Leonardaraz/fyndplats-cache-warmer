@@ -69,8 +69,13 @@ export const dynamicParams = true;
 // är varm, som alla andra ~3 700 produkter. dynamicParams=true ovan gör att ingen
 // sida blir 404, och /api/cron/varm-katalogen värmer katalogen efter en deploy.
 // SEO opåverkat: sitemap.xml listar fortfarande alla produkter.
+// ENGÅNGSBEVIS, MERGAS ALDRIG: två sidor förbyggs så att byggutskriften visar
+// produktsidans verkliga revalidate efter alla hämtningar.
 export async function generateStaticParams() {
-  return [];
+  return [
+    { slug: "utomhusskjul-grantra-lasbara-dorrar" },
+    { slug: "metallskjul-lasbar-dorr-sluttande-tak" },
+  ];
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
