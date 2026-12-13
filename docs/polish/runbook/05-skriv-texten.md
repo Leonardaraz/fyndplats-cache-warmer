@@ -209,6 +209,17 @@ inte veta, o andra saker som man måste veta kan stå med på ett snyggt sätt."
   ("leverantören anger", "tillverkaren rekommenderar", "enligt uppgift") och visa aldrig
   att vi inte vet ("framgår inte", "vi har inga uppgifter om", "vi kan inte lova").
   `gate.py` fångar de vanligaste formerna, inte alla.
+- ☠️ **Inga negativa meningar om vad sidan saknar** *(Leonard 2026-12-13: "du skriver inte det
+  finns ingen uppgift om", "vi skriver inte negativa saker")*. Skriv aldrig "Det finns ingen
+  uppgift om …", "Källan innehåller ingen …", "Sidan lovar ingen …", "Sidan bekräftar inte
+  …", "Specifikationen anger inte …", "uppgift saknas" eller "kan inte garanteras", varken i
+  brödtexten, i Vanliga frågor, i spec-tabellen eller i **Produktsäkerhet**. Saknar källan
+  ett intyg, ett prov, en vikt eller ett mått skriver du ingenting om saken och låter raden
+  eller meningen utgå. En Produktsäkerhet-rad ska säga något som gäller varan, till
+  exempel *Punkterna anger livsmedelsklassat rostfritt stål.*; finns inget sådant skrivs
+  ingen rad. Skriv inte heller en fråga i Vanliga frågor som bara har ett "nej" eller
+  "det framgår inte" till svar. Faktaegenskaper hos varan är inget förbud ("Batterier ingår
+  inte", "Ingen montering krävs"). Grinden NEGATIV fäller formerna ovan.
 - Be aldrig kunden mäta, väga eller kontrollera om varan duger, och lägg inte till ett
   tvivel om ett mått som redan står i tabellen.
 - En gräns som är en del av köpet, som maxlast, förankring i väggen, batterier som inte

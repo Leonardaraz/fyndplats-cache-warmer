@@ -23,6 +23,23 @@
 - Butik **Fyndplats**, site ID `e6d27e90-4749-4720-9afe-0bbe91c1b3d3`, **Catalog V3**.
   V1-siten `8c62127f-…` används inte.
 - Allt kunden ser skrivs på **svenska**.
+- ☠️ **Vi skriver aldrig negativa saker på en produktsida** *(Leonard 2026-12-13, efter att
+  serveringsbrickans flik Produktsäkerhet sagt att källan saknade intyg: "du skriver inte det
+  finns ingen uppgift om", "vi skriver inte negativa saker")*. Ingen mening säger vad sidan,
+  källan eller varan *inte* har, anger eller lovar: **"Det finns ingen uppgift om …"**,
+  **"Källan innehåller ingen …"**, **"Sidan lovar ingen …"**, **"Sidan bekräftar inte …"**,
+  "uppgift saknas", "anges inte", "kan inte garanteras", "Uppgifterna återges inte som
+  löfte". Det som saknas lämnas bara ute, och sidan skriver det den kan stå för. Regeln
+  gäller allt kunden ser: brödtext, Vanliga frågor (ingen fråga utan ett positivt svar),
+  spec-tabellens värden, **fliken Produktsäkerhet** (butiken bygger den ur
+  `<h2>Produktsäkerhet</h2>`-listan i beskrivningen, så en rad som bara förklarar vad som
+  inte intygats stryks hellre än skrivs) samt SEO-titel och meta. Det är bara meningar om
+  *vad vi inte vet eller inte lovar* som förbjuds. En faktaegenskap hos varan står kvar
+  ("Batterier ingår inte", "Ingen montering krävs", "Stolen saknar armstöd"). Grinden
+  **NEGATIV** (`gatelib.NEGATIV`, kör i `gate.py`, `gate-seo.py`, `gate-kategori.py` och
+  `livegrind.py`) fäller de vanliga formerna, inte alla, så läs sidan som kund (steg 6) med
+  samma fråga. De ~1 700 sidor som redan hade sådana meningar städades 2026-12-13 med
+  `tools/seo-negativt/negativt.js` (verktyget går att köra torrt mot en sida).
 - **Rör inte priset.** Prissättningen är Leonards beslut.
 - Butiken är headless Next.js på Vercel och uppdateras utan ny deploy. Produktsidan cachas i
   sex timmar, men butikens cron `uppdatera-andrade` bygger om en ändrad sida inom fem minuter.
