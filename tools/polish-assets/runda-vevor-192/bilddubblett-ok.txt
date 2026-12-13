@@ -1,0 +1,7 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+1037a9a1 1 4 position 4 visar bågarna snett från sidan med fötterna synliga, position 1 visar dem rakt framifrån
+d13ab76b 3 5 position 3 visar tältet med en person som duschar i dörröppningen, position 5 visar det tomt med öppen dörr
+1037a9a1:1 ed910146:4 olika varor, ed910146 visar vita tygpaneler och 1037a9a1 visar bara guldfärgade bågar utan tyg i andra mått
+1037a9a1:1 ed910146:5 olika varor, ed910146 visar vita tygpaneler och 1037a9a1 visar bara guldfärgade bågar utan tyg i andra mått
+1037a9a1:5 ed910146:4 olika varor, ed910146 visar vita tygpaneler och 1037a9a1 visar bara guldfärgade bågar utan tyg i andra mått
+1037a9a1:5 ed910146:5 olika varor, ed910146 visar vita tygpaneler och 1037a9a1 visar bara guldfärgade bågar utan tyg i andra mått
