@@ -13,6 +13,7 @@
 // noten i lib/social-proof.ts). Detta är ENBART visuell visning.
 
 import { unstable_cache } from "next/cache";
+import { PRODUKTSIDA_SEKUNDER } from "./produkt-cache";
 
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
 const REVIEWS_BASE = "https://mybusiness.googleapis.com/v4";
@@ -107,7 +108,7 @@ interface RawReview {
 
 /**
  * Alla omdömen (med text) från Google-företagsprofilen, senaste först. Cachat
- * 6 h. Returnerar tomt om env saknas eller anropet failar → /omdomen fungerar då
+ * lika länge som produktsidan (PRODUKTSIDA_SEKUNDER, ett dygn). Returnerar tomt om env saknas eller anropet failar → /omdomen fungerar då
  * precis som innan (ingen omdömes-sektion renderas).
  *
  * ☠️ VARFÖR unstable_cache OCH INTE BARA FETCH-CACHEN (2026-10-01). Sidfoten
@@ -116,13 +117,19 @@ interface RawReview {
  * hela sidans livslängd till den lägsta fetch-tiden under renderingen — så varje
  * produktsida hade byggts om var 50:e minut, oavsett sidans egen tid. Inne i
  * unstable_cache räknas hämtningarna inte in i sidans tid (node_modules/next/dist/
- * server/lib/patch-fetch.js, 'unstable-cache'); bara cachens egna sex timmar gör det.
+ * server/lib/patch-fetch.js, 'unstable-cache'); bara cachens egen tid gör det.
+ *
+ * ☠️ CACHENS TID FÅR ALDRIG VARA KORTARE ÄN PRODUKTSIDANS (2026-12-13). Sidfoten
+ * finns på varje produktsida, och cachens `revalidate` sänker sidans tid
+ * (node_modules/next/dist/server/web/spec-extension/unstable-cache.js). Med
+ * sex timmar här hade produktsidan stannat på sex timmar fast den sade ett
+ * dygn. Därför samma konstant som sidan.
  *
  * Ett misslyckat anrop KASTAR inne i cachen, så att ett tomt svar aldrig sparas
- * i sex timmar. Felet fångas här ute och blir EMPTY, precis som förut.
+ * i ett dygn. Felet fångas här ute och blir EMPTY, precis som förut.
  */
 const hamtaGoogleReviewsCachat = unstable_cache(hamtaGoogleReviews, ["google-reviews-v1"], {
-  revalidate: 21600,
+  revalidate: PRODUKTSIDA_SEKUNDER,
   tags: ["google-reviews"],
 });
 
@@ -157,9 +164,9 @@ async function hamtaGoogleReviews(): Promise<GoogleReviewsResult> {
 
     const res = await fetch(url.toString(), {
       headers: { Authorization: `Bearer ${token}` },
-      next: { revalidate: 21600, tags: ["google-reviews"] },
+      next: { revalidate: PRODUKTSIDA_SEKUNDER, tags: ["google-reviews"] },
     });
-    // Första sidan faller: kasta, så att inget tomt svar cachas i sex timmar.
+    // Första sidan faller: kasta, så att inget tomt svar cachas i ett dygn.
     // En senare sida som faller ger det vi hunnit hämta.
     if (!res.ok) {
       if (page === 0) throw new Error(`google-reviews: HTTP ${res.status}`);

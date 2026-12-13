@@ -61,7 +61,7 @@ export async function getGpsr(productId: string): Promise<GpsrData | null> {
     return tolkaGpsr(await res.json());
   } catch {
     // Motorn svarade inte (tidsgräns, nätfel). Sidan visas utan flik, men byggs
-    // om efter fem minuter i stället för att sakna fliken i sex timmar.
+    // om efter fem minuter i stället för att sakna fliken i ett dygn.
     await kortLivslangd();
     return null;
   }

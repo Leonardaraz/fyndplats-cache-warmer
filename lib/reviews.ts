@@ -100,7 +100,7 @@ const EMPTY: ProductReviews = {
 /**
  * Godkända recensioner för en produkt, sorterade med foto + senaste först.
  *
- * Cachat lika länge som produktsidan (sex timmar, lib/produkt-cache.ts) och
+ * Cachat lika länge som produktsidan (ett dygn, lib/produkt-cache.ts) och
  * tömt per produkt: när motorn ändrar en recension listar den produkten i
  * motorns /api/review-andringar, och /api/cron/uppdatera-andrade tömmer taggen
  * recensioner-<id>. Den gamla timmen här räckte för att sänka hela sidan till en
@@ -108,7 +108,7 @@ const EMPTY: ProductReviews = {
  *
  * Returnerar tomt om anropet failar — produktsidan fungerar då precis som innan
  * (ingen sektion), aldrig trasig. Men en sådan sida byggs om efter fem minuter
- * (kortLivslangd), annars hade en hicka hos motorn gömt omdömena i sex timmar.
+ * (kortLivslangd), annars hade en hicka hos motorn gömt omdömena i ett dygn.
  * Tidsgränsen finns av samma skäl: utan den kunde en hängande motor hålla uppe
  * hela ombyggnaden.
  */
