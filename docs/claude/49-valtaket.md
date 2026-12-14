@@ -202,6 +202,46 @@ GitHub hade inte kört schemat en enda gång sedan städningen slogs på. Den st
   oförändrade (`lib/polish/skrivplan.ts`, SKU-steget). Skrivningar direkt i Wix syns inte i
   motorns logg.
 
+### Plan: Storlek till Mått på befintliga sidor (2026-12-12)
+
+`lib/wix/storlek-till-matt.ts` räknar ut vad importens regel (steg 2) skulle göra med sidorna
+som redan finns. Den skriver ingenting. Att flytta en sida är ett eget steg som kräver Leonards ja
+(`valnamn.ts` egenskap 2: befintliga sidor rörs inte annars). Läst 18:00–18:07 UTC: alla 19 414
+produkter, de 421 sidorna med listan Storlek och deras rader i FyndplatsMappings. Planen fick
+leverantör, utkastläge och antal per rad, aldrig artikelnummer.
+
+- **169 sidor kan flyttas.** Varje värde är ett mått med flera led, och kopplingen bär sidans
+  värde under "Storlek" på varje variant. 118 synliga och 51 dolda utkast. VEVOR 99, Aosom 54,
+  AliExpress 16. 140 har bara axeln Storlek, 29 har fler axlar. 149 har bilder kopplade till valen.
+- **Står kvar:** 221 sidor har minst ett värde som inte är ett rent mått och heter Storlek som
+  förut. 28 är volym, vikt eller diameter (27 av dem Aosom). 3 AliExpress-sidor har en koppling
+  där inte varje variant bär sidans värde. Ingen sida har redan en Mått-axel, och alla 421 har en
+  koppling.
+- **Platserna.** Alla 169: Storlek 925 → 448 och Mått 63 → 537. Utan Aosom (115 sidor): 552 och
+  436. Bara de 51 dolda utkasten: 733 och 262. Inget namn delas mellan en sida som flyttas och en
+  som står kvar, och 3 av namnen finns redan i Mått. Mått hade 63 val när läsningen började och 64
+  när den slutade.
+- ☠️ **En flytt flyttar lasten, den minskar den inte.** Storlek och Mått bär tillsammans lika
+  många val före och efter, cirka 990 av 2 000. Mått gick från 14 till 64 val på en dag och Storlek
+  från 913 till 925. Hur länge en flytt räcker beror på var tillväxten kommer ifrån.
+- **336 av Storleks 925 val finns bara på dolda sidor:** 110 utkast som väntar på granskning.
+- **Dagens nya val sitter på VEVOR-sidor från oktober.** 52 av Mått-listans namn har tillkommit
+  sedan morgonen, och 19 av de 20 sidorna med Mått skapades 30–31 oktober. Deras kopplingar har
+  nyckeln Mått. De 12 nya namnen i Storlek är enkla mått ("240 mm") på 8 publicerade VEVOR-sidor.
+  Vad som skrev dem är fortfarande okänt.
+
+Innan något skrivs:
+
+1. Varianterna ska behålla sina id. Enligt Wix dokumentation behålls en variant som skickas med
+   sitt id, och en variant utan id skapas som ny. Mät det på en dold testprodukt först.
+2. Kopplingen byter nyckel i samma steg (`variants[].choices`: Storlek → Mått). Ordern hittar
+   varianten på SKU och sedan på valens namn (`lib/orders/place-order.ts`).
+3. Valens bilder (`linkedMedia`) följer med oförändrade.
+4. Aosom-sammanslagningen känner bara Färg och Storlek (`AXLAR`). Aosom-sidorna står kvar tills
+   den kan Mått.
+5. Butikens strukturerade data räknar bara "Storlek" som storlek (`lib/variant-jsonld.ts` på
+   `headless-site`, `EGENSKAPER`). Det gäller redan de 20 sidorna med Mått, varav 13 synliga.
+
 ### Vad som återstår
 
 - **Butiken kan lära sig namnen.** `googleAttr` i Google-flödet och `variesBy` i den strukturerade
