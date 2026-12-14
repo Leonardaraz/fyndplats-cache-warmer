@@ -32,6 +32,10 @@ import { fetchAliExpressEvents, fmtEtaSv } from "@/lib/ae-source";
 import { fetchGlsSparning } from "@/lib/gls-source";
 import { ombudsLage, sistaLedetsHandelser, sparningsStatus, texterAv } from "@/lib/delivery-status";
 import { liknarGlsNummer, type GlsSparning } from "@/lib/gls-track";
+import { fetchHellmannSparning } from "@/lib/hellmann-source";
+import { hellmannDatumUtanTid, hellmannKollinummer, type HellmannSparning } from "@/lib/hellmann-track";
+import { dagarUtanHandelser } from "@/lib/sparning-vantan";
+import { sparning } from "@/lib/wix-lager";
 import { dsvLed, sistaLedInfoFor, transportorLankar } from "@/lib/sista-led";
 import { POSTNORD_SE_NYCKEL, postnordForm, registerHosBud, registerWith17Track } from "@/lib/track17";
 import { bastForst, sammanfoga } from "@/lib/track17-registreringar";
@@ -377,6 +381,69 @@ function buildGlsBody(tn: string, gls: GlsSparning, eta: string | null) {
   };
 }
 
+/**
+ * Bygger /api/track-svaret ur Hellmanns spårning (lib/hellmann-source), i
+ * samma JSON-format som 17TRACK-vägen. Bara status och händelser med egna
+ * texter, inga orter: avsändarens filial och ort står i Hellmanns svar och
+ * ska aldrig nå kunden (lib/hellmann-track).
+ *
+ * Hellmanns tider är tyska (samma som svenska) när de saknar tidszon, och
+ * ett ögonblick när de har en (svenskVaggklocka med medOrt, så att ett "Z"
+ * gäller som UTC). Ett datum utan klockslag visas som "11 december": sidan
+ * hade annars visat midnatt som klockslag.
+ */
+function hellmannTid(tid: string): string {
+  if (!hellmannDatumUtanTid(tid)) return svenskVaggklocka(tid, "Tyskland", true);
+  return new Date(`${tid}T12:00:00Z`).toLocaleDateString("sv-SE", { day: "numeric", month: "long", timeZone: "Europe/Stockholm" });
+}
+
+function buildHellmannBody(tn: string, hm: HellmannSparning) {
+  const events = hm.handelser.map((h) => ({
+    time: hellmannTid(h.tid),
+    description: h.text,
+    location: "",
+    status: h.etikett,
+  }));
+  return {
+    events,
+    status: hm.status,
+    delivered: hm.status === "Delivered",
+    eta: null,
+    ...transportorForNummer(tn, "Hellmann"),
+    trackingNumber: tn,
+    updatedAt: orderEventsNewestFirst(events).find((ev) => ev.time)?.time || new Date().toISOString(),
+  };
+}
+
+/**
+ * Hellmanns svar för ett kollinummer, färdigt att skicka (och sparat i
+ * cachen), eller null när numret inte har kollinummerform, när Hellmann inte
+ * känner det, inte svarar eller saknar händelser.
+ */
+async function hellmannSvar(tn: string): Promise<NextResponse | null> {
+  if (!hellmannKollinummer(tn)) return null;
+  const hm = await fetchHellmannSparning(tn);
+  if (!hm || hm.handelser.length === 0) return null;
+  const body = buildHellmannBody(tn, hm);
+  cacheSet(tn, body, 200);
+  return NextResponse.json(body, { status: 200 });
+}
+
+/**
+ * Hur många dygn ett registrerat paket stått utan händelser, räknat från när
+ * ordern skickades (raden i tracking_mapping). Null när numret inte är ett vi
+ * skickat, eller när raden inte går att läsa: då står sidan kvar på
+ * "Registrerat", som förut.
+ */
+async function dygnUtanHandelser(tn: string): Promise<number | null> {
+  try {
+    const rad = await sparning.hamtaVersaler(tn);
+    return dagarUtanHandelser(rad?.created_at ?? null, Date.now());
+  } catch {
+    return null;
+  }
+}
+
 function buildResponse(json: Track17Response, tn: string): { body: unknown; status: number } {
   const accepted = json.data?.accepted?.[0];
 
@@ -471,6 +538,9 @@ export async function GET(req: NextRequest) {
         return NextResponse.json(body, { status: 200 });
       }
     }
+    // Inte Hellmann heller (lager 2c nedan).
+    const hellmann = await hellmannSvar(tn);
+    if (hellmann) return hellmann;
     return NextResponse.json(
       { error: "Spårning är inte konfigurerad", details: "TRACK17_API_KEY saknas i miljön" },
       { status: 503 },
@@ -500,6 +570,20 @@ export async function GET(req: NextRequest) {
   // hämtas därför innan något registreras; finns den med händelser räcker det.
   const postnord = postnordForm(tn);
   if (!hasRealEvents(json) && postnord) json = await medPostNord(json, tn, apiKey);
+
+  // Lager 2c: Hellmann (styckegods). 17TRACK känner inte Hellmanns
+  // road-nummer, och order 10398 stod på "Registrerat" i fyra dagar fast
+  // Hellmann hade levererat den (2026-12-13). Ett kollinummer (NVE, samma form
+  // som SSCC) som 17TRACK saknar händelser för frågas därför hos Hellmann,
+  // innan något registreras hos 17TRACK. Formen delas med DHL:s och PostNords
+  // kolli, så bara nummer utan händelser frågas: de andra bolagens nummer går
+  // inte till Hellmann när 17TRACK redan följer dem. Känner Hellmann inte
+  // numret går uppslaget vidare som förut (lib/hellmann-source minns det i 30
+  // minuter).
+  if (!hasRealEvents(json)) {
+    const hellmann = await hellmannSvar(tn);
+    if (hellmann) return hellmann;
+  }
 
   // ☠️ EN UPPSLAGNING HÄR KAN GE ETT KUNDMEJL. Registreringen nedan (och
   // registerHosBud för GLS längre ner) får 17TRACK att hämta läget och pusha
@@ -597,10 +681,16 @@ export async function GET(req: NextRequest) {
       const hos = (json.data?.accepted ?? []).map((r) => r.carrier ?? "?").join(", ");
       console.log(`[track] ${tn}: väntar på händelser; 17TRACK har numret hos ${hos || "ingen transportör"}`);
       const kand = transportorAvNummer(tn);
+      // ☠️ Sidan sa "Registrerat … den första skanningen brukar synas här inom
+      // ett dygn" hur länge som helst: order 10398 i fyra dagar, levererad.
+      // Har paketet varit skickat i två dygn utan en enda händelse säger
+      // sidan det i stället (lib/sparning-vantan).
+      const dygn = await dygnUtanHandelser(tn);
       return NextResponse.json(
         {
           pending: true,
           ...(kand ? { transportor: kand } : {}),
+          ...(dygn !== null ? { utanHandelser: true, dygnSedanSkick: dygn } : {}),
           fallbackLinks: transportorLankar(tn, kand),
           trackingNumber: tn,
         },

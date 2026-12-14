@@ -18,14 +18,14 @@
 // stjärnor, tyst. Se lib/reviews.ts för samma resonemang och för fallet som
 // gjorde huset försiktigt: /api/tracking-events 2026-09-01.
 //
-// Cachas lika länge som produktsidan (sex timmar sedan 2026-10-01) med samma
+// Cachas lika länge som produktsidan (ett dygn sedan 2026-12-13) med samma
 // "reviews"-tagg som getProductReviews, så den befintliga revalideringen
 // (`?tag=reviews`) tömmer produktsidan och korten på en gång — men se
 // lib/produkt-cache.ts om vad en global tömning kostar.
 //
 // ⚠️ POSTEN DELAS AV ALLA SIDOR. Next nycklar en fetch på adressen, inte på
-// sidan, så även listsidorna (som byggs om varje timme) läser samma sextimmarspost:
-// stjärnorna på korten kan alltså vara upp till sex timmar gamla. Produktsidans
+// sidan, så även listsidorna (som byggs om varje timme) läser samma post:
+// stjärnorna på korten kan alltså vara upp till ett dygn gamla. Produktsidans
 // egna recensioner töms däremot per produkt inom minuter (/api/cron/uppdatera-andrade).
 //
 // Den rena logiken (mapAggregateRows/applyRatings/ownReviewsHidden) ligger i
@@ -60,7 +60,7 @@ export async function getReviewAggregates(): Promise<RatingMap> {
     // stjärnorna på "Liknande produkter"-korten; en timme här hade sänkt varje
     // produktsida till en timme. Se ⚠️ ovan om vad det betyder för listsidorna.
     // Faller hämtningen blir korten stjärnlösa — och sidan lever då bara fem
-    // minuter (kortLivslangd), inte sex timmar. Ett felsvar cachas aldrig.
+    // minuter (kortLivslangd), inte ett dygn. Ett felsvar cachas aldrig.
     const res = await fetch(API, { next: { revalidate: PRODUKTSIDA_SEKUNDER, tags: ["reviews"] } });
     if (!res.ok) {
       await kortLivslangd();

@@ -18,6 +18,10 @@ const CARRIER_ALLOW: Array<{ test: RegExp; label: string }> = [
   { test: /\bgls\b/i, label: "GLS" },
   { test: /\bdsv\b/i, label: "DSV" },
   { test: /schenker/i, label: "Schenker" },
+  // Hellmann kör Aosoms styckegods (stora möbler) till Sverige (order 10398,
+  // 2026-12). Namnet får synas; deras egen spårningssida länkas inte, för den
+  // visar avsändaren (lib/hellmann-track).
+  { test: /hellmann/i, label: "Hellmann" },
   { test: /\bbring\b/i, label: "Bring" },
   { test: /instabox/i, label: "Instabox" },
   { test: /budbee|instabee/i, label: "Budbee" },

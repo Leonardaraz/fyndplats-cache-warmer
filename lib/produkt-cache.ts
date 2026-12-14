@@ -1,7 +1,16 @@
 // Produktsidornas cachetid och cachetaggar. LÖVMODUL med flit: inga importer,
 // så `node --test` kan ladda den.
 //
-// VARFÖR SEX TIMMAR, OCH VARFÖR TAGGAR PER PRODUKT (2026-10-01).
+// ETT DYGN SEDAN 2026-12-13 (Leonard). Mätt samma dag: /produkt/[slug] byggdes
+// om ungefär 32 000 gånger per dygn, och ungefär tre av fyra ombyggnader var
+// tidsstyrda (säkerhetsnätet gick ut), inte ändringar. Ändringarna töms redan
+// per produkt inom minuter (nedan), så nätet behövde inte vara sex timmar.
+// ☠️ Sidfotens Google-betyg (lib/google-reviews.ts) låg kvar på sex timmar i
+// unstable_cache och hade hållit KVAR varje produktsida på sex timmar: Next
+// sänker sidans tid till cachens (node_modules/next/dist/server/web/
+// spec-extension/unstable-cache.js). Den läser nu samma konstant.
+//
+// VARFÖR SEX TIMMAR, OCH VARFÖR TAGGAR PER PRODUKT (2026-10-01; historik).
 //
 // Mätt i Vercel Observability 2026-09-30, 12 h utan deploy: /produkt/[slug]
 // byggdes om ~12 000 gånger (24K ISR-skrivningar, 126K av sajtens 163K
@@ -12,7 +21,7 @@
 // Sidorna byggdes alltså om var femte minut så fort någon (kund, sökmotor,
 // länkförladdning) tittade.
 //
-// Nu: sidan och ALLA hämtningar på produktsidans väg har minst sex timmar, och
+// Nu: sidan och ALLA hämtningar på produktsidans väg har minst sidans tid, och
 // en ändring på en produkt tömmer just den produktens poster direkt:
 //   · Wix-sidan av ändringen (pris, lager, synlighet, text, bilder — synken,
 //     fyndauktionen, Leonards egna ändringar) fångas av /api/cron/uppdatera-andrade
@@ -22,8 +31,8 @@
 //     /api/review-andringar.
 //   · Motorn kan dessutom säga till direkt (fyndauktionens prissteg) via
 //     /api/admin/uppdatera-produkter.
-// Sex timmar är ett SÄKERHETSNÄT, inte färskheten. Leonard 2026-09-30: sex, inte
-// tolv, tills det har fungerat en vecka.
+// Tiden är ett SÄKERHETSNÄT, inte färskheten. Leonard 2026-09-30: sex, inte
+// tolv, tills det har fungerat en vecka. Leonard 2026-12-13: ett dygn.
 //
 // ⚠️ EN PRODUKT SOM RADERAS I WIX UTAN ATT DÖLJAS FÖRST syns inte i updatedDate
 // (den finns inte kvar att fråga på). Dess sida ligger kvar tills säkerhetsnätet
@@ -33,10 +42,10 @@
 // recensionshämtning, så revalidateTag("reviews") gör alla ~3 700 sidor inaktuella
 // på en gång — en massombyggnad. Uppdatera därför med taggarna nedan, per produkt.
 
-/** Produktsidans säkerhetsnät i sekunder. Måste vara samma tal som `revalidate`
- *  i app/produkt/[slug]/page.tsx (den måste vara en literal) — lib/produkt-cache.test.ts
- *  håller ihop dem. */
-export const PRODUKTSIDA_SEKUNDER = 21600;
+/** Produktsidans säkerhetsnät i sekunder (ett dygn). Måste vara samma tal som
+ *  `revalidate` i app/produkt/[slug]/page.tsx (den måste vara en literal) —
+ *  lib/produkt-cache.test.ts håller ihop dem. */
+export const PRODUKTSIDA_SEKUNDER = 86400;
 
 /** Wix V3-produkten (pris per variant, bilder per färg, alt-texter). */
 export const produktTagg = (wixId: string) => `produkt-${wixId}`;

@@ -27,10 +27,21 @@ fort någon tittade (kund, sökmotor, länkförladdning).
 
 **Så fungerar det nu** (`lib/produkt-cache.ts` har detaljerna):
 
-- Produktsidan och varje hämtning på dess väg lever **sex timmar** — ett
+- Produktsidan och varje hämtning på dess väg lever **ett dygn** — ett
   säkerhetsnät, inte färskheten. `lib/produkt-cache.test.ts` fäller en ny modul
   i `lib/` eller `components/` med kortare `revalidate` som inte står på den
   granskade listan.
+- **Ett dygn sedan 2026-12-13** (Leonard; sex timmar dessförinnan). Mätt samma
+  dag: produktsidan byggdes om ungefär 32 000 gånger per dygn, och ungefär tre
+  av fyra ombyggnader var tidsstyrda (säkerhetsnätet gick ut), inte ändringar.
+  ☠️ Sidfotens Google-betyg (`lib/google-reviews.ts`) låg på sex timmar i
+  `unstable_cache` och hade hållit kvar varje produktsida på sex timmar:
+  `unstable_cache` sänker sidans tid precis som `fetch`
+  (`node_modules/next/dist/server/web/spec-extension/unstable-cache.js`). Det
+  läser nu `PRODUKTSIDA_SEKUNDER`. Hämtningar utan cache-val (menyn,
+  populariteten, katalogen, bilderna) sänker inte tiden: i en ISR-ombyggnad
+  hämtas de om men räknas inte (`autoNoCache` i
+  `node_modules/next/dist/server/lib/patch-fetch.js`).
 - **En ändring tömmer bara sin egen produkt.** `/api/cron/uppdatera-andrade`
   (var femte minut, fönster elva minuter) läser Wix `updatedDate`, nya ordrar
   och motorns `/api/review-andringar`, tömmer `produkt-<id>` eller
@@ -49,13 +60,13 @@ fort någon tittade (kund, sökmotor, länkförladdning).
   utkast gav förut "värmde 0 av 74 (fel 74)" i varje körning.
 - ☠️ **Cronen kräver `CRON_SECRET`.** Saknas den svarar
   `/api/cron/uppdatera-andrade` 503 och ingenting töms — då gäller bara
-  säkerhetsnätet på sex timmar.
+  säkerhetsnätet på ett dygn.
 - ☠️ **Töm aldrig med en global tagg** (`reviews`, `gpsr`): den sitter på varje
   produktsida och tömmer alla ~3 700 på en gång.
 - ☠️ **Aldrig `cache: "no-store"` i en sidrendering** — det gör ISR-sidan
   dynamisk och Next svarar 500 (se `lib/popularity.ts`).
 - En sida byggd på reservdata (Wix eller motorn svarade inte, en kapad katalog,
-  tomma kategorier) lever fem minuter, inte sex timmar: `kortLivslangd()` i
+  tomma kategorier) lever fem minuter, inte ett dygn: `kortLivslangd()` i
   `lib/kort-livslangd.ts`.
 - En produkt som raderas i Wix utan att döljas först syns inte i `updatedDate`
   och töms inte — dess sida ligger kvar tills säkerhetsnätet går ut. Dölj först.
@@ -271,8 +282,9 @@ Fem egenskaper som inte ska tas bort:
    kategorier ordnas med `MAIN_ORDER` som förut (`populara()`). Provet fäller
    en katalogläsning i filen.
 
-En cachad produktsida bär redan i dag ett sidhuvud som kan vara sex timmar
-gammalt, så den färdiga menyns högst 15 minuter ändrar ingenting kunden ser.
+En cachad produktsida bär redan i dag ett sidhuvud som kan vara ett dygn
+gammalt (sex timmar före 2026-12-13), så den färdiga menyns högst 15 minuter
+ändrar ingenting kunden ser.
 
 ## Morgonmejlets ⚠️-ruta: bara avvikelser (2026-10-29)
 
@@ -1523,6 +1535,94 @@ måste raden ta hänsyn till landet.
 Proven: `lib/carrier-mask.test.ts` (DHL med alla sex prefix, "Deutsche Post"
 och AliExpress-källans namn, GLS med båda nummerformerna, DSV-avin, andra
 DHL-nummer, samma rad i mejlen och på sidan).
+
+### ☠️ Styckegods med Hellmann: Spåra paket och levererat-mejlet (order 10398, 2026-12-13)
+
+Aosoms stora möbler kan gå som styckegods med Hellmann (road), inte med ett
+paketbolag. Order 10398 skickades 9 december i två kolli och levererades 11
+december 08:37 enligt Hellmann. Spåra paket stod kvar på "Registrerat … den
+första skanningen brukar synas här inom ett dygn" den 13 december, och inget
+levererat-mejl gick. 17TRACK följer inte Hellmanns road-nummer, och
+AliExpress-källan och GLS känner inte paketet. Wix-sändningar sedan 1
+september: en av 373 gick med Hellmann.
+
+**Källan** är `lib/hellmann-track.ts` (regeln, ren) och `lib/hellmann-source.ts`
+(nätet), samma uppdelning som GLS. Hellmanns publika spårningssida slår upp en
+sändning på kollinumret: `GET
+https://public-road.tracking.hellmann.net/public/api/v1/road/search?hps.collino=<NVE>`.
+Det är inget dokumenterat API, utan det deras egen sida använder (läst ur
+sidans JavaScript 2026-12-13). Från en server svarar det JSON utan
+inloggning, och ett okänt nummer ger 404. Varianten med postnummer används
+inte.
+
+- ☠️ **Vilka nummer.** Ett kollinummer (NVE) är 18–20 siffror och skickas
+  exakt som det står. Uppslaget av order 10398 visade två kollinummer på 19
+  siffror som börjar på 00, utan GS1:s kontrollsiffra, och samma nummer i
+  tracking_mapping. Hellmanns sökning hittade sändningen bara med numret som
+  det stod: utan 00 svarade den 404. Första versionen krävde ett SSCC med
+  kontrollsiffra och hade aldrig frågat Hellmann om 10398. DHL och PostNord
+  har också kolli med 18–20 siffror. Hellmann frågas därför bara när 17TRACK
+  och de andra källorna saknar händelser för numret. I `/api/track` sker det efter 17TRACK och
+  PostNords former och före registreringen hos 17TRACK (lager 2c). I pollen
+  sker det efter AliExpress, GLS och 17TRACK-läsningen. Ett nummer som
+  Hellmann inte känner kommer källan ihåg i 30 minuter.
+- ☠️ **Bara transportläget lämnar modulen:** status och en händelse per steg,
+  med tid och egen svensk text ("Hellmann har hämtat sändningen från
+  EU-lagret."). Avsändarens filial, ort, namn och referens, godsuppgifterna och
+  Hellmanns sändningsnummer stannar i Hellmanns svar. Hellmanns detaljsida
+  visar avsändaren, så Spåra paket länkar inte dit. Provet fäller om fälten
+  läcker.
+- **Stegen.** Registrerad, Hämtad, På väg, Ankommen till terminal, Ute för
+  leverans och Levererad, ur `roadTransportPlanIcons`. `roadStatusFilter`
+  avgör statusen: DELIVERED blir Delivered, IN_DELIVERY OutForDelivery och
+  IN_CLARIFICATION Exception, som är en avvikelse utan mejl och utan larm.
+  Annars gäller det senaste steget. ☠️ DELIVERED med `returnShipmentOriginal`
+  är en retur som kommit fram till avsändaren. Den blir Returning, och pollen
+  larmar som för andra returer.
+- **Tiderna.** Hellmanns tider är tyska, alltså samma som svenska, och kan
+  sakna tidszon (`svenskVaggklocka(…, "Tyskland", true)`). Ett datum utan
+  klockslag visas som "11 december", och två steg samma dag står i
+  transportplanens ordning.
+
+**Levererat-mejlet.** Pollen (`app/api/cron/ae-delivery-poll`) mejlar via
+kanalen `hellmann-poll`, med samma dedup som de andra. Ute för leverans mejlas
+bara samma dag, som förut. Hellmann står inte i `SISTA_BITEN_MED_EGNA_SMS`,
+för vi vet inte om de skickar egna sms. ☠️ Ett levererat som är äldre än tre
+dygn ger inget mejl, som i 17TRACK-läsningen (`gammalLeverans`), utan raden
+blir bara levererad.
+
+**Vänteläget** (`lib/sparning-vantan.ts`). Har paketet varit skickat i två
+dygn utan en enda händelse visar Spåra paket "Skickad" och "Vi kan inte visa
+händelser för det här paketet ännu. Det betyder inte att något är fel." i
+stället för "Registrerat". Tiden räknas från raden i tracking_mapping. Det
+gäller alla fraktbolag, inte bara Hellmann.
+
+**Fraktbolaget.** "Hellmann" står i allow-listan i `lib/carrier-mask.ts`, så
+att Wix-sändningens bud går igenom maskeringen. Leverantörens namn visas
+aldrig.
+
+**Prövat mot en riktig sändning** (order 10398, ett uppslag med Leonards ja
+2026-12-13, bara fältnamn, format och ja/nej utskrivna). Detaljerna och
+sökningen på kollinumret gav samma sändning, med `roadStatusFilter`
+DELIVERED och tider i ISO utan tidszon. Butikens egen källa
+(`fetchHellmannSparning`) gav Levererad med fem steg för båda kollina. Steget
+Ute för leverans saknade datum i den sändningen. Kollinumren hade egen
+status (`collis[].status`), som inte används.
+
+**Inte gjort:**
+
+- DSV Road och andra styckegodsbolag har ingen källa. De får vänteläget efter
+  två dygn.
+- Wix-webhooken registrerar fortfarande Hellmanns kolli hos 17TRACK. Det
+  kostar en registrering och ger inget.
+- Hellmanns villkor för den publika spårningen är inte lästa. Takten är låg:
+  ett uppslag per kundsökning som inte ligger i cachen, och ett per paket och
+  pollkörning (varannan timme), bara för nummer utan andra händelser.
+
+Proven: `lib/hellmann-track.test.ts` (kollinummer, stegen, retur, läckage,
+tider, ordningen i /api/track och i pollen), `lib/sparning-vantan.test.ts`,
+`lib/carrier-mask.test.ts` och `lib/delivery-status.test.ts` (gamla
+levererat).
 
 ## Ej uthämtade paket: 199 kr plus faktisk returfrakt (Leonard 2026-12-08)
 
@@ -4343,7 +4443,7 @@ periodens slut.
   VEVOR). I produktion var 4 049 av 4 051 felrader på ett dygn
   `fetchVarumarken failed: HTTP 429`, och ett fel gav en delvis karta, så att
   VEVOR-varor fick märket Fyndplats. Flödena läser kartan ur EN cachepost
-  (`unstable_cache`, sex timmar). Svepet (`lib/varumarken-svep.ts`) väntar ut
+  (`unstable_cache`, ett dygn sedan 2026-12-13). Svepet (`lib/varumarken-svep.ts`) väntar ut
   429 och kastar hellre än lämnar en delvis karta, så att den förra hela kartan
   står kvar. `lib/varumarken-svep.test.ts` vaktar.
 - **Två kort i bredd på mobil** också på startsidan, /butik, "Liknande

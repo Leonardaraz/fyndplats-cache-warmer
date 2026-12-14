@@ -58,6 +58,15 @@
 // paketet ligger hos ombudet, och bara när växeln står på "pa"
 // (lib/leveranspaminnelse). Annars loggas den torrt.
 //
+// ☠️ HELLMANN FÖR STYCKEGODS (2026-12-13). 17TRACK känner inte Hellmanns
+// road-nummer, så ett Hellmann-paket fick aldrig levererat-mejlet: order 10398
+// levererades 11 december och stod kvar som "på väg". Ett kollinummer (NVE,
+// samma form som SSCC) som varken AliExpress, GLS eller 17TRACK har händelser
+// för frågas hos Hellmann (lib/hellmann-source), samma lager som /api/track
+// (2c). Formen delas med DHL:s och PostNords kolli, och de frågas inte hos
+// Hellmann när 17TRACK redan har händelser för dem. Ett levererat som är
+// äldre än tre dygn ger inget mejl, som för 17TRACK (gammalLeverans).
+//
 // Auth: Vercel Cron skickar "Authorization: Bearer $CRON_SECRET". Saknas
 // CRON_SECRET i miljön släpper vi igenom (samma mönster som övriga cron-routes).
 
@@ -71,9 +80,12 @@ import { beslutsrad, hosOmbudetSedan, sendDeliveryNotification } from "@/lib/del
 import { ordrarAttSvepa } from "@/lib/delivery-order";
 import { fetchGlsStatus } from "@/lib/gls-source";
 import { GLS_INGET_SVAR, liknarGlsNummer } from "@/lib/gls-track";
+import { fetchHellmannSparning } from "@/lib/hellmann-source";
+import { hellmannKollinummer } from "@/lib/hellmann-track";
 import { larmaLeverans } from "@/lib/leveranslarm";
 import { paminnelseVaxel } from "@/lib/leveranspaminnelse";
-import { lasSparInfo } from "@/lib/track17-las";
+import { lasSparInfo, type SparInfo } from "@/lib/track17-las";
+import { svenskVaggklocka } from "@/lib/track-i18n";
 import {
   OMBUDSLARM,
   PAMINNELSE,
@@ -120,6 +132,17 @@ interface MappingRad {
 }
 
 const paus = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/**
+ * Har 17TRACK någon händelse för paketet, på något led? Samma prov som
+ * hasRealEvents i /api/track. Ett registrerat nummer utan händelser (som ett
+ * Hellmann-kolli, som 17TRACK inte kan följa) har det inte.
+ */
+function harHandelser17(t17: SparInfo | null): boolean {
+  if (!t17) return false;
+  if (t17.latest_event?.time_iso || t17.latest_event?.time_utc) return true;
+  return (t17.tracking?.providers ?? []).some((p) => (p.events?.length ?? 0) > 0);
+}
 
 /** Sista hämtdagen ur avikön (FyndplatsAvier) för numret, färdig text, när den finns och inte har passerat. */
 async function sistaHamtdagFor(trackingNumber: string, nuMs: number): Promise<string | undefined> {
@@ -224,6 +247,8 @@ export async function GET(request: Request) {
     väntarPåGls: 0,
     /** Paket som bara 17TRACK kände (lib/track17-las). */
     via17track: 0,
+    /** Styckegods som bara Hellmann kände (lib/hellmann-source). */
+    viaHellmann: 0,
     /** Levererat som väntar på bevis för hämtningen (levereratUtanHamtning). */
     väntarPåHämtning: 0,
     /** Gamla levererat ur 17TRACK-läsningen: raden levererad, inget mejl (gammalLeverans). */
@@ -251,7 +276,13 @@ export async function GET(request: Request) {
     const glsSvar = liknarGlsNummer(rad.tracking_number) ? await fetchGlsStatus(rad.tracking_number) : null;
     const gls = glsSvar === GLS_INGET_SVAR ? null : glsSvar;
     const t17 = !ae && !gls ? sparInfo.get(rad.tracking_number.trim().toUpperCase()) ?? null : null;
-    if (!ae && !gls && !t17) {
+    // Hellmann för kollinummer som ingen annan källa har händelser för (se
+    // huvudet). Null när Hellmann inte känner numret eller inte svarar.
+    const hellmann = !ae && !gls && !harHandelser17(t17) && hellmannKollinummer(rad.tracking_number)
+      ? await fetchHellmannSparning(rad.tracking_number)
+      : null;
+    const hm = hellmann && hellmann.handelser.length > 0 ? hellmann : null;
+    if (!ae && !gls && !t17 && !hm) {
       summering.utanKälla++;
       await paus(POLL_PAUS_MS);
       continue;
@@ -261,7 +292,7 @@ export async function GET(request: Request) {
     // är transportörens egna (egenOmbudsstatus). 17TRACK:s är en tolkning, och
     // där krävs sista ledets ombudsrad för "kan hämtas".
     const nu = Date.now();
-    let kalla: "GLS" | "AliExpress" | "17TRACK";
+    let kalla: "GLS" | "AliExpress" | "Hellmann" | "17TRACK";
     let rawCarrier: string | undefined;
     let status: string | undefined;
     let subStatus: string | undefined;
@@ -278,6 +309,15 @@ export async function GET(request: Request) {
       status = ae.status;
       texter = ae.texter;
       handelseTid = nyastTid(ae.events.map((e) => e.time));
+    } else if (hm) {
+      // Hellmanns egen status och våra egna texter (lib/hellmann-track), inga
+      // orter. Tiderna är tyska, samma som svenska (som /api/track).
+      kalla = "Hellmann";
+      summering.viaHellmann++;
+      rawCarrier = "Hellmann";
+      status = hm.status;
+      texter = hm.handelser.map((h) => h.text);
+      handelseTid = nyastTid(hm.handelser.map((h) => svenskVaggklocka(h.tid, "Tyskland", true)));
     } else {
       kalla = "17TRACK";
       summering.via17track++;
@@ -333,7 +373,10 @@ export async function GET(request: Request) {
 
     // ☠️ Ett gammalt levererat ur 17TRACK-läsningen: raden blir levererad, men
     // inget mejl (GAMMAL_LEVERANS_DAGAR). Pushen hade kommit när det hände.
-    if (kalla === "17TRACK" && gammalLeverans(beslut, handelseTid, nu)) {
+    // Samma för Hellmann: pollen frågar varannan timme, och ett levererat som
+    // är äldre än tre dygn hann den inte med (före källan fanns, eller när
+    // Hellmann inte svarade). Kunden har haft paketet i dagar.
+    if ((kalla === "17TRACK" || kalla === "Hellmann") && gammalLeverans(beslut, handelseTid, nu)) {
       beslut = { typ: "inget" };
       skal = "levererat för mer än tre dygn sedan, raden blir levererad utan mejl";
       summering.gamlaLeveranser++;
@@ -393,7 +436,7 @@ export async function GET(request: Request) {
       continue;
     }
 
-    const channel = kalla === "17TRACK" ? "track17-poll" : "ae-poll";
+    const channel = kalla === "17TRACK" ? "track17-poll" : kalla === "Hellmann" ? "hellmann-poll" : "ae-poll";
     const utfall = await sendDeliveryNotification({
       trackingNumber: rad.tracking_number,
       mottagare: rad,

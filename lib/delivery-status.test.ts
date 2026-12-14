@@ -609,7 +609,7 @@ test("Mallen: 'körs ut i dag' före kl 16, 'ute för leverans' efter, utan kvit
   assert.match(mall, /"pickup_reminder"/);
 });
 
-test("☠️ Gammalt levererat ur pollens 17TRACK-läsning ger inget mejl (första pollen efter deployen)", () => {
+test("☠️ Gammalt levererat ur pollens 17TRACK- och Hellmann-läsning ger inget mejl (första pollen efter deployen)", () => {
   const nu = Date.parse("2026-12-06T02:20:00Z");
   const lev = mejl("delivered") as { typ: "mejl"; status: "delivered" };
   assert.equal(gammalLeverans(lev, nu - (GAMMAL_LEVERANS_DAGAR * 86_400_000 + 60_000), nu), true);
@@ -617,6 +617,7 @@ test("☠️ Gammalt levererat ur pollens 17TRACK-läsning ger inget mejl (förs
   assert.equal(gammalLeverans(lev, null, nu), false, "utan tid som förut");
   assert.equal(gammalLeverans(mejl("available_for_pickup") as never, nu - 10 * 86_400_000, nu), false, "kan hämtas gäller fortfarande");
   const poll = readFileSync(new URL("../app/api/cron/ae-delivery-poll/route.ts", import.meta.url), "utf8");
-  assert.match(poll, /if \(kalla === "17TRACK" && gammalLeverans\(beslut, handelseTid, nu\)\) \{/);
+  // Hellmann har ingen push alls, och pollen frågar varannan timme (2026-12-13).
+  assert.match(poll, /if \(\(kalla === "17TRACK" \|\| kalla === "Hellmann"\) && gammalLeverans\(beslut, handelseTid, nu\)\) \{/);
   assert.match(poll, /await sparning\.sattStatus\(rad\.tracking_number, "delivered"\);/);
 });

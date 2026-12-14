@@ -80,12 +80,20 @@ type TrackResp = {
   /** Fraktbolaget när numret ensamt avgör det (lib/carrier-mask). */
   transportor?: string;
   fallbackLinks?: Lank[];
+  /** 202: paketet har varit skickat i minst två dygn utan en enda händelse (lib/sparning-vantan). */
+  utanHandelser?: boolean;
+  /** Hela dygn sedan paketet skickades, när utanHandelser är satt. */
+  dygnSedanSkick?: number;
 };
 
 type Lank = { name: string; url: string };
 
-/** Ett registrerat paket utan händelser än. */
-type Vantar = { nummer: string; transportor?: string; lankar: Lank[] };
+/**
+ * Ett registrerat paket utan händelser än. `utanHandelser`: det har varit
+ * skickat i minst två dygn, och sidan säger att den inte kan visa händelser i
+ * stället för "Registrerat" (lib/sparning-vantan).
+ */
+type Vantar = { nummer: string; transportor?: string; lankar: Lank[]; utanHandelser?: boolean; dygn?: number };
 
 /** Stegen överst i kortet. Samma rad när paketet väntar och när det rör sig. */
 function Steg({ stage, delivered }: { stage: number; delivered: boolean }) {
@@ -152,6 +160,8 @@ export function TrackingWidget() {
           nummer: json.trackingNumber || clean,
           transportor: json.transportor,
           lankar: json.fallbackLinks ?? [],
+          utanHandelser: json.utanHandelser === true,
+          dygn: typeof json.dygnSedanSkick === "number" ? json.dygnSedanSkick : undefined,
         });
         setLoading(false);
         return;
@@ -232,16 +242,31 @@ export function TrackingWidget() {
               <div className="track-tn">{vantar.nummer}</div>
             </div>
             <span className="track-badge transit">
-              {vantar.transportor ? `Registrerat hos ${vantar.transportor}` : "Registrerat"}
+              {vantar.utanHandelser
+                ? "Skickad"
+                : vantar.transportor ? `Registrerat hos ${vantar.transportor}` : "Registrerat"}
             </span>
           </div>
 
-          <div className="track-eta">
-            Paketet är registrerat{vantar.transportor && <> hos <b>{vantar.transportor}</b></>}. Den första
-            skanningen brukar synas här inom ett dygn efter att paketet skickats.
-          </div>
+          {/* ☠️ "Den första skanningen brukar synas inom ett dygn" stod kvar i
+              dagar: order 10398 (styckegods) i fyra dygn, fast den var
+              levererad (2026-12-13). Efter två dygn utan händelser säger
+              sidan som det är (lib/sparning-vantan). */}
+          {vantar.utanHandelser ? (
+            <div className="track-eta">
+              Paketet skickades {vantar.dygn ? <>för <b>{vantar.dygn} dygn sedan</b></> : "för några dygn sedan"}
+              {vantar.transportor && <> med <b>{vantar.transportor}</b></>}. Vi kan inte visa händelser för
+              det här paketet ännu. Det betyder inte att något är fel. Undrar du något, hör av dig till{" "}
+              <a href="mailto:info@fyndplats.com">info@fyndplats.com</a> så kollar vi.
+            </div>
+          ) : (
+            <div className="track-eta">
+              Paketet är registrerat{vantar.transportor && <> hos <b>{vantar.transportor}</b></>}. Den första
+              skanningen brukar synas här inom ett dygn efter att paketet skickats.
+            </div>
+          )}
 
-          <Steg stage={0} delivered={false} />
+          <Steg stage={vantar.utanHandelser ? 1 : 0} delivered={false} />
 
           {vantar.lankar.length > 0 && (
             <div className="track-knappar">

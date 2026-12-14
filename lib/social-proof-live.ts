@@ -3,7 +3,7 @@
 // in fetch och next-cachen.
 //
 // Anropas från server-komponenter: sidfoten (varje sida), startsidan och
-// /omdomen. Kostar inget extra nätanrop — getGoogleReviews är ISR-cachad i 6 h
+// /omdomen. Kostar inget extra nätanrop — getGoogleReviews är cachad ett dygn
 // på taggen "google-reviews", så alla ytor delar samma svar.
 
 import { getGoogleReviews } from "./google-reviews";

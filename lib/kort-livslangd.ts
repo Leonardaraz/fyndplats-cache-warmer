@@ -1,13 +1,14 @@
-// En sida som byggdes på reservdata ska inte ligga i sex timmar.
+// En sida som byggdes på reservdata ska inte ligga ett dygn.
 //
-// Produktsidan cachas i sex timmar (lib/produkt-cache.ts). Flera hämtningar på
-// vägen är fail-open: faller V3-produkten får alla varianter baspriset, faller
-// recensionerna visas inga, faller Wix-uppslaget används instansens gamla
-// katalogkopia. Med fem minuters livslängd läkte sådant av sig självt. Med sex
-// timmar hade en sekunds hicka hos Wix eller motorn legat kvar en arbetsdag.
+// Produktsidan cachas i ett dygn (lib/produkt-cache.ts, sex timmar fram till
+// 2026-12-13). Flera hämtningar på vägen är fail-open: faller V3-produkten får
+// alla varianter baspriset, faller recensionerna visas inga, faller
+// Wix-uppslaget används instansens gamla katalogkopia. Med fem minuters
+// livslängd läkte sådant av sig självt. Med ett dygn hade en sekunds hicka hos
+// Wix eller motorn legat kvar till nästa dag.
 //
 // Anropa kortLivslangd() i reservgrenen. Sidan byggs då om efter fem minuter i
-// stället för sex timmar, och bara den renderingen påverkas.
+// stället för ett dygn, och bara den renderingen påverkas.
 //
 // MEKANIK. unstable_cache med ett numeriskt `revalidate` sänker den pågående
 // renderingens revalidate om talet är lägre (node_modules/next/dist/server/web/
