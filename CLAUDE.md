@@ -276,6 +276,7 @@ underrubrik.
   - Den gamla GitHub-värmaren är borttagen (2026-10-31)
   - Spårningen hämtas av Vercels cron, inte av GitHub (2026-10-29)
   - Aosom-ordern har ingen automatik alls — den läggs OCH skeppas för hand
+  - Styckegods med Hellmann: källan bor i butiken (2026-12-13)
   - ☠️ Ett fullt CMS gör importen till en dubblettfabrik
   - ☠️ Morgonkollen mejlar inte längre (Leonard 2026-12-02)
 - `40-flytten-tillbaka-till-wix.md`: Flytten tillbaka till Wix CMS (Elite, 2026-10-29)

@@ -368,6 +368,30 @@ grenen. **Vår rutt är alltså en leveransberoende sedan dess** — går den s�
 uteblir inte bara spårningssidan utan också leveransmejlen för de paket 17TRACK
 inte ser.
 
+### Styckegods med Hellmann: källan bor i butiken (2026-12-13)
+
+Aosoms stora möbler kan gå som styckegods med Hellmann (road). Order 10398
+levererades 11 december men stod på "Registrerat" i Spåra paket, och inget
+levererat-mejl gick. 17TRACK följer inte Hellmanns road-nummer, och vår
+`/api/tracking-events` känner bara AliExpress-ordrar.
+
+Källan bor i butiken (`headless-site`, PR #979), bredvid GLS-källan, och inte
+här: `lib/hellmann-track.ts` och `lib/hellmann-source.ts`. Både Spåra paket
+(`/api/track`) och leveranspollen (`/api/cron/ae-delivery-poll`) använder den.
+Motorn behövde ingen ändring. ☠️ Bygg ingen Hellmann-adapter i
+`/api/tracking-events`, för då frågas Hellmann två gånger för samma paket.
+
+- Det som slås upp är kollinumret (NVE) som `shipManually` skriver i
+  Wix-sändningen. Uppslaget går mot Hellmanns publika sökning
+  (`/public/api/v1/road/search?hps.collino=`). `carrier` i `shipManually` når
+  bara Wix-sändningens `shippingProvider`, inte tasken, och butiken behöver
+  det inte.
+- Efter två dygn utan händelser säger Spåra paket "Vi kan inte visa händelser
+  för det här paketet ännu" i stället för "Registrerat". Det gäller alla
+  fraktbolag.
+- Hela beskrivningen står i butikens CLAUDE.md, i avsnittet "Styckegods med
+  Hellmann".
+
 ### ☠️ Ett fullt CMS gör importen till en dubblettfabrik
 
 Ordningen i `lib/aosom/import-run.ts` är påtvingad: mappningen behöver
