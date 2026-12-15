@@ -1,0 +1,29 @@
+{
+ "namn": "vevor-220",
+ "rader": [
+  {
+   "kort": "f2413f90",
+   "pid": "f2413f90-8e22-4f32-9ad0-4b02712572e4",
+   "bort": [
+    "Möbler > Skrivbord",
+    "Möbler"
+   ],
+   "behall": [
+    "Företag & Proffs",
+    "Företag & Proffs > Butik, evenemang & trafik"
+   ]
+  },
+  {
+   "kort": "9c21466f",
+   "pid": "9c21466f-7ad8-4053-80cd-7f2a06d4f312",
+   "bort": [
+    "Bygg & Renovering > Färg & tapet",
+    "Bygg & Renovering"
+   ],
+   "behall": [
+    "Sport & Fritid",
+    "Sport & Fritid > Bollsport"
+   ]
+  }
+ ]
+}
