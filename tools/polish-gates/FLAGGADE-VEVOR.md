@@ -4041,3 +4041,31 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** Alla åtta sidor gav HTTP 200. Orddiffen mot planen är 0 på alla åtta (464, 386, 442, 416, 451, 428, 413 och 484 ord), alt-texter 45 av 45, livegrinden 0 avvikelser och livekollen 8 av 8 OK med rätt brödsmula efter kategorirättningen.
 
 **Urvalet.** Åtta fristående sidor ur de förgranskade enkelartikelsidorna. Alla var `visible: false` med pending_review före skrivningen.
+
+(ru) **Runda vevor-219 (2026-12-15): dragharv, färgtryckbehållare, kontinuerlig bandförslutare, airbrushkit, hundramp, skjutdörrsskena, etiketteringsmaskin och korvfyllare, åtta egna sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor med ett val var: `886fd1cc`, `f1d88e03`, `7af9cfa1`, `ae973336`, `8d8e714f`, `90019649`, `83434d22` och `d2454cd5`.
+
+**SKU-krockar.** Åtta egna SKU:er i `sku.tsv`: `FP-dragharv-80-tander-stal-atv`, `FP-fargtryckbehallare-10-liter-70-psi`, `FP-bandforslutare-kontinuerlig-600w`, `FP-airbrushkit-kompressor-3-airbrushar`, `FP-hundramp-hopfallbar-5-hojdlagen`, `FP-fickdorrsskena-1135-mm-mjukstang`, `FP-etiketteringsmaskin-runda-flaskor` och `FP-korvfyllare-manuell-3-liter`.
+
+**Bilder.** Fem struket: `886fd1cc` position 5 (samma bild från samma vinkel som position 3), `f1d88e03` position 3 (en vit skiva och en rosa limflaska som sidan inte nämner), `ae973336` position 2 (en modellbil av ett identifierbart märke och en person som sidan inte nämner), `83434d22` position 3 (bruksanvisning och verktyg som sidan inte nämner) och `d2454cd5` position 2 (AI-genererad scen med vattenmärke över en person i ett restaurangkök).
+
+**Källkonflikter.** `886fd1cc`: vikten står som 22,5 och 41,6 kg och utelämnades. `ae973336`: produktsäkerhetsstatus ingen_manual. `7af9cfa1`: produktsäkerhetsstatus manual_ej_last.
+
+**Avvisade kandidater.** `97821468`, `7c2d6902`, `b072b509`, `df7ba9b9`, `f47b47b5`, `34b8ff3c` och `e8148997` byttes ut under urvalet, liksom `4498a25e` (position 3 och 6 är samma bild), `a04dc1a4` (position 3 och 5 är samma bild, dessutom en familj), `f7428227` (bilder med bildtexter inbrända) och `bb05369f` (redan synlig i butiken).
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterades med den vanliga motiveringen att verktyget bara läser Aosoms tyska och engelska måttrader.
+
+**Texterna.** Skrevs enligt husregeln från 2026-12-13: inga negativa meningar om vad sidan saknar och inget källprat. Livegrinden gav 0 avvikelser i den publicerade texten på alla åtta.
+
+**Recensionerna.** 6 översatta och 2 dolda: `7af9cfa1` `gen-4u8yku` och `gen-177dkyc`.
+
+**Kategorier.** Planerade (16 av 16 kopplade): Trädgård & Utemöbler › Trädgårdsskötsel & Bevattning (`886fd1cc`), Bygg & Renovering › Färg & tapet (`f1d88e03`), Kök & Husgeråd › Köksmaskiner & Apparater (`7af9cfa1`), Sport & Fritid › Hantverk & sömnad (`ae973336`), Husdjur › Lek & Tillbehör för husdjur (`8d8e714f`), Bygg & Renovering › Dörrar & dörrbeslag (`90019649`), Verktyg & Maskiner › Verkstadsmaskiner (`83434d22`) och Kök & Husgeråd › Köttkvarnar & charkuteri (`d2454cd5`). Importens felaktiga länkar på `83434d22` (Möbler › Kontorstillbehör och Möbler) togs bort med `kategori-bort.yml` (plan `vevor-219`, 2 länkar, torrkörning 49670602807, skarp körning 49670759915, verifierad 1 av 1). Enligt Leonards ja 2026-11-02.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`) gav stammer=true på alla åtta (körningar 49665945825, 49665955513, 49665966489, 49665976492, 49665988904, 49665999727, 49666009789 och 49666021008). Poleringen rör inte priserna: 4139, 1379, 1959, 1399, 859, 499, 3729 och 1559 kr. Lagret är 186, 209, 308, 128, 109, 164, 220 och 218.
+
+**Skrivning.** Plan-sha `3ffaae3a...`. Torrkörning 49666580577 gick rent. Första skarpa körningen 49668909942 föll i textsteget på ett nätverksfel (curl SSL, HTTP 000) och ingenting skrevs av den; samma indata kördes om i skarp körning 49669527560, startad 23:02 UTC, utanför synkfönstren. Text 8 av 8, media 8 av 8, kategorier 16 av 16, SKU 8 av 8, verifiera 8 av 8, verifierade 8 av 8, stämplade 8, stämpelfel 0, recensioner fel 0, översatta 6, dolda 2.
+
+**Live.** Alla åtta sidor gav HTTP 200. Orddiffen mot planen är 0 på alla åtta (472, 481, 489, 435, 417, 384, 415 och 418 ord), alt-texter 43 av 43, livegrinden 0 avvikelser och livekollen 8 av 8 OK med rätt brödsmula efter kategorirättningen.
+
+**Urvalet.** Åtta fristående sidor ur de förgranskade enkelartikelsidorna. Alla var `visible: false` med pending_review före skrivningen.
