@@ -1,0 +1,134 @@
+{
+  "886fd1cc": {
+    "productId": "886fd1cc-02f8-473c-92d3-9a2fbcccf7bd",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "f1d88e03": {
+    "productId": "f1d88e03-5ef7-4984-96df-88c6883f44c4",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "7af9cfa1": {
+    "productId": "7af9cfa1-3ac7-48aa-ad75-2e0ed51af31e",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": [
+      {
+        "id": "gen-4p7vwb",
+        "betyg": 5,
+        "datum": "2026-08-26",
+        "foton": 0,
+        "text": "J’ai acheté 24 août à 19h40, il été livré 26 août à 15h. Il fonctionne bien tout comme dans la description et dans la photo."
+      },
+      {
+        "id": "gen-4u8yku",
+        "betyg": 5,
+        "datum": "2026-01-23",
+        "foton": 0,
+        "text": "Superbe machine et très précise, on peut la régler verticalement ou horizontallement. Facile à utiliser et un très bon rendue! je le recommande!"
+      },
+      {
+        "id": "gen-177dkyc",
+        "betyg": 5,
+        "datum": "2025-07-23",
+        "foton": 1,
+        "text": "Olá bom dia Gostaria de ajuda para montar minha máquina e colocar para funcionar. E também relatar que veio faltando uma letra acredito eu, envio foto para que possam me dizer. Pra já muito obrigada ☺️"
+      }
+    ]
+  },
+  "ae973336": {
+    "productId": "ae973336-6f08-4a38-9aa4-2921b23c131f",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "8d8e714f": {
+    "productId": "8d8e714f-28a9-40b2-bfbb-cd2665e3194f",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-v26r6h",
+        "betyg": 5,
+        "datum": "2026-09-04",
+        "foton": 1,
+        "text": "Vi har lige fået vores hunderampe og er SUPER glad for den. Efter mange godbider blev den godkendt af en mistænkelig Mops. Nu smutter den fint op og ned. Kan stærkt anbefales!!"
+      }
+    ]
+  },
+  "90019649": {
+    "productId": "90019649-abd9-460f-9489-29419930a7e3",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-20wfwf",
+        "betyg": 5,
+        "datum": "2026-10-02",
+        "foton": 0,
+        "text": "Not bad, as a contractor, it is easy to install............works well."
+      }
+    ]
+  },
+  "83434d22": {
+    "productId": "83434d22-3759-4297-8665-481eedca2191",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-euqre2",
+        "betyg": 5,
+        "datum": "2026-08-13",
+        "foton": 0,
+        "text": "OTTIMO PRODOTTO GIA' ACQUISTATO NEL PASSATO SEMPRE OTTIMA RESA E PREZZO"
+      },
+      {
+        "id": "gen-wg3gq3",
+        "betyg": 5,
+        "datum": "2026-03-31",
+        "foton": 0,
+        "text": "Ist natürlich eine kleine Spielerei alles einzustellen vor allem beim Glaswechsel aber ansich sehr cool"
+      },
+      {
+        "id": "gen-vanegs",
+        "betyg": 5,
+        "datum": "2025-11-10",
+        "foton": 0,
+        "text": "Pentru activitatea de etichetare semiautomatizata mașina de eticheta funcționează impecabil. Recomandam!"
+      }
+    ]
+  },
+  "d2454cd5": {
+    "productId": "d2454cd5-13bf-4f14-9953-7d11bbb1ca25",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
