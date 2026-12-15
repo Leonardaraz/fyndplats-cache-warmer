@@ -1,0 +1,8 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+6635bfb5 tre tre sätt att skölja av sig: toppdusch, handdusch och fotskölj, räknat på produktfotot och i källan
+8227c361 två två bilder med tillbehör, räknat på bilderna
+f31eb26e två två rader flaskor, räknat på produktfotot
+f31eb26e tre tre bilder med tomt ställ, räknat på bilderna
+f87a3bf7 två två bilder med griffeltavlor, räknat på bilderna
+f9b54de6 två två bilder med grapefruktskivor, räknat på bilderna

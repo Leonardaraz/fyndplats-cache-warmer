@@ -1,0 +1,2 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+f87a3bf7 3 4 position 3 har griffeltavlor på varje cylinder, position 4 visar samma uppställning utan tavlor
