@@ -1,0 +1,2 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+f40337bf 3 6 position 3 visar två illrar i kläder som klättrar i buren, position 6 visar buren utan djur
