@@ -1,0 +1,114 @@
+{
+  "f2413f90": {
+    "productId": "f2413f90-8e22-4f32-9ad0-4b02712572e4",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "ec19f4fa": {
+    "productId": "ec19f4fa-6220-4994-8ff5-ff388a7c6af6",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-ssssfc",
+        "betyg": 5,
+        "datum": "2026-10-02",
+        "foton": 0,
+        "text": "Wirklich gute Qualität und können gut damit Getreide nachreinigen"
+      }
+    ]
+  },
+  "9c21466f": {
+    "productId": "9c21466f-7ad8-4053-80cd-7f2a06d4f312",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "368e8f5a": {
+    "productId": "368e8f5a-8b2e-45f1-8b33-74081b341d60",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "857f2364": {
+    "productId": "857f2364-9181-47e0-8b54-aefd5a6aacfa",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-dgb3ru",
+        "betyg": 5,
+        "datum": "2025-11-17",
+        "foton": 0,
+        "text": "This mini centrifuge has impressed me with its solid construction and ease of use. It meets European quality expectations and feels like a product designed with real attention to detail."
+      }
+    ]
+  },
+  "6e893670": {
+    "productId": "6e893670-c9ca-49f8-b642-0a6c72889b0b",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": [
+      {
+        "id": "gen-qmh7cv",
+        "betyg": 5,
+        "datum": "2026-10-22",
+        "foton": 0,
+        "text": "Un acierto total para el taller. Tenía problemas con la acumulación de humos y malos olores en el espacio de trabajo y este extractor lo ha solucionado por completo."
+      }
+    ]
+  },
+  "7b2b1c16": {
+    "productId": "7b2b1c16-1bae-473d-b2d8-fe043cd7bc97",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-bz0i7",
+        "betyg": 5,
+        "datum": "2026-05-18",
+        "foton": 0,
+        "text": "Très bonne qualité mais un temps d’adaptation pour l’utiliser est nécessaire. Sinon lissage parfait. Mettre un tapis ou patin sous les visses de l appareil pour ne pas abîmé le plan de travail."
+      }
+    ]
+  },
+  "b4927540": {
+    "productId": "b4927540-c1f3-4939-b7f6-d7aa30edfa3e",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1wsvjxf",
+        "betyg": 5,
+        "datum": "2026-07-30",
+        "foton": 2,
+        "text": "Geweldig product, makkelijk om mee te werken. Binnen een paar uur tegen de muur!"
+      }
+    ]
+  }
+}
