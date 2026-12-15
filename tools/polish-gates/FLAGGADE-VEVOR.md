@@ -3847,3 +3847,57 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** Alla åtta sidor gav HTTP 200, alt-texter 44 av 44 och livekollen 8 av 8 OK med rätt brödsmula. Livegrinden gav 2 avvikelser, båda de kyrilliska initialerna ovan, och de är rättade.
 
 **Urvalet.** Åtta fristående sidor ur de förgranskade enkelartikelsidorna. Alla var `visible: false` med pending_review före skrivningen.
+
+(rn) **Runda vevor-212 (2026-12-13): dragbrädor, uppblåsbar lackbox, pallgafflar, tillfälligt staket, tejpdispenser, bensindrivet multiverktyg, avloppsrensare och kammarvakuumförseglare, åtta egna sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor med ett val var: `eeaeaa58`, `f32a6153`, `ae101bdd`, `b5821f00`, `910b0da9`, `7ce5ff71`, `76ca76a3` och `801a8c2b`.
+
+**SKU-krockar.** Åtta egna SKU:er i `sku.tsv`: `FP-dragbradorset-pp-rod`, `FP-lackbox-uppblasbar-750w`, `FP-pallgafflar-klamfaste-2000lbs`, `FP-staket-pe-nat-glasfiber`, `FP-tejpdispenser-roterande-220v`, `FP-multiverktyg-bensin-26cc`, `FP-avloppsrensare-850w-skarare` och `FP-vakuumforseglare-kammare-260w`.
+
+**Bilder.** Sex struket: `eeaeaa58` position 4 (samma bild från samma vinkel som 3), `f32a6153` position 4 (samma som 1), `ae101bdd` position 3 (inbränd text "2000 lbs" i bilden), `b5821f00` position 3 (inbränd text "65 FT" på en etikett i grafiken), `910b0da9` position 6 (samma som 1) och `76ca76a3` position 6 (samma som 1). 42 bilder totalt. Inga tal avlästa på foton.
+
+**Källkonflikter.** `b5821f00`: längden står som 18,2 m och 20 m, och sidan använder 18,2 m. `ae101bdd`: stabilisatorstångens spann står olika på olika ställen, så spannet utelämnades och sidan nämner bara att stången är justerbar. `f32a6153`, `7ce5ff71` och `801a8c2b`: källans luftflöde i m³/min, påståenden om skadliga gaser, en sekatörsformulering och påståenden om mediciner och elektronik togs inte med. Bilmärkesnamn i källan togs bort.
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterades med den vanliga motiveringen att verktyget bara läser Aosoms tyska och engelska måttrader.
+
+**Texterna.** Skrevs enligt husregeln från 2026-12-13: inga negativa meningar om vad sidan saknar och inget källprat. Livegrinden gav 0 avvikelser i den publicerade texten på alla åtta.
+
+**Recensionerna.** 3 översatta och 1 dold: `f32a6153` `gen-xjb5v`, `7ce5ff71` `gen-loysku` och `801a8c2b` `gen-1mozmiq` översatta, och `801a8c2b` `gen-xysl4` dold (skribenten har inte provat produkten och nämner en skada på fronten). Läsning 49142953951 och torrkörning 49143107658 (0 avvikelser).
+
+**Kategorier.** Planerade: Bil & Garage › Biltillbehör (`eeaeaa58`), Bil & Garage › Verkstadsutrustning (`f32a6153`), Verktyg & Maskiner › Lyft & transport (`ae101bdd`), Trädgård & Utemöbler › Staket & grindar (`b5821f00`), Företag & Proffs › Butik, evenemang & trafik (`910b0da9`), Trädgård & Utemöbler › Trädgårdsmaskiner (`7ce5ff71`), Bygg & Renovering › VVS & vatten (`76ca76a3`) samt Kök & Husgeråd › Köksmaskiner & Apparater och Företag & Proffs › Storkök & restaurang (`801a8c2b`). **Borttagna länkar:** importens felaktiga länkar till Bygg & Renovering och Bygg & Renovering › Färg & tapet togs bort på `910b0da9` med `kategori-bort.yml` (plan `vevor-212-1`, plan-sha `46f32755...`, torrkörning 49145320726 med 2 länkar att ta bort, skarp körning 49147163975 med 2 borttagna och 0 fel, återläsningen visade 3 direkta länkar kvar). Leonards ja 2026-11-02 gäller den här sortens rättning. Den första livekontrollen av `910b0da9` fick en sida som renderats före rättningen och visade den gamla brödsmulan; efter ISR-förnyelsen visade sidan Företag & Proffs › Butik, evenemang & trafik.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`) gav stammer=true på alla åtta. Poleringen rör inte priserna: 719, 3259, 1269, 1099, 1069, 2199, 3369 och 3199 kr. Lagret är 369, 362, 341, 343, 428, 425, 340 och 323.
+
+**Skrivning.** Plan-sha `5363b59d...`. Torrkörning 49143213100 gick rent. Skarp körning 49144398179 startade 18:03 UTC, utanför Aosoms och VEVOR:s synkfönster. Verifierade 8 av 8, stämplade 8, stämpelfel 0.
+
+**Live.** Alla åtta sidor gav HTTP 200. Orddiffen mot planen är 0 på alla åtta (463, 518, 466, 433, 477, 447, 551 och 436 ord), alt-texter 42 av 42, livegrinden 0 avvikelser och livekollen 8 av 8 OK med rätt brödsmula.
+
+**Urvalet.** Åtta fristående sidor ur de förgranskade enkelartikelsidorna. Alla var `visible: false` med pending_review före skrivningen.
+
+(ro) **Runda vevor-213 (2026-12-13): D-ringsschacklar, ismaskin, matberedningsbord, bärgningsrep, spilloljeavtappningstank, duschpanel, endoskop och stoftavskiljare, åtta egna sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor med ett val var: `fb541140`, `687601f4`, `a9a46ed6`, `de0abbe6`, `9cb58402`, `52e890ae`, `64b9ec98` och `a09bb2f4`.
+
+**SKU-krockar.** Åtta egna SKU:er i `sku.tsv`: `FP-d-ringsschackel-par-rod`, `FP-ismaskin-snois-bla`, `FP-arbetsbord-rostfritt-tre-nivaer`, `FP-bargningsrep-kinetiskt-orange`, `FP-spilloljetank-hjul-rod`, `FP-duschpanel-svart-led-regndusch`, `FP-endoskop-dubbla-linser-stel-kabel` och `FP-stoftavskiljare-hjul-dammpase`.
+
+**Bilder.** Tre struket: `687601f4` position 6 (samma bild från samma vinkel som 5), `52e890ae` position 5 (samma som 4) och `64b9ec98` position 3 (inbränd 5 tums-markering lagd över skärmbilden). 45 bilder totalt. Inga tal avlästa på foton.
+
+**Källkonflikter.** `9cb58402`: namnet säger 30 L, punktlistan 23 l och sidan "18 gallon", och sidan använder 23 l. Tratten är 386 respektive 420 mm bred och totalhöjden 1460 mm respektive 142 cm, och båda måtten utelämnades. `52e890ae`: namnet säger 133 cm och specifikationen 1345 × 200 × 460 mm, så sidan använder bara specifikationens mått. `64b9ec98`: sondens diameter står som 5,5 mm och 0,22 respektive 0,24 tum, och sidan använder 5,5 mm. `a09bb2f4`: dammpåsens mått står olika (600 mot 630 och 425 mot 410 mm) och utelämnades. `de0abbe6`: "22 mm" fälldes av `gate.py` eftersom källan har 22,225 mm, så sidan använder "7/8 tum". `687601f4`: källans "Vikt" är fraktvikt och står som "Fraktvikt" 10,6 kg. Ismaskinens "130 kg/h" står i källan och finns med på sidan, men siffran är hög för 300 W och kan vara värd en kontroll. `a9a46ed6`: påståendet om NSF-certifiering upprepades inte. `52e890ae`: "Självgenererad el" i källan påstås inte på sidan.
+
+**Avvisade kandidater.** `996894d8` (NEMA-kapsling) byttes ut: bilderna har inbrända engelska förklaringar och en tumritning. `89b71247` (bandtransportör) byttes ut: många av bilderna är dubbletter. Ersättare blev `64b9ec98` och `a09bb2f4`. Reserver som inte användes: `9fc5c8f9` (mjuk schackel) och `7af9cfa1` (påsbandsförslutare).
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterades med den vanliga motiveringen att verktyget bara läser Aosoms tyska och engelska måttrader.
+
+**Texterna.** Skrevs enligt husregeln från 2026-12-13: inga negativa meningar om vad sidan saknar och inget källprat. Livegrinden gav 0 avvikelser i den publicerade texten på alla åtta.
+
+**Recensionerna.** 7 översatta och 4 dolda: `687601f4` `gen-iw4c2o` och `gen-14zwjem` (den senare behåller kritiken om ljudnivån enligt regeln att kritik står kvar), `a9a46ed6` `gen-1mba163`, `9cb58402` `gen-12taq58`, `52e890ae` `gen-p48p9d` och `gen-1nia54l`, `64b9ec98` `gen-17yrfls`. Dolda: `a9a46ed6` `gen-1q78qmp` (gäller en annan storlek och hylla), `52e890ae` `gen-asalem` (sista meningen oklar), `a09bb2f4` `gen-vzwac9` (svetsrök, som sidan inte nämner) och `gen-4bn2i` (namn i texten och en ändring av produkten). Läsning 49146686306 och torrkörning 49146914432 (0 avvikelser).
+
+**Kategorier.** Planerade (30 av 30 kopplade): Bil & Garage › Vinschar och Biltillbehör (`fb541140`, `de0abbe6`), Kök & Husgeråd › Glass-, is- & dessertmaskiner och Företag & Proffs › Storkök & restaurang (`687601f4`), Företag & Proffs › Storkök & restaurang och Kök & Husgeråd › Köksöar & köksvagnar (`a9a46ed6`), Bil & Garage › Verkstadsutrustning och Bilverktyg (`9cb58402`), Bygg & Renovering › Badrumsrenovering och Hem & Inredning › Badrum & Hemtextil (`52e890ae`), Verktyg & Maskiner › Elverktyg och Bil & Garage › Bilverktyg (`64b9ec98`) samt Verktyg & Maskiner › Verkstadsmaskiner (`a09bb2f4`). Inga länkar behövde tas bort: livekollen visade rätt brödsmula på alla åtta.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`) gav stammer=true på alla åtta. Poleringen rör inte priserna: 379, 2469, 1679, 679, 1099, 2069, 699 och 2079 kr. Lagret är 417, 379, 356, 337, 325, 322, 317 och 303.
+
+**Skrivning.** Plan-sha `69c639e1...`. Torrkörning 49147021027 gick rent (text 8 av 8, media 8 av 8, kategorier 30 av 30, SKU 8 av 8, recensioner fel 0). Skarp körning 49147385381 köades 18:31 UTC bakom kategorirättningen för runda 212, började 18:32 UTC, utanför Aosoms och VEVOR:s synkfönster. Verifierade 8 av 8, stämplade 8, stämpelfel 0, recensioner fel 0, översatta 7, dolda 4.
+
+**Live.** Alla åtta sidor gav HTTP 200. Orddiffen mot planen är 0 på alla åtta (402, 405, 411, 397, 370, 404, 484 och 430 ord), alt-texter 45 av 45, livegrinden 0 avvikelser och livekollen 8 av 8 OK med rätt brödsmula.
+
+**Urvalet.** Åtta fristående sidor ur de förgranskade enkelartikelsidorna. Alla var `visible: false` med pending_review före skrivningen.
