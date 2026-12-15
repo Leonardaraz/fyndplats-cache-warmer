@@ -4076,7 +4076,7 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 
 **SKU-krockar.** Åtta egna SKU:er i `sku.tsv`: `FP-lasarpulpet-akryl-1265-mm`, `FP-mjolsikt-12-mesh-320-mm`, `FP-torrlinjemarkor-11-3-kg`, `FP-eldglas-karibisk-bla-4-5-kg`, `FP-minicentrifug-7000-rpm`, `FP-lodrokssug-280-w-459-m3-h`, `FP-kakdekoreringsmaskin-35-cm` och `FP-vagglister-3-set-vit`. Minicentrifugens slug fick `varv` i stället för `rpm` (gate-sku flaggade en artikelnummerform).
 
-**Bilder.** Fem struket: `f2413f90` position 5 (samma bild från samma vinkel som position 3), `9c21466f` position 2 (AI-genererad scen med vattenmärke över en person som skjuter markören), `368e8f5a` position 5 (samma hög av glaspärlor från samma vinkel som position 3), `6e893670` position 3 (infografik med pilar, filterskikt och löv ritade över bilden) och `b4927540` position 6 (samma bild från samma vinkel som position 1). På `7b2b1c16` kvitterades paret position 1 och 5 i `bilddubblett-ok.txt` (olika vyer).
+**Bilder.** Fem struket: `f2413f90` position 5 (samma bild från samma vinkel som position 3), `9c21466f` position 2 (AI-genererad scen med vattenmärke över en person som skjuter markören), `368e8f5a` position 5 (samma hög av glaspärlor från samma vinkel som position 3), `6e893670` position 3 (infografik med pilar, filterskikt och löv ritade över bilden) och `b4927540` position 6 (samma bild från samma vinkel som position 1). På `7b2b1c16` kvitterades paret position 1 och 5 i `bilddubblett-ok.txt` (samma vinkel, men position 5 visar en gul kaka på vridbordet).
 
 **Källkonflikter.** `857f2364`: vikten står som 0,7, 0,75 och 0,8 kg och utelämnades. `7b2b1c16`: tårthöjden står som 18 och 20 cm och sidan använder 18 cm; uppgiften om 0,01 sekunder utelämnades.
 
