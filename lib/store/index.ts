@@ -62,6 +62,33 @@ export type MappingSupplier = (typeof LEVERANTORER)[number];
  */
 export type Leverantor = MappingSupplier | "okand";
 
+/**
+ * Granskningsköns filter (/admin/queue). Alla som är på måste stämma. Urvalet
+ * står i två former som svarar exakt lika, i lib/store/granskningsko.ts.
+ */
+export interface KoFilter {
+  /** Bara EU-lager: `hasEuWarehouse === true`. */
+  euOnly?: boolean;
+  /** Bara de som behöver AI-polering: `needsAiPolish === true`. */
+  polishOnly?: boolean;
+  /** Bara de prisspärrade: `priceUnverified` är en text. */
+  priceOnly?: boolean;
+  /** Bara den leverantören, som `mappingSupplier()` ser den. */
+  leverantor?: MappingSupplier;
+}
+
+/** Köns ordning: nyast importerad först, eller EU-lager först och sedan nyast. */
+export type KoSortering = "date" | "eu";
+
+/** En läsning ur granskningskön. */
+export interface KoLasning {
+  filter?: KoFilter;
+  /** Default "date". */
+  sort?: KoSortering;
+  /** Så många, i ordningen. Utan: alla som matchar. */
+  limit?: number;
+}
+
 export interface ProductMappingRecord {
   supplierProductId: string;
   /** Leverantör. Saknas = "aliexpress" (back-compat med alla äldre rader). */
@@ -387,13 +414,25 @@ export interface Store {
   listMappings(): Promise<ProductMappingRecord[]>;
   /**
    * Antalet utkast som väntar på granskning (`draftStatus` "pending_review",
-   * uttryckligen satt, som granskningskön räknar).
+   * uttryckligen satt, som granskningskön räknar), med köns filter om de ges.
    *
-   * För adminsidans översikt. Den läste förut alla rader för att räkna dem:
-   * 20 509 rader i 42 anrop, 28,6 MB och 19,3 sekunder, mätt 2026-12-15. Wix
-   * räknade samma sak på 0,26 sekunder.
+   * Översikten och kön läste förut alla rader för att räkna dem: 20 509 rader
+   * i 42 anrop, 28,6 MB och 19,3 sekunder, mätt 2026-12-15. Wix räknade samma
+   * sak på 0,26 sekunder, och med ett filter på 0,26–0,56 sekunder.
    */
-  countPendingReview(): Promise<number>;
+  countPendingReview(filter?: KoFilter): Promise<number>;
+  /**
+   * Köns utkast i ordningen, som hela rader: korten visar bilder, varianter
+   * och kategoriförslag. Med `limit` bara de första (300 hela rader läses på
+   * 0,5 sekunder, 356 kB, mätt 2026-12-15).
+   */
+  listPendingReview(q: KoLasning): Promise<ProductMappingRecord[]>;
+  /**
+   * De `limit` publicerade eller avvisade raderna med nyast `createdAt`, alltså
+   * nyast IMPORTERADE, inte nyast granskade. Kösidans "Senast granskade" har
+   * alltid sorterat så.
+   */
+  listReviewedNewestFirst(limit: number): Promise<ProductMappingRecord[]>;
   /**
    * Tar bort raden. Bara för raderingen av opolerade VEVOR-utkast
    * (lib/vevor/radera-utkast.ts), som först raderat produkten i Wix och sett

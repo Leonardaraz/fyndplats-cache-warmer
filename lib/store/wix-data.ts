@@ -1,5 +1,6 @@
 import type { FulfillmentTask, TaskStatus } from "../orders/types";
-import type { AliExpressTokenRecord, AuditEntry, ProductMappingRecord, Store } from "./index";
+import type { AliExpressTokenRecord, AuditEntry, KoFilter, KoLasning, ProductMappingRecord, Store } from "./index";
+import { GRANSKADE_WIX, INTE_EU_WIX, koFilterWix, NYAST_FORST_WIX } from "./granskningsko";
 import {
   allaRader,
   fraga,
@@ -109,9 +110,45 @@ export class WixDataStore implements Store {
     return allaRader<ProductMappingRecord>(COL.mappings, { sidstorlek: 500 });
   }
 
-  /** Ett anrop till Wix räkning i stället för alla rader (se Store-gränssnittet). */
-  async countPendingReview(): Promise<number> {
-    return rakna(COL.mappings, { draftStatus: "pending_review" });
+  /** Ett anrop till Wix räkning i stället för alla rader (se Store-gränssnittet och lib/store/granskningsko.ts). */
+  async countPendingReview(filter: KoFilter = {}): Promise<number> {
+    return rakna(COL.mappings, koFilterWix(filter));
+  }
+
+  /**
+   * Wix filtrerar och sorterar, och läsningen slutar vid `limit`.
+   *
+   * "EU först" är två läsningar: EU-raderna nyast först, sedan resten nyast
+   * först. En sortering på `hasEuWarehouse` i Wix hade lagt raderna utan fältet
+   * för sig, och koden lägger dem bland `false` (lib/store/granskningsko.ts).
+   */
+  async listPendingReview({ filter = {}, sort = "date", limit }: KoLasning): Promise<ProductMappingRecord[]> {
+    if (limit !== undefined && limit <= 0) return [];
+    const las = (wixFilter: Record<string, unknown>, forsta: number | undefined) =>
+      allaRader<ProductMappingRecord>(COL.mappings, {
+        filter: wixFilter,
+        sort: NYAST_FORST_WIX,
+        sidstorlek: Math.min(500, forsta ?? 500),
+        forsta,
+      });
+    if (sort === "date" || filter.euOnly) return las(koFilterWix(filter), limit);
+    const eu = await las(koFilterWix({ ...filter, euOnly: true }), limit);
+    if (limit !== undefined && eu.length >= limit) return eu;
+    const resten = await las(
+      { $and: [koFilterWix(filter), INTE_EU_WIX] },
+      limit === undefined ? undefined : limit - eu.length,
+    );
+    return [...eu, ...resten];
+  }
+
+  async listReviewedNewestFirst(limit: number): Promise<ProductMappingRecord[]> {
+    if (limit <= 0) return [];
+    return allaRader<ProductMappingRecord>(COL.mappings, {
+      filter: GRANSKADE_WIX,
+      sort: NYAST_FORST_WIX,
+      sidstorlek: Math.min(500, limit),
+      forsta: limit,
+    });
   }
 
   /**

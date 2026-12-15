@@ -21,12 +21,47 @@ och "hela lönsamhet per produkt sektionen är helt onödig den kan gå bort hel
 ☠️ Läs inte alla mappningar för att räkna dem. `rakna()` i `lib/db/wix-data-klient.ts` räknar
 med ett filter i ett anrop.
 
+### Granskningskön: Wix räknar och sorterar (2026-12-15)
+
+Leonard 2026-12-15, efter översikten: "Ja fortsätt fixa". `/admin/queue` läste också alla
+mappningar för att visa 300 kort och sju antal, samma 15–19 sekunder.
+
+- Antalen är räkningar i Wix: hela kön, EU-lager, AI-polering, overifierade priser och en per
+  leverantör, plus antalet med de filter som är på. Ett anrop var, 0,26–0,56 sekunder.
+- Korten läses med filtret och ordningen i Wix och läsningen slutar vid 300
+  (`listPendingReview` i `lib/store/`). 300 hela rader tog 0,5 sekunder och 356 kB.
+- "EU först" är två läsningar: EU-raderna nyast först och sedan resten. En sortering på
+  `hasEuWarehouse` i Wix hade lagt raderna utan fältet för sig, och sidan lägger dem bland
+  `false`.
+- Allt läses samtidigt och ingenting växer med katalogen. "Visa alla" läser fortfarande alla
+  utkast som matchar filtret, med flit: den länken säger "tung sida".
+- AI-sammanfattningen (bilder och kategorier) gäller nu korten som visas, och säger det när
+  kön är längre. Förut gällde den hela kön, och det krävde alla rader.
+- `GET /api/admin/queue` (för skript, se `HUR-DU-IMPORTERAR.md`) läser också bara utkasten,
+  alla och nyast först, i stället för alla mappningar.
+
+Urvalet står i två former i `lib/store/granskningsko.ts`: koden för minneslagringen och
+Wix-filtren. ☠️ De ska svara exakt lika. `granskningsko.test.ts` kör Wix-filtren genom en
+liten tolk med Wix uppmätta regler och jämför med koden för alla 32 filterkombinationer.
+Ändras det ena utan det andra fäller provet.
+
+Wix regler som filtren bygger på, uppmätta 2026-12-15 mot 20 509 rader:
+
+- `$ne: true` matchar också en rad utan fältet (118 = 10 `false` + 108 utan fältet).
+- `$not` negerar: 11 657 med VEVOR-prefix + 8 852 utan = 20 509.
+- En rad utan `createdAt` sorteras sist nyast först, som `""` i koden.
+- En rad utan `supplier` klassas på id-prefixet, som i `mappingSupplier()`. Alla 905 sådana
+  rader är AliExpress-rader och räknades rätt.
+
+✅ Kvittot 2026-12-15: de exakta förfrågningarna som koden skickar, med markören, gav samma
+antal som den gamla sidans beräkning över alla rader (8 030 utkast; 7 319 VEVOR, 703 Aosom och
+8 AliExpress) och samma 300 kort i samma ordning, med och utan filter och i båda
+sorteringarna. "Senast granskade" gav samma tio.
+
 ### Vad som finns kvar att göra
 
-- `/admin/queue` läser också alla mappningar, alltså samma 19 sekunder. Den visar raderna
-  (8 046 utkast 2026-12-15), så där räcker inte en räkning. Den behöver sidindelning.
-- Samma läsning finns i `/admin/mappings`, `/admin/margins`, `/admin/pricing` och i sökningen
-  på `/admin/source-lookup`.
+- Samma läsning av alla mappningar finns i `/admin/mappings`, `/admin/margins`,
+  `/admin/pricing` och i sökningen på `/admin/source-lookup`.
 - `/admin/profitability` finns kvar. Den räknar lönsamhet för sålda varor ur ordrarna och var
   inte den tabell som togs bort.
 - `listTasks()` läser alla orderuppgifter, också de skickade. Det är en sida i dag. Den växer
@@ -43,7 +78,8 @@ med ett filter i ett anrop.
 
 ### Så provas sidan lokalt
 
-- `next dev` med `STORE_BACKEND=memory` visar /admin utan inloggning (`lib/sakerhetslage.ts`).
+- `next dev` med `STORE_BACKEND=memory` visar /admin och /admin/queue utan inloggning
+  (`lib/sakerhetslage.ts`).
 - ☠️ Minneslagringen delas inte mellan en rutt under `app/api/` och en sida, varken med Turbopack
   eller webpack (provat 2026-12-15). Prov-data som läggs in via en rutt syns inte på sidan. En
   tillfällig sida under `app/admin/` som lägger in datan delar däremot lagringen med /admin.
