@@ -1,0 +1,2 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+7b2b1c16 1 5 samma vinkel men position 5 visar en gul kaka på vridbordet
