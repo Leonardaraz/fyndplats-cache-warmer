@@ -1,0 +1,4 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+b518255d 4 5 samma maskin men olika tillbehör monterade: degkrok respektive platt visp
+b518255d 4 6 samma maskin men olika tillbehör monterade: degkrok respektive visp
+b518255d 5 6 samma maskin men olika tillbehör monterade: platt visp respektive visp

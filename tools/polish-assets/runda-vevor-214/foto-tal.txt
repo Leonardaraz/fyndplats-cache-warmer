@@ -1,0 +1,4 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+958288ac 12 maskinen stansar högst 12 ark och binder högst 120 ark, avläst på märkningen på maskinens framsida (position 6)
+3085ff87 220 spänningen AC 220–240 V, avläst på märketiketten på handtorkens sida (position 4); den snävare siffran används eftersom sidan anger AC 220–240 V
