@@ -1,0 +1,2 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+dd709b09 3 4 olika vinklar: position 3 från höger med staven bredvid, position 4 från vänster utan stav
