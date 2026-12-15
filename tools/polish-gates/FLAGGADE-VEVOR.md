@@ -3901,3 +3901,31 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** Alla åtta sidor gav HTTP 200. Orddiffen mot planen är 0 på alla åtta (402, 405, 411, 397, 370, 404, 484 och 430 ord), alt-texter 45 av 45, livegrinden 0 avvikelser och livekollen 8 av 8 OK med rätt brödsmula.
 
 **Urvalet.** Åtta fristående sidor ur de förgranskade enkelartikelsidorna. Alla var `visible: false` med pending_review före skrivningen.
+
+(rp) **Runda vevor-214 (2026-12-15): chokladsmältare, köksmaskin, ultraljudsrengörare, handtork, spiralbindningsmaskin, pommes frites-skärare, förvaringshyllor och stor kastrull, åtta egna sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor med ett val var: `325d5a0c`, `b518255d`, `d9f1fee6`, `3085ff87`, `958288ac`, `9fc19760`, `b35cffaf` och `f9a4559d`.
+
+**SKU-krockar.** Åtta egna SKU:er i `sku.tsv`: `FP-chokladsmaltare-vattenbad-silver`, `FP-koksmaskin-bakmixer-svart`, `FP-ultraljudsrengorare-sex-liter-svart`, `FP-handtork-vertikal-hepa-silver`, `FP-spiralbindare-manuell-silver`, `FP-pommesskarare-gronsakshackare`, `FP-garagehylla-stal-fem-plan-svart` och `FP-kokkarl-korg-lock-rostfritt`.
+
+**Bilder.** Tre struket: `3085ff87` position 5 (samma bild från samma vinkel som 3), `958288ac` position 3 (samma som 1, sedd från andra hållet) och `b35cffaf` position 2 (inbränd text om 2200 lbs och en märkning om AI-genererad bild lagda över bilden). 45 bilder totalt. Siffror avlästa på foton: `3085ff87` märkningen 220-240 V, som sidan använder i stället för källans 200-240 V, och `958288ac` märkena på bilden (34 hål, A4, 12 ark stansning, 120 ark bindning).
+
+**Källkonflikter.** `325d5a0c`: vikten står som 8,2 och 7,5 kg och sidan använder 7,5 kg. `b518255d`: namnet säger 8,3 l och skålen står som 7,84 l, och sidan använder 7,84 l; material (ABS eller metall) utelämnades. `3085ff87`: spänningen står som 200-240 V i källan och 220-240 V på märkningen, och sidan använder märkningen. `b35cffaf`: måtten står som 91 × 46 × 193 cm och som 923 × 459 × 1813 mm, och sidan använder specifikationens mått; uppgifterna om 220 kg, 40 % och 10 % utelämnades, och sidan anger 180 kg per hylla och 900 kg totalt. `958288ac`: en förvrängd rad om 12 ark lästes av på bilden och sidan behåller den engelska tillbehörsnotisen på bild 1. `d9f1fee6`: en avkortad specifikationsrad utelämnades. Ingen spänning anges i källan för `325d5a0c`, `b518255d` och `d9f1fee6`, och ingen står på sidan.
+
+**Avvisade kandidater.** `438d0c32` (butiken har redan två sådana sidor), `e552ac0c` och `7db567f2` (kontakter för USA), `94b5e64f` (position 2 har en AI-text och position 3 en "2 PACK"-märkning, kvar blev fyra rena bilder), `d116e27e` och `34b8ff3c` (färre än fem rena bilder) samt `7c2d6902` (märkningen på fotot säger 110 V och 200 W medan källan säger 220 V och 300 W) byttes ut. Ersättare blev bland andra `b35cffaf`. Samma typ finns redan publicerad som buljongkastrull (jämfört med `f9a4559d`: 54 l mot 50,1 l), handtork `ccd0e485`, ultraljudsrengörare `8dea853d` och chokladsmältare `f01a1700`.
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterades med den vanliga motiveringen att verktyget bara läser Aosoms tyska och engelska måttrader.
+
+**Texterna.** Skrevs enligt husregeln från 2026-12-13: inga negativa meningar om vad sidan saknar och inget källprat. Livegrinden gav 0 avvikelser i den publicerade texten på alla åtta.
+
+**Recensionerna.** 6 översatta och 3 dolda: `b518255d` `gen-14almic` och `gen-1rsbi1d`, `d9f1fee6` `gen-bw20gv` och `gen-fuwe3b`, `3085ff87` `gen-rhbq2w` samt `958288ac` `gen-1umfq33`. Dolda: `b518255d` `gen-193m4r4` (handlar bara om leverans och säljare), `3085ff87` `gen-1c6m919` (oklart vilken sladd som avses) och `f9a4559d` `gen-17tyenw` (handlar bara om leverans och förpackning). Läsning 49640632486 och torrkörning 49641031390 (0 avvikelser).
+
+**Kategorier.** Planerade (27 av 27 kopplade): Kök & Husgeråd › Köksmaskiner & Apparater och Företag & Proffs › Storkök & restaurang (`325d5a0c`, `b518255d`), Verktyg & Maskiner › Högtryckstvättar & rengöring (`d9f1fee6`), Hem & Inredning › Badrum & Hemtextil och Tvätt & städ (`3085ff87`), Möbler › Kontorstillbehör (`958288ac`), Kök & Husgeråd › Köksredskap & Tillbehör och Företag & Proffs › Storkök & restaurang (`9fc19760`, `f9a4559d`) samt Hem & Inredning › Förvaring & Organisering och Bil & Garage › Verkstadsutrustning (`b35cffaf`). Inga länkar behövde tas bort: livekollen visade rätt brödsmula på alla åtta.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`) gav stammer=true på alla åtta (körningar 49638290513, 49638295260, 49638300433, 49638304850, 49638309017, 49638313934, 49639946346 och 49638323153). Poleringen rör inte priserna: 1379, 1459, 1149, 2639, 799, 1039, 829 och 1249 kr. Lagret är 285, 260, 239, 270, 267, 295, 175 och 164.
+
+**Skrivning.** Plan-sha `64b9aa1f...`. Torrkörning 49641252914 gick rent (text 8 av 8, media 8 av 8, kategorier 27 av 27, SKU 8 av 8, recensioner fel 0). Skarp körning 49645809086 startade 20:58 UTC, före Aosoms synkfönster som börjar 21:12 UTC, och blev klar 21:03 UTC. Verifierade 8 av 8, stämplade 8, stämpelfel 0, recensioner fel 0, översatta 6, dolda 3.
+
+**Live.** Alla åtta sidor gav HTTP 200. Orddiffen mot planen är 0 på alla åtta (407, 464, 460, 477, 410, 401, 403 och 399 ord), alt-texter 45 av 45, livegrinden 0 avvikelser och livekollen 8 av 8 OK med rätt brödsmula.
+
+**Urvalet.** Åtta fristående sidor ur de förgranskade enkelartikelsidorna. Alla var `visible: false` med pending_review före skrivningen.
