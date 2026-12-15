@@ -1,0 +1,103 @@
+{
+  "namn": "vevor-215-217",
+  "rader": [
+    {
+      "kort": "5d2effb4",
+      "pid": "5d2effb4-4768-46ed-bb63-7cbeadb4bdbf",
+      "bort": [
+        "Bygg & Renovering > Färg & tapet",
+        "Bygg & Renovering"
+      ],
+      "behall": [
+        "Sport & Fritid",
+        "Sport & Fritid > Hantverk & sömnad"
+      ]
+    },
+    {
+      "kort": "8227c361",
+      "pid": "8227c361-c6a8-42a9-b311-b332c7cd8141",
+      "bort": [
+        "Trädgård & Utemöbler > Trädgårdsmaskiner",
+        "Trädgård & Utemöbler"
+      ],
+      "behall": [
+        "Verktyg & Maskiner",
+        "Verktyg & Maskiner > Verktygstillbehör"
+      ]
+    },
+    {
+      "kort": "dbc2befa",
+      "pid": "dbc2befa-eb1f-4d55-ad2e-aaa327fbe1ef",
+      "bort": [
+        "Bil & Garage > Bil & släp",
+        "Bil & Garage"
+      ],
+      "behall": [
+        "Verktyg & Maskiner",
+        "Verktyg & Maskiner > Lyft & transport"
+      ]
+    },
+    {
+      "kort": "6635bfb5",
+      "pid": "6635bfb5-a3b0-4931-bc10-61210f6fe1ca",
+      "bort": [
+        "Bygg & Renovering > VVS & vatten",
+        "Bygg & Renovering"
+      ],
+      "behall": [
+        "Trädgård & Utemöbler",
+        "Trädgård & Utemöbler > Pool & spa"
+      ]
+    },
+    {
+      "kort": "817bc5e8",
+      "pid": "817bc5e8-1008-4386-9f48-4b4b262e6de8",
+      "bort": [
+        "Bygg & Renovering > Badrumsrenovering"
+      ],
+      "behall": [
+        "Bygg & Renovering",
+        "Bygg & Renovering > VVS & vatten",
+        "Hem & Inredning",
+        "Hem & Inredning > Badrum & Hemtextil"
+      ]
+    },
+    {
+      "kort": "7b59785f",
+      "pid": "7b59785f-6613-4740-b0f5-51048c5ece5e",
+      "bort": [
+        "Kök & Husgeråd > Kyl & frys"
+      ],
+      "behall": [
+        "Kök & Husgeråd",
+        "Kök & Husgeråd > Köksredskap & Tillbehör",
+        "Företag & Proffs",
+        "Företag & Proffs > Storkök & restaurang"
+      ]
+    },
+    {
+      "kort": "a1bf5cf7",
+      "pid": "a1bf5cf7-6526-40e0-a234-0ebae66faac5",
+      "bort": [
+        "Husdjur > Lek & Tillbehör för husdjur"
+      ],
+      "behall": [
+        "Husdjur",
+        "Husdjur > Pälsvård & Skötsel"
+      ]
+    },
+    {
+      "kort": "8bbd36d1",
+      "pid": "8bbd36d1-15f3-44ed-9cb2-6613d92997e4",
+      "bort": [
+        "Kök & Husgeråd > Köttkvarnar & charkuteri"
+      ],
+      "behall": [
+        "Kök & Husgeråd",
+        "Kök & Husgeråd > Köksmaskiner & Apparater",
+        "Företag & Proffs",
+        "Företag & Proffs > Storkök & restaurang"
+      ]
+    }
+  ]
+}
