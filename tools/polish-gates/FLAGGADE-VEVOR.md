@@ -4069,3 +4069,31 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** Alla åtta sidor gav HTTP 200. Orddiffen mot planen är 0 på alla åtta (472, 481, 489, 435, 417, 384, 415 och 418 ord), alt-texter 43 av 43, livegrinden 0 avvikelser och livekollen 8 av 8 OK med rätt brödsmula efter kategorirättningen.
 
 **Urvalet.** Åtta fristående sidor ur de förgranskade enkelartikelsidorna. Alla var `visible: false` med pending_review före skrivningen.
+
+(rv) **Runda vevor-220 (2026-12-15): läsarpulpet, mjölsikt, torrlinjemarkör, eldglas, minicentrifug, lödrökssug, kakdekoreringsmaskin och vägglister, åtta egna sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor med ett val var: `f2413f90`, `ec19f4fa`, `9c21466f`, `368e8f5a`, `857f2364`, `6e893670`, `7b2b1c16` och `b4927540`.
+
+**SKU-krockar.** Åtta egna SKU:er i `sku.tsv`: `FP-lasarpulpet-akryl-1265-mm`, `FP-mjolsikt-12-mesh-320-mm`, `FP-torrlinjemarkor-11-3-kg`, `FP-eldglas-karibisk-bla-4-5-kg`, `FP-minicentrifug-7000-rpm`, `FP-lodrokssug-280-w-459-m3-h`, `FP-kakdekoreringsmaskin-35-cm` och `FP-vagglister-3-set-vit`. Minicentrifugens slug fick `varv` i stället för `rpm` (gate-sku flaggade en artikelnummerform).
+
+**Bilder.** Fem struket: `f2413f90` position 5 (samma bild från samma vinkel som position 3), `9c21466f` position 2 (AI-genererad scen med vattenmärke över en person som skjuter markören), `368e8f5a` position 5 (samma hög av glaspärlor från samma vinkel som position 3), `6e893670` position 3 (infografik med pilar, filterskikt och löv ritade över bilden) och `b4927540` position 6 (samma bild från samma vinkel som position 1). På `7b2b1c16` kvitterades paret position 1 och 5 i `bilddubblett-ok.txt` (olika vyer).
+
+**Källkonflikter.** `857f2364`: vikten står som 0,7, 0,75 och 0,8 kg och utelämnades. `7b2b1c16`: tårthöjden står som 18 och 20 cm och sidan använder 18 cm; uppgiften om 0,01 sekunder utelämnades.
+
+**Avvisade kandidater.** Ingen lista fördes för den här rundan.
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterades med den vanliga motiveringen att verktyget bara läser Aosoms tyska och engelska måttrader.
+
+**Texterna.** Skrevs enligt husregeln från 2026-12-13: inga negativa meningar om vad sidan saknar och inget källprat. Livegrinden gav 0 avvikelser i den publicerade texten på alla åtta.
+
+**Recensionerna.** 5 översatta och 0 dolda: `ec19f4fa` `gen-ssssfc`, `857f2364` `gen-dgb3ru`, `6e893670` `gen-qmh7cv`, `7b2b1c16` `gen-bz0i7` och `b4927540` `gen-1wsvjxf`.
+
+**Kategorier.** Planerade (16 av 16 kopplade): Företag & Proffs › Butik, evenemang & trafik (`f2413f90`), Kök & Husgeråd › Köksredskap & Tillbehör (`ec19f4fa`), Sport & Fritid › Bollsport (`9c21466f`), Trädgård & Utemöbler › Eldkorgar & eldstäder (`368e8f5a`), Företag & Proffs › Vård & labb (`857f2364`), Verktyg & Maskiner › Svetsning (`6e893670`), Kök & Husgeråd › Köksmaskiner & Apparater (`7b2b1c16`) och Bygg & Renovering › Byggmaterial & byggverktyg (`b4927540`). Importens felaktiga länkar togs bort med `kategori-bort.yml` (plan `vevor-220`, 4 länkar, torrkörning 49674449082, skarp körning 49674672956, verifierad 2 av 2): på `f2413f90` Möbler › Skrivbord och Möbler, på `9c21466f` Bygg & Renovering › Färg & tapet och Bygg & Renovering. Den första livekollen (före rättningen) gav 6 av 8 OK eftersom just de två sidornas brödsmula visade importens kategori. Enligt Leonards ja 2026-11-02.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`) gav stammer=true på alla åtta (körningar 49669905424, 49669909742, 49669914187, 49669918297, 49669921951, 49669925617, 49669930210 och 49669934159). Poleringen rör inte priserna: 1499, 279, 1499, 279, 749, 5939, 4519 och 449 kr. Lagret är 94, 99, 89, 29, 86, 92, 44 och 166.
+
+**Skrivning.** Plan-sha `80538335...`. Torrkörning 49671097283 gick rent. Skarp körning 49671624539 startade 23:14 UTC, utanför synkfönstren. Text 8 av 8, media 8 av 8, kategorier 16 av 16, SKU 8 av 8, verifiera 8 av 8, verifierade 8 av 8, stämplade 8, stämpelfel 0, recensioner fel 0, översatta 5, dolda 0.
+
+**Live.** Alla åtta sidor gav HTTP 200. Orddiffen mot planen är 0 på alla åtta (438, 460, 432, 411, 441, 438, 492 och 438 ord), alt-texter 43 av 43, livegrinden 0 avvikelser och livekollen 8 av 8 OK med rätt brödsmula efter kategorirättningen.
+
+**Urvalet.** Åtta fristående sidor ur de förgranskade enkelartikelsidorna. Alla var `visible: false` med pending_review före skrivningen.
