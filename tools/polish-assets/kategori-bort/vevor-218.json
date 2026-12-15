@@ -1,0 +1,17 @@
+{
+ "namn": "vevor-218",
+ "rader": [
+  {
+   "kort": "e1586e62",
+   "pid": "e1586e62-05bd-4f35-97a3-7089dbd83450",
+   "bort": [
+    "Bil & Garage > Bildelar",
+    "Bil & Garage"
+   ],
+   "behall": [
+    "Verktyg & Maskiner",
+    "Verktyg & Maskiner > Verktygstillbehör"
+   ]
+  }
+ ]
+}
