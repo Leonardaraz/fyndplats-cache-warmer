@@ -1,0 +1,90 @@
+{
+  "dd709b09": {
+    "productId": "dd709b09-860a-4c05-b16f-91b40de5090b",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "4782fc2b": {
+    "productId": "4782fc2b-ccdc-4f84-82b3-164f55c280b0",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "8a792e15": {
+    "productId": "8a792e15-cf6b-406a-bacb-435e800834a4",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "ea815d6b": {
+    "productId": "ea815d6b-c906-45a6-8711-d1c677858732",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "8f41e523": {
+    "productId": "8f41e523-169d-4688-be0b-79a11ff1aa69",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "5d2effb4": {
+    "productId": "5d2effb4-4768-46ed-bb63-7cbeadb4bdbf",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-h4kvev",
+        "betyg": 4,
+        "datum": "2026-10-16",
+        "foton": 0,
+        "text": "Love this for painting my Warhammer minis"
+      }
+    ]
+  },
+  "bf8b8d2e": {
+    "productId": "bf8b8d2e-15cd-4b1a-8156-7e8ba6563e86",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-tzl054",
+        "betyg": 5,
+        "datum": "2026-10-28",
+        "foton": 0,
+        "text": "Works perfectly! I have had this rolling mill for about 10 months and it works just as well as the way more expensive name brand rolling mills. Highly recommend Vevor!"
+      }
+    ]
+  },
+  "eeb9c52b": {
+    "productId": "eeb9c52b-793f-4052-8744-dfee5f68417c",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  }
+}
