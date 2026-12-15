@@ -378,6 +378,25 @@ describe("WixDataStore — mappningarForLeverantorsId", () => {
     expect(kropp.query.filter).toEqual({ supplierProductId: { $startsWith: "vevor:" } });
     expect(rader.map((r) => r.wixProductId)).toEqual(["w1"]);
   });
+
+  // Adminsidans översikt (2026-12-15): ett räkneanrop i stället för alla
+  // ~20 500 rader, som tog 42 anrop och 19 sekunder.
+  it("countPendingReview räknar i Wix med ett anrop och läser inga rader", async () => {
+    const fn = mockFetch({ json: { totalCount: 8046 } });
+    expect(await new WixDataStore().countPendingReview()).toBe(8046);
+    expect(fn).toHaveBeenCalledTimes(1);
+    const [url, init] = fn.mock.calls[0] as [string, RequestInit];
+    expect(url).toMatch(/\/items\/count$/);
+    expect(JSON.parse(init.body as string)).toEqual({
+      dataCollectionId: "FyndplatsMappings",
+      filter: { draftStatus: "pending_review" },
+    });
+  });
+
+  it("countPendingReview kastar när Wix svarar utan antal, i stället för att visa noll", async () => {
+    mockFetch({ json: {} });
+    await expect(new WixDataStore().countPendingReview()).rejects.toThrow(/totalCount/);
+  });
 });
 
 // Aosom-synkens stämplar läses om och sparas en tugga i taget (2026-10-29):

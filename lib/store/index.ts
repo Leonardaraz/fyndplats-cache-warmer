@@ -386,6 +386,15 @@ export interface Store {
   saveMappings(records: ProductMappingRecord[]): Promise<{ fel: { wixProductId: string; fel: string }[] }>;
   listMappings(): Promise<ProductMappingRecord[]>;
   /**
+   * Antalet utkast som väntar på granskning (`draftStatus` "pending_review",
+   * uttryckligen satt, som granskningskön räknar).
+   *
+   * För adminsidans översikt. Den läste förut alla rader för att räkna dem:
+   * 20 509 rader i 42 anrop, 28,6 MB och 19,3 sekunder, mätt 2026-12-15. Wix
+   * räknade samma sak på 0,26 sekunder.
+   */
+  countPendingReview(): Promise<number>;
+  /**
    * Tar bort raden. Bara för raderingen av opolerade VEVOR-utkast
    * (lib/vevor/radera-utkast.ts), som först raderat produkten i Wix och sett
    * en 404. En rad som redan var borta är inget fel.

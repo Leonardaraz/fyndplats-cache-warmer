@@ -45,6 +45,10 @@ export class MemoryStore implements Store {
     return [...this.mappings.values()];
   }
 
+  async countPendingReview(): Promise<number> {
+    return [...this.mappings.values()].filter((m) => m.draftStatus === "pending_review").length;
+  }
+
   async deleteMapping(wixProductId: string): Promise<void> {
     this.mappings.delete(wixProductId);
   }

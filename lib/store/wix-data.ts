@@ -6,6 +6,7 @@ import {
   hamta,
   infoga,
   patcha,
+  rakna,
   satt,
   spara,
   sparaManga,
@@ -106,6 +107,11 @@ export class WixDataStore implements Store {
   /** ALLA mappningar, med markör. Ingen offset och inget tyst tak (se klienten). */
   async listMappings(): Promise<ProductMappingRecord[]> {
     return allaRader<ProductMappingRecord>(COL.mappings, { sidstorlek: 500 });
+  }
+
+  /** Ett anrop till Wix räkning i stället för alla rader (se Store-gränssnittet). */
+  async countPendingReview(): Promise<number> {
+    return rakna(COL.mappings, { draftStatus: "pending_review" });
   }
 
   /**

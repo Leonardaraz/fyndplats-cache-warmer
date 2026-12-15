@@ -26,6 +26,14 @@ describe("MemoryStore", () => {
     expect((await s.listMappingsMedPrefix("aosom:")).map((m) => m.wixProductId)).toEqual(["w1"]);
   });
 
+  it("countPendingReview räknar bara uttryckliga utkast, som granskningskön", async () => {
+    const s = new MemoryStore();
+    const rad = (wixProductId: string, draftStatus?: string) =>
+      ({ wixProductId, supplierProductId: `aosom:${wixProductId}`, variants: [], draftStatus }) as never;
+    await s.saveMappings([rad("w1", "pending_review"), rad("w2", "published"), rad("w3"), rad("w4", "pending_review"), rad("w5", "rejected")]);
+    expect(await s.countPendingReview()).toBe(2);
+  });
+
   it("dedupes webhook events", async () => {
     const s = new MemoryStore();
     expect(await s.hasSeenEvent("e1")).toBe(false);
