@@ -1,0 +1,90 @@
+{
+  "d0dc9180": {
+    "productId": "d0dc9180-cb34-42c3-8c79-24f54f2acb13",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "d84dc161": {
+    "productId": "d84dc161-bbcf-4ba6-9907-6c005703965f",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "4a11e982": {
+    "productId": "4a11e982-1b76-43a8-bedb-f9ee6864e49a",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "f7cb5085": {
+    "productId": "f7cb5085-1249-4eb6-87af-e8264d31c75c",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-xv7b75",
+        "betyg": 5,
+        "datum": "2026-10-30",
+        "foton": 0,
+        "text": "S výrobkom som spokojná, ale nabudúce by som kúpila väčší typ"
+      }
+    ]
+  },
+  "73c7ac67": {
+    "productId": "73c7ac67-ea7c-4402-be80-e68ef219f555",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "f908f9f0": {
+    "productId": "f908f9f0-b0ad-46d3-8e71-3bb1650460b1",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "b3f7c471": {
+    "productId": "b3f7c471-caa0-4e78-a7a4-745630ace2a5",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "fdc860b0": {
+    "productId": "fdc860b0-5473-47df-bc0c-af81566a91a2",
+    "synliga": 0,
+    "dolda": 7,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1fh8u3n",
+        "betyg": 5,
+        "datum": "2026-03-16",
+        "foton": 0,
+        "text": "Awesome, Arrived sooner than expected, great quality/price, easy installation. Overall great product very satisfied."
+      }
+    ]
+  }
+}
