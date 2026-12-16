@@ -1,0 +1,5 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+e2581f7f tre tre ljuslister räknade på produktfotona
+171cd9e0 två två ugnsnivåer räknade på produktfotona
+171cd9e0 fyra fyra vred räknade på produktfotot
