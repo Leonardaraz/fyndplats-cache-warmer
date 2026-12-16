@@ -4125,3 +4125,27 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** Alla åtta sidor gav HTTP 200. Orddiffen mot planen är 0 på alla åtta (445, 412, 483, 420, 421, 430, 397 och 499 ord), alt-texter 46 av 46, livegrinden 0 avvikelser och livekollen 8 av 8 OK med rätt brödsmula.
 
 **Urvalet.** Åtta fristående sidor ur de förgranskade enkelartikelsidorna. Alla var `visible: false` med pending_review före skrivningen.
+
+(rx) **Runda vevor-222 (2026-12-16): E-Track-skenor, fisktejp, hundavfallsstation, induktionshäll, frostsäker trädgårdspost, bandningssats, klockuppdragare och metallbur för smådjur, åtta egna sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `6e4ea664`, `36e48cb0`, `ff5c7256`, `7fb0950a`, `e9afd7f6`, `6c6c36b1`, `bf955b59` och `f40337bf`.
+
+**SKU-krockar.** Åtta egna SKU:er i `sku.tsv`: `FP-e-track-skenor-4-pack`, `FP-fisktejp-glasfiber-6-3-mm`, `FP-hundavfallsstation-43-liter`, `FP-induktionshall-60-cm-3-zoner`, `FP-frostsaker-tradgardspost-1595`, `FP-bandningssats-pet-band-plomber`, `FP-klockuppdragare-6-klockor` och `FP-metallbur-smadjur-hjul`.
+
+**Bilder.** Två struket: `ff5c7256` position 1 (infografik med engelska bildtexter och prylar utlagda runt stationen) och `f40337bf` position 2 (vattenstämpeln AI-Generated Character and Scene i bilden). Ett par kvitterades i `bilddubblett-ok.txt`: `f40337bf` position 3 och 6 (position 3 visar två illrar i kläder som klättrar i buren, position 6 visar buren utan djur).
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterades med den vanliga motiveringen att verktyget bara läser Aosoms tyska och engelska måttrader.
+
+**Texterna.** Skrevs enligt husregeln från 2026-12-13: inga negativa meningar om vad sidan saknar och inget källprat. Livegrinden gav 0 avvikelser i den publicerade texten på alla åtta.
+
+**Recensionerna.** 7 översatta och 5 dolda. Översatta: `36e48cb0` `gen-1gllr0g`, `ff5c7256` `gen-s24uiu`, `gen-lp9b4q` och `gen-19xzwmp`, `7fb0950a` `gen-12wtkqb`, `bf955b59` `gen-1hm5jso` och `gen-5ty6ir`. Dolda: `6e4ea664` `gen-nvl7ni` (produkten är ännu inte använd), `ff5c7256` `gen-1nhzk2` (beskriver en hopfällbar produkt, motsäger sidan), `gen-b72yt2` (otydlig), `gen-1xo2nhw` (handlar bara om säljarens svar) och `gen-qyd6oz` (handlar bara om priset hos andra butiker).
+
+**Kategorier.** Planerade (16 av 16 kopplade): Bil & Garage › Bil & släp (`6e4ea664`), Bygg & Renovering › El & installation (`36e48cb0`), Husdjur › Lek & Tillbehör för husdjur (`ff5c7256`), Kök & Husgeråd › Köksmaskiner & Apparater (`7fb0950a`), Trädgård & Utemöbler › Trädgårdsskötsel & Bevattning (`e9afd7f6`), Verktyg & Maskiner › Lyft & transport (`6c6c36b1`), Hem & Inredning › Dekoration & Prydnad (`bf955b59`) och Husdjur › Hamsterburar & gnagarburar (`f40337bf`). Livekollen visade att `e9afd7f6` hade kvar importens brödsmula Bygg & Renovering › VVS & vatten. Importens felaktiga länkar togs bort med `kategori-bort.yml` (plan `vevor-222`, 2 länkar, torrkörning 49686196894, skarp körning 49691855762: 2 borttagna, 0 redan borta, 0 fel, verifierad 1 av 1): Bygg & Renovering › VVS & vatten och Bygg & Renovering på `e9afd7f6`. Enligt Leonards ja 2026-11-02.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`) gav stammer=true på alla åtta (körningar 49678742400, 49678750932, 49678758968, 49678767451, 49678775636, 49678783860, 49678792589 och 49678800800). Poleringen rör inte priserna: 669, 1569, 1729, 1999, 999, 899, 2439 och 1239 kr. Lagret är 119, 114, 80, 103, 109, 141, 67 och 84.
+
+**Skrivning.** Plan-sha `8f8865a0...`. Torrkörning 49680284343 gick rent. Skarp körning 49683967080 startade 00:30 UTC, utanför synkfönstren. Text 8 av 8, media 8 av 8, kategorier 16 av 16, SKU 8 av 8, verifiera 8 av 8, verifierade 8 av 8, stämplade 8, stämpelfel 0, recensioner fel 0, översatta 7, dolda 5.
+
+**Live.** Alla åtta sidor gav HTTP 200. Orddiffen mot planen är 0 på alla åtta (395, 391, 394, 374, 399, 425, 380 och 390 ord), alt-texter 46 av 46 och livegrinden 0 avvikelser. Livekollen gav 7 av 8 OK före kategorirättningen (`e9afd7f6` hade fel brödsmula) och 8 av 8 OK med rätt brödsmula efter den.
+
+**Urvalet.** Åtta fristående sidor ur de förgranskade enkelartikelsidorna. Alla var `visible: false` med pending_review före skrivningen.
