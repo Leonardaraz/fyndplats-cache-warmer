@@ -1,0 +1,50 @@
+{
+  "namn": "vevor-250",
+  "rader": [
+    {
+      "kort": "329a3b3b",
+      "pid": "329a3b3b-afa0-441e-8395-672007c877ce",
+      "bort": [
+        "Verktyg & Maskiner > Handverktyg"
+      ],
+      "behall": [
+        "Verktyg & Maskiner",
+        "Verktyg & Maskiner > Verkstadsmaskiner"
+      ]
+    },
+    {
+      "kort": "08b409a3",
+      "pid": "08b409a3-e591-4a36-8e5b-acd1876662cc",
+      "bort": [
+        "Kök & Husgeråd > Köksmaskiner & Apparater",
+        "Kök & Husgeråd"
+      ],
+      "behall": [
+        "Trädgård & Utemöbler",
+        "Trädgård & Utemöbler > Trädgårdsmaskiner"
+      ]
+    },
+    {
+      "kort": "4cfce647",
+      "pid": "4cfce647-168d-4aaf-aa78-148812c9fd84",
+      "bort": [
+        "Bil & Garage > Bil & släp"
+      ],
+      "behall": [
+        "Bil & Garage",
+        "Bil & Garage > Biltillbehör"
+      ]
+    },
+    {
+      "kort": "c71a399b",
+      "pid": "c71a399b-9809-4c2d-85ee-50742dd8c148",
+      "bort": [
+        "Kök & Husgeråd > Kyl & frys"
+      ],
+      "behall": [
+        "Kök & Husgeråd",
+        "Kök & Husgeråd > Köksmaskiner & Apparater"
+      ]
+    }
+  ]
+}
