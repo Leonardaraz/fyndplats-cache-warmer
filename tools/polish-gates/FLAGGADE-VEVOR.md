@@ -4285,3 +4285,57 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** Alla åtta sidor gav HTTP 200. Orddiffen mot planen är 0 på alla åtta (495, 441, 393, 369, 439, 404, 440 och 468 ord), alt-texter 40 av 40 och livegrinden 0 avvikelser. Livekollen gav 8 av 8 OK, med rätt brödsmula och rätt pris på alla.
 
 **Urvalet.** Åtta fristående sidor ur de förgranskade enkelartikelsidorna. Alla var `visible: false` med en variant och sex bilder var före skrivningen.
+
+(sd) **Runda vevor-228 (2026-12-16): kantlist, bakgrundsstativ, lotteritrumma, sätesfjädring, duschpanel, lastramper, avspärrningsstolpar och vakuumpump, åtta egna sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `92dcbf27`, `a5e5461b`, `86ccd429`, `e2e5d8d3`, `5ccf01c2`, `f803c3ec`, `e46808d5` och `c3a1434f`.
+
+**SKU-krockar.** Inga krockar, men slugen och SKU:n för `a5e5461b` (bakgrundsstativ) och `86ccd429` (lotteritrumma) byttes före skrivningen bort från formerna `duk-154` och `tra-5000`, som artikelnummergrinden (`gate-sku.py`) fäller. Slugarna blev `bakgrundsstativ-gron-bomullsduk-154-cm` och `lotteritrumma-massing-trahandtag-5000`, SKU:erna `FP-bakgrundsstativ-gron-bomullsduk-154` och `FP-lotteritrumma-massing-5000-lotter`. Skrivningen gav inga slugfel.
+
+**Bilder.** Sju bilder struket: `92dcbf27` pos 5, `a5e5461b` pos 2, `86ccd429` pos 3, `e2e5d8d3` pos 3, `f803c3ec` pos 3, `e46808d5` pos 2 och `c3a1434f` pos 2. `5ccf01c2` har inga strykningar. Kvar blev 5, 5, 5, 5, 6, 5, 5 och 5 bilder (41 totalt). `foto-tal.txt` har tre rader: fem klämmor på bild 1 för `a5e5461b`, två fjädrar på bild 1 för `e2e5d8d3` och två stolpar på bild 4 och 5 för `e46808d5`.
+
+**Källkonflikter.** Lösta genom det lägre värdet eller genom att utelämna det som källan säger olika om. `c3a1434f`: ultimat vakuum 0,3 respektive 5 Pa och oljekapacitet 300 respektive 370 ml utelämnades. `e46808d5`: basens mått 30 respektive 32 cm, det lägre (30 cm) användes. `e2e5d8d3`: sladdlängd 49 respektive 50 cm och uppgifterna om luftfjädring och 3,8 cm utelämnades. Källtexterna kontrollerades mot Wix med FNV-checksummor.
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterades med den vanliga motiveringen att verktyget bara läser Aosoms tyska och engelska måttrader.
+
+**Texterna.** Skrevs enligt husregeln från 2026-12-13: inga negativa meningar om vad sidan saknar och inget källprat, utan tecknet & och utan gradtecken. Märkesnamn på gräsklippare i recensionerna generaliserades. Livegrinden gav 0 avvikelser i den publicerade texten på alla åtta.
+
+**Recensionerna.** 13 översatta och 1 dold. Dold: `5ccf01c2` `gen-j43bvz` (klagomål på en budfirma, inget om varan). Körningar: hämtning 49718742447, torr 49719149772 och 49719404603.
+
+**Kategorier.** Planerade (16 av 16 kopplade): Trädgård & Utemöbler › Trädgårdsanläggning & konstgräs (`92dcbf27`), Företag & Proffs › Butik, evenemang & trafik (`a5e5461b`, `e46808d5`), Sport & Fritid › Spel & bordsspel (`86ccd429`), Bil & Garage › Bildelar (`e2e5d8d3`), Bygg & Renovering › Badrumsrenovering (`5ccf01c2`), Bil & Garage › Bil & släp (`f803c3ec`) och Bygg & Renovering › Pumpar (`c3a1434f`). Livekollen visade fel brödsmula på `a5e5461b`: importens två länkar Jul & Högtider och Jul & Högtider › Kalas & Fest låg kvar. De togs bort med `kategori-bort.yml` (plan `vevor-228`, torrkörning 49724417825 med 2 länkar att ta bort, skarp körning 49724554638: 2 länkar borttagna, 0 redan borta, 0 fel, 1 av 1 rader verifierade). Efter att butikens cache förnyats gav en ny hämtning rätt brödsmula, Företag & Proffs.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`, körningar 49718755650 till 49718815588) gav stammer=true på alla åtta och `gpsr: manual_ej_last`. Priserna är 699, 429, 849, 1129, 1539, 4099, 2769 och 1869 kr, lagret 181, 138, 151, 280, 209, 139, 147 och 119.
+
+**Skrivning.** Skarp körning 49722466869 skickades 04:58 UTC: text, media, kategorier, SKU och verifiera 8 av 8, stämplade 8, stämpelfel 0. Plan-sha `b9fde8e0...`, grenen `polish/runda-vevor-228`.
+
+**Live.** Alla åtta sidor gav HTTP 200. Orddiffen mot planen är 0 på alla åtta (437, 406, 444, 409, 394, 424, 440 och 451 ord), alt-texter 41 av 41 och livegrinden 0 avvikelser. Livekollen gav 8 av 8 OK efter kategorifixen.
+
+**Urvalet.** Åtta fristående sidor, alla `visible: false` före skrivningen.
+
+(se) **Runda vevor-229 (2026-12-16): ogräsduk, arbetsbord, kraftsats, två lådskenor, racingstativ, aluminiumprofiler och siltstängsel, åtta egna sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `71502150`, `efc6dba8`, `7830420f`, `915626ef`, `3b694d9e`, `6fb78daf`, `e9eaa1ec` och `f5a75fef`. Syskon av samma sort med annan storlek eller konstruktion fick skilja sig i namn och slug: ogräsduken (`e3e70de1`, `a62bcae3`, `99c709ec`), arbetsbordet (`2cc87e6c`, `2d8969fa`, `daa5b026`, `48034d7a`), kraftsatsen (`874fa175`, `cff612eb`), lådskenorna (`a1a2982a`, `bc59e32b`), racingstativet (`7b9c3e1f`, `2eda648c`) och aluminiumprofilerna (`ea815d6b`, `c8a30df3`, `fa173fac`).
+
+**SKU-krockar.** Inga. Alla åtta fick egna SKU:er i `sku.tsv` och skrivningen gav inga slugfel.
+
+**Bilder.** Sex bilder struket: pos 2 på `71502150`, `efc6dba8`, `7830420f`, `6fb78daf` och `e9eaa1ec`, samt pos 2 på `3b694d9e` (AI-vattenstämpel). På `3b694d9e` behölls pos 3 för att nå fem bilder, och på `e9eaa1ec` behölls pos 3 med skylten med måttet och antalet. `915626ef` och `f5a75fef` har inga strykningar (`f5a75fef` har fem bilder). Alla åtta har minst fem bilder kvar. Alt-texter 41 av 41.
+
+**Källkonflikter.** Lösta genom det lägre värdet eller genom att utelämna det som källan säger olika om. `915626ef`: 117 respektive 110 kg, 110 kg användes. `3b694d9e`: 225 respektive 226,8 kg, 225 kg användes. `6fb78daf`: 175 respektive 180 kg, 175 kg användes. `efc6dba8`: påståendet om NSF-certifiering togs inte med. `7830420f`: specraden Vikt är fraktvikten och skrevs som Fraktvikt 25 kg.
+
+**Avvisade kandidater.** `eb24bc7d` (amerikanska trestifts-uttag, 900 respektive 907 kg), `ddd497ff` och `853a2653` (spänningen okänd), `c7955087` (metalldetektor med radio och CE), `7caa3463` (schackel för 30 ton, lyft) och `6f09dae7` (surrningsband). Hållna tillbaka: `d4511ec3`, `97b44524`, `75446725` och `3f29132b`.
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterades med den vanliga motiveringen att verktyget bara läser Aosoms tyska och engelska måttrader.
+
+**Texterna.** Skrevs enligt husregeln från 2026-12-13. Livegrinden gav 0 avvikelser i den publicerade texten på alla åtta.
+
+**Recensionerna.** 8 översatta och 1 dold. Översatta: `7830420f` 1, `915626ef` 3, `6fb78daf` 2 och `f5a75fef` 2. Dold: `f5a75fef` `gen-168yohu` (handlar om en annan vara). Körningar: hämtning 49721609463, torr 49721974262 och 49723237414 (fel 0).
+
+**Kategorier.** Planerade (16 av 16 kopplade): Trädgård & Utemöbler › Trädgårdsanläggning & konstgräs (`71502150`), Företag & Proffs › Storkök & restaurang (`efc6dba8`), Bil & Garage › Domkrafter & billyftar (`7830420f`), Bygg & Renovering › Beslag & järnvaror (`915626ef`, `3b694d9e`), Hem & Inredning › Hemelektronik & tillbehör (`6fb78daf`), Verktyg & Maskiner › Verktygstillbehör (`e9eaa1ec`) och Trädgård & Utemöbler › Staket & grindar (`f5a75fef`). Livekollen visade rätt brödsmula på alla åtta, så `kategori-bort.yml` behövdes inte.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`, körningar 49721612310 till 49721664155) gav stammer=true på alla åtta och `gpsr: manual_ej_last`. Priserna är 299, 1239, 1829, 849, 399, 2849, 1069 och 579 kr, lagret 197, 217, 187, 220, 142, 130, 144 och 145.
+
+**Skrivning.** Skarp körning 49723673160 skickades 05:06 UTC: text, media, kategorier 16 av 16, SKU och verifiera 8 av 8, stämplade 8, stämpelfel 0. Plan-sha `7a0b3f51...`, grenen `polish/runda-vevor-229`.
+
+**Live.** Alla åtta sidor gav HTTP 200. Orddiffen mot planen är 0 på alla åtta (478, 426, 454, 411, 406, 430, 334 och 377 ord), alt-texter 41 av 41 och livegrinden 0 avvikelser. Livekollen gav 8 av 8 OK.
+
+**Urvalet.** Åtta fristående sidor, alla `visible: false` före skrivningen.
