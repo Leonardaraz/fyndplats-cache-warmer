@@ -342,3 +342,9 @@ underrubrik.
   - Första skarpa städningen (2026-12-12)
   - Plan: Storlek till Mått på befintliga sidor (2026-12-12)
   - Vad som återstår
+- `50-adminsidan.md`: Adminsidans översikt: snabb, och utan lönsamhetstabellen (2026-12-15)
+  - Vad som gjorde den långsam
+  - Granskningskön: Wix räknar och sorterar (2026-12-15)
+  - Vad som finns kvar att göra
+  - Ramen och menyn
+  - Så provas sidan lokalt

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { MemoryStore } from "./memory";
 import type { FulfillmentTask } from "../orders/types";
+import type { ProductMappingRecord } from "./index";
 
 function task(id: string): FulfillmentTask {
   return {
@@ -24,6 +25,54 @@ describe("MemoryStore", () => {
     await s.saveMappings([rad("w1", "aosom:TEST-1"), rad("w2", "vevor:TEST2"), rad("w3", "100500"), rad("w4", "VEVOR:TEST4")]);
     expect((await s.listMappingsMedPrefix("vevor:")).map((m) => m.wixProductId)).toEqual(["w2"]);
     expect((await s.listMappingsMedPrefix("aosom:")).map((m) => m.wixProductId)).toEqual(["w1"]);
+  });
+
+  it("countPendingReview räknar bara uttryckliga utkast, som granskningskön", async () => {
+    const s = new MemoryStore();
+    const rad = (wixProductId: string, draftStatus?: string) =>
+      ({ wixProductId, supplierProductId: `aosom:${wixProductId}`, variants: [], draftStatus }) as never;
+    await s.saveMappings([rad("w1", "pending_review"), rad("w2", "published"), rad("w3"), rad("w4", "pending_review"), rad("w5", "rejected")]);
+    expect(await s.countPendingReview()).toBe(2);
+  });
+
+  // Granskningskön (2026-12-15): samma urval och ordning som Wix-vägen
+  // (lib/store/granskningsko.test.ts jämför de två formerna rad för rad).
+  it("granskningskön: filter, ordning och gräns som kösidan", async () => {
+    const s = new MemoryStore();
+    const rad = (wixProductId: string, falt: Partial<ProductMappingRecord>) =>
+      ({
+        wixProductId,
+        supplierProductId: `vevor:prov-${wixProductId}`,
+        variants: [],
+        draftStatus: "pending_review",
+        ...falt,
+      }) as ProductMappingRecord;
+    await s.saveMappings([
+      rad("gammal-eu", { createdAt: "2026-12-01T00:00:00.000Z", hasEuWarehouse: true, supplier: "vevor" }),
+      rad("ny", { createdAt: "2026-12-03T00:00:00.000Z", supplier: "aosom", needsAiPolish: true }),
+      // Utan `supplier`: prefixet avgör, som i mappingSupplier.
+      rad("mellan-eu", { createdAt: "2026-12-02T00:00:00.000Z", hasEuWarehouse: true, priceUnverified: "Prov" }),
+      rad("publicerad", { draftStatus: "published", createdAt: "2026-12-04T00:00:00.000Z" }),
+      rad("avvisad", { draftStatus: "rejected", createdAt: "2026-11-30T00:00:00.000Z" }),
+    ]);
+    const id = (rader: ProductMappingRecord[]) => rader.map((m) => m.wixProductId);
+
+    expect(await s.countPendingReview()).toBe(3);
+    expect(await s.countPendingReview({ euOnly: true })).toBe(2);
+    expect(await s.countPendingReview({ polishOnly: true })).toBe(1);
+    expect(await s.countPendingReview({ priceOnly: true })).toBe(1);
+    expect(await s.countPendingReview({ leverantor: "vevor" })).toBe(2);
+    expect(await s.countPendingReview({ leverantor: "aliexpress" })).toBe(0);
+    expect(await s.countPendingReview({ euOnly: true, leverantor: "aosom" })).toBe(0);
+
+    expect(id(await s.listPendingReview({}))).toEqual(["ny", "mellan-eu", "gammal-eu"]);
+    expect(id(await s.listPendingReview({ sort: "eu" }))).toEqual(["mellan-eu", "gammal-eu", "ny"]);
+    expect(id(await s.listPendingReview({ sort: "eu", limit: 1 }))).toEqual(["mellan-eu"]);
+    expect(id(await s.listPendingReview({ filter: { polishOnly: true } }))).toEqual(["ny"]);
+    expect(id(await s.listPendingReview({ limit: 0 }))).toEqual([]);
+
+    expect(id(await s.listReviewedNewestFirst(10))).toEqual(["publicerad", "avvisad"]);
+    expect(id(await s.listReviewedNewestFirst(1))).toEqual(["publicerad"]);
   });
 
   it("dedupes webhook events", async () => {

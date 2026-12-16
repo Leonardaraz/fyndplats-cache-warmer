@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { WixDataStore } from "./wix-data";
 import { __sattVantaForTester } from "../db/wix-data-klient";
+import { koFilterWix } from "./granskningsko";
 
 // Klienten väntar 1, 3 och 8 sekunder mellan försöken. I testerna gör den det inte.
 beforeEach(() => __sattVantaForTester(async () => {}));
@@ -378,6 +379,25 @@ describe("WixDataStore — mappningarForLeverantorsId", () => {
     expect(kropp.query.filter).toEqual({ supplierProductId: { $startsWith: "vevor:" } });
     expect(rader.map((r) => r.wixProductId)).toEqual(["w1"]);
   });
+
+  // Adminsidans översikt (2026-12-15): ett räkneanrop i stället för alla
+  // ~20 500 rader, som tog 42 anrop och 19 sekunder.
+  it("countPendingReview räknar i Wix med ett anrop och läser inga rader", async () => {
+    const fn = mockFetch({ json: { totalCount: 8046 } });
+    expect(await new WixDataStore().countPendingReview()).toBe(8046);
+    expect(fn).toHaveBeenCalledTimes(1);
+    const [url, init] = fn.mock.calls[0] as [string, RequestInit];
+    expect(url).toMatch(/\/items\/count$/);
+    expect(JSON.parse(init.body as string)).toEqual({
+      dataCollectionId: "FyndplatsMappings",
+      filter: { draftStatus: "pending_review" },
+    });
+  });
+
+  it("countPendingReview kastar när Wix svarar utan antal, i stället för att visa noll", async () => {
+    mockFetch({ json: {} });
+    await expect(new WixDataStore().countPendingReview()).rejects.toThrow(/totalCount/);
+  });
 });
 
 // Aosom-synkens stämplar läses om och sparas en tugga i taget (2026-10-29):
@@ -442,5 +462,131 @@ describe("WixDataStore — mappningar i klump", () => {
       ["w2", "w2"],
     ]);
     expect(utfall.fel).toEqual([{ wixProductId: "w2", fel: expect.stringMatching(/WDE0074/) }]);
+  });
+});
+
+// Granskningskön (2026-12-15): räkningar och de första korten i stället för
+// alla ~20 500 mappningar. Filtren är provade mot koden i granskningsko.test.ts;
+// här provas vad som skickas till Wix och när läsningen slutar.
+describe("WixDataStore — granskningskön", () => {
+  beforeEach(() => {
+    vi.stubEnv("WIX_API_TOKEN", "test-wix-token");
+    vi.stubEnv("WIX_SITE_ID", "test-site-id");
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    global.fetch = ORIGINAL_FETCH;
+    vi.restoreAllMocks();
+  });
+
+  /** En sida med rader, och en nästa markör om Wix har fler. */
+  function sidor(...sidorna: { idn: string[]; nasta?: string }[]) {
+    const fn = vi.fn();
+    for (const sida of sidorna) {
+      const kropp = {
+        dataItems: sida.idn.map((id) => ({ data: { _id: id, wixProductId: id } })),
+        pagingMetadata: { cursors: sida.nasta ? { next: sida.nasta } : {} },
+      };
+      fn.mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => kropp,
+        text: async () => JSON.stringify(kropp),
+      } as Response);
+    }
+    global.fetch = fn as unknown as typeof fetch;
+    return fn;
+  }
+  const kropp = (fn: ReturnType<typeof vi.fn>, i: number) =>
+    JSON.parse((fn.mock.calls[i] as [string, RequestInit])[1].body as string);
+  const NYAST_FORST = [{ fieldName: "createdAt", order: "DESC" }];
+
+  it("countPendingReview med filter räknar med köns Wix-filter, i ett anrop", async () => {
+    const fn = mockFetch({ json: { totalCount: 703 } });
+    expect(await new WixDataStore().countPendingReview({ euOnly: true, leverantor: "aosom" })).toBe(703);
+    expect(fn).toHaveBeenCalledTimes(1);
+    const body = kropp(fn, 0);
+    expect(body).toEqual({
+      dataCollectionId: "FyndplatsMappings",
+      filter: koFilterWix({ euOnly: true, leverantor: "aosom" }),
+    });
+    expect(body.filter.$and[0]).toEqual({ draftStatus: "pending_review" });
+  });
+
+  it("de första korten är ETT anrop: filtret, nyast först och gränsen som sidstorlek", async () => {
+    const idn = Array.from({ length: 300 }, (_, i) => `w${i}`);
+    // Wix har fler rader, men läsningen slutar vid gränsen.
+    const fn = sidor({ idn, nasta: "c1" });
+    const ut = await new WixDataStore().listPendingReview({ filter: { polishOnly: true }, limit: 300 });
+    expect(ut.map((m) => m.wixProductId)).toEqual(idn);
+    expect(fn).toHaveBeenCalledTimes(1);
+    expect(kropp(fn, 0).query).toEqual({
+      filter: koFilterWix({ polishOnly: true }),
+      sort: NYAST_FORST,
+      cursorPaging: { limit: 300 },
+    });
+  });
+
+  it("utan gräns läses alla som matchar, 500 i taget med markören", async () => {
+    const fn = sidor({ idn: ["a", "b"], nasta: "c1" }, { idn: ["c"] });
+    const ut = await new WixDataStore().listPendingReview({});
+    expect(ut.map((m) => m.wixProductId)).toEqual(["a", "b", "c"]);
+    expect(kropp(fn, 0).query).toEqual({
+      filter: { draftStatus: "pending_review" },
+      sort: NYAST_FORST,
+      cursorPaging: { limit: 500 },
+    });
+    expect(kropp(fn, 1).query).toEqual({ cursorPaging: { limit: 500, cursor: "c1" } });
+  });
+
+  it("EU först: EU-raderna, sedan resten med det som fattas upp till gränsen", async () => {
+    const fn = sidor({ idn: ["eu1", "eu2"] }, { idn: ["r1"] });
+    const ut = await new WixDataStore().listPendingReview({ filter: { leverantor: "vevor" }, sort: "eu", limit: 5 });
+    expect(ut.map((m) => m.wixProductId)).toEqual(["eu1", "eu2", "r1"]);
+    expect(fn).toHaveBeenCalledTimes(2);
+    expect(kropp(fn, 0).query).toEqual({
+      filter: koFilterWix({ leverantor: "vevor", euOnly: true }),
+      sort: NYAST_FORST,
+      cursorPaging: { limit: 5 },
+    });
+    expect(kropp(fn, 1).query).toEqual({
+      filter: { $and: [koFilterWix({ leverantor: "vevor" }), { hasEuWarehouse: { $ne: true } }] },
+      sort: NYAST_FORST,
+      cursorPaging: { limit: 3 },
+    });
+  });
+
+  it("EU först läser bara EU-raderna när de räcker till gränsen", async () => {
+    const fn = sidor({ idn: ["eu1", "eu2"], nasta: "c1" });
+    const ut = await new WixDataStore().listPendingReview({ sort: "eu", limit: 2 });
+    expect(ut.map((m) => m.wixProductId)).toEqual(["eu1", "eu2"]);
+    expect(fn).toHaveBeenCalledTimes(1);
+  });
+
+  it("EU först med EU-filtret på är en vanlig läsning nyast först", async () => {
+    const fn = sidor({ idn: ["eu1"] });
+    await new WixDataStore().listPendingReview({ filter: { euOnly: true }, sort: "eu", limit: 300 });
+    expect(fn).toHaveBeenCalledTimes(1);
+    expect(kropp(fn, 0).query.filter).toEqual(koFilterWix({ euOnly: true }));
+  });
+
+  it("en gräns på noll läser ingenting", async () => {
+    const fn = sidor();
+    expect(await new WixDataStore().listPendingReview({ limit: 0 })).toEqual([]);
+    expect(await new WixDataStore().listReviewedNewestFirst(0)).toEqual([]);
+    expect(fn).not.toHaveBeenCalled();
+  });
+
+  it("de senast granskade: publicerade och avvisade, nyast importerade först, högst gränsen", async () => {
+    const fn = sidor({ idn: ["p1", "a1"], nasta: "c1" });
+    const ut = await new WixDataStore().listReviewedNewestFirst(2);
+    expect(ut.map((m) => m.wixProductId)).toEqual(["p1", "a1"]);
+    expect(fn).toHaveBeenCalledTimes(1);
+    expect(kropp(fn, 0).query).toEqual({
+      filter: { draftStatus: { $in: ["published", "rejected"] } },
+      sort: NYAST_FORST,
+      cursorPaging: { limit: 2 },
+    });
   });
 });

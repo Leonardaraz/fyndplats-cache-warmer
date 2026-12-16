@@ -1,5 +1,6 @@
 import type { FulfillmentTask, TaskStatus } from "../orders/types";
-import type { AliExpressTokenRecord, AuditEntry, ProductMappingRecord, Store } from "./index";
+import type { AliExpressTokenRecord, AuditEntry, KoFilter, KoLasning, ProductMappingRecord, Store } from "./index";
+import { arGranskad, arIKon, koOrdning, matcharKoFilter, nyastForst } from "./granskningsko";
 
 // In-memory-implementation. Bra för tester och lokal utveckling; byt mot en
 // Wix Data-/DB-backad implementation innan produktion (se store/index.ts).
@@ -43,6 +44,23 @@ export class MemoryStore implements Store {
 
   async listMappings(): Promise<ProductMappingRecord[]> {
     return [...this.mappings.values()];
+  }
+
+  async countPendingReview(filter: KoFilter = {}): Promise<number> {
+    let antal = 0;
+    for (const m of this.mappings.values()) if (arIKon(m) && matcharKoFilter(m, filter)) antal++;
+    return antal;
+  }
+
+  async listPendingReview({ filter = {}, sort = "date", limit }: KoLasning): Promise<ProductMappingRecord[]> {
+    const rader = [...this.mappings.values()]
+      .filter((m) => arIKon(m) && matcharKoFilter(m, filter))
+      .sort(koOrdning(sort));
+    return limit === undefined ? rader : rader.slice(0, Math.max(0, limit));
+  }
+
+  async listReviewedNewestFirst(limit: number): Promise<ProductMappingRecord[]> {
+    return [...this.mappings.values()].filter(arGranskad).sort(nyastForst).slice(0, Math.max(0, limit));
   }
 
   async deleteMapping(wixProductId: string): Promise<void> {
