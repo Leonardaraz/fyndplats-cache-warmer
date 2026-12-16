@@ -221,8 +221,8 @@
       }
     ]
   },
-  "9bde7b6c": {
-    "productId": "9bde7b6c-d4db-4d43-8bd5-40abf71dbc6c",
+  "ce972bac": {
+    "productId": "ce972bac-1d8d-4308-8e54-e8838f34878b",
     "synliga": 0,
     "dolda": 0,
     "kundVantar": 0,
@@ -230,40 +230,39 @@
     "okandArtikel": 0,
     "attBesluta": [
       {
-        "id": "gen-1rciiez",
+        "id": "gen-hmummx",
         "betyg": 5,
-        "datum": "2026-10-12",
+        "datum": "2026-10-02",
         "foton": 0,
-        "namn": true,
-        "text": "Ich habe mir Ende August 2026 nach intensiver Recherche im Internet den VEVOR Kammer-Vakuumierer 320 W direkt über die Firma VEVOR zugelegt. Entscheidend für den Kauf waren die beiden Internetvideos von \" Real Cane Corso \"! Hier wurde nörkellos das Produkt mit allen seinen Vor- und Nachteilen vorgestellt. Zugelegt habe ich mir das Gerät, als Jäger, der so alle paar Wochen mal 60 bis 120 Vakuumiervorgänge zu machen hat. Es handelt sich dann um Fleisch, Wurst Gehacktes, Frikadellen und so weiter. Ein Frontlader (Haushaltsgerät) von einer Markenfirma war hier in Vergangenheit schnell an seiner Grenze. Nach dem Studium der Betriebsanleitung (und wechsel des Öls wie im Video beschrieben) war die Bedienung/Handhabung einfach. Alles Vakuumiervorgänge wurden zufriedenstellend durchgeführt. Auch war nach hinternander durchgeführten 120 Vakuumiervorgängen keine Belastungsgrenze erkennbar. Ich kann dieses Gerät für den etwas \"Leitungsgesteigerten Hausgebrauch\" empfehlen. Bewertet von ‹NAMN› ‹NAMN›, Hemer"
+        "text": "Das Steuergerät für die Sauna funktioniert hervorragend. Super Preis. Weiter so"
       },
       {
-        "id": "gen-1jt0dhu",
+        "id": "gen-kbct5l",
         "betyg": 5,
-        "datum": "2026-10-09",
-        "foton": 0,
-        "text": "Conforme à mes attentes,qualité prix exceptionnel, je continue de faire confiance à VEVOR."
-      },
-      {
-        "id": "gen-12r4dso",
-        "betyg": 5,
-        "datum": "2026-09-20",
-        "foton": 0,
-        "text": "Es una maravilla, funciona perfecta y es económica, 10/10. Único problema que te vienen las instrucciones en inglés. Y debes ponerle aceite antes de conectarla, por lo demás una maravilla."
-      },
-      {
-        "id": "gen-5e0veq",
-        "betyg": 5,
-        "datum": "2026-09-02",
-        "foton": 0,
-        "text": "Macchina stupenda. Rapporto qualità prezzo eccezionale. La consiglio vivamente."
-      },
-      {
-        "id": "gen-uwpjmt",
-        "betyg": 4,
         "datum": "2026-09-28",
+        "foton": 1,
+        "text": "Funktioniert tadellos. Empfehlenswert würde ich sagen"
+      },
+      {
+        "id": "gen-mukm42",
+        "betyg": 5,
+        "datum": "2026-07-23",
         "foton": 0,
-        "text": "Muy satisfecho, me dio problemas con el vacío pero el servicio técnico me solucionó todo."
+        "text": "Die Steuerung funktioniert einwandfrei. Einziges Manko: die Uhr läuft viel zu schnell. Somit lässt sich eine Vorausplanung schlecht realisieren."
+      },
+      {
+        "id": "gen-p4pcw4",
+        "betyg": 5,
+        "datum": "2026-02-24",
+        "foton": 1,
+        "text": "Ik had eerst een veel duurdere controller gekocht die telkens storing gaf. Uiteindelijk was ik het zat en heb ik de VEVOR controller gekocht. Die werkte in 1 keer helemaal goed. Hij wordt elke dag gebruikt. Er is geen uitleg nodig, want de bediening is compleet logisch. Ik ben erg blij! Overigens heb ik het bedieningspaneel losgemaakt van de hoofd-unit. Het paneel zit nu boven de saunadeur (zie foto)."
+      },
+      {
+        "id": "gen-1ol0gs7",
+        "betyg": 4,
+        "datum": "2021-06-28",
+        "foton": 1,
+        "text": "F_ den Preis Top.Die Sch_ze die den Ofen ein und aus schalten k?nnten etwas besser sein.( Die schalten ziemlich laut.)Sonnst Top."
       }
     ]
   },
