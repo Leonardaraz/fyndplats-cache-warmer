@@ -4201,3 +4201,31 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** Alla åtta sidor gav HTTP 200. Orddiffen mot planen är 0 på alla åtta (434, 421, 466, 380, 355, 391, 421 och 421 ord), alt-texter 41 av 41 och livegrinden 0 avvikelser. Livekollen gav 7 av 8 OK före kategorirättningen och 8 av 8 OK med rätt brödsmula efter den.
 
 **Urvalet.** Åtta fristående sidor ur de förgranskade enkelartikelsidorna. Alla var `visible: false` med pending_review före skrivningen.
+
+(sa) **Runda vevor-225 (2026-12-16): metalldetektor, garageportsöppnare, hydraulisk kraftsats, uppblåsbar målarbox, takräckekorg, avisoleringsmaskin, ogräsduk och sockervaddsmaskin, åtta egna sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `aa11108d`, `75159db5`, `874fa175`, `c38ccde9`, `fd29dbb0`, `db8956e8`, `8a3317af` och `bdab15c2`.
+
+**SKU-krockar.** Inga. Åtta egna SKU:er i `sku.tsv`: `FP-metalldetektor-ip68`, `FP-garageportsoppnare-1000-n`, `FP-kraftsats-10-ton`, `FP-uppblasbar-malarbox-3-m`, `FP-takrackekorg-1371-mm`, `FP-avisoleringsmaskin-manuell`, `FP-ograsduk-4-x-35-m` och `FP-sockervaddsmaskin-1000-w`. Alla slugar kontrollerades mot `allslugs.txt` och mot butiken (products v3 gav inga träffar) före skrivningen, så ingen slug-krock uppstod.
+
+**Bilder.** Åtta struket, ett per sida: `aa11108d` position 6 (samma metalldetektor från samma vinkel som position 3), `75159db5` position 2 (garagemiljö med märkningen AI-Generated Character and Scene i bilden), `874fa175` position 6 (samma pump från samma vinkel som position 4), `c38ccde9` position 2 (garagescen med målare och motorcykel som inte ingår), `fd29dbb0` position 2 (bil i bergsmiljö med en annan bil som inte ingår), `db8956e8` position 6 (samma maskin från samma vinkel som position 4), `8a3317af` position 3 (texten 13x115 ft 3.5 oz som överlägg) och `bdab15c2` position 2 (barnkalas med barn, ballonger och bakverk som inte ingår). Position 1 rördes inte på någon sida. Alla åtta har fem bilder kvar (40 totalt, 0 delade mellan sidorna). Inga par kvitterades i `bilddubblett-ok.txt` och `foto-tal.txt` har inga rader.
+
+**Källkonflikter.** `aa11108d`: handtagets längd står som 91 till 132 och 94 till 136 och utelämnades. `fd29dbb0`: lastkapaciteten står som 90,72 kg och 200 kg och sidan använder det lägre värdet 90 kg överallt, även i säkerhetsraden. `8a3317af`: källans uppgifter om yta och vikt per kvadratmeter går inte ihop och utelämnades. `bdab15c2`: sockrets mängd står som 90 ml och 105 g och utelämnades. På `874fa175` och `c38ccde9` följde säkerhetsraderna källans egna ord (maxbelastning 10 ton respektive ventilation inomhus och torrt, lugnt väder).
+
+**Avvisade kandidater.** `422a063a` (inneslutning enligt NEMA) togs ur rundan efter bildgranskningen: bilderna är diagram med tum och gav färre än fem användbara bilder efter strykningar. `bdab15c2` valdes i dess ställe efter att dess bilder granskats.
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterades med den vanliga motiveringen att verktyget bara läser Aosoms tyska och engelska måttrader. Dessutom gav `gate.py` en varning som inte fäller, om det utskrivna räkneordet fyra på `874fa175`; texten bygger på källans uppgift om fyra förlängningsrör.
+
+**Texterna.** Skrevs enligt husregeln från 2026-12-13: inga negativa meningar om vad sidan saknar och inget källprat. Texterna skrevs utan tecknet & (Wix gör det till `&amp;`), utan citattecken och gradtecken (360 grader, minus 4 till 260 grader Celsius skrivs ut) och utan tankstreck i intervall. Livegrinden gav 0 avvikelser i den publicerade texten på alla åtta.
+
+**Recensionerna.** 8 översatta och 1 dold. Översatta: `aa11108d` `gen-16tuuvv`, `gen-1l29ohu`, `gen-1kgsrpj`, `gen-imw9by`, `gen-1si1k1k`, `gen-1463pv6` och `gen-nnqpyg`, samt `db8956e8` `gen-1jhiyp`. Dold: `874fa175` `gen-jgnrt8` (motsäger sidans uppgift att tillbehören ryms i förvaringsväskan). `c38ccde9` (4) och `fd29dbb0` (6) hade redan dolda recensioner från importen (andra storlekar och varianter) och inga nya att besluta om. `75159db5`, `8a3317af` och `bdab15c2` hade inga recensioner att besluta om. Torrkörning 49697369325 gav 0 avvikelser.
+
+**Kategorier.** Planerade (16 av 16 kopplade): Sport & Fritid › Friluftsliv & Resa (`aa11108d`), Bygg & Renovering › Dörrar & dörrbeslag (`75159db5`), Bil & Garage › Bilverktyg (`874fa175`), Verktyg & Maskiner › Verktyg & Hemmafix (`c38ccde9`), Bil & Garage › Biltillbehör (`fd29dbb0`), Verktyg & Maskiner › Handverktyg (`db8956e8`), Trädgård & Utemöbler › Trädgårdsanläggning & konstgräs (`8a3317af`) och Kök & Husgeråd › Köksmaskiner & Apparater (`bdab15c2`). Livekollen visade att `c38ccde9` hade kvar importens brödsmula Bil & Garage › Verkstadsutrustning och `db8956e8` Bygg & Renovering › El & installation. Importens felaktiga länkar togs bort med `kategori-bort.yml` (plan `vevor-225`, 4 länkar, torrkörning 49699945602, skarp körning 49700198396: 4 borttagna, 0 redan borta, 0 fel, verifierad 2 av 2): Bil & Garage › Verkstadsutrustning och Bil & Garage på `c38ccde9`, Bygg & Renovering › El & installation och Bygg & Renovering på `db8956e8`. Enligt Leonards ja 2026-11-02.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`) gav stammer=true på alla åtta (körningar 49696953837, 49696957792, 49696960861, 49696964279, 49696967629, 49696970959, 49696973943 och 49696976895). Poleringen rör inte priserna: 2279, 1949, 2019, 2619, 1969, 729, 799 och 1279 kr. Lagret är 303, 299, 281, 285, 292, 220, 222 och 212.
+
+**Skrivning.** Torrkörning 49697501021 gick rent (text 8 av 8, media 8 av 8, kategorier 16 av 16, SKU 8 av 8, recensioner fel 0). Skarp körning 49697976876 startade 02:02 UTC, utanför synkfönstren: text 8 av 8, media 8 av 8, kategorier 16 av 16, SKU 8 av 8, verifiera 8 av 8, verifierade 8 av 8, stämplade 8, stämpelfel 0, recensioner fel 0, översatta 8, dolda 1. Plan-sha `9d79519f...`, grenen `polish/runda-vevor-225`.
+
+**Live.** Alla åtta sidor gav HTTP 200. Orddiffen mot planen är 0 på alla åtta (439, 394, 428, 472, 374, 453, 401 och 409 ord), alt-texter 40 av 40 och livegrinden 0 avvikelser. Livekollen gav 6 av 8 OK före kategorirättningen och 8 av 8 OK med rätt brödsmula efter den.
+
+**Urvalet.** Åtta fristående sidor ur de förgranskade enkelartikelsidorna. Alla var `visible: false` med pending_review före skrivningen.
