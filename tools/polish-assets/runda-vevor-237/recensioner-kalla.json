@@ -1,0 +1,98 @@
+{
+  "bb1475c8": {
+    "productId": "bb1475c8-1ccc-4f0a-9a37-afa12b0ed428",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "a5baf713": {
+    "productId": "a5baf713-ffe5-46f3-9921-db17d7086c82",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "90a6bc0b": {
+    "productId": "90a6bc0b-cc2b-40a1-b82b-8d6c360b4de8",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-r62kn8",
+        "betyg": 4,
+        "datum": "2026-10-19",
+        "foton": 0,
+        "text": "Great product, needs more clips to go with it. If using this, I recommend getting additional clips from another supplier (Lowe’s carries them, for example)."
+      }
+    ]
+  },
+  "b68753e9": {
+    "productId": "b68753e9-2ab0-47d8-a47e-bbc6f21ea773",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "ad88e171": {
+    "productId": "ad88e171-4e04-4cd4-b531-fa1be8a04a5f",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": [
+      {
+        "id": "gen-1glabxn",
+        "betyg": 5,
+        "datum": "2026-06-25",
+        "foton": 0,
+        "text": "Calitativ si cel.mai important are spărgător de valuri."
+      }
+    ]
+  },
+  "f3e5b1a2": {
+    "productId": "f3e5b1a2-070d-42a4-8c18-746fd3b0eaca",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1wifldb",
+        "betyg": 5,
+        "datum": "2026-10-30",
+        "foton": 0,
+        "text": "Très bon ouvre porte de garage monté sur une porte à panneaux. Dommage que l'on ne puisse pas raccorder les boutons fillaires qui étaient sur notre ancienne porte. Mais très content du rapport qualité/prix"
+      }
+    ]
+  },
+  "b044b736": {
+    "productId": "b044b736-8b9b-4137-a49b-d23fb687a155",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "8af16726": {
+    "productId": "8af16726-9da4-4e61-a832-e5872954f8c2",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  }
+}
