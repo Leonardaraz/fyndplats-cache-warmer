@@ -4423,3 +4423,31 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** Alla åtta sidor gav HTTP 200. Orddiffen mot planen är 0 på alla åtta (422, 365, 417, 428, 372, 393, 349 och 443 ord), alt-texter 43 av 43 och livegrinden 0 avvikelser. Livekollen gav 8 av 8 OK.
 
 **Urvalet.** Åtta fristående sidor, alla `visible: false` före skrivningen (slutkontroll 06:19 UTC).
+
+(si) **Runda vevor-233 (2026-12-16): chokladsmältare, laddskenor, hydroponiskt odlingssystem, duschpanel, arbetsbänk, takräckekorg, isolerad matlåda och bandtransportör, åtta egna sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `53f8268d`, `c5a2df43`, `3f92ecca`, `908f7e4f`, `74513a34`, `a2e62565`, `47a2fbcb` och `a927b40f`. Duschpanelen `908f7e4f` och takräckekorgen `a2e62565` har syskon som lämnats för en senare sammanslagning.
+
+**SKU-krockar.** Inga. Alla åtta fick egna SKU:er och slugarna var lediga. Grindens kontroll av artikelnummerform gav en träff på `47a2fbcb`, som rättades före skrivningen.
+
+**Bilder.** Fyra bilder struket: pos 2 på `53f8268d` (kockar), pos 3 på `3f92ecca` (samma foto som pos 1), pos 2 på `47a2fbcb` (person) och pos 6 på `a927b40f` (samma vy som pos 3). Övriga fyra sidor behöll alla sex. Alla åtta har minst fem bilder kvar, 44 alt-texter, och alt-texterna kontrollerades mot kontaktkartorna.
+
+**Källkonflikter.** Lösta genom det lägre värdet eller genom att utelämna det som källan säger olika om. `53f8268d`: vikt 7,3 kg användes, namnets 12,2 kg utelämnades. `c5a2df43`: 110 kg användes (117 och 260 LB utelämnades) och kolstål (galvaniserad utelämnades). `908f7e4f`: slangen 137 cm mot 1,5 m, 137 cm användes, och "G 1/2" skrevs utan tumtecken. `74513a34`: 220 till 250 V och 60 Hz, "11 vuxna män" utelämnades, och källan anger både 11 höjdlägen och 12 hål. `a2e62565`: 65 kg användes (68,04 och 150 lbs utelämnades). `47a2fbcb`: ytterkantmåtten var förvanskade och tummåtten för insidan utelämnades, "Icke-elektrisk" och modellnamnet utelämnades och "elfri drift" användes. `a927b40f`: bandet 1498,6 x 398,8 mm (147 x 38 cm utelämnades), 25 m/min och 30 till 120 varv/min behölls båda.
+
+**Avvisade kandidater.** `ba508a78` (120 V mot 220 V), `3fc7f870` (tre användbara bilder), `a549109f` och `d66bac56` (personer), `8e68bc53` (person och hälsopåståenden), `d43f7d6e` (pos 3 och 4 nästan identiska) samt `56e4fb9e`, `7bf4f7bd` och `c1602d24` (`ingen_manual`).
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterades med den vanliga motiveringen att verktyget bara läser Aosoms tyska och engelska måttrader. `47a2fbcb` fick `foto-tal.txt` för "två håll" i bildtexten.
+
+**Texterna.** Skrevs enligt husregeln från 2026-12-13. Livegrinden gav 0 avvikelser i den publicerade texten på alla åtta.
+
+**Recensionerna.** 10 översatta och 3 dolda: `53f8268d` 1, `c5a2df43` 1 (och 1 dold), `3f92ecca` 1, `908f7e4f` 2, `47a2fbcb` 4 och `a927b40f` 1 (och 2 dolda). Dolda: `gen-b73bmr` (öppnad förpackning och saknade skruvar, en leveransfråga), `gen-48ivvp` (transportskada) och `gen-1cfarsd` (texten slutar i en mycket lång rad understreck). Den första torrkörningen 49738396562 föll på `gen-1cfarsd` ("för-kort") och den andra, 49738622202, gick igenom (avvikelser 0). Hämtningen var 49738062993.
+
+**Kategorier.** Planerade (16 av 16 kopplade) i sidornas egna importkategorier. Livekollen visade rätt brödsmula på alla åtta (Kök & Husgeråd, Bygg & Renovering, Trädgård & Utemöbler, Bil & Garage och Verktyg & Maskiner), så `kategori-bort.yml` behövdes inte.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`, körningar 49737970608 till 49738028033) gav stammer=true och `gpsr: manual_ej_last`. Priserna är 1659, 699, 1429, 1679, 5549, 1399, 5599 och 6769 kr, lagret 136, 128, 144, 132, 131, 132, 138 och 162.
+
+**Skrivning.** Torrkörning 49738768559. Skarp körning 49739441413 skickades 06:58 UTC (efter Aosom-fönstret): text 8 av 8, media 8 av 8, kategorier 16 av 16, SKU 8 av 8 och verifiera 8 av 8, stämplade 8, stämpelfel 0, recensioner 10 översatta och 3 dolda. Plan-sha `0c286649...`, grenen `polish/runda-vevor-233`.
+
+**Live.** Alla åtta sidor gav HTTP 200. Orddiffen mot planen är 0 på alla åtta (362, 336, 406, 460, 436, 337, 400 och 398 ord), alt-texter 44 av 44 och livegrinden 0 avvikelser. Livekollen gav 8 av 8 OK.
+
+**Urvalet.** Åtta fristående sidor, alla `visible: false` före skrivningen.
