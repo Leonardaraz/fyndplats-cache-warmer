@@ -1,0 +1,27 @@
+{
+  "namn": "vevor-254",
+  "rader": [
+    {
+      "kort": "a993d9cc",
+      "pid": "a993d9cc-1d17-4230-990a-8bfa3c042da6",
+      "bort": [
+        "Verktyg & Maskiner > Elverktyg"
+      ],
+      "behall": [
+        "Verktyg & Maskiner",
+        "Verktyg & Maskiner > Kompressorer & tryckluft"
+      ]
+    },
+    {
+      "kort": "3e3ca071",
+      "pid": "3e3ca071-e727-4ceb-82cd-596cddcfb1a0",
+      "bort": [
+        "Verktyg & Maskiner > Elverktyg"
+      ],
+      "behall": [
+        "Verktyg & Maskiner",
+        "Verktyg & Maskiner > Kompressorer & tryckluft"
+      ]
+    }
+  ]
+}
