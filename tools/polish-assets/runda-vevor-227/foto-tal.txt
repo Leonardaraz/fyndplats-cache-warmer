@@ -1,0 +1,4 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+6d48b198 4 långa remmar utlagda under maskinen, räknade på bild 1
+6d48b198 2 ringremmar utlagda under maskinen, räknade på bild 1
