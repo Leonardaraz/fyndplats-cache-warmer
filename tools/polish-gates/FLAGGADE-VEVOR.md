@@ -4149,3 +4149,55 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** Alla åtta sidor gav HTTP 200. Orddiffen mot planen är 0 på alla åtta (395, 391, 394, 374, 399, 425, 380 och 390 ord), alt-texter 46 av 46 och livegrinden 0 avvikelser. Livekollen gav 7 av 8 OK före kategorirättningen (`e9afd7f6` hade fel brödsmula) och 8 av 8 OK med rätt brödsmula efter den.
 
 **Urvalet.** Åtta fristående sidor ur de förgranskade enkelartikelsidorna. Alla var `visible: false` med pending_review före skrivningen.
+
+(ry) **Runda vevor-223 (2026-12-16): höj- och sänkbar skrivbordsram, avspärrningsstolpar, kegerator-kit, koncessionsfönster, mediaförvaringsskåp, skjutdörrssats, bypass-dörrbeslag och ångpannor, åtta egna sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `8eaa31c8`, `ad1fb34e`, `74de26a6`, `da633580`, `9a838873`, `51af17d9`, `70e49add` och `3a73752d`.
+
+**SKU-krockar.** Åtta egna SKU:er i `sku.tsv`: `FP-staende-skrivbordsram`, `FP-stolpe-folkmassakontroll`, `FP-kegerator-tower-kit`, `FP-koncessionsfonster`, `FP-mediaforvaringsskap-dvd`, `FP-skjutdorrssats-ladugardsdorr`, `FP-bypass-dorrbeslag-120-cm` och `FP-rostfria-angpannor`.
+
+**Bilder.** Fyra struket: `8eaa31c8` position 2 (bordsskiva, bildskärm, bildskärmsarm och stol som inte ingår), `da633580` position 2 (vattenstämpeln AI-Generated Character and Scene), `51af17d9` position 6 (samma bild från samma vinkel som position 4) och `3a73752d` position 2 (bufféscen med värmestativ och mat som inte ingår i satsen). Inga par kvitterades i `bilddubblett-ok.txt`. Talet två på `51af17d9` är räknat på produktfotot (position 1) och står i `foto-tal.txt`.
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterades med den vanliga motiveringen att verktyget bara läser Aosoms tyska och engelska måttrader.
+
+**Texterna.** Skrevs enligt husregeln från 2026-12-13: inga negativa meningar om vad sidan saknar och inget källprat. Livegrinden gav 0 avvikelser i den publicerade texten på alla åtta.
+
+**Recensionerna.** 4 översatta och 0 dolda. Översatta: `8eaa31c8` `gen-162e3e5`, `da633580` `gen-12t6ykt`, `9a838873` `gen-1m4x3xj` och `70e49add` `gen-1q70uv2`. I översättningen av `70e49add` togs meningar om säljare och leverans bort, och i `da633580` togs servicenämnandet bort.
+
+**Kategorier.** Planerade (16 av 16 kopplade): Möbler › Skrivbord (`8eaa31c8`), Företag & Proffs › Butik, evenemang & trafik (`ad1fb34e`), Kök & Husgeråd › Kyl & frys (`74de26a6`), Företag & Proffs › Storkök & restaurang (`da633580` och `3a73752d`), Hem & Inredning › Förvaring & Organisering (`9a838873`) och Bygg & Renovering › Dörrar & dörrbeslag (`51af17d9` och `70e49add`). Livekollen visade att `da633580`, `9a838873` och `3a73752d` hade kvar importens brödsmulor (Trädgård & Utemöbler › Grill & Utekök, Möbler › TV-bänkar och Kök & Husgeråd › Köksredskap & Tillbehör). Importens felaktiga länkar togs bort med `kategori-bort.yml` (plan `vevor-223`, 6 länkar, torrkörning 49692157667, skarp körning 49692374026: 6 borttagna, 0 redan borta, 0 fel, verifierad 3 av 3): de tre kategorierna och deras överkategorier på respektive sida. Enligt Leonards ja 2026-11-02.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`) gav stammer=true på alla åtta (körningar 49684866274, 49684875037, 49684883415, 49684892168, 49684901040, 49684909925, 49684919088 och 49684928363). Poleringen rör inte priserna: 1379, 1249, 1949, 2069, 1199, 579, 799 och 599 kr. Lagret är 278, 188, 114, 73, 135, 146, 111 och 88.
+
+**Skrivning.** Plan-sha `02ecb9a5...`. Torrkörning 49685678506 gick rent. Skarp körning 49688393785 startade 00:58 UTC, utanför synkfönstren. Text 8 av 8, media 8 av 8, kategorier 16 av 16, SKU 8 av 8, verifiera 8 av 8, verifierade 8 av 8, stämplade 8, stämpelfel 0, recensioner fel 0, översatta 4, dolda 0.
+
+**Live.** Alla åtta sidor gav HTTP 200. Orddiffen mot planen är 0 på alla åtta (440, 441, 417, 382, 365, 370, 348 och 389 ord), alt-texter 44 av 44 och livegrinden 0 avvikelser. Livekollen gav 5 av 8 OK före kategorirättningen och 8 av 8 OK med rätt brödsmula efter den.
+
+**Urvalet.** Åtta fristående sidor ur de förgranskade enkelartikelsidorna. Alla var `visible: false` med pending_review före skrivningen.
+
+(rz) **Runda vevor-224 (2026-12-16): hopfällbart symaskinsbord, buljongkastrull, japansk rumsavdelare, runt soffbord, fickdörrssats, diskbänk, konserverade rosor och förvaringshylla, åtta egna sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `67bdf8d5`, `b86f5a34`, `f509db24`, `d04665a8`, `b8590760`, `baad806e`, `d42bd88a` och `f966863f`. `67bdf8d5` liknar den redan publicerade sidan `ab1e2c16` (ett annat hopfällbart sybord med annan artikel, färgvalen vit och naturträ och andra mått) och är en egen vara.
+
+**SKU-krockar.** Åtta egna SKU:er i `sku.tsv`: `FP-hopfallbart-sybord`, `FP-buljongkastrull-42-qt`, `FP-rumsavdelare-3-paneler`, `FP-soffbord-modernt-runt`, `FP-fickdorrkarmsats-1828-8`, `FP-rostfritt-stal-diskbank`, `FP-forever-flowers-100` och `FP-forvaringshyllor-5`. Slug-krock: `67bdf8d5` fick `hopfallbart-sybord-forvaring-hjul`, som redan hölls av `ab1e2c16`; slugen byttes till `hopfallbart-symaskinsbord-5-hjul` (se Skrivning).
+
+**Bilder.** Sju struket: `67bdf8d5` position 5 (kökstillbehör, kokare och krukor som inte ingår), `b86f5a34` position 3 (orange banderoll med texten 42 QT och stekt kalkon som inte ingår), `d04665a8` position 6 (samma bild från samma vinkel som position 4), `b8590760` position 2 (AI-vattenstämpel Character and Scene), `baad806e` position 5 (samma bild från samma vinkel som position 1), `d42bd88a` position 2 (staged scen med par, ballonger och presenter som inte ingår) och `f966863f` position 2 (vardagsrumsscen med personer, kartonger och fler hyllenheter som inte ingår). På `baad806e` behölls position 2 (utomhusscen) för att sidan ska ha minst fem unika bilder. Inga par kvitterades i `bilddubblett-ok.txt`. Talet två på `b8590760` är räknat på produktfotona (position 1 och 3) och står i `foto-tal.txt`.
+
+**Källkonflikter.** `67bdf8d5`: raden om arbetsytans mått utelämnades eftersom källan anger 112 x 38 cm och 1168,4 mm, sidan använder 1168,4, 584,2 och 1170 x 400 x 788 mm. `d04665a8`: lastkapaciteten står som 34 och 34,9 kg och sidan använder 34 kg, den nedre hyllans diameter utelämnades (46,5 mot 50,5 cm). `f509db24`: materialangivelsen MDF utelämnades. `b8590760`: måtten på stift, skena och hjul utelämnades. `baad806e`: påståendet om NSF-certifiering utelämnades. `b86f5a34`: uppgifterna om 201-skruvar och förpackningsklass utelämnades. `f966863f`: hyllans mått utelämnades (74 x 30 x 142 mot 61,5 x 30,5 x 143 cm) och sidan använder de lägre lastvärdena 180 och 900 kg.
+
+**Avvisade kandidater.** `7afc9960` (källan anger både fyra sidobord och ett sidobord), `82bdc486` (många källkonflikter) och `f880376c`, `b12d86a9`, `fd3aabc0` och `3c568c10` (ingen_manual). Dessutom valdes `9b515e72` och `c2f83545` bort under urvalet.
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterades med den vanliga motiveringen att verktyget bara läser Aosoms tyska och engelska måttrader.
+
+**Texterna.** Skrevs enligt husregeln från 2026-12-13: inga negativa meningar om vad sidan saknar och inget källprat. Livegrinden gav 0 avvikelser i den publicerade texten på alla åtta.
+
+**Recensionerna.** 7 översatta och 2 dolda. Översatta: `67bdf8d5` `gen-txyfry`, `b86f5a34` `gen-1xuxknr`, `gen-16u259o` och `gen-rzfhg8`, `baad806e` `gen-168o22k`, `d42bd88a` `gen-cgnwpz` och `f966863f` `gen-cn21da`. Dolda: `b86f5a34` `gen-1tzyt6u` (handlar bara om eftermarknadsservice) och `baad806e` `gen-7ofjs6` (handlar om leverans och kvitto). I översättningen av `67bdf8d5` togs en mening om leverans bort.
+
+**Kategorier.** Planerade (16 av 16 kopplade): Sport & Fritid › Hantverk & sömnad (`67bdf8d5`), Kök & Husgeråd › Köksredskap & Tillbehör (`b86f5a34`), Möbler › Rumsavdelare (`f509db24`), Möbler › Soffbord & småbord (`d04665a8`), Bygg & Renovering › Dörrar & dörrbeslag (`b8590760`), Företag & Proffs › Storkök & restaurang (`baad806e`), Hem & Inredning › Dekoration & Prydnad (`d42bd88a`) och Hem & Inredning › Förvaring & Organisering (`f966863f`). Livekollen visade att `f966863f` hade kvar importens brödsmula Bil & Garage › Garageinredning. Importens felaktiga länkar togs bort med `kategori-bort.yml` (plan `vevor-224`, 2 länkar, torrkörning 49693282969, skarp körning 49693496298: 2 borttagna, 0 redan borta, 0 fel, verifierad 1 av 1): Bil & Garage › Garageinredning och Bil & Garage på `f966863f`. Enligt Leonards ja 2026-11-02.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`) gav stammer=true på alla åtta (körningar 49687910640, 49687914574, 49687918449, 49687922831, 49687927168, 49687930912, 49687935120 och 49687939127). Poleringen rör inte priserna: 1269, 1299, 899, 1169, 2579, 5299, 1439 och 799 kr. Lagret är 135, 94, 114, 41, 92, 45, 100 och 84.
+
+**Skrivning.** Första skarpa körningen 49689783565 (01:07 UTC) skrev 7 av 8 texter; `67bdf8d5` föll med DUPLICATE_SLUG_ERROR (slugen hölls av `ab1e2c16`) och körningen stoppade vid textsteget, före media, kategorier, SKU och verifiering. Slugen byttes, skrivplanen byggdes om (bara slugraden ändrades) och plan-sha blev `c6b195cd...`. Torrkörning 49690495925 gick rent. Skarp körning 49691074445 startade 01:15 UTC, utanför synkfönstren: text 8 av 8, media 8 av 8, kategorier 16 av 16, SKU 8 av 8, verifiera 8 av 8, verifierade 8 av 8, stämplade 8, stämpelfel 0, recensioner fel 0, översatta 7, dolda 2.
+
+**Live.** Alla åtta sidor gav HTTP 200. Orddiffen mot planen är 0 på alla åtta (434, 421, 466, 380, 355, 391, 421 och 421 ord), alt-texter 41 av 41 och livegrinden 0 avvikelser. Livekollen gav 7 av 8 OK före kategorirättningen och 8 av 8 OK med rätt brödsmula efter den.
+
+**Urvalet.** Åtta fristående sidor ur de förgranskade enkelartikelsidorna. Alla var `visible: false` med pending_review före skrivningen.
