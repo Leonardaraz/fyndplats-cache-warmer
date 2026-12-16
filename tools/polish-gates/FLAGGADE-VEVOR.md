@@ -4097,3 +4097,31 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** Alla åtta sidor gav HTTP 200. Orddiffen mot planen är 0 på alla åtta (438, 460, 432, 411, 441, 438, 492 och 438 ord), alt-texter 43 av 43, livegrinden 0 avvikelser och livekollen 8 av 8 OK med rätt brödsmula efter kategorirättningen.
 
 **Urvalet.** Åtta fristående sidor ur de förgranskade enkelartikelsidorna. Alla var `visible: false` med pending_review före skrivningen.
+
+(rw) **Runda vevor-221 (2026-12-15/16): takgardinskena, hundmatsbehållare, grönsaksskärare, konferensbord, snöskyffel, nachochipsvärmare, elstängseltråd och hydroponiskt odlingssystem, åtta egna sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor med ett val var: `988416b3`, `34e993ce`, `4b4e19ee`, `396446f7`, `a147947d`, `fea6f017`, `f7ec99fa` och `b3c03005`.
+
+**SKU-krockar.** Åtta egna SKU:er i `sku.tsv`: `FP-takgardinskena-2-7-m`, `FP-hundmatsbehallare-20-liter`, `FP-gronsaksskarare-manuell-12-mm`, `FP-konferensbord-240-cm`, `FP-snoskyffel-hopfallbar-22-cm`, `FP-nachochipsvarmare-80-liter`, `FP-elstangseltrad-305-m` och `FP-hydroponiskt-system-3-nivaer`.
+
+**Bilder.** Två struket: `34e993ce` position 2 (bilden bär vattenstämpeln AI-Generated Character and Scene) och `396446f7` position 5 (samma bild från samma vinkel som position 3). Inga par kvitterades i `bilddubblett-ok.txt`.
+
+**Källkonflikter.** `4b4e19ee`: måtten på matrännan står olika i källan, sidan använder de lägre värdena och raden i millimeter utelämnades. `396446f7`: lastkapaciteten står som 54,43 och 50 kg och sidan använder 50 kg. `a147947d`: bladets bredd står som 22 och 23 cm och sidan använder 22 cm; vikten, skaftets material och minimilängden utelämnades.
+
+**Avvisade kandidater.** `4475e7e1` (bara fyra unika bilder efter dubblettkontrollen). Under urvalet valdes dessutom `abe44466`, `66078577`, `add52fb7`, `f3d1753f`, `dcf7e75d`, `7d9018db`, `3b3ed634`, `fb1fd609`, `8f759990`, `6c076e97`, `b518e897`, `b582d7a1`, `5f44de7d` och `7cbb0653` bort.
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterades med den vanliga motiveringen att verktyget bara läser Aosoms tyska och engelska måttrader.
+
+**Texterna.** Skrevs enligt husregeln från 2026-12-13: inga negativa meningar om vad sidan saknar och inget källprat. Livegrinden gav 0 avvikelser i den publicerade texten på alla åtta.
+
+**Recensionerna.** 14 översatta och 3 dolda. Översatta: `988416b3` `gen-1j1ks53` och `gen-16mhvl0`, `4b4e19ee` `gen-1xe3cpa` och `gen-1iwxzpn`, `a147947d` `gen-10imapg`, `gen-gybbpa` och `gen-vv073r`, `fea6f017` `gen-ntk78`, `f7ec99fa` `gen-aku3r8`, `gen-2q7bkv`, `gen-1wd4fi3` och `gen-1ja6rh5`, `b3c03005` `gen-1tvsh0w` och `gen-b0bz7b`. Dolda: `a147947d` `gen-6fpvv1` (handlar inte om en snöskyffel) och `gen-1tdslog` (produkten är ännu inte använd), `f7ec99fa` `gen-bl3z2s` (otydlig jämförelse).
+
+**Kategorier.** Planerade (16 av 16 kopplade): Hem & Inredning › Badrum & Hemtextil (`988416b3`), Husdjur › Mat & Vattenskålar (`34e993ce`), Företag & Proffs › Storkök & restaurang (`4b4e19ee` och `fea6f017`), Möbler › Matbord & stolar (`396446f7`), Trädgård & Utemöbler › Trädgårdsskötsel & Bevattning (`a147947d`), Trädgård & Utemöbler › Staket & grindar (`f7ec99fa`) och Trädgård & Utemöbler › Växthus & Odling (`b3c03005`). Importens felaktiga länkar togs bort med `kategori-bort.yml` (plan `vevor-221`, 2 länkar, torrkörning 49679817896, skarp körning 49679971322, verifierad 2 av 2): på `396446f7` Möbler › Skrivbord och på `a147947d` Trädgård & Utemöbler › Trädgårdsmaskiner. Enligt Leonards ja 2026-11-02.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`) gav stammer=true på alla åtta (körningar 49674142383, 49674157276, 49674172671, 49674187643, 49674202873, 49674217168, 49674231356 och 49674246386). Poleringen rör inte priserna: 379, 669, 679, 4699, 399, 2199, 1099 och 1399 kr. Lagret är 55, 69, 66, 76, 77, 60, 45 och 205.
+
+**Skrivning.** Plan-sha `11e5957e...`. Torrkörning 49675464749 gick rent. Skarp körning 49678879110 startade 23:58 UTC, utanför synkfönstren. Text 8 av 8, media 8 av 8, kategorier 16 av 16, SKU 8 av 8, verifiera 8 av 8, verifierade 8 av 8, stämplade 8, stämpelfel 0, recensioner fel 0, översatta 14, dolda 3.
+
+**Live.** Alla åtta sidor gav HTTP 200. Orddiffen mot planen är 0 på alla åtta (445, 412, 483, 420, 421, 430, 397 och 499 ord), alt-texter 46 av 46, livegrinden 0 avvikelser och livekollen 8 av 8 OK med rätt brödsmula.
+
+**Urvalet.** Åtta fristående sidor ur de förgranskade enkelartikelsidorna. Alla var `visible: false` med pending_review före skrivningen.
