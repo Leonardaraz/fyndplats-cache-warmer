@@ -4563,3 +4563,31 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** Sidan `b68753e9` gav HTTP 200, ord=423 diff=0 och livegrinden REN (brödsmula Sport & Fritid, pris 1459). I den vanliga livehämtningen fick de övriga sju HTTP 403 från Vercels säkerhetskontroll mot serverns IP, och blockeringen låg kvar över 20 minuter efter svepet. De sju kontrollerades därför i Chrome i stället: HTTP 200, SEO-titel och metabeskrivning lika med planen, pris och brödsmula rätta (Kök & Husgeråd, Bil & Garage och Trädgård & Utemöbler), alla 39 alt-texter på plats och varje stycke och listrad i planen återfunnen på sidan. Det som inte återfanns var bara flikrubrikerna (och Produktsäkerhet på `ad88e171` och `b044b736`), som butiken visar som summary och inte som h2. Ingen orddiff mot planen gjordes för de sju, så kontrollen är stycke för stycke och inte ord för ord. Livekollen behövde ingen kategori-bort.
 
 **Urvalet.** Åtta fristående sidor, alla `visible: false` före skrivningen.
+
+(sn) **Runda vevor-238 (2026-12-16): stolsvagn, valsverk för smycken, ogrässpärrtyg, enkelhornsstäd, avfallskvarn, utekökslådor, bärbar schamposkål och trafikkoner, åtta egna sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `97772fd5`, `5d0c1b1b`, `c1c6784c`, `6e77594c`, `cd0fc5ee`, `faf50357`, `ede11c27` och `4a0f4486`.
+
+**SKU-krockar.** Inga. Alla åtta fick egna SKU:er, längsta 37 av 40 tecken.
+
+**Bilder.** Sju bilder struket: `97772fd5` pos 2 (AI-genererad lokalbild med vattenstämpel), `5d0c1b1b` pos 3 (sammansatt bild med materialfoton och kryssmarkeringar), `c1c6784c` pos 3 (förpackningsetikett och överlagd måttext), `6e77594c` pos 2 (person som håller en glödande metallbit), `cd0fc5ee` pos 1 (engelska textetiketter), `faf50357` pos 2 (AI-genererad köksbild med vattenstämpel) och `ede11c27` pos 2 (person i morgonrock). `4a0f4486` behöll alla sex. Alla åtta har minst fem bilder kvar, 41 alt-texter, och alt-texterna kontrollerades mot kontaktkartorna. Bilddubblettgrinden fällde först `faf50357` pos 3 och 4 som misstänkt par (samma vinkel). Bilderna granskades med ögonen: pos 3 visar lådorna fyllda med tallrikar, burkar och flaskor och pos 4 samma lådor tomma, så paret kvitterades i `bilddubblett-ok.txt`. Efter det gav grinden 0 fynd och 0 misstänkta. På `c1c6784c` visar pos 6 ett U-format metallstift som källan inte nämner, och det beskrivs neutralt i alt-texten.
+
+**Källkonflikter.** Lösta genom det lägre värdet eller genom att utelämna det som källan säger olika om. `6e77594c`: vikten 22,5 kg användes (25 kg utelämnades). `4a0f4486`: basens färg anges inte i texten, eftersom bilderna visar en orange bas medan källan säger svart.
+
+**Avvisade kandidater.** `919dcea7` (badkarsduschdörr) var först med i rundan men byttes ut mot `5d0c1b1b`, eftersom galleriets pos 1, 4 och 6 var nästan identiska frontvyer och sidan inte kunde få fem skilda bilder. Genomlysta men inte valda som ersättare: `5993545b` (människor och AI-vattenstämpel), `e84f6eb5`, `2fc81f30` och `ac7a7f54` (närmast identiska vinklar), `84cee293` (bilscener), `9c44b1ae` och `425707a2` (dubbletter bland bilderna) samt `b1e9735d`, `5fb957d7`, `de0f7ca2`, `dc9903b7`, `c5b94bf6`, `d9d2b5de`, `5d0a1b89` och `d4cd3cbe`.
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterades med den vanliga motiveringen att verktyget bara läser Aosoms tyska och engelska måttrader. Rundans filer kontrollerades med grep efter modellnummer före incheckningen.
+
+**Texterna.** Skrevs enligt husregeln från 2026-12-13. Grindarna gav ett fynd före skrivningen: det tyska ordet Polypropylen i specifikationen för `c1c6784c`, som byttes mot Polypropen. Ord som behöver, utan och inte rensades ur sidtexten före incheckningen. Tre utskrivna räkneord (tre, fem och fyra, alla i beskrivningar av vad bilderna visar) gav bara varning och lämnades.
+
+**Recensionerna.** 5 översatta och 11 dolda. Översatta: `6e77594c` gen-hzurk7 och gen-1y6phai, `cd0fc5ee` gen-m4vnyt, `ede11c27` gen-ikzg2x och `4a0f4486` gen-h1igl7. Dolda: `6e77594c` gen-15jdz7r (anger vikten 25 kg), gen-dq7r8m (annan vikt och varumärken), gen-qm5a6p (varumärken), gen-1p4v10t (länk till extern video) och gen-135hx4t (för liten modell, ber om återbetalning), `faf50357` gen-14au54s (felaktig leverans), `ede11c27` gen-4c51kx, gen-tepnbv, gen-w0cn07 och gen-15t41sw (önskemål om förbättringar eller blandat intryck) samt `4a0f4486` gen-1wu79ql (skriver slumpmässiga ord). Övriga recensioner var redan dolda i förväg: `5d0c1b1b` 2 och `4a0f4486` 4. Hämtningen var 49764616430 och torrkörningen 49764897732 (avvikelser 0).
+
+**Kategorier.** Planerade (16 av 16 kopplade) i sidornas egna importkategorier. Livekollen visade rätt brödsmula på sju sidor. På `ede11c27` visas bara Företag & Proffs, eftersom underkategorin Salong & spa är dold (`visible: false`) i butiken. Kopplingen är rätt, det är kategorin som är dold.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`, körningar 49764520237 till 49764603137) gav stammer=true och `gpsr: manual_ej_last`. Priserna är 3419, 3579, 219, 1539, 1159, 1619, 2059 och 899 kr, lagret 92, 84, 81, 88, 80, 74, 121 och 90. Wix-kontrollen före skrivningen gav samma kontrollsumma som lokalt på alla åtta, alla `visible: false`, en variant och sex bilder.
+
+**Skrivning.** Torrkörning 49765064166. Skarp körning 49765598433 skickades 09:36 UTC (utanför Aosom- och VEVOR-fönstren): text 8 av 8, media 8 av 8, kategorier 16 av 16, SKU 8 av 8 och verifiera 8 av 8, stämplade 8, stämpelfel 0, recensioner 5 översatta och 11 dolda. Plan-sha `e7e1558b...`, grenen `polish/runda-vevor-238`.
+
+**Live.** Den vanliga livehämtningen fick HTTP 403 från Vercels säkerhetskontroll mot serverns IP på alla åtta, så sidorna kontrollerades i Chrome i stället: HTTP 200, SEO-titel och metabeskrivning lika med planen, pris rätt (alla åtta) och brödsmula rätt (sju av åtta, se Kategorier), alla 41 alt-texter på plats och varje stycke och listrad i planen återfunnen på sidan. Det som inte återfanns var bara de tre flikrubrikerna (Tekniska specifikationer, Användning och skötsel och Vanliga frågor), som butiken visar som summary och inte som h2. Ingen orddiff mot planen gjordes, så kontrollen är stycke för stycke och inte ord för ord. Livekollen behövde ingen kategori-bort.
+
+**Urvalet.** Åtta fristående sidor, alla `visible: false` före skrivningen.
