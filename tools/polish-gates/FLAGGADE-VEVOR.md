@@ -4815,3 +4815,59 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** Kontrollerad i Chrome 14:13 UTC, 1,5 minut efter att skrivningen var klar: alla åtta sidor HTTP 200, titel, metabeskrivning, pris och brödsmula som planerat, alt-texterna fullständiga (0 saknas) och exakt de tre väntade hashavvikelserna per sida (tabellrubrikerna som sidmallen lägger till). Ingen sida hade en cachad 404.
 
 **Urvalet.** Åtta fristående sidor, alla `visible: false` före skrivningen, högsta lager först bland dem som klarade syskonkontrollen.
+
+(sw) **Runda vevor-247 (2026-12-16): förgasarsynkronisering för fyra matare, minisvarv 96 W, papperspress för bokbindning, sladdlös stångsåg 2 i 1, elstängselladdare IP65, plattformsvåg 290 kg, sladdlös tygskärare, sju egna sidor.**
+
+**Sammanslagningar.** Inga i rundan. Sju fristående sidor: `37a5e762`, `d56f2f9c`, `630cf510`, `69c3e8df`, `ffbe5ad1`, `d2790588` och `d1764733`. Familjeregeln tillämpades (bara färg, storlek, längd och förpackning delar en sida) och tvillingsökningen i hela registret gav inga syskon som saknar egen sida.
+
+**SKU-krockar.** Inga. gate-sku var ren och längsta SKU höll sig under 40 tecken.
+
+**Bilder.** Sex bilder struken: `37a5e762` position 4, `d56f2f9c` position 6, `630cf510` position 3, `ffbe5ad1` position 5, `d2790588` position 2 (en person) och `d1764733` position 3. `69c3e8df` behöll alla sex. Bilddubblettgrinden gav 0 fynd efter strykningarna. Kandidaten `aed5a9a8` (borrhammare SDS-Plus 20 V) valdes bort: bara fyra rena bilder kvar (en person på position 2 och identiska bilder på position 1 och 5), under minimum fem.
+
+**Källkonflikter.** Lösta genom att använda värdet som flest rader delar eller utelämna det källan säger olika om. `37a5e762`: slanglängd 74 cm användes. `d56f2f9c`: sidan anger bara 230 V och 50 Hz. `69c3e8df`: förlängningen 1,08 till 2,43 m. `ffbe5ad1`: 12 kV (namnet säger 10 kV), 12 kV användes. `d2790588`: 290 kg och 0,1 kg användes (källan har också 300 kg och 50 g). `d1764733`: inga varvtalssiffror på sidan.
+
+**Avvisade kandidater.** `aed5a9a8` (se Bilder). Fem hjälpmedelsprodukter med `medicinteknik: true` lämnades till Leonard: `6afc7582`, `92ac0f42`, `d8c01eb8`, `14036069` och `47f534cd`. Spänning: `10cec209` (vaxsmältare, bara 120 V) och `14b66a21` (reptilinkubator, 110 V och 220 V i källan).
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` läser bara Aosoms tyska och engelska måttrader och kvitterades i `grind-undantag.txt`. Rundans filer kontrollerades med grep efter modellnummer före incheckningen.
+
+**Texterna.** Skrevs enligt husregeln från 2026-12-13, utan negativa formuleringar, utan och-tecken i sidtext, utan tum- och gradtecken, utan procenttecken och utan märkesnamn på kompatibla varor. `d2790588` är den enda sidan i rundan med avsnittet Produktsäkerhet.
+
+**Recensionerna.** 18 översatta och 1 dold. Dold: `d1764733` gen-w6mkqn (innehåller namn). Hämtningen var 49821647312. En torrkörning stoppade på recensionen gen-zkcxy9 på `630cf510`, som skrevs om.
+
+**Kategorier.** 14 av 14 kopplade i skrivningen. Två sidor hade kvar importens felaktiga kategorilänkar och fick `kategori-bort` med planen `vevor-247` (plan-sha `9047c2b3...`): `37a5e762` (Bil och Garage, Bildelar bort, Bilverktyg kvar) och `d2790588` (Verktyg och Maskiner med Lyft och transport bort, Företag och Proffs kvar). Torrkörningen 49827472465: 3 länkar att ta bort, 0 redan borta.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`, körningarna 49819248451, 49819254024, 49819259755, 49819265269, 49819278283, 49819283671 och 49819288033) gav stammer=true och `gpsr: manual_ej_last`. Priserna är 659, 559, 1069, 1599, 729, 1499 och 1669 kr, lagret 1663, 738, 281, 742, 1011, 659 och 538. Lägsta lager 281, över det dokumenterade golvet 8.
+
+**Skrivning.** Torrkörningarna 49822194636 och 49822320228 stoppade före skrivning, 49822985024 var grön. Skarp körning 49826307007 gick 14:58 till 15:03 UTC (före Aosom-fönstret 15:12 och efter VEVOR-synken :45 till :57): text 7 av 7, media 7 av 7, kategorier 14 av 14, SKU 7 av 7, verifiera 7 av 7, stämplade 7, stämpelfel 0. Recensioner skrivna: fel 0. Plan-sha `49b23d8c...`, grenen `polish/runda-vevor-247`.
+
+**Live.** Kontrollerad i Chrome 15:04 UTC, strax efter att skrivningen var klar: alla sju sidor HTTP 200, titel, metabeskrivning och pris som planerat, alt-texterna fullständiga (0 saknas) och de väntade hashavvikelserna (tre per sida, fyra på `d2790588`; tabellrubrikerna som sidmallen lägger till). Brödsmulan som planerad på sex sidor. `37a5e762` hade kvar importens länk Bildelar. Kategori-bort skrevs 15:36 UTC (körning 49834784405): 3 länkar borttagna, 0 redan borta, 0 fel, och verifieringen gav 2 av 2 rader verifierade. Butikens cachade sida visade 15:39 UTC fortfarande den gamla brödsmulan och förnyas när cachen går ut.
+
+**Urvalet.** Sju fristående sidor, alla `visible: false` före skrivningen, högsta lager först bland dem som klarade syskonkontrollen och bildgranskningen.
+
+(sx) **Runda vevor-248 (2026-12-16): fräsbord 185 x 100 mm, stativskruvstäd för rör, maskinskridskor 12 ton, frekvensomriktare 4 kW, metallkapsåg 14 tum, mattorkmaskin 8 brickor, elektrisk grönsaksskärare 200 W, rivningshammare 3500 W, åtta egna sidor.**
+
+**Sammanslagningar.** Inga i rundan. Åtta fristående sidor: `0776d619`, `23d407a7`, `13245c7a`, `a3124c15`, `51f77803`, `2801c36c`, `0cc989a0` och `ca8f189d`. Familjeregeln tillämpades (bara färg, storlek, längd och förpackning delar en sida). `2801c36c` (8 brickor) är egen sida och inte syskon till den publicerade `18085c81` (6 brickor), och `ca8f189d` (3500 W) är egen sida och inte syskon till `2c781ae3` (2200 W), eftersom effekten respektive antalet brickor skiljer.
+
+**SKU-krockar.** Inga. gate-sku var ren i första försöket och längsta SKU höll sig under 40 tecken.
+
+**Bilder.** Fyra bilder struken: `a3124c15` position 4 (identisk med position 3), `51f77803` position 2 (en person), `0cc989a0` position 2 (en hand) och `ca8f189d` position 2 (en person). Övriga fyra sidor behöll alla sex bilder. Sammanlagt 44 alt-texter. Bilddubblettgrinden gav 0 fynd efter strykningarna. På `13245c7a` räknades skridskorna under trälådan på bild 2 och talet står i `foto-tal.txt`.
+
+**Källkonflikter.** Lösta genom att använda värdet som flest rader delar eller utelämna det källan säger olika om. `23d407a7`: kedjelängden står som 91, 92,5 och 67 cm i källan, så sidan tiger om kedjelängden, och vikten står som `Fraktvikt 17 kg` (gate-grinden stoppade först raden Vikt, som är fraktvikten). `2801c36c`: temperaturen 29 till 94 grader Celsius användes, källans 30 till 90 i Fahrenheit utelämnades. `0cc989a0`: källans påstående om rostfritt hölje utelämnades (höljet är ABS, bladen rostfria). `ca8f189d`: spänningen 220 V användes och smörjrekommendationen utelämnades eftersom källtexten var förvanskad. `51f77803`: 220 till 240 V, 50 Hz.
+
+**Avvisade kandidater.** För få rena bilder (minst fem krävs): `373ddf15` (stämjärnstillbehör, position 1, 3 och 6 identiska och position 2 en miniatyr), `2ed7d096` (overlock, en person på position 2 och identiska par), `173fdcb5` (batteripunktsvets, en person på position 2 och nästan identiska 3, 4 och 6), `010d55bf` (spårsåg, en person på position 2 och dubblett 3 och 4) och `f1679d4c` (borrpressskruvstäd, bara fyra rena bilder). `aed5a9a8` ligger kvar bortvald sedan runda 247. Ersatta kandidater: `2801c36c`, `0cc989a0` och `ca8f189d` togs in i stället för de tre första som föll bort.
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` läser bara Aosoms tyska och engelska måttrader och kan inte läsa VEVOR:s svenska rader, och kvitterades i `grind-undantag.txt`. Rundans filer kontrollerades med grep efter modellnummer före incheckningen.
+
+**Texterna.** Skrevs enligt husregeln från 2026-12-13, utan negativa formuleringar, utan och-tecken i sidtext, utan tum- och gradtecken, utan procenttecken och utan märkesnamn på kompatibla varor. Avsnittet Produktsäkerhet finns på `13245c7a` (total lastkapacitet 12 ton), `a3124c15` (tre punkter) och `0cc989a0` (tre punkter). Bannordsgenomgången var ren. Tre rader skrevs om efter läsningen som kund: en mening om reducerat buller (`13245c7a`), en om exakta geringssnitt (`51f77803`) och "utan"-formuleringar (`51f77803`, `a3124c15`).
+
+**Recensionerna.** 27 översatta och 0 dolda. Antal per sida: `0776d619` 1, `23d407a7` 4, `a3124c15` 4, `51f77803` 2, `2801c36c` 8, `0cc989a0` 1 och `ca8f189d` 7 (`13245c7a` hade ingen att besluta; den hade en dold sedan tidigare). Kritiken behölls: `23d407a7` gen-19r0m3m (brickor som fick tas bort), `51f77803` gen-1basgjy (tveksam låsdel) och gen-gd3hv (vinkelinställningen), `2801c36c` gen-p1nhqp (bara två silikonmattor) och gen-jbziq3 (bruksanvisningen stämmer inte), `0cc989a0` gen-16htxsq (rivverktygen skär inte tillräckligt). Märkes-, säljar- och AI-verktygsnamn togs bort ur översättningarna (`23d407a7` gen-18o6ge, `a3124c15` gen-176o8uw och `ca8f189d` gen-afu371). Hämtningen var 49831359092 och torrkörningen av recensionerna 49832339227.
+
+**Kategorier.** 18 av 18 rader kopplade: Verktyg och Maskiner med Verkstadsmaskiner (`0776d619`, `a3124c15`), Lyft och transport (`13245c7a`) respektive Elverktyg (`51f77803`, `ca8f189d`); Bygg och Renovering med VVS och vatten (`23d407a7`) och El och installation (`a3124c15`); Kök och Husgeråd med Köksmaskiner och Apparater (`2801c36c`, `0cc989a0`). `23d407a7` fick VVS och vatten i stället för Verkstadsmaskiner efter läsningen av de levande kopplingarna. Inga felaktiga kategorilänkar fanns före skrivningen, så ingen kategori-bort behövdes.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`, elva körningar från 49828771625 till 49829407746) gav "priset stammer mot regeln" på alla åtta. Priserna är 1039, 1449, 3479, 1699, 3199, 1339, 699 och 2079 kr, lagret 330, 157, 164, 351, 545, 1015, 188 och 4949. Lägsta lager 157, över det dokumenterade golvet 8. Wix-kontrollen strax före skrivningen (15:25 UTC, bara läsning) gav samma kontrollsumma som lokalt på alla åtta och samma källtexter som skrivna ur, alla `visible: false`, en variant och sex bilder.
+
+**Skrivning.** Torrkörning 49832366298 var grön i första försöket (text och media 8 av 8, kategorier 18 av 18, recensioner fel 0). Skarp körning 49833450973 skickades 15:30 UTC, efter Aosom-fönstret (15:12 till 15:29) och före VEVOR-synken (:45): text 8 av 8, media 8 av 8, kategorier 18 av 18, SKU 8 av 8 och verifiera 8 av 8, stämplade 8, stämpelfel 0. Recensioner skrivna: fel 0, översatta 27. Plan-sha `10263dee...`, grenen `polish/runda-vevor-248`.
+
+**Live.** Kontrollerad i Chrome 15:37 UTC, två minuter efter att skrivningen var klar: alla åtta sidor HTTP 200, titel, metabeskrivning och pris som planerat, alt-texterna fullständiga (0 saknas) och de väntade hashavvikelserna (tre eller fyra per sida; tabellrubrikerna som sidmallen lägger till). Brödsmulan som planerad på sju sidor. `a3124c15` har två kategorikedjor och brödsmulan visar bara en av dem (Bygg och Renovering, El och installation), så kontrollen som kräver båda kedjorna gav false trots att båda är kopplade. Ingen sida hade en cachad 404.
+
+**Urvalet.** Åtta fristående sidor, alla `visible: false` före skrivningen, högsta lager först bland dem som klarade syskonkontrollen och bildgranskningen.
