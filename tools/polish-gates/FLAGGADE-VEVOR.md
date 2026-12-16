@@ -4981,3 +4981,31 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** Alla åtta sidor svarar 200. Titel, metabeskrivning och pris stämmer på alla åtta, alt-texterna saknas på noll sidor och beskrivningsraderna hade baslinjens tre avvikelser per sida. Brödsmulan stämde direkt på sju sidor. På `20d0dad4` visade den först en kategori som sedan tagits bort och blev rätt efter kategorirättningen (kontrollerad 18:42 UTC).
 
 **Urvalet.** Åtta fristående sidor med `needsAiPolish`, en variant, sex bilder och `visible: false`, alla med lager över 8.
+
+(tc) **Runda vevor-253 (2026-12-16): plattformsvagn 900 kg, hinkpump med spak, vassstaket 5 x 1,7 m, glidrullmaskin 610 mm och automatisk hembryggare 1500 W, fem egna sidor.**
+
+**Sammanslagningar.** Inga. Fem fristående sidor: `bc0f7802`, `5a2933fc`, `03f3dc87`, `b7181100` och `94b3e49c`. `bc0f7802` skiljer sig från de publicerade plattformsvagnarna `e00942eb` (hopfällbar, 900 x 600 mm) och `6f0483f7`.
+
+**SKU-krockar.** Slugarna kontrollerades som lediga i Wix före skrivningen. SKU skrivna 5 av 5 utan fel. Artikel- och modellnummer finns inte i sidtext, spec, alt-text, SKU, slug eller rundans filer.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: `bc0f7802` position 2 (man i blå overall som skjuter vagnen med en blå tunna), `5a2933fc` position 2 (person som fyller en traktor, märkt AI-Generated) och `94b3e49c` position 2 (fyra personer med ölglas runt ett bord). `03f3dc87` och `b7181100` behöll alla sex bilder. Bilddubblettgrinden gav 0 fynd i 27 bilder.
+
+**Källkonflikter.** `5a2933fc`: hinkens volym utelämnades, eftersom källan anger 20 och 23 liter. `03f3dc87`: måttet 5 x 1,7 m följer specifikationen, och namnets avvikande 1,5 m utelämnades. `94b3e49c`: ingen spänning i källan, så ingen anges på sidan, och källans procent- och Fahrenheit-uppgifter utelämnades.
+
+**Avvisade kandidater.** Ingen av dessa skrevs i rundan. `5d4bf14c` (identiska bilder), `83ef7b23` (tre skilda bilder), `2411cfb9` (fyra rena bilder) och `be257246` (längdsyskon till den publicerade `e277264f`). Övriga som lästes och valdes bort vid urvalet: `e95e7e6a`, `f4934f4b`, `2bc75d7b`, `02d2bddd`, `4ccaeb7a`, `83103e80`, `6bd55fcb`, `8b38ed2b`, `74920557`, `e2644b25`, `1de4db95`, `e5a63f62`, `842ec589`, `3d614f99`, `a818c2ae`, `adaf2770`, `d5a9af1b`, `9265c4a6`, `ba1386da`, `df8cfe26`, `0f62e511`, `ca187ead`, `4b909f2a`, `9e76fb93`, `a8b21cc0`, `37e30e8c`, `b0c8ce6e`, `0abe1bca`, `0c7c4113`, `743452ad`, `7ab2760d`, `f571f8d8` och `ffd9dc15`.
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` läser bara Aosoms tyska och engelska måttrader och kan inte läsa VEVOR:s svenska rader, så grinden kvitterades i `grind-undantag.txt`.
+
+**Texterna.** Skrevs enligt husregeln från 2026-12-13: inga negativa formuleringar, inga och-tecken, tum-, grad- eller procenttecken i sidtext, inga artikel- eller modellnummer.
+
+**Recensionerna.** 9 översatta och 3 dolda, 0 fel. Översatta: `bc0f7802` fyra, `03f3dc87` en och `b7181100` fyra. Dolda: `bc0f7802` gen-yyvobl (nämner en leveranstid och att ett barn flyttar en tungt lastad vagn), `b7181100` gen-62m2y2 (säger emot sidans uppgift att maskinen formar koner och beskriver en egen ombyggnad med växellåda) och gen-n7qra5 (uppmanar att ta bort kugghjulsskyddet och dra åt lösa kugghjul, och är undertecknad med ett namn). På `03f3dc87` var sex recensioner redan dolda sedan tidigare. `5a2933fc` och `94b3e49c` hade inga recensioner. Läsning 49864791124, torrkörning 49865155117.
+
+**Kategorier.** Importkategorierna rättades på två sidor via `kategori-bort.yml` (plan `vevor-253`, grenen `polish/runda-vevor-253`, plan-sha `f8ce4a4f...`, torrkörning 49873782583: 3 länkar, skarp körning 49874381503: 3 länkar borttagna, 0 fel, verifiera 2 av 2). `5a2933fc` fick bort `Bil och Garage > Verkstadsutrustning` och `Bil och Garage` och behöll `Bygg och Renovering` och `Bygg och Renovering > Pumpar`. `94b3e49c` fick bort `Kök och Husgeråd > Kyl och frys` och behöll `Kök och Husgeråd > Köksmaskiner och Apparater`. De övriga tre sidorna hade rätt kategorier direkt efter skrivningen.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`, körningarna 49863735935, 49863749401, 49863760679, 49863773983 och 49863786945) gav "priset stammer mot regeln" på alla fem. Priserna är 1679, 449, 1439, 4749 och 18239 kr och lagret 24, 17, 17, 11 och 10 i samma ordning som sidorna ovan. Kontrollsummorna mot Wix gav rätt värden för alla fem före skrivningen, och rundans skrivplan har plan-sha `798dc377...`.
+
+**Skrivning.** Torrkörning 49867037323 före skarp körning 49872587671, som startades 18:30 UTC, efter Aosom-fönstret och före VEVOR-synken (:45 till :57): text 5 av 5, media 5 av 5, kategorier 10 av 10 rader, SKU 5 av 5 och verifiera 5 av 5, stämplade 5, stämpelfel 0, recensioner 0 fel, 9 översatta och 3 dolda.
+
+**Live.** Alla fem sidor svarar 200. Titel, metabeskrivning och pris stämmer på alla fem, alt-texterna saknas på noll sidor och beskrivningsraderna hade baslinjens tre avvikelser per sida. Brödsmulan stämde direkt på fyra sidor. På `94b3e49c` visade den först den borttagna kategorin och blev rätt efter kategorirättningen (kontrollerad 18:49 UTC).
+
+**Urvalet.** De sista kandidaterna som klarade urvalet: fem fristående sidor med `needsAiPolish`, en variant, sex bilder och `visible: false`, alla med lager över 8.
