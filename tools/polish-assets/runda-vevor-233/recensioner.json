@@ -45,11 +45,11 @@
  },
  "a927b40f": {
   "oversatt": {
-   "gen-m6c01z": "Enkel och lätt att montera och använda. Fungerar bra.",
-   "gen-1cfarsd": "Transportören har fungerat i över en månad och hittills har vi inte haft några problem. Mycket bra utrustning. Motorn blir lite varm vid låg hastighet, så vi har lagt till en fläkt för ventilationen."
+   "gen-m6c01z": "Enkel och lätt att montera och använda. Fungerar bra."
   },
   "dolj": {
-   "gen-48ivvp": "handlar om transportskada och en rabatt, en leveransfråga"
+   "gen-48ivvp": "handlar om transportskada och en rabatt, en leveransfråga",
+   "gen-1cfarsd": "texten avslutas med en mycket lång rad understreck och går inte att översätta rakt av"
   }
  }
 }
