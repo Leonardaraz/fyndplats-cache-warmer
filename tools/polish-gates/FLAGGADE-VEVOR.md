@@ -4647,3 +4647,31 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** Kontrollerat i webbläsaren 2026-12-16 11:10 UTC (Claude in Chrome, eftersom den vanliga vägen ger HTTP 403): alla åtta sidor svarade 200, titel, metabeskrivning, pris och brödsmula stämde och alla 44 alt-texter fanns. Tre texter per sida saknades i den läsbara sidtexten som väntat (de tre fasta raderna), plus Produktsäkerhetsrubriken på `3fc2bf31` och `93b2d58c` där avsnittet finns.
 
 **Urvalet.** Åtta fristående sidor, alla `visible: false` före skrivningen.
+
+(sq) **Runda vevor-241 (2026-12-16): stående skrivbord, gravitationsmatat vattenfilter, kommersiell vattenpanna, mattplattor, AC-grenrörsmätare, garageportsfjädrar, köldmedieåtervinningsmaskin och portabel kraftsats, åtta egna sidor.**
+
+**Sammanslagningar.** Inga i rundan. Åtta fristående sidor: `ebbc431d`, `a71177c7`, `ccea05d1`, `fc4a679c`, `65b1c40f`, `40c8410c`, `b76bcb9e` och `be4658e4`. Många av de första kandidaterna var syskon till redan publicerade sidor och valdes bort i stället för att poleras som egna sidor: `c3c73694`, `e91063ed`, `6359c22b`, `e3a5cdb8`, `926218b2`, `6221ed62`, `59c31d0d`, `64d7f6b8`, `ae93b16b`, `bbbf4187`, `f0749fb9`, `c9776f12`, `c9e49922`, `a7d06510`, `7a93c18c` och `6c0afbd7` (kandidater till `vevor-sammanslagning.yml`, inte körda). Tre av de valda har dessutom utkastsyskon som kan slås ihop med dem när sidorna är publicerade: `65b1c40f` med `f9030c5a` (samma mätare), `40c8410c` med utkastet på sluggen `garageportsfjadrar-torsion-par` och `b76bcb9e` med utkastet på sluggen `atervinningsmaskin-koldmedie-1hk`.
+
+**SKU-krockar.** Inga. Alla åtta slugs var unika mot publicerade sidor och utkast; längsta SKU 37 av 40 tecken. Ingen slug bär ett tal följt av bindestreck i artikelnummerform.
+
+**Bilder.** Tre bilder struket, alla på position 2 där en person eller mekaniker syns: `a71177c7` (person), `65b1c40f` (mekaniker) och `be4658e4` (mekaniker under en bil). Övriga fem sidor behöll alla sex bilder. Alla åtta har minst fem bilder kvar och 45 alt-texter. Bilddubblettgrinden gav 0 fynd och 0 misstänkta över 45 bilder. Loggor och text som sitter på själva varorna behölls enligt Leonards regel om fysiska loggor.
+
+**Källkonflikter.** Lösta genom att använda det lägre värdet eller utelämna det som källan säger olika om. `ebbc431d`: statisk last 14,5 kg i en punkt och 15 kg i specifikationen, det lägre värdet användes. `a71177c7`: filtreringskapacitet 2600 liter mot 6000 gallon, uppgiften utelämnades. `ccea05d1`: effekt 1500 W mot 3000 W, effekten utelämnades, temperaturområdet 40 till 99 grader Celsius följer specifikationen. `fc4a679c`: ytan 17,5 kvadratmeter stämmer inte med 20 plattor på 50 x 50 cm och utelämnades. `be4658e4`: källans vikt är fraktvikt, så raden och vanliga frågor heter Fraktvikt (viktgrinden gav annars fynd).
+
+**Avvisade kandidater.** `769e619d` (sammansatt bild och blandade varianter), `9562e55c` (bilscener, färre än fem rena bilder) och `dc246bbd` (nästan identiska vyer). Reserver som inte hämtades: `abeaaec2`, `8f14ba6c` och `b1eba499`. Syskonlistan står under Sammanslagningar.
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterades med den vanliga motiveringen att verktyget bara läser Aosoms tyska och engelska måttrader. Rundans filer kontrollerades med grep efter modellnummer före incheckningen (ingen träff).
+
+**Texterna.** Skrevs enligt husregeln från 2026-12-13. En bannordsgenomgång fann ordet behövs i ett av styckena på `be4658e4`, som skrevs om, och två formuleringar på `a71177c7` och `be4658e4` putsades; därefter var gate-, alt-, seo-, sku-, form-, lager-, superlativ- och bilddubblettgrindarna rena (de två utskrivna räkneord som gate.py varnar för lämnades). Kylmedierna R22, R404A, R410A och R12 nämns på `65b1c40f` och `b76bcb9e` så som källan anger dem (Leonards besked om EU-marknaden gäller). `40c8410c` fick avsnittet Produktsäkerhet med positivt formulerade rader.
+
+**Recensionerna.** 4 översatta och 4 dolda. Översatta: `ebbc431d` gen-ol6x83, `a71177c7` gen-1su2fn4, `fc4a679c` gen-71jp33 och `b76bcb9e` gen-5iyifw (finsk recension, översatt). Dolda: `a71177c7` gen-1pilex4 (klagomål om antalet uttag), gen-16csufp (märkesnamn och annan produkt) och gen-rj3gok (felaktig mätare) samt `65b1c40f` gen-1r7sxz4 (tvivel om daglig yrkesanvändning). `ccea05d1`, `40c8410c` och `be4658e4` hade inga recensioner att ta ställning till. Hämtningen var 49784776340 och torrkörningen 49785026868 (avvikelser 0).
+
+**Kategorier.** Planerade (16 av 16 kopplade) i sidornas egna importkategorier: Möbler och Skrivbord; Kök och Husgeråd och Köksmaskiner och Apparater (två sidor); Hem och Inredning och Mattor; Bygg och Renovering och Värme, ventilation och AC; Bil och Garage med Garageinredning, Bilverktyg respektive Domkrafter och billyftar. Livekollen visade rätt brödsmula på alla åtta sidor och behövde ingen kategori-bort.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`, körningarna 49784807426 till 49784838173) gav stammer=true och `gpsr: manual_ej_last` på alla åtta. Priserna är 1839, 1299, 1659, 829, 599, 959, 5239 och 4379 kr, lagret 64, 59, 57, 56, 89, 54, 51 och 67. Lägsta lager 51, över grindens golv. Wix-kontrollen före skrivningen gav samma kontrollsumma som lokalt på alla åtta, alla `visible: false`, en variant och sex bilder.
+
+**Skrivning.** Torrkörning 49785305947 (text, media, SKU och kategorier lästa 8 av 8, kategorier 16 av 16, recensioner avvikelser 0). Skarp körning 49785842003 skickades 11:27 UTC (utanför både Aosom- och VEVOR-fönstren) och gick igenom i första försöket: text 8 av 8, media 8 av 8, kategorier 16 av 16, SKU 8 av 8 och verifiera 8 av 8, stämplade 8, stämpelfel 0, recensioner 4 översatta och 4 dolda. Plan-sha `6413d480...`, grenen `polish/runda-vevor-241`.
+
+**Live.** Kontrollerat i webbläsaren 2026-12-16 11:34 UTC (Claude in Chrome, eftersom den vanliga vägen ger HTTP 403): alla åtta sidor svarade 200, titel, metabeskrivning, pris och brödsmula stämde och alla 45 alt-texter fanns. Tre texter per sida saknades i den läsbara sidtexten som väntat (de tre fasta raderna), plus Produktsäkerhetsrubriken på 40c8410c där avsnittet finns.
+
+**Urvalet.** Åtta fristående sidor, alla `visible: false` före skrivningen.
