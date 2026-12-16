@@ -1,0 +1,156 @@
+{
+  "9973a12a": {
+    "productId": "9973a12a-ab64-4fe8-9a29-98baf0171535",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "943edc91": {
+    "productId": "943edc91-8351-409d-a073-62e5ed56e1e8",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-2pq295",
+        "betyg": 5,
+        "datum": "2026-10-30",
+        "foton": 0,
+        "text": "Parfait. Utilisé pour 2 portes de chambre, c’est de la très bonne qualité. Comme ce n’est pas prévu pour des portes individuelles, j’ai du ajouter une butée et des guides de porte. Montage très simple pour qlq’un qui bricole un peu. Ça coulisse extrêmement facilement et c’est silencieux."
+      },
+      {
+        "id": "gen-92oije",
+        "betyg": 5,
+        "datum": "2026-10-11",
+        "foton": 2,
+        "text": "I’m very happy with this product, it works very well. It would be perfect if it came with a soft-close system"
+      },
+      {
+        "id": "gen-h93w8w",
+        "betyg": 5,
+        "datum": "2026-09-16",
+        "foton": 0,
+        "text": "Très bonne qualité déjà installée et fonctionne parfaitement."
+      }
+    ]
+  },
+  "d2f60fab": {
+    "productId": "d2f60fab-7504-4152-90ed-a859db811b5c",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": [
+      {
+        "id": "gen-1hkmg4t",
+        "betyg": 5,
+        "datum": "2026-10-29",
+        "foton": 0,
+        "text": "Both the product and the customer service were excellent!"
+      }
+    ]
+  },
+  "ad637e4c": {
+    "productId": "ad637e4c-e8cc-4d49-b789-b7af587baa28",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "ac35fbb2": {
+    "productId": "ac35fbb2-1bb7-4ab1-81c7-29612b350ec2",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1f3yxz7",
+        "betyg": 5,
+        "datum": "2026-07-08",
+        "foton": 2,
+        "text": "Super product. It holds a lot of shower gels. Fast delivery."
+      },
+      {
+        "id": "gen-x37gqc",
+        "betyg": 4,
+        "datum": "2025-12-17",
+        "foton": 0,
+        "text": "Envío producto empaquetado y estado todo bien. Gracias."
+      }
+    ]
+  },
+  "5cda7c36": {
+    "productId": "5cda7c36-7d46-4a1c-bc60-e93ad9835b55",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "bf8230a2": {
+    "productId": "bf8230a2-8118-4b3b-88e2-9be18d928389",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-5fyk3y",
+        "betyg": 4,
+        "datum": "2026-08-31",
+        "foton": 0,
+        "text": "Very good quality of construction and materials Could have a better base support maybe more large just that"
+      }
+    ]
+  },
+  "3792860d": {
+    "productId": "3792860d-e309-4d99-bb83-42afbdbc4b2b",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-6mnym5",
+        "betyg": 5,
+        "datum": "2026-09-14",
+        "foton": 0,
+        "text": "My American Breville coffee machine and Dyson work with Vevor"
+      },
+      {
+        "id": "gen-1yqufao",
+        "betyg": 5,
+        "datum": "2026-08-19",
+        "foton": 0,
+        "text": "Honestly did not expect much at this price. Solid performance for the price. Shipping was quick and well protected. Good quality at a fair price."
+      },
+      {
+        "id": "gen-bdwpfn",
+        "betyg": 4,
+        "datum": "2026-05-01",
+        "foton": 0,
+        "text": "Devient bruyant après quelques jours d'utilisation"
+      },
+      {
+        "id": "gen-sz2fvp",
+        "betyg": 4,
+        "datum": "2025-12-17",
+        "foton": 0,
+        "text": "Het apparaat voldoet aan de in de advertentie genoemde kwalificaties. Wij zijn er tevreden over."
+      }
+    ]
+  }
+}
