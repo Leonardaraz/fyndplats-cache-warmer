@@ -1,0 +1,3 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+8e459823 1 5 samma foto, behålls för att nå fem bilder per produkt (Leonard 2026-10-07) sedan scenbilden på position 2 strukits
+47bc28dd:3 97fb291d:5 olika varor, en trädgårdspost och en hundlucka, bara den höga smala formen på vit bakgrund liknar varandra

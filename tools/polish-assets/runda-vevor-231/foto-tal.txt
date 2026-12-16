@@ -1,0 +1,3 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+97fb291d 3 bild 3 visar luckans tre delar bredvid varandra: de två sidopanelerna och mittdelen
