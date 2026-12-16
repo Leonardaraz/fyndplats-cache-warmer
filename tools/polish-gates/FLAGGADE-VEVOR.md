@@ -4339,3 +4339,31 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** Alla åtta sidor gav HTTP 200. Orddiffen mot planen är 0 på alla åtta (478, 426, 454, 411, 406, 430, 334 och 377 ord), alt-texter 41 av 41 och livegrinden 0 avvikelser. Livekollen gav 8 av 8 OK.
 
 **Urvalet.** Åtta fristående sidor, alla `visible: false` före skrivningen.
+
+(sf) **Runda vevor-230 (2026-12-16): stolsvagn, trädgårdsvagn, bakgrundsstativ, förberedelsebord, katthus, sopmaskin och rumsavdelare, sju egna sidor.**
+
+**Sammanslagningar.** Inga. Sju fristående sidor: `5008e6e3`, `b36ca2b2`, `ae504def`, `516a8326`, `a40ef159`, `f139b293` och `9ff53989`.
+
+**SKU-krockar.** Inga. Alla sju fick egna SKU:er i `sku.tsv` och skrivningen gav inga slugfel.
+
+**Bilder.** Sex bilder struket: pos 2 på `5008e6e3` (AI-scen med två personer), `b36ca2b2` (annan färg i en AI-lik trädgårdsscen), `ae504def` (barnkalas), `9ff53989` (AI-vattenstämpel), pos 3 på `a40ef159` (montage med glöd och snö) och pos 5 på `f139b293` (samma foto som pos 3). `516a8326` har inga strykningar. På `b36ca2b2` behölls pos 3 med märket mot punkterade däck för att nå fem bilder. På `ae504def` är pos 5 samma foto som pos 1 (mått 0.000) och behölls för att nå fem bilder efter att scenbilden strukits, kvitterat i `bilddubblett-ok.txt`. Alla sju har fem bilder kvar, 36 alt-texter.
+
+**Källkonflikter.** Lösta genom det lägre värdet eller genom att utelämna det som källan säger olika om. `5008e6e3`: 225 respektive 226,8 och 227 kg, 225 kg användes. `ae504def`: bredderna 70, 60 och 50 mot 80, 67 och 52, det lägre användes. `516a8326`: lasten 180 mot 200 kg, 180 kg användes, och hyllmåtten utelämnades. `a40ef159`: måtten 86 x 51 x 61 cm (det lägre) och trädslaget utelämnades. `f139b293`: lyftet 50 kg användes, 120 och 54,4 utelämnades.
+
+**Avvisade kandidater.** `f13e4ec7` (rutnätspaneler, 859 kr) skrevs klar men togs bort före skrivningen, eftersom Wix-kontrollen visade `visible: true`. Sidan var redan publicerad och är inget utkast. Rundan blev därför sju sidor i stället för åtta. `projektorduk b65e7e40` valdes bort av samma skäl.
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterades med den vanliga motiveringen att verktyget bara läser Aosoms tyska och engelska måttrader.
+
+**Texterna.** Skrevs enligt husregeln från 2026-12-13. Livegrinden gav 0 avvikelser i den publicerade texten på alla sju.
+
+**Recensionerna.** 12 översatta och 0 dolda. `b36ca2b2` 1, `516a8326` 1, `a40ef159` 4 och `f139b293` 6. Den första torrkörningen föll med oöversatt på en recension som redan var på svenska (`516a8326` `gen-1lo74l`). Den skrevs om lätt och torrkörningen 49727030581 gav 0 avvikelser. Hämtningen var 49726461057.
+
+**Kategorier.** Planerade (14 av 14 kopplade): Verktyg & Maskiner › Lyft & transport (`5008e6e3`), Trädgård & Utemöbler › Trädgårdsskötsel & Bevattning (`b36ca2b2`), Jul & Högtider › Kalas & Fest (`ae504def`, den fanns redan från importen), Företag & Proffs › Storkök & restaurang (`516a8326`), Husdjur › Katthus (`a40ef159`), Verktyg & Maskiner › Verktygstillbehör (`f139b293`) och Möbler › Rumsavdelare (`9ff53989`). Livekollen visade rätt brödsmula på alla sju, så `kategori-bort.yml` behövdes inte.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`, körningar 49726464053 till 49726517139) gav stammer=true och `gpsr: manual_ej_last`. Priserna är 2179, 1219, 649, 1219, 1599, 2529 och 1069 kr, lagret 125, 120, 131, 182, 86, 109 och 72.
+
+**Skrivning.** Skarp körning 49727558610 skickades 05:34 UTC: text 7 av 7, media 7 av 7, kategorier 14 av 14, SKU 7 av 7 och verifiera 7 av 7, stämplade 7, stämpelfel 0. Plan-sha `6da91574...`, grenen `polish/runda-vevor-230`.
+
+**Live.** Alla sju sidor gav HTTP 200. Orddiffen mot planen är 0 på alla sju (421, 464, 433, 456, 423, 400 och 379 ord), alt-texter 36 av 36 och livegrinden 0 avvikelser. Livekollen gav 7 av 7 OK.
+
+**Urvalet.** Sju fristående sidor, alla `visible: false` före skrivningen.
