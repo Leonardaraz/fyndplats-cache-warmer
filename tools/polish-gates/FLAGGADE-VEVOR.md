@@ -4507,3 +4507,31 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** Alla åtta sidor gav HTTP 200. Orddiffen mot planen är 0 på alla åtta (386, 344, 423, 397, 396, 398, 413 och 390 ord), alt-texter 43 av 43 och livegrinden 0 avvikelser. Livekollen gav 8 av 8 OK.
 
 **Urvalet.** Åtta fristående sidor, alla `visible: false` före skrivningen.
+
+(sl) **Runda vevor-236 (2026-12-16): sockervaddsmaskin, dryckesdispenser, våffeljärn, stansmaskin, trådnätsrulle, spännremmar, garagehyllor och ytterdörrsset, åtta egna sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `d0dc9180`, `d84dc161`, `4a11e982`, `f7cb5085`, `73c7ac67`, `f908f9f0`, `b3f7c471` och `fdc860b0`. Flera har syskon som lämnades för en senare sammanslagning: sockervaddsmaskinen `d0dc9180` är den röda färgen av en publicerad rosa sida, trådnätsrullen `73c7ac67` har syskon i den publicerade svarta (`e0f91eed`) och `59b0adc7`, dryckesdispensern `d84dc161` har en publicerad variant på 18,9 liter och stansmaskinen `f7cb5085` en publicerad syskonsida med manuell stans och prägling.
+
+**SKU-krockar.** Inga. Alla åtta fick egna SKU:er (längsta 38 tecken) och slugarna var lediga.
+
+**Bilder.** Fyra bilder struket: pos 2 på `d0dc9180` (AI-genererad barnscen med vattenstämpel), pos 2 på `f7cb5085` (iscensatt familjescen), pos 2 på `73c7ac67` (iscensatt barnscen) och pos 3 på `fdc860b0` (nästan identisk med pos 1). Övriga fyra behöll alla sex. Alla åtta har minst fem bilder kvar, 44 alt-texter, och alt-texterna kontrollerades mot kontaktkartorna.
+
+**Källkonflikter.** Lösta genom det lägre värdet eller genom att utelämna det som källan säger olika om. `d0dc9180`: måttet i tum utelämnades och 52 cm användes. `f908f9f0`: arbetslast 225 kg användes (226,8 utelämnades), brottlast 650 kg användes (680,4 och 750 utelämnades), remmens längd utelämnades (2,1 mot 2,25 m) och bredden 38 mm användes. `b3f7c471`: måtten 305 x 914 mm och 6 x 1,8 meter utelämnades, djupet 610 mm användes (615 utelämnades), total bärförmåga 450 kg användes med 227 kg per hylla (454 utelämnades) och fästavstånden 406,4 och 457,2 mm användes. `73c7ac67`: maskstorleken 50,8 x 76,2 mm användes (5 x 7,5 cm utelämnades) och rullen 910 x 15240 mm användes (96 cm x 15 m utelämnades). `fdc860b0`: håltalet 195 till 224 mm och låslängden 60 eller 70 mm användes. `d84dc161`, `4a11e982` och `f7cb5085`: värden i pund och tum utelämnades. Kegeratorns skumpåstående (`8f6bd5f4`) användes aldrig.
+
+**Avvisade kandidater.** Genomlysta men inte valda: `f28f09a0` (AI-vattenstämpel och nästan identiska bilder), `43467df7`, `cc7f8a9c` och `ec77c606` (för få bilder), `7ce36a43` och `a87724f0` (`ingen_manual`), `a4b4193a` (lager 25), `3e3236f6` (kompatibilitet med ett annat märke) och `8f6bd5f4` (kegerator, två nästan identiska bilder vid bildgrinden, ersatt av reserven `73c7ac67`). Reserver som blev kvar: `f38d85a5` (rullande förvaring i fem nivåer, källan har lastvärdena 225, 50 och 52,2 kg) och `fc7bc737`.
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterades med den vanliga motiveringen att verktyget bara läser Aosoms tyska och engelska måttrader. Rundans filer kontrollerades med grep efter modellnummer före incheckningen.
+
+**Texterna.** Skrevs enligt husregeln från 2026-12-13. Grindarna gav 0 fynd i slutversionen (ett ordtal, "två" på `4a11e982`, som bara är en varning). Tidigare rättade: SKU på 41 tecken för `f7cb5085` (sluggen kortades till `stansmaskin-pragling-7-5-cm-manuell`), formuleringen "Rund våffeljärn" blev "Runt våffeljärn" och en krånglig mening på `fdc860b0` skrevs om. Livegrinden gav 0 avvikelser i den publicerade texten på alla åtta.
+
+**Recensionerna.** 1 översatt och 1 dold. Översatt: `fdc860b0` gen-1fh8u3n (engelska, fem stjärnor). Dold: `f7cb5085` gen-xv7b75 (slovakiska, antyder att maskinen är för liten). `d84dc161` (4), `73c7ac67` (6), `f908f9f0` (1) och `fdc860b0` (7) hade redan dolda recensioner. Hämtningen var 49747825246 och torrkörningen 49748091812 (avvikelser 0).
+
+**Kategorier.** Planerade (16 av 16 kopplade) i sidornas egna importkategorier. Livekollen visade rätt brödsmula på alla åtta (Kök & Husgeråd, Sport & Fritid, Trädgård & Utemöbler, Verktyg & Maskiner, Bil & Garage och Bygg & Renovering), så `kategori-bort.yml` behövdes inte.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`, körningar 49747733476 till 49747813003) gav stammer=true och `gpsr: manual_ej_last`. Priserna är 1539, 1199, 1539, 499, 599, 799, 1469 och 369 kr, lagret 171, 125, 103, 125, 115, 105, 98 och 108.
+
+**Skrivning.** Torrkörning 49748183697. Skarp körning 49748808848 skickades 07:59 UTC (utanför Aosom-fönstret): text 8 av 8, media 8 av 8, kategorier 16 av 16, SKU 8 av 8 och verifiera 8 av 8, stämplade 8, stämpelfel 0, recensioner 1 översatt och 1 dold. Plan-sha `ad8384dbf8e9...`, grenen `polish/runda-vevor-236`.
+
+**Live.** Alla åtta sidor gav HTTP 200. Orddiffen mot planen är 0 på alla åtta (418, 385, 393, 367, 399, 418, 403 och 412 ord), alt-texter 44 av 44 och livegrinden 0 avvikelser. Livekollen gav 8 av 8 OK.
+
+**Urvalet.** Åtta fristående sidor, alla `visible: false` före skrivningen.
