@@ -1,0 +1,128 @@
+{
+  "79814afd": {
+    "productId": "79814afd-4feb-4ca5-a400-b77197b9120a",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "9546de79": {
+    "productId": "9546de79-ccc7-469d-a394-8fcb9c76de2b",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "bcd72e45": {
+    "productId": "bcd72e45-a722-4981-b314-1125b9dd9fdf",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "d6897869": {
+    "productId": "d6897869-110a-466a-bab8-1847891b165a",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1waomhv",
+        "betyg": 3,
+        "datum": "2026-03-12",
+        "foton": 0,
+        "text": "These are really solid pieces and make the job easy. They should use black set screws, not chrome. Also, when tightened, they tend to tilt, leaving a gap."
+      }
+    ]
+  },
+  "e306016d": {
+    "productId": "e306016d-6520-438b-b84d-a6a1f9555b43",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-13mey4x",
+        "betyg": 5,
+        "datum": "2025-08-02",
+        "foton": 0,
+        "text": "Good product and the included straps and carabiners make securement easy."
+      },
+      {
+        "id": "gen-1vbypk9",
+        "betyg": 5,
+        "datum": "2025-06-25",
+        "foton": 0,
+        "text": "Wish it had more areas to clip too, made very well and worked nice for securing my load."
+      }
+    ]
+  },
+  "31ee2114": {
+    "productId": "31ee2114-7be8-4773-9ddb-99b1f6752a1e",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-vdgkvz",
+        "betyg": 5,
+        "datum": "2026-05-28",
+        "foton": 0,
+        "text": "They work great: I had them tested and used them on a large project. They rated within the allowable tolerances for balcony fall protection."
+      },
+      {
+        "id": "gen-xjo1wa",
+        "betyg": 5,
+        "datum": "2025-12-14",
+        "foton": 0,
+        "text": "These clamps represent the best value I could find in this product category, the clamps are well made and the finish has been robust after 6 months exterior use."
+      }
+    ]
+  },
+  "b998f3be": {
+    "productId": "b998f3be-7b0c-4259-88be-bb9c0f40a8c8",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1syb53x",
+        "betyg": 3,
+        "datum": "2026-07-28",
+        "foton": 0,
+        "text": "Quality is lacking but was reasonable for the price and shipping time"
+      }
+    ]
+  },
+  "3604917e": {
+    "productId": "3604917e-1a15-4cf6-a0e9-f12547ab411a",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1cq9sd2",
+        "betyg": 5,
+        "datum": "2026-06-30",
+        "foton": 0,
+        "text": "This ottoman bench is very strong and sturdy. It has a metal frame that is covered by the fabric. Both compartments are very large inside."
+      }
+    ]
+  }
+}
