@@ -1,6 +1,7 @@
 import type { FulfillmentTask, TaskStatus } from "../orders/types";
 import type { AliExpressTokenRecord, AuditEntry, KoFilter, KoLasning, ProductMappingRecord, Store } from "./index";
 import { GRANSKADE_WIX, INTE_EU_WIX, koFilterWix, NYAST_FORST_WIX } from "./granskningsko";
+import { faltForWix, harSku, SKU_FALT, skuFilterWix, type MappningFalt } from "./mappningsfalt";
 import {
   allaRader,
   fraga,
@@ -108,6 +109,34 @@ export class WixDataStore implements Store {
   /** ALLA mappningar, med markör. Ingen offset och inget tyst tak (se klienten). */
   async listMappings(): Promise<ProductMappingRecord[]> {
     return allaRader<ProductMappingRecord>(COL.mappings, { sidstorlek: 500 });
+  }
+
+  /**
+   * Samma läsning med `fields`, och 1 000 rader per anrop i stället för 500:
+   * raderna är lätta när bara några fält följer med (se lib/store/mappningsfalt.ts).
+   * Ingen sortering, som `listMappings()`, så ordningen är densamma.
+   */
+  async listMappingFalt<K extends keyof ProductMappingRecord>(
+    falt: readonly K[],
+    opts: { forsta?: number } = {},
+  ): Promise<MappningFalt<K>[]> {
+    if (opts.forsta !== undefined && opts.forsta <= 0) return [];
+    return allaRader<MappningFalt<K>>(COL.mappings, {
+      falt: faltForWix(falt),
+      sidstorlek: Math.min(1000, opts.forsta ?? 1000),
+      forsta: opts.forsta,
+    });
+  }
+
+  /** Wix söker i varianterna, `harSku` gallrar bort rader där en SKU bara börjar likadant. */
+  async mappningarMedSku(sku: string): Promise<MappningFalt<(typeof SKU_FALT)[number]>[]> {
+    if (sku === "") return [];
+    const rader = await allaRader<MappningFalt<(typeof SKU_FALT)[number]>>(COL.mappings, {
+      filter: skuFilterWix(sku),
+      falt: faltForWix(SKU_FALT),
+      sidstorlek: 100,
+    });
+    return rader.filter((m) => harSku(m, sku));
   }
 
   /** Ett anrop till Wix räkning i stället för alla rader (se Store-gränssnittet och lib/store/granskningsko.ts). */

@@ -590,3 +590,101 @@ describe("WixDataStore — granskningskön", () => {
     });
   });
 });
+
+describe("WixDataStore — några fält och SKU-sökning (adminsidorna, 2026-12-16)", () => {
+  beforeEach(() => {
+    vi.stubEnv("WIX_API_TOKEN", "test-wix-token");
+    vi.stubEnv("WIX_SITE_ID", "test-site-id");
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    global.fetch = ORIGINAL_FETCH;
+    vi.restoreAllMocks();
+  });
+
+  function sidor(...sidorna: { rader: Record<string, unknown>[]; nasta?: string }[]) {
+    const fn = vi.fn();
+    for (const sida of sidorna) {
+      const kropp = {
+        dataItems: sida.rader.map((data) => ({ data })),
+        pagingMetadata: { cursors: sida.nasta ? { next: sida.nasta } : {} },
+      };
+      fn.mockResolvedValueOnce({
+        ok: true,
+        status: 200,
+        json: async () => kropp,
+        text: async () => JSON.stringify(kropp),
+      } as Response);
+    }
+    global.fetch = fn as unknown as typeof fetch;
+    return fn;
+  }
+  const kropp = (fn: ReturnType<typeof vi.fn>, i: number) =>
+    JSON.parse((fn.mock.calls[i] as [string, RequestInit])[1].body as string);
+
+  it("listMappingFalt ber om bara fälten, på varje sida, 1 000 rader åt gången och utan sortering", async () => {
+    const sida1 = Array.from({ length: 1000 }, (_, i) => ({ _id: `m${i}`, wixProductId: `m${i}`, seoTitle: `T${i}` }));
+    const sida2 = [{ _id: "m1000", wixProductId: "m1000", seoTitle: "T1000" }];
+    const fn = sidor({ rader: sida1, nasta: "c1" }, { rader: sida2 });
+
+    const rader = await new WixDataStore().listMappingFalt(["seoTitle", "variants"]);
+
+    expect(rader).toHaveLength(1001);
+    // `_id` står kvar, som på alla rader klienten läser (utanSystemfalt).
+    expect(rader[0]).toEqual({ _id: "m0", wixProductId: "m0", seoTitle: "T0" });
+    expect(fn).toHaveBeenCalledTimes(2);
+    expect(kropp(fn, 0).query).toEqual({
+      filter: {},
+      sort: [],
+      cursorPaging: { limit: 1000 },
+      fields: ["wixProductId", "seoTitle", "variants"],
+    });
+    // Fälten följer med markören också, annars svarar Wix med hela rader.
+    expect(kropp(fn, 1).query).toEqual({
+      cursorPaging: { limit: 1000, cursor: "c1" },
+      fields: ["wixProductId", "seoTitle", "variants"],
+    });
+  });
+
+  it("listMappingFalt med `forsta` läser en sida och slutar, fast Wix har fler", async () => {
+    const sida1 = Array.from({ length: 100 }, (_, i) => ({ _id: `m${i}`, wixProductId: `m${i}` }));
+    const fn = sidor({ rader: sida1, nasta: "c1" });
+
+    const rader = await new WixDataStore().listMappingFalt(["variants"], { forsta: 100 });
+
+    expect(rader).toHaveLength(100);
+    expect(fn).toHaveBeenCalledTimes(1);
+    expect(kropp(fn, 0).query.cursorPaging).toEqual({ limit: 100 });
+  });
+
+  it("listMappingFalt med `forsta` 0 frågar inte Wix", async () => {
+    const fn = sidor();
+    expect(await new WixDataStore().listMappingFalt(["variants"], { forsta: 0 })).toEqual([]);
+    expect(fn).not.toHaveBeenCalled();
+  });
+
+  it("mappningarMedSku låter Wix söka i varianterna och gallrar bort rader som bara börjar likadant", async () => {
+    const fn = sidor({
+      rader: [
+        { _id: "a", wixProductId: "a", variants: [{ sku: "PROV-1" }] },
+        { _id: "b", wixProductId: "b", variants: [{ sku: "prov-10" }] },
+        { _id: "c", wixProductId: "c", variants: [{ sku: "X" }, { sku: "Prov-1" }] },
+      ],
+    });
+
+    const traffar = await new WixDataStore().mappningarMedSku("prov-1");
+
+    expect(traffar.map((m) => m.wixProductId)).toEqual(["a", "c"]);
+    expect(fn).toHaveBeenCalledTimes(1);
+    expect(kropp(fn, 0).query.filter).toEqual({ "variants.sku": { $startsWith: "prov-1" } });
+    // Bara det källuppslaget använder, så att en kort SKU med många träffar förblir lätt.
+    expect(kropp(fn, 0).query.fields).toEqual(["wixProductId", "seoTitle", "variants"]);
+  });
+
+  it("mappningarMedSku med tom SKU frågar inte Wix", async () => {
+    const fn = sidor();
+    expect(await new WixDataStore().mappningarMedSku("")).toEqual([]);
+    expect(fn).not.toHaveBeenCalled();
+  });
+});

@@ -58,10 +58,41 @@ antal som den gamla sidans beräkning över alla rader (8 030 utkast; 7 319 VEVO
 8 AliExpress) och samma 300 kort i samma ordning, med och utan filter och i båda
 sorteringarna. "Senast granskade" gav samma tio.
 
+### Fyra sidor till: bara det som används (2026-12-16)
+
+Prissättningen, källuppslaget, marginalerna och mappningarna läste hela
+FyndplatsMappings. Mätt mot Wix 2026-12-16, bara läsning: 20 532 rader i 42 anrop,
+27,4 MB och 19,0 sekunder. Mätningarna står i `lib/store/mappningsfalt.ts`.
+
+- `/admin/pricing` läste allt för fem exempel. Nu läses de 100 första raderna i samma
+  ordning, med bara titel, varianter och kategoriförslag, i ett anrop
+  (`listMappingFalt` med `forsta`). Alla 100 hade en inköpskostnad, så exemplen är
+  desamma.
+- SKU-sökningen på `/admin/source-lookup` läste allt för en SKU. Nu söker Wix i
+  varianterna (`mappningarMedSku`). `$startsWith` på `variants.sku` struntar i stora och
+  små bokstäver, `$eq` gör det inte. Därför får Wix `$startsWith`, och koden gallrar bort
+  SKU:er som bara börjar likadant. Wix hittade också en SKU på en senare variant än den
+  första.
+- `/admin/margins` måste se alla rader. Den läser nu bara titel och varianter, 1 000
+  rader per anrop: 21 anrop och 11,0 sekunder i stället för 19,0. Det är antalet anrop
+  som kostar, inte storleken. Samma 2 000 rader tog 2,6 sekunder hela med 500 per anrop
+  och 0,8 sekunder med bara fälten och 1 000 per anrop.
+- `/admin/mappings` är oförändrad. Den läser butikens alla 19 504 produkter, 100 åt
+  gången (Stores tak), samtidigt som mappningarna. En sida om 100 tog 0,86 sekunder mätt
+  från Wix egen miljö, alltså runt 196 anrop och nästan tre minuter. Sidans gräns är 120
+  sekunder. Vercel visade inga fel för sidan på sju dagar, så antingen går det fortare
+  därifrån eller så har ingen öppnat den. En lättare läsning av mappningarna hade inte
+  märkts. Sidan är byggd för AliExpress-mappning, och AliExpress-synken är avstängd.
+
 ### Vad som finns kvar att göra
 
-- Samma läsning av alla mappningar finns i `/admin/mappings`, `/admin/margins`,
-  `/admin/pricing` och i sökningen på `/admin/source-lookup`.
+- `/admin/mappings` blir inte snabb utan att byggas om (se ovan). Knappen som lagar
+  syntetiska variant-id (`repairSyntheticMappingsAction`) läser också alla mappningar.
+- Kösidan har formulär inuti formuläret för "Publicera valda" ("Ta bort bild" och
+  "Godkänn" för kategoriförslag). Provat i en riktig webbläsare 2026-12-16: före
+  laddningen hamnar knapparna utanför det stora formuläret och gör ingenting, efter
+  laddningen skickas bara de ikryssade, också kryss som sattes före. Ofarligt.
+  Leonard använder inte granskningskön (2026-12-16), så det lämnas.
 - `/admin/profitability` finns kvar. Den räknar lönsamhet för sålda varor ur ordrarna och var
   inte den tabell som togs bort.
 - `listTasks()` läser alla orderuppgifter, också de skickade. Det är en sida i dag. Den växer

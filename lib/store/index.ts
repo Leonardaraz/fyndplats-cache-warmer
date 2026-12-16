@@ -1,5 +1,6 @@
 import type { FulfillmentTask, TaskStatus } from "../orders/types";
 import type { VariantMapping } from "../import/pipeline";
+import type { MappningFalt, SKU_FALT } from "./mappningsfalt";
 
 // Lagringsabstraktion för mappningar, fulfillment-tasks och idempotens.
 //
@@ -412,6 +413,25 @@ export interface Store {
    */
   saveMappings(records: ProductMappingRecord[]): Promise<{ fel: { wixProductId: string; fel: string }[] }>;
   listMappings(): Promise<ProductMappingRecord[]>;
+  /**
+   * Bara de uppräknade fälten (och `wixProductId`), i samma ordning som
+   * `listMappings()`. Med `forsta` bara de första raderna i den ordningen.
+   *
+   * För sidor som läser några fält ur många rader. Hela tabellen med hela
+   * rader: 42 anrop, 27,4 MB och 19,0 sekunder. Med tre fält och 1 000 rader
+   * per anrop: 21 anrop och 11,0 sekunder (mätt 2026-12-16, se
+   * lib/store/mappningsfalt.ts).
+   */
+  listMappingFalt<K extends keyof ProductMappingRecord>(
+    falt: readonly K[],
+    opts?: { forsta?: number },
+  ): Promise<MappningFalt<K>[]>;
+  /**
+   * Raderna som har en variant med exakt den här SKU:n, utan hänsyn till stora
+   * och små bokstäver, med bara id, titel och varianter. Wix söker själv i
+   * varianterna; förut lästes hela tabellen för en SKU.
+   */
+  mappningarMedSku(sku: string): Promise<MappningFalt<(typeof SKU_FALT)[number]>[]>;
   /**
    * Antalet utkast som väntar på granskning (`draftStatus` "pending_review",
    * uttryckligen satt, som granskningskön räknar), med köns filter om de ges.

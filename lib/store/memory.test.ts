@@ -27,6 +27,33 @@ describe("MemoryStore", () => {
     expect((await s.listMappingsMedPrefix("aosom:")).map((m) => m.wixProductId)).toEqual(["w1"]);
   });
 
+  it("listMappingFalt: bara fälten och wixProductId, i samma ordning som listMappings", async () => {
+    const s = new MemoryStore();
+    const rad = (wixProductId: string, seoTitle?: string) =>
+      ({ wixProductId, supplierProductId: `p-${wixProductId}`, seoTitle, draftStatus: "published", variants: [] }) as never;
+    await s.saveMappings([rad("w1", "Ett"), rad("w2"), rad("w3", "Tre")]);
+
+    const alla = await s.listMappingFalt(["seoTitle", "variants"]);
+    expect(alla).toEqual([
+      { wixProductId: "w1", seoTitle: "Ett", variants: [] },
+      { wixProductId: "w2", variants: [] },
+      { wixProductId: "w3", seoTitle: "Tre", variants: [] },
+    ]);
+    expect(alla.map((m) => m.wixProductId)).toEqual((await s.listMappings()).map((m) => m.wixProductId));
+    expect((await s.listMappingFalt(["seoTitle"], { forsta: 2 })).map((m) => m.wixProductId)).toEqual(["w1", "w2"]);
+    expect(await s.listMappingFalt(["seoTitle"], { forsta: 0 })).toEqual([]);
+  });
+
+  it("mappningarMedSku: hela SKU:n, stora och små bokstäver lika, på vilken variant som helst", async () => {
+    const s = new MemoryStore();
+    const rad = (wixProductId: string, ...skus: string[]) =>
+      ({ wixProductId, supplierProductId: wixProductId, variants: skus.map((sku) => ({ sku })) }) as never;
+    await s.saveMappings([rad("a", "PROV-1"), rad("b", "prov-10"), rad("c", "X", "Prov-1"), rad("d")]);
+
+    expect((await s.mappningarMedSku("prov-1")).map((m) => m.wixProductId)).toEqual(["a", "c"]);
+    expect(await s.mappningarMedSku("")).toEqual([]);
+  });
+
   it("countPendingReview räknar bara uttryckliga utkast, som granskningskön", async () => {
     const s = new MemoryStore();
     const rad = (wixProductId: string, draftStatus?: string) =>

@@ -345,6 +345,7 @@ underrubrik.
 - `50-adminsidan.md`: Adminsidans översikt: snabb, och utan lönsamhetstabellen (2026-12-15)
   - Vad som gjorde den långsam
   - Granskningskön: Wix räknar och sorterar (2026-12-15)
+  - Fyra sidor till: bara det som används (2026-12-16)
   - Vad som finns kvar att göra
   - Ramen och menyn
   - Så provas sidan lokalt
