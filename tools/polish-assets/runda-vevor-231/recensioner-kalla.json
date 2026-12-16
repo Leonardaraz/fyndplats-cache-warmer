@@ -1,0 +1,114 @@
+{
+  "fddb6d62": {
+    "productId": "fddb6d62-b866-4f46-9341-dc5442f39d87",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "8e459823": {
+    "productId": "8e459823-deea-486d-ad74-4b689a981cbc",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "97fb291d": {
+    "productId": "97fb291d-9c16-46cb-9802-de599777ab54",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-16b4gg0",
+        "betyg": 5,
+        "datum": "2026-06-17",
+        "foton": 0,
+        "text": "Me ha sorprendido gratamente el producto. Muy bien embalado y viene con todos los detalles. La puerta es de muy buena calidad y los acabados son excelentes. He comparado dos para hacer una doble puerta abatible, una a la izquierda y otra a la derecha y el resultado en muy bueno."
+      }
+    ]
+  },
+  "4631059a": {
+    "productId": "4631059a-cb82-4b18-ac1a-38759143ae54",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-1likrk1",
+        "betyg": 5,
+        "datum": "2026-10-28",
+        "foton": 0,
+        "text": "I'm putting this in a 12x6 enclosed trailer some on the floor and some on the walls. Really surprised how much you get for the price. Quality is top notch."
+      }
+    ]
+  },
+  "6cfba956": {
+    "productId": "6cfba956-6f4a-4d85-923a-75f4ad32f6b6",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-jfz3y5",
+        "betyg": 4,
+        "datum": "2026-05-13",
+        "foton": 0,
+        "text": "Bon produit conforme a sa description. Bon dans son usage rien a dire sur le plan aspect ni technique. Facile à l'usage"
+      }
+    ]
+  },
+  "be824e0a": {
+    "productId": "be824e0a-c3e6-4e62-910b-e32a2372cb09",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "99b82c79": {
+    "productId": "99b82c79-ee28-4530-8d97-a897e5705e3a",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1xiuk2",
+        "betyg": 4,
+        "datum": "2025-05-02",
+        "foton": 0,
+        "text": "Assembly was easy. Looks nice. Seems a bit light - not sure how long it will last."
+      }
+    ]
+  },
+  "47bc28dd": {
+    "productId": "47bc28dd-a8eb-421a-a445-8e5697a5e8d0",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1xwhjgd",
+        "betyg": 5,
+        "datum": "2026-10-02",
+        "foton": 0,
+        "text": "Totul la superlativ! Recomand!"
+      }
+    ]
+  }
+}
