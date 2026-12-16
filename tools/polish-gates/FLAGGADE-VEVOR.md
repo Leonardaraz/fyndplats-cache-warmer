@@ -4479,3 +4479,31 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** Alla åtta sidor gav HTTP 200. Orddiffen mot planen är 0 på alla åtta (343, 350, 316, 382, 435, 482, 318 och 401 ord), alt-texter 44 av 44 och livegrinden 0 avvikelser. Livekollen gav 8 av 8 OK.
 
 **Urvalet.** Åtta fristående sidor, alla `visible: false` före skrivningen.
+
+(sk) **Runda vevor-235 (2026-12-16): bypass-dörrbeslag, fickdörrsskena, trädgårdsvagn, cirkulationspump, duschnisch, chokladsmältare, hopfällbar stege och spänningsomvandlare, åtta egna sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `9973a12a`, `943edc91`, `d2f60fab`, `ad637e4c`, `ac35fbb2`, `5cda7c36`, `bf8230a2` och `3792860d`. Fickdörrsskenan `943edc91` är en annan sorts skena än bypassbeslaget `9973a12a` (enkeldörr mot två dörrar), chokladsmältaren `5cda7c36` har ett syskon (`53f8268d`) och spänningsomvandlaren `3792860d` har syskon på andra VA-nivåer (`b37425e8` och `6396a12b`). Alla lämnades för en senare sammanslagning.
+
+**SKU-krockar.** Inga. Alla åtta fick egna SKU:er och slugarna var lediga.
+
+**Bilder.** Fem bilder struket: pos 2 på `943edc91` (samma sovrumsbild som syskonsidan `9973a12a` bär), pos 4 på `ac35fbb2` (nästan identisk med pos 3), pos 2 på `5cda7c36` (iscensatt köksscen med kock), pos 2 på `bf8230a2` (AI-genererad person i kamouflagekläder) och pos 2 på `3792860d` (iscensatt scen med kvinna på soffa). Övriga tre sidor behöll alla sex. Alla åtta har minst fem bilder kvar, 43 alt-texter, och alt-texterna kontrollerades mot kontaktkartorna.
+
+**Källkonflikter.** Lösta genom det lägre värdet eller genom att utelämna det som källan säger olika om. `9973a12a`: tjocklek 35 till 45 mm användes (källan har även 3,8 cm), vikt 63 kg användes (68 kg utelämnades) och dörrbredden utelämnades. `943edc91`: längderna utelämnades, tjocklek 2,5 till 3,8 cm och bredd 61,5 till 76 cm användes. `d2f60fab`: 500 kg användes (544 kg utelämnades), antalet former (2-i-1 mot 3-i-1) och lastangivelsen i engelska pund utelämnades. `ad637e4c`: modellnamn, gängtyp, tumtecken och backventil utelämnades. `ac35fbb2`: färgtemperaturen anges både som 3000 K och 300 K, så ljuset beskrevs som varmvitt utan tal. `5cda7c36`: 7,5 kg användes (8,2 kg utelämnades) och stålkvaliteten skrevs som rostfritt stål. `bf8230a2`: 145 kg användes (149,7 kg och pund utelämnades), 4600 mm användes (4,7 m och tum utelämnades) och hopfälld höjd utelämnades. `3792860d`: antalet LCD-skärmar och etikettmodellen utelämnades, och utgången skrevs som 110 V.
+
+**Avvisade kandidater.** Genomlysta men inte valda (reserver): `67a2bfc3` (lyft av personer), `de76894c` (bara fyra bilder), `3ac42c48` (fyra nästan identiska bilder), `66913acd` (kompatibilitet med andra märken) och `4a2c1c08` (lager 17). `f38d85a5`, `73c7ac67` och `fc7bc737` blev kvar som reserver.
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterades med den vanliga motiveringen att verktyget bara läser Aosoms tyska och engelska måttrader. Skrapfilen som bygger källfilerna rensar numera en lista med modellnummer till `[modellnummer]`, och rundans filer kontrollerades med grep före incheckningen.
+
+**Texterna.** Skrevs enligt husregeln från 2026-12-13. Grindarna gav fynd på SEO-titelns siffror (`bf8230a2`), på skötselraderna (`5cda7c36` och `bf8230a2`) och på siffergrinden (`943edc91`, `9973a12a`), alla rättade före skrivningen. Livegrinden gav 0 avvikelser i den publicerade texten på alla åtta.
+
+**Recensionerna.** 7 översatta och 4 dolda. Översatta: `943edc91` 2 (gen-92oije och gen-h93w8w), `d2f60fab` 1 (gen-1hkmg4t), `ac35fbb2` 2 (gen-1f3yxz7 och gen-x37gqc) och `3792860d` 2 (gen-1yqufao och gen-sz2fvp). Dolda: `943edc91` gen-2pq295 (påstår att skenan inte är gjord för enkeldörrar), `bf8230a2` gen-5fyk3y (kritik av basstödet), `3792860d` gen-6mnym5 (märkesnamn) och gen-bdwpfn (oljud efter några dagar). `9973a12a` hade redan sex dolda. Hämtningen var 49743888842 och torrkörningen 49744183097 (avvikelser 0).
+
+**Kategorier.** Planerade (16 av 16 kopplade) i sidornas egna importkategorier. Livekollen visade rätt brödsmula på alla åtta (Bygg & Renovering, Trädgård & Utemöbler, Kök & Husgeråd och Verktyg & Maskiner), så `kategori-bort.yml` behövdes inte.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`, körningar 49743802890 till 49743878117) gav stammer=true och `gpsr: manual_ej_last`. Priserna är 1769, 479, 3459, 749, 1149, 1599, 1799 och 919 kr, lagret 115, 90, 87, 96, 191, 110, 112 och 250.
+
+**Skrivning.** Torrkörning 49744265485. Skarp körning 49744880269 skickades 07:34 UTC (efter Aosom-fönstret): text 8 av 8, media 8 av 8, kategorier 16 av 16, SKU 8 av 8 och verifiera 8 av 8, stämplade 8, stämpelfel 0, recensioner 7 översatta och 4 dolda. Plan-sha `376e78bf...`, grenen `polish/runda-vevor-235`.
+
+**Live.** Alla åtta sidor gav HTTP 200. Orddiffen mot planen är 0 på alla åtta (386, 344, 423, 397, 396, 398, 413 och 390 ord), alt-texter 43 av 43 och livegrinden 0 avvikelser. Livekollen gav 8 av 8 OK.
+
+**Urvalet.** Åtta fristående sidor, alla `visible: false` före skrivningen.
