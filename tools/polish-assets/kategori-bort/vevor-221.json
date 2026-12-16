@@ -1,0 +1,27 @@
+{
+ "namn": "vevor-221",
+ "rader": [
+  {
+   "kort": "396446f7",
+   "pid": "396446f7-1c9e-4896-9a1e-bc8826337b01",
+   "bort": [
+    "Möbler > Skrivbord"
+   ],
+   "behall": [
+    "Möbler",
+    "Möbler > Matbord & stolar"
+   ]
+  },
+  {
+   "kort": "a147947d",
+   "pid": "a147947d-8efb-4e47-aeaf-036fe8f1c5aa",
+   "bort": [
+    "Trädgård & Utemöbler > Trädgårdsmaskiner"
+   ],
+   "behall": [
+    "Trädgård & Utemöbler",
+    "Trädgård & Utemöbler > Trädgårdsskötsel & Bevattning"
+   ]
+  }
+ ]
+}
