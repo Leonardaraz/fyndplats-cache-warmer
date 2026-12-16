@@ -1,0 +1,5 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+3c64116d två vita tillbehörsdelar räknade på bild 1 (alt och FAQ)
+3e6fe3f6 två kylfläktar räknade på bild 1 och 4 (FAQ och alt)
+a16201e0 två kylfläktar räknade på bild 1 och 4 (FAQ och alt)
