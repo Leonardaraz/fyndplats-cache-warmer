@@ -1,0 +1,98 @@
+{
+  "ca77112e": {
+    "productId": "ca77112e-48bb-46b1-9ead-b7fdf0c7e590",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "409635c2": {
+    "productId": "409635c2-342b-47b6-aa0a-3464e9072e37",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 6,
+    "attBesluta": [
+      {
+        "id": "gen-1bvcgur",
+        "betyg": 5,
+        "datum": "2026-05-31",
+        "foton": 0,
+        "text": "Looks great. Haven't used it yet, but looking forward to it. Thank you"
+      }
+    ]
+  },
+  "50bfa8d3": {
+    "productId": "50bfa8d3-70eb-4bd7-aee4-fade718a4dc0",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "e6bf89fe": {
+    "productId": "e6bf89fe-ac39-4159-84a1-6024f5ac4418",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "a10bbc31": {
+    "productId": "a10bbc31-7e38-45cd-a645-6a43a73fbe11",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "ee06b353": {
+    "productId": "ee06b353-7d03-4fc7-ab39-985e46a13985",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 6,
+    "attBesluta": [
+      {
+        "id": "gen-hvi8vh",
+        "betyg": 5,
+        "datum": "2026-10-26",
+        "foton": 0,
+        "text": "Super Gerät, macht in kürzester Zeit Softeis. Kleiner Kritikpunkt ist die Lautstärke wenn der Kompressor anspringt, ansonsten für das Geld Top Gerät."
+      }
+    ]
+  },
+  "3c7d2386": {
+    "productId": "3c7d2386-ebfb-46e2-b55b-7bff7aae838b",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-vq25gz",
+        "betyg": 5,
+        "datum": "2026-10-19",
+        "foton": 0,
+        "text": "plus d un mois vraiment genial"
+      }
+    ]
+  },
+  "a7460243": {
+    "productId": "a7460243-ca87-4928-a858-fa168038d736",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
