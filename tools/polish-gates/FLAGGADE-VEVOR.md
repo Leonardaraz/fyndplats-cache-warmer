@@ -4367,3 +4367,59 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** Alla sju sidor gav HTTP 200. Orddiffen mot planen är 0 på alla sju (421, 464, 433, 456, 423, 400 och 379 ord), alt-texter 36 av 36 och livegrinden 0 avvikelser. Livekollen gav 7 av 7 OK.
 
 **Urvalet.** Sju fristående sidor, alla `visible: false` före skrivningen.
+
+(sg) **Runda vevor-231 (2026-12-16): förvaringshylla, matbärare, hundlucka, e-spårskenor, sammetslinor, bowlingväska, trädgårdsgunga och frostsäker trädgårdspost, åtta egna sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `fddb6d62`, `8e459823`, `97fb291d`, `4631059a`, `6cfba956`, `be824e0a`, `99b82c79` och `47bc28dd`.
+
+**SKU-krockar.** Inga. Alla åtta fick egna SKU:er i `sku.tsv` och skrivningen gav inga slugfel.
+
+**Bilder.** Sex bilder struket på pos 2: `fddb6d62` (AI-vattenstämpel), `8e459823` (person i kafé), `97fb291d` (två personer med soffa), `4631059a` (AI-genererad SUV), `6cfba956` (AI-lobby) och `be824e0a` (person som går med väskan). Dessutom pos 5 på `47bc28dd` (samma foto som pos 3). Sex bilder behölls ändå trots att de är rekvisita, scen, dubblett eller montage, för att nå fem bilder: pos 3 på `fddb6d62` (rekvisita), pos 5 på `8e459823` (samma foto som pos 1, kvitterat i `bilddubblett-ok.txt`), pos 1 på `be824e0a` (montage), pos 2 på `47bc28dd` (gräsmatta) och alla sex på `99b82c79`. Korsparet `47bc28dd:3` och `97fb291d:5` kvitterades i `bilddubblett-ok.txt`. Alla åtta har minst fem bilder kvar, 41 alt-texter.
+
+**Källkonflikter.** Lösta genom det lägre värdet eller genom att utelämna det som källan säger olika om. `fddb6d62`: måtten 74 x 30 x 143 cm och 180 kg per hylla användes, inte 220. `8e459823`: 82 QT användes, 95 QT och 90 liter utelämnades. `97fb291d`: spannet för dörrhöjd utelämnades. `4631059a`: 680,39 kg användes och 750 utelämnades. `99b82c79`: 360 kg användes (rubriken säger 380), träslag och kedjestorlek utelämnades. `47bc28dd`: uppgiften om dricksvatten och NSF utelämnades. `6cfba956`: diameter 32 mm.
+
+**Avvisade kandidater.** `7f76d400` (bilderna 1, 3, 4, 5 och 6 samma foto), `c3271fbb` (person med ben i bilderna och källkonflikt 100 mot 103 kg), `81b8fdce` (pos 2 och 3 med AI-vattenstämpel, bara fyra bilder kvar), `516521a2` och `f6d31512` (`ingen_manual`) och `b65e7e40` (`visible: true`).
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterades med den vanliga motiveringen att verktyget bara läser Aosoms tyska och engelska måttrader.
+
+**Texterna.** Skrevs enligt husregeln från 2026-12-13. Livegrinden gav 0 avvikelser i den publicerade texten på alla åtta. SEO-titeln på `be824e0a` ändrades efter en krock med en annan publicerad sida (`50dd9d95`) till "Rullande bowlingväska för 3 klot med skofack | Fyndplats".
+
+**Recensionerna.** 5 översatta och 0 dolda: `97fb291d` 1, `4631059a` 1, `6cfba956` 1, `99b82c79` 1 och `47bc28dd` 1. Hämtningen var 49730196127 och torrkörningen 49730381327 (avvikelser 0).
+
+**Kategorier.** Planerade (16 av 16 kopplade) i sidornas egna importkategorier: Bil & Garage › Garageinredning (`fddb6d62`) och övriga under Kök & Husgeråd, Husdjur, Verktyg & Maskiner, Företag & Proffs, Sport & Fritid, Trädgård & Utemöbler och Bygg & Renovering. Livekollen visade rätt brödsmula på alla åtta, så `kategori-bort.yml` behövdes inte.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`, körningar 49730212878 till 49730265766) gav stammer=true och `gpsr: manual_ej_last`. Priserna är 729, 2779, 1939, 1499, 219, 1299, 1769 och 869 kr, lagret 145, 140, 109, 109, 147, 110, 106 och 108.
+
+**Skrivning.** Skarp körning 49735367867 skickades 06:30 UTC (efter Aosom-fönstret): text 8 av 8, media 8 av 8, kategorier 16 av 16, SKU 8 av 8 och verifiera 8 av 8, stämplade 8, stämpelfel 0, recensioner 5 översatta. Plan-sha `3d4db26e...`, grenen `polish/runda-vevor-231`.
+
+**Live.** Alla åtta sidor gav HTTP 200. Orddiffen mot planen är 0 på alla åtta (454, 506, 444, 416, 403, 432, 436 och 410 ord), alt-texter 41 av 41 och livegrinden 0 avvikelser. Livekollen gav 8 av 8 OK.
+
+**Urvalet.** Åtta fristående sidor, alla `visible: false` före skrivningen (slutkontroll 06:27 UTC).
+
+(sh) **Runda vevor-232 (2026-12-16): dryckesdispensrar, poolfoder, takräckekorg, duschpanel, förberedelsebord, kantlist, bakspoiler och dispenserset, åtta egna sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `a53f8fda`, `891b2e80`, `d46e614b`, `8687190f`, `840632e2`, `d36eef33`, `31b6038b` och `f06fe927`. Flera av dem har syskon som lämnats för en senare sammanslagning (dispensrarna, takräckekorgarna och kantlisten).
+
+**SKU-krockar.** Inga. Alla åtta fick egna SKU:er och slugarna var lediga (kontrollerade mot rundornas slugfil och mot Wix).
+
+**Bilder.** Fem bilder struket: pos 3 på `a53f8fda` (inbränd överlagring med antal koppar och O-ringsikoner), pos 2 på `891b2e80` (kvinna på flyt), pos 3 på `8687190f` (montage), pos 3 på `31b6038b` (montage med en bilbild) och pos 2 på `f06fe927` (AI-vattenstämpel och person). Pos 3 på `891b2e80` (montage) behölls för att nå fem bilder. Alla åtta har minst fem bilder kvar, 43 alt-texter, och alt-texterna kontrollerades mot kontaktkartorna.
+
+**Källkonflikter.** Lösta genom det lägre värdet eller genom att utelämna det som källan säger olika om. `d46e614b`: kapaciteten 112 användes (113 och 113,4 utelämnades) och måtten togs ur specifikationen. `8687190f`: slangen 133 cm mot 1,5 m. `840632e2`: höjd 864 mm och NSF utelämnades. `31b6038b`: vikt 2,42 kg.
+
+**Avvisade kandidater.** `ee270ae8` (plattform: människor, nästan-dubbletter och källkonflikt 360 mot 400 kg), `41f1d87f` (dörrlås: pos 1 och 5, 4 och 6 identiska), `e7caf959` (bumperkula: bilderna 1 till 6 identiska), `9c649f27` (förvirrade kapaciteter och märkesnamn), `e76034e3` (poolsystem med biocidpåståenden), `6f411b65` (motstridiga laster), `5780f7d1` (reserv, pos 2 AI med person), `4a721242` (syskon), `f673f751` och `45f539dd` (`ingen_manual`) samt `8e4a59a3` (`visible: true`).
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterades med den vanliga motiveringen att verktyget bara läser Aosoms tyska och engelska måttrader.
+
+**Texterna.** Skrevs enligt husregeln från 2026-12-13. Livegrinden gav 0 avvikelser i den publicerade texten på alla åtta. SEO-titeln på `d36eef33` ändrades efter en krock med `43b9ef66` till "Sex svarta kantlister i galvaniserat stål | Fyndplats". Den första torrkörningen 49733822648 föll på den krocken och den andra, 49734322138, gick igenom.
+
+**Recensionerna.** 4 översatta och 1 dold: `a53f8fda` 1 (översatt från franska), `d46e614b` 1 och `d36eef33` 2 översatta. `gen-5hqbtd` på `d36eef33` dolde vi som obegriplig. Hämtningen var 49733523310 och torrkörningen 49733702694 (avvikelser 0).
+
+**Kategorier.** Planerade (16 av 16 kopplade): Sport & Fritid › Camping & kylboxar (`a53f8fda`, `f06fe927`), Trädgård & Utemöbler › Pool & spa (`891b2e80`), Bil & Garage › Takräcken & lastbärare (`d46e614b`), Bygg & Renovering › Badrumsrenovering (`8687190f`), Företag & Proffs › Storkök & restaurang (`840632e2`), Trädgård & Utemöbler › Trädgårdsanläggning & konstgräs (`d36eef33`) och Bil & Garage › Biltillbehör (`31b6038b`). Livekollen visade rätt brödsmula på alla åtta, så `kategori-bort.yml` behövdes inte.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`, körningar 49733549644 till 49733608108) gav stammer=true och `gpsr: manual_ej_last`. Priserna är 1319, 1949, 2969, 1659, 5159, 519, 619 och 849 kr, lagret 159, 162, 153, 160, 159, 157, 136 och 278.
+
+**Skrivning.** Skarp körning 49736104327 skickades 06:34 UTC: text 8 av 8, media 8 av 8, kategorier 16 av 16, SKU 8 av 8 och verifiera 8 av 8, stämplade 8, stämpelfel 0, recensioner 4 översatta och 1 dold. Plan-sha `b83d4395...`, grenen `polish/runda-vevor-232`.
+
+**Live.** Alla åtta sidor gav HTTP 200. Orddiffen mot planen är 0 på alla åtta (422, 365, 417, 428, 372, 393, 349 och 443 ord), alt-texter 43 av 43 och livegrinden 0 avvikelser. Livekollen gav 8 av 8 OK.
+
+**Urvalet.** Åtta fristående sidor, alla `visible: false` före skrivningen (slutkontroll 06:19 UTC).
