@@ -4451,3 +4451,31 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** Alla åtta sidor gav HTTP 200. Orddiffen mot planen är 0 på alla åtta (362, 336, 406, 460, 436, 337, 400 och 398 ord), alt-texter 44 av 44 och livegrinden 0 avvikelser. Livekollen gav 8 av 8 OK.
 
 **Urvalet.** Åtta fristående sidor, alla `visible: false` före skrivningen.
+
+(sj) **Runda vevor-234 (2026-12-16): trapprack, dragkrok, garageportsöppnare, arbetsbord, mjukglassmaskin, frekvensomriktare, aluminiumprofiler och bandförslutare, åtta egna sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `a53a04ee`, `a5402df1`, `772391ca`, `be510cc7`, `a5661f00`, `d892bbb6`, `7dfa5c5c` och `8a1e1654`. Bandförslutaren `8a1e1654` har ett syskon (`de44343b`) som lämnats för en senare sammanslagning.
+
+**SKU-krockar.** Inga. Alla åtta fick egna SKU:er och slugarna var lediga.
+
+**Bilder.** Fyra bilder struket: pos 2 på `a53a04ee` (AI-person och vattenmärke), pos 2 på `772391ca` (AI-genererad garagescen med vattenmärke), pos 3 på `a5661f00` (montage med hand som håller en strut) och pos 2 på `7dfa5c5c` (AI-genererad bokhylla med leksaker). Övriga fyra sidor behöll alla sex. Alla åtta har minst fem bilder kvar, 44 alt-texter, och alt-texterna kontrollerades mot kontaktkartorna. `7dfa5c5c` bär ett kvitterat bildpar (pos 1 och 3) via `OK_ALL`.
+
+**Källkonflikter.** Lösta genom det lägre värdet eller genom att utelämna det som källan säger olika om. `a53a04ee`: 113 kg användes (113,4 utelämnades) och titelns 1005 mm mot 100 cm. `a5402df1`: traktormärkena utelämnades. `d892bbb6`: modellnumret, hisskommentaren och jämförelsen med 80 grader Celsius utelämnades, och källan anger både 8 och 16 segment. `be510cc7`: specraden "Vikt" är fraktvikt och skrevs som "Fraktvikt". `a5661f00`: enheterna rättades mot specen. `8a1e1654`: "Väskhöjd" lästes som påshöjd.
+
+**Avvisade kandidater.** Genomlysta men inte valda (reserver): `fb09f089`, `662ef2b1`, `e95a7e36`, `62a81509`, `65aa970d` och `4d73719d`.
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterades med den vanliga motiveringen att verktyget bara läser Aosoms tyska och engelska måttrader. Grindarna gav två fynd på `be510cc7` före skrivningen (FRAKTVIKT och en SEO-titel på 61 tecken), båda rättade.
+
+**Texterna.** Skrevs enligt husregeln från 2026-12-13. Livegrinden gav 0 avvikelser i den publicerade texten på alla åtta.
+
+**Recensionerna.** 5 översatta och inga dolda: `a5402df1` 1 (gen-98z5c2), `be510cc7` 1 (gen-1fb4zu), `d892bbb6` 2 (gen-uinhfc och gen-1ud91y3) och `8a1e1654` 1 (gen-px8h5f). Hämtningen var 49740656345 och torrkörningen 49740889642 (avvikelser 0).
+
+**Kategorier.** Planerade (16 av 16 kopplade) i sidornas egna importkategorier. Livekollen visade rätt brödsmula på alla åtta (Bygg & Renovering, Bil & Garage, Företag & Proffs, Kök & Husgeråd och Verktyg & Maskiner), så `kategori-bort.yml` behövdes inte.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`, körningar 49740672307 till 49740737980) gav stammer=true och `gpsr: manual_ej_last`. Priserna är 379, 929, 1879, 1749, 13169, 1269, 2529 och 2239 kr, lagret 137, 121, 186, 121, 129, 135, 122 och 183.
+
+**Skrivning.** Torrkörning 49741096367. Skarp körning 49741721173 skickades 07:13 UTC (efter Aosom-fönstret): text 8 av 8, media 8 av 8, kategorier 16 av 16, SKU 8 av 8 och verifiera 8 av 8, stämplade 8, stämpelfel 0, recensioner 5 översatta. Plan-sha `c70efcad...`, grenen `polish/runda-vevor-234`.
+
+**Live.** Alla åtta sidor gav HTTP 200. Orddiffen mot planen är 0 på alla åtta (343, 350, 316, 382, 435, 482, 318 och 401 ord), alt-texter 44 av 44 och livegrinden 0 avvikelser. Livekollen gav 8 av 8 OK.
+
+**Urvalet.** Åtta fristående sidor, alla `visible: false` före skrivningen.
