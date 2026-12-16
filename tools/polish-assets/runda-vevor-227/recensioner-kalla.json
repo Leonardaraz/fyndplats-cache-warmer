@@ -1,0 +1,82 @@
+{
+  "6d48b198": {
+    "productId": "6d48b198-6314-4f97-a928-23bd0a6ee564",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "7f8f4bcd": {
+    "productId": "7f8f4bcd-7fb7-469c-a8b2-acd5afdb881c",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "529a679e": {
+    "productId": "529a679e-f535-424c-9b39-4c479b1c2d1b",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "4f0b48f8": {
+    "productId": "4f0b48f8-b05d-4060-a96d-da7f9e27ec67",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "4ce89684": {
+    "productId": "4ce89684-8969-48ce-87c0-49c9384487cb",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-msnyzv",
+        "betyg": 4,
+        "datum": "2026-10-01",
+        "foton": 0,
+        "text": "es el segundo que pedimos, es genial lo usamos en la nautica para mover cunas de barcos en el taller. calidad precio aconsejable. espero que sea duradero en el tiempo!"
+      }
+    ]
+  },
+  "b671e472": {
+    "productId": "b671e472-ef28-4d70-b003-0d834f7084e6",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "fdbce9fd": {
+    "productId": "fdbce9fd-6969-40a8-bc63-ec3e0361bbd3",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "746e5eeb": {
+    "productId": "746e5eeb-e184-41c8-9fc7-806380a1a8e1",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
