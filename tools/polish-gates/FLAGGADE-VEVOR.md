@@ -4535,3 +4535,31 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** Alla åtta sidor gav HTTP 200. Orddiffen mot planen är 0 på alla åtta (418, 385, 393, 367, 399, 418, 403 och 412 ord), alt-texter 44 av 44 och livegrinden 0 avvikelser. Livekollen gav 8 av 8 OK.
 
 **Urvalet.** Åtta fristående sidor, alla `visible: false` före skrivningen.
+
+(sm) **Runda vevor-237 (2026-12-16): induktionshäll, soft shackle, stålkantlist, fotbollsbänk, vattentank för takräcke, garageportsöppnare, garageportsfjädrar och takräckekorg, åtta egna sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `bb1475c8`, `a5baf713`, `90a6bc0b`, `b68753e9`, `ad88e171`, `f3e5b1a2`, `b044b736` och `8af16726`. Garageportsöppnaren `f3e5b1a2` har syskon (`b7d17ec1` och `ff90a31d`), kantlisten `90a6bc0b` och takräckekorgen `8af16726` har släktingar bland övriga kantlister och takräckekorgar. Alla lämnades för en senare sammanslagning.
+
+**SKU-krockar.** Inga. Alla åtta fick egna SKU:er. Grindarna fällde först slugen och SKU:n för `b044b736` för artikelnummerformen (`par-889`), så slugen byttes till `garageportsfjadrar-torsion-par`.
+
+**Bilder.** Fyra bilder struket, alla pos 2: `b68753e9` (iscensatt scen med familj och barn), `ad88e171` (kvinna i baddräkt), `f3e5b1a2` (AI-genererad garageinteriör med AI-vattenstämpel) och `8af16726` (bil med bilmärke och bergsbakgrund). Övriga fyra sidor behöll alla sex bilder. Alla åtta har minst fem bilder kvar, 44 alt-texter, och alt-texterna kontrollerades mot kontaktkartorna. Bilddubblettgrinden gav 0 fynd.
+
+**Källkonflikter.** Lösta genom det lägre värdet eller genom att utelämna det som källan säger olika om. `b68753e9`: måttet anges bara i millimeter (källan har även ett tumvärde som inte stämmer med det). `8af16726`: 90 kg användes (90,72 kg utelämnades). `ad88e171`: källan beskriver temperaturetiketten på två sätt, så texten säger bara att tanken har en lättläst temperaturdekal. `90a6bc0b`: vikten 8,55 kg skrevs som Fraktvikt enligt grinden.
+
+**Avvisade kandidater.** Genomlysta men inte valda: `c8116f1d` (människor på bild 2 och 3), `adcc3cfa` (AI-vattenstämpel och 2 PACK-bricka), `98a72f06` (annoterade diagram), `da4f230e` (kompositbilder med människor) och `b2b135e1` (människor på bild 2 och YOUR LOGO på bild 3). `fd60b852`, `dcbd3477`, `6d672c0e`, `6779abce`, `b9927150` och `fcd63719` var redan publicerade, `70b5e4c8`, `d84f4139`, `cf5de76a` och `b0a94e9a` saknade manual och `36bb4e3a` och `f4b06d2d` hade för lågt lager.
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterades med den vanliga motiveringen att verktyget bara läser Aosoms tyska och engelska måttrader. Rundans filer kontrollerades med grep efter modellnummer före incheckningen.
+
+**Texterna.** Skrevs enligt husregeln från 2026-12-13. Grindarna gav fynd på fraktvikten (`90a6bc0b`) och på slugens form (`b044b736`), och ordet utan i en mening för `bb1475c8` byttes, allt före skrivningen. `ad88e171` och `b044b736` har produktsäkerhetsrader ur källan.
+
+**Recensionerna.** 1 översatt och 2 dolda. Översatt: `ad88e171` gen-1glabxn. Dolda: `90a6bc0b` gen-r62kn8 (rekommenderar att köpa fler klämmor hos annan leverantör) och `f3e5b1a2` gen-1wifldb (kritik av att gamla trådbundna knappar inte går att ansluta). Övriga recensioner var redan dolda i förväg: `bb1475c8` 6, `a5baf713` 5, `90a6bc0b` 4, `b68753e9` 1, `ad88e171` 4, `b044b736` 4 och `8af16726` 6. Hämtningen var 49753288295 och torrkörningen 49753524311 (avvikelser 0).
+
+**Kategorier.** Planerade (16 av 16 kopplade) i sidornas egna importkategorier. Livekollen visade rätt brödsmula, se Live.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`, körningar 49753248609 till 49753283039) gav stammer=true och `gpsr: manual_ej_last`. Priserna är 1969, 319, 539, 1459, 3849, 1999, 1039 och 1529 kr, lagret 89, 158, 144, 104, 201, 203, 118 och 115. Wix-kontrollen före skrivningen gav samma kontrollsumma som lokalt på alla åtta, alla `visible: false`, en variant och sex bilder.
+
+**Skrivning.** Torrkörning 49753909845. Skarp körning 49754398373 skickades 08:33 UTC (utanför Aosom- och VEVOR-fönstren): text 8 av 8, media 8 av 8, kategorier 16 av 16, SKU 8 av 8 och verifiera 8 av 8, stämplade 8, stämpelfel 0, recensioner 1 översatt och 2 dolda. Plan-sha `2c878a76...`, grenen `polish/runda-vevor-237`.
+
+**Live.** Sidan `b68753e9` gav HTTP 200, ord=423 diff=0 och livegrinden REN (brödsmula Sport & Fritid, pris 1459). I den vanliga livehämtningen fick de övriga sju HTTP 403 från Vercels säkerhetskontroll mot serverns IP, och blockeringen låg kvar över 20 minuter efter svepet. De sju kontrollerades därför i Chrome i stället: HTTP 200, SEO-titel och metabeskrivning lika med planen, pris och brödsmula rätta (Kök & Husgeråd, Bil & Garage och Trädgård & Utemöbler), alla 39 alt-texter på plats och varje stycke och listrad i planen återfunnen på sidan. Det som inte återfanns var bara flikrubrikerna (och Produktsäkerhet på `ad88e171` och `b044b736`), som butiken visar som summary och inte som h2. Ingen orddiff mot planen gjordes för de sju, så kontrollen är stycke för stycke och inte ord för ord. Livekollen behövde ingen kategori-bort.
+
+**Urvalet.** Åtta fristående sidor, alla `visible: false` före skrivningen.
