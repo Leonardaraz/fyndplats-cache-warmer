@@ -1,0 +1,113 @@
+{
+  "a53a04ee": {
+    "productId": "a53a04ee-f879-41ca-8543-8ed341cc5b3e",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "a5402df1": {
+    "productId": "a5402df1-c357-4ea4-905d-e24105d59fc9",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-98z5c2",
+        "betyg": 5,
+        "datum": "2026-10-03",
+        "foton": 0,
+        "text": "Works great have no issues pulls a trailer behind my tractor with no issues"
+      }
+    ]
+  },
+  "772391ca": {
+    "productId": "772391ca-1cd6-47c6-857a-0b376e03bb10",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "be510cc7": {
+    "productId": "be510cc7-7e32-4142-983f-c6984688d06a",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1fb4zu",
+        "betyg": 5,
+        "datum": "2026-09-08",
+        "foton": 0,
+        "text": "It is a nice piece of furniture in my kitchen. Sturdy and easy to use & clean"
+      }
+    ]
+  },
+  "a5661f00": {
+    "productId": "a5661f00-61db-4964-9e17-a9fe9e482905",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "d892bbb6": {
+    "productId": "d892bbb6-b097-4a99-b0b4-840b2c0d1b4f",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-uinhfc",
+        "betyg": 5,
+        "datum": "2026-10-19",
+        "foton": 0,
+        "text": "Muy bueno, realmente cumple con creces lo que vale."
+      },
+      {
+        "id": "gen-1ud91y3",
+        "betyg": 5,
+        "datum": "2026-10-16",
+        "foton": 0,
+        "text": "I bought this single phase in to three phase out to my motor for my lathe and works great."
+      }
+    ]
+  },
+  "7dfa5c5c": {
+    "productId": "7dfa5c5c-cdfa-49ce-97ab-6d494d91b8c7",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "8a1e1654": {
+    "productId": "8a1e1654-4b64-4493-9f49-fa851c7e3696",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": [
+      {
+        "id": "gen-px8h5f",
+        "betyg": 5,
+        "datum": "2026-03-16",
+        "foton": 0,
+        "text": "Deze eenvoudige machine werkt goed en doet het zoals aangegeven. Compact geleverd en makkelijk te installeren. Echt een aanrader, goed prijs-kwaliteit verhouding."
+      }
+    ]
+  }
+}
