@@ -1,0 +1,6 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+51af17d9 två två rullar syns på produktfotot (position 1)
+70e49add tre varje hjulenhet har tre hjul på produktfotot (position 4)
+70e49add fyra fyra hjulenheter syns på produktfotot (position 4)
+8eaa31c8 två två insexnycklar syns på produktfotot (position 3)
