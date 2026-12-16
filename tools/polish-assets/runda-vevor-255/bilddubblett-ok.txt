@@ -1,1 +1,3 @@
 # kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+11006beb 3 4 samma stabilisator på orange stege men olika vinkel, och bild 3 har dessutom en infälld bild av en fristående stabilisator
+0007dc88 5 6 olika sidor av stolpen, bild 5 visar den släta sidan och bild 6 spåret med öppningen för glaset
