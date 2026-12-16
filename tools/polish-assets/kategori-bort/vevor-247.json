@@ -1,0 +1,28 @@
+{
+  "namn": "vevor-247",
+  "rader": [
+    {
+      "kort": "37a5e762",
+      "pid": "37a5e762-b426-414f-9009-f3a251346a4d",
+      "bort": [
+        "Bil & Garage > Bildelar"
+      ],
+      "behall": [
+        "Bil & Garage",
+        "Bil & Garage > Bilverktyg"
+      ]
+    },
+    {
+      "kort": "d2790588",
+      "pid": "d2790588-e318-459a-8f6c-2303395abf67",
+      "bort": [
+        "Verktyg & Maskiner > Lyft & transport",
+        "Verktyg & Maskiner"
+      ],
+      "behall": [
+        "Företag & Proffs",
+        "Företag & Proffs > Butik, evenemang & trafik"
+      ]
+    }
+  ]
+}
