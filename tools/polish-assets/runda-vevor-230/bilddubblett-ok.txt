@@ -1,0 +1,4 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+ae504def 1 4 position 4 visar bågarna snett från sidan med fötterna framåt, position 1 rakt framifrån
+ae504def 4 5 position 4 visar bågarna snett från sidan med fötterna framåt, position 5 rakt framifrån
+ae504def 1 5 samma foto, behålls för att nå fem bilder per produkt (Leonard 2026-10-07) sedan scenbilden på position 2 strukits
