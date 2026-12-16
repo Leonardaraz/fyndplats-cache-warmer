@@ -1,0 +1,2 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+faf50357 3 4 position 3 visar lådorna fyllda med tallrikar, burkar och flaskor och position 4 visar samma lådor tomma, så bilderna visar olika innehåll
