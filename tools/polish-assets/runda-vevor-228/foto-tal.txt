@@ -1,0 +1,5 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+a5e5461b 5 klämmor utlagda på bild 1
+e2e5d8d3 2 fjädrar syns i mitten av plattan på bild 1
+e46808d5 2 två stolpar syns på bild 4 och 5
