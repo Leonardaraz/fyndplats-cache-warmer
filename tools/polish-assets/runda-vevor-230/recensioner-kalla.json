@@ -1,162 +1,153 @@
 {
-  "5008e6e3": {
-    "productId": "5008e6e3-882b-4e95-9275-e1033d0ab95c",
-    "synliga": 0,
-    "dolda": 0,
-    "kundVantar": 0,
-    "annanArtikel": 0,
-    "okandArtikel": 0,
-    "attBesluta": []
-  },
-  "b36ca2b2": {
-    "productId": "b36ca2b2-e24a-4026-9de3-c05ded51a4b1",
-    "synliga": 0,
-    "dolda": 0,
-    "kundVantar": 0,
-    "annanArtikel": 0,
-    "okandArtikel": 0,
-    "attBesluta": [
-      {
-        "id": "gen-17h202",
-        "betyg": 5,
-        "datum": "2026-10-03",
-        "foton": 0,
-        "text": "Purchased in spring and love it! Makes my chores much easier. Handles well and maneuvers in tight spaces. Would definitely recommend"
-      }
-    ]
-  },
-  "ae504def": {
-    "productId": "ae504def-3b8c-47e6-95f4-e4d70cdbea88",
-    "synliga": 0,
-    "dolda": 0,
-    "kundVantar": 0,
-    "annanArtikel": 0,
-    "okandArtikel": 0,
-    "attBesluta": []
-  },
-  "516a8326": {
-    "productId": "516a8326-e0d0-4f62-b1d3-e9a06154b406",
-    "synliga": 0,
-    "dolda": 2,
-    "kundVantar": 0,
-    "annanArtikel": 0,
-    "okandArtikel": 4,
-    "attBesluta": [
-      {
-        "id": "gen-1lo74l",
-        "betyg": 5,
-        "datum": "2026-10-01",
-        "foton": 1,
-        "text": "Lätt att montera, stabil men ändå lätt. Perfekt till min pizzaugn!"
-      }
-    ]
-  },
-  "a40ef159": {
-    "productId": "a40ef159-21b2-42d6-900f-9c5a7e8b53f0",
-    "synliga": 0,
-    "dolda": 0,
-    "kundVantar": 0,
-    "annanArtikel": 0,
-    "okandArtikel": 0,
-    "attBesluta": [
-      {
-        "id": "gen-6bzqa2",
-        "betyg": 5,
-        "datum": "2026-10-30",
-        "foton": 0,
-        "text": "Bought a few months ago. Odor straight out of the box is strong, but this is fine if your use for it is outside. Pleasantly surprised! All panels are already built, simple screw installation needed (screws included). The only part that I wish was better was the hinging lid, it is on the heavier side and there's nothing but your hand holding it up to stop it from slamming shut. It hasn't, because I hold it open, but only thing that could be upgraded. Easy to clean. One of the tomcats sprayed inside. I sprayed the walls with pet odor eliminator and wiped and smelled it no more. Would buy again for outside use!"
-      },
-      {
-        "id": "gen-1sq4fnx",
-        "betyg": 5,
-        "datum": "2026-10-30",
-        "foton": 1,
-        "text": "I bought this to keep the stray cats warm this winter. Easy to put together. The only problem with this shelter is I could have sworn that it had 2 entrances/exits, but it only has one. It seems to be sturdy. I have it on a skid with cardboard on top so hopefully I won't have to make alot of adjustments."
-      },
-      {
-        "id": "gen-v9qvpj",
-        "betyg": 5,
-        "datum": "2026-10-21",
-        "foton": 0,
-        "text": "Ottimo prodotto, molto semplice da assemblare ci sono 8 viti e 2 bulloni, i materiali sono molto buoni e credo che durerà anni, anche all'aperto. Qualità costruttiva alta, leggero, molto ben isolato ed avendo le gambe il piano rimane sopraelevato rispetto al pavimento quindi l'aria è meno fredda. Consigliatissimo"
-      },
-      {
-        "id": "gen-1r2saum",
-        "betyg": 5,
-        "datum": "2026-09-30",
-        "foton": 0,
-        "text": "Happy with this cat house. Nice that the insulation is sandwiched between wood panels. Super easy to assemble, only took me about 15 minutes, would have been less if I had an extra pair of hands to help hold while getting first screws in. Sturdy enough for what it is. Really thinking about purchasing another one for more of our barn cats."
-      }
-    ]
-  },
-  "f139b293": {
-    "productId": "f139b293-5c13-4416-8e42-d6e1228b8008",
-    "synliga": 0,
-    "dolda": 0,
-    "kundVantar": 0,
-    "annanArtikel": 0,
-    "okandArtikel": 0,
-    "attBesluta": [
-      {
-        "id": "gen-find5y",
-        "betyg": 5,
-        "datum": "2026-06-16",
-        "foton": 0,
-        "text": "This does a great job on our equipment lot picking up 30 years worth of bolts and nuts that have been dropped."
-      },
-      {
-        "id": "gen-rlv165",
-        "betyg": 5,
-        "datum": "2026-04-30",
-        "foton": 0,
-        "text": "Great product works well. It would super handy to have a short length of chain/cable with a hook to attach to tractor loader bucket. But other that really like using this."
-      },
-      {
-        "id": "gen-3jprmo",
-        "betyg": 5,
-        "datum": "2026-03-15",
-        "foton": 0,
-        "text": "Works great for picking up nails and small metal objects from my yard"
-      },
-      {
-        "id": "gen-i24fs",
-        "betyg": 5,
-        "datum": "2025-10-04",
-        "foton": 0,
-        "text": "Everything works as advertised. Very happy with the quality and function of the product. Is very easy to operate and has a very strong magnet."
-      },
-      {
-        "id": "gen-rgywar",
-        "betyg": 4,
-        "datum": "2026-05-08",
-        "foton": 0,
-        "text": "The magnet just isn't strong enough you have to have it almost on the ground but it does work and is very Nice quality."
-      },
-      {
-        "id": "gen-160n2ex",
-        "betyg": 4,
-        "datum": "2026-03-09",
-        "foton": 0,
-        "text": "I really needed this badly, and it actually picks up well. I actually added wheels to each side so it stayed about 2 inches off the ground, worked EVEN BETTER. I'm glad the sides were full metal and easy to remove. Easy bar in the center to drop all the debris. I am impressed by this sweep. I'm glad I bought it."
-      }
-    ]
-  },
-  "9ff53989": {
-    "productId": "9ff53989-b891-4381-b244-1c30577faf74",
-    "synliga": 0,
-    "dolda": 0,
-    "kundVantar": 0,
-    "annanArtikel": 0,
-    "okandArtikel": 0,
-    "attBesluta": []
-  },
-  "f13e4ec7": {
-    "productId": "f13e4ec7-cc41-4773-bc10-bd2f172e3a43",
-    "synliga": 0,
-    "dolda": 0,
-    "kundVantar": 0,
-    "annanArtikel": 0,
-    "okandArtikel": 0,
-    "attBesluta": []
-  }
+ "5008e6e3": {
+  "productId": "5008e6e3-882b-4e95-9275-e1033d0ab95c",
+  "synliga": 0,
+  "dolda": 0,
+  "kundVantar": 0,
+  "annanArtikel": 0,
+  "okandArtikel": 0,
+  "attBesluta": []
+ },
+ "b36ca2b2": {
+  "productId": "b36ca2b2-e24a-4026-9de3-c05ded51a4b1",
+  "synliga": 0,
+  "dolda": 0,
+  "kundVantar": 0,
+  "annanArtikel": 0,
+  "okandArtikel": 0,
+  "attBesluta": [
+   {
+    "id": "gen-17h202",
+    "betyg": 5,
+    "datum": "2026-10-03",
+    "foton": 0,
+    "text": "Purchased in spring and love it! Makes my chores much easier. Handles well and maneuvers in tight spaces. Would definitely recommend"
+   }
+  ]
+ },
+ "ae504def": {
+  "productId": "ae504def-3b8c-47e6-95f4-e4d70cdbea88",
+  "synliga": 0,
+  "dolda": 0,
+  "kundVantar": 0,
+  "annanArtikel": 0,
+  "okandArtikel": 0,
+  "attBesluta": []
+ },
+ "516a8326": {
+  "productId": "516a8326-e0d0-4f62-b1d3-e9a06154b406",
+  "synliga": 0,
+  "dolda": 2,
+  "kundVantar": 0,
+  "annanArtikel": 0,
+  "okandArtikel": 4,
+  "attBesluta": [
+   {
+    "id": "gen-1lo74l",
+    "betyg": 5,
+    "datum": "2026-10-01",
+    "foton": 1,
+    "text": "Lätt att montera, stabil men ändå lätt. Perfekt till min pizzaugn!"
+   }
+  ]
+ },
+ "a40ef159": {
+  "productId": "a40ef159-21b2-42d6-900f-9c5a7e8b53f0",
+  "synliga": 0,
+  "dolda": 0,
+  "kundVantar": 0,
+  "annanArtikel": 0,
+  "okandArtikel": 0,
+  "attBesluta": [
+   {
+    "id": "gen-6bzqa2",
+    "betyg": 5,
+    "datum": "2026-10-30",
+    "foton": 0,
+    "text": "Bought a few months ago. Odor straight out of the box is strong, but this is fine if your use for it is outside. Pleasantly surprised! All panels are already built, simple screw installation needed (screws included). The only part that I wish was better was the hinging lid, it is on the heavier side and there's nothing but your hand holding it up to stop it from slamming shut. It hasn't, because I hold it open, but only thing that could be upgraded. Easy to clean. One of the tomcats sprayed inside. I sprayed the walls with pet odor eliminator and wiped and smelled it no more. Would buy again for outside use!"
+   },
+   {
+    "id": "gen-1sq4fnx",
+    "betyg": 5,
+    "datum": "2026-10-30",
+    "foton": 1,
+    "text": "I bought this to keep the stray cats warm this winter. Easy to put together. The only problem with this shelter is I could have sworn that it had 2 entrances/exits, but it only has one. It seems to be sturdy. I have it on a skid with cardboard on top so hopefully I won't have to make alot of adjustments."
+   },
+   {
+    "id": "gen-v9qvpj",
+    "betyg": 5,
+    "datum": "2026-10-21",
+    "foton": 0,
+    "text": "Ottimo prodotto, molto semplice da assemblare ci sono 8 viti e 2 bulloni, i materiali sono molto buoni e credo che durerà anni, anche all'aperto. Qualità costruttiva alta, leggero, molto ben isolato ed avendo le gambe il piano rimane sopraelevato rispetto al pavimento quindi l'aria è meno fredda. Consigliatissimo"
+   },
+   {
+    "id": "gen-1r2saum",
+    "betyg": 5,
+    "datum": "2026-09-30",
+    "foton": 0,
+    "text": "Happy with this cat house. Nice that the insulation is sandwiched between wood panels. Super easy to assemble, only took me about 15 minutes, would have been less if I had an extra pair of hands to help hold while getting first screws in. Sturdy enough for what it is. Really thinking about purchasing another one for more of our barn cats."
+   }
+  ]
+ },
+ "f139b293": {
+  "productId": "f139b293-5c13-4416-8e42-d6e1228b8008",
+  "synliga": 0,
+  "dolda": 0,
+  "kundVantar": 0,
+  "annanArtikel": 0,
+  "okandArtikel": 0,
+  "attBesluta": [
+   {
+    "id": "gen-find5y",
+    "betyg": 5,
+    "datum": "2026-06-16",
+    "foton": 0,
+    "text": "This does a great job on our equipment lot picking up 30 years worth of bolts and nuts that have been dropped."
+   },
+   {
+    "id": "gen-rlv165",
+    "betyg": 5,
+    "datum": "2026-04-30",
+    "foton": 0,
+    "text": "Great product works well. It would super handy to have a short length of chain/cable with a hook to attach to tractor loader bucket. But other that really like using this."
+   },
+   {
+    "id": "gen-3jprmo",
+    "betyg": 5,
+    "datum": "2026-03-15",
+    "foton": 0,
+    "text": "Works great for picking up nails and small metal objects from my yard"
+   },
+   {
+    "id": "gen-i24fs",
+    "betyg": 5,
+    "datum": "2025-10-04",
+    "foton": 0,
+    "text": "Everything works as advertised. Very happy with the quality and function of the product. Is very easy to operate and has a very strong magnet."
+   },
+   {
+    "id": "gen-rgywar",
+    "betyg": 4,
+    "datum": "2026-05-08",
+    "foton": 0,
+    "text": "The magnet just isn't strong enough you have to have it almost on the ground but it does work and is very Nice quality."
+   },
+   {
+    "id": "gen-160n2ex",
+    "betyg": 4,
+    "datum": "2026-03-09",
+    "foton": 0,
+    "text": "I really needed this badly, and it actually picks up well. I actually added wheels to each side so it stayed about 2 inches off the ground, worked EVEN BETTER. I'm glad the sides were full metal and easy to remove. Easy bar in the center to drop all the debris. I am impressed by this sweep. I'm glad I bought it."
+   }
+  ]
+ },
+ "9ff53989": {
+  "productId": "9ff53989-b891-4381-b244-1c30577faf74",
+  "synliga": 0,
+  "dolda": 0,
+  "kundVantar": 0,
+  "annanArtikel": 0,
+  "okandArtikel": 0,
+  "attBesluta": []
+ }
 }
