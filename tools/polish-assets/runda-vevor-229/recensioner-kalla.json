@@ -1,0 +1,141 @@
+{
+  "71502150": {
+    "productId": "71502150-0bed-472c-aa23-87d14b41808c",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "efc6dba8": {
+    "productId": "efc6dba8-3850-4bd5-be90-567c5cd966e5",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "7830420f": {
+    "productId": "7830420f-3127-4b1c-a579-42549dc82662",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-i28vfd",
+        "betyg": 5,
+        "datum": "2026-10-10",
+        "foton": 0,
+        "text": "Hasta el momento funcionando correctamente. Sin complicaciones en la compra y entrega."
+      }
+    ]
+  },
+  "915626ef": {
+    "productId": "915626ef-9021-4054-88bb-bea324db1f78",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-8ro9h5",
+        "betyg": 5,
+        "datum": "2026-09-15",
+        "foton": 1,
+        "text": "sturdy, easy to install and good quality. Recommended."
+      },
+      {
+        "id": "gen-xsf2ij",
+        "betyg": 4,
+        "datum": "2026-09-16",
+        "foton": 0,
+        "text": "Fanno benissimo il loro lavoro, solo che pesano un pò"
+      },
+      {
+        "id": "gen-ocsv1d",
+        "betyg": 4,
+        "datum": "2026-08-09",
+        "foton": 0,
+        "text": "Adapté à mes attentes, rapport qualité/prix top. Attention pas de clips pour démontage facile. Elles sont fixes."
+      }
+    ]
+  },
+  "3b694d9e": {
+    "productId": "3b694d9e-f4b8-459b-bb66-cb1632e3a2dd",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "6fb78daf": {
+    "productId": "6fb78daf-3ed3-4fdd-8e1d-ad0793bc8f08",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1sssn2t",
+        "betyg": 5,
+        "datum": "2026-08-26",
+        "foton": 3,
+        "text": "Muy buen producto, llevo unos días usándolo y la verdad es que está muy bien, se ve resistente y de buena calidad"
+      },
+      {
+        "id": "gen-qg5kmd",
+        "betyg": 4,
+        "datum": "2026-08-14",
+        "foton": 1,
+        "text": "Its a decent sim chair for the price. Certain parts move when you would rather them be solid like the steering wheel mount isn't as stable and adjustable as you may want. I still enjoy it."
+      }
+    ]
+  },
+  "e9eaa1ec": {
+    "productId": "e9eaa1ec-502f-4dad-ab93-ec17304f34eb",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "f5a75fef": {
+    "productId": "f5a75fef-b109-483c-8c92-1e44fda42ba7",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-8d7kaz",
+        "betyg": 5,
+        "datum": "2026-10-27",
+        "foton": 1,
+        "text": "It worked great around our property. It can be a pain trying to roll out the fence, but two people can manage it at the end. It’s worth a little bit of effort it takes."
+      },
+      {
+        "id": "gen-prz0sq",
+        "betyg": 5,
+        "datum": "2026-08-01",
+        "foton": 0,
+        "text": "Does the job and much cheaper than any fence available locally. The included zip ties aren't worth a damn but the fence is good. Just to clarify, it is 24\" tall and 100' per box. Will buy more."
+      },
+      {
+        "id": "gen-168yohu",
+        "betyg": 5,
+        "datum": "2023-06-19",
+        "foton": 0,
+        "text": "The connection stays stable even over long distances, no interruptions at all. Totally satisfied with this feature."
+      }
+    ]
+  }
+}
