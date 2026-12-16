@@ -1,0 +1,4 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+3e3ca071 4,8 avläst på typskylten på magasinet (lägsta arbetstryck i bar)
+3e3ca071 8,3 avläst på typskylten på magasinet (högsta arbetstryck i bar)
