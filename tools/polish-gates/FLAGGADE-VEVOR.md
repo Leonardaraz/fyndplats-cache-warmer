@@ -5268,7 +5268,7 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 
 **SKU-krockar.** Inga. SKU skrivna 8 av 8. Inga artikel- eller modellnummer i sidtext, spec, alt-text, SKU, slug eller rundans filer.
 
-**Bilder.** Struket enligt `bilder-bort.tsv`: `00421247` position 2 (en person och en traktor), `048198ed` position 2 (en person), `07912177` position 3 (samma bild från samma vinkel som position 1) och `0dc6191b` position 2 (ett fordon med synligt märke). Övriga fyra behöll alla sex. 44 bilder, 0 fynd i bilddubblettgrinden. Alt-texterna är 43 av 43.
+**Bilder.** Struket enligt `bilder-bort.tsv`: `00421247` position 2 (en person och en traktor), `048198ed` position 2 (en person), `07912177` position 3 (samma bild från samma vinkel som position 1) och `0dc6191b` position 2 (ett fordon med synligt märke). `01fcb81e`, `051f9f47` och `0c137282` behöll alla sex, och `12ffdca7` har fem bilder från början. 43 bilder, 0 fynd i bilddubblettgrinden. Alt-texterna är 43 av 43.
 
 **Källkonflikter.** `00421247`: flödet står som 10 GPM och 10,6 GPM, sidan använder 10 GPM. `0dc6191b`: dragkraften står som 5400 kg och 5000 kg, sidan använder 5000 kg och nämner inte jeep. `12ffdca7`: temperaturen står som 60 till 190 och 60 till 200, sidan använder 60 till 190 grader Celsius. `07912177`: temperaturerna finns bara i Fahrenheit och skrevs så. `0c137282`: källans avrådan från långvarig drift skrevs om till den positiva gränsen på 180 sekunder. `051f9f47`: hyllor "Två".
 
