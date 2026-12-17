@@ -1,0 +1,6 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+9bbf7fa3 1 4 vikt ihop med monteringsdelar respektive uppställd i en lång böjd linje på stödfötter
+9bbf7fa3 1 5 vikt ihop med monteringsdelar respektive uppställd i vinkel framifrån
+9bbf7fa3 4 5 lång böjd linje med stödfötter respektive vinkel med annan vy
+9bbf7fa3 4 6 lång böjd linje respektive rektangulär inhägnad med grinddörr
+9bbf7fa3 5 6 vinkel sedd framifrån respektive rektangulär inhägnad med grinddörr
