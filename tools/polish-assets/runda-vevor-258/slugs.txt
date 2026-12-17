@@ -1,0 +1,8 @@
+0a1ffed0 vakuumforslutare-90-kpa-dubbelpump
+15eb6fc8 spannmalskvarn-300-g-1500-w-rostfri
+06df541a bensindriven-motorsag-58-cc-508-mm
+1aba9a5b bordssag-254-mm-stativ-1800-w
+08b14443 brunnspump-1300-w-4800-l-h-elektronisk
+18c14a7c sladdlos-hogtryckstvatt-4-ah-batteri
+0a2f78b6 magnetborrmaskin-1400-w-40-mm-11-borrar
+147f815b svetsmaskin-200-a-6-i-1-tig-mma
