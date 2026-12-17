@@ -1,0 +1,2 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+fcbde33d 1 6 rullen ligger åt olika håll och det utrullade papperet breder ut sig åt motsatta håll, olika vyer
