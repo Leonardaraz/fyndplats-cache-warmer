@@ -5451,3 +5451,29 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** hamta-live.sh 130: 7 av 7 HTTP 200. livegrind: 0 avvikelser (diff 0, 375 till 456 ord). livekoll: 4 av 7 OK, alt-texter 40 av 40. De tre som flaggas är blomställssidorna, där brödsmulan är Hem > Jul & Högtider > Kalas & Fest (se Kategorier).
 
 **Urvalet.** Sju valda, sju skrivna.
+
+(tu) **Runda vevor-270 (2026-12-17): djupbrunnspump, köksmaskin 30 liter, handduksvärmare, Wi-Fi-väderstation, hotellbagagevagn, köttbandsåg och två träsvarvar, åtta egna sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `0177fb81`, `0b21e551`, `1a3cdfd4`, `11b9865b`, `157ade66`, `11f39a2e`, `070a1c85` och `10ef3a9a`. De två träsvarvarna är olika modeller (1 hk, 355 x 508 mm mot 0,75 hk, 304 x 465 mm) och lämnades som två sidor. `0177fb81` delar foton med det opublicerade utkastet `0d587cff`, som inte är polerat.
+
+**SKU-krockar.** Inga. SKU skrivna 8 av 8. Inga artikel- eller modellnummer i sidtext, spec, alt-text, SKU, slug eller rundans filer (i källfilerna ersatta med `[modellnummer]`).
+
+**Bilder.** Struket enligt `bilder-bort.tsv`, alla position 2: `11f39a2e` (en man som håller ett köttstycke) samt `070a1c85` och `10ef3a9a` (en hand i handske, trädamm och en inbränd engelsk bildtext). Övriga fem sidor behöll alla sex. 45 bilder, 0 fynd, 0 misstänkta och 0 mellan sidor i bilddubblettgrinden. Alt-texterna är 45 av 45.
+
+**Källkonflikter.** `0b21e551`: 3,5 kg användes framför 7,7 kg, 105 varv per minut framför 108, 28,4 liter utelämnades och 220 V hämtades ur namnet. `1a3cdfd4`: 15 kg framför 16,5 kg och 5 till 10 minuter framför 15 minuter. `11b9865b`: radiofrekvensen 868 MHz (EU) användes och namnen på tredjepartstjänster utelämnades. `157ade66`: 360 kg framför 362,87 kg och 800 pund, höjden 1800 mm användes och 213 cm utelämnades. Den slipmaskin som först var med i urvalet (`0e813e88`) togs bort före skrivning: namnet säger 110 V men specifikationen 220 V, bandstorlekarna stämmer inte och hastighetsregleringen står som saknad. Den ersattes av träsvarven `10ef3a9a`.
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterad i `grind-undantag.txt` (läser inte VEVOR:s svenska måttrader). Övriga grindar rena efter en omskrivning i `1a3cdfd4` (en formulering med nekande ord byttes mot "när du är i ett annat rum"). Varningarna om räkneord utan täckning (fyra bilder köttbitar i vanliga frågor för `11f39a2e`, tre handdukar i vanliga frågor för `1a3cdfd4`) fäller inte.
+
+**Texterna.** Husregeln från 2026-12-13 följdes. Produktsäkerhet finns på alla åtta sidor med uppgifter ur källan.
+
+**Recensionerna.** 10 översatta och 1 dold, 0 fel (hämtning 50000989162, skrivning 50001780086). Översatta: `0177fb81` gen-cja26r, `1a3cdfd4` gen-w29g8y och gen-5alh96, `11b9865b` gen-1bf5tmg, gen-1mugz0y, gen-49zjh7, gen-3l4jg och gen-15a3ypt, `157ade66` gen-bvqlu1 samt `11f39a2e` gen-102hzhj. Dold av mig: `11b9865b` gen-1sk4ogx (egen koppling av en DVB-T-mottagare till ett smart hem). `0b21e551`, `070a1c85` och `10ef3a9a` hade inga recensioner att besluta.
+
+**Kategorier.** Kategorierna är `Bygg & Renovering > Pumpar` (`0177fb81`), `Företag & Proffs > Storkök & restaurang` (`0b21e551` och `11f39a2e`), `Hem & Inredning > Badrum & Hemtextil` (`1a3cdfd4`), `Hem & Inredning > Hemelektronik & tillbehör` (`11b9865b`), `Företag & Proffs > Butik, evenemang & trafik` (`157ade66`) och `Verktyg & Maskiner > Verkstadsmaskiner` (`070a1c85` och `10ef3a9a`), verifierade med Wix GET och DIRECT_CATEGORIES_INFO. Importen har dessutom lagt `0b21e551` i Kök & Husgeråd > Köksmaskiner & Apparater, `11f39a2e` i Kök & Husgeråd > Köttkvarnar & charkuteri och `157ade66` i Verktyg & Maskiner > Lyft & transport; alla tre passar varan och lämnades. Därför visar brödsmulan på `11f39a2e` Hem > Kök & Husgeråd > Köttkvarnar & charkuteri och livekoll flaggar den som FEL mot den väntade Storkök-vägen, men det är avsiktligt (jämför `19946604` och `10a4dc76` i runda 268). Ingen `kategori-bort` behövdes i runda 270.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`, körningarna 50001024373, 50001032338, 50001040230, 50001048238, 50001055920, 50001063976, 50001071482 och 50001078816) gav "priset stammer mot regeln" på alla åtta: 2699, 10639, 1419, 1439, 6339, 5999, 7769 och 3599 kr i sidordningen `0177fb81`, `0b21e551`, `1a3cdfd4`, `11b9865b`, `157ade66`, `11f39a2e`, `070a1c85`, `10ef3a9a`. Lagret är 395, 29, 24, 1905, 23, 275, 23 och 61 i samma ordning. Skrivplanens plan-sha är `02df265f...`.
+
+**Skrivning.** Torrkörning 50001305929 gick igenom. Skarp körning 50001780086 gick 07:33 till cirka 07:38 UTC, utanför Aosom-fönstret och före VEVOR-synken: text 8 av 8, media 8 av 8, kategorier 16 av 16 rader, SKU 8 av 8, verifiera 8 av 8, 8 stämplade, stämpelfel 0.
+
+**Live.** hamta-live.sh 130: 8 av 8 HTTP 200. livegrind: 0 avvikelser (diff 0, 409 till 527 ord). livekoll: 7 av 8 OK, alt-texter 45 av 45, rätt pris på alla sidor. Den åttonde (`11f39a2e`) flaggas bara för brödsmulan (se Kategorier).
+
+**Urvalet.** Åtta valda, åtta skrivna.
