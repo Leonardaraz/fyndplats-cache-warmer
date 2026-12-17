@@ -5317,3 +5317,31 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** hamta-live.sh 130 (startad 04:22 UTC): 8 av 8 HTTP 200. livegrind: 0 avvikelser (diff 0, 364 till 474 ord). livekoll: 8 av 8 OK, alt-texter 44 av 44, rätt pris och brödsmula på alla sidor.
 
 **Urvalet.** Åtta valda, åtta skrivna.
+
+(tp) **Runda vevor-265 (2026-12-17): kajakställ för två kajaker, stekpanna 425 x 270 mm, biminitopp med tre bågar, rund rullpall, momentmultiplikator 1:58, luftdomkraft 3 ton, bilförstärkare 4 x 110 W och 5-stegsstege, åtta egna sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `16db6fa5`, `15307ab0`, `0553d17f`, `09ef7c56`, `18ac0594`, `174ccc9d`, `04ccfd0e` och `186e615e`. Publicerade syskon med annan storlek, kapacitet eller modell och egna bilder: `5409c307` (3 kajaker), `8cd7a9c5` (36 x 22 tum), `89829777` (4 bågar), `472b1e66` (med fotstöd), `9a866e87` (1:64, 6800 Nm), `3d1669ba` (med kolonn), `f364ef8d` (4 x 420 W) och `3336c9dc` (6 steg).
+
+**SKU-krockar.** Inga. SKU skrivna 8 av 8. Inga artikel- eller modellnummer i sidtext, spec, alt-text, SKU, slug eller rundans filer (i källfilerna ersatta med `[modellnummer]`).
+
+**Bilder.** Struket enligt `bilder-bort.tsv`, alla position 2: `16db6fa5` (en man som bär en kajak), `0553d17f` (personer ombord på en båt), `18ac0594` (en hand med handske på ett lastbilshjul), `174ccc9d` (en hand som pumpar domkraften under en bil) och `186e615e` (en kvinna på stegen i ett kök). `15307ab0`, `09ef7c56` och `04ccfd0e` behöll alla sex. 43 bilder, 0 fynd i bilddubblettgrinden. Alt-texterna är 43 av 43.
+
+**Källkonflikter.** `16db6fa5`: lastkapaciteten står som 80 kg och 74 kg, sidan använder det lägre värdet 74 kg. `09ef7c56`: viktkapaciteten står som 180, 204 och 227 kg, sidan använder 180 kg. `186e615e`: lastkapaciteten står som 150 och 147 kg, sidan använder 147 kg. `15307ab0`: temperaturuppgifterna (220 och 260 grader Celsius) utelämnades. `0553d17f`: uppgiften om 72 km/h gäller båtens hastighet och utelämnades, måtten skrivs i tum som källan anger dem.
+
+**Avvisade kandidater.** `002081ae` och `133b4ad4` (sågblad, bara fyra olika bilder), `094b11bf` (delar bilder med publicerade `267c1dc9`), `188d9487` (delar en bild med publicerade `22cc790a`), `012de7a6` och `0a173d48` (viktvästar, högst fyra rena bilder), `152025ee` (fyra rena bilder), `0641fc18` (fyra rena bilder och delar en bild med `6af2069a`) och `13cde5e1` (samma bilder som publicerade `29552772`).
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterad i `grind-undantag.txt` (läser inte VEVOR:s svenska måttrader). Övriga grindar rena. `gate-seo.py` fällde först en SEO-titel med siffran 5 som inte stod i källan; titeln skrevs om med "fem steg".
+
+**Texterna.** Husregeln från 2026-12-13 följdes. Produktsäkerhet finns på fem sidor med uppgifter ur källan: kajakstället `16db6fa5` (74 kg), rullpallen `09ef7c56` (180 kg), momentmultiplikatorn `18ac0594` (4800 Nm), luftdomkraften `174ccc9d` (3 ton och kompressor 0,8 till 1,0 MPa) och stegen `186e615e` (147 kg).
+
+**Recensionerna.** 6 översatta och 3 dolda, 0 fel (hämtning 49978237121, skrivning 49979825744). Översatta: `16db6fa5` gen-40gh2l och gen-zo8qfm, `15307ab0` gen-652jly och gen-jt9m8j, `18ac0594` gen-t7kbi6 samt `04ccfd0e` gen-84x8cl. Dolda: `15307ab0` gen-k6h3p9 (till stor del leveransen och tillbehör som sidan inte nämner) och gen-ldipzm (ojämn värme på spisen, krockar med sidans uppgift om jämn värmefördelning) samt `18ac0594` gen-1vv3iz6 (förlorad försändelse och säljarens service).
+
+**Kategorier.** Inga felaktiga importlänkar: alla åtta sidor har tre direkta kategorier (föräldern, löven och All Products) enligt Wix GET med DIRECT_CATEGORIES_INFO, och brödsmulan stämde live på alla åtta. Ingen kategori-bort-plan behövdes.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`, körningarna 49978239898 till 49978276391) gav "priset stammer mot regeln" på alla åtta: 1059, 659, 1629, 759, 849, 1069, 799 och 1149 kr. Lagret är 8, 103, 50, 37, 63, 63, 138 och 59. Skrivplanens plan-sha är `7a3c99bb...`.
+
+**Skrivning.** Torrkörning 49978487032 (04:47 UTC) gick igenom. Skarp körning 49979825744 gick 04:58 till cirka 05:03 UTC, utanför Aosom-fönstret och före VEVOR-synken: text 8 av 8, media 8 av 8, kategorier 16 av 16 rader, SKU 8 av 8, verifiera 8 av 8, 8 stämplade, stämpelfel 0.
+
+**Live.** hamta-live.sh 130 (startad 05:03 UTC): 8 av 8 HTTP 200. livegrind: 0 avvikelser (diff 0, 428 till 472 ord). livekoll: 8 av 8 OK, alt-texter 43 av 43, rätt pris och brödsmula på alla sidor.
+
+**Urvalet.** Åtta valda, åtta skrivna.
