@@ -5095,3 +5095,31 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** hamta-live.sh 130: 6 av 6 HTTP 200. livegrind: 0 avvikelser i den publicerade texten (355 till 441 ord per sida, diff 0). livekoll: 6 av 6 OK, alt-texter 32 av 32, rätt pris och brödsmula på alla sidor. Ingen läsning i Chrome den här rundan.
 
 **Urvalet.** Åtta valda, sex skrivna. Fristående sidor med `needsAiPolish`, en variant och `visible: false`, alla med lager över 8. Kandidatreserven är tunn: många återstående utkast har publicerade tvillingar, märkesbilder eller färre än fem olika rena bilder.
+
+(th) **Runda vevor-257 (2026-12-17): elskåp i rostfritt stål, flexibel solpanel, bensindriven stångsåg, fotbollsrebounder, jalusifläkt, linjära ställdon, vakuumkammare och sladdlös stånghäcksax, åtta egna sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `0ad87441`, `1503573c`, `15650750`, `1b8a8d74`, `0139044b`, `004f9f5f`, `048a2035` och `0ac0ae2a`. Tvillingkontrollen mot publicerade och avvisade VEVOR-rader gav ingen dubblett. Slugarna fanns varken i Wix eller i `allslugs.txt` före skrivningen (0 träffar på åtta av åtta).
+
+**SKU-krockar.** Inga. SKU skrivna 8 av 8 utan fel. Artikel- och modellnummer finns inte i sidtext, spec, alt-text, SKU, slug eller rundans filer, och modellnumren i källtexterna är ersatta med `[modellnummer]` i `kallor.json`.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: `15650750` position 3 (engelsk text och vinkelmarkeringar i grader), `1b8a8d74` position 2 (en man som sparkar en fotboll) och `0ac0ae2a` position 2 (en man med keps som klipper en häck). De andra fem sidorna behöll alla sex bilder. Bilddubblettgrinden gav 0 fynd och 0 misstänkta i 8 produkter (45 bilder) och 0 fynd mellan sidorna. Alla sidor har minst fem olika rena bilder.
+
+**Källkonflikter.** `048a2035`: slangens längd står som 133 cm i ena källraden och 59 tum i den andra, så sidan nämner ingen slanglängd. `0ac0ae2a`: skärtjocklek 16 mm mot 1,2 cm, så sidan utelämnar skärtjockleken. `0139044b`: källan säger både att hastighetsregulator och nätkontakt saknas och att fläkten har en förkopplad strömsladd, så sidan har varken nätkontakt eller hastighetsregulator som påstående.
+
+**Avvisade kandidater.** `00ae20a1`, `07e33fd6`, `0c99bc05` och `08d69b78` var med i det första urvalet men ströks vid bildgranskningen: bilddubblettgrinden hittade identiska bildpar på alla fyra, och efter strykning återstod bara fyra olika rena bilder. De ersattes av `0139044b`, `004f9f5f`, `048a2035` och `0ac0ae2a`. Av reserverna bedömdes `161c7041` (människor på position 2 och 5, position 1 och 3 nästan identiska, fyra kvar), `09e0c4bd` (händer, fyra kvar) och `0607eb13` (simmare, fyra kvar) som otillräckliga. `09af3f7b` och `06df541a` har fem rena bilder efter strykning och går att använda i en senare runda.
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` läser bara Aosoms tyska och engelska måttrader och kan inte läsa VEVOR:s svenska rader, så grinden kvitterades i `grind-undantag.txt`. Övriga grindar (gate, alt, seo, sku, form, lager, superlativ, axel och bygg-media) var rena.
+
+**Texterna.** Skrevs enligt husregeln från 2026-12-13: inga negativa formuleringar, inga och-tecken, tum-, grad- eller procenttecken i sidtext, inga artikel- eller modellnummer och inga koder före bindestreck i namn, slug, SKU eller text. Produktsäkerhet finns på två sidor och bara med uppgifter ur källan: `004f9f5f` (skyddsklass IP54 och att motorns inre ska hållas torrt) och `0ac0ae2a` (dubbla säkerhetsbrytare och skyddslock). Sidorna är 320 till 486 ord.
+
+**Recensionerna.** 14 översatta och 5 dolda, 0 fel. Översatta: `0ad87441` en, `15650750` en, `0139044b` en, `004f9f5f` sex, `048a2035` en och `0ac0ae2a` fyra. Dolda: `1503573c` gen-n0346g (beskriver ett eget monteringssätt med takband), `004f9f5f` gen-18v12vm (originalet bär ett namn, så skrivningen kräver att recensionen döljs), gen-aqw4n6 (hänvisar till YouTube och egen installation) och gen-vsu5z9 (ombyggnad av kablar och styrning samt en obesvarad supportfråga), samt `048a2035` gen-fxcvl7 (säger att vakuumet håller i månader medan sidan anger läckage på cirka 5 procent på 12 timmar, för Leonards kännedom). `1b8a8d74` hade inga recensioner att besluta.
+
+**Kategorier.** Inga importlänkar att ta bort. Kontrollerat i Wix efter skrivningen: alla åtta har förälder, löv och All Products, i rätt par: `Bygg & Renovering > El & installation`, `Bil & Garage > Elbilsladdning & solenergi`, `Trädgård & Utemöbler > Trädgårdsmaskiner` (två sidor), `Sport & Fritid > Bollsport`, `Bygg & Renovering > Värme, ventilation & AC`, `Bil & Garage > Husbil & husvagn` och `Bygg & Renovering > Pumpar`. Ingen kategori-bort-körning behövdes.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`, tolv körningar 49936576915 till 49936642438 och 49939362947 till 49939398855, varav fyra gäller de avvisade) gav "priset stammer mot regeln" på alla åtta. Priserna är 979, 3369, 2399, 749, 899, 1149, 999 och 1199 kr och lagret 62, 272, 218, 275, 655, 634, 450 och 383 i samma ordning. Rundans skrivplan har plan-sha `48f0d7cd...`.
+
+**Skrivning.** Torrkörning 49940104950 föll på recensionssteget (gen-18v12vm bar ett namn och skulle ha dolts i stället för översatts), rättades och torrkörning 49940618971 (00:22 UTC) gick igenom. Skarp körning 49941928666 startade 00:30 UTC, efter Aosom-fönstret, och var klar 00:35 UTC, före VEVOR-synken (:45 till :57): text 8 av 8, media 8 av 8, kategorier 16 av 16 rader, SKU 8 av 8 och verifiera 8 av 8, stämplade 8, stämpelfel 0, recensioner 0 fel, 14 översatta och 5 dolda.
+
+**Live.** hamta-live.sh 130: 8 av 8 HTTP 200. livegrind: 0 avvikelser i den publicerade texten (diff 0 på alla). livekoll: 8 av 8 OK, alt-texter 45 av 45, rätt pris och brödsmula på alla sidor. Ingen läsning i Chrome den här rundan.
+
+**Urvalet.** Åtta valda efter omvalet, åtta skrivna. Fristående sidor med `needsAiPolish`, en variant och `visible: false`, alla med lager över 8. Kandidatreserven krymper: många av de återstående utkasten har publicerade tvillingar, märkesbilder, människor eller händer på bilderna eller färre än fem olika rena bilder.
