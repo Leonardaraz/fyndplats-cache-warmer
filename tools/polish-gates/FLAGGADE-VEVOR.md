@@ -5729,3 +5729,52 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Frågor till Leonard.** Pizzaugnen `deb582ee`, AC-vakuumpumpen `ad37ef96` (etiketten på fotot visar AC230V/50Hz) och värmepressen `9cbca335` har ingen spänning i källan; sidorna säger inget om spänning eller kontakt.
 
 **Urvalet.** Åtta valda, åtta skrivna, åtta publicerade.
+
+
+(uf) **Runda vevor-281 (2026-12-17): djupbrunnspump, gavelfläkt, två spindelmotorer, pizzaugn, bränslepump, ismaskin och digital momentnyckelsats, åtta publicerade sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `4d8e8265`, `fac5ca9c`, `f71e949c`, `aebc348f`, `a7b57a74`, `9741cc53`, `aefa1436` och `bceba572`. Syskon som inte slagits ihop: `f71e949c` och `aebc348f` är varandras syskon och har `31c492dc`, `fac5ca9c` har `5e7b7350`, `9741cc53` har `69d99984`, `a7b57a74` har `deb582ee` och `219bd65f`, och `4d8e8265` har andra djupbrunnspumpar.
+
+**SKU-krockar.** Inga. `gate-sku.py` ren.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: position 2 på `fac5ca9c` (AI-genererad vindsscen med bildtext), `a7b57a74` (personer vid ett bord med pizza), `9741cc53` (man vid ett fat framför tankbilar), `aefa1436` (personer vid en bar) och `bceba572` (hand i handske som drar åt ett hjul), samt position 3 på `f71e949c` (hylsor och verktyg som inte ingår i paketet). `4d8e8265` och `aebc348f` behöll alla sex bilder.
+
+**Grindundantag.** `bygg-axelfacit.py` kvitterad i `grind-undantag.txt`. Ett kvitterat bildpar i `bilddubblett-ok.txt`: `a7b57a74` position 3 och 4 (samma ugn i samma vinkel, men en pizza gräddas på bild 3 och fönstret är tomt på bild 4).
+
+**Recensionerna.** Översatta: `f71e949c` gen-1p5ze4b, `aebc348f` gen-cbj0zc och `bceba572` gen-1f8d3u. Dolda av mig: `4d8e8265` gen-1oxjhqs (egna ändringar och tillbehör som sidan inte beskriver) och `f71e949c` gen-qpue7m (annan vikt än sidan, retur mot annan modell).
+
+**Kategorier.** `Bygg & Renovering > Pumpar` (`4d8e8265`, `9741cc53`), `Bygg & Renovering > Värme, ventilation & AC` (`fac5ca9c`), `Verktyg & Maskiner > Verkstadsmaskiner` (`f71e949c`, `aebc348f`), `Kök & Husgeråd > Köksmaskiner & Apparater` (`a7b57a74`), `Kök & Husgeråd > Kyl & frys` (`aefa1436`) och `Verktyg & Maskiner > Handverktyg` (`bceba572`). Importen hade lagt `f71e949c` och `aebc348f` i `Sport & Fritid > Hantverk & sömnad` och `Sport & Fritid`, och `a7b57a74` i `Trädgård & Utemöbler > Grill & Utekök` och `Trädgård & Utemöbler`; planen `vevor-281` (`tools/polish-assets/kategori-bort/vevor-281.json`, sha `08092e8f...`) tog bort de sex länkarna: torrkörning 50096813066, skarp körning 50098539264 (`bekrafta` 6, verifiera 3 av 3). `aefa1436` ligger kvar i importens `Företag & Proffs > Storkök & restaurang` utöver `Kök & Husgeråd` och `Kyl & frys`.
+
+**Pris och lager.** Priserna 2399, 1449, 1839, 1859, 3199, 2149, 3319 och 769 kronor stämde mot mappningsraderna. Lagret är 469, 21, 164, 353, 202, 110, 283 och 9 i sidordningen ovan.
+
+**Skrivning.** Skarp körning 50095380025 (16:00 UTC): verifierade 8 av 8, stämplade 8, stämpelfel 0, recensioner fel 0, översatta 3, dolda 2.
+
+**Live.** `livegrind.py`: 0 avvikelser (orddiff 0 på alla). `livekoll.py`: 7 av 8 OK, alt-texter 42 av 42. Brödsmulan på `a7b57a74` visade `Trädgård & Utemöbler > Grill & Utekök` fram till kategori-bort; efteråt visar den `Kök & Husgeråd > Köksmaskiner & Apparater`.
+
+**Frågor till Leonard.** Pizzaugnen `a7b57a74` och ismaskinen `aefa1436` har ingen spänning i källan; sidorna säger inget om spänning eller kontakt.
+
+**Urvalet.** Åtta valda, åtta skrivna, åtta publicerade.
+
+(ug) **Runda vevor-282 (2026-12-17): honungsslunga, kabelskyddsramp, transmissionspump, poolstege, svarvchuck, ledstång, båtstyrkit och våt kärnborr, åtta publicerade sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `395b17c6`, `38ba9aef`, `34ecf8bb`, `37ec7806`, `3ad26b2b`, `34385804`, `3f4d60ac` och `3d3892bd`. Syskon som inte slagits ihop: `3d3892bd` har kärnborrar i andra diametrar (`42fd92f4`, `9a6ce044`, `8b7ed1cf`, `2a85e95b`, `19168d1d`) med egna foton, och `3f4d60ac` (upp till 300 hk) har det publicerade `6dac4ae3` (150 hk) som syskon.
+
+**SKU-krockar.** En: SKU:n för `3d3892bd` fälldes av `gate-sku.py` (artikelnummerform) och byttes till `FP-karnborr-102-mm-356-mm` före skrivplanen.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: position 2 på `38ba9aef` (gatuvy med parkerade bilar), `34ecf8bb` (man som pumpar vid en båt), `3ad26b2b` (svarv med chuck monterad, maskinen ingår inte), `3f4d60ac` (motorbåt på vatten) och `3d3892bd` (hand i handske med borrmaskin), samt position 6 på `37ec7806` (nästan samma vy som bild 1). `395b17c6` och `34385804` behöll alla sex bilder.
+
+**Grindundantag.** `bygg-axelfacit.py` kvitterad i `grind-undantag.txt`. Inga kvitterade bildpar.
+
+**Texterna.** Källkonflikter löstes med det lägre värdet eller utelämnades: `37ec7806` bärkraft 114 kg (källan har också 120 kg), `3f4d60ac` 96 km/h (källan har också 97), `34385804` vinkel 0 till 45 grader (specifikationen har 0 till 60), `38ba9aef` produktvikt 16,8 kg och fraktvikt 17 kg utan kanalmått som källan anger olika.
+
+**Recensionerna.** Översatta: `38ba9aef` gen-sj13rf, gen-4jk9lv och gen-1tk4uhs, `34ecf8bb` gen-13tf0fs och gen-ctvo7n, `37ec7806` gen-7h8x85, `3ad26b2b` gen-1kelw7l, `34385804` gen-rigqls och `3f4d60ac` gen-1ejhyt5. Dolda av mig: `395b17c6` gen-s1kx8c (benen fästs på träunderlag), `38ba9aef` gen-1npq00x (elinstallation av grindmatning), `3ad26b2b` gen-1dndm7u (kundtjänst och betygsändring) och gen-htu6if (egen ombearbetning, plastbakplatta), `3f4d60ac` gen-4kekh5 (medföljande instruktioner som sidan inte beskriver) och gen-remjch (kundtjänst), `3d3892bd` gen-45diz9 (råd att luta kronan, sidan säger rakt).
+
+**Kategorier.** `Sport & Fritid > Hobby & musik` (`395b17c6`), `Företag & Proffs > Butik, evenemang & trafik` (`38ba9aef`), `Bil & Garage > Verkstadsutrustning` (`34ecf8bb`), `Trädgård & Utemöbler > Pool & spa` (`37ec7806`), `Verktyg & Maskiner > Verkstadsmaskiner` (`3ad26b2b`), `Bygg & Renovering > Trall & räcken` (`34385804`), `Sport & Fritid > Båt & vattensport` (`3f4d60ac`) och `Verktyg & Maskiner > Verktygstillbehör` (`3d3892bd`). Importen hade lagt `395b17c6` i `Kök & Husgeråd > Köksredskap & Tillbehör` och `Kök & Husgeråd`; planen `vevor-282` (`tools/polish-assets/kategori-bort/vevor-282.json`, sha `a2b76e92...`) tog bort de två länkarna: torrkörning 50099083707, skarp körning 50099486033 (`bekrafta` 2, verifiera 1 av 1).
+
+**Pris och lager.** Priserna 1599, 569, 829, 1519, 2499, 699, 6519 och 459 kronor stämde mot mappningsraderna (`faktiskt` lika med planen och "OK: priset stammer mot regeln"). Lagret är 122, 395, 600, 312, 161, 44, 17 och 60 i sidordningen ovan.
+
+**Skrivning.** Skarp körning 50096882382 (16:09 UTC): verifierade 8 av 8, stämplade 8, stämpelfel 0, recensioner fel 0, översatta 9, dolda 7.
+
+**Live.** `livegrind.py`: 0 avvikelser (orddiff 0 på alla). `livekoll.py`: 8 av 8 OK, alt-texter 42 av 42.
+
+**Urvalet.** Åtta valda, åtta skrivna, åtta publicerade.
