@@ -1,0 +1,3 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+fcfea8e5 1 3 samma nyckel i samma vinkel, men bild 3 visar även fem hylsor, en adapter och en förlängningsstång bredvid, olika motiv
+fcfea8e5 1 4 skärmen är släckt på bild 1 och tänd med blått bakgrundsljus på bild 4 och nyckeln ligger i en flackare vinkel, olika vyer
