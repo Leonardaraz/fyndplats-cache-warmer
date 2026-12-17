@@ -1,0 +1,127 @@
+{
+  "490a7fab": {
+    "productId": "490a7fab-5e42-4002-a99b-273edffd1a86",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "471f3014": {
+    "productId": "471f3014-1efd-43d0-81c2-706ab381e5fb",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "4ebb9065": {
+    "productId": "4ebb9065-5338-497a-bfb2-8a266194e584",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-joosnr",
+        "betyg": 5,
+        "datum": "2026-09-25",
+        "foton": 0,
+        "text": "Parfait pour mon klaxon tgv. Très simple et efficace."
+      },
+      {
+        "id": "gen-13jxgns",
+        "betyg": 5,
+        "datum": "2026-09-22",
+        "foton": 0,
+        "text": "Prachtige compacte compressor, ga ik gebruiken voor mijn DHR H320 luchthoorn op mijn boot."
+      }
+    ]
+  },
+  "4b5ae150": {
+    "productId": "4b5ae150-53cb-4a18-abb3-342c6dd37069",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "427aca17": {
+    "productId": "427aca17-8fbd-482a-b427-b3f377dcf3bc",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-11z2b6k",
+        "betyg": 5,
+        "datum": "2026-10-22",
+        "foton": 0,
+        "text": "Algo pesada pero trabaja muy bien, toca seguir probando"
+      }
+    ]
+  },
+  "4d9885ed": {
+    "productId": "4d9885ed-5b8a-474d-8641-8c05b0eae257",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-9stehd",
+        "betyg": 5,
+        "datum": "2026-10-25",
+        "foton": 0,
+        "text": "Très satisfait du distillateur, maintenant plus de trois ans que je l’utilise et j’en suis très satisfait"
+      },
+      {
+        "id": "gen-1cok87k",
+        "betyg": 5,
+        "datum": "2026-10-25",
+        "foton": 0,
+        "text": "Fungerar perfekt för mig med att destillera vatten till min cpap. Jag fick problem då fraktföretaget ställde mitt paket i regnet så den blev förstörd men de löstes snabbt efter att jag skickat bilder på min försändelse."
+      },
+      {
+        "id": "gen-s6c5lx",
+        "betyg": 4,
+        "datum": "2026-09-29",
+        "foton": 0,
+        "text": "Im Großen und Ganzen sind wir mit dem Gerät zufrieden....leider muss man jedes mal den Sitz der Tülle kontrollieren da es sonst eine Überschwemmung gibt."
+      }
+    ]
+  },
+  "43abb9d4": {
+    "productId": "43abb9d4-0ff3-4413-8537-58637c534c2c",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-128nvmm",
+        "betyg": 5,
+        "datum": "2026-10-21",
+        "foton": 1,
+        "text": "Worked as designed. Screw it right on and installed tip. Primed and paint came out with just the right spray pattern. Again for the price, the quality is unbeatable. I see myself going all Vevor in the future if the products continue to deliver."
+      }
+    ]
+  },
+  "483338e3": {
+    "productId": "483338e3-20de-42ee-93e6-dcd1664cb66a",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  }
+}
