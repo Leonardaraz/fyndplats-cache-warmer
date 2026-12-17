@@ -1,0 +1,53 @@
+{
+ "namn": "vevor-277",
+ "rader": [
+  {
+   "kort": "a8c279ee",
+   "pid": "a8c279ee-97c1-4eb7-8b92-eab5cf8ff193",
+   "bort": [
+    "Sport & Fritid > Camping & kylboxar",
+    "Sport & Fritid"
+   ],
+   "behall": [
+    "Kök & Husgeråd > Kyl & frys",
+    "Kök & Husgeråd"
+   ]
+  },
+  {
+   "kort": "92621717",
+   "pid": "92621717-52c8-4ec6-96db-3958e9fc561c",
+   "bort": [
+    "Verktyg & Maskiner > Arbetskläder & skydd",
+    "Verktyg & Maskiner"
+   ],
+   "behall": [
+    "Sport & Fritid > Träning & Gym",
+    "Sport & Fritid"
+   ]
+  },
+  {
+   "kort": "b3296101",
+   "pid": "b3296101-6e79-49ca-9bf8-eb7a10eb055d",
+   "bort": [
+    "Hem & Inredning > Hemelektronik & tillbehör",
+    "Hem & Inredning"
+   ],
+   "behall": [
+    "Elektronik & Tillbehör > Dator & Gaming",
+    "Elektronik & Tillbehör"
+   ]
+  },
+  {
+   "kort": "56133a37",
+   "pid": "56133a37-f8a6-4c1a-a756-471556aa2019",
+   "bort": [
+    "Kök & Husgeråd > Matförvaring & köksorganisering",
+    "Kök & Husgeråd"
+   ],
+   "behall": [
+    "Företag & Proffs > Butik, evenemang & trafik",
+    "Företag & Proffs"
+   ]
+  }
+ ]
+}
