@@ -1,0 +1,24 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+10457418 1 4 olika kameravinklar på samma hylla
+10457418 1 5 olika kameravinklar på samma hylla
+10457418 1 6 olika kameravinklar på samma hylla
+10457418 4 5 olika kameravinklar på samma hylla
+10457418 4 6 olika kameravinklar på samma hylla
+10457418 5 6 olika kameravinklar på samma hylla
+0246a5d4:4 103d10f0:4 olika produkter eller olika storlek, bilderna visar olika foton
+0246a5d4:4 103d10f0:5 olika produkter eller olika storlek, bilderna visar olika foton
+0246a5d4:4 103d10f0:6 olika produkter eller olika storlek, bilderna visar olika foton
+0246a5d4:5 103d10f0:5 olika produkter eller olika storlek, bilderna visar olika foton
+0246a5d4:5 103d10f0:6 olika produkter eller olika storlek, bilderna visar olika foton
+0246a5d4:5 14ec5f1b:5 olika produkter eller olika storlek, bilderna visar olika foton
+0246a5d4:6 103d10f0:4 olika produkter eller olika storlek, bilderna visar olika foton
+0246a5d4:6 103d10f0:5 olika produkter eller olika storlek, bilderna visar olika foton
+0246a5d4:6 103d10f0:6 olika produkter eller olika storlek, bilderna visar olika foton
+0246a5d4:6 10457418:4 olika produkter eller olika storlek, bilderna visar olika foton
+103d10f0:4 10457418:4 olika produkter eller olika storlek, bilderna visar olika foton
+103d10f0:4 10457418:5 olika produkter eller olika storlek, bilderna visar olika foton
+103d10f0:5 10457418:1 olika produkter eller olika storlek, bilderna visar olika foton
+103d10f0:5 10457418:4 olika produkter eller olika storlek, bilderna visar olika foton
+103d10f0:5 10457418:5 olika produkter eller olika storlek, bilderna visar olika foton
+103d10f0:6 10457418:4 olika produkter eller olika storlek, bilderna visar olika foton
+103d10f0:6 10457418:5 olika produkter eller olika storlek, bilderna visar olika foton
