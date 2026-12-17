@@ -1,0 +1,134 @@
+{
+  "17edf4f2": {
+    "productId": "17edf4f2-ca9d-487c-ac38-98b04319f2b3",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "02320457": {
+    "productId": "02320457-b040-46c7-9a3c-cbdc8c261aff",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "11280a2d": {
+    "productId": "11280a2d-e060-432b-aee6-a643dd3c5e9d",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "132893d5": {
+    "productId": "132893d5-7507-4aed-b6ed-02e16070d303",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "19716198": {
+    "productId": "19716198-ee77-48bc-b1c3-7a5edceb43cf",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-o0dhyo",
+        "betyg": 5,
+        "datum": "2026-10-05",
+        "foton": 0,
+        "text": "Materialul pare ok, chingile de prindere puteau sa fie un pic mai lungi."
+      },
+      {
+        "id": "gen-1t3nu3c",
+        "betyg": 5,
+        "datum": "2026-08-24",
+        "foton": 1,
+        "text": "Great little bag - fits my tire plug kit, air compressor, disc lock and more! It has reflective piping and fits perfectly on the rear seat of my CB500F - so it should fit on the back of most sport bikes if needed."
+      },
+      {
+        "id": "gen-7s9zki",
+        "betyg": 4,
+        "datum": "2026-09-24",
+        "foton": 0,
+        "text": "I mainly bought it for its compact size, yet can carry most of what I need, more so expanded. Price as well helped with my decision. That said, the bag construction is pretty good, but like others have mentioned, it's not the best design to have the hold down straps come over the top of the bag and would/may be better sewn lower or under the bag which I will probably add. I like the tapered look, and low profile make it easier for me (6.2) to swing my leg over the bag with a seat height of 35\". It works well for me, so the only reason for 4 stars is the mounting straps locations. A game changer,, No.."
+      },
+      {
+        "id": "gen-3y0vyp",
+        "betyg": 4,
+        "datum": "2026-08-28",
+        "foton": 0,
+        "text": "Just fine, but not stitched very well so the straps could easily pull loose."
+      }
+    ]
+  },
+  "0b8f7198": {
+    "productId": "0b8f7198-5bd1-4b4c-af93-a0956085952f",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1c6psyb",
+        "betyg": 5,
+        "datum": "2026-01-03",
+        "foton": 0,
+        "text": "Es un poco grande, pero le he hecho una rampa para desviar todo el hielo hacia el lado de la apertura de la puerta y me ha quedado perfecta para una bolsa de hielo. Además cuando necesite más capacidad dolo tengo que quitarla. Hacía tiempo que buscaba algo así y por fin lo tengo"
+      }
+    ]
+  },
+  "16ca43c2": {
+    "productId": "16ca43c2-61c4-47c3-ad71-876ebc314bce",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-hgz1ft",
+        "betyg": 4,
+        "datum": "2026-03-01",
+        "foton": 0,
+        "text": "These lanterns were what I needed, price was decent however quslity was poor as a few pieces were broken and needed gluing and they all needed to be repainted as they were not well finished."
+      }
+    ]
+  },
+  "01f25cdb": {
+    "productId": "01f25cdb-3cf7-44d6-a63f-40979456e0e7",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1af5png",
+        "betyg": 5,
+        "datum": "2026-10-04",
+        "foton": 0,
+        "text": "Met the needs of the teams I coach. Good product for the price and lasts a long time if taken care of properly. We use this L screen indoors and outdoors. Easy to transport."
+      },
+      {
+        "id": "gen-1xlijhi",
+        "betyg": 5,
+        "datum": "2026-06-09",
+        "foton": 0,
+        "text": "Great product that is extremely light weight, but durable."
+      }
+    ]
+  }
+}
