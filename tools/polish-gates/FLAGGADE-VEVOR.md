@@ -5778,3 +5778,30 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** `livegrind.py`: 0 avvikelser (orddiff 0 på alla). `livekoll.py`: 8 av 8 OK, alt-texter 42 av 42.
 
 **Urvalet.** Åtta valda, åtta skrivna, åtta publicerade.
+
+
+(uh) **Runda vevor-283 (2026-12-17): bränslebehållare, sandblästrare, kompaktlastargafflar, AC-slangpressare, utbytesblad för pommesskärare, spännband, värmeväxlare och motorcykeltoppbox, åtta publicerade sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `41bbd3e1`, `45ffe763`, `4c53ccce`, `44266f7b`, `4ee6fce9`, `4ab73ceb`, `4e4c1179` och `45ef1725`. Sidor som valdes bort efter fotogranskning och tvillingkontroll: `4d709cd2` (nära kopia av publicerade `membranvattenpump-4k`), `4b70c5e3`, `4e3ea786`, `4c18c8f7` och `40fb0d5e` (tvillingar till publicerade sidor), `4954eabd`, `4762b72d`, `4dad71f6` och `4f8c1502` (syskon i familjer som inte slagits ihop), `4ecd6954`, `44cf5f87` och `4efae1e0` (två bilder att stryka). Reserver kvar: `4767ec75` romersk badkarsblandare (amerikanskt 3-håls utförande, gallons per minut på bild) och `48f275d4` slipband.
+
+**SKU-krockar.** Inga. `gate-sku.py` ren.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: position 2 på `41bbd3e1` (man som tankar en bil), `45ffe763` (man med maskinen), `4c53ccce` (höbal på spjut framför kompaktlastare, höspjutet ingår inte), `4ab73ceb` (pickup med släp i snö) och `45ef1725` (motorcykel på gata med bildtext om AI-genererad scen), position 3 på `44266f7b` (väska med ett skärverktyg som satsen inte innehåller) och position 6 på `4e4c1179` (nästan samma vy som bild 3). `4ee6fce9` behöll alla sex bilder.
+
+**Grindundantag.** `bygg-axelfacit.py` kvitterad i `grind-undantag.txt`. Inga kvitterade bildpar.
+
+**Texterna.** Källkonflikter löstes med det lägre värdet eller utelämnades: `41bbd3e1` mått 33 x 14 x 30 cm (källan har också 350 x 150 x 310 mm), `45ffe763` slipmedelskapacitet 10,5 liter (källan har också 11,5), `4c53ccce` 1800 kg (källan har också 1814), `4ee6fce9` skärstorlek 6 mm (källan har också 6,4), `4ab73ceb` arbetsbelastning 1512 kg och brottstyrka 4500 kg (källan har 1650 och 4536), `4e4c1179` värmekapacitet minst 133K BTU (källan har 160). CE-påståendet och materialbeteckningen 316L på `4e4c1179` utelämnades, liksom märkesnamn på kompatibla fordon och redskap på `4c53ccce` och `45ef1725`.
+
+**Recensionerna.** Översatta: `44266f7b` gen-1lex4m1, `4ee6fce9` gen-1jywx5d, gen-18evqcz, gen-1vg6aru och gen-6k24sa, `4e4c1179` gen-1craohp och `45ef1725` gen-1bcmp8h. Dolda av mig: `44266f7b` gen-7u4m1n (reparation av en minigrävares hydraulik, en användning sidan inte beskriver), `4ee6fce9` gen-1cdlt1m (säger att bladen är mycket svåra att rengöra, sidan säger enkelt) och gen-1attiex (säger att enstaka blad nästan inte går att byta, sidan säger enkelt byte), `45ef1725` gen-v1zl7k (begäran om reservdel till säljaren) och gen-1knzw3d (egna ändringar av fästband och stoppare samt namn).
+
+**Kategorier.** `Bil & Garage > Biltillbehör` (`41bbd3e1`, `45ef1725`), `Verktyg & Maskiner > Kompressorer & tryckluft` (`45ffe763`), `Verktyg & Maskiner > Lyft & transport` (`4c53ccce`), `Bil & Garage > Bilverktyg` (`44266f7b`), `Kök & Husgeråd > Köksredskap & Tillbehör` (`4ee6fce9`), `Bil & Garage > Bil & släp` (`4ab73ceb`) och `Bygg & Renovering > Värme, ventilation & AC` (`4e4c1179`). Importen hade lagt `41bbd3e1` i `Trädgård & Utemöbler > Trädgårdsmaskiner` och `Trädgård & Utemöbler`, `45ffe763` i `Bygg & Renovering > Färg & tapet` och `Bygg & Renovering`, `44266f7b` i `Bygg & Renovering > VVS & vatten` och `Bygg & Renovering`, och `45ef1725` i `Bil & Garage > Takräcken & lastbärare`; planen `vevor-283` (`tools/polish-assets/kategori-bort/vevor-283.json`, sha `191b40f8...`) tog bort de sju länkarna: torrkörning 50109829977, skarp körning 50110277017 (`bekrafta` 7, verifiera 4 av 4). `4ab73ceb` ligger kvar i importens `Verktyg & Maskiner > Lyft & transport` utöver `Bil & Garage > Bil & släp`.
+
+**Pris och lager.** Priserna 499, 1539, 10699, 1559, 659, 1329, 2419 och 539 kronor stämde mot mappningsraderna (`faktiskt` lika med planen och "OK: priset stammer mot regeln"). Lagret är 67, 407, 46, 156, 241, 39, 239 och 44 i sidordningen ovan.
+
+**Skrivning.** Skarp körning 50108172216 (17:00 UTC): verifierade 8 av 8, stämplade 8, stämpelfel 0, recensioner fel 0, översatta 7, dolda 5.
+
+**Live.** `livegrind.py`: 0 avvikelser (orddiff 0 på alla). `livekoll.py`: 7 av 8 OK, alt-texter 41 av 41. Brödsmulan på `44266f7b` visade `Bygg & Renovering > VVS & vatten` i den cachade sidan som hämtades före kategori-bort; efter cacheuppdateringen visar den `Bil & Garage > Bilverktyg` (kontrollerad med JSON-LD).
+
+**Frågor till Leonard.** Inga. Inga eldrivna produkter i rundan.
+
+**Urvalet.** Åtta valda, åtta skrivna, åtta publicerade.
