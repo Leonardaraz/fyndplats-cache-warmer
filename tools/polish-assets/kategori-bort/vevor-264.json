@@ -1,0 +1,27 @@
+{
+  "namn": "vevor-264",
+  "rader": [
+    {
+      "kort": "18e9ecff",
+      "pid": "18e9ecff-d26b-4f6b-94f0-e417ddc9e7f5",
+      "bort": [
+        "Kök & Husgeråd > Miniugnar & airfryers"
+      ],
+      "behall": [
+        "Kök & Husgeråd",
+        "Kök & Husgeråd > Köksmaskiner & Apparater"
+      ]
+    },
+    {
+      "kort": "1662e2dd",
+      "pid": "1662e2dd-1ab4-4460-bcfd-18536609fa6d",
+      "bort": [
+        "Verktyg & Maskiner > Verktygstillbehör"
+      ],
+      "behall": [
+        "Verktyg & Maskiner",
+        "Verktyg & Maskiner > Verkstadsmaskiner"
+      ]
+    }
+  ]
+}
