@@ -1,0 +1,29 @@
+{
+ "namn": "vevor-273",
+ "rader": [
+  {
+   "kort": "916e1f86",
+   "pid": "916e1f86-190b-400a-8f9e-9eabf1307bbc",
+   "bort": [
+    "Bil & Garage > Domkrafter & billyftar",
+    "Bil & Garage"
+   ],
+   "behall": [
+    "Verktyg & Maskiner > Lyft & transport",
+    "Verktyg & Maskiner"
+   ]
+  },
+  {
+   "kort": "328d0a67",
+   "pid": "328d0a67-3f05-4305-be97-2b9bd942b338",
+   "bort": [
+    "Bygg & Renovering > Värme, ventilation & AC",
+    "Bygg & Renovering"
+   ],
+   "behall": [
+    "Bil & Garage > Bil & släp",
+    "Bil & Garage"
+   ]
+  }
+ ]
+}
