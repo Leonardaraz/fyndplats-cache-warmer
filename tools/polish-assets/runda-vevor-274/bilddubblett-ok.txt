@@ -1,0 +1,5 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+a381cdf2 1 4 sedd snett framifrån respektive rakt framifrån
+a381cdf2 1 5 sedd framifrån respektive bakifrån med svansen åt andra hållet
+a381cdf2 4 5 sedd rakt framifrån respektive snett bakifrån
+a381cdf2 5 6 sedd snett bakifrån respektive från sidan
