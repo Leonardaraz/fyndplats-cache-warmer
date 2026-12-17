@@ -1,0 +1,51 @@
+{
+  "92d51133": {
+    "productId": "92d51133-57c8-48db-bf87-0a968941f2d3",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "d2794f92": {
+    "productId": "d2794f92-0399-4336-a799-970916a1d497",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "aba6ef1d": {
+    "productId": "aba6ef1d-5922-471a-81be-952a84fe827b",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1ysxvwx",
+        "betyg": 5,
+        "datum": "2025-11-28",
+        "foton": 0,
+        "text": "It took over a week to deliver even though the ad showed next day delivery. The item was boxed well as expected. I mounted the AIO in the ceiling of the pc box, perfect mounting. There was no instructions indicating which way the cpu block should be oriented. After mounting the AIO with the two water lines at 12 o'clock, power on showed the orientation was wrong. So I recounted the AIO block with the water lines at 3 o'clock position, the water lines close to the dram slots was correct. The AIO displayed max sheet of my AMD 5900X got up to 70 C. The two rub fans plugged into my rgb hub no problem and that sync the fans with the PC fans. At this price point I would recommend purchase, it is a good deal."
+      },
+      {
+        "id": "gen-13glvel",
+        "betyg": 5,
+        "datum": "2025-02-07",
+        "foton": 0,
+        "text": "Great performance, easy to fit, very quiet as well so happy about that, looks nice with all the RGB lights and matches with my set up. I think that's a great value for money, literally can't complain and can't go wrong with Corsair. Great product, extremely happy with my purchase and highly recommended."
+      },
+      {
+        "id": "gen-bgwqzs",
+        "betyg": 4,
+        "datum": "2025-04-12",
+        "foton": 0,
+        "text": "After reading many reviews about this cooler, i decided to take a chance when building my first new system in 10 years!"
+      }
+    ]
+  }
+}
