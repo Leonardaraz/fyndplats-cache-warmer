@@ -1,0 +1,29 @@
+{
+  "namn": "vevor-272",
+  "rader": [
+    {
+      "kort": "63eaa440",
+      "pid": "63eaa440-d373-4da5-a054-fd1b38940ade",
+      "bort": [
+        "Möbler > Kontorstillbehör",
+        "Möbler"
+      ],
+      "behall": [
+        "Sport & Fritid",
+        "Sport & Fritid > Hantverk & sömnad"
+      ]
+    },
+    {
+      "kort": "06efef9f",
+      "pid": "06efef9f-577f-40a5-a270-6b6a7aeae833",
+      "bort": [
+        "Verktyg & Maskiner > Lyft & transport",
+        "Verktyg & Maskiner"
+      ],
+      "behall": [
+        "Företag & Proffs",
+        "Företag & Proffs > Salong & spa"
+      ]
+    }
+  ]
+}
