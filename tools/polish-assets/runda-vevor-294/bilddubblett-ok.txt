@@ -1,0 +1,6 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+1ea81e17 4 5 U-form med grinddörr respektive vinkel sedd från andra sidan
+1ea81e17 1 5 ihopvikt med monteringsdelar respektive uppställd i vinkel
+1ea81e17 1 4 ihopvikt med monteringsdelar respektive uppställd i U-form
+1ea81e17 4 6 U-form sedd framifrån respektive inhägnad sedd snett från hörnet
+1ea81e17 5 6 vinkel med två sidor respektive inhägnad med fyra sidor
