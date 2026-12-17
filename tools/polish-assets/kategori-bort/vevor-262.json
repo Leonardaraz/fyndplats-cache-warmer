@@ -1,0 +1,27 @@
+{
+  "namn": "vevor-262",
+  "rader": [
+    {
+      "kort": "06a93fd7",
+      "pid": "06a93fd7-fb7c-4f66-a470-fbcf27014776",
+      "bort": [
+        "Bil & Garage > Bildelar"
+      ],
+      "behall": [
+        "Bil & Garage",
+        "Bil & Garage > Bilverktyg"
+      ]
+    },
+    {
+      "kort": "02e57cc0",
+      "pid": "02e57cc0-b21e-4d8e-ad21-7c1fd931b1da",
+      "bort": [
+        "Bil & Garage > Vinschar"
+      ],
+      "behall": [
+        "Bil & Garage",
+        "Bil & Garage > Biltillbehör"
+      ]
+    }
+  ]
+}
