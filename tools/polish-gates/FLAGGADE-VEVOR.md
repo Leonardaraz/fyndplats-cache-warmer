@@ -5345,3 +5345,31 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** hamta-live.sh 130 (startad 05:03 UTC): 8 av 8 HTTP 200. livegrind: 0 avvikelser (diff 0, 428 till 472 ord). livekoll: 8 av 8 OK, alt-texter 43 av 43, rätt pris och brödsmula på alla sidor.
 
 **Urvalet.** Åtta valda, åtta skrivna.
+
+(tq) **Runda vevor-266 (2026-12-17): screentrycksmaskin med två stationer, ledstång för utomhustrappa, hyllkonsoler, avspärrningsstolpar med sammetsrep, kantlist, hopfällbart rattställ och två bilförstärkare, åtta egna sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `0228c627`, `0a861cfa`, `1288a1e2`, `16f3fe03`, `1a7fc117`, `05497776`, `18605670` och `1938c872`.
+
+**SKU-krockar.** Inga. SKU skrivna 8 av 8. Inga artikel- eller modellnummer i sidtext, spec, alt-text, SKU, slug eller rundans filer (i källfilerna ersatta med `[modellnummer]`).
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: `0a861cfa` position 2 (en äldre kvinna och ett barn som går ner för en trappa) och `05497776` position 3 (samma foto som position 1). Övriga sidor behöll alla sex. 46 bilder, 0 fynd i bilddubblettgrinden. Alt-texterna är 46 av 46.
+
+**Källkonflikter.** `0a861cfa`: vertikal last står som 90 och 100 kg och sido- och dragkraft som 80 och 90 kg, sidan använder de lägre värdena 90 respektive 80 kg. `1288a1e2`: materialet står som gjutjärn och kolstål (sidan skriver "metall"), formen som triangulär och L-formad (sidan skriver L-formade) och kanterna som vassa och släta (uppgiften utelämnades). `16f3fe03`: basens diameter står som 30 och 32 cm och utelämnades.
+
+**Avvisade kandidater.** `03482ceb` (fyra bilder identiska med publicerade `261499c6`), `088f32b0` (dubblett av `1648aa33`), `06bddab0`, `18489e72`, `145504fd` och `06b3c617` (färre än fem rena bilder eller bilder delade med publicerade syskon).
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterad i `grind-undantag.txt` (läser inte VEVOR:s svenska måttrader). Övriga grindar rena.
+
+**Texterna.** Husregeln från 2026-12-13 följdes. Produktsäkerhet finns på två sidor med uppgifter ur källan: ledstången `0a861cfa` (90 kg vertikalt, 80 kg sido- och dragkraft) och hyllkonsolerna `1288a1e2` (72,6 kg).
+
+**Recensionerna.** 8 översatta och 3 dolda, 0 fel (hämtning 49983802464, skrivning 49984688718). Översatta: `0228c627` gen-zus4w9, `1288a1e2` gen-1swvsv7, `16f3fe03` gen-1j4jb2s, gen-167vazl och gen-f97pno, `1a7fc117` gen-19l86mv, `05497776` gen-n77vxg samt `18605670` gen-4nx61p. Dolda av mig: `16f3fe03` gen-uqmppj (uppgift om leveransen och en mycket lång rad punkter) och gen-42un5y (begäran om faktura med företagsuppgifter och adress) samt `18605670` gen-6zp2qw (saknad del i paketet och garantiärende hos säljaren). Dolda redan vid hämtningen: `0a861cfa` 7, `16f3fe03` 2 och `05497776` 7.
+
+**Kategorier.** Alla åtta sidor har rätt kategori enligt Wix GET med DIRECT_CATEGORIES_INFO. `1288a1e2` hade två felaktiga importlänkar (Hem & Inredning > Förvaring & Organisering och Hem & Inredning) som togs bort med `kategori-bort.yml` och planen `vevor-266`: körning 49985517128 (en tidigare plan som också innehöll `05497776` stoppades i torrkörningen, ingenting skrevs), torrkörning 49985685771 ("2 länkar att ta bort") och skarp körning 49992473251 (06:30 UTC, "2 länkar borttagna, 0 redan borta, 0 fel", verifiera 1 av 1, "1288a1e2 ok, 3 direkta länkar"). Kvar: Bygg & Renovering > Beslag & järnvaror, Bygg & Renovering och All Products. `05497776` har den dolda gamla kategorin Elektronik & Tillbehör > Dator & Gaming som avsedd kategori, så sidan ligger kvar under den synliga Hem & Inredning > Hemelektronik & tillbehör och livekollen markerar den som FEL med flit.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`, körningarna 49984089098, 49984095797, 49984102379, 49984109208, 49984115955, 49984122741, 49984130668 och 49984140337) gav "priset stammer mot regeln" på alla åtta: 1869, 1199, 259, 2419, 769, 2959, 699 och 1099 kr i sidordningen `0228c627`, `0a861cfa`, `1288a1e2`, `16f3fe03`, `1a7fc117`, `05497776`, `18605670`, `1938c872`. Lagret är 32, 71, 14, 375, 245, 51, 286 och 131 i samma ordning. Skrivplanens plan-sha är `88ae099b...`.
+
+**Skrivning.** Torrkörning 49984281356 gick igenom. Skarp körning 49984688718 gick 05:33 till cirka 05:38 UTC, utanför Aosom-fönstret och före VEVOR-synken: text 8 av 8, media 8 av 8, kategorier 16 av 16 rader, SKU 8 av 8, verifiera 8 av 8, 8 stämplade, stämpelfel 0.
+
+**Live.** hamta-live.sh 130: alla åtta sidor hämtade. livegrind: 0 avvikelser (diff 0, 370 till 472 ord). livekoll: 7 av 8 OK, alt-texter 46 av 46, rätt pris på alla sidor. Den åttonde (`05497776`) är det avsedda undantaget ovan.
+
+**Urvalet.** Åtta valda, åtta skrivna.
