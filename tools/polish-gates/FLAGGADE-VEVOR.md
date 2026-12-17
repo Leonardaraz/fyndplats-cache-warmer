@@ -6075,3 +6075,13 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Frågor till Leonard.** Inga nya frågor. Lagerkontrollen av alla 6 783 VEVOR-utkast i mappningen (2026-12-17 22:20 UTC) visar att inga nya osynliga utkast med lager på minst 8 har tillkommit utöver dem som redan granskats. Urvalet för enstaka utkast är därmed uttömt.
 
 **Urvalet.** Hundgrind 813 mm med 4 paneler: lager minst 8, minst fem rena bilder, en variant. Ett syskon per runda, så de övriga hundgrindarna väntade. En vald, en skriven, en publicerad.
+
+(ut) **Sandfiltret `24d1eb30` prövades med utsnitt och förkastades (2026-12-17).**
+
+**Försöket.** Bild 1 bär packbilden med nätadaptern och dess amerikanska kontakt till vänster om filtret, och bild 2 bär AI-bildtext. Efter strykningen av bild 2 återstår bild 3, 4, 5 och 6 som rena, fyra bilder. Ett utsnitt ur bild 1 (`x_480,y_40,w_1100,h_1100`) laddades upp till Media Manager (`b379ce_a8c30373d0d04bb090bba72f7dbba6d8~mv2.jpg`) för att ge den femte bilden.
+
+**Varför det förkastades.** Filtret är 918 px brett och 1 500 px högt i en bild på 1 600 px, och adapterkolumnen sitter strax till vänster om det. En kvadrat som rymmer hela filtret går inte att lägga utan adaptern, och utsnittet ovan kapar tanken nertill. Runbookens beskärningsundantag gäller text som går att skära bort, och varan skärs aldrig i. VEVOR har dessutom inget verktyg för fler bilder. Sidan får bara fyra rena bilder och publiceras därför inte.
+
+**Kvar i Media Manager.** Utsnittsfilen ovan ligger oanvänd kvar, bildstädningen är avstängd. Produkten är orörd.
+
+**Frågor till Leonard.** `24d1eb30` saknar dessutom angiven spänning i källan. Skulle du vilja ha sidan publicerad med fyra bilder är det ett undantag från femregeln som du får bestämma.
