@@ -5373,3 +5373,57 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** hamta-live.sh 130: alla åtta sidor hämtade. livegrind: 0 avvikelser (diff 0, 370 till 472 ord). livekoll: 7 av 8 OK, alt-texter 46 av 46, rätt pris på alla sidor. Den åttonde (`05497776`) är det avsedda undantaget ovan.
 
 **Urvalet.** Åtta valda, åtta skrivna.
+
+(tr) **Runda vevor-267 (2026-12-17): värmeöverföringsvinyl med 30 ark, rullande diskbänk, svart badkarsblandare med klofot, aluminiumprofiler, diskho med tre fack, eldstadsgaller, hundtvättstation och båtstege, åtta egna sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `09ab6b71`, `0f9051b6`, `0fceedb1`, `12999d29`, `09912085`, `0c155487`, `18caac29` och `0ba6c668`. Publicerade färg-, storleks- och modellsyskon med egna bilder: `12999d29` mot `ea815d6b` (svart), `0fceedb1` mot `5bb59939` (krom), `18caac29` mot `edad9566` (högerdörr), `0f9051b6` mot `7bd892fd` (1200 mm), `09912085` mot `f2a4ecda`, `0c155487` mot `fd69c625` (910 mm) och `0ba6c668` mot `0d5d5184` (272 kg).
+
+**SKU-krockar.** Inga. SKU skrivna 8 av 8. Inga artikel- eller modellnummer i sidtext, spec, alt-text, SKU, slug eller rundans filer (i källfilerna ersatta med `[modellnummer]`).
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: `09ab6b71` position 2 (en person som håller en tygpåse med tryckt text), `0f9051b6` position 4 (samma foto som position 1), `0fceedb1` position 2 (en kvinna som badar i ett badkar), `12999d29` position 3 (en skylt med tryckt text om längd i mm och antal på engelska), `0c155487` position 2 (en grupp personer som sitter runt en eldstad), `18caac29` position 2 (en kvinna som tvättar en hund) och `0ba6c668` position 2 (en kvinna som kliver ut ur vattnet på stegen). `09912085` behöll alla sex. 41 bilder, 0 fynd i bilddubblettgrinden (en misstänkt, `0fceedb1` position 4 och 6, olika vinklar och behållen). Alt-texterna är 41 av 41.
+
+**Källkonflikter.** `0ba6c668`: lastkapaciteten står som 180 och 181,44 kg, sidan använder 180 kg. `0c155487`: källan säger både två handtag och ett handtag, bilderna visar två. NSF-uppgiften på `0f9051b6` utelämnades.
+
+**Avvisade kandidater.** `077d17d7` (alla bilder identiska med publicerade `9d013c28`), `0fd43629` (delar bilder med `b807874c`), `0bb3b8e7` (delar bilder med `b665265f`), `14ea835a` (delar position 5 med `486b981e`) och `00bc1000` (delar bilder med `49493dc8`).
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterad i `grind-undantag.txt` (läser inte VEVOR:s svenska måttrader). Övriga grindar rena; varningarna om räkneord utan täckning (fyra på `09ab6b71` och `0f9051b6`, två på `0c155487`) fäller inte.
+
+**Texterna.** Husregeln från 2026-12-13 följdes. "Enligt europeisk standard" på `12999d29` skrevs om till "av europeisk standard". Produktsäkerhet finns på tre sidor med uppgifter ur källan: båtstegen `0ba6c668` (180 kg), eldstadsgallret `0c155487` (20 kg och 300 grader Celsius) och hundtvättstationen `18caac29` (150 kg).
+
+**Recensionerna.** 5 översatta och 1 dold, 0 fel (hämtning 49988877732, skrivning 49992735299). Översatta: `0c155487` gen-2lfxdy, `18caac29` gen-10n6fqn samt `0ba6c668` gen-1868bqr, gen-1ihlqg2 och gen-1q8v86i. Dold av mig: `0fceedb1` gen-atq16l (reklamation och ärendehantering hos säljaren efter ett materialfel). Dolda redan vid hämtningen: `09ab6b71` 3, `0f9051b6` 3, `0fceedb1` 4, `12999d29` 6, `09912085` 2, `0c155487` 3 och `18caac29` 4.
+
+**Kategorier.** Alla åtta sidor har rätt kategori enligt Wix GET med DIRECT_CATEGORIES_INFO. `12999d29` hade två felaktiga importlänkar (Verktyg & Maskiner > Verktygstillbehör och Verktyg & Maskiner) som togs bort med `kategori-bort.yml` och planen `vevor-267`: torrkörning 49993574469 ("2 länkar att ta bort, 0 redan borta") och skarp körning 49996724531 (07:00 UTC, "2 länkar borttagna, 0 redan borta, 0 fel", verifiera 1 av 1, "12999d29 ok, 3 direkta länkar"). Kvar: Bygg & Renovering, Bygg & Renovering > Byggmaterial & byggverktyg och All Products.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`, körningarna 49989081102, 49989088997, 49989097558, 49989105828, 49989113680, 49989121605, 49989129493 och 49989137642) gav "priset stammer mot regeln" på alla åtta: 299, 2979, 799, 1549, 4599, 659, 11179 och 1199 kr i sidordningen `09ab6b71`, `0f9051b6`, `0fceedb1`, `12999d29`, `09912085`, `0c155487`, `18caac29`, `0ba6c668`. Lagret är 60, 146, 8, 349, 25, 271, 32 och 107 i samma ordning. Skrivplanens plan-sha är `3a7db3e8...`.
+
+**Skrivning.** Torrkörning 49989245147 gick igenom. Skarp körning 49992735299 gick 06:31 till cirka 06:36 UTC, utanför Aosom-fönstret och före VEVOR-synken: text 8 av 8, media 8 av 8, kategorier 16 av 16 rader, SKU 8 av 8, verifiera 8 av 8, 8 stämplade, stämpelfel 0.
+
+**Live.** hamta-live.sh 130: 8 av 8 HTTP 200. livegrind: 0 avvikelser (diff 0, 383 till 409 ord). livekoll: 8 av 8 OK, alt-texter 41 av 41, rätt pris och brödsmula på alla sidor.
+
+**Urvalet.** Åtta valda, åtta skrivna.
+
+(ts) **Runda vevor-268 (2026-12-17): plyoboxar i tre storlekar, vit värmeöverföringsvinyl på rulle, hopfällbar aluminiumstege, vikbar säkerhetsgrind, hydrauliska hjulvagnar, tvätthylla med sex lager, hopfällbar sparkcykel och beröringsfri sensorkran, åtta egna sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `16d7acf8`, `1ae4c023`, `130b5927`, `133c7f33`, `19946604`, `10a4dc76`, `038c7564` och `1801dd29`. Publicerade syskon med annan färg eller modell och egna bilder: `16d7acf8` mot `9a797794` (svart), `1ae4c023` mot `e86357a9` (svart vinyl), `130b5927` mot `626dfc0b`, `133c7f33` mot `179a697d`, `19946604` mot `10daf5f0`, `10a4dc76` mot `e8141884` (vit), `038c7564` mot `3af1a773` (grå) och `1801dd29` mot `2c7f9c16`.
+
+**SKU-krockar.** Inga. SKU skrivna 8 av 8. Inga artikel- eller modellnummer i sidtext, spec, alt-text, SKU, slug eller rundans filer (i källfilerna ersatta med `[modellnummer]`).
+
+**Bilder.** Struket enligt `bilder-bort.tsv`, alla position 2: `1ae4c023` (en person som bär en tygpåse med tryckt text), `130b5927` (en man med hjälm och arbetskläder som klättrar på stegen) och `038c7564` (en man och en pojke som åker sparkcyklar). Övriga fem sidor behöll alla sex. 45 bilder, 0 fynd och 0 misstänkta i bilddubblettgrinden. Alt-texterna är 45 av 45.
+
+**Källkonflikter.** `16d7acf8`: 225 och 227 kg, sidan använder 225 kg. `130b5927`: utdraget läge 463 cm (lägre än 465), last 145 kg (lägre än 149,7), vikt och ihopfälld höjd utelämnades. `19946604`: den lägre lasten 650 kg per vagn. `10a4dc76`: arbetskapaciteten 150 kg (lägre än 260). `038c7564`: 99,8 kg, den motstridiga uppgiften 220 kg är en pundangivelse som skrivits som kilo och utelämnades. `1801dd29`: batterierna köper du separat står i vanliga frågor.
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterad i `grind-undantag.txt` (läser inte VEVOR:s svenska måttrader). Övriga grindar rena; varningarna om räkneord utan täckning (tre på `130b5927`, två på `133c7f33` och `1801dd29`, fyra på `16d7acf8` och `1ae4c023`) fäller inte.
+
+**Texterna.** Husregeln från 2026-12-13 följdes. Produktsäkerhet finns på fem sidor med uppgifter ur källan: plyoboxarna `16d7acf8` (225 kg), stegen `130b5927` (145 kg), hjulvagnarna `19946604` (650 kg per vagn), tvätthyllan `10a4dc76` (150 kg, hyllnät 20 kg, krokar 10 kg, hängstång 5 kg) och sparkcykeln `038c7564` (99,8 kg, från 8 år).
+
+**Recensionerna.** 10 översatta och 2 dolda, 0 fel (hämtning 49990982369, skrivning 49993444296). Översatta: `16d7acf8` gen-lllwi4, gen-3sn9o6 och gen-r1v9tc, `130b5927` gen-oiv17l, `19946604` gen-cv0igp samt `10a4dc76` gen-1ek0uy0, gen-d2htol, gen-ac8dqq, gen-1p9kdv4 och gen-kusm1f. Dolda av mig: `130b5927` gen-xhw4po (egen användning som ställning med sittande och uppgift om belastning) och gen-t9iljq (skada vid leveransen och säljaren). Dolda redan vid hämtningen: `16d7acf8` 4, `133c7f33` 4, `19946604` 3, `038c7564` 5 och `1801dd29` 2.
+
+**Kategorier.** Alla åtta sidor har rätt kategori enligt Wix GET med DIRECT_CATEGORIES_INFO. `038c7564` hade två felaktiga importlänkar (Sport & Fritid > Bollsport och Sport & Fritid) som togs bort med `kategori-bort.yml` och planen `vevor-268`: torrkörning 49994602215 ("2 länkar att ta bort, 0 redan borta") och skarp körning 49996973965 (07:02 UTC, "2 länkar borttagna, 0 redan borta, 0 fel", verifiera 1 av 1, "038c7564 ok, 3 direkta länkar"). Kvar: Barn & Familj, Barn & Familj > Sparkcyklar för barn och All Products. `19946604` (Verkstadsutrustning och Domkrafter & billyftar) och `10a4dc76` (Tvätt & städ och Förvaring & Organisering) har två passande löv var och lämnades som de är.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`, körningarna 49991227828, 49991240344, 49991252978, 49991265402, 49991278147, 49991290976, 49991303636 och 49991316658) gav "priset stammer mot regeln" på alla åtta: 1479, 319, 2069, 1899, 3939, 1259, 749 och 1539 kr i sidordningen `16d7acf8`, `1ae4c023`, `130b5927`, `133c7f33`, `19946604`, `10a4dc76`, `038c7564`, `1801dd29`. Lagret är 97, 15, 80, 65, 97, 48, 73 och 16 i samma ordning. Skrivplanens plan-sha är `39c1dd5e...`.
+
+**Skrivning.** Torrkörning 49991500947 gick igenom. Skarp körning 49993444296 gick 06:37 till 06:41 UTC, utanför Aosom-fönstret och före VEVOR-synken: text 8 av 8, media 8 av 8, kategorier 16 av 16 rader, SKU 8 av 8, verifiera 8 av 8, 8 stämplade, stämpelfel 0.
+
+**Live.** hamta-live.sh 130: 8 av 8 HTTP 200. livegrind: 0 avvikelser (diff 0, 380 till 472 ord). livekoll: 8 av 8 OK, alt-texter 45 av 45, rätt pris och brödsmula på alla sidor.
+
+**Urvalet.** Åtta valda, åtta skrivna.
