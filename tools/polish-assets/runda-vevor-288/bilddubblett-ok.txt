@@ -1,0 +1,6 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+8c76523f 4 5 samma lås från två sidor, spegelvänd vy med olika vinkel
+8f9a27de 3 6 samma avdelare i L-form från olika håll
+8f9a27de 4 5 spegelvänd vy med olika vinkel
+bd07d7ba 4 6 samma ugn från två håll, spegelvänd vy med olika vinkel
+20706ada 1 6 samma raketkök sett från motsatta sidor
