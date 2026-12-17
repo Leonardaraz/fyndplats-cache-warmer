@@ -5950,3 +5950,28 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Frågor till Leonard.** Elprodukter utan angiven spänning hoppades över (`67fa784a` värmepress). Eldomkrafterna `1ed360f2`, `ad554fe5`, `c26eec59` och `d73b2487` publicerades inte eftersom bilderna visar tillbehör som inte medföljer. Pressbackarna på 19 kN (`eaa6631d`) och V-profil (`368b837e`) är separata utkast.
 
 **Urvalet.** Åtta valda, åtta skrivna, åtta publicerade. Reserver kvar efter rundan: `d2794f92` hundgrind (en AI-bildtext att stryka) och `24d1eb30` sandfilter (spänning oklar).
+
+
+(uo) **Runda vevor-290 (2026-12-17): variabel spänningstransformator, vikbar hundgrind och CPU-vätskekylare, tre publicerade sidor.**
+
+**Sammanslagningar.** Inga. Tre fristående sidor: `92d51133`, `d2794f92` och `aba6ef1d`. Utkastsyskon som inte slagits ihop: `92d51133` med `2315a885` (1000 VA, bild 5 och 6 ligger 23 bitar från `92d51133`), `d2794f92` med `52f14465` (4 paneler, 753 mm) och `b76e5d11` (610 mm).
+
+**SKU-krockar.** Inga.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: bild 2 på alla tre (AI-bildtext på `92d51133` och `d2794f92`, datorchassi som scen med annan utrustning på `aba6ef1d`). Kvitterad likhet (`OK_ALL`): `d2794f92` (4,5), olika uppställning. `bygg-axelfacit.py` kvitterad. Alt-texterna skrevs efter att kontaktark över alla sex bilder per produkt hade tittats igenom.
+
+**Texterna.** `92d51133` har angiven spänning (AC 230 V in). `d2794f92`: tum-värden i källan utelämnade, bara mm används, "däck" utelämnat ur användningsområdena. `aba6ef1d`: Intel- och AMD-socklarna och Windows-versionerna utelämnade, bara 12 V DC och måtten används.
+
+**Recensionerna.** `aba6ef1d`: en översatt (gen-bgwqzs), två dolda: gen-1ysxvwx (egen montering, leveranstid och en annan processormodell) och gen-13glvel (jämförelse med ett annat varumärke). `92d51133` och `d2794f92` saknar recensioner.
+
+**Kategorier.** `Bygg & Renovering > El & installation` (`92d51133`), `Husdjur > Hundgrindar` (`d2794f92`), `Hem & Inredning > Hemelektronik & tillbehör` (`aba6ef1d`). Kontrollerat mot butiken efter skrivningen: bara de avsedda länkarna, inga felaktiga importlänkar, ingen `kategori-bort`-plan behövdes. `Elektronik & Tillbehör > Dator & Gaming` är fortfarande dolt, så kylaren ligger under Hemelektronik som `b3296101`.
+
+**Pris och lager.** Priserna stämde mot mappningsraderna: 1 129, 1 699 och 1 419 kr. Lager 16, 70 och 36.
+
+**Skrivning.** Skarp körning 50156079088 (plan sha `5a2637f5...`, torrkörning 50154330429): verifierade 3 av 3, stämplade 3, stämpelfel 0, recensioner fel 0 (översatta 1, dolda 2). Skrivningen startades 20:58 UTC, strax efter VEVOR-synkens fönster (minut 45 till 57) och före nästa Aosom-fönster.
+
+**Live.** `livegrind.py`: 0 avvikelser (orddiff 0 på alla tre). `livekoll.py`: 3 av 3 OK, alt-texter 15 av 15.
+
+**Frågor till Leonard.** `e040fdca` (varmhållare 1500 W med 6 bunkar) och `24d1eb30` (sandfilter med appstyrd ventil) har ingen angiven spänning i källan och publicerades därför inte. `aba6ef1d` ligger i Hemelektronik eftersom Dator & Gaming är dolt. Resterande utkast med lager på minst 8 har bilder som bryter mot reglerna (personer, bilscener, dubbletter av publicerade sidor, tum- och lbs-texter) eller saknar angiven spänning, och urvalet är därmed uttömt för enstaka utkast.
+
+**Urvalet.** Bara tre uppfyllde alla krav (lager minst 8, minst fem rena bilder, en variant). Tre valda, tre skrivna, tre publicerade.
