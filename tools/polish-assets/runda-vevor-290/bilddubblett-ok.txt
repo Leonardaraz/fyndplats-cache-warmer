@@ -1,0 +1,2 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+d2794f92 4 5 olika uppställning: böjd linje med stödfötter respektive vinkel i annan vy
