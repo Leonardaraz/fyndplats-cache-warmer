@@ -1,0 +1,29 @@
+{
+ "namn": "vevor-274",
+ "rader": [
+  {
+   "kort": "a381cdf2",
+   "pid": "a381cdf2-b55f-4252-9403-4bf00f2dbcf4",
+   "bort": [
+    "Bil & Garage > Elbilsladdning & solenergi",
+    "Bil & Garage"
+   ],
+   "behall": [
+    "Bygg & Renovering > El & installation",
+    "Bygg & Renovering"
+   ]
+  },
+  {
+   "kort": "ca3eb9af",
+   "pid": "ca3eb9af-4d78-4cc8-8c8d-7d770d5b7801",
+   "bort": [
+    "Bil & Garage > Bil & släp",
+    "Bil & Garage"
+   ],
+   "behall": [
+    "Verktyg & Maskiner > Lyft & transport",
+    "Verktyg & Maskiner"
+   ]
+  }
+ ]
+}
