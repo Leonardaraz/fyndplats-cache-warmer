@@ -5427,3 +5427,27 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** hamta-live.sh 130: 8 av 8 HTTP 200. livegrind: 0 avvikelser (diff 0, 380 till 472 ord). livekoll: 8 av 8 OK, alt-texter 45 av 45, rätt pris och brödsmula på alla sidor.
 
 **Urvalet.** Åtta valda, åtta skrivna.
+
+(tt) **Runda vevor-269 (2026-12-17): tre bröllopsblomställ, D-ringsschacklar, eldglas, takfläkt och tvätthylla, sju egna sidor.**
+
+**Sammanslagningar.** Inga. Sju fristående sidor: `14ec5f1b`, `0246a5d4`, `103d10f0`, `07fa6832`, `188c47cd`, `078e3ba0` och `10457418`. Publicerade syskon med annan färg eller storlek: `14ec5f1b` och `0246a5d4` mot `2dc26237`, `078e3ba0` mot `48dc6a27`, `10457418` mot `11526e61` och `07fa6832` mot `fb541140`.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: `07fa6832` position 2 (en bil med tydligt synligt märke och en liten infälld bild av schackeln) och `188c47cd` position 5 (samma foto som position 3). Övriga fem sidor behöll alla sex. Alt-texterna är 40 av 40.
+
+**Källkonflikter.** `10457418`: största lasten 172,37 kg utelämnades (den lägre arbetskapaciteten 75 kg gäller), och bredden 76 cm användes i stället för 800 mm. `078e3ba0`: måtten skrivs i 1800 mm.
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterad i `grind-undantag.txt` (läser inte VEVOR:s svenska måttrader). Övriga grindar rena.
+
+**Texterna.** Husregeln från 2026-12-13 följdes. Produktsäkerhet finns på sex sidor (alla utom `078e3ba0`).
+
+**Recensionerna.** 10 översatta och 2 dolda, 0 fel (hämtning 49995933906, skrivning 49997220784). Översatta: `07fa6832` gen-1jd5o9c, `078e3ba0` gen-d4q5fq, gen-dvelw7 och gen-19bgcx7 samt `10457418` gen-koqp63, gen-1sa5a46, gen-193qbzx, gen-921dnc, gen-1da9ul0 och gen-19g6yd2. Dolda av mig: `07fa6832` gen-cn2esu (jämför hållfastheten med andra märken och hänvisar till ett test på nätet) och `078e3ba0` gen-w54jdz (uppger en saknad del för att välja fläktens höjd, vilket motsäger sidans uppgift om medföljande nedstänger). Dolda redan vid hämtningen: `14ec5f1b` 4, `0246a5d4` 4, `103d10f0` 4 och `188c47cd` 3.
+
+**Kategorier.** Kategorierna är `Hem & Inredning > Dekoration & Prydnad` (blomställen), `Bil & Garage > Vinschar` (`07fa6832`), `Trädgård & Utemöbler > Eldkorgar & eldstäder` (`188c47cd`), `Bygg & Renovering > Värme, ventilation & AC` (`078e3ba0`) och `Hem & Inredning > Förvaring & Organisering` (`10457418`). Blomställen ligger dessutom i Jul & Högtider > Kalas & Fest genom importlänkarna, precis som de redan publicerade blomställssidorna `633deeb5` och `2dc26237`, så de lämnades som de är (livekoll flaggar brödsmulan på de tre sidorna, men den är avsiktlig). Ingen `kategori-bort` behövdes i runda 269. `10457418` har två passande löv (Tvätt & städ och Förvaring & Organisering) och lämnades som den är.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`, körningarna 49995958605, 49995971544, 49995984335, 49995997292, 49996009350, 49996022501 och 49996035843) gav "priset stammer mot regeln" på alla sju: 1739, 1899, 1499, 379, 269, 1899 och 899 kr i sidordningen `14ec5f1b`, `0246a5d4`, `103d10f0`, `07fa6832`, `188c47cd`, `078e3ba0`, `10457418`. Lagret är 72, 61, 52, 141, 19, 12 och 145 i samma ordning. Skrivplanens plan-sha är `bc40731b...`.
+
+**Skrivning.** Torrkörning 49996258380 gick igenom. Skarp körning 49997220784 gick 07:03 till cirka 07:08 UTC, utanför Aosom-fönstret och före VEVOR-synken: text 7 av 7, media 7 av 7, kategorier 14 av 14 rader, SKU 7 av 7, verifiera 7 av 7, 7 stämplade, stämpelfel 0.
+
+**Live.** hamta-live.sh 130: 7 av 7 HTTP 200. livegrind: 0 avvikelser (diff 0, 375 till 456 ord). livekoll: 4 av 7 OK, alt-texter 40 av 40. De tre som flaggas är blomställssidorna, där brödsmulan är Hem > Jul & Högtider > Kalas & Fest (se Kategorier).
+
+**Urvalet.** Sju valda, sju skrivna.
