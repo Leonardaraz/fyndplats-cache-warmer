@@ -1,0 +1,2 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+52f14465 4 5 U-form med grinddörr respektive vinkel sedd från andra sidan
