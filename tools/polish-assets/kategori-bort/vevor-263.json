@@ -1,0 +1,62 @@
+{
+  "namn": "vevor-263",
+  "rader": [
+    {
+      "kort": "00421247",
+      "pid": "00421247-1c59-44de-8a0f-24a19f2c1f04",
+      "bort": [
+        "Bil & Garage > Flakboxar & pickuptillbehör"
+      ],
+      "behall": [
+        "Bil & Garage",
+        "Bil & Garage > Verkstadsutrustning"
+      ]
+    },
+    {
+      "kort": "01fcb81e",
+      "pid": "01fcb81e-eb46-4d36-915b-003328ad595d",
+      "bort": [
+        "Kök & Husgeråd > Miniugnar & airfryers"
+      ],
+      "behall": [
+        "Kök & Husgeråd",
+        "Kök & Husgeråd > Köksmaskiner & Apparater"
+      ]
+    },
+    {
+      "kort": "051f9f47",
+      "pid": "051f9f47-7715-4ce5-a69d-63ed485fb879",
+      "bort": [
+        "Företag & Proffs > Storkök & restaurang",
+        "Företag & Proffs"
+      ],
+      "behall": [
+        "Kök & Husgeråd",
+        "Kök & Husgeråd > Köksöar & köksvagnar"
+      ]
+    },
+    {
+      "kort": "0c137282",
+      "pid": "0c137282-51b5-479b-abe5-f61ec8340a2f",
+      "bort": [
+        "Bil & Garage > Domkrafter & billyftar",
+        "Bil & Garage"
+      ],
+      "behall": [
+        "Verktyg & Maskiner",
+        "Verktyg & Maskiner > Lyft & transport"
+      ]
+    },
+    {
+      "kort": "12ffdca7",
+      "pid": "12ffdca7-7e3d-455a-bc06-98f9e81a918b",
+      "bort": [
+        "Kök & Husgeråd > Miniugnar & airfryers"
+      ],
+      "behall": [
+        "Kök & Husgeråd",
+        "Kök & Husgeråd > Köksmaskiner & Apparater"
+      ]
+    }
+  ]
+}
