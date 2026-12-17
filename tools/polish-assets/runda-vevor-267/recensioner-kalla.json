@@ -1,0 +1,120 @@
+{
+  "09ab6b71": {
+    "productId": "09ab6b71-6de7-4769-a74e-3b2677ef4eb7",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "0f9051b6": {
+    "productId": "0f9051b6-9206-4655-aeca-eb61f2d8bc97",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "0fceedb1": {
+    "productId": "0fceedb1-e322-44dc-a3ae-3c36f5edd8ae",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-atq16l",
+        "betyg": 5,
+        "datum": "2026-09-27",
+        "foton": 0,
+        "text": "Auch wenn bei der ersten Bestellung ein Materialfehler vorlag, war die Reklamation mehr als perfekt, ob Beantragung oder der Ablauf 👍👍👍."
+      }
+    ]
+  },
+  "12999d29": {
+    "productId": "12999d29-8368-457a-8ec0-39faef98d631",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "09912085": {
+    "productId": "09912085-dbb7-485e-b622-7748195d7ac9",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "0c155487": {
+    "productId": "0c155487-4f64-41c9-976c-0677c9f13b00",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-2lfxdy",
+        "betyg": 4,
+        "datum": "2026-07-18",
+        "foton": 0,
+        "text": "Great grill, the metal is a little thinner than I expected But works fine would recommend for occasional use only"
+      }
+    ]
+  },
+  "18caac29": {
+    "productId": "18caac29-20a7-4074-93b0-c16509af6aea",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-10n6fqn",
+        "betyg": 5,
+        "datum": "2026-04-30",
+        "foton": 0,
+        "text": "The tub is great, high quality and really easy to install and to use. It is also very easy to clean."
+      }
+    ]
+  },
+  "0ba6c668": {
+    "productId": "0ba6c668-438b-4fb0-9bf6-4cc6b100830a",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1868bqr",
+        "betyg": 5,
+        "datum": "2026-08-04",
+        "foton": 0,
+        "text": "Great purchase! This boat ladder has made my daily use much more convenient. The weight capacity is perfect for my workload. It's sturdy, and all the parts feel high-end."
+      },
+      {
+        "id": "gen-1ihlqg2",
+        "betyg": 5,
+        "datum": "2026-07-15",
+        "foton": 0,
+        "text": "Haven’t installed it yet, but from what it looks is gonna be a perfect fit and really good quality I think the fit is gonna be up to me not the product"
+      },
+      {
+        "id": "gen-1q8v86i",
+        "betyg": 4,
+        "datum": "2026-09-01",
+        "foton": 0,
+        "text": "etwas wackelig - aber brauchbar. bin nur nicht sicher ob wirklich alles aus Edelstahl ist- wird sich nach einiger zeit weisen"
+      }
+    ]
+  }
+}
