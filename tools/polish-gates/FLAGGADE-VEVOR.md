@@ -5805,3 +5805,98 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Frågor till Leonard.** Inga. Inga eldrivna produkter i rundan.
 
 **Urvalet.** Åtta valda, åtta skrivna, åtta publicerade.
+
+
+(ui) **Runda vevor-284 (2026-12-17): skjutgrindssats, fetthink, 12 V luftkompressor, dubbelfritös, gipsslip, vattendestillator, airless sprutpistol och elhyvel, åtta publicerade sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `490a7fab`, `471f3014`, `4ebb9065`, `4b5ae150`, `427aca17`, `4d9885ed`, `43abb9d4` och `483338e3`. `427aca17` har ett utkastsyskon, `5fd6c3b1`, som inte slagits ihop.
+
+**SKU-krockar.** Inga. `gate-sku.py` ren.
+
+**Bilder.** Struket enligt `bilder-bort.tsv` efter fotogranskning och tvillingkontroll mot publicerade sidor. Grindundantag står i `grind-undantag.txt` (`bygg-axelfacit.py` kvitterad).
+
+**Texterna.** Källkonflikter löstes med det lägre värdet eller utelämnades: `471f3014` kapacitet 20 liter (källan har också 22,7), `427aca17` effekt 750 W (källan har också 850) och längden utelämnad. `4d9885ed` vattendestillatorn är skriven som enbart vattendestillator, utan alkoholbruk, och den är därför inte en spritapparat; flaggad för Leonard ifall källan avsåg annat. Elprodukterna har uppgiven spänning i källan.
+
+**Recensionerna.** Dolda av mig: `4ebb9065` gen-13jxgns och `4d9885ed` gen-1cok87k. Övriga översatta eller lämnade enligt reglerna.
+
+**Kategorier.** Sidorna ligger i `Trädgård & Utemöbler > Staket & grindar`, `Kök & Husgeråd > Köksredskap & Tillbehör`, `Bil & Garage > Biltillbehör`, `Kök & Husgeråd > Köksmaskiner & Apparater` (`4b5ae150`, `4d9885ed`), `Verktyg & Maskiner > Elverktyg` (`427aca17`, `483338e3`) och `Bygg & Renovering > Färg & tapet`. Importen hade lagt `490a7fab`, `471f3014` och `483338e3` i fel avdelningar; planen `vevor-284` tog bort fem länkar (verifiera ok). `427aca17` ligger kvar i importens `Bygg & Renovering > Byggmaterial & byggverktyg`.
+
+**Pris och lager.** Priserna stämde mot mappningsraderna (`faktiskt` lika med planen).
+
+**Skrivning.** Skarp körning 50126782242: verifierade 8 av 8, stämplade 8, stämpelfel 0.
+
+**Frågor till Leonard.** Vattendestillatorn `4d9885ed` (vatten enbart). Kapacitetskonflikten på `471f3014` och effekt- och längdkonflikten på `427aca17`.
+
+**Urvalet.** Åtta valda, åtta skrivna, åtta publicerade.
+
+(uj) **Runda vevor-285 (2026-12-17): kabelskyddsramp, vätskeutsug, poolpump, kugghjulsavdragare, trappstege, stekpannor, hundcykelkärra och stolpbas, åtta publicerade sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `59e4d888`, `5d35a17c`, `576f30ef`, `515a9a48`, `58ad35fa`, `55a7911d`, `51234b92` och `5d8369bc`. Bortvalda: `5cfaff76` växelriktare (FCC och CE på etiketten och en person på bild), `525becb6` sockervaddsmaskin, `548fed83` konststen (reserv), och tvillingar till publicerade sidor `51855aaa`, `55f14129`, `548f2ae1` och `52db9f60`. Fotoavvisade: `503c0f0f`, `5026e49e`, `50aa0701`, `549bda22`, `54465c3f`, `51f3287d`, `52d1be75`, `547d15aa`, `5479b53d`, `57d9e858`, `51551c7e`, `58bef6ab`, `527173ce`, `5d90fd93`, `56568a42`, `55efab54` och `5adc12f2`.
+
+**SKU-krockar.** Inga.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`. `bygg-axelfacit.py` kvitterad.
+
+**Texterna.** `5d8369bc` stolpbas: källan har "1 st" men också "Antal: 4 st"; sidan säger bara det som stämmer i båda, men antalet bör kontrolleras av Leonard.
+
+**Recensionerna.** Sex översatta, tre dolda: `55a7911d` gen-1o4or2p, `51234b92` gen-117gtp och `5d8369bc` gen-x8srks.
+
+**Kategorier.** `Bygg & Renovering > El & installation`, `Bil & Garage > Bilverktyg`, `Trädgård & Utemöbler > Pool & spa`, `Verktyg & Maskiner > Handverktyg`, `Verktyg & Maskiner > Stegar & ställningar`, `Kök & Husgeråd > Köksredskap & Tillbehör`, `Husdjur > Hundvagnar` och `Bygg & Renovering > Trall & räcken`. `515a9a48` hade en extra brödsmula `Bil & Garage > Bilverktyg` från importen; planen `vevor-285` (sha `c81fbabd...`) tog bort två länkar: torrkörning 50136705725, skarp körning 50137129558 (verifiera ok, 3 direkta länkar). `5d35a17c` ligger kvar i importens `Verkstadsutrustning` och `59e4d888` i `Företag & Proffs > Butik...`.
+
+**Pris och lager.** Priserna stämde mot mappningsraderna.
+
+**Skrivning.** Skarp körning 50132792337: verifierade 8 av 8, stämplade 8, stämpelfel 0.
+
+**Live.** `livegrind.py`: 0 avvikelser. `livekoll.py`: 7 av 8 OK före kategorirättningen, alt-texter 43 av 43.
+
+**Frågor till Leonard.** Antalet på `5d8369bc`. Växelriktaren `5cfaff76` (FCC och CE) publicerades inte.
+
+**Urvalet.** Åtta valda, åtta skrivna, åtta publicerade.
+
+(uk) **Runda vevor-286 (2026-12-17): iskylare, bandningssats, stegstabilisator, släpvagnsflyttare, fickdörrsram, pergolasats, bogserbar tub och vinschremmar, åtta publicerade sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `6e24ec6d`, `6e75089a`, `666262d6`, `67fb4eee`, `62ca30ae`, `62cbf419`, `603dfe79` och `6cad6d7a`. Utkastsyskonfamiljer som inte slagits ihop: iskylare, stegstabilisatorer, släpvagnsflyttare, fickdörrssatser, pergolasatser, bogserbara tubar och vinschremmar. Fotoavvisade eller strukna: `6f9ef86a`, `6d5cc74a`, `641beec7`, `6011feb8`, `6ff14542`, `6dedf237`, `69114bb4`, `6eafdf01` (CE och FC på etiketten), `6ebee087`, `6d7e4295`, `6897d4f4`, `6bec5266`, `6324ae74`, `6bdb4452`, `6785d458`, `6c21e6f6`, `62597026`, `61db1ed2`, `639ab83c`, `6b4b9453`, `670caa17`, `6a3d6af1`, `63d57d1d`, `6e474b38`, `6a31bded`, `6b29c949`, `6dfd4e5b`, `6c9f4df4`, `6eb298ab`, `6f2f9cd0`, `6ec969cc`, `64c2c279`, `624b578b`, `69ac2b2d`, `61a0b0fb`, `621f7996`, `6a4723f8` och `6679b456`. Tvillingar eller syskon till publicerade sidor: `617de128`, `6935f152`, `65fae336`, `62771539`, `6be7bb69`, `67a11af3`, `6d5623be`, `62b0bdd0`, `6a18753e`, `6897f0c5`, `66cd6e5b`, `63f47f84` och `6b4ed5c1`.
+
+**SKU-krockar.** Inga.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`. `62cbf419` har en knapp likhet (23 bitar) med en publicerad pergolasats och kvitterades efter visuell kontroll.
+
+**Texterna.** `6e24ec6d` källan har "1,2 l" mot 25,3 liter; 25,3 liter används. `62ca30ae` "20 till 32 mm" och exempeldörr på bild 6. `603dfe79` kapacitet 140 mot 154 kg; 140 används. `6e75089a` bild 3 visar lösa delar.
+
+**Recensionerna.** Nio översatta, fem dolda: `6e24ec6d` gen-pbalg7 och gen-h1rjkf, `666262d6` gen-19rr2et, `67fb4eee` gen-13ve4ty och `603dfe79` gen-1si7ns5.
+
+**Kategorier.** `Företag & Proffs > Storkök & restaurang` (`6e24ec6d`), `Verktyg & Maskiner > Kompressorer & tryckluft`, `Verktyg & Maskiner > Stegar & ställningar`, `Bil & Garage > Bil & släp` (`67fb4eee`, `6cad6d7a`), `Bygg & Renovering > Dörrar & dörrbeslag`, `Bygg & Renovering > Beslag & järnvaror` och `Sport & Fritid > Båt & vattensport`. `6e24ec6d` låg också i importens `Sport & Fritid > Camping & kylboxar`; planen `vevor-286` (sha `ca1cd06b...`) tog bort två länkar: torrkörning 50138191974, skarp körning 50138447844 (verifiera ok, 3 direkta länkar). `6e75089a` ligger kvar i `Lyft & transport`, `62cbf419` i `Trädgård > Solskydd & Paviljonger` och `6cad6d7a` i `Vinschar`.
+
+**Pris och lager.** Priserna stämde mot mappningsraderna.
+
+**Skrivning.** Skarp körning 50134545437: verifierade 8 av 8, stämplade 8, stämpelfel 0, recensioner fel 0.
+
+**Live.** `livegrind.py`: 0 avvikelser. `livekoll.py`: 7 av 8 OK före kategorirättningen, alt-texter 40 av 40.
+
+**Frågor till Leonard.** Spänningslösa elprodukter `6f9ef86a` och `6d7e4295` publicerades inte. Manöverdonet `6eafdf01` har CE och FC på etiketten.
+
+**Urvalet.** Åtta valda, åtta skrivna, åtta publicerade.
+
+(ul) **Runda vevor-287 (2026-12-17): ledstång, borrskåp, soffbord, membranpump, kabelräckessats, tvätthylla, metallskärm och väggsängsbeslag, åtta publicerade sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `7b16d219`, `71e7a847`, `747674e4`, `72d25830`, `7bb4b9aa`, `8a5d517b`, `8c7ab6ac` och `8b7697b5`. `8a5d517b` är ett syskon till en publicerad sexlagershylla; `72d25830` liknar publicerade polypropylenpumpar; `8c7ab6ac` har ett utkastsyskon, `8c7ba4b4`. Bortvalda: `7e60e2e9` spisskärm (bild 1, 3 och 4 är samma foto, även spegelvänt), `7d59f18f` (storleksyskon till lastbilsverktygslåda), exakta dubbletter av publicerade sidor `708e4a46`, `7bd4d29d`, `7c9fc06e`, `7728430b`, `758d6327` och `7e5b7fff`, samt fotoavvisade `79780e9d`, `76bc9bef`, `7375e1b8`, `770095eb`, `74238fc7`, `71775e6e`, `76d912e5`, `7d778b2a`, `7ab55140`, `77ced3ba`, `78367a64`, `757fa4b1`, `7a9632eb`, `7bf8496d`, `71270c16`, `7115659b`, `7b4d99ba`, `72505c9a`, `747f919d`, `73ae695f`, `8919f83f`, `883f7d22`, `8253bd4c` och `8761d922`.
+
+**SKU-krockar.** Inga.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`. `bygg-axelfacit.py` kvitterad.
+
+**Texterna.** `8c7ab6ac` måttkonflikt 113, 122 och 120 cm; 113 används.
+
+**Recensionerna.** Tolv översatta, åtta dolda: `72d25830` gen-thq6uv och gen-m8cg0a, `7bb4b9aa` gen-syeti9, gen-16gqd76 och gen-xiru64, `8b7697b5` gen-1w7i8zf, gen-bdpsm3 och gen-1fv9twy.
+
+**Kategorier.** `Bygg & Renovering > Trall & räcken` (`7b16d219`, `7bb4b9aa`), `Verktyg & Maskiner > Verktygsvagnar & verktygslådor`, `Möbler > Soffbord & småbord`, `Bygg & Renovering > Pumpar` (`72d25830`), `Hem & Inredning > Tvätt & städ`, `Trädgård & Utemöbler > Staket & grindar` och `Möbler > Sängar & sovrum`. `72d25830` låg också i importens `Bil & Garage > Verkstadsutrustning`; planen `vevor-287` (sha `e912fccc...`) tar bort de två länkarna.
+
+**Pris och lager.** Priserna stämde mot mappningsraderna.
+
+**Skrivning.** Skarp körning 50135656666: verifierade 8 av 8, stämplade 8, stämpelfel 0, recensioner fel 0.
+
+**Live.** `livegrind.py`: 0 avvikelser (orddiff 0 på alla). `livekoll.py`: 8 av 8 OK, alt-texter 44 av 44.
+
+**Frågor till Leonard.** Inga. Inga eldrivna produkter i rundan.
+
+**Urvalet.** Åtta valda, åtta skrivna, åtta publicerade.
