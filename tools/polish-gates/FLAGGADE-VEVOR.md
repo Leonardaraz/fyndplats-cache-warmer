@@ -5975,3 +5975,28 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Frågor till Leonard.** `e040fdca` (varmhållare 1500 W med 6 bunkar) och `24d1eb30` (sandfilter med appstyrd ventil) har ingen angiven spänning i källan och publicerades därför inte. `aba6ef1d` ligger i Hemelektronik eftersom Dator & Gaming är dolt. Resterande utkast med lager på minst 8 har bilder som bryter mot reglerna (personer, bilscener, dubbletter av publicerade sidor, tum- och lbs-texter) eller saknar angiven spänning, och urvalet är därmed uttömt för enstaka utkast.
 
 **Urvalet.** Bara tre uppfyllde alla krav (lager minst 8, minst fem rena bilder, en variant). Tre valda, tre skrivna, tre publicerade.
+
+
+(up) **Runda vevor-291 (2026-12-17): vikbar hundgrind 753 mm, en publicerad sida.**
+
+**Sammanslagningar.** Inga. En fristående sida: `9bbf7fa3`. Utkastsyskon som inte slagits ihop: `1ea81e17` (4 paneler, 813 mm), `52f14465` (4 paneler, 753 mm) och `b76e5d11` (610 mm), samt den redan publicerade `d2794f92` (6 paneler, 813 mm). Ett syskon per familj och runda, så de övriga väntar.
+
+**SKU-krockar.** Inga.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: bild 2 (AI-bildtext i bilden). Kvitterad likhet (`OK_ALL`): fem par på vit botten, (1,4), (1,5), (4,5), (4,6) och (5,6), olika uppställning (ihopvikt med monteringsdelar, lång böjd linje, vinkel, rektangulär inhägnad). Inget par mot publicerade sidor. `bygg-axelfacit.py` kvitterad. Alt-texterna skrevs efter att kontaktarket över alla sex bilder hade tittats igenom.
+
+**Texterna.** Bara mm används, tum-värdena i källan utelämnade. Medellängd och installationsbredder skrivna som i `d2794f92`.
+
+**Recensionerna.** Inga att besluta (`attBesluta` tom).
+
+**Kategorier.** `Husdjur > Hundgrindar`. Kontrollerat mot butiken efter skrivningen: Husdjur, Hundgrindar och All Products, inga felaktiga importlänkar, ingen `kategori-bort`-plan behövdes.
+
+**Pris och lager.** Priset stämde mot mappningsraden: 1 439 kr. Lager 78.
+
+**Skrivning.** Skarp körning 50162235012 (plan sha `741014c2...`, torrkörning 50161397926): verifierade 1 av 1, stämplade 1, stämpelfel 0, recensioner fel 0. Skrivningen startades 21:30 UTC, direkt efter Aosom-fönstret (:12 till :29).
+
+**Live.** `livegrind.py`: 0 avvikelser (orddiff 0). `livekoll.py`: 1 av 1 OK, alt-texter 5 av 5.
+
+**Frågor till Leonard.** Åtta utkast som aldrig skannats och har lager på minst 8 granskades. Inga av dem publicerades utom hundgrinden: `383ea22c` (gängverktyg, person och dubbletter), `1ab9fb13` (poolfilter, simmare och nästan identiska bilder som fyra publicerade sidor), `acecc888` (dörrlås, man med telefon och dubblett), `c7fa099b` och `9e276e8b` (RO-system, AI-bildtext och dubblett), `1aab6f3c` (lackeringstält, motorcykel i två bilder). Utöver dem: `24d1eb30` (sandfilter, amerikansk kontakt på bild 1 och AI-bildtext på bild 2, och ingen angiven spänning i källan), `e040fdca` (varmhållare, kvinna på bild 2, bild 1 och 4 är samma foto, ingen angiven spänning) och `2315a885` (transformator 1000 VA, bild 3 är samma foto som den publicerade 2000 VA-sidans bild 3, AI-bildtext på bild 2).
+
+**Urvalet.** Efter bildkontrollen höll bara hundgrinden `9bbf7fa3` alla krav (lager minst 8, minst fem rena bilder, en variant, ett syskon per familj). En vald, en skriven, en publicerad.
