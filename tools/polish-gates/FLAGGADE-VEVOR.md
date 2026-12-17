@@ -6000,3 +6000,78 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Frågor till Leonard.** Åtta utkast som aldrig skannats och har lager på minst 8 granskades. Inga av dem publicerades utom hundgrinden: `383ea22c` (gängverktyg, person och dubbletter), `1ab9fb13` (poolfilter, simmare och nästan identiska bilder som fyra publicerade sidor), `acecc888` (dörrlås, man med telefon och dubblett), `c7fa099b` och `9e276e8b` (RO-system, AI-bildtext och dubblett), `1aab6f3c` (lackeringstält, motorcykel i två bilder). Utöver dem: `24d1eb30` (sandfilter, amerikansk kontakt på bild 1 och AI-bildtext på bild 2, och ingen angiven spänning i källan), `e040fdca` (varmhållare, kvinna på bild 2, bild 1 och 4 är samma foto, ingen angiven spänning) och `2315a885` (transformator 1000 VA, bild 3 är samma foto som den publicerade 2000 VA-sidans bild 3, AI-bildtext på bild 2).
 
 **Urvalet.** Efter bildkontrollen höll bara hundgrinden `9bbf7fa3` alla krav (lager minst 8, minst fem rena bilder, en variant, ett syskon per familj). En vald, en skriven, en publicerad.
+
+
+(uq) **Runda vevor-292 (2026-12-17): vikbar hundgrind 753 mm med 4 paneler, en publicerad sida.**
+
+**Sammanslagningar.** Inga. En fristående sida: `52f14465`. Utkastsyskon i samma gruppvara (andra höjd och panelantal) har publicerats som egna sidor i runda 290 till 294: `d2794f92` (6 paneler, 813 mm), `9bbf7fa3` (6 paneler, 753 mm), `52f14465` (4 paneler, 753 mm), `b76e5d11` (4 paneler, 610 mm) och `1ea81e17` (4 paneler, 813 mm). De är inte ihopslagna till val på en sida.
+
+**SKU-krockar.** Inga.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: bild 2 (AI-bildtext i bilden). Kvitterad likhet (`OK_ALL`): (4,5), U-form med grinddörr respektive vinkel från andra sidan. Inget par mot publicerade sidor. `bygg-axelfacit.py` kvitterad. Alt-texterna skrevs efter att kontaktarket över alla sex bilder hade tittats igenom.
+
+**Texterna.** Bara mm används, tum-värdena i källan utelämnade. Medellängd och installationsbredder skrivna som mellanlängd 2206 mm, invändigt 2650 mm och utvändigt 2433 mm.
+
+**Recensionerna.** Inga att besluta (`attBesluta` tom).
+
+**Kategorier.** `Husdjur > Hundgrindar`. Kontrollerat mot butiken efter skrivningen: Husdjur, Hundgrindar och All Products, inga felaktiga importlänkar, ingen `kategori-bort`-plan behövdes.
+
+**Pris och lager.** Priset stämde mot mappningsraden: 1 179 kr. Lager 93.
+
+**Skrivning.** Skarp körning 50167502527 (plan sha `e0d6d56c...`): verifierade 1 av 1, stämplade 1, stämpelfel 0, recensioner fel 0. Skrivningen startades 21:58 UTC, direkt efter Aosom-fönstret och före nästa VEVOR-fönster.
+
+**Live.** `livegrind.py`: 0 avvikelser (orddiff 0). `livekoll.py`: 1 av 1 OK, alt-texter 5 av 5.
+
+**Frågor till Leonard.** Inga nya frågor.
+
+**Urvalet.** Hundgrind 753 mm med 4 paneler: lager minst 8, minst fem rena bilder, en variant. Ett syskon per runda, så de övriga hundgrindarna väntade. En vald, en skriven, en publicerad.
+
+
+(ur) **Runda vevor-293 (2026-12-17): vikbar hundgrind 610 mm med 4 paneler, en publicerad sida.**
+
+**Sammanslagningar.** Inga. En fristående sida: `b76e5d11`. Utkastsyskon i samma gruppvara (andra höjd och panelantal) har publicerats som egna sidor i runda 290 till 294: `d2794f92` (6 paneler, 813 mm), `9bbf7fa3` (6 paneler, 753 mm), `52f14465` (4 paneler, 753 mm), `b76e5d11` (4 paneler, 610 mm) och `1ea81e17` (4 paneler, 813 mm). De är inte ihopslagna till val på en sida.
+
+**SKU-krockar.** Inga.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: bild 2 (AI-bildtext i bilden). Kvitterad likhet (`OK_ALL`): (4,5), (1,3), (1,5), (4,6) och (5,6), olika uppställning. Inget par mot publicerade sidor. `bygg-axelfacit.py` kvitterad. Alt-texterna skrevs efter att kontaktarket över alla sex bilder hade tittats igenom.
+
+**Texterna.** Bara mm används, tum-värdena i källan utelämnade. Källan har två höjder: 610 mm i namnet och 61 cm i punkterna, men 622 mm i specifikationen. Det lägre värdet gäller, så sidan skriver 610 mm överallt och 622 mm utelämnas.
+
+**Recensionerna.** Inga att besluta (`attBesluta` tom).
+
+**Kategorier.** `Husdjur > Hundgrindar`. Kontrollerat mot butiken efter skrivningen: Husdjur, Hundgrindar och All Products, inga felaktiga importlänkar, ingen `kategori-bort`-plan behövdes.
+
+**Pris och lager.** Priset stämde mot mappningsraden: 1 019 kr. Lager 95.
+
+**Skrivning.** Skarp körning 50168407412 (plan sha `819c62f0...`): verifierade 1 av 1, stämplade 1, stämpelfel 0, recensioner fel 0. Skrivningen startades 22:03 UTC, utanför både Aosom- och VEVOR-fönstret.
+
+**Live.** `livegrind.py`: 0 avvikelser (orddiff 0). `livekoll.py`: 1 av 1 OK, alt-texter 5 av 5.
+
+**Frågor till Leonard.** Höjden på `b76e5d11` anges som 610 mm i namnet men 622 mm i specifikationen. Sidan visar 610 mm, det lägre värdet. Rätta till 622 mm om det är rätt.
+
+**Urvalet.** Hundgrind 610 mm med 4 paneler: lager minst 8, minst fem rena bilder, en variant. Ett syskon per runda, så de övriga hundgrindarna väntade. En vald, en skriven, en publicerad.
+
+
+(us) **Runda vevor-294 (2026-12-17): vikbar hundgrind 813 mm med 4 paneler, en publicerad sida.**
+
+**Sammanslagningar.** Inga. En fristående sida: `1ea81e17`. Utkastsyskon i samma gruppvara (andra höjd och panelantal) har publicerats som egna sidor i runda 290 till 294: `d2794f92` (6 paneler, 813 mm), `9bbf7fa3` (6 paneler, 753 mm), `52f14465` (4 paneler, 753 mm), `b76e5d11` (4 paneler, 610 mm) och `1ea81e17` (4 paneler, 813 mm). De är inte ihopslagna till val på en sida.
+
+**SKU-krockar.** Inga.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: bild 2 (AI-bildtext i bilden). Kvitterad likhet (`OK_ALL`): (4,5), (1,5), (1,4), (4,6) och (5,6), olika uppställning. Inget par mot publicerade sidor. `bygg-axelfacit.py` kvitterad. Alt-texterna skrevs efter att kontaktarket över alla sex bilder hade tittats igenom.
+
+**Texterna.** Bara mm används, tum-värdena i källan utelämnade. Samma mått som `52f14465`: mellanlängd 2206 mm, invändigt 2650 mm och utvändigt 2433 mm.
+
+**Recensionerna.** Inga att besluta (`attBesluta` tom).
+
+**Kategorier.** `Husdjur > Hundgrindar`. Kontrollerat mot butiken efter skrivningen: Husdjur, Hundgrindar och All Products, inga felaktiga importlänkar, ingen `kategori-bort`-plan behövdes.
+
+**Pris och lager.** Priset stämde mot mappningsraden: 1 299 kr. Lager 92.
+
+**Skrivning.** Skarp körning 50170173413 (plan sha `4dd0ec42...`): verifierade 1 av 1, stämplade 1, stämpelfel 0, recensioner fel 0. Skrivningen startades 22:12 UTC, utanför både Aosom- och VEVOR-fönstret.
+
+**Live.** `livegrind.py`: 0 avvikelser (orddiff 0). `livekoll.py`: 1 av 1 OK, alt-texter 5 av 5.
+
+**Frågor till Leonard.** Inga nya frågor. Lagerkontrollen av alla 6 783 VEVOR-utkast i mappningen (2026-12-17 22:20 UTC) visar att inga nya osynliga utkast med lager på minst 8 har tillkommit utöver dem som redan granskats. Urvalet för enstaka utkast är därmed uttömt.
+
+**Urvalet.** Hundgrind 813 mm med 4 paneler: lager minst 8, minst fem rena bilder, en variant. Ett syskon per runda, så de övriga hundgrindarna väntade. En vald, en skriven, en publicerad.
