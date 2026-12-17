@@ -1,0 +1,50 @@
+{
+  "namn": "vevor-260",
+  "rader": [
+    {
+      "kort": "19716198",
+      "pid": "19716198-ee77-48bc-b1c3-7a5edceb43cf",
+      "bort": [
+        "Bil & Garage > Takräcken & lastbärare"
+      ],
+      "behall": [
+        "Bil & Garage",
+        "Bil & Garage > Biltillbehör"
+      ]
+    },
+    {
+      "kort": "02320457",
+      "pid": "02320457-b040-46c7-9a3c-cbdc8c261aff",
+      "bort": [
+        "Möbler > Fåtöljer"
+      ],
+      "behall": [
+        "Möbler",
+        "Möbler > Uppresningsfåtöljer"
+      ]
+    },
+    {
+      "kort": "132893d5",
+      "pid": "132893d5-7507-4aed-b6ed-02e16070d303",
+      "bort": [
+        "Verktyg & Maskiner > Arbetskläder & skydd"
+      ],
+      "behall": [
+        "Verktyg & Maskiner",
+        "Verktyg & Maskiner > Lyft & transport"
+      ]
+    },
+    {
+      "kort": "0b8f7198",
+      "pid": "0b8f7198-5bd1-4b4c-af93-a0956085952f",
+      "bort": [
+        "Sport & Fritid > Camping & kylboxar",
+        "Sport & Fritid"
+      ],
+      "behall": [
+        "Trädgård & Utemöbler",
+        "Trädgård & Utemöbler > Grill & Utekök"
+      ]
+    }
+  ]
+}
