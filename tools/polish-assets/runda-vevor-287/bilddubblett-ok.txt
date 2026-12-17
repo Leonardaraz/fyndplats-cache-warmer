@@ -1,0 +1,5 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+71e7a847 4 5 samma skåp sett från två olika håll, snett från vänster respektive framifrån, med olika utdragna lådor
+72d25830 1 5 pumpen sedd från två olika håll, bild 1 snett framifrån från vänster och bild 5 från sidan med svart mittdel och ljuddämpare
+8a5d517b 5 6 hyllan sedd rakt framifrån respektive snett från sidan
+8c7ab6ac 4 5 skärmen sedd från två olika vinklar med olika perspektiv på mönstret och stativfötterna
