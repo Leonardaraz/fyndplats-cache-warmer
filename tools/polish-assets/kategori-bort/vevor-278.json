@@ -1,0 +1,29 @@
+{
+ "namn": "vevor-278",
+ "rader": [
+  {
+   "kort": "fcbde33d",
+   "pid": "fcbde33d-5a5a-49a6-84d1-d22411a428a3",
+   "bort": [
+    "Skönhet & Hälsa > Hjälpmedel",
+    "Skönhet & Hälsa"
+   ],
+   "behall": [
+    "Företag & Proffs > Vård & labb",
+    "Företag & Proffs"
+   ]
+  },
+  {
+   "kort": "da832491",
+   "pid": "da832491-5895-4003-882d-68a5749c1595",
+   "bort": [
+    "Kök & Husgeråd > Matförvaring & köksorganisering",
+    "Kök & Husgeråd"
+   ],
+   "behall": [
+    "Företag & Proffs > Butik, evenemang & trafik",
+    "Företag & Proffs"
+   ]
+  }
+ ]
+}
