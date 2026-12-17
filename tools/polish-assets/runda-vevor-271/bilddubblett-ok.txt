@@ -1,0 +1,4 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+6ac40a69 4 5 olika tillbehör i skålen: degkrok och visp
+6ac40a69 4 6 olika tillbehör i skålen: degkrok och platt visp
+6ac40a69 5 6 olika tillbehör i skålen: visp och platt visp
