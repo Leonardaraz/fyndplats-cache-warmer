@@ -5889,7 +5889,7 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 
 **Recensionerna.** Tolv översatta, åtta dolda: `72d25830` gen-thq6uv och gen-m8cg0a, `7bb4b9aa` gen-syeti9, gen-16gqd76 och gen-xiru64, `8b7697b5` gen-1w7i8zf, gen-bdpsm3 och gen-1fv9twy.
 
-**Kategorier.** `Bygg & Renovering > Trall & räcken` (`7b16d219`, `7bb4b9aa`), `Verktyg & Maskiner > Verktygsvagnar & verktygslådor`, `Möbler > Soffbord & småbord`, `Bygg & Renovering > Pumpar` (`72d25830`), `Hem & Inredning > Tvätt & städ`, `Trädgård & Utemöbler > Staket & grindar` och `Möbler > Sängar & sovrum`. `72d25830` låg också i importens `Bil & Garage > Verkstadsutrustning`; planen `vevor-287` (sha `e912fccc...`) tar bort de två länkarna.
+**Kategorier.** `Bygg & Renovering > Trall & räcken` (`7b16d219`, `7bb4b9aa`), `Verktyg & Maskiner > Verktygsvagnar & verktygslådor`, `Möbler > Soffbord & småbord`, `Bygg & Renovering > Pumpar` (`72d25830`), `Hem & Inredning > Tvätt & städ`, `Trädgård & Utemöbler > Staket & grindar` och `Möbler > Sängar & sovrum`. `72d25830` låg också i importens `Bil & Garage > Verkstadsutrustning`; planen `vevor-287` (sha `e912fccc...`) tog bort de två länkarna: skarp körning 50144597950 (verifiera ok, 3 direkta länkar).
 
 **Pris och lager.** Priserna stämde mot mappningsraderna.
 
@@ -5898,5 +5898,30 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** `livegrind.py`: 0 avvikelser (orddiff 0 på alla). `livekoll.py`: 8 av 8 OK, alt-texter 44 av 44.
 
 **Frågor till Leonard.** Inga. Inga eldrivna produkter i rundan.
+
+**Urvalet.** Åtta valda, åtta skrivna, åtta publicerade.
+
+
+(um) **Runda vevor-288 (2026-12-17): knappdelar, kopplingslås, kontorsavdelare, pizzaugn, poolskydd, grenrörsmätare, raketkök och hydraulisk domkraft, åtta publicerade sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `9ee291ec`, `8c76523f`, `8f9a27de`, `bd07d7ba`, `b7eb6c53`, `c5747f42`, `20706ada` och `33414f4b`. `b7eb6c53` har utkastsyskonen `c3731898` och `c31c95df2`. `c5747f42` liknar den publicerade sidan `ac-grenrorsmatare-fyra-slangar`. `8c76523f` delar en livsstilsbild med en publicerad kopplingslåssida.
+
+**SKU-krockar.** Inga. `gate-sku.py` ren.
+
+**Bilder.** Struket enligt `bilder-bort.tsv` efter fotogranskning och tvillingkontroll mot publicerade sidor. `bygg-axelfacit.py` kvitterad.
+
+**Texterna.** Källkonflikter löstes med det lägre värdet eller utelämnades: `8c76523f` vikt 5,46, 5,4 och 5,2 kg (5,2 används), `bd07d7ba` 200 och 480 grader (valda framför 270 och 540), `b7eb6c53` måtten 7,5 x 4,4 mot 8,53 x 4,27 m, `33414f4b` höjdkonflikt (specifikationen används). `9ee291ec` "2 tvättar" lästes som brickor. `c5747f42` har R12 och R22 utelämnade och en Produktsäkerhetssektion. `20706ada` har tunn källa och pannan på bild 3 medföljer inte.
+
+**Recensionerna.** Femton översatta, fem dolda: `8c76523f` gen-18at2md och gen-16z5owa, `20706ada` gen-1raenlm, `33414f4b` gen-nhvl4j och gen-1t3umu.
+
+**Kategorier.** Importen hade lagt `20706ada` i en extra `Sport & Fritid > Camping & kylboxar`; planen `vevor-288` (sha `2e89d97e...`) tog bort två länkar: skarp körning 50145066638 (verifiera ok, 3 direkta länkar). Planen `vevor-287` slutfördes i skarp körning 50144597950 (2 länkar, verifiera ok, 3 direkta länkar).
+
+**Pris och lager.** Priserna stämde mot mappningsraderna. `8f9a27de` kostar 13 899 kr och har lager 8.
+
+**Skrivning.** Skarp körning 50139635587: verifierade 8 av 8, stämplade 8, stämpelfel 0, recensioner fel 0.
+
+**Live.** `livegrind.py`: 0 avvikelser. `livekoll.py`: 7 av 8 OK före kategorirättningen, alt-texter OK.
+
+**Frågor till Leonard.** Se Texterna: kontrollera `9ee291ec` (tvättar eller brickor) och `b7eb6c53` (måttkonflikt). Utkastsyskon som inte slagits ihop: `b7eb6c53` med `c3731898` och `c31c95df2`.
 
 **Urvalet.** Åtta valda, åtta skrivna, åtta publicerade.
