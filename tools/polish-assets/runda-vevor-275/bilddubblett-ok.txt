@@ -1,0 +1,3 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+5e7b7350 3 5 sedd snett från vänster respektive höger sida med termostaten på olika sidor
+31c492dc 1 6 sedd snett framifrån respektive snett bakifrån med den svarta änden åt olika håll

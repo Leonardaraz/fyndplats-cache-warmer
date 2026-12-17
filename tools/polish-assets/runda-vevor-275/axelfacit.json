@@ -1,0 +1,38 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "31c492dc": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "569fafe0": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: - Flödeshastighet: 22000L/h"
+ },
+ "5e7b7350": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "627d7b61": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "a29e3e58": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: NAMN: VEVOR Industriell Vattenkylare, 8000W, Industriell Vattenkylare Kylsystem med Kompressor, 70 L/min Max Flöde, 40L Tankkapacitet, Laserkylare, för CO2-lasergravyr och skärmaskin för knölar"
+ },
+ "d33250fd": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: NAMN: VEVOR frånluftsfiltergaller, passar kanalöppning B30 x H20 tum, filter ingår ej, frånluftsventilationsskydd för vägg, pulverlackerat stål frånluftsgaller, avtagbar framsida/dörr för 1 tums filter"
+ },
+ "dee0692e": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "e9c881ae": {
+  "tyska": "",
+  "svenska": ""
+ }
+}
