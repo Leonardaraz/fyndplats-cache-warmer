@@ -1,0 +1,41 @@
+{
+  "namn": "vevor-261",
+  "rader": [
+    {
+      "kort": "1618702d",
+      "pid": "1618702d-407a-4650-8eac-f3e0955978fd",
+      "bort": [
+        "Bygg & Renovering > El & installation",
+        "Bygg & Renovering"
+      ],
+      "behall": [
+        "Verktyg & Maskiner",
+        "Verktyg & Maskiner > Verktyg & Hemmafix"
+      ]
+    },
+    {
+      "kort": "06c77f93",
+      "pid": "06c77f93-99aa-4615-b125-8b9f2c778731",
+      "bort": [
+        "Bygg & Renovering > El & installation",
+        "Bygg & Renovering"
+      ],
+      "behall": [
+        "Verktyg & Maskiner",
+        "Verktyg & Maskiner > Verktyg & Hemmafix"
+      ]
+    },
+    {
+      "kort": "19409fd8",
+      "pid": "19409fd8-1be9-4824-8e83-c87f450d3bce",
+      "bort": [
+        "Bygg & Renovering > El & installation",
+        "Bygg & Renovering"
+      ],
+      "behall": [
+        "Verktyg & Maskiner",
+        "Verktyg & Maskiner > Verktyg & Hemmafix"
+      ]
+    }
+  ]
+}
