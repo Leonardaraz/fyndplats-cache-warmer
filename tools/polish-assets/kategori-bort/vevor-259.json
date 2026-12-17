@@ -1,0 +1,64 @@
+{
+  "namn": "vevor-259",
+  "rader": [
+    {
+      "kort": "16c96cf0",
+      "pid": "16c96cf0-9a39-4604-9e17-365f9cf12ada",
+      "bort": [
+        "Bil & Garage > Domkrafter & billyftar",
+        "Bil & Garage"
+      ],
+      "behall": [
+        "Verktyg & Maskiner",
+        "Verktyg & Maskiner > Lyft & transport"
+      ]
+    },
+    {
+      "kort": "0f59bf46",
+      "pid": "0f59bf46-7ee6-4738-9283-b026ac0344f7",
+      "bort": [
+        "Företag & Proffs > Vård & labb",
+        "Företag & Proffs"
+      ],
+      "behall": [
+        "Bygg & Renovering",
+        "Bygg & Renovering > VVS & vatten"
+      ]
+    },
+    {
+      "kort": "17e744fe",
+      "pid": "17e744fe-0890-4cf4-a430-c6610f8c4d19",
+      "bort": [
+        "Bygg & Renovering > El & installation",
+        "Bygg & Renovering"
+      ],
+      "behall": [
+        "Verktyg & Maskiner",
+        "Verktyg & Maskiner > Verktyg & Hemmafix"
+      ]
+    },
+    {
+      "kort": "0799d64c",
+      "pid": "0799d64c-2076-4322-a5d3-3b83646867a2",
+      "bort": [
+        "Bygg & Renovering > El & installation",
+        "Bygg & Renovering"
+      ],
+      "behall": [
+        "Bil & Garage",
+        "Bil & Garage > Elbilsladdning & solenergi"
+      ]
+    },
+    {
+      "kort": "06c0d909",
+      "pid": "06c0d909-7c4e-4446-8ec8-d69b25958e60",
+      "bort": [
+        "Verktyg & Maskiner > Elverktyg"
+      ],
+      "behall": [
+        "Verktyg & Maskiner",
+        "Verktyg & Maskiner > Verktyg & Hemmafix"
+      ]
+    }
+  ]
+}
