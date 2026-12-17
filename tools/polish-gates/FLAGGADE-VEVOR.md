@@ -5477,3 +5477,29 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** hamta-live.sh 130: 8 av 8 HTTP 200. livegrind: 0 avvikelser (diff 0, 409 till 527 ord). livekoll: 7 av 8 OK, alt-texter 45 av 45, rätt pris på alla sidor. Den åttonde (`11f39a2e`) flaggas bara för brödsmulan (se Kategorier).
 
 **Urvalet.** Åtta valda, åtta skrivna.
+
+(tv) **Runda vevor-271 (2026-12-17): dubbelfritös, keramikskiva, bastuaggregat, stekplatta, handvinsch, honungsslunga, ultraljudsrengörare och köksmaskin, åtta egna sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `5096fecf`, `da4d183c`, `cfeb580a`, `5729148a`, `27bef590`, `2bd31105`, `2d3c6020` och `6ac40a69`. Grillplattesyskonen `863d43f2`, `b8a1250a` och `f11c0b71` lämnades som egna utkast.
+
+**SKU-krockar.** Inga. SKU skrivna 8 av 8. Inga artikel- eller modellnummer i sidtext, spec, alt-text, SKU, slug eller rundans filer (i källfilerna ersatta med `[modellnummer]`).
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: `27bef590` position 5 (samma foto som position 3 från samma vinkel), så den sidan har fem bilder. Övriga sju behöll alla sex. 47 bilder. I bilddubblettgrinden kvitterades tre par på `6ac40a69` (position 4 och 5, 4 och 6, 5 och 6, olika tillbehör i skålen) i `bilddubblett-ok.txt`; därefter 0 fynd, 0 misstänkta och 0 mellan sidor. Alt-texterna är 47 av 47. Vindkraftverket `751f2964` togs bort ur urvalet före skrivning: bild 2 liknar bild 2 på den publicerade `a2b05c04` (enda träffen i dHash-kontrollen mot publicerade sidor).
+
+**Källkonflikter.** `5096fecf`: 70 till 190 grader Celsius användes framför 60 till 200. `2bd31105`: ramstorleken och orden om patent utelämnades. `2d3c6020`: ordet digital utelämnades eftersom bilderna visar vred. `cfeb580a`: Fahrenheit-värden och certifieringsuppgifter utelämnades.
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterad i `grind-undantag.txt` (läser inte VEVOR:s svenska måttrader). Alla andra grindar rena.
+
+**Texterna.** Husregeln från 2026-12-13 följdes. Produktsäkerhet finns på alla åtta sidor med uppgifter ur källan. Självgrep av sidtexten efter förbjudna ord och tecken gav inga träffar.
+
+**Recensionerna.** 18 översatta och 3 dolda, 0 fel (hämtning 50006439359). Översatta: `5096fecf` gen-immrdv och gen-7i00hf, `cfeb580a` gen-3uczi1 och gen-wzch5r, `27bef590` gen-thp3og, gen-1eix6re och gen-nv9jpa, `2bd31105` gen-11ej30r, gen-xv1s0r, gen-ust89o, gen-m1t17m, gen-bdyx2h och gen-1m0f5wo, `2d3c6020` gen-ia8chc, gen-1pfbw7f, gen-4tkkjk och gen-sexoph samt `6ac40a69` gen-1meipep. Dolda av mig: `da4d183c` gen-mmvidh (bara leveransen), `cfeb580a` gen-191yn61 (egen utbyggnad med extern effektregulator på två aggregat) och `2d3c6020` gen-eff744 (allt köpt i butiken och webbplatsen, inte produkten). `5729148a` hade inga recensioner att besluta. Klubbnamn och varumärkesstavning togs bort ur `5096fecf` gen-immrdv och gen-7i00hf. Den skarpa skrivkörningen 50007431823 föll på sista steget eftersom återläsningen av fem recensioner inte hann se dem som dolda eller publicerade; produkterna var redan skrivna. Körningen "recensionerna till rundans produkter" i läge skriv (50008346460) gav 0 avvikelser och "redan gjorda" för alla 18 plus 3.
+
+**Kategorier.** Kategorierna är `Företag & Proffs > Storkök & restaurang` (`5096fecf` och `5729148a`), `Sport & Fritid > Hantverk & sömnad` (`da4d183c`), `Trädgård & Utemöbler > Pool & spa` (`cfeb580a`), `Bil & Garage > Vinschar` (`27bef590`), `Sport & Fritid > Hobby & musik` (`2bd31105`), `Verktyg & Maskiner > Högtryckstvättar & rengöring` (`2d3c6020`) och `Kök & Husgeråd > Köksmaskiner & Apparater` (`6ac40a69`), 16 av 16 rader kopplade. Importen hade dessutom lagt `5096fecf` och `5729148a` i `Kök & Husgeråd > Miniugnar & airfryers`, och livekoll visade den vägen i brödsmulan. Planen `vevor-271` (`tools/polish-assets/kategori-bort/vevor-271.json`) tog bort `Kök & Husgeråd > Miniugnar & airfryers` och `Kök & Husgeråd` på båda: torrkörning 50009735611 (4 länkar), skarp körning 50009905752 (4 borttagna, 0 redan borta, 0 fel, verifiera 2 av 2, 3 direkta länkar kvar på vardera).
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`, körningarna 50006450757, 50006454397, 50006457910, 50006461656, 50006465266, 50006468804, 50006472292 och 50006475873) gav "priset stammer mot regeln" på alla åtta: 2059, 1499, 2059, 3139, 329, 2579, 559 och 1239 kr i sidordningen `5096fecf`, `da4d183c`, `cfeb580a`, `5729148a`, `27bef590`, `2bd31105`, `2d3c6020`, `6ac40a69`. Lagret är 439, 921, 897, 352, 1337, 225, 1016 och 166 i samma ordning. Skrivplanens plan-sha är `44a9632b...`.
+
+**Skrivning.** Torrkörning 50006881407 gick igenom. Skarp körning 50007431823 gick 08:10 till cirka 08:15 UTC, utanför Aosom-fönstret och före VEVOR-synken: text 8 av 8, media 8 av 8, kategorier 16 av 16 rader, SKU 8 av 8, verifiera 8 av 8, 8 stämplade, stämpelfel 0 (se Recensionerna om slutsteget).
+
+**Live.** hamta-live.sh 130: 8 av 8 HTTP 200. livegrind: 0 avvikelser (diff 0, 429 till 620 ord). livekoll direkt efter skrivningen: 6 av 8 OK, alt-texter 47 av 47, rätt pris på alla sidor; de två som flaggades var `5096fecf` och `5729148a` (brödsmula Kök & Husgeråd > Miniugnar & airfryers, se Kategorier). Efter kategori-bort visar `5729148a` Hem > Företag & Proffs > Storkök & restaurang i den färska hämtningen. `5096fecf` visar samma väg (kontrollerad i Chrome: Hem > Företag & Proffs > Storkök & restaurang). Senare hämtningar med curl gav 403 från Vercels edge (strypning efter flera svep i rad), så de övriga sex sidorna fick ingen ny hämtning efter kategorirättningen; deras kategorier är orörda av kategori-bort och var OK i livekoll.
+
+**Urvalet.** Åtta valda, åtta skrivna.
