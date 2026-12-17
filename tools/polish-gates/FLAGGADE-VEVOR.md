@@ -5557,3 +5557,52 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** `fyndplats.se` svarar 308 mot `www.fyndplats.se`, så curl-hämtningar kräver `-L`; med det gick hamta-live.sh igenom (130 sekunders paus, age 153 till 164 vid den skarpa hämtningen, alltså renderat efter kategori-bort). `livegrind.py`: 0 avvikelser, orddiff 0 på alla åtta (394 till 495 ord). `livekoll.py`: 8 av 8 OK, alt-texter 42 av 42, rätt pris på alla, och brödsmulorna Verktyg & Maskiner (`916e1f86`, `feca6a4c`), Bygg & Renovering (`767fae41`, `fd74fdab`), Bil & Garage (`66437a63`, `328d0a67`) och Trädgård & Utemöbler (`b4ecac3e`, `33fd309a`). En hämtning tagen före kategori-bort visade fortfarande Bil & Garage > Domkrafter & billyftar och Bygg & Renovering > Värme, ventilation & AC; det var den gamla cachade renderingen.
 
 **Urvalet.** Åtta valda, åtta skrivna, ur en kortlista på 32. Bortvalda: `6dd31e50` (lasergravyr: position 2 visar märkesverktyg på en hylla och position 3 engelsk gravyrtext, bara fyra rena bilder), `99bc74d3` (trafikkoner i 12-pack: position 1, 3, 4, 5 och 6 har dHash 0 mot de publicerade förpackningsstorlekarna `dbfa4710` (9), `47d4cd26` (3) och `20fce95d` (6), alltså tvilling), `7cbd0ff1` (truckbur, inte vald), `e9d34bd4` (solcellsgatlykta: den publicerade `solcellsdriven-gatubelysning-360-led-20000-mah-ip67` har samma specifikation, trolig syskonvara) och `3334a98d` (kylare: källan har ingen matningsspänning). **Lärdom:** mängden publicerade syskon som rundorna använde (42 sidor) var ofullständig och missade trafikkonerna. Före bildjämförelsen ska varje kandidat också sökas i listan över alla publicerade slugar (`allslugs_u.txt`) på varutypen, och finns syskon hämtas deras bildhashar via produktfrågan på slug och jämförs med dHash.
+
+
+(ty) **Runda vevor-274 (2026-12-17): vindturbin, piedestalfläkt, spärrkedjebindare, beröringsfri kran, bryggsystem, garagehyllor, hotellbagagevagn och vakuumryggsäck, åtta egna sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `a381cdf2`, `391b1d39`, `ca3eb9af`, `45878b8d`, `e1cdd12f`, `2e9271f8`, `5c37a7b1` och `5e06b8f0`. Lika varor som redan finns men inte är tvillingar: `a381cdf2` har ett utkast med samma namn (`b58dcb33`, lager 213, 1559 kr) och delar en bild (position 2, struken) med den publicerade `a2b05c04`. `391b1d39` överlappar i typ med de publicerade `6d38db43` och `12d7d282`. `5c37a7b1` överlappar i typ med publicerade vagnar och har ett syskonutkast `fe9564bb`. `5e06b8f0` har 65 liters syskon (`3a209242`, `ef2966db`). `ca3eb9af` överlappar i typ med tre publicerade spärrkedjebindare.
+
+**SKU-krockar.** Inga. SKU skrivna 8 av 8. Inga artikel- eller modellnummer i sidtext, spec, alt-text, SKU, slug eller rundans filer.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: position 2 på `a381cdf2` (hus med flaggstång som även står på en publicerad vindturbinsida), position 5 på `391b1d39` (samma bild som position 1 från samma vinkel), position 2 på `ca3eb9af` (grävmaskin på lastbil med synlig registreringsskylt), position 5 på `e1cdd12f` (hand), position 2 på `2e9271f8` (AI-scen med tvättmedelsflaskor och tvättmaskiner), position 2 på `5c37a7b1` och `5e06b8f0` (person). `45878b8d` behöll alla sex. Alt-texterna är 41 av 41 live. Bilddubblettgrinden gav 0 fynd.
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterad i `grind-undantag.txt` (läser inte VEVOR:s svenska måttrader). Alla andra grindar rena.
+
+**Texterna.** Husregeln från 2026-12-13 följdes. `391b1d39` (piedestalfläkt) och `e1cdd12f` (bryggsystem) har ingen spänning i källan och polerades utan spänning och kontakt (prejudikat (fj)); frågan går till Leonard.
+
+**Recensionerna.** 3 översatta och 1 dold, 0 fel (hämtning 50043095039). Översatta: `ca3eb9af` gen-c5jwon, `2e9271f8` gen-1nrndzt och `5e06b8f0` gen-1omokvq. Dold av mig: `2e9271f8` gen-1y47mg1 (monteringsråd om skruvar och förborrning samt egna viktförsök). Övriga fem produkter hade inga recensioner.
+
+**Kategorier.** Kategorierna är `Bygg & Renovering > El & installation` (`a381cdf2`), `Bygg & Renovering > Värme, ventilation & AC` (`391b1d39`), `Verktyg & Maskiner > Lyft & transport` (`ca3eb9af`), `Bygg & Renovering > Badrumsrenovering` (`45878b8d`), `Kök & Husgeråd > Köksmaskiner & Apparater` (`e1cdd12f`), `Bil & Garage > Garageinredning` (`2e9271f8`), `Verktyg & Maskiner > Lyft & transport` (`5c37a7b1`) och `Sport & Fritid > Friluftsliv & Resa` (`5e06b8f0`). Importen hade dessutom lagt `a381cdf2` i `Bil & Garage > Elbilsladdning & solenergi` och `Bil & Garage`, och `ca3eb9af` i `Bil & Garage > Bil & släp` och `Bil & Garage`. Planen `vevor-274` (`tools/polish-assets/kategori-bort/vevor-274.json`, sha `5c9ea036...`) tog bort de fyra länkarna: torrkörning 50056767698 (4 länkar), skarp körning 50059629255 (4 borttagna, 0 redan borta, 0 fel, verifiera 2 av 2).
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`, körningarna 50043322943, 50043328080, 50043340242, 50043347971, 50043354678, 50043359534, 50043365006 och 50043369615) gav "priset stammer mot regeln" på alla åtta: 1739, 1049, 1049, 629, 2079, 629, 7549 och 1269 kr i sidordningen ovan. Lagret är 240, 56, 27, 51, 300, 16, 205 och 26. Skrivplanens plan-sha är `dda8f027...`.
+
+**Skrivning.** Torrkörning 50043473651 gick igenom. Skarp körning 50053198447 gick 12:30 till 12:35 UTC, utanför både Aosoms och VEVOR:s synkfönster.
+
+**Live.** `livegrind.py`: 0 avvikelser, orddiff 0 på alla åtta (399 till 501 ord). `livekoll.py`: 6 av 8 OK och alt-texter 41 av 41; `a381cdf2` och `ca3eb9af` visade Bil & Garage i brödsmulan, den gamla importkopplingen som kategori-bort sedan tog bort (verifierat med 2 av 2 rader). **Lärdom:** också `Elbilsladdning & solenergi` och `Bil & släp` kan komma med som felaktiga importlänkar; kolla alltid brödsmulan live.
+
+**Urvalet.** Åtta valda, åtta skrivna.
+
+(tz) **Runda vevor-275 (2026-12-17): gavelfläkt, spindelmotor, returluftsgaller, vattenkylare, matvärmare, avloppspump, DC-DC-laddare och stolsöverdrag, åtta egna sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `5e7b7350`, `31c492dc`, `d33250fd`, `a29e3e58`, `627d7b61`, `569fafe0`, `e9c881ae` och `dee0692e`. Lika varor som redan finns men inte är tvillingar: `5e7b7350` har ett gavelfläktssyskon `fac5ca9c`, `31c492dc` har 2,2 kW-syskon (`f71e949c`, `aebc348f`), `e9c881ae` har DC-DC-syskon (`f270dd0b`, `3a453f39`, `e6645854`, `77b2d1b6`), `627d7b61` har matvärmarsyskon (`f371ed5e`, `da4b025e`, `ca5f0a54`) och `dee0692e` har syskon med andra förpackningsstorlekar. `b36ca359` byttes mot `627d7b61` under urvalet.
+
+**SKU-krockar.** Inga. SKU skrivna 8 av 8. Inga artikel- eller modellnummer i sidtext, spec, alt-text, SKU, slug eller rundans filer.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: position 2 på `5e7b7350` och `569fafe0` (AI-miljöbild med bildtexten AI-Generated Character and Scene), `d33250fd` (tre barn i ett vardagsrum), `a29e3e58` (snölandskap med orange lasermaskin), `627d7b61` (kock i restaurangmiljö) och `dee0692e` (dekorationsband som inte hör till varan). `31c492dc` och `e9c881ae` behöll alla sex. Alt-texterna är 42 av 42 live. Bilddubblettgrinden gav 0 fynd.
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterad i `grind-undantag.txt`. Alla andra grindar rena.
+
+**Texterna.** Husregeln från 2026-12-13 följdes. `a29e3e58` (vattenkylare), `627d7b61` (matvärmare) och `569fafe0` (avloppspump) har ingen spänning i källan och polerades utan spänning och kontakt (prejudikat (fj)); frågan går till Leonard.
+
+**Recensionerna.** 5 översatta och 3 dolda, 0 fel (hämtning 50047917986). Översatta: `31c492dc` gen-88mp16, `a29e3e58` gen-1vwpnuc, `627d7b61` gen-1hmo4x2 och `e9c881ae` gen-1q3j6zz och gen-17hdr98. Dolda av mig: `31c492dc` gen-1texhkt (montering i en annan maskin tillsammans med andra märkens utrustning), `d33250fd` gen-jprl95 (utbytesfilter som byts varje månad, inte gallret) och gen-1ava6yu (skruvar och muttrar, inte gallret). Skrivkörningen gav recensioner fel 0, översatta 5, dolda 3.
+
+**Kategorier.** Kategorierna är `Bygg & Renovering > Värme, ventilation & AC` (`5e7b7350`, `d33250fd`), `Verktyg & Maskiner > Verkstadsmaskiner` (`31c492dc`, `a29e3e58`), `Företag & Proffs > Storkök & restaurang` (`627d7b61`), `Bygg & Renovering > Pumpar` (`569fafe0`), `Bil & Garage > Husbil & husvagn` (`e9c881ae`) och `Företag & Proffs > Butik, evenemang & trafik` (`dee0692e`). Importen hade dessutom lagt `dee0692e` i `Jul & Högtider > Kalas & Fest` och `Jul & Högtider`. Planen `vevor-275` (`tools/polish-assets/kategori-bort/vevor-275.json`, sha `e4ac7fe6...`) tog bort de två länkarna: torrkörning 50056955997 (2 länkar), skarp körning 50060081986 (2 borttagna, 0 redan borta, 0 fel, verifiera 1 av 1).
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`, körningarna 50048193075, 50048197724, 50048201928, 50048206512, 50048211501, 50048214989, 50048219352 och 50048223730) gav "priset stammer mot regeln" på alla åtta: 1069, 1159, 619, 28449, 2499, 2439, 1099 och 1829 kr i sidordningen ovan. Lagret är 89, 269, 11, 27, 99, 9, 421 och 513. Skrivplanens plan-sha är `6d6802f1...`.
+
+**Skrivning.** Torrkörning 50048239588 gick igenom. Skarp körning 50054230253 gick 12:35 till 12:40 UTC, utanför både Aosoms och VEVOR:s synkfönster: text, media, kategorier, SKU och recensioner utan fel.
+
+**Live.** `livegrind.py`: 0 avvikelser, orddiff 0 på alla åtta (405 till 486 ord). `livekoll.py`: 7 av 8 OK och alt-texter 42 av 42; `dee0692e` visade den gamla importbrödsmulan Jul & Högtider > Kalas & Fest, som kategori-bort sedan tog bort (verifierat med 1 av 1 rad).
+
+**Urvalet.** Åtta valda, åtta skrivna.
