@@ -5151,3 +5151,59 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** hamta-live.sh 130: 8 av 8 HTTP 200. livegrind: 0 avvikelser i den publicerade texten (diff 0 på alla, 426 till 574 ord). livekoll: 8 av 8 OK, alt-texter 42 av 42, rätt pris och brödsmula på alla sidor. Ingen läsning i Chrome den här rundan.
 
 **Urvalet.** Åtta valda, åtta skrivna. Fristående sidor med `needsAiPolish`, en variant och `visible: false`, alla med lager över 8. Kandidatreserven krymper: de flesta återstående utkasten har publicerade tvillingar, engelsk text på bilderna, människor eller händer på bilderna eller färre än fem olika rena bilder.
+
+(tj) **Runda vevor-259 (2026-12-17): kedjetelfer 998 kg, UV-vattenrenare, påsförslutare, digital multimeter, lasernivå med grön stråle, PV-kombinationsbox, hängande magnetsopare och LED-arbetslampa, åtta egna sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `16c96cf0`, `0f59bf46`, `0b086d27`, `17e744fe`, `0d465427`, `0799d64c`, `0ad5c6dc` och `06c0d909`. Tvillingkontrollen mot publicerade och avvisade VEVOR-rader gav ingen dubblett. Slugarna fanns varken i Wix eller i `allslugs.txt` före skrivningen.
+
+**SKU-krockar.** Inga. SKU skrivna 8 av 8 utan fel. Artikel- och modellnummer finns inte i sidtext, spec, alt-text, SKU, slug eller rundans filer.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: `17e744fe` position 2 (en hand som håller mätaren) och `0ad5c6dc` position 5 (samma bild som position 3). Övriga sex sidor behöll alla sex bilder, totalt 46 bilder. Bilddubblettgrinden gav 0 fynd och 0 misstänkta, och alla sidor har minst fem olika rena bilder. Alt-texterna (46 av 46) beskriver bara det bilden visar.
+
+**Källkonflikter.** `0d465427`: noggrannhet 9 m mot 10 m, sidan använder 10 m, och batteritid 8 timmar mot 5 timmar, sidan använder 5 timmar. `0b086d27`: hastigheten står som 15,5 i en rad och 0 till 16 i en annan, sidan skriver 0 till 16, och temperaturen står som 1 till 22 grader Celsius mot 0 till 300 grader Celsius, sidan skriver 0 till 300 grader Celsius. `0ad5c6dc`: 105 kg, 45 kg och 47,6 kg, sidan nämner bara 47,6 kg. `0f59bf46`: gängtypen står olika (NPT mot G) och är utelämnad. `06c0d909`: produktens mått är utelämnade.
+
+**Avvisade kandidater.** `04e39d69`, `164c28f3`, `0f79ebab`, `18fc667c`, `1ac00c8d`, `02f59916`, `170fdd21`, `0014e95d`, `00f479f1`, `0082f5dd`, `0e54084b` och `1462939a` avvisades vid urvalet (människor eller händer på bilderna, engelsk text, fordonsmärken, färre än fem olika rena bilder eller tvillingrisk). Publicerade slugtvillingar: `0f62bbad`, `0aa49177`, `0a8254e9`, `0159d991`, `1642446c`, `0d3b478f`, `0ca75317`, `0fb17135`, `0ec15375`, `185254b9`, `13a1803a`, `19cc523e`, `15fa216e`, `10633964`, `092c658e`, `0b20d261`, `0b7752e5`, `0520f39f`, `11380956` och `0fd4a9fa`. Storleks- och färgsyskon som inte slås ihop här: `0413a909`, `17b232da`, `043d1093`, `1061a80e`, `15a2b2f5` och `0ca7144e`. Reserver kvar: `05e00511`, `043f1c0d`, `00820d55`, `11429859`, `14370a2a` och `0b39a0e2`.
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` läser bara Aosoms tyska och engelska måttrader, så grinden kvitterades i `grind-undantag.txt`. Övriga grindar var rena.
+
+**Texterna.** Skrevs enligt husregeln från 2026-12-13: inga negativa formuleringar, inga och-tecken, tum-, grad- eller procenttecken i sidtext, inga artikel- eller modellnummer. Produktsäkerhet finns bara där källan har gränser eller normer.
+
+**Recensionerna.** 12 översatta och 4 dolda, 0 fel. Översatta: `16c96cf0` gen-1hyy32w, gen-1ujhe8y, gen-1w05pzw och gen-1w38ebd, `0b086d27` gen-i99xsj, `17e744fe` gen-74ndsh, `0d465427` gen-15jihr3, `0799d64c` gen-3gsv7v, `0ad5c6dc` gen-16uyce5 och gen-v4avxc samt `06c0d909` gen-1qgxsor och gen-1k44pef. Dolda: `16c96cf0` gen-1fkke2u (bär ett namn), gen-ncm9hy (egenbyggd hiss och hanteringsråd) och gen-1jtvbb7 (elschema och anslutning av fjärrkontroll) samt `0f59bf46` gen-o86w4e (egen ombyggnad av ett filter).
+
+**Kategorier.** Efter skrivningen hade fem sidor felaktiga importlänkar (`16c96cf0`, `0f59bf46`, `17e744fe`, `0799d64c` och `06c0d909`). De togs bort med `kategori-bort.yml`, plan `vevor-259` (plan-sha `8da0b320...`, torr 49952930884: 9 att ta bort, skriv 49955459194 kl 02:00 UTC: 9 borttagna, 0 fel, verifiera 5 av 5, 3 direkta länkar kvar på varje). Kontrollerat i Wix: alla åtta har tre direkta länkar, förälder, löv och All Products.
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`, körningarna 49951226490 till 49951290481) gav "priset stammer mot regeln" på alla åtta. Priserna är 8999, 539, 2039, 599, 979, 1199, 2069 och 699 kr och lagret 358, 59, 148, 50, 114, 55, 57 och 10 i samma ordning. Skrivplanens plan-sha är `9b3dbe5a...`.
+
+**Skrivning.** Torrkörning 49951489572 gick igenom. Skarp körning 49952066413 gick 01:36 till 01:41 UTC, utanför Aosom-fönstret och före VEVOR-synken: text 8 av 8, media 8 av 8, kategorier, SKU 8 av 8, verifiera 8 av 8, 8 stämplade, recensioner utan fel.
+
+**Live.** Första hämtningen: 8 av 8 HTTP 200, livegrind 0 avvikelser (diff 0 på alla). livekoll gav 5 av 8 OK och tre brödsmulor med en importkategori som sedan togs bort (`16c96cf0`, `0f59bf46`, `17e744fe`). Efter kategorirättningen ligger Wix rätt, men butikens cache för just de tre sidorna förnyades inte av cronen: de visade fortfarande den gamla brödsmulan 30 minuter efter rättningen, medan runda 260 förnyades inom sex minuter. Se uppföljningen i (tk).
+
+(tk) **Runda vevor-260 (2026-12-17): fotogenvärmare 20 kW, lyftfåtölj, inkapslad lasergravör, räddningsstativ med vinsch, baksätesväska 10 L, islåda 27 L, trälyktor 12-set och L-skärm för baseboll, åtta egna sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `17edf4f2`, `02320457`, `11280a2d`, `132893d5`, `19716198`, `0b8f7198`, `16ca43c2` och `01f25cdb`. Slugarna fanns varken i Wix eller i `allslugs.txt`.
+
+**SKU-krockar.** Inga. SKU skrivna 8 av 8. Inga artikel- eller modellnummer i sidtext, spec, alt-text, SKU, slug eller rundans filer.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: `17edf4f2` position 2 (AI-vattenstämpel), `11280a2d` position 3 (engelska ordet Happy Birthday), `132893d5` position 2 (två personer vid brunnen), `19716198` position 2 (en hand), `0b8f7198` position 5 (ett ölflaskmärke) och `01f25cdb` position 2 (en person). `02320457` och `16ca43c2` behöll alla sex. 42 bilder, 0 fynd i bilddubblettgrinden. Paret 1 och 6 på `132893d5` (samma stativ från olika vinklar, vinschen syns från sidan på bild 6) kvitterades i `bilddubblett-ok.txt`, eftersom ett strykande av bild 6 hade lämnat bara fyra rena bilder. Alt-texterna är 42 av 42.
+
+**Källkonflikter.** `11280a2d`: effekten står som 7500 mW (7,5 W) och som 7 W, sidan använder 7 W. `132893d5`: vinschens kapacitet 1125 mot 1179 kg (1125), materiallast 300 mot 314 kg (300), statisk last 1,5 ton och benens längd 1,6 till 2,45 m. `02320457`: maxbelastning 145, 147 och 150 kg, sidan använder 145 kg. `0b8f7198`: måtten är skrivna som mått för själva lådan och inklusive handtag.
+
+**Avvisade kandidater.** `0074d10f` (sänggrind, barn på bilderna), `00ee720e` (Cold Spark, publik och engelsk text, syskon `13684e76`), `1ba26645` (reservtak till carport, pickup och fordonsmärke), `170ed69e` (värmepress, människor och engelsk text), `14da31fd` (gymnastikmatta, människor), `17e08ef6` (Murphy-sats, nästan identiska delbilder), `0e6f0fb8` (garageportsfjärrkontroll, nästan identiska bilder och en hand), `1720b78a` (dieselvärmare, tvillingrisk mot publicerad dieselvärmare), `10ea2a1a` (flaklåda med fordonsmärke), `04f82acd` (elbilsladdare, publicerad tvilling), `1b03cb86` (torris, storleksbroder), `0b62802b` (husbilsnät, syskon `736dcadb`), `181a32b2` (utklädningsgarderob, rena bilder men tre publicerade tvillingar, hålls som reserv) och `00864988` (trappräcke, redan synlig men `needsAiPolish` står kvar, flaggas för Leonard).
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterad i `grind-undantag.txt` (läser inte VEVOR:s svenska måttrader). Övriga grindar rena efter två rättningar: en ensam siffra i specen ("2 st", nu "Två hjul på 5,5 tum") och ett internt ord ("batchprojekt", omskrivet).
+
+**Texterna.** Husregeln från 2026-12-13 följdes, inklusive utan-, inte- och ingen-formuleringar. Produktsäkerhet finns på tre sidor med uppgifter ur källan: lyftfåtöljen (maxbelastning 145 kg), lasergravören (laserklass 1, automatiskt stopp vid öppet lock, nödstopp och flamlarm) och räddningsstativet (227 kg person, 300 kg material, 1,5 ton, CE, ANSI och AS/NZS) samt islådan (certifierad enligt NSF). Fotogenvärmaren, baksätesväskan, trälyktorna och L-skärmen har ingen sektion, eftersom källan saknar säkerhetsuppgifter.
+
+**Recensionerna.** 7 översatta och 1 dold, 0 fel. Översatta: `19716198` gen-o0dhyo, gen-1t3nu3c (modellnamn borttaget), gen-7s9zki (höjdsiffror utelämnade) och gen-3y0vyp, `16ca43c2` gen-hgz1ft (kritiken om kvaliteten är kvar) samt `01f25cdb` gen-1af5png och gen-1xlijhi. Dold: `0b8f7198` gen-1c6psyb (egen ombyggnad av en ramp). De övriga fyra sidorna hade inga väntande recensioner.
+
+**Kategorier.** Efter skrivningen hade fyra sidor felaktiga importlänkar. De togs bort med `kategori-bort.yml`, plan `vevor-260` (plan-sha `64605916...`, torr 49958526257: 5 att ta bort, skriv 49958666032 kl 02:22 UTC: 5 borttagna, 0 fel, verifiera 4 av 4, 3 direkta länkar kvar). Borttaget: `Bil & Garage > Takräcken & lastbärare` (`19716198`), `Möbler > Fåtöljer` (`02320457`), `Verktyg & Maskiner > Arbetskläder & skydd` (`132893d5`) samt `Sport & Fritid > Camping & kylboxar` och `Sport & Fritid` (`0b8f7198`). Kvar efter rättningen: förälder, löv och All Products på alla åtta (`Bygg & Renovering > Värme, ventilation & AC`, `Möbler > Uppresningsfåtöljer`, `Verktyg & Maskiner > Verkstadsmaskiner`, `Verktyg & Maskiner > Lyft & transport`, `Bil & Garage > Biltillbehör`, `Trädgård & Utemöbler > Grill & Utekök`, `Jul & Högtider > Kalas & Fest` och `Sport & Fritid > Bollsport`).
+
+**Pris och lager.** Priskontrollen (polish-mapping, läge `las`, körningarna 49956941978 till 49957003264) gav "priset stammer mot regeln" på alla åtta: 2599, 6099, 3319, 6659, 349, 1919, 799 och 1079 kr. Lagret är 65, 67, 31, 71, 524, 16, 15 och 13. Rundans skrivplan har plan-sha `dc9b39e9...`.
+
+**Skrivning.** Torrkörning 49957208778 gick igenom på första försöket. Skarp körning 49957632440 gick 02:14:55 till cirka 02:20 UTC, utanför Aosom-fönstret och före VEVOR-synken: text 8 av 8, media 8 av 8, kategorier 16 av 16 rader, SKU 8 av 8, verifiera 8 av 8, 8 stämplade, stämpelfel 0, recensioner utan fel (butiken: 1 anrop ok).
+
+**Live.** hamta-live.sh 130 (startad 02:20 UTC, före kategorirättningen, men den skarpa hämtningen låg efter rättningen): 8 av 8 HTTP 200 (age 129 till 142 s). livegrind: 0 avvikelser i den publicerade texten (diff 0, 370 till 442 ord). livekoll: 8 av 8 OK, alt-texter 42 av 42, rätt pris och brödsmula på alla sidor. Butikens cron förnyade alltså sidorna inom sex minuter efter kategorirättningen. Ingen läsning i Chrome den här rundan.
+
+**Uppföljning runda 259.** Tre sidor från runda 259 (`16c96cf0`, `0f59bf46`, `17e744fe`) visade fortfarande den borttagna importkategorin i brödsmulan 30 minuter efter kategorirättningen, trots att Wix hade rätt länkar och rätt `updatedDate`. Butikens sidor cachas annars i sex timmar.
+
+**Urvalet.** Åtta valda, åtta skrivna. Kandidatreserven är mycket tunn: nästan alla återstående utkast har publicerade tvillingar, syskonfamiljer, engelsk text på bilderna eller människor och händer på bilderna.
