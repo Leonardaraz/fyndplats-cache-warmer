@@ -1,0 +1,29 @@
+{
+  "namn": "vevor-266",
+  "rader": [
+    {
+      "kort": "1288a1e2",
+      "pid": "1288a1e2-3c8b-47d1-a757-6d2680e541fa",
+      "bort": [
+        "Hem & Inredning > Förvaring & Organisering",
+        "Hem & Inredning"
+      ],
+      "behall": [
+        "Bygg & Renovering",
+        "Bygg & Renovering > Beslag & järnvaror"
+      ]
+    },
+    {
+      "kort": "05497776",
+      "pid": "05497776-78ec-41fe-863a-5cec1e4c3903",
+      "bort": [
+        "Hem & Inredning > Hemelektronik & tillbehör",
+        "Hem & Inredning"
+      ],
+      "behall": [
+        "Elektronik & Tillbehör",
+        "Elektronik & Tillbehör > Dator & Gaming"
+      ]
+    }
+  ]
+}
