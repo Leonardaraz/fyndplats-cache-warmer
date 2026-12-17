@@ -5925,3 +5925,28 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Frågor till Leonard.** Se Texterna: kontrollera `9ee291ec` (tvättar eller brickor) och `b7eb6c53` (måttkonflikt). Utkastsyskon som inte slagits ihop: `b7eb6c53` med `c3731898` och `c31c95df2`.
 
 **Urvalet.** Åtta valda, åtta skrivna, åtta publicerade.
+
+
+(un) **Runda vevor-289 (2026-12-17): dieselvärmare, batteri med laddare, bilhjulsvagn, bilflyttvagn, pressbackar, frekvensomriktare, hydraulisk styrpump och grillvagn med diskho, åtta publicerade sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `56d327f6`, `546422df`, `1e6c0523`, `1c8d4db6`, `2a15672b`, `4de989cd`, `2e893832` och `d668a218`. Utkastsyskon som inte slagits ihop: `1e6c0523` med `f59af8d1`, `1c8d4db6` med `a003c31f` och `e7ef0435`, `2a15672b` med `eaa6631d` (19 kN) och `368b837e` (V-profil), `d668a218` med grillvagnarna på 140 och 190 cm. `56d327f6` har ett publicerat syskon, `dieselvarmare-dubbla-motorer-3-16-kw`, utan gemensamma foton. `4de989cd` liknar publicerade frekvensomriktarsidor. Bortvalt: `d73b2487` eldomkraft (bild 1 och 3 visar varningstriangel, handskar och kablar som inte medföljer, bild 2 en bil), ersatt av `d668a218`.
+
+**SKU-krockar.** Inga.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: `56d327f6` bild 2 (tält och hand), `546422df` bild 2 (bandsåg och händer), `1e6c0523` bild 2 (bil och fot), `1c8d4db6` bild 2 (bil, fot och AI-bildtext), `4de989cd` bild 2 (robotarm), `2e893832` bild 2 (båt och AI-bildtext). `2a15672b` och `d668a218` utan strykning. Kvitterade likheter (`OK_ALL`): `1c8d4db6` (1,3) och (4,5), `2a15672b` (3,4), `4de989cd` (3,4), `2e893832` (1,4) och (1,5). `bygg-axelfacit.py` kvitterad. `2a15672b` ligger 14 bitar från bild 5 på publicerade `573fdd52`, vilket grinden inte flaggar.
+
+**Texterna.** Källkonflikter löstes med det lägre värdet eller utelämnades: `546422df` sladdlängd 1,5 och 1,8 m utelämnad och märket Makita utelämnat, `1e6c0523` däckbredd 305 och 30,5 utelämnad. `2a15672b` märkesmodellnummer och gasledningar utelämnade. `2e893832` märkesnamnen på utombordsmotorer utelämnade. `d668a218` rekvisita på bild 2 och 3 beskrivs som dekoration. `1c8d4db6` och `1e6c0523` är enbart mekaniskt respektive hydrauliskt. `4de989cd` har uppgiven spänning (220 V).
+
+**Recensionerna.** Sex översatta, två dolda: `4de989cd` gen-4hjfev (ledningsdragning, reparationer och namnsignatur) och gen-nbimmn (retur och kundtjänst). Översatta: `56d327f6` gen-xas1l9, `546422df` gen-9uzl2y, gen-9djrxz (Makita och sladdlängd struket) och gen-14bxt3w, `4de989cd` gen-bsjqeq, `d668a218` gen-7zeqd. `1e6c0523`, `1c8d4db6`, `2a15672b` och `2e893832` saknar recensioner.
+
+**Kategorier.** `Bygg & Renovering > Värme, ventilation & AC` (`56d327f6`), `Verktyg & Maskiner > Verktygstillbehör` (`546422df`, `2a15672b`), `Bil & Garage > Verkstadsutrustning` (`1e6c0523`, `1c8d4db6`), `Verktyg & Maskiner > Verkstadsmaskiner` (`4de989cd`), `Sport & Fritid > Båt & vattensport` och `Trädgård & Utemöbler > Grill & Utekök`. Importen hade lagt `546422df` i `Verktyg & Maskiner > Elverktyg`, `2a15672b` i `Bygg & Renovering > VVS & vatten` och `4de989cd` i `Bygg & Renovering > El & installation`; planen `vevor-289` (sha `5455604f...`) tog bort fem länkar: torrkörning 50150938410, skarp körning 50151479991 (verifiera ok, 3 direkta länkar per sida).
+
+**Pris och lager.** Priserna stämde mot mappningsraderna: 1 569, 749, 1 299, 1 359, 3 839, 839, 2 699 och 3 649 kr. `2e893832` har lager exakt 8 och `2a15672b` lager 13.
+
+**Skrivning.** Skarp körning 50149480982 (plan sha `8acbbf5e...`): verifierade 8 av 8, stämplade 8, stämpelfel 0, recensioner fel 0.
+
+**Live.** `livegrind.py`: 0 avvikelser (orddiff 0 på alla). `livekoll.py`: 8 av 8 OK, alt-texter 42 av 42.
+
+**Frågor till Leonard.** Elprodukter utan angiven spänning hoppades över (`67fa784a` värmepress). Eldomkrafterna `1ed360f2`, `ad554fe5`, `c26eec59` och `d73b2487` publicerades inte eftersom bilderna visar tillbehör som inte medföljer. Pressbackarna på 19 kN (`eaa6631d`) och V-profil (`368b837e`) är separata utkast.
+
+**Urvalet.** Åtta valda, åtta skrivna, åtta publicerade. Reserver kvar efter rundan: `d2794f92` hundgrind (en AI-bildtext att stryka) och `24d1eb30` sandfilter (spänning oklar).
