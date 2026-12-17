@@ -1,0 +1,2 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+132893d5 1 6 bild 6 visar stativet från en annan vinkel där vinschen syns från sidan och benen står i en smalare vy
