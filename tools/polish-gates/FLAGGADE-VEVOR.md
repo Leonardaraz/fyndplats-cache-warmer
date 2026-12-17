@@ -5653,3 +5653,79 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Live.** `livegrind.py`: 0 avvikelser, orddiff 0 på alla åtta (394 till 539 ord). `livekoll.py`: 6 av 8 OK och alt-texter 41 av 41. De två felen var brödsmulorna: `56133a37` visade Kök & Husgeråd (importlänk som kategori-bort sedan tog bort) och `b3296101` visar Hem & Inredning av skälet ovan. **Lärdom:** kategori-bort stoppar en rad vars kvarvarande kategori är dold; kolla i förväg att den kategori som ska ligga kvar syns i butiken.
 
 **Urvalet.** Åtta valda, åtta skrivna.
+
+
+(uc) **Runda vevor-278 (2026-12-17): bilhjulsvagnar, avloppskamera, hydraulpump för kraftuttag, undersökningsbordspapper, svetsvagn, fyllnings- och förseglingsmaskin, vapenskåp och växellådsdomkraft, sju publicerade sidor och en skriven men opublicerad.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `c39c940b`, `3c9b4333`, `e297aa78`, `fcbde33d`, `f254eba5`, `da832491`, `a8ec59cd` och `bbfed4eb`. `da832491` har ett kapacitetssyskon i den publicerade `56133a37`.
+
+**SKU-krockar.** Inga. SKU skrivna 8 av 8 och `gate-sku.py` ren.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: position 2 på `c39c940b` (person som trampar på pedalen vid ett fordonsdäck), `3c9b4333` (handskar och händer som håller kabeln och sonden), `e297aa78` (person i orange tröja vid en vedklyv), `fcbde33d` (läkare och patient i ett undersökningsrum), `f254eba5` (AI-genererad verkstadsscen med bildtext) och `da832491` (kvinna som fyller påsar i en butik), samt position 3 på `a8ec59cd` (skjutvapen i skåpet) och `bbfed4eb` (orange lapp med engelsk text och pund).
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterad i `grind-undantag.txt` (läser inte VEVOR:s svenska måttrader). Alla andra grindar rena.
+
+**Recensionerna.** Dolda av mig: `e297aa78` gen-2mc60w, gen-18b165h och gen-f893jv samt `bbfed4eb` gen-gc6ram. Övriga recensioner översattes.
+
+**Kategorier.** Kategorierna är `Bil & Garage > Verkstadsutrustning` (`c39c940b`), `Bygg & Renovering > VVS & vatten` (`3c9b4333`), `Bygg & Renovering > Pumpar` (`e297aa78`), `Företag & Proffs > Vård & labb` (`fcbde33d`), `Verktyg & Maskiner > Svetsning` (`f254eba5`), `Företag & Proffs > Butik, evenemang & trafik` (`da832491`), `Sport & Fritid > Jakt & fiske` (`a8ec59cd`) och `Bil & Garage > Domkrafter & billyftar` (`bbfed4eb`). Importen hade dessutom lagt `fcbde33d` i `Skönhet & Hälsa > Hjälpmedel` och `Skönhet & Hälsa` samt `da832491` i `Kök & Husgeråd > Matförvaring & köksorganisering` och `Kök & Husgeråd`. Planen `vevor-278` (`tools/polish-assets/kategori-bort/vevor-278.json`, sha `e2367eec...`) tog bort de fyra länkarna: torrkörning 50073747201 och skarp körning 50075416649 (`bekrafta` 4, verifiera 2 av 2).
+
+**Pris och lager.** Lagret är 24, 86, 44, 36, 41, 14, 323 och 48 i sidordningen ovan.
+
+**Skrivning.** Skarp körning 50070145910 avslutades med exit 1 eftersom publiceringsspärren (`lib/publicering.ts`) vägrar `a8ec59cd`: det är ett vapenskåp (`vevorGranskning.vapenskap: true`), och Leonards beslut 2026-10-31 är att sådana aldrig publiceras. Texten, kategorierna och bilderna för vapenskåpet skrevs till det dolda utkastet, men det publicerades och stämplades inte. De övriga sju publicerades.
+
+**Live.** Sju publicerade sidor kontrollerade. `livegrind.py`: 0 avvikelser. `livekoll.py`: 6 av 7 OK; `da832491` visade Kök & Husgeråd i brödsmulan, importlänken som kategori-bort sedan tog bort (efterkontrollen är inte gjord).
+
+**Frågor till Leonard.** `fcbde33d` (undersökningsbordspapper) publicerades trots att mappningen har `medicinteknik: true`. `a8ec59cd` ligger kvar som dolt utkast med färdig text och kategorierna `Jakt & fiske` och `Sport & Fritid`, eftersom ingen synlig kategori finns att behålla.
+
+**Lärdom.** Kandidatkontrollen ska alltid läsa `vevorGranskning.vapenskap`, `spritapparat`, `medicinteknik` och `bildgranskning` i mappningsraden innan produkten väljs, inte först vid skrivningen.
+
+**Urvalet.** Åtta valda, åtta skrivna, sju publicerade.
+
+
+(ud) **Runda vevor-279 (2026-12-17): lågprofilsdomkraft, jaktstol, digital momentnyckelsats, stångsåg, brunnspump med trycktank, hundgrind, verktygsvagn och garagehyllor, åtta publicerade sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `9efe4b4e`, `03648dbd`, `fcfea8e5`, `88e7c679`, `d0e9773c`, `2d90b798`, `482ab63d` och `458d2a15`. Syskon som inte slagits ihop: `88e7c679` har ett syskon i den publicerade `15650750`, och `482ab63d`, `2d90b798` och `d0e9773c` har storleks- respektive pumpsyskon som lämnades orörda.
+
+**SKU-krockar.** Inga. `gate-sku.py` ren.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: position 2 på `9efe4b4e` (grå bil som lyfts i ett garage), `03648dbd` (man med kikare och gevär, bildtext om AI-genererad scen), `fcfea8e5` (hand i handske som drar åt ett bilhjul), `2d90b798` (hund vid en grind, bildtext om AI-genererad scen), `482ab63d` (grafik med vikter, borrmaskin och bensindunk) och `458d2a15` (bil, verktygslådor och cykel i ett garage).
+
+**Grindundantag.** Ett: `bygg-axelfacit.py` kvitterad i `grind-undantag.txt` (läser inte VEVOR:s svenska måttrader). Två kvitterade bildpar i `bilddubblett-ok.txt`, båda på `fcfea8e5` (position 1 och 3 samt 1 och 4: samma nyckel men olika vyer).
+
+**Recensionerna.** Dolda av mig: `d0e9773c` gen-dwg7zf, `482ab63d` gen-1ctaize och `458d2a15` gen-1wld0b4. Övriga recensioner översattes.
+
+**Kategorier.** `Bil & Garage > Domkrafter & billyftar` (`9efe4b4e`), `Sport & Fritid > Jakt & fiske` (`03648dbd`), `Verktyg & Maskiner > Handverktyg` (`fcfea8e5`), `Trädgård & Utemöbler > Trädgårdsmaskiner` (`88e7c679`), `Bygg & Renovering > Pumpar` (`d0e9773c`), `Husdjur > Hundgrindar` (`2d90b798`), `Verktyg & Maskiner > Verktygsvagnar & verktygslådor` (`482ab63d`) och `Bil & Garage > Garageinredning` (`458d2a15`). Importen hade lagt `482ab63d` i `Verktyg & Maskiner > Lyft & transport` också; planen `vevor-279` (`tools/polish-assets/kategori-bort/vevor-279.json`, sha `ef2f87a5...`) tog bort den länken: torrkörning 50079731426, skarp körning 50089100186 (`bekrafta` 1, verifiera 1 av 1). Efterkontroll mot Wix: `482ab63d` ligger i `Verktygsvagnar & verktygslådor`, `Verktyg & Maskiner` och `All Products`.
+
+**Pris och lager.** Lagret är 17, 26, 12, 54, 499, 87, 173 och 91 i sidordningen ovan.
+
+**Skrivning.** Skarp körning 50074230891: verifierade 8 av 8.
+
+**Live.** `livegrind.py`: 0 avvikelser. `livekoll.py`: 8 av 8 OK, alt-texter 42 av 42.
+
+**Urvalet.** Åtta valda, åtta skrivna, åtta publicerade.
+
+(ue) **Runda vevor-280 (2026-12-17): motorsåg, pizzaugn, AC-vakuumpump, hydraulisk domkraft, värmepress, stolsöverdrag, eldglas och laddstation, åtta publicerade sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `c4b82617`, `deb582ee`, `ad37ef96`, `d6dcb59b`, `9cbca335`, `e4c2ef6e`, `5c71ce00` och `885b2993`. Syskon som inte slagits ihop: `d6dcb59b` har `bf85d51c`, `deb582ee` har `219bd65f` och `a7b57a74`, `5c71ce00` har `7360133b` och `eb392a04`, och `e4c2ef6e` har andra stolsöverdrag i andra storlekar och färger.
+
+**SKU-krockar.** Inga. `gate-sku.py` ren.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: position 2 på `c4b82617` (AI-genererad person som sågar en stock), `deb582ee` (kvinna och man vid ett bord med pizza), `d6dcb59b` (motorlyft som lyfter en kartong), `e4c2ef6e` (bröllopsmiljö med tillbehör som sidan inte nämner) och `885b2993` (AI-genererad person i en fåtölj), samt position 3 på `9cbca335` (tryckta tröjor, väskor och tallrikar runt maskinen) och `5c71ce00` (färgprovsremsor i andra färger).
+
+**Grindundantag.** `bygg-axelfacit.py` kvitterad i `grind-undantag.txt`. Ett kvitterat bildpar i `bilddubblett-ok.txt`: `deb582ee` position 3 och 4 (samma ugn i samma vinkel, men en pizza gräddas på bild 3 och fönstret är tomt på bild 4).
+
+**Texterna.** Fraser som "efter behov" och "underhållsuppgifter" skrevs om till `precis som du vill ha dem` respektive `underhållsarbete` före skrivplanen.
+
+**Recensionerna.** Översatta: `c4b82617` gen-akmrfx och gen-su1i85, `ad37ef96` gen-1dphfzf, `9cbca335` gen-bugqpj och gen-1bd0s7l, `885b2993` gen-ateokh. Dolda av mig: `c4b82617` gen-11526zh (ärende hos säljaren) och gen-1c6auqu (kundtjänst), `d6dcb59b` gen-1haegja (egna ändringar), `885b2993` gen-13sxm0i, gen-a6whwe, gen-som7pd och gen-z7awh4 (elinstallation, skärm som sidan inte nämner, app).
+
+**Kategorier.** `Trädgård & Utemöbler > Trädgårdsmaskiner` (`c4b82617`), `Kök & Husgeråd > Köksmaskiner & Apparater` (`deb582ee`), `Bygg & Renovering > Pumpar` (`ad37ef96`), `Bil & Garage > Domkrafter & billyftar` (`d6dcb59b`), `Sport & Fritid > Hantverk & sömnad` (`9cbca335`), `Jul & Högtider > Kalas & Fest` (`e4c2ef6e`), `Trädgård & Utemöbler > Eldkorgar & eldstäder` (`5c71ce00`) och `Bil & Garage > Elbilsladdning & solenergi` (`885b2993`). Importen hade lagt `deb582ee` i `Trädgård & Utemöbler > Grill & Utekök` och `Trädgård & Utemöbler`; planen `vevor-280` (`tools/polish-assets/kategori-bort/vevor-280.json`, sha `a9b6caa7...`) tog bort de två länkarna: torrkörning 50083899492, skarp körning 50090144208 (`bekrafta` 2, verifiera 1 av 1 rader). Efterkontroll mot Wix: `deb582ee` ligger i `Köksmaskiner & Apparater`, `Kök & Husgeråd` och `All Products`.
+
+**Pris och lager.** Priserna 1649, 1899, 1559, 669, 2319, 1549, 299 och 2829 kronor stämde mot mappningsraderna. Lagret är 82, 479, 23, 277, 1664, 51, 12 och 94.
+
+**Skrivning.** Skarp körning 50082529636: verifierade 8 av 8, stämplade 8, stämpelfel 0, recensioner fel 0, översatta 6, dolda 7.
+
+**Live.** `livegrind.py`: 0 avvikelser (orddiff 0 på alla). `livekoll.py`: 7 av 8 OK, alt-texter 41 av 41. Brödsmulan på `deb582ee` visade `Trädgård & Utemöbler > Grill & Utekök`, importlänken som kategori-bort sedan tog bort.
+
+**Frågor till Leonard.** Pizzaugnen `deb582ee`, AC-vakuumpumpen `ad37ef96` (etiketten på fotot visar AC230V/50Hz) och värmepressen `9cbca335` har ingen spänning i källan; sidorna säger inget om spänning eller kontakt.
+
+**Urvalet.** Åtta valda, åtta skrivna, åtta publicerade.
