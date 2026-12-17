@@ -1,0 +1,2 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+deb582ee 3 4 samma ugn i samma vinkel, men på bild 3 gräddas en pizza bakom glaset och på bild 4 är fönstret tomt, olika motiv

@@ -1,0 +1,37 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "5c71ce00": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "885b2993": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Märkspänning: L1/L2/L3/N/PE, 400V AC"
+ },
+ "9cbca335": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "ad37ef96": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: NAMN: VEVOR AC-vakuumpump och mätarsats, 3,5 CFM 99 L/min, enstegs roterande lamell-HVAC-vakuumpump, A/C-grenrörsmätarsats, för R134a R22 R410a R1234YF R32, med bärväska, för bil-HVAC-luftkonditionering | Fritt luftflöde: 3,5 CFM/99 L/min"
+ },
+ "c4b82617": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "d6dcb59b": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "deb582ee": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "e4c2ef6e": {
+  "tyska": "",
+  "svenska": ""
+ }
+}
