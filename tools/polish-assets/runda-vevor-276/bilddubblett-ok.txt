@@ -1,0 +1,5 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+b96b29b7 4 5 närbild på ena änden respektive hela ledstången
+7bbac6e9 1 4 hopfälld respektive helt utfälld bräda
+a12831f3 4 5 tomt skruvstycke respektive skruvstycke med fastklämt rör
+ff532b27 4 6 sedd snett respektive rakt uppifrån
