@@ -1,0 +1,7 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+1c8d4db6 1 3 samma vagn sedd likadant, bild 3 har en liten inzoomad bild av ett hjul
+1c8d4db6 4 5 samma vagn sedd från olika håll
+2a15672b 3 4 samma väska och samma fem backar, något olika placering och vinkel
+4de989cd 3 4 samma frekvensomriktare sedd med liten skillnad i vinkel
+2e893832 1 4 samma pump sedd spegelvänt från olika vinkel
+2e893832 1 5 samma pump sedd från olika vinkel

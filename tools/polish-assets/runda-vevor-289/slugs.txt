@@ -1,0 +1,8 @@
+56d327f6 dieselvarmare-10-liter-dubbelmotor
+546422df batteri-20-v-4-ah-laddare-220-v
+1e6c0523 bilhjulsvagn-680-kg-mekanisk-fotpedal
+1c8d4db6 hydraulisk-bilflyttvagn-680-kg
+2a15672b pressbackar-m-profil-32-kn-5-delar
+4de989cd frekvensomriktare-2-hk-220-v-trefas
+2e893832 hydraulisk-styrpump-150-hk-utombord
+d668a218 grillvagn-diskho-forvaringsskap-132-cm
