@@ -1,0 +1,52 @@
+{
+  "2e1a1a49": {
+    "productId": "2e1a1a49-775f-4aea-b7e6-c6820f278177",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1n6o91b",
+        "betyg": 5,
+        "datum": "2026-10-18",
+        "foton": 0,
+        "text": "Elles sont superbe d ailleur je viens de recommander"
+      },
+      {
+        "id": "gen-h7f4c2",
+        "betyg": 4,
+        "datum": "2026-06-25",
+        "foton": 0,
+        "text": "Ich habe sie schon oft benutzt, sehr gute Qualität"
+      }
+    ]
+  },
+  "20f17ff7": {
+    "productId": "20f17ff7-3e82-425f-9876-c738b02f8eeb",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-pt4e9a",
+        "betyg": 5,
+        "datum": "2026-10-26",
+        "foton": 0,
+        "text": "I like to tinker, these are beyond my expectation. Great quality."
+      }
+    ]
+  },
+  "344299c2": {
+    "productId": "344299c2-cc8b-4791-a430-9c1d82dd0a66",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
