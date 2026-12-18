@@ -49,6 +49,8 @@ Höstens enklaste mys-trick är ett par tända ljus. Du behöver inte fyrtio. Tr
 
 LED-ljus med flammeffekt funkar förvånansvärt bra om du har småbarn eller katt och vill undvika levande låga.
 
+Ställ gärna ljusen framför en [spegel](/kategori/speglar), så dubblas skenet och rummet känns ljusare de mörka kvällarna.
+
 [![Dekorativ fönsterspegel i guld 60×91 cm med valvform](https://static.wixstatic.com/media/b379ce_7e1a912da38c460f8fbc16bf249c838c~mv2.jpg/v1/fit/w_1200,h_1200,q_85/file.jpg)](/produkt/fonsterspegel-guld-60x91 "Se i butiken →")
 
 ## 4. Inred med dofter — inte bara med saker
@@ -102,6 +104,8 @@ Det är inte krångligare än så. Hela hörnan kan slängas ihop på en eftermi
 ## 9. Byt ut sommarens detaljer — det visuella signalet
 
 Töm fönsterbrädan på sommarens växter och sätt in en pumpa eller en grupp ljusstakar. Byt ut kuddtransparterna mot tjockare textil. Plocka undan rotting och stråmaterial och ersätt med ull och linne. Det är små men sammanhängande byten som hjärnan registrerar.
+
+Krukväxterna som ska övervintra kan flytta till ett [blomställ eller en växthylla](/kategori/blomstall-vaxthyllor) bredvid fönstret, där de fortfarande får ljus utan att ta upp hela brädan.
 
 Det här passar perfekt att göra i samband med en allmän höstgenomgång av hemmet. Vill du ha bredare inredningstips kring förvaring och organisation rekommenderar vi vår guide [Smarta förvaringslösningar för små lägenheter](https://www.fyndplats.se/blogg/smarta-forvaringslosningar-sma-lagenheter).
 
