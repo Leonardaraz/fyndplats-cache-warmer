@@ -1,0 +1,29 @@
+{
+  "1fd4ae2c": {
+    "productId": "1fd4ae2c-2401-421d-8b07-35780a06ad1e",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "3c74a62a": {
+    "productId": "3c74a62a-bafe-4012-b41d-3f54b0204eb0",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 5,
+    "attBesluta": []
+  },
+  "cd3cf1eb": {
+    "productId": "cd3cf1eb-6b4f-4472-afe8-5b321c304616",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
