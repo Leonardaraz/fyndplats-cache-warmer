@@ -1,1 +1,2 @@
 # kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+a4c97e4a 13 17 ritningen med engelska etiketter för två storlekar, båda tas bort med bilder-bort efter skrivningen eftersom länkade bilder inte kan strykas i planen
