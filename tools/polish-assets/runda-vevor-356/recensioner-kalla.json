@@ -1,0 +1,68 @@
+{
+  "c9b52077": {
+    "productId": "c9b52077-b32a-4a5d-8b63-7afd0caa7665",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-aelae0",
+        "betyg": 5,
+        "datum": "2026-09-28",
+        "foton": 1,
+        "text": "Easy to put up. We will see how long it lasts. Fast shipping."
+      },
+      {
+        "id": "gen-bqr6yu",
+        "betyg": 5,
+        "datum": "2025-06-20",
+        "foton": 1,
+        "text": "Great quality! Work great for my daughters softball batting and pitching run"
+      },
+      {
+        "id": "gen-1nzv8pb",
+        "betyg": 4,
+        "datum": "2026-05-12",
+        "foton": 1,
+        "text": "The net came packaged very well and was easy to unfold out of the bag. Net seems to be made well but time will tell. The clips that came with it to hang up seem of poor quality but we will see how they hold up"
+      }
+    ]
+  },
+  "ff79369b": {
+    "productId": "ff79369b-eeb2-400b-af08-c907422894a2",
+    "synliga": 0,
+    "dolda": 7,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "cdcdd542": {
+    "productId": "cdcdd542-bbb1-49fd-b0fb-dafa6a7eafd2",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "2b4c9f4c": {
+    "productId": "2b4c9f4c-706f-439c-a2a7-b34ae96e740e",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-o25n33",
+        "betyg": 4,
+        "datum": "2026-08-16",
+        "foton": 0,
+        "text": "These do what I want them to do, which is hold some tools and stuff upright I the back of my service truck. They’re cheap, so you get what you pay for. I wouldn’t use them for anything that really needs to be held in place. That said, they do work well for what I bought them for."
+      }
+    ]
+  }
+}
