@@ -6179,3 +6179,25 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Frågor till Leonard.** Inga nya.
 
 **Urvalet.** Åtta enstaka utkast: lager minst 8, minst fem rena bilder, en variant per sida, ett syskon per familj.
+
+(uy) **Runda vevor-299 (2026-12-18): receptionsdisk, utomhusbänk, arbetsbänk med eluttag, garageportsfjädrar, metallnät, arbetsbord i rostfritt, elbox och barbord, åtta publicerade sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `b7c6bc26`, `dcddad6f`, `fa1cbacc`, `cfe63691`, `65a4d228`, `caa946a0`, `3c414d9c`, `29ad7b09`. Syskon som inte är ihopslagna: garageportsfjädrarna `cfe63691` har storleksutkast med 0,218, 0,234 och 0,25 tum tråd, och metallnätet `65a4d228` har utkast med andra bredder.
+
+**SKU-krockar.** Inga.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: `b7c6bc26` bild 5, `dcddad6f` bild 5 och `29ad7b09` bild 6. Två utkast (`a1ba4422` och `b4191bdf`) byttes ut mot `cfe63691` och `65a4d228` eftersom deras bilder var dubbletter av varandra. Alt-texterna skrevs efter att kontaktarken hade tittats igenom.
+
+**Texterna.** Värden som källan anger olika på två ställen utelämnades eller sattes till det lägre.
+
+**Recensionerna.** 4 översatta och 2 dolda.
+
+**Skrivning.** Körning 50295583525, plan-sha `b908703e...`: text 8 av 8, media 8 av 8, kategorier 16 av 16 rader kopplade, sku 8 av 8, verifierade 8 av 8, stämplade 8, stämpelfel 0, recensioner fel 0.
+
+**Kategorier.** `kategori-bort`-plan `vevor-299` (sha `835efdbd...`), körning 50297430041: 5 felaktiga importlänkar borttagna, 0 fel (`b7c6bc26` Möbler och Möbler > Skrivbord, `fa1cbacc` Bil & Garage > Garageinredning, `cfe63691` Bil & Garage och Bil & Garage > Garageinredning).
+
+**Live.** `livegrind.py`: 0 avvikelser (orddiff 0 på alla åtta). `livekoll.py`: 8 av 8 OK, alt-texter 45 av 45.
+
+**Frågor till Leonard.** Inga nya.
+
+**Urvalet.** Åtta enstaka utkast: lager minst 8, minst fem rena bilder, en variant per sida, ett syskon per familj.
