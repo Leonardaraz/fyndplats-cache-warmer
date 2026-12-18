@@ -13,7 +13,7 @@ import { attachRatings } from "../../../lib/review-aggregates";
 import { getProduct, getProducts, getCollections, dedupeProducts, forListings, type Product } from "../../../lib/products";
 import { BUTIKENS_MARKE, varumarke } from "../../../lib/varumarke";
 import { valjBrodsmula } from "../../../lib/breadcrumb-category";
-import { categoryIndexable, countPerCategoryPage } from "../../../lib/category-threshold";
+import { categoryIndexable, seoAntalPerKategori } from "../../../lib/category-threshold";
 import { pickRelated } from "../../../lib/related-pick";
 import { produktGrannar } from "../../../lib/product-neighbours";
 import { ProductBrowse } from "../../../components/product-browse";
@@ -124,7 +124,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   // Hela katalogen behövs ändå längre ner (relaterade, bläddring). Den är
   // modulcachad, så att hämta den redan här kostar inget extra anrop.
   const all = await getProducts();
-  const brodsmula = valjBrodsmula(ownCats, navCols, countPerCategoryPage(forListings(all), cols), categoryIndexable);
+  const brodsmula = valjBrodsmula(ownCats, navCols, seoAntalPerKategori(forListings(all), all, cols), categoryIndexable);
   // Produkttextens länkar till syskon som slagits ihop eller fått ny adress
   // ritas med målets adress, så att länken inte går genom en omdirigering
   // (lib/interna-lankar.ts). Uppslaget görs bara för länkar vars slug inte är

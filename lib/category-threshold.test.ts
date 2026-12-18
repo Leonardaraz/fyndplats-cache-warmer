@@ -7,6 +7,8 @@ import {
   categoryInSitemap,
   categoryInMainNav,
   countPerCategoryPage,
+  seoAntalPerKategori,
+  SASONGSKATEGORIER,
 } from "./category-threshold.ts";
 
 test("banden följer åtgärdslistans gränser", () => {
@@ -188,4 +190,80 @@ test("bara den närmaste föräldern får produkten, som på kategorisidan", () 
   assert.equal(n.get("c"), 1);
   assert.equal(n.get("b"), 1);
   assert.equal(n.has("a"), false);
+});
+
+// ── Säsongskategorierna (Leonard 2026-12-18) ────────────────────────────────
+
+const sasongKategorier = [
+  { id: "jul", slug: "jul-hogtider", parentId: null },
+  { id: "halloween", slug: "halloweendekoration", parentId: "jul" },
+  { id: "granar", slug: "julgranar", parentId: "jul" },
+  { id: "kalas", slug: "kalas-fest", parentId: "jul" },
+  { id: "speglar", slug: "speglar", parentId: null },
+];
+const produkt = (cid: string, inStock: boolean) => ({ collectionIds: [cid], inStock });
+const iLager = <T extends { inStock: boolean }>(lista: T[]) => lista.filter((p) => p.inStock);
+
+test("en säsongskategori med en vara i lager och 66 slutsålda står kvar i index", () => {
+  // Läget på sajten 2026-12-18: Halloweendekoration hade 1 i lager och 66
+  // slutsålda, och fick noindex fast den låg på plats 9 i höstas.
+  const alla = [
+    produkt("halloween", true),
+    ...Array.from({ length: 66 }, () => produkt("halloween", false)),
+  ];
+  const n = seoAntalPerKategori(iLager(alla), alla, sasongKategorier);
+  assert.equal(n.get("halloween"), 67);
+  assert.equal(categoryIndexable(n.get("halloween") || 0), true);
+  assert.equal(categoryInSitemap(n.get("halloween") || 0), true);
+});
+
+test("en vanlig kategori med samma läge faller fortfarande ur index", () => {
+  // Listan är kort med flit: bara säsonger som kommer tillbaka räknar
+  // slutsålda varor.
+  const alla = [
+    produkt("speglar", true),
+    ...Array.from({ length: 66 }, () => produkt("speglar", false)),
+  ];
+  const n = seoAntalPerKategori(iLager(alla), alla, sasongKategorier);
+  assert.equal(n.get("speglar"), 1);
+  assert.equal(categoryIndexable(n.get("speglar") || 0), false);
+});
+
+test("avdelningen räknar som förut: bara säsongskategorin själv får de slutsålda", () => {
+  // Jul & Högtider är ingen säsongskategori i listan. Dess siffra är det
+  // kategorisidan listar, alltså varor i lager i avdelningen och dess
+  // underkategorier.
+  const alla = [
+    produkt("granar", true),
+    produkt("granar", true),
+    produkt("kalas", true),
+    ...Array.from({ length: 30 }, () => produkt("granar", false)),
+    ...Array.from({ length: 9 }, () => produkt("kalas", false)),
+  ];
+  const n = seoAntalPerKategori(iLager(alla), alla, sasongKategorier);
+  assert.equal(n.get("granar"), 32);
+  assert.equal(n.get("kalas"), 1, "Kalas & fest är ingen säsongskategori");
+  assert.equal(n.get("jul"), 3, "avdelningen räknar bara det som listas");
+});
+
+test("en säsongskategori utan en enda vara får ingen siffra", () => {
+  const alla = [produkt("speglar", true)];
+  const n = seoAntalPerKategori(iLager(alla), alla, sasongKategorier);
+  assert.equal(n.has("halloween"), false);
+  assert.equal(categoryIndexable(n.get("halloween") || 0), false);
+});
+
+test("utan säsongskategorier i listan är siffrorna exakt countPerCategoryPage", () => {
+  const kategorier = [{ id: "speglar", slug: "speglar", parentId: null }];
+  const alla = [produkt("speglar", true), produkt("speglar", false)];
+  assert.deepEqual(
+    seoAntalPerKategori(iLager(alla), alla, kategorier),
+    countPerCategoryPage(iLager(alla), kategorier),
+  );
+});
+
+test("säsongslistan är de tre kategorierna i planen och inget annat", () => {
+  // En kategori till i listan är ett beslut: den står då kvar i index även när
+  // allt i den är slutsålt.
+  assert.deepEqual([...SASONGSKATEGORIER].sort(), ["halloweendekoration", "juldekoration", "julgranar"]);
 });

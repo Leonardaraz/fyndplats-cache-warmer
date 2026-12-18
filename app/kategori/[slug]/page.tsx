@@ -17,7 +17,7 @@ import { getBlurDataURL } from "../../../lib/lqip";
 import { categoryProgrammaticLinks, blogLinksForPage } from "../../../lib/seo/programmatic";
 import { ProgCrossLinks } from "../../../components/programmatic";
 import { PrefetchLink } from "../../../components/prefetch-link";
-import { categoryIndexable, countPerCategoryPage } from "../../../lib/category-threshold";
+import { categoryIndexable, seoAntalPerKategori } from "../../../lib/category-threshold";
 
 // ISR: kategorisidorna förgenereras (generateStaticParams) men regenereras i
 // bakgrunden var timme, så nya/ändrade produkter i en kategori syns utan en ny
@@ -56,8 +56,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // inräknade. Verktyg & Fordon (i dag Verktyg & Maskiner) har inga egna
   // produkter i Wix, bara i sina underkategorier, och hade noindex så länge
   // bara de egna räknades (uppmätt på sajten 2026-10-11). Bil & Garage är
-  // byggd på samma sätt.
-  const antal = countPerCategoryPage(forListings(products), cols).get(c.id) || 0;
+  // byggd på samma sätt. Säsongskategorierna räknar även slutsålda varor, så
+  // att de står kvar i index mellan säsongerna (SASONGSKATEGORIER).
+  const antal = seoAntalPerKategori(forListings(products), products, cols).get(c.id) || 0;
   const robots = categoryIndexable(antal) ? undefined : { index: false, follow: true };
 
   // Per-kategori Open Graph-bild: första produktens bild i kategorin. En

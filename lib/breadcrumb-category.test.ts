@@ -82,10 +82,13 @@ test("produktsidan, kategorisidan och sitemapen räknar på samma sätt", () => 
   // kategorin, och gav Verktyg & Fordon (i dag Verktyg & Maskiner) noindex
   // (uppmätt 2026-10-11).
   const sida = readFileSync("app/produkt/[slug]/page.tsx", "utf8");
-  assert.match(sida, /valjBrodsmula\(ownCats, navCols, countPerCategoryPage\(forListings\(all\), cols\), categoryIndexable\)/);
+  // Alla tre räknar med seoAntalPerKategori, som också håller
+  // säsongskategorierna i index (lib/category-threshold.ts).
+  assert.match(sida, /valjBrodsmula\(ownCats, navCols, seoAntalPerKategori\(forListings\(all\), all, cols\), categoryIndexable\)/);
   const karta = readFileSync("lib/site-urls.ts", "utf8");
-  assert.match(karta, /countPerCategoryPage\(forListings\(await getProducts\(\)\), collections\)/);
+  assert.match(karta, /const allaProdukter = await getProducts\(\);/);
+  assert.match(karta, /seoAntalPerKategori\(forListings\(allaProdukter\), allaProdukter, collections\)/);
   assert.doesNotMatch(karta, /catCounts\.set\(/, "sitemapen ska inte räkna i en egen loop");
   const kategori = readFileSync("app/kategori/[slug]/page.tsx", "utf8");
-  assert.match(kategori, /countPerCategoryPage\(forListings\(products\), cols\)\.get\(c\.id\)/);
+  assert.match(kategori, /seoAntalPerKategori\(forListings\(products\), products, cols\)\.get\(c\.id\)/);
 });
