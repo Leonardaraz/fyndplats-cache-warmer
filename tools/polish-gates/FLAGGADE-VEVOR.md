@@ -6085,3 +6085,75 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Kvar i Media Manager.** Utsnittsfilen ovan ligger oanvänd kvar, bildstädningen är avstängd. Produkten är orörd.
 
 **Frågor till Leonard.** `24d1eb30` saknar dessutom angiven spänning i källan. Skulle du vilja ha sidan publicerad med fyra bilder är det ett undantag från femregeln som du får bestämma.
+
+(uu) **Runda vevor-295 (2026-12-18): evighetsrosor, handpan, isbollspress, vedställ, pizzasten, pianobänk, bokvagn och tvättsorterare, åtta publicerade sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `21a8b006`, `5a930cb1`, `9dc7856c`, `a15455c3`, `c1d76c13`, `84e6753c`, `2b0bf038`, `b63f449e`. Utkastsyskon som fortfarande ligger kvar som egna sidor: evighetsrosorna i 27 och 50 rosor, handpanens övriga varianter, pizzastenen i 406 x 355 mm och pianobänken i Duet-utförandet.
+
+**SKU-krockar.** Inga.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: `21a8b006` bild 2, `5a930cb1` bild 2, `9dc7856c` bild 2, `a15455c3` bild 3 och `2b0bf038` bild 2. Alla sidor har minst fem rena bilder kvar. Alt-texterna skrevs efter att kontaktarken hade tittats igenom.
+
+**Texterna.** Bara mm och kg används. Värden som källan anger olika på två ställen utelämnades eller sattes till det lägre.
+
+**Recensionerna.** 12 översatta och 3 dolda.
+
+**Kategorier.** `kategori-bort`-plan `vevor-295` (sha `00c387c5...`), körning 50271622542: 4 felaktiga importlänkar borttagna, 0 fel. `5a930cb1` fick Barn & Familj och Barn & Familj > Leksaker & Spel borta (kvar Sport & Fritid och Sport & Fritid > Hobby & musik). `2b0bf038` fick Verktyg & Maskiner och Verktyg & Maskiner > Lyft & transport borta (kvar Möbler och Möbler > Bokhyllor). Kvar som godkända extra länkar: `21a8b006` Konstväxter och `84e6753c` Sport & Fritid > Hobby & musik.
+
+**Pris och lager.** Priset stämde mot mappningsraden på alla åtta: 699, 2 069, 1 279, 459, 459, 1 049, 2 779 och 749 kr. Lager 89, 157, 157, 34, 262, 217, 70 och 10.
+
+**Skrivning.** Skarp körning 50266767577 (plan sha `28e12443...`, startad 09:30 UTC): verifierade 8 av 8, stämplade 8, stämpelfel 0, recensioner fel 0.
+
+**Live.** `livegrind.py`: 0 avvikelser (orddiff 0 på alla åtta). `livekoll.py`: 8 av 8 OK, alt-texter 43 av 43. Butikens Vercel-spärr, som blockerade livehämtningen från ca 09:50 UTC, hade släppt vid 10:39 UTC. Sidorna hämtades då med vanlig enstaka hämtning och inget gjordes för att runda spärren.
+
+**Frågor till Leonard.** Inga nya.
+
+**Urvalet.** Åtta enstaka utkast: lager minst 8, minst fem rena bilder, en variant per sida, ett syskon per familj.
+
+(uv) **Runda vevor-296 (2026-12-18): skötbord, hyllkonsoler, diskho, stekhäll, sublimeringsmuggar, tatamimatta, rumsavdelare och underbäddslåda, åtta publicerade sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `42866540`, `a8bdfc9d`, `927e0efa`, `28f8fc91`, `2b11f6b2`, `214dedc0`, `abddf95e`, `bf75a1a2`. Syskon som inte är ihopslagna: skötborden `6947118a` och `15ee0265` (publicerade), hyllkonsolerna `40920372`, `3494b32f`, `f306f02a`, `bb8dfc9d`, `65e7bfd4`, `3ec0bd79` och `1288a1e2` (publicerade), disken `99510380` (publicerad, andra måttet) och `f34b53ad` (utkast), muggarna `6fb41969` (publicerad, 4-pack) och `bfce738c` (utkast, 8-pack), rumsavdelarna `4d3c39a2` och `493e04f5` (utkast) samt `4d4d2b2d` (publicerad, 8 paneler). Tatamimattan och underbäddslådan har flera andra storlekar som egna sidor.
+
+**SKU-krockar.** Inga. SEO-titeln på `bf75a1a2` krockade med en annan publicerad sida och byttes mot en egen titel och metabeskrivning före skrivningen (se `47-seo-titlar-egna.md`).
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: `42866540` bild 2, `2b11f6b2` bild 3 och `214dedc0` bild 2. Kvitterad likhet (`OK_ALL`): `42866540` (1,3), olika vinkel. Alt-texterna skrevs efter att kontaktarken hade tittats igenom.
+
+**Texterna.** Bara mm, cm och kg används. Värden som källan anger olika på två ställen utelämnades eller sattes till det lägre.
+
+**Recensionerna.** 11 översatta och 4 dolda: `927e0efa` gen-bkbabp, `214dedc0` gen-2a3zte och gen-1vamv6g, `abddf95e` gen-3c1p5l.
+
+**Kategorier.** `kategori-bort`-plan `vevor-296` (sha `614382dc...`), körning 50277342260: 1 felaktig importlänk borttagen, 0 fel. `214dedc0` fick Hem & Inredning > Badrum & Hemtextil borta (kvar Hem & Inredning och Hem & Inredning > Mattor). Övriga sju hade bara de planerade kategorierna.
+
+**Pris och lager.** Priset stämde mot mappningsraden på alla åtta: 1 029, 399, 6 679, 669, 739, 4 729, 999 och 869 kr. Lager 334, 17, 45, 54, 15, 60, 253 och 69.
+
+**Skrivning.** Skarp körning 50271601644 (plan sha `060c8edd...`, startad 10:00 UTC): verifierade 8 av 8, stämplade 8, stämpelfel 0, recensioner fel 0.
+
+**Live.** `livegrind.py`: 0 avvikelser (orddiff 0 på alla åtta). `livekoll.py`: 8 av 8 OK, alt-texter 45 av 45.
+
+**Frågor till Leonard.** Inga nya.
+
+**Urvalet.** Åtta enstaka utkast: lager minst 8, minst fem rena bilder, en variant per sida, ett syskon per familj.
+
+(uw) **Runda vevor-297 (2026-12-18): avspärrningsstolpar, trappräcke, dräneringsplattor, stolsöverdrag, grillvagn, sublimeringstumblers, stålvajer och geringsmått, åtta publicerade sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `7019e3b0`, `db1822ef`, `9bd83be9`, `b4dea3c1`, `7cfa3bf4`, `fafc640a`, `9565660c`, `dacd01db`. Syskon och tvillingar som inte är ihopslagna: stolsöverdragen `b4dea3c1` har 24 syskon i källan, tumblers `fafc640a` har 5 syskon i källan. Publicerade liknande sidor skiljer sig åt: ledstången `b66922c2` (2 och 3 steg), trappräcket `cc62a097` (3 steg), geringsmåtten `542c21ab` och `829b1b4e` (andra storlekar), tumblers `11bcd601` (24-pack), dräneringsmattan `9c3dcbfb` (50 st, utkast), stolsöverdragen `0caf32b2` och `0723d45d` (100 respektive 50 st), `47a844db` (AliExpress, 30-pack), grillvagnarna `b3169c0d` och `eeb5d794`, avspärrningssetten `ccd65f22`, `ad1fb34e`, `5ddcca41` och `5844931a` samt stålvajern `9a4b7558` (4,8 mm).
+
+**SKU-krockar.** Inga.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: `db1822ef` bild 3, `7cfa3bf4` bild 3, `fafc640a` bild 2, `9565660c` bild 3 och `dacd01db` bild 2. Kvitterad likhet (`OK_ALL`): `b4dea3c1` (1,4), (1,5), (3,5), (3,6), (4,5), (4,6) och (5,6), stolen från olika håll. Alt-texterna skrevs efter att kontaktarken hade tittats igenom.
+
+**Texterna.** Bara mm, cm, m och kg används. `7cfa3bf4` skriver fyra krokar i ord, eftersom källan har ordet. `9565660c` anger bara brottstyrkan 290 kg. Värden som källan anger olika på två ställen utelämnades eller sattes till det lägre.
+
+**Recensionerna.** 17 översatta och 2 dolda: `db1822ef` gen-1u4fugo (egen modifiering) och `9565660c` gen-1b61tgz (beskriver en gummimantel medan sidan anger PVC).
+
+**Kategorier.** `kategori-bort`-plan `vevor-297` (sha `9b76a9e8...`), körning 50277691106: 2 felaktiga importlänkar borttagna på `9565660c` (Verktyg & Maskiner > Lyft & transport och Verktyg & Maskiner; kvar Bygg & Renovering och Bygg & Renovering > Beslag & järnvaror), 0 fel. Livekollen visade därefter att brödsmulan på `9bd83be9` och `fafc640a` kapades av extra importkategorier som jag först hade behållit. Plan `vevor-297b` (sha `74365ac6...`), körning 50281273453: 4 länkar borttagna, 0 fel (`9bd83be9` Bygg & Renovering > Golv & golvverktyg och Bygg & Renovering, `fafc640a` Sport & Fritid > Hantverk & sömnad och Sport & Fritid).
+
+**Pris och lager.** Priset stämde mot mappningsraden på alla åtta: 1 379, 749, 929, 599, 1 129, 759, 319 och 829 kr. Lager 645, 502, 547, 906, 691, 479, 895 och 474.
+
+**Skrivning.** Skarp körning 50276298491 (plan sha `48981563...`, startad 10:28 UTC): verifierade 8 av 8, stämplade 8, stämpelfel 0, recensioner fel 0.
+
+**Live.** `livegrind.py`: 0 avvikelser (orddiff 0 på alla åtta). `livekoll.py` efter den andra kategorirättningen: 8 av 8 OK, alt-texter 43 av 43. Lärdom: ta bort extra importkategorier som ligger bredvid den planerade redan i den första `kategori-bort`-planen, i stället för att godkänna dem och få en brödsmula som inte matchar planen.
+
+**Frågor till Leonard.** Inga nya.
+
+**Urvalet.** Åtta enstaka utkast: lager minst 8, minst fem rena bilder, en variant per sida, ett syskon per familj.
