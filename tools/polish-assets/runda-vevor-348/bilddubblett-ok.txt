@@ -1,0 +1,2 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+1cfb793f:3 1d684079:3 olika text på mattan: 5,5 tum och 72 ringar mot 6,5 tum och 96 ringar
