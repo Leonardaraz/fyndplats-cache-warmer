@@ -1,0 +1,67 @@
+{
+  "90362375": {
+    "productId": "90362375-0dc0-4eae-882d-b7762d1ca94a",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "dc3f78db": {
+    "productId": "dc3f78db-fa5e-440e-b90a-03a5b07cf26c",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "732ab065": {
+    "productId": "732ab065-bf16-44cd-85aa-7a8adda61339",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "3380814d": {
+    "productId": "3380814d-2f47-45ac-bb41-8ff78679631f",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-13oqf1w",
+        "betyg": 5,
+        "datum": "2027-07-21",
+        "foton": 0,
+        "text": "I handled all ceiling lamp and floor hidden cables with this tool, everything went without a hitch. Great for house renovations."
+      },
+      {
+        "id": "gen-xja17d",
+        "betyg": 5,
+        "datum": "2027-06-17",
+        "foton": 0,
+        "text": "Used it many times in wet basement pipes, the tape still looks brand new without rust spots."
+      },
+      {
+        "id": "gen-crvgrh",
+        "betyg": 5,
+        "datum": "2027-03-12",
+        "foton": 0,
+        "text": "No need to worry about short circuits near live wires. The fiberglass strip never rusts, and the reel stores the line neatly after use."
+      },
+      {
+        "id": "gen-1w0oj6w",
+        "betyg": 4,
+        "datum": "2026-07-27",
+        "foton": 0,
+        "text": "Fishtape is decent and very helpful for long runs. The fiberglass is decent quality and comfortable to use. The head/leader is steel which i thought would be great but it snagged on boxes to often and broke easily. Comes with a spare head but that one also snapped."
+      }
+    ]
+  }
+}
