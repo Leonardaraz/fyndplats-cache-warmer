@@ -1,0 +1,91 @@
+{
+  "8836ad33": {
+    "productId": "8836ad33-3053-4761-aa5c-f59c03ef7b6a",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-19c1ie",
+        "betyg": 5,
+        "datum": "2026-09-29",
+        "foton": 0,
+        "text": "Prodotto di qualità imballato bene e arrivato anche in anticipo, top!"
+      }
+    ]
+  },
+  "5c2c3bc3": {
+    "productId": "5c2c3bc3-a432-40fa-89ea-ed0b78e778e2",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1rm0v4c",
+        "betyg": 5,
+        "datum": "2026-10-25",
+        "foton": 1,
+        "text": "Bought the trailer for my small dog who had a cruciate operation. It has been fantastic to take her out in whether pushing or attached to the bike. Was easy to set up and switch between pushing or biking. Seems good quality, been using for 3 weeks and no issues so very happy, grandkids love it as well."
+      },
+      {
+        "id": "gen-16fyz3u",
+        "betyg": 5,
+        "datum": "2026-10-07",
+        "foton": 0,
+        "text": "Je ne regrette pas mon achat Ma chienne de 15ans qui a beaucoup de difficulté à marcher adore.....on peut de nouveau sortir avec elle et elle a retrouvé un peu de joie de vivre Très bonne qualité,pas difficile à monter Je recommande"
+      }
+    ]
+  },
+  "1e756a60": {
+    "productId": "1e756a60-43e0-4daf-8401-ac0655a5e06a",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-h9p6o2",
+        "betyg": 5,
+        "datum": "2026-09-24",
+        "foton": 0,
+        "text": "Tr3s bonne qualité tant du boîtier que des composants électriques."
+      }
+    ]
+  },
+  "bd2aa6d1": {
+    "productId": "bd2aa6d1-10f1-459b-a570-38300bd13556",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-rz02ha",
+        "betyg": 5,
+        "datum": "2026-09-29",
+        "foton": 0,
+        "text": "Utilissimo e praticissimo da montare, il massimo per la sicurezza dei propri figli 👶 😉"
+      },
+      {
+        "id": "gen-1lif6nz",
+        "betyg": 5,
+        "datum": "2026-07-05",
+        "foton": 0,
+        "text": "Thank you very much for taking care of my order and the opportunity to find the best solution for my order. Best Regards"
+      },
+      {
+        "id": "gen-bwtegu",
+        "betyg": 4,
+        "datum": "2026-10-15",
+        "foton": 0,
+        "text": "Quality made item, but it doesn't sit flush and there's no room for blankets. We could probably get it to work if we had help but we're returning it."
+      }
+    ]
+  }
+}
