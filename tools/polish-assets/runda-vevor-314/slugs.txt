@@ -1,0 +1,3 @@
+899a0e69 beroringsfri-blandare-bojd-pip-krom
+841e8fa1 beroringsfri-blandare-hog-pip-krom
+8e221282 beroringsfri-blandare-vattenfall-svart
