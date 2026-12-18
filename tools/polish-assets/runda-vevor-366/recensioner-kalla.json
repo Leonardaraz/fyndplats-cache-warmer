@@ -1,0 +1,104 @@
+{
+  "e7e7d9ba": {
+    "productId": "e7e7d9ba-81b7-40d4-b8fd-7be28d16ed3e",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "816d1a3a": {
+    "productId": "816d1a3a-c574-48cc-8ef4-ee8126a80f82",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-9sm6pg",
+        "betyg": 5,
+        "datum": "2026-10-28",
+        "foton": 0,
+        "text": "Perfect for my needs. Very easy to assemble and use."
+      },
+      {
+        "id": "gen-121k727",
+        "betyg": 5,
+        "datum": "2026-10-27",
+        "foton": 0,
+        "text": "Out standing product, I purchased to do oil changes, worked great, this will make changing oil in my small engines that much cleaner."
+      },
+      {
+        "id": "gen-1xqxdom",
+        "betyg": 5,
+        "datum": "2026-10-23",
+        "foton": 0,
+        "text": "As described. Easy to set up and use. Great addition to the shop"
+      },
+      {
+        "id": "gen-1qb8r3i",
+        "betyg": 5,
+        "datum": "2026-10-20",
+        "foton": 0,
+        "text": "I bought this unit for changing oil and transmission fluid on a twin engine inboard boat. Works flawlessly Manually or with air."
+      },
+      {
+        "id": "gen-8xufbs",
+        "betyg": 4,
+        "datum": "2026-10-28",
+        "foton": 0,
+        "text": "I had trouble getting it to work well with the compressed air/pneumatic function but the manual function was great. This is very large but great that it does not need to be emptied as often. It is very heavy duty. Definitely recommend."
+      }
+    ]
+  },
+  "1e5c7d8e": {
+    "productId": "1e5c7d8e-1db1-4ceb-bb75-6278267b34b6",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-vd5nn5",
+        "betyg": 4,
+        "datum": "2026-08-24",
+        "foton": 0,
+        "text": "En general está estupenda para tenerlo en un pequeño taller en casa. La única pega que me pongo es que los rodillos tienen algún tipo de textura que lo deja marcado en la chapa (muy ligero). Luego al lijar y pulir la pieza ya no se ve. Por la calidad/precio, lo recomiendo:)"
+      }
+    ]
+  },
+  "54113b3e": {
+    "productId": "54113b3e-ae2b-4230-affb-168421e8444b",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1gwom1w",
+        "betyg": 5,
+        "datum": "2026-10-18",
+        "foton": 0,
+        "text": "Penteken jott meg kedden rendeltem minden csúcsú anyaga nagyon jo design is szép ar értékbe is jó 😊😊"
+      },
+      {
+        "id": "gen-1spykcn",
+        "betyg": 5,
+        "datum": "2026-07-18",
+        "foton": 1,
+        "text": "Me ha encantado!!!! Me ha sorprendido la calidad. 100% recomendable"
+      },
+      {
+        "id": "gen-1c0mzky",
+        "betyg": 4,
+        "datum": "2026-09-24",
+        "foton": 0,
+        "text": "Es bastante bueno!! No parece que se oxide fácilmente y además cabe perfectamente."
+      }
+    ]
+  }
+}
