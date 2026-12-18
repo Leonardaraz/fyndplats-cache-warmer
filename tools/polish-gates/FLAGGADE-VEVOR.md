@@ -6399,3 +6399,43 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Frågor till Leonard.** Doftmaskinens syskon `1a8e06e9` är en storlekssyskonsida som kan slås ihop via familjesammanslagningen.
 
 **Urvalet.** Fyra produkter av ett tunt urval; övriga kandidater föll på bilder, var tvillingar eller syskon till publicerade sidor.
+
+(vi) **Runda vevor-309 (2026-12-18): fleecehuvtröja, träningsskor, konstgräs och buxbomsträd, fyra publicerade sidor.**
+
+**Sammanslagningar.** Inga. Fyra fristående sidor: `f5c08384`, `333dcc59`, `e3d021bc`, `b5cbb5d3`.
+
+**SKU-krockar.** Inga.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: `f5c08384` bild 2, `333dcc59` bild 2 och `e3d021bc` bild 6 (samma som bild 1). `b5cbb5d3` behöll alla sex.
+
+**Texterna.** Inga modellnummer. Storlekarna står som en enskild storlek per sida: huvtröjan i XL och skorna i UK 11.
+
+**Recensionerna.** Inget att avgöra: `f5c08384` 0 synliga och 0 dolda, `333dcc59` 0 och 0, `e3d021bc` 6 tidigare dolda, `b5cbb5d3` 5 tidigare dolda. Alla ligger kvar dolda.
+
+**Skrivning.** Första körningen 50332966714 föll på ett Wix 429 i mediasteget för `f5c08384` (text 4 av 4 skrivna, media 3 av 4). Omkörningen 50334031557 gick igenom: verifierade 4 av 4, stämplade 4, stämpelfel 0, recensioner fel 0. Torr körning 50323216475, plan-sha `f03e1055...`.
+
+**Kategorier.** `f5c08384` och `333dcc59` bar importens "Verktyg & Maskiner > Arbetskläder & skydd" och förälderkategorin. De tas bort med `kategori-bort`-planen `vevor-309` (sha `797a7730...`).
+
+**Frågor till Leonard.** Storlekssyskon finns: huvtröjan i S till XXXL och skorna i 8 till 13. De går via familjesammanslagningen.
+
+**Urvalet.** Kandidater som föll på bilderna eller var tvillingar står i raderna ovan för runda 307 och i listan nedan för 310.
+
+(vj) **Runda vevor-310 (2026-12-18): konserverade rosor, keramikskiva, färgtrycksbehållare och tennisbollmaskin, fyra publicerade sidor.**
+
+**Sammanslagningar.** Inga. Det blå färgsyskonet `a7984ad9` till rosorna `790b9e12` går via familjesammanslagningen.
+
+**SKU-krockar.** `3dcc0525` fick slug och SKU utan "150-bollar" (gate-sku fällde mönstret tre siffror, bindestreck och ord).
+
+**Bilder.** Struket: `790b9e12` bild 2 (person), `ba34797e` bild 2 (person), `ea2d93a5` bild 2 (person). `3dcc0525` behöll alla sex.
+
+**Texterna.** Keramikskivans lerkapacitet 5 kg (inte 5,5), sprutbehållarens 1/4-tumsgänga som kvartstum, tennismaskinens batteritid "över 2 timmar" (det lägre värdet) och inga modellnummer. "Pedalen" skrevs om till "Fotpedal med Hall-effekt" eftersom gate.py läser ordet som tysk rest.
+
+**Recensionerna.** 1 översatt (`gen-rg4k2r`, produktdelen) och 1 dold (`gen-1xqr2ih`, tyska, bara om leveransen).
+
+**Skrivning.** Körning 50333370916 (torr körning 50324586243), plan-sha `9a2dab1a...`: verifierade 4 av 4, stämplade 4, stämpelfel 0, recensioner fel 0.
+
+**Kategorier.** `790b9e12` bar importens "Hem & Inredning > Konstväxter". Den tas bort med planen `vevor-310` (sha `bc93c691...`). De tre andra var rena.
+
+**Frågor till Leonard.** Inga nya.
+
+**Urvalet.** Bortvalda i den här omgången: `a7984ad9` blå rosor (färgsyskon), `6aa79770` och `0ba6526b` biltak-tält (bilscener), `1d684079` studsmatta (barn och tumvärden), `81051a31` bränsletank (vattenmärke och nästan likadana bilder), `da8f8098` skyddsskor (samma bild på plats 1 och 3, och person), `cae69e84` vattenfilter (person, likadana bilder och kompatibelt märke), `5efa9715` bandsågblad (längdsyskon), `ec3a2c6d` avgaskrök (fordonsbild), `9aa8313d` kättingspännare (grävmaskinsbild, säkerhetskritisk), `a8d65a47` Murphy-säng (sängbild), `49e84a29` och `d5559a79` infraröda bastur (personer), `1d1c6cb2` och `a796a9f9` kakdekoreringsmaskin (färgsyskon), `92818431` uppblåsbart sprutningstält (bilscen), `b7b37ce6` uppblåsbart tält (storlekssyskon).
