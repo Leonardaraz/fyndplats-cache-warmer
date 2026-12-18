@@ -1,0 +1,21 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "49dba516": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Kabelstorlek : Φ5mm*L12m (19 trådar)"
+ },
+ "5d4cbe70": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Kabelstorlek : Φ4mm*L12m (19 trådar)"
+ },
+ "681e92a8": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "c4b6676a": {
+  "tyska": "",
+  "svenska": ""
+ }
+}
