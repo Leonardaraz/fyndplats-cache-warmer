@@ -1,0 +1,69 @@
+{
+  "ce695c38": {
+    "productId": "ce695c38-8c47-43e6-ad71-0561aab69181",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "251ce51d": {
+    "productId": "251ce51d-e214-45cd-b0d2-97501ebaf891",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-1eocijb",
+        "betyg": 5,
+        "datum": "2023-11-20",
+        "foton": 0,
+        "text": "It's extremely easy to use, even without any tips, everything works smoothly. Perfect choice for beginners."
+      },
+      {
+        "id": "gen-4dq435",
+        "betyg": 4,
+        "datum": "2026-04-21",
+        "foton": 0,
+        "text": "Au vu du prix, pas étonnant que ce soit fragile. Je l'utilise pour démarquer une limitation sur un parc d'accrobranche. Je les ai perçé avec un foret de 16mm et mis une corde au travers. Lorsqu'un enfant s'assit sur la corde, ça casse... Mais autrement, c'est nickel:)"
+      }
+    ]
+  },
+  "2655fb0e": {
+    "productId": "2655fb0e-f78a-4bac-91d0-532d89ab1343",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-nxpxci",
+        "betyg": 5,
+        "datum": "2026-10-23",
+        "foton": 1,
+        "text": "Bought this to replace a 25 years old cowhide tool belt that finally started needing holes stitched in the bottom. This version actually has a couple more pockets and more room for my full set of required hand tools. Nothing falls out. Very happy with this purchase. I did add a piece of electrical tubing to the top handle to make carrying feel more solid. And I removed the back Velcro as that was just annoying."
+      }
+    ]
+  },
+  "fa76fae9": {
+    "productId": "fa76fae9-a550-450f-9f92-351f3660ffe2",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-mzovzd",
+        "betyg": 4,
+        "datum": "2026-07-15",
+        "foton": 0,
+        "text": "Looks good. Habnt used as is spare blde for saw"
+      }
+    ]
+  }
+}
