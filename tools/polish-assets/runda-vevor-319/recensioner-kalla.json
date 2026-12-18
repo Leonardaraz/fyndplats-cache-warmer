@@ -1,0 +1,118 @@
+{
+  "44334dfd": {
+    "productId": "44334dfd-3c5b-4da1-adb0-f191a93f79cf",
+    "synliga": 0,
+    "dolda": 7,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "3d452c45": {
+    "productId": "3d452c45-e6f2-455c-9ec0-2c1fdd4413b9",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-p5nbgm",
+        "betyg": 5,
+        "datum": "2026-05-06",
+        "foton": 0,
+        "text": "Envoie rapidement et je suis content de mon produit"
+      },
+      {
+        "id": "gen-1qej5e",
+        "betyg": 5,
+        "datum": "2025-08-19",
+        "foton": 0,
+        "text": "Tive que aumentar os rolos que seguram o vinil e também comprei mais lâminas, ainda assim é uma excepcional máquina"
+      },
+      {
+        "id": "gen-1buws2m",
+        "betyg": 5,
+        "datum": "2025-05-21",
+        "foton": 0,
+        "namn": true,
+        "text": "Das Gerät selbst geht einwandfrei und macht was es soll. Verarbeitungsqualität is super, definitiv den Kauf wert! ‹NAMN› mitgelieferte Folie dagegen ist eher für ‹NAMN› Tonne. Zu dünn, lässt sich nicht gut schneiden, geschweige denn aufkleben."
+      },
+      {
+        "id": "gen-1dl1ogi",
+        "betyg": 5,
+        "datum": "2025-02-02",
+        "foton": 0,
+        "text": "Kommt gleich mit den passenden Folien, so dassm man nach der Einrichtung sofort loslegen kann. Die Inbetriebnahme ist unproblematisch. Einzig die Einstellung der Schnitttiefe und nötigen Auflagekraft des Messers erfordert doch einige Tests nach der Methode \"Trial and Error\" oder \" Versuch macht klug\". Das dauert dann auch einige Zeit. Danach geht alles sehr einfach. Ich benutze den Plotter jetzt schon einige Zeit ohne Probleme. Eine kleine Einschränkung ist vielleicht, dass ich nirgendwo gefunden habe, ob der Plotter auch Standard Protokolle unterstützt, z.B. HPGL o.Ä. Das habe ich bisher auch nicht ausprobiert. Bisher habe ich auch keine Möglichkeit gefunden, Pixelgrafiken (JPG/TIFF etc.) mit der mitgelieferten Software zu vektorisieren. Ich mache das bisher immer manuell, da es auch kein Datenformat zum Import aus gängigen Vektorgrafik Programmen in der mitgelieferten Software gibt. Ist aber für die Hobbyanwendung nach meinem Empfinden akzeptabel."
+      },
+      {
+        "id": "gen-1e054e5",
+        "betyg": 5,
+        "datum": "2025-01-27",
+        "foton": 0,
+        "text": "Livraison rapide intact. Produit de qualité bonne finition, facile à installer et utiliser, avec bon programme. Qualité de travail professionnelle avec différents produits. Très satisfait je recommande."
+      },
+      {
+        "id": "gen-1fh3su6",
+        "betyg": 5,
+        "datum": "2024-10-30",
+        "foton": 1,
+        "text": "Ich kann nur sagen, Der plotter übertrift all meine Erwartungen. Natürlich setzt die Maschine ein wenig Sachkenntniss voraus, die mann sich aber relativ schnell aneignen kann. Das beigefügte Bild zeigt was der Plotter kann."
+      },
+      {
+        "id": "gen-1v4abij",
+        "betyg": 5,
+        "datum": "2024-03-27",
+        "foton": 2,
+        "text": "It is my first plotter so I have nothing to compare it to. It does what it should, cut vinyl. It does that very good. Everything is basic, most needs to be done manual. For starters who want to tippi toe into plotting, it is an ideal machine."
+      },
+      {
+        "id": "gen-13kd7z2",
+        "betyg": 4,
+        "datum": "2025-09-15",
+        "foton": 0,
+        "text": "Guter solider Plotter macht was er soll. Bedienung braucht ein bisschen Praxis. Aber gerne wider das nächstemal den größeren."
+      }
+    ]
+  },
+  "90ff46ac": {
+    "productId": "90ff46ac-119e-4eb8-ad81-84ccc1c52aaa",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "bb1c8989": {
+    "productId": "bb1c8989-3190-424f-aa13-04bbd278f1d0",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1xd72v8",
+        "betyg": 5,
+        "datum": "2026-09-11",
+        "foton": 0,
+        "text": "A perfect tool för the home office, we use it to vinyl and stickerscutting, and for papercutting for my wifes project."
+      },
+      {
+        "id": "gen-1w1nn2c",
+        "betyg": 5,
+        "datum": "2026-07-20",
+        "foton": 0,
+        "text": "5 estrelas. Funciona na perfeição Fscil de instalar, Nada a apontar...... Gosto muito............"
+      },
+      {
+        "id": "gen-b59zyk",
+        "betyg": 5,
+        "datum": "2026-05-26",
+        "foton": 0,
+        "text": "Prima hobby plotter en stukken goedkoper dan cricut. Software mag wel iets beter. Wat lastig met verachrikkelijke chinees nagesynchroniseerde filmpjes."
+      }
+    ]
+  }
+}
