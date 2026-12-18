@@ -6201,3 +6201,135 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Frågor till Leonard.** Inga nya.
 
 **Urvalet.** Åtta enstaka utkast: lager minst 8, minst fem rena bilder, en variant per sida, ett syskon per familj.
+
+(uz) **Runda vevor-300 (2026-12-18): palltruck, kodlås, insexbitssats, pizzaugn, betonglättare, glasklämmor, utekokslådor och spilluppsamlingspall, åtta publicerade sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `59d24b4e`, `83dd4a6c`, `64b3f12d`, `e6d82270`, `9664f390`, `2225f15b`, `887d99d8`, `2c0e9991`. Syskon som inte är ihopslagna: pizzaugnen `e6d82270` har en amerikansk gaskoppling som utelämnades i texten, och betonglättaren `9664f390` är bensindriven.
+
+**SKU-krockar.** Inga.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: `59d24b4e` bild 4, `83dd4a6c`, `64b3f12d`, `e6d82270`, `9664f390`, `2225f15b` och `887d99d8` bild 2. `2c0e9991` fick behålla alla sex. Alt-texterna skrevs efter att kontaktarken hade tittats igenom.
+
+**Texterna.** Värden som källan anger olika på två ställen utelämnades eller sattes till det lägre.
+
+**Recensionerna.** 3 översatta och 2 dolda.
+
+**Skrivning.** Körning 50296470424, plan-sha `50a25093...`: text 8 av 8, media 8 av 8, kategorier 16 av 16 rader kopplade, sku 8 av 8, verifierade 8 av 8, stämplade 8, stämpelfel 0, recensioner fel 0.
+
+**Kategorier.** `kategori-bort`-plan `vevor-300` (sha `c94c5604...`), körning 50300399696: 3 felaktiga importlänkar borttagna, 0 fel (`9664f390` Bygg & Renovering > Byggmaterial & byggverktyg, `887d99d8` Företag & Proffs > Vård & labb och Företag & Proffs).
+
+**Live.** `livegrind.py`: 0 avvikelser (8 sidor REN). `livekoll.py`: 8 av 8 OK, alt-texter 41 av 41. `887d99d8` visade först en gammal brödsmula ur cachen från före kategorirättningen, och en ny hämtning av just den sidan gav Bil & Garage.
+
+**Frågor till Leonard.** Inga nya.
+
+**Urvalet.** Åtta enstaka utkast: lager minst 8, minst fem rena bilder, en variant per sida, ett syskon per familj.
+
+(va) **Runda vevor-301 (2026-12-18): fickdörrssats, sandblästringsskåp, bränslebehållare, hornskydd, skrivbord, kajak, brandstege och isbollspress, åtta publicerade sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `d9029654`, `51f44008`, `5fbb8d11`, `9e135f38`, `2d9390cd`, `a2f94a62`, `e38bc02c`, `13263d10`. Syskon som inte är ihopslagna: fickdörrssatserna `9bd4c474`, `32f9cd79` och `98ad90c0` hör till `d9029654`, och `b85eb259` är en isbollspress-syskon till `13263d10`. De går via familjesammanslagningen.
+
+**SKU-krockar.** Inga.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: `51f44008` bild 4, `5fbb8d11` bild 2, `a2f94a62` bild 2 och `e38bc02c` bild 5. De övriga fyra behöll alla sex. Alt-texterna skrevs efter att kontaktarken hade tittats igenom.
+
+**Texterna.** Värden som källan anger olika på två ställen utelämnades eller sattes till det lägre. Kajaken `a2f94a62` fick en mjukare specifikation efter en recension med punktering, och brandstegen `e38bc02c` har utelämnade mått där källan säger olika.
+
+**Recensionerna.** 10 översatta och 3 dolda.
+
+**Skrivning.** Körning 50300754343, plan-sha `654f1521...`: text 8 av 8, media 8 av 8, kategorier, sku 8 av 8, verifierade 8 av 8, stämplade 8, stämpelfel 0, recensioner fel 0.
+
+**Kategorier.** `kategori-bort`-plan `vevor-301` (sha `f48189e7...`), körning 50303001994: 6 felaktiga importlänkar borttagna, 0 fel (`51f44008`, `5fbb8d11`, `e38bc02c`).
+
+**Live.** `livegrind.py`: 0 avvikelser i den publicerade texten. `livekoll.py`: 8 av 8 OK, alt-texter 44 av 44.
+
+**Frågor till Leonard.** Inga nya.
+
+**Urvalet.** Åtta enstaka utkast: lager minst 8, minst fem rena bilder, en variant per sida, ett syskon per familj.
+
+(vb) **Runda vevor-302 (2026-12-18): ringborrkronor, poolskydd, barnbagageset, träsvarv, kompaktlastargafflar, diskho, golvböjningsmaskin och cykelväska, åtta publicerade sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `59b27056`, `e6417431`, `e6747713`, `6659ec29`, `f300f07e`, `bedf5db6`, `be6ea7e9`, `f1fb69f2`. Syskon som inte är ihopslagna: poolskyddet `becf1b67` hör till `e6417431`, och lastargafflarna `ec95f3df`, `e7d8a547`, `0ee413c9` och `7de80740` hör till `f300f07e`.
+
+**SKU-krockar.** Inga.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: `59b27056` bild 5, `e6417431` bild 3, `e6747713`, `6659ec29` och `f300f07e` bild 2, `f1fb69f2` bild 4. `bedf5db6` och `be6ea7e9` behöll alla sex. På `f1fb69f2` bild 5 syns en cykelram med delvis läsbar text, som sitter på varan.
+
+**Texterna.** Värden som källan anger olika på två ställen utelämnades eller sattes till det lägre: tjockleken på poolskyddet `e6417431` utelämnades, och lastargafflarna `f300f07e` har utelämnade mått där källan säger olika.
+
+**Recensionerna.** 10 översatta och 5 dolda.
+
+**Skrivning.** Körning 50301743474, plan-sha `5c2953f5...`: text 8 av 8, media 8 av 8, kategorier, sku 8 av 8, verifierade 8 av 8, stämplade 8, stämpelfel 0, recensioner fel 0.
+
+**Kategorier.** `kategori-bort`-plan `vevor-302` (sha `527f645d...`), torr körning 50303353715 och skrivkörning 50303488736: 8 felaktiga importlänkar borttagna, 0 redan borta, 0 fel, 4 av 4 rader verifierade (`e6747713`, `bedf5db6`, `be6ea7e9`, `f1fb69f2`).
+
+**Live.** `livegrind.py`: 0 avvikelser i den publicerade texten. `livekoll.py`: 8 av 8 OK, alt-texter 42 av 42.
+
+**Frågor till Leonard.** Inga nya.
+
+**Urvalet.** Åtta enstaka utkast: lager minst 8, minst fem rena bilder, en variant per sida, ett syskon per familj.
+
+(vc) **Runda vevor-303 (2026-12-18): utloppsslang, bandvagn, fruktpress, bandsågblad, dryckesdispenser, pooljonisator, infraröd termometer och hydraulaggregat, åtta publicerade sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `b8d03e19`, `28fd0b95`, `1cf59a86`, `a0481a28`, `84186be1`, `0328c161`, `821d8ed6`, `64ec0874`. Syskon som inte är ihopslagna: bandvagnen `d468f4ec` hör till `28fd0b95`, fruktpressen `34a05e98` på 18 liter till `1cf59a86`, dryckesdispensrarna `1fb0bad0`, `7507c41c` och `5189e88c` till `84186be1`, jonisatorn `6bd8f2a2` till `0328c161`, termometern `1d59224f` till `821d8ed6`, och hydraulaggregaten `0a629c69` och `e31896ea` på 6 liter till `64ec0874`. De går via familjesammanslagningen.
+
+**SKU-krockar.** Inga.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: `b8d03e19` bild 3, `a0481a28` bild 5, `28fd0b95`, `1cf59a86`, `84186be1`, `821d8ed6` och `64ec0874` bild 2. `0328c161` behöll alla sex. På `821d8ed6` bild 4 syns CE- och FC-märken som sitter på varan.
+
+**Texterna.** Värden som källan anger olika på två ställen utelämnades eller sattes till det lägre.
+
+**Recensionerna.** 6 översatta och 1 dold. På `0328c161` behölls recensionen `gen-eio24b`.
+
+**Skrivning.** Körning 50304446959, plan-sha `e6678a8f...`: text 8 av 8, media 8 av 8, kategorier, sku 8 av 8, verifierade 8 av 8, stämplade 8, stämpelfel 0, recensioner fel 0.
+
+**Kategorier.** `kategori-bort`-plan `vevor-303` (sha `eeddbcc2...`), torr körning 50305855417 och skrivkörning 50306735168: 6 felaktiga importlänkar borttagna, 0 redan borta, 0 fel, 4 av 4 rader verifierade (`1cf59a86`, `a0481a28`, `821d8ed6`, `64ec0874`).
+
+**Live.** `livegrind.py`: 0 avvikelser i den publicerade texten. `livekoll.py`: 8 av 8 OK, alt-texter 41 av 41.
+
+**Frågor till Leonard.** Inga nya.
+
+**Urvalet.** Åtta enstaka utkast: lager minst 8, minst fem rena bilder, en variant per sida, ett syskon per familj.
+
+(vd) **Runda vevor-304 (2026-12-18): laderpräglingsmaskin, skåpknoppar, mjölsikt, väggslister, spiskärm, matberedare och avfallskvarn, sju publicerade sidor.**
+
+**Sammanslagningar.** Inga. Sju fristående sidor: `2189bbe6`, `ea5f245c`, `10cb3168`, `f1ae0a6b`, `ef2e4b7d`, `4be16e79`, `06b28075`. Skärmbilden `94a273ee` (screentryckmaskin) togs bort ur rundan eftersom den är en tvilling till den publicerade `0228c627` (DUPLICATE_SLUG). Avfallskvarnen `06b28075` är en effektvariant av den publicerade sidan avfallskvarn-3-4-hk-3930-varv-min och går via familjesammanslagningen om Leonard vill slå ihop dem.
+
+**SKU-krockar.** Inga.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: `2189bbe6` bild 2 (hand), `ea5f245c` bild 5 och `f1ae0a6b` bild 6 (samma bild som bild 1), `4be16e79` bild 2 (person), `06b28075` bild 1 (engelska bildtexter). `10cb3168` och `ef2e4b7d` behöll alla sex.
+
+**Texterna.** Skåpknoppens mått utelämnades där källan anger två olika värden. Spiskärmens text mjukades efter en recension som kallade den skör.
+
+**Recensionerna.** 7 översatta, 0 dolda.
+
+**Skrivning.** Körning 50310464648, plan-sha `0dab7889...`: text 7 av 7, media 7 av 7, kategorier 14 av 14, sku 7 av 7, verifierade 7 av 7, stämplade 7, stämpelfel 0, recensioner fel 0.
+
+**Kategorier.** `kategori-bort`-plan `vevor-304` (sha `33b2ce59...`), torr körning 50313952709 och skrivkörning 50315081587: 9 felaktiga importlänkar borttagna, 0 redan borta, 0 fel, 5 av 5 rader verifierade (`2189bbe6`, `ea5f245c`, `f1ae0a6b`, `ef2e4b7d`, `06b28075`).
+
+**Live.** `livegrind.py`: 0 avvikelser i den publicerade texten. `livekoll.py`: 7 av 7 OK, alt-texter 37 av 37.
+
+**Frågor till Leonard.** Inga nya.
+
+**Urvalet.** Sju enstaka utkast: lager minst 8, minst fem rena bilder, en variant per sida, ett syskon per familj.
+
+(ve) **Runda vevor-305 (2026-12-18): aluminiumstege, vinylskärare, sparkcykel, luftfuktarfilter och hjulsats, fem publicerade sidor.**
+
+**Sammanslagningar.** Inga. Fem fristående sidor: `bd94b5ee`, `dacc0eb3`, `94eddd10`, `f41a8573`, `4afc65dd`. Bortvalda: `d828a742` (packsyskon till den publicerade `f908f9f0`) och `01e2df13` (bild 3 och 6 identiska; syskonen `e95cb027` och `2210389e` hör till den).
+
+**SKU-krockar.** Inga.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: `bd94b5ee`, `f41a8573` bild 2 (person), `94eddd10` bild 2 (barn), `4afc65dd` bild 3 (orange spännrem). `dacc0eb3` behöll alla sex.
+
+**Texterna.** Luftfuktarfiltret `f41a8573` nämner inte vilken luftfuktare det passar till (generell formulering om tio liters vattentank). Vinylskäraren `dacc0eb3` har ingen angiven spänning och texten anger ingen.
+
+**Recensionerna.** 13 översatta, 1 dold.
+
+**Skrivning.** Körning 50311755301, plan-sha `80beeb7b...`: text 5 av 5, media 5 av 5, kategorier 10 av 10, sku 5 av 5, verifierade 5 av 5, stämplade 5, stämpelfel 0, recensioner fel 0.
+
+**Kategorier.** `kategori-bort`-plan `vevor-305` (sha `bbf13ea2...`), torr körning 50315825928 och skrivkörning 50315997348: 6 felaktiga importlänkar borttagna, 0 redan borta, 0 fel, 3 av 3 rader verifierade (`dacc0eb3`, `94eddd10`, `f41a8573`).
+
+**Live.** `livegrind.py`: 0 avvikelser i den publicerade texten. `livekoll.py`: 5 av 5 OK, alt-texter 26 av 26.
+
+**Frågor till Leonard.** Ska luftfiltret `f41a8573` namnge den luftfuktare det passar till? Vinylskärarsyskonen `1e9c6b91`, `abb13e12`, `906caacc`, `3b8ed7f7`, `b00a0350`, `44334dfd`, `90ff46ac`, `3d452c45` och `bb1c8989` väntar på familjesammanslagning.
+
+**Urvalet.** Fem enstaka utkast: lager minst 8, minst fem rena bilder, en variant per sida, ett syskon per familj.
