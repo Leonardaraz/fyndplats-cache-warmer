@@ -191,9 +191,10 @@ export async function lookupSourceAction(input: string): Promise<LookupResult> {
       // ⚠️ EN SKU KAN SITTA PÅ FLERA PRODUKTER. Importen härleder variant-SKU:n
       // ur den tyska titelns första ord, så syskon får samma sträng — batch 66
       // hade sex produkter på två SKU:er. Också här: vägra och lista.
-      const traffar = (await getStore().listMappings()).filter((m) =>
-        (m.variants ?? []).some((v) => (v.sku ?? "").toLowerCase() === target.sku.toLowerCase()),
-      );
+      //
+      // Wix söker i varianterna. Förut lästes hela tabellen för en SKU
+      // (20 532 rader, 19 sekunder, mätt 2026-12-16).
+      const traffar = await getStore().mappningarMedSku(target.sku);
       if (traffar.length === 0) {
         return {
           ok: false,

@@ -1,6 +1,7 @@
 import type { FulfillmentTask, TaskStatus } from "../orders/types";
 import type { AliExpressTokenRecord, AuditEntry, KoFilter, KoLasning, ProductMappingRecord, Store } from "./index";
 import { arGranskad, arIKon, koOrdning, matcharKoFilter, nyastForst } from "./granskningsko";
+import { harSku, SKU_FALT, valjFalt, type MappningFalt } from "./mappningsfalt";
 
 // In-memory-implementation. Bra för tester och lokal utveckling; byt mot en
 // Wix Data-/DB-backad implementation innan produktion (se store/index.ts).
@@ -44,6 +45,19 @@ export class MemoryStore implements Store {
 
   async listMappings(): Promise<ProductMappingRecord[]> {
     return [...this.mappings.values()];
+  }
+
+  async listMappingFalt<K extends keyof ProductMappingRecord>(
+    falt: readonly K[],
+    opts: { forsta?: number } = {},
+  ): Promise<MappningFalt<K>[]> {
+    const rader = [...this.mappings.values()];
+    const urval = opts.forsta === undefined ? rader : rader.slice(0, Math.max(0, opts.forsta));
+    return urval.map((m) => valjFalt(m, falt));
+  }
+
+  async mappningarMedSku(sku: string): Promise<MappningFalt<(typeof SKU_FALT)[number]>[]> {
+    return [...this.mappings.values()].filter((m) => harSku(m, sku)).map((m) => valjFalt(m, SKU_FALT));
   }
 
   async countPendingReview(filter: KoFilter = {}): Promise<number> {

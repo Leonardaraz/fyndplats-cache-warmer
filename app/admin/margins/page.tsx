@@ -12,11 +12,13 @@
 //
 // Matten ligger i lib/pricing/margin-bands.ts med test — se motiveringen där.
 //
-// Datakälla: store.listMappings(). Varje variant bär redan landedCostSek och
-// grossSek från importen, så sidan gör inga API-anrop mot AliExpress eller Wix.
+// Datakälla: store.listMappingFalt(), bara titeln och varianterna. Varje
+// variant bär redan landedCostSek och grossSek från importen, så sidan gör
+// inga andra anrop mot AliExpress eller Wix.
 
 import Link from "next/link";
 import { getStore } from "@/lib/store/factory";
+import type { MappningFalt } from "@/lib/store/mappningsfalt";
 import { getPricingRules } from "@/lib/store/pricing-config";
 import {
   BANDS,
@@ -46,10 +48,13 @@ export default async function MarginsPage({
   const rules = await getPricingRules();
   const vat = rules.vatRatePercent;
 
-  let mappings: Awaited<ReturnType<ReturnType<typeof getStore>["listMappings"]>> = [];
+  // Sidan måste se alla rader men räknar bara på titeln och varianterna. Hela
+  // rader: 42 anrop och 19 sekunder. De här fälten med 1 000 rader per anrop:
+  // 21 anrop och 11 sekunder (mätt 2026-12-16, lib/store/mappningsfalt.ts).
+  let mappings: MappningFalt<"seoTitle" | "variants">[] = [];
   let laddfel: string | null = null;
   try {
-    mappings = await getStore().listMappings();
+    mappings = await getStore().listMappingFalt(["seoTitle", "variants"]);
   } catch (err) {
     laddfel = err instanceof Error ? err.message : String(err);
   }

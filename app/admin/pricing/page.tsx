@@ -14,6 +14,9 @@ import { PricingEditor, type PricingSample } from "./editor-client";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
+/** Så många rader läses för de fem exemplen. */
+const EXEMPELRADER = 100;
+
 export default async function PricingPage() {
   const rules = await getPricingRules();
 
@@ -34,9 +37,16 @@ export default async function PricingPage() {
 
   // Förhandsgransknings-urval: upp till 5 redan importerade produkter med känd
   // inköpskostnad. Klienten räknar live om priset med de (ev. osparade) reglerna.
+  //
+  // De första i tabellens ordning, som förut. Sidan läste hela tabellen för de
+  // fem: 20 532 rader och 19 sekunder. Nu de 100 första raderna med bara
+  // fälten exemplen använder, i ett anrop. Alla 100 hade en inköpskostnad
+  // (mätt 2026-12-16), så exemplen blir desamma.
   let samples: PricingSample[] = [];
   try {
-    const mappings = await getStore().listMappings();
+    const mappings = await getStore().listMappingFalt(["seoTitle", "variants", "categorySuggestion"], {
+      forsta: EXEMPELRADER,
+    });
     samples = mappings
       .map((m): PricingSample | null => {
         const v = m.variants?.find((x) => (x.costUsd ?? 0) > 0) ?? m.variants?.[0];
