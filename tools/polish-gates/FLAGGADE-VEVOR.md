@@ -6355,3 +6355,25 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Frågor till Leonard.** Ska `6147f417` visa lastkapacitet? Källan ger 275 kg på ett ställe och 600 lbs på ett annat, så siffran lämnades ute.
 
 **Urvalet.** Åtta enstaka utkast. Bortvalda för bilder: `69ce2f38` (AI-vattenmärke och hand), `d3e107bf` (bild 3, 4 och 6 nästan lika), `6b0298a2` (person och tum), `dc849e54` (tre bilder med personer), `65b2ea7b`, `bd7ad564` (personbilder), `648b1d61` (bild 1 och 6 identiska), `6c995560` (engelska etiketter). `cf2f1c6c` är en tvilling till den publicerade avdragarsatsen.
+
+(vg) **Runda vevor-307 (2026-12-18): sublimeringsglas, hylsnyckelsats och canvas-klocktält, tre publicerade sidor.**
+
+**Sammanslagningar.** Inga. Tre fristående sidor: `2e1a1a49`, `20f17ff7`, `344299c2`.
+
+**SKU-krockar.** Inga.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: `2e1a1a49` bild 2 (person) och `20f17ff7` bild 2 (man). `344299c2` behöll alla sex.
+
+**Texterna.** På `2e1a1a49` utelämnades FDA-anspråket samt lbs- och tumvärden. På `20f17ff7` används HRC 42 till 48 och fäste på 6,4 mm. På `344299c2` utelämnades de motstridiga tälthöjderna, flamskyddsanspråket och B3-nätet.
+
+**Recensionerna.** 3 översatta och 0 dolda. Tre tidigare dolda recensioner på `20f17ff7` ligger kvar dolda.
+
+**Skrivning.** Körning 50327194233 (torr körning 50319318401), plan-sha `926d97ce...`: text 3 av 3, media 3 av 3, kategorier 6 av 6, sku 3 av 3, verifierade 3 av 3, stämplade 3, stämpelfel 0, recensioner fel 0.
+
+**Kategorier.** Inga felaktiga importlänkar, så ingen `kategori-bort`-plan behövdes.
+
+**Live.** `livegrind.py`: 0 avvikelser i den publicerade texten. `livekoll.py`: 3 av 3 OK, alt-texter 16 av 16.
+
+**Frågor till Leonard.** Ska `344299c2` visa en takhöjd? Källan ger flera olika höjder, så ingen siffra visas på sidan.
+
+**Urvalet.** Tre enstaka utkast. Bortvalda efter bildgranskning, som tvillingar eller som syskon till publicerade sidor: `fd8564ea`, `2a3a2f35`, `ce695c38`, `251ce51d`, `2655fb0e`, `d7fda8d5`, `20bee5e4`, `cdcdd542`, `2b4c9f4c`, `723cfe8c`, `fa76fae9`, `a0716f51`, `ca5cc4ff`, `1cfb793f`, `d80ac10f`, `d4a2eeb7`, `3a6e451d`, `c9b52077`, `ff79369b`, `795ff307`.
