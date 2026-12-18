@@ -6292,7 +6292,7 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 
 (vd) **Runda vevor-304 (2026-12-18): laderpräglingsmaskin, skåpknoppar, mjölsikt, väggslister, spiskärm, matberedare och avfallskvarn, sju publicerade sidor.**
 
-**Sammanslagningar.** Inga. Sju fristående sidor: `2189bbe6`, `ea5f245c`, `10cb3168`, `f1ae0a6b`, `ef2e4b7d`, `4be16e79`, `06b28075`. Skärmbilden `94a273ee` (screentryckmaskin) togs bort ur rundan eftersom den är en tvilling till den publicerade `0228c627` (DUPLICATE_SLUG). Avfallskvarnen `06b28075` är en effektvariant av den publicerade sidan avfallskvarn-3-4-hk-3930-varv-min och går via familjesammanslagningen om Leonard vill slå ihop dem.
+**Sammanslagningar.** Inga. Sju fristående sidor: `2189bbe6`, `ea5f245c`, `10cb3168`, `f1ae0a6b`, `ef2e4b7d`, `4be16e79`, `06b28075`. Screentryckmaskinen `94a273ee` togs bort ur rundan eftersom den är en tvilling till den publicerade `0228c627` (DUPLICATE_SLUG). Avfallskvarnen `06b28075` är en effektvariant av den publicerade sidan avfallskvarn-3-4-hk-3930-varv-min och går via familjesammanslagningen om Leonard vill slå ihop dem.
 
 **SKU-krockar.** Inga.
 
@@ -6333,3 +6333,25 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Frågor till Leonard.** Ska luftfiltret `f41a8573` namnge den luftfuktare det passar till? Vinylskärarsyskonen `1e9c6b91`, `abb13e12`, `906caacc`, `3b8ed7f7`, `b00a0350`, `44334dfd`, `90ff46ac`, `3d452c45` och `bb1c8989` väntar på familjesammanslagning.
 
 **Urvalet.** Fem enstaka utkast: lager minst 8, minst fem rena bilder, en variant per sida, ett syskon per familj.
+
+(vf) **Runda vevor-306 (2026-12-18): mini keramikskiva, trälyktor, plattformsvagn, bordsben, fiskband, skjutgrindssats, endoskopkamera och pop-up-paviljong, åtta publicerade sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `724aee48`, `e4b57582`, `29218585`, `2b976cf3`, `d25ab7db`, `6147f417`, `1f39473f`, `ed39d891`. Syskon som inte är ihopslagna: endoskopkameran med en lins `9ee0ffcf` hör till `1f39473f` och skjutgrindssatsen `4e97b0a8` hör till `6147f417`. De går via familjesammanslagningen.
+
+**SKU-krockar.** Inga.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: `724aee48` bild 2 (personer), `29218585` och `1f39473f` bild 2 (person), `2b976cf3` bild 3 (lbs-text), `d25ab7db` bild 2 (händer), `6147f417` bild 1 (engelska texter), `ed39d891` bild 3 (person i miniatyrbild). `e4b57582` behöll alla sex.
+
+**Texterna.** Värden som källan anger olika på två ställen utelämnades eller sattes till det lägre: lastkapaciteten på `6147f417` (275 kg mot 600 lbs) utelämnades, takhöjden 2,1 m på `ed39d891` utelämnades, och på `2b976cf3` användes det lägre måttområdet. Kabeltexten på `1f39473f` mjukades efter en recension.
+
+**Recensionerna.** 8 översatta och 6 dolda. Dolda: `gen-1k3aof7` (certifieringsanspråk), `gen-127mxwc` (annan produkt och amerikanska enheter), `gen-1ola0wn` (egen ändring och prisjämförelse), `gen-1hw87uy`, `gen-t667jl` och `gen-18q43z2` (skriven före användning respektive redigerad text).
+
+**Skrivning.** Körning 50313934358 (torr körning 50313368146 efter en första torr körning 50312447515 som stoppades av Wix 429), plan-sha `163282be...`: text 8 av 8, media 8 av 8, kategorier 16 av 16, sku 8 av 8, verifierade 8 av 8, stämplade 8, stämpelfel 0, recensioner fel 0.
+
+**Kategorier.** `kategori-bort`-plan `vevor-306` (sha `38f47d46...`), torr körning 50316432100 och skrivkörning 50316605410: 9 felaktiga importlänkar borttagna, 0 redan borta, 0 fel, 5 av 5 rader verifierade (`e4b57582`, `2b976cf3`, `d25ab7db`, `6147f417`, `1f39473f`).
+
+**Live.** `livegrind.py`: 0 avvikelser i den publicerade texten. `livekoll.py`: 8 av 8 OK, alt-texter 41 av 41.
+
+**Frågor till Leonard.** Ska `6147f417` visa lastkapacitet? Källan ger 275 kg på ett ställe och 600 lbs på ett annat, så siffran lämnades ute.
+
+**Urvalet.** Åtta enstaka utkast. Bortvalda för bilder: `69ce2f38` (AI-vattenmärke och hand), `d3e107bf` (bild 3, 4 och 6 nästan lika), `6b0298a2` (person och tum), `dc849e54` (tre bilder med personer), `65b2ea7b`, `bd7ad564` (personbilder), `648b1d61` (bild 1 och 6 identiska), `6c995560` (engelska etiketter). `cf2f1c6c` är en tvilling till den publicerade avdragarsatsen.
