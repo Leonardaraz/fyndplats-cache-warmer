@@ -1,0 +1,37 @@
+{
+  "61e88a96": {
+    "productId": "61e88a96-dcf2-4a68-9bc4-82d7ba019fe7",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "525f65f0": {
+    "productId": "525f65f0-e23d-4ed7-8899-ef4b3287b1f1",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1v0nk2r",
+        "betyg": 5,
+        "datum": "2026-10-26",
+        "foton": 1,
+        "text": "Purchased arch for a baby shower. It was easy to follow instructions for set up. White covers came with it which is helpful when I use it again. Also came with carry bag labeled for each size. Overall I would purchase again/ recommend purchase"
+      }
+    ]
+  },
+  "1fa5ffb8": {
+    "productId": "1fa5ffb8-9889-4222-b28f-64951bacf5ec",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  }
+}
