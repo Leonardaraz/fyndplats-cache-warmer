@@ -1,0 +1,4 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+90ff46ac:1 bb1c8989:1 kontrollpanelen är olika: pekskärm på ena maskinen och knappar på den andra
+90ff46ac:4 bb1c8989:4 kontrollpanelen är olika: pekskärm på ena maskinen och knappar på den andra
+90ff46ac:6 bb1c8989:6 kontrollpanelen är olika: pekskärm på ena maskinen och knappar på den andra
