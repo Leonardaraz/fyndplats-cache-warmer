@@ -1,0 +1,37 @@
+{
+  "569f88eb": {
+    "productId": "569f88eb-b9c7-4908-b5f0-eba5464f2a53",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-bn4ste",
+        "betyg": 4,
+        "datum": "2026-01-29",
+        "foton": 0,
+        "text": "Pros: Very professional looking, works as described. Cons: The rubber gasket with filter for the adapter piece for the on/off water valve was insufficient. First install leaked heavily on both hot and cold. Luckily I had a rubber O-ring kit. Placed rubber O ring first, then the rubber filter-gasket, combined with plumbers Teflon tape on threads and that created a seal."
+      }
+    ]
+  },
+  "bd0f95b7": {
+    "productId": "bd0f95b7-4608-4582-9302-11dae1da0266",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "944d5fac": {
+    "productId": "944d5fac-e615-4f6b-803e-cf4a239914f5",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  }
+}
