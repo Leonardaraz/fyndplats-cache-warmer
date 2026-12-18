@@ -1,0 +1,62 @@
+{
+  "723cfe8c": {
+    "productId": "723cfe8c-9f57-43d7-bbf6-beb56ad88c7b",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "d4a2eeb7": {
+    "productId": "d4a2eeb7-0667-49ae-b50c-4206623efeef",
+    "synliga": 0,
+    "dolda": 8,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-2xcxyv",
+        "betyg": 5,
+        "datum": "2025-08-14",
+        "foton": 0,
+        "text": "Les différentes tailles permettent de se rapprocher au mieux de ses besoins."
+      }
+    ]
+  },
+  "2a3a2f35": {
+    "productId": "2a3a2f35-16e2-493d-a25c-40778f4af50e",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1d3dps1",
+        "betyg": 5,
+        "datum": "2026-03-30",
+        "foton": 0,
+        "text": "Also die Qualität ist sehr gut. Ich weiß nicht ob das TÜV erlaubt ist aber sehr schön anzusehen, aber auch sehr schwer."
+      }
+    ]
+  },
+  "d80ac10f": {
+    "productId": "d80ac10f-f611-4c6b-900e-1c0885707dda",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-eypinj",
+        "betyg": 5,
+        "datum": "2025-10-11",
+        "foton": 0,
+        "text": "Quick fitting, no tools required"
+      }
+    ]
+  }
+}
