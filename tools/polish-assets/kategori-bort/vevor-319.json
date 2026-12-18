@@ -1,0 +1,40 @@
+{
+ "namn": "vevor-319",
+ "rader": [
+  {
+   "kort": "aaeed5ee",
+   "pid": "aaeed5ee-ae25-4348-9622-d113ed542c37",
+   "bort": [
+    "Möbler > TV-bänkar"
+   ],
+   "behall": [
+    "Möbler",
+    "Möbler > Bokhyllor"
+   ]
+  },
+  {
+   "kort": "44334dfd",
+   "pid": "44334dfd-3c5b-4da1-adb0-f191a93f79cf",
+   "bort": [
+    "Sport & Fritid > Hantverk & sömnad",
+    "Sport & Fritid"
+   ],
+   "behall": [
+    "Verktyg & Maskiner",
+    "Verktyg & Maskiner > Verkstadsmaskiner"
+   ]
+  },
+  {
+   "kort": "3d452c45",
+   "pid": "3d452c45-e6f2-455c-9ec0-2c1fdd4413b9",
+   "bort": [
+    "Sport & Fritid > Hantverk & sömnad",
+    "Sport & Fritid"
+   ],
+   "behall": [
+    "Verktyg & Maskiner",
+    "Verktyg & Maskiner > Verkstadsmaskiner"
+   ]
+  }
+ ]
+}
