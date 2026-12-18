@@ -6525,3 +6525,23 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Recensionerna.** 4 dolda sedan tidigare, inga att besluta.
 
 **Skrivning.** Körning 50346927616 (torr körning 50346208840), plan-sha `93dfc58b...`: verifierade 1 av 1, stämplade 1, stämpelfel 0, recensioner fel 0. Kategorier rena: Jul & Högtider > Kalas & Fest.
+
+(vq) **Runda vevor-316 (2026-12-18): blomställ i guld och akryl `11ebcb93`, sammanslagen sida.**
+
+**Sammanslagning.** Plan 50347034163, byt 50347336779. Priserna rörs inte av verktyget (1719 och 1599 kr).
+
+**Bilder.** 11 bilder. Skrivningen (50350177385, torr 50349515328) behöll alla bilder i planen, eftersom varje bild på en sammanslagen sida är länkad av ett färgval och skrivningen vägrar stryka en länkad bild. Efteråt togs två bilder bort med `bilder-bort.yml` (torr 50351515949, skarp 50351694940): måttskissen med tum och dubbletten av huvudbilden. Lärdom: ordna bilderna så att de som ska bort ligger sist, behåll alla i skrivplanen och ta bort dem efteråt.
+
+**Recensionerna.** 4 dolda.
+
+**Livekontroll 2026-12-18.** 0 avvikelser i texten, brödsmula "Jul & Högtider". Alt-texterna för de två borttagna bilderna saknas på sidan, vilket är rätt.
+
+(vr) **Runda vevor-317 (2026-12-18): mediaskåp `aaeed5ee` (8 våningar, svart) och blomställ `b48e81ab` (guld).**
+
+**Skrivning.** Första körningen 50350746818 föll på Wix 429 (för många anrop i en körning), andra 50355526304 gick igenom: verifierade 2 av 2, stämplade 2, stämpelfel 0, recensioner fel 0 (plan-sha `dceddc1f...`).
+
+**Kategorier.** Mediaskåpet fick en extra importlänk, Möbler > TV-bänkar, som togs bort med `kategori-bort.yml` (`vevor-317`). Blomstället hade rätt kategorier.
+
+**Recensionerna.** `gen-18vbrv1` dold, eftersom den nämner märket.
+
+(vs) **Rundor vevor-318 till 323 (2026-12-18).** 318: tre beröringsfria kranar (569f88eb, bd0f95b7, 944d5fac). 319: fyra vinylskärare och skrivbordsskärare (44334dfd, 3d452c45, 90ff46ac, bb1c8989). 320: vinylskärare 3b8ed7f7 med givaren b00a0350 sammanslagen som val "Mått" (28 tum och 34 tum), där leverantören använder samma foton på båda storlekarna. 321: doftmaskin 1a8e06e9 (källan anger ingen spänning). 322: konserverade rosor 790b9e12 med blå givaren a7984ad9 som val "Färg" (gul och kungsblå). 323: vinylskärare 1e9c6b91 och abb13e12 med egna specifikationer och foton. `906caacc` har exakt samma foton som den publicerade `dacc0eb3` och hoppas över som tvilling.
