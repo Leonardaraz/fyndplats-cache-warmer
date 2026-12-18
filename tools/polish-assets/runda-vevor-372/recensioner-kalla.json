@@ -1,0 +1,46 @@
+{
+  "acf39e32": {
+    "productId": "acf39e32-06b9-4322-b9b9-da5d906dc326",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 6,
+    "attBesluta": []
+  },
+  "adf55c50": {
+    "productId": "adf55c50-def7-44d1-914e-d588c05c2d11",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": []
+  },
+  "ce3911cc": {
+    "productId": "ce3911cc-b9f2-4752-a859-f73c531b4828",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": [
+      {
+        "id": "gen-1fed9f",
+        "betyg": 5,
+        "datum": "2026-09-09",
+        "foton": 2,
+        "text": "Bestellung und Lieferung war einfach, Anbau etwas Trickreich wegen dem Winkel am Heck. So ist jetzt alles super, die Qualität überzeugt, auf- und Abbau gehen leicht von der Hand. Beim einpacken muss man etwas aufpassen, da alles eng bemessen ist aber besser so als wenn es rumschlackert hinterher. Wenn es steht sieht es auch top aus, insbesondere mit der Beleuchtung. Wenn ich jetzt noch für die klettvorbereitung Seitenwände passend bekomme bin ich rundum begeistert, ich konnte noch keine finden."
+      }
+    ]
+  },
+  "8c5a9a8c": {
+    "productId": "8c5a9a8c-e793-4de2-b639-450634204083",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
