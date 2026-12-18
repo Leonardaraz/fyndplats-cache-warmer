@@ -1,0 +1,53 @@
+{
+  "9a43fd28": {
+    "productId": "9a43fd28-b211-439f-ad43-43c9c197cce9",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": []
+  },
+  "ab5389aa": {
+    "productId": "ab5389aa-d9ad-4e5f-ae7f-a70195b95096",
+    "synliga": 0,
+    "dolda": 7,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "564ec358": {
+    "productId": "564ec358-319e-4daa-b647-1580d8cc826a",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-4qo78g",
+        "betyg": 5,
+        "datum": "2025-08-02",
+        "foton": 0,
+        "text": "Very pleased with this, it’s great value, a lot cheaper than any others I’ve seen which is great because I wasn’t sure if I would like it. I’ve used it a couple of times while walking and it works well. The weights are easy to remove so I’ve taken all the removal ones out and I’ve been using it at its lightest weight of 5kg. I love the fact that I get more out of my walks without having to march!"
+      },
+      {
+        "id": "gen-31osiz",
+        "betyg": 5,
+        "datum": "2025-08-02",
+        "foton": 0,
+        "text": "Very nice waited vest. Came with all weights inside vest just needed to remove to get to the starting weight of 11lbs and then I’ll work my way up. Feels nice quality. Snaps together on the sides and has straps to tighten to fit more comfortably to fit your body size. Good value for money. Excited to use this vest more and more."
+      }
+    ]
+  },
+  "1d2c5a08": {
+    "productId": "1d2c5a08-6593-4b62-b940-3ca3fd7f51ba",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
