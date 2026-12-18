@@ -1,0 +1,89 @@
+{
+  "5a17370c": {
+    "productId": "5a17370c-0f9e-4a57-a8db-75aa7345d7fa",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 6,
+    "attBesluta": []
+  },
+  "c8493ea3": {
+    "productId": "c8493ea3-3674-4fd8-a1e3-0e56fff5d172",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-nwjh6b",
+        "betyg": 5,
+        "datum": "2026-10-22",
+        "foton": 0,
+        "text": "Ein super Teil, kann ich jeden empfehlen. Und sehr schneller Versand. Top Verkäufer, danke"
+      },
+      {
+        "id": "gen-12ksgko",
+        "betyg": 5,
+        "datum": "2026-09-16",
+        "foton": 0,
+        "text": "Buena Calidad y robustez. He manipulado maquinaria de mas de 2.200 KG sin problema ni mucho esfuerzo."
+      },
+      {
+        "id": "gen-evqtrc",
+        "betyg": 5,
+        "datum": "2026-08-12",
+        "foton": 0,
+        "text": "Very good solid construction. Helped lift and move a few very heavy objects."
+      },
+      {
+        "id": "gen-1f7ne7w",
+        "betyg": 5,
+        "datum": "2026-07-10",
+        "foton": 0,
+        "text": "Solid well built does the job I really don't have any major issues with VEVOR equipment but when it comes to things that are electronic or pumps or things of that nature...just buy American... if you can even find that anymore"
+      }
+    ]
+  },
+  "95a6e9df": {
+    "productId": "95a6e9df-5b78-444d-9ba8-45dcb03112f5",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "ba24605b": {
+    "productId": "ba24605b-dc52-4071-b0ab-6f6251507956",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-h638m6",
+        "betyg": 5,
+        "datum": "2026-04-16",
+        "foton": 0,
+        "text": "This was perfect for what I needed. It’s neat, and sturdy with just enough shelf spacing. Highly recommended."
+      },
+      {
+        "id": "gen-1545fxw",
+        "betyg": 5,
+        "datum": "2025-08-12",
+        "foton": 0,
+        "text": "Absolutely LOVE this system. Works so great with my top loading washer as you can adjust the shelves."
+      },
+      {
+        "id": "gen-cizjrf",
+        "betyg": 5,
+        "datum": "2025-08-02",
+        "foton": 0,
+        "text": "This is one of my most favorite purchases ever! The design works with standard washer and dryer sets (top load washer). It’s quality material, provides perfect storage capacity and organization I was needing in my small space. Assembly was a breeze. I’m 72 year old woman, and assembled it on my own in 45 minutes!!"
+      }
+    ]
+  }
+}
