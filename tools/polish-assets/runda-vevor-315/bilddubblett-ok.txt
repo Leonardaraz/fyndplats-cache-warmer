@@ -1,0 +1,5 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+aea8ab22 1 7 position 1 visar stället på 600 mm och position 7 visar det högre stället på 800 mm; samma vinkel men olika höjd, och varje höjd har sina egna bilder (0,004)
+aea8ab22 4 10 position 4 visar tomt ställ på 600 mm och position 10 tomt ställ på 800 mm med smalare proportioner; olika höjd, varje höjd har sina egna bilder (0,002)
+aea8ab22 6 12 position 6 visar tomt ställ på 600 mm och position 12 tomt ställ på 800 mm; olika höjd, varje höjd har sina egna bilder (0,019)
+aea8ab22 5 11 position 5 visar tomt ställ på 600 mm och position 11 tomt ställ på 800 mm sett rakt framifrån; olika höjd, varje höjd har sina egna bilder (0,028)
