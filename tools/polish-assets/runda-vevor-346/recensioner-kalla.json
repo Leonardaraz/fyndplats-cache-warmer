@@ -1,0 +1,53 @@
+{
+  "20bee5e4": {
+    "productId": "20bee5e4-a643-494a-906b-36b8f31e1f6d",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "795ff307": {
+    "productId": "795ff307-ab5c-4b96-8950-354686e737a4",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "3a6e451d": {
+    "productId": "3a6e451d-b9e2-43e6-ab45-5c3e24decf4a",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "fd8564ea": {
+    "productId": "fd8564ea-0756-4381-a078-134e5aba5714",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": [
+      {
+        "id": "gen-ufrd9f",
+        "betyg": 5,
+        "datum": "2026-10-02",
+        "foton": 3,
+        "text": "Bought it for a garden party. At first I want to hire it, but for this price I liked to buy it and use it more often. Looks like decent quality. Blower is not that loud to be honest, I like it. Size seems accurate. Folding it up is difficult to keep it small. Need a bigger storage bag."
+      },
+      {
+        "id": "gen-6td65f",
+        "betyg": 4,
+        "datum": "2026-08-30",
+        "foton": 0,
+        "text": "Really impressed with this tent! The box was quite heavy around 80lbs? Comes with 1 air blower and it’s not too loud. Inflation takes about 20min Deflation takes about 30min Deflations takes long because the whole thing needs to be completely flat in order to fold it properly. Otherwise you’re stuck with a giant tent and nowhere to store. Storage needs to be big.. this thing does not fold back the same once inflated. Also be mindful of summer heat, it gets really hot inside this tent if under the sun, I would suggest setting up late evening when its cooler! Overall, I would say takes a good 1 hour to set up the whole thing. I would definitely keep this for my business, happy with my purchase."
+      }
+    ]
+  }
+}
