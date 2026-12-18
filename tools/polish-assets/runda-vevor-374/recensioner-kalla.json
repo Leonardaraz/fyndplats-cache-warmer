@@ -1,0 +1,53 @@
+{
+  "abefa4ea": {
+    "productId": "abefa4ea-e78d-4496-b54e-be69e7bb9ecf",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 5,
+    "attBesluta": []
+  },
+  "7c8dc3bb": {
+    "productId": "7c8dc3bb-a053-4768-93c8-d089b26928b9",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "6041b5e5": {
+    "productId": "6041b5e5-d460-4264-b5c9-196eb42e8713",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-ymyno7",
+        "betyg": 5,
+        "datum": "2026-09-14",
+        "foton": 1,
+        "text": "A travers le parpaing de 20cm pas de problème! Impeccable."
+      },
+      {
+        "id": "gen-1rl4nbd",
+        "betyg": 4,
+        "datum": "2026-08-14",
+        "foton": 0,
+        "text": "I bought 5 inch, but the actual diameter was 4.5. I don't know why. I drilled 2 holes in foundation strip with deep 22 inches."
+      }
+    ]
+  },
+  "99305816": {
+    "productId": "99305816-37ba-4f08-864a-404a7bd454b8",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  }
+}
