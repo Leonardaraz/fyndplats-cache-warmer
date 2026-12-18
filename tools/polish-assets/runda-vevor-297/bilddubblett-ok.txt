@@ -1,0 +1,8 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+b4dea3c1 1 4 olika: stolen framifrån respektive bakifrån
+b4dea3c1 1 5 olika: framifrån respektive från sidan
+b4dea3c1 3 5 olika: framifrån respektive från sidan
+b4dea3c1 3 6 olika: framifrån respektive bakifrån
+b4dea3c1 4 5 olika: bakifrån respektive från sidan
+b4dea3c1 4 6 olika: bakifrån från vänster respektive höger
+b4dea3c1 5 6 olika: från sidan respektive bakifrån
