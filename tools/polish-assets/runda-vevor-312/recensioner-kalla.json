@@ -1,0 +1,80 @@
+{
+  "f54d1d09": {
+    "productId": "f54d1d09-9219-4e59-9b96-201e9280c1d0",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "7e70808d": {
+    "productId": "7e70808d-eaa8-4a91-a5b8-6cb7ae5d4692",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1icx5q9",
+        "betyg": 5,
+        "datum": "2026-10-06",
+        "foton": 0,
+        "text": "Este exact ce am comandat"
+      }
+    ]
+  },
+  "c23572b0": {
+    "productId": "c23572b0-c1c3-4a36-9651-d1ed1ba24255",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-m86kpg",
+        "betyg": 5,
+        "datum": "2026-07-11",
+        "foton": 1,
+        "text": "solid build. we love our new bathroom with this installed. I will admit the instructions leave something to be desired, but im handy and was able to figure it out. we used in a 58 \" opening. i used my chop saw to cut the inch or so off the top bar and the botrtom bar. this could be used down to 50\" if you are ok with smaller opening to get into shower. this was the 1/4 inch glass model. we are still finishing the rest of the bath."
+      },
+      {
+        "id": "gen-16qpqwo",
+        "betyg": 5,
+        "datum": "2026-06-11",
+        "foton": 0,
+        "text": "Super easy to install. Great quality. Will purchase again for future bathroom jobs."
+      },
+      {
+        "id": "gen-jajnp6",
+        "betyg": 5,
+        "datum": "2026-01-30",
+        "foton": 0,
+        "text": "came in perfect size, much cheaper then home depot!"
+      },
+      {
+        "id": "gen-1c1i1mc",
+        "betyg": 5,
+        "datum": "2026-01-15",
+        "foton": 0,
+        "text": "Quality product at a reasonable price. I am very pleased with the result."
+      },
+      {
+        "id": "gen-ermi6s",
+        "betyg": 4,
+        "datum": "2025-08-14",
+        "foton": 0,
+        "text": "Decent enough. Installation was easier than I expected. Although I imagine cutting it down to the size you need could be difficult if you don't have the tools. The width I needed was 55 ½ inches. Overall, it looks nice the doors are a little thin though, they feel very fragile but it's decent for the price."
+      },
+      {
+        "id": "gen-s85ed3",
+        "betyg": 4,
+        "datum": "2025-05-01",
+        "foton": 0,
+        "text": "The glass door looks great but the instructions were awful"
+      }
+    ]
+  }
+}
