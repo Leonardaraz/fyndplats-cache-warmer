@@ -1,0 +1,119 @@
+{
+  "b7c6bc26": {
+    "productId": "b7c6bc26-8c54-4ae6-886b-b0ec4f8de351",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": []
+  },
+  "dcddad6f": {
+    "productId": "dcddad6f-b8d3-471f-8e11-48a67263c174",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "fa1cbacc": {
+    "productId": "fa1cbacc-08e8-4b39-8829-6413531f0d61",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-153c4to",
+        "betyg": 5,
+        "datum": "2026-09-09",
+        "foton": 0,
+        "text": "Tolle Werkbank, die ich als Outdoor-Küche einsetze. Dafür habe ich die Platte abgeschliffen und neu eingelassen."
+      },
+      {
+        "id": "gen-qk6sik",
+        "betyg": 4,
+        "datum": "2026-09-20",
+        "foton": 0,
+        "text": "War einfach aufzubauen, ein Blech wurde verbogen angeliefert, hatte aber weder optisch noch funktionale Auswirkungen, war fertig aufgebaut nicht mehr zu sehen"
+      },
+      {
+        "id": "gen-165yetr",
+        "betyg": 4,
+        "datum": "2026-07-23",
+        "foton": 0,
+        "text": "El banco de trabajo elevable es muy completo, fuerte y fácil de montar. Solo veo un inconveniente. Es muy pesado para que una sola persona lo eleve. Sería más fácil si la elevación fuera mecánica no manual."
+      }
+    ]
+  },
+  "cfe63691": {
+    "productId": "cfe63691-2d31-42aa-8282-94dd6f5881df",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "65a4d228": {
+    "productId": "65a4d228-bca3-497d-b952-11b0f6a588b6",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "caa946a0": {
+    "productId": "caa946a0-35fe-4f94-8cf1-6d8ccec37cc4",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1ffgx5i",
+        "betyg": 5,
+        "datum": "2026-10-22",
+        "foton": 0,
+        "text": "Really well designed, sturdy as heck and easy to assemble"
+      }
+    ]
+  },
+  "3c414d9c": {
+    "productId": "3c414d9c-972f-4651-906d-7453042a1c9a",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "29ad7b09": {
+    "productId": "29ad7b09-e8ed-44c8-8f2b-10fa5531910e",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-zr8elt",
+        "betyg": 5,
+        "datum": "2026-05-10",
+        "foton": 0,
+        "text": "This works perfectly in my living room along the side of my couch. Adds additional seating in the room but also, a convenient breakfast bar can be added to any room!"
+      },
+      {
+        "id": "gen-l3rm0x",
+        "betyg": 5,
+        "datum": "2026-04-15",
+        "foton": 0,
+        "text": "Muy bien atendido por el personal de atención al cliente, gracias por todo un abrazo 🫂."
+      }
+    ]
+  }
+}
