@@ -1,1 +1,34 @@
-{}
+{
+ "c849f129": {
+  "oversatt": {},
+  "dolj": {}
+ },
+ "98c35834": {
+  "oversatt": {},
+  "dolj": {
+   "gen-1d7v3ck": "nämner leverans och förpackning",
+   "gen-13vv1d3": "korgen är ännu inte använd",
+   "gen-13e97l3": "nämner leverans, förpackning och varumärke",
+   "gen-ig5b2s": "nämner märken, egen ombyggnad och rostpåstående"
+  }
+ },
+ "b223f0a1": {
+  "oversatt": {},
+  "dolj": {
+   "gen-2twdyv": "nämner fordonsmärke",
+   "gen-t07we9": "verktyget är ännu inte använt"
+  }
+ },
+ "f50058ec": {
+  "oversatt": {
+   "gen-7nlhhy": "Enkel att använda. Håller kablarna säkra. Rekommenderas varmt",
+   "gen-1fmio6a": "Bra produkt, tung och stabil. Två kanaler och ett lock som är lätt att stänga.",
+   "gen-1bhksu5": "Allt perfekt, jag saknade skruvar för att skruva fast den i golvet, men i övrigt fyller den sin funktion perfekt för det pris den har."
+  },
+  "dolj": {
+   "gen-gldfag": "nämner leverans och egna tidigare köp",
+   "gen-g7xdnm": "produkten är ännu inte använd",
+   "gen-1hcw73d": "oklar text"
+  }
+ }
+}
