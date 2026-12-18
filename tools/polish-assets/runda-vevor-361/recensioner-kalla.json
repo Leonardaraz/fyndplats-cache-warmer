@@ -1,0 +1,67 @@
+{
+  "ca5cc4ff": {
+    "productId": "ca5cc4ff-b73d-478e-beda-0b172291cb5b",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "9aa8313d": {
+    "productId": "9aa8313d-a028-4004-b472-7cb912492122",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": []
+  },
+  "b0ecfafe": {
+    "productId": "b0ecfafe-a36e-4976-8c9e-c40a6192d68b",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "906caacc": {
+    "productId": "906caacc-ad44-44be-912b-2d9e775aad59",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-vh0bwm",
+        "betyg": 5,
+        "datum": "2026-10-11",
+        "foton": 0,
+        "text": "todo bien, aun no reconoce el pueto ni entiendo el programa, pero todo genial"
+      },
+      {
+        "id": "gen-1ccwfl7",
+        "betyg": 5,
+        "datum": "2021-06-05",
+        "foton": 3,
+        "text": "Beim Aufbau des Plotters merkt man schnell, das es kein Premium Produkt ist. Kleinere Klebekanten l?sen sich, der Fu? ist zwar stabil, aber nicht fest mit dem Ger?t verbunden (Der Plotter liegt nur auf). Ansonsten ist die Verarbeitung gut. Die Software musste auf Englisch installiert werden, ansonsten gab es keine Ger?te in der Auswahl. Kleiner Nachteil, die Software muss online via E-Mail registriert werden. Ansonsten schneidet und zeichnet das Ger?t gut. Man sollte jedoch zu Beginn ein Buch mit Einstellungen anlegen, da diese nirgends gespeichert werden. Ich mag das Ger?t, es tut was es soll (zeichnen und Transferfolie schneiden). Preis und Leistung sind ok. Die Genauigkeit ist auch in Ordnung. Wichtig: zur Vorbereitung aller Bilder und Vector Grafiken nutzen ich die Freeware Software Gimp. Die mitgelieferte Software macht nur die _ertragung zum Plotter."
+      },
+      {
+        "id": "gen-x0ydom",
+        "betyg": 4,
+        "datum": "2025-02-04",
+        "foton": 0,
+        "text": "Livraison rapide,très bien emballé,les machines acheter chez vevor marche toute très bien Qualité très correcte Je recommande les machines vevor"
+      },
+      {
+        "id": "gen-95laq6",
+        "betyg": 4,
+        "datum": "2024-11-14",
+        "foton": 0,
+        "text": "Muy buen plotter, calidad precio fantástico y fácil de manejar, para empezar en el mundo de la personalización muy buen equipo."
+      }
+    ]
+  }
+}
