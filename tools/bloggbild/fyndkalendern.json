@@ -1,0 +1,39 @@
+[
+ {
+  "ut": "public/blog-fyndkalendern-2027.jpg",
+  "typ": "omslag",
+  "etikett": "FYNDKALENDERN",
+  "rubrik": "Rätt köp i rätt månad",
+  "accent": "hela året 2027",
+  "form": 1.08,
+  "brickor": [
+   {
+    "x": 640,
+    "y": 830,
+    "storlek": 255,
+    "z": -60,
+    "ry": 16,
+    "marke": "MARS",
+    "bild": "https://static.wixstatic.com/media/b379ce_100b074950c240aaa831378f051643b7~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 900,
+    "y": 855,
+    "storlek": 300,
+    "z": 30,
+    "ry": 0,
+    "marke": "MAJ",
+    "bild": "https://static.wixstatic.com/media/b379ce_f86145c4a2ed40029314cfaf23c37f64~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 1160,
+    "y": 830,
+    "storlek": 255,
+    "z": -60,
+    "ry": -16,
+    "marke": "NOVEMBER",
+    "bild": "https://static.wixstatic.com/media/b379ce_857702ac5ee1480d86e8419473aa301b~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   }
+  ]
+ }
+]
