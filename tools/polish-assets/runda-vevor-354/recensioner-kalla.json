@@ -1,0 +1,54 @@
+{
+  "b7b37ce6": {
+    "productId": "b7b37ce6-86ce-4218-8f7b-b2e133543c2f",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "49e84a29": {
+    "productId": "49e84a29-237b-400c-9a8e-16d310d1284f",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-ceof3w",
+        "betyg": 4,
+        "datum": "2025-01-03",
+        "foton": 0,
+        "text": "Pleasantly surprised by how easy it was to assemble. It works great and looks beautiful! We had issues with shipping because there was no indication we needed to make a delivery appointment, so we were waiting for weeks until that was finally communicated to us."
+      }
+    ]
+  },
+  "d5559a79": {
+    "productId": "d5559a79-0201-44b0-b9af-ecf65c83aac5",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1v3qzoz",
+        "betyg": 4,
+        "datum": "2025-01-04",
+        "foton": 0,
+        "text": "Product looks good, fits well in the room… however it says no where in the review that it requires 120v outlet which… I do not have.. had to buy one and get a 20amp twistout and upgrade the grade of electrical wiring."
+      }
+    ]
+  },
+  "cce865ae": {
+    "productId": "cce865ae-70be-4b96-b49c-fb724c9b936b",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
