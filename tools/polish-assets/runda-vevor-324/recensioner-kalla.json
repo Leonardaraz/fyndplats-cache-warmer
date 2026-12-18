@@ -1,0 +1,36 @@
+{
+  "a4c97e4a": {
+    "productId": "a4c97e4a-9ed5-4ee0-9baa-9a184ac9dfa6",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-11hqdqo",
+        "betyg": 5,
+        "datum": "2026-10-19",
+        "kopt": "50 x 40 x 20 cm",
+        "foton": 0,
+        "text": "I used this for a custom control cabinet for a CNC machine. The quality is excellent and the price is unbeatable compared to name brand enclosures."
+      },
+      {
+        "id": "gen-n5tsdc",
+        "betyg": 5,
+        "datum": "2026-10-15",
+        "kopt": "50 x 40 x 20 cm",
+        "foton": 0,
+        "text": "This box is truly well built, tough steel construction, lots of mounting hardware included as well"
+      },
+      {
+        "id": "gen-1mva6jp",
+        "betyg": 5,
+        "datum": "2026-10-14",
+        "kopt": "50 x 40 x 20 cm",
+        "foton": 0,
+        "text": "Habe zwei dieser Schaltschränke für die Steuerung einer CNC-FRÄSE gekauft. Würden gut verpackt und unversehrt geliefert. Entsprechen genau der Beschreibung. Falls ich wiedereinmal Schaltschränke benötige werde ich sicher wieder hier suchen."
+      }
+    ]
+  }
+}
