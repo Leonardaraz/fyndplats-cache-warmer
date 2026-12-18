@@ -1,0 +1,26 @@
+{
+  "1a8e06e9": {
+    "productId": "1a8e06e9-6441-48ce-8448-a8769df59eee",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1tzqnop",
+        "betyg": 5,
+        "datum": "2026-10-24",
+        "foton": 0,
+        "text": "Très satisfaite du produit reçu. L’application est facile et pratique."
+      },
+      {
+        "id": "gen-5q1kym",
+        "betyg": 5,
+        "datum": "2026-08-25",
+        "foton": 0,
+        "text": "Beau design fonctionne bien et simple d’utilisation"
+      }
+    ]
+  }
+}
