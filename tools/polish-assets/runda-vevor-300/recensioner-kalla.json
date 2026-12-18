@@ -1,0 +1,111 @@
+{
+  "59d24b4e": {
+    "productId": "59d24b4e-237f-46b7-a834-dcc3a134c806",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1eleuk7",
+        "betyg": 5,
+        "datum": "2026-10-09",
+        "foton": 1,
+        "text": "Does the job nicely. Shipment in transit stalled and after alerting Vevor Customer Service they monitored the shipment daily until it arrived safely."
+      },
+      {
+        "id": "gen-1cr9ml8",
+        "betyg": 5,
+        "datum": "2026-08-01",
+        "foton": 0,
+        "text": "Perfect for my daily workshop use! This pallet jack has 3t capacity which is exactly what I needed. It's well built, easy to operate, and feels very safe. The foldable design makes it so convenient. The price is unbeatable for this quality."
+      }
+    ]
+  },
+  "83dd4a6c": {
+    "productId": "83dd4a6c-51ff-4c51-995d-55b3db63a475",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "64b3f12d": {
+    "productId": "64b3f12d-c81f-40ba-ae0e-2c4fa9ea34a7",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "e6d82270": {
+    "productId": "e6d82270-6f3d-4ef1-b253-d0787543908a",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1v7dtb2",
+        "betyg": 5,
+        "datum": "2026-10-08",
+        "foton": 0,
+        "text": "magnifique four je viens de le monter je vais l'essayer ce week-end"
+      },
+      {
+        "id": "gen-1fkgp8q",
+        "betyg": 5,
+        "datum": "2026-09-11",
+        "foton": 0,
+        "text": "Ça va super bien, il cuit très bien les pizzas et il est très simple à utiliser"
+      },
+      {
+        "id": "gen-exvlq1",
+        "betyg": 4,
+        "datum": "2026-09-10",
+        "foton": 0,
+        "text": "Dommage que certaines pièces comme la porte pas assez épaisse mais par rapport au prix. Permets de faire de belles pizza"
+      }
+    ]
+  },
+  "9664f390": {
+    "productId": "9664f390-8ff6-4334-9216-a2b019b7c3ae",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "2c0e9991": {
+    "productId": "2c0e9991-0d46-4456-a505-65f048361714",
+    "synliga": 0,
+    "dolda": 7,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "2225f15b": {
+    "productId": "2225f15b-2f7b-46d6-ab48-b1fe10f028de",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 1,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "887d99d8": {
+    "productId": "887d99d8-0f83-4469-ab1d-43dd8264ea2a",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
