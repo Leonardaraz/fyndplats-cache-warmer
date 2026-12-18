@@ -1,0 +1,67 @@
+{
+  "dc849e54": {
+    "productId": "dc849e54-a3b8-4703-add3-4b862556b1b9",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1bp6k6k",
+        "betyg": 5,
+        "datum": "2026-09-02",
+        "foton": 0,
+        "text": "Works well, had an issue with the temperature sensor on delivery ( it was broken ) but this was replaced without hassle."
+      },
+      {
+        "id": "gen-1w3e5im",
+        "betyg": 5,
+        "datum": "2025-01-02",
+        "foton": 0,
+        "text": "I am in love with the heat and the benefits from the Infrared Sauna. Easy to put together, heats up fast and is super relaxing! I am only 5’1 so I can lay down in this one and do some yoga as well! The Hubby also loves the benefits. A must have, especially if you have months of winter weather."
+      },
+      {
+        "id": "gen-kz3lvy",
+        "betyg": 5,
+        "datum": "2025-01-01",
+        "foton": 0,
+        "text": "This is the first sauna I’ve ever owned and the wife and I love it. Super easy to put together with some help due to the weight. The bad review for the plug shouldn’t be allowed. It’s a normal 20 amp dedicated line that anything that needs that much power is required."
+      },
+      {
+        "id": "gen-htsfkd",
+        "betyg": 4,
+        "datum": "2025-10-24",
+        "foton": 2,
+        "text": "Globalement très bien. La chaleur est top. Les panneaux sont très lourds et peuvent s'abîmer facilement, il faut faire très attention au montage. L'emboîtement n'est pas parfait sur celui reçu, Le toit nécessiterait un ajustement mais c'est à peine visible. Des vis de panneaux étaient cassées, pas solides, j'ai du les remplacer. La notice mériterait d'être plus précise sur les branchements à la fin, il y a plein de lettres qu'on ne sait pas avec quoi connecter... Et il y a surtout beaucoup de vis qui restent... Mais sinon l'ambiance et la chauffe sont top."
+      }
+    ]
+  },
+  "f8220a30": {
+    "productId": "f8220a30-6b3e-48b1-acb9-389ffc1d647b",
+    "synliga": 0,
+    "dolda": 7,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "5d667c52": {
+    "productId": "5d667c52-d3b4-4a8a-980f-c44dc917e34d",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "d3e107bf": {
+    "productId": "d3e107bf-2c32-47e5-be79-93419041cf4c",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  }
+}
