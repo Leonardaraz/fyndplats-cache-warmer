@@ -1,0 +1,90 @@
+{
+  "3e83d2ce": {
+    "productId": "3e83d2ce-3a4a-437a-967e-75182797b97e",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "ac5e5adc": {
+    "productId": "ac5e5adc-9b67-4036-8892-a9ee0a94e0b2",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": [
+      {
+        "id": "gen-5r98z3",
+        "betyg": 5,
+        "datum": "2026-10-02",
+        "foton": 0,
+        "text": "Purchased about a month ago has been working as expected"
+      },
+      {
+        "id": "gen-1p6fkqc",
+        "betyg": 5,
+        "datum": "2026-09-19",
+        "foton": 0,
+        "text": "Bought it in Sept 2026. This is great value for the money. Can't find it cheaper anywhere."
+      }
+    ]
+  },
+  "4f967856": {
+    "productId": "4f967856-223e-4af8-b58b-59c09a75f962",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-9cnjuw",
+        "betyg": 5,
+        "datum": "2026-10-24",
+        "foton": 0,
+        "text": "Bardzo dobry, sprawdzil się przy wyciąganiu Tulei z Mercedes Actros MP4 silnik OM470, masywny, daje radę"
+      },
+      {
+        "id": "gen-2su68y",
+        "betyg": 5,
+        "datum": "2026-09-13",
+        "foton": 3,
+        "text": "Work great on cummins qs50-g5... and cat D348 large bore generator engine"
+      },
+      {
+        "id": "gen-1mjrq2d",
+        "betyg": 5,
+        "datum": "2026-08-11",
+        "foton": 0,
+        "text": "Work perfectly on Cummins x15 and cat c15 same as OEM tool"
+      }
+    ]
+  },
+  "4cf1a2f3": {
+    "productId": "4cf1a2f3-88ae-45a8-b552-37441483cc3a",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-miujbh",
+        "betyg": 5,
+        "datum": "2026-10-10",
+        "foton": 3,
+        "text": "Me llegó muy rápido, pensé que iba a demorar más y creo que tardo solo 3 días y la verdad que no dejé que llegar y ya la estaba usando ya que soy electricista y me está haciendo todo lo más fácil para pelar el cable, es una maravilla de máquina"
+      },
+      {
+        "id": "gen-zacvro",
+        "betyg": 5,
+        "datum": "2026-08-25",
+        "foton": 1,
+        "text": "100% recommend this makes wire stripping so easy and very reasonable price and good quality item thanks"
+      }
+    ]
+  }
+}
