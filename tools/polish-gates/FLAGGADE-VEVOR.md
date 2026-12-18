@@ -6414,9 +6414,9 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 
 **Skrivning.** Första körningen 50332966714 föll på ett Wix 429 i mediasteget för `f5c08384` (text 4 av 4 skrivna, media 3 av 4). Omkörningen 50334031557 gick igenom: verifierade 4 av 4, stämplade 4, stämpelfel 0, recensioner fel 0. Torr körning 50323216475, plan-sha `f03e1055...`.
 
-**Kategorier.** `f5c08384` och `333dcc59` bar importens "Verktyg & Maskiner > Arbetskläder & skydd" och förälderkategorin. De tas bort med `kategori-bort`-planen `vevor-309` (sha `797a7730...`).
+**Kategorier.** `f5c08384` och `333dcc59` bar importens "Verktyg & Maskiner > Arbetskläder & skydd" och förälderkategorin. På `f5c08384` tas de bort med `kategori-bort`-planen `vevor-309` (sha `ffb8ece3...`). På `333dcc59` lämnades de kvar: kategorierna "Mode & Accessoarer" och "Skor" är dolda i butiken, så spärren i `kategori-bort` vägrade (ingen kvarvarande kategori är synlig), och skorna skulle annars sakna synlig kategori.
 
-**Frågor till Leonard.** Storlekssyskon finns: huvtröjan i S till XXXL och skorna i 8 till 13. De går via familjesammanslagningen.
+**Frågor till Leonard.** Avdelningarna "Mode & Accessoarer" och "Skor" är dolda i butiken. Ska de visas, eller ska skorna ligga i en synlig avdelning som Sport & Fritid? Storlekssyskon finns också: huvtröjan i S till XXXL och skorna i 8 till 13. De går via familjesammanslagningen.
 
 **Urvalet.** Kandidater som föll på bilderna eller var tvillingar står i raderna ovan för runda 307 och i listan nedan för 310.
 
@@ -6439,3 +6439,43 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Frågor till Leonard.** Inga nya.
 
 **Urvalet.** Bortvalda i den här omgången: `a7984ad9` blå rosor (färgsyskon), `6aa79770` och `0ba6526b` biltak-tält (bilscener), `1d684079` studsmatta (barn och tumvärden), `81051a31` bränsletank (vattenmärke och nästan likadana bilder), `da8f8098` skyddsskor (samma bild på plats 1 och 3, och person), `cae69e84` vattenfilter (person, likadana bilder och kompatibelt märke), `5efa9715` bandsågblad (längdsyskon), `ec3a2c6d` avgaskrök (fordonsbild), `9aa8313d` kättingspännare (grävmaskinsbild, säkerhetskritisk), `a8d65a47` Murphy-säng (sängbild), `49e84a29` och `d5559a79` infraröda bastur (personer), `1d1c6cb2` och `a796a9f9` kakdekoreringsmaskin (färgsyskon), `92818431` uppblåsbart sprutningstält (bilscen), `b7b37ce6` uppblåsbart tält (storlekssyskon).
+
+(vk) **Runda vevor-311 (2026-12-18): uppvärmd läderpräglingsmaskin, en publicerad sida.**
+
+**Sammanslagningar.** Inga. Sidan är `38ca21be`.
+
+**SKU-krockar.** Inga.
+
+**Bilder.** Struket: bild 2 (händer på bilden). Fem bilder kvar.
+
+**Texterna.** Skäryta 260 x 120 mm, presskraft 1,5 T, temperatur 0 till 300 grader, 230 V och 50 Hz, 500 W. Inga modellnummer.
+
+**Recensionerna.** Inga recensioner att avgöra (0 synliga, 0 dolda).
+
+**Skrivning.** Körning 50334774688 (torr körning 50325392789), plan-sha `0e8e80c0...`: verifierade 1 av 1, stämplade 1, stämpelfel 0, recensioner fel 0.
+
+**Kategorier.** Rena: Sport & Fritid > Hantverk & sömnad.
+
+**Frågor till Leonard.** Inga nya.
+
+**Urvalet.** `da8f8098` (skyddsskor) togs bort ur rundan: samma bild på plats 1 och 3 samt en person på plats 2 gav två strykningar och därmed färre än fem bilder.
+
+(vl) **Runda vevor-312 (2026-12-18): två diamantkärnborrmaskiner och en badkarsdörr, tre publicerade sidor.**
+
+**Sammanslagningar.** Inga. Kärnborrmaskinerna `f54d1d09` (3000 W, 20 till 305 mm) och `7e70808d` (upp till 4500 W, 20 till 450 mm) är olika maskiner och skiljer sig från de publicerade (1500 W, 2500 W och 3200 W). Badkarsdörren `c23572b0` är en svart halvramlös skjutdörr, 1422 till 1524 mm.
+
+**SKU-krockar.** Inga.
+
+**Bilder.** Struket: `f54d1d09` bild 2 och `7e70808d` bild 2 (person). `c23572b0` behöll alla sex.
+
+**Texterna.** `f54d1d09` anger ingen spänning i källan, så sidan nämner ingen. Gängstorlek och modellnummer utelämnades på båda borrmaskinerna. På `c23572b0` utelämnades SGCC-anspråket och måttet 60 x 60 tum.
+
+**Recensionerna.** 5 översatta (`7e70808d` 1, `c23572b0` 4) och 2 dolda på `c23572b0`: `gen-m86kpg` (egen ändring av dörren och en annan glasmodell) och `gen-jajnp6` (jämförelse med en butikskedja). Tidigare dolda ligger kvar: `f54d1d09` 1 och `c23572b0` 2.
+
+**Skrivning.** Körning 50335611572 (torr körning 50332317686), plan-sha `78550a08...`: verifierade 3 av 3, stämplade 3, stämpelfel 0, recensioner fel 0.
+
+**Kategorier.** Rena: Verktyg & Maskiner > Elverktyg (båda borrmaskinerna) och Bygg & Renovering > Badrumsrenovering.
+
+**Frågor till Leonard.** `f54d1d09` saknar spänning i källan. Vill du att vi frågar leverantören?
+
+**Urvalet.** Bortvalda efter bildgranskning eller som tvillingar: `af77b10d` (halv badkarsdörr, två dubblettpar av bilder), `aefeb7a5` och `4ca6c87a` (kärnborrmaskiner, personer och borrkrona som inte medföljer), `d82eb648` (luftmatta, personer), `38004297` (hylla, storlekssyskon till publicerade lagerhyllor), `72da3e6a` (brandfarligt-skåp, tvilling), `cce865ae` (cykel, syskon och person), `85c843fc` och `f8220a30` (duschset, tvillingar), `bd91c822` och `5d667c52` (badkarsblandare, tvillingar), `f2aa53fb` (stålnät, djur och händer), `fca4e516` (vattenpåse, fordonsbild), `2a43a456` (ogräsklippare, person), `b0ecfafe` (avloppskamera, person).
