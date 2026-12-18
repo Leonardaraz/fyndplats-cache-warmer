@@ -6377,3 +6377,25 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Frågor till Leonard.** Ska `344299c2` visa en takhöjd? Källan ger flera olika höjder, så ingen siffra visas på sidan.
 
 **Urvalet.** Tre enstaka utkast. Bortvalda efter bildgranskning, som tvillingar eller som syskon till publicerade sidor: `fd8564ea`, `2a3a2f35`, `ce695c38`, `251ce51d`, `2655fb0e`, `d7fda8d5`, `20bee5e4`, `cdcdd542`, `2b4c9f4c`, `723cfe8c`, `fa76fae9`, `a0716f51`, `ca5cc4ff`, `1cfb793f`, `d80ac10f`, `d4a2eeb7`, `3a6e451d`, `c9b52077`, `ff79369b`, `795ff307`.
+
+(vh) **Runda vevor-308 (2026-12-18): handdukstork, doftluftsmaskin, konststensskydd och trävarv, fyra publicerade sidor.**
+
+**Sammanslagningar.** Inga. Fyra fristående sidor: `52985f27`, `be984f26`, `93708beb`, `572f6f69`.
+
+**SKU-krockar.** Inga.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: `52985f27` bild 6 (samma som bild 1), `be984f26` bild 6 (spegling av bild 3), `572f6f69` bild 2 (person och AI-märkning). `93708beb` behöll alla sex.
+
+**Texterna.** Handdukstorken: största belastning 15 kg (inte 16,5), 15-minutersanspråket utelämnat. Stenskyddet använder måtten ur specifikationen (465 x 420 x 280) och 2,31 kg. Doftmaskinen utelämnar modellnummer och Bluetooth-lösenord. Trävarvet anger 220 V och 50 Hz ur specifikationen. På `52985f27` mjukades bild 3 och vanliga frågor upp till "med reglage och display" efter en recension om integrerad styrning.
+
+**Recensionerna.** 6 översatta och 3 dolda: `gen-iqedth` (egen installation och timer som motsäger sidan), `gen-zjr1ei` (alkoholspädning som motsäger sidan) och `gen-1dukw4m` (oklart batterinamn).
+
+**Skrivning.** Körning 50327227077 (torr körning 50321778135), plan-sha `f8cd2da2...`: verifierade 4 av 4, stämplade 4, stämpelfel 0, recensioner fel 0.
+
+**Kategorier.** `be984f26` låg även i "Hem & Inredning > Dekoration & Prydnad" från importen. Länken tas bort med `kategori-bort`-planen `vevor-308` (sha `fb279361...`).
+
+**Live.** `livegrind.py`: 0 avvikelser i den publicerade texten. `livekoll.py`: 4 av 4 OK, alt-texter 21 av 21 (kontrollerat före kategorirensningen).
+
+**Frågor till Leonard.** Doftmaskinens syskon `1a8e06e9` är en storlekssyskonsida som kan slås ihop via familjesammanslagningen.
+
+**Urvalet.** Fyra produkter av ett tunt urval; övriga kandidater föll på bilder, var tvillingar eller syskon till publicerade sidor.
