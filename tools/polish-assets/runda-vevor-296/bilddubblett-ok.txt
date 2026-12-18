@@ -1,0 +1,2 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+42866540 1 3 olika: tomt skötbord respektive fyllt med babyprylar och hängande kläder
