@@ -1,3 +1,5 @@
 # kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
-11ebcb93 4 9 position 4 visar stället på 800 mm och position 9 stället på 600 mm sett snett uppifrån; olika höjd och proportioner (0,035)
-11ebcb93 9 11 position 9 visar stället på 600 mm snett uppifrån och position 11 samma ställ sett från sidan med en annan vinkel (0,037)
+11ebcb93 3 7 position 3 visar stället på 800 mm och position 7 stället på 600 mm sett snett uppifrån; olika höjd och proportioner (0,035)
+11ebcb93 7 9 position 7 visar stället på 600 mm snett uppifrån och position 9 samma ställ sett från sidan med en annan vinkel (0,037)
+11ebcb93 7 10 position 10 tas bort med bilder-bort direkt efter skrivningen; den liknar position 7 bara i att båda är tomma ställ mot vit bakgrund (0,036)
+11ebcb93 3 10 position 10 är samma ställ från samma vinkel som position 3 och tas bort med bilder-bort direkt efter skrivningen eftersom en länkad bild inte får strykas i skrivsteget
