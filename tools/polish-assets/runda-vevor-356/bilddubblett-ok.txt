@@ -1,0 +1,2 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+cdcdd542:2 2b4c9f4c:2 samma användningsbild på två skilda produkter med liknande användning
