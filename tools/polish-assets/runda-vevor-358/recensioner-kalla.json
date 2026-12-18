@@ -1,0 +1,61 @@
+{
+  "a8d65a47": {
+    "productId": "a8d65a47-305d-435b-8caa-dcfbb56959ae",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-14gqa7l",
+        "betyg": 5,
+        "datum": "2026-08-14",
+        "foton": 0,
+        "text": "Very happy with the quality price and speed of delivery from vevor works as intended so far thank you"
+      }
+    ]
+  },
+  "cf2f1c6c": {
+    "productId": "cf2f1c6c-bc54-44a2-92d2-7c0d1512ae67",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "69ce2f38": {
+    "productId": "69ce2f38-2915-4803-b1cf-b6391fbf7acd",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "2998f9a5": {
+    "productId": "2998f9a5-26ae-4b30-ae0d-eb02ca729075",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-peyzk",
+        "betyg": 5,
+        "datum": "2026-10-23",
+        "foton": 0,
+        "text": "This is a great lock for a trailer, easy to use and I really like the key that is used for it, it is not like the other keys I have on my key chain so there is no guessing which one goes to unlock the trailer."
+      },
+      {
+        "id": "gen-s1631n",
+        "betyg": 5,
+        "datum": "2026-03-06",
+        "foton": 0,
+        "text": "Works good. I received it today put it on my trailer easy to use. Looks like it’s fairly good quality would recommend anyone to buy."
+      }
+    ]
+  }
+}
