@@ -1,0 +1,53 @@
+{
+  "ee925ffa": {
+    "productId": "ee925ffa-24f2-4d33-91ab-d87875a19173",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "8aeaaf51": {
+    "productId": "8aeaaf51-93b4-4a5b-86d9-782933e44770",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-9uvs4",
+        "betyg": 5,
+        "datum": "2026-06-23",
+        "foton": 0,
+        "text": "Very sharp..actually is better than I thought i would see..cuts through cat tails with ease."
+      },
+      {
+        "id": "gen-7ofvw2",
+        "betyg": 5,
+        "datum": "2026-06-16",
+        "foton": 0,
+        "text": "Easy to assemble and use on the lake. Does a great job cutting through lake weeds."
+      }
+    ]
+  },
+  "daa2786b": {
+    "productId": "daa2786b-8c31-456f-9887-6bbcfcc47b54",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "8fc2263e": {
+    "productId": "8fc2263e-53fa-43e3-957e-4ae10f7910b4",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
