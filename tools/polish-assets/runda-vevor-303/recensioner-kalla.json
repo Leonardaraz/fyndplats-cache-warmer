@@ -1,0 +1,125 @@
+{
+  "b8d03e19": {
+    "productId": "b8d03e19-3db0-4914-9fe3-8f545f4fad1c",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "28fd0b95": {
+    "productId": "28fd0b95-d793-4c82-837b-439f40b9577d",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "1cf59a86": {
+    "productId": "1cf59a86-f459-4f05-9d0e-92c6c5449184",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "a0481a28": {
+    "productId": "a0481a28-9014-47eb-a563-7a0f712d040a",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-1046vbn",
+        "betyg": 4,
+        "datum": "2025-03-17",
+        "foton": 0,
+        "text": "Ich bin Hobbyhandwerker, kein Profi, und dieses Blatt ist perfekt für meine DIY-Projekte. Es ist einfach zu bedienen und liefert jedes Mal großartige Ergebnisse."
+      }
+    ]
+  },
+  "84186be1": {
+    "productId": "84186be1-f3b6-4b7a-9b49-88cefb728e40",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "0328c161": {
+    "productId": "0328c161-5ab4-4fe0-aa0d-1b2286e9fbee",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-17edew9",
+        "betyg": 5,
+        "datum": "2026-10-15",
+        "foton": 0,
+        "text": "Very impressive! I purchased this back in June, I'd have to say this was probably the best investment I have ever made for a pool. This ionizer in conjuction with a floating chlorinator w/tablets, has cut my chemical usage down tremendously. My pool kept crystal clear water all summer with literally only having to (lightly) apply chemicals/chlorine approximately 6 or 7 times this season, even with all the rain. The main thing is, you do have to maintain it by wire brushing off the scale on the copper rod periodically. That is a definite trade off that is worth it!! I would (and have) recommend this to anyone with a pool that wants to save time and money on pool maintenance."
+      },
+      {
+        "id": "gen-tfwsh1",
+        "betyg": 5,
+        "datum": "2026-10-01",
+        "foton": 0,
+        "text": "Al momento sembra funzionare i problemi soddisfacente ed evita che l'acqua diventi verde. Speriamo che duri abbastanza..."
+      },
+      {
+        "id": "gen-1sbf4if",
+        "betyg": 5,
+        "datum": "2026-09-28",
+        "foton": 0,
+        "text": "Great product. Works as described. Using less chemicals. Pool water clear and clean. ⭐"
+      },
+      {
+        "id": "gen-70luex",
+        "betyg": 5,
+        "datum": "2026-09-26",
+        "foton": 0,
+        "text": "This is the best purchase for our pool ever. Lots of trees close to our pool plus the shade tends to encourage algae growth. Added this ionizer and problem solved. I followed instructions and made sure pool chemistry was close to perfect. Our pool now has that crystal blue look of all the “perfect” pools on the internet. Thanks VEVOR!"
+      },
+      {
+        "id": "gen-w9wuqi",
+        "betyg": 5,
+        "datum": "2026-09-25",
+        "foton": 0,
+        "text": "I bought this abount 3 weeks ago and it works great! You do need to clean it out weekly or bi-weekly which takes 2 minutes. My water stays clean!!!"
+      },
+      {
+        "id": "gen-eio24b",
+        "betyg": 4,
+        "datum": "2026-09-23",
+        "foton": 0,
+        "text": "Bought hopping to cut back on chemicals. Seems to work well. However ran my copper high quick and stained my liner. Took it out and went back to regular chlorine treatment. Took like 2 months to get rid of stains. Will try again maybe next time after liner replacement"
+      }
+    ]
+  },
+  "821d8ed6": {
+    "productId": "821d8ed6-edeb-4c03-b232-5321afd29d73",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "64ec0874": {
+    "productId": "64ec0874-a15a-4401-89dc-e38c8087aa56",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 1,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
