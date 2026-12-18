@@ -1,0 +1,61 @@
+{
+  "cae69e84": {
+    "productId": "cae69e84-1585-46de-bbf1-ab76cac024b0",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-awl8ci",
+        "betyg": 5,
+        "datum": "2026-10-27",
+        "foton": 0,
+        "text": "Filtres très efficace par contre il faut les changer ton les 6 mois"
+      },
+      {
+        "id": "gen-r90imc",
+        "betyg": 4,
+        "datum": "2026-10-06",
+        "foton": 0,
+        "text": "Ces filtres se recyclent-ils? Et si oui comment? Aucune information à ce sujet dans le descriptif."
+      }
+    ]
+  },
+  "ec3a2c6d": {
+    "productId": "ec3a2c6d-84c8-4173-a22f-3840caaeaacf",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-wijk1e",
+        "betyg": 5,
+        "datum": "2026-03-17",
+        "foton": 0,
+        "text": "Looks good. Fits the 4” muffler from VEVOR. I installed on my flatbed tandem truck. Simple, economical repair."
+      }
+    ]
+  },
+  "85c843fc": {
+    "productId": "85c843fc-ae04-447b-8d71-0c6b23650b10",
+    "synliga": 0,
+    "dolda": 7,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "bd91c822": {
+    "productId": "bd91c822-76a9-409e-8bbc-43943e6eca64",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  }
+}
