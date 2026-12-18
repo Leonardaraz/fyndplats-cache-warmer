@@ -6157,3 +6157,25 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Frågor till Leonard.** Inga nya.
 
 **Urvalet.** Åtta enstaka utkast: lager minst 8, minst fem rena bilder, en variant per sida, ett syskon per familj.
+
+(ux) **Runda vevor-298 (2026-12-18): honungsslunga, dockstege, dryckesdispenser, slangvagn, eldstadsgaller, glasklämmor, cykelställ och kupoltält, åtta publicerade sidor.**
+
+**Sammanslagningar.** Inga. Åtta fristående sidor: `e1d52acb`, `ffeb648c`, `255891b4`, `228fa683`, `9966d1a1`, `2a996c19`, `da0c849a`, `2df53010`. Syskon och tvillingar som inte är ihopslagna: publicerade honungsslungor med 2 och 3 ramar och utkasten `2adfbeb1` (2 och 4 ramar) och `90a606d7` (6 ramar), publicerade dockstegar med 3 steg samt bryggstegar med 5 och 6 steg, eldstadsgallret `9966d1a1` har ett rektangulärt utkast `87146a24` som syskon, glasklämmorna `2a996c19` har publicerade sidor med 4 och 40 st och utkastet `2c0e9991`, cykelstället `da0c849a` har utkastet `8b06908f` (4 cyklar) och många publicerade cykelställ.
+
+**SKU-krockar.** Inga.
+
+**Bilder.** Struket enligt `bilder-bort.tsv`: `ffeb648c` bild 6, `255891b4` bild 2, `228fa683` bild 2, `9966d1a1` bild 2, `da0c849a` bild 4 och `2df53010` bild 3. Kvitterad likhet (`OK_ALL`): `9966d1a1` (4,5) och `2df53010` (4,6). Alt-texterna skrevs efter att kontaktarken hade tittats igenom.
+
+**Texterna.** Sidan för `228fa683` är mjukare formulerad, eftersom en recension beskriver rost efter regn. Värden som källan anger olika på två ställen utelämnades eller sattes till det lägre.
+
+**Recensionerna.** 13 översatta och 1 dold: `2df53010` gen-pvqht5.
+
+**Skrivning.** Körning 50284150358, plan-sha `c4a6f5b8...`: text 8 av 8, media 8 av 8, kategorier 16 av 16 rader kopplade, sku 8 av 8, verifierade 8 av 8, stämplade 8, stämpelfel 0, recensioner fel 0.
+
+**Kategorier.** `kategori-bort`-plan `vevor-298` (sha `aebf6643...`), körning 50285317562: 6 felaktiga importlänkar borttagna, 0 fel (`e1d52acb` Kök & Husgeråd och Kök & Husgeråd > Köksredskap, `255891b4` Sport & Fritid och Sport & Fritid > Camping & kylboxar, `da0c849a` Bil & Garage och Bil & Garage > Takräcken & lastbärare).
+
+**Live.** `livegrind.py`: 0 avvikelser (orddiff 0 på alla åtta). `livekoll.py`: 8 av 8 OK, alt-texter 42 av 42.
+
+**Frågor till Leonard.** Inga nya.
+
+**Urvalet.** Åtta enstaka utkast: lager minst 8, minst fem rena bilder, en variant per sida, ett syskon per familj.
