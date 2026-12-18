@@ -1,0 +1,64 @@
+{
+  "1e9c6b91": {
+    "productId": "1e9c6b91-a281-4ffe-9e3f-1b6a24e1492b",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-5fezt8",
+        "betyg": 5,
+        "datum": "2026-10-09",
+        "foton": 3,
+        "text": "The cutter is very good, nice design, precise cutting, easy to operate!"
+      },
+      {
+        "id": "gen-1gmtyio",
+        "betyg": 5,
+        "datum": "2026-10-09",
+        "foton": 3,
+        "text": "Very nice machine, good software - Sign Master! Easy to operate. The machine has a stand, matt, blades, test rols, everything that is needed for clients satisfaction!"
+      }
+    ]
+  },
+  "abb13e12": {
+    "productId": "abb13e12-1e8d-41fb-8f7f-90295dba25bf",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-l9fc3x",
+        "betyg": 5,
+        "datum": "2026-04-15",
+        "foton": 0,
+        "text": "I changed the old one after 12 years because the software was outdated. I bought it to try it out, but I was surprised. It cuts quietly, the settings are very precise, it works very well. I recommend it 100%"
+      },
+      {
+        "id": "gen-1j7k00n",
+        "betyg": 5,
+        "datum": "2026-04-09",
+        "foton": 0,
+        "text": "der VEVOR plotter ist ein absoluter preis-leistungssieger! die mitgelieferte software ist zwar etwas outdated und die englisch/deutsch übersetzungen teils speziell - ABER er macht was er tut. für den preis absolut unschlagbar! folien und trägerfolie dazubestellen + werkzeug und losgehts! fast plug n play. für mich notabene der erste schneideplotter, via youtube entdeckt."
+      },
+      {
+        "id": "gen-1p33zjm",
+        "betyg": 5,
+        "datum": "2024-05-17",
+        "foton": 1,
+        "text": "Die Presse war schnell aufgebaut, sodass nach ein paar Minuten das erste Shirt verarbeitet werden konnte. Die eingestellten Temperaturen kommen auch an der Heizplatte bzw. auf dem Produkt an. Den Druck kann man sehr leicht über einen Drehknopf regulieren und durch die eingebauten Federn verteilt er sich auch sehr gut über die gesamte Fläche. Ich bin mit dem Produkt und dem Preis-/Leistungsverhältnis sehr zufrieden."
+      },
+      {
+        "id": "gen-nuffzu",
+        "betyg": 4,
+        "datum": "2026-04-01",
+        "foton": 0,
+        "text": "Je kan er heel veel mee, werkt heel goed. Was best een hele boterham om alles te installeren maar het is gelukt en heel blij mee!"
+      }
+    ]
+  }
+}
