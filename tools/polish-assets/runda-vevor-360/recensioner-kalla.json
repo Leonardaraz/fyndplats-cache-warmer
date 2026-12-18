@@ -1,0 +1,54 @@
+{
+  "9cdf6397": {
+    "productId": "9cdf6397-c463-433e-8a05-6b4e93288831",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "d828a742": {
+    "productId": "d828a742-876f-45df-917d-52a5a67c9bac",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "01e2df13": {
+    "productId": "01e2df13-c817-416c-9249-0d2abe9ac061",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1d8xvbj",
+        "betyg": 5,
+        "datum": "2025-10-16",
+        "foton": 0,
+        "text": "I didn’t expect it to be this reliable. The user experience is way beyond my expectations, and it offers great value for money. Highly recommended!"
+      }
+    ]
+  },
+  "94a273ee": {
+    "productId": "94a273ee-4b3e-433d-affa-829deaf1760a",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1rpdk30",
+        "betyg": 5,
+        "datum": "2026-09-03",
+        "foton": 1,
+        "text": "I am satisfied with this machine.I have experience using this type of screen printing press, so I was initially concerned about possible gaps or alignment issues. After assembly, everything aligned perfectly without any gaps. important tip: When assembling the machine, take your time and don't rush. Do not fully tighten the screws around the two adjustment knobs until you make sure the screen comes down evenly and there are no gaps. If you notice a gap, you can adjust it until the screen sits perfectly. This is especially important if you plan to print more than two colors, I have included a photo showing this point mentioned above, which may be helpful during assembly and setup.Another feature come with this machine is the vertical adjustment screw, which allows you to adjust the distance between the screen and the item you are printing. This makes it easy to set the correct screen height for different printing jobs. If you are unsure about any assembly step, take your time and watch the assembly videos on YouTube before continuing. good luck in screen printing journey"
+      }
+    ]
+  }
+}
