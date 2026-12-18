@@ -1,1 +1,25 @@
-{}
+{
+ "355e787f": {
+  "oversatt": {
+   "gen-m19wky": "Den här ramen är fantastisk! Hög kvalitet och precis vad jag behövde."
+  },
+  "dolj": {
+   "gen-1d2lm7": "nämner leverans och märke på annan maskin",
+   "gen-xa7hhf": "egen ändring av ramen, märke på annan maskin och leverans"
+  }
+ },
+ "2a50304b": {
+  "oversatt": {
+   "gen-1qtx7ag": "Handduken och badrocken blir riktigt varma och sköna. Locket är lite krångligt, dock. Jag älskar timerfunktionen. Man kan välja 30 minuter, 60 minuter eller 90 minuter",
+   "gen-r6bq0e": "Jag älskar att använda den. Jag önskar bara att den inte tog en halvtimme att nå full värme, men förutom det är den riktigt fin om man lägger i saker en halvtimme innan man behöver dem. Vi lägger i filtar, handdukar och badrockar."
+  },
+  "dolj": {
+   "gen-jwvq5q": "personliga uppgifter och temperaturangivelse som inte stämmer med sidan"
+  }
+ },
+ "11ae34fe": {
+  "dolj": {
+   "gen-4aqn5j": "märkesjämförelse"
+  }
+ }
+}
