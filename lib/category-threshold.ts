@@ -64,6 +64,58 @@ export function categoryInMainNav(count: number): boolean {
   return t === "bedom" || t === "full";
 }
 
+// ── Säsongskategorierna (Leonard 2026-12-18) ────────────────────────────────
+//
+// Halloweendekoration låg i snitt på plats 9 i Google under hösten 2026. I
+// december hade den en vara i lager och 66 slutsålda. Räkningen här ovanför
+// tar bara med varor i lager, så sidan fick noindex och lämnade sitemapen:
+// Google ombads glömma den mitt mellan två säsonger. Juldekoration och
+// Julgranar hade gått samma väg när julvarorna tog slut. Då får sidan börja om
+// från noll några veckor före nästa topp, i stället för att gå in i säsongen
+// med sin placering kvar.
+//
+// För de här kategorierna räknas därför även slutsålda varor, i robots-taggen,
+// i sitemapen och i produktsidans brödsmula. Sidan står kvar med sin text, sina
+// frågor och rutan "Slut i lager just nu" tills varorna kommer tillbaka.
+//
+// Listan är kort med flit. En vanlig kategori vars varor tagit slut för gott
+// ska fortfarande falla ur index; det är bara en säsong som kommer tillbaka.
+//
+// ☠️ Det här håller sidan i index så länge minst en vara finns i lager. Är ALLA
+// slutsålda tar getCollections bort kategorin, och sidan svarar 307 till
+// /butik som förut. Att låta den svara 200 då kräver ett eget läge för en
+// kategori utan en enda köpbar vara: rutnätet säger i dag "Inga produkter
+// matchade dina filter", vilket vore fel att visa. Det är inte gjort.
+export const SASONGSKATEGORIER: ReadonlySet<string> = new Set([
+  "halloweendekoration",
+  "juldekoration",
+  "julgranar",
+]);
+
+/**
+ * Antalet som robots-taggen, sitemapen och brödsmulan räknar per kategori-id.
+ *
+ * Samma som countPerCategoryPage(listade) — det kategorisidan listar — utom för
+ * SASONGSKATEGORIER, där även slutsålda varor räknas. `listade` är
+ * forListings(alla), `alla` hela katalogen. Ett ställe för de tre ytorna, så
+ * att de inte kan säga olika saker om samma kategori.
+ */
+export function seoAntalPerKategori(
+  listade: ReadonlyArray<{ collectionIds?: string[] }>,
+  alla: ReadonlyArray<{ collectionIds?: string[] }>,
+  categories: ReadonlyArray<{ id: string; slug: string; parentId: string | null }>,
+): Map<string, number> {
+  const antal = countPerCategoryPage(listade, categories);
+  const sasong = categories.filter((c) => SASONGSKATEGORIER.has(c.slug));
+  if (sasong.length === 0) return antal;
+  const medSlutsalda = countPerCategoryPage(alla, categories);
+  for (const c of sasong) {
+    const n = Math.max(antal.get(c.id) || 0, medSlutsalda.get(c.id) || 0);
+    if (n > 0) antal.set(c.id, n);
+  }
+  return antal;
+}
+
 /** Antal produkter per kategori-id, räknat som kategorisidan listar dem
  *  (kategoriProdukter i lib/list-pages.ts): kategorin och dess direkta
  *  underkategorier, varje produkt en gång. Ge den forListings(produkter), samma

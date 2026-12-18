@@ -19,7 +19,7 @@ import { getProductSitemapEntries, getCollections, getProducts, getProductsFarsk
 import { saleProducts } from "./rea";
 import { getPosts } from "./blog";
 import { getProgrammaticUrls } from "./seo/programmatic";
-import { categoryInSitemap, countPerCategoryPage } from "./category-threshold";
+import { categoryInSitemap, seoAntalPerKategori } from "./category-threshold";
 
 export const SITE = "https://www.fyndplats.se";
 
@@ -123,7 +123,9 @@ export async function getSiteUrls(): Promise<SiteUrl[]> {
   // säger åt den att inte indexera. Regeln bor i lib/category-threshold.ts så
   // sitemap och robots inte kan säga olika saker. Räkningen använder samma
   // produktmängd som kategorisidan visar.
-  const catCounts = countPerCategoryPage(forListings(await getProducts()), collections);
+  // Säsongskategorierna räknar även slutsålda varor (SASONGSKATEGORIER).
+  const allaProdukter = await getProducts();
+  const catCounts = seoAntalPerKategori(forListings(allaProdukter), allaProdukter, collections);
   for (const c of collections) {
     if (!categoryInSitemap(catCounts.get(c.id) || 0)) continue;
     urls.push(entry(`/kategori/${c.slug}`, "kategori", "weekly", 0.7));

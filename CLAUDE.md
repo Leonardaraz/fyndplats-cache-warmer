@@ -4302,7 +4302,29 @@ kontroll sedan augusti, kategorilänkarna ingen.
   fäller om någon av de två kända kategorierna länkas igen.
 - ☠️ Kontrollen går en gång i veckan, så en kategori som töms på måndagen syns
   först nästa måndag. Att en tom säsongskategori ska svara 200 i stället för
-  307 är ett eget beslut som väntar på Leonard.
+  307 är ett eget beslut som väntar på Leonard. Säsongskategorierna står
+  sedan 2026-12-18 kvar i index så länge en vara finns i lager, se nästa
+  avsnitt.
+
+## Säsongskategorierna står kvar i index (Leonard 2026-12-18)
+
+Halloweendekoration låg i snitt på plats 9 i Google under hösten 2026. I
+december hade den en vara i lager och 66 slutsålda, och tröskeln i
+`lib/category-threshold.ts` räknar bara varor i lager: sidan fick noindex och
+lämnade sitemapen. Juldekoration och Julgranar hade gått samma väg efter jul.
+
+- `SASONGSKATEGORIER` (Halloweendekoration, Juldekoration, Julgranar) räknar
+  även slutsålda varor. `seoAntalPerKategori` är det enda stället som räknar,
+  och robots-taggen, sitemapen och produktsidans brödsmula läser det.
+  `lib/breadcrumb-category.test.ts` fäller om en av de tre räknar själv.
+- Listan är kort med flit. En vanlig kategori vars varor tagit slut för gott
+  ska fortfarande falla ur index. En kategori till i listan är ett beslut.
+- Avdelningen Jul & Högtider räknar som förut. Bara de tre får de slutsålda.
+- ☠️ **Inte gjort: en säsongskategori där ALLT är slutsålt.** getCollections
+  tar då bort kategorin och sidan svarar 307 till `/butik` som förut. Att låta
+  den svara 200 kräver ett eget läge på kategorisidan: rutnätet säger i dag
+  "Inga produkter matchade dina filter", och det vore fel att visa. Bloggen
+  länkar därför fortfarande till halloweenguiden, inte till kategorin.
 
 ## Dubbla titlar och metabeskrivningar syns i veckorapporten (2026-11-11)
 

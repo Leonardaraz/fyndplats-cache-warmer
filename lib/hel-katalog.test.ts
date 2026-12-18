@@ -99,7 +99,8 @@ describe("☠️ listsidorna läser katalogen genom spärren (mätt 2026-11-11: 
     const k = kod("app/kategori/[slug]/page.tsx");
     assert.equal((k.match(/\bgetHelaKatalogen\(\)/g) || []).length, 2);
     // noindex räknas ur samma lista: på reservkatalogen blev antalet noll.
-    assert.match(k, /countPerCategoryPage\(forListings\(products\), cols\)/);
+    // Säsongskategorierna räknar även de slutsålda, ur samma lista (2026-12-18).
+    assert.match(k, /seoAntalPerKategori\(forListings\(products\), products, cols\)/);
   });
 
   it("listan täcker varje sida med revalidate som bygger en produktlista ur katalogen", () => {
