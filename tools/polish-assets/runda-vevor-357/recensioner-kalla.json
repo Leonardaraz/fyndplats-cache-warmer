@@ -1,0 +1,82 @@
+{
+  "2a43a456": {
+    "productId": "2a43a456-82f4-48a2-9c3f-c2ca0d6be680",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-12w30bb",
+        "betyg": 5,
+        "datum": "2026-09-24",
+        "foton": 0,
+        "text": "This thing works VERY well. It made short work of a large area of Lilly pads roughly 40×40yds and about 300× 20yds of hydrilla. Still razor sharp!"
+      },
+      {
+        "id": "gen-l4leyq",
+        "betyg": 5,
+        "datum": "2026-08-07",
+        "foton": 0,
+        "text": "Solid quality. I got the biggest one. It’s heavy, so if you are smaller/older I’d stick to one of the smaller options."
+      },
+      {
+        "id": "gen-13jmq0a",
+        "betyg": 5,
+        "datum": "2026-07-22",
+        "foton": 0,
+        "text": "a fantastic machine! Easy to handle, needs Micro-Foam nitril with cut-resistant glowes."
+      },
+      {
+        "id": "gen-exv52w",
+        "betyg": 5,
+        "datum": "2026-06-30",
+        "foton": 0,
+        "text": "Macht was es soll, keine Beschwerden, kann ich nur empfehlen, wesentlich günstiger als vergleichsprodukte"
+      }
+    ]
+  },
+  "5efa9715": {
+    "productId": "5efa9715-d4a0-491d-a8b6-f4bee5fd7b25",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-cwwfr7",
+        "betyg": 4,
+        "datum": "2025-04-21",
+        "foton": 0,
+        "text": "La lame fonctionne sans bruit excessif. Mon atelier est déjà assez bruyant, donc cette performance silencieuse est un plus appréciable."
+      },
+      {
+        "id": "gen-1j08i67",
+        "betyg": 4,
+        "datum": "2025-02-07",
+        "foton": 0,
+        "text": "Das Schneiden dicker Holzstücke war früher eine Herausforderung, aber dieses Blatt schneidet sie mühelos durch. Es ist genau das, was ich für meine größeren Projekte brauchte."
+      }
+    ]
+  },
+  "38004297": {
+    "productId": "38004297-38a6-4bfb-96b3-417ce7df07ed",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "72da3e6a": {
+    "productId": "72da3e6a-9cd0-4018-ae9f-b6dae424c0af",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  }
+}
