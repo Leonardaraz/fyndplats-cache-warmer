@@ -82,6 +82,18 @@
     "Hem & Inredning",
     "Hem & Inredning > Hushållsapparater"
    ]
+  },
+  {
+   "kort": "61e88a96",
+   "pid": "61e88a96-dcf2-4a68-9bc4-82d7ba019fe7",
+   "bort": [
+    "Sport & Fritid > Spel & bordsspel",
+    "Sport & Fritid"
+   ],
+   "behall": [
+    "Jul & Högtider",
+    "Jul & Högtider > Kalas & Fest"
+   ]
   }
  ]
 }
