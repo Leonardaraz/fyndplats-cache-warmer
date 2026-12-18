@@ -6483,3 +6483,45 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 (vm) **Livekontroll 2026-12-18 av runda 309 till 312.** Alla fyra rundor har noll avvikelser i den publicerade texten (`livegrind`) och alt-texterna stämmer (309: 21 av 21, 310: 21 av 21, 311: 5 av 5, 312: 16 av 16). Brödsmulorna är rätta på alla sidor utom `333dcc59` (korsträningsskorna i runda 309): brödsmulan visar "Verktyg & Maskiner", eftersom skornas avsedda avdelning "Mode & Accessoarer > Skor" är dold i butiken och `kategori-bort` därför inte får ta bort importens verktygskategorier. Fråga till Leonard: ska skorna flyttas till en synlig avdelning (till exempel Sport & Fritid > Träningskläder)? Kategorirensningen av `f5c08384` (vevor-309, 2 länkar) och `790b9e12` (vevor-310, 1 länk) är körd och verifierad (1 av 1 rader vardera).
 
 **Urvalet efter runda 312.** Resten av utkastpoolen (cirka 140 st) är nästan helt tvillingar eller storleks-, färg- och förpackningssyskon till publicerade sidor, fordons- eller varumärkesdelar (Jeep, Tesla, Audi), skyddsutrustning och höjdarbetesprylar (räddningsstativ, kättingtelfrar, dykflaskor, domkrafter, brandstege), eller barngrindar som kräver EN 1930. De går via familjesammanslagningen (`vevor-sammanslagning.yml`) i stället för egen polering.
+
+(vn) **Runda vevor-313 (2026-12-18): mediaskåpet `9dceb13a`, sammanslaget (brun och vit), en publicerad sida.**
+
+**Sammanslagning.** Den vita givaren slogs in i den bruna sidan: plan 50339986119, byt 50340266869. Nytt val "Färg" med två värden.
+
+**SKU-krockar.** Inga.
+
+**Bilder.** 12 bilder på sidan (6 + 6), inga strukna. Alt-texter 12 av 12 vid livekontrollen (6 av dem bara i färgvalens data).
+
+**Recensionerna.** Två väntande recensioner med okänd artikel läses av läsaren och blockerar inget.
+
+**Skrivning.** Körning 50344335149 (torr körning 50341883615), plan-sha `52642eef...`: verifierade 1 av 1, stämplade 1, stämpelfel 0, recensioner fel 0.
+
+**Kategorier.** `kategori-bort` vevor-313, körning 50346442945: 1 länk borttagen (Möbler > TV-bänkar), 1 av 1 rader verifierade. Kvar: Möbler och Möbler > Bokhyllor.
+
+**Livekontroll 2026-12-18.** 0 avvikelser i den publicerade texten, brödsmula "Möbler", pris 799 kr.
+
+**Frågor till Leonard.** Priserna på varianterna skiljer sig och sammanslagningen rör dem inte: brun 799 kr, vit 1449 kr. Vill du ha samma pris på båda?
+
+(vo) **Runda vevor-314 (2026-12-18): tre beröringsfria blandare, tre publicerade sidor.**
+
+`899a0e69` (krom, böjd pip), `841e8fa1` (krom, hög pip) och `8e221282` (mattsvart vattenfall med täckplatta). Olika modeller, inga tvillingar mot de publicerade (jämfört på mått och pipens höjd).
+
+**Bilder.** Struket: `899a0e69` bild 5 (samma vinkel som bild 3). Övriga behöll alla sex. 17 av 17 alt-texter vid livekontrollen.
+
+**Recensionerna.** Inga att besluta: 1 väntande per artikel med okänd artikel.
+
+**Skrivning.** Körning 50344369286, plan-sha `eac6526d...`: verifierade 3 av 3, stämplade 3, stämpelfel 0, recensioner fel 0.
+
+**Kategorier.** Rena: Bygg & Renovering > Badrumsrenovering.
+
+**Livekontroll 2026-12-18.** 0 avvikelser, brödsmula "Bygg & Renovering" på alla tre, priser 1039, 759 och 779 kr.
+
+(vp) **Runda vevor-315 (2026-12-18): blomställen `aea8ab22` (600 mm) och `db31c290` (800 mm), sammanslagna.**
+
+**Sammanslagning.** Givaren `db31c290` slogs in som val "Mått": plan 50342615563, byt 50345433733 (SKU `FP-brollopsblomststall-10-800` angiven för hand, eftersom den automatiska blev för lång). Priserna rörs inte: 1249 och 1499 kr.
+
+**Bilder.** 12 bilder (6 + 6), inga strukna, fyra bildpar kvitterade (olika höjd).
+
+**Recensionerna.** 4 dolda sedan tidigare, inga att besluta.
+
+**Skrivning.** Körning 50346927616 (torr körning 50346208840), plan-sha `93dfc58b...`: verifierade 1 av 1, stämplade 1, stämpelfel 0, recensioner fel 0. Kategorier rena: Jul & Högtider > Kalas & Fest.
