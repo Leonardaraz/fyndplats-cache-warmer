@@ -1,1 +1,46 @@
-{}
+{
+ "c71b72f7": {
+  "oversatt": {},
+  "dolj": {
+   "gen-10wehub": "påstående om hållfasthet och egen användning"
+  }
+ },
+ "fba91650": {
+  "oversatt": {},
+  "dolj": {
+   "gen-1qkhbwj": "använder utländska måttenheter och berättar om egen användning",
+   "gen-vasv58": "berättar om egen verksamhet och egen användning",
+   "gen-19hbjs7": "nämner leverans och pris",
+   "gen-7ss2sv": "nämner annat märke och egen verksamhet",
+   "gen-ipdqt7": "nämner garanti och egna inköp"
+  }
+ },
+ "5b35c9e7": {
+  "oversatt": {},
+  "dolj": {
+   "gen-zhs98d": "ställer en fråga och berättar om egen beställning",
+   "gen-14erwya": "skrivet på ett annat språk än engelska",
+   "gen-w0yz94": "nämner märke och pris",
+   "gen-1jv4zbz": "nämner märke, egen utrustning och hållbarhet",
+   "gen-145k7gz": "berättar om egen användning och jämför med annan produkt"
+  }
+ },
+ "4781508e": {
+  "oversatt": {},
+  "dolj": {
+   "gen-1vx2q5v": "skrivet på ett annat språk än engelska",
+   "gen-1todsrx": "skrivet på ett annat språk än engelska",
+   "gen-1255qk4": "skrivet på ett annat språk än engelska"
+  }
+ },
+ "e7e6afc1": {
+  "oversatt": {
+   "gen-1xyebya": "Kvaliteten på plastknapparna är utmärkt men metallknapparna är ganska nedslående. Det vore bra om man kunde få bara plastknapparna."
+  },
+  "dolj": {
+   "gen-7snwdi": "Kundens egna foton",
+   "gen-98uth2": "skrivet på ett annat språk än engelska",
+   "gen-g491ck": "nämner leverans och egen verksamhet"
+  }
+ }
+}
