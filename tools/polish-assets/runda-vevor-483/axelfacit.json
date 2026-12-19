@@ -1,0 +1,37 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "231cb655": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "296ccb07": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "4bd4ac60": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "a01b82ec": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "a6a3443b": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "ab22644c": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "cd30486d": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Artikelmodellnummer : CIM-360T"
+ },
+ "f8082bfc": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Maximal flödeshastighet : 3963 GPH/15000 L/H"
+ }
+}

@@ -1,0 +1,2 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+ab22644c 4 6 stolen är vriden åt olika håll, basens ben och hjul syns i olika lägen
