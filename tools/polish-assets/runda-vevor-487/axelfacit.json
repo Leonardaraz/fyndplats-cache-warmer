@@ -1,0 +1,39 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "3fe7c32c": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Artikelmodellnummer : ORER-3T"
+ },
+ "49e23751": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "57e46a59": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Maximal flödeshastighet : 158 GPM/598 L/min"
+ },
+ "67370939": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "6bb48860": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "79a66614": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Artikelmodellnummer : HSH0.25T | Lastkapacitet : 550 lbs / 0,25 T"
+ },
+ "b103c075": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Huvudmaterial : Q235B stål"
+ },
+ "fde60202": {
+  "tyska": "",
+  "svenska": ""
+ }
+}
