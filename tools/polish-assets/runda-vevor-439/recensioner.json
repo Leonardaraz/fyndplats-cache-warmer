@@ -1,1 +1,37 @@
-{}
+{
+ "951d09aa": {
+  "oversatt": {},
+  "dolj": {
+   "gen-wrdwoo": "hållbarhetspåstående",
+   "gen-f630wu": "hållbarhetspåstående",
+   "gen-1rmj7n7": "Kundens egna foton"
+  }
+ },
+ "2cb2e85f": {
+  "oversatt": {
+   "gen-1tsg3y": "Motsvarar förväntningarna. En stenborr på tio millimeter medföljde, men pluggarna var åtta millimeter. Pluggarna passar bara i betong."
+  },
+  "dolj": {
+   "gen-12exhu": "pris- och värdeomdöme",
+   "gen-l9knas": "pris- och värdeomdöme",
+   "gen-1i8ghws": "annan produkt och butiksomnämnande"
+  }
+ },
+ "66548cc1": {
+  "oversatt": {
+   "gen-6vpr4u": "Köpte värmepumpen till min pool på arton tusen liter. Prestandan är perfekt"
+  },
+  "dolj": {}
+ },
+ "6dbf64f0": {
+  "oversatt": {},
+  "dolj": {
+   "gen-11lvsic": "pris, egen montering och effektpåstående",
+   "gen-18v06no": "beskriver en annan produkt och effektpåstående",
+   "gen-1s4mopv": "hälsopåstående och effektpåstående",
+   "gen-ctjut0": "effektpåstående och tveksam text",
+   "gen-a4pa6l": "effektpåstående och ljudpåstående",
+   "gen-9j3ec4": "prisomdöme och tveksam text"
+  }
+ }
+}
