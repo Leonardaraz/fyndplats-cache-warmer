@@ -1,0 +1,4 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+930b9a20 200 spänning 200 till 240 V på etiketten med varningstriangel på sidan, bild 5
+930b9a20 240 spänning 200 till 240 V på etiketten med varningstriangel på sidan, bild 5
