@@ -1,0 +1,111 @@
+{
+  "94fb9fc9": {
+    "productId": "94fb9fc9-79e2-41ab-9eef-981d1932a534",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "882ce9e5": {
+    "productId": "882ce9e5-786d-4f74-b991-eededd51461b",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "f5e706dc": {
+    "productId": "f5e706dc-f08c-4edb-a9a7-cfc6bbc66d36",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-1e873y1",
+        "betyg": 5,
+        "datum": "2026-10-19",
+        "foton": 0,
+        "text": "excellent produit pour soulever les batiments de ferme ou cabanon"
+      }
+    ]
+  },
+  "93ca987a": {
+    "productId": "93ca987a-63a8-4d88-8d7a-f47302541729",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-14yzx9i",
+        "betyg": 5,
+        "datum": "2026-10-28",
+        "foton": 3,
+        "text": "Le système est parfait derrière ma commode: la télé est devenue super discrète en position basse. Livraison rapide."
+      },
+      {
+        "id": "gen-lwskj4",
+        "betyg": 5,
+        "datum": "2026-10-25",
+        "foton": 1,
+        "text": "Super Produkt polecam jakość jest Extra i 2 rodzaje sterowania. Polecam"
+      }
+    ]
+  },
+  "37bc8d10": {
+    "productId": "37bc8d10-bdb8-40fc-87b6-e09d31f5c51c",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-53o50y",
+        "betyg": 4,
+        "datum": "2026-10-29",
+        "foton": 0,
+        "text": "I broke one of the original ones trying to reassemble it after cleaning so bought a couple new sets. I found it impossible to figure out the proper placement of the shims so ended up making a complete new gasket out of a cereal box. It works great now."
+      }
+    ]
+  },
+  "f2f1707b": {
+    "productId": "f2f1707b-ffd6-4beb-b7be-c2c7da4c2cc6",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": [
+      {
+        "id": "gen-1nc6y9p",
+        "betyg": 5,
+        "datum": "2026-10-11",
+        "foton": 0,
+        "text": "Article conforme a mon attente matériel prévu pour monter sur les toit excellent...."
+      },
+      {
+        "id": "gen-19au7i3",
+        "betyg": 4,
+        "datum": "2026-08-12",
+        "foton": 0,
+        "text": "Not so bad but flimsy when go up on. I stepped on lowest bar when I come down and bent but still usable. Have to pay attention when unfold not to pinch your hands because came fast not slow how it said in description this why I put only 4 stars."
+      }
+    ]
+  },
+  "1d7bf1cf": {
+    "productId": "1d7bf1cf-e7e0-41f4-b78c-2ede138faf3d",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  }
+}
