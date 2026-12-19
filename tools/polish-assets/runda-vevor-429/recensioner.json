@@ -1,1 +1,51 @@
-{}
+{
+ "636dcec0": {
+  "oversatt": {},
+  "dolj": {
+   "gen-5pvarg": "franska med personlig historia och leveransdatum",
+   "gen-pu6gj2": "personlig berättelse",
+   "gen-ye8yhm": "anger två fönster, vilket skiljer sig från sidans fyra"
+  }
+ },
+ "b5e9e065": {
+  "oversatt": {},
+  "dolj": {
+   "gen-18w4x4z": "egna svetsningar och egen användning på traktor"
+  }
+ },
+ "8bfdce0b": {
+  "oversatt": {},
+  "dolj": {
+   "gen-128malx": "nämner varumärke på batteri och annat bladval"
+  }
+ },
+ "2b108a05": {
+  "oversatt": {},
+  "dolj": {
+   "gen-jsopgi": "fråga och inte ett omdöme",
+   "gen-1tlug0s": "nämner leverans och förpackning"
+  }
+ },
+ "77c4dfca": {
+  "oversatt": {
+   "gen-1c6qbty": "Mycket bra laddare av hög kvalitet med justerbar effekt som är mycket lätt att installera och som hittills fungerar utmärkt.",
+   "gen-rf1aaq": "Precis det jag letade efter med justerbar ström. Mycket bra kvalitet och fungerar felfritt"
+  },
+  "dolj": {
+   "gen-l8y6uw": "nämner service kring beställningen",
+   "gen-1jqqc9j": "nämner leveranstid",
+   "gen-1q6ls68": "handlar om leverans och transport"
+  }
+ },
+ "d3506512": {
+  "oversatt": {
+   "gen-ziuwe3": "Jag köpte den här viktvästen för att träna effektivare. Spännet är enkelt och kan dras åt eller lossas fritt efter kroppsformen. De reflekterande märkena syns tydligt vid löpning på kvällen, så bilar som passerar ser dem lätt. Vikten är jämnt fördelad och ger utmärkt stabilitet vid styrkeövningar som knäböj och armhävningar, och västen sitter stadigt på plats i sidled. Jag har använt den i mina dagliga pass och träningsresultaten har märkbart förbättrats. Jag är mycket nöjd."
+  },
+  "dolj": {
+   "gen-twwi8e": "rekommendation till andra och hållbarhetspåstående",
+   "gen-k16gjk": "värdeomdöme och jämförelse med andra västar",
+   "gen-1tjxf3h": "hållbarhetspåstående och personlig historia",
+   "gen-18ps6je": "värdeomdöme"
+  }
+ }
+}
