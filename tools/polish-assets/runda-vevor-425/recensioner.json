@@ -1,1 +1,49 @@
-{}
+{
+ "d7699f87": {
+  "oversatt": {
+   "gen-co8gss": "Värms upp snabbt och är redo långt före morgonrusningen. Det var rätt val."
+  },
+  "dolj": {
+   "gen-19ph3gp": "värdeomdöme om köpet och personomnämnande",
+   "gen-1qjruqt": "omnämner säljaren"
+  }
+ },
+ "967e95ab": {
+  "oversatt": {},
+  "dolj": {
+   "gen-1qkwo7p": "omnämner varumärke och kundtjänst"
+  }
+ },
+ "82181efe": {
+  "oversatt": {
+   "gen-1lzt8df": "Fungerar bra och startar bra"
+  },
+  "dolj": {
+   "gen-hfx865": "oklar text",
+   "gen-6amvro": "omnämner leverans och förpackning samt egna foton"
+  }
+ },
+ "0db934e7": {
+  "oversatt": {
+   "gen-20dn0j": "Testat över helgen och tältet är riktigt stort och tyget är riktigt perfekt"
+  },
+  "dolj": {
+   "gen-163z46t": "handlar om annan produkt och retur"
+  }
+ },
+ "918de426": {
+  "oversatt": {
+   "gen-bhpwl9": "Snabb och effektiv slipning. Enkel justering förutom för små diametrar."
+  },
+  "dolj": {
+   "gen-2ac6um": "egna foton och egna jämförelser",
+   "gen-ltcpdw": "omnämner inköpsdatum, leverantör och annat diameterområde"
+  }
+ },
+ "9c29a550": {
+  "oversatt": {
+   "gen-wfcljv": "Bra maskin och mina sågblad skär som nya."
+  },
+  "dolj": {}
+ }
+}
