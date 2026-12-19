@@ -1,1 +1,31 @@
-{}
+{
+ "49f39047": {
+  "oversatt": {},
+  "dolj": {
+   "gen-1f4oveg": "egen användning med annan utrustning",
+   "gen-1y8jlgm": "jämförelse med annan utrustning och rekommendation",
+   "gen-801p1s": "skriven på svenska",
+   "gen-1r8agxg": "nämner märke och annan utrustning"
+  }
+ },
+ "cacb1c80": {
+  "oversatt": {
+   "gen-1w48tdi": "Synd att det saknas ett munstycke av god kvalitet"
+  },
+  "dolj": {
+   "gen-1oph4mj": "nämner pris"
+  }
+ },
+ "1db1535d": {
+  "oversatt": {},
+  "dolj": {
+   "gen-6p69vw": "skriven på svenska"
+  }
+ },
+ "ed11f350": {
+  "oversatt": {},
+  "dolj": {
+   "gen-1rc94dn": "nämner leverans och egen bild"
+  }
+ }
+}
