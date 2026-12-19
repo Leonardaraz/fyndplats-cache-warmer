@@ -1,1 +1,45 @@
-{}
+{
+ "9894ee36": {
+  "oversatt": {
+   "gen-gi146v": "Den tidigare kontrollen fungerade när den ville. Det här var ett rakt byte och fungerade direkt."
+  },
+  "dolj": {
+   "gen-16s286o": "nämner leverans och förpackning",
+   "gen-1efrl3h": "skriven före användning",
+   "gen-1t5ykke": "egna installationsråd om kontakttyper"
+  }
+ },
+ "1d9b36a9": {
+  "oversatt": {
+   "gen-13t1fxm": "Fungerar toppen. Kammaren hade kanske kunnat vara något djupare, men det visste jag redan när jag köpte den. Inställningen av vakuum och försegling är perfekt",
+   "gen-1p120ar": "Maskinen är toppen. Enkel att använda. Jag kan bara rekommendera den vidare."
+  },
+  "dolj": {
+   "gen-ug2saa": "nämner annan utrustning och jämför med tidigare apparat",
+   "gen-t4pj8o": "nämner leverans"
+  }
+ },
+ "6d43872d": {
+  "oversatt": {},
+  "dolj": {
+   "gen-x438tm": "nämner pris"
+  }
+ },
+ "f5293507": {
+  "oversatt": {
+   "gen-1pc50a1": "Bra liten sats. Använde den för att göra en klädlina"
+  },
+  "dolj": {
+   "gen-7xggh4": "nämner märkesnamn",
+   "gen-1sfvvut": "nämner pris och egen användning"
+  }
+ },
+ "d6e4392b": {
+  "oversatt": {},
+  "dolj": {
+   "gen-415w9f": "nämner pris, egen användning och litervolym",
+   "gen-1cp6gw7": "personlig berättelse om annan användare",
+   "gen-1kltmys": "skriven före användning"
+  }
+ }
+}
