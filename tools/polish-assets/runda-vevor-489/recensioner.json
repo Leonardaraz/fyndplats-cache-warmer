@@ -1,1 +1,22 @@
-{}
+{
+ "22582cc6": {
+  "oversatt": {},
+  "dolj": {
+   "gen-txfdtd": "Skrivet på ett annat språk än engelska"
+  }
+ },
+ "ec27c8e7": {
+  "oversatt": {},
+  "dolj": {
+   "gen-1wiclnl": "Handlar om leverans och pris",
+   "gen-4p6029": "Handlar om leverans och kundens eget misstag"
+  }
+ },
+ "c04ffab6": {
+  "oversatt": {},
+  "dolj": {
+   "gen-1hemukw": "Handlar om kundens eget användningsområde",
+   "gen-s702v0": "Handlar om kundens eget användningsområde, en annan produkt och pris"
+  }
+ }
+}
