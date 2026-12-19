@@ -1,1 +1,38 @@
-{}
+{
+ "acd5bd15": {
+  "dolj": {
+   "gen-1q1zue7": "nämner leverans och förpackning",
+   "gen-1m77rx6": "otydlig text",
+   "gen-1he1lo0": "nämner annan utrustning",
+   "gen-14rvs0z": "nämner leverans och förpackning"
+  }
+ },
+ "ab744e8a": {
+  "dolj": {
+   "gen-sqnpoi": "eget foto och annan utrustning",
+   "gen-114hd4": "nämner leverans",
+   "gen-4gxfr0": "motsäger sidans uppgifter om materialet",
+   "gen-1cj54v0": "jämför med andra märken och berättar om en försäljning"
+  }
+ },
+ "56df6a0d": {
+  "dolj": {
+   "gen-uz2xww": "nämner bilmärke",
+   "gen-tjypo8": "nämner leverans och faktura"
+  }
+ },
+ "20823b5b": {
+  "dolj": {
+   "gen-1eag9oc": "egen reparation och prisomdöme",
+   "gen-1eago8p": "nämner säljare och leverans",
+   "gen-ebphea": "prisomdöme"
+  }
+ },
+ "9734d8f4": {
+  "dolj": {
+   "gen-vthgb9": "eget foto och nämner leverans",
+   "gen-1w1cg63": "nämner leverans, skada och ersättning",
+   "gen-1tejic3": "nämner support och en annan produkt"
+  }
+ }
+}
