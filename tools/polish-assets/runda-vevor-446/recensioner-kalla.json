@@ -1,0 +1,98 @@
+{
+  "e2431b4a": {
+    "productId": "e2431b4a-c519-4098-b0bf-53da9cd47481",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": [
+      {
+        "id": "gen-1axlzi5",
+        "betyg": 5,
+        "datum": "2026-10-10",
+        "foton": 0,
+        "text": "Better then expected. Perfect size for a lunch cooler. It will fit tall 1L water bottles laying down. And most any other item you would need for one day. Keeps ice for 48 hours surprisingly"
+      }
+    ]
+  },
+  "40110f6f": {
+    "productId": "40110f6f-97bf-49b0-8a75-fdfa0b90ba82",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 5,
+    "attBesluta": []
+  },
+  "49b4e327": {
+    "productId": "49b4e327-82a0-43f3-8faf-9596916ea996",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "f94f318b": {
+    "productId": "f94f318b-f4ae-4253-a998-6b320cc185c4",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "fc678f20": {
+    "productId": "fc678f20-8fcd-4db7-9512-4ed631ff9a89",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-107tvwo",
+        "betyg": 5,
+        "datum": "2026-10-28",
+        "foton": 0,
+        "text": "Einfach in der Handhabung"
+      }
+    ]
+  },
+  "b564e73d": {
+    "productId": "b564e73d-b624-4c33-86a6-71691dad9655",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "53838f33": {
+    "productId": "53838f33-649c-40ac-ac7b-207d363cfe48",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "fa1d6c11": {
+    "productId": "fa1d6c11-e1a4-4cc2-9416-0b1a649a2cdb",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": [
+      {
+        "id": "gen-nh41zu",
+        "betyg": 4,
+        "datum": "2026-09-09",
+        "foton": 0,
+        "text": "Perche alu + brosse très pratiques pour nettoyage panneaux solaires à 7m."
+      }
+    ]
+  }
+}
