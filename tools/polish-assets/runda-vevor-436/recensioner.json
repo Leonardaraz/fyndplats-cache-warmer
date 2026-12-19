@@ -1,1 +1,60 @@
-{}
+{
+ "297533ef": {
+  "oversatt": {},
+  "dolj": {
+   "gen-zwkwqh": "Recensionen innehåller en fråga",
+   "gen-1ru7249": "Recensionen innehåller en personlig berättelse",
+   "gen-1y6ewp8": "Recensionen har ett eget foto"
+  }
+ },
+ "1c23e395": {
+  "oversatt": {
+   "gen-1uyydap": "Produkten har bra kvalitet, men trappan kan bara monteras med andra verktyg än de som följer med köpet. Det är den stora nackdelen med köpet.",
+   "gen-u6enpm": "Utmärkt produkt. Lätt att sätta ihop och mycket lätt att använda. Den underlättar verkligen när man ska ta sig i och ur badtunnan",
+   "gen-shb0o9": "Jag kan rekommendera den och är nöjd, men själva montaget var något svårt och skruvarna gick trögt att dra åt."
+  },
+  "dolj": {
+   "gen-qn8vkn": "Recensionen påstår något som strider mot sidan",
+   "gen-1c9hybi": "Recensionen nämner pris",
+   "gen-4trgwu": "Recensionen nämner pris och värde",
+   "gen-1ehpxyb": "Recensionen innehåller ett hållbarhetspåstående"
+  }
+ },
+ "598d8ba3": {
+  "oversatt": {
+   "gen-8h0upv": "Fungerar som det ska för en så här liten maskin, gasflaska har jag ännu att skaffa"
+  },
+  "dolj": {
+   "gen-11pccm1": "Recensionen är på svenska från början",
+   "gen-42plru": "Recensionen nämner varumärket"
+  }
+ },
+ "e6bc7a18": {
+  "oversatt": {},
+  "dolj": {
+   "gen-1c62o3a": "Recensionen beskriver ett eget användningsfall med fel koppling",
+   "gen-9qoale": "Recensionen nämner leverans och annan användning"
+  }
+ },
+ "0596d330": {
+  "oversatt": {},
+  "dolj": {
+   "gen-b8luzt": "Recensionen nämner leverans"
+  }
+ },
+ "05891765": {
+  "oversatt": {
+   "gen-ayphop": "Nyss monterad på min nya båt. Det är lättare att få båten rätt på trailern, och även när vågorna slår mot båten ligger den kvar mellan guiderna"
+  },
+  "dolj": {
+   "gen-1xtbore": "Recensionen nämner pris",
+   "gen-16dftnu": "Recensionen innehåller ett hållbarhetspåstående"
+  }
+ },
+ "a64aaf80": {
+  "oversatt": {},
+  "dolj": {
+   "gen-p8336q": "Recensionen nämner varumärket och andra produkter"
+  }
+ }
+}
