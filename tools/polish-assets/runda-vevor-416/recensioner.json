@@ -1,1 +1,29 @@
-{}
+{
+ "854c3ff5": {
+  "oversatt": {
+   "gen-1rphf1l": "Jag köpte den för att flytta min släpvagn och den fungerar utmärkt",
+   "gen-12vh8pj": "Släpvagnsflyttaren är ett kvalitetsverktyg. Jag har flyttat tre tunga släpvagnar på grus. Jag skulle köpa verktyget igen.",
+   "gen-16jzibg": "Jag har använt den för att flytta båtar och små husvagnar. Fungerar utmärkt."
+  },
+  "dolj": {
+   "gen-1g6mt5c": "leveransomdöme",
+   "gen-1km86a3": "leverans och egen lösning vid montering",
+   "gen-16h8a3r": "leverans och egna foton",
+   "gen-18rp6ob": "motsäger sidans lastgräns"
+  }
+ },
+ "b089256d": {
+  "oversatt": {},
+  "dolj": {
+   "gen-1qqyzkf": "märkesjämförelse, leverans och värdeomdöme",
+   "gen-174vgn": "användning med annan utrustning"
+  }
+ },
+ "53381e90": {
+  "oversatt": {},
+  "dolj": {
+   "gen-1f7qn6g": "leveransomdöme",
+   "gen-1h4tmvf": "energiförbrukning och annan produkttyp"
+  }
+ }
+}
