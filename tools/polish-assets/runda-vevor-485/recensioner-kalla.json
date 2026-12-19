@@ -1,0 +1,142 @@
+{
+  "81601d6f": {
+    "productId": "81601d6f-d465-4431-8555-70fc3db5528b",
+    "synliga": 0,
+    "dolda": 7,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "36b6cb6f": {
+    "productId": "36b6cb6f-ab43-49f5-9d68-a1be63911bf8",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-h5l3yf",
+        "betyg": 5,
+        "datum": "2026-10-10",
+        "foton": 0,
+        "text": "A ház körüli munkákra tökéletes. Erős motor, Gyors adaptercsere, Hosszú üzemidő, Jó variálhatóság. Mindent meg lehet vele oldani."
+      }
+    ]
+  },
+  "23e3e30a": {
+    "productId": "23e3e30a-b848-44db-b6bf-269a70388847",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 1,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-1shwf8g",
+        "betyg": 5,
+        "datum": "2026-08-23",
+        "foton": 1,
+        "text": "my dog loves this. purchased it in June 2026, took it on a 160mile 4 night camping trip with my Pomeranian. Worked perfectly"
+      }
+    ]
+  },
+  "a517cc9e": {
+    "productId": "a517cc9e-25ac-4bb5-a854-e5578bb8cf35",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-10s9ker",
+        "betyg": 5,
+        "datum": "2026-10-15",
+        "foton": 0,
+        "text": "Perfect for my DIY truck bed box. The package was a little beat upon delivery, but everything was still in the package and contents were fine."
+      },
+      {
+        "id": "gen-te4urz",
+        "betyg": 5,
+        "datum": "2026-09-30",
+        "foton": 0,
+        "text": "Je cherchais des glissières xxl et solides( longueur 1321) J’ai trouvé mon bonheur cher VIVOR. Large choix avec une très belle qualité."
+      }
+    ]
+  },
+  "851088d6": {
+    "productId": "851088d6-bb02-4b10-84f3-4af4d05a4cf8",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "8ea64242": {
+    "productId": "8ea64242-9dbd-4044-9e8b-408de5dfdaa8",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-16asrcj",
+        "betyg": 5,
+        "datum": "2026-10-30",
+        "foton": 0,
+        "text": "Works very well, I've used it on three different occasions and I like what I got. Good purchase came fast. I should get lots of use out of it. Thank you"
+      },
+      {
+        "id": "gen-ji56yj",
+        "betyg": 5,
+        "datum": "2026-09-22",
+        "foton": 0,
+        "text": "Har bara testat lite ännu men levde mer än väl upp till mina förväntningar. Enkel att hantera och fungerade smidigt med min Pixel 8 pro."
+      },
+      {
+        "id": "gen-1r2n23j",
+        "betyg": 4,
+        "datum": "2026-10-24",
+        "foton": 0,
+        "text": "Funktioniert so wie beschrieben. Vielseitig einsetzbar"
+      },
+      {
+        "id": "gen-1ji5ua6",
+        "betyg": 4,
+        "datum": "2026-08-09",
+        "foton": 0,
+        "text": "bien mais pas dans des comble mal éclairer. facile à utillise"
+      }
+    ]
+  },
+  "03957079": {
+    "productId": "03957079-cf87-4835-9569-749c2d1fd53e",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 5,
+    "attBesluta": []
+  },
+  "99b6a67a": {
+    "productId": "99b6a67a-bd59-4fc5-bf4f-3ff3d4d0e578",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-8i36f1",
+        "betyg": 5,
+        "datum": "2026-09-23",
+        "foton": 0,
+        "text": "Bardzo dobrze wykonana bramka, spełnia swoje zadanie w 100%. Polecam"
+      }
+    ]
+  }
+}
