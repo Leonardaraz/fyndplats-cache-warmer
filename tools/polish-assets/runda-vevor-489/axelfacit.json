@@ -1,0 +1,38 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "22582cc6": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Artikelmodellnummer : H7C"
+ },
+ "260c80b8": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "475c15b3": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Årlig färgvolym : 100000L"
+ },
+ "a6062b57": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "c04ffab6": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "d2d93fe0": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "ec27c8e7": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Huvudmaterial : Högkolstål 82B + gjuten aluminium ADC12"
+ },
+ "f75050e3": {
+  "tyska": "",
+  "svenska": ""
+ }
+}
