@@ -1,0 +1,98 @@
+{
+  "318caf00": {
+    "productId": "318caf00-44cd-457c-a97d-a2ed63a96b41",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "9942adfa": {
+    "productId": "9942adfa-5555-40bf-8ed7-63d419135fe9",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "2a1616c7": {
+    "productId": "2a1616c7-9e1d-480d-8263-651ea9fa5439",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "c559fd4c": {
+    "productId": "c559fd4c-a58a-4246-be20-81b6f2d9b8c8",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-1d2dzt6",
+        "betyg": 4,
+        "datum": "2026-09-29",
+        "foton": 0,
+        "text": "There are better competitors for a similar price point, but it does the job"
+      }
+    ]
+  },
+  "9e69693a": {
+    "productId": "9e69693a-21f6-451a-8a0c-49741757d6da",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "c6c1cc3d": {
+    "productId": "c6c1cc3d-1f32-4206-86fb-681ee3cdcac9",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-1ubwns7",
+        "betyg": 5,
+        "datum": "2026-10-26",
+        "foton": 0,
+        "text": "Great price, great product! Works perfect in my truck!!!"
+      }
+    ]
+  },
+  "26431578": {
+    "productId": "26431578-266d-4e85-9fd6-1c7abee0ac5c",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": [
+      {
+        "id": "gen-vxt66a",
+        "betyg": 5,
+        "datum": "2026-10-13",
+        "foton": 1,
+        "text": "Odotukset, hyvä kopi0. Tulos, parempi. Yllättävän jämäkkä, käyttöohjeita juuri niin paljon kuin laillisesti tarpeen, eli ei mitään havainnekuvia juurikaan. Kokeile ja kohella, perusmies muutenkin nakkaa ne ohjekirjat mäkeen. Hyvä vääntö, en ole saanut sahaa vielä kyykkäämään. Leikatessani vääntyneitä ohutseinäisiä 8-mallisia varastohyllyjen palkkeja poikki terä jumitti pari kertaa palkin nipustäessä terän. Pieni palkin uudelleen asemointi ja terän sai liikkeelle vaikka vähän kiinni olikin. Tähän mennessä olen käyttänyt nopeutta 2, noin. Riittävän hidas paksummallekin ettei ala tuottaa lämpöä leikkuukohdassa. Mukana tullut terä edelleen käytössä ja syö hyvin. Biltemasta löytyi vaihtoterää, millin pidemmäksi speksattu kuin tämän koneen mukana tuleva, muuten samat mitat. Kyseistä laitetta näkyi muualla myös pöytään kiinnitettävänä, kaapparisirkkeli-tyylisenä. Tässäkin on rungossa ruuvinreiät valmiina kyseiselle kiinnitykselle. Myös pystymallin pöytäadapteri kiinnostaa, että voisi käyttää normaalin vannesahan tapaan pystyssä tätä, en ole vielä ehtinyt etsimään. Ostin ilman akkuja, käytän M'kitan 18v akkuja ihan sujuvasti ilman adapteria. Einhellin saha täysin samankaltainen kuin tämä."
+      }
+    ]
+  },
+  "e4bc8123": {
+    "productId": "e4bc8123-fb16-479b-ad27-f92ca1adb7fe",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
