@@ -1,0 +1,38 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "455ab3f8": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "7086b9cb": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "a5317617": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "b489ff5e": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Effektiv destillation: 900W vattendestillatorn arbetar med en hastighet som överstiger 0,34 GAL/1,3 L per timme. Vattendestillatorn kan destillera totalt 8,16 GAL/31,2 L varje dag. | Destillatörens kapacitet : 6 L"
+ },
+ "c5697c93": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "d0ac709a": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Material: 316L + Koppar | Material: 316L + Koppar | Material : 316L + Koppar"
+ },
+ "daf7c62f": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Artikelnummer : B3336"
+ },
+ "ecea9a27": {
+  "tyska": "",
+  "svenska": ""
+ }
+}
