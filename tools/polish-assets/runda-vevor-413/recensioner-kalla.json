@@ -1,0 +1,126 @@
+{
+  "91c26f1e": {
+    "productId": "91c26f1e-b649-4348-ad3f-f83b073bd44a",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 7,
+    "attBesluta": []
+  },
+  "f39248e1": {
+    "productId": "f39248e1-af24-4661-8d94-4771729d4537",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "afd3d386": {
+    "productId": "afd3d386-5308-46e3-9e29-df7aac988171",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "21aa123a": {
+    "productId": "21aa123a-a5ee-4077-847d-f4eea8c0edd5",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 6,
+    "attBesluta": []
+  },
+  "5ed57dc0": {
+    "productId": "5ed57dc0-7e9b-410e-81a8-d9ae7a6d0e7d",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-1lec80u",
+        "betyg": 5,
+        "datum": "2026-07-30",
+        "foton": 0,
+        "text": "MUCHA POTENCIA SE SUCCION, VALE LA PENA, SIN DUDA ALGUNA"
+      },
+      {
+        "id": "gen-1mdv3j",
+        "betyg": 5,
+        "datum": "2026-07-15",
+        "foton": 0,
+        "text": "I have not used it yet but it's good quality and can't see any problems with it as long as you have a big enough compressor"
+      },
+      {
+        "id": "gen-3etv9f",
+        "betyg": 5,
+        "datum": "2026-03-03",
+        "foton": 1,
+        "text": "una pasada por precio y calidad probado con agua y funciona de paravilla un 10 por vevor"
+      }
+    ]
+  },
+  "b2ce5f1c": {
+    "productId": "b2ce5f1c-0208-4db8-9578-98d0f63696da",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1gqnn2u",
+        "betyg": 5,
+        "datum": "2026-10-26",
+        "foton": 0,
+        "text": "Au top!! Qualitatif, branchement entrée-sortie avec les bons embouts, et surtout le tuyau ne s'enroule pas sur lui-même et reste bien droit."
+      },
+      {
+        "id": "gen-kc0t68",
+        "betyg": 5,
+        "datum": "2026-07-23",
+        "foton": 2,
+        "text": "Très satisfait de cet enrouleur de tuyau d’air comprimé VEVOR de 30 m. L’installation est simple et rapide, et la qualité de fabrication est vraiment au rendez-vous. Le tuyau est pratique à utiliser et l’enrouleur fonctionne parfaitement. Un très bon produit que je recommande sans hésitation!"
+      }
+    ]
+  },
+  "2bb32072": {
+    "productId": "2bb32072-9f2f-47d3-94c0-175df61f6d2b",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "ab0efae9": {
+    "productId": "ab0efae9-941e-4537-8f04-0b023e243d6c",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1rqqwg1",
+        "betyg": 5,
+        "datum": "2026-10-29",
+        "foton": 0,
+        "text": "Moteur très facile à poser et très facile à programmer, très silencieux.. très bon produit"
+      },
+      {
+        "id": "gen-sdjpxe",
+        "betyg": 4,
+        "datum": "2026-07-27",
+        "foton": 0,
+        "text": "J'ai pris ce modèle en remplacement d'un autre modèle qui a pris l'eau. Je suis satisfait de l'installation qui a été facile grâce à l'aide de l'IA et l'utilisation est OK. Aucun problème depuis son installation, il y a plusieurs mois."
+      }
+    ]
+  }
+}
