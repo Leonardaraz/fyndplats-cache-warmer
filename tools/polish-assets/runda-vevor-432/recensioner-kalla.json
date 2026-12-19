@@ -1,0 +1,104 @@
+{
+  "58274449": {
+    "productId": "58274449-d31e-4368-8b88-edcb1f071e43",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "5acdb2d4": {
+    "productId": "5acdb2d4-1264-4331-a55a-6bbd007330c5",
+    "synliga": 0,
+    "dolda": 7,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-ga44s4",
+        "betyg": 5,
+        "datum": "2026-09-28",
+        "foton": 2,
+        "text": "Livraison rapide, rapport qualité prix imbattable pour un thermique, facile d installation et de mise en service"
+      }
+    ]
+  },
+  "b16c1ce7": {
+    "productId": "b16c1ce7-00c0-42a2-bc65-fd65f87cfc34",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "9983b0bb": {
+    "productId": "9983b0bb-cd53-4418-b00d-562838fc48fd",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "46971a08": {
+    "productId": "46971a08-9748-4cbc-b02a-504bad20922c",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-1xv8utl",
+        "betyg": 5,
+        "datum": "2026-10-28",
+        "foton": 0,
+        "text": "Arrivo nei tempi previsti e ciò che mi aspettavo buona qualità"
+      },
+      {
+        "id": "gen-6jbwfn",
+        "betyg": 5,
+        "datum": "2026-09-22",
+        "foton": 1,
+        "text": "Tutto perfetto grazie mille funziona alla grande per il mio laboratorio va bene grazie ancora"
+      },
+      {
+        "id": "gen-7cwvhd",
+        "betyg": 5,
+        "datum": "2026-09-09",
+        "foton": 1,
+        "text": "A gép az jól működik. Csak azt nem értem miért nem árulnak hozzá ravaló ékszíjat."
+      }
+    ]
+  },
+  "d79baa4a": {
+    "productId": "d79baa4a-3237-4486-ae99-f8286fac1bac",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "dfed547b": {
+    "productId": "dfed547b-3c20-4ed2-81e4-0f92ad96c4be",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "e2e2b9c2": {
+    "productId": "e2e2b9c2-cf04-48f4-ba24-5bb9862e3839",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  }
+}
