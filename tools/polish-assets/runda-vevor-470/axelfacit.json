@@ -1,0 +1,38 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "03b7babd": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Totalstorlek: 86,2 x 8,2 x 21,1 cm (B x D x H) | Totalstorlek: 86,2 x 8,2 x 21,1 cm (B x D x H) | Totalstorlek : 86,2 x 8,2 x 21,1 cm (B x D x H)"
+ },
+ "382b35d8": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "3f328a3d": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Huvudmaterial : Q235B stål"
+ },
+ "82662a9c": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "ae217520": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "c236c0c4": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "c4f11309": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "f1439c38": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Artikelmodellnummer : L10ft*B10ft | Storlek : L10xB10 fot"
+ }
+}
