@@ -1,0 +1,80 @@
+{
+  "8664fde2": {
+    "productId": "8664fde2-638d-4040-ac0f-caf43e2522a1",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "a3804099": {
+    "productId": "a3804099-aa85-43af-952d-20f405928efa",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-zobkn7",
+        "betyg": 4,
+        "datum": "2026-07-19",
+        "foton": 0,
+        "text": "Livraison rapide. Installation simple, dommage que la notice jointe au colis soit uniquement en anglais, j'ai récupéré la version française sur votre site internet."
+      }
+    ]
+  },
+  "2c40d7ff": {
+    "productId": "2c40d7ff-3b29-434e-9f6a-6feef44ae135",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-18w13g5",
+        "betyg": 4,
+        "datum": "2025-05-22",
+        "foton": 0,
+        "text": "good product nice stiching and bag but it sheds lots of fiberglass shards which are itchy, handle with gloves and avoid getting it on your clothes"
+      }
+    ]
+  },
+  "a17b62ea": {
+    "productId": "a17b62ea-caa6-431b-ba93-d52f20464a08",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-ab792k",
+        "betyg": 5,
+        "datum": "2026-08-29",
+        "foton": 1,
+        "text": "Très bon produit de qualité, je recommande le produit. Très bon service"
+      }
+    ]
+  },
+  "70feccd2": {
+    "productId": "70feccd2-37dc-4eb6-aac4-8e280d9689de",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "484c85ff": {
+    "productId": "484c85ff-188d-43e7-bf36-90aef528acf7",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
