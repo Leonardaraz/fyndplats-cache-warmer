@@ -1,0 +1,39 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "0176f90e": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Artikelmodellnummer : M1B-LS-3301"
+ },
+ "1adf9a48": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Artikelmodellnummer : EP-90L | Kapacitet : 95 QT / 90L"
+ },
+ "1bbd00d2": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "23e67e67": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "2a120763": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Kammarstorlek : 550 x 330 x 295 mm /21,7\" x 13\" x 11,6\", 49,2L"
+ },
+ "9e53c0ae": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "a561d22a": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "dc9516d0": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Huvudmaterial : 6061-T5 aluminium, gummi, PA66"
+ }
+}
