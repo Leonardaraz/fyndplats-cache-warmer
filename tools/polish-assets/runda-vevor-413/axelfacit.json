@@ -1,0 +1,38 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "21aa123a": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "2bb32072": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "5ed57dc0": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Bromsvätskeutdragare : 3L | Påfyllningsflaska : 1L"
+ },
+ "91c26f1e": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: För 15T-fordon: Denna elektriska domkraft är konstruerad för hydraulisk lyftning av enskilda däck på fordon upp till 15T, vilket gör den enkel att nå för bilar, SUV:ar med mera. Obs: Domkraften måste användas på en plan yta och placeras vertikalt i förhållande till ditt fordon. | Lastkapacitet : 15 T"
+ },
+ "ab0efae9": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "afd3d386": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "b2ce5f1c": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Artikelmodellnummer : NWA-L30"
+ },
+ "f39248e1": {
+  "tyska": "",
+  "svenska": ""
+ }
+}
