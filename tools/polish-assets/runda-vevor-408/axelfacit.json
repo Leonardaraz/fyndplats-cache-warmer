@@ -1,0 +1,38 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "1d13d648": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Artikelmodellnummer : AK-H50"
+ },
+ "24d3e45b": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Maxkapacitet : 30T"
+ },
+ "2db7f585": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "8f8d02bb": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "b970c1db": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "bc7dbf56": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "e7d337de": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "eb31d9d4": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Artikelmodellnummer : L01C-3-42"
+ }
+}
