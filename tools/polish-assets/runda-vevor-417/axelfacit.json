@@ -1,0 +1,34 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "15713646": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "38996c65": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "56e60acd": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Bärande kapacitet : 3306 lbs / 1,5T"
+ },
+ "b4e45531": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "d0ca4d89": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "ef4443cd": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Intelligent styrning: Migsvetsen använder avancerad synergisk styrteknik som automatiskt justerar strömmen och trådmatningshastigheten baserat på trådtjocklek och spänning. Den erbjuder både 2T- och 4T-lägen, vilket säkerställer mångsidig drift för att möta olika svetsbehov."
+ },
+ "fc3e5739": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Vattenflödeshastighet : 3-4 GPM / 11,4-15,1 L / min"
+ }
+}
