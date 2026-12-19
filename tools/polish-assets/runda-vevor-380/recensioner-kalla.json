@@ -1,0 +1,104 @@
+{
+  "7eae5a3e": {
+    "productId": "7eae5a3e-56a3-46e5-9ff0-194f175a875a",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1io5pjl",
+        "betyg": 5,
+        "datum": "2026-09-10",
+        "foton": 0,
+        "text": "Excellént appareil avec sa telecommande sans fil super pratique. Je suis 100% satisfait de mon achat. Prix très correct."
+      },
+      {
+        "id": "gen-11kp5xh",
+        "betyg": 5,
+        "datum": "2026-09-05",
+        "foton": 0,
+        "text": "Très bon outil, parfait avec sa télécommande sans fil. Ça facilite la vie."
+      }
+    ]
+  },
+  "c5a907f2": {
+    "productId": "c5a907f2-6deb-4da4-8e94-2d8bec77d920",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "84d6ee3b": {
+    "productId": "84d6ee3b-17e0-43ff-b6f3-a7e1af2d0115",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-mhvnoo",
+        "betyg": 5,
+        "datum": "2026-10-14",
+        "foton": 0,
+        "text": "Perfecto estaba cómo nueva ya he cazado 2 gatos 👍"
+      },
+      {
+        "id": "gen-zfo04r",
+        "betyg": 5,
+        "datum": "2026-10-08",
+        "foton": 0,
+        "text": "I bought this trap to catch my escapee rabbits it worked perfectly and I had him caught within 20 minutes with no issues"
+      },
+      {
+        "id": "gen-1e0txrb",
+        "betyg": 5,
+        "datum": "2026-10-01",
+        "foton": 0,
+        "text": "Foarte buna. Chiar in prima seara am prins pisica vecinului!"
+      },
+      {
+        "id": "gen-w3q6u0",
+        "betyg": 4,
+        "datum": "2026-10-07",
+        "foton": 0,
+        "text": "J'ai dû apporter un petit changement au niveau de la sensibilité du mécanisme, et depuis lors le piège fonctionne sans soucis."
+      },
+      {
+        "id": "gen-1h1ecu2",
+        "betyg": 4,
+        "datum": "2026-10-01",
+        "foton": 0,
+        "text": "Le produit est efficace, un peu long à monter mais répond aux attentes. Rapport qualité prix correct."
+      }
+    ]
+  },
+  "ab3c6faf": {
+    "productId": "ab3c6faf-6a38-44cd-a084-9075db2697d7",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-onbveh",
+        "betyg": 5,
+        "datum": "2026-09-30",
+        "foton": 0,
+        "text": "Buena lijadora, potente y ligera de manejar. Tiene el controlador con rejilla de ventilacion para evitar sobrecalentamiento. Recomiendo usar protector de plato para una mayor duracion"
+      },
+      {
+        "id": "gen-mmfk0e",
+        "betyg": 5,
+        "datum": "2026-08-31",
+        "foton": 0,
+        "text": "Den er absolut fin perfekt til det jeg skal bruge den til, mellem slibning at special biler den har været på prøve hele dagen dags dato den har bestået testen!!"
+      }
+    ]
+  }
+}
