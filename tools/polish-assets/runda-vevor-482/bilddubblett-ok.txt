@@ -1,0 +1,3 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+e687882a 1 6 spegelvänd vy, pianot syns från vänster respektive höger sida
+e687882a 3 4 spegelvänd vy, pianot syns snett från motsatta sidor
