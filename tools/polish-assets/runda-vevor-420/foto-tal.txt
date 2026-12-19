@@ -1,0 +1,5 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+1e7424b5 220 spänning 220 till 230 V, 50 Hz på märkplåten, bild 4
+1e7424b5 230 spänning 220 till 230 V, 50 Hz på märkplåten, bild 4
+1e7424b5 50 frekvens 50 Hz på märkplåten, bild 4
