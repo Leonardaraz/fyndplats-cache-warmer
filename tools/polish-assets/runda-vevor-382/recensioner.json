@@ -1,1 +1,32 @@
-{}
+{
+ "377424f9": {
+  "oversatt": {
+   "gen-9wa9ce": "Superbra, den gör det den ska. Jag missade dock hur stor den var, men det var ju mitt eget fel",
+   "gen-1yxise1": "Jag är nöjd, den fungerar som den ska och sparar massor av tid. Den enda nackdelen är att rengöringen är krånglig om man väntar för länge och saknar en tvättho."
+  },
+  "dolj": {}
+ },
+ "594c89bc": {
+  "oversatt": {
+   "gen-7gspnq": "Mycket tyst och håller sig sval även efter många timmar"
+  },
+  "dolj": {
+   "gen-jspnh0": "Recensionen nämner pris",
+   "gen-sff4ho": "Recensionen beskriver en användning som sidan inte gäller",
+   "gen-f1i18r": "Recensionen motsäger sidans fakta om luftflödet"
+  }
+ },
+ "d172b3ab": {
+  "oversatt": {
+   "gen-8u098h": "Stämmer med beskrivningen och fungerar bra för mig.",
+   "gen-196liyh": "Utmärkt produkt. Används för att reglera trefasmotorer på 220 V från enfas.",
+   "gen-ypcp5v": "Fungerar perfekt för att driva en trefaskompressor på 1,5 hk.",
+   "gen-1aajuy2": "Enkel apparat som gör vad den ska. Jag använder den för att reglera ett utsugningssystem på 1,5 kW. Standardparametrarna är väl valda från fabrik, man slår på den och den börjar rotera. Mellankabeln till displayen är mycket kort och räcker inte till fronten av mitt monteringsutrymme."
+  },
+  "dolj": {
+   "gen-84pw5": "Recensionen nämner leverans",
+   "gen-18l66cf": "Recensionen nämner support och en annan spänning",
+   "gen-5ijgkx": "Recensionen beskriver en användning som sidan inte gäller"
+  }
+ }
+}
