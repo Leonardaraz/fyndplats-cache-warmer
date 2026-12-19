@@ -1,0 +1,127 @@
+{
+  "ed90bef9": {
+    "productId": "ed90bef9-74a3-448c-8c03-80d2dfe045d9",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "25374744": {
+    "productId": "25374744-0ede-41d7-8880-208db7e2e60a",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-av7d6e",
+        "betyg": 5,
+        "datum": "2026-10-19",
+        "foton": 1,
+        "text": "Kupiony do molawania duzej hali. Maszyna sprawdziła sie bardzo dobrze"
+      }
+    ]
+  },
+  "6babedad": {
+    "productId": "6babedad-3768-4666-bae4-482c9b821d54",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1twc44v",
+        "betyg": 5,
+        "datum": "2026-09-22",
+        "foton": 0,
+        "text": "A falta de probar, la máquina tiene buena pinta. Y el envío perfecto, en una semana estaba en mi casa"
+      }
+    ]
+  },
+  "2c123477": {
+    "productId": "2c123477-cb01-490f-85e2-68fc15527990",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-qy9izc",
+        "betyg": 5,
+        "datum": "2026-09-03",
+        "foton": 0,
+        "text": "Quick delivery. Quality product and great value for money. Highly recommend."
+      },
+      {
+        "id": "gen-159rpni",
+        "betyg": 4,
+        "datum": "2024-10-02",
+        "foton": 0,
+        "text": "Great Bracket worked and looks great. Only problem was anchor bolts. Were some oddball size not SAE or metric and could not find concrete bit to match size and the bolts were too long and nuts very sloppy on threads and was worried they would strip out so I bought some US made anchor bolts."
+      }
+    ]
+  },
+  "60035ea9": {
+    "productId": "60035ea9-ec7c-4cef-92ed-f00582896818",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "5b53fb49": {
+    "productId": "5b53fb49-bbd0-4ebd-8f29-6168723384d4",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-106rowq",
+        "betyg": 5,
+        "datum": "2026-05-05",
+        "foton": 0,
+        "text": "Habe genau das erhalten was ich erwartet habe. Passt und sieht cool aus auf Dodge RAM"
+      },
+      {
+        "id": "gen-1n5rpco",
+        "betyg": 4,
+        "datum": "2025-08-05",
+        "foton": 0,
+        "text": "I placed this on the back of my wife's 4Runner and it works quite well. Does seem to get little rusts spots so may need to coat it."
+      },
+      {
+        "id": "gen-1d38u5q",
+        "betyg": 4,
+        "datum": "2025-04-15",
+        "foton": 0,
+        "text": "The hitch step is quite robust and built to last. However, I've misplaced the lock key—might there still be a way to order a replacement for the same key?"
+      }
+    ]
+  },
+  "80e5fae7": {
+    "productId": "80e5fae7-4ea4-4e9c-a706-28275192f8f1",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "7658736f": {
+    "productId": "7658736f-2ae5-4575-8ded-4f8ac52abe6f",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  }
+}
