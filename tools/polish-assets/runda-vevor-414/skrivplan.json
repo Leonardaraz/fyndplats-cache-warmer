@@ -1,0 +1,333 @@
+{
+ "runda": "runda-vevor-414",
+ "produkter": [
+  {
+   "kort": "9a83781c",
+   "pid": "9a83781c-9d42-4b76-b97e-92b6ca0ad04c",
+   "namn": "Inline-kanalfläkt 203 mm med EC-motor, 1372 kubikmeter per timme, PWM och app",
+   "slug": "kanalflakt-203-mm-ec-motor-pwm-app",
+   "html": "<p>Den här inbyggda kanalfläkten på 203 mm har en EC-motor i ren koppar och levererar 1372 kubikmeter per timme. Den har 10 hastigheter och styrs med en PWM-kontroller och en smartphone-app.</p>\n\n<h2>Kraftigt luftflöde</h2>\n<p>Fläkten ger ett luftflöde på 1372 kubikmeter per timme, vilket motsvarar 807 CFM, och ett lufttryck på 660 Pa vid 3200 varv per minut. Den passar ventilation av odlingstält, rum med elektronisk utrustning och källare.</p>\n\n<h2>Smart styrning</h2>\n<p>PWM-kontrollern och smartphone-appen ger 4 automatiska lägen och hastighetsnivåer från 0 till 10. Du övervakar och justerar temperatur och luftfuktighet i appen.</p>\n\n<h2>Tyst gång med EC-motor</h2>\n<p>Ljudnivån är så låg som 29,2 dB på låg hastighet och varierar med hastigheten. Den energieffektiva EC-motorn i ren koppar begränsar värmeutvecklingen vid längre drift.</p>\n\n<h2>Lätt skal och väggfäste</h2>\n<p>Det lätta, robusta PP-skalet har ett väggfäste i botten, så fläkten monteras genom att borra hål på önskad plats. Fläkten väger 3,3 kg och mäter 30 x 24 x 23 cm.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Kanalfläkt 203 mm med EC-motor i koppar</p></li>\n<li><p>Luftflöde 1372 kubikmeter per timme</p></li>\n<li><p>PWM-kontroller och smartphone-app</p></li>\n<li><p>10 hastigheter och 4 automatiska lägen</p></li>\n<li><p>Ljudnivå från 29,2 dB</p></li>\n<li><p>Lätt PP-skal med väggfäste</p></li>\n<li><p>Nettovikt 3,3 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Typ:</span> Inbyggd kanalfläkt</p></li>\n<li><p><span style=\"font-weight: 700\">Anslutning:</span> 203 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Motor:</span> EC-motor i ren koppar</p></li>\n<li><p><span style=\"font-weight: 700\">Nominell effekt:</span> 164 W</p></li>\n<li><p><span style=\"font-weight: 700\">Luftflöde:</span> 1372 kubikmeter per timme (807 CFM)</p></li>\n<li><p><span style=\"font-weight: 700\">Lufttryck:</span> 660 Pa</p></li>\n<li><p><span style=\"font-weight: 700\">Varvtal:</span> 3200 varv/min</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 30 x 24 x 23 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 3,3 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av fläkten med en torr trasa och håll den borta från vätska.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken storlek har kanalfläkten?</span></p>\n<p>Den är på 203 mm.</p>\n<p><span style=\"font-weight: 700\">Hur stort är luftflödet?</span></p>\n<p>Luftflödet är 1372 kubikmeter per timme, vilket motsvarar 807 CFM.</p>\n<p><span style=\"font-weight: 700\">Hur styrs fläkten?</span></p>\n<p>Med en PWM-kontroller och en smartphone-app, med 10 hastigheter och 4 automatiska lägen.</p>\n<p><span style=\"font-weight: 700\">Hur hög är ljudnivån?</span></p>\n<p>Så låg som 29,2 dB på låg hastighet, och den varierar med hastigheten.</p>\n<p><span style=\"font-weight: 700\">Hur monteras fläkten?</span></p>\n<p>Med väggfästet i botten genom att borra hål på önskad plats.</p>\n<p><span style=\"font-weight: 700\">Vad väger fläkten?</span></p>\n<p>Nettovikten är 3,3 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar den svarta kanalfläkten med orange remmar och kopplingsbox från flera vinklar, etiketten på sidan samt fläkten kopplad till en vit slang ovanför en lasergravör i en verkstad.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Håll fläkten borta från vätska.</li>\n</ul>",
+   "seoTitel": "Inline-kanalfläkt 203 mm med EC-motor | Fyndplats",
+   "seoBesk": "Inbyggd kanalfläkt på 203 mm med EC-motor i ren koppar, luftflöde 1372 kubikmeter per timme, PWM-kontroller och app. Ljudnivå från 29,2 dB.",
+   "media": [
+    {
+     "id": "b379ce_06ed8816f7a340e297332aba018176bb~mv2.jpg",
+     "altText": "Svart kanalfläkt med orange remmar och kopplingsbox sedd från sidan med sladd uppåt"
+    },
+    {
+     "id": "b379ce_5330c6fd11514d2f9695b92d0b706566~mv2.jpg",
+     "altText": "Kanalfläkt kopplad till en vit flexibel slang ovanför en lasergravör i en verkstad"
+    },
+    {
+     "id": "b379ce_dfe062286aef4accb85b2a64b8e6b390~mv2.jpg",
+     "altText": "Svart kanalfläkt med orange väggfäste och kopplingsbox sedd snett framifrån"
+    },
+    {
+     "id": "b379ce_62908043a34347b8ac51bd77b0b66e6a~mv2.jpg",
+     "altText": "Svart kanalfläkt sedd snett från sidan med kopplingsbox och två sladdar"
+    },
+    {
+     "id": "b379ce_3bdc6e35b0964b52b91c5db6f1ec93ed~mv2.jpg",
+     "altText": "Svart kanalfläkt sedd från sidan med etikett ovanför kopplingsboxen"
+    }
+   ],
+   "kat": [
+    "Hem & Inredning",
+    "Hushållsapparater"
+   ],
+   "sku": "FP-kanalflakt-203-mm-ec-pwm",
+   "variantId": "7eb88281-fa9a-4435-bbe2-7d9fc870650b",
+   "textHash": "3f83e96e0c2ff09d",
+   "textTecken": 3370
+  },
+  {
+   "kort": "8db38a08",
+   "pid": "8db38a08-a0c3-407c-bdce-5e1d75689686",
+   "namn": "Inline-kanalfläktsats 152,4 mm med kolfilter, EC-motor, 683 kubikmeter per timme",
+   "slug": "kanalflaktsats-kolfilter-152-mm-ec",
+   "html": "<p>Den här kanalfläktsatsen har en inbyggd kanalfläkt på 152,4 mm med EC-motor i ren koppar och ett luftflöde på 683 kubikmeter per timme. Satsen innehåller kolfilter, aluminiumfoliekanal, 2 klämmor och 2 upphängningsremmar.</p>\n\n<h2>Komplett sats</h2>\n<p>Satsen innehåller en inbyggd kanalfläkt, kolfilter, manual, 2 klämmor, 2 upphängningsremmar och en 2,4 meter lång dubbelskiktad aluminiumfoliekanal.</p>\n\n<h2>Luftflöde med EC-motor</h2>\n<p>Fläkten ger 402 CFM, vilket är 683 kubikmeter per timme, och ett lufttryck på 410 Pa vid 3000 varv per minut. EC-motorn i ren koppar är energieffektiv och begränsar värmeutvecklingen vid längre drift.</p>\n\n<h2>Styrning och tyst gång</h2>\n<p>En PWM-styrenhet och en smartphone-app ger 4 automatiska lägen, hastighetsnivåer från 0 till 10 och timer. Ljudnivån är så låg som 27,3 dB på låg hastighet.</p>\n\n<h2>Montering</h2>\n<p>Väggfästet i botten gör att fläkten monteras genom att borra hål på önskad plats. Det lätta, robusta PP-skalet håller vikten nere, och satsen väger 6,5 kg.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Kanalfläktsats 152,4 mm med kolfilter</p></li>\n<li><p>Luftflöde 683 kubikmeter per timme</p></li>\n<li><p>EC-motor i ren koppar, 60 W</p></li>\n<li><p>PWM-styrenhet, app och timer</p></li>\n<li><p>Aluminiumfoliekanal på 2,4 meter</p></li>\n<li><p>2 klämmor och 2 upphängningsremmar</p></li>\n<li><p>Nettovikt 6,5 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Typ:</span> Kanalfläktsats med kolfilter</p></li>\n<li><p><span style=\"font-weight: 700\">Anslutning:</span> 152,4 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Motor:</span> EC-motor i ren koppar</p></li>\n<li><p><span style=\"font-weight: 700\">Nominell effekt:</span> 60 W</p></li>\n<li><p><span style=\"font-weight: 700\">Luftflöde:</span> 683 kubikmeter per timme (402 CFM)</p></li>\n<li><p><span style=\"font-weight: 700\">Lufttryck:</span> 410 Pa</p></li>\n<li><p><span style=\"font-weight: 700\">Varvtal:</span> 3000 varv/min</p></li>\n<li><p><span style=\"font-weight: 700\">Kanal:</span> Dubbelskiktad aluminiumfolie, 2,4 meter</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 31,5 x 23 x 21 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 6,5 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av fläkten med en torr trasa och håll den borta från vätska.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken storlek har fläkten?</span></p>\n<p>Den är på 152,4 mm.</p>\n<p><span style=\"font-weight: 700\">Vad medföljer satsen?</span></p>\n<p>Kanalfläkt, kolfilter, manual, 2 klämmor, 2 upphängningsremmar och en aluminiumfoliekanal på 2,4 meter.</p>\n<p><span style=\"font-weight: 700\">Hur stort är luftflödet?</span></p>\n<p>Luftflödet är 683 kubikmeter per timme, vilket motsvarar 402 CFM.</p>\n<p><span style=\"font-weight: 700\">Hur styrs fläkten?</span></p>\n<p>Med en PWM-styrenhet och en smartphone-app, med 4 automatiska lägen och timer.</p>\n<p><span style=\"font-weight: 700\">Hur hög är ljudnivån?</span></p>\n<p>Så låg som 27,3 dB på låg hastighet.</p>\n<p><span style=\"font-weight: 700\">Vad väger satsen?</span></p>\n<p>Nettovikten är 6,5 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar kanalfläkten med orange remmar och kopplingsbox från flera vinklar, satsen med kolfilter, kanal, klämmor och upphängningsremmar samt ett källarrum med kanal och filter upphängda i taket.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Håll fläkten borta från vätska.</li>\n</ul>",
+   "seoTitel": "Kanalfläktsats 152,4 mm med kolfilter | Fyndplats",
+   "seoBesk": "Kanalfläktsats med fläkt på 152,4 mm, EC-motor, kolfilter, aluminiumfoliekanal på 2,4 meter, 2 klämmor och upphängningsremmar. 683 kubikmeter per timme.",
+   "media": [
+    {
+     "id": "b379ce_f4f43476a17646a3929ac5261df03b0f~mv2.jpg",
+     "altText": "Kanalfläkt med kolfilter, svart kanal, sladdar, klämmor och upphängningsremmar framför"
+    },
+    {
+     "id": "b379ce_72f07f37bf7b4a5d99c87114688766c8~mv2.jpg",
+     "altText": "Källarrum med kanalfläkt och kolfilter upphängda i taket ovanför kartonger och hyllor"
+    },
+    {
+     "id": "b379ce_266b4edd5d5243d5825e53bb9716af90~mv2.jpg",
+     "altText": "Svart kanalfläkt med orange väggfäste och kopplingsbox sedd snett framifrån"
+    },
+    {
+     "id": "b379ce_955c10f26088447082110dd39fe5031c~mv2.jpg",
+     "altText": "Svart kanalfläkt sedd snett från sidan med kopplingsbox och sladdar"
+    },
+    {
+     "id": "b379ce_f8619d12a5804d878f82f4b7c17708fa~mv2.jpg",
+     "altText": "Svart kanalfläkt sedd från sidan med etikett ovanför kopplingsboxen"
+    }
+   ],
+   "kat": [
+    "Hem & Inredning",
+    "Hushållsapparater"
+   ],
+   "sku": "FP-kanalflaktsats-152-mm-kolfilter",
+   "variantId": "3595dc64-0383-43e2-9df0-9b0f7a5b5b20",
+   "textHash": "dcb6241d2e6a1f56",
+   "textTecken": 3464
+  },
+  {
+   "kort": "aef74ad5",
+   "pid": "aef74ad5-a4d7-4fbe-86bf-c318840e04d6",
+   "namn": "Brunnspump 1300 W för grunda brunnar, 230 V, 4800 liter per timme",
+   "slug": "brunnspump-1300-w-pp-grunda-brunnar",
+   "html": "<p>Den här brunnspumpen för grunda brunnar har en motor på 1300 W för 230 V och 50 Hz, ett maxflöde på 4800 liter per timme och en max lyfthöjd på 48 m. Sughöjden är 8 m, och huset är av PP.</p>\n\n<h2>Kraftigt flöde</h2>\n<p>Motorn på 1300 W ger ett maxflöde på 4800 liter per timme, en max lyfthöjd på 48 m och en sughöjd på 8 m. Pumpen passar trädgårdsbevattning, gräsmattebevattning, poolfyllning och nödvattenförsörjning.</p>\n\n<h2>Europeisk ström och G 1,0-portar</h2>\n<p>Pumpen är byggd för 230 V och 50 Hz. Inloppet och utloppet är G 1,0 tum, vilket passar många europeiska rörsystem direkt.</p>\n\n<h2>Förfilter och överhettningsskydd</h2>\n<p>Ett inbyggt förfilter fångar upp sand och skräp, och ett överhettningsskydd övervakar driften. Pumpen är avsedd för rent vatten.</p>\n\n<h2>Enkel installation</h2>\n<p>Pumpen har en backventil, ett handtag och monteringsskruvar. Du ansluter röret, fyller pumpen med vatten och slår på den, så är installationen klar i 3 steg.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Brunnspump 1300 W för grunda brunnar</p></li>\n<li><p>Maxflöde 4800 liter per timme</p></li>\n<li><p>Max lyfthöjd 48 m och sughöjd 8 m</p></li>\n<li><p>Byggd för 230 V och 50 Hz</p></li>\n<li><p>Inbyggt förfilter</p></li>\n<li><p>Överhettningsskydd</p></li>\n<li><p>Hus i PP</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Typ:</span> Jetpump för grunda brunnar</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> AC 230 V, 50 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 1300 W</p></li>\n<li><p><span style=\"font-weight: 700\">Max flöde:</span> 4800 liter per timme</p></li>\n<li><p><span style=\"font-weight: 700\">Max lyfthöjd:</span> 48 m</p></li>\n<li><p><span style=\"font-weight: 700\">Sughöjd:</span> 8 m</p></li>\n<li><p><span style=\"font-weight: 700\">Inlopp:</span> G 1,0 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Utlopp:</span> G 1,0 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Huvudmaterial:</span> PP</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Töm pumpen på vatten efter användning och torka av huset med en torr trasa.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken effekt har pumpen?</span></p>\n<p>Motorn är på 1300 W.</p>\n<p><span style=\"font-weight: 700\">Vilken spänning är pumpen byggd för?</span></p>\n<p>Pumpen är byggd för 230 V och 50 Hz.</p>\n<p><span style=\"font-weight: 700\">Hur högt kan pumpen pumpa?</span></p>\n<p>Max lyfthöjd är 48 m och sughöjden är 8 m.</p>\n<p><span style=\"font-weight: 700\">Vilken portstorlek har den?</span></p>\n<p>Både inlopp och utlopp är G 1,0 tum.</p>\n<p><span style=\"font-weight: 700\">Vad kan pumpen användas till?</span></p>\n<p>Trädgårds- och gräsmattebevattning, poolfyllning och nödvattenförsörjning med rent vatten.</p>\n<p><span style=\"font-weight: 700\">Vad är pumpen gjord av?</span></p>\n<p>Huset är av PP.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar den svarta pumpen med orange motor från flera vinklar, pumpen på ett trädäck med slang och en person som bevattnar en trädgård samt en närbild av det genomskinliga filterlocket och mässingsporten.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Använd pumpen endast med rent vatten.</li>\n</ul>",
+   "seoTitel": "Brunnspump 1300 W i PP för grunda brunnar | Fyndplats",
+   "seoBesk": "Brunnspump för grunda brunnar i PP, 1300 W för 230 V, maxflöde 4800 liter per timme, lyfthöjd 48 m och sughöjd 8 m. Förfilter och överhettningsskydd.",
+   "media": [
+    {
+     "id": "b379ce_1fdac44f3662410393aeed09be6d7a70~mv2.jpg",
+     "altText": "Svart pump med orange motor sedd från motorsidan med slangar anslutna"
+    },
+    {
+     "id": "b379ce_e5025a53e82e41b4b49e8148f41c5520~mv2.jpg",
+     "altText": "Pump på ett trädäck med en vit slang och en person som bevattnar en trädgård i bakgrunden"
+    },
+    {
+     "id": "b379ce_8e0d38c6c23f4d2aa968f9f7e64ae10a~mv2.jpg",
+     "altText": "Svart pump med orange motor och svart handtag sedd från sidan"
+    },
+    {
+     "id": "b379ce_7bd35e253e64454cad7660c3ba10d05f~mv2.jpg",
+     "altText": "Svart pump med orange motor och genomskinligt filterlock sedd från sidan"
+    },
+    {
+     "id": "b379ce_8f94d1325aa640888f8f3bc66c6ec287~mv2.jpg",
+     "altText": "Svart pump med mässingsportar och orange motor sedd snett framifrån"
+    },
+    {
+     "id": "b379ce_052ed8ce97524edda80ffb028779bbb0~mv2.jpg",
+     "altText": "Närbild av pumpens genomskinliga filterlock och mässingsport"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Trädgårdsskötsel & Bevattning"
+   ],
+   "sku": "FP-brunnspump-1300-w-pp",
+   "variantId": "625f88fc-f696-4811-a2cc-49d635fe6a64",
+   "textHash": "542c496461df9004",
+   "textTecken": 3200
+  },
+  {
+   "kort": "9b21a3d1",
+   "pid": "9b21a3d1-8079-4529-b239-c46b638288fc",
+   "namn": "Färgtryckbehållare 30 liter med omrörare, justerbart tryck upp till 70 psi",
+   "slug": "fargtryckbehallare-30-liter-70-psi",
+   "html": "<p>Den här tryckbehållaren för sprayfärg rymmer 30 liter och har en manuell omrörare, justerbart tryck upp till 70 psi och 4 hjul. Ett tätningsmedel för läckagereparation medföljer.</p>\n\n<h2>Stor kapacitet för stora ytor</h2>\n<p>Behållaren på 30 liter rymmer mycket färg och minskar antalet påfyllningar vid sprutmålning av stora ytor, både i hemmet och i industrin.</p>\n\n<h2>Manuell omrörare och filter</h2>\n<p>Handtaget på locket används för att röra om färgen i lågt tempo och hålla den jämn och fri från utfällning. Sugröret har ett filternät som fångar föroreningar och minskar risken för stopp i sprutpistol och rör.</p>\n\n<h2>Justerbart tryck och säkerhetsventil</h2>\n<p>Du justerar trycket från 0 till 70 psi med tryckratten, och tryckmätaren visar trycket. Säkerhetsventilen släpper automatiskt ut trycket när lufttrycket överstiger 0,5 MPa.</p>\n\n<h2>Tätt lock och hjul</h2>\n<p>Locket stängs med 4 lockklämmor mot en gummitätningsring vid hinkens mynning. 4 hjul under kroppen gör att du flyttar behållaren dit du målar. Nettovikten är 24,8 kg.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Färgtryckbehållare på 30 liter</p></li>\n<li><p>Justerbart tryck upp till 70 psi</p></li>\n<li><p>Manuell omrörare i locket</p></li>\n<li><p>Sugrör med filternät</p></li>\n<li><p>4 lockklämmor och gummitätning</p></li>\n<li><p>4 hjul under kroppen</p></li>\n<li><p>Nettovikt 24,8 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Typ:</span> Tryckbehållare för sprayfärg</p></li>\n<li><p><span style=\"font-weight: 700\">Kapacitet:</span> 30 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Max tryck:</span> 70 psi (4,8 bar)</p></li>\n<li><p><span style=\"font-weight: 700\">Säkerhetsventil:</span> Öppnar över 0,5 MPa</p></li>\n<li><p><span style=\"font-weight: 700\">Omrörning:</span> Manuell via handtag på locket</p></li>\n<li><p><span style=\"font-weight: 700\">Lockklämmor:</span> 4 st</p></li>\n<li><p><span style=\"font-weight: 700\">Hjul:</span> 4 st</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 24,8 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Töm behållaren och rengör den med lämpligt rengöringsmedel efter användning.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur stor är behållaren?</span></p>\n<p>Den rymmer 30 liter.</p>\n<p><span style=\"font-weight: 700\">Vilket tryck kan jag ställa in?</span></p>\n<p>Från 0 till 70 psi med tryckratten.</p>\n<p><span style=\"font-weight: 700\">Hur rör jag om färgen?</span></p>\n<p>Med handtaget på locket.</p>\n<p><span style=\"font-weight: 700\">Finns det en säkerhetsventil?</span></p>\n<p>Ja, den släpper automatiskt ut trycket när lufttrycket överstiger 0,5 MPa.</p>\n<p><span style=\"font-weight: 700\">Hur många hjul har den?</span></p>\n<p>4 hjul under kroppen.</p>\n<p><span style=\"font-weight: 700\">Vad medföljer?</span></p>\n<p>Ett tätningsmedel för läckagereparation medföljer.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar den blå tryckbehållaren på hjul med omrörarhandtag och ventiler, en flaska med tätningsmedel, en person som sprutmålar ett staket samt en närbild av tryckregulatorn.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Håll trycket under 70 psi och släpp ut trycket innan du öppnar locket.</li>\n</ul>",
+   "seoTitel": "Färgtryckbehållare 30 liter, 70 psi | Fyndplats",
+   "seoBesk": "Tryckbehållare för sprayfärg på 30 liter med manuell omrörare, justerbart tryck upp till 70 psi, säkerhetsventil, 4 lockklämmor och 4 hjul.",
+   "media": [
+    {
+     "id": "b379ce_9fb7dfc614bf48a8a8a97fc76390c3a4~mv2.jpg",
+     "altText": "Blå tryckbehållare för sprayfärg på hjul med omrörarhandtag och ventiler samt en rosa flaska"
+    },
+    {
+     "id": "b379ce_47b92f46b2e9429a85296b5d197f47fc~mv2.jpg",
+     "altText": "Person med munskydd som sprutmålar ett trästaket med en tryckbehållare på hjul bredvid"
+    },
+    {
+     "id": "b379ce_4b404683977240e8869698bc7e1e0d3b~mv2.jpg",
+     "altText": "Blå tryckbehållare på hjul sedd snett framifrån med en rosa flaska"
+    },
+    {
+     "id": "b379ce_9892573b5a0540d393772de618ddb097~mv2.jpg",
+     "altText": "Hand i arbetshandske vid locket på en blå tryckbehållare med en rosa flaska"
+    },
+    {
+     "id": "b379ce_5ba50645cc064a068ae4e4d437bf0666~mv2.jpg",
+     "altText": "Närbild av tryckregulatorn med röd ventilspak på behållarens lock"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Kompressorer & tryckluft"
+   ],
+   "sku": "FP-fargtryckbehallare-30-l-70-psi",
+   "variantId": "79c94f6a-1a08-43b9-847d-cdc407c0314a",
+   "textHash": "9aa3358069e4e43c",
+   "textTecken": 3220
+  },
+  {
+   "kort": "30d33b69",
+   "pid": "30d33b69-1413-44b8-b438-28b09510f3f0",
+   "namn": "Poolpump med två hastigheter, 2 hk, 33000 liter per timme, 220 till 240 V",
+   "slug": "poolpump-2-hk-tva-hastigheter-33000-l",
+   "html": "<p>Den här ovanmarkspumpen för pool är på 2 hk, har två hastigheter på 1450 och 2860 varv per minut och ett maxflöde på 33000 liter per timme. Den drivs med 220 till 240 V och 50 Hz.</p>\n\n<h2>Två hastigheter</h2>\n<p>På hög hastighet, 2860 varv per minut, är maxflödet 33000 liter per timme med en lyfthöjd på upp till 16 m. På låg hastighet, 1450 varv per minut, är maxflödet 14000 liter per timme med en lyfthöjd på upp till 4 m.</p>\n\n<h2>Kopparmotor med termiskt skydd</h2>\n<p>Motorn är av ren koppar med ett motorhölje i rostfritt stål och ett inbyggt termiskt skydd. Ventilationsdesignen förbättrar värmeavledningen, och en jordningsterminal finns för anslutning.</p>\n\n<h2>PP-hölje och axlar i rostfritt stål</h2>\n<p>Pumpen har ett förtjockat hölje i korrosionsskyddad PP och axlar i rostfritt stål. Strukturen i ett stycke är läckagefri och slitstark, och pumpen går att använda med vatten som innehåller desinfektionsmedel.</p>\n\n<h2>För pooler, spa och bevattning</h2>\n<p>Pumpen passar ovanmarkspooler, bubbelpooler, varma källor, spabad och bevattningssystem, och klarar vattentemperaturer från 0 till 50 grader. Den ansluts till ett sandfilter för filtrering.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Poolpump på 2 hk med två hastigheter</p></li>\n<li><p>Maxflöde 33000 liter per timme</p></li>\n<li><p>Lyfthöjd upp till 16 m</p></li>\n<li><p>Drivs med 220 till 240 V och 50 Hz</p></li>\n<li><p>Kopparmotor med termiskt skydd</p></li>\n<li><p>Hölje i PP och axlar i rostfritt stål</p></li>\n<li><p>Vattentemperatur 0 till 50 grader</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Typ:</span> Ovanmarkspump för pool med två hastigheter</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 2 hk</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 220 till 240 V, 50 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Hög hastighet:</span> 2860 varv/min</p></li>\n<li><p><span style=\"font-weight: 700\">Låg hastighet:</span> 1450 varv/min</p></li>\n<li><p><span style=\"font-weight: 700\">Max flöde, hög hastighet:</span> 33000 liter per timme</p></li>\n<li><p><span style=\"font-weight: 700\">Max flöde, låg hastighet:</span> 14000 liter per timme</p></li>\n<li><p><span style=\"font-weight: 700\">Max lyfthöjd, hög hastighet:</span> 16 m</p></li>\n<li><p><span style=\"font-weight: 700\">Max lyfthöjd, låg hastighet:</span> 4 m</p></li>\n<li><p><span style=\"font-weight: 700\">Vattentemperatur:</span> 0 till 50 grader</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> PP</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Töm pumpen på vatten vid längre uppehåll och torka av huset med en torr trasa.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur många hastigheter har pumpen?</span></p>\n<p>Två hastigheter, 1450 och 2860 varv per minut.</p>\n<p><span style=\"font-weight: 700\">Hur stort är maxflödet?</span></p>\n<p>33000 liter per timme på hög hastighet och 14000 liter per timme på låg hastighet.</p>\n<p><span style=\"font-weight: 700\">Hur hög är lyfthöjden?</span></p>\n<p>Upp till 16 m på hög hastighet och 4 m på låg hastighet.</p>\n<p><span style=\"font-weight: 700\">Vilken spänning använder pumpen?</span></p>\n<p>220 till 240 V och 50 Hz.</p>\n<p><span style=\"font-weight: 700\">Vilka vattentemperaturer klarar den?</span></p>\n<p>Från 0 till 50 grader.</p>\n<p><span style=\"font-weight: 700\">Vad är pumpen gjord av?</span></p>\n<p>Hölje i PP, axlar i rostfritt stål och en kopparmotor.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar den svarta poolpumpen med silverfärgad motor och genomskinligt filterlock från flera vinklar, pumpen på ett trädäck bredvid en pool samt två vita kopplingsdelar.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Anslut pumpens jordningsterminal vid installation.</li>\n</ul>",
+   "seoTitel": "Poolpump 2 hk med två hastigheter | Fyndplats",
+   "seoBesk": "Ovanmarkspump för pool på 2 hk med två hastigheter, 1450 och 2860 varv per minut, maxflöde 33000 liter per timme. Drivs med 220 till 240 V och 50 Hz.",
+   "media": [
+    {
+     "id": "b379ce_5be01231a141452385ddcfa063641df7~mv2.jpg",
+     "altText": "Svart poolpump med silverfärgad motor och genomskinligt filterlock sedd från sidan"
+    },
+    {
+     "id": "b379ce_a9fdc3c0249b41a7aaa3d86fa89cdd72~mv2.jpg",
+     "altText": "Poolpump på ett trädäck bredvid en pool"
+    },
+    {
+     "id": "b379ce_6a83568f6e694bc9838348e05fd9c447~mv2.jpg",
+     "altText": "Poolpump sedd snett framifrån med två vita kopplingsdelar bredvid"
+    },
+    {
+     "id": "b379ce_c2feca3cd7d64b70bc3f15c8b645ace0~mv2.jpg",
+     "altText": "Poolpump sedd rakt från sidan"
+    },
+    {
+     "id": "b379ce_f7d9561de08b4be1a119513faeb89a02~mv2.jpg",
+     "altText": "Poolpump sedd snett från sidan med filterlocket närmast"
+    },
+    {
+     "id": "b379ce_3d0152f0ed3245e89d8f10f77791613c~mv2.jpg",
+     "altText": "Poolpump sedd framifrån med filterlock och ventilerat galler"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Pool & spa"
+   ],
+   "sku": "FP-poolpump-2-hk-tva-hastigheter",
+   "variantId": "a9cb61d6-85e4-40da-8063-e0c9432233c6",
+   "textHash": "cc081bf7e44e7894",
+   "textTecken": 3762
+  },
+  {
+   "kort": "61a69d05",
+   "pid": "61a69d05-0b41-49d6-b08f-046db04c1b05",
+   "namn": "Stavmixer 500 W med variabel hastighet och kniv i rostfritt stål 304",
+   "slug": "stavmixer-500-w-variabel-hastighet",
+   "html": "<p>Den här kraftiga stavmixern på 500 W har variabel hastighet, en kniv i rostfritt stål 304 och ett avtagbart handtag. Den passar soppa, smoothie, puré och barnmat.</p>\n\n<h2>Kraftig motor på 500 W</h2>\n<p>Stavmixern har en kopparmotor på 500 W med låg ljudnivå. Hastigheten är variabel, och ett enda knapptryck startar mixningen. Den passar soppa, smoothie, puré och milkshake.</p>\n\n<h2>Avtagbar och lätt att rengöra</h2>\n<p>Handtaget, mixerfoten och andra tillbehör monteras och demonteras enkelt. Mixerbladet tål diskmaskin, och den täta strukturen minskar risken att matrester tränger in i skaftet.</p>\n\n<h2>Greppvänligt handtag och överhettningsskydd</h2>\n<p>Det bekväma gummihandtaget ger ett säkert och kontrollerbart grepp, och låsknappen gör långvarig användning bekvämare. Överhettningsskyddet pausar mixern innan den överhettas.</p>\n\n<h2>Väggmonterad förvaring</h2>\n<p>Stavmixern har en design för väggmontering som ger enkel åtkomst och en upphöjd förvaring som underlättar rengöring. Nettovikten är 4,2 kg med alla tillbehör, och längden är 855 mm.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Stavmixer på 500 W</p></li>\n<li><p>Variabel hastighet</p></li>\n<li><p>Kniv i rostfritt stål 304</p></li>\n<li><p>Avtagbart handtag och mixerfot</p></li>\n<li><p>Överhettningsskydd och låsknapp</p></li>\n<li><p>Väggmonterad förvaring</p></li>\n<li><p>Nettovikt 4,2 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Typ:</span> Stavmixer</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 500 W</p></li>\n<li><p><span style=\"font-weight: 700\">Hastighet:</span> Variabel</p></li>\n<li><p><span style=\"font-weight: 700\">Kniv:</span> Rostfritt stål 304</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 855 x 147 x 102 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 4,2 kg (med alla tillbehör)</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Ta loss mixerfoten och skölj den rent efter användning. Mixerbladet tål diskmaskin.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur stark är motorn?</span></p>\n<p>Motorn är på 500 W.</p>\n<p><span style=\"font-weight: 700\">Går hastigheten att justera?</span></p>\n<p>Ja, hastigheten är variabel.</p>\n<p><span style=\"font-weight: 700\">Vad kan jag mixa?</span></p>\n<p>Soppa, smoothie, puré, milkshake och barnmat.</p>\n<p><span style=\"font-weight: 700\">Tål mixerbladet diskmaskin?</span></p>\n<p>Ja, mixerbladet tål diskmaskin.</p>\n<p><span style=\"font-weight: 700\">Hur lång är stavmixern?</span></p>\n<p>Längden är 855 mm.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>Nettovikten är 4,2 kg med alla tillbehör.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar stavmixern med grå motor och långt skaft i rostfritt stål från flera vinklar, en person som mixar en röd blandning i en stor hink, samt stavmixern bredvid ett glas smoothie med väggfäste och tillbehör.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Låt mixern svalna om överhettningsskyddet pausar den.</li>\n</ul>",
+   "seoTitel": "Stavmixer 500 W med variabel hastighet | Fyndplats",
+   "seoBesk": "Kraftig stavmixer på 500 W med variabel hastighet, avtagbart handtag, kniv i rostfritt stål 304 och överhettningsskydd. Passar soppa, smoothie och puré.",
+   "media": [
+    {
+     "id": "b379ce_659212c99012476198ddd3b15e771f80~mv2.jpg",
+     "altText": "Stavmixer med grå motor och långt skaft i rostfritt stål sedd framifrån"
+    },
+    {
+     "id": "b379ce_0d33ea635fb6463298bf26d47437be2f~mv2.jpg",
+     "altText": "Person i förkläde som mixar en röd blandning i en stor genomskinlig hink med en stavmixer, med morötter och gräslök på bänken"
+    },
+    {
+     "id": "b379ce_8b075ec88a1342a09bf093ed288a3948~mv2.jpg",
+     "altText": "Stavmixer bredvid ett glas smoothie, tomater, granatäpplen, ett väggfäste och tillbehör"
+    },
+    {
+     "id": "b379ce_dedcb91ce34b40aa97e698008e9aeace~mv2.jpg",
+     "altText": "Närbild av stavmixerns grå handtag med sladd och metallfot"
+    },
+    {
+     "id": "b379ce_2f0d89b3835e4149bb4be367b3f14075~mv2.jpg",
+     "altText": "Närbild av stavmixerns handtag och motordel sedd snett framifrån"
+    },
+    {
+     "id": "b379ce_04dac4e4a389402d8a7052ff146d2bf1~mv2.jpg",
+     "altText": "Stavmixer med långt skaft sedd på avstånd"
+    }
+   ],
+   "kat": [
+    "Kök & Husgeråd",
+    "Köksmaskiner & Apparater"
+   ],
+   "sku": "FP-stavmixer-500-w-kniv-rostfri",
+   "variantId": "8695ec16-95dc-469c-a35e-dfcc736a1cf9",
+   "textHash": "1e2ffd9f9ce5e3c3",
+   "textTecken": 3010
+  },
+  {
+   "kort": "75019757",
+   "pid": "75019757-55ce-4c99-8676-465ddf29ff1e",
+   "namn": "Färgtryckbehållare 20 liter med hjul, justerbart tryck upp till 70 psi",
+   "slug": "fargtryckbehallare-20-liter-70-psi",
+   "html": "<p>Den här tryckbehållaren för sprayfärg rymmer 20 liter, är av pulverlackerat stål och har justerbart tryck upp till 70 psi, manuell omrörare och 4 hjul. Ett tätningsmedel för läckagereparation medföljer.</p>\n\n<h2>Stor kapacitet</h2>\n<p>Behållaren på 20 liter täcker stora ytor med färre påfyllningar och gör sprutmålningen effektivare, både för heminredning och industrimålning.</p>\n\n<h2>Manuell omrörare och filter</h2>\n<p>Handtaget på locket används för att röra om färgen i lågt tempo och hålla den jämn och fri från utfällning. Sugröret har ett filternät som fångar föroreningar och minskar risken för stopp.</p>\n\n<h2>Tryck och säkerhetsventil</h2>\n<p>Tryckkärlet arbetar upp till 70 psi och används med din egen luftkompressor. Tryckratten justerar trycket, tryckmätaren visar trycket, och säkerhetsventilen släpper automatiskt ut trycket över 0,5 MPa.</p>\n\n<h2>Stål, lockklämmor och hjul</h2>\n<p>Tryckkärlet är av högtrycksbeständigt stål med en pulverlackerad yta som motstår rost och korrosion. Locket stängs med 4 lockklämmor mot en gummitätningsring, och 4 hjul gör att du flyttar behållaren dit du målar. Nettovikten är 23 kg.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Färgtryckbehållare på 20 liter</p></li>\n<li><p>Justerbart tryck upp till 70 psi</p></li>\n<li><p>Manuell omrörare i locket</p></li>\n<li><p>Sugrör med filternät</p></li>\n<li><p>Tryckkärl i pulverlackerat stål</p></li>\n<li><p>4 lockklämmor och 4 hjul</p></li>\n<li><p>Nettovikt 23 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Typ:</span> Tryckbehållare för sprayfärg</p></li>\n<li><p><span style=\"font-weight: 700\">Kapacitet:</span> 20 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Max tryck:</span> 70 psi</p></li>\n<li><p><span style=\"font-weight: 700\">Säkerhetsventil:</span> Öppnar över 0,5 MPa</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Pulverlackerat stål</p></li>\n<li><p><span style=\"font-weight: 700\">Omrörning:</span> Manuell via handtag på locket</p></li>\n<li><p><span style=\"font-weight: 700\">Lockklämmor:</span> 4 st</p></li>\n<li><p><span style=\"font-weight: 700\">Hjul:</span> 4 st</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 23 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Töm behållaren och rengör den med lämpligt rengöringsmedel efter användning.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur stor är behållaren?</span></p>\n<p>Den rymmer 20 liter.</p>\n<p><span style=\"font-weight: 700\">Vilket tryck tål den?</span></p>\n<p>Upp till 70 psi, justerbart med tryckratten.</p>\n<p><span style=\"font-weight: 700\">Hur rör jag om färgen?</span></p>\n<p>Med handtaget på locket.</p>\n<p><span style=\"font-weight: 700\">Finns det en säkerhetsventil?</span></p>\n<p>Ja, den släpper automatiskt ut trycket över 0,5 MPa.</p>\n<p><span style=\"font-weight: 700\">Vad är behållaren gjord av?</span></p>\n<p>Pulverlackerat stål med gummitätningsring vid mynningen.</p>\n<p><span style=\"font-weight: 700\">Hur många hjul har den?</span></p>\n<p>4 hjul under kroppen.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar den svarta tryckbehållaren på hjul med omrörarhandtag, tryckmätare och ventiler från flera vinklar samt en person som sprutmålar en grön parkbänk med behållaren bredvid.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Håll trycket under 70 psi och släpp ut trycket innan du öppnar locket.</li>\n</ul>",
+   "seoTitel": "Färgtryckbehållare 20 liter med hjul, 70 psi | Fyndplats",
+   "seoBesk": "Tryckbehållare för sprayfärg på 20 liter i pulverlackerat stål med justerbart tryck upp till 70 psi, manuell omrörare, säkerhetsventil och 4 hjul.",
+   "media": [
+    {
+     "id": "b379ce_e60ea3d5e76e44ddae52455c9c4bddea~mv2.jpg",
+     "altText": "Svart tryckbehållare för sprayfärg på hjul med tryckmätare, ventiler och omrörarhandtag"
+    },
+    {
+     "id": "b379ce_e284a9cfdcd44ae49a7d789eee5f131c~mv2.jpg",
+     "altText": "Person som sprutmålar en grön parkbänk med en svart tryckbehållare på gräsmattan bredvid"
+    },
+    {
+     "id": "b379ce_bb0f8e07fbcb446c8d13bfc144eef778~mv2.jpg",
+     "altText": "Svart tryckbehållare på hjul sedd framifrån med omrörarhandtag"
+    },
+    {
+     "id": "b379ce_1e6abe7ac45d42e6a5d5b0a1c565d565~mv2.jpg",
+     "altText": "Svart tryckbehållare på hjul sedd framifrån med uppfällda bygelhandtag"
+    },
+    {
+     "id": "b379ce_9beafd8f346447a8922a230508c6ed55~mv2.jpg",
+     "altText": "Svart tryckbehållare på hjul sedd snett från sidan med tryckmätare och ventiler"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Kompressorer & tryckluft"
+   ],
+   "sku": "FP-fargtryckbehallare-20-l-70-psi",
+   "variantId": "34bd92a4-cd85-4dae-9a3f-1398ebe71158",
+   "textHash": "2535b7d18176da01",
+   "textTecken": 3381
+  },
+  {
+   "kort": "1c7e0975",
+   "pid": "1c7e0975-0ad2-47c4-87a5-375e19698c17",
+   "namn": "Manuell kakelskärare 600 mm med fjäderbelastad bas och skärhjul i volframkarbid",
+   "slug": "kakelskarare-600-mm-manuell-fjaderbas",
+   "html": "<p>Den här manuella kakelskäraren på 600 mm har en fjäderbelastad bas, ett justerbart vinkelanslag och skärhjul i volframkarbid. Den passar raka och diagonala snitt i keramik-, vägg- och golvplattor.</p>\n\n<h2>Fjäderbelastad bas</h2>\n<p>Den fjäderbelastade basen håller plattorna stabila under skärning och knäckning och fördelar trycket jämnt, vilket hjälper till att minska sprickbildning, särskilt på ojämna eller strukturerade ytor.</p>\n\n<h2>Två hjulstorlekar</h2>\n<p>Två utbytbara skärhjul i volframkarbid hanterar både fina och kraftiga snitt. Det mindre hjulet passar mosaik- och texturerade plattor, och det större hjulet passar släta och polerade plattor.</p>\n\n<h2>Rak uppriktning med linjeguide</h2>\n<p>Den inbyggda synliga linjeguiden och justeringsindikatorn hjälper dig att rikta in snitten snabbt och göra raka och diagonala snitt. Den minsta skärbredden är 20 mm.</p>\n\n<h2>Stabil konstruktion</h2>\n<p>Basen är av kolstål, ritshjulet är av volframkarbid och handtaget är av aluminium, och en styrskena ger smidig förflyttning av skärhuvudet. Hjul och handtag underlättar förflyttning av kakelskäraren, som väger 14,2 kg.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Manuell kakelskärare på 600 mm</p></li>\n<li><p>Fjäderbelastad bas</p></li>\n<li><p>Skärhjul i volframkarbid</p></li>\n<li><p>Justerbart vinkelanslag</p></li>\n<li><p>Två utbytbara skärhjul</p></li>\n<li><p>Bas i kolstål och aluminiumhandtag</p></li>\n<li><p>Nettovikt 14,2 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Typ:</span> Manuell kakelskärare</p></li>\n<li><p><span style=\"font-weight: 700\">Storlek:</span> 600 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Minsta skärbredd:</span> 20 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Skärhjul:</span> Volframkarbid, 2 storlekar</p></li>\n<li><p><span style=\"font-weight: 700\">Huvudmaterial:</span> Kolstål</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Orange</p></li>\n<li><p><span style=\"font-weight: 700\">Produktmått:</span> 940 x 705 x 420 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 14,2 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av kakelskäraren efter användning och rengör skenan så att skärhuvudet glider mjukt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur stor är kakelskäraren?</span></p>\n<p>Den är på 600 mm och mäter 940 x 705 x 420 mm.</p>\n<p><span style=\"font-weight: 700\">Vilka plattor kan jag skära?</span></p>\n<p>Keramik-, vägg- och golvplattor, med raka och diagonala snitt.</p>\n<p><span style=\"font-weight: 700\">Vilken är den minsta skärbredden?</span></p>\n<p>Den minsta skärbredden är 20 mm.</p>\n<p><span style=\"font-weight: 700\">Hur många skärhjul har den?</span></p>\n<p>Två utbytbara skärhjul i olika storlekar.</p>\n<p><span style=\"font-weight: 700\">Vad är kakelskäraren gjord av?</span></p>\n<p>Kolstål med skärhjul i volframkarbid och aluminiumhandtag.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>Nettovikten är 14,2 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar den orange och svarta kakelskäraren som skär plattor från flera vinklar, kakelskäraren på ett betonggolv samt en förpackning med skärhjul och en nyckel.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Bär skyddsglasögon och handskar vid skärning av plattor.</li>\n</ul>",
+   "seoTitel": "Manuell kakelskärare 600 mm i kolstål | Fyndplats",
+   "seoBesk": "Manuell kakelskärare på 600 mm med fjäderbelastad bas, justerbart vinkelanslag och skärhjul i volframkarbid. Minsta skärbredd 20 mm.",
+   "media": [
+    {
+     "id": "b379ce_8d5d325f202b48818e87376e801e9a2e~mv2.jpg",
+     "altText": "Orange och svart manuell kakelskärare som skär en ljus platta sedd snett uppifrån"
+    },
+    {
+     "id": "b379ce_92429b37d6bd411db053bbd48223bcd7~mv2.jpg",
+     "altText": "Kakelskärare på ett betonggolv med en grå platta"
+    },
+    {
+     "id": "b379ce_bd086813a56d4a55814f7852951777c4~mv2.jpg",
+     "altText": "Kakelskärare sedd snett uppifrån med en förpackning reservhjul och en nyckel bredvid"
+    },
+    {
+     "id": "b379ce_332f6a4d8e0b4ec1b776cbdcfd335960~mv2.jpg",
+     "altText": "Kakelskärare sedd framifrån som skär en stor platta"
+    },
+    {
+     "id": "b379ce_874e70b7f2ba44ee81e853c2c08693d6~mv2.jpg",
+     "altText": "Kakelskärare sedd snett från sidan med handtaget uppåt och en tunn platta"
+    },
+    {
+     "id": "b379ce_d1fea4b1cf6842668051a46d9797b6ad~mv2.jpg",
+     "altText": "Kakelskärare sedd snett uppifrån med handtaget böjt över skenan"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Handverktyg"
+   ],
+   "sku": "FP-kakelskarare-600-mm-manuell",
+   "variantId": "af8ed3f6-7e65-4512-a47f-648949556586",
+   "textHash": "33728c69f091593f",
+   "textTecken": 3318
+  }
+ ]
+}

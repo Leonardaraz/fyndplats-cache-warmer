@@ -1,0 +1,8 @@
+9a83781c kanalflakt-203-mm-ec-motor-pwm-app
+8db38a08 kanalflaktsats-kolfilter-152-mm-ec
+aef74ad5 brunnspump-1300-w-pp-grunda-brunnar
+9b21a3d1 fargtryckbehallare-30-liter-70-psi
+30d33b69 poolpump-2-hk-tva-hastigheter-33000-l
+61a69d05 stavmixer-500-w-variabel-hastighet
+75019757 fargtryckbehallare-20-liter-70-psi
+1c7e0975 kakelskarare-600-mm-manuell-fjaderbas
