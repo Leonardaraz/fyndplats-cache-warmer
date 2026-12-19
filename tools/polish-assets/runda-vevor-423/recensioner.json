@@ -1,1 +1,39 @@
-{}
+{
+ "5bf663b5": {
+  "oversatt": {
+   "gen-ocis5r": "Jag är mycket nöjd med det här sätet. Det är stabilt och verkar välbyggt. Jag har använt det i ett och ett halvt år och traktorn står utomhus, men sätet är oförändrat."
+  },
+  "dolj": {
+   "gen-15a23jk": "nämner pris"
+  }
+ },
+ "25cc6b13": {
+  "dolj": {
+   "gen-1s4aydq": "nämner fordonsmärke",
+   "gen-16ksopo": "nämner butiksnamn och andra mått"
+  },
+  "oversatt": {}
+ },
+ "d96d8241": {
+  "dolj": {
+   "gen-1w5inj3": "innehåller personnamn",
+   "gen-qsydkf": "nämner leverans"
+  },
+  "oversatt": {}
+ },
+ "9b4603e7": {
+  "oversatt": {
+   "gen-1c86yll": "Perfekt darttavla för att ha det trevligt hemma. Rekommenderar den till fullo.",
+   "gen-1brvg10": "Den är bra, men jag ser ett enda problem. Pilarna ramlar lätt ur tavlan."
+  },
+  "dolj": {
+   "gen-m1t462": "motsäger sidan om belysningen"
+  }
+ },
+ "a4741c71": {
+  "dolj": {
+   "gen-1jb15z": "innehåller frågor och oklar text"
+  },
+  "oversatt": {}
+ }
+}
