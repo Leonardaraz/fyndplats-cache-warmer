@@ -1,1 +1,34 @@
-{}
+{
+ "65d79cc7": {
+  "oversatt": {
+   "gen-fogtmp": "Fungerar bra. Huvudet för rörmontering kunde vara bättre, men fungerar bra."
+  },
+  "dolj": {
+   "gen-12ivdb8": "Nämner fakturering och ett nytt köp",
+   "gen-ko7yws": "Beskriver annan användning än produktens",
+   "gen-1qx6qpe": "Nämner leverans och förpackning",
+   "gen-15c2gg0": "Nämner pris och värde"
+  }
+ },
+ "dc984492": {
+  "oversatt": {
+   "gen-5gusc3": "Mycket bra pneumatisk häftpistol. Den är lätt, praktisk och fungerar mycket bra med min kompressor. Klamrarna drivs in ordentligt och den är lätt att använda. Jag rekommenderar den."
+  },
+  "dolj": {}
+ },
+ "71380780": {
+  "oversatt": {
+   "gen-859y67": "Kylskåpet är bra men temperaturen går bara att ställa in för det vänstra facket. Synd"
+  },
+  "dolj": {
+   "gen-14wyufx": "Svenskspråkig recension med egen bild och egen berättelse"
+  }
+ },
+ "de37e8e4": {
+  "oversatt": {},
+  "dolj": {
+   "gen-195fbsw": "Har egen bild och personlig berättelse",
+   "gen-n9fp9t": "Har egen bild och nämner leverans och ljudkvalitet"
+  }
+ }
+}
