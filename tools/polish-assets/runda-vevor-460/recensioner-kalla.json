@@ -1,0 +1,133 @@
+{
+  "76964c23": {
+    "productId": "76964c23-cf9b-4c0f-913d-f83922ae4be6",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "41f7deed": {
+    "productId": "41f7deed-1e38-4a9e-966a-4ad8c56fda7c",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "27724f05": {
+    "productId": "27724f05-96e0-44c4-8db4-9fd42bccbb70",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "3c2db17e": {
+    "productId": "3c2db17e-5a86-4dc6-a767-2c913209fc04",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "da692d8e": {
+    "productId": "da692d8e-b4b5-4943-9b1d-fa63628517f8",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-u0drtd",
+        "betyg": 5,
+        "datum": "2026-12-08",
+        "foton": 0,
+        "text": "Very handi tool. Well built and a decent price I have used a lot for carrying brush and tree trimmings"
+      },
+      {
+        "id": "gen-8lztb",
+        "betyg": 5,
+        "datum": "2026-05-14",
+        "foton": 0,
+        "text": "Great value for a very well made product. Exceeded all my expectations...highly recommended"
+      }
+    ]
+  },
+  "07d8660a": {
+    "productId": "07d8660a-4746-4673-be77-79d0090eabe0",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-11pu83e",
+        "betyg": 5,
+        "datum": "2026-10-16",
+        "foton": 0,
+        "text": "Très pratique pour transporter des matériaux longs fait son job"
+      },
+      {
+        "id": "gen-ve5h9h",
+        "betyg": 5,
+        "datum": "2026-09-28",
+        "foton": 0,
+        "text": "Really nice rack. Wish i bought it with adjustable arms but solid none the less"
+      },
+      {
+        "id": "gen-tq4fte",
+        "betyg": 5,
+        "datum": "2026-08-11",
+        "foton": 2,
+        "text": "Bought the rack for my Isuzu DMax. Was quite straightforward to assemble. I had to cut out small pieces in the cargoliner. Very happy with it as I now can transport materials without any hassle on the pickup. The rack seems to be very sturdy and solid and the attaching clamps seems to work great."
+      },
+      {
+        "id": "gen-pl4yts",
+        "betyg": 4,
+        "datum": "2025-05-12",
+        "foton": 2,
+        "text": "I'd say the biggest drawback to this design is the multipiece crossbar. The multi peace cross bar does allow you to add a little extra section in the middle, I think, but it doesn't make up for the fact that the joint loosens up due to the compressibility of the member and overall has less rigidity. I would not go so far as to say. It is bad, but there are similar products on the market that have a single peace cross bar. On the other hand the alternatives cost more and don't come with free shipping. This one should be adequate for me since I probably will only use it a couple times a year and the rest of the time it will be hanging on the wall in my shop. I do like the camper shell style hold down clamps that don't require drilling any holes in your truck bed. Those certainly cover most of the price of the unit."
+      }
+    ]
+  },
+  "b97a2499": {
+    "productId": "b97a2499-c8fb-4ab1-b9c1-7190e359b3f9",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1wcuknt",
+        "betyg": 5,
+        "datum": "2026-10-19",
+        "foton": 0,
+        "text": "Ottima macchina per ghiaccio a cubetti, la utilizzo per servire drink al mio stand, riesce a produrre ghiaccio anche con temperature esterne estreme con cicli di circa 15 minuti, unica accortezza, deve essere sempre perfettamente in piano."
+      },
+      {
+        "id": "gen-1p9uku3",
+        "betyg": 4,
+        "datum": "2026-08-05",
+        "foton": 0,
+        "text": "Got this before a wedding. So far made over 500 lbs of ice with no issue at all. Super easy to connect to a water pipe or pull from a jug. Averages 15 minutes for a batch of ice when in a 65 degree basement. Only con is it holds about 6 lbs before the blocks hit the flap and stop production. It will hold the claimed 13lbs but you will have to knock the blocks down often at the end."
+      }
+    ]
+  },
+  "d480f7ec": {
+    "productId": "d480f7ec-74cc-4ec0-9362-f20d282165db",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
