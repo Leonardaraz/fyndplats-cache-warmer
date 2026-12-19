@@ -1,0 +1,115 @@
+{
+  "b6742f96": {
+    "productId": "b6742f96-871f-4640-afd6-9a4ae31c28b4",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "f9e282e9": {
+    "productId": "f9e282e9-657c-4cb6-b26d-9b38d60dba57",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-ipp9ap",
+        "betyg": 5,
+        "datum": "2026-09-26",
+        "foton": 0,
+        "text": "werkt perfect makkelijk niets ervaring en van de eerste x alles goed gemaakt......"
+      },
+      {
+        "id": "gen-1dbudk2",
+        "betyg": 5,
+        "datum": "2026-08-30",
+        "foton": 0,
+        "text": "Perfekt till alla th pressningar Bra prisnivå och Bra kvalite"
+      }
+    ]
+  },
+  "4ff21d0e": {
+    "productId": "4ff21d0e-4c37-4ffc-89c4-1b3b8e3d9ea1",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "8acd5e5d": {
+    "productId": "8acd5e5d-4de8-481a-bb49-f33a720dbd5a",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": []
+  },
+  "5d62fc8c": {
+    "productId": "5d62fc8c-269f-4f9f-9c4d-78844356ce99",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-8h02sg",
+        "betyg": 5,
+        "datum": "2026-10-25",
+        "foton": 0,
+        "text": "Un percance con la maquina y vevor lo resolvió rápidamente."
+      },
+      {
+        "id": "gen-1flzjat",
+        "betyg": 5,
+        "datum": "2026-10-22",
+        "foton": 1,
+        "text": "I'm really impressed by the quality and the performance. Already used it for the last 2 months and i will give it a 5 starts. The downside of it the cables are not that long, i must buy some longer one's 100% recommended"
+      },
+      {
+        "id": "gen-dgriey",
+        "betyg": 5,
+        "datum": "2026-10-12",
+        "foton": 0,
+        "text": "Looks and feels good for the cost. So far everything is working perfect."
+      },
+      {
+        "id": "gen-qkmhx9",
+        "betyg": 5,
+        "datum": "2026-10-10",
+        "foton": 2,
+        "text": "Exelent sveiseaparat, passer perfekt for tynn metal plater fra 0,6mm, har prøvd MIG. Manuelt justering som er mye bedre som digital justering. Veldig kompakt men kraftig, sveiser 4mm uten problem. Ved kjøp jeg betalte VAT, men når komt i posten, da VAT var ikke registrert og jeg måtte betale en gang til."
+      },
+      {
+        "id": "gen-18yu5xx",
+        "betyg": 5,
+        "datum": "2026-09-26",
+        "foton": 0,
+        "text": "Erfüllt voll die Erwartungen, Test mit Gas steht noch aus. Sehr feine Justierung. Zum Hobby schweißen völlig ausreichend"
+      }
+    ]
+  },
+  "fbf8e336": {
+    "productId": "fbf8e336-b402-457f-a76b-5d07001768c9",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-hn26ih",
+        "betyg": 4,
+        "datum": "2026-10-24",
+        "foton": 0,
+        "text": "Pünktliche Lieferung; einfache Nutzung mit einem Boot, das ca. 50 kg. wiegt. Bisher keine Probleme."
+      }
+    ]
+  }
+}
