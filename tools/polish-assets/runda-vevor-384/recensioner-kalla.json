@@ -1,0 +1,75 @@
+{
+  "48219f54": {
+    "productId": "48219f54-c1cb-454d-864b-23c21542fdf8",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "6b294c46": {
+    "productId": "6b294c46-3ce9-451e-a946-70ed1bba6254",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "db865082": {
+    "productId": "db865082-7add-4958-8bbe-a712b1e87bc0",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-6qf2k2",
+        "betyg": 5,
+        "datum": "2026-10-02",
+        "foton": 0,
+        "text": "Fantastico consigliatissimo! Struttura molto robusta e telo molto resistente"
+      },
+      {
+        "id": "gen-12hh4du",
+        "betyg": 5,
+        "datum": "2026-09-26",
+        "foton": 0,
+        "text": "Très vin produit mais une forte odeur se propage quand on l'ouvre pour la première foi."
+      },
+      {
+        "id": "gen-1lb2g2e",
+        "betyg": 5,
+        "datum": "2026-09-24",
+        "foton": 0,
+        "text": "Envoi tres bien emballer. mouvement fluide et silencieux le cable entre le store et le recepteur est un peu trop court, mais le récepteur utilise un signal radio ce qui permet de le dissimuler sans probleme d'utilisation. tres forte odeur chimique pendant 3 ou 4 jours, prévoyez de le laisser ouvert dans une piece aérer sinon c'est intenable l'écran répond a mes attentes, rien a redire"
+      },
+      {
+        "id": "gen-1magwyf",
+        "betyg": 5,
+        "datum": "2026-07-14",
+        "foton": 0,
+        "text": "Achat facile, livraison rapide et bien emballée, installation en 5 minutes, fonctionne parfaitement, image super."
+      }
+    ]
+  },
+  "b6ce6239": {
+    "productId": "b6ce6239-6cd3-406f-98ea-7dfced417da3",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1fce46j",
+        "betyg": 5,
+        "datum": "2026-10-24",
+        "foton": 0,
+        "text": "Excellent rapport qualité-prix! Nous utilisons cette aiguille vibrante dans le cadre de nos travaux de béton armé et elle remplit parfaitement sa fonction. Vibration efficace, matériel simple à utiliser et aucun souci particulier rencontré jusqu’à présent. Pour un prix aussi accessible, difficile de demander mieux. Quand on connaît le coût du matériel professionnel, c’est une excellente alternative. Bien entendu, il faudra voir comment elle vieillit avec les utilisations répétées, mais pour nos chantiers, l’achat est déjà largement justifié. Encore une bonne surprise de VEVOR!"
+      }
+    ]
+  }
+}
