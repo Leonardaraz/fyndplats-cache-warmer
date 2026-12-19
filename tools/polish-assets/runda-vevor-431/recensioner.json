@@ -1,1 +1,48 @@
-{}
+{
+ "22f3102a": {
+  "oversatt": {
+   "gen-1oy4c2z": "Utmärkt produkt tillräckligt robust och välgjord",
+   "gen-1qf0sd3": "Fungerar utmärkt men det är nog bäst att vara två personer vid monteringen."
+  },
+  "dolj": {
+   "gen-18cbo9z": "Personlig hälsoberättelse och hållbarhetspåstående"
+  }
+ },
+ "fd01b91e": {
+  "oversatt": {},
+  "dolj": {
+   "gen-efhvy5": "Gäller elsäkerhet och märkning",
+   "gen-fl332h": "Gäller en annan typ av fyllare och nämner leveransskick",
+   "gen-wl96lv": "Nämner pris och fyllnadstext"
+  }
+ },
+ "0e47e0c8": {
+  "oversatt": {
+   "gen-1xkj1ik": "Grytorna är utmärkta förutom att etiketterna på dem är nästan omöjliga att ta bort och det tog två timmar att få bort dem efter att jag provat flera produkter"
+  },
+  "dolj": {}
+ },
+ "1d3f78ff": {
+  "oversatt": {},
+  "dolj": {
+   "gen-18ez3m5": "Gäller skick vid leverans och har egen bild",
+   "gen-noqm3p": "Beskriver eget användningsområde"
+  }
+ },
+ "ce42e708": {
+  "oversatt": {
+   "gen-vsuwbu": "Stegen är stabil och har bra storlek",
+   "gen-1m4lbk0": "Fin stege och välgjord"
+  },
+  "dolj": {
+   "gen-eg1vdk": "Nämner pris"
+  }
+ },
+ "2a9bc6c0": {
+  "oversatt": {},
+  "dolj": {
+   "gen-cw4rnm": "Nämner pris och värde",
+   "gen-1odnr6u": "Nämner varumärke och ersättning"
+  }
+ }
+}
