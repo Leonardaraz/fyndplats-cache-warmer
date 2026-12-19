@@ -1,1 +1,40 @@
-{}
+{
+ "d247aca4": {
+  "oversatt": {},
+  "dolj": {
+   "gen-dclbok": "nämner beställning och retur"
+  }
+ },
+ "59ffcfe1": {
+  "oversatt": {},
+  "dolj": {
+   "gen-1vg90eq": "nämner leverans och pris",
+   "gen-9aiag3": "nämner märke och pris",
+   "gen-trgvl4": "innehåller prisomdöme"
+  }
+ },
+ "babb2fcb": {
+  "oversatt": {
+   "gen-1pe9xqf": "Maskinen fungerar mycket bra. Lite trög att stänga men gör jobbet mycket bra",
+   "gen-fv47s6": "Gör det den ska. Jag var lite rädd att jag hade köpt en för lätt version, men den fungerar perfekt för vårt användningsmönster.",
+   "gen-276hli": "Jag har testat vakuumförslutaren några gånger nu och den fungerar felfritt.",
+   "gen-ej1rbt": "Apparaten fungerar utmärkt. Mycket enkel och robust. Tillverkningskvaliteten är bra.",
+   "gen-1firjrl": "Apparat för hemmabruk. Perfekt för att vakuumförsluta kött och grönsaker."
+  },
+  "dolj": {
+   "gen-3e9fev": "nämner leverans",
+   "gen-1gn6rpb": "nämner pris",
+   "gen-jrzf5g": "egen ändring av produkten"
+  }
+ },
+ "f487ff2d": {
+  "oversatt": {
+   "gen-19vkeag": "Produkten verkar vara mycket robust och fungerar precis som jag hade hoppats och förväntat mig. Ett sågverk som har sina brister men ger användbart virke.",
+   "gen-1d8yg7f": "Fungerade som förväntat. Mycket robust utrustning. Jag använder det regelbundet för att såga stockar till balkar"
+  },
+  "dolj": {
+   "gen-1blu235": "nämner leverans",
+   "gen-8ni8e9": "nämner pris"
+  }
+ }
+}
