@@ -1,1 +1,41 @@
-{}
+{
+ "9a83781c": {
+  "oversatt": {},
+  "dolj": {
+   "gen-e25dtz": "svenskt originalspråk",
+   "gen-17fl3mm": "appnamn och värdeomdöme"
+  }
+ },
+ "8db38a08": {
+  "oversatt": {},
+  "dolj": {
+   "gen-1mi0290": "egen modifiering och prisomdöme"
+  }
+ },
+ "aef74ad5": {
+  "oversatt": {},
+  "dolj": {
+   "gen-of5wjx": "otydlig text och jämförelse med annan pump",
+   "gen-q4q2l8": "leveransomdöme"
+  }
+ },
+ "30d33b69": {
+  "oversatt": {
+   "gen-1povfdd": "Jag bytte ut min poolpump i början av året och den har fungerat perfekt i sex månader"
+  },
+  "dolj": {
+   "gen-1xiin01": "otydlig text",
+   "gen-zlswkk": "leverans och annan poolstorlek",
+   "gen-zoax7z": "prisomdöme",
+   "gen-1clnx21": "tidig användning",
+   "gen-1uztt51": "tjänst och före montering",
+   "gen-12g3xo3": "prisomdöme"
+  }
+ },
+ "1c7e0975": {
+  "oversatt": {
+   "gen-1mjugl3": "Den här kakelskäraren har bra kvalitet, det finns flera justerskruvar som gör det enkelt att rikta in och ställa den i rät vinkel, och två skärhjul, ett stort och ett litet, för strukturerade plattor, den mittersta skenan är robust och håller formen när tjockare plattor bryts."
+  },
+  "dolj": {}
+ }
+}
