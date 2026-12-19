@@ -100,8 +100,15 @@
     "dolda": 4,
     "kundVantar": 0,
     "annanArtikel": 0,
-    "okandArtikel": 2,
+    "okandArtikel": 1,
     "attBesluta": [
+      {
+        "id": "gen-12f9wq9",
+        "betyg": 5,
+        "datum": "2026-09-14",
+        "foton": 0,
+        "text": "Nice and heavy duty. Good quality. Would definitely buy again. Price could be a little lower though."
+      },
       {
         "id": "gen-1rw2x6f",
         "betyg": 5,
