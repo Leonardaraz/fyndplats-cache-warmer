@@ -1,1 +1,49 @@
-{}
+{
+ "272f9597": {
+  "oversatt": {
+   "gen-1pewpwy": "Jag köpte köttskäraren förra månaden och vi är supernöjda. Den har mycket kraft och går supermjukt. Ett riktigt bra köp"
+  },
+  "dolj": {
+   "gen-ljju13": "skriven direkt efter köpet, före längre användning"
+  }
+ },
+ "c4c97ad1": {
+  "oversatt": {
+   "gen-1iyp9bi": "Jag har bara använt den en gång och den presterade bra som väntat"
+  },
+  "dolj": {
+   "gen-80szxh": "egna användningsråd och gängmått",
+   "gen-1x6q22r": "nämner märkesnamn och yrke",
+   "gen-1kq9m75": "jämför pris och märke"
+  }
+ },
+ "60bce003": {
+  "oversatt": {},
+  "dolj": {
+   "gen-191epao": "nämner transportskada, support och pris"
+  }
+ },
+ "462ecda2": {
+  "oversatt": {},
+  "dolj": {
+   "gen-oluu6p": "egna användningssätt med annan utrustning"
+  }
+ },
+ "98ad6d2b": {
+  "oversatt": {},
+  "dolj": {
+   "gen-1cozej1": "nämner värde och pris",
+   "gen-fr1bli": "nämner leverans och pris",
+   "gen-7ym7qo": "egen ändring, märkesnamn och pris"
+  }
+ },
+ "7b5b1834": {
+  "oversatt": {
+   "gen-6opx6v": "Jag använder den väldigt mycket. Våfflorna blir superkrispiga, den är lätt att använda och rengöra, toppen"
+  },
+  "dolj": {
+   "gen-zhr0om": "nämner leverans och märke",
+   "gen-1t6omaj": "nämner pris"
+  }
+ }
+}
