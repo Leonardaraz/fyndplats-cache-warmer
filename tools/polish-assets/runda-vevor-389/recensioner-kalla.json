@@ -1,0 +1,90 @@
+{
+  "93af2c70": {
+    "productId": "93af2c70-a332-46d1-9112-7681f3b00937",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-6pxow6",
+        "betyg": 5,
+        "datum": "2026-09-03",
+        "foton": 2,
+        "text": "L,'articolo è arrivato danneggiato e la scatola dei contatti rotta hanno rimediato tempestivamente ottima assistenza post vendita"
+      },
+      {
+        "id": "gen-1vtjowd",
+        "betyg": 4,
+        "datum": "2026-10-17",
+        "foton": 0,
+        "text": "Ser bra ut, har inte hunnit montera den ännu och därmed inte provad. Därav en fyra."
+      }
+    ]
+  },
+  "4f0e3e3b": {
+    "productId": "4f0e3e3b-fb9b-46ab-8707-8553778caab4",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "22380f30": {
+    "productId": "22380f30-cf96-4411-9797-5a9271f64c1d",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-10dt9mv",
+        "betyg": 5,
+        "datum": "2026-10-17",
+        "foton": 0,
+        "text": "Great rope. Second purchase. Works for everything I need it to."
+      },
+      {
+        "id": "gen-tz9d2n",
+        "betyg": 5,
+        "datum": "2026-09-26",
+        "foton": 0,
+        "text": "Sehr gute Qualität und sehr schnelle Lieferung. Top Danke"
+      }
+    ]
+  },
+  "29dd4a3a": {
+    "productId": "29dd4a3a-c535-4fa8-af8a-1b562bbc4165",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1e1p1b6",
+        "betyg": 5,
+        "datum": "2026-10-02",
+        "foton": 0,
+        "text": "Works wonderfully well. Been using it in the boat and storage unit a lot."
+      },
+      {
+        "id": "gen-1cf83oh",
+        "betyg": 5,
+        "datum": "2026-08-09",
+        "foton": 1,
+        "text": "The ozone generator worked as expected, properly and reliably!"
+      },
+      {
+        "id": "gen-14z4l8f",
+        "betyg": 4,
+        "datum": "2026-10-09",
+        "foton": 0,
+        "text": "Fjerner lukt, men legger igjen en annen lukt som ikke er god. Må lufte godt og lenge."
+      }
+    ]
+  }
+}
