@@ -1,0 +1,134 @@
+{
+  "3c7af75a": {
+    "productId": "3c7af75a-acbb-4e17-bd21-a2287fde026c",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": []
+  },
+  "9c3a28c3": {
+    "productId": "9c3a28c3-e8e7-4199-add4-e2fa3f66fb52",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "9fc5161f": {
+    "productId": "9fc5161f-58e2-4b09-86b1-5ec58bd64d99",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-194nrbq",
+        "betyg": 5,
+        "datum": "2026-09-23",
+        "foton": 0,
+        "text": "Works just as it should. Ordering another one shortly."
+      },
+      {
+        "id": "gen-14qb6cd",
+        "betyg": 5,
+        "datum": "2026-09-11",
+        "foton": 0,
+        "text": "Easy to setup and prevents sparks from going where I don't want them while I sharpen my lawn mower blades."
+      },
+      {
+        "id": "gen-12h0h6d",
+        "betyg": 5,
+        "datum": "2026-09-08",
+        "foton": 0,
+        "text": "Bisher keine \"verblitzen\" Augen:D Dient aber überwiegend als Raumtrenner um nicht im Durchzug zu stehen beim schweißen. Das Gestell an sich könnte etwas stabiler sein, aber kann man gut bewegen, man muss nur etwas vorsichtig sein."
+      }
+    ]
+  },
+  "9f182054": {
+    "productId": "9f182054-4bdb-4200-98af-cafdc91149d0",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "6918ba8c": {
+    "productId": "6918ba8c-5abd-4c6a-abd2-e38cb09cad13",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-1rne6b7",
+        "betyg": 5,
+        "datum": "2026-10-22",
+        "foton": 0,
+        "text": "Does the job. I use it in a Black Soldier Fly breeding room."
+      }
+    ]
+  },
+  "823a135c": {
+    "productId": "823a135c-7d85-436f-841a-78954b97be2f",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": [
+      {
+        "id": "gen-165g361",
+        "betyg": 5,
+        "datum": "2026-10-30",
+        "foton": 0,
+        "text": "Satisfied. You should downlod Flaslabel Pro and then can use via Bluetooth windows computer."
+      },
+      {
+        "id": "gen-1syqwji",
+        "betyg": 5,
+        "datum": "2026-10-22",
+        "foton": 0,
+        "text": "Achizitionata in feb 2024 si isi face foarte bine treaba!"
+      }
+    ]
+  },
+  "de5f7656": {
+    "productId": "de5f7656-43e6-4fd0-800d-e936b68555ab",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "b9a0b5d7": {
+    "productId": "b9a0b5d7-e4ac-44b4-b0f8-dbe18bbc8246",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": [
+      {
+        "id": "gen-tmaeep",
+        "betyg": 5,
+        "datum": "2026-06-22",
+        "foton": 0,
+        "text": "It'd be perfect, better than a class 2 if it had another opening to fill so that I dont have to mess with the funnel. I give it 5 stars because it is still alot better than a standard can"
+      },
+      {
+        "id": "gen-ktfksu",
+        "betyg": 4,
+        "datum": "2026-03-23",
+        "foton": 0,
+        "text": "I have the 5 gallon cans and really liked the quality but thought it was a little heavy when fuller, so I got this 2.5 gallon thinking it would be easier to handle. It’s lighter for sure but because it shorter I’m having to tilt it higher to pour. And the spring on lid still very tight so it’s just an awkward angle to open lid, tilt can higher and then pour. Honestly it’s easier to use a half full 5 gallon can."
+      }
+    ]
+  }
+}
