@@ -413,6 +413,11 @@ den också ligga i Tunnelväxthus. Låga odlingstunnlar ligger bara i Tunnelväx
 växthusplast, värmare och drivbänkar ligger bara i Växthus & Odling. Gäller från det att
 kategorierna finns i Wix (runda S18).
 
+⚠️ **En byggvärmare på diesel hör inte till Dieselvärmare (2026-12-22).** Den sidan handlar om
+värmare till garage, husbil och båt, med avgasrör och 12 eller 24 volt. En varmluftsvärmare för
+verkstad och bygge, ofta 10 kW och uppåt, ligger i Värme, ventilation & AC. Heter den
+"Dieselvärmare …" kräver spärren kategorin: undanta den med `katUndantag` och skriv skälet.
+
 Sökordskategorin är den sida som rankar på huvudordet. **Dess text beskriver varutypen och
 aldrig sortimentet** *(Leonard 2026-11-04: "Fixa kategoribeskrivningarna och skriv så det
 inte kan bli fel igen")*: inga antal ("fyra av speglarna"), inga tak eller spann ("upp till

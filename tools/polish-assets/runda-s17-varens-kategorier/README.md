@@ -49,7 +49,9 @@ python3 -I bygg_skapa.py las       # läser tillbaka, eget anrop
 - **Kopplingarna är additiva.** Varorna ligger kvar i sina gamla kategorier.
 - Inte med, med flit: tre köksöar, ett barbord, ett festbord och ett väggskrivbord
   (inte klaffbord), rebounders (kvar i Bollsport), hoppborgar och skumklossar
-  (inte rutschkanor).
+  (inte rutschkanor), och byggvärmaren "Dieselvärmare 50 kW med termostat och hjul",
+  som publicerades samma kväll. Den värmer verkstäder och byggen och ligger i Värme,
+  ventilation & AC. Sidans råd om avgasrör och 12 eller 24 volt gäller inte den.
 
 Nya varor hamnar rätt av sig själva: `lib/polish/typkategori.ts` läser trädet ur
 Wix, och alla fyra namnen går att känna igen i ett produktnamn utan kodändring.
