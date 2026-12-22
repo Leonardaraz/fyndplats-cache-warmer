@@ -1,0 +1,39 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "303415d0": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Modell : M1H-ZP12-254A-1"
+ },
+ "56bdea0b": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Produktmodell : KNS-H80"
+ },
+ "873d7036": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "b4a519b8": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "cf23d6d2": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "da739e54": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Lastkapacitet : 5T"
+ },
+ "dd3b8928": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: 3T maxlast: Denna manuella lyftanordning har en heltålskonstruktion som är stöt- och brotttålig, vilket gör att en person enkelt kan flytta laster upp till 3T / 6600 lbs. Perfekt för att dra fallna träd, lyfta stålbalkar, maskiner och motordelar. | Artikelmodellnummer : HSH-3T-6M | Lastkapacitet : 6600 lbs / 3 T"
+ },
+ "f91ad30a": {
+  "tyska": "",
+  "svenska": ""
+ }
+}
