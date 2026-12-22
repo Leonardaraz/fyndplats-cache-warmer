@@ -1,0 +1,39 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "03a19469": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "421ef689": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Artikelmodellnummer : HS-T026K"
+ },
+ "59f19604": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Kapacitet : 2L"
+ },
+ "62786ab3": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "8e52d5c0": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "8e6c425d": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "ad7546a2": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Artikelmodellnummer : K5A177L"
+ },
+ "caed17f1": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Fritt luftflöde : 3,5 CFM/99 L/min"
+ }
+}
