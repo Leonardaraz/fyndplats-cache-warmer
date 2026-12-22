@@ -123,45 +123,6 @@
    "textTecken": 2165
   },
   {
-   "kort": "0008c139",
-   "pid": "0008c139-233f-4d83-9846-ffdf7bd7e28e",
-   "namn": "Endoskopkamera med två linser och 15 m kabel",
-   "slug": "endoskopkamera-2-linser-15-m",
-   "html": "<p>Inspektionskamera med två linser, 4,3 tums skärm och 15 m halvstyv kabel. Titta in i motorer, avlopp och ventilation.</p>\n\n<h2>Fram och åt sidan</h2>\n<p>En kamera tittar framåt och en åt sidan, så att du ser både gången och väggen.</p>\n\n<h2>Belysning som går att ställa</h2>\n<p>LED-lamporna runt linsen har 3 ljusstyrkor.</p>\n\n<h2>Spara bilder och film</h2>\n<p>Ta foto och spela in på minneskortet på 32 GB, och zooma upp till 4 gånger.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Två linser</p></li>\n<li><p>4,3 tums IPS-skärm</p></li>\n<li><p>15 m halvstyv kabel</p></li>\n<li><p>Kamera 8 mm med IP67</p></li>\n<li><p>Zoom upp till 4 gånger</p></li>\n<li><p>Batteri på 2000 mAh</p></li>\n<li><p>Krok, magnet och spegel</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Skärm:</span> 4,3 tum, IPS</p></li>\n<li><p><span style=\"font-weight: 700\">Kabellängd:</span> 15 m</p></li>\n<li><p><span style=\"font-weight: 700\">Kameradiameter:</span> 8 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Upplösning:</span> 1920 x 1080</p></li>\n<li><p><span style=\"font-weight: 700\">Batteri:</span> 2000 mAh</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 145 x 85 x 26 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 0,77 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av kabeln och linsen efter varje användning och ladda batteriet innan du lägger undan kameran.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur tunn är kameran?</span></p>\n<p>8 mm.</p>\n<p><span style=\"font-weight: 700\">Kan man se åt sidan?</span></p>\n<p>Ja, den har en sidokamera.</p>\n<p><span style=\"font-weight: 700\">Sparar den bilder?</span></p>\n<p>Ja, på ett kort på 32 GB.</p>\n<p><span style=\"font-weight: 700\">Tål kabeln vatten?</span></p>\n<p>Linsen har klass IP67.</p>\n<p><span style=\"font-weight: 700\">Hur laddas den?</span></p>\n<p>Via USB-C.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar skärmen och den hoprullade kabeln, och kameran i användning vid ett handfat.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Bryt strömmen innan du för in kameran i elektrisk utrustning.</li>\n<li>Låt motorn svalna före inspektion.</li>\n<li>Dra försiktigt om kabeln fastnar.</li>\n</ul>",
-   "seoTitel": "Endoskopkamera två linser 15 m | Fyndplats",
-   "seoBesk": "Inspektionskamera med front- och sidolins, 4,3 tums skärm, 15 m kabel, 32 GB-kort och tre ljusstyrkor.",
-   "media": [
-    {
-     "id": "b379ce_375cb266415e452fa1f34f375074b187~mv2.jpg",
-     "altText": "Endoskop med orange skärm och hoprullad kabel"
-    },
-    {
-     "id": "b379ce_686dee7c7d3745a69f42a4577f584635~mv2.jpg",
-     "altText": "Händer håller kameran vid ett handfat"
-    },
-    {
-     "id": "b379ce_b4f08e0b79204475a30c48df2838b0ff~mv2.jpg",
-     "altText": "Skärmen liggande framför kabeln"
-    },
-    {
-     "id": "b379ce_47801262e4ed4e8699ac4fe36ba2d285~mv2.jpg",
-     "altText": "Kabeln upprullad bakom skärmen"
-    },
-    {
-     "id": "b379ce_8e762c36f5b6476eb013cb78e09c2313~mv2.jpg",
-     "altText": "Skärmen stående med kamerahuvudet upptill"
-    }
-   ],
-   "kat": [
-    "Verktyg & Maskiner",
-    "Verktyg & Hemmafix"
-   ],
-   "sku": "FP-endoskopkamera-15-meter",
-   "variantId": "1281fdc3-52cf-4616-aca7-0cf691263a5f",
-   "textHash": "7daa0056d5215ac6",
-   "textTecken": 2229
-  },
-  {
    "kort": "c63a38c2",
    "pid": "c63a38c2-a3a6-42c6-af6e-1cebae437968",
    "namn": "Filterpatron 4,5 x 20 tum polyfosfat mot kalk",
