@@ -1,0 +1,37 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "1ae41e41": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Artikelmodellnummer : TDDC12V-1.6KW-D-10L"
+ },
+ "341aeae9": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "5ede981e": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "77404a62": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "b6ced24d": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "c250618e": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "d0f8cacb": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Maxkapacitet : 20T"
+ },
+ "d8602b50": {
+  "tyska": "",
+  "svenska": ""
+ }
+}
