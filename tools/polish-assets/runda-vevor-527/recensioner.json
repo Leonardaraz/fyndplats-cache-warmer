@@ -8,33 +8,6 @@
   },
   "dolj": {}
  },
- "6cbb5895": {
-  "oversatt": {
-   "gen-1xslblk": "Toppkvalitet, skulle köpa igen.",
-   "gen-1pou16p": "Jag älskar den. Allt var med och den är väldigt vacker. Tack.",
-   "gen-1o83rdb": "Mycket bra produkt och väldigt prisvärd. Rekommenderar den.",
-   "gen-nqj4fa": "De här värmefaten var vackra och bra! Vi hade sås i dem på en fest och det fungerade jättebra! Rekommenderar dem absolut.",
-   "gen-1e8j26t": "Riktigt fin. Ger ett djärvt och elegant intryck! Fin kvalitet och välbyggd."
-  },
-  "dolj": {
-   "gen-c67isc": "handlar bara om leveranstiden",
-   "gen-1hhztql": "handlar bara om beställning och leverans",
-   "gen-1bjag96": "gäller en silverfärgad modell",
-   "gen-r253lm": "gäller en modell med flera kantiner",
-   "gen-10oq6ep": "gäller en rund modell"
-  }
- },
- "7da5b6b6": {
-  "oversatt": {
-   "gen-k4v1z3": "Mycket för pengarna. Fungerar som väntat. Kommer absolut att köpa fler.",
-   "gen-177v38": "Det här är min första recension och jag är verkligen nöjd, både med produkten, hur lätt den är att använda och att den är så prisvärd. På mitt första cateringuppdrag för 60 gäster höll maten rätt temperatur från klockan 11 till 15. Jag rekommenderar de här värmarna.",
-   "gen-1epp7ne": "Riktigt lätt att sätta ihop och ser fin ut. Jag har använt den till både varm och kall mat. Ett av stativen strulade först, men det gick att lösa.",
-   "gen-1owhar1": "De fungerade jättebra på två bröllop där vi skötte cateringen. Det enda var att de ledade benen och stången mellan dem inte verkade sitta så bra, och man får hålla koll på muttrar och skruvar eftersom de ibland lossnar. I övrigt fungerar de jättebra och vi tänker använda dem igen. Jag gillar att de går att fälla ihop och tar mindre plats än vanliga stativ. Jag skulle rekommendera dem."
-  },
-  "dolj": {
-   "gen-khuwzj": "fråga till säljaren om saknade delar"
-  }
- },
  "28f12fc0": {
   "oversatt": {
    "gen-cvdqq": "Stämmer med beskrivningen och passar perfekt på vår traktor. Tack!",
@@ -51,9 +24,10 @@
  },
  "a7e9a96a": {
   "oversatt": {
-   "gen-hnh8mg": "Supertålig. Går fint att bogsera efter en motorbåt, och man vet att den klarar sig utan punktering när den når sanden på stranden.",
-   "gen-ofcpm9": "Fin och stadig ring i snygga färger. Det enda jag har att anmärka på är proppen. Den är svår att skruva i och snöret som håller fast den vid ringen sitter inte kvar, så den är lätt att tappa bort och det blir krångligare att pumpa. Jag skulle köpa igen."
+   "gen-hnh8mg": "Supertålig. Går fint att bogsera efter en motorbåt, och man vet att den klarar sig utan punktering när den når sanden på stranden."
   },
-  "dolj": {}
+  "dolj": {
+   "gen-ofcpm9": "innehåller ett namn"
+  }
  }
 }
