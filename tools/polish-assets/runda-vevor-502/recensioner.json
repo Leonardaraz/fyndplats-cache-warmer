@@ -19,10 +19,10 @@
   "dolj": {}
  },
  "2904b5dd": {
-  "oversatt": {
-   "gen-eensql": "Smidiga och kompakta spännare för en biltransportvagn. Krokarna går precis i låshålen i lastgolvet och passar bra på kedjorna. Bara greppet på de svarta ringarna är så där, de snurrar löst på leden så det blir svårare att snabbt vrida upp och dra åt för hand."
-  },
-  "dolj": {}
+  "oversatt": {},
+  "dolj": {
+   "gen-eensql": "Originalet bär ett namn"
+  }
  },
  "d2833e4e": {
   "oversatt": {
