@@ -1,0 +1,337 @@
+{
+ "runda": "runda-vevor-539",
+ "produkter": [
+  {
+   "kort": "fed227b1",
+   "pid": "fed227b1-39c3-48ac-a873-34a9419a1053",
+   "namn": "Fläktmotor 1/2 hk för luftvärmare, 3 varvtal",
+   "slug": "flaktmotor-halv-hk-tre-varvtal",
+   "html": "<p>Fläktmotor på 1/2 hk för direktdrivna fläktar i luftvärmare och luftbehandlingsaggregat. Tre varvtal och kondensator medföljer.</p>\n\n<h2>Tre hastigheter</h2>\n<p>Välj mellan 1300, 1100 och 800 varv i minuten.</p>\n\n<h2>Kondensatorn är med</h2>\n<p>En kondensator på 15 mikrofarad och 450 V följer med, så att du har rätt del till motorn.</p>\n\n<h2>Rätt rotationsriktning</h2>\n<p>Motorn går moturs sett från axeln. Jämför med din gamla motor innan du byter.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Effekt 1/2 hk</p></li>\n<li><p>Spänning 220 V, 50 Hz</p></li>\n<li><p>Tre varvtal</p></li>\n<li><p>Axel 10 mm i diameter</p></li>\n<li><p>Axellängd 20 mm</p></li>\n<li><p>Kondensator medföljer</p></li>\n<li><p>Hölje i metall</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 1/2 hk</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 220 V, 50 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Ström:</span> 2,6 A</p></li>\n<li><p><span style=\"font-weight: 700\">Varvtal:</span> 1300, 1100 och 800 varv/min</p></li>\n<li><p><span style=\"font-weight: 700\">Axeldiameter:</span> 10 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Axellängd:</span> 20 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Kondensator:</span> 15 mikrofarad, 450 V</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 179 x 172,5 x 181 mm</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Håll ventilationshålen i höljet fria från damm och kontrollera att fästena sitter fast.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken motor kan den ersätta?</span></p>\n<p>En direktdriven fläktmotor med samma mått, spänning och rotationsriktning.</p>\n<p><span style=\"font-weight: 700\">Åt vilket håll går den?</span></p>\n<p>Moturs sett från axeln.</p>\n<p><span style=\"font-weight: 700\">Hur stor är fästdiametern?</span></p>\n<p>170 mm.</p>\n<p><span style=\"font-weight: 700\">Är motorn enfas?</span></p>\n<p>Ja, den är en enfasmotor.</p>\n<p><span style=\"font-weight: 700\">Följer kondensatorn med?</span></p>\n<p>Ja.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar motorn med kablar och etikett, och på en bild kondensatorn bredvid.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Låt en behörig elektriker koppla in motorn.</li>\n<li>Bryt strömmen före allt arbete.</li>\n<li>Kondensatorn kan vara laddad även efter att strömmen brutits.</li>\n<li>Kör motorn med skyddsgaller eller kåpa runt roterande delar.</li>\n</ul>",
+   "seoTitel": "Fläktmotor 1/2 hk med kondensator | Fyndplats",
+   "seoBesk": "Enfas fläktmotor på 220 V med tre varvtal, 10 mm axel och medföljande kondensator, för direktdrivna fläktar.",
+   "media": [
+    {
+     "id": "b379ce_e15cefca7d3e4c0089a7b59977251bb1~mv2.jpg",
+     "altText": "Svart fläktmotor med färgade kablar"
+    },
+    {
+     "id": "b379ce_2f35babb8bc84527a15aa2d3275dd762~mv2.jpg",
+     "altText": "Motorn bredvid sin kondensator"
+    },
+    {
+     "id": "b379ce_1a0d99904d414e9f90a3f05e8b507cae~mv2.jpg",
+     "altText": "Motorn liggande med axeln framåt"
+    },
+    {
+     "id": "b379ce_9efe9572b48e486ba58beba5ab1561cd~mv2.jpg",
+     "altText": "Motorn sedd från sidan med utdragna kablar"
+    },
+    {
+     "id": "b379ce_ca0a1365b8fe4bf596e61efd1329d846~mv2.jpg",
+     "altText": "Närbild på motorn och etiketten"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Värme, ventilation & AC"
+   ],
+   "sku": "FP-flaktmotor-halv-hk-trevarv",
+   "variantId": "2fa7ca5f-cd9d-4327-a714-8df83b029c7b",
+   "textHash": "8a3a166dbac828a4",
+   "textTecken": 2464
+  },
+  {
+   "kort": "9927bf27",
+   "pid": "9927bf27-52ae-4e09-9cc7-b285a9688a34",
+   "namn": "Linjärt ställdon 12 V, 250 mm slaglängd, 1000 N",
+   "slug": "linjart-stalldon-12-v-250-mm",
+   "html": "<p>Linjärt ställdon för 12 V med 250 mm slaglängd och 1000 N kraft, till lyftbord, fåtöljer, luckor och fönster inomhus.</p>\n\n<h2>Stadig rörelse</h2>\n<p>Tryckstången går 15 mm i sekunden och ger en kraft på upp till 1000 N.</p>\n\n<h2>Fästen följer med</h2>\n<p>Monteringsfästen och sprintar hjälper dig att sätta upp ställdonet. En styrenhet köps separat.</p>\n\n<h2>För torra miljöer</h2>\n<p>Aluminiumhöljet är gjort för inomhusbruk. Håll vatten borta från motorn.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Slaglängd 250 mm</p></li>\n<li><p>Kraft upp till 1000 N</p></li>\n<li><p>Matas med 12 V likström</p></li>\n<li><p>Hastighet 15 mm/s</p></li>\n<li><p>Monteringsfästen medföljer</p></li>\n<li><p>Hölje i aluminiumlegering</p></li>\n<li><p>Kapslingsklass IP54</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 12 V likström</p></li>\n<li><p><span style=\"font-weight: 700\">Slaglängd:</span> 250 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Kraft:</span> 1000 N</p></li>\n<li><p><span style=\"font-weight: 700\">Hastighet:</span> 15 mm/s</p></li>\n<li><p><span style=\"font-weight: 700\">Längd indragen:</span> 355 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Längd utdragen:</span> 605 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Strömförbrukning:</span> 5 ampere</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av kolvstången med en torr trasa och kontrollera att fästpunkterna sitter fast.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken strömkälla passar?</span></p>\n<p>12 V likström.</p>\n<p><span style=\"font-weight: 700\">Följer en styrenhet med?</span></p>\n<p>Styrenheten köps separat.</p>\n<p><span style=\"font-weight: 700\">Kan den gå oavbrutet?</span></p>\n<p>Den är gjord för korta körningar med vila emellan.</p>\n<p><span style=\"font-weight: 700\">Går den att använda ute?</span></p>\n<p>Den är avsedd för inomhusbruk.</p>\n<p><span style=\"font-weight: 700\">Hur lång är den indragen?</span></p>\n<p>355 mm.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar ställdonet från flera håll, fästena och en montering på ett fönster.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Håll fingrar borta från rörliga leder.</li>\n<li>Håll belastningen inom 1000 N.</li>\n<li>Låt motorn vila mellan körningarna.</li>\n<li>Bryt strömmen före montering.</li>\n</ul>",
+   "seoTitel": "Linjärt ställdon 12 V 250 mm slag | Fyndplats",
+   "seoBesk": "Ställdon för 12 V med 250 mm slaglängd, 1000 N och monteringsfästen, till lyftbord, luckor och fåtöljer.",
+   "media": [
+    {
+     "id": "b379ce_b786a071e472465bae6bc79412ea59ad~mv2.jpg",
+     "altText": "Silverfärgat ställdon med fäste"
+    },
+    {
+     "id": "b379ce_a7a10808dc1542a4a3f0dcb2aa821dd3~mv2.jpg",
+     "altText": "Ställdonet monterat på ett takfönster"
+    },
+    {
+     "id": "b379ce_189f03615f8349568a60c4634429dee6~mv2.jpg",
+     "altText": "Ställdonet med fästen och sprintar"
+    },
+    {
+     "id": "b379ce_ece4ff3332ab4e4494230d53d6479b70~mv2.jpg",
+     "altText": "Ställdonet med svart kabel"
+    },
+    {
+     "id": "b379ce_a0cfdfc243114f7383e32a7107c13a0d~mv2.jpg",
+     "altText": "Utdraget ställdon snett från sidan"
+    },
+    {
+     "id": "b379ce_7f46b54d94ff4e6f83cf621b5f065d8b~mv2.jpg",
+     "altText": "Ställdonet stående med hoprullad kabel"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Verktyg & Hemmafix"
+   ],
+   "sku": "FP-stalldon-linjart-slag-250",
+   "variantId": "ceef42f0-0ee7-4044-880b-2fee596264da",
+   "textHash": "f89a286fde665762",
+   "textTecken": 2341
+  },
+  {
+   "kort": "adebbeb6",
+   "pid": "adebbeb6-898d-4d2a-944d-47585a8b7aa1",
+   "namn": "Solcellsladdare 20 W för 12 V-batterier med MPPT",
+   "slug": "solcellsladdare-20-w-12-v-mppt",
+   "html": "<p>Solpanel på 20 W med MPPT-regulator och kablar, som underhållsladdar 12 V-batterier i bil, husbil, båt eller motorcykel.</p>\n\n<h2>Håller batteriet vid liv</h2>\n<p>Panelen laddar när fordonet står, och regulatorn styr laddningen efter spänningen.</p>\n\n<h2>Ställbar vinkel</h2>\n<p>Fästet går att ställa från 0 till 60 grader så att panelen vänds mot solen.</p>\n\n<h2>Två sätt att ansluta</h2>\n<p>Välj krokodilklämmor eller ringkabelskor. En förlängning på 300 cm ger god räckvidd.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>20 W monokristallin panel</p></li>\n<li><p>För 12 V-batterier</p></li>\n<li><p>MPPT-regulator</p></li>\n<li><p>Fäste 0 till 60 grader</p></li>\n<li><p>Förlängningskabel 300 cm</p></li>\n<li><p>Härdat glas</p></li>\n<li><p>Kapslingsklass IP67</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 20 W</p></li>\n<li><p><span style=\"font-weight: 700\">Batterispänning:</span> 12 V</p></li>\n<li><p><span style=\"font-weight: 700\">Cell:</span> Monokristallint kisel</p></li>\n<li><p><span style=\"font-weight: 700\">Regulator:</span> Extern MPPT</p></li>\n<li><p><span style=\"font-weight: 700\">Panelmått:</span> 373 x 370 x 20 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 1,57 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Kapslingsklass:</span> IP67</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av glaset regelbundet och håll det fritt från damm, löv och snö.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka batterier passar?</span></p>\n<p>12 V-batterier av typerna LiFePO4, Li-jon, AGM, gel, SLA och EFB.</p>\n<p><span style=\"font-weight: 700\">Vad får man i satsen?</span></p>\n<p>Panel, regulator, fäste, förlängningskabel och två anslutningskablar.</p>\n<p><span style=\"font-weight: 700\">Kan den sitta på ett fordon?</span></p>\n<p>Ja, fäst både fästet och basen ordentligt om fordonet rör sig.</p>\n<p><span style=\"font-weight: 700\">Vad används den till?</span></p>\n<p>Att underhålla laddningen i batterier som står länge.</p>\n<p><span style=\"font-weight: 700\">Kan vinkeln ändras?</span></p>\n<p>Ja, mellan 0 och 60 grader.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar panelen från flera håll och satsen med regulator och kablar.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Koppla regulatorn till batteriet före panelen.</li>\n<li>Vänd klämmorna rätt, röd mot plus.</li>\n<li>Undvik kortslutning mellan polerna.</li>\n<li>Ladda på en ventilerad plats.</li>\n</ul>",
+   "seoTitel": "Solcellsladdare 20 W 12 V med MPPT | Fyndplats",
+   "seoBesk": "Underhållsladda 12 V-batterier med 20 W solpanel, MPPT-regulator, ställbart fäste och anslutningskablar.",
+   "media": [
+    {
+     "id": "b379ce_9434cfa7193f4ea093543bf4f5fd03ed~mv2.jpg",
+     "altText": "Kvadratisk solpanel rakt framifrån"
+    },
+    {
+     "id": "b379ce_b9bc356daa004285b1e99267aac7438c~mv2.jpg",
+     "altText": "Panelen med regulator och kablar"
+    },
+    {
+     "id": "b379ce_5e8b9ebcfef44f74b3a24b25a69b61bd~mv2.jpg",
+     "altText": "Solpanelen liggande snett"
+    },
+    {
+     "id": "b379ce_778c2db9128a4a28b8072e8dee568f25~mv2.jpg",
+     "altText": "Panelen uppställd på sitt fäste"
+    },
+    {
+     "id": "b379ce_3e9ce35c3f1849ffa345f648b5389740~mv2.jpg",
+     "altText": "Solpanelen med fästet nedåt"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Elbilsladdning & solenergi"
+   ],
+   "sku": "FP-solcellsladdare-husbil-mppt",
+   "variantId": "02fa8d4b-8f0c-4a86-a8cf-894d61860414",
+   "textHash": "f97af9e03a8e0907",
+   "textTecken": 2480
+  },
+  {
+   "kort": "28f4f928",
+   "pid": "28f4f928-9d17-4605-8215-cb90857a0702",
+   "namn": "Diamantklinga 450 mm för betong, våt och torr",
+   "slug": "diamantklinga-450-mm-betong",
+   "html": "<p>Diamantklinga på 450 mm för våt och torr kapning av betong, kakel, tegel och natursten. Centrumhålet är 25,4 mm.</p>\n\n<h2>Lasersvetsade segment</h2>\n<p>Diamantsegmenten är lasersvetsade mot en stomme av legerat stål och är 12 mm höga.</p>\n\n<h2>Raka snitt</h2>\n<p>De platta tänderna ger ett jämnt snitt vid kapning och spårning.</p>\n\n<h2>Många material</h2>\n<p>Klingan går i betong, armerad betong, kakel, cementskiva, tegel och marmor.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Diameter 450 mm</p></li>\n<li><p>Centrumhål 25,4 mm</p></li>\n<li><p>Segmenthöjd 12 mm</p></li>\n<li><p>Våt och torr kapning</p></li>\n<li><p>Lasersvetsade segment</p></li>\n<li><p>Stomme av legerat stål</p></li>\n<li><p>Vikt 3,98 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Diameter:</span> 450 mm, 18 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Centrumhål:</span> 25,4 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Segmenthöjd:</span> 12 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Tandform:</span> Platta tänder</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 3,98 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Antal:</span> 1</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Skölj av slam efter våtkapning, torka klingan och förvara den plant eller upphängd.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka maskiner passar den?</span></p>\n<p>Stensågar och golvsågar som tar klingor på 450 mm med 25,4 mm fäste.</p>\n<p><span style=\"font-weight: 700\">Kan man kapa torrt?</span></p>\n<p>Ja, men våtkapning kyler klingan och binder dammet.</p>\n<p><span style=\"font-weight: 700\">Vad kan den såga?</span></p>\n<p>Betong, kakel, tegel, marmor och liknande sten.</p>\n<p><span style=\"font-weight: 700\">Hur höga är segmenten?</span></p>\n<p>12 mm.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>3,98 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar klingan från flera vinklar och monterad i en såg.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Kontrollera att maskinen klarar klingans diameter och varvtal.</li>\n<li>Använd skyddsglasögon, hörselskydd och andningsskydd.</li>\n<li>Ha klingskyddet på.</li>\n<li>Kassera klingan om den har sprickor.</li>\n</ul>",
+   "seoTitel": "Diamantklinga 450 mm 25,4 mm hål | Fyndplats",
+   "seoBesk": "Klinga på 450 mm med lasersvetsade diamantsegment för våt och torr kapning av betong, kakel och tegel.",
+   "media": [
+    {
+     "id": "b379ce_2b64aea1fb4f4cd096630e733a8ec29e~mv2.jpg",
+     "altText": "Diamantklinga snett framifrån"
+    },
+    {
+     "id": "b379ce_0a05d69d49e3491aafee9b01ea50625f~mv2.jpg",
+     "altText": "Klingan monterad i en kapsåg"
+    },
+    {
+     "id": "b379ce_b172ce49cf174f368c24d6db9d0ca212~mv2.jpg",
+     "altText": "Klingan rakt framifrån"
+    },
+    {
+     "id": "b379ce_c25c2b4314e64b589b7e9e3c941e0f87~mv2.jpg",
+     "altText": "Klingan vinklad så att segmenten syns"
+    },
+    {
+     "id": "b379ce_6c38ba73457f45c084e55a77456e5f4b~mv2.jpg",
+     "altText": "Diamantklingan sedd från sidan"
+    },
+    {
+     "id": "b379ce_82feeee9fa4644b0b2ce27bf9b724258~mv2.jpg",
+     "altText": "Klingan med logotyp på stommen"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Verktygstillbehör"
+   ],
+   "sku": "FP-diamantklinga-betong-450",
+   "variantId": "2d3e075c-9347-409a-9007-cc88af4a93c4",
+   "textHash": "5e52f002aa9760f1",
+   "textTecken": 2256
+  },
+  {
+   "kort": "a89ecdbe",
+   "pid": "a89ecdbe-d910-4d82-9bf1-9bcc4c331391",
+   "namn": "Elvinsch ATV 2041 kg med trådlös fjärrkontroll",
+   "slug": "elvinsch-fyrhjuling-2041-kg",
+   "html": "<p>Elvinsch på 12 V för fyrhjuling eller terrängfordon, med 2041 kg nominell dragkraft, syntetlina och både trådlös och trådbunden kontroll.</p>\n\n<h2>Lätt lina</h2>\n<p>Linan av polyeten med 12 trådar väger lite, flyter på vatten och har röd markering på de sista varven.</p>\n\n<h2>Två fjärrkontroller</h2>\n<p>Den trådlösa når 20 m, och den trådbundna har du till hands vid fordonet.</p>\n\n<h2>Planetväxel</h2>\n<p>Motorn på 2,2 hk driver genom en växel med utväxlingen 128,2 till 1.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Dragkraft 2041 kg</p></li>\n<li><p>Drivs med 12 V</p></li>\n<li><p>Syntetisk lina</p></li>\n<li><p>Två fjärrkontroller</p></li>\n<li><p>Motor på 2,2 hk</p></li>\n<li><p>Kapslingsklass IP55</p></li>\n<li><p>Vikt 9,5 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Dragkraft:</span> 2041 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 12 V likström</p></li>\n<li><p><span style=\"font-weight: 700\">Motor:</span> 2,2 hk</p></li>\n<li><p><span style=\"font-weight: 700\">Lina:</span> Polyeten, 0,6 cm x 1188,7 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Utväxling:</span> 128,2</p></li>\n<li><p><span style=\"font-weight: 700\">Trådlös räckvidd:</span> 20 m</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 35,4 x 11,7 x 12,3 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 9,5 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Skölj av lera efter körning, låt linan torka och rulla upp den under lätt spänning.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilket batteri passar?</span></p>\n<p>Ett batteri på 12 V.</p>\n<p><span style=\"font-weight: 700\">Hur kopplas den in?</span></p>\n<p>Med de färgmärkta strömkablarna till batteriet.</p>\n<p><span style=\"font-weight: 700\">Vilka fordon passar den?</span></p>\n<p>Fyrhjulingar och terrängfordon med plats för vinschfäste.</p>\n<p><span style=\"font-weight: 700\">Hur styr man den?</span></p>\n<p>Med trådlös eller trådbunden kontroll.</p>\n<p><span style=\"font-weight: 700\">Vad är linan gjord av?</span></p>\n<p>Polyeten.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar vinschen med lina, krok och elektronik från flera håll.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Vinschen är enbart till för dragning på marken.</li>\n<li>Stå vid sidan om linan när den är spänd.</li>\n<li>Låt minst 5 varv ligga kvar på trumman.</li>\n<li>Använd handskar och håll händerna borta från trumman.</li>\n</ul>",
+   "seoTitel": "Elvinsch ATV 2041 kg syntetlina 12 V | Fyndplats",
+   "seoBesk": "Vinsch för fyrhjuling på 12 V med 2041 kg dragkraft, syntetisk lina, krok och trådlös samt trådbunden kontroll.",
+   "media": [
+    {
+     "id": "b379ce_510a763f959f4c5491c958900c074445~mv2.jpg",
+     "altText": "Svart vinsch med orange lina och krok"
+    },
+    {
+     "id": "b379ce_94e55e5a95dd44ed9581640b642ab6e5~mv2.jpg",
+     "altText": "Vinschen med relä, kablar och fjärrkontroll"
+    },
+    {
+     "id": "b379ce_58bc5964c5b14b45a5fcbe0eb6014f95~mv2.jpg",
+     "altText": "Vinschen snett framifrån"
+    },
+    {
+     "id": "b379ce_fd0fea29c72c46d3bc3197f33a7ad524~mv2.jpg",
+     "altText": "Vinschen rakt framifrån med röd markering"
+    },
+    {
+     "id": "b379ce_a4f2c5c841c64a97ba3567d168599ef1~mv2.jpg",
+     "altText": "Vinschen med kroken mot linstyrningen"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Vinschar"
+   ],
+   "sku": "FP-elvinsch-fyrhjuling-syntet",
+   "variantId": "6392e3ef-30fe-4820-b03c-14c00717bc5c",
+   "textHash": "a4c7ee5347cfa3a9",
+   "textTecken": 2461
+  },
+  {
+   "kort": "d33c9ad4",
+   "pid": "d33c9ad4-94dc-4cd8-b16d-65f783f90a95",
+   "namn": "Rökprovare 12 V för läckor i bil, luft och rök",
+   "slug": "rokprovare-12-v-lackagetest-bil",
+   "html": "<p>Rökprovare på 12 V som hjälper dig att hitta läckor i vakuumslangar, insug, turborör, avgassystem och bränsleångsystem.</p>\n\n<h2>Först luft, sedan rök</h2>\n<p>Kontrollera tätheten i luftläge och byt sedan till rök för att se var det läcker.</p>\n\n<h2>Mätare för stort och smått</h2>\n<p>Tryckmätaren visar stora läckor och flödesmätaren med ratt hjälper dig att hitta små.</p>\n\n<h2>Delar för anslutning</h2>\n<p>Pluggsats i 8 delar, konadapter, adapter för bränsleångor och koppling för inloppsporten.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Matas med 12 V</p></li>\n<li><p>Luftläge och rökläge</p></li>\n<li><p>Tryck och flödesmätare</p></li>\n<li><p>Två inbyggda luftpumpar</p></li>\n<li><p>Utflöde 8 l/min</p></li>\n<li><p>Överhettningsindikator</p></li>\n<li><p>Delar för anslutning medföljer</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 12 V likström</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 65 W</p></li>\n<li><p><span style=\"font-weight: 700\">Utgångstryck:</span> 1,3 till 1,6 bar</p></li>\n<li><p><span style=\"font-weight: 700\">Flöde:</span> 8 l/min</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Stål, aluminium, mässing och silikon</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 238 x 160 x 210 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 3,49 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Låt apparaten svalna, torka av höljet och förvara slangar och pluggar tillsammans.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka fordon passar den?</span></p>\n<p>Bilar, lastbilar, motorcyklar, fyrhjulingar och båtar.</p>\n<p><span style=\"font-weight: 700\">Hur får den ström?</span></p>\n<p>Från ett batteri på 12 V.</p>\n<p><span style=\"font-weight: 700\">Vad händer om den blir för varm?</span></p>\n<p>Den stänger av sig för att svalna.</p>\n<p><span style=\"font-weight: 700\">Hur tätar man systemet?</span></p>\n<p>Med pluggarna och adaptrarna i satsen.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>3,49 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar apparaten, tillbehören och ett test i ett motorrum.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Stäng av motorn och låt den svalna före test.</li>\n<li>Arbeta på en ventilerad plats.</li>\n<li>Håll öppen låga borta.</li>\n<li>Koppla klämmorna till rätt pol.</li>\n</ul>",
+   "seoTitel": "Rökprovare 12 V för läcksökning bil | Fyndplats",
+   "seoBesk": "Hitta läckor i insug, slangar och avgassystem med rökprovare på 12 V, tryckmätare, flödesmätare och pluggar.",
+   "media": [
+    {
+     "id": "b379ce_dec4e8a5544147c1a7c92c422062af9a~mv2.jpg",
+     "altText": "Orange apparat med handtag sedd bakifrån"
+    },
+    {
+     "id": "b379ce_547cf2a719484763b562b7355ed159b8~mv2.jpg",
+     "altText": "Apparaten i ett öppet motorrum"
+    },
+    {
+     "id": "b379ce_053c099756b94338a28a90b72b41b614~mv2.jpg",
+     "altText": "Apparaten med slangar, pluggar och kablar"
+    },
+    {
+     "id": "b379ce_f1c481b9a9fc439a851bcd4e883fdfd9~mv2.jpg",
+     "altText": "Framsidan med mätare och knappar"
+    },
+    {
+     "id": "b379ce_6d6dd206efd34f1b9150f7e042b8231b~mv2.jpg",
+     "altText": "Apparaten rakt framifrån"
+    },
+    {
+     "id": "b379ce_4e6838ce4023405b816729d47b9e1ae2~mv2.jpg",
+     "altText": "Apparaten snett med flödesröret synligt"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Verkstadsutrustning"
+   ],
+   "sku": "FP-rokprovare-lacksokning",
+   "variantId": "de39ccd4-960c-47ff-ad6b-548476b6c9ca",
+   "textHash": "c62a0bba3afdfc13",
+   "textTecken": 2402
+  },
+  {
+   "kort": "bcf251ea",
+   "pid": "bcf251ea-6208-4335-a9a4-0be2b4f9085a",
+   "namn": "Handpump för brunn i gjutjärn, 6 m lyfthöjd",
+   "slug": "handpump-brunn-gjutjarn-6-m",
+   "html": "<p>Handpump i svart gjutjärn med hög fot, som lyfter vatten upp till 6 m ur grunda brunnar. Du pumpar för hand, helt elfritt.</p>\n\n<h2>Vatten när strömmen går</h2>\n<p>Perfekt till trädgården, dammen, gården eller campingen.</p>\n\n<h2>Böjt handtag och krokpip</h2>\n<p>Handtaget följer handens form och pipen håller kvar hinken medan den fylls.</p>\n\n<h2>Skruvas fast</h2>\n<p>Foten har fyra hål för skruvar mot ett plant underlag.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Lyfter upp till 6 m</p></li>\n<li><p>Gjutjärn och kolstål</p></li>\n<li><p>Anslutning NPT 1-1/4 tum</p></li>\n<li><p>Höjd 1290 mm</p></li>\n<li><p>Fyra monteringshål</p></li>\n<li><p>Krok för hink</p></li>\n<li><p>Svart retrodesign</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Lyfthöjd:</span> 6 m</p></li>\n<li><p><span style=\"font-weight: 700\">Cylinder:</span> 7,62 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Anslutning:</span> NPT 1-1/4 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Fotens diameter:</span> 185 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Hålavstånd:</span> 148 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 400 x 240 x 1290 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 26,6 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Töm pumpen före frost, torka av den och bättra på lacken om den skadas.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur djup brunn klarar den?</span></p>\n<p>Upp till 6 m.</p>\n<p><span style=\"font-weight: 700\">Vilken gänga har den?</span></p>\n<p>NPT 1-1/4 tum, en amerikansk rörgänga. Välj en koppling som passar den.</p>\n<p><span style=\"font-weight: 700\">Hur monteras den?</span></p>\n<p>Med skruvar genom hålen i foten.</p>\n<p><span style=\"font-weight: 700\">Går vattnet att dricka?</span></p>\n<p>Låt ett laboratorium analysera vattnet innan du dricker det.</p>\n<p><span style=\"font-weight: 700\">Vad väger pumpen?</span></p>\n<p>26,6 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar pumpen från flera håll och uppställd på en gräsmatta med hink.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Skruva fast foten innan du pumpar.</li>\n<li>Håll barn borta från det rörliga handtaget.</li>\n<li>Lyft pumpen med två personer.</li>\n</ul>",
+   "seoTitel": "Brunnspump för hand i gjutjärn 6 m | Fyndplats",
+   "seoBesk": "Svart handpump i gjutjärn för grunda brunnar, lyfter vatten upp till 6 m och har hinkkrok och hög fot.",
+   "media": [
+    {
+     "id": "b379ce_2e2aab7412b94935984f39343046661c~mv2.jpg",
+     "altText": "Svart handpump i gjutjärn"
+    },
+    {
+     "id": "b379ce_b1ec2d5f41aa4adf8f58e692f633ba21~mv2.jpg",
+     "altText": "Pumpen på en gräsmatta med hink"
+    },
+    {
+     "id": "b379ce_1d5335b923174c46979a86fa5a16605b~mv2.jpg",
+     "altText": "Handpumpen med vatten ur pipen"
+    },
+    {
+     "id": "b379ce_7c987a1c204447928c8fa82f2341f612~mv2.jpg",
+     "altText": "Pumpen snett framifrån"
+    },
+    {
+     "id": "b379ce_e57af89e40174a51870a5b21c2b94280~mv2.jpg",
+     "altText": "Pumpen sedd från sidan"
+    },
+    {
+     "id": "b379ce_5dd8fe9342cb404d926880d61b10c215~mv2.jpg",
+     "altText": "Handpumpen med handtaget åt höger"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Trädgårdsdekor & Belysning"
+   ],
+   "sku": "FP-brunnspump-gjutjarn-hand",
+   "variantId": "e802b75f-4cec-4192-9d27-024ebb3facc9",
+   "textHash": "ad76e2191d177b48",
+   "textTecken": 2256
+  },
+  {
+   "kort": "6557ca5a",
+   "pid": "6557ca5a-49ff-4945-be98-e6bf968fd323",
+   "namn": "LED-skylt programmerbar i fullfärg, 990 x 350 mm",
+   "slug": "led-skylt-fullfarg-programmerbar",
+   "html": "<p>Programmerbar LED-skylt i fullfärg för butik, café eller bar. Skriv rullande text, visa klocka och rörliga bilder och styr allt från mobilen.</p>\n\n<h2>Styr med appen</h2>\n<p>Koppla mobilen via Bluetooth och redigera budskapet. Det går även att använda en Windowsdator.</p>\n\n<h2>Syns på håll</h2>\n<p>Panelen har 32 x 96 bildpunkter med P10 i full färg.</p>\n\n<h2>Häng upp den</h2>\n<p>Två krokar på ovansidan gör den lätt att fästa på vägg eller vid entrén.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Fullfärgsdisplay P10</p></li>\n<li><p>Upplösning 32 x 96</p></li>\n<li><p>Styrs med app</p></li>\n<li><p>Rullande text, tid och GIF</p></li>\n<li><p>Ram i aluminium</p></li>\n<li><p>Två krokar</p></li>\n<li><p>Kapslingsklass IP65</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Upplösning:</span> 32 x 96 bildpunkter</p></li>\n<li><p><span style=\"font-weight: 700\">Pixeltyp:</span> P10</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Aluminium, ABS och LED-panel</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 990 x 350 x 55 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 5,3 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Kapslingsklass:</span> IP65</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av framsidan försiktigt med en torr, mjuk trasa när strömmen är bruten.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur ändrar man texten?</span></p>\n<p>Med appen via Bluetooth eller med programvara på en Windowsdator.</p>\n<p><span style=\"font-weight: 700\">Vad kan den visa?</span></p>\n<p>Text, datum, tid och GIF-bilder.</p>\n<p><span style=\"font-weight: 700\">Hur stor är den?</span></p>\n<p>990 x 350 x 55 mm.</p>\n<p><span style=\"font-weight: 700\">Kan den stå ute?</span></p>\n<p>Den har kapslingsklass IP65.</p>\n<p><span style=\"font-weight: 700\">Går den att vända på höjden?</span></p>\n<p>Ja, den kan visa både vågrätt och lodrätt.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar skylten med olika budskap och en mobil med appen.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Kontrollera att strömförsörjningen passar ditt eluttag före inkoppling.</li>\n<li>Häng skylten i fästen som bär vikten.</li>\n<li>Skydda kontakter och skarvar mot väta.</li>\n</ul>",
+   "seoTitel": "Programmerbar LED-skylt i fullfärg P10 | Fyndplats",
+   "seoBesk": "LED-skylt i fullfärg för butik och bar, med rullande text och GIF som du styr från mobilen via Bluetooth.",
+   "media": [
+    {
+     "id": "b379ce_2eb3442ae2b84ff3b3330bd52ef07019~mv2.jpg",
+     "altText": "Svart LED-skylt med färgglad text"
+    },
+    {
+     "id": "b379ce_8add859943944e73add7f1bab5d88b3e~mv2.jpg",
+     "altText": "Mobil med app framför en tänd skylt"
+    },
+    {
+     "id": "b379ce_d445df77fcd248e786a79a70353cc247~mv2.jpg",
+     "altText": "Skylten med gul text"
+    },
+    {
+     "id": "b379ce_c0e547caee1d4849be9ac55ca2bb18bf~mv2.jpg",
+     "altText": "Skylten med hamburgare och öppettider"
+    },
+    {
+     "id": "b379ce_77fad84620d04197838d90c30b6d3979~mv2.jpg",
+     "altText": "Skylten med flaskor och välkomsttext"
+    },
+    {
+     "id": "b379ce_391ffba9df2f42fe9fc1ae65a6c7f9e0~mv2.jpg",
+     "altText": "Skylten liggande med kabel"
+    }
+   ],
+   "kat": [
+    "Företag & Proffs",
+    "Butik, evenemang & trafik"
+   ],
+   "sku": "FP-ledskylt-fullfarg-p10",
+   "variantId": "66b893e6-2171-4a3e-8fba-1d04559b45ec",
+   "textHash": "4d02752b3132334b",
+   "textTecken": 2263
+  }
+ ]
+}
