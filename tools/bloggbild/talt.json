@@ -1,0 +1,80 @@
+[
+ {
+  "ut": "public/blog-talt-3d.jpg",
+  "typ": "omslag",
+  "etikett": "KÖPGUIDE 2027",
+  "rubrik": "Uppblåsbart tält",
+  "accent": "så väljer du rätt",
+  "form": 1.0,
+  "brickor": [
+   {
+    "x": 640,
+    "y": 820,
+    "storlek": 260,
+    "z": -60,
+    "ry": 16,
+    "bild": "https://static.wixstatic.com/media/b379ce_353985081a654bf081564c10c702684f~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 900,
+    "y": 845,
+    "storlek": 300,
+    "z": 30,
+    "ry": 0,
+    "bild": "https://static.wixstatic.com/media/b379ce_32766c9af4a34622988a95f9f75d0de6~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 1160,
+    "y": 820,
+    "storlek": 260,
+    "z": -60,
+    "ry": -16,
+    "bild": "https://static.wixstatic.com/media/b379ce_27b43216b7704f9195da603eb9b02e70~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   }
+  ]
+ },
+ {
+  "ut": "public/blog-talt-snabbval.webp",
+  "typ": "val",
+  "etikett": "SNABBVALET",
+  "rubrik": "Tre uppblåsbara tält",
+  "accent": "för de flesta",
+  "form": 1.0,
+  "skyltTop": 965,
+  "brickor": [
+   {
+    "x": 250,
+    "y": 810,
+    "storlek": 300,
+    "z": -40,
+    "ry": 12,
+    "marke": "ENKLAST",
+    "namn": "2–4 personer",
+    "fakta": "Klart på 3 minuter",
+    "bild": "https://static.wixstatic.com/media/b379ce_353985081a654bf081564c10c702684f~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 600,
+    "y": 835,
+    "storlek": 335,
+    "z": 20,
+    "ry": 0,
+    "marke": "TVÅ RUM",
+    "namn": "2–3 personer",
+    "fakta": "3 000 mm vattenpelare",
+    "bild": "https://static.wixstatic.com/media/b379ce_32766c9af4a34622988a95f9f75d0de6~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 950,
+    "y": 810,
+    "storlek": 300,
+    "z": -40,
+    "ry": -12,
+    "marke": "FAMILJEN",
+    "namn": "6–8 personer",
+    "fakta": "420 × 270 cm",
+    "bild": "https://static.wixstatic.com/media/b379ce_27b43216b7704f9195da603eb9b02e70~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   }
+  ]
+ }
+]

@@ -1,17 +1,17 @@
 ---
-title: "Elbil för barn, gåbil eller sparkbil – så väljer du rätt efter ålder (köpguide 2026)"
-seo_title: "Elbil för barn – köpguide och jämförelse 2026"
+title: "Elbil för barn, gåbil eller sparkbil – så väljer du rätt efter ålder (köpguide 2027)"
+seo_title: "Elbil för barn – köpguide och jämförelse 2027"
 slug: elbil-akbil-barn-kopguide
 meta_description: "Elbil för barn: välj rätt efter ålder i tre steg – gåbil från 12 månader, 6 V från 18 månader, 12 V med fjärrkontroll från 3 år och 24 V för 6–12 år."
 primary_keyword: elbil för barn
 category: Köpguider
 publish_date: 2026-10-23
-updated_date: 2026-11-28
-cover: /blog-elbil-barn-3d.jpg
+updated_date: 2026-12-22
+cover: /blog-elbil-barn-2027-3d.jpg
 alt: "Tre fordon för barn som brickor i en mörk studio: en gåbil med skjutstång, en blå terrängbil med fjädring och en elgokart"
 ---
 
-# Elbil för barn, gåbil eller sparkbil – så väljer du rätt efter ålder (köpguide 2026)
+# Elbil för barn, gåbil eller sparkbil – så väljer du rätt efter ålder (köpguide 2027)
 
 Börja med barnet, inte med modellen. Ålder, vikt och längd avgör vilket fordon som passar, och färgen och märket väljer du sist. Den här guiden tar dig dit i tre steg.
 
@@ -97,11 +97,11 @@ Ska bilen ut på gräset behövs grova hjul och gärna fjädring.
 
 ### Plats för två – och bilar som snurrar
 
-I en tvåsitsig gäller maxvikten båda barnen tillsammans. [Toyota FJ](/produkt/elbil-barn-toyota-fj-tva-saten-fjarrkontroll) har två säten och en motor på 24 V, och fjärrkontrollen når 25 m. [Radiobilen](/produkt/radiobil-for-barn-rosa-fjarrkontroll) snurrar ett helt varv på stället och passar från 1,5 år, och [svängbilen](/produkt/elektrisk-svangbil-barn-wigglebil-tva-motorer-rgb-ljus) går på motor eller på barnets egna rörelser.
+I en tvåsitsig gäller maxvikten båda barnen tillsammans. [Toyota FJ](/produkt/elbil-barn-toyota-fj-tva-saten-fjarrkontroll) har två säten och en motor på 24 V, och fjärrkontrollen når 25 m. [Radiobilen](/produkt/radiobil-for-barn-rosa-fjarrkontroll) snurrar ett helt varv på stället och passar från 1,5 år, och [svängbilen](/produkt/svangbil-barn-wigglebil) har ingen motor alls: barnet vrider ratten fram och tillbaka, och bilen rullar framåt.
 
 [![Toyota FJ elbil för barn 3–8 år – 24 V, två säten och fjärrkontroll](https://static.wixstatic.com/media/b379ce_6f8feb51edba492fa60320564a41ec2e~mv2.jpg)](/produkt/elbil-barn-toyota-fj-tva-saten-fjarrkontroll "Toyota FJ, två säten →")
 [![Radiobil för barn med fjärrkontroll, snurrar 360°, 1,5–5 år](https://static.wixstatic.com/media/b379ce_9fb9b13f21124cb9b5ae258a22422776~mv2.jpg)](/produkt/radiobil-for-barn-rosa-fjarrkontroll "Radiobil som snurrar, från 1,5 år →")
-[![Elektrisk svängbil för barn – wigglebil med två motorer, RGB-ljus och musik](https://static.wixstatic.com/media/b379ce_b3751563792848af91c3f5a1e69af149~mv2.jpg)](/produkt/elektrisk-svangbil-barn-wigglebil-tva-motorer-rgb-ljus "Svängbil med två motorer →")
+[![Flicka som sitter på en beige svängbil utan pedaler och hålls i ett rött dragrep](https://static.wixstatic.com/media/b379ce_e936c3596abd4915b401559ad177d6e0~mv2.jpg)](/produkt/svangbil-barn-wigglebil "Svängbil utan motor, 2–6 år →")
 
 ### För större barn, 6–12 år
 
@@ -134,7 +134,7 @@ Transportstyrelsen räknar ett fordon som lekfordon om det inte kan eller får k
 
 ## Beställ, montera och ladda
 
-Beräknad leverans är 3–6 arbetsdagar. Ska fordonet ligga under granen, beställ senast tisdag 15 december, så är det framme senast onsdag 23 december. Fordonen kommer i delar och monteras av en vuxen, och batteriet ska laddas fullt före första turen, så beställ gärna några dagar tidigare om du vill ha god tid. Första laddningen tar 2–12 timmar beroende på modell.
+Beräknad leverans är 3–6 arbetsdagar. Fordonen kommer i delar och monteras av en vuxen, och batteriet ska laddas fullt före första turen. Ska fordonet bli en present, beställ därför minst två veckor före dagen, så hinner du montera och ladda i lugn och ro. Första laddningen tar 2–12 timmar beroende på modell.
 
 Förvara fordonet torrt och inomhus på vintern, och ladda batteriet minst en gång i månaden medan det står. Ett batteri som får stå urladdat tappar kapacitet för gott.
 

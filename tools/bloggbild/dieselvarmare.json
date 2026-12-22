@@ -1,0 +1,41 @@
+[
+ {
+  "ut": "public/blog-dieselvarmare-3d.jpg",
+  "typ": "omslag",
+  "etikett": "KÖPGUIDE 2027",
+  "rubrik": "Dieselvärmare",
+  "accent": "så väljer du rätt",
+  "form": 1.0,
+  "brickor": [
+   { "x": 640, "y": 820, "storlek": 260, "z": -60, "ry": 16, "bild": "https://static.wixstatic.com/media/b379ce_f1cef3ef70814cd68e88fb7f0c8d922e~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg" },
+   { "x": 900, "y": 845, "storlek": 300, "z": 30, "ry": 0, "bild": "https://static.wixstatic.com/media/b379ce_b480537942704cbfb525851e2929f3f4~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg" },
+   { "x": 1160, "y": 820, "storlek": 260, "z": -60, "ry": -16, "bild": "https://static.wixstatic.com/media/b379ce_3349a914eca94761bbdd5f3713d2e2d4~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg" }
+  ]
+ },
+ {
+  "ut": "public/blog-dieselvarmare-snabbval.webp",
+  "typ": "val",
+  "etikett": "SNABBVALET",
+  "rubrik": "Tre dieselvärmare",
+  "accent": "för de flesta",
+  "form": 1.0,
+  "skyltTop": 965,
+  "brickor": [
+   { "x": 250, "y": 810, "storlek": 300, "z": -40, "ry": 12, "marke": "ENKLAST", "namn": "Allt-i-ett, 12 volt", "fakta": "5 liters tank", "bild": "https://static.wixstatic.com/media/b379ce_3349a914eca94761bbdd5f3713d2e2d4~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg" },
+   { "x": 600, "y": 835, "storlek": 335, "z": 20, "ry": 0, "marke": "APP OCH LARM", "namn": "Allt-i-ett, vit", "fakta": "Kolmonoxidlarm", "bild": "https://static.wixstatic.com/media/b379ce_f1cef3ef70814cd68e88fb7f0c8d922e~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg" },
+   { "x": 950, "y": 810, "storlek": 300, "z": -40, "ry": -12, "marke": "LITET UTRYMME", "namn": "2 kW, separat tank", "fakta": "Upp till 38 timmar", "bild": "https://static.wixstatic.com/media/b379ce_517e6c8bc05e422687d9286ce0f54865~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg" }
+  ]
+ },
+ {
+  "ut": "public/blog-dieselvarmare-natt.webp",
+  "typ": "steg",
+  "etikett": "EN NATT PÅ TIO TIMMAR",
+  "rubrik": "Så mycket diesel",
+  "accent": "går det åt",
+  "pelare": [
+   { "x": 250, "y": 985, "hojd": 130, "bredd": 270, "form": 1.0, "varde": "1–2,5 l", "vardeStorlek": 56, "rad": "2 kW, förarhytt<br>och liten båt", "bild": "https://static.wixstatic.com/media/b379ce_517e6c8bc05e422687d9286ce0f54865~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg" },
+   { "x": 600, "y": 985, "hojd": 190, "bredd": 280, "form": 1.0, "varde": "2–3,5 l", "vardeStorlek": 60, "rad": "Vanlig storlek,<br>husvagn och husbil", "bild": "https://static.wixstatic.com/media/b379ce_3349a914eca94761bbdd5f3713d2e2d4~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg" },
+   { "x": 950, "y": 985, "hojd": 250, "bredd": 270, "form": 1.0, "varde": "6 l", "vardeStorlek": 60, "rad": "De största,<br>för fullt hela natten", "bild": "https://static.wixstatic.com/media/b379ce_d3e3cdd8abc749239d31c8a12749d196~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg" }
+  ]
+ }
+]

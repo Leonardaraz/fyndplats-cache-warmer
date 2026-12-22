@@ -1,146 +1,199 @@
 ---
-title: "Dieselvärmare till husbil och husvagn – köpguide 2026"
-seo_title: "Dieselvärmare husbil – köpguide 2026"
+title: "Dieselvärmare – köpguide 2027 för husbil, husvagn, garage och båt"
+seo_title: "Dieselvärmare – köpguide 2027"
 slug: dieselvarmare-kopguide-2026
-meta_description: "2, 5 eller 8 kW – vilken effekt behöver du? Så väljer du dieselvärmare till husbil, husvagn och båt: förbrukning, montering, styrning och säkerhet."
+meta_description: "Dieselvärmare 2027: välj rätt i tre steg. Storlek, tank, ström och säkerhet för husbil, husvagn, garage och båt, och vad den drar på en natt."
+primary_keyword: dieselvärmare
 category: Köpguider
 publish_date: 2026-08-14
-cover: https://static.wixstatic.com/media/b379ce_cfd9dc9471f3478a86425ef3d551513f~mv2.jpg
-alt: "Dieselvärmare 8 kW allt-i-ett med 5 liters tank, LCD-panel och fjärrkontroll"
-primary_keyword: dieselvärmare husbil
+updated_date: 2026-12-22
+cover: /blog-dieselvarmare-3d.jpg
+alt: "Tre dieselvärmare som brickor i en mörk studio: en vit allt-i-ett med nivåfönster för tanken, en stående orange modell och en svart allt-i-ett med två handtag"
 ---
 
-# Dieselvärmare till husbil och husvagn – köpguide 2026
+# Dieselvärmare – köpguide 2027 för husbil, husvagn, garage och båt
 
-Den stora skillnaden mellan att campa i maj och att campa i oktober är inte vädret. Det är om du har värme ombord. En dieselvärmare gör september och oktober till årets bästa campingmånader – tomma ställplatser, färger i skogen, inga myggor – och den gör en kall morgon i mars till något du kan sova igenom.
+En dieselvärmare ger torr och jämn värme där det inte finns något element: i husbilen, husvagnen, förarhytten, båten och verkstaden. Den klarar en natt på några liter diesel, och med timer är det varmt när du vaknar. Men det är ett tekniskt köp, och avgaserna måste ut. Den här guiden gör valet enkelt: tre steg, våra favoriter och reglerna du behöver kunna.
 
-Men det är ett tekniskt köp. Effekt, montering, styrning och framför allt avgashanteringen skiljer modellerna åt, och det är lätt att köpa fel. Den här guiden går igenom vad som faktiskt avgör – och vilka fyra värmare vi själva säljer.
+> **Kort svar:** Till husbilen eller husvagnen räcker en allt-i-ett-värmare med 5 liters tank. Ställ den på plats, led avgasröret ut i det fria och koppla in 12 volt. Till en förarhytt eller en liten båt räcker en på 2 kW. Räkna med 2–3,5 liter diesel på en natt, och ha alltid en egen kolmonoxidvarnare där du sover.
+
+## Snabbval – våra favoriter
+
+[![Tre dieselvärmare i en studio: en svart allt-i-ett för 12 volt, en vit med app och kolmonoxidlarm och en liten på 2 kW med separat tank](/blog-dieselvarmare-snabbval.webp)](/kategori/dieselvarmare "Se alla dieselvärmare →")
+
+- **Enklast:** [svart allt-i-ett för 12 volt](/produkt/dieselvarmare-5-8-kw-svart-allt-i-ett-12-volt-lcd). Tank på 5 liter, LCD-panel, timer och en fjärrkontroll som når 30 meter.
+- **Med app och larm:** [vit allt-i-ett med Bluetooth](/produkt/dieselvarmare-5-8-kw-vit-allt-i-ett-5-l-tank-bluetooth). Du styr den från mobilen, och ett inbyggt larm varnar för kolmonoxid och stänger av värmaren.
+- **Förarhytt och liten båt:** [2 kW med separat tank](/produkt/dieselvarmare-2-kw-orange-10-l-tank-lcd-fjarrkontroll). Drar 0,12–0,26 liter i timmen och går upp till 38 timmar på 10 liter.
+- **Fast montering:** [5–8 kW med 10-liters tank](/produkt/dieselvarmare-5-8-kw-kolfiber-12-v-10-l-tank). Värmare och tank var för sig, med rör, slang och bränslepump i satsen.
+- **Garage och verkstad:** [allt-i-ett med nätadapter](/produkt/dieselvarmare-5-8-kw-kamouflage-bluetooth-co-larm). Går på 12 eller 24 volt eller från vägguttaget, och har kolmonoxidlarm.
+- **Mest värme:** [4,1 kW med 9-liters tank](/produkt/dieselvarmare-portabel-12-24-v-4-1-kw-9-l-orange), för dig som behöver mer än de vanliga ger.
+
+[![Svart dieselvärmare allt-i-ett för 12 volt med två handtag, LCD-panel och nivåfönster](https://static.wixstatic.com/media/b379ce_3349a914eca94761bbdd5f3713d2e2d4~mv2.jpg)](/produkt/dieselvarmare-5-8-kw-svart-allt-i-ett-12-volt-lcd "Enklast: allt-i-ett, 12 volt →")
+[![Vit dieselvärmare allt-i-ett med 5 liters tank, Bluetooth-app och kolmonoxidlarm](https://static.wixstatic.com/media/b379ce_f1cef3ef70814cd68e88fb7f0c8d922e~mv2.jpg)](/produkt/dieselvarmare-5-8-kw-vit-allt-i-ett-5-l-tank-bluetooth "Med app och larm →")
+[![Dieselvärmare på 2 kW i orange och svart, för separat tank på 10 liter](https://static.wixstatic.com/media/b379ce_517e6c8bc05e422687d9286ce0f54865~mv2.jpg)](/produkt/dieselvarmare-2-kw-orange-10-l-tank-lcd-fjarrkontroll "Liten: 2 kW →")
+[![Dieselvärmare 5–8 kW med kolfibermönster, för fast montering med separat tank](https://static.wixstatic.com/media/b379ce_4a2a904b326245b4b503a3e5bc1211a2~mv2.jpg)](/produkt/dieselvarmare-5-8-kw-kolfiber-12-v-10-l-tank "Fast montering, 10 liter →")
+[![Dieselvärmare i kamouflage med bärhandtag, nätadapter och kolmonoxidlarm](https://static.wixstatic.com/media/b379ce_bed3f1cfbaaa48afaa881c316d12193a~mv2.jpg)](/produkt/dieselvarmare-5-8-kw-kamouflage-bluetooth-co-larm "Garage: med nätadapter →")
+[![Orange portabel dieselvärmare på 4,1 kW med tank på 9 liter](https://static.wixstatic.com/media/b379ce_9fb7edc577b84a94ab3f9e75a1b9eaf6~mv2.jpg)](/produkt/dieselvarmare-portabel-12-24-v-4-1-kw-9-l-orange "Mest värme: 4,1 kW →")
 
 ## Så fungerar en dieselvärmare
 
-Principen är enkel och det är den som gör värmaren säker att sova med, förutsatt att den är rätt monterad.
+Värmaren bränner lite diesel i en sluten brännkammare. Luften till lågan sugs in utifrån, och avgaserna går ut genom ett eget rör. En fläkt blåser rumsluften förbi den heta kammaren och ut i utrymmet. Lågan och luften du andas möts alltså aldrig, så länge rören är hela och rätt dragna.
 
-Värmaren suger in luft **utifrån**, förbränner en liten mängd diesel i en **sluten brännkammare** och skickar avgaserna ut genom ett eget rör. Värmen överförs genom en värmeväxlare till en helt separat luftström, som blåses in i kupén. Förbränningsluften och kupéluften möts alltså aldrig.
+Därför blir värmen torr, till skillnad från gasol som brinner öppet och ger fukt på rutorna. Batteriet driver bara fläkten, pumpen och styrningen. Nackdelen är ljudet: för många modeller anges upp till 75 dB, så ställ den inte bredvid huvudkudden.
 
-Det ger tre saker som ett gasolelement inte ger:
+## Så väljer du rätt dieselvärmare i tre steg
 
-- **Torr värme.** Förbränningen sker i ett slutet system, så du får ingen fukt i kupén. Gasol bildar vattenånga som lägger sig som kondens på fönster och i textilier.
-- **Låg strömförbrukning.** Värmen kommer från dieseln, inte från batteriet. Batteriet driver bara fläkt och pump.
-- **Egen bränslekälla.** Fem liter diesel räcker natten ut. Ingen gasolflaska att byta mitt i november.
+### Steg 1: Platsen – allt i ett eller separat tank
 
-Nackdelen: den låter. Alla modeller i den här klassen ligger runt 75 dB vid själva enheten, ungefär som en kraftig köksfläkt. Det är därför placeringen spelar roll – i ett förvaringsutrymme eller under golvet hörs den betydligt mindre än stående mitt i kupén.
+| Typ | Så är den byggd | Passar |
+|---|---|---|
+| Allt-i-ett | Tank, pump och värmare i samma låda med handtag, 7–12 kg | Husbil, husvagn, verkstad och den som flyttar värmaren mellan fordon |
+| Separat tank | Värmaren för sig, 5–6 kg, och en tank på 10 liter bredvid | Skåpbil, förarhytt, båt och annan fast montering |
 
-## Vilken effekt behöver du?
+En allt-i-ett-värmare ställer du på plats och lyfter ur när säsongen är slut. Avgasröret ska ut i det fria också när värmaren är flyttbar.
 
-Det här är den fråga folk googlar mest, och den där det är dyrast att gissa fel. En för stor värmare är faktiskt sämre än en lagom – den når måltemperaturen, stryper ner till lågeffekt och sotar igen brännkammaren i längden.
+Med separat tank kan värmaren sitta under en bänk eller i ett förvaringsutrymme, och då låter det mindre i kupén. Monteringen kräver hål för avgaser, förbränningsluft och bränsle.
 
-- **2 kW** – förarhytt, liten båt eller ett litet skåp. En lastbilshytt eller en kajuta.
-- **5 kW** – normal husvagn eller husbil. Det vanligaste valet, och rätt för de flesta.
-- **8 kW** – stor husbil, dålig isolering eller sträng kyla. Marginal när det verkligen biter.
+### Steg 2: Storleken – titta på förbrukningen, inte bara på wattsiffran
 
-En varning om kvadratmetersiffrorna du ser i produktblad: **de varierar mellan tillverkare och ska läsas som ungefärliga.** Två 8 kW-värmare kan vara angivna till 10–15 respektive 15–20 m² utan att någon ljuger – de har bara räknat på olika isolering. Isoleringen och hur många fönster du har betyder mer än kvadratmetrarna. En välisolerad vinterhusvagn på 20 m² klarar sig bättre på 5 kW än en oisolerad skåpbil på 10 m².
+De flesta dieselvärmare säljs som 2 kW eller 5–8 kW. Se det som en storleksklass. Hur varmt det blir avgörs av hur mycket diesel värmaren bränner, och en liter diesel innehåller knappt 10 kWh.
 
-Tumregel: **välj 5 kW om du inte har ett konkret skäl att välja något annat.**
+Så här räknar du: ta värmarens högsta förbrukning i liter per timme och multiplicera med nio. Då får du ungefär hur många kilowatt värme den ger som mest.
 
-## Vad drar den i praktiken?
+| Märkt som | Värme som mest | Räcker till |
+|---|---|---|
+| 2 kW | cirka 2 kW, vid 0,25 l/h | Förarhytt, ruffbåt och litet tält |
+| 5–8 kW | drygt 3 kW, vid 0,35–0,4 l/h | Husvagn, husbil och skåpbil |
+| 5–8 kW, hög förbrukning | 4–5 kW, vid 0,5–0,6 l/h | Stor husbil, dålig isolering och verkstad |
 
-Förbrukningen ligger mellan 0,15 och 0,52 liter i timmen beroende på modell och vilken effekt du kör. Det låter abstrakt, så räkna på en natt:
+Isoleringen betyder mer än ytan. En välisolerad vinterhusvagn klarar sig med mindre värme än en oisolerad skåpbil. Välj inte för stort heller: en stor värmare i ett litet utrymme går mest på låg effekt, och då sotar den lättare igen.
 
-En natt är runt tio timmar. På medeleffekt, säg 0,3 l/h, blir det **cirka tre liter**. En femlitersstank räcker alltså natten ut med marginal – och en 20-liters dunk i förvaringsluckan räcker en hel långhelg.
+### Steg 3: Strömmen, styrningen och larmet
 
-Kör du på full effekt hela tiden går det åt mer, men det gör man sällan: värmaren stryper ner själv när måltemperaturen är nådd.
+- **12 eller 24 volt.** Husbil, husvagn och båt har oftast 12 volt, lastbilar 24. Många av värmarna klarar båda.
+- **Nätadapter.** Ska värmaren gå från ett vägguttag, välj en där adaptern följer med.
+- **Fjärrkontroll eller app.** Fjärrkontrollen når 10–30 meter, så du kan starta värmen från sängen eller på väg till bilen. Med Bluetooth gör du det från mobilen.
+- **Timer.** Ställ in den en halvtimme innan du vill gå upp.
+- **Kolmonoxidlarm.** Värmare med larm varnar vid 300 ppm och stänger av sig vid 500 ppm. Det är ett extra skydd och ersätter inte varnaren där du sover.
+- **Höjdkompensation.** Reser du i Alperna behövs mindre bränsle i den tunna luften. En värmare med höjdkompensation ställer om sig själv.
 
-## Portabel eller fast monterad?
+## Dieselvärmare till husbil och husvagn
 
-**Portabel allt-i-ett.** Tank, pump, brännare och styrning sitter i samma låda med bärhandtag. Du ställer den där den behövs, drar avgasröret ut och kopplar in strömmen. Ingen borrning i golvet, inget som sitter fast, och den följer med till nästa fordon – eller in i garaget och verkstaden på vintern. Det är det överlägset vanligaste valet i dag, och det du bör välja om du är minsta osäker.
+Här är allt-i-ett det enkla valet: ingen separat tank att placera, och samma värmare följer med till nästa bil. Tanken på 5 liter räcker en natt.
 
-**Fast monterad (horisontell).** Värmaren sitter under golvet eller i ett utrymme, med separat tank och fasta genomföringar. Tar mer plats i kupén i utbyte mot ingen plats alls – och blir tystare, eftersom enheten hamnar utanför sovutrymmet. Kräver att du borrar genomföringar för avgas, insug och bränsle.
+[Den svarta för 12 volt](/produkt/dieselvarmare-5-8-kw-svart-allt-i-ett-12-volt-lcd) har allt du behöver för att komma igång, med ljuddämpare, avgasrör och monteringsdelar i lådan. Vill du slippa läsa på en liten skärm har [den orange med färgdisplay](/produkt/dieselvarmare-8-kw-orange-allt-i-ett-fargdisplay-rostmeddelande) också röstmeddelanden. [Den stående på 3,19 kW](/produkt/dieselvarmare-portabel-12-24-v-3-19-kw-5-l-staende) är 17 cm bred och får plats i ett smalt skåp eller en garderob.
 
-Fast montering är snyggast och tystast. Portabelt är enklast och mest flexibelt.
+[![Orange dieselvärmare allt-i-ett med färgdisplay, röstmeddelanden och nivåfönster på tanken](https://static.wixstatic.com/media/b379ce_c65addf91c184bf4bc3a3e3c13926dd7~mv2.jpg)](/produkt/dieselvarmare-8-kw-orange-allt-i-ett-fargdisplay-rostmeddelande "Färgdisplay och röst →")
+[![Stående orange dieselvärmare på 3,19 kW med 5 liters tank och LCD-skärm](https://static.wixstatic.com/media/b379ce_b480537942704cbfb525851e2929f3f4~mv2.jpg)](/produkt/dieselvarmare-portabel-12-24-v-3-19-kw-5-l-staende "Smal: 17 cm bred →")
+[![Röd dieselvärmare 5–8 kW allt-i-ett med blå LCD-panel och fjärrkontroll](https://static.wixstatic.com/media/b379ce_1f0a5056aaf948fb85f1f17b81ec4070~mv2.jpg)](/produkt/dieselvarmare-5-8-kw-rod-lcd-fjarrkontroll "Röd, med förvärmning →")
 
-## Styrning: panel, fjärrkontroll eller app?
+## Dieselvärmare till garage och verkstad
 
-Alla fyra modellerna nedan har LCD-panel. Skillnaden ligger i vad mer du får:
+Går det att ha en dieselvärmare i garaget? Ja, om avgaserna leds ut i det fria och luften till lågan tas utifrån. Rören ska gå genom en genomföring som tål värme. Kör den aldrig i ett stängt garage med avgaserna kvar inne, och aldrig där det finns bensinångor, lösningsmedel eller slipdamm. Läs manualen innan du köper genomföringen: den säger hur just din modell får stå.
 
-- **Fjärrkontroll, 10 meters räckvidd** – räcker inifrån vagnen.
-- **Fjärrkontroll, 30 meters räckvidd** – du kan starta värmaren från huset eller från parkeringen och komma ut till en varm kupé.
-- **Bluetooth-app** – samma sak från mobilen, plus att du ser temperatur och status utan att gå ut.
+Välj en värmare med nätadapter, så slipper du ett batteri. [Den i kamouflage](/produkt/dieselvarmare-5-8-kw-kamouflage-bluetooth-co-larm) och [den orange och svarta med 4,5 liters tank](/produkt/dieselvarmare-8-kw-orange-svart-allt-i-ett-4-5-l-tank) har båda adapter och kolmonoxidlarm. [Den grå med förvaringslåda](/produkt/dieselvarmare-8-kw-gra-forvaringslada-5-l-tank-bluetooth) håller ihop slangar och rör när du flyttar den mellan garaget och bilen.
 
-Timer är den funktion folk underskattar. Att värmen går igång en halvtimme innan väckarklockan är skillnaden mellan att kliva upp i tio grader och i noll.
+[![Dieselvärmare i kamouflage med bärhandtag, nätadapter och kolmonoxidlarm](https://static.wixstatic.com/media/b379ce_bed3f1cfbaaa48afaa881c316d12193a~mv2.jpg)](/produkt/dieselvarmare-5-8-kw-kamouflage-bluetooth-co-larm "Nätadapter och larm →")
+[![Dieselvärmare i orange och svart med handtag, 4,5 liters tank och nätadapter](https://static.wixstatic.com/media/b379ce_d52d81c8488a46259fb90e1a7eeed5f4~mv2.jpg)](/produkt/dieselvarmare-8-kw-orange-svart-allt-i-ett-4-5-l-tank "12, 24 eller 220 volt →")
+[![Grå dieselvärmare med orange handtag och inbyggd förvaringslåda för slangarna](https://static.wixstatic.com/media/b379ce_e15ebc7c2bf84015afa1fb55578886fb~mv2.jpg)](/produkt/dieselvarmare-8-kw-gra-forvaringslada-5-l-tank-bluetooth "Med förvaringslåda →")
 
-## Säkerheten – läs det här innan du beställer
+Finns det gott om el i garaget är en [värmefläkt](/kategori/varmeflaktar) enklare. Den behöver inget avgasrör.
 
-En dieselvärmare är en förbränningsapparat som du sover bredvid. Sköts den rätt är den mycket säker; slarvas det är kolmonoxid livsfarligt och helt luktfritt. Fyra regler som inte är förhandlingsbara:
+## Dieselvärmare till förarhytt, båt och små utrymmen
 
-1. **Avgasröret ska alltid mynna utanför utrymmet**, riktat bort från fönster, luckor och ventiler. Kontrollera regelbundet att röret är helt och att skarvarna sitter tätt.
-2. **Insugsluften ska tas utifrån**, separerat från avgasröret – annars sugs avgaser tillbaka in.
-3. **Kör aldrig värmaren i ett stängt garage.**
-4. **Skaffa en fristående kolmonoxidvarnare** till sovutrymmet. Även om värmaren har inbyggd CO-givare är den ett komplement, inte en ersättning för ventilation och en egen varnare.
+I ett litet utrymme är 2 kW rätt storlek. Värmaren går då jämnt i stället för att slå av och på, och den sotar mindre.
 
-Två saker till som förlänger livslängden: använd **vinterdiesel** när det är kallt, annars kan bränslet vaxa i slangen, och **låt alltid värmaren gå klart sin nedkylningscykel** innan du bryter strömmen – den spolar brännkammaren ren.
+[Den röda på 2 kW](/produkt/dieselvarmare-2-kw-rod-12-v-10-l-tank-lcd) är 35 cm lång och drar 0,07–0,21 liter i timmen. [Den orange med app](/produkt/dieselvarmare-2-kw-orange-bluetooth-hojdkompensation) ställer om bränslet själv upp till 5 500 meters höjd. Vill du ha allt i en låda finns [2 kW med kolmonoxidlarm](/produkt/dieselvarmare-2-kw-vit-bluetooth-co-larm), med 2 liters tank och nätadapter. Den förbrukar lika mycket som en i den större klassen, så fyll på tanken före natten.
 
-Den elektriska och bränsletekniska installationen bör göras av någon som kan fordonsel. Är du osäker är det en fråga för en fackman, inte för en köpguide.
+[![Röd dieselvärmare på 2 kW för 12 volt med separat tank på 10 liter](https://static.wixstatic.com/media/b379ce_b8b03b54d7594ca38a2e50da14fc9f86~mv2.jpg)](/produkt/dieselvarmare-2-kw-rod-12-v-10-l-tank-lcd "Minst: 35 cm lång →")
+[![Dieselvärmare på 2 kW med Bluetooth-app och höjdkompensation](https://static.wixstatic.com/media/b379ce_d8b04a358a444b078258b6afe46c9429~mv2.jpg)](/produkt/dieselvarmare-2-kw-orange-bluetooth-hojdkompensation "2 kW med app →")
+[![Smal dieselvärmare på 2 kW med handtag, display och kolmonoxidlarm](https://static.wixstatic.com/media/b379ce_f3ba10a6daa84a4c8a5140928bb35f38~mv2.jpg)](/produkt/dieselvarmare-2-kw-vit-bluetooth-co-larm "2 kW i en låda →")
 
-## Våra fyra dieselvärmare – så väljer du
+I en båt ska avgaserna ut genom en genomföring som är gjord för båt, och bränslet får inte läcka ner i kölsvinet. Låt någon som kan båtinstallationer göra jobbet. I ett tält ställer du värmaren utanför och leder in varmluften genom slangen.
 
-### Prisvärdast: 8 kW allt-i-ett för husbil
+## Fast montering – värmare med separat tank
 
-[![Dieselvärmare husbil 8 kW allt-i-ett med 5 liters tank, LCD-panel och fjärrkontroll](https://static.wixstatic.com/media/b379ce_cfd9dc9471f3478a86425ef3d551513f~mv2.jpg)](/produkt/dieselvarmare-husbil-8kw-allt-i-ett "Dieselvärmare husbil 8 kW – allt-i-ett")
+Med separat tank placerar du värmaren där den stör minst. [Den med kolfibermönster](/produkt/dieselvarmare-5-8-kw-kolfiber-12-v-10-l-tank) är gjord för 12 volt och levereras med rör, slang, bränslepump och monteringsplatta. [Den vita](/produkt/dieselvarmare-5-8-kw-vit-12-v-10-l-tank-lcd) har två luftutsläpp, så du kan leda värme både till sovplatsen och fram till köket. [Den med dubbla motorer](/produkt/dieselvarmare-10-liter-dubbelmotor) är ljudisolerad och har ljuddämpare på avgaserna.
 
-Vår [dieselvärmare för husbil på 8 kW](/produkt/dieselvarmare-husbil-8kw-allt-i-ett) är allt-i-ett med bärhandtag: 5 liters tank med två nivåfönster, LCD-panel och fjärrkontroll på cirka 30 meter. Den drar 0,18–0,36 l/h, har minst 90 % förbränningsgrad och går på både 12 och 24 V. Keramisk tändare och drift ner till −40 °C. Kupén är varm på ungefär tio minuter. **Från 1 469 kr.**
+[![Vit och svart dieselvärmare 5–8 kW för fast montering med två luftutsläpp](https://static.wixstatic.com/media/b379ce_ddd591a0dc994fef99f3d798f46e40f6~mv2.jpg)](/produkt/dieselvarmare-5-8-kw-vit-12-v-10-l-tank-lcd "Två luftutsläpp →")
+[![Mörkgrå dieselvärmare på 3,16 kW med dubbla motorer och 10 liters tank](https://static.wixstatic.com/media/b379ce_5dfb1a9e728641c4b84a7d35327ae948~mv2.jpg)](/produkt/dieselvarmare-10-liter-dubbelmotor "Ljudisolerad, 3,16 kW →")
+[![Dieselvärmare 5–8 kW i orange och svart med Bluetooth-app och 10 liters tank](https://static.wixstatic.com/media/b379ce_d3e3cdd8abc749239d31c8a12749d196~mv2.jpg)](/produkt/dieselvarmare-5-8-kw-orange-bluetooth-hojdkompensation "Höjdkompensation och app →")
 
-### Mest flexibel: vertikal eller horisontell, 12V/24V
+Vet du inte vilken storlek du vill ha går [kupévärmaren](/produkt/dieselvarmare-12v-2-5-8-kw) att få i 2, 5 eller 8 kW, med LCD-panel eller app.
 
-[![Portabel dieselvärmare 12V/24V 8 kW med fjärrkontroll och LCD-panel](https://static.wixstatic.com/media/b379ce_2a456e76a0d946ef8ffd976591922568~mv2.jpg)](/produkt/dieselvarmare-12v-8kw "Dieselvärmare 12V/24V 8 kW – portabel allt-i-ett")
+## Så mycket drar den på en natt
 
-Vår [portabla dieselvärmare 12V/24V på 8 kW](/produkt/dieselvarmare-12v-8kw) är den enda som finns i **två utföranden**: vertikal med inbyggd 5-litersstank, eller horisontell med separat 10-literstank för fast montering. Temperaturen ställs 8–36 °C, förvärmningsfunktionen minskar kallstarter och skydden täcker överhettning, omvänd polaritet och överspänning. Komplett monteringskit ingår. **Från 1 599 kr.**
+[![Tre dieselvärmare på piedestaler i stigande höjd: 1–2,5 liter för en på 2 kW, 2–3,5 liter för den vanliga storleken och 6 liter för den största på full effekt](/blog-dieselvarmare-natt.webp)](/kategori/dieselvarmare "Se alla dieselvärmare →")
 
-### Enda med lägre effekt: 2, 5 eller 8 kW med app
+En natt är ungefär tio timmar. En värmare på 2 kW drar då 1–2,5 liter och den vanliga storleken 2–3,5 liter. De största kan dra 6 liter om de går för fullt hela natten, men det gör de sällan: värmaren drar ner när det är varmt.
 
-[![Kupévärmare diesel 12 V i 2, 5 eller 8 kW med LCD-panel eller Bluetooth-app](https://static.wixstatic.com/media/b379ce_e36a97dd61ed4064a50c96e22ef7fafb~mv2.jpg)](/produkt/dieselvarmare-12v-2-5-8-kw "Dieselvärmare 12 V 2/5/8 kW – kupévärmare")
+**Strömmen:** räkna med omkring 3 ampere under drift, alltså högst 30 amperetimmar på en natt. När värmaren tänder drar glödstiftet 10–12 ampere en kort stund. Ett trött batteri märks därför först vid starten. En [solpanel för 12 volt](/produkt/solpanel-12v-monokristallin) laddar tillbaka under dagen.
 
-Vår [kupévärmare i 2, 5 eller 8 kW](/produkt/dieselvarmare-12v-2-5-8-kw) är den enda där du väljer effekt vid köpet – och därmed den enda som går att få i **2 kW för en förarhytt eller liten båt**. Du väljer också styrsätt: LCD-panel med fjärrkontroll, eller Bluetooth-app. Aluminiumväxlare ger varm luft på ett par minuter, timer och temperaturval ingår, och den går ner till −40 °C. Fjärrkontrollens räckvidd är cirka 10 meter. **Från 1 489 kr.**
+## Säkerheten – sex regler
 
-### Säkraste valet: CO-larm och nätadapter
+1. **Led avgasröret ut i det fria**, bort från fönster, luckor och ventiler. Kontrollera före varje tur att röret är helt och att skarvarna är täta.
+2. **Ta luften till lågan utifrån**, och håll insuget borta från avgasröret.
+3. **Ha en egen kolmonoxidvarnare där du sover.** Kolmonoxid varken syns eller luktar.
+4. **Kör aldrig värmaren i ett stängt garage eller tält** med avgaserna kvar inne.
+5. **Håll trä, tyg, plast och gasolflaskor borta från avgasröret.** Det kan bli 400 grader varmt.
+6. **Låt värmaren kyla ner sig själv** innan du bryter strömmen.
 
-[![Parkeringsvärmare diesel 8 kW med Bluetooth-app, CO-larm och nätadapter](https://static.wixstatic.com/media/b379ce_43da755c4b7a4e0689308f2b0352791c~mv2.jpg)](/produkt/parkeringsvarmare-diesel-8kw-bluetooth "Parkeringsvärmare diesel 8 kW – Bluetooth och CO-larm")
+Använd vinterdiesel när det är kallt, annars kan bränslet bli tjockt och stoppa i slangen. Kör värmaren på full effekt en stund då och då, så bränns sotet bort. En fast montering ska göras av någon som kan el och bränsle i fordon.
 
-Vår [parkeringsvärmare på 8 kW med Bluetooth](/produkt/parkeringsvarmare-diesel-8kw-bluetooth) är den enda med **inbyggd kolmonoxidgivare**: den varnar vid 300 ppm och stänger av värmaren automatiskt vid 500 ppm. Utöver det finns överhettningsskydd, läckagesäkert tanklock och en värmeisolerad sköld till avgasröret. Styrs på tre sätt – app, fjärrkontroll på 30 meter eller panel – och **nätadapter medföljer**, så den fungerar även på 230 V i garaget. Väger 8,45 kg med tillbehör. **Från 2 189 kr.**
+## Tillbehör som gör värmaren bättre
 
-## Utforska mer hos Fyndplats
+[![Luftkanalsats för dieselvärmare med Y-koppling, två kanaler och två luftutsläpp](https://static.wixstatic.com/media/b379ce_52eee3c7b2e545019ac7236b47a9e8f1~mv2.jpg)](/produkt/luftkanalsats-dieselvarmare-y-koppling "Dela värmen på två rum →")
+[![Ledningssats för dieselvärmare med avgasrör, två luftkanaler och två ventiler](https://static.wixstatic.com/media/b379ce_dcd9f2ce47184178baa42c0118c76d25~mv2.jpg)](/produkt/ledningssats-dieselvarmare-avgasror-luftkanaler-luftventiler "Nytt avgasrör och kanaler →")
+[![Kontrollpanel med LCD-skärm och fjärrkontroll för dieselvärmare](https://static.wixstatic.com/media/b379ce_5035094d0d924ecbace7bc25ce2e23c7~mv2.jpg)](/produkt/dieselvarmare-kontrollpanel-lcd-fjarr "Ny panel och fjärrkontroll →")
 
-Fler fynd till fordonet hittar du inom [Bil & Cykel](/kategori/bil-cykel), och allt till turen inom [Friluftsliv & Resa](/kategori/friluftsliv-resa).
+Startar värmaren inte längre är glödstiftet ofta slitet. [Glödstiftssatsen](/produkt/glodstiftssats-dieselvarmare-keramiskt-demonteringsverktyg) passar värmare på 2, 5 och 8 kW, och verktyget följer med.
 
-Ska vagnen i stället ställas av? Läs vår [checklista för vinterförvaring av husvagn och husbil](/blogg/vinterforvaring-husvagn-husbil-checklista) – där går vi igenom vattnet, batteriet och valet av [husvagnsöverdrag](/produkt/husvagnsoverdrag-4-lager-med-dackskydd). Håller du batteriet laddat med en [solpanel för 12 V](/produkt/solpanel-12v-monokristallin) slipper du dessutom bära hem det. Campar du vidare i höst är [köpguiden för uppblåsbara tält](/blogg/uppblasbart-talt-kopguide-2026) och [Nytt för utelivet](/blogg/nytt-for-utelivet-2026) bra nästa läsning.
+## Innan du beställer
+
+Beräknad leverans är 3–6 arbetsdagar. Det är fri frakt över 499 kr och 30 dagars öppet köp. Alla modeller finns under [Dieselvärmare](/kategori/dieselvarmare).
+
+Ska vagnen ställas av i stället? Läs [checklistan för vinterförvaring av husvagn och husbil](/blogg/vinterforvaring-husvagn-husbil-checklista). Campar du vidare i vår hjälper [köpguiden för uppblåsbara tält](/blogg/uppblasbart-talt-kopguide-2026).
+
+*Källa: energiinnehållet i diesel, 35,3 megajoule per liter, enligt [Vi Bilägare](https://www.vibilagare.se/bilfragan/ar-energiinnehallet-olika-i-diesel). Övriga siffror kommer från värmarnas produktblad.*
 
 ## Vanliga frågor
 
 ### Hur mycket diesel drar en dieselvärmare per natt?
 
-Räkna med ungefär tre liter på en natt. Modellerna drar 0,15–0,52 liter i timmen beroende på effekt, och en natt är runt tio timmar – på medeleffekt landar det kring 0,3 l/h. En femlitersstank räcker alltså natten ut med marginal.
+Räkna med 2–3,5 liter på tio timmar för den vanliga storleken och 1–2,5 liter för en på 2 kW. En tank på 5 liter räcker alltså en natt.
 
-### Är det farligt att sova med en dieselvärmare på?
+### Är det farligt att sova med dieselvärmaren på?
 
-Nej, om den är rätt monterad. Förbränningen sker i en sluten kammare och avgaserna går ut genom ett eget rör, så förbränningsluft och kupéluft möts aldrig. Det förutsätter att avgasröret mynnar utanför utrymmet och är helt, att insugsluften tas utifrån och att ventilationen fungerar. Skaffa alltid en fristående kolmonoxidvarnare till sovutrymmet – en inbyggd CO-givare är ett komplement, inte en ersättning.
+Inte om den är rätt monterad. Lågan brinner i en sluten kammare och avgaserna går ut genom ett eget rör. Röret måste vara helt och mynna i det fria, och luften till lågan ska tas utifrån. Ha alltid en egen kolmonoxidvarnare där du sover, också om värmaren har ett inbyggt larm.
 
-### Vilken effekt ska jag välja – 2, 5 eller 8 kW?
+### Vilken storlek ska jag välja, 2, 5 eller 8 kW?
 
-5 kW är rätt för en normal husvagn eller husbil och det val de flesta ska göra. 2 kW räcker till en förarhytt eller liten båt. 8 kW ger marginal i en stor husbil, vid dålig isolering eller i sträng kyla. Kvadratmetersiffrorna i produktblad varierar mellan tillverkare – isolering och antal fönster betyder mer än ytan.
+2 kW räcker till en förarhytt, en ruffbåt och andra små utrymmen. Till en husvagn eller husbil passar klassen 5–8 kW. Titta på högsta förbrukningen och räkna gånger nio, så ser du ungefär hur många kilowatt värme den ger som mest.
+
+### Kan jag ha en dieselvärmare i garaget?
+
+Ja, om avgaserna leds ut i det fria och luften till lågan tas utifrån. Kör den aldrig i ett stängt garage med avgaserna kvar inne, och inte där det finns bensinångor eller lösningsmedel. Följ manualen för din modell.
+
+### Går dieselvärmaren att köra på 230 volt?
+
+Ja, om det följer med en nätadapter. Värmaren själv går på 12 eller 24 volt, och adaptern gör om strömmen från vägguttaget. Det står på produktsidan om adaptern ingår.
+
+### Hur mycket ström drar den ur batteriet?
+
+Omkring 3 ampere under drift, alltså högst 30 amperetimmar på tio timmar. Vid starten drar glödstiftet 10–12 ampere en kort stund.
 
 ### Kan jag flytta värmaren mellan fordon?
 
-Ja, om du väljer en portabel allt-i-ett-modell. Tank, pump och brännare sitter i samma låda med bärhandtag, så det enda som krävs på ny plats är att avgasröret leds ut och att strömmen kopplas in. Fast monterade horisontella modeller sitter kvar där de installerats.
+Ja, en allt-i-ett-värmare. Tank, pump och brännare sitter i samma låda med handtag. På nya platsen leder du ut avgasröret och kopplar in strömmen. En värmare med separat tank sitter kvar där den är monterad.
 
 ### Behöver jag borra hål i husbilen?
 
-Inte för en portabel modell – den ställs på plats och avgasröret leds ut genom en befintlig öppning eller lucka. Fast montering under golvet kräver genomföringar för avgas, insug och bränsle. Den elektriska och bränsletekniska installationen bör göras av någon som kan fordonsel.
+För en fast montering, ja: avgaserna, förbränningsluften och bränslet behöver var sin genomföring. En flyttbar värmare kan stå utanför eller i ett ventilerat fack, så länge avgasröret mynnar i det fria.
 
-### Fungerar den i sträng kyla?
+### Fungerar dieselvärmaren i sträng kyla?
 
-Ja, modellerna är angivna ner till −40 °C och fungerar på höjder upp till cirka 3 000 meter. Använd vinterdiesel när det är kallt, annars kan bränslet vaxa i slangen och stoppa flödet.
+Ja, för flera av modellerna anges drift ner till 40 minusgrader. Använd vinterdiesel, annars kan bränslet bli tjockt och stoppa i slangen.
 
-## Sammanfattning
+### Passar en dieselvärmare i sommarstugan?
 
-Välj 5 kW om du inte har ett konkret skäl till något annat, och portabel allt-i-ett om du inte specifikt vill ha den fast monterad. Vill du ha 2 kW till en hytt är kupévärmaren med valbar effekt den enda vägen dit; vill du ha maximal säkerhetsmarginal är parkeringsvärmaren med CO-larm och nätadapter värd mellanskillnaden.
-
-Oavsett modell: led avgasröret ut, ta insugsluften utifrån, kör aldrig i stängt garage och skaffa en egen kolmonoxidvarnare. Alla fyra värmarna ovan finns i lager hos Fyndplats med fri frakt över 499 kr och 30 dagars öppet köp.
+Den kan ge snabb värme i en kall stuga utan el, om avgaserna leds ut i det fria och du har en kolmonoxidvarnare. Finns det el är en [elkamin](/blogg/elkamin-kopguide-2026) eller en värmefläkt enklare.

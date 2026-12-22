@@ -1,0 +1,95 @@
+<!doctype html>
+<!--
+  Köpguidernas måttbilder (2026-12-22): ljusa bilder som visar ett mått i stället
+  för en vara, så att de håller när sortimentet byts. Ritas med rita.cjs, som
+  lägger beskrivningen i window.BILD. Tre sorter i "matt": "spann" (staplar per
+  typ), "badd" (en bädd ovanifrån och dess höjd) och "uppres" (fåtöljen i tre
+  lägen). Siffrorna står i matt.json och kommer från produktsidorna.
+  Skriv inga antal och inga priser här: de slutar stämma.
+-->
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:"Rubrik";src:url("../../app/typsnitt/newsreader-rak.woff2") format("woff2");font-weight:400 800;font-style:normal}
+@font-face{font-family:"Geist";src:url("../../public/fonts/geist-latin-v1.woff2") format("woff2");font-weight:100 900;font-style:normal}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1200px;height:1200px;overflow:hidden;background:#FFF5EE}
+svg{display:block}
+text{font-family:"Geist",Arial,sans-serif;fill:#1D1B1A}
+.rubrik{font-family:"Rubrik",Georgia,serif;font-weight:700;letter-spacing:-.018em}
+.dampad{fill:#6B5D53}
+.vit{fill:#fff}
+.orange{fill:#C2410C}
+</style>
+</head>
+<body>
+<script>
+(() => {
+  const b = window.BILD;
+  const D = "#C2410C", M = "#E4671C", O = "#F47B36", L = "#FFAE78", G = "#6B5D53", LINJE = "#DCCBBE";
+  const t = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-size="${o.fs || 28}" font-weight="${o.fw || 400}" text-anchor="${o.a || "start"}" class="${o.k || ""}"${o.sp ? ` letter-spacing="${o.sp}"` : ""}${o.tr ? ` transform="${o.tr}"` : ""}>${s}</text>`;
+  const bricka = (cx, cy, s, bredd) => `<rect x="${cx - bredd / 2}" y="${cy - 29}" width="${bredd}" height="58" rx="29" fill="${D}"/>${t(cx, cy + 10.5, s, { fs: 30, fw: 700, a: "middle", k: "vit" })}`;
+  const pil = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${D}" stroke-width="5" marker-start="url(#p)" marker-end="url(#p)"/>`;
+  const huvud = t(80, 126, b.rubrik, { fs: 74, k: "rubrik" }) + t(80, 184, b.under, { fs: 31, k: "dampad" });
+  const yFot = b.matt === "spann" ? 1156 : 1124;
+  const fot = t(80, yFot, b.fot, { fs: 26, k: "dampad" }) + t(1120, yFot + 2, "Fyndplats", { fs: 36, a: "end", k: "rubrik orange" });
+
+  const spann = () => {
+    const x0 = 540, skala = (1120 - x0) / b.till, h = 72, y0 = 262;
+    const band = b.rader.map((r, i) => (i % 2 ? "" : `<rect x="40" y="${y0 + i * h}" width="1120" height="${h}" rx="12" fill="#FBEADD"/>`)).join("");
+    const rader = b.rader.map((r, i) => {
+      const y = y0 + i * h, x1 = x0 + r.fran * skala, x2 = x0 + r.till * skala, farg = r.mork ? "#7C2D12" : D;
+      return t(80, y + 46, r.namn, { fs: 27, fw: 650 })
+        + `<rect x="${x1}" y="${y + 13}" width="${x2 - x1}" height="20" rx="10" fill="${farg}"/>`
+        + (r.mork ? t(x2, y + 60, r.text, { fs: 22, fw: 600, a: "end" }) : t(x1, y + 60, r.text, { fs: 22, fw: 600 }));
+    }).join("");
+    const galler = [0, 50, 100, 150, 200, 250].filter((v) => v <= b.till).map((v) => `<line x1="${x0 + v * skala}" y1="${y0 - 8}" x2="${x0 + v * skala}" y2="${y0 + b.rader.length * h}" stroke="#E7D6CA" stroke-width="2"/>${t(x0 + v * skala, y0 - 18, v === 250 ? "250 cm" : String(v), { fs: 21, a: v === 0 ? "start" : "middle", k: "dampad" })}`).join("");
+    const yF = y0 + b.rader.length * h + 36;
+    return band + galler + rader
+      + `<rect x="80" y="${yF - 15}" width="34" height="16" rx="8" fill="${D}"/>${t(126, yF, "står på golvet eller hänger på väggen", { fs: 22, k: "dampad" })}`
+      + `<rect x="560" y="${yF - 15}" width="34" height="16" rx="8" fill="#7C2D12"/>${t(606, yF, "spänns mellan golv och tak", { fs: 22, k: "dampad" })}`;
+  };
+
+  const badd = () => t(80, 262, "OVANIFRÅN", { fs: 28, fw: 600, sp: 2, k: "dampad" })
+    + `<defs><pattern id="r" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="22" height="22" fill="${O}"/><rect width="10" height="22" fill="#E97231"/></pattern></defs>`
+    + `<rect x="170" y="360" width="950" height="296" rx="24" fill="#FFE3CC" stroke="${M}" stroke-width="4"/><rect x="170" y="360" width="336" height="296" rx="24" fill="url(#r)" stroke="${D}" stroke-width="4"/>`
+    + t(338, 498, "Fåtöljen", { fs: 42, fw: 700, a: "middle", k: "vit" }) + t(338, 546, "hopfälld", { fs: 30, a: "middle", k: "vit" })
+    + t(813, 498, "Utfälld bädd", { fs: 42, fw: 700, a: "middle", k: "orange" }) + t(813, 546, "sitsen och ryggen blir liggyta", { fs: 30, a: "middle", k: "dampad" })
+    + pil(180, 312, 1110, 312) + bricka(645, 312, b.langd, 240)
+    + pil(118, 370, 118, 646) + `<g transform="rotate(-90 118 508)">${bricka(118, 508, b.bredd, 200)}</g>`
+    + t(80, 726, "BÄDDENS HÖJD ÖVER GOLVET", { fs: 28, fw: 600, sp: 2, k: "dampad" })
+    + `<line x1="80" y1="944" x2="1120" y2="944" stroke="${LINJE}" stroke-width="4"/>`
+    + `<rect x="110" y="886" width="270" height="56" rx="14" fill="${L}"/>`
+    + `<rect x="487" y="880" width="12" height="62" fill="${G}"/><rect x="701" y="880" width="12" height="62" fill="${G}"/><rect x="465" y="826" width="270" height="56" rx="14" fill="${O}"/>`
+    + `<rect x="842" y="816" width="12" height="126" fill="${G}"/><rect x="1056" y="816" width="12" height="126" fill="${G}"/><rect x="820" y="762" width="270" height="56" rx="14" fill="${D}"/>`
+    + b.hojder.map((h, i) => t([245, 600, 955][i], 996, h.matt, { fs: 40, fw: 700, a: "middle" }) + t([245, 600, 955][i], 1036, h.text, { fs: 26, a: "middle", k: "dampad" })).join("");
+
+  const fatolj = (o) => `<g transform="${o.tr || ""}">`
+    + `<g transform="rotate(${o.rygg} 152 520)"><rect x="104" y="378" width="66" height="178" rx="32" fill="${O}"/><path d="M118 436 l40 -5 M122 490 l40 -5" stroke="${M}" stroke-width="4" stroke-linecap="round"/></g>`
+    + `<rect x="140" y="540" width="182" height="106" rx="16" fill="${M}"/>`
+    + `<path d="M160 556 V512 a30 30 0 0 1 30 -30 H278 a26 26 0 0 1 26 26 a28 28 0 0 1 -28 28 H200 Z" fill="${O}"/>`
+    + `<rect x="170" y="526" width="168" height="28" rx="14" fill="${L}"/>${o.fot || ""}</g>`;
+  const uppres = () => t(80, 268, "SITTER", { fs: 28, fw: 600, sp: 2, k: "dampad" }) + t(640, 268, "RESER DIG", { fs: 28, fw: 600, sp: 2, k: "dampad" })
+    + `<line x1="80" y1="660" x2="540" y2="660" stroke="${LINJE}" stroke-width="4"/><line x1="640" y1="660" x2="1120" y2="660" stroke="${LINJE}" stroke-width="4"/>`
+    + fatolj({ rygg: -8 }) + `<rect x="148" y="646" width="172" height="11" rx="5" fill="${G}"/>`
+    + `<path d="M344 526 H408" stroke="${D}" stroke-width="4" stroke-dasharray="7 7"/>` + pil(392, 536, 392, 650) + bricka(500, 582, b.sitter, 190) + t(500, 636, "sitthöjd", { fs: 26, a: "middle", k: "dampad" })
+    + `<g opacity=".8"><path d="M762 646 V560 a14 14 0 0 1 14 -14 H930 a14 14 0 0 1 14 14 V646" fill="none" stroke="#EDB88D" stroke-width="4" stroke-dasharray="10 8"/></g>`
+    + `<path d="M800 648 L960 566 M942 648 L820 566" stroke="${G}" stroke-width="10" stroke-linecap="round"/><rect x="778" y="646" width="172" height="11" rx="5" fill="${G}"/>`
+    + fatolj({ rygg: -8, tr: "translate(660 -54) rotate(24 230 640)" })
+    + `<path d="M676 298 H884" stroke="${D}" stroke-width="4" stroke-dasharray="7 7"/>` + pil(690, 310, 690, 650) + `<g transform="rotate(-90 690 480)">${bricka(690, 480, b.lyft, 210)}</g>`
+    + bricka(1036, 332, b.vinkel, 150) + t(1036, 388, "lyfter och lutar", { fs: 26, a: "middle", k: "dampad" })
+    + t(80, 760, "VILAR", { fs: 28, fw: 600, sp: 2, k: "dampad" })
+    + `<defs><pattern id="v" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><rect width="20" height="20" fill="#F3E6DB"/><rect width="3" height="20" fill="#DCCBBE"/></pattern></defs><rect x="80" y="800" width="36" height="210" fill="url(#v)"/><rect x="114" y="800" width="4" height="210" fill="#C9B8AA"/>`
+    + `<line x1="80" y1="1010" x2="1120" y2="1010" stroke="${LINJE}" stroke-width="4"/>`
+    + `<g transform="translate(280 350)">${fatolj({ rygg: -44, fot: `<g transform="rotate(-6 330 548)"><rect x="318" y="532" width="164" height="28" rx="14" fill="${O}"/><rect x="318" y="556" width="130" height="14" rx="7" fill="${M}"/></g>` })}<rect x="148" y="646" width="172" height="11" rx="5" fill="${G}"/></g>`
+    + pil(128, 812, 300, 812) + bricka(216, 876, b.vagg, 170) + t(216, 930, "oftast fritt", { fs: 26, a: "middle", k: "dampad" }) + t(216, 962, "till väggen", { fs: 26, a: "middle", k: "dampad" })
+    + pil(318, 738, 760, 738) + bricka(539, 738, b.langd, 214)
+    + bricka(985, 850, b.rygg, 180) + t(985, 904, "ryggens lutning", { fs: 26, a: "middle", k: "dampad" }) + t(985, 936, "mot sitsen", { fs: 26, a: "middle", k: "dampad" });
+
+  document.body.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200"><defs><marker id="p" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="${D}"/></marker></defs>${huvud}${({ spann, badd, uppres })[b.matt]()}${fot}</svg>`;
+  window.KLAR = document.fonts.load('700 74px "Rubrik"').then(() => document.fonts.load('400 28px "Geist"')).then(() => document.fonts.ready);
+})();
+</script>
+</body>
+</html>

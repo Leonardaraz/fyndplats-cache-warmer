@@ -7,6 +7,8 @@
 // "omslag" blir 1800 × 945 jpg (formen bloggen reserverar), "val" och "steg"
 // blir 1200 × 1200 webp (inläggets bildrutor är kvadratiska). Med [namn] ritas
 // bara bilden vars utfil innehåller namnet.
+// En bild med "mall" ritas i den mallen i stället: matt.html ritar måttbilderna
+// i matt.json (1200 × 1200 webp).
 //
 // Körs i en terminal med Playwright, aldrig i bygget: bilderna läggs i public/
 // och checkas in.
@@ -32,7 +34,7 @@ const bilder = JSON.parse(fs.readFileSync(fil, "utf8")).filter((b) => !bara || b
     const ctx = await webb.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
     const p = await ctx.newPage();
     await p.addInitScript((spec) => { window.BILD = spec; }, b);
-    await p.goto("file://" + path.join(__dirname, "studio.html"));
+    await p.goto("file://" + path.join(__dirname, b.mall || "studio.html"));
     await p.evaluate(() => window.KLAR);
     await p.waitForTimeout(300);
     const trasiga = await p.evaluate(() => [...document.images].filter((i) => !i.naturalWidth).map((i) => i.src));

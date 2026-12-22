@@ -1,15 +1,15 @@
 ---
-title: "Bärbar projektor till hemmabio – så väljer du rätt (köpguide 2026)"
-seo_title: "Bärbar projektor – köpguide 2026"
+title: "Bärbar projektor till hemmabio – så väljer du rätt"
+seo_title: "Bärbar projektor till hemmabio – köpguide"
 slug: barbar-projektor-kopguide-2026
-meta_description: "Köpguide till bärbar projektor 2026: upplösning, ANSI-lumen, anslutningar och duk – vad som faktiskt spelar roll och hur du får bäst bild hemma."
+meta_description: "Köpguide till bärbar projektor: upplösning, ANSI-lumen, anslutningar och duk – vad som faktiskt spelar roll och hur du får bäst bild hemma."
 category: Köpguider
 publish_date: 2026-05-21
 cover: https://static.wixstatic.com/media/b379ce_1ac2ad58160e4cd2859f42c37a62cd97~mv2.png
-alt: "Bärbar projektor till hemmabio – så väljer du rätt (köpguide 2026)"
+alt: "Tecknat vardagsrum på kvällen där två personer i en soffa ser film från en bärbar projektor"
 ---
 
-# Bärbar projektor till hemmabio – så väljer du rätt (köpguide 2026)
+# Bärbar projektor till hemmabio – så väljer du rätt
 
 Drömmer du om en riktig storbildsupplevelse i vardagsrummet, men utan att lägga en förmögenhet på en jätte-TV? Då är en bärbar projektor ett smart och prisvärt alternativ. Du får en bioduk rakt på väggen, kan ta med dig den ut på altanen en ljum sommarkväll och enkelt ställa undan den när den inte används. I den här guiden går vi igenom allt du behöver veta innan du köper din första projektor – så att du väljer rätt från början.
 
