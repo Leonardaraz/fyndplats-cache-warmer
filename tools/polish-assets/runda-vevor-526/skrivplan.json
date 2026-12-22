@@ -2,49 +2,6 @@
  "runda": "runda-vevor-526",
  "produkter": [
   {
-   "kort": "a823b449",
-   "pid": "a823b449-826d-48c6-9966-bc0f575df530",
-   "namn": "Hydroponiskt torn för 45 plantor med LED-växtlampa och 20 l tank",
-   "slug": "hydroponiskt-torn-45-plantor-led",
-   "html": "<p>Odla sallad, örter och små grönsaker inomhus i ett vertikalt torn med 45 planteringskapslar på 9 nivåer. En pump cirkulerar vatten från tanken och en LED-växtlampa ger ljus.</p>\n\n<h2>Mycket odling på liten yta</h2>\n<p>Tornet bygger på höjden i stället för på bredden. Kapslarna sitter fördelade på 9 nivåer och själva tornet tar 35 x 35 cm golvyta. Det passar bra i köket eller på en skyddad balkong.</p>\n\n<h2>Pump och tank</h2>\n<p>Vattentanken rymmer 20 l. Pumpen för upp vattnet så att det rinner förbi rötterna på vägen ned, och pumpens drifttid ställer du in i en app.</p>\n\n<h2>Ljus året runt</h2>\n<p>LED-växtlampan har ett fullt spektrum som liknar dagsljus, så att plantorna får ljus även under mörka månader. Effekten styr du i appen.</p>\n\n<h2>Lätt att flytta</h2>\n<p>Tornet står på hjul och går enkelt att rulla till en annan plats när du städar eller vill vrida det mot fönstret.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>45 planteringskapslar på 9 nivåer</p></li>\n<li><p>LED-växtlampa med fullt spektrum</p></li>\n<li><p>Pump och vattentank på 20 l</p></li>\n<li><p>Styrning i en app</p></li>\n<li><p>Hjul för enkel flytt</p></li>\n<li><p>Torn och tank i PP och ABS</p></li>\n<li><p>Passar för sallad, örter och blommor</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Antal planteringskapslar:</span> 45</p></li>\n<li><p><span style=\"font-weight: 700\">Antal nivåer:</span> 9</p></li>\n<li><p><span style=\"font-weight: 700\">Vattentank:</span> 20 l</p></li>\n<li><p><span style=\"font-weight: 700\">Driftspänning:</span> 220 till 240 V, 50/60 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> PP och ABS</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Vit</p></li>\n<li><p><span style=\"font-weight: 700\">Tornets mått:</span> 35 x 35 x 122 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Lampställningens mått:</span> 44 x 44 x 124 cm</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Håll koll på vattennivån i fönstret på tanken och fyll på med vatten och näring när nivån sjunker. Dra ur kontakten före rengöring, skölj tanken och tornet med jämna mellanrum och byt vattnet så att det håller sig friskt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vad kan jag odla i tornet?</span></p>\n<p>Sallad, örter, blommor och mindre grönsaker och bär, till exempel chili, körsbärstomater och jordgubbar.</p>\n<p><span style=\"font-weight: 700\">Hur styr jag lampan och pumpen?</span></p>\n<p>Med en app, där du väljer lampans effekt och hur länge pumpen går.</p>\n<p><span style=\"font-weight: 700\">Går tornet att flytta?</span></p>\n<p>Ja, det står på hjul.</p>\n<p><span style=\"font-weight: 700\">Hur mycket plats tar det?</span></p>\n<p>Tornet är 35 x 35 cm i botten och 122 cm högt. Lampställningen är 44 x 44 cm och 124 cm hög.</p>\n<p><span style=\"font-weight: 700\">Vilket uttag går det att koppla till?</span></p>\n<p>Ett vanligt svenskt vägguttag, spänningen är 220 till 240 V.</p>\n<p><span style=\"font-weight: 700\">Hur stor är vattentanken?</span></p>\n<p>Den rymmer 20 l.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar tornet tomt och fullt av plantor, både på vit bakgrund och i ett kök.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Anslut till ett jordat uttag med jordfelsbrytare.</li>\n<li>Dra ur kontakten före påfyllning och rengöring.</li>\n<li>Håll stickkontakt och strömdon torra.</li>\n<li>Titta bort från lampan när den lyser starkt.</li>\n</ul>",
-   "seoTitel": "Hydroponiskt torn för 45 plantor med LED | Fyndplats",
-   "seoBesk": "Odla inomhus i ett hydroponiskt torn med 45 planteringskapslar på 9 nivåer, LED-växtlampa, pump, vattentank på 20 l, app och hjul.",
-   "media": [
-    {
-     "id": "b379ce_510c41b6beff4dc48ecf3fb3ffcfa392~mv2.jpg",
-     "altText": "Tomt vitt odlingstorn med lampställning och hjul"
-    },
-    {
-     "id": "b379ce_ecccbc6b2be2499295d402c16a2f6717~mv2.jpg",
-     "altText": "Torn fullt av sallad, örter, chili och jordgubbar i ett kök"
-    },
-    {
-     "id": "b379ce_27029aa1574642a4b2ee3cb67f5d3ac6~mv2.jpg",
-     "altText": "Odlingstorn med grönska på alla nivåer"
-    },
-    {
-     "id": "b379ce_5d6a32770f2243f4b3aace6fa66cd657~mv2.jpg",
-     "altText": "Tornet framifrån med fönster för vattennivån på tanken"
-    },
-    {
-     "id": "b379ce_ccffc4314bcd407a9473f7059e60aba1~mv2.jpg",
-     "altText": "Tornet snett från sidan med fyra stolpar"
-    },
-    {
-     "id": "b379ce_9c2050dc85b0406eb1ab9ec5d4eb747a~mv2.jpg",
-     "altText": "Tornet med lampstolparna resta över tanken"
-    }
-   ],
-   "kat": [
-    "Trädgård & Utemöbler",
-    "Växthus & Odling"
-   ],
-   "sku": "FP-hydroponiskt-torn-45-plantor",
-   "variantId": "0778dbec-4631-453e-acdc-ab4ac9df0f46",
-   "textHash": "96909c91cc63100a",
-   "textTecken": 3435
-  },
-  {
    "kort": "5a87f1ff",
    "pid": "5a87f1ff-4073-4ab4-a31d-d40b04e85fbc",
    "namn": "Aktiv subwoofer 10 tum för bil, smal modell för under sätet, 240 W",
@@ -292,7 +249,7 @@
    "namn": "PCP-kompressor 30 MPa för 12 V och 230 V med automatiskt stopp",
    "slug": "pcp-kompressor-autostopp-bil-hemma",
    "html": "<p>Fyll luftgevär och paintballflaskor med en eldriven kompressor som går både på vägguttaget och på bilbatteriet. Den stannar själv när inställt tryck är nått.</p>\n\n<h2>Två sätt att driva den</h2>\n<p>En inbyggd omvandlare gör att kompressorn går på 230 V hemma och på ett 12 V-batteri ute. Batteriklämmor medföljer.</p>\n\n<h2>Tryck och temperatur på skärmen</h2>\n<p>Displayerna visar trycket och temperaturen medan du fyller. När fyllningen är klar står det E4 på skärmen.</p>\n\n<h2>Upp till 30 MPa</h2>\n<p>Maxtrycket är 4500 PSI, det vill säga 30 MPa, och kompressorn är gjord för flaskor på upp till 1 liter.</p>\n\n<h2>Oljefri och fläktkyld</h2>\n<p>Pumpen är både oljefri och vattenfri, så du har mindre att sköta. Fläktar kyler under gång.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Går på 12 V eller 230 V</p></li>\n<li><p>Stannar vid inställt tryck</p></li>\n<li><p>Maxtryck 30 MPa</p></li>\n<li><p>Display för tryck och temperatur</p></li>\n<li><p>Oljefri pump med fläktkylning</p></li>\n<li><p>Bärhandtag och vinda för kablarna</p></li>\n<li><p>Slang, klämmor och tillbehör medföljer</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Driftspänning:</span> DC 12 V eller AC 230 V, 50 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Maxtryck:</span> 4500 PSI, 30 MPa</p></li>\n<li><p><span style=\"font-weight: 700\">Flaskstorlek:</span> Upp till 1 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Driftcykel:</span> 25 minuter</p></li>\n<li><p><span style=\"font-weight: 700\">Motoreffekt:</span> 350 W</p></li>\n<li><p><span style=\"font-weight: 700\">Säkring:</span> 40 A</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 315 x 195 x 265 mm</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Håll dig till driftcykeln på 25 minuter och låt kompressorn svalna mellan fyllningarna. Håll filtret rent och byt tätningar om det börjar läcka.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Kan jag köra den ute?</span></p>\n<p>Ja, med batteriklämmorna på ett 12 V-batteri.</p>\n<p><span style=\"font-weight: 700\">Stannar den själv?</span></p>\n<p>Ja, när det inställda trycket är nått.</p>\n<p><span style=\"font-weight: 700\">Vilka flaskor klarar den?</span></p>\n<p>Flaskor på upp till 1 liter.</p>\n<p><span style=\"font-weight: 700\">Hur länge får den gå?</span></p>\n<p>Driftcykeln är 25 minuter, låt den sedan svalna.</p>\n<p><span style=\"font-weight: 700\">Ska den smörjas med olja?</span></p>\n<p>Pumpen är oljefri.</p>\n<p><span style=\"font-weight: 700\">Vad betyder E4 på skärmen?</span></p>\n<p>Att fyllningen är klar.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar kompressorn med slang, klämmor och tillbehör, kablarna på vindan och fläktarna på sidan.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Anslut till ett jordat uttag med jordfelsbrytare och vänd batteriklämmorna rätt.</li>\n<li>Håll trycket inom det som flaskan eller geväret är märkt för.</li>\n<li>Håll fläktarna fria och använd kompressorn i ett luftigt utrymme.</li>\n<li>Andningsluft för dykning hämtar du på en fyllstation.</li>\n<li>Följ reglerna för innehav av luftvapen.</li>\n</ul>",
-   "seoTitel": "PCP-kompressor 30 MPa 12 V och 230 V | Fyndplats",
+   "seoTitel": "PCP-kompressor med autostopp och display | Fyndplats",
    "seoBesk": "Eldriven PCP-kompressor för luftgevär och paintball med autostopp, display för tryck och temperatur, 12 V eller 230 V, upp till 30 MPa.",
    "media": [
     {
