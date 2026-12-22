@@ -1,0 +1,204 @@
+{
+  "8dedf409": {
+    "productId": "8dedf409-7d68-4305-bbdb-b24e13fed473",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "ac2fa3db": {
+    "productId": "ac2fa3db-ca20-4085-bc6f-d5e8b0feca20",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "9652d8a5": {
+    "productId": "9652d8a5-5974-404a-bf20-8982beff7999",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "8b63b046": {
+    "productId": "8b63b046-a2ec-4e56-b79a-0da8a09980c4",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1yxs5q1",
+        "betyg": 5,
+        "datum": "2026-02-23",
+        "foton": 0,
+        "text": "We were wondering how they could be so affordable. When they arrived we realized we were going to have to assemble them, which initially worried us, but it was super easy. They look nice, just like the pictures!"
+      },
+      {
+        "id": "gen-vzmhde",
+        "betyg": 5,
+        "datum": "2026-01-15",
+        "foton": 0,
+        "text": "Arrived on time and as described. Love the Drum shade. Crisp white and what my lamps needed."
+      },
+      {
+        "id": "gen-5u24so",
+        "betyg": 5,
+        "datum": "2025-11-19",
+        "foton": 0,
+        "text": "This cylindrical lampshade has impressed me with its solid construction and ease of use. It meets European quality expectations and feels like a product designed with real attention to detail."
+      }
+    ]
+  },
+  "fb6b196a": {
+    "productId": "fb6b196a-6510-4933-bcf2-dbb1d5e447c4",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-prtm8h",
+        "betyg": 5,
+        "datum": "2026-09-23",
+        "foton": 2,
+        "text": "Cinghie veramente molto resistenti ottimo prodotto la consiglio vivamente"
+      },
+      {
+        "id": "gen-1cew9on",
+        "betyg": 4,
+        "datum": "2025-12-28",
+        "foton": 0,
+        "text": "The straps as with all my purchases have met or exceeded my expectations. The shipping is fast. Vevor has replaced just about all my shopping needs from other vendors"
+      }
+    ]
+  },
+  "48c5dcb0": {
+    "productId": "48c5dcb0-dc3b-412a-ba0a-c71a1c0ec0e3",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-1pmt5uz",
+        "betyg": 5,
+        "datum": "2026-10-16",
+        "foton": 0,
+        "text": "Inverter con incorporato il controller. Da 12 a 48 volt. Molto massiccio e pesante."
+      },
+      {
+        "id": "gen-197flya",
+        "betyg": 5,
+        "datum": "2026-09-01",
+        "foton": 0,
+        "text": "Oltre ogni aspettativa funziona bene manuale solo in inglese peccato"
+      },
+      {
+        "id": "gen-elzs0p",
+        "betyg": 5,
+        "datum": "2026-08-17",
+        "foton": 0,
+        "text": "Took a chance on it and it paid off. Can't fault it for the price."
+      },
+      {
+        "id": "gen-tu4tqy",
+        "betyg": 5,
+        "datum": "2025-12-19",
+        "foton": 1,
+        "text": "Tweede ook weer binnen op korte tijd, eerste al gepost nu de tweede al weer er naast hangen. Deze raad ik zeker aan werken heel goed, en heel goed beveiligd."
+      },
+      {
+        "id": "gen-nn4an7",
+        "betyg": 4,
+        "datum": "2025-11-20",
+        "foton": 0,
+        "text": "Die Wechselrichter wurden sehr schnell geliefert und funktionieren gut. Leider können die Werte der Wechselrichter nicht mehr mit WatchPower ausgelesen und dargestellt werden wie das bei dem Vorgängermodell möglich war. Der Service hat mir trotz mehrmaliger Nachfrage kein Programm nennen können, das WatchPower ersetzen könnte. Immerhin stellte der Service mir die Spezifikation der RS232 Schnittstelle zur Verfügung. Das ist aber sicher kein gängiger Weg für die Mehrzahl der Benutzer."
+      },
+      {
+        "id": "gen-k7ugsl",
+        "betyg": 4,
+        "datum": "2024-02-24",
+        "foton": 0,
+        "text": "L’appareil fonctionne correctement mais pourquoi une ventilation du haut vers le bas. Cela pose problème quand l’appareil est dans un placard. Nous avons constaté une consommation de 20W en mode batterie?? Il est recommandé de couper l’arrivée Utilitaire. Appareil prévu pour les batteries LFP"
+      }
+    ]
+  },
+  "58327a39": {
+    "productId": "58327a39-65e4-4177-885a-4cd0c2841c7d",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "8c4e8129": {
+    "productId": "8c4e8129-e2cd-4e05-8659-5936af1d2c3f",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-po5i3k",
+        "betyg": 5,
+        "datum": "2026-10-28",
+        "foton": 0,
+        "text": "Funktioniert gut.die Kugel war etwas zu groß, hab sie etwas abgeschliffen und jetzt passt es. Der Anhänger lässt sich jetzt viel leichter rangieren. Bin zufrieden."
+      },
+      {
+        "id": "gen-25yuoz",
+        "betyg": 5,
+        "datum": "2026-10-11",
+        "foton": 0,
+        "text": "Acheter il y a un mois. Vraiment très pratique, me permet de sortir ma remorque porte véhicule facilement de mon jardin et de la mettre en place derrière mon véhicule une fois sur la route, sans avoir besoin d'une aide externe. Vraiment top."
+      },
+      {
+        "id": "gen-1epldf5",
+        "betyg": 5,
+        "datum": "2026-10-08",
+        "foton": 0,
+        "text": "War ganz überrascht über die Perfekte und sehr stabile Qualität. Extrem Stabil. Kann ich nur empfehlen"
+      },
+      {
+        "id": "gen-p8uwlx",
+        "betyg": 5,
+        "datum": "2026-10-07",
+        "foton": 0,
+        "text": "Angenehmer Verkäufer Schnelle Lieferung Kann man nur weiter empfehlen Danke"
+      },
+      {
+        "id": "gen-1f2t7d4",
+        "betyg": 5,
+        "datum": "2026-09-14",
+        "foton": 0,
+        "text": "Tricky installation- directions are confusing, but once done, it’s a great piece of equipment. I have a bad back and this handy item helps me tremendously moving my 19’ utility trailer around."
+      },
+      {
+        "id": "gen-1djvt6u",
+        "betyg": 4,
+        "datum": "2026-10-26",
+        "foton": 0,
+        "text": "Easy to assemble. Does the jub it was meant to do. Made getting my camper into the storage unit so much easier"
+      },
+      {
+        "id": "gen-wsonif",
+        "betyg": 4,
+        "datum": "2026-08-20",
+        "foton": 0,
+        "text": "Robuste Rangierhilfe, die auch außer 1 Schraubverbindung ( Haltestange mit dem Radunterbau im Dreieck ) einfach zusammen zu bauen ist - auch als Frau -."
+      }
+    ]
+  }
+}
