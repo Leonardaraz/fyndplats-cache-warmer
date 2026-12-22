@@ -45,7 +45,7 @@ export const MAIN_GROUPS: MainGroup[] = [
     // Inredning också; Möbler är en ingång till, inte en flytt.
     main: "Möbler",
     tag: "Stolar, soffor och bord till hela hemmet",
-    subs: ["Kontorsstolar", "Knästolar", "Gamingstolar", "Fåtöljer", "Soffor & bäddsoffor", "Matbord & stolar", "Skrivbord", "Soffbord & småbord", "Sängar & sovrum", "Garderober & klädställ", "Rumsavdelare", "Bäddfåtöljer", "Uppresningsfåtöljer", "Massagestolar", "TV-bänkar", "Skoskåp & skobänkar", "Sidobord", "Nattduksbord", "Byråer", "Bokhyllor", "Pallar", "Sittpuffar & fotpallar", "Klädhängare & hallmöbler", "Sideboards & vitrinskåp", "Barbord", "Matgrupper", "Snurrfåtöljer", "Öronlappsfåtöljer", "Hörnskrivbord", "Kontorstillbehör"],
+    subs: ["Kontorsstolar", "Knästolar", "Gamingstolar", "Fåtöljer", "Soffor & bäddsoffor", "Matbord & stolar", "Skrivbord", "Soffbord & småbord", "Sängar & sovrum", "Garderober & klädställ", "Rumsavdelare", "Bäddfåtöljer", "Uppresningsfåtöljer", "Massagestolar", "TV-bänkar", "Skoskåp & skobänkar", "Sidobord", "Nattduksbord", "Byråer", "Bokhyllor", "Pallar", "Sittpuffar & fotpallar", "Klädhängare & hallmöbler", "Sideboards & vitrinskåp", "Barbord", "Matgrupper", "Klaffbord", "Snurrfåtöljer", "Öronlappsfåtöljer", "Hörnskrivbord", "Kontorstillbehör"],
     heroPicks: [],
   },
   {
@@ -71,7 +71,7 @@ export const MAIN_GROUPS: MainGroup[] = [
     tag: "Genomtänkta favoriter för familjen",
     // Sökordskategorierna 2026-09-24 står här för att /butik ska länka till dem;
     // mega-menyn hämtar dem ur Wix på egen hand.
-    subs: ["Baby & Småbarn", "Leksaker & Spel", "Elbilar för barn", "Sparkcyklar för barn", "Gunghästar & gungdjur", "Leksakskök", "Utelek & Spel", "Sandlådor", "Barnmöbler", "Motorcyklar för barn"],
+    subs: ["Baby & Småbarn", "Leksaker & Spel", "Elbilar för barn", "Sparkcyklar för barn", "Gunghästar & gungdjur", "Leksakskök", "Utelek & Spel", "Sandlådor", "Rutschkanor", "Barnmöbler", "Motorcyklar för barn"],
     heroPicks: ["montessori-musikset-i-tra-5-delars", "babygym-i-tra-stabil-aktivitetsstallning"],
   },
   {
@@ -89,7 +89,7 @@ export const MAIN_GROUPS: MainGroup[] = [
   {
     main: "Sport & Fritid",
     tag: "Smart utrustning för träning, resa och uteliv",
-    subs: ["Träning & Gym", "Hantlar & hantelset", "Träningsbänkar", "Motionscyklar", "Boxningssäckar", "Träningskläder", "Spel & bordsspel", "Bollsport", "Friluftsliv & Resa", "Bil & Cykel", "Hobby & musik", "Hantverk & sömnad", "Camping & kylboxar", "Båt & vattensport", "Jakt & fiske"],
+    subs: ["Träning & Gym", "Hantlar & hantelset", "Träningsbänkar", "Motionscyklar", "Boxningssäckar", "Träningskläder", "Spel & bordsspel", "Bollsport", "Fotbollsmål", "Friluftsliv & Resa", "Bil & Cykel", "Hobby & musik", "Hantverk & sömnad", "Camping & kylboxar", "Båt & vattensport", "Jakt & fiske"],
     heroPicks: ["digital-bagagevag"],
   },
   {
@@ -353,6 +353,11 @@ export const KATEGORI_HERO_PRODUKT: Record<string, string> = {
   "elbilsladdning-solenergi": "portabel-elbilsladdare-typ-2-schuko",
   // Runda S15 2026-10-03: den klassiska formen, sits och knädyna på medar.
   "knastolar": "gungande-knastol-gra",
+  // Runda S17 2026-12-22: rena bilder av själva varan, utan leverantörens
+  // logga (flera mål och rutschkanor bär den på nätet eller sidan).
+  "klaffbord": "klaffbord-furu-tva-klaffar-fyra-sex-personer",
+  "fotbollsmal": "fotbollsmal-2-pack-hopfallbara-minimal",
+  "rutschkanor": "barnrutschkana-133-cm-basketkorg",
   // "bil-garage" stod här 2026-10-31 till 2026-11-25, med en garagedomkraft.
   // Avdelningen har ett stämningsfoto nu (CATEGORY_HERO_IMAGES ovan), och det
   // går före: en rad här för en kategori med foto läses aldrig.

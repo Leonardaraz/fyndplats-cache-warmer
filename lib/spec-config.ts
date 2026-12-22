@@ -92,6 +92,7 @@ const KATEGORIER: Record<string, Rad> = {
   "sittpuffar-fotpallar": ["h", "b", "fo", "ky", "m"],
   "matbord-stolar": ["b", "d", "h", "sh", "sp", "fo", "ky", "m"],
   "matgrupper": ["b", "sp", "fo", "m"],
+  "klaffbord": ["b", "d", "h", "sp", "fo", "eg:h", "m"],
   "soffor-baddsoffor": ["b", "d", "sh", "sp", "ky", "m"],
   "soffbord-smabord": [...BORD, "ld", "eg:hjlf"],
   "sidobord": [...BORD, "eg:hj"],
@@ -148,6 +149,7 @@ const KATEGORIER: Record<string, Rad> = {
   "barn-familj": ["a", "ml", "eg:bf", "m"],
   "leksaker-spel": ["a", "eg:bf", "m"],
   "baby-smabarn": ["a", "ml", "eg:b", "m"],
+  "rutschkanor": ["a", "ml", "m"],
   "elbilar-for-barn": BARNFORDON,
   "motorcyklar-for-barn": BARNFORDON,
   "sparkcyklar-for-barn": ["a", "ml", "m"],
@@ -195,6 +197,7 @@ const KATEGORIER: Record<string, Rad> = {
   "kyl-frys": ["l", "b", "h", "m"],
   "spel-bordsspel": ["b", "h", "m"],
   "bollsport": ["b", "h", "m"],
+  "fotbollsmal": ["b", "h", "m"],
   "hobby-musik": ["b", "h", "m"],
   "jul-hogtider": PYNT,
   // VEVOR-trädet 2026-10-31: Verktyg & Fordon heter Verktyg & Maskiner, och

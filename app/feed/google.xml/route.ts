@@ -219,6 +219,12 @@ const GOOGLE_CATEGORY_BY_SLUG: Record<string, number> = {
   // Runda S15 (2026-10-03). Taxonomin har ingen nod för knästolar; närmast är
   // kontorsstolarnas egen, kontrollerad i taxonomifilen (sv-SE och en-US).
   knastolar: 2045,                  // Furniture > Office Furniture > Office Chairs
+  // Runda S17 (2026-12-22), samma kontroll. Klaffborden delar nod med
+  // barborden; matseten och klätterställningarna bland varorna får sin egen
+  // nod ur namnet (lib/feed/djupare-kategori.ts).
+  klaffbord: 4355,                  // Furniture > Tables > Kitchen & Dining Room Tables
+  fotbollsmal: 1113,                // Sporting Goods > Athletics > Soccer > Soccer Goals
+  rutschkanor: 2867,                // Toys & Games > Outdoor Play Equipment > Slides
   "skarmtak-entretak": 499907,      // … > Lawn & Garden > Outdoor Living > Awnings
   gnistskydd: 2365,                 // … > Fireplace & Wood Stove Accessories > Fireplace Screens
   elementskydd: 7110,               // … > Household Appliance Accessories > Heating Radiator Accessories

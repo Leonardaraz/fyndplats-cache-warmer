@@ -84,7 +84,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     intro: [
       "Barn & Familj samlar det barnen leker med, åker på och sitter i, från de första månaderna till skolåldern. I menyn är avdelningen delad i tre grupper: Leksaker, Åkfordon och Barnrum & utelek.",
       "Under Leksaker finns Leksaker & Spel med byggklossar, rittavlor och gåbilar, Leksakskök med lekkök och diskmaskiner i trä, MDF och plast, Gunghästar & gungdjur i plysch och trä och Baby & Småbarn med babybadkar, babygungor och lekmattor. Åkfordon har Elbilar för barn, som bilar, traktorer och fyrhjulingar med fjärrkontroll, Motorcyklar för barn med stödhjul och Sparkcyklar för barn med luftdäck och bromsar.",
-      "Barnrum & utelek har Barnmöbler, som barnfåtöljer, barnsoffor och leksakshyllor, Sandlådor med tak eller lekkök, och Utelek & Spel, som har flyttat hit från Trädgård. Där står studsmattor med skyddsnät, gungställningar, basketkorgar och bollnät för gräsmattan. Rekommenderad ålder och maxvikt står i varje produktbeskrivning, och det är dem du ska gå efter snarare än barnets längd eller hur stort det verkar.",
+      "Barnrum & utelek har Barnmöbler, som barnfåtöljer, barnsoffor och leksakshyllor, Sandlådor med tak eller lekkök, Rutschkanor för inne och ute, och Utelek & Spel, som har flyttat hit från Trädgård. Där står studsmattor med skyddsnät, gungställningar, basketkorgar och bollnät för gräsmattan. Rekommenderad ålder och maxvikt står i varje produktbeskrivning, och det är dem du ska gå efter snarare än barnets längd eller hur stort det verkar.",
       "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
     ],
     faq: [
@@ -153,7 +153,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     intro: [
       "Sport & Fritid samlar det du tränar med hemma och det du tar med dig ut. I menyn är avdelningen delad i tre grupper: Träning, Spel & bollsport och Fritid. Bilprodukterna som tidigare låg här har flyttat till avdelningen Bil & Garage.",
       "Under Träning finns Träning & Gym med gymstationer, spinningcyklar och stepbrädor, Hantlar & hantelset med hexhantlar, skivstänger och hantelställ, och Träningsbänkar som fälls ihop eller ställs i flera ryggvinklar. Motionscyklar har också pedaltränare för armar och ben, Boxningssäckar har boxställ och punchingbollar, och den nya underkategorin Träningskläder har yogabyxor, sport-bh och sömlösa träningsset i många färger.",
-      "Gruppen Spel & bollsport har två nya underkategorier: Spel & bordsspel har pingisbord, biljardbord, pokerset och elektroniska darttavlor, och Bollsport har basketkorgar för väggen, basketställ, fotbollsmål och volleybollnät. Under Fritid finns Friluftsliv & Resa med tält, campingstolar och resväskor, Bil & Cykel med cykelkärror, cykelställ, cykellås och cykelväskor, och nya Hobby & musik med staffli, teleskop, metalldetektorer, tungtrummor och handpan.",
+      "Gruppen Spel & bollsport har Spel & bordsspel med pingisbord, biljardbord, pokerset och elektroniska darttavlor, Bollsport med basketkorgar för väggen, basketställ, rebounders och volleybollnät, och Fotbollsmål med mål för trädgården. Under Fritid finns Friluftsliv & Resa med tält, campingstolar och resväskor, Bil & Cykel med cykelkärror, cykelställ, cykellås och cykelväskor, och nya Hobby & musik med staffli, teleskop, metalldetektorer, tungtrummor och handpan.",
       "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
     ],
     faq: [
@@ -201,7 +201,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     intro: [
       "Här samlar vi möblerna till hela hemmet, ordnade efter rum: Vardagsrum, Matplats, Sovrum, Hall och Kontor & gaming. Varje typ av möbel har sin egen sida, där du kan filtrera på mått, material, färg och pris och jämföra modellerna sida vid sida.",
       "Under Vardagsrum finns Soffor & bäddsoffor, Fåtöljer, Snurrfåtöljer, Öronlappsfåtöljer, Bäddfåtöljer och Massagestolar. Till dem hör Soffbord & småbord, Sidobord, TV-bänkar, Bokhyllor, Sideboards & vitrinskåp och Sittpuffar & fotpallar, och Rumsavdelare som skärmar av en del av rummet utan att du behöver bygga en vägg.",
-      "Matplats samlar Matbord & stolar med klaffbord och utdragbara bord, färdiga Matgrupper, Barbord och Pallar. I Sovrum hittar du Sängar & sovrum med sängramar och sängbänkar, Nattduksbord, Byråer och Garderober & klädställ. Hallen har Skoskåp & skobänkar och Klädhängare & hallmöbler, och under Kontor & gaming finns Kontorsstolar, Knästolar, Gamingstolar, Skrivbord och Hörnskrivbord, bland annat elektriska höj- och sänkbara skrivbord.",
+      "Matplats samlar Matbord & stolar med runda och utdragbara bord, Klaffbord som fälls ihop när middagen är slut, färdiga Matgrupper, Barbord och Pallar. I Sovrum hittar du Sängar & sovrum med sängramar och sängbänkar, Nattduksbord, Byråer och Garderober & klädställ. Hallen har Skoskåp & skobänkar och Klädhängare & hallmöbler, och under Kontor & gaming finns Kontorsstolar, Knästolar, Gamingstolar, Skrivbord och Hörnskrivbord, bland annat elektriska höj- och sänkbara skrivbord.",
       "Mät innan du beställer. Bredd och djup avgör om möbeln ryms, men mät också dörrar och trapphus som den ska bäras igenom. För stolar och fåtöljer är sitthöjd och maxvikt lika viktiga, och en fåtölj med fällbar rygg behöver fritt utrymme bakom sig. Måtten står i varje produktbeskrivning.",
       "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
     ],
@@ -268,6 +268,95 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       {
         q: "Går klädseln att tvätta?",
         a: "Kudden som följer med har avtagbart och tvättbart överdrag på flera modeller. Själva fåtöljen torkar du av, och skötselråden står i produktbeskrivningen.",
+      },
+    ],
+  },
+
+  fotbollsmal: {
+    intro: [
+      "Med ett eget fotbollsmål blir sparkandet i trädgården en match på riktigt. Här finns mål med nät i olika storlekar: popup-mål som viks ihop och bärs i en väska, hopfällbara minimål, mål i stål, metall och plast för gräsmattan, och mål med barriärnät som stoppar skotten som går utanför.",
+      "Välj storlek efter barnens ålder och hur stor gräsmattan är. Det behövs plats för ansats framför målet och lite luft bakom nätet. Vänd målet så att skotten går bort från fönster, växthus och gata. Kontrollera måtten i beskrivningen, och åldern där den är angiven.",
+      "Förankra alltid målet, även ett litet. Markpinnar är gjorda för gräs, så läs i beskrivningen om målet också får stå på sand eller grus. Vadderade stolpar är snällare mot den som springer in i dem. Låt ingen klättra på målet eller hänga i ribban, och lägg ner det när det blåser hårt.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Vilken storlek på fotbollsmål ska jag välja?",
+        a: "Till förskolebarn räcker ett lågt popup-mål eller minimål, som också är lätt att plocka undan. För skolbarn är det roligare med ett mål som målvakten kan stå i. Ska två lag spela behövs ett mål i varje ände. Som jämförelse är ett fullstort mål 7,32 × 2,44 meter och ett futsalmål 3 × 2 meter.",
+      },
+      {
+        q: "Hur förankrar jag målet?",
+        a: "Tryck ner markpinnarna vid bottenröret så djupt de går, och dra sedan i målet för att känna att det sitter. På hårt underlag kan du lägga sandsäckar över bottenröret. Kontrollera förankringen före varje match, och läs i beskrivningen om pinnar följer med.",
+      },
+      {
+        q: "Kan fotbollsmålet stå ute året runt?",
+        a: "En ram i pulverlackerad eller målad metall klarar regn, men nät och tyg håller längre om de slipper vintern. Ta in popup-mål efter speldagen. Ta ner nätet innan snön kommer, för tung snö i nätet kan böja ramen.",
+      },
+      {
+        q: "Vad är ett mål med barriärnät?",
+        a: "Det är ett mål med ett högre och bredare nät runt om, som stoppar bollen när skottet missar. Det passar när tomten gränsar mot en väg eller en granne. Barriärnätet tar betydligt mer plats än själva målet och spänns upp med linor, så mät ytan innan du beställer och läs vilket underlag det är gjort för.",
+      },
+      {
+        q: "Vad är skillnaden mellan ett fotbollsmål och en rebounder?",
+        a: "Ett mål fångar bollen i nätet. En rebounder studsar tillbaka den, så att du kan träna passningar och mottagningar på egen hand. Rebounders ligger i kategorin Bollsport.",
+      },
+    ],
+  },
+
+  klaffbord: {
+    intro: [
+      "Ett klaffbord är litet till vardags och stort när det behövs. Klaffarna fälls upp när gästerna kommer och ner när middagen är slut, så att bordet kan stå längs en vägg. Här samlar vi klaffbord och slagbord för kök och matplats: runda, ovala och rektangulära, i träfärg, vitt, svart och betonggrått, på hjul eller fasta ben.",
+      "Titta på tre mått: med båda klaffarna uppe, med en klaff uppe och helt hopfällt. Det hopfällda måttet säger hur långt bordet sticker ut från väggen, och med en klaff uppe har du ett mindre bord till frukosten. Räkna med ungefär 60 cm bordskant per person, och lämna plats bakom stolarna så att man kommer förbi.",
+      "Ett klaffbord kan också förvara. Det finns bord med öppna hyllor, lådor eller skåp under mittdelen, där porslin, dukar och bestick får plats. Hjul gör bordet lätt att rulla fram, och hjul med broms håller det still under middagen. Kontrollera maxvikten i beskrivningen: en klaff är gjord för att duka på, inte för att luta sig mot.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Vad är skillnaden mellan klaffbord och slagbord?",
+        a: "Orden används ofta om samma sorts bord: en fast mittdel och en eller två klaffar som fälls upp. På ett klassiskt slagbord vilar klaffen på ett ben som svängs ut under skivan. Andra klaffbord håller klaffen uppe med beslag eller stödpinnar. Ett utdragbart bord är något annat: där drar du isär skivan och lägger i en extra del.",
+      },
+      {
+        q: "Hur många får plats vid ett klaffbord?",
+        a: "Räkna med ungefär 60 cm bordskant per person. Är långsidan 120 cm får två plats bredvid varandra där, och kortsidan ger en plats till om benen inte är i vägen. Vid ett runt bord är det lättare att klämma in en extra stol, eftersom det saknar hörn.",
+      },
+      {
+        q: "Kan ett klaffbord stå mot en vägg?",
+        a: "Ja. Fäll ner klaffen mot väggen och låt den andra vara uppe, så får du ett smalt bord för vardagen. När du behöver hela bordet drar du ut det från väggen och fäller upp båda sidorna. Har bordet hjul går det lätt, men lås bromsen när det står rätt.",
+      },
+      {
+        q: "Hur mycket tål klaffarna?",
+        a: "Mindre än mittdelen. Klaffen hänger i gångjärn och ett stöd, så ställ grytor och annat tungt i mitten. Maxvikten gäller ibland hela bordet och ibland varje klaff, så läs vad den avser i beskrivningen. När bordet ska flyttas lyfter du i stommen, inte i klaffarna.",
+      },
+      {
+        q: "Hur sköter jag bordsskivan?",
+        a: "Torka av skivan med en lätt fuktad trasa och torka torrt direkt, särskilt i skarven vid gångjärnen och längs kanterna där fukt kan tränga in. Använd underlägg till varma kärl. Dra åt skruvarna i gångjärnen någon gång om året, eftersom de arbetar varje gång bordet fälls.",
+      },
+    ],
+  },
+
+  rutschkanor: {
+    intro: [
+      "En rutschkana gör samma lilla klättring rolig gång på gång. Här samlar vi rutschkanor för inne och ute: låga kanor i plast för småbarn, lekset där kanan sitter ihop med gunga, tunnel eller basketkorg, klätterställningar i trä, klätterkupoler och vattenrutschkana till sommaren.",
+      "Börja med åldern. En låg kana med breda steg passar den som går stadigt och vill klättra själv. Klätterställningar och kupoler kräver ett barn som klättrar säkert och kan vänta på sin tur. Följ åldern och maxvikten i beskrivningen, och låt en vuxen vara med.",
+      "Ställ rutschkanan plant. Inomhus behövs fritt golv där kanan slutar och gärna en matta under. Ute ska den stå på gräs, sand eller gummi, aldrig på sten eller asfalt, och med minst två meter fritt till staket, husvägg och grenar. Större ställningar ska förankras i marken.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Från vilken ålder kan barn åka rutschkana?",
+        a: "En låg plastkana fungerar från ettårsåldern om en vuxen håller i barnet. Det viktiga är att barnet sitter stadigt och tar sig upp för stegen med lite hjälp. Klätterställningar, kupoler och vattenrutschkanor är gjorda för större barn. Åldern i beskrivningen är den som gäller.",
+      },
+      {
+        q: "Kan en rutschkana i plast stå ute?",
+        a: "Det beror på modellen, så läs i beskrivningen om den är gjord för utomhusbruk. Sol bleker plasten och gör ytan varm. Känn med handen innan barnet åker, och ställ gärna kanan i skugga. Ta in den över vintern, eftersom kall plast blir spröd.",
+      },
+      {
+        q: "Vad ska ligga under rutschkanan?",
+        a: "Inomhus en lekmatta, och en tjockare matta under en klätterställning. Ute är gräs, sand eller gummiplattor bra. Betong, asfalt, sten och trall är för hårt om någon ramlar.",
+      },
+      {
+        q: "Vad är skillnaden mellan en rutschkana och en vattenrutschkana?",
+        a: "En vattenrutschkana kopplas till trädgårdsslangen och sprutar vatten på banan, så att barnen glider snabbare. Den hör hemma på gräsmattan en varm dag, med en vuxen bredvid. En vanlig rutschkana ska vara torr, för på blöta steg halkar foten lätt.",
       },
     ],
   },
