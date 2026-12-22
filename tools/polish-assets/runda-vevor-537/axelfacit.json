@@ -1,0 +1,30 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "0008c139": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "1c21e775": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Artikelmodellnummer : QJD-CB080B-00"
+ },
+ "3e4ecc90": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Artikelmodellnummer : H6"
+ },
+ "c4e4701b": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Vattenkapacitet: 132 Gal / 500 L | Vattenkapacitet: 132 Gal / 500 L | Vattenkapacitet : 132 Gal / 500 L"
+ },
+ "c578c9a4": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "c63a38c2": {
+  "tyska": "",
+  "svenska": ""
+ }
+}
