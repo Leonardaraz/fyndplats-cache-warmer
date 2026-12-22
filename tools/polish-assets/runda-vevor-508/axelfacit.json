@@ -1,0 +1,40 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "1c97a9d6": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "22ee70c7": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Artikelmodellnummer : JH-1B"
+ },
+ "2e926f44": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Digital display och synergisk styrning: Har en stor digital skärm med ett tydligt gränssnitt, plus 2T/4T/punktlägen, IGBT-inverter och synergisk styrning för enkel användning. Inbyggt överhettnings- och överbelastningsskydd förbättrar säkerheten och hjälper till att förlänga svetsarens livslängd."
+ },
+ "3851de3d": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "395cecbf": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Artikelmodellnummer : ZP-36T-V2"
+ },
+ "bec5e469": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "bfda00e7": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Märkspänning : L1/L2/L3/N/PE, 400V AC"
+ },
+ "e6c41e76": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Flerskiktad vattentät uppgradering: Grillöverdraget använder ett PVC-foder + polyesterfiberlager + vattentätt lager, med alla sömmar förstärkta med vattentäta remsor och belagda med tätningslim. Det ger fem lager vattentätt skydd, med vattenbeständighet upp till 800 cm H2O. Det blockerar helt regnvatteninträngning, vilket ger fullständigt skydd för din grill och förlänger dess livslängd."
+ }
+}
