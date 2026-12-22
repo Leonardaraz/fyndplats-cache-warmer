@@ -1,0 +1,148 @@
+{
+  "fed227b1": {
+    "productId": "fed227b1-39c3-48ac-a873-34a9419a1053",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "9927bf27": {
+    "productId": "9927bf27-52ae-4e09-9cc7-b285a9688a34",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "adebbeb6": {
+    "productId": "adebbeb6-898d-4d2a-944d-47585a8b7aa1",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 7,
+    "attBesluta": [
+      {
+        "id": "gen-bcpp9t",
+        "betyg": 5,
+        "datum": "2026-10-26",
+        "foton": 0,
+        "text": "I've installed 3 of these on some heavy equipment. Excavator. Forklift. Crane. Since I don't use them daily, this ensures the batteries are always topped off, especially during the winter. Work great. No longer replacing batteries every spring."
+      }
+    ]
+  },
+  "28f4f928": {
+    "productId": "28f4f928-9d17-4605-8215-cb90857a0702",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "a89ecdbe": {
+    "productId": "a89ecdbe-d910-4d82-9bf1-9bcc4c331391",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-fulogc",
+        "betyg": 5,
+        "datum": "2026-10-28",
+        "foton": 0,
+        "text": "Works just as good as the first one! I cooked it from a bad switch that was stuck on though. Was happy to buy another one of these!"
+      },
+      {
+        "id": "gen-4pmk9m",
+        "betyg": 5,
+        "datum": "2026-10-24",
+        "foton": 0,
+        "text": "Been using all summer put on golf cart to load in back of truck so nice!"
+      },
+      {
+        "id": "gen-1he2sen",
+        "betyg": 5,
+        "datum": "2026-10-12",
+        "foton": 2,
+        "text": "Installed on my Polaris Ranger sp570. Easy to mount and works great."
+      },
+      {
+        "id": "gen-p0ib2m",
+        "betyg": 5,
+        "datum": "2026-09-12",
+        "foton": 2,
+        "text": "Im April 2026 gekauft für ein besonderes Projekt, winch in the box. Funktioniert einwandfrei und macht was es soll. Perfekt"
+      },
+      {
+        "id": "gen-l7d8wq",
+        "betyg": 5,
+        "datum": "2026-08-15",
+        "foton": 1,
+        "text": "Mounted this on my boat trailer. Got a Ibiza 19 sport SE abaout 1000-1100 kg its have been working good so far."
+      },
+      {
+        "id": "gen-cxlsvm",
+        "betyg": 4,
+        "datum": "2026-10-16",
+        "foton": 0,
+        "text": "Den funkar bra. Tål ej vatten el enheten så bygg gärna in den."
+      }
+    ]
+  },
+  "d33c9ad4": {
+    "productId": "d33c9ad4-94dc-4cd8-b16d-65f783f90a95",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "bcf251ea": {
+    "productId": "bcf251ea-6208-4335-a9a4-0be2b4f9085a",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": [
+      {
+        "id": "gen-x6braa",
+        "betyg": 4,
+        "datum": "2026-04-25",
+        "foton": 0,
+        "text": "Works pretty much as expected. It is a little tight so have tobloosen upvfor more free movement."
+      }
+    ]
+  },
+  "6557ca5a": {
+    "productId": "6557ca5a-49ff-4945-be98-e6bf968fd323",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1nq3kjn",
+        "betyg": 5,
+        "datum": "2025-11-19",
+        "foton": 0,
+        "text": "Jusqu'à présent très satisfait du produit. Très bon suivi par le service après vente lors d'un petit souci rencontré avec le logiciel de gestion du produit. Je recommande."
+      },
+      {
+        "id": "gen-ggf3kp",
+        "betyg": 4,
+        "datum": "2026-09-23",
+        "foton": 0,
+        "text": "Buena visibilidad y colores vivos. La aplicación que lleva para diseñar es un poco limitada, sobre todo para gráficos, Estaria bien que hubiera un programa de ordenador para poder hacer diseños móviles."
+      }
+    ]
+  }
+}
