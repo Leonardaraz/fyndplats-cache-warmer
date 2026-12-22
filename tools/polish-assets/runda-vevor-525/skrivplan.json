@@ -236,49 +236,6 @@
    "textTecken": 2400
   },
   {
-   "kort": "b5b1e8d0",
-   "pid": "b5b1e8d0-74d5-4c03-950a-5b3787cee338",
-   "namn": "Frontskydd för golvlistelement 1526 mm i vitt stål",
-   "slug": "frontskydd-golvlistelement-1526-mm",
-   "html": "<p>Ett vitt frontskydd i stål som byts mot det gamla på ett golvlistelement, 1526 mm långt.</p>\n\n<h2>Nytt utseende</h2>\n<p>Skyddet har en rak front med ventilationshål och pulverlackerad vit yta.</p>\n\n<h2>Mät före köp</h2>\n<p>Golv till bakplåtens överkant 18 till 24 cm. Elementets undersida till samma kant 13 till 17 cm. Bakpanel till elementets framsida under 8,6 cm.</p>\n\n<h2>Enkel montering</h2>\n<p>Ta av det gamla skyddet och fäst det nya med fästena.</p>\n\n<h2>Värmen går ut</h2>\n<p>Öppningarna släpper ut värmen, så att elementet kan arbeta som vanligt.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Längd 1526 mm</p></li>\n<li><p>Vit pulverlackerad yta</p></li>\n<li><p>Stål</p></li>\n<li><p>Ventilationshål</p></li>\n<li><p>Höjd 193 mm</p></li>\n<li><p>Djup 80 mm</p></li>\n<li><p>Väger 2,9 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Längd:</span> 1526 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Höjd:</span> 193 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Djup:</span> 80 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Q235A stål</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Vit</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 2,9 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av med en lätt fuktad trasa när elementet är kallt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Passar den mitt element?</span></p>\n<p>Jämför dina mått med dem under rubriken Mät före köp.</p>\n<p><span style=\"font-weight: 700\">Hur lång är den?</span></p>\n<p>1526 mm.</p>\n<p><span style=\"font-weight: 700\">Följer ett element med?</span></p>\n<p>Det här är enbart skyddet, elementet har du sedan tidigare.</p>\n<p><span style=\"font-weight: 700\">Vilka verktyg går det åt?</span></p>\n<p>Enklare handverktyg räcker.</p>\n<p><span style=\"font-weight: 700\">Vilken färg har den?</span></p>\n<p>Vit.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar skyddet från flera håll, fästena och skyddet monterat i ett rum.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Stäng av strömmen till elementet före montering.</li>\n<li>Håll ventilationshålen fria.</li>\n</ul>",
-   "seoTitel": "Frontskydd för golvlistelement 1526 mm | Fyndplats",
-   "seoBesk": "Vitt frontskydd i pulverlackerat stål för golvlistelement, 1526 mm långt med ventilationshål. Mät elementet före köp.",
-   "media": [
-    {
-     "id": "b379ce_9cee86525c854c7890cb75f79d3a49e4~mv2.jpg",
-     "altText": "Långt vitt frontskydd sett snett"
-    },
-    {
-     "id": "b379ce_9d7d0e8bbecb459491aa749ddd012b64~mv2.jpg",
-     "altText": "Frontskyddet monterat längs väggen under ett fönster"
-    },
-    {
-     "id": "b379ce_53a9b5a58d884d8b8ea890cb6b86cf71~mv2.jpg",
-     "altText": "Skyddet med två fästen och två skruvar"
-    },
-    {
-     "id": "b379ce_e6214d5f9ffa478a8e3538ea86d4664f~mv2.jpg",
-     "altText": "Skyddets gavel och framsida med små hål"
-    },
-    {
-     "id": "b379ce_197002ce99254a96a9c95f5537eebfca~mv2.jpg",
-     "altText": "Frontskyddet sett rakt framifrån"
-    },
-    {
-     "id": "b379ce_244b6de4fe094fd79f24da47df1ee0d3~mv2.jpg",
-     "altText": "Frontskyddet från andra hållet"
-    }
-   ],
-   "kat": [
-    "Bygg & Renovering",
-    "Värme, ventilation & AC"
-   ],
-   "sku": "FP-skydd-golvlist-1526",
-   "variantId": "70a47e40-1f87-44ae-901c-5157262189fe",
-   "textHash": "6a9782b38f043b21",
-   "textTecken": 2154
-  },
-  {
    "kort": "21e116e6",
    "pid": "21e116e6-0147-4fed-bfff-e6ad377866f0",
    "namn": "Bränsletank 120 liter på hjul med elektrisk pump",

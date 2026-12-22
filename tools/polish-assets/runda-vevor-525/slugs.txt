@@ -4,5 +4,4 @@ f965b911 pallblock-husvagn-husbil-4-pack
 814f3946 digital-momentnyckel-3-8-135-nm
 93e2b428 momentnyckel-3-8-tum-14-110-nm
 21db79a1 vindstege-stal-13-steg-335-cm
-b5b1e8d0 frontskydd-golvlistelement-1526-mm
 21e116e6 bransletank-120l-med-elpump
