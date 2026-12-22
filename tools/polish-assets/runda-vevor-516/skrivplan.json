@@ -242,49 +242,6 @@
    "variantId": "8d25dbf5-bbbd-4c80-8e10-c14668baf287",
    "textHash": "71ffb3ff73a18d63",
    "textTecken": 2117
-  },
-  {
-   "kort": "54ccf16a",
-   "pid": "54ccf16a-9c71-4d0a-a044-c68f63b0add7",
-   "namn": "Skåpgångjärn 30-pack med mjukstängning, delvis överlägg",
-   "slug": "skapgangjarn-mjukstangning-trettio",
-   "html": "<p>Ett paket med 30 skåpgångjärn med mjukstängning för luckor med delvis överlägg på ramskåp.</p>\n\n<h2>Tyst stängning</h2>\n<p>Den inbyggda dämparen bromsar luckan så att den går igen lugnt.</p>\n\n<h2>Lätt att justera</h2>\n<p>Justera i höjd, sida och djup tills springorna blir jämna.</p>\n\n<h2>Öppnar 105 grader</h2>\n<p>Luckan öppnar 105 grader och går igen själv.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>30 gångjärn</p></li>\n<li><p>Mjukstängning</p></li>\n<li><p>Delvis överlägg</p></li>\n<li><p>Öppnar 105 grader</p></li>\n<li><p>Justering i tre led</p></li>\n<li><p>Skruvar medföljer</p></li>\n<li><p>Väger 1,65 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Antal:</span> 30</p></li>\n<li><p><span style=\"font-weight: 700\">Skåptyp:</span> ramskåp</p></li>\n<li><p><span style=\"font-weight: 700\">Överlägg:</span> delvis</p></li>\n<li><p><span style=\"font-weight: 700\">Öppningsvinkel:</span> 105 grader</p></li>\n<li><p><span style=\"font-weight: 700\">Justering:</span> upp, ner, sida, fram och bak</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 71 x 57 x 18 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 1,65 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av gångjärnen och efterjustera skruvarna om en lucka börjar hänga.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur många får jag?</span></p>\n<p>30 stycken.</p>\n<p><span style=\"font-weight: 700\">Passar de luckor med delvis överlägg?</span></p>\n<p>Ja, på ramskåp.</p>\n<p><span style=\"font-weight: 700\">Stänger de mjukt?</span></p>\n<p>Ja, med inbyggd dämpare.</p>\n<p><span style=\"font-weight: 700\">Hur stor är öppningsvinkeln?</span></p>\n<p>105 grader.</p>\n<p><span style=\"font-weight: 700\">Kan jag justera dem?</span></p>\n<p>Ja, i höjd, sida och djup.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar gångjärnet, skruvarna och ett monterat gångjärn.</p>",
-   "seoTitel": "Skåpgångjärn 30-pack med mjukstängning | Fyndplats",
-   "seoBesk": "Trettio skåpgångjärn med mjukstängning för ramskåp med delvis överlägg, justering i tre led och 105 graders vinkel.",
-   "media": [
-    {
-     "id": "b379ce_76289616c7234053a9cc036457035243~mv2.jpg",
-     "altText": "Skåpgångjärn i förkromat stål med skruvar"
-    },
-    {
-     "id": "b379ce_87d85e3c9dcb418189a7a64996249954~mv2.jpg",
-     "altText": "Gångjärnet monterat på en trälucka"
-    },
-    {
-     "id": "b379ce_4e06bd8926914927b801a1c08aa78f7a~mv2.jpg",
-     "altText": "Gångjärnet med skruvar och plugg"
-    },
-    {
-     "id": "b379ce_f0c5dbbc755440038f65c7b5850e6120~mv2.jpg",
-     "altText": "Gångjärnet sett från sidan"
-    },
-    {
-     "id": "b379ce_cefd988bfaee41248a5267cea708136f~mv2.jpg",
-     "altText": "Två gångjärn sedda uppifrån"
-    },
-    {
-     "id": "b379ce_96e86addba08415d9e7b1505b6dc343a~mv2.jpg",
-     "altText": "Gångjärnet bakifrån med fjädrar"
-    }
-   ],
-   "kat": [
-    "Bygg & Renovering",
-    "Byggmaterial & byggverktyg"
-   ],
-   "sku": "FP-skapgangjarn-trettio",
-   "variantId": "7c6cac79-4f2d-4303-971b-de38ccc3ce31",
-   "textHash": "b8dc4423e86ac801",
-   "textTecken": 1899
   }
  ]
 }
