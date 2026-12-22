@@ -1,0 +1,337 @@
+{
+ "runda": "runda-vevor-561",
+ "produkter": [
+  {
+   "kort": "d5904a04",
+   "pid": "d5904a04-045a-4227-a6d5-16d4aa4163fb",
+   "namn": "Provtryckningspump 60 bar med dubbla ventiler och tank",
+   "slug": "provtryckningspump-60-bar-dubbelventil",
+   "html": "<p>En manuell pump för provtryckning av rörledningar, med två ventiler, manometer och en tank på 7,57 liter. Testområdet går från 0 till 60 bar.</p>\n\n<h2>Se trycket medan du pumpar</h2>\n<p>Manometern sitter ovanpå pumpen och visar upp till 70 bar. Du följer trycket under testet och ser om det sjunker i ledningen.</p>\n\n<h2>Två ventiler att styra med</h2>\n<p>Med dubbla ventiler styr du vattenflödet och trycket och släpper ut instängd luft ur ledningen.</p>\n\n<h2>Tank som följer med pumpen</h2>\n<p>Tanken rymmer 7,57 liter och har ett filter i botten som fångar skräp före pumpen. Varje slag ger cirka 45 ml.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Testområde 0 till 60 bar</p></li>\n<li><p>Dubbla ventiler</p></li>\n<li><p>Tank på 7,57 liter</p></li>\n<li><p>Manometer upp till 70 bar</p></li>\n<li><p>Pumphus i koppar och tank i pulverlackerat järn</p></li>\n<li><p>Cirka 45 ml per pumpslag</p></li>\n<li><p>Filter i tankens botten</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Testområde:</span> 0 till 60 bar</p></li>\n<li><p><span style=\"font-weight: 700\">Manometerns område:</span> upp till 70 bar</p></li>\n<li><p><span style=\"font-weight: 700\">Tank:</span> 7,57 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Flöde per slag:</span> cirka 45 ml</p></li>\n<li><p><span style=\"font-weight: 700\">Ventiler:</span> dubbelventil</p></li>\n<li><p><span style=\"font-weight: 700\">Arbetstemperatur:</span> 0 till 50 grader C</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> pumphus i koppar, tank i järn</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Töm tanken efter användning, skölj bottenfiltret och låt pumpen torka före förvaring.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilket tryck klarar pumpen?</span></p>\n<p>Testområdet går upp till 60 bar.</p>\n<p><span style=\"font-weight: 700\">Hur stor är tanken?</span></p>\n<p>Den rymmer 7,57 liter.</p>\n<p><span style=\"font-weight: 700\">Vad kan den testa?</span></p>\n<p>Till exempel vattenledningar, värmesystem och luftkonditionering.</p>\n<p><span style=\"font-weight: 700\">Är pumpen eldriven?</span></p>\n<p>Den drivs för hand med en hävarm.</p>\n<p><span style=\"font-weight: 700\">Hur mycket vatten ger varje slag?</span></p>\n<p>Cirka 45 ml.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar pumpen med slang och koppling samt närbilder på manometer, ventiler och handtag.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Släpp ut trycket helt innan du lossar slangen eller en koppling.</li>\n<li>Kontrollera att ledningen och alla delar i den tål testtrycket innan du börjar pumpa.</li>\n</ul>",
+   "seoTitel": "Provtryckningspump 60 bar, dubbla ventiler | Fyndplats",
+   "seoBesk": "Manuell provtryckningspump 0 till 60 bar med dubbla ventiler, manometer och tank på 7,57 liter. För vattenledningar, värmesystem och kylsystem.",
+   "media": [
+    {
+     "id": "b379ce_e143049010324eea92dea82ee0dbaeed~mv2.jpg",
+     "altText": "Orange provtryckningspump med tank, hävarm och slang"
+    },
+    {
+     "id": "b379ce_e8a107975d2249ce99dfb09d95129e74~mv2.jpg",
+     "altText": "Närbild på manometern och de två ventilerna"
+    },
+    {
+     "id": "b379ce_cef1d545790145739aa7fef3175e9d0e~mv2.jpg",
+     "altText": "Pumpen snett framifrån med slang och koppling"
+    },
+    {
+     "id": "b379ce_d403cdbd0d3d4050b1b23b69f61154a0~mv2.jpg",
+     "altText": "Pumpen sedd snett uppifrån med öppen tank"
+    },
+    {
+     "id": "b379ce_ee07d32d1a18484ca542d99351af1b87~mv2.jpg",
+     "altText": "Pumpen rakt från sidan med hävarmen utfälld"
+    },
+    {
+     "id": "b379ce_44e4b5fe6b5f400691278fd5d2721eee~mv2.jpg",
+     "altText": "Närbild på hävarmens led och pumpkolven"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "VVS & vatten"
+   ],
+   "sku": "FP-provtryckningspump-60",
+   "variantId": "72dd1e19-71b8-4228-8286-abb071e3f367",
+   "textHash": "5729240c0290ec1b",
+   "textTecken": 2609
+  },
+  {
+   "kort": "016cef34",
+   "pid": "016cef34-d652-441b-9c6f-ab6b5bd972ee",
+   "namn": "Kvarnpump för golvstående toalett 500 W med fyra inlopp",
+   "slug": "kvarnpump-toalett-500w-fyra-inlopp",
+   "html": "<p>En pump med kvarn som tar avloppet från en golvstående toalett och lyfter det vidare genom ett smalare rör. Motorn är på 500 W och pumpen har fyra inlopp.</p>\n\n<h2>Toalett och mer i samma pump</h2>\n<p>Det stora inloppet på 89 mm ansluts till toaletten. Tre inlopp på 40 mm tar emot vatten från till exempel handfat, dusch och tvättstuga.</p>\n\n<h2>Lyfter uppåt genom klent rör</h2>\n<p>Blad i rostfritt stål mal sönder avfallet innan det pumpas ut genom ett utlopp på 40 mm. Lyfthöjden är upp till 7,6 m och flödet 110 liter i minuten.</p>\n\n<h2>Klarar varmt vatten</h2>\n<p>Motorn har kopparlindning och oljefyllt hus. Pumpen tar emot avloppsvatten upp till 75 grader, till exempel från tvättmaskin eller diskmaskin.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Motor på 500 W</p></li>\n<li><p>Flöde 110 liter i minuten</p></li>\n<li><p>Lyfthöjd upp till 7,6 m</p></li>\n<li><p>Fyra inlopp</p></li>\n<li><p>Blad i rostfritt stål</p></li>\n<li><p>Vattentät, klass IPX8</p></li>\n<li><p>Kopplingar och slangklämmor följer med</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 500 W</p></li>\n<li><p><span style=\"font-weight: 700\">Största flöde:</span> 110 liter i minuten</p></li>\n<li><p><span style=\"font-weight: 700\">Största lyfthöjd:</span> 7,6 m</p></li>\n<li><p><span style=\"font-weight: 700\">Inlopp:</span> 1 x 89 mm och 3 x 40 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Utlopp:</span> 40 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Högsta vattentemperatur:</span> 75 grader C</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 420 x 160 x 280 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 6,0 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Stäng av strömmen före all service. Spola igenom med rent vatten och kontrollera slangklämmorna med jämna mellanrum.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken toalett passar den?</span></p>\n<p>Den är avsedd för en golvstående toalett.</p>\n<p><span style=\"font-weight: 700\">Hur många inlopp finns det?</span></p>\n<p>Fyra: ett på 89 mm och tre på 40 mm.</p>\n<p><span style=\"font-weight: 700\">Hur högt kan den pumpa?</span></p>\n<p>Upp till 7,6 m.</p>\n<p><span style=\"font-weight: 700\">Kan tvättmaskinen kopplas in?</span></p>\n<p>Ja, pumpen tar emot vatten upp till 75 grader.</p>\n<p><span style=\"font-weight: 700\">Hur grovt är utloppet?</span></p>\n<p>Utloppet är 40 mm.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar pumpen från flera håll, de medföljande kopplingarna och pumpen monterad bakom en toalett.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Låt en behörig installatör sköta anslutningen till el och avlopp.</li>\n<li>Spola bara ner avloppsvatten och toalettpapper, så att kvarnen går fritt.</li>\n</ul>",
+   "seoTitel": "Kvarnpump till golvstående toalett 500 W | Fyndplats",
+   "seoBesk": "Pump med kvarn för golvstående toalett, handfat och dusch. 500 W, 110 liter i minuten, lyfthöjd upp till 7,6 m och utlopp på 40 mm.",
+   "media": [
+    {
+     "id": "b379ce_1444f3146c564cb1be09efe778f92f0e~mv2.jpg",
+     "altText": "Vit kvarnpump med stort inlopp framtill och slanganslutningar upptill"
+    },
+    {
+     "id": "b379ce_b4819d1eb4b5417ab3ca13c6a1f3fefe~mv2.jpg",
+     "altText": "Kvarnpumpen monterad bakom en vit toalett"
+    },
+    {
+     "id": "b379ce_4fb7e93178864d918a3671c49a5de2d8~mv2.jpg",
+     "altText": "Pumpen med medföljande kopplingar, packning och slangklämmor"
+    },
+    {
+     "id": "b379ce_34f9e5b5a7ce48eeab1dd277a05ccfb4~mv2.jpg",
+     "altText": "Pumpen snett framifrån med böjd anslutning"
+    },
+    {
+     "id": "b379ce_61cda3ae5ce5488ba9d65c073fb9472e~mv2.jpg",
+     "altText": "Pumpen snett från andra hållet"
+    },
+    {
+     "id": "b379ce_136aa6feaa2c4e2fb70dac8721c9362a~mv2.jpg",
+     "altText": "Pumpen rakt framifrån med anslutningar på båda sidor"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Pumpar"
+   ],
+   "sku": "FP-kvarnpump-toalett-500w",
+   "variantId": "07d6fc71-439a-4780-9790-7d7d39502b2a",
+   "textHash": "b9ca73922fab013e",
+   "textTecken": 2765
+  },
+  {
+   "kort": "7bb22bae",
+   "pid": "7bb22bae-bbc2-40ec-896e-7e2bb097a349",
+   "namn": "Kabelramp med två kanaler 100 x 75 mm, 9 979 kg per axel",
+   "slug": "kabelramp-tva-kanaler-100x75-mm",
+   "html": "<p>En kabelramp i gummi med två kanaler på 100 x 75 mm, gjord för grova kablar och slangar där fordon och folk passerar. Varje axel får väga upp till 9 979 kg.</p>\n\n<h2>Grova kanaler</h2>\n<p>Varje kanal mäter 100 x 75 mm, så att tjocka kablar och slangar får plats sida vid sida.</p>\n\n<h2>Lägg i kablarna uppifrån</h2>\n<p>Det gula locket fälls upp, så lägger du kablarna rakt ned på plats.</p>\n\n<h2>Byggs ut i längd</h2>\n<p>Ändarna har kopplingar så att flera ramper kan sättas ihop till en längre sträcka. Ytan är mönstrad för bättre grepp.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Två kanaler på 100 x 75 mm</p></li>\n<li><p>Upp till 9 979 kg per axel</p></li>\n<li><p>Gult lock som fälls upp</p></li>\n<li><p>Mönstrad yta mot halka</p></li>\n<li><p>Kopplingar för att bygga ihop flera</p></li>\n<li><p>Svart gummi och gul PVC</p></li>\n<li><p>En ramp per förpackning</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Kanaler:</span> 2 stycken</p></li>\n<li><p><span style=\"font-weight: 700\">Kanalstorlek:</span> 100 x 75 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Största axellast:</span> 9 979 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> gummi och PVC</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> svart och gul</p></li>\n<li><p><span style=\"font-weight: 700\">Antal:</span> 1</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Borsta bort grus ur kanalerna och torka av med vatten och mild tvål. Vädra rampen före användning inomhus, eftersom nytt gummi kan lukta.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur stora kablar får plats?</span></p>\n<p>Varje kanal är 100 x 75 mm.</p>\n<p><span style=\"font-weight: 700\">Kan lastbilar köra över den?</span></p>\n<p>Ja, upp till 9 979 kg per axel.</p>\n<p><span style=\"font-weight: 700\">Går det att koppla ihop flera?</span></p>\n<p>Ja, ändarna har kopplingar för det.</p>\n<p><span style=\"font-weight: 700\">Kan den användas ute?</span></p>\n<p>Ja, den är gjord för både inomhus och utomhusbruk.</p>\n<p><span style=\"font-weight: 700\">Hur många får jag?</span></p>\n<p>En ramp.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar rampen från olika håll, stängd och med öppet lock och kablar i kanalerna.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Lägg rampen på ett plant och fast underlag och kör sakta över den.</li>\n<li>Kontrollera att locket ligger ner helt innan någon går eller kör över.</li>\n</ul>",
+   "seoTitel": "Kabelramp 2 kanaler 100 x 75 mm | Fyndplats",
+   "seoBesk": "Kabelramp i gummi med två kanaler på 100 x 75 mm och uppfällbart lock. Klarar 9 979 kg per axel, för inomhus och utomhusbruk.",
+   "media": [
+    {
+     "id": "b379ce_fdca01fd69324c678ee5936dd032518a~mv2.jpg",
+     "altText": "Svart kabelramp med gult lock sedd snett uppifrån"
+    },
+    {
+     "id": "b379ce_346b99b6741540909945b3ed8f2f71c3~mv2.jpg",
+     "altText": "Kabelrampen på asfalt med öppet lock och två orange kablar"
+    },
+    {
+     "id": "b379ce_0e6dc9c337904576a62fac5c4861eac6~mv2.jpg",
+     "altText": "Öppen ramp med orange kablar dragna genom kanalerna"
+    },
+    {
+     "id": "b379ce_ba6d28ef1f3f447587af117afc1058cd~mv2.jpg",
+     "altText": "Rampen sedd rakt uppifrån"
+    },
+    {
+     "id": "b379ce_b806b9e95171435c95029a9b04c1c184~mv2.jpg",
+     "altText": "Stängd ramp sedd från sidan så att kanalöppningarna syns"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "El & installation"
+   ],
+   "sku": "FP-kabelramp-tva-grova-kanaler",
+   "variantId": "33c14cde-6f7b-4eb2-a9ce-d292e0c5dcc5",
+   "textHash": "ab17ba20848c84c2",
+   "textTecken": 2435
+  },
+  {
+   "kort": "ff7b0614",
+   "pid": "ff7b0614-ce7b-4de2-8145-996695a00aea",
+   "namn": "Laddkabel elbil typ 2 till typ 2, 11 kW trefas, 5 m",
+   "slug": "laddkabel-typ-2-11-kw-5-m",
+   "html": "<p>En laddkabel för elbil och laddhybrid med typ 2-kontakt i båda ändar. Den ger upp till 11 kW på trefas och är 5 m lång.</p>\n\n<h2>För laddboxar och publika uttag</h2>\n<p>Kabeln har typ 2 (IEC 62196-2) och kopplas mellan en laddpunkt med typ 2-uttag och bilens ingång.</p>\n\n<h2>Trefas upp till 16 A</h2>\n<p>Ledarna är i koppar och kabeln klarar trefasladdning på högst 16 A, vilket ger upp till 11 kW.</p>\n\n<h2>Väska för förvaring</h2>\n<p>En väska, buntband och en putsduk medföljer, så att kabeln kan ligga samlad i bagaget. Skyddshuvar täcker kontakterna.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Typ 2 till typ 2</p></li>\n<li><p>Upp till 11 kW på trefas</p></li>\n<li><p>Längd 5 m</p></li>\n<li><p>Kapslingsklass IP66</p></li>\n<li><p>Förvaringsväska följer med</p></li>\n<li><p>Skyddshuvar till kontakterna</p></li>\n<li><p>Kontaktstift i försilvrad kopparlegering</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Typ:</span> 2 till 2, IEC 62196-2</p></li>\n<li><p><span style=\"font-weight: 700\">Längd:</span> 5 m</p></li>\n<li><p><span style=\"font-weight: 700\">Största effekt:</span> 11 kW</p></li>\n<li><p><span style=\"font-weight: 700\">Största ström:</span> 16 A</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> AC 380 V, 50 Hz, trefas</p></li>\n<li><p><span style=\"font-weight: 700\">Kapslingsklass:</span> IP66</p></li>\n<li><p><span style=\"font-weight: 700\">Drifttemperatur:</span> -30 till 55 grader C</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 2,16 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av kabeln med en torr eller lätt fuktad trasa, sätt på skyddshuvarna och rulla ihop den löst innan den läggs i väskan.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Passar den min bil?</span></p>\n<p>Den passar elbilar och laddhybrider med typ 2-ingång.</p>\n<p><span style=\"font-weight: 700\">Hur lång är kabeln?</span></p>\n<p>5 m.</p>\n<p><span style=\"font-weight: 700\">Hur snabbt laddar den?</span></p>\n<p>Upp till 11 kW. Bilens egen laddare och laddpunkten avgör den faktiska effekten.</p>\n<p><span style=\"font-weight: 700\">Tål den regn?</span></p>\n<p>Kabeln är klassad IP66.</p>\n<p><span style=\"font-weight: 700\">Vad ligger i paketet?</span></p>\n<p>Kabel, förvaringsväska, buntband och putsduk.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar kabeln hoprullad, kontakterna i närbild, väskan och en kontakt i en bil.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Koppla bara ihop torra och hela kontakter, och byt kabeln om höljet eller stiften är skadade.</li>\n<li>Dra kabeln så att folk går fritt och så att bilen kan köras fri från den.</li>\n</ul>",
+   "seoTitel": "Laddkabel typ 2, 11 kW trefas, 5 m | Fyndplats",
+   "seoBesk": "Laddkabel typ 2 till typ 2 för elbil och laddhybrid. 16 A trefas, upp till 11 kW, 5 m lång, IP66 och med förvaringsväska.",
+   "media": [
+    {
+     "id": "b379ce_c9eb497f483a4ca4906db94d8e60a995~mv2.jpg",
+     "altText": "Hoprullad laddkabel med två laddkontakter och förvaringsväska"
+    },
+    {
+     "id": "b379ce_35764c6eccf54a59b51afb152d4cdcc0~mv2.jpg",
+     "altText": "Vit laddkontakt isatt i en mörk bil"
+    },
+    {
+     "id": "b379ce_86e7e0e74ba54ac58013e66227bade8a~mv2.jpg",
+     "altText": "Kabeln hoprullad med skyddshuvarna hängande vid kontakterna"
+    },
+    {
+     "id": "b379ce_6f03462e78e54c169f97725caf9c150f~mv2.jpg",
+     "altText": "Kabeln med buntband och kontakterna nedåt"
+    },
+    {
+     "id": "b379ce_fbc1df18e2294af490a0bbad9454aaed~mv2.jpg",
+     "altText": "De två kontakterna sedda framifrån med kabeln under"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Elbilsladdning & solenergi"
+   ],
+   "sku": "FP-laddkabel-typ2-11kw-5m",
+   "variantId": "825254ff-ee54-4e11-be0c-67af1e35555f",
+   "textHash": "0fc99f92e41b40a3",
+   "textTecken": 2644
+  },
+  {
+   "kort": "a8f4601a",
+   "pid": "a8f4601a-038f-46c1-8c4f-41229231c904",
+   "namn": "Dränkbar avloppspump 550 W i gjutjärn, 18 000 l/h",
+   "slug": "drankbar-avloppspump-550w-gjutjarn",
+   "html": "<p>En dränkbar pump i gjutjärn för smutsigt vatten, med 550 W motor och ett flöde på upp till 18 000 liter i timmen. Den passar för pooler, dammar och översvämmade källare.</p>\n\n<h2>Stort flöde</h2>\n<p>Pumpen flyttar upp till 18 000 liter i timmen och lyfter vattnet som mest 10 m.</p>\n\n<h2>Släpper igenom småskräp</h2>\n<p>Bottenplattan håller inloppet upphöjt och partiklar upp till 5 mm går igenom pumpen. Utloppet är 5 cm.</p>\n\n<h2>Byggd för att stå under vatten</h2>\n<p>Pumphuset är i gjutjärn och tätningen klassad IPX8. Kabelgenomföringen är förseglad och handtaget gör pumpen lätt att sänka och lyfta.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>550 W motor</p></li>\n<li><p>Upp till 18 000 liter i timmen</p></li>\n<li><p>Lyfthöjd upp till 10 m</p></li>\n<li><p>Utlopp på 5 cm</p></li>\n<li><p>Släpper igenom skräp upp till 5 mm</p></li>\n<li><p>Pumphus i gjutjärn</p></li>\n<li><p>Strömsladd på 10 m</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 550 W</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> AC 220 till 240 V, 50 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Största flöde:</span> 18 000 liter i timmen</p></li>\n<li><p><span style=\"font-weight: 700\">Största lyfthöjd:</span> 10 m</p></li>\n<li><p><span style=\"font-weight: 700\">Utlopp:</span> 5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Kapslingsklass:</span> IPX8</p></li>\n<li><p><span style=\"font-weight: 700\">Sladdens längd:</span> 10 m</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> pumphus i gjutjärn</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Kör rent vatten genom pumpen efter arbete i smutsigt vatten, rensa inloppet och låt den torka före förvaring.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Klarar den smutsigt vatten?</span></p>\n<p>Ja, skräp upp till 5 mm går igenom.</p>\n<p><span style=\"font-weight: 700\">Hur startar den?</span></p>\n<p>Du startar och stoppar pumpen själv.</p>\n<p><span style=\"font-weight: 700\">Hur grov slang passar?</span></p>\n<p>Utloppet är 5 cm.</p>\n<p><span style=\"font-weight: 700\">Hur högt kan den pumpa?</span></p>\n<p>Upp till 10 m.</p>\n<p><span style=\"font-weight: 700\">Hur lång är sladden?</span></p>\n<p>10 m.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar pumpen från flera håll, sladden med stickkontakt och pumpen i vatten.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Anslut pumpen via jordfelsbrytare och dra ur kontakten innan du hanterar den.</li>\n<li>Lyft alltid pumpen i handtaget, och kör den bara när vattnet är fritt från badande.</li>\n</ul>",
+   "seoTitel": "Dränkbar avloppspump 550 W, 18 000 l/h | Fyndplats",
+   "seoBesk": "Dränkbar pump i gjutjärn för smutsigt vatten. 550 W, upp till 18 000 liter i timmen, 10 m lyfthöjd och 5 cm utlopp.",
+   "media": [
+    {
+     "id": "b379ce_5e6dccc6cf9f4c4ea0df2bd69ac2903d~mv2.jpg",
+     "altText": "Orange dränkbar pump med svart pumphus och utlopp"
+    },
+    {
+     "id": "b379ce_f47d781fdafd4a4bbaf96096dae6e2a4~mv2.jpg",
+     "altText": "Hand som lyfter pumpen ur brunt vatten"
+    },
+    {
+     "id": "b379ce_bbee3c99481d4212b2c09ac10d3a30da~mv2.jpg",
+     "altText": "Pumpen med hoprullad sladd och stickkontakt"
+    },
+    {
+     "id": "b379ce_2091c9546159478584a8c3db292148ad~mv2.jpg",
+     "altText": "Pumpen framifrån med utloppet till vänster"
+    },
+    {
+     "id": "b379ce_7208560eff214717a900ea9486a4a71f~mv2.jpg",
+     "altText": "Pumpen underifrån så att inloppets hål syns"
+    },
+    {
+     "id": "b379ce_fc51fd4e530e42f9bfcb3c0faf5e7c5f~mv2.jpg",
+     "altText": "Pumpen från sidan med utloppet till höger"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Pumpar"
+   ],
+   "sku": "FP-drankbar-pump-550w-gjutjarn",
+   "variantId": "b3fb4fb0-7795-4c06-aa7e-1375f48ee813",
+   "textHash": "c963ecc912ed9110",
+   "textTecken": 2577
+  },
+  {
+   "kort": "796c8b38",
+   "pid": "796c8b38-6354-48f5-a38a-6c00addc00ab",
+   "namn": "Grindöppnare för skjutgrind upp till 600 kg med fjärr",
+   "slug": "grindoppnare-skjutgrind-600-kg",
+   "html": "<p>En motor som öppnar och stänger skjutgrinden med fjärrkontroll, för grindar upp till 600 kg. Infraröd sensor, två fjärrkontroller och kuggstång följer med.</p>\n\n<h2>Öppna från bilen</h2>\n<p>Två fjärrkontroller medföljer och räckvidden är minst 30 m. En nöduppkoppling låter dig öppna för hand vid strömavbrott.</p>\n\n<h2>För stora grindar</h2>\n<p>Motorn är gjord för grindar upp till 600 kg och 12 m. Kuggstången i nylon som följer med är 4 m.</p>\n\n<h2>Motorhus för utomhusbruk</h2>\n<p>Huset är tätat mot vatten och damm och motorn har ett temperaturskydd. Dragkraften går att ställa in efter grinden.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>För grindar upp till 600 kg</p></li>\n<li><p>Två fjärrkontroller</p></li>\n<li><p>Infraröd sensor följer med</p></li>\n<li><p>Kuggstång i nylon, 4 m</p></li>\n<li><p>Justerbar dragkraft</p></li>\n<li><p>Nyckelstyrd nöduppkoppling</p></li>\n<li><p>Motor på 370 W</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 220 V AC, 50 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 370 W</p></li>\n<li><p><span style=\"font-weight: 700\">Största grindvikt:</span> 600 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Största grindlängd:</span> 12 m</p></li>\n<li><p><span style=\"font-weight: 700\">Vridmoment:</span> 18 Nm</p></li>\n<li><p><span style=\"font-weight: 700\">Fjärrkontrollens räckvidd:</span> minst 30 m</p></li>\n<li><p><span style=\"font-weight: 700\">Drifttyp:</span> S2, 15 minuter</p></li>\n<li><p><span style=\"font-weight: 700\">Bruttovikt:</span> 17,3 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Håll grindens löpbana fri från grus och is, torka av motorhuset och kontrollera att skruvar och kuggstång sitter fast.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur tung får grinden vara?</span></p>\n<p>Högst 600 kg.</p>\n<p><span style=\"font-weight: 700\">Hur många fjärrkontroller följer med?</span></p>\n<p>Två.</p>\n<p><span style=\"font-weight: 700\">Vad händer vid strömavbrott?</span></p>\n<p>Du kopplar ur motorn med nyckel och skjuter grinden för hand.</p>\n<p><span style=\"font-weight: 700\">Hur lång är kuggstången?</span></p>\n<p>4 m.</p>\n<p><span style=\"font-weight: 700\">Kan fler fjärrkontroller läras in?</span></p>\n<p>Ja, mottagaren kan minnas upp till 25.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar motorn från flera håll, kugghjulet och delarna som följer med.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Låt en behörig elektriker ansluta motorn till elnätet.</li>\n<li>Håll barn och vuxna borta från grinden medan den rör sig, och montera sensorn så att den bevakar öppningen.</li>\n</ul>",
+   "seoTitel": "Grindöppnare skjutgrind upp till 600 kg | Fyndplats",
+   "seoBesk": "Automatisk öppnare för skjutgrind upp till 600 kg. Två fjärrkontroller, infraröd sensor, 4 m kuggstång och 370 W motor.",
+   "media": [
+    {
+     "id": "b379ce_5e854b0978e543bda732441e4baaf7f4~mv2.jpg",
+     "altText": "Grå grindmotor med kugghjul, fjärrkontroller och monteringsdelar"
+    },
+    {
+     "id": "b379ce_0d20fd410157458a8fb0bda6d0039bc0~mv2.jpg",
+     "altText": "Bottenplatta, sensorer, fjärrkontroller, nycklar och skruvar utlagda"
+    },
+    {
+     "id": "b379ce_4d485523b60945d7a0fa6cce326df169~mv2.jpg",
+     "altText": "Grindmotorn framifrån med varningsdekal och nyckellås"
+    },
+    {
+     "id": "b379ce_a13f5b9008ed4d0199444f7a5ea3d485~mv2.jpg",
+     "altText": "Grindmotorn snett från sidan med kugghjulet"
+    },
+    {
+     "id": "b379ce_3e017beed4e94f8ba155b6190449410e~mv2.jpg",
+     "altText": "Grindmotorn från sidan med kugghjulet i mitten"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Staket & grindar"
+   ],
+   "sku": "FP-grindoppnare-skjutgrind-600",
+   "variantId": "7c9a9bd0-609d-4638-a46e-ade0c3bbe680",
+   "textHash": "41d5826ccae7698f",
+   "textTecken": 2634
+  },
+  {
+   "kort": "c82c36ec",
+   "pid": "c82c36ec-c346-49c2-9194-e6060aaa1b01",
+   "namn": "Bensindriven multitrimmer 33 cc med häcksax och stångsåg",
+   "slug": "multitrimmer-bensin-33-cc-hacksax",
+   "html": "<p>Ett bensindrivet trädgårdsverktyg på 33 cc med utbytbara huvuden: häcksax, stångsåg, röjsåg och trimmer på samma motor. Förlängningsstången hjälper dig att nå högre.</p>\n\n<h2>Byt huvud efter jobbet</h2>\n<p>Sätt på häcksaxen för buskarna, stångsågen för grenarna eller röjklingan för sly. Trimmerhuvudet tar gräset längs kanterna.</p>\n\n<h2>Vinklingsbart häckhuvud</h2>\n<p>Häcksaxhuvudet kan ställas om 270 grader, så att du klipper både sidor och toppar i en bekväm ställning.</p>\n\n<h2>Utrustning i samma paket</h2>\n<p>Förvaringsväska, sele, handskar, hörselskydd, blandningsflaska, tratt och handverktyg följer med.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Bensinmotor på 33 cc</p></li>\n<li><p>Häcksax och stångsåg</p></li>\n<li><p>Röjsåg och trimmerhuvud</p></li>\n<li><p>Häckhuvud som vinklas 270 grader</p></li>\n<li><p>Förlängningsstång för höga grenar</p></li>\n<li><p>Förvaringsväska och sele</p></li>\n<li><p>Handskar och hörselskydd följer med</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Motor:</span> tvåtakt, 33 cc</p></li>\n<li><p><span style=\"font-weight: 700\">Motorvarvtal:</span> 8500 varv/min</p></li>\n<li><p><span style=\"font-weight: 700\">Bladhastighet:</span> 6500 varv/min</p></li>\n<li><p><span style=\"font-weight: 700\">Bränsletank:</span> 0,8 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> aluminium, järn och PA</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 15,2 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Rengör skären och klingorna efter arbetet, smörj dem lätt och förvara verktyget torrt med tom tank under vintern.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka huvuden följer med?</span></p>\n<p>Häcksax, stångsåg, röjsåghuvud och trimmerhuvud.</p>\n<p><span style=\"font-weight: 700\">Vilket bränsle går den på?</span></p>\n<p>Det är en tvåtaktsmotor, så bensinen blandas med tvåtaktsolja i den medföljande flaskan.</p>\n<p><span style=\"font-weight: 700\">Hur stor är tanken?</span></p>\n<p>0,8 liter.</p>\n<p><span style=\"font-weight: 700\">Når den höga häckar?</span></p>\n<p>Ja, förlängningsstången ger extra räckvidd.</p>\n<p><span style=\"font-weight: 700\">Följer skyddsutrustning med?</span></p>\n<p>Ja, handskar och hörselskydd följer med.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar verktyget med olika huvuden, alla medföljande delar och en person som klipper en häck.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Använd visir eller skyddsglasögon, hörselskydd och handskar, och håll andra personer på avstånd.</li>\n<li>Stäng av motorn och låt den svalna innan du tankar eller byter huvud.</li>\n<li>Håll avstånd till luftledningar när du arbetar i höjden.</li>\n</ul>",
+   "seoTitel": "Multitrimmer bensin 33 cc med häcksax | Fyndplats",
+   "seoBesk": "Bensindriven multitrimmer på 33 cc med häcksax, stångsåg, röjsåg och trimmerhuvud. Förlängningsstång, sele och väska medföljer.",
+   "media": [
+    {
+     "id": "b379ce_4b6332aa57e24b3cb44bff914041009b~mv2.jpg",
+     "altText": "Motordelen med häcksaxhuvud och förlängningsstång"
+    },
+    {
+     "id": "b379ce_e680dcabc8c04699a83c5c05f19c800c~mv2.jpg",
+     "altText": "Person med visir klipper en hög häck med verktyget"
+    },
+    {
+     "id": "b379ce_3f98db41cae444ea86667821fb420801~mv2.jpg",
+     "altText": "Alla huvuden, skydd och tillbehör utlagda"
+    },
+    {
+     "id": "b379ce_8b343c677391472096e721db3d5b5496~mv2.jpg",
+     "altText": "Verktyget monterat som stångsåg"
+    },
+    {
+     "id": "b379ce_ef42c8633e3e4780b6fb26e93d7e4a30~mv2.jpg",
+     "altText": "Verktyget med vinklat häcksaxhuvud uppåt"
+    },
+    {
+     "id": "b379ce_d0176a46a8614ae99023e8a923967a11~mv2.jpg",
+     "altText": "Verktyget som häcksax med bygelhandtag"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Trädgårdsmaskiner"
+   ],
+   "sku": "FP-multitrimmer-bensin-33cc",
+   "variantId": "f5927337-d889-4b5e-857f-4695b35dbc00",
+   "textHash": "1a9fd6becaf1a1a0",
+   "textTecken": 2712
+  },
+  {
+   "kort": "c04d5ed4",
+   "pid": "c04d5ed4-81a1-4e3e-aa28-298528d762eb",
+   "namn": "Läderverktyg 92 delar i rullfodral",
+   "slug": "laderverktyg-92-delar-rullfodral",
+   "html": "<p>En sats med 92 delar för att skära, stansa, sy och stämpla i läder. Verktygen förvaras i ett rullfodral som knyts ihop.</p>\n\n<h2>Från tillskärning till söm</h2>\n<p>I satsen finns bland annat knivar, hålpipor, sylar, nålar, vaxad tråd i många färger, sax och kantverktyg.</p>\n\n<h2>Allt på sin plats</h2>\n<p>Fodralet har elastiska band som håller varje verktyg, så att du ser direkt vad du tar fram och var det ska tillbaka.</p>\n\n<h2>Fler material än läder</h2>\n<p>Verktygen går även att använda på tyg som denim och kanvas, till exempel för väskor, plånböcker och bälten.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>92 delar</p></li>\n<li><p>Rullfodral som knyts ihop</p></li>\n<li><p>Vaxad tråd i flera färger</p></li>\n<li><p>Verktyg med trähandtag</p></li>\n<li><p>Sax, knivar och sylar</p></li>\n<li><p>För läder, denim och kanvas</p></li>\n<li><p>Passar nybörjare</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Antal delar:</span> 92</p></li>\n<li><p><span style=\"font-weight: 700\">Förvaring:</span> rullfodral</p></li>\n<li><p><span style=\"font-weight: 700\">Fodralets mått utrullat:</span> 885 x 340 x 3 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 2,4 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> metallverktyg med trähandtag</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av verktygen efter användning och förvara dem torrt i fodralet.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur många delar är det?</span></p>\n<p>92 stycken.</p>\n<p><span style=\"font-weight: 700\">Passar den en nybörjare?</span></p>\n<p>Ja, satsen täcker de vanliga momenten.</p>\n<p><span style=\"font-weight: 700\">Hur förvaras verktygen?</span></p>\n<p>I ett rullfodral med band för varje del.</p>\n<p><span style=\"font-weight: 700\">Kan den användas på tyg?</span></p>\n<p>Ja, till exempel på denim och kanvas.</p>\n<p><span style=\"font-weight: 700\">Hur mycket väger satsen?</span></p>\n<p>2,4 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar fodralet hoprullat, utfällt med verktygen och delarna utlagda på ett bord.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Knivar, sylar och nålar är vassa. Förvara satsen utom räckhåll för små barn.</li>\n</ul>",
+   "seoTitel": "Läderverktyg 92 delar i rullfodral | Fyndplats",
+   "seoBesk": "Verktygssats för läderhantverk med 92 delar: knivar, sylar, nålar, vaxad tråd, sax och stansar i ett rullfodral som knyts ihop.",
+   "media": [
+    {
+     "id": "b379ce_cbbe3a68fd214ed0b2f72b80401afa86~mv2.jpg",
+     "altText": "Hoprullat brunt fodral med knytband"
+    },
+    {
+     "id": "b379ce_496c90fb04244c7b9fc03ed4c6bca5dc~mv2.jpg",
+     "altText": "Verktyg och trådrullar utlagda på ett träbord"
+    },
+    {
+     "id": "b379ce_de543f04ae8d418a9bf0fe81a5442e8d~mv2.jpg",
+     "altText": "Utfällt fodral och alla delar utlagda"
+    },
+    {
+     "id": "b379ce_81899b2bcae14e73a86ea3e9c7ac8760~mv2.jpg",
+     "altText": "Fodralet liggande med bandet knutet"
+    },
+    {
+     "id": "b379ce_c66aad239dcc496186edc5023c1ed37d~mv2.jpg",
+     "altText": "Fodralet snett sett så att rullens ände syns"
+    },
+    {
+     "id": "b379ce_9402db0872be4b35938e3e083c5be73f~mv2.jpg",
+     "altText": "Fodralet sett snett uppifrån"
+    }
+   ],
+   "kat": [
+    "Sport & Fritid",
+    "Hantverk & sömnad"
+   ],
+   "sku": "FP-laderverktyg-92-delar",
+   "variantId": "0e42720f-cdba-4e13-a7a5-d724ae26737c",
+   "textHash": "f6d83b76302accf2",
+   "textTecken": 2220
+  }
+ ]
+}
