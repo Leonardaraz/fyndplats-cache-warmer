@@ -68,45 +68,6 @@
    "textTecken": 2260
   },
   {
-   "kort": "a078cd49",
-   "pid": "a078cd49-41d0-4a5a-9b54-73d471bc5f16",
-   "namn": "Duschbas för kakel 914 x 914 mm med centralt avlopp",
-   "slug": "duschbas-kakel-914-mm-centralt",
-   "html": "<p>Duschbas i skumplast på 914 x 914 mm med centralt hål för avlopp, att klä med plattor.</p>\n\n<h2>Grund för kakel</h2>\n<p>Basen läggs som underlag för klinker eller keramik i duschen.</p>\n\n<h2>Vattentät yta</h2>\n<p>Skivan av EPS har ett vattentätt membran av HDPE och ett dubbelt limskikt.</p>\n\n<h2>Går att kapa</h2>\n<p>Skumskivan skärs lätt till så att den passar utrymmet.</p>\n\n<h2>Mitthål</h2>\n<p>Hålet på 160 mm i mitten tar emot golvavloppet, och kanten runt om är smal.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Mått 914 x 914 mm</p></li>\n<li><p>Mitthål på 160 mm</p></li>\n<li><p>Tjocklek 22 mm</p></li>\n<li><p>Lätt skumplast</p></li>\n<li><p>Vattentätt membran</p></li>\n<li><p>Går att kapa</p></li>\n<li><p>Nettovikt 1 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 914 x 914 x 22 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Avloppshål:</span> 160 mm, mitten</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> EPS, expanderad polystyren</p></li>\n<li><p><span style=\"font-weight: 700\">Membran:</span> HDPE</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 1 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Form:</span> Kvadratisk</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Håll ytan ren från damm före montering och lagra skivan plant.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Ska den kläs med plattor?</span></p>\n<p>Ja, den är ett underlag för klinker eller keramik.</p>\n<p><span style=\"font-weight: 700\">Går det att kapa den?</span></p>\n<p>Ja, till önskat mått.</p>\n<p><span style=\"font-weight: 700\">Var sitter avloppet?</span></p>\n<p>Mitt i basen, i ett hål på 160 mm.</p>\n<p><span style=\"font-weight: 700\">Hur tjock är den?</span></p>\n<p>22 mm.</p>\n<p><span style=\"font-weight: 700\">Hur förbereds golvet?</span></p>\n<p>Rengör underlaget och fukta torra, porösa ytor först.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar basen från flera vinklar och under montering i ett badrum.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Ta hjälp av en behörig hantverkare för tätskikt och avlopp så att badrummet följer branschreglerna.</li>\n</ul>",
-   "seoTitel": "Duschbas för kakel 914 x 914 mm | Fyndplats",
-   "seoBesk": "Duschbas i EPS på 914 x 914 x 22 mm med vattentätt membran och mitthål på 160 mm för avlopp. Kapas till och kläs med plattor.",
-   "media": [
-    {
-     "id": "b379ce_1f3b40ec28fe43489974083f604945bb~mv2.jpg",
-     "altText": "Grå duschbas med vit ring runt mitthålet"
-    },
-    {
-     "id": "b379ce_6436a68e05a640f8b7d4965e6d594a88~mv2.jpg",
-     "altText": "Basen monteras på golvet i ett badrum"
-    },
-    {
-     "id": "b379ce_71e0f5b6e5b34a7681dd52fbc1033438~mv2.jpg",
-     "altText": "Duschbasen snett från sidan"
-    },
-    {
-     "id": "b379ce_cc0fb813caac471994a3d9a193034194~mv2.jpg",
-     "altText": "Duschbasen rakt uppifrån"
-    },
-    {
-     "id": "b379ce_2d95cf7a755843d78e9e786bfcba75a5~mv2.jpg",
-     "altText": "Duschbasen i låg vinkel framifrån"
-    }
-   ],
-   "kat": [
-    "Bygg & Renovering",
-    "Badrumsrenovering"
-   ],
-   "sku": "FP-duschbas-kakel-central",
-   "variantId": "aedefc98-a137-4f4e-a8fe-8ba9eb1f01dc",
-   "textHash": "148782961876afdb",
-   "textTecken": 2155
-  },
-  {
    "kort": "3b0f73b3",
    "pid": "3b0f73b3-1feb-4d63-9cfa-e3c9f49e547c",
    "namn": "Elektrisk rörrensare 15 m x 8 mm med automatisk matning",

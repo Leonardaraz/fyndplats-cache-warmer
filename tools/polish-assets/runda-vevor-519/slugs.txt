@@ -1,6 +1,5 @@
 d9f092e4 pcp-handpump-3-5-steg-tva-filter
 cb26d7a1 pcp-handpump-4-steg-5800-psi
-a078cd49 duschbas-kakel-914-mm-centralt
 3b0f73b3 rorrensare-15-m-automatisk-matning
 c00b2d30 ryggsack-brostpump-kylfack-rosa
 a0eea05c turboaggregat-packningssats-2-5-6-l
