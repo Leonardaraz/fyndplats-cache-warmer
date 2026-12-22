@@ -6070,8 +6070,8 @@ kortat men inte bytt.
   16:e når intervallet julafton. Samma datum i inomhus-, utomhus-, elbils- och
   elkaminguiden. Fjärde advent står kvar på den 10:e, för den hinns inte med
   den 15:e.
-  Efter jul behöver de tre nya datum, eller ett stycke utan datum. Samma sak
-  gäller elkaminguiden (se "Köpguiden om elkaminer" nedan).
+  Efter jul behöver de tre nya datum, eller ett stycke utan datum. Elbils- och
+  elkaminguiden är rättade 2026-12-22.
 - ☠️ **Inga lagersiffror eller antal varor i texten** ("Just nu har vi 144
   fordon"): de var fel inom några veckor. `lib/kopguider-3d.test.ts` fäller
   formuleringarna. Inga priser heller: de står på produktsidan.
@@ -6124,11 +6124,64 @@ siffran i ett dragigt hus.
 **Bilderna** ritas av `tools/bloggbild/elkamin.json`: omslaget, snabbvalet,
 djupet från väggen (8,3, 22 och 30 cm) och lågan.
 
-- ☠️ **Datumet åldras:** "beställ senast tisdag 15 december" står i guiden,
-  som i julklapps-, hund- och julgransguiden. Efter jul behöver den ett nytt
-  datum eller ett stycke utan datum. Provet fäller när raden försvinner, så
-  att bytet blir ett medvetet val.
+- Beställningsdagen ("senast tisdag 15 december") togs bort 2026-12-22, och
+  `lib/kopguide-elkamin.test.ts` fäller om den kommer tillbaka. Omslaget och två
+  bilder är nya, eftersom de visade slutsålda kaminer.
 - Elpriset i räkneexemplet (2 kronor per kWh) är ett exempel, inget löfte.
+
+## Köpguiderna inför 2027 (Leonard 2026-12-22)
+
+Bloggen ger flest klick per sida: 44 inlägg gav 279 klick och 183 kategorisidor
+127 (Search Console, 22 november till 19 december). Fjorton köpguider hade 2026 i
+titeln och såg gamla ut efter nyår.
+
+- **Tre är omskrivna från grunden:** dieselvärmare (söks 27 100 gånger i månaden
+  i januari och februari), uppblåsbart tält och paviljong. Samma form som
+  3D-guiderna ovan: Kort svar, snabbval, tre steg, favoriter efter behov, frågor
+  sist.
+- **Sju är rättade med 2027 i titeln:** terrassvärmare, leksakskök, elbil,
+  bäddfåtölj, uppresningsfåtölj, klösträd och elkamin. Slutsålda varor är utbytta
+  och siffrorna avstämda mot varornas egna texter.
+- **Fyra har fått titlar utan årtal,** eftersom ämnet inte är årsbundet: nackfläkt,
+  stjärnprojektor, massagepistol och bärbar projektor.
+- **Adresserna är desamma,** också de som slutar på 2026: de bär guidernas klick.
+- `updated_date` är satt till 2026-12-22 bara där texten skrivits om eller rättats.
+
+`lib/kopguider-2027.test.ts` vaktar titlarna, Kort svar, källraden, bilderna och
+att årtalet inte kommer tillbaka. Säsongsguiderna (jul, halloween) undantas och
+görs om före sin nästa säsong.
+
+- ☠️ **Dieselvärmarnas kilowatt i namnet stämmer inte med förbrukningen.** Diesel
+  innehåller 9,8 kWh per liter, så liter per timme gånger nio ger ungefär
+  effekten. "5–8 kW" med 0,35–0,4 l/h ger drygt 3 kW, och leverantörens egna
+  nyare modeller med samma förbrukning är märkta 3,16 och 3,19 kW. Guiden och
+  kategorin lär ut räknesättet i stället för att upprepa siffran.
+
+## Vårens kategorier: klaffbord, fotbollsmål, rutschkanor och dieselvärmare (2026-12-22)
+
+Runda S17. Texterna, underlaget och kopplingsplanen ligger i
+`tools/polish-assets/runda-s17-varens-kategorier/` på `main`.
+
+| Sida | Sökningar i månaden | Varor i lager | Lades förut i |
+|---|---|---|---|
+| Klaffbord | 8 100 | 23 | Matbord & stolar |
+| Fotbollsmål | 8 100, i maj och juni 18 100 | 16 | Bollsport |
+| Rutschkanor | 9 900, i april och maj 14 800 | 33 | Leksaker & Spel, Baby & Småbarn, Utelek & Spel |
+| Dieselvärmare | 9 900, i januari och februari 27 100 | 41 | Bil & släp, Värme, ventilation & AC |
+
+- ☠️ **Kategorin skapas i Wix FÖRE mergen.** Sidorna och blogglänkarna leder
+  annars till en kategori som inte finns.
+- **Ingen gammal titel delar ord med en ny.** Matbord & stolar tog de runda
+  matborden (runt matbord söks 18 100 gånger), Bollsport tog basketkorgen, och
+  Utelek & Spel tog gungställning och hoppborg.
+- **En ny kategori har rader på åtta ställen,** och en som glöms syns inte som ett
+  fel. `lib/varens-kategorier.test.ts` räknar upp dem: titel, text, Googles karta,
+  menyrubriken, `/butik`, filtren, menybilden och minst två länkar från bloggen.
+- Varorna ligger kvar i sina gamla kategorier. Brödsmulan flyttar själv till den
+  smalaste sidan (`lib/breadcrumb-category.ts`).
+- **Vänta dig inte sida ett.** Fem liknande sidor från september låg i december på
+  plats 11 till 35. Domänen saknar länkar, se `docs/claude/32-domanens-lankar.md`
+  på `main`.
 
 ## Produkttextens länkar till syskon som flyttat, och slutsålda sidors länk (2026-11-11)
 
