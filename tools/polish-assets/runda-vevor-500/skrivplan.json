@@ -1,0 +1,325 @@
+{
+ "runda": "runda-vevor-500",
+ "produkter": [
+  {
+   "kort": "6676a3d7",
+   "pid": "6676a3d7-7f06-4752-b3ba-444183797fd6",
+   "namn": "Elektrisk domkraft på batteri med fjärrkontroll, ljus och väska",
+   "slug": "elektrisk-domkraft-batteri-fjarr",
+   "html": "<p>Elektrisk saxdomkraft som går på litiumbatteri och styrs med trådlös fjärrkontroll. Den lyfter ett hjul i taget på fordon upp till 5 ton.</p>\n\n<h2>Lyft med en knapptryckning</h2>\n<p>Ställ domkraften under lyftpunkten och styr den med fjärrkontrollen, som har en räckvidd på över 5 meter.</p>\n\n<h2>Lyftområde</h2>\n<p>Hydrauliken arbetar mellan 160 och 450 mm, så att den når olika höga chassin. Toppen har en halkskyddad dyna.</p>\n\n<h2>Ljus i mörkret</h2>\n<p>LED-lampan lyser upp vid däckbyte i mörker eller vid ett stopp längs vägen.</p>\n\n<h2>Allt i väskan</h2>\n<p>Domkraften ligger i en väska på 350 x 170 x 250 mm tillsammans med batteri och snabbladdare.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>För fordon upp till 5 ton</p></li>\n<li><p>Trådlös fjärrkontroll</p></li>\n<li><p>Lyfter mellan 160 och 450 mm</p></li>\n<li><p>Litiumbatteri på 2000 mAh</p></li>\n<li><p>LED-belysning</p></li>\n<li><p>Halkskyddad topplatta</p></li>\n<li><p>Väska och snabbladdare medföljer</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Fordonsvikt:</span> Upp till 5 ton</p></li>\n<li><p><span style=\"font-weight: 700\">Lyftområde:</span> 160 till 450 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Batteri:</span> Litium, 2000 mAh</p></li>\n<li><p><span style=\"font-weight: 700\">Fjärrkontrollens räckvidd:</span> Över 5 meter</p></li>\n<li><p><span style=\"font-weight: 700\">Driftstemperatur:</span> 0 till 45 grader</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 6,1 kg med tillbehör</p></li>\n<li><p><span style=\"font-weight: 700\">Väskans mått:</span> 350 x 170 x 250 mm</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Ladda batteriet varannan månad om domkraften får stå. Håll pistongen ren och förvara allt torrt i väskan.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur tungt fordon klarar den?</span></p>\n<p>Upp till 5 ton, ett hjul i taget.</p>\n<p><span style=\"font-weight: 700\">Hur högt lyfter den?</span></p>\n<p>Upp till 450 mm.</p>\n<p><span style=\"font-weight: 700\">Vad driver den?</span></p>\n<p>Ett litiumbatteri på 2000 mAh.</p>\n<p><span style=\"font-weight: 700\">Kan jag ligga under bilen när den är upplyft?</span></p>\n<p>Ställ först pallbockar under bilen och kontrollera att den står stadigt.</p>\n<p><span style=\"font-weight: 700\">Vilket underlag ska den stå på?</span></p>\n<p>Ett plant och hårt underlag, rakt lodrätt under fordonet.</p>\n<p><span style=\"font-weight: 700\">Hur mycket väger den?</span></p>\n<p>Nettovikten med tillbehör är 6,1 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar domkraften med batteri, väskan, laddaren, fjärrkontrollen och ett lyft vid ett hjul.</p>",
+   "seoTitel": "Elektrisk domkraft på batteri, 5 ton | Fyndplats",
+   "seoBesk": "Elektrisk saxdomkraft på batteri med trådlös fjärrkontroll, LED-ljus och väska. Lyfter 160 till 450 mm på fordon upp till 5 ton.",
+   "media": [
+    {
+     "id": "b379ce_b187d9f1992241aaaaa1f96c29810568~mv2.jpg",
+     "altText": "Orange batteridomkraft med utdragen svart pelare och batteri"
+    },
+    {
+     "id": "b379ce_6028b288125d411694e3c570ba5e2e12~mv2.jpg",
+     "altText": "Domkraften lyfter en mörk bil bredvid framhjulet på asfalt"
+    },
+    {
+     "id": "b379ce_c290e34a3167446db1920adaa942f0d6~mv2.jpg",
+     "altText": "Domkraften med batteri, laddare, väska och fjärrkontroll"
+    },
+    {
+     "id": "b379ce_c14fd30c9a4641e982ef3af3339e8b9b~mv2.jpg",
+     "altText": "Närbild av domkraftens topp med knappar och lampa"
+    },
+    {
+     "id": "b379ce_ed7a7b949f10407ba75f45265aaeb34d~mv2.jpg",
+     "altText": "Öppen väska med domkraft, batteri och vita handskar"
+    },
+    {
+     "id": "b379ce_f4aaf6fd00474a49b6f4a962f7af80de~mv2.jpg",
+     "altText": "Domkraften uppställd med väska, batteri, laddare och fjärrkontroll"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Domkrafter & billyftar"
+   ],
+   "sku": "FP-domkraft-el-batteri-vaska",
+   "variantId": "729f3656-1618-441d-b2d1-8ccf0b7c4449",
+   "textHash": "1c35c30f44f54302",
+   "textTecken": 2647
+  },
+  {
+   "kort": "609e9471",
+   "pid": "609e9471-b258-459f-9241-804510657f52",
+   "namn": "Svängarm för elvinsch med stolpe, 600 kg och 180 graders sväng",
+   "slug": "svangarm-for-elvinsch-600-kg",
+   "html": "<p>Svängarm med stolpe för elektrisk vinsch, gjord för lyft upp till 600 kg och vridbar 180 grader. Vinschen köps separat.</p>\n\n<h2>Två lastgränser</h2>\n<p>Det stora fyrkantsröret bär upp till 600 kg. Dras det lilla förlängningsröret ut gäller 300 kg.</p>\n\n<h2>Sväng lasten på plats</h2>\n<p>Armen vrids 180 grader, så att du kan lyfta på en sida och sätta ned på en annan.</p>\n\n<h2>Byggd i kolstål</h2>\n<p>Trekantsformen med stag ger armen stadga och ytan är lackerad mot fukt. Säkerhetssprintar håller delarna på plats.</p>\n\n<h2>Till verkstad och bygge</h2>\n<p>Den passar för renoveringar, lager, verkstäder och reparationsarbeten.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Upp till 600 kg</p></li>\n<li><p>300 kg med förlängningen ute</p></li>\n<li><p>Vrids 180 grader</p></li>\n<li><p>Förlängning på 365 mm</p></li>\n<li><p>Kolstål</p></li>\n<li><p>Stolpe och fästplattor medföljer</p></li>\n<li><p>Vinschen köps separat</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Maxlast stora röret:</span> 600 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Maxlast förlängningen:</span> 300 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Förlängningens utdrag:</span> 365 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vridvinkel:</span> 180 grader</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Kolstål</p></li>\n<li><p><span style=\"font-weight: 700\">Mått med förlängning:</span> 1300 x 170 x 800 mm</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Fäst armen i en bärande vägg eller balk med skruv som passar underlaget. Kontrollera sprintar, stag och infästning före varje lyft.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur mycket får den lyfta?</span></p>\n<p>Upp till 600 kg, och 300 kg med förlängningen utdragen.</p>\n<p><span style=\"font-weight: 700\">Medföljer vinschen?</span></p>\n<p>Vinschen på bilden köps separat.</p>\n<p><span style=\"font-weight: 700\">Hur långt kan den svänga?</span></p>\n<p>Den vrids 180 grader.</p>\n<p><span style=\"font-weight: 700\">Hur lång är förlängningen?</span></p>\n<p>Den dras ut 365 mm.</p>\n<p><span style=\"font-weight: 700\">Var kan den monteras?</span></p>\n<p>På en bärande vägg, pelare eller balk som håller för lasten.</p>\n<p><span style=\"font-weight: 700\">Vilket material är den gjord av?</span></p>\n<p>Kolstål.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar armen med stolpe från flera håll och en monterad arm med en elvinsch.</p>",
+   "seoTitel": "Svängarm för elvinsch 600 kg | Fyndplats",
+   "seoBesk": "Svängarm med stolpe för elektrisk vinsch, upp till 600 kg och 300 kg med förlängning. Vrids 180 grader. Vinschen köps separat.",
+   "media": [
+    {
+     "id": "b379ce_bf72b7ce79ab4c959395c558b74af621~mv2.jpg",
+     "altText": "Röd svängarm med stag monterad på stolpe med två fästplattor"
+    },
+    {
+     "id": "b379ce_d6bc661c2f664c38b1a30786be148cb1~mv2.jpg",
+     "altText": "Svängarmen på en vägg med en elvinsch hängande"
+    },
+    {
+     "id": "b379ce_96dd86d18dd54fdd9ae633db0f77a010~mv2.jpg",
+     "altText": "Svängarmen snett från sidan med stolpen till höger"
+    },
+    {
+     "id": "b379ce_f809dac33c78408f9d63d4fa68d4ab6c~mv2.jpg",
+     "altText": "Svängarmen sedd snett med förlängningsröret utdraget"
+    },
+    {
+     "id": "b379ce_e2b229c83adf4813ab4fb88f92e0410e~mv2.jpg",
+     "altText": "Svängarmen med stolpen till vänster"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Lyft & transport"
+   ],
+   "sku": "FP-svangarm-med-stolpe-vinsch",
+   "variantId": "02c5af4b-16fb-4a8b-a4ab-12ce5adc49cd",
+   "textHash": "8f7c39c7646f4d57",
+   "textTecken": 2440
+  },
+  {
+   "kort": "f43cf7aa",
+   "pid": "f43cf7aa-c359-4773-8965-9d18d4fd8b40",
+   "namn": "Luftdomkraft 2800 kg med tre luftkuddar, långt handtag och hjul",
+   "slug": "luftdomkraft-tre-kuddar-2800-kg",
+   "html": "<p>Pneumatisk domkraft med tre luftkuddar som lyfter upp till 2800 kg. Den kopplas till en kompressor och styrs med ventiler på det långa handtaget.</p>\n\n<h2>Luft gör jobbet</h2>\n<p>Rulla in domkraften under bilen, anslut kompressorn och öppna ventilen. Lyfthöjden går från 140 till 450 mm.</p>\n\n<h2>Långt handtag och hjul</h2>\n<p>Du skjuter in domkraften stående bredvid bilen och två hjul gör den lätt att flytta.</p>\n\n<h2>Stöd och grepp</h2>\n<p>Sex stålrör styr höjden och den tjocka gummidynan på toppen fördelar trycket och ger grepp.</p>\n\n<h2>Tålig yta</h2>\n<p>Luftkudden har tre lager och basen är pulverlackad mot rost.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Lyfter upp till 2800 kg</p></li>\n<li><p>Lyfthöjd 140 till 450 mm</p></li>\n<li><p>Tre luftkuddar</p></li>\n<li><p>Långt handtag med ventiler</p></li>\n<li><p>Två hjul för förflyttning</p></li>\n<li><p>Sex stålrör</p></li>\n<li><p>Halkskyddad gummidyna</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Maxlast:</span> 2800 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Lyfthöjd:</span> 140 till 450 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Arbetstryck:</span> 0,8 till 1,0 MPa</p></li>\n<li><p><span style=\"font-weight: 700\">Arbetstemperatur:</span> 20 minusgrader till 50 plusgrader</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 16,34 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 340 x 250 x 450 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Röd och svart</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Kontrollera slang, ventiler och kuddar före varje användning. Torka rent från olja och förvara domkraften torrt och sänkt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Krävs en kompressor?</span></p>\n<p>Ja, domkraften drivs med tryckluft på 0,8 till 1,0 MPa.</p>\n<p><span style=\"font-weight: 700\">Hur högt lyfter den?</span></p>\n<p>Upp till 450 mm.</p>\n<p><span style=\"font-weight: 700\">Hur mycket orkar den?</span></p>\n<p>Upp till 2800 kg.</p>\n<p><span style=\"font-weight: 700\">Får jag arbeta under bilen?</span></p>\n<p>Ställ först pallbockar under bilen och kontrollera att den står stadigt.</p>\n<p><span style=\"font-weight: 700\">Var ska domkraften stå?</span></p>\n<p>På ett plant och hårt underlag, rakt under lyftpunkten.</p>\n<p><span style=\"font-weight: 700\">Hur mycket väger den?</span></p>\n<p>Nettovikten är 16,34 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar domkraften hopsjunken och upphöjd från flera håll samt under en bil.</p>",
+   "seoTitel": "Luftdomkraft 2800 kg med långt handtag | Fyndplats",
+   "seoBesk": "Pneumatisk domkraft med tre luftkuddar för upp till 2800 kg, lyfthöjd 140 till 450 mm, långt handtag, hjul och gummidyna.",
+   "media": [
+    {
+     "id": "b379ce_cb0aad7988c34454b4a94cb8e382029a~mv2.jpg",
+     "altText": "Hopsjunken röd luftdomkraft med svarta kuddar och långt handtag"
+    },
+    {
+     "id": "b379ce_f9f0cfe86cb04cb38bc460a505d56644~mv2.jpg",
+     "altText": "Domkraften upphöjd under en orange bil på ett rutigt golv"
+    },
+    {
+     "id": "b379ce_3f92c09596c74bdba380f6458ade2759~mv2.jpg",
+     "altText": "Domkraften upphöjd med handtaget rakt åt höger"
+    },
+    {
+     "id": "b379ce_922475bb884247ea8595531ad6baa532~mv2.jpg",
+     "altText": "Domkraften upphöjd snett framifrån med hjul och gummidyna"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Domkrafter & billyftar"
+   ],
+   "sku": "FP-luftdomkraft-tre-kuddar-hjul",
+   "variantId": "faf7aa52-a15c-481e-aeb4-871f92d81418",
+   "textHash": "0216783c2b7a766d",
+   "textTecken": 2529
+  },
+  {
+   "kort": "c8121146",
+   "pid": "c8121146-b8c6-49e5-8899-fa2dcb5fb81a",
+   "namn": "Timmertång 28 tum med två klor och svängbar krok för stockar",
+   "slug": "timmertang-28-tum-lyftsax",
+   "html": "<p>Timmertång på 28 tum med två tandade klor och svängbar krok. Häng den i traktorn, lastbilen eller trucken och låt maskinen lyfta stocken i stället för armarna.</p>\n\n<h2>Klor som griper</h2>\n<p>De två tandade klorna sluter sig om stocken när du lyfter och minskar risken att den glider ur.</p>\n\n<h2>Kroken vrider sig</h2>\n<p>Toppkroken snurrar ett helt varv, 360 grader, så att du kan vrida lasten på plats.</p>\n\n<h2>Smidd i stål</h2>\n<p>Tången är tillverkad av höghårt smitt stål med rostbeständig pulverlack.</p>\n\n<h2>Fler jobb</h2>\n<p>Den används för stockar, stängselnät och höbalar tillsammans med traktor, fyrhjuling, UTV, lastbil eller truck.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>28 tum med två klor</p></li>\n<li><p>Statisk last 500 kg</p></li>\n<li><p>Dynamisk last 408 kg</p></li>\n<li><p>Krok som snurrar 360 grader</p></li>\n<li><p>Öppning upp till 68 cm</p></li>\n<li><p>Smitt stål</p></li>\n<li><p>Pulverlackad orange</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Storlek:</span> 28 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Statisk last:</span> 500 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Dynamisk last:</span> 408 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Öppning:</span> Upp till 68 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Stål</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 400 x 85 x 840 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Orange</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Kontrollera klor, bultar och krok före varje lyft. Torka av kåda och smörj lederna, och håll dig på avstånd från en hängande last.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur mycket får den lyfta?</span></p>\n<p>500 kg vid stillastående last och 408 kg i rörelse.</p>\n<p><span style=\"font-weight: 700\">Hur stora stockar tar den?</span></p>\n<p>Öppningen går upp till 68 cm.</p>\n<p><span style=\"font-weight: 700\">Hur fästs den?</span></p>\n<p>I kroken eller öglan på toppen, med kätting eller lina som håller för lasten.</p>\n<p><span style=\"font-weight: 700\">Kan jag stå under lasten?</span></p>\n<p>Stå alltid vid sidan om, på säkert avstånd.</p>\n<p><span style=\"font-weight: 700\">Vilka fordon passar den till?</span></p>\n<p>Traktor, fyrhjuling, UTV, lastbil och gaffeltruck.</p>\n<p><span style=\"font-weight: 700\">Vad är den gjord av?</span></p>\n<p>Smitt stål med pulverlack.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar tången från flera håll och en upphängd stock i skogen.</p>",
+   "seoTitel": "Timmertång 28 tum med svängbar krok | Fyndplats",
+   "seoBesk": "Timmertång på 28 tum med två tandade klor och svängbar krok. Statisk last 500 kg, dynamisk 408 kg. För traktor, ATV och lastbil.",
+   "media": [
+    {
+     "id": "b379ce_9f0ced1ed1644ff4ad859b3ec5bc152c~mv2.jpg",
+     "altText": "Orange timmertång med två tandade klor och en liten stock bredvid"
+    },
+    {
+     "id": "b379ce_8ec733280a4048d1aa1d6c9035545f9e~mv2.jpg",
+     "altText": "Tången bär en tjock stock i en kedja i skogen"
+    },
+    {
+     "id": "b379ce_5498ca156bfc4bf28b2e9cbc3c0314f5~mv2.jpg",
+     "altText": "Orange timmertång med krok i toppen sedd framifrån"
+    },
+    {
+     "id": "b379ce_1505af9643ce4126ba46a726f93753b2~mv2.jpg",
+     "altText": "Timmertången helt öppen med klorna utåt"
+    },
+    {
+     "id": "b379ce_cc580fd5b86e4d47837c87d1c5527393~mv2.jpg",
+     "altText": "Timmertången snett framifrån med klorna sänkta"
+    },
+    {
+     "id": "b379ce_f8e80cbb3b2940ce86fdbe344358bc88~mv2.jpg",
+     "altText": "Timmertången liggande snett med kroken uppåt"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Lyft & transport"
+   ],
+   "sku": "FP-timmertang-svangbar-krok",
+   "variantId": "201229f5-4013-4bea-9565-72cdc3f31a3e",
+   "textHash": "145989e4268c4e48",
+   "textTecken": 2528
+  },
+  {
+   "kort": "20ae89a8",
+   "pid": "20ae89a8-d6c7-4538-b036-a114c67e786b",
+   "namn": "Växthusvärmare 2000 W med fläkt, två värmenivåer och handtag",
+   "slug": "vaxthusvarmare-med-flakt-och-fot",
+   "html": "<p>Elvärmare på 2000 W med fläkt för växthuset eller odlingstältet. Den har två värmenivåer, ett fläktläge och bärhandtag.</p>\n\n<h2>Värme eller bara fläkt</h2>\n<p>Vrid på reglagen för att välja mellan två värmenivåer och ett rent fläktläge som får luften att röra sig.</p>\n\n<h2>Ställbar vinkel</h2>\n<p>Vinkeln går att justera 25 grader, så att värmen riktas dit den ska.</p>\n\n<h2>Byggd för fukt</h2>\n<p>Höljet i kallvalsat stål har klass IPX4 och värmaren stänger av sig vid överhettning.</p>\n\n<h2>Lätt att flytta</h2>\n<p>Med handtag och stadig fot bär du den mellan växthuset, blomrummet och hemmakontoret.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Effekt 2000 W</p></li>\n<li><p>Två värmenivåer och fläktläge</p></li>\n<li><p>Vinkeln ställs 25 grader</p></li>\n<li><p>Skydd mot överhettning</p></li>\n<li><p>Kapslingsklass IPX4</p></li>\n<li><p>Bärhandtag och stadig fot</p></li>\n<li><p>För 220 till 240 V</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 2000 W</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 220 till 240 V, 50 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Luftflöde:</span> 259 kubikmeter i timmen</p></li>\n<li><p><span style=\"font-weight: 700\">Lufthastighet:</span> Upp till 3 m per sekund</p></li>\n<li><p><span style=\"font-weight: 700\">Kapslingsklass:</span> IPX4</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Kallvalsat stål</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 3,2 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 270 x 220 x 325 mm</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Håll gallret fritt från damm och tyg, och ställ värmaren på ett plant underlag. Dra ur sladden före rengöring.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken effekt har den?</span></p>\n<p>2000 W.</p>\n<p><span style=\"font-weight: 700\">Kan den bara fläkta?</span></p>\n<p>Ja, i fläktläget går bara fläkten.</p>\n<p><span style=\"font-weight: 700\">Tål den fukt?</span></p>\n<p>Den har klass IPX4 mot stänk från alla håll.</p>\n<p><span style=\"font-weight: 700\">Vad händer om den blir för varm?</span></p>\n<p>Överhettningsskyddet stänger av den.</p>\n<p><span style=\"font-weight: 700\">Var kan jag använda den?</span></p>\n<p>I växthus, odlingstält, blomrum och hemmakontor.</p>\n<p><span style=\"font-weight: 700\">Hur mycket väger den?</span></p>\n<p>Nettovikten är 3,2 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar värmaren från flera håll, reglagen och någon som bär den i ett växthus.</p>",
+   "seoTitel": "Växthusvärmare 2000 W med fläkt | Fyndplats",
+   "seoBesk": "Elvärmare på 2000 W för växthus och odlingstält med fläktläge, två värmenivåer, IPX4, överhettningsskydd och bärhandtag.",
+   "media": [
+    {
+     "id": "b379ce_6dbd293a49eb453aafaa7e9be8b0f340~mv2.jpg",
+     "altText": "Svart rund värmefläkt i orange stativ med två vred"
+    },
+    {
+     "id": "b379ce_18f0bfce9a204d3d9e52c472b2311f37~mv2.jpg",
+     "altText": "En hand bär värmaren i handtaget intill ett växthus"
+    },
+    {
+     "id": "b379ce_3e0f35c9a09b465b8254f2f312d863f6~mv2.jpg",
+     "altText": "Värmaren snett framifrån med sladd och fläktgaller"
+    },
+    {
+     "id": "b379ce_8568d72dea914e2b8749ee484a908955~mv2.jpg",
+     "altText": "Värmaren rakt framifrån med vred och röd lampa"
+    },
+    {
+     "id": "b379ce_19ce32e85fcd45a88beb7f4b4bdbe29e~mv2.jpg",
+     "altText": "Värmaren snett bakifrån med stativet under"
+    },
+    {
+     "id": "b379ce_b2976fb183fc43a1a97b23d46619afe1~mv2.jpg",
+     "altText": "Värmaren snett framifrån med handtag och runt galler"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Växthus & Odling"
+   ],
+   "sku": "FP-vaxthusvarmare-med-flakt",
+   "variantId": "6c598301-3957-4c9e-adf7-7d3b3896488d",
+   "textHash": "587831fc2c9ed527",
+   "textTecken": 2532
+  },
+  {
+   "kort": "2123f427",
+   "pid": "2123f427-66bd-4a46-9fcd-ae42ee000176",
+   "namn": "Värmekamera 256 x 192 med pekskärm, fotokamera och laserpekare",
+   "slug": "varmekamera-handhallen-pekskarm",
+   "html": "<p>Handhållen värmekamera med 256 x 192 pixlars infrarödsensor, vanlig kamera och pekskärm på 3,5 tum. Se värmeskillnader vid elskåp, golvvärme och motorer.</p>\n\n<h2>Se var det blir varmt</h2>\n<p>Kameran markerar varmaste, kallaste och mittersta punkten och larmar vid för hög eller låg temperatur.</p>\n\n<h2>Två bilder i en</h2>\n<p>Vid sidan av värmebilden tar den vanliga kameran foton i 1600 x 1200 pixlar. Det finns 4 bildlägen, 7 färgskalor och digital zoom upp till 4 gånger.</p>\n\n<h2>Pekare och anteckningar</h2>\n<p>Laserpekaren visar exakt var du mäter och du kan spara röstanteckningar direkt i kameran.</p>\n\n<h2>Batteri och minne</h2>\n<p>Två batterier på 4500 mAh, 32 GB minne, Wi-Fi för överföring och 13 språk.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Infrarödsensor 256 x 192</p></li>\n<li><p>Mäter 20 minus till 550 plus</p></li>\n<li><p>Pekskärm på 3,5 tum</p></li>\n<li><p>Laserpekare</p></li>\n<li><p>32 GB inbyggt minne</p></li>\n<li><p>Stänktålig IP54</p></li>\n<li><p>Fäste för stativ 1/4 tum</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Upplösning:</span> 256 x 192 pixlar</p></li>\n<li><p><span style=\"font-weight: 700\">Mätområde:</span> 20 minusgrader till 550 plusgrader</p></li>\n<li><p><span style=\"font-weight: 700\">Noggrannhet:</span> Plus eller minus 2 grader eller 2 procent</p></li>\n<li><p><span style=\"font-weight: 700\">Synfält:</span> 56 x 42 grader</p></li>\n<li><p><span style=\"font-weight: 700\">Bildfrekvens:</span> 25 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Mätavstånd:</span> 0,3 till 3 m</p></li>\n<li><p><span style=\"font-weight: 700\">Batteri:</span> 2 x 4500 mAh</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 0,64 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka linsen med en mjuk trasa och förvara kameran torrt. Håll laserpekaren borta från ögon.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken upplösning har värmebilden?</span></p>\n<p>256 x 192 pixlar.</p>\n<p><span style=\"font-weight: 700\">Vilka temperaturer mäter den?</span></p>\n<p>Från 20 minusgrader till 550 plusgrader.</p>\n<p><span style=\"font-weight: 700\">Har den laserpekare?</span></p>\n<p>Ja.</p>\n<p><span style=\"font-weight: 700\">Kan jag flytta över bilderna?</span></p>\n<p>Ja, med Wi-Fi.</p>\n<p><span style=\"font-weight: 700\">Tål den att tappas?</span></p>\n<p>Den klarar fall från 2 meter och har klass IP54.</p>\n<p><span style=\"font-weight: 700\">Går den att sätta på stativ?</span></p>\n<p>Ja, den har standardgänga på 1/4 tum.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar kameran framifrån och bakifrån, skärmen med värmebild och en mätning i ett motorrum.</p>",
+   "seoTitel": "Värmekamera 256 x 192 med pekskärm | Fyndplats",
+   "seoBesk": "Handhållen värmekamera med 256 x 192 pixlar, pekskärm på 3,5 tum, laserpekare, 32 GB minne och mätområde upp till 550 grader.",
+   "media": [
+    {
+     "id": "b379ce_0eb356dfc3f3484380755a1acb98811e~mv2.jpg",
+     "altText": "Orange och svart värmekamera med värmebild på skärmen"
+    },
+    {
+     "id": "b379ce_fc3e97d081594f15ad16c70d040834e9~mv2.jpg",
+     "altText": "En hand håller kameran över ett motorrum och mäter värme"
+    },
+    {
+     "id": "b379ce_13f21953ced44f42915a9e9bef23a730~mv2.jpg",
+     "altText": "Kameran framifrån och bakifrån bredvid varandra"
+    },
+    {
+     "id": "b379ce_69a5392ccaa2478ea396c19eecc846c2~mv2.jpg",
+     "altText": "Kamerans baksida med linser och orange avtryckare"
+    },
+    {
+     "id": "b379ce_018ec692498943feb7a4fd5782a79dbe~mv2.jpg",
+     "altText": "Kameran snett framifrån med värmebild på skärmen"
+    },
+    {
+     "id": "b379ce_1abfad69752341bea972b04cac3d72d3~mv2.jpg",
+     "altText": "Kameran rakt framifrån med knappar under skärmen"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Verktyg & Hemmafix"
+   ],
+   "sku": "FP-varmekamera-handhallen-pek",
+   "variantId": "42f31151-f039-463d-a8ef-df87ecb914db",
+   "textHash": "a75c95faa21fa9ab",
+   "textTecken": 2655
+  },
+  {
+   "kort": "50e5a315",
+   "pid": "50e5a315-c922-47ce-9bd2-63d37880ce79",
+   "namn": "Takräcke med två låsbara aluminiumstänger för upphöjd reling",
+   "slug": "takracke-tvarstanger-med-las",
+   "html": "<p>Två tvärstänger i aluminium för upphöjda takräcken, med lås och lastkapacitet på 90 kg. Stängerna är 142 cm långa.</p>\n\n<h2>Mer plats för packningen</h2>\n<p>Lasta bagage, surfbrädor, campingutrustning, cyklar eller snowboard på taket.</p>\n\n<h2>Lås mot stöld</h2>\n<p>Ett inbyggt lås med två nycklar håller fästena stängda och lasten på plats.</p>\n\n<h2>Aerodynamisk form</h2>\n<p>Den strömlinjeformade profilen minskar luftmotståndet och vindbruset.</p>\n\n<h2>Kläms fast på relingen</h2>\n<p>Stängerna sätts fast på takrelingen steg för steg efter anvisningen, och biltaket lämnas orört.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Lastkapacitet 90 kg</p></li>\n<li><p>Två stänger på 142 cm</p></li>\n<li><p>Aluminium</p></li>\n<li><p>Lås med två nycklar</p></li>\n<li><p>För upphöjda takräcken</p></li>\n<li><p>Kläms fast på relingen</p></li>\n<li><p>Vikt 3,51 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Maxlast:</span> 90 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Stångens längd:</span> 1420 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Aluminium</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 1420 x 72 x 106 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Passar:</span> Upphöjda takräcken</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Kontrollera att fästena sitter fast före körning och efter en stunds färd. Skölj av vägsalt och torka av stängerna.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka bilar passar de?</span></p>\n<p>Bilar med upphöjda takräcken. Mät avståndet mellan räckena mot stångens längd på 1420 mm.</p>\n<p><span style=\"font-weight: 700\">Hur mycket får jag lasta?</span></p>\n<p>Upp till 90 kg, men följ även bilens egen taklastgräns.</p>\n<p><span style=\"font-weight: 700\">Går stängerna att låsa?</span></p>\n<p>Ja, med två medföljande nycklar.</p>\n<p><span style=\"font-weight: 700\">Ska jag borra i bilen?</span></p>\n<p>De kläms fast på räcket, så taket lämnas orört.</p>\n<p><span style=\"font-weight: 700\">Vad är de gjorda av?</span></p>\n<p>Aluminiumlegering.</p>\n<p><span style=\"font-weight: 700\">Hur många stänger medföljer?</span></p>\n<p>Två.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar stängerna från flera håll, på ett biltak och framifrån på en vit bil.</p>",
+   "seoTitel": "Takräcke tvärstänger med lås, 90 kg | Fyndplats",
+   "seoBesk": "Två tvärstänger i aluminium på 142 cm med lås och två nycklar för upphöjda takräcken. Lastkapacitet 90 kg, kläms fast på relingen.",
+   "media": [
+    {
+     "id": "b379ce_b4f7d9ffa65043d3865cbdf4df545d0a~mv2.jpg",
+     "altText": "Två tvärstänger i aluminium med svarta fästen"
+    },
+    {
+     "id": "b379ce_8f5099e537bd443bb25a123ccb991b8d~mv2.jpg",
+     "altText": "Vit bil med stängerna monterade på taket"
+    },
+    {
+     "id": "b379ce_4084f8f1734f4288acdf8361c26d8c59~mv2.jpg",
+     "altText": "Stängerna på vit bakgrund och monterade på ett biltak"
+    },
+    {
+     "id": "b379ce_1deabef377c746b29da9501cfa47bc9e~mv2.jpg",
+     "altText": "Två stänger sedda rakt framifrån"
+    },
+    {
+     "id": "b379ce_8e99e604f81e45a6943ef5a7fcf89298~mv2.jpg",
+     "altText": "Stängerna liggande snett bredvid varandra"
+    },
+    {
+     "id": "b379ce_758de23ccd8948178a6b6cc2b382cfe6~mv2.jpg",
+     "altText": "Två stänger snett framifrån med låsen i fästena"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Takräcken & lastbärare"
+   ],
+   "sku": "FP-takracke-tvarstang-las",
+   "variantId": "8d042cd5-7844-4c1c-bb65-316027f2b8c3",
+   "textHash": "b34b938c119976b9",
+   "textTecken": 2290
+  },
+  {
+   "kort": "3b653a68",
+   "pid": "3b653a68-f8f7-47f7-99c6-36e5114a1aac",
+   "namn": "Tryckluftsledning i aluminium, 24 rör och kopplingar 27,6 m",
+   "slug": "tryckluftsledning-aluminium-24-ror",
+   "html": "<p>Rörsystem i aluminium för tryckluft med 24 rör på 1,15 meter vardera, totalt 27,6 meter, och kopplingar för att bygga ditt eget luftnät i verkstaden.</p>\n\n<h2>Fast ledning i stället för slang</h2>\n<p>Dra rören längs väggen eller taket och sätt uttag där du arbetar, så hålls golvet fritt från slangar.</p>\n\n<h2>Klarar högt tryck</h2>\n<p>Arbetstrycket är högst 290 PSI, alltså 2 MPa, och kopplingarna tätar med O-ringar.</p>\n\n<h2>Delar till hela systemet</h2>\n<p>T-kopplingar, böjar, raka kopplingar, kulventiler, rörklämmor, vägghylsor, pluggar, rörskärare och gängtejp medföljer.</p>\n\n<h2>Gängor i NPT</h2>\n<p>Pluggar, kulventiler och koppling har amerikansk NPT-gänga, så planera anslutningarna efter den.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>24 rör på 1,15 m</p></li>\n<li><p>Totalt 27,6 m</p></li>\n<li><p>Aluminium</p></li>\n<li><p>Högst 2 MPa arbetstryck</p></li>\n<li><p>O-ringstätade kopplingar</p></li>\n<li><p>Kulventiler och rörklämmor medföljer</p></li>\n<li><p>NPT-gänga</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Rörlängd totalt:</span> 27,6 m</p></li>\n<li><p><span style=\"font-weight: 700\">Antal rör:</span> 24 st</p></li>\n<li><p><span style=\"font-weight: 700\">Ytterdiameter:</span> 20 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Innerdiameter:</span> 17,3 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Max arbetstryck:</span> 2 MPa, 290 PSI</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Aluminium</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 8,57 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Skär rören med rörskäraren och grada av snittet före montering. Släpp trycket innan du öppnar en koppling.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur lång ledning räcker satsen till?</span></p>\n<p>Till 27,6 meter rör.</p>\n<p><span style=\"font-weight: 700\">Vilket tryck tål den?</span></p>\n<p>Högst 2 MPa, alltså 290 PSI.</p>\n<p><span style=\"font-weight: 700\">Kan rören kortas?</span></p>\n<p>Ja, rörskäraren medföljer.</p>\n<p><span style=\"font-weight: 700\">Vilken gänga har delarna?</span></p>\n<p>NPT på pluggar, ventiler och koppling.</p>\n<p><span style=\"font-weight: 700\">Medföljer rörklämmor?</span></p>\n<p>Ja, 20 stycken medföljer.</p>\n<p><span style=\"font-weight: 700\">Hur mycket väger satsen?</span></p>\n<p>Nettovikten är 8,57 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar rören, tillbehören och ett exempel på ett monterat ledningsnät.</p>",
+   "seoTitel": "Tryckluftsledning i aluminium 27,6 m | Fyndplats",
+   "seoBesk": "Rörsystem för tryckluft i aluminium med 24 rör, totalt 27,6 m, kopplingar, kulventiler, klämmor och rörskärare. Högst 2 MPa.",
+   "media": [
+    {
+     "id": "b379ce_7ba786db06cd49a9b229caadebc4d148~mv2.jpg",
+     "altText": "Bunt med blå aluminiumrör med öppna ändar"
+    },
+    {
+     "id": "b379ce_8a5732d484434f1fa333060af56ef4c1~mv2.jpg",
+     "altText": "Blå rör med kopplingar, ventiler, klämmor och verktyg"
+    },
+    {
+     "id": "b379ce_03cbf75feaa44b92a8d1fb6711c60b16~mv2.jpg",
+     "altText": "Blå rör i en pyramidformad bunt"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Kompressorer & tryckluft"
+   ],
+   "sku": "FP-tryckluftsledning-aluminium",
+   "variantId": "8f9ad393-d3dd-4b68-bba2-6388e5f80fca",
+   "textHash": "fdbd14941573a39b",
+   "textTecken": 2476
+  }
+ ]
+}
