@@ -1,6 +1,5 @@
 5322f172 vinsch-fyrhjuling-1814-kg
 ffe21337 vakuumpump-enstegs-kylsystem
-532e769a skivstang-120-cm-50-mm
 f06f6f57 rostfritt-arbetsbord-76x91
 f73d03fe rokmaskin-lackage-bil
 b64f27ff golvflakt-torkflakt-timer
