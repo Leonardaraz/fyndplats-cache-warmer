@@ -1,0 +1,6 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+2ff4d801 30 98 fot i källan är cirka 30 m
+2ff4d801 3 9,8 fot i källan är cirka 3 m
+71cee64a 138 2000 psi i källan är cirka 138 bar
+9d355477 300 12 tum i källan är cirka 300 mm
