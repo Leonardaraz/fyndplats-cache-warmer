@@ -1,0 +1,97 @@
+{
+  "d7c7c7d7": {
+    "productId": "d7c7c7d7-a2fd-4812-8a23-3e04a1ecae98",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "b8b712e0": {
+    "productId": "b8b712e0-084c-42ec-818f-f153f7921b0f",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-c6n6b5",
+        "betyg": 5,
+        "datum": "2026-08-12",
+        "foton": 0,
+        "text": "excellent value for money does the job perfectly"
+      }
+    ]
+  },
+  "b926aed7": {
+    "productId": "b926aed7-023e-45b1-bcd0-489095442ce1",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "590d29b2": {
+    "productId": "590d29b2-14c4-4546-a056-a18322e27492",
+    "synliga": 4,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "3e42eb0e": {
+    "productId": "3e42eb0e-f4e0-4417-ae71-231cbf6b276a",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "9afe8d1c": {
+    "productId": "9afe8d1c-04ab-4341-a182-2889ab40b5af",
+    "synliga": 2,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "a58ccebf": {
+    "productId": "a58ccebf-23dd-47a4-975a-d056e606edb8",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "714e4772": {
+    "productId": "714e4772-9dee-48d6-9db8-24091cae0aae",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1ujvs9d",
+        "betyg": 5,
+        "datum": "2026-10-29",
+        "foton": 0,
+        "text": "Easy to install and easy to use. The fan is strong and there are a lot of speeds possibilities. Fitted perfectly on the roof of my utility trailer."
+      },
+      {
+        "id": "gen-6o4m9g",
+        "betyg": 5,
+        "datum": "2026-09-09",
+        "foton": 0,
+        "text": "Have 2 of this installed in my campervan, a little noisy but its a fan, very good for circulation, low power consumption"
+      }
+    ]
+  }
+}
