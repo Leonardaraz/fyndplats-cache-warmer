@@ -117,7 +117,7 @@ export const MAIN_GROUPS: MainGroup[] = [
     // i Wix tills de har produkter, så taggen nämner bara det som finns i dag.
     main: "Bil & Garage",
     tag: "Domkrafter, takräcken, vinschar och elbilsladdare",
-    subs: ["Domkrafter & billyftar", "Verkstadsutrustning", "Bilverktyg", "Garageinredning", "Bildelar", "Biltillbehör", "Takräcken & lastbärare", "Vinschar", "Flakboxar & pickuptillbehör", "Bil & släp", "Husbil & husvagn", "Elbilsladdning & solenergi"],
+    subs: ["Domkrafter & billyftar", "Verkstadsutrustning", "Bilverktyg", "Garageinredning", "Bildelar", "Biltillbehör", "Takräcken & lastbärare", "Vinschar", "Flakboxar & pickuptillbehör", "Bil & släp", "Husbil & husvagn", "Dieselvärmare", "Elbilsladdning & solenergi"],
     heroPicks: ["garagedomkraft-2-5-ton-lag-profil"],
   },
   // Företag & Proffs (VEVOR-trädet 2026-10-31) kommer sist, som i menyn, när den
@@ -358,6 +358,7 @@ export const KATEGORI_HERO_PRODUKT: Record<string, string> = {
   "klaffbord": "klaffbord-furu-tva-klaffar-fyra-sex-personer",
   "fotbollsmal": "fotbollsmal-2-pack-hopfallbara-minimal",
   "rutschkanor": "barnrutschkana-133-cm-basketkorg",
+  "dieselvarmare": "dieselvarmare-5-8-kw-orange-12-volt-svart-sockel-bluetooth",
   // "bil-garage" stod här 2026-10-31 till 2026-11-25, med en garagedomkraft.
   // Avdelningen har ett stämningsfoto nu (CATEGORY_HERO_IMAGES ovan), och det
   // går före: en rad här för en kategori med foto läses aldrig.

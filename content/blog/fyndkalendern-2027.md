@@ -69,7 +69,7 @@ Många börjar också året med att träna hemma. [Hantlar](/kategori/hantlar-ha
 
 ## Februari: vila och mys inomhus
 
-Februari är mitt i vintern, med sportlov någon gång under vecka 7–10 beroende på var du bor och alla hjärtans dag söndag 14 februari. Gör sovrummet till ett rum att vila i. Ett [nattduksbord](/kategori/nattduksbord) på var sida av sängen ger plats för lampa, bok och laddare. Den som vill ge bort något större på alla hjärtans dag kan titta på en [massagestol](/kategori/massagestolar). En [sittpuff eller fotpall](/kategori/sittpuffar-fotpallar) gör tv-kvällarna bekvämare för hela familjen.
+Februari är mitt i vintern, med sportlov någon gång under vecka 7–10 beroende på var du bor och alla hjärtans dag söndag 14 februari. Gör sovrummet till ett rum att vila i. Ett [nattduksbord](/kategori/nattduksbord) på var sida av sängen ger plats för lampa, bok och laddare. Den som vill ge bort något större på alla hjärtans dag kan titta på en [massagestol](/kategori/massagestolar). Ska du jobba i garaget eller ut med husbilen i kylan ger en [dieselvärmare](/kategori/dieselvarmare) torr värme. En [sittpuff eller fotpall](/kategori/sittpuffar-fotpallar) gör tv-kvällarna bekvämare för hela familjen.
 
 ## Mars: förodla och planera våren
 

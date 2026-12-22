@@ -194,6 +194,7 @@ export const MENY_BILD_VAL: Readonly<Record<string, string>> = {
   // Bil & Garage
   "bil-garage": "pallbockar-bil-par-sparrstang-lasstift",
   "bil-slap": "takkorg-bil-lastkorg-vaska",
+  "dieselvarmare": "dieselvarmare-5-8-kw-orange-12-volt-svart-sockel-bluetooth",
   "elbilsladdning-solenergi": "solpanel-12v-monokristallin",
   "verkstadsutrustning": "rullande-oljetrag-70-liter-12-v-pump-slang",
   "bilverktyg": "manuell-dackbytare-stal-dack-8-16-tum-barbar",

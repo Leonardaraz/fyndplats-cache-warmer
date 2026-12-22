@@ -206,6 +206,7 @@ const KATEGORIER: Record<string, Rad> = {
   "verktyg-maskiner": ["kg", "b", "h", "ml", "m"],
   "bil-garage": ["kg", "w", "b", "m"],
   "bil-slap": ["kg", "w", "b", "m"],
+  "dieselvarmare": ["w", "kg", "b", "eg:f"],
   "elbilsladdning-solenergi": ["w", "m"],
 
   // ── Skönhet & Hälsa ──

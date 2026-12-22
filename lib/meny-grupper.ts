@@ -116,7 +116,7 @@ export const MENY_GRUPPER: Record<string, MenyGrupp[]> = {
   "bil-garage": [
     { rubrik: "Verkstad", slugs: ["domkrafter-billyftar", "verkstadsutrustning", "bilverktyg", "garageinredning"] },
     { rubrik: "Bil", slugs: ["bildelar", "biltillbehor", "takracken-lastbarare", "vinschar", "flakboxar-pickuptillbehor"] },
-    { rubrik: "Släp & husbil", slugs: ["bil-slap", "husbil-husvagn"] },
+    { rubrik: "Släp & husbil", slugs: ["bil-slap", "husbil-husvagn", "dieselvarmare"] },
     { rubrik: "Laddning & solenergi", slugs: ["elbilsladdning-solenergi"] },
   ],
   "bygg-renovering": [

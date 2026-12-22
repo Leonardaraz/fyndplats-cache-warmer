@@ -190,6 +190,11 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
     description:
       "Väggdekor i metall, 3D-tavlor, konstgjorda träd och buxbomar i kruka, LED-björkar, växtpiedestaler och väggkrukor för inne och ute.",
   },
+  dieselvarmare: {
+    title: "Dieselvärmare till garage, husbil och båt",
+    description:
+      "Dieselvärmare för garage, husbil, husvagn och båt: portabla allt-i-ett med inbyggd tank, värmare med separat tank, app eller fjärrkontroll, och tillbehör.",
+  },
   "elbilar-for-barn": {
     title: "Elbil för barn – fyrhjuling, traktor & gokart",
     description:

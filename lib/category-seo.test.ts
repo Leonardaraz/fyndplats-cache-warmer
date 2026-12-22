@@ -90,6 +90,7 @@ test("titlarna använder kundspråk, inte den interna hyllskylten", () => {
 // Runda S17 (2026-12-22) gav klaffbord, fotbollsmål och rutschkanor egna sidor.
 // Matbord & stolar släppte klaffbord ur titeln och tog de runda matborden, och
 // Bollsport släppte fotbollsmål och tog basketkorgen, som Utelek & Spel lämnade.
+// Dieselvärmarna fick en egen sida samma dag.
 test("ett huvudsökord finns i exakt en kategorititel", () => {
   const ord = [
     /klösträd/i, /elbil(?!sladd)/i, /sparkcykel/i, /hundbädd/i, /hundbur/i, /kattlåd/i, /katthus/i,
@@ -119,7 +120,7 @@ test("ett huvudsökord finns i exakt en kategorititel", () => {
     /hemlarm/i, /trimbord/i, /darttavla/i, /fotbollsmål/i, /träningskläder/i, /staffli/i,
     /domkraft/i, /elbilsladd/i, /cykeltillbehör/i, /klädångare/i, /medicinskåp/i,
     /knästol/i, /lyftfåtölj/i, /benmassage/i,
-    /klaffbord/i, /slagbord/i, /runda bord/i, /rutschkan/i, /rebounder/i,
+    /dieselvärmare/i, /klaffbord/i, /slagbord/i, /runda bord/i, /rutschkan/i, /rebounder/i,
   ];
   for (const re of ord) {
     const traffar = Object.entries(CATEGORY_SEO).filter(([, s]) => re.test(s.title)).map(([slug]) => slug);

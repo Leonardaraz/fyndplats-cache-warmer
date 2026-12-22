@@ -272,6 +272,34 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     ],
   },
 
+  dieselvarmare: {
+    intro: [
+      "En dieselvärmare ger torr och jämn värme där det saknas element: i garaget, husbilen, husvagnen, skåpbilen eller båten. Här samlar vi portabla värmare med inbyggd tank, värmare med separat tank för fast montering, och tillbehör som avgasrör, luftkanaler och kontrollpaneler.",
+      "Portabel eller fast? En allt-i-ett har tank, fläkt och panel i samma låda med handtag, så den kan du flytta mellan garaget och bilen. En värmare med separat tank byggs in och passar den som ska ha värmen på samma ställe. Titta också på spänningen: personbilar och husbilar har normalt 12 volt, medan lastbilar ofta har 24.",
+      "Värmen kommer ur bränslet, så jämför förbrukningen på full effekt i beskrivningen. Liter per timme gånger nio ger ungefär effekten i kilowatt. Ett litet utrymme med isolering behöver mycket mindre än ett kallt garage.",
+      "Avgaserna ska alltid ut i det fria. De innehåller kolmonoxid, som varken syns eller luktar. Kör aldrig värmaren inne i ett stängt garage utan att avgasröret går ut, håll den borta från bensinångor och ha en egen kolmonoxidvarnare där någon sover. Låt en kunnig person montera en fast installation.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Hur mycket diesel drar en dieselvärmare på en natt?",
+        a: "Ta förbrukningen i beskrivningen gånger antalet timmar. Drar värmaren 0,3 liter i timmen blir det 3 liter på tio timmar. På låg effekt går det åt mindre.",
+      },
+      {
+        q: "Kan man använda en dieselvärmare i garaget?",
+        a: "Ja, om avgasröret leds ut i det fria och det inte finns bensinångor i rummet. Ställ värmaren stadigt på ett underlag som inte brinner, håll fritt framför varmluften och lämna den inte utan tillsyn. Fråga gärna ditt försäkringsbolag vad som gäller hos dem.",
+      },
+      {
+        q: "Går en dieselvärmare på 230 volt?",
+        a: "Värmaren går på 12 eller 24 volt. I garaget behövs därför en nätadapter eller ett bilbatteri. Läs i beskrivningen om en adapter följer med. Köper du en separat ska den klara startströmmen, eftersom glödstiftet drar mest när värmaren tänds.",
+      },
+      {
+        q: "Hur mycket ström drar den ur batteriet?",
+        a: "Mest vid start, när glödstiftet värms. Sedan går det åt ström till fläkten och bränslepumpen. Ska värmaren gå hela natten är ett fritidsbatteri bättre än startbatteriet. Stäng alltid av på panelen och låt värmaren kyla ner sig själv innan du bryter strömmen.",
+      },
+    ],
+  },
+
   fotbollsmal: {
     intro: [
       "Med ett eget fotbollsmål blir sparkandet i trädgården en match på riktigt. Här finns mål med nät i olika storlekar: popup-mål som viks ihop och bärs i en väska, hopfällbara minimål, mål i stål, metall och plast för gräsmattan, och mål med barriärnät som stoppar skotten som går utanför.",
@@ -3188,7 +3216,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
   "bil-garage": {
     intro: [
       "Bil & Garage samlar det som hör bilen, släpet, husvagnen och motorcykeln till, och det som laddar elbilen. Här finns Bil & släp och Elbilsladdning & solenergi.",
-      "Under Bil & släp finns garagedomkrafter, en luftdomkraft och bilramper för service hemma, och pallbockar att ställa bilen på. För lasten på taket finns takräcke, takkorgar och takväska, och med handvinscharna drar du upp båten på trailern. För motorcykeln finns lyftar och stöd för fram- och bakhjulet. Där finns också dieselvärmare som värmer kupén utan att motorn går, spännband, lastramper, starthjälp och stödben och överdrag till husvagnen.",
+      "Under Bil & släp finns garagedomkrafter, en luftdomkraft och bilramper för service hemma, och pallbockar att ställa bilen på. För lasten på taket finns takräcke, takkorgar och takväska, och med handvinscharna drar du upp båten på trailern. För motorcykeln finns lyftar och stöd för fram- och bakhjulet. Där finns också spännband, lastramper, starthjälp och stödben och överdrag till husvagnen. Dieselvärmarna, som värmer kupén eller garaget utan att motorn går, har en egen sida: Dieselvärmare.",
       "Elbilsladdning & solenergi har portabla laddare som ansluts till ett jordat vägguttag och en laddkabel med Typ 2 i båda ändar för laddbox och laddstolpe. Där finns också en stel solpanel för 12V-batterier i husbil, båt och fritidshus, en hopfällbar solpanel som laddar mobilen via USB och en hybridväxelriktare för ett eget elsystem.",
       "Kontrollera vad bilen och taket tål innan du lastar, och ställ alltid bilen på pallbockar eller ramper innan du lägger dig under den. Maxlast, mått och effekt står i varje produktbeskrivning.",
       "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",

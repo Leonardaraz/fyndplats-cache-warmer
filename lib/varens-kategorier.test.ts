@@ -1,8 +1,8 @@
 // Run: node --test --experimental-strip-types 'lib/**/*.test.ts'
 //
 // Vårens kategorier (runda S17, 2026-12-22): egna sidor för klaffbord,
-// fotbollsmål och rutschkanor, som folk söker på men som bara fanns som varor
-// inne i en större kategori.
+// fotbollsmål, rutschkanor och dieselvärmare, som folk söker på men som bara
+// fanns som varor inne i en större kategori.
 //
 // En ny sökordskategori behöver en rad på åtta ställen. Den som glöms syns inte
 // som ett fel: sidan får mallens titel, varan tappar sin Google-kategori i
@@ -33,6 +33,10 @@ const NYA: Record<string, Ny> = {
   "rutschkanor": {
     namn: "Rutschkanor", avdelning: "Barn & Familj", rubrik: "Barnrum & utelek", ord: /rutschkana/i,
     google: 2867, nod: "Toys & Games > Outdoor Play Equipment > Slides",
+  },
+  "dieselvarmare": {
+    namn: "Dieselvärmare", avdelning: "Bil & Garage", rubrik: "Släp & husbil", ord: /dieselvärmare/i,
+    google: 2805, nod: "Vehicles & Parts > Vehicle Parts & Accessories > Motor Vehicle Parts > Motor Vehicle Climate Control",
   },
 };
 

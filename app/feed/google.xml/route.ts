@@ -225,6 +225,7 @@ const GOOGLE_CATEGORY_BY_SLUG: Record<string, number> = {
   klaffbord: 4355,                  // Furniture > Tables > Kitchen & Dining Room Tables
   fotbollsmal: 1113,                // Sporting Goods > Athletics > Soccer > Soccer Goals
   rutschkanor: 2867,                // Toys & Games > Outdoor Play Equipment > Slides
+  dieselvarmare: 2805,              // Vehicles & Parts > Vehicle Parts & Accessories > Motor Vehicle Parts > Motor Vehicle Climate Control
   "skarmtak-entretak": 499907,      // … > Lawn & Garden > Outdoor Living > Awnings
   gnistskydd: 2365,                 // … > Fireplace & Wood Stove Accessories > Fireplace Screens
   elementskydd: 7110,               // … > Household Appliance Accessories > Heating Radiator Accessories
