@@ -1,0 +1,39 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "1d866b1d": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "1ff247a5": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "35168226": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "4b4e452e": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Lämplig för 5T-fordon: Utformad för att lyfta enstaka däck på 5T-fordon. Hydrauliskt lyftområde: 155–445 mm, lämplig för bilar, SUV:ar och fordon med varierande markfrigång. Obs: Domkraften måste användas på en plan yta och placeras vertikalt i förhållande till fordonet."
+ },
+ "8d22ca1f": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Robust ramtyp: 90S, B34-ram, 24 mm kilaxel, axellängd: 50 mm, kilspårsstorlek: 8 mm. | Artikelmodellnummer : ML90S-2-1.1kW-B34 | Ramstorlek : 90S, B34"
+ },
+ "bc0ca23e": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "c7d37b7c": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Artikelmodellnummer : D100-3.0S2B-S"
+ },
+ "e52be332": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Artikelmodellnummer : TY-B17-1A"
+ }
+}
