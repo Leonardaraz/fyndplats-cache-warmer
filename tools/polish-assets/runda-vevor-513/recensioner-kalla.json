@@ -101,8 +101,15 @@
     "dolda": 3,
     "kundVantar": 0,
     "annanArtikel": 0,
-    "okandArtikel": 2,
+    "okandArtikel": 1,
     "attBesluta": [
+      {
+        "id": "gen-x4ffai",
+        "betyg": 5,
+        "datum": "2025-11-10",
+        "foton": 0,
+        "text": "Banda funcționează foarte bine. Ușurează mult munca. recomandam!"
+      },
       {
         "id": "gen-so3h0x",
         "betyg": 4,
