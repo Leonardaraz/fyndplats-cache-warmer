@@ -1,0 +1,105 @@
+{
+  "d1f133e9": {
+    "productId": "d1f133e9-ceaa-402a-941b-67c0384a60a8",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "5d285fe8": {
+    "productId": "5d285fe8-0d9c-41fa-abd6-2b31703b7290",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1aevygi",
+        "betyg": 5,
+        "datum": "2025-11-17",
+        "foton": 0,
+        "text": "This jewellery casting machine has impressed me with its solid construction and ease of use. It meets European quality expectations and feels like a product designed with real attention to detail."
+      },
+      {
+        "id": "gen-105hody",
+        "betyg": 5,
+        "datum": "2025-08-08",
+        "foton": 0,
+        "text": "Todo perfecto, el embalaje de primera, servicio de mensajería genial, recomiendo está página ya e comprado varias máquinas y muy contento,buena calidad Muchas gracias."
+      }
+    ]
+  },
+  "1ddaf509": {
+    "productId": "1ddaf509-01e6-423a-86c2-d3111f616a59",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "8bc30e4f": {
+    "productId": "8bc30e4f-3332-4011-8f56-bbf52b46db47",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-ax5hez",
+        "betyg": 5,
+        "datum": "2026-09-18",
+        "foton": 0,
+        "text": "As Described, fast delivery and good quality. Perfect for the job I haven't used them yet though"
+      }
+    ]
+  },
+  "e158d56e": {
+    "productId": "e158d56e-c464-4fd4-8c66-5e63077e790e",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "6137a62b": {
+    "productId": "6137a62b-64ef-4d4b-9697-a93dec243f22",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-mku9vj",
+        "betyg": 5,
+        "datum": "2026-09-08",
+        "foton": 2,
+        "text": "Habe diese Laufkatze im April 2026 erworben und bin sehr zufrieden damit. Wollte eigentlich eine elektrische Laufkatze für mein Projekt, doch leider gibt es keinen Anbieter, welcher eine Laufkatze für eine max. Stegbreite des Trägers von max. 65 mm anbietet. Nach langer Suche bin ich bei VEVOR fündig geworden. Das Teil passt wie gemacht zu meinem Träger. Die Montage ist absolut unkompliziert und geht einem schnell von der Hand. Kann diesen Artikel wärmstens empfehlen."
+      }
+    ]
+  },
+  "b62a526e": {
+    "productId": "b62a526e-217a-4571-919b-3ebfade2dae3",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "1709e206": {
+    "productId": "1709e206-1ff9-4369-9a4b-03b4fe080c33",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  }
+}
