@@ -1,0 +1,313 @@
+{
+ "runda": "runda-vevor-550",
+ "produkter": [
+  {
+   "kort": "840ff87d",
+   "pid": "840ff87d-d759-4f70-8361-5e4810569058",
+   "namn": "Tryckspruta 14 liter i rostfritt stål med två slangar",
+   "slug": "tryckspruta-14-liter-rostfri",
+   "html": "<p>Tryckspruta på 14 liter med tank i rostfritt stål och två slangar. För byggarbetet, trädgården och växthuset.</p>\n\n<h2>Tank som håller</h2>\n<p>Tanken är av 304 rostfritt stål med en 10 cm bred öppning, så den är lätt att fylla och göra ren.</p>\n\n<h2>Lång räckvidd</h2>\n<p>Slangar på 1,2 m och 3 m och ett sprutrör på 520 mm gör att du når längre med färre förflyttningar.</p>\n\n<h2>Skönt grepp</h2>\n<p>Pistolhandtaget har lås och skonar armen vid längre arbeten. Sprutröret har en egen hållare på tanken.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Tank på 14 liter</p></li>\n<li><p>304 rostfritt stål</p></li>\n<li><p>Två mässingsmunstycken</p></li>\n<li><p>Slangar på 1,2 och 3 m</p></li>\n<li><p>Sprutrör på 520 mm</p></li>\n<li><p>Tätningar av fluorgummi</p></li>\n<li><p>Arbetstryck 25 till 60 PSI</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Volym:</span> cirka 14 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> 304 rostfritt stål</p></li>\n<li><p><span style=\"font-weight: 700\">Arbetstryck:</span> 25 till 60 PSI</p></li>\n<li><p><span style=\"font-weight: 700\">Slangar:</span> 1,2 m och 3 m</p></li>\n<li><p><span style=\"font-weight: 700\">Sprutrör:</span> 520 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 240 x 210 x 680 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 5,9 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Skölj tank, slang och munstycke direkt efter användning och låt sprutan torka med locket av.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur mycket rymmer den?</span></p>\n<p>Cirka 14 liter.</p>\n<p><span style=\"font-weight: 700\">Vad kan man spruta?</span></p>\n<p>Den är gjord för byggarbeten och för trädgårdsarbete, till exempel ogräsbekämpning.</p>\n<p><span style=\"font-weight: 700\">Hur långa är slangarna?</span></p>\n<p>En på 1,2 m och en förstärkt på 3 m.</p>\n<p><span style=\"font-weight: 700\">Följer det med munstycken?</span></p>\n<p>Ja, två i mässing.</p>\n<p><span style=\"font-weight: 700\">Hur byggs trycket upp?</span></p>\n<p>Med handpumpen i locket.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>5,9 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar sprutan med slang och handtag, tillbehören och sprutning i en fruktodling.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Bär handskar, skyddsglasögon och andningsskydd efter det medel du sprutar och följ medlets säkerhetsdatablad. Släpp ut trycket innan du öppnar locket.</li>\n</ul>",
+   "seoTitel": "Tryckspruta 14 liter i rostfritt stål | Fyndplats",
+   "seoBesk": "Tryckspruta på 14 liter med tank i rostfritt stål, två mässingsmunstycken och slangar på 1,2 och 3 m. För bygg och trädgård.",
+   "media": [
+    {
+     "id": "b379ce_0919acc7da954c1ea0ea5c7fc8986731~mv2.jpg",
+     "altText": "Orange tryckspruta med svart slang och pistolhandtag"
+    },
+    {
+     "id": "b379ce_8670576f60e7458fbe1dd97bf9482e90~mv2.jpg",
+     "altText": "En person i skyddsdräkt sprutar i en fruktodling"
+    },
+    {
+     "id": "b379ce_d9cc6c343c664b918319785fc41aff4d~mv2.jpg",
+     "altText": "Sprutan med extra slang, packningar och verktyg"
+    },
+    {
+     "id": "b379ce_4714915ed4744c9fabadba66e8e81473~mv2.jpg",
+     "altText": "Sprutan med sprutröret höjt"
+    },
+    {
+     "id": "b379ce_98b5af64dbe842099e5170367e396a9f~mv2.jpg",
+     "altText": "Sprutan sedd framifrån med handtaget vid sidan"
+    },
+    {
+     "id": "b379ce_88c3afc137e94c4ca0069a3e2c9040db~mv2.jpg",
+     "altText": "Sprutan sedd från sidan med sprutröret i hållaren"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Byggmaterial & byggverktyg"
+   ],
+   "sku": "FP-tryckspruta-rostfri-liten",
+   "variantId": "cdb1dfde-036c-4b7a-bb36-33884d76a673",
+   "textHash": "69209839de2a29a3",
+   "textTecken": 2492
+  },
+  {
+   "kort": "999e9326",
+   "pid": "999e9326-5d41-478d-bdf3-a140ad86590a",
+   "namn": "LiFePO4-laddare 36 V 18 A med Anderson-kontakt",
+   "slug": "lifepo4-laddare-36-v-18-a",
+   "html": "<p>Batteriladdare för 36 V LiFePO4-batterier med 43,8 V och 18 A. För husbilen, båten, golfbilen och solcellsanläggningen.</p>\n\n<h2>Laddar snabbt</h2>\n<p>Med 18 A tar ett batteri på 100 Ah cirka 5 timmar att ladda helt.</p>\n\n<h2>Väcker urladdade batterier</h2>\n<p>Funktionen för 0 V kan väcka ett batteri vars skyddskrets har stängt av det.</p>\n\n<h2>Laddar i 4 steg</h2>\n<p>Förladdning, konstant ström, konstant spänning och underhåll, med lysdioder som visar läget och en fläkt som kyler.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>För 36 V LiFePO4</p></li>\n<li><p>Utspänning 43,8 V</p></li>\n<li><p>Laddström 18 A</p></li>\n<li><p>Ingång 220 till 240 V</p></li>\n<li><p>Anderson-kontakt</p></li>\n<li><p>Lysdioder visar status</p></li>\n<li><p>Fläktkylning</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Batterityp:</span> LiFePO4, 36 V (38,4 V)</p></li>\n<li><p><span style=\"font-weight: 700\">Laddspänning:</span> 43,8 V DC</p></li>\n<li><p><span style=\"font-weight: 700\">Laddström:</span> 18 A</p></li>\n<li><p><span style=\"font-weight: 700\">Ingång:</span> 220 till 240 V, 50 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Uteffekt:</span> max 777,6 W</p></li>\n<li><p><span style=\"font-weight: 700\">Kabel:</span> Anderson till M8, 0,4 m</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> aluminiumlegering</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Håll ventilationsöppningarna rena från damm och förvara laddaren torrt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka batterier passar?</span></p>\n<p>LiFePO4-batterier på 36 V, alltså 38,4 V nominellt. Blybatterier passar med en annan laddare.</p>\n<p><span style=\"font-weight: 700\">Hur lång tid tar det?</span></p>\n<p>Cirka 5 timmar för ett batteri på 100 Ah.</p>\n<p><span style=\"font-weight: 700\">Vilken kabel följer med?</span></p>\n<p>En adapterkabel på 0,4 m med Anderson-kontakt och M8-anslutningar.</p>\n<p><span style=\"font-weight: 700\">Vilket uttag används?</span></p>\n<p>220 till 240 V, 50 Hz.</p>\n<p><span style=\"font-weight: 700\">Vilka skydd har den?</span></p>\n<p>Skydd mot överhettning, omvänd polaritet, kortslutning och överspänning.</p>\n<p><span style=\"font-weight: 700\">Har den ett handtag?</span></p>\n<p>Ja, ett bärhandtag på ovansidan.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar laddaren från flera håll och adapterkabeln.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Ladda endast LiFePO4-batterier på 36 V. Placera laddaren på ett obrännbart underlag i ett ventilerat utrymme, borta från fukt och öppen eld.</li>\n</ul>",
+   "seoTitel": "LiFePO4-laddare 36 V 18 A | Fyndplats",
+   "seoBesk": "Batteriladdare för 36 V LiFePO4 med 43,8 V och 18 A, 0 V-aktivering, Anderson-kontakt och fläktkylning.",
+   "media": [
+    {
+     "id": "b379ce_be20650840aa4f55930b81ea35fd43cf~mv2.jpg",
+     "altText": "Svart batteriladdare med bärhandtag sedd framifrån"
+    },
+    {
+     "id": "b379ce_92f5f4e223d54b169fdf0a58f7d50784~mv2.jpg",
+     "altText": "Laddaren med adapterkabel och kontakter"
+    },
+    {
+     "id": "b379ce_bdc9022d4ad248988c81ef29f78cfbc3~mv2.jpg",
+     "altText": "Laddaren sedd snett med kylfläkten"
+    },
+    {
+     "id": "b379ce_9f27d484d1f64aa6b3381df7b228b9f7~mv2.jpg",
+     "altText": "Laddarens kortsida med strömbrytare och nätkontakt"
+    },
+    {
+     "id": "b379ce_0798a8d9decc45bb9bf4233e02fc761d~mv2.jpg",
+     "altText": "Laddaren sedd snett framifrån"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Biltillbehör"
+   ],
+   "sku": "FP-lifepo4-laddare-hog",
+   "variantId": "18cecc05-d5e2-4a0f-a97e-00f5e040ad05",
+   "textHash": "012e9fc9ae9f0d81",
+   "textTecken": 2561
+  },
+  {
+   "kort": "dd02bf0c",
+   "pid": "dd02bf0c-42e8-4cdf-b4a3-b10f75210ab5",
+   "namn": "Elektrisk domkraft 5 ton med batteri och fjärrkontroll",
+   "slug": "elektrisk-domkraft-5-ton-batteri",
+   "html": "<p>Elektrisk domkraft på 5 ton för bilens 12 V, med eget batteri och fjärrkontroll. För punktering och hjulbyte på vägen och i garaget.</p>\n\n<h2>Lyfter med knapptryck</h2>\n<p>Domkraften lyfter från 155 till 450 mm och styrs med den trådlösa fjärrkontrollen.</p>\n\n<h2>Eget batteri</h2>\n<p>Batteriet på 3600 mAh räcker till minst 8 lyft per laddning. Den går också att koppla till bilens uttag med en kabel på 4 m.</p>\n\n<h2>Allt i en väska</h2>\n<p>Verktygsväskan har en varningstriangel, och i satsen finns en nödhammare. Domkraften har LED-lampa för arbete i mörker.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Lyfter upp till 5 ton</p></li>\n<li><p>Lyfthöjd 155 till 450 mm</p></li>\n<li><p>Batteri på 3600 mAh</p></li>\n<li><p>Trådlös fjärrkontroll</p></li>\n<li><p>12 V från bilens uttag</p></li>\n<li><p>LED-lampa</p></li>\n<li><p>Väska och nödhammare</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Lyftkapacitet:</span> 5 ton</p></li>\n<li><p><span style=\"font-weight: 700\">Lyftområde:</span> 155 till 450 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Batteri:</span> 3600 mAh</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 12 V</p></li>\n<li><p><span style=\"font-weight: 700\">Kabel:</span> 4 m</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 210 x 150 x 155 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 6,3 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av domkraften efter användning och ladda batteriet regelbundet så att den är redo.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka bilar passar den?</span></p>\n<p>Personbilar, SUV, pickup och MPV inom lyftförmågan och lyfthöjden.</p>\n<p><span style=\"font-weight: 700\">Hur många lyft klarar batteriet?</span></p>\n<p>Minst 8 lyft per laddning.</p>\n<p><span style=\"font-weight: 700\">Fungerar den om bilbatteriet är slut?</span></p>\n<p>Ja, den har ett eget batteri.</p>\n<p><span style=\"font-weight: 700\">Hur högt lyfter den?</span></p>\n<p>Upp till 450 mm.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>6,3 kg.</p>\n<p><span style=\"font-weight: 700\">Kan trycket släppas för hand?</span></p>\n<p>Ja, det finns en tryckavlastningsventil.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar domkraften med utskjuten och indragen lyftpelare och med manöverpanelen.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Ställ domkraften på plant och fast underlag, dra åt handbromsen och blockera hjulen. Lyft vid bilens domkraftsfäste och ställ bilen på pallbockar före allt arbete under den.</li>\n</ul>",
+   "seoTitel": "Domkraft 5 ton med batteri och fjärr | Fyndplats",
+   "seoBesk": "Elektrisk domkraft på 5 ton för 12 V med eget batteri, fjärrkontroll och LED-lampa. Lyfter 155 till 450 mm.",
+   "media": [
+    {
+     "id": "b379ce_6360d9b0593a4c4eb4d3b876ec9f4c05~mv2.jpg",
+     "altText": "Orange elektrisk domkraft med utskjuten lyftpelare"
+    },
+    {
+     "id": "b379ce_ad4a8a746f2040b599d649128f27e895~mv2.jpg",
+     "altText": "Domkraften sedd uppifrån med manöverpanel och lampa"
+    },
+    {
+     "id": "b379ce_b66478a3f99d4556881290b008299bbd~mv2.jpg",
+     "altText": "Domkraftens baksida med utskjuten pelare"
+    },
+    {
+     "id": "b379ce_f455c2d3c56642d590d20efd7e94613e~mv2.jpg",
+     "altText": "Domkraften med indragen lyftpelare"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Domkrafter & billyftar"
+   ],
+   "sku": "FP-domkraft-batteri-fem-ton",
+   "variantId": "f4841d82-6637-44a1-9e28-fa42c3dc7b45",
+   "textHash": "098e118fe34069ce",
+   "textTecken": 2563
+  },
+  {
+   "kort": "f7d96407",
+   "pid": "f7d96407-ab75-477b-96f1-f027f51ff323",
+   "namn": "Hundlucka med aluminiumram, magnetklaff och lås, storlek L",
+   "slug": "hundlucka-aluminiumram-las",
+   "html": "<p>Hundlucka med ram i aluminium och klaff i frostad PVC, med lås. För dörrar som är 27 till 50,8 mm tjocka.</p>\n\n<h2>Släpper in djuret</h2>\n<p>Klaffen mäter 260,4 x 412,8 mm och stängs tyst med magnet.</p>\n\n<h2>Står emot väder</h2>\n<p>Ramen av aluminiumlegering och PVC-klaffen håller vind, regn och kyla ute.</p>\n\n<h2>Går att stänga</h2>\n<p>En skiva med lås stänger öppningen när du vill hålla djuret inne eller andra djur ute.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Ram 337 x 509 mm</p></li>\n<li><p>Klaff 260,4 x 412,8 mm</p></li>\n<li><p>Dörrtjocklek 27 till 50,8 mm</p></li>\n<li><p>Magnetisk stängning</p></li>\n<li><p>Låsbar skiva</p></li>\n<li><p>Aluminiumram</p></li>\n<li><p>Monteringsdelar följer med</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Ramstorlek:</span> 337 x 509 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Klaffstorlek:</span> 260,4 x 412,8 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Dörrtjocklek:</span> 27 till 50,8 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Ramens material:</span> aluminiumlegering</p></li>\n<li><p><span style=\"font-weight: 700\">Klaffens material:</span> PVC</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> vit ram, brun klaff</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 2,9 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av klaff och ram med en fuktig trasa och håll magnetlisten ren.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka djur passar den?</span></p>\n<p>Hund och katt som ryms i öppningen. Mät djurets bredd och mankhöjd före köp.</p>\n<p><span style=\"font-weight: 700\">Hur tjock får dörren vara?</span></p>\n<p>27 till 50,8 mm.</p>\n<p><span style=\"font-weight: 700\">Går den att låsa?</span></p>\n<p>Ja, med den medföljande skivan.</p>\n<p><span style=\"font-weight: 700\">Följer skruvar med?</span></p>\n<p>Ja, monteringsdelar och en anvisning.</p>\n<p><span style=\"font-weight: 700\">Hur stor är klaffen?</span></p>\n<p>260,4 x 412,8 mm.</p>\n<p><span style=\"font-weight: 700\">Passar den ytterdörrar?</span></p>\n<p>Ja, både inner- och ytterdörrar inom måttet för tjocklek.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar luckan öppen och stängd, skivan och en hund som går igenom.</p>",
+   "seoTitel": "Hundlucka med aluminiumram och lås | Fyndplats",
+   "seoBesk": "Hundlucka i aluminium med PVC-klaff, magnetisk stängning och låsbar skiva. För dörrar på 27 till 50,8 mm.",
+   "media": [
+    {
+     "id": "b379ce_bd9e2750daae430a9b3e040076cd30e9~mv2.jpg",
+     "altText": "Hundlucka med klaff och skiva som dras ur ramen"
+    },
+    {
+     "id": "b379ce_e80011c143fd4d95bf8a5c4a0cf6cefd~mv2.jpg",
+     "altText": "En hund går ut genom luckan"
+    },
+    {
+     "id": "b379ce_4c2728bd71884c499ac40973e6ad53d6~mv2.jpg",
+     "altText": "Luckan med brun klaff och lös skiva bredvid"
+    },
+    {
+     "id": "b379ce_bccc30886edb40e4822adfdc57b203fe~mv2.jpg",
+     "altText": "Skivan monterad i ramen sedd snett"
+    },
+    {
+     "id": "b379ce_1863e98ae02240f8b160c91d7fcfedbc~mv2.jpg",
+     "altText": "Hundluckan sedd framifrån med tassmönster"
+    },
+    {
+     "id": "b379ce_76780b1f04334616a4838d55bbcc010b~mv2.jpg",
+     "altText": "Luckan med skivan halvvägs nedskjuten"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Dörrar & dörrbeslag"
+   ],
+   "sku": "FP-hundlucka-aluminium-l",
+   "variantId": "bced8bcd-c136-48eb-bf00-a510f8319ce4",
+   "textHash": "15a7c51be0987d74",
+   "textTecken": 2246
+  },
+  {
+   "kort": "0622d1ea",
+   "pid": "0622d1ea-685c-412e-b277-97c33bba55f6",
+   "namn": "Hålslagningssats med 6 stansar 22,5 till 61,5 mm i väska",
+   "slug": "halslagningssats-6-stansar",
+   "html": "<p>Hålslagningssats med 6 stansar från 22,5 till 61,5 mm, spärrnyckel, stegborr och väska. För rör, elskåp och plåtarbeten.</p>\n\n<h2>Sex hålstorlekar</h2>\n<p>Stansarna täcker 22,5 till 61,5 mm och har skalmarkeringar i tum och mm för exakt placering.</p>\n\n<h2>Drivs för hand</h2>\n<p>Spärrnyckeln går framåt och bakåt och har ett halkfritt grepp. Den smala formen når trånga lägen.</p>\n\n<h2>Gjord av 40Cr-stål</h2>\n<p>Stansarna klarar lågkolstål upp till 1/8 tum, rostfritt upp till 1/16 tum, aluminium, glasfiber och plast.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>6 stansar</p></li>\n<li><p>Hål 22,5 till 61,5 mm</p></li>\n<li><p>Spärrnyckel</p></li>\n<li><p>Stegborr följer med</p></li>\n<li><p>40Cr-stål</p></li>\n<li><p>Skalor i tum och mm</p></li>\n<li><p>Förvaringsväska</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Antal stansar:</span> 6</p></li>\n<li><p><span style=\"font-weight: 700\">Hålstorlek:</span> 22,5 till 61,5 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> 40Cr-stål</p></li>\n<li><p><span style=\"font-weight: 700\">Plåt:</span> 1/8 tum lågkolstål, 1/16 tum rostfritt</p></li>\n<li><p><span style=\"font-weight: 700\">Mått väska:</span> 280 x 65 x 255 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 4,2 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Borsta bort spån efter användning, olja in gängorna lätt och förvara delarna i väskan.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vad finns i satsen?</span></p>\n<p>Stansar, dragskruvar, spärrnyckel, hylsa, stegborr och väska.</p>\n<p><span style=\"font-weight: 700\">Hur gör man hålet?</span></p>\n<p>Borra ett styrhål med stegborren, sätt i dragskruven och dra stansen genom plåten med spärrnyckeln.</p>\n<p><span style=\"font-weight: 700\">Vilka material går det i?</span></p>\n<p>Lågkolstål, rostfritt stål, aluminium, glasfiber och plast.</p>\n<p><span style=\"font-weight: 700\">Hur tjockt stål klarar den?</span></p>\n<p>Upp till 1/8 tum lågkolstål och 1/16 tum rostfritt.</p>\n<p><span style=\"font-weight: 700\">Går stansningen för hand?</span></p>\n<p>Ja, med spärrnyckeln. En borrmaskin används för styrhålet.</p>\n<p><span style=\"font-weight: 700\">Vad väger satsen?</span></p>\n<p>4,2 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar väskan, stansarna, stegborren och spärrnyckeln.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Bär skyddsglasögon och handskar. Kontrollera att spänningen är bruten och att det är fritt från ledningar bakom plåten innan du borrar.</li>\n</ul>",
+   "seoTitel": "Hålslagningssats 22,5 till 61,5 mm | Fyndplats",
+   "seoBesk": "Sats med 6 stansar, spärrnyckel, stegborr och väska. Gör hål på 22,5 till 61,5 mm i plåt, aluminium och plast.",
+   "media": [
+    {
+     "id": "b379ce_a3b1efed580847b9b92f3869562bec9d~mv2.jpg",
+     "altText": "Väska, stansar, stegborr och spärrnyckel uppradade"
+    },
+    {
+     "id": "b379ce_27d6acefa6a240a0956458d1e7ea32b5~mv2.jpg",
+     "altText": "Delarna i satsen framför väskan"
+    },
+    {
+     "id": "b379ce_b49324f2efaa4cc59066eb38da1869ff~mv2.jpg",
+     "altText": "Öppen väska med verktygen på plats"
+    },
+    {
+     "id": "b379ce_bbf8b66028c447eb951a1cbaf74a6aaa~mv2.jpg",
+     "altText": "Stansarna i storleksordning under väskan"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Verktygstillbehör"
+   ],
+   "sku": "FP-halstanssats-manuell",
+   "variantId": "c99708cc-2940-4681-a596-ddce69915f9c",
+   "textHash": "5f200f288c0cca84",
+   "textTecken": 2521
+  },
+  {
+   "kort": "21fd53d8",
+   "pid": "21fd53d8-f4c4-4941-87c9-2248913ff1a7",
+   "namn": "Ogräsvält för sjö och damm med 3,66 m handtag",
+   "slug": "ograsvalt-sjo-damm-3-66-m",
+   "html": "<p>Ogräsvält med 3,66 m handtag som drar upp vattenväxter och rör om slam i sjön eller dammen, från stranden eller bryggan.</p>\n\n<h2>Tar med rötterna</h2>\n<p>Valsen har 9 rader med krokiga tänder som får med sig växterna och rör upp bottengyttjan.</p>\n\n<h2>Når långt ut</h2>\n<p>Aluminiumhandtaget är delat i 3 delar och blir 3,66 m långt, så att du når långt från land.</p>\n\n<h2>Snabb montering</h2>\n<p>Tandraderna sitter redan på valsen. Nycklar följer med och monteringen tar cirka 15 minuter.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Handtag på 3,66 m</p></li>\n<li><p>9 tandrader</p></li>\n<li><p>Aluminiumhandtag i 3 delar</p></li>\n<li><p>Rengöringskrok följer med</p></li>\n<li><p>Monteringsnycklar</p></li>\n<li><p>Vikt 9,2 kg</p></li>\n<li><p>Vals av PVC och stål</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Handtagslängd:</span> 3,66 m</p></li>\n<li><p><span style=\"font-weight: 700\">Tandrader:</span> 9</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> PVC, aluminium och Q235-stål</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 3800 x 681 x 286 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 9,2 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Ta bort växtrester med kroken efter användning, skölj i rent vatten och låt välten torka.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Var kan den användas?</span></p>\n<p>I sjöar, dammar, laguner och vattendrag.</p>\n<p><span style=\"font-weight: 700\">Hur långt når man?</span></p>\n<p>Handtaget är 3,66 m.</p>\n<p><span style=\"font-weight: 700\">Hur lång tid tar monteringen?</span></p>\n<p>Cirka 15 minuter.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>9,2 kg.</p>\n<p><span style=\"font-weight: 700\">Går handtaget att ta isär?</span></p>\n<p>Ja, i 3 delar.</p>\n<p><span style=\"font-weight: 700\">Vad följer med?</span></p>\n<p>Vals, handtag, rengöringskrok och nycklar.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar välten, delarna, montering med nycklar och arbete i vattnet.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Stå stadigt, använd flytväst vid arbete från brygga eller båt och bär handskar, eftersom tänderna är vassa. Kontrollera vilka regler som gäller för rensning i ditt vatten.</li>\n</ul>",
+   "seoTitel": "Ogräsvält för sjö och damm 3,66 m | Fyndplats",
+   "seoBesk": "Rensa vattenväxter från land. Ogräsvält med 9 tandrader, aluminiumhandtag på 3,66 m och rengöringskrok.",
+   "media": [
+    {
+     "id": "b379ce_29cd32ea98e84f7b9c21d000dffc5b08~mv2.jpg",
+     "altText": "Ogräsvält med vals och långt orange handtag"
+    },
+    {
+     "id": "b379ce_cc67bfbe9fab4b0b96835561ba788518~mv2.jpg",
+     "altText": "En person drar välten genom vattenväxter"
+    },
+    {
+     "id": "b379ce_29310f7f92fc4d1987896283855d7808~mv2.jpg",
+     "altText": "Valsen med nycklar och rengöringskrok"
+    },
+    {
+     "id": "b379ce_9fa352e8ca034cf38b9afb86806c8c14~mv2.jpg",
+     "altText": "Välten sedd snett från sidan"
+    },
+    {
+     "id": "b379ce_3c9712f7c15649d9824519db42afdc57~mv2.jpg",
+     "altText": "Valsen sedd framifrån"
+    },
+    {
+     "id": "b379ce_871db4057b664b9f96c29c66a70acfc9~mv2.jpg",
+     "altText": "Händer med handskar skruvar fast valsen"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Trädgårdsskötsel & Bevattning"
+   ],
+   "sku": "FP-sjorensare-valt",
+   "variantId": "4a28029b-8715-4560-a1d9-d81be7c045b4",
+   "textHash": "ffb040a9c256579a",
+   "textTecken": 2271
+  },
+  {
+   "kort": "797c369d",
+   "pid": "797c369d-9727-43e5-ba5d-4426dee50dd3",
+   "namn": "Självnivellerande punktlaser med 5 gröna punkter, 40 m",
+   "slug": "punktlaser-gron-5-punkter-40-m",
+   "html": "<p>Självnivellerande laser med 5 gröna punkter och upp till 40 m räckvidd, för att märka ut hål, rördragning, dörrar och fönster.</p>\n\n<h2>Fem referenspunkter</h2>\n<p>Punkterna visar lod och våg i flera riktningar, med en noggrannhet inom 3 mm vid 10 m.</p>\n\n<h2>Nivellerar själv</h2>\n<p>Lasern rätar upp sig inom 3 sekunder och blinkar när den lutar mer än 3 grader. Det finns också ett manuellt läge.</p>\n\n<h2>Tål byggplatsen</h2>\n<p>Höljet har kapslingsklass IP54 mot damm och vattenstänk. Ett magnetiskt fäste och ett hårt fodral följer med.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>5 gröna punkter</p></li>\n<li><p>Räckvidd upp till 40 m</p></li>\n<li><p>Noggrannhet 3 mm på 10 m</p></li>\n<li><p>Självnivellering</p></li>\n<li><p>IP54</p></li>\n<li><p>Magnetiskt fäste</p></li>\n<li><p>Hårt fodral</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Antal punkter:</span> 5</p></li>\n<li><p><span style=\"font-weight: 700\">Räckvidd:</span> 40 m</p></li>\n<li><p><span style=\"font-weight: 700\">Laser:</span> grön, 515 nm</p></li>\n<li><p><span style=\"font-weight: 700\">Laserklass:</span> klass II, under 1 mW</p></li>\n<li><p><span style=\"font-weight: 700\">Noggrannhet:</span> 3 mm vid 10 m</p></li>\n<li><p><span style=\"font-weight: 700\">Drifttid:</span> upp till 5 timmar</p></li>\n<li><p><span style=\"font-weight: 700\">Gänga:</span> 1/4 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 0,45 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka linserna med en mjuk trasa, stäng av lasern före transport och ta ur batterierna vid längre förvaring.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur långt når den?</span></p>\n<p>Upp till 40 m.</p>\n<p><span style=\"font-weight: 700\">Vilka batterier används?</span></p>\n<p>AA-batterier, med upp till 5 timmars drifttid.</p>\n<p><span style=\"font-weight: 700\">Går den att sätta på stativ?</span></p>\n<p>Ja, den har gänga på 1/4 tum.</p>\n<p><span style=\"font-weight: 700\">Vad händer om den står snett?</span></p>\n<p>Den blinkar när lutningen är större än 3 grader.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>0,45 kg.</p>\n<p><span style=\"font-weight: 700\">Vad följer med?</span></p>\n<p>Magnetfäste, batterier, hårt fodral och anvisning.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar lasern från olika håll med fäste, batterier och fodral.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Laserklass II. Håll blicken borta från strålen, rikta den bort från människor och djur och förvara lasern utom räckhåll för barn.</li>\n</ul>",
+   "seoTitel": "Punktlaser grön 5 punkter 40 m | Fyndplats",
+   "seoBesk": "Grön punktlaser med 5 punkter, 40 m räckvidd, självnivellering, IP54, magnetfäste och hårt fodral.",
+   "media": [
+    {
+     "id": "b379ce_7b937e7991a64be184dcebdf31a354e3~mv2.jpg",
+     "altText": "Svart punktlaser med fäste, batterier och fodral"
+    },
+    {
+     "id": "b379ce_cbf329d559b4482c8b7b454fbe50eded~mv2.jpg",
+     "altText": "Lasern sedd från sidan med etikett"
+    },
+    {
+     "id": "b379ce_6ae342f39edc4117965baed448961556~mv2.jpg",
+     "altText": "Lasern sedd från sidan med reglaget"
+    },
+    {
+     "id": "b379ce_6fb9ca514a614a139d9f517f5efeb647~mv2.jpg",
+     "altText": "Lasern sedd framifrån"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Verktyg & Hemmafix"
+   ],
+   "sku": "FP-punktlaser-gron",
+   "variantId": "d1e2a509-3d91-4e3f-a9b3-4dc2ce17bb04",
+   "textHash": "2fb53a4f8c285eff",
+   "textTecken": 2549
+  },
+  {
+   "kort": "643e9496",
+   "pid": "643e9496-6adb-45fe-81e6-dcd93982295e",
+   "namn": "Tappfräs 39 mm för borrmaskin med två böjda blad",
+   "slug": "tappfras-39-mm-borrmaskin",
+   "html": "<p>Tappfräs på 39 mm som formar runda tappar på stockar och slanor, för bänkar, stolar, bord, stockbäddar och räcken.</p>\n\n<h2>Rundade axlar</h2>\n<p>Två böjda blad skär tappen och rundar av axeln i samma moment, med färre revor och grader.</p>\n\n<h2>Samma längd varje gång</h2>\n<p>Längdskalan och stoppstiftet ger lika långa tappar, och fönstret visar hur snittet går.</p>\n\n<h2>Drivs av borrmaskinen</h2>\n<p>Sexkantsskaftet på 1/2 tum sätts i chucken på en borrmaskin på 700 W eller en pelarborr, i under 500 varv per minut.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Tappdiameter 39 mm</p></li>\n<li><p>Skaft 1/2 tum sexkant</p></li>\n<li><p>Pressgjutet aluminium</p></li>\n<li><p>4 stålblad</p></li>\n<li><p>Hålsåg följer med</p></li>\n<li><p>Justerbar tapplängd</p></li>\n<li><p>Vikt 0,96 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Tappdiameter:</span> 39 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Skaft:</span> 1/2 tum sexkant</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> pressgjutet aluminium</p></li>\n<li><p><span style=\"font-weight: 700\">Blad:</span> 4 stålblad, varav 2 i reserv</p></li>\n<li><p><span style=\"font-weight: 700\">Varvtal:</span> under 500 varv/min</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 0,96 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Borsta bort spån, håll bladen vassa och torra och byt dem när snittet blir ojämnt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken tapp ger den?</span></p>\n<p>En rund tapp på 39 mm.</p>\n<p><span style=\"font-weight: 700\">Vilken maskin krävs?</span></p>\n<p>En borrmaskin eller pelarborr som tar ett skaft på 1/2 tum.</p>\n<p><span style=\"font-weight: 700\">Vilket varvtal?</span></p>\n<p>Under 500 varv per minut.</p>\n<p><span style=\"font-weight: 700\">Följer reservblad med?</span></p>\n<p>Ja, två stycken.</p>\n<p><span style=\"font-weight: 700\">Går den i lövträ?</span></p>\n<p>Ja, den är gjord även för lövträ.</p>\n<p><span style=\"font-weight: 700\">Går skaftet att byta?</span></p>\n<p>Ja, det är gängat och kan bytas.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar tappfräsen från olika håll och de små delar som följer med.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Spänn fast arbetsstycket, håll borrmaskinen med båda händer och bär skyddsglasögon. Håll fingrar och löst hängande kläder borta från bladen.</li>\n</ul>",
+   "seoTitel": "Tappfräs 39 mm för borrmaskin | Fyndplats",
+   "seoBesk": "Forma runda tappar till möbler och räcken. Tappfräs på 39 mm med böjda blad, sexkantsskaft på 1/2 tum och hålsåg.",
+   "media": [
+    {
+     "id": "b379ce_121bceb94fc6419d8e6444ab6a30b71c~mv2.jpg",
+     "altText": "Silverfärgad tappfräs med blad och tillbehör bredvid"
+    },
+    {
+     "id": "b379ce_9de565cc175747fb9ee0fec13fdf071a~mv2.jpg",
+     "altText": "Tappfräsen liggande med öppningen framåt"
+    },
+    {
+     "id": "b379ce_98f903429f124bfd98ac6b525f718056~mv2.jpg",
+     "altText": "Tappfräsen sedd snett med bladet synligt"
+    },
+    {
+     "id": "b379ce_db48b3aa2fdc465d824c26fc382b5ffb~mv2.jpg",
+     "altText": "Tappfräsens öppning sedd framifrån"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Verktygstillbehör"
+   ],
+   "sku": "FP-tappfras-timmer",
+   "variantId": "75fb86de-8678-4d3d-941a-6e75d152c0d1",
+   "textHash": "8a75ff0b84eb2994",
+   "textTecken": 2382
+  }
+ ]
+}
