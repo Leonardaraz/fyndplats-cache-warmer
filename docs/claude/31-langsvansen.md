@@ -20,6 +20,25 @@ konkurrent redan rankar med samma sidtyp. Urvalsregeln och mätningen står i
 dealproffsen ligger på plats 1–5 med samma upplägg, är det domänens styrka som
 bromsar. Då är nästa steg externa länkar, inte fler sidor.
 
+### Septembersidorna mätta, och vårens fyra sidor (2026-12-22)
+
+Search Console 22 november till 19 december: de fem S14-sidorna låg på plats 11,5,
+22,8, 29,0, 34,6 och 35,0. Ingen nådde sida ett. Provet ovan gav alltså svaret att
+det är domänens styrka som bromsar (`32-domanens-lankar.md`).
+
+Leonard sade ändå ja till Klaffbord, Fotbollsmål och Rutschkanor 2026-12-22, inför
+våren. De gör det lättare för kunden att hitta, och de ger bloggen något att länka
+till. Bloggen är det som får klick: 44 inlägg gav 279 klick och 183 kategorisidor
+127. Dieselvärmare är ett extra förslag i samma runda. Underlaget och Wix-steget
+ligger i `tools/polish-assets/runda-s17-varens-kategorier/`.
+
+- **Lova inte sida ett för en ny kategori.** Räkna med plats 10 till 35 tills domänen
+  har länkar.
+- ☠️ **Kategorin skapas i Wix före butikens merge.** Butiken svarar 404 på en
+  kategori som inte finns i Wix, och menyn och bloggen länkar dit direkt.
+- **Kontrollera också de dolda kategorierna** innan ett namn räknas som ledigt
+  (`returnNonVisibleCategories: true`): 203 finns och 186 syns.
+
 ### Brödsmulan: produktens egen avdelning först (2026-11-04)
 
 ChatGPT:s audit 2026-11-03 hittade en uppresningsfåtölj med brödsmulan Skönhet & Hälsa →

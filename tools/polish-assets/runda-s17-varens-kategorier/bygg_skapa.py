@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""Bygger Wix-steget för runda S17 ur koppling.json.
+
+    python3 -I bygg_skapa.py torrt  [--utan-dieselvarmare]   bara vakterna, inget skrivs
+    python3 -I bygg_skapa.py skarpt [--utan-dieselvarmare]   skapar och kopplar
+    python3 -I bygg_skapa.py las    [--utan-dieselvarmare]   läser tillbaka, eget anrop
+
+Svaret är en JavaScript-funktion till ExecuteWixAPI. Skarpt körs bara efter
+Leonards ja, utanför synkfönstren.
+
+Fyra egenskaper som inte ska tas bort:
+
+1. Alla vakter går före första skrivningen, i samma anrop. Faller en vakt
+   skrivs ingenting.
+2. Trädet läses med de dolda kategorierna. Ett upptaget namn stoppar, så en
+   omkörning kan inte skapa samma kategori två gånger.
+3. Kopplingarna är additiva: produkterna ligger kvar där de låg.
+4. Bulk-svaret räknas per produkt, och facit är återläsningen, inte svaret.
+"""
+import json
+import pathlib
+import sys
+
+HAR = pathlib.Path(__file__).resolve().parent
+
+JS = r"""async function() {
+  const PLAN = __PLAN__;
+  const VANTAD = __SUMMA__;
+  const LAGE = "__LAGE__";
+  const BAS = "https://www.wixapis.com";
+  const TRAD = { appNamespace: "@wix/stores", treeKey: null };
+  const STORES = "215238eb-22a5-4c36-9e7b-e7c08025e04e";
+  const post = async (sokvag, body) => {
+    const r = await wix.request({ method: "POST", url: BAS + sokvag, body });
+    return r.data || r;
+  };
+  const adress = (s) => s.toLowerCase().replace(/[åä]/g, "a").replace(/ö/g, "o")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  const summa = (rader) => {
+    const s = rader.map(([slug, ids]) => slug + ":" + [...ids].sort().join(",")).join("|");
+    let h = 0x811c9dc5;
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    return h >>> 0;
+  };
+  const lasTrad = async () => {
+    const ut = [];
+    let markor = null;
+    for (let i = 0; i < 20; i++) {
+      const cursorPaging = markor ? { limit: 100, cursor: markor } : { limit: 100 };
+      const d = await post("/categories/v1/categories/query", { query: { cursorPaging }, treeReference: TRAD, returnNonVisibleCategories: true });
+      ut.push(...(d.categories || []));
+      markor = d.pagingMetadata && d.pagingMetadata.cursors && d.pagingMetadata.cursors.next;
+      if (!markor || !(d.categories || []).length) return ut;
+    }
+    throw new Error("kategoriträdet tog inte slut");
+  };
+  const trad = await lasTrad();
+
+  if (LAGE === "las") {
+    const rader = [];
+    const ut = [];
+    for (const k of PLAN) {
+      const c = trad.find((x) => x.name === k.namn);
+      if (!c) { ut.push({ slug: k.slug, fel: "finns inte" }); continue; }
+      const ids = [];
+      let markor = null;
+      for (let i = 0; i < 20; i++) {
+        const cursorPaging = markor ? { limit: 100, cursor: markor } : { limit: 100 };
+        const d = await post("/categories/v1/categories/" + c.id + "/list-items", { cursorPaging, treeReference: TRAD });
+        ids.push(...(d.items || []).map((x) => x.catalogItemId));
+        markor = d.pagingMetadata && d.pagingMetadata.cursors && d.pagingMetadata.cursors.next;
+        if (!markor || !(d.items || []).length) break;
+      }
+      rader.push([k.slug, ids]);
+      const plan = new Set(k.produkter);
+      ut.push({ slug: k.slug, wixSlug: c.slug, id: c.id, synlig: c.visible, foralder: c.parentCategory && c.parentCategory.id === k.foralderId, antal: ids.length, plan: k.produkter.length, extra: ids.filter((i) => !plan.has(i)).length });
+    }
+    return { rader: ut, lika: summa(rader) === VANTAD, kategorier: trad.length };
+  }
+
+  // Vakterna. Faller en av dem skrivs ingenting.
+  const stopp = [];
+  if (summa(PLAN.map((k) => [k.slug, k.produkter])) !== VANTAD) stopp.push("kontrollsumman stämmer inte");
+  const namnUpptagna = new Set(trad.map((c) => (c.name || "").toLowerCase()));
+  const sluggar = new Set(trad.flatMap((c) => [c.slug, adress(c.name || "")]));
+  for (const k of PLAN) {
+    if (adress(k.namn) !== k.slug) stopp.push(k.slug + ": namnet ger adressen " + adress(k.namn));
+    if (namnUpptagna.has(k.namn.toLowerCase())) stopp.push(k.slug + ": namnet finns redan");
+    if (sluggar.has(k.slug)) stopp.push(k.slug + ": adressen finns redan");
+    const far = trad.find((c) => c.id === k.foralderId);
+    if (!far) stopp.push(k.slug + ": avdelningen finns inte");
+    else if (far.visible === false || adress(far.name) !== k.foralder) stopp.push(k.slug + ": avdelningen är dold eller en annan");
+  }
+  const alla = [...new Set(PLAN.flatMap((k) => k.produkter))];
+  const produkt = new Map();
+  for (let i = 0; i < alla.length; i += 100) {
+    const tugga = alla.slice(i, i + 100);
+    const d = await post("/stores/v3/products/query", { query: { filter: { id: { $in: tugga } }, cursorPaging: { limit: 100 } } });
+    for (const p of d.products || []) produkt.set(p.id, p);
+  }
+  for (const k of PLAN) {
+    const ord = new RegExp(k.namnvakt, "i");
+    for (const id of k.produkter) {
+      const p = produkt.get(id);
+      if (!p) stopp.push(k.slug + ": produkten finns inte " + id.slice(0, 8));
+      else if (p.visible === false) stopp.push(k.slug + ": produkten är dold " + id.slice(0, 8));
+      else if (!ord.test(p.name || "")) stopp.push(k.slug + ": fel sorts vara " + id.slice(0, 8));
+    }
+  }
+  if (stopp.length || LAGE !== "skarpt") return { lage: LAGE, stopp, kategorier: trad.length, produkter: produkt.size, planerade: PLAN.map((k) => k.slug + " " + k.produkter.length) };
+
+  // Skrivningen.
+  const ut = [];
+  for (const k of PLAN) {
+    const category = { name: k.namn, slug: k.slug, description: k.beskrivning, visible: true, parentCategory: { id: k.foralderId } };
+    const d = await post("/categories/v1/categories", { category, treeReference: TRAD });
+    const id = d.category && d.category.id;
+    if (!id) { ut.push({ slug: k.slug, fel: "inget id i svaret" }); break; }
+    const items = k.produkter.map((pid) => ({ catalogItemId: pid, appId: STORES }));
+    const b = await post("/categories/v1/bulk/categories/" + id + "/add-items", { items, treeReference: TRAD });
+    ut.push({ slug: k.slug, wixSlug: d.category.slug, id, utfall: b.bulkActionMetadata });
+  }
+  return { lage: LAGE, ut };
+}
+"""
+
+
+def main() -> None:
+    lage = sys.argv[1] if len(sys.argv) > 1 else ""
+    if lage not in ("torrt", "skarpt", "las"):
+        sys.exit(__doc__)
+    utan = "--utan-dieselvarmare" in sys.argv
+    k = json.loads((HAR / "koppling.json").read_text(encoding="utf-8"))
+    plan = [
+        {
+            "slug": c["slug"],
+            "namn": c["namn"],
+            "foralder": c["foralder"],
+            "foralderId": k["foraldrar"][c["foralder"]],
+            "beskrivning": c["beskrivning"],
+            "namnvakt": c["namnvakt"],
+            "produkter": [p["id"] for p in c["produkter"]],
+        }
+        for c in k["kategorier"]
+        if not (utan and c["slug"] == "dieselvarmare")
+    ]
+    summa = k["kontrollsumma_utan_dieselvarmare" if utan else "kontrollsumma"]
+    print(
+        JS.replace("__PLAN__", json.dumps(plan, ensure_ascii=False))
+        .replace("__SUMMA__", str(summa))
+        .replace("__LAGE__", lage)
+    )
+
+
+if __name__ == "__main__":
+    main()
