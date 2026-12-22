@@ -1,0 +1,87 @@
+{
+  "1665bfde": {
+    "productId": "1665bfde-f9f4-4551-baee-30b39151805e",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "2464dd03": {
+    "productId": "2464dd03-979e-416a-94cb-75b0d34b39b5",
+    "synliga": 1,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "5b35720e": {
+    "productId": "5b35720e-0cfa-45e2-8b36-31e52f4c011f",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "b1c9f4b3": {
+    "productId": "b1c9f4b3-13ae-440c-82fb-b8903ae70582",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "50bae0b4": {
+    "productId": "50bae0b4-4e3d-448b-ad1f-22492a3f6d75",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1y46ckp",
+        "betyg": 5,
+        "datum": "2026-09-15",
+        "foton": 1,
+        "text": "they shipped it out quickly, but i never recieved it. talked to them and told them what happened and they checked it out and verified i never recieved it and quickly gave me a refund."
+      },
+      {
+        "id": "gen-12ud6ey",
+        "betyg": 5,
+        "datum": "2026-04-13",
+        "foton": 0,
+        "text": "This thing is awesome for the price comparison to a power probe that I have and only a fraction of the price I wouldn’t think twice about replacing it if I had to"
+      },
+      {
+        "id": "gen-nvvh2d",
+        "betyg": 5,
+        "datum": "2026-04-11",
+        "foton": 0,
+        "text": "Picks up signal very good, found open circuit very quickly!!"
+      }
+    ]
+  },
+  "996048f1": {
+    "productId": "996048f1-977c-49f6-989e-8f0f483a2b62",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "90379989": {
+    "productId": "90379989-a561-4975-9312-173b5cb440a8",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
