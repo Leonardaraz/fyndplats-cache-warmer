@@ -1,5 +1,5 @@
 bfda00e7 laddstation-elbil-11-kw-typ-2
-bec5e469 knappdelar-58-mm-50-set-magnet
+bec5e469 knappdelar-58-mm-magnet-nyckelring
 1c97a9d6 husbilstrappa-4-steg-dubbla-ledstanger
 395cecbf lyckohjul-914-mm-18-falt
 2e926f44 mig-svets-180-a-spolpistol-aluminium
