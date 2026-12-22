@@ -1,0 +1,4 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+381fb4eb 80 M8 x 80 står som M880 i källan
+381fb4eb 210 M6 x 210 står som M6210 i källan
