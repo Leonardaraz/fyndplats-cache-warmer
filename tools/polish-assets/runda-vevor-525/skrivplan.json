@@ -1,0 +1,317 @@
+{
+ "runda": "runda-vevor-525",
+ "produkter": [
+  {
+   "kort": "9e4e171a",
+   "pid": "9e4e171a-606e-4852-8b5c-bc2e98b96ef9",
+   "namn": "Kärnborrsats 16 delar med Weldon-skaft för magnetborr",
+   "slug": "karnborrsats-16-delar-weldon",
+   "html": "<p>Fjorton kärnborr i HSS och två styrstift i väska, för magnetborrmaskiner med Weldon-fäste.</p>\n\n<h2>Fjorton storlekar</h2>\n<p>Borren går från 7/16 till 1-3/8 tum i diameter, med skärdjupet 25,4 mm.</p>\n\n<h2>Borrar bara en ring</h2>\n<p>Kärnborret skär längs kanten och lämnar en kärna kvar. De breda spånspåren för undan spånorna.</p>\n\n<h2>Fäste och maskin</h2>\n<p>Skaftet är ett Weldon-skaft på 3/4 tum. Magnetborrmaskinen köps separat.</p>\n\n<h2>Material att borra i</h2>\n<p>Konstruktionsstål, rostfritt stål, aluminium, gjutjärn och koppar.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>14 kärnborr i satsen</p></li>\n<li><p>2 styrstift följer med</p></li>\n<li><p>7/16 till 1-3/8 tum</p></li>\n<li><p>Skärdjup 25,4 mm</p></li>\n<li><p>Weldon-skaft 3/4 tum</p></li>\n<li><p>M2AL snabbstål</p></li>\n<li><p>Förvaringsväska i plast</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Antal borr:</span> 14</p></li>\n<li><p><span style=\"font-weight: 700\">Styrstift:</span> 2</p></li>\n<li><p><span style=\"font-weight: 700\">Diameter:</span> 7/16 till 1-3/8 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Skärdjup:</span> 25,4 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Skaft:</span> Weldon 3/4 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> M2AL HSS</p></li>\n<li><p><span style=\"font-weight: 700\">Längd med skaft:</span> 87 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 2,1 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Blås bort spånor, torka av borren och olja in dem lätt innan de läggs i väskan.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka storlekar finns i satsen?</span></p>\n<p>7/16, 1/2, 9/16, 11/16, 5/8, 3/4, 13/16, 7/8, 15/16, 1, 1-1/16, 1-1/8, 1-1/4 och 1-3/8 tum.</p>\n<p><span style=\"font-weight: 700\">Vilken maskin passar de till?</span></p>\n<p>Magnetborrmaskiner med Weldon-fäste för skaft på 3/4 tum.</p>\n<p><span style=\"font-weight: 700\">Kan jag använda en vanlig borrmaskin?</span></p>\n<p>Borren är gjorda för magnetborrmaskiner.</p>\n<p><span style=\"font-weight: 700\">Hur djupt borrar de?</span></p>\n<p>25,4 mm.</p>\n<p><span style=\"font-weight: 700\">Ska jag använda skärvätska?</span></p>\n<p>Ja, skärvätska kyler eggen och ger renare hål.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar ett kärnborr från flera håll, hela satsen i väskan och borrning i en magnetborrmaskin.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Använd skyddsglasögon och spänn fast arbetsstycket.</li>\n<li>Kärnan faller ut när hålet går igenom, håll området under fritt.</li>\n<li>Spånorna är vassa och heta.</li>\n</ul>",
+   "seoTitel": "Kärnborrsats 16 delar, Weldon 3/4 tum | Fyndplats",
+   "seoBesk": "Sats med 14 kärnborr i M2AL-snabbstål och 2 styrstift i väska. Diameter 7/16 till 1-3/8 tum, skärdjup 25,4 mm.",
+   "media": [
+    {
+     "id": "b379ce_0810837ddd7d48628a2e398bb2dc7237~mv2.jpg",
+     "altText": "Blankt kärnborr med spånspår och skaft"
+    },
+    {
+     "id": "b379ce_a7a98264acc9481ba03cb3a2e9bc9480~mv2.jpg",
+     "altText": "Kärnborr monterat i en magnetborrmaskin"
+    },
+    {
+     "id": "b379ce_744973cedf2e4267b30cec0ebe160527~mv2.jpg",
+     "altText": "Öppen väska med kärnborr och styrstift"
+    },
+    {
+     "id": "b379ce_6f4ef4ac51c244f6bd49d37560bd2290~mv2.jpg",
+     "altText": "Kärnborr stående med skaftet nedåt"
+    },
+    {
+     "id": "b379ce_99113c9798504dbaa1bfb3186f683aac~mv2.jpg",
+     "altText": "Kärnborr sett snett uppifrån med styrstift"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Verktygstillbehör"
+   ],
+   "sku": "FP-karnborrsats-16-delar",
+   "variantId": "c6c95ca3-1cb3-4c97-9bb8-d52b1594b4ec",
+   "textHash": "9e55b5a0880b1729",
+   "textTecken": 2613
+  },
+  {
+   "kort": "f965b911",
+   "pid": "f965b911-2822-46df-90a6-2ac3783d9467",
+   "namn": "Pallblock för husvagn och husbil 4-pack 20 cm",
+   "slug": "pallblock-husvagn-husbil-4-pack",
+   "html": "<p>Fyra pallblock i polypropen som ger husvagnens eller husbilens stödben en bredare och högre bas.</p>\n\n<h2>Stöd under benen</h2>\n<p>Blocken placeras under stödben, domkrafter eller vevben, så att benet får mer yta mot marken.</p>\n\n<h2>Ställbar höjd</h2>\n<p>Ett block är 20 cm högt. Du kan stapla dem när marken lutar.</p>\n\n<h2>Tål väder</h2>\n<p>Plasten klarar sol, vatten och olja, och ett dräneringshål släpper ut vattnet.</p>\n\n<h2>Lätta att flytta</h2>\n<p>Alla fyra väger tillsammans 9,25 kg.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>4 block i paketet</p></li>\n<li><p>Stödhöjd 20 cm</p></li>\n<li><p>6000 lbs per block</p></li>\n<li><p>Polypropen</p></li>\n<li><p>Dräneringshål</p></li>\n<li><p>Kan staplas</p></li>\n<li><p>Väger 9,25 kg totalt</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Antal:</span> 4 st</p></li>\n<li><p><span style=\"font-weight: 700\">Stödhöjd:</span> 20 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 245 x 245 x 204 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Max last:</span> 6000 lbs per block</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Polypropen</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 9,25 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Skölj bort lera och grus och låt blocken torka före förvaring.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur många får jag?</span></p>\n<p>Fyra block.</p>\n<p><span style=\"font-weight: 700\">Hur höga är de?</span></p>\n<p>20 cm per block.</p>\n<p><span style=\"font-weight: 700\">Hur mycket klarar ett block?</span></p>\n<p>6000 lbs, ungefär två och ett halvt ton.</p>\n<p><span style=\"font-weight: 700\">Passar de husbil och husvagn?</span></p>\n<p>Ja, de är gjorda för stödben och domkrafter på båda.</p>\n<p><span style=\"font-weight: 700\">Kan de stå på gräs?</span></p>\n<p>Ställ dem på fast och plant underlag. På mjuk mark läggs en skiva under.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar blocken ett och ett, travade och som fyrpack.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Kila hjulen innan du sänker stödbenen.</li>\n<li>Kontrollera att blocket står plant och stadigt före belastning.</li>\n<li>Arbeta under fordonet bara när det står säkert på pallbockar.</li>\n</ul>",
+   "seoTitel": "Pallblock för husvagn och husbil 4-pack | Fyndplats",
+   "seoBesk": "Fyra block i polypropen som ställs under stödben och domkrafter. 20 cm höga, 6000 lbs per block och går att stapla.",
+   "media": [
+    {
+     "id": "b379ce_497419739c134454a8b402ad753d3afc~mv2.jpg",
+     "altText": "Svart pallblock med orange etikett"
+    },
+    {
+     "id": "b379ce_bf63b15057c94cc7a03bb52bc8720132~mv2.jpg",
+     "altText": "Fyra pallblock travade två och två"
+    },
+    {
+     "id": "b379ce_5d23653b9c624082a7322a48b7a82cdd~mv2.jpg",
+     "altText": "Pallblock sett snett uppifrån med mönstrad topp"
+    },
+    {
+     "id": "b379ce_dd9ccd50140e47f5805309a3008c5b24~mv2.jpg",
+     "altText": "Två pallblock staplade på varandra"
+    },
+    {
+     "id": "b379ce_347a15c5b0fa480c9fc89cb96e91bb6b~mv2.jpg",
+     "altText": "Fyra pallblock i två staplar sedda snett"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Biltillbehör"
+   ],
+   "sku": "FP-pallblock-husvagn-4p",
+   "variantId": "5549afbe-66ed-477a-b921-11b70d3ce24c",
+   "textHash": "604cb357b99a121f",
+   "textTecken": 2268
+  },
+  {
+   "kort": "6199b727",
+   "pid": "6199b727-c93a-4f0c-9790-42ed70fc2a55",
+   "namn": "Blå bogsertub för 3 personer med högt ryggstöd",
+   "slug": "bla-bogsertub-3-personer",
+   "html": "<p>En blå D-formad bogsertub med högt ryggstöd för upp till 3 personer.</p>\n\n<h2>Plats för tre</h2>\n<p>Ryggstödet och de tjocka sidorna ger stöd i svängarna. Maxvikten är 231 kg.</p>\n\n<h2>Grepp och uppstigning</h2>\n<p>16 vadderade handtag och 2 remmar som hjälper åkarna upp igen.</p>\n\n<h2>Bogsera fram eller bak</h2>\n<p>Fäst framtill för stadiga turer eller baktill för fartfyllda åk på knä.</p>\n\n<h2>Pumpa och förvara</h2>\n<p>Blåsan av PVC har ett helt nylonöverdrag. Pumpen köps separat.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>För upp till 3 personer</p></li>\n<li><p>Maxvikt 231 kg</p></li>\n<li><p>16 vadderade handtag</p></li>\n<li><p>2 remmar för uppstigning</p></li>\n<li><p>2 bogserfästen</p></li>\n<li><p>Heltäckande nylonöverdrag</p></li>\n<li><p>Väger 18,3 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Personer:</span> Upp till 3</p></li>\n<li><p><span style=\"font-weight: 700\">Maxvikt:</span> 231 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Mått uppblåst:</span> 1950 x 1895 x 910 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Mått tom:</span> 1990 x 2000 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Lufttryck:</span> 0,7 PSI</p></li>\n<li><p><span style=\"font-weight: 700\">Överdrag:</span> Nylon</p></li>\n<li><p><span style=\"font-weight: 700\">Blåsa:</span> PVC</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 18,3 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Skölj med sötvatten, låt torka och förvara tuben urblåst och skyddad från sol.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur många får plats?</span></p>\n<p>Upp till 3 personer och högst 231 kg.</p>\n<p><span style=\"font-weight: 700\">Följer pump med?</span></p>\n<p>Pumpen köps separat.</p>\n<p><span style=\"font-weight: 700\">Vilket tryck ska den ha?</span></p>\n<p>0,7 PSI.</p>\n<p><span style=\"font-weight: 700\">Hur kommer man upp ur vattnet?</span></p>\n<p>Med de 2 remmarna för uppstigning.</p>\n<p><span style=\"font-weight: 700\">Var fäster jag linan?</span></p>\n<p>Fram eller bak, beroende på hur du vill åka.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar tuben från flera håll och på vatten.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Alla som åker ska bära flytväst.</li>\n<li>Ha en utkik i båten som ser åkarna hela tiden.</li>\n<li>Håll avstånd till bryggor, badande och andra båtar och följ lokala fartregler.</li>\n</ul>",
+   "seoTitel": "Blå bogsertub 3 personer med 16 handtag | Fyndplats",
+   "seoBesk": "Blå uppblåsbar tub att dra efter båten med högt ryggstöd, 16 vadderade handtag och två bogserfästen. Maxvikt 231 kg.",
+   "media": [
+    {
+     "id": "b379ce_feed7896d9c044878b1cdbd7631b2908~mv2.jpg",
+     "altText": "Blå bogsertub med ryggstöd sedd snett"
+    },
+    {
+     "id": "b379ce_8443eb45a92b4c03a35d1c909e78ab46~mv2.jpg",
+     "altText": "Blå bogsertub på vatten vid en strand"
+    },
+    {
+     "id": "b379ce_f5a0adb0bbb14101872e1320cfe78f98~mv2.jpg",
+     "altText": "Tuben snett uppifrån med sittplatser och handtag"
+    },
+    {
+     "id": "b379ce_3802fdc1ff7249e1aadbc3e1787446be~mv2.jpg",
+     "altText": "Tuben sedd framifrån med bogserremmar"
+    }
+   ],
+   "kat": [
+    "Sport & Fritid",
+    "Båt & vattensport"
+   ],
+   "sku": "FP-bogsertub-bla-3p",
+   "variantId": "36214ce7-a999-41d4-bf2d-3cbdbb3603e7",
+   "textHash": "b2ef5e3596d8342d",
+   "textTecken": 2394
+  },
+  {
+   "kort": "814f3946",
+   "pid": "814f3946-ca15-403b-8491-de51095b928b",
+   "namn": "Digital momentnyckel 3/8 tum upp till 135 Nm",
+   "slug": "digital-momentnyckel-3-8-135-nm",
+   "html": "<p>En digital momentnyckel med 3/8-fäste som visar momentet på skärmen och varnar med ljud och lampa vid inställt värde.</p>\n\n<h2>Ställ in och dra</h2>\n<p>Välj värde, dra åt och stanna när summern och lysdioden säger till.</p>\n\n<h2>Fem enheter</h2>\n<p>Visa momentet i Nm, kgf.cm, lbf-ft, lbf-in eller kgf.m.</p>\n\n<h2>Spärr med 72 tänder</h2>\n<p>Spärren går åt båda håll och fungerar även där det är trångt att svänga.</p>\n\n<h2>I väskan</h2>\n<p>Nyckeln ligger i en hård väska, med förlängning och adapter.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Fäste 3/8 tum</p></li>\n<li><p>Upp till 135 Nm</p></li>\n<li><p>Digital skärm</p></li>\n<li><p>Summer och LED</p></li>\n<li><p>72 tänder i spärren</p></li>\n<li><p>Fem måttenheter</p></li>\n<li><p>Förvaringsväska</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Fäste:</span> 3/8 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Område:</span> Upp till 135 Nm</p></li>\n<li><p><span style=\"font-weight: 700\">Noggrannhet:</span> 2 procent medurs</p></li>\n<li><p><span style=\"font-weight: 700\">Tänder:</span> 72</p></li>\n<li><p><span style=\"font-weight: 700\">Enheter:</span> Nm, kgf.cm, lbf-ft, lbf-in, kgf.m</p></li>\n<li><p><span style=\"font-weight: 700\">Längd:</span> 415 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt med tillbehör:</span> 1,575 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av nyckeln och förvara den torrt i väskan.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur vet jag att rätt moment är nått?</span></p>\n<p>Summern ljuder och lysdioden tänds.</p>\n<p><span style=\"font-weight: 700\">Vilka enheter kan väljas?</span></p>\n<p>Nm, kgf.cm, lbf-ft, lbf-in och kgf.m.</p>\n<p><span style=\"font-weight: 700\">Kan den dra åt vänster?</span></p>\n<p>Spärren går åt båda håll. Noggrannheten 2 procent gäller medurs.</p>\n<p><span style=\"font-weight: 700\">Vilken storlek har fästet?</span></p>\n<p>3/8 tum.</p>\n<p><span style=\"font-weight: 700\">Får jag en väska?</span></p>\n<p>Ja, en hård förvaringsväska.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar nyckeln, väskan, tillbehören och arbete på en bil.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Använd nyckeln för åtdragning, lossa hårda förband med annat verktyg.</li>\n<li>Håll dig inom nyckelns momentområde.</li>\n</ul>",
+   "seoTitel": "Digital momentnyckel 3/8 tum, 135 Nm | Fyndplats",
+   "seoBesk": "Digital momentnyckel med 3/8-fäste upp till 135 Nm. Summer och lysdiod vid inställt värde, fem enheter och väska.",
+   "media": [
+    {
+     "id": "b379ce_1f8e8af07b44459eb5fc2cd96e6f3036~mv2.jpg",
+     "altText": "Orange digital momentnyckel som används i ett motorrum"
+    },
+    {
+     "id": "b379ce_a31f2fdb39a14741ba3f1e382c2cfd4d~mv2.jpg",
+     "altText": "Momentnyckeln med väska och tillbehör framför ett bildäck"
+    },
+    {
+     "id": "b379ce_3605d2764a2048dab28af7e099027879~mv2.jpg",
+     "altText": "Öppen väska med momentnyckel och tillbehör"
+    },
+    {
+     "id": "b379ce_e0bb61cf000c44799af2421f9d0ac091~mv2.jpg",
+     "altText": "Momentnyckeln bredvid väskan med förlängning och adapter"
+    },
+    {
+     "id": "b379ce_0ffbafdfb6914ebbab71d398a24f395b~mv2.jpg",
+     "altText": "Momentnyckeln stående mot sin väska"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Verktyg & Hemmafix"
+   ],
+   "sku": "FP-momentnyckel-digital-135",
+   "variantId": "6de159e4-9f1c-4e03-ac66-74fa8416e442",
+   "textHash": "5473c4c4008fa7f3",
+   "textTecken": 2296
+  },
+  {
+   "kort": "93e2b428",
+   "pid": "93e2b428-2a95-456e-b7d4-0ec7a7d7787b",
+   "namn": "Momentnyckel 3/8 tum 14 till 110 Nm med adaptrar",
+   "slug": "momentnyckel-3-8-tum-14-110-nm",
+   "html": "<p>En mekanisk momentnyckel med 3/8-fäste som klickar när inställt värde nås, 14 till 110 Nm.</p>\n\n<h2>Klick vid rätt moment</h2>\n<p>Vrid in värdet på den lasergraverade skalan och dra tills du känner och hör klicket.</p>\n\n<h2>Åt båda håll</h2>\n<p>Spärren med 72 tänder går att vända och noggrannheten är 3 procent medurs och moturs.</p>\n\n<h2>Adaptrar och förlängning</h2>\n<p>Med förlängningsstången och adaptrarna når du även 1/2 och 1/4 tum.</p>\n\n<h2>Krom-vanadinstål</h2>\n<p>Nyckeln är värmebehandlad och förkromad och ligger i en väska.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Område 14 till 110 Nm</p></li>\n<li><p>Fäste 3/8 tum</p></li>\n<li><p>Dubbel skala</p></li>\n<li><p>72 tänder i spärren</p></li>\n<li><p>Höger och vänster</p></li>\n<li><p>Adaptrar och förlängning</p></li>\n<li><p>Väger 1,76 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Område:</span> 14 till 110 Nm, 10 till 80 ft.lb</p></li>\n<li><p><span style=\"font-weight: 700\">Fäste:</span> 3/8 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Noggrannhet:</span> 3 procent</p></li>\n<li><p><span style=\"font-weight: 700\">Tänder:</span> 72</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Krom-vanadinstål</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 41,7 x 3,5 x 3,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 1,76 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Vrid tillbaka till lägsta värdet efter användning och förvara nyckeln torrt i väskan.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilket område har nyckeln?</span></p>\n<p>14 till 110 Nm, eller 10 till 80 ft.lb.</p>\n<p><span style=\"font-weight: 700\">Passar den hylsor på 1/2 tum?</span></p>\n<p>Ja, med adaptern.</p>\n<p><span style=\"font-weight: 700\">Kan den dra vänstergänga?</span></p>\n<p>Ja, den drar i båda riktningarna.</p>\n<p><span style=\"font-weight: 700\">Hur vet jag att momentet är nått?</span></p>\n<p>Den klickar till.</p>\n<p><span style=\"font-weight: 700\">Varför ska den ställas ned efteråt?</span></p>\n<p>Fjädern avlastas och noggrannheten håller längre.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar nyckeln, skalan, väskan, tillbehören och däckmontering.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Sluta dra när nyckeln klickar.</li>\n<li>Lossa hårda förband med annat verktyg.</li>\n</ul>",
+   "seoTitel": "Momentnyckel 3/8 tum, 14 till 110 Nm | Fyndplats",
+   "seoBesk": "Klickmomentnyckel med 3/8-fäste för 14 till 110 Nm, 72 tänder och dubbel skala. Adaptrar, förlängning och väska.",
+   "media": [
+    {
+     "id": "b379ce_246990e3bc2b47e18be44fa767b114d3~mv2.jpg",
+     "altText": "Momentnyckel med orange handtag sedd snett"
+    },
+    {
+     "id": "b379ce_48e3bf61a37a4d83b3636c55bfc3d11b~mv2.jpg",
+     "altText": "Momentnyckeln med väska, förlängning och adaptrar"
+    },
+    {
+     "id": "b379ce_d4fb4202b4034c70a0dd1f3592b5993e~mv2.jpg",
+     "altText": "Momentnyckeln med spärrhuvudet uppåt åt vänster"
+    },
+    {
+     "id": "b379ce_a54ef5bae3fe4dbba9579d529a342675~mv2.jpg",
+     "altText": "Momentnyckeln stående rakt"
+    },
+    {
+     "id": "b379ce_7c256177b7b84f8a93be073dfa5eb6cc~mv2.jpg",
+     "altText": "Momentnyckeln med spärrhuvudet nedåt åt vänster"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Verktyg & Hemmafix"
+   ],
+   "sku": "FP-momentnyckel-klick-110",
+   "variantId": "36cc51bd-8cb5-4b4a-9499-3aeec5e446c6",
+   "textHash": "205edb7bcbf4488b",
+   "textTecken": 2347
+  },
+  {
+   "kort": "21db79a1",
+   "pid": "21db79a1-9aec-41d7-bae4-6933450df872",
+   "namn": "Vindstege i stål med 13 steg för takhöjd upp till 3,35 m",
+   "slug": "vindstege-stal-13-steg-335-cm",
+   "html": "<p>En nedfällbar vindstege i stål med 13 steg, för takhöjd 3,2 till 3,35 m.</p>\n\n<h2>Fälls upp i luckan</h2>\n<p>Dra ned luckan med stången och fäll ut stegen. Hopfälld göms den ovanför takluckan.</p>\n\n<h2>Kontrollera måtten</h2>\n<p>Öppningen ska vara 39,4 x 27,5 tum, eller 1000,76 x 698,5 mm, och takbjälklaget minst 14,5 cm tjockt.</p>\n\n<h2>Lugn nedfällning</h2>\n<p>Två hydrauliska stänger bromsar rörelsen och gummifötterna står stadigt mot golvet.</p>\n\n<h2>Montering</h2>\n<p>Skruvas fast i en bärande konstruktion. Dragstång och ring följer med.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Takhöjd 3,2 till 3,35 m</p></li>\n<li><p>Klarar 299,4 kg</p></li>\n<li><p>13 steg</p></li>\n<li><p>Steg på 400 x 140 mm</p></li>\n<li><p>Stål, aluminium och trä</p></li>\n<li><p>Dragstång på 1,5 m</p></li>\n<li><p>Två hydrauliska stänger</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Takhöjd:</span> 3,2 till 3,35 m</p></li>\n<li><p><span style=\"font-weight: 700\">Öppning:</span> 1000,76 x 698,5 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Ram:</span> 980 x 690 x 440 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Max last:</span> 299,4 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Antal steg:</span> 13</p></li>\n<li><p><span style=\"font-weight: 700\">Stegmått:</span> 400 x 140 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Stål, aluminium, trä</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Kontrollera skruvar och leder då och då och smörj de rörliga delarna lätt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken takhöjd passar den?</span></p>\n<p>3,2 till 3,35 m.</p>\n<p><span style=\"font-weight: 700\">Hur stor ska öppningen vara?</span></p>\n<p>1000,76 x 698,5 mm. Mät ramen innan du sågar.</p>\n<p><span style=\"font-weight: 700\">Hur mycket klarar den?</span></p>\n<p>299,4 kg.</p>\n<p><span style=\"font-weight: 700\">Hur öppnar man luckan?</span></p>\n<p>Med dragstången som följer med.</p>\n<p><span style=\"font-weight: 700\">Kan man montera den ensam?</span></p>\n<p>Var två vid monteringen, stegen är tung.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar stegen utfälld, hopfälld och monterad i tak.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Montera bara i bärande konstruktion.</li>\n<li>Stå med ansiktet mot stegen och håll i med minst en hand.</li>\n<li>Håll barn borta när stegen fälls ut eller in.</li>\n</ul>",
+   "seoTitel": "Vindstege 13 steg för takhöjd 3,35 m | Fyndplats",
+   "seoBesk": "Nedfällbar vindstege i stål med 13 steg för takhöjd 3,2 till 3,35 m. Klarar 299,4 kg, dragstång följer med.",
+   "media": [
+    {
+     "id": "b379ce_7eabe9ed51e44beba4d2dba4a156aa13~mv2.jpg",
+     "altText": "Utfälld vindstege med svarta sidor under taklucka"
+    },
+    {
+     "id": "b379ce_cb55fbe738a24425a082e68ba8862de6~mv2.jpg",
+     "altText": "Person fäller ut vindstegen från taket i ett rum"
+    },
+    {
+     "id": "b379ce_4ad430a3a79544b4afb0e4f8074c9afe~mv2.jpg",
+     "altText": "Vindstegen utfälld och hopfälld bredvid en dragstång"
+    },
+    {
+     "id": "b379ce_e407a810f8cf414092fe8a686ad392fb~mv2.jpg",
+     "altText": "Vindstegen sedd från sidan"
+    },
+    {
+     "id": "b379ce_1efb425359fa49d78389e5ec229bcd75~mv2.jpg",
+     "altText": "Vindstegen sedd framifrån med alla steg"
+    },
+    {
+     "id": "b379ce_2563c3654eb44c458bda6fbbb1821ad7~mv2.jpg",
+     "altText": "Stegen hopfälld i takluckan"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Byggmaterial & byggverktyg"
+   ],
+   "sku": "FP-vindstege-13-steg",
+   "variantId": "0371d906-fd54-4647-94f9-3ede4c4483d8",
+   "textHash": "ad6065ff1f88575c",
+   "textTecken": 2400
+  },
+  {
+   "kort": "b5b1e8d0",
+   "pid": "b5b1e8d0-74d5-4c03-950a-5b3787cee338",
+   "namn": "Frontskydd för golvlistelement 1526 mm i vitt stål",
+   "slug": "frontskydd-golvlistelement-1526-mm",
+   "html": "<p>Ett vitt frontskydd i stål som byts mot det gamla på ett golvlistelement, 1526 mm långt.</p>\n\n<h2>Nytt utseende</h2>\n<p>Skyddet har en rak front med ventilationshål och pulverlackerad vit yta.</p>\n\n<h2>Mät före köp</h2>\n<p>Golv till bakplåtens överkant 18 till 24 cm. Elementets undersida till samma kant 13 till 17 cm. Bakpanel till elementets framsida under 8,6 cm.</p>\n\n<h2>Enkel montering</h2>\n<p>Ta av det gamla skyddet och fäst det nya med fästena.</p>\n\n<h2>Värmen går ut</h2>\n<p>Öppningarna släpper ut värmen, så att elementet kan arbeta som vanligt.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Längd 1526 mm</p></li>\n<li><p>Vit pulverlackerad yta</p></li>\n<li><p>Stål</p></li>\n<li><p>Ventilationshål</p></li>\n<li><p>Höjd 193 mm</p></li>\n<li><p>Djup 80 mm</p></li>\n<li><p>Väger 2,9 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Längd:</span> 1526 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Höjd:</span> 193 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Djup:</span> 80 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Q235A stål</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Vit</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 2,9 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av med en lätt fuktad trasa när elementet är kallt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Passar den mitt element?</span></p>\n<p>Jämför dina mått med dem under rubriken Mät före köp.</p>\n<p><span style=\"font-weight: 700\">Hur lång är den?</span></p>\n<p>1526 mm.</p>\n<p><span style=\"font-weight: 700\">Följer ett element med?</span></p>\n<p>Det här är enbart skyddet, elementet har du sedan tidigare.</p>\n<p><span style=\"font-weight: 700\">Vilka verktyg går det åt?</span></p>\n<p>Enklare handverktyg räcker.</p>\n<p><span style=\"font-weight: 700\">Vilken färg har den?</span></p>\n<p>Vit.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar skyddet från flera håll, fästena och skyddet monterat i ett rum.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Stäng av strömmen till elementet före montering.</li>\n<li>Håll ventilationshålen fria.</li>\n</ul>",
+   "seoTitel": "Frontskydd för golvlistelement 1526 mm | Fyndplats",
+   "seoBesk": "Vitt frontskydd i pulverlackerat stål för golvlistelement, 1526 mm långt med ventilationshål. Mät elementet före köp.",
+   "media": [
+    {
+     "id": "b379ce_9cee86525c854c7890cb75f79d3a49e4~mv2.jpg",
+     "altText": "Långt vitt frontskydd sett snett"
+    },
+    {
+     "id": "b379ce_9d7d0e8bbecb459491aa749ddd012b64~mv2.jpg",
+     "altText": "Frontskyddet monterat längs väggen under ett fönster"
+    },
+    {
+     "id": "b379ce_53a9b5a58d884d8b8ea890cb6b86cf71~mv2.jpg",
+     "altText": "Skyddet med två fästen och två skruvar"
+    },
+    {
+     "id": "b379ce_e6214d5f9ffa478a8e3538ea86d4664f~mv2.jpg",
+     "altText": "Skyddets gavel och framsida med små hål"
+    },
+    {
+     "id": "b379ce_197002ce99254a96a9c95f5537eebfca~mv2.jpg",
+     "altText": "Frontskyddet sett rakt framifrån"
+    },
+    {
+     "id": "b379ce_244b6de4fe094fd79f24da47df1ee0d3~mv2.jpg",
+     "altText": "Frontskyddet från andra hållet"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Värme, ventilation & AC"
+   ],
+   "sku": "FP-skydd-golvlist-1526",
+   "variantId": "70a47e40-1f87-44ae-901c-5157262189fe",
+   "textHash": "6a9782b38f043b21",
+   "textTecken": 2154
+  },
+  {
+   "kort": "21e116e6",
+   "pid": "21e116e6-0147-4fed-bfff-e6ad377866f0",
+   "namn": "Bränsletank 120 liter på hjul med elektrisk pump",
+   "slug": "bransletank-120l-med-elpump",
+   "html": "<p>En rullbar bränsletank på 120 liter med elektrisk pump, slang på 1,2 m och munstycke, för diesel och bensin.</p>\n\n<h2>Pumpa över</h2>\n<p>Pumpen ger 2,5 GPM, drygt nio liter i minuten. Den drivs av 12 V eller 4 AA-batterier.</p>\n\n<h2>Munstycke med stopp</h2>\n<p>Munstycket stänger av flödet när tanken du fyller är full. Stanna kvar och håll uppsikt ändå.</p>\n\n<h2>Rulla dit den ska</h2>\n<p>Två hjul och ett högt handtag gör tanken lättare att flytta på egen tomt.</p>\n\n<h2>Material</h2>\n<p>Behållaren är av LLDPE-plast med delar i kolstål.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Rymmer 120 liter</p></li>\n<li><p>Elektrisk pump</p></li>\n<li><p>12 V eller AA-batterier</p></li>\n<li><p>Flöde 2,5 GPM</p></li>\n<li><p>Slang på 1,2 m</p></li>\n<li><p>För diesel och bensin</p></li>\n<li><p>Två hjul</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Volym:</span> 120 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Pump:</span> 12 V DC eller 4 AA-batterier</p></li>\n<li><p><span style=\"font-weight: 700\">Flöde:</span> 2,5 GPM</p></li>\n<li><p><span style=\"font-weight: 700\">Slang:</span> 1,2 m</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 540 x 465 x 1070 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> LLDPE och kolstål</p></li>\n<li><p><span style=\"font-weight: 700\">Tom vikt:</span> 16,7 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Håll munstycke och slang rena, förvara tanken stängd och svalt, skyddad från sol.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur mycket rymmer den?</span></p>\n<p>120 liter.</p>\n<p><span style=\"font-weight: 700\">Vilka bränslen klarar den?</span></p>\n<p>Diesel och bensin. Använd en tank till en sorts bränsle.</p>\n<p><span style=\"font-weight: 700\">Vad driver pumpen?</span></p>\n<p>12 V eller 4 AA-batterier.</p>\n<p><span style=\"font-weight: 700\">Kan jag köra den fylld på allmän väg?</span></p>\n<p>Kontrollera reglerna för transport av farligt gods först, de sätter gränser för bränsle.</p>\n<p><span style=\"font-weight: 700\">Hur lång är slangen?</span></p>\n<p>1,2 m.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar tanken från flera håll med pump, slang och hjul.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Fyll och pumpa bara utomhus, långt från öppen eld och gnistor.</li>\n<li>Håll all rökning borta från bränslet.</li>\n<li>Förvara oåtkomligt för barn och följ lokala regler för lagring av brandfarlig vätska.</li>\n</ul>",
+   "seoTitel": "Bränsletank 120 liter med elpump på hjul | Fyndplats",
+   "seoBesk": "Rullbar tank på 120 liter för diesel och bensin med elpump för 12 V eller AA-batterier, 1,2 m slang och munstycke.",
+   "media": [
+    {
+     "id": "b379ce_20696a0af70a4df5b691b7527a97c3c8~mv2.jpg",
+     "altText": "Röd bränsletank med pump och slang sedd framifrån"
+    },
+    {
+     "id": "b379ce_c80bc75b2d964444af3e2ba49b42aaa1~mv2.jpg",
+     "altText": "Tanken snett framifrån med hjul och handtag"
+    },
+    {
+     "id": "b379ce_6a57878affc546b28f9999af4e5c2c7d~mv2.jpg",
+     "altText": "Tanken med slang och pump på toppen"
+    },
+    {
+     "id": "b379ce_7a5628446c25493b9e27c32a859e422f~mv2.jpg",
+     "altText": "Tankens baksida med två hjul"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Verkstadsutrustning"
+   ],
+   "sku": "FP-bransletank-120l",
+   "variantId": "6df7f959-083e-4e89-9b5a-9e2fa9fe0899",
+   "textHash": "c74a175a05ab38b2",
+   "textTecken": 2461
+  }
+ ]
+}
