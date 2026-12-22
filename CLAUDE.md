@@ -176,7 +176,15 @@ nyast först och slutar efter N sidor läser alltså bara dem. Uppmätt
 - **Variantsvepet** till flödet hade kapat tyst vid 10 000 varianter runt
   mitten av november. Nu är taket 30 000, och slår det i loggas ett fel.
 
-Tre regler:
+☠️ **Ett tak nära katalogen slår i, och felet i loggen ser ingen (2026-12-22).**
+Märkessvepet (`lib/varumarken-svep.ts`) stannade vid 6 000 varor med märke.
+Katalogen passerade det 2026-12-20. Svepet kastade då vid varje hämtning, 157
+fel på två dygn, och kartan förnyades aldrig: 691 VEVOR-varor stod som Fyndplats
+i Google-, Pinterest- och Prisjaktflödet. Taket är nu 50 000. Två tak till låg
+nära och är höjda samtidigt: varianterna i Google-flödet (23 904 av 30 000, nu
+200 000) och varorna med val (1 999 av 3 000, nu 20 000).
+
+Fyra regler:
 
 1. **Filtrera i frågan** på det du behöver, i stället för att svepa och
    hoppas att det ligger tidigt.
@@ -185,6 +193,8 @@ Tre regler:
    categories/query. Markören bär frågan själv.
 3. **Ett tak ska kasta eller logga ett fel, aldrig kapa tyst.** En avkortad
    lista ser frisk ut.
+4. **Ett tak är en rundgångsspärr.** Sätt det minst fyra gånger så högt som
+   katalogen är, och skriv dagens antal och datum bredvid.
 
 ## Kallstart: katalogen hämtas sex sidor åt gången (2026-10-21)
 

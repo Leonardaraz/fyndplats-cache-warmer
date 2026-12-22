@@ -155,6 +155,14 @@ test("sidtaket kastar i stället för att kapa", async () => {
   assert.ok(FARGVAL_SIDTAK >= 10);
 });
 
+test("taket rymmer flera gånger så många varor med val som i dag", async () => {
+  // 1 999 produkter med val 2026-12-22, mot 1 224 den 29 oktober. Slår taket i
+  // försvinner färgfiltret från varje kategorisida.
+  const { post } = wix(Array.from({ length: 80 }, () => 100));
+  const { medOptioner } = await hamtaFargval(post, tolka);
+  assert.equal(medOptioner, 8_000);
+});
+
 test("en sida räcker när Wix inte har fler", async () => {
   const { post, kroppar } = wix([37]);
   const { medOptioner } = await hamtaFargval(post, tolka);

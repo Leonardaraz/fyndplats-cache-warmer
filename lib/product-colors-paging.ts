@@ -35,8 +35,11 @@
 
 export const FARGVAL_FILTER = { "options.id": { $exists: true } };
 
-/** Sidor om 100. Katalogen har 1 224 produkter med optioner (2026-10-29). */
-export const FARGVAL_SIDTAK = 30;
+/**
+ * Sidor om 100. Katalogen har 1 999 produkter med optioner (2026-12-22), mot
+ * 1 224 den 29 oktober. Bara en rundgångsspärr: 200 sidor är 20 000 produkter.
+ */
+export const FARGVAL_SIDTAK = 200;
 
 /** Väntan före varje nytt försök på samma sida. Tre försök per sida. */
 export const FARGVAL_OMFORSOK_MS = [500, 2_000];

@@ -20,8 +20,14 @@
 // LÖVMODUL med flit (inga importer), så att node --test laddar den direkt.
 
 export const VARUMARKEN_SIDSTORLEK = 100;
-/** Rundgångsspärr, inte ett katalogtak: 60 × 100 = 6 000 produkter med märke. */
-export const VARUMARKEN_MAX_SIDOR = 60;
+/**
+ * Rundgångsspärr, inte ett katalogtak: 500 × 100 = 50 000 produkter med märke,
+ * samma tal som KATALOG_MAX_SIDOR. Taket var 60. Katalogen passerade 6 000
+ * märkta produkter 2026-12-20, och då kastade varje svep. Den sparade kartan
+ * stod kvar men förnyades aldrig, och två dygn senare hade 691 VEVOR-varor
+ * märket Fyndplats i Google-flödet.
+ */
+export const VARUMARKEN_MAX_SIDOR = 500;
 /** Nya försök per sida efter 429 eller 5xx. */
 export const VARUMARKEN_FORSOK = 3;
 /** Längsta väntan på ett Retry-After, så att ett flöde aldrig står still länge. */

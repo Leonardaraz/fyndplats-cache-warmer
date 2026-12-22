@@ -94,11 +94,26 @@ describe("svepaVarumarken: hela kartan eller ett fel", () => {
     assert.equal(fyraNoll, 1);
   });
 
+  // 2026-12-20 passerade katalogen 6 000 varor med märke och slog i det gamla
+  // taket på 60 sidor. Svepet kastade vid varje hämtning, den sparade kartan
+  // frös, och 691 VEVOR-varor stod som Fyndplats i Google-flödet två dygn senare.
+  it("en katalog med dubbelt så många märkta varor som 2026-12-22 blir en hel karta", async () => {
+    const antal = 13_200;
+    const varor = Array.from({ length: antal }, (_, i) => ({ id: `p${i}`, brand: { name: "VEVOR" } }));
+    const karta = await svepaVarumarken(async (search) => {
+      const markor = (search.cursorPaging as { cursor?: string }).cursor;
+      const fran = markor ? Number(markor) : 0;
+      const nasta = fran + 100 < antal ? String(fran + 100) : null;
+      return svar(200, sida(varor.slice(fran, fran + 100), nasta));
+    }, ingenVantan);
+    assert.equal(karta.length, antal);
+  });
+
   it("sidtaket kastar med markören kvar, i stället för att kapa tyst", async () => {
     let anrop = 0;
     await assert.rejects(
       svepaVarumarken(async () => { anrop++; return svar(200, sida([{ id: `p${anrop}`, brand: { name: "VEVOR" } }], `m${anrop}`)); }, ingenVantan),
-      /sidtaket 60 sidor/,
+      new RegExp(`sidtaket ${VARUMARKEN_MAX_SIDOR} sidor`),
     );
     assert.equal(anrop, VARUMARKEN_MAX_SIDOR);
   });
