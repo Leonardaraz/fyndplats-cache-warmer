@@ -1,0 +1,94 @@
+{
+  "a9a9f80b": {
+    "productId": "a9a9f80b-d7f3-43c2-8d79-b6e8bdc1c265",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "00a3fc26": {
+    "productId": "00a3fc26-1025-45bd-9867-d3649d7fd5d2",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "104a3e3b": {
+    "productId": "104a3e3b-a3f6-4336-a074-c5aaf23e1496",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "f5e091a2": {
+    "productId": "f5e091a2-8887-4816-b08c-763e9775f74b",
+    "synliga": 2,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "95646d01": {
+    "productId": "95646d01-15f9-4b1a-a7b1-902cbbad2199",
+    "synliga": 3,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "d2cac4de": {
+    "productId": "d2cac4de-787c-43fb-8d53-59063e852bc2",
+    "synliga": 5,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "703e9eed": {
+    "productId": "703e9eed-1993-4d4c-a82f-8c1b005e7dd8",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-q4ltjl",
+        "betyg": 5,
+        "datum": "2026-10-07",
+        "foton": 0,
+        "text": "Chegou rápido e bem embalado, já está a trabalhar á bastante tempo e porta se muito bem.Só uma observação devia trazer manual em português."
+      },
+      {
+        "id": "gen-1tqcog",
+        "betyg": 5,
+        "datum": "2026-10-06",
+        "foton": 0,
+        "text": "acquistato per sostituire il modello precedente da 5500w che ha sempre funzionato perfettamente ma purtroppo sprovvisto di wifi, va benissimo, terrò il vecchio per eventuali emergenze in caso di guasti, lo consiglio"
+      },
+      {
+        "id": "gen-1qgrk21",
+        "betyg": 5,
+        "datum": "2026-09-24",
+        "foton": 0,
+        "text": "Bon produit Simple d utilisation et de mise en marche. Fonctionne en site isolé."
+      },
+      {
+        "id": "gen-1ondmhi",
+        "betyg": 4,
+        "datum": "2026-07-25",
+        "foton": 0,
+        "text": "The inverter has been connected for 2 weeks now, and as a basic inverter it's working great. The connections between the 15kwh battery, the solar array and my house all work flawlessly. There are, however, some caveats: sending electricity back to the grid results in an 08 error (even in SUF mode) as the inverter operates at ~229V in 230v mode, and the local grid operates at ~233v. I have yet to find a way to increase the voltage of the inverter slightly to compensate for this (not feeling confident to set the machine to 240v as this might harm some components in the house in edge cases). Also, the provided wifi dongle doesn't connect to the app. I have already set up a dedicated 2.4ghz home connection with the correct WPA protocol, but no dice. The local Bluetooth connection for local monitoring does work, though. All in all, I am very happy with the product, especially for the price. Future revisions may want to look at improving functionality for the above-mentioned points."
+      }
+    ]
+  }
+}
