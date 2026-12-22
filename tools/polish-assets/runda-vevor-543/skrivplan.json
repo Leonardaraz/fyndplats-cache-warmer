@@ -1,0 +1,317 @@
+{
+ "runda": "runda-vevor-543",
+ "produkter": [
+  {
+   "kort": "73868b04",
+   "pid": "73868b04-4eb3-48a9-985d-5e75e2d8eef7",
+   "namn": "Kanalfläkt 101,6 mm med EC-motor och app",
+   "slug": "kanalflakt-ec-101-mm-sensor-app",
+   "html": "<p>Kanalfläkt på 101,6 mm med EC-motor, sensor för temperatur och fukt och styrning i 10 hastigheter. För odlingstält, källare och utrymmen med elektronik.</p>\n\n<h2>Flöde för små utrymmen</h2>\n<p>Fläkten flyttar 349 kubikmeter luft i timmen och ger ett tryck på 350 Pa.</p>\n\n<h2>Styr efter klimatet</h2>\n<p>Fyra automatiska lägen låter temperatur och luftfuktighet bestämma farten. Du kan också följa och ändra värdena i en app.</p>\n\n<h2>EC-motor med koppar</h2>\n<p>Motorn drar 25 W och är byggd för att kunna gå under lång tid.</p>\n\n<h2>Komplettera med kanaler</h2>\n<p>Kanaler, kopplingar och upphängningsremmar köps separat.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Anslutning 101,6 mm</p></li>\n<li><p>349 kubikmeter i timmen</p></li>\n<li><p>10 hastigheter</p></li>\n<li><p>Sensor för temperatur och fukt</p></li>\n<li><p>4 automatiska lägen</p></li>\n<li><p>Styrning med app</p></li>\n<li><p>Vikt 1,95 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Anslutning:</span> 101,6 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Luftflöde:</span> 349 kubikmeter i timmen</p></li>\n<li><p><span style=\"font-weight: 700\">Lufttryck:</span> 350 Pa</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 25 W</p></li>\n<li><p><span style=\"font-weight: 700\">Varvtal:</span> 3000 varv/min</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 30,5 x 21 x 18,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Styrning:</span> PWM och app</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 1,95 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av utsidan med en torr trasa och håll fläktbladen fria från damm.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken kanal passar?</span></p>\n<p>Fläkten har anslutning på 101,6 mm.</p>\n<p><span style=\"font-weight: 700\">Hur mycket luft flyttar den?</span></p>\n<p>349 kubikmeter i timmen.</p>\n<p><span style=\"font-weight: 700\">Kan den styras automatiskt?</span></p>\n<p>Ja, det finns 4 automatiska lägen som utgår från temperatur och fukt.</p>\n<p><span style=\"font-weight: 700\">Följer kanaler med?</span></p>\n<p>Kanaler, kopplingar och remmar köps separat.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>1,95 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar fläkten från flera håll och monterad vid en maskin med utsugsslang.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Bryt strömmen före montering och rengöring.</li>\n<li>Håll fläkten borta från vatten.</li>\n<li>Håll fingrar och föremål borta från öppningarna.</li>\n</ul>",
+   "seoTitel": "Kanalfläkt 101,6 mm med EC-motor | Fyndplats",
+   "seoBesk": "Kanalfläkt med EC-motor, 101,6 mm anslutning, 10 hastigheter, sensor för temperatur och fukt och styrning med app.",
+   "media": [
+    {
+     "id": "b379ce_80230ae6e845402ea731c0d5a47b0144~mv2.jpg",
+     "altText": "Svart och orange kanalfläkt sedd ovanifrån"
+    },
+    {
+     "id": "b379ce_257537b29cd644f7995b1b9ae2730580~mv2.jpg",
+     "altText": "Fläkten ansluten med slang till en lasermaskin"
+    },
+    {
+     "id": "b379ce_f2f6d2e49fe94b29a509378f415cacb1~mv2.jpg",
+     "altText": "Kanalfläkten snett från sidan med kopplingsdosa"
+    },
+    {
+     "id": "b379ce_a6f8bd88faca42579aba69ce5d081e06~mv2.jpg",
+     "altText": "Fläkten med pil för luftens riktning"
+    },
+    {
+     "id": "b379ce_cb3f4af876a449659ebb8005379d179d~mv2.jpg",
+     "altText": "Kanalfläkten rakt ovanifrån på sitt fäste"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Värme, ventilation & AC"
+   ],
+   "sku": "FP-inline-kanalflakt-349-m",
+   "variantId": "6881bf80-ed83-4e2f-a667-532a69be3216",
+   "textHash": "006e57654c89c6a8",
+   "textTecken": 2568
+  },
+  {
+   "kort": "f5ceb04b",
+   "pid": "f5ceb04b-a75f-49df-89a4-562bf6e8f2ae",
+   "namn": "Hydraulisk avdragare 15 ton med 3 käftar",
+   "slug": "hydraulisk-avdragare-15-ton-3-kaftar",
+   "html": "<p>Hydraulisk avdragare på 15 ton med pump, cylinder och käftar i ett. Drar nav, lager, kugghjul och remskivor från axlar.</p>\n\n<h2>Två eller tre käftar</h2>\n<p>Montera käftarna efter delen som ska loss och justera dem i höjd.</p>\n\n<h2>Vridbart pumphuvud</h2>\n<p>Huvudet går att vrida 360 grader så att handtaget hamnar där du kommer åt.</p>\n\n<h2>Liggande eller stående</h2>\n<p>Avdragaren kan användas både horisontellt och vertikalt.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Dragkraft 15 ton</p></li>\n<li><p>2 eller 3 justerbara käftar</p></li>\n<li><p>Pumphuvud som vrids 360 grader</p></li>\n<li><p>Räckvidd upp till 180 mm</p></li>\n<li><p>Spridning 100 till 300 mm</p></li>\n<li><p>Slaglängd 50 mm</p></li>\n<li><p>Säkerhetsventil</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Dragkraft:</span> 15 ton</p></li>\n<li><p><span style=\"font-weight: 700\">Antal käftar:</span> 2 eller 3</p></li>\n<li><p><span style=\"font-weight: 700\">Slaglängd:</span> 50 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Räckvidd:</span> 0 till 180 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Spridning:</span> 100 till 300 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> smitt stål</p></li>\n<li><p><span style=\"font-weight: 700\">Utförande:</span> pump och cylinder i ett</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av kolven och käftarna efter användning och förvara verktyget torrt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur stor kraft har den?</span></p>\n<p>15 ton.</p>\n<p><span style=\"font-weight: 700\">Hur brett kan käftarna greppa?</span></p>\n<p>Spridningen går från 100 till 300 mm.</p>\n<p><span style=\"font-weight: 700\">Hur djupt når den?</span></p>\n<p>Upp till 180 mm.</p>\n<p><span style=\"font-weight: 700\">Kan jag använda två käftar?</span></p>\n<p>Ja, du väljer två eller tre.</p>\n<p><span style=\"font-weight: 700\">Vad används den till?</span></p>\n<p>Nav, flänsar, kugghjul, lager, remskivor och svänghjul.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar avdragaren med tre käftar och pumphandtag från olika håll.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Använd skyddsglasögon.</li>\n<li>Stå vid sidan av avdragaren när trycket byggs upp.</li>\n<li>Kontrollera att käftarna sitter stadigt före pumpning.</li>\n<li>Belasta högst med 15 ton.</li>\n</ul>",
+   "seoTitel": "Hydraulisk avdragare 15 ton | Fyndplats",
+   "seoBesk": "Hydraulisk avdragare på 15 ton med 2 eller 3 käftar, vridbart pumphuvud och spridning 100 till 300 mm.",
+   "media": [
+    {
+     "id": "b379ce_405d38d0e02d46ba9128ed82b7110bd3~mv2.jpg",
+     "altText": "Gul hydraulisk avdragare med tre käftar och handtag"
+    },
+    {
+     "id": "b379ce_76164ff714984ff8bcddb0a431d0bc36~mv2.jpg",
+     "altText": "Avdragaren med handtaget riktat åt höger"
+    },
+    {
+     "id": "b379ce_dcd3efb2acd441b6b5bab680607cccc1~mv2.jpg",
+     "altText": "Avdragaren sedd framifrån med spetsen nedåt"
+    },
+    {
+     "id": "b379ce_423b89908a574b0bb86ca9eb687e8a9a~mv2.jpg",
+     "altText": "Avdragaren med handtaget riktat åt vänster"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Verkstadsutrustning"
+   ],
+   "sku": "FP-15-tons-hydraulisk",
+   "variantId": "d0fc7340-8d4e-43b5-b521-0441adaee248",
+   "textHash": "df5dc87956adf880",
+   "textTecken": 2352
+  },
+  {
+   "kort": "df9b9ca7",
+   "pid": "df9b9ca7-3e18-4ea6-b300-8c2ea656c3e8",
+   "namn": "Timmertång med 4 klor och vridbar krok, 1300 kg",
+   "slug": "timmertang-4-klor-vridbar-krok",
+   "html": "<p>Timmertång med 4 klor för lyft och släpning av stockar med kran, traktor eller lastare. Lyfter upp till 1300 kg i rörelse.</p>\n\n<h2>Fyra klor som griper</h2>\n<p>De tandade klorna biter i barken och håller stocken på plats under lyftet.</p>\n\n<h2>Vridbar krok</h2>\n<p>Kroken snurrar 360 grader så att stocken kan vändas i rätt läge.</p>\n\n<h2>Smitt stål</h2>\n<p>Tången är tillverkad i 45-stål med pulverlack mot rost.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>4 tandade klor</p></li>\n<li><p>Dynamisk last 1300 kg</p></li>\n<li><p>Statisk last 1500 kg</p></li>\n<li><p>Öppning upp till 914 mm</p></li>\n<li><p>Krok som vrids 360 grader</p></li>\n<li><p>Pulverlackerat stål</p></li>\n<li><p>Vikt 17 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Dynamisk last:</span> 1300 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Statisk last:</span> 1500 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Greppstorlek:</span> 812 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Största öppning:</span> 914 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 460 x 240 x 975 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> 45-stål</p></li>\n<li><p><span style=\"font-weight: 700\">Antal klor:</span> 4</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 17 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Borsta bort bark och smuts, smörj lederna och förvara tången torrt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur mycket får den lyfta?</span></p>\n<p>Högst 1300 kg i rörelse och 1500 kg stillastående.</p>\n<p><span style=\"font-weight: 700\">Hur grova stockar tar den?</span></p>\n<p>Öppningen är som mest 914 mm.</p>\n<p><span style=\"font-weight: 700\">Vilka maskiner passar den till?</span></p>\n<p>Traktorer, fyrhjulingar, lastbilar och truckar med lyftanordning.</p>\n<p><span style=\"font-weight: 700\">Kan kroken snurra?</span></p>\n<p>Ja, hela 360 grader.</p>\n<p><span style=\"font-weight: 700\">Vad väger tången?</span></p>\n<p>17 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar den orange tången öppen och stängd och med en stock i greppet.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Håll människor borta från hängande last.</li>\n<li>Kontrollera tången, kroken och kedjan före varje lyft.</li>\n<li>Lyft högst 1300 kg.</li>\n</ul>",
+   "seoTitel": "Timmertång med 4 klor 1300 kg | Fyndplats",
+   "seoBesk": "Timmertång med 4 tandade klor och vridbar krok för lyft av stockar upp till 1300 kg. Öppning upp till 914 mm.",
+   "media": [
+    {
+     "id": "b379ce_136a38a485d94a0dba5f455304dad568~mv2.jpg",
+     "altText": "Tången lyfter en grov stock i en skog"
+    },
+    {
+     "id": "b379ce_8af499533bff4ef78732e083bc7a068d~mv2.jpg",
+     "altText": "Orange timmertång snett framifrån"
+    },
+    {
+     "id": "b379ce_e4a102a22efa4671bf44768f33bcabcf~mv2.jpg",
+     "altText": "Tången helt öppnad sedd framifrån"
+    },
+    {
+     "id": "b379ce_27d7d969312f4a07a692400760d883f7~mv2.jpg",
+     "altText": "Timmertången hängande med klorna nedåt"
+    },
+    {
+     "id": "b379ce_4348edad097946bfa70cf5ef4af320d6~mv2.jpg",
+     "altText": "Tången liggande på sidan"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Lyft & transport"
+   ],
+   "sku": "FP-36-tums-timmerlyfttang",
+   "variantId": "affb289c-0e8a-4ef0-830c-abdddaeef453",
+   "textHash": "0fae02d80963e81c",
+   "textTecken": 2329
+  },
+  {
+   "kort": "657ff340",
+   "pid": "657ff340-3b25-4342-bf65-0c682ed2b988",
+   "namn": "Poolpump 1350 W med variabel hastighet och app",
+   "slug": "poolpump-variabel-hastighet-1350-w",
+   "html": "<p>Poolpump på 1350 W med variabel hastighet, filterkorg, timer och styrning med app. För pooler både ovan mark och nedgrävda.</p>\n\n<h2>Välj rätt fart</h2>\n<p>Varvtalet ställs mellan 1000 och 2900 varv/min och det finns 4 förinställda lägen.</p>\n\n<h2>Självsugande</h2>\n<p>Pumpen kan suga upp vatten från 3 m och lyfter upp till 16 m.</p>\n\n<h2>Filterkorg</h2>\n<p>Löv, hår och sand fångas i en korg som går att lyfta ur och tömma.</p>\n\n<h2>Styr från telefonen</h2>\n<p>Starta, ändra hastighet och ställ timern i appen.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>1350 W med variabel hastighet</p></li>\n<li><p>Flöde upp till 30 000 l/h</p></li>\n<li><p>4 förinställda lägen</p></li>\n<li><p>Timer och appstyrning</p></li>\n<li><p>Lyfthöjd upp till 16 m</p></li>\n<li><p>Kapslingsklass IPX5</p></li>\n<li><p>Anslutningar på 50 mm</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 220 till 240 V, 50 eller 60 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Maxeffekt:</span> 1350 W</p></li>\n<li><p><span style=\"font-weight: 700\">Maxflöde:</span> 30 000 l/h</p></li>\n<li><p><span style=\"font-weight: 700\">Maxlyfthöjd:</span> 16 m</p></li>\n<li><p><span style=\"font-weight: 700\">Varvtal:</span> 1000 till 2900 varv/min</p></li>\n<li><p><span style=\"font-weight: 700\">Anslutningar:</span> 50 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vattentemperatur:</span> 0 till 50 grader</p></li>\n<li><p><span style=\"font-weight: 700\">Kapslingsklass:</span> IPX5</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Töm och skölj filterkorgen regelbundet. Töm pumpen på vatten före vintern.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Kan hastigheten ändras?</span></p>\n<p>Ja, mellan 1000 och 2900 varv/min.</p>\n<p><span style=\"font-weight: 700\">Vilken slang eller rör passar?</span></p>\n<p>Inlopp och utlopp har en innerdiameter på 50 mm.</p>\n<p><span style=\"font-weight: 700\">Kan den suga upp vatten själv?</span></p>\n<p>Ja, från 3 m.</p>\n<p><span style=\"font-weight: 700\">Finns det timer?</span></p>\n<p>Ja, och den går att ställa i appen.</p>\n<p><span style=\"font-weight: 700\">Hur stora partiklar släpper den igenom?</span></p>\n<p>Upp till 5,5 mm.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar pumpen från olika håll och kopplad till rör vid en bassäng.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Anslut pumpen till jordat uttag med jordfelsbrytare.</li>\n<li>Fyll pumphuset med vatten före start.</li>\n<li>Bryt strömmen före rengöring och service.</li>\n</ul>",
+   "seoTitel": "Poolpump 1350 W med variabel hastighet | Fyndplats",
+   "seoBesk": "Självsugande poolpump på 1350 W med variabel hastighet, 4 lägen, timer, appstyrning och filterkorg.",
+   "media": [
+    {
+     "id": "b379ce_98273c91b2384ee298d70de6f5b471d6~mv2.jpg",
+     "altText": "Svart poolpump med filterhus sedd från sidan"
+    },
+    {
+     "id": "b379ce_ce2f62ea37e244dfb837d140a50c845d~mv2.jpg",
+     "altText": "Pumpen kopplad till vita rör vid en bassäng"
+    },
+    {
+     "id": "b379ce_ffa5f95f60ea49bebf1f1ec500f69441~mv2.jpg",
+     "altText": "Poolpumpen bakifrån med motor och kabel"
+    },
+    {
+     "id": "b379ce_ec26da3fe8ea4cc7bd08e9a8fbc4b241~mv2.jpg",
+     "altText": "Pumpen med öppet lock över kontrollpanelen"
+    },
+    {
+     "id": "b379ce_d6da38703b124bedbe72bb575c3d4f18~mv2.jpg",
+     "altText": "Poolpumpen snett framifrån med inloppet synligt"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Pool & spa"
+   ],
+   "sku": "FP-poolpump-variabel",
+   "variantId": "5a91c6bc-d042-4cbd-9378-aa06ccde4b13",
+   "textHash": "c8b0849cbdfb4eaa",
+   "textTecken": 2515
+  },
+  {
+   "kort": "dfdc46b5",
+   "pid": "dfdc46b5-5cd0-4088-bec4-f3e9e1b46ce2",
+   "namn": "Avloppskamera 50 m med lokalisering och 9 tums skärm",
+   "slug": "avloppskamera-50-m-lokalisering-512hz",
+   "html": "<p>Rörkamera med 50 m kabel, 9 tums skärm och lokalisering på 512 Hz. Du ser vad som sitter i avloppet och kan leta upp platsen ovanifrån.</p>\n\n<h2>Bild som hålls rätt väg</h2>\n<p>Kamerahuvudet nivellerar sig självt. 12 LED-lampor med steglös styrka lyser upp röret.</p>\n\n<h2>Hitta rätt ställe</h2>\n<p>Sändaren i kamerahuvudet och den medföljande mottagaren visar var i marken kameran befinner sig.</p>\n\n<h2>Kabel med markeringar</h2>\n<p>Den halvstyva glasfiberkabeln är märkt med 0,9 m mellanrum så att du ser hur långt in du är.</p>\n\n<h2>Spara inspektionen</h2>\n<p>Ta foton och spela in film på minneskortet på 32 GB.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>50 m kabel med markeringar</p></li>\n<li><p>9 tums skärm med solskydd</p></li>\n<li><p>Lokalisering på 512 Hz</p></li>\n<li><p>Självnivellerande kamera</p></li>\n<li><p>12 LED-lampor</p></li>\n<li><p>Vattentät lins, klass IP68</p></li>\n<li><p>Batteri på 4500 mAh</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Kabellängd:</span> 50 m</p></li>\n<li><p><span style=\"font-weight: 700\">Skärm:</span> 9 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Kameradiameter:</span> 23 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Raka rör:</span> 25 till 150 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vinklade rör:</span> 50 till 150 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Batteri:</span> 4500 mAh, 6 till 8 timmar</p></li>\n<li><p><span style=\"font-weight: 700\">Zoom:</span> 36 gånger digital</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 7,1 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av kabeln och kamerahuvudet efter varje jobb före inrullning i väskan.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur lång är kabeln?</span></p>\n<p>50 m.</p>\n<p><span style=\"font-weight: 700\">Vilka rör passar kameran?</span></p>\n<p>Raka rör från 25 till 150 mm och vinklade från 50 till 150 mm.</p>\n<p><span style=\"font-weight: 700\">Hur länge räcker batteriet?</span></p>\n<p>6 till 8 timmar.</p>\n<p><span style=\"font-weight: 700\">Följer batteriet till mottagaren med?</span></p>\n<p>Det köps separat.</p>\n<p><span style=\"font-weight: 700\">Kan jag spara film?</span></p>\n<p>Ja, film och foton sparas på kortet på 32 GB.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar väskan med skärm och kabel, mottagaren och en inspektion på en byggplats.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Böj kabeln mjukt och undvik skarpa vinklar.</li>\n<li>Ladda batteriet under uppsikt.</li>\n<li>Använd handskar vid arbete i avlopp.</li>\n</ul>",
+   "seoTitel": "Avloppskamera 50 m med lokalisering | Fyndplats",
+   "seoBesk": "Avloppskamera med 50 m kabel, 9 tums skärm, lokalisering på 512 Hz, självnivellerande kamera och 32 GB-kort.",
+   "media": [
+    {
+     "id": "b379ce_e6f0759b49af47a390219aca94fd4b7a~mv2.jpg",
+     "altText": "Öppen väska med skärm, gul kabel och mottagare"
+    },
+    {
+     "id": "b379ce_491845c5e4c64e6fb41a3e405588e69a~mv2.jpg",
+     "altText": "En man för ner kameran i ett hål på en byggplats"
+    },
+    {
+     "id": "b379ce_ac8d29ae14d9435085d67e5fc5f07a44~mv2.jpg",
+     "altText": "Väskan med skärmens solskydd och mottagaren framför"
+    },
+    {
+     "id": "b379ce_692b03ef405f4b50b1aec7cde6c8443f~mv2.jpg",
+     "altText": "Avloppskameran med mottagaren stående bredvid"
+    },
+    {
+     "id": "b379ce_c9d557d7b3d94eecbc888e12e286b2d3~mv2.jpg",
+     "altText": "Stängd väska och mottagare"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "VVS & vatten"
+   ],
+   "sku": "FP-avloppskamera-512hz",
+   "variantId": "0d16828b-e3e9-4acf-8c19-47b82e695421",
+   "textHash": "c12d9d723f225cc4",
+   "textTecken": 2571
+  },
+  {
+   "kort": "0ad76eee",
+   "pid": "0ad76eee-78b2-4338-b757-705484bea2dd",
+   "namn": "Häftpistol för tryckluft, 80-serien 21 gauge",
+   "slug": "haftpistol-tryckluft-80-serien",
+   "html": "<p>Lufttryckshäftpistol för fintrådsklammer i 80-serien. Till möbelklädsel, ramar, dekorlister och andra jobb med tyg och trä.</p>\n\n<h2>Klammer i 80-serien</h2>\n<p>Passar klammer med 12,8 mm krona och 6 till 16 mm längd.</p>\n\n<h2>Rymmer många klammer</h2>\n<p>Magasinet tar upp till 150 klammer så att du kan arbeta längre mellan påfyllningarna.</p>\n\n<h2>Ett skott i taget</h2>\n<p>Sekventiell avfyrning ger kontroll, och greppet i gummi ligger stadigt i handen.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>21 gauge</p></li>\n<li><p>Klammer i 80-serien</p></li>\n<li><p>Upp till 150 klammer</p></li>\n<li><p>Klammerlängd 6 till 16 mm</p></li>\n<li><p>Aluminiumlegering</p></li>\n<li><p>Säkerhetsavtryckare</p></li>\n<li><p>Vikt 1 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Tjocklek:</span> 21 gauge</p></li>\n<li><p><span style=\"font-weight: 700\">Kronbredd:</span> 12,8 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Klammerlängd:</span> 6 till 16 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Magasin:</span> 150 klammer</p></li>\n<li><p><span style=\"font-weight: 700\">Arbetstryck:</span> 70 till 100 PSI</p></li>\n<li><p><span style=\"font-weight: 700\">Luftinlopp:</span> 1/4 tum NPT</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 220 x 145 x 45 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 1 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Droppa lite verktygsolja i luftintaget före användning och torka av verktyget efteråt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka klammer passar?</span></p>\n<p>Fintrådsklammer i 80-serien med 12,8 mm krona.</p>\n<p><span style=\"font-weight: 700\">Följer klammer med?</span></p>\n<p>Klammer köps separat.</p>\n<p><span style=\"font-weight: 700\">Vad krävs för att använda den?</span></p>\n<p>En kompressor, som köps separat.</p>\n<p><span style=\"font-weight: 700\">Vilken luftkoppling har den?</span></p>\n<p>1/4 tum NPT.</p>\n<p><span style=\"font-weight: 700\">Hur mycket väger den?</span></p>\n<p>1 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar häftpistolen från flera håll, i en hand och tillsammans med nycklar och häfte.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Använd skyddsglasögon.</li>\n<li>Koppla bort luften före påfyllning och service.</li>\n<li>Håll händer och fingrar borta från mynningen.</li>\n</ul>",
+   "seoTitel": "Lufthäftpistol 80-serien 21 gauge | Fyndplats",
+   "seoBesk": "Häftpistol för tryckluft med magasin för 150 klammer i 80-serien. Till möbelklädsel, ramar och lister.",
+   "media": [
+    {
+     "id": "b379ce_4753f8f86a5d40b3ae9908b5e3981c61~mv2.jpg",
+     "altText": "Orange häftpistol för tryckluft sedd från sidan"
+    },
+    {
+     "id": "b379ce_f40551cff0fe404f81ef699bf4b79d74~mv2.jpg",
+     "altText": "En hand håller häftpistolen"
+    },
+    {
+     "id": "b379ce_133a0e1a062a4753957d3c0071dc6e82~mv2.jpg",
+     "altText": "Häftpistolen med två insexnycklar och ett häfte"
+    },
+    {
+     "id": "b379ce_6cd1b7949fba491e96d167212f81422a~mv2.jpg",
+     "altText": "Häftpistolen sedd med magasinet upprätt"
+    },
+    {
+     "id": "b379ce_f27278c3eb284d31bcd234893505d605~mv2.jpg",
+     "altText": "Häftpistolen med handtag och luftkoppling"
+    },
+    {
+     "id": "b379ce_46f786daf29345fe91499ad9bcdb933b~mv2.jpg",
+     "altText": "Häftpistolen snett framifrån"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Kompressorer & tryckluft"
+   ],
+   "sku": "FP-pneumatisk-haftpistol-21",
+   "variantId": "69f7dea5-15ba-4f9c-9126-24e27ec7de86",
+   "textHash": "5bef66afa7816974",
+   "textTecken": 2356
+  },
+  {
+   "kort": "790b39d7",
+   "pid": "790b39d7-3f6b-4943-851a-fb3ad9cbccfa",
+   "namn": "Frekvensomriktare 7,5 kW, 220 V in och trefas ut",
+   "slug": "frekvensomriktare-7-5-kw-220v",
+   "html": "<p>Frekvensomriktare på 7,5 kW som tar 220 V, enfas eller trefas, och driver en trefasmotor med valbart varvtal.</p>\n\n<h2>Varvtal efter jobbet</h2>\n<p>Utfrekvensen ställs från 0 till 400 Hz för fräsar, pumpar, kompressorer och andra maskiner.</p>\n\n<h2>Display och knappar</h2>\n<p>Sköt start och varvtal på framsidan. Panelen kan lossas för fjärrstyrning.</p>\n\n<h2>Skydd och kylning</h2>\n<p>Skydd mot överström, överbelastning, överspänning och fasbortfall samt fläkt och ventilationshål.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>7,5 kW eller 10 hk</p></li>\n<li><p>Ingång 220 V enfas eller trefas</p></li>\n<li><p>Utfrekvens 0 till 400 Hz</p></li>\n<li><p>Löstagbar manöverpanel</p></li>\n<li><p>Flamskyddad ABS-kapsling</p></li>\n<li><p>Fläktkyld</p></li>\n<li><p>Vikt 2,56 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 7,5 kW</p></li>\n<li><p><span style=\"font-weight: 700\">Inström:</span> 35 A</p></li>\n<li><p><span style=\"font-weight: 700\">Ingångsspänning:</span> 220 V, 1 eller 3 faser</p></li>\n<li><p><span style=\"font-weight: 700\">Ingångsfrekvens:</span> 40 till 60 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Utgångsspänning:</span> 220 V trefas</p></li>\n<li><p><span style=\"font-weight: 700\">Utfrekvens:</span> 0 till 400 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 219 x 149 x 178 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 2,56 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Håll ventilationshålen och fläkten fria från damm och spån.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Kan jag mata den med enfas?</span></p>\n<p>Ja, ingången tar 220 V enfas eller trefas.</p>\n<p><span style=\"font-weight: 700\">Hur stor motor kan den driva?</span></p>\n<p>Motorns effekt ska vara högst 7,5 kW, och vid tung last bör marginalen vara god.</p>\n<p><span style=\"font-weight: 700\">Vilken säkring krävs?</span></p>\n<p>Anläggningen ska klara en inström på 35 A.</p>\n<p><span style=\"font-weight: 700\">Vad är utfrekvensen?</span></p>\n<p>0 till 400 Hz.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>2,56 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar omriktaren från flera håll med display, knappar och fläkt.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Låt en behörig elektriker installera omriktaren.</li>\n<li>Kontrollera att säkring och ledningar klarar 35 A.</li>\n<li>Anslut till 220 V. Vanligt svenskt trefasnät har högre spänning än så.</li>\n<li>Stäng av strömmen före inkoppling.</li>\n</ul>",
+   "seoTitel": "Frekvensomriktare 7,5 kW 220 V | Fyndplats",
+   "seoBesk": "Frekvensomriktare 7,5 kW för trefasmotorer. Ingång 220 V enfas eller trefas, utfrekvens 0 till 400 Hz.",
+   "media": [
+    {
+     "id": "b379ce_b75db414ae4b4d248317ea6d7c7ee6cb~mv2.jpg",
+     "altText": "Svart frekvensomriktare framifrån med display"
+    },
+    {
+     "id": "b379ce_1ce3848e3c4d4ac69f9546f553f08a02~mv2.jpg",
+     "altText": "Omriktaren snett från sidan"
+    },
+    {
+     "id": "b379ce_da7bd9f89cef430b96aa3d50e216e869~mv2.jpg",
+     "altText": "Manöverpanelen med knappar och varningsetikett"
+    },
+    {
+     "id": "b379ce_cec61f6fd6c54e3cb651f97a04fcf20f~mv2.jpg",
+     "altText": "Omriktaren ovanifrån med fläkt"
+    },
+    {
+     "id": "b379ce_8145b09676b64dd1a1828013eb192b33~mv2.jpg",
+     "altText": "Frekvensomriktaren liggande med plintar på sidan"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Verkstadsmaskiner"
+   ],
+   "sku": "FP-vfd-10-hk-7-5-kw-35-a-1",
+   "variantId": "a9aa0419-9242-4283-913d-f86a9453db45",
+   "textHash": "d56d739268bf9678",
+   "textTecken": 2546
+  },
+  {
+   "kort": "f2c3bae6",
+   "pid": "f2c3bae6-5de1-4f3a-b2a3-218f12979b1a",
+   "namn": "Poolpump 1118 W för pooler ovan mark",
+   "slug": "poolpump-1118-w-ovan-mark",
+   "html": "<p>Poolpump på 1118 W med kopparmotor och filterkorg för pooler ovan mark, spabad och bubbelpooler.</p>\n\n<h2>Flyttar mycket vatten</h2>\n<p>Pumpen ger upp till 378 l/min och lyfter upp till 15 m.</p>\n\n<h2>Motor med överhettningsskydd</h2>\n<p>Kopparlindad motor i aluminiumhölje med inbyggt termiskt skydd och jordanslutning.</p>\n\n<h2>Lätt att hålla ren</h2>\n<p>Genom det klara locket ser du när filterkorgen ska tömmas.</p>\n\n<h2>Till sandfilter</h2>\n<p>Pumpen kan kopplas till sandfilter på 19 till 22 tum. Filtret köps separat.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>1118 W eller 1,5 hk</p></li>\n<li><p>Upp till 378 l/min</p></li>\n<li><p>Lyfthöjd upp till 15 m</p></li>\n<li><p>Genomskinligt lock</p></li>\n<li><p>Termiskt överhettningsskydd</p></li>\n<li><p>Hölje i PP</p></li>\n<li><p>Sladd på 1,5 m</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 1118 W</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 220 till 240 V, 50 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Varvtal:</span> 2850 varv/min</p></li>\n<li><p><span style=\"font-weight: 700\">Maxflöde:</span> 378 l/min</p></li>\n<li><p><span style=\"font-weight: 700\">Maxlyfthöjd:</span> 15 m</p></li>\n<li><p><span style=\"font-weight: 700\">Sladd:</span> 1,5 m</p></li>\n<li><p><span style=\"font-weight: 700\">Sandfilter:</span> 19 till 22 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 570 x 205 x 330 mm</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Töm filterkorgen ofta och töm pumpen på vatten före vintern.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur mycket vatten flyttar den?</span></p>\n<p>Upp till 378 l/min.</p>\n<p><span style=\"font-weight: 700\">Vilka bad passar den till?</span></p>\n<p>Pooler ovan mark, spabad och bubbelpooler.</p>\n<p><span style=\"font-weight: 700\">Följer sandfilter med?</span></p>\n<p>Filtret köps separat.</p>\n<p><span style=\"font-weight: 700\">Hur lång är sladden?</span></p>\n<p>1,5 m.</p>\n<p><span style=\"font-weight: 700\">Har den överhettningsskydd?</span></p>\n<p>Ja, motorn har ett inbyggt termiskt skydd.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar pumpen från olika håll, med kopplingar och bredvid en pool.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Anslut pumpen till jordat uttag med jordfelsbrytare.</li>\n<li>Fyll pumphuset med vatten före start.</li>\n<li>Bryt strömmen före rengöring och service.</li>\n<li>Pumpen ska användas fristående från ackumulatortankar.</li>\n</ul>",
+   "seoTitel": "Poolpump 1118 W för pool ovan mark | Fyndplats",
+   "seoBesk": "Poolpump på 1118 W med upp till 378 l/min, filterkorg och termiskt skydd för pooler ovan mark och spabad.",
+   "media": [
+    {
+     "id": "b379ce_0c2ccf2d0d7f49588be989c836f960b1~mv2.jpg",
+     "altText": "Svart poolpump med genomskinligt lock"
+    },
+    {
+     "id": "b379ce_263342c45e784df8adadfc0876595623~mv2.jpg",
+     "altText": "Pumpen på ett trädäck bredvid en pool"
+    },
+    {
+     "id": "b379ce_b1cb4a3f42c744718e1bd0f9101f83df~mv2.jpg",
+     "altText": "Poolpumpen med två vita kopplingar framför"
+    },
+    {
+     "id": "b379ce_0d3b9c0456e14447a2d1eaf9ce1bdb5c~mv2.jpg",
+     "altText": "Pumpen från motorsidan"
+    },
+    {
+     "id": "b379ce_34a2135080324a6c84f6abc2dc44d5d7~mv2.jpg",
+     "altText": "Poolpumpen rakt framifrån med filterhuset"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Pool & spa"
+   ],
+   "sku": "FP-ovanmarkspump-pool-1118",
+   "variantId": "03b170f5-191e-4255-a3b4-e619a59ec186",
+   "textHash": "55e9c16a488b0c01",
+   "textTecken": 2491
+  }
+ ]
+}
