@@ -1,0 +1,140 @@
+{
+  "a823b449": {
+    "productId": "a823b449-826d-48c6-9966-bc0f575df530",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": []
+  },
+  "5a87f1ff": {
+    "productId": "5a87f1ff-4073-4ab4-a31d-d40b04e85fbc",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "c703ec32": {
+    "productId": "c703ec32-933e-4159-a17f-e6791cbea3e9",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "23260415": {
+    "productId": "23260415-83be-491c-8d0e-2dda3369627a",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1ki2ezv",
+        "betyg": 5,
+        "datum": "2024-09-12",
+        "foton": 0,
+        "text": "Excellent compatibility! This product works perfectly with my system. It's truly plug-and-play."
+      }
+    ]
+  },
+  "7c07162e": {
+    "productId": "7c07162e-7198-40f2-9074-e73236919d29",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1ow4npp",
+        "betyg": 5,
+        "datum": "2026-08-14",
+        "foton": 0,
+        "text": "Bought it for home use and it fits perfectly. Good value for what you get. Just what I was after."
+      },
+      {
+        "id": "gen-15acf2e",
+        "betyg": 4,
+        "datum": "2026-07-21",
+        "foton": 0,
+        "text": "Efficace simple avec un très bon rapport qualité prix. Dommage que l’écran ai lâché"
+      },
+      {
+        "id": "gen-sohxj6",
+        "betyg": 4,
+        "datum": "2026-04-17",
+        "foton": 0,
+        "text": "The kit had a few parts missing.But otherwise seems to be a quality product.I recommend \"a buy\""
+      }
+    ]
+  },
+  "68b5952b": {
+    "productId": "68b5952b-4c48-484a-84cb-f02d14c0059a",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": []
+  },
+  "e8ec1018": {
+    "productId": "e8ec1018-ca21-481e-ae3a-f05814e7beb9",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "1df41579": {
+    "productId": "1df41579-0d83-4f2e-b32b-682520db0713",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-18cllfv",
+        "betyg": 5,
+        "datum": "2026-10-21",
+        "foton": 0,
+        "text": "Funciona perfectamente,no parece frágil y corta corriente cuando llega al tope de presión marcado. No se calienta en exceso, hablo de llenar solo un PCP, no botellas grandes ni scuba, pero vigilando el termómetro no debe ir nada mal."
+      },
+      {
+        "id": "gen-13sfy9q",
+        "betyg": 5,
+        "datum": "2026-10-17",
+        "foton": 0,
+        "text": "Bra kompressor till mitt luftgevär, pumpar förvånade snabbt till full tank."
+      },
+      {
+        "id": "gen-18wodx1",
+        "betyg": 5,
+        "datum": "2026-09-25",
+        "foton": 0,
+        "text": "Gekocht nadat ik een video had gezien op YouTube. De prijs is zo aantrekkelijk tegenover andere merken/vergelijkbare compressors dat je bijna denkt; Dit moet een scam zijn! Gelukkig bleek Vevor inderdaad te zijn wat ik hoopte. Kwaliteit met een eerlijke prijs, hoe ongelooflijk ook. Aanrader!"
+      },
+      {
+        "id": "gen-mlsllt",
+        "betyg": 5,
+        "datum": "2026-09-19",
+        "foton": 0,
+        "text": "Mi è arrivato da poco e per ora ho fatto solo quattro cariche, però ho riscontrato che è molto più veloce di quanto dichiarato nelle caratteristiche. Per ora posso dire che ha un'ottimo rapporto qualità/prezzo. Speriamo di non dover cambiare il mio giudizio in futuro. Molto consigliato."
+      },
+      {
+        "id": "gen-1gnt10w",
+        "betyg": 5,
+        "datum": "2026-09-17",
+        "foton": 0,
+        "text": "Super god kompressor. Bruger den til at pumpe luftgevær 👍"
+      }
+    ]
+  }
+}
