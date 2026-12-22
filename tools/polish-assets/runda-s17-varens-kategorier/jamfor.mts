@@ -1,7 +1,7 @@
-// node --experimental-strip-types --no-warnings jamfor.mts <sökväg till headless-site>
+// node --experimental-strip-types --no-warnings jamfor.mts <sökväg till headless-site> [rundans katalog]
 import { readFileSync, readdirSync } from "node:fs";
 const BUTIK = process.argv[2]; // sökväg till headless-site
-const KALLA = new URL(".", import.meta.url).pathname.replace(/\/$/, "");
+const KALLA = (process.argv[3] ?? new URL(".", import.meta.url).pathname).replace(/\/$/, "");
 const { CATEGORY_SEO } = await import(BUTIK + "/lib/category-seo.ts");
 const { CATEGORY_CONTENT } = await import(BUTIK + "/lib/category-content.ts");
 let fel = 0, n = 0;

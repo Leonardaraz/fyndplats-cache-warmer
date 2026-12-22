@@ -7,12 +7,20 @@ Posterna genereras ur <slug>-text.json här bredvid, så inget skrivs av för ha
 Kör sedan jamfor.mts, som importerar båda filerna och jämför dem mot källan.
 """
 import json, re, sys, os
-KALLA = os.path.dirname(os.path.abspath(__file__))
-BUTIK = sys.argv[1]  # sökväg till en utcheckning av headless-site
+ARG = sys.argv[1:]
+def flagga(namn):
+    """Värdet efter en flagga, borttaget ur argumenten."""
+    if namn not in ARG: return None
+    i = ARG.index(namn); v = ARG[i + 1]; del ARG[i:i + 2]
+    return v
+# --runda <katalog>: en senare rundas texter. --ersatt <slug>: en sida som redan finns och
+# får hela sin text utbytt. Enstaka meningar på andra sidor byts av rundans byten.py.
+KALLA = os.path.abspath(flagga("--runda") or os.path.dirname(os.path.abspath(__file__)))
+ERSATT = [s for s in (flagga("--ersatt") or "").split(",") if s]
+BUTIK = ARG[0]  # sökväg till en utcheckning av headless-site
 # Slugar att lägga in; utan argument rundans tre sidor. Dieselvärmare läggs in för sig,
-# så att den kan lämnas utanför. Texter som redan finns byts av byten.py.
-NYA = sys.argv[2:] or ["klaffbord","fotbollsmal","rutschkanor"]
-ERSATT = []
+# så att den kan lämnas utanför.
+NYA = ARG[1:] or ["klaffbord","fotbollsmal","rutschkanor"]
 data = {s: json.load(open(f"{KALLA}/{s}-text.json", encoding="utf-8")) for s in NYA + ERSATT}
 for s,d in data.items():
     assert d["slug"] == s, s

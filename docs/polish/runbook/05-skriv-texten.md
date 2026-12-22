@@ -406,6 +406,13 @@ ingenting (`lib/polish/typkategori.ts`). Ska produkten medvetet inte ligga där 
 `kort ⇥ kategori ⇥ skäl` i `kategori-undantag.tsv`, och `bygg-skrivplan.py` lägger det i
 planens `katUndantag`. Skälet står kvar i rundans katalog.
 
+⚠️ **Sammansatta ord ser spärren inte, så de lägger du dit själv (2026-12-22).** Miniväxthus,
+väggväxthus, tomatväxthus, plastväxthus, foliehus och drivhus ska ligga i Växthus. Är det en
+tunnel eller ett foliehus med stålbågar och ingång i gaveln, eller en låg odlingstunnel, ska
+den också ligga i Tunnelväxthus. Låga odlingstunnlar ligger bara i Tunnelväxthus. Dukar,
+växthusplast, värmare och drivbänkar ligger bara i Växthus & Odling. Gäller från det att
+kategorierna finns i Wix (runda S18).
+
 Sökordskategorin är den sida som rankar på huvudordet. **Dess text beskriver varutypen och
 aldrig sortimentet** *(Leonard 2026-11-04: "Fixa kategoribeskrivningarna och skriv så det
 inte kan bli fel igen")*: inga antal ("fyra av speglarna"), inga tak eller spann ("upp till

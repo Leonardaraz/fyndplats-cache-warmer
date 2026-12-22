@@ -5,6 +5,8 @@ och rapporterar cache-huvudena så en gammal ISR-rendering syns i stället för 
 import json, re, html, sys, subprocess, os, tempfile
 # Kör från var som helst: källfilerna ligger bredvid skriptet, sidorna sparas i en temporär katalog.
 SRC = os.path.dirname(os.path.abspath(__file__))
+if "--runda" in sys.argv:  # en senare rundas texter: livekoll.py --runda ../runda-s18-vaxthus
+    i = sys.argv.index("--runda"); SRC = os.path.abspath(sys.argv[i + 1]); del sys.argv[i:i + 2]
 OUT = tempfile.mkdtemp(prefix="livekoll-")
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 import glob

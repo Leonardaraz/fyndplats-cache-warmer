@@ -6,9 +6,19 @@ med en ny S17-sida om samma sökord och så att avdelningarna nämner de nya.
 
 Varje byte kräver att den gamla texten står exakt en gång i filen. Står någon
 inte där, eller mer än en gång, skrivs ingenting alls.
+
+En senare runda lägger sina byten i byten.json, {"sidorna": [[fil, gammal, ny], …]}:
+
+    python3 byten.py <sökväg till headless-site> --runda ../runda-s18-vaxthus
 """
+import json
 import sys
 
+RUNDA = None
+if "--runda" in sys.argv:
+    i = sys.argv.index("--runda")
+    RUNDA = sys.argv[i + 1]
+    del sys.argv[i:i + 2]
 BUTIK = sys.argv[1]
 SEO, TEXT = "lib/category-seo.ts", "lib/category-content.ts"
 
@@ -40,6 +50,9 @@ BYTEN = {
     ],
 }
 
+if RUNDA:
+    with open(f"{RUNDA}/byten.json", encoding="utf-8") as fil:
+        BYTEN = json.load(fil)
 val = sys.argv[2] if len(sys.argv) > 2 else "sidorna"
 filer = {f: open(f"{BUTIK}/{f}", encoding="utf-8").read() for f in (SEO, TEXT)}
 for fil, gammal, _ in BYTEN[val]:

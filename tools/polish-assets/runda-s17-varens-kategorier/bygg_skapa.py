@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bygger Wix-steget för runda S17 ur koppling.json.
+"""Bygger Wix-steget för runda S17 ur koppling.json (eller en senare rundas, med --runda).
 
     python3 -I bygg_skapa.py torrt  [--utan-dieselvarmare]   bara vakterna, inget skrivs
     python3 -I bygg_skapa.py skarpt [--utan-dieselvarmare]   skapar och kopplar
@@ -22,6 +22,9 @@ import pathlib
 import sys
 
 HAR = pathlib.Path(__file__).resolve().parent
+# En senare runda kör samma skript mot sin egen plan i stället för en kopia:
+#     python3 -I bygg_skapa.py torrt --runda ../runda-s18-vaxthus
+RUNDA = pathlib.Path(sys.argv[sys.argv.index("--runda") + 1]).resolve() if "--runda" in sys.argv else HAR
 
 JS = r"""async function() {
   const PLAN = __PLAN__;
@@ -130,7 +133,7 @@ def main() -> None:
     if lage not in ("torrt", "skarpt", "las"):
         sys.exit(__doc__)
     utan = "--utan-dieselvarmare" in sys.argv
-    k = json.loads((HAR / "koppling.json").read_text(encoding="utf-8"))
+    k = json.loads((RUNDA / "koppling.json").read_text(encoding="utf-8"))
     plan = [
         {
             "slug": c["slug"],

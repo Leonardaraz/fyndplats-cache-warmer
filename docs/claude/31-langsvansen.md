@@ -38,6 +38,14 @@ ligger i `tools/polish-assets/runda-s17-varens-kategorier/`.
   kategori som inte finns i Wix, och menyn och bloggen länkar dit direkt.
 - **Kontrollera också de dolda kategorierna** innan ett namn räknas som ledigt
   (`returnNonVisibleCategories: true`): 203 finns och 186 syns.
+- **Växthus och Tunnelväxthus kom samma kväll** (runda S18, Leonard: "Kör punkt 2 och 5").
+  Växthus söks 74 000 gånger i mars och i april. Växthus & Odling behåller varorna men
+  handlar nu om växthusplast, drivbänkar och tillbehör. Underlaget ligger i
+  `tools/polish-assets/runda-s18-vaxthus/`.
+- ☠️ **Dela en stor kategori så här: den gamla sidan ska byta ämne samma dag.** Annars har
+  tre sidor samma sökord, och Google väljer själv.
+- ☠️ **Polerspärren ser inte sammansatta ord.** "Miniväxthus" och "foliehus" kräver inte
+  kategorin Växthus (`lib/polish/typkategori.ts`). De läggs dit för hand i kategoristeget.
 
 ### Brödsmulan: produktens egen avdelning först (2026-11-04)
 
