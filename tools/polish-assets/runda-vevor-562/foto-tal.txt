@@ -1,0 +1,5 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+e6be60eb 6 0,6 MPa i källan är 6 bar
+e6be60eb 8 0,8 MPa i källan är 8 bar
+e6be60eb 10 1 MPa i källan är 10 bar
