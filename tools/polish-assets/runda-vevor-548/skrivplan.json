@@ -1,0 +1,325 @@
+{
+ "runda": "runda-vevor-548",
+ "produkter": [
+  {
+   "kort": "1c8ab643",
+   "pid": "1c8ab643-aef6-421f-89ab-3ef4db053896",
+   "namn": "Elektrisk glastvätt med 5 borstar för bar och kafé",
+   "slug": "glastvatt-elektrisk-5-borstar",
+   "html": "<p>Elektrisk glastvätt med 5 roterande borstar för baren eller kaféet. Den tar glas med en öppning på 5 till 6,3 cm och klarar upp till 600 glas i timmen.</p>\n\n<h2>Borstar i hela glaset</h2>\n<p>De 5 borstarna snurrar och gör rent insidan och utsidan samtidigt. Borstarna går att byta.</p>\n\n<h2>För många slags glas</h2>\n<p>Vinglas, champagneglas, ölsejdlar, tekoppar och muggar går bra så länge öppningen är 5 till 6,3 cm.</p>\n\n<h2>Motor med pauser</h2>\n<p>Maskinen har en kondensatormotor på 1/3 hk och går 15 minuter i taget. Låt den sedan vila i 15 minuter.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>5 utbytbara borstar</p></li>\n<li><p>Upp till 600 glas i timmen</p></li>\n<li><p>Glasöppning 5 till 6,3 cm</p></li>\n<li><p>Motor på 1/3 hk</p></li>\n<li><p>Ljudnivå högst 70 dB</p></li>\n<li><p>Hölje i rostfritt stål</p></li>\n<li><p>Vikt 9,9 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Antal borstar:</span> 5</p></li>\n<li><p><span style=\"font-weight: 700\">Glasöppning:</span> 5 till 6,3 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Motor:</span> kondensatormotor, 1/3 hk</p></li>\n<li><p><span style=\"font-weight: 700\">Ljudnivå:</span> högst 70 dB</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 356,5 x 214 x 433 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 9,9 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Skölj borstarna efter arbetspasset, torka av stativet och låt allt torka innan maskinen ställs undan.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur många glas klarar den?</span></p>\n<p>Upp till 600 glas i timmen.</p>\n<p><span style=\"font-weight: 700\">Vilka glas passar?</span></p>\n<p>Glas och muggar med en öppning på 5 till 6,3 cm.</p>\n<p><span style=\"font-weight: 700\">Hur länge kan den gå?</span></p>\n<p>15 minuter i taget och sedan 15 minuters paus.</p>\n<p><span style=\"font-weight: 700\">Går borstarna att byta?</span></p>\n<p>Ja, alla 5 går att byta.</p>\n<p><span style=\"font-weight: 700\">Hur mycket låter den?</span></p>\n<p>Högst 70 dB.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>9,9 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar glastvätten med borstar och motor från olika håll och ett glas som tvättas vid en diskho.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Håll vattnet upp till märket på stången och håll motorn torr. Dra ur kontakten före rengöring och byte av borstar och håll fingrar, hår och kläder borta från de roterande borstarna.</li>\n</ul>",
+   "seoTitel": "Elektrisk glastvätt med 5 borstar | Fyndplats",
+   "seoBesk": "Glastvätt med 5 roterande borstar för bar och kafé. Upp till 600 glas i timmen, för glas med öppning 5 till 6,3 cm.",
+   "media": [
+    {
+     "id": "b379ce_adf7ec4866f44be89ef778dc978a3fbe~mv2.jpg",
+     "altText": "Glastvätt med svarta borstar och motor på stång sedd framifrån"
+    },
+    {
+     "id": "b379ce_acf6f0950eaa424496d0dd03d6e70181~mv2.jpg",
+     "altText": "Ett vinglas tvättas i maskinen bredvid en diskho"
+    },
+    {
+     "id": "b379ce_da900171c6294cea85f6c3fe17c183b4~mv2.jpg",
+     "altText": "Glastvätten sedd från sidan"
+    },
+    {
+     "id": "b379ce_44ca26e3ce9247e1836b3bc52c8eef43~mv2.jpg",
+     "altText": "Glastvätten sedd från andra sidan"
+    },
+    {
+     "id": "b379ce_fe78392be79243c293eb1a17da5b97d0~mv2.jpg",
+     "altText": "Glastvätten sedd snett med borstarna framför"
+    },
+    {
+     "id": "b379ce_2324831616c64c7281cf1141161210ad~mv2.jpg",
+     "altText": "Glastvätten sedd snett uppifrån"
+    }
+   ],
+   "kat": [
+    "Företag & Proffs",
+    "Storkök & restaurang"
+   ],
+   "sku": "FP-glastvatt-5-borstar",
+   "variantId": "cdb59567-1402-4738-b6d3-731664d6cbd4",
+   "textHash": "21c3cf6126e1257d",
+   "textTecken": 2500
+  },
+  {
+   "kort": "487fa2b0",
+   "pid": "487fa2b0-7270-401a-9df4-b9e35a7e3233",
+   "namn": "Borstlös slagborrmaskin 20 V med batteri, 160 Nm",
+   "slug": "slagborrmaskin-20-v-160-nm",
+   "html": "<p>Borstlös slagborrmaskin på 20 V med upp till 160 Nm. Batteri på 4000 mAh, laddare och borrar för trä, metall och sten följer med.</p>\n\n<h2>Borra, slagborra och skruva</h2>\n<p>Med 3 arbetslägen och 20 momentinställningar går samma maskin till skruvar, borrhål i trä och metall och slagborrning.</p>\n\n<h2>Två hastigheter</h2>\n<p>Välj 550 varv per minut för skruvning och tyngre jobb eller 2200 varv per minut för snabb borrning. Slagfrekvensen går upp till 24000 slag per minut.</p>\n\n<h2>Hjälp när det tar stopp</h2>\n<p>Kickbackskyddet stannar maskinen om den börjar vrida sig för hårt. LED-lampan lyser upp arbetet.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Borstlös motor</p></li>\n<li><p>Upp till 160 Nm</p></li>\n<li><p>Batteri på 4000 mAh</p></li>\n<li><p>20 momentinställningar</p></li>\n<li><p>3 arbetslägen</p></li>\n<li><p>Chuck på 1/2 tum i metall</p></li>\n<li><p>LED-arbetslampa</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 20 V</p></li>\n<li><p><span style=\"font-weight: 700\">Batteri:</span> litiumjon 4000 mAh</p></li>\n<li><p><span style=\"font-weight: 700\">Vridmoment:</span> 160 Nm</p></li>\n<li><p><span style=\"font-weight: 700\">Varvtal:</span> 550 och 2200 varv/min</p></li>\n<li><p><span style=\"font-weight: 700\">Slagfrekvens:</span> 0 till 24000 slag/min</p></li>\n<li><p><span style=\"font-weight: 700\">Chuck:</span> 1/2 tum (12,7 mm)</p></li>\n<li><p><span style=\"font-weight: 700\">Momentinställningar:</span> 20</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Blås bort borrdamm ur ventilationshålen och förvara maskin och batteri torrt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vad följer med?</span></p>\n<p>Slagborrmaskinen, batteri på 4000 mAh, laddare och borrar av typen spiralborr, träborr och spadborr.</p>\n<p><span style=\"font-weight: 700\">Hur starkt drar den?</span></p>\n<p>Upp till 160 Nm.</p>\n<p><span style=\"font-weight: 700\">Vilka hastigheter finns?</span></p>\n<p>550 och 2200 varv per minut.</p>\n<p><span style=\"font-weight: 700\">Hur stor är chucken?</span></p>\n<p>1/2 tum, alltså 12,7 mm.</p>\n<p><span style=\"font-weight: 700\">Går den att slagborra med?</span></p>\n<p>Ja, den har 3 arbetslägen för skruvning, borrning och slagborrning.</p>\n<p><span style=\"font-weight: 700\">Finns det en lampa?</span></p>\n<p>Ja, en LED-lampa vid chucken.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar maskinen med batteri, sidohandtag, borrar och väska samt borrning i en vägg.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Bär skyddsglasögon och hörselskydd, håll maskinen med båda händerna vid tunga borrhål och kontrollera var el- och vattenledningar går innan du borrar i väggen.</li>\n</ul>",
+   "seoTitel": "Slagborrmaskin 20 V borstlös, 160 Nm | Fyndplats",
+   "seoBesk": "Sladdlös slagborrmaskin 20 V med borstlös motor, 160 Nm, batteri på 4000 mAh, laddare och borrar.",
+   "media": [
+    {
+     "id": "b379ce_1f3a5fede035443ab486f45753fac9e7~mv2.jpg",
+     "altText": "Orange borstlös slagborrmaskin med spadborr"
+    },
+    {
+     "id": "b379ce_8f965c1ea3a449f1a369d40be276bebb~mv2.jpg",
+     "altText": "Maskinen borrar i en vägg med lampan tänd"
+    },
+    {
+     "id": "b379ce_69262451bd724335890f587c028bab15~mv2.jpg",
+     "altText": "Slagborrmaskinen med sidohandtag, borrar och väska"
+    },
+    {
+     "id": "b379ce_729c9cac84cd49bc8a2d22c3aa5b9509~mv2.jpg",
+     "altText": "Maskinen med sidohandtaget monterat"
+    },
+    {
+     "id": "b379ce_d21f8d6ab5c64b4e81e314c2bc0a63de~mv2.jpg",
+     "altText": "Slagborrmaskinen sedd snett framifrån"
+    },
+    {
+     "id": "b379ce_cd66eabe5ea54df981ef7a1f2b40abd1~mv2.jpg",
+     "altText": "Maskinen med spadborr sedd från andra sidan"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Verktyg & Hemmafix"
+   ],
+   "sku": "FP-slagborr-borstlos-batteri",
+   "variantId": "94c2adc2-bed7-457e-8b7d-57b0f72ec844",
+   "textHash": "bd2855af6d88b431",
+   "textTecken": 2677
+  },
+  {
+   "kort": "96e15005",
+   "pid": "96e15005-0331-4bb0-a8f9-6f4271e93658",
+   "namn": "Vakuumpump 1,8 CFM med mätarbrygga för AC och kyla",
+   "slug": "vakuumpump-matarbrygga-ac-kyla",
+   "html": "<p>Enstegs vakuumpump på 1/4 hk med mätarbrygga och slangar för arbete med luftkonditionering och kylsystem. Den suger upp till 50 liter per minut.</p>\n\n<h2>Töm systemet före påfyllning</h2>\n<p>Pumpen suger ut luft och fukt ur systemet. Flödet är 1,8 CFM och slutvakuumet 5 Pa.</p>\n\n<h2>Mätarbrygga med två manometrar</h2>\n<p>Manometrarna visar låg- och högtryck medan du arbetar, och siktglaset gör att du ser köldmediet. Tre färgade slangar med mässingskopplingar följer med.</p>\n\n<h2>Hölje i aluminium</h2>\n<p>Pumpen har hölje av pressgjuten aluminium, gummifot och bärhandtag.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>1 steg och 1/4 hk</p></li>\n<li><p>Flöde 1,8 CFM</p></li>\n<li><p>Slutvakuum 5 Pa</p></li>\n<li><p>Mätarbrygga med manometrar</p></li>\n<li><p>3 slangar i olika färger</p></li>\n<li><p>Anslutning 1/4 tum SAE</p></li>\n<li><p>Drivs med 220 V</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 1/4 hk</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 220 V, 50 till 60 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Flöde:</span> 1,8 CFM (50 L/min)</p></li>\n<li><p><span style=\"font-weight: 700\">Slutvakuum:</span> 5 Pa</p></li>\n<li><p><span style=\"font-weight: 700\">Varvtal:</span> 1440 varv/min</p></li>\n<li><p><span style=\"font-weight: 700\">Lågtrycksmätare:</span> 0 till 500 PSI</p></li>\n<li><p><span style=\"font-weight: 700\">Högtrycksmätare:</span> 0 till 800 PSI</p></li>\n<li><p><span style=\"font-weight: 700\">Slanganslutning:</span> 1/4 tum SAE</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Kontrollera oljenivån före varje körning, byt smutsig olja och sätt på proppen på insuget när pumpen står.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vad finns i satsen?</span></p>\n<p>Vakuumpump, mätarbrygga, tre slangar och väska för mätare och tillbehör.</p>\n<p><span style=\"font-weight: 700\">Ska den ha olja?</span></p>\n<p>Ja, fyll på olja innan pumpen startas.</p>\n<p><span style=\"font-weight: 700\">Vad används den till?</span></p>\n<p>Vakuumsugning och påfyllning i luftkonditionering för hus och bil, kylskåp och kylaggregat.</p>\n<p><span style=\"font-weight: 700\">Vilket flöde har den?</span></p>\n<p>1,8 CFM, ungefär 50 liter per minut.</p>\n<p><span style=\"font-weight: 700\">Får vem som helst fylla köldmedium?</span></p>\n<p>Arbete med köldmedier kräver rätt behörighet. Kontrollera reglerna för ditt system.</p>\n<p><span style=\"font-weight: 700\">Vilken spänning har den?</span></p>\n<p>220 V, 50 till 60 Hz.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar pumpen från olika håll, mätarbryggan med slangar och arbete vid en luftkonditionering.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Bär skyddsglasögon och handskar när du kopplar in slangarna, eftersom köldmedium kan ge köldskador. Kör pumpen med olja och i ett ventilerat utrymme. Arbete med köldmedier kräver rätt behörighet.</li>\n</ul>",
+   "seoTitel": "Vakuumpump med mätarbrygga för AC | Fyndplats",
+   "seoBesk": "Enstegs vakuumpump på 1/4 hk med mätarbrygga, slangar och väska. Flöde 1,8 CFM för luftkonditionering och kylsystem.",
+   "media": [
+    {
+     "id": "b379ce_0d581b154c934587aefe9850934f7937~mv2.jpg",
+     "altText": "Blå vakuumpump med märkskylt sedd från sidan"
+    },
+    {
+     "id": "b379ce_bd82a74c77f74224a1a96cd31f362019~mv2.jpg",
+     "altText": "En tekniker arbetar vid en luftkonditionering med pumpen bredvid"
+    },
+    {
+     "id": "b379ce_a7029f67e82b4285ba410b75b56e7cf6~mv2.jpg",
+     "altText": "Vakuumpumpen med mätarbrygga, slangar och kopplingar"
+    },
+    {
+     "id": "b379ce_4fa4f527a59848429985e0cd4da4d909~mv2.jpg",
+     "altText": "Pumpens framsida med oljeglas"
+    },
+    {
+     "id": "b379ce_7638aa5a9203408eb3ae347086670c10~mv2.jpg",
+     "altText": "Pumpens motorsida med strömbrytare"
+    },
+    {
+     "id": "b379ce_e82b4339d9c84cb3a9f06c33e6d09f2b~mv2.jpg",
+     "altText": "Vakuumpumpen sedd snett bakifrån"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Värme, ventilation & AC"
+   ],
+   "sku": "FP-vakuumpump-matarbrygga-ac",
+   "variantId": "2166622a-27b3-442e-9008-b88224aede65",
+   "textHash": "ab81352186a83f31",
+   "textTecken": 2893
+  },
+  {
+   "kort": "21b3bc05",
+   "pid": "21b3bc05-6cfd-43db-9c53-3ffd83170e36",
+   "namn": "Gängsats för rör med 6 backar, 1/2 till 2 tum NPT",
+   "slug": "gangsats-ror-6-backar-npt",
+   "html": "<p>Gängsats för rör med spärrskaft och 6 backar från 1/2 till 2 tum i NPT-standard. Allt ligger i en väska, så att du kan gänga rör på plats.</p>\n\n<h2>Sex rördimensioner</h2>\n<p>Backarna gänger 1/2, 3/4, 1, 1-1/4, 1-1/2 och 2 tum. Gängorna är NPT, en amerikansk standard, så kontrollera att rör och delar använder NPT.</p>\n\n<h2>Spärrskaft med långt grepp</h2>\n<p>Det långa skaftet med gummigrepp ger kraft, och spärren gör att du kan arbeta även i trånga utrymmen.</p>\n\n<h2>Härdade backar</h2>\n<p>Backarna är av härdat 9CrSi-stål och gänger rör av koppar, aluminium, galvaniserat stål och järn.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>6 backar i NPT</p></li>\n<li><p>Från 1/2 till 2 tum</p></li>\n<li><p>Spärrskaft med grepp</p></li>\n<li><p>Backar i 9CrSi-stål</p></li>\n<li><p>För koppar och aluminium</p></li>\n<li><p>För järn och galvat</p></li>\n<li><p>Med bärväska</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Gängstandard:</span> NPT</p></li>\n<li><p><span style=\"font-weight: 700\">Dimensioner:</span> 1/2, 3/4, 1, 1-1/4, 1-1/2 och 2 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Gängor per tum:</span> 14 för 1/2 och 3/4 tum, 11,5 för övriga</p></li>\n<li><p><span style=\"font-weight: 700\">Backmaterial:</span> härdat 9CrSi-stål</p></li>\n<li><p><span style=\"font-weight: 700\">Huvudmaterial:</span> segjärn</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 12,44 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Borsta bort spån ur backarna efter användning, olja in dem lätt och förvara satsen i väskan.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka dimensioner finns?</span></p>\n<p>1/2, 3/4, 1, 1-1/4, 1-1/2 och 2 tum.</p>\n<p><span style=\"font-weight: 700\">Vilken gängstandard är det?</span></p>\n<p>NPT, en amerikansk standard. Kontrollera att rör och delar har samma standard.</p>\n<p><span style=\"font-weight: 700\">Vilka rör går att gänga?</span></p>\n<p>Koppar, aluminium, galvaniserat stål och järn.</p>\n<p><span style=\"font-weight: 700\">Krävs ett rörskruvstycke?</span></p>\n<p>Ja, spänn fast röret i ett skruvstycke som köps separat.</p>\n<p><span style=\"font-weight: 700\">Ska man smörja?</span></p>\n<p>Smörj med gängolja när du skär gängan, så går det lättare och backarna slits mindre.</p>\n<p><span style=\"font-weight: 700\">Vad väger satsen?</span></p>\n<p>12,44 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar spärrskaftet, väskan med backarna och gängning av ett rör i ett skruvstycke.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Spänn fast röret ordentligt, bär handskar mot vassa spån och håll fingrarna borta från backarna när du gänger.</li>\n</ul>",
+   "seoTitel": "Gängsats för rör 1/2 till 2 tum NPT | Fyndplats",
+   "seoBesk": "Rörgängsats med spärrskaft och 6 härdade NPT-backar från 1/2 till 2 tum i bärväska. För koppar, aluminium och järn.",
+   "media": [
+    {
+     "id": "b379ce_f159a52d8b5549a295313c3d182ab281~mv2.jpg",
+     "altText": "Rött spärrskaft för rörgängning"
+    },
+    {
+     "id": "b379ce_72de58f3b6524ba1b5955ed5b4b9d94d~mv2.jpg",
+     "altText": "Ett rör gängas i ett skruvstycke med spärrskaftet"
+    },
+    {
+     "id": "b379ce_cd015c3976974061a18ce2631339d9cd~mv2.jpg",
+     "altText": "Spärrskaftet, väskan och de sex gängbackarna"
+    },
+    {
+     "id": "b379ce_3262d1381df3420b87a4881b59db255d~mv2.jpg",
+     "altText": "Gänghuvudet med skaftet sett från sidan"
+    },
+    {
+     "id": "b379ce_9d85054aa6d14ff7aad846bc8b44738b~mv2.jpg",
+     "altText": "Spärrskaftet med backe stående lodrätt"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "VVS & vatten"
+   ],
+   "sku": "FP-gangsats-ror-6-backar",
+   "variantId": "27ac50e5-230f-4fa2-887e-ac0eec927c64",
+   "textHash": "7aa774a3a27595e4",
+   "textTecken": 2639
+  },
+  {
+   "kort": "08c20246",
+   "pid": "08c20246-4fa9-4622-9262-5530a21ef681",
+   "namn": "Motordrivet stödhjul 12 V för husvagn och båttrailer",
+   "slug": "stodhjul-motor-12-v-slapvagn",
+   "html": "<p>Motordrivet stödhjul på 12 V och 350 W som flyttar husvagnen, båttrailern eller släpet medan du styr med handtaget.</p>\n\n<h2>Flytta släpet med motorn</h2>\n<p>Hjulet drar släp på upp till 5000 lbs (engelska pund) med ett kultryck på upp till 600 lbs, i en fart på upp till 22 fot i minuten.</p>\n\n<h2>Fäste som går att ställa</h2>\n<p>Fästklämman justeras mellan 12 och 24,8 tum i höjd, så att stödhjulet passar ditt dragrör.</p>\n\n<h2>För hårt och jämnt underlag</h2>\n<p>Gummihjulet på 8 tum rullar på asfalt och betong. Lutningen får vara högst 5 grader.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Motor på 350 W</p></li>\n<li><p>Drivs med 12 V</p></li>\n<li><p>Släp upp till 5000 lbs</p></li>\n<li><p>Kultryck upp till 600 lbs</p></li>\n<li><p>Gummihjul på 8 tum</p></li>\n<li><p>Sladd på 1,6 m</p></li>\n<li><p>Vikt 13,5 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 12 V</p></li>\n<li><p><span style=\"font-weight: 700\">Motor:</span> 350 W</p></li>\n<li><p><span style=\"font-weight: 700\">Släpvikt:</span> upp till 5000 lbs</p></li>\n<li><p><span style=\"font-weight: 700\">Kultryck:</span> upp till 600 lbs</p></li>\n<li><p><span style=\"font-weight: 700\">Klämhöjd:</span> 12 till 24,8 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Hjul:</span> 8 tum gummi</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 42 x 11,5 x 80 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 13,5 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka rent och förvara inomhus. Kontrollera skruvar och klämma före varje användning.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken ström används?</span></p>\n<p>12 V, via den medföljande sladden på 1,6 m.</p>\n<p><span style=\"font-weight: 700\">Hur tungt släp klarar den?</span></p>\n<p>Upp till 5000 lbs med ett kultryck på högst 600 lbs.</p>\n<p><span style=\"font-weight: 700\">Vilket underlag klarar den?</span></p>\n<p>Hårt underlag som asfalt och betong. Kör på plan mark och håll den borta från grus, sand och lös jord.</p>\n<p><span style=\"font-weight: 700\">Hur förvarar jag den?</span></p>\n<p>Torrt och inomhus. Kör den i uppehållsväder.</p>\n<p><span style=\"font-weight: 700\">Hur brant får det vara?</span></p>\n<p>Högst 5 grader.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>13,5 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar stödhjulet med handtag, tillbehören och hjulet monterat på en båttrailer.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Lägg stoppklossar vid hjulen och koppla loss släpet från bilen först. Stå vid sidan om släpet när du kör, håll dig inom vikterna och kör på plan, hård mark.</li>\n</ul>",
+   "seoTitel": "Motordrivet stödhjul 12 V för släp | Fyndplats",
+   "seoBesk": "Elektrisk släpvagnsflyttare på 12 V och 350 W med handtag och justerbar klämma för husvagn, båttrailer och släp.",
+   "media": [
+    {
+     "id": "b379ce_e17ca82f7711473688edab1265cc8cb9~mv2.jpg",
+     "altText": "Motordrivet stödhjul med vev och långt handtag"
+    },
+    {
+     "id": "b379ce_b2809d84c9a0404ebff23c8ac10fa31f~mv2.jpg",
+     "altText": "Stödhjulet monterat på en båttrailer vid vattnet"
+    },
+    {
+     "id": "b379ce_6b4b593fbd2d4f48a5cf245060bead7d~mv2.jpg",
+     "altText": "Stödhjulet med fästdelar, kabel och manual"
+    },
+    {
+     "id": "b379ce_cab297c385ba4526964117ad10d18d73~mv2.jpg",
+     "altText": "Stödhjulet sett från sidan med motorn"
+    },
+    {
+     "id": "b379ce_90328bb34fbd44a19974056566ec279f~mv2.jpg",
+     "altText": "Stödhjulet sett snett framifrån"
+    },
+    {
+     "id": "b379ce_68c68d10aa764d479ca567730ac1834f~mv2.jpg",
+     "altText": "Stödhjulet sett från andra sidan"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Husbil & husvagn"
+   ],
+   "sku": "FP-stodhjul-motor-12v",
+   "variantId": "2948d9bf-3729-4d3d-b9ab-27e73344b353",
+   "textHash": "dd1d9bbc25ec879a",
+   "textTecken": 2662
+  },
+  {
+   "kort": "dce1987e",
+   "pid": "dce1987e-9ebd-4026-aba4-360cde5a0296",
+   "namn": "Slush- och mjukglassmaskin 2 liter med kompressor, mintgrön",
+   "slug": "slushmaskin-mjukglass-2-liter",
+   "html": "<p>Slushmaskin och mjukglassmaskin i en, med 2 liters tank och egen kompressor. Du häller i drycken, väljer program och kompressorn sköter kylan.</p>\n\n<h2>Fem program</h2>\n<p>Gör slush, läsk, slush med alkohol, milkshake och frusna drycker med ett knapptryck. Ingredienserna ska innehålla minst 6 procent socker.</p>\n\n<h2>Nio nivåer för konsistensen</h2>\n<p>Välj mellan 9 texturnivåer, från len och krämig till isig. Det tar 15 till 55 minuter.</p>\n\n<h2>Lätt att göra ren</h2>\n<p>Vattensköljningen startas med en knapp, och doseringshandtag, tank, omrörare och droppbricka går att ta loss och köra i diskmaskin.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Slush och mjukglass</p></li>\n<li><p>Tank på 2 liter</p></li>\n<li><p>9 texturnivåer</p></li>\n<li><p>5 förinställda program</p></li>\n<li><p>Kyler med kompressor</p></li>\n<li><p>Effekt 150 W</p></li>\n<li><p>Mintgrön färg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Tankvolym:</span> 2 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 150 W</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 220 till 240 V, 50 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 419 x 191 x 407 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 10,5 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Material i tanken:</span> livsmedelsklassad ABS</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> mintgrön</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Kör sköljprogrammet efter varje användning, diska de löstagbara delarna och låt allt torka före förvaring.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur mycket gör den?</span></p>\n<p>Upp till 8 koppar slush på 250 ml eller 12 mjukglassstrutar per sats.</p>\n<p><span style=\"font-weight: 700\">Hur mycket ska jag fylla i?</span></p>\n<p>Kalla drycker 1,6 liter, slush 1,2 liter, glass 750 ml och minst 650 ml.</p>\n<p><span style=\"font-weight: 700\">Krävs is?</span></p>\n<p>Maskinen kyler själv med sin kompressor.</p>\n<p><span style=\"font-weight: 700\">Går det att göra drinkar?</span></p>\n<p>Ja, alkoholslush kräver 4 till 16 procent alkohol i blandningen.</p>\n<p><span style=\"font-weight: 700\">Varför måste det finnas socker?</span></p>\n<p>Blandningen ska ha minst 6 procent socker för att bli krämig.</p>\n<p><span style=\"font-weight: 700\">Hur lång tid tar det?</span></p>\n<p>15 till 55 minuter.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar den mintgröna maskinen med tank och kran, och glass och drycker bredvid.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Ställ maskinen plant med luft runt ventilationsgallren, dra ur kontakten före rengöring och håll händer och redskap borta från tanken när omröraren går.</li>\n</ul>",
+   "seoTitel": "Slush- och mjukglassmaskin 2 liter | Fyndplats",
+   "seoBesk": "Gör slush och mjukglass hemma. Tank på 2 liter, kompressor, 5 program och 9 nivåer för konsistensen.",
+   "media": [
+    {
+     "id": "b379ce_50b2efbe7c0a4df68d6af72e8edb5211~mv2.jpg",
+     "altText": "Mintgrön slushmaskin med tank och handtag"
+    },
+    {
+     "id": "b379ce_4fc6c1f3f5f04efea6aa6c6e39d8f9df~mv2.jpg",
+     "altText": "Maskinen med en strut rosa mjukglass och en dryck"
+    },
+    {
+     "id": "b379ce_be010b9408eb40cf80bb957a361dad04~mv2.jpg",
+     "altText": "Maskinen med strutar och färgade drycker bredvid"
+    },
+    {
+     "id": "b379ce_cc830fce0e5a416ab5e7f09ac9bac28a~mv2.jpg",
+     "altText": "Maskinen sedd snett från sidan med ventilationsgaller"
+    },
+    {
+     "id": "b379ce_1bb54b3bb4834694a85b2bee87fc0a8c~mv2.jpg",
+     "altText": "Slushmaskinen sedd snett framifrån"
+    },
+    {
+     "id": "b379ce_b2a4a261c8fa45e4a1ee16722ba16066~mv2.jpg",
+     "altText": "Slushmaskinen sedd rakt framifrån med knappar"
+    }
+   ],
+   "kat": [
+    "Kök & Husgeråd",
+    "Köksmaskiner & Apparater"
+   ],
+   "sku": "FP-slush-mjukglass-2l-mint",
+   "variantId": "c8c8a735-75db-4c17-b543-397ce77563b9",
+   "textHash": "344b890200544eb1",
+   "textTecken": 2732
+  },
+  {
+   "kort": "3a23394f",
+   "pid": "3a23394f-3fa9-4faa-a9f6-a78006e4b557",
+   "namn": "Lasergravör 12 W blå laser, för bord eller hand",
+   "slug": "lasergravor-12-w-barbar",
+   "html": "<p>Lasergravör med 12 W blå laser som går att använda på bordet eller hållen i handen. Arbetsytan är 100 x 100 mm och gravyren går upp till 5000 mm per sekund.</p>\n\n<h2>Trä, läder och mer</h2>\n<p>Gravera trä, akryl, läder, glas, gummi och tyg. Genomskinliga och blanka ytor ska först få en svart beläggning.</p>\n\n<h2>Ställ vinkeln och fokus</h2>\n<p>Gravören kan stå på stativet i olika vinklar eller hållas i handen. Fokus ställs för hand med ratten.</p>\n\n<h2>Styr från dator eller mobil</h2>\n<p>Den fungerar med vanliga laserprogram för Windows och macOS samt en app för Android via Wi-Fi.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>12 W blå laser</p></li>\n<li><p>Våglängd 455 nm</p></li>\n<li><p>Arbetsyta 100 x 100 mm</p></li>\n<li><p>Upp till 5000 mm/s</p></li>\n<li><p>Manuell fokusering</p></li>\n<li><p>Laserklass 4</p></li>\n<li><p>Skyddsglasögon följer med</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Lasereffekt:</span> 12 W blå laser</p></li>\n<li><p><span style=\"font-weight: 700\">Våglängd:</span> 455 nm</p></li>\n<li><p><span style=\"font-weight: 700\">Arbetsyta:</span> 100 x 100 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Graveringshastighet:</span> upp till 5000 mm/s</p></li>\n<li><p><span style=\"font-weight: 700\">Fokusering:</span> manuell</p></li>\n<li><p><span style=\"font-weight: 700\">Laserklass:</span> 4</p></li>\n<li><p><span style=\"font-weight: 700\">Anslutning:</span> Wi-Fi</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka skärmen och linsen försiktigt med en torr, mjuk trasa när gravören är avstängd.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka material går att gravera?</span></p>\n<p>Trä, akryl, läder, glas, gummi och tyg. Blanka och genomskinliga ytor målas svarta först.</p>\n<p><span style=\"font-weight: 700\">Hur stor är ytan?</span></p>\n<p>100 x 100 mm.</p>\n<p><span style=\"font-weight: 700\">Går den att hålla i handen?</span></p>\n<p>Ja, den kan användas både hållen i handen och på stativet.</p>\n<p><span style=\"font-weight: 700\">Vilka program fungerar?</span></p>\n<p>Vanliga laserprogram för Windows och macOS och en Android-app via Wi-Fi.</p>\n<p><span style=\"font-weight: 700\">Följer skyddsglasögon med?</span></p>\n<p>Ja, gröna laserglasögon följer med.</p>\n<p><span style=\"font-weight: 700\">Vilken klass är lasern?</span></p>\n<p>Klass 4, den starkaste klassen. Läs säkerhetsanvisningarna före första start.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar gravören med orange skyddsskärm och fläkt, samt alla delar som följer med.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Klass 4-laser. Direkt eller reflekterat ljus kan ge bestående ögonskador och brännskador och kan antända material. Bär laserglasögonen, håll barn och husdjur borta, arbeta med god ventilation och håll gravören under ständig uppsikt. Rikta strålen bara mot arbetsstycket.</li>\n</ul>",
+   "seoTitel": "Lasergravör 12 W för trä och läder | Fyndplats",
+   "seoBesk": "Bärbar lasergravör med 12 W blå laser, 100 x 100 mm arbetsyta och Wi-Fi. Graverar trä, akryl, läder och glas. Klass 4.",
+   "media": [
+    {
+     "id": "b379ce_b75c93fdd4f8409e92c19be07eea7b4f~mv2.jpg",
+     "altText": "Lasergravör med orange skyddsskärm och alla tillbehör utlagda"
+    },
+    {
+     "id": "b379ce_7cbf7999dacf4034acfea66f37d8c897~mv2.jpg",
+     "altText": "Gravören sedd snett uppifrån med fläkt"
+    },
+    {
+     "id": "b379ce_4d7c4e5a71454c06af521edf11f8094d~mv2.jpg",
+     "altText": "Gravören sedd från sidan med anslutningarna"
+    },
+    {
+     "id": "b379ce_fd2fb3d343c147b0ad77cd061d8f4d9c~mv2.jpg",
+     "altText": "Gravören vinklad på sitt stativ"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Verkstadsmaskiner"
+   ],
+   "sku": "FP-lasergravor-barbar-blalaser",
+   "variantId": "f91992d3-2748-4c4f-a3f4-34547a819310",
+   "textHash": "6b45ef6617f3c630",
+   "textTecken": 2854
+  },
+  {
+   "kort": "71da81d9",
+   "pid": "71da81d9-6221-4b3f-a39f-9ea2c68aa186",
+   "namn": "Fatpump i förkromat stål för diesel och olja, 0,2 l",
+   "slug": "fatpump-stal-diesel-olja",
+   "html": "<p>Handpump i förkromat stål för diesel och olja ur fat på 56,7 till 208 liter. Den ger 0,2 liter per slag och drivs helt för hand.</p>\n\n<h2>För oljebaserade vätskor</h2>\n<p>Pumpen är gjord för diesel, fotogen, motorolja, hydraulolja och smörjolja.</p>\n\n<h2>Stålkropp med lång sug</h2>\n<p>Sugröret i 2 delar blir 860 mm långt och når botten av fatet. En korrugerad slang leder vätskan dit du vill.</p>\n\n<h2>Passar vanliga fatöppningar</h2>\n<p>Fästet har utvändiga MNPT-gängor på 1,5 och 2 tum. Linda gängorna med gängtejp för en tät koppling.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Förkromat kolstål</p></li>\n<li><p>0,2 liter per slag</p></li>\n<li><p>Fat på 56,7 till 208 liter</p></li>\n<li><p>Sugrör på 860 mm</p></li>\n<li><p>Gängor 1,5 och 2 tum MNPT</p></li>\n<li><p>Korrugerad slang följer med</p></li>\n<li><p>Drivs för hand</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Material:</span> förkromat kolstål</p></li>\n<li><p><span style=\"font-weight: 700\">Flöde:</span> 0,2 liter per slag</p></li>\n<li><p><span style=\"font-weight: 700\">Fatstorlek:</span> 56,7 till 208 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Sugrör:</span> 2 delar, 860 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Gänga:</span> 1,5 och 2 tum MNPT</p></li>\n<li><p><span style=\"font-weight: 700\">Utloppsrör:</span> 19 mm ytterdiameter, 17 mm innerdiameter</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av pumpen efter användning, kontrollera tätningarna och förvara den torrt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka vätskor klarar den?</span></p>\n<p>Diesel, fotogen, motorolja, hydraulolja, smörjolja och andra oljebaserade vätskor.</p>\n<p><span style=\"font-weight: 700\">Passar den för bensin?</span></p>\n<p>Håll bensin, lösningsmedel, vatten, kylvätska och syror borta från pumpen.</p>\n<p><span style=\"font-weight: 700\">Hur mycket pumpar den per slag?</span></p>\n<p>0,2 liter.</p>\n<p><span style=\"font-weight: 700\">Vilka gängor har den?</span></p>\n<p>1,5 och 2 tum, utvändiga MNPT-gängor.</p>\n<p><span style=\"font-weight: 700\">Hur långt är sugröret?</span></p>\n<p>860 mm.</p>\n<p><span style=\"font-weight: 700\">Krävs ström eller tryckluft?</span></p>\n<p>Pumpen drivs helt för hand.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar pumpen med slang och pumphuvudet i närbild.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Håll öppen eld och gnistor borta när du pumpar diesel och fotogen, och torka upp spill direkt.</li>\n</ul>",
+   "seoTitel": "Fatpump i stål för diesel och olja | Fyndplats",
+   "seoBesk": "Handdriven fatpump i förkromat stål för diesel, fotogen och olja. 0,2 liter per slag, för fat på 56,7 till 208 liter.",
+   "media": [
+    {
+     "id": "b379ce_5df5182c3514428d8d361427cdc266de~mv2.jpg",
+     "altText": "Fatpump med lång sugstav och vit slang"
+    },
+    {
+     "id": "b379ce_785bf91415044c7aa785bd1e027d6bf4~mv2.jpg",
+     "altText": "Närbild på pumphuvudet med spak och utloppsrör"
+    },
+    {
+     "id": "b379ce_4580540d94094b1e8afe690ab4590d93~mv2.jpg",
+     "altText": "Pumphuvudet och sugröret sedda från sidan"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Verkstadsutrustning"
+   ],
+   "sku": "FP-fatpump-stal-diesel",
+   "variantId": "0c57de80-0d4a-4e5d-b45e-8ce410eae6d3",
+   "textHash": "7e7f6c09b2388bc9",
+   "textTecken": 2483
+  }
+ ]
+}
