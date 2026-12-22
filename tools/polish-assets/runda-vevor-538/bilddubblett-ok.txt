@@ -1,0 +1,4 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+80dc3baa:4 b84cf89d:4 etiketterna visar olika effekt och flöde
+80dc3baa:5 b84cf89d:5 etiketterna visar olika effekt och flöde
+80dc3baa:6 b84cf89d:6 etiketterna visar olika effekt och flöde
