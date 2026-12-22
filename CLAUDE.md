@@ -6072,6 +6072,13 @@ kortat men inte bytt.
   den 15:e.
   Efter jul behöver de tre nya datum, eller ett stycke utan datum. Elbils- och
   elkaminguiden är rättade 2026-12-22.
+- **Leveransdatumet hoppar över svenska helgdagar** (2026-12-22,
+  `lib/leveransdatum.ts`). Förut räknades bara lördag och söndag bort, så en
+  beställning den 22 december visade "fre 25 – ons 30 december" i stället för
+  "tis 29 december – tis 5 januari". Julafton, nyårsafton och midsommarafton
+  räknas som röda. Påsken räknas ut för varje år, så listan blir aldrig gammal.
+  Produktsidan, varukorgen, kassan, tacksidan och jobbet som skriver
+  leveranstiden i Wix-kassan läser samma funktion.
 - ☠️ **Inga lagersiffror eller antal varor i texten** ("Just nu har vi 144
   fordon"): de var fel inom några veckor. `lib/kopguider-3d.test.ts` fäller
   formuleringarna. Inga priser heller: de står på produktsidan.
