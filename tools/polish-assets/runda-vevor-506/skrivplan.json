@@ -1,0 +1,329 @@
+{
+ "runda": "runda-vevor-506",
+ "produkter": [
+  {
+   "kort": "1dd5a235",
+   "pid": "1dd5a235-e0dc-4ee1-8880-7a1005ccd65d",
+   "namn": "Brunnspump med trycktank 19 liter, 6000 l/h, rostfri",
+   "slug": "brunnspump-trycktank-6000-l-h-rostfri",
+   "html": "<p>Brunnspump med 19 liters trycktank som pumpar upp till 6000 liter i timmen. Pumphuvud i rostfritt stål och tryckbrytare som startar och stoppar av sig själv.</p>\n\n<h2>Jämnt tryck</h2>\n<p>Tanken gör att pumpen kan vila vid små tappningar.</p>\n\n<h2>Automatisk drift</h2>\n<p>Tryckbrytaren är inställd på 1,4 till 2,8 bar och manometern visar trycket.</p>\n\n<h2>Rostfritt pumphuvud</h2>\n<p>Huvudet i rostfritt stål 304 står emot rost och slitage.</p>\n\n<h2>Skyddad motor</h2>\n<p>Ett termiskt skydd stoppar motorn om den blir för varm.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Upp till 6000 l/h</p></li>\n<li><p>Lyfthöjd 57 m</p></li>\n<li><p>Sughöjd 8 m</p></li>\n<li><p>Trycktank 19 liter</p></li>\n<li><p>Rostfritt pumphuvud</p></li>\n<li><p>230 V</p></li>\n<li><p>Termiskt skydd</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 230 V, 50 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 1,6 hk (1176 W)</p></li>\n<li><p><span style=\"font-weight: 700\">Flöde:</span> Upp till 6000 l/h</p></li>\n<li><p><span style=\"font-weight: 700\">Lyfthöjd:</span> 57 m</p></li>\n<li><p><span style=\"font-weight: 700\">Sughöjd:</span> 8 m</p></li>\n<li><p><span style=\"font-weight: 700\">Anslutning:</span> G1 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Tank:</span> 19 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Kapslingsklass:</span> IPX4</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Töm pumpen och tanken före frost och förvara den torrt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vad passar den till?</span></p>\n<p>Trädgårdsbevattning, gräsmatta och tryckstegring i hushållet.</p>\n<p><span style=\"font-weight: 700\">Kan vattnet drickas?</span></p>\n<p>Pumpen är avsedd för vatten till annat än dryck.</p>\n<p><span style=\"font-weight: 700\">Hur djupt kan den suga?</span></p>\n<p>Sughöjden är 8 m.</p>\n<p><span style=\"font-weight: 700\">Startar den av sig själv?</span></p>\n<p>Ja, tryckbrytaren sköter start och stopp.</p>\n<p><span style=\"font-weight: 700\">Vilken anslutning har den?</span></p>\n<p>G1 tum.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar pumpen på tanken från flera håll och kopplingarna.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Anslut pumpen till ett jordat uttag med jordfelsbrytare och bryt strömmen före service.</li>\n</ul>",
+   "seoTitel": "Brunnspump med trycktank 6000 l/h | Fyndplats",
+   "seoBesk": "Brunnspump på 1,6 hk med 19 liters trycktank, rostfritt pumphuvud och automatisk tryckbrytare. Upp till 6000 liter i timmen.",
+   "media": [
+    {
+     "id": "b379ce_10ae078a0380425bad1c374bd9002bc2~mv2.jpg",
+     "altText": "Pump på svart tank med kopplingar och tejp bredvid"
+    },
+    {
+     "id": "b379ce_90643259ac59428ea230743babe2b1cd~mv2.jpg",
+     "altText": "Närbild på det rostfria pumphuvudet i en trädgård"
+    },
+    {
+     "id": "b379ce_3749fd665dbb4d0184263b334e927647~mv2.jpg",
+     "altText": "Brunnspumpen snett framifrån med sladd och manometer"
+    },
+    {
+     "id": "b379ce_f448a2c3df14451ea389b75cad4800cd~mv2.jpg",
+     "altText": "Brunnspumpen med en vinkelkoppling på inloppet"
+    },
+    {
+     "id": "b379ce_cff75f61730f4fa7991d1a3c102c6abf~mv2.jpg",
+     "altText": "Brunnspumpen från sidan på sin svarta trycktank"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Trädgårdsmaskiner"
+   ],
+   "sku": "FP-brunnspump-6000-rostfri",
+   "variantId": "44130061-4445-4bbc-ad06-36372473ef52",
+   "textHash": "55ba118fa314b171",
+   "textTecken": 2320
+  },
+  {
+   "kort": "25603eec",
+   "pid": "25603eec-ee04-4447-8fd8-08391e18e4e1",
+   "namn": "Kombinationsbox för solceller, 6 strängar, DC 500 V",
+   "slug": "kombinationsbox-solceller-6-strangar",
+   "html": "<p>Kombinationsbox för solceller med 6 ingångar och 1 utgång. Säkringar, huvudbrytare och överspänningsskydd sitter samlade i ett stålskåp.</p>\n\n<h2>Sex strängar</h2>\n<p>Varje ingång har en säkring på 15 A så att strängarna går att bryta var för sig.</p>\n\n<h2>Skydd mot överspänning</h2>\n<p>Ett överspänningsskydd på 40 kA sitter inbyggt.</p>\n\n<h2>För utomhusbruk</h2>\n<p>Stålskåpet har tätningslist och kapslingsklass IP65.</p>\n\n<h2>Låsbar lucka</h2>\n<p>Vridlåset håller luckan stängd och monteringsplattan går att ta ur.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>6 ingångar</p></li>\n<li><p>1 utgång</p></li>\n<li><p>DC 500 V</p></li>\n<li><p>Säkringar 15 A</p></li>\n<li><p>Huvudbrytare 125 A</p></li>\n<li><p>IP65</p></li>\n<li><p>Nettovikt 3,88 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Ingångar:</span> 6</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> DC 500 V</p></li>\n<li><p><span style=\"font-weight: 700\">Säkringar:</span> 15 A</p></li>\n<li><p><span style=\"font-weight: 700\">Huvudbrytare:</span> 125 A, 2 poler</p></li>\n<li><p><span style=\"font-weight: 700\">Överspänningsskydd:</span> 40 kA</p></li>\n<li><p><span style=\"font-weight: 700\">Kapslingsklass:</span> IP65</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 280 x 250 x 100 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 3,88 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Kontrollera tätningslisten och dra åt anslutningarna vid den årliga översynen.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur många strängar kan kopplas in?</span></p>\n<p>6 stycken.</p>\n<p><span style=\"font-weight: 700\">Vilken spänning klarar den?</span></p>\n<p>Upp till 500 V likström.</p>\n<p><span style=\"font-weight: 700\">Kan den sitta ute?</span></p>\n<p>Ja, skåpet har kapslingsklass IP65.</p>\n<p><span style=\"font-weight: 700\">Vem får installera den?</span></p>\n<p>En behörig elektriker.</p>\n<p><span style=\"font-weight: 700\">Passar den fristående system?</span></p>\n<p>Ja, både nätanslutna och fristående system.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar skåpet stängt och öppet, tillbehören och ett monteringsexempel.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Solpaneler ger spänning så fort de belyses. Installationen ska göras av behörig elektriker.</li>\n</ul>",
+   "seoTitel": "Kombinationsbox solceller 6 strängar | Fyndplats",
+   "seoBesk": "Kombinationsbox för solceller med 6 ingångar, säkringar på 15 A, huvudbrytare 125 A och överspänningsskydd i skåp med IP65.",
+   "media": [
+    {
+     "id": "b379ce_3b07f60fc95c47779f767efc7b3cfd51~mv2.jpg",
+     "altText": "Vitt elskåp med varningsskylt, nyckel och tillbehör"
+    },
+    {
+     "id": "b379ce_b12e3399577b486789537e1d20ea249a~mv2.jpg",
+     "altText": "Skåpet monterat på en husvägg med kablar från taket"
+    },
+    {
+     "id": "b379ce_53cdd8b2a4144a888085b895fdc8ddfc~mv2.jpg",
+     "altText": "Öppet skåp med säkringar och brytare samt småbeslag"
+    },
+    {
+     "id": "b379ce_175e23dbc3f74accbbcedcbf093e04ee~mv2.jpg",
+     "altText": "Skåpet med öppen lucka och kopplade ledningar"
+    },
+    {
+     "id": "b379ce_4ba22fb6051a4953818ea2662ffad8f8~mv2.jpg",
+     "altText": "Stängt vitt skåp snett framifrån med kontakter"
+    }
+   ],
+   "kat": [
+    "Hem & Inredning",
+    "Hemelektronik & tillbehör"
+   ],
+   "sku": "FP-solcellsbox-6-strangar",
+   "variantId": "32eb06be-2368-4447-a82a-cf4cfbbd6cdd",
+   "textHash": "fd7a4561b321a86b",
+   "textTecken": 2322
+  },
+  {
+   "kort": "847d85bd",
+   "pid": "847d85bd-0831-4d93-8e4f-8fcce113b7c6",
+   "namn": "Köttkvarn kommersiell 1100 W, 4,17 kg/min med korvrör",
+   "slug": "kottkvarn-kommersiell-1100-w",
+   "html": "<p>Kommersiell köttkvarn i rostfritt stål med 1100 W motor. Mal upp till 4,17 kg kött i minuten och gör även korv.</p>\n\n<h2>Kraftig motor</h2>\n<p>Kopparlindad motor på 1100 W som kan gå i 30 minuter i sträck.</p>\n\n<h2>Tillbehör med</h2>\n<p>Två blad, två hålskivor, korvrör och stöt följer med.</p>\n\n<h2>Lätt att diska</h2>\n<p>De löstagbara delarna diskas med vatten och torkas före förvaring.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>1100 W motor</p></li>\n<li><p>4,17 kg i minuten</p></li>\n<li><p>Storlek 22</p></li>\n<li><p>Korvrör medföljer</p></li>\n<li><p>2 blad och 2 skivor</p></li>\n<li><p>Rostfritt stål</p></li>\n<li><p>Nettovikt 18,6 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 1100 W</p></li>\n<li><p><span style=\"font-weight: 700\">Kapacitet:</span> 4,17 kg/min</p></li>\n<li><p><span style=\"font-weight: 700\">Storlek:</span> 22</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 230 V, 50 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 430 x 248 x 440 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 18,6 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Rostfritt stål och kolstål</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Ta isär kvarnhuset efter varje användning, diska, torka och olja in blad och skivor.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilket kött klarar den?</span></p>\n<p>Fläsk, nöt, vilt, kyckling och fisk.</p>\n<p><span style=\"font-weight: 700\">Kan den mala fryst kött?</span></p>\n<p>Ja, bladen i SUS420-stål tar fryst kött och brosk.</p>\n<p><span style=\"font-weight: 700\">Hur länge kan den gå?</span></p>\n<p>Upp till 30 minuter åt gången.</p>\n<p><span style=\"font-weight: 700\">Går den att göra korv med?</span></p>\n<p>Ja, ett korvrör medföljer.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>Ungefär 18,6 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar kvarnen från flera vinklar, i ett kök och med tillbehören.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Tryck ned köttet med stöten, håll fingrarna borta från matningsröret och dra ur sladden före rengöring.</li>\n</ul>",
+   "seoTitel": "Kommersiell köttkvarn 1100 W | Fyndplats",
+   "seoBesk": "Köttkvarn i rostfritt stål med 1100 W motor som mal upp till 4,17 kg i minuten. Blad, hålskivor, korvrör och stöt medföljer.",
+   "media": [
+    {
+     "id": "b379ce_00b238fd1cac4d47a4b886405bdaf7da~mv2.jpg",
+     "altText": "Köttkvarn i rostfritt stål med bricka ovanpå"
+    },
+    {
+     "id": "b379ce_eab847f6e370474cb536ebd7013b2e88~mv2.jpg",
+     "altText": "En person maler kött ned i en skål i ett kök"
+    },
+    {
+     "id": "b379ce_5207573d55f54a979884e0aee67171f8~mv2.jpg",
+     "altText": "Kvarnen med malet kött, knivar, skivor och korvrör"
+    },
+    {
+     "id": "b379ce_613cd8d6a17b4ab3aa50ab924678b783~mv2.jpg",
+     "altText": "Köttkvarnen sedd från andra sidan"
+    },
+    {
+     "id": "b379ce_6408497b5fc94dd4b1b4ca83afca307d~mv2.jpg",
+     "altText": "Köttkvarnen snett uppifrån med brickan"
+    }
+   ],
+   "kat": [
+    "Kök & Husgeråd",
+    "Köksmaskiner & Apparater"
+   ],
+   "sku": "FP-kottkvarn-1100-w",
+   "variantId": "1813ee1a-a9fe-4973-979b-a4200961fc44",
+   "textHash": "5b3316c7f536b0d3",
+   "textTecken": 2170
+  },
+  {
+   "kort": "57241f7c",
+   "pid": "57241f7c-431a-4938-b124-153903c80d4e",
+   "namn": "Gaspilotenhet för naturgaseldstad, ersätter 4021-736",
+   "slug": "gaspilotenhet-naturgas-4021-736",
+   "html": "<p>Pilotenhet för gaseldstad som drivs med naturgas, med pilotrör, tändtråd, termoelement och termostapel. Ersätter bland annat 4021-736.</p>\n\n<h2>Vilka nummer</h2>\n<p>Ersätter bland annat 4021-736 och 2103-010.</p>\n\n<h2>Vakar över lågan</h2>\n<p>Termoelementet och termostapeln känner av lågan och gastillförseln stängs av om den slocknar.</p>\n\n<h2>Långa ledningar</h2>\n<p>De fyra delarna är 24 tum långa och går att dra som originalen.</p>\n\n<h2>Passar flera märken</h2>\n<p>Till eldstäder från bland annat Quadra-Fire och Heatilator.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>För naturgas</p></li>\n<li><p>Ersätter 4021-736</p></li>\n<li><p>Termoelement</p></li>\n<li><p>Termostapel</p></li>\n<li><p>Ledningar 24 tum</p></li>\n<li><p>Svart fäste</p></li>\n<li><p>Nettovikt 0,21 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Gastyp:</span> Naturgas</p></li>\n<li><p><span style=\"font-weight: 700\">Ersätter:</span> 4021-736, 2103-010</p></li>\n<li><p><span style=\"font-weight: 700\">Ledningar:</span> 24 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 160 x 120 x 40 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 0,21 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Håll pilotlågans munstycke fritt från sot och damm.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken gas är den för?</span></p>\n<p>Naturgas.</p>\n<p><span style=\"font-weight: 700\">Vilka originaldelar ersätter den?</span></p>\n<p>Bland annat 4021-736 och 2103-010.</p>\n<p><span style=\"font-weight: 700\">Till vilka eldstäder passar den?</span></p>\n<p>Bland annat Quadra-Fire och Heatilator.</p>\n<p><span style=\"font-weight: 700\">Vem får montera den?</span></p>\n<p>En behörig gasinstallatör.</p>\n<p><span style=\"font-weight: 700\">Hur vet jag att den passar?</span></p>\n<p>Jämför numret på din gamla pilot och gastypen före köpet.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar pilotfästet med ledningar från olika vinklar.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Gasarbeten ska utföras av behörig installatör. Stäng av gasen före monteringen och läcksök alla kopplingar efteråt.</li>\n</ul>",
+   "seoTitel": "Gaspilotenhet för eldstad, 4021-736 | Fyndplats",
+   "seoBesk": "Pilotenhet för gaseldstad på naturgas med pilotrör, tändtråd, termoelement och termostapel. Ersätter bland annat 4021-736.",
+   "media": [
+    {
+     "id": "b379ce_3f457d728f6e4b3785080de038a0c6e8~mv2.jpg",
+     "altText": "Svart pilotfäste med kopparrör och orange tändtråd"
+    },
+    {
+     "id": "b379ce_96391e02d0f449adaeaa96d0185f2821~mv2.jpg",
+     "altText": "Pilotenheten framför en brinnande eldstad i ett vardagsrum"
+    },
+    {
+     "id": "b379ce_01cda20b3f034b01b85a75634880e708~mv2.jpg",
+     "altText": "Pilotfästet upprätt med ledningarna hängande"
+    },
+    {
+     "id": "b379ce_91a261a556e742718529b31d5d83ea2d~mv2.jpg",
+     "altText": "Pilotenheten snett med ledningarna i ringar"
+    },
+    {
+     "id": "b379ce_87d6021253164af696a5e00ab19bfffe~mv2.jpg",
+     "altText": "Pilotenheten utlagd med kopplingarna framåt"
+    },
+    {
+     "id": "b379ce_57e508376c5343fd93ed0c64ea9fee1c~mv2.jpg",
+     "altText": "Pilotfästet rakt framifrån med hopbuntade ledningar"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Värme, ventilation & AC"
+   ],
+   "sku": "FP-gaspilot-naturgas-4021",
+   "variantId": "bb008c1e-7204-4f59-9ccf-2d19593862bd",
+   "textHash": "bc44ac1f450c3147",
+   "textTecken": 2144
+  },
+  {
+   "kort": "9767649a",
+   "pid": "9767649a-7d0f-48c5-9f2a-c6e91210a81a",
+   "namn": "Köldmedieåtervinningsmaskin 3/4 hk, bärbar, för AC",
+   "slug": "koldmedieatervinning-3-4-hk",
+   "html": "<p>Bärbar återvinningsmaskin för köldmedier på 3/4 hk. För luftkonditionering i bostäder och bilar, i ång- och vätskeform.</p>\n\n<h2>Snabb återvinning</h2>\n<p>Upp till 1,85 kg vätska i minuten.</p>\n\n<h2>Många köldmedier</h2>\n<p>A1: R12, R401A, R404A, R134a, R22, R407C, R407A, R407B, R410A och R507. A2L: R32 och R1234yf.</p>\n\n<h2>Skydd för maskinen</h2>\n<p>Den stänger av sig själv vid 38,5 bar och har skydd mot överström.</p>\n\n<h2>Rent köldmedium</h2>\n<p>Torkfilter och nät fångar fukt och smuts, och läget PURGE tömmer ledningarna.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>3/4 hk</p></li>\n<li><p>Upp till 1,85 kg/min</p></li>\n<li><p>A1 och A2L</p></li>\n<li><p>Självrengöring</p></li>\n<li><p>Torkfilter</p></li>\n<li><p>Två manometrar</p></li>\n<li><p>Nettovikt 14 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 3/4 hk</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 220 V, 50 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Återvinning:</span> Upp till 1,85 kg/min</p></li>\n<li><p><span style=\"font-weight: 700\">Portar:</span> 1/4 tum SAE</p></li>\n<li><p><span style=\"font-weight: 700\">Driftstemperatur:</span> 0 till 40 grader</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 430 x 250 x 345 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 14 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Kör självrengöringen efter varje jobb och byt torkfiltret regelbundet.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka köldmedier klarar den?</span></p>\n<p>R134a, R410A, R32, R1234yf och flera andra i klass A1 och A2L.</p>\n<p><span style=\"font-weight: 700\">Vem får använda den?</span></p>\n<p>Certifierad personal som får hantera köldmedier.</p>\n<p><span style=\"font-weight: 700\">Går den att bära?</span></p>\n<p>Ja, den har handtag och väger 14 kg.</p>\n<p><span style=\"font-weight: 700\">Vilken anslutning har den?</span></p>\n<p>1/4 tum SAE.</p>\n<p><span style=\"font-weight: 700\">Vad medföljer för filtrering?</span></p>\n<p>Ett torkfilter och ett filternät.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar maskinen, filtret och slangen samt maskinen i bruk.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Arbete med köldmedier får bara utföras av certifierad personal. R32 och R1234yf är brandfarliga, håll öppen eld borta.</li>\n</ul>",
+   "seoTitel": "Köldmedieåtervinning 3/4 hk | Fyndplats",
+   "seoBesk": "Bärbar köldmedieåtervinningsmaskin på 3/4 hk för R134a, R410A, R32, R1234yf med flera. Upp till 1,85 kg vätska i minuten.",
+   "media": [
+    {
+     "id": "b379ce_6e3219d02ec84b26a434b41b079e9b92~mv2.jpg",
+     "altText": "Blå återvinningsmaskin med två manometrar och vred"
+    },
+    {
+     "id": "b379ce_46f7def4cb314161b8ca5aabce893f2e~mv2.jpg",
+     "altText": "Maskinen kopplad med slangar vid en utedel"
+    },
+    {
+     "id": "b379ce_803077240a724caca331dd7360c7eef8~mv2.jpg",
+     "altText": "Maskinen med torkfilter, slang och tätningar"
+    },
+    {
+     "id": "b379ce_67425a23d0d14f509cb06f18be0a2ceb~mv2.jpg",
+     "altText": "Återvinningsmaskinen rakt framifrån"
+    },
+    {
+     "id": "b379ce_223891cfd1a346e19631a9a79daccbeb~mv2.jpg",
+     "altText": "Återvinningsmaskinen från sidan med handtaget"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Verkstadsmaskiner"
+   ],
+   "sku": "FP-koldmedieatervinning",
+   "variantId": "0424afcb-c9f7-42f7-844a-47925b7612cb",
+   "textHash": "aba96c6a946dfb86",
+   "textTecken": 2346
+  },
+  {
+   "kort": "d984dc2e",
+   "pid": "d984dc2e-c46e-48c3-b4a9-8bf6c049ce90",
+   "namn": "Kärnborrsats för magnetborr, 1/2, 5/8 och 1 tum, Weldon",
+   "slug": "karnborrsats-magnetborr-weldon-3-st",
+   "html": "<p>Kärnborrsats för magnetborrmaskin i snabbstål M2AL med tre borr på 1/2, 5/8 och 1 tum, två pilotstift och förvaringsfodral.</p>\n\n<h2>Tre storlekar</h2>\n<p>Borr på 1/2, 5/8 och 1 tum med skärdjup 25,4 mm.</p>\n\n<h2>Weldonskaft</h2>\n<p>Skaftet på 3/4 tum passar de flesta magnetborrmaskiner med Weldonfäste.</p>\n\n<h2>Skär kanten</h2>\n<p>Borren tar bara bort ringen runt hålet och stora spånspår leder ut spånen.</p>\n\n<h2>Många material</h2>\n<p>Konstruktionsstål, rostfritt, aluminium, gjutjärn och koppar.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>3 kärnborr</p></li>\n<li><p>1/2, 5/8 och 1 tum</p></li>\n<li><p>Skärdjup 25,4 mm</p></li>\n<li><p>Weldonskaft 3/4 tum</p></li>\n<li><p>M2AL snabbstål</p></li>\n<li><p>2 pilotstift</p></li>\n<li><p>3 fodral</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Antal borr:</span> 3</p></li>\n<li><p><span style=\"font-weight: 700\">Diametrar:</span> 1/2, 5/8 och 1 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Skärdjup:</span> 25,4 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Skaft:</span> Weldon 3/4 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> M2AL snabbstål</p></li>\n<li><p><span style=\"font-weight: 700\">Pilotstift:</span> 2 stycken, 6,35 x 76,2 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt per borr:</span> 0,32 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av borren efter användning och förvara den i sitt fodral.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Passar de min magnetborr?</span></p>\n<p>Ja, om den har fäste för 3/4 tums Weldonskaft.</p>\n<p><span style=\"font-weight: 700\">Vilka diametrar får jag?</span></p>\n<p>1/2, 5/8 och 1 tum.</p>\n<p><span style=\"font-weight: 700\">Hur djupt kan jag borra?</span></p>\n<p>25,4 mm.</p>\n<p><span style=\"font-weight: 700\">Vilka material går att borra?</span></p>\n<p>Stål, rostfritt, aluminium, gjutjärn och koppar.</p>\n<p><span style=\"font-weight: 700\">Vad används pilotstiftet till?</span></p>\n<p>Till att styra borren och trycka ut kärnan.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar borren var för sig, hela satsen och borrning i stål.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Använd skärvätska, spänn fast arbetsstycket och bär skyddsglasögon.</li>\n</ul>",
+   "seoTitel": "Kärnborrsats för magnetborr, 3 borr | Fyndplats",
+   "seoBesk": "Tre kärnborr i M2AL för magnetborrmaskin, 1/2, 5/8 och 1 tum med 25,4 mm skärdjup, Weldonskaft och pilotstift.",
+   "media": [
+    {
+     "id": "b379ce_dabf1f6d601a4bbfbf6de186077955ab~mv2.jpg",
+     "altText": "Ett grövre kärnborr i blankt stål mot vit bakgrund"
+    },
+    {
+     "id": "b379ce_4c0c780164c94cc59ad09c52b095fdad~mv2.jpg",
+     "altText": "Ett kärnborr monterat i en magnetborrmaskin"
+    },
+    {
+     "id": "b379ce_f37866653b81434fbd5e6f66c06ac626~mv2.jpg",
+     "altText": "Tre kärnborr med pilotstift och fodral"
+    },
+    {
+     "id": "b379ce_5ea78b7566284938818e0d714f7559d7~mv2.jpg",
+     "altText": "Det smalaste kärnborret upprätt"
+    },
+    {
+     "id": "b379ce_8bdebd29787340a2b3d9a66f43954434~mv2.jpg",
+     "altText": "Det mellanstora kärnborret upprätt"
+    },
+    {
+     "id": "b379ce_52da9f475bcf4494ad6748bfe1c28769~mv2.jpg",
+     "altText": "Kärnborret sett snett uppifrån med skäreggarna"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Verktyg & Hemmafix"
+   ],
+   "sku": "FP-karnborrsats-weldon-3",
+   "variantId": "9526cea9-cb7c-4d89-9b1f-027ca707bcd7",
+   "textHash": "d353d60923678da7",
+   "textTecken": 2254
+  },
+  {
+   "kort": "5acd0162",
+   "pid": "5acd0162-32cd-4072-8f8f-93d424d347f8",
+   "namn": "Lufthydraulisk fotpump 10 000 PSI, 1,6 liter, blå",
+   "slug": "lufthydraulisk-fotpump-10000-psi-bla",
+   "html": "<p>Lufthydraulisk fotpump på 10 000 PSI med 1,6 liters tank och 2 m hydraulslang. För enkelverkande cylindrar i verkstad och bygg.</p>\n\n<h2>Händerna fria</h2>\n<p>Pumpa och släpp trycket med foten.</p>\n\n<h2>Två sätt att släppa</h2>\n<p>Kolven går att sänka snabbt eller stegvis, vilket minskar stötarna.</p>\n\n<h2>Robust hus</h2>\n<p>Pumpkärna i aluminium och hölje i förstärkt aluminium.</p>\n\n<h2>Säkerhetsventil</h2>\n<p>En inbyggd ventil skyddar hydrauliken mot för högt tryck.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>10 000 PSI</p></li>\n<li><p>Tank 1,6 liter</p></li>\n<li><p>Slang 2 m</p></li>\n<li><p>Flöde 0,8 l/min</p></li>\n<li><p>Fotpedal</p></li>\n<li><p>Säkerhetsventil</p></li>\n<li><p>Hölje av aluminium</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Maxtryck:</span> 10 000 PSI</p></li>\n<li><p><span style=\"font-weight: 700\">Lufttryck in:</span> 0,7 till 1 MPa</p></li>\n<li><p><span style=\"font-weight: 700\">Luftanslutning:</span> 1/4 tum NPT</p></li>\n<li><p><span style=\"font-weight: 700\">Oljeutlopp:</span> 3/8 tum NPT</p></li>\n<li><p><span style=\"font-weight: 700\">Tank:</span> 1,6 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Flöde:</span> 0,8 l/min</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 31 x 21 x 19 cm</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Fyll på med hydraulolja av typ HM22 eller HM32 och håll kopplingarna rena.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken olja används?</span></p>\n<p>HM22 eller HM32.</p>\n<p><span style=\"font-weight: 700\">Vilket lufttryck krävs?</span></p>\n<p>0,7 till 1 MPa från en kompressor, som köps separat.</p>\n<p><span style=\"font-weight: 700\">Till vilka cylindrar passar den?</span></p>\n<p>Enkelverkande cylindrar.</p>\n<p><span style=\"font-weight: 700\">Hur lång är slangen?</span></p>\n<p>2 m.</p>\n<p><span style=\"font-weight: 700\">Hur mycket olja rymmer den?</span></p>\n<p>Tanken är på 1,6 liter och fylls med högst 1,3 liter.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar pumpen från flera håll med slang och kopplingar.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Anslut bara verktyg som klarar 10 000 PSI och släpp ut trycket före frånkoppling.</li>\n</ul>",
+   "seoTitel": "Lufthydraulisk fotpump 10 000 PSI | Fyndplats",
+   "seoBesk": "Blå lufthydraulisk fotpump på 10 000 PSI med 1,6 liters tank, 2 m slang och säkerhetsventil för enkelverkande cylindrar.",
+   "media": [
+    {
+     "id": "b379ce_d3a31138a3b449db93a3c58bc6dbd141~mv2.jpg",
+     "altText": "Blå pump med svart fotpedal mot vit bakgrund"
+    },
+    {
+     "id": "b379ce_a9625b0a77594e91ade9106c5ec3b3fe~mv2.jpg",
+     "altText": "Pumpen på en arbetsbänk framför en öppen motorhuv"
+    },
+    {
+     "id": "b379ce_8678e7f8b7894d958fa4def5a48c997a~mv2.jpg",
+     "altText": "Pumpen med slang och kopplingar bredvid"
+    },
+    {
+     "id": "b379ce_a18d95837c4e484b8898ccb7a40c3f17~mv2.jpg",
+     "altText": "Pumpen snett uppifrån med luftinloppet"
+    },
+    {
+     "id": "b379ce_300bbeb6fc17447fa67b1c6f5297f2a7~mv2.jpg",
+     "altText": "Pumpen snett framifrån med pedalen"
+    },
+    {
+     "id": "b379ce_a456400a266f40278940cf7a8d968181~mv2.jpg",
+     "altText": "Undersidan av pumpens blå oljetank"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Verkstadsutrustning"
+   ],
+   "sku": "FP-fotpump-lufthydraul-bla",
+   "variantId": "253a7a3d-a2ee-4fca-bdef-0857cf50ee60",
+   "textHash": "741a02e41e8345a8",
+   "textTecken": 2199
+  },
+  {
+   "kort": "b990602f",
+   "pid": "b990602f-23f2-421b-aa5b-c3e922d75c31",
+   "namn": "Brunnspump 1100 W med trycktank 19 liter och filter",
+   "slug": "brunnspump-1100-w-trycktank-filter",
+   "html": "<p>Brunnspump på 1100 W med 19 liters trycktank, filter och backventil. Pumpar upp till 5300 liter i timmen.</p>\n\n<h2>Jämnt tryck</h2>\n<p>Tanken gör att pumpen kan vila vid små tappningar.</p>\n\n<h2>Automatisk drift</h2>\n<p>Tryckbrytaren är inställd på 1,4 till 2,8 bar.</p>\n\n<h2>Filter och backventil</h2>\n<p>Det inbyggda filtret fångar löv och småsten och backventilen följer med.</p>\n\n<h2>Skyddad motor</h2>\n<p>Ett termiskt skydd stoppar motorn om den blir för varm.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Upp till 5300 l/h</p></li>\n<li><p>Lyfthöjd 51 m</p></li>\n<li><p>Sughöjd 8 m</p></li>\n<li><p>Trycktank 19 liter</p></li>\n<li><p>Inbyggt filter</p></li>\n<li><p>1100 W</p></li>\n<li><p>230 V</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 230 V, 50 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 1100 W</p></li>\n<li><p><span style=\"font-weight: 700\">Flöde:</span> Upp till 5300 l/h</p></li>\n<li><p><span style=\"font-weight: 700\">Lyfthöjd:</span> 51 m</p></li>\n<li><p><span style=\"font-weight: 700\">Sughöjd:</span> 8 m</p></li>\n<li><p><span style=\"font-weight: 700\">Anslutning:</span> G1 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Tank:</span> 19 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Kapslingsklass:</span> IPX4</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Rengör filtret då och då och töm pumpen före frost.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vad passar den till?</span></p>\n<p>Trädgård, gräsmatta och tryckstegring i hushållet.</p>\n<p><span style=\"font-weight: 700\">Kan vattnet drickas?</span></p>\n<p>Pumpen är avsedd för vatten till annat än dryck.</p>\n<p><span style=\"font-weight: 700\">Hur djupt kan den suga?</span></p>\n<p>Sughöjden är 8 m.</p>\n<p><span style=\"font-weight: 700\">Startar den av sig själv?</span></p>\n<p>Ja, tryckbrytaren sköter start och stopp.</p>\n<p><span style=\"font-weight: 700\">Vilken anslutning har den?</span></p>\n<p>G1 tum.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar pumpen på tanken från flera håll, med nyckel och kopplingar.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Anslut pumpen till ett jordat uttag med jordfelsbrytare och bryt strömmen före service.</li>\n</ul>",
+   "seoTitel": "Brunnspump 1100 W med trycktank | Fyndplats",
+   "seoBesk": "Brunnspump på 1100 W med 19 liters trycktank, inbyggt filter och tryckbrytare. Upp till 5300 liter i timmen för trädgården.",
+   "media": [
+    {
+     "id": "b379ce_eb21445ec77e4da4b9349a187e75bd3c~mv2.jpg",
+     "altText": "Svart och orange pump på tank med nyckel bredvid"
+    },
+    {
+     "id": "b379ce_e469f033919048348b0244edc57213b9~mv2.jpg",
+     "altText": "Närbild på pumphuset med genomskinligt filterlock"
+    },
+    {
+     "id": "b379ce_eb53ef2f16a44d308d2e1a5f15af876a~mv2.jpg",
+     "altText": "Brunnspumpen snett framifrån på sin tank"
+    },
+    {
+     "id": "b379ce_f485e8ca61714fbeb8cca190eb17e023~mv2.jpg",
+     "altText": "Brunnspumpen från sidan med tryckbrytaren"
+    },
+    {
+     "id": "b379ce_10ce9fe9e25041c7b41f66ca1ba10dd4~mv2.jpg",
+     "altText": "Brunnspumpen snett med inloppet framåt"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Trädgårdsmaskiner"
+   ],
+   "sku": "FP-brunnspump-1100-w",
+   "variantId": "65d4aa24-3227-4088-94e9-db6c77e08dd5",
+   "textHash": "e9030bd17f23c8e9",
+   "textTecken": 2230
+  }
+ ]
+}
