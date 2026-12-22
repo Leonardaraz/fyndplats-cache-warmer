@@ -1,0 +1,32 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "1a105df8": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "57ee36b0": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "af460abd": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "c907bde2": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "eaba3a8d": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "f22a96c9": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "f66bfb55": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Dubbla svetslägen för olika uppgifter: 2T-läget är idealiskt för exakt punktsvetsning på korta sömmar, och 4T-läget stöder effektiv kontinuerlig svetsning på långa sömmar med färre upprepade operationer."
+ }
+}

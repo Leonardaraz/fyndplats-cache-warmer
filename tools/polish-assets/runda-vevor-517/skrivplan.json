@@ -1,0 +1,286 @@
+{
+ "runda": "runda-vevor-517",
+ "produkter": [
+  {
+   "kort": "f66bfb55",
+   "pid": "f66bfb55-ac48-4418-b33f-70cb05ce7adc",
+   "namn": "MIG-svets 200 A med puls, fem svetssätt",
+   "slug": "mig-svets-200-a-med-puls",
+   "html": "<p>MIG-svets på 200 A med puls och fem svetssätt i samma maskin. Gods upp till 15 mm.</p>\n\n<h2>Fem svetssätt</h2>\n<p>Välj mellan MIG med puls, gas-MIG, gasfri tråd, elektrodsvetsning och lyft-TIG. Pulsläget ger lite sprut och god kontroll på värmen.</p>\n\n<h2>Trådar och tjocklek</h2>\n<p>Maskinen matar rörtråd och solid tråd på 0,8 eller 1 mm och aluminiumtråd på 1 eller 1,2 mm. Godset kan vara upp till 15 mm tjockt.</p>\n\n<h2>Två avtryckarlägen</h2>\n<p>Läget 2T passar korta fogar och häftsvetsning, läget 4T passar långa fogar.</p>\n\n<h2>Skärm och brännare</h2>\n<p>En stor LCD-skärm visar inställningarna. Brännare för aluminium och TIG köps separat.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>200 A utström</p></li>\n<li><p>MIG med puls, gas och gasfri tråd</p></li>\n<li><p>Elektrod och lyft-TIG</p></li>\n<li><p>Gods upp till 15 mm</p></li>\n<li><p>Trådrulle upp till 5 kg</p></li>\n<li><p>LCD-skärm</p></li>\n<li><p>Lägena 2T och 4T</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Svetssätt:</span> MIG med puls, gas-MIG, gasfri MIG, MMA och lyft-TIG</p></li>\n<li><p><span style=\"font-weight: 700\">Utström:</span> 200 A</p></li>\n<li><p><span style=\"font-weight: 700\">Ingångseffekt:</span> 6,1 kVA</p></li>\n<li><p><span style=\"font-weight: 700\">Svetstjocklek:</span> Upp till 15 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Rörtråd och solid tråd:</span> 0,8 och 1 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Aluminiumtråd:</span> 1 och 1,2 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Trådrulle:</span> Upp till 5 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 430 x 180 x 320 mm</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka bort svetsrester och damm efter användning. Förvara maskinen torrt med kablarna upprullade.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Kan jag svetsa aluminium?</span></p>\n<p>Ja, med aluminiumtråd och en brännare för aluminium som köps separat.</p>\n<p><span style=\"font-weight: 700\">Kan jag svetsa med gasfri tråd?</span></p>\n<p>Ja, maskinen har ett läge för gasfri MIG.</p>\n<p><span style=\"font-weight: 700\">Hur tjockt gods klarar den?</span></p>\n<p>Upp till 15 mm.</p>\n<p><span style=\"font-weight: 700\">Finns TIG-brännare med?</span></p>\n<p>TIG-brännaren köps separat.</p>\n<p><span style=\"font-weight: 700\">Vilka trådrullar passar?</span></p>\n<p>Rullar upp till 5 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar svetsen från olika håll, frontpanelen och brännaren med kablar och smådelar.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Svetsning ger skarpt ljus, rök och gnistor. Använd svetshjälm, handskar och skyddskläder och ventilera ordentligt.</li>\n<li>Kontrollera att uttaget och säkringen klarar maskinen.</li>\n</ul>",
+   "seoTitel": "MIG-svets 200 A med puls | Fyndplats",
+   "seoBesk": "MIG-svets på 200 A för puls, gas, gasfri tråd, elektrod och lyft-TIG. Klarar gods upp till 15 mm och trådrulle upp till 5 kg.",
+   "media": [
+    {
+     "id": "b379ce_2f2f541fd23f4579aaf03847e35c44c7~mv2.jpg",
+     "altText": "Svetsen med brännare, elektrodhållare, jordklämma och smådelar"
+    },
+    {
+     "id": "b379ce_d54e61672ad04a6a950cf5847659bd85~mv2.jpg",
+     "altText": "Svetsen snett framifrån med tända siffror"
+    },
+    {
+     "id": "b379ce_a20bbd9812664265b1271622fc7e5051~mv2.jpg",
+     "altText": "Frontpanelen med skärm och anslutningar"
+    },
+    {
+     "id": "b379ce_9e0d760a4b2e4dd1aeaee46741a4a465~mv2.jpg",
+     "altText": "Svetsen från sidan med handtag upptill"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Svetsning"
+   ],
+   "sku": "FP-mig-svets-200a-puls",
+   "variantId": "c041e9d5-13c9-46ce-8608-79d311ebe7a5",
+   "textHash": "34574b60eb1ba321",
+   "textTecken": 2749
+  },
+  {
+   "kort": "eaba3a8d",
+   "pid": "eaba3a8d-12a9-40d1-8ca1-26c03c725289",
+   "namn": "Uppblåsbar sprutbox 10 x 6,4 x 4,5 m med fläktar och filter",
+   "slug": "uppblasbar-sprutbox-10-x-6-4-m",
+   "html": "<p>Uppblåsbar sprutbox på 10 x 6,4 x 4,5 m med två fläktar och filter för lackering av stora föremål.</p>\n\n<h2>Två fläktar</h2>\n<p>En fläkt håller boxen uppblåst medan den andra cirkulerar och renar luften. Fläktarna är på 1100 W och 750 W.</p>\n\n<h2>Filter</h2>\n<p>Tre filteröppningar med primärfilter och aktivt kolfilter fångar damm och smuts och dämpar lukt.</p>\n\n<h2>Duk och fönster</h2>\n<p>Duken är av dubbelsydd oxfordväv. Dörrarna och sidofönstren är av genomskinlig PVC som släpper in ljus.</p>\n\n<h2>Arbetsyta</h2>\n<p>Invändigt mäter boxen 10 x 5,2 x 3,9 m. Den passar lackering och reparation av stora fordon, båtdelar och maskindelar.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Yttermått 10 x 6,4 x 4,5 m</p></li>\n<li><p>Invändigt 10 x 5,2 x 3,9 m</p></li>\n<li><p>Fläktar på 1100 W och 750 W</p></li>\n<li><p>Primärfilter och aktivt kolfilter</p></li>\n<li><p>Dubbelsydd oxfordväv</p></li>\n<li><p>Fönster i genomskinlig PVC</p></li>\n<li><p>Förvaringsväska följer med</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Yttermått:</span> 10 x 6,4 x 4,5 m</p></li>\n<li><p><span style=\"font-weight: 700\">Arbetsyta invändigt:</span> 10 x 5,2 x 3,9 m</p></li>\n<li><p><span style=\"font-weight: 700\">Fläktar:</span> 1100 W och 750 W</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Oxfordväv, genomskinlig PVC och filtervadd</p></li>\n<li><p><span style=\"font-weight: 700\">Filter:</span> Primärfilter och aktivt kolfilter</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av duken och låt den bli helt torr innan du packar ihop den. Byt eller rengör filtren när de blir smutsiga.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur stor är boxen?</span></p>\n<p>Yttermåttet är 10 x 6,4 x 4,5 m och arbetsytan 10 x 5,2 x 3,9 m.</p>\n<p><span style=\"font-weight: 700\">Hur hålls den uppe?</span></p>\n<p>En av fläktarna blåser in luft hela tiden.</p>\n<p><span style=\"font-weight: 700\">Har den filter?</span></p>\n<p>Ja, tre filteröppningar med primärfilter och aktivt kolfilter.</p>\n<p><span style=\"font-weight: 700\">Vad kan jag lacka i den?</span></p>\n<p>Stora fordon, båtdelar och maskindelar.</p>\n<p><span style=\"font-weight: 700\">Hur förvaras den?</span></p>\n<p>I den medföljande förvaringsväskan.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar boxen från flera håll, fläktarna med tillbehör och ett exempel med en bil i öppningen.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Lack och lösningsmedel kan ge brandfarliga ångor. Använd andningsskydd, håll öppen eld och gnistor borta och förankra boxen ordentligt utomhus.</li>\n</ul>",
+   "seoTitel": "Uppblåsbar sprutbox 10 x 6,4 m | Fyndplats",
+   "seoBesk": "Uppblåsbar sprutbox på 10 x 6,4 x 4,5 m med två fläktar och filter. Dörrar och sidofönster i genomskinlig PVC. Väska följer med.",
+   "media": [
+    {
+     "id": "b379ce_22ae6ad7309644c6a3b42d434f3f1573~mv2.jpg",
+     "altText": "Sprutboxen med två gula fläktar, markpinnar och väska framför"
+    },
+    {
+     "id": "b379ce_874bfce604274a98b69f44072facaa88~mv2.jpg",
+     "altText": "Sprutboxen på en gräsmatta med en bil i öppningen"
+    },
+    {
+     "id": "b379ce_879da64952504cbc868908e485b4f632~mv2.jpg",
+     "altText": "Boxen från sidan med fönster och gavel"
+    },
+    {
+     "id": "b379ce_4b1b5ddeb4df491683b18b9d217beed8~mv2.jpg",
+     "altText": "Boxen snett framifrån med stora fönster"
+    },
+    {
+     "id": "b379ce_8551f83e86434b5a90bc7389e6f2ad74~mv2.jpg",
+     "altText": "Öppningen rakt framifrån in i boxen"
+    },
+    {
+     "id": "b379ce_788d1c1c3b804ed88b37a7a55fef51ce~mv2.jpg",
+     "altText": "Boxen med fönster längs långsidan"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Verkstadsutrustning"
+   ],
+   "sku": "FP-uppblasbar-sprutbox-10m",
+   "variantId": "a1cf9c5b-632f-4593-8ac8-38529e00dd97",
+   "textHash": "13946b8cea4d6be2",
+   "textTecken": 2590
+  },
+  {
+   "kort": "1a105df8",
+   "pid": "1a105df8-8c0d-4316-9444-9de6438c99d8",
+   "namn": "Filterpatron för järn och mangan, 4,5 x 20 tum",
+   "slug": "filterpatron-jarn-mangan-20-tum",
+   "html": "<p>Filterpatron på 4,5 x 20 tum som minskar järn och mangan i vattnet för hela huset.</p>\n\n<h2>Mot järn och mangan</h2>\n<p>Patronen är fylld med jonbytarmassa för järn och mangan och passar brunnsvatten och rostigt kranvatten.</p>\n\n<h2>Färg och smak</h2>\n<p>Den dämpar klor och lukt och förbättrar vattnets färg och smak.</p>\n\n<h2>Standardmått</h2>\n<p>Patronen är 4,5 x 20 tum och passar de flesta filterhus för hushållsvatten. Filterhuset köps separat.</p>\n\n<h2>Livslängd</h2>\n<p>Den räcker upp till 100 000 liter eller ungefär 12 månader, beroende på vattnet.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Minskar järn och mangan</p></li>\n<li><p>4,5 x 20 tum</p></li>\n<li><p>Upp till 100 000 liter</p></li>\n<li><p>Håller cirka 12 månader</p></li>\n<li><p>För brunnsvatten och rostigt vatten</p></li>\n<li><p>Fylld med jonbytarmassa</p></li>\n<li><p>En patron</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 115 x 115 x 507 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Storlek:</span> 4,5 x 20 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Filtermaterial:</span> Jonbytarmassa för järn och mangan</p></li>\n<li><p><span style=\"font-weight: 700\">Kapacitet:</span> Upp till 100 000 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Livslängd:</span> 12 månader</p></li>\n<li><p><span style=\"font-weight: 700\">Antal:</span> 1 st</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Byt patronen efter cirka 12 månader eller när vattnet börjar smaka eller se annorlunda ut. Stäng av vattnet innan du öppnar filterhuset.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Passar den mitt filterhus?</span></p>\n<p>Den har måttet 4,5 x 20 tum och passar de flesta filterhus i den storleken.</p>\n<p><span style=\"font-weight: 700\">Finns filterhus med?</span></p>\n<p>Filterhuset köps separat.</p>\n<p><span style=\"font-weight: 700\">Hur länge räcker den?</span></p>\n<p>Upp till 100 000 liter eller ungefär 12 månader.</p>\n<p><span style=\"font-weight: 700\">Vilket vatten är den för?</span></p>\n<p>Brunnsvatten och rostigt kranvatten.</p>\n<p><span style=\"font-weight: 700\">Hur många patroner får jag?</span></p>\n<p>En patron.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar patronen från flera håll och en man vid ett filterhus.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Testa brunnsvatten regelbundet. Patronen är gjord för järn och mangan, bakterier kräver annan rening.</li>\n</ul>",
+   "seoTitel": "Filterpatron för järn och mangan 20 tum | Fyndplats",
+   "seoBesk": "Filterpatron på 4,5 x 20 tum som minskar järn och mangan i hushållsvatten. Passar de flesta filterhus. Upp till 100 000 liter.",
+   "media": [
+    {
+     "id": "b379ce_6e29c4d3ab304d69b7f2c71062b5dc04~mv2.jpg",
+     "altText": "Blå filterpatron liggande"
+    },
+    {
+     "id": "b379ce_3ad838d41113473493ed9a6498ea82c5~mv2.jpg",
+     "altText": "En man vid tre filterhus på ett stativ"
+    },
+    {
+     "id": "b379ce_2810d29937924193b8b37a51f321a5a2~mv2.jpg",
+     "altText": "Patronen stående med etiketten fram"
+    },
+    {
+     "id": "b379ce_33149c680b5442a88b5d9856796b937f~mv2.jpg",
+     "altText": "Patronen stående sedd på avstånd"
+    },
+    {
+     "id": "b379ce_f0d239a9c197470a99a5b3a9bfc753d0~mv2.jpg",
+     "altText": "Patronen lutad med etikett"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "VVS & vatten"
+   ],
+   "sku": "FP-filterpatron-jarn-mangan-20",
+   "variantId": "dbd6ee46-84d6-403c-af21-0ad13e3e8b78",
+   "textHash": "ded62b517d1491b4",
+   "textTecken": 2428
+  },
+  {
+   "kort": "c907bde2",
+   "pid": "c907bde2-bf0f-4fff-8f6f-28d6d3e0dd54",
+   "namn": "MIG-svetstråd ER70S-6, solid 0,8 mm, 4,5 kg",
+   "slug": "mig-svetstrad-er70s-6-0-8-mm",
+   "html": "<p>Solid MIG-svetstråd för mjukt stål, 0,8 mm på rulle med 4,5 kg tråd.</p>\n\n<h2>För mjukt stål</h2>\n<p>Tråden har extra mangan och kisel som hjälper fogen även när stålet är lätt rostigt eller oljigt.</p>\n\n<h2>Jämn matning</h2>\n<p>Den matas jämnt från rullen och ger lite sprut.</p>\n\n<h2>Alla svetslägen</h2>\n<p>Passar plan, stående och uppåtgående svetsning vid bilreparationer, maskinbygge och hemmaprojekt.</p>\n\n<h2>Skyddsgas</h2>\n<p>Använd ren koldioxid eller blandgas med 80 procent argon och 20 procent koldioxid.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Diameter 0,8 mm</p></li>\n<li><p>Rulle med 4,5 kg tråd</p></li>\n<li><p>Solid tråd av kolstål</p></li>\n<li><p>För gasskyddad MIG-svetsning</p></li>\n<li><p>Draghållfasthet minst 490 MPa</p></li>\n<li><p>Extra mangan och kisel</p></li>\n<li><p>Lite sprut</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Klass:</span> ER70S-6</p></li>\n<li><p><span style=\"font-weight: 700\">Diameter:</span> 0,8 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Mängd tråd:</span> 4,5 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Draghållfasthet:</span> Minst 490 MPa</p></li>\n<li><p><span style=\"font-weight: 700\">Skyddsgas:</span> Koldioxid eller 80 procent argon och 20 procent koldioxid</p></li>\n<li><p><span style=\"font-weight: 700\">Rullens mått:</span> 200 x 52 x 55 mm</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Förvara rullen torrt så att tråden håller sig fri från rost.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken gas passar?</span></p>\n<p>Koldioxid eller blandgas med argon och koldioxid.</p>\n<p><span style=\"font-weight: 700\">Är det gasfri tråd?</span></p>\n<p>Det är solid tråd för svetsning med skyddsgas.</p>\n<p><span style=\"font-weight: 700\">Vilket material passar den för?</span></p>\n<p>Mjukt kolstål.</p>\n<p><span style=\"font-weight: 700\">Hur mycket tråd är det?</span></p>\n<p>Rullen har 4,5 kg tråd.</p>\n<p><span style=\"font-weight: 700\">Passar den min svets?</span></p>\n<p>Den passar MIG-svetsar för 0,8 mm tråd och rulle med 200 mm diameter.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar rullen från olika håll, förpackningen och rullen vid en svetsplats.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Svetsning ger skarpt ljus och rök. Använd svetshjälm och handskar och ventilera ordentligt.</li>\n</ul>",
+   "seoTitel": "MIG-svetstråd ER70S-6 0,8 mm 4,5 kg | Fyndplats",
+   "seoBesk": "Solid MIG-tråd av kolstål, 0,8 mm på rulle med 4,5 kg. För mjukt stål med koldioxid eller blandgas av argon och koldioxid.",
+   "media": [
+    {
+     "id": "b379ce_3d51729014b148d2be23c819301bf0dd~mv2.jpg",
+     "altText": "Rulle med kopparfärgad svetstråd liggande"
+    },
+    {
+     "id": "b379ce_906ba3a6bbe040ceba930dd7116224e0~mv2.jpg",
+     "altText": "Rullen på ett bord framför en svetsare med gnistor"
+    },
+    {
+     "id": "b379ce_c9a96dbf363d46809f5d0105eed2cd9a~mv2.jpg",
+     "altText": "Rullen framför sin kartong"
+    },
+    {
+     "id": "b379ce_f860d27e240b4a8780c2e7cf42fa327e~mv2.jpg",
+     "altText": "Rullen snett från sidan"
+    },
+    {
+     "id": "b379ce_34df841701de4524b2e97585eb061c71~mv2.jpg",
+     "altText": "Rullen framifrån med etikett"
+    },
+    {
+     "id": "b379ce_37a85e16437249eabaf15c3b125e7de3~mv2.jpg",
+     "altText": "Rullen rakt framifrån"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Svetsning"
+   ],
+   "sku": "FP-mig-svetstrad-08-45kg",
+   "variantId": "3ad468cb-ccdb-4f3f-baf1-14e5caccdca4",
+   "textHash": "f783797946d8ffb2",
+   "textTecken": 2330
+  },
+  {
+   "kort": "af460abd",
+   "pid": "af460abd-7290-4520-836e-f5c48c197b03",
+   "namn": "Upprullande luftslangvinda 3/8 tum, 19,81 m",
+   "slug": "luftslangvinda-3-8-tum-upprullande",
+   "html": "<p>Slangvinda för tryckluft med 19,81 m hybridslang på 3/8 tum som rullar upp sig själv.</p>\n\n<h2>Rullar upp sig själv</h2>\n<p>Vindan tar hem slangen på egen hand, och stoppet kan ställas så att slangen låses vid önskad längd.</p>\n\n<h2>Hybridslang</h2>\n<p>Slangen är av flexibel hybridpolymer och klarar upp till 300 PSI. Fyra rullar leder den ut och in.</p>\n\n<h2>Montering</h2>\n<p>Fäst vindan i taket, på väggen eller i golvet och koppla den till kompressorn med matarslangen på 1,5 m.</p>\n\n<h2>Skydd vid änden</h2>\n<p>En fjäder och en gummihylsa skyddar slangen och kopplingen mot skarpa böjar.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>19,81 m slang</p></li>\n<li><p>Slang på 3/8 tum</p></li>\n<li><p>Anslutning 1/4 tum BSP</p></li>\n<li><p>Rullar upp sig själv</p></li>\n<li><p>Upp till 300 PSI</p></li>\n<li><p>Matarslang på 1,5 m</p></li>\n<li><p>För tak, vägg eller golv</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Slanglängd:</span> 19,81 m</p></li>\n<li><p><span style=\"font-weight: 700\">Slangdiameter:</span> 3/8 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Högsta tryck:</span> 300 PSI</p></li>\n<li><p><span style=\"font-weight: 700\">Matarslang:</span> 1,5 m</p></li>\n<li><p><span style=\"font-weight: 700\">Anslutning:</span> 1/4 tum BSP</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 420 x 115 x 430 mm</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av slangen innan den rullas in och se över kopplingarna då och då.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Rullas slangen in av sig själv?</span></p>\n<p>Ja, vindan drar in den och kan låsas vid vald längd.</p>\n<p><span style=\"font-weight: 700\">Hur lång är slangen?</span></p>\n<p>Den är 19,81 m.</p>\n<p><span style=\"font-weight: 700\">Var kan den sitta?</span></p>\n<p>I tak, på vägg eller i golv.</p>\n<p><span style=\"font-weight: 700\">Vilken koppling har den?</span></p>\n<p>En koppling på 1/4 tum BSP.</p>\n<p><span style=\"font-weight: 700\">Vilket tryck tål den?</span></p>\n<p>Upp till 300 PSI.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar vindan från olika håll och monterad i en verkstad.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Håll i slangänden medan den rullas in så att den rör sig lugnt. Stäng av trycket före service.</li>\n</ul>",
+   "seoTitel": "Automatisk luftslangvinda 3/8 tum | Fyndplats",
+   "seoBesk": "Slangvinda för tryckluft med 19,81 m hybridslang på 3/8 tum och anslutning 1/4 tum BSP. Rullar upp sig själv. Tak, vägg eller golv.",
+   "media": [
+    {
+     "id": "b379ce_835e220d11f6408cb5269c21be6745eb~mv2.jpg",
+     "altText": "Orange slangvinda med svart trumma och upprullad slang"
+    },
+    {
+     "id": "b379ce_142eb699498343a8a84513985ffaf6e7~mv2.jpg",
+     "altText": "Slangvindan monterad vid en verktygsvägg"
+    },
+    {
+     "id": "b379ce_d99d41bf27b24a909c3652f6871c4533~mv2.jpg",
+     "altText": "Slangvindan snett framifrån"
+    },
+    {
+     "id": "b379ce_a954e456d9b848268a7c026334fd536d~mv2.jpg",
+     "altText": "Närbild på armen och slangens utlopp"
+    },
+    {
+     "id": "b379ce_15676384a8f64a9188e74b581e8823ed~mv2.jpg",
+     "altText": "Vindan sedd från andra sidan med mässingskoppling"
+    },
+    {
+     "id": "b379ce_269501a1d4e14b958a7143ee406cb7d5~mv2.jpg",
+     "altText": "Vindan med slangänden hängande"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Kompressorer & tryckluft"
+   ],
+   "sku": "FP-luftslangvinda-3-8-19m",
+   "variantId": "6b2c307d-e032-4b58-a28e-18b931bfe2dc",
+   "textHash": "2bb174d64f640a2d",
+   "textTecken": 2278
+  },
+  {
+   "kort": "f22a96c9",
+   "pid": "f22a96c9-faf2-4797-80bf-1148d48204c6",
+   "namn": "Magnetisk lyftare 1500 kg med säkerhetsfaktor 2,5",
+   "slug": "magnetisk-lyftare-1500-kg",
+   "html": "<p>Permanentmagnetisk lyftare för 1500 kg stål med säkerhetsfaktor 2,5 och vridhandtag.</p>\n\n<h2>Permanentmagnet</h2>\n<p>Lyftaren arbetar med magneter av neodym och lyfter stålplåt, block, stänger och runda ämnen.</p>\n\n<h2>Vrid för på och av</h2>\n<p>Vrid handtaget åt vänster för att ta tag och åt höger för att släppa. En säkerhetsspärr håller handtaget på plats.</p>\n\n<h2>Spår för rundstål</h2>\n<p>Det U-formade spåret i botten passar både plan plåt och runda stål.</p>\n\n<h2>Krok och handtag</h2>\n<p>Kroken är förkromad och handtaget har gummigrepp.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Lyftkapacitet 1500 kg</p></li>\n<li><p>Säkerhetsfaktor 2,5</p></li>\n<li><p>Plåt från 5 till 55 mm</p></li>\n<li><p>Vridhandtag med spärr</p></li>\n<li><p>16 magneter av neodym</p></li>\n<li><p>U-format spår för rundstål</p></li>\n<li><p>Förkromad krok</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Lyftkapacitet:</span> 1500 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Säkerhetsfaktor:</span> 2,5</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Neodym och stål</p></li>\n<li><p><span style=\"font-weight: 700\">Plåttjocklek:</span> 5 till 55 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Antal magneter:</span> 16</p></li>\n<li><p><span style=\"font-weight: 700\">Basens mått:</span> 300 x 133 x 139 mm</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Håll kontaktytan ren från spån och fett och förvara lyftaren torrt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur tung last klarar den?</span></p>\n<p>Den är gjord för 1500 kg. Lasta högst 1470 kg och ha god marginal.</p>\n<p><span style=\"font-weight: 700\">Kan den lyfta runda ämnen?</span></p>\n<p>Ja, spåret i botten passar rundstål.</p>\n<p><span style=\"font-weight: 700\">Hur tjock plåt passar?</span></p>\n<p>Från 5 till 55 mm.</p>\n<p><span style=\"font-weight: 700\">Hur släpper man lasten?</span></p>\n<p>Vrid handtaget åt höger.</p>\n<p><span style=\"font-weight: 700\">Vilka småsaker syns på bilden?</span></p>\n<p>En sexkantnyckel och ett par arbetshandskar.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar lyftaren från olika håll, med tillbehör och hängande med en rundstång i en hall.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Håll dig och andra borta från lasten när den hänger. Lasta högst 1470 kg och mindre på tunt, rostigt eller ojämnt gods.</li>\n<li>Starka magneter kan störa pacemaker och annan elektronik.</li>\n</ul>",
+   "seoTitel": "Lyftmagnet 1500 kg för stål | Fyndplats",
+   "seoBesk": "Permanentmagnetisk lyftare för 1500 kg stål med säkerhetsfaktor 2,5. Vrid handtaget för på och av. Spår för plan plåt och rundstål.",
+   "media": [
+    {
+     "id": "b379ce_d8c4332c0db644f8a60e95ede4d94b81~mv2.jpg",
+     "altText": "Orange lyftmagnet med handtag, nyckel och handskar"
+    },
+    {
+     "id": "b379ce_c8b035b15c1948a88a18862718c0c86b~mv2.jpg",
+     "altText": "Lyftmagneten hängande med en rundstång i en hall"
+    },
+    {
+     "id": "b379ce_6583e04af1ac41d4b0561fe4f55fbd77~mv2.jpg",
+     "altText": "Lyftmagneten snett framifrån"
+    },
+    {
+     "id": "b379ce_59e9770dda5d4e0f92607fdfef6690f6~mv2.jpg",
+     "altText": "Lyftmagneten från sidan med handtaget ut"
+    },
+    {
+     "id": "b379ce_f89bd759f8ce42ff84605d782ef6efed~mv2.jpg",
+     "altText": "Lyftmagneten rakt framifrån med öglan upp"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Lyft & transport"
+   ],
+   "sku": "FP-magnetlyftare-1500kg",
+   "variantId": "db1745d0-7d07-418f-b816-00a5a301ef70",
+   "textHash": "63007256db428a63",
+   "textTecken": 2447
+  },
+  {
+   "kort": "57ee36b0",
+   "pid": "57ee36b0-0b5b-42db-a161-e1a0c7d6529f",
+   "namn": "Gnistskydd för öppen spis i guld, 980 x 758 mm",
+   "slug": "gnistskydd-guld-980-x-758-mm",
+   "html": "<p>Fristående gnistskydd i guldfärg, 980 mm brett, med tätt metallnät framför öppna spisen.</p>\n\n<h2>Fångar glöd</h2>\n<p>Det täta nätet fångar gnistor och glödflagor och släpper igenom luft och värme.</p>\n\n<h2>Står stadigt</h2>\n<p>Fötterna i rät vinkel fördelar vikten så att skyddet står stadigare.</p>\n\n<h2>Guldfärgad ram</h2>\n<p>Ramen av förtjockade fyrkantsrör är målad i guld och svetsad med jämna fogar.</p>\n\n<h2>Lätt att flytta</h2>\n<p>Ställ upp skyddet framför spisen och lyft undan det när du lägger in ved.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Bredd 980 mm</p></li>\n<li><p>Höjd 758 mm</p></li>\n<li><p>Guldfärgad ram</p></li>\n<li><p>Tätt metallnät</p></li>\n<li><p>Fristående på egna fötter</p></li>\n<li><p>Tillverkat av järn</p></li>\n<li><p>För öppen spis</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 980 x 758 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Järn</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Guld</p></li>\n<li><p><span style=\"font-weight: 700\">Utförande:</span> En hel panel</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 2,55 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av ram och nät med en torr trasa när skyddet har svalnat.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur stort är det?</span></p>\n<p>Det är 980 mm brett och 758 mm högt.</p>\n<p><span style=\"font-weight: 700\">Är det fristående?</span></p>\n<p>Ja, det står på egna fötter.</p>\n<p><span style=\"font-weight: 700\">Går det att fälla ihop?</span></p>\n<p>Det är en hel panel i ett stycke.</p>\n<p><span style=\"font-weight: 700\">Blir det varmt?</span></p>\n<p>Ja, metallen kan bli varm nära elden, så vänta tills den svalnat innan du tar i ramen.</p>\n<p><span style=\"font-weight: 700\">Vad är det gjort av?</span></p>\n<p>Järn med guldfärgad yta.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar skyddet från olika håll och framför en öppen spis med en hund på mattan.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Metallen blir varm nära elden. Håll uppsikt när barn och husdjur är i rummet.</li>\n</ul>",
+   "seoTitel": "Gnistskydd för öppen spis i guld | Fyndplats",
+   "seoBesk": "Fristående gnistskydd i guldfärg, 980 mm brett, med tätt nät mot glöd. Fötter i rät vinkel och jämna svetsfogar.",
+   "media": [
+    {
+     "id": "b379ce_cc14149b0f82486abb99d8b890a88951~mv2.jpg",
+     "altText": "Guldfärgat gnistskydd med sicksackmönster"
+    },
+    {
+     "id": "b379ce_1d8a1c0c3fdb42e0939b76ac9dcfc2ff~mv2.jpg",
+     "altText": "Gnistskyddet framför en tänd öppen spis med en hund"
+    },
+    {
+     "id": "b379ce_27a6079195b84710be79407ba6002d57~mv2.jpg",
+     "altText": "Skyddet snett från sidan"
+    },
+    {
+     "id": "b379ce_ef586978957640d4a0e94b2af03baf9d~mv2.jpg",
+     "altText": "Skyddet rakt framifrån"
+    },
+    {
+     "id": "b379ce_bbd1d14712f7432d8f958819939d11e5~mv2.jpg",
+     "altText": "Skyddet i vinkel sett från sidan"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Eldkorgar & eldstäder"
+   ],
+   "sku": "FP-gnistskydd-guld-980",
+   "variantId": "513a8223-b60f-439e-8557-07cecd2ef213",
+   "textHash": "bd4bf8190611a701",
+   "textTecken": 2122
+  }
+ ]
+}
