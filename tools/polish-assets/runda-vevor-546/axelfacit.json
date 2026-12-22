@@ -1,0 +1,37 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "046cad6b": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Material : Q235B+ADC-12 (tungt huvud)"
+ },
+ "19f46b80": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "263ce2a9": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "2c3368d2": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "951e556c": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "9deb4842": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Artikelmodellnummer : H460"
+ },
+ "c8287310": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "ee442673": {
+  "tyska": "",
+  "svenska": ""
+ }
+}
