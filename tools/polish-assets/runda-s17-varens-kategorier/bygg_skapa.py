@@ -8,7 +8,7 @@
 Svaret är en JavaScript-funktion till ExecuteWixAPI. Skarpt körs bara efter
 Leonards ja, utanför synkfönstren.
 
-Fyra egenskaper som inte ska tas bort:
+Fem egenskaper som inte ska tas bort:
 
 1. Alla vakter går före första skrivningen, i samma anrop. Faller en vakt
    skrivs ingenting.
@@ -16,6 +16,10 @@ Fyra egenskaper som inte ska tas bort:
    omkörning kan inte skapa samma kategori två gånger.
 3. Kopplingarna är additiva: produkterna ligger kvar där de låg.
 4. Bulk-svaret räknas per produkt, och facit är återläsningen, inte svaret.
+5. Högst 100 produkter per anrop. Wix tar emot 1 000 men svarar med högst 100
+   rader (metodens schema, 2026-12-22), och motorn delar upp på samma sätt
+   (KOPPLA_PER_ANROP). Växthus har 106: i ett enda anrop hade kategorin kunnat
+   skapas utan att varorna följde med.
 """
 import json
 import pathlib
@@ -119,9 +123,13 @@ JS = r"""async function() {
     const d = await post("/categories/v1/categories", { category, treeReference: TRAD });
     const id = d.category && d.category.id;
     if (!id) { ut.push({ slug: k.slug, fel: "inget id i svaret" }); break; }
-    const items = k.produkter.map((pid) => ({ catalogItemId: pid, appId: STORES }));
-    const b = await post("/categories/v1/bulk/categories/" + id + "/add-items", { items, treeReference: TRAD });
-    ut.push({ slug: k.slug, wixSlug: d.category.slug, id, utfall: b.bulkActionMetadata });
+    const utfall = { totalSuccesses: 0, totalFailures: 0, undetailedFailures: 0 };
+    for (let i = 0; i < k.produkter.length; i += 100) {
+      const items = k.produkter.slice(i, i + 100).map((pid) => ({ catalogItemId: pid, appId: STORES }));
+      const b = await post("/categories/v1/bulk/categories/" + id + "/add-items", { items, treeReference: TRAD });
+      for (const f of Object.keys(utfall)) utfall[f] += Number((b.bulkActionMetadata || {})[f] || 0);
+    }
+    ut.push({ slug: k.slug, wixSlug: d.category.slug, id, utfall });
   }
   return { lage: LAGE, ut };
 }

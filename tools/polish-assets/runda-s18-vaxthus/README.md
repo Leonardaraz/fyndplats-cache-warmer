@@ -40,6 +40,9 @@ python3 -I bygg_skapa.py las    --runda ../runda-s18-vaxthus     # läser tillba
   finns och är synliga, och båda namnen är lediga (också bland de dolda).
 - ☠️ **Skapa kategorierna FÖRE butikens merge**, utanför synkfönstren (:12–:29 UTC var
   tredje timme och :45–:57 varje timme).
+- Växthus har 106 varor och kopplas i två anrop. Wix svarar med högst 100 rader per
+  anrop, så skriptet delar upp dem. Hela ordningen, S17 och sedan S18, är provad med
+  `node prova_skapa.mjs . ../runda-s18-vaxthus`.
 - Kopplingarna är additiva. Varorna ligger kvar i Växthus & Odling, och en tunnel ligger
   på båda de nya sidorna.
 - Inte med, med flit: dukar, växthusplast, värmare, fläktar, växtlampor, odlingstält,

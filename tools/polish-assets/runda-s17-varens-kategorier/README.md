@@ -40,7 +40,7 @@ python3 -I bygg_skapa.py las       # läser tillbaka, eget anrop
   dem, och butiken svarar 404 på en kategori som inte finns i Wix. Från det att de skapas tills bygget är ute ligger de under
   "Mer" i menyn med den allmänna texten.
 - Kör utanför synkfönstren: :12–:29 UTC var tredje timme och :45–:57 varje timme.
-- Skriptet är provat mot en påhittad butik. Alla sex felfallen stoppar innan något
+- Skriptet är provat mot en påhittad butik (`node prova_skapa.mjs`, utan nät). Alla sex felfallen stoppar innan något
   skrivs (namnet upptaget av en dold kategori, adressen upptagen, avdelningen dold,
   en vara dold, borta eller av fel sort), och en andra körning stoppas.
 - Läst i Wix 2026-12-22: 203 kategorier, 186 synliga. Inget av de fyra namnen finns,
