@@ -1,0 +1,290 @@
+{
+ "runda": "runda-vevor-524",
+ "produkter": [
+  {
+   "kort": "568d8b5e",
+   "pid": "568d8b5e-5b72-44b3-8b4e-b01a652c0421",
+   "namn": "Elvinsch 12 V 5400 kg med 28 m syntetlina",
+   "slug": "vinsch-5400-kg-syntetlina",
+   "html": "<p>En elvinsch för 12 V med 5400 kg nominell lindragning, syntetlina och två fjärrkontroller.</p>\n\n<h2>Motor och växel</h2>\n<p>Kopparmotorn på 6,6 hk driver en planetväxel i 3 steg med utväxlingen 218,4:1.</p>\n\n<h2>Syntetlina</h2>\n<p>Linan är 9,5 mm tjock och 28 m lång, flätad av polyeten i 12 trådar. Kroken har en dragrem för handen.</p>\n\n<h2>Två fjärrkontroller</h2>\n<p>Den trådlösa räcker 17 meter och den trådbundna har en kabel på 2,8 meter.</p>\n\n<h2>Montera stadigt</h2>\n<p>Vinschen ska sitta på ett fäste som tål dragkraften. Bromsen håller emot så att linan låses när motorn stannar.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Nominell lindragning 5400 kg</p></li>\n<li><p>Drivs med 12 V likström</p></li>\n<li><p>Syntetlina på 28 m</p></li>\n<li><p>Två fjärrkontroller</p></li>\n<li><p>Motor på 6,6 hk</p></li>\n<li><p>Utväxling 218,4:1</p></li>\n<li><p>Väger 24,6 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Lindragning:</span> 5400 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 12 V DC</p></li>\n<li><p><span style=\"font-weight: 700\">Motor:</span> 6,6 hk</p></li>\n<li><p><span style=\"font-weight: 700\">Lina:</span> 9,5 mm x 28 m, syntet</p></li>\n<li><p><span style=\"font-weight: 700\">Utväxling:</span> 218,4:1</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 54 x 17 x 19,5 cm exklusive kontrollbox</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 24,6 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Skölj bort lera och salt och rulla upp linan jämnt med lätt spänning efter användning.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur mycket drar vinschen?</span></p>\n<p>Den nominella lindragningen är 5400 kg.</p>\n<p><span style=\"font-weight: 700\">Vilken spänning ska den ha?</span></p>\n<p>12 V likström, till exempel från bilens batteri.</p>\n<p><span style=\"font-weight: 700\">Hur lång är linan?</span></p>\n<p>Linan är 28 m med en diameter på 9,5 mm.</p>\n<p><span style=\"font-weight: 700\">Följer fjärrkontroll med?</span></p>\n<p>Ja, både en trådlös och en trådbunden.</p>\n<p><span style=\"font-weight: 700\">Kan den lyfta saker?</span></p>\n<p>Vinschen är gjord för att dra. Lyft sköts med utrustning som är byggd för lyft.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar vinschen från flera håll, fjärrkontrollerna och vinschen monterad på en bil.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Stå vid sidan av linan när den är spänd och håll andra borta.</li>\n<li>Använd handskar när du hanterar linan och kroken.</li>\n</ul>",
+   "seoTitel": "Vinsch 12 V 5400 kg med syntetlina | Fyndplats",
+   "seoBesk": "Elvinsch för 12 V med 5400 kg lindragning, 28 m syntetlina på 9,5 mm och både trådlös och trådbunden fjärrkontroll.",
+   "media": [
+    {
+     "id": "b379ce_03c9d7282a974180b87bc2884086ce57~mv2.jpg",
+     "altText": "Svart elvinsch med orange syntetlina och krok"
+    },
+    {
+     "id": "b379ce_7aeccb0971b342f1b5338ca4b1118296~mv2.jpg",
+     "altText": "Vinschen monterad i fronten på en bil"
+    },
+    {
+     "id": "b379ce_bc97e4abac134c469337e7ebcce765f6~mv2.jpg",
+     "altText": "Vinschen med två fjärrkontroller och kabel"
+    },
+    {
+     "id": "b379ce_6d6f203f4984472a8ecd27b17bec8ca7~mv2.jpg",
+     "altText": "Vinschen snett framifrån med kroken utdragen"
+    },
+    {
+     "id": "b379ce_5e99b99d7fc34ce9a2f9b9ce89584660~mv2.jpg",
+     "altText": "Vinschen sedd snett uppifrån med linan upprullad"
+    },
+    {
+     "id": "b379ce_8fb91b5654dc4832b97a237f2f8ff1ad~mv2.jpg",
+     "altText": "Vinschen med kontrollbox, lina och krok"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Vinschar"
+   ],
+   "sku": "FP-vinsch-5400kg-syntet",
+   "variantId": "9db03447-0574-4d7b-b6af-a5ee5e501aa0",
+   "textHash": "fef09c0a17968454",
+   "textTecken": 2537
+  },
+  {
+   "kort": "3d84c775",
+   "pid": "3d84c775-b9c2-4eac-bf60-cfc5d0501b5b",
+   "namn": "Bensindriven vattenpump 7 hk med 2 tums anslutning",
+   "slug": "bensindriven-vattenpump-7-hk-2-tum",
+   "html": "<p>En bensindriven vattenpump på 7 hk för bevattning och länsning, som går oberoende av eluttag.</p>\n\n<h2>Flöde och lyfthöjd</h2>\n<p>Pumpen flyttar som mest 142 GPM, drygt femhundra liter i minuten. Lyfthöjden är upp till 29,87 m och sughöjden upp till 7 m.</p>\n\n<h2>Gjutjärn och aluminium</h2>\n<p>Pumphuset är i aluminiumlegering och impellern i gjutjärn. Vatten med mindre partiklar går igenom, och silen ska alltid sitta på sugsidan.</p>\n\n<h2>Slang och tillbehör</h2>\n<p>En utloppsslang på 7,62 m följer med, tillsammans med sil, kopplingar och klämmor. Sugslangen köps separat.</p>\n\n<h2>Före start</h2>\n<p>Kontrollera oljenivån, tanka bensin och fyll pumphuset med vatten.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Bensinmotor på 7 hk</p></li>\n<li><p>Anslutningar på 2 tum</p></li>\n<li><p>Flöde upp till 142 GPM</p></li>\n<li><p>Utloppsslang på 7,62 m</p></li>\n<li><p>Lyfthöjd upp till 29,87 m</p></li>\n<li><p>Sughöjd upp till 7 m</p></li>\n<li><p>Impeller i gjutjärn</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Motor:</span> 7 hk, bensin</p></li>\n<li><p><span style=\"font-weight: 700\">Anslutning:</span> 2 tum (50,8 mm)</p></li>\n<li><p><span style=\"font-weight: 700\">Högsta flöde:</span> 142 GPM</p></li>\n<li><p><span style=\"font-weight: 700\">Lyfthöjd:</span> 29,87 m</p></li>\n<li><p><span style=\"font-weight: 700\">Sughöjd:</span> 7 m</p></li>\n<li><p><span style=\"font-weight: 700\">Varvtal:</span> 3600 varv/min med last</p></li>\n<li><p><span style=\"font-weight: 700\">Utloppsslang:</span> 7,62 m</p></li>\n<li><p><span style=\"font-weight: 700\">Pumphus:</span> Aluminiumlegering</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Spola igenom pumphuset med rent vatten efter användning i grumligt vatten och töm det före frost.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Drivs den med el?</span></p>\n<p>Den drivs med bensin och går oberoende av eluttag.</p>\n<p><span style=\"font-weight: 700\">Följer slang med?</span></p>\n<p>En utloppsslang på 7,62 m följer med. Sugslangen köps separat.</p>\n<p><span style=\"font-weight: 700\">Klarar den smutsigt vatten?</span></p>\n<p>Den är gjord för vatten med mindre partiklar, med silen monterad.</p>\n<p><span style=\"font-weight: 700\">Hur högt kan den pumpa?</span></p>\n<p>Upp till 29,87 m.</p>\n<p><span style=\"font-weight: 700\">Kan den köras inomhus?</span></p>\n<p>Kör den utomhus på grund av avgaserna.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar pumpen från flera håll, tillbehören och pumpning vid ett vattendrag.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Avgaserna innehåller kolmonoxid. Kör endast utomhus med god ventilation.</li>\n<li>Tanka med avstängd och sval motor.</li>\n<li>Motorn och ljuddämparen blir mycket heta.</li>\n</ul>",
+   "seoTitel": "Bensindriven vattenpump 7 hk, 2 tum | Fyndplats",
+   "seoBesk": "Bensindriven vattenpump på 7 hk med 2 tums anslutning, upp till 142 GPM och 29,87 m lyfthöjd. Utloppsslang på 7,62 m följer med.",
+   "media": [
+    {
+     "id": "b379ce_7881079010ab4feabf88ae3b0d75773b~mv2.jpg",
+     "altText": "Bensinpump i svart rörram sedd framifrån"
+    },
+    {
+     "id": "b379ce_8570457b0d974722b70511676479ceff~mv2.jpg",
+     "altText": "Pumpen vid ett vattendrag med vatten ur slangen"
+    },
+    {
+     "id": "b379ce_876a2a63d5d04f8a977c82849eeef44d~mv2.jpg",
+     "altText": "Pumpen med blå slang, sil, kopplingar och klämmor"
+    },
+    {
+     "id": "b379ce_7969bc60b9fe4116922673bee322f9ef~mv2.jpg",
+     "altText": "Pumpen snett från motorsidan"
+    },
+    {
+     "id": "b379ce_132503cd3df045fdabfed85b689230f1~mv2.jpg",
+     "altText": "Pumpen snett framifrån i sin ram"
+    },
+    {
+     "id": "b379ce_87992ab976cb4db98201d176f35a4f71~mv2.jpg",
+     "altText": "Pumpens andra sida med inlopp och utlopp"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Pumpar"
+   ],
+   "sku": "FP-bensinpump-7hk",
+   "variantId": "29b0ed52-abdf-4dea-981a-32ab3cab88f9",
+   "textHash": "0dee94a3416246f1",
+   "textTecken": 2744
+  },
+  {
+   "kort": "1e2a6853",
+   "pid": "1e2a6853-efa8-4416-83a5-c44d8975a8c7",
+   "namn": "D-schackel 2-pack med 4,75 ton arbetslast",
+   "slug": "schackel-2-pack-4-75-ton",
+   "html": "<p>Två D-formade schacklar för bogsering och bärgning, med 4,75 ton arbetslast.</p>\n\n<h2>Arbetslast och brottstyrka</h2>\n<p>Arbetslasten är 4,75 ton och brottstyrkan 28,5 ton. Håll dig alltid under arbetslasten.</p>\n\n<h2>Mått</h2>\n<p>Bygeln är 19 mm grov med en innerdiameter på 51 mm. Skruvstiftet är 22 mm.</p>\n\n<h2>Material och yta</h2>\n<p>Bygeln är smidd i 45-stål och stiftet är av 40Cr-stål. Stålet är värmebehandlat, galvaniserat och pulverlackerat.</p>\n\n<h2>Skydd mot skrammel</h2>\n<p>De röda skydden och brickorna på stiftet dämpar slag och skrammel.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>2 schacklar i paketet</p></li>\n<li><p>Arbetslast 4,75 ton</p></li>\n<li><p>Brottstyrka 28,5 ton</p></li>\n<li><p>Skruvstift på 22 mm</p></li>\n<li><p>Innerdiameter 51 mm</p></li>\n<li><p>Godstjocklek 19 mm</p></li>\n<li><p>Väger 2,1 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Antal:</span> 2 st</p></li>\n<li><p><span style=\"font-weight: 700\">Arbetslast:</span> 4,75 ton</p></li>\n<li><p><span style=\"font-weight: 700\">Brottstyrka:</span> 28,5 ton</p></li>\n<li><p><span style=\"font-weight: 700\">Godstjocklek:</span> 19 mm (0,75 tum)</p></li>\n<li><p><span style=\"font-weight: 700\">Innerdiameter:</span> 51 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Stift:</span> 22 mm (7/8 tum)</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> 45-stål, stift i 40Cr</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 2,1 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av efter blöta turer och fetta in gängan på stiftet då och då.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur mycket klarar de?</span></p>\n<p>Arbetslasten är 4,75 ton och brottstyrkan 28,5 ton.</p>\n<p><span style=\"font-weight: 700\">Hur många får jag?</span></p>\n<p>Två schacklar.</p>\n<p><span style=\"font-weight: 700\">Passar de min dragögla?</span></p>\n<p>Kontrollera att stiftet på 22 mm går genom öglan.</p>\n<p><span style=\"font-weight: 700\">Hur öppnar jag dem?</span></p>\n<p>Skruva ur stiftet för hand.</p>\n<p><span style=\"font-weight: 700\">Rostar de?</span></p>\n<p>De är galvaniserade och pulverlackerade. Torka av dem efter blöta turer.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar schacklarna från flera håll, en och en och som par.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Skruva in stiftet helt innan du belastar schackeln.</li>\n<li>Håll avstånd till spänd lina eller kätting under bogsering.</li>\n</ul>",
+   "seoTitel": "D-schackel 2-pack, arbetslast 4,75 ton | Fyndplats",
+   "seoBesk": "Två D-schacklar i smitt stål med skruvstift, 4,75 ton arbetslast och 28,5 ton brottstyrka. Röda skydd dämpar skrammel.",
+   "media": [
+    {
+     "id": "b379ce_0657cbc7aa2b4d28b994f7e5f0f9c6c3~mv2.jpg",
+     "altText": "Svart D-schackel med rött skydd och rött skruvstift"
+    },
+    {
+     "id": "b379ce_fc69a33487504b869c0162faad23a9ae~mv2.jpg",
+     "altText": "Två D-schacklar med röda skydd och stift"
+    },
+    {
+     "id": "b379ce_6bb03e8279404b97b9447463c2726073~mv2.jpg",
+     "altText": "D-schackel liggande snett"
+    },
+    {
+     "id": "b379ce_a975a64621b844548f06df22ef40869c~mv2.jpg",
+     "altText": "D-schackel stående sedd snett"
+    },
+    {
+     "id": "b379ce_ecf59d49925949a3a4ff43a14dbf146f~mv2.jpg",
+     "altText": "D-schackel med rött skydd sedd från sidan"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Biltillbehör"
+   ],
+   "sku": "FP-schackel-2pack-475t",
+   "variantId": "991fdf7b-c3cb-408d-805c-10ad3a417c7c",
+   "textHash": "380d67a4c7b56790",
+   "textTecken": 2468
+  },
+  {
+   "kort": "2319bbe5",
+   "pid": "2319bbe5-d50f-4686-b3ec-3de1460d6fb9",
+   "namn": "Navavdragare för hjulnav med 5, 6 och 8 bultar",
+   "slug": "navavdragare-hjulnav-5-6-8-bultar",
+   "html": "<p>Ett verktyg som drar loss rostfasta hjulnav med en jämn och stadig kraft.</p>\n\n<h2>Jämn dragkraft</h2>\n<p>Tryckskruven ger en kraft som fördelas över plattan och minskar risken för skador på navet.</p>\n\n<h2>Passar de flesta nav</h2>\n<p>Plattan har spår för hjulnav med 5, 6 och 8 bultar på personbilar och lastbilar.</p>\n\n<h2>Så gör du</h2>\n<p>Montera plattan på navbultarna, ställ in tryckskruven och dra åt tills navet släpper.</p>\n\n<h2>I väskan</h2>\n<p>Avdragarplatta, tryckskruv och smådelar i en väska på 348 x 275 x 80 mm.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>För nav med 5, 6 och 8 bultar</p></li>\n<li><p>Platta på 12 mm</p></li>\n<li><p>Värmebehandlad tryckskruv</p></li>\n<li><p>Förvaringsväska följer med</p></li>\n<li><p>Tillverkad i 45-stål</p></li>\n<li><p>Svartoxiderad yta</p></li>\n<li><p>Väger 4 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Passar:</span> Nav med 5, 6 och 8 bultar</p></li>\n<li><p><span style=\"font-weight: 700\">Platta:</span> 12 mm tjock</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> 45-stål</p></li>\n<li><p><span style=\"font-weight: 700\">Yta:</span> Svartoxid</p></li>\n<li><p><span style=\"font-weight: 700\">Väska:</span> 348 x 275 x 80 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 4 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av delarna och olja in tryckskruven före förvaring.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka nav passar den?</span></p>\n<p>De flesta hjulnav med 5, 6 och 8 bultar.</p>\n<p><span style=\"font-weight: 700\">Fungerar den på lastbil?</span></p>\n<p>Ja, den är gjord för både bilar och lastbilar.</p>\n<p><span style=\"font-weight: 700\">Hur mycket väger den?</span></p>\n<p>Den väger 4 kg.</p>\n<p><span style=\"font-weight: 700\">Följer väska med?</span></p>\n<p>Ja, en förvaringsväska.</p>\n<p><span style=\"font-weight: 700\">Ska skruven smörjas?</span></p>\n<p>Smörj gängorna före användning så går den lättare.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar avdragaren från flera håll, smådelarna och väskan.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Ställ bilen säkert på pallbockar innan du börjar.</li>\n<li>Använd skyddsglasögon, rostflagor och delar kan flyga.</li>\n</ul>",
+   "seoTitel": "Navavdragare för 5, 6 och 8 bultar | Fyndplats",
+   "seoBesk": "Verktyg som drar loss rostfasta hjulnav på bilar och lastbilar. Avdragarplatta på 12 mm, tryckskruv och förvaringsväska.",
+   "media": [
+    {
+     "id": "b379ce_66fac17d35984fdfbd45a98aa5d3ef54~mv2.jpg",
+     "altText": "Svart navavdragare med tryckskruv, smådelar och blå väska"
+    },
+    {
+     "id": "b379ce_33fb24e07b2149ce9a2e23312ae338db~mv2.jpg",
+     "altText": "Navavdragaren stående med smådelar och väska"
+    },
+    {
+     "id": "b379ce_c0d1953527f7468286e965b06cd6975f~mv2.jpg",
+     "altText": "Avdragarplattan med tryckskruv snett uppifrån"
+    },
+    {
+     "id": "b379ce_44734aa8d52249a3b34c95ee9e00147b~mv2.jpg",
+     "altText": "Öppen blå väska med formgjutna fack"
+    },
+    {
+     "id": "b379ce_943af8b7e4924ea4b0d3adea582a3958~mv2.jpg",
+     "altText": "Svart avdragarplatta med avlånga spår"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Verkstadsutrustning"
+   ],
+   "sku": "FP-navavdragare-568",
+   "variantId": "f9fe501a-7ead-4beb-b0d1-9ac2192c2d62",
+   "textHash": "52dbb8e582526168",
+   "textTecken": 2250
+  },
+  {
+   "kort": "d29514a7",
+   "pid": "d29514a7-11b9-407f-b9c7-afa1efaad339",
+   "namn": "Bändstång med hjul 1510 mm i kolstål",
+   "slug": "bandstang-med-hjul-1510-mm",
+   "html": "<p>En bändstång på hjul som lyfter kanten på tunga pallar och block, så att du får in rullar eller klossar under.</p>\n\n<h2>Hävstång på hjul</h2>\n<p>Det långa skaftet ger stor hävarm och den breda plattan ger stöd under godset. Hjulen på 6,25 cm låter dig förskjuta lasten en kort bit.</p>\n\n<h2>För tungt gods</h2>\n<p>Stången klarar upp till 3600 kg. Kontrollera lastens vikt och lyft en kant i taget.</p>\n\n<h2>Arbeta upprätt</h2>\n<p>Stången är 1510 mm lång, så att du kan arbeta mer upprätt.</p>\n\n<h2>Stål och grepp</h2>\n<p>Stången är i värmebehandlat 45-stål och väger 10,15 kg. Handtaget är halkfritt och ett par handskar följer med.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Klarar upp till 3600 kg</p></li>\n<li><p>Längd 1510 mm</p></li>\n<li><p>Hjul på 6,25 cm</p></li>\n<li><p>Värmebehandlat kolstål</p></li>\n<li><p>Bred lyftplatta</p></li>\n<li><p>Svart greppyta på handtaget</p></li>\n<li><p>Väger 10,15 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Last:</span> 3600 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Längd:</span> 1510 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Bredd:</span> 165 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Höjd:</span> 160 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Hjul:</span> 6,25 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Kolstål</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 10,15 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av stången och smörj hjulen då och då så att de rullar lätt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur mycket klarar den?</span></p>\n<p>Upp till 3600 kg.</p>\n<p><span style=\"font-weight: 700\">Hur lång är stången?</span></p>\n<p>1510 mm.</p>\n<p><span style=\"font-weight: 700\">Kan man rulla lasten med den?</span></p>\n<p>Hjulen gör att lasten kan förskjutas en kort bit. För längre flytt används rullar eller lastvagn.</p>\n<p><span style=\"font-weight: 700\">Följer handskar med?</span></p>\n<p>Ja, ett par handskar.</p>\n<p><span style=\"font-weight: 700\">Vilket material är den i?</span></p>\n<p>Värmebehandlat kolstål.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar stången, hjulen, handtaget och lyft av en pall.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Håll fötter och händer borta från lasten.</li>\n<li>Palla upp med klossar innan du arbetar vidare.</li>\n</ul>",
+   "seoTitel": "Bändstång med hjul för pallar och tungt gods | Fyndplats",
+   "seoBesk": "Rullande bändstång i värmebehandlat kolstål för pallar och betongblock. Klarar upp till 3600 kg och är 1510 mm lång.",
+   "media": [
+    {
+     "id": "b379ce_eb77e0fb320a4e70829d2719a6979e8a~mv2.jpg",
+     "altText": "Turkos bändstång med två hjul och svart handtag"
+    },
+    {
+     "id": "b379ce_d0af9e99185c462b8236adc87273d9b3~mv2.jpg",
+     "altText": "Bändstången lyfter kanten på en pall med ett skåp"
+    },
+    {
+     "id": "b379ce_247ecfb26a464d468bb8ae2449b6b1d0~mv2.jpg",
+     "altText": "Bändstången sedd snett från andra hållet"
+    },
+    {
+     "id": "b379ce_fc7557a7241c4bd5a76259cbc64b6fcf~mv2.jpg",
+     "altText": "Närbild på det svarta handtaget"
+    },
+    {
+     "id": "b379ce_22df0b51535849b8abe4af8d030d352d~mv2.jpg",
+     "altText": "Närbild på hjulen och lyftplattan"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Lyft & transport"
+   ],
+   "sku": "FP-bandstang-hjul",
+   "variantId": "3ce0d8eb-f513-4b42-b3e9-db9ad26434d5",
+   "textHash": "712de4b499d27a14",
+   "textTecken": 2369
+  },
+  {
+   "kort": "cc8abd99",
+   "pid": "cc8abd99-fa35-45a6-ae21-e6a3789b864b",
+   "namn": "Pallgafflar för skopa 900 kg med klämfäste, 2 st",
+   "slug": "pallgafflar-for-skopa-900-kg",
+   "html": "<p>Ett par pallgafflar som skjuts över skopans kant och kläms fast, så att traktorn eller lastaren kan lyfta pallar och balar.</p>\n\n<h2>Kläms på skopan</h2>\n<p>Skjut gaffeln över skärkanten och dra åt klämman så att den låses på plats.</p>\n\n<h2>Mät skopan</h2>\n<p>Jämför skopans kant med måtten i tabellen före köp, så att klämman får plats.</p>\n\n<h2>Gaffelbladet</h2>\n<p>Bladet är 760 mm långt, 7,4 cm brett och 50 mm högt, i fyrkantigt stålrör.</p>\n\n<h2>Många sysslor</h2>\n<p>Flytta pallar, stockar, ved, stängselstolpar och höbalar, eller rensa ris.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>2 gafflar i paketet</p></li>\n<li><p>Kapacitet 900 kg</p></li>\n<li><p>Gaffellängd 760 mm</p></li>\n<li><p>Kläms fast på skopan</p></li>\n<li><p>Fyrkantigt stålrör</p></li>\n<li><p>Gula spetsar</p></li>\n<li><p>Väger 16,5 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Antal:</span> 2 st</p></li>\n<li><p><span style=\"font-weight: 700\">Kapacitet:</span> 900 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Gaffellängd:</span> 760 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Gaffelhöjd:</span> 50 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Gaffelbredd:</span> 7,4 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Skopläpp ovanför:</span> 180 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Skopläpp nedanför:</span> 280 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 16,5 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Håll klämskruvarna smorda och bättra på lacken vid skrapsår.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur fästs de?</span></p>\n<p>De skjuts över skopkanten och kläms fast.</p>\n<p><span style=\"font-weight: 700\">Hur mycket klarar de?</span></p>\n<p>900 kg. Lastarens egen lyftförmåga sätter också en gräns.</p>\n<p><span style=\"font-weight: 700\">Får jag två gafflar?</span></p>\n<p>Ja, paketet har två gafflar och en bruksanvisning.</p>\n<p><span style=\"font-weight: 700\">Passar de min skopa?</span></p>\n<p>Jämför måtten i tabellen med skopans kant.</p>\n<p><span style=\"font-weight: 700\">Hur långa är de?</span></p>\n<p>Gaffelbladet är 760 mm.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar gafflarna från flera håll och med en trälåda på en lastare.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Kontrollera att klämmorna sitter fast före varje lyft.</li>\n<li>Kör långsamt med lasten lågt och håll människor borta.</li>\n</ul>",
+   "seoTitel": "Pallgafflar för skopa 900 kg, 2 st | Fyndplats",
+   "seoBesk": "Ett par gafflar som kläms fast på skopkanten på traktor eller lastare. Gaffellängd 760 mm och kapacitet 900 kg.",
+   "media": [
+    {
+     "id": "b379ce_6a6444d7e1d84e0b997c8d9429ebc818~mv2.jpg",
+     "altText": "Två svarta pallgafflar med gula spetsar och klämfäste"
+    },
+    {
+     "id": "b379ce_b7fe40aa9880426e8b10c891012477ee~mv2.jpg",
+     "altText": "Gafflarna på en lastare med en trälåda"
+    },
+    {
+     "id": "b379ce_e6f247f85ff2435b99b83984ed04d050~mv2.jpg",
+     "altText": "Gafflarna med klämskruvar sedda bakifrån"
+    },
+    {
+     "id": "b379ce_0d1cb860d56e455fb724b0b5773f7754~mv2.jpg",
+     "altText": "Gafflarna sedda från sidan"
+    },
+    {
+     "id": "b379ce_acb799e22a69407aa58c58515d9bdfd2~mv2.jpg",
+     "altText": "Gafflarna sedda uppifrån med gula spetsar"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Lyft & transport"
+   ],
+   "sku": "FP-pallgafflar-skopa-900",
+   "variantId": "60baef0e-4232-45cc-91d0-7d8a28e67f9c",
+   "textHash": "13e0a1d81e772523",
+   "textTecken": 2424
+  },
+  {
+   "kort": "d83d79fa",
+   "pid": "d83d79fa-fa63-4b4e-8366-7e69b400221e",
+   "namn": "Uppblåsbar bogsertub för upp till 3 personer",
+   "slug": "bogsertub-1-3-personer",
+   "html": "<p>En D-formad bogsertub med högt ryggstöd för upp till 3 personer, att dra efter båten.</p>\n\n<h2>Plats för tre</h2>\n<p>Ryggstödet och de breda sidorna ger stöd i svängarna. Maxvikten är 231 kg och tuben har 16 vadderade handtag.</p>\n\n<h2>Två bogserfästen</h2>\n<p>Fäst linan fram för lugna turer eller bak för fartfyllda åk på knä. Bogserlinan köps separat.</p>\n\n<h2>Material</h2>\n<p>Överdraget är dubbelsömmad nylonväv i 840D över en blåsa i PVC.</p>\n\n<h2>Pumpa och förvara</h2>\n<p>Med en lämplig pump fylls och töms den på mindre än 10 minuter. Pumpen köps separat.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>För upp till 3 personer</p></li>\n<li><p>Maxvikt 231 kg</p></li>\n<li><p>16 vadderade handtag</p></li>\n<li><p>Två bogserfästen</p></li>\n<li><p>Nylonöverdrag 840D</p></li>\n<li><p>Blåsa i PVC</p></li>\n<li><p>Väger 18,3 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Personer:</span> 1 till 3</p></li>\n<li><p><span style=\"font-weight: 700\">Maxvikt:</span> 231 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Mått uppblåst:</span> 1920 x 1825 x 890 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Mått tom:</span> 2020 x 2060 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Överdrag:</span> Nylon 840D</p></li>\n<li><p><span style=\"font-weight: 700\">Blåsa:</span> PVC</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 18,3 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Skölj med sötvatten, låt torka och förvara den urblåst och skyddad från sol.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur många får plats?</span></p>\n<p>Upp till 3 personer och högst 231 kg.</p>\n<p><span style=\"font-weight: 700\">Följer lina med?</span></p>\n<p>Bogserlinan köps separat.</p>\n<p><span style=\"font-weight: 700\">Följer pump med?</span></p>\n<p>Pumpen köps separat.</p>\n<p><span style=\"font-weight: 700\">Var fäster jag linan?</span></p>\n<p>Fram eller bak, beroende på hur du vill åka.</p>\n<p><span style=\"font-weight: 700\">Hur förvarar jag den?</span></p>\n<p>Töm den, låt den torka och förvara den svalt och mörkt.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar tuben från flera håll och på vatten med passagerare.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Alla som åker ska bära flytväst.</li>\n<li>Ha en utkik i båten som ser åkarna hela tiden.</li>\n<li>Håll avstånd till bryggor, badande och andra båtar och följ lokala fartregler.</li>\n</ul>",
+   "seoTitel": "Bogsertub för 3 personer, 231 kg | Fyndplats",
+   "seoBesk": "Uppblåsbar tub att dra efter båten med ryggstöd, 16 handtag och två bogserfästen. Nylonöverdrag 840D, maxvikt 231 kg.",
+   "media": [
+    {
+     "id": "b379ce_81a8cc1f4b2e4077977378c049f9fad4~mv2.jpg",
+     "altText": "Orange och gul bogsertub med ryggstöd sedd snett"
+    },
+    {
+     "id": "b379ce_f8bf3408bae946348f300ec38d772bc1~mv2.jpg",
+     "altText": "Tuben med passagerare dras över vattnet"
+    },
+    {
+     "id": "b379ce_0bc772b2a92c4bfdba771518e57ed36b~mv2.jpg",
+     "altText": "Tuben på vatten och en liten bild med tre åkare"
+    },
+    {
+     "id": "b379ce_7863f359f3294a9f820a9b83bec768cc~mv2.jpg",
+     "altText": "Tuben med sittplatser och handtag"
+    },
+    {
+     "id": "b379ce_5a81102a25e34efcb25071e8a986d2e3~mv2.jpg",
+     "altText": "Tuben sedd framifrån med bogserfäste"
+    },
+    {
+     "id": "b379ce_acebeafa1c1d465792ff4503c9751c10~mv2.jpg",
+     "altText": "Tuben snett från andra sidan"
+    }
+   ],
+   "kat": [
+    "Sport & Fritid",
+    "Båt & vattensport"
+   ],
+   "sku": "FP-bogsertub-3-pers",
+   "variantId": "62ec296d-f0bc-4162-9410-a55e8bdcd97c",
+   "textHash": "4693430afcf72860",
+   "textTecken": 2419
+  }
+ ]
+}
