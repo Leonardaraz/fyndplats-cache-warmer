@@ -1,0 +1,341 @@
+{
+ "runda": "runda-vevor-521",
+ "produkter": [
+  {
+   "kort": "bb9802e5",
+   "pid": "bb9802e5-dbd6-49e3-8d22-26a6f1816bc9",
+   "namn": "Elvinsch 230 V, 200 till 360 kg, med fjärrkontroll",
+   "slug": "elvinsch-230-v-360-kg-fjarrkontroll",
+   "html": "<p>Häng upp den i taket och låt motorn göra lyftet. Den här elvinschen för 230 V lyfter upp till 200 kg med enkel vajer och 360 kg med dubbel, styrd med trådbunden fjärrkontroll.</p>\n\n<h2>Enkel eller dubbel vajer</h2>\n<p>Med enkel vajer lyfter du upp till 200 kg i 8,4 m per minut, upp till 12 m högt. Med blocket monterat klarar den 360 kg, i 4,2 m per minut och upp till 6 m.</p>\n\n<h2>Kontroll från marken</h2>\n<p>Fjärrkontrollen sitter på en kabel som är 4,2 m lång, så du kan stå en bit från lasten. Den har nödstoppsknapp, och en elektromagnetisk broms håller lasten på plats.</p>\n\n<h2>Kopparmotor med fläkt</h2>\n<p>Motorn har en stor kylfläkt. Vinschen kan hängas i metallbalkar eller i kraftiga träreglar och passar garage, verkstad och lager.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Drivs med 230 V</p></li>\n<li><p>Upp till 200 kg med enkel vajer</p></li>\n<li><p>Upp till 360 kg med dubbel vajer</p></li>\n<li><p>Lyfthöjd 12 m eller 6 m</p></li>\n<li><p>Trådbunden fjärrkontroll</p></li>\n<li><p>Nödstopp och elektromagnetisk broms</p></li>\n<li><p>Kopparmotor med kylfläkt</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 230 V</p></li>\n<li><p><span style=\"font-weight: 700\">Lyftkapacitet:</span> 200 kg enkel, 360 kg dubbel vajer</p></li>\n<li><p><span style=\"font-weight: 700\">Lyfthöjd:</span> 12 m enkel, 6 m dubbel vajer</p></li>\n<li><p><span style=\"font-weight: 700\">Lyfthastighet:</span> 8,4 m/min enkel, 4,2 m/min dubbel</p></li>\n<li><p><span style=\"font-weight: 700\">Styrning:</span> Trådbunden fjärrkontroll, 4,2 m</p></li>\n<li><p><span style=\"font-weight: 700\">Nätsladd:</span> 1,60 m</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 400 x 150 x 190 mm</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Koppla ur strömmen före kontroll. Se över vajern och krokarna före varje lyft och torka bort damm och smuts.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur mycket kan den lyfta?</span></p>\n<p>200 kg med enkel vajer och 360 kg med dubbel vajer och block.</p>\n<p><span style=\"font-weight: 700\">Vilken ström drivs den av?</span></p>\n<p>Ett vanligt uttag på 230 V.</p>\n<p><span style=\"font-weight: 700\">Hur högt når den?</span></p>\n<p>12 m med enkel vajer och 6 m med dubbel.</p>\n<p><span style=\"font-weight: 700\">Hur styr jag den?</span></p>\n<p>Med en trådbunden fjärrkontroll som har nödstopp.</p>\n<p><span style=\"font-weight: 700\">Var kan den monteras?</span></p>\n<p>I en stadig balk i metall eller massivt trä.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar vinschen med vajer, krokar, block och fjärrkontroll, även monterad i en verkstad.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Håll alla borta från området under en hängande last och respektera maxlasten. Montera i en konstruktion som säkert bär både vinsch och last.</li>\n</ul>",
+   "seoTitel": "Elvinsch 230 V för tak, 200 till 360 kg | Fyndplats",
+   "seoBesk": "Elektrisk vinsch för 230 V med trådbunden fjärrkontroll, nödstopp och broms. 200 kg med enkel vajer, 360 kg med dubbel.",
+   "media": [
+    {
+     "id": "b379ce_69d0014fb86649d5a17335a76d73e613~mv2.jpg",
+     "altText": "Röd elvinsch med vajer, krokar, block och gul fjärrkontroll"
+    },
+    {
+     "id": "b379ce_da754e024e364ae5a85912269ab27b5d~mv2.jpg",
+     "altText": "Vinschen upphängd på ett rör i en verkstad"
+    },
+    {
+     "id": "b379ce_2c739af1043a4f6eb2b3230c140b0dc6~mv2.jpg",
+     "altText": "Vinschen från sidan med krok, block och fjärrkontroll"
+    },
+    {
+     "id": "b379ce_732c56e023ae4a15a2fcc370dc2ea0ed~mv2.jpg",
+     "altText": "Vinschen snett framifrån med motorhus och vajertrumma"
+    },
+    {
+     "id": "b379ce_ffbb724db2aa4bfb9926dd0e9cb9c95b~mv2.jpg",
+     "altText": "Motorns kylfläkt och vajern sedda bakifrån"
+    },
+    {
+     "id": "b379ce_d5fd8813ce70404bae024f3215438d7c~mv2.jpg",
+     "altText": "Vinschen från andra sidan med krok och fjärrkontroll"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Lyft & transport"
+   ],
+   "sku": "FP-elvinsch-230v-360kg",
+   "variantId": "165b1b21-d322-4f1f-b21a-6128adcf91f6",
+   "textHash": "ae1ccf02aa3658ed",
+   "textTecken": 2834
+  },
+  {
+   "kort": "2757e2a7",
+   "pid": "2757e2a7-0d61-454d-b7af-e650102fa75e",
+   "namn": "Rullande oljetråg 64 liter med 12 V pump och slang",
+   "slug": "oljetrag-64-liter-pump-12v",
+   "html": "<p>Lågt oljetråg på hjul som rymmer 64 liter och har en elpump för 12 V. Rulla in det under bilen och pumpa sedan över spilloljan till en tank.</p>\n\n<h2>Går in under låga fordon</h2>\n<p>Den låga formen gör att tråget får plats under bilar, motorcyklar och fyrhjulingar. Ett stort filter fångar skräp så att pumpen kan arbeta jämnt.</p>\n\n<h2>Pumpa direkt i tanken</h2>\n<p>Pumpen drivs med 12 V och har batteriklämmor. Den lyfter upp till 7 m genom en slang på 2,2 m, så du häller ingenting för hand.</p>\n\n<h2>Lätt att rulla</h2>\n<p>Två länkhjul på 76,2 mm har bromsar och två fasta hjul är 101,6 mm. Det fällbara T-handtaget gör att du kan styra även när tråget är fullt.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Rymmer 64 liter</p></li>\n<li><p>Elpump för 12 V</p></li>\n<li><p>Lyfter upp till 7 m</p></li>\n<li><p>Slang på 2,2 m</p></li>\n<li><p>Två länkhjul med broms och två fasta hjul</p></li>\n<li><p>Fällbart T-handtag</p></li>\n<li><p>Filter över tråget</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Volym:</span> 64 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Pump:</span> 12 V</p></li>\n<li><p><span style=\"font-weight: 700\">Lyfthöjd:</span> Högst 7 m</p></li>\n<li><p><span style=\"font-weight: 700\">Slanglängd:</span> 2,2 m</p></li>\n<li><p><span style=\"font-weight: 700\">Hjul:</span> 76,2 mm och 101,6 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Medium:</span> Motorolja</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 1230 x 715 x 600 mm</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Töm och torka ur tråget efter användning och rensa filtret. Förvara med slangen ihoprullad.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur mycket olja får plats?</span></p>\n<p>64 liter.</p>\n<p><span style=\"font-weight: 700\">Hur drivs pumpen?</span></p>\n<p>Med 12 V via klämmor till ett batteri.</p>\n<p><span style=\"font-weight: 700\">Vilka vätskor är den till för?</span></p>\n<p>Motorolja.</p>\n<p><span style=\"font-weight: 700\">Kan jag bromsa vagnen?</span></p>\n<p>Ja, länkhjulen har bromsar.</p>\n<p><span style=\"font-weight: 700\">Kan handtaget fällas?</span></p>\n<p>Ja, T-handtaget fälls ner så att vagnen tar mindre plats när den står undan.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar oljetråget med pump och slang, även bredvid en bil i verkstad.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Undvik spill på golvet, eftersom det blir halt, och lämna spilloljan till en återvinningscentral. Koppla från batteriet när pumpen står still.</li>\n</ul>",
+   "seoTitel": "Oljetråg på hjul 64 liter med 12 V pump | Fyndplats",
+   "seoBesk": "Lågt oljetråg på hjul som rymmer 64 liter, med 12 V pump, 2,2 m slang, fällbart handtag och filter.",
+   "media": [
+    {
+     "id": "b379ce_e566555bd90d4eb89fd928a13fbac629~mv2.jpg",
+     "altText": "Svart oljetråg på hjul med handtag och blå slang"
+    },
+    {
+     "id": "b379ce_dc03fd35d9004bb5828763eeeb45c0b0~mv2.jpg",
+     "altText": "Oljetråget bredvid en bil i en verkstad"
+    },
+    {
+     "id": "b379ce_bccc6bf367914c5e9cd58d24772367ad~mv2.jpg",
+     "altText": "Oljetråget med pump och batteriklämmor"
+    },
+    {
+     "id": "b379ce_9155bebabb304045a155057b114c46e2~mv2.jpg",
+     "altText": "Handtaget i upp och nedfällt läge"
+    },
+    {
+     "id": "b379ce_88e60293a6b645108bfe883124f922c6~mv2.jpg",
+     "altText": "Oljetråget snett uppifrån med slang på handtaget"
+    },
+    {
+     "id": "b379ce_02fb303f13224ad296d7d1dc55e23e91~mv2.jpg",
+     "altText": "Oljetråget från sidan med pumpens kablar"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Verkstadsutrustning"
+   ],
+   "sku": "FP-oljetrag-64-liter-pump",
+   "variantId": "a6f12f62-a028-410b-80b5-be80f7afa6df",
+   "textHash": "b032244973e0dc47",
+   "textTecken": 2524
+  },
+  {
+   "kort": "b7204a8a",
+   "pid": "b7204a8a-43b5-4f95-9cf7-af39222dcb78",
+   "namn": "Kabelramp 5-pack, 2 kanaler, för fotgängare och bil",
+   "slug": "kabelramp-5-pack-2-kanaler",
+   "html": "<p>Led kablar tryggt över golvet eller uppfarten. Du får 5 ramper med 2 kanaler var, i svart gummi med gult lock.</p>\n\n<h2>Plats för kablar och slang</h2>\n<p>Varje ramp har 2 kanaler på 3,2 x 3,1 cm. Locket fälls upp när du lägger i kablarna och fälls ner igen när de ligger på plats.</p>\n\n<h2>Koppla ihop till längre sträcka</h2>\n<p>Ramperna sätts samman i ändarna, så att du kan täcka längre kabeldragningar. Med 5 delar når du en bit över både verkstadsgolv och evenemangsyta.</p>\n\n<h2>Syns och står stadigt</h2>\n<p>Gult och svart syns även i svagt ljus. Ytan har mönster som ger fäste, och undersidan dämpar stötar. Rampen är märkt för 4989,5 kg.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>5 ramper i paketet</p></li>\n<li><p>2 kanaler i varje ramp</p></li>\n<li><p>Gult lock på svart gummi</p></li>\n<li><p>Lastkapacitet 4989,5 kg</p></li>\n<li><p>Sammankopplas modulärt</p></li>\n<li><p>Halkmönstrad yta</p></li>\n<li><p>Industrigummi med PVC-lock</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Antal:</span> 5 st</p></li>\n<li><p><span style=\"font-weight: 700\">Längd:</span> 101 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Bredd:</span> 23 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Höjd:</span> 5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Kanalmått:</span> 3,2 x 3,1 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Lastkapacitet:</span> 4989,5 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Industrigummi och PVC</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Sopa bort grus ur kanalerna innan du lägger i kablar. Tvätta med vatten och milt rengöringsmedel.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur många ramper får jag?</span></p>\n<p>5 stycken.</p>\n<p><span style=\"font-weight: 700\">Kan man köra över dem med bil?</span></p>\n<p>Ja, rampen är märkt för 4989,5 kg.</p>\n<p><span style=\"font-weight: 700\">Hur grova kablar ryms?</span></p>\n<p>Kanalerna är 3,2 cm breda och 3,1 cm höga.</p>\n<p><span style=\"font-weight: 700\">Passar de utomhus?</span></p>\n<p>Ja, de är gjorda för både inomhus- och utomhusbruk.</p>\n<p><span style=\"font-weight: 700\">Kan de byggas ihop?</span></p>\n<p>Ja, delarna kopplas ihop till en längre ramp.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar en ramp ovanifrån och underifrån, detaljer och paketet om 5 delar.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Lägg ramperna på plant underlag och märk ut dem där folk går, så att alla ser dem.</li>\n</ul>",
+   "seoTitel": "Kabelramp 5-pack med 2 kanaler, gul och svart | Fyndplats",
+   "seoBesk": "Kabelramper i industrigummi, 5 st med 2 kanaler och gult lock. Går att koppla ihop och är märkta för 4989,5 kg.",
+   "media": [
+    {
+     "id": "b379ce_4b57ae32db454171a75426e62e1f0b77~mv2.jpg",
+     "altText": "En gul och svart kabelramp snett uppifrån"
+    },
+    {
+     "id": "b379ce_1ec009d040cb416198f8bf927ffe78d0~mv2.jpg",
+     "altText": "Fem kabelramper med inzoomade detaljer"
+    },
+    {
+     "id": "b379ce_01b7fbb9ceaf460694158f871d57eb30~mv2.jpg",
+     "altText": "Fem kabelramper lagda bredvid varandra"
+    },
+    {
+     "id": "b379ce_be9cc71a49814e50b8262203eba45905~mv2.jpg",
+     "altText": "Kabelrampen från sidan med gult lock"
+    },
+    {
+     "id": "b379ce_041965074f75492e83e87ab910e8e295~mv2.jpg",
+     "altText": "Undersidan med sitt rutmönster"
+    },
+    {
+     "id": "b379ce_6a1af1529d9a42b98ffab496fa96bcbf~mv2.jpg",
+     "altText": "Kabelrampen med locket upplyft över kanalerna"
+    }
+   ],
+   "kat": [
+    "Företag & Proffs",
+    "Butik, evenemang & trafik"
+   ],
+   "sku": "FP-kabelramp-5pack-2kanaler",
+   "variantId": "3cae8d50-1ab4-4f5a-ad50-ebac85ce396d",
+   "textHash": "99f4c0e032fa8a01",
+   "textTecken": 2480
+  },
+  {
+   "kort": "d571cfe5",
+   "pid": "d571cfe5-ceb3-454b-851e-c4b247d6f018",
+   "namn": "Sandbläster 37 liter på hjul med pistol och slang",
+   "slug": "sandblaster-37-liter-pa-hjul",
+   "html": "<p>Blästra bort rost och gammal färg med en trycktank på hjul som rymmer 37 liter. Pistol, 2 keramiska munstycken och slang följer med.</p>\n\n<h2>Stora ytor i ett svep</h2>\n<p>Tanken ger tät blästring för järnramar, statyer, billack och sten. Du fyller på slipmedel genom en uppdragbar öppning, och rekommenderad mängd är 18 liter.</p>\n\n<h2>Pistol du styr själv</h2>\n<p>Pistolen i aluminium låter dig justera tryck och sprutmängd för hand. De keramiska munstyckena är 1/8 tum, förmonterat, och 3/32 tum.</p>\n\n<h2>Rullar dit den ska</h2>\n<p>Två gummihjul och en slang på 228,6 cm gör att du når runt hörn och bakom föremål. Kompressor på 5,5 kW köps separat.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Tank på 37 liter</p></li>\n<li><p>Arbetstryck 60 till 110 PSI</p></li>\n<li><p>2 keramiska munstycken</p></li>\n<li><p>Justerbar pistol i aluminium</p></li>\n<li><p>2 gummihjul</p></li>\n<li><p>Slang på 228,6 cm</p></li>\n<li><p>Halvautomatisk påfyllning</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Tankvolym:</span> 37 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Arbetstryck:</span> 60 till 110 PSI</p></li>\n<li><p><span style=\"font-weight: 700\">Luftbehov:</span> 6 till 25 CFM</p></li>\n<li><p><span style=\"font-weight: 700\">Kompressor:</span> 5,5 kW, köps separat</p></li>\n<li><p><span style=\"font-weight: 700\">Slipmedel:</span> Kornstorlek 60 till 100</p></li>\n<li><p><span style=\"font-weight: 700\">Munstycken:</span> 1/8 och 3/32 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Slang:</span> 228,6 cm</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Töm tanken på slipmedel efter jobbet och förvara den torrt. Byt munstycke när strålen blir bredare.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken kompressor passar?</span></p>\n<p>En på 5,5 kW som levererar 6 till 25 CFM. Den köps separat.</p>\n<p><span style=\"font-weight: 700\">Vilket slipmedel passar?</span></p>\n<p>Torrt material med kornstorlek 60 till 100, till exempel kolslagg, glaspärlor eller valnötsskal.</p>\n<p><span style=\"font-weight: 700\">Kan jag blästra trä?</span></p>\n<p>Aggregatet är gjort för metall, sten och lack, och trä avråds.</p>\n<p><span style=\"font-weight: 700\">Varför måste slipmedlet vara torrt?</span></p>\n<p>Fuktigt material täpper igen munstycket.</p>\n<p><span style=\"font-weight: 700\">Hur stor är tanken?</span></p>\n<p>37 liter.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar tanken på hjul från flera håll, med slang och pistol.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Använd blästerhuva, andningsskydd, handskar och täckande kläder. Håll strålen borta från människor och släpp ut trycket innan du öppnar tanken.</li>\n</ul>",
+   "seoTitel": "Sandbläster 37 liter på hjul med pistol | Fyndplats",
+   "seoBesk": "Trycktank för blästring, 37 liter, 60 till 110 PSI, justerbar pistol, 2 keramiska munstycken och 228,6 cm slang.",
+   "media": [
+    {
+     "id": "b379ce_cec94c8f4fe442e88cc7d57289496d36~mv2.jpg",
+     "altText": "Orange sandbläster på hjul med svart slang och pistol"
+    },
+    {
+     "id": "b379ce_fa4cbbbc57ec4520aef073176cd05130~mv2.jpg",
+     "altText": "En man i skyddshjälm rullar blästern på en byggplats"
+    },
+    {
+     "id": "b379ce_fdbb8b759eb249e3987b05f95814255c~mv2.jpg",
+     "altText": "Tanken från andra sidan med kranar och slang"
+    },
+    {
+     "id": "b379ce_d2db0a0caee6471da7b1c2fa47c42603~mv2.jpg",
+     "altText": "Tankens framsida med etiketter och säkerhetsregler"
+    },
+    {
+     "id": "b379ce_4e76e728691b462dac6b578f71fa3fe2~mv2.jpg",
+     "altText": "Närbild på ventilerna och stödbenet"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Verkstadsmaskiner"
+   ],
+   "sku": "FP-sandblaster-37-liter",
+   "variantId": "2a8e2a95-1418-4324-8bc5-4a890db952e9",
+   "textHash": "458cd180cc97d9ec",
+   "textTecken": 2680
+  },
+  {
+   "kort": "e3e3f52d",
+   "pid": "e3e3f52d-0ab7-48f7-b0da-2e4aab56b46e",
+   "namn": "Hydraulisk långkolvsdomkraft 4 ton för verkstadskran",
+   "slug": "langkolvsdomkraft-4-ton-verkstadskran",
+   "html": "<p>Gör verkstadskranen hydraulisk. Den här långkolvsdomkraften lyfter upp till 4 ton mellan 61 och 111 cm med en handpump.</p>\n\n<h2>Passar kranar och motorlyftar</h2>\n<p>Den platta basen monteras direkt på de flesta verkstadskranar. Du pumpar med ett handtag med gummerat grepp och sänker lugnt tillbaka lasten.</p>\n\n<h2>50 cm slaglängd</h2>\n<p>Domkraften går från 61 cm till 111 cm, en lyfthöjd på 50 cm. Enkolvspumpen kräver liten muskelkraft.</p>\n\n<h2>Byggd i stål</h2>\n<p>Hydraulcylindern har stor diameter, vilket ger lägre oljetryck. Kolven är polerad och har en tätningsring i polyuretan som hindrar att lasten sjunker.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Kapacitet 4 ton</p></li>\n<li><p>Lyftområde 61 till 111 cm</p></li>\n<li><p>Slaglängd 50 cm</p></li>\n<li><p>Enkolvspump med handtag</p></li>\n<li><p>Platt bas för kranmontering</p></li>\n<li><p>Gummerat handtag</p></li>\n<li><p>Röd blyfri lack</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Lyftkapacitet:</span> 4 ton</p></li>\n<li><p><span style=\"font-weight: 700\">Minhöjd:</span> 61 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Maxhöjd:</span> 111 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Slaglängd:</span> 50 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Pump:</span> Enkolvs, manuell</p></li>\n<li><p><span style=\"font-weight: 700\">Bas:</span> Platt</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Röd</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av kolven efter användning och håll den skyddad från smuts. Förvara domkraften stående med kolven helt inne.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vad passar den till?</span></p>\n<p>Verkstadskranar, motorlyftar och andra hydraulkranar.</p>\n<p><span style=\"font-weight: 700\">Hur mycket klarar den?</span></p>\n<p>4 ton.</p>\n<p><span style=\"font-weight: 700\">Hur lång är slaglängden?</span></p>\n<p>50 cm, från 61 till 111 cm.</p>\n<p><span style=\"font-weight: 700\">Är kranen med?</span></p>\n<p>Kranen köps separat. Domkraften säljs för sig.</p>\n<p><span style=\"font-weight: 700\">Hur sänker jag lasten?</span></p>\n<p>Med frisläppningen, som släpper långsamt.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar domkraften med handtag, närbild på pumpen och ett exempel monterad i en kran.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Håll dig inom 4 ton och gå alltid runt en last som bara bärs av hydraulik. Kontrollera att domkraften är rätt monterad före lyft.</li>\n</ul>",
+   "seoTitel": "Långkolvsdomkraft 4 ton för verkstadskran | Fyndplats",
+   "seoBesk": "Hydraulisk domkraft med lång kolv för verkstadskran, 4 ton, lyftområde 61 till 111 cm och platt bas.",
+   "media": [
+    {
+     "id": "b379ce_25646529b91849efb42ed5f59b174a56~mv2.jpg",
+     "altText": "Röd hydraulisk domkraft med lång kolv stående"
+    },
+    {
+     "id": "b379ce_8ca143b309c942fea8f89e9b596c4163~mv2.jpg",
+     "altText": "Domkraften monterad i en verkstadskran som lyfter en motor"
+    },
+    {
+     "id": "b379ce_1f4cce280eb14260804886a0f5defad1~mv2.jpg",
+     "altText": "Domkraften med pumphandtaget isatt"
+    },
+    {
+     "id": "b379ce_3208f161ac3a4ba0a10348e890d6373c~mv2.jpg",
+     "altText": "Domkraften med kolven delvis utdragen"
+    },
+    {
+     "id": "b379ce_4ad77a7e8f0a460a8c8f506382b2a8a5~mv2.jpg",
+     "altText": "Domkraften med kolven långt ute"
+    },
+    {
+     "id": "b379ce_70f914749be14773b5461d96b0bd3d83~mv2.jpg",
+     "altText": "Närbild på pumpdelen och handtagsfästet"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Domkrafter & billyftar"
+   ],
+   "sku": "FP-langkolvsdomkraft-4-ton",
+   "variantId": "17bf757c-0e6c-4d5f-8f88-b70a89762e3b",
+   "textHash": "64002253f5582506",
+   "textTecken": 2477
+  },
+  {
+   "kort": "e4d41924",
+   "pid": "e4d41924-c2b1-4eb1-99aa-32275849489a",
+   "namn": "Ringborrsats 13 delar för magnetborrmaskin, 50,8 mm",
+   "slug": "ringborrsats-13-delar-magnetborr",
+   "html": "<p>Borra stora, rena hål i metall med ringborrarna i magnetborrmaskinen. Satsen innehåller 11 skär från 11,11 till 26,98 mm och 2 pilotstift i plastväska.</p>\n\n<h2>Skär som går lätt</h2>\n<p>Ringborren tar bara bort kanten runt hålet, så att borrningen går snabbt. Stora spånkanaler för bort spånen.</p>\n\n<h2>Universalfäste på 3/4 tum</h2>\n<p>Skaftet passar de flesta magnetborrmaskiner med standardchuck. Skärdjupet är 50,8 mm och hela borren är 87 mm lång.</p>\n\n<h2>HSS i många material</h2>\n<p>Skären är tillverkade av M2AL snabbstål och fungerar i konstruktionsstål, rostfritt stål, aluminium, gjutjärn och koppar.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>11 skär och 2 pilotstift</p></li>\n<li><p>Skärdiameter 11,11 till 26,98 mm</p></li>\n<li><p>Skärdjup 50,8 mm</p></li>\n<li><p>Universalskaft 3/4 tum</p></li>\n<li><p>M2AL snabbstål</p></li>\n<li><p>Plastväska med formad insats</p></li>\n<li><p>För magnetborrmaskin</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Antal delar:</span> 13</p></li>\n<li><p><span style=\"font-weight: 700\">Skärdiameter:</span> 11,11 till 26,98 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Skärdjup:</span> 50,8 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Total längd:</span> 87 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Skaft:</span> Universal 3/4 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Pilotstift:</span> 6,35 x 101,6 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> M2AL HSS</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Rengör skären från spån efter borrning, olja in dem lätt och lägg tillbaka dem i väskan.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka storlekar finns i satsen?</span></p>\n<p>7/16, 1/2, 9/16, 11/16, 5/8, 3/4, 13/16, 7/8, 15/16, 1 och 1-1/16 tum.</p>\n<p><span style=\"font-weight: 700\">Passar de min borrmaskin?</span></p>\n<p>De passar magnetborrmaskiner med standardfäste för 3/4 tum universalskaft.</p>\n<p><span style=\"font-weight: 700\">Hur djupt kan jag borra?</span></p>\n<p>50,8 mm.</p>\n<p><span style=\"font-weight: 700\">Vad är pilotstiften till?</span></p>\n<p>De håller borren på plats och stöter ut kärnan.</p>\n<p><span style=\"font-weight: 700\">Vad ligger i väskan?</span></p>\n<p>11 skär och 2 pilotstift.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar borrarna, väskan med alla delar och borrning i en magnetborrmaskin.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Använd skyddsglasögon, spänn fast arbetsstycket och lossa spån med en borste i stället för med handen.</li>\n</ul>",
+   "seoTitel": "Ringborrsats 13 delar för magnetborrmaskin | Fyndplats",
+   "seoBesk": "Ringborrar i M2AL, 11 skär 11,11 till 26,98 mm och 2 pilotstift. Skärdjup 50,8 mm och universalskaft 3/4 tum.",
+   "media": [
+    {
+     "id": "b379ce_b0b5c4a5f99f49c6bca3b3991f921603~mv2.jpg",
+     "altText": "Ringborr med spiralskär och skaft"
+    },
+    {
+     "id": "b379ce_2fb69755466047f0a20cd76d7382e799~mv2.jpg",
+     "altText": "Borrning i metall med ringborr i en magnetborrmaskin"
+    },
+    {
+     "id": "b379ce_00cc92b3294b4ce4901444674affaa96~mv2.jpg",
+     "altText": "Öppen väska med alla skär och pilotstift"
+    },
+    {
+     "id": "b379ce_4357051574cb4cc786ac5dbf7e0fc485~mv2.jpg",
+     "altText": "Närbild på en ringborr sedd från sidan"
+    },
+    {
+     "id": "b379ce_4f3583f2b2b24526975ba81ca41d7ad6~mv2.jpg",
+     "altText": "Ringborren sedd snett framifrån med tänderna synliga"
+    },
+    {
+     "id": "b379ce_927dac984826423c8b4c7800781599c9~mv2.jpg",
+     "altText": "Ringborr med skaft stående"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Verktygstillbehör"
+   ],
+   "sku": "FP-ringborrsats-13-delar",
+   "variantId": "5c5392ff-6dc8-4037-b5e2-b0703049c513",
+   "textHash": "2818e15681f712af",
+   "textTecken": 2545
+  },
+  {
+   "kort": "f6f855ef",
+   "pid": "f6f855ef-32b4-4807-b5ab-f66da19186c2",
+   "namn": "Gnistgaller 3 paneler i järn, hopfällbart, svart",
+   "slug": "gnistgaller-3-paneler-jarn-svart",
+   "html": "<p>Ett fristående gnistgaller med 3 paneler som ställs framför brasan. Järnram med nät och svängda dekorationer i svart.</p>\n\n<h2>Ställ upp och elda</h2>\n<p>Gallret vecklas ut och står av sig själv direkt ur förpackningen. Sidopanelerna vinklas så att det passar din öppning, cirka 114 cm brett och 76,7 cm högt.</p>\n\n<h2>Luft in, gnistor kvar</h2>\n<p>Det täta nätet släpper igenom värme och luft men fångar småflisor och glöd.</p>\n\n<h2>Vintagestil i järn</h2>\n<p>Ramen av rektangulära järnrör är svetsad och lackad i svart, med slingor som pryder rummet även när brasan är släckt.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>3 hopfällbara paneler</p></li>\n<li><p>Cirka 114 cm brett</p></li>\n<li><p>76,7 cm högt</p></li>\n<li><p>Tätt järnnät</p></li>\n<li><p>Klart att ställa fram direkt</p></li>\n<li><p>Svart lack i vintagestil</p></li>\n<li><p>Står själv på golvet</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Antal paneler:</span> 3</p></li>\n<li><p><span style=\"font-weight: 700\">Bredd:</span> Cirka 114 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Höjd:</span> 76,7 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Järn</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Svart</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 3,15 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Borsta av sot när gallret har svalnat. Torka av med torr trasa, så håller lacken längre.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur sätter jag upp det?</span></p>\n<p>Vik ut panelerna och ställ gallret på plats.</p>\n<p><span style=\"font-weight: 700\">Hur stort är det?</span></p>\n<p>Cirka 114 cm brett och 76,7 cm högt.</p>\n<p><span style=\"font-weight: 700\">Går det att fälla ihop?</span></p>\n<p>Ja, de tre panelerna viks ihop för förvaring.</p>\n<p><span style=\"font-weight: 700\">Vilket material är det?</span></p>\n<p>Järn med svart lack.</p>\n<p><span style=\"font-weight: 700\">Hur mycket väger det?</span></p>\n<p>3,15 kg netto.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar gallret utvikt framifrån och framför en öppen spis.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Gallret blir varmt när det står nära elden. Håll barn och husdjur under uppsikt.</li>\n</ul>",
+   "seoTitel": "Gnistgaller 3 paneler till öppen spis, svart | Fyndplats",
+   "seoBesk": "Fristående gnistgaller i järn med 3 hopfällbara paneler och tätt nät, cirka 114 cm brett och 76,7 cm högt. Svart.",
+   "media": [
+    {
+     "id": "b379ce_f65d67c2daeb4f678611eaea3adefbc2~mv2.jpg",
+     "altText": "Svart gnistgaller med tre paneler och slingmönster"
+    },
+    {
+     "id": "b379ce_21333cf08bb94305954ca7fc8f1ee330~mv2.jpg",
+     "altText": "Gallret framför en öppen spis med en hund vid sidan"
+    },
+    {
+     "id": "b379ce_010327db9eec4bb89af4c38ce067ecf9~mv2.jpg",
+     "altText": "Gallret utvikt med sidopanelerna vinklade"
+    },
+    {
+     "id": "b379ce_4bf986ec93124ede989eecfc2822da52~mv2.jpg",
+     "altText": "Gallret framifrån"
+    },
+    {
+     "id": "b379ce_f30d65d0cfce4c268f991f989d8082c2~mv2.jpg",
+     "altText": "Gallrets tre paneler utfällda, sedda snett framifrån"
+    },
+    {
+     "id": "b379ce_aa8a3ef23fee445ead934bc6a14e4e89~mv2.jpg",
+     "altText": "Närmare bild på mittpanelens slingor"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Eldkorgar & eldstäder"
+   ],
+   "sku": "FP-gnistgaller-3-paneler-svart",
+   "variantId": "1c456551-75cc-4720-9440-09e0d66deffe",
+   "textHash": "baf5644b062e8b2f",
+   "textTecken": 2252
+  },
+  {
+   "kort": "d106c513",
+   "pid": "d106c513-69fb-4c9f-a2ed-5c1772c7cfc4",
+   "namn": "Saxdomkraft för husvagn 2-pack, 2800 kg, med vev",
+   "slug": "saxdomkraft-husvagn-2-pack-2800-kg",
+   "html": "<p>Ställ husvagnen eller husbilen vågrätt och stadigt. Du får 2 saxdomkrafter med vev och hylsa, för upp till 2800 kg.</p>\n\n<h2>Stabilt på plats</h2>\n<p>Domkrafterna har bred bas och förtjockad topp för god kontakt mot marken och chassit. De passar mindre husbilar i klass C och D.</p>\n\n<h2>Höjd från 103 till 595 mm</h2>\n<p>Veva upp eller ner för att räta upp ojämn mark. Den förlängda veven gör att en person klarar jobbet.</p>\n\n<h2>Stål med rostskydd</h2>\n<p>Domkrafterna är helt av stål med elektroforetisk ytbehandling som står emot väder. De fälls ihop plant när du kör vidare.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Set om 2 domkrafter</p></li>\n<li><p>Kapacitet 2800 kg</p></li>\n<li><p>Höjd 103 till 595 mm</p></li>\n<li><p>Vev och hylsa</p></li>\n<li><p>Vattenpass för nivellering</p></li>\n<li><p>Rostskyddat stål</p></li>\n<li><p>Bred bas</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Antal:</span> 2 st</p></li>\n<li><p><span style=\"font-weight: 700\">Lastkapacitet:</span> 2800 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Höjdområde:</span> 103 till 595 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Q235-stål och 45-stål</p></li>\n<li><p><span style=\"font-weight: 700\">Ytbehandling:</span> Elektrofores</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 665 x 182 x 103 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 11,3 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Spola bort lera och torka av gängan efter resan. Smörj skruven då och då så går veven lätt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur många får jag?</span></p>\n<p>2 domkrafter.</p>\n<p><span style=\"font-weight: 700\">Vilka fordon passar de?</span></p>\n<p>Små husbilar och husbilar i klass C och D.</p>\n<p><span style=\"font-weight: 700\">Hur högt lyfter de?</span></p>\n<p>Från 103 till 595 mm.</p>\n<p><span style=\"font-weight: 700\">Följer vev med?</span></p>\n<p>Ja, vev och hylsa följer med, liksom vattenpass.</p>\n<p><span style=\"font-weight: 700\">Får man byta hjul med dem?</span></p>\n<p>De är till för att stötta och nivellera ett parkerat fordon.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar domkrafterna fällda och utfällda med vev samt under en bil.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Parkera på fast, plant underlag, lägg i handbroms och klossa hjulen. Kryp bara under ett fordon som vilar på ordentliga pallbockar.</li>\n</ul>",
+   "seoTitel": "Saxdomkraft för husbil, 2-pack 2800 kg | Fyndplats",
+   "seoBesk": "Set med 2 saxdomkrafter för husbil och husvagn, 2800 kg, höjd 103 till 595 mm, med vev, hylsa och vattenpass.",
+   "media": [
+    {
+     "id": "b379ce_5023dfdacc4a4027aeb786fa1dfda2c7~mv2.jpg",
+     "altText": "Ihopfälld svart saxdomkraft med skruv"
+    },
+    {
+     "id": "b379ce_012c9b38090543a08cf97873bf587812~mv2.jpg",
+     "altText": "Två saxdomkrafter med vev och hylsa"
+    },
+    {
+     "id": "b379ce_89beb9c27c934929a4e34819a4cab3fa~mv2.jpg",
+     "altText": "Saxdomkraften utfälld sedd framifrån"
+    },
+    {
+     "id": "b379ce_8095066249d440c0a65c4efef77291c4~mv2.jpg",
+     "altText": "Saxdomkraft i upprest läge"
+    },
+    {
+     "id": "b379ce_172117de071a450fa9655aa13c50f981~mv2.jpg",
+     "altText": "Saxdomkraften snett från sidan med fästplattor"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Domkrafter & billyftar"
+   ],
+   "sku": "FP-saxdomkraft-husvagn-2pack",
+   "variantId": "7b50169e-376d-4d27-bf20-baa42f179a21",
+   "textHash": "e13ce1dfd684d5b7",
+   "textTecken": 2441
+  }
+ ]
+}
