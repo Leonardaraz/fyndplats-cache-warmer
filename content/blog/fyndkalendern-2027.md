@@ -73,7 +73,7 @@ Februari är mitt i vintern, med sportlov någon gång under vecka 7–10 beroen
 
 ## Mars: förodla och planera våren
 
-I mars börjar många förodla tomater och sommarblommor på fönsterbänken, och ljuset räcker till lite mer för varje vecka. Ett [blomställ](/kategori/blomstall-vaxthyllor) med flera hyllor rymmer fler krukor nära fönstret. Den som odlar ute kan ställa i ordning sina [odlingslådor](/kategori/odlingslador) innan jorden tinat. Påsken kommer tidigt i år, påskdagen är söndag 28 mars, så påskpyntet behöver fram redan i mitten av månaden.
+I mars börjar många förodla tomater och sommarblommor på fönsterbänken, och ljuset räcker till lite mer för varje vecka. Ett [blomställ](/kategori/blomstall-vaxthyllor) med flera hyllor rymmer fler krukor nära fönstret. Den som odlar ute kan ställa i ordning sina [odlingslådor](/kategori/odlingslador) innan jorden tinat. I ett [växthus](/kategori/vaxthus) eller ett [tunnelväxthus](/kategori/tunnelvaxthus) kan du så tidigare än på friland. Påsken kommer tidigt i år, påskdagen är söndag 28 mars, så påskpyntet behöver fram redan i mitten av månaden.
 
 ## April: uteplatsen vaknar
 

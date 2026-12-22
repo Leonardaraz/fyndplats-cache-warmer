@@ -176,7 +176,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     intro: [
       "Trädgård & Utemöbler samlar det som hör till gräsmattan, altanen och balkongen. I menyn är avdelningen delad i fyra grupper: Uteplats, Odling, Förråd och Dekor. Utelek & Spel, med studsmattor, gungor och basketkorgar, har flyttat till Barn & Familj.",
       "Under Uteplats finns Utemöbler med trädgårdsbord, gungbänkar, solstolar och dynor, Solskydd & Paviljonger med paviljonger, reservtak och pergolatak, Grill & Utekök med gasolgrillar, kolgrillar, grillvagnar och kylboxar, Eldkorgar & eldstäder, Terrassvärmare & infravärmare för vägg eller stativ, och Skärmtak & entrétak i polykarbonat eller glas för dörr och fönster.",
-      "Odling har Växthus & Odling med växthus i aluminium, väggväxthus, drivbänkar och miniväxthus, Odlingslådor i metall, trä och komposit, Blomställ & växthyllor och Trädgårdsskötsel & bevattning med slangvindor, snöskyfflar och en batteridriven lövblås. Förråd har Redskapsbodar & förråd, Garagetält och Vedställ & vedbodar, och Dekor har Trädgårdsdekor & belysning med rosenbågar, ljusslingor, konstgjorda buxbomsklot och konstgräsplattor. Mät ytan innan du väljer, och läs i beskrivningen om produkten ska stå ute året runt eller tas in över vintern.",
+      "Odling har Växthus med miniväxthus, väggväxthus och växthus i aluminium, Tunnelväxthus med foliehus och odlingstunnlar, Växthus & Odling med drivbänkar, växthusplast och spaljéer, Odlingslådor i metall, trä och komposit, Blomställ & växthyllor och Trädgårdsskötsel & bevattning med slangvindor, snöskyfflar och en batteridriven lövblås. Förråd har Redskapsbodar & förråd, Garagetält och Vedställ & vedbodar, och Dekor har Trädgårdsdekor & belysning med rosenbågar, ljusslingor, konstgjorda buxbomsklot och konstgräsplattor. Mät ytan innan du väljer, och läs i beskrivningen om produkten ska stå ute året runt eller tas in över vintern.",
       "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
     ],
     faq: [
@@ -389,6 +389,37 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     ],
   },
 
+  tunnelvaxthus: {
+    intro: [
+      "Ett tunnelväxthus är en ram av stålrör med en duk av plast över. Du odlar direkt i jorden eller i lådor och kan börja tidigare på våren än på friland. Här finns tunnelväxthus och foliehus med ståhöjd och dörr i gaveln, och låga odlingstunnlar som ställs över en bädd eller en rad plantor.",
+      "Planera insidan innan du väljer storlek. En gång i mitten med en bädd på var sida gör att du kommer åt odlingen utan att trampa i jorden, och en bred dörr släpper in skottkärran. En genomskinlig duk ger plantorna mer direkt ljus, medan en vit duk sprider ljuset och ger mjukare skuggor.",
+      "Vind och värme avgör hur väl tunneln fungerar. Ställ den i lä på plan mark, gräv ner dukens kant eller lägg tyngder på den och spänn linorna innan du planterar. Rulla upp dörren och fönstren på morgonen och stäng till kvällen, för en stängd tunnel blir snabbt för varm i solen. Nät i fönstren släpper igenom luft men håller insekter ute.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Behövs bygglov för ett tunnelväxthus?",
+        a: "Normalt inte. Samma regler gäller som för andra växthus: inom detaljplan högst 30 kvadratmeter, högst 4,0 meter till nocken och minst 4,5 meter till tomtgränsen, om inte grannen har gett ett skriftligt medgivande. Garage och förråd som är byggda utan lov räknas med, och tillsammans får byggnaderna vara högst 45 kvadratmeter. Fråga kommunen vad som gäller för din tomt.",
+      },
+      {
+        q: "Vad är skillnaden mellan ett tunnelväxthus och ett vanligt växthus?",
+        a: "Tunneln har en stomme av stålrör och en duk av plast. Den väger lite, går att flytta och du odlar direkt i jorden. Ett växthus i aluminium eller trä har styva skivor och står ofta på en sockel. Det håller värmen bättre och kan stå kvar på vintern, men väger mer och tar längre tid att montera. De finns i kategorin Växthus.",
+      },
+      {
+        q: "Vad kan man odla i ett tunnelväxthus?",
+        a: "Tomat, gurka, paprika och chili trivs i värmen på sommaren. Tidigt på våren och sent på hösten passar sallat, spenat och rädisor, som tål svala nätter. Bind upp höga plantor i snören eller käppar, inte i duken. Under en låg odlingstunnel passar sallat, jordgubbar och nyplanterad kål.",
+      },
+      {
+        q: "Hur förankrar jag ett tunnelväxthus?",
+        a: "Använd både markpinnar och linor. Gräv ett dike runt tunneln, lägg ner dukens kant och fyll på med jord. Går det inte att gräva lägger du sten eller plattor på kanten. Kontrollera linorna och kanten efter den första blåsten. Läs i beskrivningen vad som följer med.",
+      },
+      {
+        q: "Kan tunnelväxthuset stå uppe på vintern?",
+        a: "Stommen kan stå kvar, men ta av duken innan snön kommer. PE-duk tål regn men inte snölast. Låt duken torka, rulla ihop den löst och förvara den torrt, så håller den längre. Är den sliten finns ersättningsdukar och växthusplast i kategorin Växthus & Odling.",
+      },
+    ],
+  },
+
   uppresningsfatoljer: {
     intro: [
       "En uppresningsfåtölj hjälper dig upp. Med en knapptryckning lyfts sitsen och tippas framåt, så att du står nästan upprätt innan benen behöver bära hela vikten. Samma kontroll fäller ryggen bakåt och fotstödet ut när du vill vila. De flesta lyfts av en elmotor, och en har en hydraulcylinder i stället.",
@@ -412,6 +443,37 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       {
         q: "Vad är skillnaden mellan en och två motorer?",
         a: "Med en motor följer fotstödet med ryggen. Med två motorer ställer du rygg och fotstöd var för sig, så att du kan ha benen uppe och sitta upprätt.",
+      },
+    ],
+  },
+
+  vaxthus: {
+    intro: [
+      "Med ett växthus kan du så tidigare på våren och skörda längre in på hösten. Här finns växthus i olika storlekar och material: miniväxthus med hyllor till altanen och balkongen, väggväxthus som står mot huset, tomatväxthus med duk och växthus i aluminium eller trä med skivor av polykarbonat.",
+      "Börja med platsen. Växthuset behöver sol, lä och plan mark, och dörren ska gå att öppna helt. På en altan eller längs en fasad räcker ett miniväxthus eller ett väggväxthus långt. Vill du gå in och arbeta stående behöver du ståhöjd, så jämför höjden i beskrivningen med din egen längd.",
+      "Ett växthus med stålram och plastduk väger lite och går att ta ner till vintern. Polykarbonat på en ram av aluminium eller trä är styvare och tänkt att stå kvar, men kräver ett plant underlag och mer tid vid monteringen. Förankra växthuset samma dag som du bygger det, för det fångar vind som ett segel. Vill du odla i rader direkt i jorden har tunnelväxthusen en egen sida.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Behövs bygglov för ett växthus?",
+        a: "Oftast inte. Ett växthus räknas som en komplementbyggnad. Enligt Boverket får den byggas utan lov inom detaljplan om den är högst 30 kvadratmeter, har en nock på högst 4,0 meter och står minst 4,5 meter från tomtgränsen. Närmare gränsen behövs grannens skriftliga medgivande. Tomtens lovfria byggnader får tillsammans vara högst 45 kvadratmeter. Kommunen kan ha egna regler för ditt område, så fråga där först.",
+      },
+      {
+        q: "Vilket växthus är bäst: polykarbonat, glas eller plastduk?",
+        a: "Det beror på hur länge växthuset ska stå. Plastduk väger lite och är lätt att ta ner, men solen sliter på den och den behöver bytas med tiden. Polykarbonat splittras inte, väger mindre än glas och håller värmen bättre när skivan har dubbla väggar. En sådan skiva kallas också kanalplast. Glas är klart och tål repor bättre, men det är tungt och kräver en stadig grund.",
+      },
+      {
+        q: "Kan växthuset stå ute på vintern?",
+        a: "Ta av duken innan snön kommer, eller ta ner hela växthuset. Duken är gjord för regn och inte för snölast. Ett växthus med polykarbonat kan stå kvar om du skottar taket när snön ligger tjock. Jämför med taklasten, om den står i beskrivningen.",
+      },
+      {
+        q: "Hur hindrar jag att växthuset blåser bort?",
+        a: "Ställ det i lä, gärna mot en vägg eller ett plank. Tryck ner markpinnarna helt, spänn linorna och gräv ner dukens kant om den har en. En sockel förankras i marken med markankare. I ett miniväxthus med hyllor ställer du tunga krukor längst ner, så välter det inte lika lätt.",
+      },
+      {
+        q: "Vilket växthus passar på balkongen?",
+        a: "Ett smalt miniväxthus med hyllor. Mät golvytan och räkna med plats för att öppna dörren. Kontrollera hur mycket varje hyllplan bär, för krukor med våt jord är tunga. Öppna när solen ligger på, för i ett litet växthus stiger värmen snabbt även tidigt på våren.",
       },
     ],
   },
@@ -2575,23 +2637,27 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
 
   "vaxthus-odling": {
     intro: [
-      "Ett växthus ger plantorna ett skyddat ställe tidigt på våren och sent på hösten, och en odlingslåda gör det enkelt att odla även utan trädgårdsland. Här samlar vi tunnelväxthus och foliehus, väggväxthus mot husväggen, växthus i aluminium med polykarbonat, miniväxthus och drivbänkar, odlingslådor i metall, trä och plast, och blomställ, spaljéer och reservöverdrag.",
-      "Tunnelväxthusen och foliehusen har en duk av PE-plast, och de flesta har rullbar dörr och nätfönster. Vid kraftig vind ska växthuset förankras, och till flera av dem ingår jordankare, spännlinor och markpinnar. Växthusen i aluminium har väggar av polykarbonat och takfönster.",
-      "Odlingslådorna finns i galvaniserad metall, trä, träkomposit, plast och konstrotting, upp till 241 × 90 cm, och några har spaljé, foliekåpa eller fågelnät. Ett odlingsbord eller en upphöjd låda ger en arbetshöjd där du slipper böja dig ner till marken.",
+      "Växthus & Odling samlar det du behöver runt odlingen: drivbänkar, växthusplast, ersättningsdukar, värmare, växtlampor och spaljéer. Växthusen har också egna sidor. Under Växthus ligger miniväxthus, väggväxthus och växthus i aluminium, och under Tunnelväxthus ligger foliehus och odlingstunnlar.",
+      "En drivbänk är en låg låda med genomskinligt lock som fångar solvärmen. Ställ den i sol och lä med den låga sidan mot söder, så kommer mer ljus in tidigt på våren. Locket ska gå att ställa på glänt, för det är oftare värmen än kylan som skadar de tidiga plantorna.",
+      "Har duken på växthuset gått sönder räcker det ofta att byta den. Mät ramens längd, bredd och höjd och jämför med måtten på ersättningsduken. Växthusplast på rulle klipper du till själv och fäster med klämmor eller lister. Skivor av polykarbonat, som också kallas kanalplast, skär du till för tak och väggar.",
       "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
     ],
     faq: [
       {
-        q: "Måste tunnelväxthuset förankras?",
-        a: "Ja, vid kraftig vind ska det förankras eller ställas mot en vägg. Till flera av växthusen ingår jordankare, spännlinor och markpinnar – vad som ingår står i produktbeskrivningen.",
-      },
-      {
-        q: "Finns det reservöverdrag till växthusen?",
-        a: "Ja, det finns reservöverdrag till tunnelväxthus på 6 × 3 × 2 m och 3 × 2 × 2 m, ett reservhölje och en växthusduk på 300 × 200 cm.",
-      },
-      {
         q: "Vad är en drivbänk?",
-        a: "En låg låda med genomskinligt lock, där du drar upp plantor tidigt på våren innan de planteras ut. De flesta av våra drivbänkar är i trä med lock av polykarbonat som fälls upp.",
+        a: "En låg låda med genomskinligt lock, där du sår och drar upp plantor tidigt på våren innan de planteras ut. Den skyddar mot nattkyla och fåglar. En drivbänk utan botten ställs direkt på jorden, och en drivbänk på ben ger en bekvämare arbetshöjd.",
+      },
+      {
+        q: "När kan jag börja så i en drivbänk?",
+        a: "När jorden har tinat, ofta i mars eller april beroende på var i landet du bor. Börja med sallat, rädisor och spenat. Öppna locket soliga dagar och stäng det till kvällen. Vänj plantorna vid luften utanför innan de flyttar ut, genom att ha locket öppet längre för varje dag.",
+      },
+      {
+        q: "Vilken ersättningsduk passar mitt växthus?",
+        a: "Mät stommens längd, bredd och höjd, och jämför med måtten i beskrivningen. Duken är sydd för en viss form, så en duk till ett välvt tak passar inte på ett sadeltak. Stommen ingår inte. Stämmer inget mått kan du klippa till växthusplast på rulle i stället.",
+      },
+      {
+        q: "Hur håller jag växthuset frostfritt?",
+        a: "Täta springor först. Ställ sedan en växthusvärmare på ett plant underlag med fri luft runt om, en bra bit från duk och plast. Välj en som tål fukt, till exempel med kapslingsklass IPX4, och läs i bruksanvisningen hur den får användas.",
       },
     ],
   },

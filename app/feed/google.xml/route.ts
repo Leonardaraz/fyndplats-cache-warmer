@@ -226,6 +226,9 @@ const GOOGLE_CATEGORY_BY_SLUG: Record<string, number> = {
   fotbollsmal: 1113,                // Sporting Goods > Athletics > Soccer > Soccer Goals
   rutschkanor: 2867,                // Toys & Games > Outdoor Play Equipment > Slides
   dieselvarmare: 2805,              // Vehicles & Parts > Vehicle Parts & Accessories > Motor Vehicle Parts > Motor Vehicle Climate Control
+  // Runda S18 (2026-12-22): samma nod som namnregeln i Växthus & Odling gav dem.
+  vaxthus: 693,                     // Home & Garden > Lawn & Garden > Gardening > Greenhouses
+  tunnelvaxthus: 693,               // Home & Garden > Lawn & Garden > Gardening > Greenhouses
   "skarmtak-entretak": 499907,      // … > Lawn & Garden > Outdoor Living > Awnings
   gnistskydd: 2365,                 // … > Fireplace & Wood Stove Accessories > Fireplace Screens
   elementskydd: 7110,               // … > Household Appliance Accessories > Heating Radiator Accessories

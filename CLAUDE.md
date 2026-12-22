@@ -6183,6 +6183,43 @@ Runda S17. Texterna, underlaget och kopplingsplanen ligger i
   plats 11 till 35. Domänen saknar länkar, se `docs/claude/32-domanens-lankar.md`
   på `main`.
 
+### Växthus och tunnelväxthus (runda S18, samma kväll)
+
+Leonard 2026-12-22: "Kör punkt 2 och 5". Underlaget ligger i
+`tools/polish-assets/runda-s18-vaxthus/` på `main`.
+
+| Sida | Sökningar i månaden | Varor i lager | Lades förut i |
+|---|---|---|---|
+| Växthus | 33 100, i mars och april 74 000 | 98 | Växthus & Odling |
+| Tunnelväxthus | 2 900, i mars och april 5 400 | 45 | Växthus & Odling |
+
+- ☠️ **Växthus & Odling har bytt ämne, annars tävlar tre sidor om samma ord.** Den
+  behåller sina varor, men titeln och texten handlar om det som saknar egen sida:
+  växthusplast (2 900 sökningar), drivbänk, ersättningsdukar, värmare och spaljéer.
+  `lib/varens-kategorier.test.ts` vaktar det. Dess rad i
+  `lib/category-evergreen-baseline.ts` är borta, för den nya texten bryter inte mot
+  någon regel.
+- Ett tunnelväxthus ligger på båda de nya sidorna. Brödsmulan väljer den smalaste.
+- **Bygglovssvaren är lästa hos Boverket 2026-12-22** (9 kap. 4, 34 och 35 §§ PBL): 30 m²,
+  4,0 meter till nocken, 4,5 meter till gränsen eller grannens skriftliga medgivande,
+  och 45 m² för tomtens lovfria byggnader tillsammans. Ändras lagen ska svaren på
+  båda sidorna rättas.
+
+## Google får visa stora bilder: `max-image-preview:large` (2026-12-22)
+
+Utan taggen visar Google en liten bild intill träffen, och Discover visar bara stora
+bilder från sidor som har den. Butiken hade 0 visningar i Discover 22 november till
+19 december. Taggen sitter i rotlayouten (`robots: STORA_BILDER`,
+`lib/stora-bilder.ts`) och ärvs av varje sida.
+
+- ☠️ **En sida med en egen `robots` ersätter rotens hela värde.** Sätt bara en egen på
+  sidor som ska hållas ur Google. `lib/stora-bilder.test.ts` fäller en egen `robots`
+  utan `index: false`.
+- Taggen säger med flit ingenting om `index` eller `follow`: 404-sidan ärver den, och
+  "index, follow" sa förut emot det `noindex` som Next lägger på där.
+- Bilden behöver vara minst 1 200 px bred för att visas stort. Taggen är ett
+  tillstånd, inget löfte.
+
 ## Produkttextens länkar till syskon som flyttat, och slutsålda sidors länk (2026-11-11)
 
 Två notiser i Semrush hade en riktig orsak i butiken. Båda är lösta vid visningen,

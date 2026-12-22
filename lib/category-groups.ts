@@ -60,7 +60,7 @@ export const MAIN_GROUPS: MainGroup[] = [
     // det). Upptäckt i kontrollen efter kategoriflytten 2026-10-01.
     main: "Trädgård & Utemöbler",
     tag: "Utemöbler, växthus, grill och trädgård",
-    subs: ["Utemöbler", "Växthus & Odling", "Solskydd & Paviljonger", "Grill & Utekök", "Eldkorgar & eldstäder", "Terrassvärmare & Infravärmare", "Trädgårdsskötsel & Bevattning", "Trädgårdsdekor & Belysning", "Odlingslådor", "Blomställ & växthyllor", "Redskapsbodar & förråd", "Vedställ & vedbodar", "Garagetält", "Skärmtak & entrétak", "Pool & spa", "Trädgårdsmaskiner", "Staket & grindar", "Trädgårdsanläggning & konstgräs"],
+    subs: ["Utemöbler", "Växthus", "Tunnelväxthus", "Växthus & Odling", "Solskydd & Paviljonger", "Grill & Utekök", "Eldkorgar & eldstäder", "Terrassvärmare & Infravärmare", "Trädgårdsskötsel & Bevattning", "Trädgårdsdekor & Belysning", "Odlingslådor", "Blomställ & växthyllor", "Redskapsbodar & förråd", "Vedställ & vedbodar", "Garagetält", "Skärmtak & entrétak", "Pool & spa", "Trädgårdsmaskiner", "Staket & grindar", "Trädgårdsanläggning & konstgräs"],
     heroPicks: [],
   },
   // Bygg & Renovering (VEVOR-trädet 2026-10-31) står här i menyns ordning
@@ -359,6 +359,9 @@ export const KATEGORI_HERO_PRODUKT: Record<string, string> = {
   "fotbollsmal": "fotbollsmal-2-pack-hopfallbara-minimal",
   "rutschkanor": "barnrutschkana-133-cm-basketkorg",
   "dieselvarmare": "dieselvarmare-5-8-kw-orange-12-volt-svart-sockel-bluetooth",
+  // Runda S18 2026-12-22: varan fristående, utan tillbehören bredvid.
+  "vaxthus": "vaxthus-aluminium-skjutdorr-takfonster",
+  "tunnelvaxthus": "plastvaxthus-valvt-tak-sex-fonster-295-200",
   // "bil-garage" stod här 2026-10-31 till 2026-11-25, med en garagedomkraft.
   // Avdelningen har ett stämningsfoto nu (CATEGORY_HERO_IMAGES ovan), och det
   // går före: en rad här för en kategori med foto läses aldrig.

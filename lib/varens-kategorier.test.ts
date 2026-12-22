@@ -2,7 +2,8 @@
 //
 // Vårens kategorier (runda S17, 2026-12-22): egna sidor för klaffbord,
 // fotbollsmål, rutschkanor och dieselvärmare, som folk söker på men som bara
-// fanns som varor inne i en större kategori.
+// fanns som varor inne i en större kategori. Runda S18 samma kväll lade till
+// växthus och tunnelväxthus, som låg i Växthus & Odling bland lådor och spaljéer.
 //
 // En ny sökordskategori behöver en rad på åtta ställen. Den som glöms syns inte
 // som ett fel: sidan får mallens titel, varan tappar sin Google-kategori i
@@ -37,6 +38,14 @@ const NYA: Record<string, Ny> = {
   "dieselvarmare": {
     namn: "Dieselvärmare", avdelning: "Bil & Garage", rubrik: "Släp & husbil", ord: /dieselvärmare/i,
     google: 2805, nod: "Vehicles & Parts > Vehicle Parts & Accessories > Motor Vehicle Parts > Motor Vehicle Climate Control",
+  },
+  "vaxthus": {
+    namn: "Växthus", avdelning: "Trädgård & Utemöbler", rubrik: "Odling", ord: /(?<![a-zåäö])växthus(?![a-zåäö])/i,
+    google: 693, nod: "Home & Garden > Lawn & Garden > Gardening > Greenhouses",
+  },
+  "tunnelvaxthus": {
+    namn: "Tunnelväxthus", avdelning: "Trädgård & Utemöbler", rubrik: "Odling", ord: /tunnelväxthus/i,
+    google: 693, nod: "Home & Garden > Lawn & Garden > Gardening > Greenhouses",
   },
 };
 
@@ -116,6 +125,21 @@ test("varorna behåller sin Google-kategori när den nya sidan blir deras först
     ["rutschkanor", "Vattenrutschkana för barn, 165 cm med sprinkler och glidmatta – orange", 6464],
     ["rutschkanor", "Klätterställning 3-i-1 i trä – hopfällbar med rutschkana och klättervägg", 6271],
     ["rutschkanor", "Klätterställning för barn 4-i-1 – klätterbåge, ramp, rutschkana och vippa", 6271],
+    ["vaxthus", "Tomatväxthus med upphöjd odlingsbädd – foliehus i stål, 141 × 141 × 190 cm", undefined],
+    ["tunnelvaxthus", "Låg odlingstunnel med nätfönster – 45 cm hög, i två längder - Grön / 200 cm", undefined],
   ];
   for (const [slug, namn, id] of fall) assert.equal(djupareKategori(slug, namn), id, `${slug}: ${namn}`);
+});
+
+// Den gamla sidan behåller varorna men ska inte tävla om samma sökord. Från mars
+// till 19 december 2026 visades den omkring 250 gånger, på plats 25 till 80.
+test("Växthus & Odling handlar om det som inte har en egen sida", () => {
+  const seo = CATEGORY_SEO["vaxthus-odling"];
+  assert.doesNotMatch(seo.title, /tunnelväxthus|miniväxthus|väggväxthus|(?<![a-zåäö])växthus(?![a-zåäö])/i);
+  assert.match(seo.title, /växthusplast/i);
+  assert.match(seo.title, /drivbänk/i);
+  // Texten visar vidare till båda sidorna med deras namn.
+  const intro = CATEGORY_CONTENT["vaxthus-odling"].intro.join(" ");
+  assert.match(intro, /Under Växthus ligger/);
+  assert.match(intro, /under Tunnelväxthus ligger/);
 });

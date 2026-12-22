@@ -575,6 +575,11 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
     description:
       "Träningsbänkar som fälls ihop, med ryggstöd i flera lägen, benrullar eller skivstångsställ, plus scottbänk, sit-up-bänkar och en bänk i trä med hantelfack.",
   },
+  tunnelvaxthus: {
+    title: "Tunnelväxthus & odlingstunnel med stålram",
+    description:
+      "Tunnelväxthus och foliehus med stålram och duk av PE-plast, dörr i gaveln och nätfönster för vädring. Välj ståhöjd eller en låg tunnel över odlingsbädden.",
+  },
   "tv-bankar": {
     title: "TV-bänk – 80 till 200 cm, med lådor och LED",
     description:
@@ -615,10 +620,15 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
     description:
       "Vattenkokare på 1,5 och 1,7 liter, brödrostar för två eller fyra skivor och frukostset där kokaren och rosten matchar, flera med temperaturval och varmhållning.",
   },
-  "vaxthus-odling": {
-    title: "Tunnelväxthus, väggväxthus & drivbänkar",
+  vaxthus: {
+    title: "Växthus – miniväxthus, väggväxthus & drivhus",
     description:
-      "Tunnelväxthus och foliehus från 3 × 1 till 6 × 3 m, väggväxthus, växthus i aluminium och polykarbonat, drivbänkar och odlingslådor i metall och trä.",
+      "Växthus till trädgård, altan och balkong: miniväxthus med hyllor, väggväxthus mot huset, tomatväxthus med duk och växthus i aluminium med polykarbonat.",
+  },
+  "vaxthus-odling": {
+    title: "Växthusplast, drivbänk & odlingstillbehör",
+    description:
+      "Drivbänkar till den tidiga sådden, växthusplast på rulle, ersättningsdukar, skivor av polykarbonat, växthusvärmare, växtlampor och spaljéer till odlingen.",
   },
   "vedstall-vedbodar": {
     title: "Vedställ & vedbod – vedförvaring inne och ute",

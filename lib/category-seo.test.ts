@@ -121,6 +121,8 @@ test("ett huvudsökord finns i exakt en kategorititel", () => {
     /domkraft/i, /elbilsladd/i, /cykeltillbehör/i, /klädångare/i, /medicinskåp/i,
     /knästol/i, /lyftfåtölj/i, /benmassage/i,
     /dieselvärmare/i, /klaffbord/i, /slagbord/i, /runda bord/i, /rutschkan/i, /rebounder/i,
+    /(?<![a-zåäö])växthus(?![a-zåäö])/i, /miniväxthus/i, /väggväxthus/i, /drivhus/i, /odlingstunnel/i,
+    /växthusplast/i, /drivbänk/i,
   ];
   for (const re of ord) {
     const traffar = Object.entries(CATEGORY_SEO).filter(([, s]) => re.test(s.title)).map(([slug]) => slug);

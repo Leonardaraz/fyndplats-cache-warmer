@@ -132,7 +132,6 @@ export const EVERGREEN_BASLINJE: Record<string, string[]> = {
   "valphagar-hundhagar": ["KVANT_SUBJEKT", "UPP_TILL", "INTERVALL", "STORLEK_PA_ENSKILD"],
   "varmeflaktar": ["KVANT_AV", "KVANT_SUBJEKT", "INTERVALL", "STORLEK_PA_ENSKILD"],
   "vattenkokare-brodrostar": ["KVANT_SUBJEKT"],
-  "vaxthus-odling": ["KVANT_AV", "KVANT_SUBJEKT", "UPP_TILL"],
   "vedstall-vedbodar": ["KVANT_SUBJEKT", "NAMN_ANGER"],
   "verktyg-hemmafix": ["ANTAL_AV", "UPP_TILL", "FRAN_TILL", "INTERVALL", "STORLEK_PA_ENSKILD"],
   "verktyg-maskiner": ["ANTAL_AV", "KVANT_SUBJEKT", "UPP_TILL"],

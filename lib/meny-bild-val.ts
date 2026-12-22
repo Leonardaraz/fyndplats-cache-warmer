@@ -89,7 +89,9 @@ export const MENY_BILD_VAL: Readonly<Record<string, string>> = {
   "matforvaring-koksorganisering": "skafferiskap-vitt-fyra-dorrar-lada-hyllplan",
   // Trädgård & Utemöbler
   "tradgard-utemobler": "tradgardsbank-utomhus-metall-tra",
-  "vaxthus-odling": "litet-vaxthus-180",
+  "vaxthus": "vaxthus-aluminium-skjutdorr-takfonster",
+  "tunnelvaxthus": "plastvaxthus-valvt-tak-sex-fonster-295-200",
+  "vaxthus-odling": "drivbank-tra-100-cm",
   "utemobler": "loungeset-rotting-5-delar",
   "solskydd-paviljonger": "pop-up-paviljong-myggnat-6-sidig",
   "grill-utekok": "kolgrill-pa-hjul-83-cm",

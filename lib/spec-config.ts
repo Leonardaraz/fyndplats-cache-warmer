@@ -111,6 +111,8 @@ const KATEGORIER: Record<string, Rad> = {
 
   // ── Trädgård & Utemöbler ──
   "tradgard-utemobler": ["b", "d", "h", "eg:vus", "m"],
+  "vaxthus": TAKTALT,
+  "tunnelvaxthus": TAKTALT,
   "vaxthus-odling": TAKTALT,
   "solskydd-paviljonger": TAKTALT,
   "redskapsbodar-forrad": TAKTALT,

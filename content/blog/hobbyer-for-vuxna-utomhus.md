@@ -48,7 +48,7 @@ Börja med ett tunnelväxthus. Ett [tunnelväxthus på 3 × 2 meter](/produkt/tu
 
 Har du bara en husvägg är ett [väggväxthus som är 76 cm djupt](/produkt/vaggvaxthus-200x76-cm) en underskattad lösning. Du sköter plantorna stående utanför, och fasaden ger tillbaka dagens värme när kvällen blir kall i maj.
 
-Två råd som avgör mer än storleken: **vädra**, för ett stängt växthus i junisol blir snabbt för varmt, och **förankra**, för en lätt duk åker i första höststormen. Fler modeller finns i [Växthus & odling](/kategori/vaxthus-odling).
+Två råd som avgör mer än storleken: **vädra**, för ett stängt växthus i junisol blir snabbt för varmt, och **förankra**, för en lätt duk åker i första höststormen. Fler modeller finns under [Växthus](/kategori/vaxthus) och [Tunnelväxthus](/kategori/tunnelvaxthus).
 
 ### 2. Odlingslådor och pallkragar
 
@@ -72,7 +72,7 @@ Drivbänken är odlarens tidsmaskin. Den ger dig sallat och rädisor medan grann
 
 En [drivbänk i trä med två lock](/produkt/drivbank-tra-100-cm) ställs direkt på jorden. Locket är delat, så du kan vädra ena halvan och hålla den andra stängd när ena sådden är härdad och den andra nyss kommit upp. Ställ den låga sidan mot söder.
 
-Har du redan en bädd, är en [odlingstunnel på 295 cm](/produkt/odlingstunnel-295-cm) enklare: den täcker en rad pallkragar, skyddar mot nattfrost och fåglar och har tre luckor som rullas upp när du vattnar. Utan trädgård räcker ett [minidrivhus med tre hyllplan](/produkt/minidrivhus-3-hyllplan-127-cm) som tar mindre golvyta än en flyttkartong.
+Har du redan en bädd, är en [odlingstunnel på 295 cm](/produkt/odlingstunnel-295-cm) enklare: den täcker en rad pallkragar, skyddar mot nattfrost och fåglar och har tre luckor som rullas upp när du vattnar. Utan trädgård räcker ett [minidrivhus med tre hyllplan](/produkt/minidrivhus-3-hyllplan-127-cm) som tar mindre golvyta än en flyttkartong. Fler drivbänkar och växthusplast på rulle finns i [Växthus & Odling](/kategori/vaxthus-odling).
 
 ## Ut i naturen
 
