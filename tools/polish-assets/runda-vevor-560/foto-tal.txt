@@ -1,0 +1,12 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+9695592b 230 AC230V på maskinens etikett
+9695592b 50 50Hz på maskinens etikett
+e029c94f 249 550 lbs i källan är cirka 249 kg
+e029c94f 349 770 lbs i källan är cirka 349 kg
+e029c94f 53 21 tum i källan är cirka 53 cm
+e029c94f 131 51,5 tum på måttbilden är cirka 131 cm
+e029c94f 25 10 tums hjul i källan är cirka 25 cm
+e029c94f 13 5 tums hjul i källan är cirka 13 cm
+e029c94f 46 18 tums nosplatta i källan är cirka 46 cm
+e029c94f 19 7,5 tums djup i källan är cirka 19 cm
