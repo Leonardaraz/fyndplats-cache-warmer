@@ -1,0 +1,97 @@
+{
+  "74c421fb": {
+    "productId": "74c421fb-b108-4b75-8f67-d53843f4708c",
+    "synliga": 3,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "439f602b": {
+    "productId": "439f602b-a2ae-4047-b4b0-5ead37a634e2",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "2c8cb069": {
+    "productId": "2c8cb069-08c3-44c3-a526-258308e9e81b",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "a746f27c": {
+    "productId": "a746f27c-dff3-4903-b81d-92c84247c6d1",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-meswxc",
+        "betyg": 5,
+        "datum": "2026-11-22",
+        "foton": 0,
+        "text": "Très satisfait je le recommande."
+      },
+      {
+        "id": "gen-vo7wt1",
+        "betyg": 5,
+        "datum": "2026-10-28",
+        "foton": 0,
+        "text": "Works great very good quality."
+      }
+    ]
+  },
+  "29fd4ebb": {
+    "productId": "29fd4ebb-9375-4fea-8cc0-cf04a534eb4e",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "dee14e06": {
+    "productId": "dee14e06-ff8b-49aa-a0d6-191625acf954",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-v7c75m",
+        "betyg": 4,
+        "datum": "2026-05-06",
+        "foton": 3,
+        "text": "Easy to assemble and works perfectly. It’s the perfect for my 2 years daughter, she loves it and enjoys riding it"
+      }
+    ]
+  },
+  "43fe9c32": {
+    "productId": "43fe9c32-d858-497a-bc6b-1f5ec34b13a1",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "ac5244f8": {
+    "productId": "ac5244f8-cf4f-4cd4-8075-1341bef98871",
+    "synliga": 1,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
