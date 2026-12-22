@@ -1,0 +1,341 @@
+{
+ "runda": "runda-vevor-498",
+ "produkter": [
+  {
+   "kort": "7f165af0",
+   "pid": "7f165af0-4f6f-4fc1-aa0e-b5d0077eaa1d",
+   "namn": "Handtelfer 1 ton med kedja i G70 och 2,44 m lyfthöjd",
+   "slug": "handtelfer-1-ton-manuell",
+   "html": "<p>Manuell kedjetelfer för 1 ton med lyfthöjd på 2,44 meter och galvaniserad kedja i klass G70. Båda krokarna roterar 360 grader och har säkerhetslås.</p>\n\n<h2>Lyft för hand</h2>\n<p>Du drar i handkedjan för att lyfta. Kullagren ger en lätt gång och vid full last är dragkraften 329 N.</p>\n\n<h2>Mekanisk lastbroms</h2>\n<p>Bromsen håller lasten när du släpper kedjan, så du kan stanna mitt i lyftet och justera.</p>\n\n<h2>Krokar som roterar</h2>\n<p>Både den övre och den nedre kroken roterar 360 grader och har säkerhetslås. Kroköppningen är 23 mm.</p>\n\n<h2>Stål och galvaniserad kedja</h2>\n<p>Höljet och mekaniken är i legerat stål, och den värmebehandlade kedjan är galvaniserad.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Kapacitet 1 ton</p></li>\n<li><p>Lyfthöjd 2,44 meter</p></li>\n<li><p>Galvaniserad kedja i G70</p></li>\n<li><p>Mekanisk lastbroms</p></li>\n<li><p>Krokar som roterar 360 grader</p></li>\n<li><p>Säkerhetslås på krokarna</p></li>\n<li><p>Dragkraft 329 N vid full last</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Lastkapacitet:</span> 1 ton</p></li>\n<li><p><span style=\"font-weight: 700\">Lyfthöjd:</span> 2,44 meter</p></li>\n<li><p><span style=\"font-weight: 700\">Kedja:</span> G70, galvaniserad</p></li>\n<li><p><span style=\"font-weight: 700\">Dragkraft vid full last:</span> 329 N</p></li>\n<li><p><span style=\"font-weight: 700\">Kroköppning:</span> 23 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Skivdiameter:</span> 140 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Legerat stål</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Röd</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Kontrollera kedjan, krokarna och bromsen före varje lyft och håll lasten inom märklasten. Torka av kedjan efter användning och förvara telfern torrt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur mycket klarar telfern?</span></p>\n<p>Den är märkt för 1 ton.</p>\n<p><span style=\"font-weight: 700\">Hur högt lyfter den?</span></p>\n<p>Lyfthöjden är 2,44 meter.</p>\n<p><span style=\"font-weight: 700\">Drivs den med el?</span></p>\n<p>Det är en manuell telfer som du manövrerar för hand med kedjan.</p>\n<p><span style=\"font-weight: 700\">Vilken kedja har den?</span></p>\n<p>En galvaniserad kedja i klass G70.</p>\n<p><span style=\"font-weight: 700\">Hur stor är kroköppningen?</span></p>\n<p>Den är 23 mm.</p>\n<p><span style=\"font-weight: 700\">Håller den lasten när jag släpper?</span></p>\n<p>Ja, en mekanisk lastbroms håller lasten.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar telfern från flera håll, krokarna, en hand som drar i kedjan och ett lyft i en verkstadshall.</p>",
+   "seoTitel": "Handtelfer 1 ton med 2,44 m lyfthöjd | Fyndplats",
+   "seoBesk": "Manuell kedjetelfer för 1 ton med galvaniserad kedja i G70, mekanisk lastbroms och 2,44 m lyfthöjd. Krokar som roterar 360 grader.",
+   "media": [
+    {
+     "id": "b379ce_f20afa6af2a6462ab583ed07ed014e66~mv2.jpg",
+     "altText": "Röd kedjetelfer med svart krok och galvaniserade kedjor på vit bakgrund"
+    },
+    {
+     "id": "b379ce_0e419333b00440fbb68b58aac3dc7fc2~mv2.jpg",
+     "altText": "Kedjetelfern hänger i en travers och lyfter en stor motor i en verkstadshall"
+    },
+    {
+     "id": "b379ce_f466a3c9004748618f37ec41a358bb90~mv2.jpg",
+     "altText": "Kedjetelfern i närbild intill en vy från sidan med båda krokarna"
+    },
+    {
+     "id": "b379ce_443a389ae86944738b2b1b05197c456b~mv2.jpg",
+     "altText": "Hand i vit handske drar i telferns handkedja"
+    },
+    {
+     "id": "b379ce_475cc68d605e4d2baddbbb974cf5b9fc~mv2.jpg",
+     "altText": "Kedjetelfern snett från sidan med övre kroken och spärren"
+    },
+    {
+     "id": "b379ce_94963b1e5cda4f4d8e6b16afbf0a899b~mv2.jpg",
+     "altText": "Kedjetelfern rakt från sidan med öppningen för kedjehjulet"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Lyft & transport"
+   ],
+   "sku": "FP-handtelfer-manuell-1-ton",
+   "variantId": "3458a024-90c5-4794-9b27-22de745d5d29",
+   "textHash": "ba23eff6f244751d",
+   "textTecken": 2651
+  },
+  {
+   "kort": "aea8b668",
+   "pid": "aea8b668-c5a2-4766-88f5-4625dd3fc502",
+   "namn": "Digital kranvåg 500 kg med hölje i gjuten aluminium",
+   "slug": "digital-kranvag-aluminium-krok",
+   "html": "<p>Digital kranvåg för laster upp till 500 kg med hus i gjuten aluminium, rostfri schackel och lösgörbar stålkrok. Värdet visas i kg, lb eller N.</p>\n\n<h2>Tydlig avläsning</h2>\n<p>Displayen går att läsa av från många vinklar och har fem ljusnivåer, så att siffrorna syns både i sol och i svagt ljus.</p>\n\n<h2>Funktioner vid vägningen</h2>\n<p>Vågen kan hålla toppvärdet eller frysa det aktuella värdet, nollställas för tara och kalibreras. Den varnar vid överlast och stänger av sig automatiskt.</p>\n\n<h2>Hölje och krok</h2>\n<p>Höljet är helgjutet i aluminium för fuktiga och dammiga miljöer. Schackeln är rostfri och stålkroken går att ta loss.</p>\n\n<h2>Användning</h2>\n<p>Vågen passar för material i fabriken, godsmottagning, boskap och dagens fångst.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Väger upp till 500 kg</p></li>\n<li><p>Upplösning 100 g eller 0,2 lb</p></li>\n<li><p>Visar kg, lb eller N</p></li>\n<li><p>Hölje i gjuten aluminium</p></li>\n<li><p>Topphållning, datahållning och tara</p></li>\n<li><p>Överlastvarning och automatisk avstängning</p></li>\n<li><p>Lösgörbar stålkrok</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Maxkapacitet:</span> 500 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Upplösning:</span> 100 g eller 0,2 lb</p></li>\n<li><p><span style=\"font-weight: 700\">Enheter:</span> kg, lb och N</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Gjuten aluminium</p></li>\n<li><p><span style=\"font-weight: 700\">Skärm:</span> 53 x 23 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 135 x 260 x 65 mm</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Häng vågen i en fästpunkt som håller för lasten och kontrollera schackel och krok före vägning. Torka av höljet efter användning i damm eller fukt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur mycket kan vågen väga?</span></p>\n<p>Upp till 500 kg.</p>\n<p><span style=\"font-weight: 700\">Hur fin är avläsningen?</span></p>\n<p>Upplösningen är 100 g eller 0,2 lb.</p>\n<p><span style=\"font-weight: 700\">Vilka enheter kan jag välja?</span></p>\n<p>Kg, lb och N.</p>\n<p><span style=\"font-weight: 700\">Kan jag räkna bort vikten på en sele?</span></p>\n<p>Ja, med tarafunktionen.</p>\n<p><span style=\"font-weight: 700\">Vad händer om lasten är för tung?</span></p>\n<p>Vågen ger en överlastvarning.</p>\n<p><span style=\"font-weight: 700\">Går kroken att ta loss?</span></p>\n<p>Ja, stålkroken är lösgörbar.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar vågen från flera håll, knapparna under displayen och en vägning av en gris i sele på en gård.</p>",
+   "seoTitel": "Digital kranvåg 500 kg med stålkrok | Fyndplats",
+   "seoBesk": "Digital hängvåg för laster upp till 500 kg med aluminiumhölje, stålkrok, tara, topphållning och överlastvarning. Visar kg, lb eller N.",
+   "media": [
+    {
+     "id": "b379ce_23d2d4248a734e98a815e776482b9db0~mv2.jpg",
+     "altText": "Orange digital kranvåg med schackel och krok liggande på vit bakgrund"
+    },
+    {
+     "id": "b379ce_3ec103ed38b04eabbf8b6739adb12b8d~mv2.jpg",
+     "altText": "En man väger en gris i sele med kranvågen som hänger i en lyftarm"
+    },
+    {
+     "id": "b379ce_54f1b926cd684505beac8b5b20492e0a~mv2.jpg",
+     "altText": "Kranvågen upphängd framifrån med tänd display och tre batterier bredvid"
+    },
+    {
+     "id": "b379ce_4722ae7a93bc44979010f9906bc5a758~mv2.jpg",
+     "altText": "Två händer håller vågen medan ett finger trycker på en knapp"
+    },
+    {
+     "id": "b379ce_07048640134f4dc8b278b975b6a8e647~mv2.jpg",
+     "altText": "Baksidan av kranvågen med typskylt, schackel och krok"
+    },
+    {
+     "id": "b379ce_990a6ea3b5744987aac7040e16b84433~mv2.jpg",
+     "altText": "Vågens kropp snett från sidan med fästena för schackel och krok"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Lyft & transport"
+   ],
+   "sku": "FP-kranvag-500kg-alu",
+   "variantId": "b6ef4c59-e91e-4fa0-ab7a-db9711b4924e",
+   "textHash": "1904d1af3ba49708",
+   "textTecken": 2592
+  },
+  {
+   "kort": "95315332",
+   "pid": "95315332-4d1f-4490-957b-8dcdf00bee58",
+   "namn": "Verkstadspress 20 ton med pneumatisk pump och H-ram",
+   "slug": "verkstadspress-20-ton-pneumatisk",
+   "html": "<p>Verkstadspress på 20 ton med H-ram, pneumatisk hjälppump och manometer. Arbetsbordet ställs i 9 höjdlägen från 65 till 1030 mm.</p>\n\n<h2>Tryckluft till hjälp</h2>\n<p>Anslut den pneumatiska pumpen till en tryckluftskompressor med snabbkopplingen och spara kraft vid tunga pressningar. På sidan sitter en pumpspak.</p>\n\n<h2>Nio höjdlägen</h2>\n<p>Bordet hålls av stift och ställs i 9 lägen mellan 65 och 1030 mm. Cylinderns slaglängd är 140 mm.</p>\n\n<h2>Stadig H-ram</h2>\n<p>Ramen är i förtjockat stål och basen har triangulära stag som gör att pressen står stadigt under arbetet.</p>\n\n<h2>Till verkstaden</h2>\n<p>Pressa i och ur bussningar, kulleder och knutkors, eller rikta, bocka och stansa metalldelar.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Kapacitet 20 ton</p></li>\n<li><p>Pneumatisk hjälppump</p></li>\n<li><p>9 höjdlägen för bordet</p></li>\n<li><p>H-ram i förtjockat stål</p></li>\n<li><p>Manometer överst på ramen</p></li>\n<li><p>Slaglängd 140 mm</p></li>\n<li><p>Snabbkoppling för tryckluft</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Kapacitet:</span> 20 ton</p></li>\n<li><p><span style=\"font-weight: 700\">Slaglängd:</span> 140 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Bordets höjd:</span> 65 till 1030 mm, 9 lägen</p></li>\n<li><p><span style=\"font-weight: 700\">Pumpens driftstryck:</span> 0,8 till 1,2 MPa</p></li>\n<li><p><span style=\"font-weight: 700\">Hydraulolja:</span> Nummer 15</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 86,35 kg med tillbehör</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 770 x 596 x 1770 mm</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Håll pressningen inom slaglängden på 140 mm, annars kan cylinderns tätningar skadas. Se till att stiften sitter helt i hålen och torka av kolven efter användning.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur stark är pressen?</span></p>\n<p>Den är byggd för 20 ton.</p>\n<p><span style=\"font-weight: 700\">Kan jag använda tryckluft?</span></p>\n<p>Ja, den pneumatiska pumpen ansluts till en kompressor.</p>\n<p><span style=\"font-weight: 700\">Hur många höjder har bordet?</span></p>\n<p>Det ställs i 9 lägen från 65 till 1030 mm.</p>\n<p><span style=\"font-weight: 700\">Hur lång är slaglängden?</span></p>\n<p>Den är 140 mm.</p>\n<p><span style=\"font-weight: 700\">Hur stor plats tar den?</span></p>\n<p>Pressen mäter 770 x 596 x 1770 mm.</p>\n<p><span style=\"font-weight: 700\">Hur tung är den?</span></p>\n<p>Nettovikten med alla tillbehör är 86,35 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar pressen framifrån och snett från sidan med manometer, pump, slangar och pressplatta på bordet.</p>",
+   "seoTitel": "Verkstadspress 20 ton med luftpump | Fyndplats",
+   "seoBesk": "Hydraulisk verkstadspress på 20 ton med H-ram, pneumatisk hjälppump, manometer och 9 höjdlägen för bordet från 65 till 1030 mm.",
+   "media": [
+    {
+     "id": "b379ce_1779f9d618074c52801133b96ef79fe2~mv2.jpg",
+     "altText": "Orange verkstadspress rakt framifrån med manometer, svart pressplatta och slang"
+    },
+    {
+     "id": "b379ce_9f20d342582341019e54348f3bf6e02a~mv2.jpg",
+     "altText": "Verkstadspressen snett från sidan med pneumatisk cylinder och pumpspak"
+    },
+    {
+     "id": "b379ce_4f9621cf54d84cd2aa6dc4be5468db3e~mv2.jpg",
+     "altText": "Verkstadspressen sedd snett uppifrån med pressplattan på bordet"
+    },
+    {
+     "id": "b379ce_26f3846ec4b84e779afdccca5c265622~mv2.jpg",
+     "altText": "Verkstadspressen framifrån med H-ram och hål för bordets stift"
+    },
+    {
+     "id": "b379ce_2556787e2ccb47989fe0c177b087002b~mv2.jpg",
+     "altText": "Verkstadspressen snett från höger med spak och slangar"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Verkstadsutrustning"
+   ],
+   "sku": "FP-verkstadspress-pneum-20",
+   "variantId": "f4e326ae-06ab-42b6-94d9-c4afd62b9f12",
+   "textHash": "be6d9a195831d33d",
+   "textTecken": 2664
+  },
+  {
+   "kort": "232e1eae",
+   "pid": "232e1eae-13a1-41c3-bb36-3e6a771aa528",
+   "namn": "Flaskdomkraft 4 ton med bärväska, lyfter 194 till 379 mm",
+   "slug": "hydraulisk-flaskdomkraft-4-ton",
+   "html": "<p>Hydraulisk flaskdomkraft på 4 ton med lyftområde från 194 till 379 mm, bärväska och långt handtag. Den klarar lyft lodrätt, i vinkel och vågrätt.</p>\n\n<h2>Från låg till hög</h2>\n<p>Domkraften börjar på 194 mm och når 379 mm. Skruven i toppen ger 60 mm extra höjd innan du börjar pumpa, och kolven lyfter 125 mm.</p>\n\n<h2>Sadel och bas</h2>\n<p>Lyftsadeln har en räfflad yta som ger grepp mot chassit, och den breddade basen står stadigt mot underlaget.</p>\n\n<h2>Ventil och cylinder</h2>\n<p>Cylindern är svetsad mot läckage och domkraften har en överbelastningsventil.</p>\n\n<h2>Till flera jobb</h2>\n<p>Den passar för däckbyten på personbilar, suvar och pickuper och för mindre lyft av utrustning.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Lyfter 4 ton</p></li>\n<li><p>Lyftområde 194 till 379 mm</p></li>\n<li><p>Bärväska och långt handtag medföljer</p></li>\n<li><p>Räfflad lyftsadel</p></li>\n<li><p>Justerbar skruv på 60 mm</p></li>\n<li><p>Överbelastningsventil</p></li>\n<li><p>Kan användas lodrätt, i vinkel och vågrätt</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Lastkapacitet:</span> 4 ton</p></li>\n<li><p><span style=\"font-weight: 700\">Lyftområde:</span> 194 till 379 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Lyftrörelse:</span> 125 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Justerbar skruv:</span> 60 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 102 x 100 x 194 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 3,2 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Ställ domkraften på ett plant och hårt underlag och säkra lasten med pallbockar innan du arbetar under den. Stäng ventilen före lyft och sänk långsamt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur mycket lyfter den?</span></p>\n<p>Den är byggd för 4 ton.</p>\n<p><span style=\"font-weight: 700\">Hur lågt börjar den?</span></p>\n<p>Vid 194 mm.</p>\n<p><span style=\"font-weight: 700\">Hur högt når den?</span></p>\n<p>Upp till 379 mm.</p>\n<p><span style=\"font-weight: 700\">Medföljer en väska?</span></p>\n<p>Ja, bärväska och långt handtag medföljer.</p>\n<p><span style=\"font-weight: 700\">Kan den användas liggande?</span></p>\n<p>Ja, den klarar lyft lodrätt, i vinkel och vågrätt.</p>\n<p><span style=\"font-weight: 700\">Hur mycket väger den?</span></p>\n<p>Nettovikten är 3,2 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar domkraften från flera håll, med kolven utdragen och tillsammans med väska och handtagsrör.</p>",
+   "seoTitel": "Flaskdomkraft 4 ton med bärväska | Fyndplats",
+   "seoBesk": "Hydraulisk flaskdomkraft på 4 ton med lyftområde 194 till 379 mm, justerbar skruv, överbelastningsventil, bärväska och långt handtag.",
+   "media": [
+    {
+     "id": "b379ce_88faf2bf6d4a48349c2024eb12509755~mv2.jpg",
+     "altText": "Orange flaskdomkraft med räfflad topp och pumpfäste på vit bakgrund"
+    },
+    {
+     "id": "b379ce_f8054cfedfb642068546b8f622320591~mv2.jpg",
+     "altText": "Flaskdomkraften med två handtagsrör, svart platta och märkt bärväska"
+    },
+    {
+     "id": "b379ce_aa6be08af0124d2983f27987ae568445~mv2.jpg",
+     "altText": "Flaskdomkraften från sidan med skruven uppskruvad"
+    },
+    {
+     "id": "b379ce_8b705769258444178919c52ecff80d55~mv2.jpg",
+     "altText": "Flaskdomkraften med kolv och skruv helt utdragna"
+    },
+    {
+     "id": "b379ce_fb102b4fc7e44a90908442ea735f7c92~mv2.jpg",
+     "altText": "Flaskdomkraften med kolven uppe sedd snett framifrån"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Domkrafter & billyftar"
+   ],
+   "sku": "FP-flaskdomkraft-4t-vaska",
+   "variantId": "6cb33854-9522-4843-80b5-e5c0faa0efae",
+   "textHash": "698d6d0eb898d49b",
+   "textTecken": 2493
+  },
+  {
+   "kort": "a00d7fea",
+   "pid": "a00d7fea-043f-4eb8-8ea0-a8f56fd56a99",
+   "namn": "Vikbar saxgrind i stål, 162 cm bred, med hänglås och hjul",
+   "slug": "vikbar-saxgrind-stal-hanglas",
+   "html": "<p>Vikbar saxgrind i svart stål som fälls ut till 162 cm och går ihop till 17 cm. Den har låsbara hjul, hänglås med nycklar och monteringsdetaljer.</p>\n\n<h2>Sikt och luft går igenom</h2>\n<p>Det öppna rutmönstret stänger passagen medan du fortfarande ser in och luften kan strömma fritt.</p>\n\n<h2>Svängbara hjul</h2>\n<p>Hjulen vrids 360 grader och kan låsas. Grinden rullar lätt åt sidan när du öppnar.</p>\n\n<h2>Lås med nyckel</h2>\n<p>Ett hänglås med nycklar medföljer till haspen, och skruvar och pluggar för montering finns i satsen.</p>\n\n<h2>Stål med svart lack</h2>\n<p>Grinden är i kraftigt stål med svart pulverlack. Den passar vid källare, garage, lager, butiker och entréer.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Fälls ut till 162 cm</p></li>\n<li><p>Går ihop till 17 cm</p></li>\n<li><p>Hänglås med nycklar medföljer</p></li>\n<li><p>Hjul som vrids 360 grader och låses</p></li>\n<li><p>Svart pulverlackerat stål</p></li>\n<li><p>Monteringsdetaljer medföljer</p></li>\n<li><p>Enkeldörr som viks åt sidan</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Bredd utfälld:</span> 162 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Höjd:</span> 131 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Bredd hopfälld:</span> 17 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Stål med svart pulverlack</p></li>\n<li><p><span style=\"font-weight: 700\">Hjul:</span> Svängbara 360 grader med lås</p></li>\n<li><p><span style=\"font-weight: 700\">Lås:</span> Hänglås med nycklar</p></li>\n<li><p><span style=\"font-weight: 700\">Typ:</span> Enkeldörr</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av stålet med en fuktig trasa och smörj hjul och leder lätt då och då. Kontrollera att skruvarna sitter fast.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur bred blir grinden?</span></p>\n<p>Den fälls ut till 162 cm.</p>\n<p><span style=\"font-weight: 700\">Hur hög är den?</span></p>\n<p>Höjden är 131 cm.</p>\n<p><span style=\"font-weight: 700\">Hur smal blir den hopfälld?</span></p>\n<p>Den går ihop till 17 cm.</p>\n<p><span style=\"font-weight: 700\">Går den att låsa?</span></p>\n<p>Ja, ett hänglås med nycklar medföljer.</p>\n<p><span style=\"font-weight: 700\">Har den hjul?</span></p>\n<p>Ja, svängbara hjul som går att låsa.</p>\n<p><span style=\"font-weight: 700\">Vad är grinden gjord av?</span></p>\n<p>Stål med svart pulverlack.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar grinden utfälld och hopfälld, lås och skruvar samt grinden vid en trappa till en ytterdörr.</p>",
+   "seoTitel": "Vikbar saxgrind med hänglås och hjul | Fyndplats",
+   "seoBesk": "Saxgrind i svart stål som fälls ut till 162 cm och går ihop till 17 cm. Svängbara hjul med lås, hänglås med nycklar och monteringsdetaljer.",
+   "media": [
+    {
+     "id": "b379ce_3635c0bdd9014d489c2fe95ff1e07165~mv2.jpg",
+     "altText": "Utfälld svart saxgrind intill hänglås, beslag, skruvar och pluggar"
+    },
+    {
+     "id": "b379ce_4c8a452c9bdf4cdebc1ac911bd3f3087~mv2.jpg",
+     "altText": "Saxgrinden monterad framför en trappa till en mörk ytterdörr"
+    },
+    {
+     "id": "b379ce_1458dce0bd46469182ef205a056ef912~mv2.jpg",
+     "altText": "Saxgrinden helt utfälld med rutmönster och hjul"
+    },
+    {
+     "id": "b379ce_2af627332a8846b189dbfa7178e07dad~mv2.jpg",
+     "altText": "Saxgrinden hopfälld till ett smalt paket på hjul"
+    },
+    {
+     "id": "b379ce_609f343b076047d382655f053edc0acf~mv2.jpg",
+     "altText": "Saxgrinden delvis utfälld rakt framifrån"
+    },
+    {
+     "id": "b379ce_07a434acd87a40bfbfa09e4a19994164~mv2.jpg",
+     "altText": "Saxgrinden utfälld sedd snett från sidan"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Dörrar & dörrbeslag"
+   ],
+   "sku": "FP-saxgrind-stal-hanglas",
+   "variantId": "46d2792b-d918-4a38-b30e-a3316843cb99",
+   "textHash": "d7de8dd5f8537383",
+   "textTecken": 2528
+  },
+  {
+   "kort": "27c3c7c5",
+   "pid": "27c3c7c5-7989-4578-968a-eb4f6ff64fff",
+   "namn": "Endoskop med ledad sond på 3,9 mm och skärm på 4,3 tum",
+   "slug": "endoskop-ledad-sond-skarm",
+   "html": "<p>Inspektionskamera med ledad sond på 3,9 mm som böjs åt två håll, skärm på 4,3 tum och minneskort på 32 GB. 6 lysdioder ger ljus i trånga utrymmen.</p>\n\n<h2>Styr spetsen</h2>\n<p>Med reglaget på handtaget vinklar du sonden åt två håll och kan titta runt hörn inne i rör och motorer.</p>\n\n<h2>Skärm och zoom</h2>\n<p>Skärmen är en IPS-panel på 4,3 tum och linsen ger bild i 1280 x 720. Du zoomar 1, 2, 4, 6 eller 8 gånger och kan vända bilden 180 grader.</p>\n\n<h2>Foto och video</h2>\n<p>Ta bilder och spela in video till det medföljande minneskortet på 32 GB. Menyn finns på flera språk och lysdioderna ställs i 3 nivåer.</p>\n\n<h2>Batteri och lins</h2>\n<p>Det uppladdningsbara batteriet på 2600 mAh räcker i 3 till 4 timmar. Linsen är vattentät med klass IP67.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Ledad sond som böjs åt två håll</p></li>\n<li><p>Sonddiameter 3,9 mm</p></li>\n<li><p>IPS-skärm på 4,3 tum</p></li>\n<li><p>Minneskort på 32 GB medföljer</p></li>\n<li><p>6 lysdioder i 3 ljusnivåer</p></li>\n<li><p>Lins med klass IP67</p></li>\n<li><p>Batteri på 2600 mAh</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Skärm:</span> 4,3 tum IPS</p></li>\n<li><p><span style=\"font-weight: 700\">Upplösning:</span> 1280 x 720</p></li>\n<li><p><span style=\"font-weight: 700\">Sonddiameter:</span> 3,9 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Kabellängd:</span> 1,5 meter</p></li>\n<li><p><span style=\"font-weight: 700\">Zoom:</span> 1, 2, 4, 6 och 8 gånger</p></li>\n<li><p><span style=\"font-weight: 700\">Batteri:</span> 2600 mAh, 3 till 4 timmar</p></li>\n<li><p><span style=\"font-weight: 700\">Vattentäthet:</span> IP67 för linsen</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 0,37 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka linsen och sonden rena efter användning och linda kabeln i en mjuk ring. Låt motorn svalna innan du för in sonden.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Kan jag styra spetsen?</span></p>\n<p>Ja, sonden böjs åt två håll.</p>\n<p><span style=\"font-weight: 700\">Hur tunn är sonden?</span></p>\n<p>Den är 3,9 mm.</p>\n<p><span style=\"font-weight: 700\">Hur lång är kabeln?</span></p>\n<p>Den är 1,5 meter.</p>\n<p><span style=\"font-weight: 700\">Kan jag spara bilder?</span></p>\n<p>Ja, på det medföljande kortet på 32 GB.</p>\n<p><span style=\"font-weight: 700\">Hur länge räcker batteriet?</span></p>\n<p>I 3 till 4 timmar.</p>\n<p><span style=\"font-weight: 700\">Tål linsen vatten?</span></p>\n<p>Ja, linsen har klass IP67.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar endoskopet från flera håll, sondens rörliga spets och en man som inspekterar en motor.</p>",
+   "seoTitel": "Endoskop med ledad sond och skärm | Fyndplats",
+   "seoBesk": "Inspektionskamera med ledad sond på 3,9 mm, IPS-skärm på 4,3 tum, lysdioder och minneskort på 32 GB för felsökning i trånga utrymmen.",
+   "media": [
+    {
+     "id": "b379ce_29a2432c08bf4f78846c38c62b6d6748~mv2.jpg",
+     "altText": "Endoskop med liten skärm, orange knappar och svart sondkabel"
+    },
+    {
+     "id": "b379ce_5ff3f07044924f37bbc23200e3c3584c~mv2.jpg",
+     "altText": "Man inspekterar en bilmotor med sonden och tittar på skärmen"
+    },
+    {
+     "id": "b379ce_ee0e594cbda946d3ba7a7fba0dad6903~mv2.jpg",
+     "altText": "Endoskopet visar en motordel på skärmen medan sondspetsen pekar åt olika håll"
+    },
+    {
+     "id": "b379ce_db172a3ccae2424cb190ab1e5790aa48~mv2.jpg",
+     "altText": "Endoskopets handtag och skärm liggande snett framifrån"
+    },
+    {
+     "id": "b379ce_56bb0c2d6bef4f4ea325c77559b2e64a~mv2.jpg",
+     "altText": "En hand håller endoskopet med skärmen uppåt"
+    },
+    {
+     "id": "b379ce_357e195a931c4a21bad1d01488c0d9f1~mv2.jpg",
+     "altText": "Närbild av skärmen, knapparna och sidoportarna"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Verktyg & Hemmafix"
+   ],
+   "sku": "FP-endoskop-ledad-3-9mm",
+   "variantId": "0a21eeb9-1c62-4594-b3da-741ef43ae137",
+   "textHash": "543e620a2396516e",
+   "textTecken": 2655
+  },
+  {
+   "kort": "f7e1f96a",
+   "pid": "f7e1f96a-28ea-4b97-9910-40523d2ca380",
+   "namn": "Teleskopstav 6,4 m för högtryckstvätt med munstycken och sele",
+   "slug": "teleskopstav-hogtryckstvatt-sele",
+   "html": "<p>Teleskopstav i aluminium för högtryckstvätt, 6,4 meter utdragen, med sprutpistol, munstycken, förlängningsrör och axelsele. Den klarar tryck upp till 275 bar.</p>\n\n<h2>Högt upp från marken</h2>\n<p>Fyra lås håller vald längd, så du kan spola hängrännor, väggar, pelare och fönster högt upp medan du står på marken.</p>\n\n<h2>Munstycken och rör</h2>\n<p>Med följer 7 sprutmunstycken: tre på 0 grader, ett vardera på 15, 25 och 40 grader och ett för skum. Du får också ett rör på 15 grader, ett på 90 grader, ett för hängrännan och en svängbar koppling.</p>\n\n<h2>Koppling</h2>\n<p>Snabbkopplingen på 3/8 tum och 2 adaptrar passar de flesta högtryckstvättar upp till 4000 psi, alltså 275 bar.</p>\n\n<h2>Sele som avlastar</h2>\n<p>Axelselen har breda, förtjockade remmar och ett bröstband, och längden går att justera.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>6,4 meter utdragen</p></li>\n<li><p>Fyra teleskoplås</p></li>\n<li><p>7 sprutmunstycken</p></li>\n<li><p>3 förlängningsrör</p></li>\n<li><p>Axelsele med bröstband</p></li>\n<li><p>Snabbkoppling på 3/8 tum och 2 adaptrar</p></li>\n<li><p>Lätt stav i aluminium</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Längd utdragen:</span> 6358 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Längd hopskjuten:</span> 1393 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Högsta tryck:</span> 4000 psi, 275 bar</p></li>\n<li><p><span style=\"font-weight: 700\">Koppling:</span> Snabbkoppling 3/8 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Munstycken:</span> 7 st</p></li>\n<li><p><span style=\"font-weight: 700\">Förlängningsrör:</span> 3 st</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Aluminium</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 5,47 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Stäng av tvätten och släpp ut trycket innan du byter munstycke eller rör. Håll strålen borta från människor, djur och elledningar.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur lång blir staven?</span></p>\n<p>Den är 6,4 meter utdragen och 1393 mm hopskjuten.</p>\n<p><span style=\"font-weight: 700\">Vilken högtryckstvätt passar?</span></p>\n<p>De flesta tvättar upp till 4000 psi, med kopplingen på 3/8 tum och adaptrarna.</p>\n<p><span style=\"font-weight: 700\">Vilka munstycken medföljer?</span></p>\n<p>Tre på 0 grader, ett vardera på 15, 25 och 40 grader och ett skummunstycke.</p>\n<p><span style=\"font-weight: 700\">Kan jag rengöra hängrännan?</span></p>\n<p>Ja, ett rör för hängrännor medföljer.</p>\n<p><span style=\"font-weight: 700\">Hur bärs staven?</span></p>\n<p>Med axelselen och bröstbandet.</p>\n<p><span style=\"font-weight: 700\">Hur mycket väger den?</span></p>\n<p>Nettovikten är 5,47 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar staven med sprutpistol och slang, tillbehören samlade och en man som spolar i en trädgård.</p>",
+   "seoTitel": "Teleskopstav för högtryckstvätt 6,4 m | Fyndplats",
+   "seoBesk": "Teleskopstav i aluminium för högtryckstvätt upp till 275 bar, 6,4 m utdragen med 7 munstycken, 3 förlängningsrör och axelsele.",
+   "media": [
+    {
+     "id": "b379ce_512e5fe064734636b088fce6c6dc64f6~mv2.jpg",
+     "altText": "Teleskopstav med sprutpistol, orange lås och hoprullad svart slang"
+    },
+    {
+     "id": "b379ce_6cc8e499faf94bd582f4d92847419f2e~mv2.jpg",
+     "altText": "Man i snickarbyxor spolar vatten med teleskopstaven på en gräsmatta"
+    },
+    {
+     "id": "b379ce_65ba477e849848088c63cbe04bb8162d~mv2.jpg",
+     "altText": "Staven med sele, färgade munstycken, böjda rör och mässingskopplingar"
+    },
+    {
+     "id": "b379ce_d7d2c4dfcb2245b094213c2788cc1cf9~mv2.jpg",
+     "altText": "Teleskopstaven diagonalt med pistolen nere till vänster"
+    },
+    {
+     "id": "b379ce_2fd4d012ea1f4e48bfdeccf923c3e58b~mv2.jpg",
+     "altText": "Teleskopstaven nästan upprätt med slangen i en stor ring"
+    },
+    {
+     "id": "b379ce_09a72c47f6f645339a3b59c701bd38b9~mv2.jpg",
+     "altText": "Teleskopstaven upprätt med orange lås överst och pistolen nederst"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Högtryckstvättar & rengöring"
+   ],
+   "sku": "FP-teleskopstav-hogtryck-sele",
+   "variantId": "cab3ca90-33ca-43da-8950-84d9e5dfb3a9",
+   "textHash": "2532ff96a72691f8",
+   "textTecken": 2866
+  },
+  {
+   "kort": "1c0c856c",
+   "pid": "1c0c856c-9b79-4e41-b69c-96fa786e68db",
+   "namn": "Metalldetektor för barn med LCD-skärm och justerbart skaft",
+   "slug": "metalldetektor-barn-lcd-skarm",
+   "html": "<p>Lätt metalldetektor för unga skattletare med LCD-skärm och skaft som ställs mellan 64 och 91 cm. Sökspolen har vattentäthet IP68.</p>\n\n<h2>För unga upptäckare</h2>\n<p>Skaftet justeras mellan 64 och 91 cm för att passa olika åldrar och minska belastningen på armen.</p>\n\n<h2>Skärm som syns</h2>\n<p>FSTN-skärmen går att läsa även i direkt solljus på stranden.</p>\n\n<h2>Sand, gräs och grus</h2>\n<p>Detektorn arbetar på 3 kHz och söker i sand, gräs och grus. Sökspolen klarar vått gräs, grunt vatten och regniga dagar.</p>\n\n<h2>Lätt att ta med</h2>\n<p>Skaftet skjuts ihop för förvaring och en spade för att gräva upp fynden medföljer.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>LCD-skärm som syns i solljus</p></li>\n<li><p>Skaft 64 till 91 cm</p></li>\n<li><p>Sökspole med klass IP68</p></li>\n<li><p>Driftfrekvens 3 kHz</p></li>\n<li><p>Spade medföljer</p></li>\n<li><p>Ljudsignal på 800 till 1000 Hz</p></li>\n<li><p>Skaft som skjuts ihop</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Skaftlängd:</span> 64 till 91 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Detekteringsdjup:</span> 101,6 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Driftfrekvens:</span> 3 kHz</p></li>\n<li><p><span style=\"font-weight: 700\">Vattentäthet:</span> IP68, endast sökspolen</p></li>\n<li><p><span style=\"font-weight: 700\">Ljud:</span> 800 till 1000 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Ström:</span> 9 V likström</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> ABS-plast</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Skölj och torka sökspolen efter sand och vatten men håll handtaget och skärmen torra. Ta ur batteriet om detektorn ska förvaras en längre tid.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vem är den gjord för?</span></p>\n<p>Unga skattletare. Skaftet ställs efter den som söker.</p>\n<p><span style=\"font-weight: 700\">Hur lång är den?</span></p>\n<p>Skaftet ställs mellan 64 och 91 cm.</p>\n<p><span style=\"font-weight: 700\">Kan den användas i vatten?</span></p>\n<p>Sökspolen har klass IP68, medan handtaget ska hållas torrt.</p>\n<p><span style=\"font-weight: 700\">Hur djupt känner den av?</span></p>\n<p>Detekteringsdjupet är 101,6 mm.</p>\n<p><span style=\"font-weight: 700\">Vilken ström använder den?</span></p>\n<p>Den går på 9 V likström.</p>\n<p><span style=\"font-weight: 700\">Medföljer en spade?</span></p>\n<p>Ja, en spade medföljer.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar detektorn från flera håll, skärmen och redskapen samt en person som söker vid vattnet.</p>",
+   "seoTitel": "Metalldetektor för barn med LCD-skärm | Fyndplats",
+   "seoBesk": "Lätt metalldetektor för unga skattletare med LCD-skärm, skaft från 64 till 91 cm, sökspole med klass IP68 och medföljande spade.",
+   "media": [
+    {
+     "id": "b379ce_d9eab03dcce24bf690519b4fbb18fb3e~mv2.jpg",
+     "altText": "Blå metalldetektor med rund sökspole och svart skaft på vit bakgrund"
+    },
+    {
+     "id": "b379ce_e05002b97ee148a4b6e8ef528c13b826~mv2.jpg",
+     "altText": "En person söker vid vattnet med den blå metalldetektorn"
+    },
+    {
+     "id": "b379ce_859f225e45624181a1dd90f789fe7f64~mv2.jpg",
+     "altText": "Sökspole och handtag i närbild med skärm, två handredskap och batterier"
+    },
+    {
+     "id": "b379ce_98cdeb7a31ea4984b65b23786f5c40e4~mv2.jpg",
+     "altText": "Metalldetektorn stående med spolen mot marken"
+    },
+    {
+     "id": "b379ce_9efe7902bef24c8d9b2ec3ed1336f6c6~mv2.jpg",
+     "altText": "Metalldetektorn liggande med handtagets skärm synlig"
+    },
+    {
+     "id": "b379ce_c423730e6b6447acbe86a5084a7e42e1~mv2.jpg",
+     "altText": "Närbild av sökspolen och handtaget med LCD-skärm"
+    }
+   ],
+   "kat": [
+    "Barn & Familj",
+    "Leksaker & Spel"
+   ],
+   "sku": "FP-metalldetektor-barn-lcd",
+   "variantId": "16fa9984-2ce0-410c-bbc1-680a6611819c",
+   "textHash": "917485d8b3d93d00",
+   "textTecken": 2554
+  }
+ ]
+}
