@@ -2649,6 +2649,26 @@ Produktflödet har bara fått HEAD: det hämtas ofta nog för att CDN:en ska
 behålla det. Det öppna `/feed/prisjakt.xml` hade också bara fått HEAD; det
 togs bort 2026-11-26 (se Prisjakt-avsnittet).
 
+## Google-flödet: policyvaror skickas inte (2026-11-07, 2026-12-22)
+
+Merchant Center avvisar den elektriska cigarettmaskinen (tobaksregeln, fyra
+varianter) och PCP-pumpen till luftgevär (vapendelar, två varianter). Så var det
+2026-11-07 och så var det 2026-12-22. En policyvara rättas inte med en bättre
+text eller bild, så den skickas inte alls (`lib/google-uteslutna.ts`). Nyckeln är
+produktens id, och sidorna ligger kvar i butiken. Flödena till PriceRunner,
+Prisjakt, Pinterest och GoWish byggs ur Google-flödet och tappar dem också. En ny
+policyvara läggs till i listan med ett skäl som börjar med regelns namn.
+
+En vara som Google avvisar av misstag hör INTE hemma i listan. 2026-12-22 gällde
+det personsökaren och eldkorgen (sprängämnen), jaktstolen (vapendelar) och
+tennisbollmaskinen (fordon). Där begär man en ny granskning i Merchant Center.
+
+☠️ **"Promotional overlay" på en variant rättas i Wix, inte i flödet.** Flödets
+huvudbild är variantens egen bild. Är den en måttritning med siffror avvisar
+Google varan. Lösningen är ett foto först i valets bilder. En regel i flödet som
+byter storlekens bild mot produktens huvudbild prövades 2026-11-07 och ströks:
+huvudbilden visade fel storlek på varor som har ett eget foto per storlek.
+
 ## Strukturerad data för Google Shopping (2026-10-22)
 
 Search Console (Säljaruppgifter) varnade på alla 657 objekt. Fyra rättningar,
