@@ -1,0 +1,105 @@
+{
+  "8842cdc3": {
+    "productId": "8842cdc3-8868-4a66-901e-eafe52cc5b06",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 5,
+    "attBesluta": []
+  },
+  "e752058f": {
+    "productId": "e752058f-bcce-4d34-8308-7c783901a232",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "993397f0": {
+    "productId": "993397f0-aad6-4e27-aed8-69136c74f717",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "434c4e78": {
+    "productId": "434c4e78-6034-4af9-81da-ddf0acbc1bb4",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "895ce224": {
+    "productId": "895ce224-2c47-4e87-9edb-acc4f40e9f6e",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1wxnqa1",
+        "betyg": 5,
+        "datum": "2026-07-26",
+        "foton": 0,
+        "text": "This is my second time I bought this item, and it´s been a success since the first time. I use it to keep my handmade apple pie at 60 degrees celsius and I´m selling and selling as fast as I can fill the unit. And good service, fast shipment and easy to get hold of staff if you need to ask about anything."
+      }
+    ]
+  },
+  "381fb4eb": {
+    "productId": "381fb4eb-0282-46a0-9d95-34449d659b1b",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-18eh8so",
+        "betyg": 5,
+        "datum": "2026-09-24",
+        "foton": 0,
+        "text": "Ya son cuatro artículos de la marca y me siento conforme con la compra bue a calidad y resistente,recomendado"
+      },
+      {
+        "id": "gen-1cra0c0",
+        "betyg": 4,
+        "datum": "2025-04-15",
+        "foton": 0,
+        "text": "Heavy duty works good. Only reason for four stars is because after a year I had my post twist at the bottom. I suspect it’s because of the low quality screws that come with product.."
+      }
+    ]
+  },
+  "2dc1ff22": {
+    "productId": "2dc1ff22-238b-4f44-8e67-2690b28b811a",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-o4qnfp",
+        "betyg": 5,
+        "datum": "2026-09-17",
+        "foton": 0,
+        "text": "Perfette per auto ribassate!"
+      }
+    ]
+  },
+  "488b8b30": {
+    "productId": "488b8b30-1820-4ee5-9fda-a6abe976ab64",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
