@@ -1,0 +1,97 @@
+{
+  "568d8b5e": {
+    "productId": "568d8b5e-5b72-44b3-8b4e-b01a652c0421",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "3d84c775": {
+    "productId": "3d84c775-b9c2-4eac-bf60-cfc5d0501b5b",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "1e2a6853": {
+    "productId": "1e2a6853-efa8-4416-83a5-c44d8975a8c7",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "2319bbe5": {
+    "productId": "2319bbe5-d50f-4686-b3ec-3de1460d6fb9",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-chmq33",
+        "betyg": 5,
+        "datum": "2026-11-28",
+        "foton": 0,
+        "text": "Vevor is my go-to for specialty automotive tools and equipment."
+      }
+    ]
+  },
+  "d29514a7": {
+    "productId": "d29514a7-11b9-407f-b9c7-afa1efaad339",
+    "synliga": 0,
+    "dolda": 7,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1792egw",
+        "betyg": 5,
+        "datum": "2026-10-23",
+        "foton": 0,
+        "text": "Packaging could be better. Box was broke and the first one i ordered was undeliverable due to damaged product. The product itself is awesome."
+      }
+    ]
+  },
+  "cc8abd99": {
+    "productId": "cc8abd99-fa35-45a6-ae21-e6a3789b864b",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": [
+      {
+        "id": "gen-yup30s",
+        "betyg": 4,
+        "datum": "2026-08-30",
+        "foton": 0,
+        "text": "these are the forks i purchased but i have no lockdown bolts for and you asked for origanal order can I get or even buy a pair of bolts"
+      }
+    ]
+  },
+  "d83d79fa": {
+    "productId": "d83d79fa-fa63-4b4e-8366-7e69b400221e",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1ba60tu",
+        "betyg": 4,
+        "datum": "2026-07-15",
+        "foton": 0,
+        "text": "honestly very good for the price first time i received it went out and tried had so much funn easy to setup and comfortable to use i recommend buying a ting in begween voat and tube so its more steady it took 1-2 weed to arrive a bit long but worth it deff recommending"
+      }
+    ]
+  }
+}
