@@ -1,0 +1,5 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+d9db046c 6,1 omräknat från 20 fot
+d9db046c 9,5 omräknat från 3/8 tum
+d9db046c 3220 omräknat från 7100 lbs
