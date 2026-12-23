@@ -10,16 +10,22 @@
 // naturvardsverket.se, "Butiks producentansvar för elutrustning" (läst
 // 2026-12-23). Därför står återvinningscentralen först.
 //
-// Ingen adress i texten: returadressen står bara i mejlen.
+// Texten säger inget om posten: kunden mejlar oss först, och då bestäms när och
+// var. Ingen adress i texten: returadressen står bara i mejlen.
+//
+// Omskriven 2026-12-23: Leonard förstod inte den första versionen, och då gör
+// kunden det inte heller.
 
 export const ELAVFALL_RUBRIK = "Gamla elprodukter";
 
-export const ELAVFALL_FRAGA = "Var lämnar jag min gamla elprodukt?";
+export const ELAVFALL_FRAGA = "Jag har köpt en ny elprodukt. Var lämnar jag den gamla?";
 
-export const ELAVFALL_TEXT =
-  "När du köper en ny elprodukt av oss får du lämna en gammal av samma slag gratis. Enklast är att lämna den på kommunens återvinningscentral. Skicka den inte med posten.";
+const LAMNA = "Lämna den gratis på kommunens återvinningscentral.";
+
+export const ELAVFALL_TEXT = `Har du köpt en ny elprodukt av oss och vill bli av med den gamla? ${LAMNA}`;
 
 export const ELAVFALL_MEJL =
-  "Vill du hellre lämna den till oss? Mejla info@fyndplats.com, så bestämmer vi tid och plats.";
+  "Du kan också lämna den gratis till oss, om den är av samma slag som den nya. Mejla info@fyndplats.com först, så kommer vi överens om när och var.";
 
-export const ELAVFALL_SVAR = `${ELAVFALL_TEXT} ${ELAVFALL_MEJL}`;
+// Frågan i vanliga frågor säger redan att kunden har köpt en ny.
+export const ELAVFALL_SVAR = `${LAMNA} ${ELAVFALL_MEJL}`;

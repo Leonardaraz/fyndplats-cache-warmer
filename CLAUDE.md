@@ -10404,7 +10404,7 @@ Prov: `lib/smafel-2026-12-23.test.ts`, `lib/takt.test.ts`,
   vanliga frågor. Förordningen (2022:1276) 70 och 74 §§: den som säljer en ny
   elprodukt tar gratis emot en gammal av samma slag och berättar om det.
   Naturvårdsverket säger att elavfall inte ska skickas med post, så kommunens
-  återvinningscentral står först.
+  återvinningscentral står först och kunden mejlar oss innan den lämnar något.
 
 **Väntar:** företagsvillkorens domstol (punkt 11) ändras först när butiken
 flyttar till aktiebolaget, i en ny version av villkoren.

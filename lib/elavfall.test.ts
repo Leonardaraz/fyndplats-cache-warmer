@@ -9,24 +9,26 @@ import { ELAVFALL_FRAGA, ELAVFALL_MEJL, ELAVFALL_RUBRIK, ELAVFALL_SVAR, ELAVFALL
 const las = (vag: string) => readFileSync(new URL(`../${vag}`, import.meta.url), "utf8");
 
 describe("Gamla elprodukter", () => {
-  it("säger att kunden får lämna en gammal av samma slag gratis vid köp av en ny", () => {
-    assert.match(ELAVFALL_TEXT, /köper en ny elprodukt av oss får du lämna en gammal av samma slag gratis/);
+  it("säger att kunden får lämna en gammal av samma slag gratis till oss", () => {
+    assert.match(ELAVFALL_MEJL, /lämna den gratis till oss, om den är av samma slag som den nya/);
   });
 
-  it("skickar kunden till återvinningscentralen, aldrig till posten", () => {
-    assert.match(ELAVFALL_TEXT, /inte med posten/);
-    assert.match(ELAVFALL_TEXT, /kommunens återvinningscentral/);
+  it("nämner kommunens återvinningscentral först, och ber aldrig kunden att posta varan", () => {
+    assert.match(ELAVFALL_TEXT, /^Har du köpt en ny elprodukt av oss och vill bli av med den gamla\?/);
+    assert.ok(ELAVFALL_TEXT.endsWith("Lämna den gratis på kommunens återvinningscentral."));
+    assert.doesNotMatch(ELAVFALL_SVAR, /skicka|post/i);
   });
 
-  it("säger hur kunden lämnar den till oss, utan att skriva ut någon adress", () => {
-    assert.match(ELAVFALL_MEJL, /lämna den till oss/);
-    assert.match(ELAVFALL_MEJL, /info@fyndplats\.com/);
+  it("ber kunden mejla först, utan att skriva ut någon adress", () => {
+    assert.match(ELAVFALL_MEJL, /Mejla info@fyndplats\.com först, så kommer vi överens om när och var\./);
     assert.doesNotMatch(ELAVFALL_SVAR, /\b\d{3} ?\d{2}\b|gatan|vägen/);
   });
 
-  it("svaret i vanliga frågor är samma text som på retursidan", () => {
-    assert.equal(ELAVFALL_SVAR, `${ELAVFALL_TEXT} ${ELAVFALL_MEJL}`);
-    assert.ok(ELAVFALL_FRAGA.endsWith("?"));
+  it("svaret i vanliga frågor börjar med svaret, inte med en ny fråga", () => {
+    assert.equal(ELAVFALL_FRAGA, "Jag har köpt en ny elprodukt. Var lämnar jag den gamla?");
+    assert.ok(ELAVFALL_SVAR.startsWith("Lämna den gratis på kommunens återvinningscentral."));
+    assert.ok(ELAVFALL_SVAR.endsWith(ELAVFALL_MEJL));
+    assert.doesNotMatch(ELAVFALL_SVAR, /\?/);
     assert.ok(ELAVFALL_RUBRIK.length > 0);
   });
 
