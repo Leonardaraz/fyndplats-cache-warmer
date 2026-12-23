@@ -1,0 +1,6 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+e968cd8f 3 tre ringar syns på bilderna
+b9cb4d1d 71 28 tum omräknat
+b9cb4d1d 48 19 tum omräknat
+b9cb4d1d 95 37,5 tum omräknat
