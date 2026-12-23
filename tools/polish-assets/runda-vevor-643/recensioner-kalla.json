@@ -1,0 +1,127 @@
+{
+  "eb392a04": {
+    "productId": "eb392a04-1646-403f-8de8-095ee45fed54",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "69d99984": {
+    "productId": "69d99984-3934-43f0-948d-695c6a3ef79e",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "ba508a78": {
+    "productId": "ba508a78-d12c-41c7-a5db-7af872438e66",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "e15dc1fd": {
+    "productId": "e15dc1fd-d980-4517-bf5e-1262bb9ebe6b",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1rfancp",
+        "betyg": 4,
+        "datum": "2026-10-18",
+        "foton": 0,
+        "text": "Bon produit, semble solide. Je le pensais réglable en hauteur ce n'est pas le cas, du coup il est inutile pour l'utilisation prévue"
+      }
+    ]
+  },
+  "4b99b289": {
+    "productId": "4b99b289-2cf6-479b-9dae-8eb3ba10e89b",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-sptqlf",
+        "betyg": 5,
+        "datum": "2026-09-02",
+        "foton": 0,
+        "text": "Porte bien protégé pour l'envoi nickel rien à dire"
+      }
+    ]
+  },
+  "6d54e6e3": {
+    "productId": "6d54e6e3-9de6-4a4f-a6a0-ce481542a978",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-zzos7g",
+        "betyg": 5,
+        "datum": "2026-08-07",
+        "foton": 0,
+        "text": "Diese mobile Ballettstange ist schnell montiert. Schrauben, Imbissschlüssel und U-Scheiben sind übersichtlich verschweißt und einfach zu entnehmen. Die Stange ist Metall in Holzoptik. Montiert ist sie sehr stabil und trotzdem ein Leichtgewicht. Allerdings sollte man nach einer Weile der Nutzung die Schrauben nochmals nachziehen."
+      },
+      {
+        "id": "gen-1sijffk",
+        "betyg": 5,
+        "datum": "2026-07-22",
+        "foton": 0,
+        "text": "Arrivato nei tempi previsti, imballaggio molto accurato, oggetto come da descrizione. Montaggio facile e materiali buoni."
+      },
+      {
+        "id": "gen-biflpz",
+        "betyg": 4,
+        "datum": "2026-04-28",
+        "foton": 0,
+        "text": "Het is een goede stevige ballet barre! Ook met de instelbare hoogte is het goed om ballet oefeningen te kunnen doen (ikzelf ben 1.60m). Het was makkelijk om elkaar te zetten. Het enige minpunt is dat het gedeelte waar je je aan vasthoudt tijdens een balletsessie niet van hout is, maar van dezelfde metaalsoort als de rest van de barre. Dat kan onprettig aanvoelen aan je handen. Echter is de prijs van deze barre zo scherp dat hier niet over geklaagd mag worden!"
+      }
+    ]
+  },
+  "d2201d3d": {
+    "productId": "d2201d3d-e239-4779-9a03-8d1759e2bac2",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "6897f0c5": {
+    "productId": "6897f0c5-d8e1-42d3-a879-fab3b768bfe5",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-kaxxi2",
+        "betyg": 5,
+        "datum": "2026-10-12",
+        "foton": 0,
+        "text": "Impeccable. Monté en parallèle, ça fonctionne nickel pour l'eau de pluie."
+      },
+      {
+        "id": "gen-da6em9",
+        "betyg": 4,
+        "datum": "2026-10-06",
+        "foton": 0,
+        "text": "Was ich nicht gut finde ist der einlass stopfen mit verschraubung keine norm größe ist,finde da kein schlauchflansch der auf die öffnung passt. Es könnte noch in der mitte weitere schlaufen vorhanden sein. Nutze diesen sack um überschüssiges regenwasser aufzufangen. Er erfüllt meine erwartung."
+      }
+    ]
+  }
+}
