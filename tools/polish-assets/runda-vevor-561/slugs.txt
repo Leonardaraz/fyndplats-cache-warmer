@@ -1,7 +1,7 @@
 d5904a04 provtryckningspump-60-bar-dubbelventil
 016cef34 kvarnpump-toalett-500w-fyra-inlopp
 7bb22bae kabelramp-tva-kanaler-100x75-mm
-ff7b0614 laddkabel-typ-2-11-kw-5-m
+ff7b0614 laddkabel-typ-2-till-typ-2-11-kw-5-m
 a8f4601a drankbar-avloppspump-550w-gjutjarn
 796c8b38 grindoppnare-skjutgrind-600-kg
 c82c36ec multitrimmer-bensin-33-cc-hacksax
