@@ -1,0 +1,5 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+587fb898 5000 varvtalet tryckt på klingan
+6e474b38 2 2 spännen med lås synliga på bilden
+c5bff8b6 2 2 kombinationslås synliga på bilden
