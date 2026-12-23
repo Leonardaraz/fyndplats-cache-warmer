@@ -1,0 +1,5 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+e968cd8f 2 två stativ i setet med två
+e968cd8f 3 tre ringar och tre klämmor räknade på bilden
+6bed6009 6 sex storlekar av kulstänger enligt källan
