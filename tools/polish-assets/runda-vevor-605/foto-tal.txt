@@ -1,0 +1,6 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+c37dd4e8 1,5 volymen på etiketten på produktfotot
+7829b666 275 omräknat från 4000 PSI
+7829b666 508 20 tum omräknat till mm
+0f79ebab 0,75 ledararean i specifikationen
