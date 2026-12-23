@@ -82,10 +82,10 @@
   {
    "kort": "27f971e7",
    "pid": "27f971e7-f972-477b-9af3-c1ad8e48b1fa",
-   "namn": "Elmotor 2,2 kW enfas, 2800 varv/min med 24 mm kilaxel",
-   "slug": "elmotor-22-kw-enfas-2800-varv",
+   "namn": "Elmotor 2,2 kW enfas, ram 90L B3, 2800 varv/min och 24 mm axel",
+   "slug": "elmotor-22-kw-enfas-90l-b3",
    "html": "<p>Enfasmotor på 2,2 kW för 220 till 240 V och 50 Hz, 2800 varv/min och 24 mm kilaxel. Passar till kompressorer, jordbruksmaskiner och annan utrustning.</p>\n\n<h2>Kraft till maskinen</h2>\n<p>Motorn ger 2,2 kW (3 hk) vid 2800 varv/min och drar 13,8 A vid full belastning.</p>\n\n<h2>Byggstorlek 90L, B3</h2>\n<p>Fotmonterad B3-ram i storlek 90L. Axeln är 24 mm i diameter och 50 mm lång med 8 mm kilspår.</p>\n\n<h2>Båda rotationsriktningarna</h2>\n<p>Motorn kan kopplas för rotation medurs eller moturs.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>2,2 kW, 3 hk</p></li>\n<li><p>2800 varv/min</p></li>\n<li><p>220 till 240 V, 50 Hz</p></li>\n<li><p>Kilaxel 24 x 50 mm</p></li>\n<li><p>Ramstorlek 90L, B3</p></li>\n<li><p>Rotation medurs eller moturs</p></li>\n<li><p>Nettovikt 15,6 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 2,2 kW (3 hk)</p></li>\n<li><p><span style=\"font-weight: 700\">Varvtal:</span> 2800 varv/min</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 220 till 240 V, 50 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Ström:</span> 13,8 A</p></li>\n<li><p><span style=\"font-weight: 700\">Ramstorlek:</span> 90L, B3</p></li>\n<li><p><span style=\"font-weight: 700\">Axel:</span> 24 mm, längd 50 mm, kilspår 8 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 355 x 175 x 240 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 15,6 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Bryt strömmen före service. Håll kylflänsar och fläktkåpa fria från damm så att motorn får luft.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken ström drar den?</span></p>\n<p>13,8 A vid full belastning, så välj säkring efter det.</p>\n<p><span style=\"font-weight: 700\">Vilken axel har den?</span></p>\n<p>24 mm kilaxel med 8 mm kilspår och 50 mm längd.</p>\n<p><span style=\"font-weight: 700\">Kan jag byta rotationsriktning?</span></p>\n<p>Ja, medurs eller moturs.</p>\n<p><span style=\"font-weight: 700\">Vad används den till?</span></p>\n<p>Till exempel kompressorer och jordbruksmaskiner.</p>\n<p><span style=\"font-weight: 700\">Hur stor är den?</span></p>\n<p>Den mäter 355 x 175 x 240 mm.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>15,6 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Motorn snett framifrån, från sidan och uppifrån med kopplingslådan.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Elanslutningen ska göras av en behörig elektriker.</li>\n<li>Sätt skydd över roterande axel och remmar.</li>\n<li>Bryt strömmen innan du öppnar kopplingslådan.</li>\n</ul>",
-   "seoTitel": "Elmotor 2,2 kW enfas 2800 varv/min | Fyndplats",
+   "seoTitel": "Elmotor 2,2 kW enfas 90L B3 med fot | Fyndplats",
    "seoBesk": "Enfasmotor på 2,2 kW (3 hk) för 220 till 240 V, 2800 varv/min och 24 mm kilaxel. B3-ram 90L, rotation medurs eller moturs.",
    "media": [
     {
@@ -105,7 +105,7 @@
     "Verktyg & Maskiner",
     "Verkstadsmaskiner"
    ],
-   "sku": "FP-elmotor-enfas-2800-varv",
+   "sku": "FP-elmotor-enfas-90l-b3",
    "variantId": "52bbc3e5-8d48-4d5d-aac4-2262a186e48b",
    "textHash": "5717bccc88651716",
    "textTecken": 2580
