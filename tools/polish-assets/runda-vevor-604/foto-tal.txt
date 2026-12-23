@@ -1,0 +1,5 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+5fd6c3b1 6 antal slipskivor på produktfotot
+ffa61eba 8 antal stänger på produktfotot
+0967d20f 2 antal filter på produktfotot
