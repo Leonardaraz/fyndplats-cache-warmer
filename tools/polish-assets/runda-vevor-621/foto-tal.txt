@@ -1,0 +1,11 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+ce46cbe2 76 762 mm omräknat
+ce46cbe2 210 2100 mm omräknat
+ef69022d 184 1840 mm omräknat
+ef69022d 275 2750 mm omräknat
+ef69022d 175 1750 mm omräknat
+ef69022d 31,75 317,5 mm omräknat
+3dcc4bcf 34 337 mm avrundat
+416a7df0 311 3110 mm omräknat
+416a7df0 180 1805 mm avrundat
