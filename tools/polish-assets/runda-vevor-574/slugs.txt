@@ -2,7 +2,7 @@
 ce14df40 skrivbordsstativ-4-ben-2-motorer
 38cdab07 manuell-sockerrorspress-rostfri
 c54f3599 sidomarkis-bil-3-x-2-1-m
-86a6b7f2 forlangningskabel-elbil-typ-2-7-m
+86a6b7f2 laddkabel-elbil-typ-2-16a-7-m
 dfa706b6 elektrisk-batmotor-24v-86-lbs
 f091f60e inspektionskamera-3-linser-5-m
 169c4bb2 luftdomkraft-trippelbalg-2800-kg
