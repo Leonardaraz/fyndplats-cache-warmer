@@ -1,0 +1,8 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+ca187ead 23 9 tum omräknat till centimeter
+ca187ead 2,2 5000 pund omräknat nedåt till ton
+ca187ead 24 0,945 tum omräknat till millimeter
+e4f32c44 7 sju hål räknade på bilden
+e4f32c44 18 märkning på bladet i bilden
+6675be52 30 3048 cm omräknat till meter
