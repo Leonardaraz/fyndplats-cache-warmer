@@ -1,0 +1,162 @@
+{
+  "d62e65c7": {
+    "productId": "d62e65c7-839e-452a-8f74-824ca4f30a4e",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "1179e21a": {
+    "productId": "1179e21a-00e7-4dce-9a37-b8012b5b091a",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1x93gka",
+        "betyg": 5,
+        "datum": "2026-03-15",
+        "foton": 0,
+        "text": "Quick shipping great price super large for big living rooms. Color was perfect and quality was good."
+      },
+      {
+        "id": "gen-1xdh2i3",
+        "betyg": 5,
+        "datum": "2025-12-18",
+        "foton": 0,
+        "text": "This huge rectangular rug is silky soft, visually appealing and perfect for living rooms – highly recommended!"
+      },
+      {
+        "id": "gen-5epiwn",
+        "betyg": 4,
+        "datum": "2026-03-05",
+        "foton": 0,
+        "text": "Rug has high shag and almost an underlayment feel because of the cushion. Makes the feel extra nice"
+      }
+    ]
+  },
+  "77b2d1b6": {
+    "productId": "77b2d1b6-616b-406a-a1e9-3c69f29fe4a6",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1rmwkbh",
+        "betyg": 5,
+        "datum": "2026-10-28",
+        "foton": 1,
+        "text": "This little guy does its job very well. I'm super happy that it even has a 'reverse charging' option to charge my car's battery should it ever need it. I'm just happy that my lithium batteries will always be charged when I'm driving around."
+      },
+      {
+        "id": "gen-1ksonbh",
+        "betyg": 5,
+        "datum": "2026-08-14",
+        "foton": 0,
+        "text": "Honestly did not expect much at this price. The cable reaches the car without any strain. Just what I was after."
+      },
+      {
+        "id": "gen-1x907fe",
+        "betyg": 4,
+        "datum": "2026-09-29",
+        "foton": 1,
+        "text": "I bought this DC-DC charger about a month ago. It seems to be good value for the price. I need to charge my LiFePo battery while car camping. Foldable solar panel did not do the trick, I need faster charging. I was specifically looking for 30A MPPT as my battery peak input is 30A. Now I am getting between 20-30A from car and cca 15A from 350W solar panels (measured at non optimal conditions). Charger seems to be working well, although I see some drawbacks. 1) there seems to be no recognition of car running. No ACC wire, no voltage detection. I did tests on external battery and charger was still consuming 20A at 11V source voltage. I added external voltage sensor which turns input on only when alternator running. 2) Solar seems to be preffered over DC in all cases, it means if there is any voltage at all from solar, it runs solar. Result may be that you are getting 0,5A from solar instead of 30A from car battery. I do not care too much as solar is intended mainly when stationary and it will be physically unplugged while driving. Overall reasonable functionality for good price."
+      }
+    ]
+  },
+  "ec47c5bd": {
+    "productId": "ec47c5bd-9e28-44f7-968e-821631715f29",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1t14d73",
+        "betyg": 4,
+        "datum": "2026-10-24",
+        "foton": 0,
+        "text": "Buon prodotto per esposizione. Non sopporta troppo peso sui vassoni mensole ma fa il suo lavoro"
+      },
+      {
+        "id": "gen-1goo8oq",
+        "betyg": 3,
+        "datum": "2026-08-31",
+        "foton": 0,
+        "text": "The big one is that the trays are a little to short to fit into the side rails that hold them up. If you slide the tray in and it's flush up against the left side, the right side will just fall off. So you can angle it so it hangs on, but it's janky. I'm gonna look for some kind of plastic strip to glue to it and see if I can fix it. The other is that after the first use, the center magnet that holds the doors closed fell off. It's just slightly sticky now- easy fix, but there's no reason it shouldn't have been permanently glue from the start."
+      },
+      {
+        "id": "gen-k6wwdv",
+        "betyg": 3,
+        "datum": "2026-05-18",
+        "foton": 0,
+        "text": "I love the looks overall, but I cannot keep the bugs out because of the cracks in the front and back edges."
+      }
+    ]
+  },
+  "19a1ae48": {
+    "productId": "19a1ae48-7dce-4824-a35d-6be4ee835915",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-d4dv8c",
+        "betyg": 5,
+        "datum": "2026-10-30",
+        "foton": 1,
+        "text": "Le montage est un peu chiant et répétitif, mais le rendu final est beau. Cette étagère est très utile car je ne savais plus où ranger tous mes sacs! 👌🏻"
+      },
+      {
+        "id": "gen-io2xxg",
+        "betyg": 5,
+        "datum": "2026-07-31",
+        "foton": 0,
+        "text": "Informatievoorziening perfect. Afspraken worden correct nagekomen. Ook door de bezorger."
+      },
+      {
+        "id": "gen-15g0709",
+        "betyg": 5,
+        "datum": "2026-03-02",
+        "foton": 0,
+        "text": "Parfait facile à monter un peu bancale mais très pratique, j’adore je recommande fortement Assez grand mais top"
+      }
+    ]
+  },
+  "eb4ff4fb": {
+    "productId": "eb4ff4fb-6bf1-4034-a065-743d6829518c",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "5f68d1ca": {
+    "productId": "5f68d1ca-ac92-4a74-9d28-b65ec07970b5",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "2315a885": {
+    "productId": "2315a885-4715-4e8e-a616-9cce614e0cff",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
