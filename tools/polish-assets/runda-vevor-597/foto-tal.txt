@@ -1,0 +1,5 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+bc43c4ae 220 märkskylten på foto 1: AC220-240V
+bc43c4ae 240 märkskylten på foto 1: AC220-240V
+bc43c4ae 50 märkskylten på foto 1: 50Hz
