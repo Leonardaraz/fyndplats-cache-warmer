@@ -1,0 +1,11 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+38e3800d 120 stämplat på tanken
+38e3800d 38 10 gallon per minut i källan omräknat till liter
+38e3800d 4 13 fot slang i källan omräknat till meter
+92b9fb3d 1,75 5 procent av 35 kN
+92b9fb3d 15 märkt på trissan i bilden
+37c07273 183 1830 mm i källan omräknat till cm
+37c07273 195 1950 mm i källan omräknat till cm
+37c07273 7,5 7,50 kg i källan
+b4e50c87 2 två nycklar i källan
