@@ -1,0 +1,8 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+ba071d3a 35,6 skyffelbladet 355,6 mm i cm
+ba071d3a 132 längden 1320,8 mm i cm
+8e53259a 20,7 300 PSI i bar
+8e53259a 15 slangen 15,24 m avrundat
+070af8ca 8 antal tum-storlekar
+070af8ca 10 antal metriska storlekar
