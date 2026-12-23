@@ -1,0 +1,15 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+c0e44ca4 38 38,0 kg i källan
+cc8f7053 76,2 76 200 mm
+cc8f7053 20,7 omräknat från 300 PSI
+cc8f7053 62 omräknat från 900 PSI
+9da97470 35,5 omräknat från 355,6 mm
+9da97470 40,6 omräknat från 406,4 mm
+9da97470 45,7 omräknat från 457,2 mm
+9da97470 9,5 omräknat från 3/8 tum
+c0e44ca4 4,27 omräknat från 14 fot
+c0e44ca4 4,57 omräknat från 15 fot
+c0e44ca4 4,88 omräknat från 16 fot
+d33c4475 22,7 omräknat från 50 lb
+d33c4475 13,6 omräknat från 30 lb
