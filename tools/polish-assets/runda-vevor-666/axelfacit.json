@@ -1,0 +1,36 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "04e01dce": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "0c485526": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "11674032": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "1b41643f": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "5feb8c4e": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "71ee0ccc": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "97268d0d": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "ace82bb5": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Vattenflödeshastighet : 3-4 GPM / 11,4-15,1 L / min"
+ }
+}
