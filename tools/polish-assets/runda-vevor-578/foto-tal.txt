@@ -1,0 +1,6 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+f47c1e9f 10 150 PSI omräknat till bar
+f47c1e9f 13,8 källan skriver 13.8 med punkt
+f571f8d8 80 etikett: 80 g papper
+f571f8d8 2 etikett: 2 PVC-omslag per stansning
