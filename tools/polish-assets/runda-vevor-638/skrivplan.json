@@ -1,0 +1,317 @@
+{
+ "runda": "runda-vevor-638",
+ "produkter": [
+  {
+   "kort": "6e7904d1",
+   "pid": "6e7904d1-f2a4-4bc9-9e7e-4694c0e409fd",
+   "namn": "Kanalfläkt 101,6 mm med kolfilter och appstyrning",
+   "slug": "kanalflakt-kolfilter-101-6-mm",
+   "html": "<p>En komplett fläktsats för odlingstält och små utrymmen, med kolfilter, 10 hastigheter och styrning i mobilen.</p>\n\n<h2>Frisk luft i odlingstältet</h2>\n<p>Fläkten flyttar 349 kubikmeter luft i timmen och drar ut varm och fuktig luft ur små utrymmen.</p>\n\n<h2>Styr från mobilen</h2>\n<p>Styrenheten och appen ger 10 hastigheter, 4 automatiska lägen och timer, och visar temperatur och luftfuktighet.</p>\n\n<h2>Allt för uppsättningen</h2>\n<p>Du får kolfilter, 2,4 meter aluminiumkanal, 2 klämmor, 2 upphängningsremmar och manual.</p>\n\n<h2>Stående eller hängande</h2>\n<p>Fästet under fläkten skruvas på väggen och remmarna gör att den kan hängas upp.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Anslutning 101,6 mm</p></li>\n<li><p>349 kubikmeter luft i timmen</p></li>\n<li><p>10 hastigheter</p></li>\n<li><p>App och PWM-styrenhet</p></li>\n<li><p>4 automatiska lägen</p></li>\n<li><p>2,4 meter aluminiumkanal</p></li>\n<li><p>Kolfilter medföljer</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Anslutning:</span> 101,6 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Luftflöde:</span> 349 kubikmeter i timmen</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 25 W</p></li>\n<li><p><span style=\"font-weight: 700\">Lufttryck:</span> 350 Pa</p></li>\n<li><p><span style=\"font-weight: 700\">Varvtal:</span> 3000 varv/min</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 30,5 x 21 x 18,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 4,5 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 110 till 240 V</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Dra ur kontakten före rengöring. Torka av huset med en torr trasa och byt kolfiltret när lukten börjar komma igenom.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken anslutning har fläkten?</span></p>\n<p>101,6 mm.</p>\n<p><span style=\"font-weight: 700\">Hur mycket luft flyttar den?</span></p>\n<p>349 kubikmeter i timmen.</p>\n<p><span style=\"font-weight: 700\">Kan den styras i mobilen?</span></p>\n<p>Ja, med appen och med styrenheten som följer med.</p>\n<p><span style=\"font-weight: 700\">Hur många hastigheter finns?</span></p>\n<p>10 hastigheter.</p>\n<p><span style=\"font-weight: 700\">Vad följer med?</span></p>\n<p>Fläkt, kolfilter, styrenhet, aluminiumkanal, klämmor, remmar och manual.</p>\n<p><span style=\"font-weight: 700\">Var passar den?</span></p>\n<p>I odlingstält, källare och rum med elektronik.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Fläkten från olika håll, satsen med tillbehör och en upphängd fläkt.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Dra ur kontakten före montering och rengöring.</li>\n<li>Håll fläkten torr och borta från vätska.</li>\n</ul>",
+   "seoTitel": "Kanalfläkt 101,6 mm med kolfilter | Fyndplats",
+   "seoBesk": "Fläktsats med kolfilter, 2,4 meter kanal, 10 hastigheter och app för odlingstält och små rum. Flyttar 349 kubikmeter luft i timmen.",
+   "media": [
+    {
+     "id": "b379ce_bc1a45228ffa484ca3a7f182448f6d73~mv2.jpg",
+     "altText": "Kanalfläkt med kolfilter, kanal och tillbehör upplagda"
+    },
+    {
+     "id": "b379ce_87f7abc12cbe400a93e74a016a6a5f9e~mv2.jpg",
+     "altText": "Fläkten hängande i taket med kanal och filter i en källare"
+    },
+    {
+     "id": "b379ce_1218cabdda3c4899a31ca8f03020bb89~mv2.jpg",
+     "altText": "Svart fläkt med orange ringar snett framifrån"
+    },
+    {
+     "id": "b379ce_a9617edbb9844d83aa3812005ec23c82~mv2.jpg",
+     "altText": "Fläkten sedd från sidan med kabeln"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Värme, ventilation & AC"
+   ],
+   "sku": "FP-kanalflakt-kolfilter-101",
+   "variantId": "35fe931f-7af0-415a-a4ff-cfe227845ece",
+   "textHash": "453d219a595b7b48",
+   "textTecken": 2701
+  },
+  {
+   "kort": "530dc190",
+   "pid": "530dc190-011f-4114-b242-2f07bef2bffb",
+   "namn": "Hydraulisk styrning för båt 150 hk med pump, cylinder och slangar",
+   "slug": "hydraulisk-batstyrning-150hk",
+   "html": "<p>Ett komplett hydrauliskt styrsystem för utombordare upp till 150 hk, med styrpump, låscylinder och slangar för en båt med en styrplats och en motor.</p>\n\n<h2>Håller kursen</h2>\n<p>Pumpen ger 5,5 rattvarv från fullt utslag till fullt utslag, och den dubbla spärren håller motorn i vald vinkel.</p>\n\n<h2>Pump för båtbruk</h2>\n<p>Pumpen arbetar med upp till 6,9 MPa och har backventil, påfyllningsport och utbytbar axeltätning.</p>\n\n<h2>Kompakt cylinder</h2>\n<p>Cylindern har 30 mm borrning, 16 mm stång och 198 mm slaglängd och tar liten plats i aktern.</p>\n\n<h2>Slangar med snabbkoppling</h2>\n<p>Slangarna är byggda för högt tryck och har snabbkoppling på 16 mm, så att de kopplas in på kort tid.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>För utombordare upp till 150 hk</p></li>\n<li><p>5,5 rattvarv</p></li>\n<li><p>Pump upp till 6,9 MPa</p></li>\n<li><p>Tvåvägs låscylinder</p></li>\n<li><p>Slangar med snabbkoppling</p></li>\n<li><p>Aluminium och rostfritt 304</p></li>\n<li><p>För en styrplats och en motor</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Motor:</span> upp till 150 hk (110 kW)</p></li>\n<li><p><span style=\"font-weight: 700\">Rattvarv:</span> 5,5 plus minus 0,5</p></li>\n<li><p><span style=\"font-weight: 700\">Arbetstryck:</span> 6,9 MPa</p></li>\n<li><p><span style=\"font-weight: 700\">Cylindervolym:</span> 101 ml</p></li>\n<li><p><span style=\"font-weight: 700\">Slaglängd:</span> 198 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Rattfäste:</span> 5/8-18 UNF</p></li>\n<li><p><span style=\"font-weight: 700\">Hydraulolja:</span> ISO VG 15 till 32</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> aluminium och rostfritt 304</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Skölj cylindern med sötvatten efter turer i saltvatten och se över kopplingar och slangar före säsongen.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur stor motor klarar satsen?</span></p>\n<p>Utombordare upp till 150 hk.</p>\n<p><span style=\"font-weight: 700\">Hur många rattvarv blir det?</span></p>\n<p>Cirka 5,5 varv.</p>\n<p><span style=\"font-weight: 700\">Vilken olja ska jag ha?</span></p>\n<p>Hydraulolja i klass ISO VG 15 till 32.</p>\n<p><span style=\"font-weight: 700\">Går den till flera styrplatser?</span></p>\n<p>Den är gjord för en styrplats och en motor.</p>\n<p><span style=\"font-weight: 700\">Vad följer med?</span></p>\n<p>Styrpump, cylinder med styrstag, slangar, kopplingar och monteringsdetaljer.</p>\n<p><span style=\"font-weight: 700\">Vilka båtar passar den?</span></p>\n<p>Motorbåtar, mittkonsoler, fiskebåtar och mindre fritidsbåtar.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Pumpen, cylindern, slangarnas kopplingar och hela satsen upplagd.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Lufta systemet helt före första turen.</li>\n<li>Prova styrningen vid kaj före avfärd.</li>\n<li>Låt en båtmekaniker se över monteringen vid tvekan.</li>\n</ul>",
+   "seoTitel": "Hydraulisk båtstyrning 150 hk med slangar | Fyndplats",
+   "seoBesk": "Komplett styrsystem för utombordare upp till 150 hk med styrpump, låscylinder och slangar. För båt med en styrplats och en motor.",
+   "media": [
+    {
+     "id": "b379ce_652a635b04f04e7c928f5a9e068fdba3~mv2.jpg",
+     "altText": "Svarta hydraulslangar med röd och blå koppling"
+    },
+    {
+     "id": "b379ce_06756b24b631480da53ea3483605f53d~mv2.jpg",
+     "altText": "Styrpump, cylinder, slang och smådelar upplagda"
+    },
+    {
+     "id": "b379ce_35879353c9a04e2b977e51c2f115aef8~mv2.jpg",
+     "altText": "Svart styrpump med rattaxel snett framifrån"
+    },
+    {
+     "id": "b379ce_934620a83ed44d299e6e2bc6eb83a07d~mv2.jpg",
+     "altText": "Närbild på cylinderns koppling"
+    },
+    {
+     "id": "b379ce_d7c69b081df546a9b8495acc547570da~mv2.jpg",
+     "altText": "Styrpumpen framifrån med påfyllningslock"
+    }
+   ],
+   "kat": [
+    "Sport & Fritid",
+    "Båt & vattensport"
+   ],
+   "sku": "FP-hydraulstyrning-150hk",
+   "variantId": "fdbbc537-adad-4f92-ac03-117a9c79663a",
+   "textHash": "030ee9d754a8ec25",
+   "textTecken": 2906
+  },
+  {
+   "kort": "8dee51fa",
+   "pid": "8dee51fa-5a38-441a-9727-f3d42cbe246a",
+   "namn": "Frontmonterad styrcylinder för utombordare upp till 300 hk",
+   "slug": "styrcylinder-frontmonterad-300-hk",
+   "html": "<p>En frontmonterad hydraulisk styrcylinder för utombordsmotorer upp till 300 hk, för båtar med en eller två motorer. Slang och styrpump köps separat.</p>\n\n<h2>Monteras framtill</h2>\n<p>Cylindern sitter framför motorn och passar mittkonsolbåtar, fiskebåtar och flatbåtar.</p>\n\n<h2>Stilla i ratten</h2>\n<p>Den inbyggda tvåvägsspärren håller emot kraften från propellern, så att ratten ligger stilla när du svängt klart.</p>\n\n<h2>Tryck och hus</h2>\n<p>Cylindern arbetar med upp till 10,3 MPa, cirka 1500 psi, och har hus i aluminiumlegering.</p>\n\n<h2>Smidiga anslutningar</h2>\n<p>Vridbara kopplingar i rostfritt stål gör det lätt att dra slangen åt rätt håll.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Upp till 300 hk</p></li>\n<li><p>Frontmonterad cylinder</p></li>\n<li><p>Tryck upp till 10,3 MPa</p></li>\n<li><p>Inbyggd tvåvägsspärr</p></li>\n<li><p>Vridbara ORB-kopplingar</p></li>\n<li><p>Hus i aluminium</p></li>\n<li><p>För en eller två motorer</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Motor:</span> upp till 300 hk</p></li>\n<li><p><span style=\"font-weight: 700\">Montering:</span> framtill på utombordaren</p></li>\n<li><p><span style=\"font-weight: 700\">Arbetstryck:</span> 10,3 MPa (1500 psi)</p></li>\n<li><p><span style=\"font-weight: 700\">Hus:</span> aluminiumlegering</p></li>\n<li><p><span style=\"font-weight: 700\">Kopplingar:</span> rostfria ORB-kopplingar</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Skölj med sötvatten efter turer i saltvatten och smörj rörliga delar.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur stor motor klarar cylindern?</span></p>\n<p>Upp till 300 hk.</p>\n<p><span style=\"font-weight: 700\">Följer slang med?</span></p>\n<p>Slang och styrpump köps separat.</p>\n<p><span style=\"font-weight: 700\">Var monteras den?</span></p>\n<p>Framtill på utombordsmotorn.</p>\n<p><span style=\"font-weight: 700\">Passar den till båtar med två motorer?</span></p>\n<p>Ja, den går till en eller två utombordare.</p>\n<p><span style=\"font-weight: 700\">Vilket tryck tål den?</span></p>\n<p>Upp till 10,3 MPa.</p>\n<p><span style=\"font-weight: 700\">Vad följer med?</span></p>\n<p>Cylindern med stag, kopplingar och brickor.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Cylindern från olika håll och tillbehören upplagda.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Lufta systemet helt före första turen.</li>\n<li>Prova styrningen vid kaj före avfärd.</li>\n</ul>",
+   "seoTitel": "Styrcylinder för utombordare upp till 300 hk | Fyndplats",
+   "seoBesk": "Hydraulisk styrcylinder med tvåvägsspärr för utombordsmotorer upp till 300 hk. Monteras framtill. Slang och styrpump köps separat.",
+   "media": [
+    {
+     "id": "b379ce_aecc0fe820a544bab81ef6eab1cd5ec2~mv2.jpg",
+     "altText": "Svart styrcylinder med fäste snett framifrån"
+    },
+    {
+     "id": "b379ce_0ee0d16ca86a4290aa016aea80f9db94~mv2.jpg",
+     "altText": "Styrcylinder med stag, kopplingar och brickor"
+    },
+    {
+     "id": "b379ce_d9d97be3eca54fe7b00845e6948641d0~mv2.jpg",
+     "altText": "Cylindern sedd snett från sidan"
+    },
+    {
+     "id": "b379ce_0ee58e2aa03a4714a2da13d79a542e37~mv2.jpg",
+     "altText": "Cylindern framifrån med stången"
+    },
+    {
+     "id": "b379ce_3e9fdfdd974b4b228d0c3845945d4b02~mv2.jpg",
+     "altText": "Styrcylindern sedd uppifrån på högkant"
+    }
+   ],
+   "kat": [
+    "Sport & Fritid",
+    "Båt & vattensport"
+   ],
+   "sku": "FP-styrcylinder-front-300hk",
+   "variantId": "37a81e48-7da8-45fc-8568-31e1783fe212",
+   "textHash": "0dfd7e8f663c7d78",
+   "textTecken": 2415
+  },
+  {
+   "kort": "962ad60e",
+   "pid": "962ad60e-61c2-46b7-96a9-a5f6809e9c70",
+   "namn": "Rökmaskin för läcksökning 12 V med mätare och bärhandtag",
+   "slug": "rokmaskin-lacksokare-barhandtag",
+   "html": "<p>Hitta läckor i vakuumslangar, insug, turborör och avgassystem med rök. Maskinen drivs med 12 V, har bärhandtag och växlar mellan luftläge och rökläge.</p>\n\n<h2>Först luft, sedan rök</h2>\n<p>Kontrollera tätheten i luftläget och byt till rökläget för att se var det läcker. Det sparar rökvätska.</p>\n\n<h2>Mätare på fronten</h2>\n<p>Tryckmätaren visar större läckor direkt. Flödesmätaren med vred fångar små läckor, och i nivåfönstret ser du hur mycket vätska som finns kvar.</p>\n\n<h2>Proppar och adaptrar</h2>\n<p>Du får ett 16-delat proppset, konadapter, EVAP-adapter och koppling för insuget.</p>\n\n<h2>Många fordon</h2>\n<p>Passar bil, lastbil, båt, motorcykel och fyrhjuling.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Luftläge och rökläge</p></li>\n<li><p>Tryckmätare och flödesmätare</p></li>\n<li><p>16 delar i proppsetet</p></li>\n<li><p>Drivs med DC 12 V</p></li>\n<li><p>Dubbla luftpumpar</p></li>\n<li><p>Nivåfönster för rökvätska</p></li>\n<li><p>Bärhandtag på toppen</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> DC 12 V</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 65 W</p></li>\n<li><p><span style=\"font-weight: 700\">Ström rökläge:</span> 4,8 till 6,6 A</p></li>\n<li><p><span style=\"font-weight: 700\">Utgångstryck:</span> 1,3 till 1,6 bar</p></li>\n<li><p><span style=\"font-weight: 700\">Flöde:</span> 8 l/min</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 233 x 158 x 213 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 3,64 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> stål, aluminium, mässing, silikon</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av maskinen och adaptrarna efter användning och förvara smådelarna i påsen.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vad drivs den med?</span></p>\n<p>DC 12 V, till exempel från ett bilbatteri.</p>\n<p><span style=\"font-weight: 700\">Vilka system kan jag testa?</span></p>\n<p>Vakuumslangar, insug, turborör, avdunstningsledningar och avgassystem.</p>\n<p><span style=\"font-weight: 700\">Vad följer med?</span></p>\n<p>Maskinen, proppset, adaptrar, koppling, slangar, klämmor och påse.</p>\n<p><span style=\"font-weight: 700\">Vilket tryck ger den?</span></p>\n<p>1,3 till 1,6 bar.</p>\n<p><span style=\"font-weight: 700\">Hur mycket väger den?</span></p>\n<p>3,64 kg.</p>\n<p><span style=\"font-weight: 700\">Kan den användas på båt?</span></p>\n<p>Ja, och på motorcykel, lastbil och fyrhjuling.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Maskinen från olika håll, tillbehören och läcksökning under motorhuven.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Låt motorn svalna före test.</li>\n<li>Arbeta i ett ventilerat utrymme.</li>\n<li>Koppla klämmorna till rätt pol på batteriet.</li>\n</ul>",
+   "seoTitel": "Rökmaskin läcksökare 12 V med bärhandtag | Fyndplats",
+   "seoBesk": "Hitta läckor i vakuumslangar, insug och avgassystem med luft eller rök. Tryckmätare, flödesmätare och 16-delat proppset. Drivs med 12 V.",
+   "media": [
+    {
+     "id": "b379ce_1234b3d067714f8ea5b9124883337e55~mv2.jpg",
+     "altText": "Hand håller slang med rök under en öppen motorhuv"
+    },
+    {
+     "id": "b379ce_b25876deb3be46ef9f2f51c4f32dc951~mv2.jpg",
+     "altText": "Orange rökmaskin med proppar, adaptrar och slang upplagda"
+    },
+    {
+     "id": "b379ce_31d8749d88b6478c856e6090786f5650~mv2.jpg",
+     "altText": "Maskinen snett framifrån med mätare"
+    },
+    {
+     "id": "b379ce_6f4abffb13734d5690a3017a49582631~mv2.jpg",
+     "altText": "Front med tryckmätare och flödesrör"
+    },
+    {
+     "id": "b379ce_93f33dbd28924232923510041b46f92f~mv2.jpg",
+     "altText": "Rökmaskinen snett från sidan med handtag"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Bilverktyg"
+   ],
+   "sku": "FP-rokmaskin-barhandtag",
+   "variantId": "207cbf35-089d-4b80-920c-761b5d87d1ba",
+   "textHash": "466bea62199e7283",
+   "textTecken": 2771
+  },
+  {
+   "kort": "fa196258",
+   "pid": "fa196258-0224-4a05-83e8-5c5e9ba21aa0",
+   "namn": "Rökmaskin för läcksökning 12 V, kompakt med krok",
+   "slug": "rokmaskin-lacksokare-kompakt-krok",
+   "html": "<p>En kompakt rökmaskin på 12 V som hängs upp i motorhuven och visar var slangar och kanaler läcker.</p>\n\n<h2>Häng den i huven</h2>\n<p>Kroken på ovansidan gör att maskinen hänger nära arbetet.</p>\n\n<h2>Luft och rök</h2>\n<p>Börja i luftläget för att kontrollera tätheten och växla sedan till rök för att se läckan.</p>\n\n<h2>Fyll på vätska</h2>\n<p>Häll i 10 till 20 ml rökvätska, massageolja eller glycerin före användning.</p>\n\n<h2>Proppar och adaptrar</h2>\n<p>Ett 8-delat proppset, konadapter och EVAP-adapter täpper till olika ledningar.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Mått 145 x 158 x 243 mm</p></li>\n<li><p>Krok för upphängning</p></li>\n<li><p>Luftläge och rökläge</p></li>\n<li><p>Dubbla luftpumpar</p></li>\n<li><p>8 delar i proppsetet</p></li>\n<li><p>Drivs med DC 12 V</p></li>\n<li><p>Väger 2,49 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> DC 12 V</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 65 W</p></li>\n<li><p><span style=\"font-weight: 700\">Utgångstryck:</span> 1,3 till 1,6 bar</p></li>\n<li><p><span style=\"font-weight: 700\">Flöde:</span> 8 l/min</p></li>\n<li><p><span style=\"font-weight: 700\">Vätskemängd:</span> 10 till 20 ml</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 145 x 158 x 243 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 2,49 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Svart och orange</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av maskinen efter användning och förvara adaptrar och proppar i påsen.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur ser jag var det läcker?</span></p>\n<p>Röken tränger ut vid läckan.</p>\n<p><span style=\"font-weight: 700\">Vad drivs den med?</span></p>\n<p>DC 12 V.</p>\n<p><span style=\"font-weight: 700\">Vilken vätska används?</span></p>\n<p>Rökvätska, massageolja eller glycerin.</p>\n<p><span style=\"font-weight: 700\">Hur mycket vätska går det åt?</span></p>\n<p>10 till 20 ml per påfyllning.</p>\n<p><span style=\"font-weight: 700\">Vad följer med?</span></p>\n<p>Maskinen, proppar, adaptrar, slangar, klämmor och påse.</p>\n<p><span style=\"font-weight: 700\">Vilka fordon passar den?</span></p>\n<p>Bil, lastbil, båt, motorcykel och fyrhjuling.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Maskinen från olika håll, tillbehören och läcksökning under motorhuven.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Låt motorn svalna före test.</li>\n<li>Arbeta i ett ventilerat utrymme.</li>\n<li>Koppla klämmorna till rätt pol på batteriet.</li>\n</ul>",
+   "seoTitel": "Kompakt rökmaskin 12 V för läcksökning | Fyndplats",
+   "seoBesk": "Kompakt rökmaskin med krok för motorhuven. Testa vakuumslangar, insug och turborör med luft eller rök. 8-delat proppset, DC 12 V.",
+   "media": [
+    {
+     "id": "b379ce_2ffbe32eecdf467dac9fa176ba09aff1~mv2.jpg",
+     "altText": "Maskinen hänger under motorhuven medan en hand håller slangen"
+    },
+    {
+     "id": "b379ce_0b3053e87b4645afb6eb6d3ba9ef1049~mv2.jpg",
+     "altText": "Rökmaskinen med tillbehör och påse upplagda"
+    },
+    {
+     "id": "b379ce_90d6c2cd55144ccca4742f8e067d9844~mv2.jpg",
+     "altText": "Maskinen snett framifrån med krok"
+    },
+    {
+     "id": "b379ce_adcc6ef69c964a0597147f7a377c17de~mv2.jpg",
+     "altText": "Front med lampor och krok"
+    },
+    {
+     "id": "b379ce_11cb52ca6a5d4373bd036411e8f9cea6~mv2.jpg",
+     "altText": "Rökmaskinen snett uppifrån"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Bilverktyg"
+   ],
+   "sku": "FP-rokmaskin-kompakt",
+   "variantId": "69d7ad75-1008-47df-a276-fca736ab3adb",
+   "textHash": "d338f1204ee9338b",
+   "textTecken": 2549
+  },
+  {
+   "kort": "629845b1",
+   "pid": "629845b1-6624-42b5-a511-562d08dd94f8",
+   "namn": "Rökmaskin för läcksökning 12 V med mätare och krok",
+   "slug": "rokmaskin-lacksokare-matare-krok",
+   "html": "<p>Rökmaskin på 12 V med tryckmätare, flödesmätare och nivåfönster, som hängs i motorhuven medan du letar läckor.</p>\n\n<h2>Allt syns på fronten</h2>\n<p>Tryckmätaren visar större läckor, flödesmätaren med vred fångar små, och nivåfönstret visar hur mycket rökvätska som finns kvar.</p>\n\n<h2>Luft och rök</h2>\n<p>Börja i luftläget för att kontrollera tätheten och växla sedan till rök för att se läckan.</p>\n\n<h2>Häng upp den</h2>\n<p>Kroken på toppen håller maskinen nära motorn medan du arbetar med båda händerna.</p>\n\n<h2>Stort proppset</h2>\n<p>Du får ett 16-delat proppset, konadapter, EVAP-adapter och koppling för insuget.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Tryckmätare och flödesmätare</p></li>\n<li><p>Nivåfönster för rökvätska</p></li>\n<li><p>Krok för upphängning</p></li>\n<li><p>16 delar i proppsetet</p></li>\n<li><p>Luftläge och rökläge</p></li>\n<li><p>Drivs med DC 12 V</p></li>\n<li><p>Väger 3,4 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> DC 12 V</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 65 W</p></li>\n<li><p><span style=\"font-weight: 700\">Ström rökläge:</span> 5,6 A</p></li>\n<li><p><span style=\"font-weight: 700\">Ström luftläge:</span> 0,4 A</p></li>\n<li><p><span style=\"font-weight: 700\">Utgångstryck:</span> 1,3 till 1,6 bar</p></li>\n<li><p><span style=\"font-weight: 700\">Flöde:</span> 8 l/min</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 165 x 160 x 242 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 3,4 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av maskinen efter användning och förvara adaptrar och proppar i påsen.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vad visar mätarna?</span></p>\n<p>Tryck, flöde och nivån av rökvätska.</p>\n<p><span style=\"font-weight: 700\">Vad drivs den med?</span></p>\n<p>DC 12 V.</p>\n<p><span style=\"font-weight: 700\">Kan den hängas upp?</span></p>\n<p>Ja, med kroken på toppen.</p>\n<p><span style=\"font-weight: 700\">Vad följer med?</span></p>\n<p>Maskinen, proppset, adaptrar, koppling, slangar, klämmor och påse.</p>\n<p><span style=\"font-weight: 700\">Vilket tryck ger den?</span></p>\n<p>1,3 till 1,6 bar.</p>\n<p><span style=\"font-weight: 700\">Vilka fordon passar den?</span></p>\n<p>Bil, lastbil, båt, motorcykel och fyrhjuling.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Maskinen från olika håll, tillbehören och läcksökning under motorhuven.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Låt motorn svalna före test.</li>\n<li>Arbeta i ett ventilerat utrymme.</li>\n<li>Koppla klämmorna till rätt pol på batteriet.</li>\n</ul>",
+   "seoTitel": "Rökmaskin 12 V med mätare och krok | Fyndplats",
+   "seoBesk": "Rökmaskin med tryckmätare, flödesmätare och nivåfönster som hängs i motorhuven. 16-delat proppset. Letar läckor i vakuum, insug och avgas.",
+   "media": [
+    {
+     "id": "b379ce_147f18f412e7415291a89bf59881f158~mv2.jpg",
+     "altText": "Rökmaskin med krok, tryckmätare och flödesrör"
+    },
+    {
+     "id": "b379ce_3b1c5c86cf1b40e8bcae8c12f2e8548c~mv2.jpg",
+     "altText": "Maskinen hänger under motorhuven medan rök strömmar ur slangen"
+    },
+    {
+     "id": "b379ce_b5fc859a1b80439f9e26c6700090b555~mv2.jpg",
+     "altText": "Rökmaskinen med proppar, adaptrar och påse"
+    },
+    {
+     "id": "b379ce_6af0ce30a9d6476c9a55966ec05d6b99~mv2.jpg",
+     "altText": "Maskinen snett framifrån med mätarna"
+    },
+    {
+     "id": "b379ce_da46f9c9fd574427bb704cdcaac316b7~mv2.jpg",
+     "altText": "Front med tryckmätare och rör"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Bilverktyg"
+   ],
+   "sku": "FP-rokmaskin-matare-krok",
+   "variantId": "e2ab2cf4-0387-482e-b77f-7c353dd839a5",
+   "textHash": "6fb1edbb2e38bed6",
+   "textTecken": 2615
+  },
+  {
+   "kort": "6e888af2",
+   "pid": "6e888af2-6f2a-466d-bf9e-5bf07328e64e",
+   "namn": "Rökmaskin för läcksökning 12 V med tryck- och flödesmätare",
+   "slug": "rokmaskin-lacksokare-2-matare",
+   "html": "<p>Rökmaskin på 12 V med tryckmätare, flödesmätare och krok för motorhuven, för dig som letar läckor i slangar och insug.</p>\n\n<h2>Stora och små läckor</h2>\n<p>Tryckmätaren pekar ut större läckor snabbt, och flödesmätaren med vred hjälper dig att hitta de små.</p>\n\n<h2>Luft och rök</h2>\n<p>Börja i luftläget för att kontrollera tätheten och växla sedan till rök för att se läckan.</p>\n\n<h2>Häng upp den</h2>\n<p>Kroken på toppen håller maskinen nära motorn medan du arbetar.</p>\n\n<h2>Proppar och adaptrar</h2>\n<p>Ett 8-delat proppset, konadapter, EVAP-adapter och koppling för insuget följer med.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Tryckmätare och flödesmätare</p></li>\n<li><p>Krok för upphängning</p></li>\n<li><p>8 delar i proppsetet</p></li>\n<li><p>Luftläge och rökläge</p></li>\n<li><p>Dubbla luftpumpar</p></li>\n<li><p>Drivs med DC 12 V</p></li>\n<li><p>Väger 3,07 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> DC 12 V</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 65 W</p></li>\n<li><p><span style=\"font-weight: 700\">Ström rökläge:</span> 4,8 till 6,6 A</p></li>\n<li><p><span style=\"font-weight: 700\">Utgångstryck:</span> 1,3 till 1,6 bar</p></li>\n<li><p><span style=\"font-weight: 700\">Flöde:</span> 8 l/min</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 165 x 158 x 243 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 3,07 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Svart och orange</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av maskinen efter användning och förvara adaptrar och proppar i påsen.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka mätare har den?</span></p>\n<p>Tryckmätare och flödesmätare.</p>\n<p><span style=\"font-weight: 700\">Vad drivs den med?</span></p>\n<p>DC 12 V.</p>\n<p><span style=\"font-weight: 700\">Kan den hängas upp?</span></p>\n<p>Ja, med kroken på toppen.</p>\n<p><span style=\"font-weight: 700\">Vad följer med?</span></p>\n<p>Maskinen, proppset, adaptrar, koppling, slangar, klämmor och påse.</p>\n<p><span style=\"font-weight: 700\">Vilket tryck ger den?</span></p>\n<p>1,3 till 1,6 bar.</p>\n<p><span style=\"font-weight: 700\">Vilka fordon passar den?</span></p>\n<p>Bil, lastbil, båt, motorcykel och fyrhjuling.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Maskinen från olika håll, tillbehören och läcksökning under motorhuven.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Låt motorn svalna före test.</li>\n<li>Arbeta i ett ventilerat utrymme.</li>\n<li>Koppla klämmorna till rätt pol på batteriet.</li>\n</ul>",
+   "seoTitel": "Rökmaskin 12 V med tryck och flöde | Fyndplats",
+   "seoBesk": "Rökmaskin med tryckmätare, flödesmätare och krok för motorhuven. 8-delat proppset, luftläge och rökläge. Drivs med DC 12 V.",
+   "media": [
+    {
+     "id": "b379ce_99ef0d4c894e4a8487bc2da04dbd91c1~mv2.jpg",
+     "altText": "Rökmaskin med krok och tryckmätare"
+    },
+    {
+     "id": "b379ce_21a7767c28904c8394e286741498924b~mv2.jpg",
+     "altText": "Maskinen hänger i motorhuven medan en hand håller slangen"
+    },
+    {
+     "id": "b379ce_933c9097474c4af9a8c93e49da7a47df~mv2.jpg",
+     "altText": "Rökmaskinen med adaptrar och proppar upplagda"
+    },
+    {
+     "id": "b379ce_95f60075587c416190473e8872a80c5e~mv2.jpg",
+     "altText": "Maskinen snett framifrån med mätare"
+    },
+    {
+     "id": "b379ce_8d41682de58d421aba6bb146396f6602~mv2.jpg",
+     "altText": "Front med tryckmätare och flödesrör"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Bilverktyg"
+   ],
+   "sku": "FP-rokmaskin-2-matare",
+   "variantId": "6bfc4b17-1af5-443a-94d5-08993eef2656",
+   "textHash": "ba7ac7d6ea909c88",
+   "textTecken": 2585
+  },
+  {
+   "kort": "438162be",
+   "pid": "438162be-a572-4f4d-8a5f-4a5611b2832b",
+   "namn": "Bänkskiva för tvättmaskin och torktumlare, svart 1370 x 700 mm",
+   "slug": "bankskiva-tvattmaskin-svart-1370",
+   "html": "<p>En svart skiva i 3 delar med upphöjd kant som ligger över tvättmaskin och torktumlare och ger en arbetsyta för tvätten.</p>\n\n<h2>3 delar som fogas ihop</h2>\n<p>Skivan kommer i 3 paneler som sätts ihop, med förborrade hål för en snabb montering.</p>\n\n<h2>Kant som håller kvar</h2>\n<p>Den upphöjda kanten håller flaskor, korgar och handdukar på plats.</p>\n\n<h2>Krokar på sidan</h2>\n<p>Häng en luddrulle, dukar eller tygpåsar på krokarna.</p>\n\n<h2>Ligger still</h2>\n<p>Åtta halkskydd under skivan håller den på plats och skonar maskinerna.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Svart, 1370 x 700 mm</p></li>\n<li><p>3 paneler</p></li>\n<li><p>Spånskiva 15 mm</p></li>\n<li><p>Last upp till 113 kg</p></li>\n<li><p>Krokar på sidan</p></li>\n<li><p>Åtta halkskydd under</p></li>\n<li><p>Förborrade hål</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 1370 x 700 x 69 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> P2-spånskiva 15 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Svart</p></li>\n<li><p><span style=\"font-weight: 700\">Last:</span> 113 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 13,0 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av skivan med en lätt fuktad trasa och torka upp spill direkt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur stor är skivan?</span></p>\n<p>1370 x 700 mm.</p>\n<p><span style=\"font-weight: 700\">Hur många delar består den av?</span></p>\n<p>3 paneler.</p>\n<p><span style=\"font-weight: 700\">Hur mycket klarar den?</span></p>\n<p>Upp till 113 kg.</p>\n<p><span style=\"font-weight: 700\">Passar den över båda maskinerna?</span></p>\n<p>Ja, över tvättmaskin och torktumlare bredvid varandra.</p>\n<p><span style=\"font-weight: 700\">Vad följer med?</span></p>\n<p>Skivan, tillbehör, halkskydd och instruktioner.</p>\n<p><span style=\"font-weight: 700\">Var kan den användas?</span></p>\n<p>I tvättstugan eller badrummet.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Skivan för sig och på maskiner med tvättsaker.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Sätt dit halkskydden före användning.</li>\n<li>Ställ tunga saker nära mitten av maskinerna.</li>\n</ul>",
+   "seoTitel": "Svart bänkskiva för tvättmaskin 1370 x 700 mm | Fyndplats",
+   "seoBesk": "Svart skiva i 3 delar med kant och krokar som läggs över tvättmaskin och torktumlare. Klarar 113 kg och ger plats för tvätt och förvaring.",
+   "media": [
+    {
+     "id": "b379ce_b9874293237f4462b2bbae5d14925f45~mv2.jpg",
+     "altText": "Svart bänkskiva med upphöjd kant för sig"
+    },
+    {
+     "id": "b379ce_868fdc70af464b46b4de658f26c477b0~mv2.jpg",
+     "altText": "Skivan på tvättmaskin och torktumlare med handdukar"
+    },
+    {
+     "id": "b379ce_b8f346e34ef04766b27535b0b60a2af2~mv2.jpg",
+     "altText": "Svart skiva med korg och flaska ovanpå maskinerna"
+    },
+    {
+     "id": "b379ce_7ec1cc44fdae4dda84629fa19558543d~mv2.jpg",
+     "altText": "Skivan sedd framifrån"
+    },
+    {
+     "id": "b379ce_69374096b0c2406085acf5e03e088cae~mv2.jpg",
+     "altText": "Skivan snett framifrån"
+    },
+    {
+     "id": "b379ce_608a32a5f8254da98fe10439aa943df0~mv2.jpg",
+     "altText": "Skivan sedd från sidan"
+    }
+   ],
+   "kat": [
+    "Hem & Inredning",
+    "Tvätt & städ"
+   ],
+   "sku": "FP-bankskiva-tvatt-svart",
+   "variantId": "2603ff0e-1534-4c0f-8a60-2f08d83dce17",
+   "textHash": "258df7a37db0bf73",
+   "textTecken": 2201
+  }
+ ]
+}

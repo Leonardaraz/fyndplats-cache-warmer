@@ -1,0 +1,6 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+629845b1:1 6e888af2:1 olika maskiner, två rör mot ett rör
+629845b1:5 6e888af2:5 olika maskiner
+629845b1:6 6e888af2:6 olika maskiner
+629845b1:2 6e888af2:2 olika maskiner
+629845b1:3 6e888af2:3 olika tillbehörssatser
