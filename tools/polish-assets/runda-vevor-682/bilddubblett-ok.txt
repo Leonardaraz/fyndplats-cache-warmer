@@ -1,0 +1,4 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+30132d59:1 6a3d6af1:4 olika varor mot vit botten
+30132d59:5 6a3d6af1:4 olika varor mot vit botten
+455d610d:1 6a3d6af1:4 olika varor mot vit botten
