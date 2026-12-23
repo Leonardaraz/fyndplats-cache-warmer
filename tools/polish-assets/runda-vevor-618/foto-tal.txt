@@ -1,0 +1,7 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+f7041a9c 181 omräknat från 400 lb
+f7041a9c 168 omräknat från 370 lb
+f7041a9c 46 omräknat från 18,1 tum
+f7041a9c 71 omräknat från 28 tum
+f7041a9c 29 omräknat från 11,4 tum
