@@ -10400,6 +10400,11 @@ Prov: `lib/smafel-2026-12-23.test.ts`, `lib/takt.test.ts`,
 - **AGENTS.md** skrivs av `next dev` sedan Next 16.5. `agentUpgrade: false` i
   `next.config.ts` håller borta stycket som ber varje chatt att uppgradera Next
   på egen hand: uppgraderingar är Leonards beslut.
+- **Gamla elprodukter:** `lib/elavfall.ts` har texten till /returer#elavfall och
+  vanliga frågor. Förordningen (2022:1276) 70 och 74 §§: den som säljer en ny
+  elprodukt tar gratis emot en gammal av samma slag och berättar om det.
+  Naturvårdsverket säger att elavfall inte ska skickas med post, så kommunens
+  återvinningscentral står först.
 
 **Väntar:** företagsvillkorens domstol (punkt 11) ändras först när butiken
 flyttar till aktiebolaget, i en ny version av villkoren.

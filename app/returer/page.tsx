@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { jsonLdString } from "../../lib/seo";
 import { TOTAL_SUMMARY, TIMELINE, TRIGGER, STATUTORY, VOLUNTARY, COMMON, COMPLAINT, REFUND_SENTENCE, REFUND_TIME, RETURLAGER, RETURADRESS_NAR, RETURRISK } from "../../lib/retur-policy";
 import { SKRYMMANDE_RETURKOSTNAD } from "../../lib/retur-frakt";
+import { ELAVFALL_MEJL, ELAVFALL_RUBRIK, ELAVFALL_TEXT } from "../../lib/elavfall";
 import { Ikon, Svg } from "../../components/villkor-ikoner";
 import s from "./returer.module.css";
 
@@ -26,6 +27,8 @@ const breadcrumbLd = {
     { "@type": "ListItem", position: 2, name: "Returer & ångerrätt", item: "https://www.fyndplats.se/returer" },
   ],
 };
+
+const MEJL = "info@fyndplats.com";
 
 export default function Returer() {
   return (
@@ -197,6 +200,12 @@ export default function Returer() {
               <h3>{COMPLAINT.label}</h3>
               <p>{COMPLAINT.lead}</p>
               <ul>{COMPLAINT.points.map((p) => <li key={p}>{p}</li>)}</ul>
+            </div>
+
+            <div className={`${s.kort} ${s.anker}`} id="elavfall">
+              <h3>{ELAVFALL_RUBRIK}</h3>
+              <p>{ELAVFALL_TEXT}</p>
+              <p>{ELAVFALL_MEJL.split(MEJL)[0]}<a href={`mailto:${MEJL}`}>{MEJL}</a>{ELAVFALL_MEJL.split(MEJL)[1]}</p>
             </div>
           </div>
         </div>
