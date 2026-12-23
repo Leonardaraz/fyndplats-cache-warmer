@@ -1,0 +1,12 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+9486f954 250 effektgränsen för vanlig elcykel hos Transportstyrelsen
+acb60906 35 24 kW delat med 1,73 gånger 400 V ger ungefär 35 A per fas
+acb60906 16 vanlig huvudsäkring i villa
+acb60906 25 vanlig huvudsäkring i villa
+28ae5df2 32 etikett på maskinen
+28ae5df2 33 etikett på maskinen
+28ae5df2 1 etikett på maskinen, flaskor upp till 1 liter
+86767f5a 34 13,39 tum omräknat
+86767f5a 28 11,02 tum omräknat
+86767f5a 15 49,2 fot per minut omräknat
