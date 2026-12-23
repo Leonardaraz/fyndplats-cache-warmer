@@ -1,0 +1,5 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+150cc05d 6 12 båda hör till ett val och mediesteget får inte tappa en länkad bild
+150cc05d 5 11 båda hör till ett val och mediesteget får inte tappa en länkad bild
+9b345b63 7 11 båda hör till ett val och mediesteget får inte tappa en länkad bild
+9b345b63 4 12 båda hör till ett val och mediesteget får inte tappa en länkad bild

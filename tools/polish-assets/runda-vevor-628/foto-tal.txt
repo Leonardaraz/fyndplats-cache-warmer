@@ -1,0 +1,9 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+150cc05d 3 omräknat från 10 fot
+4515fdc1 40 omräknat från 15,7 tum
+4515fdc1 60 omräknat från 23,6 tum
+4515fdc1 43 omräknat från 17 tum
+9b345b63 152 omräknat från 1524 mm
+9b345b63 193 omräknat från 1930 mm
+9b345b63 203 omräknat från 2032 mm
