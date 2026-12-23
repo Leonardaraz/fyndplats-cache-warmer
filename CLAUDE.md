@@ -248,6 +248,7 @@ underrubrik.
 - `29-sidovagnarna-1200-nyaste.md`: ☠️ Butikens sidovagnar läste bara de 1 200 nyaste produkterna (2026-09-24)
 - `30-menyns-underkategorier.md`: ☠️ Menyns underkategorier syntes inte för Google (2026-09-24)
 - `31-langsvansen.md`: Långsvansen bärs av smala kategorier, inte av produktsidor (2026-09-24)
+  - Septembersidorna mätta, och vårens fyra sidor (2026-12-22)
   - Brödsmulan: produktens egen avdelning först (2026-11-04)
 - `32-domanens-lankar.md`: ☠️ Domänen saknar riktiga länkar — det är bromsen nu (2026-09-24)
 - `33-slutsalda-sidor-med-trafik.md`: Slutsålda sidor med trafik: omdirigera bara det som är borta för gott (2026-10-18)

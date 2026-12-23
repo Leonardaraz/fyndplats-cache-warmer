@@ -1,0 +1,57 @@
+{
+  "slug": "tunnelvaxthus",
+  "namn": "Tunnelväxthus",
+  "seo": {
+    "title": "Tunnelväxthus & odlingstunnel med stålram",
+    "description": "Tunnelväxthus och foliehus med stålram och duk av PE-plast, dörr i gaveln och nätfönster för vädring. Välj ståhöjd eller en låg tunnel över odlingsbädden."
+  },
+  "content": {
+    "intro": [
+      "Ett tunnelväxthus är en ram av stålrör med en duk av plast över. Du odlar direkt i jorden eller i lådor och kan börja tidigare på våren än på friland. Här finns tunnelväxthus och foliehus med ståhöjd och dörr i gaveln, och låga odlingstunnlar som ställs över en bädd eller en rad plantor.",
+      "Planera insidan innan du väljer storlek. En gång i mitten med en bädd på var sida gör att du kommer åt odlingen utan att trampa i jorden, och en bred dörr släpper in skottkärran. En genomskinlig duk ger plantorna mer direkt ljus, medan en vit duk sprider ljuset och ger mjukare skuggor.",
+      "Vind och värme avgör hur väl tunneln fungerar. Ställ den i lä på plan mark, gräv ner dukens kant eller lägg tyngder på den och spänn linorna innan du planterar. Rulla upp dörren och fönstren på morgonen och stäng till kvällen, för en stängd tunnel blir snabbt för varm i solen. Nät i fönstren släpper igenom luft men håller insekter ute.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Behövs bygglov för ett tunnelväxthus?",
+        "a": "Normalt inte. Samma regler gäller som för andra växthus: inom detaljplan högst 30 kvadratmeter, högst 4,0 meter till nocken och minst 4,5 meter till tomtgränsen, om inte grannen har gett ett skriftligt medgivande. Garage och förråd som är byggda utan lov räknas med, och tillsammans får byggnaderna vara högst 45 kvadratmeter. Fråga kommunen vad som gäller för din tomt."
+      },
+      {
+        "q": "Vad är skillnaden mellan ett tunnelväxthus och ett vanligt växthus?",
+        "a": "Tunneln har en stomme av stålrör och en duk av plast. Den väger lite, går att flytta och du odlar direkt i jorden. Ett växthus i aluminium eller trä har styva skivor och står ofta på en sockel. Det håller värmen bättre och kan stå kvar på vintern, men väger mer och tar längre tid att montera. De finns i kategorin Växthus."
+      },
+      {
+        "q": "Vad kan man odla i ett tunnelväxthus?",
+        "a": "Tomat, gurka, paprika och chili trivs i värmen på sommaren. Tidigt på våren och sent på hösten passar sallat, spenat och rädisor, som tål svala nätter. Bind upp höga plantor i snören eller käppar, inte i duken. Under en låg odlingstunnel passar sallat, jordgubbar och nyplanterad kål."
+      },
+      {
+        "q": "Hur förankrar jag ett tunnelväxthus?",
+        "a": "Använd både markpinnar och linor. Gräv ett dike runt tunneln, lägg ner dukens kant och fyll på med jord. Går det inte att gräva lägger du sten eller plattor på kanten. Kontrollera linorna och kanten efter den första blåsten. Läs i beskrivningen vad som följer med."
+      },
+      {
+        "q": "Kan tunnelväxthuset stå uppe på vintern?",
+        "a": "Stommen kan stå kvar, men ta av duken innan snön kommer. PE-duk tål regn men inte snölast. Låt duken torka, rulla ihop den löst och förvara den torrt, så håller den längre. Är den sliten finns ersättningsdukar och växthusplast i kategorin Växthus & Odling."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "47 synliga tunnelväxthus 2026-12-22: gångbara tunnlar och foliehus med stålram, välvt eller svagt toppigt tak och ingång i gaveln, och låga odlingstunnlar. Tomatväxthus med öppna sidor, väggväxthus och miniväxthus ligger bara i Växthus.",
+    "stålrör och duk av plast": "bfeda955 'stålrör, PE-duk'; 5556a448, b8496223 och 7f51c1c3 (galvaniserat stål, PE-duk).",
+    "direkt i jorden eller i lådor": "Tunnlarna saknar golv; duken grävs ner runt om (4d1be3b0, 44662bbc, 95acf909). Lådor inne i tunneln syns på 780691bb.",
+    "ståhöjd och dörr i gaveln": "4d1be3b0, 44662bbc och 95acf909 (ståhöjd); 9480e62f 'Du går in genom en rullbar dörr'.",
+    "låga odlingstunnlar": "38f70f83 (45 cm hög), d674d035, 99d105f8 och 4cfb861a (80 cm höga).",
+    "gång i mitten": "95acf909 'en gång i mitten och en odlingsbädd på var sida'.",
+    "bred dörr och skottkärra": "780691bb, 45d2a5ee, fa247a75 och 95acf909 nämner skottkärran.",
+    "genomskinlig och vit duk": "780691bb 'plantorna får odämpat ljus'; 95acf909 'Vit diffuserande PE sprider ljuset jämnare … mjukare skuggor än en klar film'.",
+    "plan mark, kant och linor": "601ae5f5 'Ställ växthuset på plan mark och i lä, gräv ner markkanten och spänn linorna innan du ställer in plantorna'.",
+    "öppna på morgonen, stäng till kvällen": "44662bbc och 45d2a5ee, ordagrant; 4d1be3b0 'en stängd tunnel blir snabbt över 40 °C i juli'.",
+    "nät håller insekter ute": "38f70f83 'luften cirkulerar samtidigt som insekter och fåglar hålls ute'; 8b9778bd.",
+    "sten eller plattor på kanten": "a8cd3914 'lägg plattor och stenar på den'; 99d105f8 och 4cfb861a.",
+    "duken av före snön": "d438fc3e 'Ta ner duken inför vintern, stommen tål inte snölast med duken kvar'; 95acf909; 05fc296e 'ta av duken vid kraftigt snöfall'.",
+    "förvaring av duken": "942ed73c 'Förvara duken torr och löst hoprullad över vintern'.",
+    "ersättningsdukar och växthusplast": "a706542f, a55a2ce7, faa2bdb4, 7beb7f2b, d17733fd, 942ed73c och 289ad16c; växthusplast b729a465 och 5f92b0fd.",
+    "bygglov": "Samma källa som i vaxthus-text.json.",
+    "sökord": "tunnelväxthus 2 900 i månaden (3 600 i januari, 5 400 i mars och april), odlingstunnel 720, plastväxthus 260, växthus tunnel 210 (Keyword Planner, Sverige, 2026-12-22). Frågorna är Googles egna följdfrågor på ordet tunnelväxthus."
+  }
+}

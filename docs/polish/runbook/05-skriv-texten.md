@@ -406,6 +406,18 @@ ingenting (`lib/polish/typkategori.ts`). Ska produkten medvetet inte ligga där 
 `kort ⇥ kategori ⇥ skäl` i `kategori-undantag.tsv`, och `bygg-skrivplan.py` lägger det i
 planens `katUndantag`. Skälet står kvar i rundans katalog.
 
+⚠️ **Sammansatta ord ser spärren inte, så de lägger du dit själv (2026-12-22).** Miniväxthus,
+väggväxthus, tomatväxthus, plastväxthus, foliehus och drivhus ska ligga i Växthus. Är det en
+tunnel eller ett foliehus med stålbågar och ingång i gaveln, eller en låg odlingstunnel, ska
+den också ligga i Tunnelväxthus. Låga odlingstunnlar ligger bara i Tunnelväxthus. Dukar,
+växthusplast, värmare och drivbänkar ligger bara i Växthus & Odling. Båda kategorierna finns
+i Wix sedan 2026-12-23 (runda S18).
+
+⚠️ **En byggvärmare på diesel hör inte till Dieselvärmare (2026-12-22).** Den sidan handlar om
+värmare till garage, husbil och båt, med avgasrör och 12 eller 24 volt. En varmluftsvärmare för
+verkstad och bygge, ofta 10 kW och uppåt, ligger i Värme, ventilation & AC. Heter den
+"Dieselvärmare …" kräver spärren kategorin: undanta den med `katUndantag` och skriv skälet.
+
 Sökordskategorin är den sida som rankar på huvudordet. **Dess text beskriver varutypen och
 aldrig sortimentet** *(Leonard 2026-11-04: "Fixa kategoribeskrivningarna och skriv så det
 inte kan bli fel igen")*: inga antal ("fyra av speglarna"), inga tak eller spann ("upp till
