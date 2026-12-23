@@ -1,0 +1,38 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "1ebb31b8": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "249492a2": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Artikelmodellnummer : EV-B07-EU011B"
+ },
+ "27f971e7": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Robust ramtyp: 90L, B3-ram, 24 mm kilaxel, axellängd: 50 mm, kilspårsstorlek: 8 mm. | Artikelmodellnummer : ML90L-2-2.2kW-B3 (IP44) | Ramstorlek : 90L, B3"
+ },
+ "54333751": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "7d9e38b3": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Max lastkapacitet : 1102 lbs / 0,5 T"
+ },
+ "897482e6": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "b636ba35": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "ebc66785": {
+  "tyska": "",
+  "svenska": ""
+ }
+}
