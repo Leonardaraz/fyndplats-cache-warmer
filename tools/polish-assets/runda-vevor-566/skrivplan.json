@@ -1,0 +1,297 @@
+{
+ "runda": "runda-vevor-566",
+ "produkter": [
+  {
+   "kort": "7eeba501",
+   "pid": "7eeba501-6463-46db-af80-75a80513412b",
+   "namn": "Bärbar elvinsch 499 kg, 1500 W, med tråd- och trådlös kontroll",
+   "slug": "barbar-elvinsch-499-kg-1500-w",
+   "html": "<p>Bärbar elvinsch på 1500 W som lyfter upp till 499 kg. Den styrs på tre sätt: direkt på enheten, med trådbunden kontroll eller trådlöst.</p>\n\n<h2>Tre sätt att styra</h2>\n<p>Använd knappen på vinschen för korta lyft, kontrollen med 5,5 m sladd för arbete i närheten eller en av de två trådlösa kontrollerna på upp till 60 m håll.</p>\n\n<h2>Lyft och hastighet</h2>\n<p>Vinschen lyfter upp till 7 m med cirka 4 m i minuten. Den galvaniserade stålvajern avslutas med en krok som roterar 360 grader och har säkerhetsspärr.</p>\n\n<h2>Lätt att ta med</h2>\n<p>Enheten mäter 20 x 22 x 20 cm och har ett bärhandtag och en upphängningskrok, så du flyttar den mellan garage, verkstad och lager.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Lyfter upp till 499 kg</p></li>\n<li><p>Motor på 1500 W</p></li>\n<li><p>Trådlös kontroll upp till 60 m</p></li>\n<li><p>Trådbunden kontroll på 5,5 m</p></li>\n<li><p>Lyfthöjd 7 m</p></li>\n<li><p>Krok som roterar 360 grader</p></li>\n<li><p>Spänning 220 till 240 V</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Lastkapacitet:</span> 499 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Lyfthöjd:</span> 7 m</p></li>\n<li><p><span style=\"font-weight: 700\">Lyfthastighet:</span> cirka 4 m/min</p></li>\n<li><p><span style=\"font-weight: 700\">Motor:</span> 1500 W</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 220 till 240 V, 50 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 20 x 22 x 20 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 10,5 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Kontrollera vajern och kroken före varje lyft och förvara vinschen torrt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur mycket lyfter vinschen?</span></p>\n<p>Upp till 499 kg.</p>\n<p><span style=\"font-weight: 700\">Hur styr jag den?</span></p>\n<p>Med knappen på enheten, den trådbundna kontrollen eller en trådlös fjärrkontroll.</p>\n<p><span style=\"font-weight: 700\">Hur lång räckvidd har fjärrkontrollen?</span></p>\n<p>Upp till 60 m.</p>\n<p><span style=\"font-weight: 700\">Hur högt lyfter den?</span></p>\n<p>Upp till 7 m.</p>\n<p><span style=\"font-weight: 700\">Vilken spänning krävs?</span></p>\n<p>220 till 240 V, 50 Hz.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar den svarta vinschen med vajer, krok och den orange kontrollen, hängande och liggande.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Lyft endast gods, håll vikten inom 499 kg och håll alla borta från området under lasten.</li>\n<li>Kör vinschen med last på kroken vid första användningen.</li>\n</ul>",
+   "seoTitel": "Bärbar elvinsch 499 kg med fjärrkontroll | Fyndplats",
+   "seoBesk": "Bärbar elvinsch på 1500 W som lyfter 499 kg upp till 7 m. Styrs på enheten, med sladdkontroll eller trådlöst upp till 60 m.",
+   "media": [
+    {
+     "id": "b379ce_bd34d70b7c954a999ca68334731e7024~mv2.jpg",
+     "altText": "Svart bärbar vinsch hängande med vajer, gul krok och orange kontroll"
+    },
+    {
+     "id": "b379ce_a2452197d2a8419999730efd7d213fb9~mv2.jpg",
+     "altText": "Vinschen snett från sidan med upphängningskrok överst"
+    },
+    {
+     "id": "b379ce_01d35ce8eb04432c9d793c58bb2b265f~mv2.jpg",
+     "altText": "Vinschen sedd uppifrån med kontrollen hängande"
+    },
+    {
+     "id": "b379ce_8ffa834047e749f4af093985b3abc39f~mv2.jpg",
+     "altText": "Vinschen liggande med bärhandtag och krok"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Lyft & transport"
+   ],
+   "sku": "FP-elvinsch-barbar-499-kg",
+   "variantId": "dd38e5e0-1bc4-4dd0-8e97-bac5f5eee74d",
+   "textHash": "c2ef782e8c507d13",
+   "textTecken": 2580
+  },
+  {
+   "kort": "acec57dc",
+   "pid": "acec57dc-772c-4a0d-815e-9c4d1d393a39",
+   "namn": "Bärbar bandsåg för metall 1100 W med löstagbar bas",
+   "slug": "barbar-bandsag-metall-1100-w-bas",
+   "html": "<p>Bärbar bandsåg på 1100 W för metall och rör, med en löstagbar bänkbas i legerat stål. Såga för hand eller med sågen uppspänd på basen.</p>\n\n<h2>Två sätt att såga</h2>\n<p>Som handhållen klarar sågen rektangulärt material upp till 11,5 x 11,5 cm och rundstång upp till 13,5 cm. På basen blir måtten 9,6 x 8,6 cm och 9,3 cm för runt material.</p>\n\n<h2>Varvtal efter material</h2>\n<p>Ställ in en av nivåerna 1 till 6 för en bladhastighet mellan 54 och 142 m i minuten. Sågen passar stål, aluminium, vinkeljärn, kabel och PVC-rör.</p>\n\n<h2>Vridbar bas</h2>\n<p>Basen håller arbetsstycket stadigt, kan vridas från 0 till 45 grader och tas bort när du vill arbeta fritt.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Motor på 1100 W</p></li>\n<li><p>Löstagbar bas i legerat stål</p></li>\n<li><p>Hastighet i 6 nivåer</p></li>\n<li><p>Upp till 13,5 cm runt material</p></li>\n<li><p>Basen vrids 0 till 45 grader</p></li>\n<li><p>Sladd på 200 cm</p></li>\n<li><p>Vikt 13 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 1100 W</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 220 V, 50 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Bladhastighet:</span> 54 till 142 m/min</p></li>\n<li><p><span style=\"font-weight: 700\">Kapacitet för hand:</span> 11,5 x 11,5 cm, runt 13,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Kapacitet med bas:</span> 9,6 x 8,6 cm, runt 9,3 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Sladdlängd:</span> 200 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 13 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Borsta bort spån efter användning och kontrollera att bladet är helt och spänt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vad kan sågen kapa?</span></p>\n<p>Stål, aluminium, vinkeljärn, kabel, PVC-rör och liknande.</p>\n<p><span style=\"font-weight: 700\">Kan basen tas bort?</span></p>\n<p>Ja, sågen går att använda för hand.</p>\n<p><span style=\"font-weight: 700\">Hur stora dimensioner klarar den?</span></p>\n<p>Upp till 11,5 x 11,5 cm eller 13,5 cm runt när du sågar för hand, och något mindre på basen.</p>\n<p><span style=\"font-weight: 700\">Går hastigheten att ställa in?</span></p>\n<p>Ja, i nivåerna 1 till 6.</p>\n<p><span style=\"font-weight: 700\">Vilken spänning går den på?</span></p>\n<p>220 V, 50 Hz.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar den röda och silvriga bandsågen uppspänd på den svarta basen, från flera vinklar.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Använd skyddsglasögon och håll händerna borta från sågbladet.</li>\n<li>Dra ur kontakten före bladbyte och rengöring.</li>\n</ul>",
+   "seoTitel": "Bärbar bandsåg för metall 1100 W med bas | Fyndplats",
+   "seoBesk": "Bärbar bandsåg på 1100 W med vridbar bas, 6 hastigheter och kapacitet upp till 13,5 cm runt material. För stål, aluminium och rör.",
+   "media": [
+    {
+     "id": "b379ce_33b7d000d2bb447c94d365ddfb9eab89~mv2.jpg",
+     "altText": "Bandsåg i uppfällt läge på svart bas med skruvstycke"
+    },
+    {
+     "id": "b379ce_71c0380518c44fcf9172be70bc9926dc~mv2.jpg",
+     "altText": "Bandsågen nedfälld mot basen sedd snett framifrån"
+    },
+    {
+     "id": "b379ce_c146818a550e455a811c5b0b2b04a385~mv2.jpg",
+     "altText": "Bandsåg med rött handtag lyft över basen"
+    },
+    {
+     "id": "b379ce_e995db0d62a54ca18529894e56a7fb94~mv2.jpg",
+     "altText": "Bandsågen uppfälld med bladhjulen synliga"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Elverktyg"
+   ],
+   "sku": "FP-bandsag-1100-w",
+   "variantId": "b3e00540-8d2d-4ea1-82d2-76dc2cf2fcbc",
+   "textHash": "900b3e508bc5af58",
+   "textTecken": 2645
+  },
+  {
+   "kort": "27561da1",
+   "pid": "27561da1-8095-4522-912b-5e6a5e4f8e6d",
+   "namn": "Ledstång för utomhustrappa 80 cm, rostfritt stål med 2 tvärstänger",
+   "slug": "ledstang-utomhustrappa-80-cm-tvarstanger",
+   "html": "<p>Ledstång i rostfritt stål för utomhustrappor med ett 80 cm långt handtag och 2 tvärstänger. Vinkeln ställs från 0 till 45 grader.</p>\n\n<h2>Ställbar efter trappan</h2>\n<p>Handledaren vinklas från 0 till 45 grader och passar trösklar, garageentréer och trädgårdstrappor med en höjdskillnad på upp till 345 mm mellan stolparna.</p>\n\n<h2>Stolpar och tvärstänger</h2>\n<p>Två stolpar i rostfritt stål 201 bär handledaren, och de 2 tvärstängerna ger ett tätare intryck. Ledstången tål en belastning på 90 kg.</p>\n\n<h2>Montering på fast underlag</h2>\n<p>Fästs på betong, trägolv, klinker, marmor och andra hårda ytor. Skruvar, expansionsbultar och manual medföljer.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Handtag 80 cm</p></li>\n<li><p>2 tvärstänger</p></li>\n<li><p>Vinkel 0 till 45 grader</p></li>\n<li><p>Rostfritt stål 201</p></li>\n<li><p>Belastning 90 kg</p></li>\n<li><p>Expansionsbultar medföljer</p></li>\n<li><p>Höjd 1060 mm</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Material:</span> rostfritt stål 201</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 800 x 104 x 1060 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vinkel:</span> 0 till 45 grader</p></li>\n<li><p><span style=\"font-weight: 700\">Stolpavstånd plant:</span> 500 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Höjdskillnad:</span> upp till 345 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Belastning:</span> 90 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 9,95 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av räcket med jämna mellanrum. Ytrost putsas bort med en fin skursvamp.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur lång är handledaren?</span></p>\n<p>80 cm.</p>\n<p><span style=\"font-weight: 700\">Vilka vinklar kan den ställas i?</span></p>\n<p>Från 0 till 45 grader.</p>\n<p><span style=\"font-weight: 700\">Kan den sitta ute?</span></p>\n<p>Ja, den är gjord för utomhustrappor. Torka av den regelbundet för att hålla ytrost borta.</p>\n<p><span style=\"font-weight: 700\">Vad medföljer?</span></p>\n<p>Stolpar, handledare, tvärstänger, skruvar, expansionsbultar och manual.</p>\n<p><span style=\"font-weight: 700\">Ersätter den ett skyddsräcke?</span></p>\n<p>Den är en ledstång till stöd för handen. Där fallhöjden är 1 m eller mer monteras ett skyddsräcke.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar den silverfärgade ledstången med tvärstänger på trappsteg, monteringsdelarna och en närbild av foten med bultar.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Ledstången är ett stöd för handen. Vid fallhöjder på 1 m eller mer och i sluttningar brantare än 45 grader används ett skyddsräcke.</li>\n</ul>",
+   "seoTitel": "Ledstång för utomhustrappa 80 cm, rostfri | Fyndplats",
+   "seoBesk": "Ledstång i rostfritt stål för utomhustrappor med 80 cm handledare, 2 tvärstänger och vinkel 0 till 45 grader. Bultar och manual medföljer.",
+   "media": [
+    {
+     "id": "b379ce_cee11ff57a0d40c18a600c20bf5c1948~mv2.jpg",
+     "altText": "Silverfärgad ledstång med två stolpar och tvärstänger snett framifrån"
+    },
+    {
+     "id": "b379ce_21753814050a461ba29970f098419d27~mv2.jpg",
+     "altText": "Ledstången monterad vid ett par trappsteg mot en betongvägg"
+    },
+    {
+     "id": "b379ce_0b9edb22e6504b4aa4878b3959f00eb5~mv2.jpg",
+     "altText": "Ledstången på trappsteg bredvid skruvar, brickor och verktyg"
+    },
+    {
+     "id": "b379ce_4967a4008fca4eb6b486f9267c9a8961~mv2.jpg",
+     "altText": "Ledstången på trappa sedd från sidan"
+    },
+    {
+     "id": "b379ce_0e25b6c3d466421a9e95f37b07f353ee~mv2.jpg",
+     "altText": "Ledstången rakt framifrån med två tvärstänger"
+    },
+    {
+     "id": "b379ce_cc0c87385b994dd1910d6a8b109a2a50~mv2.jpg",
+     "altText": "Närbild av stolpens fot med täcklock och bultar"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Byggmaterial & byggverktyg"
+   ],
+   "sku": "FP-ledstang-80-cm",
+   "variantId": "a92d9d8c-f611-4adb-805d-cf8cfe91328a",
+   "textHash": "4801a08bb8458d80",
+   "textTecken": 2685
+  },
+  {
+   "kort": "9a9669c6",
+   "pid": "9a9669c6-7e63-443b-bf56-0d015137f9b5",
+   "namn": "Ledstång för utomhustrappa 100 cm i rostfritt stål, ställbar vinkel",
+   "slug": "ledstang-utomhustrappa-100-cm-rostfri",
+   "html": "<p>Ledstång i rostfritt stål för utomhustrappor med 100 cm lång handledare på två stolpar. Vinkeln ställs från 0 till 45 grader.</p>\n\n<h2>Ställbar efter trappan</h2>\n<p>Handledaren vinklas från 0 till 45 grader och klarar en höjdskillnad på upp till 485 mm mellan stolparna. Den passar entréer, trädgårdstrappor och trösklar.</p>\n\n<h2>Stilrent och lätt</h2>\n<p>Två smala stolpar ger ett öppet uttryck. Ledstången i rostfritt stål väger 4,4 kg och tål en belastning på 90 kg.</p>\n\n<h2>Montering på fast underlag</h2>\n<p>Fästs på betong, trägolv, klinker, marmor och andra hårda ytor. Skruvar, expansionsbultar och manual medföljer.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Handledare 100 cm</p></li>\n<li><p>Två stolpar</p></li>\n<li><p>Vinkel 0 till 45 grader</p></li>\n<li><p>Rostfritt stål</p></li>\n<li><p>Belastning 90 kg</p></li>\n<li><p>Expansionsbultar medföljer</p></li>\n<li><p>Vikt 4,4 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Material:</span> rostfritt stål</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 1000 x 87 x 1060 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vinkel:</span> 0 till 45 grader</p></li>\n<li><p><span style=\"font-weight: 700\">Stolpavstånd plant:</span> 700 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Höjdskillnad:</span> upp till 485 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Belastning:</span> 90 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 4,4 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av räcket med en fuktig trasa och putsa bort eventuell ytrost med en fin skursvamp.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur lång är handledaren?</span></p>\n<p>100 cm.</p>\n<p><span style=\"font-weight: 700\">Vilka vinklar kan den ställas i?</span></p>\n<p>Från 0 till 45 grader.</p>\n<p><span style=\"font-weight: 700\">Vad medföljer?</span></p>\n<p>Stolpar, handledare, skruvar, expansionsbultar och manual.</p>\n<p><span style=\"font-weight: 700\">Hur mycket tål den?</span></p>\n<p>90 kg.</p>\n<p><span style=\"font-weight: 700\">Ersätter den ett skyddsräcke?</span></p>\n<p>Den är en ledstång till stöd för handen. Där fallhöjden är 1 m eller mer monteras ett skyddsräcke.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar den silverfärgade ledstången fristående, på trappsteg och tillsammans med monteringsdelarna.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Ledstången är ett stöd för handen. Vid fallhöjder på 1 m eller mer och i sluttningar brantare än 45 grader används ett skyddsräcke.</li>\n</ul>",
+   "seoTitel": "Ledstång för utomhustrappa 100 cm, rostfri | Fyndplats",
+   "seoBesk": "Ledstång i rostfritt stål för utomhustrappor med 100 cm handledare, vinkel 0 till 45 grader och två stolpar. Bultar och manual medföljer.",
+   "media": [
+    {
+     "id": "b379ce_394d430a34964a9bbc133af913ff3190~mv2.jpg",
+     "altText": "Silverfärgad ledstång på två stolpar snett framifrån"
+    },
+    {
+     "id": "b379ce_9af1b13ab66a4760adbd55cd7a46709d~mv2.jpg",
+     "altText": "Ledstången monterad vid en trappa utomhus intill grönska"
+    },
+    {
+     "id": "b379ce_96c955ff072f4043b084df6ba2982488~mv2.jpg",
+     "altText": "Ledstången på trappsteg bredvid skruvar och verktyg"
+    },
+    {
+     "id": "b379ce_289fe5d373a243b2a7f67f8f8db638ee~mv2.jpg",
+     "altText": "Ledstången på trappa sedd från sidan"
+    },
+    {
+     "id": "b379ce_7167a1684f994b5793f542c2d5fc9990~mv2.jpg",
+     "altText": "Ledstången fristående med handledaren i vinkel"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Byggmaterial & byggverktyg"
+   ],
+   "sku": "FP-ledstang-100-cm",
+   "variantId": "37498e5c-a4ab-4d0d-8323-11bb2f9792db",
+   "textHash": "8382968eba2e999f",
+   "textTecken": 2545
+  },
+  {
+   "kort": "e54f3b23",
+   "pid": "e54f3b23-de1a-490e-a780-7537053c8163",
+   "namn": "Hundbadkar i rostfritt stål 961 mm med trappa, kranar och dusch",
+   "slug": "hundbadkar-rostfritt-961-mm-trappa",
+   "html": "<p>Hundbadkar i rostfritt stål på ben, med trappa, varm- och kallvatten och dubbelstyrt duschmunstycke. Karet bär djur upp till 100 kg.</p>\n\n<h2>Bada i bekväm höjd</h2>\n<p>Karet står på ben så att du kan stå upp och arbeta. Djuret går själv upp för trappan med halkfria steg, och luckan stängs med ett spänne.</p>\n\n<h2>Vatten och avlopp</h2>\n<p>Kranarna blandar varmt och kallt vatten och duschen har tre tryckinställningar. Avloppsslangen leder bort vattnet, och en tvålhållare håller schampot nära.</p>\n\n<h2>Halkfri botten</h2>\n<p>En plastskiva med mönster ger tassarna grepp och låter vattnet rinna undan. Den håller för en belastning på 100 kg.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Kar i rostfritt stål</p></li>\n<li><p>Trappa med halkfria steg</p></li>\n<li><p>Varmt och kallt vatten</p></li>\n<li><p>Dusch med tre tryckinställningar</p></li>\n<li><p>Halkfri bottenskiva</p></li>\n<li><p>Bär 100 kg</p></li>\n<li><p>Vikt 30,8 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Material:</span> rostfritt stål</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 961 x 620 x 1220 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Belastning:</span> 100 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> silver</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 30,8 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Skölj ur karet efter varje bad, rensa silen och torka av ytorna.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka djur passar karet till?</span></p>\n<p>Hundar och katter, från små till stora, inom maxvikten 100 kg.</p>\n<p><span style=\"font-weight: 700\">Hur tar djuret sig upp?</span></p>\n<p>Via trappan med halkfria steg.</p>\n<p><span style=\"font-weight: 700\">Kan jag få varmt vatten?</span></p>\n<p>Ja, munstycket matas med både varmt och kallt vatten.</p>\n<p><span style=\"font-weight: 700\">Hur stort är karet med ben?</span></p>\n<p>961 x 620 x 1220 mm.</p>\n<p><span style=\"font-weight: 700\">Hur hålls luckan stängd?</span></p>\n<p>Med det medföljande spännet.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar badkaret med trappa, duschmunstycke och avloppsslang, en kvinna som tvättar en hund och en valp i karet.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Håll uppsikt över djuret hela tiden det står i karet.</li>\n<li>Känn på vattentemperaturen med handen innan du duschar djuret.</li>\n</ul>",
+   "seoTitel": "Hundbadkar i rostfritt stål med trappa | Fyndplats",
+   "seoBesk": "Hundbadkar i rostfritt stål, 961 x 620 x 1220 mm, med trappa, varm- och kallvatten, dusch och avlopp. Bär upp till 100 kg.",
+   "media": [
+    {
+     "id": "b379ce_f31f3bfe7ce542edadd6c5145c251473~mv2.jpg",
+     "altText": "Hundbadkar i stål med nedfälld trappa och svart avloppsslang"
+    },
+    {
+     "id": "b379ce_697666803dc249e3ad5b56322bb0ac1b~mv2.jpg",
+     "altText": "Kvinna i blå rock tvättar en hund i badkaret"
+    },
+    {
+     "id": "b379ce_8961fb18f809444aa1408e18487471fc~mv2.jpg",
+     "altText": "Badkaret snett uppifrån med bottenskivan och kranarna synliga"
+    },
+    {
+     "id": "b379ce_1ba7bcebfd184f78ba16d19c165dac93~mv2.jpg",
+     "altText": "Valp som sitter i badkaret på ben"
+    }
+   ],
+   "kat": [
+    "Husdjur",
+    "Pälsvård & Skötsel"
+   ],
+   "sku": "FP-hundbadkar-961-mm",
+   "variantId": "8cf234c5-ef62-4683-a7fb-d8eea1979fb7",
+   "textHash": "a29f87888aeb688f",
+   "textTecken": 2409
+  },
+  {
+   "kort": "92af3825",
+   "pid": "92af3825-8710-4895-ae3d-05484df04477",
+   "namn": "Lödd plattvärmeväxlare med 40 plattor, 316L, 3/4 tum MNPT",
+   "slug": "plattvarmevaxlare-40-plattor-316l",
+   "html": "<p>Lödd plattvärmeväxlare med 40 plattor av rostfritt stål 316L och koppar och fyra gängade portar på 3/4 tum MNPT. Kompakt med måtten 19,4 x 7,1 x 11,8 cm.</p>\n\n<h2>Effektiv värmeöverföring</h2>\n<p>Det veckade plattmönstret skapar turbulens när de två medierna går i motsatt riktning, så att värmen förs över effektivt på liten yta.</p>\n\n<h2>Rostfritt stål och koppar</h2>\n<p>Plattorna är av stål 316L och sammanlödda med koppar. Växlaren är konstruerad för högst 3,0 MPa och temperaturer från minus 196 till 225 grader.</p>\n\n<h2>Användningsområden</h2>\n<p>Används för oljekylning, förångning och kondensering i kylsystem och för vattenburen värme i bostäder och mindre fastigheter. Två monteringsfästen medföljer.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>40 plattor i 316L</p></li>\n<li><p>Lödd med koppar</p></li>\n<li><p>Fyra portar 3/4 tum MNPT</p></li>\n<li><p>Designtryck högst 3,0 MPa</p></li>\n<li><p>Kompakt, 19,4 x 7,1 x 11,8 cm</p></li>\n<li><p>Minus 196 till 225 grader</p></li>\n<li><p>Två monteringsfästen</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Antal plattor:</span> 40</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> rostfritt stål 316L och koppar</p></li>\n<li><p><span style=\"font-weight: 700\">Portar:</span> 3/4 tum MNPT</p></li>\n<li><p><span style=\"font-weight: 700\">Designtryck:</span> högst 3,0 MPa</p></li>\n<li><p><span style=\"font-weight: 700\">Temperatur:</span> minus 196 till 225 grader</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 19,4 x 7,1 x 11,8 cm</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Skölj systemet regelbundet och filtrera vattnet så att kanalerna hålls rena.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur många plattor har växlaren?</span></p>\n<p>40 plattor.</p>\n<p><span style=\"font-weight: 700\">Vilken gänga har portarna?</span></p>\n<p>3/4 tum MNPT, en amerikansk utvändig gänga. Välj kopplingar som passar den.</p>\n<p><span style=\"font-weight: 700\">Vilket tryck tål den?</span></p>\n<p>Konstruktionstrycket är högst 3,0 MPa.</p>\n<p><span style=\"font-weight: 700\">Vilket material är den gjord av?</span></p>\n<p>Rostfritt stål 316L lödat med koppar.</p>\n<p><span style=\"font-weight: 700\">Går den på el?</span></p>\n<p>Växlaren är helt passiv och drivs av flödet i ledningarna.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar den kopparfärgade växlaren med fyra portar från flera håll och de två monteringsfästena.</p>",
+   "seoTitel": "Lödd plattvärmeväxlare 40 plattor, 316L | Fyndplats",
+   "seoBesk": "Lödd plattvärmeväxlare med 40 plattor i rostfritt stål 316L och koppar, fyra portar 3/4 tum MNPT och designtryck högst 3,0 MPa.",
+   "media": [
+    {
+     "id": "b379ce_4a7f09392aec448db2616057ef123f7e~mv2.jpg",
+     "altText": "Två monteringsfästen av rostfritt stål med skruvhål"
+    },
+    {
+     "id": "b379ce_0379bd15d54144cb979c5600b8e53944~mv2.jpg",
+     "altText": "Plattvärmeväxlare liggande med fyra gängade portar och etikett"
+    },
+    {
+     "id": "b379ce_cf03b545029e48c1a51d56f5686c4640~mv2.jpg",
+     "altText": "Växlaren sedd från kortsidan med kopparfärgade plattor"
+    },
+    {
+     "id": "b379ce_149c10e2daf44e63981f6763d6e4f39d~mv2.jpg",
+     "altText": "Växlaren med två monteringsfästen runt plattorna"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Värme, ventilation & AC"
+   ],
+   "sku": "FP-plattvarmevaxlare-40-plattor",
+   "variantId": "afd24cfa-34f2-422c-b6a1-74cffdfa99b9",
+   "textHash": "2f9607a9fe388a82",
+   "textTecken": 2454
+  },
+  {
+   "kort": "068fb717",
+   "pid": "068fb717-dd5d-4879-b9d7-25fe207e09a0",
+   "namn": "Hopfällbar solpanel 200 W, monokristallin, med USB-C och DC",
+   "slug": "hopfallbar-solpanel-200-w-usb-c",
+   "html": "<p>Hopfällbar solpanel på 200 W med monokristallina celler och en verkningsgrad på minst 24 procent. Ladda telefonen, surfplattan eller en bärbar kraftstation.</p>\n\n<h2>Många uttag</h2>\n<p>Panelen har en USB-A-port, en USB-A-port med snabbladdning QC 3.0, en USB-C-port och en DC-utgång för laddning av flera saker samtidigt.</p>\n\n<h2>Till kraftstationen</h2>\n<p>Den inbyggda kabeln med kontakt av typen MC4 och adapterkabeln med bland annat XT60 och DC5521 passar de flesta kraftstationer.</p>\n\n<h2>Fälls ihop</h2>\n<p>Hopfälld mäter panelen 610 x 610 x 60 mm och utfälld 2230 x 610 x 55 mm. Den väger 6,67 kg och passar camping, husbil och fisketur.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Effekt 200 W</p></li>\n<li><p>Verkningsgrad minst 24 procent</p></li>\n<li><p>USB-A, USB-C och DC</p></li>\n<li><p>Inbyggd kabel med MC4</p></li>\n<li><p>Fälls ihop</p></li>\n<li><p>Vikt 6,67 kg</p></li>\n<li><p>Drift -10 till 65 grader</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 200 W</p></li>\n<li><p><span style=\"font-weight: 700\">Celltyp:</span> monokristallin, 16BB PERC</p></li>\n<li><p><span style=\"font-weight: 700\">Verkningsgrad:</span> minst 24 procent</p></li>\n<li><p><span style=\"font-weight: 700\">Utfälld storlek:</span> 2230 x 610 x 55 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Hopfälld storlek:</span> 610 x 610 x 60 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Drifttemperatur:</span> -10 till 65 grader</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 6,67 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av cellerna med en mjuk fuktig trasa och låt panelen torka före hopfällning.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vad kan jag ladda med panelen?</span></p>\n<p>Telefoner, surfplattor och bärbara kraftstationer.</p>\n<p><span style=\"font-weight: 700\">Vilka uttag finns?</span></p>\n<p>USB-A, USB-A med QC 3.0, USB-C, DC och en kabel med MC4.</p>\n<p><span style=\"font-weight: 700\">Hur stor är den hopfälld?</span></p>\n<p>610 x 610 x 60 mm.</p>\n<p><span style=\"font-weight: 700\">Hur mycket väger den?</span></p>\n<p>6,67 kg.</p>\n<p><span style=\"font-weight: 700\">Hur får jag ut mest effekt?</span></p>\n<p>Vrid panelen så att solen träffar den rakt framifrån och håll den fri från skugga.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar den utfällda panelen från flera vinklar och den hopfällda väskan med kabel.</p>",
+   "seoTitel": "Hopfällbar solpanel 200 W med USB-C och DC | Fyndplats",
+   "seoBesk": "Hopfällbar solpanel på 200 W med minst 24 procents verkningsgrad, USB-A, USB-C, DC och kabel med MC4. För camping, husbil och kraftstation.",
+   "media": [
+    {
+     "id": "b379ce_b1ee379d70db41029a055a69ba1d058b~mv2.jpg",
+     "altText": "Utfälld mörk solpanel i fyra delar sedd snett uppifrån"
+    },
+    {
+     "id": "b379ce_e334749c228a4132aeb928d3684e980c~mv2.jpg",
+     "altText": "Utfälld solpanel och hopfälld väska med kabel bredvid"
+    },
+    {
+     "id": "b379ce_b82ce360f752497c9adbe1a901453122~mv2.jpg",
+     "altText": "Solpanelen uppställd på sina stöd"
+    },
+    {
+     "id": "b379ce_c27c475b802e40a6bbf36eeff7eefdb4~mv2.jpg",
+     "altText": "Solpanelen rakt framifrån med handtag på båda sidor"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Elbilsladdning & solenergi"
+   ],
+   "sku": "FP-solpanel-200-w-hopfallbar",
+   "variantId": "889b8c32-41a3-433e-bcd0-44e1c922a905",
+   "textHash": "3017b1b117968d40",
+   "textTecken": 2436
+  },
+  {
+   "kort": "5d19b42c",
+   "pid": "5d19b42c-f3a8-4234-96bd-e5983069f1cf",
+   "namn": "Kassaskåp med inkastfack och kodlås, 36 x 30 x 45 cm, svart",
+   "slug": "kassaskap-inkastfack-kodlas-45-cm",
+   "html": "<p>Kassaskåp i kolstål med inkastfack för kontanter och dokument, elektroniskt kodlås och två nödnycklar. Yttermåttet är 36 x 30 x 45 cm.</p>\n\n<h2>Lägg in med stängd dörr</h2>\n<p>Den övre luckan tar emot kuvert och sedlar som faller ned i skåpet. En tandad spärr gör det svårare att fiska upp innehållet.</p>\n\n<h2>Kodlås och nycklar</h2>\n<p>Låset programmeras med två koder, och två nycklar finns för nödfall. Låsbultarna sitter i dörrens sida.</p>\n\n<h2>Stadig montering</h2>\n<p>Stommen är 1,2 mm och dörren 3 mm kolstål. Två hål i baksidan gör att du kan skruva fast skåpet i vägg, golv eller inne i en möbel.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Inkastfack upptill</p></li>\n<li><p>Elektroniskt kodlås</p></li>\n<li><p>Två nödnycklar</p></li>\n<li><p>Dörr i 3 mm stål</p></li>\n<li><p>Två monteringshål</p></li>\n<li><p>Invändigt 25,4 x 25,4 x 42 cm</p></li>\n<li><p>Färg svart</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Utvändigt mått:</span> 36 x 30 x 45 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Invändigt mått:</span> 25,4 x 25,4 x 42 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Dörrtjocklek:</span> 3 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Stomme:</span> 1,2 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> kolstål</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> svart</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av skåpet med en torr trasa och byt batterierna i kodlåset när de börjar ta slut.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur lägger jag in pengar med dörren stängd?</span></p>\n<p>Genom inkastfacket upptill.</p>\n<p><span style=\"font-weight: 700\">Vad gör jag om jag glömmer koden?</span></p>\n<p>Öppna med en av de två nödnycklarna. Förvara dem på en annan plats än skåpet.</p>\n<p><span style=\"font-weight: 700\">Hur stort är utrymmet inuti?</span></p>\n<p>25,4 x 25,4 x 42 cm.</p>\n<p><span style=\"font-weight: 700\">Går det att skruva fast?</span></p>\n<p>Ja, genom de två hålen i baksidan.</p>\n<p><span style=\"font-weight: 700\">Var kan det användas?</span></p>\n<p>Hemma, på kontoret och i butik.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar det svarta skåpet med inkastfack och knappsats framifrån, från sidorna och bakifrån.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Skruva fast skåpet i vägg eller golv och förvara nödnycklarna på en annan plats.</li>\n</ul>",
+   "seoTitel": "Kassaskåp med inkastfack och kodlås | Fyndplats",
+   "seoBesk": "Kassaskåp i kolstål med inkastfack, elektroniskt kodlås och två nödnycklar. Yttermått 36 x 30 x 45 cm och hål för väggmontering.",
+   "media": [
+    {
+     "id": "b379ce_5e34c268111b4be29fac99cfdf66563f~mv2.jpg",
+     "altText": "Svart kassaskåp med inkastlucka och knappsats sett framifrån"
+    },
+    {
+     "id": "b379ce_51036adf5dcb4a6cb04a0b2d88405c5f~mv2.jpg",
+     "altText": "Kassaskåpet snett framifrån med nyckel i låset"
+    },
+    {
+     "id": "b379ce_07c53ccc66774660b6865773c4dbf74b~mv2.jpg",
+     "altText": "Kassaskåpets baksida med två monteringshål"
+    },
+    {
+     "id": "b379ce_338f5fd688214880ae8ea0ba25493116~mv2.jpg",
+     "altText": "Kassaskåpet från andra hållet med knappsatsen"
+    }
+   ],
+   "kat": [
+    "Hem & Inredning",
+    "Kassaskåp"
+   ],
+   "sku": "FP-kassaskap-inkast-45-cm",
+   "variantId": "ef136daf-fd5a-4cd8-ba50-4d38d55669d8",
+   "textHash": "14dbced5db3b9ade",
+   "textTecken": 2408
+  }
+ ]
+}

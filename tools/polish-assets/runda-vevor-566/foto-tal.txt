@@ -1,0 +1,5 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+27561da1 80 800 mm i källan är 80 cm
+9a9669c6 100 1000 mm i källan är 100 cm
+e54f3b23 96 961 mm i källan är cirka 96 cm
