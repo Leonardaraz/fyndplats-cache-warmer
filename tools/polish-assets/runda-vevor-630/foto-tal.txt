@@ -1,0 +1,17 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+547ddb9d 152 omräknat från 60 tum
+547ddb9d 109 omräknat från 1090 mm
+7821d953 20 8 tum
+7821d953 18 7 tum
+7821d953 12,5 5 tum
+7821d953 11,5 4,5 tum
+7821d953 9 3,5 tum
+7821d953 15 15 delar
+a0a86eec 50 2 tum
+a0a86eec 225 lastkapacitet i punktlistan
+487ea98c 1,5 ölslang i punktlistan
+5ec0935e 8 0,05 x 8 m i specifikationen
+3397da3f 38 3,8 cm i punktlistan
+3397da3f 62 6,2 cm i punktlistan
+7821d953 6 sex stekknivar
