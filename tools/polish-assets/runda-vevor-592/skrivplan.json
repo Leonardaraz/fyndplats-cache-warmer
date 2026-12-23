@@ -2,49 +2,6 @@
  "runda": "runda-vevor-592",
  "produkter": [
   {
-   "kort": "98153003",
-   "pid": "98153003-5394-4a94-b0d5-73c6072e701d",
-   "namn": "Hydraulisk lyftbordsvagn 227 kg med sax, lyfter till 720 mm",
-   "slug": "lyftbordsvagn-hydraulisk-sax",
-   "html": "<p>Lyft godset till bekväm arbetshöjd och rulla det dit det ska. Lyftbordsvagnen bär 227 kg och pumpas upp med foten till 720 mm.</p>\n\n<h2>Pumpa med foten</h2>\n<p>Den breda fotpedalen driver hydraulpumpen, och en spak vid handtaget sänker plattan i kontrollerad takt.</p>\n\n<h2>Stadig sax</h2>\n<p>Sax och platta är av kallvalsat stål med pulverlack som står emot rost.</p>\n\n<h2>Rullar och står still</h2>\n<p>Svängbara hjul i PU gör vagnen lätt att styra, och låset håller den på plats.</p>\n\n<h2>Halkfri platta</h2>\n<p>Gummiytan hindrar lådor och verktyg från att glida när du kör.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Bär 227 kg</p></li>\n<li><p>Lyfter 220 till 720 mm</p></li>\n<li><p>Platta 700 x 450 mm</p></li>\n<li><p>Fotpumpad hydraulik</p></li>\n<li><p>Låsbara hjul</p></li>\n<li><p>Halkfri gummiyta</p></li>\n<li><p>Överlyftningsskydd</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Lastkapacitet:</span> 227 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Lyftområde:</span> 220 till 720 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Platta:</span> 700 x 450 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Sax:</span> Enkel</p></li>\n<li><p><span style=\"font-weight: 700\">Pump:</span> Hydraulisk, fotmanövrerad</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Q235 kallvalsat stål</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 45 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av vagnen, smörj leder och hjul med jämna mellanrum och kontrollera att hydrauliken är tät.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur tung last klarar den?</span></p>\n<p>Upp till 227 kg.</p>\n<p><span style=\"font-weight: 700\">Hur högt lyfter den?</span></p>\n<p>Från 220 mm till 720 mm.</p>\n<p><span style=\"font-weight: 700\">Hur sänker jag plattan?</span></p>\n<p>Med frigöringsspaken vid handtaget.</p>\n<p><span style=\"font-weight: 700\">Hur stor är plattan?</span></p>\n<p>700 x 450 mm.</p>\n<p><span style=\"font-weight: 700\">Kan den stå låst?</span></p>\n<p>Ja, hjulen har lås.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Vagnen sänkt och upplyft, och i arbete på ett lager.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Håll vikten högst 227 kg och fördela den mitt på plattan.</li>\n<li>Håll händer och fötter borta från saxen när plattan rör sig.</li>\n<li>Fäll in skyddsstången innan du arbetar under en upplyft platta.</li>\n<li>Lås hjulen när du lastar och lossar.</li>\n</ul>",
-   "seoTitel": "Hydraulisk lyftbordsvagn 227 kg | Fyndplats",
-   "seoBesk": "Lyftbordsvagn med hydraulisk sax, 227 kg lastkapacitet, lyfthöjd 220 till 720 mm, platta 700 x 450 mm och låsbara hjul.",
-   "media": [
-    {
-     "id": "b379ce_f6e8440abbe840a68697a41e20576310~mv2.jpg",
-     "altText": "Svart lyftbordsvagn med nedsänkt platta och handtag"
-    },
-    {
-     "id": "b379ce_a23f29c7068343b6a65f86883ca75c93~mv2.jpg",
-     "altText": "Man skjuter vagnen lastad med lådor i ett lager"
-    },
-    {
-     "id": "b379ce_237b543396e84362b911ab61ab23a8a8~mv2.jpg",
-     "altText": "Lyftbordsvagnen upplyft med saxen synlig"
-    },
-    {
-     "id": "b379ce_1777a8e730414af9b05309c3108dbabd~mv2.jpg",
-     "altText": "Vagnen från sidan med nedsänkt platta"
-    },
-    {
-     "id": "b379ce_8555becc752742d0918739aa71d636a6~mv2.jpg",
-     "altText": "Upplyft vagn snett uppifrån med fotpedal"
-    },
-    {
-     "id": "b379ce_c5af4877135d46458d6ad483ca131d89~mv2.jpg",
-     "altText": "Lyftbordsvagnen upplyft sedd snett framifrån"
-    }
-   ],
-   "kat": [
-    "Verktyg & Maskiner",
-    "Lyft & transport"
-   ],
-   "sku": "FP-lyftbordsvagn-227kg",
-   "variantId": "b939335f-c094-4ef8-920e-20479290b302",
-   "textHash": "984b37e3b4570b16",
-   "textTecken": 2471
-  },
-  {
    "kort": "b775aa65",
    "pid": "b775aa65-1947-4611-96aa-640bc98f111d",
    "namn": "Handtelfer 1 ton med 6 m lyfthöjd, kedja G80, orange",
