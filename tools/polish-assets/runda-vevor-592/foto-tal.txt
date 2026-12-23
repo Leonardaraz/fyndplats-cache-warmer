@@ -1,0 +1,7 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+b775aa65 1 märkskylten visar 1T
+b775aa65 6 märkskylten visar 6m
+aa9c8ff2 12,7 1/2 tum i källan omräknat till mm
+aa9c8ff2 9,5 3/8 tum i källan omräknat till mm
+aa9c8ff2 6,4 1/4 tum i källan omräknat till mm

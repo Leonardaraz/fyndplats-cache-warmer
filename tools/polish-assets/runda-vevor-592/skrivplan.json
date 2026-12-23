@@ -1,0 +1,317 @@
+{
+ "runda": "runda-vevor-592",
+ "produkter": [
+  {
+   "kort": "98153003",
+   "pid": "98153003-5394-4a94-b0d5-73c6072e701d",
+   "namn": "Hydraulisk lyftbordsvagn 227 kg med sax, lyfter till 720 mm",
+   "slug": "lyftbordsvagn-hydraulisk-sax",
+   "html": "<p>Lyft godset till bekväm arbetshöjd och rulla det dit det ska. Lyftbordsvagnen bär 227 kg och pumpas upp med foten till 720 mm.</p>\n\n<h2>Pumpa med foten</h2>\n<p>Den breda fotpedalen driver hydraulpumpen, och en spak vid handtaget sänker plattan i kontrollerad takt.</p>\n\n<h2>Stadig sax</h2>\n<p>Sax och platta är av kallvalsat stål med pulverlack som står emot rost.</p>\n\n<h2>Rullar och står still</h2>\n<p>Svängbara hjul i PU gör vagnen lätt att styra, och låset håller den på plats.</p>\n\n<h2>Halkfri platta</h2>\n<p>Gummiytan hindrar lådor och verktyg från att glida när du kör.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Bär 227 kg</p></li>\n<li><p>Lyfter 220 till 720 mm</p></li>\n<li><p>Platta 700 x 450 mm</p></li>\n<li><p>Fotpumpad hydraulik</p></li>\n<li><p>Låsbara hjul</p></li>\n<li><p>Halkfri gummiyta</p></li>\n<li><p>Överlyftningsskydd</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Lastkapacitet:</span> 227 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Lyftområde:</span> 220 till 720 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Platta:</span> 700 x 450 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Sax:</span> Enkel</p></li>\n<li><p><span style=\"font-weight: 700\">Pump:</span> Hydraulisk, fotmanövrerad</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Q235 kallvalsat stål</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 45 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av vagnen, smörj leder och hjul med jämna mellanrum och kontrollera att hydrauliken är tät.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur tung last klarar den?</span></p>\n<p>Upp till 227 kg.</p>\n<p><span style=\"font-weight: 700\">Hur högt lyfter den?</span></p>\n<p>Från 220 mm till 720 mm.</p>\n<p><span style=\"font-weight: 700\">Hur sänker jag plattan?</span></p>\n<p>Med frigöringsspaken vid handtaget.</p>\n<p><span style=\"font-weight: 700\">Hur stor är plattan?</span></p>\n<p>700 x 450 mm.</p>\n<p><span style=\"font-weight: 700\">Kan den stå låst?</span></p>\n<p>Ja, hjulen har lås.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Vagnen sänkt och upplyft, och i arbete på ett lager.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Håll vikten högst 227 kg och fördela den mitt på plattan.</li>\n<li>Håll händer och fötter borta från saxen när plattan rör sig.</li>\n<li>Fäll in skyddsstången innan du arbetar under en upplyft platta.</li>\n<li>Lås hjulen när du lastar och lossar.</li>\n</ul>",
+   "seoTitel": "Hydraulisk lyftbordsvagn 227 kg | Fyndplats",
+   "seoBesk": "Lyftbordsvagn med hydraulisk sax, 227 kg lastkapacitet, lyfthöjd 220 till 720 mm, platta 700 x 450 mm och låsbara hjul.",
+   "media": [
+    {
+     "id": "b379ce_f6e8440abbe840a68697a41e20576310~mv2.jpg",
+     "altText": "Svart lyftbordsvagn med nedsänkt platta och handtag"
+    },
+    {
+     "id": "b379ce_a23f29c7068343b6a65f86883ca75c93~mv2.jpg",
+     "altText": "Man skjuter vagnen lastad med lådor i ett lager"
+    },
+    {
+     "id": "b379ce_237b543396e84362b911ab61ab23a8a8~mv2.jpg",
+     "altText": "Lyftbordsvagnen upplyft med saxen synlig"
+    },
+    {
+     "id": "b379ce_1777a8e730414af9b05309c3108dbabd~mv2.jpg",
+     "altText": "Vagnen från sidan med nedsänkt platta"
+    },
+    {
+     "id": "b379ce_8555becc752742d0918739aa71d636a6~mv2.jpg",
+     "altText": "Upplyft vagn snett uppifrån med fotpedal"
+    },
+    {
+     "id": "b379ce_c5af4877135d46458d6ad483ca131d89~mv2.jpg",
+     "altText": "Lyftbordsvagnen upplyft sedd snett framifrån"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Lyft & transport"
+   ],
+   "sku": "FP-lyftbordsvagn-227kg",
+   "variantId": "b939335f-c094-4ef8-920e-20479290b302",
+   "textHash": "984b37e3b4570b16",
+   "textTecken": 2471
+  },
+  {
+   "kort": "b775aa65",
+   "pid": "b775aa65-1947-4611-96aa-640bc98f111d",
+   "namn": "Handtelfer 1 ton med 6 m lyfthöjd, kedja G80, orange",
+   "slug": "handtelfer-1-ton-6-m",
+   "html": "<p>Lyft motorn, maskindelen eller balken för hand. Handtelfern klarar 1 ton, lyfter 6 m och har förzinkad kedja i klass G80.</p>\n\n<h2>Håller lasten</h2>\n<p>Den dubbla spärrhaken håller kvar lasten på den höjd du stannar.</p>\n\n<h2>Lätt drag</h2>\n<p>Vid full last krävs 340 N dragkraft i handkedjan.</p>\n\n<h2>Krokar som snurrar</h2>\n<p>Båda krokarna roterar 360 grader och har säkerhetsspärr, så att kedjan hänger rakt.</p>\n\n<h2>Byggd i legerat stål</h2>\n<p>Höljet och den värmebehandlade kedjan tål hårt arbete i garage, lager och verkstad.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Lyfter 1 ton</p></li>\n<li><p>Lyfthöjd 6 m</p></li>\n<li><p>Kedja i klass G80</p></li>\n<li><p>Dragkraft 340 N</p></li>\n<li><p>Svängbara krokar</p></li>\n<li><p>Dubbel spärrhake</p></li>\n<li><p>Väger 11,6 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Lastkapacitet:</span> 1 ton</p></li>\n<li><p><span style=\"font-weight: 700\">Lyfthöjd:</span> 6 m</p></li>\n<li><p><span style=\"font-weight: 700\">Kedja:</span> G80, förzinkad</p></li>\n<li><p><span style=\"font-weight: 700\">Dragkraft vid full last:</span> 340 N</p></li>\n<li><p><span style=\"font-weight: 700\">Kroköppning:</span> 23 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Legerat stål</p></li>\n<li><p><span style=\"font-weight: 700\">Hölje, mått:</span> 130 x 150 x 155 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 11,6 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Håll kedjan ren och lätt smord, förvara telfern torrt och kontrollera krokar och kedja före varje lyft.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur mycket lyfter den?</span></p>\n<p>Upp till 1 ton.</p>\n<p><span style=\"font-weight: 700\">Hur högt?</span></p>\n<p>6 m.</p>\n<p><span style=\"font-weight: 700\">Drivs den med el?</span></p>\n<p>Den drivs för hand när du drar i handkedjan.</p>\n<p><span style=\"font-weight: 700\">Kan jag lyfta en person?</span></p>\n<p>Telfern är gjord för gods.</p>\n<p><span style=\"font-weight: 700\">Hur stor är krokens öppning?</span></p>\n<p>23 mm.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Telfern med kedjor och krokar, i närbild och i en verkstadshall.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Håll lasten högst 1 ton och lyft rakt, med kedjan fri från vridningar.</li>\n<li>Häng telfern i en balk eller ett stativ som tål både last och telfer.</li>\n<li>Stå vid sidan av lasten och håll alla borta från utrymmet under den.</li>\n<li>Byt kedja eller krok som är skadad, töjd eller vriden.</li>\n</ul>",
+   "seoTitel": "Handtelfer 1 ton, lyfthöjd 6 m | Fyndplats",
+   "seoBesk": "Manuell kedjetelfer för 1 ton med 6 m lyfthöjd, förzinkad kedja i klass G80, dubbel spärrhake och krokar som roterar 360 grader.",
+   "media": [
+    {
+     "id": "b379ce_a52ca7114522427b911c063d18f77752~mv2.jpg",
+     "altText": "Orange handtelfer med krok och kedjor"
+    },
+    {
+     "id": "b379ce_ba7c45112e14446094a784377f527b99~mv2.jpg",
+     "altText": "Telfer som lyfter en motordel i en hall"
+    },
+    {
+     "id": "b379ce_19896f45232547349d0ffb6c1f3fbd3f~mv2.jpg",
+     "altText": "Händer drar i telferns handkedja"
+    },
+    {
+     "id": "b379ce_de001e73ecc94de0b0ecec2208c99710~mv2.jpg",
+     "altText": "Telfern snett framifrån med märkskylt"
+    },
+    {
+     "id": "b379ce_6902183f386648f888e92a7771d7af1c~mv2.jpg",
+     "altText": "Telfern från sidan med kedjehjul synligt"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Lyft & transport"
+   ],
+   "sku": "FP-handtelfer-1t-6m",
+   "variantId": "92dd30e7-73ce-45c4-aadb-95fe4334bd16",
+   "textHash": "186318106d58beb2",
+   "textTecken": 2534
+  },
+  {
+   "kort": "f0e5dc9e",
+   "pid": "f0e5dc9e-80ed-4db9-8e20-09439d7b861e",
+   "namn": "Lådskenor 1555 mm med dubbellås och fullt utdrag, 1 par",
+   "slug": "ladskenor-1555-mm-las",
+   "html": "<p>Få ut hela lådan, även den långa i verkstaden eller husbilen. Paret lådskenor är 1555 mm långt, går 1524 mm ut och har lås.</p>\n\n<h2>Hela vägen ut</h2>\n<p>Skenorna i tre delar drar ut lådan 1524 mm så att du når längst in.</p>\n\n<h2>Lås i båda ändar</h2>\n<p>Dubbellåset håller lådan kvar, också på guppig väg.</p>\n\n<h2>Kulor som rullar</h2>\n<p>Dubbla rader kullager ger jämn gång, och nylondämpningen dämpar ljudet.</p>\n\n<h2>Galvaniserat stål</h2>\n<p>Ytan står emot rost och slitage.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>1 par, 1555 mm</p></li>\n<li><p>Utdrag 1524 mm</p></li>\n<li><p>80,74 kg helt utdragen</p></li>\n<li><p>Dubbellås</p></li>\n<li><p>Dubbla kullager</p></li>\n<li><p>Galvaniserat stål</p></li>\n<li><p>76 mm höga skenor</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Antal:</span> 1 par</p></li>\n<li><p><span style=\"font-weight: 700\">Längd:</span> 1555 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Utdrag:</span> 1524 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Höjd:</span> 76 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Tjocklek:</span> 19,5 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Lastkapacitet helt utdragen:</span> 80,74 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Galvaniserat stål</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 15,3 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Håll kulbanorna rena från grus och spån och smörj dem lätt när de går trögt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur långa är skenorna?</span></p>\n<p>1555 mm, med 1524 mm utdrag.</p>\n<p><span style=\"font-weight: 700\">Vad bär de?</span></p>\n<p>80,74 kg när lådan är helt utdragen.</p>\n<p><span style=\"font-weight: 700\">Hur mäter jag rätt längd?</span></p>\n<p>Mät lådan och skåpet invändigt. Skenan ska vara längre än lådans djup.</p>\n<p><span style=\"font-weight: 700\">Hur hög är skenan?</span></p>\n<p>76 mm, och 19,5 mm tjock.</p>\n<p><span style=\"font-weight: 700\">Följer lådorna med?</span></p>\n<p>Du får skenorna. Lådorna på bilden köps separat.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Skenorna ihopskjutna och utdragna samt monterade i lådor på ett flak.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Fördela lasten jämnt och håll den högst 80,74 kg när lådan är utdragen.</li>\n<li>Skruva skenorna i stabilt material som tål lasten.</li>\n<li>Håll fingrarna borta från spåret när lådan skjuts in.</li>\n</ul>",
+   "seoTitel": "Lådskenor 1555 mm med lås, 1 par | Fyndplats",
+   "seoBesk": "1 par kraftiga lådskenor, 1555 mm, med fullt utdrag på 1524 mm, dubbellås och kullager för verkstad, husbil och flak.",
+   "media": [
+    {
+     "id": "b379ce_27141f821b1044e2adf4fd8e0df662f0~mv2.jpg",
+     "altText": "Två långa lådskenor i stål med skruvar"
+    },
+    {
+     "id": "b379ce_3df44e02493d442697578fd468f80ad8~mv2.jpg",
+     "altText": "Lådor med skenor utdragna på ett flak"
+    },
+    {
+     "id": "b379ce_c6234317335f4738982609e55b36c37f~mv2.jpg",
+     "altText": "Ihopskjuten lådskena sedd från sidan"
+    },
+    {
+     "id": "b379ce_85aef15cd0ae41e09358e2cbd532b6bf~mv2.jpg",
+     "altText": "Lådskenan delvis utdragen"
+    },
+    {
+     "id": "b379ce_f8805ae15b7c41f797303f5c486e16eb~mv2.jpg",
+     "altText": "Lådskenan helt utdragen"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Byggmaterial & byggverktyg"
+   ],
+   "sku": "FP-ladskenor-1555mm",
+   "variantId": "7a8ba000-2645-48fc-9577-86bab3923346",
+   "textHash": "f77537cf3e7700ae",
+   "textTecken": 2447
+  },
+  {
+   "kort": "3d0a922f",
+   "pid": "3d0a922f-0544-471d-b2e1-6192aaa888ea",
+   "namn": "Projektorduk 80 tum på stativ, 16:9, höjd 200 till 250 cm",
+   "slug": "projektorduk-80-tum-stativ",
+   "html": "<p>Filmkväll på altanen eller presentation på jobbet. Projektorduken på 80 tum står på eget stativ som ställs mellan 200 och 250 cm.</p>\n\n<h2>Stor och slät yta</h2>\n<p>Duken i polyester ger en bildyta på 178 x 100 cm i formatet 16:9.</p>\n\n<h2>Bred vinkel</h2>\n<p>Med 160 graders betraktningsvinkel ser alla bra, även vid sidan om.</p>\n\n<h2>Ställbart stativ</h2>\n<p>Vrid på rattarna och ställ höjden mellan 200 och 250 cm. Benen i aluminium fälls ihop.</p>\n\n<h2>Uppe på en stund</h2>\n<p>Duken monteras för hand och är snabbt redo för filmen.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>80 tums diagonal</p></li>\n<li><p>Bildyta 178 x 100 cm</p></li>\n<li><p>Format 16:9</p></li>\n<li><p>Höjd 200 till 250 cm</p></li>\n<li><p>Stativ i aluminium</p></li>\n<li><p>Väger 8,1 kg</p></li>\n<li><p>Monteras för hand</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Diagonal:</span> 80 tum, 203,2 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Bildyta:</span> 178 x 100 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Format:</span> 16:9</p></li>\n<li><p><span style=\"font-weight: 700\">Stativhöjd:</span> 200 till 250 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Duk:</span> Polyester</p></li>\n<li><p><span style=\"font-weight: 700\">Stativ:</span> Aluminiumlegering</p></li>\n<li><p><span style=\"font-weight: 700\">Betraktningsvinkel:</span> 160 grader</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 8,1 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av duken med en mjuk, lätt fuktad trasa och låt den torka innan den viks undan.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur stor är bilden?</span></p>\n<p>178 x 100 cm, 80 tum på diagonalen.</p>\n<p><span style=\"font-weight: 700\">Kan jag använda den ute?</span></p>\n<p>Ja, i lugnt väder.</p>\n<p><span style=\"font-weight: 700\">Vilken höjd går att ställa in?</span></p>\n<p>200 till 250 cm.</p>\n<p><span style=\"font-weight: 700\">Följer projektorn med?</span></p>\n<p>Du får duken och stativet. Projektorn köps separat.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>8,1 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Duken på stativ framifrån och bakifrån samt delarna utlagda.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Ställ stativet på plant underlag med benen helt utfällda.</li>\n<li>Ta in duken när det blåser.</li>\n<li>Håll barn och husdjur borta från stativbenen.</li>\n</ul>",
+   "seoTitel": "Projektorduk 80 tum med stativ | Fyndplats",
+   "seoBesk": "Bärbar projektorduk på 80 tum i 16:9 med ställbart stativ i aluminium, höjd 200 till 250 cm, för film och presentationer.",
+   "media": [
+    {
+     "id": "b379ce_c6b266b683d44a48a87ed5465f8668b9~mv2.jpg",
+     "altText": "Vit projektorduk på stativ framifrån"
+    },
+    {
+     "id": "b379ce_48326a75adb04b51acb723f6fc690220~mv2.jpg",
+     "altText": "Projektorduken snett från sidan"
+    },
+    {
+     "id": "b379ce_74cd965336d34d25ae83b5c55b9255c2~mv2.jpg",
+     "altText": "Baksidan av duken med stativ och stång"
+    },
+    {
+     "id": "b379ce_c521d8dcb05b4b08b68e7145338bdd71~mv2.jpg",
+     "altText": "Delarna utlagda: duk, stänger och stativ"
+    }
+   ],
+   "kat": [
+    "Hem & Inredning",
+    "Projektordukar"
+   ],
+   "sku": "FP-projektorduk-80-stativ",
+   "variantId": "cc50c607-7f25-48bb-b0d4-1f97abe03f2d",
+   "textHash": "154822944b2abeea",
+   "textTecken": 2418
+  },
+  {
+   "kort": "54e3cafe",
+   "pid": "54e3cafe-df33-42fc-a18a-0e75b9121ef7",
+   "namn": "Arbetsbord i rostfritt stål på hjul, 762 x 450 mm med hylla",
+   "slug": "arbetsbord-rostfritt-hjul",
+   "html": "<p>Få en extra arbetsyta som går att rulla dit du står. Arbetsbordet i rostfritt stål har en undre hylla och fyra hjul.</p>\n\n<h2>Lätt att hålla rent</h2>\n<p>Skiva, hylla och ben i rostfritt stål torkas av på en stund.</p>\n\n<h2>Två plan</h2>\n<p>Skivan bär 180 kg och den undre hyllan 136 kg.</p>\n\n<h2>Rullar och står</h2>\n<p>Fyra hjul gör bordet flyttbart, och två av dem går att bromsa.</p>\n\n<h2>Ställ hyllan</h2>\n<p>Hyllan kan sättas i 3 höjder efter vad du förvarar.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Rostfritt stål SUS201</p></li>\n<li><p>Skivan bär 180 kg</p></li>\n<li><p>Undre hylla 136 kg</p></li>\n<li><p>4 hjul, 2 bromsade</p></li>\n<li><p>Hyllan i 3 höjder</p></li>\n<li><p>762 x 450 x 860 mm</p></li>\n<li><p>Väger 9,2 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått (L x B x H):</span> 762 x 450 x 860 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Rostfritt stål SUS201, 0,8 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Last skiva:</span> 180 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Last hylla:</span> 136 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Hjul:</span> 4 st, 2 med broms</p></li>\n<li><p><span style=\"font-weight: 700\">Hyllägen:</span> 3</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Silver</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 9,2 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av med varmt vatten och milt diskmedel och eftertorka så att ytan håller glansen. Undvik stålull.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur stort är bordet?</span></p>\n<p>762 x 450 x 860 mm.</p>\n<p><span style=\"font-weight: 700\">Vad bär det?</span></p>\n<p>180 kg på skivan och 136 kg på hyllan.</p>\n<p><span style=\"font-weight: 700\">Kan hjulen låsas?</span></p>\n<p>Två av hjulen har broms.</p>\n<p><span style=\"font-weight: 700\">Kan hyllan flyttas?</span></p>\n<p>Ja, i 3 lägen.</p>\n<p><span style=\"font-weight: 700\">Var passar det?</span></p>\n<p>I kök, restaurang, catering och garage.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bordet från flera håll och insexnyckeln för montering.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Lås bromsarna innan du arbetar vid bordet.</li>\n<li>Lägg tunga saker nederst så att bordet står stadigt.</li>\n<li>Flytta bordet med lätt last och på plant golv.</li>\n</ul>",
+   "seoTitel": "Rostfritt arbetsbord på hjul med hylla | Fyndplats",
+   "seoBesk": "Arbetsbord i rostfritt stål, 762 x 450 x 860 mm, med undre hylla och fyra hjul varav två med broms. Skivan bär 180 kg.",
+   "media": [
+    {
+     "id": "b379ce_70d8a2542540447db20420dcd7a05c04~mv2.jpg",
+     "altText": "Rostfritt arbetsbord på röda hjul med hylla"
+    },
+    {
+     "id": "b379ce_2834b2cb78264e629425ea5eab6e33a6~mv2.jpg",
+     "altText": "Insexnyckel med korsmejsel för montering"
+    },
+    {
+     "id": "b379ce_14a6eb2fd5ad4fda82e95e187c482884~mv2.jpg",
+     "altText": "Arbetsbordet snett från vänster"
+    },
+    {
+     "id": "b379ce_e19ce5afa84c4f6fad0f0e6fa3c69c03~mv2.jpg",
+     "altText": "Arbetsbordet från kortsidan"
+    },
+    {
+     "id": "b379ce_f6980422f8e64090859bf2790928a3e5~mv2.jpg",
+     "altText": "Arbetsbordet rakt framifrån"
+    }
+   ],
+   "kat": [
+    "Företag & Proffs",
+    "Storkök & restaurang"
+   ],
+   "sku": "FP-arbetsbord-rostfritt-hjul",
+   "variantId": "9c072c4a-bc05-4aff-82dd-0fd77139da63",
+   "textHash": "497dc15804097502",
+   "textTecken": 2359
+  },
+  {
+   "kort": "aa9c8ff2",
+   "pid": "aa9c8ff2-df44-454e-9811-99e54af315d0",
+   "namn": "Pommesskärare med 3 knivsatser och sugkoppar för potatis",
+   "slug": "pommesskarare-3-knivar",
+   "html": "<p>Gör pommes på ett enda drag. Skäraren har tre knivsatser för stavar på 12,7, 9,5 eller 6,4 mm och står stadigt på sugkoppar.</p>\n\n<h2>Tre tjocklekar</h2>\n<p>Byt knivsats efter om du vill ha grova klyftor eller tunna strimlor.</p>\n\n<h2>Ta i med hävstången</h2>\n<p>Det långa handtaget med gummigrepp pressar potatisen genom bladen.</p>\n\n<h2>Sitter fast</h2>\n<p>Fyra sugkoppar håller skäraren på plats på en slät bänk.</p>\n\n<h2>Enkel rengöring</h2>\n<p>De rostfria bladen lossas för disk. Ramen är av aluminium och rostfritt stål.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Tre knivsatser</p></li>\n<li><p>12,7, 9,5 och 6,4 mm</p></li>\n<li><p>Fyra sugkoppar</p></li>\n<li><p>Blad i rostfritt stål</p></li>\n<li><p>Gummigrepp</p></li>\n<li><p>Avtagbara blad</p></li>\n<li><p>Väger 2,5 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Knivsatser:</span> 3 st: 12,7, 9,5 och 6,4 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Blad:</span> Rostfritt stål i livsmedelskvalitet</p></li>\n<li><p><span style=\"font-weight: 700\">Ram:</span> Aluminium och rostfritt stål</p></li>\n<li><p><span style=\"font-weight: 700\">Fäste:</span> 4 sugkoppar</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Grön</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 2,5 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Lossa knivsatsen, diska för hand direkt efter användning och torka bladen så att de håller sig fina.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vad kan jag skära?</span></p>\n<p>Potatis, morot, gurka, sötpotatis och liknande.</p>\n<p><span style=\"font-weight: 700\">Vilka storlekar på stavarna?</span></p>\n<p>12,7, 9,5 och 6,4 mm.</p>\n<p><span style=\"font-weight: 700\">Hur sitter den fast?</span></p>\n<p>Med fyra sugkoppar på en slät bänk.</p>\n<p><span style=\"font-weight: 700\">Går bladen att ta loss?</span></p>\n<p>Ja, för rengöring och byte.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>2,5 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Skäraren från flera håll och i användning med potatis.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Bladen är mycket vassa, så håll fingrarna borta och använd potatisen som skjutstöd.</li>\n<li>Byt knivsats försiktigt och förvara lösa blad utom räckhåll för barn.</li>\n<li>Kontrollera att sugkopparna sitter innan du trycker ner handtaget.</li>\n</ul>",
+   "seoTitel": "Pommesskärare med 3 knivsatser | Fyndplats",
+   "seoBesk": "Manuell pommesskärare med knivsatser på 12,7, 9,5 och 6,4 mm, hävstång med gummigrepp och fyra sugkoppar.",
+   "media": [
+    {
+     "id": "b379ce_9efe0acc1f7641e8aae0ed3045ee209f~mv2.jpg",
+     "altText": "Grön pommesskärare snett framifrån"
+    },
+    {
+     "id": "b379ce_18bd56f72dd54fe5a385690eb4b79018~mv2.jpg",
+     "altText": "Pommesskäraren på bänk med skuren potatis"
+    },
+    {
+     "id": "b379ce_2d6dbbff7f164219be1e062793bf9230~mv2.jpg",
+     "altText": "Pommesskäraren med knivgaller framtill"
+    },
+    {
+     "id": "b379ce_8f87abf505a8432a883f236c2bdc2c5a~mv2.jpg",
+     "altText": "Skäraren sedd från andra sidan"
+    },
+    {
+     "id": "b379ce_0e1298e93e344e038c7471034e3ae359~mv2.jpg",
+     "altText": "Skäraren från sidan med långt handtag"
+    }
+   ],
+   "kat": [
+    "Kök & Husgeråd",
+    "Köksredskap & Tillbehör"
+   ],
+   "sku": "FP-pommesskarare-3-knivar",
+   "variantId": "3d7c84cf-6d21-404a-a496-94f51e46f70a",
+   "textHash": "766c19e3ea6af5b0",
+   "textTecken": 2377
+  },
+  {
+   "kort": "4a13ff4e",
+   "pid": "4a13ff4e-f815-43c3-87a2-3066605c2e0d",
+   "namn": "Stöd för underlyft 740 kg, höjd 1372 till 2130 mm, rött",
+   "slug": "stod-underlyft-740-kg",
+   "html": "<p>Stötta upp det som hänger under bilen medan du skruvar. Stödet för lyft bär 740 kg och ställs in från 1372 till 2130 mm.</p>\n\n<h2>Höjden på millimetern</h2>\n<p>Vrid på det lagrade handtaget och den gängade skruven låser sig själv i det läge du valt.</p>\n\n<h2>Gummiräfflad topp</h2>\n<p>Toppen av gummi och metall ger grepp och begränsar att delen glider i sidled.</p>\n\n<h2>Bred bas</h2>\n<p>Den runda foten i stål sprider lasten över golvet.</p>\n\n<h2>I verkstad och garage</h2>\n<p>Praktiskt vid avgassystem, fjädring, hjulupphängning och andra jobb under lyften.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Bär 740 kg</p></li>\n<li><p>Höjd 1372 till 2130 mm</p></li>\n<li><p>Lagrat vridhandtag</p></li>\n<li><p>Självlåsande skruv</p></li>\n<li><p>Räfflad toppdyna</p></li>\n<li><p>Rund stålbas</p></li>\n<li><p>Väger 11,3 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Lastkapacitet:</span> 740 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Höjd:</span> 1372 till 2130 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Fot:</span> 350 x 285 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Q235A kolstål</p></li>\n<li><p><span style=\"font-weight: 700\">Topp:</span> U-formad dyna</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Röd</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 11,3 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Håll skruven ren och lätt smord och förvara stödet stående och torrt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur mycket bär det?</span></p>\n<p>740 kg.</p>\n<p><span style=\"font-weight: 700\">Vilken höjd kan jag ställa?</span></p>\n<p>1372 till 2130 mm.</p>\n<p><span style=\"font-weight: 700\">Ersätter det en lyft?</span></p>\n<p>Stödet är ett komplement som håller en del medan fordonet står i lyften.</p>\n<p><span style=\"font-weight: 700\">Hur justerar jag höjden?</span></p>\n<p>Med det lagrade vridhandtaget.</p>\n<p><span style=\"font-weight: 700\">Vad väger det?</span></p>\n<p>11,3 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Stödet i hel höjd, i en verkstad och närbild på foten.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Håll belastningen högst 740 kg.</li>\n<li>Ställ stödet rakt på ett hårt och plant golv.</li>\n<li>Bär hela fordonet med lyft eller pallbockar och använd stödet till delar.</li>\n<li>Kontrollera att toppen ligger an ordentligt innan du lossar skruvar.</li>\n</ul>",
+   "seoTitel": "Stöd för underlyft 740 kg | Fyndplats",
+   "seoBesk": "Rött underlyftsstöd för 740 kg med lagrat vridhandtag, självlåsande skruv och höjd 1372 till 2130 mm, för jobb i billyft.",
+   "media": [
+    {
+     "id": "b379ce_fcf5e65b419b42a5bfcc2068951d11ac~mv2.jpg",
+     "altText": "Rött underlyftsstöd med svart vridhandtag"
+    },
+    {
+     "id": "b379ce_21afe2a1fef54cbeac52b10cc3523a23~mv2.jpg",
+     "altText": "Stödet uppställt på ett verkstadsgolv"
+    },
+    {
+     "id": "b379ce_c885c2c3ad744c4daf6f839fcf05fe44~mv2.jpg",
+     "altText": "Stödet utdraget med U-formad topp"
+    },
+    {
+     "id": "b379ce_c85241cea88e4d9e90cea17ee3320653~mv2.jpg",
+     "altText": "Stödet sett snett med bred fot"
+    },
+    {
+     "id": "b379ce_7c19a468d975483984550ca974bf4c4c~mv2.jpg",
+     "altText": "Närbild på den röda runda foten"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Domkrafter & billyftar"
+   ],
+   "sku": "FP-stod-underlyft-740kg",
+   "variantId": "d64f369d-01c7-4141-ba98-82277c98125b",
+   "textHash": "c253630f5b256d85",
+   "textTecken": 2426
+  },
+  {
+   "kort": "8170cc6e",
+   "pid": "8170cc6e-1887-4e78-b18f-9e6e224a231a",
+   "namn": "Kompressorkylbox 25 liter med två zoner för 12/24 V och vägguttag",
+   "slug": "kylbox-kompressor-25-liter",
+   "html": "<p>Håll drycken kall i bilen, husbilen eller båten. Kompressorkylboxen rymmer 25 liter i två zoner och går på både 12/24 V och vägguttag.</p>\n\n<h2>Två zoner, två lock</h2>\n<p>Frys i ena facket och kyl i det andra, med egen lucka till varje.</p>\n\n<h2>Ner till 20 minusgrader</h2>\n<p>Ställ temperaturen från minus 20 till plus 20 grader på panelen.</p>\n\n<h2>Styr från mobilen</h2>\n<p>Med Bluetooth och mobilapp ser och ändrar du inställningen på avstånd.</p>\n\n<h2>Flera strömkällor</h2>\n<p>Sladd för cigarettuttag och nätsladd för vägguttag följer med.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>25 liter, två zoner</p></li>\n<li><p>12/24 V och 100 till 240 V</p></li>\n<li><p>Minus 20 till 20 grader</p></li>\n<li><p>Kompressorkylning</p></li>\n<li><p>Bluetooth-app</p></li>\n<li><p>Högst 45 dB</p></li>\n<li><p>Väger 12,4 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Volym:</span> 25 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> DC 12/24 V, AC 100 till 240 V</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 60 W</p></li>\n<li><p><span style=\"font-weight: 700\">Temperatur:</span> Minus 20 till 20 grader</p></li>\n<li><p><span style=\"font-weight: 700\">Ljudnivå:</span> Högst 45 dB</p></li>\n<li><p><span style=\"font-weight: 700\">Yttermått:</span> 618 x 376 x 372 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Grå och blå</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 12,4 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Dra ur strömmen, torka facken med mild tvållösning och låt locken stå öppna tills boxen är torr.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur mycket får plats?</span></p>\n<p>Omkring 30 burkar på 330 ml eller 23 flaskor på 550 ml.</p>\n<p><span style=\"font-weight: 700\">Kan den frysa?</span></p>\n<p>Ja, ner till 20 minusgrader.</p>\n<p><span style=\"font-weight: 700\">Kan jag använda den hemma?</span></p>\n<p>Ja, med nätsladden i ett vägguttag på 100 till 240 V.</p>\n<p><span style=\"font-weight: 700\">Klarar den lutning?</span></p>\n<p>Den arbetar normalt upp till 45 graders lutning.</p>\n<p><span style=\"font-weight: 700\">Hur drar den ström i ECO-läge?</span></p>\n<p>Under 41 W.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Kylboxen öppen och stängd, fylld med drycker och i ett bagageutrymme.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Håll ventilationsöppningarna fria.</li>\n<li>Fäst boxen så att den ligger kvar vid inbromsning.</li>\n<li>Kontrollera bilbatteriet innan du låter boxen gå med motorn av.</li>\n<li>Skydda kontakter och sladdar mot väta.</li>\n</ul>",
+   "seoTitel": "Kompressorkylbox 25 liter, två zoner | Fyndplats",
+   "seoBesk": "Bärbar kylbox på 25 liter med kompressor, två zoner från minus 20 till 20 grader, Bluetooth-app och drift på 12/24 V eller vägguttag.",
+   "media": [
+    {
+     "id": "b379ce_8d3d0f8d41124241968ce2c28959b85f~mv2.jpg",
+     "altText": "Grå kylbox med båda locken uppfällda"
+    },
+    {
+     "id": "b379ce_e737ff86a73d413881d5d1b224c7101a~mv2.jpg",
+     "altText": "Kvinna ställer drycker i kylboxen i bagaget"
+    },
+    {
+     "id": "b379ce_49f8b4b76f05437ea6c41cf23525993b~mv2.jpg",
+     "altText": "Stängd kylbox med kontrollpanel"
+    },
+    {
+     "id": "b379ce_b581b5b2c8fb40f192222b2ffd9779b4~mv2.jpg",
+     "altText": "Kylboxen snett från motsatt håll"
+    },
+    {
+     "id": "b379ce_ca20be631d9540dd99421a50f035ea66~mv2.jpg",
+     "altText": "Öppen kylbox fylld med flaskor och mat"
+    }
+   ],
+   "kat": [
+    "Sport & Fritid",
+    "Camping & kylboxar"
+   ],
+   "sku": "FP-kylbox-kompressor-25l",
+   "variantId": "d892b1a3-3eb4-4946-ae96-555843b4248f",
+   "textHash": "18959befea5e5864",
+   "textTecken": 2611
+  }
+ ]
+}
