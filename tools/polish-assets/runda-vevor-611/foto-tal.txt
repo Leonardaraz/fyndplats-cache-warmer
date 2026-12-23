@@ -1,0 +1,5 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+773f45f3 2 två sidobord syns på bilderna
+01755211 48,5 djupet 19,1 tum omräknat
+01755211 95 höjden 37,4 tum omräknad
