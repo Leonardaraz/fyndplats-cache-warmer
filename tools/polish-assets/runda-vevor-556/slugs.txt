@@ -1,5 +1,5 @@
 d7c7c7d7 dieselvarmare-5-liter-med-app
-b8b712e0 bensindriven-stangsag-25-cc
+b8b712e0 bensindriven-stangsag-25-cc-2-74-m
 b926aed7 massagestol-3d-nollgravitation
 590d29b2 filterpatron-kdf-kokosnotskol
 3e42eb0e aktivitetsbord-barn-sand-vatten
