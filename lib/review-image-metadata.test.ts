@@ -19,11 +19,18 @@ async function mobilfoto(): Promise<Buffer> {
     .jpeg()
     .withExif({
       IFD0: { Copyright: "Kund" },
-      // Koordinaterna ett mobilfoto bar med sig.
-      GPSIFD: { GPSLatitudeRef: "N", GPSLatitude: "59/1 20/1 0/1" },
+      // Koordinaterna ett mobilfoto bar med sig. IFD3 ar GPS-delen i sharp.
+      // Nyckeln hette GPSIFD till 2026-12-23: sharp 0.34 slangde den tyst, sa
+      // testbilden bar aldrig nagra koordinater. Sharp 0.35 kastar i stallet.
+      IFD3: { GPSLatitudeRef: "N", GPSLatitude: "59/1 20/1 0/1" },
     })
     .withXmp(AI_XMP)
     .toBuffer();
+}
+
+/** Pekaren till GPS-delen i EXIF (tagg 0x8825), i bada byteordningarna. */
+function harGps(exif: Buffer): boolean {
+  return exif.includes(Buffer.from([0x25, 0x88])) || exif.includes(Buffer.from([0x88, 0x25]));
 }
 
 describe("processReviewImage — metadata", () => {
@@ -33,6 +40,7 @@ describe("processReviewImage — metadata", () => {
     return (async () => {
       const fore = await sharp(await mobilfoto()).metadata();
       assert.ok(fore.exif, "testbilden ska ha EXIF att bli av med");
+      assert.ok(harGps(fore.exif), "testbilden ska bara riktiga koordinater");
 
       const efter = await sharp(await processReviewImage(await mobilfoto())).metadata();
       assert.equal(efter.exif, undefined, "EXIF (och darmed GPS) ska vara borta");
