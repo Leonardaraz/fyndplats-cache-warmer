@@ -1,0 +1,127 @@
+{
+  "66c5e886": {
+    "productId": "66c5e886-6b65-43cd-8d87-2e28864400df",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "aaae8b9f": {
+    "productId": "aaae8b9f-c4c8-418b-8ba8-fe8c198d642b",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-2fkssn",
+        "betyg": 4,
+        "datum": "2026-10-28",
+        "foton": 0,
+        "text": "L'installation est assez simple. J'y ai installé un brise-vue. Les poteaux manquent d'épaisseur. La tempête en a tordue un. Je vais être obligé de les renforcer."
+      }
+    ]
+  },
+  "4762b72d": {
+    "productId": "4762b72d-8316-4c4e-8214-048c5c99fc99",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1kgedyi",
+        "betyg": 5,
+        "datum": "2026-10-08",
+        "foton": 0,
+        "text": "Can you please send us the invoice? Thank you. Kind regards, Fó-Ka Plussz Bt"
+      },
+      {
+        "id": "gen-17b2bqc",
+        "betyg": 5,
+        "datum": "2026-09-10",
+        "foton": 0,
+        "text": "Super rapport qualité prix comparé à d autres fournisseurs"
+      }
+    ]
+  },
+  "9fc5c8f9": {
+    "productId": "9fc5c8f9-3f5a-44f2-905e-c8338a1d7d44",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1mazgen",
+        "betyg": 5,
+        "datum": "2026-10-04",
+        "foton": 0,
+        "text": "looks great. It seems useful. Bigger than expected, which can be only good."
+      },
+      {
+        "id": "gen-nsahqs",
+        "betyg": 5,
+        "datum": "2026-09-09",
+        "foton": 1,
+        "text": "These things are awsome I have used the heck out of them already, simple, strong and cheap 21 dollars for 2.. they are nice. Had it hooked to my kicker so my buggy wouldnt go off a cliff. Quick to use!!"
+      }
+    ]
+  },
+  "9e3a19bd": {
+    "productId": "9e3a19bd-a63c-4d6c-ba37-d9ff41d63fa2",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "bfce738c": {
+    "productId": "bfce738c-40f1-43a6-9c4b-a3bf577dcabb",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "d3a3e3c2": {
+    "productId": "d3a3e3c2-b00e-41e8-8fe5-e054adb60d23",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": [
+      {
+        "id": "gen-2ou5c8",
+        "betyg": 4,
+        "datum": "2025-10-12",
+        "foton": 0,
+        "text": "It didn’t come with tickets which I was counting on for the event I was putting on. Luckily my daughter had some different tickets"
+      },
+      {
+        "id": "gen-11b2bju",
+        "betyg": 4,
+        "datum": "2025-06-20",
+        "foton": 0,
+        "text": "Good overall, but it’s missing a handle for spinning. You have to carefully control the speed when turning it, otherwise the tickets stick to the sides and don’t come out properly."
+      }
+    ]
+  },
+  "0bb3b8e7": {
+    "productId": "0bb3b8e7-52ee-4cca-a37a-cbfc15fcf926",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  }
+}
