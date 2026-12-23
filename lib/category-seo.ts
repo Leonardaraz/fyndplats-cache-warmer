@@ -96,7 +96,7 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
       "Tvåsitssoffor från 110 cm, tresitssoffor, hörnsoffor med vändbar schäslong, modulsoffor i U-form, bäddsoffor och reclinersoffor i manchester och chenille.",
   },
   "matbord-stolar": {
-    title: "Matbord & matstolar – klaffbord och barstolar",
+    title: "Matbord & matstolar – runda bord och barstolar",
     description:
       "Matbord i trä och glas, runda köksbord, klaffbord och utdragbara bord från 120 till 200 cm, matstolar i 2- och 4-pack, matbänkar och barstolar.",
   },
@@ -190,6 +190,11 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
     description:
       "Väggdekor i metall, 3D-tavlor, konstgjorda träd och buxbomar i kruka, LED-björkar, växtpiedestaler och väggkrukor för inne och ute.",
   },
+  dieselvarmare: {
+    title: "Dieselvärmare till garage, husbil och båt",
+    description:
+      "Dieselvärmare för garage, husbil, husvagn och båt: portabla allt-i-ett med inbyggd tank, värmare med separat tank, app eller fjärrkontroll, och tillbehör.",
+  },
   "elbilar-for-barn": {
     title: "Elbil för barn – fyrhjuling, traktor & gokart",
     description:
@@ -214,6 +219,11 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
     title: "Förvaring – förvaringsbänk, skåp & hurts på hjul",
     description:
       "Förvaringsbänkar och puffar med plats under locket, förvaringsskåp, låsbara hurtsar, smala köksskåp, torkvagnar, klädställningar och leksaksförvaring.",
+  },
+  fotbollsmal: {
+    title: "Fotbollsmål för barn och trädgård – med nät",
+    description:
+      "Fotbollsmål med nät till trädgården: popup-mål som viks ihop, hopfällbara minimål, mål i stål, metall och plast, och mål med barriärnät som stoppar bollen.",
   },
   "friluftsliv-resa": {
     title: "Campingutrustning – tält, sovsäckar, resväskor",
@@ -340,6 +350,11 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
     description:
       "Klädhängare och klädställningar på hjul, med skohylla eller paraplyställ, hallmöbler med krokar och bänk samt hallbänkar och sittbänkar med förvaring.",
   },
+  klaffbord: {
+    title: "Klaffbord & slagbord – hopfällbara matbord",
+    description:
+      "Klaffbord till kök och matplats: runda, ovala och rektangulära, på hjul, med hyllor, lådor eller skåp. Fäll upp klaffarna till middagen och ner däremellan.",
+  },
   klostrad: {
     title: "Klösträd & kattträd – takhöga och klöspelare",
     description:
@@ -460,6 +475,11 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
     description:
       "Redskapsbodar och skjul i plåt, plast och trä, trädgårdsskåp och cykeltält för redskap, cyklar och trädgårdsprylar. Välj efter yta, höjd, material och golv.",
   },
+  rutschkanor: {
+    title: "Rutschkana för barn – inomhus och utomhus",
+    description:
+      "Rutschkanor för småbarn och större barn: fristående kanor, lekset med gunga, klätterställningar i trä med rutschkana, lekstugor och vattenrutschkana.",
+  },
   sandlador: {
     title: "Sandlåda med tak – sandlådor i trä för barn",
     description:
@@ -555,6 +575,11 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
     description:
       "Träningsbänkar som fälls ihop, med ryggstöd i flera lägen, benrullar eller skivstångsställ, plus scottbänk, sit-up-bänkar och en bänk i trä med hantelfack.",
   },
+  tunnelvaxthus: {
+    title: "Tunnelväxthus & odlingstunnel med stålram",
+    description:
+      "Tunnelväxthus och foliehus med stålram och duk av PE-plast, dörr i gaveln och nätfönster för vädring. Välj ståhöjd eller en låg tunnel över odlingsbädden.",
+  },
   "tv-bankar": {
     title: "TV-bänk – 80 till 200 cm, med lådor och LED",
     description:
@@ -571,7 +596,7 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
       "Uppresningsfåtöljer som lyfter och tippar sitsen framåt när du ska resa dig och fälls bakåt till liggläge, med eller utan massage och ländvärme.",
   },
   "utelek-spel": {
-    title: "Studsmatta för barn, basketkorg & gungor",
+    title: "Studsmatta för barn, gungställning & hoppborg",
     description:
       "Studsmattor för barn med skyddsnät, basketkorgar för väggen, flyttbart basketställ, gungställning, fågelbogunga, hoppborg med pool och sandlådor.",
   },
@@ -595,10 +620,15 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
     description:
       "Vattenkokare på 1,5 och 1,7 liter, brödrostar för två eller fyra skivor och frukostset där kokaren och rosten matchar, flera med temperaturval och varmhållning.",
   },
-  "vaxthus-odling": {
-    title: "Tunnelväxthus, väggväxthus & drivbänkar",
+  vaxthus: {
+    title: "Växthus – miniväxthus, väggväxthus & drivhus",
     description:
-      "Tunnelväxthus och foliehus från 3 × 1 till 6 × 3 m, väggväxthus, växthus i aluminium och polykarbonat, drivbänkar och odlingslådor i metall och trä.",
+      "Växthus till trädgård, altan och balkong: miniväxthus med hyllor, väggväxthus mot huset, tomatväxthus med duk och växthus i aluminium med polykarbonat.",
+  },
+  "vaxthus-odling": {
+    title: "Växthusplast, drivbänk & odlingstillbehör",
+    description:
+      "Drivbänkar till den tidiga sådden, växthusplast på rulle, ersättningsdukar, skivor av polykarbonat, växthusvärmare, växtlampor och spaljéer till odlingen.",
   },
   "vedstall-vedbodar": {
     title: "Vedställ & vedbod – vedförvaring inne och ute",
@@ -626,9 +656,9 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
       "Garagedomkrafter och luftdomkrafter, takräcke, takkorg och takväska, handvinschar för båt och trailer, mc-lyftar, dieselvärmare, spännband och lastramper.",
   },
   bollsport: {
-    title: "Fotbollsmål & basketställ – volleyboll, tennis",
+    title: "Basketkorg & rebounder – volleyboll, tennis",
     description:
-      "Fotbollsmål från 90 × 60 till 300 × 200 cm, basketställ och väggkorgar, nät för volleyboll, badminton och pickleball, studsnät och tennisbollsvagnar.",
+      "Basketkorgar för väggen, basketställ på hjul, rebounders för fotboll, nät för volleyboll, badminton och pickleball, tennisbollsvagnar och fotbollsmål.",
   },
   "elbilsladdning-solenergi": {
     title: "Elbilsladdare & solpanel – laddkabel och solel",

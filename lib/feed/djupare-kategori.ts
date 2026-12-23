@@ -82,6 +82,9 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
     R(/stol/, 5886, "Furniture > Chairs > Kitchen & Dining Room Chairs"),
     R(/bord/, 4355, "Furniture > Tables > Kitchen & Dining Room Tables"),
   ],
+  klaffbord: [
+    R(/matgrupp|bord (med|och) (två|tre|fyra|sex|åtta|\d+) (stolar|pallar)|bord med stolar/, 6347, "Furniture > Furniture Sets > Kitchen & Dining Furniture Sets"),
+  ],
   skrivbord: [
     // Här ligger också skärmstöd, skrivbordsstativ, bordsskivor och arkivskåp.
     // Skärmstödet bara först i namnet: "datorbord med monitorställ" är ett bord.
@@ -555,6 +558,16 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
     R(/basketkorg|basketställning/, 3552, "Toys & Games > Toys > Sports Toys > Basketball Toys"),
     // Saknade kategori helt (varning 157). Grundare än tre nivåer, men rätt gren.
     R(null, 1249, "Toys & Games > Outdoor Play Equipment"),
+  ],
+  // Samma ordning som i Leksaker & Spel, så att en vara får samma nod oavsett
+  // vilken av sidorna som står först på den.
+  rutschkanor: [
+    R(SKUMKLOSSAR, 3172, "Toys & Games > Toys > Building Toys > Foam Blocks"),
+    R(/vattenrutschkana/, 6464, "Toys & Games > Outdoor Play Equipment > Water Play Equipment"),
+    R(/hoppborg/, 6396, "Toys & Games > Outdoor Play Equipment > Inflatable Bouncers"),
+    R(/rutschkan|rutschban/, null, BEHALL),
+    R(/lekstuga|lekhus/, 1251, "Toys & Games > Outdoor Play Equipment > Playhouses"),
+    R(/gungställning|lekställning|klätterställning|klätterkupol|klättertorn/, 6271, "Toys & Games > Outdoor Play Equipment > Swing Sets & Playsets"),
   ],
   "baby-smabarn": [
     R(/barnvagn|sittvagn|sulky|syskonvagn|joggingvagn/, 568, "Baby & Toddler > Baby Transport > Baby Strollers"),

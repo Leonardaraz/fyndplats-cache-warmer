@@ -176,7 +176,15 @@ nyast först och slutar efter N sidor läser alltså bara dem. Uppmätt
 - **Variantsvepet** till flödet hade kapat tyst vid 10 000 varianter runt
   mitten av november. Nu är taket 30 000, och slår det i loggas ett fel.
 
-Tre regler:
+☠️ **Ett tak nära katalogen slår i, och felet i loggen ser ingen (2026-12-22).**
+Märkessvepet (`lib/varumarken-svep.ts`) stannade vid 6 000 varor med märke.
+Katalogen passerade det 2026-12-20. Svepet kastade då vid varje hämtning, 157
+fel på två dygn, och kartan förnyades aldrig: 691 VEVOR-varor stod som Fyndplats
+i Google-, Pinterest- och Prisjaktflödet. Taket är nu 50 000. Två tak till låg
+nära och är höjda samtidigt: varianterna i Google-flödet (23 904 av 30 000, nu
+200 000) och varorna med val (1 999 av 3 000, nu 20 000).
+
+Fyra regler:
 
 1. **Filtrera i frågan** på det du behöver, i stället för att svepa och
    hoppas att det ligger tidigt.
@@ -185,6 +193,8 @@ Tre regler:
    categories/query. Markören bär frågan själv.
 3. **Ett tak ska kasta eller logga ett fel, aldrig kapa tyst.** En avkortad
    lista ser frisk ut.
+4. **Ett tak är en rundgångsspärr.** Sätt det minst fyra gånger så högt som
+   katalogen är, och skriv dagens antal och datum bredvid.
 
 ## Kallstart: katalogen hämtas sex sidor åt gången (2026-10-21)
 
@@ -2638,6 +2648,26 @@ Nu:
 Produktflödet har bara fått HEAD: det hämtas ofta nog för att CDN:en ska
 behålla det. Det öppna `/feed/prisjakt.xml` hade också bara fått HEAD; det
 togs bort 2026-11-26 (se Prisjakt-avsnittet).
+
+## Google-flödet: policyvaror skickas inte (2026-11-07, 2026-12-22)
+
+Merchant Center avvisar den elektriska cigarettmaskinen (tobaksregeln, fyra
+varianter) och PCP-pumpen till luftgevär (vapendelar, två varianter). Så var det
+2026-11-07 och så var det 2026-12-22. En policyvara rättas inte med en bättre
+text eller bild, så den skickas inte alls (`lib/google-uteslutna.ts`). Nyckeln är
+produktens id, och sidorna ligger kvar i butiken. Flödena till PriceRunner,
+Prisjakt, Pinterest och GoWish byggs ur Google-flödet och tappar dem också. En ny
+policyvara läggs till i listan med ett skäl som börjar med regelns namn.
+
+En vara som Google avvisar av misstag hör INTE hemma i listan. 2026-12-22 gällde
+det personsökaren och eldkorgen (sprängämnen), jaktstolen (vapendelar) och
+tennisbollmaskinen (fordon). Där begär man en ny granskning i Merchant Center.
+
+☠️ **"Promotional overlay" på en variant rättas i Wix, inte i flödet.** Flödets
+huvudbild är variantens egen bild. Är den en måttritning med siffror avvisar
+Google varan. Lösningen är ett foto först i valets bilder. En regel i flödet som
+byter storlekens bild mot produktens huvudbild prövades 2026-11-07 och ströks:
+huvudbilden visade fel storlek på varor som har ett eget foto per storlek.
 
 ## Strukturerad data för Google Shopping (2026-10-22)
 
@@ -6060,8 +6090,15 @@ kortat men inte bytt.
   16:e når intervallet julafton. Samma datum i inomhus-, utomhus-, elbils- och
   elkaminguiden. Fjärde advent står kvar på den 10:e, för den hinns inte med
   den 15:e.
-  Efter jul behöver de tre nya datum, eller ett stycke utan datum. Samma sak
-  gäller elkaminguiden (se "Köpguiden om elkaminer" nedan).
+  Efter jul behöver de tre nya datum, eller ett stycke utan datum. Elbils- och
+  elkaminguiden är rättade 2026-12-22.
+- **Leveransdatumet hoppar över svenska helgdagar** (2026-12-22,
+  `lib/leveransdatum.ts`). Förut räknades bara lördag och söndag bort, så en
+  beställning den 22 december visade "fre 25 – ons 30 december" i stället för
+  "tis 29 december – tis 5 januari". Julafton, nyårsafton och midsommarafton
+  räknas som röda. Påsken räknas ut för varje år, så listan blir aldrig gammal.
+  Produktsidan, varukorgen, kassan, tacksidan och jobbet som skriver
+  leveranstiden i Wix-kassan läser samma funktion.
 - ☠️ **Inga lagersiffror eller antal varor i texten** ("Just nu har vi 144
   fordon"): de var fel inom några veckor. `lib/kopguider-3d.test.ts` fäller
   formuleringarna. Inga priser heller: de står på produktsidan.
@@ -6114,11 +6151,101 @@ siffran i ett dragigt hus.
 **Bilderna** ritas av `tools/bloggbild/elkamin.json`: omslaget, snabbvalet,
 djupet från väggen (8,3, 22 och 30 cm) och lågan.
 
-- ☠️ **Datumet åldras:** "beställ senast tisdag 15 december" står i guiden,
-  som i julklapps-, hund- och julgransguiden. Efter jul behöver den ett nytt
-  datum eller ett stycke utan datum. Provet fäller när raden försvinner, så
-  att bytet blir ett medvetet val.
+- Beställningsdagen ("senast tisdag 15 december") togs bort 2026-12-22, och
+  `lib/kopguide-elkamin.test.ts` fäller om den kommer tillbaka. Omslaget och två
+  bilder är nya, eftersom de visade slutsålda kaminer.
 - Elpriset i räkneexemplet (2 kronor per kWh) är ett exempel, inget löfte.
+
+## Köpguiderna inför 2027 (Leonard 2026-12-22)
+
+Bloggen ger flest klick per sida: 44 inlägg gav 279 klick och 183 kategorisidor
+127 (Search Console, 22 november till 19 december). Fjorton köpguider hade 2026 i
+titeln och såg gamla ut efter nyår.
+
+- **Tre är omskrivna från grunden:** dieselvärmare (söks 27 100 gånger i månaden
+  i januari och februari), uppblåsbart tält och paviljong. Samma form som
+  3D-guiderna ovan: Kort svar, snabbval, tre steg, favoriter efter behov, frågor
+  sist.
+- **Sju är rättade med 2027 i titeln:** terrassvärmare, leksakskök, elbil,
+  bäddfåtölj, uppresningsfåtölj, klösträd och elkamin. Slutsålda varor är utbytta
+  och siffrorna avstämda mot varornas egna texter.
+- **Fyra har fått titlar utan årtal,** eftersom ämnet inte är årsbundet: nackfläkt,
+  stjärnprojektor, massagepistol och bärbar projektor.
+- **Adresserna är desamma,** också de som slutar på 2026: de bär guidernas klick.
+- `updated_date` är satt till 2026-12-22 bara där texten skrivits om eller rättats.
+
+`lib/kopguider-2027.test.ts` vaktar titlarna, Kort svar, källraden, bilderna och
+att årtalet inte kommer tillbaka. Säsongsguiderna (jul, halloween) undantas och
+görs om före sin nästa säsong.
+
+- ☠️ **Dieselvärmarnas kilowatt i namnet stämmer inte med förbrukningen.** Diesel
+  innehåller 9,8 kWh per liter, så liter per timme gånger nio ger ungefär
+  effekten. "5–8 kW" med 0,35–0,4 l/h ger drygt 3 kW, och leverantörens egna
+  nyare modeller med samma förbrukning är märkta 3,16 och 3,19 kW. Guiden och
+  kategorin lär ut räknesättet i stället för att upprepa siffran.
+
+## Vårens kategorier: klaffbord, fotbollsmål, rutschkanor och dieselvärmare (2026-12-22)
+
+Runda S17. Texterna, underlaget och kopplingsplanen ligger i
+`tools/polish-assets/runda-s17-varens-kategorier/` på `main`.
+
+| Sida | Sökningar i månaden | Varor i lager | Lades förut i |
+|---|---|---|---|
+| Klaffbord | 8 100 | 23 | Matbord & stolar |
+| Fotbollsmål | 8 100, i maj och juni 18 100 | 16 | Bollsport |
+| Rutschkanor | 9 900, i april och maj 14 800 | 33 | Leksaker & Spel, Baby & Småbarn, Utelek & Spel |
+| Dieselvärmare | 9 900, i januari och februari 27 100 | 41 | Bil & släp, Värme, ventilation & AC |
+
+- ☠️ **Kategorin skapas i Wix FÖRE mergen.** Sidorna och blogglänkarna leder
+  annars till en kategori som inte finns.
+- **Ingen gammal titel delar ord med en ny.** Matbord & stolar tog de runda
+  matborden (runt matbord söks 18 100 gånger), Bollsport tog basketkorgen, och
+  Utelek & Spel tog gungställning och hoppborg.
+- **En ny kategori har rader på åtta ställen,** och en som glöms syns inte som ett
+  fel. `lib/varens-kategorier.test.ts` räknar upp dem: titel, text, Googles karta,
+  menyrubriken, `/butik`, filtren, menybilden och minst två länkar från bloggen.
+- Varorna ligger kvar i sina gamla kategorier. Brödsmulan flyttar själv till den
+  smalaste sidan (`lib/breadcrumb-category.ts`).
+- **Vänta dig inte sida ett.** Fem liknande sidor från september låg i december på
+  plats 11 till 35. Domänen saknar länkar, se `docs/claude/32-domanens-lankar.md`
+  på `main`.
+
+### Växthus och tunnelväxthus (runda S18, samma kväll)
+
+Leonard 2026-12-22: "Kör punkt 2 och 5". Underlaget ligger i
+`tools/polish-assets/runda-s18-vaxthus/` på `main`.
+
+| Sida | Sökningar i månaden | Varor i lager | Lades förut i |
+|---|---|---|---|
+| Växthus | 33 100, i mars och april 74 000 | 98 | Växthus & Odling |
+| Tunnelväxthus | 2 900, i mars och april 5 400 | 45 | Växthus & Odling |
+
+- ☠️ **Växthus & Odling har bytt ämne, annars tävlar tre sidor om samma ord.** Den
+  behåller sina varor, men titeln och texten handlar om det som saknar egen sida:
+  växthusplast (2 900 sökningar), drivbänk, ersättningsdukar, värmare och spaljéer.
+  `lib/varens-kategorier.test.ts` vaktar det. Dess rad i
+  `lib/category-evergreen-baseline.ts` är borta, för den nya texten bryter inte mot
+  någon regel.
+- Ett tunnelväxthus ligger på båda de nya sidorna. Brödsmulan väljer den smalaste.
+- **Bygglovssvaren är lästa hos Boverket 2026-12-22** (9 kap. 4, 34 och 35 §§ PBL): 30 m²,
+  4,0 meter till nocken, 4,5 meter till gränsen eller grannens skriftliga medgivande,
+  och 45 m² för tomtens lovfria byggnader tillsammans. Ändras lagen ska svaren på
+  båda sidorna rättas.
+
+## Google får visa stora bilder: `max-image-preview:large` (2026-12-22)
+
+Utan taggen visar Google en liten bild intill träffen, och Discover visar bara stora
+bilder från sidor som har den. Butiken hade 0 visningar i Discover 22 november till
+19 december. Taggen sitter i rotlayouten (`robots: STORA_BILDER`,
+`lib/stora-bilder.ts`) och ärvs av varje sida.
+
+- ☠️ **En sida med en egen `robots` ersätter rotens hela värde.** Sätt bara en egen på
+  sidor som ska hållas ur Google. `lib/stora-bilder.test.ts` fäller en egen `robots`
+  utan `index: false`.
+- Taggen säger med flit ingenting om `index` eller `follow`: 404-sidan ärver den, och
+  "index, follow" sa förut emot det `noindex` som Next lägger på där.
+- Bilden behöver vara minst 1 200 px bred för att visas stort. Taggen är ett
+  tillstånd, inget löfte.
 
 ## Produkttextens länkar till syskon som flyttat, och slutsålda sidors länk (2026-11-11)
 

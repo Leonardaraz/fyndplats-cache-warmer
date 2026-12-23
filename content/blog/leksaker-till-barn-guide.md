@@ -29,7 +29,7 @@ Ett enkelt sätt att hitta rätt är att utgå från vilken sorts lek barnet dra
 
 ### Rörelse och aktivitet
 
-För barn med energi att bränna. Leksaker som får igång kroppen är perfekta för regniga dagar inomhus likaväl som ute i trädgården.
+För barn med energi att bränna. Leksaker som får igång kroppen är perfekta för regniga dagar inomhus likaväl som ute i trädgården. En [rutschkana](/kategori/rutschkanor) i barnrummet passar de små, och ett [fotbollsmål](/kategori/fotbollsmal) på gräsmattan de större.
 
 - Automatisk Dartblaster med Mjuka Skumkulor – 249,99 kr · Se produkten →
 - Arcade Basketbollspel för Hemmet – 499,99 kr · Se produkten →

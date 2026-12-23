@@ -69,11 +69,11 @@ Många börjar också året med att träna hemma. [Hantlar](/kategori/hantlar-ha
 
 ## Februari: vila och mys inomhus
 
-Februari är mitt i vintern, med sportlov någon gång under vecka 7–10 beroende på var du bor och alla hjärtans dag söndag 14 februari. Gör sovrummet till ett rum att vila i. Ett [nattduksbord](/kategori/nattduksbord) på var sida av sängen ger plats för lampa, bok och laddare. Den som vill ge bort något större på alla hjärtans dag kan titta på en [massagestol](/kategori/massagestolar). En [sittpuff eller fotpall](/kategori/sittpuffar-fotpallar) gör tv-kvällarna bekvämare för hela familjen.
+Februari är mitt i vintern, med sportlov någon gång under vecka 7–10 beroende på var du bor och alla hjärtans dag söndag 14 februari. Gör sovrummet till ett rum att vila i. Ett [nattduksbord](/kategori/nattduksbord) på var sida av sängen ger plats för lampa, bok och laddare. Den som vill ge bort något större på alla hjärtans dag kan titta på en [massagestol](/kategori/massagestolar). Ska du jobba i garaget eller ut med husbilen i kylan ger en [dieselvärmare](/kategori/dieselvarmare) torr värme. En [sittpuff eller fotpall](/kategori/sittpuffar-fotpallar) gör tv-kvällarna bekvämare för hela familjen.
 
 ## Mars: förodla och planera våren
 
-I mars börjar många förodla tomater och sommarblommor på fönsterbänken, och ljuset räcker till lite mer för varje vecka. Ett [blomställ](/kategori/blomstall-vaxthyllor) med flera hyllor rymmer fler krukor nära fönstret. Den som odlar ute kan ställa i ordning sina [odlingslådor](/kategori/odlingslador) innan jorden tinat. Påsken kommer tidigt i år, påskdagen är söndag 28 mars, så påskpyntet behöver fram redan i mitten av månaden.
+I mars börjar många förodla tomater och sommarblommor på fönsterbänken, och ljuset räcker till lite mer för varje vecka. Ett [blomställ](/kategori/blomstall-vaxthyllor) med flera hyllor rymmer fler krukor nära fönstret. Den som odlar ute kan ställa i ordning sina [odlingslådor](/kategori/odlingslador) innan jorden tinat. I ett [växthus](/kategori/vaxthus) eller ett [tunnelväxthus](/kategori/tunnelvaxthus) kan du så tidigare än på friland. Påsken kommer tidigt i år, påskdagen är söndag 28 mars, så påskpyntet behöver fram redan i mitten av månaden.
 
 ## April: uteplatsen vaknar
 
@@ -81,7 +81,7 @@ I april kommer trädgårdsmöblerna fram, och det är ofta då man ser vad som b
 
 ## Maj: barnen ut
 
-Kristi himmelsfärds dag är torsdag 6 maj, och många tar klämdag fredag 7 maj. När marken har torkat upp börjar säsongen för [motorcyklar för barn](/kategori/motorcyklar-for-barn) och [sparkcyklar för barn](/kategori/sparkcyklar-for-barn), och på gården gör [utelek och spel](/kategori/utelek-spel) mycket för de små. Läs vår [köpguide om elbilar och åkbilar för barn](/blogg/elbil-akbil-barn-kopguide) innan du väljer. Mors dag är söndag 30 maj.
+Kristi himmelsfärds dag är torsdag 6 maj, och många tar klämdag fredag 7 maj. När marken har torkat upp börjar säsongen för [motorcyklar för barn](/kategori/motorcyklar-for-barn) och [sparkcyklar för barn](/kategori/sparkcyklar-for-barn), och på gården gör [utelek och spel](/kategori/utelek-spel) mycket för de små. En [rutschkana](/kategori/rutschkanor) och ett [fotbollsmål](/kategori/fotbollsmal) på gräsmattan används hela sommaren. Läs vår [köpguide om elbilar och åkbilar för barn](/blogg/elbil-akbil-barn-kopguide) innan du väljer. Mors dag är söndag 30 maj.
 
 ## Juni: midsommar så sent det går
 
@@ -109,7 +109,7 @@ Fars dag är söndag 14 november, och till en pappa som fixar själv är [verkty
 
 ## December: lucia, julbord och julafton
 
-Lucia är måndag 13 december och julafton fredag 24 december. Räcker stolarna till julbordet? En [matgrupp](/kategori/matgrupper) med fler stolar, eller ett större bord, gör det lättare att samla hela släkten. Julklappar till barnen hittar du bland [leksaker och spel](/kategori/leksaker-spel), och vår [julklappsguide](/blogg/julklappstips-2026) ger fler idéer.
+Lucia är måndag 13 december och julafton fredag 24 december. Räcker stolarna till julbordet? En [matgrupp](/kategori/matgrupper) med fler stolar, eller ett [klaffbord](/kategori/klaffbord) som fälls ut till kvällen, gör det lättare att samla hela släkten. Julklappar till barnen hittar du bland [leksaker och spel](/kategori/leksaker-spel), och vår [julklappsguide](/blogg/julklappstips-2026) ger fler idéer.
 
 ## Bra att veta
 

@@ -52,3 +52,44 @@ test("en dag som inte går att läsa ger null, aldrig ett gissat datum", () => {
   assert.equal(leveransIntervallForDag("2026-02-31", 3, 6), null);
   assert.equal(leveransIntervallForDag("2026-10-09T12:00:00Z", 3, 6), null);
 });
+
+test("jul och nyår räknas inte som arbetsdagar", () => {
+  // Beställt tisdag 22 december 2026. Arbetsdagar: 23, 28, 29, 30 december, 4 och 5 januari.
+  // Förut räknades 24, 25 och 31 december och 1 januari med, och kunden såg "fre 25 – ons 30 december".
+  assert.match(leveransIntervallForDag("2026-12-22", 3, 6) ?? "", /^tis 29 december – tis 5 januari$/);
+  // Beställt dagen före julafton: trettondagen 6 januari är också röd.
+  assert.match(leveransIntervallForDag("2026-12-23", 3, 6) ?? "", /^ons 30 december – tors? 7 januari$/);
+});
+
+test("en beställning under helgen ger samma intervall som dagen före helgen", () => {
+  for (const dag of ["2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27"]) {
+    assert.equal(leveransIntervallForDag(dag, 3, 6), leveransIntervallForDag("2026-12-23", 3, 6), dag);
+  }
+});
+
+test("påsken, Kristi himmelsfärd och midsommarafton räknas ut för varje år", () => {
+  const nasta = (iso: string) => {
+    const [a, m, d] = iso.split("-").map(Number);
+    const r = addBusinessDays(new Date(a, m - 1, d, 12), 1);
+    return `${r.getFullYear()}-${String(r.getMonth() + 1).padStart(2, "0")}-${String(r.getDate()).padStart(2, "0")}`;
+  };
+  // Påskdagen: 28 mars 2027, 16 april 2028, 1 april 2029.
+  assert.equal(nasta("2027-03-25"), "2027-03-30"); // skärtorsdag → tisdag efter annandagen
+  assert.equal(nasta("2028-04-13"), "2028-04-18");
+  assert.equal(nasta("2029-03-29"), "2029-04-03");
+  // Kristi himmelsfärdsdag: torsdag 6 maj 2027 och 25 maj 2028.
+  assert.equal(nasta("2027-05-05"), "2027-05-07");
+  assert.equal(nasta("2028-05-24"), "2028-05-26");
+  // Midsommarafton: fredag 25 juni 2027 och 23 juni 2028.
+  assert.equal(nasta("2027-06-24"), "2027-06-28");
+  assert.equal(nasta("2028-06-22"), "2028-06-26");
+});
+
+test("första maj, nationaldagen, nyårsdagen och trettondagen hoppas över, vanliga vardagar inte", () => {
+  const dagar = (a: number, m: number, d: number, n: number) => addBusinessDays(new Date(a, m - 1, d, 12), n);
+  assert.equal(dagar(2028, 4, 28, 1).getDate(), 2); // fredag 28 april → måndag 1 maj är röd → tisdag 2 maj
+  assert.equal(dagar(2028, 6, 5, 1).getDate(), 7); // måndag 5 juni → tisdag 6 juni är röd → onsdag 7 juni
+  assert.equal(dagar(2027, 1, 5, 1).getDate(), 7); // tisdag 5 januari → trettondagen → torsdag 7 januari
+  assert.equal(dagar(2027, 6, 17, 1).getDate(), 18); // fredagen veckan före midsommar är en vanlig arbetsdag
+  assert.equal(dagar(2027, 3, 22, 3).getDate(), 25); // måndag till torsdag i stilla veckan
+});

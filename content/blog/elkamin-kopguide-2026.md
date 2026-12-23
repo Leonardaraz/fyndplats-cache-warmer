@@ -1,73 +1,72 @@
 ---
-title: "Elkamin 2026 – köpguide till väggkaminer, kaminer med omramning och små kaminer"
-seo_title: "Elkamin – köpguide 2026"
+title: "Elkamin 2027 – köpguide till väggkaminer, kaminer med omramning och små kaminer"
+seo_title: "Elkamin – köpguide 2027"
 slug: elkamin-kopguide-2026
-meta_description: "Elkamin 2026: välj rätt i tre steg – platsen, värmen och lågan. Våra favoriter bland väggkaminer, kaminer med omramning, TV-bänkar och små kaminer."
+meta_description: "Välj rätt elkamin i tre steg: platsen, värmen och lågan. Våra favoriter bland väggkaminer, kaminer med omramning, kaminer under TV:n och små kaminer."
 primary_keyword: elkamin
 category: Köpguider
 publish_date: 2026-12-01
-updated_date: 2026-12-01
-cover: /blog-elkamin-3d.jpg
-alt: "Tre elkaminer som brickor i en mörk studio: en tunn väggkamin, en vit kamin med mantel och glas på tre sidor och en TV-bänk med elkamin"
+updated_date: 2026-12-22
+cover: /blog-elkamin-2027-3d.jpg
+alt: "Tre elkaminer som brickor i en mörk studio: en tunn väggkamin, en vit kamin med omramning och hylla och en vit kamin med spröjsat fönster"
 ---
 
-# Elkamin 2026 – köpguide till väggkaminer, kaminer med omramning och små kaminer
+# Elkamin 2027 – köpguide till väggkaminer, kaminer med omramning och små kaminer
 
 En elkamin ger brasans sken utan skorsten, ved och sotning. Den behöver bara ett vägguttag, och många modeller värmer dessutom rummet. Den här guiden gör valet enkelt: tre steg, och sedan våra favoriter för varje sorts hem.
 
-> **Kort svar:** Börja med platsen. En tunn väggkamin hänger på väggen och tar inget golv, en kamin med omramning står mot väggen som en spis, och en TV-bänk med elkamin ger dig båda sakerna i en möbel. Värmen på 1 800–2 000 W tar udden av kylan i ett vardagsrum, och på många modeller kan lågan lysa utan värme.
+> **Kort svar:** Börja med platsen. En tunn väggkamin hänger på väggen och tar inget golv, en kamin med omramning står mot väggen som en spis, och en liten kamin i kaminstil flyttar du dit du vill. Värmen på 1 800–2 000 W tar udden av kylan i ett vardagsrum, och på många modeller kan lågan lysa utan värme.
 
 ## Snabbval – våra favoriter
 
-[![Tre elkaminer i en studio: en ultratunn väggkamin, en kamin med mantel och glas på tre sidor och en TV-bänk med elkamin](/blog-elkamin-snabbval.webp)](/kategori/elkaminer "Se alla elkaminer →")
+[![Tre elkaminer i en studio: en ultratunn väggkamin, en vit kamin med omramning och hylla och en vit kamin med spröjsat fönster](/blog-elkamin-2027-snabbval.webp)](/kategori/elkaminer "Se alla elkaminer →")
 
-- **Tunnast:** [ultratunn elkamin 92 cm](/produkt/elkamin-ultratunn-kristaller-lagfarger-vagg), bara 8,3 cm djup. Hänger på väggen, byggs in eller står på fötter.
-- **Klassisk spis:** [elkamin med mantel och panoramafönster](/produkt/elkamin-mantel-panoramafonster-lagor), 117 cm bred med glas på tre sidor och 3D-lågor.
-- **TV och eld:** [TV-bänk med elkamin](/produkt/tv-bank-elkamin-kristallbadd). Lågor och kristallbädd i 12 färger under TV:n.
+- **Tunnast:** [ultratunn elkamin 106,7 cm](/produkt/ultratunn-elkamin-termostat-veckoschema), bara 9,4 cm djup. Hänger på väggen eller byggs in, med 12 lågfärger och veckoschema.
+- **Klassisk spis:** [elkamin med omramning och hylla](/produkt/elkamin-omramning-80-cm-hylla), 80,5 cm bred, vit och med plats för böcker ovanför elden.
+- **Under TV:n:** [ultratunn svart elkamin](/produkt/elkamin-ultratunn-svart-vagg-inbyggnad-fristaende), 11 cm djup. Finns i två bredder, 92 och 127 cm.
 - **Bred brasa:** [panoramakamin 127 cm](/produkt/elkamin-panoramafonster-tre-sidor-lagfarger-inbyggnad) med glas på tre sidor, för en nisch eller fristående.
 - **Kaminstil:** [elkamin med spröjsat fönster](/produkt/elkamin-vit-sprojsat-fonster), 39 cm bred, med termostat.
 - **Liten och flyttbar:** [minielkamin i retrostil](/produkt/minielkamin-retrostil-35-cm-avtagbara-ben) på avtagbara ben, för hallen, sovrummet eller stugan.
 
-[![Ultratunn elkamin med kristaller och 12 lågfärger, 92 cm bred och 8,3 cm djup](https://static.wixstatic.com/media/b379ce_f112848dccf2475db83d28832d49ecaa~mv2.jpg)](/produkt/elkamin-ultratunn-kristaller-lagfarger-vagg "Tunnast: 8,3 cm djup →")
-[![Elkamin med vit mantel och panoramafönster på tre sidor, 117 cm](https://static.wixstatic.com/media/b379ce_afe1a6b6ebdb47359f385d590dfad351~mv2.jpg)](/produkt/elkamin-mantel-panoramafonster-lagor "Klassisk spis, 117 cm →")
-[![Vit TV-bänk med elkamin och kristallbädd i 12 färger, 114 cm](https://static.wixstatic.com/media/b379ce_d9785b3e15f64f7c8e09b0d8ad513fef~mv2.jpg)](/produkt/tv-bank-elkamin-kristallbadd "TV-bänk med elkamin →")
+[![Ultratunn elkamin med 12 lågfärger, 106,7 cm bred och 9,4 cm djup, med fjärrkontroll](https://static.wixstatic.com/media/b379ce_cb23acc22cec4b4691104a7459d8d46c~mv2.jpg)](/produkt/ultratunn-elkamin-termostat-veckoschema "Tunnast: 9,4 cm djup →")
+[![Vit elkamin med omramning och öppen hylla, 80,5 cm bred](https://static.wixstatic.com/media/b379ce_45ce73f65c024749920a39ca31f94ca0~mv2.jpg)](/produkt/elkamin-omramning-80-cm-hylla "Klassisk spis med hylla →")
+[![Ultratunn svart elkamin på fötter, 11 cm djup](https://static.wixstatic.com/media/b379ce_c78ba422ecbc45809ce0b818dc834445~mv2.jpg)](/produkt/elkamin-ultratunn-svart-vagg-inbyggnad-fristaende "Under TV:n, 92 eller 127 cm →")
 [![Elkamin med panoramafönster på tre sidor, 127 cm och 12 lågfärger](https://static.wixstatic.com/media/b379ce_f74b58fd00eb44f48d5d1233a550f170~mv2.jpg)](/produkt/elkamin-panoramafonster-tre-sidor-lagfarger-inbyggnad "Panoramakamin 127 cm →")
 [![Vit elkamin i kaminstil med spröjsat fönster, 39 cm bred](https://static.wixstatic.com/media/b379ce_3947b936b2c14dbcb3362f8868ba15c2~mv2.jpg)](/produkt/elkamin-vit-sprojsat-fonster "Kaminstil, spröjsat fönster →")
 [![Minielkamin i retrostil på avtagbara ben, 35,5 cm](https://static.wixstatic.com/media/b379ce_d3f952f17c1641d49424b0d0f5387a6b~mv2.jpg)](/produkt/minielkamin-retrostil-35-cm-avtagbara-ben "Minielkamin i retrostil →")
 
 ## Så väljer du rätt elkamin i tre steg
 
-### Steg 1: Platsen – på väggen, mot väggen eller i TV-bänken
+### Steg 1: Platsen – på väggen, mot väggen eller under TV:n
 
-[![Tre elkaminer på piedestaler i stigande höjd: en väggkamin 8,3 cm djup, en smal omramning 22 cm och en klassisk omramning 30 cm](/blog-elkamin-djup.webp)](/kategori/elkaminer "Se alla elkaminer →")
+[![Tre elkaminer på piedestaler i stigande höjd: en väggkamin 9,4 cm djup, en smal omramning 22 cm och en klassisk omramning 32 cm](/blog-elkamin-2027-djup.webp)](/kategori/elkaminer "Se alla elkaminer →")
 
 Mät väggen och golvet där kaminen ska stå, och se var närmaste vägguttag sitter.
 
 | Sort | Djup | Passar |
 |---|---|---|
-| Väggkamin och kamin för inbyggnad | 8–15 cm | Vägg utan golvplats, ovanför en byrå eller i en nisch |
-| Kamin med omramning | 20–30 cm | Mot en vägg i vardagsrummet, där den blir rummets mittpunkt |
-| TV-bänk med elkamin | som en TV-bänk | Under TV:n, när du vill ha både förvaring och eld |
+| Väggkamin och kamin för inbyggnad | 9–15 cm | Vägg utan golvplats, ovanför en byrå eller i en nisch |
+| Kamin med omramning | 20–32 cm | Mot en vägg i vardagsrummet, där den blir rummets mittpunkt |
 | Fristående kamin i kaminstil | 20–30 cm | Hörnet, hallen, sovrummet och stugan |
 
 En väggkamin hänger du på en vägg som bär den, och kabeln går till ett uttag nedanför. Ska den byggas in behövs en nisch med plats för luft runt kaminen. Måtten för nischen står i manualen.
 
-### Steg 2: Värmen – 1 800 eller 2 000 W räcker till vardagsrummet
+### Steg 2: Värmen – 1 800 eller 2 000 W räcker till vardagsrummet
 
-De flesta elkaminer har två värmelägen, till exempel 900 och 1 800 W eller 1 000 och 2 000 W. Tillverkarna anger 20–37 m² för kaminer på 1 800–2 000 W, beroende på modell. I ett äldre eller dragigt hus, räkna med den lägre siffran.
+De flesta elkaminer har två värmelägen, till exempel 900 och 1 800 W eller 1 000 och 2 000 W. Produktsidorna anger allt från 15–20 till 30–40 m² för kaminer på 1 800–2 000 W, beroende på modell. I ett äldre eller dragigt hus, räkna med den lägre siffran.
 
 - **Termostat** håller den temperatur du ställt in, i stället för att kaminen går för fullt tills du stänger av.
 - **Timer** stänger av kaminen själv, och med veckotimer väljer du tider för varje dag.
-- **Små kaminer** på 800–1 600 W passar sovrummet, hallen och stugan.
+- **Små kaminer** på 800–1 600 W passar sovrummet, hallen och stugan.
 
 Värmen är ett tillskott som tar udden av kylan, inte husets uppvärmning.
 
-### Steg 3: Lågan – färger, kristaller och glas på tre sidor
+### Steg 3: Lågan – färger, vedträn och glas på tre sidor
 
-[![Tre elkaminer i en studio: en panoramakamin med glas på tre sidor, en TV-bänk med kristallbädd och en elkamin i kaminstil med spröjsat fönster](/blog-elkamin-lagan.webp)](/kategori/elkaminer "Se alla elkaminer →")
+[![Tre elkaminer i en studio: en panoramakamin med glas på tre sidor, en vit kamin med blå låga och vedhylla och en elkamin i kaminstil med spröjsat fönster](/blog-elkamin-2027-lagan.webp)](/kategori/elkaminer "Se alla elkaminer →")
 
 - **3D-lågor över vedträn** ser ut som en brasa, också på lite håll.
-- **Kristallbädd** glittrar under lågan och kan byta färg.
+- **Färgade lågor** går att ställa i 9–12 färger på flera modeller, från varmt orange till blått.
 - **Glas på tre sidor** syns från sidan också, så kaminen kan stå fritt i rummet.
 - **Kaminstil** med spröjsat fönster och ben ger känslan av en gammal vedkamin.
 
@@ -77,39 +76,38 @@ Sedan är det bara att välja. Här är kaminerna, sorterade efter var de ska st
 
 ## Elkaminer med omramning – en spis utan skorsten
 
-En kamin med omramning står mot väggen som en öppen spis, med en hylla ovanpå för ljus och julpynt. Vår [elkamin med mantel och panoramafönster](/produkt/elkamin-mantel-panoramafonster-lagor) är 117 cm bred, har 3D-lågor i 12 färger och kan stå fritt eller monteras mot väggen. Har du ont om djup är [omramningen på 96,5 cm](/produkt/elkamin-omramning-96-cm-rak) bara 22 cm djup, med termostat och veckotimer.
+En kamin med omramning står mot väggen som en öppen spis, med en hylla ovanpå för ljus och tavlor. [Den vita på 105 cm](/produkt/elkamin-omramning-vit-3d-lagor-led-belysning) har 3D-lågor, LED-ljus runt eldstaden, en öppen hylla och en vedplats nertill, och termostaten går att ställa mellan 17 och 27 °C. Har du ont om djup är [omramningen på 96,5 cm](/produkt/elkamin-omramning-96-cm-rak) bara 22 cm djup, med termostat och veckotimer.
 
-[![Elkamin med vit mantel och panoramafönster på tre sidor, 117 cm](https://static.wixstatic.com/media/b379ce_afe1a6b6ebdb47359f385d590dfad351~mv2.jpg)](/produkt/elkamin-mantel-panoramafonster-lagor "Mantel med panoramafönster →")
+[![Vit elkamin med omramning, LED-ljus och ved i facket under eldstaden](https://static.wixstatic.com/media/b379ce_783bec170717401fb5c06c1686611a06~mv2.jpg)](/produkt/elkamin-omramning-vit-3d-lagor-led-belysning "Med ljus och vedplats, 105 cm →")
 [![Elkamin med omramning 96,5 cm bred och 22 cm djup](https://static.wixstatic.com/media/b379ce_598bf51a0e0f4902abd30ab2237282ec~mv2.jpg)](/produkt/elkamin-omramning-96-cm-rak "Omramning, 22 cm djup →")
 [![Elkamin med vit omramning, 12 ljusfärger och värme på 1000/2000 W](https://static.wixstatic.com/media/b379ce_4fdb1d659cef43208b69ac56fb3597b5~mv2.jpg)](/produkt/elkamin-vit-omramning-12-ljusfarger-1000-2000-w "Vit omramning, 12 ljusfärger →")
 
-Vill du ha veden synlig har [kaminen med vedhylla](/produkt/elkamin-mantel-vedhylla-tresidigt-fonster) en öppen hylla för ved och fönster på tre sidor, och [kaminen med varmgula lågor](/produkt/elkamin-mantel-fack-ved-varmgula-lagor) ett fack för ved. Båda har fjärrkontroll och timer.
+Vill du ha veden synlig i ett mindre rum är [kaminen med vedhylla](/produkt/elkamin-konsol-9-lagfarger-vit) bara 62,5 cm bred och 20 cm djup, med nio lågfärger, termostat och timer. [Kaminen med hylla ovanför elden](/produkt/elkamin-omramning-80-cm-hylla) är 80,5 cm bred och ger plats för böcker eller en skål.
 
-[![Elkamin med mantel, öppen vedhylla och tresidigt fönster, 64 cm](https://static.wixstatic.com/media/b379ce_b319eb7d44ff4d87b1ed6d27065d8c05~mv2.jpg)](/produkt/elkamin-mantel-vedhylla-tresidigt-fonster "Med vedhylla, 64 cm →")
-[![Elkamin med mantel och fack för ved, varmgula 3D-lågor, 75 cm](https://static.wixstatic.com/media/b379ce_4f7dc78accea402a94ac2ea33fa6c6a1~mv2.jpg)](/produkt/elkamin-mantel-fack-ved-varmgula-lagor "Varmgula lågor, 75 cm →")
-[![Elkamin med vit mantel och svart sockel, 3D-lågor över vedträn, 80 cm](https://static.wixstatic.com/media/b379ce_fae716a725d341108d601ea190593760~mv2.jpg)](/produkt/elkamin-mantel-svart-sockel-lagor "Svart sockel, 80 cm →")
+[![Vit elkamin med ved i den öppna hyllan och blå låga, bredvid en fåtölj](https://static.wixstatic.com/media/b379ce_809906a1e1de4010a0e1d4428e8a32bf~mv2.jpg)](/produkt/elkamin-konsol-9-lagfarger-vit "Med vedhylla, 62,5 cm →")
+[![Vit elkamin med omramning och hylla bredvid en läderfåtölj, med en grön vas ovanpå](https://static.wixstatic.com/media/b379ce_a77eaf758dcc4cf89e017969e42e2bf1~mv2.jpg)](/produkt/elkamin-omramning-80-cm-hylla "Hylla ovanför elden, 80,5 cm →")
+[![Vit elkamin med bred omramning och grå ram runt eldstaden, 113 cm](https://static.wixstatic.com/media/b379ce_988145fb809b42468bf95bdc4f239442~mv2.jpg)](/produkt/elkamin-vit-omramning-fjarrkontroll-113-cm "För det stora rummet, 113 cm →")
 
-För det stora rummet: [den vita omramningen på 113 cm](/produkt/elkamin-vit-omramning-fjarrkontroll-113-cm), som tillverkaren anger för rum upp till 37 m², och [omramningen med 7-dagars timer](/produkt/elkamin-vit-omramning-1000-2000-w-timer), 102 cm bred med flammor i fem lägen.
+För det stora rummet: [den vita omramningen på 113 cm](/produkt/elkamin-vit-omramning-fjarrkontroll-113-cm), som är gjord för rum upp till 37 m², och [omramningen med 7-dagars timer](/produkt/elkamin-vit-omramning-1000-2000-w-timer), 102 cm bred med flammor i fem lägen.
 
 ## Väggkaminer och kaminer för inbyggnad
 
-En väggkamin är tunn som en tavla och tar inget golv. [Den ultratunna kaminen på 92 cm](/produkt/elkamin-ultratunn-kristaller-lagfarger-vagg) är 8,3 cm djup och kan hängas på väggen, byggas in eller stå på fötter. [Väggkaminen för inbyggnad](/produkt/vaggkamin-152-cm-inbyggnad-1800-w) finns i tre bredder, 91,4, 127 och 152,4 cm, och lågan lyser utan värme när du vill.
+En väggkamin är tunn som en tavla och tar inget golv. [Den ultratunna kaminen på 106,7 cm](/produkt/ultratunn-elkamin-termostat-veckoschema) är 9,4 cm djup och hängs på väggen eller byggs in. Den har 12 lågfärger, termostat och ett schema för veckans dagar. [Väggkaminen för inbyggnad](/produkt/vaggkamin-152-cm-inbyggnad-1800-w) finns i tre bredder, 91,4, 127 och 152,4 cm, och lågan lyser utan värme när du vill.
 
-[![Ultratunn elkamin med kristaller och 12 lågfärger, 92 cm bred och 8,3 cm djup](https://static.wixstatic.com/media/b379ce_f112848dccf2475db83d28832d49ecaa~mv2.jpg)](/produkt/elkamin-ultratunn-kristaller-lagfarger-vagg "Ultratunn 92 cm →")
+[![Ultratunn elkamin på väggen i ett vardagsrum, med lågor i orange och lila](https://static.wixstatic.com/media/b379ce_ef4f9930ce3f42edaf97c91436063b75~mv2.jpg)](/produkt/ultratunn-elkamin-termostat-veckoschema "Ultratunn, 106,7 cm →")
 [![Väggkamin för inbyggnad eller vägg, 91,4, 127 eller 152,4 cm bred](https://static.wixstatic.com/media/b379ce_04cb0d316f04486bade3e8799a0cef3e~mv2.jpg)](/produkt/vaggkamin-152-cm-inbyggnad-1800-w "Tre bredder, upp till 152 cm →")
-[![Ultratunn elkamin 106,7 cm med 12 lågfärger, termostat och veckoschema](https://static.wixstatic.com/media/b379ce_cb23acc22cec4b4691104a7459d8d46c~mv2.jpg)](/produkt/ultratunn-elkamin-termostat-veckoschema "106,7 cm med veckoschema →")
+[![Svart väggkamin med välvd front och bakgrundsljus på en vit vägg](https://static.wixstatic.com/media/b379ce_a172812370544e988131f84255d41dcd~mv2.jpg)](/produkt/elektrisk-vaggkamin-65x52-cm-led-lagor "Kort, 65 × 52 cm →")
 
-Vill du ha en kortare kamin för väggen finns [väggkaminen med välvd glasfront](/produkt/elkamin-vagg-89-cm-valvd-glasfront), 89,2 cm bred med bakgrundsljus i sju färger, och [väggkaminen på 65 × 52 cm](/produkt/elektrisk-vaggkamin-65x52-cm-led-lagor), där LED-lågan lyser oberoende av värmen.
+Vill du ha en kortare kamin för väggen finns [väggkaminen på 65 × 52 cm](/produkt/elektrisk-vaggkamin-65x52-cm-led-lagor). Den har bakgrundsljus i sju färger, och LED-lågan lyser oberoende av värmen.
 
-## TV-bänk med elkamin
+## Elkamin under TV:n
 
-Under TV:n gör en elkamin två jobb: den ger förvaring och en brasa i samma möbel. [Vår TV-bänk med elkamin](/produkt/tv-bank-elkamin-kristallbadd) är vit med en ovansida i ekdekor, och lågorna och kristallbädden går att ställa i 12 färger. Värmen är 900 eller 1 800 W, med fjärrkontroll och timer. Fler TV-bänkar finns under [TV-bänkar](/kategori/tv-bankar).
+En tunn, bred kamin under TV:n ger rummet en brasa utan att ta golv. [Den svarta på 11 cm](/produkt/elkamin-ultratunn-svart-vagg-inbyggnad-fristaende) finns i två bredder, 92 och 127 cm, och kan hängas på väggen, byggas in eller stå på fötter. [Panoramakaminen](/produkt/elkamin-panoramafonster-tre-sidor-lagfarger-inbyggnad) är 127 cm bred med glas på tre sidor och går att bygga in i en medievägg eller ett skåp. Varmluften kommer ut på framsidan, och den har barnlås.
 
-[![Vit TV-bänk med elkamin och kristallbädd i 12 färger, 114 cm](https://static.wixstatic.com/media/b379ce_d9785b3e15f64f7c8e09b0d8ad513fef~mv2.jpg)](/produkt/tv-bank-elkamin-kristallbadd "TV-bänk med elkamin →")
-[![Elkamin med panoramafönster på tre sidor, 127 cm och 12 lågfärger](https://static.wixstatic.com/media/b379ce_f74b58fd00eb44f48d5d1233a550f170~mv2.jpg)](/produkt/elkamin-panoramafonster-tre-sidor-lagfarger-inbyggnad "Panoramakamin för egen bänk →")
+[![Elkamin med panoramafönster på tre sidor, 127 cm och 12 lågfärger](https://static.wixstatic.com/media/b379ce_f74b58fd00eb44f48d5d1233a550f170~mv2.jpg)](/produkt/elkamin-panoramafonster-tre-sidor-lagfarger-inbyggnad "För medievägg eller skåp →")
 [![Ultratunn svart elkamin för vägg, inbyggnad eller fristående, 11 cm djup](https://static.wixstatic.com/media/b379ce_4ebe69880dcb41769fc4c19794230b16~mv2.jpg)](/produkt/elkamin-ultratunn-svart-vagg-inbyggnad-fristaende "Svart, för vägg under TV:n →")
 
-Har du redan en TV-bänk du tycker om? Häng en tunn väggkamin under TV:n, eller bygg in en kamin som [panoramakaminen på 127 cm](/produkt/elkamin-panoramafonster-tre-sidor-lagfarger-inbyggnad) i en nisch. Följ manualens mått för nischen.
+Kontrollera i manualen var varmluften kommer ut och hur långt avstånd TV:n ska ha, och följ måtten för nischen. En bänk att ställa under hittar du bland våra [TV-bänkar](/kategori/tv-bankar).
 
 ## Fristående kaminer i kaminstil
 
@@ -119,7 +117,11 @@ En liten kamin på ben flyttar du dit kvällen är, och den behöver inte sitta 
 [![Svart elkamin i kaminstil med spröjsat fönster, 39 cm bred](https://static.wixstatic.com/media/b379ce_1717fc126034475883841f619c1a07ca~mv2.jpg)](/produkt/elkamin-svart-sprojsat-fonster "Svart, spröjsat fönster →")
 [![Vit elkamin 57 cm med fönster på tre sidor och steglös termostat](https://static.wixstatic.com/media/b379ce_ddce937f6ef04293a78fd6fcc944acd2~mv2.jpg)](/produkt/elkamin-vit-57-cm-fonster-tre-sidor "Vit med fönster på tre sidor →")
 
-Vill du se lågan från fler håll har [den vita kaminen på 57 cm](/produkt/elkamin-vit-57-cm-fonster-tre-sidor) fönster på tre sidor och steglös termostat. [Elkaminen med öppningsbar lucka](/produkt/elkamin-45-cm-oppningsbar-lucka) har dimbar låga och finns i svart och vitt, och [kaminen i guld](/produkt/elkamin-guld-59-cm) har ett gjutet galler framför vedbädden.
+Vill du se lågan från fler håll har [den vita kaminen på 57 cm](/produkt/elkamin-vit-57-cm-fonster-tre-sidor) fönster på tre sidor och steglös termostat. [Elkaminen med öppningsbar lucka](/produkt/elkamin-45-cm-oppningsbar-lucka) har dimbar låga och finns i svart och vitt, och [kaminen i guld](/produkt/elkamin-guld-59-cm) har ett gjutet galler framför vedbädden. Högre är [den svarta på 74 cm](/produkt/elkamin-74-cm-glas-tre-sidor), med glas på tre sidor och plats för ved nertill.
+
+[![Hög svart elkamin med glas på tre sidor och ved i facket nertill, i ett ljust sovrum](https://static.wixstatic.com/media/b379ce_74d40cc9e2944f8abb0673239588187b~mv2.jpg)](/produkt/elkamin-74-cm-glas-tre-sidor "Svart, 74 cm hög →")
+[![Vit elkamin i kaminstil på ben, med välvda spröjs och lucka](https://static.wixstatic.com/media/b379ce_c85859fcbaae4fbebe5e08867d33ed0c~mv2.jpg)](/produkt/elkamin-45-cm-oppningsbar-lucka "Med öppningsbar lucka →")
+[![Elkamin med guldfärgad ram och gjutet galler framför vedbädden, på golvet i ett vardagsrum](https://static.wixstatic.com/media/b379ce_fd21e660a316464ea3aa2c5f8139b640~mv2.jpg)](/produkt/elkamin-guld-59-cm "Guld, 59 cm hög →")
 
 ## Små elkaminer – för hallen, sovrummet och stugan
 
@@ -133,7 +135,7 @@ I det kalla garaget eller verkstaden räcker sällan en elkamin. Där är en [di
 
 ## Vad kostar det att ha elkaminen på?
 
-Full värme på 2 000 W drar 2 kWh i timmen. Med ett elpris på 2 kronor per kWh, nätavgift och skatt inräknade, blir det ungefär 4 kronor i timmen. Med termostat går värmen i kortare stunder när rummet är varmt, och lågan utan värme drar bara en bråkdel. Den som vill ha mysbelysningen utan att värma rummet kan alltså ha lågan tänd hela kvällen.
+Full värme på 2 000 W drar 2 kWh i timmen. Med ett elpris på 2 kronor per kWh, nätavgift och skatt inräknade, blir det ungefär 4 kronor i timmen. Med termostat går värmen i kortare stunder när rummet är varmt, och lågan utan värme drar bara en bråkdel. Den som vill ha mysbelysningen utan att värma rummet kan alltså ha lågan tänd hela kvällen.
 
 ## Säkerhet – så står elkaminen rätt
 
@@ -141,13 +143,11 @@ Full värme på 2 000 W drar 2 kWh i timmen. Med ett elpris på 2 kronor per kWh
 - **Fritt framför och runt värmen.** Gardiner, filtar och tidningar ska inte hänga över eller ligga framför gallret där värmen kommer ut.
 - **Inte i badrum eller andra våta rum.**
 - **Använd timern.** Då stängs kaminen av även om du somnar framför den. Stäng av värmen när du går hemifrån.
-- **Barn i huset?** Välj en kamin med barnlås, som våra kaminer med mantel och [svart sockel](/produkt/elkamin-mantel-svart-sockel-lagor), och på golvet en med tippskydd.
+- **Barn i huset?** Välj en kamin med barnlås, som [panoramakaminen](/produkt/elkamin-panoramafonster-tre-sidor-lagfarger-inbyggnad), och på golvet en med tippskydd, som [minielkaminen på ben](/produkt/minielkamin-31-cm-ben-metall).
 
-## Beställ i god tid
+## Leverans
 
 Beräknad leverans är 3–6 arbetsdagar. Det är fri frakt över 499 kr och 30 dagars öppet köp.
-
-- **Till julafton:** beställ senast tisdag 15 december. Då är kaminen hemma senast onsdag 23 december och hinner tändas till jul.
 
 ## Elkamin, etanolkamin eller riktig kamin?
 
@@ -159,7 +159,7 @@ Alla kaminer finns under [Elkaminer](/kategori/elkaminer).
 
 ### Hur mycket ström drar en elkamin?
 
-Med full värme på 2 000 W drar den 2 kWh i timmen. Med ett elpris på 2 kronor per kWh blir det ungefär 4 kronor i timmen. Lågan utan värme drar bara en bråkdel av det, och med termostat går värmen bara när rummet behöver den.
+Med full värme på 2 000 W drar den 2 kWh i timmen. Med ett elpris på 2 kronor per kWh blir det ungefär 4 kronor i timmen. Lågan utan värme drar bara en bråkdel av det, och med termostat går värmen bara när rummet behöver den.
 
 ### Kan lågan lysa utan värme?
 
@@ -167,7 +167,7 @@ Ja, på många modeller. Då ger kaminen brasans sken utan att värma rummet. De
 
 ### Hur stort rum värmer en elkamin?
 
-Tillverkarna anger 20–37 m² för kaminer på 1 800–2 000 W, beroende på modell. I ett äldre eller dragigt hus, räkna med den lägre siffran. Små kaminer på 800–1 600 W passar mindre rum, som hallen och sovrummet.
+Produktsidorna anger allt från 15–20 till 30–40 m² för kaminer på 1 800–2 000 W, beroende på modell. I ett äldre eller dragigt hus, räkna med den lägre siffran. Små kaminer på 800–1 600 W passar mindre rum, som hallen och sovrummet.
 
 ### Behöver en elkamin skorsten eller installation?
 
@@ -185,6 +185,6 @@ Använd timern, så stängs kaminen av även om du somnar. Stäng av värmen nä
 
 En elkamin går på el och ger lågans sken med ljus, med eller utan värme. En etanolkamin bränner flytande bränsle och ger riktiga lågor, men behöver påfyllning och vädring.
 
-### När ska jag beställa för att ha kaminen hemma till jul?
+### Kan jag ha en elkamin under TV:n?
 
-Beräknad leverans är 3–6 arbetsdagar. Beställ senast tisdag 15 december, så är kaminen hemma före julafton.
+Ja, en tunn väggkamin går att hänga under TV:n eller bygga in i väggen. Kontrollera i manualen var varmluften kommer ut och hur långt avstånd TV:n ska ha, och koppla kaminen direkt i ett eget vägguttag.

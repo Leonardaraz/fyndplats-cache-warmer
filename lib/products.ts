@@ -1517,7 +1517,10 @@ export async function fetchAllVariantsRaw(): Promise<any[]> {
   // nåtts runt mitten av november, och varianterna bortom det hade fallit ur
   // Google Shopping utan ett enda fel. Nu är taket bara en rundgångsspärr, och
   // slår det i loggas det som ett FEL.
-  const MAX_VARIANTSIDOR = 30; // 30 000 varianter
+  //
+  // Höjt igen 2026-12-22: katalogen hade 23 904 varianter, så taket på 30 000
+  // hade nåtts i slutet av januari.
+  const MAX_VARIANTSIDOR = 200; // 200 000 varianter
   let slogITaket = true;
   try {
     let cursor: string | undefined;

@@ -1,6 +1,6 @@
 ---
-title: "Terrassvärmare och infravärmare – köpguide 2026"
-seo_title: "Terrassvärmare – köpguide 2026"
+title: "Terrassvärmare och infravärmare – köpguide 2027"
+seo_title: "Terrassvärmare – köpguide 2027"
 slug: terrassvarmare-kopguide-2026
 meta_description: "Vägg, stativ, tak eller oscillerande? Så väljer du terrassvärmare: effekt per kvadratmeter, vad den kostar i timmen, IP-klass och de fem misstagen folk gör."
 primary_keyword: terrassvärmare
@@ -12,15 +12,18 @@ secondary_keywords:
   - infravärmare vägg
 category: Köpguider
 publish_date: 2026-09-03
+updated_date: 2026-12-22
 cover: https://static.wixstatic.com/media/b379ce_afbd296436014c558ee8dca801a49d48~mv2.jpg/v1/fit/w_1600,h_1600,q_85/file.jpg
 alt: "Terrassvärmare på trebensstativ 2500 W med tippskydd på en uteplats i skymning"
 ---
 
-# Terrassvärmare och infravärmare – köpguide 2026
+# Terrassvärmare och infravärmare – köpguide 2027
 
-September är den mest underskattade månaden på uteplatsen. Luften är klar, myggen är borta, grannarna har slutat klippa gräset — och klockan sju blir det kallt.
+April, maj och september är de mest underskattade månaderna på uteplatsen. Kvällarna är ljusa, luften är klar och myggen är få. Men klockan sju blir det kallt.
 
-Det är hela problemet, och det är mindre än man tror. En septemberkväll i Mellansverige ligger ofta på 14–16 grader vid sextiden och kryper ner mot 9–10 vid tiotiden. Det är inte kallt. Det är *precis* för kallt för att sitta stilla i. Skillnaden mellan en säsong som tar slut i augusti och en som håller in i oktober är sällan mer än fem grader upplevd värme.
+> **Kort svar:** En infravärmare på 2000 W räcker till de flesta uteplatser. Välj en väggmodell om uteplatsen ligger mot huset, ett stativ om du inte kan borra, en takvärmare under pergola eller skärmtak och en svängande modell till ett långbord. På full effekt drar 2000 W två kilowattimmar i timmen.
+
+Kvällskylan är hela problemet, och den är mindre än man tror. En septemberkväll i Mellansverige ligger ofta på 14–16 grader vid sextiden och kryper ner mot 9–10 vid tiotiden. Det är inte kallt. Det är *precis* för kallt för att sitta stilla i. Skillnaden mellan en säsong som tar slut i augusti och en som håller in i oktober är sällan mer än fem grader upplevd värme.
 
 Det är exakt vad en infravärmare ger. Den här guiden går igenom hur mycket effekt du faktiskt behöver, vad den kostar att ha på, vilken monteringstyp som passar din uteplats — och de fem misstagen som gör att värmaren hamnar i förrådet efter en säsong.
 
@@ -33,7 +36,7 @@ Infravärme fungerar annorlunda. Den värmer **inte luften alls** — den skicka
 Det ger två saker som gör att det överhuvudtaget går att värma utomhus:
 
 - **Värmen försvinner inte med vinden.** Den sitter i dig, inte i luftlagret runt dig.
-- **Den är omedelbar.** Ingen uppvärmningstid — karbonfiberrören ligger på full effekt inom några sekunder, och det är släckt lika fort.
+- **Den är omedelbar.** Ingen uppvärmningstid — rören ligger på full effekt inom några sekunder, och det är släckt lika fort.
 
 Det förklarar också begränsningen: infravärme värmer det den *ser*. Sitter du bakom en rygg som skuggar, blir du inte varm. Placeringen är därför viktigare än effekten, vilket vi återkommer till.
 
@@ -42,7 +45,7 @@ Det förklarar också begränsningen: infravärme värmer det den *ser*. Sitter 
 Tumregeln utomhus är **cirka 100 watt per kvadratmeter** du vill hålla behaglig — men den fungerar bara som utgångspunkt, för utomhus är ytan inte det enda som räknas.
 
 - **2000 W räcker till 10–20 m².** Balkong, mindre altan eller en matgrupp för fyra till sex. Det vanligaste valet, och rätt för de flesta.
-- **2500 W räcker till 20–25 m².** Större altan, öppet läge mot himlen, eller när du vill ha marginal kvar i oktober.
+- **2500 W ger marginal.** Större altan, öppet läge mot himlen, eller när du vill ha värme kvar i oktober. Vår stativmodell på 2500 W är angiven för 10–15 m², så räkna på ytan där ni sitter och inte på hela altanen.
 
 Tre saker äter av räckvidden mer än kvadratmetrarna gör:
 
@@ -58,14 +61,14 @@ Den vanligaste oron, och den enklaste att räkna på. En infravärmare drar sin 
 
 > **Effekt i kW × timmar × ditt elpris per kWh**
 
-En värmare på 2000 W är 2 kW. Går den i tre timmar drar den 6 kWh. Med ett elpris på 1,50 kr/kWh blir det **9 kronor för hela kvällen** — knappt en kaffe.
+En värmare på 2000 W är 2 kW. Går den i tre timmar drar den 6 kWh. Med ett elpris på 2 kronor per kWh blir det **12 kronor för hela kvällen** — mindre än en kaffe.
 
 Två saker drar ner det ytterligare i praktiken:
 
-- **Du kör sällan på full effekt.** Modellerna nedan har åtta eller nio värmelägen; halva effekten räcker oftast när det är 14 grader ute.
-- **Timern gör jobbet.** Alla värmarna här har timer, de flesta upp till 24 timmar. Den som glöms på hela natten är den enda som blir dyr.
+- **Du kör sällan på full effekt.** Modellerna nedan har mellan två och nio värmelägen, och halva effekten räcker oftast när det är 14 grader ute.
+- **Timern gör jobbet.** Vägg-, stativ- och svängmodellerna har timer, upp till 8 eller 24 timmar. Takvärmarna stänger du av med fjärrkontrollen. Den som glöms på hela natten är den enda som blir dyr.
 
-Räkna med ditt eget elpris — det varierar kraftigt mellan elområden och timmar — men storleksordningen håller: några kronor per kväll, inte några tior.
+Räkna med ditt eget elpris — det varierar kraftigt mellan elområden och timmar — men storleksordningen håller: en tia eller två för en hel kväll på full effekt.
 
 ## Vägg, stativ, tak eller oscillerande?
 
@@ -95,11 +98,15 @@ Den här går på 2500 W med tre effektlägen, ställs mellan 1,13 och 1,8 meter
 
 ### Tak: när ytan ska vara helt fri
 
-Under pergola, i lusthus eller på en inglasad balkong är takmontage det snyggaste — värmen kommer uppifrån och ingenting står i vägen. Den här är 42 cm i diameter med inbyggd LED på 3,2 W, så den ersätter belysningen samtidigt. Två effektlägen, fjärrkontroll på fyra meter, IP65 och 24-timmarstimer. Värmer 10–15 m².
+Under pergola, i lusthus eller på en inglasad balkong är takmontage det snyggaste — värmen kommer uppifrån och ingenting står i vägen. Den här är 45 × 45 cm och bara 10 cm hög, går på 800, 1200 eller 2000 W och har LED-ljus som går att tända utan värmen, så den ersätter belysningen samtidigt. Fjärrkontroll och en meter kedja ingår.
 
-[![Takvärmare för terrass 2000 W med inbyggd LED-belysning, 42 cm i diameter](https://static.wixstatic.com/media/b379ce_5b1e1b3c7a38420c9461e3ed3b1da5fb~mv2.jpg/v1/fit/w_1200,h_1200,q_85/file.jpg)](/produkt/takvarmare-terrass-2000w-led "Se i butiken →")
+[![Par som sitter i korgstolar under en kvadratisk terrassvärmare som hänger i taket på en uteplats](https://static.wixstatic.com/media/b379ce_ac5fd91525df4247b993bea0a263b609~mv2.jpg)](/produkt/hangande-terrassvarmare-kvadratisk-45-cm-led "Se i butiken →")
 
-Kräver förstås något att hänga i. Har du bara himmel över dig är det de andra tre som gäller.
+Vill du hellre ha formen av en taklampa finns en på 43 cm med två lägen, 1000 och 2000 W, och LED-ljus som tänds för sig. Den är gjord för en skyddad uteplats, så häng den under tak.
+
+[![Svart takvärmare formad som en taklampa under ett trätak, med en upplyst trädgård bakom](https://static.wixstatic.com/media/b379ce_fd82bb4012eb48cc834d5e57c8c45f39~mv2.jpg)](/produkt/takvarmare-1000-2000-w-fjarrkontroll-led-ljus-svart "Se i butiken →")
+
+De kräver förstås något att hänga i, och 25 cm fritt upp till taket. Har du bara himmel över dig är det de andra tre sorterna som gäller.
 
 ### Oscillerande: när sällskapet är utspritt
 
@@ -107,7 +114,7 @@ Den svaga punkten med all infravärme är att den lyser rakt fram. En oscilleran
 
 [![Terrassvärmare 2000 W med oscillering, 84 cm och åtta värmelägen](https://static.wixstatic.com/media/b379ce_0242db6d8d4e4e5e8861fc617ac10c05~mv2.jpg/v1/fit/w_1200,h_1200,q_85/file.jpg)](/produkt/terrassvarmare-2000-w-oscillerande-84-cm "Se i butiken →")
 
-En sak att notera: den är **IP45**, medan de övriga är IP65. Skillnaden ligger i dammtätheten — sexan betyder helt dammtät, fyran gör det inte. Båda klarar vattenstrålar, så regn är inte problemet. Men på ett riktigt utsatt ställe, eller där det blåser in sand och grus, är IP65 det tryggare valet.
+En sak att notera: den är **IP45**, precis som den kvadratiska takvärmaren, medan vägg- och stativmodellerna är IP65. Skillnaden ligger i dammtätheten — sexan betyder helt dammtät, fyran gör det inte. Båda klarar vattenstrålar, så regn är inte problemet. Men på ett riktigt utsatt ställe, eller där det blåser in sand och grus, är IP65 det tryggare valet.
 
 ## Fem misstag folk gör
 
@@ -127,7 +134,7 @@ Ska du samtidigt se över resten av uteplatsen har vi en genomgång av [hur du g
 
 ### Hur mycket el drar en terrassvärmare?
 
-Lika mycket som märkeffekten anger när den går på fullt. En värmare på 2000 W drar 2 kWh per timme. Med ett elpris på 1,50 kr/kWh kostar tre timmar cirka 9 kronor. På halv effekt halveras det, och timern gör att den aldrig går längre än du tänkt.
+Lika mycket som märkeffekten anger när den går på fullt. En värmare på 2000 W drar 2 kWh per timme. Med ett elpris på 2 kronor per kWh kostar tre timmar cirka 12 kronor. På halv effekt halveras det, och timern gör att den aldrig går längre än du tänkt.
 
 ### Vilken effekt behöver jag till min uteplats?
 
@@ -135,11 +142,11 @@ Räkna med ungefär 100 watt per kvadratmeter du vill hålla behaglig. 2000 W r�
 
 ### Kan en terrassvärmare stå ute när det regnar?
 
-Modellerna här är byggda för utomhusbruk och klarar vattenstrålar. IP65 är dessutom helt dammtät, medan IP45 inte är det. Men ingen IP-klass är avsedd för att stå ute hela vintern — ta in värmaren eller använd skyddshöljet när säsongen är slut.
+Modellerna med IP45 och IP65 är byggda för utomhusbruk och klarar vattenstrålar. IP65 är dessutom helt dammtät, medan IP45 inte är det. En värmare som är gjord för en skyddad uteplats ska hänga under tak. Och ingen IP-klass är avsedd för att stå ute hela vintern — ta in värmaren eller använd skyddshöljet när säsongen är slut.
 
 ### Vad är skillnaden mellan infravärmare och terrassvärmare?
 
-Ingen, i praktiken. "Terrassvärmare" beskriver var den används och "infravärmare" hur den värmer. Alla eldrivna terrassvärmare i den här guiden är infravärmare med karbonfiberrör.
+Ingen, i praktiken. "Terrassvärmare" beskriver var den används och "infravärmare" hur den värmer. Alla terrassvärmare i den här guiden drivs med el och värmer med infravärme. Vägg-, stativ- och svängmodellerna har karbonfiberrör och takvärmarna halogenrör.
 
 ### Var ska värmaren sitta för bäst effekt?
 

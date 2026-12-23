@@ -27,6 +27,7 @@ import {
   type Product,
 } from "@/lib/products";
 import { bildForVariant, type ValBild } from "@/lib/variant-color-image";
+import { uteslutenFranGoogle } from "@/lib/google-uteslutna";
 import { variantOptionXml, variantOptioner } from "@/lib/google-variant-option";
 import { visaAxelnamn, visaValnamn } from "@/lib/variant-lage";
 
@@ -219,6 +220,16 @@ const GOOGLE_CATEGORY_BY_SLUG: Record<string, number> = {
   // Runda S15 (2026-10-03). Taxonomin har ingen nod för knästolar; närmast är
   // kontorsstolarnas egen, kontrollerad i taxonomifilen (sv-SE och en-US).
   knastolar: 2045,                  // Furniture > Office Furniture > Office Chairs
+  // Runda S17 (2026-12-22), samma kontroll. Klaffborden delar nod med
+  // barborden; matseten och klätterställningarna bland varorna får sin egen
+  // nod ur namnet (lib/feed/djupare-kategori.ts).
+  klaffbord: 4355,                  // Furniture > Tables > Kitchen & Dining Room Tables
+  fotbollsmal: 1113,                // Sporting Goods > Athletics > Soccer > Soccer Goals
+  rutschkanor: 2867,                // Toys & Games > Outdoor Play Equipment > Slides
+  dieselvarmare: 2805,              // Vehicles & Parts > Vehicle Parts & Accessories > Motor Vehicle Parts > Motor Vehicle Climate Control
+  // Runda S18 (2026-12-22): samma nod som namnregeln i Växthus & Odling gav dem.
+  vaxthus: 693,                     // Home & Garden > Lawn & Garden > Gardening > Greenhouses
+  tunnelvaxthus: 693,               // Home & Garden > Lawn & Garden > Gardening > Greenhouses
   "skarmtak-entretak": 499907,      // … > Lawn & Garden > Outdoor Living > Awnings
   gnistskydd: 2365,                 // … > Fireplace & Wood Stove Accessories > Fireplace Screens
   elementskydd: 7110,               // … > Household Appliance Accessories > Heating Radiator Accessories
@@ -394,6 +405,8 @@ function feedItem(
   const pd = v?.productData || {};
   const slug: string = pd.slug || product?.slug || "";
   if (!slug || pd.visible === false || v?.visible === false) return null;
+  // Policyvaror (tobak, vapendelar) skickas inte alls: lib/google-uteslutna.ts.
+  if (uteslutenFranGoogle(pd.productId)) return null;
 
   const productName: string = pd.name || product?.name || "";
   const choices: { option: string; choice: string }[] = (v?.optionChoices || [])

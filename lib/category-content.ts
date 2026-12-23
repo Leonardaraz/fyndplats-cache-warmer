@@ -84,7 +84,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     intro: [
       "Barn & Familj samlar det barnen leker med, åker på och sitter i, från de första månaderna till skolåldern. I menyn är avdelningen delad i tre grupper: Leksaker, Åkfordon och Barnrum & utelek.",
       "Under Leksaker finns Leksaker & Spel med byggklossar, rittavlor och gåbilar, Leksakskök med lekkök och diskmaskiner i trä, MDF och plast, Gunghästar & gungdjur i plysch och trä och Baby & Småbarn med babybadkar, babygungor och lekmattor. Åkfordon har Elbilar för barn, som bilar, traktorer och fyrhjulingar med fjärrkontroll, Motorcyklar för barn med stödhjul och Sparkcyklar för barn med luftdäck och bromsar.",
-      "Barnrum & utelek har Barnmöbler, som barnfåtöljer, barnsoffor och leksakshyllor, Sandlådor med tak eller lekkök, och Utelek & Spel, som har flyttat hit från Trädgård. Där står studsmattor med skyddsnät, gungställningar, basketkorgar och bollnät för gräsmattan. Rekommenderad ålder och maxvikt står i varje produktbeskrivning, och det är dem du ska gå efter snarare än barnets längd eller hur stort det verkar.",
+      "Barnrum & utelek har Barnmöbler, som barnfåtöljer, barnsoffor och leksakshyllor, Sandlådor med tak eller lekkök, Rutschkanor för inne och ute, och Utelek & Spel, som har flyttat hit från Trädgård. Där står studsmattor med skyddsnät, gungställningar, basketkorgar och bollnät för gräsmattan. Rekommenderad ålder och maxvikt står i varje produktbeskrivning, och det är dem du ska gå efter snarare än barnets längd eller hur stort det verkar.",
       "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
     ],
     faq: [
@@ -153,7 +153,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     intro: [
       "Sport & Fritid samlar det du tränar med hemma och det du tar med dig ut. I menyn är avdelningen delad i tre grupper: Träning, Spel & bollsport och Fritid. Bilprodukterna som tidigare låg här har flyttat till avdelningen Bil & Garage.",
       "Under Träning finns Träning & Gym med gymstationer, spinningcyklar och stepbrädor, Hantlar & hantelset med hexhantlar, skivstänger och hantelställ, och Träningsbänkar som fälls ihop eller ställs i flera ryggvinklar. Motionscyklar har också pedaltränare för armar och ben, Boxningssäckar har boxställ och punchingbollar, och den nya underkategorin Träningskläder har yogabyxor, sport-bh och sömlösa träningsset i många färger.",
-      "Gruppen Spel & bollsport har två nya underkategorier: Spel & bordsspel har pingisbord, biljardbord, pokerset och elektroniska darttavlor, och Bollsport har basketkorgar för väggen, basketställ, fotbollsmål och volleybollnät. Under Fritid finns Friluftsliv & Resa med tält, campingstolar och resväskor, Bil & Cykel med cykelkärror, cykelställ, cykellås och cykelväskor, och nya Hobby & musik med staffli, teleskop, metalldetektorer, tungtrummor och handpan.",
+      "Gruppen Spel & bollsport har Spel & bordsspel med pingisbord, biljardbord, pokerset och elektroniska darttavlor, Bollsport med basketkorgar för väggen, basketställ, rebounders och volleybollnät, och Fotbollsmål med mål för trädgården. Under Fritid finns Friluftsliv & Resa med tält, campingstolar och resväskor, Bil & Cykel med cykelkärror, cykelställ, cykellås och cykelväskor, och nya Hobby & musik med staffli, teleskop, metalldetektorer, tungtrummor och handpan.",
       "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
     ],
     faq: [
@@ -176,7 +176,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     intro: [
       "Trädgård & Utemöbler samlar det som hör till gräsmattan, altanen och balkongen. I menyn är avdelningen delad i fyra grupper: Uteplats, Odling, Förråd och Dekor. Utelek & Spel, med studsmattor, gungor och basketkorgar, har flyttat till Barn & Familj.",
       "Under Uteplats finns Utemöbler med trädgårdsbord, gungbänkar, solstolar och dynor, Solskydd & Paviljonger med paviljonger, reservtak och pergolatak, Grill & Utekök med gasolgrillar, kolgrillar, grillvagnar och kylboxar, Eldkorgar & eldstäder, Terrassvärmare & infravärmare för vägg eller stativ, och Skärmtak & entrétak i polykarbonat eller glas för dörr och fönster.",
-      "Odling har Växthus & Odling med växthus i aluminium, väggväxthus, drivbänkar och miniväxthus, Odlingslådor i metall, trä och komposit, Blomställ & växthyllor och Trädgårdsskötsel & bevattning med slangvindor, snöskyfflar och en batteridriven lövblås. Förråd har Redskapsbodar & förråd, Garagetält och Vedställ & vedbodar, och Dekor har Trädgårdsdekor & belysning med rosenbågar, ljusslingor, konstgjorda buxbomsklot och konstgräsplattor. Mät ytan innan du väljer, och läs i beskrivningen om produkten ska stå ute året runt eller tas in över vintern.",
+      "Odling har Växthus med miniväxthus, väggväxthus och växthus i aluminium, Tunnelväxthus med foliehus och odlingstunnlar, Växthus & Odling med drivbänkar, växthusplast och spaljéer, Odlingslådor i metall, trä och komposit, Blomställ & växthyllor och Trädgårdsskötsel & bevattning med slangvindor, snöskyfflar och en batteridriven lövblås. Förråd har Redskapsbodar & förråd, Garagetält och Vedställ & vedbodar, och Dekor har Trädgårdsdekor & belysning med rosenbågar, ljusslingor, konstgjorda buxbomsklot och konstgräsplattor. Mät ytan innan du väljer, och läs i beskrivningen om produkten ska stå ute året runt eller tas in över vintern.",
       "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
     ],
     faq: [
@@ -201,7 +201,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     intro: [
       "Här samlar vi möblerna till hela hemmet, ordnade efter rum: Vardagsrum, Matplats, Sovrum, Hall och Kontor & gaming. Varje typ av möbel har sin egen sida, där du kan filtrera på mått, material, färg och pris och jämföra modellerna sida vid sida.",
       "Under Vardagsrum finns Soffor & bäddsoffor, Fåtöljer, Snurrfåtöljer, Öronlappsfåtöljer, Bäddfåtöljer och Massagestolar. Till dem hör Soffbord & småbord, Sidobord, TV-bänkar, Bokhyllor, Sideboards & vitrinskåp och Sittpuffar & fotpallar, och Rumsavdelare som skärmar av en del av rummet utan att du behöver bygga en vägg.",
-      "Matplats samlar Matbord & stolar med klaffbord och utdragbara bord, färdiga Matgrupper, Barbord och Pallar. I Sovrum hittar du Sängar & sovrum med sängramar och sängbänkar, Nattduksbord, Byråer och Garderober & klädställ. Hallen har Skoskåp & skobänkar och Klädhängare & hallmöbler, och under Kontor & gaming finns Kontorsstolar, Knästolar, Gamingstolar, Skrivbord och Hörnskrivbord, bland annat elektriska höj- och sänkbara skrivbord.",
+      "Matplats samlar Matbord & stolar med runda och utdragbara bord, Klaffbord som fälls ihop när middagen är slut, färdiga Matgrupper, Barbord och Pallar. I Sovrum hittar du Sängar & sovrum med sängramar och sängbänkar, Nattduksbord, Byråer och Garderober & klädställ. Hallen har Skoskåp & skobänkar och Klädhängare & hallmöbler, och under Kontor & gaming finns Kontorsstolar, Knästolar, Gamingstolar, Skrivbord och Hörnskrivbord, bland annat elektriska höj- och sänkbara skrivbord.",
       "Mät innan du beställer. Bredd och djup avgör om möbeln ryms, men mät också dörrar och trapphus som den ska bäras igenom. För stolar och fåtöljer är sitthöjd och maxvikt lika viktiga, och en fåtölj med fällbar rygg behöver fritt utrymme bakom sig. Måtten står i varje produktbeskrivning.",
       "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
     ],
@@ -272,6 +272,154 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     ],
   },
 
+  dieselvarmare: {
+    intro: [
+      "En dieselvärmare ger torr och jämn värme där det saknas element: i garaget, husbilen, husvagnen, skåpbilen eller båten. Här samlar vi portabla värmare med inbyggd tank, värmare med separat tank för fast montering, och tillbehör som avgasrör, luftkanaler och kontrollpaneler.",
+      "Portabel eller fast? En allt-i-ett har tank, fläkt och panel i samma låda med handtag, så den kan du flytta mellan garaget och bilen. En värmare med separat tank byggs in och passar den som ska ha värmen på samma ställe. Titta också på spänningen: personbilar och husbilar har normalt 12 volt, medan lastbilar ofta har 24.",
+      "Värmen kommer ur bränslet, så jämför förbrukningen på full effekt i beskrivningen. Liter per timme gånger nio ger ungefär effekten i kilowatt. Ett litet utrymme med isolering behöver mycket mindre än ett kallt garage.",
+      "Avgaserna ska alltid ut i det fria. De innehåller kolmonoxid, som varken syns eller luktar. Kör aldrig värmaren inne i ett stängt garage utan att avgasröret går ut, håll den borta från bensinångor och ha en egen kolmonoxidvarnare där någon sover. Låt en kunnig person montera en fast installation.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Hur mycket diesel drar en dieselvärmare på en natt?",
+        a: "Ta förbrukningen i beskrivningen gånger antalet timmar. Drar värmaren 0,3 liter i timmen blir det 3 liter på tio timmar. På låg effekt går det åt mindre.",
+      },
+      {
+        q: "Kan man använda en dieselvärmare i garaget?",
+        a: "Ja, om avgasröret leds ut i det fria och det inte finns bensinångor i rummet. Ställ värmaren stadigt på ett underlag som inte brinner, håll fritt framför varmluften och lämna den inte utan tillsyn. Fråga gärna ditt försäkringsbolag vad som gäller hos dem.",
+      },
+      {
+        q: "Går en dieselvärmare på 230 volt?",
+        a: "Värmaren går på 12 eller 24 volt. I garaget behövs därför en nätadapter eller ett bilbatteri. Läs i beskrivningen om en adapter följer med. Köper du en separat ska den klara startströmmen, eftersom glödstiftet drar mest när värmaren tänds.",
+      },
+      {
+        q: "Hur mycket ström drar den ur batteriet?",
+        a: "Mest vid start, när glödstiftet värms. Sedan går det åt ström till fläkten och bränslepumpen. Ska värmaren gå hela natten är ett fritidsbatteri bättre än startbatteriet. Stäng alltid av på panelen och låt värmaren kyla ner sig själv innan du bryter strömmen.",
+      },
+    ],
+  },
+
+  fotbollsmal: {
+    intro: [
+      "Med ett eget fotbollsmål blir sparkandet i trädgården en match på riktigt. Här finns mål med nät i olika storlekar: popup-mål som viks ihop och bärs i en väska, hopfällbara minimål, mål i stål, metall och plast för gräsmattan, och mål med barriärnät som stoppar skotten som går utanför.",
+      "Välj storlek efter barnens ålder och hur stor gräsmattan är. Det behövs plats för ansats framför målet och lite luft bakom nätet. Vänd målet så att skotten går bort från fönster, växthus och gata. Kontrollera måtten i beskrivningen, och åldern där den är angiven.",
+      "Förankra alltid målet, även ett litet. Markpinnar är gjorda för gräs, så läs i beskrivningen om målet också får stå på sand eller grus. Vadderade stolpar är snällare mot den som springer in i dem. Låt ingen klättra på målet eller hänga i ribban, och lägg ner det när det blåser hårt.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Vilken storlek på fotbollsmål ska jag välja?",
+        a: "Till förskolebarn räcker ett lågt popup-mål eller minimål, som också är lätt att plocka undan. För skolbarn är det roligare med ett mål som målvakten kan stå i. Ska två lag spela behövs ett mål i varje ände. Som jämförelse är ett fullstort mål 7,32 × 2,44 meter och ett futsalmål 3 × 2 meter.",
+      },
+      {
+        q: "Hur förankrar jag målet?",
+        a: "Tryck ner markpinnarna vid bottenröret så djupt de går, och dra sedan i målet för att känna att det sitter. På hårt underlag kan du lägga sandsäckar över bottenröret. Kontrollera förankringen före varje match, och läs i beskrivningen om pinnar följer med.",
+      },
+      {
+        q: "Kan fotbollsmålet stå ute året runt?",
+        a: "En ram i pulverlackerad eller målad metall klarar regn, men nät och tyg håller längre om de slipper vintern. Ta in popup-mål efter speldagen. Ta ner nätet innan snön kommer, för tung snö i nätet kan böja ramen.",
+      },
+      {
+        q: "Vad är ett mål med barriärnät?",
+        a: "Det är ett mål med ett högre och bredare nät runt om, som stoppar bollen när skottet missar. Det passar när tomten gränsar mot en väg eller en granne. Barriärnätet tar betydligt mer plats än själva målet och spänns upp med linor, så mät ytan innan du beställer och läs vilket underlag det är gjort för.",
+      },
+      {
+        q: "Vad är skillnaden mellan ett fotbollsmål och en rebounder?",
+        a: "Ett mål fångar bollen i nätet. En rebounder studsar tillbaka den, så att du kan träna passningar och mottagningar på egen hand. Rebounders ligger i kategorin Bollsport.",
+      },
+    ],
+  },
+
+  klaffbord: {
+    intro: [
+      "Ett klaffbord är litet till vardags och stort när det behövs. Klaffarna fälls upp när gästerna kommer och ner när middagen är slut, så att bordet kan stå längs en vägg. Här samlar vi klaffbord och slagbord för kök och matplats: runda, ovala och rektangulära, i träfärg, vitt, svart och betonggrått, på hjul eller fasta ben.",
+      "Titta på tre mått: med båda klaffarna uppe, med en klaff uppe och helt hopfällt. Det hopfällda måttet säger hur långt bordet sticker ut från väggen, och med en klaff uppe har du ett mindre bord till frukosten. Räkna med ungefär 60 cm bordskant per person, och lämna plats bakom stolarna så att man kommer förbi.",
+      "Ett klaffbord kan också förvara. Det finns bord med öppna hyllor, lådor eller skåp under mittdelen, där porslin, dukar och bestick får plats. Hjul gör bordet lätt att rulla fram, och hjul med broms håller det still under middagen. Kontrollera maxvikten i beskrivningen: en klaff är gjord för att duka på, inte för att luta sig mot.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Vad är skillnaden mellan klaffbord och slagbord?",
+        a: "Orden används ofta om samma sorts bord: en fast mittdel och en eller två klaffar som fälls upp. På ett klassiskt slagbord vilar klaffen på ett ben som svängs ut under skivan. Andra klaffbord håller klaffen uppe med beslag eller stödpinnar. Ett utdragbart bord är något annat: där drar du isär skivan och lägger i en extra del.",
+      },
+      {
+        q: "Hur många får plats vid ett klaffbord?",
+        a: "Räkna med ungefär 60 cm bordskant per person. Är långsidan 120 cm får två plats bredvid varandra där, och kortsidan ger en plats till om benen inte är i vägen. Vid ett runt bord är det lättare att klämma in en extra stol, eftersom det saknar hörn.",
+      },
+      {
+        q: "Kan ett klaffbord stå mot en vägg?",
+        a: "Ja. Fäll ner klaffen mot väggen och låt den andra vara uppe, så får du ett smalt bord för vardagen. När du behöver hela bordet drar du ut det från väggen och fäller upp båda sidorna. Har bordet hjul går det lätt, men lås bromsen när det står rätt.",
+      },
+      {
+        q: "Hur mycket tål klaffarna?",
+        a: "Mindre än mittdelen. Klaffen hänger i gångjärn och ett stöd, så ställ grytor och annat tungt i mitten. Maxvikten gäller ibland hela bordet och ibland varje klaff, så läs vad den avser i beskrivningen. När bordet ska flyttas lyfter du i stommen, inte i klaffarna.",
+      },
+      {
+        q: "Hur sköter jag bordsskivan?",
+        a: "Torka av skivan med en lätt fuktad trasa och torka torrt direkt, särskilt i skarven vid gångjärnen och längs kanterna där fukt kan tränga in. Använd underlägg till varma kärl. Dra åt skruvarna i gångjärnen någon gång om året, eftersom de arbetar varje gång bordet fälls.",
+      },
+    ],
+  },
+
+  rutschkanor: {
+    intro: [
+      "En rutschkana gör samma lilla klättring rolig gång på gång. Här samlar vi rutschkanor för inne och ute: låga kanor i plast för småbarn, lekset där kanan sitter ihop med gunga, tunnel eller basketkorg, klätterställningar i trä, klätterkupoler och vattenrutschkana till sommaren.",
+      "Börja med åldern. En låg kana med breda steg passar den som går stadigt och vill klättra själv. Klätterställningar och kupoler kräver ett barn som klättrar säkert och kan vänta på sin tur. Följ åldern och maxvikten i beskrivningen, och låt en vuxen vara med.",
+      "Ställ rutschkanan plant. Inomhus behövs fritt golv där kanan slutar och gärna en matta under. Ute ska den stå på gräs, sand eller gummi, aldrig på sten eller asfalt, och med minst två meter fritt till staket, husvägg och grenar. Större ställningar ska förankras i marken.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Från vilken ålder kan barn åka rutschkana?",
+        a: "En låg plastkana fungerar från ettårsåldern om en vuxen håller i barnet. Det viktiga är att barnet sitter stadigt och tar sig upp för stegen med lite hjälp. Klätterställningar, kupoler och vattenrutschkanor är gjorda för större barn. Åldern i beskrivningen är den som gäller.",
+      },
+      {
+        q: "Kan en rutschkana i plast stå ute?",
+        a: "Det beror på modellen, så läs i beskrivningen om den är gjord för utomhusbruk. Sol bleker plasten och gör ytan varm. Känn med handen innan barnet åker, och ställ gärna kanan i skugga. Ta in den över vintern, eftersom kall plast blir spröd.",
+      },
+      {
+        q: "Vad ska ligga under rutschkanan?",
+        a: "Inomhus en lekmatta, och en tjockare matta under en klätterställning. Ute är gräs, sand eller gummiplattor bra. Betong, asfalt, sten och trall är för hårt om någon ramlar.",
+      },
+      {
+        q: "Vad är skillnaden mellan en rutschkana och en vattenrutschkana?",
+        a: "En vattenrutschkana kopplas till trädgårdsslangen och sprutar vatten på banan, så att barnen glider snabbare. Den hör hemma på gräsmattan en varm dag, med en vuxen bredvid. En vanlig rutschkana ska vara torr, för på blöta steg halkar foten lätt.",
+      },
+    ],
+  },
+
+  tunnelvaxthus: {
+    intro: [
+      "Ett tunnelväxthus är en ram av stålrör med en duk av plast över. Du odlar direkt i jorden eller i lådor och kan börja tidigare på våren än på friland. Här finns tunnelväxthus och foliehus med ståhöjd och dörr i gaveln, och låga odlingstunnlar som ställs över en bädd eller en rad plantor.",
+      "Planera insidan innan du väljer storlek. En gång i mitten med en bädd på var sida gör att du kommer åt odlingen utan att trampa i jorden, och en bred dörr släpper in skottkärran. En genomskinlig duk ger plantorna mer direkt ljus, medan en vit duk sprider ljuset och ger mjukare skuggor.",
+      "Vind och värme avgör hur väl tunneln fungerar. Ställ den i lä på plan mark, gräv ner dukens kant eller lägg tyngder på den och spänn linorna innan du planterar. Rulla upp dörren och fönstren på morgonen och stäng till kvällen, för en stängd tunnel blir snabbt för varm i solen. Nät i fönstren släpper igenom luft men håller insekter ute.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Behövs bygglov för ett tunnelväxthus?",
+        a: "Normalt inte. Samma regler gäller som för andra växthus: inom detaljplan högst 30 kvadratmeter, högst 4,0 meter till nocken och minst 4,5 meter till tomtgränsen, om inte grannen har gett ett skriftligt medgivande. Garage och förråd som är byggda utan lov räknas med, och tillsammans får byggnaderna vara högst 45 kvadratmeter. Fråga kommunen vad som gäller för din tomt.",
+      },
+      {
+        q: "Vad är skillnaden mellan ett tunnelväxthus och ett vanligt växthus?",
+        a: "Tunneln har en stomme av stålrör och en duk av plast. Den väger lite, går att flytta och du odlar direkt i jorden. Ett växthus i aluminium eller trä har styva skivor och står ofta på en sockel. Det håller värmen bättre och kan stå kvar på vintern, men väger mer och tar längre tid att montera. De finns i kategorin Växthus.",
+      },
+      {
+        q: "Vad kan man odla i ett tunnelväxthus?",
+        a: "Tomat, gurka, paprika och chili trivs i värmen på sommaren. Tidigt på våren och sent på hösten passar sallat, spenat och rädisor, som tål svala nätter. Bind upp höga plantor i snören eller käppar, inte i duken. Under en låg odlingstunnel passar sallat, jordgubbar och nyplanterad kål.",
+      },
+      {
+        q: "Hur förankrar jag ett tunnelväxthus?",
+        a: "Använd både markpinnar och linor. Gräv ett dike runt tunneln, lägg ner dukens kant och fyll på med jord. Går det inte att gräva lägger du sten eller plattor på kanten. Kontrollera linorna och kanten efter den första blåsten. Läs i beskrivningen vad som följer med.",
+      },
+      {
+        q: "Kan tunnelväxthuset stå uppe på vintern?",
+        a: "Stommen kan stå kvar, men ta av duken innan snön kommer. PE-duk tål regn men inte snölast. Låt duken torka, rulla ihop den löst och förvara den torrt, så håller den längre. Är den sliten finns ersättningsdukar och växthusplast i kategorin Växthus & Odling.",
+      },
+    ],
+  },
+
   uppresningsfatoljer: {
     intro: [
       "En uppresningsfåtölj hjälper dig upp. Med en knapptryckning lyfts sitsen och tippas framåt, så att du står nästan upprätt innan benen behöver bära hela vikten. Samma kontroll fäller ryggen bakåt och fotstödet ut när du vill vila. De flesta lyfts av en elmotor, och en har en hydraulcylinder i stället.",
@@ -295,6 +443,37 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       {
         q: "Vad är skillnaden mellan en och två motorer?",
         a: "Med en motor följer fotstödet med ryggen. Med två motorer ställer du rygg och fotstöd var för sig, så att du kan ha benen uppe och sitta upprätt.",
+      },
+    ],
+  },
+
+  vaxthus: {
+    intro: [
+      "Med ett växthus kan du så tidigare på våren och skörda längre in på hösten. Här finns växthus i olika storlekar och material: miniväxthus med hyllor till altanen och balkongen, väggväxthus som står mot huset, tomatväxthus med duk och växthus i aluminium eller trä med skivor av polykarbonat.",
+      "Börja med platsen. Växthuset behöver sol, lä och plan mark, och dörren ska gå att öppna helt. På en altan eller längs en fasad räcker ett miniväxthus eller ett väggväxthus långt. Vill du gå in och arbeta stående behöver du ståhöjd, så jämför höjden i beskrivningen med din egen längd.",
+      "Ett växthus med stålram och plastduk väger lite och går att ta ner till vintern. Polykarbonat på en ram av aluminium eller trä är styvare och tänkt att stå kvar, men kräver ett plant underlag och mer tid vid monteringen. Förankra växthuset samma dag som du bygger det, för det fångar vind som ett segel. Vill du odla i rader direkt i jorden har tunnelväxthusen en egen sida.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Behövs bygglov för ett växthus?",
+        a: "Oftast inte. Ett växthus räknas som en komplementbyggnad. Enligt Boverket får den byggas utan lov inom detaljplan om den är högst 30 kvadratmeter, har en nock på högst 4,0 meter och står minst 4,5 meter från tomtgränsen. Närmare gränsen behövs grannens skriftliga medgivande. Tomtens lovfria byggnader får tillsammans vara högst 45 kvadratmeter. Kommunen kan ha egna regler för ditt område, så fråga där först.",
+      },
+      {
+        q: "Vilket växthus är bäst: polykarbonat, glas eller plastduk?",
+        a: "Det beror på hur länge växthuset ska stå. Plastduk väger lite och är lätt att ta ner, men solen sliter på den och den behöver bytas med tiden. Polykarbonat splittras inte, väger mindre än glas och håller värmen bättre när skivan har dubbla väggar. En sådan skiva kallas också kanalplast. Glas är klart och tål repor bättre, men det är tungt och kräver en stadig grund.",
+      },
+      {
+        q: "Kan växthuset stå ute på vintern?",
+        a: "Ta av duken innan snön kommer, eller ta ner hela växthuset. Duken är gjord för regn och inte för snölast. Ett växthus med polykarbonat kan stå kvar om du skottar taket när snön ligger tjock. Jämför med taklasten, om den står i beskrivningen.",
+      },
+      {
+        q: "Hur hindrar jag att växthuset blåser bort?",
+        a: "Ställ det i lä, gärna mot en vägg eller ett plank. Tryck ner markpinnarna helt, spänn linorna och gräv ner dukens kant om den har en. En sockel förankras i marken med markankare. I ett miniväxthus med hyllor ställer du tunga krukor längst ner, så välter det inte lika lätt.",
+      },
+      {
+        q: "Vilket växthus passar på balkongen?",
+        a: "Ett smalt miniväxthus med hyllor. Mät golvytan och räkna med plats för att öppna dörren. Kontrollera hur mycket varje hyllplan bär, för krukor med våt jord är tunga. Öppna när solen ligger på, för i ett litet växthus stiger värmen snabbt även tidigt på våren.",
       },
     ],
   },
@@ -2458,23 +2637,27 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
 
   "vaxthus-odling": {
     intro: [
-      "Ett växthus ger plantorna ett skyddat ställe tidigt på våren och sent på hösten, och en odlingslåda gör det enkelt att odla även utan trädgårdsland. Här samlar vi tunnelväxthus och foliehus, väggväxthus mot husväggen, växthus i aluminium med polykarbonat, miniväxthus och drivbänkar, odlingslådor i metall, trä och plast, och blomställ, spaljéer och reservöverdrag.",
-      "Tunnelväxthusen och foliehusen har en duk av PE-plast, och de flesta har rullbar dörr och nätfönster. Vid kraftig vind ska växthuset förankras, och till flera av dem ingår jordankare, spännlinor och markpinnar. Växthusen i aluminium har väggar av polykarbonat och takfönster.",
-      "Odlingslådorna finns i galvaniserad metall, trä, träkomposit, plast och konstrotting, upp till 241 × 90 cm, och några har spaljé, foliekåpa eller fågelnät. Ett odlingsbord eller en upphöjd låda ger en arbetshöjd där du slipper böja dig ner till marken.",
+      "Växthus & Odling samlar det du behöver runt odlingen: drivbänkar, växthusplast, ersättningsdukar, värmare, växtlampor och spaljéer. Växthusen har också egna sidor. Under Växthus ligger miniväxthus, väggväxthus och växthus i aluminium, och under Tunnelväxthus ligger foliehus och odlingstunnlar.",
+      "En drivbänk är en låg låda med genomskinligt lock som fångar solvärmen. Ställ den i sol och lä med den låga sidan mot söder, så kommer mer ljus in tidigt på våren. Locket ska gå att ställa på glänt, för det är oftare värmen än kylan som skadar de tidiga plantorna.",
+      "Har duken på växthuset gått sönder räcker det ofta att byta den. Mät ramens längd, bredd och höjd och jämför med måtten på ersättningsduken. Växthusplast på rulle klipper du till själv och fäster med klämmor eller lister. Skivor av polykarbonat, som också kallas kanalplast, skär du till för tak och väggar.",
       "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
     ],
     faq: [
       {
-        q: "Måste tunnelväxthuset förankras?",
-        a: "Ja, vid kraftig vind ska det förankras eller ställas mot en vägg. Till flera av växthusen ingår jordankare, spännlinor och markpinnar – vad som ingår står i produktbeskrivningen.",
-      },
-      {
-        q: "Finns det reservöverdrag till växthusen?",
-        a: "Ja, det finns reservöverdrag till tunnelväxthus på 6 × 3 × 2 m och 3 × 2 × 2 m, ett reservhölje och en växthusduk på 300 × 200 cm.",
-      },
-      {
         q: "Vad är en drivbänk?",
-        a: "En låg låda med genomskinligt lock, där du drar upp plantor tidigt på våren innan de planteras ut. De flesta av våra drivbänkar är i trä med lock av polykarbonat som fälls upp.",
+        a: "En låg låda med genomskinligt lock, där du sår och drar upp plantor tidigt på våren innan de planteras ut. Den skyddar mot nattkyla och fåglar. En drivbänk utan botten ställs direkt på jorden, och en drivbänk på ben ger en bekvämare arbetshöjd.",
+      },
+      {
+        q: "När kan jag börja så i en drivbänk?",
+        a: "När jorden har tinat, ofta i mars eller april beroende på var i landet du bor. Börja med sallat, rädisor och spenat. Öppna locket soliga dagar och stäng det till kvällen. Vänj plantorna vid luften utanför innan de flyttar ut, genom att ha locket öppet längre för varje dag.",
+      },
+      {
+        q: "Vilken ersättningsduk passar mitt växthus?",
+        a: "Mät stommens längd, bredd och höjd, och jämför med måtten i beskrivningen. Duken är sydd för en viss form, så en duk till ett välvt tak passar inte på ett sadeltak. Stommen ingår inte. Stämmer inget mått kan du klippa till växthusplast på rulle i stället.",
+      },
+      {
+        q: "Hur håller jag växthuset frostfritt?",
+        a: "Täta springor först. Ställ sedan en växthusvärmare på ett plant underlag med fri luft runt om, en bra bit från duk och plast. Välj en som tål fukt, till exempel med kapslingsklass IPX4, och läs i bruksanvisningen hur den får användas.",
       },
     ],
   },
@@ -3099,7 +3282,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
   "bil-garage": {
     intro: [
       "Bil & Garage samlar det som hör bilen, släpet, husvagnen och motorcykeln till, och det som laddar elbilen. Här finns Bil & släp och Elbilsladdning & solenergi.",
-      "Under Bil & släp finns garagedomkrafter, en luftdomkraft och bilramper för service hemma, och pallbockar att ställa bilen på. För lasten på taket finns takräcke, takkorgar och takväska, och med handvinscharna drar du upp båten på trailern. För motorcykeln finns lyftar och stöd för fram- och bakhjulet. Där finns också dieselvärmare som värmer kupén utan att motorn går, spännband, lastramper, starthjälp och stödben och överdrag till husvagnen.",
+      "Under Bil & släp finns garagedomkrafter, en luftdomkraft och bilramper för service hemma, och pallbockar att ställa bilen på. För lasten på taket finns takräcke, takkorgar och takväska, och med handvinscharna drar du upp båten på trailern. För motorcykeln finns lyftar och stöd för fram- och bakhjulet. Där finns också spännband, lastramper, starthjälp och stödben och överdrag till husvagnen. Dieselvärmarna, som värmer kupén eller garaget utan att motorn går, har en egen sida: Dieselvärmare.",
       "Elbilsladdning & solenergi har portabla laddare som ansluts till ett jordat vägguttag och en laddkabel med Typ 2 i båda ändar för laddbox och laddstolpe. Där finns också en stel solpanel för 12V-batterier i husbil, båt och fritidshus, en hopfällbar solpanel som laddar mobilen via USB och en hybridväxelriktare för ett eget elsystem.",
       "Kontrollera vad bilen och taket tål innan du lastar, och ställ alltid bilen på pallbockar eller ramper innan du lägger dig under den. Maxlast, mått och effekt står i varje produktbeskrivning.",
       "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",

@@ -1,0 +1,37 @@
+[
+  {
+    "ut": "public/blog-baddfatolj-matt-2027.webp", "mall": "matt.html", "typ": "matt", "matt": "badd",
+    "rubrik": "Så stor blir bäddfåtöljen", "under": "Måtten för våra bäddfåtöljer, ovanifrån och från sidan",
+    "langd": "180–215 cm", "bredd": "57–114 cm",
+    "hojder": [
+      { "matt": "10–20 cm", "text": "golvfåtöljer och skumbäddar" },
+      { "matt": "25–30 cm", "text": "de flesta med ram" },
+      { "matt": "38–45,5 cm", "text": "lättast att resa sig ur" }
+    ],
+    "fot": "Mått från produktsidorna, december 2026"
+  },
+  {
+    "ut": "public/blog-uppresningsfatolj-matt-2027.webp", "mall": "matt.html", "typ": "matt", "matt": "uppres",
+    "rubrik": "Så rör sig uppresningsfåtöljen", "under": "Måtten för våra uppresningsfåtöljer, sedda från sidan",
+    "sitter": "44,5–52 cm", "lyft": "125–146 cm", "vinkel": "18–45°", "vagg": "17–60 cm", "langd": "144–190 cm", "rygg": "135–180°",
+    "fot": "Mått från produktsidorna, december 2026"
+  },
+  {
+    "ut": "public/blog-klostrad-hojd-2027.webp", "mall": "matt.html", "typ": "matt", "matt": "spann",
+    "rubrik": "Hur högt ska klösträdet vara?", "under": "Höjden på våra klösmöbler och katthus", "till": 275,
+    "rader": [
+      { "namn": "Kattbäddar och katthus inne", "fran": 24.5, "till": 81, "text": "24,5–81 cm" },
+      { "namn": "Låga klösträd", "fran": 46, "till": 93, "text": "46–93 cm" },
+      { "namn": "Klöspelare och klösstolpar", "fran": 49, "till": 91, "text": "49–91 cm" },
+      { "namn": "Klöstunnor och klösbon", "fran": 49, "till": 101, "text": "49–101 cm" },
+      { "namn": "Katthus för utomhus", "fran": 42, "till": 178, "text": "42–178 cm" },
+      { "namn": "Djur och växter", "fran": 60, "till": 139, "text": "60–139 cm" },
+      { "namn": "Rotting, sjögräs och stål", "fran": 74, "till": 174, "text": "74–174 cm" },
+      { "namn": "Klätterväggar", "fran": 73, "till": 180, "text": "73–180 cm" },
+      { "namn": "Mellanhöga klösträd", "fran": 100, "till": 148, "text": "100–148 cm" },
+      { "namn": "Höga klösträd", "fran": 152, "till": 206, "text": "152–206 cm" },
+      { "namn": "Takspända klösträd", "fran": 202, "till": 275, "text": "takhöjd 202–275 cm", "mork": true }
+    ],
+    "fot": "Mått från produktsidorna, december 2026"
+  }
+]

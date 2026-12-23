@@ -36,7 +36,7 @@ Saknas en inbyggd garderob ger en tyggarderob eller ett klädställ ett helt hä
 
 Soffor med förvaringslåda, sängar med lyftbar madrassbotten, pallar med lock och soffbord med hyllor under skivan — alla löser samma problem: de stjäl ingen extra kvadratmeter, men ger dig dolt utrymme för sängkläder, böcker eller filtar.
 
-Samma tanke gäller matplatsen. En liten [matgrupp](/kategori/matgrupper) för två med ett kvadratiskt bord får plats i ett kök där ett vanligt matbord inte gör det.
+Samma tanke gäller matplatsen. En liten [matgrupp](/kategori/matgrupper) för två med ett kvadratiskt bord får plats i ett kök där ett vanligt matbord inte gör det. Ett [klaffbord](/kategori/klaffbord) fälls ihop mellan måltiderna, så att det bara tar några decimeter från väggen, och ut igen när gästerna kommer.
 
 Vill du komma åt fler såna lösningar samlade på ett ställe kan du kika i Fyndplats kategori [Hem & inredning](https://www.fyndplats.se/kategori/hem-inredning) — där finns det ofta små möbler som dubblerar som förvaring.
 

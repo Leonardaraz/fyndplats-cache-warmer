@@ -32,6 +32,7 @@ import { IOS_FOKUSZOOM_SKRIPT } from "../lib/ios-fokuszoom";
 import { TRUSTPILOT_PROFIL_URL } from "../lib/trustpilot-profil";
 import { TEMA_SKRIPT } from "../lib/sasongstema";
 import { PLANBOK_SKRIPT } from "../lib/kassa/snabbkassa";
+import { STORA_BILDER } from "../lib/stora-bilder";
 
 const GA_MEASUREMENT_ID = "G-W6NZ87CX2Q";
 
@@ -232,15 +233,16 @@ export const metadata: Metadata = {
     description:
       "Svensk webbutik med noga utvalda fynd till smarta priser. Klarna och fri frakt över 499 kr.",
   },
-  // INGEN global robots-tagg med flit. "index, follow" är webbens standard —
-  // taggen tillför ingenting när den säger ja, men den ÄRVS ner i varje sida,
-  // inklusive 404:an. Next lägger automatiskt noindex på not-found, så sidan
-  // fick två motstridiga direktiv samtidigt:
+  // Bara max-image-preview:large, aldrig index eller follow (lib/stora-bilder.ts).
+  // "index, follow" är webbens standard — taggen tillför ingenting när den säger
+  // ja, men den ÄRVS ner i varje sida, inklusive 404:an. Next lägger automatiskt
+  // noindex på not-found, så sidan fick två motstridiga direktiv samtidigt:
   //     <meta name="robots" content="noindex"/>
   //     <meta name="robots" content="index, follow"/>
   // Sidor som faktiskt ska hållas ur indexet (/sok, /sparning, /avregistrera,
-  // /admin/*, tom /blogg) sätter sin egen robots i respektive page.tsx och
-  // fungerar oförändrat — de skrev redan över den här raden.
+  // /admin/*, tom /blogg) sätter sin egen robots i respektive page.tsx, och den
+  // ersätter raden här.
+  robots: STORA_BILDER,
   alternates: { canonical: "https://www.fyndplats.se/" },
   verification: {
     ...(process.env.GOOGLE_SEARCH_CONSOLE_TOKEN && {

@@ -65,7 +65,7 @@ export function ordnaAvdelningar<T extends { name: string; count: number }>(avde
 export const MENY_GRUPPER: Record<string, MenyGrupp[]> = {
   mobler: [
     { rubrik: "Vardagsrum", slugs: ["soffor-baddsoffor", "fatoljer", "snurrfatoljer", "oronlappsfatoljer", "baddfatoljer", "uppresningsfatoljer", "massagestolar", "soffbord-smabord", "sidobord", "tv-bankar", "bokhyllor", "sideboards-vitrinskap", "sittpuffar-fotpallar", "rumsavdelare"] },
-    { rubrik: "Matplats", slugs: ["matbord-stolar", "matgrupper", "barbord", "pallar"] },
+    { rubrik: "Matplats", slugs: ["matbord-stolar", "klaffbord", "matgrupper", "barbord", "pallar"] },
     { rubrik: "Sovrum", slugs: ["sangar-sovrum", "nattduksbord", "byraer", "garderober-kladstall"] },
     { rubrik: "Hall", slugs: ["skoskap-skobankar", "kladhangare-hallmobler"] },
     { rubrik: "Kontor & gaming", slugs: ["kontorsstolar", "knastolar", "gamingstolar", "skrivbord", "hornskrivbord", "kontorstillbehor"] },
@@ -84,7 +84,7 @@ export const MENY_GRUPPER: Record<string, MenyGrupp[]> = {
   ],
   "tradgard-utemobler": [
     { rubrik: "Uteplats", slugs: ["utemobler", "solskydd-paviljonger", "grill-utekok", "eldkorgar-eldstader", "terrassvarmare-infravarmare", "skarmtak-entretak", "pool-spa"] },
-    { rubrik: "Odling", slugs: ["vaxthus-odling", "odlingslador", "blomstall-vaxthyllor", "tradgardsskotsel-bevattning"] },
+    { rubrik: "Odling", slugs: ["vaxthus", "tunnelvaxthus", "vaxthus-odling", "odlingslador", "blomstall-vaxthyllor", "tradgardsskotsel-bevattning"] },
     { rubrik: "Trädgårdsarbete", slugs: ["tradgardsmaskiner", "staket-grindar", "tradgardsanlaggning-konstgras"] },
     { rubrik: "Förråd", slugs: ["redskapsbodar-forrad", "garagetalt", "vedstall-vedbodar"] },
     { rubrik: "Dekor", slugs: ["tradgardsdekor-belysning"] },
@@ -98,11 +98,11 @@ export const MENY_GRUPPER: Record<string, MenyGrupp[]> = {
   "barn-familj": [
     { rubrik: "Leksaker", slugs: ["leksaker-spel", "leksakskok", "gunghastar-gungdjur", "baby-smabarn"] },
     { rubrik: "Åkfordon", slugs: ["elbilar-for-barn", "motorcyklar-for-barn", "sparkcyklar-for-barn"] },
-    { rubrik: "Barnrum & utelek", slugs: ["barnmobler", "utelek-spel", "sandlador"] },
+    { rubrik: "Barnrum & utelek", slugs: ["barnmobler", "utelek-spel", "rutschkanor", "sandlador"] },
   ],
   "sport-fritid": [
     { rubrik: "Träning", slugs: ["traning-gym", "hantlar-hantelset", "traningsbankar", "motionscyklar", "boxningssackar", "traningsklader"] },
-    { rubrik: "Spel & bollsport", slugs: ["spel-bordsspel", "bollsport"] },
+    { rubrik: "Spel & bollsport", slugs: ["spel-bordsspel", "bollsport", "fotbollsmal"] },
     { rubrik: "Fritid", slugs: ["friluftsliv-resa", "camping-kylboxar", "bat-vattensport", "jakt-fiske", "bil-cykel", "hobby-musik", "hantverk-somnad"] },
   ],
   // VEVOR-trädet 2026-10-31. Avdelningen hette Verktyg & Fordon, och bilen,
@@ -116,7 +116,7 @@ export const MENY_GRUPPER: Record<string, MenyGrupp[]> = {
   "bil-garage": [
     { rubrik: "Verkstad", slugs: ["domkrafter-billyftar", "verkstadsutrustning", "bilverktyg", "garageinredning"] },
     { rubrik: "Bil", slugs: ["bildelar", "biltillbehor", "takracken-lastbarare", "vinschar", "flakboxar-pickuptillbehor"] },
-    { rubrik: "Släp & husbil", slugs: ["bil-slap", "husbil-husvagn"] },
+    { rubrik: "Släp & husbil", slugs: ["bil-slap", "husbil-husvagn", "dieselvarmare"] },
     { rubrik: "Laddning & solenergi", slugs: ["elbilsladdning-solenergi"] },
   ],
   "bygg-renovering": [

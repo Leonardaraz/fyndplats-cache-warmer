@@ -1,0 +1,80 @@
+[
+ {
+  "ut": "public/blog-paviljong-3d.jpg",
+  "typ": "omslag",
+  "etikett": "KÖPGUIDE 2027",
+  "rubrik": "Paviljong och partytält",
+  "accent": "så väljer du rätt",
+  "form": 1.0,
+  "brickor": [
+   {
+    "x": 640,
+    "y": 820,
+    "storlek": 260,
+    "z": -60,
+    "ry": 16,
+    "bild": "https://static.wixstatic.com/media/b379ce_9e627621cd6c44a5914f009c66a40e68~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 900,
+    "y": 845,
+    "storlek": 300,
+    "z": 30,
+    "ry": 0,
+    "bild": "https://static.wixstatic.com/media/b379ce_0ab7879fc3e4476aae55367f260568a3~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 1160,
+    "y": 820,
+    "storlek": 260,
+    "z": -60,
+    "ry": -16,
+    "bild": "https://static.wixstatic.com/media/b379ce_e6081090b9244b448b0943760dc3c1dc~mv2.jpeg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   }
+  ]
+ },
+ {
+  "ut": "public/blog-paviljong-snabbval.webp",
+  "typ": "val",
+  "etikett": "SNABBVALET",
+  "rubrik": "Tre paviljonger",
+  "accent": "för olika somrar",
+  "form": 1.0,
+  "skyltTop": 965,
+  "brickor": [
+   {
+    "x": 250,
+    "y": 810,
+    "storlek": 300,
+    "z": -40,
+    "ry": 12,
+    "marke": "FESTEN",
+    "namn": "Pop up, 3 × 3 m",
+    "fakta": "Fyra väggar",
+    "bild": "https://static.wixstatic.com/media/b379ce_a1664459ea434d3689125c874b572bf5~mv2.png/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 600,
+    "y": 835,
+    "storlek": 335,
+    "z": 20,
+    "ry": 0,
+    "marke": "ALTANEN",
+    "namn": "Dubbeltak, 3 × 3,6 m",
+    "fakta": "Myggnät runt om",
+    "bild": "https://static.wixstatic.com/media/b379ce_06d1b90ae93041c39f9292cb5dd1de34~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   },
+   {
+    "x": 950,
+    "y": 810,
+    "storlek": 300,
+    "z": -40,
+    "ry": -12,
+    "marke": "ÅRET RUNT",
+    "namn": "Fast metalltak",
+    "fakta": "390 × 300 cm",
+    "bild": "https://static.wixstatic.com/media/b379ce_0ab7879fc3e4476aae55367f260568a3~mv2.jpg/v1/fit/w_2000,h_2000,q_90/file.jpg"
+   }
+  ]
+ }
+]

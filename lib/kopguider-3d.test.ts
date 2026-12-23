@@ -53,7 +53,7 @@ for (const slug of GUIDER) {
   test(`${slug}: omskriven 2026-11-28 med ett 3D-omslag i bloggens form`, async () => {
     const p = await getLocalPost(slug);
     assert.ok(p, slug);
-    assert.equal(p.updated, "2026-11-28");
+    assert.equal(p.updated, slug === "elbil-akbil-barn-kopguide" ? "2026-12-22" : "2026-11-28");
     assert.match(p.cover, /^\/blog-[a-z0-9-]+-3d\.jpg$/);
     const b = readFileSync(fil(`public${p.cover}`));
     const { bredd, hojd } = jpegMatt(b);

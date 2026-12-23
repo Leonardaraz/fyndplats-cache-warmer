@@ -50,7 +50,7 @@ test("guiden finns, i Köpguider, med ett 3D-omslag i bloggens form", async () =
   assert.ok(p, SLUG);
   assert.equal(p.category, "Köpguider");
   assert.equal(p.primaryKeyword, "elkamin");
-  assert.match(p.cover, /^\/blog-elkamin-3d\.jpg$/);
+  assert.match(p.cover, /^\/blog-elkamin-2027-3d\.jpg$/);
   const b = readFileSync(fil(`public${p.cover}`));
   const { bredd, hojd } = jpegMatt(b);
   assert.equal(`${bredd} × ${hojd}`, "1800 × 945", "formen bloggen reserverar (1200 × 630)");
@@ -108,9 +108,10 @@ test("☠️ inga priser, inga lagersiffror och inga antal varor i texten: de å
   assert.doesNotMatch(utanUndantag, /\d[\d ]* ?(kr|kronor)\b/);
 });
 
-test("☠️ beställningsdagen före jul står i texten och måste bytas efter jul", () => {
-  // Samma dag som julklapps-, hund- och julgransguiden (CLAUDE.md, "Datumen åldras").
-  // Leonard 2026-12-03: 15 december (förut 10). Beställt då visar butiken leverans fre 18 – ons 23 december.
-  assert.match(kropp, /beställ senast tisdag 15 december/i);
-  assert.doesNotMatch(kropp, /10 december/);
+test("☠️ julens beställningsdag är borta: den gäller inte längre", () => {
+  // Till 2026-12-22 stod "beställ senast tisdag 15 december" här. Inför nästa jul
+  // sätts en ny dag, samma som i julklapps-, hund- och julgransguiden
+  // (CLAUDE.md, "Datumen åldras"), och då byts det här provet tillbaka.
+  assert.doesNotMatch(kropp, /beställ senast|till julafton|hemma (före|till) jul/i);
+  assert.match(kropp, /3–6 arbetsdagar/);
 });
