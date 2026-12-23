@@ -1,0 +1,8 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+0159d991 230 läst på etiketten
+0159d991 50 läst på etiketten
+fdd7fcc4 4,4 12 x 0,605 x 0,605 meter
+5c60f770 210 2100 mm i centimeter
+658b976b 152 1520 mm i centimeter
+6b29c949 4 etiketten: rated load 40kN
