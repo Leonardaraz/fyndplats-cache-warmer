@@ -2,45 +2,6 @@
  "runda": "runda-vevor-558",
  "produkter": [
   {
-   "kort": "1da4f5e9",
-   "pid": "1da4f5e9-5852-49f2-b84b-ab28f722ce1f",
-   "namn": "Elektrisk drejskiva 28 cm med fotpedal, 350 W",
-   "slug": "elektrisk-drejskiva-28-cm-fotpedal",
-   "html": "<p>En elektrisk drejskiva med 28 cm skiva i aluminium, fotpedal och formverktyg. Hastigheten ställs från 0 till 300 varv i minuten.</p>\n\n<h2>Stor skiva för stora föremål</h2>\n<p>Skivan i aluminiumlegering mäter 28 cm och ger plats för större skålar och krukor. Tråget runt skivan samlar upp lera och vatten och går att ta loss vid rengöring.</p>\n\n<h2>Styr med foten</h2>\n<p>Med fotpedalen reglerar du farten medan båda händerna är kvar på leran. Skivan går både medurs och moturs.</p>\n\n<h2>Verktyg och förkläde medföljer</h2>\n<p>I satsen finns 16 formverktyg och ett vattentätt förkläde, så att du kan börja skapa direkt.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Skiva på 28 cm i aluminiumlegering</p></li>\n<li><p>Motor på 350 W</p></li>\n<li><p>0 till 300 varv i minuten</p></li>\n<li><p>Medurs och moturs</p></li>\n<li><p>Fotpedal för steglös fart</p></li>\n<li><p>Löstagbart tråg</p></li>\n<li><p>16 formverktyg och vattentätt förkläde</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Skivans diameter:</span> 28 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 350 W</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 220 V</p></li>\n<li><p><span style=\"font-weight: 700\">Hastighet:</span> 0 till 300 r/min</p></li>\n<li><p><span style=\"font-weight: 700\">Ljudnivå:</span> under 60 dB</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 13,3 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 52 x 35 x 35 cm</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Ta loss tråget och skölj bort leran efter varje pass. Torka av skivan och höljet med en fuktig trasa och låt torka innan förvaring.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur stor är skivan?</span></p>\n<p>Den har en diameter på 28 cm.</p>\n<p><span style=\"font-weight: 700\">Går det att ändra rotationsriktning?</span></p>\n<p>Ja, skivan går både medurs och moturs.</p>\n<p><span style=\"font-weight: 700\">Vilken spänning kräver drejskivan?</span></p>\n<p>Den är gjord för 220 V.</p>\n<p><span style=\"font-weight: 700\">Hur hög är ljudnivån?</span></p>\n<p>Under 60 dB.</p>\n<p><span style=\"font-weight: 700\">Vilka tillbehör medföljer?</span></p>\n<p>Fotpedal, 16 formverktyg och ett vattentätt förkläde.</p>\n<p><span style=\"font-weight: 700\">Passar den för nybörjare?</span></p>\n<p>Ja, den passar för hemmabruk, undervisning och keramikverkstäder.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar drejskivan från flera håll, fotpedalen och de verktyg och det förkläde som medföljer.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Anslut drejskivan till ett jordat uttag.</li>\n<li>Dra ur kontakten före rengöring och håll vatten borta från strömbrytare och kontakter.</li>\n</ul>",
-   "seoTitel": "Drejskiva 28 cm med fotpedal och verktyg | Fyndplats",
-   "seoBesk": "Elektrisk drejskiva med 28 cm skiva, fotpedal, 0 till 300 varv i minuten samt 16 formverktyg och förkläde.",
-   "media": [
-    {
-     "id": "b379ce_b96f23fe6a1a4833b02dc91601a226e7~mv2.jpg",
-     "altText": "Orange elektrisk drejskiva med vitt tråg och fotpedal"
-    },
-    {
-     "id": "b379ce_d0aaaddeb24348198a32437a8c879367~mv2.jpg",
-     "altText": "Drejskivan tillsammans med fotpedal, formverktyg och förkläde"
-    },
-    {
-     "id": "b379ce_3a0554f527ea4b86a08bcfc140ee071d~mv2.jpg",
-     "altText": "Drejskivan framifrån med vred för riktning och fotpedal"
-    },
-    {
-     "id": "b379ce_3599e0d1dcb84535a8451dd03902354d~mv2.jpg",
-     "altText": "Drejskivan snett bakifrån med aluminiumskivan synlig"
-    },
-    {
-     "id": "b379ce_f177d37d5c5a4e789e80e42141c960f1~mv2.jpg",
-     "altText": "Drejskivan från sidan med det vita tråget"
-    }
-   ],
-   "kat": [
-    "Sport & Fritid",
-    "Hantverk & sömnad"
-   ],
-   "sku": "FP-drejskiva-28cm",
-   "variantId": "e80821a9-344a-4e50-a6af-3be94bbf60ae",
-   "textHash": "e39aef9371f717b8",
-   "textTecken": 2727
-  },
-  {
    "kort": "6643cd22",
    "pid": "6643cd22-7666-42ab-98ec-94656ceb4985",
    "namn": "Viktskivställ för 2,5 cm viktskivor, 225 kg, svart",
@@ -109,45 +70,6 @@
    "variantId": "a026b200-29af-4e5e-bf19-ba1dfbb43b80",
    "textHash": "63398e75fbb91ca8",
    "textTecken": 2802
-  },
-  {
-   "kort": "aac4f59d",
-   "pid": "aac4f59d-7657-45cc-9b33-c9a9813a7811",
-   "namn": "Elektrisk grönsaksskärare i rostfritt stål, 0 till 12 mm",
-   "slug": "elektrisk-gronsaksskarare-12-mm",
-   "html": "<p>En elektrisk grönsaksskärare i rostfritt stål med justerbar skivtjocklek från 0 till 12 mm. Den går också att veva för hand.</p>\n\n<h2>Välj skivtjocklek</h2>\n<p>Med ratten mitt på knivskivan ställer du tjockleken från 0 till 12 mm och får jämna skivor av potatis, kål, morötter eller citron.</p>\n\n<h2>Elektrisk eller manuell</h2>\n<p>I elektriskt läge matar en fjäderspak fram råvaran åt dig. Ta av skyddshöljet och montera handtaget för att veva för hand.</p>\n\n<h2>Byggd för kök med många portioner</h2>\n<p>Kroppen är av rostfritt stål och sugkoppar i botten håller maskinen på plats. Den passar restauranger, caféer, hotell och dryckesbutiker.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Skivtjocklek 0 till 12 mm</p></li>\n<li><p>Elektrisk och manuell drift</p></li>\n<li><p>Kropp i rostfritt stål</p></li>\n<li><p>Två blad i rostfritt stål</p></li>\n<li><p>6 sugkoppar i botten</p></li>\n<li><p>Fjäderspak som matar fram råvaran</p></li>\n<li><p>Effekt 120 W</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 120 W</p></li>\n<li><p><span style=\"font-weight: 700\">Skivtjocklek:</span> 0 till 12 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Rostfritt stål</p></li>\n<li><p><span style=\"font-weight: 700\">Sugkoppar:</span> 6 st</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 8,15 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 440 x 370 x 485 mm</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Dra ur kontakten, lossa bladen och rengör dem försiktigt. Torka alla delar ordentligt före förvaring.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur tunna skivor går det att göra?</span></p>\n<p>Tjockleken ställs från 0 till 12 mm.</p>\n<p><span style=\"font-weight: 700\">Går den att använda för hand?</span></p>\n<p>Ja, med handtaget monterat vevar du för hand.</p>\n<p><span style=\"font-weight: 700\">Går bladen att byta?</span></p>\n<p>Ja, du släpper snäppet och byter blad.</p>\n<p><span style=\"font-weight: 700\">Vilka råvaror passar?</span></p>\n<p>Till exempel potatis, tomat, citron, kål, morötter och ost.</p>\n<p><span style=\"font-weight: 700\">Hur står den stadigt?</span></p>\n<p>Med hjälp av 6 sugkoppar i botten.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>8,15 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar skäraren framifrån och från sidorna, knivskivan med handtaget, undersidan och de delar som medföljer.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Bladen är mycket vassa. Håll fingrarna borta från matarrännan och hantera bladen försiktigt.</li>\n<li>Dra ur kontakten före rengöring och bladbyte.</li>\n</ul>",
-   "seoTitel": "Elektrisk grönsaksskärare 0 till 12 mm | Fyndplats",
-   "seoBesk": "Elektrisk grönsaksskärare i rostfritt stål med skivtjocklek 0 till 12 mm, 6 sugkoppar och handtag för manuell drift.",
-   "media": [
-    {
-     "id": "b379ce_b4fb416bf22643a7be8da0758d9d9cc9~mv2.jpg",
-     "altText": "Grönsaksskärare framifrån med adapter, sugkoppar och blad"
-    },
-    {
-     "id": "b379ce_9a1c953bee7346c8a060005781902c9e~mv2.jpg",
-     "altText": "Grönsaksskäraren skivar gurka på en bänk"
-    },
-    {
-     "id": "b379ce_95ddd51295104f2c9b6ddbcab12022de~mv2.jpg",
-     "altText": "Grönsaksskäraren sedd ovanifrån med justerskruv"
-    },
-    {
-     "id": "b379ce_a1de0d67f66e4517af1b35862056a125~mv2.jpg",
-     "altText": "Öppen grönsaksskärare med knivskiva och handtag"
-    },
-    {
-     "id": "b379ce_fa55594464204c3aab3c266ce6203390~mv2.jpg",
-     "altText": "Grönsaksskäraren snett framifrån med utkastet"
-    }
-   ],
-   "kat": [
-    "Företag & Proffs",
-    "Storkök & restaurang"
-   ],
-   "sku": "FP-gronsaksskarare-el",
-   "variantId": "c46ef41b-6a31-481e-8928-c1d2d82b24fb",
-   "textHash": "fef788deb639bdc9",
-   "textTecken": 2651
   },
   {
    "kort": "accabccd",
