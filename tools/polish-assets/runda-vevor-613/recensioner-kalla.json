@@ -1,0 +1,135 @@
+{
+  "f3a81549": {
+    "productId": "f3a81549-0981-4b1f-bff1-20f908ea700c",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "4d70f93e": {
+    "productId": "4d70f93e-7862-4d6f-a6cd-49828382d5e6",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "4dad0c06": {
+    "productId": "4dad0c06-4d22-482b-be33-e05bc723e8a6",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-17xgct0",
+        "betyg": 5,
+        "datum": "2026-06-29",
+        "foton": 0,
+        "text": "Ich hatte ein paar Probleme bei der Bestellung, die ich selbst zu verschulden hatte, um die sich der Kundenservice aber sofort gekümmert hat. Die Bestellung war innerhalb kürzester Zeit da."
+      },
+      {
+        "id": "gen-xxxrcl",
+        "betyg": 5,
+        "datum": "2026-06-12",
+        "foton": 0,
+        "namn": true,
+        "text": "Kende deze zakken al jaren ‹NAMN› de amerikaanse fabrikant. Daarmee goede resultaten behaald. Met deze ‹NAMN› vevor evengoed goed resultaat (kwaliteit is wel wat lichter). Ik geef ze weg aan klanten bij de bomen die ik lever. Kost minder dan plantgarantie en op eigen projecten gebruik ik ze ook. Voor elke 3 watergeefbeurten gewoon op de kluit geef ik nu maar 1x water in de zak en daarmee blijft de kluit veel langer vochtig en veel dieper vochtig ook omdat het water langzaam afgegeven wordt."
+      }
+    ]
+  },
+  "c68aed62": {
+    "productId": "c68aed62-4a97-47dc-8cca-fe4c220044df",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "08dcfe70": {
+    "productId": "08dcfe70-5e58-40ad-a05a-2602738b96d7",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-brgp7q",
+        "betyg": 5,
+        "datum": "2026-05-04",
+        "foton": 0,
+        "text": "Tenda che non ha troppo da invidiare ai marchi più conosciuti, teli molto robusti e struttura che non ha nulla in meno di una alucab. Alcune finiture sono un po' grossolane ma per la differenza di prezzo posso tranquillamente soprassedere! Come su tutte le tende necessità di un secondo materassino soprattutto per chi non pesa 60 kg"
+      },
+      {
+        "id": "gen-1j738vi",
+        "betyg": 4,
+        "datum": "2026-06-14",
+        "foton": 0,
+        "text": "Leggerissima, quindi valida per molti veicoli e per barre da tetto generiche. Ottima per chi vuole iniziare questo stile di campeggio senza spendere subito una fortuna e migliorare il suo setup negli anni. Da chiudere in solitaria è un po’ difficile. In 2 è semplicissimo. Mancano i sistemi antifurto sui fissaggi al tetto e chiusura ma comprabili separatamente in un hardware store."
+      }
+    ]
+  },
+  "5549a6ce": {
+    "productId": "5549a6ce-b075-47cd-878e-f8e159bef54c",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "db41d156": {
+    "productId": "db41d156-0bb4-4610-81eb-c1aab535a566",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-rlpic3",
+        "betyg": 5,
+        "datum": "2026-08-13",
+        "foton": 0,
+        "text": "Ottimo prodotto veramente professionale spedizione veloce venditore top"
+      },
+      {
+        "id": "gen-pmawtt",
+        "betyg": 4,
+        "datum": "2026-11-09",
+        "foton": 0,
+        "text": "Works very well, had a lil trouble assembling the handle but all in all it’s a nice jack!"
+      }
+    ]
+  },
+  "862b5727": {
+    "productId": "862b5727-cca1-4f84-8682-e0a15db7152c",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-10ei863",
+        "betyg": 5,
+        "datum": "2026-10-10",
+        "foton": 0,
+        "text": "Really love it didn’t have a reliable jack so I went with the best"
+      },
+      {
+        "id": "gen-1qy3xr8",
+        "betyg": 4,
+        "datum": "2026-08-10",
+        "foton": 0,
+        "text": "It’s a good Jack but not what I would call “Low Profile” it really won’t go under anything but normal height cars or 4x4s"
+      }
+    ]
+  }
+}
