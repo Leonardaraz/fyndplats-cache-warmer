@@ -3,10 +3,11 @@
 // och det tomma läget. Delas av de två vägar sidan har (app/sok/page.tsx):
 // servern när katalogen redan ligger i minnet, och webbläsaren när den inte
 // gör det (components/sok-kall.tsx).
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { ShopBrowser } from "./shopbrowser";
 import { ProductCard } from "./productcard";
 import type { ListProduct } from "../lib/products";
+import { trackSearch } from "../lib/analytics";
 import { productCountLabel, tusental } from "../lib/rating";
 import { rentNamn, type SokKategori } from "../lib/sok-kategorier";
 import { inomPris, lagstaPris, prisText } from "../lib/sok-pris";
@@ -65,6 +66,11 @@ function Kategorier({ lista, etikett }: { lista: SokKategori[]; etikett: string 
 export function SokVy({ q, data }: { q: string; data: SokData | "laddar" | "fel" }) {
   const term = q.trim();
   const klar = typeof data === "object" ? data : null;
+  // Sökningen till Google Analytics, när träffarna är framme.
+  const traffar = klar ? klar.traffar.length : null;
+  useEffect(() => {
+    if (term && traffar !== null) trackSearch(term, traffar);
+  }, [term, traffar]);
   // PRISET I SÖKNINGEN. Träffarna inom priset visas, och en knapp visar alla.
   // Finns ingen träff inom priset visas alla, med besked: hellre det än en tom
   // sida för den som skrev en för snål budget. Valet gäller sökningen det

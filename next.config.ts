@@ -82,6 +82,9 @@ const nextConfig: NextConfig = {
     // projektets tsc över ALLT i tsconfig, och testernas importer med
     // .ts-ändelse (som node behöver) fäller då bygget (2026-12-23).
     useTypeScriptCli: false,
+    // `next dev` skriver annars ett stycke i AGENTS.md som ber varje AI-chatt
+    // att uppgradera Next på egen hand. Uppgraderingar är Leonards beslut.
+    agentUpgrade: false,
   },
   images: {
     // Global loader (lib/image-loader.ts): serverar varje <Image> direkt från

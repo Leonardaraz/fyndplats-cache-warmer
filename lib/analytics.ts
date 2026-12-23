@@ -44,6 +44,57 @@ function send(eventName: string, params: Record<string, unknown>) {
   }
 }
 
+/** Google tar högst hundra tecken i ett fält. */
+const MAX_SOKORD = 100;
+/** Sju siffror eller fler i följd, också med mellanslag och bindestreck: telefon, personnummer. */
+const LANG_SIFFERRAD = /\d(?:[\s-]?\d){6,}/;
+
+/**
+ * Sökningen så som den får skickas till Google, eller null. En sökning med en
+ * e-postadress eller en lång sifferrad kan peka ut en person och stannar här.
+ */
+export function sokordForMatning(sokning: string): string | null {
+  const ord = sokning.trim().replace(/\s+/g, " ").toLocaleLowerCase("sv");
+  if (!ord || ord.includes("@") || LANG_SIFFERRAD.test(ord)) return null;
+  return ord.slice(0, MAX_SOKORD);
+}
+
+let senastSokt = "";
+
+/**
+ * En sökning i butiken. Googles egen sökmätning läser bara adressen när en sida
+ * laddas om, och butiken byter sida utan omladdning: 15 sökningar på fyra
+ * veckor (2026-12-23). Listan, bakåtknappen och valet av en vara ur samma
+ * sökning räknas som en.
+ *
+ * `traffar` är 0 när ingenting hittades. Den sökningen får en egen händelse,
+ * så att det kunderna vill ha men inte hittar går att läsa rakt av i Analytics.
+ */
+export function trackSearch(sokning: string, traffar?: number) {
+  const ord = sokordForMatning(sokning);
+  if (!ord || ord === senastSokt) return;
+  senastSokt = ord;
+  send("search", { search_term: ord });
+  if (traffar === 0) send("search_no_results", { search_term: ord });
+}
+
+/** Filtervalen som finns i den nya adressen men inte i den gamla: "farg:svart". */
+export function nyaFilterval(fore: string, nu: string): string[] {
+  const val = (s: string) =>
+    [...new URLSearchParams(s)].flatMap(([nyckel, varden]) => varden.split(",").map((v) => `${nyckel}:${v}`));
+  const fanns = new Set(val(fore));
+  return val(nu).filter((v) => !fanns.has(v));
+}
+
+/**
+ * Filter och sortering i listorna (components/shopbrowser.tsx skriver dem till
+ * adressen). `select_content` med typ och id är Googles egna fält, så de syns i
+ * Analytics utan att något ställs in där.
+ */
+export function trackFilter(fore: string, nu: string) {
+  for (const id of nyaFilterval(fore, nu)) send("select_content", { content_type: "filter", content_id: id });
+}
+
 // Plockar ut id/namn/pris/quantity från en Wix-cart line item så att kassa-
 // och cart-vy-eventen kan dela samma normalisering. Wix Ecom V1 har
 // catalogReference.catalogItemId (productId), productName.original (sv-text)

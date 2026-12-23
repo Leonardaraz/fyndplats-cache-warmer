@@ -52,24 +52,27 @@ export function addBusinessDays(from: Date, n: number): Date {
   return d;
 }
 
-export function formatRange(a: Date, b: Date): string {
+/** Månaden i hela ord, eller "short" ("dec") där raden är smal. */
+export type Manadsform = "long" | "short";
+
+export function formatRange(a: Date, b: Date, manad: Manadsform = "long"): string {
   // Kort veckodag ("tis", "fre") för konkretion. Vissa ICU-versioner lägger en
   // punkt ("tis.") — strippa den defensivt så det alltid blir rent.
   const wd = (d: Date) => d.toLocaleDateString("sv-SE", { weekday: "short" }).replace(".", "");
   const sameMonth = a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear();
   if (sameMonth) {
     // "tis 6 – fre 10 juli"
-    const month = b.toLocaleDateString("sv-SE", { month: "long" });
+    const month = b.toLocaleDateString("sv-SE", { month: manad }).replace(".", "");
     return `${wd(a)} ${a.getDate()} – ${wd(b)} ${b.getDate()} ${month}`;
   }
   // "tis 29 juni – fre 3 juli"
-  const f = (d: Date) => `${wd(d)} ${d.toLocaleDateString("sv-SE", { day: "numeric", month: "long" })}`;
+  const f = (d: Date) => `${wd(d)} ${d.toLocaleDateString("sv-SE", { day: "numeric", month: manad }).replace(".", "")}`;
   return `${f(a)} – ${f(b)}`;
 }
 
 /** Leveransintervallet för en beställning lagd `nu`. */
-export function leveransIntervall(nu: Date, minDagar: number, maxDagar: number): string {
-  return formatRange(addBusinessDays(nu, minDagar), addBusinessDays(nu, maxDagar));
+export function leveransIntervall(nu: Date, minDagar: number, maxDagar: number, manad: Manadsform = "long"): string {
+  return formatRange(addBusinessDays(nu, minDagar), addBusinessDays(nu, maxDagar), manad);
 }
 
 /**

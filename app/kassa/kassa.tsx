@@ -1287,7 +1287,7 @@ export function Kassa({
     return (
       <div className={s.sida} data-kassa-sida="">
         <KassaHuvud />
-        <div className={s.innehall}>
+        <div className={`${s.innehall} ${s.innehallTom}`}>
           <div className={s.tom}>
             <span className={s.tomIkon} aria-hidden="true">
               <svg width="30" height="30" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" d="M6 7h12l-1 13H7L6 7Zm3 0a3 3 0 0 1 6 0" /></svg>
@@ -1396,8 +1396,11 @@ export function Kassa({
       </button>
       ?
     </span>
-  ) : (
+  ) : last ? (
+    // Medlemskorgen får ingen påminnelse (lib/medlem/overgiven.ts).
     "Orderbekräftelsen och spårningen kommer hit."
+  ) : (
+    "Orderbekräftelsen och spårningen kommer hit, och en påminnelse ifall du inte hinner klart."
   );
 
   /** Kunden väljer länet själv: valet står kvar tills postnumret byts. */

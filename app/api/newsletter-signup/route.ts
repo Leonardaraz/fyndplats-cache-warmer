@@ -11,6 +11,7 @@ import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { render } from "@react-email/render";
 import { subscribe, unsubscribeUrl, isValidEmail } from "@/lib/newsletter";
+import { anropare, taktsparr } from "@/lib/takt";
 import NewsletterWelcomeEmail from "@/emails/newsletter-welcome";
 
 export const runtime = "nodejs";
@@ -18,6 +19,9 @@ export const dynamic = "force-dynamic";
 
 const FROM = "Fyndplats <orders@fyndplats.se>";
 const REPLY_TO = "info@fyndplats.com";
+
+/** Högst så många anmälningar från samma håll på tio minuter (lib/takt.ts). */
+const farAnmala = taktsparr(5, 10 * 60_000);
 
 export async function POST(request: Request) {
   let body: { email?: string; consent?: boolean; source?: string };
@@ -36,6 +40,11 @@ export async function POST(request: Request) {
   }
   if (!consent) {
     return NextResponse.json({ ok: false, error: "consent_required" }, { status: 400 });
+  }
+
+  // Bekräftelsen går till adressen i anropet, så anropen räknas per avsändare.
+  if (!farAnmala(anropare(request.headers))) {
+    return NextResponse.json({ ok: false, error: "too_many" }, { status: 429 });
   }
 
   // 1 + 2: spara prenumeranten

@@ -68,7 +68,7 @@ export function CookieConsent() {
         <strong>Cookies på Fyndplats</strong>
       </div>
       <p className="cookietext">
-        Vi använder cookies för varukorg, önskelista och statistik. Du väljer vad du godkänner – läs mer i vår{" "}
+        Vi använder cookies för varukorg, önskelista, statistik och marknadsföring. Du väljer vad du godkänner – läs mer i vår{" "}
         <a href="/sekretesspolicy">sekretesspolicy</a>.
       </p>
       <div className="cookiebtns">

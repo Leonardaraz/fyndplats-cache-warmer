@@ -796,7 +796,7 @@ export function Gallery({
           <path d="M8 5.2v13.6L19 12z" fill="currentColor" />
         </svg>
       </span>
-      {video!.langdSek > 0 && <span className="gtile-langd" aria-hidden>{langdText(video!.langdSek)}</span>}
+      {video!.langdSek > 0 && <span className="gtile-langd" aria-hidden data-text={langdText(video!.langdSek)} />}
     </button>
   ) : null;
 
@@ -813,7 +813,9 @@ export function Gallery({
         onTouchStart={onHeroTouchStart}
         onTouchMove={onHeroTouchMove}
         onTouchEnd={onHeroTouchEnd}
-        aria-label="Förstora bilden"
+        // Det som syns ovanpå bilden (förstoringstecknet och "1 / 9") ritas av CSS:
+        // knappens namn är det enda skärmläsaren och röststyrningen ska höra.
+        aria-label={imgs.length > 1 ? `Förstora bild ${active + 1} av ${imgs.length}` : "Förstora bilden"}
         // Täckt av videon: varken klick eller tangentbord ska nå bilden under.
         inert={videoPa || undefined}
       >
@@ -869,14 +871,12 @@ export function Gallery({
           );
         })}
         {waiting && <span className="ghero-spin" aria-hidden />}
-        <span className="gmain-zoom" aria-hidden>⤢</span>
+        <span className="gmain-zoom" aria-hidden />
         {/* Räknaren nere till höger följer vald bild (Leonard 2026-12-06).
             Bara när det finns fler än en bild. Dekorativ: bildraden bär redan
             vald bild för skärmläsaren (aria-selected). */}
         {imgs.length > 1 && (
-          <span className="gmain-rakn" aria-hidden>
-            {active + 1} / {imgs.length}
-          </span>
+          <span className="gmain-rakn" aria-hidden data-text={`${active + 1} / ${imgs.length}`} />
         )}
       </button>
 

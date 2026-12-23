@@ -297,7 +297,7 @@ describe("produktsidans övriga ändringar", () => {
 
   it("räknaren 1 / 6 på huvudbilden, bara med fler än en bild", () => {
     const g = las("components", "gallery.tsx");
-    assert.match(g, /\{imgs\.length > 1 && \(\s*<span className="gmain-rakn" aria-hidden>\s*\{active \+ 1\} \/ \{imgs\.length\}/);
+    assert.match(g, /\{imgs\.length > 1 && \(?\s*<span className="gmain-rakn" aria-hidden data-text=\{`\$\{active \+ 1\} \/ \$\{imgs\.length\}`\} \/>/);
     assert.match(css, /\.gmain-rakn\{position:absolute;right:10px;bottom:10px;/);
   });
 

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { KORTASTE_SOKNING, laddaSokIndex, sokIndexHamtat, type SokTraff as Hit } from "../lib/sok-index";
 import { registreradeKategorier, rentNamn, type SokKategori } from "../lib/sok-kategorier";
 import { harPris, inomPris, prisTal, prisText, tolkaPris } from "../lib/sok-pris";
+import { trackSearch } from "../lib/analytics";
 import { glomSokningar, kommIhagSokning, senasteSokningar } from "../lib/sok-senaste";
 import { tightFillUrl } from "../lib/wix-image";
 import { varmHjaltebild } from "../lib/hjaltebild-varm";
@@ -638,8 +639,11 @@ export function SearchBox({ onNavigate, helskarm = false, bred = false }: {
     setPavag(href);
     startaGa(() => router.push(href));
   };
-  const goProduct = (slug: string, bild?: string, kortet?: Element) => { varmHjaltebild(bild, kortet); ga(`/produkt/${slug}`); };
-  const goKategori = (slug: string) => ga(`/kategori/${slug}`);
+  // Den som väljer ur träffarna når aldrig /sok, där sökningen annars mäts.
+  // De populära varorna i det tomma fältet är ingen sökning.
+  const valt = () => { if (!isPopular) trackSearch(q); };
+  const goProduct = (slug: string, bild?: string, kortet?: Element) => { valt(); varmHjaltebild(bild, kortet); ga(`/produkt/${slug}`); };
+  const goKategori = (slug: string) => { valt(); ga(`/kategori/${slug}`); };
   // Sidan hämtas vid AVSIKT: fingret landar på kortet 100–200 ms innan det
   // släpper, och muspekaren når raden ännu tidigare. Produktsidorna är
   // statiska, så hela sidan hinner oftast fram före trycket. En gång per vara,

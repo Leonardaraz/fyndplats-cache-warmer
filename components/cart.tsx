@@ -783,7 +783,7 @@ export function CartDrawer() {
   // Samma datum som produktsidan (lib/leveransdatum.ts), räknat när lådan
   // är öppen och aldrig på servern: lådan är stängd när sidan renderas där,
   // och då visas "3–6 arbetsdagar".
-  const levIntervall = open ? leveransIntervall(new Date(), DELIVERY_MIN_DAYS, DELIVERY_MAX_DAYS) : DELIVERY_TIME;
+  const levIntervall = open ? leveransIntervall(new Date(), DELIVERY_MIN_DAYS, DELIVERY_MAX_DAYS, "short") : DELIVERY_TIME;
   const items: any[] = cart?.lineItems || [];
   const cartIds = new Set<string>(items.map((li) => li?.catalogReference?.catalogItemId).filter(Boolean));
   // Samma varor ger samma nyckel, i vilken ordning de än lades i.

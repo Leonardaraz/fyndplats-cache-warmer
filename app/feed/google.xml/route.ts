@@ -17,6 +17,7 @@
 
 import {
   getProductsFarska,
+  getProdukterForId,
   getCollections,
   fetchAllVariantsRaw,
   fetchFeedGalleries,
@@ -53,6 +54,7 @@ import { KAMPANJ_2026_09 } from "../../../lib/kampanj-2026-09";
 import { varumarke } from "../../../lib/varumarke";
 import { arTomtFlode, flodessvar, flodessvarUrKopia, huvudsvar, lasare } from "../../../lib/feed/prisjakt-svar";
 import { anvandbarKopia, anvandbartHuvud, sparaEfterSvaret } from "../../../lib/feed/kopiesvar";
+import { medNyaVaror } from "../../../lib/feed/nya-varor";
 
 const SITE = "https://www.fyndplats.se";
 // Märket: Wix fält "brand" när det är satt, annars Fyndplats. Aosoms märken
@@ -559,7 +561,6 @@ export async function GET(request?: Request) {
   //   fetchVariantImageMaps() → valens bilder för produkter med optioner (~3 anrop)
   let products: Product[] = [];
   try { products = await getProductsFarska(); } catch { products = []; }
-  const byId = new Map(products.map((p) => [p.id, p]));
   // Kollektioner → g:product_type + g:google_product_category. Best-effort:
   // utan kollektioner skickas items som förut (bara utan taxonomi-fälten).
   let byColId = new Map<string, Collection>();
@@ -571,6 +572,15 @@ export async function GET(request?: Request) {
   // Fail-open: en tom karta ger Fyndplats på varje rad, som förut.
   const marken = await fetchVarumarken();
   const variants = await fetchAllVariantsRaw();
+  // Varor som publicerats efter att katalogen lästes hämtas på sina id, så att
+  // raden har beskrivning och kategori från början (lib/feed/nya-varor.ts).
+  const byId = await medNyaVaror(
+    new Map(products.map((p) => [p.id, p])),
+    variants
+      .filter((v) => v?.productData?.visible !== false && v?.visible !== false)
+      .map((v) => String(v?.productData?.productId || "")),
+    (idn) => getProdukterForId(idn),
+  );
   // Valens bilder (produkt-id → choiceId → bild), för produkter med optioner.
   // Fail-open: en tom karta ger huvudbilden på varje variant, som förut.
   const valbilderPerProdukt = await fetchVariantImageMaps();

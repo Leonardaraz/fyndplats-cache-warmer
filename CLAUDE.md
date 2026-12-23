@@ -3882,8 +3882,10 @@ sort och ingenting annat. **Varje sådan rad är en kund i gamla kassan.** Inte
 provat: att Wix kassa fortfarande kan ta betalt.
 
 Integritetstexten säger att vi kan påminna om en varukorg du inte slutförde
-(berättigat intresse, högst tre mejl på tre dagar och en påminnelse per 30
-dagar, avregistrering i mejlet).
+(berättigat intresse, ett enda mejl ungefär en timme senare och högst en
+påminnelse per 30 dagar, avregistrering i mejlet). Den sa tre mejl på tre dagar
+till 2026-12-23, fast mejl två och tre togs bort 2026-12-01. Kassans e-postfält
+säger det också, utom för medlemmar: de får ingen påminnelse.
 
 ## Medlemskapet, etapp E2: medlemspriset och kassan med låsta priser (2026-11-04)
 
@@ -6564,7 +6566,8 @@ raderna inte.
 
 **Sett men inte ändrat:** varukorgens låda på en telefon visar rubriken
 "Komplettera ditt köp" men förslagen hamnar under lådans fasta fot, och man
-måste rulla i den lilla ytan för att se dem (iPhone 12 och 13). Kategorierna
+måste rulla i den lilla ytan för att se dem (iPhone 12 och 13; tätare sedan
+2026-12-23, se "Småfelen ur granskningen"). Kategorierna
 har två kort i bredd upp till 900 px, så en iPad visar två stora kort per
 skärm medan /alla-produkter har tre från 761 px; bildernas `sizes` följer
 kolumnerna och måste ändras samtidigt.
@@ -10351,3 +10354,52 @@ ord för ord med sidan. `lib/wix-webhook.test.ts` skickar äkta och obekräftade
 meddelanden till den riktiga rutten och räknar anropen ut. Båda laddar riktiga
 sidor, mejl och rutter genom `lib/prov-tsx.mjs`: importera den först och ladda
 sedan filen med `await import(...)`.
+
+## Småfelen ur granskningen (Leonard 2026-12-23)
+
+Hela sidan granskades 2026-12-23. Det här är småfelen, samlade i ett utkast.
+Prov: `lib/smafel-2026-12-23.test.ts`, `lib/takt.test.ts`,
+`lib/sokmatning.test.ts` och `lib/feed/nya-varor.test.ts`.
+
+- **Takten i formulären** (`lib/takt.ts`): kontaktformuläret och nyhetsbrevet tar
+  emot fem per avsändare och tio minuter, företagsansökan femton. Den räknar i
+  minnet, per instans, och sparar ingenting. Vercel skriver själv över
+  `x-forwarded-for`, så adressen går inte att hitta på (deras dokumentation,
+  "Request headers").
+- **Sökningar och filter mäts** (`trackSearch` och `trackFilter` i
+  `lib/analytics.ts`). Googles egen
+  sökmätning läser bara adressen när en sida laddas om, och butiken byter sida
+  utan omladdning: 15 sökningar på fyra veckor av 5 800 besök. Händelsen heter
+  `search`, och `search_no_results` när inget hittades. ☠️ En sökning med
+  e-post eller sju siffror i rad skickas aldrig. Ett filterval är
+  `select_content` med typen `filter` och till exempel `farg:svart`.
+- **Integritetstexten säger det som sker**: ett påminnelsemejl i stället för
+  tre, Google får signaler utan cookies också av den som bara valt nödvändiga,
+  och TikTok är borta (finns inte i koden). Kassans e-postfält säger att en
+  påminnelse kan komma.
+- ☠️ **Meta på servern frågar inte om samtycke.** `fireMetaPurchase` i
+  `app/api/wix-webhook/route.ts` skickar köpet till Meta utan att veta vad
+  kunden valt i kakrutan. Den är vilande (nycklarna saknas), men måste kopplas
+  till samtycket innan Meta slås på.
+- **Tullsidan** (`/eu-lager-garanti`): sedan 2026-11-01 tillkommer en
+  hanteringsavgift på 2 euro per vara, utöver tullen på 3 euro.
+- **Googles flöde** (`lib/feed/nya-varor.ts`): en vara som publicerats efter den
+  sparade katalogen saknade avdelning och beskrivning (56 av 12 795 varor den
+  23 december). De slås upp direkt i Wix, hundra per fråga. Saknas fler än 500
+  är katalogen trasig, och raderna lämnas som de är.
+- **Knapparnas namn** (WCAG 2.5.3): "1 / 9", förstoringstecknet och videons tid
+  ritas av CSS ur ett attribut. De ser ut som förut, men läses inte som
+  knappens namn. Två ljusa texter når nu 4,5:1.
+- **Mobilen:** loggan börjar där sidan under börjar (förut tre punkter från
+  skärmens kant). Raden är räknad för 340, 360, 375 och 390 punkter: en ny knapp
+  där måste räknas om. Varukorgens låda har mindre luft och korta månadsnamn,
+  så att varorna under "Komplettera ditt köp" syns, och betalmärkena ryms på en
+  rad på en 360 punkter bred telefon.
+- **Den tomma kassan** håller sidfoten under skärmens kant. Den hoppade upp när
+  formuläret byttes mot "Varukorgen är tom" (förskjutning 0,20).
+- **AGENTS.md** skrivs av `next dev` sedan Next 16.5. `agentUpgrade: false` i
+  `next.config.ts` håller borta stycket som ber varje chatt att uppgradera Next
+  på egen hand: uppgraderingar är Leonards beslut.
+
+**Väntar:** företagsvillkorens domstol (punkt 11) ändras först när butiken
+flyttar till aktiebolaget, i en ny version av villkoren.
