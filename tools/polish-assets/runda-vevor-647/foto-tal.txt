@@ -1,0 +1,4 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+c3731898 0,3 12 mil omräknat till millimeter
+bcb77f0f 14,7 1470 cm omräknat till meter
