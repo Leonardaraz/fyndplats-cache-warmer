@@ -1,0 +1,11 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+383037eb 34 omräknat från 13,5 tum
+383037eb 5,5 omräknat från 18 fot
+614aa3a0 8 åtta borrkronor i namnet
+614aa3a0 32 namnet och egenskaperna
+614aa3a0 35 namnet och egenskaperna
+614aa3a0 60 namnet och egenskaperna
+fe5834b0 8,9 omräknat från 890 cm
+fe5834b0 2,95 omräknat från 295 cm
+fe5834b0 1,98 omräknat från 198 cm
