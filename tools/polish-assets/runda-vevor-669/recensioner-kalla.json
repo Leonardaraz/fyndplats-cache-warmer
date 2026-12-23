@@ -1,0 +1,105 @@
+{
+  "92611b56": {
+    "productId": "92611b56-ab15-4374-87e1-44b5d6c18d04",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "66078577": {
+    "productId": "66078577-0fac-4e5f-ab4e-f377e4a6b4fc",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-4g6axr",
+        "betyg": 5,
+        "datum": "2025-03-03",
+        "foton": 0,
+        "text": "Got these as my first set of cymbals and they sound great and so the job."
+      },
+      {
+        "id": "gen-58skbo",
+        "betyg": 4,
+        "datum": "2025-03-17",
+        "foton": 0,
+        "text": "Don't often leave reviews but I've got to say, these are very good so far, they sound nice, well packaged and they're quiet enough that you can really go for it without worrying about the noise. I had a little trouble with the bell of the high-hat cymbals being smaller and them not quite going together on my stand but that could be me, the stand or just a downside to smaller bells to I assume help with the noise reduction, put an extra foam washer underneath and sorted it easily enough, just something to bare in mind."
+      }
+    ]
+  },
+  "6ff14542": {
+    "productId": "6ff14542-8f3d-4666-bda0-eb4758416576",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "b3afd976": {
+    "productId": "b3afd976-a196-4692-8d41-e6af37c964df",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": []
+  },
+  "1f14f653": {
+    "productId": "1f14f653-4c0a-4bef-aa8a-ccc0b60083e4",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "fa05cd4c": {
+    "productId": "fa05cd4c-e6db-445a-b6be-f9d0c10996f9",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": [
+      {
+        "id": "gen-1pa0f5z",
+        "betyg": 5,
+        "datum": "2026-09-09",
+        "foton": 0,
+        "text": "Easy to put together, nice size and good weight. I will recommend it for an industrial kitchen."
+      }
+    ]
+  },
+  "44cf5f87": {
+    "productId": "44cf5f87-b5e6-4efb-b163-fd712630ae95",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 5,
+    "attBesluta": [
+      {
+        "id": "gen-1aw311t",
+        "betyg": 4,
+        "datum": "2026-09-18",
+        "foton": 0,
+        "text": "Setet var bra men måtte betale dobbel merverdiavgift og behandlingsgebyr i tillegg"
+      }
+    ]
+  },
+  "6a31bded": {
+    "productId": "6a31bded-225f-4015-9ab3-f745ad875311",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  }
+}
