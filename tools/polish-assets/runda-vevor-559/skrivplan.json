@@ -185,41 +185,6 @@
    "textTecken": 2954
   },
   {
-   "kort": "14560b83",
-   "pid": "14560b83-a3be-4f6b-bfb6-5f0b1f043644",
-   "namn": "Dieselvärmare 3,9 kW med 5 liters tank och orange handtag",
-   "slug": "dieselvarmare-orange-handtag",
-   "html": "<p>En bärbar dieselvärmare på 3,9 kW med 5 liters tank och orange handtag. Den ställs in på panelen, med fjärrkontrollen eller i en app över Bluetooth.</p>\n\n<h2>Värme i tält, husbil och vid isfiske</h2>\n<p>Värmaren drivs med 12 till 24 V likström och ger varm luft till ytor på 15 till 18 kvadratmeter.</p>\n\n<h2>Tre sätt att styra</h2>\n<p>Ställ temperaturen från 0 till 40 grader på LCD-panelen, med fjärrkontrollen eller i appen, som når upp till 30 m.</p>\n\n<h2>Byggd för att bäras</h2>\n<p>Två handtag och fyra fötter gör värmaren lätt att lyfta och ställa stadigt. Tanken på 5 liter sitter inbyggd.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>3,9 kW värmeeffekt</p></li>\n<li><p>5 liters inbyggd tank</p></li>\n<li><p>Drivs med 12 till 24 V</p></li>\n<li><p>Bluetooth-app och fjärrkontroll</p></li>\n<li><p>CO-larm</p></li>\n<li><p>LCD-panel</p></li>\n<li><p>Kan användas upp till 5500 m höjd</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 3,9 kW</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 12 till 24 V likström</p></li>\n<li><p><span style=\"font-weight: 700\">Tank:</span> 5 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Förbrukning:</span> från 0,15 liter per timme</p></li>\n<li><p><span style=\"font-weight: 700\">Temperatur:</span> 0 till 40 grader</p></li>\n<li><p><span style=\"font-weight: 700\">Yta:</span> 15 till 18 kvadratmeter</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 11,7 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 410 x 300 x 350 mm</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Håll luftintag och utblås fria från damm och kontrollera avgasrör och tanklock före varje användning. Förvara värmaren torrt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken ström krävs?</span></p>\n<p>12 till 24 V likström, till exempel från fordonets batteri.</p>\n<p><span style=\"font-weight: 700\">Hur styrs den?</span></p>\n<p>Med LCD-panelen, fjärrkontrollen eller appen över Bluetooth.</p>\n<p><span style=\"font-weight: 700\">Vart ska avgaserna ledas?</span></p>\n<p>Ut i det fria, bort från öppningar till tält och fordon.</p>\n<p><span style=\"font-weight: 700\">Vilket bränsle används?</span></p>\n<p>Diesel.</p>\n<p><span style=\"font-weight: 700\">Hur stor yta värmer den?</span></p>\n<p>15 till 18 kvadratmeter.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar värmaren framifrån, snett från sidan och baksidan med tankens nivåmarkeringar.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Led alltid ut avgaserna i det fria, bort från öppningar till tält och fordon.</li>\n<li>Stäng av värmaren och låt den svalna före tankning.</li>\n<li>Håll brännbart material borta från utblås och avgasrör.</li>\n<li>Ha en fungerande kolmonoxidvarnare där människor vistas.</li>\n</ul>",
-   "seoTitel": "Dieselvärmare 3,9 kW med app och CO-larm | Fyndplats",
-   "seoBesk": "Bärbar dieselvärmare på 3,9 kW med 5 liters tank, CO-larm, fjärrkontroll och app över Bluetooth. Drivs med 12 till 24 V.",
-   "media": [
-    {
-     "id": "b379ce_3208df2a4535444ea3c7cade5088d15f~mv2.jpg",
-     "altText": "Grön dieselvärmare med orange handtag sedd framifrån"
-    },
-    {
-     "id": "b379ce_939f60d7bbb24bedbf59106740facf4d~mv2.jpg",
-     "altText": "Dieselvärmaren med panel och utblås"
-    },
-    {
-     "id": "b379ce_af5d59b37d9a46d5ad07796e6415e13f~mv2.jpg",
-     "altText": "Dieselvärmaren sedd snett från sidan"
-    },
-    {
-     "id": "b379ce_11cee979f91c47c49f15594807f01bdc~mv2.jpg",
-     "altText": "Dieselvärmarens baksida med nivåmarkeringar"
-    }
-   ],
-   "kat": [
-    "Sport & Fritid",
-    "Camping & kylboxar"
-   ],
-   "sku": "FP-dieselvarmare-orange",
-   "variantId": "0a2d0683-efeb-4bbd-8610-4a564222d53a",
-   "textHash": "fb06ad57fdb8e393",
-   "textTecken": 2799
-  },
-  {
    "kort": "38cd15b1",
    "pid": "38cd15b1-8e77-4ae7-8ef6-6a43d5f59bd5",
    "namn": "Pollare i stål 91 cm, två gula med förankringsbultar",
