@@ -1,0 +1,11 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+b602278c 405 tryckt på klingan
+e157178c 122 namnet
+e157178c 51 namnet
+f1f5bb23 2 noggrannhet i källan
+c2bb3779 1 steg 1,25 cm
+d5a9af1b 4 fyra hastigheter
+651d4f22 50 blandning 50 till 1
+651d4f22 1 blandning 50 till 1
+bfc63f82 2 två kablar
