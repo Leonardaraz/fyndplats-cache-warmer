@@ -1,0 +1,16 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+c6c097a2 0,75 märkskylten visar 0,75T
+2ca1e4f6 220 märkskylten på motorn visar AC220-240V
+2ca1e4f6 240 märkskylten på motorn visar AC220-240V
+2ca1e4f6 50 märkskylten på motorn visar 50Hz
+d8821d0f 276 4000 psi i källan omräknat till bar
+d8821d0f 200 2900 psi i källan omräknat till bar
+d8821d0f 103 1500 psi i källan omräknat till bar
+d8821d0f 15 4 gallon per minut omräknat till liter
+3fb813c2 19 65 000 BTU per timme omräknat till kW
+3fb813c2 180 356 grader Fahrenheit omräknat till Celsius
+3fb813c2 40 minus 40 lika i båda skalorna
+33d2e6ee 4,5 50 plattor på 30 x 30 cm
+2950b101 21,3 21 336 mm i källan omräknat till meter
+2950b101 30,48 304,8 mm i källan omräknat till cm
