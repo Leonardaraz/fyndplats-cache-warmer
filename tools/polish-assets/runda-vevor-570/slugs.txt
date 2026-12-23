@@ -1,5 +1,5 @@
 2124268e pcp-handpump-3-steg-30-mpa
-5f6b9493 plattvarmevaxlare-30-plattor-316l
+5f6b9493 plattvarmevaxlare-30-plattor-mnpt
 f17d0c59 kranvag-digital-5000-kg
 ed80f0b5 kvarnpump-avlopp-800-w
 edd0b8f2 kvarnpump-vagghangd-toalett-500w
