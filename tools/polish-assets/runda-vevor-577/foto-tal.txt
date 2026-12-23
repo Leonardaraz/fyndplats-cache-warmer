@@ -1,0 +1,12 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+aab0b63e 32 etikett: avlastning vid 32-33 MPa
+aab0b63e 33 etikett: avlastning vid 32-33 MPa
+8b4b7c6b 100 motoretikett
+8b4b7c6b 240 motoretikett
+8b4b7c6b 50 motoretikett
+8b4b7c6b 59 132 lbs omräknat nedåt
+80aa5286 29 66 lbs omräknat nedåt
+f673f751 53 måttbild
+f673f751 28 måttbild
+f673f751 12 måttbild
