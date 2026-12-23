@@ -1,0 +1,8 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+3c18ba6f 1,8 variantnamnet för 6 x 6 fot säger 1,8 x 1,8 m
+18a29eb2 21,5 mått ur variantnamnet
+18a29eb2 15,5 mått ur variantnamnet
+18a29eb2 30,5 mått ur variantnamnet
+a0770165 4 fyra glasskivor enligt källan och bilden
+3591f9f1 2 två stabilisatorer i det stora valet

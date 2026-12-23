@@ -1,0 +1,36 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "18a29eb2": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "33df7156": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "3591f9f1": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "3699846d": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "3c18ba6f": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "402b4d88": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "a0770165": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "a4a788d8": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Max flödeshastighet : 1,78 GPM (6,7 L/min) | Val: {\"Färg\": \"Mattsvart\"} | Färg=Mattsvart; Gängtyp=G 1/2 tum; Installation=Väggmonterad; Duschmunstyckets form=Fyrkantig; Duschhuvudstorlek=254 mm; Duscharmlängd=406 mm; Slanglängd=1500 mm; Panelstorlek=7,28 x 5,51 tum/185 x 140 mm; Handduschlängd=185 mm; Max flödeshastighet=1,78 GPM (6,7 L/min); Produktvikt=2,9 kg; Duscharm + duschmunstycke Storlek=20,87 x 9,84 x 5,31 tum/530 x 250 x 135 mm | Val: {\"Färg\": \"Borstad nickel\"} | Färg=Borstad nickel; Gängtyp=G 1/2 tum; Installation=Väggmonterad; Duschhuvudform=Fyrkantig; Duschhuvudstorlek=254 mm; Duscharmlängd=406 mm; Slanglängd=1500 mm; Panelstorlek=7,28 x 5,51 tum/185 x 140 mm; Handduschlängd=185 mm; Max flödeshastighet=1,78 GPM (6,7 L/min); Produktvikt=2,9 kg; Duscharm + duschmunstycke Storlek=20,87 x 9,84 x 5,31 tum/530 x 250 x 135 mm | Val: {\"Färg\": \"Krom\"} | Färg=Krom; Gängtyp=G 1/2 tum; Installation=Väggmonterad; Duschhuvudform=Fyrkantig; Duschhuvudstorlek=254 mm; Duscharmlängd=406 mm; Slanglängd=1500 mm; Panelstorlek=7,28 x 5,51 tum/185 x 140 mm; Handduschlängd=185 mm; Max flödeshastighet=1,78 GPM (6,7 L/min); Produktvikt=2,9 kg; Duscharm + duschmunstycke Storlek=20,87 x 9,84 x 5,31 tum/530 x 250 x 135 mm"
+ }
+}
