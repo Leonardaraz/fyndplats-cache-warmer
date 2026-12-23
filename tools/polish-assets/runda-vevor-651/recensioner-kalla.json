@@ -1,0 +1,120 @@
+{
+  "74732c76": {
+    "productId": "74732c76-0016-462c-ad75-a18328048e48",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "bee24aaf": {
+    "productId": "bee24aaf-c1b0-4f11-8169-afa6bcbe576c",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "66aef6bf": {
+    "productId": "66aef6bf-e9aa-4b4a-b758-b5e73f140223",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1qxm1m",
+        "betyg": 5,
+        "datum": "2026-09-25",
+        "foton": 0,
+        "text": "Comprei uma, funciona perfeitamente! Uso um nível pra ajustar a altura nivelando e fica ótimo"
+      },
+      {
+        "id": "gen-yi1zku",
+        "betyg": 4,
+        "datum": "2026-08-07",
+        "foton": 0,
+        "text": "Goede stevige rol, net breed genoeg om 1 meter in door te rollen. Ondanks stevige verpakking was de metalen zijplaat ingedeukt. Door ze los te vijzen heb ik ze een beetje kunnen uitdeuken, heeft wel geen invloed op de werking, alleen jammer van het uitzicht."
+      },
+      {
+        "id": "gen-1h1hsr7",
+        "betyg": 4,
+        "datum": "2026-08-05",
+        "foton": 0,
+        "text": "Bonne machine mais molettes de réglages difficiles à régler pour avoir une pression identique des 2 côtés... laisse des bulles lors de contecollage sur alu dibond, problème de cintrage de rouleau..."
+      }
+    ]
+  },
+  "14560036": {
+    "productId": "14560036-6a38-42c5-a32c-74279ee6c07a",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1cckbmh",
+        "betyg": 4,
+        "datum": "2026-05-28",
+        "foton": 0,
+        "text": "Really good product for mechanics"
+      }
+    ]
+  },
+  "78367a64": {
+    "productId": "78367a64-dc16-4348-8bc3-517e848e9cb9",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "4e243bb4": {
+    "productId": "4e243bb4-877d-458b-a76c-8fe428beb5c4",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1lm7zq3",
+        "betyg": 5,
+        "datum": "2026-08-31",
+        "foton": 0,
+        "text": "Excellent produit, arrivé à temps."
+      }
+    ]
+  },
+  "dea4c063": {
+    "productId": "dea4c063-c926-4c22-9900-c6227d9dc95d",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "020f6029": {
+    "productId": "020f6029-8b51-4a05-abfd-100706c92546",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-6ul5l3",
+        "betyg": 5,
+        "datum": "2026-09-17",
+        "foton": 0,
+        "text": "Qualités et confort sont aux rendez-vous!"
+      }
+    ]
+  }
+}
