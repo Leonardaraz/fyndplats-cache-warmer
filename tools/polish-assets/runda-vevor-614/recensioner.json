@@ -1,0 +1,35 @@
+{
+ "1179e21a": {
+  "oversatt": {
+   "gen-1x93gka": "Jättestor och passar stora vardagsrum. Färgen blev perfekt och kvaliteten bra.",
+   "gen-1xdh2i3": "Den stora rektangulära mattan är silkeslen, snygg och perfekt i vardagsrummet. Rekommenderas starkt!",
+   "gen-5epiwn": "Mattan har lång lugg och det känns nästan som att det ligger ett underlägg tack vare stoppningen. Det gör den extra skön."
+  },
+  "dolj": {}
+ },
+ "77b2d1b6": {
+  "oversatt": {
+   "gen-1rmwkbh": "Den lilla saken gör sitt jobb riktigt bra. Jag är jättenöjd med att den till och med kan ladda bilbatteriet bakåt om det skulle behövas. Skönt att veta att mina litiumbatterier alltid laddas när jag är ute och kör.",
+   "gen-1ksonbh": "Ärligt talat väntade jag mig inte så mycket. Kabeln når bilen utan att spännas. Precis vad jag var ute efter.",
+   "gen-1x907fe": "Jag behöver ladda mitt LiFePO-batteri när jag campar med bilen. En hopfällbar solpanel räckte inte, jag ville ladda snabbare. Jag letade efter just 30 A med MPPT eftersom mitt batteri tar högst 30 A. Nu får jag 20 till 30 A från bilen och ungefär 15 A från solpaneler på 350 W när förhållandena inte är de bästa. Laddaren verkar fungera bra men har nackdelar. Den verkar inte känna av om bilen är igång, det finns ingen ACC-ledning eller spänningsavkänning. I tester drog den fortfarande 20 A när källan låg på 11 V. Jag har lagt till en extern spänningsvakt som slår på ingången bara när generatorn går. Solen går också före bilen, så finns det minsta spänning från panelen kan man få 0,5 A därifrån i stället för 30 A från bilbatteriet. Det stör mig inte så mycket eftersom solen främst är för när bilen står still och panelen kopplas ur under körning. Överlag helt okej funktion."
+  },
+  "dolj": {}
+ },
+ "ec47c5bd": {
+  "oversatt": {
+   "gen-1t14d73": "Bra produkt för att visa upp saker. Brickorna klarar inte så mycket vikt men den gör sitt jobb.",
+   "gen-1goo8oq": "Det största problemet är att brickorna är lite för korta för spåren som håller dem. Skjuter man in brickan så att den ligger mot vänster sida ramlar högra sidan ner. Man kan vinkla den så att den hänger kvar, men det är vingligt. Jag ska leta efter någon plastlist att limma dit. Det andra är att magneten i mitten som håller dörrarna stängda lossnade efter första användningen. Den sitter bara lite klibbigt nu, lätt att fixa men den borde ha limmats ordentligt från början.",
+   "gen-k6wwdv": "Jag gillar utseendet, men jag kan inte hålla insekter borta på grund av glipor i kanterna fram och bak."
+  },
+  "dolj": {}
+ },
+ "19a1ae48": {
+  "oversatt": {
+   "gen-d4dv8c": "Monteringen är lite jobbig och enformig men resultatet blir snyggt. Hyllan är väldigt användbar för jag visste inte längre var jag skulle ha alla mina väskor! 👌🏻",
+   "gen-15g0709": "Perfekt och lätt att montera. Lite vinglig men väldigt praktisk. Jag älskar den och rekommenderar den verkligen. Ganska stor men jättebra."
+  },
+  "dolj": {
+   "gen-io2xxg": "handlar bara om leverans och service"
+  }
+ }
+}
