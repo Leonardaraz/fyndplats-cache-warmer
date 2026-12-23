@@ -1,0 +1,6 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+2eb0d43f 125 275 lbs med enkel vajer i källan är cirka 125 kg
+2eb0d43f 10 33 fot per minut i källan är cirka 10 m per minut
+0022f841 330 33 cm i källan är 330 mm
+a94b9f0b 2100 1250 CFM i källan är cirka 2100 kubikmeter i timmen
