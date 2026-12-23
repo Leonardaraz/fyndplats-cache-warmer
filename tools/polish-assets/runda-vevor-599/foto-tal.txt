@@ -1,0 +1,6 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+d6053637 42 måttet på foto 2
+d6053637 18 måttet på foto 2
+d6053637 8,5 måttet på foto 2
+d6053637 2,1 USB-utgången 2.1A i specifikationen
