@@ -213,49 +213,6 @@
    "textTecken": 2227
   },
   {
-   "kort": "617de128",
-   "pid": "617de128-9fc6-4227-842a-93f07e9d2188",
-   "namn": "Hydraulisk rörbockare 6 till 22 mm med 7 backar",
-   "slug": "hydraulisk-rorbockare-6-22-mm",
-   "html": "<p>Hydraulisk rörbockare med 7 backar för koppar och aluminium från 6 till 22 mm, upp till 90 grader.</p>\n\n<h2>Hydraulik gör jobbet</h2>\n<p>Pumpa med handtaget så bockas röret mjukt.</p>\n\n<h2>Sju backar</h2>\n<p>6, 8, 10, 12, 16, 19 och 22 mm.</p>\n\n<h2>Upp till 90 grader</h2>\n<p>Böj röret framåt i den vinkel du vill ha.</p>\n\n<h2>För rördragning</h2>\n<p>Kyl- och värmeanläggningar, bilar, vatten och hydraulik.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>6 till 22 mm</p></li>\n<li><p>7 bockningsbackar</p></li>\n<li><p>Böjer upp till 90 grader</p></li>\n<li><p>Koppar och aluminium</p></li>\n<li><p>Hydraulisk</p></li>\n<li><p>Godstjocklek 0,6 till 1,5 mm</p></li>\n<li><p>Backar i aluminiumlegering</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Rör:</span> 6, 8, 10, 12, 16, 19, 22 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Godstjocklek:</span> 0,6 till 1,5 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material i rör:</span> Koppar, aluminium</p></li>\n<li><p><span style=\"font-weight: 700\">Max vinkel:</span> 90 grader</p></li>\n<li><p><span style=\"font-weight: 700\">Antal backar:</span> 7</p></li>\n<li><p><span style=\"font-weight: 700\">Bockriktning:</span> Framåt</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av backarna efter arbetet och håll kolven ren.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka rör kan jag bocka?</span></p>\n<p>Koppar- och aluminiumrör från 6 till 22 mm.</p>\n<p><span style=\"font-weight: 700\">Kan jag bocka tumrör?</span></p>\n<p>Ja, från 1/4 tum till 7/8 tum.</p>\n<p><span style=\"font-weight: 700\">Hur stor vinkel klarar den?</span></p>\n<p>90 grader.</p>\n<p><span style=\"font-weight: 700\">Hur arbetar den?</span></p>\n<p>Med en inbyggd hydraulik som pumpas för hand.</p>\n<p><span style=\"font-weight: 700\">Vilken godstjocklek gäller?</span></p>\n<p>0,6 till 1,5 mm.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bockaren med rör, backarna och verktyget i handen.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Använd backen som har samma mått som röret.</li>\n<li>Håll fingrarna borta från backarna när du pumpar.</li>\n<li>Kontrollera att spärrarna sitter fast före bockningen.</li>\n<li>Använd skyddsglasögon.</li>\n</ul>",
-   "seoTitel": "Hydraulisk rörbockare 6 till 22 mm | Fyndplats",
-   "seoBesk": "Hydraulisk rörbockare med 7 backar för koppar- och aluminiumrör från 6 till 22 mm och böjar upp till 90 grader.",
-   "media": [
-    {
-     "id": "b379ce_d4d3d2fdecf84d69bddc48c8b91ff5d2~mv2.jpg",
-     "altText": "Rörbockare med bockat kopparrör"
-    },
-    {
-     "id": "b379ce_20b62ee81cbe4bc6a038f775d862fa30~mv2.jpg",
-     "altText": "Hantverkare i hjälm håller bockaren"
-    },
-    {
-     "id": "b379ce_e401ed8f31c54b6d815591001cb101bb~mv2.jpg",
-     "altText": "Bockaren med sju backar och hållare"
-    },
-    {
-     "id": "b379ce_1bbe8b8c3cae4f709df384d9b319a33b~mv2.jpg",
-     "altText": "Bockaren rakt framifrån med rör"
-    },
-    {
-     "id": "b379ce_00ac988dbc6a41399f7bb00500258e2e~mv2.jpg",
-     "altText": "Bockaren sedd snett med backen fram"
-    },
-    {
-     "id": "b379ce_1a6b4e82614a49da917e2b0acc8b1b1a~mv2.jpg",
-     "altText": "Bockaren liggande med kopparrör"
-    }
-   ],
-   "kat": [
-    "Verktyg & Maskiner",
-    "Handverktyg"
-   ],
-   "sku": "FP-rorbockare-hydraulisk",
-   "variantId": "20581974-aa5a-4c0f-9e7b-12769826f931",
-   "textHash": "057cb3f980412ad4",
-   "textTecken": 2216
-  },
-  {
    "kort": "dc246bbd",
    "pid": "dc246bbd-c3e7-4e29-b878-54d479782a1d",
    "namn": "Skidhållare för biltaket, 6 par skidor eller 4 brädor",
