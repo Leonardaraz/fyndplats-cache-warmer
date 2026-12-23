@@ -10308,3 +10308,40 @@ går att klippa till menyns former och om en avdelning med foto får en rad i
 - **Startsidans undre del på datorn** fick de vita plattorna och fotona utan
   toning, inget mer: kategorierna, veckans fynd, köpguiderna och omdömena har
   samma form som förut.
+
+## Orderbekräftelsen bär villkoren, och avsändaren av en order bevisas (Leonard 2026-12-23)
+
+**Lagkravet.** Distansavtalslagen 2 kap. 4 §: kunden ska få villkoren och
+ångerblanketten "i en handling eller i någon annan läsbar och varaktig form",
+senast när varan levereras. En länk räcker inte (EU-domstolen, C-49/11). Till
+och med 2026-12-23 länkade mejlet bara till `/angra-kop`, och blanketten fanns
+ingenstans.
+
+- `app/kopvillkor/villkorstext.tsx` är den ENDA villkorstexten. Sidan ritar den,
+  och `lib/pdf-block.ts` gör samma element till pdf. Ändra villkoren där och byt
+  `VILLKOR_DATUM` i samma ändring. Ett element som pdf-vägen inte känner igen
+  kastar, i stället för att text tyst faller bort.
+- `lib/angerblankett.ts` är lagens standardformulär, ordagrant. Skriv inte om det.
+- `lib/villkorsbilagor.ts` ger de två bilagorna till BÅDA vägarna som skickar
+  bekräftelsen (webhooken och `/api/admin/resend-order-confirmation`). Går
+  pdf:en fel skickas mejlet utan bilagor och utan meningen om dem.
+- Villkoren i Wix egen kassa är en kopia som ingenting synkar.
+
+**☠️ Avsändaren bevisas.** `/api/wix-webhook` godtar två bevis: Wix signatur,
+eller att ordern finns i Wix under sitt långa id (GUID). Det läsbara ordernumret
+räcker inte, för numren kommer i följd. Wix signatur stämmer aldrig (0 av 11
+äkta meddelanden på ett dygn), så uppslaget är vägen som används, och då får
+mejlet och motorn Wix version av ordern. Övergivna korgar och okända meddelanden
+kvitteras utan åtgärd; korgarna läser `/api/cron/abandoned-checkout-poller` ur
+Wix var 15:e minut. `WIX_WEBHOOK_ALLOW_UNVERIFIED` läses inte längre. Lägg inte
+tillbaka den.
+
+**Next 16.5.** `experimental.useTypeScriptCli: false` i `next.config.ts` ska
+stå kvar. Utan den kör bygget `tsc` över testfilerna och faller på deras
+`.ts`-importer.
+
+**Proven.** `lib/villkorsbilagor.test.ts` läser tillbaka pdf:en och jämför den
+ord för ord med sidan. `lib/wix-webhook.test.ts` skickar äkta och obekräftade
+meddelanden till den riktiga rutten och räknar anropen ut. Båda laddar riktiga
+sidor, mejl och rutter genom `lib/prov-tsx.mjs`: importera den först och ladda
+sedan filen med `await import(...)`.

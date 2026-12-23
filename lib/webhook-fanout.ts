@@ -71,7 +71,7 @@ export function shouldFanoutToCacheWarmer(eventType: string): boolean {
 }
 
 export interface FanoutOptions {
-  /** Raw request body — exakt det Wix skickade. Kan vara JWT eller JSON. */
+  /** Det Wix skickade (JWT eller JSON), eller samma händelse med ordern läst ur Wix. */
   rawBody: string;
   /** Lower-cased event-type efter unwrap. */
   eventType: string;
