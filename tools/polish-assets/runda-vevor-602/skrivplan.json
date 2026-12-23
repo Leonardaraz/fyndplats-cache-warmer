@@ -1,0 +1,309 @@
+{
+ "runda": "runda-vevor-602",
+ "produkter": [
+  {
+   "kort": "b7bbc528",
+   "pid": "b7bbc528-8847-420e-b3af-7522c839fcc6",
+   "namn": "Starthjälp 6000 A toppström med 26 800 mAh, ficklampa och powerbank",
+   "slug": "starthjalp-6000a-26800mah",
+   "html": "<p>Startbooster med 6000 A toppström och litiumbatteri på 26 800 mAh. Den hjälper igång ett urladdat batteri i bil, motorcykel eller båt och laddar dessutom mobilen.</p>\n\n<h2>Hjälp när batteriet är tomt</h2>\n<p>Koppla klämmorna till fordonets batteri och starta. Toppströmmen är 6000 A och startströmmen 500 A.</p>\n\n<h2>Ficklampa med tre lägen</h2>\n<p>Lampan har fast sken, blinkande sken och SOS. Bra att ha vid vägkanten en mörk kväll.</p>\n\n<h2>Powerbank för vardagen</h2>\n<p>USB-uttagen laddar mobil och surfplatta med upp till 12 V och 18 W.</p>\n\n<h2>Följer med i väskan</h2>\n<p>Förvaringsväskan håller ordning på tillbehören i bagageutrymmet.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>6000 A toppström</p></li>\n<li><p>Batteri på 26 800 mAh</p></li>\n<li><p>Powerbank med USB-uttag</p></li>\n<li><p>Ficklampa med tre lägen</p></li>\n<li><p>Skydd mot felvänd polaritet</p></li>\n<li><p>Skydd mot kortslutning och överladdning</p></li>\n<li><p>Förvaringsväska</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Toppström:</span> 6000 A</p></li>\n<li><p><span style=\"font-weight: 700\">Startström:</span> 500 A</p></li>\n<li><p><span style=\"font-weight: 700\">Batteri:</span> 26 800 mAh, 99,16 Wh</p></li>\n<li><p><span style=\"font-weight: 700\">Laddning in:</span> USB-C, 5 V och 2 A</p></li>\n<li><p><span style=\"font-weight: 700\">USB 1:</span> 5 V och 2,4 A</p></li>\n<li><p><span style=\"font-weight: 700\">USB 2:</span> 5 V 3 A, 9 V 2 A, 12 V 1,5 A</p></li>\n<li><p><span style=\"font-weight: 700\">Klämkablar:</span> 10 AWG</p></li>\n<li><p><span style=\"font-weight: 700\">Temperatur:</span> minus 20 till 50 grader</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Håll batteriet laddat så att startboostern är redo när det gäller. Torka av den med en torr trasa och förvara den i väskan.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka fordon passar den?</span></p>\n<p>Bilar, motorcyklar, lastbilar, båtar och gräsklippare med 12 V batteri.</p>\n<p><span style=\"font-weight: 700\">Kan den ladda min mobil?</span></p>\n<p>Ja, via USB-uttagen.</p>\n<p><span style=\"font-weight: 700\">Vilka lägen har lampan?</span></p>\n<p>Fast sken, blinkande sken och SOS.</p>\n<p><span style=\"font-weight: 700\">Hur laddas den?</span></p>\n<p>Med USB-C.</p>\n<p><span style=\"font-weight: 700\">Vilken temperatur tål den?</span></p>\n<p>Den är gjord för minus 20 till 50 grader.</p>\n<p><span style=\"font-weight: 700\">Hur stort är batteriet?</span></p>\n<p>26 800 mAh, vilket motsvarar 99,16 Wh.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Startboostern med klämmor, kabel och väska, och närbilder av lampa och uttag.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Sätt röd klämma på pluspolen och svart klämma på minuspolen.</li>\n<li>Använd den bara till 12 V batterier.</li>\n<li>Ladda den under uppsikt och förvara den svalt och torrt.</li>\n<li>Byt ut den om höljet är skadat eller buktar.</li>\n</ul>",
+   "seoTitel": "Starthjälp 6000 A med 26 800 mAh powerbank | Fyndplats",
+   "seoBesk": "Startbooster med 6000 A toppström och 26 800 mAh batteri. Hjälper igång bil, motorcykel eller båt, laddar mobilen och har ficklampa med SOS.",
+   "media": [
+    {
+     "id": "b379ce_5ca59638f4544b1490598a2df3dad3c6~mv2.jpg",
+     "altText": "Startbooster med klämkablar, USB-kabel och förvaringsväska"
+    },
+    {
+     "id": "b379ce_641c31a5ebc645398835a7a3ae6083b9~mv2.jpg",
+     "altText": "Startboostern framför klämkablarna"
+    },
+    {
+     "id": "b379ce_bf08f38697c44fb484d3a6bd264c9731~mv2.jpg",
+     "altText": "Startboostern sedd framifrån med tänd display"
+    },
+    {
+     "id": "b379ce_f180b142144a4b539b8a8ca79c292514~mv2.jpg",
+     "altText": "Startboostern liggande med lampa och USB-uttag"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Biltillbehör"
+   ],
+   "sku": "FP-starthjalp-6000a",
+   "variantId": "dba15370-032a-467c-97fb-eec551c1e8f9",
+   "textHash": "8a698b8019ffe450",
+   "textTecken": 2908
+  },
+  {
+   "kort": "44afa4f8",
+   "pid": "44afa4f8-a2fe-4d07-82be-f7ad628f25e7",
+   "namn": "Värmekamera till mobilen med USB-C, 256 x 192, upp till 550 grader",
+   "slug": "varmekamera-mobil-usb-c",
+   "html": "<p>Liten värmekamera som pluggas in direkt i mobilen. Upplösningen är 256 x 192, med bildförbättring till 512 x 384, och den mäter från minus 20 till 550 grader Celsius.</p>\n\n<h2>Se värmen direkt i mobilen</h2>\n<p>Hitta varma punkter i elskåp, rör, väggar och motorer och se värdena på skärmen.</p>\n\n<h2>Android och iOS</h2>\n<p>Kameran har USB-C-kontakt och en adapter med 8 stift. Den passar Android 8.0 eller senare och iOS 12.0 eller senare.</p>\n\n<h2>Larm och mätpunkter</h2>\n<p>Appen visar mittpunkt, högsta och lägsta temperatur och larmar vid gränser du väljer.</p>\n\n<h2>Sex färgpaletter</h2>\n<p>Byt palett efter miljön och kombinera med vanlig bild i bild-i-bild-läget. Ta foton eller spela in video.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>256 x 192 i upplösning</p></li>\n<li><p>Förbättrad till 512 x 384</p></li>\n<li><p>25 Hz uppdatering</p></li>\n<li><p>Minus 20 till 550 grader</p></li>\n<li><p>USB-C och adapter med 8 stift</p></li>\n<li><p>Larm för hög och låg temperatur</p></li>\n<li><p>Väger 25 g</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Upplösning:</span> 256 x 192, förbättrad 512 x 384</p></li>\n<li><p><span style=\"font-weight: 700\">Uppdatering:</span> 25 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Mätområde:</span> minus 20 till 550 grader</p></li>\n<li><p><span style=\"font-weight: 700\">Känslighet:</span> 40 mK</p></li>\n<li><p><span style=\"font-weight: 700\">Mätavstånd:</span> 0,3 till 3 meter</p></li>\n<li><p><span style=\"font-weight: 700\">Synfält:</span> 50 x 37,2 grader</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 50 x 18 x 38 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 25 g</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Håll linsen ren med en mjuk trasa och förvara kameran torrt när den vilar.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Passar den min telefon?</span></p>\n<p>Den passar Android 8.0 eller senare och iOS 12.0 eller senare.</p>\n<p><span style=\"font-weight: 700\">Hur får jag appen?</span></p>\n<p>Skanna QR-koden och ladda ner appen.</p>\n<p><span style=\"font-weight: 700\">Vilken emissivitet går att ställa in?</span></p>\n<p>Från 0,01 till 1,0.</p>\n<p><span style=\"font-weight: 700\">Går det att spela in?</span></p>\n<p>Ja, både foton och video.</p>\n<p><span style=\"font-weight: 700\">Hur många språk finns det?</span></p>\n<p>Tio språk.</p>\n<p><span style=\"font-weight: 700\">Vilket temperaturområde tål den?</span></p>\n<p>Den är gjord för användning från minus 10 till 50 grader.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Värmekameran från flera håll, inkopplad i en mobil och riktad mot ett elskåp.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Håll säkert avstånd till strömförande delar vid elkontroll.</li>\n<li>Rikta kameran bort från solen och andra starka värmekällor.</li>\n</ul>",
+   "seoTitel": "Värmekamera till mobilen med USB-C | Fyndplats",
+   "seoBesk": "Värmekamera för Android och iOS med 256 x 192 upplösning, 25 Hz och mätområde minus 20 till 550 grader. Larm, sex paletter och vikt 25 g.",
+   "media": [
+    {
+     "id": "b379ce_071407e0ef304ad7943f3881830c34a2~mv2.jpg",
+     "altText": "Värmekameran med USB-C-kontakt sedd framifrån"
+    },
+    {
+     "id": "b379ce_5d3ba704870a46fc90d35675d58de796~mv2.jpg",
+     "altText": "Mobil med värmekamera visar värmebild av ett elskåp"
+    },
+    {
+     "id": "b379ce_27e35d788051425eb79455238a764ff2~mv2.jpg",
+     "altText": "Värmekamerans lins sedd framifrån"
+    },
+    {
+     "id": "b379ce_ec65abf35da341808dc1e7fe488f2a86~mv2.jpg",
+     "altText": "Värmekameran snett från linssidan"
+    },
+    {
+     "id": "b379ce_5a1c6a33119f40f980d7f675fe086818~mv2.jpg",
+     "altText": "Värmekameran inkopplad i en mobil"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Verktyg & Hemmafix"
+   ],
+   "sku": "FP-varmekamera-usbc-256",
+   "variantId": "294e3eec-495c-487e-a3ae-b1b3be508817",
+   "textHash": "d900442ec67caa70",
+   "textTecken": 2820
+  },
+  {
+   "kort": "aebc064d",
+   "pid": "aebc064d-578e-49d2-af9d-36ea3415bae4",
+   "namn": "Endoskopkamera till mobilen med 5 m halvstyv kabel och 8,5 mm sond",
+   "slug": "endoskopkamera-mobil-5m",
+   "html": "<p>Endoskopkamera med 5 meter halvstyv kabel och smal sond på 8,5 mm. Anslut den till mobilen och titta in i motorer, rör och trånga utrymmen.</p>\n\n<h2>Halvstyv kabel</h2>\n<p>Kabeln går att forma och styra in i gömda hörn och håller samtidigt formen.</p>\n\n<h2>Skarp bild med ljus</h2>\n<p>Kameran har 2 megapixlar, tar bilder i 1920 x 1440 och har 8 lysdioder med justerbar styrka. Zooma 1, 1,5 eller 2 gånger.</p>\n\n<h2>Många adaptrar</h2>\n<p>Med 8-stiftskabel samt adaptrar för USB-C och micro-USB passar den iOS 9 eller senare och Android 6 eller senare med OTG.</p>\n\n<h2>Tillbehör för fler jobb</h2>\n<p>Sidospegel, magnet och krok gör det lättare att se runt hörn och fiska upp små föremål.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>5 meter halvstyv kabel</p></li>\n<li><p>Sond på 8,5 mm</p></li>\n<li><p>8 justerbara lysdioder</p></li>\n<li><p>1920 x 1440 i upplösning</p></li>\n<li><p>Kapslingsklass IP67</p></li>\n<li><p>Spegel, magnet och krok</p></li>\n<li><p>Adaptrar för USB-C och micro-USB</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Kabel:</span> 5 m, halvstyv</p></li>\n<li><p><span style=\"font-weight: 700\">Sondens diameter:</span> 8,5 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Kamera:</span> 2 megapixlar, en lins</p></li>\n<li><p><span style=\"font-weight: 700\">Bildupplösning:</span> 1920 x 1440</p></li>\n<li><p><span style=\"font-weight: 700\">Belysning:</span> 8 lysdioder, justerbara</p></li>\n<li><p><span style=\"font-weight: 700\">Kapsling:</span> IP67</p></li>\n<li><p><span style=\"font-weight: 700\">System:</span> iOS 9 eller senare, Android 6 eller senare med OTG</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 0,16 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av sonden och kabeln efter användning och förvara den löst upprullad.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Passar den iPhone?</span></p>\n<p>Ja, med iOS 9 eller senare och den medföljande kabeln med 8 stift.</p>\n<p><span style=\"font-weight: 700\">Passar den Android?</span></p>\n<p>Ja, Android 6 eller senare med stöd för OTG.</p>\n<p><span style=\"font-weight: 700\">Hur får jag appen?</span></p>\n<p>Skanna QR-koden och ladda ner appen.</p>\n<p><span style=\"font-weight: 700\">Tål sonden vatten?</span></p>\n<p>Sonden har kapslingsklass IP67.</p>\n<p><span style=\"font-weight: 700\">Går det att spegla åt sidan?</span></p>\n<p>Ja, sätt på sidospegeln.</p>\n<p><span style=\"font-weight: 700\">Hur lång är kabeln?</span></p>\n<p>5 meter.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Sonden i närbild och hela satsen med kabel, adaptrar, tillbehör och en mobil som visar bilden.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Stäng av motorn och låt den svalna före kontroll.</li>\n<li>Håll sonden borta från strömförande ledningar och rörliga delar.</li>\n<li>Använd den bara i verktyg och byggnader, för medicinska undersökningar krävs särskild utrustning.</li>\n</ul>",
+   "seoTitel": "Endoskopkamera till mobilen, 5 m kabel | Fyndplats",
+   "seoBesk": "Endoskopkamera med 5 m halvstyv kabel, 8,5 mm sond, 8 lysdioder och 1920 x 1440 i upplösning. För Android med OTG och iOS, med spegel och magnet.",
+   "media": [
+    {
+     "id": "b379ce_c7833e62d54545e1892ff414bc1bdfe9~mv2.jpg",
+     "altText": "Endoskopsondens spets med ring av lysdioder"
+    },
+    {
+     "id": "b379ce_de6e3393141240aba2fc7132bcf218e9~mv2.jpg",
+     "altText": "Endoskop med hoprullad kabel, adaptrar, tillbehör och mobil"
+    },
+    {
+     "id": "b379ce_15888305f23042eeb6904890e969eccb~mv2.jpg",
+     "altText": "Sonden sedd snett framifrån med tända lysdioder"
+    },
+    {
+     "id": "b379ce_cd45603301284b85bf903092b7757fb4~mv2.jpg",
+     "altText": "Sonden sedd rakt ner med linsen nedåt"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Verktyg & Hemmafix"
+   ],
+   "sku": "FP-endoskop-mobil-5m",
+   "variantId": "a2c73a18-ce9f-4ff7-a64b-09c7e9b29882",
+   "textHash": "de838bd31835e829",
+   "textTecken": 2914
+  },
+  {
+   "kort": "4761d78d",
+   "pid": "4761d78d-9386-497a-8736-77c1b1648707",
+   "namn": "Odlingslampa LED 300 W fullspektrum, dimbar i fem steg, 40 x 60 cm",
+   "slug": "odlingslampa-300w-dimbar",
+   "html": "<p>Dimbar odlingslampa på 300 W med 710 lysdioder och brett ljusspektrum. Den passar plantering, fröodling och blomning i växthus, odlingstält och balkong.</p>\n\n<h2>Ljus för alla stadier</h2>\n<p>Varmvitt 3000 K, kallvitt 6500 K, rött 660 nm och infrarött 760 nm ger ljus från groning till blomning.</p>\n\n<h2>Fem ljussteg</h2>\n<p>Vrid på dimmern och välj styrka efter hur mycket ljus plantorna vill ha. Flera lampor går att koppla ihop och dimra tillsammans.</p>\n\n<h2>Tyst kylning</h2>\n<p>Den passiva kylningen med stor kylyta ger en helt tyst lampa.</p>\n\n<h2>Lätt att hänga</h2>\n<p>Upphängningsvajrar i hörnen gör det enkelt att ställa in höjden.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>300 W</p></li>\n<li><p>710 lysdioder</p></li>\n<li><p>Fem ljussteg</p></li>\n<li><p>Vitt, rött och infrarött ljus</p></li>\n<li><p>Går att seriekoppla</p></li>\n<li><p>Passiv och tyst kylning</p></li>\n<li><p>Kapslingsklass IP65</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 300 W</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> AC 120 till 277 V</p></li>\n<li><p><span style=\"font-weight: 700\">Ljusfärger:</span> 3000 K, 6500 K, 660 nm, 760 nm</p></li>\n<li><p><span style=\"font-weight: 700\">Antal lysdioder:</span> 710</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 40 x 60 x 12 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Aluminium</p></li>\n<li><p><span style=\"font-weight: 700\">Kapsling:</span> IP65</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 5,5 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Bryt strömmen och torka av lampan med en torr trasa när den har svalnat.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Går den att dimra?</span></p>\n<p>Ja, i fem steg.</p>\n<p><span style=\"font-weight: 700\">Kan jag koppla ihop flera?</span></p>\n<p>Ja, och dimra dem tillsammans.</p>\n<p><span style=\"font-weight: 700\">Vilken spänning har den?</span></p>\n<p>AC 120 till 277 V.</p>\n<p><span style=\"font-weight: 700\">Hur stor är den?</span></p>\n<p>40 x 60 x 12 cm.</p>\n<p><span style=\"font-weight: 700\">Har den fläkt?</span></p>\n<p>Kylningen är passiv, så lampan är tyst.</p>\n<p><span style=\"font-weight: 700\">Vilka växter passar den?</span></p>\n<p>Grönsaker, fröplantor, blommor och andra växter.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Lampan framifrån och bakifrån, och tänd över en odling.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Undvik att titta rakt in i ljuset.</li>\n<li>Häng lampan stadigt i bärande fäste.</li>\n<li>Rikta vattenstrålen bort från lampan vid bevattning.</li>\n<li>Bryt strömmen innan du flyttar eller rengör den.</li>\n</ul>",
+   "seoTitel": "Odlingslampa LED 300 W fullspektrum | Fyndplats",
+   "seoBesk": "Dimbar odlingslampa på 300 W med 710 lysdioder, rött och infrarött ljus och passiv tyst kylning. 40 x 60 cm för växthus och odlingstält.",
+   "media": [
+    {
+     "id": "b379ce_d3eef8373f284195868673bc6a222db7~mv2.jpg",
+     "altText": "Odlingslampan sedd bakifrån med drivdon och vajrar"
+    },
+    {
+     "id": "b379ce_b0f86b357013452097f6e14ede07f50f~mv2.jpg",
+     "altText": "Tänd odlingslampa hängande över en tät odling"
+    },
+    {
+     "id": "b379ce_a1217e24e07a474899fb916f406507e3~mv2.jpg",
+     "altText": "Lampans undersida med rader av lysdioder"
+    },
+    {
+     "id": "b379ce_234c3e9eab8b4d8abb3786691d6d86a2~mv2.jpg",
+     "altText": "Lampans baksida med drivdon sedd framifrån"
+    },
+    {
+     "id": "b379ce_c448c8bd3e7b4e7d89febf0097118eeb~mv2.jpg",
+     "altText": "Lampan sedd snett uppifrån med upphängningsvajrar"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Växthus & Odling"
+   ],
+   "sku": "FP-odlingslampa-300w",
+   "variantId": "2beab480-7c40-4388-8a18-dc817403362f",
+   "textHash": "afede71703df8d0c",
+   "textTecken": 2674
+  },
+  {
+   "kort": "29c93688",
+   "pid": "29c93688-c02c-4d98-9c6a-66383537d5d5",
+   "namn": "Digital kranvåg 300 kg med 50 g delning, schackel och S-krok",
+   "slug": "digital-kranvag-300-kg",
+   "html": "<p>Digital kranvåg för upp till 300 kg med delning på 50 g. Hölje i gjuten aluminium, rostfri schackel och S-krok och tydlig bakgrundsbelyst display.</p>\n\n<h2>Väger tungt och smått</h2>\n<p>Kapaciteten är 300 kg och delningen 50 g. Byt mellan kg, lb och newton med en knapptryckning.</p>\n\n<h2>Tre enkla knappar</h2>\n<p>Tarera, frys mätvärdet eller se toppvärdet med tre tydliga knappar.</p>\n\n<h2>Tydlig i mörker</h2>\n<p>Den bakgrundsbelysta LCD-skärmen syns i garage, förråd och tidiga morgnar.</p>\n\n<h2>Många användningar</h2>\n<p>Väg fångsten, foder, verktyg eller resväskan.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Upp till 300 kg</p></li>\n<li><p>Delning 50 g</p></li>\n<li><p>Kg, lb och newton</p></li>\n<li><p>Tara och håll-funktion</p></li>\n<li><p>Toppvärde</p></li>\n<li><p>Gjuten aluminium</p></li>\n<li><p>Rostfri schackel och S-krok</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Maxvikt:</span> 300 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Delning:</span> 50 g (0,1 lb)</p></li>\n<li><p><span style=\"font-weight: 700\">Enheter:</span> kg, lb, N</p></li>\n<li><p><span style=\"font-weight: 700\">Skärm:</span> 55 x 23 mm LCD</p></li>\n<li><p><span style=\"font-weight: 700\">Hölje:</span> Gjuten aluminium</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 85 x 275 x 65 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 0,68 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av vågen efter användning och förvara den torrt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur mycket kan den väga?</span></p>\n<p>Upp till 300 kg.</p>\n<p><span style=\"font-weight: 700\">Vilken delning har den?</span></p>\n<p>50 g.</p>\n<p><span style=\"font-weight: 700\">Kan jag nollställa den med behållare?</span></p>\n<p>Ja, med tara-funktionen.</p>\n<p><span style=\"font-weight: 700\">Kan jag se högsta värdet?</span></p>\n<p>Ja, med toppvärdesfunktionen.</p>\n<p><span style=\"font-weight: 700\">Vilka enheter har den?</span></p>\n<p>Kg, lb och newton.</p>\n<p><span style=\"font-weight: 700\">Går den att kalibrera?</span></p>\n<p>Ja.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Vågen från flera vinklar och en fiskare som väger sin fångst.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Belasta vågen med högst 300 kg.</li>\n<li>Kontrollera att krok och schackel sitter säkert före vägning.</li>\n<li>Stå vid sidan av den hängande lasten.</li>\n</ul>",
+   "seoTitel": "Digital kranvåg 300 kg med 50 g delning | Fyndplats",
+   "seoBesk": "Digital kranvåg för upp till 300 kg med 50 g delning, tara, håll-funktion och bakgrundsbelyst skärm. Gjuten aluminium med rostfri krok och schackel.",
+   "media": [
+    {
+     "id": "b379ce_f1a5fe4c39fb4661a04a3d8dd98fc425~mv2.jpg",
+     "altText": "Orange digital kranvåg med schackel och krok"
+    },
+    {
+     "id": "b379ce_436344a16bba4b10aaaac9baa8ffe855~mv2.jpg",
+     "altText": "Fiskare i båt väger en stor fisk med vågen"
+    },
+    {
+     "id": "b379ce_9bdc43ddc5864f0c854fc066acb97198~mv2.jpg",
+     "altText": "Vågen framifrån med belyst display"
+    },
+    {
+     "id": "b379ce_2b825f3a196e476ea7fda346234d9b7d~mv2.jpg",
+     "altText": "Vågen sedd framifrån med krok nedåt"
+    },
+    {
+     "id": "b379ce_52fab344f5274965bf3053726f37c9d4~mv2.jpg",
+     "altText": "Vågen sedd snett framifrån"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Lyft & transport"
+   ],
+   "sku": "FP-kranvag-300kg",
+   "variantId": "5929aa86-15ac-4040-aad9-226e54498674",
+   "textHash": "50aa51c62e082905",
+   "textTecken": 2404
+  },
+  {
+   "kort": "397c5c68",
+   "pid": "397c5c68-77b3-451e-8bcb-f36cd15b553c",
+   "namn": "Delningshuvud för CNC-fräs med 100 mm 3-backschuck och dubbdocka",
+   "slug": "delningshuvud-100mm-chuck",
+   "html": "<p>Delningshuvud med 100 mm 3-backschuck och dubbdocka som ger din CNC-fräs en fjärde axel. Stegmotorn driver spindeln med utväxling 6 till 1.</p>\n\n<h2>En fjärde axel</h2>\n<p>Fräs från olika vinklar och arbeta runt cylindriska och kantiga detaljer i samma uppspänning.</p>\n\n<h2>Utväxling 6 till 1</h2>\n<p>Utväxlingen ger finare delning, jämnare gång och mindre vibrationer.</p>\n\n<h2>Chuck med två uppsättningar backar</h2>\n<p>De inre backarna spänner 2 till 30 mm och de yttre 30 till 80 mm. Genomgående hål på 22 mm.</p>\n\n<h2>Stöd från dubbdocka</h2>\n<p>Dubbdockan med roterande dubb håller långa arbetsstycken i andra änden.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>100 mm 3-backschuck</p></li>\n<li><p>Dubbdocka med dubb</p></li>\n<li><p>Utväxling 6 till 1</p></li>\n<li><p>Centrumhöjd 65 mm</p></li>\n<li><p>Genomgående hål 22 mm</p></li>\n<li><p>Stegmotor NEMA 23</p></li>\n<li><p>Hus i aluminium 6061</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Chuck:</span> 3 backar, 100 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Spännområde:</span> 2 till 30 mm, 30 till 80 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Centrumhöjd:</span> 65 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Utväxling:</span> 6 till 1</p></li>\n<li><p><span style=\"font-weight: 700\">Stegmotor:</span> NEMA 23, 2 faser, 57 x 57 x 56 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Matning:</span> DC 3,75 V, 2,5 A</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Aluminium 6061, anodiserad</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 8 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Borsta bort spån efter användning och håll chuckens gängor och backar lätt inoljade.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken chuck har den?</span></p>\n<p>En 3-backschuck på 100 mm.</p>\n<p><span style=\"font-weight: 700\">Följer backar med?</span></p>\n<p>Ja, 3 inre och 3 yttre.</p>\n<p><span style=\"font-weight: 700\">Vad krävs för att köra den?</span></p>\n<p>En CNC-styrning med drivsteg för stegmotorn.</p>\n<p><span style=\"font-weight: 700\">Hur stor är motorn?</span></p>\n<p>57 x 57 x 56 mm, NEMA 23 med fyra ledare.</p>\n<p><span style=\"font-weight: 700\">Hur stort är hålet genom spindeln?</span></p>\n<p>22 mm.</p>\n<p><span style=\"font-weight: 700\">Hur hög är centrumhöjden?</span></p>\n<p>65 mm.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Huvudet med chuck, dubbdocka, dubb, nyckel, backar och kabel, samt baksidan med rem.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Spänn fast huvud och dubbdocka ordentligt i maskinbordet.</li>\n<li>Ta bort chucknyckeln innan motorn startar.</li>\n<li>Stäng av maskinen och bryt strömmen före byte av backar.</li>\n<li>Använd skyddsglasögon vid fräsning.</li>\n</ul>",
+   "seoTitel": "Delningshuvud för CNC, 100 mm chuck | Fyndplats",
+   "seoBesk": "Delningshuvud med 100 mm 3-backschuck, dubbdocka och stegmotor NEMA 23. Utväxling 6 till 1 och centrumhöjd 65 mm ger en fjärde axel till CNC-fräsen.",
+   "media": [
+    {
+     "id": "b379ce_55e37a87aff84af883c5d3b77fdbda82~mv2.jpg",
+     "altText": "Delningshuvud med chuck, dubbdocka, nyckel, backar och kabel"
+    },
+    {
+     "id": "b379ce_c8d1ca552f0b45ce9d340542ab8b1177~mv2.jpg",
+     "altText": "Delningshuvudet spänner en trästav på ett maskinbord"
+    },
+    {
+     "id": "b379ce_41aedaf54bc84efd97e5a30b5215aa7e~mv2.jpg",
+     "altText": "Satsen med delningshuvud, dubbdocka och tillbehör"
+    },
+    {
+     "id": "b379ce_acd89d8cfbad4bb8a5c2b82c8af799c1~mv2.jpg",
+     "altText": "Delningshuvud och dubbdocka bredvid varandra"
+    },
+    {
+     "id": "b379ce_d45180bba1e04992bcd93f106bbc4707~mv2.jpg",
+     "altText": "Baksidan med remskivor, rem och stegmotor"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Verktygstillbehör"
+   ],
+   "sku": "FP-delningshuvud-100mm",
+   "variantId": "0b46dbd6-b87b-4a6d-b587-299da1fa90dc",
+   "textHash": "02bf4a37671b6899",
+   "textTecken": 2774
+  },
+  {
+   "kort": "2bf73f4d",
+   "pid": "2bf73f4d-9510-497d-b093-58dd77288ccc",
+   "namn": "Manuell mattsopare med 300 ml behållare och vridbart huvud, lila",
+   "slug": "manuell-mattsopare-lila",
+   "html": "<p>Manuell mattsopare med roterande borste och behållare på 300 ml. Den drivs för hand och plockar upp smulor, hår och annat torrt skräp från golv och mattor.</p>\n\n<h2>Sopa fram och tillbaka</h2>\n<p>Rullborsten roterar när du för sopen över golvet, i båda riktningar.</p>\n\n<h2>Når in under möbler</h2>\n<p>Huvudet vrids 180 grader och det långa skaftet gör att du kan stå upprätt medan du sopar.</p>\n\n<h2>Lätt att tömma</h2>\n<p>Dra upp spärren så faller innehållet ut, och händerna hålls rena.</p>\n\n<h2>Rengöringskam följer med</h2>\n<p>Med den lilla kammen tar du bort hår som fastnat i borsten.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Drivs för hand</p></li>\n<li><p>Behållare på 300 ml</p></li>\n<li><p>Sopbredd 200 mm</p></li>\n<li><p>Huvud som vrids 180 grader</p></li>\n<li><p>Fyra hjul</p></li>\n<li><p>Rengöringskam följer med</p></li>\n<li><p>Väger 0,8 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Sopbredd:</span> 200 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Behållare:</span> 300 ml</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 1120 x 230 x 160 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Kolstål, ABS och PP</p></li>\n<li><p><span style=\"font-weight: 700\">Borstar:</span> PP och PVC</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 0,8 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Töm behållaren efter sopningen och kamma ur borsten när hår har fastnat.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur drivs den?</span></p>\n<p>För hand, borsten rullar när du för den framåt och bakåt.</p>\n<p><span style=\"font-weight: 700\">Vilka golv passar den?</span></p>\n<p>Trä, laminat, kakel, mattor och heltäckningsmattor.</p>\n<p><span style=\"font-weight: 700\">Hur stor är behållaren?</span></p>\n<p>300 ml.</p>\n<p><span style=\"font-weight: 700\">Hur töms den?</span></p>\n<p>Dra upp spärren.</p>\n<p><span style=\"font-weight: 700\">Hur lång är den?</span></p>\n<p>1120 mm.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>0,8 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Mattsoparen från flera håll och en person som sopar en matta.</p>",
+   "seoTitel": "Manuell mattsopare för golv och mattor | Fyndplats",
+   "seoBesk": "Lätt mattsopare som drivs för hand, med 300 ml behållare, 200 mm sopbredd och huvud som vrids 180 grader. Kam för borsten följer med.",
+   "media": [
+    {
+     "id": "b379ce_ba385692571241feb498b7b166600c88~mv2.jpg",
+     "altText": "Person sopar en matta framför en soffa med mattsoparen"
+    },
+    {
+     "id": "b379ce_e303c76917ae488dab1e5cf4c6ae91f2~mv2.jpg",
+     "altText": "Lila mattsopare sedd snett uppifrån"
+    },
+    {
+     "id": "b379ce_7c6c8e0b03c7410cae992d130ff3c1a5~mv2.jpg",
+     "altText": "Mattsoparen med skaft sedd snett framifrån"
+    },
+    {
+     "id": "b379ce_9dc42b6a55d445bfaea50a821dd83156~mv2.jpg",
+     "altText": "Mattsoparen sedd rakt framifrån"
+    },
+    {
+     "id": "b379ce_f05079318c324137b3fc48ed49ca2f16~mv2.jpg",
+     "altText": "Lila mattsopare med skaftet fäst, sedd snett uppifrån"
+    }
+   ],
+   "kat": [
+    "Hem & Inredning",
+    "Hushållsapparater"
+   ],
+   "sku": "FP-mattsopare-manuell",
+   "variantId": "a024fb74-dd1b-4d45-9f9a-f0548c9221a8",
+   "textHash": "41245274b938cf93",
+   "textTecken": 2162
+  },
+  {
+   "kort": "5b793c13",
+   "pid": "5b793c13-77d8-414b-865a-bf5020cdf914",
+   "namn": "Bilförstärkare med 2 kanaler i klass AB, bryggbar, 2 x 600 W vid 2 ohm",
+   "slug": "bilforstarkare-2-kanaler-klass-ab",
+   "html": "<p>Bryggbar bilförstärkare med 2 kanaler i klass AB. Maxeffekten är 2 x 300 W vid 4 ohm och 2 x 600 W vid 2 ohm, för bilar med 12 V-system.</p>\n\n<h2>Kraft till högtalarna</h2>\n<p>Kanalerna går att brygga så att effekten samlas till en baslåda.</p>\n\n<h2>Rent ljud</h2>\n<p>Distorsionen är 0,1 till 0,15 procent och signal till brus över 92 dB, från 10 Hz till 30 kHz.</p>\n\n<h2>Sval drift</h2>\n<p>Höljet i aluminium med kylflänsar leder bort värmen, och en inbyggd säkring skyddar kretsen.</p>\n\n<h2>För många bilar</h2>\n<p>Den passar sedan, stadsjeep, pickup, terrängbil och sportbil med 12 V-system.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>2 kanaler, klass AB</p></li>\n<li><p>Bryggbar</p></li>\n<li><p>2 x 300 W vid 4 ohm</p></li>\n<li><p>2 x 600 W vid 2 ohm</p></li>\n<li><p>Över 92 dB signal till brus</p></li>\n<li><p>Inbyggd säkring</p></li>\n<li><p>Hölje i aluminium</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Maxeffekt:</span> 2 x 300 W vid 4 ohm, 2 x 600 W vid 2 ohm</p></li>\n<li><p><span style=\"font-weight: 700\">Matning:</span> DC 14,4 V</p></li>\n<li><p><span style=\"font-weight: 700\">Bandbredd:</span> 10 Hz till 30 kHz</p></li>\n<li><p><span style=\"font-weight: 700\">Distorsion:</span> 0,1 till 0,15 procent</p></li>\n<li><p><span style=\"font-weight: 700\">Signal till brus:</span> över 92 dB</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 218 x 210 x 54 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Aluminiumlegering</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 1,49 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Håll kylflänsarna fria från damm och kontrollera kablarnas skruvar då och då.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur många kanaler har den?</span></p>\n<p>2 kanaler.</p>\n<p><span style=\"font-weight: 700\">Går den att brygga?</span></p>\n<p>Ja, för till exempel en baslåda.</p>\n<p><span style=\"font-weight: 700\">Vilken impedans passar den?</span></p>\n<p>4 eller 2 ohm.</p>\n<p><span style=\"font-weight: 700\">Vilken spänning har den?</span></p>\n<p>DC 14,4 V, i fordon med 12 V-system.</p>\n<p><span style=\"font-weight: 700\">Hur stor är den?</span></p>\n<p>218 x 210 x 54 mm.</p>\n<p><span style=\"font-weight: 700\">Har den säkring?</span></p>\n<p>Ja, en inbyggd säkring.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Förstärkaren från flera håll, med anslutningar och en säkring.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Koppla loss batteriets minuspol före installation.</li>\n<li>Sätt en säkring på strömkabeln nära batteriet.</li>\n<li>Montera den där luften når kylflänsarna.</li>\n</ul>",
+   "seoTitel": "Bilförstärkare 2 kanaler klass AB | Fyndplats",
+   "seoBesk": "Bryggbar 2-kanalig bilförstärkare i klass AB med maxeffekt 2 x 300 W vid 4 ohm och 2 x 600 W vid 2 ohm. Hölje i aluminium, inbyggd säkring.",
+   "media": [
+    {
+     "id": "b379ce_032ddd29452e4566a99ead40c52ed321~mv2.jpg",
+     "altText": "Svart bilförstärkare med kylflänsar sedd snett uppifrån"
+    },
+    {
+     "id": "b379ce_77e259c6252c4a4b8c4ed22740b86188~mv2.jpg",
+     "altText": "Förstärkaren med anslutningar och en säkring bredvid"
+    },
+    {
+     "id": "b379ce_c787059a24834991920b5c16dd1c7899~mv2.jpg",
+     "altText": "Förstärkaren med skruvanslutningar längs sidan"
+    },
+    {
+     "id": "b379ce_2210cca7d24f47e48063689bfe2c6f00~mv2.jpg",
+     "altText": "Förstärkaren sedd lågt från långsidan"
+    },
+    {
+     "id": "b379ce_f92a26041778423fada3c9f55f84b5a9~mv2.jpg",
+     "altText": "Förstärkaren sedd rakt uppifrån"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Biltillbehör"
+   ],
+   "sku": "FP-bilforstarkare-2kanal",
+   "variantId": "0cff1f68-290d-48f9-8d3f-bc8bcdef88c2",
+   "textHash": "fc2ca7c3bedd3262",
+   "textTecken": 2617
+  }
+ ]
+}

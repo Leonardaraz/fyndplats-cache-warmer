@@ -1,0 +1,5 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+b7bbc528 2,4 2.4 A ur källan
+b7bbc528 1,5 1.5 A ur källan
+5b793c13 14,4 14.4 V ur källan
