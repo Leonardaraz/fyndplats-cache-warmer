@@ -1,0 +1,5 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+a563fbfa 9200 märkning WLL 9200 LBS på handtaget
+a563fbfa 4173 9200 pund omräknat
+a563fbfa 33000 märkning MBS 33000 LBS på handtaget
