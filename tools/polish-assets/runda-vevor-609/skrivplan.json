@@ -1,0 +1,321 @@
+{
+ "runda": "runda-vevor-609",
+ "produkter": [
+  {
+   "kort": "751f2964",
+   "pid": "751f2964-3200-465c-a82a-08e7735f53bb",
+   "namn": "Vindturbin 500 W 12 V med fem blad och regulator med MPPT",
+   "slug": "vindturbin-fem-blad-regulator-500-w",
+   "html": "<p>Vindturbin på 500 W för 12 V med fem blad och regulator. Den är tänkt för hus, gårdar, husbilar och båtar.</p>\n\n<h2>Börjar snurra i svag vind</h2>\n<p>Bladen startar vid 2,5 m/s. Märkeffekten gäller vid 12 m/s och turbinen arbetar mellan 3 och 25 m/s.</p>\n\n<h2>Fem vita blad</h2>\n<p>Hjuldiametern är 1,2 m och vindfenan bak vrider turbinen efter vinden.</p>\n\n<h2>Regulator med MPPT</h2>\n<p>Regulatorn anpassar ström och spänning efter det som är inkopplat.</p>\n\n<h2>Lugn gång</h2>\n<p>Ljudnivån är 55 dB. Generatorn är en trefas synkrongenerator med permanentmagneter.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>500 W och 12 V</p></li>\n<li><p>Fem blad</p></li>\n<li><p>Startar vid 2,5 m/s</p></li>\n<li><p>Regulator med MPPT</p></li>\n<li><p>Hjuldiameter 1,2 m</p></li>\n<li><p>Ljudnivå 55 dB</p></li>\n<li><p>Vikt 6,95 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Märkeffekt:</span> 500 W</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 12 V</p></li>\n<li><p><span style=\"font-weight: 700\">Antal blad:</span> 5</p></li>\n<li><p><span style=\"font-weight: 700\">Hjuldiameter:</span> 1,2 m</p></li>\n<li><p><span style=\"font-weight: 700\">Startvind:</span> 2,5 m/s</p></li>\n<li><p><span style=\"font-weight: 700\">Märkvind:</span> 12 m/s</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 1200 x 1200 x 680 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 6,95 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Se över skruvar och kablar då och då, särskilt efter hårt väder.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken spänning har turbinen?</span></p>\n<p>Den är gjord för 12 V.</p>\n<p><span style=\"font-weight: 700\">Vad följer med?</span></p>\n<p>Turbinen med fem blad, regulatorn och skruvar med brickor.</p>\n<p><span style=\"font-weight: 700\">Hur monteras den?</span></p>\n<p>På en mast eller stolpe som du väljer efter platsen.</p>\n<p><span style=\"font-weight: 700\">Hur mycket vind krävs?</span></p>\n<p>Bladen börjar snurra vid 2,5 m/s.</p>\n<p><span style=\"font-weight: 700\">Hur mycket låter den?</span></p>\n<p>Ljudnivån är 55 dB.</p>\n<p><span style=\"font-weight: 700\">Hur stor är den?</span></p>\n<p>1200 x 1200 x 680 mm med hjuldiametern 1,2 m.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Turbinen från flera håll, monterad vid ett hus och tillsammans med regulatorn och skruvarna.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Montera turbinen så att bladen går fritt, på avstånd från människor och grenar.</li>\n<li>Håll händerna borta från bladen så länge de rör sig.</li>\n</ul>",
+   "seoTitel": "Vindturbin 500 W 12 V med fem blad | Fyndplats",
+   "seoBesk": "Vindturbin 500 W för 12 V med fem blad, regulator med MPPT och startvind 2,5 m/s. För hus, gård, husbil och båt.",
+   "media": [
+    {
+     "id": "b379ce_cb0c3a9c66e440919c82842adbed6741~mv2.jpg",
+     "altText": "Vit vindturbin med fem blad och orange nav"
+    },
+    {
+     "id": "b379ce_4eb725fda8524139a8a6b908dcbd3548~mv2.jpg",
+     "altText": "Vindturbinen på en hög stolpe bakom ett tegelhus med trädgård"
+    },
+    {
+     "id": "b379ce_25b08ecad0d44a4a8756228bba410013~mv2.jpg",
+     "altText": "Vindturbinen med regulator, skruvar och brickor"
+    },
+    {
+     "id": "b379ce_382650b5b89b4a56b51c1dce79d15c9a~mv2.jpg",
+     "altText": "Vindturbinen framifrån med fem vita blad"
+    },
+    {
+     "id": "b379ce_d6e8408262124a658e40f292b78faf4c~mv2.jpg",
+     "altText": "Vindturbinen snett bakifrån med vindfenan"
+    },
+    {
+     "id": "b379ce_35efc4da4b25424eb912a2f315f3003e~mv2.jpg",
+     "altText": "Vindturbinen från sidan på sitt fäste"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Elbilsladdning & solenergi"
+   ],
+   "sku": "FP-vindturbin-fem-blad-500",
+   "variantId": "d84112b5-2382-46da-9a60-3bf9d569f2a7",
+   "textHash": "e4bfeadbf6e29174",
+   "textTecken": 2562
+  },
+  {
+   "kort": "2adfbeb1",
+   "pid": "2adfbeb1-0782-4039-9eb4-9a36f3974321",
+   "namn": "Honungsslunga manuell för 2 och 4 ramar i rostfritt stål",
+   "slug": "honungsslunga-manuell-rostfri-ramar",
+   "html": "<p>Manuell honungsslunga i rostfritt stål för 2 eller 4 ramar. Du vevar för hand och tappar upp honungen genom kranen nedtill.</p>\n\n<h2>Plats för ramarna</h2>\n<p>Korgen rymmer 2 djupa ramar tillsammans med 2 medelstora eller grunda. Djupa ramar på 48 x 23 cm och medelstora på 48 x 16 cm passar.</p>\n\n<h2>Vev för hand</h2>\n<p>Handveven sitter på toppen och drar runt korgen i den takt du väljer.</p>\n\n<h2>Kran och konisk botten</h2>\n<p>Botten lutar mot kranen på 45 mm så att honungen rinner ut.</p>\n\n<h2>Lock och ben</h2>\n<p>Det genomskinliga locket låter dig följa slungningen och benen går att ställa i höjd.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>För 2 eller 4 ramar</p></li>\n<li><p>Rostfritt stål</p></li>\n<li><p>Handvev på toppen</p></li>\n<li><p>Kran 45 mm</p></li>\n<li><p>Genomskinligt lock</p></li>\n<li><p>Höjdställbara ben</p></li>\n<li><p>Vikt 9,7 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Ramar:</span> 2 eller 4</p></li>\n<li><p><span style=\"font-weight: 700\">Drift:</span> Manuell med vev</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Rostfritt stål</p></li>\n<li><p><span style=\"font-weight: 700\">Djup ram:</span> 48 x 23 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Medelstor ram:</span> 48 x 16 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Honungskran:</span> 45 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 9,7 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Skölj slungan med ljummet vatten efter skörden, diska ur den och låt den torka helt före förvaring.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur många ramar får plats?</span></p>\n<p>2 djupa ramar, eller 4 när 2 av dem är medelstora eller grunda.</p>\n<p><span style=\"font-weight: 700\">Vilka rammått passar?</span></p>\n<p>Djupa på 48 x 23 cm och medelstora på 48 x 16 cm.</p>\n<p><span style=\"font-weight: 700\">Drivs den med el?</span></p>\n<p>Du driver den för hand med veven.</p>\n<p><span style=\"font-weight: 700\">Hur får jag ut honungen?</span></p>\n<p>Öppna kranen på 45 mm nere vid botten.</p>\n<p><span style=\"font-weight: 700\">Vad är den gjord av?</span></p>\n<p>Rostfritt stål.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>9,7 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Korgen, slungan på sina ben, veven och kranen samt en biodlare med en ram.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Ställ slungan på ett plant underlag innan du börjar veva.</li>\n<li>Vänta tills korgen står stilla innan du tar ur ramarna.</li>\n</ul>",
+   "seoTitel": "Manuell honungsslunga för 4 ramar | Fyndplats",
+   "seoBesk": "Honungsslunga i rostfritt stål för 2 eller 4 ramar med handvev, kran på 45 mm, genomskinligt lock och höjdställbara ben.",
+   "media": [
+    {
+     "id": "b379ce_508bc25b91f8447dbc089cf693ac9972~mv2.jpg",
+     "altText": "Rostfri korg för ramar i en honungsslunga"
+    },
+    {
+     "id": "b379ce_88f86e45984e4871a6f2ece7df0d042a~mv2.jpg",
+     "altText": "Biodlare håller upp en ram bredvid honungsslungan"
+    },
+    {
+     "id": "b379ce_7eadb8b44c0445a08ffdbba5b8dc9804~mv2.jpg",
+     "altText": "Honungsslunga på tre ben med röd vev och burkar med honung"
+    },
+    {
+     "id": "b379ce_497bf94462b94294836fa85ad888c677~mv2.jpg",
+     "altText": "Honungsslungan från sidan med kranen till höger"
+    },
+    {
+     "id": "b379ce_6cd6055f8e87474482c17af5a035f63a~mv2.jpg",
+     "altText": "En hand vevar honungsslungan med genomskinligt lock"
+    },
+    {
+     "id": "b379ce_e1ea2d6e1a3e4422be22de8852c717d6~mv2.jpg",
+     "altText": "Närbild på kranen och benen"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Trädgårdsskötsel & Bevattning"
+   ],
+   "sku": "FP-honungsslunga-manuell-ramar",
+   "variantId": "fe1fca74-def3-4b0d-8e50-a5265e2e8de3",
+   "textHash": "6bd81531438e31ba",
+   "textTecken": 2530
+  },
+  {
+   "kort": "312448bb",
+   "pid": "312448bb-d82e-465e-a7ea-ff0ec6ddbcda",
+   "namn": "Tält med nätväggar, sexkantigt 3,05 x 3,05 m för 8 personer",
+   "slug": "talt-natvaggar-sexkantigt-uppfallbart",
+   "html": "<p>Sexkantigt tält med nätväggar för upp till 8 personer. Det fälls upp på plats och packas i en bärväska.</p>\n\n<h2>Sex sidor med nät</h2>\n<p>Nät runt om släpper in luften och håller insekterna ute. Varje sida är 1,8 m bred.</p>\n\n<h2>Vindskydd på sidorna</h2>\n<p>Sex skydd ger lä och avskildhet. Två av dem har ett fönster.</p>\n\n<h2>Rejält mått</h2>\n<p>Golvytan mäter 3,05 x 3,05 m och högsta höjden är 2,29 m.</p>\n\n<h2>Uppfällbart</h2>\n<p>Ramen fälls ut för hand och tältet förankras med markpinnar.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>3,05 x 3,05 m</p></li>\n<li><p>Sex sidor med nät</p></li>\n<li><p>Plats för 8 personer</p></li>\n<li><p>Höjd 2,29 m</p></li>\n<li><p>Sex vindskydd</p></li>\n<li><p>Vattentålighet IPX3</p></li>\n<li><p>Fraktvikt 16 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 3,05 x 3,05 m</p></li>\n<li><p><span style=\"font-weight: 700\">Högsta höjd:</span> 2,29 m</p></li>\n<li><p><span style=\"font-weight: 700\">Bredd per sida:</span> 1,8 m</p></li>\n<li><p><span style=\"font-weight: 700\">Plats:</span> 8 personer</p></li>\n<li><p><span style=\"font-weight: 700\">Tyg:</span> 300D Oxford och B3-nät</p></li>\n<li><p><span style=\"font-weight: 700\">Vattentålighet:</span> IPX3</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 16 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Borsta bort jord och löv, låt tyg och nät torka helt och packa sedan ner tältet i väskan.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur många ryms i tältet?</span></p>\n<p>Upp till 8 personer.</p>\n<p><span style=\"font-weight: 700\">Hur stort är det?</span></p>\n<p>3,05 x 3,05 m och 2,29 m som högst.</p>\n<p><span style=\"font-weight: 700\">Tål det regn?</span></p>\n<p>Vattentåligheten är IPX3. Gå in vid kraftigt regn.</p>\n<p><span style=\"font-weight: 700\">Hur sätts det upp?</span></p>\n<p>Ramen fälls ut för hand och fästs med markpinnar.</p>\n<p><span style=\"font-weight: 700\">Finns det väggar av tyg?</span></p>\n<p>Ja, sex vindskydd följer med och två har fönster.</p>\n<p><span style=\"font-weight: 700\">Vad väger det?</span></p>\n<p>Fraktvikten är 16 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Tältet med öppna nätväggar, i användning vid en sjö och med vindskydden på.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Lämna tältet vid kraftigt regn eller hård vind.</li>\n<li>Förankra tältet med markpinnarna och linorna.</li>\n</ul>",
+   "seoTitel": "Sexkantigt nättält för 8 personer | Fyndplats",
+   "seoBesk": "Uppfällbart tält med nätväggar, 3,05 x 3,05 m och 2,29 m högt, med sex vindskydd, markpinnar och bärväska.",
+   "media": [
+    {
+     "id": "b379ce_aeb9d274b95d42a4887029750e5cc844~mv2.jpg",
+     "altText": "Brunt och beige sexkantigt tält med öppna nätväggar"
+    },
+    {
+     "id": "b379ce_2d7a857d50ee43b184bc3b788eca1a7f~mv2.jpg",
+     "altText": "Sällskap fikar i nättältet vid en sjö med berg"
+    },
+    {
+     "id": "b379ce_6c5ea74b01cc4f6ba8e3fd14d74ad1e4~mv2.jpg",
+     "altText": "Nättältet snett framifrån med upprullad dörr"
+    },
+    {
+     "id": "b379ce_1cf541e488e6442e8387817e6f97ea65~mv2.jpg",
+     "altText": "Tältet med vindskydden fastsatta runt om"
+    },
+    {
+     "id": "b379ce_0c3566fdc40546d7b3abeed5c5b375aa~mv2.jpg",
+     "altText": "Tältet med vindskydd och dörr i nät"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Solskydd & Paviljonger"
+   ],
+   "sku": "FP-talt-natvaggar-sexkantigt",
+   "variantId": "7cd22648-b254-4bc4-b904-0c0de6b7ece3",
+   "textHash": "56b2a56116bebf57",
+   "textTecken": 2401
+  },
+  {
+   "kort": "af041ccf",
+   "pid": "af041ccf-df1e-4d60-bdfa-45c369f5f780",
+   "namn": "Momentnyckelsats 1/4 tum, 2,3 till 27,1 Nm med bits och hylsor",
+   "slug": "momentnyckelsats-klick-bits-och-hylsor",
+   "html": "<p>Momentnyckel med klick och 1/4 tums fäste, levererad i väska med bits, hylsor, adaptrar och förlängningsstång.</p>\n\n<h2>Område för finare skruvförband</h2>\n<p>Du ställer in från 2,3 till 27,1 Nm, eller 20 till 240 lbf-in.</p>\n\n<h2>Klick och spärr</h2>\n<p>Huvudet har 72 tänder och vänds så att spärren går åt båda hållen.</p>\n\n<h2>Lätt att läsa av</h2>\n<p>Skalan är lasermärkt med båda enheterna och huvudets noggrannhet är 3 procent medurs.</p>\n\n<h2>Allt i väskan</h2>\n<p>Väskan mäter 270 x 180 x 55 mm och hela satsen väger 1,543 kg.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>2,3 till 27,1 Nm</p></li>\n<li><p>1/4 tums fäste</p></li>\n<li><p>72 tänder</p></li>\n<li><p>Skala i Nm och lbf-in</p></li>\n<li><p>Bits och hylsor</p></li>\n<li><p>Förlängningsstång</p></li>\n<li><p>Väska</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Momentområde:</span> 2,3 till 27,1 Nm</p></li>\n<li><p><span style=\"font-weight: 700\">Fäste:</span> 1/4 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Tänder:</span> 72</p></li>\n<li><p><span style=\"font-weight: 700\">Steg:</span> 2,2 Nm</p></li>\n<li><p><span style=\"font-weight: 700\">Noggrannhet:</span> 3 procent medurs</p></li>\n<li><p><span style=\"font-weight: 700\">Längd:</span> 240 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Väskans mått:</span> 270 x 180 x 55 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt komplett:</span> 1,543 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Ställ ner nyckeln till lägsta värdet efter användning, torka av den och förvara den torrt i väskan.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilket område har nyckeln?</span></p>\n<p>2,3 till 27,1 Nm, eller 20 till 240 lbf-in.</p>\n<p><span style=\"font-weight: 700\">Vilket fäste har den?</span></p>\n<p>1/4 tum.</p>\n<p><span style=\"font-weight: 700\">Går den att använda åt båda håll?</span></p>\n<p>Ja, spärrhuvudet vänds.</p>\n<p><span style=\"font-weight: 700\">Vad följer med?</span></p>\n<p>Bits, hylsor, adaptrar, förlängningsstång och väska.</p>\n<p><span style=\"font-weight: 700\">Hur lång är nyckeln?</span></p>\n<p>240 mm.</p>\n<p><span style=\"font-weight: 700\">Vad väger satsen?</span></p>\n<p>1,543 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Nyckeln, alla delar utlagda, väskan och en närbild på skalan.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Ställ in det moment som fordonet eller maskinen kräver.</li>\n<li>Sluta dra när nyckeln klickar.</li>\n</ul>",
+   "seoTitel": "Momentnyckelsats 1/4 tum 2,3 till 27,1 Nm | Fyndplats",
+   "seoBesk": "Momentnyckel med klick, 1/4 tum och 2,3 till 27,1 Nm, med bits, hylsor, adaptrar och förlängningsstång i väska.",
+   "media": [
+    {
+     "id": "b379ce_e2834b994ea24c55820743abea020b03~mv2.jpg",
+     "altText": "Momentnyckel med orange handtag bredvid bits, hylsor och väska"
+    },
+    {
+     "id": "b379ce_cda6c88b4af248cdb88edb6f98aa0d7b~mv2.jpg",
+     "altText": "Den öppnade väskan med momentnyckeln och alla delar"
+    },
+    {
+     "id": "b379ce_dd012e6454704bd89f580f676f0d9bf2~mv2.jpg",
+     "altText": "Närbild på skalan och det räfflade orange vredet"
+    },
+    {
+     "id": "b379ce_eb8f3b776c7f4664ab3f49d701697fd6~mv2.jpg",
+     "altText": "Den stängda väskan och momentnyckeln"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Bilverktyg"
+   ],
+   "sku": "FP-momentnyckelsats-bits-hylsor",
+   "variantId": "ed33ecec-6965-4c99-93cb-039479b82160",
+   "textHash": "c273f64df689e4d5",
+   "textTecken": 2434
+  },
+  {
+   "kort": "c90ea7f6",
+   "pid": "c90ea7f6-21ff-42d4-abec-e9dc41c46a8d",
+   "namn": "Roterande skohylla med 6 våningar för 24 par, vit",
+   "slug": "roterande-skohylla-vaningar-vit",
+   "html": "<p>Vit roterande skohylla med 6 våningar och plats för 24 par. Snurra fram det par du vill ha.</p>\n\n<h2>Snurrar runt</h2>\n<p>Hyllan roterar 360 grader på sin fot så att du når alla fack från samma sida.</p>\n\n<h2>24 par på liten yta</h2>\n<p>Foten tar 598 x 598 mm och hyllan reser sig 1570 mm.</p>\n\n<h2>Höjd för olika skor</h2>\n<p>Inre höjden är 218 mm och längst ner ryms stövlar i en del på 40 cm.</p>\n\n<h2>Stadiga skivor</h2>\n<p>Skivorna i träplast skruvas ihop och varje våning bär upp till 16 kg.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Plats för 24 par</p></li>\n<li><p>Roterar 360 grader</p></li>\n<li><p>6 våningar</p></li>\n<li><p>16 kg per våning</p></li>\n<li><p>598 x 598 x 1570 mm</p></li>\n<li><p>Vit träplast</p></li>\n<li><p>Vikt 16,6 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 598 x 598 x 1570 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Våningar:</span> 6</p></li>\n<li><p><span style=\"font-weight: 700\">Fack:</span> 4</p></li>\n<li><p><span style=\"font-weight: 700\">Skor:</span> 24 par</p></li>\n<li><p><span style=\"font-weight: 700\">Hyllhöjd:</span> 218 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Last per våning:</span> 16 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> PVC-träplast</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 16,6 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av hyllplanen med en lätt fuktad trasa och torka efter.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur många skor får plats?</span></p>\n<p>24 par.</p>\n<p><span style=\"font-weight: 700\">Får stövlar plats?</span></p>\n<p>Ja, i den höga delen längst ner på 40 cm.</p>\n<p><span style=\"font-weight: 700\">Hur mycket bär varje våning?</span></p>\n<p>16 kg.</p>\n<p><span style=\"font-weight: 700\">Hur stor är den?</span></p>\n<p>598 x 598 x 1570 mm.</p>\n<p><span style=\"font-weight: 700\">Går den till annat än skor?</span></p>\n<p>Ja, väskor, böcker och prydnader ryms på samma hyllor.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>16,6 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Hyllan tom från flera håll och fylld med saker.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Ställ hyllan på ett plant golv och lasta de tyngsta sakerna längst ner.</li>\n<li>Låt barn hålla sig undan när du snurrar hyllan.</li>\n</ul>",
+   "seoTitel": "Roterande skohylla för 24 par, vit | Fyndplats",
+   "seoBesk": "Vit skohylla som snurrar 360 grader, med 6 våningar för 24 par, 598 x 598 x 1570 mm och 16 kg per våning.",
+   "media": [
+    {
+     "id": "b379ce_454fd6cf77204e95b16a39cf01b7bcc8~mv2.jpg",
+     "altText": "Tom vit roterande skohylla med runda våningar"
+    },
+    {
+     "id": "b379ce_3ac01c0c2a3b449d818a10f2c8b55730~mv2.jpg",
+     "altText": "Skohyllan fylld med böcker, väskor och prydnader"
+    },
+    {
+     "id": "b379ce_25a7ef632556477b8cf099fd4730db6a~mv2.jpg",
+     "altText": "Den vita hyllan snett framifrån med fyra fack"
+    },
+    {
+     "id": "b379ce_f4b01d4709bb4c1b866b04a84227cf79~mv2.jpg",
+     "altText": "Skohyllan med mellanväggar och pinnar synliga"
+    },
+    {
+     "id": "b379ce_2d9d85672f6c4698b321d0da44cfb859~mv2.jpg",
+     "altText": "Skohyllan från en annan sida"
+    }
+   ],
+   "kat": [
+    "Möbler",
+    "Klädhängare & hallmöbler"
+   ],
+   "sku": "FP-roterande-skohylla-vit",
+   "variantId": "dd17edd7-0046-42e7-a77b-3da66e8e7bcf",
+   "textHash": "9a757c450636051b",
+   "textTecken": 2339
+  },
+  {
+   "kort": "aa22a07a",
+   "pid": "aa22a07a-eebd-44e5-89e8-4361fa22da9d",
+   "namn": "Pilatesreformer hopfällbar med järnram och fem fjädrar",
+   "slug": "pilatesreformer-hopfallbar-jarnram",
+   "html": "<p>Hopfällbar pilatesreformer med järnram och fem fjädrar för träning hemma. Den bär upp till 180 kg.</p>\n\n<h2>Fem fjädrar</h2>\n<p>Koppla in så många du vill och styr motståndet efter övningen.</p>\n\n<h2>Jämn vagn</h2>\n<p>Vagnen löper på rullar med linor över trissor och rör sig lugnt.</p>\n\n<h2>Vadderad plats</h2>\n<p>Vagnen har en bred vadderad yta och axelkuddar i tätt skum.</p>\n\n<h2>Fälls ihop</h2>\n<p>Ramen viks ihop efter passet och transporthjulen hjälper dig att flytta den.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Fem fjädrar</p></li>\n<li><p>Bär upp till 180 kg</p></li>\n<li><p>Hopfällbar ram</p></li>\n<li><p>Transporthjul</p></li>\n<li><p>Axelkuddar i skum</p></li>\n<li><p>1965 x 555 x 715 mm</p></li>\n<li><p>Vikt 29,6 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått uppfälld:</span> 1965 x 555 x 715 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Ram:</span> Järn</p></li>\n<li><p><span style=\"font-weight: 700\">Max belastning:</span> 180 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Fjädrar:</span> Fem</p></li>\n<li><p><span style=\"font-weight: 700\">Glid:</span> Rullar och trissor</p></li>\n<li><p><span style=\"font-weight: 700\">Förvaring:</span> Hopfällbar med hjul</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 29,6 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av dynorna efter varje pass och håll skenorna rena från damm.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur mycket bär den?</span></p>\n<p>Upp till 180 kg.</p>\n<p><span style=\"font-weight: 700\">Går den att fälla ihop?</span></p>\n<p>Ja, och den har transporthjul.</p>\n<p><span style=\"font-weight: 700\">Hur många fjädrar har den?</span></p>\n<p>Fem.</p>\n<p><span style=\"font-weight: 700\">Hur lång är den uppfälld?</span></p>\n<p>1965 mm, med bredden 555 mm och höjden 715 mm.</p>\n<p><span style=\"font-weight: 700\">Passar den en nybörjare?</span></p>\n<p>Ja, börja med färre fjädrar och öka efterhand.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>29,6 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Reformern uppfälld, hopfälld, med tillbehören och en närbild på vagnen.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Ställ reformern på ett plant golv med fritt utrymme runt om.</li>\n<li>Kontrollera fjädrar och linor före varje pass.</li>\n</ul>",
+   "seoTitel": "Hopfällbar pilatesreformer, 180 kg | Fyndplats",
+   "seoBesk": "Pilatesreformer med järnram, fem fjädrar och transporthjul. Fälls ihop efter passet och bär upp till 180 kg.",
+   "media": [
+    {
+     "id": "b379ce_37e30aa6e08346ab9d9259f358d27213~mv2.jpg",
+     "altText": "Svart pilatesreformer uppfälld från sidan"
+    },
+    {
+     "id": "b379ce_ceb3c1223efe46dc85a3127d2161915a~mv2.jpg",
+     "altText": "Reformern hopfälld och ställd på högkant"
+    },
+    {
+     "id": "b379ce_b93bf03c63b34ce0866c45a1c3cf2ef0~mv2.jpg",
+     "altText": "Reformern snett uppifrån med band och fotplattor bredvid"
+    },
+    {
+     "id": "b379ce_0166c9d31725416190a99828eca61365~mv2.jpg",
+     "altText": "Närbild på den vadderade vagnen och ramen"
+    }
+   ],
+   "kat": [
+    "Sport & Fritid",
+    "Träning & Gym"
+   ],
+   "sku": "FP-pilatesreformer-hopfallbar-jarn",
+   "variantId": "e575d94b-8cc4-473c-b008-7281b2fbeb40",
+   "textHash": "b9a7c13398bdd753",
+   "textTecken": 2320
+  },
+  {
+   "kort": "e81d9686",
+   "pid": "e81d9686-2a98-4822-ba2c-1b3b8a530423",
+   "namn": "Volleybollnät med stålstänger, boll, pump och bärväska",
+   "slug": "volleybollnat-stanger-boll-vaska",
+   "html": "<p>Volleybollnät med stålstänger, boll, pump och bärväska för trädgården, gräsmattan eller stranden.</p>\n\n<h2>Ställ in höjden</h2>\n<p>Stängerna ger nätet 2,1 eller 2,4 meters höjd.</p>\n\n<h2>Tåligt nät</h2>\n<p>Nätet är av PE i 21 lager med 5 cm breda band upptill och nedtill.</p>\n\n<h2>Stadiga stänger</h2>\n<p>Stängerna i stål är 3,8 cm tjocka och stagas med linor och markpinnar.</p>\n\n<h2>Allt i väskan</h2>\n<p>Nät, stänger, boll och pump packas ihop och bärs i väskan.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Nät, stänger och boll</p></li>\n<li><p>Pump och bärväska</p></li>\n<li><p>Höjd 2,1 eller 2,4 m</p></li>\n<li><p>Stålstänger 3,8 cm</p></li>\n<li><p>PE-nät i 21 lager</p></li>\n<li><p>Linor och markpinnar</p></li>\n<li><p>Vikt 6,72 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Höjdlägen:</span> 2,1 och 2,4 m</p></li>\n<li><p><span style=\"font-weight: 700\">Stänger:</span> Stål, 3,8 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Nät:</span> PE, 21 lager</p></li>\n<li><p><span style=\"font-weight: 700\">Band:</span> 5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Sidohylsa:</span> 10 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 6,72 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Skaka av sand och gräs, låt nätet torka och packa ner allt i väskan.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vad följer med?</span></p>\n<p>Nät, stänger, linor, markpinnar, linjeband, boll, pump och bärväska.</p>\n<p><span style=\"font-weight: 700\">Vilka höjder går att välja?</span></p>\n<p>2,1 eller 2,4 meter.</p>\n<p><span style=\"font-weight: 700\">Går det att använda på sand?</span></p>\n<p>Ja, på strand och gräs.</p>\n<p><span style=\"font-weight: 700\">Vad är stängerna gjorda av?</span></p>\n<p>Stål med 3,8 cm tjocklek.</p>\n<p><span style=\"font-weight: 700\">Vad väger setet?</span></p>\n<p>6,72 kg.</p>\n<p><span style=\"font-weight: 700\">Hur förvaras det?</span></p>\n<p>I bärväskan som följer med.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Delarna utlagda, spel på stranden och nätet uppsatt.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Spänn linorna och tryck ner markpinnarna helt innan spelet börjar.</li>\n<li>Se upp för linor och markpinnar runt planen.</li>\n</ul>",
+   "seoTitel": "Volleybollnät med stänger och boll | Fyndplats",
+   "seoBesk": "Volleybollnät för trädgård och strand med stålstänger, höjd 2,1 eller 2,4 m, boll, pump och bärväska.",
+   "media": [
+    {
+     "id": "b379ce_f1f7b0f6275a437ea08d846e98131044~mv2.jpg",
+     "altText": "Volleybollset med stänger, nät, linor, boll, pump och väska"
+    },
+    {
+     "id": "b379ce_e76c62c4ebce4f53af73f2aafde3e69e~mv2.jpg",
+     "altText": "Fyra personer spelar volleyboll på stranden"
+    },
+    {
+     "id": "b379ce_fcdb2649f4a3432c8dc3215219534b03~mv2.jpg",
+     "altText": "Närbild på nätet tillsammans med tillbehören"
+    },
+    {
+     "id": "b379ce_93f5f62fd45c4870aca3691b123b89bf~mv2.jpg",
+     "altText": "Närbild på nätets sidokant med stång och lina"
+    },
+    {
+     "id": "b379ce_c722de5224634bf8838baf121fd02c68~mv2.jpg",
+     "altText": "Volleybollnätet uppsatt rakt framifrån"
+    },
+    {
+     "id": "b379ce_1178cb581cec46bfa83ffe0033cabf09~mv2.jpg",
+     "altText": "Volleybollnätet uppsatt snett från sidan"
+    }
+   ],
+   "kat": [
+    "Sport & Fritid",
+    "Bollsport"
+   ],
+   "sku": "FP-volleybollnat-set-stanger-boll",
+   "variantId": "85470727-3966-4ae7-84e7-75d595e6402b",
+   "textHash": "546ca3065af1b99f",
+   "textTecken": 2236
+  },
+  {
+   "kort": "cee4e8e8",
+   "pid": "cee4e8e8-98a1-47bb-a70c-14fbf84bce6a",
+   "namn": "Pizzaugn för pellets, 30 cm pizza, rostfritt stål",
+   "slug": "pizzaugn-pellets-rostfri-med-spade",
+   "html": "<p>Pelletseldad pizzaugn i rostfritt stål för pizzor på 30 cm, med pizzasten, spade, termometer och förvaringsväska.</p>\n\n<h2>Smak av vedeld</h2>\n<p>Pellets i behållaren på 400 g ger rökig smak och krispig botten.</p>\n\n<h2>Tre lager</h2>\n<p>Skalet i 430 rostfritt stål och isoleringen håller värmen kvar.</p>\n\n<h2>Följ värmen</h2>\n<p>Termometern i luckan visar hur varm ugnen är.</p>\n\n<h2>Ta med den</h2>\n<p>Ugnen väger 9,3 kg och förvaras i väskan.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>För pizzor på 30 cm</p></li>\n<li><p>Eldas med pellets</p></li>\n<li><p>Inbyggd termometer</p></li>\n<li><p>Pizzasten och spade</p></li>\n<li><p>430 rostfritt stål</p></li>\n<li><p>Förvaringsväska</p></li>\n<li><p>Vikt 9,3 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Pizzastorlek:</span> 30 cm (12 tum)</p></li>\n<li><p><span style=\"font-weight: 700\">Bränsle:</span> Pellets</p></li>\n<li><p><span style=\"font-weight: 700\">Bränslebehållare:</span> 400 g</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> 430 rostfritt stål</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 700 x 390 x 660 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 9,3 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Låt ugnen svalna helt, borsta ur aska och torka av stålet innan väskan träs över.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vad eldas den med?</span></p>\n<p>Pellets.</p>\n<p><span style=\"font-weight: 700\">Hur stor pizza får plats?</span></p>\n<p>30 cm, eller 12 tum.</p>\n<p><span style=\"font-weight: 700\">Vad följer med?</span></p>\n<p>Pizzasten, spade och förvaringsväska.</p>\n<p><span style=\"font-weight: 700\">Går den att använda inomhus?</span></p>\n<p>Den är för utomhusbruk.</p>\n<p><span style=\"font-weight: 700\">Kan den laga annat än pizza?</span></p>\n<p>Ja, grönsaker, biffar och kycklingvingar.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>9,3 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Ugnen med skorsten, tillbehören och en pizza i ugnen.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Använd ugnen enbart utomhus, eftersom eldningen avger kolmonoxid.</li>\n<li>Ugnens ytor och skorsten blir heta, så håll barn på avstånd.</li>\n<li>Ställ den på ett plant och värmetåligt underlag.</li>\n</ul>",
+   "seoTitel": "Pizzaugn för pellets, 30 cm pizza | Fyndplats",
+   "seoBesk": "Pelletseldad pizzaugn i rostfritt stål för 30 cm pizza, med pizzasten, spade, inbyggd termometer och förvaringsväska.",
+   "media": [
+    {
+     "id": "b379ce_21ab054132264259b8976c9190be54e0~mv2.jpg",
+     "altText": "Pizzaugn i stål med skorsten, spade, lucka och svart väska"
+    },
+    {
+     "id": "b379ce_f95161301f2c479c84cda5bd60804a91~mv2.jpg",
+     "altText": "Pizzaugnen med en pizza inuti och tillbehören bredvid"
+    },
+    {
+     "id": "b379ce_db2a05cb59ed48188cde348295632cdc~mv2.jpg",
+     "altText": "Pizzaugnen snett framifrån med skorsten"
+    },
+    {
+     "id": "b379ce_bc6a585fb62a4cfea575bdb5c20bf163~mv2.jpg",
+     "altText": "Pizzaugnens baksida med luckan för bränslet"
+    },
+    {
+     "id": "b379ce_d7fd2ab4618749c7b24d755e91177978~mv2.jpg",
+     "altText": "Pizzaugnen framifrån med stenen synlig"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Grill & Utekök"
+   ],
+   "sku": "FP-pizzaugn-pellets-rostfri",
+   "variantId": "fc9ae5c8-3f30-45ce-8cb5-8a1ce71c6f21",
+   "textHash": "4edd628db2e2f3a5",
+   "textTecken": 2294
+  }
+ ]
+}
