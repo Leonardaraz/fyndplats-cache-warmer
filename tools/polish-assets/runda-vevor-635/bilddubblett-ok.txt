@@ -1,0 +1,6 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+4f1a5dd8:1 94ba4152:1 olika modeller, märkningen på höljet skiljer (pH och temperatur mot fyra mätvärden)
+4f1a5dd8:2 94ba4152:2 olika modeller, märkningen på höljet skiljer (pH och temperatur mot fyra mätvärden)
+4f1a5dd8:3 94ba4152:3 olika modeller, märkningen på höljet skiljer (pH och temperatur mot fyra mätvärden)
+4f1a5dd8:4 94ba4152:4 olika modeller, märkningen på höljet skiljer (pH och temperatur mot fyra mätvärden)
+4f1a5dd8:5 94ba4152:5 olika modeller, märkningen på höljet skiljer (pH och temperatur mot fyra mätvärden)
