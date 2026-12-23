@@ -1,0 +1,13 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+c1e2e525 243 2430 mm i källan
+c5a99faa 4 fyra spetsar
+c5a99faa 6 sex stänger
+5d754ed7 2 märkt 2T på stolpen
+5d754ed7 3 märkt 3T på stolpen
+5d754ed7 16 16-delat verktygsset
+99f749ea 1 en meter per ränna
+99f749ea 3 3-pack
+4761deec 5 0,5 MPa motsvarar 5 bar
+771dd96e 2 två kedjor
+ac3e6210 6 sex bilar och sex skyltar
