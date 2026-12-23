@@ -1,0 +1,162 @@
+{
+  "5fd6c3b1": {
+    "productId": "5fd6c3b1-9142-4c90-b944-bb24437c71ec",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 5,
+    "attBesluta": []
+  },
+  "08ffd74b": {
+    "productId": "08ffd74b-5ec4-46a7-baba-8fb9420c6759",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "1888f250": {
+    "productId": "1888f250-95bc-41b1-84fb-bc3b2d77308e",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "ffa61eba": {
+    "productId": "ffa61eba-5545-492b-bec3-6ee645adc343",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-3d1ji6",
+        "betyg": 5,
+        "datum": "2026-10-24",
+        "foton": 0,
+        "text": "Perfetto, comprato per tagliare rami alla mia palma diventata oramai troppo alta con questo attrezzo sono riuscito a fare un ottimo lavoro."
+      },
+      {
+        "id": "gen-1gmjw5d",
+        "betyg": 5,
+        "datum": "2026-10-22",
+        "foton": 0,
+        "text": "Muy util para llegar a ramas bastante arriba. La sierra corta bien. Practico poder montar para variados largos."
+      },
+      {
+        "id": "gen-fjt1p5",
+        "betyg": 5,
+        "datum": "2026-10-19",
+        "foton": 0,
+        "text": "Utilisée pour couper des banches sans avoir à monter sur un échelle et travailler en hauteur. Testée sur du frêne jusqu'à des sections de 15 cm, coupe très bien. L'ensemble complet est assez \"lourd\" à manipuler, ne pas envisager d'aller couper à 8 m à l'horizontale sans appuis intermédiaire (genre branche), mais c'est le prix à payer pour avec cette longueur. Le poids se retrouve un avantage car il sert aussi à \"appuyer\" sur la lame par simple gravité. A noter que les perches sont assez flexible et peuvent présenter une flèche assez importante lorsque tout est mis bout à bout, reste imperceptible jusqu'à 3m, notable au-delà, mais ça reste gérable."
+      },
+      {
+        "id": "gen-fynnkm",
+        "betyg": 5,
+        "datum": "2026-10-11",
+        "foton": 3,
+        "text": "Excellent produit. Léger, facile à monter/démonter rapidement, robuste, et très efficace lors de la coupe. Avec toutes les rallonges emboitées, il devient difficile de lever l'ensemble, donc il est plus simple de les emboiter à la verticale, en ayant la scie déjà en appui contre le tronc ou une branche de l'arbre suffisamment en hauteur, et le faire monter au fur et à mesure. Points positifs supplémentaires: le sac de rangement très pratique, y compris pour le transport. Le deuxième lame fournie, est un vrai plus également. Point négatif: le fourreau de protection pour la lame n'est pas évident à emboiter, mais surtout, on constate qu'il y a un système de \"verrouillage\" du fourreau avec un petit ergot en plastique qui est censé s'aligner sur un des écrou d'assemblage de la lame. Hors il ne peut s'aligner sur aucun des écrous, donc inutilisable. (surement quelque chose qui provient d'un ancien modèle sur lequel les écrous s'alignaient parfaitement avec le trou en plastique du fourreau, dommage que cela n'ait pas été mis à jour). Dans l'ensemble: super produit! Parfait pour son prix."
+      },
+      {
+        "id": "gen-js3kky",
+        "betyg": 4,
+        "datum": "2026-10-14",
+        "foton": 0,
+        "text": "Well-made product, easy to assemble, very sharp blade, a good value for the money."
+      }
+    ]
+  },
+  "1720b78a": {
+    "productId": "1720b78a-1aa6-4371-b65e-1bf81aa3acf7",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1hxx9z4",
+        "betyg": 5,
+        "datum": "2026-10-19",
+        "foton": 0,
+        "text": "Held up very well in 30 degree weather! Strong heat through the vent. Startup isn't too loud, and when it warms up it's extremely quiet. There was no clicking at all. Vent ducts that are provided are awesome too. Overall very happy with this product and will be buying the diesel tank attachment."
+      }
+    ]
+  },
+  "0d3b478f": {
+    "productId": "0d3b478f-50c2-49b8-a72b-abeec80ac074",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-kgv7xi",
+        "betyg": 5,
+        "datum": "2026-10-22",
+        "foton": 0,
+        "text": "Meget effektiv og ozonmaskin, funger akkurat slik den skal."
+      },
+      {
+        "id": "gen-10bvq0r",
+        "betyg": 5,
+        "datum": "2026-10-17",
+        "foton": 0,
+        "text": "Bra produkt till bra pris. Prövat en gång. Vädra ordentligt efter användning."
+      },
+      {
+        "id": "gen-pb9dx3",
+        "betyg": 5,
+        "datum": "2026-07-18",
+        "foton": 3,
+        "text": "Schade das teil ist komplett Verbeult bei mir angekommen. Trotzdem gebe ich 5 Sterne, Vevor hat den von mir gezahlten Betrag rückerstattet."
+      },
+      {
+        "id": "gen-167g7z3",
+        "betyg": 4,
+        "datum": "2026-10-27",
+        "foton": 0,
+        "text": "minden rendben, kicsit kisebb mint amire számítottam"
+      },
+      {
+        "id": "gen-luo086",
+        "betyg": 4,
+        "datum": "2026-10-14",
+        "foton": 0,
+        "text": "Buen cañón funciona rápido y bien, solo detecté un error que si retrocedes el timer se puede quedar conectado. Lo solucione poniendo un timer digital exterior, y ya con los 2 100% seguro"
+      }
+    ]
+  },
+  "1642446c": {
+    "productId": "1642446c-4922-40d6-baf3-a1c745d5e142",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": [
+      {
+        "id": "gen-1gn1lsx",
+        "betyg": 4,
+        "datum": "2022-03-21",
+        "foton": 0,
+        "text": "Pompe PCP faisant son job, le même modèle coute parfois bien plus cher ailleurs, alors pourquoi payer plus"
+      }
+    ]
+  },
+  "0967d20f": {
+    "productId": "0967d20f-a2af-419b-8a4c-58c968b9f36e",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  }
+}
