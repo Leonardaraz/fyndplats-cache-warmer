@@ -1,0 +1,4 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+17e4f08b 87 omräkning, 870 mm är 87 cm
+17e4f08b 2 två lådor enligt namn och foton
