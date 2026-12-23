@@ -1,0 +1,329 @@
+{
+ "runda": "runda-vevor-596",
+ "produkter": [
+  {
+   "kort": "b54272e0",
+   "pid": "b54272e0-3178-4186-8bc8-c6450e57371d",
+   "namn": "Spannmålskvarn 3000 W elektrisk med tratt",
+   "slug": "spannmalskvarn-3000w-tratt",
+   "html": "<p>Elektrisk spannmålskvarn på 3000 W för torrmalning av säd, baljväxter och kryddor. Du häller i en tratt av rostfritt stål och ställer in hur fint det ska malas.</p>\n\n<h2>Säd, bönor och kryddor</h2>\n<p>Kvarnen maler bland annat vete, råg, havre, korn, majs, soja, ärtor och kaffebönor. Kryddor som fänkål, peppar, kanel och rosmarin går också bra.</p>\n\n<h2>Du väljer finheten</h2>\n<p>Med justerknappen ställer du in hur grovt eller fint malet blir, inom spannet 30 till 300 mesh. Malskivan är av gjutjärn och gjord för torra råvaror.</p>\n\n<h2>Stabilt byggd</h2>\n<p>Kroppen är av järn och tratten av rostfritt stål med 25,5 cm diameter. Kvarnen står på ett eget stativ och väger 21,2 kg.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Motor på 3000 W, 1400 r/min</p></li>\n<li><p>220 till 240 V, 50 Hz</p></li>\n<li><p>Malfinhet 30 till 300 mesh</p></li>\n<li><p>Malskiva av gjutjärn</p></li>\n<li><p>Tratt i rostfritt stål, 25,5 cm</p></li>\n<li><p>Upp till 50 kg per timme</p></li>\n<li><p>Endast för torra råvaror</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 3000 W</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 220 till 240 V, 50 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Varvtal:</span> 1400 r/min</p></li>\n<li><p><span style=\"font-weight: 700\">Kapacitet:</span> 50 kg per timme</p></li>\n<li><p><span style=\"font-weight: 700\">Malfinhet:</span> 30 till 300 mesh</p></li>\n<li><p><span style=\"font-weight: 700\">Tratt:</span> 201 rostfritt stål, 25,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 465 x 255 x 715 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Körtid:</span> Högst 1 timme i sträck</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 21,2 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Dra ur kontakten och borsta rent malrummet och tratten efter varje användning. Håll malskivan torr så att den klarar sig från rost.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Kan jag mala våta råvaror?</span></p>\n<p>Kvarnen är gjord för torrmalning. Se till att det du häller i är helt torrt.</p>\n<p><span style=\"font-weight: 700\">Vilken spänning går den på?</span></p>\n<p>Den ansluts till 220 till 240 V och 50 Hz.</p>\n<p><span style=\"font-weight: 700\">Hur länge kan den gå?</span></p>\n<p>Högst 1 timme i sträck. Låt den sedan vila.</p>\n<p><span style=\"font-weight: 700\">Hur finmalt kan jag få det?</span></p>\n<p>Du kan ställa in finheten mellan 30 och 300 mesh.</p>\n<p><span style=\"font-weight: 700\">Hur stor är den?</span></p>\n<p>Den mäter 465 x 255 x 715 mm och väger 21,2 kg.</p>\n<p><span style=\"font-weight: 700\">Passar den för kaffebönor?</span></p>\n<p>Ja, kaffebönor hör till de råvaror den är gjord för.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Kvarnen på sitt stativ framifrån, från sidan och bakifrån, samt en bild med korgar med gryn bredvid.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Håll händer och redskap borta från tratten när motorn går.</li>\n<li>Mal endast torra råvaror.</li>\n<li>Stäng av kvarnen och dra ur kontakten före rengöring.</li>\n</ul>",
+   "seoTitel": "Spannmålskvarn 3000 W elektrisk | Fyndplats",
+   "seoBesk": "Elektrisk spannmålskvarn på 3000 W med tratt i rostfritt stål. Maler säd, bönor och kryddor torrt, med justerbar finhet.",
+   "media": [
+    {
+     "id": "b379ce_ec780877034b4b65beb863adbe1d13a4~mv2.jpg",
+     "altText": "Blå spannmålskvarn med tratt i rostfritt stål på svart stativ"
+    },
+    {
+     "id": "b379ce_d493d68eaf3a49f390ba48d02b475e14~mv2.jpg",
+     "altText": "Spannmålskvarnen på ett bord med korgar med gryn"
+    },
+    {
+     "id": "b379ce_d86d961eb7034e3298ef8ebe21dffb88~mv2.jpg",
+     "altText": "Spannmålskvarnen sedd från sidan med motor och stativ"
+    },
+    {
+     "id": "b379ce_35b006b0708049938694b5a7f3eba3e9~mv2.jpg",
+     "altText": "Spannmålskvarnen framifrån med tratt och malhus"
+    },
+    {
+     "id": "b379ce_c8b610a284114fadb7b0e2fabf899c69~mv2.jpg",
+     "altText": "Spannmålskvarnen snett bakifrån med fläktkåpan synlig"
+    }
+   ],
+   "kat": [
+    "Kök & Husgeråd",
+    "Köksmaskiner & Apparater"
+   ],
+   "sku": "FP-spannmalskvarn-3000w",
+   "variantId": "59ba785a-5f5d-4ab4-9696-3c3ea2c463c5",
+   "textHash": "7be9c65818e7f7d1",
+   "textTecken": 3094
+  },
+  {
+   "kort": "5cbe5635",
+   "pid": "5cbe5635-bb4b-47f7-8e37-d66559076a47",
+   "namn": "Avisoleringsmaskin 370 W för kabel 1,5 till 38 mm",
+   "slug": "avisoleringsmaskin-370w-38mm",
+   "html": "<p>Elektrisk avisoleringsmaskin som drar skrotkabel genom knivarna åt dig. Den klarar kabel med diameter 1,5 till 38 mm, praktiskt när du vill ta vara på kopparen.</p>\n\n<h2>Elva kanaler för olika kablar</h2>\n<p>Maskinen har 11 kanaler och 10 blad. Välj den kanal som passar kabelns diameter och ställ in bladet med rattarna ovanpå.</p>\n\n<h2>Motor som matar fram kabeln</h2>\n<p>Motorn på 370 W ansluts till 220 V och 50 Hz. Motorn matar kabeln genom valsarna åt dig.</p>\n\n<h2>Byggd för verkstaden</h2>\n<p>Ramen är av aluminium och framsidan av genomskinlig akryl, så att du ser hur kabeln går. Röd nödstoppsknapp och skyddskåpa sitter på maskinen.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Kabel 1,5 till 38 mm i diameter</p></li>\n<li><p>11 kanaler och 10 blad</p></li>\n<li><p>Motor på 370 W, 220 V 50 Hz</p></li>\n<li><p>Nödstoppsknapp</p></li>\n<li><p>Genomskinlig front i akryl</p></li>\n<li><p>Bladtjocklek 2,8 mm</p></li>\n<li><p>Vikt 25 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Kabeldiameter:</span> 1,5 till 38 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Kanaler och blad:</span> 11 kanaler, 10 blad</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 370 W</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 220 V, 50 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Bladtjocklek:</span> 2,8 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Aluminium och akryl</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Blå</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 43 x 30 x 36 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 25 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Dra ur kontakten och borsta bort koppar och isoleringsrester från knivar och valsar efter användning. Torka av akrylfronten med en mjuk trasa.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka kabeltjocklekar passar?</span></p>\n<p>Kablar med diameter från 1,5 till 38 mm.</p>\n<p><span style=\"font-weight: 700\">Vilken spänning går den på?</span></p>\n<p>Maskinen går på 220 V och 50 Hz.</p>\n<p><span style=\"font-weight: 700\">Hur många kanaler har den?</span></p>\n<p>Det är 11 kanaler och 10 blad.</p>\n<p><span style=\"font-weight: 700\">Hur ställer jag in bladet?</span></p>\n<p>Med rattarna på ovansidan sänker eller höjer du bladet efter kabelns tjocklek.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>Ungefär 25 kg.</p>\n<p><span style=\"font-weight: 700\">Vad passar den till?</span></p>\n<p>Att ta bort plast och gummi från skrotkabel så att kopparen kan återvinnas.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Maskinen framifrån, bakifrån och från sidan, med kabel i en av kanalerna på en bild.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Håll händer, hår och kläder borta från knivar och valsar när maskinen går.</li>\n<li>Mata endast strömlös kabel genom maskinen.</li>\n<li>Dra ur kontakten före justering och rengöring.</li>\n</ul>",
+   "seoTitel": "Avisoleringsmaskin 370 W 1,5-38 mm | Fyndplats",
+   "seoBesk": "Elektrisk avisoleringsmaskin för skrotkabel 1,5 till 38 mm. 370 W, 11 kanaler, 10 blad och nödstopp. Ta vara på kopparen.",
+   "media": [
+    {
+     "id": "b379ce_f7d59233484943e2b41c070acac88aeb~mv2.jpg",
+     "altText": "Blå elektrisk avisoleringsmaskin med genomskinlig front"
+    },
+    {
+     "id": "b379ce_c292deb65a0840e6b19a27e5aea75252~mv2.jpg",
+     "altText": "Avisoleringsmaskinen i bruk med en kabel i en av kanalerna"
+    },
+    {
+     "id": "b379ce_86b253df65b6446196d5162853aa4c3a~mv2.jpg",
+     "altText": "Maskinen snett framifrån med nödstopp och lösa tillbehör framför"
+    },
+    {
+     "id": "b379ce_a1d7157f6f7740a9959e35c19772a2cb~mv2.jpg",
+     "altText": "Maskinen rakt framifrån med valsar och varningsskylt"
+    },
+    {
+     "id": "b379ce_9fa285073c86429997d2acde19d6c065~mv2.jpg",
+     "altText": "Maskinen bakifrån med motor och växellåda"
+    },
+    {
+     "id": "b379ce_b31f79721da749138099d5225c798387~mv2.jpg",
+     "altText": "Maskinen från kortsidan med motorn överst"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Verkstadsmaskiner"
+   ],
+   "sku": "FP-avisoleringsmaskin-370w-38mm",
+   "variantId": "91925b91-ee38-4277-84f6-9ccef646229d",
+   "textHash": "c652a233ef537426",
+   "textTecken": 2981
+  },
+  {
+   "kort": "277cb1bf",
+   "pid": "277cb1bf-2417-4018-ada0-b0296ec0f302",
+   "namn": "Avisoleringsmaskin i gjutjärn med handvev 40 mm",
+   "slug": "avisoleringsmaskin-gjutjarn-40mm",
+   "html": "<p>Avisoleringsmaskin i gjutjärn för kabel med 1,5 till 40 mm diameter. Kör den med motorn eller veva för hand vid strömavbrott.</p>\n\n<h2>Motordrift eller handvev</h2>\n<p>Motorn på 370 W drar kabeln genom maskinen i ungefär 27 meter per minut. Den medföljande veven gör att du kan köra den manuellt.</p>\n\n<h2>Elva spår för olika grovlek</h2>\n<p>Maskinen har 11 avisoleringskanaler och 10 blad. Du väljer spår efter kabelns diameter och justerar bladet så att det går genom isoleringen.</p>\n\n<h2>Stadig stomme</h2>\n<p>Stommen är av gjutjärn. Maskinen mäter 620 x 280 x 380 mm och levereras färdigmonterad.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Kabel 1,5 till 40 mm i diameter</p></li>\n<li><p>370 W, 220 till 240 V 50 Hz</p></li>\n<li><p>Elektrisk drift eller handvev</p></li>\n<li><p>11 kanaler och 10 blad</p></li>\n<li><p>Stomme av gjutjärn</p></li>\n<li><p>Cirka 27 m per minut</p></li>\n<li><p>Färdigmonterad vid leverans</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Kabeldiameter:</span> 1,5 till 40 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Kanaler och blad:</span> 11 kanaler, 10 blad</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 370 W</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 220 till 240 V, 50 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Matningshastighet:</span> 26,8 m/min</p></li>\n<li><p><span style=\"font-weight: 700\">Drift:</span> Motor eller handvev</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Gjutjärn</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 620 x 280 x 380 mm</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Dra ur kontakten och borsta rent spår och blad från kopparflis och isolering. Håll gjutjärnet torrt och olja rörliga delar ibland.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Kan jag köra den för hand?</span></p>\n<p>Ja, sätt på den medföljande veven och veva kabeln genom maskinen.</p>\n<p><span style=\"font-weight: 700\">Vilka kablar klarar den?</span></p>\n<p>Kablar från 1,5 till 40 mm i diameter.</p>\n<p><span style=\"font-weight: 700\">Vilken spänning går den på?</span></p>\n<p>220 till 240 V och 50 Hz.</p>\n<p><span style=\"font-weight: 700\">Hur snabbt matar den?</span></p>\n<p>Ungefär 26,8 meter per minut med motorn.</p>\n<p><span style=\"font-weight: 700\">Kommer den monterad?</span></p>\n<p>Den levereras färdigmonterad.</p>\n<p><span style=\"font-weight: 700\">Var ska den stå?</span></p>\n<p>På ett stadigt och plant underlag.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Maskinen från flera vinklar, i bruk med en tunn kabel samt med vev, handskar, insexnyckel och manual.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Håll händer, hår och kläder borta från blad och valsar.</li>\n<li>Mata endast strömlös kabel genom maskinen.</li>\n<li>Dra ur kontakten före justering och rengöring.</li>\n</ul>",
+   "seoTitel": "Avisoleringsmaskin med handvev 40 mm | Fyndplats",
+   "seoBesk": "Avisoleringsmaskin i gjutjärn för kabel 1,5 till 40 mm. 370 W motor eller handvev, 11 kanaler och 10 blad.",
+   "media": [
+    {
+     "id": "b379ce_0e9d17e5d9064b6090505d76927803de~mv2.jpg",
+     "altText": "Vit och orange avisoleringsmaskin med vev, handskar och manual"
+    },
+    {
+     "id": "b379ce_4f2bfcfab464477ba31fe3d80b24c5d3~mv2.jpg",
+     "altText": "Avisoleringsmaskinen på en bänk med en gul kabel i ett spår"
+    },
+    {
+     "id": "b379ce_0eb4ddf7b4bc41418f00b1160920db59~mv2.jpg",
+     "altText": "Maskinen snett framifrån med handratten till höger"
+    },
+    {
+     "id": "b379ce_5bdf5200ec9440569bfbeea1aa263599~mv2.jpg",
+     "altText": "Maskinen rakt framifrån med raden av kabelspår"
+    },
+    {
+     "id": "b379ce_1ba958e581614d758cadde8027212138~mv2.jpg",
+     "altText": "Maskinen snett från sidan med motorn bakom"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Verkstadsmaskiner"
+   ],
+   "sku": "FP-avisoleringsmaskin-gjutjarn-40mm",
+   "variantId": "f00bc440-ba5b-4a24-bb77-cb4080770169",
+   "textHash": "e508db5df43b4c83",
+   "textTecken": 2861
+  },
+  {
+   "kort": "48f7b8b2",
+   "pid": "48f7b8b2-3b4c-4dbf-99a4-651cb10f9bf2",
+   "namn": "Grindöppnare för skjutgrind 1800 kg",
+   "slug": "grindoppnare-skjutgrind-1800kg",
+   "html": "<p>Grindöppnare för skjutgrindar upp till 1800 kg. Du öppnar med fjärrkontroll, knappsats eller telefonen, och kuggstänger för 8 meter följer med.</p>\n\n<h2>Flera sätt att öppna</h2>\n<p>Fyra fjärrkontroller med upp till 30 meters räckvidd och en trådlös knappsats följer med. Via Wi-Fi och app kan du även styra grinden från mobilen.</p>\n\n<h2>Komplett sats</h2>\n<p>I kartongen ligger 16 kuggstänger på 0,5 meter, fotoceller, monteringsplatta, expanderbult, fästen och skruv. Manuella nycklar finns för att frikoppla vid strömavbrott.</p>\n\n<h2>Motor och fart</h2>\n<p>Motorn på 750 W (1 hk) med kopparlindning rör grinden 12 meter per minut. Kåpan är av ABS-plast och bottnen av galvaniserad plåt.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Grindvikt upp till 1800 kg</p></li>\n<li><p>Kuggstänger för 8 m</p></li>\n<li><p>4 fjärrkontroller och knappsats</p></li>\n<li><p>Styrning via Wi-Fi och app</p></li>\n<li><p>Motor på 750 W, 220 V</p></li>\n<li><p>12 meter per minut</p></li>\n<li><p>Nycklar för manuell frikoppling</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Största grindvikt:</span> 1800 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Största grindlängd:</span> 12 m</p></li>\n<li><p><span style=\"font-weight: 700\">Kuggstänger:</span> 8 m</p></li>\n<li><p><span style=\"font-weight: 700\">Motor:</span> 750 W (1 hk)</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 220 V</p></li>\n<li><p><span style=\"font-weight: 700\">Hastighet:</span> 12 m/min</p></li>\n<li><p><span style=\"font-weight: 700\">Fjärrens räckvidd:</span> 30 m</p></li>\n<li><p><span style=\"font-weight: 700\">Driftcykel:</span> S2, 20 minuter</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Håll kuggstängerna fria från grus, is och löv. Kontrollera då och då att skruvar och fästen sitter hårt och att fotocellerna är rena.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur tung grind klarar den?</span></p>\n<p>Skjutgrindar upp till 1800 kg.</p>\n<p><span style=\"font-weight: 700\">Kan jag öppna med mobilen?</span></p>\n<p>Ja, med appen när enheten är ansluten via Wi-Fi.</p>\n<p><span style=\"font-weight: 700\">Vad händer vid strömavbrott?</span></p>\n<p>Med de medföljande nycklarna frikopplar du motorn och skjuter grinden för hand.</p>\n<p><span style=\"font-weight: 700\">Hur långa kuggstänger följer med?</span></p>\n<p>16 delar på 0,5 meter, alltså 8 meter.</p>\n<p><span style=\"font-weight: 700\">Vilken spänning går den på?</span></p>\n<p>220 V. Låt en behörig elektriker göra anslutningen.</p>\n<p><span style=\"font-weight: 700\">Hur länge kan motorn arbeta?</span></p>\n<p>Driftcykeln är S2 med 20 minuter.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Motorenheten från flera håll, kuggstänger och alla tillbehör i satsen.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Elanslutningen ska göras av en behörig elektriker.</li>\n<li>Håll barn och djur på avstånd från grinden när den rör sig.</li>\n<li>Montera fotocellerna och prova dem innan grinden tas i bruk.</li>\n</ul>",
+   "seoTitel": "Grindöppnare skjutgrind 1800 kg | Fyndplats",
+   "seoBesk": "Grindöppnare för skjutgrind upp till 1800 kg med 8 m kuggstång, 4 fjärrkontroller, knappsats och appstyrning via Wi-Fi.",
+   "media": [
+    {
+     "id": "b379ce_2332ff7969b44459aa8ff326ea247e57~mv2.jpg",
+     "altText": "Grå grindmotor med kuggstänger och tillbehör bredvid"
+    },
+    {
+     "id": "b379ce_53e5c12df4084489ba8b6797f455e6fe~mv2.jpg",
+     "altText": "Monteringsplatta, kuggstänger, fotoceller, knappsats och fjärrkontroller"
+    },
+    {
+     "id": "b379ce_2799c782133c44fdace361ac13e33096~mv2.jpg",
+     "altText": "Motorenheten bakifrån med kugghjul och kuggstång"
+    },
+    {
+     "id": "b379ce_ec04b13feae04ed3974c629a929aa57d~mv2.jpg",
+     "altText": "Grindmotorn med gul varningsdekal och nyckellås"
+    },
+    {
+     "id": "b379ce_4fe3b1646cbf42e8af4f139551dcef49~mv2.jpg",
+     "altText": "Motorenheten rakt bakifrån med kuggstången monterad"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Staket & grindar"
+   ],
+   "sku": "FP-grindoppnare-skjutgrind-1800kg",
+   "variantId": "50fac2b4-c2c2-4ccd-8bd4-d09eb236ca8e",
+   "textHash": "042808473183c3c2",
+   "textTecken": 2990
+  },
+  {
+   "kort": "1dd088e1",
+   "pid": "1dd088e1-0ce0-4f03-9f39-406911d7eb0a",
+   "namn": "Sockervaddsmaskin 1000 W med kupa, blå",
+   "slug": "sockervaddsmaskin-1000w-kupa",
+   "html": "<p>Sockervaddsmaskin med stor skål i rostfritt stål och genomskinlig kupa. Slå på, låt den värmas i några minuter och snurra sockervadd till kalaset eller marknadsståndet.</p>\n\n<h2>Så gör du sockervadd</h2>\n<p>Starta maskinen, häll socker i huvudet och förvärm i 2 till 3 minuter. Snurra sedan vadden runt en pinne. Strösocker och hårda karameller går bra.</p>\n\n<h2>Kupan håller sockret kvar</h2>\n<p>Den genomskinliga kupan av akryl fångar flygande socker och skyddar mot damm. Du ser hela tiden vad som händer i skålen.</p>\n\n<h2>Kraft och storlek</h2>\n<p>Värmeeffekten är 1000 W och huvudet roterar med 3500 varv per minut. Maskinen väger 4,83 kg och mäter 380 x 380 x 338 mm.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Värmeeffekt 1000 W</p></li>\n<li><p>220 till 240 V, 50 Hz</p></li>\n<li><p>Förvärmning 2 till 3 minuter</p></li>\n<li><p>3500 varv per minut</p></li>\n<li><p>Skål i rostfritt stål</p></li>\n<li><p>Kupa av akryl</p></li>\n<li><p>Sockerskopa följer med</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 1000 W</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 220 till 240 V, 50 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Varvtal:</span> 3500 varv/min</p></li>\n<li><p><span style=\"font-weight: 700\">Förvärmning:</span> 2 till 3 minuter</p></li>\n<li><p><span style=\"font-weight: 700\">Mått maskin:</span> 380 x 380 x 338 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Mått kupa:</span> 395 x 395 x 330 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Körtid:</span> Högst 1 timme i sträck</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 4,83 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Blå</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Låt maskinen svalna och dra ur kontakten. Torka ur skålen och rengör kupan med en fuktig mjuk trasa. Låt allt torka före nästa gång.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilket socker kan jag använda?</span></p>\n<p>Strösocker och hårda karameller fungerar.</p>\n<p><span style=\"font-weight: 700\">Hur länge ska den förvärmas?</span></p>\n<p>Ungefär 2 till 3 minuter.</p>\n<p><span style=\"font-weight: 700\">Hur länge kan den gå?</span></p>\n<p>Högst 1 timme i sträck.</p>\n<p><span style=\"font-weight: 700\">Vilken spänning går den på?</span></p>\n<p>220 till 240 V och 50 Hz.</p>\n<p><span style=\"font-weight: 700\">Följer en skopa med?</span></p>\n<p>Ja, en sockerskopa medföljer.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>4,83 kg, och kupan väger 0,75 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Maskinen med kupan på, i bruk med en sockervadd vid ett tivoli, samt skålen och sockerhuvudet uppifrån.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Sockerhuvudet blir mycket hett, håll händerna borta.</li>\n<li>Låt en vuxen sköta maskinen och håll barn på avstånd.</li>\n<li>Dra ur kontakten före rengöring.</li>\n</ul>",
+   "seoTitel": "Sockervaddsmaskin 1000 W med kupa | Fyndplats",
+   "seoBesk": "Sockervaddsmaskin på 1000 W med skål i rostfritt stål och genomskinlig kupa. Förvärms på 2 till 3 minuter. Sockerskopa medföljer.",
+   "media": [
+    {
+     "id": "b379ce_90d198b7c9384d6481cb4df50d7e226e~mv2.jpg",
+     "altText": "Blå sockervaddsmaskin med rostfri skål och genomskinlig kupa"
+    },
+    {
+     "id": "b379ce_56f0e6716ffa488a9782a1bfbbeca984~mv2.jpg",
+     "altText": "Sockervadd snurras på en pinne i maskinen vid ett tivoli"
+    },
+    {
+     "id": "b379ce_1b8d4ab4f805406190c70168c2c9685f~mv2.jpg",
+     "altText": "Sockervaddsmaskinen med verktyg liggande framför"
+    },
+    {
+     "id": "b379ce_ad5a82df3cb347dc850bc2ba6483b208~mv2.jpg",
+     "altText": "Maskinen snett från sidan med mätare och vred"
+    },
+    {
+     "id": "b379ce_484f4927536441ff86d2d996fe95b074~mv2.jpg",
+     "altText": "Öppen skål med sockerhuvudet i mitten sett snett uppifrån"
+    }
+   ],
+   "kat": [
+    "Kök & Husgeråd",
+    "Köksmaskiner & Apparater"
+   ],
+   "sku": "FP-sockervaddsmaskin-1000w",
+   "variantId": "7e4d4050-68f9-4bc7-80ef-253f374c90f4",
+   "textHash": "b8a38b2f129d2566",
+   "textTecken": 2911
+  },
+  {
+   "kort": "97fe014d",
+   "pid": "97fe014d-c14d-4e95-9dd1-f3294dc151f9",
+   "namn": "Hydraulisk rörpress för PEX U16 till U32 i väska",
+   "slug": "rorpress-pex-vaska",
+   "html": "<p>Hydraulisk rörpress för PEX och aluminium-plaströr, med fyra utbytbara backar i U16, U20, U25 och U32. Allt ligger i en bärväska.</p>\n\n<h2>Fyra backar i väskan</h2>\n<p>Byt back efter rörets dimension: U16, U20, U25 eller U32. Det täcker vanliga storlekar vid VVS-reparationer och nyinstallationer.</p>\n\n<h2>Hydraulik tar tungjobbet</h2>\n<p>Pumpa med handtagen så bygger verktyget upp trycket. Dra åt avlastningsventilen för att trycka och lossa den för att släppa.</p>\n\n<h2>Når i trånga lägen</h2>\n<p>Huvudet vrids 360 grader och kroppen är smal, vilket hjälper när röret sitter nära en vägg. Handtagen har halksäkra gummigrepp.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Backar U16, U20, U25 och U32</p></li>\n<li><p>För PEX och aluminium-plaströr</p></li>\n<li><p>Hydraulisk handpress</p></li>\n<li><p>Huvud som vrids 360 grader</p></li>\n<li><p>Avlastningsventil</p></li>\n<li><p>Halksäkra gummigrepp</p></li>\n<li><p>Bärväska medföljer</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Backar:</span> U16, U20, U25, U32</p></li>\n<li><p><span style=\"font-weight: 700\">Antal backar:</span> 4 st</p></li>\n<li><p><span style=\"font-weight: 700\">Rörtyp:</span> PEX och aluminium-plast</p></li>\n<li><p><span style=\"font-weight: 700\">Väskans mått:</span> 440 x 90 x 190 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 5 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av verktyget och backarna efter användning och förvara dem i väskan. Håll kolven ren och kontrollera att den går tillbaka ordentligt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka rör passar den?</span></p>\n<p>PEX och aluminium-plaströr i de dimensioner som backarna har.</p>\n<p><span style=\"font-weight: 700\">Vilka backar följer med?</span></p>\n<p>U16, U20, U25 och U32.</p>\n<p><span style=\"font-weight: 700\">Fungerar den på kopparrör?</span></p>\n<p>Den är gjord för PEX och aluminium-plaströr.</p>\n<p><span style=\"font-weight: 700\">Drivs den med el?</span></p>\n<p>Den är en handdriven hydraulpress.</p>\n<p><span style=\"font-weight: 700\">Kommer den åt i trånga utrymmen?</span></p>\n<p>Huvudet går att vrida 360 grader så att du kan vinkla in det.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>Ungefär 5 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Verktyget från flera håll, i bruk på rör, samt väskan och de fyra backarna.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Kontrollera att backen matchar rörets dimension före pressning.</li>\n<li>Håll fingrarna borta från backarna när du pumpar.</li>\n<li>Provtryck anslutningarna innan de byggs in.</li>\n</ul>",
+   "seoTitel": "Rörpress PEX U16 till U32 med väska | Fyndplats",
+   "seoBesk": "Hydraulisk rörpress för PEX och aluminium-plaströr med backar U16, U20, U25 och U32, vridbart huvud och bärväska.",
+   "media": [
+    {
+     "id": "b379ce_789efd1083c445ec99563ce3c0e3b66c~mv2.jpg",
+     "altText": "Hydraulisk rörpress med orange handtag som pressar ett vitt rör"
+    },
+    {
+     "id": "b379ce_f9267fac845b45469bdb9315d2f2f459~mv2.jpg",
+     "altText": "Handskklädda händer pressar en rörkoppling på väggen"
+    },
+    {
+     "id": "b379ce_0614ae2f3f744bf88d9c6a3e993cdcb6~mv2.jpg",
+     "altText": "Rörpressen med bärväska och fyra pressbackar"
+    },
+    {
+     "id": "b379ce_88b94b7e6c8a4fc29e5b0b64c6f77dba~mv2.jpg",
+     "altText": "Rörpressen med öppna handtag sedd snett uppifrån"
+    },
+    {
+     "id": "b379ce_5fa3c293a93748be882734a30fb21ea9~mv2.jpg",
+     "altText": "Rörpressen med tomt presshuvud och svarta grepp"
+    },
+    {
+     "id": "b379ce_f88d6afaf5ae4dcca6e96f3278d8dc7e~mv2.jpg",
+     "altText": "Rörpressen från sidan med ventilen vid huvudet"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "VVS & vatten"
+   ],
+   "sku": "FP-rorpress-pex-vaska",
+   "variantId": "f69eb612-eb63-4826-a493-c7fa811b0af7",
+   "textHash": "5af43ded10168241",
+   "textTecken": 2624
+  },
+  {
+   "kort": "d7f770c3",
+   "pid": "d7f770c3-22b8-4f0e-af36-026eb3941129",
+   "namn": "Elektrisk kebabkniv 80 W med två blad",
+   "slug": "kebabkniv-elektrisk-80w",
+   "html": "<p>Elektrisk kebabkniv på 80 W som skär tunna, jämna skivor direkt från grillspettet. Både slätt och tandat blad följer med.</p>\n\n<h2>Två blad för olika kött</h2>\n<p>Använd det släta eller det tandade bladet efter köttets konsistens. Bytet görs med den medföljande insexnyckeln.</p>\n\n<h2>Ställ in tjockleken</h2>\n<p>Med vredet upptill väljer du skivtjocklek från 0 till 8 mm. Bladet mäter 100 mm och är av 5Cr15MoV rostfritt stål.</p>\n\n<h2>Lätt i handen</h2>\n<p>Kniven väger 1,5 kg och har ett halksäkert pistolgrepp. Bladskyddet i rostfritt stål har en vågig yta.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Motor på 80 W</p></li>\n<li><p>Blad på 100 mm</p></li>\n<li><p>Slätt och tandat blad</p></li>\n<li><p>Tjocklek 0 till 8 mm</p></li>\n<li><p>Vikt 1,5 kg</p></li>\n<li><p>Halksäkert pistolgrepp</p></li>\n<li><p>Brynsten medföljer</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 80 W</p></li>\n<li><p><span style=\"font-weight: 700\">Bladdiameter:</span> 100 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Bladmaterial:</span> 5Cr15MoV rostfritt stål</p></li>\n<li><p><span style=\"font-weight: 700\">Skivtjocklek:</span> 0 till 8 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 190 x 130 x 190 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 1,5 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Dra ur kontakten, ta loss bladet och bladskyddet och diska delarna som rör maten. Torka noga. Håll motorhuset borta från vatten och slipa bladet med brynstenen.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka blad får jag?</span></p>\n<p>Ett slätt och ett tandat blad.</p>\n<p><span style=\"font-weight: 700\">Hur tunt kan jag skära?</span></p>\n<p>Tjockleken kan ställas från 0 till 8 mm.</p>\n<p><span style=\"font-weight: 700\">Hur byter jag blad?</span></p>\n<p>Lossa det med den medföljande insexnyckeln och sätt dit det andra.</p>\n<p><span style=\"font-weight: 700\">Får jag något att slipa med?</span></p>\n<p>En brynsten följer med.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>1,5 kg.</p>\n<p><span style=\"font-weight: 700\">Kan delarna rengöras?</span></p>\n<p>Ja, bladet och delarna som rör maten tas loss för rengöring.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Kniven från båda sidor, vid en kebabgrill samt med extrablad, rem, insexnyckel och brynsten.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Bladet är mycket vasst, hantera det försiktigt.</li>\n<li>Dra ur kontakten före bladbyte och rengöring.</li>\n<li>Håll motorhuset torrt.</li>\n</ul>",
+   "seoTitel": "Elektrisk kebabkniv 80 W | Fyndplats",
+   "seoBesk": "Elektrisk kebabkniv på 80 W med slätt och tandat blad, skivtjocklek 0 till 8 mm och brynsten. För kebab och gyros.",
+   "media": [
+    {
+     "id": "b379ce_934776e685ce45638181ab68f5aed6cb~mv2.jpg",
+     "altText": "Elektrisk kebabkniv med svart pistolgrepp och rostfritt bladskydd"
+    },
+    {
+     "id": "b379ce_700bc47cc8114828b95069a53a85359f~mv2.jpg",
+     "altText": "Kebabkniven på en skärbräda framför en kebabgrill"
+    },
+    {
+     "id": "b379ce_2e45293389e14ad09665e45cea468780~mv2.jpg",
+     "altText": "Kebabkniven med extrablad, rem, insexnyckel och brynsten"
+    },
+    {
+     "id": "b379ce_2bb676997d8945e6b93475d3606049d4~mv2.jpg",
+     "altText": "Kniven sedd från framsidan med vredet på bladskyddet"
+    },
+    {
+     "id": "b379ce_ff90b41120ce4334ac8e98f60281540f~mv2.jpg",
+     "altText": "Kniven från sidan med märkskylt på motorhuset"
+    },
+    {
+     "id": "b379ce_3f8fdbe922fb4dfab9a528581cc45ee7~mv2.jpg",
+     "altText": "Kniven snett bakifrån med sladden nedtill"
+    }
+   ],
+   "kat": [
+    "Företag & Proffs",
+    "Storkök & restaurang"
+   ],
+   "sku": "FP-kebabkniv-elektrisk-80w",
+   "variantId": "f4b1de7a-e1c7-4013-ac9c-71d817ffea36",
+   "textHash": "6c37682af4251550",
+   "textTecken": 2563
+  },
+  {
+   "kort": "a227f3d4",
+   "pid": "a227f3d4-5ed7-46fd-a548-64b486560c6c",
+   "namn": "Väggblandare för storkök med lång svängpip, krom",
+   "slug": "vaggblandare-storkok-lang-pip",
+   "html": "<p>Väggmonterad blandare för storkök med lång svängbar pip på 304,8 mm och skilda vred för varmt och kallt vatten.</p>\n\n<h2>Frigör bänkytan</h2>\n<p>Blandaren sitter på väggen ovanför diskhon. Pipen vrids 360 grader, så att du kan nå båda hoarna eller fälla undan den när stora kärl ska diskas.</p>\n\n<h2>Inloppen sätter passformen</h2>\n<p>Centrumavståndet mellan inloppen är 203,2 mm och kan justeras mellan 202 och 212 mm. Mät på din diskbänk eller vägg före köp.</p>\n\n<h2>Mässing och keramik</h2>\n<p>Kroppen är av mässing med förkromad yta. Keramiska patroner styr vattnet och vreden är märkta med rött och blått.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Pip 304,8 mm, vrids 360 grader</p></li>\n<li><p>Inloppsavstånd 202 till 212 mm</p></li>\n<li><p>Kropp av mässing</p></li>\n<li><p>Förkromad yta</p></li>\n<li><p>Keramiska patroner</p></li>\n<li><p>Vred märkta rött och blått</p></li>\n<li><p>Monteringsdelar medföljer</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Montering:</span> På vägg</p></li>\n<li><p><span style=\"font-weight: 700\">Piplängd:</span> 304,8 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Inloppsavstånd:</span> 203,2 mm, justerbart 202 till 212 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Mässing, förkromad</p></li>\n<li><p><span style=\"font-weight: 700\">Ventil:</span> Keramiska patroner</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 235 x 315 x 230 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 1,19 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av kromytan med en mjuk fuktig trasa. Undvik slipande rengöringsmedel. Skruva av strålsamlaren ibland och skölj bort kalk.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilket avstånd ska det vara mellan inloppen?</span></p>\n<p>203,2 mm, med justering mellan 202 och 212 mm.</p>\n<p><span style=\"font-weight: 700\">Hur lång är pipen?</span></p>\n<p>304,8 mm.</p>\n<p><span style=\"font-weight: 700\">Kan pipen svängas?</span></p>\n<p>Ja, den vrids 360 grader.</p>\n<p><span style=\"font-weight: 700\">Får jag monteringsdelar?</span></p>\n<p>Ja, tillbehören för installationen följer med.</p>\n<p><span style=\"font-weight: 700\">Har den ett eller två vred?</span></p>\n<p>Två, ett för varmt och ett för kallt.</p>\n<p><span style=\"font-weight: 700\">Vilket material är den gjord av?</span></p>\n<p>Mässing med förkromad yta.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Blandaren från flera vinklar och tillsammans med sina anslutningsdelar.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Stäng av vattnet före installation.</li>\n<li>Kontrollera inloppens mått och gänga före köp.</li>\n<li>Spola igenom ledningarna innan du ansluter blandaren.</li>\n</ul>",
+   "seoTitel": "Väggblandare för storkök, lång pip | Fyndplats",
+   "seoBesk": "Väggmonterad blandare för storkök med svängbar pip på 304,8 mm, mässingskropp och keramiska patroner. Inlopp 202 till 212 mm.",
+   "media": [
+    {
+     "id": "b379ce_45a1fbf2a89849caa89b1cc547d7963c~mv2.jpg",
+     "altText": "Förkromad väggblandare med lång svängpip och två vred"
+    },
+    {
+     "id": "b379ce_36e93eb6f1524a938a5e711b3cb721c5~mv2.jpg",
+     "altText": "Väggblandaren med anslutningsnipplar och muttrar"
+    },
+    {
+     "id": "b379ce_2c161bda0e494eadb5e3fd0e6ed81994~mv2.jpg",
+     "altText": "Blandaren sedd bakifrån med de två inloppen"
+    },
+    {
+     "id": "b379ce_d1e6a82b7eaa427d8f5623f07e04346d~mv2.jpg",
+     "altText": "Blandaren snett framifrån med röd och blå markering"
+    },
+    {
+     "id": "b379ce_ca87499c1f124310a25b00383d260870~mv2.jpg",
+     "altText": "Blandaren med pipen vriden åt höger"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "VVS & vatten"
+   ],
+   "sku": "FP-vaggblandare-storkok",
+   "variantId": "5046f33f-b300-4d38-9bd5-2a2d1d2ad133",
+   "textHash": "8a8bda4783c62e4e",
+   "textTecken": 2724
+  }
+ ]
+}

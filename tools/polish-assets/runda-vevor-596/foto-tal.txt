@@ -1,0 +1,6 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+b54272e0 220 märkskylten på foto 4: AC220-240V
+b54272e0 240 märkskylten på foto 4: AC220-240V
+48f7b8b2 16 foto 2 och 3: 16 kuggstänger
+48f7b8b2 0,5 foto 2: 0,5 m per kuggstång
