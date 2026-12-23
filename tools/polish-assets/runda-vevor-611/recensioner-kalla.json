@@ -1,0 +1,105 @@
+{
+  "8c7ef601": {
+    "productId": "8c7ef601-2422-4e15-991c-dcff3b214d98",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "99619037": {
+    "productId": "99619037-2f3f-456c-8a7c-d455739c141c",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "773f45f3": {
+    "productId": "773f45f3-cfce-4515-b33b-4321055d0612",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-17uzksr",
+        "betyg": 5,
+        "datum": "2026-08-23",
+        "foton": 0,
+        "text": "Ich brauchte eine Bar für den Garten. Wenig Platz und sollte gut zu verstauen sein. Diese Theke ist perfekt und von guter Qualität."
+      }
+    ]
+  },
+  "093e4658": {
+    "productId": "093e4658-3bf8-447d-8c09-a1f7cefbc500",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-p3qw2s",
+        "betyg": 4,
+        "datum": "2026-02-17",
+        "foton": 0,
+        "text": "Work great after you take the strap out and wrap it the right way. No wonder some people say they come loose. If your come loose look at picture 5 on front page. Take it apart and redo it and it won’t come loose. I guess the person who wrapped mine missed wrapping class."
+      }
+    ]
+  },
+  "01755211": {
+    "productId": "01755211-95e0-4200-b001-85d9e59d1db9",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-ce3iga",
+        "betyg": 5,
+        "datum": "2024-09-06",
+        "foton": 0,
+        "text": "Happy with this purchase, good quality, easy to assemble, perfect for outdoor usage. Didn’t install the tap yet, but trust to be practical and good quality as well"
+      },
+      {
+        "id": "gen-wgmuic",
+        "betyg": 3,
+        "datum": "2026-12-14",
+        "foton": 0,
+        "text": "Zlew trochę krzywy i woda się zbiera ale tak to ok. Kran cały zardzewiał mimo warunków suchych w garażu."
+      }
+    ]
+  },
+  "68f83b40": {
+    "productId": "68f83b40-8ff8-4a20-89e6-a6af84f214d9",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "acb47dda": {
+    "productId": "acb47dda-3061-4c72-a6da-c89355f40a08",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "add52ca7": {
+    "productId": "add52ca7-6bb5-42b4-8bf5-c47feb236387",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
