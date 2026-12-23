@@ -1,0 +1,16 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+82da8751 2 två uppsättningar enligt namnet
+82da8751 4 fyra yttre ramar
+82da8751 8 åtta inre hörn
+b5848325 2 stora klossen är märkt 1x2x3
+b5848325 3 stora klossen är märkt 1x2x3
+2374d29e 6,1 20 fot = 6,1 m
+35a62866 12,7 0,5 tum = 12,7 mm
+35a62866 15,24 15240 mm = 15,24 m
+35a62866 61 610 mm = 61 cm
+9e76fb93 48 482,6 mm = 48 cm
+9e76fb93 15 2 rullar x 15 m
+7caa3463 2 2 st
+2ef884aa 91 91,4 cm
+2ef884aa 213 213,4 cm
