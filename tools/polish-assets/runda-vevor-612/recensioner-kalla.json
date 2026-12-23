@@ -1,0 +1,82 @@
+{
+  "745154f2": {
+    "productId": "745154f2-1558-4e63-a741-eb040eb03596",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "c14d27a0": {
+    "productId": "c14d27a0-0deb-41a8-88cc-842684a5d539",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "c08f2c9d": {
+    "productId": "c08f2c9d-b5aa-40b8-a874-7b9f84ef3905",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "a6313c7e": {
+    "productId": "a6313c7e-807a-4174-ba57-c0915a571ce4",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "a7c214d4": {
+    "productId": "a7c214d4-d78e-45b1-b72f-bb0a8e05d49d",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1oepkr2",
+        "betyg": 4,
+        "datum": "2026-10-16",
+        "foton": 2,
+        "text": "das Fenster wurde in einen Verkaufspavillon eingebaut und erfüllte alles, was angegeben war und benötigt wurde"
+      }
+    ]
+  },
+  "a360673e": {
+    "productId": "a360673e-e7eb-43f9-93b7-500099215cbd",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "37552605": {
+    "productId": "37552605-c603-4183-ac47-a10533977de1",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "64f928ff": {
+    "productId": "64f928ff-fbf8-4878-8237-dc58620618a3",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
