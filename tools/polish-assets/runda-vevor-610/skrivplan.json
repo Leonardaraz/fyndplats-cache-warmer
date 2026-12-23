@@ -1,0 +1,298 @@
+{
+ "runda": "runda-vevor-610",
+ "produkter": [
+  {
+   "kort": "2f19845e",
+   "pid": "2f19845e-35a8-42c4-98fd-e87a932fe58c",
+   "namn": "Glassmaskin med kompressor 1,9 liter, 180 W och LCD-skärm",
+   "slug": "glassmaskin-med-kompressor-lcd",
+   "html": "<p>Glassmaskin med egen kompressor och 1,9 liters kapacitet. Skålen kyls medan maskinen går, så du kan göra glass direkt.</p>\n\n<h2>Kompressorn sköter kylan</h2>\n<p>Kompressorn på 180 W kyler under körningen. Skålen går direkt i bruk, så glassen kan börja samma stund.</p>\n\n<h2>Tre lägen</h2>\n<p>Glassläget går i 60 minuter, kylläget i 30 minuter och blandläget i 10 minuter.</p>\n\n<h2>Skärm och knappar</h2>\n<p>LCD-skärmen visar tiden och valt läge. Du styr med knapparna på ovansidan.</p>\n\n<h2>Till en hel familj</h2>\n<p>En sats räcker till ungefär 15 kulor. Recept följer med maskinen.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Kompressor på 180 W</p></li>\n<li><p>Kapacitet 1,9 liter</p></li>\n<li><p>Lägen för glass, kylning och blandning</p></li>\n<li><p>LCD-skärm</p></li>\n<li><p>Ungefär 15 kulor per sats</p></li>\n<li><p>Ljudnivå högst 60 dB</p></li>\n<li><p>Fraktvikt 11,2 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Kapacitet:</span> 1,9 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 180 W</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 220 till 240 V, 50 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Ljudnivå:</span> Högst 60 dB</p></li>\n<li><p><span style=\"font-weight: 700\">Köldmedium:</span> R600a, 30 g</p></li>\n<li><p><span style=\"font-weight: 700\">Utsida:</span> Rostfritt stål SUS430</p></li>\n<li><p><span style=\"font-weight: 700\">Skål:</span> Aluminium</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 11,2 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Dra ur kontakten, diska skål och omrörare för hand och torka av höljet med en fuktig trasa.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Ska skålen kylas före start?</span></p>\n<p>Kompressorn kyler medan maskinen går, så du kan börja direkt.</p>\n<p><span style=\"font-weight: 700\">Hur mycket glass blir det?</span></p>\n<p>Ungefär 15 kulor per sats.</p>\n<p><span style=\"font-weight: 700\">Vilka lägen finns?</span></p>\n<p>Glass i 60 minuter, kylning i 30 minuter och blandning i 10 minuter.</p>\n<p><span style=\"font-weight: 700\">Varför skrapar det när skålen är tom?</span></p>\n<p>Starta om maskinen när ingredienserna ligger i och se till att omröraren sitter ihop.</p>\n<p><span style=\"font-weight: 700\">Vilken spänning är den för?</span></p>\n<p>220 till 240 V vid 50 Hz.</p>\n<p><span style=\"font-weight: 700\">Vad väger paketet?</span></p>\n<p>Fraktvikten är 11,2 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Maskinen från flera håll, med lock och skärm, och tillsammans med glassportioner.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Håll ventilationsgallren fria så att kompressorn får luft.</li>\n<li>Köldmediet R600a är brandfarligt. Skydda kylkretsen mot stötar och vassa föremål.</li>\n</ul>",
+   "seoTitel": "Glassmaskin med kompressor 1,9 liter | Fyndplats",
+   "seoBesk": "Glassmaskin med kompressor för 1,9 liter. Tre lägen, LCD-skärm, ungefär 15 kulor per sats och kylning medan den går.",
+   "media": [
+    {
+     "id": "b379ce_26fd65cf2531423398865b2bc6bcb27a~mv2.jpg",
+     "altText": "Rostfri glassmaskin med runt genomskinligt lock och skärm"
+    },
+    {
+     "id": "b379ce_7ebce7c648dc41a8a069f25b7a7f8c7d~mv2.jpg",
+     "altText": "Glassmaskinen på ett ljust bord med skålar av glass runt om"
+    },
+    {
+     "id": "b379ce_cd74c8c330eb4edeb82402941ebf2082~mv2.jpg",
+     "altText": "Glassmaskinen bredvid tre sorters glass"
+    },
+    {
+     "id": "b379ce_35077b5e456e42f499684274531e561a~mv2.jpg",
+     "altText": "Glassmaskinen framifrån med skärm och knappar"
+    },
+    {
+     "id": "b379ce_b32e8e95fbc34ab192aea5b59ee930fa~mv2.jpg",
+     "altText": "Glassmaskinen snett från sidan med ventilationsgaller"
+    },
+    {
+     "id": "b379ce_c2e55a236c44499bb99a33a6c3254439~mv2.jpg",
+     "altText": "Glassmaskinen med locket sett från sidan"
+    }
+   ],
+   "kat": [
+    "Kök & Husgeråd",
+    "Köksmaskiner & Apparater"
+   ],
+   "sku": "FP-glassmaskin-kompressor-lcd",
+   "variantId": "e045a099-ba8f-407f-96d8-b83931c1e263",
+   "textHash": "1f768a58ff3668c6",
+   "textTecken": 2774
+  },
+  {
+   "kort": "128b3961",
+   "pid": "128b3961-a89d-4b27-bc93-c6435feea4a7",
+   "namn": "Köttkvarn 600 W nr 8 i rostfritt stål med korvtillbehör",
+   "slug": "kottkvarn-rostfri-korvtillbehor-600-w",
+   "html": "<p>Köttkvarn i storlek nr 8 med motor på 600 W. Två knivar, två malplattor och delar för korvstoppning följer med.</p>\n\n<h2>Kraft till större satser</h2>\n<p>Motorn på 600 W maler 2,2 kg per minut. Turbinväxeln och en kylfläkt håller den igång.</p>\n\n<h2>Grovt eller fint</h2>\n<p>Du väljer mellan plattan på 6 mm och plattan på 8 mm. En extra kniv följer med.</p>\n\n<h2>Gör egen korv</h2>\n<p>Korvtillbehören sätts på framtill och fyller skinnen direkt från kvarnen.</p>\n\n<h2>Byggd för bänken</h2>\n<p>Höljet är i rostfritt stål och står på dämpande fötter. En återställningsknapp löser ut vid överbelastning.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Motor på 600 W</p></li>\n<li><p>Storlek nr 8</p></li>\n<li><p>Maler 2,2 kg per minut</p></li>\n<li><p>Plattor på 6 och 8 mm</p></li>\n<li><p>Två knivar och korvtillbehör</p></li>\n<li><p>Hölje i rostfritt stål</p></li>\n<li><p>Vikt 9,0 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 600 W</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 230 V, 50 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Storlek:</span> Nr 8</p></li>\n<li><p><span style=\"font-weight: 700\">Kapacitet:</span> 2,2 kg per minut</p></li>\n<li><p><span style=\"font-weight: 700\">Malplattor:</span> 6 och 8 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Rostfritt stål</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 292 x 180 x 355 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 9,0 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Ta isär malhuvudet efter varje användning, diska delarna för hand och torka dem noga före förvaring.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka plattor följer med?</span></p>\n<p>En på 6 mm som sitter monterad och en på 8 mm.</p>\n<p><span style=\"font-weight: 700\">Går det att stoppa korv?</span></p>\n<p>Ja, delar för korvstoppning följer med.</p>\n<p><span style=\"font-weight: 700\">Hur mycket maler den?</span></p>\n<p>2,2 kg per minut.</p>\n<p><span style=\"font-weight: 700\">Vilken spänning är den för?</span></p>\n<p>230 V vid 50 Hz.</p>\n<p><span style=\"font-weight: 700\">Vad händer vid överbelastning?</span></p>\n<p>Skyddet löser ut och du startar om med återställningsknappen.</p>\n<p><span style=\"font-weight: 700\">Hur stor är den?</span></p>\n<p>292 x 180 x 355 mm och 9,0 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Kvarnen från flera håll, i användning på en köksbänk och med plattor, knivar och korvtillbehör.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Tryck ner köttet med stöten och håll fingrarna borta från matarröret.</li>\n<li>Dra ur kontakten innan du tar isär eller rengör kvarnen.</li>\n</ul>",
+   "seoTitel": "Köttkvarn 600 W nr 8 med korvtillbehör | Fyndplats",
+   "seoBesk": "Elektrisk köttkvarn på 600 W i rostfritt stål, storlek nr 8. Maler 2,2 kg per minut och har plattor på 6 och 8 mm och korvtillbehör.",
+   "media": [
+    {
+     "id": "b379ce_9ab79687c9cb4c1dbd15e18f6f8c01ad~mv2.jpg",
+     "altText": "Rostfri elektrisk köttkvarn med matarbricka"
+    },
+    {
+     "id": "b379ce_2401621367d94a69a5026afb79699c5f~mv2.jpg",
+     "altText": "Person maler kött i kvarnen på en köksbänk"
+    },
+    {
+     "id": "b379ce_07ff54908627477c96bd8447e31f198f~mv2.jpg",
+     "altText": "Köttkvarnen med färs, korv, malplattor, knivar och korvtillbehör"
+    },
+    {
+     "id": "b379ce_205651ea49454832b97c02c2542b3f58~mv2.jpg",
+     "altText": "Köttkvarnen framifrån med matarbrickan överst"
+    },
+    {
+     "id": "b379ce_551f9cf65ae2462b841de690f0ec28f9~mv2.jpg",
+     "altText": "Köttkvarnen snett från sidan med röd spärr och vred"
+    },
+    {
+     "id": "b379ce_30b788e49151424cb8d5053c73695973~mv2.jpg",
+     "altText": "Köttkvarnen med strömbrytaren på sidan"
+    }
+   ],
+   "kat": [
+    "Kök & Husgeråd",
+    "Köksmaskiner & Apparater"
+   ],
+   "sku": "FP-kottkvarn-korvtillbehor-600w",
+   "variantId": "5be025d7-b5df-4deb-aaca-e8954fe45233",
+   "textHash": "9d7664f78b6f82a0",
+   "textTecken": 2681
+  },
+  {
+   "kort": "b4fc257c",
+   "pid": "b4fc257c-e39f-4b05-96bd-328ae16e9abd",
+   "namn": "Hopfällbart barbord 1100 mm med två hyllor, kjol och bärväska",
+   "slug": "hopfallbart-barbord-kjol-barvaska",
+   "html": "<p>Hopfällbart barbord som är 1100 mm brett, med två hyllor, svart tygkjol på tre sidor och bärväska.</p>\n\n<h2>Snabbt på plats</h2>\n<p>Fäll ut benen, lägg i hyllorna och fäst tyget. En person klarar uppställningen.</p>\n\n<h2>Hyllor bakom tyget</h2>\n<p>Två hyllor ger plats för flaskor, glas och lager. Tyget döljer dem framifrån.</p>\n\n<h2>Ram i aluminium</h2>\n<p>Ramen är förstärkt med korsstag för att stå stadigare.</p>\n\n<h2>Lätt att ta med</h2>\n<p>Bordet viks ihop platt och bärs i väskan. Det väger 8,1 kg.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>1100 x 385 x 885 mm</p></li>\n<li><p>Två förvaringshyllor</p></li>\n<li><p>Avtagbar tygkjol på tre sidor</p></li>\n<li><p>Bärväska följer med</p></li>\n<li><p>Ram i aluminium</p></li>\n<li><p>Hopfällbart</p></li>\n<li><p>Vikt 8,1 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Bredd:</span> 1100 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Djup:</span> 385 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Höjd:</span> 885 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Hyllor:</span> 2</p></li>\n<li><p><span style=\"font-weight: 700\">Kjol:</span> Svart tyg, avtagbar</p></li>\n<li><p><span style=\"font-weight: 700\">Ram:</span> Aluminium</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 8,1 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av skivan med en fuktig trasa och låt tyget torka helt innan du packar ner det.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur stort är bordet?</span></p>\n<p>1100 x 385 x 885 mm.</p>\n<p><span style=\"font-weight: 700\">Går tyget att ta av?</span></p>\n<p>Ja, kjolen är avtagbar.</p>\n<p><span style=\"font-weight: 700\">Hur många hyllor finns det?</span></p>\n<p>Två.</p>\n<p><span style=\"font-weight: 700\">Följer det med en väska?</span></p>\n<p>Ja, en bärväska följer med.</p>\n<p><span style=\"font-weight: 700\">Vad väger det?</span></p>\n<p>8,1 kg.</p>\n<p><span style=\"font-weight: 700\">Var passar det?</span></p>\n<p>På mässor, marknader, fester och andra evenemang.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bordet framifrån och bakifrån, dukat som bar och som säljbord, och skivan hopfälld.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Ställ bordet på ett plant underlag och kontrollera att benen är helt utfällda.</li>\n<li>Fördela tunga saker jämnt på skivan och hyllorna.</li>\n</ul>",
+   "seoTitel": "Hopfällbart barbord med hyllor och väska | Fyndplats",
+   "seoBesk": "Portabelt barbord 1100 x 385 x 885 mm med två hyllor, avtagbar svart tygkjol och bärväska. För mässor, marknader och fester.",
+   "media": [
+    {
+     "id": "b379ce_ab16037d09c6401b9bcb5320e924f378~mv2.jpg",
+     "altText": "Hopfällbart barbord sett bakifrån med flaskor och glas på hyllorna"
+    },
+    {
+     "id": "b379ce_d5f7bb24d08641369f9bf65d7cd6ce04~mv2.jpg",
+     "altText": "Barbordet som säljbord på en marknad med varor på hyllorna"
+    },
+    {
+     "id": "b379ce_9ecebd098c4141de8d9280781383a117~mv2.jpg",
+     "altText": "Barbordet framifrån klätt i svart tyg"
+    },
+    {
+     "id": "b379ce_de817999f00d43ed85f2fedefab373eb~mv2.jpg",
+     "altText": "Barbordet snett framifrån med svart kjol"
+    },
+    {
+     "id": "b379ce_0e7b27d4f18e45fdb7ea29419dc95472~mv2.jpg",
+     "altText": "Den hopfällda bordsskivan"
+    }
+   ],
+   "kat": [
+    "Möbler",
+    "Barbord"
+   ],
+   "sku": "FP-barbord-hopfallbart-kjol",
+   "variantId": "032fec21-272d-4635-adf1-9bd9555fa50d",
+   "textHash": "e3ae91f838be1fe2",
+   "textTecken": 2340
+  },
+  {
+   "kort": "3a453f39",
+   "pid": "3a453f39-4216-43b7-9fd8-2b8cebf017f6",
+   "namn": "Batteriladdare DC till DC 12 V 40 A för husbil och båt",
+   "slug": "dc-dc-batteriladdare-husbil-bat",
+   "html": "<p>Laddare som tar ström från fordonets 12 V och laddar ett extra batteri med upp till 40 A. För husbil, lastbil och båt.</p>\n\n<h2>Laddar under körningen</h2>\n<p>Laddaren arbetar mellan generatorn och extrabatteriet och ger upp till 500 W.</p>\n\n<h2>Bly och litium</h2>\n<p>Den passar blysyrabatterier, även AGM och GEL, och litiumbatterier.</p>\n\n<h2>Laddning i steg</h2>\n<p>LiFePO4 laddas i 2 steg och blybatterier i 3 steg: bulk, absorption och underhåll.</p>\n\n<h2>Hölje i aluminium</h2>\n<p>Kylfläktar anpassar sig efter temperaturen. Förborrade hål gör den enkel att skruva fast.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>12 V och 40 A</p></li>\n<li><p>Upp till 500 W</p></li>\n<li><p>Bly, AGM, GEL och litium</p></li>\n<li><p>Flera inbyggda skydd</p></li>\n<li><p>Kylfläktar</p></li>\n<li><p>Aktiverar djupt urladdat litium</p></li>\n<li><p>Vikt 1,5 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Ingång:</span> 12 V, 8 till 16 V</p></li>\n<li><p><span style=\"font-weight: 700\">Laddström:</span> 40 A</p></li>\n<li><p><span style=\"font-weight: 700\">Uteffekt:</span> Högst 500 W</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning bly:</span> 13,2 till 14,7 V</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning litium:</span> 12,6 till 14,6 V</p></li>\n<li><p><span style=\"font-weight: 700\">Drifttemperatur:</span> Minus 20 till 50 grader</p></li>\n<li><p><span style=\"font-weight: 700\">Hölje:</span> Aluminium</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 1,5 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Håll fläktar och galler fria från damm och torka av höljet med en torr trasa när strömmen är frånkopplad.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka batterier passar?</span></p>\n<p>Blysyra, AGM, GEL och litium.</p>\n<p><span style=\"font-weight: 700\">Hur stor är laddströmmen?</span></p>\n<p>40 A.</p>\n<p><span style=\"font-weight: 700\">Vilken ingångsspänning tar den?</span></p>\n<p>Mellan 8 och 16 V likström från ett 12 V system.</p>\n<p><span style=\"font-weight: 700\">Vilka skydd finns?</span></p>\n<p>Mot överspänning, underspänning, hög temperatur, kortslutning och felvänd polaritet.</p>\n<p><span style=\"font-weight: 700\">Kan den väcka ett urladdat litiumbatteri?</span></p>\n<p>Ja, den har en funktion för att aktivera litiumbatterier efter djupurladdning.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>1,5 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Laddaren från flera håll med anslutningar, fläktar och säkringar.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Koppla plus och minus rätt och sätt en säkring nära batteriet.</li>\n<li>Montera laddaren torrt, med fritt utrymme runt fläktarna.</li>\n</ul>",
+   "seoTitel": "Batteriladdare DC till DC 12 V 40 A | Fyndplats",
+   "seoBesk": "DC till DC laddare på 12 V och 40 A, upp till 500 W, för extrabatteri i husbil, lastbil och båt. Passar bly, AGM, GEL och litium.",
+   "media": [
+    {
+     "id": "b379ce_473c15b79ece4b63b4cab1ec75156673~mv2.jpg",
+     "altText": "Svart batteriladdare med orange gavlar sedd uppifrån"
+    },
+    {
+     "id": "b379ce_769ddab7c7714755aad02413bfbc6f84~mv2.jpg",
+     "altText": "Batteriladdaren tillsammans med gula säkringar"
+    },
+    {
+     "id": "b379ce_3542930563c6485bb6b86ea4d6232aae~mv2.jpg",
+     "altText": "Batteriladdaren med anslutningar på båda sidor"
+    },
+    {
+     "id": "b379ce_3f919a66061e47b3a1403626be4af87b~mv2.jpg",
+     "altText": "Gaveln med två kylfläktar"
+    },
+    {
+     "id": "b379ce_7cc3c56930e94bd08266ba0d29db8b48~mv2.jpg",
+     "altText": "Batteriladdaren snett framifrån med kontakter och plintar"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Husbil & husvagn"
+   ],
+   "sku": "FP-batteriladdare-dc-dc-40a",
+   "variantId": "79fc4789-569d-4911-8459-0314caac7790",
+   "textHash": "a8b8ee8cb4a7cf4b",
+   "textTecken": 2705
+  },
+  {
+   "kort": "82157159",
+   "pid": "82157159-000b-4298-a790-c6bcbf97b950",
+   "namn": "Barnbord med två stolar i furu och MDF, vitt och trä, 2 till 8 år",
+   "slug": "barnbord-med-tva-stolar-vit-tra",
+   "html": "<p>Litet bord med två stolar för barn mellan 2 och 8 år, i vitt och ljust trä.</p>\n\n<h2>En plats för pyssel</h2>\n<p>Skivan på 500 x 500 mm räcker till teckning, klossar och mellanmål.</p>\n\n<h2>Stolar i barnhöjd</h2>\n<p>Sitthöjden är 260 mm och stolarna har runda ryggstöd.</p>\n\n<h2>Torkas av</h2>\n<p>Ytan klarar vattenbaserade tuschpennor, så teckningen går att sudda bort.</p>\n\n<h2>Trä och MDF</h2>\n<p>Möblerna är byggda av furu och MDF. Bordets kanter är rundade.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Bord och två stolar</p></li>\n<li><p>För 2 till 8 år</p></li>\n<li><p>Vitt och ljust trä</p></li>\n<li><p>Rundade kanter</p></li>\n<li><p>Ben i massivt trä</p></li>\n<li><p>Sitthöjd 260 mm</p></li>\n<li><p>Vikt 7,3 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Bord:</span> 500 x 500 x 437 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Stol:</span> 282 x 282 x 480 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Sitthöjd:</span> 260 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Skivans tjocklek:</span> 12 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Furu och MDF</p></li>\n<li><p><span style=\"font-weight: 700\">Bordets maxlast:</span> 20 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Stolens maxlast:</span> 50 kg (110 lb)</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 7,3 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av med en mjuk och ren trasa. Ställ möblerna torrt och luftigt och efterdra skruvarna när det glappar.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken ålder passar det för?</span></p>\n<p>Barn mellan 2 och 8 år.</p>\n<p><span style=\"font-weight: 700\">Hur många stolar följer med?</span></p>\n<p>Två.</p>\n<p><span style=\"font-weight: 700\">Hur hög är sitsen?</span></p>\n<p>260 mm.</p>\n<p><span style=\"font-weight: 700\">Går det att rita på skivan?</span></p>\n<p>Vattenbaserade tuschpennor går att torka bort.</p>\n<p><span style=\"font-weight: 700\">Hur mycket tål möblerna?</span></p>\n<p>Bordet 20 kg och varje stol 50 kg (110 lb).</p>\n<p><span style=\"font-weight: 700\">Vilka material är det?</span></p>\n<p>Furu och MDF.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bordet och stolarna från flera håll, med pennor och klossar och i ett lekrum.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Kontrollera skruvarna då och då och dra åt dem om något glappar.</li>\n<li>Låt barnen sitta på stolarna och håll bordet fritt från klättring.</li>\n</ul>",
+   "seoTitel": "Barnbord med två stolar för 2 till 8 år | Fyndplats",
+   "seoBesk": "Barnbord och två stolar i furu och MDF, vitt och ljust trä. Skiva 500 x 500 mm, sitthöjd 260 mm och rundade kanter.",
+   "media": [
+    {
+     "id": "b379ce_bc02981309074c38aa7153a449339c0b~mv2.jpg",
+     "altText": "Vitt barnbord med två stolar och ben i ljust trä"
+    },
+    {
+     "id": "b379ce_7be2d22ada5c4b30a661945364fa6cb7~mv2.jpg",
+     "altText": "Bordet och stolarna i ett lekrum med leksaker i bakgrunden"
+    },
+    {
+     "id": "b379ce_3a327721b2694fad9a44a28e64106c84~mv2.jpg",
+     "altText": "Bordet med pennor och klossar och två stolar"
+    },
+    {
+     "id": "b379ce_045d651a0d724e239670a007162d6414~mv2.jpg",
+     "altText": "Barnbordet och stolarna snett framifrån"
+    },
+    {
+     "id": "b379ce_a52b1bb941804c289c5dd52b5f01457d~mv2.jpg",
+     "altText": "Bordet framifrån med små leksaker på skivan"
+    },
+    {
+     "id": "b379ce_afd54a9149944abba5ba5cadad9241e5~mv2.jpg",
+     "altText": "Bordet och stolarna sedda från sidan"
+    }
+   ],
+   "kat": [
+    "Barn & Familj",
+    "Baby & Småbarn"
+   ],
+   "sku": "FP-barnbord-tva-stolar-vit-tra",
+   "variantId": "8c4267d4-c4f2-4ee3-b294-229559448a6d",
+   "textHash": "dcddd1ca5209ed50",
+   "textTecken": 2464
+  },
+  {
+   "kort": "d9697c69",
+   "pid": "d9697c69-ae81-4777-b6d0-2d935511098e",
+   "namn": "Vattenpåsar för poolskydd 12-pack, 2380 mm, dubbla kammare, blå",
+   "slug": "vattenpasar-poolskydd-bla-12-pack",
+   "html": "<p>Tolv blå vattenpåsar på 2380 mm som håller ner vinterskyddet på en nedgrävd pool.</p>\n\n<h2>Vikt runt kanten</h2>\n<p>Påsarna fylls med vatten och läggs längs poolens kanter för att hålla skyddet på plats.</p>\n\n<h2>Två kammare</h2>\n<p>De dubbla kamrarna gör att påsen ligger stadigare och rullar mindre i blåst.</p>\n\n<h2>Skruvlock med packning</h2>\n<p>Varje lock har gummipackning och ett snöre så att det sitter kvar vid påsen.</p>\n\n<h2>Enkla att förvara</h2>\n<p>Töm påsarna när säsongen börjar, låt dem torka och rulla ihop dem.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>12 påsar</p></li>\n<li><p>Längd 2380 mm</p></li>\n<li><p>Dubbla kammare</p></li>\n<li><p>PVC på 0,4 mm</p></li>\n<li><p>Svetsade sömmar</p></li>\n<li><p>Blå</p></li>\n<li><p>Vikt 8,33 kg för setet</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Antal:</span> 12</p></li>\n<li><p><span style=\"font-weight: 700\">Mått per påse:</span> 2380 x 300 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> PVC</p></li>\n<li><p><span style=\"font-weight: 700\">Tjocklek:</span> 0,4 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Sömbredd:</span> 1,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Fyllnad:</span> 50 till 70 procent</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Blå</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt tomma:</span> 8,33 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Töm, skölj av och låt påsarna torka helt före förvaring. Förvara dem svalt och bort från vassa föremål.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur många påsar får jag?</span></p>\n<p>Tolv.</p>\n<p><span style=\"font-weight: 700\">Hur långa är de?</span></p>\n<p>2380 mm.</p>\n<p><span style=\"font-weight: 700\">Hur mycket ska de fyllas?</span></p>\n<p>Till mellan 50 och 70 procent, så att vattnet har plats att växa vid frost.</p>\n<p><span style=\"font-weight: 700\">Hur tätar jag locket?</span></p>\n<p>Skjut ner låsringen till botten av gängan före påfyllning och skruva sedan fast locket.</p>\n<p><span style=\"font-weight: 700\">Går det att fylla med trädgårdsslang?</span></p>\n<p>Ja, den breda öppningen passar de flesta trädgårdsslangar.</p>\n<p><span style=\"font-weight: 700\">Vilken pool passar de till?</span></p>\n<p>Nedgrävda pooler med vinterskydd.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>En påse från flera håll, hela setet och påsarna längs en täckt pool.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Håll barn och djur borta från området runt den täckta poolen.</li>\n<li>Fyll påsarna först när de ligger på plats, eftersom de blir tunga.</li>\n</ul>",
+   "seoTitel": "Vattenpåsar för poolskydd 12-pack, blå | Fyndplats",
+   "seoBesk": "Tolv vattenpåsar på 2380 mm i PVC med dubbla kammare och skruvlock. Håller ner vinterskyddet på en nedgrävd pool.",
+   "media": [
+    {
+     "id": "b379ce_365a68aec60742ca953edc96fab13a43~mv2.jpg",
+     "altText": "En blå vattenpåse med två kammare"
+    },
+    {
+     "id": "b379ce_5ccb645f89194f8d8d354a1ac3a0ea22~mv2.jpg",
+     "altText": "Nedgrävd pool med mörkt skydd och blå vattenpåsar längs kanten"
+    },
+    {
+     "id": "b379ce_0aee540aef6142a9a07a82d493564d34~mv2.jpg",
+     "altText": "Många blå vattenpåsar utlagda i en solfjäder"
+    },
+    {
+     "id": "b379ce_f0db9d48b70a4562b46080d3eb1307c1~mv2.jpg",
+     "altText": "Vattenpåsen snett från sidan"
+    },
+    {
+     "id": "b379ce_d16b2335f57e42a780f07214a940ba36~mv2.jpg",
+     "altText": "Vattenpåsen liggande med skruvlock i ena änden"
+    },
+    {
+     "id": "b379ce_3432d17a94d343aba84f60082495362d~mv2.jpg",
+     "altText": "Vattenpåsen diagonalt sedd"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Pool & spa"
+   ],
+   "sku": "FP-vattenpasar-poolskydd-12-pack",
+   "variantId": "dd2d3113-7407-4df8-921d-3bf758aaa639",
+   "textHash": "9dcd7f7e567edb30",
+   "textTecken": 2588
+  },
+  {
+   "kort": "9b809647",
+   "pid": "9b809647-d3ac-4a73-bfa7-0c97728f8f7e",
+   "namn": "Lövkratta i aluminium med 914 mm huvud, flytskum och långt skaft",
+   "slug": "lovkratta-flytskum-langt-skaft",
+   "html": "<p>Bred kratta i aluminium med skaft upp till 3380 mm, gult flytskum och rep. För löv och skräp i damm, pool och på gräsmattan.</p>\n\n<h2>Brett huvud</h2>\n<p>Huvudet är 914 mm brett och har 34 tänder som tar med sig mycket i varje drag.</p>\n\n<h2>Skaft i fyra delar</h2>\n<p>Delarna klickar ihop med fjäderlås, så du väljer längden efter jobbet.</p>\n\n<h2>Flyter i vatten</h2>\n<p>Det gula skummet spänns fast på huvudet och lyfter det när du drar i vattnet.</p>\n\n<h2>Når längre med rep</h2>\n<p>Ett rep följer med, så att du kan kasta ut krattan från strandkanten och dra in den.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Huvud 914 mm brett</p></li>\n<li><p>Skaft upp till 3380 mm</p></li>\n<li><p>Aluminium</p></li>\n<li><p>34 tänder</p></li>\n<li><p>Flytskum och rep</p></li>\n<li><p>D-format handtag</p></li>\n<li><p>Vikt 2,6 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Huvudets bredd:</span> 914 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Skaftlängd:</span> Upp till 3380 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Antal tänder:</span> 34</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Aluminium 6063 och EVA</p></li>\n<li><p><span style=\"font-weight: 700\">Skaftdelar:</span> Fyra</p></li>\n<li><p><span style=\"font-weight: 700\">Handtag:</span> D-format</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 2,6 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Skölj krattan efter användning i vatten, torka av den och förvara den torrt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur brett är huvudet?</span></p>\n<p>914 mm.</p>\n<p><span style=\"font-weight: 700\">Hur långt blir skaftet?</span></p>\n<p>Upp till 3380 mm.</p>\n<p><span style=\"font-weight: 700\">Går skaftet att korta?</span></p>\n<p>Ja, ta bort en eller flera delar.</p>\n<p><span style=\"font-weight: 700\">Flyter den?</span></p>\n<p>Skummet på huvudet ger flytkraft.</p>\n<p><span style=\"font-weight: 700\">Vad är den gjord av?</span></p>\n<p>Aluminium med flytskum i EVA.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>2,6 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Krattan hel och isärtagen, med rep och flytskum, och i användning vid en pool.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Se upp för luftledningar när du hanterar det långa skaftet.</li>\n<li>Se till att området bakom dig är fritt när du drar eller kastar.</li>\n</ul>",
+   "seoTitel": "Lövkratta för damm och pool, 914 mm huvud | Fyndplats",
+   "seoBesk": "Bred aluminiumkratta med skaft upp till 3380 mm, flytskum och rep. Tar upp löv och skräp ur damm och pool och från gräsmattan.",
+   "media": [
+    {
+     "id": "b379ce_190b4b2e1f014650bc369289e5f9b19b~mv2.jpg",
+     "altText": "Aluminiumkratta med långt skaft och orange handtag"
+    },
+    {
+     "id": "b379ce_2b10132e076f44bc86ee641f8b9b3e8c~mv2.jpg",
+     "altText": "Kvinna drar upp löv ur en pool med krattan"
+    },
+    {
+     "id": "b379ce_96bef18010cf4c3e892debf628d52cde~mv2.jpg",
+     "altText": "Krattan i delar med gult flytskum och rep"
+    },
+    {
+     "id": "b379ce_f19daf84b24b4cbc9495bc957faf77cc~mv2.jpg",
+     "altText": "Krattan med gult skum på huvudet"
+    },
+    {
+     "id": "b379ce_bc0ef10c7c1949ee9324f39600068dec~mv2.jpg",
+     "altText": "Närbild på krattans huvud med tänder och gult skum"
+    },
+    {
+     "id": "b379ce_6d6179d76e4f4907aaceaa3b04f36bad~mv2.jpg",
+     "altText": "Krattan liggande med skaftet utdraget"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Trädgårdsskötsel & Bevattning"
+   ],
+   "sku": "FP-lovkratta-flytskum-skaft",
+   "variantId": "da5581de-f23d-4cd0-8021-6a9b6c2e0604",
+   "textHash": "57895846792f36f7",
+   "textTecken": 2396
+  }
+ ]
+}

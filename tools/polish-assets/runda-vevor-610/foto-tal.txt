@@ -1,0 +1,4 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+82157159 50 stolens last 110 lb omräknad
+82157159 7,3 vikten 16,09 lb omräknad
