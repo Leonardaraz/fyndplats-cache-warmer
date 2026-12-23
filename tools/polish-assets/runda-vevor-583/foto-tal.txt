@@ -1,0 +1,9 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+acfde1bb 1,1 45 mil omräknat till millimeter
+be14489a 13 märkning på flackborr i bilden
+be14489a 16 märkning på flackborr i bilden
+be14489a 19 märkning på flackborr i bilden
+aeeb3b43 274 9 fot omräknat till centimeter
+be10f61d 25 skala på tanken i bilden
+be10f61d 4 60 PSI omräknat till bar
