@@ -2,49 +2,6 @@
  "runda": "runda-vevor-609",
  "produkter": [
   {
-   "kort": "751f2964",
-   "pid": "751f2964-3200-465c-a82a-08e7735f53bb",
-   "namn": "Vindturbin 500 W 12 V med fem blad och regulator med MPPT",
-   "slug": "vindturbin-fem-blad-regulator-500-w",
-   "html": "<p>Vindturbin på 500 W för 12 V med fem blad och regulator. Den är tänkt för hus, gårdar, husbilar och båtar.</p>\n\n<h2>Börjar snurra i svag vind</h2>\n<p>Bladen startar vid 2,5 m/s. Märkeffekten gäller vid 12 m/s och turbinen arbetar mellan 3 och 25 m/s.</p>\n\n<h2>Fem vita blad</h2>\n<p>Hjuldiametern är 1,2 m och vindfenan bak vrider turbinen efter vinden.</p>\n\n<h2>Regulator med MPPT</h2>\n<p>Regulatorn anpassar ström och spänning efter det som är inkopplat.</p>\n\n<h2>Lugn gång</h2>\n<p>Ljudnivån är 55 dB. Generatorn är en trefas synkrongenerator med permanentmagneter.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>500 W och 12 V</p></li>\n<li><p>Fem blad</p></li>\n<li><p>Startar vid 2,5 m/s</p></li>\n<li><p>Regulator med MPPT</p></li>\n<li><p>Hjuldiameter 1,2 m</p></li>\n<li><p>Ljudnivå 55 dB</p></li>\n<li><p>Vikt 6,95 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Märkeffekt:</span> 500 W</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 12 V</p></li>\n<li><p><span style=\"font-weight: 700\">Antal blad:</span> 5</p></li>\n<li><p><span style=\"font-weight: 700\">Hjuldiameter:</span> 1,2 m</p></li>\n<li><p><span style=\"font-weight: 700\">Startvind:</span> 2,5 m/s</p></li>\n<li><p><span style=\"font-weight: 700\">Märkvind:</span> 12 m/s</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 1200 x 1200 x 680 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 6,95 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Se över skruvar och kablar då och då, särskilt efter hårt väder.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken spänning har turbinen?</span></p>\n<p>Den är gjord för 12 V.</p>\n<p><span style=\"font-weight: 700\">Vad följer med?</span></p>\n<p>Turbinen med fem blad, regulatorn och skruvar med brickor.</p>\n<p><span style=\"font-weight: 700\">Hur monteras den?</span></p>\n<p>På en mast eller stolpe som du väljer efter platsen.</p>\n<p><span style=\"font-weight: 700\">Hur mycket vind krävs?</span></p>\n<p>Bladen börjar snurra vid 2,5 m/s.</p>\n<p><span style=\"font-weight: 700\">Hur mycket låter den?</span></p>\n<p>Ljudnivån är 55 dB.</p>\n<p><span style=\"font-weight: 700\">Hur stor är den?</span></p>\n<p>1200 x 1200 x 680 mm med hjuldiametern 1,2 m.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Turbinen från flera håll, monterad vid ett hus och tillsammans med regulatorn och skruvarna.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Montera turbinen så att bladen går fritt, på avstånd från människor och grenar.</li>\n<li>Håll händerna borta från bladen så länge de rör sig.</li>\n</ul>",
-   "seoTitel": "Vindturbin 500 W 12 V med fem blad | Fyndplats",
-   "seoBesk": "Vindturbin 500 W för 12 V med fem blad, regulator med MPPT och startvind 2,5 m/s. För hus, gård, husbil och båt.",
-   "media": [
-    {
-     "id": "b379ce_cb0c3a9c66e440919c82842adbed6741~mv2.jpg",
-     "altText": "Vit vindturbin med fem blad och orange nav"
-    },
-    {
-     "id": "b379ce_4eb725fda8524139a8a6b908dcbd3548~mv2.jpg",
-     "altText": "Vindturbinen på en hög stolpe bakom ett tegelhus med trädgård"
-    },
-    {
-     "id": "b379ce_25b08ecad0d44a4a8756228bba410013~mv2.jpg",
-     "altText": "Vindturbinen med regulator, skruvar och brickor"
-    },
-    {
-     "id": "b379ce_382650b5b89b4a56b51c1dce79d15c9a~mv2.jpg",
-     "altText": "Vindturbinen framifrån med fem vita blad"
-    },
-    {
-     "id": "b379ce_d6e8408262124a658e40f292b78faf4c~mv2.jpg",
-     "altText": "Vindturbinen snett bakifrån med vindfenan"
-    },
-    {
-     "id": "b379ce_35efc4da4b25424eb912a2f315f3003e~mv2.jpg",
-     "altText": "Vindturbinen från sidan på sitt fäste"
-    }
-   ],
-   "kat": [
-    "Bil & Garage",
-    "Elbilsladdning & solenergi"
-   ],
-   "sku": "FP-vindturbin-fem-blad-500",
-   "variantId": "d84112b5-2382-46da-9a60-3bf9d569f2a7",
-   "textHash": "e4bfeadbf6e29174",
-   "textTecken": 2562
-  },
-  {
    "kort": "2adfbeb1",
    "pid": "2adfbeb1-0782-4039-9eb4-9a36f3974321",
    "namn": "Honungsslunga manuell för 2 och 4 ramar i rostfritt stål",
