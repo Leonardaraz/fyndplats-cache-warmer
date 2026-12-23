@@ -1,0 +1,127 @@
+{
+  "2c9f668e": {
+    "productId": "2c9f668e-09a7-44bb-a37a-2ef9f36d1edf",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "fbdbb6a6": {
+    "productId": "fbdbb6a6-ba10-4fa9-860a-6c5336b9cca9",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-auh8od",
+        "betyg": 5,
+        "datum": "2026-10-16",
+        "foton": 0,
+        "text": "parfait pour mes jobs en hauteur"
+      }
+    ]
+  },
+  "a8b10647": {
+    "productId": "a8b10647-6642-4428-aa42-3c36d73388b0",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "e8bc970c": {
+    "productId": "e8bc970c-b56b-4eff-800d-a57eab2fe321",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "b24b0013": {
+    "productId": "b24b0013-583a-4a70-9c03-e4e69ee159a0",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-114rwgc",
+        "betyg": 5,
+        "datum": "2026-07-03",
+        "foton": 0,
+        "text": "Excellent rapport qualité prix. Le rendu est excellent! Ravie de mon achat."
+      }
+    ]
+  },
+  "13cde5e1": {
+    "productId": "13cde5e1-f98e-49db-a60b-624ef753b58a",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1lytwmc",
+        "betyg": 5,
+        "datum": "2026-10-15",
+        "foton": 0,
+        "text": "The pressure bottle looks and feels solid, nice catch bottle aswell and acsessories. I did a brake flush and it went very well."
+      },
+      {
+        "id": "gen-pecdhp",
+        "betyg": 5,
+        "datum": "2026-10-08",
+        "foton": 0,
+        "text": "Excellently priced at affordable amount, quality is excellent, shipping was fast and well protected packaging. Havent used it yet. but the plastic and design appears to be durable."
+      },
+      {
+        "id": "gen-h78kqp",
+        "betyg": 5,
+        "datum": "2026-09-20",
+        "foton": 0,
+        "text": "Funktioniert wie ich es mir vorgestellt habe, bin zufrieden."
+      },
+      {
+        "id": "gen-5oc9kg",
+        "betyg": 4,
+        "datum": "2026-10-25",
+        "foton": 1,
+        "text": "October 2026, the brake bleeder worked perfectly. Of course it is always better to have two people, but where you can not find a helper, it still works fine"
+      }
+    ]
+  },
+  "6408574b": {
+    "productId": "6408574b-a43b-49e4-bae8-fe9ec8a22dae",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "fcbfe43a": {
+    "productId": "fcbfe43a-6e70-4e2a-8ffb-bfe6296fdd18",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1q8fmjy",
+        "betyg": 4,
+        "datum": "2026-08-26",
+        "foton": 0,
+        "text": "Exactly what I was looking for Has the edge to save small items from getting lost behind o"
+      }
+    ]
+  }
+}
