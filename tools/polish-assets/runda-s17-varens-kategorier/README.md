@@ -1,11 +1,12 @@
 # Runda S17: Vårens kategorier (2026-12-22)
 
 Klaffbord, Fotbollsmål och Rutschkanor får egna sidor (Leonards ja till punkt 3
-i planen för bättre placeringar, 2026-12-22). Dieselvärmare är ett **extra
-förslag**: köpguiden, som är omskriven i samma omgång, saknar en samlad sida att
-länka till. Den ligger i egen commit i butiken och går att lämna utanför.
+i planen för bättre placeringar, 2026-12-22). Dieselvärmare var ett extra förslag,
+eftersom köpguiden saknade en samlad sida att länka till. Leonard sade ja till alla
+fyra samma kväll.
 
-**Läget: inget är skapat i Wix och inget är mergat.** Det väntar på Leonards ja.
+**Läget: ute.** Kategorierna skapades i Wix 2026-12-23 kl. 01:59 UTC och butiken
+mergades 02:01 UTC (#987, `7e3ee40a`).
 
 ## 1. Varför de här fyra
 
@@ -25,7 +26,11 @@ lägga ett mindre sökord på en smal kategori står i
 det lättare för kunden att hitta och ger bloggen något att länka till. Bromsen är
 domänens länkar (`docs/claude/32-domanens-lankar.md`).
 
-## 2. Wix (inte gjort)
+## 2. Wix (gjort 2026-12-23)
+
+Alla 124 kopplingar gick igenom utan fel. Läst tillbaka i ett eget anrop:
+kontrollsumman stämmer, 207 kategorier, alla fyra synliga under rätt avdelning, och
+varje vara bär sin nya kategori (23, 20, 34 och 47).
 
 `koppling.json` är planen, med kontrollsumman **595306171** (alla fyra) eller
 **3571801323** (utan Dieselvärmare). `bygg_skapa.py` gör den till ett anrop:

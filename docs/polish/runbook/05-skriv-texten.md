@@ -410,8 +410,8 @@ planens `katUndantag`. Skälet står kvar i rundans katalog.
 väggväxthus, tomatväxthus, plastväxthus, foliehus och drivhus ska ligga i Växthus. Är det en
 tunnel eller ett foliehus med stålbågar och ingång i gaveln, eller en låg odlingstunnel, ska
 den också ligga i Tunnelväxthus. Låga odlingstunnlar ligger bara i Tunnelväxthus. Dukar,
-växthusplast, värmare och drivbänkar ligger bara i Växthus & Odling. Gäller från det att
-kategorierna finns i Wix (runda S18).
+växthusplast, värmare och drivbänkar ligger bara i Växthus & Odling. Båda kategorierna finns
+i Wix sedan 2026-12-23 (runda S18).
 
 ⚠️ **En byggvärmare på diesel hör inte till Dieselvärmare (2026-12-22).** Den sidan handlar om
 värmare till garage, husbil och båt, med avgasrör och 12 eller 24 volt. En varmluftsvärmare för

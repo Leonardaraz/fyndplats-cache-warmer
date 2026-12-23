@@ -3,7 +3,8 @@
 Två egna sidor för växthusen (Leonard 2026-12-22: "Kör punkt 2 och 5"), och en ny text
 till Växthus & Odling så att de tre sidorna inte tävlar om samma ord.
 
-**Läget: inget är skapat i Wix och inget är mergat.** Det väntar på Leonards ja.
+**Läget: ute.** Leonard sade ja samma kväll. Kategorierna skapades i Wix 2026-12-23
+kl. 02:00 UTC och butiken mergades 02:01 UTC (#987, `7e3ee40a`).
 
 ## 1. Varför
 
@@ -24,7 +25,11 @@ tre månader. Därför är det bråttom: våren börjar i mars. Bromsen är dom�
 Tittade på men utan egen sida: växtbelysning (9 900 sökningar, bara fyra varor), växthus
 i glas (vi har inga) och miniväxthus, som kan bli en tredje sida senare.
 
-## 2. Wix (inte gjort)
+## 2. Wix (gjort 2026-12-23)
+
+Alla 153 kopplingar gick igenom utan fel. Läst tillbaka i ett eget anrop:
+kontrollsumman stämmer, 209 kategorier, båda synliga under Trädgård & Utemöbler, och
+varje vara bär sin nya kategori (106 och 47).
 
 Skripten är förra rundans, med `--runda`:
 
