@@ -1,0 +1,111 @@
+{
+  "1626a545": {
+    "productId": "1626a545-7297-4ea3-a18d-842e4abc976c",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "975c9f7e": {
+    "productId": "975c9f7e-8897-4601-8a8e-9c83f63b6a20",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "9775d19e": {
+    "productId": "9775d19e-dc1f-4a06-ab48-2aaa68b4cfa1",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-1573kwh",
+        "betyg": 5,
+        "datum": "2026-10-09",
+        "foton": 1,
+        "text": "Excellent quality for half the price. I used this on a cabin i built on my property"
+      },
+      {
+        "id": "gen-8dzbkm",
+        "betyg": 5,
+        "datum": "2026-09-25",
+        "foton": 0,
+        "text": "qualité/prix exceptionnel, convient parfaitement à l'utilisation prévu entièrement satisfait!"
+      },
+      {
+        "id": "gen-zur197",
+        "betyg": 5,
+        "datum": "2026-08-05",
+        "foton": 0,
+        "text": "Great price, quality, and function well!!! Shipped fast too."
+      }
+    ]
+  },
+  "7331090c": {
+    "productId": "7331090c-dd31-4f8e-b155-a16b3f6e8abf",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "da011736": {
+    "productId": "da011736-a76a-4536-b4c2-66850705770b",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "369a7674": {
+    "productId": "369a7674-21aa-42eb-9246-d265cd487ab9",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 6,
+    "attBesluta": []
+  },
+  "2141f0e0": {
+    "productId": "2141f0e0-7be6-4c38-9536-c90a2b96c98a",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "a4d39354": {
+    "productId": "a4d39354-b23b-4f33-8163-2ecb0dadea5d",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-fqb47m",
+        "betyg": 5,
+        "datum": "2026-08-20",
+        "foton": 1,
+        "text": "Wszystko jest super dostarczone, uważajcie co zamawiacie!,!!!!! TO WAŻY 260 kg!!!!, a Ja mam to na trzecim piętrzę bloku mieszkalnego, da sie? WOW, DA SIE. Pan dostawca nie wierzył, ale pamiętajcie - MARZENIA SIĘ SPEŁNIAJĄ!!!! i to jest najważniejsze. Nie pierwszy zakup w firmie VEVOR, ale zadowolony Jestem! Owszem był stres bo nie dojdzie, brak komunikacji od strefy kurierów, ale to normalne jak zamawiamy z innego kraju, POLECAM 100 %, wszystko bezpiecznie dociera na miejsce, ogólnie ta recenzja jest dla osób mieszkających w bloku mieszkalnym, ale da się"
+      },
+      {
+        "id": "gen-1uqr38",
+        "betyg": 4,
+        "datum": "2026-10-04",
+        "foton": 0,
+        "text": "it was not working when i recived it. but i got my money back. super service...thanks"
+      }
+    ]
+  }
+}
