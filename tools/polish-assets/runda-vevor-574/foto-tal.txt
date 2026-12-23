@@ -1,0 +1,11 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+384f5f4d 2 två motorer enligt namnet
+ce14df40 2 två motorer enligt namnet
+c54f3599 6 pinnar och linor räknade på leverantörsfotot
+c54f3599 2 två stödstänger på leverantörsfotot
+c54f3599 3 tre glasfiberstänger på leverantörsfotot
+dfa706b6 91 omräkning, 36 tum är 91 cm
+ce14df40 100 etiketten på stativbenet
+ce14df40 240 etiketten på stativbenet
+169c4bb2 2 två handtag på fotona
