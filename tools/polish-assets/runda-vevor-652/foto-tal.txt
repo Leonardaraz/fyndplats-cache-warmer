@@ -1,0 +1,11 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+c09d42b6 220 etiketten på sidan
+c09d42b6 240 etiketten på sidan
+162f3163 220 etiketten på maskinen
+162f3163 240 etiketten på maskinen
+162f3163 50 etiketten på maskinen
+162f3163 60 etiketten på maskinen
+162f3163 750 etiketten på maskinen
+162f3163 653 etiketten på maskinen
+162f3163 80 etiketten på maskinen
