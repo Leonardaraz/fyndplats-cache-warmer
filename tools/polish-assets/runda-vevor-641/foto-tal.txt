@@ -1,0 +1,5 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+b0a94e9a 7 sju skruvmejslar räknade på bilden
+b0a94e9a 4 fyra tänger räknade på bilden
+b0a94e9a 1 en spänningsprovare på bilden
