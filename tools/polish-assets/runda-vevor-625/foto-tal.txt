@@ -1,0 +1,7 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+bdb8c89f 135 etiketten på domkraften
+bdb8c89f 495 etiketten på domkraften
+7c2d6902 39 måttbilden
+7c2d6902 35 måttbilden
+7c2d6902 25,5 måttbilden
