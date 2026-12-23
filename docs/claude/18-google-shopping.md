@@ -12,6 +12,13 @@ eget, inte Aosoms nummer, så det läcker inget — men briefens beslut #3 är
 "ingen mpn", och Google förväntar sig ingen mpn på en rad med
 `identifier_exists: no`. Tas bort i butiksrepot (marknadsplan v3, vecka 1).
 
+☠️ **Kategorin i huvudfeeden är varans FÖRSTA underkategori i Wix ordning (mätt
+2026-12-23).** `taxonomyFor` i butikens `app/feed/google.xml/route.ts` tar den första,
+inte den smalaste, och ordningen går inte att styra. En ny smal kategori ger därför bara
+en del av sina varor en ny nod hos Google: av femton varor i Dieselvärmare som låg
+bland hushållsapparaterna bytte sju. Räkna utfallet ur flödet före och efter, inte ur planen
+(`tools/polish-assets/runda-s17-varens-kategorier/`).
+
 Det huvudfeeden inte kan bära är det som bara finns i mappningarna här:
 prisgruppen (A/B), prisbandet och konkurrensläget. Därför
 en **tilläggsfeed** (`lib/feed/google-shopping.ts`,

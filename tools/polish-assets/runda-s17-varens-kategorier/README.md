@@ -90,15 +90,36 @@ jämför mot källan (0 avvikelser 2026-12-22).
 | `content/blog/` | länkar från dieselguiden, leksaksguiden, förvaringsinlägget och fyndkalendern |
 | `lib/varens-kategorier.test.ts` | räknar upp alla ställen en ny kategori ska stå på |
 
-Varornas kategori hos Google, före och efter: 20 av 124 ändras, alla till en
-närmare kategori. Femton av dem är dieselvärmare som i dag ligger under
-hushållsapparater.
+Varornas kategori hos Google, mätt i det skarpa flödet 2026-12-23 02:09 UTC, efter
+butikens bygge:
+
+| sida | varor | Googles kategori |
+|---|--:|---|
+| Klaffbord | 23 | 21 bär 4355, en 453 och en 6347 |
+| Fotbollsmål | 20 | alla bär 1113 |
+| Rutschkanor | 34 | 26 bär 2867, fyra 6271, två 729, en 3172 och en 6270 |
+| Dieselvärmare | 47 | 39 bär 2805 och åtta 1626 |
+
+Åtta av 124 bytte kategori: sju från Dieselvärmare och en rutschkana.
+
+☠️ **Planen räknade med 20, och femton av dem låg i Dieselvärmare. Den räknade fel.**
+Flödet tar varans FÖRSTA underkategori i Wix ordning, inte den smalaste
+(`taxonomyFor` i `app/feed/google.xml/route.ts`). Åtta varor, tre värmare och fem
+tillbehör, har Värme, ventilation & AC före Dieselvärmare i listan (läst i Wix samma
+natt) och ligger därför kvar bland hushållsapparaterna.
+Ordningen kommer från Wix och går inte att styra. Kunden märker inget, men de åtta
+rättas först när flödet väljer underkategori som brödsmulan gör
+(`lib/breadcrumb-category.ts`).
 
 ## 5. Mät efter mergen
 
 1. `python3 livekoll.py`: titel, beskrivning, texter och frågor på de fyra sidorna.
 2. Menyn: Klaffbord under Matplats, Fotbollsmål under Spel & bollsport, Rutschkanor
    under Barnrum & utelek, Dieselvärmare under Släp & husbil.
-3. Google-flödet: ett klaffbord bär 4355, en dieselvärmare 2805.
-4. Search Console i mitten av februari: plats och visningar för *klaffbord*,
+3. Google-flödet: tabellen i avsnitt 4. Räkna varje vara, inte en av varje sort.
+4. Pinterest: 120 varor bär nu en av de sex nya underkategorierna (S17 och S18) som
+   produkttyp, och en ny underkategori ligger inte i någon av de 13 produktgrupperna
+   förrän den läggs till för hand. Inte gjort: grupperna syns inte utåt, och det finns
+   inget annonskonto.
+5. Search Console i mitten av februari: plats och visningar för *klaffbord*,
    *slagbord*, *dieselvärmare*, *rutschkana* och *fotbollsmål*.
