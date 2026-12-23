@@ -1,0 +1,7 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+159d9217 77 770 mm ur källan
+170b3f52 3,66 3660 mm ur källan
+414b7de4 132 1320 mm ur källan
+414b7de4 203 2032 mm ur källan
+79eca55a 20 65,62 fot ur källan
