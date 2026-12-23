@@ -1,0 +1,16 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+0191f2fb 102 40 tum omräknat
+0191f2fb 107 42 tum omräknat
+09b07106 66 71 minus 5 cm
+09b07106 71 710 mm
+32d0c2b4 76 764 mm
+32d0c2b4 118 1183 mm
+a6307ec2 55 vinkel
+29853e23 80 800 mm
+29853e23 92 915 mm
+29853e23 76 755 mm
+29853e23 110 1100 mm
+29853e23 26 255 mm
+29853e23 12 120 mm
+29853e23 8 80 mm

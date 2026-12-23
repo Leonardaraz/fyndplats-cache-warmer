@@ -1,0 +1,38 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "0191f2fb": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "09b07106": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Huvudmaterial : 190T taft (PVC-foder)"
+ },
+ "0b04b226": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Artikelmodellnummer : SBR20-C 2000L"
+ },
+ "29853e23": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "32d0c2b4": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "8ad33ef9": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "a6307ec2": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Huvudmaterial : Q235B kolstål"
+ },
+ "b92cc168": {
+  "tyska": "",
+  "svenska": ""
+ }
+}
