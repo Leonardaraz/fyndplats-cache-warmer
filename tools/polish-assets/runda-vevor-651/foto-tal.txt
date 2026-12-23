@@ -1,0 +1,5 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+020f6029 500 500 lbs i källan
+020f6029 1590 1 590 mm i källan
+66aef6bf 980 maximal bredd i specifikationen
