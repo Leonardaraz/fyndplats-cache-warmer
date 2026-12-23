@@ -1,0 +1,5 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+5f6b9493 435 etiketten på bild 1 säger Maximum working pressure 435psi
+5f6b9493 200 etiketten på bild 1 säger Maximum service temperature 200 C
+5f6b9493 30 30 plattor i källan, 435 psi är omkring 30 bar
