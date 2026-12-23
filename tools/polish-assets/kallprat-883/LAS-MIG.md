@@ -33,9 +33,12 @@ skriven står det här nedanför.
 
 ## Läget 2026-12-23, 15:20 svensk tid
 
-- `omgang01.cjs`: plats 1–20, färdiga. Tre är torrkörda mot de riktiga sidorna utan fel.
-- `omgang02a.cjs`: plats 21–30, färdiga men inte torrkörda. En av dem använder formen `byt`: bara några ord är fel,
-  resten av sidan rörs inte.
+- `omgang01.cjs`: plats 1–20, färdiga. Tre är torrkörda mot de riktiga sidorna utan fel, 17 återstår.
+- `omgang02a.cjs`: plats 21–30, färdiga. En av dem använder formen `byt`: bara några ord är fel, resten av sidan rörs
+  inte.
+- `omgang02b.cjs`: plats 31–40 utom 38, färdiga.
+- De 19 i omgång 2 är torrkörda lokalt mot sidornas gamla text utan fel. Samma prov körs mot den riktiga sidan precis
+  före varje skrivning.
 - Taklampan `taklampa-32-cm-rafflad-akrylskarm` (plats 38) är rätt som den är. Sökningen tog "ljuskällan" för "källan".
   Listan i `ordning.txt` kan alltså ha fler sidor utan källprat: räkna om den med uttrycket i `bygg.cjs`.
 - Ingenting är skrivet i butiken. Det görs först efter Leonards ja.

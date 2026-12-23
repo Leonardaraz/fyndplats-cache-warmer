@@ -34,10 +34,11 @@ function byggOm(gammal, plan) {
   const satt = (b, ny) => {
     const f = b.x.match(FET); const e = ny.match(/^([^:?]{2,70}):\s(.+)$/);
     if (b.t === 'li' && f && e) b.x = '<span style="font-weight: 700">' + esc(e[1]) + ':</span> ' + esc(e[2]);
-    else if (b.t === 'li' && f) fel.push('etiketten saknas: ' + ny.slice(0, 40));
+    else if (b.t === 'li' && f && b.sek === 'Tekniska specifikationer') fel.push('etiketten saknas: ' + ny.slice(0, 40));
     else if (b.t === 'p' && f && !f[2]) b.x = '<span style="font-weight: 700">' + esc(ny) + '</span>';
     else b.x = esc(ny);
   };
+  let sek = ''; for (const x of nod) { if (x.t === 'h2') sek = ren(x.x); else if (x.t === 'ul') for (const y of x.li) y.sek = sek; }
   let n = 0; const anvand = new Set();
   const alla = nod.flatMap((x) => (x.t === 'ul' ? x.li : [x]));
   for (const b of alla) {

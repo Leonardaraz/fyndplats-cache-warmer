@@ -17,6 +17,7 @@ ok('källprat i ny text', () => har(byggOm(H, { ...plan, 3: 'Enligt måttbilden 
 ok('okänd uppbyggnad', () => har(byggOm('<table>x</table>' + H, plan), 'okänd uppbyggnad'));
 ok('utan skötsel', () => { const q = { ...plan }; delete q.skotsel; har(byggOm(H, q), 'fliken saknas: Användning och skötsel'); });
 ok('etikett', () => har(byggOm(H, { ...plan, 2: '113,4 kg' }), 'etiketten saknas'));
+ok('etikett utanför specifikationerna får bli ren text', () => { const E = H.replace('<li><p>Med lås</p></li>', '<li><p>' + F('Lägsta värdena i källan:') + ' 113,4 kg</p></li>'); const r = byggOm(E, { 0: plan[0], 1: null, 2: 'Bär 113,4 kg', 3: plan[2], 4: plan[3], 5: null, ny: plan.ny, skotsel: plan.skotsel }); assert.deepEqual(r.fel, []); assert.ok(r.html.includes('<li><p>Bär 113,4 kg</p></li>')); });
 ok('ny hittas inte', () => har(byggOm(H, { ...plan, ny: { ...plan.ny, 'Finns inte': 'x' } }), 'hittar inte'));
 ok('en punkt kvar', () => { const q = { ...plan, ny: { 'Vad syns?': 'Vad ingår?' } }; har(byggOm(H, q), 'källprat kvar'); });
 ok('tusental', () => assert.deepEqual(byggOm(H.replace('16 skruvar', '1 360 skruvar'), { ...plan, 0: 'Skenan bär 1360 kg.' }).fel, []));
@@ -25,4 +26,4 @@ ok('byt några ord', () => { const r = byggOm(S, { byt: [[', enligt källans må
 ok('byt: orden finns inte', () => har(byggOm(S, { byt: [['finns inte', 'x']] }), 'står 0 gånger'));
 ok('byt: källprat kvar', () => har(byggOm(S, { byt: [['120 kg', '120 kilo']] }), 'källprat kvar'));
 ok('byt: nytt tal', () => har(byggOm(S, { byt: [[', enligt källans mått', ' och 62 cm djup']] }), 'tal som inte stod på sidan: 62'));
-console.log(p + ' av 16 prov ok');
+console.log(p + ' av 17 prov ok');

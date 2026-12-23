@@ -15,6 +15,8 @@ module.exports = {
   12: 'Nej, vakuumpumpen köper du separat.',
   13: 'En vakuumpump med 1/4 tums SAE-anslutning. Slangen har hona i båda ändar.',
   14: '3,3 kg (7,28 lbs).',
+  ny: { 'Det här är en vakuumkammare på 5,7 liter (1,5 gallon) i rostfritt stål med ett lock av härdat glas med tjockleken 12 mm, en mätare från 0 till minus 30 inHg, två ventiler och en ståltrådsslang på 1,5 m. En vakuumpump ingår inte utan måste köpas separat. Kammaren mäter 310 × 260 × 190 mm och väger 3,3 kg (7,28 lbs).': 'Vakuumkammare på 5,7 liter i rostfritt stål för avgasning, gjutning och trästabilisering. Locket är av 12 mm tjockt härdat glas, så du ser hela vägen. Mätare, två ventiler och en 1,5 m trådförstärkt slang ingår. Vakuumpumpen köper du separat.',
+    'Mätare från 0 till minus 30 inHg och vakuumtryck minus 29,9 inHg': 'Når ett vakuum på minus 29,9 inHg' },
   skotsel: 'Kontrollera att packningen är ren och att glaslocket är helt innan du startar pumpen. Släpp in luften långsamt genom ventilen när du är klar.',
 },
 'stangklammor-enhandsklammor-spridare-automatisk-las-orange-svart': {
@@ -30,6 +32,7 @@ module.exports = {
   9: 'Ja, du gör om klämman till spridare med knappen.',
   10: 'Ja, den låses och lossas med en knapp.',
   11: 'De korta är 35 × 18,5 × 3,1 cm och de långa 50,5 × 18,5 × 3,1 cm.',
+  ny: { '4 stångklämmor, 2 st med käftöppning 15,24 cm och 2 st med 30,48 cm': '4 klämmor: 2 på 15,24 cm och 2 på 30,48 cm' },
   skotsel: 'Torka bort lim och spån från stången innan det torkar in, så glider klämman lätt nästa gång.',
 },
 'trafikkoner-vikbara-reflexrander-forvaringsvaska': {
@@ -68,7 +71,7 @@ module.exports = {
   8: 'När virket blivit gammalt byter du bara träet och använder samma ankare igen. Dra åt skruvarna efter den första vintern.',
   9: 'Virke på 51 mm (2 tum).', 10: 'Spettet går ner 450 mm (18 tum).',
   11: 'Fyra ankare, 16 skruvar (M4,8 × 50), en hylsa och en bruksanvisning.', 12: '864 mm. Av dem är 450 mm spett.',
-  ny: { 'Utkastets text anger att ingen grävning eller cement behövs.': 'Nej, du slår ner ankaret direkt i marken.' },
+  ny: { 'Skruvas fast på sidan av stolpen och slås ner i marken, utan grävning eller cement': 'Slås ner i marken, utan grävning eller cement', 'Utkastets text anger att ingen grävning eller cement behövs.': 'Nej, du slår ner ankaret direkt i marken.' },
 },
 'uppblasbar-gymnastikmatta-600-x-100-x-10-cm-mintgron-elektrisk-pump': {
   0: 'Uppblåsbar gymnastikmatta i mintgrönt och grått, 600 × 100 × 10 cm. En elektrisk pump på 600 W och en förvaringsväska ingår. Mattan bär 200 kg och väger 15,9 kg.',
@@ -80,7 +83,7 @@ module.exports = {
   6: 'Tjocklek: 10 cm', 7: 'Elanslutning: 220 till 240 V, 50/60 Hz',
   8: '600 × 100 cm och 10 cm tjock.', 9: 'Ja, en elektrisk pump på 600 W med munstycken och slang.', 10: 'Högst 3,2 PSI.',
   11: 'En nyckel till ventilen, reparationsmaterial, en bruksanvisning och en förvaringsväska.',
-  ny: { 'Mått: 600 × 100 cm': 'Mått: 600 × 100 × 10 cm', 'Hur stor är matten?': 'Hur stor är mattan?', 'Vad väger matten?': 'Vad väger mattan?', 'Belasta inte matten över 200 kg (440 lbs).': 'Belasta inte mattan med mer än 200 kg (440 lbs).',
+  ny: { 'Uppblåsbar gymnastikmatta i mintgrönt och grått, 600 × 100 × 10 cm': 'Uppblåsbar matta på 600 × 100 × 10 cm', 'Mått: 600 × 100 cm': 'Mått: 600 × 100 × 10 cm', 'Hur stor är matten?': 'Hur stor är mattan?', 'Vad väger matten?': 'Vad väger mattan?', 'Belasta inte matten över 200 kg (440 lbs).': 'Belasta inte mattan med mer än 200 kg (440 lbs).',
     'Torka av matten med en fuktad trasa och låt den torka före förvaring, och kontrollera då och då att ventilen är tät.': 'Torka av mattan med en fuktad trasa och låt den torka innan du packar ner den. Kontrollera då och då att ventilen är tät.' },
 },
 'ytterdorrhandtag-sakerhetsregel-innerknopp-dorr-35-45-mm': {
@@ -91,6 +94,8 @@ module.exports = {
   4: 'Från insidan låser du och låser upp med knoppen.', 5: 'Nycklar och monteringsskruvar ingår',
   6: '35–45 mm.', 7: '195–224 mm, och det går att justera utan att borra om dörren.', 8: 'Ja, handtaget är vändbart och passar båda.', 9: 'Ja, nycklar ingår.',
   10: 'Finns hålen i dörren räcker det med en skruvmejsel.',
+  ny: { 'Setet monteras med en skruvmejsel på några minuter enligt en instruktionsmanual i fem steg: markera dörren och borra hål, montera regeln, fäst det yttre handtaget, montera den inre knoppen och fäst låsblecken.': 'Manualen visar fem steg: markera dörren och borra hålen, montera regeln, sätt fast handtaget på utsidan, sätt fast knoppen på insidan och skruva fast låsblecken. Finns hålen redan räcker en skruvmejsel, och då tar det några minuter.',
+    'Dörrhandtagsset för ytterdörr med säkerhetsregel och innerknopp': 'Handtag, säkerhetsregel och innerknopp' },
 },
 'poolfilterbollar-bla-polyesterfiber-ersatter-sandfilter': {
   0: 'En påse blå filterbollar av 100 % polyesterfiber som ersätter sanden i sandfiltret till pool, ovanmarkspool eller akvarium. Påsen väger 1,42 kg, bollarna är 50 mm i diameter och en tvättpåse ingår.',
