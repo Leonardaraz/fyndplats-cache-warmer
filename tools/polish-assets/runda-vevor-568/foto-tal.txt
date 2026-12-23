@@ -1,0 +1,13 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+a4f4ffcb 228 3300 psi i källan är cirka 228 bar
+a4f4ffcb 3,8 1 gallon i källan är cirka 3,8 liter
+a4f4ffcb 19 5 gallon i källan är cirka 19 liter
+d667f561 13 motorskylten på bild 3 visar Hmax 13 m
+d667f561 49,7 måttskissen visar 49,7 cm
+d667f561 19,8 måttskissen visar 19,8 cm
+d667f561 25 måttskissen visar 25,0 cm
+4f298359 52,8 måttskissen visar 52,8 cm
+4f298359 18 måttskissen visar 18,0 cm
+4f298359 30,5 måttskissen visar 30,5 cm
+611a1982 278 3000 kvadratfot i källan är cirka 278 kvm
