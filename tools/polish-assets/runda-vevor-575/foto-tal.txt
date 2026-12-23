@@ -1,0 +1,5 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+be257246 6,1 omräkning, 20 fot är 6,1 m
+1a01b1ba 19 omräkning, 3/4 tum är 19 mm
+192fcb5b 10,8 omräkning, 4,25 tum är 10,8 cm
