@@ -1,0 +1,5 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+f3a81549 3,8 avstånd ur monteringsanvisningen
+5549a6ce 40 bränsleblandning 40 till 1
+5549a6ce 1 bränsleblandning 40 till 1
