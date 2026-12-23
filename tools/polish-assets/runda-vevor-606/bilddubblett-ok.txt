@@ -1,0 +1,7 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+e17e7c8a 1 4 olika vinklar på ett smalt vitt räcke
+e17e7c8a 1 5 olika vinklar på ett smalt vitt räcke
+e17e7c8a 1 6 olika vinklar på ett smalt vitt räcke
+e17e7c8a 4 5 olika vinklar på ett smalt vitt räcke
+e17e7c8a 4 6 olika vinklar på ett smalt vitt räcke
+e17e7c8a 5 6 olika vinklar på ett smalt vitt räcke

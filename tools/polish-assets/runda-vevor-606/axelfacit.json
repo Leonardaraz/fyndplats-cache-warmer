@@ -1,0 +1,38 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "0a8254e9": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "1c855fd1": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Artikelmodellnummer : EM3500-24L"
+ },
+ "83e0aee3": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "863d43f2": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "c3271fbb": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Huvudmaterial : AL6063-T5 aluminiumlegering"
+ },
+ "d1a2f92a": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Artikelmodellnummer : BT-WMB15B (med kontakt)"
+ },
+ "e17e7c8a": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "e4dc9557": {
+  "tyska": "",
+  "svenska": ""
+ }
+}

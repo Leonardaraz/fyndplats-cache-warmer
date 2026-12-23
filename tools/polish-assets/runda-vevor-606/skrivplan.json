@@ -1,0 +1,317 @@
+{
+ "runda": "runda-vevor-606",
+ "produkter": [
+  {
+   "kort": "d1a2f92a",
+   "pid": "d1a2f92a-aa71-43d5-a7e6-c3fe79d51f93",
+   "namn": "Gavelfläkt 38 cm med termostat för vind, garage och förråd",
+   "slug": "gavelflakt-38-cm-termostat",
+   "html": "<p>Gavelfläkt på 38 cm med termostat som vädrar ut varm och fuktig luft från vind, garage eller förråd. Fläkten ansluts till ett vanligt eluttag.</p>\n\n<h2>Vädrar ut värmen</h2>\n<p>Luftflödet är 2208,7 kubikmeter i timmen och för snabbt ut den instängda luften genom gaveln.</p>\n\n<h2>Startar av sig själv</h2>\n<p>Termostaten ställs mellan 0 och 60 grader, så att fläkten startar vid den värme du väljer.</p>\n\n<h2>Stålhölje med fästen</h2>\n<p>Höljet är i kolstål och fyra monteringsfästen gör det lätt att skruva fast den i väggen.</p>\n\n<h2>Enkel inkoppling</h2>\n<p>Nätsladden är 2 m och styrkabeln 1 m, med kontakt för vanligt uttag.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>38 cm diameter</p></li>\n<li><p>2208,7 kubikmeter i timmen</p></li>\n<li><p>Termostat 0 till 60 grader</p></li>\n<li><p>Hölje i kolstål</p></li>\n<li><p>Nätsladd 2 m</p></li>\n<li><p>Fyra monteringsfästen</p></li>\n<li><p>220 till 240 V</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Diameter:</span> 38 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Luftflöde:</span> 2208,7 kubikmeter i timmen</p></li>\n<li><p><span style=\"font-weight: 700\">Termostat:</span> 0 till 60 grader Celsius</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 220 till 240 V, 50 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Sladdar:</span> 2 m nätsladd och 1 m styrkabel</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 380 x 380 x 200 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Kolstål</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 5,1 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Dra ur kontakten och torka rent galler och blad med en torr trasa några gånger per säsong.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Var monterar man den?</span></p>\n<p>I en gavel eller vägg mot det fria, till exempel på vinden eller i garaget.</p>\n<p><span style=\"font-weight: 700\">Hur mycket luft flyttar den?</span></p>\n<p>2208,7 kubikmeter i timmen.</p>\n<p><span style=\"font-weight: 700\">Finns det termostat?</span></p>\n<p>Ja, den ställs mellan 0 och 60 grader.</p>\n<p><span style=\"font-weight: 700\">Vilken spänning går den på?</span></p>\n<p>220 till 240 V vid 50 Hz.</p>\n<p><span style=\"font-weight: 700\">Hur stor är den?</span></p>\n<p>380 x 380 x 200 mm.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>5,1 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Fläkten framifrån och bakifrån i silver med svart galler och styrenheten med display.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Dra ur kontakten före montering och rengöring.</li>\n<li>Håll händer och lösa föremål borta från gallret.</li>\n<li>Montera fläkten i ett torrt läge, skyddad från regn.</li>\n</ul>",
+   "seoTitel": "Gavelfläkt 38 cm med termostat | Fyndplats",
+   "seoBesk": "Gavelfläkt på 38 cm med termostat 0 till 60 grader och 2208,7 kubikmeter i timmen. Hölje i kolstål och fästen för vind och garage.",
+   "media": [
+    {
+     "id": "b379ce_fefcbc39be1b456988d751abb98bdd62~mv2.jpg",
+     "altText": "Gavelfläkten bakifrån med motor, kopplingsdosa och sladd"
+    },
+    {
+     "id": "b379ce_f519a1f1e9b340f598de07c2044e6ca7~mv2.jpg",
+     "altText": "Silverfärgad gavelfläkt framifrån med styrenhet och display"
+    },
+    {
+     "id": "b379ce_41797af6879345b494eccb0f3464f257~mv2.jpg",
+     "altText": "Gavelfläkten rakt framifrån med fyra monteringsfästen"
+    },
+    {
+     "id": "b379ce_03c09990aae642f09ae84f9ddd19b89f~mv2.jpg",
+     "altText": "Gavelfläkten snett framifrån med styrenheten bredvid"
+    },
+    {
+     "id": "b379ce_58dc2ae81c364a1881aa40ca3b75cac0~mv2.jpg",
+     "altText": "Gavelfläkten snett från sidan med svart skyddsgaller"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Värme, ventilation & AC"
+   ],
+   "sku": "FP-gavelflakt-termostat-silver",
+   "variantId": "80fa40d9-a2a4-42d0-bcbe-6a2bf4b78b16",
+   "textHash": "d250c651c3243855",
+   "textTecken": 2747
+  },
+  {
+   "kort": "e17e7c8a",
+   "pid": "e17e7c8a-e134-4922-ac52-0e1acefbb11f",
+   "namn": "Trappräcke i vit aluminium för 0 till 5 steg, vinkel 0 till 60 grader",
+   "slug": "trappracke-aluminium-vit-justerbart",
+   "html": "<p>Trappräcke i vitlackerad aluminium för ute och inne. Vinkeln ställs från 0 till 60 grader, så att räcket passar trappor med upp till 5 steg.</p>\n\n<h2>Följer trappans lutning</h2>\n<p>Lederna vid stolparna låter överliggaren vinklas efter din trappa eller stå plant.</p>\n\n<h2>Tål väder</h2>\n<p>Aluminiumet är lackerat och står emot sol och regn på verandan eller vid entrén.</p>\n\n<h2>Stadiga fötter</h2>\n<p>Varje stolpe har en fotplatta på 13,5 x 13,5 cm med fyra hål på 13 mm.</p>\n\n<h2>Tryggare steg</h2>\n<p>Ett handtag att hålla i gör trappan lättare för barn, äldre och den som bär något.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Vit aluminium</p></li>\n<li><p>0 till 60 graders vinkel</p></li>\n<li><p>För 0 till 5 steg</p></li>\n<li><p>Bär upp till 70 kg</p></li>\n<li><p>Rör på 5 cm</p></li>\n<li><p>152,8 cm långt och 91 cm högt</p></li>\n<li><p>Expanderskruvar följer med</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Material:</span> Aluminium, vitlackerad</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 152,8 x 91 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Stolpavstånd:</span> 111 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Vinkel:</span> 0 till 60 grader</p></li>\n<li><p><span style=\"font-weight: 700\">Maxlast:</span> 70 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Rördiameter:</span> 5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Fotplatta:</span> 13,5 x 13,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Stegens höjd:</span> Högst 95 cm totalt</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av räcket med mild såplösning och efterdra skruvarna ett par gånger om året.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur många steg passar det?</span></p>\n<p>Trappor med 0 till 5 steg och en total höjd på högst 95 cm.</p>\n<p><span style=\"font-weight: 700\">Går vinkeln att justera?</span></p>\n<p>Ja, från 0 till 60 grader.</p>\n<p><span style=\"font-weight: 700\">Kan det stå utomhus?</span></p>\n<p>Ja, det är gjort i lackerad aluminium.</p>\n<p><span style=\"font-weight: 700\">Hur mycket tål det?</span></p>\n<p>Upp till 70 kg.</p>\n<p><span style=\"font-weight: 700\">Vad fäster man det i?</span></p>\n<p>I ett stadigt underlag som betong eller murverk, med skruv i alla fyra hål per fotplatta.</p>\n<p><span style=\"font-weight: 700\">Hur långt är avståndet mellan stolparna?</span></p>\n<p>111 cm.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Det vita räcket i olika vinklar och monterat vid en trappa.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Belasta räcket med högst 70 kg.</li>\n<li>Förankra båda fotplattorna med alla skruvar.</li>\n<li>Kontrollera att räcket sitter stadigt före användning.</li>\n</ul>",
+   "seoTitel": "Trappräcke i vit aluminium, justerbart | Fyndplats",
+   "seoBesk": "Vitt trappräcke i aluminium för trappor med 0 till 5 steg. Vinkel 0 till 60 grader, bär upp till 70 kg och fotplattor med expanderskruv.",
+   "media": [
+    {
+     "id": "b379ce_0d421ff9709e495f88cd7f1f9d3c69a6~mv2.jpg",
+     "altText": "Vitt aluminiumräcke rakt framifrån med två stolpar"
+    },
+    {
+     "id": "b379ce_a9ad8c2abc5743519e91dbe583e8130d~mv2.jpg",
+     "altText": "Trappräcket monterat vid en tegeltrappa med fyra steg"
+    },
+    {
+     "id": "b379ce_dacc21454e3f4bc1bd6dacbad17a2287~mv2.jpg",
+     "altText": "Trappräcket vinklat uppåt åt höger på vit bakgrund"
+    },
+    {
+     "id": "b379ce_c5ec3434755f4a378943b7f7be42635a~mv2.jpg",
+     "altText": "Trappräcket vinklat sett snett från sidan"
+    },
+    {
+     "id": "b379ce_4d90c6db4f5142efb6264dd133c487e0~mv2.jpg",
+     "altText": "Trappräcket snett underifrån med svart ändplugg"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Trall & räcken"
+   ],
+   "sku": "FP-trappracke-alu-vit",
+   "variantId": "1ffdc4e2-3807-4bff-add9-1a5add688782",
+   "textHash": "c40b981049884f26",
+   "textTecken": 2701
+  },
+  {
+   "kort": "c3271fbb",
+   "pid": "c3271fbb-0859-45ed-8efe-938023a8e33a",
+   "namn": "Justerbara byggstyltor i aluminium 61 till 102 cm, för målning och gips",
+   "slug": "byggstyltor-aluminium-justerbara",
+   "html": "<p>Justerbara byggstyltor i blå aluminium som ger dig 61 till 102 cm extra höjd. Du kan måla, spackla och sätta gips i takhöjd och gå fritt längs väggen.</p>\n\n<h2>Höjd efter jobbet</h2>\n<p>Höjden ställs med skruvar mellan 61 och 102 cm.</p>\n\n<h2>Spända fötter och ben</h2>\n<p>Fotfästet har 3 lägen för fötter på 28 till 33 cm, och remmar av nylon håller ben och fot på plats.</p>\n\n<h2>Skönt för smalbenen</h2>\n<p>Benskydd av oxfordtyg med skumfoder dämpar trycket mot benet.</p>\n\n<h2>Fjädring och grepp</h2>\n<p>Dubbla fjädrar mjukar upp stegen och gummisulorna ger grepp mot golvet.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Höjd 61 till 102 cm</p></li>\n<li><p>Bär upp till 100 kg</p></li>\n<li><p>Aluminiumlegering</p></li>\n<li><p>Dubbla fjädrar</p></li>\n<li><p>Halkfria gummisulor</p></li>\n<li><p>Fot 28 till 33 cm</p></li>\n<li><p>Vikt 6,8 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Höjd:</span> 61 till 102 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Maxlast:</span> 100 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Fotlängd:</span> 28 till 33 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Aluminiumlegering</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Blå</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 6,8 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av damm och spackel efter arbetet och kontrollera skruvar, fjädrar och remmar före varje användning.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur höga blir styltorna?</span></p>\n<p>De ställs från 61 till 102 cm.</p>\n<p><span style=\"font-weight: 700\">Vilka fötter passar?</span></p>\n<p>Fötter med en längd på 28 till 33 cm.</p>\n<p><span style=\"font-weight: 700\">Hur mycket bär de?</span></p>\n<p>Upp till 100 kg.</p>\n<p><span style=\"font-weight: 700\">Vad används de till?</span></p>\n<p>Till exempel gipsarbete, målning, elarbete och trädbeskärning.</p>\n<p><span style=\"font-weight: 700\">Vad väger de?</span></p>\n<p>6,8 kg.</p>\n<p><span style=\"font-weight: 700\">Har de benskydd?</span></p>\n<p>Ja, med skumfoder och justerbara remmar.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Styltorna framifrån och från sidan, spända på benen och i bruk vid målning.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Gå på plant och städat golv, håll dig borta från trappor och sluttningar.</li>\n<li>Spänn alla remmar före start.</li>\n<li>Belasta med högst 100 kg.</li>\n<li>Öva nära en vägg tills du känner dig säker.</li>\n</ul>",
+   "seoTitel": "Byggstyltor i aluminium 61 till 102 cm | Fyndplats",
+   "seoBesk": "Justerbara byggstyltor i aluminium med höjd 61 till 102 cm, dubbla fjädrar, halkfria sulor och benskydd. Bär upp till 100 kg.",
+   "media": [
+    {
+     "id": "b379ce_abfaede904f9477faa4298b254bb487a~mv2.jpg",
+     "altText": "Blå byggstyltor framifrån med fotfästen och remmar"
+    },
+    {
+     "id": "b379ce_bb4dc420607b41d8b4e2fd4bfc8ae189~mv2.jpg",
+     "altText": "Man på styltor målar ett tak i ett rum"
+    },
+    {
+     "id": "b379ce_f91faa14897d426ca072d98adaeebf01~mv2.jpg",
+     "altText": "Närbild på styltorna spända på ett par ben"
+    },
+    {
+     "id": "b379ce_5034b1d7ad8e4e26a584611674f5d92c~mv2.jpg",
+     "altText": "Styltorna snett från sidan med benskydd"
+    },
+    {
+     "id": "b379ce_845a0e0f9c6948708cc92d21284b03e9~mv2.jpg",
+     "altText": "Styltorna bredvid varandra med fjädrar synliga"
+    },
+    {
+     "id": "b379ce_334d2e5480c24102bc34c3e449805003~mv2.jpg",
+     "altText": "Styltorna utdragna till en högre höjd"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Byggmaterial & byggverktyg"
+   ],
+   "sku": "FP-byggstyltor-alu-bla",
+   "variantId": "8a2a44f9-4cfc-4cd7-a471-7cc4ca3f3e04",
+   "textHash": "ffc374a24d942c1a",
+   "textTecken": 2505
+  },
+  {
+   "kort": "83e0aee3",
+   "pid": "83e0aee3-2651-4128-a97e-d9e42fa1a40f",
+   "namn": "Trädgårdsbänk 127 cm i stål med mönstrat ryggstöd i antik brons",
+   "slug": "tradgardsbank-127-cm-antik-brons",
+   "html": "<p>Trädgårdsbänk på 127 cm med stomme i kolstål och antikbronsfärgat ryggstöd med växtmönster. Plats för 2 till 3 personer på uteplatsen eller i trädgården.</p>\n\n<h2>Dekorativ rygg</h2>\n<p>Ryggstödet har ett mönster av blad och ax som gör bänken till en blickfång i trädgården.</p>\n\n<h2>Stomme i stål</h2>\n<p>Ram och sits är i kolstål och ryggstödet i PVC.</p>\n\n<h2>Sittvänliga armstöd</h2>\n<p>Armstöden har rundade former och den böjda sitsen gör bänken skön att slå sig ner på.</p>\n\n<h2>Snabbt ihopsatt</h2>\n<p>Delarna är förmonterade och skruvar och anvisning följer med.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>127 cm bred</p></li>\n<li><p>Ram i kolstål</p></li>\n<li><p>Mönstrat ryggstöd</p></li>\n<li><p>Antik bronsfärg</p></li>\n<li><p>Armstöd på båda sidor</p></li>\n<li><p>Plats för 2 till 3 personer</p></li>\n<li><p>Vikt 9,49 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 1270 x 520 x 770 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Ram och sits:</span> Kolstål</p></li>\n<li><p><span style=\"font-weight: 700\">Ryggstöd:</span> PVC</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Antik brons</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 9,49 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av med en fuktig trasa och måla bättringsfärg på repor så att stålet hålls skyddat. Ställ bänken under tak på vintern.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur bred är bänken?</span></p>\n<p>127 cm.</p>\n<p><span style=\"font-weight: 700\">Hur många får plats?</span></p>\n<p>2 till 3 personer.</p>\n<p><span style=\"font-weight: 700\">Vad är den gjord av?</span></p>\n<p>Ram och sits i kolstål, ryggstöd i PVC.</p>\n<p><span style=\"font-weight: 700\">Hur monteras den?</span></p>\n<p>Delarna är förmonterade och skruvar följer med, så den går snabbt att sätta ihop.</p>\n<p><span style=\"font-weight: 700\">Vilken färg har den?</span></p>\n<p>Antik brons.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>9,49 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bänken framifrån och snett från båda sidor, samt i en trädgård.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Ställ bänken på plant och fast underlag.</li>\n<li>Dra åt alla skruvar före användning.</li>\n</ul>",
+   "seoTitel": "Trädgårdsbänk 127 cm i antik brons | Fyndplats",
+   "seoBesk": "Trädgårdsbänk på 127 cm med stomme i kolstål, mönstrat ryggstöd och armstöd i antik brons. Plats för 2 till 3 personer.",
+   "media": [
+    {
+     "id": "b379ce_b2f0dad8a12a46389735bfd751b5e8ea~mv2.jpg",
+     "altText": "Bronsfärgad bänk med mönstrat ryggstöd framifrån"
+    },
+    {
+     "id": "b379ce_1aa5640449f348bc9ed9a207155a1e78~mv2.jpg",
+     "altText": "Bänken på en stenlagd plats framför en gräsmatta"
+    },
+    {
+     "id": "b379ce_b77004b5dd9244739ab3c116cd08d97a~mv2.jpg",
+     "altText": "Bänken snett från vänster med armstöd"
+    },
+    {
+     "id": "b379ce_92ad495ad3a04d89b391bd0985c7374d~mv2.jpg",
+     "altText": "Bänken snett från höger med ribbad sits"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Trädgårdsdekor & Belysning"
+   ],
+   "sku": "FP-tradgardsbank-brons",
+   "variantId": "c6de8aa4-7198-4e42-8e82-2c8a27058d9a",
+   "textHash": "1483f1b532ea513e",
+   "textTecken": 2278
+  },
+  {
+   "kort": "863d43f2",
+   "pid": "863d43f2-df35-4665-b170-5086caea5a63",
+   "namn": "Elektriskt stekbord 2000 W med 8 mm järnplatta på 355 x 300 mm",
+   "slug": "stekbord-elektriskt-2000-w-jarnplatta",
+   "html": "<p>Elektriskt stekbord på 2000 W med 8 mm tjock järnplatta på 355 x 300 mm. Rostfritt hölje, stänkskydd, två skrapor och två borstar för kök och servering.</p>\n\n<h2>Tjock järnplatta</h2>\n<p>Den 8 mm tjocka plattan håller värmen jämn när du steker pannkakor, biffar och grönsaker.</p>\n\n<h2>Värmen ställs steglöst</h2>\n<p>Vredet ställer temperaturen från 50 till 300 grader och lamporna visar när elementet värmer.</p>\n\n<h2>Stänk hålls inne</h2>\n<p>Höga kanter på tre sidor fångar fett och smulor.</p>\n\n<h2>Verktyg följer med</h2>\n<p>Två skrapor och två borstar finns med för vändning och rengöring.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>2000 W</p></li>\n<li><p>Stekyta 355 x 300 mm</p></li>\n<li><p>Järnplatta 8 mm</p></li>\n<li><p>50 till 300 grader</p></li>\n<li><p>Rostfritt hölje</p></li>\n<li><p>Två skrapor och två borstar</p></li>\n<li><p>Vikt 11,35 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 2000 W</p></li>\n<li><p><span style=\"font-weight: 700\">Stekyta:</span> 355 x 300 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Plattans tjocklek:</span> 8 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Temperatur:</span> 50 till 300 grader Celsius</p></li>\n<li><p><span style=\"font-weight: 700\">Hölje:</span> Rostfritt stål</p></li>\n<li><p><span style=\"font-weight: 700\">Stekplatta:</span> Järn</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 11,35 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Låt plattan svalna, skrapa bort rester och torka in lite matolja så att järnet hålls fritt från rost.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur stor är stekytan?</span></p>\n<p>355 x 300 mm.</p>\n<p><span style=\"font-weight: 700\">Hur varmt blir den?</span></p>\n<p>Upp till 300 grader.</p>\n<p><span style=\"font-weight: 700\">Vad följer med?</span></p>\n<p>Två skrapor och två borstar.</p>\n<p><span style=\"font-weight: 700\">Vad är plattan gjord av?</span></p>\n<p>Järn, 8 mm tjock.</p>\n<p><span style=\"font-weight: 700\">Hur mycket effekt drar den?</span></p>\n<p>2000 W.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>11,35 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Stekbordet med skrapor och borstar, på en bänk, med mat på plattan och uppifrån.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Ytorna blir mycket heta, använd grytvantar.</li>\n<li>Håll barn på avstånd under och efter användning.</li>\n<li>Anslut till ett jordat uttag och håll sladden borta från plattan.</li>\n</ul>",
+   "seoTitel": "Elektriskt stekbord 2000 W, järnplatta | Fyndplats",
+   "seoBesk": "Elektriskt stekbord på 2000 W med 8 mm järnplatta, 355 x 300 mm, temperatur 50 till 300 grader och rostfritt hölje med skrapor och borstar.",
+   "media": [
+    {
+     "id": "b379ce_289d35c325884489997aaeed923b9aef~mv2.jpg",
+     "altText": "Rostfritt stekbord med slät platta, skrapor och borstar bredvid"
+    },
+    {
+     "id": "b379ce_1ab29fa213ce4c0996792c1e24958e90~mv2.jpg",
+     "altText": "Stekbordet uppställt på en träbänk i ett kök"
+    },
+    {
+     "id": "b379ce_30e51c3af07f42a4871d89010d65c842~mv2.jpg",
+     "altText": "Stekbordet med grillspett, räkor och sparris på plattan"
+    },
+    {
+     "id": "b379ce_0f556076742c4658b8d9083cffad940f~mv2.jpg",
+     "altText": "Stekbordets front med vred, lampor och utdragslåda"
+    },
+    {
+     "id": "b379ce_9f0718d37d0248f584b9672ed98975ae~mv2.jpg",
+     "altText": "Järnplattan sedd rakt uppifrån"
+    },
+    {
+     "id": "b379ce_5e4cf61a8bc44bb9b7c038acd15c5e2c~mv2.jpg",
+     "altText": "Stekbordet snett framifrån med sidogaller"
+    }
+   ],
+   "kat": [
+    "Företag & Proffs",
+    "Storkök & restaurang"
+   ],
+   "sku": "FP-stekbord-jarnplatta-2000w",
+   "variantId": "55e99db2-1cfa-47e7-9ec8-12ff1792adcd",
+   "textHash": "ee31b762c2245863",
+   "textTecken": 2494
+  },
+  {
+   "kort": "0a8254e9",
+   "pid": "0a8254e9-ad11-4399-81f7-f32acab19e68",
+   "namn": "Bärbart digitalpiano 88 halvviktade tangenter, svart, 128 ljud och pedal",
+   "slug": "digitalpiano-88-tangenter-barbart",
+   "html": "<p>Bärbart digitalpiano i svart med 88 halvviktade tangenter, 128 ljud och 128 rytmer. Inbyggda stereohögtalare gör att du kan spela direkt.</p>\n\n<h2>Full klaviatur</h2>\n<p>88 halvviktade tangenter ger en spelkänsla som påminner om ett piano.</p>\n\n<h2>Ljud att utforska</h2>\n<p>128 instrumentljud och 128 rytmer gör övningen roligare, och en display visar vad du valt.</p>\n\n<h2>Högtalare i pianot</h2>\n<p>Inbyggda stereohögtalare ger klart ljud för övning och spel hemma.</p>\n\n<h2>Tillbehör för start</h2>\n<p>Pedal, strömadapter, USB-kabel, notställ och klisterlappar med noter följer med.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>88 halvviktade tangenter</p></li>\n<li><p>128 instrumentljud</p></li>\n<li><p>128 rytmer</p></li>\n<li><p>Inbyggda stereohögtalare</p></li>\n<li><p>Pedal och notställ</p></li>\n<li><p>LED-display med 3 siffror</p></li>\n<li><p>Hölje i HIPS-plast</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Tangenter:</span> 88, halvviktade</p></li>\n<li><p><span style=\"font-weight: 700\">Ljud:</span> 128</p></li>\n<li><p><span style=\"font-weight: 700\">Rytmer:</span> 128</p></li>\n<li><p><span style=\"font-weight: 700\">Högtalare:</span> Inbyggda, stereo</p></li>\n<li><p><span style=\"font-weight: 700\">Display:</span> LED, 3 siffror</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> HIPS-plast</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Svart</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av tangenterna med en torr eller lätt fuktad trasa och förvara pianot torrt och skyddat från damm.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur många tangenter har det?</span></p>\n<p>88 halvviktade tangenter.</p>\n<p><span style=\"font-weight: 700\">Finns det högtalare?</span></p>\n<p>Ja, inbyggda stereohögtalare.</p>\n<p><span style=\"font-weight: 700\">Följer en pedal med?</span></p>\n<p>Ja, en pedal följer med.</p>\n<p><span style=\"font-weight: 700\">Hur många ljud finns det?</span></p>\n<p>128 ljud och 128 rytmer.</p>\n<p><span style=\"font-weight: 700\">Passar det nybörjare?</span></p>\n<p>Ja, och även vana spelare som vill öva hemma.</p>\n<p><span style=\"font-weight: 700\">Går det att bära med sig?</span></p>\n<p>Ja, det är en klaviatur som ställs på ett bord eller stativ och flyttas lätt mellan rummen.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Det svarta pianot från olika håll och tillbehören.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Använd den medföljande strömadaptern.</li>\n<li>Håll vätskor borta från pianot.</li>\n</ul>",
+   "seoTitel": "Bärbart digitalpiano 88 tangenter, svart | Fyndplats",
+   "seoBesk": "Svart digitalpiano med 88 halvviktade tangenter, 128 ljud, 128 rytmer, stereohögtalare och pedal. Strömadapter och notställ följer med.",
+   "media": [
+    {
+     "id": "b379ce_fecf20dadd5046a7b75455af6190406e~mv2.jpg",
+     "altText": "Svart digitalpiano med notställ, pedal, adapter och kabel"
+    },
+    {
+     "id": "b379ce_e5a61be1e20f4b9a8686306f28f0f8cf~mv2.jpg",
+     "altText": "Digitalpianot framifrån med tillbehören bredvid"
+    },
+    {
+     "id": "b379ce_82b32a1337e543f09176bcfee9678e1a~mv2.jpg",
+     "altText": "Närbild på panelen och tangenterna från sidan"
+    },
+    {
+     "id": "b379ce_53cf34fdd30f40fc9c2b281fd828d359~mv2.jpg",
+     "altText": "Digitalpianot snett bakifrån med notställ"
+    },
+    {
+     "id": "b379ce_e48d8c79009a4927b085b1d3cf065d59~mv2.jpg",
+     "altText": "Digitalpianot snett uppifrån"
+    }
+   ],
+   "kat": [
+    "Sport & Fritid",
+    "Hobby & musik"
+   ],
+   "sku": "FP-digitalpiano-88-svart",
+   "variantId": "38b22cd1-6506-4041-bdaa-818cf9b7cf13",
+   "textHash": "e27cd03fb8ba739f",
+   "textTecken": 2516
+  },
+  {
+   "kort": "1c855fd1",
+   "pid": "1c855fd1-fb1a-48fa-a118-bd100b7330c5",
+   "namn": "Hybridväxelriktare 3500 W, 24 V till 230 V med MPPT 100 A, ren sinus",
+   "slug": "hybridvaxelriktare-3500-w-24-v",
+   "html": "<p>Hybridväxelriktare på 3500 W för fristående solcellssystem. Den gör om 24 V från batteriet till 230 V och laddar batteriet med en MPPT-regulator på 100 A.</p>\n\n<h2>Växelriktare och laddare i ett</h2>\n<p>En enhet sköter både omvandlingen till 230 V och laddningen från solpanelerna.</p>\n\n<h2>Ren sinusvåg</h2>\n<p>Utgången ger ren sinusvåg, vilket passar känslig elektronik.</p>\n\n<h2>Snabb omkoppling</h2>\n<p>Svarstiden är 10 ms i UPS-läge och 20 ms för vanliga apparater.</p>\n\n<h2>Passar flera batterier</h2>\n<p>Kan användas med 24 V bly-, litium- och LiFePO4-batterier.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>3500 W uteffekt</p></li>\n<li><p>Ren sinusvåg</p></li>\n<li><p>MPPT-regulator 100 A</p></li>\n<li><p>Solpaneler 60 till 500 V DC</p></li>\n<li><p>Batteri 24 V</p></li>\n<li><p>Upp till 4000 W solceller</p></li>\n<li><p>Vikt 6,1 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Uteffekt:</span> 3500 W</p></li>\n<li><p><span style=\"font-weight: 700\">Utspänning:</span> 220/230 V AC, 50/60 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Batteri:</span> 24 V, bly, litium eller LiFePO4</p></li>\n<li><p><span style=\"font-weight: 700\">Laddström:</span> Upp till 100 A</p></li>\n<li><p><span style=\"font-weight: 700\">Solingång:</span> 60 till 500 V DC</p></li>\n<li><p><span style=\"font-weight: 700\">Solpanelseffekt:</span> Upp till 4000 W</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 365 x 308 x 105 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 6,1 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Håll ventilationsöppningarna fria från damm och kontrollera att anslutningarna sitter åtdragna.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken batterispänning krävs?</span></p>\n<p>24 V.</p>\n<p><span style=\"font-weight: 700\">Vilka batterityper passar?</span></p>\n<p>Bly, litium och LiFePO4.</p>\n<p><span style=\"font-weight: 700\">Hur mycket solpanel kan kopplas in?</span></p>\n<p>Upp till 4000 W med 60 till 500 V DC.</p>\n<p><span style=\"font-weight: 700\">Vilken utspänning ger den?</span></p>\n<p>220 till 230 V, 50 eller 60 Hz.</p>\n<p><span style=\"font-weight: 700\">Vem får installera den?</span></p>\n<p>En behörig elektriker.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>6,1 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Enheten i vitt och orange med display och knappar, framifrån, från sidan och liggande.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Installationen ska göras av en behörig elektriker.</li>\n<li>Sätt säkringar på batteri- och solsidan.</li>\n<li>Montera på en obrännbar vägg med fri luft runt om.</li>\n</ul>",
+   "seoTitel": "Hybridväxelriktare 3500 W 24 V, MPPT | Fyndplats",
+   "seoBesk": "Hybridväxelriktare på 3500 W med ren sinusvåg, 24 V batteri, MPPT 100 A och solingång 60 till 500 V DC för fristående solcellssystem.",
+   "media": [
+    {
+     "id": "b379ce_9e957ca675804439ba189287a82bfa3b~mv2.jpg",
+     "altText": "Vit och orange växelriktare med display och antenn bredvid"
+    },
+    {
+     "id": "b379ce_4ad8f27157c141a6bd2ded1e0eb90de0~mv2.jpg",
+     "altText": "Växelriktaren rakt framifrån med display och knappar"
+    },
+    {
+     "id": "b379ce_c88731cff655441e810bc724f6d2d11d~mv2.jpg",
+     "altText": "Växelriktaren snett från sidan med ventilationsgaller"
+    },
+    {
+     "id": "b379ce_95e9ee6b55dc4953b6bfe145dbb685d7~mv2.jpg",
+     "altText": "Växelriktaren liggande med anslutningar synliga"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Elbilsladdning & solenergi"
+   ],
+   "sku": "FP-hybridvaxelriktare-3500w",
+   "variantId": "b176d5b9-e805-40c8-89cd-d180be3b3c60",
+   "textHash": "fa0a47c12a5dbf7f",
+   "textTecken": 2643
+  },
+  {
+   "kort": "e4dc9557",
+   "pid": "e4dc9557-738c-4801-86bd-e99abd0a539a",
+   "namn": "Projektorduk 100 tum 16:9 på stativ med platta fötter och bärväska",
+   "slug": "projektorduk-platta-fotter-100",
+   "html": "<p>Projektorduk på 100 tum i formatet 16:9 för filmkvällar ute och inne. Stativet har platta fötter och duken i tvättbar oxford går att visa framifrån eller bakifrån.</p>\n\n<h2>Stor bild i trädgården</h2>\n<p>Duken mäter 2350 x 1380 mm och ger plats för hela sällskapet.</p>\n\n<h2>Se från sidan</h2>\n<p>Betraktningsvinkeln är 160 grader, så att även de som sitter långt ut ser bra.</p>\n\n<h2>Tvättbar duk</h2>\n<p>Duken är i polyester av oxfordtyp och kan tvättas när den blivit smutsig.</p>\n\n<h2>Lätt att ta med</h2>\n<p>Stativet väger 4 kg tillsammans med duken och packas i väskan.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>100 tum, 16:9</p></li>\n<li><p>Betraktningsvinkel 160 grader</p></li>\n<li><p>Fram- och bakprojektion</p></li>\n<li><p>Tvättbar oxfordduk</p></li>\n<li><p>Stativ på platta fötter</p></li>\n<li><p>Bärväska, linor och pinnar</p></li>\n<li><p>Vikt 4 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Storlek:</span> 100 tum, 16:9</p></li>\n<li><p><span style=\"font-weight: 700\">Dukmått:</span> 2350 x 1380 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Yttermått:</span> 2380 x 665 x 2050 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Polyester, oxford</p></li>\n<li><p><span style=\"font-weight: 700\">Betraktningsvinkel:</span> 160 grader</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 4 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Skölj eller torka av duken med mild såplösning och låt den torka helt före den packas ihop.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur stor är bilden?</span></p>\n<p>100 tum i formatet 16:9.</p>\n<p><span style=\"font-weight: 700\">Kan man visa från baksidan?</span></p>\n<p>Ja, duken klarar både fram- och bakprojektion.</p>\n<p><span style=\"font-weight: 700\">Går duken att tvätta?</span></p>\n<p>Ja.</p>\n<p><span style=\"font-weight: 700\">Passar den utomhus?</span></p>\n<p>Ja, förankra den med linorna och pinnarna.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>4 kg.</p>\n<p><span style=\"font-weight: 700\">Finns väska?</span></p>\n<p>Ja, en bärväska följer med.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Duken på stativ framifrån, i en trädgård på kvällen och med olika motiv.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Förankra stativet med linorna och pinnarna utomhus.</li>\n<li>Ta in duken vid hård vind.</li>\n</ul>",
+   "seoTitel": "Projektorduk 100 tum 16:9 med stativ | Fyndplats",
+   "seoBesk": "Projektorduk på 100 tum, 16:9, med stativ på platta fötter, tvättbar oxford, 160 graders vinkel, linor, pinnar och bärväska.",
+   "media": [
+    {
+     "id": "b379ce_2310f47f7b884313b2b79160f27a115c~mv2.jpg",
+     "altText": "Projektorduk på stativ med två glada personer i bilden"
+    },
+    {
+     "id": "b379ce_8475644d13a44165bf0f3880075687ad~mv2.jpg",
+     "altText": "Projektorduken i en trädgård på kvällen med publik"
+    },
+    {
+     "id": "b379ce_6fac806be2a94c669a71c4b66eee13bd~mv2.jpg",
+     "altText": "Projektorduken framifrån med en festbild"
+    },
+    {
+     "id": "b379ce_305b330552194174aa703f4bb04ba7c0~mv2.jpg",
+     "altText": "Projektorduken snett från sidan med konfettimotiv"
+    },
+    {
+     "id": "b379ce_361ab42ba13c4498980ee76591dafeb8~mv2.jpg",
+     "altText": "Projektorduken med en fotbollsmatch i bild"
+    }
+   ],
+   "kat": [
+    "Hem & Inredning",
+    "Projektordukar"
+   ],
+   "sku": "FP-projektorduk-platta-fotter-100",
+   "variantId": "431ab1c5-70d7-4fc8-898b-6b0c7cd5d9ec",
+   "textHash": "80fc94656ea93164",
+   "textTecken": 2376
+  }
+ ]
+}
