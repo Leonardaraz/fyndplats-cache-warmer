@@ -1,0 +1,144 @@
+{
+  "ba071d3a": {
+    "productId": "ba071d3a-de76-4680-815c-6ae910f9575a",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "c0693dd3": {
+    "productId": "c0693dd3-9bee-4d7c-9c96-5d3aa424c963",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1nsigs9",
+        "betyg": 5,
+        "datum": "2026-09-15",
+        "foton": 0,
+        "text": "Je l'ai acheté ya 2 mois je m'en suis servi sur un mini bus chinois s'était bien grippé et avec cette appareil sans forcer génial je recommande sa me facilite le boulot"
+      }
+    ]
+  },
+  "f11c0b71": {
+    "productId": "f11c0b71-e141-4454-90c1-0155a7642766",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-jkzsa2",
+        "betyg": 5,
+        "datum": "2026-09-21",
+        "foton": 2,
+        "text": "L-am cumpărat de doua săptămâni și ieri l-am ars cu ulei de avocado apoi am gătit Sunt mulțumit, coace foarte bine."
+      },
+      {
+        "id": "gen-4bsjyi",
+        "betyg": 4,
+        "datum": "2026-09-26",
+        "foton": 1,
+        "namn": true,
+        "text": "Ik heb het doosje net open gemaakt en ik mist die potjes van mijn Vevor grill, hoe kunnen we dat oplossen? Groetjes ‹NAMN› ‹NAMN›."
+      }
+    ]
+  },
+  "78991c16": {
+    "productId": "78991c16-0b0c-4c47-8da6-f7a88286a4bf",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-s06njz",
+        "betyg": 5,
+        "datum": "2026-10-22",
+        "foton": 0,
+        "text": "Matériel très solide d'une qualité supérieure selon, mes critères vous pouvez y aller les yeux fermé!"
+      },
+      {
+        "id": "gen-19fzn0p",
+        "betyg": 5,
+        "datum": "2026-09-30",
+        "foton": 0,
+        "text": "Llegó bien, casi al raz del tiempo que lo necesitaba"
+      },
+      {
+        "id": "gen-1yeapa3",
+        "betyg": 5,
+        "datum": "2025-04-09",
+        "foton": 1,
+        "text": "Parfait pour fabriquer une table cnc! bon réglage peu de jeu facile pour une table et prix au top pas trouvé moins cher."
+      }
+    ]
+  },
+  "bc60a895": {
+    "productId": "bc60a895-06a0-4fae-8586-0241619debd3",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-1o9rsam",
+        "betyg": 4,
+        "datum": "2026-10-03",
+        "foton": 0,
+        "text": "Grande glacière qui fait un froid efficace. Dommage que la connectivité ne soit pas fiable. Tout est réglable depuis l'application et c'est très pratique, par contre ça ne marche pas à chaque fois (50% environ). Il faut supprimer la glacière de l'application puis la recréer pour avoir à nouveau accès à tous les paramètres."
+      }
+    ]
+  },
+  "054d85d7": {
+    "productId": "054d85d7-e3d6-4b52-be47-46197644050b",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "8e53259a": {
+    "productId": "8e53259a-81b7-4eb7-ac46-134de2acf4e7",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": [
+      {
+        "id": "gen-14jahdd",
+        "betyg": 4,
+        "datum": "2026-09-16",
+        "foton": 0,
+        "text": "La verdad que está bien por el precio que tiene es todo plástico pero resistente contento con el carrete"
+      }
+    ]
+  },
+  "070af8ca": {
+    "productId": "070af8ca-29cf-4fdf-9808-a806b9978fcd",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-o5f20s",
+        "betyg": 4,
+        "datum": "2026-10-11",
+        "foton": 0,
+        "text": "Bon produit permet d'aller ou une douille ne passe pas"
+      }
+    ]
+  }
+}
