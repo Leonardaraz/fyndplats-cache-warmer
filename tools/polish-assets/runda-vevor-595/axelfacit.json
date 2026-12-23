@@ -1,0 +1,39 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "194e8930": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Huvudmaterial : Q235B"
+ },
+ "27d8a28d": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Fritt luftflöde : 3,5 CFM/99 L/min"
+ },
+ "52c316f5": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "a29e5e4f": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "a8c85be4": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Robust ramtyp: 90L, B3-ram, 24 mm kilaxel, axellängd: 50 mm, kilspårsstorlek: 8 mm. | Artikelmodellnummer : ML90L-2-2.2kW-B3 (IP55) | Ramstorlek : 90L, B3"
+ },
+ "c022d86f": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Artikelmodellnummer : EV-B06-EU003B"
+ },
+ "c244b642": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "e96d5520": {
+  "tyska": "",
+  "svenska": ""
+ }
+}

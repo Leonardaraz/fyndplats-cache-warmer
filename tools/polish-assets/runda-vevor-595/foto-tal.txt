@@ -1,0 +1,6 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+27d8a28d 230 märkskylten på foto 4: AC230V
+27d8a28d 50 märkskylten på foto 4: 50Hz
+52c316f5 1,8 omräkning av 6 fot
+52c316f5 2,4 omräkning av 8 fot
