@@ -1,0 +1,4 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+a191bdf3 48 omräkning, 700 psi är omkring 48 bar
+a191bdf3 7 omräkning, 100 psi är knappt 7 bar
