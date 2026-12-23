@@ -1,0 +1,9 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+de445a4a 17 170 mm
+7af69da8 10 102,8 cm
+6e9cf23f 3,2 8 paneler 2,45 x 0,166 m
+feceafb4 152 1524 mm
+feceafb4 10 101,6 mm
+feceafb4 33 331 mm
+feceafb4 7 76 mm
