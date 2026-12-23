@@ -1,0 +1,89 @@
+{
+  "99bc74d3": {
+    "productId": "99bc74d3-1bfc-49dd-838b-8e3ba3d15928",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "b78a3655": {
+    "productId": "b78a3655-be5d-45d5-95ad-4b597848affe",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "8bd0ddde": {
+    "productId": "8bd0ddde-bed7-495b-ba66-2ba11a4e7981",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "9bab5325": {
+    "productId": "9bab5325-1f55-48a5-bfcf-7081debb2969",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "64d07c87": {
+    "productId": "64d07c87-7caa-492d-b107-77a4f2d615c4",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "959f2e6c": {
+    "productId": "959f2e6c-b661-4e5a-906e-b3e45c4afeb6",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "fc2d3119": {
+    "productId": "fc2d3119-5fa7-4e48-a8fd-b4d8f1d1873c",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "dfffb7e0": {
+    "productId": "dfffb7e0-e268-46eb-90ac-56c7872c08b8",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1x6dkfr",
+        "betyg": 5,
+        "datum": "2026-11-06",
+        "foton": 0,
+        "text": "Was simple and easy to construct. A great price for it as well."
+      },
+      {
+        "id": "gen-3n9pj1",
+        "betyg": 4,
+        "datum": "2026-10-25",
+        "foton": 0,
+        "text": "Delivered fast. Everything as expected. I'm happy with the product and the delivery"
+      }
+    ]
+  }
+}
