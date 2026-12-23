@@ -1,0 +1,7 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+87224713 68 680 mm i källan är 68 cm
+87224713 40 400 mm i källan är 40 cm
+87224713 88 880 mm i källan är 88 cm
+e5d70800 4 0,4 cm i källan är 4 mm
+e5d70800 11,8 1188,7 cm i källan är cirka 11,8 m
