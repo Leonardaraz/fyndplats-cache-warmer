@@ -1,0 +1,6 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+aaae8b9f 213 213,36 cm avrundat
+4762b72d 100 1000 mm omräknat
+4762b72d 1 1 meter fallhöjd ur varningen
+0bb3b8e7 195 1950 mm omräknat
