@@ -1,0 +1,10 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+7dc7a0e6 12 12 V på etiketten
+7dc7a0e6 50 50/60 Hz på etiketten
+7dc7a0e6 60 50/60 Hz på etiketten
+4509fd70 220 220 V på etiketten
+4509fd70 50 50 Hz på etiketten
+7e4099f4 4 fyra pinnar räknade på bilderna
+8d9c70eb 4 fyra stänger räknade på bilderna
+37b3d478 2 dubbla motorer
