@@ -60,12 +60,12 @@ describe("betalsätten och vem som tar dem", () => {
   });
 
   it("köpvillkoren § 4 säger att Stripe tar kort och plånböcker, och Klarna sitt eget", () => {
-    const villkor = las("app", "kopvillkor", "page.tsx");
-    const p4 = villkor.slice(villkor.indexOf('id="betalning"'), villkor.indexOf('id="leverans"'));
+    const text = las("app", "kopvillkor", "villkorstext.tsx");
+    const p4 = text.slice(text.indexOf('id="betalning"'), text.indexOf('id="leverans"'));
     assert.match(p4, /Kort, Apple Pay och Google Pay hanteras av vår betaltjänstleverantör <strong>Stripe<\/strong>/);
     assert.match(p4, /När du betalar med Klarna sker betalningen direkt till Klarna/);
     // Korta sammanfattningen överst säger samma sak.
-    assert.match(villkor, /rubrik: "Betalning",\n\s+text: "Kort, Apple Pay och Google Pay via Stripe, eller Klarna/);
+    assert.match(las("app", "kopvillkor", "page.tsx"), /rubrik: "Betalning",\n\s+text: "Kort, Apple Pay och Google Pay via Stripe, eller Klarna/);
   });
 
   it("tacksidan beskriver inte kundens betalning som Klarna", () => {

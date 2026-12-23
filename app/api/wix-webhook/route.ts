@@ -26,6 +26,7 @@ import { render } from "@react-email/render";
 import { Resend } from "resend";
 import { getGpsr } from "@/lib/gpsr";
 import { byggOrderSakerhet } from "@/lib/gpsr-order";
+import { villkorsbilagor } from "@/lib/villkorsbilagor";
 import OrderConfirmationEmail, {
   type OrderConfirmationProps,
   type OrderLineItem,
@@ -1497,13 +1498,15 @@ export async function POST(req: NextRequest) {
           console.error("[wix-webhook] produktsäkerhet till orderbekräftelsen misslyckades (skickar utan)", err);
         }
         try {
-          const html = await render(OrderConfirmationEmail(props));
+          const bilagor = await villkorsbilagor();
+          const html = await render(OrderConfirmationEmail({ ...props, villkorBifogade: Boolean(bilagor) }));
           const sent = await resend.emails.send({
             from: FROM,
             to: customer.email,
             replyTo: REPLY_TO,
             subject: `Tack för din beställning ${props.orderNumber}`,
             html,
+            attachments: bilagor,
           });
           if (sent.error) {
             console.error("[wix-webhook] Resend order_created fel", sent.error);

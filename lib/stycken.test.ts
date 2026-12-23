@@ -281,7 +281,7 @@ describe("recensionen ritas som stycken i följd", () => {
 });
 
 describe("köpvillkoren", () => {
-  const k = las("app", "kopvillkor", "page.tsx");
+  const k = las("app", "kopvillkor", "villkorstext.tsx");
 
   it("inget stycke i källan är längre än 84 ord (mätt: 184 och 173 ord pekades ut, sidor utan fynd hade högst 84)", () => {
     const stycken = [...k.matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) => m[1].replace(/<[^>]+>/g, " ").replace(/\{[A-Z_]+\}/g, " "));
