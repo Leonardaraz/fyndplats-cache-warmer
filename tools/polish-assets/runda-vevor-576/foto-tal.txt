@@ -1,0 +1,13 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+276dfb28 114 omräkning, 45 tum är 114 cm
+276dfb28 58 omräkning, 2,28 tum är 58 mm
+796c5ddc 300 omräkning, 4350 psi är 300 bar
+6c076e97 950 omräkning, 560 CFM är cirka 950 kubikmeter i timmen
+6c076e97 80 avrundning av 79,5 liter
+82dbbb95 275 omräkning, 4000 psi är 275 bar
+82dbbb95 200 omräkning, 2900 psi är 200 bar
+82dbbb95 103 omräkning, 1500 psi är 103 bar
+82dbbb95 23,5 omräkning, 6,2 amerikanska gallon är 23,5 liter
+82dbbb95 40 omräkning, 16 tum är 40 cm
+a1b96f1a 27 avrundning av 266,7 mm
