@@ -1,0 +1,113 @@
+{
+  "d1a2f92a": {
+    "productId": "d1a2f92a-aa71-43d5-a7e6-c3fe79d51f93",
+    "synliga": 0,
+    "dolda": 8,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "e17e7c8a": {
+    "productId": "e17e7c8a-e134-4922-ac52-0e1acefbb11f",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "c3271fbb": {
+    "productId": "c3271fbb-0859-45ed-8efe-938023a8e33a",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "83e0aee3": {
+    "productId": "83e0aee3-2651-4128-a97e-d9e42fa1a40f",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "863d43f2": {
+    "productId": "863d43f2-df35-4665-b170-5086caea5a63",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-g4iwtl",
+        "betyg": 5,
+        "datum": "2026-10-02",
+        "foton": 1,
+        "text": "Este un produs foarte bun la pretul oferit,trebuie sa l lasi cateva minute sa se incinga,dupa care faci o treaba foarte buna cu el.Scoate putin fum cand pui carne pe el,in functie de calitatea carnii,este evident. Suprafata de gatire este mare,suficienta pentru uz casnic la o familie mai mare Am ales varianta de 2000 W putere,ca sa nu suprasolicit instalatia electrica si nu am avut probleme Fiind usor de mutat,il pun sub hota si face o treaba excelenta Este usor de curatat"
+      }
+    ]
+  },
+  "0a8254e9": {
+    "productId": "0a8254e9-ad11-4399-81f7-f32acab19e68",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1dltihj",
+        "betyg": 5,
+        "datum": "2026-10-20",
+        "foton": 0,
+        "text": "Muito boa qualidade e com um som muito bom."
+      }
+    ]
+  },
+  "1c855fd1": {
+    "productId": "1c855fd1-fb1a-48fa-a118-bd100b7330c5",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 5,
+    "attBesluta": [
+      {
+        "id": "gen-1bqo3oh",
+        "betyg": 5,
+        "datum": "2026-10-27",
+        "foton": 1,
+        "text": "I bought this inverter about a month ago. I currently have it installed with 200Ah batteries, 6 360W solar panels and the grid input. It is powering a 12000BTU pioneer mini split air conditioner. The app was easy to set up. the inverter settings were pretty straight forward and easy to understand. It has been running for a week and a half non stop. It seamlessly transitions between solar, battery, and grid power. no issues at all so far. This was a great investment and will save me a lot of money on heating and cooling. I would definitely recommend this inverter."
+      }
+    ]
+  },
+  "e4dc9557": {
+    "productId": "e4dc9557-738c-4801-86bd-e99abd0a539a",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-1l0a5fl",
+        "betyg": 5,
+        "datum": "2026-09-28",
+        "foton": 0,
+        "text": "Calidad de imagen hd, fácil de instalar y de gran calidad para el precio que tiene."
+      },
+      {
+        "id": "gen-1ne6zza",
+        "betyg": 5,
+        "datum": "2026-08-27",
+        "foton": 0,
+        "text": "Veldig fornøyd med lerretet. Det var lett å montere, og lerretet ble stramt og fint. Bildet ble også veldig bra, så dette leverte absolutt som forventet."
+      }
+    ]
+  }
+}
