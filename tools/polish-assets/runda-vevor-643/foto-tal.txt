@@ -1,0 +1,8 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+ba508a78 220 märkskylten på bilden
+ba508a78 240 märkskylten på bilden
+ba508a78 50 märkskylten på bilden
+ba508a78 110 märkskylten på bilden
+ba508a78 4 märkskylten på bilden, 4.0 Bar
+6897f0c5 1000 volymen 1000 l
