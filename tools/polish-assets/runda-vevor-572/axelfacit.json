@@ -1,0 +1,38 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "00ea4d5b": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Artikelmodellnummer : D100-2.2T4B-S"
+ },
+ "4ee9db1c": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "5c918cdf": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "67ab3f73": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "70f11f43": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "842ec589": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Bladmaterial : 6063-T5 aluminiumlegering"
+ },
+ "c047343b": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Max flödeshastighet : 314 GPH / 1200 L/h"
+ },
+ "c2f9f432": {
+  "tyska": "",
+  "svenska": ""
+ }
+}

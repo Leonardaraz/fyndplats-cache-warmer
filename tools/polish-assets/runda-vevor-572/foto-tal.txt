@@ -1,0 +1,6 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+c2f9f432 45 omräkning, 450 mm är 45 cm
+c2f9f432 85 omräkning, 850 mm är 85 cm
+4ee9db1c 85 omräkning, 850 mm är 85 cm
+4ee9db1c 46 omräkning, 460 mm är 46 cm
