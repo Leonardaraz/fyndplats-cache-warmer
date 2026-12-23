@@ -9,6 +9,7 @@ import { beforeEach, describe, it } from "node:test";
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
 import "./prov-tsx.mjs";
+import { DELIVERY_TIME } from "./shipping.ts";
 
 const wixNyckel = crypto.generateKeyPairSync("rsa", { modulusLength: 2048 });
 const framling = crypto.generateKeyPairSync("rsa", { modulusLength: 2048 });
@@ -123,6 +124,12 @@ describe("ett riktigt meddelande från Wix fungerar som förut", () => {
     assert.deepEqual(m.attachments.map((a: { filename: string }) => a.filename), ["Kopvillkor-Fyndplats.pdf", "Angerblankett-Fyndplats.pdf"]);
     for (const a of m.attachments) assert.equal(Buffer.from(a.content, "base64").subarray(0, 5).toString(), "%PDF-");
     assert.match(m.html, /Köpvillkoren och ångerblanketten ligger som pdf i det här mejlet/);
+  });
+
+  it("mejlet säger samma leveranstid som resten av butiken", async () => {
+    await skicka(jwt(nyOrder(RIKTIG, "kund@example.com"), framling.privateKey));
+    const text = mejl()[0].html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    assert.ok(text.includes(`Beräknad leverans ${DELIVERY_TIME}`), "leveranstiden saknas i mejlet");
   });
 
   it("☠️ motorn får ordern ur Wix, inte raderna i meddelandet", async () => {

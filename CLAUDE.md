@@ -10326,6 +10326,12 @@ ingenstans.
   bekräftelsen (webhooken och `/api/admin/resend-order-confirmation`). Går
   pdf:en fel skickas mejlet utan bilagor och utan meningen om dem.
 - Villkoren i Wix egen kassa är en kopia som ingenting synkar.
+- Rutan "Beräknad leverans" i mejlet fylls av `leveranstext`
+  (`lib/order-betalning.ts`) ur `DELIVERY_TIME` (`lib/shipping.ts`), samma text
+  som produktsidan, varukorgen och kassan: 3–6 arbetsdagar. En förskottsorder får
+  "efter att fakturan är betald". Mallen hade rutan, men till och med 2026-12-23
+  fyllde bara provmejlet i den. Skriv aldrig leveranstiden för hand, inte heller
+  i ett prov.
 
 **☠️ Avsändaren bevisas.** `/api/wix-webhook` godtar två bevis: Wix signatur,
 eller att ordern finns i Wix under sitt långa id (GUID). Det läsbara ordernumret

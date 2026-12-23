@@ -45,8 +45,9 @@ import { handleAbandonedCheckoutCreated } from "@/lib/handlers/abandoned-checkou
 import { onWixOrderCreatedForAbandonedCart } from "@/lib/handlers/order-conversion-hook";
 import { recordOrder } from "@/lib/order-record";
 import { uppdateraOrderliggareTyst } from "@/lib/medlem/liggare";
-import { betalningstext } from "@/lib/order-betalning";
+import { betalningstext, leveranstext } from "@/lib/order-betalning";
 import { landnamn } from "@/lib/landnamn";
+import { DELIVERY_TIME } from "@/lib/shipping";
 import { claimOrderConfirmation, releaseOrderConfirmation } from "@/lib/order-confirmation-dedup";
 import { claimWebhookEmail, releaseWebhookEmail } from "@/lib/webhook-email-dedup";
 import { registerWith17Track } from "@/lib/track17";
@@ -474,6 +475,8 @@ export function buildOrderConfirmationProps(order: Record<string, unknown>): Ord
     shippingAddress: extractShippingAddress(order),
     // En obetald fakturaorder har inget betalsätt i Wix (lib/order-betalning.ts).
     paymentMethod: betalningstext(order, payment),
+    // Samma text som produktsidan, varukorgen och kassan (Leonard 2026-12-23).
+    estimatedDelivery: leveranstext(order, DELIVERY_TIME),
     orderUrl: undefined,
   };
 }
