@@ -1,0 +1,6 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+61ff7a76 38 källans namn säger 38 x 38 cm, specifikationen 380 x 380 mm
+43dd54c2 220 etiketten på bild 1 och 6 visar AC220V 50Hz
+43dd54c2 50 etiketten på bild 1 och 6 visar AC220V 50Hz
+4ea988d2 27,5 specifikationens 275 mm i lägsta läget

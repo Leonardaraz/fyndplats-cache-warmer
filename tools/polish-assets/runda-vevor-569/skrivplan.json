@@ -1,0 +1,313 @@
+{
+ "runda": "runda-vevor-569",
+ "produkter": [
+  {
+   "kort": "2168b426",
+   "pid": "2168b426-d0ba-485e-8f4c-fb459b8eda60",
+   "namn": "Dubbelbatterisats 12 V 140 A med relä, 6 m kabel och polklämmor",
+   "slug": "dubbelbatterisats-med-rela-och-kablar",
+   "html": "<p>En komplett sats för dubbla batterier i bil, husbil eller båt. Här finns ett spänningskänsligt relä med LCD-skärm, kablar, polklämmor och kabelskor.</p>\n\n<h2>Laddar båda batterierna</h2>\n<p>I automatläge kopplar reläet in hjälpbatteriet efter spänningen, så att generatorn laddar båda. Start- och stoppspänningen går att justera.</p>\n\n<h2>Manuellt läge med ett knapptryck</h2>\n<p>Har startbatteriet laddat ur kan du koppla ihop batterierna för hand och låta hjälpbatteriet stötta vid start.</p>\n\n<h2>Spänningen i realtid</h2>\n<p>LCD-skärmen visar spänningen på båda batterierna mellan 4,5 och 20 V. Fördröjningen ställs mellan 3 och 60 sekunder.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Relä för 12 V och upp till 140 A</p></li>\n<li><p>Skärm med spänningen på båda batterierna</p></li>\n<li><p>Automatiskt och manuellt läge</p></li>\n<li><p>Justerbar start- och stoppspänning</p></li>\n<li><p>Fördröjning mellan 3 och 60 sekunder</p></li>\n<li><p>Röd kabel på 6 m och svart jordkabel på 0,6 m</p></li>\n<li><p>Fungerar med litium- och blybatterier</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 12 V</p></li>\n<li><p><span style=\"font-weight: 700\">Ström:</span> 140 A</p></li>\n<li><p><span style=\"font-weight: 700\">Visar:</span> 4,5 till 20 V</p></li>\n<li><p><span style=\"font-weight: 700\">Fördröjning:</span> 3 till 60 s</p></li>\n<li><p><span style=\"font-weight: 700\">Röd kabel:</span> 6 m, 6 AWG</p></li>\n<li><p><span style=\"font-weight: 700\">Jordkabel:</span> 0,6 m, 6 AWG</p></li>\n<li><p><span style=\"font-weight: 700\">Mått på reläet:</span> 80 x 70 x 60 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 1,6 kg med tillbehör</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av reläet med en torr trasa. Kontrollera då och då att anslutningarna sitter fast och är rena.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vad finns i satsen?</span></p>\n<p>Relä med monteringsskruvar, röd kabel på 6 m, svart jordkabel på 0,6 m, polklämmor i koppar, kabelskor, krympslang och buntband.</p>\n<p><span style=\"font-weight: 700\">Vad gör reläet?</span></p>\n<p>Det kopplar in hjälpbatteriet när fordonet laddar och skiljer batterierna åt när spänningen sjunker.</p>\n<p><span style=\"font-weight: 700\">Vilka batterier passar?</span></p>\n<p>Litium, bly och andra vanliga typer i system på 12 V.</p>\n<p><span style=\"font-weight: 700\">Går värdena att ändra?</span></p>\n<p>Ja, start- och stoppspänning och fördröjning ställs med knapparna på framsidan.</p>\n<p><span style=\"font-weight: 700\">Vilka fordon passar satsen?</span></p>\n<p>Fordon med 12 V, till exempel husbil, lastbil, ATV, UTV och båt.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar reläet framifrån och snett med skärmen tänd, och hela satsen med kablar och klämmor.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Koppla loss minuspolen på båda batterierna före montering.</li>\n<li>Säkra den röda kabeln nära batteriet med rätt säkring.</li>\n<li>Låt en fackman montera om du är osäker.</li>\n</ul>",
+   "seoTitel": "Dubbelbatterisats 12 V 140 A med kablar | Fyndplats",
+   "seoBesk": "Batterisats för 12 V med spänningskänsligt relä, LCD-skärm, 6 m kabel, jordkabel, polklämmor och kabelskor. Upp till 140 A.",
+   "media": [
+    {
+     "id": "b379ce_7e10151790014dd3a9fba661cf739378~mv2.jpg",
+     "altText": "Svart batterirelä med tänd skärm och knappar"
+    },
+    {
+     "id": "b379ce_4d7fe7ad78664d8595b68d45f9723c4c~mv2.jpg",
+     "altText": "Relä med röd kabel, svart jordkabel, polklämmor och kabelskor"
+    },
+    {
+     "id": "b379ce_d58b51dcf4c24800be42d3c92ac0f989~mv2.jpg",
+     "altText": "Batterireläet rakt uppifrån med monteringshål"
+    },
+    {
+     "id": "b379ce_3507b95e9821464abf972bd9dff0a9e7~mv2.jpg",
+     "altText": "Batterireläet snett framifrån med skärmen i automatläge"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Biltillbehör"
+   ],
+   "sku": "FP-dubbelbatterisats-kablar",
+   "variantId": "c0c188a1-5599-4215-84cd-22967a235570",
+   "textHash": "c03ba3c070a83067",
+   "textTecken": 3042
+  },
+  {
+   "kort": "9dbdfa4f",
+   "pid": "9dbdfa4f-e933-405f-ac0f-88c0c5da4514",
+   "namn": "Utsugsfläkt 30,5 cm för vägg med hastighetsreglage, 70 W",
+   "slug": "utsugsflakt-vagg-med-hastighetsreglage",
+   "html": "<p>En väggmonterad utsugsfläkt i stål för rum där luften ska bytas ut, som garaget, verkstaden, källaren eller hönshuset.</p>\n\n<h2>Reglera hastigheten</h2>\n<p>Med reglaget väljer du hög hastighet för snabb vädring eller en lägre för tystare drift.</p>\n\n<h2>Stålhölje för väggen</h2>\n<p>Fläkten monteras i väggen och har ett hölje i stål med skyddsgaller över fläktbladen.</p>\n\n<h2>Sparsam motor</h2>\n<p>Motorn drar 70 W och går på 220 till 240 V.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Utsugsfläkt på 30,5 cm</p></li>\n<li><p>Effekt 70 W</p></li>\n<li><p>Reglage för hastigheten</p></li>\n<li><p>Stålhölje och skyddsgaller</p></li>\n<li><p>Varvtal 2344 varv i minuten</p></li>\n<li><p>Lufthastighet 6,5 m/s</p></li>\n<li><p>Skruvar, pluggar och brickor följer med</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Diameter:</span> 30,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 70 W</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 220 till 240 V, 50/60 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Varvtal:</span> 2344 varv/min</p></li>\n<li><p><span style=\"font-weight: 700\">Lufthastighet:</span> 6,5 m/s</p></li>\n<li><p><span style=\"font-weight: 700\">Ljudnivå:</span> Högst 68 dB</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 350 x 350 x 170 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 3,04 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Dra ur sladden och torka av galler och blad med en lätt fuktad trasa. Håll gallret fritt från damm så att luften passerar.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Var passar fläkten?</span></p>\n<p>I kök, garage, källare, vind, verkstad och hönshus.</p>\n<p><span style=\"font-weight: 700\">Går hastigheten att ställa in?</span></p>\n<p>Ja, med reglaget som hör till fläkten.</p>\n<p><span style=\"font-weight: 700\">Vilka mått har fläkten?</span></p>\n<p>Den är 350 x 350 x 170 mm.</p>\n<p><span style=\"font-weight: 700\">Hur hög är ljudnivån?</span></p>\n<p>Högst 68 dB.</p>\n<p><span style=\"font-weight: 700\">Vad följer med?</span></p>\n<p>Fläkten, skruvar, pluggar, brickor och bruksanvisning.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar fläkten framifrån med monteringsdelarna, snett från två håll och från sidan.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Dra ur sladden före montering och rengöring.</li>\n<li>Håll fingrar och föremål borta från gallret när fläkten går.</li>\n<li>Skydda reglaget och kontakten mot fukt.</li>\n</ul>",
+   "seoTitel": "Utsugsfläkt 30,5 cm med hastighetsreglage | Fyndplats",
+   "seoBesk": "Väggmonterad utsugsfläkt på 70 W med stålhölje och reglage för hastigheten. Passar kök, garage, källare, vind, verkstad och hönshus.",
+   "media": [
+    {
+     "id": "b379ce_0cddcb2877ca4e31823f50500ba71177~mv2.jpg",
+     "altText": "Svart väggfläkt med skruvar, pluggar och brickor"
+    },
+    {
+     "id": "b379ce_a689ae35183c40628c1e32a4e976fb3a~mv2.jpg",
+     "altText": "Väggfläkten snett framifrån med metallblad bakom gallret"
+    },
+    {
+     "id": "b379ce_1c488ffb00794a3a97b307475cab3936~mv2.jpg",
+     "altText": "Väggfläkten från andra hållet med kanalstos"
+    },
+    {
+     "id": "b379ce_f51393f40b02404693bd1272787b5c45~mv2.jpg",
+     "altText": "Väggfläkten sedd från sidan"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Värme, ventilation & AC"
+   ],
+   "sku": "FP-utsugsflakt-vagg-reglage",
+   "variantId": "19ba099a-a50d-4e9a-bfb4-46a9eb868fd7",
+   "textHash": "ef1caccf77680143",
+   "textTecken": 2515
+  },
+  {
+   "kort": "43dd54c2",
+   "pid": "43dd54c2-49d5-4ba0-b2c6-d5fcd51ef48b",
+   "namn": "Värmekniv för frigolit och skum 200 W, 50 till 500 grader",
+   "slug": "varmekniv-frigolitskarare-200-w",
+   "html": "<p>En handhållen värmekniv som skär i frigolit, skumplast och andra mjuka material. Verktygslåda och extra blad följer med.</p>\n\n<h2>Ställ in värmen</h2>\n<p>Vredet ger steglös temperatur mellan 50 och 500 grader, så att du kan anpassa värmen efter materialet.</p>\n\n<h2>Blad i två längder</h2>\n<p>Två blad på 150 mm och två på 200 mm följer med, tillsammans med skiftnyckel och två rengöringsborstar.</p>\n\n<h2>Många material</h2>\n<p>Kniven används för frigolit och skum, KT-skivor, polyeten, svamp och gummi.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Värmekniv på 200 W</p></li>\n<li><p>Steglös temperatur 50 till 500 grader</p></li>\n<li><p>Två blad på 150 mm och två på 200 mm</p></li>\n<li><p>Levereras i verktygslåda</p></li>\n<li><p>Skiftnyckel och två rengöringsborstar</p></li>\n<li><p>Värmeisolerat hölje med ventiler</p></li>\n<li><p>Nettovikt 1,15 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 200 W</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 220 V, 50 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Temperatur:</span> 50 till 500 grader Celsius</p></li>\n<li><p><span style=\"font-weight: 700\">Blad:</span> 2 st 150 mm och 2 st 200 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Bladens material:</span> Nickel och krom</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 1,15 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 240 x 130 x 35 mm</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Dra ur sladden och låt bladet svalna helt före rengöring. Borsta bort smält material med den medföljande borsten och förvara allt i lådan.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur länge kan jag skära?</span></p>\n<p>Skär högst 5 minuter i taget och låt kniven vila en stund emellan.</p>\n<p><span style=\"font-weight: 700\">Vad följer med?</span></p>\n<p>Värmekniven, två blad på 150 mm, två på 200 mm, skiftnyckel, två borstar och verktygslåda.</p>\n<p><span style=\"font-weight: 700\">Vilka material klarar den?</span></p>\n<p>Frigolit, skum, KT-skivor, polyeten, svamp och gummi.</p>\n<p><span style=\"font-weight: 700\">Hur ställer jag in temperaturen?</span></p>\n<p>Med vredet, steglöst från 50 till 500 grader.</p>\n<p><span style=\"font-weight: 700\">Hur byter jag blad?</span></p>\n<p>Lossa skruvarna i bladfästet med nyckeln, sätt i bladet och dra åt. Gör det när bladet är kallt.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar värmekniven från olika håll, en person som skär i en vit skiva och kniven bredvid en blå skumkloss.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Håll bara i handtaget när bladet är varmt. Bladet blir hett nog att ge allvarliga brännskador.</li>\n<li>Skär i väl vädrade utrymmen, eftersom smält plast avger rök.</li>\n<li>Dra ur sladden och låt bladet svalna före bladbyte och förvaring.</li>\n</ul>",
+   "seoTitel": "Värmekniv 200 W för frigolit och skum | Fyndplats",
+   "seoBesk": "Handhållen värmekniv på 200 W för frigolit, skum, polyeten och gummi. 50 till 500 grader, blad på 150 och 200 mm och verktygslåda.",
+   "media": [
+    {
+     "id": "b379ce_356d39e8a9294685843ab1fc547b107d~mv2.jpg",
+     "altText": "Blå värmekniv sedd snett framifrån med bladfästet"
+    },
+    {
+     "id": "b379ce_85b82cf54973435e801e06d1180c91f1~mv2.jpg",
+     "altText": "Person skär en vit skiva med den blå värmekniven"
+    },
+    {
+     "id": "b379ce_7e744470c6fc43dc82a2c74a2c3902b9~mv2.jpg",
+     "altText": "Värmekniven med blad bredvid en blå skumkloss"
+    },
+    {
+     "id": "b379ce_cccb921a90e446e5a0b0665a5d7ee55e~mv2.jpg",
+     "altText": "Blå värmekniv med långt blad mot vit bakgrund"
+    },
+    {
+     "id": "b379ce_2afeb0adb1df4775bf6e5899747c5947~mv2.jpg",
+     "altText": "Värmekniven sedd från sidan med upphängningsbygel"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Elverktyg"
+   ],
+   "sku": "FP-varmekniv-frigolit-200w",
+   "variantId": "763e61ee-be6d-4d66-8852-a98530c0b9ef",
+   "textHash": "53bb09f3d84e1507",
+   "textTecken": 2856
+  },
+  {
+   "kort": "8b356111",
+   "pid": "8b356111-683c-4ef3-a1a7-c951cabe7c2d",
+   "namn": "Skivtvätt med ultraljud 6 liter, värme, timer och torkställ",
+   "slug": "skivtvatt-ultraljud-6-liter",
+   "html": "<p>En ultraljudstvätt byggd för vinylskivor. Skivorna monteras i en hållare över tanken och flera kan tvättas på en gång.</p>\n\n<h2>Tvättar med ultraljud</h2>\n<p>Ultraljud på 40 kHz och 180 W lossar damm och fett ur spåren. Hållaren låter skivorna gå ned i badet medan mitten hålls över tanken.</p>\n\n<h2>Tid och värme</h2>\n<p>Timern går att ställa mellan 0 och 30 minuter och vattnet kan värmas till mellan 20 och 80 grader. Displayen visar båda värdena.</p>\n\n<h2>Rostfri tank med kran</h2>\n<p>Tanken på 6 liter är i rostfritt stål 304 och har lock och en tömningskran.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Ultraljudstvätt för vinylskivor</p></li>\n<li><p>Tank på 6 liter i rostfritt stål</p></li>\n<li><p>Ultraljud på 40 kHz och 180 W</p></li>\n<li><p>Timer upp till 30 minuter</p></li>\n<li><p>Värme upp till 80 grader</p></li>\n<li><p>Skivor på 7 till 12 tum</p></li>\n<li><p>Rengöringsställ, torkställ och lock</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Tankvolym:</span> 6 l</p></li>\n<li><p><span style=\"font-weight: 700\">Tankens innermått:</span> 30 x 15 x 15 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Ultraljud:</span> 40 kHz, 180 W</p></li>\n<li><p><span style=\"font-weight: 700\">Värmeeffekt:</span> 200 W</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 220 V</p></li>\n<li><p><span style=\"font-weight: 700\">Skivstorlek:</span> 7 till 12 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 36,8 x 34 x 16 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 5,2 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Töm tanken genom kranen efter användning, torka ur den med en mjuk trasa och lägg på locket.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vad följer med?</span></p>\n<p>Ultraljudstvätten, rengöringsställ, torkställ, lock, skruvmejsel, nätsladd och bruksanvisning.</p>\n<p><span style=\"font-weight: 700\">Vilka skivor passar?</span></p>\n<p>Vinylskivor från 7 till 12 tum.</p>\n<p><span style=\"font-weight: 700\">Hur mycket vatten ska jag fylla i?</span></p>\n<p>Fyll tanken till minst tre fjärdedelar innan du startar värme eller ultraljud.</p>\n<p><span style=\"font-weight: 700\">Hur torkar jag skivorna?</span></p>\n<p>Ställ dem i torkstället som följer med.</p>\n<p><span style=\"font-weight: 700\">Kan jag värma vattnet?</span></p>\n<p>Ja, mellan 20 och 80 grader.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar tvätten med skivhållaren, skivor monterade över tanken, torkstället och locket.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Anslut tvätten till ett jordat uttag.</li>\n<li>Kör bara med vatten i tanken.</li>\n<li>Håll händerna torra när du rör kontakt och knappar.</li>\n</ul>",
+   "seoTitel": "Ultraljudstvätt för vinylskivor 6 liter | Fyndplats",
+   "seoBesk": "Skivtvätt med ultraljud för vinylskivor: 6 liters tank i rostfritt stål, 40 kHz, värme upp till 80 grader, timer och torkställ.",
+   "media": [
+    {
+     "id": "b379ce_be0aab8703de4c5199d33ffa03072cba~mv2.jpg",
+     "altText": "Ultraljudstvätt i rostfritt stål med skivhållare ovanför tanken"
+    },
+    {
+     "id": "b379ce_a89556c19fbd4d82813aa9d4a211f0b7~mv2.jpg",
+     "altText": "Skivtvätten med locket framför en trävägg med vinylskivor"
+    },
+    {
+     "id": "b379ce_c34c5c99093042c18fdd18a58a5ae017~mv2.jpg",
+     "altText": "Skivor monterade på hållaren och ett vitt torkställ"
+    },
+    {
+     "id": "b379ce_31624aa4e5614ad885b1a141b69556aa~mv2.jpg",
+     "altText": "Skivtvätten snett från sidan med hållaren"
+    },
+    {
+     "id": "b379ce_8fb7d3e4816749b585d57f60e483d0c2~mv2.jpg",
+     "altText": "Skivtvätten bakifrån med tömningskran och nätuttag"
+    },
+    {
+     "id": "b379ce_ed0b371e809a4754b281cdbaed432cd0~mv2.jpg",
+     "altText": "Ultraljudstvätten framifrån med locket på"
+    }
+   ],
+   "kat": [
+    "Sport & Fritid",
+    "Hobby & musik"
+   ],
+   "sku": "FP-skivtvatt-ultraljud-6l",
+   "variantId": "98528477-7e85-4ab9-ade8-594bde3d411a",
+   "textHash": "3d4e5582ea8e6c7c",
+   "textTecken": 2711
+  },
+  {
+   "kort": "ae135457",
+   "pid": "ae135457-567f-4f21-96b1-f4047534c77f",
+   "namn": "Hundlucka för vägg med tre klaffar och lås, 30,5 x 43,5 cm",
+   "slug": "hundlucka-vagg-tre-klaffar",
+   "html": "<p>En hundlucka för vägg med tre klaffar efter varandra och en skyddslucka som stänger öppningen när du vill.</p>\n\n<h2>Tre klaffar i rad</h2>\n<p>Klaffarna i frostad PVC sitter på gångjärn och stängs med magnet, så att de öppnas lätt och går tyst.</p>\n\n<h2>Lås och skyddslucka</h2>\n<p>Den vita skyddsluckan skjuts ned framför öppningen och låses när du vill hålla den stängd.</p>\n\n<h2>Byggd för väggen</h2>\n<p>Tunneln passar väggar från 12,07 till 18,42 cm och går att montera i inner- eller yttervägg. Installationsguide och skruvar följer med.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Tre klaffar i frostad PVC</p></li>\n<li><p>Ram i metall</p></li>\n<li><p>Magnetstängning</p></li>\n<li><p>Skyddslucka med lås</p></li>\n<li><p>För väggar 12,07 till 18,42 cm tjocka</p></li>\n<li><p>Klaffmått 209,6 x 311,2 mm</p></li>\n<li><p>Installationsguide och skruvar följer med</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Klaffmått:</span> 209,6 x 311,2 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Rammått:</span> 312 x 435 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Väggtjocklek:</span> 12,07 till 18,42 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Ram:</span> Metall</p></li>\n<li><p><span style=\"font-weight: 700\">Klaffar:</span> PVC</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Vit med bruna klaffar</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 5,35 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av ram och klaffar med en fuktig trasa och håll magnetlisten ren så att klaffen stänger tätt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka djur passar luckan?</span></p>\n<p>Katter, kattungar och hundar som ryms genom klaffmåttet 209,6 x 311,2 mm.</p>\n<p><span style=\"font-weight: 700\">Hur tjock får väggen vara?</span></p>\n<p>Mellan 12,07 och 18,42 cm.</p>\n<p><span style=\"font-weight: 700\">Går luckan att låsa?</span></p>\n<p>Ja, skyddsluckan skjuts på plats och låses.</p>\n<p><span style=\"font-weight: 700\">Vad följer med?</span></p>\n<p>Hundluckan med ram och klaffar, skyddsluckan, skruvar och en installationsguide.</p>\n<p><span style=\"font-weight: 700\">Hur vet jag att mitt husdjur får plats?</span></p>\n<p>Mät djurets höjd och bredd och jämför med klaffmåttet innan du bestämmer dig.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar luckan framifrån och från sidan med klaffarna öppna, skyddsluckan och en hund som går genom öppningen.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Kontrollera var elledningar och rör går i väggen innan du sågar.</li>\n<li>Se till att djuret är på rätt sida innan du låser.</li>\n</ul>",
+   "seoTitel": "Hundlucka för vägg med tre klaffar och lås | Fyndplats",
+   "seoBesk": "Hundlucka med metallram, tre klaffar i frostad PVC, magnetstängning och låsbar skyddslucka. För väggar 12,07 till 18,42 cm.",
+   "media": [
+    {
+     "id": "b379ce_344a100b28024bc0808094b7bee9079b~mv2.jpg",
+     "altText": "Vit hundlucka med tunnel och klaffarna öppna"
+    },
+    {
+     "id": "b379ce_80099024c5e54d39a97898f4884f6070~mv2.jpg",
+     "altText": "Liten hund går in genom luckan i en vit vägg"
+    },
+    {
+     "id": "b379ce_eeb290bd5f284e0a81e4fd31ac982d53~mv2.jpg",
+     "altText": "Hundluckan med tre klaffar och den lösa skyddsluckan"
+    },
+    {
+     "id": "b379ce_9c40dd48923648c4b2780b065c890f52~mv2.jpg",
+     "altText": "Hundluckan stängd med skyddsluckan och låset"
+    },
+    {
+     "id": "b379ce_f94dfd7829234b1f9a7e99b1ace6790e~mv2.jpg",
+     "altText": "Hundluckan framifrån med tasstryck på klaffen"
+    },
+    {
+     "id": "b379ce_ae27eb41ac0a4aecb4a60565834c5bc8~mv2.jpg",
+     "altText": "Skyddsluckan halvt nedskjuten över öppningen"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Dörrar & dörrbeslag"
+   ],
+   "sku": "FP-hundlucka-vagg-tre-klaffar",
+   "variantId": "37ad3a52-fd3e-486a-8ae2-b0de8b5c12f6",
+   "textHash": "58db1b4eb8870444",
+   "textTecken": 2637
+  },
+  {
+   "kort": "61ff7a76",
+   "pid": "61ff7a76-893a-46ea-bb3a-95a5b798420b",
+   "namn": "Värmepress 38 x 38 cm med svängarm och kepspress, 1250 W",
+   "slug": "varmepress-38-cm-med-kepspress",
+   "html": "<p>En värmepress för transfertryck hemma eller i en liten verkstad, med stor platta, svängbar arm och tillsats för kepsar.</p>\n\n<h2>Stor platta på svängarm</h2>\n<p>Värmeplattan på 380 x 380 mm svängs åt sidan när du lägger plagget tillrätta, så att du kommer åt enklare.</p>\n\n<h2>Digital styrning</h2>\n<p>Ställ in temperatur mellan 0 och 232 grader och tid upp till 999 sekunder efter materialet. Skärmen visar båda värdena.</p>\n\n<h2>Tröjor och kepsar</h2>\n<p>Den plana pressen passar tröjor, örngott och väskor, och med kepstillsatsen trycker du även på kepsar.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Värmeplatta på 380 x 380 mm</p></li>\n<li><p>Svängbar arm</p></li>\n<li><p>Effekt 1250 W</p></li>\n<li><p>Temperatur 0 till 232 grader</p></li>\n<li><p>Timer upp till 999 sekunder</p></li>\n<li><p>Justerbart tryck</p></li>\n<li><p>Tillsats för kepsar följer med</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Platta:</span> 380 x 380 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 1250 W</p></li>\n<li><p><span style=\"font-weight: 700\">Temperatur:</span> 0 till 232 grader Celsius</p></li>\n<li><p><span style=\"font-weight: 700\">Timer:</span> 0 till 999 s</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Pulverlackerad plåt</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Svart och vit</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av plattan med en mjuk trasa när den har svalnat och förvara pressen torrt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vad kan jag trycka på?</span></p>\n<p>T-shirts, örngott, väskor och andra plana föremål, samt kepsar med tillsatsen.</p>\n<p><span style=\"font-weight: 700\">Hur varm blir den?</span></p>\n<p>Upp till 232 grader.</p>\n<p><span style=\"font-weight: 700\">Vad gör svängarmen?</span></p>\n<p>Värmeplattan vrids åt sidan så att du har fri yta när du lägger upp plagget.</p>\n<p><span style=\"font-weight: 700\">Kan jag ställa in trycket?</span></p>\n<p>Ja, trycket går att justera för olika material.</p>\n<p><span style=\"font-weight: 700\">Varnar pressen vid för hög värme?</span></p>\n<p>Ja, den ger en varning när temperaturen går över den inställda.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar värmepressen med stängd platta från flera håll och styrboxen med display.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Plattan blir mycket varm. Håll händerna borta från den och låt pressen svalna före förvaring.</li>\n<li>Ställ pressen på ett stadigt och värmetåligt underlag.</li>\n<li>Dra ur sladden när du är klar.</li>\n</ul>",
+   "seoTitel": "Värmepress 38 x 38 cm med kepspress, 1250 W | Fyndplats",
+   "seoBesk": "Värmepress med svängbar arm för tröjor, örngott och kepsar. Platta 380 x 380 mm, 0 till 232 grader och digital timer.",
+   "media": [
+    {
+     "id": "b379ce_8726c221e9a74f7b83bd7cea7bec11af~mv2.jpg",
+     "altText": "Värmepress i vitt och svart med stängd platta och svängarm"
+    },
+    {
+     "id": "b379ce_d023e101301447d09380a684b81a8137~mv2.jpg",
+     "altText": "Värmepressen rakt framifrån med digital styrbox"
+    },
+    {
+     "id": "b379ce_2e4d5013987e41ef823ec3b3fd51a4c4~mv2.jpg",
+     "altText": "Värmepressen snett från sidan med handtaget"
+    },
+    {
+     "id": "b379ce_54e8f83cd7f84ac9a81523ccba849953~mv2.jpg",
+     "altText": "Värmepressen snett uppifrån med plattan stängd"
+    }
+   ],
+   "kat": [
+    "Sport & Fritid",
+    "Hantverk & sömnad"
+   ],
+   "sku": "FP-varmepress-kepspress-38",
+   "variantId": "6566c14c-dad2-4ad7-aaca-34a97ffff4fe",
+   "textHash": "b0dc000c7fb1d858",
+   "textTecken": 2578
+  },
+  {
+   "kort": "da1c304b",
+   "pid": "da1c304b-8238-4004-8f40-d364f4aeed44",
+   "namn": "Pizzasten i kordierit 38 x 30 cm med skrapa",
+   "slug": "pizzasten-kordierit-38x30-skrapa",
+   "html": "<p>En rektangulär pizzasten i kordierit som ger bottnen värme underifrån, för krispig pizza och nygräddat bröd.</p>\n\n<h2>Porös sten för krispig botten</h2>\n<p>Stenens porer tar upp fukt ur degen och stenen fördelar värmen jämnt, så att botten blir krispig.</p>\n\n<h2>För ugn och grill</h2>\n<p>Stenen passar i ugnen, på grillen och i stenugn. Mät först, så att det finns 2 till 5 cm fritt runt om.</p>\n\n<h2>Skrapa till degen</h2>\n<p>Skrapan i PP-plast delar deg och färdig pizza och skrapar bort rester från stenen.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Pizzasten på 38 x 30 cm</p></li>\n<li><p>15 mm tjock kordierit</p></li>\n<li><p>För ugn, grill och stenugn</p></li>\n<li><p>Skrapa i PP-plast följer med</p></li>\n<li><p>Porös yta som tar upp fukt</p></li>\n<li><p>Vikt 3,22 kg</p></li>\n<li><p>Även för bröd och bakverk</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 380 x 300 x 15 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Tjocklek:</span> 15 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Kordierit</p></li>\n<li><p><span style=\"font-weight: 700\">Form:</span> Rektangulär</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 3,22 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Låt stenen svalna helt, tvätta den med varmt vatten, torka av med en fuktig trasa och låt den torka ordentligt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vad gör jag första gången?</span></p>\n<p>Rengör stenen, torka den och värm den sedan gradvis.</p>\n<p><span style=\"font-weight: 700\">Vad följer med?</span></p>\n<p>Pizzastenen och en skrapa i PP-plast.</p>\n<p><span style=\"font-weight: 700\">Hur stor är stenen?</span></p>\n<p>38 x 30 cm och 15 mm tjock.</p>\n<p><span style=\"font-weight: 700\">Passar den min ugn?</span></p>\n<p>Mät ugnens insida och lämna 2 till 5 cm fritt på alla sidor.</p>\n<p><span style=\"font-weight: 700\">Kan jag värma mat på den?</span></p>\n<p>Ja, den går att använda för att värma mat och få tillbaka krispigheten.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar stenen från olika håll och en pizza på stenen i en ugn.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Använd grytvantar när stenen är varm.</li>\n<li>Värm och kyl stenen gradvis för längre livslängd.</li>\n</ul>",
+   "seoTitel": "Pizzasten 38 x 30 cm i kordierit med skrapa | Fyndplats",
+   "seoBesk": "Rektangulär pizzasten i kordierit, 15 mm tjock, för ugn, grill och stenugn. En plastskrapa för deg och bakverk följer med.",
+   "media": [
+    {
+     "id": "b379ce_8b931b67cea34185baed85456978c82b~mv2.jpg",
+     "altText": "Rektangulär ljus pizzasten sedd snett framifrån"
+    },
+    {
+     "id": "b379ce_6747f87f38044ac5b338249fd1be6d89~mv2.jpg",
+     "altText": "Pizza på stenen i en öppen ugn"
+    },
+    {
+     "id": "b379ce_7bb252434b9844caa92c31c48ae8db52~mv2.jpg",
+     "altText": "Pizzastenen liggande sedd snett från sidan"
+    },
+    {
+     "id": "b379ce_f6acf51c8ffa48618a1c4c9221d322b0~mv2.jpg",
+     "altText": "Pizzastenen rakt uppifrån"
+    },
+    {
+     "id": "b379ce_f2178a51158f43e7911f74bd7ecca0ce~mv2.jpg",
+     "altText": "Pizzastenen lutad mot vit bakgrund"
+    }
+   ],
+   "kat": [
+    "Kök & Husgeråd",
+    "Köksredskap & Tillbehör"
+   ],
+   "sku": "FP-pizzasten-38x30",
+   "variantId": "ad5dcb80-877c-480e-85e2-b0ea424dab3f",
+   "textHash": "f8906003725b7732",
+   "textTecken": 2291
+  },
+  {
+   "kort": "4ea988d2",
+   "pid": "4ea988d2-f949-48f9-b8bd-d90feeaffda8",
+   "namn": "Pallbockar 3 ton, 2-pack, höjd 27,5 till 40,5 cm",
+   "slug": "pallbockar-3-ton-2-pack",
+   "html": "<p>Ett par pallbockar för jobb under bilen, med nio höjdlägen, spärrlås och extra låsstift.</p>\n\n<h2>Dubbel låsning</h2>\n<p>Varje pallbock låses med en spärr som styrs med handtaget och dessutom med ett stift av metall.</p>\n\n<h2>Nio höjdlägen</h2>\n<p>Stången flyttas i nio steg mellan 27,5 och 40,5 cm, så att du kan anpassa höjden efter bilen.</p>\n\n<h2>Bred fot</h2>\n<p>Den pyramidformade basen i kolstål har stora fotplattor, och den skårade sadeln ligger an mot lyftpunkten.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Två pallbockar i paketet</p></li>\n<li><p>3 ton per pallbock</p></li>\n<li><p>Nio höjdlägen, 27,5 till 40,5 cm</p></li>\n<li><p>Spärrlås och låsstift</p></li>\n<li><p>Bas i kolstål</p></li>\n<li><p>Spärrstång i gjutjärn</p></li>\n<li><p>Rostskyddande ytbehandling</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Kapacitet:</span> 3 ton per pallbock</p></li>\n<li><p><span style=\"font-weight: 700\">Höjd:</span> 27,5 till 40,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Höjdlägen:</span> 9</p></li>\n<li><p><span style=\"font-weight: 700\">Mått i lägsta läget:</span> 190 x 180 x 275 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Kolstål och gjutjärn</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 5,2 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Antal:</span> 2 st</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka rent från olja och grus efter användning. Kontrollera före varje lyft att stången, spärren och stiftet är hela.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur många pallbockar får jag?</span></p>\n<p>Två stycken.</p>\n<p><span style=\"font-weight: 700\">Hur mycket klarar de?</span></p>\n<p>3 ton per pallbock.</p>\n<p><span style=\"font-weight: 700\">Vilka fordon passar de?</span></p>\n<p>Personbilar, stadsjeepar, pickuper, UTV och fyrhjulingar inom kapaciteten.</p>\n<p><span style=\"font-weight: 700\">Hur ställer jag in höjden?</span></p>\n<p>Dra upp stången till önskat läge, låt spärren gripa och sätt i låsstiftet.</p>\n<p><span style=\"font-weight: 700\">Hur får jag upp bilen på pallbockarna?</span></p>\n<p>Lyft bilen med en domkraft och sänk sedan ned den på pallbockarna.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Bilderna visar paret med stången i olika höjder och en pallbock under en bil.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Ställ pallbockarna på plant och hårt underlag och använd dem alltid i par.</li>\n<li>Placera sadeln mot bilens lyftpunkter. Handboken visar var de sitter.</li>\n<li>Säkra hjulen med klossar innan du lyfter.</li>\n<li>Kontrollera att spärr och stift sitter i innan du går in under bilen.</li>\n</ul>",
+   "seoTitel": "Pallbockar 3 ton i par med dubbel låsning | Fyndplats",
+   "seoBesk": "Två pallbockar för personbil, stadsjeep, pickup och fyrhjuling. 3 ton per pallbock, nio höjdlägen, spärrlås och låsstift.",
+   "media": [
+    {
+     "id": "b379ce_39bfba7bbddb4406890e5f9d26203fec~mv2.jpg",
+     "altText": "Två svarta pallbockar med orange stång i olika höjd"
+    },
+    {
+     "id": "b379ce_58c8e25b6cf1402c84310f2d9491f4b2~mv2.jpg",
+     "altText": "Pallbock placerad under tröskeln på en vit bil"
+    },
+    {
+     "id": "b379ce_ace2ae8bc6d9485eac250f19b351ae69~mv2.jpg",
+     "altText": "Paret snett framifrån med låsstiften i kedja"
+    },
+    {
+     "id": "b379ce_ad4ebde5b0a54c6cb94228fe6625966b~mv2.jpg",
+     "altText": "Två pallbockar nedsänkta med spärrhandtaget åt sidan"
+    },
+    {
+     "id": "b379ce_31b9e1c739d644049ad1881eacbfb122~mv2.jpg",
+     "altText": "Två pallbockar med utdragna orange stänger"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Domkrafter & billyftar"
+   ],
+   "sku": "FP-pallbockar-3-ton-par",
+   "variantId": "ab11fcaa-7fe4-4632-a5f1-14166db535d0",
+   "textHash": "458e261fc98ef4e6",
+   "textTecken": 2669
+  }
+ ]
+}
