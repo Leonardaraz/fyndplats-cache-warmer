@@ -1,0 +1,8 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+5eea5411 1 stavavståndet 0,4 tum i cm
+d6d0a9f9 10,3 150 PSI i bar
+d6d0a9f9 13,8 spänningen DC 13.8 V på etiketten
+d6d0a9f9 200 7,06 CFM i liter per minut
+2c2a994e 30 drifttid enligt etiketten på pumpen
+005cb510 25,4 10 tum i cm
