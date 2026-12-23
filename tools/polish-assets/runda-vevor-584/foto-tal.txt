@@ -1,0 +1,28 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+e3699d60 137 standardmåttet full, 54 x 75 tum
+e3699d60 191 standardmåttet full, 54 x 75 tum
+e3699d60 200,6 2006 mm omräknat
+e3699d60 137,5 1375 mm omräknat
+e3699d60 99 990 mm omräknat
+f0825b5f 61 610 mm omräknat
+f0825b5f 36 360 mm omräknat
+f0825b5f 8,2 82 mm omräknat
+f0825b5f 65 650 mm omräknat
+f0825b5f 42 420 mm omräknat
+f0825b5f 10 100 mm omräknat
+bcdd809a 60,3 2 3/8 tum omräknat
+bcdd809a 63,5 2 1/2 tum omräknat
+bcdd809a 65,1 2 9/16 tum omräknat
+bcdd809a 69,9 2 3/4 tum omräknat
+f9d91d0f 105 1050 mm omräknat
+f9d91d0f 68 680 mm omräknat
+f9d91d0f 88,5 885 mm omräknat
+f9d91d0f 80 800 mm omräknat
+f9d91d0f 24,7 247 mm omräknat
+f9d91d0f 38,5 385 mm omräknat
+1b5cf49d 112,5 uppgiven bordsstorlek
+1b5cf49d 80 800 mm omräknat
+14eb93c5 91 36 tum omräknat
+14eb93c5 55 nedre delen 550 mm
+14eb93c5 21 210 mm omräknat
