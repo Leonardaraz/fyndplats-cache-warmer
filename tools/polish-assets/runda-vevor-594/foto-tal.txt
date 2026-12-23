@@ -1,0 +1,6 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+cb85433d 3,8 55 PSI i källan omräknat till bar
+f4c1d30e 220 märkskylten visar AC220-240V
+f4c1d30e 240 märkskylten visar AC220-240V
+40afcfbb 44 440 mm i källan i cm

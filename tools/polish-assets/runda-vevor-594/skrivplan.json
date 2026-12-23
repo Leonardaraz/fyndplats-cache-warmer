@@ -1,0 +1,325 @@
+{
+ "runda": "runda-vevor-594",
+ "produkter": [
+  {
+   "kort": "a709f1c9",
+   "pid": "a709f1c9-58d0-45f7-b1c2-f8abd5c2efb4",
+   "namn": "Eltelfer 1000 kg med 6 m lyfthöjd, 230 V och två hastigheter",
+   "slug": "eltelfer-1000-kg-6-m",
+   "html": "<p>Lyft upp till 1000 kg med en knapptryckning. Eltelfern går på 230 V, når 6 m och har två hastigheter för snabbt lyft och fin placering.</p>\n\n<h2>Två hastigheter</h2>\n<p>4,4 m i minuten när det ska gå undan och 1,8 m i minuten när lasten ska passas in.</p>\n\n<h2>Styr från golvet</h2>\n<p>Manöverdosan på 4,5 m kabel har knappar för upp och ned samt nödstopp.</p>\n\n<h2>Dubbel kedja</h2>\n<p>Kedjan i klass G100 löper i två parter som delar på lasten, och överskottet samlas i kedjeväskan.</p>\n\n<h2>Stopp i ändlägen</h2>\n<p>Övre och nedre gränsbrytare stannar kroken, och bromsen slår till om strömmen går.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Lyfter 1000 kg</p></li>\n<li><p>Lyfthöjd 6 m</p></li>\n<li><p>230 V, 50/60 Hz</p></li>\n<li><p>Två hastigheter</p></li>\n<li><p>Kedja i klass G100</p></li>\n<li><p>Manöverdosa 4,5 m</p></li>\n<li><p>Väger 29 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Lastkapacitet:</span> 1000 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Lyfthöjd:</span> 6 m</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> AC 230 V, 50/60 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Lyfthastighet:</span> 4,4 eller 1,8 m per minut</p></li>\n<li><p><span style=\"font-weight: 700\">Kapslingsklass:</span> IP54</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 525 x 170 x 275 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 29 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Smörj kedjan lätt, håll ventilationen fri från damm och förvara telfern torrt. Kontrollera kedja, krokar, broms och kabel före användning.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken ström krävs?</span></p>\n<p>Vanlig enfas 230 V.</p>\n<p><span style=\"font-weight: 700\">Hur högt lyfter den?</span></p>\n<p>6 m.</p>\n<p><span style=\"font-weight: 700\">Hur snabbt går det?</span></p>\n<p>4,4 m i minuten i snabbläget och 1,8 m i det långsamma.</p>\n<p><span style=\"font-weight: 700\">Vad händer vid strömavbrott?</span></p>\n<p>Den automatiska bromsen håller lasten.</p>\n<p><span style=\"font-weight: 700\">Passar den på en balk?</span></p>\n<p>Den hängs i sin krok, på en balkvagn eller i en fast punkt som bär lasten.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Telfern med kedjeväska, manöverdosa, kabel och lyftstropp, även i arbete på ett lager.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Håll lasten högst 1000 kg och lyft rakt, med kroken mitt över tyngdpunkten.</li>\n<li>Kontrollera att balk och infästning bär både lasten och telferns 29 kg.</li>\n<li>Håll alla borta från utrymmet under lasten. Telfern är gjord för gods.</li>\n<li>Anslut till jordat uttag med jordfelsbrytare och bryt strömmen före service.</li>\n</ul>",
+   "seoTitel": "Eltelfer 1000 kg, 6 m, 230 V | Fyndplats",
+   "seoBesk": "Elektrisk kättingtelfer för 1000 kg med 6 m lyfthöjd, 230 V enfas, två hastigheter, manöverdosa på 4,5 m och nödstopp.",
+   "media": [
+    {
+     "id": "b379ce_2fb6f2e99b3b4ab0a374d4b3644877e1~mv2.jpg",
+     "altText": "Orange eltelfer med manöverdosa, kabel och lyftstropp"
+    },
+    {
+     "id": "b379ce_c316c3934f714e47a8f855d6d45d3d54~mv2.jpg",
+     "altText": "Telfern lyfter en pall med kartonger i ett lager"
+    },
+    {
+     "id": "b379ce_499ea3f72d8e4d2f94fe5db62bd4914f~mv2.jpg",
+     "altText": "Eltelfern bredvid manöverdosa och grön stropp"
+    },
+    {
+     "id": "b379ce_96fb71a50c6c49279d89382e25ec194c~mv2.jpg",
+     "altText": "Telfern med kedjeväska och krokar"
+    },
+    {
+     "id": "b379ce_fb8e72ad02004ceb9b8510f692231b45~mv2.jpg",
+     "altText": "Eltelfern sedd snett med dubbel kedja"
+    },
+    {
+     "id": "b379ce_e42ef348b9cd48fda29d1914c079a691~mv2.jpg",
+     "altText": "Telfern rakt från sidan med kabel"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Lyft & transport"
+   ],
+   "sku": "FP-eltelfer-1000kg-6m",
+   "variantId": "af4b93ab-6130-445d-993b-563b2e1b0731",
+   "textHash": "b243465cb6bd499a",
+   "textTecken": 2727
+  },
+  {
+   "kort": "7e2f23dc",
+   "pid": "7e2f23dc-40cd-48c9-a33c-757ca43e75fe",
+   "namn": "Endoskop med styrbar spets, 6,2 mm sond och 4,5 tum skärm",
+   "slug": "endoskop-styrbar-spets",
+   "html": "<p>Titta in i motorn, väggen eller röret och styr spetsen dit du vill. Sonden på 6,2 mm vinklas i fyra riktningar och bilden visas på skärmen på 4,5 tum.</p>\n\n<h2>Styrbar spets</h2>\n<p>Spaken vinklar kameran åt alla håll, så att du ser runt hörn som en rak sond missar.</p>\n\n<h2>Tydlig bild</h2>\n<p>Linsen filmar i 1920 x 1080 och bilden går att zooma upp till 8 gånger.</p>\n\n<h2>Ljus i mörkret</h2>\n<p>6 LED-lampor i 3 nivåer lyser upp trånga och mörka utrymmen.</p>\n\n<h2>Spara det du ser</h2>\n<p>Ta bilder och filma till SD-kortet på 32 GB som följer med.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Sond 6,2 mm</p></li>\n<li><p>Vinklas i 4 riktningar</p></li>\n<li><p>Skärm 4,5 tum IPS</p></li>\n<li><p>1920 x 1080-lins</p></li>\n<li><p>Kabel 1,5 m</p></li>\n<li><p>Batteri 3000 mAh</p></li>\n<li><p>32 GB SD-kort</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Sondens diameter:</span> 6,2 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Kabellängd:</span> 1,5 m</p></li>\n<li><p><span style=\"font-weight: 700\">Skärm:</span> 4,5 tum, 854 x 480</p></li>\n<li><p><span style=\"font-weight: 700\">Linsupplösning:</span> 1920 x 1080</p></li>\n<li><p><span style=\"font-weight: 700\">Zoom:</span> 1x till 8x</p></li>\n<li><p><span style=\"font-weight: 700\">Belysning:</span> 6 LED, 3 nivåer</p></li>\n<li><p><span style=\"font-weight: 700\">Kapslingsklass:</span> IP67</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 1,01 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka sonden och linsen rena efter användning, ladda batteriet före förvaring och lägg allt i väskan.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vad används den till?</span></p>\n<p>Kontroll av motorer, rör, kanaler och andra trånga utrymmen.</p>\n<p><span style=\"font-weight: 700\">Hur tjock är sonden?</span></p>\n<p>6,2 mm.</p>\n<p><span style=\"font-weight: 700\">Tål linsen vatten?</span></p>\n<p>Ja, linsen och sonden tål vatten och olja, IP67.</p>\n<p><span style=\"font-weight: 700\">Kan jag spara film?</span></p>\n<p>Ja, på det medföljande SD-kortet.</p>\n<p><span style=\"font-weight: 700\">Får jag en väska?</span></p>\n<p>Ja, en väska med dragkedja.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Endoskopet med skärm och kabel, väskan och kameran i bruk vid en motor.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Undersök motorn när den är avstängd och har svalnat.</li>\n<li>Bryt strömmen innan du för in sonden i elskåp eller dosor.</li>\n<li>Instrumentet är till för tekniska utrymmen och används bara på döda ting.</li>\n<li>Vinkla spetsen rakt innan du drar ut den.</li>\n</ul>",
+   "seoTitel": "Endoskop med styrbar spets, 4,5 tum | Fyndplats",
+   "seoBesk": "Inspektionskamera med fyrvägs styrbar sond på 6,2 mm, 1,5 m kabel, 4,5 tums IPS-skärm, LED-ljus, IP67 och 32 GB SD-kort.",
+   "media": [
+    {
+     "id": "b379ce_14b9e5764fdd4952b8bda0ffe813206a~mv2.jpg",
+     "altText": "Endoskop med skärm, pistolgrepp och svart sond"
+    },
+    {
+     "id": "b379ce_f935eee78e50456f9e2c92118e6ead4b~mv2.jpg",
+     "altText": "Mekaniker undersöker en bilmotor med kameran"
+    },
+    {
+     "id": "b379ce_603041fc6998491bbcb15af8fd6247e4~mv2.jpg",
+     "altText": "Skärmen visar insidan av en motor"
+    },
+    {
+     "id": "b379ce_b53324232c4e4db8a9631e873e0f5d43~mv2.jpg",
+     "altText": "Hand som håller endoskopet"
+    },
+    {
+     "id": "b379ce_1c409c2f05cf4ddbade8b9e2b0260c55~mv2.jpg",
+     "altText": "Endoskopet sett snett från sidan med styrspak"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Bilverktyg"
+   ],
+   "sku": "FP-endoskop-styrbar-6mm",
+   "variantId": "1e1ea32f-1200-4f90-94ca-05e7f6a18c1a",
+   "textHash": "c7fe8c7a67e326bf",
+   "textTecken": 2600
+  },
+  {
+   "kort": "fe2608ec",
+   "pid": "fe2608ec-cdb7-4470-b206-aba69299115b",
+   "namn": "Deponiskåp med insättningslucka, fingeravtryck och kodlås",
+   "slug": "deponiskap-fingeravtryck",
+   "html": "<p>Lägg in dagskassan med dörren stängd. Deponiskåpet har lucka för insättning, fingeravtrycksläsare, knappsats och nödnycklar.</p>\n\n<h2>Insättning ovanifrån</h2>\n<p>Släpp ner sedlar och papper i den övre luckan, som har räfflor mot att något fiskas upp.</p>\n\n<h2>Tre sätt att öppna</h2>\n<p>Fingret, koden eller nödnyckeln, och sedan vrider du på vredet.</p>\n\n<h2>Larmet säger till</h2>\n<p>Skåpet larmar efter tre felaktiga koder i rad och vid hårda stötar.</p>\n\n<h2>Skruvas fast</h2>\n<p>Förborrade hål i rygg och botten gör att du kan förankra skåpet.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>355 x 355 x 515 mm</p></li>\n<li><p>Insättningslucka</p></li>\n<li><p>Fingeravtryck och kod</p></li>\n<li><p>22 mm låsbultar</p></li>\n<li><p>LED-lampa inuti</p></li>\n<li><p>Dörren öppnas 180 grader</p></li>\n<li><p>Väger 16,5 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 355 x 355 x 515 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Kolstål</p></li>\n<li><p><span style=\"font-weight: 700\">Upplåsning:</span> Fingeravtryck, kod eller nyckel</p></li>\n<li><p><span style=\"font-weight: 700\">Låsbultar:</span> Tre, 22 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Reservström:</span> Yttre batterilåda</p></li>\n<li><p><span style=\"font-weight: 700\">Dörröppning:</span> 180 grader</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt med tillbehör:</span> 16,5 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av med en lätt fuktad trasa, byt batterier i tid och förvara nödnycklarna på en annan plats än skåpet.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur får den ström?</span></p>\n<p>Med batterier, som köps separat. Tar de slut kopplar du den yttre batterilådan.</p>\n<p><span style=\"font-weight: 700\">Vad passar det för?</span></p>\n<p>Butik, kontor och hem där kontanter och papper ska låsas in.</p>\n<p><span style=\"font-weight: 700\">Kan den förankras?</span></p>\n<p>Ja, genom hålen i rygg och botten.</p>\n<p><span style=\"font-weight: 700\">Hur stor är den?</span></p>\n<p>355 x 355 x 515 mm.</p>\n<p><span style=\"font-weight: 700\">Får jag något mer?</span></p>\n<p>En påse för dokument och nödnycklar.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Skåpet stängt och öppet, med insättningsluckan uppfälld.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Skruva fast skåpet i vägg eller golv så att det står stadigt.</li>\n<li>Ta hjälp vid lyft, skåpet väger 16,5 kg.</li>\n<li>Förvara nycklarna utom räckhåll för obehöriga och utanpå skåpet.</li>\n<li>Byt fabrikskoden direkt.</li>\n</ul>",
+   "seoTitel": "Deponiskåp med fingeravtryck och kodlås | Fyndplats",
+   "seoBesk": "Kassaskåp i kolstål med insättningslucka, fingeravtryck, knappsats och nödnycklar, 355 x 355 x 515 mm, larm och LED-ljus.",
+   "media": [
+    {
+     "id": "b379ce_277c9d40cf75475a98caf8304dfd731c~mv2.jpg",
+     "altText": "Svart deponiskåp med lucka och knappsats"
+    },
+    {
+     "id": "b379ce_0e9d145a32a84267a31781a27b4f29b1~mv2.jpg",
+     "altText": "Öppet skåp med uppfälld insättningslucka"
+    },
+    {
+     "id": "b379ce_568baa1de11245a19de065394ae5361a~mv2.jpg",
+     "altText": "Skåpet stängt sett snett framifrån"
+    },
+    {
+     "id": "b379ce_b50ebb0379c24ee6b695e9e08062622e~mv2.jpg",
+     "altText": "Deponiskåpet rakt framifrån"
+    }
+   ],
+   "kat": [
+    "Hem & Inredning",
+    "Kassaskåp"
+   ],
+   "sku": "FP-deponiskap-fingeravtryck",
+   "variantId": "71f8593d-7b29-47ee-9e21-d78f737b824b",
+   "textHash": "e5f1484a018eb599",
+   "textTecken": 2573
+  },
+  {
+   "kort": "1e688f4e",
+   "pid": "1e688f4e-e1e8-4e73-bbff-c03d260c9daa",
+   "namn": "Kassaskåp 600 mm med kodlås, nödnyckel, hyllor och larm",
+   "slug": "kassaskap-600-mm-kodlas",
+   "html": "<p>Samla pass, smycken och papper bakom en dörr. Kassaskåpet är 600 mm högt och har digital knappsats, nödnyckel, larm och ljus inuti.</p>\n\n<h2>Hyllor inuti</h2>\n<p>Tre hyllplan ger ordning på dokument, smycken och annat av värde.</p>\n\n<h2>Kod eller nyckel</h2>\n<p>Öppna med lösenord och vred i vardagen, och ta nödnyckeln om koden strular.</p>\n\n<h2>Larm på två sätt</h2>\n<p>Det larmar efter 3 fel koder i rad och vid en kraftig stöt.</p>\n\n<h2>Ställ eller häng</h2>\n<p>Fästpunkter i rygg och botten gör att skåpet kan sitta på vägg, golv eller i en garderob.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>600 mm högt</p></li>\n<li><p>Digital knappsats</p></li>\n<li><p>Nödnyckel</p></li>\n<li><p>22 mm låsbultar</p></li>\n<li><p>Larm</p></li>\n<li><p>LED-ljus inuti</p></li>\n<li><p>Dokumentpåse</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Höjd:</span> 600 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Upplåsning:</span> Kod eller nyckel</p></li>\n<li><p><span style=\"font-weight: 700\">Låsbultar:</span> Tre, 22 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Dörröppning:</span> 90 grader</p></li>\n<li><p><span style=\"font-weight: 700\">Reservström:</span> Yttre batterilåda</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Svart</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av med en lätt fuktad trasa, byt batterier i tid och förvara nödnyckeln på en annan plats än skåpet.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur öppnar jag det?</span></p>\n<p>Med koden eller nödnyckeln.</p>\n<p><span style=\"font-weight: 700\">Vad händer vid tomma batterier?</span></p>\n<p>Koppla den yttre batterilådan och slå koden.</p>\n<p><span style=\"font-weight: 700\">Kan det sitta på väggen?</span></p>\n<p>Ja, fästhål finns i rygg och botten.</p>\n<p><span style=\"font-weight: 700\">Har det ljus?</span></p>\n<p>Ja, en LED-lampa lyser upp insidan.</p>\n<p><span style=\"font-weight: 700\">Följer innehållet på bilderna med?</span></p>\n<p>Du får skåpet och dess tillbehör. Smycken, pengar och kamera är bara exempel.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Skåpet öppet med hyllor och stängt med knappsatsen.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Skruva fast skåpet så att det sitter stadigt och blir svårt att bära bort.</li>\n<li>Byt fabrikskoden direkt.</li>\n<li>Förvara nödnyckeln på en separat plats, oåtkomlig för barn.</li>\n<li>Lyft med försiktighet, stålskåp är tunga.</li>\n</ul>",
+   "seoTitel": "Kassaskåp 600 mm med kodlås och larm | Fyndplats",
+   "seoBesk": "Svart kassaskåp, 600 mm högt, med digital knappsats, nödnyckel, hyllor, larm vid fel kod eller stöt och LED-ljus.",
+   "media": [
+    {
+     "id": "b379ce_4b86bafb2ed447ff8d92b4854996830b~mv2.jpg",
+     "altText": "Öppet svart kassaskåp med hyllor och nyckel"
+    },
+    {
+     "id": "b379ce_bb6fbfe4e7514d04bed0e197a2e7071f~mv2.jpg",
+     "altText": "Skåpet på en bänk med smycken och pass"
+    },
+    {
+     "id": "b379ce_701f8e074da34d7c94fd1233d3ee63f4~mv2.jpg",
+     "altText": "Kassaskåpet med dörren öppen rakt framifrån"
+    },
+    {
+     "id": "b379ce_50dd76d8729a425587ce66eccd5c192b~mv2.jpg",
+     "altText": "Öppet skåp sett från dörrsidan"
+    },
+    {
+     "id": "b379ce_45132318d57f4e93b6376aea30eee706~mv2.jpg",
+     "altText": "Stängt kassaskåp med knappsats"
+    }
+   ],
+   "kat": [
+    "Hem & Inredning",
+    "Kassaskåp"
+   ],
+   "sku": "FP-kassaskap-600mm",
+   "variantId": "b146a7d5-a0b5-4505-8240-aa7a0c2f90f8",
+   "textHash": "fbdbf57d5276bc65",
+   "textTecken": 2449
+  },
+  {
+   "kort": "cb85433d",
+   "pid": "cb85433d-8ecf-43f9-acaf-15cf2e99bbe9",
+   "namn": "Vattenpump 12 V med tryckbrytare, 11,36 l/min för husbil",
+   "slug": "vattenpump-12-v-husbil",
+   "html": "<p>Få bra tryck i husbilen eller båten. Membranpumpen på 12 V ger 11,36 liter i minuten och startar själv när du öppnar kranen.</p>\n\n<h2>Automatisk tryckbrytare</h2>\n<p>Pumpen går igång när kranen öppnas och stannar när den stängs.</p>\n\n<h2>Fyra kammare</h2>\n<p>Membranpumpen med 4 kammare ger ett jämnt flöde och ett tryck på 55 PSI.</p>\n\n<h2>Byt ut den gamla</h2>\n<p>Kompakt mått och fötter med fästhål gör den lätt att sätta på samma plats.</p>\n\n<h2>Dämpad gång</h2>\n<p>Kopparlindad motor och mjuka fötter håller nere ljudet.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>12 V DC</p></li>\n<li><p>11,36 liter per minut</p></li>\n<li><p>55 PSI</p></li>\n<li><p>4 kammare</p></li>\n<li><p>Automatisk tryckbrytare</p></li>\n<li><p>1/2 tum gängor</p></li>\n<li><p>Väger 2 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> DC 12 V</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 90 W</p></li>\n<li><p><span style=\"font-weight: 700\">Maxtryck:</span> 55 PSI (3,8 bar)</p></li>\n<li><p><span style=\"font-weight: 700\">Maxflöde:</span> 11,36 liter per minut</p></li>\n<li><p><span style=\"font-weight: 700\">Anslutning:</span> 1/2 tum MNPT</p></li>\n<li><p><span style=\"font-weight: 700\">Gängans ytterdiameter:</span> 20,955 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 210 x 128 x 110 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Nettovikt:</span> 2,0 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Rengör silen framför pumpen och töm systemet på vatten före frost.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken ström går den på?</span></p>\n<p>12 V likström, till exempel från ett batteri i husbil eller båt.</p>\n<p><span style=\"font-weight: 700\">Vilka gängor har den?</span></p>\n<p>1/2 tum utvändig NPT-gänga, ytterdiameter 20,955 mm. Har ditt system G-gänga krävs en adapter.</p>\n<p><span style=\"font-weight: 700\">Hur mycket ger den?</span></p>\n<p>Upp till 11,36 liter i minuten.</p>\n<p><span style=\"font-weight: 700\">Startar den själv?</span></p>\n<p>Ja, tryckbrytaren känner av när kranen öppnas.</p>\n<p><span style=\"font-weight: 700\">Följer slang och filter med?</span></p>\n<p>Du får pumpen. Slangar och sil köps separat.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Pumpen från flera håll och inkopplad i en husbil.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Koppla in pumpen med en säkring av rätt storlek nära batteriet.</li>\n<li>Bryt strömmen innan du arbetar med pumpen eller slangarna.</li>\n<li>Skydda motorn mot vatten och montera den torrt.</li>\n<li>Pumpen är gjord för vatten. Pumpa bara vatten med den.</li>\n</ul>",
+   "seoTitel": "Vattenpump 12 V till husbil och båt | Fyndplats",
+   "seoBesk": "Membranpump på 12 V med automatisk tryckbrytare, 11,36 liter per minut, 55 PSI och 1/2 tums anslutningar. För husbil och båt.",
+   "media": [
+    {
+     "id": "b379ce_510b7d8b4e064dbd913222e32773eca1~mv2.jpg",
+     "altText": "Orange och svart vattenpump med två anslutningar"
+    },
+    {
+     "id": "b379ce_2f479e38d54a4881b4213a5284526d99~mv2.jpg",
+     "altText": "Pumpen inkopplad i en husbil vid ett fönster"
+    },
+    {
+     "id": "b379ce_9b8f8289ec224a45a3e1a85a8cb848d5~mv2.jpg",
+     "altText": "Pumpen sedd snett med kablar"
+    },
+    {
+     "id": "b379ce_7c6890181e5f4c8d9e93048b42a34de4~mv2.jpg",
+     "altText": "Vattenpumpen snett ovanifrån"
+    },
+    {
+     "id": "b379ce_ac6cbde691fe4866b5c1e2bf0fb23acd~mv2.jpg",
+     "altText": "Pumpen från sidan med motor och fötter"
+    },
+    {
+     "id": "b379ce_ab50d1d8a3f749c0a67152132071c907~mv2.jpg",
+     "altText": "Pumpen rakt uppifrån med märkskylt"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Pumpar"
+   ],
+   "sku": "FP-vattenpump-12-v-husbil",
+   "variantId": "a2a7327f-356e-406b-81c1-e1930969a882",
+   "textHash": "f70397a6959a4d3d",
+   "textTecken": 2625
+  },
+  {
+   "kort": "b9891b68",
+   "pid": "b9891b68-84f1-4e05-8e5c-7c00d9a2e041",
+   "namn": "Vattenfilter med tyngdkraft, rostfritt stål, 7 liter",
+   "slug": "vattenfilter-rostfritt-7-l",
+   "html": "<p>Fyll på överst och tappa upp nere. Vattenfiltret i rostfritt stål arbetar med tyngdkraften, så det fungerar i köket, stugan och på campingen.</p>\n\n<h2>Strömfritt</h2>\n<p>Vattnet rinner genom patronerna från den övre till den undre behållaren av sig självt.</p>\n\n<h2>Rostfritt stål</h2>\n<p>Behållarna är av SUS304 och svetsfria, vilket minskar risken för läckage.</p>\n\n<h2>Utbytbara patroner</h2>\n<p>Kolpatroner och fluorpatroner byts när det är dags.</p>\n\n<h2>Se nivån</h2>\n<p>Kranen har ett nivårör som visar hur mycket vatten som finns kvar.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Övre kammare 7 liter</p></li>\n<li><p>Undre kammare 7,5 liter</p></li>\n<li><p>Rostfritt SUS304</p></li>\n<li><p>Aktivt kol</p></li>\n<li><p>Kran med nivårör</p></li>\n<li><p>Stativ med ben</p></li>\n<li><p>Väger 4,2 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Övre kammaren:</span> 7 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Undre kammaren:</span> 7,5 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Rostfritt stål SUS304</p></li>\n<li><p><span style=\"font-weight: 700\">Filtermedium:</span> Aktivt kol och fluorid</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 313 x 495 mm (diameter x höjd)</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 4,2 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Diska behållarna för hand, torka torrt och byt patronerna när flödet blir långsamt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur fungerar det?</span></p>\n<p>Vattnet rinner ner genom filtren med hjälp av tyngdkraften.</p>\n<p><span style=\"font-weight: 700\">Vad gör filtret?</span></p>\n<p>Det minskar klor, sediment och rost och kan förbättra smaken.</p>\n<p><span style=\"font-weight: 700\">Kan jag ta med det ut?</span></p>\n<p>Ja, det går att packa ihop och drivs helt av tyngdkraften.</p>\n<p><span style=\"font-weight: 700\">Vilka delar får jag?</span></p>\n<p>Behållare, stativ, kran, filterpatroner och verktyg.</p>\n<p><span style=\"font-weight: 700\">Hur mycket vatten rymmer det?</span></p>\n<p>7 liter överst och 7,5 liter underst.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Filtret på stativet och patronerna med verktygen.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Fyll med dricksvatten. Koka vatten från sjöar och bäckar innan du dricker det.</li>\n<li>Ställ behållaren plant och stadigt, den blir tung när den är full.</li>\n<li>Rengör behållare och kran regelbundet.</li>\n</ul>",
+   "seoTitel": "Vattenfilter i rostfritt stål, 7 liter | Fyndplats",
+   "seoBesk": "Vattenfilter som arbetar med tyngdkraften, i rostfritt SUS304 med kolpatroner, kran med nivårör och stativ. För kök och camping.",
+   "media": [
+    {
+     "id": "b379ce_c4cbc98b43ee4e9e954599f9fa63b731~mv2.jpg",
+     "altText": "Högt vattenfilter i blankt stål på stativ"
+    },
+    {
+     "id": "b379ce_5e18005ff774481aa34ffe985f30c97f~mv2.jpg",
+     "altText": "Filtret bredvid patroner och verktyg"
+    },
+    {
+     "id": "b379ce_a66b7b2abdf2436f8b4d9916aff1c6b4~mv2.jpg",
+     "altText": "Vattenfiltret sett framifrån med kran"
+    },
+    {
+     "id": "b379ce_51b7627636384f21b4378448297a49d5~mv2.jpg",
+     "altText": "Filtret snett med nivårör"
+    },
+    {
+     "id": "b379ce_682441791c164e78a77d67f2deac803a~mv2.jpg",
+     "altText": "Vattenfiltret med lock och ben"
+    }
+   ],
+   "kat": [
+    "Sport & Fritid",
+    "Camping & kylboxar"
+   ],
+   "sku": "FP-vattenfilter-rostfritt-7l",
+   "variantId": "eda22e91-da13-451b-8002-66ffbd6a973c",
+   "textHash": "de0003efa2a6764d",
+   "textTecken": 2478
+  },
+  {
+   "kort": "f4c1d30e",
+   "pid": "f4c1d30e-2846-439f-871e-7590fcb309e8",
+   "namn": "Handöverfräs 710 W med 6 varvtal och parallellanslag",
+   "slug": "handoverfras-710-w",
+   "html": "<p>Fräs kanter, spår och bågar i trä. Handöverfräsen på 710 W har 6 varvtal, mjukstart och fräsdjup upp till 20 mm.</p>\n\n<h2>Rätt varvtal</h2>\n<p>Ställ 13 000 till 33 000 varv i minuten efter träslag och stål.</p>\n\n<h2>Lugn start</h2>\n<p>Mjukstarten ökar farten gradvis, så att maskinen ligger stilla i handen.</p>\n\n<h2>Raka spår och cirklar</h2>\n<p>Parallellanslaget håller avståndet till kanten.</p>\n\n<h2>I bord eller hand</h2>\n<p>Fast bas som även går att montera i ett fräsbord.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>710 W</p></li>\n<li><p>6 varvtal</p></li>\n<li><p>13 000 till 33 000 varv</p></li>\n<li><p>Fräsdjup 20 mm</p></li>\n<li><p>Spännhylsa 6,35 mm</p></li>\n<li><p>Mjukstart</p></li>\n<li><p>Parallellanslag</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 710 W (1 hk)</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> AC 220 till 240 V</p></li>\n<li><p><span style=\"font-weight: 700\">Varvtal:</span> 13 000 till 33 000 per minut</p></li>\n<li><p><span style=\"font-weight: 700\">Varvtalslägen:</span> 6</p></li>\n<li><p><span style=\"font-weight: 700\">Spännhylsa:</span> 6,35 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Fräsdjup:</span> 20 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Bas:</span> Fast</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Blås rent från spån efter varje pass, torka basen och byt kolborstarna när motorn börjar gnistra.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka fräsar passar?</span></p>\n<p>Fräsar med skaft på 6,35 mm.</p>\n<p><span style=\"font-weight: 700\">Hur djupt går den?</span></p>\n<p>20 mm.</p>\n<p><span style=\"font-weight: 700\">Kan den sitta i ett fräsbord?</span></p>\n<p>Ja, den går att montera i bord eller insatsplatta.</p>\n<p><span style=\"font-weight: 700\">Vilka tillbehör får jag?</span></p>\n<p>Parallellanslag och kantanslag. Bilden visar även nyckel, kolborstar och ett stål.</p>\n<p><span style=\"font-weight: 700\">Vilken spänning går den på?</span></p>\n<p>220 till 240 V.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Fräsen, tillbehören utlagda och fräsen i arbete på trä.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Dra ur kontakten innan du byter frässtål.</li>\n<li>Använd skyddsglasögon, hörselskydd och dammskydd.</li>\n<li>Spänn fast arbetsstycket och håll händerna borta från stålet.</li>\n<li>Vänta tills stålet stannat innan du lägger ned maskinen.</li>\n</ul>",
+   "seoTitel": "Handöverfräs 710 W med mjukstart | Fyndplats",
+   "seoBesk": "Kompakt handöverfräs på 710 W med 6 varvtal, mjukstart, 6,35 mm spännhylsa, 20 mm fräsdjup och parallellanslag.",
+   "media": [
+    {
+     "id": "b379ce_a7ffd9a406ac4fdba27dfffd7617bd7a~mv2.jpg",
+     "altText": "Orange handöverfräs med genomskinligt spånrör"
+    },
+    {
+     "id": "b379ce_5ad8410c8f6c4f50b09cd4496c145240~mv2.jpg",
+     "altText": "Fräsning av en cirkel i en träskiva"
+    },
+    {
+     "id": "b379ce_e5ed15fb0d704dc3a187c28aca0f7423~mv2.jpg",
+     "altText": "Fräsen med anslag, nyckel och kolborstar"
+    },
+    {
+     "id": "b379ce_02e73bbc9eda40c2916697f1c6dbb1f2~mv2.jpg",
+     "altText": "Överfräsen liggande med basen framåt"
+    },
+    {
+     "id": "b379ce_9a0f7302cdcc4c0eb5e1d0f87e30d9fb~mv2.jpg",
+     "altText": "Närbild på djupinställningen vid en träkant"
+    },
+    {
+     "id": "b379ce_9b076d93a5f04f879989c88986f19ee0~mv2.jpg",
+     "altText": "Fräsen med parallellanslag på en bräda"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Elverktyg"
+   ],
+   "sku": "FP-handoverfras-710w",
+   "variantId": "af8d5950-6b60-4656-936a-023da4a3e98d",
+   "textHash": "9b4564c8d5317105",
+   "textTecken": 2420
+  },
+  {
+   "kort": "40afcfbb",
+   "pid": "40afcfbb-399a-4a76-8a09-3c12acd322ab",
+   "namn": "Navkapslar 16 tum silver, 4-pack för stålfälgar",
+   "slug": "navkapslar-16-tum-silver",
+   "html": "<p>Ge stålfälgarna ett prydligt utseende på några minuter. Fyra silvergrå navkapslar för 16 tum med 7 ekrar trycks fast för hand.</p>\n\n<h2>Snäpps fast</h2>\n<p>Rikta in mot ventilen, tryck på mitten och sedan runt kanten tills det klickar.</p>\n\n<h2>Justerbar låsring</h2>\n<p>Ringen ställs i tre lägen så att kapseln sitter tätt på fälgen.</p>\n\n<h2>Tål vädret</h2>\n<p>ABS-plast som skyddar fälgen mot smuts, salt och grus.</p>\n\n<h2>Hela satsen</h2>\n<p>Du får fyra lika kapslar.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>4 navkapslar</p></li>\n<li><p>16 tum</p></li>\n<li><p>7 ekrar</p></li>\n<li><p>Silver</p></li>\n<li><p>ABS-plast</p></li>\n<li><p>Monteras för hand</p></li>\n<li><p>Väger 2,2 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Antal:</span> 4 st</p></li>\n<li><p><span style=\"font-weight: 700\">Fälgstorlek:</span> 16 tum (R16)</p></li>\n<li><p><span style=\"font-weight: 700\">Diameter:</span> 440 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Höjd:</span> 55 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> ABS</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Silver</p></li>\n<li><p><span style=\"font-weight: 700\">Ekrar:</span> 7</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 2,2 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Tvätta med bilschampo och mjuk svamp. Ta loss kapseln försiktigt inifrån ytterkanten.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka fälgar passar de?</span></p>\n<p>Vanliga stålfälgar på 16 tum.</p>\n<p><span style=\"font-weight: 700\">Passar de lättmetallfälgar?</span></p>\n<p>De är gjorda för stålfälgar.</p>\n<p><span style=\"font-weight: 700\">Krävs verktyg?</span></p>\n<p>Kapslarna trycks fast för hand.</p>\n<p><span style=\"font-weight: 700\">Hur många får jag?</span></p>\n<p>Fyra stycken.</p>\n<p><span style=\"font-weight: 700\">Vilken färg har de?</span></p>\n<p>Silver.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Kapseln framifrån och från sidan och monterad på en bil.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Kontrollera att kapseln klickat fast runt hela kanten.</li>\n<li>Lämna ventilen fri och åtkomlig.</li>\n<li>Se efter att kapslarna sitter kvar efter de första milen.</li>\n</ul>",
+   "seoTitel": "Navkapslar 16 tum silver, 4-pack | Fyndplats",
+   "seoBesk": "Fyra silverfärgade navkapslar i ABS för stålfälgar på 16 tum, 7 ekrar, justerbar låsring och montering för hand.",
+   "media": [
+    {
+     "id": "b379ce_92c201d5c47d41d4b7658dad19999efa~mv2.jpg",
+     "altText": "Silverfärgad navkapsel med sju ekrar framifrån"
+    },
+    {
+     "id": "b379ce_7769af17000442c6b4eed11e0df84e96~mv2.jpg",
+     "altText": "Navkapseln monterad på ett bilhjul"
+    },
+    {
+     "id": "b379ce_82499859f8af4e4bb7b8f8ce1724f09d~mv2.jpg",
+     "altText": "Kapseln sedd från sidan med låsringen"
+    },
+    {
+     "id": "b379ce_c9b27bd3e5e941db9a7a71c4661cd45b~mv2.jpg",
+     "altText": "Navkapseln snett framifrån"
+    },
+    {
+     "id": "b379ce_3a50c081765f4c56b21aadc7f76f3074~mv2.jpg",
+     "altText": "Kapselns profil med fästklackar"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Biltillbehör"
+   ],
+   "sku": "FP-navkapslar-16-tum-silver",
+   "variantId": "34446bd2-7f6f-4003-9954-e75e799afd8d",
+   "textHash": "5887fd651aaa01a1",
+   "textTecken": 2227
+  }
+ ]
+}
