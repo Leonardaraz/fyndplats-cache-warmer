@@ -98,7 +98,7 @@ describe("raknaLandspris", () => {
 
   it("en färg som inte går att skicka stoppas, och de andra säljs", () => {
     const r = rakna(farger(), flode(rad("TEST-1", { fraktPerLand: { DK: 999.9 } }), rad("TEST-2")));
-    expect(r.varianter[0]).toEqual({ variant: "v1", pris: null, lager: 0 });
+    expect(r.varianter[0]).toEqual({ variant: "v1", pris: null, lager: 0, golv: null, hist: [] });
     expect(r).toMatchObject({ saljbar: true, skal: ["ej_skeppbar"] });
     expect(r.pris).toBe(r.varianter[1].pris);
   });
@@ -289,5 +289,42 @@ describe("korLandspris", () => {
     const d = deps({ varor: async () => [] });
     expect(await korLandspris("DK", { dryRun: false }, d)).toMatchObject({ varor: 0, andrade: 0 });
     expect(d.sparade).toEqual([]);
+  });
+});
+
+describe("golvet och prisminnet", () => {
+  it("golvet är landad kostnad gånger 1,10, uppåt till hela kronor", () => {
+    // (100 + 10) × 7,5 × 1,25 = 1 031,25, gånger 1,10 = 1 134,375.
+    expect(rakna(enkel(), flode(rad("TEST-1"))).varianter[0].golv).toBe(1135);
+  });
+
+  it("en variant utan pris har inget golv", () => {
+    expect(rakna(enkel(), flode(rad("TEST-1", { fraktPerLand: { SE: 20 } }))).varianter[0]).toMatchObject({ pris: null, golv: null });
+  });
+
+  it("minns när ett pris började gälla, och lägger till en rad när det ändras", () => {
+    const dag = (iso: string) => ({ ...UNDERLAG, nuMs: Date.parse(iso) });
+    const ett = raknaLandspris("p1", { mappning: enkel(), synlig: true, perArtikel: flode(rad("TEST-1")), salda: [] }, dag("2027-01-02T00:35:00Z"));
+    const pris = ett.varianter[0].pris!;
+    expect(ett.varianter[0].hist).toEqual([["2027-01-02", pris]]);
+
+    const samma = raknaLandspris("p1", { mappning: enkel(), synlig: true, perArtikel: flode(rad("TEST-1")), salda: [], fore: { varianter: ett.varianter } }, dag("2027-01-05T00:35:00Z"));
+    expect(samma.varianter[0].hist).toEqual([["2027-01-02", pris]]);
+
+    const lagre = raknaLandspris("p1", { mappning: enkel(), synlig: true, perArtikel: flode(rad("TEST-1", { wholesaleEur: 80 })), salda: [], fore: { varianter: ett.varianter } }, dag("2027-01-09T00:35:00Z"));
+    expect(lagre.varianter[0].hist).toEqual([["2027-01-02", pris], ["2027-01-09", lagre.varianter[0].pris]]);
+    expect(lagre.varianter[0].pris!).toBeLessThan(pris);
+  });
+
+  it("glömmer det som är för gammalt, men aldrig priset som gällde när fönstret började", () => {
+    const fore = { varianter: [{ pris: 900, lager: 5, hist: [["2026-10-01", 1500], ["2026-11-01", 1400], ["2027-02-20", 900]] }] };
+    const r = raknaLandspris("p1", { mappning: enkel(), synlig: true, perArtikel: flode(rad("TEST-1")), salda: [], fore }, { ...UNDERLAG, nuMs: Date.parse("2027-03-01T00:35:00Z") });
+    expect(r.varianter[0].hist).toEqual([["2026-11-01", 1400], ["2027-02-20", 900], ["2027-03-01", r.varianter[0].pris]]);
+  });
+
+  it("minnet står kvar medan varan är stoppad", () => {
+    const fore = { varianter: [{ pris: 900, lager: 5, hist: [["2027-02-20", 900]] }] };
+    const r = raknaLandspris("p1", { mappning: enkel(), synlig: false, perArtikel: flode(rad("TEST-1")), salda: [], fore }, UNDERLAG);
+    expect(r).toMatchObject({ pris: null, varianter: [{ hist: [["2027-02-20", 900]] }] });
   });
 });

@@ -212,10 +212,16 @@ export function regelprisILand(
   kurser: Kurser,
   multiplikator?: number,
 ): number | null {
+  const landad = landadILand(row, land, kurser);
+  return landad === null ? null : prisAvLandad(landad, regler, kurser, multiplikator);
+}
+
+/** Vad varan kostar oss framme i landet: inköp, frakt och landets moms, i landets valuta. */
+export function landadILand(row: AosomRow, land: Saljland, kurser: Kurser): number | null {
   const inkop = row.wholesaleEur ?? 0;
   const frakt = row.fraktPerLand?.[land];
   if (!(inkop > 0) || !arVerkligFrakt(frakt)) return null;
-  return prisAvLandad(round2((inkop + frakt) * kurser.eurToLokal * (1 + LANDSINSTALLNING[land].moms)), regler, kurser, multiplikator);
+  return round2((inkop + frakt) * kurser.eurToLokal * (1 + LANDSINSTALLNING[land].moms));
 }
 
 /** Husets prisregel på en landad kostnad i landets valuta, inklusive landets moms. */

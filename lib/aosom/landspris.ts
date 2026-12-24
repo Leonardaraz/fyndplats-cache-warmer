@@ -44,7 +44,7 @@ import { artikelbild, artikelForTask } from "./artiklar";
 import { klassaElOchBatteri } from "./el-och-batteri";
 import { arVerkligFrakt, type AosomRow } from "./feed";
 import { UnderlagetOfullstandigt } from "./frakt-per-land";
-import { prisAvLandad, regelprisILand, SKAL as SORTIMENTSSKAL, type Kurser, type Saljland } from "./landsortiment";
+import { landadILand, prisAvLandad, regelprisILand, SKAL as SORTIMENTSSKAL, type Kurser, type Saljland } from "./landsortiment";
 import { MIN_FEED_RADER, synligtSaldo, vantarPaFlodet } from "./sync";
 import { htmlToText } from "./to-product";
 
@@ -66,7 +66,14 @@ export interface Landsprisvariant {
   /** I landets valuta, inklusive moms. Null när varianten inte får säljas. */
   pris: number | null;
   lager: number;
+  /** Lägsta priset en medlemsrabatt får ge: landad kostnad gånger `GOLVFAKTOR`. */
+  golv: number | null;
+  /** Dagen då varje pris började gälla, äldst först. */
+  hist: Prispunkt[];
 }
+
+/** "ÅÅÅÅ-MM-DD" och priset som gäller från och med den dagen. */
+export type Prispunkt = [dag: string, pris: number];
 
 export interface Landsprisrad {
   varianter: Landsprisvariant[];
@@ -76,6 +83,26 @@ export interface Landsprisrad {
   saljbar: boolean;
   /** Varför varan, eller en av varianterna, är stoppad. Tom när allt är som det ska. */
   skal: Stoppskal[];
+}
+
+/** Samma golv som i Sverige (lib/medlem/golv.ts), uppåt till hela kronor. */
+const GOLVFAKTOR = 1.1;
+const golvAv = (landad: number) => Math.ceil(landad * GOLVFAKTOR - 1e-6);
+
+/**
+ * Ett tidigare pris får bara visas när det är det lägsta under de trettio dagarna före
+ * sänkningen. Minnet räcker längre än så, för en sänkning som redan pågår.
+ */
+const MINNE_DAGAR = 60;
+
+/** Lägger till dagens pris när det är nytt, och glömmer det som är för gammalt. */
+function medPrisminne(hist: readonly Prispunkt[], pris: number | null, nuMs: number): Prispunkt[] {
+  const ut = [...hist];
+  if (pris !== null && ut.at(-1)?.[1] !== pris) ut.push([new Date(nuMs).toISOString().slice(0, 10), pris]);
+  const grans = new Date(nuMs - MINNE_DAGAR * 86_400_000).toISOString().slice(0, 10);
+  // Priset som gällde när fönstret började hör till, även om det sattes långt innan.
+  while (ut.length > 1 && ut[1][0] <= grans) ut.shift();
+  return ut;
 }
 
 /** Raden med körningens tid och räknare. Id:t kan aldrig vara en vara. */
@@ -120,7 +147,7 @@ function harEl(row: AosomRow): boolean {
   return klassaElOchBatteri([row.name, row.category, htmlToText(row.bulletsHtml), htmlToText(row.descriptionHtml)]).starka.length > 0;
 }
 
-type Besked = { stopp: Stoppskal } | { behall: Landsprisvariant } | { pris: number | null; saldo: number };
+type Besked = { stopp: Stoppskal } | { behall: Landsprisvariant } | { pris: number | null; saldo: number; golv: number | null };
 
 function aosomBesked(row: AosomRow | undefined, u: Landsunderlag): Besked {
   if (!row) return { stopp: "saknas_i_flodet" };
@@ -129,7 +156,8 @@ function aosomBesked(row: AosomRow | undefined, u: Landsunderlag): Besked {
   if (!(inkop > 0)) return { stopp: "utan_inkopspris" };
   if (!arVerkligFrakt(frakt)) return { stopp: "ej_skeppbar" };
   if (frakt > inkop) return { stopp: "frakttung" };
-  return { pris: regelprisILand(row, u.land, u.regler, u.kurser, u.multiplikator), saldo: row.qty };
+  const golv = golvAv(landadILand(row, u.land, u.kurser) ?? 0);
+  return { pris: regelprisILand(row, u.land, u.regler, u.kurser, u.multiplikator), saldo: row.qty, golv };
 }
 
 function vevorBesked(rad: Leverantorsrad | undefined, sparad: Landsprisvariant | undefined, u: Landsunderlag): Besked {
@@ -137,23 +165,25 @@ function vevorBesked(rad: Leverantorsrad | undefined, sparad: Landsprisvariant |
   if (!rad || rad.status === "okand") return sparad?.pris ? { behall: sparad } : { stopp: "inte_avlast" };
   if (rad.status === "borta") return { stopp: "saknas_i_flodet" };
   if (rad.status === "ej_levererbar") return { stopp: "ej_skeppbar" };
-  if (!rad.landadKostnadSek) return sparad?.pris ? { pris: sparad.pris, saldo: rad.saldo } : { stopp: "utan_inkopspris" };
+  if (!rad.landadKostnadSek) return sparad?.pris ? { pris: sparad.pris, saldo: rad.saldo, golv: sparad.golv } : { stopp: "utan_inkopspris" };
   // Moms ingår i den svenska kostnaden, och satsen är densamma i landet.
   const pris = (sek: number) => prisAvLandad(sek * VEVOR_KURS[u.land], u.regler, u.kurser, u.multiplikator);
   const nytt = pris(rad.landadKostnadSek);
   const forra = rad.forraLandadKostnadSek ? pris(rad.forraLandadKostnadSek) : null;
-  if (nytt === forra) return { pris: nytt, saldo: rad.saldo };
-  return { pris: sparad?.pris ?? Math.max(nytt, forra ?? 0), saldo: rad.saldo };
+  // Den högsta av de två avläsningarna: golvet ska hålla vilken som än stämmer.
+  const golv = golvAv(Math.max(rad.landadKostnadSek, rad.forraLandadKostnadSek ?? 0) * VEVOR_KURS[u.land]);
+  if (nytt === forra) return { pris: nytt, saldo: rad.saldo, golv };
+  return { pris: sparad?.pris ?? Math.max(nytt, forra ?? 0), saldo: rad.saldo, golv };
 }
 
 function sparadVariant(fore: Record<string, unknown> | undefined, variant: string | null): Landsprisvariant | undefined {
-  const x = ((fore?.varianter ?? []) as { variant?: string; pris?: number; lager?: number }[]).find((y) => (y.variant ?? null) === variant);
-  return x ? { variant, pris: x.pris ?? null, lager: x.lager ?? 0 } : undefined;
+  const x = ((fore?.varianter ?? []) as Partial<Landsprisvariant>[]).find((y) => (y.variant ?? null) === variant);
+  return x ? { variant, pris: x.pris ?? null, lager: x.lager ?? 0, golv: x.golv ?? null, hist: x.hist ?? [] } : undefined;
 }
 
 export function raknaLandspris(id: string, v: Varuunderlag, u: Landsunderlag): Landsprisrad {
   const stoppad = (skal: Stoppskal, varianter: (string | null)[] = [null]): Landsprisrad => ({
-    varianter: varianter.map((variant) => ({ variant, pris: null, lager: 0 })),
+    varianter: varianter.map((variant) => ({ variant, pris: null, lager: 0, golv: null, hist: sparadVariant(v.fore, variant)?.hist ?? [] })),
     pris: null,
     saljbar: false,
     skal: [skal],
@@ -195,11 +225,17 @@ export function raknaLandspris(id: string, v: Varuunderlag, u: Landsunderlag): L
     const b = leverantor === "vevor" ? vevorBesked(v.vevor?.get(d.artikel), sparad, u) : aosomBesked(v.perArtikel.get(d.artikel), u);
     if ("stopp" in b) {
       skal.add(b.stopp);
-      return { variant: d.variant, pris: null, lager: 0 };
+      return { variant: d.variant, pris: null, lager: 0, golv: null, hist: sparad?.hist ?? [] };
     }
     if ("behall" in b) return b.behall;
     const saldo = synligtSaldo(b.saldo, profil.buffert) - (avdrag.get(d.artikel) ?? 0) - okopplade;
-    return { variant: d.variant, pris: b.pris, lager: Math.min(LAGERTAK, Math.max(0, saldo)) };
+    return {
+      variant: d.variant,
+      pris: b.pris,
+      lager: Math.min(LAGERTAK, Math.max(0, saldo)),
+      golv: b.golv,
+      hist: medPrisminne(sparad?.hist ?? [], b.pris, u.nuMs),
+    };
   });
 
   const medPris = varianter.filter((x): x is Landsprisvariant & { pris: number } => x.pris !== null);
@@ -253,7 +289,7 @@ export interface Landsprissvar {
 
 const nyckel = (r: Record<string, unknown> | Landsprisrad): string => {
   const { varianter, pris, saljbar, skal } = r as Landsprisrad;
-  return JSON.stringify([(varianter ?? []).map((v) => [v.variant ?? null, v.pris ?? null, v.lager]), pris ?? null, saljbar, skal ?? []]);
+  return JSON.stringify([(varianter ?? []).map((v) => [v.variant ?? null, v.pris ?? null, v.lager, v.golv ?? null]), pris ?? null, saljbar, skal ?? []]);
 };
 
 export async function korLandspris(land: Saljland, val: { dryRun: boolean }, deps: LandsprisDeps): Promise<Landsprissvar> {
@@ -300,7 +336,13 @@ export async function korLandspris(land: Saljland, val: { dryRun: boolean }, dep
     nya.push({
       id,
       data: {
-        varianter: rad.varianter.map((x) => ({ ...(x.variant ? { variant: x.variant } : {}), ...(x.pris !== null ? { pris: x.pris } : {}), lager: x.lager })),
+        varianter: rad.varianter.map((x) => ({
+          ...(x.variant ? { variant: x.variant } : {}),
+          ...(x.pris !== null ? { pris: x.pris } : {}),
+          lager: x.lager,
+          ...(x.golv !== null ? { golv: x.golv } : {}),
+          ...(x.hist.length ? { hist: x.hist } : {}),
+        })),
         ...(rad.pris !== null ? { pris: rad.pris } : {}),
         saljbar: rad.saljbar,
         skal: rad.skal,

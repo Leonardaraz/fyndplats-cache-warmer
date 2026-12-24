@@ -349,7 +349,7 @@ läser landets egen varulista i Wix (`FyndplatsDkVaror`), räknar pris och lager
 Aosoms lista och skriver en rad per vara i `FyndplatsDkPriser`. Butiken läser där.
 Den svenska produkten rörs aldrig.
 
-Åtta egenskaper som inte ska tas bort:
+Tio egenskaper som inte ska tas bort:
 
 1. ☠️ **Landets multiplikator står bara i `FyndplatsAppConfig`**
    (`danskMultiplikator`, som text). Saknas den, eller är den utanför 1–3, skrivs
@@ -376,6 +376,12 @@ Den svenska produkten rörs aldrig.
 8. ☠️ **El och batterier är stoppade tills bolaget är registrerat i landet**, både
    genom leverantörens text och genom märkningen `el` i landets lista. Spärren släpps
    med `danskElTillatet` = `ja` i `FyndplatsAppConfig`.
+9. ☠️ **Varianten bär ett golv** (`golv`): landad kostnad gånger 1,10, uppåt till hela
+   kronor, som i Sverige (`lib/medlem/golv.ts`). Butiken ger aldrig ett medlemspris under
+   det, och visar det aldrig: talet säger vad varan kostar oss.
+10. **Varianten minns sina priser** (`hist`: dagen då varje pris började gälla, sextio
+    dagar bakåt). Ett tidigare pris får bara visas om det är det lägsta under de trettio
+    dagarna före sänkningen, så minnet måste finnas innan den första rean.
 
 `saveAppConfig` skickar sedan samma dag tillbaka också nycklar som koden inte
 känner till. Förut raderade en sparning med äldre kod det en nyare hade lagt dit.
