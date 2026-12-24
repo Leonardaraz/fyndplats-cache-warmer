@@ -3,6 +3,6 @@ c302d9e9 kodlas-med-handtag-och-nyckel-silver
 359c7adc dubbelsidigt-kodlas-brons
 548493d9 kodlas-for-dorr-och-grind-svart
 f9030c5a manometersats-ac-3-slangar-vaska
-40fb0d5e termostatblandare-dusch-krom
+40fb0d5e fyrkantig-termostatblandare-dusch-krom
 d87c4b87 hopfallbar-sparkcykel-barn-bla
 f6d31512 talarstol-klar-akryl-1100-mm
