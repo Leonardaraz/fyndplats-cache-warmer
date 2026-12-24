@@ -89,7 +89,7 @@ export default async function Ordreside({ searchParams }: { searchParams: Promis
         </p>
         <div className="prose dk-ordre-links">
           <p>
-            Har du fortrudt? Brug <Link href={`/fortryd-aftale?ordre=${o._id}`}>Fortryd aftale</Link>. Er noget skadet, så se <Link href="/reklamation">Reklamation</Link>.
+            Har du fortrudt? Brug <Link href={`/fortryd-aftale#${o._id}`}>Fortryd aftale</Link>. Er noget skadet, så se <Link href="/reklamation">Reklamation</Link>.
           </p>
         </div>
       </div>

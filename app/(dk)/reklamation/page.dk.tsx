@@ -30,7 +30,7 @@ export default function Reklamation() {
       <h2>Vi er ikke enige</h2>
       <p>
         Forbruger Europa hjælper gratis danske forbrugere, der har handlet i et andet EU-land: <a href="https://www.forbrugereuropa.dk">forbrugereuropa.dk</a>. Vi er en svensk virksomhed, så du kan også klage til Allmänna
-        reklamationsnämnden: <a href="https://www.arn.se">arn.se</a>.
+        reklamationsnämnden, Box 174, 101 23 Stockholm, Sverige: <a href="https://www.arn.se">arn.se</a>.
       </p>
     </Side>
   );

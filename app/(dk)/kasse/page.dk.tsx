@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import s from "../../kassa/kassa.module.css";
 import { Kasse, Kassefod, Kassehoved } from "../../../components/dk/kasse";
 import { bolag } from "../../../lib/dk/butik";
-import { hamtaInstallningar } from "../../../lib/dk/data";
+import { farskaInstallningar, hamtaInstallningar } from "../../../lib/dk/data";
 import { tillatelser } from "../../../lib/dk/lage";
 import { sideMeta } from "../../../lib/dk/seo";
 
@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Side() {
-  const inst = await hamtaInstallningar();
+  const inst = await farskaInstallningar();
   if (!tillatelser(inst.lage).kop) notFound();
   const { mejl, telefon, namn } = bolag();
   return (

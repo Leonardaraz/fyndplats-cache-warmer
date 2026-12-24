@@ -25,7 +25,7 @@ export interface Bolag {
   /** Momsnumret i landet varorna säljs till, när bolaget har fått ett. */
   momsnrILandet: string | null;
   /** Postadressen, när den är bekräftad. */
-  adress: { gata: string; postnr: string; ort: string; land: string } | null;
+  adress: { gata: string; postnr: string; ort: string; land: string; landkod: string } | null;
   mejl: string;
   telefon: string;
 }

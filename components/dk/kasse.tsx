@@ -17,6 +17,7 @@ import { mejlForslag, provKunde, spaerretBesked, spaerretOmraade, type Fejl, typ
 import { BETALINGSFELT, elementer, fakturering } from "../../lib/dk/kasse/stripe-felt";
 import { kr } from "../../lib/dk/pris";
 import { STOR_RETUR } from "../../lib/dk/returfragt";
+import { maal } from "../../lib/dk/maaling";
 import { Mark } from "../mark";
 import { Betalingsmaerker } from "./betalingsmaerker";
 import { useKurv } from "./kurv";
@@ -196,6 +197,7 @@ export function Kasse({ stripeNoegle, leveranstid }: { stripeNoegle: string | nu
   useEffect(() => {
     void opdater();
   }, [rader, opdater]);
+  useEffect(() => maal("kasse"), []);
 
   // Betalfältet monteras en gång. Ändras summan får det bara det nya beloppet.
   const startsum = useRef(0);

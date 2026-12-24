@@ -2,7 +2,7 @@
 // Två steg, som lagen kräver: kunden skriver sina uppgifter, och bekräftar sedan med en
 // knapp som bara heter "Bekræft fortrydelse".
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import s from "../../app/kassa/kassa.module.css";
 import { provFortrydelse, type Feltfejl, type Felter } from "../../lib/dk/fortrydelse";
 
@@ -13,14 +13,20 @@ const FELTER: { navn: keyof Felter; etiket: string; auto?: string; type?: string
   { navn: "varer", etiket: "Hvilke varer? (valgfrit, ellers hele ordren)" },
 ];
 
-export function Fortryd({ ordre, mejl }: { ordre: string; mejl: string }) {
-  const [f, setF] = useState<Felter>({ navn: "", mejl: "", ordre, varer: "", besked: "" });
+export function Fortryd({ mejl }: { mejl: string }) {
+  const [f, setF] = useState<Felter>({ navn: "", mejl: "", ordre: "", varer: "", besked: "" });
   const [fejl, setFejl] = useState<Feltfejl>({});
   const [trin, setTrin] = useState<"skriv" | "bekraeft" | "faerdig">("skriv");
   const [arbejder, setArbejder] = useState(false);
   const [besked, setBesked] = useState("");
   const [svar, setSvar] = useState<{ nummer: string; tidspunkt: string; sendt: boolean } | null>(null);
   const overskrift = useRef<HTMLHeadingElement>(null);
+  // Orderns sida länkar hit med numret efter #, så att adressen är en och samma.
+  useEffect(() => {
+    const nr = decodeURIComponent(location.hash.slice(1)).slice(0, 40);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- adressen finns bara i webbläsaren
+    if (/^[A-Z0-9]{6,12}$/i.test(nr)) setF((x) => (x.ordre ? x : { ...x, ordre: nr.toUpperCase() }));
+  }, []);
   const skift = (t: typeof trin) => {
     setTrin(t);
     setBesked("");

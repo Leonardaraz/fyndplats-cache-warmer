@@ -7,10 +7,11 @@ import { Resend } from "resend";
 import type { ReactElement } from "react";
 import { Annulleret, Fortrydelseskvittering, Leveret, Ordrebekraeftelse, Sendt, Tilbagebetaling, type Fortrydelse } from "../../emails/dk/mejl";
 import { ordrebilag, type Bilag } from "./bilag";
-import { bolag } from "./butik";
+import { bolag, DK } from "./butik";
 import type { Forsendelse, Mejlslag, Ordre } from "./kasse/flow";
 
-const FRA = process.env.RESEND_FROM || "Fyndplats <orders@fyndplats.se>";
+// Domänen måste vara verifierad hos Resend. Tills den danska är det sätts RESEND_FROM.
+const FRA = process.env.RESEND_FROM || `Fyndplats <ordre@${DK.doman.replace(/^www\./, "")}>`;
 
 const dato = (iso: string | Date) => new Date(iso).toLocaleDateString("da-DK", { timeZone: "Europe/Copenhagen", day: "numeric", month: "long", year: "numeric" });
 

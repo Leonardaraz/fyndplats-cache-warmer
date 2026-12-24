@@ -122,7 +122,7 @@ export function virksomhed(): Schema[] {
       telephone: b.telefon.replace(/ /g, ""),
       vatID: b.momsnrILandet ?? b.momsnr,
       ...(b.adress
-        ? { address: { "@type": "PostalAddress", streetAddress: b.adress.gata, postalCode: b.adress.postnr, addressLocality: b.adress.ort, addressCountry: "SE" } }
+        ? { address: { "@type": "PostalAddress", streetAddress: b.adress.gata, postalCode: b.adress.postnr, addressLocality: b.adress.ort, addressCountry: b.adress.landkod } }
         : {}),
       areaServed: { "@type": "Country", name: "Danmark" },
     },

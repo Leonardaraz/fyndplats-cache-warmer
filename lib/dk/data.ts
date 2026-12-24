@@ -84,6 +84,20 @@ export async function hamtaInstallningar(): Promise<Installningar> {
   return tolkaInstallningar(lokalFil ? (await lasFil()).installningar : await lasInstallningar());
 }
 
+/**
+ * Läget läst direkt ur Wix, för korgen och kassan.
+ *
+ * ☠️ Den sparade kopian (`hamtaInstallningar`) kan vara gammal när ingen besökt sidan på
+ * en stund: Next lämnar ut den gamla en gång till medan den hämtar en ny. Här avgör
+ * läget om någon får köpa.
+ */
+let laget: { tid: number; inst: Installningar } | null = null;
+export async function farskaInstallningar(): Promise<Installningar> {
+  if (lokalFil) return hamtaInstallningar();
+  if (!laget || Date.now() - laget.tid > 15_000) laget = { tid: Date.now(), inst: tolkaInstallningar(await hamta(K_DK.installningar, "default")) };
+  return laget.inst;
+}
+
 /** Korgens rader räknade på dagens pris och lager, lästa ur Wix i samma stund. */
 export async function farskRakning(begaran: unknown): Promise<Raknad> {
   const { varor, priser } = await hamtaKatalog();

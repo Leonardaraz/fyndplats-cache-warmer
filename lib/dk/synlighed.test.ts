@@ -1,0 +1,62 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { byggKatalog, type Kategorirad, type Prisrad, type Vararad } from "./katalog.ts";
+import { flode, hreflangKart, llmsTxt, robotsTxt, sidkort } from "./synlighed.ts";
+
+const vara = (id: string, over: Partial<Vararad> = {}): Vararad => ({
+  _id: id, namn: `Bord & stol ${id}`, adress: `bord-${id}`, svenskAdress: `bord-se-${id}`, aktiv: true, kategori: "borde", ordning: 1, titel: "T", beskrivning: "Et bord <godt>.",
+  text: { intro: "", punkter: [], mal: [], fragor: [], sakerhet: [] }, val: [{ namn: "Farve", varden: [{ namn: "Sort" }, { namn: "Hvid" }] }],
+  varianter: [{ id: `${id}-1`, val: ["Sort"], bild: 1 }, { id: `${id}-2`, val: ["Hvid"] }], bilder: [{ id: "a.jpg", b: 1, h: 1 }, { id: "b.jpg", b: 1, h: 1 }], paket: { kg: 12, cm: 90 }, ...over,
+});
+const pris: Prisrad = { saljbar: true, skal: [], varianter: [{ variant: "1-1", pris: 199, lager: 2 }, { variant: "1-2", pris: 249, lager: 0 }] };
+const kat = (_id: string, over: Partial<Kategorirad> = {}): Kategorirad => ({ _id, namn: _id, avdelning: "moebler", ordning: 1, titel: "", beskrivning: "Beskrivelse", varor: ["1", "2"], ...over });
+const k = byggKatalog([vara("1"), vara("2")], new Map([["1", pris]]), [kat("moebler", { avdelning: null, varor: [], namn: "Møbler" }), kat("borde", { namn: "Borde" })]);
+
+test("☠️ stängd: robots stänger allt, och kartan, flödena och hreflang är tomma", () => {
+  assert.match(robotsTxt("stangd"), /Disallow: \/\n/);
+  assert.equal(robotsTxt("stangd").includes("Sitemap"), false);
+  assert.equal(sidkort(k, "stangd").includes("<url>"), false);
+  for (const lage of ["stangd", "visning"] as const) {
+    assert.equal(flode(k, lage, "google"), null, lage);
+    assert.deepEqual(hreflangKart(k, lage), {}, lage);
+  }
+});
+
+test("öppen och visning: kartan har varorna med pris, inga tunna kategorier och aldrig kassan", () => {
+  const x = sidkort(k, "visning");
+  assert.ok(x.includes("<loc>https://www.fyndplats.dk/produkt/bord-1</loc>"));
+  assert.equal(x.includes("bord-2"), false, "utan pris");
+  assert.equal(x.includes("/kategori/borde"), false, "färre än fem köpbara varor");
+  assert.equal(/kasse|kurv|ordre|soeg/.test(x), false);
+  const r = robotsTxt("oppen");
+  for (const sti of ["/kasse", "/kurv", "/ordre", "/soeg", "/api/", "/feed/"]) assert.ok(r.includes(`Disallow: ${sti}`), sti);
+  assert.ok(r.includes("Sitemap: https://www.fyndplats.dk/sitemap.xml"));
+});
+
+test("Google-flödet: en rad per variant i danska kronor, med fri frakt och skyddade tecken", () => {
+  const x = flode(k, "oppen", "google")!;
+  assert.equal((x.match(/<item>/g) ?? []).length, 2);
+  assert.ok(x.includes("<g:price>199.00 DKK</g:price>") && x.includes("<g:price>249.00 DKK</g:price>"));
+  assert.ok(x.includes("<g:availability>out_of_stock</g:availability>"));
+  assert.ok(x.includes("<g:link>https://www.fyndplats.dk/produkt/bord-1?variant=1-1</g:link>"));
+  assert.ok(x.includes("<g:title>Bord &amp; stol 1, Sort</g:title>"));
+  assert.ok(x.includes("&lt;godt&gt;"));
+  assert.ok(x.includes("<g:color>Sort</g:color>"));
+  assert.ok(/<g:country>DK<\/g:country>\s*<g:price>0.00 DKK/.test(x));
+  assert.ok(x.includes("<g:image_link>https://static.wixstatic.com/media/b.jpg"), "variantens egen bild");
+});
+
+test("jämförelsesajterna får bara varor i lager", () => {
+  assert.equal((flode(k, "oppen", "pricerunner")!.match(/<item>/g) ?? []).length, 1);
+});
+
+test("hreflang: svensk adress → dansk, bara varor som säljs", () => {
+  assert.deepEqual(hreflangKart(k, "oppen"), { "bord-se-1": "bord-1" });
+});
+
+test("llms.txt berättar vad butiken är, på danska", () => {
+  const t = llmsTxt(k, { lage: "oppen", leveranstid: "3–6 hverdage", returdage: 30, oppnar: "" });
+  assert.match(t, /^# Fyndplats\n/);
+  assert.ok(t.includes("[Borde](https://www.fyndplats.dk/kategori/borde)"));
+  assert.equal(/[äö]/.test(t), false);
+});

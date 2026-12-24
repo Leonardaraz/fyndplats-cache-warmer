@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { danskBygge } from "./lib/dk/bygge.ts";
 import { LAND } from "./lib/land.ts";
 
 // Landet läses redan här, så att ett stavfel i NEXT_PUBLIC_LAND stoppar bygget i
@@ -82,7 +83,6 @@ const chinaRedirects = RETIRED_CHINA_SLUGS.filter((s) => !KEEP_LIVE.has(s)).map(
 // kategori-import inte kräver någon config-ändring.
 
 const nextConfig: NextConfig = {
-  ...(LAND.kod === "DK" ? { pageExtensions: ["dk.tsx", "dk.ts"] } : {}),
   experimental: {
     // Nexts egen typkoll hoppar över testfilerna. I 16.5 kör bygget annars
     // projektets tsc över ALLT i tsconfig, och testernas importer med
@@ -458,4 +458,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default LAND.kod === "DK" ? danskBygge(nextConfig) : nextConfig;

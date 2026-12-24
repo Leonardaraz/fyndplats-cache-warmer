@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import s from "../../app/kassa/kassa.module.css";
+import { maal } from "../../lib/dk/maaling";
 import { tomKorgen } from "./kurv";
 
-type Svar = { status: "ok" | "venter" | "ikke_betalt" | "ukendt" };
+type Svar = { status: "ok" | "venter" | "ikke_betalt" | "ukendt"; kroner?: number };
 
 export function Faerdig({ ordre, noegle }: { ordre: string; noegle: string }) {
   const [lage, setLage] = useState<"venter" | "lang" | "ikke_betalt">("venter");
@@ -19,6 +20,7 @@ export function Faerdig({ ordre, noegle }: { ordre: string; noegle: string }) {
       if (slut) return;
       if (j?.status === "ok") {
         tomKorgen();
+        maal("koeb", { kroner: j.kroner ?? 0 });
         try {
           sessionStorage.removeItem("fp-kasse");
         } catch {

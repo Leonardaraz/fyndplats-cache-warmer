@@ -8,6 +8,9 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { bildAdress } from "../../lib/dk/billede";
 import { HOGST_PER_RAD, type Korgrad, type Raknad, type Raknadrad } from "../../lib/dk/katalog";
 import { kr } from "../../lib/dk/pris";
+import { maal } from "../../lib/dk/maaling";
+import { lasSidan } from "../../lib/las-sidan";
+import { usePanelFokus } from "../use-panel-fokus";
 
 const NYCKEL = "fp-kurv";
 const TOM: Korgrad[] = [];
@@ -125,12 +128,13 @@ export function KurvProvider({ kop, children }: { kop: boolean; children: React.
       const finns = hamta().find((r) => r.v === v && r.t === t)?.n ?? 0;
       saet(v, t, finns + n);
       setAaben(true);
+      maal("laeg_i_kurv");
     },
     [saet],
   );
 
   useEffect(() => {
-    if (aaben) void opdater();
+    if (aaben) queueMicrotask(() => void opdater());
   }, [aaben, raderna, opdater]);
 
   const varde = useMemo<Kurv>(
@@ -242,29 +246,17 @@ export function Kurvsum({ raknad }: { raknad: Raknad }) {
 
 export function KurvSkuffe() {
   const { aaben, setAaben, raknad, rader, henter, fejl } = useKurv();
-  const luk = useRef<HTMLButtonElement>(null);
-  const forra = useRef<Element | null>(null);
-  useEffect(() => {
-    if (!aaben) return;
-    forra.current = document.activeElement;
-    luk.current?.focus();
-    const tangent = (e: KeyboardEvent) => e.key === "Escape" && setAaben(false);
-    addEventListener("keydown", tangent);
-    document.body.style.overflow = "hidden";
-    return () => {
-      removeEventListener("keydown", tangent);
-      document.body.style.overflow = "";
-      if (forra.current instanceof HTMLElement) forra.current.focus();
-    };
-  }, [aaben, setAaben]);
+  const skuffe = useRef<HTMLElement>(null);
+  usePanelFokus(aaben, skuffe, () => setAaben(false));
+  useEffect(() => (aaben ? lasSidan() : undefined), [aaben]);
   const tom = rader.length === 0;
   return (
     <>
       <div className={`drawer-ov${aaben ? " show" : ""}`} onClick={() => setAaben(false)} />
-      <aside className={`drawer${aaben ? " show" : ""}`} role="dialog" aria-modal="true" aria-label="Kurv" inert={!aaben}>
+      <aside ref={skuffe} className={`drawer${aaben ? " show" : ""}`} role="dialog" aria-modal="true" aria-label="Kurv" inert={!aaben}>
         <div className="drawer-head">
           <strong>Din kurv</strong>
-          <button ref={luk} type="button" className="drawer-x" onClick={() => setAaben(false)} aria-label="Luk kurven">
+          <button type="button" className="drawer-x" onClick={() => setAaben(false)} aria-label="Luk kurven">
             ✕
           </button>
         </div>

@@ -12,7 +12,7 @@ import { natet, type Ordre } from "./flow";
 import { DANSK_KASSE } from "./spejl";
 
 const DYGN = 86_400;
-const kroner = (ore: number) => `${(ore / 100).toLocaleString("sv-SE", { minimumFractionDigits: 2 })} danska kronor`;
+const kroner = (ore: number) => `${(ore / 100).toFixed(2).replace(".", ",")} danska kronor`;
 
 async function larmEngang(noegle: string, emne: string, tekst: string): Promise<void> {
   if (!(await kassedeps.krav(`larm-${noegle}`))) return;
@@ -71,7 +71,7 @@ async function tilbagebetalinger(nuSek: number, fortsaet: () => boolean): Promis
 async function tvister(nuSek: number): Promise<number> {
   const svar = (await listaTvister(nuSek - 3 * DYGN)).filter((t) => t.currency === DANSK_KASSE.valuta && /needs_response$/.test(t.status));
   for (const t of svar) {
-    const senast = t.svaraSenastSek ? new Date(t.svaraSenastSek * 1000).toLocaleDateString("sv-SE", { timeZone: "Europe/Copenhagen" }) : "okänt datum";
+    const senast = t.svaraSenastSek ? new Date(t.svaraSenastSek * 1000).toISOString().slice(0, 10) : "okänt datum";
     await larmEngang(`tvist-${t.id}`, "en bestridd betalning", `En dansk kund har bestridit ${kroner(t.amount)} (${t.id}, skäl ${t.reason}). Svara i Stripe senast ${senast}.`);
   }
   return svar.length;

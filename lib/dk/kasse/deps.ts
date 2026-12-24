@@ -3,7 +3,7 @@
 
 import { K_DK } from "../samlingar";
 import { betalsaetNavn, RESERVATION_DAGE } from "../betalsaet";
-import { farskRakning, hamtaInstallningar } from "../data";
+import { farskaInstallningar, farskRakning } from "../data";
 import { tillatelser } from "../lage";
 import { sendLarm, sendOrdremejl } from "../mejl";
 import { markeraAvsikt, stripeAnrop, StripeFel } from "../../kassa/stripe";
@@ -129,7 +129,7 @@ const somOrdre = (rad: Record<string, unknown> | null): Ordre | null => (rad ? (
 export const kassedeps: Kassedeps = {
   nu: () => new Date(),
   kop: async () => {
-    const i = await hamtaInstallningar();
+    const i = await farskaInstallningar();
     return { kop: tillatelser(i.lage).kop, leveranstid: i.leveranstid, returdage: i.returdage };
   },
   raekning: farskRakning,
