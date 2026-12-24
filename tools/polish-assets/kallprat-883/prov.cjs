@@ -70,10 +70,19 @@ const metafel = (m, kanda) => { const ut = []; const sedda = new Set();
 ok('metabeskrivningarna', () => assert.deepEqual(metafel(meta, new Set([...las('ordning.txt'), ...las('ordning2.txt')])), []));
 ok('metaprovet fäller', () => { const bra = 'Svart skåp i stål med lås, 66 × 66 cm, som bär 113,4 kg.'; const k = new Set(['a', 'b']); assert.deepEqual(metafel({ a: bra }, k), []);
   for (const [m, ord] of [[{ c: bra }, 'okänd'], [{ a: 'Kort.' }, 'tecken'], [{ a: bra.slice(0, -1) }, 'form'], [{ a: bra.replace('×', 'x') }, 'form'], [{ a: bra.replace('som bär', 'enligt källan') }, 'källprat'], [{ a: bra.replace('113,4 kg', '±3 %') }, 'form'], [{ a: bra, b: bra.toUpperCase().replace('.', '!') + '.' }, 'samma']]) assert.ok(metafel(m, k).some((x) => x.includes(ord)), ord); });
+// Förslagen för sidorna från plats 282 (`meta2.cjs`, inte skrivna i butiken): nyckeln är platsen i ordning2.txt.
+const platser = las('ordning2.txt'); const meta2 = Object.fromEntries(Object.entries(require('./meta2.cjs')).map(([plats, d]) => [platser[plats - 1] || 'plats ' + plats, d]));
+ok('förslagen: samma regler, och ingen är lik en av de 111', () => assert.deepEqual(metafel({ ...meta, ...meta2 }, new Set([...las('ordning.txt'), ...platser])), []));
+ok('förslagen rör ingen av de 111', () => assert.deepEqual(Object.keys(meta2).filter((x) => meta[x]), []));
+const RAKNEORD = { en: 1, ett: 1, två: 2, tre: 3, fyra: 4, fem: 5, sex: 6, sju: 7, åtta: 8, nio: 9, tio: 10, elva: 11, tolv: 12 };
+const talen = (t) => { const x = t.replace(/<[^>]+>/g, ' ').toLowerCase().replace(/(\d)[ \u00a0](?=\d{3}(?!\d))/g, '$1'); return new Set([...(x.match(/\d+(?:[.,]\d+)?/g) || []).map((y) => y.replace('.', ',')), ...(x.match(/\p{L}+/gu) || []).filter((y) => RAKNEORD[y]).map((y) => String(RAKNEORD[y]))]); };
+const talfel = (d, html) => { const har = talen(html); return [...talen(d)].filter((x) => x !== '1' && !har.has(x)); };
+ok('talprovet fäller', () => { const H3 = '<p>Hyllan har fem plan, är 142 × 51 cm och bär 1 360 kg.</p>'; assert.deepEqual(talfel('Hylla med 5 plan, 142 × 51 cm, bär 1360 kg.', H3), []); assert.deepEqual(talfel('Hylla med sex plan, bär 13,6 kg.', H3), ['13,6', '6']); });
 // Hela högen: varje skriven sida går att bygga om ur sin gamla text och sin plan, utan ett enda fel.
 const { byggAlla } = require('./bygg-alla.cjs');
 ok('alla skrivna sidor byggs om utan fel', () => { const u = byggAlla(); const S = Object.keys(u); const skrivna = las('ordning2.txt').length + 39;
   assert.equal(S.length, skrivna); assert.deepEqual(S.filter((x) => u[x].fel.length), []);
   assert.deepEqual(S.filter((x) => /specifikationen anger|punktlistan|enligt (?:källan|specifikationen|punkterna)|namnet anger|uppgifterna skiljer/i.test(u[x].html)), []);
-  assert.deepEqual(Object.keys(meta).filter((x) => !u[x]), [], 'en beskrivning för en sida som inte är skriven'); });
+  assert.deepEqual(Object.keys({ ...meta, ...meta2 }).filter((x) => !u[x]), [], 'en beskrivning för en sida som inte är skriven');
+  assert.deepEqual(Object.entries(meta2).filter(([x, d]) => talfel(d, u[x].html).length).map(([x, d]) => x + ': ' + talfel(d, u[x].html)), []); });
 console.log(p + ' prov ok');
