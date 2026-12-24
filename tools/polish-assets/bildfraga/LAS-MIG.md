@@ -8,10 +8,9 @@ framifrån och från sidan"). Ingen kund frågar det.
   under "Vanliga frågor" togs rubriken också bort.
 - **Kvar i ny form:** ett svar som sa att något på bilderna inte ingår blev i
   stället svaret på "Vad ingår inte?": "Mattan på bilderna ingår inte." Alla
-  3 400 gamla svar gicks igenom efter sådana besked. På 14 sidor behövdes det
-  (`egna-svar.cjs`, skrivna för hand efter varans egen text). Regeln i
-  `regel.cjs` gör samma sak av sig själv för ett svar som säger "… ingår inte",
-  utan människor, djur, fordon och platser (`SJALVKLART`).
+  3 400 gamla svar gicks igenom efter sådana besked. På 14 sidor behövdes det,
+  och de svaren är skrivna för hand efter varans egen text (`egna-svar.cjs`).
+  Dyker ett nytt sådant svar upp rör regeln inte sidan utan säger till.
 - **Orörda:** riktiga frågor som nämner bilderna, till exempel "Ingår tygkåpan
   som syns på bilderna?".
 - Nya texter med frågan stoppas av spärren KÄLLPRAT i
@@ -22,7 +21,7 @@ framifrån och från sidan"). Ingen kund frågar det.
 | fil | vad |
 |---|---|
 | `regel.cjs` | regeln: en text in, en text ut, utan moduler |
-| `prov.cjs` | proven, även av själva skrivningen mot en låtsasbutik med riktiga texter |
+| `prov.cjs` | proven, även av själva skrivningen mot en låtsasbutik med 1 760 riktiga texter |
 | `bygg-anrop.cjs` | bygger koden som läser eller skriver i Wix, med regeln inklistrad ordagrant |
 | `egna-svar.cjs` | de 14 svar som skrivits för hand |
 | `spara.cjs` | sparar de gamla svaren ur läsningen |

@@ -11,28 +11,11 @@ const blir = (svar, nytt) => { const r = utanBildfragan(sida(svar)); assert.equa
 ok('bara en bildbeskrivning: frågan och svaret försvinner, allt annat är orört', () => {
   const r = blir('Bilderna visar det svarta skåpet stängt framifrån och från sidan samt öppet med de två facken.', null);
   assert.equal(r.vad, 'bort'); assert.equal(r.gammalt, 'Bilderna visar det svarta skåpet stängt framifrån och från sidan samt öppet med de två facken.'); });
-ok('det som inte ingår blir ett riktigt svar', () => {
-  const r = blir('Bilderna visar fästena och baserna mot vit botten och närbilder på fästena. Träet, duken och uteköket ingår inte.', 'Träet, duken och uteköket på bilderna ingår inte.');
-  assert.equal(r.vad, 'ersatt'); });
-ok('människor, djur, fordon och platser är ingenting någon tror ingår', () => {
-  for (const s of ['Hunden ingår inte i produkten.', 'Djuren ingår inte i leveransen.', 'Kvinnan och rummet ingår inte.', 'Personerna och bilen ingår inte.', 'Fordonet ingår inte.', 'Trädgården, huset och gräsmattan ingår inte.', 'Husvagnen och personerna ingår inte i leveransen.', 'Personerna ingår inte.', 'Trädet och gräsmattan ingår inte.'])
-    blir('Bilderna visar varan från flera håll. ' + s, null); });
-ok('blandade uppräkningar behåller sakerna', () => {
-  blir('Bilderna visar vagnen. Kvinnan och kartongen ingår inte.', 'Kartongen på bilderna ingår inte.');
-  blir('Bilderna visar korgen. Kaminen, tegelväggen, växterna och mannen ingår inte.', 'Kaminen och växterna på bilderna ingår inte.');
-  blir('Bilderna visar skåpet. Mannen, bokhyllan och garaget ingår inte.', 'Bokhyllan på bilderna ingår inte.');
-  blir('Bilderna visar ringen. Personerna och blommorna ingår inte.', 'Blommorna på bilderna ingår inte.');
-  blir('Bilderna visar hyllan. Klockan, växten, pennburken, boken, bollarna, leksakerna, garnet och övriga föremål ingår inte.', 'Klockan, växten, pennburken, boken, bollarna, leksakerna, garnet och övriga föremål på bilderna ingår inte.'); });
-ok('en enda sak, och saker med en bestämning', () => {
-  blir('Bilderna visar vagnen. Plåten på närbilden ingår inte.', 'Plåten på närbilden ingår inte.');
-  blir('Bilderna visar lampan. Skrivbordet och föremålen på det ingår inte.', 'Skrivbordet och föremålen på det ingår inte.');
-  blir('Bilderna visar locket. Ramen och taket som syns ingår inte.', 'Ramen och taket som syns på bilderna ingår inte.'); });
-ok('i leveransen, i produkten och liknande kortas', () => {
-  blir('Bilderna visar bordet. Stolarna ingår inte i leveransen.', 'Stolarna på bilderna ingår inte.'); });
-ok('tecken som måste kodas i HTML förblir kodade', () => {
-  blir('Bilderna visar hyllan. Burkarna med te &amp; kaffe ingår inte.', 'Burkarna med te &amp; kaffe på bilderna ingår inte.'); });
-ok('en bildbeskrivning som slutar med vad som inte ingår', () => {
-  blir('Bilderna visar ett båtsäte. En bild visar sätet monterat på en pelare på ett båtdäck med en utombordsmotor och vatten bakom, och pelaren ingår inte.', 'Pelaren på bilderna ingår inte.'); });
+ok('ett svar om vad som inte ingår, som ingen har läst, lämnas till en människa', () => {
+  for (const s of ['Bilderna visar fästena. Träet, duken och uteköket ingår inte.', 'Bilderna visar vagnen. Kvinnan och kartongen ingår ej.']) { const r = utanBildfragan(sida(s)); assert.equal(r.vad, 'okand'); assert.equal(r.html, sida(s)); } });
+ok('ett svar skrivet för hand tar den gamla frågans plats', () => {
+  const r = utanBildfragan(sida('Bilderna visar fästena. Träet ingår inte.'), 'Träet på bilderna ingår inte.'); assert.equal(r.vad, 'ersatt'); assert.equal(r.html, FORE + NY + '<p>Träet på bilderna ingår inte.</p>' + EFTER);
+  assert.equal(utanBildfragan(sida('Bilderna visar x.'), 'Te & kaffe på bilderna ingår inte.').html, FORE + NY + '<p>Te &amp; kaffe på bilderna ingår inte.</p>' + EFTER); });
 ok('en fråga som är ensam tar rubriken med sig', () => {
   assert.equal(utanBildfragan('<p>x</p><h2>Vanliga frågor</h2>' + B + '<p>Bilderna visar x.</p>' + EFTER).html, '<p>x</p>' + EFTER);
   assert.equal(utanBildfragan('<p>x</p><h2>Vanliga frågor</h2>' + B + '<p>Bilderna visar x.</p>').html, '<p>x</p>'); });
@@ -48,18 +31,18 @@ ok('en form som inte känns igen lämnas orörd och sägs till om', () => {
   for (const h of [FORE + B + EFTER, FORE + B + '<ul><li><p>Bild 1</p></li></ul>' + EFTER, FORE + B + '<p>Bilderna visar x.</p><p>Och y.</p>' + EFTER, FORE + B + '<p>Bilderna visar x.</p>' + F('Mer?') + '<p>Ja.</p>' + B + '<p>Bilderna visar x.</p>' + EFTER, '<p>Vad visas på bilderna? Bilderna visar x.</p>']) {
     const r = utanBildfragan(h); assert.equal(r.html, h); assert.equal(r.vad, 'okand', h.slice(0, 200)); } });
 ok('har sidan redan frågan om vad som inte ingår lämnas den till en människa', () => {
-  const h = FORE + NY + '<p>Hjulen.</p>' + B + '<p>Bilderna visar x. Stolarna ingår inte.</p>' + EFTER; const r = utanBildfragan(h); assert.equal(r.vad, 'okand'); assert.equal(r.html, h);
-  const g = FORE + NY + '<p>Hjulen.</p>' + B + '<p>Bilderna visar x.</p>' + EFTER; assert.equal(utanBildfragan(g).html, FORE + NY + '<p>Hjulen.</p>' + EFTER); });
+  const h = FORE + NY + '<p>Hjulen.</p>' + B + '<p>Bilderna visar x.</p>' + EFTER; assert.equal(utanBildfragan(h, 'Stolarna på bilderna ingår inte.').vad, 'okand');
+  assert.equal(utanBildfragan(h).html, FORE + NY + '<p>Hjulen.</p>' + EFTER); });
 ok('ett svar skrivet för hand går före regeln', () => {
   const r = utanBildfragan(sida('Underlägget och en matta ovanpå. Mattan på bilderna säljs separat.'), 'Mattan på bilderna ingår inte.'); assert.equal(r.vad, 'ersatt'); assert.equal(r.html, FORE + NY + '<p>Mattan på bilderna ingår inte.</p>' + EFTER);
   const n = utanBildfragan(sida('Stället. Plåtformen ingår inte.'), null); assert.equal(n.vad, 'bort'); assert.equal(n.html, FORE + EFTER);
   const egna = require('./egna-svar.cjs'); assert.ok(Object.keys(egna).length > 10); for (const s of Object.values(egna)) assert.ok(s === null || /^[A-ZÅÄÖ].* på bilderna ingår inte\./.test(s), s); });
 ok('samma sida en gång till ändras inte', () => {
-  for (const s of ['Bilderna visar x.', 'Bilderna visar x. Stolarna ingår inte.']) { const a = utanBildfragan(sida(s)).html; const r = utanBildfragan(a); assert.equal(r.html, a); assert.equal(r.vad, 'orord'); } });
+  for (const e of [undefined, 'Stolarna på bilderna ingår inte.']) { const a = utanBildfragan(sida('Bilderna visar x.'), e).html; const r = utanBildfragan(a); assert.equal(r.html, a); assert.equal(r.vad, 'orord'); } });
 ok('det som sparas räcker för att lägga tillbaka frågan', () => {
   const { laggTillbaka } = require('./aterstall.cjs'); const ensam = '<p>x</p><h2>Vanliga frågor</h2>' + B + '<p>Bilderna visar x &amp; y.</p>' + EFTER;
-  for (const h of [sida('Bilderna visar x.'), sida('Bilderna visar x. Stolarna ingår inte.'), ensam, '<h2>Vanliga frågor</h2>' + B + '<p>Bilderna visar x.</p>' + F('Hur stor?') + '<p>66 cm.</p>' + EFTER]) {
-    const u = utanBildfragan(h); assert.notEqual(u.html, h); assert.equal(laggTillbaka(u.html, { plats: u.plats, gammaltHtml: u.gammaltHtml, nytt: u.nytt }), h); }
+  for (const [h, e] of [[sida('Bilderna visar x.')], [sida('Bilderna visar x. Stolarna ingår inte.'), 'Stolarna på bilderna ingår inte.'], [ensam], ['<h2>Vanliga frågor</h2>' + B + '<p>Bilderna visar x.</p>' + F('Hur stor?') + '<p>66 cm.</p>' + EFTER]]) {
+    const u = utanBildfragan(h, e); assert.notEqual(u.html, h); assert.equal(laggTillbaka(u.html, { plats: u.plats, gammaltHtml: u.gammaltHtml, nytt: u.nytt }), h); }
   // En text som ändrats efteråt lämnas, i stället för att frågan hamnar mitt i en mening.
   assert.equal(laggTillbaka('<p>helt ny text</p>', { plats: 9999, gammaltHtml: B + '<p>x</p>', nytt: null }), null); });
 
@@ -84,13 +67,14 @@ const kor = (b, hh, mm, ...a) => { global.wix = b.wix; return klocka(hh, mm, () 
   { const b = butik(); const r = await kor(b, 10, 5, 'las', 2000); assert.equal(r.lasta, 1760); assert.equal(r.antal, 673); assert.deepEqual(r.okanda, []);
     const rader = JSON.parse(require('zlib').gunzipSync(Buffer.from(r.gz, 'base64')).toString('utf8')); assert.equal(rader.length, 673); console.log('packat svar:', r.gz.length, 'tecken för', JSON.stringify(rader).length); assert.equal(b.anrop.filter((x) => x.includes('update')).length, 0); assert.equal(b.varor.filter(fraga).length, 673); p++; }
   { const b = butik(); const r = await kor(b, 10, 5, 'skriv', 2, 1); assert.equal(r.skrivna, 2); assert.equal(r.lika, 2); assert.equal(b.varor.filter(fraga).length, 671); p++; }
+  const olast = texter.filter(([, h]) => utanBildfragan(h).vad === 'okand').length; assert.equal(olast, 104); // de som säger "ingår inte" och inte är lästa
   { const b = butik(); let c = null; let n = 0; let varv = 0; do { const r = await kor(b, 10, 5, 'skriv', 250, 50, ...(c ? [c] : [])); assert.deepEqual(r.fel, []); assert.deepEqual(r.avvikande, []); assert.ok(r.skrivna <= 250); n += r.skrivna; c = r.cursor; varv++; } while (c && varv < 50);
-    assert.equal(n, 673); assert.equal(b.varor.filter(fraga).length, 0); assert.ok(varv > 2);
-    const fore = butik().varor; b.varor.forEach((v, i) => { const u = utanBildfragan(fore[i].plainDescription); assert.equal(v.plainDescription, u.html); assert.equal(v.namn, 'orörd'); assert.equal(v.revision, u.vad === 'orord' ? '1' : '2'); }); p++; }
+    assert.equal(n, 673 - olast); assert.equal(b.varor.filter(fraga).length, olast); assert.ok(varv > 2);
+    const fore = butik().varor; b.varor.forEach((v, i) => { const u = utanBildfragan(fore[i].plainDescription); assert.equal(v.plainDescription, u.html); assert.equal(v.namn, 'orörd'); assert.equal(v.revision, u.vad === 'bort' ? '2' : '1'); }); p++; }
   { // Ett svar för hand ska nå rätt produkt i själva skrivningen.
     const egna = require('./egna-svar.cjs'); const [slug, svar] = Object.entries(egna).find(([, s]) => s); const b = butik(); const v = b.varor.find(fraga); v.slug = slug; const r = await kor(b, 10, 5, 'skriv', 100, 5); assert.deepEqual(r.fel, []);
     assert.ok(v.plainDescription.includes('Vad ingår inte?')); assert.ok(v.plainDescription.includes('<p>' + svar + '</p>')); p++; }
-  { const forsta = butik().varor.find(fraga).slug; const b = butik({ [forsta]: true }); const r = await kor(b, 10, 5, 'skriv', 100, 50); assert.deepEqual(r.fel, [[forsta, 'INVALID_REVISION']]); assert.equal(r.skrivna, r.skulleSkrivas - 1); assert.equal(r.lika, r.skrivna); p++; }
+  { const forsta = butik().varor.find((v) => utanBildfragan(v.plainDescription).vad === 'bort').slug; const b = butik({ [forsta]: true }); const r = await kor(b, 10, 5, 'skriv', 100, 50); assert.deepEqual(r.fel, [[forsta, 'INVALID_REVISION']]); assert.equal(r.skrivna, r.skulleSkrivas - 1); assert.equal(r.lika, r.skrivna); p++; }
   for (const [hh, mm] of [[9, 12], [9, 28], [12, 9], [10, 45], [10, 57], [11, 43]]) { const b = butik(); assert.equal(await kor(b, hh, mm, 'skriv', 100, 5), 'synkfönster'); assert.deepEqual(b.anrop, []); } p++;
   console.log(p + ' prov, inga fel');
 })().catch((e) => { console.error(e); process.exit(1); });
