@@ -35,3 +35,10 @@ Bara `plainDescription`, 100 produkter per anrop
 tillbaka och jämfördes. En produkt som någon annan hann ändra får
 `INVALID_REVISION` och tas i nästa varv. Aldrig i synkarnas fönster: anropet
 vägrar själv.
+
+## Utfallet 2026-12-24
+
+3 400 av 3 400 texter skrivna i sex anrop mellan 10:36 och 11:22 svensk tid, alla
+lästa tillbaka och lika den planerade texten. Provet på två varor visade att bara
+`plainDescription` ändras. Omläsningen kl 11:24 av alla 13 708 synliga varor: ingen
+har frågan, 14 har "Vad ingår inte?", och ingen sida har en tom flik.
