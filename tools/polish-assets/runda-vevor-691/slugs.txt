@@ -1,6 +1,6 @@
 0de39e4a forvaringslador-hopfallbara-65-liter
 2f386870 kopplingsdosa-utomhus-abs
-14377dac serveringsfonster-foodtruck-aluminium
+14377dac serveringsfonster-matvagn-aluminium
 765324cf gummibarkmatta-pa-rulle
 f46a1d26 epdm-takduk-gummi-svart
 2fd4a89f blomstativ-kristall-guld-90-cm
