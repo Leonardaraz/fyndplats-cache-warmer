@@ -1,4 +1,4 @@
-// Ord för ord ur ordlistan i Wix. En rad med ett ord som saknas utelämnas, så att ingen svenska slinker med.
+// Ord för ord ur ordlistan. En rad med ett ord som saknas utelämnas, så att ingen svenska slinker med.
 
 export interface Ordbok {
   ord: Map<string, string>;

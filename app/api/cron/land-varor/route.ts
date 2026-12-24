@@ -15,17 +15,19 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { isAuthorized } from "@/lib/auth";
 import { felSvar, loggtext } from "@/lib/aosom/frakt-per-land";
-import { arSaljland } from "@/lib/aosom/landsortiment";
+import { arSaljland, type Saljland } from "@/lib/aosom/landsortiment";
 import { allaRader, fraga, patcha, satt, sparaManga, uppdateradAt } from "@/lib/db/wix-data-klient";
 import { col, LANDSKOL } from "@/lib/db/wix-kollektioner";
 import type { Svenskvara } from "@/lib/landvaror/bilder";
 import { korLandvaror, type Byggdrad, type LandvarorDeps, type Textrad } from "@/lib/landvaror/kor";
+import { ORDLISTA_DK } from "@/lib/landvaror/ordlista-dk";
 import { WIX_BASE, wixHeaders } from "@/lib/wix/client";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
 
+const ORDLISTA: Record<Saljland, string> = { DK: ORDLISTA_DK };
 /** Klar före land-pris, som börjar fyra minuter senare. */
 const BUDGET_MS = 200_000;
 const FALT = ["PLAIN_DESCRIPTION", "MEDIA_ITEMS_INFO", "VARIANT_OPTION_CHOICE_NAMES"].map((f) => `fields=${f}`).join("&");
@@ -49,7 +51,8 @@ async function produkt(vag: string): Promise<Svenskvara | null> {
   }
 }
 
-function deps(kol: (typeof LANDSKOL)[keyof typeof LANDSKOL]): LandvarorDeps {
+function deps(land: Saljland): LandvarorDeps {
+  const kol = LANDSKOL[land];
   return {
     texter: async () => {
       const rader = await allaRader<Record<string, unknown>>(
@@ -68,7 +71,7 @@ function deps(kol: (typeof LANDSKOL)[keyof typeof LANDSKOL]): LandvarorDeps {
       );
       rader.sort((a, b) => String(a._id).localeCompare(String(b._id), "sv", { numeric: true }));
       const ihop = (f: string) => rader.filter((r) => String(r._id).startsWith(f)).map((r) => String(r.markup ?? "")).join("\n");
-      return { ord: ihop("ordlista"), kort: ihop("kortbort"), andrad: rader.map((r) => uppdateradAt(r) ?? "").sort().at(-1) || null };
+      return { ord: `${ORDLISTA[land]}\n${ihop("ordlista")}`, kort: ihop("kortbort"), andrad: rader.map((r) => uppdateradAt(r) ?? "").sort().at(-1) || null };
     },
     byggda: async () =>
       (await allaRader<Omit<Byggdrad, "id"> & { _id: string }>(kol.varor, { falt: ["_id", "textId", "byggd", "dold"] })).map(({ _id, ...r }) => ({ id: _id, ...r })),
@@ -92,7 +95,7 @@ export async function GET(req: NextRequest) {
   if (!arSaljland(land)) return NextResponse.json({ ok: false, error: "okänt land" }, { status: 400 });
   const dryRun = req.nextUrl.searchParams.get("dryRun") !== "false";
   try {
-    const svar = await korLandvaror({ dryRun, budgetMs: BUDGET_MS }, deps(LANDSKOL[land]));
+    const svar = await korLandvaror({ dryRun, budgetMs: BUDGET_MS }, deps(land));
     if (svar.byggda || svar.stangda || svar.fel) {
       console.log(
         `[land-varor] ${land}${dryRun ? " (torrkörning)" : ""}: ${svar.texter} texter, ${svar.byggda} byggda, ${svar.sparade} sparade, `

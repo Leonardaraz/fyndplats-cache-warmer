@@ -33,8 +33,10 @@ Texten har en rad per del. Första raden är `#` och id:t. Sedan:
 ## Fem egenskaper som inte ska tas bort
 
 1. ☠️ **En tabellrad med ett ord som saknas i ordlistan utelämnas.** Hellre en kortare
-   tabell än svenska ord på en utländsk sida. Orden läggs till i raderna `ordlista…`:
-   `sv=da`, skilda med blanktecken, `_` i stället för mellanslag.
+   tabell än svenska ord på en utländsk sida. Orden står i
+   `lib/landvaror/ordlista-dk.ts`: `sv=da`, skilda med blanktecken, `_` i stället för
+   mellanslag. Ord som ska gälla före nästa deploy läggs i en rad `ordlista…` i
+   `FyndplatsDkTexter`; de går före filens.
 2. **En rad byggs om när texten eller ordlistan har ändrats**, och annars när den är
    äldre än ett dygn, de äldsta först. Så följer en ny bild eller färg i Sverige med.
 3. **Bilder som är kort med svensk text följer inte med.** De känns igen på alt-text och
