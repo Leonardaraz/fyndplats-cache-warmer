@@ -30,7 +30,7 @@ function tillText(v: unknown): Varutext {
   };
 }
 
-const tillBild = (v: unknown): Bild[] => {
+export const tillBild = (v: unknown): Bild[] => {
   const b = rad(v);
   return text(b.id) && typeof b.b === "number" && typeof b.h === "number" ? [{ id: text(b.id), b: b.b, h: b.h, ...(text(b.alt) ? { alt: text(b.alt) } : {}) }] : [];
 };

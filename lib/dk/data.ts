@@ -10,6 +10,7 @@
 import { readFile } from "node:fs/promises";
 import { unstable_cache } from "next/cache";
 import { allaRader, fraga, hamta, type Rad } from "../wix-lager";
+import { tillIndlaeg, type Indlaeg } from "./blog";
 import { byggKatalog, raknaKurv, type Katalog, type Raknad, type Vararad } from "./katalog";
 import { tolkaInstallningar, type Installningar } from "./lage";
 import { tillKategori, tillPris, tillVara } from "./rader";
@@ -29,6 +30,7 @@ interface Fil {
   varor?: Rad[];
   priser?: Rad[];
   kategorier?: Rad[];
+  blog?: Rad[];
   installningar?: Rad;
 }
 const lokalFil = process.env.VERCEL ? undefined : process.env.DK_DATA;
@@ -91,6 +93,18 @@ export async function hamtaVara(id: string): Promise<Vararad | null> {
 export async function hamtaHelaVaror(): Promise<Map<string, Vararad>> {
   const rader = lokalFil ? ((await lasFil()).varor ?? []) : await allaRader(K_DK.varor, { falt: LISTFALT.map((f) => (f === "kortbilder" ? "bilder" : f)) });
   return new Map(rader.flatMap((r) => tillVara(r) ?? []).map((v) => [v._id, v] as const));
+}
+
+const lasBlog = sparad("blog", () => allaRader(K_DK.blog, { falt: ["_id", "titel", "overskrift", "beskrivelse", "dato", "billede"] }));
+/** Indlæggene, nyeste først, uden brødteksten. Et indlæg med en dato længere fremme venter. */
+export async function hamtaBlog(): Promise<Indlaeg[]> {
+  const rader = lokalFil ? ((await lasFil()).blog ?? []) : await lasBlog();
+  const idag = new Date().toISOString().slice(0, 10);
+  return rader.flatMap((r) => tillIndlaeg(r) ?? []).filter((p) => p.dato <= idag).sort((a, b) => (a.dato < b.dato ? 1 : a.dato > b.dato ? -1 : a.slug.localeCompare(b.slug)));
+}
+export async function hamtaIndlaeg(slug: string): Promise<Indlaeg | null> {
+  if (!(await hamtaBlog()).some((p) => p.slug === slug)) return null;
+  return tillIndlaeg(lokalFil ? (await lasFil()).blog?.find((r) => r._id === slug) : await unstable_cache(() => hamta(K_DK.blog, slug), ["dk", "blog", slug], { revalidate: SEKUNDER, tags: ["dk", "dk-blog"] })());
 }
 
 export async function hamtaInstallningar(): Promise<Installningar> {

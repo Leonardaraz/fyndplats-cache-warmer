@@ -91,6 +91,9 @@ export function Sidefod({ traad }: { traad: Menyavdelning[] }) {
           <Link prefetch={false} href="/reklamation">
             Reklamation
           </Link>
+          <Link prefetch={false} href="/blog">
+            Guider og gode råd
+          </Link>
           <Link prefetch={false} href="/om-os">
             Om os
           </Link>

@@ -32,6 +32,15 @@ test("öppen och visning: kartan har varorna med pris, inga tunna kategorier och
   assert.ok(r.includes("Sitemap: https://www.fyndplats.dk/sitemap.xml"));
 });
 
+test("kartan har guiderne, men kun når butikken må ses", () => {
+  const guider = [{ slug: "drivhus-guide", dato: "2027-01-10" }];
+  const x = sidkort(k, "visning", guider);
+  assert.match(x, /<loc>https:\/\/[^<]+\/blog<\/loc>/);
+  assert.match(x, /\/blog\/drivhus-guide<\/loc><lastmod>2027-01-10<\/lastmod>/);
+  assert.equal(sidkort(k, "visning").includes("/blog"), false);
+  assert.equal(sidkort(k, "stangd", guider).includes("/blog"), false);
+});
+
 test("Google-flödet: en rad per variant i danska kronor, med fri frakt och skyddade tecken", () => {
   const x = flode(k, "oppen", "google")!;
   assert.equal((x.match(/<item>/g) ?? []).length, 2);

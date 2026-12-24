@@ -3,6 +3,7 @@
 import type { Metadata } from "next";
 import { bildIStorlek } from "./billede.ts";
 import { absolut, bolag, DK } from "./butik.ts";
+import type { Indlaeg } from "./blog.ts";
 import { variantPris, type Bild, type Prisrad, type Vararad } from "./katalog.ts";
 import { sprak } from "./hreflang-karta.ts";
 import { tillatelser, type Lage } from "./lage.ts";
@@ -39,6 +40,21 @@ export function broedkrummer(led: { navn: string; sti?: string }[]): Schema {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [{ navn: "Forside", sti: "/" }, ...led].map((l, i) => ({ "@type": "ListItem", position: i + 1, name: l.navn, ...(l.sti ? { item: absolut(l.sti) } : {}) })),
+  };
+}
+
+export function artikelSchema(p: Indlaeg): Schema {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: p.overskrift,
+    description: p.beskrivelse,
+    image: p.billede ? bildIStorlek(p.billede, 1200) : absolut("/dk/deling.png"),
+    author: { "@type": "Organization", name: "Fyndplats" },
+    publisher: { "@type": "Organization", name: "Fyndplats", logo: { "@type": "ImageObject", url: absolut("/logo.svg") } },
+    datePublished: p.dato,
+    inLanguage: "da-DK",
+    mainEntityOfPage: absolut(`/blog/${p.slug}`),
   };
 }
 

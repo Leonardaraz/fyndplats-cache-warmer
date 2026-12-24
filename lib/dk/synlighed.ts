@@ -22,14 +22,15 @@ export function robotsTxt(lage: Lage): string {
 
 const xml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-export function sidkort(b: Butik, lage: Lage): string {
-  const url = (sti: string, billede?: string) => `<url><loc>${xml(absolut(sti))}</loc>${billede ? `<image:image><image:loc>${xml(billede)}</image:loc></image:image>` : ""}</url>`;
+export function sidkort(b: Butik, lage: Lage, guider: { slug: string; dato: string }[] = []): string {
+  const url = (sti: string, billede?: string, dato?: string) => `<url><loc>${xml(absolut(sti))}</loc>${dato ? `<lastmod>${dato}</lastmod>` : ""}${billede ? `<image:image><image:loc>${xml(billede)}</image:loc></image:image>` : ""}</url>`;
   const rader = !tillatelser(lage).google
     ? []
     : [
         url("/"),
         ...[...b.listor].filter(([, l]) => visasForGoogle(l)).map(([id]) => url(`/kategori/${id}`)),
         ...[...b.kort.values()].map((k) => url(`/produkt/${k.adress}`, k.bild ? bildIStorlek(k.bild, 1200) : undefined)),
+        ...(guider.length ? [url("/blog"), ...guider.map((g) => url(`/blog/${g.slug}`, undefined, g.dato))] : []),
         ...INFOSIDER.map((s) => url(s)),
       ];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${rader.join("\n")}\n</urlset>\n`;
