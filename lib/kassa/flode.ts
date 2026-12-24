@@ -631,6 +631,12 @@ export function attSlappa(
 /** Står i PaymentIntentens metadata.kalla: bara kassans egna betalningar slutförs. */
 export const STRIPE_KALLA = "fp-kassa-stripe";
 
+/**
+ * Andra butikers kassor (`stripeKalla` i lib/land.ts). Två butiker kan dela
+ * Stripekonto, och var och en slutför och speglar bara sina egna betalningar.
+ */
+const ANDRA_BUTIKERS_KASSOR = new Set(["fp-kassa-stripe-dk"]);
+
 /** Ett lås som inte blivit klart på så här lång tid tas över (avbruten körning). */
 export const STRIPE_LAS_MS = 120_000;
 
@@ -1347,7 +1353,7 @@ export interface WixStripeBetalning {
 export type AterLarmskal = "inte_kassans" | "annan_order" | "okant_belopp" | "olika_belopp" | "over_beloppet" | "tvist" | "stripe_fore_wix" | "fel";
 
 export type Speglingsbeslut =
-  | { gor: "inget"; skal: "lika" | "inte_var" }
+  | { gor: "inget"; skal: "lika" | "inte_var" | "annan_butik" }
   | { gor: "vanta" }
   | { gor: "larm"; skal: Exclude<AterLarmskal, "fel"> }
   | { gor: "aterbetala"; ore: number; nyckel: string };
@@ -1400,6 +1406,7 @@ export function wixStripeBetalningar(t: OrderTransaktioner): WixStripeBetalning[
  */
 export function speglingsbeslut(orderId: string, b: WixStripeBetalning, l: Laddning | null): Speglingsbeslut {
   if (!l) return { gor: "inget", skal: "inte_var" };
+  if (ANDRA_BUTIKERS_KASSOR.has(l.metadata.kalla ?? "")) return { gor: "inget", skal: "annan_butik" };
   if (l.metadata.kalla !== STRIPE_KALLA) return { gor: "larm", skal: "inte_kassans" };
   if (l.metadata.wixOrderId && l.metadata.wixOrderId !== orderId) return { gor: "larm", skal: "annan_order" };
   if (b.okant || b.beloppOre === null) return { gor: "larm", skal: "okant_belopp" };

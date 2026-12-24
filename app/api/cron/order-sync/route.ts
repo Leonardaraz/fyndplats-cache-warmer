@@ -14,6 +14,7 @@
 
 import { NextResponse } from "next/server";
 import { syncOrdersFromWix } from "@/lib/order-sync";
+import { jobbstopp } from "@/lib/jobb";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -26,6 +27,8 @@ function isAuthorised(request: Request): boolean {
 }
 
 export async function GET(request: Request) {
+  const stopp = jobbstopp("order-sync");
+  if (stopp) return stopp;
   if (!isAuthorised(request)) {
     return NextResponse.json({ ok: false, error: "unauthorised" }, { status: 401 });
   }

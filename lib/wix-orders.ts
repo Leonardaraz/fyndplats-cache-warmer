@@ -11,6 +11,7 @@
 // inte får gissas.
 
 import { resolveOrderId } from "./wix-order-lookup";
+import { arVarOrder } from "./order-land";
 import {
   orderCountry,
   orderCreatedDate,
@@ -104,6 +105,8 @@ export async function fetchWixOrderInfo(orderId: string): Promise<WixOrderInfo> 
       console.warn(`[tack] fetchWixOrderInfo(${orderId}) → svar utan order-objekt`);
       return tomt();
     }
+    // En order ur en annan butik har sin egen tack-sida, på sitt språk.
+    if (!arVarOrder(order)) return tomt();
     return {
       number: orderNumber(order) ?? null,
       email: orderEmail(order) ?? null,

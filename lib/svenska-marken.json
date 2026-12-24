@@ -1,0 +1,527 @@
+{
+ "app/admin/dashboard/page.tsx": {
+  "locale": 2
+ },
+ "app/admin/image-issues/page.tsx": {
+  "locale": 1
+ },
+ "app/admin/rerun-image-scores/page.tsx": {
+  "locale": 1
+ },
+ "app/admin/seo-health/page.tsx": {
+  "locale": 1
+ },
+ "app/alla-produkter/page.tsx": {
+  "adress": 4
+ },
+ "app/angra-kop/page.tsx": {
+  "locale": 1,
+  "adress": 4
+ },
+ "app/anvandarvillkor-app/page.tsx": {
+  "valuta": 1,
+  "locale": 1,
+  "telefon": 1,
+  "adress": 2
+ },
+ "app/api/admin/email-test/route.ts": {
+  "valuta": 4,
+  "locale": 2,
+  "adress": 2
+ },
+ "app/api/admin/resend-order-confirmation/route.ts": {
+  "adress": 1
+ },
+ "app/api/admin/run-job/route.ts": {
+  "adress": 1
+ },
+ "app/api/admin/send-delivery/route.ts": {
+  "adress": 2
+ },
+ "app/api/contact/route.ts": {
+  "adress": 1
+ },
+ "app/api/cron/avier/route.ts": {
+  "adress": 2
+ },
+ "app/api/cron/kassa-stripe/route.ts": {
+  "locale": 2
+ },
+ "app/api/cron/morning-email/route.ts": {
+  "adress": 1
+ },
+ "app/api/cron/seo-weekly-email/route.ts": {
+  "adress": 1
+ },
+ "app/api/cron/trustpilot-invite/route.ts": {
+  "adress": 1
+ },
+ "app/api/dev/test-abandoned-cart/route.ts": {
+  "land": 1,
+  "valuta": 1,
+  "telefon": 1,
+  "adress": 2
+ },
+ "app/api/feed/image-sitemap.xml/route.ts": {
+  "adress": 1
+ },
+ "app/api/feed/products.xml/route.ts": {
+  "valuta": 3,
+  "locale": 1,
+  "adress": 1
+ },
+ "app/api/konto/sparade/route.ts": {
+  "locale": 1
+ },
+ "app/api/newsletter-signup/route.ts": {
+  "adress": 1
+ },
+ "app/api/resend-webhook/route.ts": {
+  "adress": 1
+ },
+ "app/api/sms-inbound/route.ts": {
+  "adress": 2
+ },
+ "app/api/track/route.ts": {
+  "locale": 1
+ },
+ "app/api/wix-webhook/route.ts": {
+  "valuta": 5,
+  "locale": 3,
+  "adress": 2
+ },
+ "app/avregistrera/page.tsx": {
+  "adress": 1
+ },
+ "app/blogg/[slug]/page.tsx": {
+  "locale": 2,
+  "adress": 8
+ },
+ "app/blogg/page.tsx": {
+  "locale": 1,
+  "adress": 6
+ },
+ "app/butik/page.tsx": {
+  "adress": 4
+ },
+ "app/eu-lager-garanti/page.tsx": {
+  "locale": 1,
+  "adress": 4
+ },
+ "app/feed/google.xml/route.ts": {
+  "valuta": 2,
+  "adress": 1
+ },
+ "app/feed/products.xml/route.ts": {
+  "valuta": 1,
+  "adress": 1
+ },
+ "app/fyndauktion/page.tsx": {
+  "locale": 2,
+  "adress": 4
+ },
+ "app/integritetspolicy-app/page.tsx": {
+  "locale": 1,
+  "adress": 2
+ },
+ "app/kassa/kassa-ram.tsx": {
+  "telefon": 2
+ },
+ "app/kassa/kassa.tsx": {
+  "locale": 1,
+  "adress": 1
+ },
+ "app/kategori/[slug]/page.tsx": {
+  "adress": 7
+ },
+ "app/kontaktaoss/page.tsx": {
+  "locale": 1,
+  "telefon": 2,
+  "adress": 4
+ },
+ "app/konto/avregistrera/page.tsx": {
+  "adress": 1
+ },
+ "app/konto/foretag/page.tsx": {
+  "adress": 1
+ },
+ "app/konto/mina-sidor.tsx": {
+  "locale": 1
+ },
+ "app/konto/page.tsx": {
+  "locale": 1,
+  "adress": 1
+ },
+ "app/konto/sparade-korgar.tsx": {
+  "locale": 1
+ },
+ "app/kopvillkor/page.tsx": {
+  "locale": 1,
+  "adress": 4
+ },
+ "app/kopvillkor/villkorstext.tsx": {
+  "valuta": 1,
+  "telefon": 1
+ },
+ "app/kundtjanst/page.tsx": {
+  "locale": 1,
+  "telefon": 4,
+  "adress": 4
+ },
+ "app/layout.tsx": {
+  "land": 2,
+  "valuta": 1,
+  "locale": 2,
+  "telefon": 2,
+  "adress": 13
+ },
+ "app/offert/[id]/offert-vy.tsx": {
+  "locale": 1
+ },
+ "app/omdomen/page.tsx": {
+  "locale": 1,
+  "adress": 4
+ },
+ "app/omoss/page.tsx": {
+  "locale": 3,
+  "telefon": 2,
+  "adress": 7
+ },
+ "app/page.tsx": {
+  "land": 1,
+  "telefon": 1,
+  "adress": 3
+ },
+ "app/produkt/[slug]/page.tsx": {
+  "land": 3,
+  "locale": 1,
+  "adress": 10
+ },
+ "app/rea/page.tsx": {
+  "adress": 4
+ },
+ "app/returer/page.tsx": {
+  "locale": 1,
+  "adress": 4
+ },
+ "app/robots.ts": {
+  "adress": 2
+ },
+ "app/sekretesspolicy/page.tsx": {
+  "locale": 1,
+  "adress": 3
+ },
+ "app/sok/page.tsx": {
+  "adress": 1
+ },
+ "app/sparning/page.tsx": {
+  "telefon": 2,
+  "adress": 3
+ },
+ "app/tack/page.tsx": {
+  "adress": 1
+ },
+ "app/vanliga-fragor/page.tsx": {
+  "locale": 1,
+  "telefon": 1,
+  "adress": 10
+ },
+ "app/vara-butikspolicyer/page.tsx": {
+  "locale": 1,
+  "telefon": 1,
+  "adress": 3
+ },
+ "app/villkor/foretag/page.tsx": {
+  "adress": 5
+ },
+ "components/GoogleReviews.tsx": {
+  "locale": 1
+ },
+ "components/angra-form.tsx": {
+  "locale": 1
+ },
+ "components/auction-card.tsx": {
+  "locale": 2
+ },
+ "components/auction-dot.tsx": {
+  "locale": 1
+ },
+ "components/auction-hero-card.tsx": {
+  "locale": 2
+ },
+ "components/auction-live-bar.tsx": {
+  "locale": 2
+ },
+ "components/auction-next-start.ts": {
+  "locale": 1
+ },
+ "components/klarna-osm.tsx": {
+  "locale": 1
+ },
+ "components/price-tier-page.tsx": {
+  "adress": 1
+ },
+ "components/pris-fler.tsx": {
+  "locale": 1
+ },
+ "components/site.tsx": {
+  "telefon": 2
+ },
+ "components/thankyou.tsx": {
+  "telefon": 2
+ },
+ "components/tracking.tsx": {
+  "locale": 1
+ },
+ "components/trustpilot.tsx": {
+  "locale": 1
+ },
+ "emails/_abandoned-cart-helpers.tsx": {
+  "valuta": 1,
+  "locale": 1
+ },
+ "emails/_layout.tsx": {
+  "valuta": 2,
+  "locale": 1,
+  "telefon": 1,
+  "adress": 3
+ },
+ "emails/newsletter-welcome.tsx": {
+  "adress": 1
+ },
+ "emails/order-cancellation.tsx": {
+  "adress": 1
+ },
+ "emails/order-confirmation.tsx": {
+  "adress": 2
+ },
+ "emails/shipping-confirmation.tsx": {
+  "adress": 1
+ },
+ "emails/withdrawal-receipt.tsx": {
+  "valuta": 1
+ },
+ "lib/abandoned-cart.ts": {
+  "valuta": 1,
+  "adress": 2
+ },
+ "lib/abandoned-checkout-poll.ts": {
+  "valuta": 1
+ },
+ "lib/address-hash.ts": {
+  "telefon": 1
+ },
+ "lib/ae-source.ts": {
+  "locale": 1
+ },
+ "lib/analytics.ts": {
+  "valuta": 9
+ },
+ "lib/auction-view.ts": {
+  "locale": 1
+ },
+ "lib/blog-cover.ts": {
+  "adress": 1
+ },
+ "lib/blog.ts": {
+  "locale": 1
+ },
+ "lib/cart-shape.ts": {
+  "valuta": 1,
+  "locale": 1
+ },
+ "lib/consent.ts": {
+  "adress": 1
+ },
+ "lib/cron-time.ts": {
+  "locale": 2
+ },
+ "lib/dashboard-email.ts": {
+  "locale": 2,
+  "adress": 1
+ },
+ "lib/dashboard.ts": {
+  "valuta": 3,
+  "locale": 1
+ },
+ "lib/delivery-notify.ts": {
+  "adress": 2
+ },
+ "lib/feed/gowish.ts": {
+  "valuta": 3
+ },
+ "lib/feed/pricerunner.ts": {
+  "valuta": 4
+ },
+ "lib/feed/prisjakt.ts": {
+  "valuta": 4
+ },
+ "lib/gls-source.ts": {
+  "adress": 2
+ },
+ "lib/gls-track.ts": {
+  "land": 3
+ },
+ "lib/gowish.ts": {
+  "adress": 1
+ },
+ "lib/handlers/abandoned-checkout-handler.ts": {
+  "land": 1,
+  "valuta": 1
+ },
+ "lib/handlers/order-conversion-hook.ts": {
+  "land": 1
+ },
+ "lib/hellmann-source.ts": {
+  "adress": 1
+ },
+ "lib/heylink-s2s.ts": {
+  "adress": 1
+ },
+ "lib/heylink.ts": {
+  "valuta": 1
+ },
+ "lib/indexnow.ts": {
+  "adress": 1
+ },
+ "lib/initialer.ts": {
+  "locale": 1
+ },
+ "lib/interna-lankar.ts": {
+  "adress": 2
+ },
+ "lib/kassa/aterta.ts": {
+  "adress": 1
+ },
+ "lib/kassa/flode.ts": {
+  "land": 4
+ },
+ "lib/kassa/formular.ts": {
+  "telefon": 7
+ },
+ "lib/kassa/ops-larm.ts": {
+  "adress": 1
+ },
+ "lib/kassa/snabbkassa.ts": {
+  "land": 2
+ },
+ "lib/kassa/stripe-klient.ts": {
+  "land": 2
+ },
+ "lib/kassa/wix-kassa.ts": {
+  "land": 1
+ },
+ "lib/kontakt/kontakt.ts": {
+  "telefon": 2,
+  "adress": 1
+ },
+ "lib/leveransdatum.ts": {
+  "locale": 3
+ },
+ "lib/leveranslarm.ts": {
+  "adress": 1
+ },
+ "lib/medlem/bolagsverket.ts": {
+  "locale": 1
+ },
+ "lib/medlem/foretagsstart.ts": {
+  "locale": 1
+ },
+ "lib/medlem/inloggad.ts": {
+  "adress": 2
+ },
+ "lib/medlem/mejl.ts": {
+  "locale": 1,
+  "adress": 2
+ },
+ "lib/medlem/mejltjanst.ts": {
+  "adress": 1
+ },
+ "lib/medlem/niva.ts": {
+  "locale": 3
+ },
+ "lib/medlem/offert.ts": {
+  "locale": 1
+ },
+ "lib/medlem/orderliggare.ts": {
+  "valuta": 2
+ },
+ "lib/medlem/varukorg.ts": {
+  "land": 3,
+  "valuta": 1
+ },
+ "lib/meny-grupper.ts": {
+  "locale": 1
+ },
+ "lib/newsletter.ts": {
+  "adress": 1
+ },
+ "lib/order-land.ts": {
+  "land": 1
+ },
+ "lib/order-record.ts": {
+  "valuta": 1
+ },
+ "lib/pdf-block.ts": {
+  "adress": 1
+ },
+ "lib/pdf-dokument.ts": {
+  "locale": 1,
+  "adress": 1
+ },
+ "lib/price-history.ts": {
+  "locale": 1
+ },
+ "lib/price-snapshot.ts": {
+  "valuta": 1
+ },
+ "lib/products.ts": {
+  "valuta": 2
+ },
+ "lib/seo.ts": {
+  "locale": 1,
+  "adress": 1
+ },
+ "lib/seo/programmatic-templates.ts": {
+  "adress": 3
+ },
+ "lib/seo/programmatic.ts": {
+  "adress": 1
+ },
+ "lib/sista-led.ts": {
+  "locale": 2
+ },
+ "lib/site-urls.ts": {
+  "adress": 1
+ },
+ "lib/spec-facets.ts": {
+  "locale": 1
+ },
+ "lib/track17.ts": {
+  "land": 1
+ },
+ "lib/trustpilot-profil.ts": {
+  "adress": 2
+ },
+ "lib/trustpilot.ts": {
+  "locale": 1,
+  "adress": 1
+ },
+ "lib/variant-lage.ts": {
+  "locale": 1
+ },
+ "lib/variant-price.ts": {
+  "valuta": 1,
+  "locale": 1
+ },
+ "lib/villkorsbilagor.ts": {
+  "adress": 1
+ },
+ "lib/withdrawal.ts": {
+  "locale": 1,
+  "adress": 1
+ },
+ "lib/wix-lager.ts": {
+  "valuta": 2
+ }
+}

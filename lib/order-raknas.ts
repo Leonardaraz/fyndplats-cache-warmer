@@ -7,12 +7,18 @@
 // i populariteten eller i orderspegeln.
 //
 // Ett fält som saknas räknas som ett köp: en webhook eller ett äldre svar utan
-// status ska aldrig tappa en riktig order. Ren modul utan importer.
+// status ska aldrig tappa en riktig order.
+//
+// ☠️ Ett köp i en annan butik är inget köp här. Ordrar från alla länder ligger i
+// samma Wix-sajt, och valutan säger vilken butik kunden handlade i (order-land.ts).
+
+import { arVarOrder } from "./order-land.ts";
 
 /** Betalstatusar där inga pengar någonsin kommit in. */
 const ALDRIG_BETALD = new Set(["NOT_PAID", "PENDING", "PENDING_MERCHANT", "CANCELED", "DECLINED", "UNSPECIFIED"]);
 
-export function arKop(order: { status?: unknown; paymentStatus?: unknown } | null | undefined): boolean {
+export function arKop(order: { status?: unknown; paymentStatus?: unknown; currency?: unknown } | null | undefined): boolean {
+  if (!arVarOrder(order)) return false;
   const status = typeof order?.status === "string" ? order.status.toUpperCase() : "";
   const betalning = typeof order?.paymentStatus === "string" ? order.paymentStatus.toUpperCase() : "";
   if (status === "INITIALIZED") return false;

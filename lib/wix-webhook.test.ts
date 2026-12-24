@@ -25,6 +25,7 @@ Object.assign(process.env, {
 
 const RIKTIG = "11111111-2222-4333-8444-555555555555";
 const PAHITTAD = "99999999-2222-4333-8444-555555555555";
+const DANSK = "22222222-2222-4333-8444-555555555555";
 const ORDERNUMMER = "10000";
 const order = (id: string, email: string) => ({
   id,
@@ -42,6 +43,7 @@ globalThis.fetch = (async (in_: string | URL | Request, init?: RequestInit) => {
   ut.push({ url, body: String(init?.body ?? "") });
   if (url.endsWith("/ecom/v1/orders/search")) return Response.json({ orders: [{ id: RIKTIG }] });
   if (url.includes("/ecom/v1/orders/")) {
+    if (url.endsWith(DANSK)) return Response.json({ order: { ...order(DANSK, "kunde@example.com"), currency: "DKK" } });
     return url.endsWith(RIKTIG) ? Response.json({ order: order(RIKTIG, "kund@example.com") }) : new Response("{}", { status: 404 });
   }
   return Response.json(url.includes("api.resend.com") ? { id: "mejl" } : {});
@@ -149,4 +151,43 @@ describe("ett riktigt meddelande från Wix fungerar som förut", () => {
     assert.ok((await svar.json()).abandonedCart);
     assert.ok(!ut.some((u) => u.url.includes("/ecom/v1/orders/")));
   });
+});
+
+// Ordrar från alla butiker ligger i samma Wix-sajt, och Wix skickar alla hit. Motorn
+// ska ha dem, för varan ska beställas. Mejlen, notiserna, statistiken och
+// återbetalningarna här är svenska och får inte röra en dansk kunds order.
+describe("☠️ en order från ett annat land", () => {
+  const dansk = { ...order(DANSK, "kunde@example.com"), currency: "DKK" };
+  const orderhandelse = (slug: string) => ({
+    id: `handelse-${slug}`, entityFqdn: "wix.ecom.v1.order", slug, entityId: DANSK, actionEvent: { body: { order: dansk } },
+  });
+  const handelser = {
+    ny: orderhandelse("approved"),
+    avbruten: orderhandelse("canceled"),
+    skickad: orderhandelse("fulfilled"),
+    sandning: {
+      id: "handelse-sandning", entityFqdn: "wix.ecom.v1.fulfillments", slug: "updated", entityId: DANSK,
+      updatedEvent: { currentEntity: { orderId: DANSK, fulfillments: [{ id: "f1", trackingInfo: { trackingNumber: "PROV0000000001", shippingProvider: "GLS" } }] } },
+    },
+    aterbetalning: {
+      id: "handelse-aterbetalning", entityFqdn: "wix.ecom.v1.order_transactions", slug: "refund_completed", entityId: DANSK,
+      updatedEvent: { currentEntity: { orderId: DANSK, refund: { id: "r1", summary: { refunded: { amount: "100" } } } } },
+    },
+  };
+
+  for (const [namn, handelse] of Object.entries(handelser)) {
+    for (const [satt, nyckel] of [["orderuppslaget", framling], ["signaturen", wixNyckel]] as const) {
+      it(`${namn}, bekräftad med ${satt}: inget mejl och ingen skrivning, men motorn får den`, async () => {
+        const svar = await skicka(jwt(handelse, nyckel.privateKey));
+        assert.equal(svar.status, 200);
+        await new Promise((r) => setTimeout(r, 5));
+        const motorn = ut.filter((u) => u.url.endsWith("/api/wix-order"));
+        const ovrigt = ut.filter((u) => !u.url.endsWith("/api/wix-order") && u.url !== `https://www.wixapis.com/ecom/v1/orders/${DANSK}`);
+        assert.deepEqual(ovrigt, []);
+        // Sändningarna skapar motorn själv, så dem får den aldrig tillbaka.
+        assert.equal(motorn.length, namn === "sandning" ? 0 : 1);
+        assert.equal((await svar.json()).handled, false);
+      });
+    }
+  }
 });

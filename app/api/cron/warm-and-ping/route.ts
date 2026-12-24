@@ -53,6 +53,7 @@ import { farskaProdukter } from "../../../../lib/fresh-products";
 import { pingSearchEngines } from "../../../../lib/indexnow";
 import { SITE } from "../../../../lib/site-urls";
 import { varmAlla } from "../../../../lib/warm";
+import { jobbstopp } from "@/lib/jobb";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -85,6 +86,8 @@ function authorisera(request: Request): AuthUtfall {
 // värmningskoden ligger i lib/warm.ts.
 
 export async function GET(request: Request) {
+  const stopp = jobbstopp("warm-and-ping");
+  if (stopp) return stopp;
   const auth = authorisera(request);
   if (auth === "fel-token") {
     return NextResponse.json({ ok: false, error: "unauthorised" }, { status: 401 });

@@ -7,6 +7,8 @@
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
+import { arVarOrder } from "./order-land";
+
 const WIX_ORDERS_SEARCH = "https://www.wixapis.com/ecom/v1/orders/search";
 const REVIEW_DOMAIN = "fyndplats.se";
 
@@ -166,6 +168,7 @@ export async function fetchOrdersFulfilledOn(
 
       for (const order of orders) {
         scanned += 1;
+        if (!arVarOrder(order)) continue;
         const fulfilledAt = fulfilledAtOf(order);
         if (!fulfilledAt) continue;
         const t = Date.parse(fulfilledAt);
