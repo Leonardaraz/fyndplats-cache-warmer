@@ -580,8 +580,8 @@ html[data-sok-dator] body::after{content:"";position:fixed;inset:0;z-index:49;ba
 .hsearch-mobile .searchwrap{max-width:none;width:100%}
 /* Sidomarginalen är .containerns 26 px, så att sidhuvudet linjerar med
    toppremsan och sidan under. Radens egen padding nollade den förut, och under
-   1 232 px låg loggan och kundvagnen kant i kant med skärmen. Mobilen har
-   fortfarande ingen sidomarginal (se max-width:339px nedan). */
+   1 232 px låg loggan och kundvagnen kant i kant med skärmen. På mobilen har
+   raden ingen sidomarginal, men loggan har en egen (se 340–389 px nedan). */
 .hrow{padding:12px 26px 8px}
 .hnav{display:flex;padding:0 26px 4px}
 .hnav .meganav{flex:1;margin-left:0;justify-content:space-between;flex-wrap:wrap;row-gap:0}
@@ -599,6 +599,11 @@ html[data-sok-dator] body::after{content:"";position:fixed;inset:0;z-index:49;ba
 }
 @media(max-width:900px){
   .hrow{padding:15px 0}
+  /* Loggan börjar där sidan under börjar. Förut stod den tre punkter från
+     skärmens kant, och allt annat sexton (granskningen 2026-12-23). Tre
+     punkter är luft i själva märket. Menyknappens streck står redan tretton
+     punkter från den högra kanten. */
+  .hrow .brand{margin-left:calc(var(--sidkant) - 3px)}
   .hrow .searchwrap{display:none}
   .hrow .wl-btn{margin-left:0}
   /* Medlemsikonen först bland ikonerna till höger, utan text: raden rymmer
@@ -1281,18 +1286,30 @@ a.grat:hover,a.grat:focus-visible{background:rgba(255,255,255,.10);border-color:
    Mindre mellanrum och en mindre logga ger 276 px, så raden ryms ned till
    280 px (ihopvikt Galaxy Fold). Knapparna behåller sin storlek, och från
    340 px ser sidhuvudet ut som förut. */
-@media(max-width:339px){
-  .hrow{gap:8px}
+/* Med loggans marginal (13 px, 2026-12-23) och medlemsikonen: under 360 px den
+   mindre loggan 132, fyra knappar 158 och fyra mellanrum på 8 ger 335 px. */
+@media(max-width:359px){
   .hrow .brand{gap:8px;font-size:20px}
   .hrow .brand .mark{width:28px;height:28px}
-  /* Med medlemsikonen: loggan 132, fyra knappar 158 och fyra mellanrum på 6
-     ger 314 px. */
+  .hrow:has(.konto-btn){gap:8px}
+}
+@media(max-width:339px){
+  .hrow{gap:8px}
+  .hrow .brand{margin-left:0}
+  /* Med medlemsikonen: loggan 132, knapparna 158 och fyra mellanrum på 6 ger
+     314 px. Marginalen får inte plats här. */
   .hrow:has(.konto-btn){gap:6px}
 }
-/* 340–374 px (till exempel 360 px Android): loggan 159, knapparna 158 och fyra
-   mellanrum på 8 ger 349 px. */
-@media(min-width:340px) and (max-width:374px){
+/* 360–374 px (många Android): loggan 156, knapparna 158, fyra mellanrum på 8
+   och marginalen ger 359 px. */
+@media(min-width:360px) and (max-width:374px){
+  .hrow .brand{gap:7px}
   .hrow:has(.konto-btn){gap:8px}
+}
+/* 375–389 px (iPhone SE och mini): 159 + 158 + fyra mellanrum på 10 och
+   marginalen ger 370 px. */
+@media(min-width:375px) and (max-width:389px){
+  .hrow:has(.konto-btn){gap:10px}
 }
 
 @media(max-width:900px){
@@ -1449,8 +1466,11 @@ a.grat:hover,a.grat:focus-visible{background:rgba(255,255,255,.10);border-color:
 @media(min-width:761px){.pdp>.gallery{position:sticky;top:min(var(--ankare),calc(100vh - var(--gal-h,0px) - 16px))}}
 .gallery .gmain{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--surface-2);position:relative;cursor:zoom-in;aspect-ratio:1}
 .gmain-zoom{position:absolute;top:12px;right:12px;z-index:2;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:var(--text-base);box-shadow:var(--e2);opacity:0;transition:opacity .2s;pointer-events:none}
+.gmain-zoom::after{content:"⤢"}
 .gallery .gmain:hover .gmain-zoom{opacity:1}
-/* "1 / 6" nere till höger på huvudbilden, följer vald bild (Leonard 2026-12-06). */
+/* "1 / 6" nere till höger på huvudbilden, följer vald bild (Leonard 2026-12-06).
+   Texten ritas ur data-text: den är dekor och ska inte räknas till knappens namn. */
+.gmain-rakn::after,.gtile-langd::after{content:attr(data-text)}
 .gmain-rakn{position:absolute;right:10px;bottom:10px;z-index:3;padding:3px 10px;border-radius:999px;background:rgba(28,28,28,.66);color:#fff;font-size:var(--text-xs);font-weight:600;line-height:1.5;font-variant-numeric:tabular-nums;pointer-events:none}
 /* position:relative+z-index lyfter hjältebilden (och dess inline-blur) ÖVER
    shimmer-::before:t nedan. Galleriets huvudbild är non-fill (block, oposition-
@@ -2134,7 +2154,23 @@ body:has(.drawer.show) .cookiebar,body:has(.mobilemenu.open) .cookiebar{visibili
    behåller sin storlek (.pay-klarna har egen bredd). */
 .drawer-foot .pay:not(.pay-klarna){width:40px;height:28px}
 .drawer-foot .buy{width:100%;max-width:none;justify-content:center;display:flex}
-.drawer-eu{font-size:var(--text-xs);color:var(--soft);text-align:center;margin-top:8px;display:flex;align-items:flex-start;justify-content:center;gap:6px}
+/* TÄTARE LÅDA PÅ MOBILEN (granskningen 2026-12-23). Rubriken "Komplettera ditt
+   köp" syntes, men varorna under den låg bakom den fasta foten: listan hade
+   214 av skärmens 664 px. Inget är borttaget, luften är mindre, och kanten är
+   sidans egen, så att betalmärkena ryms på en rad på en 360 px bred telefon. */
+@media(max-width:600px){
+  .drawer-head{padding:6px 10px 6px var(--sidkant)}
+  .freeship{padding:10px var(--sidkant)}
+  .freeship p,.freeship .reached{margin-bottom:6px}
+  .drawer-body{padding:4px var(--sidkant) 10px}
+  .li{padding:10px 0}
+  .cart-recos{margin-top:0;padding-top:12px;border-top:0}
+  .cart-recos-head{margin-bottom:4px}
+  .drawer-foot{padding:12px var(--sidkant)}
+  .drawer-sum{margin-bottom:10px}
+  .drawer-trygg{margin-top:10px}
+}
+.drawer-eu{font-size:var(--text-xs);color:var(--soft);text-align:left;margin-top:8px;display:flex;align-items:flex-start;justify-content:center;gap:6px}
 .drawer-eu a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px;text-decoration-color:rgba(43,38,33,.32)}
 .drawer-eu a:hover{text-decoration-color:currentColor}
 .drawer-eu a:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:3px}
@@ -2388,7 +2424,7 @@ body:has(.drawer.show) .cookiebar,body:has(.mobilemenu.open) .cookiebar{visibili
   color:var(--soft);background:#fff;border:1.5px solid var(--line);border-radius:var(--r-pill);
   padding:7px 14px;text-decoration:none;white-space:nowrap;transition:border-color .2s,color .2s}
 .subchip:hover{border-color:var(--brand);color:var(--ink)}
-.subchip-n{font-weight:500;opacity:.6;font-variant-numeric:tabular-nums}
+.subchip-n{font-weight:500;opacity:.9;font-variant-numeric:tabular-nums}
 /* Liten rund produktbild först i chipet (IKEA, Chilli). Bilden är dekor —
    namnet bär länken, så alt är tomt. */
 .subchip-med-bild{padding-left:4px}
@@ -2565,7 +2601,7 @@ body:has(.drawer.show) .cookiebar,body:has(.mobilemenu.open) .cookiebar{visibili
    Sökfältet ärver .cform input; listan är sidhuvudets .sugg. */
 .kprod{display:flex;flex-direction:column;gap:6px}
 .kprod>label,.kprod-etikett{display:block;font-size:var(--text-xs);font-weight:600;color:var(--soft)}
-.kprod-valfritt{font-weight:500;margin-left:4px;opacity:.85}
+.kprod-valfritt{font-weight:500;margin-left:4px;opacity:.9}
 .kprod-sok{position:relative}
 .kprod-sok>svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--soft);pointer-events:none}
 .cform .kprod-sok input{width:100%;padding-left:42px;box-sizing:border-box;-webkit-appearance:none;appearance:none}

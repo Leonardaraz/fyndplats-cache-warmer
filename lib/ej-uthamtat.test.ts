@@ -24,13 +24,13 @@ describe("ej uthämtade paket", () => {
     // avgifter eller hantering, bara returfrakt som stått i villkoren.
     assert.match(EJ_UTHAMTAT_SVAR, /ångrar köpet innan dess drar vi bara av returfrakten, utan hanteringsavgift/);
     assert.match(EJ_UTHAMTAT_KORT, /ångrat köpet dras bara returfrakten av/);
-    const villkor = las("app", "kopvillkor", "page.tsx");
+    const villkor = las("app", "kopvillkor", "villkorstext.tsx");
     assert.match(villkor, /gäller ångerrätten: då drar vi bara av returfrakten och tar <strong>ingen<\/strong> hanteringsavgift/);
   });
 
   it("köpvillkoren, Vanliga frågor och Spåra paket använder samma text, och 160 kr finns inte kvar", () => {
-    const villkor = las("app", "kopvillkor", "page.tsx");
-    assert.match(villkor, /text: EJ_UTHAMTAT_KORT,/);
+    const villkor = las("app", "kopvillkor", "villkorstext.tsx");
+    assert.match(las("app", "kopvillkor", "page.tsx"), /text: EJ_UTHAMTAT_KORT,/);
     assert.match(villkor, /hanteringsavgift på \{EJ_UTHAMTAT_AVGIFT_KR\} kr/);
     assert.match(las("app", "vanliga-fragor", "page.tsx"), /a: EJ_UTHAMTAT_SVAR \}/);
     assert.match(las("app", "sparning", "page.tsx"), /a: EJ_UTHAMTAT_SVAR,/);
@@ -51,6 +51,7 @@ describe("ej uthämtade paket", () => {
   });
 
   it("köpvillkorens datum följer den senaste ändringen", () => {
-    assert.match(las("app", "kopvillkor", "page.tsx"), /Senast uppdaterad: 9 december 2026/);
+    assert.match(las("app", "kopvillkor", "villkorstext.tsx"), /VILLKOR_DATUM = "23 december 2026"/);
+    assert.match(las("app", "kopvillkor", "page.tsx"), /Senast uppdaterad: \{VILLKOR_DATUM\}/);
   });
 });

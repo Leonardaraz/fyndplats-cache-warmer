@@ -237,7 +237,7 @@ describe("☠️ trycket på en vara går direkt till varan, inte via sidan unde
     assert.doesNotMatch(ga, /setOpen\(false\)|setQ\(""\)|onNavigate/, "sökläget stängs inte i trycket");
     assert.match(ga, /setPavag\(href\);\s+startaGa\(\(\) => router\.push\(href\)\);/);
     assert.match(ruta, /const \[gar, startaGa\] = useTransition\(\);/);
-    assert.match(ruta, /const goKategori = \(slug: string\) => ga\(`\/kategori\/\$\{slug\}`\);/);
+    assert.match(ruta, /const goKategori = \(slug: string\) => \{ valt\(\); ga\(`\/kategori\/\$\{slug\}`\); \};/);
     // Ingen väg förbi: varken varorna eller kategorierna byter sida på egen hand.
     assert.doesNotMatch(ruta, /router\.push\(`\/(produkt|kategori)\//);
   });
@@ -385,7 +385,7 @@ describe("produktsidans huvudbild börjar hämtas i trycket", () => {
   });
 
   it("sökförslagen: både raden och kortet", () => {
-    assert.match(ruta, /const goProduct = \(slug: string, bild\?: string, kortet\?: Element\) => \{ varmHjaltebild\(bild, kortet\); ga\(`\/produkt\/\$\{slug\}`\); \};/);
+    assert.match(ruta, /const goProduct = \(slug: string, bild\?: string, kortet\?: Element\) => \{ valt\(\); varmHjaltebild\(bild, kortet\); ga\(`\/produkt\/\$\{slug\}`\); \};/);
     assert.equal(ruta.split("goProduct(h.s, h.i, e.currentTarget)").length - 1, 2);
   });
 

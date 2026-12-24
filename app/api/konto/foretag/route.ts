@@ -34,27 +34,14 @@ import { VILLKOR_FORETAG_VERSION, provaForetagsansokan } from "@/lib/medlem/fore
 import { orgnrFeltext, provaOrgnr } from "@/lib/medlem/orgnr";
 import { beslutForAnsokan, slaUppForetag } from "@/lib/medlem/bolagsverket";
 import { skickaForetagAttGranska, skickaForetagGodkantDirekt } from "@/lib/medlem/mejl";
+import { taktsparr } from "@/lib/takt";
 
 export const dynamic = "force-dynamic";
 
 const svar = (data: Record<string, unknown>, status = 200) => NextResponse.json(data, { status, headers: PRIVAT });
 
 /** Uppslag medan kunden skriver: högst så många per konto och tio minuter (per instans). */
-const UPPSLAG_PER_FONSTER = 15;
-const FONSTER_MS = 10 * 60_000;
-const uppslagen = new Map<string, number[]>();
-
-function uppslagTillatet(medlemsId: string, nuMs = Date.now()): boolean {
-  const tider = (uppslagen.get(medlemsId) ?? []).filter((t) => nuMs - t < FONSTER_MS);
-  if (tider.length >= UPPSLAG_PER_FONSTER) {
-    uppslagen.set(medlemsId, tider);
-    return false;
-  }
-  tider.push(nuMs);
-  uppslagen.set(medlemsId, tider);
-  if (uppslagen.size > 5_000) uppslagen.clear();
-  return true;
-}
+const uppslagTillatet = taktsparr(15, 10 * 60_000);
 
 export async function POST(req: Request) {
   const session = await inloggad();

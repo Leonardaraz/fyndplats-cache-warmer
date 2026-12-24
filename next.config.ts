@@ -77,6 +77,15 @@ const chinaRedirects = RETIRED_CHINA_SLUGS.filter((s) => !KEEP_LIVE.has(s)).map(
 // kategori-import inte kräver någon config-ändring.
 
 const nextConfig: NextConfig = {
+  experimental: {
+    // Nexts egen typkoll hoppar över testfilerna. I 16.5 kör bygget annars
+    // projektets tsc över ALLT i tsconfig, och testernas importer med
+    // .ts-ändelse (som node behöver) fäller då bygget (2026-12-23).
+    useTypeScriptCli: false,
+    // `next dev` skriver annars ett stycke i AGENTS.md som ber varje AI-chatt
+    // att uppgradera Next på egen hand. Uppgraderingar är Leonards beslut.
+    agentUpgrade: false,
+  },
   images: {
     // Global loader (lib/image-loader.ts): serverar varje <Image> direkt från
     // bildens egen CDN (Wix / Unsplash) med responsiv srcset, i stället för via

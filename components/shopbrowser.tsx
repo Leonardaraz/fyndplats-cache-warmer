@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ProductCard } from "./productcard";
 import { forladdaKortbild } from "./card-gallery";
 import { PrefetchLink } from "./prefetch-link";
+import { trackFilter } from "../lib/analytics";
 import { sagListaAntal } from "../lib/lista-antal";
 import { currentDayMs, kortForSlugs, SORTERINGAR, sorteraLista, type Sortering } from "../lib/sort-products";
 import { colorLabel, colorOf, fargNycklar } from "../lib/variant-color-image";
@@ -399,6 +400,7 @@ function ShopBrowserVy({ products, defaultSort, dayMs: dayMsProp, lista, facette
     // (uppmätt: 747 → 180 px efter ett klick på "Rea"). Next 16 synkar
     // useSearchParams med den inbyggda historiken, så inget annat behöver ändras.
     if (url !== current) {
+      trackFilter(window.location.search, qs);
       window.history.replaceState(null, "", url);
       // Läget sparas under adressen listan har nu, också om kunden inte rullar mer.
       if (platsRef.current) platsRef.current.adress = url;

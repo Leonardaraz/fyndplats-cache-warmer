@@ -155,7 +155,8 @@ export default function AngraKop() {
 
             <p className={s.lankar}>
               Läs mer på <a href="/returer">Returer &amp; ångerrätt</a> och i{" "}
-              <a href="/kopvillkor">köpvillkoren</a>.
+              <a href="/kopvillkor">köpvillkoren</a>. Vill du hellre använda en blankett? Hämta{" "}
+              <a href="/angerblankett.pdf">ångerblanketten som pdf</a>.
             </p>
           </div>
         </div>

@@ -13,8 +13,9 @@
 // konsumentförhållanden och försvann inte med ODR-plattformen.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { sidansKalla } from "./prov-sida.mjs";
 
 const ROOTS = ["app", "components", "emails", "content", "docs"];
 const EXT = /\.(ts|tsx|md|mdx)$/;
@@ -39,7 +40,7 @@ const prose = (t: string) =>
     .replace(/\/\*[\s\S]*?\*\//g, " ")
     .replace(/(^|[^:])\/\/.*$/gm, "$1 ");
 
-const ALL = ROOTS.flatMap((r) => files(r)).map((p) => ({ p, t: prose(readFileSync(p, "utf8")) }));
+const ALL = ROOTS.flatMap((r) => files(r)).map((p) => ({ p, t: prose(sidansKalla(p)) }));
 
 /** Vägar vi en gång hänvisade till och som inte längre tar emot konsumenter. */
 const RETIRED: { pattern: RegExp; what: string; since: string }[] = [

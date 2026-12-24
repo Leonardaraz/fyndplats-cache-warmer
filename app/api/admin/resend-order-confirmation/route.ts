@@ -13,6 +13,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { render } from "@react-email/render";
 import { Resend } from "resend";
 import OrderConfirmationEmail from "@/emails/order-confirmation";
+import { villkorsbilagor } from "@/lib/villkorsbilagor";
 import {
   fetchWixOrder,
   buildOrderConfirmationProps,
@@ -117,13 +118,15 @@ export async function POST(req: NextRequest) {
     );
   }
   const resend = new Resend(resendKey);
-  const html = await render(OrderConfirmationEmail(props));
+  const bilagor = await villkorsbilagor();
+  const html = await render(OrderConfirmationEmail({ ...props, villkorBifogade: Boolean(bilagor) }));
   const sent = await resend.emails.send({
     from: FROM,
     to: customer.email,
     replyTo: REPLY_TO,
     subject: `Tack för din beställning ${props.orderNumber}`,
     html,
+    attachments: bilagor,
   });
   if (sent.error) {
     console.error("[resend-order] Resend fel", sent.error);

@@ -236,6 +236,6 @@ describe("☠️ Heylinks skript används inte: köpet lämnas från servern, oc
     for (const ord of ["GoWish", "klick-id", "högst 30 dagar", "ordernumret", "vilka varor", "från vår server", "skript används inte", "skickas inte", "bara nödvändiga cookies"]) {
       assert.ok(punkt.includes(ord), ord);
     }
-    assert.match(t, /marknadsföringscookies \(Meta, TikTok, Google och Heylink\)/);
+    assert.match(t, /marknadsföringscookies \(Meta, Google och Heylink\)/);
   });
 });

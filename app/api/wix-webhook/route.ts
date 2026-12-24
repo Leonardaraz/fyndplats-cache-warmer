@@ -26,6 +26,7 @@ import { render } from "@react-email/render";
 import { Resend } from "resend";
 import { getGpsr } from "@/lib/gpsr";
 import { byggOrderSakerhet } from "@/lib/gpsr-order";
+import { villkorsbilagor } from "@/lib/villkorsbilagor";
 import OrderConfirmationEmail, {
   type OrderConfirmationProps,
   type OrderLineItem,
@@ -44,8 +45,9 @@ import { handleAbandonedCheckoutCreated } from "@/lib/handlers/abandoned-checkou
 import { onWixOrderCreatedForAbandonedCart } from "@/lib/handlers/order-conversion-hook";
 import { recordOrder } from "@/lib/order-record";
 import { uppdateraOrderliggareTyst } from "@/lib/medlem/liggare";
-import { betalningstext } from "@/lib/order-betalning";
+import { betalningstext, leveranstext } from "@/lib/order-betalning";
 import { landnamn } from "@/lib/landnamn";
+import { DELIVERY_TIME } from "@/lib/shipping";
 import { claimOrderConfirmation, releaseOrderConfirmation } from "@/lib/order-confirmation-dedup";
 import { claimWebhookEmail, releaseWebhookEmail } from "@/lib/webhook-email-dedup";
 import { registerWith17Track } from "@/lib/track17";
@@ -59,6 +61,7 @@ import {
   type KoadSandning,
   type Utskick,
 } from "@/lib/fraktmejl-rader";
+import { isWixOrderGuid } from "@/lib/wix-order-id";
 import { resolveOrderId } from "@/lib/wix-order-lookup";
 import { radensVal } from "@/lib/wix-order-fields";
 import { maskCarrierOrUndefined, transportorText } from "@/lib/carrier-mask";
@@ -472,6 +475,8 @@ export function buildOrderConfirmationProps(order: Record<string, unknown>): Ord
     shippingAddress: extractShippingAddress(order),
     // En obetald fakturaorder har inget betalsätt i Wix (lib/order-betalning.ts).
     paymentMethod: betalningstext(order, payment),
+    // Samma text som produktsidan, varukorgen och kassan (Leonard 2026-12-23).
+    estimatedDelivery: leveranstext(order, DELIVERY_TIME),
     orderUrl: undefined,
   };
 }
@@ -864,14 +869,13 @@ export async function fetchWixOrder(orderId: string): Promise<Record<string, unk
 // (BvAsX-sT) INTE matchar den publika nyckeln Dev Center exponerar → RS256-
 // verifieringen faller för VARJE äkta webhook (Wix-plattformsproblem). Utan en
 // väg runt detta står valet mellan att avvisa allt (kunder får inga mejl) eller
-// släppa förbi ALLT overifierat (WIX_WEBHOOK_ALLOW_UNVERIFIED=true → spoofbart).
+// släppa förbi ALLT overifierat (spoofbart).
 //
 // Fallback: när signaturen inte kan verifieras, dekoda payloaden ändå, plocka ut
 // order-GUID:t och SLÅ UPP ordern i Wix eCom API. Finns ordern → eventet gäller
 // en RIKTIG order i vår butik. En angripare kan inte hitta på ett giltigt Wix-
 // order-GUID (oskrivbara UUID:n som bara går att få genom att själv lägga ordern
-// eller bryta sig in i Wix) → detta autentiserar eventet UTAN signaturen och
-// låter oss återgå till WIX_WEBHOOK_ALLOW_UNVERIFIED=false (säkert default).
+// eller bryta sig in i Wix) → detta autentiserar eventet UTAN signaturen.
 // ---------------------------------------------------------------------------
 
 // Dekoda JWT-payloaden UTAN signaturverifiering. Enbart för lookup-autentiseringen
@@ -891,8 +895,7 @@ function decodeJwtPayloadUnverified(token: string): Record<string, unknown> | nu
 //   order_fulfillments_updated      → entityId = fulfillment-id; order i entity.orderId
 //   refund                          → transaktion; order i entity.orderId (entityId = tx-id)
 //   abandoned_checkout/unknown      → ingen order → går ej att lookup-verifiera
-//     (abandoned-cart-flödet drivs redan av pollern lib/abandoned-checkout-poll,
-//      webhooken var aldrig kopplad i prod → ett 401 här tappar inget).
+//     (kvitteras utan åtgärd; korgarna läser lib/abandoned-checkout-poll ur Wix).
 function orderIdForVerification(
   kind: EventKind,
   entity: Record<string, unknown>,
@@ -912,27 +915,15 @@ function orderIdForVerification(
   }
 }
 
-// Positiv, minnesbunden cache: order-GUID → hämtad order. Lookup-autentiseringen
-// fyrar för SAMMA order flera gånger (Wix skickar created+approved + at-least-
-// once-retries) → utan cache blir det ett Wix-API-anrop per fyrning. Endast
-// POSITIVA träffar cachas: en order som finns fortsätter finnas, medan transienta
-// fel (timeout/5xx → null) ALDRIG cachas så att en Wix-retry kan självläka. Cachen
-// lever per (kortlivad) serverless-instans och är storleksbegränsad för minnet.
-const wixOrderVerifyCache = new Map<string, Record<string, unknown>>();
-const WIX_VERIFY_CACHE_MAX = 1000;
-
+// Finns ordern i Wix? Svaret är också den version av ordern som mejlet och motorn
+// får, så den hämtas ny för varje meddelande (ett tiotal om dagen).
+//
+// ☠️ Bara Wix långa id (GUID) räknas som bevis. fetchWixOrder tar också emot det
+// läsbara ordernumret, men numren kommer i följd och bevisar ingenting.
 async function lookupOrderForVerification(
   orderId: string | undefined,
 ): Promise<Record<string, unknown> | null> {
-  if (!orderId) return null;
-  const cached = wixOrderVerifyCache.get(orderId);
-  if (cached) return cached;
-  const order = await fetchWixOrder(orderId);
-  if (order) {
-    if (wixOrderVerifyCache.size >= WIX_VERIFY_CACHE_MAX) wixOrderVerifyCache.clear();
-    wixOrderVerifyCache.set(orderId, order);
-  }
-  return order;
+  return orderId && isWixOrderGuid(orderId) ? fetchWixOrder(orderId) : null;
 }
 
 // Meta-content_ids ur orderns rader. Wix lägger produkt-ID:t på
@@ -1145,31 +1136,22 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Bad request" }, { status: 400 });
   }
 
-  // Verifiera Wix JWT-signatur om public key finns. Wix skickar antingen
-  // ren JWT-sträng som body, eller JSON med JWT som värde.
+  // ☠️ KOMMER MEDDELANDET FRÅN WIX? Två saker räknas som bevis, och bara de två:
+  //   jwt_signature — RS256-signaturen stämmer mot vår publika nyckel
+  //   wix_lookup    — signaturen går inte att verifiera (se fetchWixOrder-blocket
+  //                   ovan), men ordern i meddelandet finns i Wix
+  // Ingen miljövariabel öppnar en tredje väg. Proven i lib/wix-webhook.test.ts
+  // skickar obekräftade meddelanden till den här rutten och räknar anropen ut.
   const publicKey = process.env.WIX_WEBHOOK_PUBLIC_KEY;
-  // Krismiljö (2026-06-17): när webhook-JWT:erna signeras med en annan nyckel
-  // än den vi installerat (under nyckel-felsökning) ger strikt verifiering 401,
-  // Wix retry:ar och kunderna får aldrig sina bekräftelsemejl. Med
-  // `WIX_WEBHOOK_ALLOW_UNVERIFIED=true` accepterar vi payloaden ändå
-  // (med varningslogg + verified=false) så fanout/order-record/push fortsätter
-  // fungera och Wix slutar retry:a. Default är fortfarande strikt (säkert).
-  const allowUnverified = (process.env.WIX_WEBHOOK_ALLOW_UNVERIFIED || "").toLowerCase() === "true";
   let payload: Record<string, unknown> | null = null;
   let verified = false;
-  // Hur eventet autentiserades (för loggning/observability):
-  //   jwt_signature     — RS256-signaturen verifierades mot vår publika nyckel
-  //   wix_lookup        — signaturen kunde inte verifieras, men ordern bekräftades
-  //                       finnas i Wix via API-lookup (autentiserar utan signatur)
-  //   unverified_stopgap — WIX_WEBHOOK_ALLOW_UNVERIFIED=true släppte förbi overifierat
-  //   no_public_key     — ingen publik nyckel installerad (setup-läge)
-  //   none              — ännu inte avgjort
-  let verifyMethod = "none";
+  let verifyMethod: "none" | "jwt_signature" | "wix_lookup" = "none";
   // Ordern som hämtades under lookup-autentiseringen (om den vägen togs) —
   // återanvänds som AUTORITATIV källa för order_created-mejlet så att innehållet
   // kommer från Wix och inte den overifierade payloaden.
   let authoritativeOrder: Record<string, unknown> | null = null;
 
+  // Wix skickar antingen ren JWT-sträng som body, eller JSON med JWT som värde.
   const looksLikeJwt = rawBody.split(".").length === 3 && !rawBody.trim().startsWith("{");
   const jwtToken = looksLikeJwt
     ? rawBody.trim()
@@ -1182,76 +1164,37 @@ export async function POST(req: NextRequest) {
         }
       })();
 
-  if (jwtToken && publicKey) {
-    const verifiedPayload = verifyJwt(jwtToken, publicKey);
-    if (verifiedPayload) {
-      payload = verifiedPayload;
-      verified = true;
-      verifyMethod = "jwt_signature";
-    } else {
-      // Signaturen kunde inte verifieras (Wix kid-mismatch, se fetchWixOrder-blocket
-      // ovan). Försök AUTENTISERA VIA WIX-API-LOOKUP innan vi faller till stopgap/
-      // avvisning: dekoda payloaden, klassificera eventet, plocka order-GUID:t och
-      // bekräfta att ordern finns i Wix. Finns den → äkta event (en angripare kan
-      // inte hitta på ett giltigt order-GUID) → autentiserat utan signatur.
-      const decoded = decodeJwtPayloadUnverified(jwtToken);
-      if (decoded) {
-        const u = unwrap(decoded);
-        const k = classify(u.eventType, u.entityFqdn, u.slug, u.entity);
-        const oid = orderIdForVerification(k, u.entity, u.entityId);
-        const order = await lookupOrderForVerification(oid);
-        if (order) {
-          payload = decoded;
-          verified = true;
-          verifyMethod = "wix_lookup";
-          authoritativeOrder = order;
-          console.log(
-            `[wix-webhook] JWT-signatur overifierbar men order ${oid} finns i Wix → autentiserad via API-lookup (kind=${k})`,
-          );
-        }
-      }
-      if (!verified) {
-        // Lookup kunde inte autentisera: inget order-GUID (abandoned_checkout/
-        // unknown), ordern hittades inte, ELLER ett transient Wix-API-fel (Wix
-        // retry:ar → självläker nästa runda). Fall till stopgap om påslaget,
-        // annars avvisa strikt.
-        if (decoded && allowUnverified) {
-          console.warn(
-            "[wix-webhook] JWT-signatur ogiltig + lookup misslyckades MEN WIX_WEBHOOK_ALLOW_UNVERIFIED=true — accepterar overifierat (säkerhetsläckage, stäng av när rätt nyckel är installerad)",
-          );
-          payload = decoded;
-          verifyMethod = "unverified_stopgap";
-        } else {
-          console.error(
-            "[wix-webhook] JWT-signatur ogiltig och ordern kunde inte bekräftas via Wix API — avvisar (order-event? kontrollera Wix-nyckeln. abandoned_checkout/unknown lookup-verifieras inte — abandoned drivs av pollern)",
-          );
-          return NextResponse.json({ error: "Invalid signature" }, { status: 401 });
-        }
-      }
-    }
+  if (jwtToken && publicKey) payload = verifyJwt(jwtToken, publicKey);
+  if (payload) {
+    verified = true;
+    verifyMethod = "jwt_signature";
   } else {
-    // Hit når vi när body INTE är en JWT (eller ingen public key finns).
-    if (publicKey && !allowUnverified) {
-      // En äkta Wix-webhook är ALLTID JWT-signerad. Saknas JWT trots att vi har
-      // en public key → avvisa. Annars kunde vem som helst POSTa rå JSON och
-      // förfalska order/refund/cancel-event (skicka spoofade mejl, fyra Meta
-      // Purchase, förgifta tracking_mapping, smutsa orders). Krisläge
-      // (WIX_WEBHOOK_ALLOW_UNVERIFIED=true) kan tillfälligt släppa förbi.
-      console.error("[wix-webhook] Body är inte en signerad JWT men public key finns — avvisar (krisläge: sätt WIX_WEBHOOK_ALLOW_UNVERIFIED=true)");
-      return NextResponse.json({ error: "Invalid signature" }, { status: 401 });
-    }
-    if (!publicKey) {
-      console.warn("[wix-webhook] WIX_WEBHOOK_PUBLIC_KEY saknas — accepterar OVERIFIERAD payload (bör sättas i Vercel)");
-      verifyMethod = "no_public_key";
+    // Dekoda, klassificera och fråga Wix om ordern finns. En angripare kan inte
+    // hitta på ett giltigt order-GUID.
+    const decoded = jwtToken ? decodeJwtPayloadUnverified(jwtToken) : null;
+    const u = decoded ? unwrap(decoded) : null;
+    const k = u ? classify(u.eventType, u.entityFqdn, u.slug, u.entity) : null;
+    const oid = u && k ? orderIdForVerification(k, u.entity, u.entityId) : undefined;
+    const order = await lookupOrderForVerification(oid);
+    if (order) {
+      payload = decoded;
+      verified = true;
+      verifyMethod = "wix_lookup";
+      authoritativeOrder = order;
+      console.log(
+        `[wix-webhook] JWT-signatur overifierbar men order ${oid} finns i Wix → autentiserad via API-lookup (kind=${k})`,
+      );
+    } else if (k === "abandoned_checkout_created" || k === "unknown") {
+      // Ingen order att fråga Wix om. Kvittera utan att göra något: ett 401 hade
+      // fått Wix att skicka om sina egna meddelanden i dygn, och de övergivna
+      // korgarna hämtar /api/cron/abandoned-checkout-poller själv från Wix.
+      console.info(`[wix-webhook] ${k}: går inte att bekräfta mot Wix — kvitteras utan åtgärd`);
+      return NextResponse.json({ received: true, handled: false }, { status: 200 });
     } else {
-      console.warn("[wix-webhook] Body är inte en JWT MEN WIX_WEBHOOK_ALLOW_UNVERIFIED=true — accepterar overifierat (krisläge)");
-      verifyMethod = "unverified_stopgap";
-    }
-    try {
-      payload = JSON.parse(rawBody) as Record<string, unknown>;
-    } catch {
-      console.error("[wix-webhook] Kunde inte parsa body som JSON");
-      return NextResponse.json({ error: "Bad request" }, { status: 400 });
+      // Ingen JWT, ordern finns inte, eller ett tillfälligt fel hos Wix. I det
+      // sista fallet skickar Wix meddelandet igen, så det läker sig självt.
+      console.error(`[wix-webhook] kunde inte bekräftas mot Wix — avvisar (kind=${k ?? "—"}, jwt=${Boolean(jwtToken)})`);
+      return NextResponse.json({ error: "Invalid signature" }, { status: 401 });
     }
   }
 
@@ -1303,8 +1246,9 @@ export async function POST(req: NextRequest) {
   //
   // Wix tillåter bara EN webhook-subscription per event-type i hela företaget,
   // så vi kan inte registrera både detta projekt och fyndplats-cache-warmer för
-  // samma order-events. Lösning: vi tar emot här, verifierar signaturen, och
-  // forwardar samma raw body till cache-warmer för dess fulfillment-tasks.
+  // samma order-events. Lösning: vi tar emot här, verifierar, och forwardar
+  // eventet till cache-warmer för dess fulfillment-tasks. Motorn litar på det vi
+  // skickar, så efter ett Wix-uppslag får den ordern ur Wix i stället för raw body.
   //
   // Fire-and-forget: ett fel hos cache-warmer får ALDRIG fördröja eller fälla
   // webhook-svaret till Wix (det skulle ge retry → dubbla bekräftelsemejl).
@@ -1312,7 +1256,15 @@ export async function POST(req: NextRequest) {
   // ---------------------------------------------------------------------------
   if (shouldFanoutToCacheWarmer(eventType)) {
     void fanoutToCacheWarmer({
-      rawBody,
+      rawBody: authoritativeOrder
+        ? JSON.stringify({
+            id: unwrapDataLayers(payload).id,
+            entityFqdn,
+            slug,
+            entityId: authoritativeOrder.id,
+            actionEvent: { body: { order: authoritativeOrder } },
+          })
+        : rawBody,
       eventType,
       digest: req.headers.get("digest"),
     });
@@ -1497,13 +1449,15 @@ export async function POST(req: NextRequest) {
           console.error("[wix-webhook] produktsäkerhet till orderbekräftelsen misslyckades (skickar utan)", err);
         }
         try {
-          const html = await render(OrderConfirmationEmail(props));
+          const bilagor = await villkorsbilagor();
+          const html = await render(OrderConfirmationEmail({ ...props, villkorBifogade: Boolean(bilagor) }));
           const sent = await resend.emails.send({
             from: FROM,
             to: customer.email,
             replyTo: REPLY_TO,
             subject: `Tack för din beställning ${props.orderNumber}`,
             html,
+            attachments: bilagor,
           });
           if (sent.error) {
             console.error("[wix-webhook] Resend order_created fel", sent.error);
@@ -1830,7 +1784,6 @@ export async function GET() {
       "wix.ecom.v1.abandoned_checkout.created",
     ],
     signatureVerification: process.env.WIX_WEBHOOK_PUBLIC_KEY ? "enabled" : "disabled (key missing)",
-    allowUnverified: (process.env.WIX_WEBHOOK_ALLOW_UNVERIFIED || "").toLowerCase() === "true",
     emailSending: process.env.RESEND_API_KEY ? "enabled" : "DISABLED (RESEND_API_KEY missing)",
     orderFetch: process.env.WIX_API_KEY && process.env.WIX_SITE_ID ? "enabled" : "disabled (WIX_API_KEY/WIX_SITE_ID missing)",
   });

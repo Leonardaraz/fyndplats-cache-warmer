@@ -59,6 +59,8 @@ export interface OrderConfirmationProps {
    * svenska — det här är den svenska texten kunden har kvar efter köpet.
    */
   sakerhet?: OrderSakerhet | null;
+  /** Köpvillkoren och ångerblanketten följer med som pdf (lib/villkorsbilagor.ts). */
+  villkorBifogade?: boolean;
 }
 
 const rowStyle = {
@@ -100,6 +102,7 @@ export default function OrderConfirmationEmail({
   estimatedDelivery,
   orderUrl,
   sakerhet,
+  villkorBifogade,
 }: OrderConfirmationProps) {
   return (
     <EmailShell preview={`Tack för din beställning ${orderNumber} hos Fyndplats!`}>
@@ -275,6 +278,12 @@ export default function OrderConfirmationEmail({
         </Link>
         .
       </Text>
+      {villkorBifogade ? (
+        <Text style={{ ...text.muted, marginTop: "4px" }}>
+          Köpvillkoren och ångerblanketten ligger som pdf i det här mejlet. Spara mejlet, så har
+          du dem när du behöver.
+        </Text>
+      ) : null}
       {/* Reklamationsrätten hör hemma just här. Det här är mejlet kunden gräver
           fram när något går sönder långt efter att de 30 dagarna löpt ut. Utan
           den här raden säger vårt enda kvarvarande spår av köpet "30 dagar". */}

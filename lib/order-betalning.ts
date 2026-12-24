@@ -35,3 +35,8 @@ export function betalningstext(order: Record<string, unknown>, betalsatt?: strin
   if (arObetaldFakturaorder(order)) return arForskottsorder(order) ? BETALNING_MOT_FORSKOTT : BETALNING_MOT_FAKTURA;
   return betalsatt || BETALNING_BEKRAFTAD;
 }
+
+/** Vad orderbekräftelsen skriver under "Beräknad leverans". `normal` är DELIVERY_TIME (lib/shipping.ts). */
+export function leveranstext(order: Record<string, unknown>, normal: string): string {
+  return arForskottsorder(order) ? `${normal} efter att fakturan är betald` : normal;
+}

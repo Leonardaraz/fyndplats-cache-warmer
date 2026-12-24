@@ -70,8 +70,8 @@ const faqs: { q: string; a: string }[] = [
     a: "Fri frakt gäller vid köp över 499 kr. Vid mindre köp är frakten 19 kr, och den visas alltid i kassan innan du betalar. EU-lager-garantin handlar om tull och förtullning, inte om frakt.",
   },
   {
-    q: "När börjar de nya tullreglerna gälla?",
-    a: "Tullfriheten för billiga paket (under 150 euro) som skickas in i EU utifrån tas bort den 1 juli 2026, med en fast tull på 3 euro per vara som övergångslösning enligt rådets förordning (EU) 2026/382. En hanteringsavgift planeras senare under 2026.",
+    q: "När började de nya tullreglerna gälla?",
+    a: "Tullen på 3 euro per vara infördes den 1 juli 2026, samtidigt som tullfriheten för varor värda högst 150 euro togs bort (rådets förordning (EU) 2026/382). Sedan den 1 november 2026 tillkommer en hanteringsavgift på 2 euro per vara. Båda gäller paket som skickas in i EU utifrån.",
   },
   {
     q: "Hur vet jag att en vara skickas från EU?",
@@ -96,7 +96,7 @@ const jsonLd = {
       headline: "EU-lager-garanti – inga nya tullavgifter på din beställning",
       description: DESC,
       datePublished: "2026-06-30",
-      dateModified: "2026-11-28",
+      dateModified: "2026-12-23",
       author: { "@id": "https://www.fyndplats.se/#organization" },
       publisher: { "@id": "https://www.fyndplats.se/#organization" },
       mainEntityOfPage: { "@type": "WebPage", "@id": URL },
@@ -175,7 +175,7 @@ export default function EuLagerGaranti() {
               <h2>Vad ändrades den 1 juli 2026?</h2>
             </div>
             <div className={s.text}>
-              <p>Den 1 juli 2026 avskaffades EU:s <strong>&quot;de minimis&quot;-undantag</strong>, som tidigare gjorde paket värda under 150 euro tullfria vid import till EU. I stället gäller nu en <strong>fast tull på 3 euro per vara</strong> (för paket värda upp till 150 euro) som skickas <strong>in i EU utifrån</strong>, enligt övergångsregeln i rådets förordning (EU) 2026/382. Senare under 2026 planeras även en <strong>hanteringsavgift</strong>, och transportörer lägger ofta på en egen <strong>förtullningsavgift</strong> för paket utifrån EU.</p>
+              <p>Den 1 juli 2026 avskaffades EU:s <strong>&quot;de minimis&quot;-undantag</strong>, som tidigare gjorde paket värda under 150 euro tullfria vid import till EU. I stället gäller nu en <strong>fast tull på 3 euro per vara</strong> (för paket värda upp till 150 euro) som skickas <strong>in i EU utifrån</strong>, enligt övergångsregeln i rådets förordning (EU) 2026/382. Sedan den 1 november 2026 tillkommer en <strong>hanteringsavgift på 2 euro per vara</strong>, och transportörer lägger ofta på en egen <strong>förtullningsavgift</strong> för paket utifrån EU.</p>
               <p>De nya avgifterna gäller alltså bara varor som skickas <strong>in i EU utifrån</strong>. Varor som redan finns i lager <strong>inom EU</strong> berörs inte.</p>
             </div>
           </div>

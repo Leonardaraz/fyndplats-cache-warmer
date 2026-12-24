@@ -1621,6 +1621,13 @@
   text-align: right;
 }
 
+/* Formuläret byts mot beskedet när korgen visar sig vara tom. Utan höjden
+   hoppade sidfoten upp i bild (förskjutning 0,20, mätt 2026-12-23). Kassans
+   sidhuvud är 61 px. */
+.innehallTom {
+  min-height: calc(100vh - 61px);
+}
+
 .tom {
   max-width: 520px;
   margin: 48px auto;

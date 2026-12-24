@@ -93,3 +93,11 @@ test("första maj, nationaldagen, nyårsdagen och trettondagen hoppas över, van
   assert.equal(dagar(2027, 6, 17, 1).getDate(), 18); // fredagen veckan före midsommar är en vanlig arbetsdag
   assert.equal(dagar(2027, 3, 22, 3).getDate(), 25); // måndag till torsdag i stilla veckan
 });
+
+test("varukorgens låda får korta månadsnamn, så att raden ryms på en rad på mobilen", () => {
+  const nu = new Date(2026, 11, 23, 14);
+  assert.match(leveransIntervall(nu, 3, 6, "short"), /^ons 30 dec – tors? 7 jan$/);
+  assert.match(leveransIntervall(nu, 3, 6), /^ons 30 december – tors? 7 januari$/);
+  // Inom en månad står månaden en gång, också den kort och utan punkt.
+  assert.match(leveransIntervall(new Date(2026, 8, 7, 12), 3, 6, "short"), /^tors? 10 – tis 15 sept?$/);
+});

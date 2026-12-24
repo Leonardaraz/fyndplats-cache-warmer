@@ -16,6 +16,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { giltigSlug, KUNDTJANST_EPOST, kontaktMejl, normVariant, produktUrl, type MejlProdukt } from "../../../lib/kontakt/kontakt";
+import { anropare, taktsparr } from "../../../lib/takt";
 import { wixMejlBild } from "../../../lib/wix-media-key";
 
 export const runtime = "nodejs";
@@ -29,6 +30,9 @@ const TO = KUNDTJANST_EPOST;
 function isValidEmail(e: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 }
+
+/** Högst så många meddelanden från samma håll på tio minuter (lib/takt.ts). */
+const farSkriva = taktsparr(5, 10 * 60_000);
 
 /** Så länge väntar mejlet på produktens uppgifter innan det går med bara länken. */
 const PRODUKT_VANTAR_MS = 6000;
@@ -89,6 +93,11 @@ export async function POST(request: Request) {
   }
   if (!isValidEmail(epost)) {
     return NextResponse.json({ ok: false, error: "invalid_email" }, { status: 400 });
+  }
+
+  // Efter fältkontrollen, så att den som glömt ett fält inte förbrukar försök.
+  if (!farSkriva(anropare(request.headers))) {
+    return NextResponse.json({ ok: false, error: "too_many" }, { status: 429 });
   }
 
   if (!process.env.RESEND_API_KEY) {

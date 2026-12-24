@@ -13,7 +13,9 @@ import {
   BETALNING_MOT_FORSKOTT,
   FORSKOTT_MARKOR,
   betalningstext,
+  leveranstext,
 } from "./order-betalning.ts";
+import { DELIVERY_TIME } from "./shipping.ts";
 import { FORSKOTT_MARKOR as VARUKORGENS_MARKOR } from "./medlem/varukorg.ts";
 
 const fakturaorder = { channelInfo: { type: "BACKOFFICE_MERCHANT" }, paymentStatus: "NOT_PAID" };
@@ -51,4 +53,13 @@ test("förskottsordern från företagskontot säger att varorna skickas när fak
   assert.equal(betalningstext({ ...fakturaorder, buyerNote: "Faktura till Exempel AB" }), BETALNING_MOT_FAKTURA);
   // Markören är densamma som butiken skriver i ordern (lib/medlem/varukorg.ts).
   assert.equal(FORSKOTT_MARKOR, VARUKORGENS_MARKOR);
+});
+
+test("leveranstiden är butikens vanliga, och för en förskottsorder räknas den från betalningen", () => {
+  assert.equal(leveranstext({ channelInfo: { type: "WEB" }, paymentStatus: "PAID" }, DELIVERY_TIME), DELIVERY_TIME);
+  // En vanlig fakturaorder skickas direkt.
+  assert.equal(leveranstext(fakturaorder, DELIVERY_TIME), DELIVERY_TIME);
+  const forskott = { ...fakturaorder, buyerNote: "Förskottsfaktura. Org.nr: 556000-0000." };
+  assert.equal(leveranstext(forskott, DELIVERY_TIME), `${DELIVERY_TIME} efter att fakturan är betald`);
+  assert.equal(leveranstext({ ...forskott, paymentStatus: "PAID" }, DELIVERY_TIME), DELIVERY_TIME);
 });
