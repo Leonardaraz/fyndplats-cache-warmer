@@ -1,0 +1,94 @@
+{
+  "5b22337b": {
+    "productId": "5b22337b-552f-42a0-88c7-5590bf6890e9",
+    "synliga": 0,
+    "dolda": 7,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "93251536": {
+    "productId": "93251536-7ad9-4eff-b645-cfbdb90d7ae0",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-wd5iwz",
+        "betyg": 5,
+        "datum": "2026-10-22",
+        "foton": 0,
+        "text": "Lindo e de buena calidad, lo recomiendo y de seguro volveré a comprarlo"
+      }
+    ]
+  },
+  "b582d7a1": {
+    "productId": "b582d7a1-5304-4ec0-b20f-01f5cd6fbb8c",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 5,
+    "attBesluta": [
+      {
+        "id": "gen-ebm0ay",
+        "betyg": 5,
+        "datum": "2026-08-20",
+        "foton": 0,
+        "text": "Chopping onions with the lid on, no tears. Customer service was great too, happy shopping."
+      },
+      {
+        "id": "gen-bq0v5c",
+        "betyg": 5,
+        "datum": "2026-07-28",
+        "foton": 0,
+        "text": "Didn't expect much, but it turned out to be a pleasant surprise. Easy to disassemble, blades rinse clean. The whole family agrees it's a great buy."
+      },
+      {
+        "id": "gen-reik6i",
+        "betyg": 5,
+        "datum": "2026-07-04",
+        "foton": 0,
+        "text": "Put it to use the day it arrived. Mixing sauces and dressings, one machine does it. Will definitely buy from them again."
+      }
+    ]
+  },
+  "a6ea7415": {
+    "productId": "a6ea7415-d2d6-429f-87a9-4c86dc45f65e",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "0a2c1cdf": {
+    "productId": "0a2c1cdf-e5a8-4f9b-a3a7-64d68a8ba3b5",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "14c28dd1": {
+    "productId": "14c28dd1-e6da-47b5-8c76-b47cf2d7efa6",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-ku2iic",
+        "betyg": 5,
+        "datum": "2026-09-20",
+        "foton": 0,
+        "text": "Non ho fatto ancora molte giunzioni ma per quelle che ho realizzato il risultato è impeccabile. Sembra uno strumento di alta professionalità. Speriamo che il tempo non mi smentisce."
+      }
+    ]
+  }
+}
