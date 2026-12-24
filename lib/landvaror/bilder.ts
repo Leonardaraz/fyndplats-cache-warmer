@@ -78,7 +78,6 @@ export interface Svenskvara {
 }
 const KORT_ALT = /(fakta|mått|info|specifikations|spec-?|storleks|jämförelse)kort|fyndplats[- ]kort|^kort\b|^ett kort\b|\bkort med\b|\brubrik\b|med texten|specifikationer|tabell (med|över)|text på svenska|svensk text/i;
 const KORT_FIL = /(^|[-_ ])(spec|kort|faktakort|kortfix|infokort)([-_. ]|\d|$)|^k\d+[a-z]?\.(jpe?g|png)$|^fyndplats-/i;
-const arKort = (alt: string, fil: string) => KORT_ALT.test(alt) || KORT_FIL.test(fil);
 
 export function snapshot(p: Svenskvara, kort: ReadonlySet<string> = new Set()): {
   bilder: Bild[];
@@ -86,6 +85,11 @@ export function snapshot(p: Svenskvara, kort: ReadonlySet<string> = new Set()): 
   varianter: Variant[];
 } {
   const poster = p.media?.itemsInfo?.items ?? [];
+  // Heter varje bild något med "kort" är ordet varans eget (en väska för samlarkort), och då
+  // avgör bara bildtexten. Annars skulle varan bli utan bild.
+  const filer = poster.map((m) => m.image?.filename ?? "");
+  const filenAvgor = !filer.every((f) => KORT_FIL.test(f));
+  const arKort = (alt: string, fil: string) => KORT_ALT.test(alt) || (filenAvgor && KORT_FIL.test(fil));
   const bilder: Bild[] = [], plats = new Map<string, number>();
   for (const m of poster) {
     const i = m.image;

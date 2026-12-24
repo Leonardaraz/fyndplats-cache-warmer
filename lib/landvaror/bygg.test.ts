@@ -42,6 +42,13 @@ describe("bygg", () => {
     expect(rad.kortbilder).toHaveLength(1);
   });
 
+  it("behåller bilderna när ordet i filnamnet är varans eget, så att ingen vara blir utan bild", () => {
+    const bild = (n: string, altText = "") => ({ image: { id: `x_${n}~mv2.jpg`, width: 900, height: 900, filename: `vaska-for-graderade-kort-${n}.jpg`, altText } });
+    const media = { itemsInfo: { items: [bild("cccccc"), bild("dddddd"), bild("eeeeee", "Faktakort med mått")] } };
+    const ut = bygg(TEXT, { ...VARA, media }, BOK, ["garagereoler", 7], new Set(["*"]));
+    expect(ut.rad.bilder.map((b) => b.id)).toEqual(["x_cccccc~mv2.jpg", "x_dddddd~mv2.jpg"]);
+  });
+
   it("översätter valen och hoppar över dolda varianter", () => {
     expect(rad.val).toEqual([{ namn: "Farve", varden: [{ namn: "Sort", bilder: [0] }, { namn: "Hvid" }] }]);
     expect(rad.varianter).toEqual([{ id: "v1", val: ["Sort"] }]);
