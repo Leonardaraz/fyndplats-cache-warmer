@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const x = await hent((await params).slug);
   if (!x) return {};
   const { kategori, kort, inst } = x;
-  return sideMeta({ sti: `/kategori/${kategori._id}`, titel: kategori.titel, beskrivelse: kategori.beskrivning, lage: inst.lage, vis: visasForGoogle(kort), bild: kort[0]?.bild });
+  return sideMeta({ sti: `/kategori/${kategori._id}`, titel: kategori.titel, beskrivelse: kategori.beskrivning, lage: inst.lage, vis: visasForGoogle(kort), bild: kategori.bild ?? kort[0]?.bild });
 }
 
 export default async function Kategoriside({ params }: Props) {
@@ -34,7 +34,7 @@ export default async function Kategoriside({ params }: Props) {
   const afdeling = kategori.avdelning ? butik.kategorier.get(kategori.avdelning) : undefined;
   const gren = butik.avdelningar.find((a) => a._id === (kategori.avdelning ?? kategori._id));
   const naboer = (gren?.kategorier ?? []).filter((k) => k._id !== kategori._id && (butik.listor.get(k._id)?.length ?? 0) > 0);
-  const billede = kort.find((k) => k.bild2)?.bild2 ?? kort[0]?.bild;
+  const billede = kategori.bild ?? kort.find((k) => k.bild2)?.bild2 ?? kort[0]?.bild;
   const fragor = kategori.text?.fragor ?? [];
   return (
     <>

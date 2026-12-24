@@ -44,6 +44,8 @@ export default async function Forside() {
   const mosaik = afdelinger.slice(0, 4).flatMap((a) => fraAfdeling(a._id, 1));
   // Varans andra bild är oftast en miljöbild, och den säger mer om avdelningen.
   const miljoe = (id: string) => {
+    const egen = butik.kategorier.get(id)?.bild;
+    if (egen) return egen;
     const kort = (butik.listor.get(id) ?? []).filter((k) => !mosaik.some((m) => m.id === k.id));
     return (kort.find((k) => k.bild2) ?? kort[0])?.bild2 ?? kort[0]?.bild;
   };

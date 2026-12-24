@@ -44,3 +44,10 @@ test("kategorin: avdelningen är tom på en avdelning", () => {
   assert.equal(tillKategori({ ...k, avdelning: "" })!.avdelning, null);
   assert.equal(tillKategori({ ...k, _id: "Fel adress" }), null);
 });
+
+test("kategorins egen bild följer med, och en trasig bild gör inget", () => {
+  const k = { _id: "borde", namn: "Borde", varor: ["p1"] };
+  assert.deepEqual(tillKategori({ ...k, bild: { id: "a.jpg", b: 10, h: 20 } })!.bild, { id: "a.jpg", b: 10, h: 20 });
+  assert.equal(tillKategori({ ...k, bild: { id: "a.jpg" } })!.bild, undefined);
+  assert.equal(tillKategori(k)!.bild, undefined);
+});

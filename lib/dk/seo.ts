@@ -29,7 +29,7 @@ export function sideMeta(s: { sti: string; titel: string; beskrivelse: string; l
       url: absolut(s.sti),
       title: s.titel,
       description: s.beskrivelse,
-      ...(s.bild ? { images: [{ url: bildIStorlek(s.bild, 1200), alt: s.titel }] } : {}),
+      images: [s.bild ? { url: bildIStorlek(s.bild, 1200), alt: s.titel } : { url: absolut("/dk/deling.png"), width: 1200, height: 630, alt: "Fyndplats" }],
     },
   };
 }

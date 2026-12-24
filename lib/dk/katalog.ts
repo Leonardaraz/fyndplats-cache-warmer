@@ -75,6 +75,8 @@ export interface Kategorirad {
   varor: string[];
   /** Ord som kunder söker på, som "natbord" för sengeborde. */
   sokord?: string[];
+  /** Miljöbilden överst på sidan och på startsidan. Utan den tas en ur varorna. */
+  bild?: Bild;
   text?: Kategoritext;
 }
 
