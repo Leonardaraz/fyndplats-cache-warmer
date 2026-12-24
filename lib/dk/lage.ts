@@ -1,0 +1,40 @@
+// Butikens läge och de få texter som ska gå att ändra utan ett bygge. Ren modul.
+//
+// Raden "default" i FyndplatsDkInstallningar. Tre lägen:
+//   stangd   sajten är hemlig: noindex överallt. Köp går att prova, för sidan ligger
+//            bakom Vercels inloggning.
+//   visning  sidorna är öppna för Google, men ingenting går att köpa, inte heller med
+//            en direktlänk.
+//   oppen    allt är på.
+//
+// ☠️ Saknas raden, eller är läget felstavat, är butiken stängd.
+
+export type Lage = "stangd" | "visning" | "oppen";
+
+export interface Installningar {
+  lage: Lage;
+  /** Leveranstiden som visas, som "3–6 hverdage". */
+  leveranstid: string;
+  returdage: number;
+  /** Datumet i texten "Åbner …" i läget visning. */
+  oppnar: string;
+}
+
+export const STANDARD: Installningar = { lage: "stangd", leveranstid: "3–6 hverdage", returdage: 30, oppnar: "snart" };
+
+const text = (v: unknown, reserv: string) => (typeof v === "string" && v.trim() ? v.trim().slice(0, 80) : reserv);
+
+export function tolkaInstallningar(rad: Record<string, unknown> | null | undefined): Installningar {
+  const lage = typeof rad?.lage === "string" ? rad.lage.trim().toLowerCase() : "";
+  const dagar = Number(rad?.returdage ?? NaN);
+  return {
+    lage: lage === "visning" || lage === "oppen" ? lage : "stangd",
+    leveranstid: text(rad?.leveranstid, STANDARD.leveranstid),
+    returdage: Number.isInteger(dagar) && dagar >= 14 && dagar <= 365 ? dagar : STANDARD.returdage,
+    oppnar: text(rad?.oppnar, STANDARD.oppnar),
+  };
+}
+
+export function tillatelser(lage: Lage): { google: boolean; kop: boolean } {
+  return { google: lage !== "stangd", kop: lage !== "visning" };
+}

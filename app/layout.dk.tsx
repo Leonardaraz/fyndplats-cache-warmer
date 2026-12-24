@@ -1,0 +1,79 @@
+// Rotlayouten i den danska butiken.
+//
+// ☠️ Det danska bygget innehåller BARA filer som slutar på .dk.tsx och .dk.ts
+// (pageExtensions i next.config.ts). Ingen svensk sida, inget svenskt jobb och
+// ingen svensk rutt finns i det, och inga danska sidor finns i det svenska.
+
+import type { Metadata } from "next";
+import { Geist } from "next/font/google";
+import localFont from "next/font/local";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import "./globals.css";
+import "./dk.css";
+import { KurvProvider, KurvSkuffe } from "../components/dk/kurv";
+import { Sidefod, Sidehoved } from "../components/dk/ramme";
+import { DK } from "../lib/dk/butik";
+import { hamtaInstallningar, hamtaKatalog } from "../lib/dk/data";
+import { tillatelser } from "../lib/dk/lage";
+import { menyAv } from "../lib/dk/menu";
+import { robots } from "../lib/dk/seo";
+import { IOS_FOKUSZOOM_SKRIPT } from "../lib/ios-fokuszoom";
+import { WIX_BILD_IGEN_SKRIPT } from "../lib/wix-bild-igen";
+
+const geist = Geist({ variable: "--font-sans", subsets: ["latin"] });
+// Samma rubriktypsnitt och mått som i app/layout.tsx.
+const rubrik = localFont({
+  variable: "--font-display",
+  src: [
+    { path: "./typsnitt/newsreader-rak.woff2", weight: "500 700", style: "normal" },
+    { path: "./typsnitt/newsreader-kursiv.woff2", weight: "500 600", style: "italic" },
+  ],
+  display: "swap",
+  declarations: [{ prop: "size-adjust", value: "106%" }],
+  adjustFontFallback: false,
+  fallback: ["'Newsreader Reserv'", "'Newsreader Reserv N'"],
+});
+
+const BESKRIVELSE = "Køb møbler, havemøbler, drivhuse og udstyr til hjemmet. Priser i danske kroner med moms og gratis levering.";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { lage } = await hamtaInstallningar();
+  return {
+    metadataBase: new URL(DK.adress),
+    title: { default: "Fyndplats – møbler, have og udstyr til hjemmet", template: "%s | Fyndplats" },
+    description: BESKRIVELSE,
+    openGraph: { type: "website", locale: "da_DK", siteName: "Fyndplats" },
+    robots: robots(lage),
+  };
+}
+
+export default async function Rod({ children }: { children: React.ReactNode }) {
+  const [butik, installningar] = await Promise.all([hamtaKatalog(), hamtaInstallningar()]);
+  const { kop } = tillatelser(installningar.lage);
+  const traad = menyAv(butik);
+  return (
+    <html lang="da" data-scroll-behavior="smooth" className={`${geist.variable} ${rubrik.variable}`}>
+      <head>
+        <link rel="preconnect" href="https://static.wixstatic.com" />
+      </head>
+      <body>
+        <script dangerouslySetInnerHTML={{ __html: IOS_FOKUSZOOM_SKRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: WIX_BILD_IGEN_SKRIPT }} />
+        <a className="hoppa" href="#indhold">
+          Gå til indholdet
+        </a>
+        <KurvProvider kop={kop}>
+          <Sidehoved traad={traad} kop={kop} oppnar={installningar.oppnar} />
+          <main id="indhold" tabIndex={-1}>
+            {children}
+          </main>
+          <Sidefod traad={traad} />
+          {kop && <KurvSkuffe />}
+        </KurvProvider>
+        <Analytics />
+        <SpeedInsights />
+      </body>
+    </html>
+  );
+}

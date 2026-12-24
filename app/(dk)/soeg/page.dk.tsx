@@ -1,0 +1,56 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Vareliste } from "../../../components/dk/vareliste";
+import { hamtaInstallningar, hamtaKatalog } from "../../../lib/dk/data";
+import { sideMeta } from "../../../lib/dk/seo";
+import { soegKategorier, soegVarer } from "../../../lib/dk/soegesvar";
+
+type Props = { searchParams: Promise<{ q?: string | string[] }> };
+const laes = async (p: Props["searchParams"]) => {
+  const q = (await p).q;
+  return (Array.isArray(q) ? q[0] : (q ?? "")).trim().slice(0, 120);
+};
+
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const [q, { lage }] = await Promise.all([laes(searchParams), hamtaInstallningar()]);
+  return sideMeta({ sti: "/soeg", titel: q ? `Søgning: ${q}` : "Søg", beskrivelse: "Søg blandt alle varer hos Fyndplats.", lage, vis: false });
+}
+
+export default async function Soegeside({ searchParams }: Props) {
+  const [q, butik] = await Promise.all([laes(searchParams), hamtaKatalog()]);
+  const varer = soegVarer(butik, q);
+  const kategorier = q ? soegKategorier(butik, q, 8) : [];
+  return (
+    <section className="sec dk-soeg">
+      <div className="container">
+        <div className="sechead">
+          <h1>{q ? `Resultater for ”${q}”` : "Søg"}</h1>
+        </div>
+        {kategorier.length > 0 && (
+          <div className="sok-kategorier">
+            <span className="sok-kategorier-etikett">Kategorier</span>
+            {kategorier.map((k) => (
+              <Link key={k.href} href={k.href} prefetch={false}>
+                {k.navn} <span aria-hidden="true">→</span>
+              </Link>
+            ))}
+          </div>
+        )}
+        {varer.length > 0 ? (
+          <Vareliste key={q} kort={varer} />
+        ) : (
+          <>
+            <p className="sok-besked">{q ? "Ingen varer matcher din søgning. Prøv et kortere ord, eller vælg en afdeling herunder." : "Skriv i søgefeltet, eller vælg en afdeling herunder."}</p>
+            <div className="sok-kategorier">
+              {butik.avdelningar.map((a) => (
+                <Link key={a._id} href={`/kategori/${a._id}`} prefetch={false}>
+                  {a.namn} <span aria-hidden="true">→</span>
+                </Link>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+    </section>
+  );
+}

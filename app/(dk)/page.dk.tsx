@@ -1,0 +1,163 @@
+import type { Metadata } from "next";
+import "../startsida.css";
+import Image from "next/image";
+import Link from "next/link";
+import { Schema } from "../../components/dk/broedkrummer";
+import { Varekort } from "../../components/dk/varekort";
+import { bildAdress } from "../../lib/dk/billede";
+import { hamtaInstallningar, hamtaKatalog } from "../../lib/dk/data";
+import type { Kort } from "../../lib/dk/katalog";
+import { kr } from "../../lib/dk/pris";
+import { tillatelser } from "../../lib/dk/lage";
+import { sideMeta, virksomhed } from "../../lib/dk/seo";
+
+export const revalidate = 86400;
+
+const TITEL = "Fyndplats – møbler, havemøbler, drivhuse og mere";
+const BESKRIVELSE = "Møbler, skabe, drivhuse, højbede og udstyr til hund, kat og fritid. Priser i danske kroner, og leveringen er med i prisen.";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { lage } = await hamtaInstallningar();
+  return sideMeta({ sti: "/", titel: TITEL, beskrivelse: BESKRIVELSE, lage, helTitel: true });
+}
+
+const Ikon = ({ d }: { d: string }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={d} />
+  </svg>
+);
+
+export default async function Forside() {
+  const [butik, inst] = await Promise.all([hamtaKatalog(), hamtaInstallningar()]);
+  const { kop } = tillatelser(inst.lage);
+  // En vara ur varje avdelnings första kategorier, så att raden visar bredden.
+  const fraAfdeling = (id: string, antal: number): Kort[] => {
+    const grene = butik.avdelningar.find((a) => a._id === id)?.kategorier ?? [];
+    const lister = grene.map((k) => (butik.listor.get(k._id) ?? []).filter((v) => v.iLager));
+    const ud = new Map<string, Kort>();
+    for (let r = 0; r < 3 && ud.size < antal; r++) for (const l of lister) if (l[r] && ud.size < antal) ud.set(l[r].id, l[r]);
+    return [...ud.values()];
+  };
+  const afdelinger = butik.avdelningar.filter((a) => (butik.listor.get(a._id)?.length ?? 0) > 0);
+  const mosaik = afdelinger.slice(0, 4).flatMap((a) => fraAfdeling(a._id, 1));
+  // Varans andra bild är oftast en miljöbild, och den säger mer om avdelningen.
+  const miljoe = (id: string) => {
+    const kort = (butik.listor.get(id) ?? []).filter((k) => !mosaik.some((m) => m.id === k.id));
+    return (kort.find((k) => k.bild2) ?? kort[0])?.bild2 ?? kort[0]?.bild;
+  };
+  return (
+    <div className="hem2">
+      <Schema data={virksomhed()} />
+      <section className="hero">
+        <div className="container">
+          <div className="herogrid">
+            <div className="heroinner">
+              <span className="badge">Gratis levering på alle varer</span>
+              <h1>
+                Alt til hjem <em>og have</em>
+              </h1>
+              <p>Møbler, skabe, drivhuse og højbede. Udstyr til hund, kat og fritid. Prisen, du ser, er med moms og levering.</p>
+              <div className="btns">
+                <Link className="btn btn-primary" href="/kategori/moebler">
+                  Se møbler
+                </Link>
+                <Link className="btn-quiet" href="/kategori/have">
+                  Se alt til haven
+                </Link>
+              </div>
+            </div>
+            <div className="heromosaic">
+              {[0, 1].map((kol) => (
+                <div key={kol} className={kol ? "mcol mcol-offset" : "mcol"}>
+                  {mosaik
+                    .filter((_, i) => i % 2 === kol)
+                    .map((k, i) => (
+                      <Link key={k.id} className={kol === 0 && i === 0 ? "herotile herotile-stor" : "herotile"} href={`/produkt/${k.adress}`} prefetch={false} aria-label={`${k.namn}, ${kr(k.pris)}`}>
+                        <span className="hbild">{k.bild && <Image src={bildAdress(k.bild)} alt="" fill sizes="(min-width: 881px) 300px, 41vw" priority={i === 0} />}</span>
+                        <span className="hinfo">
+                          {kol === 0 && i === 0 && <span className="hnamn">{k.namn}</span>}
+                          <span className="hrad">
+                            <span className="htag">{kr(k.pris)}</span>
+                          </span>
+                        </span>
+                      </Link>
+                    ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+      <div className="usp">
+        <div className="container usprow">
+          <Link className="uspitem" href="/levering" prefetch={false}>
+            <Ikon d="M3 6.5h11v9H3zM14 9.5h3.6L21 13v2.5h-7z" />
+            Gratis levering
+          </Link>
+          <Link className="uspitem" href="/kundeservice" prefetch={false}>
+            <Ikon d="M3 6h18v12H3zM3 10h18" />
+            MobilePay, kort og Klarna
+          </Link>
+          <Link className="uspitem" href="/returnering" prefetch={false}>
+            <Ikon d="M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-4" />
+            {inst.returdage} dages fortrydelsesret
+          </Link>
+          <Link className="uspitem" href="/reklamation" prefetch={false}>
+            <Ikon d="M12 3l7 3v5.5c0 4.3-2.9 7.7-7 9.5-4.1-1.8-7-5.2-7-9.5V6z" />2 års reklamationsret
+          </Link>
+        </div>
+      </div>
+      <section className="homecat-sec" id="kategorier">
+        <div className="container">
+          <div className="h2rad">
+            <h2>Find det, du mangler</h2>
+          </div>
+          <div className="katrad">
+            {afdelinger.map((a) => {
+              const b = miljoe(a._id);
+              return (
+                <Link key={a._id} className="kat" href={`/kategori/${a._id}`} prefetch={false}>
+                  <span className="kat-bild">{b && <Image src={bildAdress(b)} alt="" fill sizes="(min-width: 900px) 280px, 148px" loading="lazy" />}</span>
+                  <span className="kat-text">
+                    <span className="kat-namn">{a.namn}</span>
+                    <span className="kat-antal">{butik.listor.get(a._id)!.length} varer</span>
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+      {afdelinger.map((a) => {
+        const varer = fraAfdeling(a._id, 4);
+        return (
+          varer.length === 4 && (
+            <section key={a._id} className="sec dk-raekke">
+              <div className="container">
+                <div className="h2rad">
+                  <h2>{a.namn}</h2>
+                  <Link className="h2lank" href={`/kategori/${a._id}`} prefetch={false}>
+                    Se alle <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+                <div className="prodgrid listgrid">
+                  {varer.map((k) => (
+                    <Varekort key={k.id} k={k} />
+                  ))}
+                </div>
+              </div>
+            </section>
+          )
+        );
+      })}
+      {!kop && (
+        <section className="sec">
+          <div className="container dk-aabner-boks">
+            <h2>Vi åbner {inst.oppnar}</h2>
+            <p>Se dig omkring allerede nu. Du kan handle, når butikken åbner.</p>
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}

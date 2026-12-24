@@ -1,0 +1,244 @@
+// Den danska butikens katalog: varorna, priserna och kategorierna ihopsatta. Ren
+// modul: raderna kommer ur Wix (data.ts), och sidorna, sökningen och kassan läser här.
+//
+// ☠️ BARA EN VARA MED PRIS GÅR ATT KÖPA. Priset och lagret skrivs av motorn. Saknas
+// raden, eller är varan stoppad, syns den inte i någon lista och korgen nekar den.
+//
+// ☠️ KORGEN BÄR BARA VARA, VARIANT OCH ANTAL. Summan räknas här, ur prislistan. Ett
+// belopp i begäran läses aldrig.
+
+import { oreAv } from "./pris.ts";
+
+export interface Bild {
+  /** Filens namn i Wix, som "b379ce_…~mv2.jpg". */
+  id: string;
+  b: number;
+  h: number;
+  alt?: string;
+}
+export interface Val {
+  namn: string;
+  varden: { namn: string; /** Plats i `bilder`. */ bilder?: number[] }[];
+}
+export interface Variant {
+  id: string;
+  /** Ett värde per val, i valens ordning. */
+  val: string[];
+  bild?: number;
+}
+export interface Varutext {
+  intro: string;
+  stycken?: [string, string][];
+  punkter: string[];
+  mal: [string, string][];
+  skotsel?: string;
+  fragor: [string, string][];
+  sakerhet: string[];
+}
+export interface Vararad {
+  _id: string;
+  namn: string;
+  adress: string;
+  svenskAdress: string;
+  aktiv: boolean;
+  kategori: string;
+  ordning: number;
+  titel: string;
+  beskrivning: string;
+  text: Varutext;
+  val: Val[];
+  varianter: Variant[];
+  bilder: Bild[];
+  /** Paketets vikt i kilo och längsta sida i cm, för returfrakten. */
+  paket?: { kg?: number; cm?: number };
+}
+export interface Prisrad {
+  varianter: { variant?: string; pris?: number; lager: number }[];
+  pris?: number;
+  saljbar: boolean;
+  skal: string[];
+}
+export interface Kategoritext {
+  stycken?: [string, string][];
+  fragor?: [string, string][];
+}
+export interface Kategorirad {
+  _id: string;
+  namn: string;
+  /** Avdelningens adress, eller null när raden är en avdelning. */
+  avdelning: string | null;
+  ordning: number;
+  titel: string;
+  beskrivning: string;
+  /** Varornas id i den ordning de visas. */
+  varor: string[];
+  /** Ord som kunder söker på, som "natbord" för sengeborde. */
+  sokord?: string[];
+  text?: Kategoritext;
+}
+
+export interface Kort {
+  id: string;
+  adress: string;
+  namn: string;
+  kategori: string;
+  bild?: Bild;
+  bild2?: Bild;
+  pris: number;
+  /** Har de köpbara varianterna olika pris? Då står det "Fra". */
+  fran: boolean;
+  iLager: boolean;
+  /** Antal kvar när det är få, för "Kun N tilbage". */
+  kvar?: number;
+}
+export type Avdelning = Kategorirad & { kategorier: Kategorirad[] };
+
+export interface Katalog {
+  varor: Map<string, Vararad>;
+  priser: Map<string, Prisrad>;
+  /** Bara de varor som syns i listor. */
+  kort: Map<string, Kort>;
+  /** adress → id, för varje sida som finns. */
+  adresser: Map<string, string>;
+  kategorier: Map<string, Kategorirad>;
+  avdelningar: Avdelning[];
+  listor: Map<string, Kort[]>;
+}
+
+/** Så få köpbara varor gör en tunn sida, och den ska inte in i Google. */
+export const MINST_FOR_GOOGLE = 5;
+const FA_KVAR = 5;
+
+export function variantPris(p: Prisrad | undefined, variantId: string | null): { pris: number | null; lager: number } {
+  const v = p?.varianter.find((x) => x.variant === variantId) ?? p?.varianter.find((x) => !x.variant);
+  if (!v || typeof v.pris !== "number") return { pris: null, lager: 0 };
+  return { pris: v.pris, lager: Math.max(0, Math.trunc(v.lager)) };
+}
+
+function kortAv(v: Vararad, p: Prisrad | undefined): Kort | null {
+  const alla = v.varianter.map((x) => variantPris(p, x.id)).filter((x): x is { pris: number; lager: number } => x.pris !== null);
+  if (alla.length === 0) return null;
+  const kopbara = alla.filter((x) => x.lager > 0);
+  const priser = (kopbara.length ? kopbara : alla).map((x) => x.pris);
+  const lager = kopbara.reduce((s, x) => s + x.lager, 0);
+  return {
+    id: v._id,
+    adress: v.adress,
+    namn: v.namn,
+    kategori: v.kategori,
+    ...(v.bilder[0] ? { bild: v.bilder[0] } : {}),
+    ...(v.bilder[1] ? { bild2: v.bilder[1] } : {}),
+    pris: Math.min(...priser),
+    fran: new Set(priser).size > 1,
+    iLager: kopbara.length > 0,
+    ...(lager > 0 && lager <= FA_KVAR ? { kvar: lager } : {}),
+  };
+}
+
+const utsaldaSist = (k: Kort[]): Kort[] => [...k.filter((x) => x.iLager), ...k.filter((x) => !x.iLager)];
+const iOrdning = (a: Kategorirad, b: Kategorirad) => a.ordning - b.ordning || a.namn.localeCompare(b.namn, "da");
+
+export function byggKatalog(varorna: Vararad[], priser: Map<string, Prisrad>, kategorierna: Kategorirad[]): Katalog {
+  const aktiva = varorna.filter((v) => v.aktiv);
+  const varor = new Map(aktiva.map((v) => [v._id, v] as const));
+  const kort = new Map<string, Kort>();
+  for (const v of aktiva) {
+    const k = kortAv(v, priser.get(v._id));
+    if (k) kort.set(v._id, k);
+  }
+  const kategorier = new Map(kategorierna.map((k) => [k._id, k] as const));
+  const avdelningar = kategorierna
+    .filter((k) => !k.avdelning)
+    .sort(iOrdning)
+    .map((a) => ({ ...a, kategorier: kategorierna.filter((k) => k.avdelning === a._id).sort(iOrdning) }));
+  const korten = (ids: string[]) => ids.flatMap((id) => kort.get(id) ?? []);
+  const listor = new Map<string, Kort[]>();
+  for (const k of kategorierna) if (k.avdelning) listor.set(k._id, utsaldaSist(korten(k.varor)));
+  for (const a of avdelningar) {
+    const ids = [...new Set([...a.kategorier.flatMap((k) => k.varor), ...a.varor])];
+    listor.set(a._id, utsaldaSist(korten(ids)));
+  }
+  return { varor, priser, kort, adresser: new Map(aktiva.map((v) => [v.adress, v._id] as const)), kategorier, avdelningar, listor };
+}
+
+export const visasForGoogle = (lista: Kort[]): boolean => lista.filter((k) => k.iLager).length >= MINST_FOR_GOOGLE;
+
+// ─── Korgen ─────────────────────────────────────────────
+
+/** Raden som webbläsaren skickar: vara, variant och antal. */
+export interface Korgrad {
+  v: string;
+  t: string | null;
+  n: number;
+}
+/** vaek: finns inte längre. udsolgt: slut. faerre: färre kvar än kunden ville ha. */
+export type Radstatus = "ok" | "faerre" | "udsolgt" | "vaek";
+export interface Raknadrad {
+  v: string;
+  t: string | null;
+  namn: string;
+  adress: string | null;
+  val: string[];
+  bild?: Bild;
+  prisOre: number;
+  antal: number;
+  /** Så många går att köpa. */
+  hogst: number;
+  status: Radstatus;
+}
+export interface Raknad {
+  rader: Raknadrad[];
+  sumOre: number;
+  antal: number;
+  /** Falskt så fort något skiljer sig från det kunden bad om. */
+  ok: boolean;
+}
+
+export const HOGST_RADER = 40;
+export const HOGST_PER_RAD = 20;
+
+function lasRader(x: unknown): Korgrad[] | null {
+  if (!Array.isArray(x)) return null;
+  const ut = new Map<string, Korgrad>();
+  for (const r of x.slice(0, 200)) {
+    const { v, t, n } = (r ?? {}) as Record<string, unknown>;
+    if (typeof v !== "string" || !v || !(t === null || typeof t === "string") || typeof n !== "number" || !Number.isInteger(n) || n < 1) return null;
+    const nyckel = `${v} ${t ?? ""}`;
+    const forra = ut.get(nyckel);
+    if (forra) forra.n += n;
+    else ut.set(nyckel, { v, t, n });
+  }
+  return [...ut.values()].slice(0, HOGST_RADER);
+}
+
+export function raknaKurv(begaran: unknown, k: Pick<Katalog, "varor" | "priser">): Raknad {
+  const rader = lasRader(begaran);
+  if (!rader || rader.length === 0) return { rader: [], sumOre: 0, antal: 0, ok: false };
+  const ut = rader.map((r): Raknadrad => {
+    const vara = k.varor.get(r.v);
+    const variant = vara?.varianter.find((x) => x.id === r.t);
+    if (!vara || !variant) return { v: r.v, t: r.t, namn: vara?.namn ?? "", adress: vara?.adress ?? null, val: [], prisOre: 0, antal: 0, hogst: 0, status: "vaek" };
+    const { pris, lager } = variantPris(k.priser.get(r.v), variant.id);
+    const hogst = pris === null ? 0 : Math.min(lager, HOGST_PER_RAD);
+    const antal = Math.min(r.n, hogst);
+    const bild = vara.bilder[variant.bild ?? 0] ?? vara.bilder[0];
+    return {
+      v: r.v,
+      t: r.t,
+      namn: vara.namn,
+      adress: vara.adress,
+      val: variant.val,
+      ...(bild ? { bild } : {}),
+      prisOre: pris === null ? 0 : oreAv(pris),
+      antal,
+      hogst,
+      status: antal === 0 ? "udsolgt" : antal < r.n ? "faerre" : "ok",
+    };
+  });
+  return {
+    rader: ut,
+    sumOre: ut.reduce((s, r) => s + r.prisOre * r.antal, 0),
+    antal: ut.reduce((s, r) => s + r.antal, 0),
+    ok: ut.every((r) => r.status === "ok"),
+  };
+}

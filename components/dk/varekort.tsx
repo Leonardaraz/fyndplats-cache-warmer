@@ -1,0 +1,32 @@
+import Image from "next/image";
+import Link from "next/link";
+import { bildAdress } from "../../lib/dk/billede";
+import type { Kort } from "../../lib/dk/katalog";
+import { kr } from "../../lib/dk/pris";
+
+/** Så bred är bilden: fyra kort på dator, tre på surfplatta, två på mobil. */
+const BREDD = "(min-width: 1000px) 265px, (min-width: 700px) 31vw, 46vw";
+
+export function Varekort({ k, forst = false }: { k: Kort; forst?: boolean }) {
+  return (
+    <Link className="prod" href={`/produkt/${k.adress}`} prefetch={false}>
+      <div className="pimg">
+        {!k.iLager && <span className="oos-badge">Udsolgt</span>}
+        {k.kvar && <span className="low-stock-badge">Kun {k.kvar} tilbage</span>}
+        {k.bild && <Image className="dk-kort-bild" src={bildAdress(k.bild)} alt="" fill sizes={BREDD} priority={forst} />}
+        {k.bild2 && <Image className="dk-kort-bild dk-kort-bild2" src={bildAdress(k.bild2)} alt="" fill sizes={BREDD} loading="lazy" />}
+      </div>
+      <div className="pbody">
+        <div className="pname">{k.namn}</div>
+        <div className="prow">
+          <span className="pprice">
+            <span className="pprice-now">
+              {k.fran ? "Fra " : ""}
+              {kr(k.pris)}
+            </span>
+          </span>
+        </div>
+      </div>
+    </Link>
+  );
+}

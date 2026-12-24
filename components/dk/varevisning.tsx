@@ -1,0 +1,273 @@
+"use client";
+// Varusidans övre del: bilderna, valen, priset och köpknappen. De hänger ihop, för
+// bilderna och priset följer den valda varianten.
+
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { bildAdress, bildtekst } from "../../lib/dk/billede";
+import { HOGST_PER_RAD, type Bild, type Val, type Variant } from "../../lib/dk/katalog";
+import { kr } from "../../lib/dk/pris";
+import { billederFor, findVariant, startVariant, vaerdiStatus } from "../../lib/dk/variant";
+import { Betalingsmaerker } from "./betalingsmaerker";
+import { useKurv } from "./kurv";
+import { RetligGaranti } from "./retlig-garanti";
+
+export interface Visningsvare {
+  id: string;
+  navn: string;
+  val: Val[];
+  varianter: Variant[];
+  bilder: Bild[];
+  /** Pris och lager per variant, i varianternas ordning. */
+  priser: { pris: number | null; lager: number }[];
+}
+interface Props {
+  vare: Visningsvare;
+  noegle: string[];
+  kop: boolean;
+  oppnar: string;
+  leveranstid: string;
+  returdage: number;
+  /** Vad en retur av en för stor vara kostar, eller null när den går med posten. */
+  returfragt: string | null;
+}
+
+const HOVED = "(min-width: 1180px) 542px, (min-width: 900px) 46vw, 100vw";
+
+function Galleri({ navn, bilder, synlige, start }: { navn: string; bilder: Bild[]; synlige: number[]; start: number }) {
+  const [valgt, setValgt] = useState(start);
+  const [forra, setForra] = useState(synlige);
+  // Kunden bytte färg: visa den färgens första bild.
+  if (forra !== synlige && forra.join() !== synlige.join()) {
+    setForra(synlige);
+    setValgt(synlige[0]);
+  }
+  const zoom = useRef<HTMLDialogElement>(null);
+  const plads = Math.max(0, synlige.indexOf(valgt));
+  const aktuel = synlige[plads];
+  const gaa = (d: number) => setValgt(synlige[(plads + d + synlige.length) % synlige.length]);
+  const b = bilder[aktuel];
+  const alt = bildtekst(navn, plads, synlige.length, b.alt);
+  return (
+    <div className="gallery">
+      <button type="button" className="gmain" onClick={() => zoom.current?.showModal()} aria-label="Vis billedet i fuld størrelse">
+        <Image key={b.id} src={bildAdress(b)} alt={alt} width={b.b} height={b.h} sizes={HOVED} priority={plads === 0} />
+        <span className="gmain-zoom" aria-hidden="true" />
+        {synlige.length > 1 && <span className="gmain-rakn" data-text={`${plads + 1} / ${synlige.length}`} aria-hidden="true" />}
+      </button>
+      {synlige.length > 1 && (
+        <div className="gtiles">
+          {synlige.map((i, n) => (
+            <button key={bilder[i].id} type="button" className={`gtile${i === aktuel ? " active" : ""}`} aria-label={`Vis billede ${n + 1} af ${synlige.length}`} aria-pressed={i === aktuel} onClick={() => setValgt(i)}>
+              <Image src={bildAdress(bilder[i])} alt="" fill sizes="(min-width: 900px) 174px, 30vw" loading="lazy" />
+            </button>
+          ))}
+        </div>
+      )}
+      <dialog
+        ref={zoom}
+        className="dk-zoom"
+        aria-label={`Billeder af ${navn}`}
+        onClick={(e) => e.target === e.currentTarget && zoom.current?.close()}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") gaa(1);
+          if (e.key === "ArrowLeft") gaa(-1);
+        }}
+      >
+        <button type="button" className="dk-dialog-luk" onClick={() => zoom.current?.close()} aria-label="Luk">
+          ✕
+        </button>
+        <Image src={bildAdress(b)} alt={alt} width={b.b} height={b.h} sizes="100vw" loading="lazy" />
+        {synlige.length > 1 && (
+          <>
+            <button type="button" className="dk-zoom-pil forrige" onClick={() => gaa(-1)} aria-label="Forrige billede">
+              ‹
+            </button>
+            <button type="button" className="dk-zoom-pil naeste" onClick={() => gaa(1)} aria-label="Næste billede">
+              ›
+            </button>
+          </>
+        )}
+      </dialog>
+    </div>
+  );
+}
+
+const Ikon = ({ d }: { d: string }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={d} />
+  </svg>
+);
+
+export function Varevisning({ vare, noegle, kop, oppnar, leveranstid, returdage, returfragt }: Props) {
+  const lager = (id: string) => vare.priser[vare.varianter.findIndex((v) => v.id === id)]?.lager ?? 0;
+  const [variant, setVariant] = useState(() => startVariant(vare.varianter, lager));
+  const [antal, setAntal] = useState(1);
+  const { laeg } = useKurv();
+  const knap = useRef<HTMLDivElement>(null);
+  const [knapSes, setKnapSes] = useState(true);
+
+  // En länk från Google eller ett flöde kan peka ut varianten: ?variant=<id>.
+  useEffect(() => {
+    const onskad = new URLSearchParams(location.search).get("variant");
+    const v = onskad && vare.varianter.find((x) => x.id === onskad);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- adressen finns bara i webbläsaren
+    if (v) setVariant(v);
+  }, [vare.varianter]);
+
+  // Köpraden längst ner på mobilen visas när den vanliga knappen är utanför skärmen.
+  useEffect(() => {
+    if (!knap.current) return;
+    const o = new IntersectionObserver(([e]) => setKnapSes(e.isIntersecting));
+    o.observe(knap.current);
+    return () => o.disconnect();
+  }, []);
+
+  const nr = vare.varianter.findIndex((v) => v.id === variant.id);
+  const { pris, lager: paaLager } = vare.priser[nr] ?? { pris: null, lager: 0 };
+  const hogst = Math.min(paaLager, HOGST_PER_RAD);
+  const koebbar = kop && pris !== null && hogst > 0;
+  const synlige = billederFor(vare.bilder.length, vare.val, variant.val);
+  const flerePriser = new Set(vare.priser.map((p) => p.pris)).size > 1;
+  const koeb = () => laeg(vare.id, variant.id, Math.min(antal, hogst));
+
+  return (
+    <div className="pdp">
+      <Galleri navn={vare.navn} bilder={vare.bilder} synlige={synlige} start={variant.bild !== undefined && synlige.includes(variant.bild) ? variant.bild : synlige[0]} />
+      <div className="pinfo">
+        <h1>{vare.navn}</h1>
+        {pris !== null && (
+          <p className="pdp-price">
+            {kr(pris)} <small className="dk-moms">inkl. moms og levering</small>
+          </p>
+        )}
+        {noegle.length > 0 && (
+          <ul className="pdp-nyckel">
+            {noegle.map((p) => (
+              <li key={p}>
+                <Ikon d="M5 12.5l4.5 4.5L19 7.5" />
+                {p}
+              </li>
+            ))}
+          </ul>
+        )}
+        {vare.val.length > 0 && (
+          <div className="pdp-variants">
+            {vare.val.map((akse, i) => (
+              <div className="pdp-axis" key={akse.namn} role="group" aria-label={akse.namn}>
+                <div className="varhead">
+                  <span className="varhead-key">{akse.namn}</span>
+                  <strong className="varhead-val">{variant.val[i]}</strong>
+                </div>
+                <div className="varcards">
+                  {akse.varden.map((v) => {
+                    const status = vaerdiStatus(vare.varianter, variant.val, i, v.namn, lager);
+                    const til = findVariant(vare.varianter, variant.val, i, v.namn);
+                    const billede = v.bilder?.length ? vare.bilder[v.bilder[0]] : undefined;
+                    const p = til ? vare.priser[vare.varianter.indexOf(til)]?.pris : null;
+                    return (
+                      <button
+                        key={v.namn}
+                        type="button"
+                        className={`varcard${billede ? " has-media" : ""}${variant.val[i] === v.namn ? " active" : ""}${status === "ok" ? "" : " oos"}`}
+                        aria-pressed={variant.val[i] === v.namn}
+                        disabled={!til}
+                        onClick={() => {
+                          if (!til) return;
+                          setVariant(til);
+                          setAntal(1);
+                        }}
+                      >
+                        {billede ? (
+                          <span className="varcard-thumb">
+                            <Image src={bildAdress(billede)} alt="" width={46} height={46} sizes="46px" />
+                          </span>
+                        ) : (
+                          <span className="varcard-radio" aria-hidden="true" />
+                        )}
+                        <span className="varcard-main">
+                          <span className="varcard-label">{v.namn}</span>
+                          {status === "udsolgt" && <span className="varcard-oos">Udsolgt</span>}
+                        </span>
+                        {flerePriser && p ? <span className="varcard-price">{kr(p)}</span> : null}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+        <div className="buybox pdp-actions" ref={knap}>
+          {!kop ? (
+            <p className="dk-aabner">Åbner {oppnar}</p>
+          ) : koebbar ? (
+            <>
+              <div className="pdp-qty">
+                <span className="pdp-qty-label" id="antal">
+                  Antal
+                </span>
+                <div className="dk-antal" role="group" aria-labelledby="antal">
+                  <button type="button" disabled={antal <= 1} onClick={() => setAntal(antal - 1)} aria-label="Én færre">
+                    −
+                  </button>
+                  <span aria-live="polite">{Math.min(antal, hogst)}</span>
+                  <button type="button" disabled={antal >= hogst} onClick={() => setAntal(antal + 1)} aria-label="Én mere">
+                    +
+                  </button>
+                </div>
+              </div>
+              <button type="button" className="buy dk-buy" onClick={koeb}>
+                Læg i kurv
+              </button>
+              <div className="delivery-callout">
+                <svg className="delivery-callout-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M3 6.5h11v9H3zM14 9.5h3.6L21 13v2.5h-7z" />
+                  <circle cx="7.5" cy="17.5" r="1.8" />
+                  <circle cx="17" cy="17.5" r="1.8" />
+                </svg>
+                <span className="delivery-callout-text">
+                  <span>
+                    <span className="delivery-callout-stock">✓ På lager</span>
+                    {paaLager <= 5 ? ` · kun ${paaLager} tilbage` : ""}
+                  </span>
+                  <strong>Levering på {leveranstid}</strong>
+                </span>
+              </div>
+            </>
+          ) : (
+            <button type="button" className="buy dk-buy" disabled>
+              Udsolgt
+            </button>
+          )}
+          <div className="pdp-trust">
+            <span>
+              <Ikon d="M4 12v8h16v-8M2.5 7.5h19V12h-19zM12 7.5V20M12 7.5S10.5 3 8 3.6 8 7.5 12 7.5zM12 7.5S13.5 3 16 3.6 16 7.5 12 7.5z" />
+              Gratis levering
+            </span>
+            <span>
+              <Ikon d="M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-4" />
+              <a href="/returnering">{returdage} dages fortrydelsesret</a>
+            </span>
+          </div>
+          {returfragt && <p className="dk-returfragt">{returfragt}</p>}
+          <RetligGaranti />
+          <Betalingsmaerker />
+        </div>
+      </div>
+      {koebbar && (
+        <div className={`sticky-buy-mobile${knapSes ? " is-gomd" : ""}`}>
+          <div className="sticky-buy-inner">
+            <div className="sticky-buy-info">
+              <div className="sticky-buy-price">{kr(pris!)}</div>
+              <div className="sticky-buy-name">{vare.navn}</div>
+            </div>
+            <button type="button" className="buy sticky-buy-btn" onClick={koeb}>
+              Læg i kurv
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

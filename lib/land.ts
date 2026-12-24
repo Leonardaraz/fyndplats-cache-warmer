@@ -26,6 +26,8 @@ export interface Bolag {
   momsnrILandet: string | null;
   /** Postadressen, när den är bekräftad. */
   adress: { gata: string; postnr: string; ort: string; land: string } | null;
+  mejl: string;
+  telefon: string;
 }
 
 export interface Land {
@@ -84,6 +86,8 @@ export const LANDER: Record<Landskod, Land> = {
       momsnr: "SE559282316401",
       momsnrILandet: null,
       adress: null,
+      mejl: "info@fyndplats.com",
+      telefon: "+46 73 663 09 90",
     },
   },
 };

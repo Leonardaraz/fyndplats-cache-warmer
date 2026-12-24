@@ -1,0 +1,171 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Broedkrummer, Schema } from "../../../../components/dk/broedkrummer";
+import { Varekort } from "../../../../components/dk/varekort";
+import { Varevisning } from "../../../../components/dk/varevisning";
+import { hamtaInstallningar, hamtaKatalog, hamtaText } from "../../../../lib/dk/data";
+import { variantPris } from "../../../../lib/dk/katalog";
+import { tillatelser } from "../../../../lib/dk/lage";
+import { returfragtFor } from "../../../../lib/dk/returfragt";
+import { sideMeta, sporgsmaalSchema, vareSchema } from "../../../../lib/dk/seo";
+import { BRUGSANVISNING, hamtaProducent } from "../../../../lib/dk/sikkerhed";
+
+export const revalidate = 86400;
+export const generateStaticParams = () => [];
+
+type Props = { params: Promise<{ slug: string }> };
+
+async function hent(slug: string) {
+  const [butik, inst] = await Promise.all([hamtaKatalog(), hamtaInstallningar()]);
+  const id = butik.adresser.get(slug);
+  const vare = id ? butik.varor.get(id) : undefined;
+  return vare ? { butik, inst, vare, pris: butik.priser.get(vare._id), kort: butik.kort.get(vare._id) } : null;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const x = await hent((await params).slug);
+  if (!x) return {};
+  return sideMeta({ sti: `/produkt/${x.vare.adress}`, titel: x.vare.titel, beskrivelse: x.vare.beskrivning, lage: x.inst.lage, vis: Boolean(x.kort), bild: x.vare.bilder[0] });
+}
+
+export default async function Vareside({ params }: Props) {
+  const x = await hent((await params).slug);
+  if (!x) notFound();
+  const { butik, inst, vare, pris } = x;
+  const [tekst, producent] = await Promise.all([hamtaText(vare._id), hamtaProducent(vare._id)]);
+  const kategori = butik.kategorier.get(vare.kategori);
+  const afdeling = kategori?.avdelning ? butik.kategorier.get(kategori.avdelning) : undefined;
+  const { kop } = tillatelser(inst.lage);
+  const lignende = (butik.listor.get(vare.kategori) ?? []).filter((k) => k.id !== vare._id && k.iLager).slice(0, 4);
+  const led = [
+    ...(afdeling ? [{ navn: afdeling.namn, sti: `/kategori/${afdeling._id}` }] : []),
+    ...(kategori ? [{ navn: kategori.namn, sti: `/kategori/${kategori._id}` }] : []),
+    { navn: vare.namn },
+  ];
+  return (
+    <div className="container dk-vareside">
+      <Broedkrummer led={led} klasse="crumbs crumbs-pdp" />
+      <Schema data={vareSchema(vare, pris, inst)} />
+      <Varevisning
+        vare={{ id: vare._id, navn: vare.namn, val: vare.val, varianter: vare.varianter, bilder: vare.bilder, priser: vare.varianter.map((v) => variantPris(pris, v.id)) }}
+        noegle={tekst?.punkter.slice(0, 4) ?? []}
+        kop={kop}
+        oppnar={inst.oppnar}
+        leveranstid={inst.leveranstid}
+        returdage={inst.returdage}
+        returfragt={returfragtFor(vare.paket)}
+      />
+      {tekst && (
+        <div className="pdp-detail">
+          {tekst.mal.length > 0 && (
+            <section className="pdp-section pdp-matt">
+              <h2>Mål og materialer</h2>
+              <dl className="pdp-matt-tabell">
+                {tekst.mal.map(([navn, vaerdi]) => (
+                  <div key={navn}>
+                    <dt>{navn}</dt>
+                    <dd>{vaerdi}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
+          <section className="pdp-section pdp-om">
+            <h2>Om varen</h2>
+            <div className="pdp-desc">
+              <p>{tekst.intro}</p>
+              {tekst.stycken?.map(([overskrift, afsnit]) => (
+                <div key={overskrift}>
+                  <h3>{overskrift}</h3>
+                  <p>{afsnit}</p>
+                </div>
+              ))}
+              {tekst.punkter.length > 4 && (
+                <ul>
+                  {tekst.punkter.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <div className="pdp-flikar">
+              {tekst.skotsel && (
+                <details className="pdp-flik">
+                  <summary>Brug og vedligeholdelse</summary>
+                  <div className="pdp-flik-body">
+                    <p>{tekst.skotsel}</p>
+                  </div>
+                </details>
+              )}
+              {tekst.fragor.length > 0 && (
+                <details className="pdp-flik">
+                  <summary>Spørgsmål og svar</summary>
+                  <div className="pdp-flik-body">
+                    {tekst.fragor.map(([q, a]) => (
+                      <p key={q}>
+                        <strong>{q}</strong>
+                        <br />
+                        {a}
+                      </p>
+                    ))}
+                  </div>
+                </details>
+              )}
+              <details className="pdp-flik">
+                <summary>Produktsikkerhed</summary>
+                <div className="pdp-flik-body">
+                  {producent && (
+                    <p>
+                      <strong>Producent og ansvarlig i EU:</strong>
+                      <br />
+                      {producent.navn}
+                      {producent.linjer.map((l) => (
+                        <span key={l}>
+                          <br />
+                          {l}
+                        </span>
+                      ))}
+                      <br />
+                      E-mail: {producent.mejl}
+                    </p>
+                  )}
+                  <p>
+                    <strong>Produkt:</strong> {vare.namn}
+                  </p>
+                  <ul>
+                    {[...tekst.sakerhet, BRUGSANVISNING].map((r) => (
+                      <li key={r}>{r}</li>
+                    ))}
+                  </ul>
+                </div>
+              </details>
+              <details className="pdp-flik">
+                <summary>Levering og returnering</summary>
+                <div className="pdp-flik-body">
+                  <p>
+                    Leveringen er gratis og tager normalt {inst.leveranstid}. Vi leverer til hele Danmark undtagen Bornholm, Grønland og Færøerne.
+                  </p>
+                  <p>
+                    Du kan fortryde købet i {inst.returdage} dage fra den dag, du modtager varen. Du betaler selv for at sende den retur. {returfragtFor(vare.paket) ?? "Varen kan sendes som almindelig pakke."}{" "}
+                    <a href="/returnering">Læs om fortrydelse og returnering</a>
+                  </p>
+                </div>
+              </details>
+            </div>
+          </section>
+          {tekst.fragor.length > 0 && <Schema data={sporgsmaalSchema(tekst.fragor)} />}
+        </div>
+      )}
+      {lignende.length > 0 && (
+        <section className="pdp-section dk-lignende">
+          <h2>Lignende varer</h2>
+          <div className="prodgrid listgrid">
+            {lignende.map((k) => (
+              <Varekort key={k.id} k={k} />
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}

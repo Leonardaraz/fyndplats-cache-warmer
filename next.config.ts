@@ -82,6 +82,7 @@ const chinaRedirects = RETIRED_CHINA_SLUGS.filter((s) => !KEEP_LIVE.has(s)).map(
 // kategori-import inte kräver någon config-ändring.
 
 const nextConfig: NextConfig = {
+  ...(LAND.kod === "DK" ? { pageExtensions: ["dk.tsx", "dk.ts"] } : {}),
   experimental: {
     // Nexts egen typkoll hoppar över testfilerna. I 16.5 kör bygget annars
     // projektets tsc över ALLT i tsconfig, och testernas importer med
