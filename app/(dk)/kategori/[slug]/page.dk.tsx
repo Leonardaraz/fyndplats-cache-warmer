@@ -58,7 +58,7 @@ export default async function Kategoriside({ params }: Props) {
         <div className="container">
           {naboer.length > 0 && (
             <Underkategorier
-              navn={afdeling ? `Mere i ${afdeling.namn}` : "Kategorier"}
+              navn={afdeling ? `Mere i ${afdeling.namn}` : `Kategorier i ${kategori.namn}`}
               alle={!afdeling}
               liste={naboer.map((k) => {
                 const l = butik.listor.get(k._id)!;

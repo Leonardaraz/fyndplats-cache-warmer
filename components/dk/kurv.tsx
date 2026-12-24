@@ -246,14 +246,14 @@ export function Kurvsum({ raknad }: { raknad: Raknad }) {
 
 export function KurvSkuffe() {
   const { aaben, setAaben, raknad, rader, henter, fejl } = useKurv();
-  const skuffe = useRef<HTMLElement>(null);
+  const skuffe = useRef<HTMLDivElement>(null);
   usePanelFokus(aaben, skuffe, () => setAaben(false));
   useEffect(() => (aaben ? lasSidan() : undefined), [aaben]);
   const tom = rader.length === 0;
   return (
     <>
       <div className={`drawer-ov${aaben ? " show" : ""}`} onClick={() => setAaben(false)} />
-      <aside ref={skuffe} className={`drawer${aaben ? " show" : ""}`} role="dialog" aria-modal="true" aria-label="Kurv" inert={!aaben}>
+      <div ref={skuffe} className={`drawer${aaben ? " show" : ""}`} role="dialog" aria-modal="true" aria-label="Kurv" inert={!aaben}>
         <div className="drawer-head">
           <strong>Din kurv</strong>
           <button type="button" className="drawer-x" onClick={() => setAaben(false)} aria-label="Luk kurven">
@@ -282,7 +282,7 @@ export function KurvSkuffe() {
             </Link>
           </div>
         )}
-      </aside>
+      </div>
     </>
   );
 }
