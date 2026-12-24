@@ -1,0 +1,129 @@
+{
+  "a48903e0": {
+    "productId": "a48903e0-7e06-4b03-bee2-2a76e6b0ffac",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "71f5fd79": {
+    "productId": "71f5fd79-a016-4406-b7be-912374ddd865",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 5,
+    "attBesluta": [
+      {
+        "id": "gen-1j23582",
+        "betyg": 4,
+        "datum": "2026-10-02",
+        "foton": 0,
+        "text": "Wurde sehr rasch geschickt. Tatsächlich in 10 min. aufgebaut. Am Besten mit kurzer Hilfe einer Person. Bis jetzt bei leichtem Regen dicht. Abgebaut allein noch schneller. Möchte noch sehen, ob es auch schweren Regen übersteht. Auch stärkerer Wind ist durch hervorragende Abspannmöglichkeiten kein Problem."
+      }
+    ]
+  },
+  "81bff632": {
+    "productId": "81bff632-cc63-4d14-8d6a-a2c1631b1d17",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1cvuauo",
+        "betyg": 5,
+        "datum": "2026-05-16",
+        "foton": 0,
+        "text": "Extremely sturdy, it looks like it will hold up, to continuous use."
+      },
+      {
+        "id": "gen-goya4l",
+        "betyg": 5,
+        "datum": "2026-05-01",
+        "foton": 0,
+        "text": "Ottima qualità, spessore adeguato per una distribuzione ottimale e continua su tutta la superficie"
+      },
+      {
+        "id": "gen-1qmculi",
+        "betyg": 5,
+        "datum": "2025-06-23",
+        "foton": 0,
+        "namn": true,
+        "text": "bonne qualité ne pas faire chauffer trop fort au risque de la déformer mais la ‹NAMN› revient a ça forme initial"
+      }
+    ]
+  },
+  "41aefa13": {
+    "productId": "41aefa13-8f9c-46c6-b4f4-3fc373f0d0c0",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "e17dbf9c": {
+    "productId": "e17dbf9c-676f-4fd0-88c2-17088a1b8061",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "f8fd5020": {
+    "productId": "f8fd5020-c5d2-44ea-998c-60bf9e51549f",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "533792f4": {
+    "productId": "533792f4-1328-4eee-84a4-0fa3acb6eaa4",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1vme0bu",
+        "betyg": 5,
+        "datum": "2026-06-10",
+        "foton": 0,
+        "text": "Excelente canasta. Me ha sorprendido su solidez, estabilidad y calidad general. No presenta especial dificultad de montaje, pero tampoco es una canasta simple con pie, tablero y 4 tornillos. De verdad, muy satisfecho, una gran canasta portátil en un precio por el que otros ofrecen mucho menos. Tenemos canasta para muchos años."
+      }
+    ]
+  },
+  "325e0e2f": {
+    "productId": "325e0e2f-094a-4a36-8af6-fc208f4dcbe0",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-67r7hs",
+        "betyg": 5,
+        "datum": "2026-03-04",
+        "foton": 0,
+        "namn": true,
+        "text": "Works great on ‹NAMN›, pick it up drive around parking lot with ‹NAMN› 4\" off ground and picks up screws, nails and metal pieces. Recommend to anyone!"
+      },
+      {
+        "id": "gen-ba7ne4",
+        "betyg": 5,
+        "datum": "2023-12-13",
+        "foton": 0,
+        "text": "Seems well built. Fast shipping. Haven't tried it yet. Vevor has always been a great company to order from Okay thanks so much for getting back with us know about the place to stay with you"
+      }
+    ]
+  }
+}
