@@ -14,7 +14,7 @@ import { returOpsummering } from "./retur.ts";
 type Butik = Pick<Katalog, "varor" | "priser" | "kort" | "kategorier" | "avdelningar" | "listor">;
 
 export const INFOSIDER = ["/kundeservice", "/levering", "/returnering", "/reklamation", "/fortryd-aftale", "/om-os", "/handelsbetingelser", "/privatlivspolitik", "/cookies"];
-const IKKE_FOR_ROBOTTER = ["/kasse", "/kurv", "/ordre", "/soeg", "/api/", "/feed/"];
+const IKKE_FOR_ROBOTTER = ["/kasse", "/kurv", "/favoritter", "/ordre", "/soeg", "/api/", "/feed/"];
 
 export function robotsTxt(lage: Lage): string {
   if (!tillatelser(lage).google) return "User-agent: *\nDisallow: /\n";

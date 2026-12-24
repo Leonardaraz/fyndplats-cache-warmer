@@ -7,6 +7,7 @@ import { bolag } from "../../lib/dk/butik";
 import type { Menyavdelning } from "../../lib/dk/menu";
 import { Mark } from "../mark";
 import { Betalingsmaerker } from "./betalingsmaerker";
+import { FavoritKnap } from "./favoritter";
 import { KurvKnap } from "./kurv";
 import { Hovedmenu, Mobilmenu } from "./menu";
 import { Soegefelt } from "./soegefelt";
@@ -37,6 +38,7 @@ export function Sidehoved({ traad, kop, oppnar }: { traad: Menyavdelning[]; kop:
           </Link>
           <Soegefelt />
           <span className="dk-hojre">
+            <FavoritKnap />
             {kop && <KurvKnap />}
             <Mobilmenu traad={traad} />
           </span>

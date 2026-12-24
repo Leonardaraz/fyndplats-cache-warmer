@@ -10,6 +10,8 @@ import { kr } from "../../lib/dk/pris";
 import { returKort } from "../../lib/dk/retur";
 import { billederFor, findVariant, startVariant, vaerdiStatus } from "../../lib/dk/variant";
 import { Betalingsmaerker } from "./betalingsmaerker";
+import { Hjerte } from "./favoritter";
+import { GivBesked } from "./giv-besked";
 import { useKurv } from "./kurv";
 import { RetligGaranti } from "./retlig-garanti";
 
@@ -237,10 +239,14 @@ export function Varevisning({ vare, noegle, kop, oppnar, leveranstid, returdage,
               </div>
             </>
           ) : (
-            <button type="button" className="buy dk-buy" disabled>
-              Udsolgt
-            </button>
+            <>
+              <button type="button" className="buy dk-buy" disabled>
+                Udsolgt
+              </button>
+              <GivBesked v={vare.id} t={variant?.id ?? null} />
+            </>
           )}
+          <Hjerte id={vare.id} navn={vare.navn} stor />
           <div className="pdp-trust">
             <span>
               <Ikon d="M4 12v8h16v-8M2.5 7.5h19V12h-19zM12 7.5V20M12 7.5S10.5 3 8 3.6 8 7.5 12 7.5zM12 7.5S13.5 3 16 3.6 16 7.5 12 7.5z" />

@@ -23,6 +23,9 @@ export default function Privatlivspolitik() {
           <strong>Når du skriver til os:</strong> det, du skriver, og dine kontaktoplysninger. Vi bruger dem til at svare dig. Grundlaget er vores legitime interesse i at hjælpe kunderne (litra f), eller aftalen, hvis det handler om et køb.
         </li>
         <li>
+          <strong>Når du beder om besked om en udsolgt vare:</strong> din e-mail. Vi sender én mail, når varen er på lager igen, og så sletter vi adressen. Kommer varen ikke igen, sletter vi den efter et år (litra b).
+        </li>
+        <li>
           <strong>Når du fortryder:</strong> navn, e-mail, ordrenummer og tidspunktet. Loven kræver, at vi modtager meddelelsen og kvitterer for den (litra c).
         </li>
         <li>

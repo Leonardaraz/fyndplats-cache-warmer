@@ -3,12 +3,14 @@ import Link from "next/link";
 import { bildAdress } from "../../lib/dk/billede";
 import type { Kort } from "../../lib/dk/katalog";
 import { kr } from "../../lib/dk/pris";
+import { Hjerte } from "./favoritter";
 
 /** Så bred är bilden: fyra kort på dator, tre på surfplatta, två på mobil. */
 const BREDD = "(min-width: 1000px) 265px, (min-width: 700px) 31vw, 46vw";
 
 export function Varekort({ k, forst = false }: { k: Kort; forst?: boolean }) {
   return (
+    <div className="dk-kort">
     <Link className="prod" href={`/produkt/${k.adress}`} prefetch={false}>
       <div className="pimg">
         {!k.iLager && <span className="oos-badge">Udsolgt</span>}
@@ -28,5 +30,7 @@ export function Varekort({ k, forst = false }: { k: Kort; forst?: boolean }) {
         </div>
       </div>
     </Link>
+    <Hjerte id={k.id} navn={k.namn} />
+    </div>
   );
 }

@@ -7,6 +7,7 @@
 import { Body, Column, Container, Head, Hr, Html, Img, Link, Preview, Row, Section, Text } from "@react-email/components";
 import type { ReactNode } from "react";
 import { bildIStorlek } from "../../lib/dk/billede";
+import type { Beskedvare } from "../../lib/dk/besked";
 import { absolut, adresselinje, bolag } from "../../lib/dk/butik";
 import type { Forsendelse, Ordre } from "../../lib/dk/kasse/flow";
 import { momsAf } from "../../lib/dk/kasse/wix-ordre";
@@ -212,6 +213,20 @@ export function Leveret({ o }: { o: Ordre }) {
           Sådan returnerer du
         </Link>
       </Text>
+    </Skal>
+  );
+}
+
+export function PaaLager({ v }: { v: Beskedvare }) {
+  return (
+    <Skal forhaand={`${v.navn} er på lager igen.`}>
+      <Text style={text.h1}>Varen er på lager igen</Text>
+      <Text style={text.body}>
+        Du bad om besked, når {v.navn}
+        {v.valg ? ` (${v.valg})` : ""} kom på lager. Nu kan du købe den.
+      </Text>
+      <Knap href={absolut(`/produkt/${v.adresse}`)}>Se varen</Knap>
+      <Text style={{ ...text.body, fontSize: "14px" }}>Vi har slettet din adresse fra listen og skriver ikke til dig igen om den her vare.</Text>
     </Skal>
   );
 }

@@ -5,8 +5,9 @@
 
 import { Resend } from "resend";
 import type { ReactElement } from "react";
-import { Annulleret, Fortrydelseskvittering, Leveret, Ordrebekraeftelse, Sendt, Tilbagebetaling, type Fortrydelse } from "../../emails/dk/mejl";
+import { Annulleret, Fortrydelseskvittering, Leveret, Ordrebekraeftelse, PaaLager, Sendt, Tilbagebetaling, type Fortrydelse } from "../../emails/dk/mejl";
 import { ordrebilag, type Bilag } from "./bilag";
+import type { Beskedvare } from "./besked";
 import { bolag, DK } from "./butik";
 import type { Forsendelse, Mejlslag, Ordre } from "./kasse/flow";
 
@@ -47,6 +48,8 @@ export const sendTilbagebetaling = (o: Ordre, ore: number, noegle: string): Prom
   send({ til: o.kunde.mejl, emne: `Vi har betalt penge tilbage for ordre ${o._id}`, react: Tilbagebetaling({ o, ore }), noegle: `dk-tilbage-${noegle}` });
 
 export const sendFortrydelse = (f: Fortrydelse): Promise<void> => send({ til: f.mejl, emne: `Kvittering for din fortrydelse, ordre ${f.ordre}`, react: Fortrydelseskvittering({ f }), noegle: `dk-fortryd-${f.nummer}` });
+
+export const sendPaaLager = (til: string, v: Beskedvare, noegle: string): Promise<void> => send({ til, emne: `${v.navn} er på lager igen`, react: PaaLager({ v }), noegle: `dk-lager-${noegle}` });
 
 /** Till Leonard, på svenska. */
 export const sendTilOs = (emne: string, tekst: string, noegle: string): Promise<void> => send({ til: process.env.OPS_ALERT_EMAIL || bolag().mejl, emne, tekst, noegle });

@@ -11,6 +11,9 @@ export default function Cookies() {
           <strong>Din kurv</strong> (fp-kurv): hvilke varer du har lagt i kurven, og hvor mange. Den bliver kun gemt hos dig og bliver, til du tømmer kurven eller sletter data i browseren.
         </li>
         <li>
+          <strong>Dine favoritter</strong> (fp_favoritter): de varer, du har trykket på hjertet ved. Listen bliver kun gemt hos dig, til du fjerner varerne eller sletter data i browseren.
+        </li>
+        <li>
           <strong>Din betaling</strong> (fp-kasse): et nummer, der hører til din betaling, så en opdatering af siden ikke giver to ordrer. Den bliver slettet, når ordren er færdig, eller når du lukker browseren.
         </li>
         <li>

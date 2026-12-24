@@ -11,4 +11,6 @@ export const K_DK = {
   krav: "FyndplatsDkKrav",
   /** Kundernas ångeranmälningar. */
   fortrydelser: "FyndplatsDkAnger",
+  /** Kunder som väntar på en utsåld vara. Raden tas bort när mejlet är skickat. */
+  ventende: "FyndplatsDkVentende",
 } as const;

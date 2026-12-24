@@ -49,6 +49,17 @@
 .dk-lignende{padding-bottom:56px}
 .dk-soeg{padding-top:36px}
 .dk-katliste{padding:24px 0 8px}
+.dk-besked{margin:12px 0 0;padding:16px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface-1)}
+.dk-besked label{display:block;margin-bottom:8px;font-weight:700}
+.dk-besked-rad{display:flex;flex-wrap:wrap;gap:8px}
+.dk-besked-rad input{flex:1 1 200px;min-width:0;min-height:48px;padding:0 14px;border:1px solid #8d8176;border-radius:var(--r-md);background:#fff;font-size:16px}
+.dk-besked-info{margin:8px 0 0;font-size:var(--text-sm);color:var(--soft)}
+.dk-kort{position:relative;min-width:0;display:flex}
+.dk-kort>.prod{flex:1;min-width:0}
+.dk-hjerte{position:absolute;top:8px;right:8px;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);cursor:pointer}
+.dk-hjerte::after{content:"";position:absolute;inset:-4px}
+.dk-hjerte[aria-pressed="true"]{color:var(--brand)}
+.dk-hjerte-stor{position:static;width:auto;min-height:48px;padding:0 18px;border:1px solid var(--line);border-radius:var(--r-pill);font:inherit;font-weight:600}
 .dk-prislinks{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:28px 0 0;font-size:var(--text-sm)}
 .dk-prislinks span{font-weight:700}
 .dk-prislinks a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-weight:600}
