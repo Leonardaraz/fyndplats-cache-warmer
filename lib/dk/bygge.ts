@@ -9,7 +9,9 @@ import type { NextConfig } from "next";
 export function danskBygge(bas: NextConfig, losen = process.env.BUTIK_LOSEN ?? ""): NextConfig {
   return {
     experimental: bas.experimental,
-    images: bas.images,
+    // Bredderna står i varje bilds srcset. Halva listan räcker för kort, varusida och
+    // skärmar med dubbel täthet, och kategorisidan blir hälften så tung.
+    images: { ...bas.images, imageSizes: [64, 128, 265, 384, 530], deviceSizes: [640, 828, 1200, 1920] },
     headers: bas.headers,
     // Med ett lösenord kommer inloggningen med i bygget (proxy.las.ts).
     pageExtensions: ["dk.tsx", "dk.ts", ...(losen ? ["las.ts"] : [])],

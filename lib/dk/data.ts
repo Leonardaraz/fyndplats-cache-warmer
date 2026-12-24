@@ -26,6 +26,10 @@ const LISTFALT = ["_id", "namn", "adress", "svenskAdress", "aktiv", "kategori", 
  *  sparat svar är 2 MB, och en ändrad vara ska inte göra hela listan gammal. */
 const DELAR = [..."0123456789abcdef"];
 const SEKUNDER = 600;
+/** Listorna läses om mer sällan än varans egen sida: raderna byggs om i motorn en gång i
+ *  timmen, och korgen och kassan läser ändå priset och lagret på nytt. */
+const SEKUNDER_VAROR = 3600;
+const SEKUNDER_PRISER = 1200;
 const MINNE_MS = 300_000;
 
 interface Fil {
@@ -41,12 +45,12 @@ const lokalFil = process.env.VERCEL ? undefined : process.env.DK_DATA;
 const lasFil = async (): Promise<Fil> => JSON.parse(await readFile(lokalFil!, "utf8")) as Fil;
 
 const sparad = <T,>(namn: string, las: () => Promise<T>, sekunder = SEKUNDER) => unstable_cache(las, ["dk", namn], { revalidate: sekunder, tags: ["dk", `dk-${namn}`] });
-const iDelar = (namn: string, samling: string, falt?: string[]) => {
-  const delar = DELAR.map((d) => sparad(`${namn}-${d}`, () => allaRader(samling, { filter: { _id: { $startsWith: d } }, falt })));
+const iDelar = (namn: string, samling: string, falt: string[], sekunder: number) => {
+  const delar = DELAR.map((d) => sparad(`${namn}-${d}`, () => allaRader(samling, { filter: { _id: { $startsWith: d } }, falt }), sekunder));
   return async () => (await Promise.all(delar.map((las) => las()))).flat();
 };
-const lasVaror = iDelar("varor", K_DK.varor, LISTFALT);
-const lasPriser = iDelar("priser", K_DK.priser, ["_id", "varianter", "pris", "saljbar", "skal"]);
+const lasVaror = iDelar("varor", K_DK.varor, LISTFALT, SEKUNDER_VAROR);
+const lasPriser = iDelar("priser", K_DK.priser, ["_id", "varianter", "pris", "saljbar", "skal"], SEKUNDER_PRISER);
 const lasBetyg = sparad("betyg", hentBetyg, 86_400);
 const lasKategorier = sparad("kategorier", () => allaRader(K_DK.kategorier));
 const lasInstallningar = sparad("installningar", () => hamta(K_DK.installningar, "default"), 60);
