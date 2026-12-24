@@ -217,6 +217,7 @@ underrubrik.
   - B2B-kontot är en rabatt på varan och ett straff på frakten (mätt 2026-08-27)
   - Fler länder: feeden har frakten till 40 (2026-10-21)
   - Danskt sortiment och pris per sida (2026-10-22)
+  - Pris och lager för landets butik: `land-pris` (2026-12-24)
   - Vad som INTE är fixat
   - ☠️ Och AE-radernas kostnad FRYSER vid importen (2026-09-06)
 - `15-prishojning-ae.md`: Prishöjning på AE-halvan (`lib/pricing/ae-prishojning.ts`)

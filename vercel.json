@@ -50,6 +50,10 @@
       "schedule": "13 9,15,21 * * *"
     },
     {
+      "path": "/api/cron/land-pris?dryRun=false",
+      "schedule": "35 */3 * * *"
+    },
+    {
       "path": "/api/cron/aosom-import?dryRun=false&limit=60&skipFreightHeavy=1",
       "schedule": "40 4 * * *"
     },

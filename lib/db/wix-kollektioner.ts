@@ -64,6 +64,15 @@ export const PRIS_KOL = {
   forlopp: "FyndplatsPrisforlopp",
 } as const;
 
+/**
+ * Varor, priser och lager för ett annat land (lib/aosom/landspris.ts, 2026-12-24).
+ * `varor` och kategorierna fylls på för hand, och motorn läser bara varornas id.
+ * `priser` skriver motorn: en rad per vara, med varans Wix-id som id.
+ */
+export const LANDSKOL = {
+  DK: { varor: "FyndplatsDkVaror", priser: "FyndplatsDkPriser" },
+} as const;
+
 export const KOLLEKTIONER: KollektionSpec[] = [
   { id: col("WIX_DATA_COL_MAPPINGS", "FyndplatsMappings"), index: [] },
   {
@@ -134,4 +143,6 @@ export const KOLLEKTIONER: KollektionSpec[] = [
   { id: VEVOR_KOL.lasare, index: [] },
   { id: VEVOR_KOL.gpsr, index: [] },
   { id: PRIS_KOL.forlopp, index: [] },
+  { id: LANDSKOL.DK.varor, index: [] },
+  { id: LANDSKOL.DK.priser, index: [] },
 ];

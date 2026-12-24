@@ -59,6 +59,13 @@ export interface AppConfig {
    * eftersom raden bär hemliga nycklar som aldrig ska läsas ut.
    */
   auktionTrettioDagar?: string;
+  /**
+   * Prisets multiplikator i Danmark, som text ("1,5"), lib/aosom/landspris.ts.
+   *
+   * ☠️ TALET STÅR BARA HÄR, som rabatten ovan: aldrig i kod, tester, loggar eller ett
+   * svar. Saknas det skrivs inga priser för landet.
+   */
+  danskMultiplikator?: string;
 }
 
 function headers(): Record<string, string> {
@@ -86,6 +93,11 @@ function clean(v: unknown): string | undefined {
  * "ingen adress konfigurerad" hade felsökningen börjat på fel ställe.
  */
 export async function getAppConfig(): Promise<AppConfig> {
+  return kandaNycklar(await lasRaden());
+}
+
+/** Hela raden som den ligger i Wix, också nycklar koden inte känner till. */
+async function lasRaden(): Promise<Record<string, unknown>> {
   const url = `${WIX_BASE}/data/v2/items/${encodeURIComponent(CONFIG_ID)}`
     + `?dataCollectionId=${encodeURIComponent(COLLECTION_ID)}`;
   const res = await fetch(url, { method: "GET", headers: headers() });
@@ -101,7 +113,10 @@ export async function getAppConfig(): Promise<AppConfig> {
   }
 
   const body = (await res.json()) as { dataItem?: { data?: Record<string, unknown> } };
-  const data = body.dataItem?.data ?? {};
+  return body.dataItem?.data ?? {};
+}
+
+function kandaNycklar(data: Record<string, unknown>): AppConfig {
   return {
     aosomFeedUrl: clean(data.aosomFeedUrl),
     fakturaBetalaTill: clean(data.fakturaBetalaTill),
@@ -109,6 +124,7 @@ export async function getAppConfig(): Promise<AppConfig> {
     fakturaDagar: clean(data.fakturaDagar),
     vevorProRabatt: clean(data.vevorProRabatt),
     auktionTrettioDagar: clean(data.auktionTrettioDagar),
+    danskMultiplikator: clean(data.danskMultiplikator),
   };
 }
 
@@ -117,13 +133,17 @@ export async function getAppConfig(): Promise<AppConfig> {
  * som inte ändras — `save` byter ut `data` i sin helhet, så en partiell
  * skrivning hade raderat resten (samma fälla som CLAUDE.md noterar för
  * wix-data-PATCH).
+ *
+ * ☠️ Också en nyckel som koden inte känner till skickas tillbaka. Flera versioner av
+ * motorn kan köra samtidigt (en förhandsvisning och produktionen), och den äldre får
+ * inte radera det en nyare har lagt dit.
  */
 export async function saveAppConfig(patch: Partial<AppConfig>): Promise<AppConfig> {
-  const current = await getAppConfig();
-  const merged: AppConfig = { ...current };
+  const raden = await lasRaden();
+  const merged: Record<string, unknown> = Object.fromEntries(Object.entries(raden).filter(([k]) => !k.startsWith("_")));
   for (const [k, v] of Object.entries(patch)) {
     const s = clean(v);
-    if (s) (merged as Record<string, unknown>)[k] = s;
+    if (s) merged[k] = s;
   }
 
   const res = await fetch(`${WIX_BASE}/data/v2/items/save`, {
@@ -142,5 +162,5 @@ export async function saveAppConfig(patch: Partial<AppConfig>): Promise<AppConfi
     const text = await res.text();
     throw new Error(`saveAppConfig (${res.status}): ${text.slice(0, 300)}`);
   }
-  return merged;
+  return kandaNycklar(merged);
 }

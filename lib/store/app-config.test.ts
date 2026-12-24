@@ -119,3 +119,20 @@ describe("saveAppConfig", () => {
       .rejects.toThrow(/saveAppConfig \(403\)/);
   });
 });
+
+describe("saveAppConfig tappar aldrig ett värde", () => {
+  it("☠️ en nyckel koden inte känner till följer med tillbaka", async () => {
+    // `save` byter ut hela raden. Raden bär hemliga nycklar, och en äldre version
+    // av koden får inte radera det en nyare har lagt dit.
+    const anrop = stubba(() => ok({ _id: "default", _owner: "x", aosomFeedUrl: "https://x.test/f.csv", nyttFalt: "kvar" }));
+    await saveAppConfig({ fakturaDagar: "20" });
+    const skickat = JSON.parse(String(anrop.at(-1)?.init?.body)).dataItem.data;
+    expect(skickat).toMatchObject({ aosomFeedUrl: "https://x.test/f.csv", nyttFalt: "kvar", fakturaDagar: "20", _id: "default" });
+    expect(skickat).not.toHaveProperty("_owner");
+  });
+
+  it("landets multiplikator läses som text", async () => {
+    stubba(() => ok({ danskMultiplikator: " 1,5 " }));
+    expect((await getAppConfig()).danskMultiplikator).toBe("1,5");
+  });
+});
