@@ -151,6 +151,9 @@ test("☠️ /alla-produkter och /rea: luftigt rutnät, och bilden ritas ändå 
   assert.deepEqual(egna, [
     ".prodgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 20px}",
     ".alla-prod .prodgrid{gap:38px 28px}",
+    // Kategorisidan på dator: tre kort i tre av de fyra kolumnerna, bredvid
+    // filtren. lib/kategori-dator.test.ts räknar ut att kortet är lika brett.
+    ".kat-lista .prodgrid.listgrid{grid-template-columns:repeat(3,minmax(0,1fr))}",
   ]);
   // Kortet har en enda sizes-sträng: den luftiga sidan ber om samma fil som alla andra.
   assert.equal(kortSizes.length, 1);
