@@ -23,8 +23,8 @@ test("vad varje läge tillåter", () => {
 });
 
 test("leveranstid, returdagar och datumtext kan ändras utan ett bygge", () => {
-  assert.deepEqual(tolkaInstallningar({ lage: "oppen", leveranstid: " 4–7 hverdage ", returdage: 14, oppnar: "1. juni" }, true), {
-    lage: "oppen", leveranstid: "4–7 hverdage", returdage: 14, oppnar: "1. juni", startsida: [],
+  assert.deepEqual(tolkaInstallningar({ lage: "oppen", leveranstid: " 4–7 hverdage ", returdage: 14, oppnar: "1. juni", aabnet: "2027-03-15" }, true), {
+    lage: "oppen", leveranstid: "4–7 hverdage", returdage: 14, oppnar: "1. juni", aabnet: "2027-03-15", startsida: [],
   });
   // Lagen ger minst 14 dagar, och ett orimligt tal är ett skrivfel.
   for (const v of [3, 0, -1, 1000, "x", null]) assert.equal(tolkaInstallningar({ returdage: v }).returdage, STANDARD.returdage);

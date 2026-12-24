@@ -12,7 +12,7 @@ import { unstable_cache } from "next/cache";
 import { allaRader, fraga, hamta, type Rad } from "../wix-lager";
 import { tillIndlaeg, type Indlaeg } from "./blog";
 import { tillOmtaler, tillSum, type Omtale } from "./omtaler";
-import { byggKatalog, raknaKurv, type Katalog, type Raknad, type Vararad } from "./katalog";
+import { byggKatalog, medFoerpris, raknaKurv, type Katalog, type Raknad, type Vararad } from "./katalog";
 import { tolkaInstallningar, type Installningar } from "./lage";
 import { tillKategori, tillPris, tillVara } from "./rader";
 import { K_DK } from "./samlingar";
@@ -52,12 +52,13 @@ const lasInstallningar = sparad("installningar", () => hamta(K_DK.installningar,
 export type Butik = Katalog & { index: Sokindex };
 
 async function lasButiken(): Promise<Butik> {
+  const { aabnet } = await hamtaInstallningar();
   const [varor, priser, kategorier, omtaler] = lokalFil
     ? await lasFil().then((f) => [f.varor ?? [], f.priser ?? [], f.kategorier ?? [], f.omtaler ?? []] as const)
     : await Promise.all([lasVaror(), lasPriser(), lasKategorier(), lasOmtalesum()]);
   const katalog = byggKatalog(
     varor.flatMap((r) => tillVara(r) ?? []),
-    new Map(priser.map((r) => [String(r._id), tillPris(r)] as const)),
+    new Map(priser.map((r) => [String(r._id), medFoerpris(tillPris(r), Date.now(), aabnet)] as const)),
     kategorier.flatMap((r) => tillKategori(r) ?? []),
   );
   for (const r of omtaler) {
@@ -143,9 +144,9 @@ export async function farskRakning(begaran: unknown, procent = 0): Promise<Rakna
   if (ids.length === 0) return raknaKurv(begaran, { varor: new Map(), priser: new Map() });
   if (lokalFil) return raknaKurv(begaran, { varor: await hamtaHelaVaror(), priser: (await hamtaKatalog()).priser }, procent);
   const q = { filter: { _id: { $in: ids } }, limit: 100 };
-  const [varor, priser] = await Promise.all([fraga(K_DK.varor, q), fraga(K_DK.priser, q)]);
+  const [varor, priser, { aabnet }] = await Promise.all([fraga(K_DK.varor, q), fraga(K_DK.priser, q), farskaInstallningar()]);
   return raknaKurv(begaran, {
     varor: new Map(varor.flatMap((r) => tillVara(r) ?? []).filter((v) => v.aktiv).map((v) => [v._id, v] as const)),
-    priser: new Map(priser.map((r) => [String(r._id), tillPris(r)] as const)),
+    priser: new Map(priser.map((r) => [String(r._id), medFoerpris(tillPris(r), Date.now(), aabnet)] as const)),
   }, procent);
 }

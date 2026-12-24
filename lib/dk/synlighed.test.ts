@@ -59,7 +59,7 @@ test("jämförelsesajterna får bara varor i lager", () => {
 });
 
 test("llms.txt berättar vad butiken är, på danska", () => {
-  const t = llmsTxt(k, { lage: "oppen", leveranstid: "3–6 hverdage", returdage: 30, oppnar: "", startsida: [] });
+  const t = llmsTxt(k, { lage: "oppen", leveranstid: "3–6 hverdage", returdage: 30, oppnar: "", aabnet: null, startsida: [] });
   assert.match(t, /^# Fyndplats\n/);
   assert.ok(t.includes("[Borde](https://www.fyndplats.dk/kategori/borde)"));
   assert.equal(/[äö]/.test(t), false);

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { bildAdress } from "../../lib/dk/billede";
 import type { Kort } from "../../lib/dk/katalog";
 import { kr } from "../../lib/dk/pris";
+import { Foerpris } from "./foerpris";
 import { snitTekst } from "../../lib/dk/omtaler";
 import { Stjerner } from "./stjerner";
 import { Hjerte } from "./favoritter";
@@ -41,6 +42,7 @@ export function Varekort({ k, forst = false }: { k: Kort; forst?: boolean }) {
             <span className="pprice-now">
               {k.fran ? "Fra " : ""}
               {kr(k.pris)}
+              {k.foer && <Foerpris foer={k.foer} kort />}
             </span>
           </span>
         </div>

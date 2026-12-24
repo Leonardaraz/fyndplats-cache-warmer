@@ -22,11 +22,13 @@ export interface Installningar {
   returdage: number;
   /** Datumet i texten "Åbner …" i läget visning. */
   oppnar: string;
+  /** Dagen butiken öppnade, "ÅÅÅÅ-MM-DD". Utan den visas inget tidigare pris. */
+  aabnet: string | null;
   /** Varorna i startsidans topp, som adresser. Tom lista: en vara ur varje avdelning. */
   startsida: string[];
 }
 
-export const STANDARD: Installningar = { lage: "stangd", leveranstid: "3–6 hverdage", returdage: 30, oppnar: "snart", startsida: [] };
+export const STANDARD: Installningar = { lage: "stangd", leveranstid: "3–6 hverdage", returdage: 30, oppnar: "snart", aabnet: null, startsida: [] };
 
 const text = (v: unknown, reserv: string) => (typeof v === "string" && v.trim() ? v.trim().slice(0, 80) : reserv);
 
@@ -43,6 +45,7 @@ export function tolkaInstallningar(rad: Record<string, unknown> | null | undefin
     leveranstid: text(rad?.leveranstid, STANDARD.leveranstid),
     returdage: Number.isInteger(dagar) && dagar >= 14 && dagar <= 365 ? dagar : STANDARD.returdage,
     oppnar: text(rad?.oppnar, STANDARD.oppnar),
+    aabnet: typeof rad?.aabnet === "string" && /^\d{4}-\d{2}-\d{2}$/.test(rad.aabnet) ? rad.aabnet : null,
     startsida: adresser(rad?.startsida),
   };
 }

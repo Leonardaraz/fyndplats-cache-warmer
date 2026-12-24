@@ -4,6 +4,7 @@
 // i får aldrig fälla en sida: den blir ingen vara, och resten av butiken är hel.
 
 import type { Bild, Kategorirad, Prisrad, Val, Vararad, Variant, Varutext } from "./katalog.ts";
+import type { Prispunkt } from "./tilbud.ts";
 
 type Rad = Record<string, unknown>;
 
@@ -82,6 +83,12 @@ export function tillVara(r: Rad | null | undefined): Vararad | null {
   };
 }
 
+/** Prisminderne: [dag, pris], de ældste først. */
+const punkter = (v: unknown): { hist?: Prispunkt[] } => {
+  const h = lista(v).filter((x): x is Prispunkt => Array.isArray(x) && /^\d{4}-\d{2}-\d{2}$/.test(String(x[0])) && typeof x[1] === "number" && x[1] > 0);
+  return h.length ? { hist: h } : {};
+};
+
 export function tillPris(r: Rad | null | undefined): Prisrad {
   const x = rad(r);
   const pris = (v: unknown) => (typeof v === "number" && Number.isFinite(v) && v > 0 ? { pris: v } : {});
@@ -91,7 +98,7 @@ export function tillPris(r: Rad | null | undefined): Prisrad {
     skal: texter(x.skal),
     varianter: lista(x.varianter).map((v) => {
       const y = rad(v);
-      return { ...(text(y.variant) ? { variant: text(y.variant) } : {}), ...pris(y.pris), lager: Math.max(0, Math.trunc(Number(y.lager) || 0)), ...(typeof y.golv === "number" && y.golv > 0 ? { golv: y.golv } : {}) };
+      return { ...(text(y.variant) ? { variant: text(y.variant) } : {}), ...pris(y.pris), lager: Math.max(0, Math.trunc(Number(y.lager) || 0)), ...(typeof y.golv === "number" && y.golv > 0 ? { golv: y.golv } : {}), ...punkter(y.hist) };
     }),
   };
 }

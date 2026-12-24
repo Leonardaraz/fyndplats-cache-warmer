@@ -8,6 +8,7 @@
 // belopp i begäran läses aldrig.
 
 import { medlemspris } from "./medlemspris.ts";
+import { foerpris, type Prispunkt } from "./tilbud.ts";
 import { oreAv } from "./pris.ts";
 import { erStor } from "./returfragt.ts";
 
@@ -59,7 +60,7 @@ export interface Vararad {
 }
 export interface Prisrad {
   /** ☠️ `golv` er, hvad varen koster os, og må aldrig nå browseren. */
-  varianter: { variant?: string; pris?: number; lager: number; golv?: number }[];
+  varianter: { variant?: string; pris?: number; lager: number; golv?: number; hist?: Prispunkt[]; foer?: number }[];
   pris?: number;
   saljbar: boolean;
   skal: string[];
@@ -97,6 +98,8 @@ export interface Kort {
   pris: number;
   /** Har de köpbara varianterna olika pris? Då står det "Fra". */
   fran: boolean;
+  /** Laveste pris de 30 dage før nedsættelsen, når varen er på tilbud. */
+  foer?: number;
   iLager: boolean;
   /** Antal kvar när det är få, för "Kun N tilbage". */
   kvar?: number;
@@ -127,20 +130,35 @@ const prisvariant = (p: Prisrad | undefined, variantId: string | null) => p?.var
 
 /** Medlemmets pris på varianten, eller null når rabatten ikke giver noget. */
 export function variantMedlemspris(p: Prisrad | undefined, variantId: string | null, procent: number): number | null {
-  return medlemspris(variantPris(p, variantId).pris, prisvariant(p, variantId)?.golv, procent);
+  // Rabatten gælder ikke tilbud.
+  const { pris, foer } = variantPris(p, variantId);
+  return foer ? null : medlemspris(pris, prisvariant(p, variantId)?.golv, procent);
 }
 
-export function variantPris(p: Prisrad | undefined, variantId: string | null): { pris: number | null; lager: number } {
+/** Prisminderne bliver til den førpris, der må vises i dag, og går ikke videre. */
+export function medFoerpris(p: Prisrad, nuMs: number, aabnet: string | null): Prisrad {
+  return {
+    ...p,
+    varianter: p.varianter.map(({ hist, ...v }) => {
+      const foer = foerpris(hist, nuMs, aabnet);
+      return foer ? { ...v, foer } : v;
+    }),
+  };
+}
+
+export function variantPris(p: Prisrad | undefined, variantId: string | null): { pris: number | null; lager: number; foer?: number } {
   const v = prisvariant(p, variantId);
   if (!v || typeof v.pris !== "number") return { pris: null, lager: 0 };
-  return { pris: v.pris, lager: Math.max(0, Math.trunc(v.lager)) };
+  return { pris: v.pris, lager: Math.max(0, Math.trunc(v.lager)), ...(v.foer ? { foer: v.foer } : {}) };
 }
 
 function kortAv(v: Vararad, p: Prisrad | undefined): Kort | null {
-  const alla = v.varianter.map((x) => variantPris(p, x.id)).filter((x): x is { pris: number; lager: number } => x.pris !== null);
+  const alla = v.varianter.map((x) => variantPris(p, x.id)).filter((x): x is { pris: number; lager: number; foer?: number } => x.pris !== null);
   if (alla.length === 0) return null;
   const kopbara = alla.filter((x) => x.lager > 0);
-  const priser = (kopbara.length ? kopbara : alla).map((x) => x.pris);
+  const visade = kopbara.length ? kopbara : alla;
+  const priser = visade.map((x) => x.pris);
+  const billigst = visade.reduce((a, b) => (b.pris < a.pris ? b : a));
   const lager = kopbara.reduce((s, x) => s + x.lager, 0);
   return {
     id: v._id,
@@ -151,6 +169,7 @@ function kortAv(v: Vararad, p: Prisrad | undefined): Kort | null {
     ...(v.bilder[1] ? { bild2: v.bilder[1] } : {}),
     pris: Math.min(...priser),
     fran: new Set(priser).size > 1,
+    ...(billigst.foer ? { foer: billigst.foer } : {}),
     iLager: kopbara.length > 0,
     ...(lager > 0 && lager <= FA_KVAR ? { kvar: lager } : {}),
     ...(v.farver?.length ? { farver: v.farver } : {}),

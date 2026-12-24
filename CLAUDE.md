@@ -10561,6 +10561,11 @@ det svenska bygget. Allt nytt är alltså stängt tills någon lägger dit en fi
     aldrig webbläsaren: det säger vad varan kostar oss. Nivån räknas ur orderraderna vid
     varje besök (`lib/dk/niveau.ts`), och korgen och kassan räknar priset på servern.
     Varusidan är densamma för alla och hämtar medlemspriset efteråt.
+12. ☠️ **Ett tidigare pris visas bara när dansk lag tillåter det** (`lib/dk/tilbud.ts`):
+    det lägsta under de 30 dagarna före sänkningen, i högst tio dagar, och aldrig förrän
+    butiken har varit öppen i 30 dagar. Öppningsdagen är `aabnet` i inställningsraden.
+    Utan den visas inget tidigare pris alls. Vi skriver aldrig ut ett slutdatum: priset
+    följer leverantören och kan bli kvar. Medlemsrabatten läggs inte på ett sänkt pris.
 
 Språket vaktas av `lib/dk/sprog.test.ts`: varje text i koden som en kund kan se
 läses, och en svensk bokstav eller ett vanligt svenskt ord fäller provet. Loggar,

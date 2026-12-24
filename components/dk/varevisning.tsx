@@ -13,6 +13,7 @@ import { billederFor, findVariant, startVariant, vaerdiStatus } from "../../lib/
 import { Stjerner } from "./stjerner";
 import { Betalingsmaerker } from "./betalingsmaerker";
 import { Hjerte } from "./favoritter";
+import { Foerpris } from "./foerpris";
 import { GivBesked } from "./giv-besked";
 import { useKurv } from "./kurv";
 import { RetligGaranti } from "./retlig-garanti";
@@ -24,7 +25,7 @@ export interface Visningsvare {
   varianter: Variant[];
   bilder: Bild[];
   /** Pris och lager per variant, i varianternas ordning. */
-  priser: { pris: number | null; lager: number }[];
+  priser: { pris: number | null; lager: number; foer?: number }[];
 }
 interface Props {
   vare: Visningsvare;
@@ -143,7 +144,7 @@ export function Varevisning({ vare, omt, noegle, kop, oppnar, leveranstid, retur
 
   const nr = vare.varianter.findIndex((v) => v.id === variant.id);
   const minPris = medlem.priser[variant.id ?? ""];
-  const { pris, lager: paaLager } = vare.priser[nr] ?? { pris: null, lager: 0 };
+  const { pris, lager: paaLager, foer } = vare.priser[nr] ?? { pris: null, lager: 0, foer: undefined };
   const hogst = Math.min(paaLager, HOGST_PER_RAD);
   const koebbar = kop && pris !== null && hogst > 0;
   const synlige = billederFor(vare.bilder.length, vare.val, variant.val);
@@ -165,6 +166,7 @@ export function Varevisning({ vare, omt, noegle, kop, oppnar, leveranstid, retur
             {kr(pris)} <small className="dk-moms">inkl. moms og levering</small>
           </p>
         )}
+        {foer && <Foerpris foer={foer} />}
         {pris !== null && minPris !== undefined && (
           <p className="dk-medlemspris">
             Din medlemspris: <strong>{kr(minPris)}</strong> <span>Niveau {medlem.niveau}</span>

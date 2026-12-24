@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { byggKatalog, raknaKurv, startsidansVaror, variantPris, visasForGoogle, type Kategorirad, type Prisrad, type Vararad } from "./katalog.ts";
+import { byggKatalog, medFoerpris, raknaKurv, startsidansVaror, variantPris, visasForGoogle, type Kategorirad, type Prisrad, type Vararad } from "./katalog.ts";
 
 const vara = (id: string, over: Partial<Vararad> = {}): Vararad => ({
   _id: id, namn: `Vare ${id}`, adress: `vare-${id}`, svenskAdress: `vara-${id}`, aktiv: true, kategori: "borde", ordning: 1,
@@ -153,4 +153,18 @@ test("☠️ gulvet kommer aldrig med ud: det viser, hvad varen koster os", () =
   const p = pris({ varianter: [{ pris: 1000, lager: 9, golv: 700 }] });
   const k = katalog([vara("a")], { a: p });
   assert.ok(!/golv|700/.test(JSON.stringify([variantPris(p, "a-1"), k.kort.get("a"), raknaKurv([{ v: "a", t: "a-1", n: 1 }], k, 5)])));
+});
+
+test("et tilbud viser førprisen på kortet og varen, og medlemsrabatten lægges ikke oveni", () => {
+  const p = medFoerpris(pris({ varianter: [{ pris: 1000, lager: 9, golv: 700, hist: [["2027-03-01", 1200], ["2027-04-20", 1000]] }] }), Date.parse("2027-04-21T10:00:00Z"), "2027-03-15");
+  const k = katalog([vara("a")], { a: p });
+  assert.deepEqual(variantPris(p, "a-1"), { pris: 1000, lager: 9, foer: 1200 });
+  assert.equal(k.kort.get("a")?.foer, 1200);
+  assert.equal(raknaKurv([{ v: "a", t: "a-1", n: 1 }], k, 5).rader[0].prisOre, 100_000);
+  assert.ok(!JSON.stringify(p).includes("hist"));
+});
+
+test("har varianterna forskellige priser, står førprisen kun ved den billigste", () => {
+  const k = katalog([medFarg("a")], { a: pris({ varianter: [{ variant: "v1", pris: 1000, lager: 3 }, { variant: "v2", pris: 1500, lager: 3, foer: 1900 }] }) });
+  assert.equal(k.kort.get("a")?.foer, undefined);
 });

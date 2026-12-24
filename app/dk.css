@@ -153,3 +153,7 @@ body:has([data-kassa-sida])>:is(.promo,header,footer){display:none}
 .dk-medlemspris{margin:6px 0 0;padding:10px 14px;border-radius:var(--r-md);background:#eaf5ee;color:#14532d}
 .dk-medlemspris span{margin-left:6px;font-size:var(--text-sm)}
 .dk-medlemsmaerke{display:block;color:#14532d;font-size:var(--text-sm)}
+
+/* Tilbud */
+.dk-foer{margin-left:8px;color:var(--soft);font-size:var(--text-sm);font-weight:400}
+.dk-foerlinje{margin:4px 0 0;color:var(--soft);font-size:var(--text-sm)}
