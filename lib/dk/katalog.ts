@@ -100,6 +100,8 @@ export interface Kort {
   kvar?: number;
   farver?: string[];
   mat?: string[];
+  /** Köparnas snittbetyg och antalet omdömen. */
+  omt?: { antal: number; snit: number };
 }
 export type Avdelning = Kategorirad & { kategorier: Kategorirad[] };
 

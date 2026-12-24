@@ -11,6 +11,7 @@ import { readFile } from "node:fs/promises";
 import { unstable_cache } from "next/cache";
 import { allaRader, fraga, hamta, type Rad } from "../wix-lager";
 import { tillIndlaeg, type Indlaeg } from "./blog";
+import { tillOmtaler, tillSum, type Omtale } from "./omtaler";
 import { byggKatalog, raknaKurv, type Katalog, type Raknad, type Vararad } from "./katalog";
 import { tolkaInstallningar, type Installningar } from "./lage";
 import { tillKategori, tillPris, tillVara } from "./rader";
@@ -31,6 +32,7 @@ interface Fil {
   priser?: Rad[];
   kategorier?: Rad[];
   blog?: Rad[];
+  omtaler?: Rad[];
   installningar?: Rad;
 }
 const lokalFil = process.env.VERCEL ? undefined : process.env.DK_DATA;
@@ -43,20 +45,26 @@ const iDelar = (namn: string, samling: string, falt?: string[]) => {
 };
 const lasVaror = iDelar("varor", K_DK.varor, LISTFALT);
 const lasPriser = iDelar("priser", K_DK.priser, ["_id", "varianter", "pris", "saljbar", "skal"]);
+const lasOmtalesum = sparad("omtalesum", () => allaRader(K_DK.omtaler, { falt: ["_id", "antal", "snit"] }));
 const lasKategorier = sparad("kategorier", () => allaRader(K_DK.kategorier));
 const lasInstallningar = sparad("installningar", () => hamta(K_DK.installningar, "default"), 60);
 
 export type Butik = Katalog & { index: Sokindex };
 
 async function lasButiken(): Promise<Butik> {
-  const [varor, priser, kategorier] = lokalFil
-    ? await lasFil().then((f) => [f.varor ?? [], f.priser ?? [], f.kategorier ?? []] as const)
-    : await Promise.all([lasVaror(), lasPriser(), lasKategorier()]);
+  const [varor, priser, kategorier, omtaler] = lokalFil
+    ? await lasFil().then((f) => [f.varor ?? [], f.priser ?? [], f.kategorier ?? [], f.omtaler ?? []] as const)
+    : await Promise.all([lasVaror(), lasPriser(), lasKategorier(), lasOmtalesum()]);
   const katalog = byggKatalog(
     varor.flatMap((r) => tillVara(r) ?? []),
     new Map(priser.map((r) => [String(r._id), tillPris(r)] as const)),
     kategorier.flatMap((r) => tillKategori(r) ?? []),
   );
+  for (const r of omtaler) {
+    const kort = katalog.kort.get(String(r._id));
+    const omt = tillSum(r);
+    if (kort && omt) kort.omt = omt;
+  }
   const index = byggSokindex(
     [...katalog.kort.values()].map((k) => {
       const v = katalog.varor.get(k.id)!;
@@ -105,6 +113,10 @@ export async function hamtaBlog(): Promise<Indlaeg[]> {
 export async function hamtaIndlaeg(slug: string): Promise<Indlaeg | null> {
   if (!(await hamtaBlog()).some((p) => p.slug === slug)) return null;
   return tillIndlaeg(lokalFil ? (await lasFil()).blog?.find((r) => r._id === slug) : await unstable_cache(() => hamta(K_DK.blog, slug), ["dk", "blog", slug], { revalidate: SEKUNDER, tags: ["dk", "dk-blog"] })());
+}
+
+export async function hamtaOmtaler(id: string): Promise<Omtale[]> {
+  return tillOmtaler(lokalFil ? (await lasFil()).omtaler?.find((r) => r._id === id) : await unstable_cache(() => hamta(K_DK.omtaler, id), ["dk", "omtaler", id], { revalidate: 86_400, tags: ["dk", "dk-omtaler"] })());
 }
 
 export async function hamtaInstallningar(): Promise<Installningar> {

@@ -3,6 +3,8 @@ import Link from "next/link";
 import { bildAdress } from "../../lib/dk/billede";
 import type { Kort } from "../../lib/dk/katalog";
 import { kr } from "../../lib/dk/pris";
+import { snitTekst } from "../../lib/dk/omtaler";
+import { Stjerner } from "./stjerner";
 import { Hjerte } from "./favoritter";
 
 /** Så bred är bilden: fyra kort på dator, tre på surfplatta, två på mobil. */
@@ -20,6 +22,20 @@ export function Varekort({ k, forst = false }: { k: Kort; forst?: boolean }) {
       </div>
       <div className="pbody">
         <div className="pname">{k.namn}</div>
+        {k.omt && (
+          <div className="prating">
+            <span className="sr-only">
+              {snitTekst(k.omt.snit)} af 5 stjerner, {k.omt.antal} {k.omt.antal === 1 ? "omtale" : "omtaler"}
+            </span>
+            <Stjerner snit={k.omt.snit} klasse="prating-stars" />
+            <span className="prating-val" aria-hidden="true">
+              {snitTekst(k.omt.snit)}
+            </span>
+            <span className="prating-count" aria-hidden="true">
+              ({k.omt.antal})
+            </span>
+          </div>
+        )}
         <div className="prow">
           <span className="pprice">
             <span className="pprice-now">

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Broedkrummer, Schema } from "../../../../components/dk/broedkrummer";
+import { Omtaler } from "../../../../components/dk/omtaler";
 import { Varekort } from "../../../../components/dk/varekort";
 import { Varevisning } from "../../../../components/dk/varevisning";
-import { hamtaInstallningar, hamtaKatalog, hamtaVara } from "../../../../lib/dk/data";
+import { hamtaInstallningar, hamtaKatalog, hamtaOmtaler, hamtaVara } from "../../../../lib/dk/data";
 import { variantPris } from "../../../../lib/dk/katalog";
 import { tillatelser } from "../../../../lib/dk/lage";
 import { returOpsummering } from "../../../../lib/dk/retur";
@@ -35,7 +36,7 @@ export default async function Vareside({ params }: Props) {
   if (!x) notFound();
   const { butik, inst, vare, pris } = x;
   const tekst = vare.text;
-  const producent = await hamtaProducent(vare._id);
+  const [producent, omtaler] = await Promise.all([hamtaProducent(vare._id), hamtaOmtaler(vare._id)]);
   const kategori = butik.kategorier.get(vare.kategori);
   const afdeling = kategori?.avdelning ? butik.kategorier.get(kategori.avdelning) : undefined;
   const { kop } = tillatelser(inst.lage);
@@ -51,6 +52,7 @@ export default async function Vareside({ params }: Props) {
       <Schema data={vareSchema(vare, pris, inst)} />
       <Varevisning
         vare={{ id: vare._id, navn: vare.namn, val: vare.val, varianter: vare.varianter, bilder: vare.bilder, priser: vare.varianter.map((v) => variantPris(pris, v.id)) }}
+        omt={x.kort?.omt}
         noegle={tekst.punkter.slice(0, 4)}
         kop={kop}
         oppnar={inst.oppnar}
@@ -157,6 +159,7 @@ export default async function Vareside({ params }: Props) {
         </section>
         {tekst.fragor.length > 0 && <Schema data={sporgsmaalSchema(tekst.fragor)} />}
       </div>
+      {omtaler.length > 0 && <Omtaler omtaler={omtaler} snit={omtaler.reduce((a, o) => a + o.stjerner, 0) / omtaler.length} />}
       {lignende.length > 0 && (
         <section className="pdp-section dk-lignende">
           <h2>Lignende varer</h2>

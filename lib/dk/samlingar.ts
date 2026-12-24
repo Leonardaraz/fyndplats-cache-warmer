@@ -5,6 +5,8 @@ export const K_DK = {
   kategorier: "FyndplatsDkKategorier",
   installningar: "FyndplatsDkInstallningar",
   blog: "FyndplatsDkBlog",
+  /** Köparnas omdömen på danska, en rad per vara. */
+  omtaler: "FyndplatsDkOmtaler",
   /** En rad per påbörjat köp, och köpets hela liv. */
   ordrer: "FyndplatsDkOrdrar",
   /** Saker som bara får göras en gång: raden finns = gjort. */

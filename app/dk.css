@@ -49,6 +49,17 @@
 .dk-lignende{padding-bottom:56px}
 .dk-soeg{padding-top:36px}
 .dk-katliste{padding:24px 0 8px}
+.dk-omt-link{display:inline-flex;align-items:center;gap:6px;min-height:32px;font-size:var(--text-sm);color:var(--ink)}
+.dk-omt-link:hover{text-decoration:underline}
+.dk-omtaler-sum{margin:0 0 6px}
+.dk-omtaler-kilde{margin:0 0 18px;font-size:var(--text-sm);color:var(--soft)}
+.dk-omtaleliste{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.dk-omtaleliste li{padding:16px;border:1px solid var(--line);border-radius:var(--r-md);background:#fff}
+.dk-omtaleliste p{margin:0}
+.dk-omtale-top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-bottom:8px!important;font-size:var(--text-sm)}
+.dk-omtale-top span:last-child{color:var(--soft)}
+.dk-omtale-billeder{display:flex;gap:8px;margin-top:12px}
+.dk-omtale-billeder img{border-radius:8px;object-fit:cover}
 .dk-besked{margin:12px 0 0;padding:16px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface-1)}
 .dk-besked label{display:block;margin-bottom:8px;font-weight:700}
 .dk-besked-rad{display:flex;flex-wrap:wrap;gap:8px}

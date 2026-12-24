@@ -6,9 +6,11 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { bildAdress, bildtekst } from "../../lib/dk/billede";
 import { HOGST_PER_RAD, type Bild, type Val, type Variant } from "../../lib/dk/katalog";
+import { snitTekst } from "../../lib/dk/omtaler";
 import { kr } from "../../lib/dk/pris";
 import { returKort } from "../../lib/dk/retur";
 import { billederFor, findVariant, startVariant, vaerdiStatus } from "../../lib/dk/variant";
+import { Stjerner } from "./stjerner";
 import { Betalingsmaerker } from "./betalingsmaerker";
 import { Hjerte } from "./favoritter";
 import { GivBesked } from "./giv-besked";
@@ -26,6 +28,7 @@ export interface Visningsvare {
 }
 interface Props {
   vare: Visningsvare;
+  omt?: { antal: number; snit: number };
   noegle: string[];
   kop: boolean;
   oppnar: string;
@@ -102,7 +105,7 @@ const Ikon = ({ d }: { d: string }) => (
   </svg>
 );
 
-export function Varevisning({ vare, noegle, kop, oppnar, leveranstid, returdage, returfragt }: Props) {
+export function Varevisning({ vare, omt, noegle, kop, oppnar, leveranstid, returdage, returfragt }: Props) {
   const lager = (id: string) => vare.priser[vare.varianter.findIndex((v) => v.id === id)]?.lager ?? 0;
   const [variant, setVariant] = useState(() => startVariant(vare.varianter, lager));
   const [antal, setAntal] = useState(1);
@@ -139,6 +142,11 @@ export function Varevisning({ vare, noegle, kop, oppnar, leveranstid, returdage,
       <Galleri navn={vare.navn} bilder={vare.bilder} synlige={synlige} start={variant.bild !== undefined && synlige.includes(variant.bild) ? variant.bild : synlige[0]} />
       <div className="pinfo">
         <h1>{vare.navn}</h1>
+        {omt && (
+          <a className="dk-omt-link" href="#omtaler">
+            <Stjerner snit={omt.snit} /> {snitTekst(omt.snit)} af 5 · {omt.antal} {omt.antal === 1 ? "omtale" : "omtaler"}
+          </a>
+        )}
         {pris !== null && (
           <p className="pdp-price">
             {kr(pris)} <small className="dk-moms">inkl. moms og levering</small>
