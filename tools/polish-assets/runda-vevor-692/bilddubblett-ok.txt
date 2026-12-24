@@ -1,0 +1,7 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+425255ed 31 36 var sin storlek eller färg, bilden hör till eget val
+425255ed 30 35 var sin storlek eller färg, bilden hör till eget val
+425255ed 27 32 var sin storlek eller färg, bilden hör till eget val
+60e73107 24 25 var sin storlek eller färg, bilden hör till eget val
+60e73107 19 20 var sin storlek eller färg, bilden hör till eget val
+c8a5dafd 10 14 var sin storlek eller färg, bilden hör till eget val
