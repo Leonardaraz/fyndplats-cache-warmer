@@ -286,7 +286,7 @@ metabeskrivningen (runbookens steg 5, regel 2).
 Leonards beslut 2026-10-29). Säkerhetsavsnittet skriver du som vanligt, ur källans text.
 VEVOR-varor har ingen förhandsöversättning, så utan ditt avsnitt har fliken ingen
 säkerhetsinformation. ☠️ Avsnittet skriver du **bara med positiva, belagda rader** (till
-exempel *Punkterna anger livsmedelsklassat rostfritt stål.* eller *Certifierad enligt CE och
+exempel *Rostfritt stål för livsmedel.* eller *Certifierad enligt CE och
 CPC.*). Skriv aldrig att källan saknar ett intyg eller att sidan inte bekräftar något
 (Leonard 2026-12-13: "vi skriver inte negativa saker"). Finns ingen belagd rad utelämnas
 raden, och finns inget alls utelämnas avsnittet. Se *Fasta regler* i `seo-polish-runbook.md`.

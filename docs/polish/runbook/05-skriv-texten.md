@@ -216,10 +216,25 @@ inte veta, o andra saker som man måste veta kan stå med på ett snyggt sätt."
   brödtexten, i Vanliga frågor, i spec-tabellen eller i **Produktsäkerhet**. Saknar källan
   ett intyg, ett prov, en vikt eller ett mått skriver du ingenting om saken och låter raden
   eller meningen utgå. En Produktsäkerhet-rad ska säga något som gäller varan, till
-  exempel *Punkterna anger livsmedelsklassat rostfritt stål.*; finns inget sådant skrivs
+  exempel *Rostfritt stål för livsmedel.*; finns inget sådant skrivs
   ingen rad. Skriv inte heller en fråga i Vanliga frågor som bara har ett "nej" eller
   "det framgår inte" till svar. Faktaegenskaper hos varan är inget förbud ("Batterier ingår
   inte", "Ingen montering krävs"). Grinden NEGATIV fäller formerna ovan.
+- ☠️ **Texten handlar om varan, aldrig om underlaget** *(Leonard 2026-12-23: "Fixa alla dom där
+  texterna som inte var bra")*. 1 760 publicerade sidor lät som anteckningar: "Specifikationen
+  anger 88 cm, medan en punkt säger 90", "Hjulen anges vara tysta", "Vad visas på bilderna?".
+  De är omskrivna. Skriv uppgiften rakt: *Hyllan är 90 cm hög.* Nämn aldrig specifikationen,
+  punkterna, beskrivningen, titeln, säljbilden eller sidan som avsändare, och skriv inte att
+  något "anges", "uppges" eller "beskrivs som".
+  - Säger underlagen olika väljer du talet enligt steg 4 och **nämner inte valet**. Går de inte
+    att förena utgår uppgiften. Lista den i `FLAGGADE.md` eller `FLAGGADE-VEVOR.md`.
+  - Säg vad varan gör, inte vad den "är avsedd att" eller "ska" göra: *Filten håller värmen*, inte
+    *Filten ska hålla värmen*. En riktig anvisning är undantaget: *Hålet ska vara 650 × 380 mm.*
+  - Berätta inte vad bilderna visar: kunden ser dem. Syns något på bilden som inte ingår skriver
+    du det som ett villkor: *Säcken på bilderna köper du separat.*
+  - Grinden KÄLLPRAT (`gatelib.KALLPRAT`, kör i `gate.py`, `gate-seo.py`, `gate-alt.py`,
+    `gate-kort.py`, `gate-fragment.py` och `gate-kategori.py`) fäller formerna. Skriv om
+    meningen, kvittera den inte.
 - Be aldrig kunden mäta, väga eller kontrollera om varan duger, och lägg inte till ett
   tvivel om ett mått som redan står i tabellen.
 - En gräns som är en del av köpet, som maxlast, förankring i väggen, batterier som inte

@@ -44,9 +44,11 @@
   togs bort 2026-12-13 med `tools/seo-negativt/skiljer.js`, och de vanliga formerna av
   källhänvisning ("Specifikationen anger att …", "enligt punkterna", "står olika") städades
   samma dag med `tools/seo-negativt/kallprat.js` (prov: `node tools/seo-negativt/prov-kallprat.js`).
-  Nya texter nämner aldrig källan, punkterna eller specifikationen som avsändare. Kvar tills
-  Leonard beslutat: längre meningar där källorna jämförs ("Specifikationen anger …, och
-  punkterna anger …"). De går inte att städa maskinellt och skrivs om sida för sida.
+  De längre meningarna där underlagen jämfördes ("Specifikationen anger …, och punkterna anger
+  …") gick inte att städa maskinellt. 1 760 sidor skrevs om för hand 2026-12-23 och 2026-12-24
+  (`tools/polish-assets/kallprat-883/LAS-MIG.md`). Nya texter nämner aldrig källan, punkterna eller
+  specifikationen som avsändare. Grinden **KÄLLPRAT** (`gatelib.KALLPRAT`) fäller formerna, och
+  steg 5 säger hur man skriver i stället.
 - **Rör inte priset.** Prissättningen är Leonards beslut.
 - Butiken är headless Next.js på Vercel och uppdateras utan ny deploy. Produktsidan cachas i
   sex timmar, men butikens cron `uppdatera-andrade` bygger om en ändrad sida inom fem minuter.

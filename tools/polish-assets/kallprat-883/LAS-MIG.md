@@ -7,32 +7,39 @@ sida hade mellan 5 och 20 sådana stycken, så de skrivs om.
 
 Leonard sa ja till att skriva dem i butiken 2026-12-23 ("Fixa alla dom där texterna som inte var bra").
 
-## Läget 2026-12-24, 02:36 svensk tid
+## Läget 2026-12-24, 08:04 svensk tid
 
-- **1 188 sidor är skrivna i butiken och tillbakalästa.** 798 av dem är av de 883. De andra är sidor med
+- **1 760 sidor är skrivna i butiken och tillbakalästa.** 878 av dem är av de 883. De andra är sidor med
   samma sorts text som dök upp när resten av katalogen lästes in (Leonards ja 2026-12-23).
-- **388 sidor är kvar i kön**, plats 1150 till 1537. 80 av dem är av de 883. Ingen av de 388 hade visningar
-  i Google när kön sorterades (22/11 till 19/12). Texterna för dem är inte skrivna än.
-- Fem av de 883 är inte med i kön. Taklampan nedan var rätt som den var, och fyra sidor fanns inte bland de
-  inlästa. De ses över sist.
+- **Kön är tom.** Plats 1 till 1721 och de 39 första är klara. De sista 184 hittades när hela den synliga
+  butiken lästes om 2026-12-24 med samma ordlista som grinden KÄLLPRAT. De flesta var milda fall: ett
+  "uppges" eller "anges som" i en annars bra text.
+- Åtta AliExpress-sidor har samma sorts ord och är lämnade med flit. Frågan "Vad visas på bilderna?" står
+  kvar på ungefär 3 400 andra publicerade sidor. Den är utfyllnad men inget fel, och att ta bort den kräver
+  Leonards ja.
+- Fem av de 883 är inte med i kön: taklampan nedan och fyra sidor till. De är kontrollerade i butiken och har
+  inga meningar av det här slaget.
 - **Googles korta beskrivning** (metabeskrivningen, fältet `seoData`) bar samma sorts mening på 111 av de 320
   första sidorna. De är bytta 2026-12-23 med planerna `kallprat-1` till `kallprat-3` i
-  `tools/polish-assets/seo-titel/` och verifierade (Leonards ja samma dag). För sidorna från plats 282 är inget
-  skrivet i det fältet: det kräver ett nytt ja.
+  `tools/polish-assets/seo-titel/` och verifierade (Leonards ja samma dag). För sidorna från plats 282 finns
+  395 förslag i `meta2.cjs`, färdiga som planerna `kallprat-4` till `kallprat-13` och rena i grinden. De är
+  **inte skrivna i butiken**: det kräver ett nytt ja.
 - AliExpress-varorna rörs inte (Leonard 2026-12-23).
 
 | Fil | Vad |
 |---|---|
 | `ordning.txt` | De 883 adresserna, mest visade i Google först (22/11 till 19/12). De 100 första står för 68 % av visningarna. |
 | `omgang01.cjs`, `omgang02a.cjs`, `omgang02b.cjs` | De 39 första, plats 1 till 40 utom 38. Nyckeln är det flaggade styckets nummer på sidan. Byggs av `bygg.cjs`. |
-| `ordning2.txt` | Kön efter det, bara de sidor som är skrivna: 1 149 adresser. Radnumret är nyckeln ("platsen") i handfilerna. Plats 1 till 281 är de först inlästa, därefter mest visade i Google först. Sortera aldrig om den. |
-| `hand1.cjs` till `hand11.cjs` | Texten per plats: 1 till 281 i `hand1` till `hand8`, 282 till 339 i `hand9`, 340 till 599 i `hand10` och 600 och uppåt i `hand11`. Nyckeln är styckets nummer på den gamla sidan, `null` tar bort det. |
+| `ordning2.txt` | Kön efter det, bara de sidor som är skrivna: 1 721 adresser. Radnumret är nyckeln ("platsen") i handfilerna. Plats 1 till 281 är de först inlästa, därefter mest visade i Google först. Sortera aldrig om den. |
+| `hand1.cjs` till `hand13.cjs` | Texten per plats: 1 till 281 i `hand1` till `hand8`, 282 till 339 i `hand9`, 340 till 599 i `hand10`, 600 till 1537 i `hand11`, 1538 till 1553 i `hand12` och 1554 till 1721 i `hand13`. Nyckeln är styckets nummer på den gamla sidan, `null` tar bort det. |
 | `bygg.cjs`, `bygg2.cjs`, `stada.cjs` | Rena funktioner som bygger sidan av den gamla texten och planen, och prövar den. |
 | `skriv.cjs` | Samma byggare i den form som skickas till Wix, och kontrollsumman. |
-| `gamla-texter.jsonl` | De gamla texterna för de 1 188 skrivna sidorna, en rad per sida: `[adress, html]`. Behövs om en text ska läggas tillbaka. Tre modellnummer på en sida är borttagna. |
+| `gamla-texter.jsonl` | De gamla texterna för de 1 760 skrivna sidorna, en rad per sida: `[adress, html]`. Behövs om en text ska läggas tillbaka. Tre modellnummer på en sida är borttagna. |
 | `bygg-alla.cjs` | Bygger om alla skrivna sidor ur de gamla texterna och planerna. Resultatet är tecken för tecken det som skrevs. |
 | `meta.cjs` | De 111 nya metabeskrivningarna, en per adress. |
+| `meta2.cjs` | 395 förslag till nya metabeskrivningar för sidorna från plats 282. Nyckeln är platsen i `ordning2.txt`. Inte skrivna. |
 | `gamla-beskrivningar.tsv` | De 111 gamla metabeskrivningarna med sidans titel, för att kunna lägga tillbaka dem. |
+| `gamla-beskrivningar-2.tsv` | Detsamma för de 395 sidorna i förslagen: det som butiken visar i dag. |
 | `prov.cjs` | `node tools/polish-assets/kallprat-883/prov.cjs` |
 
 ## Så skrivs texterna
