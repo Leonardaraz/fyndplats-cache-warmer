@@ -11,7 +11,8 @@ import { readFile } from "node:fs/promises";
 import { unstable_cache } from "next/cache";
 import { allaRader, fraga, hamta, type Rad } from "../wix-lager";
 import { tillIndlaeg, type Indlaeg } from "./blog";
-import { tillOmtaler, tillSum, type Omtale } from "./omtaler";
+import { hentBetyg } from "./motoren";
+import { oversatteId, tillBetyg, tillOmtaler, type Omtale } from "./omtaler";
 import { byggKatalog, medFoerpris, raknaKurv, type Katalog, type Raknad, type Vararad } from "./katalog";
 import { tolkaInstallningar, type Installningar } from "./lage";
 import { tillKategori, tillPris, tillVara } from "./rader";
@@ -33,6 +34,7 @@ interface Fil {
   kategorier?: Rad[];
   blog?: Rad[];
   omtaler?: Rad[];
+  betyg?: unknown;
   installningar?: Rad;
 }
 const lokalFil = process.env.VERCEL ? undefined : process.env.DK_DATA;
@@ -45,7 +47,7 @@ const iDelar = (namn: string, samling: string, falt?: string[]) => {
 };
 const lasVaror = iDelar("varor", K_DK.varor, LISTFALT);
 const lasPriser = iDelar("priser", K_DK.priser, ["_id", "varianter", "pris", "saljbar", "skal"]);
-const lasOmtalesum = sparad("omtalesum", () => allaRader(K_DK.omtaler, { falt: ["_id", "antal", "snit"] }));
+const lasBetyg = sparad("betyg", hentBetyg, 86_400);
 const lasKategorier = sparad("kategorier", () => allaRader(K_DK.kategorier));
 const lasInstallningar = sparad("installningar", () => hamta(K_DK.installningar, "default"), 60);
 
@@ -53,18 +55,18 @@ export type Butik = Katalog & { index: Sokindex };
 
 async function lasButiken(): Promise<Butik> {
   const { aabnet } = await hamtaInstallningar();
-  const [varor, priser, kategorier, omtaler] = lokalFil
-    ? await lasFil().then((f) => [f.varor ?? [], f.priser ?? [], f.kategorier ?? [], f.omtaler ?? []] as const)
-    : await Promise.all([lasVaror(), lasPriser(), lasKategorier(), lasOmtalesum()]);
+  const [varor, priser, kategorier, betyg] = lokalFil
+    ? await lasFil().then((f) => [f.varor ?? [], f.priser ?? [], f.kategorier ?? [], f.betyg ?? null] as const)
+    : // Stjernerne er pynt: falder motoren, står butikken der stadig, bare uden dem.
+      await Promise.all([lasVaror(), lasPriser(), lasKategorier(), lasBetyg().catch(() => null)]);
   const katalog = byggKatalog(
     varor.flatMap((r) => tillVara(r) ?? []),
     new Map(priser.map((r) => [String(r._id), medFoerpris(tillPris(r), Date.now(), aabnet)] as const)),
     kategorier.flatMap((r) => tillKategori(r) ?? []),
   );
-  for (const r of omtaler) {
-    const kort = katalog.kort.get(String(r._id));
-    const omt = tillSum(r);
-    if (kort && omt) kort.omt = omt;
+  for (const [id, omt] of tillBetyg(betyg)) {
+    const kort = katalog.kort.get(id);
+    if (kort) kort.omt = omt;
   }
   const index = byggSokindex(
     [...katalog.kort.values()].map((k) => {
@@ -116,9 +118,12 @@ export async function hamtaIndlaeg(slug: string): Promise<Indlaeg | null> {
   return tillIndlaeg(lokalFil ? (await lasFil()).blog?.find((r) => r._id === slug) : await unstable_cache(() => hamta(K_DK.blog, slug), ["dk", "blog", slug], { revalidate: SEKUNDER, tags: ["dk", "dk-blog"] })());
 }
 
-export async function hamtaOmtaler(id: string): Promise<Omtale[]> {
-  return tillOmtaler(lokalFil ? (await lasFil()).omtaler?.find((r) => r._id === id) : await unstable_cache(() => hamta(K_DK.omtaler, id), ["dk", "omtaler", id], { revalidate: 86_400, tags: ["dk", "dk-omtaler"] })());
-}
+const omtaleraden = async (id: string): Promise<Rad | null | undefined> =>
+  lokalFil ? (await lasFil()).omtaler?.find((r) => r._id === id) : unstable_cache(() => hamta(K_DK.omtaler, id), ["dk", "omtaler", id], { revalidate: 86_400, tags: ["dk", "dk-omtaler"] })();
+
+export const hamtaOmtaler = async (id: string): Promise<Omtale[]> => tillOmtaler(await omtaleraden(id));
+/** Id'erne på de omtaler, der allerede er oversat til dansk. */
+export const hamtaOversatte = async (id: string): Promise<Set<string>> => oversatteId(await omtaleraden(id));
 
 export async function hamtaInstallningar(): Promise<Installningar> {
   return lokalFil ? tolkaInstallningar((await lasFil()).installningar, true) : tolkaInstallningar(await lasInstallningar());
