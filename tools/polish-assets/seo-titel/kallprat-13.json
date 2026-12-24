@@ -1,0 +1,215 @@
+{
+ "namn": "kallprat-13",
+ "rader": [
+  {
+   "kort": "a299beea",
+   "pid": "a299beea-3049-4365-87f2-214aff264c41",
+   "seoTitel": "Verktygsväska med öppen topp och 33 fickor | Fyndplats",
+   "seoBesk": "Verktygsväska med öppen topp, 33 fickor, hård plastbas och justerbar axelrem. Bär 22,5 kg."
+  },
+  {
+   "kort": "a1091745",
+   "pid": "a1091745-0682-4930-8b25-0463a70f311d",
+   "seoTitel": "Justerbar viktväst med 8 viktpåsar, 18,3 kg | Fyndplats",
+   "seoBesk": "Justerbar viktväst av neopren med 8 avtagbara viktpåsar och reflexränder. Från 10,89 till 18,26 kg."
+  },
+  {
+   "kort": "b64a0a6e",
+   "pid": "b64a0a6e-4fe8-43d9-8d1c-e36af5935173",
+   "seoTitel": "Serverrack 20U med öppen ram och hjul | Fyndplats",
+   "seoBesk": "Serverrack 20U med öppen ram av kolstål på hjul, för golv eller vägg. Bär 227 kg på golv och 65 kg på vägg."
+  },
+  {
+   "kort": "94d586e1",
+   "pid": "94d586e1-96f5-4159-9c31-3f3e8cc713ea",
+   "seoTitel": "Nätverksrack 12U med öppen ram, 585 mm djup | Fyndplats",
+   "seoBesk": "Nätverksrack 12U med öppen ram, 585 mm djupt, för golv eller vägg. Bär 226 kg på golv och 90 kg på vägg. Två hyllor ingår."
+  },
+  {
+   "kort": "293a240d",
+   "pid": "293a240d-8d4b-4011-9c88-5ad1b1e1ebdd",
+   "seoTitel": "Sexkantsstång med öppen ram i stål, 360 kg | Fyndplats",
+   "seoBesk": "Sexkantsstång i kraftigt stål med öppen ram och 5 cm hylsor. 1430 × 200 × 570 mm, bär 360 kg."
+  },
+  {
+   "kort": "bd8bdc3c",
+   "pid": "bd8bdc3c-d4e7-4dcf-b6ad-fcd742f395d5",
+   "seoTitel": "Två rutnätsväggar på hjul i svart stål | Fyndplats",
+   "seoBesk": "Två rutnätsväggar av kolstål på hjul med 20 krokar, 600 × 400 × 1640 mm. Varje vägg bär 16 kg."
+  },
+  {
+   "kort": "debece74",
+   "pid": "debece74-3036-4f4e-93a1-543d30d7d05b",
+   "seoTitel": "Nitmutterverktygssats med 7 dorn och 70 muttrar | Fyndplats",
+   "seoBesk": "Nitmutterverktyg med två handtag, 7 dorn och 70 nitmuttrar i bärväska. 340 × 160 × 45 mm, väger 2,60 kg."
+  },
+  {
+   "kort": "b12b7a7d",
+   "pid": "b12b7a7d-5c64-47f1-ae3d-9d0fa62639a4",
+   "seoTitel": "Cajontrumma av björkträ med bärväska | Fyndplats",
+   "seoBesk": "Cajontrumma av björk med virveltrådar inuti och bärväska. 305 × 305 × 430 mm, väger 4,25 kg."
+  },
+  {
+   "kort": "0de7321a",
+   "pid": "0de7321a-be4c-47f3-a0ef-777de0c505ee",
+   "seoTitel": "Rumsavdelare i trä med 6 paneler | Fyndplats",
+   "seoBesk": "Vikbar rumsavdelare i trä (paulownia) med 6 paneler, 170 cm hög. Klar att ställa upp direkt. Väger 8,7 kg."
+  },
+  {
+   "kort": "3a11daaf",
+   "pid": "3a11daaf-a57b-41f2-af58-f438ef947a7a",
+   "seoTitel": "Popup-skärmtält i beige med nätväggar | Fyndplats",
+   "seoBesk": "Beige popup-skärmtält med 8 sidor och nät runt om för 10 till 12 personer. 3660 × 3380 × 2300 mm, väger 10,8 kg."
+  },
+  {
+   "kort": "2191a783",
+   "pid": "2191a783-46b8-44c3-89a0-1534f44a55bc",
+   "seoTitel": "Väggmonterad verktygsförvaring med 6 skenor | Fyndplats",
+   "seoBesk": "Väggmonterad verktygsförvaring av kolstål med 6 skenor och 16 justerbara krokar. 2514,6 mm lång totalt."
+  },
+  {
+   "kort": "2c8e13c4",
+   "pid": "2c8e13c4-3ac9-492e-a8a5-9b875c485157",
+   "seoTitel": "Konstgjort olivträd med svart kruka, 150 cm | Fyndplats",
+   "seoBesk": "Konstgjort olivträd i svart kruka med trästam, 720 blad och 42 frukter. 150 cm högt, väger 3 kg."
+  },
+  {
+   "kort": "8ffe095e",
+   "pid": "8ffe095e-fed7-4096-b528-480f83e520ae",
+   "seoTitel": "Konstgjord ficus med svart kruka, 150 cm | Fyndplats",
+   "seoBesk": "Konstgjord ficus i svart kruka med trästam och över 900 gröna blad. 150 cm hög."
+  },
+  {
+   "kort": "a6161fc5",
+   "pid": "a6161fc5-abd0-42c3-808d-212790322571",
+   "seoTitel": "Konstgjorda buxbompaneler, 16 st | Fyndplats",
+   "seoBesk": "16 konstgjorda buxbompaneler i grön PE med nätbaksida, 50 × 50 cm. Klipps med sax. Buntband ingår."
+  },
+  {
+   "kort": "09f4bbe9",
+   "pid": "09f4bbe9-d713-4488-9a45-342ebf396391",
+   "seoTitel": "Manuell stångsåg med aluminiumstång | Fyndplats",
+   "seoBesk": "Manuell stångsåg med aluminiumstång i 8 delar och sågblad med krokkniv. Väger 1,58 kg."
+  },
+  {
+   "kort": "b7544882",
+   "pid": "b7544882-e81b-45ae-95a8-3d92609ffe11",
+   "seoTitel": "Trädgårdsvagn med tippflak, maxlast 544 kg | Fyndplats",
+   "seoBesk": "Trädgårdsvagn med tippbart plastflak, stängsel och hjul på 330,2 mm. Bär 544 kg och väger 31 kg."
+  },
+  {
+   "kort": "7bf033a2",
+   "pid": "7bf033a2-4484-4c6c-adcd-5270563f89cb",
+   "seoTitel": "Manuell gräsmattaluftare med rullande spikar | Fyndplats",
+   "seoBesk": "Manuell gräsmatteluftare med rullande trumma och 33 spikar av järn. Luftar cirka 53 cm brett. Väger 5,3 kg."
+  },
+  {
+   "kort": "7643dd18",
+   "pid": "7643dd18-2eb0-42c1-b58a-cd9c3e4bfd54",
+   "seoTitel": "Hyllsystem i stål med fem hyllplan | Fyndplats",
+   "seoBesk": "Hyllställ i stål med fem justerbara hyllplan. Bär 180 kg per hyllplan och 900 kg totalt. Monteras utan skruvar, tippskydd ingår."
+  },
+  {
+   "kort": "fa13b5c8",
+   "pid": "fa13b5c8-e59b-4df0-ac90-faf259503d3b",
+   "seoTitel": "Viktkälke i stål med justerbart handtag | Fyndplats",
+   "seoBesk": "Viktkälke i svart stål med handtag i 5 höjder, för viktskivor med hål på 25 och 51 mm. Bär 125 kg."
+  },
+  {
+   "kort": "071424d3",
+   "pid": "071424d3-a1df-45e7-b72e-eedc48b2d090",
+   "seoTitel": "Bogserad gräsmattesopmaskin med borste | Fyndplats",
+   "seoBesk": "Gräsmattesopare att dra efter traktorn, sopar 108 cm brett. Uppsamlare på cirka 700 liter, justerbar höjd och hopfällbar."
+  },
+  {
+   "kort": "56a71dac",
+   "pid": "56a71dac-860f-49c0-bf4b-544952d55f80",
+   "seoTitel": "Hårnålsben i kolstål för bord, set med 4 | Fyndplats",
+   "seoBesk": "4 svarta hårnålsben i kolstål, 66 cm höga, med tre stänger var. Bär 90 kg per ben. Gummifötter och 16 skruvar ingår."
+  },
+  {
+   "kort": "5c668bd7",
+   "pid": "5c668bd7-31e2-4bda-9cf6-4e59dae11d30",
+   "seoTitel": "Broschyrställ med 6 fack och hjul i metall | Fyndplats",
+   "seoBesk": "Broschyrställ i metall med 6 fack för A4 och fyra hjul, två med broms. Bär 2 kg per fack och väger 4,23 kg."
+  },
+  {
+   "kort": "ab0a3134",
+   "pid": "ab0a3134-6887-43b0-9aa2-f3aa85ed1feb",
+   "seoTitel": "Tunnelväxthus 20 x 10 x 7 fot, vitt | Fyndplats",
+   "seoBesk": "Vitt tunnelväxthus på 6,1 × 3 × 2,1 m med ram av galvaniserat stål, överdrag av PE, 12 nätfönster och 2 dörrar. Väger 30,6 kg."
+  },
+  {
+   "kort": "9ea9b87b",
+   "pid": "9ea9b87b-5150-4ba0-90f3-1aba27fa8717",
+   "seoTitel": "Tunnelväxthus i galvaniserat stål, 3 x 2 m | Fyndplats",
+   "seoBesk": "Tunnelväxthus på 3 × 2 × 2 m med ram av galvaniserat stål och grönt överdrag av PE. 6 nätfönster och en dörr. Väger 12,8 kg."
+  },
+  {
+   "kort": "68489429",
+   "pid": "68489429-ef09-481d-b59e-13728a12e4f8",
+   "seoTitel": "Hopfällbar cykelkärra med regnskydd, 45 kg | Fyndplats",
+   "seoBesk": "Hopfällbar cykelkärra för last med regnskydd, orange flagga och snabbkoppling för cyklar med hjul på 22 till 28 tum. Bär 45 kg."
+  },
+  {
+   "kort": "69cbce08",
+   "pid": "69cbce08-66b5-4670-8253-9bd9b7ae714d",
+   "seoTitel": "Rullvagn med 4 lådor i rosenröd stålram | Fyndplats",
+   "seoBesk": "Smal rullvagn i rosenrött med 4 djupa lådor, stålram och 4 svänghjul, 2 låsbara. 330 × 390 × 815 mm, bär 7,5 kg per låda."
+  },
+  {
+   "kort": "83c54939",
+   "pid": "83c54939-96c6-46de-b557-6374ec4024e0",
+   "seoTitel": "Balettstång med två träräcken, 136 kg | Fyndplats",
+   "seoBesk": "Fristående balettstång med två räcken av bokträ på ett stativ av aluminium. 1260 × 760 × 1180 mm, bär 136 kg."
+  },
+  {
+   "kort": "cb3b4a05",
+   "pid": "cb3b4a05-4033-444a-8e1f-3101e3b1f2b7",
+   "seoTitel": "Väggmonterad hö- och spannmålsmatare för getter | Fyndplats",
+   "seoBesk": "Väggmonterad 2-i-1-matare av kolstål för hö och spannmål. Rymmer 79 liter, har rundade kanter och ger plats för 5 getter samtidigt."
+  },
+  {
+   "kort": "3846bb0f",
+   "pid": "3846bb0f-8ddb-4308-a838-26ba6a9c6081",
+   "seoTitel": "Färgtryckstank 10 L med sprutpistol | Fyndplats",
+   "seoBesk": "Färgtryckstank på 10 liter i kolstål med sprutpistol, två slangar på 3 m, tryckmätare och säkerhetsventil. Drivs med 3,0–4,0 bar."
+  },
+  {
+   "kort": "d60839af",
+   "pid": "d60839af-add2-4080-9095-954d2c1a3001",
+   "seoTitel": "Förvaringshylla med hjul, 4 hyllplan | Fyndplats",
+   "seoBesk": "Förvaringshylla i svart kolstål med 4 justerbara hyllplan, hjul och nivåfötter. 120 × 45 × 188 cm, bär 317 kg med nivåfötter."
+  },
+  {
+   "kort": "cb89e8b2",
+   "pid": "cb89e8b2-5d35-4e7a-a0f5-71ff6f8ce6da",
+   "seoTitel": "Utomhuselbox med termostat och kylfläkt | Fyndplats",
+   "seoBesk": "Utomhuselbox av kallvalsat stål med termostat, kylfläkt, regnskydd och monteringsplatta. Skyddsgrad IP65. Fyra storlekar för vägg eller stolpe."
+  },
+  {
+   "kort": "40f70bee",
+   "pid": "40f70bee-9e83-4b54-a9ff-cc6014f56630",
+   "seoTitel": "Maskinskruvstäd med låsfunktion, 4 tum | Fyndplats",
+   "seoBesk": "Maskinskruvstäd med låsfunktion för fräs och borr. Käftbredd och käftöppning 10 cm, klämkraft upp till 19 kN, kropp i gjutjärn. Väger 11,9 kg."
+  },
+  {
+   "kort": "bfbb733b",
+   "pid": "bfbb733b-3158-449c-b33c-93f2fca573ed",
+   "seoTitel": "Bränsleledningssats 10AN, 10 fot flätad slang | Fyndplats",
+   "seoBesk": "Bränsleledningssats med 3 meter flätad 10AN-slang, sex svängbara slangändar, en separator och sex O-ringar. För diesel, bensin och växellådsolja."
+  },
+  {
+   "kort": "e6565e51",
+   "pid": "e6565e51-3449-419a-874d-3e7289b05e90",
+   "seoTitel": "Avgasrörsexpander med fotpump, 10 ton | Fyndplats",
+   "seoBesk": "Hydraulisk avgasrörsexpander för rör på 41 till 108 mm. Lufthydraulisk fotpump på 10 ton med 1,8 m slang, sju hylsor och två lådor."
+  },
+  {
+   "kort": "bcd87214",
+   "pid": "bcd87214-201f-471a-b197-b7d120bf4ee2",
+   "seoTitel": "Avgasrörsexpander med handpump, 10 ton | Fyndplats",
+   "seoBesk": "Hydraulisk avgasrörsexpander för rör på 41 till 108 mm. Manuell hydraulpump på 10 ton med 1,2 m slang, sju hylsor och två lådor."
+  }
+ ]
+}

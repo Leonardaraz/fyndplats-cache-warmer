@@ -59,8 +59,8 @@ function byggOm2(gammal, plan) {
   for (const t of block) { if (RE.test(t) || RE2.test(t)) fel.push('källprat kvar: ' + t.slice(0, 70)); if (RE3.test(t)) fel.push('trasig mening: ' + t.slice(0, 70)); if (/\s[,.](?!\d)|\.\.|\bnull\b|undefined/.test(t)) fel.push('skrivfel: ' + t.slice(0, 60)); }
   const nya = [...new Set(tal(block.join(' ')))].filter((x) => !kanda.has(x)); if (nya.length) fel.push('tal som inte stod på sidan: ' + nya.join(' '));
   const rub = ut.filter((x) => x.t === 'h2').map((x) => ren(x.x)); const ord = ['Egenskaper', 'Tekniska specifikationer', 'Användning och skötsel', 'Vanliga frågor']; const plats = ord.map((r) => rub.indexOf(r));
-  const egna = /<h2>\s*Egenskaper\s*<\/h2>/.test(gammal); // äldre sidor har underrubriker i stället för en lista
-  ord.forEach((r, i) => { if (plats[i] < 0 && !i && !egna) return; if (plats[i] < 0) fel.push('fliken saknas: ' + r); else if (i && plats[i] < plats[i - 1]) fel.push('fel ordning: ' + r); });
+  const fanns = (r) => new RegExp('<h2>\\s*' + r + '\\s*</h2>').test(gammal); const egna = fanns('Egenskaper'); // äldre sidor saknar ibland en flik eller listan: bara det som fanns krävs
+  ord.forEach((r, i) => { if (plats[i] < 0 && !fanns(r)) return; if (plats[i] < 0) fel.push('fliken saknas: ' + r); else if (i && plats[i] < plats[i - 1]) fel.push('fel ordning: ' + r); });
   if (ut[0]?.t !== 'p') fel.push('ingressen saknas'); else if (block[0].length > 400) varna.push('ingress ' + block[0].length + ' tecken');
   const eg = ut[ut.findIndex((x) => h(x, /^Egenskaper$/)) + 1]; if (!egna) ; else if (eg?.t !== 'ul' || eg.li.length < 4) fel.push('färre än fyra egenskaper');
   else eg.li.slice(0, 4).forEach((y) => { if (ren(y.x).length > 60) varna.push('lång punkt ' + ren(y.x).length + ': ' + ren(y.x).slice(0, 40)); });

@@ -184,6 +184,7 @@ module.exports = {
     t: ['244', '119', '165', '213', '122', '183', '152', '5,7'],
   },
   353: {
+    r: [['den gungande basen ska hjälpa dig att undvika att sitta i samma ställning för länge', 'den gungande basen hjälper dig att inte sitta i samma ställning för länge']],
     0: 'Knästol i trä med gungande bas som uppmuntrar till en upprätt och aktiv sittställning vid skrivbordet. Höjden ställs in med skruvar på sidorna, och dynorna är av skum med benvitt linnetyg. Stolen är 82 × 54 × 55,5 cm, bär 120 kg och väger 9,15 kg.',
     6: 'Höjden ställs in med skruvar på sidorna av träramen, så att stolen passar olika skrivbord och användare. När skruvarna är åtdragna är höjden låst.',
     8: 'Sits- och knädynorna är av skum med linnetyg. Skummet återtar långsamt formen och behåller den över tid, och linnetyget släpper igenom luft.',
@@ -2320,6 +2321,7 @@ module.exports = {
     s: 'Smörj låskärnan ett par gånger om året, särskilt före vintern, och förvara en av nycklarna på ett annat ställe.',
   },
   490: {
+    r: [['som är avsett att leda bort vatten om handfatet fylls för mycket', 'som leder bort vattnet om handfatet fylls för mycket']],
     0: 'Undermonterat handfat i vit keramik som ger badrummet en ren linje, utan kant ovanpå bänkskivan. Den rektangulära skålen har en slät nanoglasyr, en böjd botten mot avloppet och ett överfyllningshål som skyddar mot översvämning. Handfatet är 530 × 375 × 210 mm och väger 8,75 kg.',
     2: 'Handfatet är rektangulärt och 530 × 375 × 210 mm (bredd × djup × höjd). Det väger 8,75 kg, och avloppshålet är 45 mm.',
     4: 'Handfatet monteras under bänkskivan. Rekommenderad utskärning är 460 × 305 mm. Det passar vanliga popup-avlopp, och blandare och avlopp köper du separat.',

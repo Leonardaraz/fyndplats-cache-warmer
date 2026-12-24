@@ -3980,6 +3980,7 @@ module.exports = {
     s: 'Var minst två när ni fäller upp tältet, och håll fingrarna borta från lederna. Förankra det alltid med markspikarna och repen, och ta ner det när det blåser upp. Låt duken torka helt innan du packar ner den.',
   },
   844: {
+    r: [['Behållaren är avsedd att stå ute året runt och att tåla rost, solljus och hårt väder.', 'Behållaren kan stå ute året runt och tål rost, solljus och hårt väder.']],
     0: 'Kompostbehållare som gör köks- och trädgårdsavfallet till kompost utan att du behöver gräva. Fyll den ena kammaren medan den andra mognar, och vrid tunnan med veven. Luftventilerna minskar lukten. Den rymmer 200 liter, är 955 × 670 × 1050 mm och väger 13,9 kg. Tunnan är av PP-plast och stativet av stål.',
     4: 'Du vrider tunnan med en handvev. Djupa fenor bryter upp klumpar, och med en låsbar spärrhake styr du rotationen. Komposten är klar på cirka 4–6 veckor.',
     6: 'Med de justerbara luftventilerna håller du luftflödet jämnt i tunnan, så att det luktar mindre och går fortare.',
@@ -4077,6 +4078,7 @@ module.exports = {
     41: 'Ja, du tar av dem på sommaren och sätter tillbaka dem på vintern.',
   },
   851: {
+    r: [['vilket ska ge stabil och skakfri lyftning', 'vilket ger stabil och skakfri lyftning']],
     0: 'Bakhjulsstöd som lyfter motorcykeln på 2 till 3 sekunder, så att du kan byta olja, tvätta eller ställa undan den för vintern. Bakhjulet står fritt från marken, så däcket trycks inte ihop. Stödet har både U-gaffel och L-gafflar, fyra hjul och långt handtag. Det bär 385 kg och passar en däckradie inom 350 mm.',
     2: 'Stödet bär 385 kg (850 lb) och är gjort för en däckradie inom 350 mm, till exempel på motorcyklar från Yamaha, Kawasaki, Honda och Suzuki.',
     8: 'Stödet har fyra hjul av PP-plast på cirka 76 mm (3 tum) och ett förlängt handtag. Du lyfter motorcykeln på 2 till 3 sekunder.',
@@ -7561,6 +7563,7 @@ module.exports = {
     t: ['39', '50'],
   },
   1068: {
+    r: [['som ska förhindra att vatten samlas', 'som förhindrar att vatten samlas']],
     0: 'Självhäftande golv som gör båtdäcket mjukt att stå på och mindre halt när det är blött. De två rullarna är 2400 × 600 × 6 mm och täcker 2,88 m² tillsammans. Du skär till skummet efter däcket och klistrar fast det själv. Mönstret är kamouflage, V-spåren leder bort vattnet, och golvet väger 2 kg.',
     2: 'Varje rulle är 2400 × 600 × 6 mm (94,5 × 23,6 × 0,24 tum). Två rullar ingår och täcker 2,88 m² tillsammans. De väger 2 kg (4,4 lb).',
     4: 'Golvet är av 6 mm tjockt EVA-skum som är mjukt och dämpar stötar. Ytan är halkfri, V-spåren leder bort vattnet, och färgen står emot UV-ljus.',

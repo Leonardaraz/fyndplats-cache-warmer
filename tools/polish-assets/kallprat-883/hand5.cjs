@@ -1,6 +1,9 @@
 // Plats 156 till 186 i ordning2.txt. Nyckeln är platsen, talen är blockens nummer på den gamla sidan.
 module.exports = {
-  156: { 10: 'En knästol belastar andra muskler än en vanlig stol. Vänj dig stegvis och ta en paus var 15:e till 30:e minut.' },
+  156: {
+    10: 'En knästol belastar andra muskler än en vanlig stol. Vänj dig stegvis och ta en paus var 15:e till 30:e minut.',
+    r: [['Rörelsen är tänkt att hålla kroppen lite i rörelse under stillasittande arbete.', 'Den håller kroppen lite i rörelse när du sitter och arbetar.']],
+  },
   157: {
     0: 'Metallskjul i galvaniserat stål som håller trädgårdsredskap, gräsklippare och cyklar torra och inlåsta. Det sluttande taket leder bort regn och snö, och två ventiler släpper ut fukt. Skjulet är 1533 × 876 × 1815 mm och väger 25,95 kg.',
     2: 'Skjulet är 1533 × 876 × 1815 mm och väger 25,95 kg. Dörren är 70,8 × 155,6 cm, och skjulet har golv.',

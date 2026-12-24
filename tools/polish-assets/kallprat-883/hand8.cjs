@@ -116,6 +116,7 @@ module.exports = {
     10: 'Vattna trädgården, tvätta bilen, töm vatten från en yta eller rengör akvariet.',
   },
   260: {
+    r: [['Materialet är avsett att förhindra att kanterna böjs eller flagnar, så att golvet ska vara en pålitlig yta', 'Materialet förhindrar att kanterna böjs eller flagnar, så att golvet blir en pålitlig yta'], ['Fastheten är avsedd att ge tydlig återkoppling för knackljud.', 'Den fasta ytan ger tydliga knackljud.']],
     12: 'Setet innehåller 25 plattor. Varje platta är 315 × 315 × 17,2 mm (12,4 × 12,4 × 0,68 tum).',
     24: 'Produktmått: 315 × 315 × 17,2 mm (12,4 × 12,4 × 0,68 tum)',
     38: 'Varje platta är 315 × 315 × 17,2 mm. Räkna med cirka 30 cm per platta när du planerar ytan, och mät noga om den måste bli exakt.',
@@ -134,6 +135,7 @@ module.exports = {
   },
   263: { 39: 'Den är 3050 × 3050 × 1500 mm (10 × 10 × 4,9 fot).', 47: '340 kg totalt, och varje stång tål 65 kg.' },
   264: {
+    r: [['Materialet är avsett att hålla kanterna hela så att de inte böjs eller flagnar', 'Materialet håller kanterna hela så att de inte böjs eller flagnar'], ['så att varje platta ska sitta stadigt under snabba rörelser', 'så att varje platta sitter stadigt under snabba rörelser'], ['och plattornas fasthet ska ge ett tydligt knackljud vid steppdans', 'och den fasta ytan ger ett tydligt knackljud vid steppdans'], ['Kantfästen medföljer och ska förstärka mattan i kanterna.', 'Kantfästen medföljer och förstärker mattan i kanterna.'], ['Ytan är halkfri och fastheten ska ge ett tydligt knackljud vid steppdans.', 'Ytan är halkfri och fast och ger ett tydligt knackljud vid steppdans.']],
     12: 'Setet innehåller 52 plattor. Varje platta är 315 × 315 × 17,2 mm (12,4 × 12,4 × 0,68 tum).',
     24: 'Produktmått: 315 × 315 × 17,2 mm (12,4 × 12,4 × 0,68 tum)',
     38: 'Varje platta är 315 × 315 × 17,2 mm. Räkna med cirka 30,5 cm per platta när du planerar ytan, och mät noga om den måste bli exakt.',
