@@ -1,0 +1,286 @@
+{
+ "runda": "runda-vevor-694",
+ "produkter": [
+  {
+   "kort": "c09b71d2",
+   "pid": "c09b71d2-36a3-4ff4-8d2d-5c52553e0928",
+   "namn": "Hårt pistolfodral IP67 med förskuret skum, 320 x 240 mm",
+   "slug": "pistolfodral-hart-ip67-skum",
+   "html": "<p>Ett hårt fodral med skuminredning som håller en pistol på plats under transport. Skalet av PP har klassningen IP67 mot vatten och damm.</p>\n\n<h2>Skum som anpassas</h2>\n<p>Locket har äggformat skum och bottnen förskuret skum. Plocka bort bitar så att pistol och magasin får var sin plats.</p>\n\n<h2>Tätt mot väder</h2>\n<p>Fodralet håller tätt när det ligger i vatten ned till 1 m djup, och en ventil jämnar ut trycket.</p>\n\n<h2>Lås och bär</h2>\n<p>Vid spännena går det att sätta egna lås, och det formade handtaget gör fodralet lätt att bära.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Hårt skal av PP</p></li>\n<li><p>Klassning IP67 mot vatten och damm</p></li>\n<li><p>Förskuret PU-skum</p></li>\n<li><p>Plats för lås</p></li>\n<li><p>Tryckventil</p></li>\n<li><p>Bärhandtag</p></li>\n<li><p>Rymmer en pistol</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Yttermått:</span> 320 x 240 x 118 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Innermått:</span> 300 x 190 x 90 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 1,10 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Skal:</span> PP</p></li>\n<li><p><span style=\"font-weight: 700\">Skum:</span> PU</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> svart</p></li>\n<li><p><span style=\"font-weight: 700\">Klassning:</span> IP67</p></li>\n<li><p><span style=\"font-weight: 700\">Plats för:</span> 1 pistol</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av skalet med en fuktig trasa och låt skummet torka helt innan du stänger locket.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka pistoler passar?</span></p>\n<p>Innermåttet är 300 x 190 x 90 mm och skummet kan anpassas efter formen.</p>\n<p><span style=\"font-weight: 700\">Tål fodralet vatten?</span></p>\n<p>Ja, det har klassningen IP67 och håller tätt ned till 1 m djup.</p>\n<p><span style=\"font-weight: 700\">Kan jag låsa det?</span></p>\n<p>Ja, du kan sätta på egna lås.</p>\n<p><span style=\"font-weight: 700\">Vad väger det?</span></p>\n<p>1,10 kg.</p>\n<p><span style=\"font-weight: 700\">Vad är skalet gjort av?</span></p>\n<p>PP-plast.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Fodralet öppet och stängt, även med pistol och magasin lagda i skummet.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Följ de lagar som gäller för förvaring och transport av skjutvapen.</li>\n<li>Transportera vapnet oladdat och med ammunitionen i ett eget utrymme.</li>\n<li>Håll fodralet låst och utom räckhåll för barn.</li>\n</ul>",
+   "seoTitel": "Hårt pistolfodral IP67 med skum | Fyndplats",
+   "seoBesk": "Hårt pistolfodral med förskuret skum, klassning IP67 och plats för lås. Yttermått 320 x 240 x 118 mm, vikt 1,10 kg.",
+   "media": [
+    {
+     "id": "b379ce_dea7e937f2e74f9686344f4e5e3973e8~mv2.jpg",
+     "altText": "Öppet fodral med skum i lock och botten"
+    },
+    {
+     "id": "b379ce_9bd3f2aa4afb4bafadb6bc85849c8606~mv2.jpg",
+     "altText": "Fodralet öppet med pistol och magasin i skummet"
+    },
+    {
+     "id": "b379ce_2d48bbc981cb42dca551fab47db1ff60~mv2.jpg",
+     "altText": "Stängt svart fodral sett snett uppifrån"
+    },
+    {
+     "id": "b379ce_c1ea2584617b438984f94ca4736bb009~mv2.jpg",
+     "altText": "Öppet fodral med en skumskiva som lyfts ur"
+    },
+    {
+     "id": "b379ce_85fe903e5dd84834b5ec4644c1345e0e~mv2.jpg",
+     "altText": "Fodralet stående med handtaget uppåt"
+    }
+   ],
+   "kat": [
+    "Sport & Fritid",
+    "Jakt & fiske"
+   ],
+   "sku": "FP-pistolfodral-hart",
+   "variantId": "aeb5f039-c85b-4638-b562-bb578f7265a6",
+   "textHash": "804e8ce85660d527",
+   "textTecken": 2490
+  },
+  {
+   "kort": "e6ff062c",
+   "pid": "e6ff062c-0a47-4b54-8550-d6220735c2e0",
+   "namn": "Dammluftare 590 W med 30,5 m slang för dammar upp till 1,2 hektar",
+   "slug": "dammluftare-590-w-slang",
+   "html": "<p>Komplett luftningssats med kompressor, slang och diffusor för dammar. Motorn på 590 W matar luft ned i vattnet så att det får mer syre.</p>\n\n<h2>För stora dammar</h2>\n<p>Satsen är gjord för dammar på 0,5 till 1,2 hektar och ned till 15 meters djup.</p>\n\n<h2>Lång slang</h2>\n<p>Slangen är 30,5 m lång och 3/8 tum i diameter, så kompressorn kan stå på land långt från utsläppet.</p>\n\n<h2>Dämpat ljud och stadig placering</h2>\n<p>Ljudnivån är högst 68 dB och gummifötter med sugkopp håller enheten på plats.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Motor på 590 W</p></li>\n<li><p>Luftflöde upp till 5,2 CFM</p></li>\n<li><p>Slang på 30,5 m</p></li>\n<li><p>Högst 68 dB</p></li>\n<li><p>Vibrationsdämpande fötter</p></li>\n<li><p>Ställbart luftflöde</p></li>\n<li><p>Skal av aluminiumlegering</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Matning:</span> 220 till 240 V, 50 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Motor:</span> 590 W</p></li>\n<li><p><span style=\"font-weight: 700\">Luftflöde:</span> högst 5,2 CFM</p></li>\n<li><p><span style=\"font-weight: 700\">Arbetstryck:</span> högst 0,3 MPa</p></li>\n<li><p><span style=\"font-weight: 700\">Ljudnivå:</span> högst 68 dB</p></li>\n<li><p><span style=\"font-weight: 700\">Kompressor:</span> 255 x 160 x 215 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Slang:</span> 30,5 m</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 16,5 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Rengör filtren regelbundet och håll luftintaget fritt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur stor damm passar den?</span></p>\n<p>0,5 till 1,2 hektar och ned till 15 meters djup.</p>\n<p><span style=\"font-weight: 700\">Vilken spänning har den?</span></p>\n<p>220 till 240 V och 50 Hz.</p>\n<p><span style=\"font-weight: 700\">Hur lång är slangen?</span></p>\n<p>30,5 m.</p>\n<p><span style=\"font-weight: 700\">Hur mycket låter den?</span></p>\n<p>Högst 68 dB.</p>\n<p><span style=\"font-weight: 700\">Vilken temperatur klarar den?</span></p>\n<p>Omgivningen kan vara minus 5 till 40 grader.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Kompressorn från olika håll, vid en damm och tillsammans med slang, diffusor och timer.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Ställ kompressorn torrt och skyddat från regn och stänk.</li>\n<li>Anslut till jordat uttag med jordfelsbrytare.</li>\n<li>Dra ur kontakten före rengöring och service.</li>\n<li>Låt motorn svalna innan du rör vid den.</li>\n</ul>",
+   "seoTitel": "Dammluftare 590 W med 30,5 m slang | Fyndplats",
+   "seoBesk": "Luftningssats för damm med 590 W kompressor, 30,5 m slang och diffusor. Högst 68 dB och matning 220 till 240 V.",
+   "media": [
+    {
+     "id": "b379ce_f5bc2c2c15c04f9baa4aaaa71208d2bb~mv2.jpg",
+     "altText": "Silverfärgad kompressor sedd framifrån"
+    },
+    {
+     "id": "b379ce_f99d1fab5cb344d790d6575dc2236073~mv2.jpg",
+     "altText": "Kompressorn på gräset vid en damm med slangen i vattnet"
+    },
+    {
+     "id": "b379ce_d029cbcc7c764838b8ae3762da52edf9~mv2.jpg",
+     "altText": "Kompressorn med slang, diffusor, filter och timer"
+    },
+    {
+     "id": "b379ce_e7b64188649f419fb0bc80b9f74f28bc~mv2.jpg",
+     "altText": "Kompressorn snett från sidan med fläktgallret"
+    },
+    {
+     "id": "b379ce_368e8a443cfe457d9b7816abbd5cc626~mv2.jpg",
+     "altText": "Kompressorn sedd från andra sidan"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Trädgårdsskötsel & Bevattning"
+   ],
+   "sku": "FP-dammluftare-590w",
+   "variantId": "740a315f-c7e2-487f-ac43-eaf8645e89a1",
+   "textHash": "2d23f5a2bc580e97",
+   "textTecken": 2492
+  },
+  {
+   "kort": "b9836dce",
+   "pid": "b9836dce-0723-4acd-a20a-e7b6b525ceb3",
+   "namn": "Spegelskåp med LED-ljus 500 x 700 mm, infällt eller på vägg",
+   "slug": "spegelskap-led-belysning",
+   "html": "<p>Ett spegelskåp med LED-ljus för badrummet. Det kan monteras infällt eller på väggen och har spegel både på framsidan och på insidan.</p>\n\n<h2>Ljus efter tillfället</h2>\n<p>Välj starkt ljus när du sminkar dig och svagt varmt ljus när du tvättar dig på natten. Skåpet minns den senaste inställningen.</p>\n\n<h2>Pekstyrning och imskydd</h2>\n<p>Belysningen styrs med en lätt beröring och spegeln har skydd mot imma.</p>\n\n<h2>Mjuk stängning</h2>\n<p>Gångjärnen bromsar dörren så att den stängs tyst och fingrarna skyddas.</p>\n\n<h2>Infällt eller på väggen</h2>\n<p>Skåpet är 125 mm djupt och kan fällas in i väggen eller hängas på den.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>LED-ljus med valbar ljusstyrka</p></li>\n<li><p>Skydd mot imma</p></li>\n<li><p>Mjukstängande dörr</p></li>\n<li><p>Dubbelsidig spegel</p></li>\n<li><p>Minne för ljusinställningen</p></li>\n<li><p>Pekstyrning</p></li>\n<li><p>Mått 500 x 700 mm</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 500 x 125 x 700 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 220 till 240 V, 50 till 60 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 13,5 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Montering:</span> infällt eller på väggen</p></li>\n<li><p><span style=\"font-weight: 700\">Belysning:</span> LED</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka spegeln med en mjuk trasa och håll vatten borta från elanslutningen.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur stort är skåpet?</span></p>\n<p>500 x 125 x 700 mm.</p>\n<p><span style=\"font-weight: 700\">Kan det fällas in?</span></p>\n<p>Ja, det går att fälla in eller hänga på väggen.</p>\n<p><span style=\"font-weight: 700\">Går ljuset att ändra?</span></p>\n<p>Ja, både ljusstyrka och färgton.</p>\n<p><span style=\"font-weight: 700\">Immar spegeln igen?</span></p>\n<p>Spegeln har skydd mot imma.</p>\n<p><span style=\"font-weight: 700\">Vad väger det?</span></p>\n<p>13,5 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Skåpet öppet och tänt, i badrumsmiljö och ett gångjärn i närbild.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Fast anslutning i badrum ska göras av behörig elektriker.</li>\n<li>Bryt strömmen före montering och arbete med elektriska delar.</li>\n<li>Fäst skåpet i en vägg som håller för vikten på 13,5 kg.</li>\n</ul>",
+   "seoTitel": "Spegelskåp med LED 500 x 700 mm | Fyndplats",
+   "seoBesk": "Badrumsskåp med spegel, LED-ljus, imskydd och mjukstängande dörr. Mått 500 x 125 x 700 mm, infällt eller på vägg.",
+   "media": [
+    {
+     "id": "b379ce_52cd899bfe6444adb4540d952587e5e7~mv2.jpg",
+     "altText": "Öppet spegelskåp med glashyllor"
+    },
+    {
+     "id": "b379ce_7043e2d261a84d34ba12a9a1e6c99b3d~mv2.jpg",
+     "altText": "Kvinna målar läpparna framför det tända skåpet"
+    },
+    {
+     "id": "b379ce_4fbf524dfbd242c29e25a6f407cee162~mv2.jpg",
+     "altText": "Tänt spegelskåp på en badrumsvägg"
+    },
+    {
+     "id": "b379ce_22b181b48526411c8e7fcdd253ba74d9~mv2.jpg",
+     "altText": "Stängt spegelskåp med ljusram"
+    },
+    {
+     "id": "b379ce_3be667ebf56e43a7aad1a7bc6108ce4c~mv2.jpg",
+     "altText": "Närbild på gångjärnet"
+    }
+   ],
+   "kat": [
+    "Hem & Inredning",
+    "Badrumsskåp"
+   ],
+   "sku": "FP-spegelskap-led-ljus",
+   "variantId": "38ed5d3e-a66e-4e5b-9db1-db1aa9102faf",
+   "textHash": "bf24dde201ab6968",
+   "textTecken": 2345
+  },
+  {
+   "kort": "7bcdfef5",
+   "pid": "7bcdfef5-3085-4917-b900-25e3ce8937b4",
+   "namn": "Magnetborrmaskin 1400 W för kärnborr upp till 50 mm",
+   "slug": "magnetborrmaskin-1400-w-50-mm",
+   "html": "<p>Magnetborrmaskin på 1400 W som fäster mot stål medan du borrar. För montage, verkstad och stålarbeten.</p>\n\n<h2>Magneten håller emot</h2>\n<p>Magnetfoten drar med upp till 13000 N mot stål och järn, så att maskinen står stadigt vid varje hål.</p>\n\n<h2>Kärnborr och spiralborr</h2>\n<p>Borra kärnhål upp till 50 mm i diameter och 50 mm djup, eller spiralborra 3 till 16 mm ned till 100 mm djup.</p>\n\n<h2>Ställbar för jobbet</h2>\n<p>Välj bland 10 hastighetslägen. Slaget är 190 mm och fästet är av typen Weldon 19,05 mm.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Motor på 1400 W</p></li>\n<li><p>Magnetkraft 13000 N</p></li>\n<li><p>Kärnborr upp till 50 mm</p></li>\n<li><p>Spiralborr 3 till 16 mm</p></li>\n<li><p>10 hastighetslägen</p></li>\n<li><p>Weldonfäste 19,05 mm</p></li>\n<li><p>Spiralborrchuck följer med</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Motor:</span> 1400 W</p></li>\n<li><p><span style=\"font-weight: 700\">Magnetkraft:</span> 13000 N</p></li>\n<li><p><span style=\"font-weight: 700\">Kärnborr:</span> högst 50 mm, djup 50 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Spiralborr:</span> 3 till 16 mm, djup 100 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Slaglängd:</span> 190 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Fäste:</span> Weldon 19,05 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt med tillbehör:</span> 19,7 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka bort spån från magnetfoten efter varje arbete och håll gejden lätt smord.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vad fäster den på?</span></p>\n<p>Ytor av stål och järn.</p>\n<p><span style=\"font-weight: 700\">Hur stora hål klarar den?</span></p>\n<p>Kärnhål upp till 50 mm och spiralborrade hål upp till 16 mm.</p>\n<p><span style=\"font-weight: 700\">Vilket fäste har den?</span></p>\n<p>Weldon 19,05 mm.</p>\n<p><span style=\"font-weight: 700\">Vad får jag med?</span></p>\n<p>En spiralborrchuck och de smådelar som syns på bilden med tillbehör.</p>\n<p><span style=\"font-weight: 700\">Hur tung är den?</span></p>\n<p>19,7 kg med alla tillbehör.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Maskinen från olika håll, tillbehören och märkskylten på baksidan.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Säkra maskinen med säkerhetsrem vid arbete på vägg eller på höjd.</li>\n<li>Använd skyddsglasögon och håll hår och lösa kläder borta från borren.</li>\n<li>Borra i tjockt och rent stål så att magneten får full kraft.</li>\n<li>Dra ur kontakten före byte av borr.</li>\n</ul>",
+   "seoTitel": "Magnetborrmaskin 1400 W, 50 mm kärnborr | Fyndplats",
+   "seoBesk": "Magnetborr på 1400 W med 13000 N magnetkraft, kärnborr upp till 50 mm och spiralborr 3 till 16 mm. 10 hastighetslägen.",
+   "media": [
+    {
+     "id": "b379ce_139eacf6cd79421782ad28409cc708d3~mv2.jpg",
+     "altText": "Gul magnetborrmaskin med matningsspakar"
+    },
+    {
+     "id": "b379ce_7e2990c9b72b46e99bd9c7aafce6f58e~mv2.jpg",
+     "altText": "Maskinen med medföljande tillbehör"
+    },
+    {
+     "id": "b379ce_1e6d85c9e0a148beace06ec7cf6c1f35~mv2.jpg",
+     "altText": "Maskinen sedd framifrån"
+    },
+    {
+     "id": "b379ce_ef3b86581719441eacd73d8ac787e59e~mv2.jpg",
+     "altText": "Maskinen snett framifrån med kylbehållare"
+    },
+    {
+     "id": "b379ce_a5a86ed0fc2746fbb40842c55280bb68~mv2.jpg",
+     "altText": "Maskinens baksida med märkskylt"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Verkstadsmaskiner"
+   ],
+   "sku": "FP-magnetborrmaskin-1400w",
+   "variantId": "8958741f-fdcc-4a42-951c-3df022994f73",
+   "textHash": "036ff0920a5c0fef",
+   "textTecken": 2542
+  },
+  {
+   "kort": "678c9106",
+   "pid": "678c9106-8dfc-4289-8817-57068d3fe72d",
+   "namn": "Batteridriven fogpistol 20 V för 300 ml, 4 hastigheter",
+   "slug": "fogpistol-batteri-20-v-300-ml",
+   "html": "<p>Batteridriven fogpistol för tuber på 300 ml som matar ut fogmassan jämnt. Batteri och snabbladdare följer med.</p>\n\n<h2>Fyra hastigheter</h2>\n<p>Välj matning efter fogen, från 77 till 196 mm i minuten, vid badkar, handfat, dörrar, fönster och golvskarvar.</p>\n\n<h2>Skydd mot dropp</h2>\n<p>Funktionen mot dropp gör att massan slutar rinna när du släpper avtryckaren.</p>\n\n<h2>Uppladdningsbart batteri</h2>\n<p>Batteriet på 20 V och 2000 mAh laddas på 1,25 timmar med den medföljande laddaren.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Batteri 20 V, 2000 mAh</p></li>\n<li><p>4 matningshastigheter</p></li>\n<li><p>Skydd mot dropp</p></li>\n<li><p>För tuber på 300 ml</p></li>\n<li><p>Snabbladdare följer med</p></li>\n<li><p>Fognål följer med</p></li>\n<li><p>Väger 1,5 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 20 V</p></li>\n<li><p><span style=\"font-weight: 700\">Batteri:</span> 2000 mAh</p></li>\n<li><p><span style=\"font-weight: 700\">Laddtid:</span> 1,25 timmar</p></li>\n<li><p><span style=\"font-weight: 700\">Laddarens matning:</span> 100 till 240 V växelström</p></li>\n<li><p><span style=\"font-weight: 700\">Matning:</span> 77 till 196 mm i minuten</p></li>\n<li><p><span style=\"font-weight: 700\">Tub:</span> 300 ml</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 400 x 75 x 250 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 1,5 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka bort fogmassa direkt efter användning och ladda batteriet före längre förvaring.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka tuber passar?</span></p>\n<p>Tuber på 300 ml.</p>\n<p><span style=\"font-weight: 700\">Hur länge laddar batteriet?</span></p>\n<p>1,25 timmar.</p>\n<p><span style=\"font-weight: 700\">Kan jag ändra hastigheten?</span></p>\n<p>Ja, det finns 4 lägen.</p>\n<p><span style=\"font-weight: 700\">Vad får jag med?</span></p>\n<p>Batteri, snabbladdare och en fognål.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>1,5 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Fogpistolen från olika håll och en man som fogar en vägg med den.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Använd handskar och vädra väl när du arbetar med fogmassa.</li>\n<li>Ta ur batteriet innan du rensar pistolen.</li>\n<li>Ladda batteriet med den medföljande laddaren på en torr plats.</li>\n</ul>",
+   "seoTitel": "Batteridriven fogpistol 20 V för 300 ml | Fyndplats",
+   "seoBesk": "Fogpistol med 20 V batteri på 2000 mAh, 4 hastigheter och skydd mot dropp. Snabbladdare och fognål följer med.",
+   "media": [
+    {
+     "id": "b379ce_1b788bf44c8a4003901739aabbadb806~mv2.jpg",
+     "altText": "Röd och svart fogpistol med batteri"
+    },
+    {
+     "id": "b379ce_68b9efd9cd3d48959518b6ddb247397e~mv2.jpg",
+     "altText": "Man med skyddshjälm fogar en vägg med pistolen"
+    },
+    {
+     "id": "b379ce_82dfcd8f80b54ba68d418e24c3643d06~mv2.jpg",
+     "altText": "Pistolen snett framifrån med tubhållaren"
+    },
+    {
+     "id": "b379ce_714c9a4ac8124f5b840b31391525e345~mv2.jpg",
+     "altText": "Pistolen sedd snett bakifrån"
+    },
+    {
+     "id": "b379ce_a100ee5763d24658ba5fec7888b88a78~mv2.jpg",
+     "altText": "Pistolen sedd från sidan"
+    },
+    {
+     "id": "b379ce_6dfd23045753430c94bab5c8848db5b8~mv2.jpg",
+     "altText": "Pistolen snett underifrån med batteriet närmast"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Elverktyg"
+   ],
+   "sku": "FP-fogpistol-20v",
+   "variantId": "1965a1a7-139c-4063-ba43-372ca1734c88",
+   "textHash": "9016fd37d23c21cc",
+   "textTecken": 2388
+  },
+  {
+   "kort": "fa5c395c",
+   "pid": "fa5c395c-2071-47a2-85bb-08873ba24bb0",
+   "namn": "Popup-tält 304,8 x 609,6 cm med väggar, vitt",
+   "slug": "popup-talt-vitt-med-vaggar",
+   "html": "<p>Ett vitt popup-tält på 304,8 x 609,6 cm för trädgårdsfesten, marknaden eller stranden. Stommen av kolstål fälls upp och väggarna ger skydd mot sol och blåst.</p>\n\n<h2>Stor yta under tak</h2>\n<p>Fullt utfällt mäter tältet 304,8 x 609,6 cm, så det får plats med långbord eller försäljningsdiskar.</p>\n\n<h2>Duk mot sol och regn</h2>\n<p>Duken i 500D är belagd med PU-silver. En extra kant och tätningsremsor hjälper till att leda bort regnet.</p>\n\n<h2>Ställbar höjd</h2>\n<p>Välj mellan 3 höjdlägen efter platsen och vad tältet ska användas till.</p>\n\n<h2>Lätt att skylta</h2>\n<p>Fästen för banderoller gör det enkelt att visa vad du säljer på marknaden.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Mått 304,8 x 609,6 cm</p></li>\n<li><p>Stomme av kolstål</p></li>\n<li><p>Duk i 500D med PU-silver</p></li>\n<li><p>3 höjdlägen</p></li>\n<li><p>Fästen för banderoller</p></li>\n<li><p>Väska på hjul för förvaring</p></li>\n<li><p>Väger 38,6 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Utfälld storlek:</span> 304,8 x 609,6 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Väska:</span> 161 x 42 x 42 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Höjdlägen:</span> 3</p></li>\n<li><p><span style=\"font-weight: 700\">Duk:</span> 500D med PU-silver</p></li>\n<li><p><span style=\"font-weight: 700\">Stomme:</span> kolstål</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> vit</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 38,6 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Låt duken torka helt innan tältet packas ned och borsta bort jord och löv.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur stort är tältet?</span></p>\n<p>304,8 x 609,6 cm.</p>\n<p><span style=\"font-weight: 700\">Kan höjden ändras?</span></p>\n<p>Ja, det finns 3 höjdlägen.</p>\n<p><span style=\"font-weight: 700\">Hur tungt är det?</span></p>\n<p>38,6 kg.</p>\n<p><span style=\"font-weight: 700\">Vad är stommen gjord av?</span></p>\n<p>Kolstål.</p>\n<p><span style=\"font-weight: 700\">Vilken färg har det?</span></p>\n<p>Vitt med grå insida.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Tältet med väggar, delarna som hör till och en person som drar väskan.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Fäll upp tältet med minst två personer.</li>\n<li>Förankra tältet med pinnar, linor och fyllda viktpåsar.</li>\n<li>Fäll ihop tältet vid hård vind och kraftigt regn.</li>\n<li>Håll grillar och öppen eld borta från duken.</li>\n</ul>",
+   "seoTitel": "Popup-tält 304,8 x 609,6 cm med väggar | Fyndplats",
+   "seoBesk": "Vitt popup-tält på 304,8 x 609,6 cm med väggar, duk i 500D med PU-silver och stomme av kolstål. 3 höjdlägen, väger 38,6 kg.",
+   "media": [
+    {
+     "id": "b379ce_6ff68ea9dfc14e218f257f69bd6b5f27~mv2.jpg",
+     "altText": "Vitt popup-tält med väggar och delarna framför"
+    },
+    {
+     "id": "b379ce_0a3fcf6fa4f240c2846a548d8975a2ff~mv2.jpg",
+     "altText": "Sällskap samlat kring ett bord i tältet på en gräsmatta"
+    },
+    {
+     "id": "b379ce_eedbc7e27dc348efb0abbe2942d351a6~mv2.jpg",
+     "altText": "Kvinna drar förvaringsväskan framför tältet"
+    },
+    {
+     "id": "b379ce_dd14a0bc97cb4d5199a0ea249f5967b2~mv2.jpg",
+     "altText": "Tältet snett från vänster"
+    },
+    {
+     "id": "b379ce_f039ac8172de45e3a4238d13048b71a4~mv2.jpg",
+     "altText": "Tältet snett från höger"
+    },
+    {
+     "id": "b379ce_4727e9ea0a8b4a17bb94f0a5c99293b8~mv2.jpg",
+     "altText": "Tältet sett lite uppifrån med grå insida"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Solskydd & Paviljonger"
+   ],
+   "sku": "FP-popup-talt-vitt",
+   "variantId": "a93c297b-740a-4b8f-af4c-00e0ab2bc858",
+   "textHash": "155091b3d49e0ab0",
+   "textTecken": 2468
+  },
+  {
+   "kort": "50428bb1",
+   "pid": "50428bb1-3b99-445f-b53d-dae78fdbdeb6",
+   "namn": "Isolerad dryckesdispenser 11,4 liter med kran, röd",
+   "slug": "dryckesdispenser-termo-11-4-liter",
+   "html": "<p>En isolerad dryckesdispenser på 11,4 liter för kaffe, te eller kalla drycker på kaféet, buffén eller festen. Drycken tappas upp direkt ur kranen.</p>\n\n<h2>Håller temperaturen</h2>\n<p>Väggarna har 22 mm isolering som hjälper drycken att hålla sig varm eller sval under serveringen.</p>\n\n<h2>Servera själv</h2>\n<p>Kranen sitter nedtill så att gästerna enkelt fyller sina koppar och glas.</p>\n\n<h2>Stängs med snäpplås</h2>\n<p>Locket låses med en metallspärr och de förstärkta handtagen gör dispensern lätt att bära.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Rymmer 11,4 liter</p></li>\n<li><p>Isolering på 22 mm</p></li>\n<li><p>För varma och kalla drycker</p></li>\n<li><p>Kran för självservering</p></li>\n<li><p>Snäpplås i metall</p></li>\n<li><p>Förstärkta handtag</p></li>\n<li><p>Väger 2,7 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Volym:</span> 11,4 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Isolering:</span> 22 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 2,7 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 295 x 295 x 345 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> röd</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Diska insidan och kranen efter varje användning och låt allt torka med locket öppet.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur mycket rymmer den?</span></p>\n<p>11,4 liter.</p>\n<p><span style=\"font-weight: 700\">Går den att använda till kalla drycker?</span></p>\n<p>Ja, både varma och kalla drycker går bra.</p>\n<p><span style=\"font-weight: 700\">Hur tappar man upp?</span></p>\n<p>Genom kranen nedtill på framsidan.</p>\n<p><span style=\"font-weight: 700\">Hur stängs locket?</span></p>\n<p>Med ett snäpplås i metall.</p>\n<p><span style=\"font-weight: 700\">Hur stor är den?</span></p>\n<p>295 x 295 x 345 mm.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Dispensern från olika håll och öppen med iste och glas bredvid.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Var försiktig när du fyller och bär heta drycker.</li>\n<li>Diska dispensern före första användning.</li>\n<li>Ställ den stadigt på en plan yta.</li>\n</ul>",
+   "seoTitel": "Isolerad dryckesdispenser 11,4 liter | Fyndplats",
+   "seoBesk": "Isolerad dryckesdispenser på 11,4 liter för varma eller kalla drycker, med 22 mm isolering, kran och snäpplås.",
+   "media": [
+    {
+     "id": "b379ce_c6f00bd6f3684416b8a4d9b6e9bc9a9f~mv2.jpg",
+     "altText": "Röd dryckesdispenser med kran och handtag"
+    },
+    {
+     "id": "b379ce_5f17f00de07b4b9d81d4a3428a952cf1~mv2.jpg",
+     "altText": "Dispensern öppen med iste och glas bredvid"
+    },
+    {
+     "id": "b379ce_f63a938ee3a847f0945e611b6195410a~mv2.jpg",
+     "altText": "Dispensern sedd framifrån med snäpplåset"
+    },
+    {
+     "id": "b379ce_8f7295ba1e6640b69a87ed8df8f2ad2f~mv2.jpg",
+     "altText": "Dispensern snett från sidan"
+    },
+    {
+     "id": "b379ce_69a1e77a08bc4d61abd275510fa719d4~mv2.jpg",
+     "altText": "Dispensern med kranen åt vänster"
+    }
+   ],
+   "kat": [
+    "Företag & Proffs",
+    "Storkök & restaurang"
+   ],
+   "sku": "FP-dryckesdispenser-11l",
+   "variantId": "4141f562-5f40-472f-8877-07e0abf17bf7",
+   "textHash": "e91d8af457157e92",
+   "textTecken": 2162
+  }
+ ]
+}
