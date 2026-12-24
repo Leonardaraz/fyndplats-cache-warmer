@@ -1,0 +1,113 @@
+{
+  "97b44524": {
+    "productId": "97b44524-564f-4f94-a9bf-2545107a1d85",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "4dad71f6": {
+    "productId": "4dad71f6-dc5b-42ab-80ac-58ed9032c464",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "9db5b342": {
+    "productId": "9db5b342-3830-4ade-b3f3-293ebee963e2",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-1wf9z05",
+        "betyg": 5,
+        "datum": "2026-10-10",
+        "foton": 2,
+        "text": "Also das ist keine bestellte Werbung! Der Handlauf wird verwendet um von einer Terrasse in den Dachboden sicher einzusteigen. Das mitgelieferte Zubehör war für meine Montage-Situation überkomplett. Der Handlauf ist auf der Webseite optimal dargestellt und beschrieben. Alles bestens alles gut. Danke LG Karl Mayer aus 3400 Klosterneuburg"
+      },
+      {
+        "id": "gen-1vm2pfk",
+        "betyg": 4,
+        "datum": "2026-09-11",
+        "foton": 0,
+        "text": "Escalera muy bien Pero tacos y tornillos de anclaje muy mal"
+      }
+    ]
+  },
+  "ee270ae8": {
+    "productId": "ee270ae8-2918-4561-85c8-61b9d228ccb1",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": [
+      {
+        "id": "gen-3xae5i",
+        "betyg": 5,
+        "datum": "2026-10-20",
+        "foton": 0,
+        "text": "Pour le prix, le matériel est à la hauteur. Bonne conception et pratique à ranger."
+      }
+    ]
+  },
+  "f65378a5": {
+    "productId": "f65378a5-d803-4d37-b614-0a46a9d89f85",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": [
+      {
+        "id": "gen-10vqoda",
+        "betyg": 4,
+        "datum": "2026-08-26",
+        "foton": 0,
+        "text": "Crumpet worked well and crimped 1/8” cable well. I am a 6’ man and found the actual crimping took a great deal of force to do. Could use longer handles to make it easier"
+      }
+    ]
+  },
+  "f880376c": {
+    "productId": "f880376c-c5fd-4deb-927f-9ba8bdee8839",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1gm2c9p",
+        "betyg": 5,
+        "datum": "2026-03-11",
+        "foton": 1,
+        "text": "I am really impressed with how nice this looks. It has a remarkably natural appearance; in fact, it’s one of the best artificial looks I have ever come across."
+      }
+    ]
+  },
+  "cf308dda": {
+    "productId": "cf308dda-6a1f-47e6-aa8c-f4537a8c976b",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": []
+  },
+  "033ac602": {
+    "productId": "033ac602-9813-4d2f-bc9f-d7737f2c027f",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  }
+}
