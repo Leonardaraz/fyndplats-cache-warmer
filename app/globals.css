@@ -1893,12 +1893,19 @@ html[data-mp] .mp-plats:empty::before{content:"";position:absolute;inset:0 0 aut
 .oos-banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#FEF2F2;border:1px solid #FECACA;border-radius:var(--r-md);padding:12px 16px;margin:6px 0 16px}
 .oos-banner-chip{display:inline-block;background:#DC2626;color:#fff;font-weight:800;font-size:var(--text-xs);letter-spacing:.05em;text-transform:uppercase;padding:5px 12px;border-radius:var(--r-pill);flex:none}
 .oos-banner-text{font-size:var(--text-sm);color:#7F1D1D;line-height:1.4}
-/* Länken till "Liknande produkter", på egen rad i rutan. Tryckytan är 44 px;
-   de negativa marginalerna tar tillbaka höjden så att rutan inte växer mer än
-   en textrad. */
-.oos-banner-lank{flex-basis:100%;display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:-10px 0 -12px;font-size:var(--text-sm);font-weight:700;color:#7F1D1D;text-decoration:underline;text-underline-offset:3px}
-.oos-banner-lank:hover{color:#991B1B}
-.oos-banner-lank:focus-visible{outline:2px solid #991B1B;outline-offset:2px;border-radius:3px}
+/* Liknande varor i lager, direkt under beskedet (lib/slut-forslag.ts). Raden är
+   favoritlådans: bild, namn och pris, och hela raden är länken. */
+.oos-forslag{margin:0 0 18px;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:#fff}
+.oos-forslag-rubrik{margin:0;padding:12px 16px 4px;font-size:var(--text-sm);font-weight:700;color:var(--ink)}
+.oos-forslag ul{list-style:none;margin:0;padding:0}
+.oos-forslag li+li{border-top:1px solid var(--line)}
+.oos-forslag-rad{display:flex;align-items:center;gap:14px;min-height:84px;padding:10px 16px;color:var(--ink);text-decoration:none}
+.oos-forslag-rad:hover .oos-forslag-namn{text-decoration:underline}
+.oos-forslag-rad:focus-visible{outline:2px solid var(--brand);outline-offset:-2px;border-radius:var(--r-md)}
+.oos-forslag-bild{flex:none;width:64px;height:64px;border:1px solid var(--line);border-radius:var(--r-sm);object-fit:cover;background:#fff}
+.oos-forslag-text{min-width:0;display:flex;flex-direction:column;gap:3px}
+.oos-forslag-namn{font-size:var(--text-sm);font-weight:600;line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.oos-forslag-pris{font-size:var(--text-base);font-weight:800;font-variant-numeric:tabular-nums}
 .restock-box{margin-top:16px;max-width:460px;background:linear-gradient(180deg,#FFFBF7,var(--warm));border:1px solid #F0E3D6;border-radius:var(--r-lg);padding:20px 20px 22px;box-shadow:var(--e2)}
 .restock-label{display:block;font-size:var(--text-sm);font-weight:700;color:var(--ink);margin-bottom:14px;line-height:1.35}
 /* Vertikal stack: e-postfältet är den visuella hjälten (stort, full bredd),
@@ -1938,7 +1945,7 @@ html[data-mp] .mp-plats:empty::before{content:"";position:absolute;inset:0 0 aut
 .specbox ul{list-style:none;display:flex;flex-direction:column;gap:6px}
 .specbox li{font-size:var(--text-sm);color:#4a443d;padding-left:16px;position:relative}
 .specbox li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--orange)}
-.relsec{border-top:1px solid var(--line);padding-top:56px;scroll-margin-top:var(--ankare)}
+.relsec{border-top:1px solid var(--line);padding-top:56px}
 /* Liknande produkter: .pdp:s 64 px luft under, 10 px marginal och .sec:s 80 px
    ovanför gav 162 px mellan sista fliken och rubriken (Leonard 2026-10-07:
    "lite för stor"). Nu 120 px på dator och 88 px på mobil. */

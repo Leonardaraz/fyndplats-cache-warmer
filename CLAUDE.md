@@ -4479,8 +4479,19 @@ periodens slut.
   `display:contents`). Den står kvar i HTML:en ovanför produkten, för länkarna
   ska finnas där från början (avsnittet om länkar för Google ovan). Flytta den
   inte i JSX:en.
-- **Slutsåld-rutan länkar till `#liknande`** när sidan har "Liknande produkter"
-  (`harLiknande`). Urvalet där är redan bara varor i lager.
+- **En slutsåld vara visar upp till tre varor av samma sort i lager**, direkt
+  under beskedet (`lib/slut-forslag.ts`, 2026-12-24). Sektionen "Liknande
+  produkter" längre ner upprepar dem inte. En vara i lager får sina fyra förslag
+  som förut. Den 10 november var det en länk ner till sektionen.
+  - ☠️ **Bara samma sort** (`SAMMA_TYP`, 0,35 i `lib/related-pick.ts`). Utan
+    gränsen fick lasertag, de mest besökta slutsålda varorna, klätterställningar
+    för småbarn under rubriken "Liknande varor". Mätt på flödets 1 500 slutsålda
+    varor: 1 050 får tre, 88 två, 144 en och 218 ingen. Under gränsen blandas
+    det: en oljepress fick en stekplatta (0,30).
+  - ☠️ Raderna ligger utanför elementet med `role="status"`: en skärmläsare ska
+    läsa upp beskedet, inte tre länkar.
+  - ☠️ Importera aldrig `next/image` som `Image` i `components/productview.tsx`.
+    Köpknappen förladdar korgens bild med webbläsarens `new Image()`.
 - **Raden "4,9 av 5 på Google" vid köpknappen är borttagen** (Leonard
   2026-11-12). Betyget står kvar på startsidan, i sidfoten och på /omdomen,
   och produktsidan hämtar inte längre butiksbetyget.

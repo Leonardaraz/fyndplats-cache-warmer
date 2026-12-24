@@ -14,7 +14,9 @@ import { getProduct, getProducts, getCollections, dedupeProducts, forListings, t
 import { BUTIKENS_MARKE, varumarke } from "../../../lib/varumarke";
 import { valjBrodsmula } from "../../../lib/breadcrumb-category";
 import { categoryIndexable, seoAntalPerKategori } from "../../../lib/category-threshold";
-import { pickRelated } from "../../../lib/related-pick";
+import { pickRelated, SAMMA_TYP } from "../../../lib/related-pick";
+import { I_RUTAN, I_SEKTIONEN, nedanfor } from "../../../lib/slut-forslag";
+import { listPris } from "../../../lib/price-range";
 import { produktGrannar } from "../../../lib/product-neighbours";
 import { ProductBrowse } from "../../../components/product-browse";
 import { harMattVal, mattUppgifter } from "../../../lib/spec-facets";
@@ -392,8 +394,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   // "Liknande produkter": samma sorts vara först, sedan kategori, pris och
   // variation, bara varor i lager och aldrig ett annat djurslag. All logik i den
   // testade rena pickRelated(), se lib/related-pick.ts och
-  // lib/related-products.test.ts.
-  const related: Product[] = await attachRatings(pickRelated(p, all, 4));
+  // lib/related-products.test.ts. En slutsåld vara visar dessutom upp till tre av
+  // samma sort direkt under beskedet, och de upprepas inte här (lib/slut-forslag.ts).
+  const iRutan = p.inStock ? [] : pickRelated(p, all, I_RUTAN, SAMMA_TYP);
+  const related: Product[] = await attachRatings(nedanfor(pickRelated(p, all, I_SEKTIONEN + iRutan.length), iRutan));
 
   // Föregående/nästa, så man slipper backa till kategorisidan för varje produkt.
   //
@@ -554,9 +558,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           reviewCount={trustpilotBU ? 0 : reviewData.count}
           reviewAverage={trustpilotBU ? null : reviewData.average}
           gpsrHtml={gpsrHtml}
-          // Samma villkor som sektionen nedan: länken i Slutsåld-rutan får
-          // aldrig peka på en sektion som inte renderas.
-          harLiknande={related.length >= 2}
+          slutForslag={iRutan.map((v) => ({ slug: v.slug, namn: v.name, bild: v.img, pris: listPris(v) }))}
           nyckelfakta={nyckelfakta}
           matt={matt}
           mattFoto={mattBild}
@@ -576,8 +578,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       )}
 
       {related.length >= 2 && (
-        // id="liknande": målet för länken i Slutsåld-rutan (ProductView).
-        <section className="sec relsec" id="liknande">
+        <section className="sec relsec">
           <div className="container">
             <div className="sechead"><div className="eyebrow">Upptäck mer</div><h2>Liknande produkter</h2></div>
             <div className="prodgrid listgrid">

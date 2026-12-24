@@ -377,7 +377,7 @@ describe("produktsidans huvudbild börjar hämtas i trycket", () => {
   it("produktkortet: musen vid knapptrycket, fingret först vid klicket", () => {
     const lank = las("components", "prefetch-link.tsx");
     assert.match(lank, /if \(e\.pointerType === "mouse"\) varmHjaltebild\(hjaltebild, e\.currentTarget\);/);
-    assert.match(lank, /onClick=\{\(e\) => varmHjaltebild\(hjaltebild, e\.currentTarget\)\}/);
+    assert.match(lank, /onClick=\{\(e\) => \{\s+varmHjaltebild\(hjaltebild, e\.currentTarget\);\s+vidKlick\?\.\(\);\s+\}\}/);
     // En beröring kan vara början på en rullning: där hämtas ingen bild.
     const beroring = /onTouchStart=\{\(\) => \{([\s\S]*?)\}\}/.exec(lank)?.[1] ?? "";
     assert.doesNotMatch(beroring, /varmHjaltebild/);
