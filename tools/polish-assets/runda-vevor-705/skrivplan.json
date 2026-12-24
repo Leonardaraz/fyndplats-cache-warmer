@@ -281,45 +281,6 @@
    "variantId": "2dad5a53-a1b6-4ba1-8823-f37aeea37524",
    "textHash": "41c2960ff2263cb9",
    "textTecken": 2346
-  },
-  {
-   "kort": "7d9018db",
-   "pid": "7d9018db-c2c3-4ba6-a729-fc9c4667afd6",
-   "namn": "Hallträd med skobänk och klädhängare, 1015 x 400 x 1830 mm",
-   "slug": "halltrad-med-skobank-och-kladhangare",
-   "html": "<p>Hallträd på 1015 x 400 x 1830 mm med krokar, hyllplan, vadderad sittbänk och skoförvaring i ett stycke.</p>\n\n<h2>Allt på ett ställe</h2>\n<p>Häng jackor och väskor på krokarna, lägg småsaker överst och ställ skorna på hyllorna under bänken.</p>\n\n<h2>Sitt när du tar på skorna</h2>\n<p>Bänken har en vadderad sits på 480 mm höjd, så att det går lätt att knyta skorna.</p>\n\n<h2>Står stadigt</h2>\n<p>Fötterna går att justera och tippskyddet fästs i väggen. Stommen är svart och hyllplanen har trämönster.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Mått 1015 x 400 x 1830 mm</p></li>\n<li><p>Vadderad sits på 480 mm</p></li>\n<li><p>Krokar för kläder och väskor</p></li>\n<li><p>Skohyllor under bänken</p></li>\n<li><p>Hylla högst upp</p></li>\n<li><p>Tippskydd för väggen</p></li>\n<li><p>Justerbara fötter</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått (B x D x H):</span> 1015 x 400 x 1830 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Övre fack:</span> 970 x 400 x 165 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Nedre fack:</span> 970 x 400 x 165 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Sitthöjd:</span> 480 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Stomme:</span> Svart</p></li>\n<li><p><span style=\"font-weight: 700\">Fötter:</span> Justerbara</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av hyllor och sits med en lätt fuktad trasa och kontrollera då och då att skruvarna sitter åt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur brett är det?</span></p>\n<p>1015 mm.</p>\n<p><span style=\"font-weight: 700\">Hur högt är det?</span></p>\n<p>1830 mm.</p>\n<p><span style=\"font-weight: 700\">Hur hög är sitsen?</span></p>\n<p>480 mm.</p>\n<p><span style=\"font-weight: 700\">Ska det fästas i väggen?</span></p>\n<p>Ja, fäst tippskyddet i väggen.</p>\n<p><span style=\"font-weight: 700\">Går golvet att jämna ut efter?</span></p>\n<p>Ja, fötterna kan justeras.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Hallträdet framifrån och snett, inrett med kläder, väskor och skor som säljs separat.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Fäst tippskyddet i väggen innan möbeln används.</li>\n<li>Häng de tyngsta plaggen nära mitten så att belastningen blir jämn.</li>\n<li>Lägg lätta saker högst upp.</li>\n</ul>",
-   "seoTitel": "Hallträd med skobänk och krokar, 1830 mm | Fyndplats",
-   "seoBesk": "Hallträd på 1015 x 400 x 1830 mm med krokar, hyllor, vadderad sittbänk och skoförvaring. Justerbara fötter och tippskydd för väggen.",
-   "media": [
-    {
-     "id": "b379ce_f8907ff3e8d84c11b0e2b532884fe8a7~mv2.jpg",
-     "altText": "Hallträd med väska och jackor, skor på hyllorna"
-    },
-    {
-     "id": "b379ce_75469d9ea0a64440bbfaa1778c57f431~mv2.jpg",
-     "altText": "Hallträdet i en ljus hall intill en trappa"
-    },
-    {
-     "id": "b379ce_d21c9c6f09f24cb194c17d291de54600~mv2.jpg",
-     "altText": "Hallträdet sett snett med rosa väska och halsduk"
-    },
-    {
-     "id": "b379ce_d6f52def08dd4d03be23af74933b5f95~mv2.jpg",
-     "altText": "Hallträdet sett från andra sidan med korg under bänken"
-    },
-    {
-     "id": "b379ce_bc54e829c4124b05998b85e626c1a30c~mv2.jpg",
-     "altText": "Hallträdet sett framifrån med kläder och skor"
-    }
-   ],
-   "kat": [
-    "Möbler",
-    "Klädhängare & hallmöbler"
-   ],
-   "sku": "FP-halltrad-skobank",
-   "variantId": "9f424458-4dbd-4e69-9ed4-93d1f41af502",
-   "textHash": "bd0fe0b1c998b5dc",
-   "textTecken": 2282
   }
  ]
 }

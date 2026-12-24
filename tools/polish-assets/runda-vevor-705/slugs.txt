@@ -5,4 +5,3 @@ e95e7e6a flakstall-pickup-justerbart-363-kg
 dae20dbe garagegolvmatta-pvc-durkmonster
 8e68bc53 gravitationsfilter-vatten-5-68-liter
 16004277 bankskiva-tvattmaskin-torktumlare-gra
-7d9018db halltrad-med-skobank-och-kladhangare
