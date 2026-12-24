@@ -1,0 +1,7 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+297311b2 4 13 var sin storlek eller färg, bilden hör till eget val
+297311b2 3 16 var sin storlek eller färg, bilden hör till eget val
+297311b2 3 12 var sin storlek eller färg, bilden hör till eget val
+297311b2 1 15 var sin storlek eller färg, bilden hör till eget val
+8d7f5c96 1 4 var sin storlek eller färg, bilden hör till eget val
+d14da797 6 8 samma uppställning för två slanglängder, en bild per val
