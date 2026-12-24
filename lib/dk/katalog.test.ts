@@ -42,6 +42,16 @@ test("☠️ en vara utan pris, stoppad eller avstängd visas inte i någon list
   assert.deepEqual([...k.adresser.keys()], ["vare-a", "vare-b"]);
 });
 
+test("en temasida samlar flera kategorier, en vara i taget ur var och en, och är ingen avdelning", () => {
+  const v = (id: string, kategori: string, ordning: number) => vara(id, { kategori, ordning });
+  const alla = [v("bur1", "bure", 1), v("bur2", "bure", 2), v("seng1", "senge", 1), v("bord1", "borde", 1)];
+  const tema = kat("til-dig-med-hund", ["seng1"], { avdelning: "tema", samler: ["bure", "senge", "findes-ikke"] });
+  const k = katalog(alla, Object.fromEntries(alla.map((x) => [x._id, pris()])), [kat("moebler", [], { avdelning: null }), kat("bure", []), kat("senge", []), kat("borde", []), tema]);
+  assert.deepEqual(k.listor.get("til-dig-med-hund")!.map((x) => x.id), ["seng1", "bur1", "bur2"]);
+  assert.deepEqual(k.avdelningar.map((a) => a._id), ["moebler"]);
+  assert.equal(k.listor.get("moebler")!.length, 4);
+});
+
 test("varje variant har sitt eget pris och lager, och kortet visar lägsta köpbara", () => {
   const p = pris({ varianter: [{ variant: "v1", pris: 100, lager: 0 }, { variant: "v2", pris: 150, lager: 2 }], pris: 150 });
   const k = katalog([medFarg("a")], { a: p });

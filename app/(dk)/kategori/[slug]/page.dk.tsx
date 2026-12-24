@@ -40,7 +40,9 @@ export default async function Kategoriside({ params }: Props) {
   const { butik, kategori, kort } = x;
   const afdeling = kategori.avdelning ? butik.kategorier.get(kategori.avdelning) : undefined;
   const gren = butik.avdelningar.find((a) => a._id === (kategori.avdelning ?? kategori._id));
-  const naboer = (gren?.kategorier ?? []).filter((k) => k._id !== kategori._id && (butik.listor.get(k._id)?.length ?? 0) > 0);
+  // En temasida viser de kategorier, den samler. Ellers er det søskende i samme afdeling.
+  const beslaegtede = kategori.samler?.flatMap((id) => butik.kategorier.get(id) ?? []) ?? gren?.kategorier ?? [];
+  const naboer = beslaegtede.filter((k) => k._id !== kategori._id && (butik.listor.get(k._id)?.length ?? 0) > 0);
   const billede = kategori.bild ?? kort.find((k) => k.bild2)?.bild2 ?? kort[0]?.bild;
   const fragor = kategori.text?.fragor ?? [];
   return (
@@ -65,7 +67,7 @@ export default async function Kategoriside({ params }: Props) {
         <div className="container">
           {naboer.length > 0 && (
             <Underkategorier
-              navn={afdeling ? `Mere i ${afdeling.namn}` : `Kategorier i ${kategori.namn}`}
+              navn={afdeling ? `Mere i ${afdeling.namn}` : kategori.samler ? "Kategorier" : `Kategorier i ${kategori.namn}`}
               alle={!afdeling}
               liste={naboer.map((k) => {
                 const l = butik.listor.get(k._id)!;

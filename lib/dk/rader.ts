@@ -103,6 +103,7 @@ export function tillKategori(r: Rad | null | undefined): Kategorirad | null {
   const stycken = par(t.stycken);
   const fragor = par(t.fragor);
   const sokord = texter(x.sokord);
+  const samler = texter(x.samler);
   const [bild] = tillBild(x.bild);
   return {
     _id: text(x._id),
@@ -113,6 +114,7 @@ export function tillKategori(r: Rad | null | undefined): Kategorirad | null {
     beskrivning: text(x.beskrivning),
     varor: texter(x.varor),
     ...(sokord.length ? { sokord } : {}),
+    ...(samler.length ? { samler } : {}),
     ...(bild ? { bild } : {}),
     ...(stycken.length || fragor.length ? { text: { ...(stycken.length ? { stycken } : {}), ...(fragor.length ? { fragor } : {}) } } : {}),
   };

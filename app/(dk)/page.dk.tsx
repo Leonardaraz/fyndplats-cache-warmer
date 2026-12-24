@@ -3,11 +3,12 @@ import "../startsida.css";
 import Image from "next/image";
 import Link from "next/link";
 import { Schema } from "../../components/dk/broedkrummer";
+import { Blogkort } from "../../components/dk/blogkort";
 import { Varekort } from "../../components/dk/varekort";
 import { mobilnavn } from "../../lib/dk/betalsaet";
 import { bildAdress } from "../../lib/dk/billede";
-import { hamtaInstallningar, hamtaKatalog } from "../../lib/dk/data";
-import { startsidansVaror, type Kort } from "../../lib/dk/katalog";
+import { hamtaBlog, hamtaInstallningar, hamtaKatalog } from "../../lib/dk/data";
+import { startsidansVaror, visasForGoogle, type Kort } from "../../lib/dk/katalog";
 import { kr } from "../../lib/dk/pris";
 import { returKort } from "../../lib/dk/retur";
 import { tillatelser } from "../../lib/dk/lage";
@@ -30,7 +31,9 @@ const Ikon = ({ d }: { d: string }) => (
 );
 
 export default async function Forside() {
-  const [butik, inst] = await Promise.all([hamtaKatalog(), hamtaInstallningar()]);
+  const [butik, inst, indlaeg] = await Promise.all([hamtaKatalog(), hamtaInstallningar(), hamtaBlog()]);
+  const guider = indlaeg.slice(0, 3);
+  const temaer = [...butik.kategorier.values()].filter((k) => k.samler && visasForGoogle(butik.listor.get(k._id) ?? [])).sort((a, b) => a.ordning - b.ordning);
   const { kop } = tillatelser(inst.lage);
   // En vara ur varje avdelnings första kategorier, så att raden visar bredden.
   const fraAfdeling = (id: string, antal: number): Kort[] => {
@@ -154,6 +157,39 @@ export default async function Forside() {
           )
         );
       })}
+      {temaer.length > 0 && (
+        <section className="sec dk-temaer">
+          <div className="container">
+            <div className="h2rad">
+              <h2>Find efter behov</h2>
+            </div>
+            <nav className="dk-prislinks" aria-label="Find efter behov">
+              {temaer.map((t) => (
+                <Link key={t._id} href={`/kategori/${t._id}`} prefetch={false}>
+                  {t.namn}
+                </Link>
+              ))}
+            </nav>
+          </div>
+        </section>
+      )}
+      {guider.length === 3 && (
+        <section className="sec dk-blog">
+          <div className="container">
+            <div className="h2rad">
+              <h2>Guider og gode råd</h2>
+              <Link className="h2lank" href="/blog" prefetch={false}>
+                Se alle <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+            <div className="prodgrid">
+              {guider.map((p) => (
+                <Blogkort key={p.slug} p={p} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
       {!kop && (
         <section className="sec">
           <div className="container dk-aabner-boks">

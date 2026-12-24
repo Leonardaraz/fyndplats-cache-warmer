@@ -76,6 +76,8 @@ export interface Kategorirad {
   beskrivning: string;
   /** Varor som ska stå först, eller som hör hemma här också. Resten kommer efter varans egen kategori. */
   varor: string[];
+  /** En temasida ("Til dig med hund", avdelning "tema") samlar de här kategoriernas varor. */
+  samler?: string[];
   /** Ord som kunder söker på, som "natbord" för sengeborde. */
   sokord?: string[];
   /** Miljöbilden överst på sidan och på startsidan. Utan den tas en ur varorna. */
@@ -168,8 +170,11 @@ export function byggKatalog(varorna: Vararad[], priser: Map<string, Prisrad>, ka
     if (l) l.push(v);
     else egna.set(v.kategori, [v]);
   }
+  const iKategorin = (id: string) => (egna.get(id) ?? []).sort((a, b) => a.ordning - b.ordning).map((v) => v._id);
+  /** En ur varje kategori i taget, så att en temasida visar bredden redan i första raden. */
+  const varvas = (listorna: string[][]) => Array.from({ length: Math.max(0, ...listorna.map((l) => l.length)) }, (_, i) => listorna.flatMap((l) => l[i] ?? [])).flat();
   /** Först varorna i radens egen lista, i den ordningen. Sedan resten av kategorins varor. */
-  const varornaI = (k: Kategorirad) => [...new Set([...k.varor, ...(egna.get(k._id) ?? []).sort((a, b) => a.ordning - b.ordning).map((v) => v._id)])];
+  const varornaI = (k: Kategorirad) => [...new Set([...k.varor, ...(k.samler ? varvas(k.samler.map(iKategorin)) : iKategorin(k._id))])];
   const listor = new Map<string, Kort[]>();
   for (const k of kategorierna) if (k.avdelning) listor.set(k._id, utsaldaSist(korten(varornaI(k))));
   for (const a of avdelningar) listor.set(a._id, utsaldaSist(korten([...new Set([...a.kategorier.flatMap(varornaI), ...varornaI(a)])])));

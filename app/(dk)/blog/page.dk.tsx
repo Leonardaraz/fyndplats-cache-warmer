@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
+import { Blogkort } from "../../../components/dk/blogkort";
 import { Broedkrummer } from "../../../components/dk/broedkrummer";
-import { bildAdress } from "../../../lib/dk/billede";
 import { hamtaBlog, hamtaInstallningar } from "../../../lib/dk/data";
 import { sideMeta } from "../../../lib/dk/seo";
 
@@ -23,13 +21,7 @@ export default async function Blog() {
         <p className="dk-led">Mål, materialer og de fejl, det er lettest at undgå, før du køber.</p>
         <div className="prodgrid">
           {indlaeg.map((p, i) => (
-            <Link key={p.slug} className="prod blogg-kort" href={`/blog/${p.slug}`} prefetch={false}>
-              <div className="pimg">{p.billede && <Image src={bildAdress(p.billede)} alt="" fill sizes="(min-width: 1000px) 267px, 46vw" style={{ objectFit: "cover" }} priority={i < 2} />}</div>
-              <div className="pbody">
-                <h2 className="pname">{p.overskrift}</h2>
-                <p className="dk-blog-kort">{p.beskrivelse}</p>
-              </div>
-            </Link>
+            <Blogkort key={p.slug} p={p} foerst={i < 2} />
           ))}
         </div>
       </div>
