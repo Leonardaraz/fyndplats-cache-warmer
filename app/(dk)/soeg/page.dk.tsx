@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Vareliste } from "../../../components/dk/vareliste";
 import { hamtaInstallningar, hamtaKatalog } from "../../../lib/dk/data";
 import { sideMeta } from "../../../lib/dk/seo";
-import { soegKategorier, soegVarer } from "../../../lib/dk/soegesvar";
+import { soegeside, soegKategorier } from "../../../lib/dk/soegesvar";
 
 type Props = { searchParams: Promise<{ q?: string | string[] }> };
 const laes = async (p: Props["searchParams"]) => {
@@ -18,7 +18,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 
 export default async function Soegeside({ searchParams }: Props) {
   const [q, butik] = await Promise.all([laes(searchParams), hamtaKatalog()]);
-  const varer = soegVarer(butik, q);
+  const { varer, iAlt } = soegeside(butik, q);
   const kategorier = q ? soegKategorier(butik, q, 8) : [];
   return (
     <section className="sec dk-soeg">
@@ -37,7 +37,14 @@ export default async function Soegeside({ searchParams }: Props) {
           </div>
         )}
         {varer.length > 0 ? (
-          <Vareliste key={q} kort={varer} />
+          <>
+            {iAlt > varer.length && (
+              <p className="sok-besked">
+                Her er de {varer.length} bedste af {iAlt.toLocaleString("da-DK")} varer. Vælg en kategori, eller skriv et ord mere, så finder du den hurtigere.
+              </p>
+            )}
+            <Vareliste key={q} kort={varer} />
+          </>
         ) : (
           <>
             <p className="sok-besked">{q ? "Ingen varer matcher din søgning. Prøv et kortere ord, eller vælg en afdeling herunder." : "Skriv i søgefeltet, eller vælg en afdeling herunder."}</p>

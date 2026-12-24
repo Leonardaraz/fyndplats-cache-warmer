@@ -13,6 +13,13 @@ type Butik = Pick<Katalog, "kort" | "kategorier" | "listor"> & { index: Sokindex
 
 export const soegVarer = (b: Butik, q: string): Kort[] => sok(b.index, q).flatMap((id) => b.kort.get(id) ?? []);
 
+/** Så mange varer visar söksidan. "Stol" ger över 900, och hela listan i sidan är 700 kB. */
+const SIDENS_VARER = 240;
+export function soegeside(b: Butik, q: string): { varer: Kort[]; iAlt: number } {
+  const alle = soegVarer(b, q);
+  return { varer: alle.slice(0, SIDENS_VARER), iAlt: alle.length };
+}
+
 /** Kategorier där ett ord i namnet eller sökorden börjar som frågan. */
 export function soegKategorier(b: Butik, q: string, max = 3): { navn: string; href: string }[] {
   const f = sokform(q.trim());

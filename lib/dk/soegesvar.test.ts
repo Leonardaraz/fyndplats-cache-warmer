@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { byggSokindex } from "./sok.ts";
-import { forslagFor, soegKategorier } from "./soegesvar.ts";
+import { forslagFor, soegeside, soegKategorier } from "./soegesvar.ts";
 import type { Kategorirad, Kort } from "./katalog.ts";
 
 const kort = (id: string, namn: string): Kort => ({ id, namn, adress: id, kategori: "hojbede", pris: 100, fran: false, iLager: true });
@@ -24,4 +24,13 @@ test("forslagene har varor, antal och kategorier", () => {
 test("en kategori utan varor föreslås aldrig, och namnet går före sökorden", () => {
   assert.deepEqual(soegKategorier(butik, "høj").map((k) => k.navn), ["Højbede", "Drivhuse"]);
   assert.deepEqual(soegKategorier(butik, "h"), []);
+});
+
+test("en bred søgning viser de bedste træffere og siger hvor mange der er i alt", () => {
+  const kort = new Map(Array.from({ length: 700 }, (_, i) => [`v${i}`, { id: `v${i}`, namn: `Stol ${i}` }]));
+  const index = byggSokindex([...kort.values()].map((k) => ({ id: k.id, namn: k.namn, kategori: "Stole", sokord: [], val: [], iLager: true })));
+  const svar = soegeside({ kort, index } as never, "stol");
+  assert.equal(svar.iAlt, 700);
+  assert.equal(svar.varer.length, 240);
+  assert.deepEqual(soegeside({ kort, index } as never, "stol 12").varer.map((k) => k.id).includes("v12"), true);
 });
