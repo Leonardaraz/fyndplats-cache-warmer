@@ -13,6 +13,7 @@
 
 import type { FulfillmentTask, WixOrder } from "@/lib/orders/types";
 import { vantadeUppgifter } from "@/lib/orders/tasks";
+import { orderLand } from "@/lib/orders/order-land";
 import type { SyncLogEntry } from "@/lib/sync/sync-log";
 import { isTerminal } from "@/lib/orders/status";
 
@@ -36,12 +37,34 @@ export const POLL_ERROR_WINDOW_MS = 24 * HOUR;
  *  FULLY_REFUNDED/NOT_PAID/PENDING ger ingen fulfillment-plikt. */
 export const ACTIONABLE_PAYMENT = new Set(["PAID", "PARTIALLY_PAID", "PARTIALLY_REFUNDED"]);
 
+/**
+ * Så står en order hos Wix när pengarna är reserverade men inte dragna.
+ *
+ * ☠️ GÄLLER BARA DANSKA ORDRAR. De skapas i Wix först när kundens pengar är
+ * reserverade, och pengarna dras när varan har skickats. En svensk order med samma
+ * status är obetald: då har kunden lämnat kassan, eller också väntar ordern på en
+ * förskottsbetalning.
+ */
+const RESERVERAD = new Set(["NOT_PAID", "PENDING", "PENDING_MERCHANT"]);
+
+/**
+ * Ska varorna på ordern beställas och skickas? Betald, eller en dansk order med
+ * reserverade pengar. Vakten och återhämtningen frågar samma funktion, så att de
+ * aldrig blir oense om vilken order som är tappad.
+ */
+export function harLeveransplikt(o: { paymentStatus?: string; currency?: string | null }): boolean {
+  const status = o.paymentStatus ?? "";
+  return ACTIONABLE_PAYMENT.has(status) || (orderLand(o) === "DK" && RESERVERAD.has(status));
+}
+
 /** Minimal orderbild — mappas från lib/wix/orders.fetchOrders i routen. */
 export interface GuardOrderInput {
   id: string;
   number?: string;
   createdAt?: string;
   paymentStatus?: string;
+  /** Orderns valuta, som säger vilket land den hör till (lib/orders/order-land.ts). */
+  currency?: string;
   /**
    * Nycklarna (`order:rad`) till de uppgifter ordern ska ha: en per orderrad,
    * ur `deriveTasks`. Med dem jämför vakten per rad, så att en order med en
@@ -64,6 +87,7 @@ export function tillVaktensOrder(o: WixOrder): GuardOrderInput {
     number: o.number,
     createdAt: o._createdDate ?? o.createdDate,
     paymentStatus: o.paymentStatus,
+    ...(o.currency ? { currency: o.currency } : {}),
     // En nyckel per orderrad, ur SAMMA härledning som webhooken och
     // återhämtningen använder.
     expectedTaskIds: vantadeUppgifter(o),
@@ -138,7 +162,7 @@ export function buildGuardFindings(input: {
   const orderIdsWithTasks = new Set(tasks.map((t) => t.orderId));
   const missingTasks: GuardMissingOrder[] = [];
   for (const o of orders) {
-    if (!ACTIONABLE_PAYMENT.has(o.paymentStatus ?? "")) continue;
+    if (!harLeveransplikt(o)) continue;
     const created = o.createdAt ? Date.parse(o.createdAt) : NaN;
     if (!Number.isFinite(created) || nowMs - created < TASK_GRACE_MS) continue;
     const vantade = o.expectedTaskIds;

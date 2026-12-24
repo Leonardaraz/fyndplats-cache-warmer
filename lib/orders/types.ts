@@ -127,6 +127,8 @@ export interface WixOrder {
   // Orderns egen status (APPROVED, CANCELED …). Återhämtningen skapar aldrig
   // uppgifter för en avbruten order, också om den fortfarande står som betald.
   status?: string;
+  // Säger vilket land ordern hör till (lib/orders/order-land.ts).
+  currency?: string;
   createdDate?: string;
   _createdDate?: string;
   lineItems?: WixLineItem[];

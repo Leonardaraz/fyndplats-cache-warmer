@@ -724,3 +724,35 @@ describe("buildGuardEmail — VEVOR-sidor utan komplett produktsäkerhet", () =>
     expect(email.text).not.toContain("VEVOR");
   });
 });
+
+// En dansk order skapas i Wix när pengarna är reserverade, och de dras först när
+// varan har skickats. Hos Wix står den då som obetald eller väntande, och utan
+// undantaget hade varken vakten eller återhämtningen sett den.
+describe("en dansk order med reserverade pengar", () => {
+  const sen = iso(TASK_GRACE_MS + HOUR);
+  const dansk = (paymentStatus: string) => order({ id: "dk1", currency: "DKK", paymentStatus, createdAt: sen });
+
+  it("☠️ syns i vakten när uppgiften saknas", () => {
+    for (const status of ["NOT_PAID", "PENDING", "PENDING_MERCHANT", "PAID", "PARTIALLY_REFUNDED"]) {
+      expect(findings({ orders: [dansk(status)] }).missingTasks, status).toHaveLength(1);
+    }
+  });
+
+  it("men inte när reservationen är borta eller pengarna är tillbaka", () => {
+    for (const status of ["CANCELED", "DECLINED", "FULLY_REFUNDED", "UNSPECIFIED", ""]) {
+      expect(findings({ orders: [dansk(status)] }).missingTasks, status).toHaveLength(0);
+    }
+  });
+
+  it("en svensk obetald order är fortfarande ingen order att leverera", () => {
+    for (const currency of ["SEK", undefined]) {
+      for (const status of ["NOT_PAID", "PENDING", "PENDING_MERCHANT"]) {
+        expect(findings({ orders: [order({ currency, paymentStatus: status, createdAt: sen })] }).missingTasks).toHaveLength(0);
+      }
+    }
+  });
+
+  it("valutan följer med från Wix till vakten", () => {
+    expect(tillVaktensOrder({ id: "dk1", currency: "DKK", paymentStatus: "NOT_PAID" } as WixOrder).currency).toBe("DKK");
+  });
+});

@@ -24,6 +24,7 @@
 
 import { escapeHtml } from "../email/html";
 import { ACTIONABLE_PAYMENT } from "./guard";
+import { arSvenskOrder } from "./order-land";
 import { KUND_BRAND, kundSidfotText } from "../email/kundmejl";
 
 /** Säljaren, som på butikens sekretesspolicy och i `app/layout.tsx` (headless-site). */
@@ -67,8 +68,8 @@ export const FORSKOTT_DAGAR = 10;
 export const FORSKOTT_MARKOR = "Förskottsfaktura";
 
 /** En förskottsorder: lagd för hand (eller av butiken) med markören först i noteringen. */
-export function arForskottsorder(o: Pick<FakturaOrder, "channelInfo" | "buyerNote">): boolean {
-  if (o.channelInfo?.type !== "BACKOFFICE_MERCHANT") return false;
+export function arForskottsorder(o: Pick<FakturaOrder, "channelInfo" | "buyerNote" | "currency">): boolean {
+  if (!arSvenskOrder(o) || o.channelInfo?.type !== "BACKOFFICE_MERCHANT") return false;
   return (o.buyerNote ?? "").trim().toLowerCase().startsWith(FORSKOTT_MARKOR.toLowerCase());
 }
 
@@ -77,7 +78,7 @@ export function arForskottsorder(o: Pick<FakturaOrder, "channelInfo" | "buyerNot
  * som inte är betald. Samma betalstatusar som vakten och återhämtningen
  * (ACTIONABLE_PAYMENT), så att de tre aldrig blir oense.
  */
-export function vantarPaForskottsbetalning(o: Pick<FakturaOrder, "channelInfo" | "buyerNote" | "paymentStatus">): boolean {
+export function vantarPaForskottsbetalning(o: Pick<FakturaOrder, "channelInfo" | "buyerNote" | "paymentStatus" | "currency">): boolean {
   return arForskottsorder(o) && !ACTIONABLE_PAYMENT.has(o.paymentStatus ?? "");
 }
 
@@ -117,9 +118,9 @@ export interface Foretagsuppgifter {
 
 /** Ett betalt köp ur kassan som kan ha gjorts som företag. Beslutet avgör sedan. */
 export function arKassakop(
-  o: Pick<FakturaOrder, "channelInfo" | "status" | "paymentStatus" | "createdDate" | "_createdDate" | "purchaseFlowId">,
+  o: Pick<FakturaOrder, "channelInfo" | "status" | "paymentStatus" | "createdDate" | "_createdDate" | "purchaseFlowId" | "currency">,
 ): boolean {
-  if (o.channelInfo?.type === "BACKOFFICE_MERCHANT") return false;
+  if (!arSvenskOrder(o) || o.channelInfo?.type === "BACKOFFICE_MERCHANT") return false;
   if (o.status === "CANCELED" || o.status === "INITIATED") return false;
   if (!KASSAKVITTO_BETALD.has(o.paymentStatus ?? "")) return false;
   if (!o.purchaseFlowId) return false;
@@ -282,8 +283,9 @@ export interface Faktura {
 }
 
 /** En order som ska faktureras härifrån: lagd för hand i Wix, inte avbruten. */
-export function arFakturaorder(o: Pick<FakturaOrder, "channelInfo" | "status" | "createdDate" | "_createdDate">): boolean {
-  if (o.channelInfo?.type !== "BACKOFFICE_MERCHANT") return false;
+export function arFakturaorder(o: Pick<FakturaOrder, "channelInfo" | "status" | "createdDate" | "_createdDate" | "currency">): boolean {
+  // Säljaren, momsen och texterna här är svenska (lib/orders/order-land.ts).
+  if (!arSvenskOrder(o) || o.channelInfo?.type !== "BACKOFFICE_MERCHANT") return false;
   if (o.status === "CANCELED" || o.status === "INITIATED") return false;
   const skapad = o.createdDate ?? o._createdDate;
   return Boolean(skapad && skapad >= FAKTURA_FRAN);
@@ -534,7 +536,7 @@ export function kvittoForArkiv(
   betalning: Betalningsuppgifter,
 ): ArkivUtfall {
   const kopare = o.buyerInfo?.email?.trim().toLowerCase();
-  if (!kopare || kopare !== epost.trim().toLowerCase()) return { ok: false, skal: "inte-din" };
+  if (!arSvenskOrder(o) || !kopare || kopare !== epost.trim().toLowerCase()) return { ok: false, skal: "inte-din" };
   if (o.status === "CANCELED" || o.status === "INITIATED") return { ok: false, skal: "avbruten" };
   if (!KVITTO_BETALD.has(o.paymentStatus ?? "")) return { ok: false, skal: "obetald" };
   if (o.channelInfo?.type === "BACKOFFICE_MERCHANT") {

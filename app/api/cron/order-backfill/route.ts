@@ -79,8 +79,9 @@ async function handle(req: NextRequest) {
         // vid 403/404 (saknad scope), och då drar återhämtningen slutsatsen att
         // inga ordrar saknas. Nätet hade slutat fungera utan att någon kunde se
         // det — samma klass av fel som det nätet finns för att fånga.
+        // Alla länder: en vara ska beställas oavsett var kunden bor.
         listOrders: async (sinceIso) =>
-          (await fetchOrders(sinceIso, { maxPages: 5, strict: true })) as unknown as WixOrder[],
+          (await fetchOrders(sinceIso, { maxPages: 5, strict: true, land: "alla" })) as unknown as WixOrder[],
         listTasks: () => store.listTasks(),
         createTaskIfAbsent: (task) => store.createTaskIfAbsent(task),
       },

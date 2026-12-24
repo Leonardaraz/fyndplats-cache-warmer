@@ -35,7 +35,7 @@
 import type { WixOrder } from "@/lib/orders/types";
 import type { FulfillmentTask } from "@/lib/orders/types";
 import { deriveTasks } from "@/lib/orders/tasks";
-import { ACTIONABLE_PAYMENT, TASK_GRACE_MS, saknadeUppgifter } from "@/lib/orders/guard";
+import { TASK_GRACE_MS, harLeveransplikt, saknadeUppgifter } from "@/lib/orders/guard";
 
 /** Hur långt bak i tiden vi letar. Rymligt: en tappad order är värd att hitta
  *  även en vecka senare, och jämförelsen mot befintliga tasks är gratis. */
@@ -146,7 +146,7 @@ export async function runOrderBackfill(
     // också: en spärr som hänger på att varje anropare minns filtret är ingen
     // spärr. En avbruten order kan stå som PAID tills återbetalningen är gjord.
     if (order.status === "CANCELED") continue;
-    if (!ACTIONABLE_PAYMENT.has(order.paymentStatus ?? "")) continue;
+    if (!harLeveransplikt(order)) continue;
 
     // Respiten skyddar mot att vi tävlar med webhooken om en helt färsk order.
     // Utan den kan båda skriva samma task samtidigt; `createTaskIfAbsent` gör

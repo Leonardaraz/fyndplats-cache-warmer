@@ -69,6 +69,13 @@ afterEach(() => {
 const KROPP = { ordernummer: "10190", epost: "kund@exempel.se" };
 
 describe("POST /api/medlem/kvitto", () => {
+  it("☠️ en order från ett annat land finns inte här", async () => {
+    ordern = { ...webborder(), currency: "DKK" };
+    const res = await POST(req(KROPP));
+    expect(res.status).toBe(404);
+    expect(fragadeFloden).toEqual([]);
+  });
+
   it("utan rätt hemlighet: 401, och 503 när hemligheten saknas i miljön", async () => {
     expect((await POST(req(KROPP, "Bearer fel"))).status).toBe(401);
     expect((await POST(req(KROPP, null))).status).toBe(401);

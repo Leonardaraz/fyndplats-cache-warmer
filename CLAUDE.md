@@ -280,6 +280,7 @@ underrubrik.
   - Styckegods med Hellmann: källan bor i butiken (2026-12-13)
   - ☠️ Ett fullt CMS gör importen till en dubblettfabrik
   - ☠️ Morgonkollen mejlar inte längre (Leonard 2026-12-02)
+  - Ordrar från flera länder (2026-12-24)
 - `40-flytten-tillbaka-till-wix.md`: Flytten tillbaka till Wix CMS (Elite, 2026-10-29)
   - Avslutet 2026-11-05: sista delta och Postgres-vägarna borta
 - `41-drift-datan-i-postgres.md`: ☠️ Drift-datan bodde i Postgres 2026-08-31 till 2026-10-29 (historik)

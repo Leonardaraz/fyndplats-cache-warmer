@@ -115,7 +115,8 @@ export async function GET(req: NextRequest) {
     // Övriga källor best-effort: en död källa får inte tysta resten.
     let orders: GuardOrderInput[] = [];
     try {
-      const raw = await fetchOrders(isoDaysAgo(ORDER_LOOKBACK_DAYS), { maxPages: 5 });
+      // Alla länder: en vara ska beställas oavsett var kunden bor.
+      const raw = await fetchOrders(isoDaysAgo(ORDER_LOOKBACK_DAYS), { maxPages: 5, land: "alla" });
       // `tillVaktensOrder` lägger till en väntad uppgift per orderrad, så att
       // vakten jämför per rad: en order där bara den första raden fick sin
       // uppgift ser inte längre hel ut. Typen i `lib/wix/orders.ts` är en
