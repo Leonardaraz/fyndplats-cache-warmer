@@ -1,0 +1,132 @@
+{
+  "c302d9e9": {
+    "productId": "c302d9e9-e136-476d-a82e-f50a03e342fe",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "41f1d87f": {
+    "productId": "41f1d87f-0333-4961-91db-9359d6b1478b",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-17s5as9",
+        "betyg": 4,
+        "datum": "2026-08-26",
+        "foton": 0,
+        "text": "Très satisfait du produit proposé par Vevor, serrure a code mécanique, le produit est bien fini, semble solide et de qualité, en tout cas il fait son poids, le poignet est ferme et solide, l'installation a été très simple, juste faut pas trop serrer les visses, sinon ça bloque la commande des codes, la programmation des codes est très simple, en cas d'oubli il suffit de regarder a l'arrière pour trouver le code, a voir la durée de vie du produit"
+      }
+    ]
+  },
+  "359c7adc": {
+    "productId": "359c7adc-7aa3-4a12-a329-30c15d3b2073",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "548493d9": {
+    "productId": "548493d9-1b4c-4abd-8cf4-89082d387908",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "f9030c5a": {
+    "productId": "f9030c5a-a6eb-489c-a97f-a7b9add12d68",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "40fb0d5e": {
+    "productId": "40fb0d5e-d781-414c-8370-bb42d7b2b3c6",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1wxbbmg",
+        "betyg": 5,
+        "datum": "2026-07-20",
+        "foton": 0,
+        "text": "J'ai bien reçu mon colis ce matin et il est en service. Grâce à votre intervention la livraison a été plus rapide qu'espéré. Le conditionnement était parfait et le matériel est d'excellente qualité et a été très facile à installer, je le recommande vivement. Encore merci."
+      },
+      {
+        "id": "gen-12je8dl",
+        "betyg": 5,
+        "datum": "2026-07-15",
+        "foton": 0,
+        "text": "Works perfect for about 4 months now. What else can i say, for the price? Its cheap and works great!"
+      },
+      {
+        "id": "gen-1298wyt",
+        "betyg": 5,
+        "datum": "2026-04-17",
+        "foton": 0,
+        "text": "Parfait.installation facile.bonne qualite Petit problème avec le livreur mais produit identique a la description"
+      },
+      {
+        "id": "gen-1qdycxk",
+        "betyg": 5,
+        "datum": "2026-03-11",
+        "foton": 0,
+        "text": "Excellente qualité, prix livré très raisonnable... excellent pour moi. Ce modèle avec les poignées carrées est très fonctionnel, on peut tourner facilement les poignées même les mains glissantes pleines de savon."
+      },
+      {
+        "id": "gen-bcfgxl",
+        "betyg": 5,
+        "datum": "2026-02-21",
+        "foton": 0,
+        "text": "Montaggio facile grazie anche agli accessori inclusi, ottima qualità, finitura cromata impeccabile.. lo consiglio"
+      },
+      {
+        "id": "gen-l76vif",
+        "betyg": 4,
+        "datum": "2026-03-19",
+        "foton": 0,
+        "text": "Satisfait de mon achat. A voir sur la durée dans le temps"
+      },
+      {
+        "id": "gen-mm1leh",
+        "betyg": 4,
+        "datum": "2026-03-02",
+        "foton": 0,
+        "text": "Mitigeur correct et facile d'utilisation, bien que facilement sujet à entartrage."
+      }
+    ]
+  },
+  "d87c4b87": {
+    "productId": "d87c4b87-06d3-4bc7-9e07-2b984a4f26cf",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "f6d31512": {
+    "productId": "f6d31512-4e3d-4a12-94ff-dc45ab2d7170",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
