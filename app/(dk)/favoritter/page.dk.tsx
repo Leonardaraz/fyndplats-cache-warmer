@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function Favoritter() {
   return (
-    <section className="sec">
+    <section className="sec dk-flade">
       <div className="container">
         <Broedkrummer led={[{ navn: "Favoritter" }]} />
         <h1 className="dk-h1">Dine favoritter</h1>

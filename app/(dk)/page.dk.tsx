@@ -79,7 +79,7 @@ export default async function Forside() {
                   {mosaik
                     .filter((_, i) => i % 2 === kol)
                     .map((k, i) => (
-                      <Link key={k.id} className={kol === 0 && i === 0 ? "herotile herotile-stor" : "herotile"} href={`/produkt/${k.adress}`} prefetch={false} aria-label={`${k.namn}, ${kr(k.pris)}`}>
+                      <Link key={k.id} className={kol === 0 && i === 0 ? "herotile herotile-stor" : "herotile"} href={`/produkt/${k.adress}`} prefetch={false} aria-label={`${k.namn} ${kr(k.pris)}`}>
                         <span className="hbild">{k.bild && <Image src={bildAdress(k.bild)} alt="" fill sizes="(min-width: 881px) 300px, 41vw" priority={i === 0} />}</span>
                         <span className="hinfo">
                           {kol === 0 && i === 0 && <span className="hnamn">{k.namn}</span>}

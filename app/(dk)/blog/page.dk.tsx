@@ -14,14 +14,14 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Blog() {
   const indlaeg = await hamtaBlog();
   return (
-    <section className="sec dk-blog">
+    <section className="sec dk-flade">
       <div className="container">
         <Broedkrummer led={[{ navn: "Guider" }]} />
         <h1 className="dk-h1">Guider og gode råd</h1>
         <p className="dk-led">Mål, materialer og de fejl, det er lettest at undgå, før du køber.</p>
         <div className="prodgrid">
           {indlaeg.map((p, i) => (
-            <Blogkort key={p.slug} p={p} foerst={i < 2} />
+            <Blogkort key={p.slug} p={p} foerst={i < 2} titel="h2" />
           ))}
         </div>
       </div>
