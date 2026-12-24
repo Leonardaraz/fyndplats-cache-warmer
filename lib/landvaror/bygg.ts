@@ -81,7 +81,14 @@ function meningar(t: string, max: number): string { let ut = ""; for (const m of
     break;
   ut = n + " ";
 } return ut.trim(); }
-const OPT: Record<string, string> = { "Färg": "Farve", "Storlek": "Størrelse" };
+/** Vad valet heter på sidan. Övriga namn översätts med ordlistan. */
+const OPT: Record<string, string> = {
+  "Färg": "Farve", "Storlek": "Størrelse", "Mått": "Størrelse", "Produktmått": "Størrelse", "Produktstorlek": "Størrelse",
+  "Produktens totala mått": "Størrelse", "Objektets mått": "Størrelse", "Försäljningsmått": "Størrelse", "Produktdimension": "Størrelse",
+  "Specifikation": "Størrelse", "Förpackning": "Antal", "Paket": "Antal", "Kvantitet": "Antal", "Totalt antal artiklar": "Antal",
+  "Antal uppsättningar": "Antal", "Objektets färg": "Farve", "Produktfärg": "Farve", "Presenning färg": "Farve",
+  "Bitar - Storlek": "Antal og størrelse", "Ställ in kvantitet-storlek": "Antal og størrelse", "Boll nätstorlek": "Netstørrelse",
+};
 
 export function bygg(m: string, p: Svenskvara, bok: Ordbok, plats: [string, number], kort: ReadonlySet<string>): {
   varn: string[];
@@ -155,7 +162,7 @@ export function bygg(m: string, p: Svenskvara, bok: Ordbok, plats: [string, numb
   const namnPa = (v: string) => { if (t.val[v])
     return t.val[v]; const x = oversatt(v, bok); if (x.saknas.length)
     varn.push(`val utan ord: ${v}`); return stor(x.da); };
-  const val = s.val.map((o) => ({ namn: t.val[o.namn] ?? OPT[o.namn] ?? o.namn, varden: o.varden.map((w) => ({ ...w, namn: namnPa(w.namn) })) }));
+  const val = s.val.map((o) => ({ namn: t.val[o.namn] ?? OPT[o.namn] ?? namnPa(o.namn), varden: o.varden.map((w) => ({ ...w, namn: namnPa(w.namn) })) }));
   const varianter = s.varianter.map((v) => ({ ...v, val: v.val.map(namnPa) }));
   fyll(t, mal, val, plats[0]);
   const tal = (x: string) => parseFloat(String(x).replace(",", "."));

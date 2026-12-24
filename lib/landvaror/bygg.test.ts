@@ -48,6 +48,14 @@ describe("bygg", () => {
     expect(rad.farver).toEqual(["sort", "hvid"]);
   });
 
+  it("översätter vad valet heter, också när det inte är färg eller storlek", () => {
+    const heter = (name: string) => {
+      const vara = { ...VARA, options: [{ ...VARA.options![0], name }] };
+      return bygg(TEXT, vara, ordbok("längd=længde svart=sort vit=hvid"), ["garagereoler", 7], new Set()).rad.val[0].namn;
+    };
+    expect(["Längd", "Mått", "Kvantitet"].map(heter)).toEqual(["Længde", "Størrelse", "Antal"]);
+  });
+
   it("ger alltid en titel, också när namnet är långt", () => {
     const langt = TEXT.replace(/^N .*$/m, "N Reol i galvaniseret stål med fem hylder til garage og kælder, 80 × 180 cm");
     const titel = bygg(langt, VARA, BOK, ["garagereoler", 7], new Set()).rad.titel;
