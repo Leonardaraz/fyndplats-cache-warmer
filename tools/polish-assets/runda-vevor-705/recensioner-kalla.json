@@ -1,0 +1,97 @@
+{
+  "e95e7e6a": {
+    "productId": "e95e7e6a-f5dc-475a-994b-8aac143845a3",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": [
+      {
+        "id": "gen-ca44h9",
+        "betyg": 5,
+        "datum": "2026-09-02",
+        "foton": 0,
+        "text": "Very happy with them.super sturdy and not heavy...works great for my aluminum boat and hauling wood"
+      },
+      {
+        "id": "gen-14dp79m",
+        "betyg": 5,
+        "datum": "2026-08-28",
+        "foton": 1,
+        "text": "Nous l'avons utilisé pusieurs fois. On as fait des démenagements avec un Mitsubishi L200 c'est parfait. Fonctionne trés bien."
+      }
+    ]
+  },
+  "784fcefb": {
+    "productId": "784fcefb-53c9-410b-be52-b01be21de0de",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "4e28376c": {
+    "productId": "4e28376c-e7bc-427b-9fef-470abe5ae987",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "7c084648": {
+    "productId": "7c084648-d9a4-428a-b769-925c6d3005b0",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-2at911",
+        "betyg": 5,
+        "datum": "2026-02-25",
+        "foton": 0,
+        "text": "Armoire de toilette assez grande pour rager son matériel de toilette,bien réaliser, solide et sans gadgets inutile en un mot parfait."
+      }
+    ]
+  },
+  "dae20dbe": {
+    "productId": "dae20dbe-e071-496c-b4ac-637cd0dcdd84",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": []
+  },
+  "8e68bc53": {
+    "productId": "8e68bc53-423e-4009-85cd-c7f62ca24cef",
+    "synliga": 0,
+    "dolda": 7,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "16004277": {
+    "productId": "16004277-d2fb-4eb0-bd0f-a3108548b459",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "7d9018db": {
+    "productId": "7d9018db-c2c3-4ba6-a729-fc9c4667afd6",
+    "synliga": 0,
+    "dolda": 9,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
