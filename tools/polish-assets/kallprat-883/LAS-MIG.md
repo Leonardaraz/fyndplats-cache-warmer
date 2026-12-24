@@ -7,13 +7,12 @@ sida hade mellan 5 och 20 sådana stycken, så de skrivs om.
 
 Leonard sa ja till att skriva dem i butiken 2026-12-23 ("Fixa alla dom där texterna som inte var bra").
 
-## Läget 2026-12-24, 02:00 svensk tid
+## Läget 2026-12-24, 02:36 svensk tid
 
-- **1 071 sidor är skrivna i butiken och tillbakalästa.** 681 av dem är av de 883. De andra är sidor med
+- **1 188 sidor är skrivna i butiken och tillbakalästa.** 798 av dem är av de 883. De andra är sidor med
   samma sorts text som dök upp när resten av katalogen lästes in (Leonards ja 2026-12-23).
-- **505 sidor är kvar i kön**, plats 1033 till 1537. 197 av dem är av de 883. Ingen av de 505 hade visningar
-  i Google när kön sorterades (22/11 till 19/12). Texterna till och med plats 1109 ligger klara och
-  prövade i `hand11.cjs` men är inte i butiken än.
+- **388 sidor är kvar i kön**, plats 1150 till 1537. 80 av dem är av de 883. Ingen av de 388 hade visningar
+  i Google när kön sorterades (22/11 till 19/12). Texterna för dem är inte skrivna än.
 - Fem av de 883 är inte med i kön. Taklampan nedan var rätt som den var, och fyra sidor fanns inte bland de
   inlästa. De ses över sist.
 - **Googles korta beskrivning** (metabeskrivningen, fältet `seoData`) bar samma sorts mening på 111 av de 320
@@ -26,11 +25,11 @@ Leonard sa ja till att skriva dem i butiken 2026-12-23 ("Fixa alla dom där text
 |---|---|
 | `ordning.txt` | De 883 adresserna, mest visade i Google först (22/11 till 19/12). De 100 första står för 68 % av visningarna. |
 | `omgang01.cjs`, `omgang02a.cjs`, `omgang02b.cjs` | De 39 första, plats 1 till 40 utom 38. Nyckeln är det flaggade styckets nummer på sidan. Byggs av `bygg.cjs`. |
-| `ordning2.txt` | Kön efter det, bara de sidor som är skrivna: 1 032 adresser. Radnumret är nyckeln ("platsen") i handfilerna. Plats 1 till 281 är de först inlästa, därefter mest visade i Google först. Sortera aldrig om den. |
+| `ordning2.txt` | Kön efter det, bara de sidor som är skrivna: 1 149 adresser. Radnumret är nyckeln ("platsen") i handfilerna. Plats 1 till 281 är de först inlästa, därefter mest visade i Google först. Sortera aldrig om den. |
 | `hand1.cjs` till `hand11.cjs` | Texten per plats: 1 till 281 i `hand1` till `hand8`, 282 till 339 i `hand9`, 340 till 599 i `hand10` och 600 och uppåt i `hand11`. Nyckeln är styckets nummer på den gamla sidan, `null` tar bort det. |
 | `bygg.cjs`, `bygg2.cjs`, `stada.cjs` | Rena funktioner som bygger sidan av den gamla texten och planen, och prövar den. |
 | `skriv.cjs` | Samma byggare i den form som skickas till Wix, och kontrollsumman. |
-| `gamla-texter.jsonl` | De gamla texterna för de 1 071 skrivna sidorna, en rad per sida: `[adress, html]`. Behövs om en text ska läggas tillbaka. Tre modellnummer på en sida är borttagna. |
+| `gamla-texter.jsonl` | De gamla texterna för de 1 188 skrivna sidorna, en rad per sida: `[adress, html]`. Behövs om en text ska läggas tillbaka. Tre modellnummer på en sida är borttagna. |
 | `bygg-alla.cjs` | Bygger om alla skrivna sidor ur de gamla texterna och planerna. Resultatet är tecken för tecken det som skrevs. |
 | `meta.cjs` | De 111 nya metabeskrivningarna, en per adress. |
 | `gamla-beskrivningar.tsv` | De 111 gamla metabeskrivningarna med sidans titel, för att kunna lägga tillbaka dem. |
