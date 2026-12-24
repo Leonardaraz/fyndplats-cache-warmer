@@ -1,0 +1,150 @@
+{
+  "b3dd9d32": {
+    "productId": "b3dd9d32-dc09-4ead-bc34-1f1be2567094",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "2210389e": {
+    "productId": "2210389e-474c-42ab-a02b-137dad95afeb",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-t1famo",
+        "betyg": 5,
+        "datum": "2025-12-04",
+        "foton": 0,
+        "text": "The value for money is incredible, I’m extremely satisfied with it, and it’s a trustworthy choice you can rely on!"
+      },
+      {
+        "id": "gen-1nzxhao",
+        "betyg": 4,
+        "datum": "2026-01-13",
+        "foton": 0,
+        "text": "Très bon produit. Offert pour ma petite fille qui est ravie. Juste un problème avec le ressort au niveau de la tige de traction, beaucoup trop fort. Le retour se fait de façon très brutale et pourrait causer des dégâts ou blessures si utilisé par quelqu'un de jeune ou peu musclé. Du coup on l'a retiré, un peu dommage mais ça n'empêche pas son utilisation."
+      }
+    ]
+  },
+  "e6e43576": {
+    "productId": "e6e43576-2a09-499b-ae57-af90dcab6fa5",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": [
+      {
+        "id": "gen-1tvh37f",
+        "betyg": 5,
+        "datum": "2026-10-20",
+        "foton": 0,
+        "text": "Great outdoor cooking table, has everything I need, and the size and ease of moving it around are nice pluses."
+      },
+      {
+        "id": "gen-1kbs090",
+        "betyg": 4,
+        "datum": "2026-08-08",
+        "foton": 0,
+        "text": "Very easy to put together, good quality, do the job is supposed to do."
+      }
+    ]
+  },
+  "06fc0be0": {
+    "productId": "06fc0be0-0c3f-478f-b233-b5326625d176",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-qt34sz",
+        "betyg": 5,
+        "datum": "2026-04-14",
+        "foton": 0,
+        "text": "They are so comfortable and they look gorgeous. They are also super light so the comfort is unexpected"
+      }
+    ]
+  },
+  "623120bf": {
+    "productId": "623120bf-496f-4185-9154-0e47e53be1a6",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-si7iap",
+        "betyg": 5,
+        "datum": "2026-10-28",
+        "foton": 0,
+        "text": "This is no cheap plastic or thin metal item. No fears that it won't carry the saw base. Excellent item."
+      },
+      {
+        "id": "gen-1jgzg68",
+        "betyg": 5,
+        "datum": "2026-10-26",
+        "foton": 0,
+        "text": "Very happy with this purchase. It is heavy duty and rolls nicely."
+      }
+    ]
+  },
+  "0b3c03c9": {
+    "productId": "0b3c03c9-fba8-4ba6-8adf-cf2d15450066",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": [
+      {
+        "id": "gen-142zx8q",
+        "betyg": 4,
+        "datum": "2026-08-13",
+        "foton": 0,
+        "text": "Little light weight but woks fine for what need. The ratchet feature is nice and very easy to use"
+      }
+    ]
+  },
+  "66b81bf1": {
+    "productId": "66b81bf1-a8f1-42fc-9c5a-ac7e7bf7f322",
+    "synliga": 0,
+    "dolda": 7,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "e4a866e8": {
+    "productId": "e4a866e8-1ef0-41ab-9409-c2879f095fdc",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-1f2s2mm",
+        "betyg": 5,
+        "datum": "2026-10-27",
+        "foton": 0,
+        "text": "Mein Mann ist höchst zufrieden, so eine Qualität zu dem Preis findet man sonst nirgends. Danke Vevor!"
+      },
+      {
+        "id": "gen-19m5abz",
+        "betyg": 4,
+        "datum": "2025-12-02",
+        "foton": 1,
+        "text": "Llegó todo perfecto,fueron rápidos en el servicio y reparto,la herramienta tal cual a lo descrito,se ve de muy buena calidad,será de gran ayuda en mi labor."
+      }
+    ]
+  }
+}
