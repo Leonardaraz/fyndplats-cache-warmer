@@ -13,6 +13,7 @@ import { kr } from "../../lib/dk/pris";
 import { returKort } from "../../lib/dk/retur";
 import { tillatelser } from "../../lib/dk/lage";
 import { sideMeta, virksomhed } from "../../lib/dk/seo";
+import { tilbud } from "../../lib/dk/tilbud";
 
 export const revalidate = 86400;
 
@@ -43,6 +44,8 @@ export default async function Forside() {
     for (let r = 0; r < 3 && ud.size < antal; r++) for (const l of lister) if (l[r] && ud.size < antal) ud.set(l[r].id, l[r]);
     return [...ud.values()];
   };
+  const paaTilbud = tilbud(butik.kort.values());
+  const nedsat = visasForGoogle(paaTilbud) ? paaTilbud.slice(0, 4) : [];
   const afdelinger = butik.avdelningar.filter((a) => (butik.listor.get(a._id)?.length ?? 0) > 0);
   const mosaik = startsidansVaror(butik, inst.startsida, afdelinger.flatMap((a) => fraAfdeling(a._id, 1)), 4);
   // Varans andra bild är oftast en miljöbild, och den säger mer om avdelningen.
@@ -136,6 +139,23 @@ export default async function Forside() {
           </div>
         </div>
       </section>
+      {nedsat.length === 4 && (
+        <section className="sec dk-raekke">
+          <div className="container">
+            <div className="h2rad">
+              <h2>Sat ned lige nu</h2>
+              <Link className="h2lank" href="/tilbud" prefetch={false}>
+                Se alle <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+            <div className="prodgrid listgrid">
+              {nedsat.map((k) => (
+                <Varekort key={k.id} k={k} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
       {afdelinger.map((a) => {
         const varer = fraAfdeling(a._id, 4);
         return (

@@ -15,9 +15,11 @@ import { KurvProvider, KurvSkuffe } from "../components/dk/kurv";
 import { Sidefod, Sidehoved } from "../components/dk/ramme";
 import { DK } from "../lib/dk/butik";
 import { hamtaInstallningar, hamtaKatalog } from "../lib/dk/data";
+import { visasForGoogle } from "../lib/dk/katalog";
 import { tillatelser } from "../lib/dk/lage";
 import { menyAv } from "../lib/dk/menu";
 import { robots } from "../lib/dk/seo";
+import { tilbud } from "../lib/dk/tilbud";
 import { IOS_FOKUSZOOM_SKRIPT } from "../lib/ios-fokuszoom";
 import { WIX_BILD_IGEN_SKRIPT } from "../lib/wix-bild-igen";
 
@@ -75,7 +77,7 @@ export default async function Rod({ children }: { children: React.ReactNode }) {
           <main id="indhold" tabIndex={-1}>
             {children}
           </main>
-          <Sidefod traad={traad} />
+          <Sidefod traad={traad} tilbud={visasForGoogle(tilbud(butik.kort.values()))} />
           {kop && <KurvSkuffe />}
         </KurvProvider>
         )}

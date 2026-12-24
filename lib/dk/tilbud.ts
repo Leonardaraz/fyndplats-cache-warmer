@@ -11,6 +11,8 @@
 // ☠️ TIDEN FØR ÅBNINGEN TÆLLER IKKE: ingen kunne købe varen til prisen. Prisminderne
 // skrives af motoren (`hist` på hver variant).
 
+import type { Kort } from "./katalog.ts";
+
 export type Prispunkt = [dag: string, pris: number];
 
 const DOEGN = 86_400_000;
@@ -35,4 +37,10 @@ export function foerpris(hist: readonly Prispunkt[] | undefined, nuMs: number, a
   const foer = hist.slice(0, -1);
   const laveste = Math.min(...foer.filter((_, i) => (foer[i + 1]?.[0] ?? nedsat) > fra).map(([, p]) => p));
   return Number.isFinite(laveste) && pris <= laveste * (1 - MINDST) ? laveste : null;
+}
+
+/** Varerne på tilbudssiden: dem, der kan købes, med den største besparelse først. */
+export function tilbud(kort: Iterable<Kort>): Kort[] {
+  const del = (k: Kort) => k.pris / (k.foer ?? k.pris);
+  return [...kort].filter((k) => k.foer && k.iLager).sort((a, b) => del(a) - del(b));
 }

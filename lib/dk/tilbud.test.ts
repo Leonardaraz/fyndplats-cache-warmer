@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { foerpris } from "./tilbud.ts";
+import { foerpris, tilbud } from "./tilbud.ts";
 
 const AABNET = "2027-03-15";
 const den = (d: string) => Date.parse(`${d}T12:00:00Z`);
@@ -38,4 +38,9 @@ test("sænkes prisen igen inden for de dage, tælles der fra den første nedsæt
   assert.equal(foerpris(h, den("2027-04-26"), AABNET), 1000);
   assert.equal(foerpris(h, den("2027-05-03"), AABNET), 1000);
   assert.equal(foerpris(h, den("2027-05-04"), AABNET), null);
+});
+
+test("tilbudssiden: kun varer med førpris, der kan købes, og den største besparelse først", () => {
+  const k = (id: string, pris: number, foer?: number, iLager = true) => ({ id, adress: id, namn: id, kategori: "borde", pris, fran: false, iLager, ...(foer ? { foer } : {}) });
+  assert.deepEqual(tilbud([k("lidt", 900, 1000), k("meget", 500, 1000), k("uden", 500), k("udsolgt", 100, 1000, false)]).map((x) => x.id), ["meget", "lidt"]);
 });

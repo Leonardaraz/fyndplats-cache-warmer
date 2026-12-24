@@ -157,3 +157,12 @@ body:has([data-kassa-sida])>:is(.promo,header,footer){display:none}
 /* Tilbud */
 .dk-foer{margin-left:8px;color:var(--soft);font-size:var(--text-sm);font-weight:400}
 .dk-foerlinje{margin:4px 0 0;color:var(--soft);font-size:var(--text-sm)}
+
+/* Den mørke top på prissiderne og tilbudssiden */
+.sidtopp .crumbs,.sidtopp .dk-led{color:var(--natt-dampad)}
+.sidtopp .crumbs a:hover{color:var(--glod-ljus)}
+.sidtopp .crumbs em{color:var(--natt-ljus)}
+.sidtopp .dk-led{margin-bottom:0}
+@media(max-width:700px){
+  .shopcount-tal::after{content:" stk."}
+}

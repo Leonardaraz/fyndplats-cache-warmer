@@ -62,7 +62,7 @@ export function Sidehoved({ traad, kop, oppnar }: { traad: Menyavdelning[]; kop:
   );
 }
 
-export function Sidefod({ traad }: { traad: Menyavdelning[] }) {
+export function Sidefod({ traad, tilbud }: { traad: Menyavdelning[]; tilbud: boolean }) {
   const b = bolag();
   return (
     <footer>
@@ -81,6 +81,11 @@ export function Sidefod({ traad }: { traad: Menyavdelning[] }) {
               {a.navn}
             </Link>
           ))}
+          {tilbud && (
+            <Link prefetch={false} href="/tilbud">
+              Tilbud
+            </Link>
+          )}
         </nav>
         <nav className="fcol" aria-label="Hjælp">
           <div className="fhead">Hjælp</div>

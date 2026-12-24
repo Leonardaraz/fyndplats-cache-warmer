@@ -54,3 +54,10 @@ test("☠️ ingen svensk bokstav och inget svenskt ord i det en dansk kund läs
   const fel = alla.flatMap((f) => texter(f).filter((t) => /[äöÄÖ]/.test(t) || SVENSKA.test(t)).map((t) => `${f}: ${t.slice(0, 90)}`));
   assert.deepEqual(fel, []);
 });
+
+test("☠️ ord i den fælles stil (content) er oversat i dk.css", () => {
+  const ord = (fil: string) => [...readFileSync(fil, "utf8").matchAll(/([^{}\n]+)\{content:"([^"]*\p{L}[^"]*)"/gu)].map((m) => [m[1].trim(), m[2].trim()] as const);
+  const dansk = new Map(ord("app/dk.css"));
+  assert.ok(ord("app/globals.css").length > 0);
+  for (const [regel, svensk] of ord("app/globals.css")) assert.ok(dansk.has(regel) && dansk.get(regel) !== svensk, `${regel}: ${svensk}`);
+});
