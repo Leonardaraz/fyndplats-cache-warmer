@@ -2,7 +2,7 @@
 //
 // Raden "default" i FyndplatsDkInstallningar. Tre lägen:
 //   stangd   sajten är hemlig: noindex överallt. Köp går att prova, för sidan ligger
-//            bakom Vercels inloggning.
+//            bakom en inloggning (miljövariabeln BUTIK_LOSEN).
 //   visning  sidorna är öppna för Google, men ingenting går att köpa, inte heller med
 //            en direktlänk.
 //   oppen    allt är på.
