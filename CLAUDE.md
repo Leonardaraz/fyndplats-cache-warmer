@@ -10540,6 +10540,14 @@ det svenska bygget. Allt nytt är alltså stängt tills någon lägger dit en fi
 6. **Orderbekräftelsen är avtalet**: betingelserna och ångerblanketten följer med som
    pdf. Ändras `components/dk/vilkaarstekst.tsx`, ändra också `VILKAAR_DATO`.
 
+7. **Utan säljarens postadress i `lib/land.ts` är butiken stängd**, vad raden än
+   säger. Adressen måste stå på sidan, i villkoren och i orderbekräftelsen.
+8. **hreflang** (`lib/dk/hreflang.ts`, `hreflang-karta.ts`): varusidorna och
+   startsidan länkar till samma sida i den andra butiken, åt båda hållen och bara i
+   läget `oppen`. Den svenska läsningen är ett dygn gammal som mest. Med kortare tid
+   hade varje svensk varusida byggts om oftare. På startsidan ritas länken i sidan
+   och inte med `generateMetadata`, som flyttade hela sidhuvudet.
+
 Jobben är två, `dk-kasse` och `dk-friske`, i `app/(dk)/api/cron/`. De står i samma
 `vercel.json` som de svenska och svarar 404 i det svenska projektet.
 

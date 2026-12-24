@@ -26,7 +26,7 @@ async function hent(slug: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const x = await hent((await params).slug);
   if (!x) return {};
-  return sideMeta({ sti: `/produkt/${x.vare.adress}`, titel: x.vare.titel, beskrivelse: x.vare.beskrivning, lage: x.inst.lage, vis: Boolean(x.kort), bild: x.vare.bilder[0] });
+  return sideMeta({ sti: `/produkt/${x.vare.adress}`, titel: x.vare.titel, beskrivelse: x.vare.beskrivning, lage: x.inst.lage, vis: Boolean(x.kort), bild: x.vare.bilder[0], svensk: x.kort && x.vare.svenskAdress ? `/produkt/${x.vare.svenskAdress}` : undefined });
 }
 
 export default async function Vareside({ params }: Props) {

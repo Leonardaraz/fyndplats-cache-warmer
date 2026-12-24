@@ -53,3 +53,12 @@ test("brödsmulorna är numrerade och absoluta", () => {
     { "@type": "ListItem", position: 3, name: "Bord" },
   ]);
 });
+
+test("hreflang på den danska sidan: bara när butiken är öppen", () => {
+  const s = { sti: "/produkt/bord-1", titel: "Bord", beskrivelse: "Et bord.", svensk: "/produkt/bord-se-1" };
+  for (const lage of ["stangd", "visning"] as const) assert.deepEqual(sideMeta({ ...s, lage }).alternates, { canonical: "https://www.fyndplats.dk/produkt/bord-1" });
+  assert.deepEqual(sideMeta({ ...s, lage: "oppen" }).alternates, {
+    canonical: "https://www.fyndplats.dk/produkt/bord-1",
+    languages: { "sv-SE": "https://www.fyndplats.se/produkt/bord-se-1", "da-DK": "https://www.fyndplats.dk/produkt/bord-1" },
+  });
+});

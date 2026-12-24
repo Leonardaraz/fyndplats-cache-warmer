@@ -29,6 +29,7 @@ import { guideKort, GUIDER_FORST } from "../lib/guide-kort";
 import { GuideKarusell } from "../components/guide-karusell";
 import { CURATED_RESULT } from "../lib/curated-reviews";
 import { initialer } from "../lib/initialer";
+import { sprakLankar } from "../lib/dk/hreflang";
 // Förslaget till ny startsida (2026-11-12). Allt står under .hem2.
 import "./startsida.css";
 
@@ -98,7 +99,7 @@ export default async function Home() {
   // sida: "startsidan" ger raderna en timmes cache. Utan den gäller auktionssidans
   // 15 sekunder, och då byggs HELA startsidan om var femtonde sekund (se
   // hämtaAuktionsrader i lib/auction-motor.ts).
-  const [allProductsRaw, cols, liveAuctions] = await Promise.all([getHelaKatalogen(), getCollections(), getLiveAuctions({ sida: "startsidan" })]);
+  const [allProductsRaw, cols, liveAuctions, sprak] = await Promise.all([getHelaKatalogen(), getCollections(), getLiveAuctions({ sida: "startsidan" }), sprakLankar("/")]);
   // Reklamfilmen i auktionsbandet. Sidan lever en timme i cachen, så filmen
   // släcker sig själv i webbläsaren när den slutar gälla (components/fyndfilm.tsx).
   const { nu: filmNu, film } = filmenNu();
@@ -373,6 +374,8 @@ export default async function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(websiteJsonLd) }} />
 
+      {/* Danska startsidan för Google. Finns först när den butiken är öppen. */}
+      {sprak && Object.entries(sprak).map(([l, adress]) => <link key={l} rel="alternate" hrefLang={l} href={adress} />)}
       <div className="hem2">
       <section className="hero">
         {/* Entrén startar när sidan är lugn (components/hero-entre.tsx), och

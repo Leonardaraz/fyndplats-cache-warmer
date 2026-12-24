@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { bildIStorlek } from "./billede.ts";
 import { absolut, bolag, DK } from "./butik.ts";
 import { variantPris, type Bild, type Prisrad, type Vararad } from "./katalog.ts";
+import { sprak } from "./hreflang-karta.ts";
 import { tillatelser, type Lage } from "./lage.ts";
 
 type Schema = Record<string, unknown>;
@@ -15,11 +16,11 @@ export function robots(lage: Lage, vis = true): Robots {
   return vis ? { index: true, follow: true, "max-image-preview": "large" } : { index: false, follow: true };
 }
 
-export function sideMeta(s: { sti: string; titel: string; beskrivelse: string; lage: Lage; vis?: boolean; bild?: Bild; helTitel?: boolean }): Metadata {
+export function sideMeta(s: { sti: string; titel: string; beskrivelse: string; lage: Lage; vis?: boolean; bild?: Bild; helTitel?: boolean; /** Samma sida i den svenska butiken. */ svensk?: string }): Metadata {
   return {
     title: s.helTitel ? { absolute: s.titel } : s.titel,
     description: s.beskrivelse,
-    alternates: { canonical: absolut(s.sti) },
+    alternates: { canonical: absolut(s.sti), ...(s.lage === "oppen" && s.svensk ? { languages: sprak(s.svensk, s.sti) } : {}) },
     robots: robots(s.lage, s.vis ?? true),
     openGraph: {
       type: "website",

@@ -7,7 +7,11 @@
 //            en direktlänk.
 //   oppen    allt är på.
 //
-// ☠️ Saknas raden, eller är läget felstavat, är butiken stängd.
+// ☠️ Saknas raden, eller är läget felstavat, är butiken stängd. Den är också stängd så
+// länge säljarens postadress saknas i lib/land.ts: adressen måste stå på sidan, i
+// villkoren och i orderbekräftelsen.
+
+import { LANDER } from "../land.ts";
 
 export type Lage = "stangd" | "visning" | "oppen";
 
@@ -24,11 +28,11 @@ export const STANDARD: Installningar = { lage: "stangd", leveranstid: "3–6 hve
 
 const text = (v: unknown, reserv: string) => (typeof v === "string" && v.trim() ? v.trim().slice(0, 80) : reserv);
 
-export function tolkaInstallningar(rad: Record<string, unknown> | null | undefined): Installningar {
+export function tolkaInstallningar(rad: Record<string, unknown> | null | undefined, harAdress = Boolean(LANDER.DK.bolag?.adress)): Installningar {
   const lage = typeof rad?.lage === "string" ? rad.lage.trim().toLowerCase() : "";
   const dagar = Number(rad?.returdage ?? NaN);
   return {
-    lage: lage === "visning" || lage === "oppen" ? lage : "stangd",
+    lage: harAdress && (lage === "visning" || lage === "oppen") ? lage : "stangd",
     leveranstid: text(rad?.leveranstid, STANDARD.leveranstid),
     returdage: Number.isInteger(dagar) && dagar >= 14 && dagar <= 365 ? dagar : STANDARD.returdage,
     oppnar: text(rad?.oppnar, STANDARD.oppnar),

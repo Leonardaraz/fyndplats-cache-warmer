@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { byggKatalog, type Kategorirad, type Prisrad, type Vararad } from "./katalog.ts";
-import { flode, hreflangKart, llmsTxt, robotsTxt, sidkort } from "./synlighed.ts";
+import { flode, llmsTxt, robotsTxt, sidkort } from "./synlighed.ts";
 
 const vara = (id: string, over: Partial<Vararad> = {}): Vararad => ({
   _id: id, namn: `Bord & stol ${id}`, adress: `bord-${id}`, svenskAdress: `bord-se-${id}`, aktiv: true, kategori: "borde", ordning: 1, titel: "T", beskrivning: "Et bord <godt>.",
@@ -12,13 +12,12 @@ const pris: Prisrad = { saljbar: true, skal: [], varianter: [{ variant: "1-1", p
 const kat = (_id: string, over: Partial<Kategorirad> = {}): Kategorirad => ({ _id, namn: _id, avdelning: "moebler", ordning: 1, titel: "", beskrivning: "Beskrivelse", varor: ["1", "2"], ...over });
 const k = byggKatalog([vara("1"), vara("2")], new Map([["1", pris]]), [kat("moebler", { avdelning: null, varor: [], namn: "Møbler" }), kat("borde", { namn: "Borde" })]);
 
-test("☠️ stängd: robots stänger allt, och kartan, flödena och hreflang är tomma", () => {
+test("☠️ stängd: robots stänger allt, och kartan och flödena är tomma", () => {
   assert.match(robotsTxt("stangd"), /Disallow: \/\n/);
   assert.equal(robotsTxt("stangd").includes("Sitemap"), false);
   assert.equal(sidkort(k, "stangd").includes("<url>"), false);
   for (const lage of ["stangd", "visning"] as const) {
     assert.equal(flode(k, lage, "google"), null, lage);
-    assert.deepEqual(hreflangKart(k, lage), {}, lage);
   }
 });
 
@@ -48,10 +47,6 @@ test("Google-flödet: en rad per variant i danska kronor, med fri frakt och skyd
 
 test("jämförelsesajterna får bara varor i lager", () => {
   assert.equal((flode(k, "oppen", "pricerunner")!.match(/<item>/g) ?? []).length, 1);
-});
-
-test("hreflang: svensk adress → dansk, bara varor som säljs", () => {
-  assert.deepEqual(hreflangKart(k, "oppen"), { "bord-se-1": "bord-1" });
 });
 
 test("llms.txt berättar vad butiken är, på danska", () => {

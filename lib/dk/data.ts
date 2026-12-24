@@ -81,7 +81,7 @@ export async function hamtaText(id: string): Promise<Varutext | null> {
 }
 
 export async function hamtaInstallningar(): Promise<Installningar> {
-  return tolkaInstallningar(lokalFil ? (await lasFil()).installningar : await lasInstallningar());
+  return lokalFil ? tolkaInstallningar((await lasFil()).installningar, true) : tolkaInstallningar(await lasInstallningar());
 }
 
 /**

@@ -76,15 +76,6 @@ export function flode(b: Butik, lage: Lage, navn: Flodesnavn): string | null {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n<channel>\n<title>Fyndplats</title>\n<link>${absolut("/")}</link>\n<description>Fyndplats, varer til hjem og have</description>\n${poster.join("\n")}\n</channel>\n</rss>\n`;
 }
 
-/** Svensk varuadress → dansk. Tom tills butiken är öppen, så att Google aldrig skickas till en stängd sida. */
-export function hreflangKart(b: Butik, lage: Lage): Record<string, string> {
-  if (lage !== "oppen") return {};
-  return Object.fromEntries([...b.kort.keys()].flatMap((id) => {
-    const v = b.varor.get(id)!;
-    return v.svenskAdress ? [[v.svenskAdress, v.adress]] : [];
-  }));
-}
-
 export function llmsTxt(b: Butik, inst: Installningar): string {
   if (!tillatelser(inst.lage).google) return "";
   const c = bolag();

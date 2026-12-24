@@ -20,7 +20,7 @@ const BESKRIVELSE = "Møbler, skabe, drivhuse, højbede og udstyr til hund, kat 
 
 export async function generateMetadata(): Promise<Metadata> {
   const { lage } = await hamtaInstallningar();
-  return sideMeta({ sti: "/", titel: TITEL, beskrivelse: BESKRIVELSE, lage, helTitel: true });
+  return sideMeta({ sti: "/", titel: TITEL, beskrivelse: BESKRIVELSE, lage, helTitel: true, svensk: "/" });
 }
 
 const Ikon = ({ d }: { d: string }) => (

@@ -65,7 +65,7 @@ describe("adressen GoWish får är varans kanoniska", () => {
   it("samma adress som sidans canonical och og:url", () => {
     assert.equal(gowishProduktadress("gungande-knastol-gra"), "https://www.fyndplats.se/produkt/gungande-knastol-gra");
     // Sidan bygger sin canonical och sin og:url på samma sätt.
-    assert.match(sida, /alternates: \{ canonical: `https:\/\/www\.fyndplats\.se\/produkt\/\$\{p\.slug\}` \}/);
+    assert.match(sida, /alternates: \{ canonical: `https:\/\/www\.fyndplats\.se\/produkt\/\$\{p\.slug\}`[, ]/);
     assert.match(sida, /url: `https:\/\/www\.fyndplats\.se\/produkt\/\$\{p\.slug\}`/);
   });
 

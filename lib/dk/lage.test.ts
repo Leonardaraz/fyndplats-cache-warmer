@@ -1,13 +1,19 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { LANDER } from "../land.ts";
 import { STANDARD, tillatelser, tolkaInstallningar } from "./lage.ts";
 
 test("☠️ utan inställning, eller med ett skrivfel, är butiken stängd för Google", () => {
   for (const rad of [null, {}, { lage: "" }, { lage: "öppet" }, { lage: 1 }]) {
-    assert.equal(tolkaInstallningar(rad as never).lage, "stangd");
+    assert.equal(tolkaInstallningar(rad as never, true).lage, "stangd");
   }
-  assert.equal(tolkaInstallningar({ lage: " Oppen " }).lage, "oppen");
-  assert.equal(tolkaInstallningar({ lage: "visning" }).lage, "visning");
+  assert.equal(tolkaInstallningar({ lage: " Oppen " }, true).lage, "oppen");
+  assert.equal(tolkaInstallningar({ lage: "visning" }, true).lage, "visning");
+});
+
+test("☠️ utan säljarens postadress är butiken stängd, vad raden än säger", () => {
+  for (const lage of ["visning", "oppen"]) assert.equal(tolkaInstallningar({ lage }, false).lage, "stangd");
+  assert.equal(tolkaInstallningar({ lage: "oppen" }).lage, LANDER.DK.bolag!.adress ? "oppen" : "stangd");
 });
 
 test("vad varje läge tillåter", () => {
@@ -17,7 +23,7 @@ test("vad varje läge tillåter", () => {
 });
 
 test("leveranstid, returdagar och datumtext kan ändras utan ett bygge", () => {
-  assert.deepEqual(tolkaInstallningar({ lage: "oppen", leveranstid: " 4–7 hverdage ", returdage: 14, oppnar: "1. juni" }), {
+  assert.deepEqual(tolkaInstallningar({ lage: "oppen", leveranstid: " 4–7 hverdage ", returdage: 14, oppnar: "1. juni" }, true), {
     lage: "oppen", leveranstid: "4–7 hverdage", returdage: 14, oppnar: "1. juni",
   });
   // Lagen ger minst 14 dagar, och ett orimligt tal är ett skrivfel.
