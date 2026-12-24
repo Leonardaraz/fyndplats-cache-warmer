@@ -8,6 +8,7 @@ import { bildIStorlek } from "./billede.ts";
 import { absolut, bolag, DK } from "./butik.ts";
 import { variantPris, visasForGoogle, type Katalog } from "./katalog.ts";
 import { tillatelser, type Installningar, type Lage } from "./lage.ts";
+import { graenser, stiAf } from "./prissider.ts";
 import { returOpsummering } from "./retur.ts";
 
 type Butik = Pick<Katalog, "varor" | "priser" | "kort" | "kategorier" | "avdelningar" | "listor">;
@@ -29,6 +30,7 @@ export function sidkort(b: Butik, lage: Lage, guider: { slug: string; dato: stri
     : [
         url("/"),
         ...[...b.listor].filter(([, l]) => visasForGoogle(l)).map(([id]) => url(`/kategori/${id}`)),
+        ...[...b.listor].flatMap(([id, l]) => { const g = graenser(l).at(-1); return g ? [url(`/kategori/${id}/${stiAf(g)}`)] : []; }),
         ...[...b.kort.values()].map((k) => url(`/produkt/${k.adress}`, k.bild ? bildIStorlek(k.bild, 1200) : undefined)),
         ...(guider.length ? [url("/blog"), ...guider.map((g) => url(`/blog/${g.slug}`, undefined, g.dato))] : []),
         ...INFOSIDER.map((s) => url(s)),

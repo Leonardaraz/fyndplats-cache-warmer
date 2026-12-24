@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Broedkrummer, Schema } from "../../../../components/dk/broedkrummer";
+import { Prislinks } from "../../../../components/dk/prislinks";
 import { Underkategorier } from "../../../../components/dk/underkategorier";
 import { Vareliste } from "../../../../components/dk/vareliste";
 import { bildAdress } from "../../../../lib/dk/billede";
 import { hamtaInstallningar, hamtaKatalog } from "../../../../lib/dk/data";
 import { facetter, INGEN } from "../../../../lib/dk/filter";
 import { visasForGoogle } from "../../../../lib/dk/katalog";
+import { graenser } from "../../../../lib/dk/prissider";
 import { sideMeta, sporgsmaalSchema } from "../../../../lib/dk/seo";
 
 export const revalidate = 86400;
@@ -72,6 +74,7 @@ export default async function Kategoriside({ params }: Props) {
             />
           )}
           <Vareliste kort={kort.length > MED_SIDEN ? kort.slice(0, FORSTE) : kort} total={kort.length} grund={kort.length > MED_SIDEN ? facetter(kort, INGEN) : undefined} hent={`/api/liste/${kategori._id}`} />
+          <Prislinks kategori={kategori} graenser={graenser(kort)} />
         </div>
       </section>
       <section className="dk-kattekster">

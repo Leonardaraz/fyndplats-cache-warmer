@@ -49,6 +49,12 @@
 .dk-lignende{padding-bottom:56px}
 .dk-soeg{padding-top:36px}
 .dk-katliste{padding:24px 0 8px}
+.dk-prislinks{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:28px 0 0;font-size:var(--text-sm)}
+.dk-prislinks span{font-weight:700}
+.dk-prislinks a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-weight:600}
+.dk-prislinks a:hover{border-color:var(--brand)}
+.dk-tilbage{margin:18px 0 0;font-size:var(--text-sm)}
+.dk-tilbage a{color:var(--brand);font-weight:600;text-decoration:underline}
 .dk-blog-kort{margin-top:6px;font-size:var(--text-sm);line-height:1.5;color:var(--soft);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .dk-blogbillede{position:relative;aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;background:var(--warm)}
 .dk-side .prose .dk-blogvarer{margin:26px 0;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
