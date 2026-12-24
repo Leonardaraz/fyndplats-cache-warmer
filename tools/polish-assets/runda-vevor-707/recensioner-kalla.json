@@ -1,0 +1,76 @@
+{
+  "7e71aba3": {
+    "productId": "7e71aba3-b0f5-4f69-94af-4ad6f03cf91f",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "2b01a914": {
+    "productId": "2b01a914-322c-4003-b537-9491ff062dfe",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1a403n7",
+        "betyg": 5,
+        "datum": "2026-08-26",
+        "foton": 0,
+        "text": "We zijn heel blij met het glas in lood scherm. We hebben het in plaats van opgehangen in de vensterbank neergezet. De kleuren zijn heel mooi. Het licht valt er op een mooie manier doorheen. Prima prijs-prestatieverhouding."
+      },
+      {
+        "id": "gen-us9z2e",
+        "betyg": 5,
+        "datum": "2026-05-02",
+        "foton": 0,
+        "text": "Delivery was fast, packaging was perfect and the window itself is stunning. It displays proudly in my front window!"
+      },
+      {
+        "id": "gen-99wcg4",
+        "betyg": 5,
+        "datum": "2026-04-07",
+        "foton": 0,
+        "text": "Stunning! True to description,packed so well,I am delighted!"
+      },
+      {
+        "id": "gen-1fywvck",
+        "betyg": 5,
+        "datum": "2025-09-04",
+        "foton": 0,
+        "text": "Its semi-circular shape is unique, and the translucent colors are dreamy."
+      }
+    ]
+  },
+  "8150aae1": {
+    "productId": "8150aae1-0280-464d-99f1-7ff23daed9ad",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "78ede22a": {
+    "productId": "78ede22a-939d-4661-9140-76793ec1fe22",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "a2c770e7": {
+    "productId": "a2c770e7-3e8d-4dc7-bcbe-92109c526d46",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 5,
+    "attBesluta": []
+  }
+}
