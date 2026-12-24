@@ -62,3 +62,14 @@
   .dk-vareside .buybox,.dk-vareside .pdp-variants{max-width:none}
 }
 .pdp-nyckel+.pdp-variants{margin-top:18px}
+.dk-side{padding:8px 0 72px}
+.dk-side .dk-h1{margin-top:18px}
+.dk-led{font-size:var(--text-lg);line-height:1.6;color:#4a443d;margin-bottom:26px}
+.dk-side .prose h2{scroll-margin-top:var(--ankare)}
+.dk-side .prose ol,.dk-side .prose ul{padding-left:22px}
+.dk-side .prose .paymarks,.dk-side .prose .pdp-flikar ul{padding-left:0}
+.dk-side .prose a.btn{color:#fff;text-decoration:none}
+.dk-eu-meddelelse{width:min(100%,520px);height:auto;border:1px solid var(--line);border-radius:var(--r-md)}
+.dk-genveje{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.dk-side .prose .dk-genveje a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:var(--r-pill);background:#fff;font-size:var(--text-sm);font-weight:700;color:var(--ink);text-decoration:none}
+.dk-side .prose .dk-genveje a:hover{border-color:var(--brand);color:var(--brand)}

@@ -1,0 +1,25 @@
+import { Side, tekstMeta } from "../../../components/dk/side";
+
+export const generateMetadata = tekstMeta("/cookies", "Cookies", "Fyndplats bruger kun det, der er nødvendigt for kurven og betalingen. Se, hvad der bliver gemt i din browser.");
+
+export default function Cookies() {
+  return (
+    <Side titel="Cookies" led="Vi bruger ingen cookies til reklame eller statistik. Derfor får du heller ikke en boks, du skal klikke væk.">
+      <h2>Det gemmer vi i din browser</h2>
+      <ul>
+        <li>
+          <strong>Din kurv</strong> (fp-kurv): hvilke varer du har lagt i kurven, og hvor mange. Den bliver kun gemt hos dig og bliver, til du tømmer kurven eller sletter data i browseren.
+        </li>
+        <li>
+          <strong>Din betaling</strong> (fp-kasse): et nummer, der hører til din betaling, så en opdatering af siden ikke giver to ordrer. Den bliver slettet, når ordren er færdig, eller når du lukker browseren.
+        </li>
+        <li>
+          <strong>Stripe</strong> sætter cookies i kassen (__stripe_mid i et år og __stripe_sid i 30 minutter). De beskytter mod svindel med betalinger og er nødvendige for at kunne betale.
+        </li>
+      </ul>
+      <p>Det er nødvendigt for det, du beder siden om, og kræver derfor ikke samtykke. Du kan slette det hele i browserens indstillinger.</p>
+      <h2>Statistik uden cookies</h2>
+      <p>Vi tæller, hvilke sider der bliver vist, uden cookies og uden at gemme noget i din browser. Vi kan ikke se, hvem du er.</p>
+    </Side>
+  );
+}

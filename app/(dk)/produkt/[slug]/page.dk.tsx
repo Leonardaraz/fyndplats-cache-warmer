@@ -6,6 +6,7 @@ import { Varevisning } from "../../../../components/dk/varevisning";
 import { hamtaInstallningar, hamtaKatalog, hamtaText } from "../../../../lib/dk/data";
 import { variantPris } from "../../../../lib/dk/katalog";
 import { tillatelser } from "../../../../lib/dk/lage";
+import { returOpsummering } from "../../../../lib/dk/retur";
 import { returfragtFor } from "../../../../lib/dk/returfragt";
 import { sideMeta, sporgsmaalSchema, vareSchema } from "../../../../lib/dk/seo";
 import { BRUGSANVISNING, hamtaProducent } from "../../../../lib/dk/sikkerhed";
@@ -146,7 +147,7 @@ export default async function Vareside({ params }: Props) {
                     Leveringen er gratis og tager normalt {inst.leveranstid}. Vi leverer til hele Danmark undtagen Bornholm, Grønland og Færøerne.
                   </p>
                   <p>
-                    Du kan fortryde købet i {inst.returdage} dage fra den dag, du modtager varen. Du betaler selv for at sende den retur. {returfragtFor(vare.paket) ?? "Varen kan sendes som almindelig pakke."}{" "}
+                    {returOpsummering(inst.returdage)} Du betaler selv for at sende den retur. {returfragtFor(vare.paket) ?? "Varen kan sendes som almindelig pakke."}{" "}
                     <a href="/returnering">Læs om fortrydelse og returnering</a>
                   </p>
                 </div>

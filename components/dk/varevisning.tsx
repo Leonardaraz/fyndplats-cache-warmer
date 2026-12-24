@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { bildAdress, bildtekst } from "../../lib/dk/billede";
 import { HOGST_PER_RAD, type Bild, type Val, type Variant } from "../../lib/dk/katalog";
 import { kr } from "../../lib/dk/pris";
+import { returKort } from "../../lib/dk/retur";
 import { billederFor, findVariant, startVariant, vaerdiStatus } from "../../lib/dk/variant";
 import { Betalingsmaerker } from "./betalingsmaerker";
 import { useKurv } from "./kurv";
@@ -247,7 +248,7 @@ export function Varevisning({ vare, noegle, kop, oppnar, leveranstid, returdage,
             </span>
             <span>
               <Ikon d="M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-4" />
-              <a href="/returnering">{returdage} dages fortrydelsesret</a>
+              <a href="/returnering">{returKort(returdage)}</a>
             </span>
           </div>
           {returfragt && <p className="dk-returfragt">{returfragt}</p>}

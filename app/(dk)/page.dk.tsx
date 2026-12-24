@@ -8,6 +8,7 @@ import { bildAdress } from "../../lib/dk/billede";
 import { hamtaInstallningar, hamtaKatalog } from "../../lib/dk/data";
 import type { Kort } from "../../lib/dk/katalog";
 import { kr } from "../../lib/dk/pris";
+import { returKort } from "../../lib/dk/retur";
 import { tillatelser } from "../../lib/dk/lage";
 import { sideMeta, virksomhed } from "../../lib/dk/seo";
 
@@ -100,7 +101,7 @@ export default async function Forside() {
           </Link>
           <Link className="uspitem" href="/returnering" prefetch={false}>
             <Ikon d="M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-4" />
-            {inst.returdage} dages fortrydelsesret
+            {returKort(inst.returdage)}
           </Link>
           <Link className="uspitem" href="/reklamation" prefetch={false}>
             <Ikon d="M12 3l7 3v5.5c0 4.3-2.9 7.7-7 9.5-4.1-1.8-7-5.2-7-9.5V6z" />2 års reklamationsret
