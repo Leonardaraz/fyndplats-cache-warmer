@@ -140,3 +140,17 @@ test("startsidans varor: de valda först, slutsålda och okända hoppas över, o
   assert.deepEqual(startsidansVaror(k, ["vare-b", "findes-ikke", "vare-c", "vare-c"], reserv, 3).map((x) => x.id), ["c", "a", "d"]);
   assert.deepEqual(startsidansVaror(k, [], reserv, 1).map((x) => x.id), ["a"]);
 });
+
+test("medlemsprisen gælder i kurven, og den almindelige pris følger med", () => {
+  const k = katalog([vara("a"), vara("b")], { a: pris({ varianter: [{ pris: 1000, lager: 9, golv: 700 }] }), b: pris({ varianter: [{ pris: 500, lager: 9 }] }) });
+  const r = raknaKurv([{ v: "a", t: "a-1", n: 2 }, { v: "b", t: "b-1", n: 1 }], k, 3);
+  assert.deepEqual(r.rader.map((x) => [x.prisOre, x.foerOre]), [[97_000, 100_000], [50_000, undefined]]);
+  assert.equal(r.sumOre, 2 * 97_000 + 50_000);
+  assert.equal(raknaKurv([{ v: "a", t: "a-1", n: 1 }], k).rader[0].prisOre, 100_000);
+});
+
+test("☠️ gulvet kommer aldrig med ud: det viser, hvad varen koster os", () => {
+  const p = pris({ varianter: [{ pris: 1000, lager: 9, golv: 700 }] });
+  const k = katalog([vara("a")], { a: p });
+  assert.ok(!/golv|700/.test(JSON.stringify([variantPris(p, "a-1"), k.kort.get("a"), raknaKurv([{ v: "a", t: "a-1", n: 1 }], k, 5)])));
+});

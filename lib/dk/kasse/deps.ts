@@ -4,6 +4,7 @@
 import { K_DK } from "../samlingar";
 import { betalsaetNavn, RESERVATION_DAGE } from "../betalsaet";
 import { farskaInstallningar, farskRakning } from "../data";
+import { minRabat } from "../konto-deps";
 import { tillatelser } from "../lage";
 import { sendLarm, sendOrdremejl } from "../mejl";
 import { markeraAvsikt, stripeAnrop, StripeFel } from "../../kassa/stripe";
@@ -132,7 +133,7 @@ export const kassedeps: Kassedeps = {
     const i = await farskaInstallningar();
     return { kop: tillatelser(i.lage).kop, leveranstid: i.leveranstid, returdage: i.returdage };
   },
-  raekning: farskRakning,
+  raekning: async (rader) => farskRakning(rader, await minRabat()),
 
   opret: async (o) => (await infoga(K_DK.ordrer, o._id, { ...o })) === "skapad",
   hent: async (id) => (/^DK[2-9A-Z]{6}$/.test(id) ? somOrdre(await hamta(K_DK.ordrer, id)) : null),

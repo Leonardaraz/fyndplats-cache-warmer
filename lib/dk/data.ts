@@ -138,14 +138,14 @@ export async function farskaInstallningar(): Promise<Installningar> {
 }
 
 /** Korgens rader räknade på dagens pris och lager, lästa ur Wix i samma stund. */
-export async function farskRakning(begaran: unknown): Promise<Raknad> {
+export async function farskRakning(begaran: unknown, procent = 0): Promise<Raknad> {
   const ids = [...new Set((Array.isArray(begaran) ? begaran : []).map((r) => (r as { v?: unknown })?.v).filter((v): v is string => typeof v === "string" && /^[\w-]{1,64}$/.test(v)))].slice(0, 100);
   if (ids.length === 0) return raknaKurv(begaran, { varor: new Map(), priser: new Map() });
-  if (lokalFil) return raknaKurv(begaran, { varor: await hamtaHelaVaror(), priser: (await hamtaKatalog()).priser });
+  if (lokalFil) return raknaKurv(begaran, { varor: await hamtaHelaVaror(), priser: (await hamtaKatalog()).priser }, procent);
   const q = { filter: { _id: { $in: ids } }, limit: 100 };
   const [varor, priser] = await Promise.all([fraga(K_DK.varor, q), fraga(K_DK.priser, q)]);
   return raknaKurv(begaran, {
     varor: new Map(varor.flatMap((r) => tillVara(r) ?? []).filter((v) => v.aktiv).map((v) => [v._id, v] as const)),
     priser: new Map(priser.map((r) => [String(r._id), tillPris(r)] as const)),
-  });
+  }, procent);
 }

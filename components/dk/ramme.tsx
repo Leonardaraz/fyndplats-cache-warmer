@@ -38,6 +38,12 @@ export function Sidehoved({ traad, kop, oppnar }: { traad: Menyavdelning[]; kop:
           </Link>
           <Soegefelt />
           <span className="dk-hojre">
+            <Link className="cartbtn dk-kontoknap" href="/konto" prefetch={false} aria-label="Min konto">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 20.5c1.2-3.8 4.3-5.5 8-5.5s6.8 1.7 8 5.5" />
+              </svg>
+            </Link>
             <FavoritKnap />
             {kop && <KurvKnap />}
             <Mobilmenu traad={traad} />

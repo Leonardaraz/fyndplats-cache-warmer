@@ -52,6 +52,7 @@ const GRANSKADE: Granskad[] = [
   { fil: "app/tack/tack-konto.tsx", adress: "/konto?fran=", skal: "Står bara på tacksidan efter ett köp, som är noindex." },
   { fil: "components/shopbrowser.tsx", adress: "/produkt/${p.slug}?farg=", skal: "?farg= sätts först när kunden själv har filtrerat på en färg, aldrig i serverns HTML. Produktsidan pekar ut sin adress utan sökdel som original." },
   { fil: "components/searchbox.tsx", adress: "/sok?q=", skal: "router.push när kunden söker. Ingen länk i HTML, och söksidan är noindex." },
+  { fil: "app/(dk)/konto/page.dk.tsx", adress: "/ordre?o=", skal: "Kundens egna ordrar, bara efter inloggning. /konto och /ordre är noindex." },
   { fil: "components/dk/faerdig.tsx", adress: "/ordre?o=", skal: "Webbläsaren skickas dit efter betalningen. Ingen länk i HTML, och /ordre är noindex." },
   { fil: "components/dk/kasse.tsx", adress: "/kasse/faerdig?o=", skal: "Stripe skickar kunden dit efter betalningen. Sidan är noindex." },
   { fil: "components/dk/soegefelt.tsx", adress: "/soeg?q=", skal: "router.push när kunden söker. Ingen länk i HTML, och söksidan är noindex." },

@@ -190,6 +190,7 @@ export function Kurvrader({ raknad, laast = false }: { raknad: Raknad; laast?: b
                 <div className="li-meta">
                   {laast ? `${r.antal} × ` : ""}
                   {kr(r.prisOre / 100)}
+                  {r.foerOre && <span className="dk-medlemsmaerke">Medlemspris, ellers {kr(r.foerOre / 100)}</span>}
                 </div>
               )}
               {besked && (

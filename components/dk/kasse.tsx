@@ -126,6 +126,7 @@ function Oversigt({ raknad, leveranstid }: { raknad: Raknad; leveranstid: string
             <div className={s.radText}>
               <span className={s.radNamn}>{r.namn || "Vare"}</span>
               {r.val.length > 0 && <span className={s.radVariant}>{r.val.join(", ")}</span>}
+              {r.foerOre && <span className="dk-medlemsmaerke">Medlemspris, ellers {kr(r.foerOre / 100)}</span>}
               {r.status === "udsolgt" && <span className="dk-kurvbesked">Udsolgt</span>}
               {r.status === "vaek" && <span className="dk-kurvbesked">Sælges ikke længere</span>}
               {r.status === "faerre" && <span className="dk-kurvbesked">Der er kun {r.hogst} tilbage</span>}

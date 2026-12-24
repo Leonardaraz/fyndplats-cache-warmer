@@ -15,4 +15,6 @@ export const K_DK = {
   fortrydelser: "FyndplatsDkAnger",
   /** Kunder som väntar på en utsåld vara. Raden tas bort när mejlet är skickat. */
   ventende: "FyndplatsDkVentende",
+  /** Koder til "Min konto". Hverken koden eller linket står i klartekst. */
+  login: "FyndplatsDkLogin",
 } as const;

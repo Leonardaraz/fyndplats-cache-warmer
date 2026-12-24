@@ -10552,6 +10552,15 @@ det svenska bygget. Allt nytt är alltså stängt tills någon lägger dit en fi
    läget `oppen`. Den svenska läsningen är ett dygn gammal som mest. Med kortare tid
    hade varje svensk varusida byggts om oftare. På startsidan ritas länken i sidan
    och inte med `generateMetadata`, som flyttade hela sidhuvudet.
+10. **Min konto** (`/konto`, `lib/dk/konto.ts`) är inloggning med en kod eller en länk i
+    ett mejl, med samma koder, spärrar och kaka som i Sverige (`lib/medlem/`). Svaret är
+    detsamma om adressen är känd eller inte, och länken loggar inte in förrän kunden
+    trycker: annars förbrukar ett mejlprogram som hämtar länken den. Nyckeln är
+    `MEDLEM_JWT_SECRET`, annars `CRON_SECRET`, minst sexton tecken. Kortare: stängt.
+11. ☠️ **Medlemspriset går aldrig under golvet** (`lib/dk/medlemspris.ts`), och golvet når
+    aldrig webbläsaren: det säger vad varan kostar oss. Nivån räknas ur orderraderna vid
+    varje besök (`lib/dk/niveau.ts`), och korgen och kassan räknar priset på servern.
+    Varusidan är densamma för alla och hämtar medlemspriset efteråt.
 
 Språket vaktas av `lib/dk/sprog.test.ts`: varje text i koden som en kund kan se
 läses, och en svensk bokstav eller ett vanligt svenskt ord fäller provet. Loggar,

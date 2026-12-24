@@ -7,6 +7,7 @@
 // ☠️ KORGEN BÄR BARA VARA, VARIANT OCH ANTAL. Summan räknas här, ur prislistan. Ett
 // belopp i begäran läses aldrig.
 
+import { medlemspris } from "./medlemspris.ts";
 import { oreAv } from "./pris.ts";
 import { erStor } from "./returfragt.ts";
 
@@ -57,7 +58,8 @@ export interface Vararad {
   mat?: string[];
 }
 export interface Prisrad {
-  varianter: { variant?: string; pris?: number; lager: number }[];
+  /** ☠️ `golv` er, hvad varen koster os, og må aldrig nå browseren. */
+  varianter: { variant?: string; pris?: number; lager: number; golv?: number }[];
   pris?: number;
   saljbar: boolean;
   skal: string[];
@@ -121,8 +123,15 @@ export interface Katalog {
 export const MINST_FOR_GOOGLE = 5;
 const FA_KVAR = 5;
 
+const prisvariant = (p: Prisrad | undefined, variantId: string | null) => p?.varianter.find((x) => x.variant === variantId) ?? p?.varianter.find((x) => !x.variant);
+
+/** Medlemmets pris på varianten, eller null når rabatten ikke giver noget. */
+export function variantMedlemspris(p: Prisrad | undefined, variantId: string | null, procent: number): number | null {
+  return medlemspris(variantPris(p, variantId).pris, prisvariant(p, variantId)?.golv, procent);
+}
+
 export function variantPris(p: Prisrad | undefined, variantId: string | null): { pris: number | null; lager: number } {
-  const v = p?.varianter.find((x) => x.variant === variantId) ?? p?.varianter.find((x) => !x.variant);
+  const v = prisvariant(p, variantId);
   if (!v || typeof v.pris !== "number") return { pris: null, lager: 0 };
   return { pris: v.pris, lager: Math.max(0, Math.trunc(v.lager)) };
 }
@@ -209,6 +218,8 @@ export interface Raknadrad {
   val: string[];
   bild?: Bild;
   prisOre: number;
+  /** Den almindelige pris, når medlemsprisen gælder. */
+  foerOre?: number;
   antal: number;
   /** Så många går att köpa. */
   hogst: number;
@@ -241,14 +252,17 @@ function lasRader(x: unknown): Korgrad[] | null {
   return [...ut.values()].slice(0, HOGST_RADER);
 }
 
-export function raknaKurv(begaran: unknown, k: Pick<Katalog, "varor" | "priser">): Raknad {
+/** `procent` er medlemsrabatten for den, der er logget ind. */
+export function raknaKurv(begaran: unknown, k: Pick<Katalog, "varor" | "priser">, procent = 0): Raknad {
   const rader = lasRader(begaran);
   if (!rader || rader.length === 0) return { rader: [], sumOre: 0, antal: 0, ok: false };
   const ut = rader.map((r): Raknadrad => {
     const vara = k.varor.get(r.v);
     const variant = vara?.varianter.find((x) => x.id === r.t);
     if (!vara || !variant) return { v: r.v, t: r.t, namn: vara?.namn ?? "", adress: vara?.adress ?? null, val: [], prisOre: 0, antal: 0, hogst: 0, status: "vaek" };
-    const { pris, lager } = variantPris(k.priser.get(r.v), variant.id);
+    const { pris: normal, lager } = variantPris(k.priser.get(r.v), variant.id);
+    const medlem = variantMedlemspris(k.priser.get(r.v), variant.id, procent);
+    const pris = medlem ?? normal;
     const hogst = pris === null ? 0 : Math.min(lager, HOGST_PER_RAD);
     const antal = Math.min(r.n, hogst);
     const bild = vara.bilder[variant.bild ?? 0] ?? vara.bilder[0];
@@ -260,6 +274,7 @@ export function raknaKurv(begaran: unknown, k: Pick<Katalog, "varor" | "priser">
       val: variant.val,
       ...(bild ? { bild } : {}),
       prisOre: pris === null ? 0 : oreAv(pris),
+      ...(medlem !== null && normal !== null ? { foerOre: oreAv(normal) } : {}),
       antal,
       hogst,
       status: antal === 0 ? "udsolgt" : antal < r.n ? "faerre" : "ok",

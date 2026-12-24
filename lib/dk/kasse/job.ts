@@ -9,6 +9,7 @@ import { sendLarm, sendTilbagebetaling } from "../mejl";
 import { K_DK } from "../samlingar";
 import { kassedeps } from "./deps";
 import { natet, type Ordre } from "./flow";
+import { rydLogin } from "../konto-deps";
 import { DANSK_KASSE } from "./spejl";
 
 const DYGN = 86_400;
@@ -57,6 +58,7 @@ async function tilbagebetalinger(nuSek: number, fortsaet: () => boolean): Promis
     antal += u.aterbetalda;
     if (gjort.length) {
       const [o] = (await fraga(K_DK.ordrer, { filter: { wixOrdre: id }, limit: 1 })) as unknown as Ordre[];
+      if (o) await kassedeps.ret(o._id, { tilbagebetalt: [...(o.tilbagebetalt ?? []), ...gjort.map((g) => ({ tid: new Date().toISOString(), ore: g.ore }))] });
       if (o) for (const g of gjort) await sendTilbagebetaling(o, g.ore, g.noegle).catch((e) => console.error("[dk-kasse] mejlet om återbetalningen föll:", e instanceof Error ? e.message.slice(0, 200) : e));
     }
     for (const l of u.larm) {
@@ -88,6 +90,7 @@ export async function koerJobbet(tidMs: number): Promise<Record<string, unknown>
     ["tilbagebetalinger", () => tilbagebetalinger(nuSek, fortsaet)],
     ["tvister", () => tvister(nuSek)],
     ["fortrydelser", () => sendManglendeKvitteringer()],
+    ["login", () => rydLogin()],
   ] as const) {
     if (!fortsaet()) break;
     try {

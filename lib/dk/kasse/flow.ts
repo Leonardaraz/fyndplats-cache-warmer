@@ -62,6 +62,8 @@ export interface Ordre {
   meddelt?: string[];
   trukket?: string;
   trukketOre?: number;
+  /** Pengar som har gått tillbaka till kunden, en rad per återbetalning. */
+  tilbagebetalt?: { tid: string; ore: number }[];
 }
 
 export interface Reservation {

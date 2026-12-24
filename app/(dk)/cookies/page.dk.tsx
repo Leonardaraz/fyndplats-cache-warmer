@@ -17,6 +17,9 @@ export default function Cookies() {
           <strong>Din betaling</strong> (fp-kasse): et nummer, der hører til din betaling, så en opdatering af siden ikke giver to ordrer. Den bliver slettet, når ordren er færdig, eller når du lukker browseren.
         </li>
         <li>
+          <strong>Dit login</strong> (fp_medlem og fp_medlem_inne): kun når du logger ind på Min konto. De husker, hvem du er, i 90 dage, og bliver slettet, når du logger ud.
+        </li>
+        <li>
           <strong>Stripe</strong> sætter cookies i kassen (__stripe_mid i et år og __stripe_sid i 30 minutter). De beskytter mod svindel med betalinger og er nødvendige for at kunne betale.
         </li>
       </ul>

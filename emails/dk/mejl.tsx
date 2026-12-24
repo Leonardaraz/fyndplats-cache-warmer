@@ -231,6 +231,17 @@ export function PaaLager({ v }: { v: Beskedvare }) {
   );
 }
 
+export function Loginkode({ kode, token }: { kode: string; token: string }) {
+  return (
+    <Skal forhaand={`Din kode er ${kode}. Den gælder i 15 minutter.`}>
+      <Text style={text.h1}>Din kode er {kode}</Text>
+      <Text style={text.body}>Skriv koden på siden, hvor du er ved at logge ind, eller tryk på knappen her. Begge dele gælder i 15 minutter.</Text>
+      <Knap href={absolut(`/konto?t=${token}`)}>Log ind</Knap>
+      <Text style={{ ...text.body, fontSize: "14px" }}>Har du ikke bedt om en kode? Så skal du ikke gøre noget. Ingen kan logge ind uden den.</Text>
+    </Skal>
+  );
+}
+
 export function Annulleret({ o }: { o: Ordre }) {
   return (
     <Skal forhaand={`Din ordre ${o._id} er annulleret. Der er ikke trukket penge.`}>

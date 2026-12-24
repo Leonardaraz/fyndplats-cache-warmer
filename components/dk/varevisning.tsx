@@ -129,7 +129,20 @@ export function Varevisning({ vare, omt, noegle, kop, oppnar, leveranstid, retur
     return () => o.disconnect();
   }, []);
 
+  // Er kunden logget ind, hentes medlemsprisen bagefter: siden er den samme for alle.
+  const [medlem, setMedlem] = useState<{ priser: Record<string, number>; niveau?: string }>({ priser: {} });
+  useEffect(() => {
+    if (!document.cookie.includes("fp_medlem_inne=")) return;
+    const stop = new AbortController();
+    fetch(`/api/konto/pris?v=${vare.id}`, { signal: stop.signal })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then(setMedlem)
+      .catch(() => undefined);
+    return () => stop.abort();
+  }, [vare.id]);
+
   const nr = vare.varianter.findIndex((v) => v.id === variant.id);
+  const minPris = medlem.priser[variant.id ?? ""];
   const { pris, lager: paaLager } = vare.priser[nr] ?? { pris: null, lager: 0 };
   const hogst = Math.min(paaLager, HOGST_PER_RAD);
   const koebbar = kop && pris !== null && hogst > 0;
@@ -150,6 +163,11 @@ export function Varevisning({ vare, omt, noegle, kop, oppnar, leveranstid, retur
         {pris !== null && (
           <p className="pdp-price">
             {kr(pris)} <small className="dk-moms">inkl. moms og levering</small>
+          </p>
+        )}
+        {pris !== null && minPris !== undefined && (
+          <p className="dk-medlemspris">
+            Din medlemspris: <strong>{kr(minPris)}</strong> <span>Niveau {medlem.niveau}</span>
           </p>
         )}
         {noegle.length > 0 && (

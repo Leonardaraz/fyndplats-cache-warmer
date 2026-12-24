@@ -91,7 +91,7 @@ export function tillPris(r: Rad | null | undefined): Prisrad {
     skal: texter(x.skal),
     varianter: lista(x.varianter).map((v) => {
       const y = rad(v);
-      return { ...(text(y.variant) ? { variant: text(y.variant) } : {}), ...pris(y.pris), lager: Math.max(0, Math.trunc(Number(y.lager) || 0)) };
+      return { ...(text(y.variant) ? { variant: text(y.variant) } : {}), ...pris(y.pris), lager: Math.max(0, Math.trunc(Number(y.lager) || 0)), ...(typeof y.golv === "number" && y.golv > 0 ? { golv: y.golv } : {}) };
     }),
   };
 }
