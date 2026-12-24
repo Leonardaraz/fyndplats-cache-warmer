@@ -22,11 +22,18 @@ export interface Installningar {
   returdage: number;
   /** Datumet i texten "Åbner …" i läget visning. */
   oppnar: string;
+  /** Varorna i startsidans topp, som adresser. Tom lista: en vara ur varje avdelning. */
+  startsida: string[];
 }
 
-export const STANDARD: Installningar = { lage: "stangd", leveranstid: "3–6 hverdage", returdage: 30, oppnar: "snart" };
+export const STANDARD: Installningar = { lage: "stangd", leveranstid: "3–6 hverdage", returdage: 30, oppnar: "snart", startsida: [] };
 
 const text = (v: unknown, reserv: string) => (typeof v === "string" && v.trim() ? v.trim().slice(0, 80) : reserv);
+
+const adresser = (v: unknown): string[] =>
+  (Array.isArray(v) ? v : typeof v === "string" ? v.split(/[\s,;]+/) : [])
+    .map((x) => (typeof x === "string" ? x.trim().toLowerCase() : ""))
+    .filter((x) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x));
 
 export function tolkaInstallningar(rad: Record<string, unknown> | null | undefined, harAdress = Boolean(LANDER.DK.bolag?.adress)): Installningar {
   const lage = typeof rad?.lage === "string" ? rad.lage.trim().toLowerCase() : "";
@@ -36,6 +43,7 @@ export function tolkaInstallningar(rad: Record<string, unknown> | null | undefin
     leveranstid: text(rad?.leveranstid, STANDARD.leveranstid),
     returdage: Number.isInteger(dagar) && dagar >= 14 && dagar <= 365 ? dagar : STANDARD.returdage,
     oppnar: text(rad?.oppnar, STANDARD.oppnar),
+    startsida: adresser(rad?.startsida),
   };
 }
 

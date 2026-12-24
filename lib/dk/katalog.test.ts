@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { byggKatalog, raknaKurv, variantPris, visasForGoogle, type Kategorirad, type Prisrad, type Vararad } from "./katalog.ts";
+import { byggKatalog, raknaKurv, startsidansVaror, variantPris, visasForGoogle, type Kategorirad, type Prisrad, type Vararad } from "./katalog.ts";
 
 const vara = (id: string, over: Partial<Vararad> = {}): Vararad => ({
   _id: id, namn: `Vare ${id}`, adress: `vare-${id}`, svenskAdress: `vara-${id}`, aktiv: true, kategori: "borde", ordning: 1,
@@ -113,4 +113,12 @@ test("en vara med val kräver en variant som finns", () => {
 test("en vara som är för stor för posten säger det i korgen, så att returkostnaden står före köpet", () => {
   const k = katalog([vara("a", { paket: { kg: 5, cm: 60 } }), vara("b", { paket: { kg: 40, cm: 60 } })], { a: pris(), b: pris() });
   assert.deepEqual(raknaKurv([{ v: "a", t: "a-1", n: 1 }, { v: "b", t: "b-1", n: 1 }], k).rader.map((r) => r.stor), [undefined, true]);
+});
+
+test("startsidans varor: de valda först, slutsålda och okända hoppas över, och raden fylls på", () => {
+  const slut = pris({ varianter: [{ pris: 100, lager: 0 }], saljbar: false });
+  const k = katalog([vara("a"), vara("b"), vara("c"), vara("d")], { a: pris(), b: slut, c: pris(), d: pris() }, [kat("borde", ["a", "b", "c", "d"])]);
+  const reserv = [k.kort.get("a")!, k.kort.get("d")!];
+  assert.deepEqual(startsidansVaror(k, ["vare-b", "findes-ikke", "vare-c", "vare-c"], reserv, 3).map((x) => x.id), ["c", "a", "d"]);
+  assert.deepEqual(startsidansVaror(k, [], reserv, 1).map((x) => x.id), ["a"]);
 });

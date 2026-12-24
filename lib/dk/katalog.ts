@@ -166,6 +166,12 @@ export function byggKatalog(varorna: Vararad[], priser: Map<string, Prisrad>, ka
 
 export const visasForGoogle = (lista: Kort[]): boolean => lista.filter((k) => k.iLager).length >= MINST_FOR_GOOGLE;
 
+/** Startsidans topp: de valda varorna som går att köpa, sedan reserven tills raden är full. */
+export function startsidansVaror(k: Katalog, valda: string[], reserv: Kort[], antal: number): Kort[] {
+  const egna = valda.flatMap((adress) => k.kort.get(k.adresser.get(adress) ?? "") ?? []).filter((x) => x.iLager);
+  return [...new Map([...egna, ...reserv].map((x) => [x.id, x] as const)).values()].slice(0, antal);
+}
+
 // ─── Korgen ─────────────────────────────────────────────
 
 /** Raden som webbläsaren skickar: vara, variant och antal. */

@@ -7,7 +7,7 @@ import { Varekort } from "../../components/dk/varekort";
 import { mobilnavn } from "../../lib/dk/betalsaet";
 import { bildAdress } from "../../lib/dk/billede";
 import { hamtaInstallningar, hamtaKatalog } from "../../lib/dk/data";
-import type { Kort } from "../../lib/dk/katalog";
+import { startsidansVaror, type Kort } from "../../lib/dk/katalog";
 import { kr } from "../../lib/dk/pris";
 import { returKort } from "../../lib/dk/retur";
 import { tillatelser } from "../../lib/dk/lage";
@@ -41,7 +41,7 @@ export default async function Forside() {
     return [...ud.values()];
   };
   const afdelinger = butik.avdelningar.filter((a) => (butik.listor.get(a._id)?.length ?? 0) > 0);
-  const mosaik = afdelinger.slice(0, 4).flatMap((a) => fraAfdeling(a._id, 1));
+  const mosaik = startsidansVaror(butik, inst.startsida, afdelinger.flatMap((a) => fraAfdeling(a._id, 1)), 4);
   // Varans andra bild är oftast en miljöbild, och den säger mer om avdelningen.
   const miljoe = (id: string) => {
     const egen = butik.kategorier.get(id)?.bild;

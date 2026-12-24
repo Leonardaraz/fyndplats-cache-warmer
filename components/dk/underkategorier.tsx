@@ -23,7 +23,7 @@ export function Underkategorier({ navn, liste, alle }: { navn: string; liste: { 
           </Link>
         ))}
         {!vis && resten > 1 && (
-          <button type="button" className="subchip-fler" onClick={() => setVis(true)}>
+          <button type="button" className="subchip subchip-fler" aria-expanded={false} onClick={() => setVis(true)}>
             Vis {resten} mere
           </button>
         )}
