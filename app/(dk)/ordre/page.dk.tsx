@@ -1,0 +1,98 @@
+// Orderns sida: länken i orderbekräftelsen, och dit kunden kommer efter betalningen.
+// Nyckeln i länken är hemlig, så sidan visar orderns innehåll men aldrig mejl och telefon.
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { bildAdress } from "../../../lib/dk/billede";
+import { hamtaInstallningar } from "../../../lib/dk/data";
+import { kassedeps } from "../../../lib/dk/kasse/deps";
+import type { Ordrestatus } from "../../../lib/dk/kasse/flow";
+import { kr } from "../../../lib/dk/pris";
+import { sporingslink } from "../../../lib/dk/sporing";
+
+export const dynamic = "force-dynamic";
+export const metadata = { title: "Din ordre", robots: { index: false, follow: false }, referrer: "no-referrer" as const };
+
+const STATUS: Partial<Record<Ordrestatus, [string, string]>> = {
+  reserveret: ["Vi gør din ordre klar", "Beløbet er reserveret. Vi trækker først pengene, når hele ordren er sendt."],
+  trukket: ["Din ordre er sendt", "Vi har trukket pengene."],
+  annulleret: ["Din ordre er annulleret", "Reservationen er ophævet, og der er ikke trukket penge."],
+  udloebet: ["Reservationen er udløbet", "Der er ikke trukket penge. Vi kontakter dig om ordren."],
+};
+
+export default async function Ordreside({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const { o: id, k, tak } = await searchParams;
+  const [o, inst] = await Promise.all([typeof id === "string" ? kassedeps.hent(id) : null, hamtaInstallningar()]);
+  const status = o && STATUS[o.status];
+  if (!o || !status || o.noegle !== k) notFound();
+  const wix = o.wixOrdre ? await kassedeps.wixHent(o.wixOrdre).catch(() => null) : null;
+  const pakker = (wix?.forsendelser ?? []).filter((f) => f.nummer);
+  return (
+    <section className="dk-side">
+      <div className="container dk-smal dk-ordre">
+        <h1 className="dk-h1">{tak ? `Tak for din ordre, ${o.kunde.fornavn}!` : `Ordre ${o._id}`}</h1>
+        {tak && <p className="dk-led">Vi har sendt ordrebekræftelsen til din e-mail. Se i mappen med uønsket post, hvis den ikke er kommet om et par minutter.</p>}
+        <div className="callout">
+          <p>
+            <strong>{pakker.length && o.status === "reserveret" ? "En del af din ordre er sendt" : status[0]}</strong>
+            <br />
+            {status[1]}
+          </p>
+          <p>
+            Ordrenummer: <strong>{o._id}</strong>
+          </p>
+          {o.status === "reserveret" && !pakker.length && <p>Levering normalt {o.leveranstid || inst.leveranstid}. Du får en e-mail, når varen er sendt.</p>}
+          {pakker.map((f) => (
+            <p key={f.id}>
+              {f.transportoer ? `${f.transportoer}: ` : "Pakke: "}
+              <a href={sporingslink(f)} target="_blank" rel="noopener noreferrer">
+                {f.nummer}
+              </a>
+            </p>
+          ))}
+        </div>
+        <ul className="dk-kurvrader">
+          {o.linjer.map((l) => (
+            <li key={`${l.v}${l.t}`} className="li">
+              {l.billede ? <Image className="li-img" src={bildAdress({ id: l.billede })} alt="" width={56} height={56} sizes="56px" /> : <span className="li-img" />}
+              <div className="li-info">
+                <Link className="li-name li-lank" href={`/produkt/${l.adresse}`} prefetch={false}>
+                  {l.navn}
+                </Link>
+                {l.val.length > 0 && <div className="li-val">{l.val.join(", ")}</div>}
+                <div className="li-meta">
+                  {l.antal} × {kr(l.prisOre / 100)}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <dl className="drawer-sum">
+          <div>
+            <dt>Levering</dt>
+            <dd className="fri">Gratis</dd>
+          </div>
+          <div className="tot">
+            <dt>
+              I alt<small>inkl. moms</small>
+            </dt>
+            <dd>{kr(o.sumOre / 100)}</dd>
+          </div>
+        </dl>
+        <h2>Leveringsadresse</h2>
+        <p>
+          {o.kunde.fornavn} {o.kunde.efternavn}
+          <br />
+          {o.kunde.adresse}
+          <br />
+          {o.kunde.postnr} {o.kunde.by}
+        </p>
+        <div className="prose dk-ordre-links">
+          <p>
+            Har du fortrudt? Brug <Link href={`/fortryd-aftale?ordre=${o._id}`}>Fortryd aftale</Link>. Er noget skadet, så se <Link href="/reklamation">Reklamation</Link>.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}

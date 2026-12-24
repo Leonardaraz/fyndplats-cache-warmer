@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Side, tekstMeta } from "../../../components/dk/side";
+import { mobilnavn } from "../../../lib/dk/betalsaet";
 import { adresselinje, bolag } from "../../../lib/dk/butik";
 
 export const generateMetadata = tekstMeta("/privatlivspolitik", "Privatlivspolitik", "Sådan bruger Fyndplats dine personoplysninger: hvad vi gemmer, hvorfor, hvor længe, hvem der får dem, og dine rettigheder.");
@@ -37,7 +38,7 @@ export default function Privatlivspolitik() {
       <h2>Hvem får oplysningerne?</h2>
       <ul>
         <li>
-          <strong>Stripe</strong> håndterer betalingen. Betaler du med MobilePay eller Klarna, får de også de oplysninger, betalingen kræver. De har selv ansvaret for, hvordan de bruger dem. Vi ser aldrig dit kortnummer.
+          <strong>Stripe</strong> håndterer betalingen. Betaler du med {mobilnavn()} eller Klarna, får de også de oplysninger, betalingen kræver. De har selv ansvaret for, hvordan de bruger dem. Vi ser aldrig dit kortnummer.
         </li>
         <li>
           <strong>Vores leverandør og lager i EU</strong> og <strong>transportøren</strong> får navn, adresse, telefonnummer og e-mail, så varen kan komme frem.

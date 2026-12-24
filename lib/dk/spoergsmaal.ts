@@ -1,4 +1,5 @@
 // Frågorna på kundservicesidan. Ren modul.
+import { mobilnavnLangt } from "./betalsaet.ts";
 import type { Installningar } from "./lage.ts";
 import { returOpsummering } from "./retur.ts";
 
@@ -7,7 +8,7 @@ export function kundeserviceSpoergsmaal(i: Pick<Installningar, "leveranstid" | "
     ["Hvor lang er leveringstiden?", `Normalt ${i.leveranstid}. Du får en e-mail med et nummer, når varen er sendt, så du kan følge pakken.`],
     ["Hvad koster leveringen?", "Ingenting. Leveringen er med i prisen på alle varer."],
     ["Leverer I til hele Danmark?", "Ja, undtagen til Bornholm, Grønland og Færøerne. Kassen siger til, før du betaler."],
-    ["Hvordan kan jeg betale?", "Med MobilePay, Visa, Mastercard, Apple Pay, Google Pay og Klarna. Der er ingen gebyrer."],
+    ["Hvordan kan jeg betale?", `Med ${mobilnavnLangt()}, Visa, Mastercard, Apple Pay, Google Pay og Klarna. Der er ingen gebyrer.`],
     ["Hvornår trækker I pengene?", "Når hele ordren er sendt. Indtil da er beløbet kun reserveret."],
     ["Kan jeg fortryde mit køb?", `Ja. ${returOpsummering(i.returdage)} Du betaler selv for at sende varen tilbage.`],
     ["Kan jeg ændre eller annullere min ordre?", "Skriv til os så hurtigt som muligt med dit ordrenummer. Er varen ikke sendt, kan vi annullere, og reservationen bliver ophævet."],

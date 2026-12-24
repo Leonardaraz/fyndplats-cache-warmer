@@ -46,11 +46,15 @@ function ordUr(delar: Del[], vanlig: PDFFont, fet: PDFFont, storlek: number): (O
 
 interface Stil { storlek: number; rad: number; farg?: RGB; fet?: boolean; indrag?: number; streck?: boolean }
 
-async function nyttDokument(titel: string) {
+/** Butikens språk och sidfot i pdf:en. Sverige gäller när inget sägs. */
+export interface Pdfbutik { sprak: string; sidfot: string; sida: (nr: number, antal: number) => string }
+const SVENSK: Pdfbutik = { sprak: "sv-SE", sidfot: "Fyndplats · www.fyndplats.se", sida: (nr, antal) => `Sida ${nr} av ${antal}` };
+
+async function nyttDokument(titel: string, butik: Pdfbutik) {
   const doc = await PDFDocument.create();
   doc.setTitle(titel, { showInWindowTitleBar: true });
   doc.setAuthor("Fyndplats");
-  doc.setLanguage("sv-SE");
+  doc.setLanguage(butik.sprak);
   const vanlig = await doc.embedFont(StandardFonts.Helvetica);
   const fet = await doc.embedFont(StandardFonts.HelveticaBold);
   let sida: PDFPage = doc.addPage(A4);
@@ -114,8 +118,8 @@ async function nyttDokument(titel: string) {
   const klar = async () => {
     const sidor = doc.getPages();
     sidor.forEach((s, i) => {
-      const nr = `Sida ${i + 1} av ${sidor.length}`;
-      s.drawText("Fyndplats · www.fyndplats.se", { x: KANT, y: 36, size: 8.5, font: vanlig, color: GRA });
+      const nr = butik.sida(i + 1, sidor.length);
+      s.drawText(butik.sidfot, { x: KANT, y: 36, size: 8.5, font: vanlig, color: GRA });
       s.drawText(nr, { x: A4[0] - KANT - bredd(nr, vanlig, 8.5), y: 36, size: 8.5, font: vanlig, color: GRA });
     });
     return doc.save();
@@ -125,8 +129,8 @@ async function nyttDokument(titel: string) {
 }
 
 /** Rubriker och löpande text, till exempel köpvillkoren. */
-export async function ritaText(titel: string, under: string, block: Block[]): Promise<Uint8Array> {
-  const p = await nyttDokument(`${titel} – Fyndplats`);
+export async function ritaText(titel: string, under: string, block: Block[], butik = SVENSK): Promise<Uint8Array> {
+  const p = await nyttDokument(`${titel} – Fyndplats`, butik);
   p.rubrik(titel, under);
   for (const b of block) {
     if (b.typ === "rubrik") {
@@ -148,8 +152,9 @@ export async function ritaText(titel: string, under: string, block: Block[]): Pr
 export async function ritaBlankett(
   blankett: { rubrik: string; nar: string; rader: Blankettrad[]; fot: string },
   hjalp: string[],
+  butik = SVENSK,
 ): Promise<Uint8Array> {
-  const p = await nyttDokument(`${blankett.rubrik} – Fyndplats`);
+  const p = await nyttDokument(`${blankett.rubrik} – Fyndplats`, butik);
   p.rubrik(blankett.rubrik, blankett.nar);
   for (const r of blankett.rader) {
     p.enkel(r.text, { storlek: 10.5, rad: 15 });

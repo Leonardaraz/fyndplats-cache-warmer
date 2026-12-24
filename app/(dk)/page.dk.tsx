@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Schema } from "../../components/dk/broedkrummer";
 import { Varekort } from "../../components/dk/varekort";
+import { mobilnavn } from "../../lib/dk/betalsaet";
 import { bildAdress } from "../../lib/dk/billede";
 import { hamtaInstallningar, hamtaKatalog } from "../../lib/dk/data";
 import type { Kort } from "../../lib/dk/katalog";
@@ -97,7 +98,7 @@ export default async function Forside() {
           </Link>
           <Link className="uspitem" href="/kundeservice" prefetch={false}>
             <Ikon d="M3 6h18v12H3zM3 10h18" />
-            MobilePay, kort og Klarna
+            {mobilnavn()}, kort og Klarna
           </Link>
           <Link className="uspitem" href="/returnering" prefetch={false}>
             <Ikon d="M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-4" />

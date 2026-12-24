@@ -73,3 +73,22 @@
 .dk-genveje{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
 .dk-side .prose .dk-genveje a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:var(--r-pill);background:#fff;font-size:var(--text-sm);font-weight:700;color:var(--ink);text-decoration:none}
 .dk-side .prose .dk-genveje a:hover{border-color:var(--brand);color:var(--brand)}
+/* Kassan: butikens sidhuvud och sidfot göms, som i Sverige. */
+body:has([data-kassa-sida]){background:#FBF7F1}
+body:has([data-kassa-sida])>:is(.promo,header,footer){display:none}
+.dk-felter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:12px}
+.dk-felter>*{grid-column:1/-1}
+.dk-felter>.dk-felt-postnr{grid-column:1}
+.dk-felter>.dk-felt-by{grid-column:2}
+@media(min-width:560px){
+  .dk-felter>:is(.dk-felt-mejl,.dk-felt-fornavn){grid-column:1}
+  .dk-felter>:is(.dk-felt-telefon,.dk-felt-efternavn){grid-column:2}
+}
+.dk-pay-mobilepay.dk-pay-mobilepay{width:auto}
+.dk-trin{display:inline-flex;align-items:center;gap:8px;color:inherit}
+.dk-kasse-mobil{margin-top:2px}
+@media(min-width:960px){.dk-kasse-mobil{display:none}}
+.dk-knapper{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.dk-ordre h2{font-size:var(--text-lg);font-weight:800;margin:26px 0 8px}
+.dk-ordre .drawer-sum{margin-top:18px}
+.dk-ordre-links{padding-top:18px}

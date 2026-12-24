@@ -1,13 +1,15 @@
 // Betalsättens märken, i samma ordning som kassan visar dem. Samma brickor som i
 // Sverige (public/payments). MobilePay skrivs ut, för butiken har ingen egen fil.
 /* eslint-disable @next/next/no-img-element */
+import { mobilnavn } from "../../lib/dk/betalsaet";
 import { GoogleG } from "../google-g";
 
 export function Betalingsmaerker() {
+  const mobil = mobilnavn();
   return (
     <ul className="paymarks" aria-label="Betalingsmetoder">
-      <li className="pay dk-pay-mobilepay" title="MobilePay">
-        MobilePay
+      <li className="pay dk-pay-mobilepay" title={mobil} suppressHydrationWarning>
+        {mobil}
       </li>
       <li className="pay" title="Visa">
         <img src="/payments/visa.svg" alt="Visa" width={34} height={11} loading="lazy" decoding="async" />

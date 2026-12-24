@@ -4,6 +4,7 @@
 // Punkterna följer § 8 i lagen (LBK nr. 1184 af 28/09/2025, med ändringarna i lov nr.
 // 723 af 20/06/2025). Ändras en regel här, ändra också Vilkaarsdato.
 
+import { mobilnavn, mobilnavnLangt } from "../../lib/dk/betalsaet";
 import { bolag, adresselinje } from "../../lib/dk/butik";
 import type { Installningar } from "../../lib/dk/lage";
 import { FRADRAG_PROCENT, harReturret, LOVENS_DAGE, RETURLAGER, returOpsummering } from "../../lib/dk/retur";
@@ -47,9 +48,9 @@ export function Vilkaarstekst({ inst, rod = "" }: { inst: Pick<Installningar, "l
       <p>Aftalen er indgået, når du har fået vores ordrebekræftelse på e-mail. Den indeholder din ordre og disse betingelser. Vi gemmer ordren, og du kan altid få den tilsendt igen. Aftalen indgås på dansk.</p>
       <p>Du skal være fyldt 18 år for at handle hos os.</p>
       <h2 id="betaling">4. Betaling</h2>
-      <p>Du kan betale med MobilePay, Visa, Mastercard, Apple Pay, Google Pay og Klarna. Betalingen håndteres af Stripe. Vælger du Klarna, ser du Klarnas betalingsmuligheder og vilkår, før du godkender.</p>
+      <p>Du kan betale med {mobilnavnLangt()}, Visa, Mastercard, Apple Pay, Google Pay og Klarna. Betalingen håndteres af Stripe. Vælger du Klarna, ser du Klarnas betalingsmuligheder og vilkår, før du godkender.</p>
       <p>
-        <strong>Vi trækker først pengene, når hele ordren er sendt.</strong> Når du bestiller, bliver beløbet reserveret på dit kort, i MobilePay eller hos Klarna. Bliver ordren annulleret, før den er sendt, bliver reservationen ophævet.
+        <strong>Vi trækker først pengene, når hele ordren er sendt.</strong> Når du bestiller, bliver beløbet reserveret på dit kort, i {mobilnavn()} eller hos Klarna. Bliver ordren annulleret, før den er sendt, bliver reservationen ophævet.
       </p>
       <p>Der er ingen gebyrer, uanset hvordan du betaler.</p>
       <h2 id="levering">5. Levering</h2>

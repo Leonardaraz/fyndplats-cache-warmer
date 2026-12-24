@@ -75,6 +75,10 @@
     {
       "path": "/api/cron/farska-floden",
       "schedule": "37 */2 * * *"
+    },
+    {
+      "path": "/api/cron/dk-kasse",
+      "schedule": "6,21,36,51 * * * *"
     }
   ],
   "ignoreCommand": "[ \"$VERCEL_PROJECT_ID\" = \"prj_cFHNB471xiC8yH1XTJBNMBRpkZfe\" ] && exit 0 || exit 1"

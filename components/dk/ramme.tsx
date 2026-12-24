@@ -2,6 +2,7 @@
 // (components/site.tsx), så att butikerna ser likadana ut.
 
 import Link from "next/link";
+import { mobilnavn } from "../../lib/dk/betalsaet";
 import { bolag } from "../../lib/dk/butik";
 import type { Menyavdelning } from "../../lib/dk/menu";
 import { Mark } from "../mark";
@@ -18,7 +19,7 @@ export function Sidehoved({ traad, kop, oppnar }: { traad: Menyavdelning[]; kop:
           <span className="promotext">
             {kop ? (
               <>
-                <b>Gratis levering</b> · Betal med MobilePay, kort eller Klarna
+                <b>Gratis levering</b> · Betal med {mobilnavn()}, kort eller Klarna
               </>
             ) : (
               <>

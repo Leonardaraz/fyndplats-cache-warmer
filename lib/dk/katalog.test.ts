@@ -109,3 +109,8 @@ test("en vara med val kräver en variant som finns", () => {
   const k = katalog([medFarg("a")], { a: pris({ varianter: [{ variant: "v1", pris: 1, lager: 1 }, { variant: "v2", pris: 1, lager: 1 }] }) });
   assert.deepEqual(raknaKurv([{ v: "a", t: null, n: 1 }, { v: "a", t: "nej", n: 1 }], k).rader.map((x) => x.status), ["vaek", "vaek"]);
 });
+
+test("en vara som är för stor för posten säger det i korgen, så att returkostnaden står före köpet", () => {
+  const k = katalog([vara("a", { paket: { kg: 5, cm: 60 } }), vara("b", { paket: { kg: 40, cm: 60 } })], { a: pris(), b: pris() });
+  assert.deepEqual(raknaKurv([{ v: "a", t: "a-1", n: 1 }, { v: "b", t: "b-1", n: 1 }], k).rader.map((r) => r.stor), [undefined, true]);
+});

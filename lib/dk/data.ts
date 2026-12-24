@@ -13,14 +13,8 @@ import { allaRader, fraga, hamta, type Rad } from "../wix-lager";
 import { byggKatalog, raknaKurv, type Katalog, type Raknad, type Varutext } from "./katalog";
 import { tolkaInstallningar, type Installningar } from "./lage";
 import { tillKategori, tillPris, tillVara } from "./rader";
+import { K_DK } from "./samlingar";
 import { byggSokindex, type Sokindex } from "./sok";
-
-export const SAMLINGAR = {
-  varor: "FyndplatsDkVaror",
-  priser: "FyndplatsDkPriser",
-  kategorier: "FyndplatsDkKategorier",
-  installningar: "FyndplatsDkInstallningar",
-} as const;
 
 /** Allt utom texten, som bara varans egen sida behöver. Hela texten för alla varor
  *  hade blivit större än Nexts gräns för ett sparat svar (2 MB). */
@@ -38,10 +32,10 @@ const lokalFil = process.env.VERCEL ? undefined : process.env.DK_DATA;
 const lasFil = async (): Promise<Fil> => JSON.parse(await readFile(lokalFil!, "utf8")) as Fil;
 
 const sparad = <T,>(namn: string, las: () => Promise<T>, sekunder = SEKUNDER) => unstable_cache(las, ["dk", namn], { revalidate: sekunder, tags: ["dk", `dk-${namn}`] });
-const lasVaror = sparad("varor", () => allaRader(SAMLINGAR.varor, { falt: LISTFALT }));
-const lasPriser = sparad("priser", () => allaRader(SAMLINGAR.priser));
-const lasKategorier = sparad("kategorier", () => allaRader(SAMLINGAR.kategorier));
-const lasInstallningar = sparad("installningar", () => hamta(SAMLINGAR.installningar, "default"), 60);
+const lasVaror = sparad("varor", () => allaRader(K_DK.varor, { falt: LISTFALT }));
+const lasPriser = sparad("priser", () => allaRader(K_DK.priser));
+const lasKategorier = sparad("kategorier", () => allaRader(K_DK.kategorier));
+const lasInstallningar = sparad("installningar", () => hamta(K_DK.installningar, "default"), 60);
 
 export type Butik = Katalog & { index: Sokindex };
 
@@ -82,7 +76,7 @@ export function hamtaKatalog(): Promise<Butik> {
 export async function hamtaText(id: string): Promise<Varutext | null> {
   const rad = lokalFil
     ? (await lasFil()).varor?.find((r) => r._id === id)
-    : await unstable_cache(() => hamta(SAMLINGAR.varor, id), ["dk", "text", id], { revalidate: SEKUNDER, tags: ["dk", `dk-vara-${id}`] })();
+    : await unstable_cache(() => hamta(K_DK.varor, id), ["dk", "text", id], { revalidate: SEKUNDER, tags: ["dk", `dk-vara-${id}`] })();
   return tillVara(rad)?.text ?? null;
 }
 
@@ -96,6 +90,6 @@ export async function farskRakning(begaran: unknown): Promise<Raknad> {
   if (lokalFil) return raknaKurv(begaran, { varor, priser });
   const ids = [...new Set((Array.isArray(begaran) ? begaran : []).map((r) => (r as { v?: unknown })?.v).filter((v): v is string => typeof v === "string" && varor.has(v)))].slice(0, 100);
   if (ids.length === 0) return raknaKurv(begaran, { varor, priser: new Map() });
-  const rader = await fraga(SAMLINGAR.priser, { filter: { _id: { $in: ids } }, limit: 100 });
+  const rader = await fraga(K_DK.priser, { filter: { _id: { $in: ids } }, limit: 100 });
   return raknaKurv(begaran, { varor, priser: new Map(rader.map((r) => [String(r._id), tillPris(r)] as const)) });
 }

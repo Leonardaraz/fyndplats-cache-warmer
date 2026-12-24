@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Schema } from "../../../components/dk/broedkrummer";
 import { Side, tekstMeta } from "../../../components/dk/side";
+import { mobilnavn } from "../../../lib/dk/betalsaet";
 import { adresselinje, bolag } from "../../../lib/dk/butik";
 import { virksomhed } from "../../../lib/dk/seo";
 
@@ -15,7 +16,7 @@ export default function OmOs() {
       <h2>Sådan handler du hos os</h2>
       <ul>
         <li>Priserne er i danske kroner med moms og levering.</li>
-        <li>Du betaler med MobilePay, kort, Apple Pay, Google Pay eller Klarna. Vi trækker først pengene, når ordren er sendt.</li>
+        <li>Du betaler med {mobilnavn()}, kort, Apple Pay, Google Pay eller Klarna. Vi trækker først pengene, når ordren er sendt.</li>
         <li>Varerne bliver sendt fra et lager i EU.</li>
         <li>
           Du kan fortryde købet, og du har 2 års reklamationsret. Læs mere under <Link href="/returnering">Fortrydelse og returnering</Link> og <Link href="/reklamation">Reklamation</Link>.
