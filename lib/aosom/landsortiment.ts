@@ -215,7 +215,11 @@ export function regelprisILand(
   const inkop = row.wholesaleEur ?? 0;
   const frakt = row.fraktPerLand?.[land];
   if (!(inkop > 0) || !arVerkligFrakt(frakt)) return null;
-  const landadLokal = round2((inkop + frakt) * kurser.eurToLokal * (1 + LANDSINSTALLNING[land].moms));
+  return prisAvLandad(round2((inkop + frakt) * kurser.eurToLokal * (1 + LANDSINSTALLNING[land].moms)), regler, kurser, multiplikator);
+}
+
+/** Husets prisregel på en landad kostnad i landets valuta, inklusive landets moms. */
+export function prisAvLandad(landadLokal: number, regler: PricingRules, kurser: Kurser, multiplikator?: number): number {
   const sekPerLokal = kurser.eurToSek / kurser.eurToLokal;
   const markup = resolveMarkup(landadLokal * sekPerLokal, null, regler);
   const brutto = applyMarkup(landadLokal, {

@@ -349,7 +349,7 @@ läser landets egen varulista i Wix (`FyndplatsDkVaror`), räknar pris och lager
 Aosoms lista och skriver en rad per vara i `FyndplatsDkPriser`. Butiken läser där.
 Den svenska produkten rörs aldrig.
 
-Fem egenskaper som inte ska tas bort:
+Åtta egenskaper som inte ska tas bort:
 
 1. ☠️ **Landets multiplikator står bara i `FyndplatsAppConfig`**
    (`danskMultiplikator`, som text). Saknas den, eller är den utanför 1–3, skrivs
@@ -364,7 +364,18 @@ Fem egenskaper som inte ska tas bort:
 4. **Det vi sålt men som Aosom inte visar än dras av**, som i den svenska synken
    (`vantarPaFlodet`). Ordrar från alla länder drar från samma hylla.
 5. **Bara ändrade rader skrivs**, plus raden `_status` med körningens tid och
-   räknare. Svaret och loggen bär bara antal och skäl.
+   räknare. Svaret och loggen bär bara antal och skäl. Lagret skrivs aldrig högre än
+   `LAGERTAK` (20, så många går att köpa på en gång): annars ändras tusentals rader
+   varje körning, och butiken bygger om lika många sidor.
+6. **VEVOR räknas ur den svenska avläsningen** (`VEVOR_KURS`). Uppmätt 2026-12-24 på
+   femton varor: det danska priset är det svenska gånger samma tal på alla, saldot är
+   detsamma och Danmark står bland leveransländerna. En andra läsning per land behövs
+   alltså inte. Hoppar kvoten är det VEVOR som bytt kurs: mät om.
+7. **Ett nytt VEVOR-pris kräver två avläsningar** som säger samma sak, och en vara som
+   inte är läst på tolv timmar behåller sin rad. Okänt är inte slut.
+8. ☠️ **El och batterier är stoppade tills bolaget är registrerat i landet**, både
+   genom leverantörens text och genom märkningen `el` i landets lista. Spärren släpps
+   med `danskElTillatet` = `ja` i `FyndplatsAppConfig`.
 
 `saveAppConfig` skickar sedan samma dag tillbaka också nycklar som koden inte
 känner till. Förut raderade en sparning med äldre kod det en nyare hade lagt dit.

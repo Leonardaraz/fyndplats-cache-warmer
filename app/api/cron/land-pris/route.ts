@@ -23,6 +23,7 @@ import { LANDSKOL } from "@/lib/db/wix-kollektioner";
 import { getAppConfig } from "@/lib/store/app-config";
 import { getStore } from "@/lib/store/factory";
 import { getPricingRules } from "@/lib/store/pricing-config";
+import { liveVevorSynkDeps, vevorKalla } from "@/lib/vevor/synk";
 import { searchProductSummaries } from "@/lib/wix/client";
 
 export const runtime = "nodejs";
@@ -39,7 +40,12 @@ function auktoriserad(req: NextRequest): boolean {
 function deps(kol: (typeof LANDSKOL)[keyof typeof LANDSKOL]): LandsprisDeps {
   return {
     hamtaFlodet: () => fetchAosomFeed(undefined, fetch, { fraktPerLand: true }),
-    varor: async () => (await allaRader<{ _id: string }>(kol.varor, { falt: ["_id"] })).map((r) => r._id).filter((id) => !id.startsWith("_")),
+    lasVevor: async () => {
+      const { kalla } = await liveVevorSynkDeps();
+      return (await vevorKalla(kalla).las()).rader;
+    },
+    varor: async () => (await allaRader<{ _id: string; el?: boolean }>(kol.varor, { falt: ["_id", "el"] })).filter((r) => !r._id.startsWith("_")).map((r) => ({ id: r._id, el: r.el === true })),
+    elTillatet: async () => (await getAppConfig()).danskElTillatet?.toLowerCase() === "ja",
     mappningar: (ids) => getStore().getMappingsByWixProductIds(ids),
     synliga: async (ids) => new Set([...(await searchProductSummaries(ids)).values()].filter((p) => p.visible !== false).map((p) => p.id)),
     salda: async () => {

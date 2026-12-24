@@ -7,7 +7,8 @@ import type { ProductMappingRecord } from "../store";
 import type { AosomRow } from "./feed";
 import { UnderlagetOfullstandigt } from "./frakt-per-land";
 import { regelprisILand } from "./landsortiment";
-import { korLandspris, raknaLandspris, STATUSRAD, tolkaMultiplikator, type LandsprisDeps, type Landsprisrad } from "./landspris";
+import type { Leverantorsrad } from "../sync/leverantorsrad";
+import { korLandspris, LAGERTAK, raknaLandspris, STATUSRAD, tolkaMultiplikator, type LandsprisDeps, type Landsprisrad } from "./landspris";
 import { MIN_FEED_RADER } from "./sync";
 
 const NU = Date.parse("2026-12-24T15:00:00Z");
@@ -16,7 +17,7 @@ const REGLER: PricingRules = {
   categoryMultipliers: {}, tiersEnabled: false, tiers: [], rounding: "charm99",
 };
 const KURSER = { eurToSek: 11, eurToLokal: 7.5 };
-const UNDERLAG = { land: "DK" as const, regler: REGLER, multiplikator: 1.5, kurser: KURSER, nuMs: NU };
+const UNDERLAG = { land: "DK" as const, regler: REGLER, multiplikator: 1.5, kurser: KURSER, nuMs: NU, elTillatet: false };
 
 function rad(sku: string, over: Partial<AosomRow> = {}): AosomRow {
   return {
@@ -115,7 +116,7 @@ describe("raknaLandspris", () => {
     const fall: [Landsprisrad, string][] = [
       [rakna(undefined, f), "ingen_koppling"],
       [rakna(enkel(), f, { synlig: false }), "dold_i_sverige"],
-      [rakna({ ...enkel(), supplier: "vevor", supplierProductId: "vevor:TEST-1" } as ProductMappingRecord, f), "ingen_koppling"],
+      [rakna({ ...enkel(), supplier: "aliexpress", supplierProductId: "123" } as ProductMappingRecord, f), "ingen_koppling"],
       [rakna({ ...farger(), variants: farger().variants.map((v) => ({ ...v, wixVariantId: "v1" })) } as ProductMappingRecord, f), "tvetydig"],
       [rakna(enkel(), flode(rad("TEST-1", { descriptionHtml: "<p>Mit LED-Beleuchtung und Akku.</p>" }))), "el_eller_batteri"],
     ];
@@ -133,6 +134,70 @@ describe("raknaLandspris", () => {
   });
 });
 
+describe("en vara som är märkt med el", () => {
+  it("☠️ stoppas tills el är tillåtet, också när leverantörens text inte säger något", () => {
+    const f = flode(rad("TEST-1"));
+    const v = { mappning: enkel(), synlig: true, perArtikel: f, salda: [], el: true };
+    expect(raknaLandspris("p1", v, UNDERLAG)).toMatchObject({ skal: ["el_eller_batteri"], pris: null, saljbar: false });
+    expect(raknaLandspris("p1", v, { ...UNDERLAG, elTillatet: true })).toMatchObject({ skal: [], saljbar: true });
+    const led = { ...v, el: false, perArtikel: flode(rad("TEST-1", { descriptionHtml: "<p>Mit LED-Beleuchtung und Akku.</p>" })) };
+    expect(raknaLandspris("p1", led, { ...UNDERLAG, elTillatet: true })).toMatchObject({ skal: [], saljbar: true });
+  });
+});
+
+describe("lagret", () => {
+  it("skrivs aldrig högre än så många som går att köpa, så att raden står still när hyllan är full", () => {
+    expect(rakna(enkel(), flode(rad("TEST-1", { qty: 900 }))).varianter[0].lager).toBe(LAGERTAK);
+    expect(rakna(enkel(), flode(rad("TEST-1", { qty: LAGERTAK - 1 }))).varianter[0].lager).toBe(LAGERTAK - 1);
+  });
+});
+
+describe("raknaLandspris, VEVOR", () => {
+  const vevor = (id = "w1"): ProductMappingRecord =>
+    ({ wixProductId: id, supplier: "vevor", supplierProductId: "vevor:V-1", variants: [{ supplierVariantId: "V-1", sku: "s", choices: {} }] }) as unknown as ProductMappingRecord;
+  const besked = (over: Partial<Leverantorsrad> = {}): Leverantorsrad => ({
+    leverantor: "vevor", artikel: "V-1", status: "i_lager", saldo: 9, landadKostnadSek: 1000, forraLandadKostnadSek: 1000, lastAt: "2026-12-24T14:00:00Z", ...over,
+  });
+  const ut = (b: Leverantorsrad | undefined, over: { fore?: Record<string, unknown>; salda?: FulfillmentTask[] } = {}) =>
+    raknaLandspris("w1", { mappning: vevor(), synlig: true, perArtikel: new Map(), vevor: new Map(b ? [["V-1", b]] : []), salda: over.salda ?? [], fore: over.fore }, UNDERLAG);
+
+  it("får landets pris ur den svenska landade kostnaden, och VEVOR:s saldo", () => {
+    const r = ut(besked());
+    expect(r).toMatchObject({ saljbar: true, skal: [], varianter: [{ variant: null, lager: 9 }] });
+    // Högre än bara kostnaden i kronor, lägre än i svenska kronor: kursen är med.
+    expect(r.pris).toBeGreaterThan(1000);
+    expect(r.pris).toBeLessThan(1500);
+    expect(ut(besked({ landadKostnadSek: 2000, forraLandadKostnadSek: 2000 })).pris).toBeGreaterThan(r.pris! * 1.8);
+  });
+
+  it("☠️ ett nytt pris kräver två avläsningar: till dess står det gamla kvar, och utan ett gammalt gäller det högsta", () => {
+    const gammalt = { varianter: [{ pris: 777, lager: 3 }], pris: 777, saljbar: true, skal: [] };
+    const hopp = besked({ landadKostnadSek: 500, forraLandadKostnadSek: 1000 });
+    expect(ut(hopp, { fore: gammalt })).toMatchObject({ pris: 777, varianter: [{ lager: 9 }] });
+    expect(ut(hopp).pris).toBe(ut(besked()).pris);
+    expect(ut(besked({ forraLandadKostnadSek: null }), { fore: gammalt }).pris).toBe(777);
+  });
+
+  it("☠️ okänt är inte slut: den sparade raden står kvar, och utan en säljs varan inte", () => {
+    const gammalt = { varianter: [{ pris: 777, lager: 3 }], pris: 777, saljbar: true, skal: [] };
+    for (const b of [undefined, besked({ status: "okand", saldo: 0, landadKostnadSek: null })]) {
+      expect(ut(b, { fore: gammalt })).toMatchObject({ pris: 777, saljbar: true, skal: [], varianter: [{ pris: 777, lager: 3 }] });
+      expect(ut(b)).toMatchObject({ pris: null, saljbar: false, skal: ["inte_avlast"] });
+    }
+  });
+
+  it("slut, borta och utan leverans", () => {
+    expect(ut(besked({ status: "slut", saldo: 0 }))).toMatchObject({ saljbar: false, skal: [], varianter: [{ lager: 0 }] });
+    expect(ut(besked({ status: "borta", saldo: 0, landadKostnadSek: null })).skal).toEqual(["saknas_i_flodet"]);
+    expect(ut(besked({ status: "ej_levererbar" })).skal).toEqual(["ej_skeppbar"]);
+    expect(ut(besked({ landadKostnadSek: null, forraLandadKostnadSek: null })).skal).toEqual(["utan_inkopspris"]);
+  });
+
+  it("det vi har sålt men inte beställt dras av", () => {
+    expect(ut(besked({ saldo: 2 }), { salda: [sald({ wixCatalogItemId: "w1" })] }).varianter[0].lager).toBe(1);
+  });
+});
+
 describe("korLandspris", () => {
   const fyllnad = Array.from({ length: MIN_FEED_RADER }, (_, i) => rad(`FYLL-${i}`));
   function deps(over: Partial<LandsprisDeps> = {}): LandsprisDeps & { sparade: { id: string; data: Record<string, unknown> }[] } {
@@ -140,7 +205,9 @@ describe("korLandspris", () => {
     return {
       sparade,
       hamtaFlodet: async () => [...fyllnad, rad("TEST-1"), rad("TEST-2")],
-      varor: async () => ["p1", "p2"],
+      varor: async () => [{ id: "p1" }, { id: "p2" }],
+      lasVevor: async () => new Map(),
+      elTillatet: async () => false,
       mappningar: async () => new Map([["p1", enkel()], ["p2", farger()]]),
       synliga: async (ids) => new Set(ids),
       salda: async () => [],
@@ -201,6 +268,21 @@ describe("korLandspris", () => {
   it("☠️ svaret bär varken pris, artikelnummer eller multiplikator", async () => {
     const s = JSON.stringify(await korLandspris("DK", { dryRun: false }, deps()));
     expect(s).not.toMatch(/TEST-|1\.5|1,5|pris/i);
+  });
+
+  it("VEVOR läses bara när listan har sådana varor, och Aosoms lista bara när den har Aosoms", async () => {
+    const lasta: string[] = [];
+    const las = {
+      hamtaFlodet: async () => (lasta.push("aosom"), [...fyllnad, rad("TEST-1"), rad("TEST-2")]),
+      lasVevor: async () => (lasta.push("vevor"), new Map<string, Leverantorsrad>()),
+    };
+    await korLandspris("DK", { dryRun: true }, deps(las));
+    expect(lasta).toEqual(["aosom"]);
+    lasta.length = 0;
+    const w = { ...enkel("p1", "V-1"), supplier: "vevor", supplierProductId: "vevor:V-1" } as ProductMappingRecord;
+    const s = await korLandspris("DK", { dryRun: true }, deps({ ...las, varor: async () => [{ id: "p1", el: true }], mappningar: async () => new Map([["p1", w]]) }));
+    expect(lasta).toEqual(["vevor"]);
+    expect(s.perSkal).toEqual({ el_eller_batteri: 1 });
   });
 
   it("utan varor görs ingenting", async () => {

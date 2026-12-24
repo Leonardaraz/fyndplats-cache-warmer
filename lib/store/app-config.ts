@@ -66,6 +66,11 @@ export interface AppConfig {
    * svar. Saknas det skrivs inga priser för landet.
    */
   danskMultiplikator?: string;
+  /**
+   * "ja" när bolaget är registrerat för el och batterier i Danmark. Allt annat stoppar
+   * varorna (lib/aosom/landspris.ts).
+   */
+  danskElTillatet?: string;
 }
 
 function headers(): Record<string, string> {
@@ -125,6 +130,7 @@ function kandaNycklar(data: Record<string, unknown>): AppConfig {
     vevorProRabatt: clean(data.vevorProRabatt),
     auktionTrettioDagar: clean(data.auktionTrettioDagar),
     danskMultiplikator: clean(data.danskMultiplikator),
+    danskElTillatet: clean(data.danskElTillatet),
   };
 }
 

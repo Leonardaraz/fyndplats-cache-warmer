@@ -17,8 +17,19 @@
 // då hade varorna sålts för fel pris utan att något syntes. Talet får inte stå i kod,
 // tester, loggar eller svar.
 //
-// LAGRET är Aosoms, med samma avdrag som i Sverige för det vi har sålt men som
-// Aosoms lista inte visar än. Ordrar från alla länder drar från samma hylla.
+// VEVOR har ett eget pris i landets valuta, och det är det svenska gånger en fast kurs
+// (`VEVOR_KURS`). Den svenska avläsningen räcker därför: samma besked som synken får
+// (lib/vevor/rad.ts), och samma regler. Ett nytt pris kräver två avläsningar som säger
+// samma sak, och en vara vi inte har läst på länge är okänd, inte slut.
+//
+// LAGRET är leverantörens, med samma avdrag som i Sverige för det vi har sålt men som
+// leverantören inte visar än. Ordrar från alla länder drar från samma hylla. Talet
+// skrivs aldrig högre än `LAGERTAK`: annars ändras tusentals rader varje körning utan
+// att någon kund ser skillnad.
+//
+// ☠️ EL OCH BATTERIER säljs inte i ett land där bolaget inte är registrerat för dem.
+// Varan stoppas både av leverantörens text och av märkningen i landets lista (`el`).
+// Spärren släpps med `danskElTillatet` i FyndplatsAppConfig, aldrig i kod.
 //
 // ☠️ VARJE VARA FÅR ETT PRIS ELLER ETT SKÄL. En vara som saknar underlag säljs inte,
 // och raden säger varför.
@@ -27,16 +38,27 @@ import type { PricingRules } from "../import/types";
 import type { FulfillmentTask } from "../orders/types";
 import type { ProductMappingRecord } from "../store";
 import { mappingSupplier } from "../store/supplier";
-import { aosomArtikelbild, aosomArtikelForTask } from "./artiklar";
+import type { Leverantorsrad } from "../sync/leverantorsrad";
+import { SYNKPROFILER } from "../sync/leverantorsrad";
+import { artikelbild, artikelForTask } from "./artiklar";
 import { klassaElOchBatteri } from "./el-och-batteri";
 import { arVerkligFrakt, type AosomRow } from "./feed";
 import { UnderlagetOfullstandigt } from "./frakt-per-land";
-import { regelprisILand, SKAL as SORTIMENTSSKAL, type Kurser, type Saljland } from "./landsortiment";
+import { prisAvLandad, regelprisILand, SKAL as SORTIMENTSSKAL, type Kurser, type Saljland } from "./landsortiment";
 import { MIN_FEED_RADER, synligtSaldo, vantarPaFlodet } from "./sync";
 import { htmlToText } from "./to-product";
 
-export const STOPPSKAL = ["ingen_koppling", "dold_i_sverige", ...SORTIMENTSSKAL] as const;
+export const STOPPSKAL = ["ingen_koppling", "dold_i_sverige", "inte_avlast", ...SORTIMENTSSKAL] as const;
 export type Stoppskal = (typeof STOPPSKAL)[number];
+
+/** Så många kan en kund köpa av en vara. Fler än så gör ingen skillnad för butiken. */
+export const LAGERTAK = 20;
+
+/**
+ * VEVOR:s pris i landets valuta delat med det svenska. Uppmätt 2026-12-24 på femton
+ * varor: kvoten var densamma på alla, och saldot och leveransländerna också.
+ */
+const VEVOR_KURS: Record<Saljland, number> = { DK: 0.70527 };
 
 export interface Landsprisvariant {
   /** Wix-variantens id, eller null när priset gäller hela varan. */
@@ -74,8 +96,14 @@ export interface Varuunderlag {
   /** Är den svenska sidan synlig? En vara som tagits bort där säljs inte här heller. */
   synlig: boolean;
   perArtikel: ReadonlyMap<string, AosomRow>;
-  /** Orderrader som Aosoms lista kanske inte visar än. */
+  /** VEVOR:s besked per artikel, samma som synken får. */
+  vevor?: ReadonlyMap<string, Leverantorsrad>;
+  /** Orderrader som leverantören kanske inte visar än. */
   salda: readonly FulfillmentTask[];
+  /** Märkt med el eller batterier i landets lista. */
+  el?: boolean;
+  /** Raden som ligger sparad. */
+  fore?: Record<string, unknown>;
 }
 
 export interface Landsunderlag {
@@ -84,10 +112,43 @@ export interface Landsunderlag {
   multiplikator: number;
   kurser: Kurser;
   nuMs: number;
+  /** Är bolaget registrerat för el och batterier i landet? */
+  elTillatet: boolean;
 }
 
 function harEl(row: AosomRow): boolean {
   return klassaElOchBatteri([row.name, row.category, htmlToText(row.bulletsHtml), htmlToText(row.descriptionHtml)]).starka.length > 0;
+}
+
+type Besked = { stopp: Stoppskal } | { behall: Landsprisvariant } | { pris: number | null; saldo: number };
+
+function aosomBesked(row: AosomRow | undefined, u: Landsunderlag): Besked {
+  if (!row) return { stopp: "saknas_i_flodet" };
+  const inkop = row.wholesaleEur ?? 0;
+  const frakt = row.fraktPerLand?.[u.land];
+  if (!(inkop > 0)) return { stopp: "utan_inkopspris" };
+  if (!arVerkligFrakt(frakt)) return { stopp: "ej_skeppbar" };
+  if (frakt > inkop) return { stopp: "frakttung" };
+  return { pris: regelprisILand(row, u.land, u.regler, u.kurser, u.multiplikator), saldo: row.qty };
+}
+
+function vevorBesked(rad: Leverantorsrad | undefined, sparad: Landsprisvariant | undefined, u: Landsunderlag): Besked {
+  // Okänt är inte slut. Finns en sparad rad med pris gäller den tills vi vet.
+  if (!rad || rad.status === "okand") return sparad?.pris ? { behall: sparad } : { stopp: "inte_avlast" };
+  if (rad.status === "borta") return { stopp: "saknas_i_flodet" };
+  if (rad.status === "ej_levererbar") return { stopp: "ej_skeppbar" };
+  if (!rad.landadKostnadSek) return sparad?.pris ? { pris: sparad.pris, saldo: rad.saldo } : { stopp: "utan_inkopspris" };
+  // Moms ingår i den svenska kostnaden, och satsen är densamma i landet.
+  const pris = (sek: number) => prisAvLandad(sek * VEVOR_KURS[u.land], u.regler, u.kurser, u.multiplikator);
+  const nytt = pris(rad.landadKostnadSek);
+  const forra = rad.forraLandadKostnadSek ? pris(rad.forraLandadKostnadSek) : null;
+  if (nytt === forra) return { pris: nytt, saldo: rad.saldo };
+  return { pris: sparad?.pris ?? Math.max(nytt, forra ?? 0), saldo: rad.saldo };
+}
+
+function sparadVariant(fore: Record<string, unknown> | undefined, variant: string | null): Landsprisvariant | undefined {
+  const x = ((fore?.varianter ?? []) as { variant?: string; pris?: number; lager?: number }[]).find((y) => (y.variant ?? null) === variant);
+  return x ? { variant, pris: x.pris ?? null, lager: x.lager ?? 0 } : undefined;
 }
 
 export function raknaLandspris(id: string, v: Varuunderlag, u: Landsunderlag): Landsprisrad {
@@ -99,9 +160,11 @@ export function raknaLandspris(id: string, v: Varuunderlag, u: Landsunderlag): L
   });
 
   const m = v.mappning;
-  if (!m || mappingSupplier(m) !== "aosom") return stoppad("ingen_koppling");
+  const leverantor = m ? mappingSupplier(m) : null;
+  if (!m || (leverantor !== "aosom" && leverantor !== "vevor")) return stoppad("ingen_koppling");
   if (!v.synlig) return stoppad("dold_i_sverige");
-  const bild = aosomArtikelbild(m);
+  const profil = SYNKPROFILER[leverantor];
+  const bild = artikelbild(m, profil.prefix);
   if (bild.typ === "tvetydig") return stoppad("tvetydig");
   const delar =
     bild.typ === "flera"
@@ -111,40 +174,32 @@ export function raknaLandspris(id: string, v: Varuunderlag, u: Landsunderlag): L
         : [];
   if (delar.length === 0) return stoppad("utan_artikel");
 
-  const rader = delar.map((d) => v.perArtikel.get(d.artikel));
-  if (rader.some((r) => r && harEl(r))) return stoppad("el_eller_batteri", delar.map((d) => d.variant));
+  const elIText = () => leverantor === "aosom" && delar.some((d) => { const r = v.perArtikel.get(d.artikel); return r !== undefined && harEl(r); });
+  if (!u.elTillatet && (v.el || elIText())) return stoppad("el_eller_batteri", delar.map((d) => d.variant));
 
-  // Det vi sålt men som listan inte visar än, per artikel. En orderrad som inte går
+  // Det vi sålt men som leverantören inte visar än, per artikel. En orderrad som inte går
   // att knyta till en färg dras från alla: hellre en för lite än samma vara två gånger.
   const avdrag = new Map<string, number>();
   let okopplade = 0;
   for (const r of v.salda) {
-    if (r.wixCatalogItemId !== id || !vantarPaFlodet(r, u.nuMs)) continue;
+    if (r.wixCatalogItemId !== id || !vantarPaFlodet(r, u.nuMs, profil.bestalldOsynligMs)) continue;
     const antal = Number.isFinite(r.quantity) && r.quantity > 0 ? Math.trunc(r.quantity) : 0;
-    const a = delar.length === 1 ? { artikel: delar[0].artikel } : aosomArtikelForTask(r, m);
+    const a = delar.length === 1 ? { artikel: delar[0].artikel } : artikelForTask(r, m, profil.prefix);
     if ("artikel" in a) avdrag.set(a.artikel, (avdrag.get(a.artikel) ?? 0) + antal);
     else okopplade += antal;
   }
 
   const skal = new Set<Stoppskal>();
-  const varianter = delar.map((d, i): Landsprisvariant => {
-    const row = rader[i];
-    const stopp = (s: Stoppskal): Landsprisvariant => {
-      skal.add(s);
+  const varianter = delar.map((d): Landsprisvariant => {
+    const sparad = sparadVariant(v.fore, d.variant);
+    const b = leverantor === "vevor" ? vevorBesked(v.vevor?.get(d.artikel), sparad, u) : aosomBesked(v.perArtikel.get(d.artikel), u);
+    if ("stopp" in b) {
+      skal.add(b.stopp);
       return { variant: d.variant, pris: null, lager: 0 };
-    };
-    if (!row) return stopp("saknas_i_flodet");
-    const inkop = row.wholesaleEur ?? 0;
-    const frakt = row.fraktPerLand?.[u.land];
-    if (!(inkop > 0)) return stopp("utan_inkopspris");
-    if (!arVerkligFrakt(frakt)) return stopp("ej_skeppbar");
-    if (frakt > inkop) return stopp("frakttung");
-    const saldo = synligtSaldo(row.qty) - (avdrag.get(d.artikel) ?? 0) - okopplade;
-    return {
-      variant: d.variant,
-      pris: regelprisILand(row, u.land, u.regler, u.kurser, u.multiplikator),
-      lager: Math.max(0, saldo),
-    };
+    }
+    if ("behall" in b) return b.behall;
+    const saldo = synligtSaldo(b.saldo, profil.buffert) - (avdrag.get(d.artikel) ?? 0) - okopplade;
+    return { variant: d.variant, pris: b.pris, lager: Math.min(LAGERTAK, Math.max(0, saldo)) };
   });
 
   const medPris = varianter.filter((x): x is Landsprisvariant & { pris: number } => x.pris !== null);
@@ -161,8 +216,11 @@ export function raknaLandspris(id: string, v: Varuunderlag, u: Landsunderlag): L
 export interface LandsprisDeps {
   /** Feeden tolkad med `{ fraktPerLand: true }`. */
   hamtaFlodet(): Promise<AosomRow[]>;
-  /** Wix-id för varorna i landets lista. */
-  varor(): Promise<string[]>;
+  /** VEVOR:s besked per artikel. Läses bara när listan har varor därifrån. */
+  lasVevor(): Promise<ReadonlyMap<string, Leverantorsrad>>;
+  /** Varorna i landets lista: Wix-id, och om de har el eller batterier. */
+  varor(): Promise<{ id: string; el?: boolean }[]>;
+  elTillatet(): Promise<boolean>;
   mappningar(ids: string[]): Promise<Map<string, ProductMappingRecord>>;
   /** De av id:na vars svenska sida är synlig. */
   synliga(ids: string[]): Promise<Set<string>>;
@@ -183,7 +241,7 @@ export interface Landsprissvar {
   dryRun: boolean;
   varor: number;
   saljbara: number;
-  /** Har underlag men är slut hos Aosom just nu. */
+  /** Har underlag men är slut hos leverantören just nu. */
   slut: number;
   /** Får inte säljas alls, av skälen i `perSkal`. */
   stoppade: number;
@@ -201,38 +259,42 @@ const nyckel = (r: Record<string, unknown> | Landsprisrad): string => {
 export async function korLandspris(land: Saljland, val: { dryRun: boolean }, deps: LandsprisDeps): Promise<Landsprissvar> {
   const nuMs = (deps.nu ?? Date.now)();
   const svar: Landsprissvar = { land, dryRun: val.dryRun, varor: 0, saljbara: 0, slut: 0, stoppade: 0, perSkal: {}, andrade: 0, fel: 0 };
-  const varor = [...new Set(await deps.varor())];
+  const lista = new Map((await deps.varor()).map((x) => [x.id, x] as const));
+  const varor = [...lista.keys()];
   svar.varor = varor.length;
   if (varor.length === 0) return svar;
 
   // Multiplikatorn först: utan den finns inget att räkna.
   const multiplikator = tolkaMultiplikator(await deps.multiplikator());
-  const [flodet, mappningar, synliga, salda, regler, forra] = await Promise.all([
-    deps.hamtaFlodet(),
-    deps.mappningar(varor),
+  const mappningar = await deps.mappningar(varor);
+  const har = new Set([...mappningar.values()].map((m) => mappingSupplier(m)));
+  const [flodet, vevor, synliga, salda, regler, forra, elTillatet] = await Promise.all([
+    har.has("aosom") ? deps.hamtaFlodet() : [],
+    har.has("vevor") ? deps.lasVevor() : undefined,
     deps.synliga(varor),
     deps.salda(),
     deps.regler(),
     deps.forra(),
+    deps.elTillatet(),
   ]);
   // ☠️ Samma spärrar som synken: en halv lista är ett transportfel, inte ett tomt lager.
-  if (flodet.length < MIN_FEED_RADER) {
+  if (har.has("aosom") && flodet.length < MIN_FEED_RADER) {
     throw new UnderlagetOfullstandigt(`varulistan gav ${flodet.length} rader, minst ${MIN_FEED_RADER} krävs`);
   }
-  if (!flodet.some((r) => r.fraktPerLand && land in r.fraktPerLand)) {
+  if (har.has("aosom") && !flodet.some((r) => r.fraktPerLand && land in r.fraktPerLand)) {
     throw new UnderlagetOfullstandigt(`varulistan saknar frakten till ${land}`);
   }
 
   const perArtikel = new Map(flodet.map((r) => [r.sku, r] as const));
-  const u: Landsunderlag = { land, regler, multiplikator, kurser: deps.kurser, nuMs };
+  const u: Landsunderlag = { land, regler, multiplikator, kurser: deps.kurser, nuMs, elTillatet };
   const nya: { id: string; data: Record<string, unknown> }[] = [];
   for (const id of varor) {
-    const rad = raknaLandspris(id, { mappning: mappningar.get(id), synlig: synliga.has(id), perArtikel, salda }, u);
+    const fore = forra.get(id);
+    const rad = raknaLandspris(id, { mappning: mappningar.get(id), synlig: synliga.has(id), perArtikel, vevor, salda, el: lista.get(id)?.el, fore }, u);
     if (rad.saljbar) svar.saljbara++;
     else if (rad.pris !== null) svar.slut++;
     else svar.stoppade++;
     for (const s of rad.skal) svar.perSkal[s] = (svar.perSkal[s] ?? 0) + 1;
-    const fore = forra.get(id);
     if (fore && nyckel(fore) === nyckel(rad)) continue;
     // Null sparas inte i Wix Data: ett tomt pris är ett fält som saknas.
     nya.push({
