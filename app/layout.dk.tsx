@@ -51,6 +51,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Rod({ children }: { children: React.ReactNode }) {
   const [butik, installningar] = await Promise.all([hamtaKatalog(), hamtaInstallningar()]);
   const { kop } = tillatelser(installningar.lage);
+  // ☠️ Stängd hos Vercel utan lösenord: då finns ingen inloggning, och ingen får se något.
+  const lukket = installningar.lage === "stangd" && Boolean(process.env.VERCEL) && !process.env.BUTIK_LOSEN;
   const traad = menyAv(butik);
   return (
     <html lang="da" data-scroll-behavior="smooth" className={`${geist.variable} ${rubrik.variable}`}>
@@ -63,6 +65,11 @@ export default async function Rod({ children }: { children: React.ReactNode }) {
         <a className="hoppa" href="#indhold">
           Gå til indholdet
         </a>
+        {lukket ? (
+          <main id="indhold" className="wrap">
+            <h1>Butikken er ikke åben endnu</h1>
+          </main>
+        ) : (
         <KurvProvider kop={kop}>
           <Sidehoved traad={traad} kop={kop} oppnar={installningar.oppnar} />
           <main id="indhold" tabIndex={-1}>
@@ -71,6 +78,7 @@ export default async function Rod({ children }: { children: React.ReactNode }) {
           <Sidefod traad={traad} />
           {kop && <KurvSkuffe />}
         </KurvProvider>
+        )}
         <Analytics />
         <SpeedInsights />
       </body>

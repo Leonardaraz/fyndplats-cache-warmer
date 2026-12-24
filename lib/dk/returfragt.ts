@@ -8,7 +8,9 @@
 import { PAKET_MAX_KG, PAKET_MAX_SIDA_CM } from "../retur-frakt.ts";
 import type { Vararad } from "./katalog.ts";
 
-/** Ungefär vad en stor vara kostar att skicka till returlagret i Tyskland, med moms. */
+/** Ungefär vad en stor vara kostar att skicka till returlagret i Tyskland, med moms.
+ *  Samma spann som i Sverige, 500–5 000 svenska kronor, omräknat till danska. Prislistorna
+ *  det bygger på står i lib/retur-frakt.ts. Lagen vill ha en ärlig högsta kostnad. */
 export const STOR_RETUR = "400–3.500 kr.";
 
 export const STOR_REGEL = `Varer, der er længere end ${PAKET_MAX_SIDA_CM} cm eller vejer mere end ${PAKET_MAX_KG} kg med emballage, kan ikke sendes som almindelig pakke.`;

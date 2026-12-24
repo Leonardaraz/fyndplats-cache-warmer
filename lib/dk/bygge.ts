@@ -6,12 +6,13 @@
 
 import type { NextConfig } from "next";
 
-export function danskBygge(bas: NextConfig): NextConfig {
+export function danskBygge(bas: NextConfig, losen = process.env.BUTIK_LOSEN ?? ""): NextConfig {
   return {
     experimental: bas.experimental,
     images: bas.images,
     headers: bas.headers,
-    pageExtensions: ["dk.tsx", "dk.ts"],
+    // Med ett lösenord kommer inloggningen med i bygget (proxy.las.ts).
+    pageExtensions: ["dk.tsx", "dk.ts", ...(losen ? ["las.ts"] : [])],
     async rewrites() {
       return ["robots.txt", "sitemap.xml", "llms.txt"].map((fil) => ({ source: `/${fil}`, destination: `/api/tekst/${fil.split(".")[0]}` }));
     },

@@ -10542,11 +10542,20 @@ det svenska bygget. Allt nytt är alltså stängt tills någon lägger dit en fi
 
 7. **Utan säljarens postadress i `lib/land.ts` är butiken stängd**, vad raden än
    säger. Adressen måste stå på sidan, i villkoren och i orderbekräftelsen.
-8. **hreflang** (`lib/dk/hreflang.ts`, `hreflang-karta.ts`): varusidorna och
+8. **Inloggningen i läget stängd** (`proxy.las.ts`, `lib/dk/las.ts`). Den är med i
+   bygget bara när `BUTIK_LOSEN` är satt i Vercel, minst tio tecken. Valfritt namn och
+   det lösenordet släpper in. Utan variabeln visar en stängd butik ingenting alls.
+   Ta bort variabeln när butiken har öppnat: då försvinner spärren ur bygget, och
+   ingen sida behöver gå genom den. Stripes webhook och jobben släpps alltid förbi.
+9. **hreflang** (`lib/dk/hreflang.ts`, `hreflang-karta.ts`): varusidorna och
    startsidan länkar till samma sida i den andra butiken, åt båda hållen och bara i
    läget `oppen`. Den svenska läsningen är ett dygn gammal som mest. Med kortare tid
    hade varje svensk varusida byggts om oftare. På startsidan ritas länken i sidan
    och inte med `generateMetadata`, som flyttade hela sidhuvudet.
+
+Språket vaktas av `lib/dk/sprog.test.ts`: varje text i koden som en kund kan se
+läses, och en svensk bokstav eller ett vanligt svenskt ord fäller provet. Loggar,
+kommentarer och larmen till oss är svenska.
 
 Jobben är två, `dk-kasse` och `dk-friske`, i `app/(dk)/api/cron/`. De står i samma
 `vercel.json` som de svenska och svarar 404 i det svenska projektet.
