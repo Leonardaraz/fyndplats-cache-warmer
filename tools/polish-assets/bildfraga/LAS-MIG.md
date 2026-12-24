@@ -7,9 +7,11 @@ framifrån och från sidan"). Ingen kund frågar det.
 - **Borttagen:** frågan och svaret, och ingenting annat i texten. Var den ensam
   under "Vanliga frågor" togs rubriken också bort.
 - **Kvar i ny form:** ett svar som sa att något på bilderna inte ingår blev i
-  stället svaret på "Vad ingår inte?": "Träet, duken och uteköket på bilderna
-  ingår inte." Människor, djur, fordon och platser räknas inte upp,
-  för ingen tror att de följer med (listan `SJALVKLART` i `regel.cjs`).
+  stället svaret på "Vad ingår inte?": "Mattan på bilderna ingår inte." Alla
+  3 400 gamla svar gicks igenom efter sådana besked. På 14 sidor behövdes det
+  (`egna-svar.cjs`, skrivna för hand efter varans egen text). Regeln i
+  `regel.cjs` gör samma sak av sig själv för ett svar som säger "… ingår inte",
+  utan människor, djur, fordon och platser (`SJALVKLART`).
 - **Orörda:** riktiga frågor som nämner bilderna, till exempel "Ingår tygkåpan
   som syns på bilderna?".
 - Nya texter med frågan stoppas av spärren KÄLLPRAT i
@@ -22,8 +24,9 @@ framifrån och från sidan"). Ingen kund frågar det.
 | `regel.cjs` | regeln: en text in, en text ut, utan moduler |
 | `prov.cjs` | proven, även av själva skrivningen mot en låtsasbutik med riktiga texter |
 | `bygg-anrop.cjs` | bygger koden som läser eller skriver i Wix, med regeln inklistrad ordagrant |
+| `egna-svar.cjs` | de 14 svar som skrivits för hand |
 | `spara.cjs` | sparar de gamla svaren ur läsningen |
-| `gamla-svar.jsonl` | en rad per produkt: adress, plats i texten, det gamla svaret, det nya svaret eller null |
+| `gamla-svar.jsonl` | de 3 400 gamla svaren, lästa 2026-12-24 kl 10:32: adress, plats i texten, det gamla svaret, det nya svaret eller null |
 | `aterstall.cjs` | lägger tillbaka frågan där den stod |
 
 ## Så skrevs de

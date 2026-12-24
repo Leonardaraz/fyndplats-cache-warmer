@@ -28,7 +28,8 @@ function ingarInte(mening) {
   return stor(rad) + (/\spå\s/.test(rad) ? '' : ' på bilderna') + ' ingår inte.';
 }
 
-function utanBildfragan(html) {
+/** `eget`: ett svar skrivet för hand (egna-svar.cjs). null = ta bara bort frågan. Utelämnat = regeln avgör. */
+function utanBildfragan(html, eget) {
   const orord = (vad) => ({ html, vad, gammalt: null, nytt: null });
   const antal = html.split(FRAGAN).length - 1;
   if (!antal) return orord('orord');
@@ -38,7 +39,7 @@ function utanBildfragan(html) {
   // Efter svaret ska nästa fråga, nästa rubrik eller slutet komma. Annars vet vi inte var svaret slutar.
   if (!svar || /^<(?:span|strong|b)\b[^>]*>[\s\S]*<\/(?:span|strong|b)>$/.test(m[2].trim()) || !/^\s*(?:$|<h2\b|<p[^>]*>\s*<(?:span|strong|b)\b)/.test(efter)) return orord('okand');
   const besked = svar.split(/(?<=[.!?])\s+(?=[A-ZÅÄÖ])/).map(ingarInte).filter(Boolean);
-  const nytt = besked.length ? besked.join(' ') : null;
+  const nytt = eget !== undefined ? eget : besked.length ? besked.join(' ') : null;
   if (nytt && html.includes(NY_FRAGA)) return orord('okand');
   let fore = html.slice(0, m.index);
   const block = nytt ? m[0].replace(FRAGAN, () => NY_FRAGA).replace(m[2], () => nytt.replace(/&/g, '&amp;')) : '';

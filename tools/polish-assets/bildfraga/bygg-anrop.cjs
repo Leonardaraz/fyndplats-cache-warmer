@@ -1,8 +1,9 @@
 // Bygger koden som körs mot Wix, med regeln ur regel.cjs inklistrad ordagrant.
-//   node bygg-anrop.cjs las <sidor> [markör]            läser bara: vad regeln skulle göra, och de gamla svaren
+//   node bygg-anrop.cjs las <högst rader> [markör]       läser bara: de gamla svaren, packade
 //   node bygg-anrop.cjs skriv <högst antal> <sidor> [markör]   skriver plainDescription, 100 produkter per anrop, och läser tillbaka
 const fs = require('fs'); const path = require('path');
 const regel = fs.readFileSync(path.join(__dirname, 'regel.cjs'), 'utf8').replace(/^\/\/.*\n/gm, '').replace(/\nmodule\.exports[\s\S]*$/, '\n').trim();
+const egna = JSON.stringify(require('./egna-svar.cjs'), null, 2);
 const [lage, ...a] = process.argv.slice(2); const M = (x) => JSON.stringify(x || null);
 const sok = `
   const vanta = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -23,38 +24,38 @@ const sok = `
     return svar.data.products || [];
   };`;
 const las = () => `async function() {
-${regel}
+  const FRAGAN = 'Vad visas på bilderna?';
+  const RADER = ${Number(a[0]) || 1200};
   let cursor = ${M(a[1])};
   let sidor = 0;
 ${sok}
   if (fonster()) return 'synkfönster';
   const start = Date.now();
-  const r = { lasta: 0, bort: 0, ersatt: 0, okand: 0 };
   const rader = [];
   const okanda = [];
-  const andra = {};
+  let lasta = 0;
+  const M = /<p[^>]*>\\s*<(span|strong|b)\\b[^>]*>\\s*Vad visas på bilderna\\?\\s*<\\/\\1>\\s*<\\/p>\\s*<p[^>]*>((?:(?!<\\/?p\\b)[\\s\\S])*)<\\/p>/;
   const FORM = '<p><span style="font-weight: 700">Vad visas på bilderna?</span></p><p>';
   do {
     for (const p of await nastaSida()) {
-      r.lasta++;
+      lasta++;
       const h = p.plainDescription || '';
-      // Andra frågor som nämner bilder, för att se om samma fråga ställs med andra ord.
-      for (const x of h.matchAll(/>([^<>]{0,80}\\bbild[^<>]{0,60}\\?)\\s*</gi)) {
-        const q = x[1].trim();
-        if (q !== FRAGAN) andra[q] = (andra[q] || 0) + 1;
-      }
-      const u = utanBildfragan(h);
-      if (u.vad === 'orord') continue;
-      r[u.vad]++;
-      if (u.vad === 'okand') { const i = h.indexOf(FRAGAN); okanda.push([p.slug, h.slice(Math.max(0, i - 80), i + 500)]); continue; }
-      const kort = u.gammaltHtml.startsWith(FORM) ? u.gammaltHtml.slice(FORM.length, -4) : '!' + u.gammaltHtml;
-      rader.push([p.id, p.slug, u.plats, kort, u.nytt]);
+      if (!h.includes(FRAGAN)) continue;
+      const m = M.exec(h);
+      if (!m) { okanda.push(p.slug); continue; }
+      rader.push([p.slug, m.index, m[0].startsWith(FORM) ? m[2] : '!' + m[0]]);
     }
-  } while (cursor && sidor < ${Number(a[0])} && Date.now() - start < 100000);
-  return { r, ms: Date.now() - start, cursor, andra, okanda, rader };
+  } while (cursor && rader.length < RADER && Date.now() - start < 100000);
+  // Wix verktyg kapar ett svar vid 100 000 tecken. Raderna packas därför med gzip, högst ungefär 1 200 åt gången.
+  const strom = new Blob([JSON.stringify(rader)]).stream().pipeThrough(new CompressionStream('gzip'));
+  const bytes = new Uint8Array(await new Response(strom).arrayBuffer());
+  let b = '';
+  for (let i = 0; i < bytes.length; i += 4096) b += String.fromCharCode(...bytes.subarray(i, i + 4096));
+  return { lasta, antal: rader.length, okanda, ms: Date.now() - start, cursor, gz: btoa(b) };
 }`;
 const skriv = () => `async function() {
 ${regel}
+const EGNA = ${egna};
   let cursor = ${M(a[2])};
   let sidor = 0;
 ${sok}
@@ -71,7 +72,7 @@ ${sok}
     const sida = [];
     for (const p of await nastaSida()) {
       lasta++;
-      const u = utanBildfragan(p.plainDescription || '');
+      const u = utanBildfragan(p.plainDescription || '', EGNA[p.slug]);
       if (u.vad === 'okand') okanda.push(p.slug);
       if (u.vad === 'bort' || u.vad === 'ersatt') sida.push({ id: p.id, slug: p.slug, revision: p.revision, ny: u.html, vad: u.vad });
     }

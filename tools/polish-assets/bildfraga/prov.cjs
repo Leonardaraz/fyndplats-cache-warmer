@@ -50,6 +50,10 @@ ok('en form som inte känns igen lämnas orörd och sägs till om', () => {
 ok('har sidan redan frågan om vad som inte ingår lämnas den till en människa', () => {
   const h = FORE + NY + '<p>Hjulen.</p>' + B + '<p>Bilderna visar x. Stolarna ingår inte.</p>' + EFTER; const r = utanBildfragan(h); assert.equal(r.vad, 'okand'); assert.equal(r.html, h);
   const g = FORE + NY + '<p>Hjulen.</p>' + B + '<p>Bilderna visar x.</p>' + EFTER; assert.equal(utanBildfragan(g).html, FORE + NY + '<p>Hjulen.</p>' + EFTER); });
+ok('ett svar skrivet för hand går före regeln', () => {
+  const r = utanBildfragan(sida('Underlägget och en matta ovanpå. Mattan på bilderna säljs separat.'), 'Mattan på bilderna ingår inte.'); assert.equal(r.vad, 'ersatt'); assert.equal(r.html, FORE + NY + '<p>Mattan på bilderna ingår inte.</p>' + EFTER);
+  const n = utanBildfragan(sida('Stället. Plåtformen ingår inte.'), null); assert.equal(n.vad, 'bort'); assert.equal(n.html, FORE + EFTER);
+  const egna = require('./egna-svar.cjs'); assert.ok(Object.keys(egna).length > 10); for (const s of Object.values(egna)) assert.ok(s === null || /^[A-ZÅÄÖ].* på bilderna ingår inte\./.test(s), s); });
 ok('samma sida en gång till ändras inte', () => {
   for (const s of ['Bilderna visar x.', 'Bilderna visar x. Stolarna ingår inte.']) { const a = utanBildfragan(sida(s)).html; const r = utanBildfragan(a); assert.equal(r.html, a); assert.equal(r.vad, 'orord'); } });
 ok('det som sparas räcker för att lägga tillbaka frågan', () => {
@@ -77,11 +81,15 @@ const klocka = (hh, mm, f) => { const D = Date; const nu = D.UTC(2026, 11, 24, h
 const kor = (b, hh, mm, ...a) => { global.wix = b.wix; return klocka(hh, mm, () => kod(...a)()); };
 (async () => {
   const fraga = (v) => v.plainDescription.includes('Vad visas på bilderna?'); const start = butik().varor.filter(fraga).length; assert.equal(start, 673);
-  { const b = butik(); const r = await kor(b, 10, 5, 'las', 200); assert.equal(r.r.bort + r.r.ersatt, 673); assert.equal(r.rader.length, 673); assert.deepEqual(r.okanda, []); assert.equal(b.anrop.filter((x) => x.includes('update')).length, 0); assert.equal(b.varor.filter(fraga).length, 673); p++; }
+  { const b = butik(); const r = await kor(b, 10, 5, 'las', 2000); assert.equal(r.lasta, 1760); assert.equal(r.antal, 673); assert.deepEqual(r.okanda, []);
+    const rader = JSON.parse(require('zlib').gunzipSync(Buffer.from(r.gz, 'base64')).toString('utf8')); assert.equal(rader.length, 673); console.log('packat svar:', r.gz.length, 'tecken för', JSON.stringify(rader).length); assert.equal(b.anrop.filter((x) => x.includes('update')).length, 0); assert.equal(b.varor.filter(fraga).length, 673); p++; }
   { const b = butik(); const r = await kor(b, 10, 5, 'skriv', 2, 1); assert.equal(r.skrivna, 2); assert.equal(r.lika, 2); assert.equal(b.varor.filter(fraga).length, 671); p++; }
   { const b = butik(); let c = null; let n = 0; let varv = 0; do { const r = await kor(b, 10, 5, 'skriv', 250, 50, ...(c ? [c] : [])); assert.deepEqual(r.fel, []); assert.deepEqual(r.avvikande, []); assert.ok(r.skrivna <= 250); n += r.skrivna; c = r.cursor; varv++; } while (c && varv < 50);
     assert.equal(n, 673); assert.equal(b.varor.filter(fraga).length, 0); assert.ok(varv > 2);
     const fore = butik().varor; b.varor.forEach((v, i) => { const u = utanBildfragan(fore[i].plainDescription); assert.equal(v.plainDescription, u.html); assert.equal(v.namn, 'orörd'); assert.equal(v.revision, u.vad === 'orord' ? '1' : '2'); }); p++; }
+  { // Ett svar för hand ska nå rätt produkt i själva skrivningen.
+    const egna = require('./egna-svar.cjs'); const [slug, svar] = Object.entries(egna).find(([, s]) => s); const b = butik(); const v = b.varor.find(fraga); v.slug = slug; const r = await kor(b, 10, 5, 'skriv', 100, 5); assert.deepEqual(r.fel, []);
+    assert.ok(v.plainDescription.includes('Vad ingår inte?')); assert.ok(v.plainDescription.includes('<p>' + svar + '</p>')); p++; }
   { const forsta = butik().varor.find(fraga).slug; const b = butik({ [forsta]: true }); const r = await kor(b, 10, 5, 'skriv', 100, 50); assert.deepEqual(r.fel, [[forsta, 'INVALID_REVISION']]); assert.equal(r.skrivna, r.skulleSkrivas - 1); assert.equal(r.lika, r.skrivna); p++; }
   for (const [hh, mm] of [[9, 12], [9, 28], [12, 9], [10, 45], [10, 57], [11, 43]]) { const b = butik(); assert.equal(await kor(b, hh, mm, 'skriv', 100, 5), 'synkfönster'); assert.deepEqual(b.anrop, []); } p++;
   console.log(p + ' prov, inga fel');
