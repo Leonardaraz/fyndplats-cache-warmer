@@ -1,0 +1,337 @@
+{
+ "runda": "runda-vevor-699",
+ "produkter": [
+  {
+   "kort": "4fd13ef1",
+   "pid": "4fd13ef1-e3d5-4af4-bd4f-8befcff8acae",
+   "namn": "Isolerad dryckesdispenser i rostfritt stål, 7,6 liter",
+   "slug": "dryckesdispenser-rostfri-7-6-liter",
+   "html": "<p>Isolerad dryckesdispenser på 7,6 liter i dubbelväggigt rostfritt stål, för kaffe, te, juice eller mjölk. Ett 22 mm tjockt skumlager hjälper drycken att behålla temperaturen.</p>\n\n<h2>Varmt eller kallt</h2>\n<p>Ställ fram dispensern på buffén, mötet eller festen och servera både varma och kalla drycker. Isoleringen av PU-skum sitter mellan stålväggarna.</p>\n\n<h2>Tappa upp med ett tryck</h2>\n<p>Kranen är öppen så länge du håller den intryckt. Inre fjädrar och en bricka håller den tät.</p>\n\n<h2>Lätt att bära</h2>\n<p>Dispensern väger 2 kg och har ett 8 mm tjockt bärhandtag, så den är enkel att flytta dit gästerna är.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Rymmer 7,6 liter</p></li>\n<li><p>Dubbla väggar i rostfritt stål</p></li>\n<li><p>22 mm isolering av PU-skum</p></li>\n<li><p>Tappkran som öppnas med ett tryck</p></li>\n<li><p>Insida och topplock i 304 rostfritt stål</p></li>\n<li><p>Utsida i 201 rostfritt stål</p></li>\n<li><p>Bärhandtag och ben under botten</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Volym:</span> 7,6 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Insida:</span> 304 rostfritt stål</p></li>\n<li><p><span style=\"font-weight: 700\">Utsida:</span> 201 rostfritt stål</p></li>\n<li><p><span style=\"font-weight: 700\">Isolering:</span> PU-skum, 22 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Diameter:</span> 240 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Höjd:</span> 420 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 2 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Diska insidan och locket efter varje användning och torka utsidan med en mjuk trasa. Låt dispensern torka med locket av.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur mycket rymmer den?</span></p>\n<p>7,6 liter.</p>\n<p><span style=\"font-weight: 700\">Vilka drycker passar den för?</span></p>\n<p>Kaffe, te, juice och mjölk, varma eller kalla.</p>\n<p><span style=\"font-weight: 700\">Vad är den gjord av?</span></p>\n<p>Rostfritt stål med PU-skum emellan. Insidan och topplocket är 304 och utsidan 201.</p>\n<p><span style=\"font-weight: 700\">Hur hålls drycken varm?</span></p>\n<p>Med isoleringen, så dispensern kan stå var du vill.</p>\n<p><span style=\"font-weight: 700\">Hur stor är den?</span></p>\n<p>240 mm i diameter och 420 mm hög.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>2 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Dispensern från flera håll, vid en kaffekopp, på en köksbänk och med locket av.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Heta drycker kan ge brännskador, öppna locket försiktigt.</li>\n<li>Ställ dispensern på ett plant och stabilt underlag.</li>\n<li>Bär den i handtaget med locket stängt.</li>\n</ul>",
+   "seoTitel": "Dryckesdispenser 7,6 liter i rostfritt stål | Fyndplats",
+   "seoBesk": "Isolerad dryckesdispenser på 7,6 liter i dubbelväggigt rostfritt stål. Tappkran och bärhandtag, för kaffe, te och kalla drycker.",
+   "media": [
+    {
+     "id": "b379ce_3a335a2ecbdc4d309f42a24083d2192b~mv2.jpg",
+     "altText": "Dryckesdispenser i rostfritt stål med svart kran, sedd från sidan"
+    },
+    {
+     "id": "b379ce_b71ded748bd943d28162717705315427~mv2.jpg",
+     "altText": "Dispensern på en köksbänk med bröd och en apelsin"
+    },
+    {
+     "id": "b379ce_9c1e3cf17fa7416697e9a0b0386e9094~mv2.jpg",
+     "altText": "Kaffe tappas i en vit kopp från kranen"
+    },
+    {
+     "id": "b379ce_aed9ad8da2cd4fc0b8803ce3d6604b21~mv2.jpg",
+     "altText": "Dispensern sedd från motsatta sidan med svart handtag"
+    },
+    {
+     "id": "b379ce_1061f35f06df4f8bbef7d0bfd086d027~mv2.jpg",
+     "altText": "Dispensern med svart lock sedd snett uppifrån"
+    },
+    {
+     "id": "b379ce_b4b70a931d3444febf53388dd98f54cc~mv2.jpg",
+     "altText": "Dispensern öppen med locket lagt bredvid"
+    }
+   ],
+   "kat": [
+    "Företag & Proffs",
+    "Storkök & restaurang"
+   ],
+   "sku": "FP-dryckesdispenser-7l",
+   "variantId": "506d64a0-2734-4f05-a403-4283ffc2c9d3",
+   "textHash": "e9608e7990e1df72",
+   "textTecken": 2735
+  },
+  {
+   "kort": "5896dc9c",
+   "pid": "5896dc9c-6cfc-48a5-a966-1240552f07c7",
+   "namn": "Elektrisk avloppsrensare med 30 m stålvajer, 9,5 mm",
+   "slug": "avloppsrensare-elektrisk-30m",
+   "html": "<p>Elektrisk avloppsrensare med 30 m stålvajer för igensatta rör på 50 till 100 mm. Trumman sitter på ett stativ med hjul, så att du lätt rullar maskinen dit stoppet finns.</p>\n\n<h2>Vajer för långa rör</h2>\n<p>Vajern är 9,5 mm tjock, har solid kärna och förvaras i en trumma av plast där du ser hur mycket som används.</p>\n\n<h2>Skärare för olika stopp</h2>\n<p>Med maskinen följer 8 skärare för stopp i avloppsrör, handfat och toaletter.</p>\n\n<h2>Lätt att ta med</h2>\n<p>Stora hjul och ett teleskophandtag gör maskinen smidig att flytta till badrummet, källaren eller verkstaden.</p>\n\n<h2>Matning och motor</h2>\n<p>Vajern matas ut automatiskt och maskinen ansluts till 220 till 240 volt.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>30 m stålvajer med solid kärna</p></li>\n<li><p>Vajerdiameter 9,5 mm</p></li>\n<li><p>För rör på 50 till 100 mm</p></li>\n<li><p>8 skärare följer med</p></li>\n<li><p>Automatisk matning av vajern</p></li>\n<li><p>Trumma i plast</p></li>\n<li><p>Stora hjul och teleskophandtag</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Vajerlängd:</span> 30 m</p></li>\n<li><p><span style=\"font-weight: 700\">Vajerdiameter:</span> 9,5 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Rördiameter:</span> 50 till 100 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Trumma:</span> Plast</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> AC 220 till 240 V, 50 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Skärare:</span> 8 st</p></li>\n<li><p><span style=\"font-weight: 700\">Hjul:</span> Ja</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Spola av vajern och skärarna efter varje jobb och torka dem torra före förvaring.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur lång är vajern?</span></p>\n<p>30 m.</p>\n<p><span style=\"font-weight: 700\">Vilka rör klarar den?</span></p>\n<p>Rör med en diameter på 50 till 100 mm.</p>\n<p><span style=\"font-weight: 700\">Hur många skärare följer med?</span></p>\n<p>8 stycken.</p>\n<p><span style=\"font-weight: 700\">Vad passar den för?</span></p>\n<p>Stopp i avloppsrör, handfat och toaletter.</p>\n<p><span style=\"font-weight: 700\">Vilken spänning har motorn?</span></p>\n<p>220 till 240 volt och 50 Hz.</p>\n<p><span style=\"font-weight: 700\">Hur flyttar man den?</span></p>\n<p>På de stora hjulen med teleskophandtaget.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Maskinen från flera håll, skärarna och en man som matar ner vajern i ett rör i golvet.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Använd kraftiga handskar när du hanterar vajern.</li>\n<li>Dra ur kontakten före byte av skärare.</li>\n<li>Håll löst sittande kläder borta från trumman.</li>\n<li>Anslut till ett uttag med jordfelsbrytare.</li>\n</ul>",
+   "seoTitel": "Elektrisk avloppsrensare med 30 m vajer | Fyndplats",
+   "seoBesk": "Elektrisk avloppsrensare med 30 m stålvajer på 9,5 mm i trumma, för rör på 50 till 100 mm. Stora hjul och teleskophandtag.",
+   "media": [
+    {
+     "id": "b379ce_91f82bd3ee214f6eb18a7b9d2e4d4735~mv2.jpg",
+     "altText": "Röd avloppsrensare på hjul med skärare bredvid"
+    },
+    {
+     "id": "b379ce_ffab8a04fd8445f89c4157110463ccee~mv2.jpg",
+     "altText": "Man matar ner vajern i ett rör i golvet"
+    },
+    {
+     "id": "b379ce_d9aed3185417496cbd2d3ce9d17a850a~mv2.jpg",
+     "altText": "Avloppsrensare med grå trumma och skärare bredvid"
+    },
+    {
+     "id": "b379ce_cf4a432b5b7146e0b6574521823d5255~mv2.jpg",
+     "altText": "Avloppsrensaren sedd rakt framifrån"
+    },
+    {
+     "id": "b379ce_c8909a82dd464155b420348383a073db~mv2.jpg",
+     "altText": "Avloppsrensaren sedd från sidan med hjulen"
+    },
+    {
+     "id": "b379ce_c127eae6a60f45caa7418e63e99ed511~mv2.jpg",
+     "altText": "Närbild på motorn och trumman"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "VVS & vatten"
+   ],
+   "sku": "FP-avloppsrensare-vajer30m",
+   "variantId": "f918fe13-0839-4ad5-99bf-4797bc7ae7a9",
+   "textHash": "590a0208d9e8385b",
+   "textTecken": 2720
+  },
+  {
+   "kort": "b74e8d8d",
+   "pid": "b74e8d8d-eb29-42bb-ba5b-01c4a821ef82",
+   "namn": "Bensindriven vattenpump 7 hk, 50,8 mm, bärbar i ram",
+   "slug": "vattenpump-bensin-7-hk",
+   "html": "<p>Bärbar vattenpump med bensinmotor på 7 hk för bevattning, pooler och dammar. Den sitter i en ram som skyddar motor och pump när du flyttar den.</p>\n\n<h2>Flöde och lyfthöjd</h2>\n<p>Pumpen flyttar upp till 158 GPM, alltså amerikanska gallon per minut, och trycker vattnet upp till 32 m. Sughöjden är upp till 8,9 m.</p>\n\n<h2>Går på bensin</h2>\n<p>Motorn går på bensin, så pumpen kan användas långt från närmaste eluttag, till exempel vid en damm eller å.</p>\n\n<h2>Stadig ram</h2>\n<p>Ramen skyddar vid stötar och fötterna dämpar vibrationer, så pumpen står stadigt även på ojämn mark.</p>\n\n<h2>Tillbehör</h2>\n<p>Slang, kopplingar, slangklämmor och en sil som fångar upp skräp följer med.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Bensinmotor på 7 hk</p></li>\n<li><p>Portar på 50,8 mm</p></li>\n<li><p>Flöde upp till 158 GPM</p></li>\n<li><p>Lyfthöjd upp till 32 m</p></li>\n<li><p>Sughöjd upp till 8,9 m</p></li>\n<li><p>Skyddande ram och vibrationsdämpande fötter</p></li>\n<li><p>Luftfilter på motorn</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 7 hk</p></li>\n<li><p><span style=\"font-weight: 700\">Portar:</span> 2 tum / 50,8 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Max flöde:</span> 158 GPM</p></li>\n<li><p><span style=\"font-weight: 700\">Max lyfthöjd:</span> 32 m</p></li>\n<li><p><span style=\"font-weight: 700\">Max sughöjd:</span> 8,9 m</p></li>\n<li><p><span style=\"font-weight: 700\">Varvtal på tomgång:</span> 3810 varv per minut</p></li>\n<li><p><span style=\"font-weight: 700\">Varvtal med last:</span> 3680 varv per minut</p></li>\n<li><p><span style=\"font-weight: 700\">Bränsle:</span> Bensin</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Spola igenom pumphuset med rent vatten efter pumpning av smutsigt vatten och töm det före frost. Följ manualen för motorn före första start.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken motor har pumpen?</span></p>\n<p>En bensinmotor på 7 hk.</p>\n<p><span style=\"font-weight: 700\">Hur stora är anslutningarna?</span></p>\n<p>2 tum, alltså 50,8 mm.</p>\n<p><span style=\"font-weight: 700\">Hur högt trycker den vattnet?</span></p>\n<p>Upp till 32 m, med en sughöjd på upp till 8,9 m.</p>\n<p><span style=\"font-weight: 700\">Vad kan den användas till?</span></p>\n<p>Bevattning, pooler, dammar och översvämningsvatten.</p>\n<p><span style=\"font-weight: 700\">Var ska den köras?</span></p>\n<p>Kör den utomhus, eftersom motorn släpper ut avgaser.</p>\n<p><span style=\"font-weight: 700\">Hur stort flöde ger den?</span></p>\n<p>Upp till 158 GPM.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Pumpen från flera håll, tillbehören och pumpen i drift vid en å.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Kör motorn utomhus med god luft omkring.</li>\n<li>Stäng av motorn och låt den svalna före tankning.</li>\n<li>Fyll pumphuset med vatten före start.</li>\n</ul>",
+   "seoTitel": "Bensindriven vattenpump 7 hk, 50,8 mm | Fyndplats",
+   "seoBesk": "Bärbar bensindriven vattenpump med 7 hk och portar på 50,8 mm. Lyfthöjd upp till 32 m, för bevattning, pooler och översvämningsvatten.",
+   "media": [
+    {
+     "id": "b379ce_703ae1f256bb4e588621a0bf33888377~mv2.jpg",
+     "altText": "Orange och svart bensindriven vattenpump i ram"
+    },
+    {
+     "id": "b379ce_e809c7f8a6b34fecac861b4c276b080d~mv2.jpg",
+     "altText": "Pumpen vid en å med slang som sprutar vatten"
+    },
+    {
+     "id": "b379ce_96f1211a6cc74915a10b59037e50af83~mv2.jpg",
+     "altText": "Pumpen med blå slang, kopplingar och sil"
+    },
+    {
+     "id": "b379ce_a7d17e5e47d2448b93324598b4dbf968~mv2.jpg",
+     "altText": "Pumpen sedd snett från motorsidan"
+    },
+    {
+     "id": "b379ce_141888b642b948389a6a0331559dcd7e~mv2.jpg",
+     "altText": "Pumpen sedd från sidan med strömbrytaren"
+    },
+    {
+     "id": "b379ce_835095656fea462fb6b1aa9735f3f525~mv2.jpg",
+     "altText": "Pumpens inlopp och utlopp på nära håll"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Pumpar"
+   ],
+   "sku": "FP-vattenpump-bensin-7hk",
+   "variantId": "fac4065f-f485-438e-a7c2-e2d98bec4381",
+   "textHash": "9c105500f25f694f",
+   "textTecken": 2858
+  },
+  {
+   "kort": "9814324f",
+   "pid": "9814324f-a1f3-4ca2-b3ff-af667ae88904",
+   "namn": "Bärbar elvinsch 12 V för ATV, 2041 kg med syntetlina",
+   "slug": "elvinsch-barbar-2041kg",
+   "html": "<p>Bärbar elvinsch för ATV och vissa UTV, samlad i en stadig väska. Den har en lindragning på 2041 kg och körs med 12 V likström.</p>\n\n<h2>Allt i väskan</h2>\n<p>Vinschen ligger skyddad i en väska av PP-plast och har en huvudenhet i aluminiumlegering. Hela enheten väger 14,65 kg och bärs i handtaget.</p>\n\n<h2>Syntetlina</h2>\n<p>Linan är 10 m lång och 5,5 mm tjock. Linledaren styr den jämnt så att slitaget minskar.</p>\n\n<h2>Två sätt att styra</h2>\n<p>Kör vinschen med trådbunden eller trådlös fjärrkontroll. En röd markering på linan visar när det är dags att sluta dra ut den.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Lindragning 2041 kg</p></li>\n<li><p>Körs med 12 V likström</p></li>\n<li><p>Syntetlina, 10 m lång</p></li>\n<li><p>Trådbunden och trådlös fjärrkontroll</p></li>\n<li><p>Röd varningsmarkering på linan</p></li>\n<li><p>Gaffelkrok för säker infästning</p></li>\n<li><p>Kapslingsklass IP55</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Lindragning:</span> 2041 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 12 V DC</p></li>\n<li><p><span style=\"font-weight: 700\">Lina:</span> Syntet, 5,5 mm x 10 m</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> PP-väska, huvudenhet i aluminiumlegering</p></li>\n<li><p><span style=\"font-weight: 700\">Kapslingsklass:</span> IP55</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 14,65 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 445 x 375 x 150 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Styrning:</span> Trådbunden och trådlös</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av lina och krok efter körning i lera och förvara vinschen torrt i väskan.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur mycket kan den dra?</span></p>\n<p>Lindragningen är 2041 kg.</p>\n<p><span style=\"font-weight: 700\">Vilken spänning körs den på?</span></p>\n<p>12 V likström.</p>\n<p><span style=\"font-weight: 700\">Hur lång är linan?</span></p>\n<p>10 m, med en diameter på 5,5 mm.</p>\n<p><span style=\"font-weight: 700\">Hur styr man den?</span></p>\n<p>Med fjärrkontroll, antingen med kabel eller trådlöst.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>14,65 kg.</p>\n<p><span style=\"font-weight: 700\">Klarar den väta?</span></p>\n<p>Den har kapslingsklass IP55.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Väskan stängd och öppen, fästet med kroken och tillbehören.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Dra bara fordon och föremål längs marken.</li>\n<li>Stå vid sidan av linan när den är spänd.</li>\n<li>Använd handskar när du hanterar lina och krok.</li>\n<li>Håll några varv lina kvar på trumman.</li>\n</ul>",
+   "seoTitel": "Bärbar elvinsch 12 V, 2041 kg för ATV | Fyndplats",
+   "seoBesk": "Bärbar elvinsch på 12 V i väska, med 2041 kg lindragning, 10 m syntetlina och både trådbunden och trådlös fjärrkontroll.",
+   "media": [
+    {
+     "id": "b379ce_7a50c1da2aef4ef8b52821f0715ca688~mv2.jpg",
+     "altText": "Svart vinschväska med röda lås och silverfärgad krok"
+    },
+    {
+     "id": "b379ce_48bbdf7ffbdd47bbb15d353bd3853133~mv2.jpg",
+     "altText": "Väskan öppen med vinsch, orange band och kablar"
+    },
+    {
+     "id": "b379ce_dc4d74be5afb470c985e82d2342fb4ff~mv2.jpg",
+     "altText": "Vinschen med krok, två röda schacklar och fjärrkontroll"
+    },
+    {
+     "id": "b379ce_62baabbaf9d540b5b6092df6a462ffae~mv2.jpg",
+     "altText": "Väskan sedd framifrån med linledaren och kroken"
+    },
+    {
+     "id": "b379ce_b02e3d69caef450797a078f5e92ee356~mv2.jpg",
+     "altText": "Väskan stående på högkant med orange handtag"
+    },
+    {
+     "id": "b379ce_90630abfbc8b4daf83e302ad332ba5f8~mv2.jpg",
+     "altText": "Väskan sedd uppifrån med handtaget"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Biltillbehör"
+   ],
+   "sku": "FP-elvinsch-barbar",
+   "variantId": "a95fcd29-835d-42da-aaef-29be6b177091",
+   "textHash": "8c73803a1b0bb148",
+   "textTecken": 2694
+  },
+  {
+   "kort": "3809ac35",
+   "pid": "3809ac35-210e-477d-b210-1b83ddafc026",
+   "namn": "Elektrisk släpvagnsdomkraft 12 V, lyfter 2250 kg",
+   "slug": "slapvagnsdomkraft-elektrisk-2250kg",
+   "html": "<p>Elektrisk domkraft för släpvagn, husvagn och hästtransport. Den höjer och sänker dragstången med en knapptryckning och lyfter upp till 2250 kg.</p>\n\n<h2>Lyft med knappen</h2>\n<p>Motorn går på 12 V likström med en maxeffekt på 350 W. Slaglängden är 465 mm och den minsta höjden 735 mm.</p>\n\n<h2>Ljus och säkring</h2>\n<p>En lysdiodlampa lyser upp när du kopplar på i mörker, och inbyggda säkringar skyddar elsystemet.</p>\n\n<h2>Gjord för att stå ute</h2>\n<p>Domkraften är byggd i kraftigt kolstål med galvaniserade rör och svart pulverlack. Ett vattentätt överdrag skyddar mot vatten och sol.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Lyfter upp till 2250 kg</p></li>\n<li><p>Körs med 12 V likström</p></li>\n<li><p>Slaglängd 465 mm</p></li>\n<li><p>Lysdiodlampa för arbete i mörker</p></li>\n<li><p>Galvaniserade rör och svart pulverlack</p></li>\n<li><p>Inbyggda säkringar</p></li>\n<li><p>Strömsladd på 170 cm</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Lastkapacitet:</span> 2250 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> DC 12 V</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 350 W</p></li>\n<li><p><span style=\"font-weight: 700\">Slaglängd:</span> 465 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Minsta höjd:</span> 735 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Rör:</span> Ytterdiameter 6,2 cm, innerdiameter 5,2 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 10,4 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Kolstål</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av domkraften efter resor i väta och dra på överdraget när den står ute.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur mycket lyfter den?</span></p>\n<p>Upp till 2250 kg.</p>\n<p><span style=\"font-weight: 700\">Vilken ström går den på?</span></p>\n<p>12 V likström.</p>\n<p><span style=\"font-weight: 700\">Hur lång är sladden?</span></p>\n<p>170 cm.</p>\n<p><span style=\"font-weight: 700\">Hur lång slaglängd har den?</span></p>\n<p>465 mm.</p>\n<p><span style=\"font-weight: 700\">Passar den en husvagn?</span></p>\n<p>Ja, den är gjord för husvagnar, hästtransporter och släpvagnar.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>10,4 kg.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Domkraften från flera håll och monterad på ett släp.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Ställ släpet på fast och plant underlag och lägg klossar vid hjulen.</li>\n<li>Håll händer och fötter borta från foten när den rör sig.</li>\n<li>Koppla ur strömmen före arbete med kablarna.</li>\n</ul>",
+   "seoTitel": "Elektrisk släpvagnsdomkraft 12 V, 2250 kg | Fyndplats",
+   "seoBesk": "Elektrisk domkraft för släp och husvagn på 12 V. Lyfter upp till 2250 kg med 465 mm slaglängd. Med arbetslampa, säkringar och överdrag.",
+   "media": [
+    {
+     "id": "b379ce_01001c73ff984f14bf33564d89d4b3f6~mv2.jpg",
+     "altText": "Svart elektrisk släpvagnsdomkraft med två strömbrytare"
+    },
+    {
+     "id": "b379ce_a4d0bede0a784cdd83ff1368ab1576cf~mv2.jpg",
+     "altText": "Domkraften monterad på dragstången till ett släp"
+    },
+    {
+     "id": "b379ce_a2cf262c995d40d7abf0b99ad85c1d43~mv2.jpg",
+     "altText": "Domkraften sedd snett från sidan med foten nere"
+    },
+    {
+     "id": "b379ce_5b623069315e4fdaa52a3c2e39cd3b44~mv2.jpg",
+     "altText": "Domkraften sedd framifrån med röda och svarta kablar"
+    },
+    {
+     "id": "b379ce_a1168ae3ff1f43c6be47d31d636f8086~mv2.jpg",
+     "altText": "Domkraftens motorhus sett bakifrån med kabel"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Bil & släp"
+   ],
+   "sku": "FP-slapdomkraft-el",
+   "variantId": "636c5cf4-92ec-4306-8178-45e38748db7d",
+   "textHash": "03dae6d8ff4aec68",
+   "textTecken": 2606
+  },
+  {
+   "kort": "7c7103e4",
+   "pid": "7c7103e4-8c19-44c3-a1d6-008fe18eb48a",
+   "namn": "Trappräcke för 2 till 3 steg utomhus, svart stål",
+   "slug": "trappracke-2-3-steg-svart",
+   "html": "<p>Svart räcke i stål för trappan vid entrén, verandan eller i trädgården. Det passar trappor med 2 till 3 steg och vinklas efter lutningen.</p>\n\n<h2>Justerbart efter trappan</h2>\n<p>Vinkeln kan ställas från 0 till 45 grader. Mät centrumavståndet och höjdskillnaden på din trappa före köp så att räcket passar.</p>\n\n<h2>Bekvämt grepp</h2>\n<p>Räcket är av Q235A-stål med pulverlack som ger ett slätt och skönt grepp.</p>\n\n<h2>Allt för monteringen</h2>\n<p>Monteringsdelarna följer med. Räcket står på två stolpar och har spjälor mellan dem.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>För 2 till 3 trappsteg</p></li>\n<li><p>Vinkel 0 till 45 grader</p></li>\n<li><p>Svart pulverlackerat stål</p></li>\n<li><p>Ledstång på 1029 mm</p></li>\n<li><p>Totalhöjd 920 mm</p></li>\n<li><p>Vertikal belastning upp till 100 kg</p></li>\n<li><p>Monteringsdelar följer med</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Antal steg:</span> 2 till 3</p></li>\n<li><p><span style=\"font-weight: 700\">Vinkel:</span> 0 till 45 grader</p></li>\n<li><p><span style=\"font-weight: 700\">Ledstångens längd:</span> 1029 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Totalhöjd:</span> 920 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vertikal belastning:</span> 100 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Sidobelastning:</span> 90 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Q235A-stål</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Svart</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av räcket då och då och efterdra skruvarna efter den första tiden.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur många steg passar det?</span></p>\n<p>Trappor med 2 till 3 steg.</p>\n<p><span style=\"font-weight: 700\">Kan vinkeln ändras?</span></p>\n<p>Ja, från 0 till 45 grader.</p>\n<p><span style=\"font-weight: 700\">Hur högt är räcket?</span></p>\n<p>920 mm.</p>\n<p><span style=\"font-weight: 700\">Hur stor belastning klarar det?</span></p>\n<p>100 kg rakt uppifrån och 90 kg från sidan.</p>\n<p><span style=\"font-weight: 700\">Vad ska man mäta före köp?</span></p>\n<p>Centrumavståndet och höjdskillnaden i trappan.</p>\n<p><span style=\"font-weight: 700\">Följer skruvar med?</span></p>\n<p>Ja, monteringsdelarna följer med.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Räcket från flera håll, monteringsdelarna och räcket vid en trappa.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Fäst stolparna i ett fast underlag.</li>\n<li>Kontrollera att alla skruvar sitter åt före användning.</li>\n</ul>",
+   "seoTitel": "Trappräcke för 2 till 3 steg, svart stål | Fyndplats",
+   "seoBesk": "Svart trappräcke i stål för trappor med 2 till 3 steg. Vinkeln ställs från 0 till 45 grader. 920 mm högt, monteringsdelar följer med.",
+   "media": [
+    {
+     "id": "b379ce_ed5ff2a5b44d4412ac91310989023053~mv2.jpg",
+     "altText": "Svart trappräcke med spjälor mot vit bakgrund"
+    },
+    {
+     "id": "b379ce_21eb5c5add4b4ceaa941cc91e9ba79ce~mv2.jpg",
+     "altText": "Räcket vid en ljus stentrappa med monteringsdelarna ovanför"
+    },
+    {
+     "id": "b379ce_571a8ea5f67c41ce9dad173dbee3af8f~mv2.jpg",
+     "altText": "Räcket sett snett från sidan"
+    },
+    {
+     "id": "b379ce_7070c613421d40e6945d7070af4b15b1~mv2.jpg",
+     "altText": "Räcket sett från sidan med två stolpar"
+    },
+    {
+     "id": "b379ce_8973470c6b9c4095841c57693f5730c5~mv2.jpg",
+     "altText": "Räcket sett snett framifrån"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Trall & räcken"
+   ],
+   "sku": "FP-trappracke-2-3",
+   "variantId": "60eae72e-e748-4a90-95e1-9875a70c0765",
+   "textHash": "84b657d68d79953a",
+   "textTecken": 2540
+  },
+  {
+   "kort": "7ce36a43",
+   "pid": "7ce36a43-0714-4b72-a4b5-2e655f3ee860",
+   "namn": "Beröringsfri tvättställsblandare med sensor, mattsvart",
+   "slug": "sensorkran-handfat-mattsvart",
+   "html": "<p>Beröringsfri kran till handfatet: vattnet rinner när händerna är nära och stängs när du tar bort dem. Den är mattsvart, i mässing, och har en täckplatta till handfatet.</p>\n\n<h2>Infraröd sensor</h2>\n<p>Sensorn på kranens framsida reagerar på händer på upp till 16 cm avstånd, så kranen förblir ren även när händerna är smutsiga.</p>\n\n<h2>Batteridrift</h2>\n<p>Kranen drivs med 4 alkaliska AA-batterier, 6 V totalt. Batterierna köps separat.</p>\n\n<h2>Slang och stråle</h2>\n<p>Den flätade slangen är 500 mm lång och har en koppling på 3/8 tum. Strålsamlaren mjukar upp strålen och minskar stänk.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Öppnar och stänger av sig själv</p></li>\n<li><p>Avkänning upp till 16 cm</p></li>\n<li><p>Mattsvart mässing</p></li>\n<li><p>Flätad slang på 500 mm</p></li>\n<li><p>Strålsamlare som minskar stänk</p></li>\n<li><p>Drivs av 4 AA-batterier</p></li>\n<li><p>Täckplatta till handfatet</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Ström:</span> DC 6 V, 4 AA-batterier</p></li>\n<li><p><span style=\"font-weight: 700\">Max flöde:</span> 7,6 liter per minut</p></li>\n<li><p><span style=\"font-weight: 700\">Avkänning:</span> Upp till 16 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Pipens höjd:</span> 10 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Slang:</span> 500 mm, koppling 3/8 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Mässing, elektroforetisk yta</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 1,6 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 160 x 45 x 130 mm</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av kranen med en mjuk trasa och milt rengöringsmedel. Byt batterier när sensorn svarar trögt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur sätter man på vattnet?</span></p>\n<p>Håll händerna under pipen så startar det.</p>\n<p><span style=\"font-weight: 700\">Vad drivs kranen med?</span></p>\n<p>4 alkaliska AA-batterier, 6 V.</p>\n<p><span style=\"font-weight: 700\">Följer batterier med?</span></p>\n<p>Batterierna köps separat.</p>\n<p><span style=\"font-weight: 700\">Hur stort är flödet?</span></p>\n<p>Upp till 7,6 liter per minut.</p>\n<p><span style=\"font-weight: 700\">Hur nära ska händerna vara?</span></p>\n<p>Sensorn känner av upp till 16 cm.</p>\n<p><span style=\"font-weight: 700\">Vilken koppling har slangen?</span></p>\n<p>3/8 tum.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Kranen från flera håll, vatten ur pipen och slangen under täckplattan.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Stäng av vattnet före monteringen.</li>\n<li>Sätt i batterierna åt rätt håll och håll dem torra.</li>\n</ul>",
+   "seoTitel": "Beröringsfri blandare med sensor, mattsvart | Fyndplats",
+   "seoBesk": "Beröringsfri kran i mattsvart mässing. Sensorn känner av händer på upp till 16 cm. Drivs med 4 AA-batterier, 7,6 liter per minut.",
+   "media": [
+    {
+     "id": "b379ce_585aae0339024d4ba4abd245e089f81e~mv2.jpg",
+     "altText": "Mattsvart sensorkran med täckplatta och mässingsgänga"
+    },
+    {
+     "id": "b379ce_669efe54aa0947518ab2420028cea9ed~mv2.jpg",
+     "altText": "Kranen monterad på ett vitt handfat med rinnande vatten"
+    },
+    {
+     "id": "b379ce_b6b82560d6984d26bcc40c7d8ba017dc~mv2.jpg",
+     "altText": "Kranen sedd från sidan"
+    },
+    {
+     "id": "b379ce_e90464972c9b4c339302de0d4d73dca1~mv2.jpg",
+     "altText": "Kranen sedd snett framifrån"
+    },
+    {
+     "id": "b379ce_445deaaf09a14a058fa069a9009a101b~mv2.jpg",
+     "altText": "Kranen med flätad slang under täckplattan"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Badrumsrenovering"
+   ],
+   "sku": "FP-sensorkran-svart",
+   "variantId": "7dd1be4e-3184-46b2-a564-e75defd1f4e8",
+   "textHash": "60f18fb86e004c9c",
+   "textTecken": 2657
+  },
+  {
+   "kort": "925aa00a",
+   "pid": "925aa00a-3dbe-4894-957c-3107d1843e3f",
+   "namn": "Väggfäst ledstång för yttertrappan, svart, 240 kg",
+   "slug": "ledstang-vagg-yttertrappa-svart",
+   "html": "<p>Svart ledstång i kolstål som fästs på väggen vid en trappa med 1 till 3 steg. Den böjda formen följer stegen och ger dig något att hålla i på väg upp och ner.</p>\n\n<h2>Stadig infästning</h2>\n<p>En bred stålplatta fördelar lasten mot väggen och två tvärstag stabiliserar röret.</p>\n\n<h2>Flera väggtyper</h2>\n<p>Ledstången kan monteras på kakel, trä, betong och marmor. Expanderpluggar i metall, skruvar och borr följer med.</p>\n\n<h2>Stål för utomhusbruk</h2>\n<p>Materialet är Q235A kolstål och den högsta belastningen är 240 kg.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Belastning upp till 240 kg</p></li>\n<li><p>För trappor med 1 till 3 steg</p></li>\n<li><p>Bred väggplatta i stål</p></li>\n<li><p>Två tvärstag</p></li>\n<li><p>Svart Q235A kolstål</p></li>\n<li><p>Montering på kakel, trä, betong och marmor</p></li>\n<li><p>Skruvar, expanderpluggar och borr följer med</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Max belastning:</span> 240 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Antal steg:</span> 1 till 3</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 575 x 80 x 450 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Q235A kolstål</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt med tillbehör:</span> 2,44 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Antal:</span> 1 st</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av ledstången då och då och kontrollera samtidigt skruvarna.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur mycket klarar den?</span></p>\n<p>240 kg.</p>\n<p><span style=\"font-weight: 700\">Vilka trappor passar den?</span></p>\n<p>Trappor med 1 till 3 steg.</p>\n<p><span style=\"font-weight: 700\">Vad kan den monteras på?</span></p>\n<p>Kakel, trä, betong och marmor.</p>\n<p><span style=\"font-weight: 700\">Hur stor är den?</span></p>\n<p>575 x 80 x 450 mm.</p>\n<p><span style=\"font-weight: 700\">Vad väger den?</span></p>\n<p>2,44 kg med tillbehör.</p>\n<p><span style=\"font-weight: 700\">Följer skruvar med?</span></p>\n<p>Ja, skruvar, expanderpluggar, borr och insexnyckel.</p>\n<p><span style=\"font-weight: 700\">Vad visas på bilderna?</span></p>\n<p>Ledstången från flera håll, monteringsdelarna och ledstången vid en entrétrappa.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Fäst plattan i en bärande vägg med plugg som passar materialet.</li>\n<li>Kontrollera att alla skruvar sitter åt före användning.</li>\n</ul>",
+   "seoTitel": "Väggfäst ledstång för yttertrappa, svart | Fyndplats",
+   "seoBesk": "Svart ledstång i kolstål som skruvas i väggen vid trappan. För 1 till 3 steg, belastning upp till 240 kg, med skruvar och borr.",
+   "media": [
+    {
+     "id": "b379ce_b35819c382b54080a94838fc921d9432~mv2.jpg",
+     "altText": "Svart ledstång med borr, plugg och skruvar"
+    },
+    {
+     "id": "b379ce_d4058af53dd743cdbef37289e3d49249~mv2.jpg",
+     "altText": "Ledstången monterad på väggen vid en entrétrappa"
+    },
+    {
+     "id": "b379ce_a4f7b20ad39d47499e051e3a5d56ef3d~mv2.jpg",
+     "altText": "Ledstången vid en stentrappa med monteringsdelarna"
+    },
+    {
+     "id": "b379ce_573e496f94ee43f28c48dd9028f9e0f3~mv2.jpg",
+     "altText": "Ledstången sedd från sidan"
+    },
+    {
+     "id": "b379ce_29c1761702a043c7b03ffecc0afd3753~mv2.jpg",
+     "altText": "Ledstången sedd rakt framifrån"
+    },
+    {
+     "id": "b379ce_f9c9f925a857457eaa41f040a8a9c7bb~mv2.jpg",
+     "altText": "Ledstången sedd snett framifrån"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Trall & räcken"
+   ],
+   "sku": "FP-ledstang-vagg",
+   "variantId": "26d1c20e-93b2-4b82-a028-c10451660c80",
+   "textHash": "1913aad3add62a48",
+   "textTecken": 2401
+  }
+ ]
+}
