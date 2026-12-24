@@ -1,0 +1,105 @@
+{
+  "f965ad56": {
+    "productId": "f965ad56-bd39-4aa8-9f17-6036b2b6533f",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "ce46f3cb": {
+    "productId": "ce46f3cb-a457-4aef-81ea-1d97ae7f4a6d",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "a7d06510": {
+    "productId": "a7d06510-e3ad-4a21-b156-c328b68475ac",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-j9srfh",
+        "betyg": 5,
+        "datum": "2024-02-20",
+        "foton": 0,
+        "text": "The cones are well made, great price, and fast shipping. I’ll be purchasing more soon. We use them for vehicle directing, blocking off roadways, and working cattle."
+      },
+      {
+        "id": "gen-gyyfg6",
+        "betyg": 4,
+        "datum": "2026-02-12",
+        "foton": 0,
+        "namn": true,
+        "text": "A good value for your dollar. Colors fade in the Sun easily.... Good for a quick buy! ‹NAMN› TREES WITH LEAVES INC"
+      }
+    ]
+  },
+  "5a6393f3": {
+    "productId": "5a6393f3-3140-4b25-8050-106df54ee4e9",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": []
+  },
+  "69b44520": {
+    "productId": "69b44520-56aa-4430-82b8-88ed6ad52430",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "eea2727b": {
+    "productId": "eea2727b-d541-488e-8424-857259afb8bc",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-89iknf",
+        "betyg": 5,
+        "datum": "2026-05-10",
+        "foton": 0,
+        "text": "bought the VEVOR 750 LB Engine Stand for my uncle, who is about 85 years old and still loves working on cars. I wanted something safer and more convenient for him instead of trying to balance engines on bricks, wood, or unsafe setups. So far, this stand has worked out great. He has already used it on several engines, and it has made the job much easier and safer for him to work comfortably. It feels sturdy, stable, and reliable, especially for older mechanics or anyone doing engine work at home. Overall, I’m very happy with this purchase, and I would definitely recommend it."
+      },
+      {
+        "id": "gen-1eubeau",
+        "betyg": 5,
+        "datum": "2026-04-12",
+        "foton": 0,
+        "text": "Easy to assemble and worked perfectly for my needs"
+      }
+    ]
+  },
+  "548fed83": {
+    "productId": "548fed83-de6d-4d6d-83a9-9d7eb7f9a074",
+    "synliga": 0,
+    "dolda": 7,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "bd39d3c8": {
+    "productId": "bd39d3c8-75d8-4bac-8d5c-84f18d5f70a6",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  }
+}
