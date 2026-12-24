@@ -1,0 +1,36 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "0c887699": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "4c18c8f7": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Infällbar vikgrind: Vikgrinden har en struktur med infällbar bredd. Maximal storlek utfälld: 74,80 x 51,57 tum (B x H). Minsta bredd ihopfälld: 7,28 tum. Denna standardstorlek passar säkerhetsdörrar, skyddande barrikadgrindar och försvarsanläggningar."
+ },
+ "6324ae74": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "65aa970d": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "6e1c8899": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "a3b38617": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "f4bdde4a": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "f545d861": {
+  "tyska": "",
+  "svenska": ""
+ }
+}
