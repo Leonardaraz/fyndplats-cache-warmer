@@ -11,8 +11,8 @@ function byggOm2(gammal, plan) {
   const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const fet = (t) => '<span style="font-weight: 700">' + t + '</span>';
   const tal = (s) => (s.replace(/(\d)[\s\u00a0](?=\d{3}(?!\d))/g, '$1').match(/\d+(?:[.,]\d+)?/g) || []).map((x) => x.replace('.', ','));
-  const kryss = (s) => s.replace(/(\d)\s*x\s*(?=\d)/g, '$1 × ').replace(/(\d[\d,. ×–-]*?) ?tum \((\d[\d,. ×–-]*?) ?(mm|cm|m)\)/g, '$2 $3 ($1 tum)')
-    .replace(/(\d+) fot \((?:omräknat )?((?:cirka |ca )?[\d,]+ ?(?:meter|m|cm))\)/g, '$2 ($1 fot)')
+  const kryss = (s) => s.replace(/(\d)\s*x\s*(?=\d)/g, '$1 × ').replace(/(?<![\d\/,.])((?:\d+ )?\d+\/\d+|\d(?:[\d,. ×–-]*?\d)?) ?tum \((\d[\d,. ×–-]*?) ?(mm|cm|m)\)/g, '$2 $3 ($1 tum)')
+    .replace(/(?<![\d\/,.])(\d+(?:[,.]\d+)?) fot \((?:omräknat )?((?:cirka |ca )?[\d,]+ ?(?:meter|m|cm))\)/g, '$2 ($1 fot)')
     .replace(/, och (behövs|krävs) (ing(?:a|en|et)(?: extra| särskild[at]?| särskilt| speciella?| speciellt| professionella?)? \p{L}+)/gu, ', och $2 $1').replace(/^Ja (ingår|finns|följer) /, 'Ja, det $1 ').replace(/en fritt fallhöjd/g, 'en fri fallhöjd');
   const kanda = new Set([...tal(ren(gammal.replace(/<\/(p|li|h2)>/g, ' '))), ...(plan.t || []), '1', '2']);
   // En tabell med två spalter blir en vanlig lista: "Vikt" + "2,4 kg" blir "Vikt: 2,4 kg".

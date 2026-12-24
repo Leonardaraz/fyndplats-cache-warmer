@@ -7,29 +7,33 @@ sida hade mellan 5 och 20 sådana stycken, så de skrivs om.
 
 Leonard sa ja till att skriva dem i butiken 2026-12-23 ("Fixa alla dom där texterna som inte var bra").
 
-## Läget 2026-12-23, 19:10 svensk tid
+## Läget 2026-12-24, 02:00 svensk tid
 
-- **320 sidor är skrivna i butiken och tillbakalästa.** 187 av dem är av de 883, de 133 andra är sidor
-  med samma sorts text som dök upp i det som redan var inläst.
-- **696 av de 883 är kvar.** De ligger i den del av katalogen som inte är inläst (skapade 30 till 31 oktober),
-  och läsningen väntar på Leonards ja. De bär ungefär hälften av de 883 sidornas visningar i Google.
+- **1 071 sidor är skrivna i butiken och tillbakalästa.** 681 av dem är av de 883. De andra är sidor med
+  samma sorts text som dök upp när resten av katalogen lästes in (Leonards ja 2026-12-23).
+- **505 sidor är kvar i kön**, plats 1033 till 1537. 197 av dem är av de 883. Ingen av de 505 hade visningar
+  i Google när kön sorterades (22/11 till 19/12). Texterna till och med plats 1109 ligger klara och
+  prövade i `hand11.cjs` men är inte i butiken än.
+- Fem av de 883 är inte med i kön. Taklampan nedan var rätt som den var, och fyra sidor fanns inte bland de
+  inlästa. De ses över sist.
 - **Googles korta beskrivning** (metabeskrivningen, fältet `seoData`) bar samma sorts mening på 111 av de 320
-  sidorna. Nya står i `meta.cjs` och ligger som tre planer, `kallprat-1` till `kallprat-3`, i
-  `tools/polish-assets/seo-titel/`. **Ingen av dem är skriven i butiken**: det är ett annat fält än texten, och
-  Leonard ska säga ja först.
+  första sidorna. De är bytta 2026-12-23 med planerna `kallprat-1` till `kallprat-3` i
+  `tools/polish-assets/seo-titel/` och verifierade (Leonards ja samma dag). För sidorna från plats 282 är inget
+  skrivet i det fältet: det kräver ett nytt ja.
 - AliExpress-varorna rörs inte (Leonard 2026-12-23).
 
 | Fil | Vad |
 |---|---|
 | `ordning.txt` | De 883 adresserna, mest visade i Google först (22/11 till 19/12). De 100 första står för 68 % av visningarna. |
 | `omgang01.cjs`, `omgang02a.cjs`, `omgang02b.cjs` | De 39 första, plats 1 till 40 utom 38. Nyckeln är det flaggade styckets nummer på sidan. Byggs av `bygg.cjs`. |
-| `ordning2.txt` | Kön efter det: 281 adresser. Radnumret är nyckeln ("platsen") i handfilerna. |
-| `hand1.cjs` till `hand8.cjs` | Texten för plats 1 till 281. Nyckeln är styckets nummer på den gamla sidan, `null` tar bort det. |
+| `ordning2.txt` | Kön efter det, bara de sidor som är skrivna: 1 032 adresser. Radnumret är nyckeln ("platsen") i handfilerna. Plats 1 till 281 är de först inlästa, därefter mest visade i Google först. Sortera aldrig om den. |
+| `hand1.cjs` till `hand11.cjs` | Texten per plats: 1 till 281 i `hand1` till `hand8`, 282 till 339 i `hand9`, 340 till 599 i `hand10` och 600 och uppåt i `hand11`. Nyckeln är styckets nummer på den gamla sidan, `null` tar bort det. |
 | `bygg.cjs`, `bygg2.cjs`, `stada.cjs` | Rena funktioner som bygger sidan av den gamla texten och planen, och prövar den. |
 | `skriv.cjs` | Samma byggare i den form som skickas till Wix, och kontrollsumman. |
-| `gamla-texter.jsonl` | De gamla texterna för de 320 sidorna, en rad per sida: `[adress, html]`. Behövs om en text ska läggas tillbaka. Tre modellnummer på en sida är borttagna. |
-| `bygg-alla.cjs` | Bygger om alla 320 sidorna ur de gamla texterna och planerna. Resultatet är tecken för tecken det som skrevs. |
-| `meta.cjs` | Nya metabeskrivningar, en per adress. |
+| `gamla-texter.jsonl` | De gamla texterna för de 1 071 skrivna sidorna, en rad per sida: `[adress, html]`. Behövs om en text ska läggas tillbaka. Tre modellnummer på en sida är borttagna. |
+| `bygg-alla.cjs` | Bygger om alla skrivna sidor ur de gamla texterna och planerna. Resultatet är tecken för tecken det som skrevs. |
+| `meta.cjs` | De 111 nya metabeskrivningarna, en per adress. |
+| `gamla-beskrivningar.tsv` | De 111 gamla metabeskrivningarna med sidans titel, för att kunna lägga tillbaka dem. |
 | `prov.cjs` | `node tools/polish-assets/kallprat-883/prov.cjs` |
 
 ## Så skrivs texterna
@@ -58,6 +62,13 @@ skrivningarna genom Wix-kopplingen i chatten, med samma skydd:
 
 Ett 504 från Wix kan ha sparat ändå. Kontrollsumman avgör: står den nya texten redan där räknas sidan som klar.
 
+Wix stryper tempot (429) när två skriver samtidigt. Kör därför aldrig medan en körning i gruppen `polish-write`
+pågår i GitHub Actions, och skicka samma anrop igen efteråt om den gjorde det.
+
+Tum och fot byts till metriskt mått först, med tum inom parentes (regeln `kryss` i `bygg2.cjs` och `skriv.cjs`).
+Till 2026-12-23 delade regeln bråk och decimaler: "1/2 tum (12,7 mm)" blev "1/12,7 mm (2 tum)". Ingen skriven
+sida hann få felet, och `prov.cjs` fäller om det kommer tillbaka.
+
 ## Googles korta beskrivningar
 
 De skrivs inte med samma anrop som texten. Huset har en egen väg för titel och metabeskrivning på publicerade
@@ -68,5 +79,4 @@ butiken visar den nu. Bara beskrivningen är ny.
 
 - Beskrivningen säger vad varan är och vad den är bra för, sedan de mått eller ingående delar som avgör köpet.
 - Varje tal i den står på sidan. Fem gamla beskrivningar bar ett tal som inte står i den nya texten.
-- Den torra körningen läser alla publicerade titlar, alltså också den del av katalogen som Leonard inte har
-  sagt ja till än. Kör den inte före hans svar.
+- Körningen delar kö (`polish-write`) med de andra chattarnas poleringar. Starta den bara när inget annat körs.
