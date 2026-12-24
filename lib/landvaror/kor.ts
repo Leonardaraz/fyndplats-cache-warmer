@@ -1,0 +1,145 @@
+// Gör texterna på landets språk till färdiga varor i landets varulista.
+//
+// En text skrivs en gång och ligger i landets textsamling. Bilder, val, varianter och
+// mått kommer ur den svenska produkten och översätts med ordlistan i samma samling.
+// Därför byggs en rad om när texten eller ordlistan har ändrats, och annars i tur och
+// ordning, så att en ny bild eller en ny färg i Sverige följer med inom några dygn.
+//
+// ☠️ BARA LANDETS EGEN SAMLING SKRIVS. Den svenska produkten läses men rörs aldrig.
+//
+// ☠️ EN VARA SOM FÄLLER STOPPAR INTE DE ANDRA, och en svensk vara som är borta stänger
+// raden i stället för att lämna en sida som inte går att köpa från.
+
+import type { Massutfall } from "../db/wix-data-klient";
+import type { Svenskvara } from "./bilder";
+import { bygg, type Landvara } from "./bygg";
+import { ordbok } from "./oversatt";
+
+export interface Textrad {
+  _id: string;
+  markup?: string;
+  kategori?: string;
+  ordning?: number;
+  /** Varan har el eller batterier, och säljs först när bolaget är registrerat för dem. */
+  el?: boolean;
+}
+
+export interface Byggdrad {
+  id: string;
+  /** Texten raden är byggd av. Rader som lagts in för hand saknar den. */
+  textId?: string;
+  byggd?: string;
+  /** Satt för hand i Wix: varan ska inte visas i landets butik. */
+  dold?: boolean;
+}
+
+export type Sparrad = Landvara & { textId: string; byggd: string; el?: true; dold?: true };
+
+export interface LandvarorDeps {
+  texter: () => Promise<{ id: string; andrad: string | null }[]>;
+  las: (ids: string[]) => Promise<Textrad[]>;
+  ordlista: () => Promise<{ ord: string; kort: string; andrad: string | null }>;
+  byggda: () => Promise<Byggdrad[]>;
+  /** De åtta första tecknen i produktens id → hela id:t. */
+  helaId: (korta: string[]) => Promise<Map<string, string>>;
+  /** Ett id, eller "slug/<adress>". Null när varan inte finns. */
+  produkt: (vag: string) => Promise<Svenskvara | null>;
+  spara: (rader: Sparrad[]) => Promise<Massutfall>;
+  stang: (ids: string[]) => Promise<void>;
+  nu: () => number;
+}
+
+export interface Landvarorsvar {
+  texter: number;
+  byggda: number;
+  sparade: number;
+  saknas: number;
+  stangda: number;
+  fel: number;
+  kvar: number;
+  /** Högst fem, utan id. */
+  exempel: string[];
+}
+
+/** En färdig rad byggs om efter så här lång tid, för den svenska produktens skull. */
+const FARSK_MS = 24 * 3_600_000;
+const OMGANG = 60;
+const SAMTIDIGT = 6;
+
+/** Vilka texter som ska byggas nu, och vilka färdiga rader som har mist sin text. */
+export function attBygga(
+  texter: readonly { id: string; andrad: string | null }[],
+  byggda: readonly Byggdrad[],
+  ordlistaAndrad: string | null,
+  nuMs: number,
+): { nya: string[]; gamla: string[]; borta: string[] } {
+  const tid = (s: string | null | undefined) => (s ? Date.parse(s) || 0 : 0);
+  const rad = new Map(byggda.filter((b) => b.textId).map((b) => [b.textId!, b]));
+  const nya: string[] = [];
+  const gamla: { id: string; byggd: number }[] = [];
+  for (const t of texter) {
+    const byggd = tid(rad.get(t.id)?.byggd);
+    if (byggd <= Math.max(tid(t.andrad), tid(ordlistaAndrad))) nya.push(t.id);
+    else if (nuMs - byggd > FARSK_MS) gamla.push({ id: t.id, byggd });
+  }
+  const finns = new Set(texter.map((t) => t.id));
+  return {
+    nya,
+    gamla: gamla.sort((a, b) => a.byggd - b.byggd).map((g) => g.id),
+    borta: byggda.filter((b) => b.textId && !finns.has(b.textId)).map((b) => b.id),
+  };
+}
+
+export async function korLandvaror(val: { dryRun: boolean; budgetMs: number }, deps: LandvarorDeps): Promise<Landvarorsvar> {
+  const start = deps.nu();
+  const [texter, lista, byggda] = await Promise.all([deps.texter(), deps.ordlista(), deps.byggda()]);
+  const bok = ordbok(lista.ord);
+  const kort = new Set(lista.kort.split(/\s+/).filter(Boolean));
+  const { nya, gamla, borta } = attBygga(texter, byggda, lista.andrad, start);
+  const ko = [...nya, ...gamla];
+  const perText = new Map(byggda.filter((b) => b.textId).map((b) => [b.textId!, b.id]));
+  const svar: Landvarorsvar = { texter: texter.length, byggda: 0, sparade: 0, saknas: 0, stangda: 0, fel: 0, kvar: ko.length, exempel: [] };
+  const fall = (varfor: string) => {
+    svar.fel++;
+    if (svar.exempel.length < 5) svar.exempel.push(varfor.slice(0, 120));
+  };
+  const dolda = new Set(byggda.filter((b) => b.dold).map((b) => b.id));
+  const attStanga = new Set(borta);
+
+  for (let i = 0; i < ko.length && deps.nu() - start < val.budgetMs; i += OMGANG) {
+    const rader = await deps.las(ko.slice(i, i + OMGANG));
+    const hela = await deps.helaId(rader.filter((r) => r._id.startsWith("n_")).map((r) => r._id.slice(2)));
+    const klara: Sparrad[] = [];
+    const en = async (t: Textrad) => {
+      try {
+        const nyckel = t._id.slice(2);
+        const vag = t._id.startsWith("n_") ? hela.get(nyckel) : `slug/${nyckel}`;
+        const p = vag ? await deps.produkt(vag) : null;
+        if (!p) {
+          svar.saknas++;
+          const id = perText.get(t._id);
+          if (id) attStanga.add(id);
+          return;
+        }
+        // Texterna från första omgången är granskade bild för bild; i de senare får inga kort följa med.
+        const utan = t._id.startsWith("n_") ? new Set([...kort, "*"]) : kort;
+        const { rad } = bygg(t.markup ?? "", p, bok, [t.kategori ?? "", t.ordning ?? 0], utan);
+        const dold = dolda.has(rad._id) ? { dold: true as const, aktiv: false } : {};
+        klara.push({ ...rad, ...(t.el ? { el: true as const } : {}), ...dold, textId: t._id, byggd: new Date(deps.nu()).toISOString() });
+        svar.byggda++;
+      } catch (err) {
+        fall(err instanceof Error ? err.message : String(err));
+      }
+    };
+    for (let j = 0; j < rader.length; j += SAMTIDIGT) await Promise.all(rader.slice(j, j + SAMTIDIGT).map(en));
+    if (!val.dryRun && klara.length) {
+      const u = await deps.spara(klara);
+      svar.sparade += u.sparade;
+      for (const f of u.fel) fall(f.fel);
+    }
+    svar.kvar -= Math.min(OMGANG, ko.length - i);
+  }
+  if (!val.dryRun && attStanga.size) await deps.stang([...attStanga]);
+  svar.stangda = attStanga.size;
+  return svar;
+}

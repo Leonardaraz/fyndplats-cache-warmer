@@ -1,0 +1,44 @@
+# Varor per land: texter på ett annat språk blir färdiga varor (2026-12-24)
+
+Ett annat lands butik läser sina varor i en egen samling (`FyndplatsDkVaror`), en rad
+per vara. Raden byggs av `/api/cron/land-varor` (`lib/landvaror/`), varje timme minut 31.
+Den tar texten på landets språk ur `FyndplatsDkTexter`, hämtar bilder, val, varianter och
+mått ur den svenska produkten och översätter dem med ordlistan. Priset kommer från
+`land-pris` (`14-prissattningen.md`).
+
+Den svenska produkten läses men rörs aldrig.
+
+## Så läggs en vara till
+
+En rad i `FyndplatsDkTexter`: `_id` är `n_` och de åtta första tecknen i produktens id,
+`kategori` är kategorins adress, `ordning` är platsen i listan och `markup` är texten.
+Har varan el eller batterier sätts `el: true`, och då stoppar `land-pris` den tills
+bolaget är registrerat för sådana varor i landet.
+
+Texten har en rad per del. Första raden är `#` och id:t. Sedan:
+
+| Rad | Vad det är |
+| --- | --- |
+| `N` | namnet, högst 54 tecken |
+| `I` | ingressen, två meningar |
+| `- Rubrik: text` | ett stycke |
+| `? Fråga? Svar` | en fråga (annars tas två ur tabellen) |
+| `m Namn: värde` | en rad i tabellen |
+| `x namn` | tabellrader som inte ska med |
+| `k` | en säkerhetsrad |
+| `v` | skötsel (annars efter materialet) |
+| `o Svart=Sort` | ett val som ordlistan inte ska översätta |
+| `T`, `B`, `S` | egen titel, egen beskrivning, sökord |
+
+## Fem egenskaper som inte ska tas bort
+
+1. ☠️ **En tabellrad med ett ord som saknas i ordlistan utelämnas.** Hellre en kortare
+   tabell än svenska ord på en utländsk sida. Orden läggs till i raderna `ordlista…`:
+   `sv=da`, skilda med blanktecken, `_` i stället för mellanslag.
+2. **En rad byggs om när texten eller ordlistan har ändrats**, och annars när den är
+   äldre än ett dygn, de äldsta först. Så följer en ny bild eller färg i Sverige med.
+3. **Bilder som är kort med svensk text följer inte med.** De känns igen på alt-text och
+   filnamn, och resten står i raderna `kortbort…`.
+4. **En svensk vara som är borta stänger raden** (`aktiv: false`). Det räknas inte som fel.
+5. **En vara som ska bort ur landets butik får `dold: true` på raden i Wix.** Det märket
+   står kvar när raden byggs om. `aktiv` skrivs över varje gång.

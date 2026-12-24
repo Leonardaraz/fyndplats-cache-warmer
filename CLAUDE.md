@@ -352,3 +352,6 @@ underrubrik.
   - Vad som finns kvar att göra
   - Ramen och menyn
   - Så provas sidan lokalt
+- `51-varor-per-land.md`: Varor per land: texter på ett annat språk blir färdiga varor (2026-12-24)
+  - Så läggs en vara till
+  - Fem egenskaper som inte ska tas bort
