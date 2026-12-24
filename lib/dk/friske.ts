@@ -12,7 +12,8 @@ export interface Aendret {
   /** Läget eller leveranstiden är ändrad: varje sida visar den. */
   alt: boolean;
 }
-const FOR_MANGE = 200;
+/** Fler än så: allt byggs om. En vanlig dag ändras några hundra varor. */
+const FOR_MANGE = 2000;
 
 export function stierAtForny(k: Pick<Katalog, "varor" | "kategorier">, a: Aendret): string[] | "alt" {
   if (a.alt || a.varer.length > FOR_MANGE) return "alt";
@@ -28,6 +29,7 @@ export function stierAtForny(k: Pick<Katalog, "varor" | "kategorier">, a: Aendre
     if (!v) continue;
     ud.add("/");
     ud.add(`/produkt/${v.adress}`);
+    if (v.kategori) kategori(v.kategori);
   }
   if (varer.size) for (const x of k.kategorier.values()) if (x.varor.some((id) => varer.has(id))) kategori(x._id);
   a.kategorier.forEach(kategori);

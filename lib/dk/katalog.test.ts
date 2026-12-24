@@ -55,6 +55,14 @@ test("varje variant har sitt eget pris och lager, och kortet visar lägsta köpb
   assert.equal(bada.kort.get("a")!.fran, true);
 });
 
+test("en vara som inte står i kategorins lista kommer efter den, i sin egen ordning", () => {
+  const varor = [vara("d", { ordning: 9 }), vara("a", { ordning: 5 }), vara("b", { ordning: 1 }), vara("c", { ordning: 2, kategori: "stole" })];
+  const k = katalog(varor, { a: pris(), b: pris(), c: pris(), d: pris() }, [kat("borde", ["d"]), kat("stole", []), kat("moebler", [], { avdelning: null })]);
+  assert.deepEqual(k.listor.get("borde")!.map((x) => x.id), ["d", "b", "a"]);
+  assert.deepEqual(k.listor.get("stole")!.map((x) => x.id), ["c"]);
+  assert.deepEqual(k.listor.get("moebler")!.map((x) => x.id), ["d", "b", "a", "c"]);
+});
+
 test("kategorin följer listans ordning, med de utsålda sist, och avdelningen samlar sina kategorier", () => {
   const slut = pris({ varianter: [{ pris: 100, lager: 0 }], saljbar: false });
   const k = katalog(

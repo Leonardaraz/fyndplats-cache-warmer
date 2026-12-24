@@ -6,11 +6,16 @@ import { Underkategorier } from "../../../../components/dk/underkategorier";
 import { Vareliste } from "../../../../components/dk/vareliste";
 import { bildAdress } from "../../../../lib/dk/billede";
 import { hamtaInstallningar, hamtaKatalog } from "../../../../lib/dk/data";
+import { facetter, INGEN } from "../../../../lib/dk/filter";
 import { visasForGoogle } from "../../../../lib/dk/katalog";
 import { sideMeta, sporgsmaalSchema } from "../../../../lib/dk/seo";
 
 export const revalidate = 86400;
 export const generateStaticParams = () => [];
+
+/** Är listan längre än så skickas bara de första med sidan. */
+const MED_SIDEN = 120;
+const FORSTE = 48;
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -54,7 +59,7 @@ export default async function Kategoriside({ params }: Props) {
           </div>
         </div>
       </section>
-      <section className="sec dk-katliste">
+      <section className="sec kat-lista dk-katliste">
         <div className="container">
           {naboer.length > 0 && (
             <Underkategorier
@@ -66,7 +71,11 @@ export default async function Kategoriside({ params }: Props) {
               })}
             />
           )}
-          <Vareliste kort={kort} />
+          <Vareliste kort={kort.length > MED_SIDEN ? kort.slice(0, FORSTE) : kort} total={kort.length} grund={kort.length > MED_SIDEN ? facetter(kort, INGEN) : undefined} hent={`/api/liste/${kategori._id}`} />
+        </div>
+      </section>
+      <section className="dk-kattekster">
+        <div className="container">
           {(kategori.text?.stycken?.length ?? 0) > 0 && (
             <div className="dk-kattekst">
               {kategori.text!.stycken!.map(([overskrift, afsnit]) => (

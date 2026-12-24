@@ -54,9 +54,12 @@ export function tillVara(r: Rad | null | undefined): Vararad | null {
   const id = text(x._id);
   const adress = text(x.adress);
   const varianter = lista(x.varianter).flatMap(tillVariant);
-  const bilder = lista(x.bilder).flatMap(tillBild);
+  // Listans rader (data.ts) bär bara kortets två bilder, i `kortbilder`.
+  const bilder = lista(x.bilder ?? x.kortbilder).flatMap(tillBild);
   if (!id || !text(x.namn) || !ADRESS.test(adress) || varianter.length === 0 || bilder.length === 0) return null;
   const paket = rad(x.paket);
+  const farver = texter(x.farver);
+  const mat = texter(x.mat);
   return {
     _id: id,
     namn: text(x.namn),
@@ -74,6 +77,8 @@ export function tillVara(r: Rad | null | undefined): Vararad | null {
     ...(typeof paket.kg === "number" || typeof paket.cm === "number"
       ? { paket: { ...(typeof paket.kg === "number" ? { kg: paket.kg } : {}), ...(typeof paket.cm === "number" ? { cm: paket.cm } : {}) } }
       : {}),
+    ...(farver.length ? { farver } : {}),
+    ...(mat.length ? { mat } : {}),
   };
 }
 

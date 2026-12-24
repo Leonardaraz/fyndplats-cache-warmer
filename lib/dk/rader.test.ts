@@ -22,6 +22,13 @@ test("☠️ en trasig rad blir ingen vara, i stället för att fälla sidan", (
   assert.equal(tillVara(null as never), null);
 });
 
+test("listans rad bär bara kortets bilder, och en hel rad har alla", () => {
+  const { bilder, ...utan } = hel;
+  const kort = [{ id: "x.jpg", b: 10, h: 20 }, { id: "y.jpg", b: 10, h: 20 }];
+  assert.deepEqual(tillVara({ ...utan, kortbilder: kort })!.bilder, kort);
+  assert.deepEqual(tillVara({ ...hel, kortbilder: kort })!.bilder, bilder);
+});
+
 test("fält som saknas får ett tomt värde, och varan är av tills någon slår på den", () => {
   const v = tillVara({ ...hel, text: undefined, val: undefined, aktiv: undefined })!;
   assert.deepEqual(v.text, { intro: "", punkter: [], mal: [], fragor: [], sakerhet: [] });

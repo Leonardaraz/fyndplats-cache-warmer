@@ -52,6 +52,9 @@ export interface Vararad {
   bilder: Bild[];
   /** Paketets vikt i kilo och längsta sida i cm, för returfrakten. */
   paket?: { kg?: number; cm?: number };
+  /** Färgfamiljer och material, för filtren. */
+  farver?: string[];
+  mat?: string[];
 }
 export interface Prisrad {
   varianter: { variant?: string; pris?: number; lager: number }[];
@@ -71,7 +74,7 @@ export interface Kategorirad {
   ordning: number;
   titel: string;
   beskrivning: string;
-  /** Varornas id i den ordning de visas. */
+  /** Varor som ska stå först, eller som hör hemma här också. Resten kommer efter varans egen kategori. */
   varor: string[];
   /** Ord som kunder söker på, som "natbord" för sengeborde. */
   sokord?: string[];
@@ -93,6 +96,8 @@ export interface Kort {
   iLager: boolean;
   /** Antal kvar när det är få, för "Kun N tilbage". */
   kvar?: number;
+  farver?: string[];
+  mat?: string[];
 }
 export type Avdelning = Kategorirad & { kategorier: Kategorirad[] };
 
@@ -135,6 +140,8 @@ function kortAv(v: Vararad, p: Prisrad | undefined): Kort | null {
     fran: new Set(priser).size > 1,
     iLager: kopbara.length > 0,
     ...(lager > 0 && lager <= FA_KVAR ? { kvar: lager } : {}),
+    ...(v.farver?.length ? { farver: v.farver } : {}),
+    ...(v.mat?.length ? { mat: v.mat } : {}),
   };
 }
 
@@ -155,12 +162,17 @@ export function byggKatalog(varorna: Vararad[], priser: Map<string, Prisrad>, ka
     .sort(iOrdning)
     .map((a) => ({ ...a, kategorier: kategorierna.filter((k) => k.avdelning === a._id).sort(iOrdning) }));
   const korten = (ids: string[]) => ids.flatMap((id) => kort.get(id) ?? []);
-  const listor = new Map<string, Kort[]>();
-  for (const k of kategorierna) if (k.avdelning) listor.set(k._id, utsaldaSist(korten(k.varor)));
-  for (const a of avdelningar) {
-    const ids = [...new Set([...a.kategorier.flatMap((k) => k.varor), ...a.varor])];
-    listor.set(a._id, utsaldaSist(korten(ids)));
+  const egna = new Map<string, Vararad[]>();
+  for (const v of aktiva) {
+    const l = egna.get(v.kategori);
+    if (l) l.push(v);
+    else egna.set(v.kategori, [v]);
   }
+  /** Först varorna i radens egen lista, i den ordningen. Sedan resten av kategorins varor. */
+  const varornaI = (k: Kategorirad) => [...new Set([...k.varor, ...(egna.get(k._id) ?? []).sort((a, b) => a.ordning - b.ordning).map((v) => v._id)])];
+  const listor = new Map<string, Kort[]>();
+  for (const k of kategorierna) if (k.avdelning) listor.set(k._id, utsaldaSist(korten(varornaI(k))));
+  for (const a of avdelningar) listor.set(a._id, utsaldaSist(korten([...new Set([...a.kategorier.flatMap(varornaI), ...varornaI(a)])])));
   return { varor, priser, kort, adresser: new Map(aktiva.map((v) => [v.adress, v._id] as const)), kategorier, avdelningar, listor };
 }
 

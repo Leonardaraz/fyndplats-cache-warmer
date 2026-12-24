@@ -1,7 +1,7 @@
 // Läser den danska butikens rader ur Wix. Bara på servern.
 //
-// Sidorna läser en sparad kopia (`hamtaKatalog`), högst tio minuter gammal. Korgen
-// och kassan läser priset och lagret på nytt varje gång (`farskRakning`), så en vara
+// Sidorna läser en sparad kopia (`hamtaKatalog`), högst en kvart gammal. Korgen och
+// kassan läser varan, priset och lagret på nytt varje gång (`farskRakning`), så en vara
 // som sålt slut eller fått nytt pris upptäcks före betalningen.
 //
 // DK_DATA: en sökväg till en JSON-fil med samma rader, för att köra butiken lokalt
@@ -10,17 +10,20 @@
 import { readFile } from "node:fs/promises";
 import { unstable_cache } from "next/cache";
 import { allaRader, fraga, hamta, type Rad } from "../wix-lager";
-import { byggKatalog, raknaKurv, type Katalog, type Raknad, type Varutext } from "./katalog";
+import { byggKatalog, raknaKurv, type Katalog, type Raknad, type Vararad } from "./katalog";
 import { tolkaInstallningar, type Installningar } from "./lage";
 import { tillKategori, tillPris, tillVara } from "./rader";
 import { K_DK } from "./samlingar";
 import { byggSokindex, type Sokindex } from "./sok";
 
-/** Allt utom texten, som bara varans egen sida behöver. Hela texten för alla varor
- *  hade blivit större än Nexts gräns för ett sparat svar (2 MB). */
-const LISTFALT = ["_id", "namn", "adress", "svenskAdress", "aktiv", "kategori", "ordning", "titel", "beskrivning", "val", "varianter", "bilder", "paket"];
+/** Det listorna, sökningen och menyn behöver. Hela raden läses bara för varans egen sida,
+ *  korgen och flödena. */
+const LISTFALT = ["_id", "namn", "adress", "svenskAdress", "aktiv", "kategori", "ordning", "titel", "beskrivning", "val", "varianter", "kortbilder", "paket", "farver", "mat"];
+/** Raderna läses och sparas i sexton delar, efter första tecknet i id:t. Nexts gräns för ett
+ *  sparat svar är 2 MB, och en ändrad vara ska inte göra hela listan gammal. */
+const DELAR = [..."0123456789abcdef"];
 const SEKUNDER = 600;
-const MINNE_MS = 60_000;
+const MINNE_MS = 300_000;
 
 interface Fil {
   varor?: Rad[];
@@ -32,8 +35,12 @@ const lokalFil = process.env.VERCEL ? undefined : process.env.DK_DATA;
 const lasFil = async (): Promise<Fil> => JSON.parse(await readFile(lokalFil!, "utf8")) as Fil;
 
 const sparad = <T,>(namn: string, las: () => Promise<T>, sekunder = SEKUNDER) => unstable_cache(las, ["dk", namn], { revalidate: sekunder, tags: ["dk", `dk-${namn}`] });
-const lasVaror = sparad("varor", () => allaRader(K_DK.varor, { falt: LISTFALT }));
-const lasPriser = sparad("priser", () => allaRader(K_DK.priser));
+const iDelar = (namn: string, samling: string, falt?: string[]) => {
+  const delar = DELAR.map((d) => sparad(`${namn}-${d}`, () => allaRader(samling, { filter: { _id: { $startsWith: d } }, falt })));
+  return async () => (await Promise.all(delar.map((las) => las()))).flat();
+};
+const lasVaror = iDelar("varor", K_DK.varor, LISTFALT);
+const lasPriser = iDelar("priser", K_DK.priser, ["_id", "varianter", "pris", "saljbar", "skal"]);
 const lasKategorier = sparad("kategorier", () => allaRader(K_DK.kategorier));
 const lasInstallningar = sparad("installningar", () => hamta(K_DK.installningar, "default"), 60);
 
@@ -72,12 +79,18 @@ export function hamtaKatalog(): Promise<Butik> {
   return minne.butik;
 }
 
-/** Varans hela text, för dess egen sida. */
-export async function hamtaText(id: string): Promise<Varutext | null> {
+/** Hela raden, med alla bilder och texten, för varans egen sida. */
+export async function hamtaVara(id: string): Promise<Vararad | null> {
   const rad = lokalFil
     ? (await lasFil()).varor?.find((r) => r._id === id)
-    : await unstable_cache(() => hamta(K_DK.varor, id), ["dk", "text", id], { revalidate: SEKUNDER, tags: ["dk", `dk-vara-${id}`] })();
-  return tillVara(rad)?.text ?? null;
+    : await unstable_cache(() => hamta(K_DK.varor, id), ["dk", "vara", id], { revalidate: SEKUNDER, tags: ["dk", `dk-vara-${id}`] })();
+  return tillVara(rad);
+}
+
+/** Hela rader för flödena, som behöver alla bilder. Sparas inte: flödet sparas i stället. */
+export async function hamtaHelaVaror(): Promise<Map<string, Vararad>> {
+  const rader = lokalFil ? ((await lasFil()).varor ?? []) : await allaRader(K_DK.varor, { falt: LISTFALT.map((f) => (f === "kortbilder" ? "bilder" : f)) });
+  return new Map(rader.flatMap((r) => tillVara(r) ?? []).map((v) => [v._id, v] as const));
 }
 
 export async function hamtaInstallningar(): Promise<Installningar> {
@@ -100,10 +113,13 @@ export async function farskaInstallningar(): Promise<Installningar> {
 
 /** Korgens rader räknade på dagens pris och lager, lästa ur Wix i samma stund. */
 export async function farskRakning(begaran: unknown): Promise<Raknad> {
-  const { varor, priser } = await hamtaKatalog();
-  if (lokalFil) return raknaKurv(begaran, { varor, priser });
-  const ids = [...new Set((Array.isArray(begaran) ? begaran : []).map((r) => (r as { v?: unknown })?.v).filter((v): v is string => typeof v === "string" && varor.has(v)))].slice(0, 100);
-  if (ids.length === 0) return raknaKurv(begaran, { varor, priser: new Map() });
-  const rader = await fraga(K_DK.priser, { filter: { _id: { $in: ids } }, limit: 100 });
-  return raknaKurv(begaran, { varor, priser: new Map(rader.map((r) => [String(r._id), tillPris(r)] as const)) });
+  const ids = [...new Set((Array.isArray(begaran) ? begaran : []).map((r) => (r as { v?: unknown })?.v).filter((v): v is string => typeof v === "string" && /^[\w-]{1,64}$/.test(v)))].slice(0, 100);
+  if (ids.length === 0) return raknaKurv(begaran, { varor: new Map(), priser: new Map() });
+  if (lokalFil) return raknaKurv(begaran, { varor: await hamtaHelaVaror(), priser: (await hamtaKatalog()).priser });
+  const q = { filter: { _id: { $in: ids } }, limit: 100 };
+  const [varor, priser] = await Promise.all([fraga(K_DK.varor, q), fraga(K_DK.priser, q)]);
+  return raknaKurv(begaran, {
+    varor: new Map(varor.flatMap((r) => tillVara(r) ?? []).filter((v) => v.aktiv).map((v) => [v._id, v] as const)),
+    priser: new Map(priser.map((r) => [String(r._id), tillPris(r)] as const)),
+  });
 }
