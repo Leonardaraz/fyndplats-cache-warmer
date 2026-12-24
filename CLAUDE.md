@@ -10504,3 +10504,45 @@ proven laddar direkt kan importera varandra med `.ts`.
 
 Kontrollerat före mergen: 30 svenska sidor ur två lokala byggen, före och efter,
 gav samma text, samma taggar och samma strukturerade data.
+
+## Ett annat lands butik: filerna `.dk.tsx` och `.dk.ts` (2026-12-24)
+
+Bygget med `NEXT_PUBLIC_LAND=DK` innehåller **bara** filer som slutar på `.dk.tsx`
+och `.dk.ts` (`pageExtensions` i `lib/dk/bygge.ts`). Ingen svensk sida, rutt,
+webhook, omdirigering eller proxy finns i det, och inget av det danska finns i
+det svenska bygget. Allt nytt är alltså stängt tills någon lägger dit en fil.
+
+- Sidorna och rutterna: `app/(dk)/`, `app/layout.dk.tsx`, `app/not-found.dk.tsx`.
+- Komponenterna: `components/dk/`. De använder samma klasser ur `globals.css`, så
+  butikerna ser likadana ut. Egna regler står i `app/dk.css`.
+- Logiken: `lib/dk/`, rena moduler med prov bredvid. Mejlen: `emails/dk/mejl.tsx`.
+- Data: egna Wix-samlingar bara för admin (`lib/dk/samlingar.ts`). Motorn skriver
+  pris och lager, butiken läser. `lib/dk/data.ts` är enda vägen in.
+
+☠️ **Det som inte ska tas bort:**
+
+1. **Tre lägen** (`lib/dk/lage.ts`), raden `default` i inställningssamlingen:
+   `stangd` (noindex överallt), `visning` (öppen för Google, ingenting går att
+   köpa) och `oppen`. Saknas raden är butiken stängd. Korgen och kassan läser
+   läget färskt (`farskaInstallningar`), aldrig ur den sparade kopian.
+2. **Summan räknas av servern** ur prislistan i samma stund som kunden betalar.
+   Korgen bär bara vara, variant och antal. Skiljer summan sig från den kunden såg
+   skapas ingenting.
+3. **Pengarna reserveras vid köpet och dras en gång**, när varje vara i ordern har
+   ett spårningsnummer (`lib/dk/kasse/flow.ts`). Avbryts ordern i Wix före det
+   släpps reservationen. Fem dagar utan nummer ger ett larm.
+4. **Det som bara får hända en gång tar ett krav**: en rad med fast id som bara en
+   kan skapa (`krav` i `deps.ts`). Kundens retur, Stripes webhook och jobbet kör
+   samma funktioner, ofta samtidigt.
+5. **Ordern läggs i Wix obetald och utan mejl från Wix.** `Create Order` tar fem
+   anrop i timmen: en nekad order väntar i kön, och kunden har redan sin
+   bekräftelse. Svarar Wix inte alls letas ordern upp innan den läggs igen.
+6. **Orderbekräftelsen är avtalet**: betingelserna och ångerblanketten följer med som
+   pdf. Ändras `components/dk/vilkaarstekst.tsx`, ändra också `VILKAAR_DATO`.
+
+Jobben är två, `dk-kasse` och `dk-friske`, i `app/(dk)/api/cron/`. De står i samma
+`vercel.json` som de svenska och svarar 404 i det svenska projektet.
+
+Kör den lokalt: `NEXT_PUBLIC_LAND=DK DK_DATA=<json-fil> npx next build
+--experimental-build-mode compile` och sedan `next start`. Filen har fälten `varor`,
+`priser`, `kategorier` och `installningar`, som samlingarna.
