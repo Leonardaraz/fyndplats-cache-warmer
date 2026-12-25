@@ -5343,14 +5343,9 @@ samma fel:
 **Kategorisidan.** På mobilen göms brödsmulornas sista led och strecket före
 det (`.kat-hero:not(.prog-hero) .crumbs em`), som på produktsidan: namnet står
 som rubrik raden under, och på 40 av 168 sidor bröts spåret på två rader för
-det ledets skull. Listan i JSON-LD och i HTML:en är orörd. De 37 kategorier
-som visade mallraden "Noga utvalda fynd inom badrumsrenovering." har en egen
-ingress i `CATEGORY_INGRESS` (`lib/category-seo.ts`), skriven ur sidans egen
-A–Ö-lista. Den bär också metabeskrivningen. Titeln är orörd: en post i
-`CATEGORY_SEO` kräver redaktionell text i `lib/category-content.ts` och en
-sökordstitel väljs med sökdata. ☠️ Ingressen är sann den dag den skrevs. Byts
-sortimentet i en av de 37 ska raden skrivas om, som beskrivningarna i
-`CATEGORY_SEO`.
+det ledets skull. Listan i JSON-LD och i HTML:en är orörd. Raden under
+rubriken är kategorins egen beskrivning (`kategoriBeskrivning`), som också är
+metabeskrivningen. Se "Varje kategorisida har en egen text".
 
 **Sidfoten.** Sista raden står i två led (`.fbar-info`, `.fbar-lankar`). På
 mobilen står leden på var sin rad och länkarna skiljs åt med luft: raden bröts
@@ -10495,3 +10490,32 @@ Prov: `lib/smafel-2026-12-23.test.ts`, `lib/takt.test.ts`,
 
 **Väntar:** företagsvillkorens domstol (punkt 11) ändras först när butiken
 flyttar till aktiebolaget, i en ny version av villkoren.
+
+## Varje kategorisida har en egen text (Leonard 2026-12-25)
+
+"Har alla våra kategorisidor beskrivningar om inte borde det fixas o va med i
+nattens merge". Mätt på sajten samma kväll: 52 av 189 kategorisidor hade ingen
+text under varorna och bara kategorinamnet som titel, och 15 av dem visade
+mallraden "Noga utvalda fynd inom …" under rubriken. Det var de kategorier som
+kom med VEVOR-trädet, Bygg & Renovering och Företag & Proffs.
+
+- Alla har nu en post i `CATEGORY_SEO` (titel och beskrivning) och en i
+  `CATEGORY_CONTENT` (text och frågor). Reservlistan `CATEGORY_INGRESS` är
+  borta.
+- **Spärren:** `lib/category-seo.test.ts` läser menyns grupper
+  (`MENY_GRUPPER`) och de valda menybilderna (`MENY_BILD_VAL`) och fäller om en
+  kategori där saknar titel, beskrivning, text eller frågor. En ny kategori får
+  sin text i samma ändring som sin plats i menyn.
+- Titlarna är valda efter sökvolymerna i Sverige (december 2026). Ett
+  huvudsökord står i exakt en titel, och testets ordlista är utökad med de nya
+  sidornas ord. Domkraften, takräcket och handvinschen stod i titeln för Bil &
+  släp men har egna sidor sedan VEVOR-trädet, så Bil & släp har fått en ny titel
+  och text om spännband, dragkrokslås och släpvagnstillbehör.
+- Texterna beskriver varutypen, inte sortimentet (`lib/category-evergreen.ts`).
+  Varje varutyp som nämns är avstämd mot kategorins egen lista
+  (`/api/lista?k=kategori/<slug>`).
+- Avdelningarnas texter räknar upp sina undersidor. Verktyg & Maskiner, Bil &
+  Garage, Trädgård & Utemöbler, Sport & Fritid, Kök & Husgeråd, Hem & Inredning
+  och Möbler nämnde inte de nya, och Trädgård sa fyra grupper när menyn har
+  fem. ☠️ Inget test ser det: flyttas en kategori eller byter en grupp namn i
+  `lib/meny-grupper.ts` ska avdelningens text läsas om.

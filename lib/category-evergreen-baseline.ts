@@ -29,7 +29,6 @@ export const EVERGREEN_BASLINJE: Record<string, string[]> = {
   "barnmobler": ["ANTAL_AV", "KVANT_SUBJEKT", "INTERVALL", "STORLEK_PA_ENSKILD"],
   "belysning": ["KVANT_SUBJEKT", "INTERVALL"],
   "bil-cykel": ["ANTAL_AV", "UPP_TILL", "FRAN_TILL", "INTERVALL", "STORLEK_PA_ENSKILD"],
-  "bil-slap": ["FRAN_TILL", "INTERVALL", "SUPERLATIV", "STORLEK_PA_ENSKILD"],
   "blomstall-vaxthyllor": ["KVANT_SUBJEKT", "INTERVALL", "STYCKEN"],
   "bokhyllor": ["ANTAL_AV", "KVANT_SUBJEKT"],
   "bollsport": ["ANTAL_AV", "KVANT_AV", "KVANT_SUBJEKT", "UPP_TILL", "FRAN_TILL"],
@@ -134,7 +133,6 @@ export const EVERGREEN_BASLINJE: Record<string, string[]> = {
   "vattenkokare-brodrostar": ["KVANT_SUBJEKT"],
   "vedstall-vedbodar": ["KVANT_SUBJEKT", "NAMN_ANGER"],
   "verktyg-hemmafix": ["ANTAL_AV", "UPP_TILL", "FRAN_TILL", "INTERVALL", "STORLEK_PA_ENSKILD"],
-  "verktyg-maskiner": ["ANTAL_AV", "KVANT_SUBJEKT", "UPP_TILL"],
   "verktygsvagnar-verktygslador": ["ANTAL_AV", "KVANT_SUBJEKT", "KVANT_SUBSTANTIV", "UPP_TILL", "FRAN_TILL", "INTERVALL"],
   "vinstall-vinkylar": ["ANTAL_AV", "STORLEK_PA_ENSKILD"],
 };

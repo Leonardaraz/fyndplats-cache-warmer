@@ -1,8 +1,10 @@
 // Run: node --test --experimental-strip-types lib/category-seo.test.ts
 import test from "node:test";
 import assert from "node:assert/strict";
-import { CATEGORY_INGRESS, CATEGORY_SEO, categorySeo, kategoriBeskrivning } from "./category-seo.ts";
+import { CATEGORY_SEO, categorySeo, kategoriBeskrivning } from "./category-seo.ts";
 import { CATEGORY_CONTENT } from "./category-content.ts";
+import { MENY_GRUPPER } from "./meny-grupper.ts";
+import { MENY_BILD_VAL } from "./meny-bild-val.ts";
 
 // Layoutens template är "%s | Fyndplats" (12 tecken). Google klipper runt 60,
 // så själva titeln måste hålla sig under 48 för att aldrig kapas i resultatet.
@@ -91,6 +93,10 @@ test("titlarna använder kundspråk, inte den interna hyllskylten", () => {
 // Matbord & stolar släppte klaffbord ur titeln och tog de runda matborden, och
 // Bollsport släppte fotbollsmål och tog basketkorgen, som Utelek & Spel lämnade.
 // Dieselvärmarna fick en egen sida samma dag.
+// 2026-12-25 fick de 52 kategorier som bara hade namnet som titel en egen (VEVOR-
+// trädet, Bygg & Renovering och Företag & Proffs). Domkraften, takräcket och
+// handvinschen har egna sidor sedan dess, så Bil & släp släppte dem och tog
+// spännbanden, dragkrokslåsen och släpvagnstillbehören.
 test("ett huvudsökord finns i exakt en kategorititel", () => {
   const ord = [
     /klösträd/i, /elbil(?!sladd)/i, /sparkcykel/i, /hundbädd/i, /hundbur/i, /kattlåd/i, /katthus/i,
@@ -123,6 +129,24 @@ test("ett huvudsökord finns i exakt en kategorititel", () => {
     /dieselvärmare/i, /klaffbord/i, /slagbord/i, /runda bord/i, /rutschkan/i, /rebounder/i,
     /(?<![a-zåäö])växthus(?![a-zåäö])/i, /miniväxthus/i, /väggväxthus/i, /drivhus/i, /odlingstunnel/i,
     /växthusplast/i, /drivbänk/i,
+    /värmejacka/i, /duschset/i, /duschpanel/i, /badkarsblandare/i, /badstege/i, /båttillbehör/i, /kajakvagn/i,
+    /lådsken/i, /bordsben/i, /brevlåd/i, /bildelar/i, /biltillbehör/i, /växelriktare/i, /starthjälp/i,
+    /avdragare/i, /bucklorsats/i, /butiksinredning/i, /farthinder/i, /kabelskydd/i, /väggpanel/i, /takplatt/i,
+    /taktält/i, /campingkök/i, /pallbock/i, /mc-lyft/i, /skjutdörr/i, /kodlås/i, /(?<![a-zåäö])elskåp/i, /dragfjäder/i,
+    /värmekamera/i, /(?<!kött)bandsåg/i, /köttbandsåg/i, /kärnborrmaskin/i, /färgspruta/i, /flaklåda/i, /dieseltank/i,
+    /garageinredning/i, /arbetsbänk/i, /slushmaskin/i, /mjukglass/i, /vinylgolv/i, /kakelskärare/i, /momentnyckel/i,
+    /hylsnyckel/i, /drejskiva/i, /värmepress/i, /vinylskärare/i, /serverrack/i, /rattställ/i, /takhögtalare/i,
+    /högtryckstvätt/i, /terrasstvätt/i, /husvagnstillbehör/i, /husbilstillbehör/i, /jakttält/i, /isfisketält/i,
+    /kassaskåp/i, /nyckelskåp/i, /kompressor/i, /monitorarm/i, /whiteboard/i, /etikettskrivare/i, /köttkvarn/i,
+    /korvspruta/i, /säckkärra/i, /lyftbord/i, /telfer/i, /kryddhylla/i, /brödlåda/i, /skafferiskåp/i, /dörrmatta/i,
+    /tatamimatta/i, /poolpump/i, /sandfilter/i, /poolstege/i, /djupbrunnspump/i, /dränkbar pump/i, /schampostol/i,
+    /frisörstol/i, /stängsel/i, /hönsnät/i, /insynsskydd/i, /teleskopstege/i, /vindstrappa/i, /trappstege/i,
+    /storköksutrustning/i, /(?<!varmlufts)fritös/i, /mig-svets/i, /tig-svets/i, /plasmaskärare/i, /svetsbord/i,
+    /takräcke/i, /takbox/i, /takkorg/i, /skidhållare/i, /rabattkant/i, /markduk/i, /grusgaller/i, /konstgräs/i,
+    /jordfräs/i, /motorsåg/i, /stångsåg/i, /gräsmatteluftare/i, /ledstång/i, /trappräcke/i, /mikroskop/i, /ph-mätare/i,
+    /kanalfläkt/i, /takfläkt/i, /verkstadspress/i, /planhyvel/i, /blästerskåp/i, /fettspruta/i, /oljesug/i,
+    /lastramp/i, /motorstativ/i, /hålsåg/i, /aluminiumprofil/i, /elvinsch/i, /handvinsch/i, /diskho/i,
+    /avloppsrensare/i, /vattenutkastare/i, /spännband/i, /dragkrokslås/i, /släpvagnstillbehör/i,
   ];
   for (const re of ord) {
     const traffar = Object.entries(CATEGORY_SEO).filter(([, s]) => re.test(s.title)).map(([slug]) => slug);
@@ -174,31 +198,33 @@ test("redaktionellt innehåll håller måttet: text + minst två frågor", () =>
   }
 });
 
-// 37 kategorier visade mallraden "Noga utvalda fynd inom …" under rubriken
-// (mätt på sajten 2026-11-18). De har nu en egen ingress i CATEGORY_INGRESS tills
-// de får sökordstitel och redaktionell text.
-test("ingresserna håller samma krav som beskrivningarna", () => {
-  const texter = Object.entries(CATEGORY_INGRESS);
-  assert.ok(texter.length > 0);
-  for (const [slug, t] of texter) {
-    assert.ok(t.length >= 110 && t.length <= 165, `${slug}: ingressen är ${t.length} tecken (ska vara 110–165)`);
-    assert.equal(t.match(MARKUP), null, `${slug}: markup i ingressen`);
-    assert.match(t, /^[A-ZÅÄÖ].*\.$/, `${slug}: ingressen ska börja med versal och sluta med punkt`);
-    assert.doesNotMatch(t, /Noga utvalda fynd/, `${slug}: mallraden`);
-    assert.doesNotMatch(t, /\d \d{3}/, `${slug}: tusental ska ha hårt mellanslag`);
-  }
-  const alla = [...texter.map(([, t]) => t), ...Object.values(CATEGORY_SEO).map((x) => x.description)];
-  assert.equal(new Set(alla).size, alla.length, "en ingress är lik en annan beskrivning");
+// 52 av 189 kategorisidor saknade text under varorna, och 15 av dem visade
+// mallraden "Noga utvalda fynd inom …" under rubriken (mätt på sajten 2026-12-25:
+// "Har alla våra kategorisidor beskrivningar om inte borde det fixas"). Kategorin
+// skapas i Wix, så den kan bara fångas här när den läggs in i menyn: varje sida i
+// menyns grupper eller med en vald menybild ska ha titel, beskrivning, text och
+// frågor. En ny kategori får sin text i samma ändring som sin plats i menyn.
+test("varje kategori i menyn har titel, beskrivning, text och frågor", () => {
+  const iMenyn = new Set([
+    ...Object.keys(MENY_GRUPPER),
+    ...Object.values(MENY_GRUPPER).flatMap((g) => g.flatMap((x) => x.slugs)),
+    ...Object.keys(MENY_BILD_VAL),
+    // Den enda sidan som varken har en grupp (Företag & Proffs har inga) eller en vald bild.
+    "salong-spa",
+  ]);
+  const utan = [...iMenyn].filter((slug) => !CATEGORY_SEO[slug] || !CATEGORY_CONTENT[slug]).sort();
+  assert.deepEqual(utan, [], `${utan.length} kategorier saknar text`);
+  assert.ok(iMenyn.size >= 189, `bara ${iMenyn.size} kategorier kontrollerade`);
 });
 
-test("en kategori står antingen i CATEGORY_SEO eller i CATEGORY_INGRESS", () => {
-  for (const slug of Object.keys(CATEGORY_INGRESS)) {
-    assert.equal(CATEGORY_SEO[slug], undefined, `${slug}: har fått sökordspost, ta bort ingressen`);
+test("beskrivningen är en hel mening, för sidan visar den under rubriken", () => {
+  for (const [slug, { description }] of Object.entries(CATEGORY_SEO)) {
+    assert.match(description, /^[A-ZÅÄÖ0-9].*\.$/, `${slug}: ska börja med versal och sluta med punkt`);
+    assert.doesNotMatch(description, /Noga utvalda fynd/, `${slug}: mallraden`);
   }
 });
 
-test("kategoriBeskrivning: sökordsposten först, ingressen annars", () => {
+test("kategoriBeskrivning: kategorins egen, ingenting för en okänd", () => {
   assert.equal(kategoriBeskrivning("mobler"), CATEGORY_SEO["mobler"].description);
-  assert.equal(kategoriBeskrivning("badrumsrenovering"), CATEGORY_INGRESS["badrumsrenovering"]);
   assert.equal(kategoriBeskrivning("finns-inte"), undefined);
 });
