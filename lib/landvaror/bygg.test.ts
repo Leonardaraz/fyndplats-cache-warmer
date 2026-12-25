@@ -25,6 +25,15 @@ k Fastgør reolen til væggen.`;
 describe("bygg", () => {
   const { rad, varn } = bygg(TEXT, VARA, BOK, ["garagereoler", 7], new Set(["*"]));
 
+  it("tar med den svenska varans film, utan att räkna den som en bild", () => {
+    const film = { id: "x_film", video: { id: "x_film", resolutions: [{ url: "https://video.wixstatic.com/video/x_film/720p/mp4/file.mp4", format: "mp4", width: 1280, height: 720 }] } };
+    const med = { ...VARA, media: { itemsInfo: { items: [...VARA.media!.itemsInfo!.items!, film] } } };
+    const r = bygg(TEXT, med, BOK, ["garagereoler", 7], new Set(["*"])).rad;
+    expect(r.video).toEqual({ id: "x_film", b: 1280, h: 720, sek: 0, filer: [{ url: film.video.resolutions[0].url, b: 1280, h: 720 }] });
+    expect(r.bilder).toEqual(rad.bilder);
+    expect(rad).not.toHaveProperty("video");
+  });
+
   it("ger en rad med landets text och den svenska varans id", () => {
     expect(rad).toMatchObject({ _id: VARA.id, svenskAdress: "hylla-i-stal", aktiv: true, kategori: "garagereoler", ordning: 7, adress: "reol-i-staal-med-fem-hylder-80-x-180-cm" });
     expect(rad.text.stycken).toHaveLength(2);

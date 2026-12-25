@@ -1,5 +1,7 @@
 // Bilder, val och varianter ur den svenska produkten. Bilder med svensk text följer inte med.
 
+import type { Filmpost } from "./video";
+
 export interface Bild {
   id: string;
   b?: number;
@@ -35,6 +37,7 @@ interface Wixmedia {
   mediaType?: string;
   altText?: string;
   image?: Wixbild;
+  video?: Filmpost["video"];
 }
 
 /** Det vi läser ur Wix-produkten. */
