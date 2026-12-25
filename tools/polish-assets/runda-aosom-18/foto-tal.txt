@@ -1,0 +1,3 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+9de32b35 67 måttbilden: lådans innerbredd 67 cm
+9de32b35 27 måttbilden: lådans höjd 27 cm

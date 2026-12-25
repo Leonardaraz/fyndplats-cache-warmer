@@ -1,0 +1,67 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "2d7eac1a": {
+  "tyska": "42L x 42,5B x 76H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 76,
+  "bredd": 42,
+  "djup": 42.5
+ },
+ "5213c794": {
+  "tyska": "87B x 56T x 41H cm (Einzelset)",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 56,
+  "hojd": 41,
+  "bredd": 87
+ },
+ "767deb12": {
+  "tyska": "122L x 122B x 51H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 51,
+  "bredd": 122,
+  "djup": 122
+ },
+ "7a3470f5": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Gesamtmaße (Box): 43L x 18B x 7,5H cm | ✔ Hantel-Abmessungen: 12,5L x 5B x 5H cm (0,5 kg), 13L x 6B x 6H cm (1 kg), 15L x 6,5B x 6,5H cm (1,5 kg)"
+ },
+ "8a70a3c5": {
+  "tyska": "40B x 50T x 74-84H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 50,
+  "hojd": [
+   74,
+   84
+  ],
+  "bredd": 40
+ },
+ "92555386": {
+  "tyska": "86L x 33B x 33H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 33,
+  "bredd": 86,
+  "djup": 33
+ },
+ "9de32b35": {
+  "tyska": "72,5L x 31,5B x 149,5H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 149.5,
+  "bredd": 72.5,
+  "djup": 31.5
+ },
+ "c5e9ea9b": {
+  "tyska": "60L x 32B x 105H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 105,
+  "bredd": 60,
+  "djup": 32
+ }
+}
