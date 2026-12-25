@@ -1,0 +1,58 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "01e1c916": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Maße je Seitenwand: 302L x 205H cm | Mått:  302L x 205H cm"
+ },
+ "10c2f5e7": {
+  "tyska": "290L x 78B x 100H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 100,
+  "bredd": 290,
+  "djup": 78
+ },
+ "2deb2270": {
+  "tyska": "250L x 350B cm",
+  "svenska": "",
+  "axellos": "totalraden har tva tal utan H eller T (250L x 350B cm) — vilken axel det andra talet ar gar inte att avgora ur raden"
+ },
+ "33f4bfcf": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Größe des Hängesessels: 80 B x 60 T x 40 H cm | ✔ Sitzgröße: 80 B x 60 T cm | ✔ Kissengröße: 110 L x 100 B x 5 T cm"
+ },
+ "41432776": {
+  "tyska": "172L x 110B x 153H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 153,
+  "bredd": 172,
+  "djup": 110
+ },
+ "e25420d1": {
+  "tyska": "290L x 120B x 115H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 115,
+  "bredd": 290,
+  "djup": 120
+ },
+ "ec4b455e": {
+  "tyska": "ca. 147L x 78B x 101.5H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 101.5,
+  "bredd": 147,
+  "djup": 78
+ },
+ "ff18c1fb": {
+  "tyska": "100B x 100T x 16H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 100,
+  "hojd": 16,
+  "bredd": 100
+ }
+}

@@ -1,0 +1,9 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+ec4b455e 42 sitthöjd i måttbilden, position 3
+ec4b455e 28,5 bordets bredd i måttbilden, position 3
+ec4b455e 61 bordets djup i måttbilden, position 3
+10c2f5e7 126 höjd i kort läge i måttbilden, position 3
+2deb2270 18 kappans höjd i måttbilden, position 3
+2deb2270 0 utfall från noll i måttbilden, position 3
+33f4bfcf 84 linans längd i måttbilden, position 3
+33f4bfcf 70 linans höjd i måttbilden, position 3
