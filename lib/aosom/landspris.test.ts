@@ -145,6 +145,15 @@ describe("en vara som är märkt med el", () => {
   });
 });
 
+describe("en vara som ska ha energimärke", () => {
+  it("☠️ stoppas tills märket finns, också när el är tillåtet", () => {
+    const v = { mappning: enkel(), synlig: true, perArtikel: flode(rad("TEST-1")), salda: [], energi: true };
+    expect(raknaLandspris("p1", v, UNDERLAG)).toMatchObject({ skal: ["saknar_energimarke"], pris: null, saljbar: false });
+    expect(raknaLandspris("p1", { ...v, el: true }, { ...UNDERLAG, elTillatet: true })).toMatchObject({ skal: ["saknar_energimarke"], saljbar: false });
+    expect(raknaLandspris("p1", { ...v, energi: false }, UNDERLAG)).toMatchObject({ skal: [], saljbar: true });
+  });
+});
+
 describe("lagret", () => {
   it("skrivs aldrig högre än så många som går att köpa, så att raden står still när hyllan är full", () => {
     expect(rakna(enkel(), flode(rad("TEST-1", { qty: 900 }))).varianter[0].lager).toBe(LAGERTAK);
@@ -283,6 +292,11 @@ describe("korLandspris", () => {
     const s = await korLandspris("DK", { dryRun: true }, deps({ ...las, varor: async () => [{ id: "p1", el: true }], mappningar: async () => new Map([["p1", w]]) }));
     expect(lasta).toEqual(["vevor"]);
     expect(s.perSkal).toEqual({ el_eller_batteri: 1 });
+  });
+
+  it("märkningen i landets lista når räkningen", async () => {
+    const s = await korLandspris("DK", { dryRun: true }, deps({ varor: async () => [{ id: "p1", energi: true }, { id: "p2" }] }));
+    expect(s.perSkal).toEqual({ saknar_energimarke: 1 });
   });
 
   it("utan varor görs ingenting", async () => {

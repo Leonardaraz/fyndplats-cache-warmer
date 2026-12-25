@@ -98,12 +98,21 @@ describe("korLandvaror", () => {
     for (const t of ["Drivs med 12 V", "Omvandlar 12 V likström till 230 V växelström", "Väger 230 kg", "Ingång 12 V DC, utgång 230 V AC", "12 V DC in och 230 V AC ut", "Omvandlar 12 V DC till ren 230 V AC"]) expect(await med(t), t).toEqual([]);
     expect(await med("Spänning: 230 V", { las: async (ids) => (await las(ids)).map((r) => ({ ...r, el: false })) })).toEqual([]);
     expect(await med("Spänning: 230 V", { natfraga: undefined })).toEqual([]);
+    // En vara som en elektriker ska koppla in har ingen stickpropp att fråga om.
+    const fast: LandvarorDeps["las"] = async (ids) => (await las(ids)).map((r) => ({ ...r, markup: `${r.markup}\nk Skal tilsluttes af en autoriseret elinstallatør.` }));
+    expect(await med("Spänning: 230 V", { las: fast })).toEqual([]);
   });
 
   it("märker varor med el, så att prisjobbet kan stoppa dem", async () => {
     const d = deps({ las: async (ids) => ids.map((id) => ({ _id: id, markup: text(Number(id[2])), kategori: "x", ordning: 1, el: id.startsWith("n_1") })) });
     await korLandvaror({ dryRun: false, budgetMs: 1000 }, d);
     expect(d.sparade.map((r) => [r._id[0], r.el])).toEqual(expect.arrayContaining([["1", true], ["2", undefined]]));
+  });
+
+  it("märker varor som ska ha energimärke, så att prisjobbet kan stoppa dem", async () => {
+    const d = deps({ las: async (ids) => ids.map((id) => ({ _id: id, markup: text(Number(id[2])), kategori: "x", ordning: 1, energi: id.startsWith("n_1") })) });
+    await korLandvaror({ dryRun: false, budgetMs: 1000 }, d);
+    expect(d.sparade.map((r) => [r._id[0], r.energi])).toEqual(expect.arrayContaining([["1", true], ["2", undefined]]));
   });
 
   it("en vara som fäller stoppar inte de andra", async () => {

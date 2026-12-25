@@ -15,7 +15,7 @@ import type { Svenskvara } from "./bilder";
 import { bygg, type Landvara } from "./bygg";
 import type { Karakter } from "./karakter";
 import { ordbok } from "./oversatt";
-import { tillVagguttag, type Fraga } from "./stickpropp";
+import { kopplasIn, tillVagguttag, type Fraga } from "./stickpropp";
 
 export interface Textrad {
   _id: string;
@@ -24,6 +24,8 @@ export interface Textrad {
   ordning?: number;
   /** Varan har el eller batterier, och säljs först när bolaget är registrerat för dem. */
   el?: boolean;
+  /** Varan ska ha ett energimärke, och säljs först när det finns på sidan. */
+  energi?: boolean;
 }
 
 export interface Byggdrad {
@@ -36,7 +38,7 @@ export interface Byggdrad {
   karakter?: Karakter;
 }
 
-export type Sparrad = Landvara & { textId: string; byggd: string; el?: true; dold?: true; karakter?: Karakter };
+export type Sparrad = Landvara & { textId: string; byggd: string; el?: true; energi?: true; dold?: true; karakter?: Karakter };
 
 export interface LandvarorDeps {
   /** Landets fråga om stickproppen, för varor med el som ansluts till vägguttaget. */
@@ -132,9 +134,9 @@ export async function korLandvaror(val: { dryRun: boolean; budgetMs: number }, d
         // Texterna från första omgången är granskade bild för bild; i de senare får inga kort följa med.
         const utan = t._id.startsWith("n_") ? new Set([...kort, "*"]) : kort;
         const { rad } = bygg(t.markup ?? "", p, bok, [t.kategori ?? "", t.ordning ?? 0], utan);
-        if (t.el && deps.natfraga && tillVagguttag(p.plainDescription ?? "")) rad.text.fragor = [...rad.text.fragor, deps.natfraga];
+        if (t.el && deps.natfraga && tillVagguttag(p.plainDescription ?? "") && !kopplasIn(t.markup ?? "")) rad.text.fragor = [...rad.text.fragor, deps.natfraga];
         const dold = dolda.has(rad._id) ? { dold: true as const, aktiv: false } : {};
-        klara.push({ ...rad, ...(t.el ? { el: true as const } : {}), ...dold, textId: t._id, byggd: new Date(deps.nu()).toISOString() });
+        klara.push({ ...rad, ...(t.el ? { el: true as const } : {}), ...(t.energi ? { energi: true as const } : {}), ...dold, textId: t._id, byggd: new Date(deps.nu()).toISOString() });
         svar.byggda++;
       } catch (err) {
         fall(err instanceof Error ? err.message : String(err));

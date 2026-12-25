@@ -31,6 +31,10 @@
 // Varan stoppas både av leverantörens text och av märkningen i landets lista (`el`).
 // Spärren släpps med `danskElTillatet` i FyndplatsAppConfig, aldrig i kod.
 //
+// ☠️ EN VARA SOM SKA HA ENERGIMÄRKE (kyl, frys, vinkyl, varmvattenberedare, luftvärme och
+// liknande) får inte säljas på nätet utan märket och produktbladet på sidan. Den är märkt
+// `energi` i landets lista och står stilla tills märket finns, också när el är tillåtet.
+//
 // ☠️ VARJE VARA FÅR ETT PRIS ELLER ETT SKÄL. En vara som saknar underlag säljs inte,
 // och raden säger varför.
 
@@ -48,7 +52,7 @@ import { landadILand, prisAvLandad, regelprisILand, SKAL as SORTIMENTSSKAL, type
 import { MIN_FEED_RADER, synligtSaldo, vantarPaFlodet } from "./sync";
 import { htmlToText } from "./to-product";
 
-export const STOPPSKAL = ["ingen_koppling", "dold_i_sverige", "inte_avlast", ...SORTIMENTSSKAL] as const;
+export const STOPPSKAL = ["ingen_koppling", "dold_i_sverige", "inte_avlast", "saknar_energimarke", ...SORTIMENTSSKAL] as const;
 export type Stoppskal = (typeof STOPPSKAL)[number];
 
 /** Så många kan en kund köpa av en vara. Fler än så gör ingen skillnad för butiken. */
@@ -129,6 +133,8 @@ export interface Varuunderlag {
   salda: readonly FulfillmentTask[];
   /** Märkt med el eller batterier i landets lista. */
   el?: boolean;
+  /** Märkt i landets lista: varan ska ha ett energimärke, och det saknas. */
+  energi?: boolean;
   /** Raden som ligger sparad. */
   fore?: Record<string, unknown>;
 }
@@ -206,6 +212,7 @@ export function raknaLandspris(id: string, v: Varuunderlag, u: Landsunderlag): L
 
   const elIText = () => leverantor === "aosom" && delar.some((d) => { const r = v.perArtikel.get(d.artikel); return r !== undefined && harEl(r); });
   if (!u.elTillatet && (v.el || elIText())) return stoppad("el_eller_batteri", delar.map((d) => d.variant));
+  if (v.energi) return stoppad("saknar_energimarke", delar.map((d) => d.variant));
 
   // Det vi sålt men som leverantören inte visar än, per artikel. En orderrad som inte går
   // att knyta till en färg dras från alla: hellre en för lite än samma vara två gånger.
@@ -254,8 +261,8 @@ export interface LandsprisDeps {
   hamtaFlodet(): Promise<AosomRow[]>;
   /** VEVOR:s besked per artikel. Läses bara när listan har varor därifrån. */
   lasVevor(): Promise<ReadonlyMap<string, Leverantorsrad>>;
-  /** Varorna i landets lista: Wix-id, och om de har el eller batterier. */
-  varor(): Promise<{ id: string; el?: boolean }[]>;
+  /** Varorna i landets lista: Wix-id, om de har el eller batterier och om energimärket saknas. */
+  varor(): Promise<{ id: string; el?: boolean; energi?: boolean }[]>;
   elTillatet(): Promise<boolean>;
   mappningar(ids: string[]): Promise<Map<string, ProductMappingRecord>>;
   /** De av id:na vars svenska sida är synlig. */
@@ -326,7 +333,7 @@ export async function korLandspris(land: Saljland, val: { dryRun: boolean }, dep
   const nya: { id: string; data: Record<string, unknown> }[] = [];
   for (const id of varor) {
     const fore = forra.get(id);
-    const rad = raknaLandspris(id, { mappning: mappningar.get(id), synlig: synliga.has(id), perArtikel, vevor, salda, el: lista.get(id)?.el, fore }, u);
+    const rad = raknaLandspris(id, { mappning: mappningar.get(id), synlig: synliga.has(id), perArtikel, vevor, salda, el: lista.get(id)?.el, energi: lista.get(id)?.energi, fore }, u);
     if (rad.saljbar) svar.saljbara++;
     else if (rad.pris !== null) svar.slut++;
     else svar.stoppade++;
