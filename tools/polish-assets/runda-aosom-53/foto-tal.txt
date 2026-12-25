@@ -1,0 +1,5 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+0dd96741 50 måttbilden
+3f941e4b 87,5 måttbilden
+4ca50804 69 måttbilden
+c5d47cb4 220 källan anger 2,2 m

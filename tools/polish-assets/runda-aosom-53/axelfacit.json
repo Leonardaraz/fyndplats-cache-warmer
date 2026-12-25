@@ -1,0 +1,61 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "0dd96741": {
+  "tyska": "79B x 72T x 20H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 72,
+  "hojd": 20,
+  "bredd": 79
+ },
+ "162c17de": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Wasserkocher-Abmessungen: 24,1L x 19,5B x 23,2H cm (mit Basis) | ✔ Wasserkocher-Abmessungen: 24,1L x 19,5B x 21,7H cm (ohne Basis) | ✔ Wasserkocher-Kapazität: 1,7 L(Max), 500 ml(Min)"
+ },
+ "3f941e4b": {
+  "tyska": "35,5L x 26B x 67H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 67,
+  "bredd": 35.5,
+  "djup": 26
+ },
+ "4ca50804": {
+  "tyska": "36,5L x 31,2B x 45H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 45,
+  "bredd": 36.5,
+  "djup": 31.2
+ },
+ "979023ce": {
+  "tyska": "26L x 26B x 156H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 156,
+  "bredd": 26,
+  "djup": 26
+ },
+ "c5d47cb4": {
+  "tyska": "298L x 298B cm",
+  "svenska": "",
+  "axellos": "totalraden har tva tal utan H eller T (298L x 298B cm) — vilken axel det andra talet ar gar inte att avgora ur raden"
+ },
+ "cdbfb757": {
+  "tyska": "39L x 39B x 51,5H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 51.5,
+  "bredd": 39,
+  "djup": 39
+ },
+ "d4b9fe38": {
+  "tyska": "37L x 37B x 78H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 78,
+  "bredd": 37,
+  "djup": 37
+ }
+}
