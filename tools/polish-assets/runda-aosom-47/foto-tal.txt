@@ -1,0 +1,5 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+19d1176e 54 måttbilden visar höjderna 36, 54, 67 och 77 cm
+19d1176e 67 måttbilden
+19d1176e 77 måttbilden
+9f20ad6f 3,5 måttbilden och källtexten visar 3,5 x 3,5 m

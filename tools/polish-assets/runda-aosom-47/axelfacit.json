@@ -1,0 +1,59 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "19d1176e": {
+  "tyska": "Ø18 x 0,9D mm",
+  "svenska": "",
+  "axelkalla": "tyska raden 'Stahlrohr' (etiketten bar ett bestämningsord)",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Liegepositionmaße: 187L x 58B x 36H cm | ✔ Klappmaße: 71L x 15B x 58H cm | ✔ Gesichtsloch: 20L x 15B cm | Mått:  187L x 58B x 36H cm"
+ },
+ "1e1eed0d": {
+  "tyska": "67L x 49B x 138H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 138,
+  "bredd": 67,
+  "djup": 49
+ },
+ "41eeaac0": {
+  "tyska": "189L x 58B x 30H cm (vollständig zurückgelehnt)",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 30,
+  "bredd": 189,
+  "djup": 58
+ },
+ "5658e521": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Geneigte Abmessungen: (Vollständig) 188L x 56B x 28H cm | ✔ Gefaltete Abmessungen: 70L x 56B x 13H cm | ✔ Sitzgröße: 56B x 120T x 28H cm | ✔ Rückenlehne Abmessungen: 70L x 56B cm | Mått:  188L x 56B x 28H cm"
+ },
+ "77a4844f": {
+  "tyska": "189L x 58B x 30H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 30,
+  "bredd": 189,
+  "djup": 58
+ },
+ "79b1151c": {
+  "tyska": "85L x 50B x 39H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 39,
+  "bredd": 85,
+  "djup": 50
+ },
+ "9f20ad6f": {
+  "tyska": "350L x 350B x 222H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 222,
+  "bredd": 350,
+  "djup": 350
+ },
+ "ca1e7c61": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ max. Liegenmaße: 187L x 58B x 36H cm (ohne Dach) | ✔ Klappmaße: 71L x 10,5B x 58H cm | ✔ Dachmaße: 50L x 42B cm (max. Höhe: 105 cm) | Mått:  187L x 58B x 36H cm"
+ }
+}
