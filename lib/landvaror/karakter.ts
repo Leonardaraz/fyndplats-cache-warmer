@@ -6,6 +6,7 @@
 // Tillverkarens tal bygger på alla köpares röster, också de låga.
 
 import { artikelbild } from "@/lib/aosom/artiklar";
+import { assertNever } from "@/lib/assert-never";
 import type { ProductMappingRecord } from "@/lib/store";
 import { mappingSupplier } from "@/lib/store/supplier";
 import { SYNKPROFILER } from "@/lib/sync/leverantorsrad";
@@ -37,8 +38,15 @@ export const vevorArtiklar = (mappningar: readonly ProductMappingRecord[]): stri
 
 export function karakterAv(m: ProductMappingRecord, vevor: ReadonlyMap<string, VevorBetyg | null | undefined>): Karakter | undefined {
   const leverantor = mappingSupplier(m);
-  if (leverantor === "aosom") return rimlig(m.aosomRating, m.aosomReviewCount);
-  if (leverantor !== "vevor") return undefined;
-  const alla = artiklar(m).flatMap((a) => rimlig(vevor.get(a)?.snitt, vevor.get(a)?.antal) ?? []);
-  return alla.sort((a, b) => b.antal - a.antal)[0];
+  switch (leverantor) {
+    case "aosom":
+      return rimlig(m.aosomRating, m.aosomReviewCount);
+    case "vevor":
+      return artiklar(m).flatMap((a) => rimlig(vevor.get(a)?.snitt, vevor.get(a)?.antal) ?? []).sort((a, b) => b.antal - a.antal)[0];
+    case "aliexpress":
+    case "okand":
+      return undefined;
+    default:
+      return assertNever(leverantor, "leverantör");
+  }
 }
