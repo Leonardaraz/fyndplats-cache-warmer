@@ -1,0 +1,10 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+28d54652 197 måttbilden
+28d54652 31 måttbilden
+28d54652 45 måttbilden
+28d54652 60 måttbilden
+28d54652 76 måttbilden
+373f8b89 52 måttbilden
+373f8b89 47,5 måttbilden
+638e8c59 2 bilden med två paket
+3c1ddccd 2 källans rubrik
