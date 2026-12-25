@@ -1,0 +1,5 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+c572a6e5 230 motorskylten på pumpen
+c572a6e5 50 motorskylten på pumpen
+f7081276 130 5,1 tum omräknat till millimeter
