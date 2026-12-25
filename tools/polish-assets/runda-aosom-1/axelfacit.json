@@ -1,0 +1,58 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "017732cc": {
+  "tyska": "50B x 50T x 45,5H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 50,
+  "hojd": 45.5,
+  "bredd": 50
+ },
+ "04bfd354": {
+  "tyska": "48B x 37T x 46H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 37,
+  "hojd": 46,
+  "bredd": 48
+ },
+ "0ac1d053": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Loveseat Abmessungen: 115B x 61T x 65H cm | ✔ Ecksofa Abmessungen: 61B x 61T x 65H cm | ✔ Couchtisch Abmessungen: 57L x 57B x 29H cm | ✔ Loveseat Sitzgröße: 115B x 57T cm | ✔ Ecksofa Sitzgröße: 57B x 57T cm | Mått: 115L x 61B x 65H cm"
+ },
+ "147b3ff3": {
+  "tyska": "298 x 293 cm, passend für die meisten Standardrahmen von 3x3 m",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Einzelpaneelgröße: 298L x 293B cm | ✔ Geeignete Pergola-Größe: 3L x 3B m | Mått: 298L x 293B x 1H cm"
+ },
+ "1cf9757a": {
+  "tyska": "140B x 213T x 190Hcm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 213,
+  "hojd": 190,
+  "bredd": 140
+ },
+ "33f3f742": {
+  "tyska": "149L x 9B x 93H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 93,
+  "bredd": 149,
+  "djup": 9
+ },
+ "43c3126e": {
+  "tyska": "31,9L x 17,2B x 25,9H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 25.9,
+  "bredd": 31.9,
+  "djup": 17.2
+ },
+ "53aa92d7": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Stuhlgröße: 70L x 51B x 87H cm | ✔ Tischgröße: 150L x 90B x 72H cm | ✔ Sitzgröße: 46B x 44T cm | ✔ Rückenlehne Abmessungen: 50L x 45B cm | Mått: 150L x 90B x 72H cm"
+ }
+}

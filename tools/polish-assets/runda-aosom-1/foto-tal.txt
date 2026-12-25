@@ -1,0 +1,7 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+33f3f742 40 mankhöjden avläst i leverantörens måttbild
+43c3126e 12 solpanelens mått avläst i måttbilden
+43c3126e 17,3 solpanelens mått avläst i måttbilden
+1cf9757a 10 extra kanten avläst i måttbilden
+04bfd354 1,6 skivans tjocklek avläst i måttbilden
+0ac1d053 176 hörnuppställningens mått avläst i måttbilden
