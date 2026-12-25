@@ -1,0 +1,61 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "1f60ae85": {
+  "tyska": "31B x 16T x 41H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 16,
+  "hojd": 41,
+  "bredd": 31
+ },
+ "4e02092f": {
+  "tyska": "32B x 10T x 45H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 10,
+  "hojd": 45,
+  "bredd": 32
+ },
+ "e5cb06e8": {
+  "tyska": "48,5L x 33,4B x 89,8H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 89.8,
+  "bredd": 48.5,
+  "djup": 33.4
+ },
+ "edb842b0": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Stuhlmaße: 63B x 73T x 81H cm | ✔ Tischmaße: Ø45 x 47H cm | ✔ Sitzgröße: 41B x 49T cm | ✔ Rückenlehnenmaß: 41B x 47H cm | ✔ Kissengröße: 40B x 49T x 5T cm | Mått: 63L x 73B x 81H cm"
+ },
+ "f17d78dc": {
+  "tyska": "122,5B x 56T x 62H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 56,
+  "hojd": 62,
+  "bredd": 122.5
+ },
+ "f5c9b991": {
+  "tyska": "94,5L x 31B x 36H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 36,
+  "bredd": 94.5,
+  "djup": 31
+ },
+ "f94a3329": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Stuhlabmessungen: 62B x 65T x 75H cm | ✔ Tischabmessungen: 45L x 45B x 49H cm | ✔ Sitzgröße: 53B x 55T cm | ✔ Rückenlehnenabmessungen: 53L x 40B cm | Mått: 62L x 65B x 75H cm"
+ },
+ "fe88bdde": {
+  "tyska": "120B x 68T x 67,5H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 68,
+  "hojd": 67.5,
+  "bredd": 120
+ }
+}
