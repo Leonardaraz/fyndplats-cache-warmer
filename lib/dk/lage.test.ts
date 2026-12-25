@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { LANDER } from "../land.ts";
-import { STANDARD, tillatelser, tolkaInstallningar } from "./lage.ts";
+import { STANDARD, tillatelser, tolkaInstallningar, saljarenKlar } from "./lage.ts";
 
 test("☠️ utan inställning, eller med ett skrivfel, är butiken stängd för Google", () => {
   for (const rad of [null, {}, { lage: "" }, { lage: "öppet" }, { lage: 1 }]) {
@@ -11,9 +11,18 @@ test("☠️ utan inställning, eller med ett skrivfel, är butiken stängd för
   assert.equal(tolkaInstallningar({ lage: "visning" }, true).lage, "visning");
 });
 
+test("☠️ tills säljarens namn är registrerat är butiken stängd, vad raden än säger", () => {
+  const b = LANDER.DK.bolag!;
+  assert.equal(saljarenKlar({ ...b, namnRegistrerat: false }), false);
+  assert.equal(saljarenKlar({ ...b, namnRegistrerat: true }), true);
+  assert.equal(saljarenKlar({ ...b, namnRegistrerat: true, adress: null }), false);
+  assert.equal(tolkaInstallningar({ lage: "oppen" }).lage, saljarenKlar() ? "oppen" : "stangd");
+  assert.equal(tolkaInstallningar({ lage: "visning" }, false).lage, "stangd");
+});
+
 test("☠️ utan säljarens postadress är butiken stängd, vad raden än säger", () => {
   for (const lage of ["visning", "oppen"]) assert.equal(tolkaInstallningar({ lage }, false).lage, "stangd");
-  assert.equal(tolkaInstallningar({ lage: "oppen" }).lage, LANDER.DK.bolag!.adress ? "oppen" : "stangd");
+  assert.equal(tolkaInstallningar({ lage: "oppen" }).lage, saljarenKlar() ? "oppen" : "stangd");
 });
 
 test("vad varje läge tillåter", () => {

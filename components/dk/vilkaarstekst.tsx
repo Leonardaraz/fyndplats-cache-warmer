@@ -155,7 +155,7 @@ export function Fortrydelsesformular() {
       </p>
       <ul>
         <li>
-          Til {b.namn}, Fyndplats, {adresselinje() ?? "[adressen mangler]"}, {b.mejl}:
+          Til {b.namn}, {adresselinje() ?? "[adressen mangler]"}, {b.mejl}:
         </li>
         <li>Jeg/vi (*) meddeler herved, at jeg/vi (*) ønsker at gøre fortrydelsesretten gældende i forbindelse med min/vores (*) købsaftale om følgende varer (*)</li>
         <li>Bestilt den (*)/modtaget den (*)</li>

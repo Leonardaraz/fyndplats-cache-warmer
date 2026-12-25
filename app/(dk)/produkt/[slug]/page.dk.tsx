@@ -4,13 +4,16 @@ import { Broedkrummer, Schema } from "../../../../components/dk/broedkrummer";
 import { Omtaler } from "../../../../components/dk/omtaler";
 import { Varekort } from "../../../../components/dk/varekort";
 import { Varevisning } from "../../../../components/dk/varevisning";
+import { NaboRaekke } from "../../../../components/dk/naboer";
 import { MattBild } from "../../../../components/matt-sektion";
 import { bildAdress } from "../../../../lib/dk/billede";
 import { hamtaFund, hamtaInstallningar, hamtaKatalog, hamtaOmtaler, hamtaVara } from "../../../../lib/dk/data";
+import { ELAFFALD, ELAFFALD_TITEL } from "../../../../lib/dk/elaffald";
 import { medFund, trinNu, type Fund } from "../../../../lib/dk/fund";
 import { variantPris } from "../../../../lib/dk/katalog";
 import { tillatelser } from "../../../../lib/dk/lage";
 import { kanTegnes, skitse } from "../../../../lib/dk/maalbillede";
+import { naboer } from "../../../../lib/dk/nabo";
 import { oenskelink } from "../../../../lib/dk/oenske";
 import { returOpsummering } from "../../../../lib/dk/retur";
 import { returfragtFor } from "../../../../lib/dk/returfragt";
@@ -67,6 +70,7 @@ export default async function Vareside({ params }: Props) {
   return (
     <div className="container dk-vareside">
       <Broedkrummer led={led} klasse="crumbs crumbs-pdp" />
+      {kategori && <NaboRaekke naboer={naboer(butik.listor.get(vare.kategori) ?? [], vare._id)} hylde={{ navn: kategori.namn, adresse: kategori._id }} />}
       <Schema data={vareSchema(vare, pris, inst)} />
       <Varevisning
         vare={{ id: vare._id, navn: vare.namn, val: vare.val, varianter: vare.varianter, bilder: vare.bilder, film: vare.film, priser: vare.varianter.map((v) => variantPris(pris, v.id)), ...(pris?.fund ? { fund: { til: pris.fund.til, naeste: pris.fund.naeste } } : {}) }}
@@ -163,6 +167,18 @@ export default async function Vareside({ params }: Props) {
                 </ul>
               </div>
             </details>
+            {vare.el && (
+              <details className="pdp-flik">
+                <summary>{ELAFFALD_TITEL}</summary>
+                <div className="pdp-flik-body">
+                  <ul>
+                    {ELAFFALD.map((r) => (
+                      <li key={r}>{r}</li>
+                    ))}
+                  </ul>
+                </div>
+              </details>
+            )}
             <details className="pdp-flik">
               <summary>Levering og returnering</summary>
               <div className="pdp-flik-body">

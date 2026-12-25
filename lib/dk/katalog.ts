@@ -56,6 +56,8 @@ export interface Vararad {
   bilder: Bild[];
   /** Paketets vikt i kilo och längsta sida i cm, för returfrakten. */
   paket?: { kg?: number; cm?: number };
+  /** El eller batterier i varan: då står det var den lämnas när den är utsliten. */
+  el?: boolean;
   /** Färgfamiljer och material, för filtren. */
   farver?: string[];
   mat?: string[];
@@ -184,6 +186,14 @@ export function kortAv(v: Vararad, p: Prisrad | undefined): Kort | null {
     ...(v.mat?.length ? { mat: v.mat } : {}),
     ...(v.karakter ? { omt: v.karakter } : {}),
   };
+}
+
+/** Afdelingens eget billede, ellers en vares andet billede: det er oftest et miljøbillede. */
+export function afdelingsbillede(k: Pick<Katalog, "kategorier" | "listor">, id: string, undtagen: ReadonlySet<string> = new Set()): Bild | undefined {
+  const egen = k.kategorier.get(id)?.bild;
+  if (egen) return egen;
+  const kort = (k.listor.get(id) ?? []).filter((x) => !undtagen.has(x.id));
+  return (kort.find((x) => x.bild2) ?? kort[0])?.bild2 ?? kort[0]?.bild;
 }
 
 const utsaldaSist = (k: Kort[]): Kort[] => [...k.filter((x) => x.iLager), ...k.filter((x) => !x.iLager)];

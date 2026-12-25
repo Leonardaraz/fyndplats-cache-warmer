@@ -87,6 +87,7 @@ export function tillVara(r: Rad | null | undefined): Vararad | null {
     ...(typeof paket.kg === "number" || typeof paket.cm === "number"
       ? { paket: { ...(typeof paket.kg === "number" ? { kg: paket.kg } : {}), ...(typeof paket.cm === "number" ? { cm: paket.cm } : {}) } }
       : {}),
+    ...(x.el === true ? { el: true } : {}),
     ...(farver.length ? { farver } : {}),
     ...(mat.length ? { mat } : {}),
     ...tillKarakter(x.karakter),

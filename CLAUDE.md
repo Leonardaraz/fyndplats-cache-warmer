@@ -10623,6 +10623,22 @@ det svenska bygget. Allt nytt är alltså stängt tills någon lägger dit en fi
     uppgifterna i webbläsaren till nästa köp (`fp-oplysninger`), annars tas de bort. Är
     kunden inloggad fylls kontots adress i. Det som sparas står på `/cookies`.
 
+23. ☠️ **Bolagets namn måste vara registrerat innan butiken öppnar** (`namnRegistrerat` i
+    `lib/land.ts`, prövas i `saljarenKlar`, `lib/dk/lage.ts`). Så länge fältet är `false`
+    är butiken `stangd`, vad raden i Wix än säger: ett aktiebolag får inte uppträda under
+    ett namn som inte är registrerat (aktiebolagslagen 28 kap. 5 §). Namnet, numren och
+    adressen står bara i `lib/land.ts`; sidorna, mejlen, bilagorna och den strukturerade
+    datan läser dem. `momsnrILandet` är platsen för landets eget momsnummer: när den är
+    ifylld visas det i stället för det svenska.
+24. **Varor med el eller batterier säger var de lämnas när de är utslitna**
+    (`lib/dk/elaffald.ts`, fältet `el` på varuraden). Danska elektronikaffalds-
+    bekendtgørelsen § 52 räknar upp fem saker som ska stå där varan säljs, och provet
+    kontrollerar dem. En återförsäljare i Danmark måste inte ta emot kundens gamla vara
+    (§ 24 stk. 6), så det lovar texten inte, till skillnad från i Sverige.
+25. **Bläddringen** (`lib/dk/nabo.ts`) följer kategorisidans ordning och hoppar över det som
+    är slutsålt. `/kategorier` och `/om-os` använder klasserna från `/butik` och `/omoss`.
+    Antal skrivs med `lib/dk/antal.ts`, så att det står "1 vare" och "2.052 varer".
+
 Språket vaktas av `lib/dk/sprog.test.ts`: varje text i koden som en kund kan se
 läses, och en svensk bokstav eller ett vanligt svenskt ord fäller provet. Loggar,
 kommentarer och larmen till oss är svenska.

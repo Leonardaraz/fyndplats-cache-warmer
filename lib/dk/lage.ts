@@ -8,10 +8,10 @@
 //   oppen    allt är på.
 //
 // ☠️ Saknas raden, eller är läget felstavat, är butiken stängd. Den är också stängd så
-// länge säljarens postadress saknas i lib/land.ts: adressen måste stå på sidan, i
-// villkoren och i orderbekräftelsen.
+// länge säljarens postadress saknas i lib/land.ts, eller namnet inte är registrerat än: båda
+// måste stå på sidan, i villkoren och i orderbekräftelsen.
 
-import { LANDER } from "../land.ts";
+import { LANDER, type Bolag } from "../land.ts";
 
 export type Lage = "stangd" | "visning" | "oppen";
 
@@ -37,11 +37,14 @@ const adresser = (v: unknown): string[] =>
     .map((x) => (typeof x === "string" ? x.trim().toLowerCase() : ""))
     .filter((x) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x));
 
-export function tolkaInstallningar(rad: Record<string, unknown> | null | undefined, harAdress = Boolean(LANDER.DK.bolag?.adress)): Installningar {
+/** Säljarens uppgifter är sådana att butiken får öppna. */
+export const saljarenKlar = (b: Bolag | null = LANDER.DK.bolag): boolean => Boolean(b?.adress && b.namnRegistrerat);
+
+export function tolkaInstallningar(rad: Record<string, unknown> | null | undefined, klar = saljarenKlar()): Installningar {
   const lage = typeof rad?.lage === "string" ? rad.lage.trim().toLowerCase() : "";
   const dagar = Number(rad?.returdage ?? NaN);
   return {
-    lage: harAdress && (lage === "visning" || lage === "oppen") ? lage : "stangd",
+    lage: klar && (lage === "visning" || lage === "oppen") ? lage : "stangd",
     leveranstid: text(rad?.leveranstid, STANDARD.leveranstid),
     returdage: Number.isInteger(dagar) && dagar >= 14 && dagar <= 365 ? dagar : STANDARD.returdage,
     oppnar: text(rad?.oppnar, STANDARD.oppnar),

@@ -2,9 +2,12 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { absolut, adresselinje, bolag } from "./butik.ts";
-import { tolkaInstallningar } from "./lage.ts";
+import { saljarenKlar, tolkaInstallningar } from "./lage.ts";
 
 test("☠️ sælgerens navn, adresse, mail og nummer er på plads: loven kræver dem på siden og i mailene", () => {
+  assert.equal(bolag().namn, "Fyndplats AB");
+  assert.equal(bolag().registrering, "Svensk org.nr. 559282-3164");
+  assert.equal(bolag().momsnr, "SE559282316401");
   assert.equal(adresselinje(), "Bergviksgatan 10, 152 44 Södertälje, Sverige");
   const b = bolag();
   assert.equal(b.mejl, "info@fyndplats.com");
@@ -16,7 +19,7 @@ test("☠️ sælgerens navn, adresse, mail og nummer er på plads: loven kræve
 test("☠️ adressen åbner ikke butikken: det gør kun læget i Wix", () => {
   assert.equal(tolkaInstallningar(null).lage, "stangd");
   assert.equal(tolkaInstallningar({ lage: "stangd" }).lage, "stangd");
-  assert.equal(tolkaInstallningar({ lage: "oppen" }).lage, "oppen");
+  assert.equal(tolkaInstallningar({ lage: "oppen" }).lage, saljarenKlar() ? "oppen" : "stangd");
   assert.equal(tolkaInstallningar({ lage: "oppen" }, false).lage, "stangd");
 });
 

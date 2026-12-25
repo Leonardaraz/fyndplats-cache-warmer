@@ -76,6 +76,9 @@ export function Sidefod({ traad, tilbud, fund }: { traad: Menyavdelning[]; tilbu
         </div>
         <nav className="fcol" aria-label="Afdelinger">
           <div className="fhead">Køb</div>
+          <Link prefetch={false} href="/kategorier">
+            Alle kategorier
+          </Link>
           {traad.map((a) => (
             <Link key={a.adresse} prefetch={false} href={`/kategori/${a.adresse}`}>
               {a.navn}

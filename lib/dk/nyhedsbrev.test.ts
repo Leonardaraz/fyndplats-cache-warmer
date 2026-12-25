@@ -167,7 +167,7 @@ test("en ubekræftet adresse er væk efter 14 dage, og en afmeldt efter to år",
 });
 
 test("☠️ teksten siger hvem, hvordan, om hvad, at kurven bliver husket, og at det kan trækkes tilbage", () => {
-  const t = samtykketekst("Vanneo AB");
-  for (const r of [/^Ja tak/, /Vanneo AB \(Fyndplats\)/, /e-mails/, /tilbud, nye varer og gode råd/, /kurven/, /trække mit samtykke tilbage/]) assert.match(t, r);
+  const t = samtykketekst("Handelsbolaget AB");
+  for (const r of [/^Ja tak/, /Handelsbolaget AB \(Fyndplats\)/, /e-mails/, /tilbud, nye varer og gode råd/, /kurven/, /trække mit samtykke tilbage/]) assert.match(t, r);
   assert.match(samtykketekst("Fyndplats AB"), /^Ja tak, Fyndplats AB må/);
 });

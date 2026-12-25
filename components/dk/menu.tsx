@@ -112,6 +112,7 @@ export function Hovedmenu({ traad }: { traad: Menyavdelning[] }) {
 }
 
 const INFO = [
+  { href: "/kategorier", navn: "Alle kategorier" },
   { href: "/kundeservice", navn: "Kundeservice" },
   { href: "/levering", navn: "Levering" },
   { href: "/returnering", navn: "Fortrydelse og returnering" },

@@ -20,6 +20,8 @@ export type Landskod = "SE" | "DK";
 /** Säljaren som den är registrerad. Står bara här. */
 export interface Bolag {
   namn: string;
+  /** Om namnet står i bolagsregistret. Till dess är butiken stängd, som när adressen saknas. */
+  namnRegistrerat: boolean;
   orgnr: string;
   momsnr: string;
   /** Momsnumret i landet varorna säljs till, när bolaget har fått ett. */
@@ -81,7 +83,10 @@ export const LANDER: Record<Landskod, Land> = {
     betalsatt: ["card", "mobilepay", "klarna"],
     stripeKalla: "fp-kassa-stripe-dk",
     bolag: {
-      namn: "Vanneo AB",
+      namn: "Fyndplats AB",
+      // ☠️ Sätts till true först när namnet syns i Bolagsverkets register: en webbplats ska
+      // bära bolagets registrerade namn (aktiebolagslagen 28 kap. 5 §).
+      namnRegistrerat: false,
       orgnr: "559282-3164",
       momsnr: "SE559282316401",
       momsnrILandet: null,

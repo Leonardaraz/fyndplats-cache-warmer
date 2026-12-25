@@ -6,10 +6,11 @@ import { Schema } from "../../components/dk/broedkrummer";
 import { Blogkort } from "../../components/dk/blogkort";
 import { Nyhedsbrev } from "../../components/dk/nyhedsbrev";
 import { Varekort } from "../../components/dk/varekort";
+import { antalVarer } from "../../lib/dk/antal";
 import { mobilnavn } from "../../lib/dk/betalsaet";
 import { bildAdress } from "../../lib/dk/billede";
 import { hamtaBlog, hamtaDagensFund, hamtaInstallningar, hamtaKatalog } from "../../lib/dk/data";
-import { startsidansVaror, visasForGoogle, type Kort } from "../../lib/dk/katalog";
+import { afdelingsbillede, startsidansVaror, visasForGoogle, type Kort } from "../../lib/dk/katalog";
 import { vorTekst } from "../../lib/dk/nyhedsbrev-deps";
 import { kr } from "../../lib/dk/pris";
 import { returKort } from "../../lib/dk/retur";
@@ -51,13 +52,7 @@ export default async function Forside() {
   const nedsat = visasForGoogle(paaTilbud) ? paaTilbud.slice(0, 4) : [];
   const afdelinger = butik.avdelningar.filter((a) => (butik.listor.get(a._id)?.length ?? 0) > 0);
   const mosaik = startsidansVaror(butik, inst.startsida, afdelinger.flatMap((a) => fraAfdeling(a._id, 1)), 4);
-  // Varans andra bild är oftast en miljöbild, och den säger mer om avdelningen.
-  const miljoe = (id: string) => {
-    const egen = butik.kategorier.get(id)?.bild;
-    if (egen) return egen;
-    const kort = (butik.listor.get(id) ?? []).filter((k) => !mosaik.some((m) => m.id === k.id));
-    return (kort.find((k) => k.bild2) ?? kort[0])?.bild2 ?? kort[0]?.bild;
-  };
+  const iMosaikken = new Set(mosaik.map((m) => m.id));
   return (
     <div className="hem2">
       <Schema data={virksomhed()} />
@@ -125,16 +120,19 @@ export default async function Forside() {
         <div className="container">
           <div className="h2rad">
             <h2>Find det, du mangler</h2>
+            <Link className="h2lank" href="/kategorier" prefetch={false}>
+              Alle kategorier <span aria-hidden="true">→</span>
+            </Link>
           </div>
           <div className="katrad">
             {afdelinger.map((a) => {
-              const b = miljoe(a._id);
+              const b = afdelingsbillede(butik, a._id, iMosaikken);
               return (
                 <Link key={a._id} className="kat" href={`/kategori/${a._id}`} prefetch={false}>
                   <span className="kat-bild">{b && <Image src={bildAdress(b)} alt="" fill sizes="(min-width: 900px) 280px, 148px" loading="lazy" />}</span>
                   <span className="kat-text">
                     <span className="kat-namn">{a.namn}</span>
-                    <span className="kat-antal">{butik.listor.get(a._id)!.length} varer</span>
+                    <span className="kat-antal">{antalVarer(butik.listor.get(a._id)!.length)}</span>
                   </span>
                 </Link>
               );

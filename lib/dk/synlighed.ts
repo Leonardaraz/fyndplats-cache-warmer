@@ -34,6 +34,7 @@ export function sider(b: Butik, lage: Lage, guider: { slug: string; dato: string
   if (!tillatelser(lage).google) return [];
   return [
     { sti: "/" },
+    { sti: "/kategorier" },
     ...[...b.listor].filter(([, l]) => visasForGoogle(l)).map(([id]) => ({ sti: `/kategori/${id}` })),
     ...[...b.listor].flatMap(([id, l]) => { const g = graenser(l).at(-1); return g ? [{ sti: `/kategori/${id}/${stiAf(g)}` }] : []; }),
     ...[...b.kort.values()].map((k) => ({ sti: `/produkt/${k.adress}`, ...(k.bild ? { billede: bildIStorlek(k.bild, 1200) } : {}) })),

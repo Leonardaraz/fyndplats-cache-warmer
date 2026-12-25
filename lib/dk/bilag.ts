@@ -19,7 +19,7 @@ export const formularPdf = () => {
       rubrik: "Standardfortrydelsesformular",
       nar: "(denne formular udfyldes og returneres kun, hvis fortrydelsesretten gøres gældende)",
       rader: [
-        { text: `Til ${b.namn}, Fyndplats, ${adresselinje() ?? "[adressen mangler]"}, ${b.mejl}:`, skrivrader: 0 },
+        { text: `Til ${b.namn}, ${adresselinje() ?? "[adressen mangler]"}, ${b.mejl}:`, skrivrader: 0 },
         { text: "Jeg/vi (*) meddeler herved, at jeg/vi (*) ønsker at gøre fortrydelsesretten gældende i forbindelse med min/vores (*) købsaftale om følgende varer (*)", skrivrader: 3 },
         { text: "Bestilt den (*)/modtaget den (*)", skrivrader: 1 },
         { text: "Forbrugerens navn (Forbrugernes navne)", skrivrader: 1 },
