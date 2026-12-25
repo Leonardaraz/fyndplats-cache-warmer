@@ -1,0 +1,6 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+8f775319 250 källan: 250-270 cm
+1cc1c9fc 4 källan: 4 x 3 m
+c2e90a5c 5 källan: 5 höjder
+0e5cead5 4 källan: 4er-Set
+803c3261 2 källan: 2er-Set
