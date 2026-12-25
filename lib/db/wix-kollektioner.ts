@@ -31,7 +31,7 @@ export interface KollektionSpec {
 const asc = (path: string) => ({ path, order: "ASC" as const });
 const desc = (path: string) => ({ path, order: "DESC" as const });
 
-function col(namn: string, fallback: string): string {
+export function col(namn: string, fallback: string): string {
   return process.env[namn] ?? fallback;
 }
 
@@ -62,6 +62,15 @@ export const VEVOR_KOL = {
  */
 export const PRIS_KOL = {
   forlopp: "FyndplatsPrisforlopp",
+} as const;
+
+/**
+ * Varor, priser och lager för ett annat land (lib/aosom/landspris.ts, 2026-12-24).
+ * `varor` och kategorierna fylls på för hand, och motorn läser bara varornas id.
+ * `priser` skriver motorn: en rad per vara, med varans Wix-id som id.
+ */
+export const LANDSKOL = {
+  DK: { varor: "FyndplatsDkVaror", priser: "FyndplatsDkPriser", texter: "FyndplatsDkTexter", fund: "FyndplatsDkFund", installningar: "FyndplatsDkInstallningar" },
 } as const;
 
 export const KOLLEKTIONER: KollektionSpec[] = [
@@ -134,4 +143,9 @@ export const KOLLEKTIONER: KollektionSpec[] = [
   { id: VEVOR_KOL.lasare, index: [] },
   { id: VEVOR_KOL.gpsr, index: [] },
   { id: PRIS_KOL.forlopp, index: [] },
+  { id: LANDSKOL.DK.varor, index: [] },
+  { id: LANDSKOL.DK.priser, index: [] },
+  { id: LANDSKOL.DK.texter, index: [] },
+  { id: LANDSKOL.DK.fund, index: [{ namn: "dag", falt: [desc("dag")] }] },
+  { id: LANDSKOL.DK.installningar, index: [] },
 ];

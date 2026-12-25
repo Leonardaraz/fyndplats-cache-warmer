@@ -341,6 +341,51 @@ Sex egenskaper som inte ska tas bort:
 stoppas, och de breda på sidor som kan säljas (`svaga.sidorSomKanSaljas` i
 loggen säger hur många).
 
+### Pris och lager för landets butik: `land-pris` (2026-12-24)
+
+Listan ovan är en mätning. Priset som kunden betalar räknas av
+`/api/cron/land-pris` (`lib/aosom/landspris.ts`), var tredje timme, minut 35. Den
+läser landets egen varulista i Wix (`FyndplatsDkVaror`), räknar pris och lager ur
+Aosoms lista och skriver en rad per vara i `FyndplatsDkPriser`. Butiken läser där.
+Den svenska produkten rörs aldrig.
+
+Tio egenskaper som inte ska tas bort:
+
+1. ☠️ **Landets multiplikator står bara i `FyndplatsAppConfig`**
+   (`danskMultiplikator`, som text). Saknas den, eller är den utanför 1–3, skrivs
+   ingenting. Husets multiplikator används aldrig i stället. Talet får inte stå i
+   kod, tester, loggar eller svar.
+2. ☠️ **Varje vara får ett pris eller ett skäl** (`STOPPSKAL`): ingen koppling,
+   dold i Sverige, tvetydig, saknas i listan, utan inköpspris, går inte att skicka,
+   frakten dyrare än varan, el eller batteri. En vara som är slut behåller sitt
+   pris men har lager 0.
+3. **En ny vara läggs bara in för hand.** Klassningen stoppar el och batterier,
+   men känner inte igen till exempel leksaker.
+4. **Det vi sålt men som Aosom inte visar än dras av**, som i den svenska synken
+   (`vantarPaFlodet`). Ordrar från alla länder drar från samma hylla.
+5. **Bara ändrade rader skrivs**, plus raden `_status` med körningens tid och
+   räknare. Svaret och loggen bär bara antal och skäl. Lagret skrivs aldrig högre än
+   `LAGERTAK` (20, så många går att köpa på en gång): annars ändras tusentals rader
+   varje körning, och butiken bygger om lika många sidor.
+6. **VEVOR räknas ur den svenska avläsningen** (`VEVOR_KURS`). Uppmätt 2026-12-24 på
+   femton varor: det danska priset är det svenska gånger samma tal på alla, saldot är
+   detsamma och Danmark står bland leveransländerna. En andra läsning per land behövs
+   alltså inte. Hoppar kvoten är det VEVOR som bytt kurs: mät om.
+7. **Ett nytt VEVOR-pris kräver två avläsningar** som säger samma sak, och en vara som
+   inte är läst på tolv timmar behåller sin rad. Okänt är inte slut.
+8. ☠️ **El och batterier är stoppade tills bolaget är registrerat i landet**, både
+   genom leverantörens text och genom märkningen `el` i landets lista. Spärren släpps
+   med `danskElTillatet` = `ja` i `FyndplatsAppConfig`.
+9. ☠️ **Varianten bär ett golv** (`golv`): landad kostnad gånger 1,10, uppåt till hela
+   kronor, som i Sverige (`lib/medlem/golv.ts`). Butiken ger aldrig ett medlemspris under
+   det, och visar det aldrig: talet säger vad varan kostar oss.
+10. **Varianten minns sina priser** (`hist`: dagen då varje pris började gälla, sextio
+    dagar bakåt). Ett tidigare pris får bara visas om det är det lägsta under de trettio
+    dagarna före sänkningen, så minnet måste finnas innan den första rean.
+
+`saveAppConfig` skickar sedan samma dag tillbaka också nycklar som koden inte
+känner till. Förut raderade en sparning med äldre kod det en nyare hade lagt dit.
+
 ### Vad som INTE är fixat
 
 Momsfällan i `computeProfit` är **lagad 2026-08-29** (se avsnittet ovan):

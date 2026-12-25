@@ -201,21 +201,35 @@ export function regelprisSverige(row: AosomRow, regler: PricingRules, eurToSek: 
  * landad kostnad inklusive moms gånger multiplikatorn, plus det fasta påslaget
  * omräknat, och sedan samma avrundning. Multiplikatorn väljs på kostnaden i
  * kronor, så att ett prisintervall i regeln betyder samma sak i båda länderna.
+ *
+ * `multiplikator` är landets egen (landspris.ts), och ersätter då husets. Listan i
+ * den här filen räknar med husets, så att den kan jämföras med Sverige i en logg.
  */
 export function regelprisILand(
   row: AosomRow,
   land: Saljland,
   regler: PricingRules,
   kurser: Kurser,
+  multiplikator?: number,
 ): number | null {
+  const landad = landadILand(row, land, kurser);
+  return landad === null ? null : prisAvLandad(landad, regler, kurser, multiplikator);
+}
+
+/** Vad varan kostar oss framme i landet: inköp, frakt och landets moms, i landets valuta. */
+export function landadILand(row: AosomRow, land: Saljland, kurser: Kurser): number | null {
   const inkop = row.wholesaleEur ?? 0;
   const frakt = row.fraktPerLand?.[land];
   if (!(inkop > 0) || !arVerkligFrakt(frakt)) return null;
-  const landadLokal = round2((inkop + frakt) * kurser.eurToLokal * (1 + LANDSINSTALLNING[land].moms));
+  return round2((inkop + frakt) * kurser.eurToLokal * (1 + LANDSINSTALLNING[land].moms));
+}
+
+/** Husets prisregel på en landad kostnad i landets valuta, inklusive landets moms. */
+export function prisAvLandad(landadLokal: number, regler: PricingRules, kurser: Kurser, multiplikator?: number): number {
   const sekPerLokal = kurser.eurToSek / kurser.eurToLokal;
   const markup = resolveMarkup(landadLokal * sekPerLokal, null, regler);
   const brutto = applyMarkup(landadLokal, {
-    multiplier: markup.multiplier,
+    multiplier: multiplikator ?? markup.multiplier,
     fixedSek: markup.fixedSek / sekPerLokal,
   });
   return roundPrice(brutto, regler.rounding);

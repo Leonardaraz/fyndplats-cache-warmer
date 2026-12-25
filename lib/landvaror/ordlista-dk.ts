@@ -1,0 +1,2157 @@
+// Ordlistan för varutabeller och val, svenska till danska. Formatet står i oversatt.ts:
+// "sv=da" skilt med blanktecken, "_" i stället för mellanslag, ett ensamt ord är likadant.
+// Fraserna söks först, i den ordning de står. Orden står i bokstavsordning.
+
+export const ORDLISTA_DK = `
+krävs_inte=ikke_nødvendig behövs_inte=ikke_nødvendig per_hyllplan=pr._hylde per_plan=pr._hylde per_fack=pr._rum per_st=pr._stk.
+varje_hyllplan=hver_hylde varje_plan=hver_hylde ett_hyllplan=en_hylde i_förpackningen=medfølger max_belastning=maks._belastning ej_monterad=usamlet
+mått_utfälld=mål_foldet_ud mått_hopfälld=mål_foldet_sammen antal_plan=antal_hylder x_st=stk. fri_höjd=fri_højde
+nedsatta_i_marken_eller_mot_en_vägg=i_jorden_eller_op_ad_en_væg stickmonteras,_inga_verktyg=samles_uden_værktøj tillverkarens_skala=producentens_skala
+två_fästen_som_kläms_om_nackstödens_stolpar=to_beslag,_der_klemmes_om_nakkestøttens_stænger
+greppfri_front,_du_drar_under_kanten=grebsfri_front,_træk_under_kanten minsta_yta_att_ställa_på=mindste_plads_på_gulvet
+kan_stanna_öppet=kan_blive_stående_åbent stannar_öppet=bliver_stående_åbent kan_hållas_öppet=kan_holdes_åbent tar_100_kg=bærer_100_kg
+konstgjorda_blad=kunstige_blade höghållfast_stål=højstyrkestål till_14_ph=til_14_pH och_sedan=og_derefter bakad_lackfinish=ovnlakeret_overflade
+sätt_att_anpassa=måder_at_tilpasse_på åt_vardera_hållet=til_hver_side och_kvarts=og_kvart ställ_in_kvantitet-storlek=antal_og_størrelse
+boll_nätstorlek=netstørrelse djup_träådring=dybe_træårer presenning_färg=presenningens_farve bitar_-_storlek=antal_og_størrelse
+helt_utfälld_storlek=størrelse_helt_foldet_ud delvis_utfälld_storlek=størrelse_delvis_foldet_ud hopfälld_storlek=størrelse_foldet_sammen
+utfälld_storlek=størrelse_foldet_ud hopfälld_höjd=højde_foldet_sammen utfälld_höjd=højde_foldet_ud hopfälld_tjocklek=tykkelse_foldet_sammen
+hopfälld_stol=stol_foldet_sammen hopfällt_bord=bord_foldet_sammen hopfällt_mått=mål_foldet_sammen löser_ut=udløses en_stund_i_taget=lidt_ad_gangen
+sous_vide-kokare=sous_vide-stav ingen_stickpropp=intet_stik går_att_ställa_in_för_hand=kan_indstilles_med_hånden går_att_ställa_in=kan_indstilles
+går_inte_att=kan_ikke går_att_byta=kan_skiftes går_att_ta_bort=kan_tages_af går_att_vinkla=kan_vippes går_att_vrida=kan_drejes
+går_att_fälla=kan_klappes går_att_justera=kan_justeres går_att_koppla=kan_kobles går_att_lossa=kan_tages_af går_att_dimra=kan_dæmpes
+går_att_vända=kan_vendes går_att_tvätta=kan_vaskes för_hand=med_hånden går_att_dra_ut=kan_trækkes_ud går_att_använda=kan_bruges
+går_att_ta_av=kan_tages_af går_att_släcka=kan_slukkes användarens_längd=brugerens_højde går_att_stänga_av=kan_slås_fra
+
+2-sits=2-personers 3-sits=3-personers a a-hinder=A-forhindring a-kolstål=a-kulstål a-ram=A-ramme a-ramsfästen=A-beslag a-regulator=A-regulator
+a-stål=A-stål a-system=A-system a-vätska=A-væske aa=AA aa-batterier=AA-batterier aaa=AAA aaa-batterier=AAA-batterier ab abec=ABEC abs
+abs-fötter=ABS-fødder abs-hölje=ABS-kabinet abs-kant=ABS-kant abs-kanter=ABS-kanter abs-kropp=ABS-krop abs-lack=abs-lak abs-lucka=ABS-låge abs-plast
+abs-skal=ABS-skal abs-vattenbehållare=ABS-vandbeholder ac=AC ac-utgångsspänning=AC-udgangsspænding ac-uttag=AC-stik acme adapter adaptereffekt
+adapterhylsor=adapterbøsninger adapterhylsorna=adapterbøsningerne adapterkabel adaptermunstycken=adapterdyser adapterns=adapterens
+adapterplatta=adapterplade adapterspänning=adapterspænding adapterstift adapterstorlek=adapterstørrelse adapterutgång=adapterudgang adaptrar=adaptere
+adaptrarnas=adapternes adc=ADC adventskalender aerial aerobicstepper=stepbænk affischstorlek=plakatstørrelse agatkniv agilityset=agilitysæt agm=AGM
+ah=Ah aio airbagkompression airbags airbagset=airbagsæt airbrush airbrushar=airbrushes airbrushkit=airbrushsæt airfryer-ugn=airfryer-ovn airhockey
+airhockeybord airless airless-färgspruta=airless-malersprøjte airless-spruta=airless-sprøjte akacia=akacie akaciaträ=akacietræ akryl akrylfiber
+akrylfärger=akrylmaling akrylfönster=akrylvindue akrylglas akryllock=akryllåg akrylpanel akrylsidor=akrylsider akryltjocklek=akryltykkelse aktiv
+aktiveras=aktiveres aktivering aktivitetsdel aktivt akustiska=akustiske akvariefilter akvariestorlek=akvariestørrelse akvarium al
+al-zn-legering=Al-Zn-legering aldrig alkalifri alkaliska=alkaliske alkoholhalt=alkoholindhold alkoholhaltig=alkoholholdig alla=alle
+allmänt=almindeligt alloy allt-i-ett=alt-i-én almträ=elmetræ alternativ alternativet alternativt alu-zinkbelagd=alu-zinkbelagt aluminerat=aluminiseret
+aluminiserad=aluminiseret aluminium aluminiumarmar=aluminiumsarme aluminiumbas=aluminiumsfod aluminiumbord aluminiumfenor=aluminiumsfinner
+aluminiumfodral=aluminiumsetui aluminiumfolie aluminiumhandtag=aluminiumshåndtag aluminiumhuvud=aluminiumshoved aluminiumhylsor=aluminiumsmuffer
+aluminiumhölje=aluminiumskabinet aluminiumkablar=aluminiumskabler aluminiumkant=aluminiumskant aluminiumkompositpanel=aluminiumskompositplade
+aluminiumkopplingar=aluminiumskoblinger aluminiumkärna=aluminiumskerne aluminiumlager=aluminiumslag aluminiumlameller=aluminiumslameller
+aluminiumlegering=aluminiumslegering aluminiumlegeringsskenor=skinner_i_aluminiumslegering aluminiumlisten=aluminiumslisten
+aluminiumlistens=aluminiumslistens aluminiumnav=aluminiumsnav aluminiumoxid aluminiumplast aluminiumplatta=aluminiumsplade
+aluminiumplåt=aluminiumsplade aluminiumprofil aluminiumram=aluminiumsramme aluminiumrullar=aluminiumsruller aluminiumrör=aluminiumsrør
+aluminiumskal=aluminiumsskal aluminiumspegel=aluminiumsspejl aluminiumstång=aluminiumsstang aluminiumstänger=aluminiumsstænger
+aluminiumsvetstråd=svejsetråd_til_aluminium aluminiumtråd=aluminiumstråd aluminiumöljetter=aluminiumsøjer am amd amerikansk amerikanska=amerikanske
+amerikanskt=amerikansk ampere amplitud=amplitude analogt=analog ananasstruktur=ananasmønster anderson-kontakt=Anderson-stik andningsbar=åndbar
+andningsbart=åndbart andra=andre android=Android anemometer=vindmåler angiven=angivet angivna=angivne anka=and ankare=ankre ankarets=ankerets
+ankarplattans=ankerpladens ankarvikt=ankervægt ankhus=andehus ankor=ænder anliggningsyta=anlægsflade annat=andet anodiserad=anodiseret
+anodiserat=anodiseret anorganiskt=uorganisk anpassa=tilpasse anpassad=tilpasset anpassade=tilpassede ansiktsmaskfilter=filter_til_ansigtsmaske
+ansiktsstöd=ansigtsstøtte anslagskänslighet=anslagsfølsomhed anslagstavla=opslagstavle ansluten=tilsluttet anslutning=tilslutning
+anslutningar=tilslutninger anslutningsadapter=tilslutningsadapter anslutningsdelar=samledele anslutningsdosa=samledåse
+anslutningskabel=tilslutningskabel anslutningskablar=tilslutningskabler anslutningsmetod=tilslutning anslutningsskydd=stikbeskyttere
+anslutningsslang=tilslutningsslange anslutningsstorlek=tilslutningsstørrelse anslutningstyp=tilslutning ansluts=tilsluttes antal
+anti-hoppklotsar=afsporingsklodser anti-stick anti-tippsats=væltesikring antidimma-yta=dugfri_flade antihalkmatta=skridsikker_måtte antiimma=antidug
+antiimmafilm=dugfri_film antiimmafolie=antidugfolie antiimmamatta=antidugmåtte antiimman=dugfri_funktion antiimmans=den_dugfri_flades
+antiimmaplatta=antidugplade antiimmaplattan=den_dugfri_plade antiimmayta=antidugflade antiimmazon=antidugzone antik antikbrons=antik_bronze
+antikbronsyta=antik_bronze antikbrun antikgrön=antikgrøn antikollision antimistyta=dugfri_flade antistatiskt=antistatisk antitippband=væltesikring
+antitippklossar=klodser_mod_at_vælte antracit antracitgrå anvisning=vejledning anvisningen=vejledningen använda=brug användare=bruger
+användaren=brugeren användarens=brugerens användarlängd=brugerhøjde användarmanual=brugsanvisning användarvikt=brugervægt användas=bruges
+användbar=anvendelig användning=brug användningshöjd=brugshøjde användningsområde=anvendelse användningsområden=anvendelse
+användningstemperatur=anvendelsestemperatur användningstid=brugstid användningstyp=anvendelse används=bruges app appen appkontroll=app-styring
+applicering=påføring appstyrning=appstyring aprikos=abrikos ar arbetsavstånd=arbejdsafstand arbetsbelastning=arbejdsbelastning
+arbetsbelastningsgräns=arbejdsbelastningsgrænse arbetsbockar=arbejdsbukke arbetsbord=arbejdsbord arbetsbordet=arbejdsbordet
+arbetsbordets=arbejdsbordets arbetsbredd=arbejdsbredde arbetsbuller=driftsstøj arbetsbänk=arbejdsbord arbetsbänkens=arbejdsbordets
+arbetscykel=arbejdscyklus arbetsdiameter=arbejdsdiameter arbetsdjup=arbejdsdybde arbetsfrekvens=arbejdsfrekvens arbetshandskar=arbejdshandsker
+arbetshöjd=arbejdshøjde arbetskapacitet=arbejdskapacitet arbetslampa=arbejdslampe arbetslast=arbejdsbelastning arbetsljud=driftsstøj
+arbetslufttryck=arbejdstryk arbetsmiljö=arbejdsmiljø arbetsmoment=arbejdsmoment arbetsområde=arbejdsområde arbetspall=arbejdsskammel
+arbetsplattform=arbejdsplatform arbetsskiva=arbejdsplade arbetsskivan=arbejdspladen arbetsslag=arbejdsslag arbetsspänning=driftsspænding
+arbetsstation=arbejdsstation arbetsstol=arbejdsstol arbetsstorlek=arbejdsstørrelse arbetsström=arbejdsstrøm arbetsstycket=emnet
+arbetstemperatur=arbejdstemperatur arbetstid=driftstid arbetstryck=arbejdstryk arbetstyp=arbejdstype arbetsvarvtal=arbejdsomdrejninger
+arbetsvattentemperatur=vandtemperatur_i_drift arbetsvikt=arbejdsbelastning arbetsvindhastighet=vindhastighed_i_drift arbetsvinkel=arbejdsvinkel
+arbetsyta=arbejdsflade arbetsytan=arbejdsfladen arbetsytans=arbejdsfladens areca-palm=arecapalme arecapalm=arecapalme argb=ARGB
+argb-fläktar=ARGB-blæsere argon ark arkadspelbord=arkadebord arkiv arkivlåda=arkivskuffe arkivlådan=arkivskuffen arkivskåp=arkivskab arm armar=arme
+armarna=armene armatur armavstånd=armafstand armband=armbånd armbandshållare=armbåndsholder armbandslängd=armbåndets_længde
+armbandslängdsområde=længder_på_armbånd armbredd=armbredde armbågsdyna=albuepude armbågsstöd=albuestøtte armdel=armlæn armdiameter armégrön=armygrøn
+armens armerad=armeret armeringsstål armeringsstänger=armeringsjern armhyllor=armhylder armhävningar=armbøjninger armhävningsbräda=armbøjningsbræt
+armhävningshandtag=håndtag_til_armbøjninger armhävningsställ=armbøjningsgreb armhöjd=armhøjde armlängd=armlængde armlängder=armlængder
+armlös=uden_armlæn armnivåer=armniveauer armstöd=armlæn armstöden=armlænene armstödens=armlænenes armstödet=armlænet armstödets=armlænets
+armstödsdyna=armlænspude armstödshöjd=armlænshøjde armstödskuddar=armlænspuder armstödskudde=armlænspude armtränare=armtræner
+armutskjutning=armens_udskydning arrangemang=arrangementer artikel=vare artikelmått=mål artikelstorlek=størrelse artikelvikt=vægt artiklar=dele
+artikulerande=leddelt asfalt asfaltduk=tagpap asfaltpapp=tagpap asfaltpapptak=tagpaptag asfaltshingel=tagshingel asfaltstak=tagpaptag
+asfalttak=asfalttag asfaltväv=asfaltpap ask=æske askbehållare=askebeholder askbricka=askebakke askens=æskens askfat=askebakke askfatstruktur=struktur
+askgaller=askerist askkopp=askebakke asklåda=askeskuffe askskål=askeskål askspade=askeskovl askträ=asketræ astm=ASTM asynkronmotor at atc
+atomiseringshastighet=forstøvningshastighed att=at atv=ATV atx audi=Audi auto autofokus automatik automatisk automatiska=automatiske
+automatiskt=automatisk automatprogram=automatisk_program aux=AUX av=af av-kontroll=sluk-kontrol avancerad=mørk avancerade=avancerede avbitare=bidetang
+avbitartång=bidetang avbitartångens=bidetangens avdelare=delere avdelning=rum avdragarben=aftrækkerben avdragare=aftrækker
+avdragarkropp=aftrækkerens_hus avdragarplatta=aftrækkerplade avdragarsats=aftrækkersæt avdragskraft=aftrækskraft avdunstning=fordampning
+avfallsbehållare=affaldsbeholder avfallspåsar=affaldsposer avfallstank=affaldstank avfrostning=afrimning avfuktare=affugter avfuktning=affugtning
+avfyrningshastighet=skudhastighed avfyrningslägen=affyringsmåder avgasböj=udstødningsbøjning avgasportens=udstødningsportens avgasrör=udstødningsrør
+avgasrörets=udstødningsrørets avgasrörsklämma=udstødningsklemme avgasslang=udstødningsslange avgradningsverktyg=afgratningsværktøj avi=AVI
+avisolera=afisolere avisoleringshastighet=afisoleringshastighed avisoleringsmaskin=afisoleringsmaskine avjämning=udjævning
+avkänningsavstånd=registreringsafstand avlastningsbord=aflastningsbord avlastningstryck=aflastningstryk avlastningsventilen=aflastningsventilen
+avlastningsyta=frasætningsplads avlastningsytan=frasætningspladsen avlopp=afløb avloppsböj=afløbsbøjning avloppshål=afløbshul
+avloppshålets=afløbshullets avloppskamera=kloakkamera avloppskit=afløbssæt avloppsplugg=afløbsprop avloppsrensare=afløbsrenser
+avloppsrensmaskin=afløbsrenser avloppsrensningsmaskin=afløbsrenser avloppsrör=afløbsrør avloppsset=afløbssæt avloppsskruv=afløbsrenser
+avloppsslang=afløbsslange avloppstank=spildevandstank avloppsutlopp=afløb avloppsöppning=afløbshul avlånga=aflange avläsning=aflæsning
+avrinningsbräda=afløbsbakke avrinningshål=afløbshuller avrundade=afrundede avsedd=beregnet avsett=beregnet avskild=adskilt avsmalnande=tilspidsede
+avspänningslinor=barduner avspärrning=afspærring avspärrningsstolpar=afspærringsstolper avstånd=afstand avståndsinställningar=afstandsindstillinger
+avställningsyta=frasætningsplads avstämningsfrekvens=afstemningsfrekvens avstängd=slukket avstängning=lukning avstängningstimer=sluktimer
+avtagbar=aftagelig avtagbara=aftagelige avtagbart=aftageligt avtappningshål=aftapningshul avtappningsplugg=aftapningsprop avvikelse=afvigelse aw
+awg=AWG axel=aksel axeladaptrar=akseladaptere axelband=skulderstrop axelbredd=skulderbredde axeldiameter=akseldiameter axeldjup=akseldybde
+axelgänga=akselgevind axelhål=akselhul axelhöjd=skulderhøjde axelklämma=akselklemme axelkuddar=skulderpuder axellängd=aksellængde
+axelmaterial=akselmateriale axelrem=skulderrem axelremmar=skulderremme axelremmarnas=skulderremmenes axelskydd=akselbeskyttere
+axelstorlek=akselstørrelse axelstöd=skulderstøtte axeländen=akselenden axiella=aksiale axlar=aksler axlarna=skuldrene b b-nivåer=B-niveauer
+b-portar=B-porte b-stål=B-stål back backar=kasser backbredd=bakkebredde backmaterial=bakkernes_materiale backschuck=bakkepatron
+backspolning=returskylning backspolningsvarningar=advarsler_om_returskylning backstorlekar=bakkestørrelser backventil=kontraventil badets
+badgestorlek=badgestørrelse badkar=badekar badkaret=badekarret badkarets=badekarrets badkarsavlopp=badekarsafløb badkarsblandare=karbatteri
+badkarspip=kartud badmintonnät=badmintonnet badmintonnätets=badmintonnettets badmintonracketar=badmintonketsjere badrumshylla=badeværelsesreol
+badrumsskåp=badeværelsesskab badrumsspegel=badeværelsesspejl badtunnan=vildmarksbadet bagagematta=bagagerumsmåtte bagageutrymmet=bagagerummet
+bak=bagtil bakad=indbrændt bakaxel=bagaksel bakaxelmontering=montering_på_bagaksel bakbelyst=bagbelyst bakben=bagben bakbenets=bagbenets
+bakbroms=bagbremse bakdel=bagdel bakdörr=bagdør bakelit bakfilter=bagfilter bakform=bageform bakgaller=baggitter bakgrundens=baggrundens
+bakgrundsbelysning=baggrundslys bakgrundsbelyst=baggrundsbelyst bakgrundsbelysta=baggrundsbelyste bakgrundsdukens=baggrundens
+bakgrundsljus=baggrundslys bakgrundsstativ=baggrundsstativ bakhjul=baghjul bakhjulen=baghjulene bakhjulet=baghjulet baklucka=bagklap
+bakluckan=bagklappen bakmaterial=bagsidemateriale bakning=bagning bakom=bag bakpanel=bagpanel bakpanelens=bagpanelets bakpaneler=bagpaneler
+bakplatta=bagplade bakplattan=bagpladen bakplåt=bageplade bakplåtspapper=bagepapir bakre=bageste baksida=bagside baksidan=bagsiden bakskiva=bagplade
+bakslagsventil=kontraventil bakspinn=backspin bakstopp=bagstop bakstycke=bagstykke bakstycken=bagstykker bakstänkskydd=bagkant baksäte=bagsæde
+baksätesväska=bagsædetaske baksätet=bagsædet baksätets=bagsædets baktill=bagtil bakvägg=bagvæg bakyta=bagflade bakåt=bagud bakåtlutad=lænet_tilbage
+bakåtväxlar=bakgear balansarm=balancearm balansbjälke=balancebom balansboll=balancebold balansbom=balancebom balansbräda=balancebræt
+balanserad=afbalanceret balanseringsnoggrannhet=afbalanceringens_nøjagtighed balanshammare=balancehamre balansstång=balancestang
+balansvikt=balancevægt baldakin balk=bjælke balkar=bjælker balkarna=bjælkerne balkbredd=bjælkebredde balklängd=bjælkelængde balkong=altan
+balkongbord=altanbord balkonglådor=altankasser balkongräcke=altanrækværk ballistisk ballonghjul=ballonhjul ballongvisp=ballonpiskeris baluster
+balusterna=balustrene bambu=bambus bambublad=bambusblade bambuställning=bambusstativ bambuträd=bambustræ bambuväv=bambusfletning band=bånd
+bandbredd=båndbredde banderoll=banner banderoller=bannere banderollstorlek=bannerstørrelse bandet=båndet bandets=båndets bandförseglare=båndlukker
+bandförslutare=båndforsegler bandhastighet=båndhastighed bandlängd=båndlængde bandmaterial=båndmateriale bandningsmaskin=båndmaskine
+bandningsrulle=båndrulle bandningssats=omsnøringssæt bandrulle=båndrulle bandslipmaskin=båndsliber bandspännare=båndstrammer bandsåg=båndsav
+bandtejp=tape bandtjocklek=båndtykkelse bandtyp=båndtype bankettstol=banketstol bankettstolar=banketstole banmarkeringar=banemarkeringer
+banyanträd=banyantræ bar bara=kun barbord barbordsset=barbordssæt bardiskar=bardiske barlow-lins=Barlow-linse barn=børn barnbokhylla=børnereol
+barnbord=børnebord barnbänk=børnebænk barnfåtölj=børnelænestol barnhylla=børnereol barnkappskåp=børnegarderobeskab barnlås=børnelås
+barnsoffa=børnesofa barnstol=børnestol barnsäng=børneseng barpallar=barskamler barrgrenar=grangrene barriärnät=bagnet barrträ=nåletræ barstol
+barstolar=barstole bart=løst bas=base basdiameter=fodens_diameter base baseball baseboll=baseball basen=foden basens=fodens baser=fødder
+baserat=baseret baserna=fødderne basernas=føddernes basförstärkning=basforstærkning bashögtalare=bashøjttaler basketboll=basketball
+basketkorg=basketkurv basketställ=basketstander basketställning=basketstander basmaterial=fodens_materiale basmått=basens_mål basplatta=bundplade
+basplattan=bundpladen basplattans=bundpladens basplattor=bundplader basstorlek=fodens_størrelse basstöd=bundstøtte bastjocklek=bundens_tykkelse
+bastrumma=stortromme bastråd=bundtråd bastråddiameter=tråddiameter bastu=sauna bastuaggregat=saunaovn bastufilt=saunatæppe basturum=saunarum
+bastusten=saunasten bastustenar=saunasten bastyp=fodtype basvikt=fodens_vægt basvridning=fodens_drejning batikfärgad=batikfarvet batteri battericeller
+batteridrift batteridriftstid=batteritid batteridriven=batteridrevet batterier batterierna=batterierne batteriets batterifacket=batterirummet
+batterikabel batterikapacitet batteriklämma=batteriklemme batteriklämmor=batteriklemmer batterikrav batteriladdare=batterioplader
+batterilocksnyckel=nøgle_til_batteridæksel batterilåda=batteriboks batteripaket=batteripakke batteripoler batterireserv=batterireserve
+batteriskydd=batteribeskyttelse batterispänning=batterispænding batteristorlek=batteristørrelse batterisystem batteritid batterityp=batteritype
+batterityper bb bearbetningskapacitet=forarbejdningskapacitet beaufort beaufortskala beflockning=beflokning befästningsrep=fastgørelsesreb
+befästningsskruvar=skruer behandlingsbänk=behandlingsbriks behållare=beholder behållarens=beholderens behållarhöjd=beholderhøjde
+behållarkapacitet=beholderens_rumfang behållarmaterial=beholdermateriale behörig=autoriseret behöver=behøver behövs=er_nødvendigt beige belagd=belagt
+belagda=belagte belagt belasta=belast belastad=belastet belastbarhet=bæreevne belastning belastningen belastningseffekt belastningsfaktor
+belastningsförhållande=belastningsforhold belastningsgräns=belastningsgrænse belastningsgränsen=belastningsgrænsen belastningskapacitet=bæreevne
+belastningsklass=belastningsklasse belastningsklassen belysning belysningskontroll=lysstyring belysningsrör=lysrør belysta=oplyste
+beläggens=belægningernes beläggning=belægning ben bendiameter benen=benene benens=benenes benet benfrihet=benplads benförlängning=benforlængelse
+benhöjd=benhøjde benkjolar=benskørter benlängd=benlængde benmaterial=benmateriale benmodulens=bendelens benmått=benmål bennens=benenes
+benplats=benplads benpress benpresspedal=benprespedal benrullar=benruller bensin=benzin bensinblandning=benzinblanding bensinblå=petroleumsblå
+bensindriven=benzindrevet bensinmotor=benzinmotor bensinmotorer=benzinmotorer bensits=bensæde bensträckare=benstræk benstöd=benstøtte
+benstödets=benstøttens bentjocklek=bentykkelse benträningsmaskin=bentræner benutrymme=benplads benvit=knoglehvid beroende=afhængigt beröring=berøring
+beröringsfritt=berøringsfrit beröringssensor=berøringssensor beslag beslagset=beslagsæt beslagssats=beslagssæt bestickhållare=bestikholder
+bestickkorg=bestikkurv bestruket=bestrøget beständig=bestandig betesvikt=agnvægt betong=beton betongflottsats=betonglattesæt
+betonggjutning=betonstøbning betonglook=betonlook betonglättare=betonglitter betongskruvar=betonskruer betongvibrator=betonvibrator
+betongvägg=betonvæg betraktningsvinkel=betragtningsvinkel bevattningstid=vandingstid bf=BF bi bicepspulpet=bicepspult bicepsstång=bicepsstang
+biffar=bøffer biffpapper=burgerpapir bifma=BIFMA bifma-testad=BIFMA-testet big bikakemönster=bikagemønster bil bilar=biler bild=billede
+bildanvisning=billedvejledning bilden=billedet bilder=billeder bilderna=billederne bildformat=billedformat bildfrekvens=billedfrekvens
+bildförhållande=billedformat bildkvalitet=billedkvalitet bildlägen=billedtilstande bildmanual=billedvejledning bildpunkter=pixel
+bildrotation=billedrotation bildstorlek=billedstørrelse bildupplösning=billedopløsning bildyta=billedflade bilen bilens bilförstärkare=bilforstærker
+bilhjulsvagn=hjulplade_til_bil biljardbollar=billardkugler biljardbord=billardbord biljardkö=billardkø biljardköer=billardkøer
+bilkretsprovare=kredsløbstester_til_bil billyft=billift bilskärmar=bilskærme bilsäte=autostol biltak=biltag bimetall=bimetal bindare=strammer
+bindaren=strammeren bindningskapacitet=indbindingskapacitet binokulärt=binokulært bioetanol=bioætanol biostil=biografstil bitar=stykker bits
+bitsdiameter=bordiameter bitsens=bittens bitsfäste=bitsholder bitshållare=bitsholder bitsmaterial=bitmateriale bitstorlek=bitstørrelse bitumen
+bitumenpapp=tagpap bitumentak=bitumentag bitumenväv=tagpap bjälklagshängare=bjælkesko björk=birk björkfaner=birkefiner björkfanér=birkefiner
+björklaminat=birkelaminat björkplywood=birkekrydsfiner björkträ=birketræ björn=bjørn bk=BK blad=blade bladbredd=klingebredde bladbyte=klingeskift
+bladdiameter=klingediameter bladen=bladene bladens=bladenes bladet=klingen bladets bladform=klingeform bladgap=bladafstand
+bladhastighet=klingehastighed bladhållare=knivholder bladhårdhet=klingehårdhed bladhöjd=klingehøjde bladlängd=klingelængde
+bladmaterial=klingemateriale bladmått=klingemål bladmönster=bladmønster bladplattor=bladplader bladram=knivramme bladsats=klingesæt
+bladsetets=klingesættets bladsilhuett=bladsilhuet bladskydd=klingebeskyttelse bladstorlek=bladstørrelse bladstorlekar=klingestørrelser
+bladstål=klingestål bladtjocklek=klingetykkelse bladtryck=klingetryk bladtyp=klingetype bladtyper=klingetyper bladverk=løv bladvinkel bland=blandt
+blandad=blandet blandade=blandede blandare=armatur blandat=blandet blandgrå=meleret_grå blandning=blanding blandningsbehållare=blandebeholder
+blandningsblad=blandeblad blandningsförhållande=blandingsforhold blandningshastigheter=blandehastigheder blandningskanna=blandekande
+blandningsskål=røreskål blandningsventil=blandeventil blandväv=blandingsstof blank blanka=blanke blind blindhörn=hjørneskab blindknappar=blindknapper
+blinkande=blinkende blir=bliver blixtlås=lynlås block=blok blocken=blokkene blockens=blokkenes blocket=blokken blocknyckel=bloknøgle
+blocknycklar=bloknøgler blodprovsrör=blodprøverør blombasmaterial=blomsterbundens_materiale blomblad=blomsterblad blombollar=blomsterkugler
+blombuketter=blomsterbuketter blomdiameter=blomstens_diameter blomformade=blomsterformede blomfärg=blomsterfarve blomkransar=blomsterkranse
+blomlåda=blomsterkasse blomlådor=blomsterkasser blomma=blomst blommor=blomster blomrosa=blomsterrosa blomsterkransar=blomsterkranse blomsterkransens
+blomsterställ=blomsterstativ blomstång=blomsterstang blomställ=blomsterstativ blomtrappa=blomstertrappe blomtyp=blomstertype blu-ray
+bluetooth=Bluetooth bluetooth-anslutning=Bluetooth-forbindelse bluetooth-app=Bluetooth-app bluetooth-appens=Bluetooth-appens
+bluetooth-headset=Bluetooth-headset bluetooth-högtalare=Bluetooth-højttaler bluetooth-modul=Bluetooth-modul bluetooth-räckvidd=Bluetooth-rækkevidde
+bly bly-syra=bly-syre blybatteri blybatterier blyfri blyfritt=blyfrit blysyra=blysyre blå blåbär=blåbær blågrå blågrått=blågråt blågrön=blågrøn
+blåsa=blære blåsmaskin=blæser blåsmaskinens=blæserens blåsmunstycke=blæsedyse blåsrörets=blæserørets blått=blå bläck=blæk blästerpistol=blæsepistol
+blästringsmedia=blæsemiddel blöt=våd bms=BMS bo=rede bock=buk bockar=bukke bockare=bukker bockbredd=bukkebredde bockningsbredd=bukkebredde
+bockningsmaskin=bukkemaskine bockningsmatriser=bukkematricer bockningsvinkel=bukkevinkel bockvinkel=bukkevinkel bod=skur bodar=skure bodyboard
+bogserad=trukket bogserlina=slæbetov bogserpunkter=trækpunkter bogserrem=slæbestrop bohemisk=boheme bok=bøg bokdisplay=bogdisplay bokfack=bogrum
+bokfacken=bogrummene bokhylla=bogreol bokhyllan=reolen bokhyllans=reolens bokhyllor=reoler boklister=boglister bokningsfunktion=udskudt_start
+bokskåp=bogskab bokstavsstämplar=bogstavstempler bokstäver=bogstaver bokträ=bøgetræ bokvagn=bogvogn boll=bold bollar=bolde bollbana=kuglebane
+bollbanor=boldbaner bollen=bolden bollens=boldens bollfångare=boldfanger bollhastighet=boldhastighed bollkapacitet=boldkapacitet
+bollkastare=boldkaster bollleveranslägen=boldprogrammer bollpump=boldpumpe bollretur=boldretur bollsamlare=boldsamler bollstoppnät=boldnet
+bollvagn=boldvogn bom=arm bomhöjdsområde=bomhøjde bomläge=armposition bommar=bomme bomområde bomull=bomuld bomullscanvas=bomuldslærred
+bomullsfibrer=bomuldsfibre bomullsfyllning=bomuldsfyld bomullslinnetyg=bomuldshørstof bomullsrep=bomuldsreb bomullsrondell=bomuldsrondel
+bomullstjocklek=vattykkelse bomullstråd=bomuldstråd bomullstyg=bomuldsstof bomullsvadd=bomuldsvat boost bord borden=bordene bordet bordets
+bordsben=bordben bordsbenen=bordbenene bordsborste=bordbørste bordsbredd=bordbredde bordsdelar=borddele bordsdiameter=borddiameter bordsduk=dug
+bordsfotboll=bordfodbold bordsförlängning=bordforlænger bordshöjd=bordhøjde bordskant=bordkant bordsklämma=bordklemme bordslampa=bordlampe
+bordslampor=bordlamper bordslampornas=bordlampernes bordslutning=bordhældning bordslängd=bordlængde bordsmodell=bordmodel bordsmått=bordets_mål
+bordsskiva=bordplade bordsskivan=bordpladen bordsskivans=bordpladens bordsskivor=bordplader bordsskydd=bordbeskytter
+bordssmältugn=smelteovn_til_bordet bordsstaffli=bordstaffeli bordsstorlek=bordstørrelse bordssågar=bordsave bordstjocklek=bordtykkelse
+bordsunderlägg=spilledug bordsyta=bordflade bordsytans=bordpladens bordsytor=bordflader bordtennisbord borosilikatglas borr=bor
+borradapter=boreadapter borrande=boring borrar=bor borrdiameter=bordiameter borrdjup=boredybde borrdriven=boremaskinedrevet borrens=borets
+borrhammare=borehammer borrhastighet=borehastighed borrhuvud=borehoved borrkapacitet=borekapacitet borrkrona=borekrone borrkronor=borekroner
+borrlägen=boremåder borrmall=boreskabelon borrmaskin=boremaskine borrmaskiner=boremaskiner borrmaterial=borets_materiale borrmetod=boremetode
+borrmetoder=boremetoder borrmontering=boremontering borrning=boring borrskåp=borskab borrslipare=borsliber borrstativ=borestativ borrstopp=borestop
+borrstoppring=borestopring borrstoppringar=borestopringe borrstorlekar=borestørrelser borrstänger=borestænger borst=børste borstad=børstet
+borstar=børster borstat=børstet borstbredd=børstebredde borstdiameter=børstediameter borste=børste borstens=børstens borsthuvud=børstehoved
+borsthuvuden=børstehoveder borsthuvudets=børstehovedets borsthuvudmaterial=børstehovedets_materiale borstlängd=børstelængde borstlös=børsteløs
+borstmaterial=børstemateriale borstmotorns=børstemotorens borstmunstycke=børstedyse borstpelare=børstestolpe bortkoppling=frakobling
+bortsorterade=frasorterede borttaget=afmonteret borttagna=fjernet boskap=kvæg botten=bund bottenavstånd=afstand_til_gulvet bottenbricka=bundbakke
+bottenbrickor=bundbakker bottenduk=bunddug bottenfack=bundrum bottenhylla=bundhylde bottenhöjd=bundhøjde bottenkar=bundkar bottenlåda=bundbakke
+bottenlådan=bundskuffen bottenlös=uden_bund bottenmaterial=bundmateriale bottenmatta=bundmåtte bottenmonterad=bundmonteret
+bottenmontering=bundmontering bottenmått=bundmål bottennivå=bundniveau bottennät=bundnet bottenplan=nederste_hylde bottenplanet=nederste_hylde
+bottenplanets=nederste_hyldes bottenplatta=bundplade bottenplattan=bundpladen bottenplattans=bundpladens bottenram=bundramme
+bottentjocklek=bundtykkelse bottentråg=bundbakke bottentyp=bundtype bottentätning=bundtætning bottenutlopp=bundafløb bottenvärmespiral=bundvarmespiral
+bottenyta=bundflade bouclé bouclétyg=bouclé bow=bue bowlingklot=bowlingkugler bowlingväska=bowlingtaske box=kasse boxar=kasser
+boxhandskar=boksehandsker boxning=boksning boxningsbollar=boksebolde boxningsmaskin=boksemaskine boxningsstationen=boksestationen
+boxningsställ=boksestativ boxningssäck=boksesæk boxningssäcken=boksesækken boxstång=boksestang boxsäck=boksesæk boxsäckshållare=boksesækholder
+bpa-fri=BPA-fri bpa-fritt=BPA-frit bpm bradspik=dykkere brandbehandlad=brændt brandegenskap=brandegenskaber brandhämmande=brandhæmmende
+brandlock=slukkelåg brandstege=brandstige brandsäker=brandsikker brandsäkert=brandsikkert brantaste=stejleste brasskärm=kaminskærm
+brasverktyg=pejseværktøj bred breda=brede bredare=bredere bredd=bredde breddade=brede bredden breddjustering=breddejustering breddområde=breddeområde
+breddriktningen=bredderetningen bredvid=ved_siden_af brett=bredt brevinkast=brevsprække brevlåda=postkasse brew-fat=brew-fustage bricka=bakke
+brickan=bakken brickans=bakkens brickbord=bakkebord brickmaterial=bakkemateriale brickmått=bakkemål brickor=bakker brickornas=skivernes
+brickstorlek=bakkestørrelse brinntid=brændetid brittiska=britiske brodragaren=broaftrækkeren brodäckets=broens broms=bremse bromsar=bremser
+bromsrör=bremserør bromsskiva=bremseskive bromsvätskeslang=bremsevæskeslange brons=bronze bronsfärgad=bronzefarvet broschyrställ=brochureholder
+brotthållfasthet=brudstyrke brottlast=brudlast brottstyrka=brudstyrke brottvikt=brudbelastning bruk=brug bruksanvisning=brugsanvisning
+bruksanvisningen=brugsanvisningen brun bruna=brune brungrå brunn=brønd brunnar=brønde brunnens=brøndens brunnshölje=brøndrør brunnspump=brøndpumpe
+brunröd=brunrød brunt brus=støj bruttovikt=bruttovægt brygga=bro bryggavdragaren=broaftrækkeren bryggavdragarens=broaftrækkerens
+bryggbar=kan_brokobles bryggkapacitet=bryggekapacitet bryggstege=badebrostige bryggsystem=bryggesystem bryggtid=bryggetid bryggvolym=bryggemængde
+brytare=kontakt bryter=afbryder brytjärn=brækjern brytjärnets=brækjernets brytkapacitet=brydekapacitet brytstång=brækstang bräda=bræt brädan=brættet
+brädans=brættets bräddavlopp=overløb brädor=brædder brädornas=bræddernes bränd=brændt brännare=blus brännarvolym=brændervolumen brännvidd=brændvidde
+bränsle=brændsel bränslebehållare=brændstofbeholder bränslebehållarens=brændstofbeholderens bränsleblandning=brændstofblanding
+bränsleblandningsförhållande=blandingsforhold_for_brændstof bränsledunk=brændstofdunk bränslefilter=brændstoffilter
+bränsleförbrukning=brændstofforbrug bränslehållare=brændselsholder bränsleinsprutare=brændstofindsprøjter bränsleledning=brændstofledning
+bränsleledningar=brændstofledninger bränslemetod=brændstoftilførsel bränslemätare=brændstofmåler bränslen=brændstoffer bränslepump=brændstofpumpe
+bränsleslang=brændstofslange bränsleslangssats=sæt_med_brændstofslanger bränsletank=brændstoftank bränsletankens=brændstoftankens
+bränsletyp=brændstoftype bränsleöverföring=pumpning_af_brændstof bränsleöverföringspump=brændstofpumpe brödfack=brødrum brödkniv=brødkniv
+brödlåda=brødkasse brödrost=brødrister brödrosten=brødristeren brödrostens=brødristerens brödskiva=brødskive bröst=bryst bröstexpander=brystekspander
+bröstomfång=brystmål bsf-latex=BSF-latex bsp bspp=BSPP bspt=BSPT btu=BTU bubbeldiameter=boblens_diameter bubbelläge=bobletilstand bubbelpool=boblebad
+bubbelrörslampa=boblelampe bubbeltält=bobletelt bucklor=buler bucklorsats=sæt_til_buler bucklyftare=buletrækker bucklyftarens=buletrækkerens
+bukdyna=mavepude bukett=buket buketter buljongkastrull=bouillongryde bullar=boller buller=støj bullernivå=støjniveau bultar=bolte
+bultcirkel=boltcirkel bulthållfasthet=boltstyrke bultmonterad=boltet_på bultmönster=boltmønster bultsatser=boltesæt bultstorlek=boltstørrelse
+bultsvets=boltsvejser bultsvetsare=boltsvejser bultutdragarsats=boltudtrækkersæt bungee-rep=elastikreb bungee-snören=elastiksnore bungees=elastikker
+buntband=kabelbindere bur burdel burdelen buren=buret burens=burets burk=dåse burkar=dåser burkkapacitet=plads_til_dåser burkmaterial=dåsemateriale
+bushel bushels buskar=buske buske=busk bussningar=bøsninger bussningarnas=bøsningernes bussningsdrivare=bøsningsdorn butterfly butylgummi
+buxbom=buksbom buxbompaneler=buksbompaneler buxbomsklot=buksbomkugle buxbomspaneler=buksbompaneler bxdxh=BxDxH bygel=bøjle
+bygelmottagarens=bøjleholderens bygelns=bøjlens byggas=bygges bygghöjd=byggehøjde byggljusslinga=byggelyskæde byggs=bygges bypass bypassventil
+byrå=kommode byrån=kommoden byststorlek=bystestørrelse byta=skiftes bytas=skiftes byte=skift byxhållare=bukseholder byxstång=buksestang
+byxstången=buksestangen båda=begge både bågar=buer bågarna=buerne båge=bue bågen=buen bågformad=bueformet bågformade=bueformede bågformat=buet
+bågfärg=buefarve båglampa=buelampe båt=båd båtar=både båtbredd=bådbredde båtgolv=bådgulv båtpropeller=bådpropel båtstol=bådstol båtsäte=bådsæde
+båttrailerstyrningar=styr_til_bådtrailer bädd=seng bäddar=senge bäddavstånd=lejeafstand bädden=sengen bäddens=sengens bäddfåtölj=sovestol
+bäddhöjd=sengehøjde bäddläge=sengeposition bäddmadrass=sengemadras bäddmått=sengemål bäddsoffa=sovesofa bäddsoffan=sovesofaen bäddsoffor=sovesofaer
+bäddyta=liggeflade bälte=bælte bälten=bælter bältesfärg=bæltefarve bälteslängd=bæltelængde bältesmaterial=bæltemateriale bända=bryde_op
+bändningssäkra=opbrydningssikre bänk=bænk bänkar=bænke bänkbandsåg=båndsav_til_bord bänkborrpress=søjleboremaskine bänkcentrifug=bordcentrifuge
+bänkdyna=bænkhynde bänken=bænken bänkens=bænkens bänkfritös=frituregryde bänkhyvel=bordhøvl bänkhöjd=bænkhøjde bänkmodell=bordmodel
+bänkmonterad=bænkmonteret bänkpizzaugn=pizzaovn_til_bordet bänkpolermaskin=bordpolermaskine bänkskiva=bordplade bänkskivan=bordpladen
+bänkskivans=bordpladens bänkskivemontering=montering_i_bordplade bänkskruvstycke=skruestik bänkskruvstäd=skruestik bänkslip=bænksliber
+bänkslipmaskin=bænksliber bänkslipmaskiner=bænkslibere bänksvarv=drejebænk bänkugn=miniovn bär=bærer bärande=bærende bärare=holder bärbar=bærbar
+bärbara=bærbare bärbart=bærbart bärförmåga=bæreevne bärgningsrem=bjærgningsstrop bärhandtag=bærehåndtag bärhål=bærehuller bärighet=bæreevne
+bärkapacitet=bæreevne bärklasar=bærklaser bärkoffert=bærekuffert bärkraft=bæreevne bärlådan=bærekassen bärnsten=ravfarvet bärramen=bærerammen
+bärrem=bærerem bärröd=bærrød bärsystem=bæresystem bärsätt=bæremåde bärväska=bæretaske bärväskans=bæretaskens bärväskor=bæretasker bärväv=bagside
+bättring=pletreparation böcker=bøger böj=bøjning böja=bøje böjar=bøjninger böjbar=bøjelig böjbara=bøjelige böjbredd=bukkebredde böjd=buet böjda=buede
+böjfjädrar=bøjefjedre böjningsområde=bukkeområde böjningsriktning=bukkeretning böjningsvinkel=bukkevinkel böjriktning=bukkeretning böjt=bukket
+böjtjocklek=bukketykkelse böjträ=bøjet_træ böjvinkel=bukkevinkel bör=bør bördel=krave bördlingsverktyg=kravepresser c c-dur=C-dur c-klämma=C-klemme
+c-klämmans=C-klemmens c-klämmor=C-klemmer c-port=C-port c-storlek=C-størrelse c-typ=C-type ca=ca. cage cajon campingbord campingkök=campingkøkken
+campingköksbord=campingkøkkenbord campingstol campingtoalett=campingtoilet campingvask canvas capo carbon carport cat=CAT cbn=CBN cc cd
+cd-skivor=cd'er cd-torn=cd-tårn ce=CE ce-emc=CE-EMC ce-lvd=CE-LVD ce-märkt=CE-mærket cederklot=cederkugle cederträ=cedertræ cee=CEE cell=celle celler
+cellerna=cellerne cellstorlek=cellestørrelse celltyp=celletype celsius cement cementfylld=cementfyldt cementfyllning=cementfyld cementgrå
+cementjord=cement centersystem centimeter centrallås centreringskoner=centreringskegler centrifugalfläkt=centrifugalblæser centrifugrör=centrifugerør
+centrum centrumavstånd=centerafstand centrumhål=hul_i_midten centrumhålets=centerhullets centrumhålsdiameter=centerhullets_diameter
+centrumhöjd=centerhøjde centrumpunkter=centerpunkter centrumspetsar=centrerspidser cermet certifierad=certificeret certifiering=certificering
+certifieringar=certificeringer cfm cga=CGA chafing chassi=stel chassin=chassiser checkfack=checkrum chefsstol=chefstol chenille
+chenilleliknande=chenillelook chenillelook chenillesoffan=chenillesofaen chenilletyg=chenille chevrolet=Chevrolet chiliröd=chilirød chiminea china
+chinsstång=pull_up_stang chinsstången=pull_up_stangen choklad=chokolade chokladfontän=chokoladefontæne chromebook=Chromebook chuck=patron
+chuckdiameter=patrondiameter chuckens=patronens chuckkäftar=patronbakker chuckstorlek=patronstørrelse chucktyp=patrontype cigarettuttag=cigaretstik
+cigarettuttaget=cigaretstikket cigarettändare=cigarettænder cigarettändarkabel=kabel_til_cigarettænder cigarettändarkontakt=stik_til_cigarettænder
+cigarettändarsladd=ledning_til_cigarettænder cigarettändaruttag=cigarettænderstik cirka=ca. cirkelpapper=rundt_papir cirkelskärare=cirkelskærer
+cirkelsågblad=rundsavsklinge cirkelsågbladsslipare=sliber_til_rundsavsklinger cirklar=cirkler cirkulationspump=cirkulationspumpe cirkulära=runde
+cirkusskratt=cirkuslatter cis climber clips close clown=klovn cm cmhg=cmHg co=CO co-larm=CO-alarm cognac cold com=COM containerlyft=containerløfter
+cop=COP cord=jernbanefløjl cornhole-set=cornhole-sæt cortenstål coupéer cpc=CPC cpe-gummi=CPE-gummi cpsia=CPSIA cpu-vätskekylare=CPU-vandkøler
+cpvc=CPVC cr=Cr cr-legerat=Cr-legeret cr-mo=Cr-Mo cr-mo-legerat=Cr-Mo-legeret cr-mo-stål=Cr-Mo-stål cr-stål=Cr-stål cr-v=Cr-V
+cr-v-legerat=Cr-V-legeret cr-v-stål=Cr-V-stål crash creme cremevit=cremehvid cremevita=cremehvide crepejärn=crepejern cri=CRI crmnti=CrMnTi crmo=CrMo
+crossmotorcykel crsi=CrSi crunch crv=CRV cu=Cu curlplatta=curlpude curlstång=curlstang cut cw cwm cyan cykel cykelhjul
+cykelhjuldiameter=cykelhjulets_diameter cykelhjulstorlek=cykelhjulsstørrelse cykelhållare=cykelholder cykelkoppel=cykelline cykelkorg=cykelkurv
+cykelkärra=cykeltrailer cykelns=cyklens cykelreparationsställ=arbejdsstander_til_cykel cykelställ=cykelstativ cykelstöd=støttefod cykeltyp=cykeltype
+cykelvagn=cykelvogn cykelväska=cykeltaske cyklar=cykler cykler cyklondammuppsamlare=cyklonstøvsamler cylinder cylinderdiameter
+cylinderfoder=cylinderforing cylinderkompressionstestare=kompressionstester_til_cylindre cylinderlås cylindermaterial=cylindermateriale
+cylindern=cylinderen cylinderns=cylinderens cylindervolym=cylindervolumen cylindrar=cylindre cylindrisk cypress=cypres cypresser d d-dur=D-dur
+d-format=D-formet d-grå=D-grå d-handtag=D-håndtag d-knådning=D-æltning d-massage=D-massage d-massagestol=D-massagestol d-mekanik=D-mekanik
+d-metallmekanism=D-metalmekanisme d-moll=d-mol d-nylon=D-nylon d-polyester=D-polyester d-ring=D-ring d-ringar=D-ringe d-ringarnas=D-ringenes
+d-ringens=D-ringens d-ringsschacklar=D-ringssjækler d-schackel=D-sjækkel d-schacklar=D-sjækler d-skrivare=D-printer d-skum=D-skum d-stift=D-stift
+d-tyg=D-stof dag=døgn dagar=dage dagen daglig dahlia damm=dam dammar=damme dammbehållare=støvbeholder dammbehållarens=støvbeholderens dammblå=støvblå
+dammduk=støvklud dammhuv=støvhætte dammhölje=støvovertræk dammluftare=damlufter dammport=støvudtag dammportar=støvudtag dammpåsens=støvposens
+dammrosa=støvet_rosa dammskydd=støvbeskyttelse dammskyddets=støvskærmens dammslang=støvslange dammslangar=støvslanger dammsugare=støvsuger
+dammtät=støvtæt dammuppsamlare=støvopsamler dammuppsamling=støvopsamling dammuppsamlingsadapter=adapter_til_støvopsamling
+dammuppsamlingssystem=støvopsamling dammutsug=støvudsugning dammutsugsport=støvudsugningsport dammuttag=støvudtag dartpilar=dartpile
+darttavla=dartskive data datahållning=datahold datakabel datakablar=datakabler datalagring dator=computer datorbord=computerbord datorer=computere
+datorn=computeren datorställ=computerstativ db=dB dba=dBA dc=DC dc-adapter=DC-adapter dc-ingångsspänning=DC-indgangsspænding
+dc-mikropump=DC-mikropumpe dc-puls=DC-puls dc-sladd=DC-ledning dc-utgång=DC-udgang dd de dealerknapp=dealerknap deg=dej degblandare=dejrører
+degdelare=dejdeler degkrok=dejkrog degu dekal=mærkat dekaler=klistermærker dekor dekoration dekorationen dekorationer dekorationskuddar=pyntepuder
+dekorationsmunstycken=pyntetyller dekorativ dekorativa=dekorative dekorativt dekorsten=pyntesten dekorstenar=pyntesten del delad=delt delade=delte
+delar=dele delarna=delene delars=dels delat=delt delbart=kan_deles delen=del deliciosa delning=deling delset=dels_sæt delsumma=delsum deltyp=deltype
+delvis=delvist demolåtar=demosange demonterbar=kan_skilles_ad demonteringsverktyg=afmonteringsværktøj demonteringsverktygets=afmonteringsværktøjets
+den denier densitet deodorantfack=rum_til_deodorant deplacement=fortrængning design designtryck=designtryk dessutom=desuden det detaljer
+detekteringsavstånd=detekteringsafstand detekteringsdjup=søgedybde detekteringslängd=detekteringslængde detektionsdjup=søgedybde
+detektionstyp=detektionstype detektionstyper detektor diagonal diagonala=diagonale diagonalstag=diagonalstiver diagonalstorlek=diagonal
+diagonaltång=skævbider diamant diamantborrar=diamantbor diamantkornständer=diamantkorntænder diamantkrona=diamantkrone diamantkärnborr=diamantkernebor
+diamantkärnborrmaskin=diamantkernebor diamantmönster=diamantmønster diamantplåt=dørkplade diamantplåtsmönster=dørkmønster
+diamantslipskiva=diamantslibeskive diamantslipskivor=diamantslibeskiver diamantsågblad=diamantsavklinge diameter diametern=diameteren
+diametrar=diametre dieffenbachia diesel dieselbilar=dieselbiler dieselluftvärmare=dieselvarmer dieselmotorer dieselvärmare=dieselvarmer
+diffusionsnivåer=diffusionstrin digital digitalpiano=digitalklaver digitalt=digital dimbar=dæmpbar dimbart=dæmpbart dimensioner=mål dimning=dæmpning
+diod=diode dioder diodlaser=diodelaser dioptrijustering dip dipshandtag=dipshåndtag dipsställning=dipsstativ dipsstänger=dipsstænger dipstation
+dipställning=dipstativ direkt=direkte direktdrift=direkte_træk direktkylning=direkte_køling dish disk=bardisk diskant disken diskho=køkkenvask
+diskkorg=opvaskekurv diskmaskin=opvaskemaskine disktemperatur=opvasketemperatur disktrasor=karklude diskutrymme=opvaskerum dispenser
+dispensrar=dispensere display displayen=displayet displayenheter=displayenheder displayområde displaypanel displayram=displayramme distans=distance
+distansringar=afstandsringe distorsion=forvrængning distorsionsgrad=forvrængning djungelmönster=junglemønster djup=dybde djupa=dybe
+djupbrunnspump=dybbrøndspumpe djupgrå=dybgrå djupgående=dybdegående djuphavblå=dybhavsblå djupjustering=dybdejustering djupkontroll=dybdestyring
+djupnivåer=dybdeniveauer djupt=dybt djur=dyr djuret=dyret djurets=dyrets djurlucka=dyrelåge djurtrappa=dyretrappe djurvikt=dyrevægt dm dmpl dn=DN
+docka=dukke dockan=dukken doftbehållare=duftbeholder doftblock=duftblok doftblockshållare=holder_til_duftblokke doftluftsmaskin=duftmaskine
+doftmaskin=duftmaskine doftpåsar=duftposer dokument=dokumenter dokumentpåse=dokumentpose dold=skjult dolda=skjulte dolly dolt=skjult domkraft=donkraft
+domkraftens=donkraftens doppad=dyppet dorn dornar=dorne dosan=dåsen doseringsintervall=doseringsområde doseringsmängd=doseringsmængde
+doseringsnoggrannhet=doseringsnøjagtighed dotp=DOTP dp dpc=DPC dpdt dpi dra=træk drag=træk dragband=trækbånd dragbultar=trækbolte dragen=trukket
+draget=trækket dragflikar=trækflige dragfot=trækfod dragfäste=trækbeslag draghandtag=trækhåndtag draghuvud=trækhoved draghuvuden=trækhoveder
+draghållfasthet=trækstyrke dragkapacitet=trækkapacitet dragkedja=lynlås dragkedjor=lynlåse dragkraft=trækkraft dragkrok=trækkrog
+dragkrokfäste=trækkrogsbeslag dragkroksfäste=beslag_til_anhængertræk dragkroksstorlek=trækkrogsstørrelse dragkroksteg=trin_til_anhængertræk
+dragkula=trækkugle dragluftare=plænelufter dragplattor=trækplader dragrem=trækrem dragremmar=trækstropper dragrep=barduner dragring=trækring
+dragsko=snøre dragskruv=trækskrue dragsnöre=snøre dragsnören=snore dragstag=trækstænger dragstift=trækstift dragsträcka=træklængde dragstång=trækstang
+dragstångens=trækstangens dragvagn=trækvogn dragögla=trækøje draperier draperiernas=draperiernes dras=trækkes drejskiva=drejeskive drev=tandhjul
+drickas=drikkes dricksblåsans=drikkeblærens dricksportar=drikkeåbninger dricksvatten=drikkevand drift driftcykel=driftscyklus
+driftfrekvens=driftsfrekvens driftläge=driftstilstand driftlägen=driftsmåder driftområde=driftsområde driftsbuller=støj_under_drift driftsfrekvens
+driftsförbrukning=forbrug_i_drift driftshöjd=driftshøjde driftsljud=driftsstøj driftsmiljö=driftsmiljø driftsområde driftspänning=driftsspænding
+driftsspänning=driftsspænding driftstemperatur driftstemperaturområde=driftstemperatur driftstid driftstryck=driftstryk driftström=driftsstrøm
+driftsätt=drift drifttemperatur=driftstemperatur drifttid=driftstid drifttryck=driftstryk drifttyp=driftstype drivbänk=drivbænk drivdonets=aktuatorens
+drivförhållande=udveksling drivhjul drivhuvudstorlek=drevhovedets_størrelse drivlänkar=drivled drivmekanism=drivmekanisme drivmotor drivning=drev
+drivs=drives drivstorlek=firkant droppbricka=drypbakke droppfack=drypbakke droppskål=drypskål drottninggaller=dronninggitter druva=drue dryck=drik
+drycker=drikkevarer dryckesdispenser=drikkedispenser dryckeshållare=drikkeholder drygt=godt dränering=dræning dräneringsgaller=drængitter
+dräneringshål=drænhuller dräneringskapacitet=drænkapacitet dräneringskit=drænsæt dräneringsledning=drænledning dräneringsmatta=drænmåtte
+dräneringsmattor=drænmåtter dräneringsplattor=drænplader dräneringsportar=afløb dräneringsrör=afløbsrør dräneringsskydd=afløbsdæksel
+dräneringsventil=aftapningsventil dräneringsöppning=drænåbning dräneringsöppningar=drænåbninger dränkbar=dykbar du dubbavstånd=pigafstand
+dubbdocka=pinoldok dubbdockskona=pinoldokkens_konus dubbel=dobbelt dubbelbelagd=dobbeltbelagt dubbelboll=dobbeltbold dubbelcylinder=dobbeltcylinder
+dubbelcylindrig=dobbeltcylindret dubbeldäckare=dobbeltdækker dubbeldörr=dobbeltdør dubbeldörrar=dobbeltdøre dubbelflätad=dobbeltflettet
+dubbelglas=dobbeltglas dubbelhammare=dobbelthammer dubbelhjul=dobbelthjul dubbelhäftande=dobbeltklæbende dubbelhänt=til_begge_hænder
+dubbelkolv=dobbelt_stempel dubbelkontroll=dobbelt_styring dubbelkrok=dobbeltkrog dubbelkrokar=dobbeltkroge dubbelkärnig=dobbeltkernet
+dubbellagrad=dobbeltlejret dubbelledarkabel=kabel_med_to_ledere dubbellins=dobbelt_linse dubbelmembranpump=dobbeltmembranpumpe
+dubbelparasoll=dobbeltparasol dubbelriktad=tovejs dubbelriktade=tovejs dubbelrutat=med_dobbelt_glas dubbelsax=dobbeltsaks dubbelsidig=dobbeltsidet
+dubbelsidiga=dobbeltsidede dubbelsidigt=dobbeltsidet dubbelskikt=dobbeltlag dubbelskiktad=dobbeltlaget dubbelskiktat=dobbeltlaget
+dubbelskiktsfiltrering=tolagsfiltrering dubbelsoffa=dobbeltsofa dubbelsoffan=dobbeltsofaen dubbelsoffor=dobbeltsofaer dubbelspår=dobbeltspor
+dubbelstol=dobbeltstol dubbelsydda=dobbeltsyede dubbelsäng=dobbeltseng dubbelt=dobbelt dubbeltak=dobbelt_tag dubbelventil=dobbeltventil
+dubbelverkande=dobbeltvirkende dubbelvikdörr=dobbelt_foldedør dubbelväggig=dobbeltvægget dubbelväggigt=dobbeltvægget dubbla=dobbelte duck=and duk=dug
+dukar=duge duken=dugen dukens=dugens dukhylla=lærredshylde dukhållare=dugholder dukhöjd=lærredshøjde duklist=dugliste dukmaterial=dugens_materiale
+dukmått=dugens_mål dukning=borddækning dukstorlek=dugstørrelse duktak=dugtag duktjocklek=dugtykkelse dukvinkel=lærredsvinkel dunk dunkar=dunke duplex
+dusch=bruser duscharmens=brusearmens duschflöde=bruserflow duschhuvud=bruserhoved duschhuvudets=bruserhovedets duschhöjd=bruserens_højde
+duschkantens=brusekantens duschkarets=brusekarrets duschlägen=bruserindstillinger duschmunstycke=brusedyse duschmunstyckets=brusehovedets
+duschnisch=bruseniche duschpanel=brusepanel duschpelarens=brusestangens duschset=brusesæt duschsits=brusesæde duschslangens=bruseslangens
+duvpurpur=støvet_lilla dvd dvd-skivor=dvd'er dvr dx dygn=døgn dykpistol=dykkerpistol dymlingar=dyvler dyna=hynde dynamisk dynamiska=dynamiske
+dynamiskt=dynamisk dynan=hynden dynans=hyndens dynbox=hyndeboks dynor=hynder dynornas=hyndernes dynstjocklek=hyndetykkelse dyntjocklek=hyndetykkelse
+dynöverdrag=hyndebetræk dysans=dysens dyson=Dyson däck=dæk däckavstånd=dækafstand däckbredd=dækbredde däckdiameter=dækdiameter däckens=dækkenes
+däckets=dækkets däckförvaringskapacitet=plads_til_dæk däckjärn=dækjern däckkantbrytare=dækløsner däckmaterial=dækmateriale däckmodell=dækmodel
+däckplattor=terrassefliser däckpump=dækpumpe däckskydd=dækbeskyttelse däckstorlek=dækstørrelse dämpad=dæmpet dämpade=dæmpede dämpande=dæmpende
+dämpning=dæmpning därefter=derefter dörr=dør dörrar=døre dörrarna=dørene dörrblad=dørplade dörrbladet=dørpladen dörrbladsbredd=dørpladens_bredde
+dörrbredd=dørbredde dörren=døren dörrens=dørens dörrfack=lågerum dörrgap=dørspalte dörrhylla=dørhylde dörrhyllans=lågehyldens dörrhyllor=dørhylder
+dörrhyllorna=lågehylderne dörrhöjd=dørhøjde dörrkarm=dørkarm dörrkarmar=dørkarme dörrkarmens=dørkarmens dörrkarmsmaterial=dørkarmens_materiale
+dörrkarmsrör=karmrør dörrkrokar=dørkroge dörrlås=dørlås dörrmarkis=dørmarkise dörrmaterial=lågemateriale dörrmått=dørens_mål dörrpanel=dørpanel
+dörrpanelens=dørpanelets dörrpaneler=dørpaneler dörrplatta=dørplade dörrplattans=dørpladens dörrregel=dørslå dörrregeln=dørslåen dörrsensor=dørsensor
+dörrsensorer=dørsensorer dörrstopp=dørstop dörrstorlek=dørstørrelse dörrtjocklek=dørtykkelse dörrtyp=dørtype dörrvikt=dørvægt dörröppning=døråbning
+dörröppningar=døråbninger dörröppningens=døråbningens dörröppningsvinkel=døråbningsvinkel e-belagd=elektrobelagt e-beläggning=elektrobelægning
+easy-clean-beläggning=easy-clean-belægning ec ec-motor=EC-motor ec-område=EC-område ecm-permanentmagnet=ECM-permanentmagnet eco=ECO
+eco-läge=ECO-tilstand eei efb effekt effektfaktor effektiv effektivitet effektlägen=effekttrin effektnivåer=effekttrin effektområde
+effektspänning=effektspænding efter egen egenskaper=egenskaber egenvikt=egenvægt eget egna=egne ej=ikke ek=eg ekdekor=egedekor ekerfälg=egerfælg
+ekfärg=egefarve ekfärgad=egefarvet ekfärgade=egefarvede ekfärgat=egefarve ekimitation=eg-look eklook=eg-look ekmönster=egemønster ekoptik=eg-look
+ekplanka=egeplanke ekrar=eger ekskiva=egeplade ekton=egefarve ekådring=egetræsårer el elanslutning=strømtilslutning elastan elastisk
+elastiska=elastiske elastiskt=elastisk elbilsladdare=elbilsoplader eldad=fyret eldata=el eldbehållarens=ildbeholderens eldbäcken=bålfadet
+eldgaffel=ildrager eldglas=ildfast_glas eldgropsskärm=bålskærm eldkorg=bålkurv eldpokerns=ildragerens eldriven=eldrevet eldrivet=eldrevet
+eldrum=ildrum eldskydd=brandsikring eldskål=ildskål eldstad=bålsted eldstadens=brændkammerets eldstadsfönster=ildstedets_vindue eldstadsring=bålring
+eldstadsverktyg=pejsesæt eldtång=ildtang elefanter elektriker elektrisk elektriska=elektriske elektriskt=elektrisk elektrod=elektrode
+elektrodarmar=elektrodearme elektrodhållare=elektrodeholder elektrodprob=elektrodeføler elektrofores=elektroforese
+elektroforesbehandling=elektroforesebehandling elektroforetisk elektrolytisk elektronisk elektropläterad=galvaniseret elektrostatisk element
+elementen=elementerne elementstorlek=elementstørrelse elfenben elhölje=elkabinet elkabel elkabelns=elkablets elkamin=elpejs elkapsling=eltavle
+elkontakt=elstik eller elmotor elmotorer elnät=elnet elsladd=elledning elsladdens=elledningens elstationens eluttag=stikkontakt eluttagsblock=stikdåse
+elva=elleve elverktyg=elværktøj emalj=emalje emaljbelagd=emaljeret emaljbelagda=emaljerede emaljerad=emaljeret emaljerade=emaljerede emballage emc=EMC
+emellan=imellem emissionsklass=emissionsklasse emissivitet emot=imod en ena=ene enbart=kun encylinder=encylindret endast=kun endoskop endoskopkamera
+energi energieffektivitetsindex=energieffektivitetsindeks energiförbrukning=energiforbrug energiklass=energiklasse energikrav
+energinivåer=energiniveauer energisparande=strømbesparende enfas=enfaset enfärgad=ensfarvet engelska=engelsk engångsspritspåsar=engangssprøjteposer
+enhands=enhånds enhandsklämma=enhåndstvinge enhet=enhed enheten=enheden enheter=enheder enhetskonvertering=skift_af_måleenhed
+enhetsomvandling=skift_af_måleenhed enhetsvikt=vægt_pr._stk. enhörning=enhjørning enhörningar=enhjørninger enkel enkelcylinder=enkelt_cylinder
+enkeldörr=enkeltdør enkelfilmstjocklek=tykkelse_på_enkelt_film enkelkanal=enkelt_kanal enkelkolv=enkelt_stempel enkelkolvspump=enkeltstempelpumpe
+enkelkärnig=enkeltkernet enkelmotor=én_motor enkelpall=enkeltpalle enkelpump=enkeltpumpe enkelrosdiameter=diameter_pr._rose enkelsidig=enkeltsidet
+enkelsits=enkeltsæde enkelskena=enkelt_skinne enkelskiktsfiltrering=enkeltlagsfiltrering enkelspår=enkeltspor enkelspårig=enkeltspor enkelt
+enkeltrådig=enkelttrådet enkelverkande=enkeltvirkende enkla=enkle enklare=enklere enkärnig=enkeltkernet enligt=ifølge ensam=alene enskild=enkelt
+enskilda=enkelte enskilt=enkelt enstaka=enkelt enstegs=ettrins entrédörr=indgangsdør entrétak=halvtag epdm=EPDM epe epe-skum epoxi=epoxy
+epoxi-polyesterpulverlackering=epoxy-polyester-pulverlakering epoxibehandlad=epoxybehandlet epoxibelagt=epoxybelagt epoxibeläggning=epoxybelægning
+epoxiharts=epoxyharpiks epoxy eps=EPS eps-komposit=EPS-komposit er erp=ErP ersätter=erstatter ersättningsblad=reserveklinger
+ersättningsfolie=erstatningsfolie espresso espressomaskin=espressomaskine etanol=ætanol etanolbrasa=biopejs eterisk=æterisk etfe-film=ETFE-film
+etikett=etiket etikettbredd=etiketbredde etiketten=mærkaten etiketter etiketteringsmaskin=etiketteringsmaskine etikettfäste=etiketbeslag
+etikettklistermärken=etiketter etikettlängd=etiketlængde etikettmaterial=mærkatmateriale etikettpapper=etiketpapir etikettpapperstyp=etiketpapir
+etikettrullens=etiketrullens etikettshållare=etiketholder etikettskrivare=etiketprinter etikettstorlek=etiketstørrelse etiketttyper=etikettyper
+etikettöppning=etiketåbning etl etpu etpu-bollar=ETPU-bolde etsad=ætset ett=et eu eu-kontakt=EU-stik eu-standard=EU-standard eu-stickkontakt=EU-stik
+eu-stickpropp=EU-stik eu-typ=EU-type eu-uttag=EU-stikkontakt eukalyptus eukalyptuskransar=eukalyptuskranse eukalyptusplatta=eukalyptusplade
+eukalyptusplywood=eukalyptuskrydsfiner eukalyptusträ=eukalyptustræ eur=EUR euro euromynt=euromønter europeisk=europæisk europeiska=europæiske
+europlugg=eurostik eva eva-däck=EVA-dæk eva-foder=EVA-for eva-inlägg=EVA-indlæg eva-matta=eva-måtte eva-mattor=eva-måtter eva-remsa=EVA-strimmel
+eva-skum=EVA-skum eva-tass evinrude=Evinrude excentricitet excentriskt=excentrisk exempel=eksempel exklusive=eksklusive expander=ekspander
+expanderband=ekspanderbånd expanderbar=udvidelig expanderbultar=ekspansionsbolte expanderdubbar=ekspansionsdyvler expanderpluggar=ekspansionsplugs
+expanderskruv=ekspansionsbolt expanderskruvar=ekspansionsbolte expanderverktygssats=ekspandersæt expansionsankare=ekspansionsankre
+expansionsbultar=ekspansionsbolte expansionshuvuden=ekspanderhoveder expansionsklämmar=ekspansionsklemmer expansionslager=ekspansionslag
+expansionsplatser=udvidelsespladser expansionsplugg=ekspansionsdyvel expansionsrör=ekspansionsrør expansionsskikt=ekspansionslag
+expansionsskruvar=ekspansionsskruer exponerad=synlig extern=ekstern externa=eksterne externt=eksternt extra=ekstra extrafunktion=ekstra_funktion
+ez-curlstång=EZ-curlstang f-klämma=skruetvinge f-klämmor=skruetvinger fabriksmikronbetyg=fabrikkens_mikrontal fack=rum fackbredd=rumbredde
+facken=rummene fackens=rummenes facket=rummet fackets=rummets fackhöjd=rumhøjde fackhöjder=rumhøjder fackman=fagmand fackmannamässig=faglig
+fackmått=rummål fackstorlek=rumstørrelse fackstorlekar=rumstørrelser fad fahrenheit fallmotstånd=faldsikker fallskydd=faldsikring falltest=faldtest
+falsar=false falsvals=falsevalse fanerad=fineret farthinder=fartbump fas=fase fasad=facade fasade=skrå faser fasetterad=facetteret fast fasta=faste
+fastsatt=fastgjort fastsättning=fastgørelse fat=fad fatkapacitet=tøndens_rumfang fatkoppling=tøndekobling fatstorlek=tøndestørrelse fattning=fatning
+fattningar=fatninger fattningen=fatningen fatvagn=tøndevogn fcc felaktiga=forkerte fem femarmad=femarmet femarmat=femarmet femstjärnig=femstjernet
+femton=femten fena=finne fenderstorlek=fenderstørrelse fenolplast festool=Festool fett=fedt fettpatronens=fedtpatronens fettpatroner=fedtpatroner
+fettrör=fedtrør fettrörsmaterial=fedtrørets_materiale fettskål=fedtskål fettspruta=fedtsprøjte fiber fiberduk=fiberdug fiberfyllning=fiberfyld
+fiberglasstänger=glasfiberstænger fiberhållare=fiberholder fiberoptik fiberskiva=fiberplade fiberskum fibertyg=fiberstof fibertyp=fibertype
+fibertäthet=fibertæthed fibrer=fibre ficka=lomme fickan=lommen fickfjädrad=med_pocketfjedre fickfjädrar=pocketfjedre fickhålsjiggsats=lommehulsjigsæt
+ficklampa=lommelygte fickor=lommer fickpanel=lommepanel fickskruvar=lommehulsskruer fickstorlek=lommestørrelse fickvåg=lommevægt ficus
+figpurpur=figenlilla figur figurer fikus=ficus filament filformat film=folie filmbredd=filmbredde filmdiameter=foliens_diameter filmduk=lærred
+filmer=folier filmtjocklek=filmtykkelse filt filter filterbollar=filterkugler filterbomull=filtervat filterbricka=filterplade filterdynor=filterpuder
+filterelement filterenhet=filterenhed filterfack=filterrum filterfackets=filterrummets filterfönster=filterglas filtergaller=filterrist filterhus
+filterinsatser=filterindsatser filterkorg=filterkurv filterkulor=filterkugler filtermaterial=filtermateriale filtermedium=filtermedie
+filternät=filternet filterpaket=filterpakke filterpatronens filterpatroner filterpatronmaterial=filterpatronens_materiale filterpåsar=filterposer
+filterpåsens=filterposens filtersteg=filtertrin filtersvamp filtersystem filtertjocklek=filtertykkelse filtervadd=filtervat filtervaddar=filtervat
+filtervolym=filterets_rumfang filteryta=filterflade filthus filtkuddar=filtpuder filtmatta=filtmåtte filtrering
+filtreringseffektivitet=filtreringsgrad filtreringsgrad filtreringsprecision=filtreringsfinhed filtreringssteg=filtreringstrin filtret=filteret
+filtrets=filterets filtstorlek=filtstørrelse filttassar=filtdupper filttyg=filtstof filtyta=filtoverflade fin finfilter fingeravtryck=fingeraftryk
+fingeravtryckslås=fingeraftrykslås fingerborgar=fingerbøl fingerskydd=fingerbeskytter fingrar=fingre finish finns=findes fint fintrådsklammer
+fiolfikus=violinfigen fisk fiskar=fisk fiskbandets=trækfjederens fiskdamm=havedam fiskformat=fiskeformet fisknät=fiskenet fisktejp=trækfjeder
+fixeringsskruvar=fikseringsskruer fixturblock=holdeblok fixturhål=opspændingshuller fjorton=fjorten fjäder=fjeder fjäderbelastad=fjederbelastet
+fjäderbelastade=fjederbelastede fjäderbollar=fjerbolde fjäderbrickor=fjederskiver fjäderdiameter=fjederdiameter fjäderdrag=fjedertræk fjäderfä=fjerkræ
+fjädergångjärn=fjederhængsler fjäderhakar=fjederhager fjäderhylsor=fjederbøsninger fjäderhållare=fjederholder fjäderklämma=fjederklemme
+fjäderklämmor=fjederklemmer fjäderkrok=karabinhage fjäderkrokar=fjederkroge fjäderkärna=fjederkerne fjäderlås=fjederlås fjäderlängd=fjederlængde
+fjädermekanismens=fjedermekanismens fjäderns=fjederens fjäderpaket=fjederpakke fjäderpinnar=fjederpinde fjäderplockare=plukkemaskine
+fjäderretur=fjederretur fjäderstorlek=fjederstørrelse fjäderstål=fjederstål fjäderstångens=fjederstangens fjädervajrar=fjederwirer fjädrad=affjedret
+fjädrande=fjedrende fjädrar=fjedre fjädrarna=fjedrene fjädring=affjedring fjädringsväg=affjedringsvandring fjärde=fjerde fjärdedels=fjerdedels
+fjärilslock=sommerfuglelåg fjärilsmekanism=sommerfuglemekanisme fjärilsskiva=sommerfugleplade fjärr=fjernbetjening fjärrens=fjernbetjeningens
+fjärrkabel=fjernbetjeningskabel fjärrkontroll=fjernbetjening fjärrkontrollbox=boks_til_fjernbetjening fjärrkontrollen=fjernbetjeningen
+fjärrkontrollens=fjernbetjeningens fjärrkontroller=fjernbetjeninger fjärrkontrolltyp=fjernbetjeningstype fjärrräckvidd=fjernbetjeningens_rækkevidde
+fjärrövervakning=fjernovervågning fladdermusholk=flagermuskasse fladdermusholkar=flagermuskasser flagga=flag flak=lad flakbox=ladkasse flakets=ladets
+flamhämmande=brandhæmmende flamlägen=flammetilstande flammornas=flammernes flamskyddad=flammehæmmet flamskyddande=flammehæmmende
+flamsläckare=flammeslukker flamspärr=flammespærre flanell=flonel flanellkaraktär=flannellook flanellkänsla=flonelfølelse flanellmjuk=flannelblød
+flanellook=flannellook flanelltyg=flonelstof flaska=flaske flaskans=flaskens flaskdiameter=flaskediameter flaskdomkraft=flaskedonkraft
+flaskhållare=flaskeholder flaskkapacitet=plads_til_flasker flaskor=flasker flaskplatser=flaskepladser flaskstorlek=flaskestørrelse
+flaskstället=flaskeholderen flasköppnare=oplukker flataste=fladeste flatblandare=fladrører flatbox flatmejsel=fladmejsel fleece fleecelook
+fleeceutseende=fleecelook fler=flere flera=flere flerfärgad=flerfarvet flerfärgade=flerfarvede flerfärgat=flerfarvet flerkärnig=flerleder
+flerlagers=flerlags flerlagersskiva=flerlagsplade flerportsventil=flervejsventil flerskiktad=flerlaget flerskiktsplywood=krydsfiner
+flerskiktsskiva=krydsfinerplade flerskiktsträ=krydsfiner flerskiktstyg=flerlagsstof flertrådig=flertrådet flesta=fleste flexibel=fleksibel
+flexibelt=fleksibelt flexibla=fleksible flicka=pige flights flik=flig flikar=flige flikens=fligens flikset=fligsæt flis=træflis
+flishuggar=hårdmetalstifter flockat=flokket flockning=beflokning flottörbrytare=svømmerafbryder flottörens=flyderens flugor=fluer
+fluke-ankarsats=ankersæt fluke-tjocklek=fluktykkelse fluorgummi fluorid fluoridborttagning=fjernelse_af_fluorid fluoridfilter flusskärnad=fluxfyldt
+flusskärntråd=fluxtråd flusstråd=fluxtråd fluxkärna=fluxkerne fluxkärntråd=fluxtråd flygaluminium=flyaluminium flygplansaluminium=flyaluminium
+flytande=flydende flyttare=flytter flyttas=flyttes flyttbar=flytbar flyttbara=flytbare flyttbart=flytbart flyttfiltar=flyttetæpper fläckar=pletter
+fläkt=blæser fläktar=blæsere fläktarnas=blæsernes fläktbelysning=blæserlys fläktblad=ventilatorblade fläktdiameter=ventilatordiameter
+fläkteffekt=blæsereffekt fläkten=blæseren fläktens=blæserens fläkthastighet=blæserhastighed fläkthastigheter=blæserhastigheder
+fläktluftvolym=blæserens_luftmængde fläktmotor=blæsermotor fläktmängd=ventilatormængde fläktstorlek=blæserstørrelse fläns=flange
+flänsanslutning=flangetilslutning flänsbredd=flangebredde flänsbultar=flangebolte flänsverktyg=flangeværktøj flätad=flettet flätade=flettede
+flätat=flettet flätning=fletning flöde=flow flödeshastighet=flowhastighed flödesmätare=flowmåler flödesreglering=flowregulering fnpt=FNPT foam
+foam-kudde=skumpude foder=for foderautomat foderautomatens foderbehållare=foderbeholder foderbräda=foderbræt foderdiameter=foringsdiameter
+foderdjup=foringsdybde foderkapacitet foderkopp=foderskål foderlucka=foderlåge fodermaterial=for foderskål foderstation foderstorlek=foderstørrelse
+fodertråg=fodertrug fodral=etui fodralet=etuiet fodralets=etuiets fodralmaterial=etuiets_materiale fogpistol=fugepistol fokus
+fokusavstånd=fokusafstand fokusering fokusläge=fokustilstand fokussträcka=fokusafstand fokusvandring folie foliehus=foliedrivhus foliekåpa=foliedække
+foliens folietjocklek=folietykkelse fonduset=fonduesæt fontän=fontæne fordon=køretøj fordonets=køretøjets fordonskontakt=bilstik
+fordonsspänning=bilens_spænding fordonsvikt=bilens_vægt form forma=forme formade=formede formande=formende formar=forme formarnas=formenes format
+formbara=formbare formbyte=formskift formdiameter former formgjutna=formstøbte formmonteringsmetod=formskift formningstid formpressad=formpresset
+formpressat=formpresset formrotation=formens_drejning formsats=formsæt formskum=støbt_skum formsprutade=sprøjtestøbte formstabilt=formstabil
+formstorlek=formstørrelse formstorlekar=formstørrelser formtyp=formtype formverktyg=formværktøj fosfat fosfatbelagd=fosfateret
+fosforbrons=fosforbronze fot=fod fot-pund=fod-pund fotavtryck=grundflade fotboll=fodbold fotbollsbord=fodboldbord fotbollsmål=fodboldmål
+fotbollsmålets=fodboldmålets fotbollsrebounder=fodboldrebounder fotbollsspel=bordfodbold fotbredd=fodbredde fotbroms=fodbremse fotbrytare=fodkontakt
+fotdel=foddel fotdiameter=foddiameter fotdjup=foddybde fotdynor=fodplader fotelement=fodstykke foten=foden fotens=fodens fotgavel=fodgavl
+fotgavelns=fodendens fothöjd=fodhøjde fotkors=fodkryds fotkrokar=fodkroge fotkroken=fodkrogen fotkryss=fodkryds fotkuddar=fodpuder
+fotledsrem=ankelstrop fotlängd=fodlængde fotmanövrerad=fodbetjent foto fotoelektrisk fotogen=petroleum fotopapper=fotopapir
+fotoupplösning=fotoopløsning fotpall=fodskammel fotpallen=fodskamlen fotpallens=fodskamlens fotpedal=fodpedal fotpinne=fodpind fotplatta=fodplade
+fotplattans=fodpladens fotplattform=fodplade fotplattor=fodplader fotpump=fodpumpe fotrem=fodrem fotring=fodring fotrullar=fodruller fotskydd=fodpuder
+fotsköljkran=fodskyllehane fotstorlek=fodstørrelse fotströmbrytare=fodkontakt fotstöd=fodstøtte fotstödens=fodstøtternes fotstödet=fodstøtten
+fotstödets=fodstøttens fotstödshöjd=fodstøttens_højde fotstödslägen=fodstøttens_positioner fotsulor=fodsåler fottassar=fodpuder fotvikt=fodens_vægt
+fotända=fodende fotändan=fodenden fotände=fodende fpm fraktvikt=pakkens_vægt fraktvåg=pakkevægt fram=foran framdel=fordel framdörr=fordør
+framdörrar=fordøre framficka=forlomme framför=foran framgaffel=forgaffel framhjul=forhjul framhjulen=forhjulene framhjulet=forhjulet
+framhjulsdrivna=forhjulstrukne framifrån=forfra framkant=forkant framlucka=frontlåge framsida=forside framsidan=forsiden framtill=fortil
+framvägg=forvæg framväxlar=fremgear framåt=fremad framåtsvängda=fremadbuede fransk frekvens frekvensomriktare=frekvensomformer frekvensområde
+frekvensåtergivning=frekvensgengivelse fri fria=frie fribent=på_ben friformad=friformet frigång=frihøjde frisbee fristående=fritstående
+fritering=friturestegning fritt=frit frityrgods=friturestegt_mad frityrkorg=friturekurv fritös=frituregryde fritöser=frituregryder front
+frontdörr=fordør fronten fronter frontfönster=frontrude frontkåpor=frontdæksler frontljus=frontlys frontlucka=frontlåge frontluckor=frontlåger
+frontmatad=frontfødet frontplatta=frontplade frontram=frontramme frostad=frostet frostat=matteret frostiga=frostede frostsäker=frostsikker frotté
+frukt=frugt fruktdiameter=frugtdiameter frukter=frugter fruktgafflar=frugtgafler fruktkorg=frugtkurv fruktpress=frugtpresse
+fruktrengöring=rensning_af_frugt frys=fryser frysbox=fryser fryscylindrar=frysecylindre frysen=fryseren frysfack=fryseboks frysskål=fryseskål
+frysskålens=fryseskålens fryst=frosset frystid=frysetid från=fra frånkoppling=frakobling frånluftsanslutning=udsugningstilslutning
+frånluftsfläkt=udsugningsventilator främre=forreste fräsar=fræsere fräsborrar=fræsebor fräsdjup=fræsedybde fräsen=fræseren fräsmotorns=fræsemotorens
+frässats=fræsesæt frässläde=fræseslæde frön=frø fsc=FSC fsc-certifierad=fsc-certificeret fsc-certifierat=FSC-certificeret fsc-märkt=FSC-mærket fstn ft
+ft-lb fukt=fugt fuktig=fugtig fuktigt=fugtigt full=fuld fullspektrumområde=fuldt_spektrum fullstor=fuld_størrelse fullständig=fuldstændig fullt=fuldt
+fullutdragbara=med_fuldt_udtræk fullutdragsskenor=skinner_med_fuldt_udtræk fundament fundamentsats=fundamentsæt fungerar=fungerer funktion funktioner
+furu=fyrretræ furufaner=fyrrefiner furufot=fyrretræsfod furufärg=fyrrefarve fururam=fyrretræsramme furuträ=fyrretræ fuskkashmir=imiteret_kashmir
+fuskpäls=kunstpels fyllbar=kan_fyldes fylld=fyldt fyllda=fyldte fyllmedel=fyldstof fyllnadsdjup=fyldedybde fyllning=fyld
+fyllningshastighet=påfyldningshastighed fyllningshuvud=fyldehoved fyllningsintervall=fyldeområde fyllningsmaskin=påfyldningsmaskine
+fyllningsmaterial=fyldmateriale fyllningsområde=påfyldningsområde fyllningsrör=påfyldningsrør fyllningsrörens=fyldrørenes
+fyllningsrörsmaterial=fyldrørsmateriale fyllningstid=fyldetid fyllningsvikt=fyldvægt fyllningsvolym=påfyldningsvolumen fylls=fyldes
+fyllstänger=udfyldningsstænger fyllt=fyldt fyra=fire fyrarmad=firearmet fyrfaldig=firedelt fyrhjulsläge=firhjulsstilling
+fyrkanalsförstärkare=firekanalsforstærker fyrkant=firkant fyrkantig=firkantet fyrkantiga=firkantede fyrkantigt=firkantet fyrkantsbit=firkantbit
+fyrkantsdrivning=firkantdrev fyrkantsfäste=firkant fyrkantsrör=firkantrør fyrkantsrörets=firkantrørets fyrsidig=firesidet fyrstjärnig=firestjernet
+fyrtakt=firetakts fyrtrådig=firetrådet fyrvägs=firevejs fyrvägsadapter=firevejsadapter fyrvägsfäste=firevejsbeslag fyrvägsfästen=firevejsbeslag
+fyrvägsfästets=firevejsbeslagets fågel=fugl fågelbur=fuglebur fågellekplats=fuglelegeplads fågelmatare=foderautomat_til_fugle
+fågelmatarstation=fuglefoderstation fågelställ=fuglestativ får fåtölj=lænestol fåtöljen=lænestolen fåtöljer=lænestole fälg=fælg fälgar=fælge
+fälgbredd=fælgbredde fälgstorlek=fælgstørrelse fälla=klappe fällas=vippes fällbar=foldbar fällbara=foldbare fällbart=foldbart fällbord=klapbord
+fälld=slået_ned fällfack=klaprum fällning=nedfældning fälls=foldes fällstolar=klapstole fällt=foldet fällvinkel=vippevinkel fält=felter
+fältsäng=feltseng färdig=færdig färdiga=færdige färdigmonterad=samlet_fra_fabrikken färdigmonterade=samlede färdigmonterat=samlet_fra_fabrikken
+färdigplanterad=plantet_i_krukke färdigplanterade=klar_i_krukke färdigplanterat=klar_i_krukke färdlängd=vandring färg=farve
+färg-kvantitet=farve_og_antal färg-size=farve_og_størrelse färgad=farvet färgade=farvede färgat=farvet färgbelagd=farvebelagt färgbelagt=farvebelagt
+färgdisplay=farvedisplay färger=farver färgflöde=malingsflow färghjulskartong=farvehjulskarton färghjulskort=farvehjulskort färgkodade=farvekodede
+färgkopp=farvekop färgkoppar=farvekopper färgkoppens=farvekoppens färgpaletter=farvepaletter färgskiftande=farveskiftende färgspruta=malersprøjte
+färgstil=farve färgtemperatur=farvetemperatur färgtemperaturen=farvetemperaturen färgtemperaturer=farvetemperaturer färgtillförsel=malingstilførsel
+färgval=farvevalg färgväxling=farveskift färgåtergivning=farvegengivelse färgåtergivningsindex=farvegengivelse färskvattentank=friskvandstank
+fäst=fastgør fästa=fastgøre fästavstånd=monteringsafstand fästband=bånd fästbredd=monteringsbredde fästbultar=monteringsbolte fäste=beslag
+fästeavstånd=monteringsafstand fästelement=søm fästelementtyper=typer_af_søm_og_klammer fästen=beslag fästena=beslagene fästes=beslagets
+fästet=beslaget fästets=beslagets fästhål=monteringshuller fästklämmor=klemmer fästlängd=længde_på_søm_og_klammer fästmaterial=beslag
+fästmetod=fastgørelse fästmottagare=modtager fästning=fastgørelse fästplatta=monteringsplade fästplattor=monteringsplader fästplåtar=monteringsplader
+fästpunkter=monteringspunkter fästremmar=stropper fästs=fastgøres fästskruvar=skruer fästtillbehör=monteringstilbehør fästöglor=øjer följande=følgende
+följer=følger fönster=vinduer fönsterbrädor=vindueskarme fönsterkarmsbredd=vindueskarmens_bredde fönstermaterial=vinduesmateriale
+fönstermått=vinduesmål fönsterspringa=vinduessprække fönstervakt=åbent_vindue-funktion fönstrens=vinduernes fönstrets=vinduets för=til
+förankring=forankring förankringar=forankringer förankringspunkter=forankringspunkter förarsäte=førersæde förarvikt=førerens_vægt förbelagd=belagt
+förbelyst=med_lys förbereda=forberede förberedelserummets=forrummets förberett=forberedt förbindelserör=forbindelsesrør
+förbindelsestång=forbindelsesstang förbindelsestänger=forbindelsesstænger förbindningsstång=forbindelsesstang förborrad=forboret förborrade=forborede
+förbrukning=forbrug förbränningseffektivitet=forbrændingseffektivitet förbättrad=forbedret fördelad=fordelt fördelade=fordelt fördelat=fordelt
+fördelning=fordeling fördjupning=fordybning fördröjd=forsinket fördröjning=forsinkelse fördröjningstid=forsinkelse fördröjningstimer=forsinkelsestimer
+före=før föremål=genstande föreslagen=anbefalet förfilter=forfilter förfilterkassetter=forfilterkassetter förflyttning=flytning förfylld=fyldt
+förhöjningsblock=forhøjerblok förinstallerad=forudinstalleret förinstallerade=forudinstallerede förinstallerat=formonteret
+förinställda=forudindstillede förinställt=forudindstillet förkläde=forklæde förkolnad=forkullet förkolnat=forkullet förkromad=forkromet
+förkromade=forkromede förkromat=forkromet förkryddad=forbehandlet förkylningstid=forkølingstid förlackerad=forlakeret förlängare=forlængere
+förlängd=forlænget förlängda=forlængede förlängning=forlængelse förlängningar=forlængelser förlängningarna=forlængelserne förlängningens=forlængerens
+förlängningsdel=forlængerstykke förlängningskabel=forlængerkabel förlängningskablar=forlængerkabler förlängningslängd=forlængelse
+förlängningspelare=forlængersøjle förlängningsrör=forlængerrør förlängningssladd=forlængerledning förlängningsslang=forlængerslange
+förlängningsslangar=forlængerslanger förlängningsstång=forlængerstang förlängningsstångens=forlængerstangens förlängningsstänger=forlængerstænger
+förlängt=forlænget förmonterad=samlet förmonterade=formonterede förnicklad=forniklet förnicklat=forniklet förpackad=pakket förpackning=pakke
+förpackningar=pakker förpackningen=pakken förpackningens=pakkens förpackningsmått=pakkens_mål förpackningsstorlek=pakkestørrelse
+förpackningstyp=emballage förråd=skur förseglare=forsegler försegling=forsegling förseglingsbredd=svejsebredde förseglingshastighet=svejsehastighed
+förseglingshöjd=svejsehøjde förseglingslist=tætningsliste förseglingslängd=svejselængde förseglingsmaskin=forseglingsmaskine försilvrat=forsølvet
+förskjuten=forskudt förskjutet=forskudt förskjutning=forskydning förslutare=lukkemekanisme förslutningsbredd=forseglingsbredde
+förslutningshastighet=lukkehastighed första=første förstoring=forstørrelse förstoringar=forstørrelser förstoringsglas=forstørrelsesglas
+förstoringsområde=forstørrelsesområde förstoringsspegel=forstørrelsesspejl förstärkare=forstærker förstärkarklass=forstærkerklasse
+förstärkning=forstærkning förstärkningssträvor=forstærkninger förstärkt=forstærket förstärkta=forstærkede försäljningsmått=mål försänkare=undersænkere
+försänkta=undersænkede förtent=fortinnet förtjockad=fortykket förtjockat=fortykket förtunning=fortynder förvaring=opbevaring förvaringen=opbevaringen
+förvaringens=opbevaringens förvaringsbox=opbevaringsboks förvaringsbricka=opbevaringsbakke förvaringsbänk=opbevaringsbænk
+förvaringsdelen=opbevaringsdelen förvaringsenhet=opbevaringsenhed förvaringsfack=opbevaringsrum förvaringsfacken=opbevaringsrummene
+förvaringsfacket=opbevaringsrummet förvaringsfackets=rummets förvaringsficka=opbevaringslomme förvaringsfickor=opbevaringslommer
+förvaringsfodral=opbevaringsetui förvaringshurts=skuffekassette förvaringshylla=opbevaringsreol förvaringshyllor=opbevaringshylder
+förvaringshållare=holdere förvaringskista=opbevaringskiste förvaringskorg=opbevaringskurv förvaringskorgens=opbevaringskurvens
+förvaringslåda=opbevaringskasse förvaringslådans=opbevaringskassens förvaringslådor=opbevaringskasser förvaringslösningar=opbevaringsløsninger
+förvaringsmått=opbevaringsmål förvaringsmöbel=opbevaringsmøbel förvaringsnivåer=opbevaringsniveauer förvaringspall=opbevaringsskammel
+förvaringspuff=opbevaringspuf förvaringspåse=opbevaringspose förvaringspåsens=opbevaringsposens förvaringsskåp=opbevaringsskab
+förvaringsskåpet=opbevaringsskabet förvaringsstorlek=opbevaringsmål förvaringsställ=opbevaringsstativ förvaringstemperatur=opbevaringstemperatur
+förvaringstid=opbevaringstid förvaringstyg=opbevaringsstof förvaringsutrymme=opbevaringsplads förvaringsutrymmet=opbevaringsrummet
+förvaringsutrymmets=opbevaringsrummets förvaringsvagn=opbevaringsvogn förvaringsvolym=opbevaringsvolumen förvaringsväska=opbevaringstaske
+förvaringsväskans=opbevaringstaskens förvaringsväskor=opbevaringstasker förvaringsyta=opbevaringsplads förvärmning=forvarmning
+förvärmningstid=forvarmningstid förzinkad=forzinket förzinkade=forzinkede förzinkat=forzinket förångarcylinder=fordampercylinder
+förångarens=fordamperens fötter=fødder fötterna=fødderne fötternas=føddernes g g-gängade=med_G-gevind ga=GA gaffel gaffelavdragare=gaffelaftrækker
+gaffelavstånd=gaffelafstand gaffelblad=gaffelblade gaffelbredd=gaffelbredde gaffelfickor=gaffellommer gaffelhuvud=gaffelhoved
+gaffeljusteringsområde=gaflernes_justering gaffellängd=gaffellængde gaffelns=gaflens gaffelnyckel=gaffelnøgle gaffelnycklar=gaffelnøgler
+gaffelram=gaffelramme gaffeltjocklek=gaffeltykkelse gaffeltruck gaffeltruckar=gaffeltrucks gafflar=gafler gafflarnas=gaflernes gain=Gain gal
+galgar=bøjler galgarna=bøjlerne galge=bøjle galgens=bøjlens galler=gitter galleravstånd=gitterafstand gallerbox=gitterkasse gallerboxen=gitterkassen
+gallerclips=gitterclips gallerdel=gitterdel gallerdelen=gitterdelen gallerdelning=gitterafstand gallerdörr=gitterlåge gallerform=gitterform
+gallerhylla=gitterhylde gallerhyllan=gitterhylden gallerhyllor=gitterhylder gallerlock=gitterlåg gallerluckor=gitterlåger gallerpanel=gitterpanel
+gallerpaneler=gitterpaneler gallerrost=grillrist gallerrören=gitterrørene gallersteg=gittertrin gallerställ=gitterstativ gallertavla=gittertavle
+gallertavlan=gittertavlen gallon gallret=risten gallrets=ristens galvad=galvaniseret galvalume-plåt=galvalume-plade galvaniserad=galvaniseret
+galvaniserade=galvaniserede galvaniserat=galvaniseret galvanisering galvat=galvaniseret gaming gamingbord=gamerbord gamingfåtölj=gamerstol
+gamingskrivbord=gamerbord gamingstol gammelrosa garage garagegolvplattor=garagegulvfliser garagehylla=garagehylde garagematta=garagemåtte garageport
+garageportsöppnare=garageportåbner garagetält=garagetelt garderob=garderobe garderoben garderobsavdelningar=garderobeafdelinger
+garderobsskåp=garderobeskab gardiner gardinstång=gardinstang garn gas gas-mig=gas-MIG gasdämpare=gasdæmper gaser=gasser gasfast=massiv
+gasfjäder=gasfjeder gasfjädrar=gasfjedre gasflaskor=gasflasker gasfri gaskolv=gascylinder gaslyft=gaslift gasspis=gaskomfur
+gastronormbehållare=gastronormbeholdere gastråd gastyp=gastype gatlykta=gadelygte gatuhockeymål=hockeymål gauge gavel=gavl gaveln=gavlen gb=GB gel
+geleringsmedel=geleringsmiddel gelfolie gelmemoryskum=memoryskum_med_gel gemensam=fælles generator genom=gennem genomföring=gennemføring
+genomföringar=kabelgennemføringer genomgående=gennemgående genomgång=passage genomlysning=gennemlysning genomskinlig=gennemsigtig
+genomskinliga=gennemsigtige genomskinligt=gennemsigtigt genomstegsmodell=model_med_lav_indstigning geometriskt=geometrisk geotextil=geotekstil
+ger=giver gering geringsanslag geringsjustering=geringsindstilling geringsmått=geringsmål geringsstång=geringsstang geringssåg=geringssav
+geringsvinkel get=ged getkopp=gedekop getspenkoppar=pattekopper_til_geder getter=geder gf=GF ght ghz=GHz gigaohm gigbag gips gipsslip=gipssliber
+giraffer giraffmönster=girafmønster gitarr=guitar gitarrsträngar=guitarstrenge gitterhöjd=gitterhøjde gjutaluminium=støbt_aluminium gjuten=støbt
+gjutet=støbt gjutjärn=støbejern gjutjärnsadaptrar=støbejernsadaptere gjutlegering=støbelegering gjutna=støbte gjutstål=støbestål gl
+glaciärblå=gletsjerblå glansig=blank glansigt=blankt glas glasbord glasbotten=glasbund glasburkar=glaskrukker glascylinder
+glascylinderns=glascylinderens glascylindrar=glascylindre glasdörr=glaslåge glasdörrar=glasdøre glasets glasfiber glasfiberfoder=glasfiberfoer
+glasfiberförstärkt=glasfiberforstærket glasfiberisolering glasfiberkabel glasfiberram=glasfiberramme glasfiberrör=glasfiberrør glasfiberstav
+glasfiberstavar=glasfiberstænger glasfiberstång=glasfiberstang glasfiberstänger=glasfiberstænger glasfibertyg=glasfiberstof glasfönster=glasrude
+glashylla=glashylde glashyllan=glashylden glashyllans=glashyldens glashyllor=glashylder glaskapacitet=plads_til_glas glasklot=glaskugle
+glaskula=glaskugle glaskupor=glaskupler glaslock=glaslåg glaslucka=glaslåge glasnivåer=glasetager glasområde glaspanel glasplan=glashylde
+glasproduktion=isproduktion glaspärlor=glasperler glasruta=glasrude glasrutor=glasruder glass=glas glassar=is glassform=isform glasshinkar=isspande
+glasskiva=glasplade glasskivan=glaspladen glasskärmar=glasskærme glassmaskin=ismaskine glassmonter=isdisk glasspegel=glasspejl
+glastjocklek=glastykkelse glasunderdel glasyta=glasflade glasöppning=glasåbning glid glidande=glidende glidavstånd=glideafstand glidbana=glidebane
+glidblock=glideklods glidfogtång=vandpumpetang glidhammare=slaghammer glidhammarens=slaghammerens glidområde=glideområde glidskena=glideskinne
+glidskenor=glideskinner glidsträcka=glidelængde glidstång=glidestang glidtassar=glidere glycerin glättplatta=glitteplade glättplattans=glittepladens
+glödlampa=pære glödstift=gløderør glödstiftet=gløderøret glödstiftssats=gløderørssæt glöggkokare=gløggkoger gn=GN gn-formar=GN-beholdere
+gn-kärl=GN-kantine gnagare=gnavere gnistfångare=gnistfanger gnistgaller=gnistgitter gnisthöjd=gnisthøjde gnistkåpa=gnistskærm gnistlock=gnistlåg
+gnistskydd=gnistfang godishuvudets=smeltehovedets godiskålens=slikskålens godislåda=slikbakke godispåse=godbidspose godisskål=slikskål
+godkänd=godkendt gods=godstykkelse godstjocklek=godstykkelse golfbag golfbilar=golfbiler golfboll=golfbold golv=gulv golvavstånd=afstand_til_gulvet
+golvduk=gulvdug golvet=gulvet golvfrigång=afstand_til_gulvet golvfåtölj=gulvstol golvguide=gulvstyr golvhyllan=gulvhylden golvlampa=gulvlampe
+golvlampans=gulvlampens golvlist=fodliste golvmatta=gulvmåtte golvmonterad=gulvmonteret golvmått=gulvmål golvplattan=gulvpladen golvplattor=gulvfliser
+golvskydd=gulvbeskyttere golvsoffa=gulvsofa golvstativ=gulvstativ golvstol=gulvstol golvstyrning=gulvstyr golvstyrningar=gulvstyr
+golvstående=gulvstående golvyta=gulvareal gph=GPH gpm grader graderad=gradueret graderade=graduerede gradering graders gradient=farveskift grafik
+grafikkort grafitgrå gram gramvikt=gramvægt gran granar=grantræer granen=juletræet granens=træets granträ=grantræ granulat
+granulatfyllare=granulatfylder granulerat=granuleret granvirke=grantræ graveringshastighet=graveringshastighed gravitationsmatat=tyngdekraftsdrevet
+gravyrpenna=gravurpen greige grenar=grene grenarna=grenene grenspetsar=grenspidser grenspetsarna=grenspidserne grentoppar=grenspidser
+grenuttag=stikdåse grepp=greb greppdiameter=grebsdiameter greppens=grebenes greppets=grebets greppfri=grebsfri greppfria=grebsfri greppfritt=grebsfrit
+grepplängd=grebslængde grepplösa=grebsfri greppmönster=skridsikkert_mønster greppskydd=grebsbeskyttelse greppstorlek=grebsstørrelse
+greppöppningar=grebshuller griffeltavla=kridttavle grifflängd=grebslængde grill grillar=grill grillen grillens grillgaller=grillrist
+grillhöjd=grillhøjde grillkammare=grillkammer grillkropp=grillkrop grilllängd=grilllængde grillplatta=grillplade grillredskap=grillredskaber
+grillspett=grillspyd grilltång=grilltang grillvagn=grillvogn grillyta=grillflade grilläge=grilltilstand grillängd=grilllængde
+grillöverdrag=grillovertræk grind=låge grindbredd=lågebredde grinden=gitteret grindens=gitterets grindhalvor=gitterhalvdele grindlängd=lågelængde
+grindram=gitterramme grindvikt=lågevægt grindöppning=lågeåbning gripkrokar=gribekroge griptång=gribetang grisar=grise grotta=hule grottan=hulen
+grottor=huler grov grovjustering grovlek=tykkelse grund=lav grunda=lave grundfärg=grundfarve grundläggande=klassisk grundlängd=grundlængde
+grundmått=grundmål grundyta=grundareal grundytan=grundfladen grunt=lavt grupp=gruppe grus gryning=daggry gryta=gryde grytans=grydens grå gråbeige
+gråbetsad=gråbejdset gråblå gråbrun grågrön=grågrøn gråjärn=gråjern gråkartong=gråpap grått=gråt gråvit=gråhvid gräddningen=bagningen
+gräddningstid=bagetid gräddsifon=flødesifon gräddvit=flødehvid gräddvita=flødehvide gräddvitt=cremehvid gränssnitt=grænseflade gräs=græs
+gräsbitar=græsstykker gräsmatta=græsplæne gräsmattautjämnare=plæneudjævner gräsmatteluftare=plænelufter gräsmattesopmaskin=plænefejer
+gräsmattor=græsmåtter grässax=græssaks gräsvält=plænetromle grävdjup=gravedybde grävskopa=skovl grävspade=gravespade grön=grøn gröna=grønne
+grönsakslåda=grøntsagsskuffe grönsaksskärare=grøntsagssnitter grönt=grønt gs=GS gsm gul gula=gule gulaktigt=gulligt guld guldfinish
+guldflaskor=guldflasker guldfärg=guldfarve guldfärgad=guldfarvet guldfärgade=guldfarvede guldfärgat=guldfarvet guldpannor=guldvaskepander
+guldplätering=guldbelægning guldskimmer=guldskær guldskivor=guldskiver guldskål guldton=guldtone gult gummerade=gummierede gummi gummiband=elastik
+gummiblock=gummiblok gummibredd=gummibredde gummidäck=gummidæk gummidämpare=gummidæmper gummidämpning=gummidæmpning gummifingrar=gummifingre
+gummifötter=gummifødder gummigrepp=gummigreb gummihammare=gummihammer gummihandskar=gummihandsker gummihandtag=gummihåndtag gummihjul
+gummihylsor=gummibøsninger gummihölje=gummikappe gummikantlist=gummikant gummiklossar=gummiklodser gummiklubba=gummihammer gummiklädda=gummibeklædte
+gummikontakthjul=kontakthjul_i_gummi gummikuddar=gummipuder gummilist=gummiliste gumminav gummipackning=gummipakning gummipackningar=gummipakninger
+gummiplatta=gummiplade gummiproppar=gummipropper gummiramper gummirep=elastikreb gummiring gummiskrapa=gummiskraber gummislang=gummislange
+gummislangar=gummislanger gummisnören=elastiksnore gummispännare=elastikstropper gummispännband=elastikker gummispännlinor=elastiksnore
+gummiträ=gummitræ gummitätningsringar=gummipakninger gummiyta=gummioverflade gummiöverdrag=gummibetræk gunga=gynge gungar=gynger gungbräda=balancebræt
+gungbänk=gyngebænk gungfunktion=vippefunktion gungfåtölj=gyngestol gungläge=gyngeposition gungor=gynger gungsits=gyngesæde gungstol=gyngestol
+gungstolar=gyngestole gungställning=gyngestativ gungvinkel=gyngevinkel gyllenbrun=gyldenbrun gyllene=guldfarvet gymmattor=træningsmåtter
+gymnastikmatta=gymnastikmåtte gymnastikringar=gymnastikringe gymnastikräck=gymnastikbarre gymstation=træningsstation gymstationen=træningstårnet
+gå=køre gång=drift gångdörr=gangdør gången=gangen gånger=gange gångers=gangers gånggrind=ganglåge gånghöjd=ganghøjde gångjärn=hængsler
+gångjärnsförsedd=hængslet gångmatta=gåbånd går gårdarna=gårdene gårdsdörr=gårdlåge gårdspost=vandpost gäller=gælder gänga=gevind gängad=med_gevind
+gängade=med_gevind gängans=gevindets gängat=med_gevind gängbultar=gevindbolte gängfäste=gevind gänginsatser=gevindindsatser gänglös=gevindløs
+gängmatriser=gevindbakker gängmått=gevindmål gängning=gevindskæring gängningskapacitet=gevindkapacitet gängningsområde=gevindområde gängor=gevind
+gängskärhuvuden=gevindskærehoveder gängsnitt=gevindskærer gängstigningar=gevindstigninger gängstorlek=gevindstørrelse gängstorlekar=gevindstørrelser
+gängtappar=gevindtappe gängtejp=gevindtape gängtyp=gevindtype gängtätningstejp=gevindtape gärna=gerne gästbädd=gæsteseng göms=skjules gör=gør
+göras=gøres h h-formad=h-formet h-ram=H-ramme h-typ=H-type ha=have hagarna=gårdene hage=løbegård hagen=løbegården hagens=gårdens hajmotiv hakar=kroge
+hakas=hægtes halkfri=skridsikker halkfria=skridsikre halkfritt=skridsikkert halklister=skridlister halkmattor=skridsikre_måtter halkskydd=skridsikring
+halkskyddad=skridsikret halkskyddade=skridsikrede halkskyddande=skridsikker halkskyddsmatta=skridsikker_måtte hallgarderob=entrégarderobe
+hallmöbel=entrémøbel halloweenclown=halloweenklovn halloweendekoration=halloweenpynt halloweenhäxa=halloweenheks halloweenspöken=halloweenspøgelser
+hallställ=entréstativ hallträd=garderobestativ halm halmtak=stråtag halogen halogenrör=halogenrør halsband=halskæder halsbandskrokar=halskædekroge
+halsbredd=halsbredde halsdjup=halsdybde halsrem halsrör=halsrør halsöppning=halsåbning halv halva=halvdel halvautomatisk
+halvcirkelformad=halvcirkelformet halvfingerhandskar=halvfingerhandsker halvfällt=halvt_foldet halvinfälld=halvt_nedfældet halvor=halvdele halvoval
+halvramlös=halvrammeløs halvrund halvrunda=halvrunde halvstora=halve halvstyv=halvstiv halvt halvtransparent=halvgennemsigtig
+halvtäckande=halvdækkende halvviktade=halvvægtede hamburgerpress=burgerpresse hammare=hammer hammarens=hammerens hammarmekanik=hammermekanik
+hammarmärken=hammermærker hammarvikt=hammerens_vægt hammock=hængesofa hammockar=hængesofaer hamprep=hampereb hampsnöre=hampesnor hamster hamsterbur
+hand=hånd handbok=vejledning handborrar=håndbor handbroms=håndbremse handbräda=håndbræt handdrag=håndtræk handdriven=håndbetjent handduk=håndklæde
+handduksfodral=håndklædebetræk handdukshållare=håndklædestativ handdukshängare=håndklædestang handdukspinnar=håndklædepinde
+handdukspinne=håndklædestang handduksställ=håndklædestativ handduksvärmare=håndklædevarmer handdusch=håndbruser handduschens=håndbruserens
+handen=hånden handfat=håndvask handfatet=håndvasken handfatets=vaskens handfatsskåp=vaskeskab handflata=håndflade handflätad=håndflettet
+handhjul=håndhjul handhyvel=håndhøvl handhållen=håndholdt handhållna=håndholdte handklocka=håndklokke handkontroll=håndbetjening
+handkontrollens=håndbetjeningens handkurbel=håndsving handkärra=trækvogn handledsrem=håndledsrem handler=Handler handlindor=håndbandager
+handmålad=håndmalet handpan handpan-trumma=handpan-tromme handpump=håndpumpe handratt=håndhjul handrattmaterial=håndhjulets_materiale
+handrem=håndledsrem handskar=handsker handske handslingor=håndstropper handspakar=håndtag handtag=håndtag handtagen=håndtagene handtagens=håndtagenes
+handtaget=håndtaget handtagets=håndtagets handtagsarmar=håndtagsarme handtagsavstånd=håndtagsafstand handtagsaxel=håndtagsaksel
+handtagsgrepp=håndtagsgreb handtagshål=håndtagshul handtagshöjd=håndtagshøjde handtagslängd=grebslængde handtagsmaterial=håndtagsmateriale
+handtagsrör=håndtagsrør handtagsstorlek=håndtagsstørrelse handtagsstänger=håndtagsstænger handtagstyp=håndtagstype handtagsvinkel=håndtagsvinkel
+handtork=håndtørrer handtruck=sækkevogn handtvätt=håndvask handvagn=håndvogn handvev=håndsving handvevad=med_håndsving handvevspump=håndsvingspumpe
+handvinsch=håndspil handväska=håndtaske handvävd=håndvævet hane=han hankoppling=hankobling hantel=håndvægt hantelbänk=træningsbænk
+hantelhandtag=håndvægtgreb hantelhuvud=vægthoved hantelhuvuden=vægthoveder hantelhylla=håndvægthylde hantelskivehållare=vægtskiveholder
+hantelstång=håndvægtstang hantelställ=håndvægtstativ hantelstänger=håndvægtstænger hantelvikt=håndvægtens_vægt hantering=håndtering hantlar=håndvægte
+hantlarna=håndvægtene hantlarnas=håndvægtenes har hardyhål=hardyhul harts=polyresin hasp haspmaterial=haspemateriale hastighet=hastighed
+hastigheter=hastigheder hastighetsdisplay=hastighedsdisplay hastighetsinställningar=hastighedsindstillinger hastighetsjustering=hastighedsjustering
+hastighetskontroll=hastighedskontrol hastighetskontrolltyp=type_hastighedsstyring hastighetslägen=hastighedstrin hastighetsnivåer=hastighedstrin
+hastighetsområde=hastighedsområde hastighetsreglering=hastighedsregulering hastighetssteg=hastighedstrin hastighetsstyrning=hastighedsstyring hatt=hat
+hattar=hatte hattmaterial=hattens_materiale hattmuttrar=hattemøtrikker hattplatta=hatteplade hattpress=hattepresse hattvärmepress=hattepresse
+havsblå=havblå hcs=HCS hd=HD hd-glas=HD-glas hd-pe=HDPE hd-spegel=HD-spejl hdmi=HDMI hdpe hdpe-harts=HDPE hdpe-plast=HDPE-plast heat hektar hel
+hela=hele helhet=helhed helkroppsmassagestol=massagestol_til_hele_kroppen helkroppsspegel=helfigursspejl helkroppstränare=kropstræner
+helmetall=helmetal helmonterad=samlet helst helstål helsvart=helt_sort helsvetsad=helsvejset helt heltäckande=heldækkende helvit=helt_hvid
+helvitt=helt_hvid hemlock hemlockträ=hemlocktræ hemmabruk=hjemmebrug hemmagymmet=hjemmetræning hemmet=hjemmet hepa=HEPA hepa-filter=HEPA-filter
+herr=herre herrar=mænd herrstorlek=herrestørrelse hett=varmt heveaträ=gummitræ hex hexagonal=sekskantet hexagonala=sekskantede hg=Hg hgr=HGR hi-hat
+hi-hats himmelsblå=himmelblå hinder=forhindring hindren=forhindringerne hindret=forhindringen hink=spand hinkar=spande hinkarna=spandene
+hinkarnas=spandenes hinken=spanden hinkens=spandens hinkform=spandeform hinkformat=spandformet hinklock=spandelåg hips=HIPS hips-plast=HIPS-plast hjul
+hjulaxelns=hjulakslens hjulbas=akselafstand hjulbild=boltmønster hjulbredd=hjulbredde hjulbultar=hjulbolte hjuldiameter hjuldollys=bilrullere
+hjulen=hjulene hjulenhet=hjulenhed hjulenheter=hjulenheder hjulens=hjulenes hjulets hjulfack=hjulrum hjulfästen=hjulbeslag hjulkloss=hjulklods
+hjulklossar=hjulklodser hjulklämma=hjulklemme hjulkonfiguration=hjul hjullager=hjulleje hjullås hjulmaterial=hjulmateriale hjulmått=hjulmål hjulnav
+hjulstabilisator hjulstativ hjulstorlek=hjulstørrelse hjultjocklek=hjultykkelse hjultyp=hjultype hjulupphängning=hjulophæng hjulvagn=hjulvogn
+hjulvagnar=hjulvogne hjulvarv=hjulomdrejninger hjulvikt=hjulvægt hjälpmedel=hjælpemidler hjälpmekanism=hjælpemekanisme hjärna=hjerne hjärnans=hjernens
+hjärta=hjerte hjärtats=hjertets hk ho=vask hobart=Hobart holk=kasse holkar=kasser hollywoodgunga=gyngesofa holländsk=hollandsk holländska=hollandske
+holländskt=hollandsk hona=hun hons=hønens honung=honning honungsgul=honninggul honungskapacitet=honningkapacitet honungskran=honninghane
+honungsslunga=honningslynge hopfällbar=sammenfoldelig hopfällbara=foldbare hopfällbart=foldbart hopfälld=foldet_sammen hopfällda=foldet_sammen
+hopfällning=sammenfoldning hopfällt=foldet_sammen hopp=spring hoppbräda=jumpboard hoppbrädor=springbrædder hoppduk=springdug hopphinder=spring
+hopphindret=springforhindringen hopphäck=springhæk hopphöjder=springhøjder hoppklämmor=samleklemmer hopplattform=springplatform hopplåda=springkasse
+hoppmattans=springmåttens hoppplattform=springplatform hoppring=springring hoppsteg=springtrin hoppyta=springflade hoppytans=springfladens
+hoprullad=rullet_sammen hoprullat=rullet_sammen hopsatt=sammensat hopskjuten=skubbet_sammen hopskjutet=skubbet_sammen hopvikt=foldet_sammen
+horisontell=vandret horisontella=vandrette horisontellt=vandret horn hp hpgl hrb=HRB hrc=HRC hss=HSS hss-blad=HSS-klinge ht=HT htv
+hullingförsedd=med_modhager hummerlås=karabinlås hund hundar=hunde hundbadkar=hundebadekar hundbollar=hundebolde hundbox=hundeskab hundbro=hundebro
+hundbur hundbädd=hundeseng hundens hundfack=hunderum hundfoder=hundefoder hundgaller=hundegitter hundgrind=hundegitter hundgård=hundegård
+hundhage=hundegård hundkoja=hundehus hundlucka=hundelem hundmat=hundefoder hundmatta=hundemåtte hundramp=hunderampe hundsoffa=hundesofa
+hundstorlek=hundens_størrelse hundsäng=hundeseng hundtoalett=hundetoilet hundtrappa=hundetrappe hundtvättstation=hundebadestation
+hundutrymme=plads_til_hunden hundvagn=hundeklapvogn hundvikt=hundens_vægt hundvippa=hundevippe hurts=skuffesektion hus husbil=autocamper
+husdjur=kæledyr husdjursbädd=dyreseng husdjurssoffa=dyresofa husdjurstrappa=dyretrappe husdjursvikt=kæledyrets_vægt husdörr=husets_dør huset husets
+hushållet=husholdningen hushållsassistent=køkkenmaskine huskropp=huskrop huv=hætte huva=hætte huvud=hoved huvudaxelns=hovedakslens huvudbord=hovedbord
+huvudborstmaterial=hovedbørstens_materiale huvudbrytare=hovedafbryder huvuddel=hoveddel huvuddelen=hoveddelen huvuddelens=hoveddelens
+huvuddörr=hoveddør huvuden=hoveder huvudena=hovederne huvudenhet=hovedenhed huvudenheten=hovedenheden huvudenhetens=hovedenhedens huvudet=hovedet
+huvudets=hovedets huvudfunktion=funktion huvudfärg=hovedfarve huvudgaller=hovedgitter huvudgavel=hovedgavl huvudgaveln=hovedgærdet
+huvudgavelns=hovedgærdets huvudhus=hovedhus huvudhuset=hovedhuset huvudhögtalaren=hovedhøjttaleren huvudkropp=kroppen huvudkuddar=hovedpuder
+huvudkudde=hovedpude huvudlampa=hovedlampe huvudlins=hovedlinse huvudljus=hovedlys huvudlyft=løftehøjde huvudlyfthöjd=løftehøjde
+huvudmaterial=hovedmateriale huvudpanel=hovedpanel huvudplan=hovedhylde huvudram=hovedramme huvudrum=hovedrum huvudrör=hovedrør huvudsakligt=primært
+huvudskiva=hovedplade huvudskärm=hovedskærm huvudslang=hovedslange huvudspjut=hovedspyd huvudströmbrytare=hovedafbryder huvudstången=hovedstangen
+huvudstångens=hovedstangens huvudstöd=hovedstøtte huvudsäck=hovedsæk huvudtank=hovedtank huvudtankens=hovedtankens huvudtyp=hovedtype
+huvudutrymme=hovedrum hv=HV hybrid hybridregulator hybridväxelriktare=hybridinverter hydda=hytte hyddan=hulen hydraulaggregat=hydraulikaggregat
+hydraulcylinder=hydraulikcylinder hydraulcylindrar=hydraulikcylindre hydraulik hydraulisk hydrauliska=hydrauliske hydrauliskt=hydraulisk
+hydraulolja=hydraulikolie hydraulpump=hydraulikpumpe hydraulslangar=hydraulikslanger hydrofor=husvandværk hydroponik=hydroponi
+hydroponiskt=hydroponisk hydrostatisk hylla=hylde hyllan=hylden hyllans=hyldens hyllast=hyldebelastning hyllavstånd=afstand_mellem_hylder
+hyllbelastning=hyldebelastning hyllbotten=hyldebund hyllbrädans=hyldens hyllfack=hylderum hyllfackens=hylderummenes hyllfacket=hylderummet
+hyllhöjd=hyldehøjde hyllhöjder=hyldehøjder hylljustering=hyldejustering hyllkapacitet=hyldens_bæreevne hyllkonsol=hyldeknægt hyllkonsoler=hyldeknægte
+hyllmaterial=hyldemateriale hyllmått=hyldens_mål hyllnät=hyldenet hyllnätets=hyldenettets hyllor=hylder hyllorna=hylderne hyllornas=hyldernes
+hyllparti=hyldesektion hyllplan=hylder hyllplanen=hylderne hyllplanens=hyldernes hyllplanet=hylden hyllplanets=hyldens hyllplansmått=hyldens_mål
+hyllplansstorlek=hyldestørrelse hyllsektion=hyldesektion hyllstorlek=hyldestørrelse hyllställ=hyldestativ hyllstöd=hyldebærere
+hylltjocklek=hyldetykkelse hylltorn=hyldetårn hyllvinklar=hyldevinkler hyllvåning=hylde hyllyta=hyldeflade hyllägen=hyldepositioner hylsa=top
+hylsans=bøsningens hylschuckar=hylsepatroner hylsmaterial=toppenes_materiale hylsmått=bøsningsmål hylsnyckel=topnøgle hylsnyckelsats=topnøglesæt
+hylsor=toppe hylsornas=muffernes hylsstorlekar=topstørrelser hylsstängernas=topnøglernes hylsverktyg=topnøgleværktøj hytt=kabine
+hyvelbredd=høvlebredde hz=Hz hål=huller håla=hule hålan=hulen hålans=hulens hålavstånd=hulafstand hålbild=hulmønster håldiameter=huldiameter
+hålen=hullerne hålens=hullernes hålets=hullets hålgenomgång=hulgennemgang hålkammarplast=kanalplast hålkapacitet=hulkapacitet håll=hold hålla=holde
+hållarbåge=holderbue hållare=holdere hållaren=holderen hållarens=holderens hållarna=holderne hållarnas=holdernes hållbarhet=holdbarhed hållen=siderne
+håller=holder hållfast=stærk hållområde=spændeområde hålls=holdes hålltemperatur=holdetemperatur hålmått=hulmål hålor=huler hålornas=hulernes
+hålplank=hulplade hålplanket=hulpladen hålplatta=hulplade hålplattan=hulpladen hålplåt=hulplade hålplåtar=hulplader hålpositionerna=hullerne
+håls=hullers hålskiva=hulskive hålskivor=hulplader hålskydd=huldæksler hålslagare=hulstanser hålstolpar=hulstolper hålstorlek=hulstørrelse
+hålstorlekar=hulstørrelser hålsåg=hulsav hålsågar=hulsave håltagning=huludskæring håltagningsmått=udskæringsmål hålvägg=perforeret_plade hård
+hårda=hårde hårdglassmaskin=ismaskine hårdhet=hårdhed hårdmetall=hårdmetal hårdplast=hård_plast hårdskaligt=med_hård_skal hårdvara=beslag
+hårkors=trådkors hårnålsben=hårnåleben hårt=hårdt häck=hæk häcksax=hækkeklipper häcksaxblad=hækkeklipperklinge häftklamrar=hæfteklammer
+häftpistol=hæftepistol häftpistoltyp=type_hæftepistol hällar=kogeplader händerna=hænderne hängande=hængende hängare=ophæng hängbox=hængeskab
+hängbro=hængebro hänge=vedhæng hänger=hænger hängfack=hængerum hängfåtölj=hængestol hänghål=ophængshuller hänghöjd=ophængningshøjde
+hängkabel=hængekabel hängkedjor=hængekæder hängkorg=hængekurv hänglampa=pendel hänglås=hængelås hänglåsmaterial=hængelåsmateriale
+hänglängd=hængelængde hängmappar=hængemapper hängmatta=hængekøje hängmattan=hængekøjen hängmattans=hængekøjens hängmattelängd=hængekøjelængde
+hängmattestativ=hængekøjestativ hängmattor=hængekøjer hängrum=hængeplads hängrännor=tagrender hängs=hænges hängstol=hængestol hängstång=tøjstang
+hängstången=bøjlestangen hängstångens=bøjlestangens hängstänger=bøjlestænger hängstängerna=tøjstængerne hängutrymme=hængeplads
+hängutrymmet=hængepladsen hängyta=hængeflade hängytor=hængeflader här=her härdad=hærdet härdat=hærdet hästkraft=hestekraft hästkrafter=hestekræfter
+hästsvansgräs=padderok häxskratt=heksegrin höft=hofte höfter=hofter hög=høj höga=høje högbeständigt=meget_holdbart högborosilikatglas=borosilikatglas
+högdensitetsnät=tæt_net högdensitetspolyeten=HDPE högdensitetsskiva=højdensitetsplade högdensitetsskum=skum_med_høj_densitet
+högdensitetssvamp=højdensitetsskum högdensitetsträ=højdensitetstræ högelastiskt=højelastisk höger=højre högerhängda=højrehængte högerhänt=højrehåndet
+högfast=højstyrke högglans=højglans högglanssvart=sort_højglans högglansvit=hvid_højglans högglansyta=højglans höghastighetsstål=hurtigstål
+höghållfast=ekstra_stærk höghårt=ekstra_hårdt högkolhaltigt=med_højt_kulstofindhold högkolstål=højkulstofstål höglyftsdomkraft=højløftsdonkraft
+högmolekylär=højmolekylær högmomentmotor=motor_med_højt_moment högnivå=højniveau högra=højre högre=højere högskåp=højskab högst=højst högsta=højeste
+högt=højt högtalare=højttaler högtalarstorlek=højttalerstørrelse högtalartyp=højttalertype högtemperatur=høj_temperatur
+högtemperaturfärg=varmebestandig_maling högtemperaturpulverlack=varmefast_pulverlak högtemperaturpulverlackering=varmefast_pulverlakering
+högtransparent=ekstra_klar högtryck=højtryk högtrycksledningens=højtryksrørets högtrycksläge=højtrykstilstand högtrycksmätare=højtryksmåler
+högtrycksrör=højtryksrør högtrycksrörets=højtryksrørets högtrycksskydd=højtrykssikring högtrycksslang=højtryksslange
+högtrycksslangens=højtryksslangens högtrycksstopp=stop_ved_højt_tryk högtryckstvätt=højtryksrenser högvit=kridhvid höj=hæv höjd=højde höjden=højden
+höjdenheter=højdeenheder höjder=højder höjdinställning=højdeindstilling höjdinställningar=højdeindstillinger höjdintervall=højdeområde
+höjdjusterbar=højdejusterbar höjdjusterbara=højdejusterbare höjdjusterbart=højdejusterbart höjdjustering=højdejustering
+höjdjusteringsområde=højdejustering höjdled=højden höjdlyftområde=højdeområde höjdlåsning=højdelås höjdläge=højdeindstilling höjdlägen=højdepositioner
+höjdläget=højdepositionen höjdmått=højdemål höjdnivåer=højdetrin höjdområde=højdeområde höjdreglage=højdegreb höjdreglerbar=højdejusterbar
+höjdreglering=højderegulering höjdskillnad=højdeforskel höjdställbart=højdejusterbart höjdvisning=højdevisning höjs=hæves hölje=hylster
+höljesmaterial=kabinetmateriale höljet=kabinettet höljets=kabinettets höljsmaterial=husets_materiale höns=høns hönsgym=hønselegeplads
+hönsgård=hønsegård hönsgården=hønsegården hönsholk=redekasse_til_høns hönsholkar=redekasser hönshus=hønsehus hönslucka=hønselåge
+hörlurar=hovedtelefoner hörlursuttag=hovedtelefonstik hörn=hjørne hörnbeslag=hjørnebeslag hörnblomma=hjørneblomst hörnblommans=hjørneblomstens
+hörnbukett=hjørnebuket hörnbäddsoffan=hjørnesovesofaen hörnet=hjørnet hörnfel=hjørnefejl hörnfickor=hjørnelommer hörnfästen=hjørnebeslag
+hörnhylla=hjørnehylde hörnkopplingar=hjørnekoblinger hörnkopplingens=hjørnekoblingens hörnplattform=hjørneplatform hörns=kantet
+hörnskrivbord=hjørneskrivebord hörnsoffa=hjørnesofa hörnsoffan=hjørnesofaen hörnsoffor=hjørnesofaer hörnspalje=hjørneespalier hörnstol=hjørnestol
+hörnstycken=hjørnestykker höspjutsgränssnitt=høspydsbeslag höställ=høhæk i i-typ=I-type ibiza=Ibiza icke=ikke icke-elektrisk=ikke_elektrisk
+icke-kondenserande=ikke-kondenserende icke-metalliska=ikke-metalliske icke-vävt=ikke-vævet ideal=ideel iec=IEC igbt=IGBT igbt-inverter=IGBT-inverter
+ihop=sammen ihopfälld=foldet_sammen ihopfällt=foldet_sammen ihopsatt=sammensat ihopskjutet=skubbet_sammen ihopställda=stillet_sammen
+ihopvikt=foldet_sammen ihålig=hul ihåligt=hult ii=II iii illustrerad=illustreret iläggsskiva=tillægsplade imitation imiterat=imiteret impedans
+impeller=pumpehjul impellersteg=pumpehjulstrin in=ind in-lb inbyggd=indbygget inbyggda=indbyggede inbyggnad=indbygning inbyggnadsmått=indbygningsmål
+inbyggnadssats=indbygningssæt inbyggt=indbygget indelning=inddeling indikator indikatorlampor=indikatorlamper indirekt=indirekte
+individuell=individuel indragbar=indtrækkelig indragbart=indtrækkeligt indragen=tilbagetrukket indraget=trukket_ind induktion
+induktionshäll=induktionskogeplade induktionsmotor induktionsvärmare=induktionsvarmer industribruk=industribrug industriell=industriel industrihjul
+ineffekt=indgangseffekt inflationsfläkt=oppustningsblæser infraröd=infrarød infravärmare=infrarød_varmer infrekvens=indgangsfrekvens
+infällbar=kan_klappes_ind infällbara=kan_klappes_ind infällbart=indklappeligt infälld=indfældet infällda=indbyggede infällning=indfældning
+infällt=indbygget infästning=montering inga=ingen ingen inget=intet ingjutna=støbt_ind ingrediensbehållare=ingrediensbeholder ingredienstank
+ingående=indgående ingång=indgang ingångar=indgange ingången=indgangen ingångens=indgangens ingångsbatteriet=indgangsbatteriet ingångsdörr=indgangsdør
+ingångseffekt=indgangseffekt ingångsfas=indgangsfase ingångsfrekvens=indgangsfrekvens ingångshöjd=indgangshøjde ingångskapacitet=indgangskapacitet
+ingångskontakt=indgangsstik ingångskänslighet=indgangsfølsomhed ingångsreducerare=indsnævring_af_flyvespalten ingångsspänning=indgangsspænding
+ingångsström=indgangsstrøm ingår=medfølger inhg=inHg inhägnad=indhegning inifrån=indefra injektortyp=injektortype inkapslad=indkapslet inkast=indkast
+inkastets=indkastets inkastöppning=indkaståbning inkastöppningar=indkastningshuller inkl inkluderar=inkluderer inklusive
+inkopplingsspänning=tilslutningsspænding inkubator=rugemaskine inline-kanalfläkt=inline-kanalventilator inlopp=indløb inloppets=indløbets
+inlopps=indløbs inloppsadapter=indløbsadapter inloppsanslutning=indløbstilslutning inloppsanslutningar=indløbstilslutninger
+inloppsdiameter=indløbets_diameter inloppskoppling=indløbskobling inloppsport=indløb inloppsportar=indløbsporte inloppsrör=indløbsrør
+inloppsrörets=indløbsrørets inloppsslang=indløbsslange inloppsslangens=indløbsslangens inloppsstorlek=indløbsstørrelse
+inloppstemperatur=indløbstemperatur inloppstryck=indgangstryk inloppsvattnets=indløbsvandets inlägg=indlæg inmatningsbord=fødebord innan=før
+innanför=inden_for inne=inde innehåll=indhold innehåller=indeholder inner=indre inneravstånd=indvendig_afstand innerbehållare=inderbeholder
+innerbredd=indvendig_bredde innerdiameter=indvendig_diameter innerdjup=indvendig_dybde innerdörr=inderdør innerfack=inderrum innerfickor=inderlommer
+innerfoder=inderfor innergänga=indvendigt_gevind innerhandskar=inderhandsker innerhink=inderspand innerhinkar=inderspande innerhinken=inderspanden
+innerhinkens=inderspandens innerhyllans=inderhyldens innerhålsdiameter=indvendig_huldiameter innerhöjd=indvendig_højde innerhörn=indvendige_hjørner
+innerkoppar=inderkopper innerkudde=inderpude innerkärl=inderbeholdere innerlådans=inderkassens innerlådor=inderskuffer
+innermaterial=indvendigt_materiale innermått=indvendige_mål innernivåer=indvendige_etager innerpåse=inderpose innerram=inderramme innerrum=inderrum
+innerrör=indre_rør innerst=inderst innerstomme=inderstel innersula=indersål innersäck=inderpose innersäckar=inderposer innertak=inderlåg
+innertank=indertank innerutrymme=indvendig_plads innervagnens=inderslædens innervolym=indvendigt_rumfang innervägg=indervæg
+inneröppning=indvendig_åbning inom=inden_for inomhus=indendørs inomhusbruk=indendørs_brug inomhusrum=indendørs_rum inre=indvendige
+inredning=indretning inriktning=retning inräknad=medregnet inräknade=medregnet inräknat=medregnet insamling=opsamling insats=indsats
+insatsblad=tillægsplade insatsens=indsatsens insektsnät=insektnet insex=unbrako insexhylsa=unbrakotop insexhylsadapter=unbrakoadapter
+insexhylsor=unbrakotoppe insexnyckel=unbrakonøgle insexnycklar=unbrakonøgler insexskruv=unbrakoskrue insexskruvar=unbrakoskruer insida=inderside
+insidan=indersiden inslag=indslag inspelning=optagelse inspelningsfunktion=optagefunktion insprutare=indsprøjter inspänning=indgangsspænding
+installation=montering installationen=monteringen installationsanvisning=monteringsvejledning installationsanvisningar=monteringsvejledning
+installationsbredd=monteringsbredde installationsdjup=installationsdybde installationsguide=monteringsvejledning installationshöjd=monteringshøjde
+installationskrok=monteringskrog installationsmanual=monteringsvejledning installationsmetod=monteringsmetode installationsmått=monteringsmål
+installationsplats=placering installationssats=installationssæt installationsstorlek=monteringsstørrelse installationstillbehör=monteringstilbehør
+installationstyp=montering installationsverktyg=monteringsværktøj installationsöppning=monteringsåbning installationsöppningens=monteringsåbningens
+installerad=monteret installeras=installeres insteg=trin insticksystem=stiksystem instruktion=vejledning instruktioner=vejledning
+instruktionsmanual=brugsanvisning instrumentljud=instrumentlyde instrumentmaterial=instrumentets_materiale inström=indgangsstrøm inställbar=justerbar
+inställning=indstilling inställningar=indstillinger inställningsnivåer=indstillingstrin inställningsområde=indstillingsområde insug=indsugning
+insugningskoppling=sugekobling insugsanslutning=sugetilslutning insugsgaller=indsugningsgitter insynsskydd=afskærmning insynsskärm=afskærmning
+insytt=indsyet insättningsbrickan=indsatsbakken inte=ikke integrerad=integreret integrerade=integrerede integrerat=indbygget intel=Intel intensitet
+intensiteter intensitetsnivåer=intensitetstrin intensiv intermittens intermittenscykel=intermittensfaktor intermittent=med_pauser intern
+internminne=intern_hukommelse internt=intern inuti=indeni inversionsbänk=inversionsbænk inversionsvinklar=vinkler invikt=indfoldet invändig=indvendig
+invändiga=indvendige invändigt=indvendigt ios=iOS ip=IP ip-klass=IP-klasse ip-klassning=IP-klasse ips=IPS ips-skärm=IPS-skærm ipx=IPX ir=IR
+irismembran=irisblænde is isankare=isanker isbehållare=isbeholder isbehållarens=isbeholderens isbitar=isterninger isbitens=isterningens
+isbitsmaskin=isterningmaskine isbjörn=isbjørn isbjörnsunge=isbjørneunge isblockform=isblokform isblå isboll=iskugle isbollens=iskuglens isbox=isboks
+isbricka=isbakke isbrickor=isterningbakker isens isfack=isrum isfisketält=isfisketelt isform ishållning=holder_på_isen iskapacitet
+iskorg=isterningkurv iskruvbara=skrues_i iskubsceller=isterningceller islager=islag islagringskapacitet=plads_til_is ismaskin=ismaskine iso=ISO
+isolationsklass=isolationsklasse isolationsresistans=isolationsmodstand isolerad=isoleret isolerat=isoleret isolering isoleringens
+isoleringsbomull=isolerende_vat isoleringsklass=isolationsklasse isoleringslager=isoleringslag isoleringsskikt=isoleringslag isoleringstid
+isoleringstjocklek=isoleringstykkelse isportionerare=isportioneringsske isproduktion ispåsar=isposer isskopa=isskovl isskyffel=isskovl
+isskärningskapacitet=isknuserkapacitet istillverkningstid=tid_til_at_lave_is istjocklek=istykkelse istång=istang istärningsform=isterningbakke
+isärtagen=skilt_ad itx iv ixpe=IXPE j-formad=J-formet j-formade=J-formede j-hakarnas=J-krogenes j-krok=J-krog j-krokar=J-kroge j-typ=J-type ja
+jaktstol=jagtstol jakttält=jagttelt jalusifläkt=ventilator_med_lameller japansk jerseybomull=bomuldsjersey jetpump=jetpumpe joggingvagn
+johnson=Johnson jonkoncentration=ionkoncentration jord jordad=jordet jordankare=jordanker jordborr=jordbor jorden jordfräs=jordfræser jordkabel
+jordkapacitet=jordvolumen jordpinnar=jordpløkker jordpålar=jordpæle jordspetsens=jordspydets jordspett=jordspyd jordspettset=sæt_jordspyd
+jordspik=jordspyd jordspikar=jordspyd jordspjut=jordspyd jordvolym=jordvolumen jpg=JPG julfigur=julefigur julgran=juletræ julgranar=juletræer
+julgranspynt=juletræspynt julgransskydd=juletræsovertræk julkrans=julekrans julkulor=julekugler julmusik=julemusik julren=julerensdyr julröd=julerød
+jultomte=julemand julyktstolpe=julelygtepæl juniorsäng=juniorseng justeras=justeres justerbar justerbara=justerbare justerbart justering
+justeringshål=justeringshuller justeringshöjd=justeringshøjde justeringsläge=justeringstilstand justeringsnivåer=justeringstrin
+justeringsnoggrannhet=justeringsnøjagtighed justeringsområde justerskruv=justerskrue justerskruvar=justerskruer justersteg=justeringstrin jute
+jutelindning=juteviklet juterep=jutereb jutesnöre=jutesnor jutestammar=jutestammer jämn=jævn jämnt=jævnt järn=jern järnbas=jernfod
+järnbeslag=jernbeslag järnblock=jernblok järngaller=jerngitter järnnät=jernnet järnpanna=jernpande järnpellets=jerngranulat järnplåt=jernplade
+järnram=jernramme järnrör=jernrør järnrörsstöd=jernrørsstøtte järnsand=jernsand järnspray=jernspray järnstomme=jernstel järnstänger=jernstænger
+järntråd=jerntråd jäsa=hæve jäskärl=gæringstank jästslamventil=bundventil k-formade=K-formede k-typ=K-type ka=kA kabel kabelansluten=kablet
+kabelanslutning=kabel kabelband=kabelbindere kabelbox=kabelboks kabeldiameter kabeldrag=kabeltræk kabeldragare=kabeltrækker
+kabeldragens=kabeltrækkenes kabelgenomföring=kabelgennemføring kabelgenomföringar=kabelgennemføringer kabelhantering=kabelstyring kabelhål=kabelhuller
+kabelhålets=kabelhullets kabelhållare=kabelholdere kabelhöjd=kabelhøjde kabellängd=kabellængde kabelmaterial=kabelmateriale kabeln=kablet
+kabelns=kablets kabelräcke=wirerækværk kabelräckessats=sæt_til_wirerækværk kabelsats=kabelsæt kabelsax=kabelsaks kabelskor=kabelsko
+kabelskyddshylsor=beskyttelsesrør_til_kabel kabelskyddsramp=kabelbro kabelspecifikation kabelstam=ledningsnet kabelstorlek=kabelstørrelse
+kabeltestare=kabeltester kabeltestaren=kabeltesteren kabeltjocklek=kabeltykkelse kabeltyp=kabeltype kabeltyper kabin=kabine kabingolv=kabinegulv
+kabinmått=kabinemål kabintält=kabinetelt kablar=kabler kaffe kaffebrun kaffebrunt=kaffebrun kaffehörna=kaffehjørne kajaker=kajakker
+kajakställ=kajakholder kajakvagn=kajakvogn kakdekoreringsmaskin=maskine_til_kagepynt kakel=fliser kakelklar=klar_til_fliser kakelskärare=fliseskærer
+kakhöjd=kagehøjde kaki kakkrämspridare=cremefordeler_til_kager kakstorlek=kagestørrelse kaktus kaliber kalibrering
+kalibreringslösningar=kalibreringsvæsker kalibreringsvikter=kalibreringslodder kalibreringsvärden=kalibreringsværdier kalkad=kalket kalkat=kalket
+kall=kold kalla=kolde kallgalvaniserad=koldgalvaniseret kallkapsåg=koldsav kallluftsdiffusion=koldluftsdiffusion kallt=koldt kallvalsad=koldvalset
+kallvalsat=koldvalset kallvattenhållning=holder_vandet_koldt kallvit=koldhvid kallvitt=kold_hvid kalorier kamavstånd=kamafstand kamel kamelia kamera
+kameradiameter kamerahuvud=kamerahoved kamerahölje=kamerahus kameralins=kameralinse kameralängd=kameralængde kameramaterial=kameramateriale
+kameran=kameraet kamerans=kameraets kamerapixlar=kamerapixels kameraupplösning=kameraopløsning kameror=kameraer kamin=pejs kaminen=pejsen
+kamininsats=pejseindsats kamininsatsen=pejseindsatsen kammare=kammer kammaren=kammeret kammarens=kammerets kammarlucka=kammerlåge
+kammarmaterial=kammerets_materiale kammarstorlek=kammerstørrelse kammarvakuumförseglare=vakuumpakker_med_kammer
+kammarvakuumförslutare=vakuumpakker_med_kammer kammarvolym=kammerrumfang kamouflage=camouflage kamouflagemönster=camouflagemønster
+kamouflagetyg=camouflagestof kan kanadensisk=canadisk kanal kanaldiameter kanalens kanaler kanalernas=kanalernes kanalfläkt=kanalventilator
+kanalfläktsats=kanalventilatorsæt kanalmått=kanalmål kanalsförstärkare=kanals_forstærker kanalslang=kanalslange kanalstorlek=kanalstørrelse kanalstål
+kanalsydd=kanalsyet kanalöppning=kanalåbning kanin kaniner kaninhage=kaningård kaninhus=kaninbur kanna=kande kannans=kandens kannor=kander kant
+kantad=kantet kantavkänning=kantregistrering kantband=kantbånd kantbehandling kantborste=kantbørste kantbredd=kantbredde kantdelar=kantstykker
+kantdesign=kant kanten kantens kanter kantfattning=kantning kantficka=kantlomme kanthöjd=kanthøjde kantin=kantine kantiner kantlinjer
+kantlist=kantliste kantlister kantremsa=kantstrimmel kants=kantede kantskydd=kantbeskyttelse kantstycken=kantstykker kantstyckets=kantstykkets
+kantstöd=kantstøtte kanttjocklek=kanttykkelse kap kapacitet kapade=afskårne kapas=skæres kapbredd=snitbredde kapdiameter=klingediameter
+kapdjup=snitdybde kapell=overtræk kapkapacitet=snitkapacitet kaplängd=snitlængde kapprum=garderobe kapsling kapslingsklass=kapslingsklasse
+kapsylöppnare=oplukker kar karabinhakar=karabinhager karbid karbinhakar=karabinhager karbinhake=karabinhage karbonfiber=kulfiber
+karbonfiberrör=kulfiberrør karboniserad=karboniseret karburerat=indsatshærdet kardborrband=velcro kardborre=velcro kardborreband=velcro
+kardborrefäst=fastgjort_med_burrebånd kardborrefäste=velcrofæste kardborrefästen=burrebånd kardborreknäppning=velcrolukning
+kardborrfästen=velcrobeslag karm karmstol=armstol kartong=karton kartonger=kasser kartongkrok=papkrog kassaskåp=pengeskab kassett=kassette kast
+kastanjegrå kastlängd=kastelængde kastlängder=kastelængder kastpåsar=kasteposer kastring=kastering kastringar=kasteringe kastrull=kasserolle
+kastruller=kasseroller kategori katt=kat kattbo=kattehule kattbox=katteboks kattbädd=katteseng kattens katter=katte kattfoder=kattefoder
+kattformad=katteformet kattformat=katteformet kattgrotta=kattehule katthjul=kattehjul katthus=kattehus katthåla=kattehule kattkorg=kattekurv
+kattlucka=kattelem kattluckans=kattelemmens kattlåda=kattebakke kattlådans=kattebakkens kattlådemöbel=møbel_til_kattebakke kattlådor=kattebakker
+kattlådsskåp=skab_til_kattebakke kattmatta=kattemåtte kattrappa=kattetrappe kattsandsmatta=måtte_til_kattegrus kattträd=kradsetræ
+kattträningshjul=kattehjul kattunnel=kattetunnel kattvikt=kattevægt kattöppning=katteåbning kausar=kovser kautschukträ=gummitræ
+kavajgalgar=jakkebøjler kaveldun=dunhammer kd-c=KD-C kedja=kæde kedjan=kæden kedjans=kædens kedjebindare=kædestrammer kedjediameter=kædediameter
+kedjedrift=kædetræk kedjedriven=kædetrukket kedjeharv=kædeharve kedjeklass=kædeklasse kedjekoppling=seriekobling kedjekrok=kædekrog
+kedjekvalitet=kædekvalitet kedjelängd=kædelængde kedjelänk=kædeled kedjelänkar=kædeled kedjematerial=kædemateriale kedjeoljetank=kædeolietank
+kedjeoljetankens=kædeolietankens kedjespecifikationer=kædespecifikationer kedjespännare=kædestrammere kedjestorlek=kædestørrelse
+kedjeströmbrytare=snoretræk kedjetelfer=kædetalje kedjetjocklek=kædetykkelse kedjor=kæder kedjornas=kædernes kemtvätt=kemisk_rensning
+keppress=kasketpresse keps=kasket kepsar=kasketter kepspress=kasketpresse keramik keramikhäll=keramisk_kogeplade keramikskiva=keramisk_plade
+keramikskålar=keramikskåle keramiksten=keramisk_sten keramisk keramiska=keramiske keramiskt=keramisk kettlebell kettlebellhandtag=kettlebellgreb
+kettlebellhylla=kettlebellhylde kettlebells kettlebellstång=kettlebellstang kexstorlekar=lamelstørrelser keyboard keyboardpiano=keyboard kg kg-m
+kg-setet=kg-sættet kg-skiva=kg-skive kgf khaki khakifärgat=khaki khz=kHz kickboxning=kickboksning kickdyna=sparkepude kilar=kiler
+kilformade=kileformede kilo=kg kilometer kilspår=notgang king kinomap=Kinomap kippfunktion=vippefunktion kipplåda=vippeskuffe kisel=silicium
+kiselbrons=siliciumbronze kiselbronstråd=siliciumbronzetråd kiselnitrid=siliciumnitrid kiselsand=kvartssand kissdyna=tissepude kisspad=tissepude
+kista=kasse kistan=kassen kisthöjder=kassehøjder kistor=kasser kit=sæt kitkvantitet=antal_sæt kittelns=kedlens kjol=skørt klaff=klap klaffar=klapper
+klaffarna=klapperne klaffarnas=klappernes klaffbord=klapbord klaffdörr=klapdør klaffen=klappen klaffens=klappens klaffluckor=klaplåger
+klaffmaterial=klapmateriale klaffmått=klapmål klaffskiva=klapplade klaffskivan=klapladen klaffskivans=klappladens klaffskåp=klapskab
+klaffskåpet=klapskabet klaffstorlek=klapstørrelse klammer klammerlängd=klammelængde klammertyper=klammetyper klammervinklar=klammevinkler
+klamrar=klammer klappstolar=klapstole klar klara=klare klarar=klarer klarlackad=klarlakeret klarröd=klar_rød klart klarvit=klar_hvid klasar=klaser
+klass=klasse klassad=klassificeret klassificeringsnät=sorteringssi klassisk klassiska=klassiske klassning=klassificering klaviatur kliborste=kløbørste
+klick=klik klicklås=kliklås klickmontering=klikmontering klinga=klinge klingor=klinger klippa=klippe klippbredd=klippebredde
+klippdiameter=klippediameter klipphöjd=klippehøjde klippkapacitet=klippekapacitet klipplängd=klippelængde klippset=klippesæt klips=clips
+klisterdynor=klæbepuder klistermärke=klistermærke klivsteg=trin klocka=ur klockor=ure klockspel=klokkespil klockuppdragare=urbevæger klor
+klossar=klodser klot=kugle klotarmaturer=kuglelamper klotens=kuglernes klotets=kuglens klotformad=kugleformet klotkapacitet=plads_til_kugler
+klubbor=køller klyvbredd=kløvebredde klyvkapacitet=kløvekapacitet klädd=betrukket klädda=beklædte kläder=tøj klädhängare=tøjstativ klädsel=betræk
+klädseln=betrækket klädstång=tøjstang klädstången=tøjstangen klädställ=tøjstativ klädställning=tøjstativ klädstänger=tøjstænger
+klädutrymme=plads_til_tøj klämbara=påspændte klämbrickor=klemskiver klämfäste=klembeslag klämfästen=klemmebeslag klämhöjd=klemhøjde
+klämjustering=klemmejustering klämkablar=kabler_med_klemmer klämkraft=klemkraft klämlås=klemlås klämma=klemme klämman=klemmen klämmans=klemmens
+klämmontage=klemmebeslag klämmontering=klemmebeslag klämmor=klemmer klämning=opspænding klämområde=klemområde klämrullar=klemruller
+klämöppning=klemåbning klätt=beklædt klätterset=klatresæt klätterstegar=klatrestiger klättervägg=klatrevæg klätterväggset=klatrevægsæt
+klättrande=klatrende klättrar=klatrer klösbo=kradsehule klösborste=kradsebørste klösbräda=kradsebræt klösklot=kradsekugle klösmatta=kradsemåtte
+klösmöbel=kradsemøbel klöspelare=kradsestolpe klösplatta=kradseplade klösramp=kradserampe klösskiva=kradseplade klösstam=kradsestamme
+klösstammar=kradsestammer klösstolpar=kradsestolper klösstolpe=kradsestolpe klösträd=kradsetræ klösträdets=kradsetræets klöstunna=kradsetønde
+klösvägg=kradsevæg klösyta=kradseflade km kn=kN knapp=knap knapp-led=knap-LED knappad=med_knapper knappar=knapper knappbelysning=lys_i_knapperne
+knappcell=knapcelle knappcellsbatterier=knapcellebatterier knappdelar=badgedele knappens=badgens knapplås=knaplås knappmaskin=badgemaskine
+knappmaskiner=badgemaskiner knappsats=tastatur knappsatsinmatning=tastatur knappstoppat=knappolstret knappstorlek=badgestørrelse knappt=knap
+knapptillverkning=badgefremstilling kniv knivar=knive knivhållare=knivholder knivram=knivramme knivsatser=knivsæt knivstorlek=knivstørrelse knop=knob
+knoppar=knopper knutet=knyttet knutlöst=knudefrit knytband=bindebånd knådande=æltende knådlägen=æltemåder knådningskapacitet=æltekapacitet
+knådpunkter=æltepunkter knäbänk=knæbænk knäböjsmaskin=squatmaskine knädyna=knæhynde knädynan=knæhynden knädynans=knæhyndens knädynor=knæhynder
+knälyftsstation=knæløftstation knäpall=knæskammel knästol=knæstol knästöd=knæstøtte knäutrymme=knæplads ko koboltblå kockkniv=kokkekniv kod=kode koder
+kodförsök=kodeforsøg kodlås=kodelås kodlängd=kodens_længde kodtyp=lås koffert=kuffert koffertar=kufferter kohud=okselæder koja=hule kojan=hulen
+kojor=huler kokaren=kedlen kokarens=kedlens kokkärl=kogegrej kokkärlsset=kogegrejssæt kokläge=kogetilstand kokosskalskol=kokosskalskul
+kokplattans=kogepladens kokplattor=kogeplader koktid=kogetid kokzoner=kogezoner kol=kul kolad=forkullet kolbalja=kulbalje kolbehållare=kulbeholder
+kolblå=mørkeblå kolborstar=kulbørster koldgrå=kulgrå koldioxid=kuldioxid koldioxidmätare=CO₂-måler kolfiber=kulfiber kolfiberelement=kulfiberelement
+kolfiberlook=kulfiberlook kolfibermönster=kulfibermønster kolfilter=kulfilter kolgaller=kulrist kolgallrets=kulristens kolgrill=kulgrill kolgrå=kulgrå
+kolhalt=kulstofindhold kolhållare=kulholder kollisions kolmängd=kulmængde kolonn=søjle kolpanna=kulpande kolstål=kulstofstål
+kolstålplatta=kulstålsplade kolstålplåt=kulstålsplade kolstålsplatta=kulstålsplade kolstålsram=kulstofstålramme kolumn=søjle kolumnen=søjlen
+kolumnens=søjlens kolumner=kolonner kolumnernas=søjlernes kolv=stempel kolvar=stempler kolvborrning=stempelboring kolven=stemplet
+kolvhuvud=stempelhoved kolvhål=stempelhul kolvpress=stempelpresse kolvpump=stempelpumpe kolvstång=stempelstang kolvstångens=stempelstangens
+kolvtång=stempeltang kombination kombinationsalternativ=kombinationer kombinationskod kombinationskrok=kombinationskrog kombinationslås
+kombinationsnyckel=ringgaffelnøgle kombinationsnyckelsats=ringgaffelnøglesæt kombinationsset=kombinationssæt kombinationstång=kombinationstang
+kombinerad=kombineret kombisvets=kombisvejser kommersiell=erhverv kommersiella=professionelle kommersiellt=professionelt kommunikation kompakt
+kompakta=kompakte kompaktlastare=kompaktlæsser kompatibel kompatibelt=kompatibel kompatibilitet kompatibla=kompatible komplett=komplet komponenter
+komposit komposit-pvc=komposit-PVC kompositbotten=kompositbund kompositfilm kompostbehållare=kompostbeholder komposter kompression
+kompressionskraft=trykkraft kompressionsmätare=kompressionsmåler kompressionsområde kompressionsslag kompressionstestare=kompressionstester kompressor
+kompressoreffekt kompressorkylbox=kompressorkøleboks kompressorkylskåp=kompressorkøleboks kompressorns=kompressorens
+kompressorstorlek=kompressorstørrelse kompressortyp=kompressortype komprimerad=komprimeret komprimeringsdjup=komprimeringsdybde komprimeringskraft
+komönstring=komønster kon=kegle koncentration koncentriska=koncentriske kondensator kondensatormotor kondensfri=uden_kondens kondensor
+konditionsträning=konditionstræning koner=kegler konfiguration konfigurationer konisk koniska=koniske konor=konusser konsolbord konsoler=konsoller
+konstant konstbomull=polyesterfyld konstgjord=kunstig konstgjorda=kunstige konstgjort=kunstigt konstgräs=kunstgræs konstgräsmatta=kunstgræstæppe
+konstgräsplattor=kunstgræsfliser konstlinne=kunsthør konstläder=kunstlæder konstmink=kunstmink konstmossa=kunstigt_mos konstpäls=kunstpels
+konstrattan=polyrattan konstrotting=polyrattan konstruerat=konstrueret konstruktion konstruktionsstål konstsnö=kunstsne konstträ=kunsttræ
+konstväxt=kunstig_plante konstväxter=kunstige_planter kontakt=stik kontaktens=stikkets kontakter kontakthjul kontaktmätning=kontaktmåling
+kontaktsvetsning=kontaktsvejsning kontakttyp=stik kontinuerlig kontinuerliga=kontinuerlige kontinuerligt kontinuitetstest=gennemgangstest
+kontorsfåtölj=kontorstol kontorsstol kontorsstolar=kontorstole kontrastsöm=kontrastsyning kontroll=kontrol kontrollbox=kontrolboks
+kontrollboxen=kontrolboksen kontrollboxens=kontrolboksens kontrollenhet=styreenhed kontroller=betjening kontrollera=kontrollér
+kontrollkabel=styrekabel kontrollläge=styring kontrollmetod=styring kontrollpanel=kontrolpanel kontrollpaneler=kontrolpaneler kontrolltyp=styring
+kontrolltype=styring kontrolläge=styring konverteringseffektivitet=virkningsgrad kopp=kop koppar=kobber koppar-zinklegering=kobber-zink-legering
+kopparfläckar=kobberpletter kopparfritt=kobberfrit kopparfärgade=kobberfarvede kopparkabel=kobberkabel kopparlindning=kobbervikling
+kopparmotor=kobbermotor kopparpläterade=kobberbelagte kopparpläterat=forkobret kopparrör=kobberrør kopparstång=kobberstang kopparton=kobbertone
+koppartråd=kobbertråd koppartrådens=kobbertrådens koppdiameter=kopdiameter koppel=line koppens kopphållare=kopholder kopphöjd=kophøjde
+koppkapacitet=plads_til_kopper kopplas=samles koppling=kobling kopplingar=koblinger kopplingen=koblingen kopplingsdelar=koblingsdele
+kopplingsdosa=samledåse kopplingselement=samleelement kopplingspanel=koblingspanel kopplingsplattor=koblingsplader kopplingsspänne=koblingsspænde
+kopplingsstavar=koblingsstænger kopplingsstorlek=koblingsstørrelse kopplingsstorlekar=koblingsstørrelser kopplingsstycke=koblingsstykke
+kopplingsstycken=samlestykker kopplingsstång=koblingsstang kopplingstyp=koblingstype koppmaterial=kopmateriale koppvolym=kopvolumen
+koppvärmedyna=varmeflade_til_krus korall=koral korallfleece=koralfleece kordierit=cordierit kordsammet=fløjl korduroy=corduroy korg=kurv korgar=kurve
+korgen=kurven korgens=kurvens korgfåtölj=kurvestol korghöjd=kurvens_højde korghöjder=kurvhøjder korgkapacitet=kurvens_kapacitet
+korgmaterial=kurvens_materiale korgmuttrar=burmøtrikker korgmått=kurvens_mål korgstorlek=kurvens_størrelse korgställ=kurvestativ kork
+korkyta=korkflade korn kornstorlek=kornstørrelse kornstorlekar=kornstørrelser korrosionsbeständig=korrosionsbestandig
+korrosionsskyddande=korrosionsbeskyttende korrugerat=bølget korsformad=krydsformet korsformat=korsformet korsfot=krydsfod korslinje=krydslinje
+korslinjelaser=krydslaser korsplatta=krydsplade korsskruvar=krydskærvskruer kort korta=korte kortare=kortere kortaste=korteste kortfodral=kortetuier
+kortkapacitet kortlekar=spil_kort kortlugg=kort_luv kortluggat=kortluvet kortlåda=kortkasse kortplysch=kort_plys kortsida=kort_side
+kortsidan=den_korte_side kortslutning korvar=pølser korvfyllare=pølsestopper korvfyllningsrör=pølsehorn korvrör=pølserør kosmetika=kosmetik
+kottar=kogler kpa=kPa kraft kraftbultar=kraftbolte kraftig kraftiga=kraftige kraftigt kraftpapper=kraftpapir
+kraftpappersetiketter=kraftpapirsetiketter kraftstation=træningstårn kraftstationen=styrkestationen kraftuttagsaxel=kraftudtagsaksel krage=krave
+kran=hane kranadapter=haneadapter kranar=haner kranborstar=hanebørster kranhål=hanehul krannyckel=hanenøgle kransens krantyp=hanetype
+kranventil=haneventil kranventilmaterial=hanens_materiale kranvåg=kranvægt kratta=rive krav kristall=krystal kristallpärlor=krystalperler
+kristallsammet=krystalvelour kristallset=krystalsæt krita=kridt kritor=kridt krok=krog krokar=kroge krokarna=krogene krokarnas=krogenes kroken=krogen
+krokens=krogens krokgap=krogåbning krokhöjd=kroghøjde krokhöjder=kroghøjder kroklag=lag_kroge krokmaterial=krogmateriale krokmått=krogmål
+krokodilklämmor=krokodillenæb krokringar=krogringe kroktjocklek=krogtykkelse kroktyp=krogtype kroköppning=krogåbning kroköppningsstorlek=krogåbning
+krom krom-molybdenstål=krom-molybdæn-stål krom-vanadinstål=krom-vanadium-stål kromad=forkromet kromat=forkromet krompläterad=forkromet
+kromplätering=forkromning kromstål kromvanadinstål=krom-vanadium-stål kromvanadiumstål=krom-vanadium-stål kronblad=kronblade kronbredd=kronebredde
+kropp=krop kroppen kroppens kroppslängd=kropshøjde kroppsmaterial=husets_materiale kroppsstrålar=kropsdyser kroppsstråleområden=kropsdyser
+kroppstjocklek=husets_tykkelse krossat=knust krossningseffektivitet=knusekapacitet kruka=krukke krukan=krukken krukans=krukkens krukmått=krukkens_mål
+krukor=krukker krukstorlek=krukkestørrelse krukställ=krukkeholder kryddhylla=krydderihylde kryddhyllor=krydderihylder kryddströare=krydderistrøer
+krympa=krympe krympområde=krympeområde krympplast=krympefolie krympplastens=krympefoliens krympslang=krympeflex krympslangar=krympeslanger
+krymptång=krympetang kryper=kravler kryppall=rullebræt kryss=kryds kryssbom=krydsstiver kryssfot=krydsfod kryssförband=krydsafstivning
+krysskruvmejsel=krydskærvskruetrækker kräm=creme krämfärgat=cremefarvet krämvit=cremehvid krämvita=cremehvide krämvitt=cremehvid kräver=kræver
+krävs=kræves kub=kube kubens kuber kubhylla=kubereol kubikfot=kubikfod kubikmeter kuddar=puder kuddarnas=pudernes kudde=pude kudden=puden
+kuddens=pudens kuddfärg=pudefarve kuddmaterial=pudemateriale kuddmått=pudens_mål kuddstorlek=pudestørrelse kuddtjocklek=pudetykkelse kugghjul=tandhjul
+kugghjulständer=tandhjulstænder kuggstång=tandstang kuggstångens=tandstangens kuggstänger=tandstænger kula=kugle kulans=kuglens
+kuldiameter=kuglediameter kulform=kugleform kulglidskena=kugleskinne kulkoppling=kuglekobling kullager=kuglelejer kullagerskenor=kuglelejeskinner
+kulmaterial=kuglemateriale kulor=kugler kulornas=kuglernes kulskruv=kugleskrue kulskruvar=kugleskruer kulskärmar=kugleskærme kulspets=kuglespids
+kulspetspennor=kuglepenne kulstorlek=kuglestørrelse kulsöverföring=kugleruller kultryck=kugletryk kulventil=kugleventil kulventiler=kugleventiler
+kulöverföringshuvud=hoved_med_kugleruller kungsblå=kongeblå kupa=kuppel kupat=hvælvet kupé=kabine kupolformat=kuppelformet kupolhydda=kuppelhule
+kupoltak=kuppeltag kupor=kupler kurbelns=håndsvingets kuvert=kuverter kv=kV kva=kVA kvadrat kvadratfot=kvadratfod kvadratisk kvadratiska=kvadratiske
+kvadratmeter kvadratmillimeter kvadrattum=kvadrattommer kvadratyard kvalitet kvaliteten kvantitet=antal kvantitet-färg=antal_og_farve kvar=tilbage
+kvartsand=kvartssand kvartsdollarmynt=kvartdollarmønter kvartshylsa=kvartsrør kvartssand kvartstum=kvart_tomme kvistar=grene kvm=m²
+kvävgasladdare=kvælstofpatron kw=kW kwh=kWh kycklingar=kyllinger kycklingägg=hønseæg kyl=køl kyla=køling kylbox=køleboks kylboxar=køleelementer
+kylcylinderns=kølecylinderens kyld=kølet kyler=køler kylfack=kølerum kylficka=kølelomme kylfläkt=køleblæser kylfläktar=køleblæsere
+kylhållning=holder_koldt kylkapacitet=kølekapacitet kylklampar=køleelementer kylläge=køletilstand kylmetod=kølemetode kylning=køling
+kylningstid=køletid kylningstyp=køletype kylområde=køleområde kylpåsar=køleposer kylpåse=kølepose kylskåp=køleskab kylspiral=kølespiral
+kyltemperatur=køletemperatur kylvagn=kølevogn kåpan=hætten käft=kæbe käftar=kæber käftarnas=kæbernes käftbredd=kæbebredde käftdjup=kæbedybde
+käftkapacitet=kæbeåbning käftklämningsområde=spændeområde käftmaterial=kæbemateriale käftskydd=kæbebeskyttere käftstorlekar=kæbestørrelser
+käfttjocklek=kæbetykkelse käftöppning=kæbeåbning käftöppningens=kæbeåbningens käkbredd=kæbebredde käkdjup=kæbedybde käkhöjd=kæbehøjde
+käköppning=kæbeåbning känslighet=følsomhed kärl=beholdere kärlbotten=grydebund kärlets=beholderens kärlskåp=affaldsskab kärna=kerne kärnans=kernens
+kärnborr=kernebor kärnborrar=kernebor kärnborrkrona=borekrone kärnborrmaskin=kerneboremaskine kärndiameter=kernediameter kärndjup=kernedybde
+kärnstorlek=kernestørrelse kätting=kæde kättingens=kædens kättinglängd=kædelængde kättingtelfer=kædetalje kö=kø köer=køer köksavfallshink=affaldsspand
+köksbuffé=køkkenskænk kökshylla=køkkenreol köksklämma=køkkentang köksmaskin=køkkenmaskine köksskåp=køkkenskab köksskänk=køkkenskænk
+kökssoptunna=skraldespand köksstolar=køkkenstole köksvagn=køkkenvogn köksö=køkkenø köksön=køkkenøen köldmedier=kølemidler
+köldmedieåtervinningsmaskin=genvindingsmaskine_til_kølemiddel köldmedium=kølemiddel kölängd=kølængde köps=købes köravstånd=kørselsafstand
+körhastighet=kørehastighed körtid=driftstid köspets=køspids kött=kød köttbandsåg=båndsav_til_kød köttkvarn=kødhakker köttskärare=pålægsmaskine
+köttskärmaskin=pålægsmaskine l l-form=L-form l-formad=L-formet l-formade=L-formede l-format=L-formet l-fästen=L-beslag l-krokar=L-kroge
+l-läge=l-position l-typ=L-type laboratorier lack=lak lackad=lakeret lackade=lakerede lackbeläggning=lakbelægning lackbox=lakeringsboks
+lackerad=lakeret lackerade=lakerede lackerat=lakeret lackering=lakering lacrosse lacrossemål laddare=oplader laddarens=opladerens laddas=oplades
+laddbara=genopladelige laddeffekt=ladeeffekt laddkabel=ladekabel laddkabelns=ladekablets laddkontakt=ladestik laddning=opladning
+laddningen=opladningen laddningsbar=genopladelig laddningsbara=genopladelige laddningsbart=genopladeligt laddningsbult=låsebolt
+laddningshållare=ladeholder laddningsläge=opladningstilstand laddningsregulator=laderegulator laddningsregulatorns=laderegulatorens
+laddningsström=ladestrøm laddningsstyrning=opladningsstyring laddningsstång=skivestang laddningstid=opladningstid laddportar=opladningsporte
+laddspänning=ladespænding laddstation=ladestation laddström=ladestrøm laddtid=opladningstid lag lager=lag lagerdelare=lejeseparator
+lagerdiametrar=lejediametre lagermodell=lagermodel lagers=lags lagerstål=lejestål lagertolerans=lejetolerance lagertält=lagertelt
+lagningslapp=reparationslap lagningslappar=lapper lagring lagringsbatteri lagringskapacitet=opbevaringskapacitet lamell=lamel lamellbredd=lamelbredde
+lamelldörrar=lamellåger lameller lamellpaneler=lamelpaneler lamellpartier=lamelpartier lamellpump=lamelpumpe lamellskiva=lamelplade
+lamelltjocklek=lameltykkelse lamellträ=laminatlister lamellvakuumpump=lamelvakuumpumpe laminat laminerad=lamineret lamineringsbredd=lamineringsbredde
+lamineringstjocklek=lamineringstykkelse lammskinn=lammeskind lammullsimitat=lammeuldslook lammullsöverdrag=betræk_af_lammeuld lampa=lampe
+lampan=lampen lampans=lampens lampeffekt=lampeeffekt lamphus=lampehus lamphuvud=lampehoved lamphuvuden=lampehoveder lamphållare=lampeholder
+lamplängd=lampelængde lampor=lamper lamporna=lamperne lampskärm=lampeskærm lampskärmar=lampeskærme lampskärmens=lampeskærmens lampsockel=lampesokkel
+lampstativ lampstorlek=lampestørrelse lampstång=lampestang lampställ=lampestativ lampstöd=lampeholder landminfäste=landmineholder
+landningsplatta=landingsplade landningspunkter=nedslagspunkter landningsyta=landingsflade landskapskant=bedkant landsvägscyklar=racercykler
+langstroth-kupa=langstroth-stade lans=lanse lantgårdsstängsel=dyrehegn lantlig=landlig laptopbord larm=alarm larmlägen=alarmtilstande laser
+lasereffekt lasergraverad=lasergraveret laserklass=laserklasse lasermärkt=lasermærket lasern=laseren lasernivå=laser laserpositionering laserpunkt
+lasersvetsning=lasersvejsning lasertyp=lasertype laservåglängd=laserens_bølgelængde last=belastning lastbil lastbilar=lastbiler lastbilsflak=pickuplad
+lastbredd=lastbredde lastbärande=bærende lasthastighet=hastighed_med_last lasthöjd=læssehøjde lastkapacitet=lasteevne lastkorg=lastkurv
+lastkorgens=lastkurvens lastnät=lastnet lastnätets=lastnettets lastpinne=læssepind lastplatta=bæreplade lastramper=læsseramper lastutrymme=lastrum
+lastvikt=lastvægt lastväska=bagagetaske lastväskans=bagagetaskens lastyta=lad lasyrat=lasereret lat latex latexbotten=latexbund latsdrag=lat-træk
+latsdragsmaskin=lat-maskine latsdragsstång=lat-stang latsdragstång=lat-stang latsstång=lat-stang latstång=latstang lattbottens=lamelbundens
+lattemuggar=lattekrus lavendelblå lavendelträd=lavendeltræ lb lbf lbf-ft lbf-in lbs lcd lcd-display=LCD-display lcd-färgskärm=LCD-farveskærm
+lcd-panel=LCD-panel lcd-skärm=LCD-skærm lcd-skärmar=LCD-skærme lcd-temperaturdisplay=LCD-temperaturdisplay ldpe=LDPE ldpe-plast=LDPE-plast leathaire
+led led-arbetslampa=LED-arbejdslampe led-badrumsspegel=LED-badeværelsesspejl led-belysning=LED-lys led-chip=LED-chip led-display=LED-display
+led-effekt=LED-effekt led-färger=LED-farver led-golvlampa=LED-gulvlampe led-grupper=LED-grupper led-huvuden=LED-hoveder led-indikator=LED-indikator
+led-kort=LED-kort led-lampa=LED-lampe led-lampor=LED-lamper led-list=LED-liste led-livslängd=LED-levetid led-ljus=LED-lys led-ljusen=LED-lysene
+led-ljusets=LED-lysets led-ljusramper=LED-lysbarer led-ljusrampor=LED-lysbarer led-ljusremsa=LED-bånd led-modul=LED-modul led-moduler=LED-moduler
+led-panel=LED-panel led-pärlor=LED-dioder led-remsa=LED-bånd led-remsor=LED-bånd led-räknare=LED-tæller led-skärm=LED-skærm
+led-sminkspegel=LED-makeupspejl led-spegel=LED-spejl led-stjärnor=LED-stjerner led-varmljus=varmt_LED-lys led-ögon=LED-øjne ledad=leddelt
+ledade=leddelte ledararea=ledertværsnit ledare=leder ledarlängd=lederlængde ledat=leddelt ledbart=leddelt ledning ledningar=ledninger ledningsdiameter
+ledningsförmåga=ledningsevne ledningssats=rørsæt ledskruv=ledeskrue ledstång=gelænder ledstångens=gelænderets ledstångslängd=gelænderets_længde
+ledstänger=gelændere legal legerat=legeret legering legeringsstål=legeret_stål lejon=løve lekboll=legebold lekbollar=legebolde lekbollens=legeboldens
+lekhage=kravlegård leksak=legetøj leksaker=legetøj leksaksboll=bold leksaksförvaring=legetøjsopbevaring leksakshylla=legetøjsreol
+leksakskista=legetøjskiste leksakslåda=legetøjskasse lekställning=legestativ lekyta=legeområde lera=ler lerkapacitet=plads_til_ler lerlast=mængde_ler
+lerspade lerspademejsel letter leverage leverans=levering leveransen=leveringen leveransform=leveres levereras=leveres lfgb libeller
+libellnoggrannhet=libellens_nøjagtighed libellvinklar=libellevinkler lifepo=LiFePO lift liggande=liggende liggbädd=liggeplads liggbädden=liggepladsen
+liggdel=liggedel liggfunktion=liggefunktion liggfunktionen=liggefunktionen liggkuddar=liggepuder liggläge=liggeposition liggmatta=liggemåtte
+liggplan=liggeplads liggplats=liggeplads liggplattform=liggeplads liggstol=liggestol liggtunnel=liggetunnel liggyta=liggeflade liggytans=liggefladens
+liggytor=liggeflader lika=lige likspänning=jævnspænding likström=jævnstrøm likströmsadapter=jævnstrømsadapter likströmsmotor=jævnstrømsmotor
+lila=lilla lilla=lille lim limegrön=limegrøn limegröna=limegrønne limflikar=klæbeflige limpistol limpistolens limstavar=limstænger limstift=limstifter
+lin=hør lina=line linans=wirens lind=lindetræ lindad=viklet lindade=viklede lindning=vikling lindningar=viklinger lindningstejper=viklingstape
+lindragning=trækkraft_i_wiren lindträ=lindetræ linfrön=hørfrø linjebredd=linjebredde linjer linjära=lineære linjäritetsfel=linearitetsfejl
+linjärskenesats=lineærskinnesæt linjärställdon=lineær_aktuator linjärt=lineært linklass=lineklasse linne=hør linnefärgad=hørfarvet linneimitat=hørlook
+linneimitation=hørlook linnelik=hørlignende linneliknande=hørlignende linnelook=hørlook linnelookat=hørlook linnelooktyg=stof_i_hørlook
+linneoptik=hørlook linnestruktur=hørstruktur linnetyg=hørstof linneutseende=hørlook linneväv=hørvæv linnevävd=hørvævet linor=liner linornas=linernes
+lins=linse linsantal=antal_linser linsdiameter=linsediameter linsen linsens linser linsmängd=antal_linser linsskydd=linsebeskyttelse
+linsupplösning=linseopløsning linux=Linux list=liste lister listerna=listerne listor=lister liten=lille liter litet=lille litium litiumbatteri
+litiumbatterier litiumjon=litiumion litiumjonbatteri=litium-ion-batteri litiumjärnfosfatbatteri=litium-jernfosfat-batteri litiumpolymer
+litteraturorganisatör=sorteringsreol livslängd=levetid livsmedelsgodkänd=fødevaregodkendt livsmedelsklass=fødevaregodkendt
+livsmedelsklassad=fødevaregodkendt livsmedelsklassat=fødevaregodkendt livsmedelskvalitet=fødevarekvalitet ljud=lyd ljuddämpare=lyddæmper
+ljudfrekvens=lydfrekvens ljudhål=lydhul ljudingång=lydindgang ljudklass=lydklasse ljudnivå=lydniveau ljudsignal=lydsignal ljudutgång=lydudgang
+ljuduttag=lydudgang ljus=lys ljusa=lyse ljusbeige=lysebeige ljusblå=lyseblå ljusbrun=lysebrun ljusbrunt=lysebrun ljuseffekt=lyseffekt
+ljuseffekter=lyseffekter ljusenheter=lysenheder ljuset=lyset ljusets=lysets ljusflöde=lysstrøm ljusfunktioner=lysfunktioner ljusfärg=lysfarve
+ljusfärger=lysfarver ljusgenomsläpp=lysgennemgang ljusgrupper=lysgrupper ljusgrå=lysegrå ljusgrått=lysegråt ljusgrön=lysegrøn ljusgul=lysegul
+ljusguld=lyst_guld ljushuvuden=lyshoveder ljushållare=lyseholdere ljuskontroll=lysstyring ljuskälla=lyskilde ljuskällan=lyskilden
+ljuskällans=lyskildens ljuskällor=lyskilder ljuslila=lyselilla ljuslist=lysliste ljusläge=lystilstand ljuslägen=lysindstillinger
+ljusmoduler=lysmoduler ljusmönster=lysmønster ljusnivåer=lystrin ljusplatta=lysplade ljusremsa=lysbånd ljusremsor=lysbånd ljusringar=lysringe
+ljusrosa=lyserød ljussensor=lyssensor ljusslinga=lyskæde ljusslingor=lyskæder ljusstakar=lysestager ljusstyrka=lysstyrke ljusstyrkor=lysstyrker
+ljusstyrning=lysstyring ljust=lyst ljustemperaturer=lystemperaturer ljustid=lystid ljusträd=lystræ ljustyp=lystype ljusvinkel=lysvinkel
+ljusyta=lysflade ll lldpe=LLDPE lldpe-yta=LLDPE-overflade lm lock=låg locken=lågene locket=låget lockets=lågets lockfack=lågrum lockklämmor=lågklemmer
+lockmaterial=lågmateriale lockramen=lågrammen lockstöd=lågstøtte locktjocklek=lågtykkelse locktyp=lågtype lockyta=lågflade lodrät=lodret
+lodräta=lodrette lodrätt=lodret logitech=Logitech lossningsmoment=løsnemoment lotter=lodder lotterikulor=lotterikugler lotteritrumma=lotteritromle
+lotusrosa loungeset=loungesæt loungesetet=loungesættet lp lr=LR lucka=låge luckan=lågen luckans=lågens luckfack=lågerum luckfront=lågefront
+luckor=låger luckornas=lågernes luft luftad=ventileret luftaktiverad=luftaktiveret luftanslutning=lufttilslutning luftavfuktare=affugter
+luftbalkar=luftbjælker luftbehov luftbubblor=luftbobler luftbälgar=luftbælge luftcirkulation luftdieselvärmare=dieselvarmer_til_luft
+luftdomkraft=luftdonkraft luftdriven=luftdrevet luftdäck=luftdæk luftens luftfilter luftfjädringssystem=luftaffjedring luftfläkt=luftblæser
+luftflöde=luftflow luftflödeshastighet=luftens_hastighed luftflödeskapacitet=luftmængde luftflödeskoppling=luftkobling luftflödesnivåer=lufttrin
+luftfri luftfuktighet=luftfugtighed luftfuktighetsstyrning=styring_af_luftfugtighed luftfyllda=luftfyldte luftförbrukning=luftforbrug
+luftgaller=luftgitter luftgummihjul lufthastighet=lufthastighed lufthjul lufthydraulisk luftinlopp=luftindgang luftinloppsrör=luftindløbsrør
+luftinloppsstorlek=luftindgangens_størrelse luftintag=luftindtag luftkanal luftkanaler luftkanalklämma=klemme_til_luftkanal luftkompressor
+luftkompressorhuvud=kompressorhoved luftkoppling=luftkobling luftkopplingar=luftkoblinger luftkuddar=luftpuder luftkudde=luftpude luftkyld=luftkølet
+luftkylning=luftkøling luftläge=luftindstilling luftmadrass=luftmadras luftmotor luftmunstycken=luftdyser luftningsbredd=luftningsbredde
+luftningsdjup=luftningsdybde luftpump=luftpumpe luftrullens luftrör=luftrør luftslagnyckel=luftslagnøgle luftslang=luftslange luftslangens
+luftslangvinda=luftslangeopruller lufttank lufttemperatur lufttillförseltryck=lufttryk lufttorkning=lufttørring lufttryck=lufttryk
+luftutlopp=luftudgang luftutloppsgaller=gitter_til_luftudløb luftutloppshastighet=luftudløbshastighed luftutloppsrör=luftudløbsrør
+luftutloppsrörets=luftudløbsrørets luftutsläpp=luftudløb luftvolym=luftvolumen luftvärme=luftvarme luftväxling=luftskifte lugghöjd=luvhøjde
+luktdyna=lugtpude luktfack=rum_til_duft luktfilter=lugtfilter luktfrisare=lugtfjerner luktneutraliserande=lugtfjernende luktneutraliserare=lugtfjerner
+luktneutralisering=lugtfjerner luktpåse=lugtpose lumen lustgasladdare=lattergaspatron lutad=lænet lutande=skrå lutar=hælder lutbar=vipbar
+lutbara=vipbare lutbart=vipbart lutning=hældning lutningsbart=vipbart lutningsläge=hældning lutningslägen=hældninger lutningstest=hældningstest
+lutningsvinkel=hældning lutningsvinklar=hældningsvinkler luva=hue lux lvd=LVD lyckohjul=lykkehjul lycra lyft=løft lyft-tig=Lift-TIG
+lyftband=løftestrop lyftbar=løftbar lyftbara=kan_løftes lyftbart=kan_løftes lyftbelastning=løftelast lyftbord=løftebord lyftbordsvagn=løftebordsvogn
+lyftbåge=lift-tænding lyftförmåga=løfteevne lyfthandtag=løftehåndtag lyfthastighet=løftehastighed lyfthöjd=løftehøjde lyftkapacitet=løftekapacitet
+lyftkedjans=løftekædens lyftkonfiguration=løft lyftkraft=løftekraft lyftlast=løftelast lyftmagnet=løftemagnet lyftmetod=løftemetode lyftning=løft
+lyftområde=løfteområde lyftplattans=løftepladens lyftring=løftering lyftrör=løfterør lyftrörelse=løftebevægelse lyfts=løftes lyftstöd=løftestøtte
+lyftsätt=løftemetode lyfttid=løftetid lyfttyp=løftetype lyftögla=løfteøje lykta=lanterne lyktan=lygten lyktans=lygtens lykthakens=lygtekrogens
+lyktmått=lygtens_mål lyktor=lygter lyktorna=lygterne lyktsockel=lygtesokkel lyktstolpar=lygtepæle lyktstolpe=lygtepæl lysande=lysende lysdiod=lysdiode
+lysdioden lysdioder lysdiodernas=lysdiodernes lystid låda=skuffe lådan=skuffen lådans=skuffens lådbelastning=skuffebelastning låddjup=skuffedybde
+lådfack=skufferum lådfackets=skufferummets lådform=kasseform lådfront=skuffefront lådfronter=skuffefronter lådfärg=skuffefarve lådhöjd=kassens_højde
+lådinredning=skuffeindsats lådkonfiguration=skuffefordeling lådlängd=skuffelængde lådmaterial=kassens_materiale lådmått=skuffens_mål lådor=skuffer
+lådorna=skufferne lådornas=skuffernes lådskenor=skuffeskinner lådstorlek=kassestørrelse låg=lav låga=lave lågkolstål=lavkulstofstål lågnivå=lavniveau
+lågpassfilter=lavpasfilter lågspänningskabel=lavspændingskabel lågt=lavt lågtryck=lavtryk lågtrycksledningens=lavtryksrørets
+lågtrycksmätare=lavtryksmåler lågtrycksrör=lavtryksrør lågtrycksrörets=lavtryksrørets lågtrycksskydd=beskyttelse_mod_lavt_tryk lång=lang långa=lange
+långhårig=langhåret långluggad=langluvet långsam=langsom långsammare=langsommere långsamt=langsomt långsida=langside långskaftat=langskaftet
+långspetsad=spids långt=langt lår låret lårkudde=lårpude lås låsa=låse låsanordning=låsemekanisme låsbar låsbara=låsbare låsbart låsbult=låsebolt
+låsbultar=låsebolte låsbultarnas=låseboltenes låsbygel=låsebøjle låser låses låsets=låsens låsflikar=låseflige låsfunktion=låsefunktion
+låshasper=låsebeslag låshuset=låsehuset låshål=låsehuller låsklämmor=låseklemmer låskropp=låsekasse låskroppsmaterial=låsens_materiale
+låskula=låsekugle låslägen=låsepositioner låslängd=låsens_længde låsmaterial=låsemateriale låsmekanism=låsemekanisme låsmetod=låsemetode
+låsmutter=låsemøtrik låsmuttrar=låsemøtrikker låsmått=låsemål låsning låspunkter=låsepunkter låsregel=rigel låsregelns=riglens låsringsclips=låseringe
+låsskenor=låseskinner låsstation=låsestation låsstift=låsestift låsta=låste låstyp=låsetype låstång=låsetang läckage=lækage
+läckagehastighet=lækagehastighed läckagemätare=lækagemåler läder=læder läderblandning=læderblanding läderfoder=læderfoer läderkniv=læderkniv
+läderlook=læderlook läderpress=læderpresse läderspetsar=læderspidser läge=position lägen=positioner lägena=positionerne lägereldsgrill=bålgrill
+läget=positionen lägre=lavere lägst=lavest lägsta=laveste lämplig=egnet lämpliga=egnede lämpligt=egnet ländkudde=lændepude ländkudden=lændepuden
+ländrygg=lænd ländryggen=lænden ländstöd=lændestøtte ländvärme=lændevarme längd=længde längden=længden längder=længder
+längdförlängningsområde=længdeforlængelse längdled=længderetning längdområde=længdeområde längdriktningen=længderetningen längre=længere längs=langs
+längst=længst längsta=længste länkar=led länkbroms=fælles_bremse länkhjul=drejehjul lärkträ=lærketræ läshuvudets=læsehovedets läskudde=læsepude
+läslampa=læselampe läslampans=læselampens läsytans=læsefladens lätt=let lätta=lette lättare=lettere lättbetong=letbeton lättrullande=letløbende
+lödd=loddet lödrökssug=lodderøgssuger lödstation=loddestation lönn=ahorn lönnplywood=ahornkrydsfiner lönnträ=ahorntræ löparea=løbeflade
+löpbanans=løbebanens löpband=gåbånd löpdel=løbegård löpdelen=løbegården löpgård=løbegård löpgården=løbegården löpgårdens=løbegårdens
+löphastighet=løbehastighed löphjul=løbehjul löpvagn=løbekat löpyta=løbeflade lös=løs lösa=løse lösenord=adgangskode löstagbar=aftagelig
+löstagbara=aftagelige löstagbart=aftageligt löv=blade lövblås=løvblæser lövmaterial=bladenes_materiale lövträ=løvtræ m m-atx=M-ATX m-profil=M-profil
+ma=mA mac=Mac macos=macOS madrass=madras madrassen madrassens madrassmått=madrassens_mål madrassstorlek=madrasstørrelse madrasstjocklek=madrastykkelse
+magasin magasinkapacitet magisk magnesiumoxid magnet magnetborrmaskin=magnetboremaskine magnetbredd=magnetbredde magnetens magneter magnetisk
+magnetiska=magnetiske magnetiskt=magnetisk magnetkraft magnetlås magnetmotstånd=magnetmodstand magnetsopare=magnetfejer magnetstativ
+magnetstängd=med_magnetluk magnetstängning=magnetluk magnetyta=magnetflade magtränare=mavetræner mah=mAh mahogny=mahogni maifan-sten makita=Makita
+makita-kompatibelt=Makita-kompatibelt malfinhet=finhed mall=skabelon malmpulver malning=maling malningsfinhet=malegrad malningskammare=malekammer
+malningskapacitet=malekapacitet malplattor=maleplader maltmängd=mængde_malt man manchester=fløjl manchesterlook=fløjlslook manchestertyg=fløjlsstof
+manganfosfat manganstål manifoldmätare=manifoldmåler mankhöjd=skulderhøjde manometer manometerns=manometerets mantel=kappe manteln=kaminrammen
+manual=vejledning manualen manuell=manuel manuella=manuelle manuellt=manuelt manöverlåda=styreboks manövrering=betjening
+manövreringskraft=betjeningskraft mappformat=mappeformat marginal=margen marinblå=marineblå marinrep=marinereb mark=jord markankare=jordankre
+marken=jorden marker=jetoner markering markeringar=mærker markeringsruta=markeringsfelt markernas=jetonernes markfrigång=frihøjde
+markförankring=jordforankring markhylsa=jordbøsning markis=markise markisdörr=markisedør markiser markisstorlek=markisestørrelse markistyp=markisetype
+markkant=kant_til_jorden markpinnar=pløkker markpinnens=jordspydets markplan=stueplan markpluggar=pløkker markpålar=pløkker markrep=jordreb
+markspett=jordspyd markspettar=jordspyd markspettens=jordspyddets markspikar=jordspyd markspinnar=jordspyd markstag=pløkker markstrålkastare=havespot
+markyta=grundflade markör=markør markörer=markører marmor marmoreffekt=marmorlook marmorfot=marmorfod marmorgrå marmorlook marmormönster=marmormønster
+marmormönstrad=marmormønstret marmorvit=marmorhvid marmorådring=marmormønster marsvin maska=maske maskantal=antal_masker maskering=afdækning
+maskin=maskine maskinbredd=maskinens_bredde maskinen maskinens maskiner maskinhuvudets=maskinhovedets maskinmaterial=maskinens_materiale
+maskinstorlek=maskinstørrelse maskintvätt=maskinvask maskintvättas=maskinvaskes maskintvättbar=kan_vaskes_i_maskine maskintvättbart=kan_maskinvaskes
+maskinvikt=maskinens_vægt maskkompost=ormekompost maskor=masker maskrosmönster=mælkebøttemønster maskstorlek=maskestørrelse maskte=ormete
+maskvidd=maskestørrelse massage massagebänk=massagebriks massagefåtölj=massagestol massagekontorsstol=kontorstol_med_massage massagen
+massageområden=massageområder massagepunkter massageschäslong=chaiselong_med_massage massagespår=massagebane massagestol massagestrålar=massagestråler
+massagetekniker=massageteknikker massagetid massagetyp=massagetype massiv massiva=massive massivt massivträ=massivt_træ massivträfanér=massivtræsfiner
+mast masten mat=mad matare=foderautomat matarkabel=forsyningskabel matarränna=påfyldningstragt matarrännans=påfyldningstragtens
+matbehållarens=madbeholderens matberedare=foodprocessor matbord=spisebord matbrickans=madbakkens matbrickor=fødebakker matbänk=spisebordsbænk
+matchande=matchende matdehydrator=dehydrator material=materiale materialbredd=materialebredde materialkvalitet materiallängd=materialelængde
+materialtjocklek=materialetykkelse materialvikt=materialevægt matgruppen=spisebordssættet matkoppar=madskåle matlagningsyta=stegeflade
+matlucka=foderluge matning=fremføring matningsbredd=fremføringsbredde matningshastighet=fremføringshastighed matningshål=påfyldningshul
+matningslucka=foderluge matningsmetod=fødemetode matningsrännans=fødeslidskens matningsrör=føderør matningssystem=fødesystem matningsväg=fødevej
+matningsöppning=fødeåbning matpannor=madbakker matplats=foderplads matpåskjutare=madskubber matriser=matricer matrisstorlek=matricestørrelse
+matrisstorlekar=matricestørrelser matränna=fodertrug matsalsstol=spisebordsstol matskål=madskål matskålar=madskåle matskåp=foderskab
+matstation=foderstation matstol=spisebordsstol matstolar=spisebordsstole matställ=foderstativ matt=mat matta=måtte mattan=måtten mattans=måttens
+mattdyna=måttehynde matterat=matteret mattextil=tæppestof mattkanten=måttekanten mattor=måtter mattorkmaskin=dehydrator mattrengörare=tæpperenser
+mattsvart=matsort mattunderlägg=tæppeunderlag mattvit=mathvid mattyg=måttestof matvärmare=madvarmer max=maks.
+maxavlastningstryck=største_aflastningstryk maxavstånd=maks._afstand maxbelastning=maks._belastning maxbelastningen=den_maksimale_belastning
+maxbelastningseffekt=maks._belastningseffekt maxdiameter=største_diameter maxeffekt=maks._effekt maxflöde=maks._flow maxfyllning=maks._påfyldning
+maxhastighet=maks._hastighed maxhöjd=maksimal_højde maximal=maksimal maximala=maksimale maximalt=maksimalt maxkapacitet=maks._kapacitet
+maxkraft=maks._kraft maxlast=maks._belastning maxlasten=den_maksimale_belastning maxlastkapacitet=maks._bæreevne maxlyft=største_løft
+maxlyfthöjd=maks._løftehøjde maxlängd=maks._længde maxmått=maks._mål maxstorlek=maks._størrelse maxström=maks._strøm maxtemperatur=maks._temperatur
+maxtryck=maks._tryk maxvarvtal=maks._omdrejninger maxvikt=maks._vægt maxviktskapacitet=maks._bæreevne mb=MB mc=MC mcm md-gummi=MD-gummi mdf
+mdf-paneler=MDF-paneler mdf-skiva=MDF-plade mdf-skivor=MDF-plader mdf-tjocklek=MDF-tykkelse med medaljong=medaljon medar=meder medel=mellem
+medellängd=middellængde medelstor=mellemstor medelstora=mellemstore medeltungt=mellemtungt medföljande=medfølgende medföljer=medfølger
+mediabänkar=tv-borde mediaförvaringsskåp=medieskab mediahylla=mediereol mediaskåp=medieskab mediaåtervinnare=genvinder_til_blæsemiddel
+medicinskåp=medicinskab medium=mellem medurs=med_uret megaohm megapixlar=megapixels meizi=mørk mejsel mejselbits mejslar=mejsler mekanisk
+mekaniskt=mekanisk mekanism=mekanisme melamin melamin-mdf=melamin-MDF melaminbelagd=melaminbelagt melaminbelagt melaminbeläggning=melaminbelægning
+melaminfinish=melaminoverflade melaminklädd=melaminbelagt melaminlaminat melaminpapper=melaminpapir melaminskiva=melaminplade melaminträ=melaminplade
+melaminyta=melaminoverflade melerad=meleret mellan=mellem mellandel=mellemstykke mellandörr=mellemdør mellanfack=mellemrum mellanfackets=mellemrummets
+mellangrå=mellemgrå mellanhylla=mellemhylde mellanhyllan=mellemhylden mellanhyllans=mellemhyldens mellanhyllor=mellemhylder
+mellankistans=mellemkassens mellankontakten=mellemkontakten mellankorg=mellemkurv mellanliggyta=mellemplads mellanlängd=mellemlængde
+mellanplan=mellemhylde mellanplanen=mellemhylderne mellanplanet=mellemhylden mellanplattform=mellemplatform mellanplatå=mellemplatform
+mellanrum=mellemrum mellanstor=mellemstor mellanstora=mellemstore mellanstorlek=mellemstørrelse mellanstort=mellemstort mellanvägg=skillevæg
+mellanväggar=skillevægge mellanväggen=skillevæggen mellanöppning=mellemrum mellersta=midterste membran membrankammare=membrankammer
+membranmaterial=membranens_materiale membranpump=membranpumpe membranrullar=membranruller membranspruta=membransprøjte membranstruktur
+membrantyp=membrantype memory memoryskum men menyer=programmer mer=mere mera=mere mesh mesh-tyg=meshstof mest metall=metal metallarm=metalarm
+metallbas=metalfod metallben=metalben metallbeslag=metalbeslag metallbottendelar=bunddele_i_metal metalldelar=metaldele metalldetaljer=metaldetaljer
+metalldetektor=metaldetektor metaller metallfinish=metaloverflade metallfot=metalfod metallfotens=metalfodens metallfötter=metalfødder
+metallgaller=metalgitter metallgångjärn=metalhængsler metallhandtag=metalhåndtag metallhörn=metalhjørner metallkedja=metalkæde
+metallklammer=metalklemmer metallklämmor=metalklemmer metallkrok=metalkrog metallnav=metalnav metallnycklar=metalnøgler metallnät=metalnet
+metallpaneler=metalpaneler metallpinnar=metalpinde metallplomber=metalplomber metallram=metalramme metallring=metalring metallrör=metalrør
+metallsand=metalsand metallskal=metalskal metallskenor=metalskinner metallskiva=metalplade metallskivor=metalskiver metallskydd=metalbeskyttelse
+metallskärm=metalskærm metallsockel=metalsokkel metallsonder=metalsonder metallspade=metalskovl metallspjut=metalspyd metallspröt=metalspiler
+metallspänne=metalspænde metallspännen=metalspænder metallstav=metalstav metallstomme=metalstel metallstång=metalstang metallställ=metalstel
+metallstänger=metalstænger metalltak=metaltag metalltjocklek=metaltykkelse metalltråd=metaltråd metallverktyg=metalværktøj metallvikter=metalvægte
+metallöljetter=metaløjer meteorit meter meters metod=metode metrisk metriska=metriske metriskt=metrisk mg mhz=MHz micron=mikron mid-tower=midi-tower
+midi=MIDI midja=talje midjan=taljen midjemått=taljemål midnatt=midnat mig=MIG mig-svets=MIG-svejser mikro-led=mikro-LED mikrobrytare=mikrokontakt
+mikrofarad mikrofiber mikrofiberläder=mikrofiberlæder mikrofibertyg=mikrofiber mikrofon mikrofoningång=mikrofonindgang mikrofonport
+mikrofonuttag=mikrofonstik mikrometer mikrometern=mikrometeret mikrometersats=mikrometersæt mikron mikrosiemens mikrovågsfack=rum_til_mikroovn
+mikrovågsugn=mikrobølgeovn mikrovågsugnsskåp=skab_til_mikroovn mil miljon=million miljoner=millioner miljö=miljø millimeter milt=mildt min mindre
+mineralpulver minhöjd=min._højde mini mini-avskalare=mini-afisolerer mini-crosstrainer mini-hundar=meget_små_hunde
+mini-metallsvarv=lille_metaldrejebænk mini-slushmaskin=lille_slushicemaskine mini-t-stång=lille_T-stang minicentrifug=minicentrifuge
+minihundar=meget_små_hunde minijulgran=minijuletræ minikylskåp=minikøleskab minilådor=miniskuffer minimotorsåg=minimotorsav minimum
+mininyckel=mininøgle minipanna=minipande minipannkakor=minipandekager minipannor=minipander minirörskärare=mini-rørskærer miniugn=miniovn
+miniväxthus=minidrivhus minne=hukommelse minnesfunktion=hukommelse minneshöjder=gemte_højder minnesknappar=hukommelsesknapper
+minneskort=hukommelseskort minnesläge=hukommelse minnesplatser=hukommelsespladser minnesskum=memoryskum minst=mindst minsta=mindste mintgrön=mintgrøn
+mintgröna=mintgrønne minus minusgrader minuskabel minut minuten=minuttet minuter=minutter mitt=midte mittavstånd=centerafstand
+mittbalken=midterbjælken mittbord=midterbord mittdel=midterdel mittdelen=midterdelen mittdyna=midterhynde mitten=midten mittenhylla=midterhylde
+mittenhyllan=midterste_hylde mittenhål=hul_i_midten mittenstammen=midterstammen mittersta=midterste mittfack=midterrum mittfacket=midterrummet
+mittfält=midterfelt mitthål=hul_i_midten mitthöjd=højde_på_midten mittläget=midterstillingen mittpanel=midterpanel mittplattform=midterplatform
+mittpunkter=midtpunkter mittre=midterste mittsektion=midtersektion mittskivan=midterpladen mittskåp=midterskab mittstöd=midterstøtte
+mittzon=midterzone mixer=blender mixerhuvud=blenderhoved mixerkopp=blenderkop mixerkoppens=blenderbægerets mixning=blending mj mjuk=blød mjuka=bløde
+mjukare=blødere mjukglassmaskin=softicemaskine mjukgående=letløbende mjukrullande=blødt_rullende mjukstart=blød_start mjukstopp=blødt_stop
+mjukstängande=softluk mjukstängning=blød_lukning mjukt=blødt mjöl=mel mjölk=mælk mjölkhink=malkespand mjölkhinkens=malkespandens
+mjölkorange=mælkeorange mjölkvit=mælkehvid mjölkvitt=mælkehvidt mjölmängd=mængde_mel mk=mK ml mm mm-storleken=mm-størrelsen mma=MMA
+mma-svets=MMA-svejser mn=Mn mn-stål=Mn-stål mnpt=MNPT mobil mobila=mobile mobilapp mobilhållare=mobilholder mobilt mockaimitation=ruskindsimitation
+modal modalfiber modalgarn modell=model modellen modeller modelltyp=modeltype moderkort=bundkort modern=moderne moduler modulering
+modulsoffa=modulsofa modulsoffan=modulsofaen modulär=modulopbygget moln=sky molnhylla=skyhylde moment momentan momentinställningar=momentindstillinger
+momentnyckel=momentnøgle momentnyckelsats=momentnøglesæt momentområde momentökning=momentforøgelse monitorarm=skærmarm monitorställ=skærmstativ
+monoblock=monoblok monoblock-bilförstärkare=monoblokforstærker_til_bil monokristallin=monokrystallinsk monokristallina=monokrystallinske
+monokristallint=monokrystallinsk monokulärt=monokulært monstera montera=montér monterad=samlet monterade=monterede monteras=monteres montering=samling
+monteringen=samlingen monterings monteringsalternativ=monteringsmuligheder monteringsanvisning=samlevejledning monteringsavstånd=monteringsafstand
+monteringsbas=monteringsfod monteringsbredd=monteringsbredde monteringsbultar=monteringsbolte monteringsdelar=monteringsdele
+monteringsdetaljer=monteringsdele monteringsfri=leveres_samlet monteringsfäste=monteringsbeslag monteringsfästen=monteringsbeslag
+monteringsfötter=monteringsfødder monteringsgänga=monteringsgevind monteringshals monteringshammare=monteringshammer
+monteringshandskar=monteringshandsker monteringshuvud=monteringshoved monteringshål=monteringshuller monteringshålen=monteringshullerne
+monteringshålets=monteringshullets monteringshålsdiameter=monteringshulsdiameter monteringshöjd=monteringshøjde
+monteringsinstruktioner=monteringsvejledning monteringskit=monteringssæt monteringsklämmor=monteringsklemmer monteringskompatibilitet=monteres_på
+monteringsmall=monteringsskabelon monteringsmaterial=monteringsmateriale monteringsmetod=montering monteringsmått=monteringsmål
+monteringsnyckel=monteringsnøgle monteringsplatta=monteringsplade monteringsplattan=monteringspladen monteringsplattans=monteringspladens
+monteringsplattor=monteringsplader monteringsposition=placering monteringssats=monteringssæt monteringssatser=monteringssæt
+monteringsset=monteringssæt monteringsskruvar=monteringsskruer monteringsstorlek=monteringsstørrelse monteringsstång=monteringsstang
+monteringsstångens=monteringsstangens monteringstid monteringstillbehör=monteringsdele monteringstyp=montering monteringsverktyg=monteringsværktøj
+montessoribord montessorihylla=montessorihylde mopp=moppe moppdynor=moppepuder mopphink=moppespand mopphinken=moppespanden mopphinkens=moppespandens
+moppskiva=moppeplade morsekona=morsekonus mossa=mos mot=mod motionscykel motiv motor motorantal=antal_motorer motorbehov=krav_til_motor motorcykel
+motorcykeladapter motorcykellyft=motorcykellift motorcykelställ=motorcykelstativ motorcykelstöd=motorcykelstøtte motorcykeltoppbox=topboks motoreffekt
+motorenhetens=motorenhedens motorer motorhastighet=motorhastighed motoriserad=motoriseret motoriserat=motoriseret motorkraft
+motormoment=motorens_moment motorns=motorens motorolja=motorolie motororientering=motorens_retning motorrullens motorslaglängd=motorens_slaglængde
+motorspänning=motorspænding motorstativ motorstorlek=motorstørrelse motorstyrka=motorkraft motorsåg=motorsav motorsågens=motorsavens
+motortyp=motortype motorvarvtal=motoromdrejninger motorvolym=motorvolumen motsatt=modsat motstånd=modstand motståndsband=modstandsbånd
+motståndsjustering=justering_af_modstand motståndsnivåer=modstandsniveauer motståndsrep=modstandsreb motsvarande=tilsvarende mottagare=modtager
+mottagaren=modtageren mottagarens=modtagerens mottagarstorlek=størrelse_på_modtager mottagningsfrekvens=modtagefrekvens
+mottrycksfyllning=fyldning_med_modtryk moturs=mod_uret motvikt=modvægt motvikter=kontravægte mov=MOV mp=MP mpa=MPa mph mppt=MPPT
+mppt-kontrolleffektivitet=MPPT-virkningsgrad mppt-laddningsregulator=MPPT-laderegulator mppt-styrenhet=MPPT-regulator
+mppt-toppverkningsgrad=MPPT-topvirkningsgrad ms mt=MT mudd=manchet mugg=krus muggar=krus muggdiameter=krusdiameter mugghållare=kopholder
+mugghållarens=kopholderens mugghöjd=krushøjde muggpress=kruspresse muggpressar=kruspresser multigymmet=træningstårnet multiportventil
+multisprutmunstycke=multidyse multiverktyg=multiværktøj munkdropper=doughnutmaskine munkens=doughnuttens munstycke=dyse munstycken=dyser
+munstyckets=dysens munstycksadaptrar=dyseadaptere munstyckshållare=dyseholder munstycksmaterial=dysens_materiale murborrar=murbor
+murgrönsskärm=efeuskærm murgrönsstängsel=efeuhegn murslev=murske musik musiken=musikken musiksynk=musiksynkronisering musleksak=legetøjsmus
+musljud=muselyd mutter=møtrik mutterdiameter=møtrikdiameter mutterdragare=slagnøgle mutterns=møtrikkens mutterskydd=møtrikhætter
+mutterutdragare=møtrikudtrækker muttrar=møtrikker mvp=MVP mw=mW mycket=meget myggnät=myggenet mylar mylarfilm=mylarfolie mylarfilmer=mylarfolier
+mynningen=mundingen mynt=mønter myntbrickor=møntbakker myntfack=møntrum mynttyper=mønttyper mål målad=malet målade=malede målarbox=maleboks
+målat=malet målgrupp=målgruppe målning=maling målningar=malerier målnät=målnet målområdets målplatta=måltavle målram=målramme målskärm=måldug
+målyta=målflade målytans=målfladens målöppning=målåbning månader=måneder mått=mål måttband=målebånd måttbandets=målebåndets
+måttbandsklämma=målebåndsklemme måttbägare=målebæger måtten=målene måttet=målet måttskissen=måltegningen mängd=mængde märkdata=mærkedata
+märkdragkraft=nominel_trækkraft märkeffekt=mærkeeffekt märkhjul=mærkehjul märklast=nominel_belastning märkning=mærkning märkningen=mærkningen
+märkplåten=typeskiltet märkskylten=mærkepladen märkspänning=mærkespænding märkström=mærkestrøm märkt=mærket märkta=mærket märktryck=nominelt_tryk
+märkvind=nominel_vind märkvindhastighet=nominel_vindhastighed mäskning=mæskning mässbord=messebord mässing=messing mässingsfärg=messingfarve
+mässingsfärgade=messingfarvede mässingsfärgat=messingfarvet mässingslook=messinglook mässingsmunstycke=messingdyse mässingston=messing
+mässingsventil=messingventil mätare=måler mätarmaterial=målermateriale mätavstånd=måleafstand mäter=måler mätfel=målefejl mätflaska=måleflaske
+mätkategori=målekategori mätklockans=måleurets mätningar=målinger mätnoggrannhet=målenøjagtighed mätområde=måleområde mätsked=måleske
+mätstång=målestang mätsystem=målesystem mätt=målt mätvärden=måleværdier möbelgrupper=møbelgrupper möbeln=møblet möbelväv=møbelstof möbler=møbler
+mönster=mønster mönstrad=mønstret mönstrade=mønstrede mönstret=mønstret mörk=mørk mörka=mørke mörkblå=mørkeblå mörkbrun=mørkebrun mörkbruna=mørkebrune
+mörkbrunt=mørkebrun mörkgrå=mørkegrå mörkgrått=mørkegråt mörkgrön=mørkegrøn mörkgröna=mørkegrønne mörkgrönt=mørkegrøn mörkröd=mørkerød mörkt=mørkt
+mörktonade=mørktonede mörningslängd=mørningslængde mösspress=kasketpresse n-portar=N-porte n-typ=N-type na nachochipsvärmare=nachovarmer
+nackkudde=nakkepude nackrulle=nakkerulle nackstöd=nakkestøtte nackstödet=nakkestøtten nackstödets=nakkestøttens nackstödsstolpar=nakkestøttens_stænger
+naglar=nagler namnbricka=navneskilt namnficka=navnelomme namnskylt=navneskilt nano nano-pvd=nano-PVD nanometer nanorörens=nanorørenes
+nattduksbord=sengebord natten nattklubbstält=festtelt nattljus=natlys nattläge=nattilstand nattseende=nattesyn nattsvart=natsort natur
+naturbambu=naturbambus naturbrun naturfiber naturfärg=naturfarve naturfärgad=naturfarvet naturfärgat=naturfarvet naturgas naturgräs=naturgræs naturgul
+naturgummi naturjute naturlig naturliga=naturlige naturligt natursten naturton=naturtone naturträ=naturtræ naturträfaner=naturtræsfiner
+naturträfärgad=naturtræsfarve naturträlook=naturtræslook naturträton=naturtræsfarve naturvitt=naturhvid nautiskt=nautisk nav navdiameter navets
+navy=marineblå nbr=NBR nbr-gummi=NBR-gummi ncv ndir ned nedanför=nedenfor nedbrytningstid=nedbrydningstid nederdel=underdel nederskåp=underskab
+nederst nedersta=nederste nedfällbar=nedklappelig nedfällbara=nedklappelige nedfälld=slået_ned nedfällda=slået_ned nedfällt=slået_ned
+nedgrävd=nedgravet nedgrävning=nedgravning nedgrävningsdjup=nedgravningsdybde nedgrävningskant=nedgravningskant nedifrån=nedefra nedre=nederste
+nedstickslängd=nedstikslængde nedstång=nedhængsstang nedstänger=nedhængsstænger nedsänkning=nedsænkning nedsänkningsdjup=nedsænkningsdybde
+nedtill=nederst nedåt=nedad nedåtgående=nedadgående negativ nej nema=NEMA neodym neopren ner=ned nere=nede nerfälld=slået_ned nerifrån=nedefra
+nertill=forneden netto nettovikt=nettovægt neutral neutralläget=neutral neutralvit=neutralhvid neutralvitt=neutralhvidt nfc-kort=NFC-kort nh=NH
+nh-gänga=NH-gevind ni-mh=Ni-MH nickel=nikkel nickelbaserad=nikkelbaseret nickelpläterat=forniklet nimh=NiMH nio=ni nisch=niche nit nitat=nittet
+nitmaterial=nittemateriale nitmuttrar=nittemøtrikker nitrilgummi nitrilgummidynor=nitrilgummipuder nitro nivelleringsfötter=justerbare_fødder
+nivelleringsområde nivå=niveau nivåavstånd=afstand_mellem_etager nivåer=niveauer nivåerna=niveauerne nivåernas=niveauernes nivåers=trins
+nivåfötter=justerbare_fødder nivån=niveauet nivåns=etagens nm=Nm nocken=tagryggen nockhöjd=højde_i_midten noggrannhet=nøjagtighed nominell=nominel
+nominella=nominelle nominellt=nominelt non-stick=slip-let non-stick-beläggning=slip-let-belægning non-woven non-woven-tyg=non-woven-stof nonie=nonius
+nonstick=slip-let nonstickbeläggning=slip-let-belægning nonwoven normal normaltryck=normalt_tryk normer=standarder notbok=nodehæfte npt=NPT nr nrc=NRC
+ntu=NTU nummer numrerade=nummererede ny nyckel=nøgle nyckelbrickor=nøglebrikker nyckelhylla=nøglehylde nyckelkapacitet=plads_til_nøgler
+nyckelkropp=nøglekrop nyckelkroppens=nøglekroppens nyckellås=nøglelås nyckelns=nøglens nyckelstorlek=nøglestørrelse nycklar=nøgler nylon
+nylonband=nylonbånd nylonben nylonborst=nylonbørster nylonbundet nylongrepp=nylongreb nylonhandskar=nylonhandsker nylonhjul nylonhylsor=nylonbøsninger
+nylonkomposit nylonkopplingar=nylonkoblinger nylonmekanism=nylonmekanisme nylonnät=nylonnet nylonplast nylonrep=nylonreb nylonsonder
+nylonspärrar=nylonspærrer nylontyg=nylonstof nylonväv=nylonstof nytt=nyt något=noget några=nogle nål nålar=nåle nålbomull=nålefilt nålfilt=nålefilt
+nålrullager=nåleleje når när=når nästan=næsten nät=net nätadapter=netadapter nätadaptrar=strømforsyninger nätanslutning=nettilslutning
+nätantal=antal_net nätdel=strømforsyning nätdjup=netdybde nätduk=netstof nätdörr=netdør nätens=nettenes nätet=nettet nätets=nettets nätfack=netrum
+nätficka=netlomme nätfickan=netlommen nätfilter=netfilter nätfönster=netvinduer nätförsedda=netbeklædte nätgaller=trådnet näthyllor=nethylder
+nätkabel=netkabel nätkabelns=netkablets nätkontakt=netstik nätkorg=netkurv nätlock=netlåg nätlockets=netlågets nätmaterial=netmateriale nätmått=netmål
+nätpanel=netpanel nätpaneler=netpaneler nätparti=netparti nätpresenning=netpresenning nätpåse=netpose nätpåsens=netposens nätskydd=beskyttelsesnet
+nätsladd=netledning nätsladdens=netledningens nätspänning=netspænding nätstorlek=netstørrelse nätsäkring=netsikring nättjocklek=nettykkelse
+nättrådens=nettrådens nättyg=netstof nätuttag=stikkontakt nätverksrack=netværksrack nätverksskåp=netværksskab nätvägg=netvæg nätväggar=netvægge
+nätväv=netstof nätyta=netflade nödbatteri=nødbatteri nödbatterilåda=nødbatteriboks nödbelysningsarmaturer=nødbelysningsarmaturer
+nödbelysningstid=nødbelysningstid nödhammare=nødhammer nödladdning=nødopladning nödlösning=nødløsning nödnyckel=nødnøgle nödnycklar=nødnøgler
+nödspak=nødhåndtag nödutgång=nødudgang nödvändiga=nødvendigt nötläder=okselæder nötning=slid nötter=nødder o-ring=O-ring o-ringar=O-ringe
+o-ringsterminaler=ringkabelsko obehandlad=ubehandlet obelastad=ubelastet obelyst=uden_lys oberoende=uafhængig objektbord objektets=genstandens
+objektiv objektivförstoring=objektivforstørrelse objektivupplösning=objektivopløsning objektstorlek=emnestørrelse obs=bemærk
+observationsfönster=kighul och=og också=også octavia=Octavia odelat=udelt odlingsbord=plantebord odlingsbädd=højbed odlingsdel=plantedel
+odlingsinsats=planteindsats odlingskar=plantekar odlingskorg=dyrkningskurv odlingskorgar=dyrkningskurve odlingskorgens=dyrkningskurvens
+odlingskärl=plantebeholder odlingslampor=vækstlamper odlingslåda=plantekasse odlingslådan=højbedet odlingslådans=højbedets odlingslådor=plantekasser
+odlingsplan=dyrkningshylder odlingsrör=dyrkningsrør odlingsställ=plantestativ odlingssystem=dyrkningssystem odlingstunnel=dyrkningstunnel
+odlingstält=dyrkningstelt odlingsyta=dyrkningsareal oe-nummer=OE-nummer off off-white=offwhite ofylld=tom ogräsduk=ukrudtsdug
+ogräsklippare=ukrudtsklipper ogräskratta=ukrudtsrive ogrässpärrtyg=ukrudtsdug ohm okavdragare=kardanaftrækker oktan oktantal okular
+okularens=okularets okularförstoring=okularforstørrelse okularportens olika=forskellige olivgrön=olivengrøn olivträd=oliventræ olja=olie oljad=olieret
+olje-vattenseparator=olie-vand-udskiller oljeabsorberande=olieabsorberende oljefatskapacitet=olietøndens_rumfang oljeflaska=olieflaske
+oljeflaskor=olieflasker oljeflöde=olieflow oljeförseglad=olieforseglet oljegnidet=olieret oljekanna=oliekande oljekapacitet=oliekapacitet
+oljekopp=oliekop oljekärl=oliebeholder oljemängd=oliemængde oljepress=oliepresse oljepump=oliepumpe oljerör=olierør oljeslang=olieslange
+oljespray=oliespray oljesticka=oliepind oljesug=oliesuger oljetank=olietank oljetankens=olietankens oljetråg=oliebakke oljeupptagande=olieabsorberende
+oljeutlopp=olieudløb oljevolym=olievolumen om=på omfång=omfang omgivning=omgivelser omgivningstemperatur=omgivelsestemperatur
+omgivningstemperaturen=omgivelsestemperaturen omgång=sæt omhängbara=vendbare omklädningsrum=omklædningsrum omkopplingsbar=omskiftelig
+omkopplingsbara=omskiftelige omkrets=omkreds omkring=ca. omonterad=usamlet omramning område områden=områder området omrörarblad=rørearm
+omrörare=omrører omrörning=omrøring omskärningsnoggrannhet=genskæringsnøjagtighed omslagsstorlek=størrelse omslutande=omsluttende omsluter=omslutter
+omvandlare=omformer omvandlingseffektivitet=virkningsgrad omvandlingskontakt=adapterstik omvänd=omvendt omålad=umalet omättad=umættet on
+oorganiskt=uorganisk opm optimal optimalt=optimal optisk optiska=optiske optiskt=optisk orange orangea=orange orangelaserat=orangelaseret
+orangeröd=orangerød orb-kopplingar=ORB-koblinger orbital orbitdiameter orbittyp=orbittype ordning=rækkefølge orfs=ORFS organ=organer
+organisatör=holder orientering original originallack=originallak originalskum=skum ormkabel=svanehalskabel oräknad=ikke_medregnet
+oräknat=ikke_medregnet osb-skiva=OSB-plade oscillation oscillationsamplitud=svingningsamplitude oscillationsfrekvens=svingningsfrekvens
+oscillationsfunktion=svingfunktion oscillationsvinkel=svingningsvinkel oscillerande=oscillerende oscillering=svingning otg ottoman=puf
+ottomanen=puffen oval ovalt ovan=ovenover ovandel=overdel ovanför=over ovanmarkspool=pool_over_jorden ovanmarkspooler=fritstående_pools
+ovanmarkspump=pumpe_til_pool_over_jorden ovanplattan=toppladen ovanpå=ovenpå ovansida=overside ovansidan=oversiden ovansidans=oversidens
+ovanskiva=topplade ovanskivan=toppladen ovanskivans=toppladens ovävt=ikke-vævet oxford oxford-tyg=oxford-stof oxford-väv=oxfordstof
+oxfordduk=oxfordstof oxfordfoder=oxfordfor oxfordpolyester oxfordtyg=oxfordstof oxfordväv=oxfordstof oxidation=oxidering oxidbeläggning=oxidbelægning
+oxiderat=oxideret oz ozonproduktion ozonutsläpp=ozonudledning p pa=PA pa-belagd=pa-belagt pa-beläggning=PA-belægning pa-hus=PA-hus pa-rörets=PA-rørets
+pack=pak packas=pakkes packmått=pakkemål packning=pakning packningar=pakninger paddel=pagaj paddlar=bat paddleboards paket=pakke
+paketantal=antal_pakker paketbredd=pakkebredde paketens=pakkernes paketet=pakken paketets=pakkens paketinnehåll=pakkens_indhold
+paketluckans=pakkelugens paketlåda=pakkepostkasse paketmått=pakkens_mål paketstorlek=pakkestørrelse paketvikt=pakkens_vægt pakkaträ=pakkatræ
+pall=skammel pallar=skamler pallarna=skamlerne pallbock=pallebuk pallbockar=støttebukke pallbrytare=pallebryder pallen=skamlen pallens=skamlens
+pallgaffelförlängningar=gaffelforlængere pallgaffelram=pallegaffelramme pallgafflar=pallegafler pallstorlek=pallestørrelse palm=palme
+palmblad=palmeblade pandamotiv panel panelantal=antal_paneler panelbärare=panelbærere paneldiameter panelen=panelet panelens paneler
+panelerna=panelerne panelernas=panelernes panelets panelfärg=panelfarve panelhöjd=panelhøjde panelkontroll=panelbetjening panellängd=panellængde
+panelmaterial=panelmateriale panelmått=panelernes_mål panelrengöringsborste=børste_til_solpaneler panelstorlek=panelstørrelse
+paneltjocklek=paneltykkelse panelytskydd=panelernes_overfladebeskyttelse panna=pande pannkaka=pandekage pannkakans=pandekagens pannkakor=pandekager
+pannkaksjärn=pandekagejern pannmaterial=pandens_materiale pannor=pander pannstorlek=pandestørrelse pantbehållare=beholder_til_pant
+papasanfåtölj=papasanstol papper=papir pappersark=papirark pappersfiber=papirfiber pappersformat=papirformat
+pappershanddukshållare=holder_til_papirhåndklæder pappershållare=papirholder pappersklämma=papirklemme papperskorg=papirkurv papperslook=papirlook
+pappersmatning=papirbredde pappersmatningsbredd=papirbredde pappersrep=papirreb pappersrör=paprør pappersskärare=papirskærer papperssnöre=papirsnor
+pappersstorlekar=papirstørrelser par parallellanslag=parallelanslag parallellitet=parallelitet parallellstyrning=parallelføring
+paraplyställ=paraplystativ parasoll=parasol parasolldiameter=parasoldiameter parasollfot=parasolfod parasollhål=parasolhul
+parasollhålets=parasolhullets parasollhöjd=parasolhøjde parasollvikter=parasolvægte paret=parret parkeringslås parti partikel partikeldiameter
+partikelstorlek=partikelstørrelse partikelväv=vævet_stof partiklar=partikler partytält=festtelt partytältet=festteltet pass=gang passage
+passagehöjd=passagehøjde passagerare=passagerer passande=passende passar=passer passform=pasform passiva=passive pastell=pastel
+pastellfärger=pastelfarver patron patroner paulowniaträ=paulowniatræ paus=pause pausruta=pausefelt paussruta=pausefelt paviljong=pavillon
+paviljongen=pavillonen paviljonger=pavilloner pb=PB pbt=PBT pc=PC pc-dörr=PC-låge pc-material=PC-materiale pc-panel=PC-plade pc-plast=PC-plast pe
+pe-belagt pe-beläggning=PE-belægning pe-duk=PE-dug pe-film=PE-folie pe-folie=PE-folie pe-isolering=PE-isolering pe-konstrotting=polyrattan
+pe-lina=PE-line pe-nät=PE-net pe-plast pe-plastväv=PE-plastvæv pe-plattor=PE-plader pe-polyrotting=PE-polyrattan pe-presenning=PE-presenning
+pe-påse=PE-pose pe-ram=PE-ramme pe-rattan=polyrattan pe-rep=PE-reb pe-rotting=polyrattan pe-skal=PE-skal pe-skiva=PE-plade pe-skum pe-slang=PE-slange
+pe-tyg=PE-stof pe-väv=pe-dug pe-vävt=PE-vævet pe-överdrag=PE-betræk pedal pedalen pedaler pedalerna=pedalerne pedalhink=pedalspand pedalsektioner
+pedaltränare=pedaltræner pedalvinkel pedalvinklar=pedalvinkler pegboard=værktøjstavle pekare=viser pekknappar=touchknapper pekknappsats=touchtastatur
+pekkontroll=touchbetjening pekpanel=touchpanel pekskärm=touchskærm pekstyrning=touchstyring pelaravstånd=afstand_mellem_stolper pelarborrar=søjlebor
+pelardiameter=stolpediameter pelare=søjle pelaren=søjlen pelarens=stolpens pelarfot=søjlefod pelarnas=stolpernes pelletsdriven=til_træpiller
+pendellampa=pendel pendelpall=pendelskammel penna=pen pennfack=rum_til_kuglepenne pennhållare=penneholder pennor=kuglepenne pennorna=pennene pensel
+penselränna=penselrende penslar=pensler penta=Penta pepparkaksbrun=honningkagebrun pepparkaksgubbe=honningkagemand pepparkakshus=honningkagehus
+per=pr. perc=PERC perforerad=perforeret perforerade=perforerede pergola pergolakit=pergolasæt pergolans=pergolaens pergolasats=pergolasæt permanent
+permanentmagnet persikofärgad=ferskenfarvet person personer personsökare=kaldebrikker personsökarens=kaldebrikkens pet=PET pet-band=PET-bånd
+pet-paneler=PET-paneler pet-plast=PET-plast pet-tak=pet-tag petrol petrolblå=petroleumsblå peva pex=PEX pex-rör=PEX-rør pex-rörskärare=PEX-rørskærer
+pfas=PFAS ph ph-mätare=pH-måler ph-område=pH-område ph-upplösning=pH-opløsning phillips=Phillips pianobänk=klaverbænk pianogångjärn=klaverhængsel
+pianopall=klaverbænk pickleballbollar=pickleballbolde picknickbord=picnicbord pid-styrning=PID-styring piedestal piedestalfläkt=gulvventilator pil
+pilar=pile pilastrar=halvsøjler pilates pilatesbox=pilatesboks pilatesreformer pilens pilgrön=pilegrøn pilotborr=pilotbor pilotborrar=pilotbor
+pilotstift=styrestift pilskaft=pileskafter pilspetsar=pilespidser pilträ=piletræ pincett=pincet pingis=bordtennis pingisbollar=bordtennisbolde
+pingisbord=bordtennisbord pingisnät=bordtennisnet pingvin pingviner pinnar=pinde pinnavstånd=pindafstand pinne=pind pinnpåse=pose_til_stænger
+pinnväska=stikketaske pion=pæon pip=tud pipens=tudens pistacijegrön=pistaciegrøn pitchingmaskin=pitchingmaskine pixeltyp=pixeltype pixlar=pixels
+pizzakapacitet=plads_til_pizza pizzasten pizzastenar=pizzasten pizzastorlek=pizzastørrelse pizzaugn=pizzaovn pizzaugnens=pizzaovnens pl placera=placer
+placering plan=hylder plana=plane planen=hylderne planens=banens planet=pladen planets=hyldens planetväxel=planetgear planhöjder=etagehøjder
+plankans=plankens plankor=planker plant planta=plante planteringsbord=plantebord planteringsfot=plantefod planteringshål=plantehuller
+planteringshålets=plantehullets planteringskruka=urtepotte planteringskärl=plantebeholder planteringslåda=plantekasse planteringslådan=plantekassen
+planteringslådans=plantekassens planteringslådor=plantekasser planteringsplatser=plantepladser planteringsställ=plantestativ
+planteringsutrymme=planteplads planteringsvagn=plantevogn planteringsyta=planteareal planteringsytan=plantefladen plasmaskärning=plasmaskæring
+plast=plastik plastbas=plastfod plastbelagt plastbeläggning=plastbelægning plastboll=plastbold plastborste=plastbørste
+plastbottendelar=bunddele_i_plast plastbricka=plastbakke plastdelar=plastdele plastdetaljer=plastdele plastduk=plastdug plastfodral=plastetui
+plastfolie plastfot=plastfod plastfälg=plastfælg plastfötter=plastfødder plastglid=plastglidere plastgrenar=plastgrene plastgrepp=plastgreb
+plasthandskar=plasthandsker plasthjul=plastikhjul plastinlägg=plastindsats plastklammer=plastklemmer plastklämmor=plastklemmer
+plastkontakter=plastsamlinger plastkopplingar=plastkoblinger plastkåpor=plastkapper plastlock=plastlåg plastlåda=plastkasse plastlådans=plastkassens
+plastnav plastpaneler plastpipetter plastpluggar=plastpropper plastram=plastramme plastrotting=polyrattan plaströr=plastrør plastskal
+plastskiva=plastplade plastskopa=plastskovl plastskrapa=plastskraber plastskruvar=plastskruer plastskål plastspray plastspänne=plastspænde
+plastspännen=plastspænder plaststav=plaststang plasttriangel=plasttrekant plasttäckning=plastdække plastväska=plasttaske plastyta=plastoverflade
+plastöverdrag=plastbetræk plats=plads platser=pladser platt=flad platta=plade plattans=pladens plattarea=pladens_mål plattavjämning=planfræsning
+plattbredd=pladebredde plattform=platform plattformar=platforme plattformarna=platformene plattformen=platformen plattformens=platformens
+plattformskärra=platformsvogn plattformsläge=platformstilling plattformsstorlek=platformens_størrelse plattformsvagn=platformsvogn
+plattjocklek=pladetykkelse plattmejsel=fladmejsel plattmått=pladens_mål plattor=plader plattornas=pladernes
+plattpresstillbehör=tilbehør_til_pladepresse plattstorlek=pladestørrelse plattstål=fladstål plattvibrator=pladevibrator
+plattvärmeväxlare=pladevarmeveksler plektrum=plekter plexiglas plomber plomonfärgad=blommefarvet plugg=prop pluggar=pløkker plus plusgrader pluskabel
+plyo plyobox=plyoboks plyoboxar=plyokasser plyometrisk plyometriska=plyometriske plysch=plys plyschfoder=plysfor plyschkant=plyskant
+plyschklädd=plysbeklædt plyschliknande=plysagtig plyschmatta=plysmåtte plyschpanel=plyspanel plyschtyg=plys plyschöverdrag=plysbetræk
+plywood=krydsfiner plywoodens=krydsfinerens plåt=stålplade plåtar=plader plåtbredd=pladebredde plåtgrepp=pladegreb plåthandtag=metalhåndtag
+plåtpress=varmepresse_til_plader plåtpressar=tallerkenpresser plåtprofil=stålprofil plåtskal=metalskal plåtskruvar=pladeskruer plåtskåp=stålskab
+plåtställ=bagepladestativ plåttjocklek=pladetykkelse pmma=PMMA pmma-akryl=PMMA-akryl pneumatisk pneumatiska=pneumatiske png=PNG
+pocketfjädrar=pocketfjedre poffertjesjärn=poffertjesjern polarfleece=fleece polaritetstest poledance-matta=poledance-måtte poler polerad=poleret
+polerade=polerede polerat=poleret polerduk=pudseklud polermaskin=polermaskine polig=polet polkagriskäpp=slikstok pollarlampa=pullertlampe poly=PE
+poly-bomull=polybomuld polybomull=polybomuld polybomullstyg=polybomuldsstof polyester polyester-bomullstyg=polyester-bomuldsstof
+polyesterblandning=polyesterblanding polyesterbomull=polyesterbomuld polyesterchenille polyesterduk=polyesterdug polyesterfiber
+polyesterfiberfyllning=polyesterfiberfyld polyesterfiberlager=lag_af_polyesterfiber polyesterfilt polyesterfyllning=polyesterfyld polyestergarn
+polyesterharts=polyesterharpiks polyesterlinor=polyesterliner polyestermesh polyesternät=polyesternet polyesterplysch=polyesterplys polyesterrem
+polyesterrep=polyesterreb polyestertaft polyestertyg=polyesterstof polyesterväv=polyesterstof polyestervävband=polyestervævet_bånd
+polyeten=polyethylen polyetenharts=polyethylen polyfoni polygon polykarbonat=polycarbonat polykarbonatpaneler=polycarbonatplader
+polykarbonatskiva=polycarbonatplade polykarbonatskivor=polycarbonatplader polypropen=polypropylen polypropenet=polypropylenet
+polypropenrep=polypropylenreb polypropenväv=polypropylenstof polypropylen polyrotting=polyrattan polystyren polystyrolspegel=polystyrenspejl
+polyuretan=polyurethan polyuretanfiber polyuretanhjul=polyurethanhjul polyuretanskum=polyurethanskum polyvinylklorid pom=POM pom-plast pool poolens
+poolfoder=poolliner poolform poolhöjd=poolhøjde poolkapacitet=poolens_rumfang poolmaterial=poolens_materiale poolpump=poolpumpe poolpumpens
+poolskydd=poolovertræk poolstege=poolstige poolstorlek=poolstørrelse poolstång=poolstang pooltyp=pooltype poolvolym=poolvolumen
+poolvärmepump=varmepumpe_til_pool pop pop-up pop-up-paviljongtält=pop_op-pavillon pop-up-tält=pop_op-telt popcorn popcornmaskin=popcornmaskine poppel
+poppelplywood=poppelkrydsfiner poppelträ=poppeltræ popup-tält=pop_op-telt porslinsemaljerat=porcelænsemaljeret port portabel=transportabel
+portabelt=bærbart portar=porte portbåge=portbue portioner portionsstorlek=portionsstørrelse portmått=portens_mål portstorlek=portstørrelse
+portyta=portareal position positioner positioneringshål=positionshuller positioneringspapper=skabelon positioneringsremsor=positioneringsstrimler
+power powerbank pozi=pozidriv poänghål=pointhuller poängräknare=pointtæller poängräkning=pointtælling pp pp-bikakeskiva=PP-bikubeplade
+pp-bomull=polyesterfyld pp-duk=PP-dug pp-gf=PP-GF pp-hjul=PP-hjul pp-innerfoder=PP-inderfor pp-material=PP-materiale pp-matta=PP-måtte
+pp-panel=PP-panel pp-plast pp-platta=PP-plade pp-r=PP-R pp-rep=PP-reb pp-rotting=PP-rattan pp-skum=PP-skum pp-tank=PP-tank pp-vadd=PP-vat
+pp-väska=PP-taske ppm pps=PPS precision=præcision precisionssökare=præcisionssøger premium premiumstål=kvalitetsstål presenning presenningen
+presenningens presentaskar=gaveæsker press pressbackar=pressebakker pressen pressens pressgjuten=trykstøbt pressgjutet=trykstøbt
+presskammare=pressekammer presskraft=pressekraft pressmaterial=pressemateriale pressning=presning pressningar=presninger pressplatta=presseplade
+pressplattans=pressepladens pressstandard=pressestandard pressstav=pressestav pressverktyg=presseværktøj pressyta=presseflade prickar=prikker
+primärfilter=forfilter primärmaterial=hovedmateriale prishjul=lykkehjul pritchelhål=pritchelhul pritchelhålets=pritchelhullets pro prob=sonde prober
+procent processer processorsocklar=processorsokler produktdata produktens=produktets produktfärg=farve produkthöjd=produkthøjde produktion
+produktionen produktioner produktionshastighet=produktionshastighed produktionskapacitet produktlängd=produktlængde produktmaterial=materiale
+produktmått=produktmål produktset=sæt produktstil=stil produktstorlek=produktstørrelse produkttjocklek=tykkelse produkttyp=produkttype
+produktvikt=produktets_vægt professionell=professionel profil profiler profilerna=profilerne profilmått=profilmål profilstorlek=profilstørrelse
+program programmerbar programmerbara=programmerbare programtider programvara=software projektion projektionsyta=projektionsflade projektorduk=lærred
+promenadvagn=klapvogn propeller=propel prydnadskuddar=pyntepuder prydnadskudde=pyntepude präglad=præget prägling=prægning präglingsmapp=prægemappe
+präglingsmappar=prægemapper präglingsmaskin=prægemaskine präglingsplatta=prægeplade ps=PS ps-plast=PS-plast psa-kort=PSA-kort psc=PSC psi
+pspc-plast=PSPC-plast ptc ptc-keramik=PTC-keramik ptfe=PTFE ptfe-belagd=PTFE-belagt ptfe-tejp=PTFE-tape pto pu pu-belagt=PU-belagt
+pu-beläggning=pu-belægning pu-däck=PU-dæk pu-fiber=PU-fiber pu-färg=PU-maling pu-hjul pu-konstläder=PU-kunstlæder pu-läder=pu-læder pu-papper
+pu-rem=PU-rem pu-skum=PU-skum pu-skumisolering=PU-skumisolering pu-skumlager=PU-skumlag pu-tätningslist=PU-tætningsliste pu-yta=pu-overflade
+puckar=pucke puff=puf puffen puka=tom pull-up-handtag=pulluphåndtag pull-up-stång=pullupstang pulldown-stång=pulldown-stang pullover
+pulpettak=ensidigt_tag puls pulsbredd=pulsbredde pulseffekt pulsknapp=pulsknap pulsläge=pulsindstilling pulsmätavstånd=måleafstand_med_puls pulstid
+pulver pulverfinish=pulverlak pulverkapacitet pulverlack=pulverlak pulverlackad=pulverlakeret pulverlackat=pulverlakeret pulverlackerad=pulverlakeret
+pulverlackerade=pulverlakerede pulverlackerat=pulverlakeret pulverlackering=pulverlakering pulversprutning=pulverlakering pump=pumpe pumparm
+pumpaxel=pumpeaksel pumpdiameter=pumpediameter pumpeffekt=pumpeeffekt pumpen pumpens pumpflöde=pumpeflow pumphastighet=pumpehastighed
+pumphjulsmaterial=pumpehjulets_materiale pumphus=pumpehus pumphuvud=pumpehoved pumphuvudet=græskarhovedet pumphuvudets=pumpehovedets
+pumphuvudmaterial=pumpehovedmateriale pumphöjd=pumpehøjde pumpklämma=pumpeklemme pumpmått=pumpens_mål pumpnivån=pumpeniveauet pumpsats=pumpesæt
+pumpslag=pumpeslag pumpspänning=pumpespænding pumpsteg=pumpetrin pumpstorlek=pumpestørrelse pumptyp=pumpetype pumpvolym=pumpens_rumfang
+punchingboll=punchingbold punchingbollen=boksebolden pund=lb punkt punkter punkteringsfri=punkterfri punkteringsfria=punkterfri punkts
+punktsfäste=punktsophæng punktstorlek=punktstørrelse punktsvets=punktsvejser pupillavstånd=pupilafstand pur push-pull-magnetsopare=magnetfejer pushers
+pusselbitar=puslespilsbrikker pusselbord=puslespilsbord pusselbräde=puslebræt pusselkanter=puslekanter pusselyta=puslespilsflade putsduk=pudseklud pvc
+pvc-ark=PVC-ark pvc-band=PVC-bånd pvc-belagd=PVC-belagt pvc-belagt=PVC-belagt pvc-beläggning=PVC-belægning pvc-doppad=PVC-dyppet pvc-film=PVC-film
+pvc-foder=PVC-foer pvc-golv=PVC-bund pvc-hjul=PVC-hjul pvc-inloppet=PVC-indløbet pvc-innerfoder=PVC-inderfor pvc-kantlist=PVC-kantliste
+pvc-klädda=PVC-beklædte pvc-konstläder=PVC-kunstlæder pvc-konstrotting=PVC-rattan pvc-lager=PVC-lag pvc-laminat=PVC-laminat pvc-läder=PVC-læder
+pvc-nät=PVC-net pvc-nätslang=armeret_PVC-slange pvc-nätväv=PVC-netvæv pvc-plast=PVC-plast pvc-plattor=PVC-fliser pvc-rotting=pvc-rattan
+pvc-rör=PVC-rør pvc-slangar=PVC-slanger pvc-steg=PVC-trin pvc-tjocklek=PVC-tykkelse pvc-tyg=PVC-stof pvc-yta=pvc-overflade pvc-ytskikt=PVC-belægning
+pvc-överdrag=PVC-overtræk pwm pwm-kontroller=PWM-controller pwm-puls=PWM-puls på påfyllning=påfyldning påfyllnings=fylde
+påfyllningslock=påfyldningsdæksel påfyllningsmetod=fyldemetode påfyllningssats=påfyldningssæt påfyllningsslang=påfyldningsslange
+påfyllningstid=påfyldningstid påfyllningsventil=fyldeventil påförd=påført pålar=pæle pålhylsor=bøsninger_til_pæle påsar=poser påse=pose påsen=posen
+påsens=posens påsfäste=poseholder påshållare=poseholder påshöjd=posehøjde påskjutare=nedstopper pälsvårdsstation=station_til_pelspleje
+pärlbomull=EPE-skum pärlhållare=vulstholder pärlhållarens=vulstholderens pärlor=perler pärlspont=fjerpanel pärlstorlek=perlestørrelse q qc=QC qt quart
+queen r-klämmor=R-splitter r-stift=R-split ra=Ra rack racket=ketsjer racketar=ketsjere racketens=ketsjerens rackets=bat rackhöjd=rackhøjde
+racktjocklek=racktykkelse raclettegrill rad=række rader=rækker radernas=rækkernes radie=radius rak=lige raka=lige rake=rive rakt=lige ral=RAL
+ram=ramme ramar=rammer rambelastning=rammens_belastning rambredd=rammebredde ramdjup=rammedybde ramen=rammen ramens=rammens ramfärg=stelfarve
+ramhål=rammehul ramhöjd=rammehøjde ramkapacitet=plads_til_rammer ramlängd=rammelængde ramlös=rammeløs ramlösa=rammeløse rammaterial=rammemateriale
+rammontering=rammemontering rammått=rammemål ramp=rampe rampens ramper ramperna=ramperne rampernas=rampernes ramplutning=rampens_hældning
+ramplängd=rampelængde ramprofil=rammeprofil rampvinkel=rampens_hældning rampyta=rampeflade ramrör=rammerør ramskydd=stelbeskyttelse
+ramstorlek=rammestørrelse ramtjocklek=rammetykkelse ramtråd=rammetråd ramtyp=rammetype ramvinkel=rammevinkel randig=stribet rankbåge=rankebue
+rankgitter=espalier rankstöd=plantestøtte ras=race rastdel=løbegård rastdelens=løbegårdens rastgård=løbegård rastgården=løbegården rasthage=løbegård
+rastyta=løbegård ratt=rat rattan rattfäste=ratbeslag rattstativ=ratstativ rattvarv=omdrejninger_på_rattet rav=RAV rca=RCA rcf=RCF reaktionstid realtid
+rebounder recept=opskrifter receptbok=opskriftsbog receptionsdisk=receptionsskranke receptminne=hukommelse_til_opskrifter recirkulation
+reclinerfåtölj=reclinerstol reclinersoffa=reclinersofa rede reden redeslucka=redelåge redet=reden redskap=redskaber redskapsbod=redskabsskur
+redskapsboden=redskabsskuret redskapshållare=redskabsholder redskapsskåp=redskabsskab redskapstält=redskabstelt redskapsände=redskabsende
+reduktionsväxel=reduktionsgear referens=reference referensdata=referencedata referensnummer=referencenummer reflekterande=reflekterende
+reflektionstavla=reflektortavle reflektivitet=refleksion reflexband=refleksbånd reflexer=reflekser reflexkrage=reflekskrave
+reflexkragens=reflekskravens reflexremsor=refleksstriber reflexstång=reflekspind reflexstångens=reflekspindens reformer regal=reol regel=skudrigel
+registerkort reglage=betjening reglar=bolte reglering=regulering regn regnbåge=regnbue regndusch=regnbruser regnduschhuvud=regnbruser
+regnduschmunstycke=regnbruser regnsensorfunktion=regnsensor regnskydd=regnslag regntak=regntag regntunna=regntønde regulator rekommenderad=anbefalet
+rekommenderas=anbefales rekommenderat=anbefalet rektangel rektangulär=rektangulær rektangulära=rektangulære rektangulärt=rektangulært relativ relativt
+relaxfåtölj=hvilestol relä=relæ reläet=relæet rem rembredd=remmens_bredde remdrift=remtræk remfri remkrokar=stropkroge remlängd=remlængde
+remlängdsområde=remlængde remmar=remme remmarnas=remmenes remmens remsa=strimmel remsbredd=strimmelbredde remskiva=remskive remslängd=remlængde
+remsor=bånd remstorlek=remstørrelse remtjocklek=remmens_tykkelse ren renar=rensdyr renbock=rensdyrtyr renen=rensdyret rengörare=renser
+rengöring=rengøring rengöringsborste=rengøringsbørste rengöringsbredd=rengøringsbredde rengöringsduk=rengøringsklud rengöringsgel=rengøringsgel
+rengöringskit=rengøringssæt rengöringskorg=rengøringskurv rengöringsmatta=rengøringsmåtte rengöringsmedel=rengøringsmiddel rengöringsnål=rensenål
+rengöringsolja=renseolie rengöringsområde=rengøringsområde rengöringsset=rensesæt rengöringsskivans=rengøringsskivens rengöringsstav=rengøringsstang
+rengöringstank=rengøringstank rengöringstid=rengøringstid reningstyp=rensning renkalv=rensdyrkalv renko=rensimle rensningslängd=rensningslængde
+rensnål=rensenål rent rentvattentank=rentvandstank rep=reb reparationskit=reparationssæt reparationslappar=reparationslapper
+reparationspenna=reparationspen reparationspennan=reparationspennen reparationsplåster=reparationslapper reparationssats=reparationssæt
+repbeständig=ridsefast repdiameter=rebdiameter repens=rebenes repeterbarhet=gentagelsesnøjagtighed repetitionsnoggrannhet=gentagelsesnøjagtighed
+repets=rebets repfärg=rebfarve repliker=replikker replängd=reblængde repmaterial=rebmateriale repspett=rebspyd reptilinkubator=rugemaskine_til_krybdyr
+reptjocklek=rebtykkelse reptyp=rebtype reptålig=ridsefast reptåligt=ridsefast repöga=rebøje reserv=reserve reservationsfunktion=udskudt_start
+reservbatterier=reservebatterier reservblad=reserveklinger reservdrift=nøddrift reservfilter=reservefilter reservklämmor=ekstra_klemmer
+reservlampor=reservepærer reservnyckel=ekstranøgle reservoarkapacitet=reservoirets_rumfang reservspetsar=reservespidser reservström=reservestrøm
+reservventilkärnor=reserveventilkerner resistans=modstand resistanstyp=modstandstype respektive=henholdsvis respin rest=rejst resväska=kuffert
+resår=elastik resårband=elastikbånd retur returkulventiler=returkugleventiler returluftsgaller=returluftrist returnät=returnet returyta=returflade
+reversibel rf=RF rf-frekvens=RF-frekvens rgb=RGB rgb-färger=RGB-farver rgb-färgljus=RGB-lys rgb-led=RGB-LED rgb-led-list=RGB-LED-liste
+rgb-ljus=RGB-lys rgb-remsa=RGB-stribe rgb-remsan=RGB-striben ribba=overligger ribbad=riflet ribban=ribben ribbans=overliggerens ribbhöjd=lamelhøjde
+ribbor=ribber ribbotten=lamelbund ribbottnens=lamelbundens ride riktad=rettet riktade=rettede riktlinjer=sigtelinjer riktning=retning
+riktningar=retninger riktningsbara=drejelige riktningshjul=retningshjul riktningsventil=retningsventil riktvärde=vejledende ring ringar=ringe
+ringbredd=ringbredde ringen ringens ringform ringformad=ringformet ringformade=ringformede ringformat=ringformet ringgravör=ringgravør
+ringhöjd=kurvens_højde ringkabelskor=ringkabelsko ringlampa=ringlampe ringplatser=pladser_til_ringe ringände=ringnøgleende ris rissvit=rishvid
+rita=tegne ritbord=tegnebord ritbräda=tegnebræt ritningsställ=tegningsstativ ritstol=tegnestol rivningshammare=nedbrydningshammer rivtålig=rivefast
+rj=RJ rm=RM rms=RMS rms-effekt=RMS-effekt roddarens=roerens roddmaskin=romaskine roddstång=rostang roddtag=åretag roderaxel=roraksel rohs=RoHS
+roland-kompatibla=Roland-kompatible romersk rondellhållare=rondelholder roomster=Roomster ros=rose rosa=lyserød rosé=rosa roséguld=rosaguld
+rosenröd=rosenrød rosens rosenträd=rosentræ rosett=sløjfe rosetter=sløjfer rosor=roser rost=rust rostbeständig=rustbestandig rostfack=risteriller
+rostfackens=risterillernes rostfri=rustfri rostfria=rustfri rostfritt=rustfrit rostlägen=ristetrin rostning=ristning rostningslägen=ristetrin
+rostorange=rustorange roströd=rustrød rostskydd=rustbeskyttelse rostskyddad=rustbeskyttet rostskyddande=rustbeskyttende rostskyddat=rustbeskyttet
+rostskyddsbeläggning=rustbeskyttende_belægning rotation rotationsavstånd=rotationsafstand rotationsfunktion=drejefunktion
+rotationshastighet=omdrejningshastighed rotationslägen=rotationsindstillinger rotationsprogram rotationspump=rotationspumpe
+rotationsriktning=omdrejningsretning roterande=roterende roterar=roterer roterbar=drejelig roterbart=drejeligt
+rotisseriegrill=grill_med_roterende_spyd rotisseriespett=grillspyd rotisserigrillsats=sæt_med_grillspyd rotor rotordiameter rotorkapacitet
+rotorradie=rotorradius rotting=rattan rottingbädd=rattanseng rottingdörrar=rattanlåger rottingfront=rattanfront rottingfronter=rattanfronter
+rottinghus=rattanhus rottingkoja=rattanhule rottingtjocklek=rattantykkelse rottingväv=rattanflet rpm=o/min. rs=RS rubin rulla=rul rullad=rullet
+rullade=rullede rullande=rullende rullar=ruller rullarna=rullerne rullas=rulles rullavstånd=valseafstand rullbar rullbart rullbas=rullebund
+rullbockare=rullebukker rullbredd=rullebredde rullcontainer=skuffekassette rulldiameter=rullediameter rulldrivning=rulletræk rulldörr=rulledør rulle
+rullens rullfodral=rulleetui rullform=rulleform rullfönster=rullevinduer rullhastighet=rullehastighed rullhuvud=rullehoved rullkompost=rullekompost
+rullkuddarnas=rullepudernes rulllängd=rullelængde rullmaterial=rullemateriale rullock=rullelåg rullpall=rulletaburet rullpallar=rulletaburetter
+rullport=rulleport rullskåp=rulleskab rullskåpet=rulleskabet rulltryck=rulletryk rulltänder=rulletænder rullupphängning=rulleophæng rullvagn=rullevogn
+rullägen=rulleindstillinger rum rummen=rummene rumsavdelare=rumdeler rumsstorlek=rumstørrelse rumstemperatur=rumtemperatur rumsvolym=rumvolumen
+rumsyta=rumareal rund runda=runde rundade=afrundede rundat=afrundet rundgång=feedback rundhandtag=rundt_greb rundstål runt=rundt rustik
+rustikbrun=rustik_brun rustikt rutig=ternet rutnät=gitter rutnätspaneler=gitterpaneler rutnätsvägg=gittervæg rutnätsyta=gitteroverflade rutor=ruder
+rutpaneler=rudepaneler rutstickad=quiltet rutstickat=rudequiltet rutstorlek=rudestørrelse rutsömmat=rudesyet rutväggar=gittervægge
+ryckblockets=taljeblokkens rygg=ryg ryggbredd=rygbredde ryggbricka=rygplade ryggdelens=rygdelens ryggdyna=ryghynde ryggdynans=ryghyndens
+ryggdynor=ryghynder ryggen ryggens ryggflygel=rygstykke rygghöjd=ryghøjde ryggkuddar=rygpuder ryggkuddarnas=rygpudernes ryggkudde=rygpude
+ryggkudden=rygpuden ryggkuddens=rygpudens rygglutning=ryglænets_hældning rygglås=ryglås ryggläge=rygposition rygglägen=rygpositioner ryggmått=rygmål
+ryggplatta=rygplade ryggplattans=rygpladens ryggpolstringen=ryggens_polstring ryggspruta=rygsprøjte ryggstöd=ryglæn ryggstödet=ryglænet
+ryggstödets=ryglænets ryggstödshöjd=ryglænets_højde ryggstödsjustering=justering_af_ryglæn ryggstödslägen=ryglænspositioner
+ryggstödsmaterial=ryglænsmateriale ryggstödsmatta=ryglænsmåtte ryggstödsmattor=ryglænsmåtter ryggsäck=rygsæk ryggsäckens=rygsækkens
+ryggvinkel=rygvinkel ryggvinklar=rygvinkler ryggvärme=rygvarme rygmassage rymd=rum rymdmotiv=rummotiv rymlig=rummelig rymmer=rummer rytmer råtta=rotte
+räcke=gelænder räcken=gelændere räcker=rækker räckets=gelænderets räckvidd=rækkevidde räfflad=riflet räfflade=riflede räfflat=rillet räfsa=rive
+räfshuvudets=rivehovedets räknare=tæller räknas=regnes räknat=regnet räkning=tælling räkningar=tællinger räls=skinne rälsavstånd=skinneafstand
+ränder=striber ränderna=striberne ränna=tagrende rännbredd=rillebredde rännor=riller rännskydd=tagrendeskærm rätter=retter rätvinkliga=retvinklede
+röd=rød röda=røde rödbrun=rødbrun rödlackerat=rødlakeret rökfärgad=røgfarvet rökglas=røgfarvet_glas rökgrå=røggrå rökkanal=røgkanal
+rökläge=røgindstilling röklägesström=strøm_ved_røg rökrör=røgrør rökrörets=røgrørets röksensor=røgsensor rökskydd=røgskærm rör=rør
+röranslutning=rørtilslutning rörbockare=rørbukker rördiameter=rørdiameter rörelse=bevægelse rörelseavstånd=vandring rörelsehage=løbegård
+rörelsehagen=løbegården rörelsen=bevægelsen rörelser=bevægelser rörelserum=bevægelsesplads rören=rørene rörens=rørenes rörets=rørets rörform=rørform
+rörhylsor=rørbøsninger rörkapacitet=rørkapacitet rörkedjeskruvstycke=rørkædeskruestik rörklämma=rørspændebånd rörklämmor=rørklemmer
+rörkopplingar=rørkoblinger rörkäftarnas=rørkæbernes rörkäftskapacitet=rørkæbens_kapacitet rörlig=bevægelig rörliga=bevægelige rörlighet=bevægelighed
+rörlängd=rørlængde rörmanschett=rørmanchet rörmaterial=rørmateriale rörmått=rørmål rörpressverktyg=rørpresseværktøj rörram=rørstel
+rörskärare=rørskærer rörstorlek=rørstørrelse rörstorlekar=rørstørrelser rörställ=rørstativ rörtjocklek=rørtykkelse rörtråd=rørtråd rörtyp=rørtype
+rörtång=rørtang rörvägg=rørvæg rörväggens=rørvæggens rörväggtjocklek=rørets_vægtykkelse rörändstyp=rørendetype röstutrop=stemmeopkald rött=rødt
+s-fjädrar=s-fjedre s-form=S-form s-krok=S-krog s-krokar=s-kroge s-kroken=S-krogen s-krokremmar=S-krogsremme s-system=S-system sackkärra=sækkevogn
+sadel sadelformad=sadelformet sadelhöjd=sadelhøjde sadeln=sadlen sadelns=sadlens sadelpall=sadelstol sadelrör=sadelrør sadelstolpe=sadelpind
+sadelstolpen=sadelpinden sadelstolpsfäste=beslag_til_sadelpind sadeltak=sadeltag sadelväskor=sadeltasker sae=SAE sae-anslutning=SAE-kobling
+sae-gängfil=SAE-gevindfil sae-hylsor=SAE-toppe sae-storlekar=SAE-størrelser safirglas saknas=mangler salongspall=salontaburet salviagrön=salviegrøn
+samma=samme sammanfogade=sammensatte sammanfogningssatser=samlesæt sammanhängande=sammenhængende sammankopplade=samlede
+sammankopplande=sammenkoblelige sammankoppling=sammenkobling sammanlagd=samlet sammanlagt=i_alt sammansatta=sammensatte sammansättning=sammensætning
+sammet=velour sammet-linnelook=velour_i_hørlook sammetsfoder=velourfoer sammetsimitat=velourimitation sammetsimitation=velourlook
+sammetskänsla=velourfølelse sammetslen=velourblød sammetslik=velouragtig sammetsliknande=velouragtigt sammetslikt=velouragtigt sammetslinor=velourreb
+sammetslook=velourlook sammetsrep=velourreb sammetsrepen=velourrebene sammetstyg=velourstof samt=og samtidig samtidigt=samtidig samtliga=alle
+samtlook=velourlook san san-plast=SAN-plast sand sandbehållarens=sandbeholderens sandblästerskåp=sandblæserkabine sandblästrad=sandblæst
+sandblästrare=sandblæser sandblästringsskåp=sandblæsekabine sandbrun sandfilter sandfiltersteg=trin_med_sandfilter sandfärgad=sandfarvet
+sandkapacitet=plads_til_sand sandlastkapacitet=plads_til_sand sandmatta=sandmåtte sandpaket=sandpakke sandpapper=sandpapir sandpåsar=sandsække
+sandskyfflar=sandskovle sandsäck=sandsæk sandsäckar=sandsække sandsäckens=sandsækkens sandtråg=bakke_til_kattegrus sandzon=sandfelt santokukniv
+santopren=Santoprene sapeleträfinish=finish_i_sapelitræ sargen=kanten satinnickel=satineret_nikkel sats=sæt satsbord=indskudsborde satsen=sættet
+satser=sæt sautépanna=sauterpande sax=saks saxgaller=saksegitter saxgrind=saksegitter saxsprint=split sbr=SBR sbr-gummi=SBR-gummi scan
+scenljus=scenelys schackel=sjækkel schackelhållare=sjækkelholder schackelring=sjækkelring schackelstift=sjækkelstift schacklar=sjækler schuko
+schäslong=chaiselong schäslongen=chaiselongen schäslonger=chaiselonger schäslongerna=chaiselongerne schäslongmodul=chaiselongmodul
+screentrycksramar=silketryksrammer screentryckt=serigrafitrykt sd-kort=SD-kort sdc=SDC sds=SDS sds-plus=SDS-Plus seat=Seat secc-plåt=SECC-plade
+sedaner sedelfack=seddelrum sedelstorlek=seddelstørrelse sedeltjocklek=seddeltykkelse sedlar=sedler segelduk=sejldug segjärn=duktilt_støbejern segment
+segmenthöjd=segmenthøjde sekretär=sekretær sektion sektioner sektionsskena=sektionsskinne sekund sekunden=sekundet sekunder sele semi-flush
+semi-pu-läder=semi-PU-læder semiflexibel=semifleksibel senapsgul=sennepsgul senare=nyere sensor sensoravstånd=sensorafstand sensorbatteri
+sensorhink=spand_med_sensor sensormått=sensorens_mål sensorns=sensorens sensorsoptunna=affaldsspand_med_sensor sensortid
+sensortunna=sensorskraldespand separat separata=separate separationsmagnet separator separatorbackar=separatorbakker separatorer serie seriell=seriel
+serien serieport=seriel_port serveringstång=serveringstang serveringsvagn=serveringsvogn serverrack servicefönster=ekspeditionsluge set=sæt
+setet=sættet sett=set settyp=type_sæt sex=seks sexkant=sekskant sexkantig=sekskantet sexkantiga=sekskantede sexkantigt=sekskantet sexkants=sekskantede
+sexkantsbultar=sekskantbolte sexkantsform=sekskantet_form sexkantshantlar=sekskantede_håndvægte sexkantsmuttrar=sekskantmøtrikker
+sexkantsnyckel=unbrakonøgle sexkantsnycklar=unbrakonøgler sexkantsskaft=sekskantskaft sexkantsskruvar=sekskantskruer sexton=seksten sfc=SFC sfär=kugle
+sfärisk=sfærisk sgcc-stål=SGCC-stål sgs-certifierad=SGS-certificeret sgs-provad=SGS-testet sherpa sherpafleece sherpatyg=sherpa
+shoppingvagn=indkøbsvogn shutter=Shutter si=Si sicksackquiltning=zigzagquiltning sida=side sidan=siden sidans=sidens sideboard=skænk sideboards=skænke
+siden=silke sidenliknande=silkelignende sidentyg=silkestof siderum sidficka=sidelomme sidhöjd=sidehøjde sidig=sidet sidled=sideled sidlängd=sidelængde
+sido=side sidoablaga=sidehylde sidoablagor=sidehylder sidoanslutning=sidetilslutning sidoarmar=sidearme sidoarmens=sidearmens sidobord=sidebord
+sidobordets=sidebordets sidoborstar=sidebørster sidodel=sidedel sidodelar=sidedele sidodusch=sidebruser sidodörr=sidedør sidodörrar=sidedøre
+sidodörren=sidedøren sidofack=siderum sidofacket=siderummet sidofackets=siderummets sidoficka=sidelomme sidofickans=sidelommens sidofickor=sidelommer
+sidofönster=sidevinduer sidogaller=sidegitter sidogardiner=sidegardiner sidoglas=sideglas sidohage=sidegård sidohagen=sidegården
+sidohandtag=sidehåndtag sidohylla=sidehylde sidohyllor=sidehylder sidohöjd=sidehøjde sidokameran=sidekameraet sidokameror=sidekameraer
+sidokant=sidekant sidokanter=sidekanter sidokorg=sidekurv sidokorgar=sidekurve sidokrokar=sidekroge sidolucka=sidelåge sidoluckor=sidelåger
+sidolängd=sidelængde sidomonterad=sidemonteret sidomonterade=sidemonterede sidomontering=sidemontering sidomått=sidemål sidonät=sidenet
+sidopanel=sidepanel sidopanelens=sidepanelets sidopaneler=sidepaneler sidoplankor=sideplanker sidoplatta=sideplade sidoplattans=sidepladens
+sidoplattform=sideplatform sidoplattornas=sidepladernes sidor=sider sidoregal=sidereol sidorna=siderne sidornas=sidernes sidoräcke=sidegelænder
+sidoräcken=sidegelændere sidoräckets=sidegelænderets sidosektioner=sidesektioner sidoskiva=sideplade sidoskåp=sideskab sidoskåpet=sideskabet
+sidostift=sidestift sidostolar=stole sidostyckena=siderne sidoutlopp=sideudløb sidovingar=sidevinger sidovägg=sidevæg sidoväggar=sidevægge
+sidoväggen=sidevæggen sidoväggens=sidevæggens sidoväggshöjd=sidevæggens_højde sidoöppning=sideåbning sidoöppningens=sideåbningens siffrig=cifret
+siffror=tal sig signal signal-brusförhållande=signal-støj-forhold signaler signalkabel signalledningens signmaster=SignMaster sikt=sigte
+siktdiameter=sigtediameter siktmatta=simåtte sil=si silikagel=silicagel silikon=silikone silikondyna=silikonepude silikonfötter=silikonefødder
+silikongummi=silikonegummi silikonhölje=silikonekappe silikonlock=silikonelåg silikonläder=silikonelæder silikonmattor=silikonemåtter
+silikonmunstycken=silikonedyser silikonpackning=silikonepakning silikonplatta=silikoneplade silikonplugg=silikoneprop silikonring=silikonering
+silikonringar=silikoneringe silikonskydd=silikonebeskyttelse silikonstötdämpare=støddæmpere_i_silikone silikonyta=silikoneflade silkestyg=silkestof
+silkorg=sikurv silkscreenramar=silketryksrammer siltstängselväv=siltstof silver=sølv silverado=Silverado silverbelagd=sølvbelagt
+silverbelagt=sølvbelagt silverbeläggning=sølvbelægning silverfärg=sølvfarve silverfärgad=sølvfarvet silverfärgade=sølvfarvede silverfärgat=sølvfarvet
+silvergrå=sølvgrå silvergråa=sølvgrå silvergrått=sølvgråt silvertejp=gaffatape silverton=sølv silverträ=sølvtræ silvervit=sølvhvid sim-kort=SIM-kort
+sin sinusvåg=sinusbølge sisal sisalklädd=sisalbeklædt sisallindad=sisalviklet sisallindade=sisalviklede sisalmatta=sisalmåtte sisalpanel
+sisalplatta=sisalplade sisalrep=sisalreb sisalstammar=sisalstammer sisalstolpar=sisalstolper sisalstolpe sisalstolpens sisalyta=sisalflade
+sit-up-bänk=sit-up-bænk sits=sæde sitsar=sæder sitsarna=sæderne sitsbas=sædebund sitsblockets=sædeblokkens sitsbredd=sædebredde
+sitsbrädor=siddebrædder sitsdjup=sædedybde sitsdyna=siddehynde sitsdynans=siddehyndens sitsdynor=siddehynder sitsen=sædet sitsens=sædets
+sitshöjd=sædehøjde sitskanten=sædekanten sitskorg=sædekurv sitskuddar=siddepuder sitskuddarnas=siddepudernes sitskudde=siddepude
+sitskuddens=siddepudens sitslägen=siddestillinger sitsmaterial=sædemateriale sitsmått=sædemål sitsnivå=sædeniveau sitsplats=siddeplads
+sitsplattform=siddeplatform sitsramen=sæderammen sitssensor=sædesensor sitssoffa=pers._sofa sitsstorlek=sædestørrelse sitstjocklek=sædetykkelse
+sitsvinkel=sædevinkel sitsyta=siddeflade sitta=sidde sittande=siddende sittbredd=sædebredde sittbänk=siddebænk sittdel=siddedel sittdjup=siddedybde
+sittdjupsjustering=justering_af_siddedybden sittdyna=siddehynde sittdynan=sædehynden sittdynans=siddehyndens sittdynor=siddehynder sittens=sædets
+sitter=sidder sitthöjd=siddehøjde sittjocklek=sædetykkelse sittkapacitet=sædets_bæreevne sittkuddar=siddepuder sittkuddens=siddepudens
+sittlina=siddeline sittlåda=siddeboks sittläge=siddestilling sittlägen=siddestillinger sittmått=siddemål sittpinnar=siddepinde sittpinne=siddepind
+sittplan=siddeplade sittplats=siddeplads sittplatser=siddepladser sittplatsernas=sædernes sittpuff=siddepuf sittpuffar=siddepuffer
+sittskiva=siddeplade sittstorlek=sædemål sitttjocklek=sædetykkelse sittutrymme=siddeplads sittyta=siddeflade sittytan=siddefladen size sjt sju=syv
+sjungande=syngende sjutton=sytten själv=selv själva=selve självborrande=selvborende självcentrerande=selvcentrerende självgängande=selvskærende
+självhäftande=selvklæbende självlysande=selvlysende självlåsande=selvlåsende självmatande=selvfremførende självnivellerande=selvnivellerende
+självnivellering=selvnivellerende självnivelleringsområde=selvnivellering självrengöring=selvrens självskyddande=selvbeskyttende
+självstängande=selvlukkende självsugande=selvansugende självtätande=selvtætnende sjöar=søer sjögräs=søgræs sjögräsrep=søgræsreb sjöhästar=søheste sk
+ska=skal skafferiskåp=køkkenskab skaft skaftdelar=skaftdele skaftdiameter skaftets skaftlängd=skaftlængde skaftmaterial=skaftmateriale
+skaftstorlek=skaftstørrelse skafttyp=skafttype skal skala skalan=skalaen skaldelning=skalainddeling skalet=skallen skalformade=skalformede
+skalformat=skalformet skalkniv=skrællekniv skalmaterial=skalmateriale skalor=skalaer skanningsvinkel=scanningsvinkel skanningsvinklar=scanningsvinkler
+skarv=samling skarvningstid=samletid skarvskena=samleskinne skarvsättare=samleværktøj skd sked=ske skedar=skeer skelett=skelet skelettets sken=lys
+skena=skinne skenans=skinnens skendelar=skinnedele skendiameter=skinnediameter skenlängd=skinnelængde skenmaterial=skinnemateriale skenmått=skinnemål
+skenor=skinner skenornas=skinnernes skensystem=skinnesystem skentjocklek=skinnetykkelse skentyp=skinnetype skidor=ski skiffer=skifer
+skiftande=skiftende skiftnyckel=skruenøgle skiftnycklar=skiftenøgler skikt=lag skiktade=lagdelte skiktlimmad=lamineret skiktlimmat=lamineret
+skiljevägg=skillevæg skisser=skitser skiva=plade skivan=pladen skivans=pladens skivdiameter=skivediameter skivhål=skivehul skivhållare=skiveholder
+skivkanten=pladens_kant skivmaterial=pladematerialer skivmått=pladens_mål skivning=skæring_i_skiver skivor=plader skivorna=pladerne
+skivornas=pladernes skivstorlek=pladestørrelse skivstorlekar=skivestørrelser skivstång=vægtstang skivstången=vægtstangen skivstångens=vægtstangens
+skivstångslyft=vægtstangsløft skivstångsställ=vægtstangsstativ skivstångsställets=vægtstangsstativets skivstångsvila=vægtstangsholder
+skivställ=vægtskivestativ skivstänger=vægtstænger skivtjocklek=pladetykkelse skjul=skur skjut=skub skjutavstånd=skydeafstand skjutbara=forskydelige
+skjutbart=forskydeligt skjutblock=skydeblokke skjutdörr=skydedør skjutdörrar=skydedøre skjutdörrsbeslag=skydedørsbeslag skjuter=skyder
+skjutfönster=skydevindue skjutgrindssats=skydelågesæt skjutgrindsöppnare=skydelågeåbner skjutlucka=skydelem skjutregel=skudrigel skjuts=skubbes
+skjutvagn=skubbevogn skjuvkraft=forskydningskraft skoboxar=skokasser skobänk=skobænk skoda=Skoda skofack=skorum skoförvaring=skoopbevaring
+skoggrön=skovgrøn skohylla=skohylde skohyllan=skohylden skohyllor=skohylder skohyllornas=skohyldernes skokapacitet=plads_til skolådor=skokasser
+skonsamt=skånsomt skopa=skovl skopan=skovlen skopans=skovlens skoplatser=pladser_til_sko skopläpp=skovlkant skor=sko skorsten skorstenens
+skorstensfejarsats=skorstensfejersæt skorstenshöjd=skorstenshøjde skorstenslock=skorstenshætte skorstensrör=skorstensrør skoskåp=skoskab
+skostorlek=skostørrelse skostorlekar=skostørrelser skoställ=skostativ skovel=skovl skovelbladets=skovlbladets skovlar=skovle skrapa=skraber
+skrapans=skraberens skrapmaterial=skraberens_materiale skrapmejsel=skrabemejsel skrapor=skrabere skratt=latter skrattande=grinende skridsko=skøjte
+skridskor=skøjter skriva=skrive skrivaren=printeren skrivarens=printerens skrivarhölje=kabinet_til_printer skrivarskåp=printerskab
+skrivarställ=printerbord skrivarvagn=printervogn skrivbord skrivbordet=skrivebordet skrivbordets=skrivebordets skrivbordsben=skrivebordsben
+skrivbordsbokhylla=reol_til_skrivebord skrivbordshöjd=skrivebordshøjde skrivbordsmaterial=skrivebordets_materiale skrivbordsmodell=bordmodel
+skrivbordsorganizer=skrivebordsorganizer skrivbordsram=skrivebordsstel skrivbordsskiva=bordplade skrivbordsskärare=skæremaskine
+skrivbordsstativ=bordstativ skrivbordsstol=skrivebordsstol skrivbordsstorlek=skrivebordets_størrelse skrivbordsstöd=skrivebordsholder
+skrivtavla=skrivetavle skrivyta=skriveflade skruv=skrue skruvadapter=skrueadapter skruvar=skruer skruvas=skrues skruven=skruen skruvfästen=skruebeslag
+skruvhål=skruehuller skruvhöjd=skruehøjde skruvjustering=skruejustering skruvlock=skruelåg skruvlås=skruelås skruvlängd=skruelængde
+skruvmejsel=skruetrækker skruvmejselhållare=skruetrækkerholder skruvmejslar=skruetrækkere skruvmejslarnas=skruetrækkernes skruvmontage=skruebeslag
+skruvnyckel=skruenøgle skruvnycklar=skruenøgler skruvpaket=skruepose skruvpåse=pose_med_skruer skruvsats=skruesæt skruvsatser=skruesæt
+skruvset=skruesæt skruvstorlek=skruestørrelse skruvstången=skruestangen skruvstäd=skruestik skruvöglor=øjeskruer skräddardocka=tilskærerbuste
+skuggtak=solsejl skuggtyg=skyggestof skuldror=skuldre skum skumavdelare=skumskillevægge skumbrickan=skumbakken skumflaska=skumflaske skumfoder=skumfor
+skumfylld=skumfyldt skumfyllning=skumfyld skumgummi skumgummiklädd=skumbeklædt skumhandtag=skumhåndtag skumhjul skumisolering skumkärna=skumkerne
+skummadrass=skummadras skummaskin=skummaskine skummet skummets skummunstycke=skumdyse skumpaneler skumplast skumrulle skumskydd=skumbeskyttelse
+skumstoppning=skumpolstring skumtegel=skumsten skumtegelstenar=skumsten skumtejp=skumtape skumtjocklek=skumtykkelse skurdyna=skurepude
+skurkuddar=skurepuder skydd=beskyttelse skyddad=beskyttet skyddande=beskyttende skyddat=beskyttet skyddsdel=beskyttelse skyddsdelen=beskyttelsen
+skyddsdynor=beskyttelsespuder skyddsfilm=beskyttelsesfolie skyddsfunktion=beskyttelse skyddsgaller=beskyttelsesgitter skyddsgas=beskyttelsesgas
+skyddsglasögon=beskyttelsesbriller skyddsgrad=beskyttelsesgrad skyddshandskar=beskyttelseshandsker skyddshus=læhus skyddshuset=læhuset
+skyddshuv=beskyttelseshætte skyddshylsa=beskyttelseshylster skyddshylsor=beskyttelseshylstre skyddshölje=beskyttelsesovertræk
+skyddsklass=beskyttelsesklasse skyddsklassning=beskyttelsesklasse skyddskåpor=beskyttelseshætter skyddsmantel=beskyttelseskappe
+skyddsnivå=beskyttelsesniveau skyddsnät=beskyttelsesnet skyddsplattans=beskyttelsespladens skyddsribba=beskyttelseskant skyddsräcken=værn
+skyddsräckets=rækværkets skyddsslang=beskyttelsesslange skyddsstift=beskyttelsesstift skyddsöverdrag=beskyttelsesovertræk skyffel=skovl
+skyffeln=skovlen skylt=skilt skylthållare=skilteholder skymning=skumring skymningssensor=skumringssensor skål skålar=skåle skålarnas=skålenes skålen
+skålens skålformad=skålformet skålhandtag=skålgreb skålhylla=skålhylde skålhöjd=skålhøjde skålkapacitet=skålens_rumfang skålmaterial=skålmateriale
+skålplanets=skålhyldens skålställ=skålestativ skålstället=skålestativet skålställets=skålestativets skålvolym=skålens_volumen skåp=skab
+skåpbredd=skabsbredde skåpdel=skabsdel skåpdjup=skabsdybde skåpdörren=skabslågen skåpen=skabene skåpens=skabenes skåpet=skabet skåpets=skabets
+skåpfack=skabsrum skåpfackets=skabsrummets skåphylla=skabshylde skåphöjd=skabshøjde skåpkapacitet=skabets_rumfang skåpmått=skabsmål
+skåpplanen=skabshylderne skåpsben=skabsben skåpsdel=skabsdel skåpsdelen=skabsdelen skåpsdörr=skabslåge skåpskropp=skabskrop skåpsram=skabsramme
+skåpstorlek=skabsstørrelse skåptyp=skabstype skåra=rille skåran=rillen skänk=skænk skänken=skænken skär=skær skära=skære skärande=skærende
+skärare=skærer skärbara=kan_skæres_til skärblad=skæreblad skärbredd=skærebredde skärbräda=skærebræt skärdelar=skæredele skärdiameter=skærediameter
+skärdiametrar=skærediametre skärdjup=skæredybde skärdjupsinställningar=indstillinger_af_snitdybde skäreffektivitet=skærehastighed
+skärhastighet=skærehastighed skärhjul=skærehjul skärhuvud=skærehoved skärhöjd=skærehøjde skärkapacitet=skærekapacitet skärkraft=skærekraft
+skärkuddar=skæreunderlag skärlängd=skærelængde skärm=skærm skärmar=skærme skärmarna=skærmene skärmaterial=skæremateriale
+skärmaterialtjocklek=tykkelse_på_emne skärmatta=skæremåtte skärmbredd=skærmbredde skärmen=skærmen skärmens=skærmens skärmhylla=skærmhylde
+skärmhöjare=skærmhylde skärmhöjarna=skærmhylderne skärmmaterial=skærmmateriale skärmmått=skærmens_mål skärmrotation=skærmrotation
+skärmstorlek=skærmstørrelse skärmställ=skærmstativ skärmstöd=skærmstøtte skärmtak=halvtag skärmtält=netpavillon skärmupplösning=skærmopløsning
+skärmyta=skærmflade skärning=skæring skärnoggrannhet=skærenøjagtighed skärområde=skæreområde skärplattor=skæreplader skärräckvidd=skærerækkevidde
+skärskivor=skæreskiver skärstorlek=skærestørrelse skärström=skærestrøm skärtjocklek=skæretykkelse skärtryck=skæretryk skärtyp=skæretype
+skärtänder=skæretænder skärunderlägg=skæreunderlag skäryta=skæreflade sköldpaddor=skildpadder sköldpaddsbox=skildpaddekasse
+sköldpaddshus=skildpaddehus sköljning=skylning skötsel=pleje skötselråd=plejeanvisning sl-bana=SL-bane sl-spår=SL-bane sla sladd=ledning
+sladdansluten=med_ledning sladdar=ledninger sladden=ledningen sladdens=ledningens sladdfjärrkontroll=fjernbetjening_med_ledning
+sladdlängd=ledningens_længde sladdlös=batteridrevet sladdlöst=ledningsfrit slag slagbur=baseballbur slagdyna=slagpude slagenergi slagfrekvens
+slaghöjd=slaghøjde slagkraft slaglängd=slaglængde slagmutterdragare=slagnøgle slagplatta=slutblik slagpunkt slagtålig=slagfast slagvolym=slagvolumen
+slagyta=slagflade slagytor=slagflader slalom slalombana=slalombane slalomstolpar=slalomstænger slalomstolpe slalomstänger=slalomstænger slang=slange
+slangadapter=slangeadapter slanganslutning=slangetilslutning slangar=slanger slangarnas=slangernes slangdiameter=slangediameter slangen slangens
+slangklämma=spændebånd slangklämmor=spændebånd slangklämmornas=slangeklemmernes slangkoppling=slangekobling slangkopplingar=slangekoblinger
+slanglängd=slangelængde slanglösa=slangeløse slangmaterial=slangemateriale slangnippel=slangenippel slangstorlek=slangestørrelse slangtyp=slangetype
+slangvagn=slangevogn slangvinda=slangeopruller slingor=ranker slipande=slibende slipband=slibebånd slipbandets=slibebåndets
+sliphastighet=slibehastighed sliphjul=slibeskive sliphylsor=slibebøsninger sliphylsornas=slibebøsningernes slipjigg=slibejig slipmedel=slibemiddel
+slipmedelskapacitet=plads_til_slibemiddel slipmedelsmängd=mængde_slibemiddel slippapper=sandpapir slippappersdiameter=sandpapirets_diameter
+slipplatta=slibeplade slipplattans=slibepladens slipplattor=slibeplader slipskiva=slibeskive slipskivans=slibeskivens slipskivor=slibeskiver
+slipstång=strygestål slipvinkel=slibevinkel slitbana=slidbane slitdelar=sliddele slitskikt=slidlag slitskiktets=slidlagets slitstark=slidstærk
+slitstarkt=slidstærkt slush slushmaskin=slushicemaskine slusslåda=slusekasse slut=opbrugt slutbleck=slutblik sluten=lukket slutet=lukket
+slutna=lukkede slutsignal sluttande=skrånende slutvakuum släcka=slukke släckt=slukket släde=slæde släp=trailer släpharv=slæbeharve släpper=slipper
+släpvagn=anhænger släpvagnsflyttare=trailerflytter släpvagnslåda=trailerkasse släpvikt=anhængervægt slät=glat släta=glatte slätt=glat smaker=smage
+smal smala=smalle small smalt smart smarta=smarte smartphone smidd=smedet smidda=smedede smidesjärn=smedejern sminkbord=sminkebord
+sminkborsteset=makeupbørstesæt sminkspegel=makeupspejl sminkstol=sminkestol smitt=smedet smulbricka=krummebakke smulfack=krummebakke
+smullåda=krummebakke smutsbehållare=smudsbeholder smutsmatta=smudsmåtte smutsvatten=snavset_vand smutsvattentank=tank_til_snavset_vand smycken=smykker
+smyckeskrin=smykkeskrin smyckespoleringsmaskin=polermaskine_til_smykker smyckesskåp=smykkeskab små smådjur=smådyr smältkapacitet=smeltekapacitet
+smörjfett=smørefedt smörjmedel=smøremiddel smörjolja=smøreolie sn snabb=hurtig snabbfäste=hurtigkobling snabbkoppling=lynkobling
+snabbkopplingar=lynkoblinger snabbkopplingsadaptrar=lynkoblingsadaptere snabbkopplingsaxel=lynkoblingsaksel snabbladdare=hurtiglader
+snabbmontering=hurtig_montering snabbprogram=hurtigprogram snabbspännen=hurtigspændere snabbspänning=hurtigspænding snabbstål=HSS-stål snabbt=hurtigt
+snabbväxling=hurtigskift sned=skrå sneda=skrå snedställd=skrå snedställda=skrå snickarpenna=tømrerblyant snidkniv=snittekniv snitt=snit
+snittbredd=snitbredde snittkapacitet=snitkapacitet snittlängd=snitlængde snodd=snoet snookerkö=snookerkø snowboard snowboards snr=SNR snurr=drejning
+snurrar=drejer snurrbar=drejelig snurrfåtölj=drejelig_lænestol snurrhjul=drejehjul snurrpall=drejeskammel snurrstol=drejestol
+snäckmönster=muslingemønster snäppfäste=kliklås snäppfästen=kliklåse snäppkopplingar=klikkoblinger snäpplås=snaplås snö=sne snöeffekt=sneeffekt
+snöflanell=sneflonel snöflockad=med_sne snöflockning=snedrys snögubbar=snemænd snögubbe=snemand snögubbefamilj=snemandsfamilie snölast=snelast
+snöliknande=snelignende snömängden=mængden_af_sne snöre=snor snören=snore snörens=snorenes snörlås=snorlås snöskyffel=sneskovl sockel
+sockelhöjd=sokkelhøjde sockelmått=sokkelmål sockeln=soklen sockelns=soklens sockelplatta=sokkelplade sockeltypen=sokkeltypen
+sockerhuvudets=sukkerhovedets sockerrörspress=sukkerrørspresse sockerrörsskiva=sukkerrørsplade sockerskopa=sukkerskovl sockervaddar=candyfloss
+sockervaddsmaskin=candyflossmaskine sockervaddsproduktion=candyfloss socklar=fatninger sofabädden=sovesofaen soffa=sofa soffan=sofaen
+soffbord=sofabord soffdel=sofadel soffplattform=sofaplads soft soft-close=soft_close softboll=softball sol solcell=solcelle solcellens solceller
+solcellsbatteriladdare=solcellelader_til_batteri solcellsdriven=solcelledrevet solcellsingång=solcelleindgang solcellskontakt=solcellestik
+solcellsladdare=solcellelader solcellslampa=solcellelampe solcellslampor=solcellelamper solcellslykta=solcellelygte solcellslyktor=solcellelygter
+solcellspaket=solcellesæt solcellspanel=solpanel soldäck=soldæk solenergi solfjäderformad=vifteformet solfjäderformat=vifteformet solid=massiv
+solida=solide solingång=solcelleindgang solkablar=solcellekabler solljus=sollys solpanel solpaneleffekt solpanelen=solpanelet solpanelens=solpanelets
+solpaneler solpanelmaterial=solpanelets_materiale solpanelseffekt=solpanelets_effekt solpanelsladdare=solcellelader
+solpanelspänning=solpanelets_spænding solplats=solplads solreglering=solregulering solskydd=solskærm solskyddsduk=solsejl solskyddsdukens=solsejlets
+solskyddsfönster=solrude solskyddsnivå=solbeskyttelse solskyddsnät=skyggenet solskyddsruta=solrude solskyddssegel=solsejl solstolar=liggestole
+solstråle solsäng=solseng solsängar=solsenge solsängen=solsengen soltak=solsejl solväxelriktare=solcelleinverter solyta=solflade solytan=solfladen som
+sond=sonde sonddiameter=sondediameter sonden sondens sondfrekvens=sondefrekvens sondlängd=sondelængde sondspetsen=sondespidsen sopbanor=fejebredde
+sopbehållarens=smudsbeholderens sopbredd=fejebredde sophink=skraldespand sopkärl=affaldsspand soplåda=affaldsskuffe sopmaskin=fejemaskine
+soppåsar=affaldsposer soppåse=affaldspose sopskåp=affaldsskab sopsortering=affaldssortering sopsäck=affaldspose sopsäckar=affaldssække
+sopsäckens=affaldsposens soptunna=skraldespand soptunnor=skraldespande sorteringshastighet=sorteringshastighed sous sovdel=sovedel sovhus=sovehus
+sovhuset=sovehuset sovhålor=sovehuler sovkorg=sovekurv sovläge=natindstilling sovplats=soveplads sovplatser=sovepladser sovrum=soveværelse spa spabad
+spabadet=spaen spadar=spader spade spademejsel spadens=skovlens spak=greb spakens=håndtagets spakhandtag=greb spaljé=espalier
+spaljéelement=espalierelement spaljéer=espalierer spaljén=espalieret spandex=elastan spandexväv=spandexstof spannmålskapacitet=kornkapacitet
+spannmålskvarn=kornkværn sparade=gemte sparkcykel=løbehjul sparkdyna=sparkepude spatlar=spatler spc-komposit spcc=SPCC spcc-kolstål=SPCC-kulstofstål
+spcc-stål=SPCC-stål specialbehandlat=specialbehandlet specialfickor=speciallommer specialnyckel=specialnøgle specialverktyg=specialværktøj
+specifikation specifikationer speedball speedballs speedboll=speedball spegel=spejl spegeldörr=spejldør spegeldörrar=spejldøre
+spegelfinish=spejlblank_finish spegelförkromad=spejlforkromet spegelglas=spejlglas spegeln=spejlet spegelns=spejlets spegelplattor=spejlplader
+spegelskåp=spejlskab spegelstorlek=spejlstørrelse spegelyta=spejlflade speglande=spejlende speglar=spejle spel=spil spelare=spillere
+spelarfigurer=spillerfigurer spelbord=spillebord spelcenter spelkombinationer=spillekombinationer spellägen=spilletilstande spelmatta=spillemåtte
+spelplan=spilleplade spelregler=spilleregler speltid=spilletid spelyta=spilleflade spelytans=spillefladens spenfoder=patteforing
+spenkoppar=pattekopper spenkoppens=pattekoppens spenkoppstyp=pattekoptype spets=spids spetsar=spidser spetsarna=spidserne spetsen=spidsen
+spetsens=spidsens spetsig=spids spetsiga=spidse spetsmejsel=spidsmejsel spetsskruvar=spidse_skruer spetstak=spidstag spetsvinkel=spidsvinkel
+spett=spyd spettet=spyddet spettets=spyddets spetthandtag=spydhåndtag spettlängd=spydlængde spettsats=spydsæt spik=søm spikar=søm spikarna=sømmene
+spikavstånd=sømafstand spikfri=uden_søm spikhuvudets=sømhovedets spikhöjd=pighøjde spiklängd=sømlængde spikrullar=sømruller spiktyp=sømtype
+spiktyper=sømtyper spillkar=spildkar spilluppsamlingspall=spildbakke spillvätska=spildvæske spindel spindeleffekt spindelgänga=spindelgevind
+spindelhastighet=spindelhastighed spindelhål=spindelhul spindelkona=spindelkonus spindeln=spindelen spindelnoggrannhet=spindelens_nøjagtighed
+spindelns=spindlens spindelslaglängd=spindelens_vandring spindelslip=spindelsliber spindelvarvtal=spindelhastighed spindelväg=spindelvandring
+spindlar=spindler spinlock-lås=spinlock-låse spinning spinnlägen=spinindstillinger spinnnivåer=hastighedstrin spiral spiralborr=jordbor
+spiralborrar=spiralbor spiralborrdiameter=bordiameter spiralborrdjup=boredybde spiralborrområde=område_for_spiralbor spiraldiameter spiralens spiraler
+spiralformad=spiralformet spiralformade=spiralformede spiralformat=spiralformet spiralskruvutdragare=spiralskrueudtrækker
+spiralståltråd=spiralformet_ståltråd spisens=ovnens spishällar=kogeplader spisuttag=ovnrørshul spisöppning=kaminåbning spjut=spyd spjutens=spydenes
+spjutskaft=spydskaft spjälavstånd=afstand_mellem_tremmer spjäldörrar=tremmelåger spjälgolv=tremmegulv spjälhyllor=tremmehylder spjälor=tremmer
+spjälorna=tremmerne spjälvägg=tremmevæg splash spline splines split splitterskyddsfilm=splintsikker_film splitterskyddsfolie=splintsikker_folie
+spolar=spoler spolarnas=spolernes spoldiameter=spolediameter spole spolens spolning=skylning spolningar=skylninger spolpump=skyllepumpe
+sportmotorcyklar=sportsmotorcykler sporttält=sportstelt spray sprayad=sprayet spraybelagd=spraybelagt spraybeläggning=spraybelægning
+sprayfärg=spraymaling spraymunstycke=sprøjtedyse spraymålning=spraymaling spridare=spreder spridarkapacitet=sprederens_kapacitet spridning=spredning
+spridningsbredd=spredebredde springa=løb springor=sprækker sprint=split spritskoppling=kobling_til_sprøjtepose spritsmunstycken=tyller spruta=sprøjte
+sprutat=sprøjtemalet sprutbeläggning=sprøjtebelægning sprutbetong=sprøjtebeton sprutboxens=sprøjteboksens sprutlackerat=sprøjtelakeret
+sprutmålning=sprøjtemaling sprutning=sprøjtning sprutningsavstånd=sprøjteafstand sprutpistol=sprøjtepistol sprutpistolens=sprøjtepistolens
+sprutrör=sprøjterør sprutstång=sprøjtestang sprutvinklar=sprøjtevinkler språk=sprog språkalternativ=sprog språkformat=sprogformat språkstöd=sprog
+spräcklig=spættet sprängningstryck=sprængtryk sprängtryck=sprængtryk spröjs=sprosse spröjsad=sprosset spåndjup=spåndybde spånplatta=spånplade
+spånskiva=spånplade spår=spor spårbredd=sporbredde spårdjup=spordybde spårens=sporenes spåret=sporet spårets=sporets spårfria=skåner_gulvet
+spårhjul=styrehjul spårkompatibilitet=sporkompatibilitet spårlängd=sporlængde spårmaterial=spormateriale spårriktning=sporretning
+spårstorlek=sporstørrelse spårsågar=dyksave spårtjocklek=sportykkelse spårtyp=sportype spårverktyg=rilleværktøj spårvidd=sporvidde spännare=strammer
+spännband=spændebånd spänne=spænde spännen=spænder spännfäste=spændebeslag spännhylsa=spændebøsning spännhylsor=spændebøsninger
+spännhylsstorlek=spændetangens_størrelse spänning=spænding spänningskraft=spændkraft spänningslös=spændingsløst spänningsområde=spændingsområde
+spänningsreglering=spændingsregulering spänningstransformator=spændingstransformer spännkraft=spændekraft spännlina=spænderem spännlinor=barduner
+spännlås=spændelås spännområde=spændeområde spännrem=spænderem spännremmar=spændestropper spännrep=barduner spännrör=spænderør
+spännrörets=spænderørets spänns=spændes spännskruvar=spændeskruer spännsnodd=elastiksnor spännstång=spændstang spännsystem=spændesystem
+spännverktyg=spændeværktøj spännverktygets=spændeværktøjets spännvidd=spændvidde spärr=spærre spärrar=låse spärrband=skraldestrop
+spärrchuck=skraldepatron spärrhake=skralde spärrhakens=skraldens spärrhandtag=spærrehåndtag spärrhuvud=skraldehoved spärrlås=spærrelås
+spärrmekanism=spærremekanisme spärrnyckel=skraldenøgle spärrrem=skralderem spärrremmar=skraldestropper spärrskaft=skraldehåndtag spärrtång=skraldetang
+spärrtänder=spærretænder spärrände=skraldeende spö=stang spöhållare=stangholdere spöke=spøgelse spöken=spøgelser sq squatställ=squatstativ srb=SRB
+ss=SS st=stk. stabilisatorben=støtteben stabilisatorstång=stabilisatorstang stabiliseringsspjut=stabiliseringsspyd
+stabiliseringsstag=stabiliseringsstænger stabiliseringstid stabilitet stadiumstol=stadionstol staffli=staffeli stag=stiver staglinor=barduner
+staket=hegn staketdel=hegnsdel staketets=hegnets staketpaneler=hegnspaneler staketstolpar=hegnspæle staketstolpe=hegnspæl
+staketvinkel=anslagets_vinkel stall=stald stam=stamme stamdiameter=stammediameter stammar=stammer stammarna=stammerne stammaterial=stammens_materiale
+stammen stammens standard standardbredd=standardbredde standarddäck=standarddæk standardflaskor=standardflasker standardfönster=standardvinduer
+standardgänga=standardgevind standardhål=standardhul standardlägen=standardprogrammer standardmonteringsbredd=standardmonteringsbredde
+standardpall=standardpalle standardpatroner standardpump=standardpumpe standardspolar=standardspoler standardtangenter standardtid
+standardtänder=standardtænder standby standby-läge=standby standby-tid=standbytid standfot=fod stannar=stopper stans=stanse stansar=stanser
+stansformar=stanseforme stansning stansningskapacitet=stansekapacitet stansunderlägg=stanseunderlag stapelbar=stabelbar stapelbara=stabelbare
+staplade=stablede staplat=stablet stapling=stabling start startar=starter startfält=startfelt startfördröjning=startforsinkelse starthjälp=starthjælp
+startkit=startsæt startklämmor=startklemmer startläge=startstilling startlägen=startpositioner startmetod=startmetode startström=startstrøm
+starttryck=starttryk startvind startvindhastighet=startvindhastighed startvinklar=startvinkler station stationens stationer statisk statiskt=statisk
+stativ stativbas=stativfod stativborrar=søjlebor stativet stativets stativfäste=stativbeslag stativfötter=stativfødder stativgänga=stativgevind
+stativgängor=stativgevind stativhöjd=stativhøjde stativhöjder=stativhøjder stativmaterial=stativmateriale stativmonterad=monteret_på_stativ
+stativstorlek=stativets_størrelse stativstöd=stativholder stativtyp=stativtype stav stavar=stænger stavarna=stængerne
+stavavstånd=afstand_mellem_tremmer stavmixer=stavblender steg=trin stegar=stiger stegavstånd=trinafstand stegborr=trinbor stegborrar=trinbor
+stegbredd=trinbredde stegdynor=trinhynder stege=stige stegen=stigen stegens=trinnenes steget=trinnet stegets=trinnets steghöjd=trinhøjde
+steghöjder=trinhøjder steglängd=trinlængde steglös=trinløs steglöst=trinløst stegmaterial=trinmateriale stegmotor=stepmotor stegmått=trinnets_mål
+stegpinnar=trin stegpinneavstånd=trinafstand stegplattans=trinpladens stegs=trins stegsektion=stigesektion stegsfilter=trins_filter
+stegstabilisator=stigestabilisator stegstorlek=trinstørrelse stegyta=trinflade stekknivar=bøfknive stekpanna=stegepande stekpannor=stegepander
+stekplatta=stegeplade stekspade=paletkniv stekyta=stegeflade stel=stiv sten stenar=sten stenborrar=stenbor stenens stenliknande=stenlignende stenlook
+stenmönstrat=stenmønstret stenskydd=stenslagsbeskyttelse stenstorlek=stenstørrelse stepbräda=stepbænk steppbräda=stepbænk stepper=stepmaskine stereo
+stereohögtalare=stereohøjttaler steriliseringsgrad stickat=strikket stickbar stickkontakt=stik stickpropp=stik sticks=stikkes stift stiftdiameter
+stiftets stiftfack=rum_til_blyanter stigning stil still stillahavsblå=stillehavsblå stillastående=stillestående stjälk=stilk stjälkar=stængler
+stjärna=stjerne stjärnlås=stjernelåse stjärnor=stjerner stjärnskruvmejsel=stjerneskruetrækker stjärnvred=stjernegreb
+stjärtdockskona=pinoldokkens_konus stock=stok stockar=stokke stockdiameter=stammediameter stoffboxar=stofkasser stol stolar=stole stolarna=stolene
+stolarnas=stolenes stolen stolens stolpar=stolper stolparna=stolperne stolparnas=stolpernes stolpavstånd=stolpeafstand stolpbas=stolpefod
+stolpbaser=stolpefødder stolpdiameter=stolpediameter stolpe stolpen stolpens stolpfäste=stolpebeslag stolpfästen=stolpebeslag stolphålsgrävare=pælebor
+stolpmaterial=stolpemateriale stolpmått=stolpemål stolpstöd=stolpestøtte stolsben=stoleben stolsdynor=stolehynder stolsfötter=stolefødder
+stolsmått=stolens_mål stolsvagn=stolevogn stolsöverdrag=stolebetræk stommar=stel stomme=stel stommen=stellet stommens=stellets stomrör=stelrør
+stopp=stop stoppad=polstret stoppade=polstrede stoppare=stopper stoppat=polstret stoppblock=stopklods stoppfunktion=stopfunktion
+stoppklotsar=stopklodser stoppning=polstring stoppningen=polstringen stoppningens=polstringens stoppningstjocklek=polstringens_tykkelse
+stoppström=stopstrøm stopptryck=stoptryk stor stora=store storformatspapper=plotterpapir storlek=størrelse storlekar=størrelser
+storlekarna=størrelserne storleken=størrelsen storleksmarkeringar=størrelsesmærker storleksområden=størrelsesområder storlekstyp=størrelse stort
+strandcabana=strandtelt strandhjul strandtält=strandtelt strandvagn=strandvogn streck=streger streckkod=stregkode strelitzia strimlat=revet strimling
+strimlor=strimler striprör=striprør stropper struktur strukturerad=struktureret strukturtyg=struktureret_stof strukturtyp=struktur strumpa=strømpe
+stryksula=strygesål stråke=bue stråkhållare=bueholder strålar=stråler stråle strålutgång=stråler strålvinkel=strålevinkel
+strålvåglängd=strålens_bølgelængde strånas=stråenes sträck=træk sträcka=distance sträckgräns=flydespænding strängar=strenge strängtyp=strengetype
+strölåda=strøskuffe ström=strøm strömadapter=strømadapter strömanslutning=strømtilslutning strömatta=strømåtte strömbrytare=kontakt
+strömförbrukning=strømforbrug strömförsörjning=strømforsyning strömförsörjningsspänning=forsyningsspænding ströminställningar=strømindstillinger
+strömkabel=strømkabel strömklämmor=strømklemmer strömkontakt=strømstik strömkälla=strømkilde strömmen=strømmen strömområde=strømområde
+strömsladd=strømledning strömstyrka=strømstyrke strömtyp=strømforsyning strötråg=bakke_til_kattegrus studsmatta=trampolin studsmattan=trampolinen
+studsmattor=trampoliner studsnät=springnet studsyta=springflade stund=øjeblik stuntsparkcykel=stuntløbehjul stutsens=studsens styck=stk. stycke=stykke
+stycken=stk. stygn=sting styraxel=styreaksel styraxlar=styrestænger styrbredd=styrbredde styrcylinder=styrecylinder styrd=styret styre=styr
+styrenbutadiengummi=styren-butadien-gummi styrenhet=styreenhed styrenhetstyp=styreenhed styret styrets styrhandtag=styregreb styrhöjd=styrhøjde
+styrka=styrke styrkabel=styrekabel styrkor=styrker styrning=styring styrpelare=styresøjler styrs=styres styrskena=styreskinne styrstation=styrestation
+styrstift=styrestift styrvajer=styrewire styv=stiv styvt=stift ståbord ståbräda=trædeflade ståbrädans=trædefladens stående ståhöjd=ståhøjde stål
+stålband=stålbånd stålbandningssats=stålbåndsæt stålbandsskärare=stålbåndsskærer stålbeläggning=stålbelægning stålben stålborr=stålbor
+stålborste=stålbørste stålbricka=stålbakke stålbygel=stålbøjle stålets stålfjäder=stålfjeder stålfot=stålfod stålfärg=stålfarve stålfärgad=stålfarvet
+stålfästen=stålbeslag stålgaller=stålgitter stålgrå stålhylsor=stålbøsninger stålhölje=stålkabinet stålkabel=stålwire stålkant stålkedjor=stålkæder
+stålkniv stålkonstruktion stålkrok=stålkrog stålkropp=stålkrop stålkåpa=stålkappe stålkärna=stålkerne stålkärnkabel=kabel_med_stålkerne stållegering
+stållina=stålwire stålmantel=stålkappe stålmed=stålmeder stålnav stålnät=stålnet stålpanna=stålpande stålpisk=stålpiskeris stålplatta=stålplade
+stålplåt=stålplade stålram=stålramme stålreglar=stålprofiler stålrulle stålrör=stålrør stålrören=stålrørene stålrörets=stålrørets
+stålskenor=stålskinner stålskivor=stålplader stålspets=stålspids stålstativ stålstomme=stålstel stålstång=stålstang stålstänger=stålstænger
+stålstöttor=stålstøtter ståltjocklek=ståltykkelse ståltråd ståltrådsnät=trådnet ståltrådsram=ståltrådsramme ståltrådsslang=stålflettet_slange
+ståltungtrumma=ståltungetromme stålvajer=stålwire stålvajrar=stålwirer stålvinkel stålwire stång=stang stångavstånd=stangafstand
+stångdiameter=stangdiameter stångdyna=stangpude stången=stangen stångens=stangens stångfickor=stanglommer stånghållare=stangholder
+stånghållarna=stangholderne stånghäcksax=stanghækkeklipper stångklämmor=stangklemmer stånglängd=stanglængde stångmaterial=stangmateriale
+stångsats=stangsæt stångsektioner=stangsektioner stångställ=stangstativ stångstöd=stangstøtte stångstödets=stangstøttens stångsåg=stangsav
+ståplatta=trædeflade står städ=ambolt städets=amboltens städplattans=amboltpladens städvagn=rengøringsvogn städvagnen=rengøringsvognen ställ=stativ
+ställa=stille ställbar=justerbar ställbara=justerbare ställbart=justerbart ställdon=aktuator ställer=stiller stället=stativet ställets=stativets
+ställfunktion=indstilling ställning=stativ ställningens=stativets ställs=stilles stämapparat=tuner stämning=stemning stämningsbelysning=stemningslys
+stämplad=stemplet stäng=luk stängande=lukkende stängd=lukket stängda=lukkede stänger=stænger stängerna=stængerne stängernas=stængernes
+stängning=lukning stängningen=lukningen stängs=lukkes stängt=lukket stänkkant=stænkkant stänkskydd=stænkplade stänkskyddad=stænkbeskyttet
+stänkskyddat=stænktæt stänkskyddets=stænkskærmens stänkskyddsklass=stænktæthedsklasse stänkskärmar=skærme stöd=støtte stödarm=støttearm
+stödben=støtteben stödbenens=støttebenenes stödblock=støtteklodser stödbockar=støttebukke stöddiameter=støttediameter stöddyna=støttepude
+stödenheter=understøttede_enheder stöder=understøtter stödet=støtten stödets=støttens stödfot=støttefod stödfotens=støttefodens
+stödfötter=støttefødder stödhuvuden=støttehoveder stödhöjd=støttehøjde stödkonsoler=støttekonsoller stödområde=støtteområde stödplatta=støtteplade
+stödplattans=støttepladens stödplattor=støtteplader stödram=støtteramme stödramar=støtterammer stödrör=støtterør stöds=understøttes
+stödskruvar=støtteskruer stödstiftens=støttestifternes stödstolpens=støttestolpens stödstång=støttestang stödstänger=støttestænger
+stödytans=støttefladens stöldskydd=tyverisikring större=større störst=størst största=største stöt=stød stötavfyring=bumpaffyring
+stötdämpande=stødabsorberende stötdämpare=støddæmper stötdämpning=støddæmpning stötenergi=slagenergi stötskydd=stødbeskyttelse stötta=støtte
+stöttor=støtter sublimationspapper=sublimeringspapir sublimering sublimeringspapper=sublimeringspapir substrat subwoofer subwoofers=subwoofere
+sudd=visker suddgummi=viskelæder sufflett=kaleche suffletten=kalechen sug suga=suge sugdjup=sugedybde sugfilter=sugefilter sughöjd=sugehøjde
+sugkapacitet=sugekapacitet sugkopp=sugekop sugkoppar=sugekopper sugkoppens=sugekoppens sugkoppsfötter=sugekopsfødder
+sugkoppsmaterial=sugekoppernes_materiale sugkraft=sugekraft sugkåpa=sugeskærm suglyft=sugehøjde sugmunstycke=sugemundstykke sugpropp=sugekop
+sugproppar=sugekopper sugrör=sugerør sugrörets=sugerørets sugslang=sugeslange sugslangens=sugeslangens summer summervarning=summeralarm
+sumpkapacitet=bundkarrets_kapacitet superupplösning=superopløsning surrband=surringsbånd surrningsband=spændebånd surrningsremmar=surringsremme
+sus=SUS suspenderade=opslemmede suv=SUV svala=kølige svalstjärtskäftar=svalehalekæber svamp svampar=svampe svampgrå=svampegrå svampkub=svampeterning
+svampkubens=svampeterningens svampkuber=svampeterninger svamplgrå=svampegrå svampremsa=svampestrimmel svankkudde=lændepude svankstöd=lændestøtte
+svansleksak=legetøjshale svarshastighet=svarhastighed svarstid=svartid svart=sort svarta=sorte svartadominostenar=sorte_dominobrikker
+svartbelagt=sortbelagt svartgrå=sortgrå svartlackerad=sortlakeret svartlackerat=sortlakeret svartmålad=sortmalet svartorange=sortorange
+svartvit=sort_og_hvid svarvade=drejede svarvat=drejet svarvchuck=patron_til_drejebænk svarvdiameter=drejediameter svarvning=drejning
+svarvverktyg=drejeværktøj svepbredd=fejebredde svepvinklar=scanningsvinkler svetsad=svejset svetsade=svejsede svetsar=svejser svetsat=svejset
+svetsbara=svejsbare svetsbord=svejsebord svetselektroder=svejseelektroder svetsenergi=svejseenergi svetsfilt=svejsetæppe svetskabel=svejsekabel
+svetskabelvinda=svejsekabelopruller svetslistens=svejselistens svetslägen=svejseindstillinger svetsmaterial=svejsemateriale svetsmetod=svejsemetode
+svetsning=svejsning svetspistoler=svejsepistoler svetspositionerare=svejsepositioner svetsrammaterial=svejserammens_materiale svetsström=svejsestrøm
+svetssätt=svejsemetode svetstemperatur=svejsetemperatur svetstid=svejsetid svetstjocklek=svejsetykkelse svetstråd=svejsetråd svetstrådar=svejsetråde
+svetstyp=svejsetype svetsvagn=svejsevogn svetsärmar=svejseærmer svg=SVG svivel=svirvel svåra=svære svårantändlig=svært_antændelig
+svårantändliga=svært_antændelige svängavstånd=svingafstand svängbar=drejelig svängbara=drejelige svängbart=drejeligt svängda=buede
+svängdiameter=drejediameter svänger=drejer svänghjul=drejehjul svänghjulens=hjulenes svänghöjd=drejehøjde svängkrok=drejekrog svängning=drejning
+svängt=svunget svängvidd=svingvidde svängvinkel=drejevinkel svärd=sværd svärdet=sværdet svärdets=sværdets svärdlängd=sværdlængde
+svärdslängd=sværdlængde svärdslängder=sværdlængder svärdsmaterial=sværdets_materiale svärdsrotation=rotation_af_sværd svärmorstunga=svigermors_tunge
+sx-drev=SX-drev sybord syl synergisk synfält=synsfelt synlig synliga=synlige synlighet=synlighed synligt syntet=syntetisk syntetfiber=syntetiske_fibre
+syntetfyllning=syntetisk_fyld syntetgummi=syntetisk_gummi syntetiskt=syntetisk syntetlina=syntetisk_reb syntetvadd=syntetisk_vat synvinkel=synsvinkel
+system systemets så sågblad=savklinge sågbladets=savklingens sågbladsdiameter=savklingediameter sågbladshastighet=klingehastighed
+sågbladsslipare=savklingesliber sågbladsstorlek=klingestørrelse sågbladstjocklek=klingetykkelse sågbladständer=tænder_på_klingen sågbock=savbuk
+sågbockar=savbukke sågbord=savbord sågbredd=snitbredde sågcentreringar=centreringer_til_klinger sågdiameter=klingediameter sågdjup=savedybde
+sågen=saven såghöjd=savehøjde sågstativ=savstativ sågsträcka=savelængde såll=si såmaskin=såmaskine såplattor=såplader såsmaskin=sovsemaskine säck=sæk
+säckar=sække säcken=sækken säckens=sækkens säckkärra=sækkevogn säcktunnel=sæktunnel säckväv=hessian säker=sikker säkerhet=sikkerhed
+säkerhetsarmarnas=sikkerhedsarmenes säkerhetsband=sikkerhedsbånd säkerhetsbas=sikkerhedsbase säkerhetsbrytare=sikkerhedsafbryder
+säkerhetsbygel=sikkerhedsbøjle säkerhetsbälte=sikkerhedssele säkerhetsclips=sikkerhedsclips säkerhetsdunk=sikkerhedsdunk
+säkerhetsfaktor=sikkerhedsfaktor säkerhetsflagga=sikkerhedsflag säkerhetsglas=sikkerhedsglas säkerhetsgrind=sikkerhedsgitter
+säkerhetsgångjärn=sikkerhedshængsler säkerhetshänglås=sikkerhedshængelås säkerhetskedja=sikkerhedskæde säkerhetskedjor=sikkerhedskæder
+säkerhetsknapp=sikkerhedsknap säkerhetskontakt=sikkerhedskontakt säkerhetskoppel=sikkerhedssnor säkerhetskoppling=sikkerhedskobling
+säkerhetskrokar=sikkerhedskroge säkerhetskryssfot=sikkerhedskrydsfod säkerhetslina=sikkerhedsline säkerhetslinor=sikkerhedsliner
+säkerhetslås=sikkerhedslås säkerhetsrem=sikkerhedsrem säkerhetsrep=sikkerhedsreb säkerhetsspärr=sikkerhedslås säkerhetsstickpropp=sikkerhedsstik
+säkerhetsstänger=sikkerhedsstænger säkerhetsventil=sikkerhedsventil säkra=sikre säkring=sikring säkringar=sikringer säkringens=sikringens
+säkringshållare=sikringsholder säkringskedja=sikringskæde säljs=sælges sällskapsfåglar=stuefugle sändare=sender sändaren=senderen sändarens=senderens
+säng=seng sängbord=sengebord sängbottens=sengebundens sängbredd=sengebredde sängbänk=sengebænk sängen=sengen sänggavel=sengegavl sänghöjd=sengehøjde
+sängram=sengeramme sängramens=sengerammens sänkbar=sænkbar sänkbart=sænkbart sänkning=sænkning säsongen=sæsonen säte=sæde säten=sæder
+sätesfjädringskit=sædeaffjedringssæt sätesmaterial=sædets_materiale sätesöverdrag=sædebetræk sätet=sædet sätt=måde sätts=sættes sökare=søger
+sökdjup=søgedybde söklägen=søgemåder sökspole=søgespole sökspolen=søgespolen sökspolens=søgespolens sökspolstorlek=søgespolens_størrelse
+sömbredd=sømbredde sömmar=sømme t t-forest=T-skovgrøn t-formad=T-formet t-formade=T-formede t-format=T-formet t-gs=T-GS t-handtag=T-håndtag
+t-handtagslås=T-håndtagslås t-handtagsnyckel=nøgle_med_T-greb t-handtagsnycklarnas=T-grebsnøglernes t-koppling=T-kobling t-kopplingar=T-koblinger
+t-krokar=T-kroge t-nyckel=T-nøgle t-polyester=T-polyester t-polyestertyg=T-polyesterstof t-skruvar=T-skruer t-spik=T-søm t-spår=T-spor
+t-spårens=T-sporenes t-spårsmutterstorlekar=størrelser_på_T-spormøtrikker t-spårsmuttrar=T-spormøtrikker t-spårsprofil=T-sporsprofil t-stycke=T-stykke
+t-stång=T-stang ta=tag tablett=tablet taft taget=gangen tak=tag takbalk=tagbjælke takbalkar=tagbjælker takdelar=tagdele takduk=tagdug
+takduken=tagdugen takdusch=loftbruser taket=taget takets=tagets takfläkt=loftventilator takform=tagform takfot=tagfod takfoten=tagfoden
+takfotens=tagfodens takfothöjd=tagfodshøjde takfotshöjd=tagfodshøjde takfäste=loftbeslag takfönster=tagvindue takgardinskena=loftskinne_til_gardin
+takhål=taghul takhängd=loftmonteret takhögtalare=lofthøjttalere takhöjd=lofthøjde takkantens=tagkantens takkopp=loftskål takkorg=tagkurv
+takkåpa=loftskål taklampa=loftlampe taklast=taglast taklucka=taglåge takluckor=taglåger taklängd=taglængde takmaterial=tagmateriale
+takmonterad=loftmonteret takmontering=loftmontering takpapp=tagpap takplatta=loftsplade takräcke=tagbøjler takräcken=tagbøjler takräckeskorg=tagkurv
+takrännor=tagrender taksida=tagside takskenor=tagskinner takskivor=tagplader takskydd=tagovertræk takskyddets=tagovertrækkets takspänne=loftspænde
+taksteg=trin takt takterrass=tagterrasse taktjocklek=tagtykkelse takts taktyp=tagtype taktält=tagtelt takutsprång=tagudhæng takutsprånget=tagudhænget
+takvärmare=loftvarmer takväska=tagboks talarstol=talerstol talgkorg=talgkurv talja=talje tall=fyrretræ tallbarr=fyrrenåle tallkottar=grankogler
+tallram=fyrretræsramme tallrik=tallerken tallrikar=tallerkner tallrikarnas=tallerknernes tallrikens=tallerkenens tallriksplattor=tallerkenplader
+tallrikspressar=tallerkenpresser tallträ=fyrretræ tandad=takket tandade=takkede tandat=tandet tandavstånd=tandafstand tanddjup=tanddybde tandform
+tandning=fortanding tandplattans=tandpladens tandtyp=tandtype tangentbord=tastatur tangentbordsfack=tastaturhylde tangentbordsfacket=tastaturhylden
+tangentbordshylla=tastaturhylde tangentbordshållare=tastaturholder tangentbordstyp=tastaturtype tangentbredd=tangentbredde tangenter
+tangentmaterial=tangentmateriale tangenttyp=tangenttype tank tankar=tanke tankdiameter tanken tankens tankkapacitet tankmaterial=tankmateriale
+tankmått=tankmål tankstorlek=tankstørrelse tankvolym=tankvolumen tappdiameter=tapdiameter tappfräs=tapfræser tappfräsar=tapfræsere
+tappskärare=tapskærer tar=fylder tara taskfjädrar=pocketfjedre tassar=poter tatamimatta=tatamimåtte tatueringspapper=tatoveringspapir taupe
+tavla=tavle tavlans=tavlens tc-väv=TC-stof tds=TDS tds-område=TDS-område teak teakfärg=teakfarve teakton=teaktone tecken=tegn teckenhöjd=teksthøjde
+teckenskiva=bogstavskive tecknade=tegnede teckningar=tegninger teddyfleece teddylook teddysammet=teddyvelour teddytextil=teddystof teddytyg=teddystof
+teflonbandets=teflonbåndets teflonbelagd=teflonbelagt teflonbeläggning=teflonbelægning teflontransportbandets=teflontransportbåndets tegel=mursten
+tegelsten=mursten tegelstenar=mursten tejp=tape tejpbitar=tapestykker tejpbredd=tapebredde tejpdispenser=tapedispenser tejper=tape
+tejpmatning=tapefremføring tejprem=tapestrimmel tejptjocklek=tapetykkelse teknik telefonhållare=telefonholder teleskop teleskoparmens teleskopdel
+teleskophandtag=teleskophåndtag teleskopisk teleskopiska=teleskopiske teleskopiskt=teleskopisk teleskoplastare=teleskoplæsser
+teleskoplängd=teleskoplængde teleskoprör=teleskoprør teleskoprörets=teleskoprørets teleskopslang=teleskopslange teleskopstav=teleskopstang
+teleskopstege=teleskopstige teleskopstolpar=teleskopstolper teleskopstång=teleskopstang teleskopstångens=teleskopstangens
+teleskopstänger=teleskopstænger temperatur temperatur-kompositelektrod=kombineret_temperaturelektrode temperaturbeständighet=temperaturbestandighed
+temperaturer temperaturfunktion temperaturinställning=temperaturindstilling temperaturinställningar=temperaturindstillinger
+temperaturintervall=temperaturområde temperaturkompensation temperaturkontroll=temperaturstyring temperaturlägen=temperaturtrin
+temperaturmätare=termometer temperaturmätningsområde=måleområde_for_temperatur temperaturnivåer=temperaturtrin
+temperaturnoggrannhet=temperaturnøjagtighed temperaturområde temperatursensor=temperaturføler temperatursteg=temperaturtrin
+temperaturstyrda=temperaturstyrede temperaturtålighet=temperaturbestandighed temperaturupplösning=temperaturopløsning temperaturval=valg_af_temperatur
+temperaturvisning temperaturvred=temperaturgreb temperaturzoner tempered=hærdet tennisboll=tennisbold tennisbollar=tennisbolde
+tennisbollmaskin=tennisboldmaskine tennisbollsbehållare=tennisboldvogn tentpluggar=teltpløkker teppanyaki-grill terminal terminaler termisk
+termiskt=termisk termometer termometerremsa=termometerstrimmel termostat termostatens termostatisk termostatområde termostatvred=termostatknap
+termosäkring=termosikring ternära=ternære ternärt=ternært terrarium terrass=terrasse terrassplattor=terrassefliser terrassräcket=terrassens_gelænder
+terrassvärmare=terrassevarmer terylen-bomull=terylen-bomuld testad=testet testare=tester testarens=testerens testat=testet
+testkopplingar=testkoblinger testlock=testlåg testlägen=testfunktioner testolja=testolie testområde testpump=testpumpe testslangar=testslanger
+testspänning=prøvespænding tetoron-tyg=tetoron tetrolon=tetoron textil=tekstil textilen=textilene textilene textilene-nät=textilenenet
+textilennät=textilennet textilenväv=textilen textilinsats=stofindsats textur=struktur texturerad=struktureret texturstil=struktur tf-kort=TF-kort tft
+tft-färgdisplay=TFT-farvedisplay tft-färgskärm=TFT-farveskærm th=TH thd=THD thrustmaster=Thrustmaster tid tider tidningsställ=bladholder
+tidningsstället=bladholderen tidsinställning=tidsindstilling tidsintervall=tidsinterval tidskriftsställ=magasinholder tidslägen=tidsprogrammer tif=TIF
+tig=TIG till=til tillagningsyta=stegeflade tillagningsöppning=kogehul tillbakafälld=lænet_tilbage tillbakafällt=lagt_tilbage
+tillbakalutad=tilbagelænet tillbehör=tilbehør tillbehörshylla=tilbehørshylde tillbehörskit=tilbehørssæt tillbehörssats=tilbehørssæt
+tillbehörssatser=tilbehørssæt tillbehörsset=tilbehørssæt tillfälligt=midlertidigt tillopp=indløb tillopps=indløbs tilloppsslang=tilførselsslange
+tillräckligt=nok tillsammans=tilsammen tillstånd=tilstand tillverkaren=producenten tillverkarens=producentens tillverkning=fremstilling
+tilläggslinser=ekstra_linser tillämplig=egnet tillämpliga=egnede tillämpligt=egnet tiltbart=vipbart tiltmekanism=vippemekanisme timer timerfunktion
+timers=timere timmar=timer timmars=timers timme=time timmen=timen tina=optø tio=ti tippat=vippet tippband=væltesikring tippbar=vipbar
+tippbart=kan_tippes tippfack=vipperum tippning=tipning tippskydd=vippesikring tippskyddad=væltesikret tippskyddsband=vippesikring
+tippskyddsbeslag=beslag_til_vippesikring tippskyddshjul=antitiphjul tippskyddskit=vægbeslag tippskyddsrem=væltesikring
+tippskyddsremmar=stropper_til_vippesikring tippskyddssats=sæt_til_vippesikring tippskyddsset=sæt_til_vippesikring tippsäker=væltesikret
+tippvinkel=tippevinkel tir=TIR tire=hylder titan titanbelagd=titanbelagt titangrå titanium titanrör=titanrør titthål=kighul tjock=tyk tjocka=tykke
+tjockare=tykkere tjocklek=tykkelse tjocklekshyvel=tykkelseshøvl tjockleksjustering=tykkelsesjustering tjockleksjusteringsområde=tykkelsesområde
+tjockleksområde=tykkelsesområde tjockt=tykt tjugo=tyve tjugotvå=toogtyve toalett=toilet toalettanslutning=toilettilslutning toaletten=toilettet
+toalettpall=toiletskammel toaletttyp=toilettype tolerans=tolerance tolv tom tom-tom tomatsil=tomatpresse tomatväxthus=tomatdrivhus tomgång=tomgang
+tomgångsdrift=tomgang tomgångseffekt=tomgangseffekt tomgångshastighet=tomgangshastighed tomgångsspänning=tomgangsspænding tomgångsström=tomgangsstrøm
+tomgångsvarv=omdrejninger_i_tomgang tomgångsvarvtal=omdrejninger_i_tomgang tomma=tomme tomt tomte=nisse tomten=julemanden tomtenisse=julenisse ton
+tonart=toneart toner toning tonomfång=toneomfang tonområde=toneområde toploaders topp=top toppar=toppe toppbalk=topbjælke toppbox=topboks
+toppboxens=topboksens toppbåge=topbue toppbädd=topseng toppduschens=hovedbruserens toppeffekt=spidseffekt toppen toppens toppfack=toprum
+topphastighet=tophastighed topphylla=øverste_hylde topphyllan=øverste_hylde topphöjd=tophøjde toppjustering=topjustering
+toppjusteringsväxelns=topjusteringsgearets topplan=øverste_hylde topplastkapacitet=toppens_bæreevne topplatta=topplade topplatå=topplatform
+topplock=toplåg topplocket=topstykket topplucka=toplåge topplåda=øverste_skuffe topplådan=øverste_skuffe toppmaterial=toppens_materiale
+toppmonterad=topmonteret toppmått=topmål toppplatta=topplade toppskiva=topplade toppskivan=toppladen toppskivans=toppladens toppspinn=topspin
+toppstift=topstift toppström=spidsstrøm topputgång=udgang_i_toppen toppöppning=topåbning topskiva=topplade topskivan=toppladen torkas=tørres
+torklägen=tørreprogrammer torkmedel=tørremiddel torkmedelspåsar=poser_med_tørremiddel torkning=tørring torkplan=tørrehylde torkställ=tørrestativ
+torkställning=tørrestativ torktemperatur=tørretemperatur torktid=tørretid torktumlare=tørretumbler torkvagn=tørrevogn torn=tårn tornfjädrar=tårnfjedre
+tornstolpe=tårnmast tornstolpen=tårnmasten toroidspole=ringkernespole torpedovärmare=varmekanon torr=tør torra=tørre torrbatteri=tørbatteri
+torrborrning=tørboring torrfoder=tørfoder torriskapacitet=plads_til_tøris torrismängd=mængde_tøris torrispartiklar=tørispartikler
+torrisslang=tørisslange torrkärnborrmaskin=kerneboremaskine_til_tørboring torrkörning=tørkøring torrlinjemarkör=tørlinjemarkør
+torrslipning=tørslibning torrt=tørt tortillas tortillastorlek=tortillastørrelse torx=Torx total totala=samlede totalbredd=bredde_i_alt
+totaleffekt=samlet_effekt totalhöjd=højde_i_alt totallängd=længde_i_alt totalmått=mål_i_alt totalstorlek=samlet_størrelse totalt=i_alt
+totalvikt=vægt_i_alt touch touchbrytare=touchknap touchpanel touchskärm=touchskærm tower toyota=Toyota tpe=TPE tpe-sugkoppar=TPE-sugekopper tpi=TPI
+tpr=TPR tpr-baksida=TPR-bagside tpr-gummi tpr-skal=TPR-skal tpu tpu-plast=TPU-plast trailertunga=trækstang_på_trailer traktor traktorer
+traktorkategori traktorsäten=traktorsæder traktorände=traktorende trampa=pedal trampplattor=fodplader transformator=transformer
+transformatorn=transformeren transformatorolja=transformerolie transparens=gennemsigtighed transparent=gennemsigtig transparenta=klare
+transportband=transportbånd transportbandet=transportbåndet transportbandets=transportbåndets transportbox=transportkasse transportbur transporthjul
+transportkapacitet transportlåda=transportkasse transportväska=transporttaske trapetsform=trapezform trapetsformad=trapezformet
+trapetsformade=trapezformede trappa=trappe trapphöjd=trappehøjde trappor=trapper trappräcke=trappegelænder trappsteg=trappetrin trappstegen=trinene
+trappstegens=trinenes trappvagn=trappevogn trasa=klud tratt=tragt trattar=tragte trattens=tragtens trattkapacitet=tragtens_rumfang
+trattmaterial=tragtmateriale trattvolym=tragtens_rumfang travertin tre trebackschuck=trebakkepatron trebensstativ=trebenet_stativ trebent=trebenet
+tredelad=tredelt tredelade=tredelte tredelat=tredelt tredje trefas=trefaset trefasig=trefaset trefotsstativ=trefodsstativ trefärgad=trefarvet
+trefärgat=trefarvet trehjuliga=trehjulede trehjulssystem trelagers=trelags treledade=trelederkabler trepolig=trepolet trepunkt
+trepunktsfäste=trepunktsophæng trepunktslås tresidig=tresidet tresits=tre_pladser tresitsdelen=3-personersdelen tresitssoffa=3-personers_sofa
+treskiktat=trelags trestegs=tretrins trestegsutdragning=udtræk_i_tre_trin trestjärnor=trestjernede trevägs=trevejs trevägsfästen=trevejsbeslag
+triangel=trekant triangulär=trekantet triangulära=trekantede triangulärt=trekantet triathloncyklar=triatloncykler tricepsrep=tricepsreb trilobal
+trimbord=trimmebord trimmer trimögla=trimmeløkke trinnar=pinde trinokulärt=trinokulær trippellinsendoskop=endoskop_med_tre_linser
+trippelpedal=tredobbelt_pedal trissa=trisse trissor=trisser trolldrycksflaska=trylledrikflaske trolleyn=trolleyen trp=TPR trumdiameter=tromlediameter
+trumfläkt=tromleventilator trumhöjd=tromlehøjde trumma=tromle trumman=tromlen trummans=tromlens trummor=trommer trumpeter=trompeter
+trumpinnar=trommestikker trumstockar=trommestikker trumtyp=tromletype tryck=tryk trycka=trykke tryckavlastning=trykaflastning
+tryckavlastningsventil=trykaflastningsventil tryckbehållare=trykbeholder tryckbrytare=trykafbryder trycket=trykket tryckhöjd=løftehøjde
+tryckinställningar=trykindstillinger tryckkapacitet=trykkapacitet tryckknapp=trykknap tryckkraft=trykkraft tryckkänsliga=trykfølsomme
+tryckluft=trykluft tryckluftsflöde=trykluftflow tryckluftsledning=trykluftledning trycklås=tryklås tryckmatad=trykfødet tryckmätare=trykmåler
+tryckmätarens=trykmålerens tryckning=tryk tryckområde=trykområde tryckområden=trykområder tryckplatta=trykplade trycks=trykkes tryckslag=trykslag
+tryckslaghöjd=trykkets_vandring tryckstång=trykstang tryckt=trykt trycktank=tryktank trycktankens=tryktankens tryckventil=trykventil
+tryckyta=trykflade trycköppning=trykåbning tryckövervakning=trykovervågning tråd trådar=tråde trådarna=trådene trådavstånd=trådafstand
+trådbunden=kablet trådbundna=ledningsforbundne tråddiameter trådens trådgallret=trådgitteret trådhastighet=trådhastighed trådhylla=trådhylde
+trådhyllor=trådhylder trådigt=trådet trådkapacitet=plads_til_tråd trådkorg=trådkurv trådlös=trådløs trådmatare=trådfremføring trådnät=trådnet
+trådpaneler trådrulle trådrullehållare=trådrulleholdere trådrullställ=trådrullestativ trådspolar=trådspoler trådspole trådtjocklek=trådtykkelse
+trådtyp=trådtype trådvikt=trådvægt tråg=bakke trågets=trugets trä=træ träbaserad=træbaseret träbaserade=træbaserede träbearbetning=træbearbejdning
+träben=træben träbit=træstykke träborrar=træbor träbrickor=træbakker träd=træ trädbevattningspåsar=vandingsposer_til_træer trädekor=trælook
+trädet=træet trädgård=have trädgården=haven trädgårdsbord=havebord trädgårdsbox=hyndeboks trädgårdsbro=havebro trädgårdsbåge=havebue
+trädgårdsbädd=højbed trädgårdsbäddar=højbede trädgårdsbänk=havebænk trädgårdsgång=havegang trädgårdslykta=havelygte trädgårdsredskap=haveredskaber
+trädgårdssits=havesæde trädgårdsskåp=haveskab trädgårdsslang=haveslange trädgårdsslanggänga=haveslangegevind trädgårdsstol=havestol
+trädgårdstraktor=havetraktor trädgårdsvagn=havevogn trädhöjd=træets_højde trädimension=trædimension trädklätterspikar=klatresporer trädubbar=trædyvler
+trädörr=trædør träeffekt=trælook träets=træets träfaner=træfiner träfanér=træfiner träffalternativ=muligheder_for_træf träffytor=træfflader
+träffzon=træfzone träfiberhyllan=træfiberhylden träfiberpapper=træfiberpapir träfiberskiva=træfiberplade träfinish=træfinish träfodral=træetui
+träfot=træfod träfräs=overfræser träfärg=træfarve träfärgad=træfarvet träfärgat=træfarvet trägolv=trægulv trähandtag=trægreb trähyllor=træhylder
+träimitation=trælook träklubba=træhammer träkol=trækul träkomposit=trækomposit träkors=trækors trälameller=trælameller trälaminat=trælaminat
+trälock=trælåg trälook=trælook trälucka=trælåge trälyktor=trælanterner trälåda=trækasse trämassa=træmasse trämaterial=træmateriale
+trämönster=træmønster träningsapparat=træningsredskab träningsband=træningselastikker träningsbandens=træningselastikkernes
+träningsbricka=træningsbakke träningsbänk=træningsbænk träningslägen=træningsindstillinger träningsmaskin=træningsmaskine
+träningsmaskiner=træningsmaskiner träningsmatta=træningsmåtte träningsmattor=træningsmåtter träningspinne=træningspind träningsremmar=træningsremme
+träningsslingor=træningsringe träningstid=træningstid träningstorn=træningstårn träoptik=trælook träpellets=træpiller träpinnar=træpinde
+träplast=træplast träplastskiva=træplastplade träpluggar=træpropper träram=træramme träramens=trærammens träs=træs träskalet=træskallen
+träskiva=træplade träskivor=træplader träskruvar=træskruer träspridare=træspreder trästaket=træhegn trästolpar=træstolper trästolpe=træstolpe
+trästruktur=træstruktur träställ=træstativ träsvarv=trædrejebænk träton=træfarve träutseende=trælook trävaxolja=trævoksolie träväggar=trævægge
+träytebehandling=træoverflade träådrad=med_træårer träådring=træårer träådringsgrå=grå_med_træmønster trög=træg tröskel=dørtrin
+tröskellist=dørtrinsliste tsa-godkänt=TSA-godkendt tsa-lås=TSA-lås tsca=TSCA tub=tube tuber tublängd=rørlængde tuggleksak=gnavelegetøj tum=tommer
+tumblers tumgängor=tommegevind tumlarhöjd=højde_på_tumbler tumlås=tommellås tumlåsadapter=adapter_til_tommellås tums=tommer tumshjul=tommershjul
+tumslåda=tommers_kasse tumstorlekar=tommestørrelser tunga=tunge tunn=tynd tunna=tynde tunnan=tønden tunnans=tøndens tunnel tunneldiameter
+tunneln=tunnelen tunnelväxthus=tunneldrivhus tunnlar=tunneler tunnor=spande tunnväggigt=tyndvægget tunt=tyndt turbiditet turbinhus=turbinehus
+turbinkabel=kabel_til_vindmølle turkos=turkis turkosa=turkise turkost=turkis tusen=tusind tuya=Tuya tuya-appen=Tuya-appen tv tv-bänk=tv-bord
+tv-bänken=tv-bordet tv-lyft=tv-lift tv-storlek=tv-størrelse tv-ställ=tv-stativ tving=tvinge tvinnad=snoet tvl=TVL två=to tvåbladigt=med_to_blade
+tvådelad=todelt tvådelat=todelt tvåfärgad=tofarvet tvåhjulig=tohjulet tvåhjulsläge=tohjulsstilling tvåkanaliga=tokanals
+tvåkoppsfilter=filter_til_to_kopper tvålhållare=sæbeholder tvålmunstycke=sæbedyse tvålpump=sæbepumpe tvåpack=2-pak
+tvåradsfunktion=funktion_til_to_rækker tvåsits=to_pladser tvåsitsdel=2-personersdel tvåsitsdelen=2-personersdelen tvåsitssoffa=topersoners_sofa
+tvåsitssoffan=2-personers_sofaen tvåsitssoffor=topersoners_sofaer tvåstegs=totrins tvåstegshylla=hylde_i_to_trin tvåstegskran=totrinshane
+tvåstiftsplugg=tobenet_stik tvåtakt=totakts tvåtaktsmotor=totaktsmotor tvåvägs=tovejs tvåvägsgångjärn=tovejshængsler tvåvägsspärr=tovejsskralde
+tvärarm=tværarm tvärbalk=tværbjælke tvärbalkar=tværbjælker tvärbalken=tværbjælken tvärbalkskapacitet=tværbjælkens_bæreevne tvärgående=tværgående
+tvärslåar=tværstivere tvärsnitt=tværsnit tvärsnittsstorlek=tværsnit tvärstag=tværstiver tvärstång=tværstang tvärstänger=tværstænger tvätt=vask
+tvättbar=vaskbar tvättbara=vaskbare tvättbart=vaskbart tvättkorg=vasketøjskurv tvättkorgen=vasketøjskurven tvättkorgens=vasketøjskurvens
+tvättmaskin=vaskemaskine tvättmedel=vaskemiddel tvättpåse=vaskepose tvättrumsbänk=bænk tvättsorterare=vasketøjssorterer tvättstuga=bryggers
+tvättställ=håndvask tvättställsskåp=underskab_til_håndvask tvättsäck=vasketøjspose tyg=stof tygback=stofkasse tygblad=stofblade tygbox=stofkasse
+tygboxar=stofkasser tygboxarna=stofkasserne tyger=stoffer tygficka=stoflomme tygfickan=stoflommen tygfickor=stoflommer tygfoder=stoffor
+tygfyllning=stoffyld tygfärg=stoffarve tyggarderob=stofgarderobe tyginsats=stofindsats tygklädd=stofbeklædt tygklädsel=stofbetræk tygkorg=stofkurv
+tygkuddar=stofpuder tygladdor=stofskuffer tygladorna=stofskufferne tyglager=stoflag tyglåda=stofkasse tyglådan=stofskuffen tyglådor=stofkasser
+tygmaterial=stofmateriale tygmått=stofmål tygmöss=stofmus tygpåse=stofpose tygskåp=stofskab tygvikt=stofvægt tygväv=stof tygöverdrag=stofovertræk
+tyngd=tung typ=type typ-c=Type-C typ-c-ingång=Type-C-indgang typ-c-kabel=USB-C-kabel typ-c-utgång=USB-C-udgang type type-c=USB-C typen typer
+typerna=typerne tyst=lydløst tysta=støjsvage tystgående=stille tå tål=tåler tålig=slidstærk tån=tåen tång=tang tången=tangen tångens=tangens
+tårthöjd=kagehøjde tårtstorlekar=kagestørrelser täckas=dækkes täcke=dække täcker=dækker täckfärg=dækfarve täckning=dækning
+täckningsområde=dækningsområde täckningsyta=dækningsareal täckproppar=dækpropper täckt=dækket täckyta=dækflade tält=telt tältduk=teltdug tältet=teltet
+tältlinor=barduner tältmått=teltmål tältpinnar=teltpløkker tältväska=telttaske tänd=tændt tänder=tænder tändernas=tændernes tändning=tænding
+tändtråd=tændtråd tänger=tænger tängernas=tængernes tärningar=terninger tät=tæt tätande=tætnende täthet=tæthed täthetsklass=tæthedsklasse
+tätning=tætning tätningar=tætninger tätningsbredd=svejsebredde tätningseffekt=tætning tätningsklass=tæthedsklasse tätningslist=tætningsliste
+tätningslängd=svejselængde tätningsmassor=tætningsmasser tätningsmedel=tætningsmiddel tätningspackningar=tætningspakninger tätningsring=tætningsring
+tätningsringar=tætningsringe tätningsstorlek=forseglingens_størrelse tätningstejp=tætningstape tätningstjocklek=forseglingens_tykkelse tätt=tæt
+töjning=stræk tömning=tømning tömningstid=tømningstid u-bultar=U-bolte u-bultarnas=U-boltenes u-disk=USB-nøgle u-form=U-form u-formad=U-formet
+u-formade=u-formede u-format=u-formet u-huvud=U-hoved u-kanal=U-profil u-nyckel=U-nøgle u-soffa=U-sofa u-soffan=U-sofaen u-typ=U-type
+u-utskärning=u-udskæring ugn=ovn ugnens=ovnens ugnsfack=ovnrum ugnsgaller=ovnrist ugnslackerad=ovnlakeret uhmw-pe=UHMW-PE uk=UK ul ul-brun=UL-brun
+ul-grå=UL-grå ull=uld ulliknande=uldlignende ultimat=ultimativt ultraljud=ultralyd ultraljudseffekt=ultralydseffekt
+ultraljudsfrekvens=ultralydsfrekvens ultraljudsgivare=ultralydsgiver ultraljudsrengörare=ultralydsrenser unc=UNC under underbotten=underbund underdel
+underdelar=underdele underdelen underdelens underhylla=underhylde underhyllan=underhylden underhyllans=underhyldens underkant underkorg=underkurv
+underlag underlägg=underlag undermonterad=undermonteret undermonterade=undermonterede underplan=nederste_hylde underramens=underrammens
+underrede=understel underredets=stellets undersida=underside undersidan=undersiden underskåp=underskab underskåpen=underskabene
+underskåpet=underskabet underst=nederst understa=nederste undertryck=undertryk undervåning=underetage undervärme=undervarme undre=nederste unf=UNF
+ungefär=ca. unibead=UniBead universal=universel universaladapter universalhjul=drejelige_hjul universalkniv=hobbykniv
+universalkoppling=universalkobling universalslang=universalslange universell=universel universella=universelle universellt=universelt uns=UNS up upf
+upp=op uppblåsbar=oppustelig uppblåsbara=oppustelige uppblåsbart=oppusteligt uppblåsning=oppustning uppblåsningsfläkt=oppustningsblæser
+uppblåsningshastighet=oppustningshastighed uppblåsningstid=oppustningstid uppblåst=oppustet uppbyggnad=opbygning uppdatering=opdatering
+uppdateringsfrekvens=opdateringsfrekvens uppdraget=trukket_op uppe=oppe uppfordringshöjd=løftehøjde uppfyller=opfylder uppfällbar=kan_slås_op
+uppfällbara=opklappelige uppfällbart=opklappeligt uppfälld=slået_op uppfällda=slået_op uppfällt=slået_op uppgraderad=forbedret upphalning=ophaling
+upphängare=ophæng upphängning=ophængning upphängningen=ophænget upphängningens=ophængets upphängningsanordning=ophængningsbeslag
+upphängningsbeslag=ophængningsbeslag upphängningshål=ophængshuller upphängningsområde=tørreflade upphängningsplatta=ophængningsplade
+upphängningsremmar=ophængningsstropper upphängningsring=ophængsring upphängningsstång=ophængsstang upphängningstillbehör=ophæng upphöjd=hævet
+upphöjda=hævede uppifrån=ovenfra uppkolat=indsatshærdet uppkoppling=forbindelse uppladdningsbar=genopladelig uppladdningsbara=genopladelige
+uppladdningsbart=genopladeligt upplyft=løftet upplåsning=oplåsning upplösning=opløsning upplösningen=opløsningen uppmätt=målt
+upprepningsfel=gentagelsesfejl uppresning=løft uppresningen=løftet uppresningsfåtölj=lænestol_med_løft uppresningshjälp=løft
+uppresningsläge=løftet_stilling upprullad=rullet_sammen upprullbar=kan_rulles_op upprullbara=oprullelige upprullbart=til_at_rulle_op
+upprullningsbar=oprullelig upprätt=oprejst upprättstående=opretstående uppsamlare=opsamler uppsamling=opsamling uppsamlingskoppens=opsamlingskoppens
+uppsamlingskärl=opsamlingskar uppsamlingslåda=opsamlingsbakke uppsamlingspåse=opsamlingspose uppsatt=opsat uppskattat=anslået
+uppspelningsformat=afspilningsformat uppställd=opstillet uppställning=opstilling uppställt=slået_op uppsättning=sæt uppsättningar=sæt
+uppsättningsset=ophængningssæt upptill=øverst uppvikbar=kan_foldes_op uppvikt=opbukket uppvärmd=opvarmet uppvärmer=opvarmer uppvärmning=opvarmning
+uppvärmningscykler=opvarmningscyklusser uppvärmningsmetod=opvarmningsmetode uppvärmningsområde=varmeområde
+uppvärmningstemperatur=opvarmningstemperatur uppvärmningstid=opvarmningstid uppvärmningsyta=varmeflade uppvärmt=opvarmet uppåt=opad
+uppåtgående=opadgående upvc=UPVC ur=ud_af urfräst=udfræset urinunderlägg=hvalpeunderlag urkopplingsspänning=frakoblingsspænding urladdning=afladning
+urladdningsintervall=afladningsinterval urskärning=udskæring urskärningsdiameter=udskæringsdiameter ursparning=udskæring urtag=udskæring
+urtagna=udtagne urtagning=udskæring urtagsdiameter=udskæringsdiameter urtavla=urskive urtavladiameter=skivediameter urtavlans=urskivens
+urtavlediameter=urskivens_diameter us=US us-uttag=US-stikkontakter usb=USB usb-a=USB-A usb-c=USB-C usb-c-kabel=USB-C-kabel
+usb-c-laddkabel=USB-C-ladekabel usb-c-port=USB-C-port usb-c-utgång=USB-C-udgang usb-c-uttag=USB-C-stik usb-effekt=USB-effekt usb-kabel=USB-kabel
+usb-minne=USB-nøgle usb-port=USB-port usb-portar=USB-porte usb-strömkabel=USB-strømkabel usb-styrenhet=USB-styreenhed usb-utgång=USB-udgang
+usb-uttag=USB-stik usd=USD ut=ud utan=uden utanpå=udenpå utblås=udblæsning utbredd=udfoldet utbyggnad=tilbygning utbytbar=udskiftelig
+utbytbara=udskiftelige utbytbart=udskifteligt utdrag=udtræk utdragare=udtrækker utdragbar=udtrækkelig utdragbara=udtrækkelige utdragbart=udtrækkeligt
+utdragen=trukket_ud utdraget=trukket_ud utdragna=trukket_ud utdragning=udtræk utdragsbricka=udtræksbakke utdragsbrickor=udtræksbakker
+utdragslåda=udtræksskuffe utdragslådor=udtræksskuffer utdragslängd=udtrækslængde utdragsskiva=udtræksplade ute=ude utebord=havebord
+uteffekt=udgangseffekt utegrupper=havemøbler utegård=udegård utekök=udekøkken utekökslådor=skuffer_til_udekøkken utemöbelgruppen=havemøbelsættet
+uteplats=terrasse utfack=udkastningsrum utfall=udfald utflöde=udløb utflödeshastighet=udstrømningshastighed utfodring=fodring utfodringar=fodringer
+utfrekvens=udgangsfrekvens utfällbar=kan_foldes_ud utfällbara=kan_foldes_ud utfällbart=kan_foldes_ud utfälld=foldet_ud utfällda=foldet_ud
+utfällning=udfoldning utfällt=foldet_ud utförande=udførelse utföranden=udførelser utgående=udgående utgång=udgang utgångar=udgange
+utgångseffekt=udgangseffekt utgångsfas=udgangsfase utgångsfrekvens=udgangsfrekvens utgångshastighet=udgangshastighed utgångskraft=udgangseffekt
+utgångsspänning=udgangsspænding utgångsström=udgangsstrøm utgångstryck=udgangstryk utgångsuttag=udgangsstik utgångsvåg=udgangsbølge
+utgångsvågform=udgangskurve utlagd=lagt_ud utlopp=udløb utloppets=udløbets utloppsanslutning=udløbstilslutning utloppsböj=afløbsbøjning
+utloppsdiameter=udløbsdiameter utloppsgänga=udløbsgevind utloppskoppling=udløbskobling utloppsport=udløb utloppsportar=udløbsporte
+utloppsportstorlek=udløbsportens_størrelse utloppsrör=udløbsrør utloppsrörets=udløbsrørets utloppsslang=udløbsslange utloppsslangens=udløbsslangens
+utloppsstorlek=udløbsstørrelse utloppstemperatur=udløbstemperatur utloppsöppning=udløb utlösning=udløsning utlösningstryck=udløsningstryk
+utlösningsventil=udløserventil utmatning=udmating utmatningar=udmatinger utmatningsmetod=udmatning utom=undtagen utombordaren=påhængsmotoren
+utombordsmotor=påhængsmotor utomhus=udendørs utomhusbruk=udendørs_brug utomhusbänk=havebænk utomhushus=udehus utomhusmatta=udendørstæppe
+utomhustrappa=udendørstrappe utrullad=rullet_ud utrullat=rullet_ud utrullbar=rulbar utrustning=udstyr utrustningsbredd=udstyrets_bredde utrymme=plads
+utrymmen=rum utseende=udseende utsida=yderside utsidan=ydersiden utskjutande=udragende utskrift=print utskriftsbredd=printbredde
+utskriftshastighet=udskriftshastighed utskriftsläge=printmetode utskriftslängd=printlængde utskriftsteknik=printteknik utskärning=udskæring
+utskärningsdiameter=udskæringsdiameter utskärningsmått=udskæringsmål utskärningsstorlek=udskæringens_størrelse utspänning=udgangsspænding
+utstick=fremspring utsträckt=strakt_ud utsträckta=udstrakte utström=udgangsstrøm utsvängd=udadsvunget uttag=udtag uttagbar=udtagelig
+uttagbara=aftagelige uttagbart=udtageligt uttagens=stikkenes uttaget=stikkontakten utvikt=foldet_ud utvändig=udvendig utvändiga=udvendige
+utvändigt=udvendigt utväxling=udveksling utväxlingsförhållande=udvekslingsforhold utökad=udvidet utökade=udvidede utöver=ud_over uv
+uv-beläggning=uv-belægning uv-beständig=uv-bestandig uv-beständighet=UV-bestandighed uv-beständigt=UV-bestandigt uv-skydd=uv-beskyttelse
+uv-skyddad=uv-beskyttet uv-tryckt=UV-trykt uv-vattenrenare=UV-vandrenser uvc-lampa=UVC-lampe v-batteri=V-batteri v-batterier=V-batterier v-bit=V-bit
+v-bittång=V-bidetang v-broms=V-bremse v-driven=V-drevet v-formade=V-formede v-huvud=V-hoved v-ringar=V-ringe v-system=V-system va=VA vadd=vat
+vadderad=polstret vadderade=polstrede vadderat=polstret vaddering=polstring vaden=læggen vader=lægge vadmaskin=lægmaskine vagga=vugge vaggans=vuggens
+vaggar=vugger vagn=vogn vagnar=vogne vagnarna=vognene vagnen=vognen vagnens=vognens vajer=wire vajerdiameter=wirediameter vajerlängd=wirelængde vakuum
+vakuumformad=vakuumformet vakuumfrystork=vakuumfrysetørrer vakuumförpackad=vakuumpakket vakuumförslutare=vakuumpakker vakuumgjutmaskin=vakuumstøber
+vakuumgrad vakuumhastighet=vakuumhastighed vakuumkammare=vakuumkammer vakuumnivå=vakuumniveau vakuumolja=vakuumolie vakuumplattform=vakuumplatform
+vakuumportens vakuumpump=vakuumpumpe vakuumpumpeffekt=vakuumpumpens_effekt vakuumpumptryck=vakuumpumpens_tryk vakuumpåfyllning=vakuumpåfyldning
+vakuumsandblästrare=vakuumsandblæser vakuumstabiliseringstank=stabiliseringstank_til_vakuum vakuumsug vakuumtryck=vakuumtryk val=valg valbara=valgfri
+vald=valgt valda=valgte valet=valget valfri=valgfri valfritt=valgfrit valnöt=valnød valnötsbrun=valnøddebrun valnötsbrunt=valnøddebrunt
+valnötsdekor=valnøddelook valnötsfärgad=valnøddefarvet valnötston=valnøddefarve valp=hvalp valpar=hvalpe valphage=hvalpegård valplåda=hvalpekasse
+valpningslåda=hvalpekasse vals=tromle valsar=valser valsbredd=valsebredde valsdiameter=valsediameter valsens=tromlens valslängd=valselængde
+valsmaterial=valsens_materiale valsstorlekar=valsestørrelser valstjocklek=valsetykkelse valsverk=valseværk valuta valutor=valutaer valv=hvælving
+valvsektioner=buesektioner valörer=værdier vanlig=almindelig vanliga=almindelige var=hver vara=være varandra=hinanden varannan=hver_anden varav=heraf
+vardagsdel=opholdsdel vardagsrum=stue vardera=hver variabel variabelt variabla=variable variant varianter varje=hver varken=hverken varm varma=varme
+varmförzinkad=varmgalvaniseret varmförzinkat=varmforzinket varmgalvaniserat=varmgalvaniseret varmgul=varm_gul varmhållning=varmholdning
+varmhållningsgaller=varmholdningsrist varmluft varmluften varmluftens varmluftscirkulation=varmluftcirkulation varmluftsfritös=airfryer
+varmluftspistol=varmluftpistol varmluftstemperatur=varmlufttemperatur varmpressning=varmpresning varmpräglingsfolier=folier_til_varmprægning varmstart
+varmt varmvalsad=varmvalset varmvalsat=varmvalset varmvattenberedarens=vandvarmerens varmvit=varm_hvid varmvita=varmhvide varmvitt=varm_hvid
+varning=advarsel varningsdekaler=advarselsmærker varningsetiketter=advarselsetiketter varningshylsa=advarselsmuffe varningslägen=advarselstilstande
+varningsskylt=advarselsskilt varningstejp=advarselstape varningstriangel=advarselstrekant varor=varer varp=kæde varv=omdrejninger
+varvtal=omdrejningstal varvtalslägen=hastighedstrin varvtalsområde=omdrejningsområde vasens vaskens vass=siv vassblommor=sivblomster vassgräs=siv
+vatten=vand vattenabsorberande=vandabsorberende vattenabsorption=vandabsorption vattenabsorptionskapacitet=vandabsorption
+vattenaktiverad=vandaktiveret vattenanslutning=vandtilslutning vattenautomat=vandautomat vattenautomatens=vandautomatens vattenavvisande=vandafvisende
+vattenbad=vandbad vattenbassäng=vandbeholder vattenbehandlingskapacitet=vandkapacitet vattenbehållare=vandbeholder vattenbehållarens=vandbeholderens
+vattenbeständighet=vandtæthed vattenbeständigt=vandfast vattencirkulation=vandcirkulation vattendjup=vanddybde vattenfall=vandfald vattenfast=vandfast
+vattenfilter=vandfilter vattenfilterplattor=vandfilterplader vattenfilterplattorna=vandfilterpladerne vattenfiltrering=vandfiltrering
+vattenflaska=vandflaske vattenflöde=vandflow vattenfylld=fyldt_med_vand vattenförbrukning=vandforbrug vattenhyacint=vandhyacint
+vattenhyacintgräs=vandhyacint vatteninlopp=vandindløb vatteninloppsläge=vandindløb vattenkanna=vandkande vattenkannor=vandkander
+vattenkapacitet=vandkapacitet vattenkar=vandkar vattenkokare=elkedel vattenkokarens=elkedlens vattenkontroll=vandstyring vattenkoppling=vandkobling
+vattenkälla=vandkilde vattenlås=vandlås vattenmatad=med_vandgennemløb vattennivå=vandniveau vattennivåkontroll=styring_af_vandniveau
+vattennivåmarkering=vandstandsmærke vattenpass=vaterpas vattenpasset=vaterpasset vattenpelare=vandsøjle vattenproduktion=vandproduktion
+vattenpump=vandpumpe vattenpåfyllning=påfyldning_af_vand vattenpåfyllningskapacitet=vandmængde_ved_påfyldning vattenpåsar=vandposer
+vattenpåse=vandpose vattenroddmaskin=vandromaskine vattenskydd=vandbeskyttelse vattenskål=vandskål vattenslang=vandslange vattenstänk=vandstænk
+vattentank=vandtank vattentankens=vandtankens vattentankssats=vandtanksæt vattentemperatur=vandtemperatur vattentryck=vandtryk
+vattentålig=vandafvisende vattentålighet=vandbestandighed vattentåligt=vandtåligt vattentät=vandtæt vattentäthet=vandtæthed
+vattentäthetsklass=vandtæthedsklasse vattentäthetsklassificering=vandtæthedsklasse vattentäthetsklassning=tæthedsklasse
+vattentäthetsnivå=tæthedsklasse vattentätt=vandtæt vattenupptagning=vandoptagelse vattenutlopp=vandudløb vattenutloppets=vandudløbets
+vattenutloppsflöde=vandflow_ud vattenvolymer=vandmængder vattenvågseffekter=bølgeeffekter vattnets=vandets vaxade=voksbehandlede vaxträ=voksaske
+vde-kontakt=VDE-stik veck=læg veckad=plisseret veckoprogram=ugeprogram veckoschema=ugeskema veckotimer=ugetimer ved=brænde vedbärare=brændebærer
+vedeldad=brændefyret vedfack=brænderum vedförråd=brændeskur vedförrådet=brændeskuret vedhylla=brændereol vedspis=brændekomfur vedställ=brændestativ
+vedträn=brændestykker vedvagn=brændevogn velour ventil ventilation ventilationsblåsmaskin=ventilationsblæser ventilationsfläkt=ventilator
+ventilationsfönster=ventilationsvinduer ventilationsfönstersats=sæt_til_ventilationsvindue ventilationsgaller=ventilationsrist
+ventilationshål=ventilationshuller ventilationspaneler ventilationsportar=ventilationsåbninger
+ventilationsrörsanslutning=tilslutning_til_ventilationsrør ventilationsslang=ventilationsslange ventilationsspringor=ventilationssprækker
+ventilationstak=ventilationstag ventilationsöppning=ventilationsåbning ventilationsöppningar=ventilationsåbninger ventiler ventilerad=ventileret
+ventilhus ventilkropp=ventilhus ventilkärna=ventilkerne ventilkärnor=ventilkerner ventilmaterial=ventilmateriale ventilnyckel=ventilnøgle
+ventiltyp=ventiltype veranda verkligt=reelt verkningsgrad=virkningsgrad verkstadsbänk=arbejdsbord verkstadspall=værkstedsskammel
+verkstadspress=værkstedspresse verkstadsvagn=værkstedsvogn verktyg=værktøj verktygsbricka=værktøjsbakke verktygsfack=værktøjsrum
+verktygsfackets=værktøjsrummets verktygsficka=værktøjslomme verktygsfri=uden_værktøj verktygsfritt=uden_værktøj verktygshållare=værktøjsholder
+verktygshållarens=værktøjsholderens verktygslåda=værktøjskasse verktygslådans=værktøjskassens verktygslådor=værktøjskasser
+verktygsorganisatör=værktøjsholder verktygsplatser=værktøjspladser verktygspåse=værktøjspose verktygsryggsäck=værktøjsrygsæk verktygssats=værktøjssæt
+verktygsset=værktøjssæt verktygsskenor=værktøjsskinner verktygsskåp=værktøjsskab verktygsspår=værktøjsspor verktygsstål=værktøjsstål
+verktygsställ=værktøjsstativ verktygsstöd=værktøjsstøtte verktygsstödets=værktøjsstøttens verktygsvagn=værktøjsvogn verktygsväska=værktøjstaske
+vertical vertikal=lodret vertikala=lodrette vertikalmarkis=lodret_markise vertikalt=lodret vesa=VESA vesa-hålmönster=VESA-hulmønster
+vesa-mönster=VESA-mønster vev=håndsving vevavdragare=krumtapaftrækker vevens=håndsvingets vevhandtag=håndsving vevhusdelare=krumtaphusskiller
+vevstång=håndsving vfd vg via vibration vibrationer vibrationsamplitud=vibrationsamplitude vibrationsbricka=vibrationsbakke
+vibrationsdämpande=vibrationsdæmpende vibrationsfrekvens vibrationslarm=vibrationsalarm vibrationslägen=vibrationsindstillinger
+vibrationsnivåer=vibrationstrin vibrationsplatta=vibrationsplade vibrationspunkter vibrationsyta=vibrationsflade vid=ved vide=pil
+vide-kokare=vide-koger video videoupplösning=videoopløsning vidvinkel vika=folde vikbar=foldbar vikbara=foldbare vikdörr=foldedør vikning=foldning
+vikt=vægt vikta=foldede viktad=vægtet viktade=vægtede viktat=vægtet viktberoende=vægtafhængig viktblock=vægtblok viktenheter=vægtenheder vikter=vægte
+viktfäste=vægtbeslag vikthållare=vægtholder viktkapacitet=bæreevne viktlåda=vægtkasse viktlådans=vægtkassens viktlägen=vægttrin viktområde=vægtområde
+viktpelare=vægtsøjle viktpinne=vægtpind viktplats=vægtplads viktplattor=vægtplader viktpåsar=vægtposer viktpåse=vægtpose viktskiva=vægtskive
+viktskivehållare=vægtskiveholder viktskivor=vægtskiver viktskivorna=vægtskiverne viktskivornas=vægtskivernes viktskivshållare=vægtskiveholdere
+viktstapel=vægtstak viktsteg=vægttrin viktstolpar=vægtstolper viktstänger=vægtstænger viktsäck=sandsæk viktväst=vægtvest vila=hvile vild
+vilfåtölj=hvilestol vilket=hvilket vill=vil villäge=hvilestilling viloläge=hvileposition vilorummet=soverummet vilotid=hviletid
+vilplattform=hvileplatform vilstol=hvilestol vind vinda=tromle vindans=spillets vindavvisare=vindafviser vindhastighet=vindhastighed
+vindhastighetsenheter=enheder_for_vindhastighed vindhastighetsområde=vindhastighedsområde vindklass=vindklasse vindkylning=vindafkøling
+vindlinor=barduner vindmotstånd=vindmodstand vindregulator vindriktning=vindretning vindriktningar=vindretninger vindskydd=læsejl
+vindskyddsnivå=vindbeskyttelse vindsstege=loftstige vindstyrka=vindstyrke vindtemperatur=vindens_temperatur vindtemperaturområde vindturbin=vindmølle
+vindturbinen=vindmøllen vindturbinens=vindmøllens vindturbingenerator=vindmøllegenerator vindturbinkabel=kabel_til_vindmølle vindtålighet=vindmodstand
+vindtålighetsklass=vindklasse vindtäthetsklass=vindklasse vinfack=vinrum vingar=vinger vingenheten=vingeenheden vingenhetens=vingeenhedens
+vingmuttrar=vingemøtrikker vinkande=vinkende vinkar=vinker vinkel vinkelfästen=vinkelbeslag vinkeljustering vinkelkopplingar=vinkelkoblinger
+vinkellägen=vinkelstillinger vinkelmätarens=vinkelmålerens vinkelprecision=vinkelpræcision vinkelstopp=vinkelstop vinkelstål vinklad=vinklet
+vinklade=vinklede vinklar=vinkler vinklas=vinkles vinklat=vinklet vinkling=vinkel vinklingsbar=vipbar vinkylskåp=vinkøleskab vinröd=vinrød vinsch=spil
+vinschar=spil vinschens=spillets vinschlina=spilwire vinställ=vinreol vintagebrun vintagestil vinter vinteröron=vinterører vinyl
+vinylbeläggning=vinylbelægning vinylgolv=vinylgulv vinylgolvplattor=vinylgulvfliser vinylskärare=vinylskærer vinylskärplotter=folieskærer
+vinylstorlek=foliestørrelse violin vippa=vippe vippbrytare=vippekontakt vippfack=vippelåger vippfunktion=vippefunktion vippmekanik=vippemekanik
+vippor=vipper virke=træ virkesstorlek=træstørrelse virveltrumma=lilletromme virveltrådar=snaretråde visar=viser visning visningsenheter=måleenheder
+visningsfönster=vindue visningslägen=visninger visningsyta=visningsflade visp=piskeris vispar=piskeris viss=nogen visselpipa=fløjte vit=hvid
+vita=hvide vitadominostenar=hvide_dominobrikker vitbärbar=hvid_bærbar vitkinesiskbärbar=hvid_kinesisk_bærbar vitlackerad=hvidlakeret
+vitlackerat=hvidlakeret vitrin=vitrine vitrinen vitrinskåp=vitrineskab vitrinskåpen=vitrineskabene vitt=hvidt vitvaror=hvidevarer vliesduk=fiberdug
+volang=flæse volanghöjd=flæsehøjde volframkarbid=wolframkarbid volleyboll=volleyball volleybollnät=volleyballnet volleybollnätets=volleyballnettets
+volleybollträningsnät=volleyballtræningsnet volt volvo=Volvo volym=volumen volymkontroll=lydstyrke vpm vred=drejegreb vredkontroll=drejeknap
+vrida=dreje vridanslutningar=drejekoblinger vridas=drejes vridbar=drejelig vridbara=drejelige vridbarhet=drejning vridbart=drejeligt
+vridbordets=drejebordets vrider=drejer vridfot=drejefod vridfunktion=drejefunktion vridhandtag=drejegreb vridjärn=vindejern vridkrok=drejekrog
+vridlager=drejeleje vridlås=drejelås vridmoment=drejningsmoment vridmomentområde=momentområde vridmomentsområde=momentområde vridning=drejning
+vridratt=drejeknap vrids=drejes vridvinkel=drejevinkel vulsthållare=vulstholder vuxen=voksen vuxna=voksne vv-f=VV-F vy=visning våffelform=vaffelform
+våffeljärn=vaffeljern våffeltjocklek=vaffeltykkelse våffla=vaffel våfflor=vafler våg=bølge vågens=vægtens vågform=bølgeform
+vågformsalternativ=bølgeformer vågiga=bølgede vågigt=bølget våglängd=bølgelængde vågmönster=bølgemønster vågräta=vandrette vågrätt=vandret
+vågskål=vægtskål våning=etage våningar=etager våningarna=etagerne våningen=etagen våt=våd våta=våde våtborrning=vådboring
+våtfoderavdragare=aftrækker_til_våde_foringer våtslipning=vådslibning vått=vådt väder=vejr väderbeständig=vejrbestandig väderskydd=vejrbeskyttelse
+väft=skud väger=vejer vägg=væg väggankare=vægankre väggar=vægge väggarna=væggene väggarnas=væggenes väggavstånd=afstand_til_væg väggband=vægrem
+väggbeslag=vægbeslag väggbord=vægbord väggbox=vægboks väggbädd=vægseng väggdekor=vægpynt väggdekoration=vægpynt väggdusch=vægbruser väggen=væggen
+väggens=væggens väggfäst=vægmonteret väggfäste=vægbeslag väggfästen=vægbeslag väggförankring=vægforankring vägghylla=væghylde vägghyllan=væghylden
+vägghyllor=væghylder vägghylsa=vægbøsning vägghängd=væghængt vägghöjd=væghøjde väggkonsol=vægkonsol väggkonsolernas=vægkonsollernes väggkrok=vægkrog
+vägglampor=væglamper vägglister=væglister väggmaterial=vægmateriale väggmonterad=vægmonteret väggmonterade=vægmonterede
+väggmonteras=monteres_på_væggen väggmonterat=vægmonteret väggmontering=vægmontering väggmonteringsplatta=vægbeslag väggmonteringssatser=vægbeslag
+väggmonteringsset=sæt_til_vægmontering väggpanel=vægpanel väggpaneler=vægpaneler väggplatta=vægplade väggpluggar=rawlplugs väggshyllor=væghylder
+väggskenor=vægskinner väggskrivbord=vægskrivebord väggskydd=vægbeskyttelse väggskåp=vægskab väggslangvinda=vægmonteret_slangeopruller
+väggspegel=vægspejl väggspeglar=vægspejle väggspik=vægsøm väggtjocklek=vægtykkelse väggtyp=vægtype väggtyper=vægtyper vägguttag=stikkontakt
+väggvärmare=varmeblæser_til_væg väggyta=vægflade vägkapacitet=vejekapacitet vägs=vejes vält=tromle vältskydd=væltesikring välvd=hvælvet välvt=buet
+vändbar=vendbar vändbara=vendbare vändbart=vendbart vänster=venstre vänstra=venstre värde=værdi värden=værdier värdesummering=sum_af_værdi
+värma=opvarme värmare=varmer värmaren=varmeren värme=varme värmebas=varmebase värmebehandlad=varmebehandlet värmebehandlat=varmebehandlet
+värmebehandling=varmebehandling värmebeständig=varmebestandig värmebeständiga=varmebestandige värmebeständigt=varmebestandigt
+värmebildsupplösning=termisk_opløsning värmedyna=varmepude värmeeffekt=varmeeffekt värmeelement=varmelegeme värmefläkt=varmeblæser
+värmehylsa=varmebøsning värmehållning=varmholdning värmehållningsgaller=varmholdningsrist värmeisolerande=varmeisolerende värmejacka=varmejakke
+värmekamera=termokamera värmekapacitet=varmekapacitet värmekälla=varmekilde värmelampa=varmelampe värmeläge=varmetilstand värmelägen=varmetrin
+värmematta=varmemåtte värmemutterns=varmemøtrikkens värmen=varmen värmenivåer=varmetrin värmeplatta=varmeplade värmeplattans=varmepladens
+värmepress=varmepresse värmer=varmer värmereglage=varmeregulering värmerör=varmerør värmerörstyp=varmerørstype värmeskydd=varmebeskyttelse
+värmeskåp=varmeskab värmesockor=varmesokker värmesublimeringsbeläggning=sublimeringsbelægning värmesystem=varmesystem värmetid=varmetid
+värmetråd=varmetråd värmetålig=varmebestandig värmetålighet=varmebestandighed värmeväxlare=varmeveksler värmeväxlingsyta=varmevekslingsflade
+värmeyta=varmeflade värmezoner=varmezoner värmeöverföringstryck=varmetransfertryk värms=opvarmes värpbo=redekasse värprede=redekasse
+värpreden=redekasser värpredena=redekasserne väska=taske väskan=tasken väskans=taskens väskmaterial=taskens_materiale väskor=tasker väst=vest
+väta=fugt vätska=væske vätskeblåsans=væskeblærens vätskemängd=væskemængde vätskepåfyllningsmaskin=fyldemaskine_til_væske vätskeryggsäck=væskerygsæk
+vätsketankens=væsketankens vätsketemperatur=væsketemperatur vätskeutsug=væskesuger vätskeåtervinning=genvinding_af_væske vätskor=væsker väv=vævet_stof
+vävband=vævebånd vävd=vævet vävda=vævede vävmått=dugmål vävt=vævet vävtäthet=vævetæthed växelfäste=gearophæng växellådsdomkraft=gearkassedonkraft
+växellådsolja=gearolie växelläge=gear växelriktare=inverter växelriktarens=inverterens växelriktarteknik=inverterteknik växelspak=gearstang
+växelspänning=vekselspænding växelström=vekselstrøm växelströmsmotor=vekselstrømsmotor växer=vokser växlad=med_gear växlar=gear växt=plante
+växtart=planteart växter=planter växtetiketter=planteetiketter växtfibrer=plantefibre växthus=drivhus växthusdel=drivhusdel växthusduk=drivhusdug
+växthusets=drivhusets växthuslock=drivhuslåg växthusskåp=drivhusskab växthylla=plantereol växthyllor=plantehylder växtlampor=vækstlamper
+växtrör=dyrkningsrør växtrörens=dyrkningsrørenes växtställ=plantestativ växttrappa=plantetrappe växttyp=plantetype växtvägg=plantevæg
+w-format=W-formet weldon=Weldon weldon-skaft=Weldon-skaft wellpapp=bølgepap wen=WEN wf=WF wh=Wh whiteboard whiteboardpennor=whiteboardtusser
+whiteboardyta=whiteboardflade wi-fi=wifi wi-fi-frekvens wifi=wi-fi wifi-modul=wi-fi-modul windows=Windows wolf=Wolf wolf-tång=Wolf-tang wpc x
+x-formad=X-formet x-formade=X-formede x-format=X-formet x-laser=X-laser x-ram=X-ramme x-stativ=X-stativ xg xl xlpe=XLPE xpe=XPE xps=XPS
+xps-plast=XPS-plast xs xxl xxxl xylofon y-koppling=Y-kobling yamaha=Yamaha yf ylande=hylen ylanden=hyl yoghurtbehållare=yoghurtbeholder
+yoghurtmaskin=yoghurtmaskine yta=overflade ytan=overfladen ytbehandlat=overfladebehandlet ytbehandling=overfladebehandling ytbelagd=overfladebelagt
+ytbeläggning=overfladebelægning ytfinish=overflade ythöjd=fladens_højde ytmaterial=overflademateriale ytor=flader ytråhet=overfladeruhed
+ytskikt=overflade yttemperatur=overfladetemperatur ytter=ydre ytterbredd=udvendig_bredde ytterdelar=yderdele ytterdiameter=yderdiameter
+ytterdörr=yderdør ytterfack=yderlommer ytterficka=yderlomme ytterfickor=yderlommer ytterhöjd=udvendig_højde ytterhölje=yderkappe ytterhörn=yderhjørne
+ytterkanten=yderkanten ytterkopp=yderkop ytterlagret=yderlaget ytterligare=yderligere yttermaterial=ydermateriale yttermått=udvendige_mål
+ytterpåse=yderpose ytterram=yderramme ytterringens=yderringens ytterrör=yderrør ytterskal=yderskal ytterspegelns=yderspejlets ytterst=yderst
+yttersula=ydersål yttertyg=yderstof yttervägg=ydervæg yttre=udvendige ytvikt=fladevægt yxor=økser z-axel=Z-akse z-ben=Z-ben z-format=Z-formet zink
+zink-mangan zinkbeläggning=zinkbelægning zinklegering zinkpläterat=forzinket zirkoniumoxid zon=zone zoner zonernas=zonernes zons=zones zoom
+zoomfunktion zv=ZV zv-tång=ZV-tang ådring=åring åkare=personer åker=kører ålder=alder ånga=damp ånggenerator=dampgenerator ångkokare=dampkoger
+ångmunstycke=dampdyse ångpuff=damppuf ånguppvärmning=dampvarme ångventil=dampventil ångvärmare=dampvarmer år års årsförbrukning=årligt_forbrug
+årsmodell=årgang åt=til åtdragning=tilspænding återfjädrande=fjedrende återhämtning=restitution återställs=nulstilles återvinning=genbrug
+återvinningshastighet=genvindingshastighed återvunnen=genbrugt återvunnet=genbrugt åtkomstdörr=adgangsdør åtta=otte åttafingers=ottefingret
+åttkant=ottekant åttkantig=ottekantet åttondels=ottendedels ägg=æg äggbox=æggekasse äggkokare=æggekoger äggkokarens=æggekogerens äggring=æggering
+äggskum=profilskum ägguppsamling=ægopsamling äggvändning=vending_af_æg äldre=ældre än=end ändar=ender ände=ende änden=enden ändfack=enderum
+ändform=endeform ändkåpor=endestykker ändlock=endelåg ändras=ændres ändskivor=endeplader ändstopp=endestop ändstöd=endestøtte
+äppeldiameter=æblediameter är=er ärmar=ærmer ärmhål=huller_til_arme ätande=spisning även=også öga=øje ögla=øje öglor=øjer ögon=øjne
+ögonavstånd=øjenafstand ögonen=øjnene ögonmask=øjenmaske ögonskruvar=øjeskruer ökenråtta=ørkenrotte öljettavstånd=afstand_mellem_øjer öljetter=øjer
+ölkranar=ølhaner ölrör=ølslange ölslangar=ølslanger öltorn=øltårn öltornskit=fadølstårn ölventil=ølhane öppen=åben öppen-läge=åben-stilling
+öppet=åbent öppna=åbne öppnar=åbner öppnare=åbner öppnaren=åbneren öppnas=åbnes öppning=åbning öppningar=åbninger öppningen=åbningen
+öppningens=åbningens öppningsbar=kan_åbnes öppningsbart=kan_åbnes öppningsbredd=åbningsbredde öppningsdiameter=åbningens_diameter
+öppningshöjd=åbningshøjde öppningsmetod=åbning öppningsmetoder=åbningsmetoder öppningsmått=åbningsmål öppningsstorlek=åbningens_størrelse
+öppningssätt=åbning öppningstid=åbningstid öppningsvinkel=åbningsvinkel örhängen=øreringe örhängesfack=rum_til_øreringe öronen=ørerne
+öronproppar=ørepropper över=over överbalk=overligger överbalken=overliggeren överbelastning=overbelastning överbelastningsskydd=overbelastningssikring
+överdel=overdel överdelen=overdelen överdrag=betræk överdraget=overtrækket överdragsmaterial=betrækmateriale överfyllningshål=overløbshul
+överföring=overførsel överföringens=overføringens överföringspapper=overføringspapir överföringspump=overføringspumpe
+överföringspumpens=overføringspumpens överhettning=overophedning överhettningsavstängning=slukker_ved_overophedning
+överhettningsskydd=overophedningssikring överhylla=overhylde överhäng=udhæng överkant=overkant överkanten=overkanten överkista=overkasse
+överkistan=overkassen överkropp=overkrop överkroppens=overkroppens överlappande=overlappende överlappning=overlapning överlast=overbelastning
+överlastskydd=overbelastningssikring överlopp=overløb överloppshål=overløbshul överrör=overrør översidan=oversiden överskåp=overskab
+överskåpen=overskabene överskåpet=overskabet överspänningsskydd=overspændingsbeskyttelse överst=øverst översta=øverste
+överströmsskydd=overstrømssikring översvämningsbarriär=oversvømmelsesbarriere övertrycksventil=overtryksventil övervakning=overvågning
+övervåning=overetage övervåningen=overetagen övervärme=overvarme övningar=øvelser övningsplatta=øveplade övre=øverste övrig=øvrig övriga=øvrige
+övrigt=øvrigt
+`;
