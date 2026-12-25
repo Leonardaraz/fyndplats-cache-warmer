@@ -1,0 +1,17 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+40a2169e 158 höjd i måttbilden, position 3
+40a2169e 112 djup i måttbilden, position 3
+40a2169e 48 sitthöjd i måttbilden, position 3
+40a2169e 40 bordets bredd i måttbilden, position 3
+40a2169e 25 bordets djup i måttbilden, position 3
+72bdbb46 200 bredd utan bord i måttbilden, position 3
+72bdbb46 160 sittbredd i måttbilden, position 3
+72bdbb46 53 sittdjup i måttbilden, position 3
+b8a16f99 16,5 planavstånd i måttbilden, position 3
+b8a16f99 27 fickans djup i måttbilden, position 3
+b8a16f99 15 fickans höjd i måttbilden, position 3
+cdf2f73a 85 plattans bredd i måttbilden, position 3
+cdf2f73a 55 plattans höjd i måttbilden, position 3
+cdf2f73a 10 höjdsteg i måttbilden, position 3
+cdf2f73a 210 höjd i måttbilden, position 3
+cdf2f73a 260 höjd i måttbilden, position 3
