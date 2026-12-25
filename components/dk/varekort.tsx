@@ -1,9 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { bildAdress } from "../../lib/dk/billede";
 import type { Kort } from "../../lib/dk/katalog";
 import { kr } from "../../lib/dk/pris";
 import { Foerpris } from "./foerpris";
+import { Kortbilleder } from "./kortbilleder";
 import { snitTekst } from "../../lib/dk/omtaler";
 import { Stjerner } from "./stjerner";
 import { Hjerte } from "./favoritter";
@@ -18,8 +18,7 @@ export function Varekort({ k, forst = false }: { k: Kort; forst?: boolean }) {
       <div className="pimg">
         {!k.iLager && <span className="oos-badge">Udsolgt</span>}
         {k.kvar && <span className="low-stock-badge">Kun {k.kvar} tilbage</span>}
-        {k.bild && <Image className="dk-kort-bild" src={bildAdress(k.bild)} alt="" fill sizes={BREDD} priority={forst} />}
-        {k.bild2 && <Image className="dk-kort-bild dk-kort-bild2" src={bildAdress(k.bild2)} alt="" fill sizes={BREDD} loading="lazy" />}
+        {k.bild && <Kortbilleder billede={bildAdress(k.bild)} {...(k.bild2 ? { naeste: bildAdress(k.bild2) } : {})} bredde={BREDD} forst={forst} />}
       </div>
       <div className="pbody">
         <div className="pname">{k.namn}</div>

@@ -103,7 +103,7 @@ export function llmsTxt(b: Butik, inst: Installningar): string {
     `- Levering i Danmark: gratis, normalt ${inst.leveranstid}. Ikke til Bornholm, Grønland og Færøerne.`,
     `- Returnering: ${returOpsummering(inst.returdage)} Kunden betaler returfragten.`,
     "- Reklamationsret: 2 år.",
-    `- Sælger: ${c.namn}, ${c.registrering}. Kontakt: ${c.mejl}.`,
+    `- Sælger: ${c.namn}, ${c.registrering}, ${c.moms}. Kontakt: ${c.mejl}.`,
     ...(inst.lage === "visning" ? [`- Butikken åbner ${inst.oppnar}. Man kan ikke købe endnu.`] : []),
     "",
     ...b.avdelningar.flatMap((a) => {

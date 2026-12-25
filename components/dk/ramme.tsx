@@ -6,6 +6,7 @@ import { mobilnavn } from "../../lib/dk/betalsaet";
 import { adresselinje, bolag } from "../../lib/dk/butik";
 import type { Menyavdelning } from "../../lib/dk/menu";
 import { Mark } from "../mark";
+import { TillToppenLank } from "../till-toppen-lank";
 import { Betalingsmaerker } from "./betalingsmaerker";
 import { FavoritKnap } from "./favoritter";
 import { KurvKnap } from "./kurv";
@@ -134,7 +135,7 @@ export function Sidefod({ traad, tilbud, fund }: { traad: Menyavdelning[]; tilbu
       </div>
       <div className="fbar">
         <span className="fbar-info">
-          © {b.namn} · {adresselinje()} · {b.registrering}
+          © {b.namn} · {adresselinje()} · {b.registrering} · {b.moms}
         </span>
         <span className="fbar-prick" aria-hidden="true">
           {" · "}
@@ -155,6 +156,7 @@ export function Sidefod({ traad, tilbud, fund }: { traad: Menyavdelning[]; tilbu
           <Link prefetch={false} href="/cookies">
             Cookies
           </Link>
+          <TillToppenLank text="Til toppen" />
         </span>
       </div>
     </footer>

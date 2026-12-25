@@ -203,7 +203,7 @@ export default async function OmOs() {
                 <br />
                 {b.registrering}
                 <br />
-                Momsnummer {b.momsnrILandet ?? b.momsnr}
+                {b.moms}
               </p>
             </div>
             <div className="om-kontakt">

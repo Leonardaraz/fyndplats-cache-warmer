@@ -11,6 +11,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import "./dk.css";
+import { BackToTop } from "../components/backtotop";
 import { KurvProvider, KurvSkuffe } from "../components/dk/kurv";
 import { Sidefod, Sidehoved } from "../components/dk/ramme";
 import { DK } from "../lib/dk/butik";
@@ -82,6 +83,7 @@ export default async function Rod({ children }: { children: React.ReactNode }) {
           </main>
           <Sidefod traad={traad} tilbud={visasForGoogle(tilbud(butik.kort.values()))} fund={fund.length > 0} />
           {kop && <KurvSkuffe />}
+          <BackToTop etikett="Til toppen af siden" />
         </KurvProvider>
         )}
         <Analytics />

@@ -42,7 +42,7 @@ function texter(fil: string): string[] {
   return ut.map((t) => EGENNAMN.reduce((x, r) => x.replace(r, ""), t).replace(/\s+/g, " ").trim()).filter(Boolean);
 }
 
-const alla = ["app/(dk)", "components/dk", "emails/dk", "lib/dk"].flatMap(filer).concat("app/layout.dk.tsx", "app/not-found.dk.tsx", "app/error.dk.tsx").filter((f) => !INTE_KUND.some((r) => r.test(f)));
+const alla = ["app/(dk)", "components/dk", "emails/dk", "lib/dk"].flatMap(filer).concat("app/layout.dk.tsx", "app/not-found.dk.tsx", "app/error.dk.tsx", "app/global-error.dk.tsx").filter((f) => !INTE_KUND.some((r) => r.test(f)));
 
 test("provet läser sidorna, komponenterna och mejlen", () => {
   assert.ok(alla.length > 40, String(alla.length));

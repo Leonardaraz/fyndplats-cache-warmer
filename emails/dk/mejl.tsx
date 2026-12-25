@@ -51,7 +51,7 @@ function Skal({ forhaand, afmeld, children }: { forhaand: string; afmeld?: strin
               <Hr style={{ borderColor: BRAND.line, margin: "18px 0 14px 0" }} />
               <Text style={{ ...smaa, fontSize: "12px" }}>
                 {b.namn}
-                {adresselinje() ? ` · ${adresselinje()}` : ""} · {b.registrering}
+                {adresselinje() ? ` · ${adresselinje()}` : ""} · {b.registrering} · {b.moms}
               </Text>
               <Text style={{ ...smaa, fontSize: "12px" }}>
                 <Link href={absolut("/")} style={link}>

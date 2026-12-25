@@ -22,6 +22,8 @@ export default async function Kundeservice() {
           Telefon: <a href={`tel:${b.telefon.replace(/ /g, "")}`}>{b.telefon}</a>
           <br />
           Adresse: {b.namn}, {adresselinje()}
+          <br />
+          {b.registrering} · {b.moms}
         </p>
         <p>Skriv dit ordrenummer, hvis du har et. Er noget skadet, så send et par billeder med.</p>
         <p>Send ikke returvarer hertil. Du får returadressen på e-mail, når du har skrevet til os.</p>
