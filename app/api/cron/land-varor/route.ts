@@ -21,6 +21,7 @@ import { col, LANDSKOL } from "@/lib/db/wix-kollektioner";
 import type { Svenskvara } from "@/lib/landvaror/bilder";
 import { korLandvaror, type Byggdrad, type LandvarorDeps, type Textrad } from "@/lib/landvaror/kor";
 import { ORDLISTA_DK } from "@/lib/landvaror/ordlista-dk";
+import { NATFRAGA } from "@/lib/landvaror/stickpropp";
 import { WIX_BASE, wixHeaders } from "@/lib/wix/client";
 
 export const runtime = "nodejs";
@@ -62,6 +63,7 @@ function deps(land: Saljland): LandvarorDeps {
       );
       return rader.map((r) => ({ id: String(r._id), andrad: uppdateradAt(r) }));
     },
+    natfraga: NATFRAGA[land],
     las: (ids) => fraga<Textrad>(kol.texter, { filter: { _id: { $hasSome: ids } }, limit: 100 }),
     ordlista: async () => {
       const rader = await fraga<Record<string, unknown>>(

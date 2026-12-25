@@ -71,6 +71,21 @@ describe("korLandvaror", () => {
     expect(d.sparade.find((r) => r._id === ID(2))).toMatchObject({ aktiv: true });
   });
 
+  it("lägger frågan om stickproppen på varor som ansluts till vägguttaget, och bara på dem", async () => {
+    const natfraga: [string, string] = ["Passer stikket?", "Ja, med en adapter."];
+    const las: LandvarorDeps["las"] = async (ids) => ids.map((id) => ({ _id: id, markup: text(Number(id[2])), kategori: "x", ordning: 1, el: true }));
+    const med = async (plainDescription: string, over: Partial<LandvarorDeps> = {}) => {
+      const d = deps({ las, natfraga, produkt: async (vag) => ({ id: vag, slug: `vara-${vag[0]}`, plainDescription }), ...over });
+      await korLandvaror({ dryRun: false, budgetMs: 1000 }, d);
+      return d.sparade[0].text.fragor;
+    };
+    for (const t of ["<li>Spänning: 230 V</li>", "Drivs med 220–240 V, 50 Hz", "Ansluts till 230V", "Går på 12 V i bilen och 230 V hemma"]) expect(await med(t), t).toEqual([natfraga]);
+    // Batteri, bilens 12 V och en växelriktare som själv lämnar 230 V har ingen stickpropp.
+    for (const t of ["Drivs med 12 V", "Omvandlar 12 V likström till 230 V växelström", "Väger 230 kg", "Ingång 12 V DC, utgång 230 V AC", "12 V DC in och 230 V AC ut", "Omvandlar 12 V DC till ren 230 V AC"]) expect(await med(t), t).toEqual([]);
+    expect(await med("Spänning: 230 V", { las: async (ids) => (await las(ids)).map((r) => ({ ...r, el: false })) })).toEqual([]);
+    expect(await med("Spänning: 230 V", { natfraga: undefined })).toEqual([]);
+  });
+
   it("märker varor med el, så att prisjobbet kan stoppa dem", async () => {
     const d = deps({ las: async (ids) => ids.map((id) => ({ _id: id, markup: text(Number(id[2])), kategori: "x", ordning: 1, el: id.startsWith("n_1") })) });
     await korLandvaror({ dryRun: false, budgetMs: 1000 }, d);

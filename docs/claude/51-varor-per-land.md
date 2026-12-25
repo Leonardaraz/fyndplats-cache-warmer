@@ -13,7 +13,10 @@ Den svenska produkten läses men rörs aldrig.
 En rad i `FyndplatsDkTexter`: `_id` är `n_` och de åtta första tecknen i produktens id,
 `kategori` är kategorins adress, `ordning` är platsen i listan och `markup` är texten.
 Har varan el eller batterier sätts `el: true`, och då stoppar `land-pris` den tills
-bolaget är registrerat för sådana varor i landet.
+bolaget är registrerat för sådana varor i landet. Ansluts
+den till vägguttaget får sidan också landets fråga om stickproppen
+(`lib/landvaror/stickpropp.ts`), för en schukopropp får inte jord i ett danskt uttag
+utan adapter.
 
 Texten har en rad per del. Första raden är `#` och id:t. Sedan:
 

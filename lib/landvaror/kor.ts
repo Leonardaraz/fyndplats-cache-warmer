@@ -14,6 +14,7 @@ import type { Massutfall } from "../db/wix-data-klient";
 import type { Svenskvara } from "./bilder";
 import { bygg, type Landvara } from "./bygg";
 import { ordbok } from "./oversatt";
+import { tillVagguttag, type Fraga } from "./stickpropp";
 
 export interface Textrad {
   _id: string;
@@ -36,6 +37,8 @@ export interface Byggdrad {
 export type Sparrad = Landvara & { textId: string; byggd: string; el?: true; dold?: true };
 
 export interface LandvarorDeps {
+  /** Landets fråga om stickproppen, för varor med el som ansluts till vägguttaget. */
+  natfraga?: Fraga;
   texter: () => Promise<{ id: string; andrad: string | null }[]>;
   las: (ids: string[]) => Promise<Textrad[]>;
   ordlista: () => Promise<{ ord: string; kort: string; andrad: string | null }>;
@@ -124,6 +127,7 @@ export async function korLandvaror(val: { dryRun: boolean; budgetMs: number }, d
         // Texterna från första omgången är granskade bild för bild; i de senare får inga kort följa med.
         const utan = t._id.startsWith("n_") ? new Set([...kort, "*"]) : kort;
         const { rad } = bygg(t.markup ?? "", p, bok, [t.kategori ?? "", t.ordning ?? 0], utan);
+        if (t.el && deps.natfraga && tillVagguttag(p.plainDescription ?? "")) rad.text.fragor = [...rad.text.fragor, deps.natfraga];
         const dold = dolda.has(rad._id) ? { dold: true as const, aktiv: false } : {};
         klara.push({ ...rad, ...(t.el ? { el: true as const } : {}), ...dold, textId: t._id, byggd: new Date(deps.nu()).toISOString() });
         svar.byggda++;
