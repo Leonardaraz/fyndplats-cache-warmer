@@ -48,3 +48,11 @@ export function stierAtForny(k: Pick<Katalog, "varor" | "kategorier"> & Partial<
   if (a.fund?.length) for (const s of ["/", "/dagens-fund", ...fund.map((x) => `/produkt/${x}`)]) ud.add(s);
   return [...ud].sort();
 }
+
+type Rad = { _id?: unknown; adress?: unknown };
+/** Siderne, Bing får besked om: nye tekster, eller alt, når læget er skiftet. Priser tæller ikke. */
+export function attAnmaela(sider: string[], a: { alt: boolean; varor: Rad[]; kategorier: Rad[] }): string[] {
+  if (a.alt) return sider;
+  const findes = new Set(sider);
+  return [...a.varor.map((r) => `/produkt/${r.adress}`), ...a.kategorier.map((r) => `/kategori/${r._id}`)].filter((s) => findes.has(s));
+}

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { stierAtForny } from "./friske.ts";
+import { attAnmaela, stierAtForny } from "./friske.ts";
 import type { Kategorirad, Kort, Vararad } from "./katalog.ts";
 
 const varor = new Map([["p", { adress: "bord", kategori: "borde" } as Vararad], ["q", { adress: "stol", kategori: "stole" } as Vararad]]);
@@ -49,4 +49,12 @@ test("ett fynd som skiftat pris: varans sida, fyndsidan och startsidan, inte kat
 
 test("en ny varas sida byggs om, för en sida som inte fanns kan vara sparad som 404", () => {
   assert.ok(stierAtForny({ varor, kategorier }, { varer: ["ny"], kategorier: [], alt: false, adresser: ["ny-stol"] }).includes("/produkt/ny-stol"));
+});
+
+test("Bing får besked om nye tekster, og kun om sider, der må findes", () => {
+  const sider = ["/", "/produkt/bord", "/produkt/stol", "/kategori/borde"];
+  const a = { alt: false, varor: [{ _id: "1", adress: "bord" }, { _id: "2", adress: "skjult" }], kategorier: [{ _id: "borde" }] };
+  assert.deepEqual(attAnmaela(sider, a), ["/produkt/bord", "/kategori/borde"]);
+  assert.deepEqual(attAnmaela(sider, { ...a, alt: true }), sider);
+  assert.deepEqual(attAnmaela([], { ...a, alt: true }), [], "butikken er stængt");
 });

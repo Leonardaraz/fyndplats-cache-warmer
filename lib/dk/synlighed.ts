@@ -24,20 +24,28 @@ export function robotsTxt(lage: Lage): string {
 
 const xml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-export function sidkort(b: Butik, lage: Lage, guider: { slug: string; dato: string }[] = [], fund = 0): string {
-  const url = (sti: string, billede?: string, dato?: string) => `<url><loc>${xml(absolut(sti))}</loc>${dato ? `<lastmod>${dato}</lastmod>` : ""}${billede ? `<image:image><image:loc>${xml(billede)}</image:loc></image:image>` : ""}</url>`;
-  const rader = !tillatelser(lage).google
-    ? []
-    : [
-        url("/"),
-        ...[...b.listor].filter(([, l]) => visasForGoogle(l)).map(([id]) => url(`/kategori/${id}`)),
-        ...[...b.listor].flatMap(([id, l]) => { const g = graenser(l).at(-1); return g ? [url(`/kategori/${id}/${stiAf(g)}`)] : []; }),
-        ...[...b.kort.values()].map((k) => url(`/produkt/${k.adress}`, k.bild ? bildIStorlek(k.bild, 1200) : undefined)),
-        ...(visasForGoogle(tilbud(b.kort.values())) ? [url("/tilbud")] : []),
-        ...(fund >= MINST_FOR_GOOGLE ? [url("/dagens-fund")] : []),
-        ...(guider.length ? [url("/blog"), ...guider.map((g) => url(`/blog/${g.slug}`, undefined, g.dato))] : []),
-        ...INFOSIDER.map((s) => url(s)),
-      ];
+interface Side {
+  sti: string;
+  billede?: string;
+  dato?: string;
+}
+/** Alle sider, søgemaskinerne må finde. Tom, når butikken er stængt. */
+export function sider(b: Butik, lage: Lage, guider: { slug: string; dato: string }[] = [], fund = 0): Side[] {
+  if (!tillatelser(lage).google) return [];
+  return [
+    { sti: "/" },
+    ...[...b.listor].filter(([, l]) => visasForGoogle(l)).map(([id]) => ({ sti: `/kategori/${id}` })),
+    ...[...b.listor].flatMap(([id, l]) => { const g = graenser(l).at(-1); return g ? [{ sti: `/kategori/${id}/${stiAf(g)}` }] : []; }),
+    ...[...b.kort.values()].map((k) => ({ sti: `/produkt/${k.adress}`, ...(k.bild ? { billede: bildIStorlek(k.bild, 1200) } : {}) })),
+    ...(visasForGoogle(tilbud(b.kort.values())) ? [{ sti: "/tilbud" }] : []),
+    ...(fund >= MINST_FOR_GOOGLE ? [{ sti: "/dagens-fund" }] : []),
+    ...(guider.length ? [{ sti: "/blog" }, ...guider.map((g) => ({ sti: `/blog/${g.slug}`, dato: g.dato }))] : []),
+    ...INFOSIDER.map((sti) => ({ sti })),
+  ];
+}
+
+export function sidkort(...a: Parameters<typeof sider>): string {
+  const rader = sider(...a).map(({ sti, billede, dato }) => `<url><loc>${xml(absolut(sti))}</loc>${dato ? `<lastmod>${dato}</lastmod>` : ""}${billede ? `<image:image><image:loc>${xml(billede)}</image:loc></image:image>` : ""}</url>`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${rader.join("\n")}\n</urlset>\n`;
 }
 

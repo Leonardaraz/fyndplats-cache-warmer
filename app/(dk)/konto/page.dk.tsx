@@ -1,5 +1,6 @@
 // Min konto: login, ordrerne og medlemsniveauet.
 import Link from "next/link";
+import { KoebIgen } from "../../../components/dk/koeb-igen";
 import { KontoLogin, LogUd } from "../../../components/dk/konto-login";
 import type { Ordrestatus } from "../../../lib/dk/kasse/flow";
 import { minKonto, session } from "../../../lib/dk/konto-deps";
@@ -71,6 +72,7 @@ export default async function Konto({ searchParams }: { searchParams: Promise<Re
                   {dato(o.oprettet)} · {kr(o.sumOre / 100)} · {STATUS[o.status]}
                 </span>
                 <span className="dk-kontoordrer-varer">{o.linjer.map((l) => (l.antal > 1 ? `${l.antal} × ${l.navn}` : l.navn)).join(", ")}</span>
+                <KoebIgen linjer={o.linjer.map((l) => ({ v: l.v, t: l.t, n: l.antal }))} navn={o._id} />
               </li>
             ))}
           </ul>

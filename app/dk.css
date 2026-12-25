@@ -160,6 +160,7 @@ body:has([data-kassa-sida])>:is(.promo,header,footer){display:none}
 .dk-kontoordrer li{display:grid;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r-md)}
 .dk-kontoordrer a{font-weight:700}
 .dk-kontoordrer-varer{color:var(--soft);font-size:var(--text-sm)}
+.dk-kontoordrer .btn{justify-self:start;margin-top:6px}
 .dk-side h2{font-size:var(--text-lg);font-weight:800;margin:28px 0 8px}
 .dk-niveauer{width:100%;margin:12px 0;border-collapse:collapse;text-align:left}
 .dk-niveauer th,.dk-niveauer td{padding:10px 8px;border-bottom:1px solid var(--line)}

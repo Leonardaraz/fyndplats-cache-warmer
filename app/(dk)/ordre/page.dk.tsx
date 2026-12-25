@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { KoebIgen } from "../../../components/dk/koeb-igen";
 import { bildAdress } from "../../../lib/dk/billede";
 import { hamtaInstallningar } from "../../../lib/dk/data";
 import { kassedeps } from "../../../lib/dk/kasse/deps";
@@ -79,6 +80,11 @@ export default async function Ordreside({ searchParams }: { searchParams: Promis
             <dd>{kr(o.sumOre / 100)}</dd>
           </div>
         </dl>
+        {!tak && (
+          <div className="dk-knapper">
+            <KoebIgen linjer={o.linjer.map((l) => ({ v: l.v, t: l.t, n: l.antal }))} />
+          </div>
+        )}
         <h2>Leveringsadresse</h2>
         <p>
           {o.kunde.fornavn} {o.kunde.efternavn}

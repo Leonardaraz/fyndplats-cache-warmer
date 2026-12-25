@@ -11,6 +11,7 @@ import { kr } from "../../lib/dk/pris";
 import { maal } from "../../lib/dk/maaling";
 import { lasSidan } from "../../lib/las-sidan";
 import { usePanelFokus } from "../use-panel-fokus";
+import { Passer } from "./passer";
 
 const NYCKEL = "fp-kurv";
 const TOM: Korgrad[] = [];
@@ -71,7 +72,7 @@ interface Kurv {
   raknad: Raknad | null;
   henter: boolean;
   fejl: string;
-  laeg(v: string, t: string, n: number): void;
+  laeg(v: string, t: string | null, n: number): void;
   saet(v: string, t: string | null, n: number): void;
   setAaben(a: boolean): void;
   /** Räknar om på servern. Kastar aldrig. */
@@ -124,7 +125,7 @@ export function KurvProvider({ kop, children }: { kop: boolean; children: React.
     spara(n > 0 ? forut.some((r) => r.v === v && r.t === t) ? forut.map((r) => (r.v === v && r.t === t ? { ...r, n: Math.min(n, HOGST_PER_RAD) } : r)) : [...forut, { v, t, n: Math.min(n, HOGST_PER_RAD) }] : andra);
   }, []);
   const laeg = useCallback(
-    (v: string, t: string, n: number) => {
+    (v: string, t: string | null, n: number) => {
       const finns = hamta().find((r) => r.v === v && r.t === t)?.n ?? 0;
       saet(v, t, finns + n);
       setAaben(true);
@@ -270,7 +271,10 @@ export function KurvSkuffe() {
           {tom ? (
             <p className="empty">Din kurv er tom.</p>
           ) : raknad ? (
-            <Kurvrader raknad={raknad} />
+            <>
+              <Kurvrader raknad={raknad} />
+              <Passer raknad={raknad} />
+            </>
           ) : (
             !fejl && <p className="empty">Henter kurven …</p>
           )}

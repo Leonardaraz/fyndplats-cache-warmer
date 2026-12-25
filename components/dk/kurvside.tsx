@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect } from "react";
 import { Kurvrader, Kurvsum, useKurv } from "./kurv";
+import { Passer } from "./passer";
 import { RetligGaranti } from "./retlig-garanti";
 
 export function Kurvside() {
@@ -39,6 +40,7 @@ export function Kurvside() {
               )}
               <RetligGaranti />
             </div>
+            <Passer raknad={raknad} />
           </>
         )
       )}
