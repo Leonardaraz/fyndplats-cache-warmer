@@ -72,7 +72,7 @@ export function Sidefod({ traad, tilbud }: { traad: Menyavdelning[]; tilbud: boo
             <Mark size={30} idPrefix="fpmk-fod" />
             Fyndplats
           </div>
-          <p className="dk-fod-tekst">Møbler, have og udstyr til hjemmet. Priserne er i danske kroner med moms og levering.</p>
+          <p className="dk-fod-tekst">Møbler, have, værktøj og udstyr til hjemmet. Priserne er i danske kroner med moms og levering.</p>
         </div>
         <nav className="fcol" aria-label="Afdelinger">
           <div className="fhead">Køb</div>

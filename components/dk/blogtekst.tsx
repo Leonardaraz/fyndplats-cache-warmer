@@ -23,7 +23,7 @@ export function Blogtekst({ tekst, kort }: { tekst: string; kort: (adresse: stri
     }
     if (b.slags === "tabel")
       return (
-        <div key={i} className="blog-tabell">
+        <div key={i} className="blog-tabell" role="region" aria-label={`Tabel: ${b.hoved.join(", ")}`} tabIndex={0}>
           <table>
             <thead><tr>{b.hoved.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
             <tbody>{b.raekker.map((r) => <tr key={r.join("|")}>{r.map((c, j) => <td key={j}><Tekst t={c} /></td>)}</tr>)}</tbody>
