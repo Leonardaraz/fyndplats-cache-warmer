@@ -1,0 +1,6 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+15fdc60c 3 leverantörens galleri: tre flödeslägen (intervall, cirkulation, sensor)
+3175a4b6 10 läst i måttbilden (bild 3): stänkskyddets höjd
+3175a4b6 37 läst i måttbilden (bild 3): blandarens höjd
+522d9cf5 40 läst i bild 3: mankhöjd under 40 cm
+34b9f869 2 läst i bild 3: levereras i två kartonger

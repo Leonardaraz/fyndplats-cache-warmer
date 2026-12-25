@@ -1,0 +1,64 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "1586d83f": {
+  "tyska": "375L x 44B x 70H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 70,
+  "bredd": 375,
+  "djup": 44
+ },
+ "15fdc60c": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Abmessungen: 30,6L x 30,6B x 17,2H cm | ✔ Kapazität des Wassertanks: 7 L | Mått:  30,6L x 30,6B x 17,2H cm"
+ },
+ "1f603a86": {
+  "tyska": "136L x 53B x 61H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 61,
+  "bredd": 136,
+  "djup": 53
+ },
+ "3175a4b6": {
+  "tyska": "100B x 51,5T x 100H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 51.5,
+  "hojd": 100,
+  "bredd": 100
+ },
+ "34b9f869": {
+  "tyska": "195B x 132T x 185H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 132,
+  "hojd": 185,
+  "bredd": 195
+ },
+ "3ffb6989": {
+  "tyska": "86B x 65T x 176H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 65,
+  "hojd": 176,
+  "bredd": 86
+ },
+ "4197e98e": {
+  "tyska": "80B x 80T x 44H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 80,
+  "hojd": 44,
+  "bredd": 80
+ },
+ "522d9cf5": {
+  "tyska": "311L x 11B x 104H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 104,
+  "bredd": 311,
+  "djup": 11
+ }
+}
