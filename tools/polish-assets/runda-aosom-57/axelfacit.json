@@ -1,0 +1,67 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "3d293e2d": {
+  "tyska": "170L x 68B x 200H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 200,
+  "bredd": 170,
+  "djup": 68
+ },
+ "3dd725f6": {
+  "tyska": "136L x 134B x 97-155H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": [
+   97,
+   155
+  ],
+  "bredd": 136,
+  "djup": 134
+ },
+ "49c34708": {
+  "tyska": "294L x 294B x 265H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 265,
+  "bredd": 294,
+  "djup": 294
+ },
+ "70884284": {
+  "tyska": "2,95L x 2,95B x 2,55H m",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 2.55,
+  "bredd": 2.95,
+  "djup": 2.95
+ },
+ "91853360": {
+  "tyska": "180L x 180B x 200H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 200,
+  "bredd": 180,
+  "djup": 180
+ },
+ "9b054ac3": {
+  "tyska": "398L x 298B x 198H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 198,
+  "bredd": 398,
+  "djup": 298
+ },
+ "d3f9c41e": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Hochbeetgröße: 160L x 90B x 180H cm | ✔ Pflanzbereichsgröße: 159L x 89B x 30H cm | ✔ Rankgittergröße: 86L x 75B x 150H cm | Mått:  160L x 90B x 180H cm"
+ },
+ "e1f0ca51": {
+  "tyska": "109L x 44B x 80H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 80,
+  "bredd": 109,
+  "djup": 44
+ }
+}
