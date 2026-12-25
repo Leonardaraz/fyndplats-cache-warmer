@@ -163,7 +163,7 @@ describe("morgonmejlets vakt", () => {
       },
       lager: minneslager([rad(SKU_B)]),
     });
-    expect(ut).toEqual({ utanGpsr: ["p1"], sparrade: [] });
+    expect(ut).toEqual({ utanGpsr: ["p1"], sparrade: [], ostamplade: [] });
     expect(ids).toEqual([["p1", "p2"]]);
   });
 
@@ -177,7 +177,20 @@ describe("morgonmejlets vakt", () => {
       synliga: async () => new Set(["p1", "p2"]),
       lager: minneslager([rad(SKU_A), rad(SKU_B)]),
     });
-    expect(ut).toEqual({ utanGpsr: [], sparrade: ["p1", "p2"] });
+    expect(ut).toEqual({ utanGpsr: [], sparrade: ["p1", "p2"], ostamplade: [] });
+  });
+
+  it("listar synliga varor som registret kallar ogranskade, men inte dem med hinder", async () => {
+    const ut = await vevorPubliceradeUtanGpsr({
+      mappningar: async () => [
+        mappning(SKU_A, "p1", { draftStatus: "pending_review" }),
+        mappning(SKU_B, "p2", { draftStatus: "pending_review" }),
+        mappning("UTKAST0000001", "p3", { draftStatus: "pending_review" }),
+      ],
+      synliga: async () => new Set(["p1", "p2"]),
+      lager: minneslager([rad(SKU_A), rad(SKU_B, { euAnsvarig: null })]),
+    });
+    expect(ut).toEqual({ utanGpsr: ["p2"], sparrade: [], ostamplade: ["p1"] });
   });
 
   it("☠️ kastar när synligheten svarar om produkter vi inte frågade efter", async () => {
@@ -198,7 +211,7 @@ describe("morgonmejlets vakt", () => {
       },
       lager: minneslager(),
     });
-    expect(ut).toEqual({ utanGpsr: [], sparrade: [] });
+    expect(ut).toEqual({ utanGpsr: [], sparrade: [], ostamplade: [] });
     expect(fragat).toBe(false);
   });
 });
