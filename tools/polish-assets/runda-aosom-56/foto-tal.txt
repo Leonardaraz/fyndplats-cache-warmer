@@ -1,0 +1,7 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+136d2897 28 måttskiss
+47d19bd8 350 måttskiss
+47d19bd8 260 måttskiss
+bb470944 22 måttskiss
+bb470944 55 måttskiss
+162ad965 60 måttskiss

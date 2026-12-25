@@ -1,0 +1,1 @@
+bygg-axelfacit.py 136d2897 källan har bara diametern 366 cm (kantskydd till rund studsmatta); måttskissen visar 366 cm och kantbredden 28 cm, som texten säger
