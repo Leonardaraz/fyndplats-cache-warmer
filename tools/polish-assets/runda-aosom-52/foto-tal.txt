@@ -1,0 +1,6 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+76766101 330 bildtext i leverantörens bild: passar hängmattor 330 till 360 cm
+a08bd9da 69 måttbilden, ryggstöd
+a08bd9da 118 måttbilden, soltakets djup
+a08bd9da 195 måttbilden, soltakets bredd
+a5d4a47b 30 omräknat från 8 gallon i källan
