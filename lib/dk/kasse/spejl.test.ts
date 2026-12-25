@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { speglaAterbetalningar, speglingsbeslut, type Laddning, type OrderTransaktioner } from "../../kassa/flode.ts";
-import { DANSK_KASSE, forsigtigt } from "./spejl.ts";
+import { DANSK_KASSE, forsigtigt, tilbagebetalingslarm } from "./spejl.ts";
 
 const laddning = (over: Partial<Laddning> = {}): Laddning => ({ id: "ch_1", dragetOre: 39800, aterbetaltOre: 0, valuta: "dkk", tvist: false, metadata: { kalla: "fp-kassa-stripe-dk", ordre: "DKABC234" }, senastAterbetaldSek: null, ...over });
 const wix = (ater: string | null): OrderTransaktioner => ({
@@ -69,4 +69,25 @@ test("☠️ banken stoppar en återbetalning i efterhand: ett larm, aldrig ett 
   }
   assert.deepEqual(forsok, [15000]);
   assert.deepEqual(gjort.map(([ore]) => ore), [15000]);
+});
+
+test("☠️ en återbetalning som stoppas efter tre veckor hörs, en gång per återbetalning, och bara den danska kassans", () => {
+  const nu = 1_800_000_000;
+  const rad = (over: object) => ({ id: "re_1", status: "failed", ore: 34900, skapadSek: nu - 21 * 86_400, metadata: { kalla: "fp-kassa-stripe-dk", ordre: "DKABC234" }, ...over });
+  const larm = tilbagebetalingslarm(
+    [
+      rad({}),
+      rad({ id: "re_2", status: "succeeded" }),
+      rad({ id: "re_3", metadata: { kalla: "fp-kassa-stripe" } }),
+      rad({ id: "re_4", metadata: null }),
+      rad({ id: "re_5", status: "pending", skapadSek: nu - 2 * 86_400 }),
+      rad({ id: "re_6", status: "pending", skapadSek: nu - 4 * 86_400 }),
+      rad({ id: "re_7", status: "canceled" }),
+    ],
+    nu,
+  );
+  assert.deepEqual(larm.map((l) => l.noegle), ["stoppad-re_1", "vantar-re_6"]);
+  assert.match(larm[0].tekst, /DKABC234: kundens bank tog inte emot 349,00 danska kronor/);
+  assert.match(larm[0].tekst, /Betala kunden på ett annat sätt/);
+  assert.match(larm[1].tekst, /saldot/);
 });

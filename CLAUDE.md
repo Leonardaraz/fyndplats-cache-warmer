@@ -10604,10 +10604,13 @@ det svenska bygget. Allt nytt är alltså stängt tills någon lägger dit en fi
     utan den gäller kontots standard i båda kassorna, och då syns MobilePay i den svenska
     när det slås på för den danska. Ett konto hör till ett bolag, så två säljare kräver två
     konton (docs.stripe.com/get-started/account/multiple-accounts).
-20. ☠️ **Kundens bank kan stoppa en återbetalning i efterhand.** Stripe lägger då tillbaka
-    beloppet, och speglingen ser en skillnad mot Wix igen. Jobbet gör inget nytt försök
-    (`forsigtigt` i `lib/dk/kasse/spejl.ts`): kunden kan redan ha fått pengarna på ett annat
-    sätt. Det larmar en gång.
+20. ☠️ **Kundens bank kan stoppa en återbetalning i efterhand**, upp till 30 dagar senare
+    (docs.stripe.com/refunds). Stripe lägger då tillbaka beloppet, och speglingen ser en
+    skillnad mot Wix igen. Jobbet gör inget nytt försök (`forsigtigt` i
+    `lib/dk/kasse/spejl.ts`): kunden kan redan ha fått pengarna på ett annat sätt. I stället
+    läser det kontots återbetalningar 50 dagar bakåt och larmar en gång för varje som
+    stoppats, och för varje som väntat i mer än tre dagar (`tilbagebetalingslarm`). Den som
+    väntar saknar oftast täckning på Stripe-kontot.
 21. **Kassan går att prova mot Stripes riktiga testläge utan nycklar.** `stripe sandbox create`
     i Stripes kommandoverktyg, utan inloggning, ger ett tillfälligt testkonto i sju dagar.
     Det är amerikanskt: kort i danska kronor, bankens kontroll, reservation, dragning,

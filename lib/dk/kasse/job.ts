@@ -10,10 +10,9 @@ import { K_DK } from "../samlingar";
 import { kassedeps } from "./deps";
 import { natet, type Ordre } from "./flow";
 import { rydLogin } from "../konto-deps";
-import { DANSK_KASSE, forsigtigt } from "./spejl";
+import { DANSK_KASSE, forsigtigt, kroner, STOPPAS_DAGE, tilbagebetalingslarm } from "./spejl";
 
 const DYGN = 86_400;
-const kroner = (ore: number) => `${(ore / 100).toFixed(2).replace(".", ",")} danska kronor`;
 
 async function larmEngang(noegle: string, emne: string, tekst: string): Promise<void> {
   if (!(await kassedeps.krav(`larm-${noegle}`))) return;
@@ -35,7 +34,6 @@ const ATER: Record<Speglingslarm["skal"], string> = {
   annan_order: "Betalningen hör till en annan order. Ingen återbetalning gjordes.",
   inte_kassans: "Betalningen kommer inte från den danska kassan. Ingen återbetalning gjordes.",
 };
-const STOPPAD = "Kundens bank tog inte emot återbetalningen, så pengarna ligger kvar på Stripe-kontot. Betala kunden på ett annat sätt. Jobbet försöker inte igen.";
 
 /** Återbetalat i Wix → samma belopp tillbaka i Stripe, en gång, och ett mejl till kunden. */
 async function tilbagebetalinger(nuSek: number, fortsaet: () => boolean): Promise<number> {
@@ -63,12 +61,21 @@ async function tilbagebetalinger(nuSek: number, fortsaet: () => boolean): Promis
       if (o) for (const g of gjort) await sendTilbagebetaling(o, g.ore, g.noegle).catch((e) => console.error("[dk-kasse] mejlet om återbetalningen föll:", e instanceof Error ? e.message.slice(0, 200) : e));
     }
     for (const l of u.larm) {
+      // En stoppad återbetalning har sitt eget larm (stoppede).
+      if (l.kod === "failed") continue;
       // Leonard kan vara mitt i ett steg: vänta en halvtimme.
       if (l.skal === "stripe_fore_wix" && (l.senastAterbetaldSek === null || nuSek - l.senastAterbetaldSek < 1800)) continue;
-      await larmEngang(`ater-${id}-${l.skal}-${l.wixOre}-${l.stripeOre}`, "en återbetalning att se över", `Order ${id}, Stripe ${l.laddning}: i Wix ${kroner(l.wixOre)}, i Stripe ${kroner(l.stripeOre)}. ${l.kod === "failed" ? STOPPAD : ATER[l.skal]}`);
+      await larmEngang(`ater-${id}-${l.skal}-${l.wixOre}-${l.stripeOre}`, "en återbetalning att se över", `Order ${id}, Stripe ${l.laddning}: i Wix ${kroner(l.wixOre)}, i Stripe ${kroner(l.stripeOre)}. ${ATER[l.skal]}`);
     }
   }
   return antal;
+}
+
+/** Återbetalningarna som inte kom fram. En bank kan skicka tillbaka pengarna flera veckor senare. */
+async function stoppede(nuSek: number): Promise<number> {
+  const larm = tilbagebetalingslarm(await listaAterbetalningar(nuSek - STOPPAS_DAGE * DYGN, 5), nuSek);
+  for (const l of larm) await larmEngang(l.noegle, l.emne, l.tekst);
+  return larm.length;
 }
 
 async function tvister(nuSek: number): Promise<number> {
@@ -89,6 +96,7 @@ export async function koerJobbet(tidMs: number): Promise<Record<string, unknown>
   for (const [navn, f] of [
     ["ordrer", () => natet(kassedeps, fortsaet)],
     ["tilbagebetalinger", () => tilbagebetalinger(nuSek, fortsaet)],
+    ["stoppede", () => stoppede(nuSek)],
     ["tvister", () => tvister(nuSek)],
     ["fortrydelser", () => sendManglendeKvitteringer()],
     ["login", () => rydLogin()],
