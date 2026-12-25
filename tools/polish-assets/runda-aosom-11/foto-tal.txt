@@ -1,0 +1,3 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+ef832b90 120 läst i måttbilden (bild 3): sammansatt bredd
+ef832b90 80 läst i måttbilden (bild 3): sammansatt djup
