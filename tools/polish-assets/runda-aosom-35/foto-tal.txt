@@ -1,0 +1,11 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+031eec38 133 måttbilden
+031eec38 60 måttbilden
+031eec38 70 måttbilden
+031eec38 100 måttbilden
+18a1149d 135 måttbilden
+4182c8bc 50 måttbilden
+4182c8bc 42 måttbilden
+592e69fa 300 källans inledning
+33977e0c 2 källans rubrik
+33977e0c 3 källans rubrik
