@@ -1,0 +1,4 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+2d5df9d2 44 måttbilden: lådans höjd 44 cm
+07f447bd 62 måttbilden: stolpavstånd 40–62 cm
+07f447bd 8 måttbilden: fotplattan 8 × 8 cm
