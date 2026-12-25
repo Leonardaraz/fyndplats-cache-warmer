@@ -45,7 +45,7 @@ function deps(kol: (typeof LANDSKOL)[keyof typeof LANDSKOL]): LandsprisDeps {
       const { kalla } = await liveVevorSynkDeps();
       return (await vevorKalla(kalla).las()).rader;
     },
-    varor: async () => (await allaRader<{ _id: string; el?: boolean; energi?: boolean }>(kol.varor, { falt: ["_id", "el", "energi"] })).filter((r) => !r._id.startsWith("_")).map((r) => ({ id: r._id, el: r.el === true, energi: r.energi === true })),
+    varor: async () => (await allaRader<{ _id: string; el?: boolean; energi?: boolean; vantar?: boolean }>(kol.varor, { falt: ["_id", "el", "energi", "vantar"] })).filter((r) => !r._id.startsWith("_")).map((r) => ({ id: r._id, el: r.el === true, energi: r.energi === true, vantar: r.vantar === true })),
     elTillatet: async () => (await getAppConfig()).danskElTillatet?.toLowerCase() === "ja",
     mappningar: (ids) => getStore().getMappingsByWixProductIds(ids),
     synliga: async (ids) => new Set([...(await searchProductSummaries(ids)).values()].filter((p) => p.visible !== false).map((p) => p.id)),

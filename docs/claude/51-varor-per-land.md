@@ -17,12 +17,19 @@ bolaget är registrerat för sådana varor i landet. Ansluts
 den till vägguttaget får sidan också landets fråga om stickproppen
 (`lib/landvaror/stickpropp.ts`), för en schukopropp får inte jord i ett danskt uttag
 utan adapter.
-Ska en elektriker koppla in varan ställs inte frågan, för då finns ingen stickpropp.
+Ska en elektriker koppla in varan, eller är det en taklampa, ställs inte frågan, för
+då finns ingen stickpropp.
 
 Varor som enligt lag ska visas med energimärke och produktblad (kyl, frys, vinkyl,
 varmvattenberedare, luftvärme och liknande) får `energi: true`. De står stilla i
 `land-pris` med skälet `saknar_energimarke`, också när el är tillåtet. Ta bort fältet
 först när märket och bladet finns på varans sida.
+
+Varor som kanske inte får säljas i landet får `vantar: true` tills beskedet har kommit.
+De står stilla med skälet `vantar_pa_besked`. Det gäller till exempel möbler och
+kabelvindor med inbyggda uttag: ett uttag som säljs i Danmark ska följa den danska
+standarden (DS 60884-2-D1, § 43 i BEK 2516 av 14/12/2021), och det kan bara
+tillverkaren svara på.
 
 Texten har en rad per del. Första raden är `#` och id:t. Sedan:
 

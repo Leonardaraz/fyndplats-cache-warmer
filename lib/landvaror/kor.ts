@@ -26,6 +26,8 @@ export interface Textrad {
   el?: boolean;
   /** Varan ska ha ett energimärke, och säljs först när det finns på sidan. */
   energi?: boolean;
+  /** Varan får inte säljas förrän ett besked har kommit, till exempel från leverantören. */
+  vantar?: boolean;
 }
 
 export interface Byggdrad {
@@ -38,7 +40,7 @@ export interface Byggdrad {
   karakter?: Karakter;
 }
 
-export type Sparrad = Landvara & { textId: string; byggd: string; el?: true; energi?: true; dold?: true; karakter?: Karakter };
+export type Sparrad = Landvara & { textId: string; byggd: string; el?: true; energi?: true; vantar?: true; dold?: true; karakter?: Karakter };
 
 export interface LandvarorDeps {
   /** Landets fråga om stickproppen, för varor med el som ansluts till vägguttaget. */
@@ -136,7 +138,7 @@ export async function korLandvaror(val: { dryRun: boolean; budgetMs: number }, d
         const { rad } = bygg(t.markup ?? "", p, bok, [t.kategori ?? "", t.ordning ?? 0], utan);
         if (t.el && deps.natfraga && tillVagguttag(p.plainDescription ?? "") && !kopplasIn(t.markup ?? "")) rad.text.fragor = [...rad.text.fragor, deps.natfraga];
         const dold = dolda.has(rad._id) ? { dold: true as const, aktiv: false } : {};
-        klara.push({ ...rad, ...(t.el ? { el: true as const } : {}), ...(t.energi ? { energi: true as const } : {}), ...dold, textId: t._id, byggd: new Date(deps.nu()).toISOString() });
+        klara.push({ ...rad, ...(t.el ? { el: true as const } : {}), ...(t.energi ? { energi: true as const } : {}), ...(t.vantar ? { vantar: true as const } : {}), ...dold, textId: t._id, byggd: new Date(deps.nu()).toISOString() });
         svar.byggda++;
       } catch (err) {
         fall(err instanceof Error ? err.message : String(err));

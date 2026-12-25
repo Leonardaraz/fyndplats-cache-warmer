@@ -18,5 +18,5 @@ const LAMNAR = /\b(?:12|24|48)\s?V\b[^.<]{0,40}(?:till|utgång)\s+(?:ren\s+)?2[2
 /** Den svenska texten säger att varan ansluts till vägguttaget. */
 export const tillVagguttag = (svensk: string): boolean => NAT.test(svensk) && !LAMNAR.test(svensk);
 
-/** Texten på landets språk säger att en elektriker ska koppla in varan. Då har den ingen stickpropp. */
-export const kopplasIn = (text: string): boolean => /tilsluttes af en autoriseret elinstallatør|tilslutning skal laves af en autoriseret elinstallatør/i.test(text);
+/** Texten på landets språk säger att varan kopplas in fast: av en elektriker, eller i lamputtaget i taket. Då har den ingen stickpropp. */
+export const kopplasIn = (text: string): boolean => /tilsluttes af en autoriseret elinstallatør|tilslutning skal laves af en autoriseret elinstallatør|sætter lampen op/i.test(text);

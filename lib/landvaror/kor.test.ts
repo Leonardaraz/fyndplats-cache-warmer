@@ -101,6 +101,9 @@ describe("korLandvaror", () => {
     // En vara som en elektriker ska koppla in har ingen stickpropp att fråga om.
     const fast: LandvarorDeps["las"] = async (ids) => (await las(ids)).map((r) => ({ ...r, markup: `${r.markup}\nk Skal tilsluttes af en autoriseret elinstallatør.` }));
     expect(await med("Spänning: 230 V", { las: fast })).toEqual([]);
+    // En taklampa sitter i taket och kopplas till lamputtaget, så den har ingen stickpropp heller.
+    const tak: LandvarorDeps["las"] = async (ids) => (await las(ids)).map((r) => ({ ...r, markup: `${r.markup}\nk Sluk for strømmen, før du sætter lampen op.` }));
+    expect(await med("Spänning: 220–240 V", { las: tak })).toEqual([]);
   });
 
   it("märker varor med el, så att prisjobbet kan stoppa dem", async () => {
@@ -113,6 +116,12 @@ describe("korLandvaror", () => {
     const d = deps({ las: async (ids) => ids.map((id) => ({ _id: id, markup: text(Number(id[2])), kategori: "x", ordning: 1, energi: id.startsWith("n_1") })) });
     await korLandvaror({ dryRun: false, budgetMs: 1000 }, d);
     expect(d.sparade.map((r) => [r._id[0], r.energi])).toEqual(expect.arrayContaining([["1", true], ["2", undefined]]));
+  });
+
+  it("märker varor som väntar på ett besked, så att prisjobbet kan stoppa dem", async () => {
+    const d = deps({ las: async (ids) => ids.map((id) => ({ _id: id, markup: text(Number(id[2])), kategori: "x", ordning: 1, vantar: id.startsWith("n_1") })) });
+    await korLandvaror({ dryRun: false, budgetMs: 1000 }, d);
+    expect(d.sparade.map((r) => [r._id[0], r.vantar])).toEqual(expect.arrayContaining([["1", true], ["2", undefined]]));
   });
 
   it("en vara som fäller stoppar inte de andra", async () => {
