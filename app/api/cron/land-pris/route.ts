@@ -20,6 +20,7 @@ import { korLandspris, type LandsprisDeps } from "@/lib/aosom/landspris";
 import { eurToDkkFromEnv, eurToSekFromEnv } from "@/lib/config";
 import { allaRader, sparaManga } from "@/lib/db/wix-data-klient";
 import { LANDSKOL } from "@/lib/db/wix-kollektioner";
+import type { Fundrad } from "@/lib/landvaror/fund";
 import { getAppConfig } from "@/lib/store/app-config";
 import { getStore } from "@/lib/store/factory";
 import { getPricingRules } from "@/lib/store/pricing-config";
@@ -56,6 +57,7 @@ function deps(kol: (typeof LANDSKOL)[keyof typeof LANDSKOL]): LandsprisDeps {
     regler: () => getPricingRules(),
     multiplikator: async () => (await getAppConfig()).danskMultiplikator,
     forra: async () => new Map((await allaRader<Record<string, unknown>>(kol.priser)).map((r) => [String(r._id), r] as const)),
+    fund: (fran) => allaRader<Fundrad>(kol.fund, { filter: { dag: { $gte: fran } } }),
     spara: (rader) => sparaManga(kol.priser, rader),
     kurser: { eurToSek: eurToSekFromEnv(), eurToLokal: eurToDkkFromEnv() },
   };

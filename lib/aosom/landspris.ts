@@ -45,6 +45,7 @@ import { mappingSupplier } from "../store/supplier";
 import type { Leverantorsrad } from "../sync/leverantorsrad";
 import { SYNKPROFILER } from "../sync/leverantorsrad";
 import { artikelbild, artikelForTask } from "./artiklar";
+import { medFundpriser, type Fundrad } from "../landvaror/fund";
 import { klassaElOchBatteri } from "./el-och-batteri";
 import { arVerkligFrakt, type AosomRow } from "./feed";
 import { UnderlagetOfullstandigt } from "./frakt-per-land";
@@ -273,6 +274,8 @@ export interface LandsprisDeps {
   multiplikator(): Promise<string | undefined>;
   /** Raderna som ligger sparade nu, per id. */
   forra(): Promise<Map<string, Record<string, unknown>>>;
+  /** Landets dagens fynd från och med en dag. Deras lägsta pris hör till prisminnet. */
+  fund?(franDag: string): Promise<Fundrad[]>;
   spara(rader: { id: string; data: Record<string, unknown> }[]): Promise<{ fel: { id: string; fel: string }[] }>;
   kurser: Kurser;
   nu?: () => number;
@@ -311,7 +314,8 @@ export async function korLandspris(land: Saljland, val: { dryRun: boolean }, dep
   const multiplikator = tolkaMultiplikator(await deps.multiplikator());
   const mappningar = await deps.mappningar(varor);
   const har = new Set([...mappningar.values()].map((m) => mappingSupplier(m)));
-  const [flodet, vevor, synliga, salda, regler, forra, elTillatet] = await Promise.all([
+  const idag = new Date(nuMs).toISOString().slice(0, 10);
+  const [flodet, vevor, synliga, salda, regler, forra, elTillatet, fynd] = await Promise.all([
     har.has("aosom") ? deps.hamtaFlodet() : [],
     har.has("vevor") ? deps.lasVevor() : undefined,
     deps.synliga(varor),
@@ -319,7 +323,10 @@ export async function korLandspris(land: Saljland, val: { dryRun: boolean }, dep
     deps.regler(),
     deps.forra(),
     deps.elTillatet(),
+    deps.fund?.(new Date(nuMs - MINNE_DAGAR * 86_400_000).toISOString().slice(0, 10)) ?? [],
   ]);
+  const fyndPerVara = new Map<string, Fundrad[]>();
+  for (const f of fynd) fyndPerVara.set(f.vare, [...(fyndPerVara.get(f.vare) ?? []), f]);
   // ☠️ Samma spärrar som synken: en halv lista är ett transportfel, inte ett tomt lager.
   if (har.has("aosom") && flodet.length < MIN_FEED_RADER) {
     throw new UnderlagetOfullstandigt(`varulistan gav ${flodet.length} rader, minst ${MIN_FEED_RADER} krävs`);
@@ -332,13 +339,14 @@ export async function korLandspris(land: Saljland, val: { dryRun: boolean }, dep
   const u: Landsunderlag = { land, regler, multiplikator, kurser: deps.kurser, nuMs, elTillatet };
   const nya: { id: string; data: Record<string, unknown> }[] = [];
   for (const id of varor) {
-    const fore = forra.get(id);
+    const sparad = forra.get(id);
+    const fore = medFundpriser(sparad, fyndPerVara.get(id), idag);
     const rad = raknaLandspris(id, { mappning: mappningar.get(id), synlig: synliga.has(id), perArtikel, vevor, salda, el: lista.get(id)?.el, energi: lista.get(id)?.energi, fore }, u);
     if (rad.saljbar) svar.saljbara++;
     else if (rad.pris !== null) svar.slut++;
     else svar.stoppade++;
     for (const s of rad.skal) svar.perSkal[s] = (svar.perSkal[s] ?? 0) + 1;
-    if (fore && nyckel(fore) === nyckel(rad)) continue;
+    if (fore && fore === sparad && nyckel(fore) === nyckel(rad)) continue;
     // Null sparas inte i Wix Data: ett tomt pris är ett fält som saknas.
     nya.push({
       id,

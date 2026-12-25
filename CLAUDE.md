@@ -355,4 +355,5 @@ underrubrik.
 - `51-varor-per-land.md`: Varor per land: texter på ett annat språk blir färdiga varor (2026-12-24)
   - Så läggs en vara till
   - Betyget är tillverkarens eget
+  - Dagens fynd: priset räknas ur klockan (2026-12-25)
   - Fem egenskaper som inte ska tas bort

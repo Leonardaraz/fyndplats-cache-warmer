@@ -47,6 +47,23 @@ under tre stjärnor, och det snittet är ett urval. Danska riktlinjer förbjuder
 omdömen efter om de är bra eller dåliga
 (`forbrugerombudsmanden.dk`, retningslinjer om brugeranmeldelser, afsnit 7 och 9).
 
+## Dagens fynd: priset räknas ur klockan (2026-12-25)
+
+`/api/cron/land-fund` (`lib/landvaror/fund.ts`) väljer tio varor klockan 04:04 UTC och skriver
+en rad per vara i `FyndplatsDkFund`: vilken dag, när det börjar och slutar, och hela dagens
+prisstege per variant. Priset sjunker varje timme från sju till sex, som i Sverige, men inget
+pris skrivs om under dagen. Butiken och kassan räknar ut det ur klockan med samma stege.
+
+- ☠️ **Det överstrukna priset är startpriset**, och måste vara det lägsta de trettio dagarna
+  före. Därför krävs ett prisminne (`hist`) som täcker hela perioden, och samma vara väljs
+  aldrig två gånger inom 31 dagar.
+- ☠️ **Tiden före öppningen räknas inte.** Första fyndet kommer trettioen dagar efter
+  `aabnet` i `FyndplatsDkInstallningar`. Fram till dess läser jobbet bara den raden.
+- ☠️ **När dagen är slut går dagens lägsta pris in i prisminnet** (`medFundpriser`, körs av
+  `land-pris`). Utan det hade butiken veckan efter kunnat stryka över ett för högt pris.
+- Golvet är `golv` på prisraden, eller femton procent under startpriset om det är högre.
+- Butiken skriver `solgt` och `solgtTrin` på raden när någon har köpt.
+
 ## Fem egenskaper som inte ska tas bort
 
 1. ☠️ **En tabellrad med ett ord som saknas i ordlistan utelämnas.** Hellre en kortare

@@ -70,7 +70,7 @@ export const PRIS_KOL = {
  * `priser` skriver motorn: en rad per vara, med varans Wix-id som id.
  */
 export const LANDSKOL = {
-  DK: { varor: "FyndplatsDkVaror", priser: "FyndplatsDkPriser", texter: "FyndplatsDkTexter" },
+  DK: { varor: "FyndplatsDkVaror", priser: "FyndplatsDkPriser", texter: "FyndplatsDkTexter", fund: "FyndplatsDkFund", installningar: "FyndplatsDkInstallningar" },
 } as const;
 
 export const KOLLEKTIONER: KollektionSpec[] = [
@@ -146,4 +146,6 @@ export const KOLLEKTIONER: KollektionSpec[] = [
   { id: LANDSKOL.DK.varor, index: [] },
   { id: LANDSKOL.DK.priser, index: [] },
   { id: LANDSKOL.DK.texter, index: [] },
+  { id: LANDSKOL.DK.fund, index: [{ namn: "dag", falt: [desc("dag")] }] },
+  { id: LANDSKOL.DK.installningar, index: [] },
 ];

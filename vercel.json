@@ -58,6 +58,10 @@
       "schedule": "35 */3 * * *"
     },
     {
+      "path": "/api/cron/land-fund?dryRun=false",
+      "schedule": "4,38 4 * * *"
+    },
+    {
       "path": "/api/cron/aosom-import?dryRun=false&limit=60&skipFreightHeavy=1",
       "schedule": "40 4 * * *"
     },

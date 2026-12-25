@@ -307,6 +307,28 @@ describe("korLandspris", () => {
 });
 
 describe("golvet och prisminnet", () => {
+  it("☠️ dagens fynd går in i prisminnet när dagen är slut, också när priset står still", async () => {
+    const sparat: { id: string; data: Record<string, unknown> }[] = [];
+    const idag = new Date(NU).toISOString().slice(0, 10);
+    const igar = new Date(NU - 86_400_000).toISOString().slice(0, 10);
+    const fyllnad = Array.from({ length: MIN_FEED_RADER }, (_, i) => rad(`FYLL-${i}`));
+    const kor = async (forra: Map<string, Record<string, unknown>>, fund?: LandsprisDeps["fund"]) => {
+      sparat.length = 0;
+      return korLandspris("DK", { dryRun: false }, {
+        hamtaFlodet: async () => [...fyllnad, rad("TEST-1")], varor: async () => [{ id: "p1" }], lasVevor: async () => new Map(), elTillatet: async () => false,
+        mappningar: async () => new Map([["p1", enkel()]]), synliga: async (ids) => new Set(ids), salda: async () => [], regler: async () => REGLER, multiplikator: async () => "1,5",
+        forra: async () => forra, spara: async (r) => (sparat.push(...r), { fel: [] }), kurser: KURSER, nu: () => NU, ...(fund ? { fund } : {}),
+      });
+    };
+    await kor(new Map());
+    const { pris } = sparat[0].data as { pris: number };
+    const forra = new Map([["p1", { ...sparat[0].data, varianter: [{ ...(sparat[0].data.varianter as object[])[0], hist: [["2020-01-01", pris]] }] }]]);
+    expect(await kor(forra)).toMatchObject({ andrade: 0 });
+    const fyndet = { _id: "x", vare: "p1", dag: igar, plads: 1, fra: "", til: "", varianter: [{ variant: null, stige: [pris, pris - 100] }] };
+    expect(await kor(forra, async () => [fyndet])).toMatchObject({ andrade: 1 });
+    expect((sparat[0].data.varianter as { hist: unknown }[])[0].hist).toEqual([["2020-01-01", pris], [igar, pris - 100], [idag, pris]]);
+  });
+
   it("golvet är landad kostnad gånger 1,10, uppåt till hela kronor", () => {
     // (100 + 10) × 7,5 × 1,25 = 1 031,25, gånger 1,10 = 1 134,375.
     expect(rakna(enkel(), flode(rad("TEST-1"))).varianter[0].golv).toBe(1135);
