@@ -1,0 +1,3 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+f1f46bd8 180 måttbilden: U-formens bredd 180 cm
+f1f46bd8 60 måttbilden: U-formens djup 60 cm
