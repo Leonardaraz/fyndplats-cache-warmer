@@ -1,7 +1,7 @@
 {
  "7ae9b911": {
   "oversatt": {
-   "gen-ujt3c8": "Jag har precis fått den, allt är perfekt och den verkar rejäl. Pressen var väldigt väl förpackad och leveransen var mycket snabb. Jag ska testa den de närmaste dagarna för att göra olivolja...",
+   "gen-ujt3c8": "Jag har precis fått den, allt är perfekt och den verkar rejäl. Pressen var väldigt väl förpackad och leveransen var mycket snabb. Jag ska testa den de närmaste dagarna för att göra olivolja.",
    "gen-171jici": "Allt bra. Den kom lite dammig. Jag ska använda den till att göra kokosolja, för hemmabruk. Också till att göra mandelmjölk"
   },
   "dolj": {}
@@ -30,10 +30,15 @@
  },
  "894fcba5": {
   "oversatt": {},
-  "dolj": {"gen-ooxkpo": "varumärkesnamn och säljtext"}
+  "dolj": {
+   "gen-ooxkpo": "varumärkesnamn och säljtext"
+  }
  },
  "f2bb787a": {
   "oversatt": {},
-  "dolj": {"gen-10l37eh": "gäller en annan storlek", "gen-3l0kvp": "varumärke och länk i texten"}
+  "dolj": {
+   "gen-10l37eh": "gäller en annan storlek",
+   "gen-3l0kvp": "varumärke och länk i texten"
+  }
  }
 }
