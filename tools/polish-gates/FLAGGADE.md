@@ -7191,3 +7191,4 @@ beslut — se den samlade frågan om detta.
 | `c39369cb` | Kyl eller vinkyl. Säljs den på nätet ska energiklass och energietikett visas (förordning (EU) 2019/2016). Utkastet är dolt tills etiketten och produktbladet finns. |
 | `1c5e8fda` | Kyl eller vinkyl. Säljs den på nätet ska energiklass och energietikett visas (förordning (EU) 2019/2016). Utkastet är dolt tills etiketten och produktbladet finns. |
 | `846ce43c` | Publiceras med fyra bilder. Feeden har tio bilder och de övriga sex bär inbränd tysk rubrik eller dubblerar dem; ett utsnitt skulle skära i stolen. |
+| `a0010907` | Automatisk bollkastare för hund. Leveransinnehållet listar en amerikansk nätadapter (US-Netzadapter). Utkastet är dolt tills en EU-adapter är bekräftad. |
