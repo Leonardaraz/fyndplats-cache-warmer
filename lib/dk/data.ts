@@ -1,14 +1,18 @@
 // Läser den danska butikens rader ur Wix. Bara på servern.
 //
-// Sidorna läser en sparad kopia (`hamtaKatalog`), högst en kvart gammal. Korgen och
+// Sidorna läser serverns kopia (`hamtaKatalog`), högst fem minuter gammal. Korgen och
 // kassan läser varan, priset och lagret på nytt varje gång (`farskRakning`), så en vara
 // som sålt slut eller fått nytt pris upptäcks före betalningen.
+//
+// ☠️ INGEN SPARAD LÄSNING MED MÄRKEN ELLER KORT TID HÄR (se spejl.ts): den hade gällt för
+// varje sida som läser den. Bevakas av spejl.test.ts.
 //
 // DK_DATA: en sökväg till en JSON-fil med samma rader, för att köra butiken lokalt
 // utan nycklar. Gäller aldrig hos Vercel.
 
 import { readFile } from "node:fs/promises";
-import { revalidatePath, revalidateTag, unstable_cache } from "next/cache";
+import { revalidatePath } from "next/cache";
+import { kortLivslangd } from "../kort-livslangd";
 import { allaRader, fraga, hamta, type Rad } from "../wix-lager";
 import { tillIndlaeg, type Indlaeg } from "./blog";
 import { tillOmtaler, type Omtale } from "./omtaler";
@@ -18,19 +22,20 @@ import { tolkaInstallningar, type Installningar } from "./lage";
 import { tillKategori, tillPris, tillVara } from "./rader";
 import { K_DK } from "./samlingar";
 import { byggSokindex, type Sokindex } from "./sok";
+import { spejl, type Spegelbild } from "./spejl";
+import { utanSpar } from "./utan-spar";
 
 /** Det listorna, sökningen och menyn behöver. Hela raden läses bara för varans egen sida,
  *  korgen och flödena. */
 const LISTFALT = ["_id", "namn", "adress", "svenskAdress", "aktiv", "kategori", "ordning", "titel", "beskrivning", "val", "varianter", "kortbilder", "paket", "farver", "mat", "karakter"];
-/** Raderna läses och sparas i sexton delar, efter första tecknet i id:t. Nexts gräns för ett
- *  sparat svar är 2 MB, och en ändrad vara ska inte göra hela listan gammal. */
-const DELAR = [..."0123456789abcdef"];
-const SEKUNDER = 600;
-/** Listorna läses om mer sällan än varans egen sida: raderna byggs om i motorn en gång i
- *  timmen, och korgen och kassan läser ändå priset och lagret på nytt. */
-const SEKUNDER_VAROR = 3600;
-const SEKUNDER_PRISER = 1200;
-const MINNE_MS = 300_000;
+const PRISFALT = ["_id", "varianter", "pris", "saljbar", "skal"];
+const BLOGFALT = ["_id", "titel", "overskrift", "beskrivelse", "dato", "billede"];
+/** Så gammal får serverns kopia vara. Jobbet som förnyar sidorna ser varje ändring två gånger
+ *  med en kvart emellan, så en sida som byggs på en för gammal kopia rättas nästa gång. */
+const LISTOR_MS = 300_000;
+/** Läget och dagens fynd ska märkas snabbare. */
+const SNART_MS = 60_000;
+const ugeSiden = () => new Date(Date.now() - 7 * 86_400_000).toISOString().slice(0, 10);
 
 interface Fil {
   varor?: Rad[];
@@ -44,23 +49,48 @@ interface Fil {
 const lokalFil = process.env.VERCEL ? undefined : process.env.DK_DATA;
 const lasFil = async (): Promise<Fil> => JSON.parse(await readFile(lokalFil!, "utf8")) as Fil;
 
-const sparad = <T,>(namn: string, las: () => Promise<T>, sekunder = SEKUNDER) => unstable_cache(las, ["dk", namn], { revalidate: sekunder, tags: ["dk", `dk-${namn}`] });
-const iDelar = (namn: string, samling: string, falt: string[], sekunder: number) => {
-  const delar = DELAR.map((d) => sparad(`${namn}-${d}`, () => allaRader(samling, { filter: { _id: { $startsWith: d } }, falt }), sekunder));
-  return async () => (await Promise.all(delar.map((las) => las()))).flat();
-};
-const lasVaror = iDelar("varor", K_DK.varor, LISTFALT, SEKUNDER_VAROR);
-const lasPriser = iDelar("priser", K_DK.priser, ["_id", "varianter", "pris", "saljbar", "skal"], SEKUNDER_PRISER);
-const lasKategorier = sparad("kategorier", () => allaRader(K_DK.kategorier));
-const lasInstallningar = sparad("installningar", () => hamta(K_DK.installningar, "default"), 60);
+const alle = (samling: string, q: Parameters<typeof allaRader>[1] = {}) => utanSpar(() => allaRader(samling, q));
+/** Stora samlingar läses i sexton delar samtidigt, efter första tecknet i id:t. */
+const iDelar = (samling: string, falt: string[]) => utanSpar(async () => (await Promise.all([..."0123456789abcdef"].map((d) => allaRader(samling, { filter: { _id: { $startsWith: d } }, falt })))).flat());
+const siden = (samling: string, falt?: string[]) => (ms: number) => alle(samling, { filter: { _updatedDate: { $gte: { $date: new Date(ms).toISOString() } } }, ...(falt ? { falt } : {}) });
+
+const nySpejle = () => ({
+  varor: spejl({ alle: () => iDelar(K_DK.varor, LISTFALT), siden: siden(K_DK.varor, LISTFALT) }, { friskMs: LISTOR_MS }),
+  priser: spejl({ alle: () => iDelar(K_DK.priser, PRISFALT), siden: siden(K_DK.priser, PRISFALT) }, { friskMs: LISTOR_MS }),
+  kategorier: spejl({ alle: () => alle(K_DK.kategorier), siden: siden(K_DK.kategorier) }, { friskMs: LISTOR_MS }),
+  blog: spejl({ alle: () => alle(K_DK.blog, { falt: BLOGFALT }), siden: siden(K_DK.blog, BLOGFALT) }, { friskMs: LISTOR_MS }),
+  fund: spejl({ alle: () => alle(K_DK.fund, { filter: { dag: { $gte: ugeSiden() } } }), siden: siden(K_DK.fund) }, { friskMs: SNART_MS }),
+  installningar: spejl({ alle: () => alle(K_DK.installningar), siden: siden(K_DK.installningar) }, { friskMs: SNART_MS }),
+});
+type Spejle = ReturnType<typeof nySpejle>;
+/** Ett minne per instans. Next lägger modulen i flera buntar, och utan det här hade varje bunt läst för sig. */
+const minne = (globalThis as { __dkMinne?: { spejle: Spejle; byggd?: { nyckel: string; butik: Butik } } }).__dkMinne ??= { spejle: nySpejle() };
+
+async function ur(namn: keyof Spejle, frisk = false): Promise<Spegelbild> {
+  if (lokalFil) {
+    const f = await lasFil();
+    const rader = namn === "installningar" ? [{ _id: "default", ...f.installningar }] : (f[namn] ?? []);
+    return { rader: new Map(rader.map((r) => [String(r._id), r] as const)), version: 0, gammel: false };
+  }
+  const bild = await minne.spejle[namn](frisk);
+  // Wix svarade inte, och raderna är från läsningen före: sidan får inte ligga ett dygn.
+  if (bild.gammel) await kortLivslangd();
+  return bild;
+}
+const raderna = async (namn: keyof Spejle, frisk = false) => [...(await ur(namn, frisk)).rader.values()];
 
 export type Butik = Katalog & { index: Sokindex };
 
-async function lasButiken(): Promise<Butik> {
-  const { aabnet } = await hamtaInstallningar();
-  const [varor, priser, kategorier] = lokalFil
-    ? await lasFil().then((f) => [f.varor ?? [], f.priser ?? [], f.kategorier ?? []] as const)
-    : await Promise.all([lasVaror(), lasPriser(), lasKategorier()]);
+/** Varorna, priserna och kategorierna, som de såg ut för högst fem minuter sedan. */
+export async function hamtaKatalog(frisk = false): Promise<Butik> {
+  const [{ aabnet }, varor, priser, kategorier] = await Promise.all([hamtaInstallningar(), ur("varor", frisk), ur("priser", frisk), ur("kategorier", frisk)]);
+  // Det tidigare priset beror på dagen, så dagen är en del av nyckeln.
+  const nyckel = [varor.version, priser.version, kategorier.version, aabnet, new Date().toISOString().slice(0, 10)].join();
+  if (lokalFil || minne.byggd?.nyckel !== nyckel) minne.byggd = { nyckel, butik: byggButik([varor, priser, kategorier].map((x) => [...x.rader.values()]), aabnet) };
+  return minne.byggd!.butik;
+}
+
+function byggButik([varor, priser, kategorier]: Rad[][], aabnet: string | null): Butik {
   const katalog = byggKatalog(
     varor.flatMap((r) => tillVara(r) ?? []),
     new Map(priser.map((r) => [String(r._id), medFoerpris(tillPris(r), Date.now(), aabnet)] as const)),
@@ -76,25 +106,11 @@ async function lasButiken(): Promise<Butik> {
   return { ...katalog, index };
 }
 
-let minne: { tid: number; butik: Promise<Butik> } | null = null;
-
-export function hamtaKatalog(): Promise<Butik> {
-  if (!minne || Date.now() - minne.tid > MINNE_MS) {
-    const butik = lasButiken();
-    minne = { tid: Date.now(), butik };
-    // Ett fel sparas inte: nästa besök läser om.
-    butik.catch(() => {
-      if (minne?.butik === butik) minne = null;
-    });
-  }
-  return minne.butik;
-}
-
 /** Hela raden, med alla bilder och texten, för varans egen sida. */
 export async function hamtaVara(id: string): Promise<Vararad | null> {
   const rad = lokalFil
     ? (await lasFil()).varor?.find((r) => r._id === id)
-    : await unstable_cache(() => hamta(K_DK.varor, id), ["dk", "vara", id], { revalidate: SEKUNDER, tags: ["dk", `dk-vara-${id}`] })();
+    : await utanSpar(() => hamta(K_DK.varor, id));
   return tillVara(rad);
 }
 
@@ -104,42 +120,40 @@ export async function hamtaHelaVaror(): Promise<Map<string, Vararad>> {
   return new Map(rader.flatMap((r) => tillVara(r) ?? []).map((v) => [v._id, v] as const));
 }
 
-const lasBlog = sparad("blog", () => allaRader(K_DK.blog, { falt: ["_id", "titel", "overskrift", "beskrivelse", "dato", "billede"] }));
 /** Indlæggene, nyeste først, uden brødteksten. Et indlæg med en dato længere fremme venter. */
 export async function hamtaBlog(): Promise<Indlaeg[]> {
-  const rader = lokalFil ? ((await lasFil()).blog ?? []) : await lasBlog();
+  const rader = await raderna("blog");
   const idag = new Date().toISOString().slice(0, 10);
   return rader.flatMap((r) => tillIndlaeg(r) ?? []).filter((p) => p.dato <= idag).sort((a, b) => (a.dato < b.dato ? 1 : a.dato > b.dato ? -1 : a.slug.localeCompare(b.slug)));
 }
 export async function hamtaIndlaeg(slug: string): Promise<Indlaeg | null> {
   if (!(await hamtaBlog()).some((p) => p.slug === slug)) return null;
-  return tillIndlaeg(lokalFil ? (await lasFil()).blog?.find((r) => r._id === slug) : await unstable_cache(() => hamta(K_DK.blog, slug), ["dk", "blog", slug], { revalidate: SEKUNDER, tags: ["dk", "dk-blog"] })());
+  return tillIndlaeg(lokalFil ? (await lasFil()).blog?.find((r) => r._id === slug) : await utanSpar(() => hamta(K_DK.blog, slug)));
 }
 
-/** Ugens fund, også dem der er solgt eller slut. */
-const lasFund = sparad("fund", () => allaRader(K_DK.fund, { filter: { dag: { $gte: new Date(Date.now() - 7 * 86_400_000).toISOString().slice(0, 10) } } }), 300);
-export async function hamtaFund(): Promise<Fund[]> {
-  const rader = lokalFil ? ((await lasFil()).fund ?? []) : await lasFund();
-  return rader.flatMap((r) => tillFund(r) ?? []).sort((a, b) => (a.dag < b.dag ? 1 : a.dag > b.dag ? -1 : a.plads - b.plads));
+/** Ugens fund, også dem der er solgt eller slut. `frisk`: siden viser et fund, og det kan være solgt for et sekund siden. */
+export async function hamtaFund(frisk = false): Promise<Fund[]> {
+  const uge = ugeSiden();
+  return (await raderna("fund", frisk)).flatMap((r) => tillFund(r) ?? []).filter((f) => f.dag >= uge).sort((a, b) => (a.dag < b.dag ? 1 : a.dag > b.dag ? -1 : a.plads - b.plads));
 }
 /** Fundene, som de er lige nu. `nogen` er falsk, indtil det første fund har været der. */
 export async function hamtaDagensFund(): Promise<ReturnType<typeof dagensFund> & { nogen: boolean }> {
-  const [butik, fund] = await Promise.all([hamtaKatalog(), hamtaFund()]);
+  const [butik, fund] = await Promise.all([hamtaKatalog(), hamtaFund(true)]);
   return { ...dagensFund(butik, fund, Date.now()), nogen: fund.length > 0 };
 }
-/** Et fund er solgt eller har skiftet pris: siderne, der viser det, bygges om. */
+/** Et fund er solgt: siderne, der viser det, bygges om. */
 export function fornyFund(adresser: string[]): void {
-  revalidateTag("dk-fund", { expire: 0 });
   for (const s of ["/dagens-fund", "/", ...adresser.map((a) => `/produkt/${a}`)]) revalidatePath(s);
 }
 
 const omtaleraden = async (id: string): Promise<Rad | null | undefined> =>
-  lokalFil ? (await lasFil()).omtaler?.find((r) => r._id === id) : unstable_cache(() => hamta(K_DK.omtaler, id), ["dk", "omtaler", id], { revalidate: 86_400, tags: ["dk", "dk-omtaler"] })();
+  lokalFil ? (await lasFil()).omtaler?.find((r) => r._id === id) : utanSpar(() => hamta(K_DK.omtaler, id));
 
 export const hamtaOmtaler = async (id: string): Promise<Omtale[]> => tillOmtaler(await omtaleraden(id));
 
 export async function hamtaInstallningar(): Promise<Installningar> {
-  return lokalFil ? tolkaInstallningar((await lasFil()).installningar, true) : tolkaInstallningar(await lasInstallningar());
+  // Lokalt finns ingen postadress än. Hos Vercel avgör den om butiken får vara öppen.
+  return tolkaInstallningar((await ur("installningar")).rader.get("default"), lokalFil ? true : undefined);
 }
 
 /**

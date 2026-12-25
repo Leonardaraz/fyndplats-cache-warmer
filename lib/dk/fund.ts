@@ -105,14 +105,14 @@ export function dagensFund(k: Pick<Katalog, "varor" | "priser">, alle: readonly 
   return { aktive, solgte: solgte.slice(0, SOLGTE) };
 }
 
-/** Jobbet, der bygger sider om, kører hvert kvarter. */
-const KVARTER = 15 * 60_000;
-/** Varerne, hvis pris er skiftet siden sidste kvarter: ved start, ved hvert fald og ved dagens slutning. */
+/** Jobbet, der bygger sider om, kører hvert kvarter. To kørsler til ser det samme skift: så gør det intet, at en udebliver. */
+const TILBAGE = 35 * 60_000;
+/** Varerne, hvis pris lige er skiftet: ved start, ved hvert fald og ved dagens slutning. */
 export function skiftede(alle: readonly Fund[], nuMs: number): string[] {
   return alle.filter((f) => {
     const siden = nuMs - f.fra;
-    if (siden < 0 || nuMs >= f.til + KVARTER) return false;
-    return siden % TRIN_MS < KVARTER && (nuMs >= f.til || !f.solgt);
+    if (siden < 0 || nuMs >= f.til + TILBAGE) return false;
+    return siden % TRIN_MS < TILBAGE && (nuMs >= f.til || !f.solgt);
   }).map((f) => f.vare);
 }
 

@@ -4,6 +4,7 @@
 // ändrade rader och bygger om just de sidorna, så att priset på sidan stämmer.
 
 import type { Katalog } from "./katalog.ts";
+import { graenser, stiAf } from "./prissider.ts";
 
 export interface Aendret {
   /** Varor med ändrat pris, lager eller text. */
@@ -11,27 +12,39 @@ export interface Aendret {
   kategorier: string[];
   /** Läget eller leveranstiden är ändrad: varje sida visar den. */
   alt: boolean;
+  /** Varor bland dagens fynd vars pris fallit, eller som sålts. Bara deras egna sidor visar det. */
+  fund?: string[];
+  /** Adresserna på ändrade varurader, också dem katalogen inte har än. */
+  adresser?: string[];
 }
 /** Fler än så: allt byggs om. En vanlig dag ändras några hundra varor. */
 const FOR_MANGE = 2000;
 
-export function stierAtForny(k: Pick<Katalog, "varor" | "kategorier">, a: Aendret): string[] | "alt" {
+export function stierAtForny(k: Pick<Katalog, "varor" | "kategorier"> & Partial<Pick<Katalog, "listor">>, a: Aendret): string[] | "alt" {
   if (a.alt || a.varer.length > FOR_MANGE) return "alt";
-  const ud = new Set<string>();
+  const ud = new Set<string>((a.adresser ?? []).map((x) => `/produkt/${x}`));
+  const temaer = [...k.kategorier.values()].filter((x) => x.samler);
   const kategori = (id: string) => {
+    if (ud.has(`/kategori/${id}`)) return;
     ud.add(`/kategori/${id}`);
+    for (const g of graenser(k.listor?.get(id) ?? [])) ud.add(`/kategori/${id}/${stiAf(g)}`);
     const avd = k.kategorier.get(id)?.avdelning;
-    if (avd) ud.add(`/kategori/${avd}`);
+    if (avd) kategori(avd);
+    for (const t of temaer) if (t.samler!.includes(id)) kategori(t._id);
   };
-  const varer = new Set(a.varer);
+  const varer = new Set(a.varer.filter((id) => k.varor.has(id)));
   for (const id of varer) {
-    const v = k.varor.get(id);
-    if (!v) continue;
-    ud.add("/");
+    const v = k.varor.get(id)!;
     ud.add(`/produkt/${v.adress}`);
     if (v.kategori) kategori(v.kategori);
   }
-  if (varer.size) for (const x of k.kategorier.values()) if (x.varor.some((id) => varer.has(id))) kategori(x._id);
+  if (varer.size) {
+    ud.add("/").add("/tilbud");
+    for (const x of k.kategorier.values()) if (x.varor.some((id) => varer.has(id))) kategori(x._id);
+  }
   a.kategorier.forEach(kategori);
+  if (a.kategorier.length) ud.add("/");
+  const fund = (a.fund ?? []).flatMap((id) => k.varor.get(id)?.adress ?? []);
+  if (a.fund?.length) for (const s of ["/", "/dagens-fund", ...fund.map((x) => `/produkt/${x}`)]) ud.add(s);
   return [...ud].sort();
 }

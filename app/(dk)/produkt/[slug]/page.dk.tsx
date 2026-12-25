@@ -5,13 +5,14 @@ import { Omtaler } from "../../../../components/dk/omtaler";
 import { Varekort } from "../../../../components/dk/varekort";
 import { Varevisning } from "../../../../components/dk/varevisning";
 import { hamtaFund, hamtaInstallningar, hamtaKatalog, hamtaOmtaler, hamtaVara } from "../../../../lib/dk/data";
-import { medFund, trinNu } from "../../../../lib/dk/fund";
+import { medFund, trinNu, type Fund } from "../../../../lib/dk/fund";
 import { variantPris } from "../../../../lib/dk/katalog";
 import { tillatelser } from "../../../../lib/dk/lage";
 import { returOpsummering } from "../../../../lib/dk/retur";
 import { returfragtFor } from "../../../../lib/dk/returfragt";
 import { sideMeta, sporgsmaalSchema, vareSchema } from "../../../../lib/dk/seo";
 import { BRUGSANVISNING, hamtaProducent } from "../../../../lib/dk/sikkerhed";
+import { kortLivslangd } from "../../../../lib/kort-livslangd";
 
 export const revalidate = 86400;
 export const generateStaticParams = () => [];
@@ -26,7 +27,12 @@ async function hent(slug: string) {
   if (!vare?.aktiv) return null;
   const nu = Date.now();
   const normal = butik.priser.get(vare._id);
-  const pris = normal && medFund(normal, alleFund.find((f) => f.vare === vare._id && trinNu(f, nu) !== null), nu);
+  const fundet = (alle: Fund[]) => alle.find((f) => f.vare === vare._id && trinNu(f, nu) !== null);
+  // Et fund kan være solgt for et øjeblik siden, og prisen falder hver time: læs det på ny,
+  // og lad siden gælde i fem minutter, hvis jobbet, der bygger den om, skulle udeblive.
+  const fund = fundet(alleFund) && fundet(await hamtaFund(true));
+  const pris = normal && medFund(normal, fund, nu);
+  if (pris?.fund) await kortLivslangd();
   return { butik, inst, vare, pris, kort: butik.kort.get(vare._id) };
 }
 

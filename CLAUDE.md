@@ -10549,9 +10549,9 @@ det svenska bygget. Allt nytt är alltså stängt tills någon lägger dit en fi
    ingen sida behöver gå genom den. Stripes webhook och jobben släpps alltid förbi.
 9. **hreflang** (`lib/dk/hreflang.ts`, `hreflang-karta.ts`): varusidorna och
    startsidan länkar till samma sida i den andra butiken, åt båda hållen och bara i
-   läget `oppen`. Den svenska läsningen är ett dygn gammal som mest. Med kortare tid
-   hade varje svensk varusida byggts om oftare. På startsidan ritas länken i sidan
-   och inte med `generateMetadata`, som flyttade hela sidhuvudet.
+   läget `oppen`. Den svenska varusidan läser bara varans egna två rader, aldrig hela
+   listan (punkt 15). På startsidan ritas länken i sidan och inte med
+   `generateMetadata`, som flyttade hela sidhuvudet.
 10. **Min konto** (`/konto`, `lib/dk/konto.ts`) är inloggning med en kod eller en länk i
     ett mejl, med samma koder, spärrar och kaka som i Sverige (`lib/medlem/`). Svaret är
     detsamma om adressen är känd eller inte, och länken loggar inte in förrän kunden
@@ -10574,12 +10574,24 @@ det svenska bygget. Allt nytt är alltså stängt tills någon lägger dit en fi
     annan vara) utelämnas. Sidan säger att det är så.
 14. **Tilbud** (`/tilbud`) länkas och visas för Google först när minst fem varor har ett
     tidigare pris enligt punkt 12.
+15. ☠️ **Ingen sparad läsning med märken, eller med kortare tid än ett dygn**
+    (`lib/dk/spejl.ts`, bevakas av `spejl.test.ts`). Varje sida läser katalogen, och Next för
+    över läsningens tid och märken till sidan. Med 60 sekunder på inställningen blev varje
+    sida en minut gammal, och ETT ändrat pris byggde om alla sidor, också villkoren (uppmätt
+    i ett riktigt bygge 2026-12-25). Nu ligger raderna i instansens minne: allt läses en
+    gång, sedan bara det som ändrats. Sidorna ligger ett dygn, och `dk-friske` bygger om just
+    de sidor som visar en ändrad rad (`lib/dk/friske.ts`). `--experimental-build-mode compile`
+    visar inte felet: mät `cache-control` och `x-nextjs-cache` i ett helt bygge.
+16. ☠️ **Dagens fund** (`lib/dk/fund.ts`): motorn väljer varorna och skriver dagens hela
+    prisstege i en rad per vara. Priset räknas ur klockan, lika för sidan, korgen och kassan,
+    och kassan håller det en halvtimme längre än sidan. Priserna längre fram når aldrig
+    webbläsaren. Det överstrukna priset är startpriset, som ska ha varit det lägsta i 30 dagar.
 
 Språket vaktas av `lib/dk/sprog.test.ts`: varje text i koden som en kund kan se
 läses, och en svensk bokstav eller ett vanligt svenskt ord fäller provet. Loggar,
 kommentarer och larmen till oss är svenska.
 
-Jobben är två, `dk-kasse` och `dk-friske`, i `app/(dk)/api/cron/`. De står i samma
+Jobben är tre, `dk-kasse`, `dk-friske` och `dk-besked`, i `app/(dk)/api/cron/`. De står i samma
 `vercel.json` som de svenska och svarar 404 i det svenska projektet.
 
 Kör den lokalt: `NEXT_PUBLIC_LAND=DK DK_DATA=<json-fil> npx next build

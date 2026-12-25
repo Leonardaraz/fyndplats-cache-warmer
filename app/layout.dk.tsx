@@ -37,6 +37,9 @@ const rubrik = localFont({
   fallback: ["'Newsreader Reserv'", "'Newsreader Reserv N'"],
 });
 
+/** Menyn finns på varje sida. Utan det här låg villkoren och de andra fasta sidorna kvar i ett år. */
+export const revalidate = 86400;
+
 const BESKRIVELSE = "Køb møbler, havemøbler, drivhuse og udstyr til hjemmet. Priser i danske kroner med moms og gratis levering.";
 
 export async function generateMetadata(): Promise<Metadata> {

@@ -94,8 +94,11 @@ test("siderne bygges om, lige efter prisen er faldet, og når dagen er slut", ()
   const min = 60_000;
   assert.deepEqual(skiftede(alle, FRA + 2 * min), ["a"]);
   assert.deepEqual(skiftede(alle, FRA + 3 * T + 2 * min), ["a"]);
-  assert.deepEqual(skiftede(alle, FRA + 3 * T + 17 * min), []);
+  // Jobbet går var femtonde minut. Två körningar till ser samma skifte, så en som uteblir gör inget.
+  assert.deepEqual(skiftede(alle, FRA + 3 * T + 32 * min), ["a"]);
+  assert.deepEqual(skiftede(alle, FRA + 3 * T + 47 * min), []);
   assert.deepEqual(skiftede(alle, FRA + 12 * T + 2 * min), ["a", "b"]);
+  assert.deepEqual(skiftede(alle, FRA + 12 * T + 32 * min), ["a", "b"]);
   assert.deepEqual(skiftede(alle, FRA + 13 * T + 2 * min), []);
   assert.deepEqual(skiftede(alle, FRA - 5 * min), []);
 });

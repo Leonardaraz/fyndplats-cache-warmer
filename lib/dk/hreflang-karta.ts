@@ -9,17 +9,15 @@ import type { Lage } from "./lage.ts";
 
 type Rad = Record<string, unknown>;
 
-/** Svensk väg → dansk väg, eller null när inga länkar ska finnas. */
-export function danskaSidor(lage: Lage, varor: Rad[], priser: Rad[]): Record<string, string> | null {
-  if (lage !== "oppen") return null;
-  const medPris = new Set(priser.filter((p) => typeof p.pris === "number" && p.pris > 0).map((p) => p._id));
-  const par = varor
-    .filter((v) => v.aktiv === true && v.svenskAdress && v.adress && medPris.has(v._id))
-    .map((v) => [`/produkt/${v.svenskAdress}`, `/produkt/${v.adress}`]);
-  return { "/": "/", ...Object.fromEntries(par) };
-}
-
 export const sprak = (svensk: string, dansk: string): Record<string, string> => ({
   [LANDER.SE.locale]: `${LANDER.SE.adress}${svensk}`,
   [LANDER.DK.locale]: `${LANDER.DK.adress}${dansk}`,
 });
+
+/** Länkarna för en svensk sida, eller undefined när den inte har en dansk sida som pekar tillbaka. */
+export function sprakPar(lage: Lage, vag: string, vara?: Rad, pris?: Rad): Record<string, string> | undefined {
+  if (lage !== "oppen") return undefined;
+  if (vag === "/") return sprak("/", "/");
+  const finns = vara?.aktiv === true && vara.adress && vag === `/produkt/${vara.svenskAdress}` && typeof pris?.pris === "number" && pris.pris > 0;
+  return finns ? sprak(vag, `/produkt/${vara.adress}`) : undefined;
+}

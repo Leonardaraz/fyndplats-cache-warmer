@@ -9,7 +9,8 @@ import { MINST_FOR_GOOGLE } from "../../../lib/dk/katalog";
 import { kr } from "../../../lib/dk/pris";
 import { sideMeta } from "../../../lib/dk/seo";
 
-export const revalidate = 60;
+/** Jobbet bygger siden om efter hvert fald. Fem minutter er nettet, hvis det udebliver. */
+export const revalidate = 300;
 
 export async function generateMetadata(): Promise<Metadata> {
   const [fund, inst] = await Promise.all([hamtaFund(), hamtaInstallningar()]);
@@ -29,7 +30,7 @@ export default async function DagensFund() {
           <p className="dk-led">Hver dag kl. 7 starter nye fund til deres almindelige pris. Så falder prisen en gang i timen frem til kl. 19. Venter du, bliver det billigere. Venter du for længe, når en anden først.</p>
         </div>
       </section>
-      <section className="sec kat-lista">
+      <section className="sec dk-fundliste">
         <div className="container">
           {aktive.length > 0 ? (
             <div className="prodgrid listgrid">
@@ -69,8 +70,8 @@ export default async function DagensFund() {
                 <li key={kort.id}>
                   <Link href={`/produkt/${kort.adress}`} prefetch={false}>
                     {kort.namn}
-                  </Link>{" "}
-                  Solgt for {kr(pris)}
+                  </Link>
+                  , solgt for {kr(pris)}
                 </li>
               ))}
             </ul>

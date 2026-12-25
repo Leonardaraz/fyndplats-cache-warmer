@@ -166,6 +166,7 @@ body:has([data-kassa-sida])>:is(.promo,header,footer){display:none}
 @media(max-width:700px){
   .shopcount-tal::after{content:" stk."}
 }
+.dk-fundliste{padding:24px 0 8px}
 .dk-fund{margin:6px 0 0;color:var(--soft);font-size:var(--text-sm)}
 .dk-fund a{font-weight:700}
 .dk-fundregler ol{margin:0 0 12px;padding-left:20px}

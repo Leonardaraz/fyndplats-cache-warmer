@@ -91,7 +91,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: p.seoTitle ? { absolute: p.seoTitle } : p.name,
     description: desc,
-    alternates: { canonical: `https://www.fyndplats.se/produkt/${p.slug}`, languages: await sprakLankar(`/produkt/${p.slug}`) },
+    alternates: { canonical: `https://www.fyndplats.se/produkt/${p.slug}`, languages: await sprakLankar(`/produkt/${p.slug}`, p.id) },
     // type/locale/siteName måste sättas här: Next ERSÄTTER layoutens openGraph
     // per fält-grupp (ärver inte), så utan dem tappar PDP og:type/locale/site_name.
     openGraph: { type: "website", locale: "sv_SE", siteName: "Fyndplats", title: p.seoTitle || p.name, description: desc, url: `https://www.fyndplats.se/produkt/${p.slug}`, images: p.img ? [p.img] : [] },

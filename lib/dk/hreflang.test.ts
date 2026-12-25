@@ -1,26 +1,31 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { danskaSidor, sprak } from "./hreflang-karta.ts";
+import { sprak, sprakPar } from "./hreflang-karta.ts";
 
-const varor = [
-  { _id: "a", svenskAdress: "konsolbord", adress: "konsolbord-100-cm", aktiv: true },
-  { _id: "b", svenskAdress: "stol", adress: "stol", aktiv: true },
-  { _id: "c", svenskAdress: "lampa", adress: "lampe", aktiv: false },
-];
-const priser = [{ _id: "a", pris: 499 }, { _id: "b" }, { _id: "c", pris: 99 }];
+const vara = { _id: "a", svenskAdress: "konsolbord", adress: "konsolbord-100-cm", aktiv: true };
+const pris = { _id: "a", pris: 499 };
+const VAG = "/produkt/konsolbord";
+const PAR = { "sv-SE": "https://www.fyndplats.se/produkt/konsolbord", "da-DK": "https://www.fyndplats.dk/produkt/konsolbord-100-cm" };
 
 test("☠️ stängd och visning ger inga länkar alls", () => {
-  assert.equal(danskaSidor("stangd", varor, priser), null);
-  assert.equal(danskaSidor("visning", varor, priser), null);
+  assert.equal(sprakPar("stangd", VAG, vara, pris), undefined);
+  assert.equal(sprakPar("visning", VAG, vara, pris), undefined);
+  assert.equal(sprakPar("visning", "/"), undefined);
 });
 
-test("öppen: bara varor som har en dansk sida", () => {
-  assert.deepEqual(danskaSidor("oppen", varor, priser), { "/": "/", "/produkt/konsolbord": "/produkt/konsolbord-100-cm" });
+test("öppen: varan pekar på sin danska sida, och startsidan på den danska startsidan", () => {
+  assert.deepEqual(sprakPar("oppen", VAG, vara, pris), PAR);
+  assert.deepEqual(sprakPar("oppen", "/"), { "sv-SE": "https://www.fyndplats.se/", "da-DK": "https://www.fyndplats.dk/" });
+});
+
+test("ingen länk när den danska sidan saknas eller inte pekar tillbaka", () => {
+  assert.equal(sprakPar("oppen", VAG), undefined);
+  assert.equal(sprakPar("oppen", VAG, { ...vara, aktiv: false }, pris), undefined);
+  assert.equal(sprakPar("oppen", VAG, vara, { _id: "a" }), undefined);
+  // Den danska sidan länkar till adressen den känner till. Har den svenska bytts pekar de inte på varandra.
+  assert.equal(sprakPar("oppen", VAG, { ...vara, svenskAdress: "gammalt-namn" }, pris), undefined);
 });
 
 test("båda butikerna skriver samma par, på samma sätt", () => {
-  assert.deepEqual(sprak("/produkt/konsolbord", "/produkt/konsolbord-100-cm"), {
-    "sv-SE": "https://www.fyndplats.se/produkt/konsolbord",
-    "da-DK": "https://www.fyndplats.dk/produkt/konsolbord-100-cm",
-  });
+  assert.deepEqual(sprak(VAG, "/produkt/konsolbord-100-cm"), PAR);
 });
