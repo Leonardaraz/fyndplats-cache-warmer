@@ -1,0 +1,6 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+0fe9975c 62,5 måttbilden
+e5ecb739 38 måttbilden
+e5ecb739 55 måttbilden
+e5ecb739 69 måttbilden
+e5ecb739 80 måttbilden
