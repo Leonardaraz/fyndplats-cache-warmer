@@ -1,7 +1,7 @@
 aba5f540 hammock-tre-sits-med-tak-svart
 b369fe45 hopfallbar-tradgardsvagn-med-kylvaska
 c8127c52 odlingslada-med-hog-spalje-tva-lador
-c9f4d77e tradgardsskap-gran-ladugardsdorrar-ljusgratt
+c9f4d77e tradgardsskap-gran-med-ladugardsdorrar
 cc493831 parasollfot-pa-hjul-fyllbar-20-kg
 d3588f33 garagetalt-med-rundat-tak-gratt
 e644ed54 tradgardsbank-vit-metall-snirklig-rygg
