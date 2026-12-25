@@ -55,6 +55,19 @@ Sju egenskaper som inte ska tas bort:
    försök förrän varan tagit slut och kommit tillbaka. `restockEjSkickade` i
    Aosom-synkens loggrad ska därför vara noll.
 
+☠️ **Bevakaren bockades aldrig av (rättat 2026-12-24).** Wix rader bär id:t i
+`_id`, inte i `id`. Läsningen lämnade raden som den var, så `markNotified` fick
+`undefined`, hittade ingen rad och gick vidare utan ett ord. Mätt samma dag: 60
+bevakare på 44 varor, åtta mejl skickade 11 till 23 december och noll stämplade.
+Samma kund kunde alltså få samma mejl varje gång varan kom tillbaka. Proven för
+mejlet använde en påhittad butik som redan hade `id`, därför syntes det inte.
+`store.test.ts` svarar nu som Wix gör, och ett tomt id kastar i stället för att
+hoppas över.
+
+⚠️ **En AliExpress-vara mejlar ingen.** Synken som såg återkomsten är avstängd
+med flit (`38-dod-listning.md`). Mätt 2026-12-24 väntade nio av bevakarna på
+AliExpress-varor, tre av dem på lasertag.
+
 ⚠️ **Bevakare vars vara redan finns i lager får inget mejl.** De missade
 återkomsten, till exempel för att den skedde innan det här fanns. Adminsidan
 säger det på raden.

@@ -232,6 +232,8 @@ inte veta, o andra saker som man måste veta kan stå med på ett snyggt sätt."
     *Filten ska hålla värmen*. En riktig anvisning är undantaget: *Hålet ska vara 650 × 380 mm.*
   - Berätta inte vad bilderna visar: kunden ser dem. Syns något på bilden som inte ingår skriver
     du det som ett villkor: *Säcken på bilderna köper du separat.*
+    Frågan "Vad visas på bilderna?" är borttagen på alla 3 400 sidor som hade den
+    (`tools/polish-assets/bildfraga/`, Leonards ja 2026-12-24). Skriv den inte igen.
   - Grinden KÄLLPRAT (`gatelib.KALLPRAT`, kör i `gate.py`, `gate-seo.py`, `gate-alt.py`,
     `gate-kort.py`, `gate-fragment.py` och `gate-kategori.py`) fäller formerna. Skriv om
     meningen, kvittera den inte.
