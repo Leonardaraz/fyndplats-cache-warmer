@@ -1,4 +1,3 @@
-7f20c868 domkraft-lang-kolv-verkstadskran
 1e93bec2 takbagar-aluminium-med-las
 fa3cdc92 handtelfer-kedjeblock-ett-ton
 9301d92f vinsch-fyrhjuling-syntetrep

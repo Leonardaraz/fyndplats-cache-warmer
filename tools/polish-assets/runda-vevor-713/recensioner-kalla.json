@@ -1,135 +1,126 @@
 {
-  "7f20c868": {
-    "productId": "7f20c868-c452-456a-9480-a4fa1cb73d76",
-    "synliga": 0,
-    "dolda": 5,
-    "kundVantar": 0,
-    "annanArtikel": 0,
-    "okandArtikel": 2,
-    "attBesluta": []
-  },
-  "1e93bec2": {
-    "productId": "1e93bec2-1942-490e-9cee-ef3548547c30",
-    "synliga": 0,
-    "dolda": 0,
-    "kundVantar": 0,
-    "annanArtikel": 0,
-    "okandArtikel": 0,
-    "attBesluta": []
-  },
-  "fa3cdc92": {
-    "productId": "fa3cdc92-3e52-4833-b201-f1875a2fb0d0",
-    "synliga": 0,
-    "dolda": 0,
-    "kundVantar": 0,
-    "annanArtikel": 0,
-    "okandArtikel": 0,
-    "attBesluta": [
-      {
-        "id": "gen-1ywuarr",
-        "betyg": 4,
-        "datum": "2026-08-26",
-        "foton": 0,
-        "text": "Prima takel voor kleine takelwerkzaamheden. Kappen van de behuizing hadden wat beter gemonteerd mogen zijn, maar beperkt niet in de functie of het gebruik."
-      }
-    ]
-  },
-  "9301d92f": {
-    "productId": "9301d92f-dfbe-4e26-842d-c05ca5b199b5",
-    "synliga": 0,
-    "dolda": 0,
-    "kundVantar": 0,
-    "annanArtikel": 0,
-    "okandArtikel": 0,
-    "attBesluta": [
-      {
-        "id": "gen-18fu5qz",
-        "betyg": 5,
-        "datum": "2026-10-30",
-        "foton": 0,
-        "text": "Je recommande vivement très pratique. Merci cordialement"
-      },
-      {
-        "id": "gen-hivgsl",
-        "betyg": 5,
-        "datum": "2026-10-04",
-        "foton": 0,
-        "text": "Vraiment très satisfais d’image que j’ai pas vu qu’il y avait pas de télécommande sans fil"
-      },
-      {
-        "id": "gen-vil0c2",
-        "betyg": 4,
-        "datum": "2026-09-16",
-        "foton": 0,
-        "text": "This was a fairly simple install, although I do wish the leads to the control box were a little longer. It has already proved itself useful around the farm."
-      },
-      {
-        "id": "gen-1ii053p",
-        "betyg": 4,
-        "datum": "2026-08-28",
-        "foton": 0,
-        "text": "I mounted it all my little utility trailer. pulled my hunting check on and off it works perfectly"
-      }
-    ]
-  },
-  "9234397b": {
-    "productId": "9234397b-4b48-4615-9cd4-2b8942959fd5",
-    "synliga": 0,
-    "dolda": 0,
-    "kundVantar": 0,
-    "annanArtikel": 0,
-    "okandArtikel": 0,
-    "attBesluta": [
-      {
-        "id": "gen-18esqk3",
-        "betyg": 5,
-        "datum": "2026-09-22",
-        "foton": 0,
-        "text": "Un cric pneumatique qui fonctionne plus que bien avec une force parfaite même pour les voitures électriques beaucoup plus lourde!!! Je recommande à 300 %"
-      },
-      {
-        "id": "gen-1v0tmdg",
-        "betyg": 4,
-        "datum": "2026-10-04",
-        "foton": 0,
-        "text": "Je trouve très pratique et rapide pour lever un véhicule par contre ça fait peur car pas assez stable... Mieux vaut bien caler le véhicule... Livraison efficace et rapide, petit prix."
-      }
-    ]
-  },
-  "a97e35b3": {
-    "productId": "a97e35b3-658c-445e-a4e7-d34a2061884b",
-    "synliga": 0,
-    "dolda": 5,
-    "kundVantar": 0,
-    "annanArtikel": 0,
-    "okandArtikel": 2,
-    "attBesluta": []
-  },
-  "ec33a02d": {
-    "productId": "ec33a02d-b56a-4713-b812-7ec9d901da1c",
-    "synliga": 0,
-    "dolda": 4,
-    "kundVantar": 0,
-    "annanArtikel": 0,
-    "okandArtikel": 3,
-    "attBesluta": []
-  },
-  "8e73e61c": {
-    "productId": "8e73e61c-498d-4330-8848-9f9081047a0f",
-    "synliga": 0,
-    "dolda": 0,
-    "kundVantar": 0,
-    "annanArtikel": 0,
-    "okandArtikel": 1,
-    "attBesluta": [
-      {
-        "id": "gen-10wozch",
-        "betyg": 4,
-        "datum": "2026-10-15",
-        "foton": 0,
-        "namn": true,
-        "text": "Acabei de receber a minha encomenda hoje, um pequeno problema com a transportadora, o meu contacto telefónico aqui inscrito esta errado o que causou problema na entrega, passo a corrigir meu numero: 938349079 quanto ao resto ainda nem abri a caixa mas faço confiança na Vevor. sem outro assunto de momento. Eu: Luís de ‹NAMN› ‹NAMN›."
-      }
-    ]
-  }
+ "1e93bec2": {
+  "productId": "1e93bec2-1942-490e-9cee-ef3548547c30",
+  "synliga": 0,
+  "dolda": 0,
+  "kundVantar": 0,
+  "annanArtikel": 0,
+  "okandArtikel": 0,
+  "attBesluta": []
+ },
+ "fa3cdc92": {
+  "productId": "fa3cdc92-3e52-4833-b201-f1875a2fb0d0",
+  "synliga": 0,
+  "dolda": 0,
+  "kundVantar": 0,
+  "annanArtikel": 0,
+  "okandArtikel": 0,
+  "attBesluta": [
+   {
+    "id": "gen-1ywuarr",
+    "betyg": 4,
+    "datum": "2026-08-26",
+    "foton": 0,
+    "text": "Prima takel voor kleine takelwerkzaamheden. Kappen van de behuizing hadden wat beter gemonteerd mogen zijn, maar beperkt niet in de functie of het gebruik."
+   }
+  ]
+ },
+ "9301d92f": {
+  "productId": "9301d92f-dfbe-4e26-842d-c05ca5b199b5",
+  "synliga": 0,
+  "dolda": 0,
+  "kundVantar": 0,
+  "annanArtikel": 0,
+  "okandArtikel": 0,
+  "attBesluta": [
+   {
+    "id": "gen-18fu5qz",
+    "betyg": 5,
+    "datum": "2026-10-30",
+    "foton": 0,
+    "text": "Je recommande vivement très pratique. Merci cordialement"
+   },
+   {
+    "id": "gen-hivgsl",
+    "betyg": 5,
+    "datum": "2026-10-04",
+    "foton": 0,
+    "text": "Vraiment très satisfais d’image que j’ai pas vu qu’il y avait pas de télécommande sans fil"
+   },
+   {
+    "id": "gen-vil0c2",
+    "betyg": 4,
+    "datum": "2026-09-16",
+    "foton": 0,
+    "text": "This was a fairly simple install, although I do wish the leads to the control box were a little longer. It has already proved itself useful around the farm."
+   },
+   {
+    "id": "gen-1ii053p",
+    "betyg": 4,
+    "datum": "2026-08-28",
+    "foton": 0,
+    "text": "I mounted it all my little utility trailer. pulled my hunting check on and off it works perfectly"
+   }
+  ]
+ },
+ "9234397b": {
+  "productId": "9234397b-4b48-4615-9cd4-2b8942959fd5",
+  "synliga": 0,
+  "dolda": 0,
+  "kundVantar": 0,
+  "annanArtikel": 0,
+  "okandArtikel": 0,
+  "attBesluta": [
+   {
+    "id": "gen-18esqk3",
+    "betyg": 5,
+    "datum": "2026-09-22",
+    "foton": 0,
+    "text": "Un cric pneumatique qui fonctionne plus que bien avec une force parfaite même pour les voitures électriques beaucoup plus lourde!!! Je recommande à 300 %"
+   },
+   {
+    "id": "gen-1v0tmdg",
+    "betyg": 4,
+    "datum": "2026-10-04",
+    "foton": 0,
+    "text": "Je trouve très pratique et rapide pour lever un véhicule par contre ça fait peur car pas assez stable... Mieux vaut bien caler le véhicule... Livraison efficace et rapide, petit prix."
+   }
+  ]
+ },
+ "a97e35b3": {
+  "productId": "a97e35b3-658c-445e-a4e7-d34a2061884b",
+  "synliga": 0,
+  "dolda": 5,
+  "kundVantar": 0,
+  "annanArtikel": 0,
+  "okandArtikel": 2,
+  "attBesluta": []
+ },
+ "ec33a02d": {
+  "productId": "ec33a02d-b56a-4713-b812-7ec9d901da1c",
+  "synliga": 0,
+  "dolda": 4,
+  "kundVantar": 0,
+  "annanArtikel": 0,
+  "okandArtikel": 3,
+  "attBesluta": []
+ },
+ "8e73e61c": {
+  "productId": "8e73e61c-498d-4330-8848-9f9081047a0f",
+  "synliga": 0,
+  "dolda": 0,
+  "kundVantar": 0,
+  "annanArtikel": 0,
+  "okandArtikel": 1,
+  "attBesluta": [
+   {
+    "id": "gen-10wozch",
+    "betyg": 4,
+    "datum": "2026-10-15",
+    "foton": 0,
+    "namn": true,
+    "text": "Acabei de receber a minha encomenda hoje, um pequeno problema com a transportadora, o meu contacto telefónico aqui inscrito esta errado o que causou problema na entrega, passo a corrigir meu numero: 938349079 quanto ao resto ainda nem abri a caixa mas faço confiança na Vevor. sem outro assunto de momento. Eu: Luís de ‹NAMN› ‹NAMN›."
+   }
+  ]
+ }
 }

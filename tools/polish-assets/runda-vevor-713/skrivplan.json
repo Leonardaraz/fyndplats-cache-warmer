@@ -2,49 +2,6 @@
  "runda": "runda-vevor-713",
  "produkter": [
   {
-   "kort": "7f20c868",
-   "pid": "7f20c868-c452-456a-9480-a4fa1cb73d76",
-   "namn": "Hydraulisk domkraft med lång kolv 8 ton för verkstadskran, 66 till 116 cm",
-   "slug": "domkraft-lang-kolv-verkstadskran",
-   "html": "<p>En hydraulisk domkraft med lång kolv för 8 ton, gjord för motorlyftar och verkstadskranar. Den lyfter från 66 till 116 cm.</p>\n\n<h2>Ny kraft till kranen</h2>\n<p>Den gaffelformade foten monteras direkt på de flesta verkstadskranar, så att din befintliga lyft blir hydraulisk och sparar ryggen.</p>\n\n<h2>Pumpa lugnt, sänk lugnt</h2>\n<p>Det långa handtaget med gummigrepp ger mycket kraft för liten insats och lasten sänks långsamt och kontrollerat.</p>\n\n<h2>Tät cylinder i stål</h2>\n<p>Kolven är polerad och tätad med en ring i polyuretan som håller lasten på plats. Lacken är blyfri och står emot olja och smuts.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Domkraft med lång kolv för 8 ton</p></li>\n<li><p>Lyfter från 66 till 116 cm</p></li>\n<li><p>50 cm slaglängd</p></li>\n<li><p>Passar de flesta verkstadskranar</p></li>\n<li><p>Långsam och säker sänkning</p></li>\n<li><p>Handtag med gummigrepp</p></li>\n<li><p>Blyfri och tålig lack</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Lyftkapacitet:</span> 8 ton</p></li>\n<li><p><span style=\"font-weight: 700\">Lägsta höjd:</span> 66 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Högsta höjd:</span> 116 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Slaglängd:</span> 50 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Kolvstång:</span> 3 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Hål för fäste:</span> 1,7 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Cylinder:</span> 8 cm i diameter</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 9,3 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka bort olja och smuts efter användning och förvara domkraften stående. Kontrollera tätningar och handtag före varje lyft.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Passar den min motorlyft?</span></p>\n<p>Den passar de flesta verkstadskranar och motorlyftar. Utgå från slaglängden och fästhålet på 1,7 cm.</p>\n<p><span style=\"font-weight: 700\">Hur högt lyfter den?</span></p>\n<p>Från 66 till 116 cm.</p>\n<p><span style=\"font-weight: 700\">Följer ett handtag med?</span></p>\n<p>Ja, ett långt handtag med gummigrepp.</p>\n<p><span style=\"font-weight: 700\">Hur sänker jag lasten?</span></p>\n<p>Med frigöringsfunktionen, som sänker lugnt och kontrollerat.</p>\n<p><span style=\"font-weight: 700\">Hur mycket klarar den?</span></p>\n<p>Upp till 8 ton.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Maxbelastning: 8 ton.</li>\n</ul>",
-   "seoTitel": "Hydraulisk domkraft med lång kolv 8 ton | Fyndplats",
-   "seoBesk": "Domkraft med lång kolv för 8 ton till motorlyft och verkstadskran. Lyfter från 66 till 116 cm, med handtag och kontrollerad sänkning.",
-   "media": [
-    {
-     "id": "b379ce_4b4d9a4e73bb4602b8f302f328985871~mv2.jpg",
-     "altText": "Blå hydraulisk domkraft med lång cylinder"
-    },
-    {
-     "id": "b379ce_4f806ed0efd042c4b4a88d0b8e59d982~mv2.jpg",
-     "altText": "Domkraften monterad i en verkstadskran som lyfter en motor"
-    },
-    {
-     "id": "b379ce_0ddcdae54d7747489b4f654ba678c919~mv2.jpg",
-     "altText": "Domkraften med det långa pumphandtaget"
-    },
-    {
-     "id": "b379ce_320d3799c5ed48dc989f58743dcb8b0f~mv2.jpg",
-     "altText": "Domkraften med kolven utdragen"
-    },
-    {
-     "id": "b379ce_ea0bb0decbd84df69538cd09daeb710c~mv2.jpg",
-     "altText": "Domkraften med kolven i sitt högsta läge"
-    },
-    {
-     "id": "b379ce_2433d784c39a4753b5e25924dcbcff49~mv2.jpg",
-     "altText": "Närbild på pumpen och foten"
-    }
-   ],
-   "kat": [
-    "Bil & Garage",
-    "Domkrafter & billyftar"
-   ],
-   "sku": "FP-domkraft-lang-kolv",
-   "variantId": "66ba8353-0d79-45fe-9d2d-0f2fa81194b8",
-   "textHash": "31a8beefdb5c7624",
-   "textTecken": 2403
-  },
-  {
    "kort": "1e93bec2",
    "pid": "1e93bec2-1942-490e-9cee-ef3548547c30",
    "namn": "Takbågar i aluminium 120 cm, 90 kg, med lås, för takrails",
