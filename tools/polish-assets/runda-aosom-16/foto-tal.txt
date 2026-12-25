@@ -1,0 +1,3 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+02ef2581 141 läst i måttbilden (bild 3): fronthöjd
+7b00176e 74 läst i måttbilden (bild 3): höjd
