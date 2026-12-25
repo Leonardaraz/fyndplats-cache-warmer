@@ -15,8 +15,8 @@ test("varans egen kategori räknas också när den inte står i kategorins lista
   assert.deepEqual(stierAtForny({ varor, kategorier: utan }, { varer: ["q"], kategorier: [], alt: false }), ["/", "/kategori/moebler", "/kategori/stole", "/produkt/stol", "/tilbud"]);
 });
 
-test("ändrad kategori: dess sida, avdelningen och startsidan", () => {
-  assert.deepEqual(stierAtForny({ varor, kategorier }, { varer: [], kategorier: ["stole"], alt: false }), ["/", "/kategori/moebler", "/kategori/stole"]);
+test("ändrad kategori: dess sida, avdelningen, startsidan och alla kategorier", () => {
+  assert.deepEqual(stierAtForny({ varor, kategorier }, { varer: [], kategorier: ["stole"], alt: false }), ["/", "/kategori/moebler", "/kategori/stole", "/kategorier"]);
 });
 
 test("ändrat läge eller väldigt många ändringar: allt", () => {

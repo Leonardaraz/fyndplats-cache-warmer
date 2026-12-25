@@ -43,7 +43,7 @@ export function stierAtForny(k: Pick<Katalog, "varor" | "kategorier"> & Partial<
     for (const x of k.kategorier.values()) if (x.varor.some((id) => varer.has(id))) kategori(x._id);
   }
   a.kategorier.forEach(kategori);
-  if (a.kategorier.length) ud.add("/");
+  if (a.kategorier.length) ud.add("/").add("/kategorier");
   const fund = (a.fund ?? []).flatMap((id) => k.varor.get(id)?.adress ?? []);
   if (a.fund?.length) for (const s of ["/", "/dagens-fund", ...fund.map((x) => `/produkt/${x}`)]) ud.add(s);
   return [...ud].sort();
