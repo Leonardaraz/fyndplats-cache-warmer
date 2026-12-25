@@ -1,0 +1,59 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "1a7c2baa": {
+  "tyska": "50L x 36B x 101H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 101,
+  "bredd": 50,
+  "djup": 36
+ },
+ "23d053ed": {
+  "tyska": "120,5L x 74B x 45H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 45,
+  "bredd": 120.5,
+  "djup": 74
+ },
+ "2bfe1a24": {
+  "tyska": "183L x 180B x 195H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 195,
+  "bredd": 183,
+  "djup": 180
+ },
+ "7a8d06be": {
+  "tyska": "89L x 48B x 47H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 47,
+  "bredd": 89,
+  "djup": 48
+ },
+ "a904eeb2": {
+  "tyska": "160L x 71B x 101H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 101,
+  "bredd": 160,
+  "djup": 71
+ },
+ "b0fc2447": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Maße jedes Panels: 129L x 45B cm | Mått:  129L x 45B cm"
+ },
+ "c47c8569": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Sessel Abmessung: (aufrecht) 76B x 81T x 101H cm | ✔ Sessel Abmessung: (zurückgelehnt) 76B x 103T x 91H cm | ✔ Fußhocker Abmessung: 50B x 41T x 41H cm | ✔ Abmessung Sitz: 50B x 51,5T x 45H cm | Mått:  81L x 76B x 101H cm"
+ },
+ "c8940211": {
+  "tyska": "Ø22 x D0,8 mm",
+  "svenska": "",
+  "axelkalla": "tyska raden 'Stahlrohr' (etiketten bar ett bestämningsord)",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Liegepositionmaße: L190 x B56 x H28 cm | ✔ Klappmaße: L80 x B58 x H14,5 cm | ✔ Lesefenster: L22 x B15 cm | Mått:  L190 x B56 x H28 cm"
+ }
+}

@@ -1,0 +1,3 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+a904eeb2 1 källan: 2-in-1
+a904eeb2 2 källan: 2-in-1
