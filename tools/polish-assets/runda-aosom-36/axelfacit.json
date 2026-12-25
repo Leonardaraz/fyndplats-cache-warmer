@@ -1,0 +1,59 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "5a260ed3": {
+  "tyska": "65B x 67T x 145H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 67,
+  "hojd": 145,
+  "bredd": 65
+ },
+ "5b665395": {
+  "tyska": "Ø120 x 22H cm",
+  "svenska": "",
+  "bokstaver": "H",
+  "hojd": 22
+ },
+ "6b379ecc": {
+  "tyska": "189L x 58B x 30H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 30,
+  "bredd": 189,
+  "djup": 58
+ },
+ "970a1c67": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Maße des Wasserkochers: 22L x 15,9B x 25,6H cm | ✔ Fassungsvermögen des Wasserkochers: 1,5 L | ✔ Maße des Toasters: 28,5L x 16,5B x 18,9H cm | ✔ Größe je Schlitz: 13,5L x 3,5B cm"
+ },
+ "a008f06a": {
+  "tyska": "68L x 189B x 36H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 36,
+  "bredd": 68,
+  "djup": 189
+ },
+ "a4de1b71": {
+  "tyska": "58L x 189B x 32,5H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 32.5,
+  "bredd": 58,
+  "djup": 189
+ },
+ "c8d96340": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Maße des Wasserkochers: 23,6L x 18,4B x 28,1H cm | ✔ Fassungsvermögen des Wasserkochers: 1,7 L | ✔ Maße des Toasters: 29,1L x 19,9B x 19,1H cm | ✔ Maße pro Schlitz: 13,5L x 3,5B cm"
+ },
+ "cd5f2b71": {
+  "tyska": "182,5L x 182,5B x 119H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 119,
+  "bredd": 182.5,
+  "djup": 182.5
+ }
+}
