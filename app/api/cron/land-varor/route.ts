@@ -20,6 +20,7 @@ import { arSaljland, type Saljland } from "@/lib/aosom/landsortiment";
 import { allaRader, fraga, patcha, satt, sparaManga, uppdateradAt } from "@/lib/db/wix-data-klient";
 import { col, LANDSKOL, VEVOR_KOL } from "@/lib/db/wix-kollektioner";
 import type { Svenskvara } from "@/lib/landvaror/bilder";
+import { filmenArTextfri, lasFilmmapp, type Medieanrop } from "@/lib/landvaror/film";
 import { hamtaVaror, PRODUKTFALT, type Hamtdeps } from "@/lib/landvaror/hamta";
 import { karakterAv, vevorArtiklar, type Karakter } from "@/lib/landvaror/karakter";
 import { korLandvaror, type Byggdrad, type LandvarorDeps, type Textrad } from "@/lib/landvaror/kor";
@@ -36,6 +37,8 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 300;
 
 const ORDLISTA: Record<Saljland, string> = { DK: ORDLISTA_DK };
+/** Mappen i Media Manager med filmerna på landets språk. */
+const FILMMAPP: Record<Saljland, string> = { DK: "produktvideor-dk" };
 /** Klar före land-pris, som börjar fyra minuter senare. */
 const BUDGET_MS = 200_000;
 /** Körningen (UTC) som också räknar varorna utan text. Frågan om synlighet är ett anrop per hundra varor. */
@@ -55,7 +58,7 @@ async function wix(url: string, init: RequestInit = {}): Promise<unknown> {
     const res = await fetch(url, { ...init, headers: wixHeaders() });
     if (res.status === 404) return null;
     if (res.ok) return res.json();
-    if (forsok >= 3 || (res.status !== 429 && res.status < 500)) throw new Error(`Wix svarade ${res.status} för varorna`);
+    if (forsok >= 3 || (res.status !== 429 && res.status < 500)) throw new Error(`Wix svarade ${res.status}`);
     await new Promise((r) => setTimeout(r, 1000 * 2 ** forsok));
   }
 }
@@ -74,9 +77,26 @@ const hamtdeps: Hamtdeps = {
   },
 };
 
+const media: Medieanrop = async (vag, body) => {
+  const svar = await wix(`${WIX_BASE}/site-media/v1/${vag}`, body ? { method: "POST", body: JSON.stringify(body) } : {});
+  if (!svar) throw new Error("Wix känner inte igen mediefrågan");
+  return svar;
+};
+
 function deps(land: Saljland): LandvarorDeps {
   const kol = LANDSKOL[land];
   return {
+    filmlista: async () => {
+      const [egna, rad] = await Promise.all([
+        lasFilmmapp(FILMMAPP[land], media),
+        fraga<{ markup?: string }>(kol.texter, { filter: { _id: "filmutantext" }, limit: 1 }),
+      ]);
+      return { egna, textfria: new Set((rad[0]?.markup ?? "").split(/\s+/).filter(Boolean)) };
+    },
+    textfriaFilmer: async (ids) => {
+      const mappningar = [...(await getStore().getMappingsByWixProductIds(ids)).values()];
+      return new Set(mappningar.filter(filmenArTextfri).map((m) => m.wixProductId));
+    },
     texter: async () => {
       const rader = await allaRader<Record<string, unknown>>(
         kol.texter,

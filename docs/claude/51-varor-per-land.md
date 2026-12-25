@@ -100,6 +100,22 @@ pris skrivs om under dagen. Butiken och kassan räknar ut det ur klockan med sam
 - Golvet är `golv` på prisraden, eller femton procent under startpriset om det är högre.
 - Butiken skriver `solgt` och `solgtTrin` på raden när någon har köpt.
 
+## Produktfilmen: ingen svensk text i ett annat land (2026-12-25)
+
+Den svenska varans film följer med raden bara när den saknar text (`lib/landvaror/film.ts`).
+Alla 692 VEVOR-filmer gicks igenom 2026-12-25: 674 har svensk text i bild. Aosoms 2 054
+filmer har ingen. Därför avgör leverantören, och en ny VEVOR-film visas inte i landet av
+sig själv.
+
+- **En film på landets språk tar över av sig själv** inom ett dygn. Den läggs i mappen
+  `produktvideor-dk` i Media Manager med samma filnamn som den svenska filmen
+  (`fyndplats-<svensk adress>.mp4`, `.v2` för en omgjord). Högsta versionen gäller.
+- ☠️ **Koppla aldrig en dansk film till produkten i Wix.** Då syns den i den svenska butiken.
+- VEVOR-filmer som någon tittat igenom och som saknar text står med sitt fil-id i raden
+  `filmutantext` i `FyndplatsDkTexter`.
+- Går mappen inte att läsa bygger jobbet ingenting den timmen. Annars hade de danska
+  filmerna försvunnit från sidorna.
+
 ## Fem egenskaper som inte ska tas bort
 
 1. ☠️ **En tabellrad med ett ord som saknas i ordlistan utelämnas.** Hellre en kortare

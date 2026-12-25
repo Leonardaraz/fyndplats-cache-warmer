@@ -30,6 +30,8 @@ function deps(over: Partial<LandvarorDeps> = {}): LandvarorDeps & { sparade: Spa
     las: async (ids) => ids.map((id) => ({ _id: id, markup: text(Number(id[2])), kategori: "garagereoler", ordning: 1 })),
     ordlista: async () => ({ ord: "", kort: "", andrad: null }),
     byggda: async () => [],
+    filmlista: async () => ({ egna: new Map(), textfria: new Set() }),
+    textfriaFilmer: async () => new Set(),
     helaId: async (korta) => new Map(korta.map((k) => [k, ID(Number(k[0]))])),
     produkter: async (vagar) => new Map<string, Svenskvara | null>(vagar.map((vag) => [vag, { id: vag, slug: `vara-${vag[0]}` }])),
     spara: async (rader) => {
@@ -83,6 +85,31 @@ describe("korLandvaror", () => {
     const svar = await korLandvaror({ dryRun: false, budgetMs: 1000 }, f);
     expect(f.sparade.find((r) => r._id === ID(1))!.karakter).toEqual({ snit: 4.1, antal: 30 });
     expect(svar).toMatchObject({ sparade: 2, fel: 1 });
+  });
+
+  it("☠️ visar aldrig en film med svensk text, och landets egen film när den finns", async () => {
+    const adress = (v: string) => `https://video.wixstatic.com/video/${v}/720p/mp4/file.mp4`;
+    const post = (v: string) => ({ id: v, video: { id: v, resolutions: [{ url: adress(v), format: "mp4", width: 1280, height: 720 }] } });
+    const film = (v: string) => ({ id: v, b: 1280, h: 720, sek: 0, filer: [{ url: adress(v), b: 1280, h: 720 }] });
+    const over: Partial<LandvarorDeps> = {
+      produkter: async (vagar) => new Map(vagar.map((vag) => [vag, { id: vag, slug: `vara-${vag[0]}`, media: { itemsInfo: { items: [post(`svensk${vag[0]}`)] } } }])),
+    };
+    const filmer = async (mer: Partial<LandvarorDeps>) => {
+      const d = deps({ ...over, ...mer });
+      const svar = await korLandvaror({ dryRun: false, budgetMs: 1000 }, d);
+      return { fel: svar.fel, film: d.sparade.map((r) => r.video?.id) };
+    };
+    expect(await filmer({})).toEqual({ fel: 0, film: [undefined, undefined] });
+    expect(await filmer({ textfriaFilmer: async (ids) => new Set(ids.filter((id) => id === ID(1))) })).toEqual({ fel: 0, film: ["svensk1", undefined] });
+    expect(await filmer({ filmlista: async () => ({ egna: new Map([["vara-2", film("dansk2")]]), textfria: new Set(["svensk1"]) }) })).toEqual({ fel: 0, film: ["svensk1", "dansk2"] });
+    // Går leverantören inte att läsa sparas varan utan film, och felet syns.
+    expect(await filmer({ textfriaFilmer: async () => Promise.reject(new Error("Wix svarade 500")) })).toEqual({ fel: 1, film: [undefined, undefined] });
+  });
+
+  it("bygger ingenting när filmmappen inte går att läsa, så att en dansk film inte försvinner", async () => {
+    const d = deps({ filmlista: async () => Promise.reject(new Error("Wix svarade 500")) });
+    await expect(korLandvaror({ dryRun: false, budgetMs: 1000 }, d)).rejects.toThrow("500");
+    expect(d.sparade).toHaveLength(0);
   });
 
   it("lägger frågan om stickproppen på varor som ansluts till vägguttaget, och bara på dem", async () => {

@@ -13,6 +13,7 @@
 import type { Massutfall } from "../db/wix-data-klient";
 import type { Svenskvara } from "./bilder";
 import { bygg, type Landvara } from "./bygg";
+import { landetsFilm, type Filmlista } from "./film";
 import type { Karakter } from "./karakter";
 import { ordbok } from "./oversatt";
 import { kopplasIn, tillVagguttag, type Fraga } from "./stickpropp";
@@ -47,6 +48,10 @@ export interface LandvarorDeps {
   natfraga?: Fraga;
   /** Tillverkarens eget snittbetyg per vara. */
   karakterer?: (ids: string[]) => Promise<Map<string, Karakter>>;
+  /** Landets egna filmer, och de svenska som är utan text. */
+  filmlista: () => Promise<Filmlista>;
+  /** Varorna vars svenska film är utan text för att leverantörens filmer är det. */
+  textfriaFilmer: (ids: string[]) => Promise<ReadonlySet<string>>;
   texter: () => Promise<{ id: string; andrad: string | null }[]>;
   las: (ids: string[]) => Promise<Textrad[]>;
   ordlista: () => Promise<{ ord: string; kort: string; andrad: string | null }>;
@@ -104,7 +109,7 @@ export function attBygga(
 
 export async function korLandvaror(val: { dryRun: boolean; budgetMs: number }, deps: LandvarorDeps): Promise<Landvarorsvar> {
   const start = deps.nu();
-  const [texter, lista, byggda] = await Promise.all([deps.texter(), deps.ordlista(), deps.byggda()]);
+  const [texter, lista, byggda, filmer] = await Promise.all([deps.texter(), deps.ordlista(), deps.byggda(), deps.filmlista()]);
   const bok = ordbok(lista.ord);
   const kort = new Set(lista.kort.split(/\s+/).filter(Boolean));
   const { nya, gamla, borta } = attBygga(texter, byggda, lista.andrad, start);
@@ -159,6 +164,19 @@ export async function korLandvaror(val: { dryRun: boolean; budgetMs: number }, d
         const k = betyg ? betyg.get(r._id) : forra.get(r._id);
         if (k) r.karakter = k;
       }
+    }
+    const medFilm = klara.filter((r) => r.video).map((r) => r._id);
+    // Utan svar vet vi inte vilka filmer som har svensk text, och då visas de inte.
+    const textfria = !medFilm.length
+      ? new Set<string>()
+      : await deps.textfriaFilmer(medFilm).catch(() => {
+          fall("filmernas leverantör gick inte att läsa");
+          return new Set<string>();
+        });
+    for (const r of klara) {
+      const film = landetsFilm(r, filmer, textfria.has(r._id));
+      if (film) r.video = film;
+      else delete r.video;
     }
     if (!val.dryRun && klara.length) {
       const u = await deps.spara(klara);
