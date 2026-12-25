@@ -81,8 +81,15 @@ describe("startsidan och rea-sidan", () => {
   it("det tidigare priset står alltid med Konsumentverkets uttryck", () => {
     assert.match(sida, /TidigarePris/);
   });
+  it("skylten är en bild i sidan: den hittas direkt, och utan den står REA som text", () => {
+    const skylt = las("components/rea-skylt.tsx");
+    assert.match(skylt, /<img[^>]*\balt="REA"/);
+    assert.match(skylt, /<img[^>]*\bfetchPriority="high"/);
+    assert.doesNotMatch(las("app/sasongstema.css"), /mellandag-rea/);
+  });
   it("bilderna finns, och är lätta nog för en telefon", () => {
-    const filer = [...new Set([...css.matchAll(/\/tema\/((?:mellandag-|sno)[\w-]*\.\w+)/g)].map((m) => m[1]))];
+    const skylt = las("components/rea-skylt.tsx");
+    const filer = [...new Set([...(css + skylt).matchAll(/\/tema\/((?:mellandag-|sno)[\w-]*\.\w+)/g)].map((m) => m[1]))];
     assert.ok(filer.length >= 6, filer.join(" "));
     for (const f of filer) {
       assert.ok(existsSync(join(ROT, "public/tema", f)), f);
