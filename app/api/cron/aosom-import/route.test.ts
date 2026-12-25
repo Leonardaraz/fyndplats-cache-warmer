@@ -55,6 +55,7 @@ const SYNK_TOM = {
   saldaAvdragna: 0, saldaAvdragnaProdukter: [],
   flerartikelrader: 0, stoppedBy: "limit", kvar: 5, errors: [],
   aterILager: 0, restockMejl: 0, restockEjSkickade: 0, restockUtskick: [], restockFel: null,
+  synligaAndringar: 0, sidorFornyade: 0, sidorFel: null,
 };
 
 const RUTTER = [

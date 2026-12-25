@@ -110,7 +110,7 @@ async function handle(req: NextRequest) {
     if (!s.dryRun && (s.lagerUppdaterade > 0 || s.prisUppdaterade > 0 || s.misslyckade > 0
       || s.okandaVarianter > 0 || s.tvetydiga > 0 || s.leverantorOense > 0 || s.stampelHoppade > 0
       || s.varningar.length > 0 || s.godkandaHopp.length > 0 || s.storaHopp.length > 0
-      || s.restockMejl > 0 || s.restockEjSkickade > 0 || s.restockFel || s.prislistaFel)) {
+      || s.restockMejl > 0 || s.restockEjSkickade > 0 || s.restockFel || s.sidorFel || s.prislistaFel)) {
       await audit("vevor-sync", "batch", synkloggrad(u).replace(/^\[vevor-synk\] /, ""));
     }
 

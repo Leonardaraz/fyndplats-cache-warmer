@@ -41,6 +41,7 @@ function summary(over: Partial<AosomSyncSummary> = {}): AosomSyncSummary {
     utanLagerrader: 0, lagerDrift: 0, lagerDriftRattade: 0, lagerDriftProdukter: [], stampelHoppade: 0,
     saldaAvdragna: 0, saldaAvdragnaProdukter: [], flerartikelrader: 0, okandaVarianter: 0, tvetydiga: 0,
     aterILager: 0, restockMejl: 0, restockEjSkickade: 0, restockUtskick: [], restockFel: null,
+    synligaAndringar: 0, sidorFornyade: 0, sidorFel: null,
     misslyckade: 1, kvar: 7, cursor: SKU, stoppedBy: "limit",
     errors: [{ sku: SKU, wixProductId: "wix-1", error: "ett fel" }],
     varningar: [{ sku: SKU, wixProductId: "wix-2", fran: 100, till: 300, andringPct: 200 }],

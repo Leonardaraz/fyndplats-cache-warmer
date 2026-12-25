@@ -186,6 +186,8 @@ underrubrik.
     - ☠️ Wix stryper på tempo: tre skydd
     - Sex egenskaper som inte ska tas bort
     - Vad som inte är mätt
+  - `05-aosom-synken/42-antalet-pa-sidan.md`: ☠️ Antalet på produktsidan var upp till ett dygn gammalt (2026-12-25)
+    - Synken säger till själv
 - `06-vevor-steg-1-och-3-leverantorstyp.md`: VEVOR: steg 1 och 3 — leverantören är en uttömmande typ (2026-10-21)
   - Steg 1: varje val mellan leverantörer tar ställning till alla
   - Steg 3: synken tar emot ett besked, inte en Aosom-rad

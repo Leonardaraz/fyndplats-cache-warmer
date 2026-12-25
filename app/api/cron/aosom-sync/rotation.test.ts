@@ -44,6 +44,7 @@ const SVAR = {
   saldaAvdragna: 0, saldaAvdragnaProdukter: [],
   flerartikelrader: 0, kvar: 5, errors: [], prisUppskjutna: 0,
   aterILager: 0, restockMejl: 0, restockEjSkickade: 0, restockUtskick: [], restockFel: null,
+  synligaAndringar: 0, sidorFornyade: 0, sidorFel: null,
 };
 
 const lager = getSyncMarkorLager() as MinnesSyncMarkorLager;
@@ -272,6 +273,27 @@ describe("en priskörning om dagen: ?fortsatt=1, ?budget= och varvet", () => {
         expect(iSynkfonster(new Date(start))).toBe(true);
         expect(iSynkfonster(new Date(start + 705_000))).toBe(true);
       }
+    }
+  });
+});
+
+describe("sidorna som visar fel antal: loggen och kvittoraden", () => {
+  it("☠️ loggraden bär antalen, och ett fel mot butiken ger en kvittorad även när inget annat hände", async () => {
+    const logg = vi.spyOn(console, "log").mockImplementation(() => {});
+    try {
+      syncMock.mockResolvedValue({
+        ...SVAR, stoppedBy: "klart", cursor: null, kvar: 0,
+        synligaAndringar: 9, sidorFornyade: 7, sidorFel: "butiken svarade 503 för 2 sidor",
+      });
+      const res = await POST(req("dryRun=false"));
+      expect(res.status).toBe(200);
+      const rad = logg.mock.calls.map((c) => String(c[0])).find((r) => r.startsWith("[aosom-sync] 0 granskade"));
+      expect(rad).toContain("9 med nytt synligt antal, 7 sidor förnyade, ");
+      expect(rad).toContain(" — BUTIKENS SIDOR FÖRNYADES INTE: butiken svarade 503 för 2 sidor");
+      expect(auditMock).toHaveBeenCalledTimes(1);
+      expect(String(auditMock.mock.calls[0][2])).toContain("BUTIKENS SIDOR FÖRNYADES INTE");
+    } finally {
+      logg.mockRestore();
     }
   });
 });

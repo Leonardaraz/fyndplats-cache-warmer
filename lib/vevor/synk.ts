@@ -55,6 +55,7 @@ import { VEVOR_PROFIL, type Leverantorsrad } from "@/lib/sync/leverantorsrad";
 import { slappLasRad, tagLasRad, uppdateraRad, WixVevorLager, type Lasartillstand, type SynkAvlasning } from "./lager";
 import { RabattFel, tolkaRabatt } from "./pris";
 import { vevorRad } from "./rad";
+import { sidfelText, sidradText } from "@/lib/headless/lagersidor";
 
 export interface VevorKallDeps {
   /** Alla avläsningar, med synkens fält (`SYNKFALT`). */
@@ -373,10 +374,12 @@ export function synkloggrad(u: Synkutfall): string {
     + (s.godkandaHopp.length ? `${s.godkandaHopp.length} godkända prishopp${hoppText(s.godkandaHopp)}, ` : "")
     + (s.storaHopp.length ? `${s.storaHopp.length} prishopp över ${STORT_PRISHOPP_PCT} %${hoppText(s.storaHopp)}, ` : "")
     + `${s.misslyckade} misslyckade, `
+    + sidradText(s)
     + `stoppade på ${s.stoppedBy}, ${s.kvar} kvar${s.dryRun ? " (TORRKÖRNING — inget skrevs)" : ""}`
     + (u.markor ? `, ${u.markor === "fortsatte" ? "fortsatte från sparad markör" : "började från början"}` : "")
     + (u.markorFel ? ` (${u.markorFel})` : "")
     + (s.prislistaFel ? ` — PRISDELEN FÖLL: ${s.prislistaFel}` : "")
+    + sidfelText(s)
   );
 }
 
