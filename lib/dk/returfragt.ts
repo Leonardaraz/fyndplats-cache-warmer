@@ -2,8 +2,8 @@
 // när varan inte kan skickas tillbaka med posten (forbrugeraftaleloven § 8, nr. 12).
 // Ren modul.
 //
-// Samma gränser som i Sverige (lib/retur-frakt.ts): saknas vikten eller längden
-// räknas varan som stor, för en upplysning för mycket är aldrig fel.
+// Samma gränser som i Sverige (lib/retur-frakt.ts). Saknas vikten eller längden står
+// det vad som gäller för en stor vara och vad det kostar, men inte att varan är stor.
 
 import { PAKET_MAX_KG, PAKET_MAX_SIDA_CM } from "../retur-frakt.ts";
 import type { Vararad } from "./katalog.ts";
@@ -17,12 +17,33 @@ export const STOR_REGEL = `Varer, der er længere end ${PAKET_MAX_SIDA_CM} cm el
 
 const kendt = (n: number | undefined): n is number => typeof n === "number" && Number.isFinite(n) && n > 0;
 
-export function erStor(p: Vararad["paket"]): boolean {
-  return !kendt(p?.kg) || !kendt(p?.cm) || p.kg > PAKET_MAX_KG || p.cm > PAKET_MAX_SIDA_CM;
+export type Returslags = "pakke" | "stor" | "ukendt";
+
+/** Er varen stor, almindelig, eller mangler der et mål? Et ukendt mål er ikke det samme som en stor vare. */
+export function returslags(p: Vararad["paket"]): Returslags {
+  const kg = p?.kg;
+  const cm = p?.cm;
+  if ((kendt(kg) && kg > PAKET_MAX_KG) || (kendt(cm) && cm > PAKET_MAX_SIDA_CM)) return "stor";
+  return kendt(kg) && kendt(cm) ? "pakke" : "ukendt";
 }
 
-/** Meningen på varusidan och i kassan, eller null när varan går som vanlig pakke. */
+const GRAENSE = `med emballage længere end ${PAKET_MAX_SIDA_CM} cm eller tungere end ${PAKET_MAX_KG} kg, kan den ikke sendes som almindelig pakke`;
+
+/** Meningen på varusidan, eller null när varan går som vanlig pakke. */
 export function returfragtFor(p: Vararad["paket"]): string | null {
-  if (!erStor(p)) return null;
-  return `Returnering: Varen er for stor til at blive sendt som almindelig pakke. Du bestiller og betaler selv transporten til vores returlager i Tyskland, og den koster cirka ${STOR_RETUR}`;
+  const slags = returslags(p);
+  if (slags === "pakke") return null;
+  if (slags === "ukendt") return `Returnering: Er varen ${GRAENSE}. Så bestiller og betaler du selv transporten til vores returlager i EU, og den koster cirka ${STOR_RETUR}`;
+  return `Returnering: Varen er for stor til at blive sendt som almindelig pakke. Du bestiller og betaler selv transporten til vores returlager i EU, og den koster cirka ${STOR_RETUR}`;
+}
+
+/** Meningen i kassan: de stora varorna vid namn, och priset en gång. */
+export function returfragtIKassen(rader: readonly { namn: string; retur?: "stor" | "ukendt" }[]): string | null {
+  const store = rader.filter((r) => r.retur === "stor");
+  const ukendt = rader.some((r) => r.retur === "ukendt");
+  if (!store.length && !ukendt) return null;
+  const pris = `transporten til vores returlager i EU koster cirka ${STOR_RETUR}`;
+  const hvem = store.length < rader.length ? store.map((r) => r.namn).join(" og ") : store.length > 1 ? "Varerne" : "Varen";
+  const om = store.length ? `${hvem} er for ${store.length > 1 ? "store" : "stor"} til almindelig pakke, og ${pris}` : `Er en vare ${GRAENSE}, og ${pris}`;
+  return `Fortryder du, betaler du selv returfragten. ${om}`;
 }

@@ -20,4 +20,4 @@ export function returOpsummering(returdage: number): string {
   );
 }
 
-export const RETURLAGER = "Varen skal sendes til vores returlager i Tyskland. Adressen får du i kvitteringen, når du har meddelt os, at du fortryder.";
+export const RETURLAGER = "Varen skal sendes til vores returlager i EU, for de fleste varer i Tyskland. Adressen får du på e-mail inden for 1 hverdag, når du har meddelt os, at du fortryder.";

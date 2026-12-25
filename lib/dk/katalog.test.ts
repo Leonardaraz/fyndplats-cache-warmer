@@ -129,8 +129,8 @@ test("en vara med val kräver en variant som finns", () => {
 });
 
 test("en vara som är för stor för posten säger det i korgen, så att returkostnaden står före köpet", () => {
-  const k = katalog([vara("a", { paket: { kg: 5, cm: 60 } }), vara("b", { paket: { kg: 40, cm: 60 } })], { a: pris(), b: pris() });
-  assert.deepEqual(raknaKurv([{ v: "a", t: "a-1", n: 1 }, { v: "b", t: "b-1", n: 1 }], k).rader.map((r) => r.stor), [undefined, true]);
+  const k = katalog([vara("a", { paket: { kg: 5, cm: 60 } }), vara("b", { paket: { kg: 40, cm: 60 } }), vara("c")], { a: pris(), b: pris(), c: pris() });
+  assert.deepEqual(raknaKurv(["a", "b", "c"].map((v) => ({ v, t: `${v}-1`, n: 1 })), k).rader.map((r) => r.retur), [undefined, "stor", "ukendt"]);
 });
 
 test("startsidans varor: de valda först, slutsålda och okända hoppas över, och raden fylls på", () => {

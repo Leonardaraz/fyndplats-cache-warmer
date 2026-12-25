@@ -18,7 +18,7 @@ import { tilbud } from "../../lib/dk/tilbud";
 export const revalidate = 86400;
 
 const TITEL = "Fyndplats – møbler, havemøbler, drivhuse og mere";
-const BESKRIVELSE = "Møbler, skabe, drivhuse, højbede og udstyr til hund, kat og fritid. Priser i danske kroner, og leveringen er med i prisen.";
+const BESKRIVELSE = "Møbler, drivhuse, værktøj og udstyr til bil, hund, kat og fritid. Priser i danske kroner, og leveringen er med i prisen.";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { lage } = await hamtaInstallningar();
@@ -66,7 +66,7 @@ export default async function Forside() {
               <h1>
                 Alt til hjem <em>og have</em>
               </h1>
-              <p>Møbler, skabe, drivhuse og højbede. Udstyr til hund, kat og fritid. Prisen, du ser, er med moms og levering.</p>
+              <p>Møbler, drivhuse og værktøj. Udstyr til bil, hund, kat og fritid. Prisen, du ser, er med moms og levering.</p>
               <div className="btns">
                 <Link className="btn btn-primary" href="/kategori/moebler">
                   Se møbler

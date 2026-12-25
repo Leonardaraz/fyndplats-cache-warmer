@@ -10,7 +10,7 @@
 import { medlemspris } from "./medlemspris.ts";
 import { foerpris, type Prispunkt } from "./tilbud.ts";
 import { oreAv } from "./pris.ts";
-import { erStor } from "./returfragt.ts";
+import { returslags } from "./returfragt.ts";
 
 export interface Bild {
   /** Filens namn i Wix, som "b379ce_…~mv2.jpg". */
@@ -243,8 +243,8 @@ export interface Raknadrad {
   /** Så många går att köpa. */
   hogst: number;
   status: Radstatus;
-  /** För stor för vanlig post: returfrakten ska stå i kassan. */
-  stor?: true;
+  /** För stor för vanlig post, eller okänt: då står returfrakten i kassan. */
+  retur?: "stor" | "ukendt";
 }
 export interface Raknad {
   rader: Raknadrad[];
@@ -285,6 +285,7 @@ export function raknaKurv(begaran: unknown, k: Pick<Katalog, "varor" | "priser">
     const hogst = pris === null ? 0 : Math.min(lager, HOGST_PER_RAD);
     const antal = Math.min(r.n, hogst);
     const bild = vara.bilder[variant.bild ?? 0] ?? vara.bilder[0];
+    const slags = returslags(vara.paket);
     return {
       v: r.v,
       t: r.t,
@@ -297,7 +298,7 @@ export function raknaKurv(begaran: unknown, k: Pick<Katalog, "varor" | "priser">
       antal,
       hogst,
       status: antal === 0 ? "udsolgt" : antal < r.n ? "faerre" : "ok",
-      ...(erStor(vara.paket) ? { stor: true as const } : {}),
+      ...(slags === "pakke" ? {} : { retur: slags }),
     };
   });
   return {

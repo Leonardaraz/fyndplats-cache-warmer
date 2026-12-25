@@ -169,7 +169,7 @@ export function Ordrebekraeftelse({ o, dato }: { o: Ordre; dato: string }) {
         <Link href={absolut("/fortryd-aftale")} style={link}>
           Fortryd aftale
         </Link>{" "}
-        på siden, skriv til os, eller brug den vedhæftede formular. Du skal sende varen tilbage senest {LOVENS_DAGE} dage efter, at du har fortrudt, og du betaler selv returfragten til vores lager i Tyskland.
+        på siden, skriv til os, eller brug den vedhæftede formular. Du skal sende varen tilbage senest {LOVENS_DAGE} dage efter, at du har fortrudt, og du betaler selv returfragten til vores returlager i EU.
       </Text>
       <Text style={{ ...text.body, fontSize: "14px" }}>Du har 2 års reklamationsret efter købeloven. Handelsbetingelserne og fortrydelsesformularen er vedhæftet. Gem e-mailen: den er din kvittering og dit købsbevis.</Text>
       <Link href="https://europa.eu/youreurope/garantier">
@@ -295,7 +295,7 @@ export function Fortrydelseskvittering({ f }: { f: Fortrydelse }) {
       <Text style={text.h2}>Hvad sker der nu?</Text>
       <Text style={text.body}>Er varen ikke sendt, annullerer vi ordren og ophæver reservationen. Så skal du ikke gøre noget.</Text>
       <Text style={text.body}>
-        Har du fået varen, sender vi dig returadressen på e-mail inden for 1 hverdag. Send ikke varen før. Du skal sende den senest {LOVENS_DAGE} dage efter i dag, og du betaler selv fragten til vores lager i Tyskland. Brug et nummer, der
+        Har du fået varen, sender vi dig returadressen på e-mail inden for 1 hverdag. Send ikke varen før. Du skal sende den senest {LOVENS_DAGE} dage efter i dag, og du betaler selv fragten til vores returlager i EU. Brug et nummer, der
         kan spores, og gem kvitteringen.
       </Text>
       <Text style={text.body}>Vi betaler tilbage senest {LOVENS_DAGE} dage efter i dag. Vi kan vente, til vi har fået varen, eller til du har vist, at den er sendt.</Text>

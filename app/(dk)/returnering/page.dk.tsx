@@ -28,7 +28,7 @@ export default async function Returnering() {
         <li>Vi betaler tilbage samme vej, som du betalte. Er pengene kun reserveret, ophæver vi reservationen.</li>
       </ol>
       <h2>Hvad koster det?</h2>
-      <p>Du betaler selv for at sende varen til Tyskland. En almindelig pakke bestiller du hos det pakkefirma, du vil bruge.</p>
+      <p>Du betaler selv for at sende varen til returlageret. En almindelig pakke bestiller du hos det pakkefirma, du vil bruge.</p>
       <p>
         {STOR_REGEL} Så bestiller du en transport, og den koster cirka {STOR_RETUR} Det står ved varen, om den er for stor til almindelig pakke.
       </p>

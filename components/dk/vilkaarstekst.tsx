@@ -86,7 +86,7 @@ export function Vilkaarstekst({ inst, rod = "" }: { inst: Pick<Installningar, "l
       <p>Du skal sende varen tilbage uden unødig forsinkelse og senest {LOVENS_DAGE} dage efter, at du har meddelt os, at du fortryder. {RETURLAGER}</p>
       <h3>Du betaler returfragten</h3>
       <p>
-        Du betaler selv for at sende varen tilbage, og du har ansvaret for pakken, til den er fremme. Send den med et nummer, der kan spores, og gem kvitteringen. {STOR_REGEL} Så bestiller du selv en transport til Tyskland, og den koster cirka{" "}
+        Du betaler selv for at sende varen tilbage, og du har ansvaret for pakken, til den er fremme. Send den med et nummer, der kan spores, og gem kvitteringen. {STOR_REGEL} Så bestiller du selv en transport til returlageret, og den koster cirka{" "}
         {STOR_RETUR} Det står ved varen, om den er for stor til almindelig pakke.
       </p>
       <h3>Varens stand</h3>

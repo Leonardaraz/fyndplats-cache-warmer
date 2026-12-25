@@ -16,7 +16,7 @@ import type { Raknad } from "../../lib/dk/katalog";
 import { mejlForslag, provKunde, spaerretBesked, spaerretOmraade, type Fejl, type Felt, type Kunde } from "../../lib/dk/kasse/felter";
 import { BETALINGSFELT, elementer, fakturering } from "../../lib/dk/kasse/stripe-felt";
 import { kr } from "../../lib/dk/pris";
-import { STOR_RETUR } from "../../lib/dk/returfragt";
+import { returfragtIKassen } from "../../lib/dk/returfragt";
 import { maal } from "../../lib/dk/maaling";
 import { Mark } from "../mark";
 import { Betalingsmaerker } from "./betalingsmaerker";
@@ -107,7 +107,7 @@ export function Kassefod({ mejl, telefon, navn }: { mejl: string; telefon: strin
 }
 
 function Oversigt({ raknad, leveranstid }: { raknad: Raknad; leveranstid: string }) {
-  const stor = raknad.rader.filter((r) => r.stor && r.antal > 0);
+  const returfragt = returfragtIKassen(raknad.rader.filter((r) => r.antal > 0));
   return (
     <>
       <div className={s.sidRubrikRad}>
@@ -151,12 +151,7 @@ function Oversigt({ raknad, leveranstid }: { raknad: Raknad; leveranstid: string
           <dd>{kr(raknad.sumOre / 100)}</dd>
         </div>
       </dl>
-      {stor.length > 0 && (
-        <p className="dk-returfragt">
-          Fortryder du, betaler du selv returfragten. {stor.length === raknad.rader.length ? "Varen er" : `${stor.map((r) => r.namn).join(" og ")} er`} for stor til almindelig pakke, og transporten til vores returlager i Tyskland koster
-          cirka {STOR_RETUR}
-        </p>
-      )}
+      {returfragt && <p className="dk-returfragt">{returfragt}</p>}
     </>
   );
 }

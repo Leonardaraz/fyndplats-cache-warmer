@@ -5,12 +5,12 @@ import { mobilnavn } from "../../../lib/dk/betalsaet";
 import { adresselinje, bolag } from "../../../lib/dk/butik";
 import { virksomhed } from "../../../lib/dk/seo";
 
-export const generateMetadata = tekstMeta("/om-os", "Om os", "Fyndplats sælger møbler, havemøbler, drivhuse og udstyr til hjemmet. Læs, hvem der står bag, og hvordan du får fat i os.");
+export const generateMetadata = tekstMeta("/om-os", "Om os", "Fyndplats sælger møbler, drivhuse, værktøj og udstyr til hjem, have og bil. Læs, hvem der står bag, og hvordan du får fat i os.");
 
 export default function OmOs() {
   const b = bolag();
   return (
-    <Side titel="Om os" led="Fyndplats er en webshop med møbler, ting til haven og udstyr til hjemmet, kæledyr og fritid.">
+    <Side titel="Om os" led="Fyndplats er en webshop med møbler, værktøj, ting til haven og udstyr til bil, kæledyr og fritid.">
       <Schema data={virksomhed()} />
       <p>Vi begyndte i Sverige i 2021 og sælger i dag også til Danmark. Vi vælger varer, der gør hverdagen lettere, og skriver mål, materialer og vægt ved hver vare, så du kan se, om den passer hos dig.</p>
       <h2>Sådan handler du hos os</h2>
