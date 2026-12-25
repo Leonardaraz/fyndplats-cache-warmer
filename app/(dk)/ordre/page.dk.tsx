@@ -4,6 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { KoebIgen } from "../../../components/dk/koeb-igen";
+import { SkrivOmtale } from "../../../components/dk/skriv-omtale";
+import { egneForOrdre } from "../../../lib/dk/anmeldelse-deps";
 import { bildAdress } from "../../../lib/dk/billede";
 import { hamtaInstallningar } from "../../../lib/dk/data";
 import { kassedeps } from "../../../lib/dk/kasse/deps";
@@ -27,6 +29,7 @@ export default async function Ordreside({ searchParams }: { searchParams: Promis
   const status = o && STATUS[o.status];
   if (!o || !status || o.noegle !== k) notFound();
   const wix = o.wixOrdre ? await kassedeps.wixHent(o.wixOrdre).catch(() => null) : null;
+  const skrevet = o.status === "trukket" ? await egneForOrdre(o) : new Map();
   const pakker = (wix?.forsendelser ?? []).filter((f) => f.nummer);
   return (
     <section className="dk-side">
@@ -84,6 +87,20 @@ export default async function Ordreside({ searchParams }: { searchParams: Promis
           <div className="dk-knapper">
             <KoebIgen linjer={o.linjer.map((l) => ({ v: l.v, t: l.t, n: l.antal }))} />
           </div>
+        )}
+        {o.status === "trukket" && (
+          <>
+            <h2>Hvad synes du om varen?</h2>
+            <p>Din omtale hjælper andre med at vælge.</p>
+            <div className="dk-omtalevalg">
+              {[...new Map(o.linjer.map((l) => [l.v, l] as const)).values()].map((l) => (
+                <div key={l.v}>
+                  {o.linjer.length > 1 && <p>{l.navn}</p>}
+                  <SkrivOmtale o={o._id} k={o.noegle} v={l.v} navn={l.navn} forrige={skrevet.get(l.v)} />
+                </div>
+              ))}
+            </div>
+          </>
         )}
         <h2>Leveringsadresse</h2>
         <p>

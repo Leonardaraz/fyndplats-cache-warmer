@@ -19,11 +19,11 @@ const ANMAEL_MS = 16 * 60_000;
 export async function GET(req: Request): Promise<Response> {
   const hemlighed = process.env.CRON_SECRET;
   if (!hemlighed || req.headers.get("authorization") !== `Bearer ${hemlighed}`) return Response.json({ ok: false }, { status: 401 });
-  const [priser, varor, kategorier, inst, fundrader] = await andrade(TILLBAKA_MS, K_DK.priser, K_DK.varor, K_DK.kategorier, K_DK.installningar, K_DK.fund);
+  const [priser, varor, kategorier, inst, fundrader, omtaler] = await andrade(TILLBAKA_MS, K_DK.priser, K_DK.varor, K_DK.kategorier, K_DK.installningar, K_DK.fund, K_DK.anmeldelser);
   const id = (r: Record<string, unknown>) => String(r._id);
   const fund = [...new Set([...skiftede(await hamtaFund(true), Date.now()), ...fundrader.map((r) => String(r.vare))])];
   const aendret = {
-    varer: [...new Set([...priser, ...varor].map(id))],
+    varer: [...new Set([...[...priser, ...varor].map(id), ...omtaler.map((r) => String(r.vare))])],
     adresser: varor.flatMap((r) => (typeof r.adress === "string" ? [r.adress] : [])),
     kategorier: kategorier.map(id),
     fund,

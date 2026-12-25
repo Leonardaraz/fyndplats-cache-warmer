@@ -15,6 +15,8 @@ export interface Omtale {
   tekst: string;
   dato?: string;
   billeder: Bild[];
+  /** Skrevet af en, der har købt varen hos os. */
+  koebt?: true;
 }
 export interface Omtalesum {
   antal: number;

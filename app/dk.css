@@ -60,6 +60,10 @@
 .dk-omtaleliste p{margin:0}
 .dk-omtale-top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-bottom:8px!important;font-size:var(--text-sm)}
 .dk-omtale-top>span:last-child{color:var(--soft)}
+.dk-verificeret{color:#1a7a43;font-weight:600}
+.dk-omtalevalg{display:grid;gap:16px}
+.dk-omtalevalg p{margin:0 0 8px;font-weight:600}
+.dk-skriv-omtale .btn{margin-top:12px}
 .dk-omtale-billeder{display:flex;gap:8px;margin-top:12px}
 .dk-omtale-billeder img{border-radius:8px;object-fit:cover}
 .dk-besked{margin:12px 0 0;padding:16px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface-1)}

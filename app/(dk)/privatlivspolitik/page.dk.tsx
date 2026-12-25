@@ -26,6 +26,9 @@ export default function Privatlivspolitik() {
           <strong>Når du beder om besked om en udsolgt vare:</strong> din e-mail. Vi sender én mail, når varen er på lager igen, og så sletter vi adressen. Kommer varen ikke igen, sletter vi den efter et år (litra b).
         </li>
         <li>
+          <strong>Når du skriver en omtale:</strong> dine initialer, karakteren, teksten og ordrenummeret. Vi viser initialerne, karakteren og teksten på varen, så andre kan vælge rigtigt (litra f). Skriv til os, hvis du vil have din omtale fjernet.
+        </li>
+        <li>
           <strong>Når du logger ind på Min konto:</strong> din e-mail, dine ordrer hos os og dit medlemsniveau. Vi sender en kode til adressen, og der er ingen adgangskode. Koden og din IP-adresse gemmer vi kun i omskrevet form, og de bliver slettet efter
           to døgn (litra b).
         </li>

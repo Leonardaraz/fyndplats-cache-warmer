@@ -14,6 +14,7 @@ const dato = (d: string) => {
 
 export function Omtaler({ omtaler, sum }: { omtaler: Omtale[]; sum: Omtalesum }) {
   const [alle, setAlle] = useState(false);
+  const egne = omtaler.filter((o) => o.koebt).length;
   const viste = alle ? omtaler : omtaler.slice(0, FOERSTE);
   return (
     <section className="pdp-section dk-omtaler" id="omtaler">
@@ -22,8 +23,10 @@ export function Omtaler({ omtaler, sum }: { omtaler: Omtale[]; sum: Omtalesum })
         <Stjerner snit={sum.snit} /> <strong>{snitTekst(sum.snit)} af 5</strong> ud fra {sum.antal.toLocaleString("da-DK")} {sum.antal === 1 ? "bedømmelse" : "bedømmelser"}
       </p>
       <p className="dk-omtaler-kilde">
-        Karakteren kommer fra producenten og er givet af købere i flere lande, også af varens andre størrelser og farver. Både gode og dårlige karakterer tæller med.
-        {omtaler.length > 0 && " Teksterne er oversat til dansk, og de længste er forkortet. Vi viser alle dem, vi har fået, som handler om varen."}
+        {sum.antal > egne &&
+          `Karakteren kommer fra producenten${egne ? " og fra vores egne kunder" : ""} og er givet af købere i flere lande, også af varens andre størrelser og farver. Både gode og dårlige karakterer tæller med. `}
+        {egne > 0 && "Omtaler med »Verificeret køb« er skrevet af kunder, der har købt varen her, fra deres egen ordre. Dem viser vi alle, også de kritiske. "}
+        {omtaler.length > egne && `${egne ? "De andre tekster" : "Teksterne"} er oversat til dansk, og de længste er forkortet. Vi viser alle dem, vi har fået, som handler om varen.`}
       </p>
       {viste.length > 0 && (
         <ul className="dk-omtaleliste">
@@ -33,6 +36,7 @@ export function Omtaler({ omtaler, sum }: { omtaler: Omtale[]; sum: Omtalesum })
                 <span className="sr-only">{o.stjerner} af 5 stjerner</span>
                 <Stjerner snit={o.stjerner} />
                 <strong>{o.navn}</strong>
+                {o.koebt && <span className="dk-verificeret">✓ Verificeret køb</span>}
                 {o.dato && <span>{dato(o.dato)}</span>}
               </p>
               <p>{o.tekst}</p>

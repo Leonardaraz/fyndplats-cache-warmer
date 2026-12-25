@@ -15,6 +15,7 @@ import { revalidatePath } from "next/cache";
 import { kortLivslangd } from "../kort-livslangd";
 import { allaRader, fraga, hamta, type Rad } from "../wix-lager";
 import { tillIndlaeg, type Indlaeg } from "./blog";
+import { egneOmtaler, samletKarakter, tillAnmeldelse } from "./anmeldelse";
 import { tillOmtaler, type Omtale } from "./omtaler";
 import { dagensFund, FRIST_MS, medFund, tillFund, type Fund } from "./fund";
 import { byggKatalog, medFoerpris, raknaKurv, type Katalog, type Raknad, type Vararad } from "./katalog";
@@ -44,6 +45,7 @@ interface Fil {
   blog?: Rad[];
   fund?: Rad[];
   omtaler?: Rad[];
+  anmeldelser?: Rad[];
   installningar?: Rad;
 }
 const lokalFil = process.env.VERCEL ? undefined : process.env.DK_DATA;
@@ -59,6 +61,7 @@ const nySpejle = () => ({
   priser: spejl({ alle: () => iDelar(K_DK.priser, PRISFALT), siden: siden(K_DK.priser, PRISFALT) }, { friskMs: LISTOR_MS }),
   kategorier: spejl({ alle: () => alle(K_DK.kategorier), siden: siden(K_DK.kategorier) }, { friskMs: LISTOR_MS }),
   blog: spejl({ alle: () => alle(K_DK.blog, { falt: BLOGFALT }), siden: siden(K_DK.blog, BLOGFALT) }, { friskMs: LISTOR_MS }),
+  anmeldelser: spejl({ alle: () => alle(K_DK.anmeldelser), siden: siden(K_DK.anmeldelser) }, { friskMs: LISTOR_MS }),
   fund: spejl({ alle: () => alle(K_DK.fund, { filter: { dag: { $gte: ugeSiden() } } }), siden: siden(K_DK.fund) }, { friskMs: SNART_MS }),
   installningar: spejl({ alle: () => alle(K_DK.installningar), siden: siden(K_DK.installningar) }, { friskMs: SNART_MS }),
 });
@@ -83,16 +86,17 @@ export type Butik = Katalog & { index: Sokindex };
 
 /** Varorna, priserna och kategorierna, som de såg ut för högst fem minuter sedan. */
 export async function hamtaKatalog(frisk = false): Promise<Butik> {
-  const [{ aabnet }, varor, priser, kategorier] = await Promise.all([hamtaInstallningar(), ur("varor", frisk), ur("priser", frisk), ur("kategorier", frisk)]);
+  const [{ aabnet }, varor, priser, kategorier, egne] = await Promise.all([hamtaInstallningar(), ur("varor", frisk), ur("priser", frisk), ur("kategorier", frisk), ur("anmeldelser", frisk)]);
   // Det tidigare priset beror på dagen, så dagen är en del av nyckeln.
-  const nyckel = [varor.version, priser.version, kategorier.version, aabnet, new Date().toISOString().slice(0, 10)].join();
-  if (lokalFil || minne.byggd?.nyckel !== nyckel) minne.byggd = { nyckel, butik: byggButik([varor, priser, kategorier].map((x) => [...x.rader.values()]), aabnet) };
+  const nyckel = [varor.version, priser.version, kategorier.version, egne.version, aabnet, new Date().toISOString().slice(0, 10)].join();
+  if (lokalFil || minne.byggd?.nyckel !== nyckel) minne.byggd = { nyckel, butik: byggButik([varor, priser, kategorier, egne].map((x) => [...x.rader.values()]), aabnet) };
   return minne.byggd!.butik;
 }
 
-function byggButik([varor, priser, kategorier]: Rad[][], aabnet: string | null): Butik {
+function byggButik([varor, priser, kategorier, egne]: Rad[][], aabnet: string | null): Butik {
+  const anmeldt = Map.groupBy(egne.flatMap((r) => tillAnmeldelse(r) ?? []), (a) => a.vare);
   const katalog = byggKatalog(
-    varor.flatMap((r) => tillVara(r) ?? []),
+    varor.flatMap((r) => tillVara(r) ?? []).map((v) => (anmeldt.has(v._id) ? { ...v, karakter: samletKarakter(v.karakter, anmeldt.get(v._id)!) } : v)),
     new Map(priser.map((r) => [String(r._id), medFoerpris(tillPris(r), Date.now(), aabnet)] as const)),
     kategorier.flatMap((r) => tillKategori(r) ?? []),
   );
@@ -149,7 +153,11 @@ export function fornyFund(adresser: string[]): void {
 const omtaleraden = async (id: string): Promise<Rad | null | undefined> =>
   lokalFil ? (await lasFil()).omtaler?.find((r) => r._id === id) : utanSpar(() => hamta(K_DK.omtaler, id));
 
-export const hamtaOmtaler = async (id: string): Promise<Omtale[]> => tillOmtaler(await omtaleraden(id));
+/** Kundernes egne først, så dem, producenten har fået. */
+export async function hamtaOmtaler(id: string): Promise<Omtale[]> {
+  const [egne, andre] = await Promise.all([raderna("anmeldelser"), omtaleraden(id)]);
+  return [...egneOmtaler(egne.flatMap((r) => (r.vare === id ? (tillAnmeldelse(r) ?? []) : []))), ...tillOmtaler(andre)];
+}
 
 export async function hamtaInstallningar(): Promise<Installningar> {
   // Lokalt finns ingen postadress än. Hos Vercel avgör den om butiken får vara öppen.

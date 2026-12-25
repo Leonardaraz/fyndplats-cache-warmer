@@ -9,6 +9,8 @@ export const K_DK = {
   fund: "FyndplatsDkFund",
   /** Köparnas omdömen på danska, en rad per vara. */
   omtaler: "FyndplatsDkOmtaler",
+  /** Kundernes egne omtaler, en række per ordre og vare. */
+  anmeldelser: "FyndplatsDkAnmeldelser",
   /** En rad per påbörjat köp, och köpets hela liv. */
   ordrer: "FyndplatsDkOrdrar",
   /** Saker som bara får göras en gång: raden finns = gjort. */
