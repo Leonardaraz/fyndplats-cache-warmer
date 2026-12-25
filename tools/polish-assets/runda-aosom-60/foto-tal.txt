@@ -1,0 +1,3 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+8dec2f2c 204 måttskiss: markyta
+8dec2f2c 119 måttskiss: markyta
