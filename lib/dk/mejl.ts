@@ -16,11 +16,11 @@ const FRA = process.env.RESEND_FROM || `Fyndplats <ordre@${DK.doman.replace(/^ww
 
 const dato = (iso: string | Date) => new Date(iso).toLocaleDateString("da-DK", { timeZone: "Europe/Copenhagen", day: "numeric", month: "long", year: "numeric" });
 
-async function send(m: { til: string; emne: string; react?: ReactElement; tekst?: string; bilag?: Bilag[]; noegle: string }): Promise<void> {
+async function send(m: { til: string; svarTil?: string; emne: string; react?: ReactElement; tekst?: string; bilag?: Bilag[]; noegle: string }): Promise<void> {
   const key = process.env.RESEND_API_KEY;
   if (!key) throw new Error("RESEND_API_KEY saknas");
   const svar = await new Resend(key).emails.send(
-    { from: FRA, to: m.til, replyTo: bolag().mejl, subject: m.emne, ...(m.react ? { react: m.react } : { text: m.tekst ?? "" }), ...(m.bilag ? { attachments: m.bilag } : {}) },
+    { from: FRA, to: m.til, replyTo: m.svarTil ?? bolag().mejl, subject: m.emne, ...(m.react ? { react: m.react } : { text: m.tekst ?? "" }), ...(m.bilag ? { attachments: m.bilag } : {}) },
     { idempotencyKey: m.noegle },
   );
   if (svar.error) throw new Error(`Resend: ${svar.error.message}`);
@@ -54,6 +54,9 @@ export const sendPaaLager = (til: string, v: Beskedvare, noegle: string): Promis
 /** Koden og linket til "Min konto". Nøglen er linkets: samme mail sendes aldrig to gange. */
 export const sendLoginkode = (til: string, kode: string, token: string): Promise<void> =>
   send({ til, emne: `${kode} er din kode til Fyndplats`, react: Loginkode({ kode, token }), noegle: `dk-login-${token.slice(0, 24)}` });
+
+/** Kundens spørgsmål til kundeservice. Svaret går til kunden. */
+export const sendSpoergsmaal = (svarTil: string, emne: string, tekst: string, noegle: string): Promise<void> => send({ til: bolag().mejl, svarTil, emne, tekst, noegle });
 
 /** Till Leonard, på svenska. */
 export const sendTilOs = (emne: string, tekst: string, noegle: string): Promise<void> => send({ til: process.env.OPS_ALERT_EMAIL || bolag().mejl, emne, tekst, noegle });

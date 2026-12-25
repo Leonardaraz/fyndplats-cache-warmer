@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Schema } from "../../../components/dk/broedkrummer";
 import { Side, tekstMeta } from "../../../components/dk/side";
+import { Spoerg } from "../../../components/dk/spoerg";
 import { bolag } from "../../../lib/dk/butik";
 import { hamtaInstallningar } from "../../../lib/dk/data";
 import { sporgsmaalSchema } from "../../../lib/dk/seo";
@@ -28,6 +29,7 @@ export default async function Kundeservice() {
         <Link href="/fortryd-aftale">Fortryd aftale</Link>
         <Link href="/reklamation">Reklamation</Link>
       </div>
+      <Spoerg mejl={b.mejl} />
       <h2>Spørgsmål og svar</h2>
       <div className="pdp-flikar">
         {fragor.map(([q, a]) => (

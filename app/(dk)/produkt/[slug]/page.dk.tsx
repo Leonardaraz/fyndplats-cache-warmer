@@ -8,10 +8,12 @@ import { hamtaFund, hamtaInstallningar, hamtaKatalog, hamtaOmtaler, hamtaVara } 
 import { medFund, trinNu, type Fund } from "../../../../lib/dk/fund";
 import { variantPris } from "../../../../lib/dk/katalog";
 import { tillatelser } from "../../../../lib/dk/lage";
+import { oenskelink } from "../../../../lib/dk/oenske";
 import { returOpsummering } from "../../../../lib/dk/retur";
 import { returfragtFor } from "../../../../lib/dk/returfragt";
 import { sideMeta, sporgsmaalSchema, vareSchema } from "../../../../lib/dk/seo";
 import { BRUGSANVISNING, hamtaProducent } from "../../../../lib/dk/sikkerhed";
+import { spoergLink } from "../../../../lib/dk/spoerg";
 import { kortLivslangd } from "../../../../lib/kort-livslangd";
 
 export const revalidate = 86400;
@@ -70,6 +72,7 @@ export default async function Vareside({ params }: Props) {
         leveranstid={inst.leveranstid}
         returdage={inst.returdage}
         returfragt={returfragtFor(vare.paket)}
+        oenske={oenskelink(vare.adress)}
       />
       <div className="pdp-detail">
         {tekst.mal.length > 0 && (
@@ -163,6 +166,15 @@ export default async function Vareside({ params }: Props) {
                 <p>
                   {returOpsummering(inst.returdage)} Du betaler selv for at sende den retur. {returfragtFor(vare.paket) ?? "Varen kan sendes som almindelig pakke."}{" "}
                   <a href="/returnering">Læs om fortrydelse og returnering</a>
+                </p>
+              </div>
+            </details>
+            <details className="pdp-flik">
+              <summary>Spørg om varen</summary>
+              <div className="pdp-flik-body">
+                <p>Er du i tvivl om noget, så skriv til os. Vi svarer normalt inden for 1–2 hverdage.</p>
+                <p>
+                  <a href={spoergLink(vare.adress)}>Stil et spørgsmål om varen</a>
                 </p>
               </div>
             </details>

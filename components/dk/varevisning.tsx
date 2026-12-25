@@ -44,6 +44,8 @@ interface Props {
   returdage: number;
   /** Vad en retur av en för stor vara kostar, eller null när den går med posten. */
   returfragt: string | null;
+  /** Linket, der lægger varen på en ønskeliste hos GoWish. */
+  oenske: string;
 }
 
 const HOVED = "(min-width: 1180px) 542px, (min-width: 900px) 46vw, 100vw";
@@ -132,7 +134,7 @@ const Ikon = ({ d }: { d: string }) => (
   </svg>
 );
 
-export function Varevisning({ vare, omt, noegle, kop, oppnar, leveranstid, returdage, returfragt }: Props) {
+export function Varevisning({ vare, omt, noegle, kop, oppnar, leveranstid, returdage, returfragt, oenske }: Props) {
   const lager = (id: string) => vare.priser[vare.varianter.findIndex((v) => v.id === id)]?.lager ?? 0;
   const [variant, setVariant] = useState(() => startVariant(vare.varianter, lager));
   const [antal, setAntal] = useState(1);
@@ -308,7 +310,20 @@ export function Varevisning({ vare, omt, noegle, kop, oppnar, leveranstid, retur
               <GivBesked v={vare.id} t={variant?.id ?? null} />
             </>
           )}
-          <Hjerte id={vare.id} navn={vare.navn} stor />
+          <div className="dk-gem">
+            <Hjerte id={vare.id} navn={vare.navn} stor />
+            {kop && koebbar && (
+              <a className="dk-oenske" href={oenske} target="_blank" rel="noopener noreferrer nofollow">
+                <svg viewBox="0 0 26 16" width="26" height="16" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    d="M21.6 6.26c-.6 0-1.2.06-1.75.28.16-.4.24-.83.23-1.25a3.27 3.27 0 0 0-3.23-3.28c-1.06 0-2.05.53-2.66 1.41C14.07 2.01 11.92 0 9.5 0 4.73 0 3.88 5.1 4.73 6.54 3.13 6.12 0 7.24 0 10.71c0 2.46 2.38 4.06 4.42 4.49 2.15.44 12.43.98 17.17 0C23.39 14.83 26 13.67 26 10.73c0-2.45-2.24-4.48-4.4-4.47z"
+                  />
+                </svg>
+                Tilføj til GoWish
+              </a>
+            )}
+          </div>
           <div className="pdp-trust">
             <span>
               <Ikon d="M4 12v8h16v-8M2.5 7.5h19V12h-19zM12 7.5V20M12 7.5S10.5 3 8 3.6 8 7.5 12 7.5zM12 7.5S13.5 3 16 3.6 16 7.5 12 7.5z" />

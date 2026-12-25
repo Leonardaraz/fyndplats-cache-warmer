@@ -5,6 +5,7 @@
 import { useEffect, useRef, useState } from "react";
 import s from "../../app/kassa/kassa.module.css";
 import { provFortrydelse, type Feltfejl, type Felter } from "../../lib/dk/fortrydelse";
+import { Felt } from "./felt";
 
 const FELTER: { navn: keyof Felter; etiket: string; auto?: string; type?: string }[] = [
   { navn: "navn", etiket: "Navn", auto: "name" },
@@ -113,38 +114,22 @@ export function Fortryd({ mejl }: { mejl: string }) {
       <h2 ref={overskrift} tabIndex={-1}>
         Dine oplysninger
       </h2>
-      {FELTER.map((x) => {
-        const besk = fejl[x.navn as keyof Feltfejl];
-        return (
-          <div key={x.navn} className={s.falt}>
-            <div className={`${s.faltRam}${besk ? ` ${s.faltRamFel}` : ""}`}>
-              <input
-                className={s.input}
-                id={`f-${x.navn}`}
-                name={x.navn}
-                type={x.type ?? "text"}
-                autoComplete={x.auto ?? "off"}
-                placeholder=" "
-                value={f[x.navn]}
-                aria-invalid={besk ? true : undefined}
-                aria-describedby={besk ? `ff-${x.navn}` : undefined}
-                onChange={(e) => {
-                  setF({ ...f, [x.navn]: e.target.value });
-                  setFejl({ ...fejl, [x.navn]: undefined });
-                }}
-              />
-              <label className={s.etikett} htmlFor={`f-${x.navn}`}>
-                {x.etiket}
-              </label>
-            </div>
-            {besk && (
-              <p className={s.felText} id={`ff-${x.navn}`} role="alert">
-                {besk}
-              </p>
-            )}
-          </div>
-        );
-      })}
+      {FELTER.map((x) => (
+        <Felt
+          key={x.navn}
+          id={`f-${x.navn}`}
+          navn={x.navn}
+          etiket={x.etiket}
+          type={x.type}
+          auto={x.auto}
+          vaerdi={f[x.navn]}
+          fejl={fejl[x.navn as keyof Feltfejl]}
+          skift={(v) => {
+            setF({ ...f, [x.navn]: v });
+            setFejl({ ...fejl, [x.navn]: undefined });
+          }}
+        />
+      ))}
       <button type="submit" className="btn btn-primary">
         Fortsæt
       </button>
