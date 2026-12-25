@@ -1,0 +1,1 @@
+bygg-axelfacit.py 115d0c52 har en måttrad utan axelbokstäver i källan; måttritningen (bild 3) visar 101 cm längd, 62 cm bredd och 51 cm höjd, som texten säger
