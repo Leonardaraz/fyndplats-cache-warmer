@@ -1,0 +1,63 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "17bebbab": {
+  "tyska": "352L x 207H cm",
+  "svenska": "",
+  "bokstaver": "LH",
+  "hojd": 207,
+  "bredd": 352
+ },
+ "20ab1c89": {
+  "tyska": "61B x 4T x 61H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 4,
+  "hojd": 61,
+  "bredd": 61
+ },
+ "67868d43": {
+  "tyska": "60L x 30B x 30H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 30,
+  "bredd": 60,
+  "djup": 30
+ },
+ "6afc53d9": {
+  "tyska": "31B x 23T x 84,5H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 23,
+  "hojd": 84.5,
+  "bredd": 31
+ },
+ "7725ea48": {
+  "tyska": "80B x 34T x 180H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 34,
+  "hojd": 180,
+  "bredd": 80
+ },
+ "a41432b5": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Halterungsmaße: 53L x 19B x 48-68H cm | ✔ Montagelochabstand: 50L x 5B cm | Mått:  53L x 19B x 68H cm"
+ },
+ "c85443f5": {
+  "tyska": "89B x 42,5T x 45H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 42.5,
+  "hojd": 45,
+  "bredd": 89
+ },
+ "f69e1c5b": {
+  "tyska": "183B x 122T x 183H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 122,
+  "hojd": 183,
+  "bredd": 183
+ }
+}
