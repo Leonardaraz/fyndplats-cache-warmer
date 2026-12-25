@@ -1,0 +1,6 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+5e4c043a 5,85 mått i måttbilden, position 3
+5e4c043a 2,95 mått i måttbilden, position 3
+5e4c043a 2,7 mått i måttbilden, position 3
+fbddb38c 52 justerbar höjd i måttbilden, position 3
+fbddb38c 82 justerbar höjd i måttbilden, position 3
