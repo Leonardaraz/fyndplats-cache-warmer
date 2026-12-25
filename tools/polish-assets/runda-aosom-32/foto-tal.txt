@@ -1,0 +1,4 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+48b39365 150 måttbild
+48b39365 117 måttbild
+48b39365 49 måttbild

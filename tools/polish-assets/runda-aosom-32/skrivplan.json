@@ -1,0 +1,317 @@
+{
+ "runda": "runda-aosom-32",
+ "produkter": [
+  {
+   "kort": "0571a3c8",
+   "pid": "0571a3c8-14ee-4477-b07c-1dedb904d52b",
+   "namn": "Elektrisk kompostkvarn 2500 W för grenar upp till 44 mm, grön",
+   "slug": "kompostkvarn-elektrisk-gron",
+   "html": "<p><span style=\"font-weight: 700\">Kompostkvarn</span> som gör grenar och grönavfall till flis som tar mindre plats.</p>\n\n<h2>Kraftig motor</h2>\n<p>2500 W och 4300 varv i minuten klarar grenar på upp till 44 mm och mjukt grönavfall.</p>\n\n<h2>Dubbla knivar</h2>\n<p>Två knivar i SK5 stål ger ett skarpt snitt.</p>\n\n<h2>Säck på 45 liter</h2>\n<p>Du tömmer mer sällan.</p>\n\n<h2>Trygg att mata</h2>\n<p>Bred tratt med tryckplatta och skydd mot överhettning och överlast.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Motor på 2500 W</p></li>\n<li><p>Grenar upp till 44 mm</p></li>\n<li><p>Säck på 45 liter</p></li>\n<li><p>Två hjul</p></li>\n<li><p>Överhettningsskydd</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 44 × 34 × 96 cm (L × B × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 2500 W</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 230 V</p></li>\n<li><p><span style=\"font-weight: 700\">Varvtal:</span> 4300 varv per minut</p></li>\n<li><p><span style=\"font-weight: 700\">Grendiameter:</span> upp till 44 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Säckens volym:</span> 45 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Hjulens diameter:</span> 18 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Sladdens längd:</span> 0,3 m</p></li>\n<li><p><span style=\"font-weight: 700\">Ljudnivå:</span> 106 dB</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Grön</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> PP-plast, SK5 stål och stålrör</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 11 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Paketmått:</span> 61 × 31 × 42 cm</p></li>\n<li><p><span style=\"font-weight: 700\">I förpackningen:</span> En kompostkvarn med uppsamlingssäck och en bruksanvisning</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Stäng av och dra ur kontakten före rengöring. Har motorn löst ut av värme får den vila i 20 minuter.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur tjocka grenar klarar den?</span></p>\n<p>Upp till 44 mm.</p>\n<p><span style=\"font-weight: 700\">Hur mycket låter den?</span></p>\n<p>Ljudnivån är 106 dB, så använd hörselskydd.</p>\n<p><span style=\"font-weight: 700\">Vad händer om motorn blir varm?</span></p>\n<p>Den stannar av sig själv. Vänta 20 minuter före nästa start.</p>\n<p><span style=\"font-weight: 700\">Hur lång är sladden?</span></p>\n<p>0,3 m, så räkna med en förlängningssladd för utebruk.</p>",
+   "seoTitel": "Kompostkvarn 2500 W, grenar 44 mm | Fyndplats",
+   "seoBesk": "Elektrisk kompostkvarn på 2500 W med dubbla stålknivar, för grenar upp till 44 mm, med 45 liters säck, två hjul och överhettningsskydd.",
+   "media": [
+    {
+     "id": "b379ce_a1ccb08cedfb420aa5ddf32c974493c8~mv2.jpg",
+     "altText": "Grön elektrisk kompostkvarn med uppsamlingssäck på vit bakgrund"
+    },
+    {
+     "id": "b379ce_c8628e50618f4746b0dc4c923ad82341~mv2.jpg",
+     "altText": "En man matar grenar i kompostkvarnen i en trädgård"
+    },
+    {
+     "id": "b379ce_e24cecaaa2824c41bf7dbb377710a8f1~mv2.jpg",
+     "altText": "En man lägger kvistar i kompostkvarnen på gräsmattan"
+    },
+    {
+     "id": "b379ce_bb773bc4c3ca45ddb52b5b8b9fc73800~mv2.jpg",
+     "altText": "Kompostkvarnen bredvid en säck med flis på en stenläggning"
+    },
+    {
+     "id": "b379ce_52f4f5de35544095ac9770651e4c6903~mv2.jpg",
+     "altText": "Måttbild: kompostkvarnens höjd, längd och bredd"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Trädgårdsmaskiner"
+   ],
+   "sku": "FP-kompostkvarn-elektrisk-gron",
+   "variantId": "679c5f60-0038-45c8-8365-0b0ad3b6407a",
+   "textHash": "2d10ea048f4a10e4",
+   "textTecken": 2446
+  },
+  {
+   "kort": "160d3fa6",
+   "pid": "160d3fa6-fe5a-49c2-b627-36fcf21d4028",
+   "namn": "Avlång odlingslåda i galvaniserad plåt, silver, 195 × 62 × 30 cm",
+   "slug": "odlingslada-avlang-plat-silver",
+   "html": "<p><span style=\"font-weight: 700\">Odlingslåda i plåt</span> för grönsaker, örter och blommor i trädgården eller på terrassen.</p>\n\n<h2>Höga sidor</h2>\n<p>Grönsaker med långa rötter får plats och den öppna botten släpper ut överskottsvatten.</p>\n\n<h2>Gummilist på kanten</h2>\n<p>Listen skyddar mot plåtens vassa överkant.</p>\n\n<h2>Byggs i olika former</h2>\n<p>Delarna är modulära, så lådan kan sättas ihop på flera sätt.</p>\n\n<h2>Gjord för utomhusbruk</h2>\n<p>Varmförzinkad och lackerad metall som håller formen.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>195 × 62 × 30 cm</p></li>\n<li><p>Galvaniserad metall</p></li>\n<li><p>Öppen botten</p></li>\n<li><p>Gummilist på kanten</p></li>\n<li><p>Modulär</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 195 × 62 × 30 cm (L × B × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Innermått:</span> 194 × 60 × 30 cm (L × B × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Sidodelar:</span> 47 × 30 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Böjda delar:</span> 51 × 30 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Silver</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Varmförzinkad och lackerad metall</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 7,1 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Paketmått:</span> 59,5 × 35 × 17 cm</p></li>\n<li><p><span style=\"font-weight: 700\">I förpackningen:</span> En odlingslåda, 20 skruvar och en bruksanvisning</p></li>\n<li><p><span style=\"font-weight: 700\">Montering:</span> Krävs</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Skölj av utsidan och torka bort jord när säsongen är slut.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Har den botten?</span></p>\n<p>Botten är öppen.</p>\n<p><span style=\"font-weight: 700\">Hur höga är sidorna?</span></p>\n<p>30 cm.</p>\n<p><span style=\"font-weight: 700\">Går den att bygga om?</span></p>\n<p>Ja, delarna kan sättas ihop i flera former.</p>\n<p><span style=\"font-weight: 700\">Är kanten vass?</span></p>\n<p>En gummilist täcker överkanten.</p>",
+   "seoTitel": "Avlång odlingslåda i plåt, 195 cm | Fyndplats",
+   "seoBesk": "Odlingslåda på 195 × 62 × 30 cm i galvaniserad metall med öppen botten, rundade gavlar och gummilist på kanten. Kan byggas i olika former.",
+   "media": [
+    {
+     "id": "b379ce_4d20ef7b0caf4c84a45e1002dfa025bb~mv2.jpg",
+     "altText": "Avlång silverfärgad odlingslåda i plåt på vit bakgrund"
+    },
+    {
+     "id": "b379ce_9b698c05ed71460fa8cf7db33290f7bd~mv2.jpg",
+     "altText": "Odlingslådan med klätterplantor bredvid ett litet växthus"
+    },
+    {
+     "id": "b379ce_5d5f2b6e2baf4457a48a595c8c7bab1b~mv2.jpg",
+     "altText": "Odlingslådan med gula blommor framför ett hus"
+    },
+    {
+     "id": "b379ce_de524dfbed72417dadbc2d75ce8d6460~mv2.jpg",
+     "altText": "Odlingslådan med plantor vid ett växthus"
+    },
+    {
+     "id": "b379ce_5ff766ff245e450d98441ec651a3115d~mv2.jpg",
+     "altText": "Måttbild: odlingslådans längd, bredd och höjd"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Odlingslådor"
+   ],
+   "sku": "FP-odlingslada-silver-avlang",
+   "variantId": "9e6602a7-70bc-4d4c-9b18-229ae7d3cb2a",
+   "textHash": "7bcd3b8077417603",
+   "textTecken": 2058
+  },
+  {
+   "kort": "2268cca0",
+   "pid": "2268cca0-2340-42a3-9fc9-35e2e60fdc7b",
+   "namn": "Blomlåda i två våningar med spaljé i gran, 85 × 45 × 150 cm",
+   "slug": "blomlada-spalje-tva-vaningar-tra",
+   "html": "<p><span style=\"font-weight: 700\">Blomlåda med spaljé</span> som ger blommor och örter två våningar och klätterväxter något att ta stöd mot.</p>\n\n<h2>Två våningar</h2>\n<p>Undre lådan rymmer 59 liter och den övre 34 liter.</p>\n\n<h2>Spaljé för klätterväxter</h2>\n<p>Gallret ger plantorna något att klättra på.</p>\n\n<h2>Krokar för verktyg</h2>\n<p>Tre krokar på sidan håller småredskapen nära.</p>\n\n<h2>Duk och dränering</h2>\n<p>Fiberduk i lådorna och hål i botten så att vattnet rinner undan.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>85 × 45 × 150 cm</p></li>\n<li><p>Två planteringslådor</p></li>\n<li><p>Spaljé</p></li>\n<li><p>Tre krokar</p></li>\n<li><p>Fiberduk och dräneringshål</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 85 × 45 × 150 cm (L × B × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Undre lådans innermått:</span> 76 × 39 × 20 cm (L × B × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Övre lådans innermått:</span> 76 × 23 × 20 cm (L × B × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Undre lådans volym:</span> 59 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Övre lådans volym:</span> 34 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Spaljéns mått:</span> 80 × 70 cm (B × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Belastbarhet:</span> 50 kg nedre lådan, 30 kg övre</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Naturträ</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Gran och fiberduk, vattenbaserad lack</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 11 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Paketmått:</span> 90 × 35 × 26 cm</p></li>\n<li><p><span style=\"font-weight: 700\">I förpackningen:</span> En blomlåda, två spaljédelar, tre krokar och en bruksanvisning</p></li>\n<li><p><span style=\"font-weight: 700\">Montering:</span> Krävs</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av träet då och då och ställ lådan torrt under vintern.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilket trä är det?</span></p>\n<p>Gran med vattenbaserad lack.</p>\n<p><span style=\"font-weight: 700\">Hur mycket jord får plats?</span></p>\n<p>59 liter i den undre lådan och 34 liter i den övre.</p>\n<p><span style=\"font-weight: 700\">Rinner vattnet ut?</span></p>\n<p>Ja, lådorna har dräneringshål.</p>\n<p><span style=\"font-weight: 700\">Hur mycket tål lådorna?</span></p>\n<p>50 kg nere och 30 kg uppe.</p>",
+   "seoTitel": "Blomlåda med spaljé i två våningar | Fyndplats",
+   "seoBesk": "Blomlåda i gran med två lådor på 59 och 34 liter, spaljé för klätterväxter, tre krokar, fiberduk och dräneringshål. 150 cm hög.",
+   "media": [
+    {
+     "id": "b379ce_d84cbf42aad34470adfbde9d54c027de~mv2.jpg",
+     "altText": "Blomlåda i ljust trä med spaljé i två våningar på vit bakgrund"
+    },
+    {
+     "id": "b379ce_d549958d74e841c98be53d82c5c44194~mv2.jpg",
+     "altText": "Blomlådan med blommor och klätterväxter mot en vägg"
+    },
+    {
+     "id": "b379ce_41952c355b6543549134e5b2de4051b7~mv2.jpg",
+     "altText": "Blomlådan med blommor vid ett vitt staket"
+    },
+    {
+     "id": "b379ce_56d8fe9f758d45fe9c7e65b51da048e7~mv2.jpg",
+     "altText": "Blomlådan mot en vit tegelvägg"
+    },
+    {
+     "id": "b379ce_b8f5b1881d074ad682562eb6ff46b8fa~mv2.jpg",
+     "altText": "Måttbild: blomlådans höjd, längd och bredd"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Odlingslådor"
+   ],
+   "sku": "FP-blomlada-spalje-tvavaningar",
+   "variantId": "c13dd6a3-afbd-40f2-aa3c-48c3ff509e95",
+   "textHash": "f56eba577efc052e",
+   "textTecken": 2425
+  },
+  {
+   "kort": "2806686b",
+   "pid": "2806686b-ac79-4cd9-86e9-440199089f28",
+   "namn": "Gångbart tunnelväxthus 250 × 200 cm med klar PVC och rullbar dörr",
+   "slug": "tunnelvaxthus-pvc-rullbar-dorr",
+   "html": "<p><span style=\"font-weight: 700\">Tunnelväxthus</span> som du kan gå in i, med plats för tre odlingsytor.</p>\n\n<h2>Rullbar dörr och fyra fönster</h2>\n<p>Dörren rullas upp och fönstren släpper in frisk luft.</p>\n\n<h2>Klar PVC</h2>\n<p>Duken släpper in ljuset och skyddar plantorna mot fukt och damm.</p>\n\n<h2>Snabb montering</h2>\n<p>Plastkopplingarna sätts ihop för hand.</p>\n\n<h2>Förankring</h2>\n<p>Sex markankare fäster växthuset i marken.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>250 × 200 × 198 cm</p></li>\n<li><p>Klar PVC</p></li>\n<li><p>Rullbar dörr</p></li>\n<li><p>Fyra fönster</p></li>\n<li><p>Verktygsfria kopplingar</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 250 × 200 × 198 cm (L × B × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Dörrens mått:</span> 140 × 155 cm (B × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Sidofönstrens mått:</span> 30 × 30 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Vindtålighet:</span> Vindklass 4</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Transparent och grön</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Stål och PVC</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 10,5 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Paketmått:</span> 114 × 23 × 19 cm</p></li>\n<li><p><span style=\"font-weight: 700\">I förpackningen:</span> Ett tunnelväxthus, sex markankare och en bruksanvisning</p></li>\n<li><p><span style=\"font-weight: 700\">Montering:</span> Krävs</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av duken med en mjuk trasa och ta ner den före hårt väder.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Går det att gå in i?</span></p>\n<p>Ja, det är ett gångbart växthus.</p>\n<p><span style=\"font-weight: 700\">Hur monteras det?</span></p>\n<p>Plastkopplingarna sätts ihop för hand.</p>\n<p><span style=\"font-weight: 700\">Tål det blåst?</span></p>\n<p>Vindklass 4. Förankra det med markankarna.</p>\n<p><span style=\"font-weight: 700\">Följer hyllorna med?</span></p>\n<p>Hyllorna på bilderna köps separat.</p>",
+   "seoTitel": "Tunnelväxthus 250 × 200 cm i PVC | Fyndplats",
+   "seoBesk": "Tunnelväxthus på 250 × 200 × 198 cm med stålstomme, klar PVC, rullbar dörr och fyra fönster. Verktygsfria kopplingar och sex markankare.",
+   "media": [
+    {
+     "id": "b379ce_7e803ed1176043b6a74b2b926de02929~mv2.jpg",
+     "altText": "Tunnelväxthus med klar plast och upprullad dörr på vit bakgrund"
+    },
+    {
+     "id": "b379ce_0f8a81779a254caeb3a0c43181a6af91~mv2.jpg",
+     "altText": "Växthuset med tomatplantor i en trädgård"
+    },
+    {
+     "id": "b379ce_5fdd84469e9a4a3cb97d24bd59b7282b~mv2.jpg",
+     "altText": "Växthuset med hyllor och krukor på en gräsmatta"
+    },
+    {
+     "id": "b379ce_82e4909bdbe8405f8aaf7c2ea84ba418~mv2.jpg",
+     "altText": "Växthuset sett från öppningen med odlingshyllor"
+    },
+    {
+     "id": "b379ce_ecc088e82eb74f21b10eb039009e96a2~mv2.jpg",
+     "altText": "Måttbild: växthusets yttermått, dörr och fönster"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Tunnelväxthus"
+   ],
+   "sku": "FP-tunnelvaxthus-pvc-rullbar",
+   "variantId": "bd0c8a21-3097-4c60-824f-df8e3c6ff313",
+   "textHash": "614fc2590fa468d8",
+   "textTecken": 2050
+  },
+  {
+   "kort": "2c0bb40c",
+   "pid": "2c0bb40c-f794-4eb3-96af-bb9a54583641",
+   "namn": "Redskapsbod i plast med två fönster och dubbeldörr, grå, 244 × 131 cm",
+   "slug": "redskapsbod-plast-tva-fonster-gra",
+   "html": "<p><span style=\"font-weight: 700\">Redskapsbod i plast</span> med trästruktur för gräsklipparen, cyklarna och verktygen.</p>\n\n<h2>Förstärkt sadeltak</h2>\n<p>Taket är gjort för snö och leder bort vatten.</p>\n\n<h2>Breda dörrar</h2>\n<p>Dubbeldörren är 116 cm bred och låses med en regel.</p>\n\n<h2>Ljus och luft</h2>\n<p>Två fönster och två ventiler håller sakerna torra och synliga.</p>\n\n<h2>Lättskötta paneler</h2>\n<p>UV-beständig plast på en stomme av aluminium.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>244 × 131 × 201 cm</p></li>\n<li><p>Dubbeldörr 116 cm</p></li>\n<li><p>Två fönster</p></li>\n<li><p>Aluminiumstomme</p></li>\n<li><p>Snölast 40 kg/m²</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Yttermått:</span> 244 × 131 × 201 cm (B × D × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Takfot:</span> 177 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Bottenmått:</span> 233 × 119 cm, 2,77 m²</p></li>\n<li><p><span style=\"font-weight: 700\">Innermått:</span> 225 × 110 cm (B × D)</p></li>\n<li><p><span style=\"font-weight: 700\">Dörröppning:</span> 116 × 165 cm (B × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Fönster:</span> 38,5 × 61,5 cm (B × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Ventiler:</span> 22,5 × 9 cm (B × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Snölast:</span> 40 kg/m²</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Grå</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> PP-plast och aluminium</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 88 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Paketmått:</span> 184 × 65 × 19,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">I förpackningen:</span> En redskapsbod, lås med nyckel, ett par handskar och en bruksanvisning</p></li>\n<li><p><span style=\"font-weight: 700\">Montering:</span> Krävs</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av panelerna med vatten och mild tvål och sopa bort snö från taket.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Går den att låsa?</span></p>\n<p>Ja, lås och nyckel följer med.</p>\n<p><span style=\"font-weight: 700\">Hur bred är dörröppningen?</span></p>\n<p>116 cm.</p>\n<p><span style=\"font-weight: 700\">Hur mycket snö tål taket?</span></p>\n<p>Upp till 40 kg per kvadratmeter.</p>\n<p><span style=\"font-weight: 700\">Hur sköts den?</span></p>\n<p>Torka av panelerna vid smuts, de klarar sol och regn.</p>",
+   "seoTitel": "Redskapsbod i plast med två fönster | Fyndplats",
+   "seoBesk": "Grå redskapsbod med trästruktur, UV-beständiga paneler, aluminiumram, två fönster, dubbeldörr med lås och förstärkt sadeltak. 2,77 m².",
+   "media": [
+    {
+     "id": "b379ce_f00a9d2a5a014a0e83c6cd5573d2e437~mv2.jpg",
+     "altText": "Grå redskapsbod i plast med sadeltak, två fönster och dubbeldörr på vit bakgrund"
+    },
+    {
+     "id": "b379ce_102b283de4f64cf8aa80937ac75884eb~mv2.jpg",
+     "altText": "Boden med öppna dörrar och hyllor fyllda med verktyg"
+    },
+    {
+     "id": "b379ce_f4fe5e2c36e24c6e9dff4595360bfa8f~mv2.jpg",
+     "altText": "Boden med stängda dörrar på ett trädäck"
+    },
+    {
+     "id": "b379ce_89b007db48dc4c6491fd49979be1527f~mv2.jpg",
+     "altText": "Boden med öppen framsida och redskap på hyllorna"
+    },
+    {
+     "id": "b379ce_250af58917d349a6b76e801422d89a6d~mv2.jpg",
+     "altText": "Måttbild: bodens yttermått, bottenmått och innermått"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Redskapsbodar & förråd"
+   ],
+   "sku": "FP-redskapsbod-gra-tva-fonster",
+   "variantId": "2df15603-7eb1-4e34-8983-529cb3be7ffb",
+   "textHash": "5f64055f30ffe3c8",
+   "textTecken": 2398
+  },
+  {
+   "kort": "2c490d4c",
+   "pid": "2c490d4c-e131-4fdf-89f6-5198d22512af",
+   "namn": "Odlingslåda på hjul i trä och metall, mörkbrun, 60 × 30 × 41 cm",
+   "slug": "odlingslada-hjul-tra-morkbrun",
+   "html": "<p><span style=\"font-weight: 700\">Odlingslåda på hjul</span> som du kan rulla dit solen är.</p>\n\n<h2>Rulla efter solen</h2>\n<p>Fyra hjul, varav två går att låsa.</p>\n\n<h2>Stadig stomme</h2>\n<p>Trälåda på pulverlackade metallben som bär 50 kg.</p>\n\n<h2>Insats och avrinning</h2>\n<p>Tyginsatsen håller jorden på plats och hålet släpper ut överskottsvatten.</p>\n\n<h2>Lätt att städa under</h2>\n<p>Lådan står 11 cm över golvet.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>60 × 30 × 41 cm</p></li>\n<li><p>Fyra hjul, två låsbara</p></li>\n<li><p>Trä och metall</p></li>\n<li><p>Tyginsats</p></li>\n<li><p>Tål 50 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 60 × 30 × 41 cm (L × B × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Planteringsyta:</span> 56,5 × 26,5 × 25 cm (L × B × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Höjd under lådan:</span> 11 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Dräneringshål:</span> 2 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Belastbarhet:</span> 50 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Mörkbrun</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Lackat barrträ och pulverlackad metall</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 7,5 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Paketmått:</span> 68 × 40 × 11 cm</p></li>\n<li><p><span style=\"font-weight: 700\">I förpackningen:</span> En odlingslåda och en bruksanvisning</p></li>\n<li><p><span style=\"font-weight: 700\">Montering:</span> Krävs</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av träet då och då och ställ lådan torrt under vintern.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Går hjulen att låsa?</span></p>\n<p>Två av de fyra hjulen går att låsa.</p>\n<p><span style=\"font-weight: 700\">Hur stor är planteringsytan?</span></p>\n<p>56,5 × 26,5 cm och 25 cm hög.</p>\n<p><span style=\"font-weight: 700\">Hur mycket tål den?</span></p>\n<p>Upp till 50 kg.</p>\n<p><span style=\"font-weight: 700\">Rinner vattnet ut?</span></p>\n<p>Ja, det finns ett dräneringshål.</p>",
+   "seoTitel": "Odlingslåda på hjul, mörkbrun | Fyndplats",
+   "seoBesk": "Mörkbrun odlingslåda på fyra hjul, två låsbara, i lackat trä och pulverlackad metall. 60 × 30 × 41 cm, tyginsats och dräneringshål, tål 50 kg.",
+   "media": [
+    {
+     "id": "b379ce_e5ccc480fdde4f50959bd49cbc861417~mv2.jpg",
+     "altText": "Mörkbrun odlingslåda på hjul på vit bakgrund"
+    },
+    {
+     "id": "b379ce_ab428f4ab0be42fdb127358e585ebf31~mv2.jpg",
+     "altText": "Odlingslådan med rosa blommor på en altan"
+    },
+    {
+     "id": "b379ce_a1e8f3bfe5794e31849318b0f66226ba~mv2.jpg",
+     "altText": "En kvinna planterar blommor i odlingslådan"
+    },
+    {
+     "id": "b379ce_fae9fffc79604843bad68ba9eac80d8a~mv2.jpg",
+     "altText": "En kvinna fyller odlingslådan med jord på en stenläggning"
+    },
+    {
+     "id": "b379ce_05a3b2a416484c6d9b567012ee9db43d~mv2.jpg",
+     "altText": "Måttbild: odlingslådans längd, bredd och höjd"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Odlingslådor"
+   ],
+   "sku": "FP-odlingslada-hjul-morkbrun",
+   "variantId": "b001c7cf-76a0-49f3-b12d-2e73aeb354e3",
+   "textHash": "69abed4969f4ba05",
+   "textTecken": 2068
+  },
+  {
+   "kort": "48b39365",
+   "pid": "48b39365-8b9c-44f9-b8bb-5351ee79e677",
+   "namn": "Hammock för två med soltak och sidohyllor, brun och grå",
+   "slug": "hammock-tva-soltak-brun-gra",
+   "html": "<p><span style=\"font-weight: 700\">Hammock för två</span> med mjuka dynor och plats för glaset vid sidan.</p>\n\n<h2>Mjuka dynor</h2>\n<p>Sits och ryggstöd har 8 cm stoppning.</p>\n\n<h2>Soltak</h2>\n<p>Taket av polyester står emot UV-strålning.</p>\n\n<h2>Hyllor på sidorna</h2>\n<p>Två sidohyllor för dryck, glasögon eller en bok.</p>\n\n<h2>Stabil stomme</h2>\n<p>Pulverlackad metall som står stadigt.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>162 × 118 × 173 cm</p></li>\n<li><p>Dyna på 8 cm</p></li>\n<li><p>Soltak</p></li>\n<li><p>Två sidohyllor</p></li>\n<li><p>Tål 220 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 162 × 118 × 173 cm (B × D × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Takets mått:</span> 150 × 117 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Sittyta:</span> 110 × 55 cm (B × D)</p></li>\n<li><p><span style=\"font-weight: 700\">Sitthöjd:</span> 49 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Dynans tjocklek:</span> 8 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Belastbarhet:</span> 220 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Brun stomme, grå dynor och tak</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Pulverlackad metall och polyester</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 41 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Paketmått:</span> 156 × 59 × 18 cm</p></li>\n<li><p><span style=\"font-weight: 700\">I förpackningen:</span> En hammock och en monteringsanvisning</p></li>\n<li><p><span style=\"font-weight: 700\">Montering:</span> Krävs</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Ta in dynorna vid regn och förvara hammocken torrt under vintern.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur många får plats?</span></p>\n<p>Två personer.</p>\n<p><span style=\"font-weight: 700\">Hur mycket tål den?</span></p>\n<p>Upp till 220 kg.</p>\n<p><span style=\"font-weight: 700\">Hur tjocka är dynorna?</span></p>\n<p>8 cm.</p>\n<p><span style=\"font-weight: 700\">Passar den på balkongen?</span></p>\n<p>Ja, den passar i trädgården, på terrassen eller på balkongen.</p>",
+   "seoTitel": "Hammock för två med sidohyllor | Fyndplats",
+   "seoBesk": "Tvåsitsig hammock med soltak, 8 cm tjocka dynor och två sidohyllor. Pulverlackad metall, 162 × 118 × 173 cm, tål 220 kg.",
+   "media": [
+    {
+     "id": "b379ce_a3eed2b6365f4b7ab7231a8b9d8dcf2f~mv2.jpg",
+     "altText": "Brun hammock för två med grå dynor och soltak på vit bakgrund"
+    },
+    {
+     "id": "b379ce_09d68d6c37b24a85ad873771883e82f1~mv2.jpg",
+     "altText": "Hammocken på en uteplats i en grönskande trädgård"
+    },
+    {
+     "id": "b379ce_743b05dc84804147b615fc00f4e29eac~mv2.jpg",
+     "altText": "Närbild på stommens led och skruvar"
+    },
+    {
+     "id": "b379ce_6102275790d0437e8c158efb153640c9~mv2.jpg",
+     "altText": "Närbild på den hålade sidohyllan och ett rör"
+    },
+    {
+     "id": "b379ce_5549bb0125fd4eb8b4f886b0e7d20a08~mv2.jpg",
+     "altText": "Måttbild: hammockens yttermått, sits och tak"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Utemöbler"
+   ],
+   "sku": "FP-hammock-tva-brun-gra",
+   "variantId": "7f50ff84-8154-4f6c-bb22-1073cf9ef736",
+   "textHash": "7c31a267981e3684",
+   "textTecken": 2092
+  },
+  {
+   "kort": "4b829d9b",
+   "pid": "4b829d9b-50af-4cc9-9acf-def0975cf229",
+   "namn": "Förrådstält med galvaniserad stomme, mörkgrått, 118 × 165 × 179 cm",
+   "slug": "forradstalt-rullbar-dorr-morkgratt",
+   "html": "<p><span style=\"font-weight: 700\">Förrådstält</span> för trädgårdsredskapen, vattenkannorna och krukorna vid husknuten.</p>\n\n<h2>Vattentät duk</h2>\n<p>PE-duk på 160 g/m² med UPF30+ och ett välvt tak som leder bort regnet.</p>\n\n<h2>Rullbar dörr</h2>\n<p>Dörren rullas upp och stängs med dragkedja i nylon.</p>\n\n<h2>Förankring</h2>\n<p>Sex markankare, sex expanderskruvar och 15 spännsnören med kula håller tältet på plats.</p>\n\n<h2>Koll på snön</h2>\n<p>Taket bär 5 kg snö per m². Sopa bort snön direkt.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>118 × 165 × 179 cm</p></li>\n<li><p>Vattentät PE-duk</p></li>\n<li><p>UPF30+</p></li>\n<li><p>Rullbar dörr</p></li>\n<li><p>Galvaniserad stomme</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 118 × 165 × 179 cm (B × D × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Innermått:</span> 116 × 160 × 176 cm (B × D × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Dörröppning:</span> 98 × 150 cm (B × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Bottenmått:</span> 124 × 171 cm (B × D)</p></li>\n<li><p><span style=\"font-weight: 700\">Stellyta:</span> 1,8 m²</p></li>\n<li><p><span style=\"font-weight: 700\">Duk:</span> PE, 160 g/m²</p></li>\n<li><p><span style=\"font-weight: 700\">Vindtålighet:</span> Vindklass 5 till 6 med förankring</p></li>\n<li><p><span style=\"font-weight: 700\">Snölast:</span> 5 kg/m²</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Mörkgrå</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> PE-duk och galvaniserad metall</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 13,5 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Paketmått:</span> 113 × 26 × 17 cm</p></li>\n<li><p><span style=\"font-weight: 700\">I förpackningen:</span> Ett förrådstält, sex markankare, sex expanderskruvar, 15 spännsnören med kula och en bruksanvisning</p></li>\n<li><p><span style=\"font-weight: 700\">Montering:</span> Krävs</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Borsta bort löv, sopa bort snö och låt duken torka före förvaring.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Är det vattentätt?</span></p>\n<p>Ja, duken är vattentät.</p>\n<p><span style=\"font-weight: 700\">Hur stor är dörren?</span></p>\n<p>98 cm bred och 150 cm hög.</p>\n<p><span style=\"font-weight: 700\">Tål det blåst?</span></p>\n<p>Vindklass 5 till 6 när det är förankrat.</p>\n<p><span style=\"font-weight: 700\">Tål det snö?</span></p>\n<p>5 kg per m². Sopa bort snön direkt.</p>",
+   "seoTitel": "Förrådstält 118 × 165 cm, mörkgrått | Fyndplats",
+   "seoBesk": "Förrådstält med galvaniserad stomme och vattentät PE-duk, UPF30+. 118 × 165 × 179 cm med rullbar dörr och förankring för vindklass 5 till 6.",
+   "media": [
+    {
+     "id": "b379ce_d403d85e2eff4eeb903f6fd8953df1c2~mv2.jpg",
+     "altText": "Mörkgrått förrådstält med upprullad dörr på vit bakgrund"
+    },
+    {
+     "id": "b379ce_6d0c2098e181443ab50e83793cd94a8f~mv2.jpg",
+     "altText": "Förrådstältet med hyllor och trädgårdsredskap i en trädgård"
+    },
+    {
+     "id": "b379ce_3b1114dc2efb4188af4d86e1c25c8adb~mv2.jpg",
+     "altText": "Förrådstältet med stängd dörr på en gräsmatta"
+    },
+    {
+     "id": "b379ce_9463e0ad27a34ae2831b928c87ca79ec~mv2.jpg",
+     "altText": "Förrådstältet med en gräsklippare innanför dörren"
+    },
+    {
+     "id": "b379ce_92fc44cce85b4d5db987f85c0839fb1f~mv2.jpg",
+     "altText": "Måttbild: förrådstältets yttermått och dörröppning"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Redskapsbodar & förråd"
+   ],
+   "sku": "FP-forradstalt-morkgratt",
+   "variantId": "99439cd2-6b81-497d-ae31-81ee5f0e3b4c",
+   "textHash": "b6b3897595b80387",
+   "textTecken": 2457
+  }
+ ]
+}
