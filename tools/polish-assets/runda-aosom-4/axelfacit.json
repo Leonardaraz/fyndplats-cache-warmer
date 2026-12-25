@@ -1,0 +1,70 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "aba5f540": {
+  "tyska": "172L x 110B x 153H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 153,
+  "bredd": 172,
+  "djup": 110
+ },
+ "b369fe45": {
+  "tyska": "113L x 57B x 77-100H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": [
+   77,
+   100
+  ],
+  "bredd": 113,
+  "djup": 57
+ },
+ "c8127c52": {
+  "tyska": "100L x 50B x 174H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 174,
+  "bredd": 100,
+  "djup": 50
+ },
+ "c9f4d77e": {
+  "tyska": "110L x 60B x 88,5H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 88.5,
+  "bredd": 110,
+  "djup": 60
+ },
+ "cc493831": {
+  "tyska": "45L x 45B x 39H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 39,
+  "bredd": 45,
+  "djup": 45
+ },
+ "d3588f33": {
+  "tyska": "239L x 159B x 190H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 190,
+  "bredd": 239,
+  "djup": 159
+ },
+ "e644ed54": {
+  "tyska": "L111 x B50 x H98 cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 98,
+  "bredd": 111,
+  "djup": 50
+ },
+ "e724c68b": {
+  "tyska": "300L x 90B x100H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 100,
+  "bredd": 300,
+  "djup": 90
+ }
+}
