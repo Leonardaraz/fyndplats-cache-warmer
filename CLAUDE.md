@@ -5710,6 +5710,29 @@ utan sidfel; utan tema hämtas ingen av temats bilder.
 **Inte provat:** Safari och en riktig iPhone (ordets glas och golvets streck
 ritas av Safaris SVG-motor).
 
+### Mellandagsrea (Leonard 2026-12-25)
+
+*"fixa på svenska sidan att under mellandagarna så har den mellandagsrea design gör den
+10/10"*. `mellandagsrea` i `SASONGSTEMAN`: annandag jul 00:00 till och med nyårsafton,
+svensk tid. Ett rött vinterrum med ordet REA som en upplyst skylt i 3D, snö som faller och
+en driva som sidan tar vid i. Toppremsan, menyns REA-knapp, listsidornas band,
+auktionsbandet, nyhetsbrevet och sidfoten följer med.
+
+☠️ **Det här temat säger "rea", så servern lägger in riktiga nedsatta varor**
+(`lib/mellandagsrea.ts`): antalet, fyra varor i toppen med sänkningen i procent av
+30-dagarspriset (avrundat nedåt), och raden "Nedsatt just nu". Färre än 24 nedsatta varor,
+och startsidan ser ut som vanligt, fast röd. Inget slutdatum och inget "upp till": varje
+varas sänkning börjar och slutar för sig.
+
+- Reans delar bär `.mr-bara` och är dolda utan temat (en regel i `app/globals.css`). Sidan
+  ligger en timme i cachen, och efter nyår visar den då butiken som vanligt ändå.
+- Det som ändrar hjältens uppställning står under `.har-rea`, som bara servern sätter.
+- Skylten och drivan är bakgrunder i temats stil, så de hämtas bara när temat gäller
+  (45 kB på dator, 33 kB på mobil). De ritas av `tools/tema/mellandagsrea/`.
+- På mobilen faller ett lager snö, och det slutar efter knappt två minuter. Två lager hade
+  legat kvar på grafikkortet under hela besöket. Mindre rörelse: snön står still.
+- En förhandsvisning bär alltid rean: `?tema=mellandagsrea`.
+
 ## Sidans kant på telefon: 16 px (Leonard 2026-11-29)
 
 *"På min skärm på iphone 16 så finns det en del dö yta till vänster och höger

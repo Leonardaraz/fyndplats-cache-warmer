@@ -6,6 +6,9 @@ import { jsonLdString, pageMeta } from "../../lib/seo";
 import { ShopBrowser } from "../../components/shopbrowser";
 import { ListaAntalText } from "../../components/lista-antal";
 import { ProductIndex } from "../../components/product-index";
+import { reaPagar } from "../../lib/mellandagsrea";
+import { aktivtTema, TEMA_PROV } from "../../lib/sasongstema";
+import { ReaSkylt, ReaSno } from "../../components/rea-skylt";
 import { REA_TITLE, REA_H1, REA_INTRO, REA_META_DESC, reaLede, saleProducts } from "../../lib/rea";
 
 // ISR 1 h — samma takt som /alla-produkter, /kategori och sitemapen. Rean byts
@@ -22,6 +25,9 @@ export async function generateMetadata(): Promise<Metadata> {
   if (rea.length === 0) meta.robots = { index: false, follow: true };
   return meta;
 }
+
+/** Om mellandagsrean gäller vid renderingen (lib/mellandagsrea.ts). */
+const reaNu = (antal: number) => reaPagar(aktivtTema(Date.now()), antal, TEMA_PROV);
 
 export default async function Rea() {
   const all = forListings(await getHelaKatalogen());
@@ -51,13 +57,18 @@ export default async function Rea() {
     numberOfItems: list.length,
   };
 
+  const rean = reaNu(list.length);
+
   return (
+    <div className={rean ? "har-rea" : undefined}>
     <div className="alla-prod">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(collectionPageLd) }} />
 
       <section className="butik-hero alla-prod-hero">
+        {rean && <ReaSno />}
         <div className="container">
+          {rean && <ReaSkylt />}
           <nav className="butik-crumbs" aria-label="Brödsmulor">
             <a href="/">Hem</a>
             <span aria-hidden="true">/</span>
@@ -120,6 +131,7 @@ export default async function Rea() {
           </div>
         </section>
       )}
+    </div>
     </div>
   );
 }
