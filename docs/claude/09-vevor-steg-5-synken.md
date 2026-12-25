@@ -313,3 +313,19 @@ skarpa körning 01:53 gick medan synken skrev sina 301 priser och stoppades av
 `fel_i_foljd`: fem Wix 429 med en HTML-sida (edge-spärren). Ingenting skrevs
 fel, och efter fem minuters paus gick resten rent
 (`16-automatisk-rea.md`, "Kört efter mergen 2026-11-26").
+
+### En vara som syns i butiken räknas som publicerad (2026-12-25)
+
+Läsaren går på registrets `draftStatus`: en publicerad vara läses var fjärde timme, och varje
+timme när lagret är tre eller färre. Ett utkast läses en gång om dygnet. Poleringen publicerar
+först i Wix och stämplar raden sedan, och när stämpeln uteblev syntes ingenting: 318 varor gick
+att köpa men lästes som utkast. En slutsåld vara kunde alltså säljas i upp till ett dygn.
+
+Ordervakten läser redan varje dygn vilka VEVOR-varor som syns i butiken
+(`lib/vevor/gpsr-vakt.ts`). Den stämplar nu de synliga som står som `pending_review`
+(`lib/vevor/stampla-synliga.ts`), och antalet står i svaret som `vevorStamplade`.
+
+- ☠️ Bara `draftStatus` och `reviewedAt` skrivs. `needsAiPolish` rörs inte, för en vara kan ha
+  blivit synlig utan att vara polerad (`05-aosom-synken/13-variantsinfo-patch-publicerar.md`).
+- ☠️ En vara med publiceringshinder stämplas aldrig. Den ska larma, inte bli godkänd.
+- Skrivningen har villkoret att raden fortfarande är `pending_review`.

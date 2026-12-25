@@ -14,6 +14,8 @@
 //     hämtningsfel — en rad per produkt med AliExpress- + sajtlänk (ersätter
 //     per-produkt- och per-körnings-mejlen som stängdes av 2026-07-14)
 //   - VEVOR-sidor publicerade utan komplett produktsäkerhet (GPSR), med Wix-id
+//     (och samma läsning stämplar synliga varor som registret kallar ogranskade,
+//     lib/vevor/stampla-synliga.ts)
 //   - Status: synk-rollup, öppna sync-larm, auktionens live/kö
 //
 // ☠️ CRONEN MEJLAR INTE (Leonard 2026-12-02: "vi behöver det inte"). Vakten
@@ -51,6 +53,9 @@ import {
 import type { WixOrder } from "@/lib/orders/types";
 import { searchProductSummaries } from "@/lib/wix/client";
 import { vevorPubliceradeUtanGpsr } from "@/lib/vevor/gpsr-vakt";
+import { stamplaSynliga } from "@/lib/vevor/stampla-synliga";
+import { patcha, satt } from "@/lib/db/wix-data-klient";
+import { col } from "@/lib/db/wix-kollektioner";
 import { wixGpsrLager } from "@/lib/vevor/gpsr-lager";
 import { sendEmail } from "@/lib/email/resend";
 import { audit } from "@/lib/audit";
@@ -186,9 +191,22 @@ export async function GET(req: NextRequest) {
     }
 
     const vevor = await vevorKoll;
+    let vevorStampel = { stamplade: 0, fel: 0 };
     if (vevor.ok) {
       extras.vevorUtanGpsr = vevor.ids.utanGpsr;
       extras.vevorSparrade = vevor.ids.sparrade;
+      // Synliga varor vars stämpel uteblev (lib/vevor/stampla-synliga.ts). Villkoret gör
+      // att en rad som ändrats sedan läsningen lämnas ifred.
+      vevorStampel = await stamplaSynliga(vevor.ids.ostamplade, (id) =>
+        patcha(
+          col("WIX_DATA_COL_MAPPINGS", "FyndplatsMappings"),
+          id,
+          [satt("draftStatus", "published"), satt("reviewedAt", new Date(now).toISOString())],
+          { draftStatus: "pending_review" },
+        ));
+      if (vevorStampel.stamplade || vevorStampel.fel) {
+        console.log(`[order-guard] ${vevorStampel.stamplade} synliga VEVOR-varor stämplade som publicerade, ${vevorStampel.fel} fel`);
+      }
     }
     else sectionErrors.push(`VEVOR-sidornas produktsäkerhet gick inte att kontrollera: ${vevor.fel}`);
 
@@ -226,6 +244,7 @@ export async function GET(req: NextRequest) {
       pollErrorTasks: findings.pollErrors.length,
       vevorUtanGpsr: extras.vevorUtanGpsr?.length ?? null,
       vevorSparrade: extras.vevorSparrade?.length ?? null,
+      vevorStamplade: vevorStampel.stamplade,
       sectionErrors: sectionErrors.length,
       email: emailResult.id ? "sent" : emailResult.skipped ?? "unknown",
     };

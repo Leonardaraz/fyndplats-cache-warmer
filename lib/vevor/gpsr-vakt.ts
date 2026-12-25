@@ -12,6 +12,7 @@ import type { ProductMappingRecord } from "@/lib/store";
 import { vevorSkuOf } from "@/lib/store/supplier";
 import { publiceringshinderFor } from "@/lib/publicering";
 import type { GpsrLager } from "./gpsr-lager";
+import { ostamplade } from "./stampla-synliga";
 
 export interface GpsrVaktDeps {
   mappningar: () => Promise<ProductMappingRecord[]>;
@@ -32,11 +33,13 @@ export interface GpsrVaktDeps {
 export interface VevorVakt {
   utanGpsr: string[];
   sparrade: string[];
+  /** Synliga varor utan hinder som registret ändå kallar ogranskade (stampla-synliga.ts). */
+  ostamplade: string[];
 }
 
 export async function vevorPubliceradeUtanGpsr(deps: GpsrVaktDeps): Promise<VevorVakt> {
   const vevor = (await deps.mappningar()).filter((m) => vevorSkuOf(m) !== null);
-  if (vevor.length === 0) return { utanGpsr: [], sparrade: [] };
+  if (vevor.length === 0) return { utanGpsr: [], sparrade: [], ostamplade: [] };
   const ids = new Set(vevor.map((m) => m.wixProductId));
   const synliga = await deps.synliga([...ids]);
   // ☠️ Ett id vi inte frågade efter betyder att filtret inte bet (Wix ignorerar
@@ -45,9 +48,9 @@ export async function vevorPubliceradeUtanGpsr(deps: GpsrVaktDeps): Promise<Vevo
   const okanda = [...synliga].filter((id) => !ids.has(id)).length;
   if (okanda > 0) throw new Error(`synligheten svarade om ${okanda} produkter vi inte frågade efter`);
   const publicerade = vevor.filter((m) => synliga.has(m.wixProductId));
-  if (publicerade.length === 0) return { utanGpsr: [], sparrade: [] };
+  if (publicerade.length === 0) return { utanGpsr: [], sparrade: [], ostamplade: [] };
   const hinder = await publiceringshinderFor(publicerade, "polering", deps.lager);
-  const ut: VevorVakt = { utanGpsr: [], sparrade: [] };
+  const ut: VevorVakt = { utanGpsr: [], sparrade: [], ostamplade: ostamplade(publicerade, hinder) };
   for (const [id, h] of hinder) {
     if (h.kod === "vapenskap" || h.kod === "spritapparat") ut.sparrade.push(id);
     else ut.utanGpsr.push(id);
