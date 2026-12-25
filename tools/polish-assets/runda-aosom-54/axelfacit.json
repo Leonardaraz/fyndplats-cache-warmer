@@ -1,0 +1,59 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "0817ee4a": {
+  "tyska": "Ø60 x 72H cm",
+  "svenska": "",
+  "bokstaver": "H",
+  "hojd": 72
+ },
+ "3a8808bb": {
+  "tyska": "L280 x B120 x H110 cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 110,
+  "bredd": 280,
+  "djup": 120
+ },
+ "4a29b998": {
+  "tyska": "145L x 116B x 172H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 172,
+  "bredd": 145,
+  "djup": 116
+ },
+ "500d1230": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Größe: 2,95L x 2,95B x 2,58H m | Mått: 2,95L x 2,95B x 2,58H m"
+ },
+ "85920a47": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Dim. totales : 122L x 149l x 192/177H cm | ✔ Dim. intérieures : 102L x 129l cm | ✔ Surface au sol : 111L x 139l cm, 1,54 m² | ✔ Dim. de la porte : 63L x 165H cm | ✔ Dim. de l'évent : 22,5L x 9H cm | ✔ Dim. de fenêtre transparente : 38,5L x 61,5H cm"
+ },
+ "8d6baf79": {
+  "tyska": "112L x 47B x 146H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 146,
+  "bredd": 112,
+  "djup": 47
+ },
+ "d6ec49b8": {
+  "tyska": "183L x 60B x 57H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 57,
+  "bredd": 183,
+  "djup": 60
+ },
+ "fc057212": {
+  "tyska": "71L x 64B x 96Hcm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 96,
+  "bredd": 71,
+  "djup": 64
+ }
+}

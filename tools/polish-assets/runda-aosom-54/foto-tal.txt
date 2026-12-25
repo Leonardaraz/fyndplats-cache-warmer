@@ -1,0 +1,6 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+3a8808bb 290 måttbilden
+500d1230 196 källan anger 1,96 m
+500d1230 258 måttbilden
+500d1230 295 måttbilden
+d6ec49b8 2 källan anger 2er Set
