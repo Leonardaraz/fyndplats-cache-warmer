@@ -6,7 +6,7 @@
 
 import { bildIStorlek } from "./billede.ts";
 import { absolut, bolag, DK } from "./butik.ts";
-import { variantPris, visasForGoogle, type Katalog } from "./katalog.ts";
+import { MINST_FOR_GOOGLE, variantPris, visasForGoogle, type Katalog } from "./katalog.ts";
 import { tillatelser, type Installningar, type Lage } from "./lage.ts";
 import { graenser, stiAf } from "./prissider.ts";
 import { returOpsummering } from "./retur.ts";
@@ -24,7 +24,7 @@ export function robotsTxt(lage: Lage): string {
 
 const xml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-export function sidkort(b: Butik, lage: Lage, guider: { slug: string; dato: string }[] = []): string {
+export function sidkort(b: Butik, lage: Lage, guider: { slug: string; dato: string }[] = [], fund = 0): string {
   const url = (sti: string, billede?: string, dato?: string) => `<url><loc>${xml(absolut(sti))}</loc>${dato ? `<lastmod>${dato}</lastmod>` : ""}${billede ? `<image:image><image:loc>${xml(billede)}</image:loc></image:image>` : ""}</url>`;
   const rader = !tillatelser(lage).google
     ? []
@@ -34,6 +34,7 @@ export function sidkort(b: Butik, lage: Lage, guider: { slug: string; dato: stri
         ...[...b.listor].flatMap(([id, l]) => { const g = graenser(l).at(-1); return g ? [url(`/kategori/${id}/${stiAf(g)}`)] : []; }),
         ...[...b.kort.values()].map((k) => url(`/produkt/${k.adress}`, k.bild ? bildIStorlek(k.bild, 1200) : undefined)),
         ...(visasForGoogle(tilbud(b.kort.values())) ? [url("/tilbud")] : []),
+        ...(fund >= MINST_FOR_GOOGLE ? [url("/dagens-fund")] : []),
         ...(guider.length ? [url("/blog"), ...guider.map((g) => url(`/blog/${g.slug}`, undefined, g.dato))] : []),
         ...INFOSIDER.map((s) => url(s)),
       ];

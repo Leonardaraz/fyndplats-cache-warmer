@@ -41,6 +41,13 @@ test("kartan har guiderne, men kun når butikken må ses", () => {
   assert.equal(sidkort(k, "stangd", guider).includes("/blog"), false);
 });
 
+test("kartan har dagens fund, når siden vises for Google", () => {
+  assert.match(sidkort(k, "oppen", [], 5), /<loc>https:\/\/[^<]+\/dagens-fund<\/loc>/);
+  assert.equal(sidkort(k, "oppen", [], 4).includes("/dagens-fund"), false, "for tynd");
+  assert.equal(sidkort(k, "oppen").includes("/dagens-fund"), false, "siden findes ikke endnu");
+  assert.equal(sidkort(k, "stangd", [], 5).includes("/dagens-fund"), false);
+});
+
 test("Google-flödet: en rad per variant i danska kronor, med fri frakt och skyddade tecken", () => {
   const x = flode(k, "oppen", "google")!;
   assert.equal((x.match(/<item>/g) ?? []).length, 2);
