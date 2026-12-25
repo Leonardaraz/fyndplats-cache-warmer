@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { speglaAterbetalningar, speglingsbeslut, type Laddning, type OrderTransaktioner } from "../../kassa/flode.ts";
-import { DANSK_KASSE } from "./spejl.ts";
+import { DANSK_KASSE, forsigtigt } from "./spejl.ts";
 
 const laddning = (over: Partial<Laddning> = {}): Laddning => ({ id: "ch_1", dragetOre: 39800, aterbetaltOre: 0, valuta: "dkk", tvist: false, metadata: { kalla: "fp-kassa-stripe-dk", ordre: "DKABC234" }, senastAterbetaldSek: null, ...over });
 const wix = (ater: string | null): OrderTransaktioner => ({
@@ -35,4 +35,38 @@ test("☠️ butikerna rör aldrig varandras betalningar, åt båda hållen", ()
   assert.deepEqual(speglingsbeslut("w1", b, laddning({ metadata: { kalla: "fp-kassa-stripe" }, valuta: "sek" }), DANSK_KASSE), { gor: "inget", skal: "annan_butik" });
   assert.equal(speglingsbeslut("w1", b, laddning(), DANSK_KASSE).gor, "aterbetala");
   assert.deepEqual(speglingsbeslut("w1", b, laddning({ valuta: "sek" }), DANSK_KASSE), { gor: "larm", skal: "olika_belopp" });
+});
+
+test("☠️ banken stoppar en återbetalning i efterhand: ett larm, aldrig ett nytt försök och inget nytt mejl", async () => {
+  // Stripe lägger då tillbaka beloppet, och samma nyckel ger det gamla svaret: "succeeded".
+  const l = laddning();
+  let status = "succeeded";
+  const forsok: number[] = [];
+  const gjort: [number, string][] = [];
+  const deps = {
+    orderTransaktioner: async () => wix("150.00"),
+    hamtaLaddning: async () => ({ ...l }),
+    aterbetalaDel: forsigtigt({
+      tidligere: async () => forsok.map(() => ({ id: "re_1", status })),
+      betalTilbage: async (_id: string, ore: number) => {
+        forsok.push(ore);
+        l.aterbetaltOre += ore;
+        return { id: "re_1", status: "succeeded" };
+      },
+      gjort: (ore, noegle) => void gjort.push([ore, noegle]),
+    }),
+    vila: async () => undefined,
+  };
+  const foerste = await speglaAterbetalningar(deps, "w1", DANSK_KASSE);
+  assert.deepEqual([foerste.aterbetalda, foerste.larm], [1, []]);
+
+  status = "failed";
+  l.aterbetaltOre = 0;
+  for (let i = 0; i < 2; i++) {
+    const u = await speglaAterbetalningar(deps, "w1", DANSK_KASSE);
+    assert.equal(u.aterbetalda, 0);
+    assert.deepEqual(u.larm.map((x) => [x.skal, x.kod, x.wixOre, x.stripeOre]), [["fel", "failed", 15000, 0]]);
+  }
+  assert.deepEqual(forsok, [15000]);
+  assert.deepEqual(gjort.map(([ore]) => ore), [15000]);
 });

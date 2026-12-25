@@ -145,7 +145,7 @@ body:has([data-kassa-sida])>:is(.promo,header,footer){display:none}
   .dk-felter>:is(.dk-felt-mejl,.dk-felt-fornavn){grid-column:1}
   .dk-felter>:is(.dk-felt-telefon,.dk-felt-efternavn){grid-column:2}
 }
-.dk-pay-mobilepay.dk-pay-mobilepay{width:auto}
+li.pay.dk-pay-mobilepay.dk-pay-mobilepay{width:auto}
 .dk-trin{display:inline-flex;align-items:center;gap:8px;color:inherit}
 .dk-kasse-mobil{margin-top:2px}
 @media(min-width:960px){.dk-kasse-mobil{display:none}}

@@ -1,7 +1,7 @@
 // Jobbet som håller ihop danska betalningar, ordrar och återbetalningar. Bara på servern.
 
 import { ordrarMedStripeAterbetalning, speglaAterbetalningar, type AterbetalningDeps, type Speglingslarm } from "../../kassa/flode";
-import { aterbetalaDel, hamtaLaddning, listaAterbetalningar, listaTvister } from "../../kassa/stripe";
+import { aterbetalaDel, hamtaLaddning, listaAterbetalningar, listaTvister, stripeAnrop } from "../../kassa/stripe";
 import { aterbetaldaOrdrar, orderTransaktioner } from "../../kassa/wix-kassa";
 import { fraga } from "../../wix-lager";
 import { sendManglendeKvitteringer } from "../fortrydelse-deps";
@@ -10,7 +10,7 @@ import { K_DK } from "../samlingar";
 import { kassedeps } from "./deps";
 import { natet, type Ordre } from "./flow";
 import { rydLogin } from "../konto-deps";
-import { DANSK_KASSE } from "./spejl";
+import { DANSK_KASSE, forsigtigt } from "./spejl";
 
 const DYGN = 86_400;
 const kroner = (ore: number) => `${(ore / 100).toFixed(2).replace(".", ",")} danska kronor`;
@@ -35,6 +35,7 @@ const ATER: Record<Speglingslarm["skal"], string> = {
   annan_order: "Betalningen hör till en annan order. Ingen återbetalning gjordes.",
   inte_kassans: "Betalningen kommer inte från den danska kassan. Ingen återbetalning gjordes.",
 };
+const STOPPAD = "Kundens bank tog inte emot återbetalningen, så pengarna ligger kvar på Stripe-kontot. Betala kunden på ett annat sätt. Jobbet försöker inte igen.";
 
 /** Återbetalat i Wix → samma belopp tillbaka i Stripe, en gång, och ett mejl till kunden. */
 async function tilbagebetalinger(nuSek: number, fortsaet: () => boolean): Promise<number> {
@@ -48,11 +49,11 @@ async function tilbagebetalinger(nuSek: number, fortsaet: () => boolean): Promis
       orderTransaktioner,
       hamtaLaddning,
       logg: (r) => console.info(r),
-      aterbetalaDel: async (laddning, ore, nyckel, metadata) => {
-        const r = await aterbetalaDel(laddning, ore, nyckel, metadata);
-        if (r.status !== "failed" && r.status !== "canceled") gjort.push({ ore, noegle: nyckel });
-        return r;
-      },
+      aterbetalaDel: forsigtigt({
+        tidligere: async (charge) => (await stripeAnrop<{ data: { id: string; status: string }[] }>("GET", "/refunds", { charge, limit: 100 })).data,
+        betalTilbage: aterbetalaDel,
+        gjort: (ore, noegle) => void gjort.push({ ore, noegle }),
+      }),
     };
     const u = await speglaAterbetalningar(deps, id, DANSK_KASSE);
     antal += u.aterbetalda;
@@ -64,7 +65,7 @@ async function tilbagebetalinger(nuSek: number, fortsaet: () => boolean): Promis
     for (const l of u.larm) {
       // Leonard kan vara mitt i ett steg: vänta en halvtimme.
       if (l.skal === "stripe_fore_wix" && (l.senastAterbetaldSek === null || nuSek - l.senastAterbetaldSek < 1800)) continue;
-      await larmEngang(`ater-${id}-${l.skal}-${l.wixOre}-${l.stripeOre}`, "en återbetalning att se över", `Order ${id}, Stripe ${l.laddning}: i Wix ${kroner(l.wixOre)}, i Stripe ${kroner(l.stripeOre)}. ${ATER[l.skal]}`);
+      await larmEngang(`ater-${id}-${l.skal}-${l.wixOre}-${l.stripeOre}`, "en återbetalning att se över", `Order ${id}, Stripe ${l.laddning}: i Wix ${kroner(l.wixOre)}, i Stripe ${kroner(l.stripeOre)}. ${l.kod === "failed" ? STOPPAD : ATER[l.skal]}`);
     }
   }
   return antal;
