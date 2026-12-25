@@ -1,0 +1,6 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+831ed453 57 armstödens höjd i måttbilden, position 3
+ebe19d71 100 kuddens längd i måttbilden, position 3
+831ed453 75 bredd i måttbilden, position 3
+831ed453 87 djup i måttbilden, position 3
+831ed453 93 höjd i måttbilden, position 3
