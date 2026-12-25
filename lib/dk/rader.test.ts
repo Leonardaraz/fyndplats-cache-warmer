@@ -22,6 +22,11 @@ test("☠️ en trasig rad blir ingen vara, i stället för att fälla sidan", (
   assert.equal(tillVara(null as never), null);
 });
 
+test("producentens karakter: antal og snit med én decimal, og et umuligt tal vises ikke", () => {
+  assert.deepEqual(tillVara({ ...hel, karakter: { snit: 4.66, antal: 212 } })!.karakter, { antal: 212, snit: 4.7 });
+  for (const k of [undefined, null, {}, { snit: 5, antal: 0 }, { snit: 7, antal: 3 }, { snit: 4, antal: 2.5 }, { antal: 3 }]) assert.equal("karakter" in tillVara({ ...hel, karakter: k })!, false, JSON.stringify(k));
+});
+
 test("listans rad bär bara kortets bilder, och en hel rad har alla", () => {
   const { bilder, ...utan } = hel;
   const kort = [{ id: "x.jpg", b: 10, h: 20 }, { id: "y.jpg", b: 10, h: 20 }];

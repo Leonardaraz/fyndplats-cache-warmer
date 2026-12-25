@@ -11,8 +11,7 @@ import { readFile } from "node:fs/promises";
 import { unstable_cache } from "next/cache";
 import { allaRader, fraga, hamta, type Rad } from "../wix-lager";
 import { tillIndlaeg, type Indlaeg } from "./blog";
-import { hentBetyg } from "./motoren";
-import { oversatteId, tillBetyg, tillOmtaler, type Omtale } from "./omtaler";
+import { tillOmtaler, type Omtale } from "./omtaler";
 import { byggKatalog, medFoerpris, raknaKurv, type Katalog, type Raknad, type Vararad } from "./katalog";
 import { tolkaInstallningar, type Installningar } from "./lage";
 import { tillKategori, tillPris, tillVara } from "./rader";
@@ -21,7 +20,7 @@ import { byggSokindex, type Sokindex } from "./sok";
 
 /** Det listorna, sökningen och menyn behöver. Hela raden läses bara för varans egen sida,
  *  korgen och flödena. */
-const LISTFALT = ["_id", "namn", "adress", "svenskAdress", "aktiv", "kategori", "ordning", "titel", "beskrivning", "val", "varianter", "kortbilder", "paket", "farver", "mat"];
+const LISTFALT = ["_id", "namn", "adress", "svenskAdress", "aktiv", "kategori", "ordning", "titel", "beskrivning", "val", "varianter", "kortbilder", "paket", "farver", "mat", "karakter"];
 /** Raderna läses och sparas i sexton delar, efter första tecknet i id:t. Nexts gräns för ett
  *  sparat svar är 2 MB, och en ändrad vara ska inte göra hela listan gammal. */
 const DELAR = [..."0123456789abcdef"];
@@ -38,7 +37,6 @@ interface Fil {
   kategorier?: Rad[];
   blog?: Rad[];
   omtaler?: Rad[];
-  betyg?: unknown;
   installningar?: Rad;
 }
 const lokalFil = process.env.VERCEL ? undefined : process.env.DK_DATA;
@@ -51,7 +49,6 @@ const iDelar = (namn: string, samling: string, falt: string[], sekunder: number)
 };
 const lasVaror = iDelar("varor", K_DK.varor, LISTFALT, SEKUNDER_VAROR);
 const lasPriser = iDelar("priser", K_DK.priser, ["_id", "varianter", "pris", "saljbar", "skal"], SEKUNDER_PRISER);
-const lasBetyg = sparad("betyg", hentBetyg, 86_400);
 const lasKategorier = sparad("kategorier", () => allaRader(K_DK.kategorier));
 const lasInstallningar = sparad("installningar", () => hamta(K_DK.installningar, "default"), 60);
 
@@ -59,15 +56,13 @@ export type Butik = Katalog & { index: Sokindex };
 
 async function lasButiken(): Promise<Butik> {
   const { aabnet } = await hamtaInstallningar();
-  const [varor, priser, kategorier, betyg] = lokalFil
-    ? await lasFil().then((f) => [f.varor ?? [], f.priser ?? [], f.kategorier ?? [], f.betyg ?? null] as const)
-    : // Stjernerne er pynt: falder motoren, står butikken der stadig, bare uden dem.
-      await Promise.all([lasVaror(), lasPriser(), lasKategorier(), lasBetyg().catch(() => null)]);
+  const [varor, priser, kategorier] = lokalFil
+    ? await lasFil().then((f) => [f.varor ?? [], f.priser ?? [], f.kategorier ?? []] as const)
+    : await Promise.all([lasVaror(), lasPriser(), lasKategorier()]);
   const katalog = byggKatalog(
     varor.flatMap((r) => tillVara(r) ?? []),
     new Map(priser.map((r) => [String(r._id), medFoerpris(tillPris(r), Date.now(), aabnet)] as const)),
     kategorier.flatMap((r) => tillKategori(r) ?? []),
-    tillBetyg(betyg),
   );
   const index = byggSokindex(
     [...katalog.kort.values()].map((k) => {
@@ -123,8 +118,6 @@ const omtaleraden = async (id: string): Promise<Rad | null | undefined> =>
   lokalFil ? (await lasFil()).omtaler?.find((r) => r._id === id) : unstable_cache(() => hamta(K_DK.omtaler, id), ["dk", "omtaler", id], { revalidate: 86_400, tags: ["dk", "dk-omtaler"] })();
 
 export const hamtaOmtaler = async (id: string): Promise<Omtale[]> => tillOmtaler(await omtaleraden(id));
-/** Id'erne på de omtaler, der allerede er oversat til dansk. */
-export const hamtaOversatte = async (id: string): Promise<Set<string>> => oversatteId(await omtaleraden(id));
 
 export async function hamtaInstallningar(): Promise<Installningar> {
   return lokalFil ? tolkaInstallningar((await lasFil()).installningar, true) : tolkaInstallningar(await lasInstallningar());

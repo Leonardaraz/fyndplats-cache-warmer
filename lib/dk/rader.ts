@@ -17,6 +17,13 @@ const par = (v: unknown): [string, string][] =>
   lista(v).flatMap((x) => (Array.isArray(x) && text(x[0]) && text(x[1]) ? [[text(x[0]), text(x[1])] as [string, string]] : []));
 const heltal = (v: unknown): number | undefined => (typeof v === "number" && Number.isInteger(v) && v >= 0 ? v : undefined);
 
+/** Producentens egen karakter. Et umuligt tal giver ingen stjerner. */
+function tillKarakter(v: unknown): { karakter?: { antal: number; snit: number } } {
+  const { antal, snit } = rad(v);
+  if (typeof antal !== "number" || !Number.isInteger(antal) || antal < 1 || typeof snit !== "number" || !(snit >= 1 && snit <= 5)) return {};
+  return { karakter: { antal, snit: Math.round(snit * 10) / 10 } };
+}
+
 function tillText(v: unknown): Varutext {
   const t = rad(v);
   const stycken = par(t.stycken);
@@ -80,6 +87,7 @@ export function tillVara(r: Rad | null | undefined): Vararad | null {
       : {}),
     ...(farver.length ? { farver } : {}),
     ...(mat.length ? { mat } : {}),
+    ...tillKarakter(x.karakter),
   };
 }
 

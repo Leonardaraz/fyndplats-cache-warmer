@@ -10566,11 +10566,11 @@ det svenska bygget. Allt nytt är alltså stängt tills någon lägger dit en fi
     butiken har varit öppen i 30 dagar. Öppningsdagen är `aabnet` i inställningsraden.
     Utan den visas inget tidigare pris alls. Vi skriver aldrig ut ett slutdatum: priset
     följer leverantören och kan bli kvar. Medlemsrabatten läggs inte på ett sänkt pris.
-13. **Omdömena** (`lib/dk/motoren.ts`, `lib/dk/omtaler.ts`). Antalet och betyget läses ur
-    motorn, samma svar som den svenska butiken använder. Danska texter ligger i
-    `FyndplatsDkOmtaler` med motorns id i `r`. De som inte är översatta hämtas på svenska
-    först när kunden trycker på knappen, så att den danska sidan inte får svensk text.
-    Faller motorn försvinner bara stjärnorna.
+13. ☠️ **Betyget är tillverkarens eget** (`karakter` på varuraden, skrivet av motorn). Aldrig
+    ett snitt av recensionerna i `FyndplatsImportedReviews`: importen tar bort dem under
+    tre stjärnor, och danska riktlinjer förbjuder att välja ut omdömen efter om de är bra
+    eller dåliga. Texterna i `FyndplatsDkOmtaler` ska av samma skäl vara alla vi har för
+    varan, också de dåliga. Sidan säger att det är så.
 14. **Tilbud** (`/tilbud`) länkas och visas för Google först när minst fem varor har ett
     tidigare pris enligt punkt 12.
 

@@ -159,7 +159,7 @@ export default async function Vareside({ params }: Props) {
         </section>
         {tekst.fragor.length > 0 && <Schema data={sporgsmaalSchema(tekst.fragor)} />}
       </div>
-      {x.kort?.omt && <Omtaler vareId={vare._id} omtaler={omtaler} sum={x.kort.omt} />}
+      {x.kort?.omt && <Omtaler omtaler={omtaler} sum={x.kort.omt} />}
       {lignende.length > 0 && (
         <section className="pdp-section dk-lignende">
           <h2>Lignende varer</h2>

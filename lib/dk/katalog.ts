@@ -57,6 +57,8 @@ export interface Vararad {
   /** Färgfamiljer och material, för filtren. */
   farver?: string[];
   mat?: string[];
+  /** ☠️ Tillverkarens eget snitt, på alla köpares röster. Aldrig ett snitt av utvalda omdömen. */
+  karakter?: { antal: number; snit: number };
 }
 export interface Prisrad {
   /** ☠️ `golv` er, hvad varen koster os, og må aldrig nå browseren. */
@@ -174,25 +176,23 @@ function kortAv(v: Vararad, p: Prisrad | undefined): Kort | null {
     ...(lager > 0 && lager <= FA_KVAR ? { kvar: lager } : {}),
     ...(v.farver?.length ? { farver: v.farver } : {}),
     ...(v.mat?.length ? { mat: v.mat } : {}),
+    ...(v.karakter ? { omt: v.karakter } : {}),
   };
 }
 
 const utsaldaSist = (k: Kort[]): Kort[] => [...k.filter((x) => x.iLager), ...k.filter((x) => !x.iLager)];
 const iOrdning = (a: Kategorirad, b: Kategorirad) => a.ordning - b.ordning || a.namn.localeCompare(b.namn, "da");
 
-type Omtalesum = NonNullable<Kort["omt"]>;
+/** Kun varer, køberne er glade for, rykker frem: flest bedømmelser først. */
+const omtalt = ({ karakter: k }: Vararad): number => (k && k.snit >= 4 ? k.antal : 0);
 
-/** Kun varer, køberne er glade for, rykker frem: flest omtaler først. */
-const omtalt = (o: Omtalesum | undefined): number => (o && o.snit >= 4 ? o.antal : 0);
-
-export function byggKatalog(varorna: Vararad[], priser: Map<string, Prisrad>, kategorierna: Kategorirad[], betyg: Map<string, Omtalesum> = new Map()): Katalog {
+export function byggKatalog(varorna: Vararad[], priser: Map<string, Prisrad>, kategorierna: Kategorirad[]): Katalog {
   const aktiva = varorna.filter((v) => v.aktiv);
   const varor = new Map(aktiva.map((v) => [v._id, v] as const));
   const kort = new Map<string, Kort>();
   for (const v of aktiva) {
     const k = kortAv(v, priser.get(v._id));
-    const omt = betyg.get(v._id);
-    if (k) kort.set(v._id, omt ? { ...k, omt } : k);
+    if (k) kort.set(v._id, k);
   }
   const kategorier = new Map(kategorierna.map((k) => [k._id, k] as const));
   const avdelningar = kategorierna
@@ -206,7 +206,7 @@ export function byggKatalog(varorna: Vararad[], priser: Map<string, Prisrad>, ka
     if (l) l.push(v);
     else egna.set(v.kategori, [v]);
   }
-  const iKategorin = (id: string) => (egna.get(id) ?? []).sort((a, b) => omtalt(betyg.get(b._id)) - omtalt(betyg.get(a._id)) || a.ordning - b.ordning).map((v) => v._id);
+  const iKategorin = (id: string) => (egna.get(id) ?? []).sort((a, b) => omtalt(b) - omtalt(a) || a.ordning - b.ordning).map((v) => v._id);
   /** En ur varje kategori i taget, så att en temasida visar bredden redan i första raden. */
   const varvas = (listorna: string[][]) => Array.from({ length: Math.max(0, ...listorna.map((l) => l.length)) }, (_, i) => listorna.flatMap((l) => l[i] ?? [])).flat();
   /** Först varorna i radens egen lista, i den ordningen. Sedan resten av kategorins varor, de bäst omtyckta först. */

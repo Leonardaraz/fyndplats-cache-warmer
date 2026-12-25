@@ -26,14 +26,14 @@ export function Varekort({ k, forst = false }: { k: Kort; forst?: boolean }) {
         {k.omt && (
           <div className="prating">
             <span className="sr-only">
-              {snitTekst(k.omt.snit)} af 5 stjerner, {k.omt.antal} {k.omt.antal === 1 ? "omtale" : "omtaler"}
+              {snitTekst(k.omt.snit)} af 5 stjerner, {k.omt.antal.toLocaleString("da-DK")} {k.omt.antal === 1 ? "bedømmelse" : "bedømmelser"}
             </span>
             <Stjerner snit={k.omt.snit} klasse="prating-stars" />
             <span className="prating-val" aria-hidden="true">
               {snitTekst(k.omt.snit)}
             </span>
             <span className="prating-count" aria-hidden="true">
-              ({k.omt.antal})
+              ({k.omt.antal.toLocaleString("da-DK")})
             </span>
           </div>
         )}

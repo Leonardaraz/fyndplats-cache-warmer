@@ -158,7 +158,7 @@ export function Varevisning({ vare, omt, noegle, kop, oppnar, leveranstid, retur
         <h1>{vare.navn}</h1>
         {omt && (
           <a className="dk-omt-link" href="#omtaler">
-            <Stjerner snit={omt.snit} /> {snitTekst(omt.snit)} af 5 · {omt.antal} {omt.antal === 1 ? "omtale" : "omtaler"}
+            <Stjerner snit={omt.snit} /> {snitTekst(omt.snit)} af 5 · {omt.antal.toLocaleString("da-DK")} {omt.antal === 1 ? "bedømmelse" : "bedømmelser"}
           </a>
         )}
         {pris !== null && (
