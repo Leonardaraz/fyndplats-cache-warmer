@@ -7,6 +7,7 @@
 // ☠️ KORGEN BÄR BARA VARA, VARIANT OCH ANTAL. Summan räknas här, ur prislistan. Ett
 // belopp i begäran läses aldrig.
 
+import type { Film } from "./film.ts";
 import { medlemspris } from "./medlemspris.ts";
 import type { Fundnu } from "./fund.ts";
 import { foerpris, type Prispunkt } from "./tilbud.ts";
@@ -60,6 +61,8 @@ export interface Vararad {
   mat?: string[];
   /** ☠️ Tillverkarens eget snitt, på alla köpares röster. Aldrig ett snitt av utvalda omdömen. */
   karakter?: { antal: number; snit: number };
+  /** Står bara på en hel rad, inte i listan. */
+  film?: Film;
 }
 export interface Prisrad {
   /** ☠️ `golv` er, hvad varen koster os, og må aldrig nå browseren. */

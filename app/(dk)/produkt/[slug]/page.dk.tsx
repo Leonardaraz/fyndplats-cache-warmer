@@ -62,7 +62,7 @@ export default async function Vareside({ params }: Props) {
       <Broedkrummer led={led} klasse="crumbs crumbs-pdp" />
       <Schema data={vareSchema(vare, pris, inst)} />
       <Varevisning
-        vare={{ id: vare._id, navn: vare.namn, val: vare.val, varianter: vare.varianter, bilder: vare.bilder, priser: vare.varianter.map((v) => variantPris(pris, v.id)), ...(pris?.fund ? { fund: { til: pris.fund.til, naeste: pris.fund.naeste } } : {}) }}
+        vare={{ id: vare._id, navn: vare.namn, val: vare.val, varianter: vare.varianter, bilder: vare.bilder, film: vare.film, priser: vare.varianter.map((v) => variantPris(pris, v.id)), ...(pris?.fund ? { fund: { til: pris.fund.til, naeste: pris.fund.naeste } } : {}) }}
         omt={x.kort?.omt}
         noegle={tekst.punkter.slice(0, 4)}
         kop={kop}

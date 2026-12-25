@@ -4,8 +4,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { bildAdress, bildtekst } from "../../lib/dk/billede";
+import type { Film } from "../../lib/dk/film";
 import { HOGST_PER_RAD, type Bild, type Val, type Variant } from "../../lib/dk/katalog";
 import { snitTekst } from "../../lib/dk/omtaler";
 import { kr } from "../../lib/dk/pris";
@@ -14,6 +15,7 @@ import { billederFor, findVariant, startVariant, vaerdiStatus } from "../../lib/
 import { Stjerner } from "./stjerner";
 import { Betalingsmaerker } from "./betalingsmaerker";
 import { Hjerte } from "./favoritter";
+import { useFilm } from "./film";
 import { Foerpris } from "./foerpris";
 import { GivBesked } from "./giv-besked";
 import { Fundur } from "./fundur";
@@ -26,6 +28,7 @@ export interface Visningsvare {
   val: Val[];
   varianter: Variant[];
   bilder: Bild[];
+  film?: Film;
   /** Pris och lager per variant, i varianternas ordning. */
   priser: { pris: number | null; lager: number; foer?: number }[];
   /** Varen er dagens fund lige nu. */
@@ -45,13 +48,15 @@ interface Props {
 
 const HOVED = "(min-width: 1180px) 542px, (min-width: 900px) 46vw, 100vw";
 
-function Galleri({ navn, bilder, synlige, start }: { navn: string; bilder: Bild[]; synlige: number[]; start: number }) {
+function Galleri({ navn, bilder, film, synlige, start }: { navn: string; bilder: Bild[]; film?: Film; synlige: number[]; start: number }) {
   const [valgt, setValgt] = useState(start);
   const [forra, setForra] = useState(synlige);
+  const { flise, afspiller, spiller, stop } = useFilm(film, navn);
   // Kunden bytte färg: visa den färgens första bild.
   if (forra !== synlige && forra.join() !== synlige.join()) {
     setForra(synlige);
     setValgt(synlige[0]);
+    if (spiller) stop();
   }
   const zoom = useRef<HTMLDialogElement>(null);
   const plads = Math.max(0, synlige.indexOf(valgt));
@@ -61,18 +66,35 @@ function Galleri({ navn, bilder, synlige, start }: { navn: string; bilder: Bild[
   const alt = bildtekst(navn, plads, synlige.length, b.alt);
   return (
     <div className="gallery">
-      <button type="button" className="gmain" onClick={() => zoom.current?.showModal()} aria-label="Vis billedet i fuld størrelse">
+      <button type="button" className="gmain" inert={spiller || undefined} onClick={() => zoom.current?.showModal()} aria-label="Vis billedet i fuld størrelse">
         <Image key={b.id} src={bildAdress(b)} alt={alt} width={b.b} height={b.h} sizes={HOVED} priority={plads === 0} />
         <span className="gmain-zoom" aria-hidden="true" />
         {synlige.length > 1 && <span className="gmain-rakn" data-text={`${plads + 1} / ${synlige.length}`} aria-hidden="true" />}
       </button>
-      {synlige.length > 1 && (
+      {afspiller}
+      {(synlige.length > 1 || flise) && (
         <div className="gtiles">
-          {synlige.map((i, n) => (
-            <button key={bilder[i].id} type="button" className={`gtile${i === aktuel ? " active" : ""}`} aria-label={`Vis billede ${n + 1} af ${synlige.length}`} aria-pressed={i === aktuel} onClick={() => setValgt(i)}>
-              <Image src={bildAdress(bilder[i])} alt="" fill sizes="(min-width: 900px) 174px, 30vw" loading="lazy" />
-            </button>
-          ))}
+          {synlige.map((i, n) => {
+            const vist = i === aktuel && !spiller;
+            return (
+              <Fragment key={bilder[i].id}>
+                <button
+                  type="button"
+                  className={`gtile${vist ? " active" : ""}`}
+                  aria-label={`Vis billede ${n + 1} af ${synlige.length}`}
+                  aria-pressed={vist}
+                  onClick={() => {
+                    stop();
+                    setValgt(i);
+                  }}
+                >
+                  <Image src={bildAdress(bilder[i])} alt="" fill sizes="(min-width: 900px) 174px, 30vw" loading="lazy" />
+                </button>
+                {/* Nummer to i rækken: på mobilen ses kun de første fliser. */}
+                {n === 0 && flise}
+              </Fragment>
+            );
+          })}
         </div>
       )}
       <dialog
@@ -157,7 +179,7 @@ export function Varevisning({ vare, omt, noegle, kop, oppnar, leveranstid, retur
 
   return (
     <div className="pdp">
-      <Galleri navn={vare.navn} bilder={vare.bilder} synlige={synlige} start={variant.bild !== undefined && synlige.includes(variant.bild) ? variant.bild : synlige[0]} />
+      <Galleri navn={vare.navn} bilder={vare.bilder} film={vare.film} synlige={synlige} start={variant.bild !== undefined && synlige.includes(variant.bild) ? variant.bild : synlige[0]} />
       <div className="pinfo">
         <h1>{vare.navn}</h1>
         {omt && (

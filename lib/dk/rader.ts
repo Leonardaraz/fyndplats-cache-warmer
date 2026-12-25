@@ -3,6 +3,7 @@
 // ☠️ Raderna skrivs av motorn, av skript och ibland för hand i Wix. En rad med ett fel
 // i får aldrig fälla en sida: den blir ingen vara, och resten av butiken är hel.
 
+import { tilFilm } from "./film.ts";
 import type { Bild, Kategorirad, Prisrad, Val, Vararad, Variant, Varutext } from "./katalog.ts";
 import type { Prispunkt } from "./tilbud.ts";
 
@@ -68,6 +69,7 @@ export function tillVara(r: Rad | null | undefined): Vararad | null {
   const paket = rad(x.paket);
   const farver = texter(x.farver);
   const mat = texter(x.mat);
+  const film = tilFilm(x.video);
   return {
     _id: id,
     namn: text(x.namn),
@@ -88,6 +90,7 @@ export function tillVara(r: Rad | null | undefined): Vararad | null {
     ...(farver.length ? { farver } : {}),
     ...(mat.length ? { mat } : {}),
     ...tillKarakter(x.karakter),
+    ...(film ? { film } : {}),
   };
 }
 

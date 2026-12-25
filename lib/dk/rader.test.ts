@@ -27,6 +27,12 @@ test("producentens karakter: antal og snit med én decimal, og et umuligt tal vi
   for (const k of [undefined, null, {}, { snit: 5, antal: 0 }, { snit: 7, antal: 3 }, { snit: 4, antal: 2.5 }, { antal: 3 }]) assert.equal("karakter" in tillVara({ ...hel, karakter: k })!, false, JSON.stringify(k));
 });
 
+test("varans film följer med, och en trasig film gör inget", () => {
+  const film = { id: "x_film", b: 1280, h: 720, sek: 18, filer: [{ url: "https://video.wixstatic.com/video/x_film/720p/mp4/file.mp4", b: 1280, h: 720 }] };
+  assert.deepEqual(tillVara({ ...hel, video: film })!.film, film);
+  for (const video of [undefined, {}, { ...film, filer: [] }]) assert.equal("film" in tillVara({ ...hel, video })!, false);
+});
+
 test("listans rad bär bara kortets bilder, och en hel rad har alla", () => {
   const { bilder, ...utan } = hel;
   const kort = [{ id: "x.jpg", b: 10, h: 20 }, { id: "y.jpg", b: 10, h: 20 }];
