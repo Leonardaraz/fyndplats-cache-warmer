@@ -73,6 +73,19 @@ test("en vara som inte står i kategorins lista kommer efter den, i sin egen ord
   assert.deepEqual(k.listor.get("moebler")!.map((x) => x.id), ["d", "b", "a", "c"]);
 });
 
+test("efter de håndplukkede kommer de varer, køberne har omtalt mest og bedst, og resten i deres egen orden", () => {
+  const varor = [vara("a", { ordning: 1 }), vara("b", { ordning: 2 }), vara("c", { ordning: 3 }), vara("d", { ordning: 4 }), vara("e", { ordning: 5 })];
+  const priser = new Map(varor.map((v) => [v._id, pris()] as const));
+  const betyg = new Map([["b", { antal: 40, snit: 2.1 }], ["c", { antal: 3, snit: 4.7 }], ["d", { antal: 12, snit: 4.4 }], ["e", { antal: 99, snit: 5 }]]);
+  const k = byggKatalog(varor, priser, [kat("moebler", [], { avdelning: null }), kat("borde", ["a"])], betyg);
+  assert.deepEqual(k.listor.get("borde")!.map((x) => x.id), ["a", "e", "d", "c", "b"]);
+  assert.deepEqual(k.kort.get("d")!.omt, { antal: 12, snit: 4.4 });
+  // Uden svar fra motoren står listen i sin egen orden, og ingen kort har stjerner.
+  const uden = byggKatalog(varor, priser, [kat("moebler", [], { avdelning: null }), kat("borde", ["d"])]);
+  assert.deepEqual(uden.listor.get("borde")!.map((x) => x.id), ["d", "a", "b", "c", "e"]);
+  assert.equal(uden.kort.get("e")!.omt, undefined);
+});
+
 test("kategorin följer listans ordning, med de utsålda sist, och avdelningen samlar sina kategorier", () => {
   const slut = pris({ varianter: [{ pris: 100, lager: 0 }], saljbar: false });
   const k = katalog(

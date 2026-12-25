@@ -180,13 +180,19 @@ function kortAv(v: Vararad, p: Prisrad | undefined): Kort | null {
 const utsaldaSist = (k: Kort[]): Kort[] => [...k.filter((x) => x.iLager), ...k.filter((x) => !x.iLager)];
 const iOrdning = (a: Kategorirad, b: Kategorirad) => a.ordning - b.ordning || a.namn.localeCompare(b.namn, "da");
 
-export function byggKatalog(varorna: Vararad[], priser: Map<string, Prisrad>, kategorierna: Kategorirad[]): Katalog {
+type Omtalesum = NonNullable<Kort["omt"]>;
+
+/** Kun varer, køberne er glade for, rykker frem: flest omtaler først. */
+const omtalt = (o: Omtalesum | undefined): number => (o && o.snit >= 4 ? o.antal : 0);
+
+export function byggKatalog(varorna: Vararad[], priser: Map<string, Prisrad>, kategorierna: Kategorirad[], betyg: Map<string, Omtalesum> = new Map()): Katalog {
   const aktiva = varorna.filter((v) => v.aktiv);
   const varor = new Map(aktiva.map((v) => [v._id, v] as const));
   const kort = new Map<string, Kort>();
   for (const v of aktiva) {
     const k = kortAv(v, priser.get(v._id));
-    if (k) kort.set(v._id, k);
+    const omt = betyg.get(v._id);
+    if (k) kort.set(v._id, omt ? { ...k, omt } : k);
   }
   const kategorier = new Map(kategorierna.map((k) => [k._id, k] as const));
   const avdelningar = kategorierna
@@ -200,10 +206,10 @@ export function byggKatalog(varorna: Vararad[], priser: Map<string, Prisrad>, ka
     if (l) l.push(v);
     else egna.set(v.kategori, [v]);
   }
-  const iKategorin = (id: string) => (egna.get(id) ?? []).sort((a, b) => a.ordning - b.ordning).map((v) => v._id);
+  const iKategorin = (id: string) => (egna.get(id) ?? []).sort((a, b) => omtalt(betyg.get(b._id)) - omtalt(betyg.get(a._id)) || a.ordning - b.ordning).map((v) => v._id);
   /** En ur varje kategori i taget, så att en temasida visar bredden redan i första raden. */
   const varvas = (listorna: string[][]) => Array.from({ length: Math.max(0, ...listorna.map((l) => l.length)) }, (_, i) => listorna.flatMap((l) => l[i] ?? [])).flat();
-  /** Först varorna i radens egen lista, i den ordningen. Sedan resten av kategorins varor. */
+  /** Först varorna i radens egen lista, i den ordningen. Sedan resten av kategorins varor, de bäst omtyckta först. */
   const varornaI = (k: Kategorirad) => [...new Set([...k.varor, ...(k.samler ? varvas(k.samler.map(iKategorin)) : iKategorin(k._id))])];
   const listor = new Map<string, Kort[]>();
   for (const k of kategorierna) if (k.avdelning) listor.set(k._id, utsaldaSist(korten(varornaI(k))));

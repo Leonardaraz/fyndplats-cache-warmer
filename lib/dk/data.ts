@@ -67,11 +67,8 @@ async function lasButiken(): Promise<Butik> {
     varor.flatMap((r) => tillVara(r) ?? []),
     new Map(priser.map((r) => [String(r._id), medFoerpris(tillPris(r), Date.now(), aabnet)] as const)),
     kategorier.flatMap((r) => tillKategori(r) ?? []),
+    tillBetyg(betyg),
   );
-  for (const [id, omt] of tillBetyg(betyg)) {
-    const kort = katalog.kort.get(id);
-    if (kort) kort.omt = omt;
-  }
   const index = byggSokindex(
     [...katalog.kort.values()].map((k) => {
       const v = katalog.varor.get(k.id)!;
