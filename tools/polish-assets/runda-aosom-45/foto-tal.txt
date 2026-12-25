@@ -1,0 +1,7 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+6ad994b1 85 höjden med öppet lock står i måttbilden
+606f1c1b 111 lägsta totalhöjden står i måttbilden
+14f1525e 108 lägsta totalhöjden står i måttbilden
+14f1525e 116 högsta totalhöjden står i måttbilden
+14f1525e 105 lutningen står i källtexten, siffran maskades i kallor.json
+14f1525e 135 lutningen står i källtexten, siffran maskades i kallor.json
