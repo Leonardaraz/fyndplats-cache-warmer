@@ -1,0 +1,64 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "01437e28": {
+  "tyska": "298L x 213B x 221H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 221,
+  "bredd": 298,
+  "djup": 213
+ },
+ "16f4632f": {
+  "tyska": "180L x 44B x 4H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 4,
+  "bredd": 180,
+  "djup": 44
+ },
+ "1c8b94ef": {
+  "tyska": "426L x 206B x 154H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 154,
+  "bredd": 426,
+  "djup": 206
+ },
+ "1ccc8b99": {
+  "tyska": "120,5L x 74B x 45H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 45,
+  "bredd": 120.5,
+  "djup": 74
+ },
+ "51d991c5": {
+  "tyska": "196L x 44B x 181H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 181,
+  "bredd": 196,
+  "djup": 44
+ },
+ "c5f83131": {
+  "tyska": "61L x 23B x 113H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 113,
+  "bredd": 61,
+  "djup": 23
+ },
+ "d3008abc": {
+  "tyska": "60,5B x 29T x 50H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 29,
+  "hojd": 50,
+  "bredd": 60.5
+ },
+ "f70c0960": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Gesamtmaße(ohne Erweiterung): 75-131B x 76H cm, (Erweiterung) 7 cm, 14 cm, 28 cm | ✔ Kleine Türgröße: 22,4B x 27H cm | ✔ Öffnungsgröße: 19B x 17,8H cm"
+ }
+}
