@@ -1,0 +1,10 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+1e93bec2 120 omräknat från 1200 mm
+9301d92f 11,9 omräknat från 1188,7 cm
+9234397b 14 omräknat från 140 mm
+9234397b 45 omräknat från 450 mm
+8e73e61c 27,5 omräknat från 275 mm
+8e73e61c 41,5 omräknat från 415 mm
+ec33a02d 20 nycklar räknade i brickan på bild 1
+ec33a02d 2 förlängare räknade i brickan på bild 1
