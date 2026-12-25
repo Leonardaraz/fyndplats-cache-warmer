@@ -4,11 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { Schema } from "../../components/dk/broedkrummer";
 import { Blogkort } from "../../components/dk/blogkort";
+import { Nyhedsbrev } from "../../components/dk/nyhedsbrev";
 import { Varekort } from "../../components/dk/varekort";
 import { mobilnavn } from "../../lib/dk/betalsaet";
 import { bildAdress } from "../../lib/dk/billede";
 import { hamtaBlog, hamtaDagensFund, hamtaInstallningar, hamtaKatalog } from "../../lib/dk/data";
 import { startsidansVaror, visasForGoogle, type Kort } from "../../lib/dk/katalog";
+import { vorTekst } from "../../lib/dk/nyhedsbrev-deps";
 import { kr } from "../../lib/dk/pris";
 import { returKort } from "../../lib/dk/retur";
 import { tillatelser } from "../../lib/dk/lage";
@@ -238,6 +240,11 @@ export default async function Forside() {
           </div>
         </section>
       )}
+      <section className="sec dk-nyhedsektion">
+        <div className="container">
+          <Nyhedsbrev samtykke={vorTekst()} sted="forside" />
+        </div>
+      </section>
     </div>
   );
 }

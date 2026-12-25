@@ -112,6 +112,9 @@ export function Sidefod({ traad, tilbud, fund }: { traad: Menyavdelning[]; tilbu
           <Link prefetch={false} href="/blog">
             Guider og gode råd
           </Link>
+          <Link prefetch={false} href="/nyhedsbrev">
+            Nyhedsbrev
+          </Link>
           <Link prefetch={false} href="/om-os">
             Om os
           </Link>

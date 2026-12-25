@@ -272,7 +272,7 @@ export interface Raknad {
 export const HOGST_RADER = 40;
 export const HOGST_PER_RAD = 20;
 
-function lasRader(x: unknown): Korgrad[] | null {
+export function lasRader(x: unknown): Korgrad[] | null {
   if (!Array.isArray(x)) return null;
   const ut = new Map<string, Korgrad>();
   for (const r of x.slice(0, 200)) {

@@ -9,8 +9,9 @@ import type { ReactNode } from "react";
 import { bildIStorlek } from "../../lib/dk/billede";
 import type { Beskedvare } from "../../lib/dk/besked";
 import { absolut, adresselinje, bolag } from "../../lib/dk/butik";
-import type { Forsendelse, Ordre } from "../../lib/dk/kasse/flow";
+import type { Forsendelse, Ordre, Ordrelinje } from "../../lib/dk/kasse/flow";
 import { momsAf } from "../../lib/dk/kasse/wix-ordre";
+import { BEKRAEFT_DAGE, type Tilmelding } from "../../lib/dk/nyhedsbrev";
 import { kr } from "../../lib/dk/pris";
 import { LOVENS_DAGE, returOpsummering } from "../../lib/dk/retur";
 import { sporingslink } from "../../lib/dk/sporing";
@@ -21,7 +22,10 @@ const link = { color: BRAND.cta, fontWeight: 600 };
 const belob = (ore: number) => kr(ore / 100);
 const ordreside = (o: Pick<Ordre, "_id" | "noegle">) => absolut(`/ordre?o=${o._id}&k=${o.noegle}`);
 
-function Skal({ forhaand, children }: { forhaand: string; children: ReactNode }) {
+const nyhedsside = (handling: "bekraeft" | "afmeld", id: string) => absolut(`/nyhedsbrev?${handling}=${id}`);
+
+/** `afmeld` er samtykkets id, i mails, som er reklame. */
+function Skal({ forhaand, afmeld, children }: { forhaand: string; afmeld?: string; children: ReactNode }) {
   const b = bolag();
   return (
     <Html lang="da">
@@ -54,6 +58,14 @@ function Skal({ forhaand, children }: { forhaand: string; children: ReactNode })
                   www.fyndplats.dk
                 </Link>
               </Text>
+              {afmeld && (
+                <Text style={{ ...smaa, fontSize: "12px" }}>
+                  Du får denne mail, fordi du er tilmeldt nyhedsbrevet.{" "}
+                  <Link href={nyhedsside("afmeld", afmeld)} style={link}>
+                    Afmeld nyhedsbrevet
+                  </Link>
+                </Text>
+              )}
             </Section>
           </Section>
         </Container>
@@ -85,7 +97,7 @@ const Ordrekort = ({ o, dato, etiket }: { o: Ordre; dato: string; etiket: string
   </Section>
 );
 
-function Linjer({ o }: { o: Ordre }) {
+function Linjer({ o }: { o: Pick<Ordre, "linjer"> }) {
   return (
     <>
       {o.linjer.map((l) => (
@@ -304,6 +316,39 @@ export function Fortrydelseskvittering({ f }: { f: Fortrydelse }) {
           Læs mere om fortrydelse og returnering
         </Link>
       </Text>
+    </Skal>
+  );
+}
+
+export function Bekraeft({ t }: { t: Tilmelding }) {
+  return (
+    <Skal forhaand="Tryk på knappen, så er du tilmeldt nyhedsbrevet.">
+      <Text style={text.h1}>Bekræft din tilmelding</Text>
+      <Text style={text.body}>Tryk på knappen, så er du tilmeldt nyhedsbrevet fra Fyndplats. Den virker i {BEKRAEFT_DAGE} dage.</Text>
+      <Knap href={nyhedsside("bekraeft", t._id)}>Bekræft tilmelding</Knap>
+      <Text style={text.h2}>Det har du sagt ja til</Text>
+      <Text style={{ ...text.body, fontSize: "14px" }}>{t.tekst}</Text>
+      <Text style={{ ...text.body, fontSize: "14px" }}>Har du ikke bedt om mailen, skal du ikke gøre noget. Så er du ikke tilmeldt, og vi sletter din adresse.</Text>
+    </Skal>
+  );
+}
+
+export function Afmeldt() {
+  return (
+    <Skal forhaand="Vi sender dig ikke flere nyhedsbreve.">
+      <Text style={text.h1}>Du er afmeldt</Text>
+      <Text style={text.body}>Vi har modtaget din afmelding og sender dig ikke flere nyhedsbreve. Har du en ordre hos os, skriver vi stadig til dig om den.</Text>
+    </Skal>
+  );
+}
+
+export function Kurvpaamindelse({ linjer, link: kurven, samtykkeId }: { linjer: Ordrelinje[]; link: string; samtykkeId: string }) {
+  return (
+    <Skal forhaand="Varerne er stadig på lager." afmeld={samtykkeId}>
+      <Text style={text.h1}>Du har varer i kurven</Text>
+      <Text style={text.body}>Vil du stadig have dem? Priserne er med moms og levering, og de gjaldt, da vi sendte mailen.</Text>
+      <Linjer o={{ linjer }} />
+      <Knap href={kurven}>Gå til kurven</Knap>
     </Skal>
   );
 }

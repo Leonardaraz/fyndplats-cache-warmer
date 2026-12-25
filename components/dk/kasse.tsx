@@ -242,6 +242,16 @@ export function Kasse({ stripeNoegle, leveranstid }: { stripeNoegle: string | nu
   const omraade = useMemo(() => spaerretOmraade(kunde.postnr, kunde.by), [kunde.postnr, kunde.by]);
   const forslag = useMemo(() => mejlForslag(kunde.mejl), [kunde.mejl]);
 
+  // Er kunden tilmeldt nyhedsbrevet, husker serveren kurven (lib/dk/kurvhusk.ts). Ellers gemmer den intet.
+  const huskKurven = useRef("");
+  const gemKurven = () => {
+    const p = provKunde(kunde);
+    const krop = JSON.stringify({ mejl: kunde.mejl, rader });
+    if (!kunde.mejl.trim() || (!p.ok && p.fejl.mejl) || krop === huskKurven.current) return;
+    huskKurven.current = krop;
+    void fetch("/api/kasse/husk", { method: "POST", headers: { "Content-Type": "application/json" }, body: krop, keepalive: true }).catch(() => undefined);
+  };
+
   const vis = (navn: Felt) => fejl[navn] ?? (navn === "postnr" && omraade ? spaerretBesked(omraade) : undefined);
   const proevFelt = (navn: Felt) => {
     if (!kunde[navn].trim()) return;
@@ -346,7 +356,10 @@ export function Kasse({ stripeNoegle, leveranstid }: { stripeNoegle: string | nu
                           aria-invalid={besk ? true : undefined}
                           aria-describedby={besk ? `f-${f.navn}` : undefined}
                           onChange={(e) => ret(f.navn, e.target.value)}
-                          onBlur={() => proevFelt(f.navn)}
+                          onBlur={() => {
+                            proevFelt(f.navn);
+                            if (f.navn === "mejl") gemKurven();
+                          }}
                         />
                         <label className={s.etikett} htmlFor={`k-${f.navn}`}>
                           {f.etiket}

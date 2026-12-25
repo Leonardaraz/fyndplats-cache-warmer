@@ -10587,6 +10587,17 @@ det svenska bygget. Allt nytt är alltså stängt tills någon lägger dit en fi
     och kassan håller det en halvtimme längre än sidan. Priserna längre fram når aldrig
     webbläsaren. Det överstrukna priset är startpriset, som ska ha varit det lägsta i 30 dagar.
 
+17. ☠️ **Ingen reklam utan ett bekräftat ja** (`lib/dk/nyhedsbrev.ts`, markedsføringsloven
+    § 10). Kunden kryssar i själv, får ett mejl och trycker på en knapp. Raden i
+    `FyndplatsDkNyhedsbrev` är beviset: texten, stället och tiderna, kvar i två år efter
+    avanmälan. `samtykke()` är den enda vägen till att skicka reklam. Svaret är detsamma
+    oavsett om adressen redan är anmäld. Själva nyhetsbreven skickas inte av koden.
+18. ☠️ **Påminnelsen om en kvarlämnad varukorg är reklam** (`lib/dk/kurvhusk.ts`) och går
+    bara till den som är anmäld: ett kryss i kassan följt av att kunden går räknas inte som
+    ett samtycke (Forbrugerombudsmandens vejledning om spamforbuddet). Kassan skickar
+    adressen när kunden lämnar fältet, och servern sparar ingenting om den inte är anmäld.
+    Ett mejl efter en timme, högst ett på tre dygn, aldrig efter ett dygn eller ett köp.
+
 Språket vaktas av `lib/dk/sprog.test.ts`: varje text i koden som en kund kan se
 läses, och en svensk bokstav eller ett vanligt svenskt ord fäller provet. Loggar,
 kommentarer och larmen till oss är svenska.

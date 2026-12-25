@@ -26,6 +26,11 @@ export default function Privatlivspolitik() {
           <strong>Når du beder om besked om en udsolgt vare:</strong> din e-mail. Vi sender én mail, når varen er på lager igen, og så sletter vi adressen. Kommer varen ikke igen, sletter vi den efter et år (litra b).
         </li>
         <li>
+          <strong>Når du tilmelder dig nyhedsbrevet:</strong> din e-mail, teksten, du sagde ja til, og tidspunktet. Vi sender tilbud, nye varer og gode råd, og en påmindelse, når du efterlader varer i kurven. Til påmindelsen gemmer vi kurven i højst et døgn,
+          fra du har skrevet din e-mail i kassen. Grundlaget er dit samtykke (litra a), og du kan trække det tilbage med linket i hver mail. Derefter gemmer vi beviset for samtykket i to år, så vi kan vise, at du sagde ja (litra f). Er du ikke
+          tilmeldt, gemmer vi ikke din e-mail i kassen, før du trykker på Betal.
+        </li>
+        <li>
           <strong>Når du skriver en omtale:</strong> dine initialer, karakteren, teksten og ordrenummeret. Vi viser initialerne, karakteren og teksten på varen, så andre kan vælge rigtigt (litra f). Skriv til os, hvis du vil have din omtale fjernet.
         </li>
         <li>

@@ -192,3 +192,12 @@ body:has([data-kassa-sida])>:is(.promo,header,footer){display:none}
 .dk-fundregler p{color:var(--soft)}
 .dk-fundsolgt{margin:0;padding:0;list-style:none}
 .dk-fundsolgt li{padding:8px 0;border-top:1px solid var(--line)}
+
+/* Nyhedsbrevet */
+.dk-side .dk-nyhed{margin:18px 0 30px}
+.dk-side .nl h2{margin-top:0}
+.dk-nyhedssvar p{margin:0 0 14px}
+.dk-nyhed .nl-consent{margin-top:12px;padding:8px 0;font-size:var(--text-sm);cursor:pointer}
+.dk-nyhed .nl-consent input{width:24px;height:24px;margin-top:0}
+.dk-nyhed .nl-err{font-size:var(--text-sm)}
+.nl-done .dk-nyhed-note{color:var(--natt-dampad);font-size:var(--text-sm);font-weight:400}

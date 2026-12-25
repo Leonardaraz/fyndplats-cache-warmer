@@ -19,6 +19,10 @@ export const K_DK = {
   fortrydelser: "FyndplatsDkAnger",
   /** Kunder som väntar på en utsåld vara. Raden tas bort när mejlet är skickat. */
   ventende: "FyndplatsDkVentende",
+  /** Tilmeldinger til nyhedsbrevet, med beviset for samtykket (nyhedsbrev.ts). */
+  nyhedsbrev: "FyndplatsDkNyhedsbrev",
+  /** Efterladte kurve, højst et døgn, og kun for tilmeldte (kurvhusk.ts). */
+  kurve: "FyndplatsDkKurve",
   /** Koder til "Min konto". Hverken koden eller linket står i klartekst. */
   login: "FyndplatsDkLogin",
 } as const;

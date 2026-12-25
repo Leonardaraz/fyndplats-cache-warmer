@@ -6,11 +6,12 @@
 // Importera aldrig modulen från en sida eller komponent.
 //
 // Tre källor till "vad har ändrats":
-//   · Wix-produkten: V3 Query Products på updatedDate. Fältet flyttas av allt som
-//     rör produkten i Wix — synkens pris och lager (lagret verifierat 2026-09-30:
-//     produkter vars lager synken skrev 18:20 UTC hade updatedDate 18:20–18:21),
-//     fyndauktionens prissteg, Leonards ändringar i Wix, poleringens texter och
-//     bilder, sammanslagningar och synlighet.
+//   · Wix-produkten: V3 Query Products på updatedDate. Fältet flyttas av synkens
+//     pris, fyndauktionens prissteg, Leonards ändringar i Wix, poleringens texter
+//     och bilder, sammanslagningar och synlighet.
+//     ☠️ En lagerskrivning flyttar det bara när varan tar slut eller kommer tillbaka
+//     (uppmätt 2026-12-25: 6 av 271). Ändras antalet kvar säger motorn till själv
+//     (/api/admin/uppdatera-produkter, orsaken "lager").
 //   · Köp: nya ordrar i Wix. Ett köp drar ner lagret, och det är inte verifierat
 //     att det flyttar produktens updatedDate — därför läses ordrarna för sig.
 //     Webhooken tömmer sidan redan vid köpet, men Wix läsning kan släpa efter en

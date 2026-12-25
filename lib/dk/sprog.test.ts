@@ -17,7 +17,7 @@ const filer = (katalog: string): string[] =>
   });
 
 /** Moduler vars strängar aldrig når en kund: nycklar, loggar och larm på svenska. */
-const INTE_KUND = [/^lib\/dk\/kasse\/(job|deps|flow|wix-ordre|spejl)\.ts$/, /^lib\/dk\/(data|friske|hreflang|hreflang-karta|samlingar|rader|lage|bygge|las|fortrydelse-deps|spoerg-deps|anmeldelse-deps)\.ts$/, /\/api\//];
+const INTE_KUND = [/^lib\/dk\/kasse\/(job|deps|flow|wix-ordre|spejl)\.ts$/, /^lib\/dk\/(data|friske|hreflang|hreflang-karta|samlingar|rader|lage|bygge|las|fortrydelse-deps|spoerg-deps|anmeldelse-deps|nyhedsbrev-deps)\.ts$/, /\/api\//];
 /** Namn som får stå på svenska: en myndighet och gatuadresser. */
 const EGENNAMN = [/Allmänna\s+reklamationsnämnden/g];
 /** Vanliga svenska ord som inte är danska. */
