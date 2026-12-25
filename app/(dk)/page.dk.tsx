@@ -7,7 +7,7 @@ import { Blogkort } from "../../components/dk/blogkort";
 import { Varekort } from "../../components/dk/varekort";
 import { mobilnavn } from "../../lib/dk/betalsaet";
 import { bildAdress } from "../../lib/dk/billede";
-import { hamtaBlog, hamtaInstallningar, hamtaKatalog } from "../../lib/dk/data";
+import { hamtaBlog, hamtaDagensFund, hamtaInstallningar, hamtaKatalog } from "../../lib/dk/data";
 import { startsidansVaror, visasForGoogle, type Kort } from "../../lib/dk/katalog";
 import { kr } from "../../lib/dk/pris";
 import { returKort } from "../../lib/dk/retur";
@@ -32,7 +32,8 @@ const Ikon = ({ d }: { d: string }) => (
 );
 
 export default async function Forside() {
-  const [butik, inst, indlaeg] = await Promise.all([hamtaKatalog(), hamtaInstallningar(), hamtaBlog()]);
+  const [butik, inst, indlaeg, { aktive }] = await Promise.all([hamtaKatalog(), hamtaInstallningar(), hamtaBlog(), hamtaDagensFund()]);
+  const fund = aktive.slice(0, 4);
   const guider = indlaeg.slice(0, 3);
   const temaer = [...butik.kategorier.values()].filter((k) => k.samler && visasForGoogle(butik.listor.get(k._id) ?? [])).sort((a, b) => a.ordning - b.ordning);
   const { kop } = tillatelser(inst.lage);
@@ -139,6 +140,24 @@ export default async function Forside() {
           </div>
         </div>
       </section>
+      {fund.length === 4 && (
+        <section className="sec dk-raekke">
+          <div className="container">
+            <div className="h2rad">
+              <h2>Dagens fund</h2>
+              <Link className="h2lank" href="/dagens-fund" prefetch={false}>
+                Se alle <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+            <p className="dk-fund">Prisen falder hver time, til nogen køber.</p>
+            <div className="prodgrid listgrid">
+              {fund.map(({ kort }) => (
+                <Varekort key={kort.id} k={kort} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
       {nedsat.length === 4 && (
         <section className="sec dk-raekke">
           <div className="container">

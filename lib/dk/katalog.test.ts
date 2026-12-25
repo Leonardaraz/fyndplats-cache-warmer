@@ -183,3 +183,12 @@ test("har varianterna forskellige priser, står førprisen kun ved den billigste
   const k = katalog([medFarg("a")], { a: pris({ varianter: [{ variant: "v1", pris: 1000, lager: 3 }, { variant: "v2", pris: 1500, lager: 3, foer: 1900 }] }) });
   assert.equal(k.kort.get("a")?.foer, undefined);
 });
+
+test("dagens fund følger med i kurven, uden medlemsrabat oveni", () => {
+  const p: Prisrad = { ...pris({ varianter: [{ pris: 90, lager: 3, golv: 50, foer: 100 }] }), fund: { id: "f1", trin: 2, til: 0 } };
+  const k = katalog([vara("a")], { a: p });
+  assert.deepEqual([raknaKurv([{ v: "a", t: "a-1", n: 1 }], k, 5).rader[0]].map((r) => [r.prisOre, r.foerOre, r.fund, r.fundTrin]), [[9000, undefined, "f1", 2]]);
+  // Den første time er prisen den almindelige, men varen er stadig dagens fund.
+  const foerst = katalog([vara("a")], { a: { ...p, varianter: [{ pris: 100, lager: 3, golv: 50 }], fund: { id: "f1", trin: 0, til: 0 } } });
+  assert.deepEqual([raknaKurv([{ v: "a", t: "a-1", n: 1 }], foerst, 5).rader[0]].map((r) => [r.prisOre, r.foerOre]), [[10000, undefined]]);
+});

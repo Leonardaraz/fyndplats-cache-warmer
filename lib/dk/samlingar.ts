@@ -5,6 +5,8 @@ export const K_DK = {
   kategorier: "FyndplatsDkKategorier",
   installningar: "FyndplatsDkInstallningar",
   blog: "FyndplatsDkBlog",
+  /** Dagens fund, en række pr. vare og dag. Motoren vælger dem, og kassen melder dem solgt. */
+  fund: "FyndplatsDkFund",
   /** Köparnas omdömen på danska, en rad per vara. */
   omtaler: "FyndplatsDkOmtaler",
   /** En rad per påbörjat köp, och köpets hela liv. */

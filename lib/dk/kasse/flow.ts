@@ -36,6 +36,9 @@ export interface Ordrelinje {
   billede?: string;
   prisOre: number;
   antal: number;
+  /** Dagens fund (lib/dk/fund.ts), og trinnet det blev købt på. */
+  fund?: string;
+  fundTrin?: number;
 }
 export interface Ordre {
   /** Ordernumret kunden ser: "DK7K3QFP". */
@@ -137,6 +140,8 @@ export interface Kassedeps {
   wixBetalt(id: string, o: Ordre, ore: number, laddning: string): Promise<void>;
   mejl(slag: Mejlslag, o: Ordre, forsendelse?: Forsendelse): Promise<void>;
   larm(noegle: string, tekst: string): Promise<void>;
+  /** Dagens fund er solgt: prisen går tilbage til den almindelige for alle andre. */
+  fundSolgt?(linjer: Ordrelinje[]): Promise<void>;
   logg(rad: string): void;
 }
 
@@ -176,6 +181,7 @@ export async function betal(d: Kassedeps, begaran: { rader?: unknown; kunde?: un
       ...(r.bild ? { billede: r.bild.id } : {}),
       prisOre: r.prisOre,
       antal: r.antal,
+      ...(r.fund ? { fund: r.fund, fundTrin: r.fundTrin ?? 0 } : {}),
     })),
     sumOre: raknad.sumOre,
     kunde: k.kunde,
@@ -250,6 +256,12 @@ async function laegIWix(d: Kassedeps, o: Ordre): Promise<void> {
   }
 }
 
+/** Et fund er solgt, når betalingen er godkendt, og ikke når nogen begynder at skrive sin adresse. */
+async function meldFundSolgt(d: Kassedeps, o: Ordre): Promise<void> {
+  const fund = o.linjer.filter((l) => l.fund);
+  if (fund.length && d.fundSolgt) await engang(d, `fund-${o._id}`, () => d.fundSolgt!(fund));
+}
+
 /** Kunden har godkänt betalningen. Säker att anropa hur ofta och hur samtidigt som helst. */
 export async function gennemfoer(d: Kassedeps, betaling: string): Promise<GennemfoerSvar> {
   const b = await d.hentBetaling(betaling);
@@ -273,6 +285,7 @@ export async function gennemfoer(d: Kassedeps, betaling: string): Promise<Gennem
     o = (await d.hent(o._id)) ?? o;
   }
   if (o.status === "reserveret") {
+    await meldFundSolgt(d, o);
     await bekraeft(d, o);
     await laegIWix(d, o);
   }

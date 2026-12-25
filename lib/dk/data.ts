@@ -8,10 +8,11 @@
 // utan nycklar. Gäller aldrig hos Vercel.
 
 import { readFile } from "node:fs/promises";
-import { unstable_cache } from "next/cache";
+import { revalidatePath, revalidateTag, unstable_cache } from "next/cache";
 import { allaRader, fraga, hamta, type Rad } from "../wix-lager";
 import { tillIndlaeg, type Indlaeg } from "./blog";
 import { tillOmtaler, type Omtale } from "./omtaler";
+import { dagensFund, FRIST_MS, medFund, tillFund, type Fund } from "./fund";
 import { byggKatalog, medFoerpris, raknaKurv, type Katalog, type Raknad, type Vararad } from "./katalog";
 import { tolkaInstallningar, type Installningar } from "./lage";
 import { tillKategori, tillPris, tillVara } from "./rader";
@@ -36,6 +37,7 @@ interface Fil {
   priser?: Rad[];
   kategorier?: Rad[];
   blog?: Rad[];
+  fund?: Rad[];
   omtaler?: Rad[];
   installningar?: Rad;
 }
@@ -114,6 +116,23 @@ export async function hamtaIndlaeg(slug: string): Promise<Indlaeg | null> {
   return tillIndlaeg(lokalFil ? (await lasFil()).blog?.find((r) => r._id === slug) : await unstable_cache(() => hamta(K_DK.blog, slug), ["dk", "blog", slug], { revalidate: SEKUNDER, tags: ["dk", "dk-blog"] })());
 }
 
+/** Ugens fund, også dem der er solgt eller slut. */
+const lasFund = sparad("fund", () => allaRader(K_DK.fund, { filter: { dag: { $gte: new Date(Date.now() - 7 * 86_400_000).toISOString().slice(0, 10) } } }), 300);
+export async function hamtaFund(): Promise<Fund[]> {
+  const rader = lokalFil ? ((await lasFil()).fund ?? []) : await lasFund();
+  return rader.flatMap((r) => tillFund(r) ?? []).sort((a, b) => (a.dag < b.dag ? 1 : a.dag > b.dag ? -1 : a.plads - b.plads));
+}
+/** Fundene, som de er lige nu. `nogen` er falsk, indtil det første fund har været der. */
+export async function hamtaDagensFund(): Promise<ReturnType<typeof dagensFund> & { nogen: boolean }> {
+  const [butik, fund] = await Promise.all([hamtaKatalog(), hamtaFund()]);
+  return { ...dagensFund(butik, fund, Date.now()), nogen: fund.length > 0 };
+}
+/** Et fund er solgt eller har skiftet pris: siderne, der viser det, bygges om. */
+export function fornyFund(adresser: string[]): void {
+  revalidateTag("dk-fund", { expire: 0 });
+  for (const s of ["/dagens-fund", "/", ...adresser.map((a) => `/produkt/${a}`)]) revalidatePath(s);
+}
+
 const omtaleraden = async (id: string): Promise<Rad | null | undefined> =>
   lokalFil ? (await lasFil()).omtaler?.find((r) => r._id === id) : unstable_cache(() => hamta(K_DK.omtaler, id), ["dk", "omtaler", id], { revalidate: 86_400, tags: ["dk", "dk-omtaler"] })();
 
@@ -141,11 +160,19 @@ export async function farskaInstallningar(): Promise<Installningar> {
 export async function farskRakning(begaran: unknown, procent = 0): Promise<Raknad> {
   const ids = [...new Set((Array.isArray(begaran) ? begaran : []).map((r) => (r as { v?: unknown })?.v).filter((v): v is string => typeof v === "string" && /^[\w-]{1,64}$/.test(v)))].slice(0, 100);
   if (ids.length === 0) return raknaKurv(begaran, { varor: new Map(), priser: new Map() });
-  if (lokalFil) return raknaKurv(begaran, { varor: await hamtaHelaVaror(), priser: (await hamtaKatalog()).priser }, procent);
+  const nu = Date.now();
+  // Kun når en vare i kurven er dagens fund, læses den på ny: en anden kan have købt den.
+  let fund = (await hamtaFund()).filter((f) => ids.includes(f.vare) && nu >= f.fra && nu < f.til + FRIST_MS);
+  if (lokalFil) {
+    const priser = new Map((await hamtaKatalog()).priser);
+    for (const f of fund) if (priser.has(f.vare)) priser.set(f.vare, medFund(priser.get(f.vare)!, f, nu, FRIST_MS));
+    return raknaKurv(begaran, { varor: await hamtaHelaVaror(), priser }, procent);
+  }
   const q = { filter: { _id: { $in: ids } }, limit: 100 };
-  const [varor, priser, { aabnet }] = await Promise.all([fraga(K_DK.varor, q), fraga(K_DK.priser, q), farskaInstallningar()]);
+  const [varor, priser, { aabnet }, friske] = await Promise.all([fraga(K_DK.varor, q), fraga(K_DK.priser, q), farskaInstallningar(), fund.length ? fraga(K_DK.fund, { filter: { _id: { $in: fund.map((f) => f.id) } }, limit: 100 }) : []]);
+  fund = friske.flatMap((r) => tillFund(r) ?? []);
   return raknaKurv(begaran, {
     varor: new Map(varor.flatMap((r) => tillVara(r) ?? []).filter((v) => v.aktiv).map((v) => [v._id, v] as const)),
-    priser: new Map(priser.map((r) => [String(r._id), medFoerpris(tillPris(r), Date.now(), aabnet)] as const)),
+    priser: new Map(priser.map((r) => [String(r._id), medFund(medFoerpris(tillPris(r), nu, aabnet), fund.find((f) => f.vare === r._id), nu, FRIST_MS)] as const)),
   }, procent);
 }

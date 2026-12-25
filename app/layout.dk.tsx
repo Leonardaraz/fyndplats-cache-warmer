@@ -14,7 +14,7 @@ import "./dk.css";
 import { KurvProvider, KurvSkuffe } from "../components/dk/kurv";
 import { Sidefod, Sidehoved } from "../components/dk/ramme";
 import { DK } from "../lib/dk/butik";
-import { hamtaInstallningar, hamtaKatalog } from "../lib/dk/data";
+import { hamtaFund, hamtaInstallningar, hamtaKatalog } from "../lib/dk/data";
 import { visasForGoogle } from "../lib/dk/katalog";
 import { tillatelser } from "../lib/dk/lage";
 import { menyAv } from "../lib/dk/menu";
@@ -51,7 +51,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Rod({ children }: { children: React.ReactNode }) {
-  const [butik, installningar] = await Promise.all([hamtaKatalog(), hamtaInstallningar()]);
+  const [butik, installningar, fund] = await Promise.all([hamtaKatalog(), hamtaInstallningar(), hamtaFund()]);
   const { kop } = tillatelser(installningar.lage);
   // ☠️ Stängd hos Vercel utan lösenord: då finns ingen inloggning, och ingen får se något.
   const lukket = installningar.lage === "stangd" && Boolean(process.env.VERCEL) && !process.env.BUTIK_LOSEN;
@@ -77,7 +77,7 @@ export default async function Rod({ children }: { children: React.ReactNode }) {
           <main id="indhold" tabIndex={-1}>
             {children}
           </main>
-          <Sidefod traad={traad} tilbud={visasForGoogle(tilbud(butik.kort.values()))} />
+          <Sidefod traad={traad} tilbud={visasForGoogle(tilbud(butik.kort.values()))} fund={fund.length > 0} />
           {kop && <KurvSkuffe />}
         </KurvProvider>
         )}

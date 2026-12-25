@@ -333,3 +333,25 @@ test("ordern ligger inte i Wix efter en halvtimme: ett larm", async () => {
 
 const _slag: Mejlslag[] = ["bekraeftelse", "sendt", "annulleret"];
 void _slag;
+
+test("☠️ den, der køber først, får dagens fund, og det bliver meldt solgt én gang", async () => {
+  const solgte: [string | undefined, number | undefined][][] = [];
+  const medFund = { ...RAKNAD, rader: [{ ...rad, fund: "2027-05-10-aaaaaaaa", fundTrin: 3 }] };
+  const v = await reserveret(vaerld({ raekning: async () => structuredClone(medFund), fundSolgt: async (l) => void solgte.push(l.map((x) => [x.fund, x.fundTrin])) }));
+  assert.deepEqual(v.ordrer.get(v.ordre)!.linjer.map((l) => [l.fund, l.fundTrin]), [["2027-05-10-aaaaaaaa", 3]]);
+  // En påbegyndt ordre er ikke et køb: fundet er stadig til salg.
+  assert.deepEqual(solgte, []);
+  await Promise.all([gennemfoer(v.d, v.pi), gennemfoer(v.d, v.pi)]);
+  await gennemfoer(v.d, v.pi);
+  assert.deepEqual(solgte, [[["2027-05-10-aaaaaaaa", 3]]]);
+});
+
+test("fundet, der ikke lod sig melde solgt, stopper hverken ordren eller mejlen, og bliver prøvet igen", async () => {
+  let gange = 0;
+  const medFund = { ...RAKNAD, rader: [{ ...rad, fund: "f1", fundTrin: 0 }] };
+  const v = await reserveret(vaerld({ raekning: async () => structuredClone(medFund), fundSolgt: async () => { if (++gange === 1) throw new Error("nätet"); } }));
+  assert.deepEqual(await gennemfoer(v.d, v.pi), { ok: true, ordre: v.ordre });
+  assert.equal(count(v.haendelser, "mejl bekraeftelse"), 1);
+  await gennemfoer(v.d, v.pi);
+  assert.equal(gange, 2);
+});

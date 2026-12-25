@@ -3,7 +3,7 @@
 
 import { K_DK } from "../samlingar";
 import { betalsaetNavn, RESERVATION_DAGE } from "../betalsaet";
-import { farskaInstallningar, farskRakning } from "../data";
+import { farskaInstallningar, farskRakning, fornyFund } from "../data";
 import { minRabat } from "../konto-deps";
 import { tillatelser } from "../lage";
 import { sendLarm, sendOrdremejl } from "../mejl";
@@ -175,6 +175,12 @@ export const kassedeps: Kassedeps = {
   wixHent,
   wixBetalt,
   mejl: sendOrdremejl,
+  fundSolgt: async (linjer) => {
+    const solgt = new Date().toISOString();
+    // Den første, der købte, gælder: et fund, der allerede er solgt, røres ikke.
+    for (const l of linjer) await patcha(K_DK.fund, l.fund!, andringar({ solgt, solgtTrin: l.fundTrin ?? 0 }), { solgt: { $exists: false } });
+    fornyFund(linjer.map((l) => l.adresse));
+  },
   larm: async (noegle, tekst) => sendLarm(LARM[noegle.split(":")[0]] ?? "en order behöver ses över", tekst, noegle),
   logg: (rad) => console.warn(rad),
 };

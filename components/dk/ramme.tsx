@@ -62,7 +62,7 @@ export function Sidehoved({ traad, kop, oppnar }: { traad: Menyavdelning[]; kop:
   );
 }
 
-export function Sidefod({ traad, tilbud }: { traad: Menyavdelning[]; tilbud: boolean }) {
+export function Sidefod({ traad, tilbud, fund }: { traad: Menyavdelning[]; tilbud: boolean; fund: boolean }) {
   const b = bolag();
   return (
     <footer>
@@ -84,6 +84,11 @@ export function Sidefod({ traad, tilbud }: { traad: Menyavdelning[]; tilbud: boo
           {tilbud && (
             <Link prefetch={false} href="/tilbud">
               Tilbud
+            </Link>
+          )}
+          {fund && (
+            <Link prefetch={false} href="/dagens-fund">
+              Dagens fund
             </Link>
           )}
         </nav>

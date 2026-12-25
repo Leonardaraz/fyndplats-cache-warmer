@@ -8,6 +8,7 @@
 // belopp i begäran läses aldrig.
 
 import { medlemspris } from "./medlemspris.ts";
+import type { Fundnu } from "./fund.ts";
 import { foerpris, type Prispunkt } from "./tilbud.ts";
 import { oreAv } from "./pris.ts";
 import { returslags } from "./returfragt.ts";
@@ -66,6 +67,8 @@ export interface Prisrad {
   pris?: number;
   saljbar: boolean;
   skal: string[];
+  /** Varen er dagens fund lige nu (lib/dk/fund.ts). */
+  fund?: Fundnu;
 }
 export interface Kategoritext {
   stycken?: [string, string][];
@@ -132,9 +135,9 @@ const prisvariant = (p: Prisrad | undefined, variantId: string | null) => p?.var
 
 /** Medlemmets pris på varianten, eller null når rabatten ikke giver noget. */
 export function variantMedlemspris(p: Prisrad | undefined, variantId: string | null, procent: number): number | null {
-  // Rabatten gælder ikke tilbud.
+  // Rabatten gælder hverken tilbud eller dagens fund.
   const { pris, foer } = variantPris(p, variantId);
-  return foer ? null : medlemspris(pris, prisvariant(p, variantId)?.golv, procent);
+  return foer || p?.fund ? null : medlemspris(pris, prisvariant(p, variantId)?.golv, procent);
 }
 
 /** Prisminderne bliver til den førpris, der må vises i dag, og går ikke videre. */
@@ -154,7 +157,7 @@ export function variantPris(p: Prisrad | undefined, variantId: string | null): {
   return { pris: v.pris, lager: Math.max(0, Math.trunc(v.lager)), ...(v.foer ? { foer: v.foer } : {}) };
 }
 
-function kortAv(v: Vararad, p: Prisrad | undefined): Kort | null {
+export function kortAv(v: Vararad, p: Prisrad | undefined): Kort | null {
   const alla = v.varianter.map((x) => variantPris(p, x.id)).filter((x): x is { pris: number; lager: number; foer?: number } => x.pris !== null);
   if (alla.length === 0) return null;
   const kopbara = alla.filter((x) => x.lager > 0);
@@ -251,6 +254,9 @@ export interface Raknadrad {
   status: Radstatus;
   /** För stor för vanlig post, eller okänt: då står returfrakten i kassan. */
   retur?: "stor" | "ukendt";
+  /** Raden er købt som dagens fund, på det her trin. */
+  fund?: string;
+  fundTrin?: number;
 }
 export interface Raknad {
   rader: Raknadrad[];
@@ -285,8 +291,9 @@ export function raknaKurv(begaran: unknown, k: Pick<Katalog, "varor" | "priser">
     const vara = k.varor.get(r.v);
     const variant = vara?.varianter.find((x) => x.id === r.t);
     if (!vara || !variant) return { v: r.v, t: r.t, namn: vara?.namn ?? "", adress: vara?.adress ?? null, val: [], prisOre: 0, antal: 0, hogst: 0, status: "vaek" };
-    const { pris: normal, lager } = variantPris(k.priser.get(r.v), variant.id);
-    const medlem = variantMedlemspris(k.priser.get(r.v), variant.id, procent);
+    const p = k.priser.get(r.v);
+    const { pris: normal, lager } = variantPris(p, variant.id);
+    const medlem = variantMedlemspris(p, variant.id, procent);
     const pris = medlem ?? normal;
     const hogst = pris === null ? 0 : Math.min(lager, HOGST_PER_RAD);
     const antal = Math.min(r.n, hogst);
@@ -305,6 +312,7 @@ export function raknaKurv(begaran: unknown, k: Pick<Katalog, "varor" | "priser">
       hogst,
       status: antal === 0 ? "udsolgt" : antal < r.n ? "faerre" : "ok",
       ...(slags === "pakke" ? {} : { retur: slags }),
+      ...(p?.fund ? { fund: p.fund.id, fundTrin: p.fund.trin } : {}),
     };
   });
   return {

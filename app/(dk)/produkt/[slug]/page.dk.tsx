@@ -4,7 +4,8 @@ import { Broedkrummer, Schema } from "../../../../components/dk/broedkrummer";
 import { Omtaler } from "../../../../components/dk/omtaler";
 import { Varekort } from "../../../../components/dk/varekort";
 import { Varevisning } from "../../../../components/dk/varevisning";
-import { hamtaInstallningar, hamtaKatalog, hamtaOmtaler, hamtaVara } from "../../../../lib/dk/data";
+import { hamtaFund, hamtaInstallningar, hamtaKatalog, hamtaOmtaler, hamtaVara } from "../../../../lib/dk/data";
+import { medFund, trinNu } from "../../../../lib/dk/fund";
 import { variantPris } from "../../../../lib/dk/katalog";
 import { tillatelser } from "../../../../lib/dk/lage";
 import { returOpsummering } from "../../../../lib/dk/retur";
@@ -18,11 +19,15 @@ export const generateStaticParams = () => [];
 type Props = { params: Promise<{ slug: string }> };
 
 async function hent(slug: string) {
-  const [butik, inst] = await Promise.all([hamtaKatalog(), hamtaInstallningar()]);
+  const [butik, inst, alleFund] = await Promise.all([hamtaKatalog(), hamtaInstallningar(), hamtaFund()]);
   const id = butik.adresser.get(slug);
   // Hela raden, med alla bilder. Kan den inte läsas visas ingen halv sida.
   const vare = id ? await hamtaVara(id) : null;
-  return vare?.aktiv ? { butik, inst, vare, pris: butik.priser.get(vare._id), kort: butik.kort.get(vare._id) } : null;
+  if (!vare?.aktiv) return null;
+  const nu = Date.now();
+  const normal = butik.priser.get(vare._id);
+  const pris = normal && medFund(normal, alleFund.find((f) => f.vare === vare._id && trinNu(f, nu) !== null), nu);
+  return { butik, inst, vare, pris, kort: butik.kort.get(vare._id) };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -51,7 +56,7 @@ export default async function Vareside({ params }: Props) {
       <Broedkrummer led={led} klasse="crumbs crumbs-pdp" />
       <Schema data={vareSchema(vare, pris, inst)} />
       <Varevisning
-        vare={{ id: vare._id, navn: vare.namn, val: vare.val, varianter: vare.varianter, bilder: vare.bilder, priser: vare.varianter.map((v) => variantPris(pris, v.id)) }}
+        vare={{ id: vare._id, navn: vare.namn, val: vare.val, varianter: vare.varianter, bilder: vare.bilder, priser: vare.varianter.map((v) => variantPris(pris, v.id)), ...(pris?.fund ? { fund: { til: pris.fund.til, naeste: pris.fund.naeste } } : {}) }}
         omt={x.kort?.omt}
         noegle={tekst.punkter.slice(0, 4)}
         kop={kop}

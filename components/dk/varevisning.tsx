@@ -3,6 +3,7 @@
 // bilderna och priset följer den valda varianten.
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { bildAdress, bildtekst } from "../../lib/dk/billede";
 import { HOGST_PER_RAD, type Bild, type Val, type Variant } from "../../lib/dk/katalog";
@@ -15,6 +16,7 @@ import { Betalingsmaerker } from "./betalingsmaerker";
 import { Hjerte } from "./favoritter";
 import { Foerpris } from "./foerpris";
 import { GivBesked } from "./giv-besked";
+import { Fundur } from "./fundur";
 import { useKurv } from "./kurv";
 import { RetligGaranti } from "./retlig-garanti";
 
@@ -26,6 +28,8 @@ export interface Visningsvare {
   bilder: Bild[];
   /** Pris och lager per variant, i varianternas ordning. */
   priser: { pris: number | null; lager: number; foer?: number }[];
+  /** Varen er dagens fund lige nu. */
+  fund?: { til: number; naeste?: number };
 }
 interface Props {
   vare: Visningsvare;
@@ -167,6 +171,14 @@ export function Varevisning({ vare, omt, noegle, kop, oppnar, leveranstid, retur
           </p>
         )}
         {foer && <Foerpris foer={foer} />}
+        {vare.fund && (
+          <p className="dk-fund">
+            <Link href="/dagens-fund" prefetch={false}>
+              Dagens fund
+            </Link>{" "}
+            <Fundur {...vare.fund} />
+          </p>
+        )}
         {pris !== null && minPris !== undefined && (
           <p className="dk-medlemspris">
             Din medlemspris: <strong>{kr(minPris)}</strong> <span>Niveau {medlem.niveau}</span>
