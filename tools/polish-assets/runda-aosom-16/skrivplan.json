@@ -1,0 +1,319 @@
+{
+ "runda": "runda-aosom-16",
+ "produkter": [
+  {
+   "kort": "02ef2581",
+   "pid": "02ef2581-52eb-484e-8061-431ee44816e8",
+   "namn": "Växthus mot vägg i aluminium med skjutdörr och takfönster, svart",
+   "slug": "vaggvaxthus-aluminium-skjutdorr",
+   "html": "<p><span style=\"font-weight: 700\">Växthus mot vägg</span> för den lilla uteplatsen. Här får tomater, kryddor och småplantor en skyddad plats som tar lite golvyta.</p>\n\n<h2>Ljus och värme</h2>\n<p>Skivor i 4 mm polykarbonat släpper in solen, håller värmen och filtrerar UV-strålar.</p>\n\n<h2>Enkel skötsel</h2>\n<p>Takfönstret ger ventilation, den låsbara skjutdörren ger god åtkomst och det sluttande taket med hängränna leder bort regnet.</p>\n\n<h2>Stadig ram</h2>\n<p>Pulverlackat aluminium med bottenram och fyra markspett håller växthuset på plats.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>128 × 68 × 180 cm</p></li>\n<li><p>Låsbar skjutdörr</p></li>\n<li><p>Takfönster</p></li>\n<li><p>Aluminiumram</p></li>\n<li><p>Hängränna</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 128 × 68 × 180 cm (B × D × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Fronthöjd:</span> 141 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Innermått:</span> 117 × 58 cm (B × D)</p></li>\n<li><p><span style=\"font-weight: 700\">Odlingsyta:</span> 0,77 m²</p></li>\n<li><p><span style=\"font-weight: 700\">Dörr:</span> 60 × 130 cm (B × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Takfönster:</span> 70 × 60 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Vindtålighet:</span> styrka 6, 39–49 km/h</p></li>\n<li><p><span style=\"font-weight: 700\">Snölast:</span> 10 kg per kvadratmeter</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Svart</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Polykarbonat och pulverlackat aluminium</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 17,2 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Paketmått:</span> 144 × 71 × 11 cm</p></li>\n<li><p><span style=\"font-weight: 700\">I förpackningen:</span> 1 växthus och bruksanvisning</p></li>\n<li><p><span style=\"font-weight: 700\">Montering:</span> Krävs</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Förankra på plant underlag mot en vägg. Borsta bort snö från taket och torka skivorna med ljummet vatten och mjuk trasa.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur stort är det?</span></p>\n<p>128 × 68 cm och 180 cm högt bak.</p>\n<p><span style=\"font-weight: 700\">Går dörren att låsa?</span></p>\n<p>Ja, skjutdörren är låsbar.</p>\n<p><span style=\"font-weight: 700\">Kan man vädra?</span></p>\n<p>Ja, takfönstret går att ställa upp.</p>\n<p><span style=\"font-weight: 700\">Hur klarar det vind?</span></p>\n<p>Upp till styrka 6 när det är förankrat.</p>",
+   "seoTitel": "Väggväxthus i aluminium, 128 cm | Fyndplats",
+   "seoBesk": "Smalt växthus att ställa mot väggen: 128 × 68 × 180 cm, 4 mm polykarbonat, låsbar skjutdörr, takfönster och hängränna.",
+   "media": [
+    {
+     "id": "b379ce_e58b55fbbb9f4f68a65c35aec6ccf352~mv2.jpg",
+     "altText": "Smalt svart växthus i aluminium med öppet takfönster på vit bakgrund"
+    },
+    {
+     "id": "b379ce_9ff39c16df0b4db6819cf6cb16381218~mv2.jpg",
+     "altText": "Växthuset fyllt med krukor intill en husvägg"
+    },
+    {
+     "id": "b379ce_0c08a6b93b74489b93ec986e8d0d7da0~mv2.jpg",
+     "altText": "Växthuset med snö på taket i en trädgård"
+    },
+    {
+     "id": "b379ce_b2b6e29368aa4c4790a83d3ba2fd7da4~mv2.jpg",
+     "altText": "Växthuset med plantor på en stenlagd uteplats"
+    },
+    {
+     "id": "b379ce_a986bd417d874f8d9306409197633fa9~mv2.jpg",
+     "altText": "Måttbild: växthusets bredd, djup, höjd och dörr"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Växthus"
+   ],
+   "sku": "FP-vaggvaxthus-aluminium-svart",
+   "variantId": "2b27f948-718e-4f77-b522-b7d1f0201dd8",
+   "textHash": "0364c9d4d96f0da3",
+   "textTecken": 2483
+  },
+  {
+   "kort": "1eee3f7d",
+   "pid": "1eee3f7d-b968-4391-ba98-aa1e6ac54aa0",
+   "namn": "Odlingsbord i metall, upphöjd odlingslåda 180 cm, mörkgrå",
+   "slug": "upphojd-odlingslada-metall-pa-ben",
+   "html": "<p><span style=\"font-weight: 700\">Upphöjd odlingslåda i metall</span> för grönsaker och blommor i arbetshöjd. Stå upp när du planterar och slipp böja ryggen djupt.</p>\n\n<h2>Stor planteringsyta</h2>\n<p>Lådan ger 179 × 54 cm och 25 cm jorddjup, tillräckligt för sallat, kryddor och blommor.</p>\n\n<h2>Fiberduk på plats</h2>\n<p>Duken i botten håller kvar jorden och sparar fukt. Gummilisten skyddar mot vassa kanter.</p>\n\n<h2>Tålig plåt</h2>\n<p>Korrugerade, galvaniserade paneler med rundade kanter står emot rost och väder.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>180 cm lång</p></li>\n<li><p>Arbetshöjd 80 cm</p></li>\n<li><p>Fiberduk medföljer</p></li>\n<li><p>Tål 300 kg</p></li>\n<li><p>Galvaniserad plåt</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 180 × 55 × 80 cm (L × B × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Planteringsyta:</span> 179 × 54 × 25 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Belastbarhet:</span> 300 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Mörkgrå</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Galvaniserad plåt</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 17 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Paketmått:</span> 109 × 36 × 8 cm</p></li>\n<li><p><span style=\"font-weight: 700\">I förpackningen:</span> 1 odlingslåda på ben, fiberduk, gummilist, 1 par handskar och bruksanvisning</p></li>\n<li><p><span style=\"font-weight: 700\">Montering:</span> Krävs</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Ställ lådan på ett plant och stadigt underlag. Skrapa inte bort lacken med verktyg och töm ur överskottsvatten vid behov.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur hög är lådan?</span></p>\n<p>80 cm.</p>\n<p><span style=\"font-weight: 700\">Hur djup är jorden?</span></p>\n<p>25 cm.</p>\n<p><span style=\"font-weight: 700\">Vad följer med?</span></p>\n<p>Fiberduk, gummilist och handskar.</p>\n<p><span style=\"font-weight: 700\">Hur mycket tål den?</span></p>\n<p>300 kg.</p>",
+   "seoTitel": "Odlingslåda på ben i metall | Fyndplats",
+   "seoBesk": "Lång upphöjd odlingslåda i galvaniserad plåt, 180 × 55 × 80 cm. Fiberduk, handskar och gummilist medföljer. Tål 300 kg.",
+   "media": [
+    {
+     "id": "b379ce_b61d09730bef435db6183178b3c6455f~mv2.jpg",
+     "altText": "Mörkgrå odlingslåda i korrugerad plåt på sex ben på vit bakgrund"
+    },
+    {
+     "id": "b379ce_d3b67be0cdd24fc8987ee4698801a7e3~mv2.jpg",
+     "altText": "Odlingslådan full av rosa blommor på ett trädäck"
+    },
+    {
+     "id": "b379ce_3342ed960d7c48bda7e723a25c1f05b7~mv2.jpg",
+     "altText": "Odlingslådan med lila och vita blommor vid en vägg"
+    },
+    {
+     "id": "b379ce_723c12476fed41a887a443c0ddfd14b6~mv2.jpg",
+     "altText": "Odlingslådan med orange blommor framför en häck"
+    },
+    {
+     "id": "b379ce_7a194c3943164e14942ec0f60c449638~mv2.jpg",
+     "altText": "Måttbild: lådans längd, bredd och höjd"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Odlingslådor"
+   ],
+   "sku": "FP-odlingsbord-metall-morkgra",
+   "variantId": "4d68dc3a-4095-4116-a2fe-17f5ae6d9af0",
+   "textHash": "6f11851e3010efda",
+   "textTecken": 2012
+  },
+  {
+   "kort": "2565759c",
+   "pid": "2565759c-4b78-4ba9-b38e-3132e6caabad",
+   "namn": "Ergonomisk kontorsstol med nätrygg, nackstöd och fotstöd, grå",
+   "slug": "ergonomisk-kontorsstol-natrygg-fotstod",
+   "html": "<p><span style=\"font-weight: 700\">Ergonomisk kontorsstol</span> för långa arbetsdagar. Delad nätrygg, svankstöd och nackstöd ger stöd där du behöver det.</p>\n\n<h2>Delad rygg</h2>\n<p>Ryggstödets två delar med separat svankstöd går att justera i höjd och djup.</p>\n\n<h2>Luftig och bekväm</h2>\n<p>Ryggen i nät andas och sitsen har tjock skumkudde. Nackstödet går att höja och vrida 90 grader.</p>\n\n<h2>Vila när du vill</h2>\n<p>Vippa upp till 135 grader, lås läget och dra ut det vadderade fotstödet. Kavajen hänger på kroken bakom.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Ställbart svankstöd</p></li>\n<li><p>Vridbart nackstöd</p></li>\n<li><p>Utdragbart fotstöd</p></li>\n<li><p>Ställbara armstöd</p></li>\n<li><p>Tål 135 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 71 × 70 × 119–129 cm (B × D × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Sits:</span> 51 × 50 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Sitthöjd:</span> 46–56 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Ryggstöd:</span> 45 × 60 cm (B × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Armstöd:</span> ställbara i höjd och djup</p></li>\n<li><p><span style=\"font-weight: 700\">Belastbarhet:</span> 135 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Grå och vit</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Nätväv av polyester, skum och plast</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 19,8 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Paketmått:</span> 66 × 44 × 66 cm</p></li>\n<li><p><span style=\"font-weight: 700\">I förpackningen:</span> 1 kontorsstol och monteringsanvisning</p></li>\n<li><p><span style=\"font-weight: 700\">Montering:</span> Krävs</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Dammsug nätet och sitsen med mjukt munstycke. Torka av plasten med en lätt fuktad trasa.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Går höjden att ställa?</span></p>\n<p>Ja, sitsen 46–56 cm.</p>\n<p><span style=\"font-weight: 700\">Kan man luta sig bakåt?</span></p>\n<p>Ja, upp till 135 grader med lås.</p>\n<p><span style=\"font-weight: 700\">Finns det fotstöd?</span></p>\n<p>Ja, ett utdragbart.</p>\n<p><span style=\"font-weight: 700\">Vilken vikt tål den?</span></p>\n<p>Upp till 135 kg.</p>",
+   "seoTitel": "Ergonomisk kontorsstol, grå nät | Fyndplats",
+   "seoBesk": "Kontorsstol med delad nätrygg, ställbart svankstöd och nackstöd, utdragbart fotstöd och vippfunktion. Tål 135 kg.",
+   "media": [
+    {
+     "id": "b379ce_1a3b0163b6114e79b6e0c44a75bcc685~mv2.jpg",
+     "altText": "Grå kontorsstol med nätrygg, nackstöd och vitt fotkryss på vit bakgrund"
+    },
+    {
+     "id": "b379ce_aa8ab40d126247c48d40cb7a59e80eb4~mv2.jpg",
+     "altText": "Stolen sedd snett bakifrån vid ett skrivbord"
+    },
+    {
+     "id": "b379ce_09435bc209cb4814b42c16b0b59dd173~mv2.jpg",
+     "altText": "Stolen sedd bakifrån i ett ljust arbetsrum"
+    },
+    {
+     "id": "b379ce_10cd26e5881b463caeb0a3aeb1a741ae~mv2.jpg",
+     "altText": "Närbild på nackstödet med en kvinna i hörlurar"
+    },
+    {
+     "id": "b379ce_8f2cb44907644da5a3ea4572395ea683~mv2.jpg",
+     "altText": "Måttbild: stolens bredd, djup, höjd och sitsmått"
+    }
+   ],
+   "kat": [
+    "Möbler",
+    "Kontorsstolar"
+   ],
+   "sku": "FP-kontorsstol-ergonomisk-gra",
+   "variantId": "539498c2-5627-4a02-804f-cc4838233a81",
+   "textHash": "200b144596b3081d",
+   "textTecken": 2259
+  },
+  {
+   "kort": "33d32a91",
+   "pid": "33d32a91-3fdf-4d67-a168-b880fd286e21",
+   "namn": "Elektrisk massagefåtölj med gung och snurr, värme och USB, beige",
+   "slug": "massagefatolj-gung-snurr-beige",
+   "html": "<p><span style=\"font-weight: 700\">Elektrisk massagefåtölj</span> för lugna kvällar. Gunga mjukt, snurra mot fönstret och fäll bakåt med ett knapptryck.</p>\n\n<h2>Gungar och snurrar</h2>\n<p>Sanft gung och rotation gör den bekväm att läsa, prata eller mata bebisen i.</p>\n\n<h2>Massage och värme</h2>\n<p>Sex vibrationspunkter för rygg, svank och lår med fem lägen, tre styrkor och timer på 15, 30 eller 60 minuter. Värme i svanken.</p>\n\n<h2>Djup och mjuk sits</h2>\n<p>Sitsen är 58 cm djup med låga armstöd. USB-A och USB-C laddar telefonen och ett grovt chenilletyg ger en ombonad känsla.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Fälls till 155 grader</p></li>\n<li><p>Gung och snurr</p></li>\n<li><p>Massage och värme</p></li>\n<li><p>USB-A och USB-C</p></li>\n<li><p>Tål 150 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått upprätt:</span> 95 × 94 × 94 cm (B × D × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Mått utfälld:</span> 95 × 152 × 77 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Sits:</span> 46 × 58 × 50 cm (B × D × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Ryggstöd:</span> 79 × 56 cm (B × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Armstöd:</span> 5 cm över sitsen</p></li>\n<li><p><span style=\"font-weight: 700\">Avstånd till vägg:</span> 30 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Ström:</span> 100–240 V, 50/60 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">USB:</span> 5 V, 2 A</p></li>\n<li><p><span style=\"font-weight: 700\">Belastbarhet:</span> 150 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Beige</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Chenille av polyester, skum, metall och plywood</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 53 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Paketmått:</span> 85 × 67 × 43 cm</p></li>\n<li><p><span style=\"font-weight: 700\">I förpackningen:</span> 1 fåtölj, 1 fjärrkontroll och bruksanvisning</p></li>\n<li><p><span style=\"font-weight: 700\">Montering:</span> Krävs</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Dammsug tyget med mjukt munstycke och torka fläckar direkt. Lämna 30 cm mot väggen.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Kan den gunga?</span></p>\n<p>Ja, den gungar och snurrar.</p>\n<p><span style=\"font-weight: 700\">Hur långt fälls den?</span></p>\n<p>Upp till 155 grader.</p>\n<p><span style=\"font-weight: 700\">Hur nära väggen kan den stå?</span></p>\n<p>Lämna cirka 30 cm.</p>\n<p><span style=\"font-weight: 700\">Hur mycket tål den?</span></p>\n<p>150 kg.</p>",
+   "seoTitel": "Elektrisk massagefåtölj, beige | Fyndplats",
+   "seoBesk": "Beige fåtölj som gungar, snurrar och fälls elektriskt till 155 grader. Sex vibrationspunkter, svankvärme, timer och USB-uttag. Tål 150 kg.",
+   "media": [
+    {
+     "id": "b379ce_e6661d3b650b4b3aa6a12dfa7e55c60a~mv2.jpg",
+     "altText": "Beige fåtölj med mjuka armstöd och svart svanhals på vit bakgrund"
+    },
+    {
+     "id": "b379ce_8db16be51ba04bfbab0efd4fe1d26101~mv2.jpg",
+     "altText": "Fåtöljen med utfällt fotstöd i ett vardagsrum"
+    },
+    {
+     "id": "b379ce_48e39cef014744e3b8e876d44cac85bd~mv2.jpg",
+     "altText": "Fåtöljen med markerade vibrationspunkter och värme"
+    },
+    {
+     "id": "b379ce_76f78b9105e44503bf78260058268ae9~mv2.jpg",
+     "altText": "Den beige fåtöljen med mobil i hållaren i ett rum"
+    },
+    {
+     "id": "b379ce_b24bf149977142bb8a04e11a7300d788~mv2.jpg",
+     "altText": "Måttbild: fåtöljens mått upprätt och utfälld"
+    }
+   ],
+   "kat": [
+    "Möbler",
+    "Massagestolar",
+    "Fåtöljer"
+   ],
+   "sku": "FP-massagefatolj-gung-beige",
+   "variantId": "092f111f-1b90-4d93-8f45-a8d69151fc32",
+   "textHash": "aa710608b3b7445a",
+   "textTecken": 2548
+  },
+  {
+   "kort": "4655e245",
+   "pid": "4655e245-7aea-4851-bb3c-a8729ac1953e",
+   "namn": "Elektrisk massagefåtölj med gung och snurr, sidofickor, grå",
+   "slug": "massagefatolj-gung-snurr-gra",
+   "html": "<p><span style=\"font-weight: 700\">Elektrisk massagefåtölj</span> med bred sits och tjock ryggkudde. Luta dig bakåt, lägg upp fötterna och ladda telefonen från armstödet.</p>\n\n<h2>Mjuk och rymlig</h2>\n<p>Sitsen är 59 × 56 cm med pocketfjädrar och högdensitetsskum, ryggen 23 cm tjock och armstöden kuddlika.</p>\n\n<h2>Massage och värme</h2>\n<p>Åtta vibrationspunkter för rygg, svank, lår och ben med fem lägen, tre styrkor och timer på 15, 30 eller 60 minuter.</p>\n\n<h2>Vrid och gunga</h2>\n<p>Fåtöljen snurrar och gungar mjukt, fälls elektriskt till 155 grader och har USB-A, USB-C och praktiska sidofickor.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Fälls till 155 grader</p></li>\n<li><p>8 vibrationspunkter</p></li>\n<li><p>Svankvärme</p></li>\n<li><p>USB-A och USB-C</p></li>\n<li><p>Tål 150 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått upprätt:</span> 97 × 99 × 100,6 cm (B × D × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Mått utfälld:</span> 97 × 158 × 81 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Sits:</span> 59 × 56 × 49 cm (B × D × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Ryggstöd:</span> 90 × 65 cm (B × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Avstånd till vägg:</span> 50 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Ström:</span> 100–240 V, 50/60 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">USB:</span> 5 V, 2 A</p></li>\n<li><p><span style=\"font-weight: 700\">Belastbarhet:</span> 150 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Grå</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Chenille av polyester, skum, plywood och metall</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 54,2 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Paketmått:</span> 88 × 75 × 49 cm</p></li>\n<li><p><span style=\"font-weight: 700\">I förpackningen:</span> 1 fåtölj, 1 fjärrkontroll och bruksanvisning</p></li>\n<li><p><span style=\"font-weight: 700\">Montering:</span> Krävs</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Dammsug tyget med mjukt munstycke och torka fläckar direkt. Lämna 50 cm mot väggen.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur många vibrationspunkter finns det?</span></p>\n<p>Åtta.</p>\n<p><span style=\"font-weight: 700\">Har den timer?</span></p>\n<p>Ja, 15, 30 eller 60 minuter.</p>\n<p><span style=\"font-weight: 700\">Hur långt fälls den?</span></p>\n<p>Upp till 155 grader.</p>\n<p><span style=\"font-weight: 700\">Vad följer med?</span></p>\n<p>Fåtöljen, fjärrkontrollen och bruksanvisningen.</p>",
+   "seoTitel": "Elektrisk massagefåtölj, grå | Fyndplats",
+   "seoBesk": "Grå fåtölj som gungar, snurrar och fälls elektriskt till 155 grader. Åtta vibrationspunkter, svankvärme, USB-uttag och sidofickor. Tål 150 kg.",
+   "media": [
+    {
+     "id": "b379ce_2a8cbe1d8f4f4895a764bc79762c3d50~mv2.jpg",
+     "altText": "Grå stoppad fåtölj med kuddlika armstöd och sidoficka på vit bakgrund"
+    },
+    {
+     "id": "b379ce_f8ec923130564a348ce4ea82f8c9e29c~mv2.jpg",
+     "altText": "Fåtöljen med utfällt fotstöd i ett vardagsrum"
+    },
+    {
+     "id": "b379ce_47c63d3df12b4a4a955ec03874699d65~mv2.jpg",
+     "altText": "Fåtöljen med markerade vibrationspunkter och värme"
+    },
+    {
+     "id": "b379ce_7b6ddab4331a4bed90702ad7df9b1e0a~mv2.jpg",
+     "altText": "Den grå fåtöljen med mobil på armstödet i ett rum"
+    },
+    {
+     "id": "b379ce_199ed806754e44488aeadb506c356a7c~mv2.jpg",
+     "altText": "Måttbild: fåtöljens mått upprätt och utfälld"
+    }
+   ],
+   "kat": [
+    "Möbler",
+    "Massagestolar",
+    "Fåtöljer"
+   ],
+   "sku": "FP-massagefatolj-gung-gra",
+   "variantId": "70dd0e20-6302-471b-b3f5-71d87e946d5d",
+   "textHash": "bc4dbe805ae91734",
+   "textTecken": 2525
+  },
+  {
+   "kort": "6eb117e3",
+   "pid": "6eb117e3-8177-4b0a-bb0b-ed6fd921335b",
+   "namn": "Växthylla i stål i fyra plan, 2-pack, mörkgrön, 104 cm",
+   "slug": "vaxthylla-stal-fyra-plan-tva-pack",
+   "html": "<p><span style=\"font-weight: 700\">Växthylla i fyra plan</span> samlar krukorna på höjden och frigör golvyta. Du får två hyllor som kan stå ihop eller var för sig.</p>\n\n<h2>Ljus till alla plan</h2>\n<p>Nätplanen släpper igenom sol och luft så att plantorna på alla nivåer får växa.</p>\n\n<h2>Fukttåligt</h2>\n<p>Stål och plast tål vatten från krukorna och är lätta att torka av.</p>\n\n<h2>Snabbt hopsatt</h2>\n<p>Rören klickas ihop utan verktyg, så hyllan står klar på några minuter.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>2 hyllor</p></li>\n<li><p>4 plan per hylla</p></li>\n<li><p>10 kg per plan</p></li>\n<li><p>Utan verktyg</p></li>\n<li><p>Stål och plast</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått per hylla:</span> 90 × 28 × 104 cm (L × B × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Hyllplan:</span> 82 × 24,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Avstånd mellan planen:</span> 32,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Belastbarhet:</span> 10 kg per plan</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Mörkgrön</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Stål och plast</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 5,6 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Paketmått:</span> 95 × 33 × 11 cm</p></li>\n<li><p><span style=\"font-weight: 700\">I förpackningen:</span> 2 växthyllor och bruksanvisning</p></li>\n<li><p><span style=\"font-weight: 700\">Montering:</span> Krävs</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka planen med en fuktig trasa och sätt fat under krukorna inomhus. Ställ hyllan på plant underlag mot en vägg.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur många hyllor får jag?</span></p>\n<p>Två.</p>\n<p><span style=\"font-weight: 700\">Hur mycket tål ett plan?</span></p>\n<p>10 kg.</p>\n<p><span style=\"font-weight: 700\">Kan den stå utomhus?</span></p>\n<p>Ja, på balkong eller terrass.</p>\n<p><span style=\"font-weight: 700\">Behövs verktyg?</span></p>\n<p>Delarna sätts ihop för hand.</p>",
+   "seoTitel": "Växthylla i 4 plan, 2-pack | Fyndplats",
+   "seoBesk": "Två hyllor med fyra plan i stål för krukor inne eller på balkongen. 90 × 28 × 104 cm, 10 kg per plan. Sätts ihop utan verktyg.",
+   "media": [
+    {
+     "id": "b379ce_a189fd24ed31497c89840f1b794c4da3~mv2.jpg",
+     "altText": "Två mörkgröna växthyllor med nätplan i fyra nivåer på vit bakgrund"
+    },
+    {
+     "id": "b379ce_71d52abc63c04142a0b72e86d58ec9b2~mv2.jpg",
+     "altText": "Hyllorna med suckulenter i betonglådor vid en husvägg"
+    },
+    {
+     "id": "b379ce_95ad992418e14d619eb271412d965ca1~mv2.jpg",
+     "altText": "Hyllorna använda för skor och lådor inomhus"
+    },
+    {
+     "id": "b379ce_7cc7edd57bc94e4bb1f79fd1d6e80591~mv2.jpg",
+     "altText": "Hyllorna fyllda med krukväxter och redskap"
+    },
+    {
+     "id": "b379ce_be9f0fc2942b4d9bb5517740afb26c89~mv2.jpg",
+     "altText": "Måttbild: hyllans längd, bredd och höjd"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Blomställ & växthyllor"
+   ],
+   "sku": "FP-vaxthylla-tvapack-morkgron",
+   "variantId": "e5ea886b-a59b-4733-bb9f-69e3c5ba641c",
+   "textHash": "c633dec23231b00d",
+   "textTecken": 2028
+  },
+  {
+   "kort": "7b00176e",
+   "pid": "7b00176e-6bdf-46ad-ab73-52442c5e9218",
+   "namn": "Odlingsbord i gran med 8 fack, sidoklaff och hylla, brunt",
+   "slug": "odlingsbord-gran-atta-fack",
+   "html": "<p><span style=\"font-weight: 700\">Odlingsbord med åtta fack</span> så att kryddor, sallat och blommor får varsin ruta. Arbetshöjden gör planteringen skön för rygg och knän.</p>\n\n<h2>Ordning i jorden</h2>\n<p>Åtta separata fack gör det lätt att blanda sorter. Fyra hål i botten släpper ut överskottsvattnet.</p>\n\n<h2>Plats för redskapen</h2>\n<p>Fäll upp sidoskivan för sekatör och vattenkanna, och ställ krukor och spadar på hyllan under.</p>\n\n<h2>Massiv gran</h2>\n<p>Ett rustikt utseende i brun ton som passar på balkong, terrass eller i trädgården.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>8 planteringsfack</p></li>\n<li><p>Fällbar sidoskiva</p></li>\n<li><p>Underhylla</p></li>\n<li><p>Dränering</p></li>\n<li><p>Massiv gran</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 123 × 54 × 74 cm (L × B × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Planteringslåda:</span> 95,5 × 48 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Höjd under lådan:</span> 50 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Sidoskiva:</span> 48 × 20 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Underhylla:</span> 92 × 45,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Belastbarhet:</span> 100 kg i lådan och 40 kg på hyllan</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Brun</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Granträ</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 14,5 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Paketmått:</span> 110 × 22 × 29,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">I förpackningen:</span> 1 odlingsbord och bruksanvisning</p></li>\n<li><p><span style=\"font-weight: 700\">Montering:</span> Krävs</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Klä facken med markduk, låt bordet stå på plant underlag och olja träet ibland så håller färgen längre.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur många fack finns det?</span></p>\n<p>Åtta.</p>\n<p><span style=\"font-weight: 700\">Kan man avlasta saker?</span></p>\n<p>Ja, på sidoskivan och underhyllan.</p>\n<p><span style=\"font-weight: 700\">Hur rinner vattnet ut?</span></p>\n<p>Genom fyra hål i botten.</p>\n<p><span style=\"font-weight: 700\">Vilket trä är det?</span></p>\n<p>Gran.</p>",
+   "seoTitel": "Odlingsbord i trä med 8 fack | Fyndplats",
+   "seoBesk": "Odlingsbord i gran med åtta planteringsfack, fällbar sidoskiva och underhylla. 123 × 54 cm och bekväm arbetshöjd.",
+   "media": [
+    {
+     "id": "b379ce_83d7d9c018ee42ed86b86c7054d15ad2~mv2.jpg",
+     "altText": "Brunt odlingsbord i trä med åtta fack, sidoklaff och hylla på vit bakgrund"
+    },
+    {
+     "id": "b379ce_d65a11bc1fef4ff0bffe398c30eb8f1b~mv2.jpg",
+     "altText": "Odlingsbordet fyllt med blommor i en trädgård"
+    },
+    {
+     "id": "b379ce_ac6046ff74b74511aba6fd0134d51014~mv2.jpg",
+     "altText": "Närbild på underhyllan med en rosa blomlåda"
+    },
+    {
+     "id": "b379ce_f66f856591c34b29ac0a745998d75699~mv2.jpg",
+     "altText": "Närbild på ett träben och hyllans spjälor"
+    },
+    {
+     "id": "b379ce_91dfb860e9af4cadbc75f27565212705~mv2.jpg",
+     "altText": "Måttbild: bordets och lådans mått"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Odlingslådor"
+   ],
+   "sku": "FP-odlingsbord-gran-atta-fack",
+   "variantId": "c8c62403-2d7d-479a-9cec-b71208d5c407",
+   "textHash": "827c0c407ee85d1a",
+   "textTecken": 2250
+  },
+  {
+   "kort": "7b08bbad",
+   "pid": "7b08bbad-691d-4ae8-933d-095f0ba61ace",
+   "namn": "Vit skänk med två dörrar och två lådor, push-to-open, 79 cm",
+   "slug": "vit-skank-tva-dorrar-tva-lador",
+   "html": "<p><span style=\"font-weight: 700\">Vit skänk med lådor</span> som ger vardagsrummet, hallen eller köket en ren linje. Allt öppnas med ett lätt tryck.</p>\n\n<h2>Släta fronter</h2>\n<p>Utan handtag blir fronten jämn och modern, och den högblanka stommen reflekterar ljuset.</p>\n\n<h2>Smart förvaring</h2>\n<p>Två skåp och två lådor med ett hyllplan som kan flyttas i tre lägen.</p>\n\n<h2>Säker hemma</h2>\n<p>Ett tippskydd fäster skänken mot väggen så att den står stadigt även med barn i huset.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Push-to-open</p></li>\n<li><p>Två lådor</p></li>\n<li><p>Ställbart hyllplan</p></li>\n<li><p>Tippskydd</p></li>\n<li><p>Vit högblank stomme</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 79 × 36 × 75 cm (B × D × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Lådor inuti:</span> 32,2 × 30,5 × 7,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Liten dörr:</span> 37,6 × 41,3 cm (B × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Stor dörr:</span> 37,6 × 68,7 cm (B × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Belastbarhet:</span> 50 kg totalt, 5 kg per låda</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Vit</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Spånskiva</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 26,9 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Paketmått:</span> 91 × 49,5 × 17 cm</p></li>\n<li><p><span style=\"font-weight: 700\">I förpackningen:</span> 1 skänk och bruksanvisning</p></li>\n<li><p><span style=\"font-weight: 700\">Montering:</span> Krävs</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Damma med mjuk trasa och torka spill direkt. Fäst tippskyddet i väggen innan du fyller skänken.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur öppnar man lådorna?</span></p>\n<p>Med ett tryck på fronten.</p>\n<p><span style=\"font-weight: 700\">Kan hyllan flyttas?</span></p>\n<p>Ja, i tre lägen.</p>\n<p><span style=\"font-weight: 700\">Följer tippskydd med?</span></p>\n<p>Ja, fäst det i väggen.</p>\n<p><span style=\"font-weight: 700\">Hur mycket tål den?</span></p>\n<p>50 kg totalt.</p>",
+   "seoTitel": "Vit skänk med dörrar och lådor | Fyndplats",
+   "seoBesk": "Vit högblank skänk med två dörrar, två lådor och ställbart hyllplan. Öppnas med ett tryck och har tippskydd. 79 × 36 × 75 cm.",
+   "media": [
+    {
+     "id": "b379ce_3b957898d43742218ba7ec16ed7fe519~mv2.jpg",
+     "altText": "Vit skänk med två dörrar och två lådor på vit bakgrund"
+    },
+    {
+     "id": "b379ce_907042a92a644118920c130d4265708e~mv2.jpg",
+     "altText": "Skänken i ett vardagsrum med lampa och vas"
+    },
+    {
+     "id": "b379ce_67b0850051714014b5ae97529ba67509~mv2.jpg",
+     "altText": "Skänken under en tv med en radio ovanpå"
+    },
+    {
+     "id": "b379ce_e5c5852d38ce4972aaad4ec9aa2f708f~mv2.jpg",
+     "altText": "Skänken som kaffestation intill matbordet"
+    },
+    {
+     "id": "b379ce_91d5e41230604714b1bc629b7cc62052~mv2.jpg",
+     "altText": "Måttbild: skänkens mått med öppna dörrar och låda"
+    }
+   ],
+   "kat": [
+    "Möbler",
+    "Sideboards & vitrinskåp"
+   ],
+   "sku": "FP-skank-vit-push-open",
+   "variantId": "c713cebc-3ab8-48d0-9154-cecc59b75a77",
+   "textHash": "535a9f4c2093836b",
+   "textTecken": 2121
+  }
+ ]
+}
