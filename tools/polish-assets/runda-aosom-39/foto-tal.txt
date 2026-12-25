@@ -1,0 +1,3 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+90287899 71 måttbilden
+90287899 39,8 måttbilden
