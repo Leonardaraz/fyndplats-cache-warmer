@@ -5,6 +5,7 @@ import { facetter } from "./facetter";
 import { fyll } from "./fyll";
 import { lasMarkup, type Rad } from "./markup";
 import { oversatt, stor, type Ordbok } from "./oversatt";
+import { paketAv, type Paket } from "./paket";
 import { sakerhet, tabell } from "./tabell";
 
 export interface Landvara {
@@ -32,10 +33,7 @@ export interface Landvara {
   kortbilder: Bild[];
   farver: string[];
   mat: string[];
-  paket?: {
-    kg?: number;
-    cm?: number;
-  };
+  paket?: Paket;
 }
 const SIST = ["Farve", "Materiale", "Pakkens vægt", "Pakkens mål", "Samling", "Medfølger"];
 /** Så långa titlar ryms med butikens namn efter i Google. */
@@ -165,11 +163,7 @@ export function bygg(m: string, p: Svenskvara, bok: Ordbok, plats: [string, numb
   const val = s.val.map((o) => ({ namn: t.val[o.namn] ?? OPT[o.namn] ?? namnPa(o.namn), varden: o.varden.map((w) => ({ ...w, namn: namnPa(w.namn) })) }));
   const varianter = s.varianter.map((v) => ({ ...v, val: v.val.map(namnPa) }));
   fyll(t, mal, val, plats[0]);
-  const tal = (x: string) => parseFloat(String(x).replace(",", "."));
-  const vagt = mal.find(([k]) => k === "Pakkens vægt") ?? mal.find(([k]) => k === "Vægt");
-  const pm = mal.find(([k]) => k === "Pakkens mål");
-  const kg = vagt ? Math.max(...(vagt[1].match(/\d+(?:,\d+)?(?= ?kg)/g) ?? []).map(tal)) : NaN;
-  const cm = pm ? Math.max(...(pm[1].match(/\d+(?:,\d+)?/g) ?? []).map(tal)) : NaN;
+  const paket = paketAv(mal, t.intro, t.namn);
   const forled = t.namn.split(/ – |, | med /)[0];
   const titel = t.titel ?? (t.namn.length <= MAX_TITEL ? t.namn : forled.length >= 14 && forled.length <= MAX_TITEL ? forled : avkortad(t.namn));
   const beskrivning = t.beskrivning ?? meningar(t.intro, 155);
@@ -177,5 +171,5 @@ export function bygg(m: string, p: Svenskvara, bok: Ordbok, plats: [string, numb
     varn.push(`beskrivning för kort: ${beskrivning}`);
   return { varn, rad: { _id: p.id, namn: t.namn, adress: adressAv(t.namn), svenskAdress: p.slug, aktiv: true, kategori: plats[0], ordning: plats[1], titel, beskrivning,
       text: { intro: t.intro, stycken: t.stycken, punkter: t.punkter, mal, ...(t.skotsel ? { skotsel: t.skotsel } : {}), fragor: t.fragor, sakerhet: sak }, val, varianter, bilder: s.bilder, kortbilder: s.bilder.slice(0, 2), ...facetter(val, mal),
-      ...(Number.isFinite(kg) || Number.isFinite(cm) ? { paket: { ...(Number.isFinite(kg) ? { kg } : {}), ...(Number.isFinite(cm) ? { cm } : {}) } } : {}) } };
+      ...(paket.kg || paket.cm ? { paket } : {}) } };
 }

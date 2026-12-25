@@ -13,6 +13,9 @@ kan_stanna_öppet=kan_blive_stående_åbent stannar_öppet=bliver_stående_åben
 konstgjorda_blad=kunstige_blade höghållfast_stål=højstyrkestål till_14_ph=til_14_pH och_sedan=og_derefter bakad_lackfinish=ovnlakeret_overflade
 sätt_att_anpassa=måder_at_tilpasse_på åt_vardera_hållet=til_hver_side och_kvarts=og_kvart ställ_in_kvantitet-storlek=antal_og_størrelse
 boll_nätstorlek=netstørrelse djup_träådring=dybe_træårer presenning_färg=presenningens_farve bitar_-_storlek=antal_og_størrelse
+helt_utfälld_storlek=størrelse_helt_foldet_ud delvis_utfälld_storlek=størrelse_delvis_foldet_ud hopfälld_storlek=størrelse_foldet_sammen
+utfälld_storlek=størrelse_foldet_ud hopfälld_höjd=højde_foldet_sammen utfälld_höjd=højde_foldet_ud hopfälld_tjocklek=tykkelse_foldet_sammen
+hopfälld_stol=stol_foldet_sammen hopfällt_bord=bord_foldet_sammen hopfällt_mått=mål_foldet_sammen
 
 2-sits=2-personers 3-sits=3-personers a a-hinder=A-forhindring a-ram=A-ramme a-regulator=A-regulator a-stål=A-stål a-system=A-system aa=AA
 aa-batterier=AA-batterier aaa=AAA aaa-batterier=AAA-batterier abs abs-kant=ABS-kant abs-kanter=ABS-kanter abs-lack=abs-lak abs-plast abs-skal=ABS-skal
@@ -636,7 +639,7 @@ kassett=kassette kast kastanjegrå kastpåsar=kasteposer kastring=kastering kast
 katt=kat kattbox=katteboks kattbädd=katteseng kattens katter=katte kattfoder=kattefoder kattformat=katteformet kattgrotta=kattehule katthjul=kattehjul
 katthus=kattehus katthåla=kattehule kattkorg=kattekurv kattlucka=kattelem kattluckans=kattelemmens kattlåda=kattebakke
 kattlådemöbel=møbel_til_kattebakke kattlådor=kattebakker kattlådsskåp=skab_til_kattebakke kattmatta=kattemåtte kattrappa=kattetrappe
-kattträd=kradsetræ kattträningshjul=kattehjul kattunnel=kattetunnel kattvikt=kattens_vægt kattöppning=katteåbning kausar=kovser kautschukträ=gummitræ
+kattträd=kradsetræ kattträningshjul=kattehjul kattunnel=kattetunnel kattvikt=kattevægt kattöppning=katteåbning kausar=kovser kautschukträ=gummitræ
 kavajgalgar=jakkebøjler kaveldun=dunhammer kedja=kæde kedjan=kæden kedjans=kædens kedjebindare=kædestrammer kedjediameter=kædediameter
 kedjeharv=kædeharve kedjeklass=kædeklasse kedjekrok=kædekrog kedjekvalitet=kædekvalitet kedjelängd=kædelængde kedjematerial=kædemateriale
 kedjeoljetank=kædeolietank kedjeoljetankens=kædeolietankens kedjestorlek=kædestørrelse kedjetjocklek=kædetykkelse kedjor=kæder kedjornas=kædernes
@@ -703,7 +706,7 @@ kritor=kridt krok=krog krokar=kroge krokarna=krogene krokarnas=krogenes kroken=k
 krokhöjder=kroghøjder krokmaterial=krogmateriale krokmått=krogmål krokodilklämmor=krokodillenæb krokringar=krogringe kroktjocklek=krogtykkelse
 kroktyp=krogtype kroköppning=krogåbning kroköppningsstorlek=krogåbning krom krom-molybdenstål=krom-molybdæn-stål krom-vanadinstål=krom-vanadium-stål
 kromad=forkromet kromat=forkromet krompläterad=forkromet kromplätering=forkromning kromvanadinstål=krom-vanadium-stål
-kromvanadiumstål=krom-vanadium-stål kronblad=kronblade kronbredd=kronebredde kropp=krop kroppens kroppslängd=kropslængde
+kromvanadiumstål=krom-vanadium-stål kronblad=kronblade kronbredd=kronebredde kropp=krop kroppens kroppslängd=kropshøjde
 kroppsmaterial=husets_materiale kroppsstrålar=kropsdyser kroppsstråleområden=kropsdyser kroppstjocklek=husets_tykkelse krossat=knust
 krossningseffektivitet=knusekapacitet kruka=krukke krukan=krukken krukans=krukkens krukmått=krukkens_mål krukor=krukker krukstorlek=krukkestørrelse
 kryddhylla=krydderihylde kryddhyllor=krydderihylder krympområde=krympeområde krympplast=krympefolie krympplastens=krympefoliens
@@ -790,7 +793,7 @@ lyftmetod=løftemetode lyftning=løft lyftområde=løfteområde lyftring=løfter
 lyftstöd=løftestøtte lyftsätt=løftemetode lyfttid=løftetid lyfttyp=løftetype lyftögla=løfteøje lykta=lanterne lyktan=lygten lyktans=lygtens
 lykthakens=lygtekrogens lyktor=lygter lyktorna=lygterne lyktstolpe=lygtepæl lysdioder lystid låda=skuffe lådan=skuffen lådans=skuffens
 lådbelastning=skuffebelastning låddjup=skuffedybde lådfack=skufferum lådform=kasseform lådfront=skuffefront lådfronter=skuffefronter
-lådfärg=skuffefarve lådhöjd=kassens_højde lådinredning=skuffeindsats lådkonfiguration=skuffefordeling lådlängd=kassens_længde
+lådfärg=skuffefarve lådhöjd=kassens_højde lådinredning=skuffeindsats lådkonfiguration=skuffefordeling lådlängd=skuffelængde
 lådmaterial=kassens_materiale lådmått=skuffens_mål lådor=skuffer lådorna=skufferne lådornas=skuffernes lådskenor=skuffeskinner
 lådstorlek=kassestørrelse låg=lav låga=lave lågkolstål=lavkulstofstål lågnivå=lavniveau lågt=lavt lågtryck=lavtryk lågtrycksledningens=lavtryksrørets
 lågtrycksrör=lavtryksrør lågtrycksrörets=lavtryksrørets lång=lang långa=lange långhårig=langhåret långluggad=langluvet långsam=langsom
@@ -1037,7 +1040,7 @@ pulsbredd=pulsbredde pulseffekt pulsläge=pulsindstilling pulstid pulver pulverk
 pulverlackat=pulverlakeret pulverlackerad=pulverlakeret pulverlackerade=pulverlakerede pulverlackerat=pulverlakeret pulverlackering=pulverlakering
 pulversprutning=pulverlakering pump=pumpe pumparm pumpaxel=pumpeaksel pumpeffekt=pumpeeffekt pumpen pumpens pumpflöde=pumpeflow pumphus=pumpehus
 pumphuvud=pumpehoved pumphuvudmaterial=pumpehovedmateriale pumpklämma=pumpeklemme pumpmått=pumpens_mål pumpnivån=pumpeniveauet pumpsats=pumpesæt
-pumpslag=pumpeslag pumpspänning=pumpespænding pumptyp=pumpetype punchingboll=punchingbold punchingbollen=boksebolden pund punkt punkter
+pumpslag=pumpeslag pumpspänning=pumpespænding pumptyp=pumpetype punchingboll=punchingbold punchingbollen=boksebolden pund=lb punkt punkter
 punkteringsfria=punkterfri punkts punktsfäste=punktsophæng pupillavstånd=pupilafstand push-pull-magnetsopare=magnetfejer pushers
 pusselbitar=puslespilsbrikker pusselbord=puslespilsbord pusselbräde=puslebræt pusselkanter=puslekanter pusselyta=puslespilsflade putsduk=pudseklud pvc
 pvc-ark=PVC-ark pvc-belagd=PVC-belagt pvc-belagt=PVC-belagt pvc-beläggning=PVC-belægning pvc-doppad=PVC-dyppet pvc-film=PVC-film pvc-foder=PVC-foer
