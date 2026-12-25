@@ -14,6 +14,7 @@ import s from "../../app/kassa/kassa.module.css";
 import { bildAdress } from "../../lib/dk/billede";
 import type { Raknad } from "../../lib/dk/katalog";
 import { mejlForslag, provKunde, spaerretBesked, spaerretOmraade, type Fejl, type Felt, type Kunde } from "../../lib/dk/kasse/felter";
+import { gemForsoeg, gemOplysninger, laesForsoeg, laesOplysninger, lager, TOM, type Forsoeg } from "../../lib/dk/kasse/minde";
 import { BETALINGSFELT, elementer, fakturering } from "../../lib/dk/kasse/stripe-felt";
 import { kr } from "../../lib/dk/pris";
 import { returfragtIKassen } from "../../lib/dk/returfragt";
@@ -23,31 +24,8 @@ import { Betalingsmaerker } from "./betalingsmaerker";
 import { useKurv } from "./kurv";
 import { RetligGaranti } from "./retlig-garanti";
 
-const HUSK = "fp-kasse";
-const TOM: Kunde = { fornavn: "", efternavn: "", adresse: "", adresse2: "", postnr: "", by: "", mejl: "", telefon: "" };
 const NY_FANE = { target: "_blank", rel: "noopener" } as const;
-
-interface Forsoeg {
-  ordre: string;
-  noegle: string;
-}
-const husket = (): Forsoeg | null => {
-  try {
-    const x = JSON.parse(sessionStorage.getItem(HUSK) ?? "null") as Forsoeg | null;
-    return x && typeof x.ordre === "string" && typeof x.noegle === "string" ? x : null;
-  } catch {
-    return null;
-  }
-};
-const husk = (f: Forsoeg | null) => {
-  try {
-    if (f) sessionStorage.setItem(HUSK, JSON.stringify(f));
-    else sessionStorage.removeItem(HUSK);
-  } catch {
-    // Utan lagring blir nästa försök en ny order. Den gamla släpps av jobbet.
-  }
-};
-const faerdigSti = (f: Forsoeg) => `/kasse/faerdig?o=${encodeURIComponent(f.ordre)}&k=${encodeURIComponent(f.noegle)}`;
+const faerdigSti = (f: Pick<Forsoeg, "ordre" | "noegle">) => `/kasse/faerdig?o=${encodeURIComponent(f.ordre)}&k=${encodeURIComponent(f.noegle)}`;
 
 export function Kassehoved({ trin = false }: { trin?: boolean }) {
   return (
@@ -176,17 +154,20 @@ const hentStripe = (noegle: string) => {
   return stripeLoefte;
 };
 
-export function Kasse({ stripeNoegle, stripeKonfig, leveranstid }: { stripeNoegle: string | null; stripeKonfig: string | null; leveranstid: string }) {
+/** `kontoMejl`: den inloggade kundens adress. Köpet ska räknas på kontot, så den går före en sparad. */
+export function Kasse({ stripeNoegle, stripeKonfig, leveranstid, kontoMejl }: { stripeNoegle: string | null; stripeKonfig: string | null; leveranstid: string; kontoMejl: string | null }) {
   const { rader, raknad, fejl: kurvfejl, opdater } = useKurv();
   const [kunde, setKunde] = useState<Kunde>(TOM);
   const [fejl, setFejl] = useState<Fejl>({});
   const [besked, setBesked] = useState("");
   const [arbejder, setArbejder] = useState(false);
+  const [gemMig, setGemMig] = useState(false);
   const [felt, setFelt] = useState<"laddar" | "redo" | "fel">(stripeNoegle ? "laddar" : "fel");
   const plads = useRef<HTMLDivElement>(null);
   const stripe = useRef<Stripe | null>(null);
   const elements = useRef<StripeElements | null>(null);
   const form = useRef<HTMLFormElement>(null);
+  const forudfyldt = useRef(false);
   const sum = raknad?.sumOre ?? 0;
   const harSum = sum > 0;
 
@@ -194,6 +175,35 @@ export function Kasse({ stripeNoegle, stripeKonfig, leveranstid }: { stripeNoegl
     void opdater();
   }, [rader, opdater]);
   useEffect(() => maal("kasse"), []);
+
+  // Kunden kommer tillbaka: från MobilePay eller Klarna utan att ha betalat, eller med
+  // bakåtknappen. Det hen skrev står kvar, knappen släpper, och är ordern redan betald går
+  // hen till den i stället för att betala igen.
+  useEffect(() => {
+    const forsoeg = laesForsoeg(lager("fane"));
+    const gemt = laesOplysninger(lager("browser"));
+    const start = forsoeg?.kunde ?? gemt;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- finns bara i webbläsaren; servern och första renderingen måste vara lika
+    if (start || kontoMejl) setKunde((k) => ({ ...(start ?? k), ...(kontoMejl ? { mejl: kontoMejl } : {}) }));
+    forudfyldt.current = Boolean(kontoMejl ?? start?.mejl);
+    if (gemt) setGemMig(true);
+    const tjek = () => {
+      const f = laesForsoeg(lager("fane"));
+      if (!f) return;
+      void fetch("/api/kasse/status", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ordre: f.ordre, noegle: f.noegle }) })
+        .then((r) => (r.ok ? (r.json() as Promise<{ status?: string }>) : null))
+        .then((j) => j?.status === "ok" && location.assign(faerdigSti(f)))
+        .catch(() => undefined);
+    };
+    tjek();
+    const igen = (e: PageTransitionEvent) => {
+      if (!e.persisted) return;
+      setArbejder(false);
+      tjek();
+    };
+    window.addEventListener("pageshow", igen);
+    return () => window.removeEventListener("pageshow", igen);
+  }, [kontoMejl]);
 
   // Betalfältet monteras en gång. Ändras summan får det bara det nya beloppet.
   const startsum = useRef(0);
@@ -251,6 +261,12 @@ export function Kasse({ stripeNoegle, stripeKonfig, leveranstid }: { stripeNoegl
     huskKurven.current = krop;
     void fetch("/api/kasse/husk", { method: "POST", headers: { "Content-Type": "application/json" }, body: krop, keepalive: true }).catch(() => undefined);
   };
+  // En ifylld adress lämnar aldrig fältet: korgen sparas när den är känd.
+  useEffect(() => {
+    if (!forudfyldt.current || !raknad || !kunde.mejl) return;
+    forudfyldt.current = false;
+    gemKurven();
+  });
 
   const vis = (navn: Felt) => fejl[navn] ?? (navn === "postnr" && omraade ? spaerretBesked(omraade) : undefined);
   const proevFelt = (navn: Felt) => {
@@ -277,10 +293,11 @@ export function Kasse({ stripeNoegle, stripeKonfig, leveranstid }: { stripeNoegl
     try {
       const { error: feltfejl } = await el.submit();
       if (feltfejl) return setBesked(feltfejl.message ?? "Se betalingsoplysningerne efter.");
+      const foer = laesForsoeg(lager("fane"));
       const svar = await fetch("/api/kasse/betal", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ rader, kunde: p.kunde, ventetOre: raknad.sumOre, ...(husket() ?? {}) }),
+        body: JSON.stringify({ rader, kunde: p.kunde, ventetOre: raknad.sumOre, ordre: foer?.ordre, noegle: foer?.noegle }),
       });
       const j = (await svar.json().catch(() => null)) as null | { ok?: boolean; kode?: string; ordre?: string; noegle?: string; clientSecret?: string; fejl?: Fejl };
       if (j?.kode === "allerede" && j.ordre && j.noegle) return location.assign(faerdigSti({ ordre: j.ordre, noegle: j.noegle }));
@@ -293,7 +310,8 @@ export function Kasse({ stripeNoegle, stripeKonfig, leveranstid }: { stripeNoegl
         return setBesked(j?.kode === "lukket" ? "Butikken er ikke åben endnu." : "Vi kunne ikke starte betalingen. Der er ikke trukket penge. Prøv igen om lidt.");
       }
       const f = { ordre: j.ordre, noegle: j.noegle };
-      husk(f);
+      gemForsoeg(lager("fane"), { ...f, kunde });
+      gemOplysninger(lager("browser"), gemMig ? kunde : null);
       const { error } = await st.confirmPayment({
         elements: el,
         clientSecret: j.clientSecret,
@@ -383,7 +401,22 @@ export function Kasse({ stripeNoegle, stripeKonfig, leveranstid }: { stripeNoegl
                   );
                 })}
               </div>
-              {trin.nr === 1 ? <p className={s.betalNot}>Vi sender ordrebekræftelsen til din e-mail. Transportøren bruger dit telefonnummer.</p> : <p className={s.betalNot}>Vi leverer til hele Danmark undtagen Bornholm, Grønland og Færøerne.</p>}
+              {trin.nr === 1 ? (
+                <p className={s.betalNot}>Vi sender ordrebekræftelsen til din e-mail. Transportøren bruger dit telefonnummer.</p>
+              ) : (
+                <>
+                  <p className={s.betalNot}>Vi leverer til hele Danmark undtagen Bornholm, Grønland og Færøerne.</p>
+                  <label className={`${s.komIhag} dk-gemmig`}>
+                    <input type="checkbox" name="gem" checked={gemMig} onChange={(e) => setGemMig(e.target.checked)} />
+                    <span className={s.komIhagRuta} aria-hidden="true">
+                      <svg width="12" height="12" viewBox="0 0 24 24">
+                        <path fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" d="m5 12.5 4.5 4.5L19 7.5" />
+                      </svg>
+                    </span>
+                    <span>Husk mine oplysninger i denne browser til næste gang</span>
+                  </label>
+                </>
+              )}
             </section>
           ))}
           <section className={s.kort} aria-labelledby="trin-3">

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import s from "../../app/kassa/kassa.module.css";
+import { gemForsoeg, lager } from "../../lib/dk/kasse/minde";
 import { maal } from "../../lib/dk/maaling";
 import { tomKorgen } from "./kurv";
 
@@ -21,11 +22,7 @@ export function Faerdig({ ordre, noegle }: { ordre: string; noegle: string }) {
       if (j?.status === "ok") {
         tomKorgen();
         maal("koeb", { kroner: j.kroner ?? 0 });
-        try {
-          sessionStorage.removeItem("fp-kasse");
-        } catch {
-          // Privat läge.
-        }
+        gemForsoeg(lager("fane"), null);
         return location.replace(`/ordre?o=${encodeURIComponent(ordre)}&k=${encodeURIComponent(noegle)}&tak=1`);
       }
       if (j?.status === "ikke_betalt" || j?.status === "ukendt") return setLage("ikke_betalt");

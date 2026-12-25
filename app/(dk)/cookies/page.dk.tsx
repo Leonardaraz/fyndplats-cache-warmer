@@ -14,7 +14,10 @@ export default function Cookies() {
           <strong>Dine favoritter</strong> (fp_favoritter): de varer, du har trykket på hjertet ved. Listen bliver kun gemt hos dig, til du fjerner varerne eller sletter data i browseren.
         </li>
         <li>
-          <strong>Din betaling</strong> (fp-kasse): et nummer, der hører til din betaling, så en opdatering af siden ikke giver to ordrer. Den bliver slettet, når ordren er færdig, eller når du lukker browseren.
+          <strong>Din betaling</strong> (fp-kasse): et nummer, der hører til din betaling, og det, du har skrevet i kassen. Så får du ikke to ordrer, og du skal ikke skrive det hele igen, hvis du afbryder betalingen. Det bliver slettet, når ordren er færdig, eller når du lukker fanen.
+        </li>
+        <li>
+          <strong>Dine oplysninger</strong> (fp-oplysninger): kun hvis du selv sætter kryds i kassen. Navn, adresse, e-mail og telefonnummer bliver gemt i din browser til næste gang. De forsvinder, når du køber uden krydset eller sletter data i browseren.
         </li>
         <li>
           <strong>Dit login</strong> (fp_medlem og fp_medlem_inne): kun når du logger ind på Min konto. De husker, hvem du er, i 90 dage, og bliver slettet, når du logger ud.

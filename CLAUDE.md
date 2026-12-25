@@ -10616,6 +10616,12 @@ det svenska bygget. Allt nytt är alltså stängt tills någon lägger dit en fi
     Det är amerikanskt: kort i danska kronor, bankens kontroll, reservation, dragning,
     avbrott, återbetalning och webhooken går att prova (gjort 2026-12-25), men varken
     MobilePay eller Klarna. `stripe listen` skickar webhooken till en lokal server.
+22. **Kassan minns kunden** (`lib/dk/kasse/minde.ts`). MobilePay och Klarna lämnar sidan,
+    så det kunden skrev ligger i fliken (`fp-kasse`) tills ordern är klar: den som avbryter
+    slipper skriva om allt. Kommer sidan ur webbläsarens minne (`pageshow`) släpper knappen,
+    och är ordern redan betald går kunden till den. Kryssar kunden själv i rutan sparas
+    uppgifterna i webbläsaren till nästa köp (`fp-oplysninger`), annars tas de bort. Är
+    kunden inloggad fylls kontots adress i. Det som sparas står på `/cookies`.
 
 Språket vaktas av `lib/dk/sprog.test.ts`: varje text i koden som en kund kan se
 läses, och en svensk bokstav eller ett vanligt svenskt ord fäller provet. Loggar,
