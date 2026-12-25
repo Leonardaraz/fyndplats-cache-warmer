@@ -754,9 +754,12 @@
 
 /* Rea-sidans band: skylten till höger på dator, ovanför rubriken på mobil. */
 :root[data-tema="mellandagsrea"] .har-rea .butik-hero>.container{position:relative;z-index:1}
-:root[data-tema="mellandagsrea"] .har-rea .butik-hero{padding-bottom:104px}
-:root[data-tema="mellandagsrea"] .har-rea .butik-hero .mr-skylt{position:absolute;right:0;bottom:-26px;width:min(440px,38vw);margin:0}
+/* Bandets ljuspöl och ljuskägla hade lagt ett orange sken på snön. */
+:root[data-tema="mellandagsrea"] .har-rea .butik-hero .mr-mark{z-index:1}
+:root[data-tema="mellandagsrea"] .har-rea .butik-hero{padding-bottom:132px;--band-pol:0;--band-glod:0}
+:root[data-tema="mellandagsrea"] .har-rea .butik-hero .mr-skylt{position:absolute;right:0;bottom:-54px;width:min(440px,38vw);margin:0}
 :root[data-tema="mellandagsrea"] .har-rea .butik-hero .mr-mellan{font-size:clamp(34px,3.9vw,54px);margin:0 0 -22px 14px}
+:root[data-tema="mellandagsrea"] .har-rea .butik-hero-inner{max-width:calc(100% - min(440px,38vw) - 36px)}
 
 @media(max-width:880px){
   /* Ett lager snö räcker på telefonen, och det slutar falla efter en stund: två
@@ -781,9 +784,14 @@
   :root[data-tema="mellandagsrea"] .herotile-stor .mr-procent{left:7px;top:7px;min-width:42px;height:42px;padding:0 6px;font-size:14px}
   :root[data-tema="mellandagsrea"] .mr-procent small,
   :root[data-tema="mellandagsrea"] .herotile-stor .mr-procent small{font-size:10px}
-  :root[data-tema="mellandagsrea"] .har-rea .butik-hero{padding-bottom:78px}
+  :root[data-tema="mellandagsrea"] .har-rea .butik-hero{padding-bottom:92px}
   :root[data-tema="mellandagsrea"] .har-rea .butik-hero .mr-skylt{position:relative;right:auto;bottom:auto;width:min(100%,330px);margin:0 0 14px -6px}
   :root[data-tema="mellandagsrea"] .har-rea .butik-hero .mr-mellan{font-size:38px;margin:0 0 -16px 10px}
+  /* Skylten är rubriken på telefonen, så att varorna inte hamnar längre ner. Rubriken
+     står kvar för Google och skärmläsare. */
+  :root[data-tema="mellandagsrea"] .har-rea .butik-hero-inner{max-width:none}
+  :root[data-tema="mellandagsrea"] .har-rea .butik-hero-eyebrow,
+  :root[data-tema="mellandagsrea"] .har-rea .butik-hero-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 }
 @media(prefers-reduced-motion:reduce){
   :root[data-tema="mellandagsrea"] .mr-sno i{animation:none}

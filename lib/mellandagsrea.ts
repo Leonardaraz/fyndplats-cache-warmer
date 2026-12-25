@@ -17,7 +17,12 @@
 export const MINST_NEDSATTA = 24;
 
 /** Varorna som helst får stå i toppen. En som inte är nedsatt längre hoppas över. */
-export const REA_FORST: readonly string[] = ["elkamin-omramning-96-cm-rak", "matgrupp-bord-80-cm-stoppade-stolar"];
+export const REA_FORST: readonly string[] = [
+  "elkamin-omramning-96-cm-rak",
+  "matgrupp-bord-80-cm-stoppade-stolar",
+  "smalt-konsolbord-laddstation-160-cm",
+  "klostrad-naturfiber-grotta-mysbadd-stege",
+];
 
 export interface Reavara {
   slug: string;
