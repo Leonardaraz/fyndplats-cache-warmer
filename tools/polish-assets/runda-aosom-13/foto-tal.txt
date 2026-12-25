@@ -1,0 +1,3 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+58cebb12 100 läst i måttbilden (bild 3): benutrymmets bredd
+7ab97038 45 läst i måttbilden (bild 3): avstånd mellan nivåerna

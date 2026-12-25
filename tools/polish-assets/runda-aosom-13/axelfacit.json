@@ -1,0 +1,64 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "58cebb12": {
+  "tyska": "110L x 60B x 85,5H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 85.5,
+  "bredd": 110,
+  "djup": 60
+ },
+ "6cb2750c": {
+  "tyska": "223B x 223T x 223H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 223,
+  "hojd": 223,
+  "bredd": 223
+ },
+ "7a748c1f": {
+  "tyska": "175L x 50B x 180H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 180,
+  "bredd": 175,
+  "djup": 50
+ },
+ "7ab97038": {
+  "tyska": "101L x 133B x 227H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 227,
+  "bredd": 101,
+  "djup": 133
+ },
+ "86055d47": {
+  "tyska": "224B x 157T x 103H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 157,
+  "hojd": 103,
+  "bredd": 224
+ },
+ "9035f336": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Gesamtmaße (empfohlene Größe im ausgebreiteten Zustand): Ø40 x 122H cm | ✔ Topfmaße: Ø20 x 17H cm"
+ },
+ "b38225bd": {
+  "tyska": "(Aufrecht) 100B x 102T x 107H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 102,
+  "hojd": 107,
+  "bredd": 100
+ },
+ "c946d763": {
+  "tyska": "33L x 33B x 180H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 180,
+  "bredd": 33,
+  "djup": 33
+ }
+}
