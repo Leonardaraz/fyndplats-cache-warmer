@@ -53,6 +53,28 @@ Texten har en rad per del. Första raden är `#` och id:t. Sedan:
 | `o Svart=Sort` | ett val som ordlistan inte ska översätta |
 | `T`, `B`, `S` | egen titel, egen beskrivning, sökord |
 
+## Varor som saknar text räknas varje dygn (2026-12-25)
+
+En vara som publiceras i Sverige får ingen text på landets språk av sig själv, och då finns
+den inte i landets butik. Ingenting felar. Den 25 december saknades över tusen varor fast
+texterna troddes vara klara: urvalet hade gjorts när varorna var färre.
+
+Därför räknar `land-varor` klockan 04:31 UTC varorna som syns i den svenska butiken men
+saknar text (`lib/landvaror/utan-text.ts`), och skriver antalet i loggen när det inte är noll.
+`?utanText=1` ger talet när som helst.
+
+- Bara leverantörerna som säljs i landet räknas. AliExpress stannar i Sverige.
+- ☠️ **Butikens egen synlighet gäller, inte registrets `draftStatus`.** Samma dag syntes
+  drygt trehundra varor i butiken som registret kallade `pending_review`.
+- Varor som lagts åt sidan med flit står i raden `undantag` i `FyndplatsDkTexter`: de åtta
+  första tecknen i id:t, skilda med blanktecken. Det är leksaker (varningar och bruksanvisning
+  måste finnas på danska), cyklar (ramen ska märkas och importören registreras), hjälpmedel,
+  gas, kattgårdar, köks- och tvättställsblandare (kräver godkännande för dricksvatten),
+  barngrindar, skyddsutrustning, öppna lasrar, vapentillbehör, fällor och destillering.
+- ☠️ **Läs igenom namnen i ett sådant urval innan det gäller.** Ett sökord räcker inte: bland
+  de undanlagda låg motionscyklar som "cykel", en degblandare som "blandare" och kattmöbler
+  som "leksak".
+
 ## Betyget är tillverkarens eget
 
 `karakter` på raden är tillverkarens snitt och antal (`lib/landvaror/karakter.ts`), på alla

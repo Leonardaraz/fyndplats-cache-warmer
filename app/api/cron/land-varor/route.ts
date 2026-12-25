@@ -6,6 +6,7 @@
 //
 //   ?dryRun=false   skarpt läge (standard: torrkörning, skriver ingenting)
 //   ?land=DK        landet (standard DK, det enda än så länge)
+//   ?utanText=1     räkna varorna som saknar text (annars en gång om dygnet, RAKNA_TIMME)
 //
 // Cronen i vercel.json kör minut 31, efter Aosoms synkfönster (:12–:29) och före
 // land-pris (:35) och VEVOR-synken (:50). Tidsbudgeten håller den borta från dem.
@@ -24,9 +25,11 @@ import { karakterAv, vevorArtiklar, type Karakter } from "@/lib/landvaror/karakt
 import { korLandvaror, type Byggdrad, type LandvarorDeps, type Textrad } from "@/lib/landvaror/kor";
 import { ORDLISTA_DK } from "@/lib/landvaror/ordlista-dk";
 import { NATFRAGA } from "@/lib/landvaror/stickpropp";
+import { varorUtanText } from "@/lib/landvaror/utan-text";
+import type { ProductMappingRecord } from "@/lib/store";
 import { getStore } from "@/lib/store/factory";
 import type { VevorBetyg } from "@/lib/vevor/sida";
-import { WIX_BASE, wixHeaders } from "@/lib/wix/client";
+import { searchProductSummaries, WIX_BASE, wixHeaders } from "@/lib/wix/client";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -35,6 +38,8 @@ export const maxDuration = 300;
 const ORDLISTA: Record<Saljland, string> = { DK: ORDLISTA_DK };
 /** Klar före land-pris, som börjar fyra minuter senare. */
 const BUDGET_MS = 200_000;
+/** Körningen (UTC) som också räknar varorna utan text. Frågan om synlighet är ett anrop per hundra varor. */
+const RAKNA_TIMME = 4;
 const FALT = PRODUKTFALT.map((f) => `fields=${f}`).join("&");
 
 function auktoriserad(req: NextRequest): boolean {
@@ -123,6 +128,28 @@ function deps(land: Saljland): LandvarorDeps {
   };
 }
 
+/** Varor som syns i den svenska butiken men saknar text på landets språk, och inte är undantagna. */
+async function antalUtanText(land: Saljland): Promise<number> {
+  const { texter, byggda } = deps(land);
+  const [t, b, undantag] = await Promise.all([
+    texter(),
+    byggda(),
+    fraga<{ markup?: string }>(LANDSKOL[land].texter, { filter: { _id: "undantag" }, limit: 1 }),
+  ]);
+  const saknar = await varorUtanText(
+    { texter: t.map((r) => r.id), byggda: b.map((r) => r.id), undantag: undantag[0]?.markup ?? "" },
+    {
+      mappningar: async () =>
+        (await allaRader<Pick<ProductMappingRecord, "supplier" | "supplierProductId"> & { _id: string }>(
+          col("WIX_DATA_COL_MAPPINGS", "FyndplatsMappings"),
+          { falt: ["_id", "supplier", "supplierProductId"] },
+        )).map(({ _id, ...r }) => ({ wixProductId: _id, ...r })),
+      synliga: async (ids) => new Set([...(await searchProductSummaries(ids)).values()].filter((p) => p.visible !== false).map((p) => p.id)),
+    },
+  );
+  return saknar.length;
+}
+
 export async function GET(req: NextRequest) {
   if (!auktoriserad(req)) return NextResponse.json({ ok: false, error: "Otillåten" }, { status: 401 });
   const land = req.nextUrl.searchParams.get("land") ?? "DK";
@@ -136,7 +163,16 @@ export async function GET(req: NextRequest) {
           + `${svar.saknas} saknas i Sverige, ${svar.stangda} stängda, ${svar.kvar} kvar, ${svar.fel} fel${svar.exempel.length ? `: ${svar.exempel.join(" | ")}` : ""}`,
       );
     }
-    return NextResponse.json({ ok: svar.fel === 0, ...svar }, { status: svar.fel ? 500 : 200 });
+    const rakna = req.nextUrl.searchParams.get("utanText") === "1" || new Date().getUTCHours() === RAKNA_TIMME;
+    // Varorna är redan byggda här, så en räkning som faller får inte se ut som att jobbet föll.
+    const utanText = rakna
+      ? await antalUtanText(land).catch((err) => {
+          console.error(`[land-varor] varorna utan text gick inte att räkna: ${loggtext(err)}`);
+          return undefined;
+        })
+      : undefined;
+    if (utanText) console.warn(`[land-varor] ${land}: ${utanText} varor i den svenska butiken saknar text på landets språk`);
+    return NextResponse.json({ ok: svar.fel === 0, ...svar, utanText }, { status: svar.fel ? 500 : 200 });
   } catch (err) {
     console.error(`[land-varor] föll: ${loggtext(err)}`);
     const { status, error } = felSvar(err);
