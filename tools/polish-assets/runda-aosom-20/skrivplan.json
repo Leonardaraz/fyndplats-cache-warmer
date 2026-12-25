@@ -1,0 +1,317 @@
+{
+ "runda": "runda-aosom-20",
+ "produkter": [
+  {
+   "kort": "fac7dbcd",
+   "pid": "fac7dbcd-08fd-410d-ac1b-59691562fbe5",
+   "namn": "Elektrisk gokart för barn med driftfunktion, tuta och musik, blå",
+   "slug": "elgokart-barn-drift-bla",
+   "html": "<p><span style=\"font-weight: 700\">Elektrisk gokart för barn</span> som kan drifta runt kurvorna. Två motorer, tuta och musik gör åkturen till ett äventyr.</p>\n\n<h2>Fart och drift</h2>\n<p>Hastigheten går upp till 13 km/h och mjukstarten ger en lugn igångkörning.</p>\n\n<h2>Säkert på plats</h2>\n<p>Tvåpunktsbältet håller föraren i det formade sätet.</p>\n\n<h2>Byggd för ute</h2>\n<p>Metallram och kaross i plast med slitstarka hjul för asfalt, betong och plattor.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>8–12 år</p></li>\n<li><p>6–13 km/h</p></li>\n<li><p>Driftfunktion</p></li>\n<li><p>Tuta och musik</p></li>\n<li><p>Tål 70 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 115 × 77 × 54 cm (L × B × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Sits:</span> 36,5 × 20 × 19 cm (B × D × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Framhjul:</span> 22 cm i diameter</p></li>\n<li><p><span style=\"font-weight: 700\">Bakhjul:</span> 28 cm i diameter</p></li>\n<li><p><span style=\"font-weight: 700\">Hastighet:</span> 6–13 km/h</p></li>\n<li><p><span style=\"font-weight: 700\">Batterikapacitet:</span> 7 Ah</p></li>\n<li><p><span style=\"font-weight: 700\">Laddningstid:</span> 8–12 timmar</p></li>\n<li><p><span style=\"font-weight: 700\">Körtid:</span> cirka 40 minuter</p></li>\n<li><p><span style=\"font-weight: 700\">Belastbarhet:</span> 70 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Rekommenderad ålder:</span> 8–12 år</p></li>\n<li><p><span style=\"font-weight: 700\">Förarens längd:</span> 100–160 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Blå och svart</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Metallram och plast (PP)</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 25 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Paketmått:</span> 116,5 × 58 × 30 cm</p></li>\n<li><p><span style=\"font-weight: 700\">I förpackningen:</span> En gokart och bruksanvisning</p></li>\n<li><p><span style=\"font-weight: 700\">Montering:</span> Krävs</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Ladda batteriet fullt före första turen. Barnet ska ha en vuxen i närheten under körningen och gärna hjälm på.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur fort går den?</span></p>\n<p>6–13 km/h.</p>\n<p><span style=\"font-weight: 700\">Hur länge räcker batteriet?</span></p>\n<p>Cirka 40 minuter.</p>\n<p><span style=\"font-weight: 700\">Vilken ålder passar den?</span></p>\n<p>8–12 år, för längder på 100–160 cm.</p>\n<p><span style=\"font-weight: 700\">Hur mycket tål den?</span></p>\n<p>70 kg.</p>",
+   "seoTitel": "Elektrisk gokart för barn, blå | Fyndplats",
+   "seoBesk": "Blå elgokart med driftfunktion, två motorer, tuta och musik. 6–13 km/h, mjukstart och bälte. För barn 8–12 år.",
+   "media": [
+    {
+     "id": "b379ce_f3b44b4150bb4e98908613a55fbc3473~mv2.jpg",
+     "altText": "Blå elektrisk gokart för barn med svart säte på vit bakgrund"
+    },
+    {
+     "id": "b379ce_f646dee484414667b13ada9d236646a5~mv2.jpg",
+     "altText": "Barn med hjälm som kör den blå gokarten på en bana"
+    },
+    {
+     "id": "b379ce_a9df2384a2cd466395d5f9538e8f8238~mv2.jpg",
+     "altText": "Gokarten på en gångväg i en park"
+    },
+    {
+     "id": "b379ce_a21d8f725de54b0ebcdcbcd0ba19fb50~mv2.jpg",
+     "altText": "Gokarten framför en lekplats bland träden"
+    },
+    {
+     "id": "b379ce_21f7b07d36db497ea60866599a44b668~mv2.jpg",
+     "altText": "Måttbild: gokartens längd, bredd, höjd och sits"
+    }
+   ],
+   "kat": [
+    "Barn & Familj",
+    "Elbilar för barn"
+   ],
+   "sku": "FP-elgokart-barn-bla",
+   "variantId": "f476b47a-bebd-4564-b454-ab1c7f6d4886",
+   "textHash": "2f418019c5aede47",
+   "textTecken": 2550
+  },
+  {
+   "kort": "2d5df9d2",
+   "pid": "2d5df9d2-1a5b-4ec7-bfc0-49bfc102139a",
+   "namn": "Odlingslåda i stål, 183 × 47 cm och öppen botten, mörkgrå",
+   "slug": "odlingslada-stal-morkgra",
+   "html": "<p><span style=\"font-weight: 700\">Odlingslåda i stål</span> för grönsaker, kryddor och blommor. Den höjda bädden ger bekväm arbetshöjd och tydliga kanter mot gräsmattan.</p>\n\n<h2>Djup för rötterna</h2>\n<p>Lådan ger gott om jord även för växter med långa rötter.</p>\n\n<h2>Tål väder</h2>\n<p>Stålet har en rostskyddande beläggning och kräver lite skötsel.</p>\n\n<h2>Snabbt på plats</h2>\n<p>Panelerna skruvas ihop och lådan kan fyllas direkt.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>183 × 47 cm</p></li>\n<li><p>Rostskyddat stål</p></li>\n<li><p>Djup odlingsyta</p></li>\n<li><p>Handskar ingår</p></li>\n<li><p>Lätt att montera</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 183 × 47 × 44 cm (L × B × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Innermått:</span> 180 × 43 cm (L × B)</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Mörkgrå</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Rostskyddat legerat stål</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 7 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Paketmått:</span> 75 × 49 × 4,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">I förpackningen:</span> En odlingslåda, handskar och bruksanvisning</p></li>\n<li><p><span style=\"font-weight: 700\">Montering:</span> Krävs</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Skölj av jord efter säsongen och håll skruvarna åtdragna. Arbeta försiktigt med spadar mot lacken.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur stor är lådan?</span></p>\n<p>183 × 47 × 44 cm.</p>\n<p><span style=\"font-weight: 700\">Vad är innermåttet?</span></p>\n<p>180 × 43 cm.</p>\n<p><span style=\"font-weight: 700\">Vad är den gjord av?</span></p>\n<p>Stål med rostskyddande beläggning.</p>\n<p><span style=\"font-weight: 700\">Vad följer med?</span></p>\n<p>Handskar och bruksanvisning.</p>",
+   "seoTitel": "Odlingslåda i stål, mörkgrå | Fyndplats",
+   "seoBesk": "Mörkgrå odlingslåda i rostskyddat stål, 183 × 47 × 44 cm. Djup nog för långa rötter och handskar följer med.",
+   "media": [
+    {
+     "id": "b379ce_af0809bae3844c8e97983ff91afde623~mv2.jpg",
+     "altText": "Lång mörkgrå odlingslåda i korrugerat stål på vit bakgrund"
+    },
+    {
+     "id": "b379ce_d5d25bc628e74675b3f9f408906e3b26~mv2.jpg",
+     "altText": "Odlingslådan med sallad framför ett litet växthus"
+    },
+    {
+     "id": "b379ce_ca6690c0955848a28e7c763669ff1d91~mv2.jpg",
+     "altText": "Odlingslådan med gula blommor vid en husvägg"
+    },
+    {
+     "id": "b379ce_fcad17613e8b4be6a29ef2fd03ce342c~mv2.jpg",
+     "altText": "Odlingslådan med höga gula blommor intill ett växthus"
+    },
+    {
+     "id": "b379ce_d17a43a3ef77405cabd34d89bfb60d2e~mv2.jpg",
+     "altText": "Måttbild: kvinna vattnar, lådans längd, bredd och höjd"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Odlingslådor"
+   ],
+   "sku": "FP-odlingslada-stal-morkgra",
+   "variantId": "1a26bf9a-4508-4d2b-872f-f4795d99d956",
+   "textHash": "cffbc5a2018e2278",
+   "textTecken": 1845
+  },
+  {
+   "kort": "4baf0111",
+   "pid": "4baf0111-8d76-44a1-a340-a8ec6b1f23dd",
+   "namn": "Blomställ i metall med fyra hyllor och snirklig dekor, svart",
+   "slug": "blomstall-metall-fyra-hyllor-svart",
+   "html": "<p><span style=\"font-weight: 700\">Blomställ i metall</span> med fyra hyllor som lyfter fram krukorna på altanen, balkongen eller i vardagsrummet.</p>\n\n<h2>Krukor i olika höjd</h2>\n<p>Hyllorna sitter på 8, 24,5, 44 och 78 cm och ger plats åt växter av olika storlek.</p>\n\n<h2>Dekorativ form</h2>\n<p>Snirklar och hjärtformer i svart metall ger en klassisk stil.</p>\n\n<h2>Fler användningar</h2>\n<p>Passar även till småsaker, skor eller handdukar.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Fyra hyllplan</p></li>\n<li><p>80 cm högt</p></li>\n<li><p>6 kg per hylla</p></li>\n<li><p>Metall</p></li>\n<li><p>Inne och ute</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 45 × 24,5 × 80 cm (B × D × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Hyllplan:</span> 22 × 22 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Hyllornas höjd:</span> 8, 24,5, 44 och 78 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Belastbarhet:</span> 6 kg per hylla</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Svart</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Metall</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 2,4 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Paketmått:</span> 49,5 × 28 × 31,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">I förpackningen:</span> Ett blomställ</p></li>\n<li><p><span style=\"font-weight: 700\">Montering:</span> Enkel montering krävs</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av med en mjuk trasa. Använd fat under krukorna så att vatten håller sig borta från hyllorna.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur högt är stället?</span></p>\n<p>80 cm.</p>\n<p><span style=\"font-weight: 700\">Hur stora krukor får plats?</span></p>\n<p>Hyllorna är 22 × 22 cm.</p>\n<p><span style=\"font-weight: 700\">Hur mycket tål en hylla?</span></p>\n<p>6 kg.</p>\n<p><span style=\"font-weight: 700\">Kan det stå ute?</span></p>\n<p>Ja, det passar på altan och uteplats.</p>",
+   "seoTitel": "Blomställ med fyra hyllor, svart | Fyndplats",
+   "seoBesk": "Svart blomställ i metall med fyra hyllplan i olika höjder, 45 × 24,5 × 80 cm. Varje hylla tål 6 kg.",
+   "media": [
+    {
+     "id": "b379ce_5508657fa2474d99a6450671afa2a7d1~mv2.jpg",
+     "altText": "Svart blomställ i metall med fyra hyllor och snirklar på vit bakgrund"
+    },
+    {
+     "id": "b379ce_2826ee983de148d1899946b8c142ba2b~mv2.jpg",
+     "altText": "Blomstället med krukor utanför ett skyltfönster"
+    },
+    {
+     "id": "b379ce_d7c35c9c23784e598a42cbaf3b2b522f~mv2.jpg",
+     "altText": "Närbild på den böjda foten"
+    },
+    {
+     "id": "b379ce_c6567dcfe70548ebb756cd10b7f1dd99~mv2.jpg",
+     "altText": "Närbild på hjärtformen och en korg på hyllan"
+    },
+    {
+     "id": "b379ce_b3d223dffd5142f2a6f73e3ae9a1a5ac~mv2.jpg",
+     "altText": "Måttbild: blomställets bredd, djup och höjd"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Blomställ & växthyllor"
+   ],
+   "sku": "FP-blomstall-fyra-hyllor-svart",
+   "variantId": "287792ae-ee39-438f-9951-95c7a4c13cab",
+   "textHash": "1d251669d59df7ab",
+   "textTecken": 1965
+  },
+  {
+   "kort": "798955af",
+   "pid": "798955af-e6f9-438d-918e-1fef3f28f164",
+   "namn": "Blomtrappa i metall med tre breda hyllor, 95 cm, svart",
+   "slug": "blomtrappa-metall-tre-hyllor-svart",
+   "html": "<p><span style=\"font-weight: 700\">Blomtrappa i metall</span> med tre breda steg där många krukor får plats sida vid sida.</p>\n\n<h2>Ljus och luft</h2>\n<p>Trappformen gör att alla plantor får mer sol.</p>\n\n<h2>Gott om plats</h2>\n<p>Varje hylla mäter 95 × 21 cm och tål 20 kg.</p>\n\n<h2>Tål väder</h2>\n<p>Pulverlackad metall som passar på altan, gård och inomhus.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Tre hyllor</p></li>\n<li><p>95 cm bred</p></li>\n<li><p>20 kg per hylla</p></li>\n<li><p>Pulverlackad</p></li>\n<li><p>Inne och ute</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 95 × 63 × 72 cm (B × D × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Hyllplan:</span> 95 × 21 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Höjd mellan hyllor:</span> 26,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Belastbarhet:</span> 20 kg per hylla</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Svart</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Pulverlackad metall</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 7 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Paketmått:</span> 105 × 9 × 70 cm</p></li>\n<li><p><span style=\"font-weight: 700\">I förpackningen:</span> En blomtrappa och bruksanvisning</p></li>\n<li><p><span style=\"font-weight: 700\">Montering:</span> Krävs</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av med en fuktig trasa och bättra på lacken vid repor så håller den sig fin.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur bred är den?</span></p>\n<p>95 cm.</p>\n<p><span style=\"font-weight: 700\">Hur mycket tål en hylla?</span></p>\n<p>20 kg.</p>\n<p><span style=\"font-weight: 700\">Kan den stå ute?</span></p>\n<p>Ja, metallen är pulverlackad.</p>\n<p><span style=\"font-weight: 700\">Behöver den monteras?</span></p>\n<p>Ja.</p>",
+   "seoTitel": "Blomtrappa med tre hyllor, svart | Fyndplats",
+   "seoBesk": "Svart blomtrappa i pulverlackad metall, 95 cm bred, med tre hyllor som tål 20 kg var. Ger växterna ljus och luft.",
+   "media": [
+    {
+     "id": "b379ce_58328d07fa34405093d6f546200b3817~mv2.jpg",
+     "altText": "Svart blomtrappa med tre hyllor och gröna krukväxter på vit bakgrund"
+    },
+    {
+     "id": "b379ce_f3d96f04d7b74a3ba2711637ecb37575~mv2.jpg",
+     "altText": "Blomtrappan med växter på en gräsmatta vid en husvägg"
+    },
+    {
+     "id": "b379ce_cca0f8ea9d30445b88cafdd3fc27a994~mv2.jpg",
+     "altText": "Närbild på hyllans ram och skruvar"
+    },
+    {
+     "id": "b379ce_1acbd3cbce074635862bcdaae10ce789~mv2.jpg",
+     "altText": "Närbild på den snirklade foten"
+    },
+    {
+     "id": "b379ce_09178090af8b4d6a8fa508cbbea0aa8b~mv2.jpg",
+     "altText": "Måttbild: blomtrappans bredd, djup och höjd"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Blomställ & växthyllor"
+   ],
+   "sku": "FP-blomtrappa-tre-hyllor-svart",
+   "variantId": "66b969ce-b6a8-4edf-bb51-126a76dda84b",
+   "textHash": "6a11207ab98f0044",
+   "textTecken": 1830
+  },
+  {
+   "kort": "e81546f2",
+   "pid": "e81546f2-db8a-41dc-9462-2113c6c597b3",
+   "namn": "Bordsben i X-form, 2-pack i stål med ställbara fötter, 72 cm, svart",
+   "slug": "bordsben-x-form-stal-svart",
+   "html": "<p><span style=\"font-weight: 700\">Bordsben i X-form</span> som gör en bordsskiva till matbord, skrivbord eller soffbord med industriell stil.</p>\n\n<h2>Stadig stålram</h2>\n<p>Pulverlackerat stål som står emot rost.</p>\n\n<h2>Står rakt</h2>\n<p>Fyra justerbara fotplattor jämnar ut ett ojämnt golv.</p>\n\n<h2>Allt för fästet</h2>\n<p>16 skruvar följer med och benen skruvas fast under skivan.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>2 bordsben</p></li>\n<li><p>72 cm höga</p></li>\n<li><p>Ställbara fötter</p></li>\n<li><p>Skruvar ingår</p></li>\n<li><p>Tål 75 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått per ben:</span> 60 × 10 × 72 cm (B × D × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Passar bordsskiva:</span> cirka 135 × 70 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Belastbarhet:</span> 75 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Svart</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Pulverlackat stål</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 9 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Paketmått:</span> 77,5 × 66 × 15 cm</p></li>\n<li><p><span style=\"font-weight: 700\">I förpackningen:</span> Två bordsben, 16 skruvar och fyra fotplattor</p></li>\n<li><p><span style=\"font-weight: 700\">Montering:</span> Benen skruvas fast i bordsskivan</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av med en mjuk fuktig trasa. Lyft bordet när det flyttas så att fötterna sitter kvar.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken skiva passar?</span></p>\n<p>En skiva på cirka 135 × 70 cm som du väljer själv.</p>\n<p><span style=\"font-weight: 700\">Hur höga är benen?</span></p>\n<p>72 cm.</p>\n<p><span style=\"font-weight: 700\">Hur mycket tål de?</span></p>\n<p>75 kg.</p>\n<p><span style=\"font-weight: 700\">Vad följer med?</span></p>\n<p>Skruvar och ställbara fotplattor.</p>",
+   "seoTitel": "Bordsben i X-form, 2-pack svart | Fyndplats",
+   "seoBesk": "Två svarta X-formade bordsben i pulverlackat stål, 72 cm höga, med ställbara fötter och skruvar. Tål 75 kg.",
+   "media": [
+    {
+     "id": "b379ce_f95246c76d7345e1908c2a039e7fd8e0~mv2.jpg",
+     "altText": "Två svarta bordsben i X-form med skruvar och fötter på vit bakgrund"
+    },
+    {
+     "id": "b379ce_09ede846cc1d4e388e6658199a691476~mv2.jpg",
+     "altText": "Matbord med ljus skiva på X-formade ben i ett kök"
+    },
+    {
+     "id": "b379ce_9c561b5bf63248ccaf824d333cbd08b2~mv2.jpg",
+     "altText": "Skrivbord med vit skiva på de svarta benen"
+    },
+    {
+     "id": "b379ce_d2187f0984b442b89d60d92bd562cc56~mv2.jpg",
+     "altText": "Närbild på stålprofilens matta yta"
+    },
+    {
+     "id": "b379ce_ef27f2f8d2b040079d785b2552c9c211~mv2.jpg",
+     "altText": "Måttbild: bordsbenets bredd, djup, höjd och maxvikt"
+    }
+   ],
+   "kat": [
+    "Möbler",
+    "Matbord & stolar"
+   ],
+   "sku": "FP-bordsben-x-form-svart",
+   "variantId": "345ccb53-2d65-40cc-85cf-164cd7976c35",
+   "textHash": "bd4409e4f0ccbae0",
+   "textTecken": 1882
+  },
+  {
+   "kort": "00c588e2",
+   "pid": "00c588e2-4137-4fc7-9327-49facba92b74",
+   "namn": "Spaljé för klätterväxter i metall, höjdjusterbar, 139 cm, trälook",
+   "slug": "spalje-klattervaxter-metall-tralook",
+   "html": "<p><span style=\"font-weight: 700\">Spaljé för klätterväxter</span> som sticks ned i jorden och håller upp gurkor, bär och rankor i odlingen.</p>\n\n<h2>Två nivåer</h2>\n<p>Stödet ligger i två plan, 60 och 120 cm upp.</p>\n\n<h2>Växer med plantan</h2>\n<p>Höjden går att justera och ramen går att bygga ut.</p>\n\n<h2>Tål uteliv</h2>\n<p>Lackerad metall som stoppas ned i marken och står stadigt.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>139 cm hög</p></li>\n<li><p>Två nivåer</p></li>\n<li><p>Höjdjusterbar</p></li>\n<li><p>Byggbar i moduler</p></li>\n<li><p>Träfärgad metall</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 119 × 34 × 139 cm (B × D × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Stödnivåer:</span> 60 och 120 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Träfärgad med svarta fästen</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Lackerad metall</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 6 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Paketmått:</span> 121 × 12 × 11 cm</p></li>\n<li><p><span style=\"font-weight: 700\">I förpackningen:</span> En spaljé och bruksanvisning</p></li>\n<li><p><span style=\"font-weight: 700\">Montering:</span> Sätts ihop och trycks ned i jorden</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Borsta bort jord och växtrester efter säsongen och torka torrt före förvaring.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur hög är den?</span></p>\n<p>139 cm.</p>\n<p><span style=\"font-weight: 700\">Vilka växter passar?</span></p>\n<p>Gurka, hallon, björnbär, blåbär och vinrankor.</p>\n<p><span style=\"font-weight: 700\">Hur står den?</span></p>\n<p>Spetsarna trycks ned i jorden.</p>\n<p><span style=\"font-weight: 700\">Kan den byggas ut?</span></p>\n<p>Ja, systemet är modulärt.</p>",
+   "seoTitel": "Spaljé för klätterväxter i metall | Fyndplats",
+   "seoBesk": "Höjdjusterbar spaljé i lackad metall med träfärgad yta, 119 × 34 × 139 cm. Stöd för gurka, hallon och vinrankor.",
+   "media": [
+    {
+     "id": "b379ce_917102d712cc42e79fd99f68a62d27ef~mv2.jpg",
+     "altText": "Träfärgad spaljé i metall med svarta spetsar på vit bakgrund"
+    },
+    {
+     "id": "b379ce_cc12cb0e3e054c21a3ba21eca82818ee~mv2.jpg",
+     "altText": "Spaljén med vinrankor och druvor i en odling"
+    },
+    {
+     "id": "b379ce_ed4658ed9c1e41d2851d9796e36575ff~mv2.jpg",
+     "altText": "Spaljén tätt bevuxen med hallon"
+    },
+    {
+     "id": "b379ce_55c0f019a927481687fcc87a27d17082~mv2.jpg",
+     "altText": "Spaljén med tomater i en odlingslåda"
+    },
+    {
+     "id": "b379ce_a4c4ba50d8f6465aa16e40bbbbb3f1b5~mv2.jpg",
+     "altText": "Måttbild: spaljéns bredd, djup och höjd"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Växthus & Odling"
+   ],
+   "sku": "FP-spalje-metall-tralook",
+   "variantId": "94e2290e-8c2e-4615-8839-ec11e718e58d",
+   "textHash": "52c71f00c8abfe09",
+   "textTecken": 1799
+  },
+  {
+   "kort": "07f447bd",
+   "pid": "07f447bd-d08b-494a-a859-844df247d06e",
+   "namn": "Ledstång för 1–3 trappsteg, vinkelbar räcke i metall, svart",
+   "slug": "ledstang-trappsteg-metall-svart",
+   "html": "<p><span style=\"font-weight: 700\">Ledstång för utetrappan</span> som ger stöd vid entrén, altanen eller trädgårdsgången.</p>\n\n<h2>Ställ in vinkeln</h2>\n<p>Ledstången vrids mellan 0 och 45° efter trappans lutning.</p>\n\n<h2>Tre tvärstag</h2>\n<p>Tre vågräta stänger ger stadga och ett bra grepp.</p>\n\n<h2>Monteras i trä eller betong</h2>\n<p>Både expanderskruv och självgängande skruv följer med.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>1–3 trappsteg</p></li>\n<li><p>Vinkel 0–45°</p></li>\n<li><p>98 cm hög</p></li>\n<li><p>Pulverlackad</p></li>\n<li><p>Tål 50 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 95 × 5 × 98 cm (B × D × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Avstånd mellan stolpar:</span> 40–62 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Fotplatta:</span> 8 × 8 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Största lyfthöjd:</span> 47 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Vinkel:</span> 0–45°</p></li>\n<li><p><span style=\"font-weight: 700\">Belastbarhet:</span> 50 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Svart</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Pulverlackad metall</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 6,6 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Paketmått:</span> 100 × 27 × 11 cm</p></li>\n<li><p><span style=\"font-weight: 700\">I förpackningen:</span> En ledstång, 8 expanderskruvar, 8 självgängande skruvar och bruksanvisning</p></li>\n<li><p><span style=\"font-weight: 700\">Montering:</span> Krävs</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av med en fuktig trasa och kontrollera skruvarna med jämna mellanrum.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur många trappsteg passar den?</span></p>\n<p>Ett till tre steg, eller plan mark.</p>\n<p><span style=\"font-weight: 700\">Hur hög är den?</span></p>\n<p>98 cm.</p>\n<p><span style=\"font-weight: 700\">Hur mycket tål den?</span></p>\n<p>50 kg.</p>\n<p><span style=\"font-weight: 700\">Kan den monteras i betong?</span></p>\n<p>Ja, expanderskruvar följer med.</p>",
+   "seoTitel": "Ledstång för trappsteg, svart | Fyndplats",
+   "seoBesk": "Svart ledstång i metall för 1–3 trappsteg med vinkel 0–45°. 98 cm hög, tål 50 kg och har skruvar för trä och betong.",
+   "media": [
+    {
+     "id": "b379ce_3bd89d714ea04984894d1715df8aefc7~mv2.jpg",
+     "altText": "Svart ledstång i metall med tre tvärstag på vit bakgrund"
+    },
+    {
+     "id": "b379ce_e6bb8bc591d24ec983aaf09092644fc2~mv2.jpg",
+     "altText": "Äldre person som håller i ledstången vid en altantrappa"
+    },
+    {
+     "id": "b379ce_c7be01c4e54c460fb970e15247b7b649~mv2.jpg",
+     "altText": "Ledstången vid entrédörren"
+    },
+    {
+     "id": "b379ce_198f3aa3a638495b8c8540b83fb34adf~mv2.jpg",
+     "altText": "Ledstången vid en stentrappa i trädgården"
+    },
+    {
+     "id": "b379ce_b91e1e5bc088462a989219add21f6e90~mv2.jpg",
+     "altText": "Måttbild: ledstångens bredd, höjd och stolpavstånd"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Trall & räcken"
+   ],
+   "sku": "FP-ledstang-trappsteg-svart",
+   "variantId": "54c329a9-4b8a-481c-995a-fd6a083fd4f2",
+   "textHash": "6d3b93d849dd9ca0",
+   "textTecken": 2082
+  },
+  {
+   "kort": "0e16a4ec",
+   "pid": "0e16a4ec-d7db-4d25-99d4-a8501f6955b9",
+   "namn": "Odlingslåda med spaljé för klätterväxter, 120 × 140 cm, brun",
+   "slug": "odlingslada-spalje-brun",
+   "html": "<p><span style=\"font-weight: 700\">Odlingslåda med spaljé</span> i rottinglook som blir både planteringsplats och grön insynsskärm på altanen.</p>\n\n<h2>Klätterväxter på höjden</h2>\n<p>Spaljén bakom lådan ger rankorna något att klänga på.</p>\n\n<h2>Överskottsvatten</h2>\n<p>Dräneringshål i botten med proppar att ta ur eller sätta i.</p>\n\n<h2>Lätt att flytta</h2>\n<p>Tillverkad i plast som väger lite och tål fukt.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>120 × 40 cm</p></li>\n<li><p>Spaljé 100 cm</p></li>\n<li><p>Dräneringshål</p></li>\n<li><p>Plast i rottinglook</p></li>\n<li><p>Tål 75 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 120 × 40 × 140 cm (B × D × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Odlingsyta:</span> 118 × 38 × 36 cm (B × D × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Lådans höjd:</span> 42 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Spaljé:</span> 120 × 100 cm (B × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Höjd över marken:</span> 2,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Belastbarhet:</span> 75 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Brun</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Polypropen</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 12 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Paketmått:</span> 63,5 × 48 × 27,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">I förpackningen:</span> En odlingslåda med spaljé och bruksanvisning</p></li>\n<li><p><span style=\"font-weight: 700\">Montering:</span> Krävs</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Skölj ur lådan efter säsongen och töm ut vatten före frost.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur hög är den?</span></p>\n<p>140 cm med spaljén.</p>\n<p><span style=\"font-weight: 700\">Hur djup är lådan?</span></p>\n<p>36 cm.</p>\n<p><span style=\"font-weight: 700\">Kan vatten rinna ut?</span></p>\n<p>Ja, genom dräneringshålen.</p>\n<p><span style=\"font-weight: 700\">Vad är den gjord av?</span></p>\n<p>Polypropen.</p>",
+   "seoTitel": "Odlingslåda med spaljé, brun | Fyndplats",
+   "seoBesk": "Brun odlingslåda i plast med spaljé, 120 × 40 × 140 cm. Dräneringshål med proppar och plats för klätterväxter.",
+   "media": [
+    {
+     "id": "b379ce_4269d9404aae47d995e6e8d20919e553~mv2.jpg",
+     "altText": "Brun odlingslåda med tre spaljésektioner på vit bakgrund"
+    },
+    {
+     "id": "b379ce_bc45db0713874e1f93e08232730cbe67~mv2.jpg",
+     "altText": "Lådan med lila blommor och klätterväxter mot en vit vägg"
+    },
+    {
+     "id": "b379ce_00da978fbb624351a34c90a5b0d431b7~mv2.jpg",
+     "altText": "Lådan med rosa blommor framför ett trästaket"
+    },
+    {
+     "id": "b379ce_87bc709337bc4de79458fac4fc1eebd4~mv2.jpg",
+     "altText": "Lådan med lila blommor och hängande kruka"
+    },
+    {
+     "id": "b379ce_d7cb74e089274adfa57a4dac03e2f4c9~mv2.jpg",
+     "altText": "Måttbild: lådans längd, bredd och spaljéns höjd"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Odlingslådor"
+   ],
+   "sku": "FP-odlingslada-spalje-brun",
+   "variantId": "20358c60-339e-499e-a67b-46ba5c1a67a7",
+   "textHash": "de9721fba08b76f1",
+   "textTecken": 2049
+  }
+ ]
+}
