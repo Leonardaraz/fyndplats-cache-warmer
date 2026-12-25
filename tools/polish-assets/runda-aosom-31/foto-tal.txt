@@ -1,0 +1,12 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+7a8efe74 3 källans rubrik
+7a8efe74 6 källans rubrik
+2d17f7e4 18 måttbild
+2d17f7e4 23 måttbild
+9ea3331d 18 måttbild
+9ea3331d 170 måttbild
+9ea3331d 124 måttbild
+9ea3331d 126 måttbild
+9ea3331d 186 måttbild
+9ea3331d 90 måttbild
+9ea3331d 45 måttbild
