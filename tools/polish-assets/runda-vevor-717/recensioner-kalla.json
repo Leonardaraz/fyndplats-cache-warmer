@@ -1,0 +1,119 @@
+{
+  "de166c57": {
+    "productId": "de166c57-31da-405e-9033-2d11442b5969",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "3484bd8c": {
+    "productId": "3484bd8c-f85c-43c1-b45d-fa9b323e6006",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "c572a6e5": {
+    "productId": "c572a6e5-be57-4c26-bf97-4620fab8d908",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": [
+      {
+        "id": "gen-1yv1d5q",
+        "betyg": 4,
+        "datum": "2026-07-15",
+        "foton": 0,
+        "text": "Bomba de vácuo e acessórios para vácuo em sistemas simples mini split e uso esporádico que cumpre bem com a função por um preço mínimo."
+      },
+      {
+        "id": "gen-1nxb6kk",
+        "betyg": 4,
+        "datum": "2025-11-17",
+        "foton": 0,
+        "text": "Die VEVOR 113 L/min Vakuumpumpe funktioniert super und ist gut zu Bedienen. Öl und Schläuche sind dabei, dadurch kann man gleich loslegen. Pumpe läuft ruhig und baut genügend Unterdruck auf um meine Klimaanlage zu evakuieren."
+      }
+    ]
+  },
+  "d597d17c": {
+    "productId": "d597d17c-96fc-4314-bc5b-40240db7eaf8",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-lxuj55",
+        "betyg": 5,
+        "datum": "2026-10-29",
+        "foton": 0,
+        "text": "I bought this for the backsplash behind my new gas range. It was packaged very well and arrived in perfect condition. I have lots of compliments and ask where I got it."
+      },
+      {
+        "id": "gen-x1hk0l",
+        "betyg": 5,
+        "datum": "2026-09-26",
+        "foton": 0,
+        "text": "Really good quality. It was very difficult to remove the protective film though."
+      },
+      {
+        "id": "gen-1xeyiog",
+        "betyg": 5,
+        "datum": "2026-09-07",
+        "foton": 0,
+        "text": "Packaged very well, easy installation and it was a perfect fit and looks amazing installed!"
+      }
+    ]
+  },
+  "90041179": {
+    "productId": "90041179-6778-45d1-89a2-506f346826e2",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "cf374b5a": {
+    "productId": "cf374b5a-a559-4bb3-abdb-1fef92eeafc0",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1bbcvgx",
+        "betyg": 5,
+        "datum": "2026-04-08",
+        "foton": 0,
+        "text": "Buena calidad y gran robusted. Perfecto para casi cualquier tamaño de cristal. Tornillos también muy robustos"
+      }
+    ]
+  },
+  "1d26c519": {
+    "productId": "1d26c519-b5e3-47f3-af00-d247d2e9eb7c",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "f7081276": {
+    "productId": "f7081276-7db0-4e2c-9b6f-f4ffaffce0a9",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
