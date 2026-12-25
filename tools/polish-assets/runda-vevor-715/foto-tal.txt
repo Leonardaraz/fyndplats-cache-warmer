@@ -1,0 +1,9 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+660115c7 160000 160 K BTU i specifikationen, utskrivet
+660115c7 160 000 samma tal med mellanslag
+8de2d237 55 avläst på märkskylten: IP 55
+8de2d237 150 avläst på märkskylten: start 150 mikrofarad
+8de2d237 25 avläst på märkskylten: drift 25 mikrofarad
+e2b0083c 9,5 omräknat från 3/8 tum
+e2b0083c 5,5 omräknat från 12,1 pund
