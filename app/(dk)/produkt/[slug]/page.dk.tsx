@@ -4,16 +4,20 @@ import { Broedkrummer, Schema } from "../../../../components/dk/broedkrummer";
 import { Omtaler } from "../../../../components/dk/omtaler";
 import { Varekort } from "../../../../components/dk/varekort";
 import { Varevisning } from "../../../../components/dk/varevisning";
+import { MattBild } from "../../../../components/matt-sektion";
+import { bildAdress } from "../../../../lib/dk/billede";
 import { hamtaFund, hamtaInstallningar, hamtaKatalog, hamtaOmtaler, hamtaVara } from "../../../../lib/dk/data";
 import { medFund, trinNu, type Fund } from "../../../../lib/dk/fund";
 import { variantPris } from "../../../../lib/dk/katalog";
 import { tillatelser } from "../../../../lib/dk/lage";
+import { kanTegnes, skitse } from "../../../../lib/dk/maalbillede";
 import { oenskelink } from "../../../../lib/dk/oenske";
 import { returOpsummering } from "../../../../lib/dk/retur";
 import { returfragtFor } from "../../../../lib/dk/returfragt";
 import { sideMeta, sporgsmaalSchema, vareSchema } from "../../../../lib/dk/seo";
 import { BRUGSANVISNING, hamtaProducent } from "../../../../lib/dk/sikkerhed";
 import { spoergLink } from "../../../../lib/dk/spoerg";
+import { mattFoto } from "../../../../lib/foto-matt";
 import { kortLivslangd } from "../../../../lib/kort-livslangd";
 
 export const revalidate = 86400;
@@ -49,7 +53,8 @@ export default async function Vareside({ params }: Props) {
   if (!x) notFound();
   const { butik, inst, vare, pris } = x;
   const tekst = vare.text;
-  const [producent, omtaler] = await Promise.all([hamtaProducent(vare._id), hamtaOmtaler(vare._id)]);
+  const maal = kanTegnes(vare.namn, vare.val.map((v) => v.namn)) ? skitse(vare.text.mal) : null;
+  const [producent, omtaler, maalfoto] = await Promise.all([hamtaProducent(vare._id), hamtaOmtaler(vare._id), maal && mattFoto("", bildAdress(vare.bilder[0]), maal)]);
   const kategori = butik.kategorier.get(vare.kategori);
   const afdeling = kategori?.avdelning ? butik.kategorier.get(kategori.avdelning) : undefined;
   const { kop } = tillatelser(inst.lage);
@@ -78,6 +83,7 @@ export default async function Vareside({ params }: Props) {
         {tekst.mal.length > 0 && (
           <section className="pdp-section pdp-matt">
             <h2>Mål og materialer</h2>
+            {maal && maalfoto && <MattBild foto={maalfoto} vagrat={maal.forsta.text} lodrat={maal.hojd.text} />}
             <dl className="pdp-matt-tabell">
               {tekst.mal.map(([navn, vaerdi]) => (
                 <div key={navn}>

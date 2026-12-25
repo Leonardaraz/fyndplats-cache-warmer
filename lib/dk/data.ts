@@ -84,9 +84,17 @@ const raderna = async (namn: keyof Spejle, frisk = false) => [...(await ur(namn,
 
 export type Butik = Katalog & { index: Sokindex };
 
+/** Kundernas egna omdömen. Går de inte att läsa visas varorna ändå, och sidan byggs om snart. */
+const egneRader = (frisk = false): Promise<Spegelbild> =>
+  ur("anmeldelser", frisk).catch(async (e) => {
+    console.error("[dk-omtale] omdömena gick inte att läsa:", e instanceof Error ? e.message.slice(0, 200) : e);
+    await kortLivslangd();
+    return { rader: new Map(), version: -1, gammel: true };
+  });
+
 /** Varorna, priserna och kategorierna, som de såg ut för högst fem minuter sedan. */
 export async function hamtaKatalog(frisk = false): Promise<Butik> {
-  const [{ aabnet }, varor, priser, kategorier, egne] = await Promise.all([hamtaInstallningar(), ur("varor", frisk), ur("priser", frisk), ur("kategorier", frisk), ur("anmeldelser", frisk)]);
+  const [{ aabnet }, varor, priser, kategorier, egne] = await Promise.all([hamtaInstallningar(), ur("varor", frisk), ur("priser", frisk), ur("kategorier", frisk), egneRader(frisk)]);
   // Det tidigare priset beror på dagen, så dagen är en del av nyckeln.
   const nyckel = [varor.version, priser.version, kategorier.version, egne.version, aabnet, new Date().toISOString().slice(0, 10)].join();
   if (lokalFil || minne.byggd?.nyckel !== nyckel) minne.byggd = { nyckel, butik: byggButik([varor, priser, kategorier, egne].map((x) => [...x.rader.values()]), aabnet) };
@@ -155,8 +163,8 @@ const omtaleraden = async (id: string): Promise<Rad | null | undefined> =>
 
 /** Kundernes egne først, så dem, producenten har fået. */
 export async function hamtaOmtaler(id: string): Promise<Omtale[]> {
-  const [egne, andre] = await Promise.all([raderna("anmeldelser"), omtaleraden(id)]);
-  return [...egneOmtaler(egne.flatMap((r) => (r.vare === id ? (tillAnmeldelse(r) ?? []) : []))), ...tillOmtaler(andre)];
+  const [egne, andre] = await Promise.all([egneRader(), omtaleraden(id)]);
+  return [...egneOmtaler([...egne.rader.values()].flatMap((r) => (r.vare === id ? (tillAnmeldelse(r) ?? []) : []))), ...tillOmtaler(andre)];
 }
 
 export async function hamtaInstallningar(): Promise<Installningar> {
