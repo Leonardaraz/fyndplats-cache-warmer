@@ -1,0 +1,64 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "7b2be3bc": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Gesamtaße: L102 x B102 x H12cm | ✔ Maße pro Stück: L51 x B51 x H12 cm | Mått: L51 x B51 x H12 cm"
+ },
+ "846ce43c": {
+  "tyska": "117L x 95B x 180H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 180,
+  "bredd": 117,
+  "djup": 95
+ },
+ "85e1f248": {
+  "tyska": "101L x 101B x 12H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 12,
+  "bredd": 101,
+  "djup": 101
+ },
+ "8e510ab8": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Tischabmessungen: 47L x 47B x 54H cm | ✔ Stuhlabmessungen: 90L x 65B x 110H cm | ✔ Maximale Liegegröße: 160L x 65B x 77H cm | ✔ Klappmaße: 65L x 15B x 101H cm (Stuhl), 70L x 47B x 5H cm (Tisch) | ✔ Sitzgröße: 52B x 52T cm | ✔ Rückengröße: 72L x 51B cm | ✔ Kopfkissengröße: 34L x 16B x 5T cm | Mått: 90L x 65B x 110H cm"
+ },
+ "9dcd3668": {
+  "tyska": "83L x 36B x 145H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 145,
+  "bredd": 83,
+  "djup": 36
+ },
+ "9fc06368": {
+  "tyska": "158L x 109B x 82H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 82,
+  "bredd": 158,
+  "djup": 109
+ },
+ "a6dd25ae": {
+  "tyska": "300L x 300B x 235H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 235,
+  "bredd": 300,
+  "djup": 300
+ },
+ "a81e737b": {
+  "tyska": "127B x 65T x 159,5/168H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 65,
+  "hojd": [
+   159.5,
+   168
+  ],
+  "bredd": 127
+ }
+}
