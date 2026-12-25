@@ -1,0 +1,17 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+5e01ff95 500 1100 lbs i enkel part omräknat
+5e01ff95 1000 2200 lbs i dubbel part
+5e01ff95 10 33 fot per minut omräknat
+5e01ff95 4,3 14 fot kabel omräknat
+954dfadb 13 halvtums chuck omräknat
+f9956b9b 80 omräknat från 800 mm
+f9956b9b 53,5 omräknat från 535 mm
+f9956b9b 56 omräknat från 560 mm
+a3d7e02d 79 omräknat från 790 mm
+a3d7e02d 53 omräknat från 530 mm
+a3d7e02d 55 omräknat från 550 mm
+a33cfad4 81 omräknat från 810 mm
+a33cfad4 55,5 omräknat från 555 mm
+a33cfad4 64 omräknat från 640 mm
+954dfadb 51 avrundat från 50,8 mm
