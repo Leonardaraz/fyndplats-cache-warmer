@@ -35,11 +35,9 @@ export default async function Rea() {
 
   // Ordnad med samma dag som webbläsaren får — se ordnaLista i lib/list-pages.
   const dagMs = currentDayMs();
-  const antalRea = iRean(rea).length;
+  const list = await ordnaLista(rea, dagMs);
+  const antalRea = iRean(list).length;
   const rean = reaNu(antalRea);
-  const ordnad = await ordnaLista(rea, dagMs);
-  // Sidans egna kort står kvar i webbläsaren (components/shopbrowser.tsx), så ordningen räcker här.
-  const list = rean ? rejaltForst(ordnad) : ordnad;
 
   const pageUrl = "https://www.fyndplats.se/rea";
   const breadcrumbLd = {
@@ -97,7 +95,7 @@ export default async function Rea() {
             <>
               {/* De första korten och en sammanfattning för filtren; resten
                   hämtar ShopBrowser från /api/lista (lib/list-pages.ts). */}
-              <ShopBrowser {...listaForSidan(list, "rea")} dayMs={dagMs} />
+              <ShopBrowser {...listaForSidan(list, "rea", [], rean ? rejaltForst : undefined)} dayMs={dagMs} />
 
               {/* Rutnätet visar 24 åt gången bakom en JS-knapp, och att Google
                   FAKTISKT når reavarorna är hela poängen med sidan. Listan är

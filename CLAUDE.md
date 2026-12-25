@@ -5722,7 +5722,8 @@ auktionsbandet, nyhetsbrevet och sidfoten följer med.
 (17 § marknadsföringslagen, i ordinarie sortiment och under en begränsad tid). Lagen har
 ingen gräns i procent. Den 25 december var 210 av 304 nedsatta varor sänkta med 5–9 %, och
 de är ingen rea. `REJAL_SANKNING` i `lib/mellandagsrea.ts` är 15 %: bara de varorna räknas
-och visas som rean (32 den dagen). Resten står kvar på `/rea` efter dem, som "lägre pris".
+och visas som rean (32 den dagen). På `/rea` står de först bland sidans
+egna kort (`forst` i `listaForSidan`), och resten kallas "lägre pris".
 
 Servern lägger in reans delar med riktiga tal: antalet, fyra varor i toppen med sänkningen
 i procent av 30-dagarspriset (avrundat nedåt), och raden "Nedsatt just nu". Färre än tolv

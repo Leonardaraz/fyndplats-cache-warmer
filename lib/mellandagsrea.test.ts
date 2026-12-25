@@ -68,7 +68,7 @@ describe("valjReavaror", () => {
 
 describe("reanLede", () => {
   it("säger hur många som är rejält sänkta, och att resten bara har lägre pris", () => {
-    assert.equal(reanLede(32, 304), "32 varor är sänkta med minst 15\u00a0%, och de står först. Sedan kommer 272 varor till med lägre pris.");
+    assert.equal(reanLede(32, 304), "32 varor är sänkta med minst 15\u00a0%, och 272 varor till har lägre pris.");
     assert.equal(reanLede(32, 32), "32 varor är sänkta med minst 15\u00a0%.");
   });
 });
@@ -95,7 +95,9 @@ describe("startsidan och rea-sidan", () => {
   it("☠️ båda sidorna räknar bara de rejält sänkta som rea", () => {
     assert.match(sida, /const antalRea = iRean\(/);
     assert.match(rea, /iRean\(/);
-    assert.match(rea, /rejaltForst\(/);
+    // Bara sidans egna kort ställs om. Får webbläsaren hela listan räknar den ordningen själv.
+    assert.match(rea, /listaForSidan\(list, "rea", \[\], rean \? rejaltForst : undefined\)/);
+    assert.match(las("lib/list-pages.ts"), /if \(ordnad\.length <= FORSTA_KORT\) return .*;\s*if \(forst\) return listaForSidan\(forst\(ordnad\), nyckel, specDefs\);/);
   });
   it("det tidigare priset står alltid med Konsumentverkets uttryck", () => {
     assert.match(sida, /TidigarePris/);

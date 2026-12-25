@@ -82,7 +82,7 @@ export function valjReavaror<T extends Reavara>(varor: readonly T[], antal: numb
 
 /** Rea-sidans ingress under rean. */
 export const reanLede = (rejala: number, alla: number): string =>
-  `${kortAntal(rejala)} är sänkta med minst ${REJAL_SANKNING}\u00a0%${alla > rejala ? `, och de står först. Sedan kommer ${kortAntal(alla - rejala)} till med lägre pris.` : "."}`;
+  `${kortAntal(rejala)} är sänkta med minst ${REJAL_SANKNING}\u00a0%${alla > rejala ? `, och ${kortAntal(alla - rejala)} till har lägre pris.` : "."}`;
 
 /** "304 varor". Talet är exakt: det räknas om med sidan varje timme. */
 export const kortAntal = (antal: number): string => `${String(antal).replace(/\B(?=(\d{3})+$)/g, "\u00a0")} varor`;
