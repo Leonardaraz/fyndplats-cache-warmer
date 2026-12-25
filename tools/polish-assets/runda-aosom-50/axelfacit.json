@@ -1,0 +1,62 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "0ebe70ec": {
+  "tyska": "43L x 182B x 183H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 183,
+  "bredd": 43,
+  "djup": 182
+ },
+ "2bff99c0": {
+  "tyska": "37L x 3,8B x 157H cm (zusammengeklappt), 37L x 40B x 155H cm (offen)",
+  "svenska": "",
+  "bokstaver": "LBHLBH",
+  "hojd": 157,
+  "bredd": 37,
+  "djup": 3.8
+ },
+ "2fa35642": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Größe: 63L x 50,5B x 3,5H cm | ✔ Rasen: 58L x 45B cm | ✔ Einsatz: 57L x 44B cm | Mått:  63L x 50,5B x 3,5H cm"
+ },
+ "5b5c63a5": {
+  "tyska": "62L x 61B x 57H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 57,
+  "bredd": 62,
+  "djup": 61
+ },
+ "606dfbfc": {
+  "tyska": "60L x 16B x 80H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 80,
+  "bredd": 60,
+  "djup": 16
+ },
+ "7db2c480": {
+  "tyska": "Ø60 x 30H cm",
+  "svenska": "",
+  "bokstaver": "H",
+  "hojd": 30
+ },
+ "cbb7ba90": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Größe: 2L x 2B x 2,4H m"
+ },
+ "eecca54b": {
+  "tyska": "56B x 57T x 98-122H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 57,
+  "hojd": [
+   98,
+   122
+  ],
+  "bredd": 56
+ }
+}
