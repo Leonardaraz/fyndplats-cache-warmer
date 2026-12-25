@@ -71,6 +71,20 @@ describe("korLandvaror", () => {
     expect(d.sparade.find((r) => r._id === ID(2))).toMatchObject({ aktiv: true });
   });
 
+  it("lägger tillverkarens betyg på raden, och behåller det förra när läsningen faller", async () => {
+    const d = deps({ karakterer: async (ids) => new Map(ids.filter((id) => id === ID(1)).map((id) => [id, { snit: 4.2, antal: 31 }])) });
+    await korLandvaror({ dryRun: false, budgetMs: 1000 }, d);
+    expect(d.sparade.find((r) => r._id === ID(1))!.karakter).toEqual({ snit: 4.2, antal: 31 });
+    expect(d.sparade.find((r) => r._id === ID(2))).not.toHaveProperty("karakter");
+    const f = deps({
+      byggda: async () => [{ id: ID(1), textId: "n_11111111", byggd: "2026-12-01T00:00:00Z", karakter: { snit: 4.1, antal: 30 } }],
+      karakterer: async () => Promise.reject(new Error("Wix svarade 500")),
+    });
+    const svar = await korLandvaror({ dryRun: false, budgetMs: 1000 }, f);
+    expect(f.sparade.find((r) => r._id === ID(1))!.karakter).toEqual({ snit: 4.1, antal: 30 });
+    expect(svar).toMatchObject({ sparade: 2, fel: 1 });
+  });
+
   it("lägger frågan om stickproppen på varor som ansluts till vägguttaget, och bara på dem", async () => {
     const natfraga: [string, string] = ["Passer stikket?", "Ja, med en adapter."];
     const las: LandvarorDeps["las"] = async (ids) => ids.map((id) => ({ _id: id, markup: text(Number(id[2])), kategori: "x", ordning: 1, el: true }));

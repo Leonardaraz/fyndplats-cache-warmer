@@ -33,6 +33,14 @@ Texten har en rad per del. Första raden är `#` och id:t. Sedan:
 | `o Svart=Sort` | ett val som ordlistan inte ska översätta |
 | `T`, `B`, `S` | egen titel, egen beskrivning, sökord |
 
+## Betyget är tillverkarens eget
+
+`karakter` på raden är tillverkarens snitt och antal (`lib/landvaror/karakter.ts`), på alla
+köpares röster. ☠️ Räkna det aldrig ur våra egna recensioner: importen tar bort omdömen
+under tre stjärnor, och det snittet är ett urval. Danska riktlinjer förbjuder att välja ut
+omdömen efter om de är bra eller dåliga
+(`forbrugerombudsmanden.dk`, retningslinjer om brugeranmeldelser, afsnit 7 och 9).
+
 ## Fem egenskaper som inte ska tas bort
 
 1. ☠️ **En tabellrad med ett ord som saknas i ordlistan utelämnas.** Hellre en kortare

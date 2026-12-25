@@ -17,11 +17,14 @@ import { isAuthorized } from "@/lib/auth";
 import { felSvar, loggtext } from "@/lib/aosom/frakt-per-land";
 import { arSaljland, type Saljland } from "@/lib/aosom/landsortiment";
 import { allaRader, fraga, patcha, satt, sparaManga, uppdateradAt } from "@/lib/db/wix-data-klient";
-import { col, LANDSKOL } from "@/lib/db/wix-kollektioner";
+import { col, LANDSKOL, VEVOR_KOL } from "@/lib/db/wix-kollektioner";
 import type { Svenskvara } from "@/lib/landvaror/bilder";
+import { karakterAv, vevorArtiklar, type Karakter } from "@/lib/landvaror/karakter";
 import { korLandvaror, type Byggdrad, type LandvarorDeps, type Textrad } from "@/lib/landvaror/kor";
 import { ORDLISTA_DK } from "@/lib/landvaror/ordlista-dk";
 import { NATFRAGA } from "@/lib/landvaror/stickpropp";
+import { getStore } from "@/lib/store/factory";
+import type { VevorBetyg } from "@/lib/vevor/sida";
 import { WIX_BASE, wixHeaders } from "@/lib/wix/client";
 
 export const runtime = "nodejs";
@@ -76,13 +79,28 @@ function deps(land: Saljland): LandvarorDeps {
       return { ord: `${ORDLISTA[land]}\n${ihop("ordlista")}`, kort: ihop("kortbort"), andrad: rader.map((r) => uppdateradAt(r) ?? "").sort().at(-1) || null };
     },
     byggda: async () =>
-      (await allaRader<Omit<Byggdrad, "id"> & { _id: string }>(kol.varor, { falt: ["_id", "textId", "byggd", "dold"] })).map(({ _id, ...r }) => ({ id: _id, ...r })),
+      (await allaRader<Omit<Byggdrad, "id"> & { _id: string }>(kol.varor, { falt: ["_id", "textId", "byggd", "dold", "karakter"] })).map(({ _id, ...r }) => ({ id: _id, ...r })),
     helaId: async (korta) => {
       if (!korta.length) return new Map();
       const rader = await fraga<{ _id: string }>(col("WIX_DATA_COL_MAPPINGS", "FyndplatsMappings"), { filter: { $or: korta.map((k) => ({ _id: { $startsWith: k } })) }, limit: 200 });
       return new Map(rader.map((r) => [r._id.slice(0, 8), r._id]));
     },
     produkt,
+    karakterer: async (ids) => {
+      const mappningar = [...(await getStore().getMappingsByWixProductIds(ids)).values()];
+      const artiklar = vevorArtiklar(mappningar);
+      const vevor = new Map<string, VevorBetyg | null | undefined>();
+      for (let i = 0; i < artiklar.length; i += 100) {
+        const del = artiklar.slice(i, i + 100);
+        for (const r of await allaRader<{ _id: string; betyg?: VevorBetyg | null }>(VEVOR_KOL.avlasningar, { filter: { _id: { $in: del } }, falt: ["_id", "betyg"] })) vevor.set(r._id, r.betyg);
+      }
+      const ut = new Map<string, Karakter>();
+      for (const m of mappningar) {
+        const k = karakterAv(m, vevor);
+        if (k) ut.set(m.wixProductId, k);
+      }
+      return ut;
+    },
     spara: (rader) => sparaManga(kol.varor, rader.map((r) => ({ id: r._id, data: { ...r } }))),
     stang: async (ids) => {
       for (const id of ids) await patcha(kol.varor, id, [satt("aktiv", false)]);

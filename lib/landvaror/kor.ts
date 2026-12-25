@@ -13,6 +13,7 @@
 import type { Massutfall } from "../db/wix-data-klient";
 import type { Svenskvara } from "./bilder";
 import { bygg, type Landvara } from "./bygg";
+import type { Karakter } from "./karakter";
 import { ordbok } from "./oversatt";
 import { tillVagguttag, type Fraga } from "./stickpropp";
 
@@ -32,13 +33,16 @@ export interface Byggdrad {
   byggd?: string;
   /** Satt för hand i Wix: varan ska inte visas i landets butik. */
   dold?: boolean;
+  karakter?: Karakter;
 }
 
-export type Sparrad = Landvara & { textId: string; byggd: string; el?: true; dold?: true };
+export type Sparrad = Landvara & { textId: string; byggd: string; el?: true; dold?: true; karakter?: Karakter };
 
 export interface LandvarorDeps {
   /** Landets fråga om stickproppen, för varor med el som ansluts till vägguttaget. */
   natfraga?: Fraga;
+  /** Tillverkarens eget snittbetyg per vara. */
+  karakterer?: (ids: string[]) => Promise<Map<string, Karakter>>;
   texter: () => Promise<{ id: string; andrad: string | null }[]>;
   las: (ids: string[]) => Promise<Textrad[]>;
   ordlista: () => Promise<{ ord: string; kort: string; andrad: string | null }>;
@@ -107,6 +111,7 @@ export async function korLandvaror(val: { dryRun: boolean; budgetMs: number }, d
     if (svar.exempel.length < 5) svar.exempel.push(varfor.slice(0, 120));
   };
   const dolda = new Set(byggda.filter((b) => b.dold).map((b) => b.id));
+  const forra = new Map(byggda.map((b) => [b.id, b.karakter]));
   const attStanga = new Set(borta);
 
   for (let i = 0; i < ko.length && deps.nu() - start < val.budgetMs; i += OMGANG) {
@@ -136,6 +141,18 @@ export async function korLandvaror(val: { dryRun: boolean; budgetMs: number }, d
       }
     };
     for (let j = 0; j < rader.length; j += SAMTIDIGT) await Promise.all(rader.slice(j, j + SAMTIDIGT).map(en));
+    if (deps.karakterer && klara.length) {
+      // Faller läsningen står det förra betyget kvar: raden skrivs hel, och utan det hade
+      // stjärnorna varit borta tills varan byggs om nästa gång.
+      const betyg = await deps.karakterer(klara.map((r) => r._id)).catch(() => {
+        fall("betygen gick inte att läsa");
+        return null;
+      });
+      for (const r of klara) {
+        const k = betyg ? betyg.get(r._id) : forra.get(r._id);
+        if (k) r.karakter = k;
+      }
+    }
     if (!val.dryRun && klara.length) {
       const u = await deps.spara(klara);
       svar.sparade += u.sparade;
