@@ -1,0 +1,15 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+a4bb236a 250 källan: 250-270 cm
+58ee5811 2,5 källans rubrik: 2,5 x 2,5 m
+bc7cde27 3 källans rubrik: 3 x 3 m
+f1e10198 2 källan: 2er-Set
+f0cd0166 88 måttbilden: toppen 0,88 m
+f0cd0166 174 måttbilden: 1,74 m
+f0cd0166 63 måttbilden: 0,63 m
+0a63bb37 90 måttbilden: 0,9 m
+0a63bb37 186 måttbilden: 1,86 m
+0a63bb37 18 måttbilden: 0,18 m
+0a63bb37 99 måttbilden: 0,99 m
+0a63bb37 60 måttbilden: 0,6 m
+0a63bb37 170 måttbilden: 1,7 m
+91a45b46 2 leverantörens infografik: 350 plus minus 2 cm
