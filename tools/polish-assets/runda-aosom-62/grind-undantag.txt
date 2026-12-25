@@ -1,0 +1,1 @@
+bygg-axelfacit.py 1c112fd3 källan har bara grundytan 3 x 4 m utan axelbokstäver; måttritningen visar 300 cm och 400 cm, som texten säger

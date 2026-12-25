@@ -1,0 +1,7 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+1c112fd3 300 måttskiss: takduk
+1c112fd3 400 måttskiss: takduk
+1c112fd3 88 måttskiss: takduk
+1c112fd3 185 måttskiss: takduk
+1c112fd3 64 måttskiss: takduk
+1c112fd3 162 måttskiss: takduk
