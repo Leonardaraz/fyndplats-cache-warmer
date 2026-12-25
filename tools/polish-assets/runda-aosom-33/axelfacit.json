@@ -1,0 +1,64 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "4f8eb3e4": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Maße der Sonnenliege: L200 x B73 x H(30–103) cm | ✔ Sitzfläche: B57 x T120 cm | ✔ Maße des Tischs: B40 x T40 x H40 cm | Mått:  L200 x B73 x H(30–103) cm"
+ },
+ "5a110a67": {
+  "tyska": "91B x 70T x 152H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 70,
+  "hojd": 152,
+  "bredd": 91
+ },
+ "5e92c51b": {
+  "tyska": "56B x 44T x 130H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 44,
+  "hojd": 130,
+  "bredd": 56
+ },
+ "5f5fbd08": {
+  "tyska": "L54 x B54 x H55 cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 55,
+  "bredd": 54,
+  "djup": 54
+ },
+ "6b3646de": {
+  "tyska": "305L x 305B x 194H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 194,
+  "bredd": 305,
+  "djup": 305
+ },
+ "7ae5ab6e": {
+  "tyska": "300L x 450B x 230H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 230,
+  "bredd": 300,
+  "djup": 450
+ },
+ "985e1aee": {
+  "tyska": "90L x 49B x 160H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 160,
+  "bredd": 90,
+  "djup": 49
+ },
+ "98c14beb": {
+  "tyska": "190L x 191B x 215H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 215,
+  "bredd": 190,
+  "djup": 191
+ }
+}
