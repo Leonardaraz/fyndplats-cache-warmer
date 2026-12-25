@@ -1,0 +1,6 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+2af8b8e6 172 höjd i måttbilden, position 3
+2af8b8e6 64 korgens djup i måttbilden, position 3
+2af8b8e6 106 korgens höjd i måttbilden, position 3
+2af8b8e6 50 sitthöjd i måttbilden, position 3
+05d5206a 53 sitthöjd i måttbilden, position 3
