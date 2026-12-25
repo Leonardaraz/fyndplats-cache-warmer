@@ -30,7 +30,7 @@ import { GuideKarusell } from "../components/guide-karusell";
 import { CURATED_RESULT } from "../lib/curated-reviews";
 import { initialer } from "../lib/initialer";
 import { saleProducts } from "../lib/rea";
-import { kortAntal, procentNed, REA_FORST, reaPagar, valjReavaror } from "../lib/mellandagsrea";
+import { iRean, kortAntal, procentNed, REA_FORST, reaPagar, REJAL_SANKNING, valjReavaror } from "../lib/mellandagsrea";
 import { aktivtTema, TEMA_PROV } from "../lib/sasongstema";
 import { ReaSkylt, ReaSno } from "../components/rea-skylt";
 // Förslaget till ny startsida (2026-11-12). Allt står under .hem2.
@@ -224,7 +224,8 @@ export default async function Home() {
   const heleKatalogen = applyRatings(sortByNewest(allProducts).filter(isCleanImage), ratingMap);
   // Mellandagsrean: toppen visar varor som verkligen är nedsatta, och en rad till står under den.
   // Resten av året är reaVaror tom och allt är som vanligt.
-  const antalRea = saleProducts(allProducts).length;
+  const nedsatta = saleProducts(allProducts);
+  const antalRea = iRean(nedsatta).length;
   const rean = reaNu(antalRea);
   const reaVaror = rean ? valjReavaror(heleKatalogen, 12, avdelning, REA_FORST) : [];
   const reaIHjalten = reaVaror.length >= 12;
@@ -415,7 +416,7 @@ export default async function Home() {
                   två gånger innan besökaren sett en enda produkt. */}
               <p className="mr-annars">Handplockade fynd inom möbler, hem, kök och trädgård – noga utvalda för svenska hem.</p>
               {reaIHjalten && (
-                <p className="mr-bara mr-text"><b>{kortAntal(antalRea)}</b> har sänkt pris just nu: möbler, hem, kök, trädgård och mycket mer.</p>
+                <p className="mr-bara mr-text"><b>{kortAntal(antalRea)}</b> är sänkta med minst {REJAL_SANKNING}&nbsp;% just nu{nedsatta.length > antalRea && <>, och {kortAntal(nedsatta.length - antalRea)} till har lägre pris</>}.</p>
               )}
               {/* EN primärknapp. Två lika tunga knappar bredvid varandra tvingar
                   fram ett val innan man vet något; kategorierna får i stället en

@@ -6,7 +6,7 @@ import { jsonLdString, pageMeta } from "../../lib/seo";
 import { ShopBrowser } from "../../components/shopbrowser";
 import { ListaAntalText } from "../../components/lista-antal";
 import { ProductIndex } from "../../components/product-index";
-import { reaPagar } from "../../lib/mellandagsrea";
+import { iRean, reanLede, reaPagar, rejaltForst } from "../../lib/mellandagsrea";
 import { aktivtTema, TEMA_PROV } from "../../lib/sasongstema";
 import { ReaSkylt, ReaSno } from "../../components/rea-skylt";
 import { REA_TITLE, REA_H1, REA_INTRO, REA_META_DESC, reaLede, saleProducts } from "../../lib/rea";
@@ -35,7 +35,11 @@ export default async function Rea() {
 
   // Ordnad med samma dag som webbläsaren får — se ordnaLista i lib/list-pages.
   const dagMs = currentDayMs();
-  const list = await ordnaLista(rea, dagMs);
+  const antalRea = iRean(rea).length;
+  const rean = reaNu(antalRea);
+  const ordnad = await ordnaLista(rea, dagMs);
+  // Sidans egna kort står kvar i webbläsaren (components/shopbrowser.tsx), så ordningen räcker här.
+  const list = rean ? rejaltForst(ordnad) : ordnad;
 
   const pageUrl = "https://www.fyndplats.se/rea";
   const breadcrumbLd = {
@@ -56,8 +60,6 @@ export default async function Rea() {
     isPartOf: { "@type": "WebSite", name: "Fyndplats", url: "https://www.fyndplats.se/" },
     numberOfItems: list.length,
   };
-
-  const rean = reaNu(list.length);
 
   return (
     <div className={rean ? "har-rea" : undefined}>
@@ -80,7 +82,7 @@ export default async function Rea() {
             <span className="butik-hero-eyebrow">Nedsatta priser</span>
             <h1 className="butik-hero-title">{REA_H1}</h1>
             <p className="butik-hero-lede">
-              {reaLede(list.length)}
+              {rean ? reanLede(antalRea, list.length) : reaLede(list.length)}
               {list.length > 0 && (
                 <span className="butik-hero-meta"><span><ListaAntalText antal={list.length} /></span><span>Fri frakt över 499 kr</span><span>30 dagars öppet köp</span></span>
               )}

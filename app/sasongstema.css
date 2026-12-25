@@ -792,6 +792,10 @@
   :root[data-tema="mellandagsrea"] .har-rea .butik-hero-eyebrow,
   :root[data-tema="mellandagsrea"] .har-rea .butik-hero-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 }
+/* De minsta telefonerna: ett femsiffrigt pris ryms inte på samma rad som ordet. */
+@media(max-width:370px){
+  :root[data-tema="mellandagsrea"] .har-rea .hem2 .hero .htag-old s{display:block}
+}
 @media(prefers-reduced-motion:reduce){
   :root[data-tema="mellandagsrea"] .mr-sno i{animation:none}
 }

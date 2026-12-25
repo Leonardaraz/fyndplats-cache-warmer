@@ -5718,17 +5718,23 @@ svensk tid. Ett rött vinterrum med ordet REA som en upplyst skylt i 3D, snö so
 en driva som sidan tar vid i. Toppremsan, menyns REA-knapp, listsidornas band,
 auktionsbandet, nyhetsbrevet och sidfoten följer med.
 
-☠️ **Det här temat säger "rea", så servern lägger in riktiga nedsatta varor**
-(`lib/mellandagsrea.ts`): antalet, fyra varor i toppen med sänkningen i procent av
-30-dagarspriset (avrundat nedåt), och raden "Nedsatt just nu". Färre än 24 nedsatta varor,
-och startsidan ser ut som vanligt, fast röd. Inget slutdatum och inget "upp till": varje
-varas sänkning börjar och slutar för sig.
+☠️ **Det här temat säger "rea", och då måste priset vara väsentligt lägre**
+(17 § marknadsföringslagen, i ordinarie sortiment och under en begränsad tid). Lagen har
+ingen gräns i procent. Den 25 december var 210 av 304 nedsatta varor sänkta med 5–9 %, och
+de är ingen rea. `REJAL_SANKNING` i `lib/mellandagsrea.ts` är 15 %: bara de varorna räknas
+och visas som rean (32 den dagen). Resten står kvar på `/rea` efter dem, som "lägre pris".
+
+Servern lägger in reans delar med riktiga tal: antalet, fyra varor i toppen med sänkningen
+i procent av 30-dagarspriset (avrundat nedåt), och raden "Nedsatt just nu". Färre än tolv
+reavaror, och startsidan ser ut som vanligt, fast röd. Inget slutdatum och inget "upp
+till": varje varas sänkning börjar och slutar för sig.
 
 - Reans delar bär `.mr-bara` och är dolda utan temat (en regel i `app/globals.css`). Sidan
   ligger en timme i cachen, och efter nyår visar den då butiken som vanligt ändå.
 - Det som ändrar hjältens uppställning står under `.har-rea`, som bara servern sätter.
-- Skylten och drivan är bakgrunder i temats stil, så de hämtas bara när temat gäller
-  (45 kB på dator, 33 kB på mobil). De ritas av `tools/tema/mellandagsrea/`.
+- Skylten är en bild i sidan (38 kB på dator, 26 kB på mobil): webbläsaren hittar den
+  direkt, och kommer den inte fram står REA kvar som text. Drivan är en bakgrund i temats
+  stil. Båda ritas av `tools/tema/mellandagsrea/`.
 - På mobilen faller ett lager snö, och det slutar efter knappt två minuter. Två lager hade
   legat kvar på grafikkortet under hela besöket. Mindre rörelse: snön står still.
 - En förhandsvisning bär alltid rean: `?tema=mellandagsrea`.
