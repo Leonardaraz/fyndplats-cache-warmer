@@ -1,0 +1,7 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+aa89dfb3 87,5 måttbilden, höjd med öppet lock
+b7c7a88d 30 måttbilden, hinkens djup
+b7c7a88d 22 måttbilden, hinkens bredd
+b7c7a88d 36 måttbilden, hinkens höjd
+da6bdc21 3 leveransbilden, tre paket
+da6bdc21 55 måttbilden, bordsskivan
