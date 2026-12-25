@@ -31,7 +31,7 @@ function deps(over: Partial<LandvarorDeps> = {}): LandvarorDeps & { sparade: Spa
     ordlista: async () => ({ ord: "", kort: "", andrad: null }),
     byggda: async () => [],
     helaId: async (korta) => new Map(korta.map((k) => [k, ID(Number(k[0]))])),
-    produkt: async (vag): Promise<Svenskvara | null> => ({ id: vag, slug: `vara-${vag[0]}` }),
+    produkter: async (vagar) => new Map<string, Svenskvara | null>(vagar.map((vag) => [vag, { id: vag, slug: `vara-${vag[0]}` }])),
     spara: async (rader) => {
       sparade.push(...rader);
       return { sparade: rader.length, fel: [] };
@@ -58,7 +58,7 @@ describe("korLandvaror", () => {
   });
 
   it("stänger raden när den svenska varan är borta, och räknar det inte som fel", async () => {
-    const d = deps({ produkt: async () => null, byggda: async () => [{ id: ID(1), textId: "n_11111111", byggd: "2026-12-01T00:00:00Z" }] });
+    const d = deps({ produkter: async (vagar) => new Map(vagar.map((vag) => [vag, null])), byggda: async () => [{ id: ID(1), textId: "n_11111111", byggd: "2026-12-01T00:00:00Z" }] });
     const svar = await korLandvaror({ dryRun: false, budgetMs: 1000 }, d);
     expect(d.stang).toHaveBeenCalledWith([ID(1)]);
     expect(svar).toMatchObject({ saknas: 2, stangda: 1, fel: 0 });
@@ -89,7 +89,7 @@ describe("korLandvaror", () => {
     const natfraga: [string, string] = ["Passer stikket?", "Ja, med en adapter."];
     const las: LandvarorDeps["las"] = async (ids) => ids.map((id) => ({ _id: id, markup: text(Number(id[2])), kategori: "x", ordning: 1, el: true }));
     const med = async (plainDescription: string, over: Partial<LandvarorDeps> = {}) => {
-      const d = deps({ las, natfraga, produkt: async (vag) => ({ id: vag, slug: `vara-${vag[0]}`, plainDescription }), ...over });
+      const d = deps({ las, natfraga, produkter: async (vagar) => new Map(vagar.map((vag) => [vag, { id: vag, slug: `vara-${vag[0]}`, plainDescription }])), ...over });
       await korLandvaror({ dryRun: false, budgetMs: 1000 }, d);
       return d.sparade[0].text.fragor;
     };
@@ -124,10 +124,28 @@ describe("korLandvaror", () => {
     expect(d.sparade.map((r) => [r._id[0], r.vantar])).toEqual(expect.arrayContaining([["1", true], ["2", undefined]]));
   });
 
-  it("en vara som fäller stoppar inte de andra", async () => {
-    const d = deps({ produkt: async (vag) => { if (vag === ID(1)) throw new Error("nätet"); return { id: vag, slug: "x" }; } });
+  it("en vara som inte gick att läsa stoppar inte de andra, och stängs inte", async () => {
+    const byggda = async () => [{ id: ID(1), textId: "n_11111111", byggd: "2026-12-01T00:00:00Z" }];
+    const d = deps({ byggda, produkter: async (vagar) => new Map(vagar.filter((vag) => vag !== ID(1)).map((vag) => [vag, { id: vag, slug: "x" }])) });
     const svar = await korLandvaror({ dryRun: false, budgetMs: 1000 }, d);
-    expect(svar).toMatchObject({ sparade: 1, fel: 1 });
+    expect(svar).toMatchObject({ sparade: 1, fel: 1, saknas: 0, stangda: 0 });
+    expect(d.stang).not.toHaveBeenCalled();
+  });
+
+  it("☠️ faller hela läsningen stängs ingenting, och nästa grupp försöks ändå", async () => {
+    let grupp = 0;
+    const d = deps({
+      texter: async () => Array.from({ length: 150 }, (_, i) => ({ id: `n_1${String(i).padStart(7, "0")}`, andrad: "2027-01-01T00:00:00Z" })),
+      helaId: async (korta) => new Map(korta.map((k) => [k, `${k}-hela`])),
+      byggda: async () => [{ id: "10000000-hela", textId: "n_10000000", byggd: "2026-12-01T00:00:00Z" }],
+      produkter: async (vagar) => {
+        if (!grupp++) throw new Error("nätet");
+        return new Map(vagar.map((vag) => [vag, { id: vag, slug: vag }]));
+      },
+    });
+    const svar = await korLandvaror({ dryRun: false, budgetMs: 1000 }, d);
+    expect(svar).toMatchObject({ byggda: 50, sparade: 50, fel: 100, saknas: 0, stangda: 0 });
+    expect(d.stang).not.toHaveBeenCalled();
   });
 
   it("slutar när tiden är ute och säger hur många som är kvar", async () => {

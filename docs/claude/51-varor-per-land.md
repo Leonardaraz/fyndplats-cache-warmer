@@ -8,6 +8,13 @@ mått ur den svenska produkten och översätter dem med ordlistan. Priset kommer
 
 Den svenska produkten läses men rörs aldrig.
 
+De svenska varorna läses hundra åt gången (`lib/landvaror/hamta.ts`): en fråga efter
+produkterna och en efter deras varianter. En i taget blev ett anrop per vara, och Wix
+bromsar på antalet anrop, för den svenska butiken också. ☠️ Produktfrågan lämnar INTE med
+varianterna, och variantfrågan ger dem i en egen ordning, så de sorteras efter valen.
+Jämfört 2026-12-25 på 58 varor med 194 varianter: allt annat är likadant. En vara som
+saknas i svaret läses för sig, och bara ett 404 från Wix stänger den.
+
 ## Så läggs en vara till
 
 En rad i `FyndplatsDkTexter`: `_id` är `n_` och de åtta första tecknen i produktens id,

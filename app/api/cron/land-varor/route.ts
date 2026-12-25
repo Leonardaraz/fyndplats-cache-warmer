@@ -19,6 +19,7 @@ import { arSaljland, type Saljland } from "@/lib/aosom/landsortiment";
 import { allaRader, fraga, patcha, satt, sparaManga, uppdateradAt } from "@/lib/db/wix-data-klient";
 import { col, LANDSKOL, VEVOR_KOL } from "@/lib/db/wix-kollektioner";
 import type { Svenskvara } from "@/lib/landvaror/bilder";
+import { hamtaVaror, PRODUKTFALT, type Hamtdeps } from "@/lib/landvaror/hamta";
 import { karakterAv, vevorArtiklar, type Karakter } from "@/lib/landvaror/karakter";
 import { korLandvaror, type Byggdrad, type LandvarorDeps, type Textrad } from "@/lib/landvaror/kor";
 import { ORDLISTA_DK } from "@/lib/landvaror/ordlista-dk";
@@ -34,7 +35,7 @@ export const maxDuration = 300;
 const ORDLISTA: Record<Saljland, string> = { DK: ORDLISTA_DK };
 /** Klar före land-pris, som börjar fyra minuter senare. */
 const BUDGET_MS = 200_000;
-const FALT = ["PLAIN_DESCRIPTION", "MEDIA_ITEMS_INFO", "VARIANT_OPTION_CHOICE_NAMES"].map((f) => `fields=${f}`).join("&");
+const FALT = PRODUKTFALT.map((f) => `fields=${f}`).join("&");
 
 function auktoriserad(req: NextRequest): boolean {
   if (isAuthorized(req)) return true;
@@ -43,17 +44,30 @@ function auktoriserad(req: NextRequest): boolean {
   return (req.headers.get("authorization") ?? "") === `Bearer ${secret}`;
 }
 
-async function produkt(vag: string): Promise<Svenskvara | null> {
-  const [slug, adress] = vag.startsWith("slug/") ? ["slug/", vag.slice(5)] : ["", vag];
-  const url = `${WIX_BASE}/stores/v3/products/${slug}${encodeURIComponent(adress)}?${FALT}`;
+/** Wix svar, med nya försök när den bromsar eller vacklar. Null: 404. */
+async function wix(url: string, init: RequestInit = {}): Promise<unknown> {
   for (let forsok = 0; ; forsok++) {
-    const res = await fetch(url, { headers: wixHeaders() });
+    const res = await fetch(url, { ...init, headers: wixHeaders() });
     if (res.status === 404) return null;
-    if (res.ok) return ((await res.json()) as { product: Svenskvara }).product;
-    if (forsok >= 3 || (res.status !== 429 && res.status < 500)) throw new Error(`Wix svarade ${res.status} för en produkt`);
+    if (res.ok) return res.json();
+    if (forsok >= 3 || (res.status !== 429 && res.status < 500)) throw new Error(`Wix svarade ${res.status} för varorna`);
     await new Promise((r) => setTimeout(r, 1000 * 2 ** forsok));
   }
 }
+
+const PRODUKTER = `${WIX_BASE}/stores/v3/products/`;
+const hamtdeps: Hamtdeps = {
+  post: async (vag, body) => {
+    const svar = await wix(PRODUKTER + vag, { method: "POST", body: JSON.stringify(body) });
+    if (!svar) throw new Error("Wix känner inte igen produktfrågan");
+    return svar;
+  },
+  en: async (vag) => {
+    const [slug, adress] = vag.startsWith("slug/") ? ["slug/", vag.slice(5)] : ["", vag];
+    const svar = (await wix(`${PRODUKTER}${slug}${encodeURIComponent(adress)}?${FALT}`)) as { product: Svenskvara } | null;
+    return svar?.product ?? null;
+  },
+};
 
 function deps(land: Saljland): LandvarorDeps {
   const kol = LANDSKOL[land];
@@ -85,7 +99,7 @@ function deps(land: Saljland): LandvarorDeps {
       const rader = await fraga<{ _id: string }>(col("WIX_DATA_COL_MAPPINGS", "FyndplatsMappings"), { filter: { $or: korta.map((k) => ({ _id: { $startsWith: k } })) }, limit: 200 });
       return new Map(rader.map((r) => [r._id.slice(0, 8), r._id]));
     },
-    produkt,
+    produkter: (vagar) => hamtaVaror(vagar, hamtdeps),
     karakterer: async (ids) => {
       const mappningar = [...(await getStore().getMappingsByWixProductIds(ids)).values()];
       const artiklar = vevorArtiklar(mappningar);

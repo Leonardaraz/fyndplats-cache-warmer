@@ -53,8 +53,9 @@ export interface LandvarorDeps {
   byggda: () => Promise<Byggdrad[]>;
   /** De åtta första tecknen i produktens id → hela id:t. */
   helaId: (korta: string[]) => Promise<Map<string, string>>;
-  /** Ett id, eller "slug/<adress>". Null när varan inte finns. */
-  produkt: (vag: string) => Promise<Svenskvara | null>;
+  /** De svenska varorna efter id eller "slug/<adress>". Null när varan inte finns. En väg
+   *  som saknas i svaret gick inte att läsa just nu. */
+  produkter: (vagar: string[]) => Promise<Map<string, Svenskvara | null>>;
   spara: (rader: Sparrad[]) => Promise<Massutfall>;
   stang: (ids: string[]) => Promise<void>;
   nu: () => number;
@@ -74,8 +75,8 @@ export interface Landvarorsvar {
 
 /** En färdig rad byggs om efter så här lång tid, för den svenska produktens skull. */
 const FARSK_MS = 24 * 3_600_000;
-const OMGANG = 60;
-const SAMTIDIGT = 6;
+/** Så många varor läses per anrop (hamta.ts). */
+const OMGANG = 100;
 
 /** Vilka texter som ska byggas nu, och vilka färdiga rader som har mist sin text. */
 export function attBygga(
@@ -121,17 +122,20 @@ export async function korLandvaror(val: { dryRun: boolean; budgetMs: number }, d
   for (let i = 0; i < ko.length && deps.nu() - start < val.budgetMs; i += OMGANG) {
     const rader = await deps.las(ko.slice(i, i + OMGANG));
     const hela = await deps.helaId(rader.filter((r) => r._id.startsWith("n_")).map((r) => r._id.slice(2)));
+    const vagTill = (t: Textrad) => (t._id.startsWith("n_") ? hela.get(t._id.slice(2)) : `slug/${t._id.slice(2)}`);
+    // Faller läsningen är kartan tom: varorna räknas som fel och försöks nästa gång. De stängs inte.
+    const varor = await deps.produkter(rader.flatMap((t) => vagTill(t) ?? [])).catch(() => new Map<string, Svenskvara | null>());
     const klara: Sparrad[] = [];
-    const en = async (t: Textrad) => {
+    for (const t of rader) {
       try {
-        const nyckel = t._id.slice(2);
-        const vag = t._id.startsWith("n_") ? hela.get(nyckel) : `slug/${nyckel}`;
-        const p = vag ? await deps.produkt(vag) : null;
+        const vag = vagTill(t);
+        const p = vag ? varor.get(vag) : null;
+        if (p === undefined) throw new Error("en vara gick inte att läsa");
         if (!p) {
           svar.saknas++;
           const id = perText.get(t._id);
           if (id) attStanga.add(id);
-          return;
+          continue;
         }
         // Texterna från första omgången är granskade bild för bild; i de senare får inga kort följa med.
         const utan = t._id.startsWith("n_") ? new Set([...kort, "*"]) : kort;
@@ -143,8 +147,7 @@ export async function korLandvaror(val: { dryRun: boolean; budgetMs: number }, d
       } catch (err) {
         fall(err instanceof Error ? err.message : String(err));
       }
-    };
-    for (let j = 0; j < rader.length; j += SAMTIDIGT) await Promise.all(rader.slice(j, j + SAMTIDIGT).map(en));
+    }
     if (deps.karakterer && klara.length) {
       // Faller läsningen står det förra betyget kvar: raden skrivs hel, och utan det hade
       // stjärnorna varit borta tills varan byggs om nästa gång.
