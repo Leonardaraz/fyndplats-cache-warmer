@@ -4,6 +4,7 @@ import s from "../../kassa/kassa.module.css";
 import { Kasse, Kassefod, Kassehoved } from "../../../components/dk/kasse";
 import { bolag } from "../../../lib/dk/butik";
 import { farskaInstallningar, hamtaInstallningar } from "../../../lib/dk/data";
+import { betalkonfig } from "../../../lib/dk/kasse/stripe-felt";
 import { tillatelser } from "../../../lib/dk/lage";
 import { sideMeta } from "../../../lib/dk/seo";
 
@@ -21,7 +22,7 @@ export default async function Side() {
   return (
     <div className={s.sida}>
       <Kassehoved trin />
-      <Kasse stripeNoegle={process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY?.trim() || null} leveranstid={inst.leveranstid} />
+      <Kasse stripeNoegle={process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY?.trim() || null} stripeKonfig={betalkonfig(process.env.STRIPE_PMC)} leveranstid={inst.leveranstid} />
       <Kassefod mejl={mejl} telefon={telefon} navn={namn} />
     </div>
   );

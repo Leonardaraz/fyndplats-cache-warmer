@@ -176,7 +176,7 @@ const hentStripe = (noegle: string) => {
   return stripeLoefte;
 };
 
-export function Kasse({ stripeNoegle, leveranstid }: { stripeNoegle: string | null; leveranstid: string }) {
+export function Kasse({ stripeNoegle, stripeKonfig, leveranstid }: { stripeNoegle: string | null; stripeKonfig: string | null; leveranstid: string }) {
   const { rader, raknad, fejl: kurvfejl, opdater } = useKurv();
   const [kunde, setKunde] = useState<Kunde>(TOM);
   const [fejl, setFejl] = useState<Fejl>({});
@@ -209,7 +209,7 @@ export function Kasse({ stripeNoegle, leveranstid }: { stripeNoegle: string | nu
       if (slut || !plads.current) return;
       if (!st) return setFelt("fel");
       stripe.current = st;
-      elements.current = st.elements(elementer(startsum.current, location.origin));
+      elements.current = st.elements(elementer(startsum.current, location.origin, stripeKonfig));
       const f = elements.current.create("payment", BETALINGSFELT);
       betalfelt = f as unknown as ReturnType<StripeElements["create"]>;
       f.on("ready", () => setFelt("redo"));
@@ -221,7 +221,7 @@ export function Kasse({ stripeNoegle, leveranstid }: { stripeNoegle: string | nu
       betalfelt?.destroy();
       elements.current = null;
     };
-  }, [stripeNoegle, harSum]);
+  }, [stripeNoegle, stripeKonfig, harSum]);
 
   const ret = useCallback((navn: Felt, v: string) => {
     setKunde((k) => ({ ...k, [navn]: v }));

@@ -11,6 +11,7 @@ import { markeraAvsikt, stripeAnrop, StripeFel } from "../../kassa/stripe";
 import { wixFetch, WixApiError } from "../../wix-client";
 import { allaRader, andringar, hamta, infoga, patcha, taBort } from "../../wix-lager";
 import { KILDE, WixAfvist, type Kassedeps, type Ordre, type Reservation } from "./flow";
+import { betalkonfig } from "./stripe-felt";
 import { laesWixOrdre, wixOrdreKrop, type RaaForsendelse } from "./wix-ordre";
 
 // ─── Stripe ─────────────────────────────────────────────
@@ -149,15 +150,26 @@ export const kassedeps: Kassedeps = {
 
   // ☠️ Aldrig `shipping` här: sätts den med den hemliga nyckeln kan webbläsaren inte
   // bekräfta betalningen (lib/kassa/flode.ts, avsiktParametrar).
-  skabBetaling: async (o) =>
-    reservation(
+  skabBetaling: async (o) => {
+    const konfig = betalkonfig(process.env.STRIPE_PMC);
+    return reservation(
       await stripeAnrop<Avsikt>(
         "POST",
         "/payment_intents",
-        { amount: o.sumOre, currency: "dkk", capture_method: "manual", automatic_payment_methods: { enabled: true }, description: `Fyndplats, ordre ${o._id}`, metadata: { kalla: KILDE, ordre: o._id }, ...UDVID },
+        {
+          amount: o.sumOre,
+          currency: "dkk",
+          capture_method: "manual",
+          automatic_payment_methods: { enabled: true },
+          ...(konfig ? { payment_method_configuration: konfig } : {}),
+          description: `Fyndplats, ordre ${o._id}`,
+          metadata: { kalla: KILDE, ordre: o._id },
+          ...UDVID,
+        },
         `fp-dk-${o._id}`,
       ),
-    ),
+    );
+  },
   retBetaling: async (id, o) => reservation(await stripeAnrop<Avsikt>("POST", pi(id), { amount: o.sumOre, ...UDVID })),
   hentBetaling,
   traek: async (id, ore) => reservation(await stripeAnrop<Avsikt>("POST", `${pi(id)}/capture`, { amount_to_capture: ore, ...UDVID }, `fp-dk-traek-${id}`)),

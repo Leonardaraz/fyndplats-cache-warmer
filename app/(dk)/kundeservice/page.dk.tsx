@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Schema } from "../../../components/dk/broedkrummer";
 import { Side, tekstMeta } from "../../../components/dk/side";
 import { Spoerg } from "../../../components/dk/spoerg";
-import { bolag } from "../../../lib/dk/butik";
+import { adresselinje, bolag } from "../../../lib/dk/butik";
 import { hamtaInstallningar } from "../../../lib/dk/data";
 import { sporgsmaalSchema } from "../../../lib/dk/seo";
 import { kundeserviceSpoergsmaal } from "../../../lib/dk/spoergsmaal";
@@ -20,8 +20,11 @@ export default async function Kundeservice() {
           E-mail: <a href={`mailto:${b.mejl}`}>{b.mejl}</a>
           <br />
           Telefon: <a href={`tel:${b.telefon.replace(/ /g, "")}`}>{b.telefon}</a>
+          <br />
+          Adresse: {b.namn}, {adresselinje()}
         </p>
         <p>Skriv dit ordrenummer, hvis du har et. Er noget skadet, så send et par billeder med.</p>
+        <p>Send ikke returvarer hertil. Du får returadressen på e-mail, når du har skrevet til os.</p>
       </div>
       <div className="dk-genveje">
         <Link href="/levering">Levering</Link>

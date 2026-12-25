@@ -7,13 +7,22 @@ import type { StripeElementsOptionsMode, StripePaymentElementOptions } from "@st
 import { TYPSNITT_FIL, UTSEENDE } from "../../kassa/stripe-klient.ts";
 import type { Kunde } from "./felter.ts";
 
-export const elementer = (sumOre: number, bas?: string): StripeElementsOptionsMode => ({
+/**
+ * Den danska uppsättningen betalsätt i Stripe ("pmc_…"), miljövariabeln STRIPE_PMC.
+ *
+ * ☠️ Två butiker kan dela Stripe-konto. Utan den gäller kontots standard i båda kassorna,
+ * och då syns MobilePay i den svenska när det slås på för den danska.
+ */
+export const betalkonfig = (v: string | null | undefined): string | null => v?.trim().match(/^pmc_[A-Za-z0-9]+$/)?.[0] ?? null;
+
+export const elementer = (sumOre: number, bas?: string, konfig?: string | null): StripeElementsOptionsMode => ({
   mode: "payment",
   amount: sumOre,
   currency: "dkk",
   captureMethod: "manual",
   locale: "da",
   appearance: UTSEENDE,
+  ...(konfig ? { paymentMethodConfiguration: konfig } : {}),
   ...(bas ? { fonts: [{ family: "Geist", src: `url(${bas}${TYPSNITT_FIL})`, weight: "100 900", display: "swap" }] } : {}),
 });
 

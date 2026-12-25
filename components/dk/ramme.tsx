@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { mobilnavn } from "../../lib/dk/betalsaet";
-import { bolag } from "../../lib/dk/butik";
+import { adresselinje, bolag } from "../../lib/dk/butik";
 import type { Menyavdelning } from "../../lib/dk/menu";
 import { Mark } from "../mark";
 import { Betalingsmaerker } from "./betalingsmaerker";
@@ -131,7 +131,7 @@ export function Sidefod({ traad, tilbud, fund }: { traad: Menyavdelning[]; tilbu
       </div>
       <div className="fbar">
         <span className="fbar-info">
-          © {b.namn} · {b.registrering}
+          © {b.namn} · {adresselinje()} · {b.registrering}
         </span>
         <span className="fbar-prick" aria-hidden="true">
           {" · "}

@@ -85,7 +85,7 @@ export const LANDER: Record<Landskod, Land> = {
       orgnr: "559282-3164",
       momsnr: "SE559282316401",
       momsnrILandet: null,
-      adress: null,
+      adress: { gata: "Bergviksgatan 10", postnr: "152 44", ort: "Södertälje", land: "Sverige", landkod: "SE" },
       mejl: "info@fyndplats.com",
       telefon: "+46 73 663 09 90",
     },

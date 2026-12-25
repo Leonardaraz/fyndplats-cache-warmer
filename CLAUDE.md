@@ -10541,7 +10541,8 @@ det svenska bygget. Allt nytt är alltså stängt tills någon lägger dit en fi
    pdf. Ändras `components/dk/vilkaarstekst.tsx`, ändra också `VILKAAR_DATO`.
 
 7. **Utan säljarens postadress i `lib/land.ts` är butiken stängd**, vad raden än
-   säger. Adressen måste stå på sidan, i villkoren och i orderbekräftelsen.
+   säger. Adressen måste stå på sidan, i villkoren och i orderbekräftelsen. Den är
+   ifylld sedan 2026-12-25, så nu är det bara läget i Wix som håller butiken stängd.
 8. **Inloggningen i läget stängd** (`proxy.las.ts`, `lib/dk/las.ts`). Den är med i
    bygget bara när `BUTIK_LOSEN` är satt i Vercel, minst tio tecken. Valfritt namn och
    det lösenordet släpper in. Utan variabeln visar en stängd butik ingenting alls.
@@ -10597,6 +10598,12 @@ det svenska bygget. Allt nytt är alltså stängt tills någon lägger dit en fi
     ett samtycke (Forbrugerombudsmandens vejledning om spamforbuddet). Kassan skickar
     adressen när kunden lämnar fältet, och servern sparar ingenting om den inte är anmäld.
     Ett mejl efter en timme, högst ett på tre dygn, aldrig efter ett dygn eller ett köp.
+19. ☠️ **Två butiker kan dela Stripe-konto** (Leonard 2026-12-25). Betalningarna hålls isär
+    på `metadata.kalla`: webhooken, jobben, återbetalningarna och tvisterna rör bara sina
+    egna. Betalsätten hålls isär med `STRIPE_PMC` ("pmc_…", en egen uppsättning i Stripe):
+    utan den gäller kontots standard i båda kassorna, och då syns MobilePay i den svenska
+    när det slås på för den danska. Ett konto hör till ett bolag, så två säljare kräver två
+    konton (docs.stripe.com/get-started/account/multiple-accounts).
 
 Språket vaktas av `lib/dk/sprog.test.ts`: varje text i koden som en kund kan se
 läses, och en svensk bokstav eller ett vanligt svenskt ord fäller provet. Loggar,
