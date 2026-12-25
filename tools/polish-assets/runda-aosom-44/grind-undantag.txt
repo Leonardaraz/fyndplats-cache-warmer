@@ -1,0 +1,1 @@
+bygg-axelfacit.py deefb36e har en måttrad med andra axelbeteckningar (LxANxAL) som facit saknar; måttritningen (bild 3) visar 47 cm bredd, 27 cm djup och 87 cm höjd, som texten säger
