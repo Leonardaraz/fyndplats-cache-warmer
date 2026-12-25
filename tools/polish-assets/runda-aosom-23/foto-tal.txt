@@ -1,0 +1,3 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+5b7139ed 2 källan anger 24 månader = 2 år
+5b7139ed 6 källan anger 72 månader = 6 år
