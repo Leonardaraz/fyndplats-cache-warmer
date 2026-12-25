@@ -1,0 +1,67 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "2d189f7a": {
+  "tyska": "90L x 50B x 45H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 45,
+  "bredd": 90,
+  "djup": 50
+ },
+ "393a6496": {
+  "tyska": "115B x 63T x 85H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 63,
+  "hojd": 85,
+  "bredd": 115
+ },
+ "68ff25e9": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Stuhlmaße: 59,5B x 60,5T x 72,5H cm | ✔ Tischmaße: Ø45 x 45H cm | ✔ Sitzgröße: 50B x 50T cm | ✔ Rückenlehnenmaße: 50L x 40H cm | Mått: 59,5L x 60,5B x 72,5H cm"
+ },
+ "8e1aee74": {
+  "tyska": "35,4L x 26,4B x 72H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 72,
+  "bredd": 35.4,
+  "djup": 26.4
+ },
+ "8e53ac81": {
+  "tyska": "106,5B x 43T x 54,5H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 43,
+  "hojd": 54.5,
+  "bredd": 106.5
+ },
+ "f67e5188": {
+  "tyska": "65L x 45B x 45H cm (großer Tisch), 65L x 45B x 35H cm (kleiner Tisch)",
+  "svenska": "",
+  "bokstaver": "LBHLBH",
+  "hojd": 45,
+  "bredd": 65,
+  "djup": 45
+ },
+ "fa406db3": {
+  "tyska": "172L x 110B x 155H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 155,
+  "bredd": 172,
+  "djup": 110
+ },
+ "ff64b129": {
+  "tyska": "94L x 57B x 77-100H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": [
+   77,
+   100
+  ],
+  "bredd": 94,
+  "djup": 57
+ }
+}
