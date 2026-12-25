@@ -10570,7 +10570,8 @@ det svenska bygget. Allt nytt är alltså stängt tills någon lägger dit en fi
     ett snitt av recensionerna i `FyndplatsImportedReviews`: importen tar bort dem under
     tre stjärnor, och danska riktlinjer förbjuder att välja ut omdömen efter om de är bra
     eller dåliga. Texterna i `FyndplatsDkOmtaler` ska av samma skäl vara alla vi har för
-    varan, också de dåliga. Sidan säger att det är så.
+    varan, också de dåliga. Bara de som inte handlar om varan (leveransen, fakturan, en
+    annan vara) utelämnas. Sidan säger att det är så.
 14. **Tilbud** (`/tilbud`) länkas och visas för Google först när minst fem varor har ett
     tidigare pris enligt punkt 12.
 

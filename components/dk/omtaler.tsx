@@ -22,8 +22,8 @@ export function Omtaler({ omtaler, sum }: { omtaler: Omtale[]; sum: Omtalesum })
         <Stjerner snit={sum.snit} /> <strong>{snitTekst(sum.snit)} af 5</strong> ud fra {sum.antal.toLocaleString("da-DK")} {sum.antal === 1 ? "bedømmelse" : "bedømmelser"}
       </p>
       <p className="dk-omtaler-kilde">
-        Karakteren kommer fra producenten og er givet af købere i flere lande. Både gode og dårlige karakterer tæller med.
-        {omtaler.length > 0 && " Teksterne er oversat til dansk, og vi viser alle dem, vi har fået."}
+        Karakteren kommer fra producenten og er givet af købere i flere lande, også af varens andre størrelser og farver. Både gode og dårlige karakterer tæller med.
+        {omtaler.length > 0 && " Teksterne er oversat til dansk, og de længste er forkortet. Vi viser alle dem, vi har fået, som handler om varen."}
       </p>
       {viste.length > 0 && (
         <ul className="dk-omtaleliste">
