@@ -95,6 +95,11 @@ export function trackFilter(fore: string, nu: string) {
   for (const id of nyaFilterval(fore, nu)) send("select_content", { content_type: "filter", content_id: id });
 }
 
+/** Ett tryck på en vara i rutan "Slutsåld" (lib/slut-forslag.ts): `content_id` är varans adress. */
+export function trackSlutForslag(slug: string) {
+  send("select_content", { content_type: "slutsald_forslag", content_id: slug });
+}
+
 // Plockar ut id/namn/pris/quantity från en Wix-cart line item så att kassa-
 // och cart-vy-eventen kan dela samma normalisering. Wix Ecom V1 har
 // catalogReference.catalogItemId (productId), productName.original (sv-text)

@@ -50,6 +50,7 @@ export function PrefetchLink({
   "aria-label": ariaLabel,
   medlemspris,
   hjaltebild,
+  vidKlick,
 }: {
   href: string;
   className?: string;
@@ -59,6 +60,8 @@ export function PrefetchLink({
   medlemspris?: string;
   /** Produktens första bild: produktsidans huvudbild börjar hämtas vid tryck (lib/hjaltebild-varm.ts). */
   hjaltebild?: string;
+  /** Något mer som ska hända vid ett tryck, till exempel en mätning. */
+  vidKlick?: () => void;
 }) {
   const router = useRouter();
   const hamtat = useRef(false);
@@ -103,7 +106,10 @@ export function PrefetchLink({
         medlem();
         if (e.pointerType === "mouse") varmHjaltebild(hjaltebild, e.currentTarget);
       }}
-      onClick={(e) => varmHjaltebild(hjaltebild, e.currentTarget)}
+      onClick={(e) => {
+        varmHjaltebild(hjaltebild, e.currentTarget);
+        vidKlick?.();
+      }}
       onTouchStart={() => {
         forhamta();
         medlem();

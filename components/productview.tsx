@@ -1,4 +1,6 @@
 "use client";
+// Inte "Image": galleriet nedan förladdar bilder med webbläsarens egen Image.
+import NextImage from "next/image";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { forvarmKundvagn, useCart } from "./cart";
 import { FavoritKnapp } from "./wishlist";
@@ -8,7 +10,7 @@ import { Gallery } from "./gallery";
 import type { ProduktVideo } from "../lib/produkt-video";
 import { synligaBilder, synligaBilderForKombination, type Kopplingar } from "../lib/variant-bilder";
 import { RestockForm } from "./restock-form";
-import { trackAddToCart, trackViewItem } from "../lib/analytics";
+import { trackAddToCart, trackSlutForslag, trackViewItem } from "../lib/analytics";
 import { tightFillUrl } from "../lib/wix-image";
 import { findVariant, reconcileSelection, choiceStatus, andradeAxlar } from "../lib/variant-multi";
 import { forvalIndex, forvalKombination, prisTal } from "../lib/pdp-forval";
@@ -31,6 +33,8 @@ import { delaBeskrivning } from "../lib/om-produkten";
 import type { MattUppgifter } from "../lib/spec-facets";
 import type { MattFoto } from "../lib/foto-matt";
 import { MattSektion } from "./matt-sektion";
+import { PrefetchLink } from "./prefetch-link";
+import type { SlutForslag } from "../lib/slut-forslag";
 
 // V1-sajten visade dessa fyra sektioner som expanderbara accordion-flikar
 // under produktbeskrivningen. Migrationen fogade in dem som H2-block i
@@ -294,7 +298,7 @@ export function ProductView({
   reviewCount,
   reviewAverage,
   gpsrHtml,
-  harLiknande = false,
+  slutForslag = [],
   nyckelfakta = [],
   matt = null,
   mattFoto = null,
@@ -336,9 +340,8 @@ export function ProductView({
   reviewAverage?: number | null;
   // Flikens färdiga HTML (lib/gpsr-flik.ts), byggd på servern. Null = ingen flik.
   gpsrHtml?: string | null;
-  // Sant när sidan renderar "Liknande produkter" (id="liknande"). Slutsåld-rutan
-  // länkar då dit: urvalet är redan bara varor i lager (lib/related-pick.ts).
-  harLiknande?: boolean;
+  // Varor av samma sort i lager, när den här är slutsåld (lib/slut-forslag.ts). Tom annars.
+  slutForslag?: SlutForslag[];
   // Rutan vid priset: de fyra första punkterna under "Egenskaper", ordagrant
   // (lib/om-produkten.ts, forstaEgenskaper). Tom lista = ingen ruta.
   nyckelfakta?: string[];
@@ -918,15 +921,27 @@ export function ProductView({
             <div className="oos-banner" role="status">
               <span className="oos-banner-chip">Slutsåld</span>
               <span className="oos-banner-text">Varan är tillfälligt slut hos oss – bevaka nedan så hör vi av oss.</span>
-              {/* Var sjunde besökare som landar på en produktsida landar på en
-                  slutsåld vara (mätt 2026-11-10 på de 75 mest besökta), och
-                  förslagen i lager låg under hela beskrivningen. Länken ger
-                  vägen dit i samma ruta som beskedet. */}
-              {harLiknande && (
-                <a className="oos-banner-lank" href="#liknande">
-                  Se liknande varor i lager <span aria-hidden="true">↓</span>
-                </a>
-              )}
+            </div>
+          )}
+          {/* Upp till tre varor av samma sort som går att köpa, direkt under
+              beskedet (lib/slut-forslag.ts). Listan står utanför rutan med
+              role="status": ett besked ska läsas upp, inte tre länkar. */}
+          {!inStock && slutForslag.length > 0 && (
+            <div className="oos-forslag">
+              <p className="oos-forslag-rubrik" id="oos-forslag">{slutForslag.length === 1 ? "En liknande vara i lager" : "Liknande varor i lager"}</p>
+              <ul aria-labelledby="oos-forslag">
+                {slutForslag.map((f) => (
+                  <li key={f.slug}>
+                    <PrefetchLink className="oos-forslag-rad" href={`/produkt/${f.slug}`} hjaltebild={f.bild} vidKlick={() => trackSlutForslag(f.slug)}>
+                      <NextImage className="oos-forslag-bild" src={f.bild} alt="" width={64} height={64} />
+                      <span className="oos-forslag-text">
+                        <span className="oos-forslag-namn">{f.namn}</span>
+                        <span className="oos-forslag-pris">{f.pris}</span>
+                      </span>
+                    </PrefetchLink>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
           {/* Det ordinarie priset är svart, så att köpknappen är det enda

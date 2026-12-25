@@ -66,6 +66,8 @@ const NARA_FLER_PX = 2400;
 // Underkategori-chips som syns på dator innan "Visa alla" — två rader på
 // 1200 px. Mobilen visar alla i en rad man sveper i sidled.
 const SUB_SYNLIGA = 10;
+/** På kategorisidan på dator står chipsen bredvid filtren: sju och knappen ryms på två rader. */
+const SUB_DATOR = 7;
 
 // Hela listan och bildkartan, sparade för resten av besöket. Bakåt från en
 // produkt monterar om vyn i samma dokument, och med listan redan här står
@@ -182,6 +184,8 @@ const TOM_ADRESS: Adress = { get: () => null };
 function SubNav({ subs }: { subs: SubCategory[] }) {
   const [allaSubs, setAllaSubs] = useState(false);
   if (!subs.length) return null;
+  // Knappen ska gömma minst två: "Visa alla 8" för en enda till är ingen hjälp.
+  const fler = subs.length > SUB_DATOR + 1;
   // Underkategorier som LÄNKAR, inte klientfilter. Kategorisidorna
   // länkade tidigare bara till syskonavdelningar, aldrig till sina egna
   // barn — de sidorna låg i sitemapen utan en enda intern länk. Som chips
@@ -202,13 +206,13 @@ function SubNav({ subs }: { subs: SubCategory[] }) {
         {subs.map((sub, i) => (
           // PrefetchLink: sidan byts inom dokumentet, så sidhuvudet står still
           // och inget blankt mellanläge syns (en vanlig <a> laddade om allt).
-          <PrefetchLink key={sub.slug} className={`subchip ${sub.bild ? "subchip-med-bild" : ""} ${i >= SUB_SYNLIGA ? "subchip-mer" : ""}`} href={`/kategori/${sub.slug}`}>
+          <PrefetchLink key={sub.slug} className={`subchip ${sub.bild ? "subchip-med-bild" : ""} ${i >= SUB_SYNLIGA ? "subchip-mer" : ""} ${fler && i >= SUB_DATOR ? "subchip-mer-dator" : ""}`} href={`/kategori/${sub.slug}`}>
             {sub.bild && <Image src={sub.bild} alt="" width={32} height={32} className="subchip-bild" />}
             {sub.name} <span className="subchip-n">{tusental(sub.count)}</span>
           </PrefetchLink>
         ))}
-        {subs.length > SUB_SYNLIGA && (
-          <button type="button" className="subchip subchip-fler" aria-expanded={allaSubs}
+        {fler && (
+          <button type="button" className={`subchip subchip-fler ${subs.length > SUB_SYNLIGA ? "" : "subchip-fler-dator"}`} aria-expanded={allaSubs}
             onClick={() => setAllaSubs((v) => !v)}>
             {allaSubs ? "Visa färre" : `Visa alla ${subs.length}`}
           </button>
@@ -751,6 +755,21 @@ function ShopBrowserVy({ products, defaultSort, dayMs: dayMsProp, lista, facette
     if (firstRender.current) { firstRender.current = false; return; }
     setShown(PAGE_SIZE);
   }, [sort, urlPrice, colorStr, onlyInStock, onlyOnSale, produktNyckel, specValtStr, valStr]);
+  // På kategorisidan på dator står filtren kvar bredvid varorna när man rullar.
+  // Väljer kunden ett filter långt ner i listan börjar den nya listan om vid
+  // sin början, annars hade kunden stått kvar mitt i den. Kolumnen sitter fast
+  // och rör sig inte. Utan produktNyckel: samma lista en gång till från servern
+  // får inte flytta sidan.
+  const panelRef = useRef<HTMLDivElement>(null);
+  const forstaValet = useRef(true);
+  useLayoutEffect(() => {
+    if (forstaValet.current) { forstaValet.current = false; return; }
+    const panel = panelRef.current;
+    if (!panel || getComputedStyle(panel).position !== "sticky") return;
+    const topp = panel.closest(".shopbar")?.querySelector(".shopbar-sort")?.getBoundingClientRect().top ?? 0;
+    const huvud = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
+    if (topp < huvud) rullaDirekt(scrollY + topp - huvud - 16);
+  }, [sort, urlPrice, colorStr, onlyInStock, onlyOnSale, specValtStr, valStr]);
   const visible = list.slice(0, shown);
   // Listan som korten hör till: allt som får listan att börja om (effekten ovan).
   const listNyckel = [sort, urlPrice, colorStr, onlyInStock, onlyOnSale, produktNyckel, specValtStr, valStr].join("\u0001");
@@ -1053,7 +1072,7 @@ function ShopBrowserVy({ products, defaultSort, dayMs: dayMsProp, lista, facette
           {liveCount === null ? "Räknar …" : (
             <><span className="shopcount-tal">{tusental(liveCount)}</span><span className="shopcount-ord"> {produktOrd(liveCount)}</span></>
           )}
-          {activeFilters > 0 && <span className="shopcount-of"> av {ov ? ov.antal : products.length}</span>}
+          {activeFilters > 0 && <span className="shopcount-of"> av {tusental(ov ? ov.antal : products.length)}</span>}
         </div>
 
         <label className="sortsel shopbar-sort">
@@ -1071,7 +1090,7 @@ function ShopBrowserVy({ products, defaultSort, dayMs: dayMsProp, lista, facette
 
         {/* På dator syns panelen alltid, utan att filterknappen rörs — att
             närma sig den är avsikten. */}
-        <div className="shopbar-panel" role="region" aria-label="Filter" onPointerEnter={hamta} onFocusCapture={hamta}>
+        <div ref={panelRef} className="shopbar-panel" role="region" aria-label="Filter" onPointerEnter={hamta} onFocusCapture={hamta}>
           {/* Mobil: rubrik och stängknapp överst i lagret. Döljs på dator. */}
           <div className="panel-huvud">
             <span className="panel-titel">Filter</span>

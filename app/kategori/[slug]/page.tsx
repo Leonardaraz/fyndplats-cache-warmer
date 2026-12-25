@@ -283,7 +283,7 @@ export default async function Kategori({ params }: { params: Promise<{ slug: str
                   // Bilden är dold på mobil (produkterna ska synas direkt). 1px
                   // gör att telefonen hämtar den minsta varianten i stället för
                   // en helbreddsbild ingen ser.
-                  sizes="(max-width:760px) 1px, 360px"
+                  sizes="(max-width:760px) 1px, (max-width:999px) 360px, 210px"
                 />
               </div>
             )}

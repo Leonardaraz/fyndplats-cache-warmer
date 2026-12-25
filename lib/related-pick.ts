@@ -300,7 +300,8 @@ function produktLikhet(a: LikhetsVara, b: LikhetsVara, d: Likhetsdata): number {
 
 // Under TYP_GOLV är likheten slump (ett gemensamt "vatt" i "vattentät" och
 // "vattenavskiljare") och räknas som noll. SAMMA_TYP är gränsen för samma
-// sorts vara, som testerna och mätningarna räknar med. NARA_DUBBLETT är samma
+// sorts vara: den gäller rutan "Slutsåld" (lib/slut-forslag.ts), testerna och
+// mätningarna. NARA_DUBBLETT är samma
 // vara i en annan färg eller storlek. Över VARIATION liknar två förslag
 // varandra för mycket för att stå bredvid varandra.
 const TYPVIKT = 2.5;
@@ -319,6 +320,7 @@ const VARIATION = 0.6;
  *     inget annat finns,
  *   • två nästan likadana förslag trängs inte.
  * Kan returnera färre än `limit` (anroparen visar blocket först vid två).
+ * Med `minstaLikhet` räknas bara varor vars namn är minst så lika.
  *
  * Alla platser går till liknande varor, som rubriken lovar. En tvingad sista
  * plats för "något annat ur samma kategorier" prövades och togs bort
@@ -327,7 +329,7 @@ const VARIATION = 0.6;
  * förslagen sämre på tre och bättre på en. Varor som hör ihop, som stolar
  * till ett bord, hör hemma i en egen rad med egen rubrik.
  */
-export function pickRelated(p: Product, all: Product[], limit = 4): Product[] {
+export function pickRelated(p: Product, all: Product[], limit = 4, minstaLikhet = 0): Product[] {
   const d = likhetsdata(all);
   const vek = (x: Product) => vektorFor(x, d);
   const djurFor = (x: Product) => d.djur.get(x.slug) ?? djurslag(x.name);
@@ -351,6 +353,7 @@ export function pickRelated(p: Product, all: Product[], limit = 4): Product[] {
     const v = vek(x);
     const r = cosinus(pv, v);
     const typ = r >= TYP_GOLV ? r : 0;
+    if (typ < minstaLikhet) continue;
     // Popularitet är verklig försäljning (90 dagar). Den ska skilja mellan
     // likvärdiga kandidater, inte köra över relevansen.
     const boost = 1 + 0.2 * ((x.popularity || 0) / maxPop) + 0.05 * ((x.imageScore || 0) / 100);

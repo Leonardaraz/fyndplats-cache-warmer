@@ -864,6 +864,51 @@ tre produkter har dem men inte nästan alla (90 %). Kategorin kan begränsa
 egenskaperna ("eg:hj" i `lib/spec-config.ts`). Rumsstorlek för värmare
 byggdes inte: texterna anger medvetet inte tillverkarnas m²-siffror.
 
+### Filtren bredvid varorna på dator, och ett lägre mörkt fält (2026-12-24)
+
+På dator började första varan 1 100 till 1 400 px ner på kategorisidorna, mer
+än en hel skärm: det mörka fältet var 350–380 px högt och filtren stod
+utfällda ovanför rutnätet. Från 1 000 px bredd står filtren nu i en kolumn till
+vänster och varorna bredvid, och fältet är 204 px. Filtren är fortfarande
+utfällda, som Leonard bestämde 2026-09-25. Mobilen, surfplattan och fönster
+under 1 000 px är orörda. Allt ligger i ett block i `app/globals.css`
+("KATEGORISIDAN PÅ DATOR") och gäller bara `.kat-lista`, så /alla-produkter,
+/rea och /sok är som förut.
+
+| Första varan börjar (1 440 px bred skärm) | före | efter |
+| --- | --- | --- |
+| /kategori/dieselvarmare | 1 127 px | 446 px |
+| /kategori/mobler | 1 324 px | 556 px |
+| /kategori/husdjur | 1 364 px | 556 px |
+
+Mätt på alla 189 kategorier (lokalt): första varan börjar 446 till 611 px ner,
+kortet är 267 px brett överallt (222 px i ett fönster på 1 000), och ingen sida
+går att rulla i sidled.
+
+- ☠️ **Kortet är exakt lika brett som förut.** Varorna får tre av de fyra gamla
+  kolumnerna (`calc(75% - 5px)` med 20 px mellanrum), 267 px från 1 180 px och
+  uppåt. Bilden är skarp bara när filen är lika bred som rutan
+  (`lib/bild-sizes.ts`). `lib/kategori-dator.test.ts` räknar ut det ur talen i
+  CSS-filen.
+- **Verktygsraden är upplöst med `display:contents`.** Samma HTML som på
+  mobilen: antalet, sorteringen och panelen får var sin plats i rutnätet, och
+  tangentbordets ordning är densamma.
+- **Kolumnen står kvar när man rullar och rullar för sig** när den är högre än
+  fönstret, så att pris och färg alltid är nära. ☠️ Först satt den fast med
+  negativt `top`, som produktsidans galleri. Då syntes bara de sista filtren,
+  och baklänges med tangentbordet hamnade 11 av 41 fält utanför skärmen med
+  fokus på sig. Med egen rullning sköter webbläsaren det: 0 av 41.
+- **Ett filter som väljs långt ner i listan börjar om vid listans början**
+  (layout-effekten med `forstaValet` i `components/shopbrowser.tsx`). Kolumnen
+  står stilla. Överst på sidan flyttas ingenting, och inte på mobilen.
+- **Underkategorierna** visar sju och "Visa alla N" (två rader). Rad 1 i
+  rutnätet har fast höjd, så att en utfälld lista inte skjuter ner filtren.
+- **Kategoriväljaren** har etiketten över namnet och saknar antalet, som står
+  på samma rad över varorna. Alla 189 namn ryms, de sju längsta på två rader.
+- **Ljuset i fältet följer bilden.** Bilden är 210 px (140 px för en
+  produktbild), och `--band-ljus` räknas ur halva bredden. Textens kontrast mot
+  den ljusaste punkten bakom den, mätt i bilden på fyra bredder: sämst 9,1:1.
+
 ## Kategoriträdet: tio avdelningar, rubriker i menyn (2026-09-30)
 
 Granskningen hittade 519 felplaceringar. Den största: Elektronik & Tillbehör
@@ -4479,8 +4524,19 @@ periodens slut.
   `display:contents`). Den står kvar i HTML:en ovanför produkten, för länkarna
   ska finnas där från början (avsnittet om länkar för Google ovan). Flytta den
   inte i JSX:en.
-- **Slutsåld-rutan länkar till `#liknande`** när sidan har "Liknande produkter"
-  (`harLiknande`). Urvalet där är redan bara varor i lager.
+- **En slutsåld vara visar upp till tre varor av samma sort i lager**, direkt
+  under beskedet (`lib/slut-forslag.ts`, 2026-12-24). Sektionen "Liknande
+  produkter" längre ner upprepar dem inte. En vara i lager får sina fyra förslag
+  som förut. Den 10 november var det en länk ner till sektionen.
+  - ☠️ **Bara samma sort** (`SAMMA_TYP`, 0,35 i `lib/related-pick.ts`). Utan
+    gränsen fick lasertag, de mest besökta slutsålda varorna, klätterställningar
+    för småbarn under rubriken "Liknande varor". Mätt på flödets 1 500 slutsålda
+    varor: 1 050 får tre, 88 två, 144 en och 218 ingen. Under gränsen blandas
+    det: en oljepress fick en stekplatta (0,30).
+  - ☠️ Raderna ligger utanför elementet med `role="status"`: en skärmläsare ska
+    läsa upp beskedet, inte tre länkar.
+  - ☠️ Importera aldrig `next/image` som `Image` i `components/productview.tsx`.
+    Köpknappen förladdar korgens bild med webbläsarens `new Image()`.
 - **Raden "4,9 av 5 på Google" vid köpknappen är borttagen** (Leonard
   2026-11-12). Betyget står kvar på startsidan, i sidfoten och på /omdomen,
   och produktsidan hämtar inte längre butiksbetyget.
@@ -6548,7 +6604,8 @@ vaktar dem.
   börjar 632 px ner vid 820 px bredd (1 369 px med panelen utfälld) och 519 px
   ner vid 744 px. Lagret över hela sidan är kvar för 700 px och smalare
   (`matchMedia` i `components/shopbrowser.tsx` är orörd), och datorn från
-  881 px är orörd: där står filtren utfällda, som Leonard bestämde 2026-09-25.
+  881 px är orörd: där står filtren utfällda, som Leonard bestämde 2026-09-25
+  (från 1 000 px bredvid varorna sedan 2026-12-24).
 - **Omdömesraden på startsidan nås med tangentbordet.** På mobilen, och i en
   inzoomad webbläsare, rullar raden i sidled, och utan `tabIndex` nådde
   tangentbordet aldrig det andra och tredje omdömet (axe:
