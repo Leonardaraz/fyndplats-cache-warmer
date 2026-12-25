@@ -1,0 +1,3 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+705ce103 87 måttbilden: skärmens höjd 87 cm
+7db563b8 24 måttbilden: översta hyllans djup 24 cm
