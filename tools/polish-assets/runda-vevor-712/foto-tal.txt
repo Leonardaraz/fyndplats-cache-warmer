@@ -1,0 +1,6 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+f04b5431 50 märkskylten, hertz
+f04b5431 60 märkskylten, hertz
+f04b5431 220 spänning på märkskylten, bild 1 och 5
+f04b5431 240 spänning på märkskylten, bild 1 och 5

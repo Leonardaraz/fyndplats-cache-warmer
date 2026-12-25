@@ -1,0 +1,349 @@
+{
+ "runda": "runda-vevor-712",
+ "produkter": [
+  {
+   "kort": "8f271958",
+   "pid": "8f271958-6d86-431c-99b0-ad2a2a0f3afd",
+   "namn": "Wi-Fi väderstation med 7,5 tums färgskärm och soldriven utomhusgivare",
+   "slug": "vaderstation-wifi-soldriven-givare",
+   "html": "<p>En soldriven Wi-Fi väderstation med 7,5 tums färgskärm och en utomhusgivare som mäter vind, regn, temperatur, luftfuktighet och ljus. Du följer vädret på skärmen inomhus och i mobilen.</p>\n\n<h2>Vädret på en stor skärm</h2>\n<p>Skärmen visar mätvärden och prognos, och dessutom vindkylning, daggpunkt, lufttryck, kalender och månfas. Ljusstyrkan går att ställa i fyra steg och larmet har snooze.</p>\n\n<h2>Följ med från mobilen</h2>\n<p>Stationen skickar data via Wi-Fi i realtid till mobil, surfplatta eller dator och kan kopplas till Weather Underground och WeatherCloud. Klockan ställs automatiskt via internet.</p>\n\n<h2>Givare på solenergi</h2>\n<p>Utomhusgivaren har en solpanel på 100 x 70 mm och uppladdningsbart Ni-MH-batteri. Räckvidden till skärmen är upp till 150 meter.</p>\n\n<h2>Montering ute</h2>\n<p>Givaren fästs på en aluminiumstång som står emot korrosion, på taket, på en sida eller på ett räcke. Givaren är klassad IPX6.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Givare för vind, regn, temperatur och fukt</p></li>\n<li><p>Färgskärm på 7,5 tum</p></li>\n<li><p>Data i mobilen via Wi-Fi</p></li>\n<li><p>Solpanel och uppladdningsbart batteri</p></li>\n<li><p>Räckvidd upp till 150 meter</p></li>\n<li><p>Larm med snooze och väderklocka</p></li>\n<li><p>Givaren har kapslingsklass IPX6</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Skärm:</span> 7,5 tum, 191,6 x 127 x 28,8 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Givarens mått:</span> 408 x 396 x 367 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Solpanel:</span> 100 x 70 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Räckvidd:</span> 150 meter</p></li>\n<li><p><span style=\"font-weight: 700\">Wi-Fi:</span> 2,4 GHz</p></li>\n<li><p><span style=\"font-weight: 700\">Kapslingsklass:</span> IPX6</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> ABS och PC</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 1,35 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av givaren och solpanelen då och då så att panelen får ljus. Placera givaren fritt, bort från TV-apparater, master och högspänningsledningar som kan störa signalen.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka batterier tar skärmen?</span></p>\n<p>Tre AAA-batterier, som du köper separat.</p>\n<p><span style=\"font-weight: 700\">Vad krävs för Wi-Fi?</span></p>\n<p>Anslut adaptern till skärmen för att koppla upp stationen och synka datum. Nätverket ska vara på 2,4 GHz.</p>\n<p><span style=\"font-weight: 700\">Kan jag se vädret i mobilen?</span></p>\n<p>Ja, stationen skickar data via Wi-Fi till mobil, surfplatta eller dator.</p>\n<p><span style=\"font-weight: 700\">Var ska givaren sitta?</span></p>\n<p>Fritt och högt, på ett tak, en sida eller ett räcke, bort från störande elektronik.</p>\n<p><span style=\"font-weight: 700\">Hur långt räcker signalen?</span></p>\n<p>Upp till 150 meter.</p>",
+   "seoTitel": "Wi-Fi väderstation med solpanel | Fyndplats",
+   "seoBesk": "Väderstation med 7,5 tums färgskärm, Wi-Fi och soldriven givare för vind, regn, temperatur och luftfuktighet. Räckvidd upp till 150 meter.",
+   "media": [
+    {
+     "id": "b379ce_a1bc3e63ba124af1a43f81078b498031~mv2.jpg",
+     "altText": "Väderstationens givare med solpanel bredvid den svarta färgskärmen"
+    },
+    {
+     "id": "b379ce_311003b201724bf3aa1acb15c442b61d~mv2.jpg",
+     "altText": "Färgskärmen på ett träbord i ett rum med utsikt mot skog"
+    },
+    {
+     "id": "b379ce_b167dfe985784ac0b277a42b205a6b01~mv2.jpg",
+     "altText": "Skärm, givare och en mobil som visar väderdata"
+    },
+    {
+     "id": "b379ce_0444a7e301304b50b644443b5455901a~mv2.jpg",
+     "altText": "Givaren och skärmen snett framifrån"
+    },
+    {
+     "id": "b379ce_3b5c29134bad4b53950995778bf76454~mv2.jpg",
+     "altText": "Utomhusgivaren uppifrån med solpanel, vindmätare och vindflöjel"
+    },
+    {
+     "id": "b379ce_bb5c63a2b8c0453d90b8974e5d52410d~mv2.jpg",
+     "altText": "Utomhusgivaren från sidan på sitt stångfäste"
+    }
+   ],
+   "kat": [
+    "Hem & Inredning",
+    "Hemelektronik & tillbehör"
+   ],
+   "sku": "FP-vaderstation-wifi",
+   "variantId": "12a7088d-b264-4e39-84dc-265eb85bae8d",
+   "textHash": "54de9a4bfb73b4b5",
+   "textTecken": 2865
+  },
+  {
+   "kort": "c4b130cc",
+   "pid": "c4b130cc-189f-4b90-8a0a-8b791184e239",
+   "namn": "Djupbrunnspump 750 W, rostfritt stål, 105 l/min, lyfthöjd 62 m",
+   "slug": "djupbrunnspump-rostfri-750-w",
+   "html": "<p>En dränkbar djupbrunnspump i rostfritt stål på 750 W som lyfter vatten upp till 62 meter och pumpar upp till 105 liter i minuten. 20 meter elkabel med jordad stickkontakt följer med.</p>\n\n<h2>Kraft för djupa brunnar</h2>\n<p>Pumpen har elva pumphjul i termoplast och en motor i koppar som går med 2850 varv i minuten. Den passar till brunn, bevattning på gården, hushållsvatten och vatten till djur.</p>\n\n<h2>Rostfritt och tätt</h2>\n<p>Höljet och utloppet är i rostfritt stål och pumpen är klassad IP68. Ett filternät i rostfritt stål håller skräp borta och motorn har överhettningsskydd.</p>\n\n<h2>Färdig att koppla in</h2>\n<p>Kontrollboxen och en backventil är inbyggda och en skarvsats för kabeln följer med. En extra backventil ovanför pumpen rekommenderas.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Djupbrunnspump på 750 W, 230 V</p></li>\n<li><p>Lyfter upp till 62 meter</p></li>\n<li><p>Flöde upp till 105 liter i minuten</p></li>\n<li><p>Rostfritt stål och IP68</p></li>\n<li><p>Inbyggd kontrollbox och backventil</p></li>\n<li><p>Elkabel på 20 meter</p></li>\n<li><p>För brunnsrör på 8,9 cm eller mer</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 750 W</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 230 V, 50 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Maxflöde:</span> 105 l/min</p></li>\n<li><p><span style=\"font-weight: 700\">Max lyfthöjd:</span> 62 m</p></li>\n<li><p><span style=\"font-weight: 700\">Diameter:</span> 8,9 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Utlopp:</span> 3,2 cm NPT</p></li>\n<li><p><span style=\"font-weight: 700\">Elkabel:</span> 20 m</p></li>\n<li><p><span style=\"font-weight: 700\">Kapslingsklass:</span> IP68</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Kör pumpen bara när den är nedsänkt i vatten. I en nyborrad brunn med mycket sand kan du lägga gasväv framför insuget.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Krävs en separat kontrollbox?</span></p>\n<p>Kontrollboxen är redan inbyggd i pumpen.</p>\n<p><span style=\"font-weight: 700\">Har pumpen en backventil?</span></p>\n<p>Ja, en inbyggd. En extra ventil ovanpå pumpen rekommenderas.</p>\n<p><span style=\"font-weight: 700\">Vilken brunn passar pumpen?</span></p>\n<p>Brunnsrör på 8,9 cm eller mer, till exempel en brunn på 3,5 tum.</p>\n<p><span style=\"font-weight: 700\">Följer kabelskarv med?</span></p>\n<p>Ja, en skarvsats för elkabeln följer med.</p>\n<p><span style=\"font-weight: 700\">Hur högt lyfter den?</span></p>\n<p>Upp till 62 meter.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Kör pumpen bara när den är nedsänkt i vatten.</li>\n</ul>",
+   "seoTitel": "Djupbrunnspump 750 W i rostfritt stål | Fyndplats",
+   "seoBesk": "Dränkbar djupbrunnspump 750 W och 230 V med 105 liter i minuten, 62 meters lyfthöjd, 20 meter kabel, inbyggd kontrollbox och IP68.",
+   "media": [
+    {
+     "id": "b379ce_df6b34b4615d41a792c915c1b22843de~mv2.jpg",
+     "altText": "Djupbrunnspump i rostfritt stål med hoprullad svart elkabel"
+    },
+    {
+     "id": "b379ce_42d438faec3c4e3f82b5f0f2bebc6e5c~mv2.jpg",
+     "altText": "Pumpen framför ett fält med bevattning"
+    },
+    {
+     "id": "b379ce_df9112f8dbbd493ead5d1a90c5f26da2~mv2.jpg",
+     "altText": "Pumpen med kabel, rep och en skiss av en brunn"
+    },
+    {
+     "id": "b379ce_d61c702465074bdc99490693fc1acf20~mv2.jpg",
+     "altText": "Pumpen stående bredvid kabelrullen"
+    },
+    {
+     "id": "b379ce_9e19075ec74c48de9b9ef4e31232f6ce~mv2.jpg",
+     "altText": "Pumpen snett underifrån med kabel och jordad stickkontakt"
+    },
+    {
+     "id": "b379ce_579261990528462a8c08fea528b3dce3~mv2.jpg",
+     "altText": "Pumpen liggande bredvid den hoprullade kabeln"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Pumpar"
+   ],
+   "sku": "FP-djupbrunnspump-rostfri",
+   "variantId": "30f71d64-0b1b-4e52-9bd7-f9d039cd6a6b",
+   "textHash": "7d2325eed0ce5762",
+   "textTecken": 2586
+  },
+  {
+   "kort": "80a12644",
+   "pid": "80a12644-d280-4ec3-9903-eb47fafb5e09",
+   "namn": "Kabelramper 2 st, 100 cm, bär 900 kg per axel, svart gummi",
+   "slug": "kabelramp-svart-gummi-tvapack",
+   "html": "<p>Två kabelramper i svart termoplastgummi, 100 cm långa vardera, som skyddar sladdar och slangar där folk och vagnar går över. Rampen bär upp till 900 kg per axel.</p>\n\n<h2>Skydd för kablar och fötter</h2>\n<p>Varje ramp har en kanal på 4 x 1,3 cm för elkablar, strömsladdar och slangar. Det minskar snubbelrisken och skyddar kablarna mot hjul.</p>\n\n<h2>Bygg så långt du vill</h2>\n<p>Ramperna hakar i varandra, så du kan sätta ihop flera till den längd som krävs. Materialet är luktfritt, elastiskt och ligger halkfritt mot golvet.</p>\n\n<h2>Inne och ute</h2>\n<p>Ramperna passar hemma, på kontoret, i lagret, i skolan eller på evenemang, och tål kyla ner till minus 40 grader.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Två kabelramper på 100 cm</p></li>\n<li><p>Bär upp till 900 kg per axel</p></li>\n<li><p>Kanal på 4 x 1,3 cm</p></li>\n<li><p>Halkfritt termoplastgummi</p></li>\n<li><p>Går att koppla ihop</p></li>\n<li><p>Höjd 2 cm, lätta att köra över</p></li>\n<li><p>Tål minus 40 grader</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Antal:</span> 2 st</p></li>\n<li><p><span style=\"font-weight: 700\">Mått per ramp:</span> 100 x 13 x 2 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Kanal:</span> 4 x 1,3 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Maxbelastning:</span> 900 kg per axel</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Termoplastiskt gummi (TPR)</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Svart</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 2,7 kg totalt</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Sopa eller torka av ramperna efter användning och förvara dem plant. Kontrollera att kanalen är fri från grus före nästa uppläggning.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Går ramperna att koppla ihop?</span></p>\n<p>Ja, de hakar i varandra så att du kan bygga längre sträckor.</p>\n<p><span style=\"font-weight: 700\">Kan man köra över dem?</span></p>\n<p>Ja, med handkärror, vagnar och lättare hjultrafik.</p>\n<p><span style=\"font-weight: 700\">Ligger de stilla på golvet?</span></p>\n<p>Ja, gummit ger bra friktion mot golvet.</p>\n<p><span style=\"font-weight: 700\">Var passar de bäst?</span></p>\n<p>Där många går förbi, som i lager, kontor, skolor och vid evenemang.</p>\n<p><span style=\"font-weight: 700\">Hur mycket bär de?</span></p>\n<p>Upp till 900 kg per axel.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Maxbelastning: 900 kg per axel.</li>\n</ul>",
+   "seoTitel": "Kabelramper i gummi för golv och gång | Fyndplats",
+   "seoBesk": "Två kabelramper på 100 cm i halkfritt termoplastgummi med kanal på 4 x 1,3 cm. Bär 900 kg per axel och går att koppla ihop.",
+   "media": [
+    {
+     "id": "b379ce_7dd9dc6e491c4f85909b4c6359545a65~mv2.jpg",
+     "altText": "Svart kabelramp sedd uppifrån"
+    },
+    {
+     "id": "b379ce_60df72fea02342219565f7e5981a8200~mv2.jpg",
+     "altText": "Vagnshjul som rullar över kabelrampen"
+    },
+    {
+     "id": "b379ce_af1a105f2e8e4e80b8528311d43d57fc~mv2.jpg",
+     "altText": "Två svarta kabelramper bredvid varandra"
+    },
+    {
+     "id": "b379ce_a20a90ab00b94dd4b0ad4393002851ac~mv2.jpg",
+     "altText": "En kabelramp snett uppifrån"
+    },
+    {
+     "id": "b379ce_548592cb5f3d4db399de0538686916e2~mv2.jpg",
+     "altText": "Kabelrampen på längden med mönstrad ovansida"
+    },
+    {
+     "id": "b379ce_7eff8fe646d24752aed5e43164697326~mv2.jpg",
+     "altText": "Kabelrampen snett med änden närmast"
+    }
+   ],
+   "kat": [
+    "Företag & Proffs",
+    "Butik, evenemang & trafik"
+   ],
+   "sku": "FP-kabelramp-tvapack",
+   "variantId": "2255b202-0ad3-4ded-a574-f7e802f3d6d7",
+   "textHash": "a419af02bc2c7038",
+   "textTecken": 2439
+  },
+  {
+   "kort": "1e441137",
+   "pid": "1e441137-b881-44b8-90a7-245651041e4c",
+   "namn": "Bränsledunk i stål 20 liter med hällpip, svart",
+   "slug": "bransledunk-stal-med-pip-svart",
+   "html": "<p>En svart bensindunk i kallvalsat stål för 20 liter, med flexibel hällpip och bärhandtag. Fyll på bilen, motorcykeln, fyrhjulingen eller gräsklipparen i ett jämnt flöde.</p>\n\n<h2>Robust stål</h2>\n<p>Väggarna är 0,8 mm kallvalsat stål som tål fall, stötar och sol. En tätningsring håller locket tätt även på guppiga vägar.</p>\n\n<h2>Häll jämnt</h2>\n<p>Pipen i PP har en 20 mm slang och ger upp till 6 liter i minuten, så att bränslet rinner lugnt ner i tanken.</p>\n\n<h2>Får plats i bagaget</h2>\n<p>Dunken mäter 360 x 180 x 510 mm och ryms i bagageutrymmet vid bilresan, campingturen eller jobbet ute.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Bränsledunk för 20 liter</p></li>\n<li><p>Kallvalsat stål, 0,8 mm</p></li>\n<li><p>Flexibel hällpip i PP</p></li>\n<li><p>Tätningsring mot läckage</p></li>\n<li><p>Flöde upp till 6 liter i minuten</p></li>\n<li><p>Kraftigt bärhandtag</p></li>\n<li><p>Väger 3,6 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Volym:</span> 20 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 360 x 180 x 510 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Kallvalsat stål DC04 och PP</p></li>\n<li><p><span style=\"font-weight: 700\">Flöde:</span> Upp till 6 l/min</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Svart</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 3,6 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Skruva fast locket ordentligt efter varje påfyllning och torka av eventuella stänk. Förvara dunken stående på en sval och luftig plats.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Följer en pip med?</span></p>\n<p>Ja, en hällpip i PP för påfyllningen.</p>\n<p><span style=\"font-weight: 700\">Vilket material är dunken gjord av?</span></p>\n<p>Kallvalsat stål i väggarna och PP i pipen.</p>\n<p><span style=\"font-weight: 700\">Vad kan den användas till?</span></p>\n<p>Bränsle till bil, motorcykel, fyrhjuling, traktor, gräsklippare och båt.</p>\n<p><span style=\"font-weight: 700\">Håller locket tätt under resan?</span></p>\n<p>Ja, locket har en tätningsring mot läckage.</p>\n<p><span style=\"font-weight: 700\">Hur mycket rymmer den?</span></p>\n<p>20 liter.</p>",
+   "seoTitel": "Bränsledunk i stål 20 liter med pip | Fyndplats",
+   "seoBesk": "Svart bränsledunk i kallvalsat stål för 20 liter, med hällpip, tätningsring och bärhandtag. Till bil, motorcykel, ATV och gräsklippare.",
+   "media": [
+    {
+     "id": "b379ce_e6168dde1de74ed88ebae1321441f79f~mv2.jpg",
+     "altText": "Svart bensindunk i stål med hällpip och bärhandtag"
+    },
+    {
+     "id": "b379ce_1a56da96aae74407b1323ddc7ec14d47~mv2.jpg",
+     "altText": "Person som häller bränsle från dunken i en traktor"
+    },
+    {
+     "id": "b379ce_ad1f2bca78a942048e1676a2369e2eed~mv2.jpg",
+     "altText": "Bensindunken snett framifrån med pipen uppåt"
+    },
+    {
+     "id": "b379ce_b4190145b5054c059f8317f73714c9e6~mv2.jpg",
+     "altText": "Dunken med hällpipen riktad åt höger"
+    },
+    {
+     "id": "b379ce_ff3acdc25a6443a0b626216a69fa6560~mv2.jpg",
+     "altText": "Dunken från sidan med hällpip"
+    },
+    {
+     "id": "b379ce_2f98e0545b184a8b89c3577a05814638~mv2.jpg",
+     "altText": "Bensindunken med skruvlock sedd framifrån"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Biltillbehör"
+   ],
+   "sku": "FP-bransledunk-stal",
+   "variantId": "0c7b9c79-904d-4d83-826a-4956cc11ca2b",
+   "textHash": "d73db1062cd5f958",
+   "textTecken": 2169
+  },
+  {
+   "kort": "9c04d232",
+   "pid": "9c04d232-6eb4-438f-a45e-ad4f10965311",
+   "namn": "Toppbox till motorcykel i aluminium, 45 liter, med lås och ryggdyna",
+   "slug": "toppbox-motorcykel-aluminium-svart",
+   "html": "<p>En svart toppbox i aluminiumlegering för motorcykeln, 45 liter, med lås, ryggdyna och uttagbar klädsel i konstläder. Plats för hjälm, handskar och regnjacka.</p>\n\n<h2>Stadigt aluminium</h2>\n<p>Skalet är 1,2 mm aluminiumlegering med förstärkta hörn. Lådan är tät mot regn och damm.</p>\n\n<h2>Mjuk insida</h2>\n<p>Klädseln inuti skyddar det du packar och går att ta ut för rengöring. Två innerfickor håller ordning på småsakerna.</p>\n\n<h2>Montering i färdiga hål</h2>\n<p>Basen har 25 monteringshål. Rikta in den mot räcket bak på motorcykeln och skruva fast, så sitter boxen.</p>\n\n<h2>Lås, dyna och reflexer</h2>\n<p>Låset i rostfritt stål skyddar mot stöld, ryggdynan ger stöd åt passageraren och två sorters reflexer följer med.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Toppbox på 45 liter</p></li>\n<li><p>Aluminiumlegering, 1,2 mm</p></li>\n<li><p>Lås i rostfritt stål</p></li>\n<li><p>Ryggdyna för passageraren</p></li>\n<li><p>25 monteringshål i basen</p></li>\n<li><p>Uttagbar klädsel och två fickor</p></li>\n<li><p>Reflexer medföljer</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Volym:</span> 45 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 435 x 378 x 348 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Aluminiumlegering</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Svart</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 6,5 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Medföljer:</span> Box, ryggdyna, monteringsplatta, lås och reflexer</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av utsidan med en fuktig trasa. Ta ut klädseln och rengör den när insidan ska fräschas upp, och kontrollera skruvarna efter de första turerna.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Krävs borrning vid monteringen?</span></p>\n<p>Basen har monteringshål som riktas in mot räcket bak på motorcykeln.</p>\n<p><span style=\"font-weight: 700\">Får en hjälm plats?</span></p>\n<p>Ja, boxen är gjord för att rymma en stor hjälm.</p>\n<p><span style=\"font-weight: 700\">Går klädseln att ta ur?</span></p>\n<p>Ja, den går att ta ut och rengöra.</p>\n<p><span style=\"font-weight: 700\">Är boxen vattentät?</span></p>\n<p>Ja, den är förseglad mot regn och damm.</p>\n<p><span style=\"font-weight: 700\">Hur stor är volymen?</span></p>\n<p>45 liter.</p>",
+   "seoTitel": "Toppbox 45 liter i aluminium | Fyndplats",
+   "seoBesk": "Svart toppbox i aluminiumlegering till motorcykeln, 45 liter, med lås, ryggdyna, uttagbar klädsel och reflexer. Vattentät och stöttålig.",
+   "media": [
+    {
+     "id": "b379ce_9976aa1ab9fd43e6a202a3e49a937992~mv2.jpg",
+     "altText": "Svart toppbox i aluminium med lås sedd snett framifrån"
+    },
+    {
+     "id": "b379ce_d0f15c6c332e498baeddc32b14774ab4~mv2.jpg",
+     "altText": "Toppboxen monterad på en motorcykel och fylld med utrustning"
+    },
+    {
+     "id": "b379ce_402d40c359bf41dc87709c67d3379451~mv2.jpg",
+     "altText": "Öppen toppbox med ryggdyna, monteringsplatta, nycklar och reflexer"
+    },
+    {
+     "id": "b379ce_6b3f92e8ca5a4c46894c934aa3045db0~mv2.jpg",
+     "altText": "Toppboxen framifrån med spännlås"
+    },
+    {
+     "id": "b379ce_33678c201f5f455f80ce851d16784cbd~mv2.jpg",
+     "altText": "Toppboxen snett med monteringsplatta på sidan"
+    },
+    {
+     "id": "b379ce_eab5735a45dd45788777f619a1109ed4~mv2.jpg",
+     "altText": "Toppboxen sedd från kortsidan"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Takräcken & lastbärare"
+   ],
+   "sku": "FP-toppbox-aluminium",
+   "variantId": "65d925b0-7e73-45a9-a906-ddf19dcfefad",
+   "textHash": "0914769ce71da377",
+   "textTecken": 2315
+  },
+  {
+   "kort": "60d9c5fe",
+   "pid": "60d9c5fe-4f2d-4457-9d91-30939518fdfd",
+   "namn": "Induktionsvärmare 1100 W för rostiga bultar, med spolar och väska",
+   "slug": "induktionsvarmare-bultar-med-vaska",
+   "html": "<p>En handhållen induktionsvärmare på 1100 W som värmer fastrostade bultar och muttrar med ett magnetfält i stället för en låga. Spolar och metallväska följer med.</p>\n\n<h2>Värme rakt på bulten</h2>\n<p>Magnetfältet värmer metallen så att den utvidgas och bulten lossnar. Det passar bultar, muttrar, lager, kugghjul och andra mindre metalldelar.</p>\n\n<h2>Flamfri och med fläktkylning</h2>\n<p>Värmaren går enbart på el. Kylfläkt och överhettningsskydd skyddar verktyget och lysdioden visar att det går.</p>\n\n<h2>Spolar för olika mått</h2>\n<p>Muttrar från 5 till 40 mm värms med de medföljande spolarna. Den böjbara koppartråden på 750 mm går att forma där det är trångt.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Induktionsvärmare för fastrostade bultar</p></li>\n<li><p>Muttrar från 5 till 40 mm</p></li>\n<li><p>Flamfri uppvärmning</p></li>\n<li><p>Flera spolar och metallväska</p></li>\n<li><p>Lysdiod och kylfläkt</p></li>\n<li><p>Halkfritt handtag</p></li>\n<li><p>Överhettningsskydd</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Ingångsspänning:</span> 230 V AC, 50/60 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 1100 W</p></li>\n<li><p><span style=\"font-weight: 700\">Mutterstorlek:</span> 5 till 40 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Fri koppartråd:</span> 750 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 435 x 100 x 240 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 2,59 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Medföljer:</span> Värmare, spolar och metallväska</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Låt spolen och verktyget svalna innan du lägger dem i väskan. Håll luftintaget i handtaget fritt från smuts.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Krävs gas eller vatten?</span></p>\n<p>Värmaren går enbart på el.</p>\n<p><span style=\"font-weight: 700\">Vilka storlekar kan jag värma?</span></p>\n<p>Muttrar från 5 till 40 mm.</p>\n<p><span style=\"font-weight: 700\">Vad har jag den till?</span></p>\n<p>Rostiga bultar på bilen, lager, kugghjul och annat underhåll i verkstaden.</p>\n<p><span style=\"font-weight: 700\">Följer det med en väska?</span></p>\n<p>Ja, en metallväska för förvaring och transport.</p>\n<p><span style=\"font-weight: 700\">Vilken spänning går den på?</span></p>\n<p>230 V, med en jordad stickkontakt.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Spolen blir mycket het, håll händerna borta från den.</li>\n</ul>",
+   "seoTitel": "Induktionsvärmare för rostiga bultar | Fyndplats",
+   "seoBesk": "Handhållen induktionsvärmare 1100 W och 230 V som värmer bultar och muttrar 5 till 40 mm helt flamfritt. Spolar och metallväska följer med.",
+   "media": [
+    {
+     "id": "b379ce_2954bcf6b1154b03a8ff45c953d6f96e~mv2.jpg",
+     "altText": "Induktionsvärmaren och spolarna i en blå metallväska"
+    },
+    {
+     "id": "b379ce_4eb7560a513545aaa177664129d971fd~mv2.jpg",
+     "altText": "Spole som värmer en rostig bult"
+    },
+    {
+     "id": "b379ce_f2f267cc03684320a37fb1d2b4466ddf~mv2.jpg",
+     "altText": "Induktionsvärmaren med kabel, spolar och väska"
+    },
+    {
+     "id": "b379ce_bd6d9c1a57cb4c0cbbfa87f7611df9cf~mv2.jpg",
+     "altText": "Värmaren med jordad stickkontakt"
+    },
+    {
+     "id": "b379ce_a909e17d698443e59da8c3a563ee3478~mv2.jpg",
+     "altText": "Hand som håller induktionsvärmaren med en spole"
+    },
+    {
+     "id": "b379ce_002f6c37c6be4ecd889ae61c9bbd992a~mv2.jpg",
+     "altText": "Närbild på värmarens handtag med luftintag"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Elverktyg"
+   ],
+   "sku": "FP-induktionsvarmare-bultar",
+   "variantId": "54a515c5-43e7-4f14-a3da-1fb4a563c8c4",
+   "textHash": "9066ec9231268cb7",
+   "textTecken": 2430
+  },
+  {
+   "kort": "4b02870b",
+   "pid": "4b02870b-2718-4f53-bfc4-90f4fabb7f5c",
+   "namn": "Teleskopstav för högtryckstvätt 6,4 meter med borste och sele",
+   "slug": "teleskopstav-hogtryckstvatt-med-sele",
+   "html": "<p>En teleskopstav på 6,4 meter för högtryckstvätten med borste, förlängningsrör, sju munstycken och stödsele. Tvätta hängrännor, väggar och höga fönster stående på marken.</p>\n\n<h2>Nå högt från marken</h2>\n<p>Fyra metallås ställer längden efter jobbet, från ungefär 1,5 till 7,2 meter med förlängningsrören. Staven i aluminium är lätt och har ett vadderat handtag.</p>\n\n<h2>Tillbehör för hela huset</h2>\n<p>Du får ett borsthuvud, tre förlängningsrör för vinklar och hängrännor, sju sprutmunstycken med skumdysa och en svängbar koppling.</p>\n\n<h2>Sele som avlastar</h2>\n<p>Den breda stödselen med bröstrem fördelar vikten över axlarna och har metallspännen. Förvaringspåse följer med.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Teleskopstav på 6,4 meter</p></li>\n<li><p>Borsthuvud och sju munstycken</p></li>\n<li><p>För högtryckstvätt upp till 4000 psi</p></li>\n<li><p>Stödsele med bröstrem</p></li>\n<li><p>Snabbkoppling på 3/8 tum</p></li>\n<li><p>Förlängningsrör för hängrännor</p></li>\n<li><p>Väger 6,64 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Längd:</span> 6358 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Hopskjuten:</span> 175 x 45 x 1393 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Maxtryck:</span> 4000 psi (275 bar)</p></li>\n<li><p><span style=\"font-weight: 700\">Koppling:</span> 3/8 tum, 2 adaptrar</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 6,64 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Medföljer:</span> Stav, borste, förlängningsrör, munstycken, svängkoppling och sele</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Släpp trycket och koppla loss staven efter användning. Spola rent borsten, låt delarna torka och förvara dem i påsen.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Passar den min högtryckstvätt?</span></p>\n<p>Den passar de flesta högtryckstvättar upp till 4000 psi med kopplingen på 3/8 tum och de två adaptrarna.</p>\n<p><span style=\"font-weight: 700\">Vilka munstycken får jag?</span></p>\n<p>Sju sprutmunstycken med olika vinklar, ett av dem för skum.</p>\n<p><span style=\"font-weight: 700\">Hur bär jag staven?</span></p>\n<p>Med den medföljande stödselen som har bröstrem.</p>\n<p><span style=\"font-weight: 700\">Kan jag rengöra hängrännor?</span></p>\n<p>Ja, ett av förlängningsrören är gjort för hängrännor.</p>\n<p><span style=\"font-weight: 700\">Hur lång är staven?</span></p>\n<p>6,4 meter.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Anslut staven till en högtryckstvätt på högst 4000 psi (275 bar).</li>\n</ul>",
+   "seoTitel": "Teleskopstav till högtryckstvätt 6,4 m | Fyndplats",
+   "seoBesk": "Teleskopstav på 6,4 meter för högtryckstvätt upp till 275 bar, med borsthuvud, sju munstycken, förlängningsrör och stödsele.",
+   "media": [
+    {
+     "id": "b379ce_622cd5a0f6634cacb65d3265ca8ef06e~mv2.jpg",
+     "altText": "Teleskopstav för högtryckstvätt med slang och handtag"
+    },
+    {
+     "id": "b379ce_62be0673dd2642b19d8ed8f99706e1fd~mv2.jpg",
+     "altText": "Person som sprutar vatten med staven i en trädgård"
+    },
+    {
+     "id": "b379ce_a5802e48e72b402091f28ccbfd875456~mv2.jpg",
+     "altText": "Staven med borste, munstycken, stödsele och förlängningsrör"
+    },
+    {
+     "id": "b379ce_6eec2738830f42829e1a4a4e54cfae00~mv2.jpg",
+     "altText": "Teleskopstaven snett med slang och sprutpistol"
+    },
+    {
+     "id": "b379ce_2db8145eef6c43f9bcbb040041481927~mv2.jpg",
+     "altText": "Staven hopskjuten med slang"
+    },
+    {
+     "id": "b379ce_d4199e5866954ff29e5738cbfa922911~mv2.jpg",
+     "altText": "Staven lutad med handtaget längst ner"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Högtryckstvättar & rengöring"
+   ],
+   "sku": "FP-teleskopstav-hogtryck",
+   "variantId": "f9a68cd0-4fcb-4e7c-ba0b-80c11e898798",
+   "textHash": "95beb243d7b94ebd",
+   "textTecken": 2498
+  },
+  {
+   "kort": "f04b5431",
+   "pid": "f04b5431-7ea6-4df8-8666-c4e17ec135e9",
+   "namn": "Elektrisk kebabkniv 80 W med två blad på 100 mm",
+   "slug": "kebabkniv-elektrisk-tva-blad",
+   "html": "<p>En elektrisk kebabkniv på 80 W för gyros, shawarma och döner, med två rostfria blad på 100 mm och skivtjocklek som går att ställa från 0 till 8 mm.</p>\n\n<h2>Skär tunna, jämna skivor</h2>\n<p>Vrid på ratten och välj tjocklek efter köttet. Det vågiga bladskyddet i rostfritt stål gör att kniven glider lättare längs grillspettet.</p>\n\n<h2>Två blad till olika kött</h2>\n<p>Ett slätt och ett tandat blad följer med, tillsammans med insexnyckel och slipsten. Bladen lossas och byts med nyckeln.</p>\n\n<h2>Lätt att hålla i</h2>\n<p>Kniven väger 1,5 kg och har ett halkfritt handtag format för handen. Den går på nätsladd, så att du kan arbeta länge i sträck.</p>\n\n<h2>Enkel att göra ren</h2>\n<p>Delarna som rör maten är av livsmedelsklassat stål 5Cr15MoV och går att ta loss för rengöring.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Elektrisk kebabkniv på 80 W</p></li>\n<li><p>Två blad, slätt och tandat</p></li>\n<li><p>Skivor från 0 till 8 mm</p></li>\n<li><p>Blad på 100 mm</p></li>\n<li><p>Slipsten och insexnyckel</p></li>\n<li><p>Halkfritt handtag</p></li>\n<li><p>Avtagbara delar av rostfritt stål</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 80 W</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 220 till 240 V, 50 till 60 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Bladdiameter:</span> 100 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Skivtjocklek:</span> 0 till 8 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Bladmaterial:</span> Rostfritt stål 5Cr15MoV</p></li>\n<li><p><span style=\"font-weight: 700\">Ljudnivå:</span> Under 80 dB</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 1,5 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Dra ur sladden före rengöring. Ta loss bladet och bladskyddet, diska dem och torka torrt. Torka av motorhuset med en fuktig trasa.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka blad följer med?</span></p>\n<p>Ett slätt och ett tandat blad på 100 mm.</p>\n<p><span style=\"font-weight: 700\">Hur byter jag blad?</span></p>\n<p>Med den medföljande insexnyckeln.</p>\n<p><span style=\"font-weight: 700\">Går tjockleken att ändra?</span></p>\n<p>Ja, med ratten högst upp på kniven.</p>\n<p><span style=\"font-weight: 700\">Kan bladen slipas?</span></p>\n<p>Ja, en slipsten följer med.</p>\n<p><span style=\"font-weight: 700\">Vilken spänning går den på?</span></p>\n<p>220 till 240 V.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Motorhuset får bara torkas av, det ska hållas borta från vatten och andra vätskor.</li>\n</ul>",
+   "seoTitel": "Elektrisk kebabkniv 80 W med två blad | Fyndplats",
+   "seoBesk": "Elektrisk kebabkniv för gyros och döner med slätt och tandat blad på 100 mm, skivtjocklek 0 till 8 mm och halkfritt handtag.",
+   "media": [
+    {
+     "id": "b379ce_63c22b34cba44af3a7170e6359080b11~mv2.jpg",
+     "altText": "Elektrisk kebabkniv med rostfritt bladskydd och svart handtag"
+    },
+    {
+     "id": "b379ce_748d7910c1d0459eba261c619fddf2c3~mv2.jpg",
+     "altText": "Kebabkniven på en skärbräda framför ett grillspett"
+    },
+    {
+     "id": "b379ce_dcd3a8961838497a862ae8f539f4429e~mv2.jpg",
+     "altText": "Kebabkniven med reservblad, rem, insexnyckel och slipsten"
+    },
+    {
+     "id": "b379ce_b77f942c695d4c639523e424bc401d18~mv2.jpg",
+     "altText": "Kebabkniven sedd från sidan med handtaget nedåt"
+    },
+    {
+     "id": "b379ce_83a66b57bd394ecc807dc80dec13e35d~mv2.jpg",
+     "altText": "Kebabkniven från sidan med märkskylt och sladd"
+    },
+    {
+     "id": "b379ce_c46b8c07a9744b6a9aa442a7b450dec7~mv2.jpg",
+     "altText": "Kebabkniven sedd bakifrån"
+    }
+   ],
+   "kat": [
+    "Företag & Proffs",
+    "Storkök & restaurang"
+   ],
+   "sku": "FP-kebabkniv-elektrisk",
+   "variantId": "56cf1882-8a3e-4b28-9080-cf359b52dfb3",
+   "textHash": "e44c7b58d069bfd2",
+   "textTecken": 2508
+  }
+ ]
+}
