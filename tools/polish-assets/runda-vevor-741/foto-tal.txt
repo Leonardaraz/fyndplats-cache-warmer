@@ -18,8 +18,6 @@ ad89ccc6 4 antal delar i källan
 1ee736fd 44 440 mm
 1ee736fd 25 DN-mått
 1ee736fd 20 DN-mått
-1ee736fd 75 temperaturgräns
-1ee736fd 15 temperaturgräns
 1ee736fd 0,7 duktjocklek
 6c8862f1 50 UPF 50+ ur källan
 6c8862f1 200 2000 mm
