@@ -1,0 +1,7 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+4f4b49ef 126 1260 mm i specen
+c5ccb3c7 213 7 fot omräknat
+a73a03f3 5 2 tum omräknat
+fb1fd609 90 900 mm i källan
+fb1fd609 60 600 mm i källan
