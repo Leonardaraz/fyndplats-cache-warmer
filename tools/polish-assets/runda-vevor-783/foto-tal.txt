@@ -1,0 +1,15 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+daaee419 2500 HD-modell ur namnet
+daaee419 3500 HD-modell ur namnet
+0095df9d 7,5 punkterna
+10bc837b 137 1370 mm
+10bc837b 46 460 mm
+10bc837b 14 14 kopparöljetter
+10bc837b 4 fyra band
+204c6829 4 4-pack
+204c6829 0,2 0,2 kg i specen
+3e0f75c0 3,66 3657,6 mm
+3e0f75c0 3660 3660 mm i specen
+3e0f75c0 4 4 sektioner
+3e0f75c0 5 5 fästen
