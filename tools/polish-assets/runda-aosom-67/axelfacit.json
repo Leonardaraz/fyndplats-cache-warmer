@@ -1,0 +1,64 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "1273c579": {
+  "tyska": "44L x 35B x 57,5H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 57.5,
+  "bredd": 44,
+  "djup": 35
+ },
+ "42864d81": {
+  "tyska": "52,4L x 41,3B x 39,9H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 39.9,
+  "bredd": 52.4,
+  "djup": 41.3
+ },
+ "77d1fde1": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Gesamtgröße (inklusive Dach): 66L x 37B x 34H cm | ✔ Hauptkasten Größe: 60L x 31,5B x 29H cm | ✔ Einzelner Legenest Größe: 30L x 31,5B x 29H cm. Innere Größe: 28L x 27,5B x 25,5H cm | ✔ Größe der Vordertür: 56B x 19H cm. Einzeln: 27,5B x 19H cm | ✔ Hintertür Größe: 56B x 17,5H cm. Einzeln: 27,5B x 17,5H cm"
+ },
+ "7d2855d5": {
+  "tyska": "60L x 40B x 28H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 28,
+  "bredd": 60,
+  "djup": 40
+ },
+ "d7c67c9d": {
+  "tyska": "68L x 45B x 56H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 56,
+  "bredd": 68,
+  "djup": 45
+ },
+ "dd13253e": {
+  "tyska": "41L x 38B x 103H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 103,
+  "bredd": 41,
+  "djup": 38
+ },
+ "e4272eb4": {
+  "tyska": "58L x 37B x 31H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 31,
+  "bredd": 58,
+  "djup": 37
+ },
+ "f1619993": {
+  "tyska": "82L x 150B x 110H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 110,
+  "bredd": 82,
+  "djup": 150
+ }
+}
