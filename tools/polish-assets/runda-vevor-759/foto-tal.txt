@@ -1,0 +1,6 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+87bae0b1 907 907,2 kg i källan
+770095eb 700 700 g i källan
+97a0d3de 16 0,63 tum omräknat
+97a0d3de 38 1,50 tum omräknat
