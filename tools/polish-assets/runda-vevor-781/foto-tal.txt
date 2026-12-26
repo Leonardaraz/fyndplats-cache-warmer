@@ -1,0 +1,6 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+17ee0e53 91 höjden står som 91 cm i namnet
+baffc977 91 36 tum enligt namnet, omräknat
+6ec969cc 91 36 tum enligt namnet, omräknat
+6ec969cc 1,2 4 fot omräknat
