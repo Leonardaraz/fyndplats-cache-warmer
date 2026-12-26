@@ -1,0 +1,8 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+b6895168 2 modellnamnet G2
+eca29ecf 91 den andra storleken 910 x 610 mm
+eca29ecf 61 den andra storleken 910 x 610 mm
+aa7af7c9 80 måttet 800 mm
+aa7af7c9 52 måttet 520 mm
+aa7af7c9 31 måttet 310 mm
