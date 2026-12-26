@@ -1,0 +1,54 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+4707506d 378 källans 378,5 l
+4707506d 473 källans 473 l
+4707506d 1200 källans 1200 l/h
+4707506d 4 källans fyra lager
+4707506d 40 källans 40 dB
+fab49c8a 225 källans 225 kg
+fab49c8a 16,7 valet 16,7 meter
+fab49c8a 20 valet 20 m
+fab49c8a 2 två trädskydd
+6ac56af0 1016 valet 1016 mm
+6ac56af0 1219 valet 1219,2 mm
+6ac56af0 1219,2 valet 1219,2 mm
+6ac56af0 1524 valet 1524 mm
+6ac56af0 34 källans 34 kg
+6ac56af0 24 källans 24 pinnar
+192e3e0b 2 valens beteckningar
+192e3e0b 4 valens beteckningar
+192e3e0b 6 valens beteckningar
+192e3e0b 8 valens beteckningar
+192e3e0b 12 valens beteckningar
+192e3e0b 14 valens beteckningar
+192e3e0b 19 valens beteckningar
+2a808d92 180 källans 180 kg
+2a808d92 600 källans 600D
+2a808d92 48 källans 480 mm
+2a808d92 54 källans 540 mm
+2a808d92 45 källans 450 mm
+2a808d92 100 källans 1000 mm
+2a808d92 70 källans 700 mm
+2a808d92 97,5 källans 975 mm
+2a808d92 102 källans 1020 mm
+2a808d92 28,5 källans 285 mm
+2a808d92 6 källans 6,0 kg
+ea8dc7f4 39 källans 39 tum
+ea8dc7f4 105 källans 105 cm
+ea8dc7f4 39,5 källans 395 mm
+ea8dc7f4 12 källans 120 mm
+ea8dc7f4 3,8 källans 3,8 kg
+e9127f0a 18 källans 18 mm
+e9127f0a 145 källans 145 kg
+e9127f0a 600 källans 600D
+e9127f0a 59 källans 590 mm
+e9127f0a 29 källans 290 mm
+e9127f0a 49 källans 490 mm
+e9127f0a 15,2 källans 152 mm
+e9127f0a 40,5 källans 405 mm
+e9127f0a 32 källans 320 mm
+e9127f0a 2,75 källans 2,75 kg
+bc11103a 8 källans 8 liter
+bc11103a 16 källans 16 liter
+bc11103a 2 två behållare
+bc11103a 5 källans 5 kg
