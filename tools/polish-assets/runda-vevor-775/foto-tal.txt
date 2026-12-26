@@ -1,0 +1,6 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+3a209242 5 DC 5V i specen
+10ea2a1a 20 minus 20 grader i punkterna
+36d1468b 85 85 % förmonterad
+5fb957d7 90 90-graders bezel
