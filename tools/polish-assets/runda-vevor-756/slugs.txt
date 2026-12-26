@@ -4,5 +4,5 @@ bbbf4187 ograsduk-1-2-x-30-m
 e7ef0435 hjulvagnar-bil-hydraulisk-4-st
 8c03629b containeraxlar-8-bultar-2-pack
 15a2b2f5 kylsystemtestare-47-delar
-87c4df9e hundlucka-skjutdorr-glas
-10fcc172 poolracke-rostfritt-blatt-grepp
+87c4df9e hundlucka-glasskjutdorr-240-cm
+10fcc172 poolracke-rostfritt-blatt-58-cm
