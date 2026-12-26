@@ -1,0 +1,19 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+daee717a 81 öppningens bredd
+daee717a 91 öppningens höjd
+daee717a 80,5 dubbeldörrens bredd
+daee717a 37,2 ett blads bredd
+daee717a 90 höjd 900 mm
+0aff6fe8 4 fyra koner
+0aff6fe8 2 två reflexband
+25c5d787 114 1143 mm
+25c5d787 2 två ormbunkar
+3f9244c7 2 personer
+3f9244c7 2,1 topphöjd
+b1ad9ee6 50 antal plattor
+b1ad9ee6 30 300 mm
+b1ad9ee6 4,5 femtio plattor à 0,3 x 0,3 m
+4404b85f 3 tre bågar
+9c5da41b 152 1524 mm
+9c5da41b 92 915 mm
