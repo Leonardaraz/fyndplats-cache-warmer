@@ -1,0 +1,341 @@
+{
+ "runda": "runda-vevor-720",
+ "produkter": [
+  {
+   "kort": "7eb5a43d",
+   "pid": "7eb5a43d-0dc0-4034-bd96-a2fd2f57fa52",
+   "namn": "Avloppskamera 30 m med 512 Hz-sökare och 9-tumsskärm",
+   "slug": "avloppskamera-med-sokare-skarm",
+   "html": "<p>Avloppskamera med 30 m kabel, 9-tumsskärm och sökare på 512 Hz, så att du ser felet i röret och kan peka ut var det sitter.</p>\n\n<h2>Hitta rätt ställe</h2>\n<p>Sändaren vid kameran och den medföljande mottagaren pekar ut var stoppet ligger. Kabeln har längdmarkeringar var 0,9 m.</p>\n\n<h2>Bilden håller sig upprätt</h2>\n<p>Kamerahuvudet rätar upp bilden själv. Tolv justerbara lysdioder lyser upp röret och bilden går att zooma 36 gånger.</p>\n\n<h2>Spara det du ser</h2>\n<p>Spela in video och ta bilder till det medföljande minneskortet på 32 GB, så har du underlag för reparationen.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>30 m halvstyv kabel</p></li>\n<li><p>Skärm på 9 tum i 1080P</p></li>\n<li><p>Sökare på 512 Hz med mottagare</p></li>\n<li><p>Självnivellerande kamerahuvud</p></li>\n<li><p>12 justerbara lysdioder</p></li>\n<li><p>Minneskort på 32 GB</p></li>\n<li><p>Väska i aluminium</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Kabel:</span> 30 m, 5 mm i diameter</p></li>\n<li><p><span style=\"font-weight: 700\">Kamerahuvud:</span> 23 mm, IP68</p></li>\n<li><p><span style=\"font-weight: 700\">Skärm:</span> 9 tum, 1080P</p></li>\n<li><p><span style=\"font-weight: 700\">Batteri:</span> 4500 mAh</p></li>\n<li><p><span style=\"font-weight: 700\">Raka rör:</span> 25 till 150 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Rör med rät vinkel:</span> 50 till 150 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 6,4 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av kabeln och kamerahuvudet efter varje inspektion, rulla upp kabeln på vindan och ladda batteriet före nästa jobb.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur vet man var felet sitter?</span></p>\n<p>Du spårar sändaren vid kameran med mottagaren och läser av kabelmarkeringarna.</p>\n<p><span style=\"font-weight: 700\">Hur länge räcker batteriet?</span></p>\n<p>Ungefär 6 till 8 timmars sammanhängande arbete.</p>\n<p><span style=\"font-weight: 700\">Tål kameran vatten?</span></p>\n<p>Ja, huvudet är klassat IP68 och klarar 10 m djup i en timme.</p>\n<p><span style=\"font-weight: 700\">Klarar den böjar?</span></p>\n<p>Ja, upp till två böjar i följd.</p>",
+   "seoTitel": "Avloppskamera 30 m med sökare och 9 tums skärm | Fyndplats",
+   "seoBesk": "Rörkamera med 30 m kabel, 9 tums skärm, sökare på 512 Hz, självnivellerande huvud och minneskort på 32 GB. För avlopp och dräneringsrör.",
+   "media": [
+    {
+     "id": "b379ce_c7f551354e8745b9afcb734e348c59ef~mv2.jpg",
+     "altText": "Öppen kameraväska med skärm, gul kabel och mottagare"
+    },
+    {
+     "id": "b379ce_fb8295973a374ecb98caff0022687844~mv2.jpg",
+     "altText": "Man på knä som matar kameran ner i en brunn"
+    },
+    {
+     "id": "b379ce_64f14d52e772479e81e58e87a1ea5d6e~mv2.jpg",
+     "altText": "Kamerasatsen med närbild på kabelns markeringar"
+    },
+    {
+     "id": "b379ce_567e92f02dd149c58c5cf95f1ef82ac1~mv2.jpg",
+     "altText": "Väskan med öppet lock sedd bakifrån"
+    },
+    {
+     "id": "b379ce_3efd56383ca74141a3175f4ae778f8f1~mv2.jpg",
+     "altText": "Stängd väska på kabelvindan med kamerahuvudet"
+    },
+    {
+     "id": "b379ce_995094d967c6485fa6e2716b1c4824e8~mv2.jpg",
+     "altText": "Öppen väska med kamerahuvudet framför vindan"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "VVS & vatten"
+   ],
+   "sku": "FP-avloppskamera-sokare",
+   "variantId": "6a8ae89c-770c-41e3-b888-34f972c48638",
+   "textHash": "c4009dddcade6081",
+   "textTecken": 2154
+  },
+  {
+   "kort": "8d1c148a",
+   "pid": "8d1c148a-e8c3-457a-8666-119988671f29",
+   "namn": "Avloppskamera 50 m med skärm och kabelvinda",
+   "slug": "avloppskamera-med-kabelvinda",
+   "html": "<p>Avloppskamera med 50 m kabel på en bärbar vinda för långa ledningar, med färgskärm på 4,3 tum och självnivellerande kamerahuvud.</p>\n\n<h2>Räcker långt in</h2>\n<p>Den halvstyva glasfiberkabeln tar sig genom böjar och långa rör, och markeringarna visar hur långt du har kommit.</p>\n\n<h2>Rättvänd bild</h2>\n<p>Kamerahuvudet håller bilden upprätt även när sonden vrider sig. Tolv lysdioder ställs i tre ljusstyrkor.</p>\n\n<h2>Lätt att ta med</h2>\n<p>Skärm, batteri och kabel sitter samlade på metallvindan, och video och bilder sparas på det medföljande kortet på 16 GB.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>50 m halvstyv kabel</p></li>\n<li><p>Färgskärm på 4,3 tum</p></li>\n<li><p>Självnivellerande kamerahuvud</p></li>\n<li><p>12 lysdioder i tre lägen</p></li>\n<li><p>Minneskort på 16 GB</p></li>\n<li><p>Batteri på 4500 mAh</p></li>\n<li><p>Kabelvinda i metall</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 345 x 290 x 128 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Kabel:</span> 50 m, 5 mm i diameter</p></li>\n<li><p><span style=\"font-weight: 700\">Kamerahuvud:</span> 23 mm, IP68, 120 graders synfält</p></li>\n<li><p><span style=\"font-weight: 700\">Skärm:</span> 4,3 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Batteri:</span> 4500 mAh</p></li>\n<li><p><span style=\"font-weight: 700\">Rördiameter:</span> 50 till 150 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 4,2 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av kabeln och kamerahuvudet efter användning, rulla in kabeln jämnt och ladda batteriet före nästa inspektion.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Var kan den användas?</span></p>\n<p>I avloppsrör, poolledningar och ventilationskanaler.</p>\n<p><span style=\"font-weight: 700\">Hur länge räcker batteriet?</span></p>\n<p>Ungefär 4 till 5 timmars sammanhängande användning.</p>\n<p><span style=\"font-weight: 700\">Går det att spara inspektionen?</span></p>\n<p>Ja, som video eller bilder på minneskortet.</p>\n<p><span style=\"font-weight: 700\">Vilka rör passar den?</span></p>\n<p>Rör med en diameter på 50 till 150 mm.</p>",
+   "seoTitel": "Avloppskamera 50 m på kabelvinda med skärm | Fyndplats",
+   "seoBesk": "Rörinspektionskamera med 50 m kabel, skärm på 4,3 tum, självnivellerande huvud med IP68, 12 lysdioder och minneskort på 16 GB.",
+   "media": [
+    {
+     "id": "b379ce_d615bbd8b8a041f293974c655d82c7bf~mv2.jpg",
+     "altText": "Kabelvinda med gul kabel, liten skärm och kamerahuvud"
+    },
+    {
+     "id": "b379ce_9e37effdbda54ae9a3639f53ddf1771d~mv2.jpg",
+     "altText": "Person som matar ner den gula kabeln i en brunn"
+    },
+    {
+     "id": "b379ce_f9ba1dcbc4174ce6b5d39dfbfa2ebffb~mv2.jpg",
+     "altText": "Vindan liggande med uppfälld skärm"
+    },
+    {
+     "id": "b379ce_71c88ce49551480bb6d71a36adece533~mv2.jpg",
+     "altText": "Stående vinda med skärm och kamerahuvud"
+    },
+    {
+     "id": "b379ce_4da0421ef014475d9fb96924121ba988~mv2.jpg",
+     "altText": "Vindan framifrån med en hand vid kamerahuvudet"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "VVS & vatten"
+   ],
+   "sku": "FP-avloppskamera-vinda",
+   "variantId": "53e52f10-7703-49ee-bf1f-ad4156a6fb6a",
+   "textHash": "7bbc9b7fc6d6e0e3",
+   "textTecken": 2108
+  },
+  {
+   "kort": "317c9975",
+   "pid": "317c9975-0c87-41d0-b9ae-ecd153a3c0b6",
+   "namn": "Djupbrunnspump 750 W, 66 m lyfthöjd, rostfri",
+   "slug": "djupbrunnspump-rostfri-inbyggd",
+   "html": "<p>Dränkbar djupbrunnspump i rostfritt stål på 750 W som lyfter vatten upp till 66 m till hushållet, trädgården eller djuren.</p>\n\n<h2>Vatten från djupet</h2>\n<p>Pumpen har 16 pumphjul och ger upp till 100 liter i minuten vid en lyfthöjd på upp till 66 m.</p>\n\n<h2>Allt inbyggt</h2>\n<p>Kontrollboxen sitter i pumpen och motorn i koppar stänger av sig själv vid överhettning eller om den kör fast.</p>\n\n<h2>Redo att sänka ner</h2>\n<p>Elkabeln är 20 m, och en inbyggd backventil hindrar vattnet från att rinna tillbaka. Filternätet i rostfritt stål tar grövre smuts.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>750 W, 230 V och 50 Hz</p></li>\n<li><p>Lyfter upp till 66 m</p></li>\n<li><p>Upp till 100 liter per minut</p></li>\n<li><p>20 m elkabel</p></li>\n<li><p>Inbyggd kontrollbox</p></li>\n<li><p>Överhettningsskydd</p></li>\n<li><p>Rostfritt stål med IP68</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 750 W, 230 V, 50 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Flöde:</span> Upp till 100 liter per minut</p></li>\n<li><p><span style=\"font-weight: 700\">Lyfthöjd:</span> Upp till 66 m</p></li>\n<li><p><span style=\"font-weight: 700\">Diameter:</span> 7,6 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Utlopp:</span> 3,2 cm NPT</p></li>\n<li><p><span style=\"font-weight: 700\">Kabel:</span> 20 m</p></li>\n<li><p><span style=\"font-weight: 700\">Vattentemperatur:</span> 0 till 40 grader</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Håll filternätet rent och lyft upp pumpen för kontroll om flödet minskar. Förvara den torr och frostfri när den tas upp för vintern.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Följer kontrollbox med?</span></p>\n<p>Ja, den är inbyggd i pumpen.</p>\n<p><span style=\"font-weight: 700\">Hur grov brunn krävs?</span></p>\n<p>Brunnsröret ska vara 7,6 cm eller grövre.</p>\n<p><span style=\"font-weight: 700\">Följer skarvsats för kabeln med?</span></p>\n<p>Ja, en sats för att skarva kabeln medföljer.</p>\n<p><span style=\"font-weight: 700\">Vad händer om den kör fast?</span></p>\n<p>Överhettningsskyddet stoppar motorn så att den skyddas.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Kör pumpen endast nedsänkt i vatten.</li>\n<li>Använd den i vatten på 0 till 40 grader.</li>\n</ul>",
+   "seoTitel": "Djupbrunnspump 750 W rostfri, 66 m lyfthöjd | Fyndplats",
+   "seoBesk": "Dränkbar pump i rostfritt stål, 750 W och 230 V, upp till 100 liter i minuten och 66 m lyfthöjd. Inbyggd kontrollbox och 20 m kabel.",
+   "media": [
+    {
+     "id": "b379ce_e1228612d06c4d8fadbb394258134e85~mv2.jpg",
+     "altText": "Smal rostfri pump med hoprullad svart elkabel"
+    },
+    {
+     "id": "b379ce_201432b668bf4a369f18ddcb6a561118~mv2.jpg",
+     "altText": "Pumpen framför ett blomfält med en vattenspridare"
+    },
+    {
+     "id": "b379ce_e84a872ab493405f8072d4c6f2c5bd87~mv2.jpg",
+     "altText": "Pumpen med en vit lina och en skiss över en brunn"
+    },
+    {
+     "id": "b379ce_4031142b193a41e6abf8962a30a3044e~mv2.jpg",
+     "altText": "Stående djupbrunnspump med kabeln bredvid"
+    },
+    {
+     "id": "b379ce_da7f52eda626469889355ee81504475f~mv2.jpg",
+     "altText": "Pumpen liggande snett med kabel och stickpropp"
+    },
+    {
+     "id": "b379ce_eefb85d1274643b19e9723972d7dfd4e~mv2.jpg",
+     "altText": "Djupbrunnspumpen liggande vågrätt"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Pumpar"
+   ],
+   "sku": "FP-djupbrunnspump-rostfri",
+   "variantId": "ad606773-a8b7-46a0-a8a5-15721060a2df",
+   "textHash": "f372630302e077c1",
+   "textTecken": 2238
+  },
+  {
+   "kort": "c16c6e19",
+   "pid": "c16c6e19-5360-47ab-b31d-2e21ca5982a3",
+   "namn": "Djupbrunnspump 1100 W med inbyggd kontrollbox",
+   "slug": "djupbrunnspump-inbyggd-styrning",
+   "html": "<p>Djupbrunnspump med 1100 W ingångseffekt och inbyggd kontrollbox för bevattning, boskap och hushåll, i rostfritt stål med 20 m kabel.</p>\n\n<h2>Jämnt flöde</h2>\n<p>Pumpen ger upp till 100 liter i minuten och lyfter vattnet upp till 72 m, med en motor i koppar på 750 W uteffekt.</p>\n\n<h2>Enklare installation</h2>\n<p>Kontrollboxen är byggd ihop med pumphuset, så hela enheten sitter samlad och får plats även i trånga utrymmen.</p>\n\n<h2>Tål att stå i vatten</h2>\n<p>Höljet är klassat IP68 och har anslutning och filternät i rostfritt stål som håller skräp borta från pumphjulen.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>1100 W in och 750 W ut</p></li>\n<li><p>Upp till 100 liter per minut</p></li>\n<li><p>Lyfter upp till 72 m</p></li>\n<li><p>Inbyggd kontrollbox</p></li>\n<li><p>20 m elkabel</p></li>\n<li><p>Överhettningsskydd</p></li>\n<li><p>Rostfritt stål med IP68</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 930 x 102,4 x 102,4 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 230 V, 50 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 1100 W in, 750 W ut</p></li>\n<li><p><span style=\"font-weight: 700\">Flöde:</span> Upp till 100 liter per minut</p></li>\n<li><p><span style=\"font-weight: 700\">Lyfthöjd:</span> Upp till 72 m</p></li>\n<li><p><span style=\"font-weight: 700\">Utlopp:</span> G 1,25 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 15,25 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Håll filternätet fritt från sand och slam, och lägg ett lager gasväv vid inloppet i en nyborrad brunn.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Sitter kontrollboxen i pumpen?</span></p>\n<p>Ja, den är inbyggd i pumphuset.</p>\n<p><span style=\"font-weight: 700\">Hur grov brunn krävs?</span></p>\n<p>Brunnsröret ska vara minst 10 mm grövre än pumpen.</p>\n<p><span style=\"font-weight: 700\">Vad kan den pumpa till?</span></p>\n<p>Bevattning, djurhållning, hushåll, damm och vattendrag.</p>\n<p><span style=\"font-weight: 700\">Hur lång är kabeln?</span></p>\n<p>20 m.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Kör pumpen endast nedsänkt och stäng av vid låg vattennivå.</li>\n</ul>",
+   "seoTitel": "Djupbrunnspump 1100 W med inbyggd styrning | Fyndplats",
+   "seoBesk": "Rostfri djupbrunnspump på 1100 W och 230 V med inbyggd kontrollbox, upp till 100 liter i minuten, 72 m lyfthöjd och 20 m kabel.",
+   "media": [
+    {
+     "id": "b379ce_3b4e97b9ba544b65acf720aadb25c0bf~mv2.jpg",
+     "altText": "Rostfri pump med elkabel och europeisk stickpropp"
+    },
+    {
+     "id": "b379ce_43230f81df3e466791bcf27dde81702e~mv2.jpg",
+     "altText": "Pumpen liggande på gräs vid en dammkant"
+    },
+    {
+     "id": "b379ce_c26fd1610cfa47fbb2283b816346b31f~mv2.jpg",
+     "altText": "Pumpen i vatten bredvid lina och två ringar"
+    },
+    {
+     "id": "b379ce_576da46c285c46fda8b1fd66c73c5266~mv2.jpg",
+     "altText": "Pumpen snett från andra hållet med kabelbunt"
+    },
+    {
+     "id": "b379ce_cec50b8581784e98be0bb635080fff5b~mv2.jpg",
+     "altText": "Stående pump med hoprullad kabel"
+    },
+    {
+     "id": "b379ce_8ed0232b351d4573af1748ee32bff4c1~mv2.jpg",
+     "altText": "Lång smal pump sedd från sidan"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Pumpar"
+   ],
+   "sku": "FP-djupbrunnspump-inbyggd",
+   "variantId": "0a737501-a670-4ab1-8f35-60f619d0b0f1",
+   "textHash": "13d77f48463dc258",
+   "textTecken": 2156
+  },
+  {
+   "kort": "132b3c6a",
+   "pid": "132b3c6a-4a9b-44cb-9eac-53b9528dbcc8",
+   "namn": "Djupbrunnspump 1100 W med extern kontrollbox, 84 m",
+   "slug": "djupbrunnspump-extern-styrning",
+   "html": "<p>Djupbrunnspump för höga lyft med extern kontrollbox som du sätter lätt åtkomligt ovan jord, i rostfritt stål och med 20 m kabel.</p>\n\n<h2>Byggd för höjd</h2>\n<p>Med 1100 W ingångseffekt och 550 W uteffekt lyfter pumpen vatten upp till 84 m och ger upp till 65 liter i minuten.</p>\n\n<h2>Styrningen ovan jord</h2>\n<p>Den externa kontrollboxen gör pumpen enkel att slå av och på och att sköta från marken.</p>\n\n<h2>Rostfritt i brunnen</h2>\n<p>Höljet har klass IP68, och anslutningen och filternätet i rostfritt stål står emot rost och stoppar skräp.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Lyfter upp till 84 m</p></li>\n<li><p>Extern kontrollbox</p></li>\n<li><p>Upp till 65 liter per minut</p></li>\n<li><p>1100 W in och 550 W ut</p></li>\n<li><p>20 m elkabel</p></li>\n<li><p>Överhettningsskydd</p></li>\n<li><p>Rostfritt stål med IP68</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 870 x 102,4 x 102,4 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 230 V, 50 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 1100 W in, 550 W ut</p></li>\n<li><p><span style=\"font-weight: 700\">Flöde:</span> Upp till 65 liter per minut</p></li>\n<li><p><span style=\"font-weight: 700\">Lyfthöjd:</span> Upp till 84 m</p></li>\n<li><p><span style=\"font-weight: 700\">Utlopp:</span> G 1,25 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 14,7 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Håll filternätet rent och kontrollboxen torr, och skydda inloppet med gasväv om brunnen är nyborrad.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Var sitter kontrollboxen?</span></p>\n<p>Fristående från pumpen, så att du når den ovan jord.</p>\n<p><span style=\"font-weight: 700\">Hur grov brunn krävs?</span></p>\n<p>Brunnsröret ska vara minst 10 mm grövre än pumpen.</p>\n<p><span style=\"font-weight: 700\">Vad passar den till?</span></p>\n<p>Djupa brunnar, bevattning, djurhållning och hushållsvatten.</p>\n<p><span style=\"font-weight: 700\">Skyddas motorn mot värme?</span></p>\n<p>Ja, ett överhettningsskydd stänger av den.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Kör pumpen endast nedsänkt och stäng av vid låg vattennivå.</li>\n</ul>",
+   "seoTitel": "Djupbrunnspump 1100 W med extern styrbox, 84 m | Fyndplats",
+   "seoBesk": "Rostfri djupbrunnspump på 1100 W med extern kontrollbox för höga lyft, upp till 84 m och 65 liter i minuten. 230 V och 20 m kabel.",
+   "media": [
+    {
+     "id": "b379ce_7289c4db96a341ff9d38dcf9f0715997~mv2.jpg",
+     "altText": "Rostfri djupbrunnspump med svart kabelbunt"
+    },
+    {
+     "id": "b379ce_6ad7c1427ebe451e8ae5830ed4d98e5b~mv2.jpg",
+     "altText": "Djupbrunnspumpen på gräs intill vatten"
+    },
+    {
+     "id": "b379ce_8f43a1ab331e45b8a7361837acedea87~mv2.jpg",
+     "altText": "Pumpen med kontrollbox, lina och ringar"
+    },
+    {
+     "id": "b379ce_dc00c47d945143738191256a2c25237f~mv2.jpg",
+     "altText": "Pumpen snett uppifrån med kabeln bredvid"
+    },
+    {
+     "id": "b379ce_177bd81b8b1246e494738b9309d556f6~mv2.jpg",
+     "altText": "Pumpen stående med utloppet nedåt"
+    },
+    {
+     "id": "b379ce_c851583704d241b7927eb22f742f7b98~mv2.jpg",
+     "altText": "Pumpen liggande med kabeln ovanför"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Pumpar"
+   ],
+   "sku": "FP-djupbrunnspump-extern",
+   "variantId": "1939797d-fe9f-48e0-8dc5-285d4a479f39",
+   "textHash": "0381d3f4711bac19",
+   "textTecken": 2180
+  },
+  {
+   "kort": "b445a22a",
+   "pid": "b445a22a-1d01-4006-aa06-b679e4799e78",
+   "namn": "Digital momentnyckel 3/8 tum, 5 till 50 Nm",
+   "slug": "digital-momentnyckel-vaska",
+   "html": "<p>Digital momentnyckel med 3/8 tums fäste för 5 till 50 Nm, som säger till med ljus, ljud och vibration när du nått rätt moment.</p>\n\n<h2>Rätt moment varje gång</h2>\n<p>Noggrannheten är 2 procent åt båda håll, och ett kalibreringsintyg följer med i väskan.</p>\n\n<h2>Tre lägen och fyra enheter</h2>\n<p>Läs av i realtid, spara toppvärdet eller ställ in ett mål. Visa värdet i Nm, ft-lb, in-lb eller kg-m.</p>\n\n<h2>Når trånga lägen</h2>\n<p>Vändbart spärrhuvud med 72 tänder och adaptrar för andra hylsstorlekar gör nyckeln användbar på bilen och i verkstaden.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>5 till 50 Nm</p></li>\n<li><p>Noggrannhet 2 procent</p></li>\n<li><p>Larm med ljus, ljud och vibration</p></li>\n<li><p>Fäste 3/8 tum, 72 tänder</p></li>\n<li><p>Skärm med bakgrundsbelysning</p></li>\n<li><p>Kalibreringsintyg medföljer</p></li>\n<li><p>Förvaringsväska medföljer</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 43 x 3,5 x 3,4 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Momentområde:</span> 5 till 50 Nm</p></li>\n<li><p><span style=\"font-weight: 700\">Noggrannhet:</span> 2 procent medurs och moturs</p></li>\n<li><p><span style=\"font-weight: 700\">Fäste:</span> 3/8 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Spärr:</span> 72 tänder</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Krom-vanadinstål</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 1,95 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av nyckeln med en torr trasa och förvara den i väskan, torrt och skyddad.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur vet man att momentet är nått?</span></p>\n<p>Lysdioden tänds, det piper och nyckeln vibrerar.</p>\n<p><span style=\"font-weight: 700\">Vilka enheter visar den?</span></p>\n<p>Nm, ft-lb, in-lb och kg-m.</p>\n<p><span style=\"font-weight: 700\">Vad passar den till?</span></p>\n<p>Arbete på bil, cykel och maskiner där momentet spelar roll.</p>\n<p><span style=\"font-weight: 700\">Går hylsor i andra storlekar att använda?</span></p>\n<p>Ja, adaptrar för 1/4 och 1/2 tum medföljer.</p>",
+   "seoTitel": "Digital momentnyckel 3/8 tum, 5 till 50 Nm | Fyndplats",
+   "seoBesk": "Elektronisk momentnyckel för 5 till 50 Nm med 2 procents noggrannhet, larm med ljus, ljud och vibration, adaptrar och förvaringsväska.",
+   "media": [
+    {
+     "id": "b379ce_cec609a518194c129526407d2ea982ee~mv2.jpg",
+     "altText": "Orange momentnyckel med en hylsadapter i huvudet"
+    },
+    {
+     "id": "b379ce_9ecc1b177d6d448cbd83a375600acf44~mv2.jpg",
+     "altText": "Hand med handske drar en hjulbult med nyckeln"
+    },
+    {
+     "id": "b379ce_9669a573f1214530807445b16973df12~mv2.jpg",
+     "altText": "Momentnyckeln med svart väska och två adaptrar"
+    },
+    {
+     "id": "b379ce_4a061375e24c43548620b97c8a0fe830~mv2.jpg",
+     "altText": "Nyckeln sedd bakifrån med fyrkantsfäste"
+    },
+    {
+     "id": "b379ce_f38c5a37e31443359aff51417b4cab5c~mv2.jpg",
+     "altText": "Nyckeln framifrån med skärm och knappar"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Handverktyg"
+   ],
+   "sku": "FP-momentnyckel-digital",
+   "variantId": "20f9ff1b-4288-4a92-a07a-5679ca582687",
+   "textHash": "21a1b06c13affdf0",
+   "textTecken": 2082
+  },
+  {
+   "kort": "9b97f633",
+   "pid": "9b97f633-388c-4421-be96-715c5ce681fa",
+   "namn": "DC-laddare 50 A och 650 W med MPPT för solpanel",
+   "slug": "dc-laddare-med-solreglering",
+   "html": "<p>Batteriladdare på 50 A och 650 W som fyller husbilens eller husvagnens extrabatteri under körning och tar emot solpaneler.</p>\n\n<h2>Snabbare än uttaget</h2>\n<p>Laddaren tar 12 eller 24 V in och laddar 12 eller 24 V ut med upp till 94 procents verkningsgrad.</p>\n\n<h2>Sol i första hand</h2>\n<p>Den inbyggda MPPT-regleringen tar ut mer ur solpanelen, och när solen räcker avlastas generatorn.</p>\n\n<h2>Rätt för ditt batteri</h2>\n<p>Med DIP-brytarna väljer du batterityp: LiFePO4, bly, GEL, AGM eller kalcium. Du kan även ladda startbatteriet baklänges.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>50 A och upp till 650 W</p></li>\n<li><p>12 eller 24 V in och ut</p></li>\n<li><p>MPPT för solpanel</p></li>\n<li><p>Flera batterityper</p></li>\n<li><p>Kylfläkt och flera skydd</p></li>\n<li><p>XT60-kabel medföljer</p></li>\n<li><p>Laddar även startbatteriet</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Inspänning:</span> 12 eller 24 V</p></li>\n<li><p><span style=\"font-weight: 700\">Laddspänning:</span> 12,6 till 29,4 V</p></li>\n<li><p><span style=\"font-weight: 700\">Laddström:</span> 50 A</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> Upp till 650 W</p></li>\n<li><p><span style=\"font-weight: 700\">Verkningsgrad:</span> Upp till 94 procent</p></li>\n<li><p><span style=\"font-weight: 700\">Batterier:</span> LiFePO4, bly, GEL, AGM och kalcium</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Montera laddaren torrt med fritt utrymme runt fläkten och dra åt kabelskorna ordentligt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Kan den ta solpanel?</span></p>\n<p>Ja, solpanelen kopplas in som extra källa med MPPT.</p>\n<p><span style=\"font-weight: 700\">Vad händer om startbatteriet blir tomt?</span></p>\n<p>Laddaren kan ladda det från extrabatteriet.</p>\n<p><span style=\"font-weight: 700\">Hur väljer man batterityp?</span></p>\n<p>Med de två medföljande DIP-nycklarna.</p>\n<p><span style=\"font-weight: 700\">Vilka skydd finns?</span></p>\n<p>Mot överspänning, underspänning, felvänd polaritet, värme och kortslutning.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Ställ in rätt batterityp innan laddningen startar.</li>\n</ul>",
+   "seoTitel": "DC till DC-laddare 50 A med MPPT, 650 W | Fyndplats",
+   "seoBesk": "DC till DC-laddare på 50 A och 650 W för 12 och 24 V med MPPT för solpanel. För LiFePO4, bly, GEL och AGM i husbil, husvagn och bil.",
+   "media": [
+    {
+     "id": "b379ce_1351d546a9904fde8b5c4171a00f834c~mv2.jpg",
+     "altText": "Svart batteriladdare med orange kortsida och poler"
+    },
+    {
+     "id": "b379ce_a4100b69be1b4b8cbb15a0d1356ddc58~mv2.jpg",
+     "altText": "Hand sätter i en nyckel på laddaren vid solpaneler"
+    },
+    {
+     "id": "b379ce_406b97470b384a26916a16ea69ce945e~mv2.jpg",
+     "altText": "Laddaren med kablar, kabelskor och nycklar"
+    },
+    {
+     "id": "b379ce_b80ccaa19e024871902ec6fa77f7b3ef~mv2.jpg",
+     "altText": "Laddaren sedd uppifrån"
+    },
+    {
+     "id": "b379ce_3f75e42b4526415b90158ea9f872845e~mv2.jpg",
+     "altText": "Laddaren snett från sidan med fläkten"
+    },
+    {
+     "id": "b379ce_618b45f1e7c84414a27cc1f0b7ab91fb~mv2.jpg",
+     "altText": "Hand ställer in brytarna på kortsidan"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Elbilsladdning & solenergi"
+   ],
+   "sku": "FP-dc-laddare-solingang",
+   "variantId": "77a816cc-91f5-4d54-a7eb-c09f0b8d7a32",
+   "textHash": "94c47ab8593cc007",
+   "textTecken": 2141
+  },
+  {
+   "kort": "0e1f575b",
+   "pid": "0e1f575b-c310-429c-8117-bb69fc881825",
+   "namn": "Duschset mattsvart med takdusch och handdusch",
+   "slug": "duschset-mattsvart-vaggmonterat",
+   "html": "<p>Mattsvart duschset för väggen med runt takmunstycke på 203 mm, handdusch och blandare med keramisk insats i mässing.</p>\n\n<h2>Två sätt att duscha</h2>\n<p>Växla mellan regnduschen och handduschen på blandarpanelen. Handduschen har en slang på 1,5 m i rostfritt stål.</p>\n\n<h2>Jämn temperatur</h2>\n<p>Blandarventilen i mässing justerar värmen mjukt och den keramiska insatsen håller tätt.</p>\n\n<h2>Lätt att hålla fin</h2>\n<p>Den mattsvarta ytan står emot fingeravtryck och vattenfläckar, och munstycket vinklas fritt.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Regndusch på 203 mm</p></li>\n<li><p>Handdusch med 1,5 m slang</p></li>\n<li><p>Mattsvart yta</p></li>\n<li><p>Blandare i mässing</p></li>\n<li><p>Duscharm på 305 mm</p></li>\n<li><p>Anslutning G 1/2 tum</p></li>\n<li><p>Flöde 6,7 liter per minut</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Takmunstycke:</span> Runt, 203 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Duscharm:</span> 305 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Slang:</span> 1500 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Blandarpanel:</span> 185 mm i diameter</p></li>\n<li><p><span style=\"font-weight: 700\">Anslutning:</span> G 1/2 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Rostfritt stål, mässing och zinklegering</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 2,9 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av ytorna med en mjuk trasa efter duschen och torka rent munstyckets små piggar så att kalk lossnar.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilket gängmått har anslutningarna?</span></p>\n<p>G 1/2 tum.</p>\n<p><span style=\"font-weight: 700\">Går munstycket att vinkla?</span></p>\n<p>Ja, det vrids 360 grader.</p>\n<p><span style=\"font-weight: 700\">Fungerar den vid lågt tryck?</span></p>\n<p>Ja, luftinblandningen ger en fyllig stråle även vid lågt tryck.</p>\n<p><span style=\"font-weight: 700\">Hur mycket vatten går åt?</span></p>\n<p>Upp till 6,7 liter i minuten.</p>",
+   "seoTitel": "Duschset mattsvart med takdusch 203 mm | Fyndplats",
+   "seoBesk": "Väggmonterat duschset i mattsvart med runt takmunstycke på 203 mm, handdusch med 1,5 m slang och blandare i mässing med G 1/2 tum.",
+   "media": [
+    {
+     "id": "b379ce_d6582740d63746f685528d042587fb75~mv2.jpg",
+     "altText": "Svart takdusch, handdusch och blandarvred mot vitt"
+    },
+    {
+     "id": "b379ce_09b721de0422439abe2e4766cef18bef~mv2.jpg",
+     "altText": "Badrum med duschsetet monterat på väggen"
+    },
+    {
+     "id": "b379ce_e041572bf0e845e7b5b953ff05916a10~mv2.jpg",
+     "altText": "Takmunstycke som sprutar vatten bredvid ventilen"
+    },
+    {
+     "id": "b379ce_eb0854e80cc84ea8ac54d4a31b06ad11~mv2.jpg",
+     "altText": "Takdusch på arm, blandarpanel och handdusch"
+    },
+    {
+     "id": "b379ce_1184a37775e84d499dac043b5e3c1d2d~mv2.jpg",
+     "altText": "Duscharmen med det runda munstycket från sidan"
+    },
+    {
+     "id": "b379ce_a16f9c7aa0294f478936e86e2780983d~mv2.jpg",
+     "altText": "Duschsetet med handduschens slang hängande"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Badrumsrenovering"
+   ],
+   "sku": "FP-duschset-mattsvart",
+   "variantId": "76af61f6-12a8-42a4-9436-4e96d66b88e0",
+   "textHash": "1ad001e959ea04cf",
+   "textTecken": 1997
+  }
+ ]
+}
