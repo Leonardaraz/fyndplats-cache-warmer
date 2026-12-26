@@ -1,0 +1,26 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+ce46cbe2 76 30 tum, variantvärdet 25x76x213 cm
+ce46cbe2 91 variantvärdet 25x91x213 cm
+ce46cbe2 112 variantvärdet 25x112x213 cm
+ce46cbe2 122 48 tum omräknat
+ce46cbe2 210 2100 mm handtagslängd
+ce46cbe2 25 254 mm djup
+ce46cbe2 201 stålsorten i källan
+6c13e958 9,6 längden i punkterna, det lägre av två värden
+287e47fd 14,5 längden i punkterna, det lägre av två värden
+aef13918 185 73 tum i variantvärdet
+aef13918 420 165 tum i variantvärdet
+aef13918 180 1800 mm och 71 tum
+aef13918 300 3000 mm
+54c98486 13 stegdjupet 13 cm ur källan
+54c98486 147 det lägre av två viktvärden
+3c4ec533 74 under de två viktvärdena i källan
+3c4ec533 5 hjulstorleken i tum
+e8b090c2 7,5 7500 ml tank
+e8b090c2 76 760 mm
+e8b090c2 51 510 mm
+50a45fea 1 en styck i variantvalet
+54c98486 5 femsteg i variantvalet
+54c98486 6 sexsteg i variantvalet
+50a45fea 2 två styck i variantvalet
