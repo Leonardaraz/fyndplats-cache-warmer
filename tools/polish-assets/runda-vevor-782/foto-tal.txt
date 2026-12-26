@@ -1,0 +1,11 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+2e1629c4 13 0,5 tum omräknat
+2e1629c4 183 1830 mm
+2e1629c4 30,4 30480 mm
+2e1629c4 1830 1830 mm
+2e1629c4 30480 30480 mm
+c8fad60d 21 70 fot
+7375e1b8 1 1 fullstor kastrull
+7375e1b8 3 3 tredjedels kastruller
+61d80e29 4 4-pack enligt källan
