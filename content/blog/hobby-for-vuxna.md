@@ -1,5 +1,5 @@
 ---
-title: "15 hobbyer för vuxna att prova hemma — inspiration för dig som vill börja nytt"
+title: "15 hobbyer för vuxna att prova hemma – inspiration för dig som vill börja nytt"
 seo_title: "15 hobbyer för vuxna att prova hemma"
 slug: hobby-for-vuxna
 meta_description: "Hobby för vuxna: 15 idéer att prova hemma – akvarell, sömnad, byggsatser, dart, boxning, simracing och spelkväll. Vad de kostar, hur mycket plats de tar och hur du håller igång."
@@ -19,7 +19,7 @@ cover: /blog-hobby-for-vuxna-3d.jpg
 alt: "Tre hobbyer som brickor i en mörk studio: ett staffli i bokträ, en byggsats av en detektivuggla och en elektronisk darttavla"
 ---
 
-# 15 hobbyer för vuxna att prova hemma — inspiration för dig som vill börja nytt
+# 15 hobbyer för vuxna att prova hemma – inspiration för dig som vill börja nytt
 
 Många vuxna bär på samma tanke mellan jobb, familj och skärm: *jag borde ha en grej.* Här är 15 hobbyer som alla går att göra inomhus en vanlig tisdagskväll. För varje hobby får du tre besked: vad den **kostar** att börja, hur mycket **plats** den tar och hur lätt den är att **hålla igång**.
 

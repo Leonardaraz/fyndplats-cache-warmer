@@ -138,11 +138,11 @@ describe("sidorna använder ringen", () => {
     assert.doesNotMatch(k, /INTERESTS\.filter\(\(c\) => c\.slug !== slug && validSlugs\.includes\(c\.slug\)\)\.slice\(0, 3\)/);
   });
 
-  it("blogginlägget länkar till de två följande inläggen", () => {
+  it("blogginlägget länkar till fyra andra ur en ring (lasVidare, lib/blogg-amnen.ts)", () => {
     const k = las("app", "blogg", "[slug]", "page.tsx");
-    assert.match(k, /const grannar = ringEfter\(allaInlagg, allaInlagg\.findIndex\(\(x\) => x\.slug === p\.slug\), 2\);/);
-    assert.match(k, /\{grannar\.length > 0 && \(\s*<nav aria-label="Fler inlägg"/);
-    assert.match(k, /<a href=\{`\/blogg\/\$\{g\.slug\}`\}>\{g\.title\}<\/a>/);
+    assert.match(k, /const fler = bloggKort\(lasVidare\(await getPosts\(\), p\.slug\)\);/);
+    assert.match(k, /\{fler\.map\(\(k\) => <BloggKort key=\{k\.slug\} kort=\{k\}/);
+    assert.match(las("components", "blogg-kort.tsx"), /href=\{`\/blogg\/\$\{kort\.slug\}`\}/);
   });
 });
 

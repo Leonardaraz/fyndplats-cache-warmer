@@ -10703,3 +10703,48 @@ Jobben är tre, `dk-kasse`, `dk-friske` och `dk-besked`, i `app/(dk)/api/cron/`.
 Kör den lokalt: `NEXT_PUBLIC_LAND=DK DK_DATA=<json-fil> npx next build
 --experimental-build-mode compile` och sedan `next start`. Filen har fälten `varor`,
 `priser`, `kategorier` och `installningar`, som samlingarna.
+
+## Bloggen: ny lista och nya inlägg (Leonard 2026-12-26)
+
+"Uppdatera bloggsidan. På bilden den ser förjävlig ut." På bilden: ett ljust
+fält med mycket luft, samma mening två gånger, en produktbild på vitt i en tom
+ram och länkar som bara var text ("Se produkten →"). Listan var 26 400 punkter
+hög på telefonen och klippte texten mitt i ord.
+
+- **Listan** (`app/blogg/page.tsx`, `components/blogg-lista.tsx`): det senaste
+  inlägget stort, knappar för ämnen och tolv kort. "Visa alla" fäller ut
+  resten. ☠️ Alla länkar står i sidan från början (`.bk-dold`): listan är den
+  enda länken till många inlägg.
+- **Ämnet** står i `AMNE_FOR` i `lib/blogg-amnen.ts`, inte i inläggets
+  `category`. Ett nytt inlägg får sin rad där, annars fäller testet. Valet står
+  i adressen som ankare (`/blogg#husdjur`), aldrig som parameter: en parameter
+  hade gett Google nio adresser till med samma innehåll.
+- **Inlägget** (`app/blogg/[slug]/page.tsx`): rubriken i studiobandet
+  (`.sidtopp`), omslaget halvvägs ner ur det, innehåll (en rad man öppnar på
+  telefonen, en spalt som följer med på datorn, från fyra delar), hopfällda
+  frågor, en väg till varorna och fyra inlägg till. All stil står i
+  `app/blogg/blogg.css` under `.blogg2`. Mellanrubrikerna är kvar i sans.
+- **Omslagen har formen 40:21.** En Wix-bild klipps i adressen
+  (`/v1/crop/…/fill/w_1200,h_630,…`), så att utsnittet är valt och inte råkar
+  bli. En bild i `/public` går ut orörd, så den har två mindre versioner:
+  kör `python3 tools/bloggbild/sma.py` när ett omslag där byts. Omslag av flera
+  foton ritas med `tools/bloggbild/mosaik.html`. Medlemskapets och auktionens
+  omslag var 4:3 och kapades mitt i korten, så de är ritade på nytt i studion
+  (`tools/bloggbild/nyheter.json`). Testet mäter filen.
+- **Fält i frontmatter:** `cover_vara` och `cover_varunamn` ger raden "På
+  bilden: …" under omslaget, och `butikskategori` väljer vart rutan sist leder
+  ("alla" = butiken). Utan den räknas kategorin ut ur inläggets länkar
+  (`huvudkategori`). Båda är med i kontrollen av döda länkar (`lib/seo-health.ts`).
+- **Inget pris på en vara i texten.** 13 varor stod med fel pris, ett loungeset
+  för 4 439 kr som kostade 4 999. Priserna sätts om varje dag och texten står
+  still. `lib/local-blog-render.test.ts` fäller.
+- **Tre inlägg från maj är omskrivna** (välkommen, leksaker, hund och katt). De
+  kom från Wix med länkar som bara var text, och ett hade leksaksrevolvrar som
+  omslag. Reglerna om märkning och rastning är hämtade hos Jordbruksverket.
+- **Det som hör ihop bryts inte** (`halliHop` i `lib/local-blog.ts`): "20–32 cm",
+  "150 × 180 cm", "26 november" och tankstrecket.
+- Startsidans guidekort använder samma omslag i 4:3. `wixIForm`
+  (`lib/bildformat.ts`) ändrar bara den färdiga bildens form, inte utsnittet.
+- Ett annat lands butik ritar sina guider med samma delar: `BloggLista` tar emot
+  sina ord (`ord`), korten bär sin adress (`url`), och ämne och utsnitt per
+  guide står i `GUIDER` i `lib/dk/blog.ts`.

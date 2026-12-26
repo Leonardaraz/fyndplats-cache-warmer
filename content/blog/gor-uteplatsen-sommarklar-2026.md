@@ -4,8 +4,10 @@ slug: gor-uteplatsen-sommarklar-2026
 meta_description: "Gör uteplatsen sommarklar: 7 utvalda fynd – loungeset, parasoll med LED, hammock, golvfläkt med dimma, kylvagn, grill och eldkorg. Fri frakt över 499 kr."
 category: Trädgård & Utemöbler
 publish_date: 2026-06-26
-cover: https://static.wixstatic.com/media/b379ce_cf79205186884d718bce871700bb92ac~mv2.jpg
-alt: "Sommarklar uteplats med loungeset, parasoll och hammock från Fyndplats"
+cover: https://static.wixstatic.com/media/b379ce_1b3f2338137c4b13900d9e094b751760~mv2.jpg/v1/crop/x_0,y_522,w_2000,h_1050/fill/w_1200,h_630,al_c,q_85/file.jpg
+alt: "Loungegrupp i hörn med grå dynor och vitt bord på ett altandäck"
+cover_vara: /produkt/loungegrupp-utomhus-fyra-delar-vit-gra
+cover_varunamn: "Loungegrupp i fyra delar"
 ---
 
 # Gör uteplatsen sommarklar 2026: 7 sommarfynd
@@ -14,45 +16,45 @@ Sommaren är kort – uteplatsen ska njutas. Oavsett om du har en stor altan, en
 
 ## 1. Loungeset i rotting – grunden att sitta i
 
-[![Loungeset i rotting 5 delar med glasbord och dynor](https://static.wixstatic.com/media/b379ce_cf79205186884d718bce871700bb92ac~mv2.jpg)](/produkt/loungeset-rotting-5-delar "Loungeset i rotting 5 delar")
+[![Loungeset i rotting 5 delar med glasbord och dynor](https://static.wixstatic.com/media/b379ce_30eebbef68e44e9d99f659c905857a4b~mv2.jpg)](/produkt/loungeset-rotting-5-delar "Loungeset i rotting 5 delar")
 
-Börja med sittplatsen. Det här modulära [loungesetet i rotting](/produkt/loungeset-rotting-5-delar) består av fem delar med glasbord och mjuka dynor – flytta om soffdelarna efter humör och sällskap. Konstrottingen är tålig mot sol och regn och kräver minimalt med skötsel. Hjärtat i en uteplats man vill stanna kvar på. **4 439 kr.**
+Börja med sittplatsen. Det här modulära [loungesetet i rotting](/produkt/loungeset-rotting-5-delar) består av fem delar med glasbord och mjuka dynor – flytta om soffdelarna efter humör och sällskap. Konstrottingen är tålig mot sol och regn och kräver minimalt med skötsel. Hjärtat i en uteplats man vill stanna kvar på.
 
 ## 2. Parasoll med LED – skugga på dagen, mys på kvällen
 
-[![Dubbelparasoll 4,5 m med 48 inbyggda sol-lampor och vev](https://static.wixstatic.com/media/b379ce_86b5beda4301431aafe009156c5ff22b~mv2.jpg)](/produkt/parasoll-med-led "Parasoll med LED – dubbelparasoll 4,5 m")
+[![Dubbelparasoll 4,5 m med 48 inbyggda sol-lampor och vev](https://static.wixstatic.com/media/b379ce_488a67f818e041efabe0dbdc8fa67b1e~mv2.jpg)](/produkt/parasoll-med-led "Parasoll med LED – dubbelparasoll 4,5 m")
 
-Skugga är skillnaden mellan en uteplats man flyr och en man älskar. Det här [dubbelparasollet på 4,5 m](/produkt/parasoll-med-led) har **48 soldrivna LED-lampor** i ribborna – skugga när solen står på, stämningsljus när kvällen kommer, helt utan sladd. Veven gör det enkelt att fälla upp och ned. **2 339 kr.**
+Skugga är skillnaden mellan en uteplats man flyr och en man älskar. Det här [dubbelparasollet på 4,5 m](/produkt/parasoll-med-led) har **48 soldrivna LED-lampor** i ribborna – skugga när solen står på, stämningsljus när kvällen kommer, helt utan sladd. Veven gör det enkelt att fälla upp och ned.
 
 ## 3. Hammock med tak – den självklara vilo­platsen
 
-[![Hammock med tak, 3-sits med justerbart ryggstöd](https://static.wixstatic.com/media/b379ce_2bdea5009de84d38b217a9d99b24836f~mv2.jpg)](/produkt/hammock-med-tak-3-sits "Hammock med tak, 3-sits")
+[![Hammock med tak, 3-sits med justerbart ryggstöd](https://static.wixstatic.com/media/b379ce_e2497c123ced44ea8cd405c348be249d~mv2.jpg)](/produkt/hammock-med-tak-3-sits "Hammock med tak, 3-sits")
 
-Varje uteplats behöver en plats där man bara *är*. Den här [3-sits-hammocken med tak](/produkt/hammock-med-tak-3-sits) har justerbart ryggstöd och bär upp till 240 kg – taket ger skugga och håller lätt duggregn borta så hängläget håller längre in på kvällen. **2 299 kr.**
+Varje uteplats behöver en plats där man bara *är*. Den här [3-sits-hammocken med tak](/produkt/hammock-med-tak-3-sits) har justerbart ryggstöd och bär upp till 240 kg – taket ger skugga och håller lätt duggregn borta så hängläget håller längre in på kvällen.
 
 ## 4. Golvfläkt med vattendimma – svalka när det blir för varmt
 
-[![Golvfläkt med vattendimma, jonisator och fjärrkontroll](https://static.wixstatic.com/media/b379ce_f4de1ca91f614650b73b31764e8a2d9c~mv2.jpg)](/produkt/golvflakt-med-vattendimma "Golvfläkt med vattendimma 90W")
+[![Golvfläkt med vattendimma, jonisator och fjärrkontroll](https://static.wixstatic.com/media/b379ce_d84ae13cf2d04175b95fb6022aa9d485~mv2.jpg)](/produkt/golvflakt-med-vattendimma "Golvfläkt med vattendimma 90W")
 
-När värmeböljan slår till räcker inte parasollet. Den här [golvfläkten med vattendimma](/produkt/golvflakt-med-vattendimma) sänker den upplevda temperaturen flera grader med en sval fuktdimma – plus jonisator, fjärrkontroll och timer. Lika skön på den inglasade balkongen som under tak på altanen. **1 719 kr.**
+När värmeböljan slår till räcker inte parasollet. Den här [golvfläkten med vattendimma](/produkt/golvflakt-med-vattendimma) sänker den upplevda temperaturen flera grader med en sval fuktdimma – plus jonisator, fjärrkontroll och timer. Lika skön på den inglasade balkongen som under tak på altanen.
 
 ## 5. Kylvagn på hjul 56 L – håll drycken kall hela kvällen
 
-[![Kylbox på hjul 56 L, rullande drinkvagn med flasköppnare](https://static.wixstatic.com/media/b379ce_53e77c8f69a74328bd128a9313bfe07b~mv2.jpg)](/produkt/kylbox-pa-hjul-56l "Kylbox på hjul 56 L – rullande drinkvagn")
+[![Kylbox på hjul 56 L, rullande drinkvagn med flasköppnare](https://static.wixstatic.com/media/b379ce_678c99c01e754cc2a06dc0c15a08e90d~mv2.jpg)](/produkt/kylbox-pa-hjul-56l "Kylbox på hjul 56 L – rullande drinkvagn")
 
-Slut på spring till kylen. Den här [rullande kylvagnen på 56 liter](/produkt/kylbox-pa-hjul-56l) håller dryck och tilltugg iskallt vid bordet, har inbyggd flasköppnare och rullar dit festen är. Perfekt för grillkvällen, kräftskivan eller bara en lat söndag på altanen. **2 479 kr.**
+Slut på spring till kylen. Den här [rullande kylvagnen på 56 liter](/produkt/kylbox-pa-hjul-56l) håller dryck och tilltugg iskallt vid bordet, har inbyggd flasköppnare och rullar dit festen är. Perfekt för grillkvällen, kräftskivan eller bara en lat söndag på altanen.
 
 ## 6. Hopfällbar kolgrill – grilla var som helst
 
-[![Hopfällbar bärbar kolgrill med justerbart galler](https://static.wixstatic.com/media/b379ce_6453f90fcbaf4843b39dc935fa285973~mv2.jpg)](/produkt/hopfallbar-kolgrill-barbar-campinggrill "Hopfällbar kolgrill – bärbar campinggrill")
+[![Hopfällbar bärbar kolgrill med justerbart galler](https://static.wixstatic.com/media/b379ce_a9d0329f0ba84152be5c501bd26c02ae~mv2.jpg)](/produkt/hopfallbar-kolgrill-barbar-campinggrill "Hopfällbar kolgrill – bärbar campinggrill")
 
-Ingen sommar utan kolrök. Den här [hopfällbara kolgrillen](/produkt/hopfallbar-kolgrill-barbar-campinggrill) väger lite, fälls ihop platt och har justerbart galler – lika hemma på balkongräcket som i bilbagaget på väg till stranden. Det prisvärda instegsfyndet i listan. **599 kr.**
+Ingen sommar utan kolrök. Den här [hopfällbara kolgrillen](/produkt/hopfallbar-kolgrill-barbar-campinggrill) väger lite, fälls ihop platt och har justerbart galler – lika hemma på balkongräcket som i bilbagaget på väg till stranden. Det prisvärda instegsfyndet i listan.
 
 ## 7. Eldkorg med gnistskydd – förläng kvällarna
 
-[![Eldkorg i stål ø55 cm med gnistskydd och eldgaffel](https://static.wixstatic.com/media/b379ce_17d225d218bc4107a6d1a48b56491162~mv2.jpg)](/produkt/eldkorg-med-gnistskydd "Eldkorg med gnistskydd ø55 cm")
+[![Eldkorg i stål ø55 cm med gnistskydd och eldgaffel](https://static.wixstatic.com/media/b379ce_0a1d09484c9647c89b062c4f18fd9f69~mv2.jpg)](/produkt/eldkorg-med-gnistskydd "Eldkorg med gnistskydd ø55 cm")
 
-När kvällsluften svalnar håller en eld sällskapet kvar. Den här [eldkorgen i stål (ø55 cm)](/produkt/eldkorg-med-gnistskydd) har gnistskydd och eldgaffel för säker mys – samla vännerna runt lågorna långt in i augusti. **829 kr.** *Kolla alltid om det råder eldningsförbud i din kommun innan du tänder.*
+När kvällsluften svalnar håller en eld sällskapet kvar. Den här [eldkorgen i stål (ø55 cm)](/produkt/eldkorg-med-gnistskydd) har gnistskydd och eldgaffel för säker mys – samla vännerna runt lågorna långt in i augusti. *Kolla alltid om det råder eldningsförbud i din kommun innan du tänder.*
 
 ## Så gör du uteplatsen sommarklar – kort checklista
 

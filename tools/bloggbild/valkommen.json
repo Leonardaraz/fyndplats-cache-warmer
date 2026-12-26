@@ -1,0 +1,50 @@
+[
+ {
+  "ut": "public/blog-valkommen.jpg",
+  "typ": "omslag",
+  "mall": "mosaik.html",
+  "kvalitet": 78,
+  "rutor": [
+   {
+    "bild": "https://static.wixstatic.com/media/b379ce_d71c08ee40f64701a4d550398d749213~mv2.jpg/v1/fit/w_1600,h_1600,q_90/file.jpg",
+    "x": 0,
+    "y": 0,
+    "w": 640,
+    "h": 945,
+    "mitt": "12% 60%"
+   },
+   {
+    "bild": "https://static.wixstatic.com/media/b379ce_0a98c6c32d464d5280d9115a9a8c77e7~mv2.jpg/v1/fit/w_1600,h_1600,q_90/file.jpg",
+    "x": 654,
+    "y": 0,
+    "w": 596,
+    "h": 500,
+    "mitt": "50% 22%"
+   },
+   {
+    "bild": "https://static.wixstatic.com/media/b379ce_0d59b7fda39143d18c0358d550778d64~mv2.jpg/v1/fit/w_1600,h_1600,q_90/file.jpg",
+    "x": 654,
+    "y": 514,
+    "w": 596,
+    "h": 431,
+    "mitt": "60% 62%"
+   },
+   {
+    "bild": "https://static.wixstatic.com/media/b379ce_8eb2a41ad56a49a6926df5a03243c0f1~mv2.jpg/v1/fit/w_1600,h_1600,q_90/file.jpg",
+    "x": 1264,
+    "y": 0,
+    "w": 536,
+    "h": 400,
+    "mitt": "30% 22%"
+   },
+   {
+    "bild": "https://static.wixstatic.com/media/b379ce_d220e367a3ed4c45808e7a7133e80077~mv2.jpg/v1/fit/w_1600,h_1600,q_90/file.jpg",
+    "x": 1264,
+    "y": 414,
+    "w": 536,
+    "h": 531,
+    "mitt": "78% 52%"
+   }
+  ]
+ }
+]

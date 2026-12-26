@@ -11,6 +11,7 @@ secondary_keywords:
   - black friday 2027
   - första advent 2027
 category: Guider
+butikskategori: alla
 publish_date: 2026-12-19
 # 1800×945 i husstilen, ritad av tools/bloggbild/fyndkalendern.json. Allt
 # viktigt står i mittkvadraten (x 427–1372), som bloggkorten beskär till.

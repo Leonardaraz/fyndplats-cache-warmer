@@ -4,9 +4,12 @@ seo_title: "Vinterförvaring husvagn – checklista 2026"
 slug: vinterforvaring-husvagn-husbil-checklista
 meta_description: "Så ställer du av husvagnen rätt: töm vattnet, rädda batteriet och välj ett överdrag som andas. Komplett checklista steg för steg inför vintern."
 category: Köpguider
+butikskategori: husbil-husvagn
 publish_date: 2026-08-11
-cover: https://static.wixstatic.com/media/b379ce_c4aeaef195ea4f99a4015c8931ddf7c3~mv2.jpg
-alt: "Husvagnsöverdrag i grått non-woven över en husvagn, med däckskydd och förvaringsväska"
+cover: https://static.wixstatic.com/media/b379ce_ce82d3d28b5c4e4b89c66833e3829e82~mv2.jpg/v1/crop/x_0,y_342,w_1600,h_840/fill/w_1200,h_630,al_c,q_85/file.jpg
+alt: "Husvagn under ett grått överdrag med uppvikt sida, parkerad vid en tallskog"
+cover_vara: /produkt/husvagnsoverdrag-ovavt-tyg-ventilationsportar-dackskydd
+cover_varunamn: "Husvagnsöverdrag med ventilationsportar"
 primary_keyword: vinterförvaring husvagn
 ---
 
@@ -52,7 +55,7 @@ Står vagnen still i ett halvår på samma punkt får däcken platta fläckar so
 
 [![Stödben i aluminium 4-pack för husvagn och husbil, justerbar höjd 280–435 mm](https://static.wixstatic.com/media/b379ce_8c2330a9c07a4aed863b4ca1d8f47066~mv2.png)](/produkt/stodben-husvagn-husbil-4-pack "Stödben husvagn och husbil, 4-pack")
 
-Våra [stödben i aluminium](/produkt/stodben-husvagn-husbil-4-pack) kommer i 4-pack och ställs mellan 280 och 435 mm med T-vev, så de går att finjustera tills vagnen står stadigt. De gör dessutom nytta resten av året – det är samma stödben som tar bort gungningen när ni bor i vagnen. **599 kr.**
+Våra [stödben i aluminium](/produkt/stodben-husvagn-husbil-4-pack) kommer i 4-pack och ställs mellan 280 och 435 mm med T-vev, så de går att finjustera tills vagnen står stadigt. De gör dessutom nytta resten av året – det är samma stödben som tar bort gungningen när ni bor i vagnen.
 
 ### 5. Tvätta – och täck sedan
 
@@ -80,7 +83,7 @@ Ventiler i sidorna släpper ut fukt och minskar samtidigt vindfånget. Dragkedje
 
 [![Husvagnsöverdrag i 4 lager med däckskydd, ventiler och dragkedjedörrar](https://static.wixstatic.com/media/b379ce_c4aeaef195ea4f99a4015c8931ddf7c3~mv2.jpg)](/produkt/husvagnsoverdrag-4-lager-med-dackskydd "Husvagnsöverdrag 4 lager med däckskydd")
 
-Vårt [husvagnsöverdrag i 4 lager](/produkt/husvagnsoverdrag-4-lager-med-dackskydd) har fyra lager i taket och tre i sidorna, sex ventiler, dragkedjedörrar och reflexer. Fyra däckskydd och förvaringsväska ingår, och det finns i tre storlekar från 18 till 27 fot. **Från 2 449 kr.**
+Vårt [husvagnsöverdrag i 4 lager](/produkt/husvagnsoverdrag-4-lager-med-dackskydd) har fyra lager i taket och tre i sidorna, sex ventiler, dragkedjedörrar och reflexer. Fyra däckskydd och förvaringsväska ingår, och det finns i tre storlekar från 18 till 27 fot.
 
 ## Tre misstag som kostar pengar
 
@@ -90,7 +93,7 @@ Vårt [husvagnsöverdrag i 4 lager](/produkt/husvagnsoverdrag-4-lager-med-dacksk
 
 ## Eller: skjut upp avställningen
 
-Alla behöver inte ställa av i oktober. Med värme ombord är september och oktober några av årets bästa campingmånader – tomma ställplatser, färger i skogen och inga myggor. En [dieselvärmare för husbil och husvagn](/produkt/dieselvarmare-husbil-8kw-allt-i-ett) på 8 kW värmer 15–20 m² och drar bara några deciliter i timmen, med egen tank och fjärrkontroll. **Från 1 469 kr.** Då kan checklistan ovan vänta till november.
+Alla behöver inte ställa av i oktober. Med värme ombord är september och oktober några av årets bästa campingmånader – tomma ställplatser, färger i skogen och inga myggor. En [dieselvärmare för husbil och husvagn](/produkt/dieselvarmare-5-8-kw-orange-fargdisplay-rostmeddelande) på 8 kW värmer 15–20 m² och drar bara några deciliter i timmen, med egen tank och fjärrkontroll. Då kan checklistan ovan vänta till november.
 
 Osäker på vilken effekt du behöver, eller hur avgasröret ska dras? Vi går igenom effektval, förbrukning, montering och säkerheten i vår [köpguide för dieselvärmare](/blogg/dieselvarmare-kopguide-2026).
 

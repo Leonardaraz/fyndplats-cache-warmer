@@ -5,8 +5,10 @@ slug: barbar-projektor-kopguide-2026
 meta_description: "Köpguide till bärbar projektor: upplösning, ANSI-lumen, anslutningar och duk – vad som faktiskt spelar roll och hur du får bäst bild hemma."
 category: Köpguider
 publish_date: 2026-05-21
-cover: https://static.wixstatic.com/media/b379ce_1ac2ad58160e4cd2859f42c37a62cd97~mv2.png
-alt: "Tecknat vardagsrum på kvällen där två personer i en soffa ser film från en bärbar projektor"
+cover: https://static.wixstatic.com/media/b379ce_24fd082de2984fd9942e2109ff26ec57~mv2.jpg/v1/crop/x_0,y_399,w_2000,h_1050/fill/w_1200,h_630,al_c,q_85/file.jpg
+alt: "Familj i soffan framför en stor filmduk med en solnedgång över en sjö"
+cover_vara: /produkt/motoriserad-projektorduk-100tum-16-9
+cover_varunamn: "Motoriserad projektorduk 100 tum"
 ---
 
 # Bärbar projektor till hemmabio – så väljer du rätt
@@ -56,7 +58,7 @@ Använd checklistan ovan när du jämför modeller: Full HD som bas, så många 
 
 ## Utforska mer hos Fyndplats
 
-Se vårt utbud av [projektordukar](/kategori/projektordukar) — och letar du något för barnrummet är guiden [Stjärnprojektor – köpguide](/blogg/stjarnprojektor-kopguide-2026) ett bra nästa steg.
+Se vårt utbud av [projektordukar](/kategori/projektordukar) – och letar du något för barnrummet är guiden [Stjärnprojektor – köpguide](/blogg/stjarnprojektor-kopguide-2026) ett bra nästa steg.
 
 
 ## Vanliga frågor om projektorer
