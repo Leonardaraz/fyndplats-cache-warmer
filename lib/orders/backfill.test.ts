@@ -524,3 +524,26 @@ describe("stuck — underlaget för larmmejlet", () => {
     expect(s.stuck).toEqual([]);
   });
 });
+
+describe("danska ordrar i återhämtningen", () => {
+  it("☠️ en dansk order med reserverade pengar får sina uppgifter", async () => {
+    for (const paymentStatus of ["NOT_PAID", "PENDING"]) {
+      const d = deps({ listOrders: async () => [order({ currency: "DKK", paymentStatus })] });
+      const s = await runOrderBackfill({}, d);
+      expect(s.created, paymentStatus).toBe(1);
+    }
+  });
+
+  it("en svensk obetald order och en avbruten dansk får inga", async () => {
+    for (const o of [
+      order({ paymentStatus: "NOT_PAID" }),
+      order({ currency: "SEK", paymentStatus: "PENDING" }),
+      order({ currency: "DKK", paymentStatus: "NOT_PAID", status: "CANCELED" }),
+      order({ currency: "DKK", paymentStatus: "FULLY_REFUNDED" }),
+    ]) {
+      const d = deps({ listOrders: async () => [o] });
+      expect((await runOrderBackfill({}, d)).missing).toBe(0);
+      expect(d.skapade).toHaveLength(0);
+    }
+  });
+});

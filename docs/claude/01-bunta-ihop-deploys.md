@@ -134,6 +134,13 @@ snävas in.
 ett bygge per push, men de avbryts allihop. Kostnaden dubbleras alltså inte —
 kontrollmätt samma dag, alla `CANCELED`.
 
+**Sedan 2026-12-24 släpper raden bara igenom motorns eget projekt** (`case … in
+""|prj_cFHN…);; *) exit 0;; esac`), i stället för att peka ut butikens. Varje
+nytt Vercel-projekt på repot hoppar då över motorns kod utan att någon behöver
+lägga till dess id. Saknas projektets id i miljön byggs motorn: ett bygge för
+mycket är bättre än ett tyst stopp. `lib/byggregel.test.ts` kör raden på riktigt
+i ett eget repo, i alla lägen ovan, och håller den under 256 tecken.
+
 ### ✅ Kvitterat i drift — och så här SER ett hoppat bygge ut
 
 Commiten `1e092da` rörde bara `CLAUDE.md` och pushades ensam. Utfallet:

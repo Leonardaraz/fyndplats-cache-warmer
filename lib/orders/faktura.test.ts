@@ -818,3 +818,41 @@ describe("kvittot på Mina sidor (kvittoForArkiv)", () => {
     expect(kvittoForArkiv(trasig, "kund@exempel.se", null, INGET, NU2, BETALNING)).toMatchObject({ ok: false, skal: "fel" });
   });
 });
+
+// Säljaren, momsen och texterna i den här filen är svenska. En order i en annan
+// valuta har sitt eget kvitto och sina egna mejl.
+describe("en order från ett annat land", () => {
+  const dansk = (over: Partial<FakturaOrder> = {}) => order({ currency: "DKK", ...over });
+
+  it("☠️ är aldrig en svensk fakturaorder, förskottsorder eller ett svenskt kassaköp", () => {
+    expect(arFakturaorder(dansk())).toBe(false);
+    expect(arForskottsorder(dansk({ buyerNote: "Förskottsfaktura. Exempel AB" }))).toBe(false);
+    expect(vantarPaForskottsbetalning(dansk({ buyerNote: "Förskottsfaktura. Exempel AB" }))).toBe(false);
+    const kassa = { channelInfo: { type: "WEB" }, paymentStatus: "PAID", purchaseFlowId: "f", createdDate: "2026-12-01T10:00:00.000Z" };
+    expect(arKassakop(order(kassa))).toBe(true);
+    expect(arKassakop(dansk(kassa))).toBe(false);
+  });
+
+  it("Mina sidor ger inget svenskt kvitto på den", () => {
+    const o = dansk({ channelInfo: { type: "WEB" }, paymentStatus: "PAID" });
+    expect(kvittoForArkiv(o, "kund@exempel.se", null, { faktura: null, kvitto: null }, NU, BETALNING)).toEqual({ ok: false, skal: "inte-din" });
+  });
+
+  it("fakturakörningen hoppar över den utan fel, i alla betalstatusar", async () => {
+    const skickade: string[] = [];
+    const deps: FakturaKorDeps = {
+      listaOrdrar: async () => ["NOT_PAID", "PENDING", "PAID"].map((paymentStatus, i) => dansk({ id: `dk-${i}`, number: `${10500 + i}`, paymentStatus })),
+      betalning: async () => BETALNING,
+      logo: async () => undefined,
+      skicka: async ({ till }) => {
+        skickade.push(till);
+        return { id: "m" };
+      },
+      logg: minnesUtskickslogg(),
+    };
+    const svar = await korFakturor({}, deps);
+    expect(skickade).toEqual([]);
+    expect(svar.fel).toEqual([]);
+    expect(svar.fakturaordrar).toBe(0);
+  });
+});

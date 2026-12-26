@@ -10,6 +10,7 @@
 // OBS: helt read-only — vi modifierar aldrig orderdata.
 
 import { kundnamnPaOrder, type OrderMedNamn } from "@/lib/reviews/kundinitialer";
+import { orderLand, type OrderLand } from "@/lib/orders/order-land";
 
 const WIX_BASE = "https://www.wixapis.com";
 const DEFAULT_HEADLESS_SITE_ID = "e6d27e90-4749-4720-9afe-0bbe91c1b3d3";
@@ -221,6 +222,8 @@ async function kundnamnViaNummer(nummer: string, timeoutMs: number): Promise<str
  * Hämtar alla orders skapade efter `sinceIso` (paginerat). Default-statusfiltret
  * släpper igenom alla utom INITIATED/CANCELED — vi vill bara räkna riktiga
  * sålda enheter, inte avbrutna varukorgar.
+ *
+ * ☠️ Bara SVENSKA ordrar om `land` inte säger annat (lib/orders/order-land.ts).
  */
 export async function fetchOrders(
   sinceIso: string,
@@ -234,9 +237,12 @@ export async function fetchOrders(
      * som vill ha ALLA ordrar gör ett anrop till med dem här.
      */
     statusar?: string[];
+    /** Vilka länders ordrar. "alla" tar också med en order i en okänd valuta. */
+    land?: OrderLand | "alla";
   },
 ): Promise<WixOrder[]> {
   const maxPages = options?.maxPages ?? 50;
+  const land = options?.land ?? "SE";
   const all: WixOrder[] = [];
   let cursor: string | undefined;
 
@@ -284,7 +290,7 @@ export async function fetchOrders(
       orders?: WixOrder[];
       metadata?: { cursors?: { next?: string }; hasNext?: boolean };
     };
-    for (const o of data.orders ?? []) all.push(o);
+    for (const o of data.orders ?? []) if (land === "alla" || orderLand(o) === land) all.push(o);
     cursor = data.metadata?.cursors?.next;
     if (!cursor || data.metadata?.hasNext === false) break;
     if ((data.orders ?? []).length === 0) break;

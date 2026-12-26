@@ -229,3 +229,29 @@ describe("/api/wix-order — saknad säkerhetsinställning nekar i drift", () =>
     expect(await antalUppgifter()).toBe(1);
   });
 });
+
+describe("/api/wix-order — en order från ett annat land", () => {
+  const dansk = (id: string) => {
+    const e = structuredClone(createdEvent) as typeof createdEvent & { createdEvent: { entity: Record<string, unknown> } };
+    e.id = id;
+    Object.assign(e.createdEvent.entity, {
+      currency: "DKK",
+      paymentStatus: "NOT_PAID",
+      status: "APPROVED",
+      createdDate: "2026-12-24T10:00:00.000Z",
+      channelInfo: { type: "BACKOFFICE_MERCHANT" },
+      buyerNote: "Förskottsfaktura",
+      recipientInfo: { address: { addressLine1: "Gade 2", city: "Roskilde", postalCode: "4000", country: "DK" }, contact: { firstName: "E", lastName: "E" } },
+    });
+    return e;
+  };
+
+  it("☠️ får sina uppgifter också med reserverade pengar, och ingen svensk faktura", async () => {
+    const res = await POST(req(dansk("evt-dk1")));
+    expect(res.status).toBe(200);
+    const svar = await res.json();
+    expect(svar).toMatchObject({ ok: true, tasksCreated: 1 });
+    expect(svar).not.toHaveProperty("faktura");
+    expect((await get("o9:l1"))?.shippingAddress).toMatchObject({ country: "DK", postalCode: "4000" });
+  });
+});

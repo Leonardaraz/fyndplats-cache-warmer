@@ -78,5 +78,5 @@
       "schedule": "40 * * * *"
     }
   ],
-  "ignoreCommand": "P=$VERCEL_GIT_PREVIOUS_SHA; [ \"$VERCEL_PROJECT_ID\" = \"prj_CEca1mZt6bjVcL4FqUWxCshYUvNL\" ] && exit 0; git cat-file -e \"$P^{commit}\" 2>/dev/null || exit 1; git diff --quiet \"$P\" HEAD -- . ':!docs' ':!tools' ':!*.md'"
+  "ignoreCommand": "P=$VERCEL_GIT_PREVIOUS_SHA; case \"$VERCEL_PROJECT_ID\" in \"\"|prj_cFHNB471xiC8yH1XTJBNMBRpkZfe);; *) exit 0;; esac; git cat-file -e \"$P^{commit}\" 2>/dev/null || exit 1; git diff --quiet \"$P\" HEAD -- . ':!docs' ':!tools' ':!*.md'"
 }
