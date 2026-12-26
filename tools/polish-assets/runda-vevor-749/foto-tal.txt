@@ -1,0 +1,7 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+1eb5c333 5,75 5750 mm = 5,75 m
+07baf57f 44 44,24 liter avrundat
+16f8fec9 120 1200 mm = 120 cm
+0ee413c9 106,5 1065 mm = 106,5 cm
+0ee413c9 25 250 mm = 25 cm
