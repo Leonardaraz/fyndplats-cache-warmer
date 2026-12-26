@@ -1,0 +1,13 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+db09aada 292 källans 292 cm
+db09aada 196 källans 196 cm
+db09aada 190 källans 190 cm
+a96866cd 51 källans 510 mm
+a96866cd 71 källans 710 mm
+05f4c1ad 366 källans 3660 mm
+05f4c1ad 213 källans 2134 mm
+e090335d 17 källans 17 cm
+6fe086fd 320 källans 3200 mm
+6fe086fd 160 källans 1600 mm
+6fe086fd 2,1 källans 2,10 kg
