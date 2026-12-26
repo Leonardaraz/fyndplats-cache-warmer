@@ -1,0 +1,15 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+8ff025df 2,88 2880 mm i källans punkt
+8ff025df 5,12 5120 mm i källan
+8ff025df 5,99 5990 mm i källan
+8ff025df 145 källans punkt, det lägsta av två lastvärden
+8ff025df 3 hopskjutna steg på kortaste
+8ff025df 9 utfällda steg på de längre
+dd9b20b9 320 125,98 tum omräknat
+dd9b20b9 250 98,43 tum omräknat
+dd9b20b9 210 82,68 tum omräknat
+dce2467b 320 125,98 tum omräknat
+dce2467b 250 98,43 tum omräknat
+dce2467b 210 82,68 tum omräknat
+3d121ec7 145 källans förarvikt, lägst av lastvärdena
