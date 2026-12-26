@@ -1,0 +1,124 @@
+name: Säkerhetskopia — ta, lista och lägg tillbaka
+
+# Produktsidornas säkerhetskopia (lib/sakerhetskopia/, docs/claude/51-sakerhetskopian.md).
+# Cronen i vercel.json tar en kopia varje natt. Den här workflowen är för handen:
+#
+#   lista   vilka kopior som finns: tid, antal produkter och storlek.
+#   ta      en kopia till, t.ex. före en stor ändring av många sidor.
+#   torr    jämför sidorna i `pids` med kopian och räknar dem som skiljer sig.
+#           Skriver ingenting.
+#   skriv   lägger tillbaka de valda fälten på sidorna som skiljer sig. Kräver
+#           `bekrafta` = torrkörningens antal.
+#
+# Priser, lager, synlighet, val och varianter rörs aldrig.
+#
+# ☠️ ALDRIG I AOSOMS SYNKFÖNSTER (:12–:29 UTC var tredje timme, 00, 03 … 21).
+# Rutten vägrar läget skriv i fönstret och när fönstret börjar inom fem minuter.
+#
+# ☠️ LOGGEN ÄR PUBLIK. Jobbet skriver bara kort-id, fältnamn, ok/fel och antal.
+#
+# Samma kö som skrivningen av en runda: två skrivningar mot samma butik samtidigt
+# kan ge revisionskonflikter.
+
+on:
+  workflow_dispatch:
+    inputs:
+      lage:
+        description: "lista · ta · torr = jämför, skriv inget · skriv = lägg tillbaka"
+        required: true
+        default: "lista"
+        type: choice
+        options:
+          - lista
+          - ta
+          - torr
+          - skriv
+      pids:
+        description: "torr och skriv: produkternas id med komma emellan, högst 40"
+        required: false
+        default: ""
+        type: string
+      falt:
+        description: "torr och skriv: vilka fält, med komma emellan"
+        required: false
+        default: "name,plainDescription,seoData,media"
+        type: string
+      dag:
+        description: "torr och skriv: kopian från en viss dag, ÅÅÅÅ-MM-DD. Tomt = den nyaste"
+        required: false
+        default: ""
+        type: string
+      bekrafta:
+        description: "Läget skriv: antalet sidor som torrkörningen sa att den skriver"
+        required: false
+        default: ""
+        type: string
+
+concurrency:
+  group: polish-write
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  kor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Kör
+        env:
+          BASE: ${{ secrets.POLL_TRACKING_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          LAGE: ${{ inputs.lage }}
+          PIDS: ${{ inputs.pids }}
+          FALT: ${{ inputs.falt }}
+          DAG: ${{ inputs.dag }}
+          BEKRAFTA: ${{ inputs.bekrafta }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "${BASE:-}" ] || [ -z "${CRON_SECRET:-}" ]; then
+            echo "::error::POLL_TRACKING_URL eller CRON_SECRET saknas" >&2
+            exit 1
+          fi
+          if [ -n "${BEKRAFTA}" ] && ! [[ "${BEKRAFTA}" =~ ^[0-9]+$ ]]; then
+            echo "::error::bekrafta ska vara ett heltal" >&2
+            exit 1
+          fi
+          rot="${BASE%/api/cron/poll-tracking}"
+
+          if [ "${LAGE}" = "ta" ]; then
+            http=$(curl -sS --max-time 810 -o svar.json -w '%{http_code}' \
+              -H "Authorization: Bearer ${CRON_SECRET}" \
+              "${rot}/api/cron/sakerhetskopia?tvinga=1") || http="000"
+          else
+            jq -n --arg lage "${LAGE}" --arg pids "${PIDS}" --arg falt "${FALT}" --arg dag "${DAG}" --arg b "${BEKRAFTA}" '
+              def delar: split(",") | map(gsub("\\s"; "")) | map(select(. != ""));
+              {lage: $lage}
+              + (if $lage == "lista" then {} else {pids: ($pids | delar), falt: ($falt | delar)} end)
+              + (if $lage != "lista" and $dag != "" then {dag: $dag} else {} end)
+              + (if $b != "" then {bekrafta: ($b | tonumber)} else {} end)' > kropp.json
+            http=$(curl -sS --max-time 310 -o svar.json -w '%{http_code}' -X POST \
+              -H "Authorization: Bearer ${CRON_SECRET}" \
+              -H "Content-Type: application/json" \
+              --data-binary @kropp.json \
+              "${rot}/api/admin/sakerhetskopia") || http="000"
+          fi
+
+          if ! jq -e . svar.json > /dev/null 2>&1; then
+            echo "::error::HTTP ${http}, svaret är inte JSON" >&2
+            exit 1
+          fi
+          {
+            echo "== ${LAGE} (HTTP ${http})"
+            jq -r '
+              (.error // empty | "FEL: \(.)"),
+              (.efter // empty | "fönstret är slut \(.)"),
+              (.finns // empty | "kopior finns från: \(join(", "))"),
+              (.avbrutet // empty | "AVBRUTET: \(.)"),
+              (if .tagen != null then "\(if .tagen then "tagen" else "fanns redan" end): \(.antal) produkter, \(.bytes) byte, \(.taget)" else empty end),
+              (.kopior[]? | "\(.taget)  \(.antal) produkter  \(.bytes) byte"),
+              (.rader[]? | "\(.kort) \(if .ok then "ok" else "FEL: \(.fel // "?")" end)\(if (.skiljer // [] | length) > 0 then ", skiljer sig: \(.skiljer | join(", "))" else "" end)"),
+              (if .attSkriva != null then "Sidor som skiljer sig: \(.attSkriva)" else empty end)' svar.json
+          } | tee -a "${GITHUB_STEP_SUMMARY}"
+          [ "$(jq -r '.ok' svar.json)" = "true" ]

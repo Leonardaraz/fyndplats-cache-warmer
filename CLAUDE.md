@@ -353,3 +353,7 @@ underrubrik.
   - Vad som finns kvar att göra
   - Ramen och menyn
   - Så provas sidan lokalt
+- `51-sakerhetskopian.md`: Säkerhetskopian av produktsidorna (2026-12-26)
+  - Larmen
+  - Lägga tillbaka
+  - Lagret

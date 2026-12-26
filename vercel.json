@@ -30,6 +30,10 @@
       "schedule": "50 2 * * *"
     },
     {
+      "path": "/api/cron/sakerhetskopia",
+      "schedule": "0 1 * * *"
+    },
+    {
       "path": "/api/cron/order-backfill",
       "schedule": "25 * * * *"
     },
