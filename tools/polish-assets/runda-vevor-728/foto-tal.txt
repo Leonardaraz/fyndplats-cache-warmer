@@ -1,0 +1,5 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+ba984ecb 30 98 fot omräknat till meter
+f9fdb187 6,2 90 PSI omräknat till bar
+1da4f5e9 16 16 formverktyg enligt punkterna
