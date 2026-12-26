@@ -1,0 +1,29 @@
+{
+  "namn": "vevor-poleringen-2",
+  "rader": [
+    {
+      "kort": "b6895168",
+      "pid": "b6895168-2428-4963-a824-964cac40e6d7",
+      "bort": [
+        "Trädgård & Utemöbler > Trädgårdsmaskiner",
+        "Trädgård & Utemöbler"
+      ],
+      "behall": [
+        "Bil & Garage",
+        "Bil & Garage > Bildelar"
+      ]
+    },
+    {
+      "kort": "eca29ecf",
+      "pid": "eca29ecf-4916-4488-8c3c-48abfcfb6b2f",
+      "bort": [
+        "Hem & Inredning > Hushållsapparater",
+        "Hem & Inredning"
+      ],
+      "behall": [
+        "Kök & Husgeråd",
+        "Kök & Husgeråd > Köksredskap & Tillbehör"
+      ]
+    }
+  ]
+}
