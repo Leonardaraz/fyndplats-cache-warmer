@@ -56,6 +56,8 @@ import {
 import { MIN_WIX_PRODUKTER, type WixProduktPris } from "../wix/v3-products";
 import { mapWithConcurrency } from "../concurrency";
 import type { RestockUtskick } from "../restock/notify";
+import { andringSyns } from "../sync/synlig-andring";
+import type { Sidutfall } from "../headless/lagersidor";
 
 const DEFAULT_LIMIT = 400;
 const DEFAULT_TIME_BUDGET_MS = 240_000;
@@ -478,6 +480,21 @@ export interface AosomSyncSummary {
   restockUtskick: ({ wixProductId: string } & RestockUtskick)[];
   /** Varför bevakarna inte gick att läsa, eller null. Då mejlades ingen i körningen. */
   restockFel: string | null;
+  /**
+   * Produkter där kunden ser ett annat antal efter skrivningen
+   * (lib/sync/synlig-andring.ts), dolda utkast medräknade. I torrläge:
+   * produkter där det SKULLE hända.
+   */
+  synligaAndringar: number;
+  /** Produktsidor butiken tog emot för ombyggnad efter lagerskrivningarna. */
+  sidorFornyade: number;
+  /**
+   * Varför någon sida inte förnyades, eller null.
+   *
+   * ☠️ Nästa körning ser ingen skillnad och säger inte till igen: sidan visar
+   * då det gamla antalet tills butikens dygnscache går ut.
+   */
+  sidorFel: string | null;
   misslyckade: number;
   kvar: number;
   cursor: string | null;
@@ -709,6 +726,12 @@ export interface AosomSyncDeps {
     wixProductId: string,
     opts: { visaPris: boolean; varianter: string[] },
   ) => Promise<RestockUtskick>;
+  /**
+   * Säger till butiken vilka produktsidor som visar fel antal
+   * (lib/headless/lagersidor.ts). Anropas en gång per körning, efter alla
+   * tuggor. Saknas depen (testerna) är antalet på sidan upp till ett dygn gammalt.
+   */
+  fornyaSidor?: (wixProductIds: string[]) => Promise<Sidutfall>;
   fx: AosomFx;
   rules: PricingRules;
   now?: () => number;
@@ -2082,6 +2105,9 @@ export async function korSynk(
     restockEjSkickade: 0,
     restockUtskick: [],
     restockFel: null,
+    synligaAndringar: 0,
+    sidorFornyade: 0,
+    sidorFel: null,
     misslyckade: 0,
     kvar: mappningar.length,
     cursor: null,
@@ -2102,6 +2128,8 @@ export async function korSynk(
 
   /** Produkter med väntande restock-bevakare. Läses första gången en produkt kommer tillbaka. */
   let bevakade: Set<string> | null = null;
+  /** Produkter där kunden ser ett annat antal än sidan i butikens cache. */
+  const synligaAndringar = new Set<string>();
 
   // ── LOOPEN GÅR I TUGGOR, INTE EN PRODUKT I TAGET ────────────────────────
   // Ordningen inom tuggan är oförändrad artikelnummerordning, och HELA tuggan
@@ -2279,6 +2307,8 @@ export async function korSynk(
     /** wixProductId → antal Wix-varianter som mappningen inte känner till. */
     const okandaPerProdukt = new Map<string, number>();
     const rader: { id: string; revision: string; quantity: number; produkt: string }[] = [];
+    /** Lagerrad → saldot Wix bekräftade, också på en produkt där en annan rad föll. */
+    const bekraftat = new Map<string, number>();
     for (const p of planer) {
       const pid = p.m.wixProductId;
       if (lagerfel) {
@@ -2309,6 +2339,7 @@ export async function korSynk(
         const felPerProdukt = new Map<string, string>();
         for (const r of rader) {
           const fel = fallna.get(r.id);
+          if (!fallna.has(r.id)) bekraftat.set(r.id, r.quantity);
           if (fel && !felPerProdukt.has(r.produkt)) felPerProdukt.set(r.produkt, fel);
         }
         // ☠️ En produkt är OK bara när INGEN av dess rader föll. Halvskrivet
@@ -2339,6 +2370,7 @@ export async function korSynk(
       for (const produkt of new Set(rader.map((r) => r.produkt))) {
         lagerOk.set(produkt, !saknarRad.has(produkt));
       }
+      for (const r of rader) bekraftat.set(r.id, r.quantity);
     }
 
     // ☠️ OKÄNDA VARIANTER SKA SYNAS, INTE BARA NOLLAS. Nollningen gör sidan
@@ -2365,6 +2397,13 @@ export async function korSynk(
           error: lagerfel,
         });
       }
+    }
+
+    // ── SIDOR DÄR KUNDEN SER SKILLNAD ────────────────────────────────────
+    // Butiken får beskedet efter loopen, i ett anrop för hela körningen.
+    for (const p of planer) {
+      const pid = p.m.wixProductId;
+      if (andringSyns(posterPerProdukt.get(pid) ?? [], bekraftat)) synligaAndringar.add(pid);
     }
 
     // ── TILLBAKA I LAGER ─────────────────────────────────────────────────
@@ -2594,6 +2633,20 @@ export async function korSynk(
     }
   }
 
+  // ── BUTIKENS SIDOR ───────────────────────────────────────────────────────
+  // Sist, när alla skrivningar är gjorda: Wix läsning kan släpa efter en
+  // skrivning, och en sida som byggs om för tidigt får med det gamla antalet.
+  summary.synligaAndringar = synligaAndringar.size;
+  if (!dryRun && synligaAndringar.size > 0 && deps.fornyaSidor) {
+    try {
+      const svar = await deps.fornyaSidor([...synligaAndringar]);
+      summary.sidorFornyade = svar.sidor;
+      summary.sidorFel = svar.fel;
+    } catch (err) {
+      summary.sidorFel = err instanceof Error ? err.message.slice(0, 200) : String(err);
+    }
+  }
+
   for (const fel of [variantPrisFel, tuggprisFel]) {
     if (fel) summary.prislistaFel = summary.prislistaFel ? `${summary.prislistaFel}; ${fel}` : fel;
   }
@@ -2760,6 +2813,13 @@ export async function gemensammaSynkDeps(): Promise<Omit<SynkDeps, "listMappning
     mejlaBevakare: async (wixProductId, opts) => {
       const { mejlaBevakare } = await import("../restock/notify");
       return mejlaBevakare(wixProductId, opts);
+    },
+    fornyaSidor: async (ids) => {
+      const [{ fornyaLagersidor }, { uppdateraProduktsidor }] = await Promise.all([
+        import("../headless/lagersidor"),
+        import("../headless/produktsidor"),
+      ]);
+      return fornyaLagersidor(ids, { produkter: wix.searchProductSummaries, uppdatera: uppdateraProduktsidor });
     },
     fx: { usdToSek: rules.usdToSek },
     rules,

@@ -78,6 +78,7 @@ import { audit } from "@/lib/audit";
 import { runAosomSync, liveDeps, STORT_PRISHOPP_PCT } from "@/lib/aosom/sync";
 import { arRotation, getSyncMarkorLager, nastaMarkor } from "@/lib/aosom/sync-markor";
 import { beskrivUtskick } from "@/lib/restock/notify";
+import { sidfelText, sidradText } from "@/lib/headless/lagersidor";
 
 /** Så många prishopp över 40 % ryms i kvittoraden och loggen. Resten räknas ("… N till"). */
 const STORA_HOPP_I_RADEN = 20;
@@ -257,6 +258,7 @@ async function handle(req: NextRequest) {
       || summary.okandaVarianter > 0 || summary.tvetydiga > 0 || summary.stampelHoppade > 0
       || summary.okantBesked > 0
       || summary.restockMejl > 0 || summary.restockEjSkickade > 0 || summary.restockFel
+      || summary.sidorFel
       || summary.prisUppskjutna > 0 || summary.varningar.length > 0 || summary.storaHopp.length > 0
       || summary.prislistaFel)) {
       await audit(
@@ -307,6 +309,7 @@ async function handle(req: NextRequest) {
           + `${summary.restockEjSkickade} RESTOCK-MEJL EJ SKICKADE, `
           + `${summary.kvar} kvar`
           + (summary.restockFel ? ` — BEVAKARNA GICK INTE ATT LÄSA: ${summary.restockFel}` : "")
+          + sidfelText(summary)
           + (summary.errors[0] ? ` — första felet: ${summary.errors[0].error.slice(0, 160)}` : "")
           + (summary.prislistaFel ? ` — PRISDELEN FÖLL: ${summary.prislistaFel}` : ""),
       );
@@ -356,6 +359,9 @@ async function handle(req: NextRequest) {
         // får inget nytt försök, se `restockEjSkickade`.
         + `${summary.aterILager} tillbaka i lager, ${summary.restockMejl} restock-mejl, `
         + `${summary.restockEjSkickade} restock-mejl ej skickade, `
+        // Sidorna där kunden ser ett annat antal (2026-12-25): en lagerskrivning
+        // tömmer inte butikens cache, så synken säger till — se lib/sync/synlig-andring.ts.
+        + sidradText(summary)
         // ☠️ `stoppedBy` SKA STÅ I LOGGEN (2026-09-10). Fältet har funnits i
         // summaryn sedan loopen byggdes om, men skrevs varken här eller i
         // workflowen — så en körning som slog i `limit` och en som blev klar
@@ -367,7 +373,8 @@ async function handle(req: NextRequest) {
         + `${summary.kvar} kvar${dryRun ? " (TORRKÖRNING — inget skrevs)" : ""}`
         + rotationRad
         + (summary.prislistaFel ? ` — PRISDELEN FÖLL: ${summary.prislistaFel}` : "")
-        + (summary.restockFel ? ` — BEVAKARNA GICK INTE ATT LÄSA: ${summary.restockFel}` : ""),
+        + (summary.restockFel ? ` — BEVAKARNA GICK INTE ATT LÄSA: ${summary.restockFel}` : "")
+        + sidfelText(summary),
     );
     // Priserna som stoppades, med Wix-id och belopp: ett pris under golvet för
     // ett rimligt pris, eller ett hopp över taket hos en leverantör som har ett.

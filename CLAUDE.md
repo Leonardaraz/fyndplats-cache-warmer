@@ -186,6 +186,8 @@ underrubrik.
     - ☠️ Wix stryper på tempo: tre skydd
     - Sex egenskaper som inte ska tas bort
     - Vad som inte är mätt
+  - `05-aosom-synken/42-antalet-pa-sidan.md`: ☠️ Antalet på produktsidan var upp till ett dygn gammalt (2026-12-25)
+    - Synken säger till själv
 - `06-vevor-steg-1-och-3-leverantorstyp.md`: VEVOR: steg 1 och 3 — leverantören är en uttömmande typ (2026-10-21)
   - Steg 1: varje val mellan leverantörer tar ställning till alla
   - Steg 3: synken tar emot ett besked, inte en Aosom-rad
@@ -200,6 +202,7 @@ underrubrik.
   - Vad en körning läser
   - Stoppade prishopp: syns i raden och godkänns för hand (2026-11-25)
   - Taket på 40 % är borta för VEVOR (Leonard 2026-11-25)
+  - En vara som syns i butiken räknas som publicerad (2026-12-25)
 - `10-vevor-steg-7-gpsr.md`: VEVOR: steg 7, publiceringsspärren och produktsäkerheten (2026-10-29)
 - `11-vevor-steg-8-syskon-betyg-recensioner.md`: VEVOR: steg 8, syskon, betyg och recensioner vid importen (2026-10-29)
   - Familjeregeln: bara färg, storlek, längd och förpackning delar en sida (2026-10-30)

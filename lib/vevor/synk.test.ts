@@ -619,6 +619,15 @@ describe("☠️ svaret och loggen bär inga artikelnummer", () => {
     expect(rad).toContain("0 varningar, 0 misslyckade, ");
   });
 
+  it("loggraden säger hur många sidor butiken byggde om, och varför om det inte gick", async () => {
+    const m = miljo();
+    const s = await runVevorSync(m.synk, m.kalla, { dryRun: true });
+    Object.assign(s, { synligaAndringar: 9, sidorFornyade: 7, sidorFel: "butiken svarade 503 för 2 sidor" });
+    const rad = synkloggrad({ utfall: "klar", summary: s, markor: null, markorFel: null });
+    expect(rad).toContain(", 9 med nytt synligt antal, 7 sidor förnyade, ");
+    expect(rad).toMatch(/ — BUTIKENS SIDOR FÖRNYADES INTE: butiken svarade 503 för 2 sidor$/);
+  });
+
   it("loggraden bär bara antal", async () => {
     const m = miljo({ avlasningar: [avl(1), avl(2, { lastAt: "2020-01-01T00:00:00.000Z" })], mappningar: [mappning(1), mappning(2)] });
     const s = await runVevorSync(m.synk, m.kalla, { dryRun: true });

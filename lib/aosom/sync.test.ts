@@ -2270,6 +2270,120 @@ describe("aterkomnaLagerrader — slut i butiken före, i lager efter", () => {
   });
 });
 
+describe("butiken får veta när kunden ser ett annat antal (2026-12-25)", () => {
+  // Butikens produktsida ligger i cache i ett dygn och töms när produktens
+  // ändringsdatum flyttas. En lagerskrivning flyttar det inte: av 271 synliga
+  // varor vars lager ändrats samma morgon hade 6 fått ett nytt datum.
+  function sidDeps(saldo: Record<string, number>, over: Partial<AosomSyncDeps> = {}) {
+    const fornyade: string[][] = [];
+    const x = deps({
+      fetchFeed: async () => feedMed(rad("A-1", { qty: LAGER_BUFFERT + 5 }), rad("B-2", { qty: LAGER_BUFFERT + 40 })),
+      lasLagerposter: async (ids) => ids.map((id) => lagerpost(id, saldo[id] ?? 0)),
+      fornyaSidor: async (ids) => {
+        fornyade.push([...ids]);
+        return { sidor: ids.length, fel: null };
+      },
+      ...over,
+    });
+    return { ...x, fornyade };
+  }
+
+  it("☠️ 'Endast 2 kvar' som blev 5 förnyar sidan, 300 som blev 40 gör det inte", async () => {
+    const { d, fornyade } = sidDeps({ "wix-A-1": 2, "wix-B-2": 300 });
+    const s = await runAosomSync(d, { dryRun: false });
+    expect(s.lagerUppdaterade).toBe(2);
+    expect(fornyade).toEqual([["wix-A-1"]]);
+    expect(s.synligaAndringar).toBe(1);
+    expect(s.sidorFornyade).toBe(1);
+    expect(s.sidorFel).toBeNull();
+  });
+
+  it("inget som syns: butiken ringer vi inte", async () => {
+    const { d, fornyade } = sidDeps({ "wix-A-1": 5, "wix-B-2": 300 });
+    const s = await runAosomSync(d, { dryRun: false });
+    expect(fornyade).toEqual([]);
+    expect(s.synligaAndringar).toBe(0);
+  });
+
+  it("torrkörningen räknar sidorna men säger inget till butiken", async () => {
+    const { d, fornyade } = sidDeps({ "wix-A-1": 2, "wix-B-2": 0 });
+    const s = await runAosomSync(d);
+    expect(s.synligaAndringar).toBe(2);
+    expect(s.sidorFornyade).toBe(0);
+    expect(fornyade).toEqual([]);
+  });
+
+  it("☠️ en lagerskrivning som föll förnyar ingen sida: butiken har kvar det gamla", async () => {
+    const { d, fornyade } = sidDeps({ "wix-A-1": 2, "wix-B-2": 0 }, {
+      skrivLager: async (updates) => ({
+        lyckade: updates.filter((u) => u.id !== "inv-wix-A-1").map((u) => u.id),
+        misslyckade: [{ id: "inv-wix-A-1", fel: "INVALID_REVISION" }],
+      }),
+    });
+    await runAosomSync(d, { dryRun: false });
+    expect(fornyade).toEqual([["wix-B-2"]]);
+  });
+
+  it("☠️ föll en färg av två förnyas sidan ändå: den andra färgens antal är skrivet", async () => {
+    // Nästa körning ser ingen skillnad på den skrivna färgen och hade aldrig sagt till.
+    const bas = mappning("A-1");
+    const stol: ProductMappingRecord = {
+      ...bas,
+      wixProductId: "wix-stol",
+      variants: [
+        { ...bas.variants[0], sku: "FP-stol-svart", wixVariantId: "wixvar-svart", choices: { Färg: "Svart" } },
+        { ...bas.variants[0], supplierVariantId: "G-7", sku: "FP-stol-gra", wixVariantId: "wixvar-gra", choices: { Färg: "Grå" } },
+      ],
+    };
+    const { d, fornyade } = sidDeps({}, {
+      fetchFeed: async () => feedMed(rad("A-1", { qty: LAGER_BUFFERT + 5 }), rad("G-7", { qty: LAGER_BUFFERT + 4 })),
+      listAosom: async () => [stol],
+      lasLagerposter: async () => [
+        { id: "inv-svart", revision: "1", productId: "wix-stol", variantId: "wixvar-svart", quantity: 2 },
+        { id: "inv-gra", revision: "1", productId: "wix-stol", variantId: "wixvar-gra", quantity: 1 },
+      ],
+      skrivLager: async () => ({ lyckade: ["inv-svart"], misslyckade: [{ id: "inv-gra", fel: "INVALID_REVISION" }] }),
+    });
+    const s = await runAosomSync(d, { dryRun: false, skipPrices: true });
+    expect(s.misslyckade).toBe(1);
+    expect(fornyade).toEqual([["wix-stol"]]);
+  });
+
+  it("butiken får ETT besked per körning, inte ett per tugga", async () => {
+    const skus = Array.from({ length: 70 }, (_, i) => `C-${String(i).padStart(2, "0")}`);
+    const { d, fornyade } = sidDeps({}, {
+      fetchFeed: async () => feedMed(...skus.map((k) => rad(k))),
+      listAosom: async () => skus.map((k) => mappning(k)),
+      lasMappningar: async (ids) => new Map(ids.map((id) => [id, mappning(id.replace(/^wix-/, ""))] as const)),
+    });
+    await runAosomSync(d, { dryRun: false, skipPrices: true });
+    expect(fornyade).toHaveLength(1);
+    expect(fornyade[0]).toHaveLength(70);
+  });
+
+  it("☠️ svarar butiken inte är synken ändå klar, och felet syns", async () => {
+    const { d, sparade } = sidDeps({ "wix-A-1": 2, "wix-B-2": 300 }, {
+      fornyaSidor: async () => {
+        throw new Error("nätet föll");
+      },
+    });
+    const s = await runAosomSync(d, { dryRun: false });
+    expect(s.lagerUppdaterade).toBe(2);
+    expect(sparade).toHaveLength(2);
+    expect(s.misslyckade).toBe(0);
+    expect(s.sidorFornyade).toBe(0);
+    expect(s.sidorFel).toBe("nätet föll");
+  });
+
+  it("utan beroendet (ett prov, en körning för hand) går synken som förut", async () => {
+    const { d } = sidDeps({ "wix-A-1": 2, "wix-B-2": 300 }, { fornyaSidor: undefined });
+    const s = await runAosomSync(d, { dryRun: false });
+    expect(s.synligaAndringar).toBe(1);
+    expect(s.sidorFornyade).toBe(0);
+    expect(s.sidorFel).toBeNull();
+  });
+});
+
 describe("restock-mejl i Aosom-synken (2026-09-30)", () => {
   function restockDeps(over: Partial<AosomSyncDeps> = {}, bevakade = ["wix-A-1"]) {
     const utskick: { id: string; visaPris: boolean; varianter: string[] }[] = [];
