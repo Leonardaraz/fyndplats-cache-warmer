@@ -1,0 +1,148 @@
+{
+  "10d110aa": {
+    "productId": "10d110aa-f5bb-4ca2-a13a-5b49574a76c4",
+    "synliga": 0,
+    "dolda": 7,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "1729aa35": {
+    "productId": "1729aa35-e197-435b-a9e5-35f20559a9ee",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "ec3c3562": {
+    "productId": "ec3c3562-0733-4c13-98ed-07a26a1be8a7",
+    "synliga": 0,
+    "dolda": 8,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "c56c1c46": {
+    "productId": "c56c1c46-3d0f-4f83-8dfb-d9547e4cd8d9",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": [
+      {
+        "id": "gen-1mhr23",
+        "betyg": 5,
+        "datum": "2026-04-04",
+        "foton": 0,
+        "text": "A beautiful piece of furniture! Love it! Delighted with it.😃"
+      },
+      {
+        "id": "gen-i2yyn1",
+        "betyg": 5,
+        "datum": "2026-03-26",
+        "foton": 0,
+        "text": "The assembly guy was very efficient. The coffee table is beautiful! I love my barn doors!"
+      }
+    ]
+  },
+  "c5b19c5c": {
+    "productId": "c5b19c5c-3ab2-4557-9570-a2e6d05e25e8",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-b08uxm",
+        "betyg": 5,
+        "datum": "2026-10-25",
+        "foton": 1,
+        "text": "Bin mit der Winde zufrieden, die Feststellung am oberen Ende ist praktisch. Ich habe das Produkt weiter empfohlen, wurde auch gekauft, ist auch zufrieden."
+      },
+      {
+        "id": "gen-lkes9",
+        "betyg": 5,
+        "datum": "2026-10-04",
+        "foton": 0,
+        "text": "Great use it to put us 2000 Acura Integra engine on the back of my truck bed"
+      }
+    ]
+  },
+  "4d1de087": {
+    "productId": "4d1de087-3d30-4f08-ba05-07f5a3e574a7",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "31d4afa0": {
+    "productId": "31d4afa0-2ed3-4887-aa94-d35629b42dc9",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-5u5llx",
+        "betyg": 5,
+        "datum": "2026-04-20",
+        "foton": 0,
+        "text": "Just the right size for a 3 yr old., not far to fall."
+      },
+      {
+        "id": "gen-2ony3c",
+        "betyg": 5,
+        "datum": "2026-04-19",
+        "foton": 0,
+        "text": "Was a little tricky putting it together but very sturdy item. The children love it."
+      },
+      {
+        "id": "gen-f3mv4e",
+        "betyg": 5,
+        "datum": "2026-04-16",
+        "foton": 0,
+        "text": "Instructions were confusing but once together it is sturdy. Great climbing toy for toddlers 3-5 yrs"
+      },
+      {
+        "id": "gen-ae3cnv",
+        "betyg": 5,
+        "datum": "2025-11-18",
+        "foton": 0,
+        "text": "Great design and solid construction. The Geometric Climbing Frame has already become one of my most used tools."
+      },
+      {
+        "id": "gen-102kk8k",
+        "betyg": 4,
+        "datum": "2026-03-09",
+        "foton": 0,
+        "text": "Anleitung leider nur in englisch, aber ansonsten ein sehr schönes Klettergerüst"
+      }
+    ]
+  },
+  "7a470424": {
+    "productId": "7a470424-a169-4862-9394-78e649c35b16",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-1ppaps5",
+        "betyg": 4,
+        "datum": "2026-10-01",
+        "foton": 0,
+        "text": "Arata intersant dar este destul de slab, nu este pentru carat greutati."
+      }
+    ]
+  }
+}
