@@ -1,0 +1,73 @@
+{
+  "71f91499": {
+    "productId": "71f91499-e580-4884-8d19-69174c2e8ac4",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "1ad6d75c": {
+    "productId": "1ad6d75c-4871-44f0-be89-06d0fe480267",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": []
+  },
+  "4a443ca9": {
+    "productId": "4a443ca9-e3d7-4186-8f5f-21305094dd96",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-58x19z",
+        "betyg": 4,
+        "datum": "2026-06-21",
+        "foton": 0,
+        "text": "relação preço qualidade está top top"
+      }
+    ]
+  },
+  "d497d978": {
+    "productId": "d497d978-8b20-4f59-b3b5-78e14b6d0761",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "e1f92398": {
+    "productId": "e1f92398-c3a5-4777-a6cb-36b837f82d84",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "327b9dc5": {
+    "productId": "327b9dc5-9654-4c2e-93e3-fcc19973b591",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "1c519f90": {
+    "productId": "1c519f90-081a-4725-959c-170699c02742",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
