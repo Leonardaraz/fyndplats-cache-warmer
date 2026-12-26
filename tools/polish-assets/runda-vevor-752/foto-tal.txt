@@ -1,0 +1,24 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+077d17d7 4 13 fot = 4 m
+074dea9d 5 2 x 2 tum = 5 x 5 cm
+074dea9d 316 T316 i källan
+08f23031 2,15 2150 mm
+08f23031 28 28 cm borsthuvud i källan
+08f23031 180 180 grader i källan
+1025c01f 4 1/4 tum i källan
+1025c01f 8 7/8 tum i källan
+1025c01f 90 90 grader i källan
+0a4c0921 2007 årsmodell i källan
+0a4c0921 2018 årsmodell i källan
+0a4c0921 2019 årsmodell i källan
+0a4c0921 227 227 kg i källan
+0e9c0843 101,6 1016 mm
+0e9c0843 152,4 1524 mm
+0e9c0843 2 2,0 mm i källan
+0e9c0843 10 10 cm i källan
+438d0c32 76 76,20 mm
+438d0c32 102 101,6 mm avrundat
+438d0c32 10 10 minuter i källan
+438d0c32 4 4-pack
+0a4c0921 152 152,4 mm i källan
