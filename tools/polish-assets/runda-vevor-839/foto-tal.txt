@@ -1,0 +1,4 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+0fdbb586 4,3 ur variantens avläsning eller omräknat
+0fdbb586 6,0 ur variantens avläsning eller omräknat
