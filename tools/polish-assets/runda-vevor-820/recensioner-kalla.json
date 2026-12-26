@@ -1,0 +1,127 @@
+{
+  "8fc9e4e2": {
+    "productId": "8fc9e4e2-1dd7-4986-bbc6-1b70610f9f31",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "b0b5e146": {
+    "productId": "b0b5e146-a747-4208-8274-976400affaba",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-y8bn8o",
+        "betyg": 5,
+        "datum": "2026-10-26",
+        "foton": 0,
+        "text": "Does what I needed it to do..drive seals. Ton of sizes to pick from."
+      },
+      {
+        "id": "gen-1yz9ya",
+        "betyg": 5,
+        "datum": "2026-10-26",
+        "foton": 0,
+        "text": "First impressions, the case is robust, not like the average blown mold cases, and the driver is knurled and pretty heavy, and the dies are simple plate, good price, good tool"
+      }
+    ]
+  },
+  "5a09de0d": {
+    "productId": "5a09de0d-c1cc-4043-bdc1-1ca6e77406de",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-kb756u",
+        "betyg": 5,
+        "datum": "2026-01-12",
+        "foton": 0,
+        "text": "The round cutlery set is complete, with a gentle off-white color, and is sufficient for group meals."
+      },
+      {
+        "id": "gen-1ler6ki",
+        "betyg": 5,
+        "datum": "2025-11-14",
+        "foton": 0,
+        "text": "Zeer mooi servies dat perfect past bij al mijn andere zaken en dat voor een zeer lage prijs."
+      }
+    ]
+  },
+  "f9eea8f5": {
+    "productId": "f9eea8f5-5f27-4323-ac3e-353040f25bd7",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "683ef8e8": {
+    "productId": "683ef8e8-76a2-469e-a4dd-6c86f66d7a35",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": [
+      {
+        "id": "gen-tqbfwh",
+        "betyg": 5,
+        "datum": "2026-10-26",
+        "foton": 1,
+        "text": "Poręcze wspaniale spełniają swoją rolę, montaż poręczy przebiegł według w/g instrukcji. Poręcze są bardzo estetyczne. Polecam."
+      }
+    ]
+  },
+  "855b2a84": {
+    "productId": "855b2a84-b2cc-49c8-8a66-5901ed1d768e",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "92e306f2": {
+    "productId": "92e306f2-d064-4868-8632-6856d570d402",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-103roat",
+        "betyg": 5,
+        "datum": "2026-10-10",
+        "foton": 0,
+        "text": "Used it on a pool coping replacement. Taped to sides and caught all the debrie as i removed and replaced the brick. Hardly anything in the pool."
+      },
+      {
+        "id": "gen-17ky44a",
+        "betyg": 4,
+        "datum": "2026-08-31",
+        "foton": 0,
+        "text": "Très bien apres une saison d'utilisation, elle n'a pas bougé malgré une utilisation casi quotidiennes"
+      }
+    ]
+  },
+  "2ef26336": {
+    "productId": "2ef26336-d5c9-4143-825c-da9208c6c3d2",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  }
+}
