@@ -1,0 +1,113 @@
+{
+  "50aa0701": {
+    "productId": "50aa0701-855b-4775-8484-8bcc16d63336",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "540bb6e2": {
+    "productId": "540bb6e2-6b63-4da8-9287-bf8c0d50be7e",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-16ko8nu",
+        "betyg": 5,
+        "datum": "2026-06-10",
+        "foton": 0,
+        "text": "Bought for my marketing office at work and the team loves it! It’s the perfect size to fit all our needs. It was easy to put together and durability is awesome. Most of the time it stays in our enclosed office but we did use at an event to have on display and it was really versatile to move from one space to another."
+      },
+      {
+        "id": "gen-w7ilae",
+        "betyg": 5,
+        "datum": "2026-02-02",
+        "foton": 0,
+        "text": "Used at show and they held a lot of material including the tri-fold brochures you can fit 2 in each slot. they fold up nice and we bungee corded each layer and put in truck saved us time at show set up and tear down. Highly recommend!"
+      }
+    ]
+  },
+  "621d396b": {
+    "productId": "621d396b-dcfa-4bb5-8a78-375d189d866c",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-smgkj0",
+        "betyg": 5,
+        "datum": "2026-01-30",
+        "foton": 0,
+        "text": "Great quality and price and exactly what i needed for a old house restoration and update."
+      }
+    ]
+  },
+  "65166ecd": {
+    "productId": "65166ecd-64fb-43e4-b2f8-472c42aa6b49",
+    "synliga": 0,
+    "dolda": 8,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-zqf3cl",
+        "betyg": 5,
+        "datum": "2026-01-07",
+        "foton": 0,
+        "text": "Absolutely love the look and function. 1000000% better than the pain in the butt metal mesh curtains!! A little on the pricy side for what it is..."
+      }
+    ]
+  },
+  "65fae336": {
+    "productId": "65fae336-9bc1-46fd-9ad7-681a4df83f55",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 1,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "6159f59c": {
+    "productId": "6159f59c-67f3-42a6-9e9d-3dc14135ce0b",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-xlwapx",
+        "betyg": 5,
+        "datum": "2026-10-12",
+        "foton": 0,
+        "text": "Stabil som satan. Köpte 3st till min billyft. Mycket nöjd. Klarar helt klart att man kör över med bil."
+      }
+    ]
+  },
+  "5ae978fa": {
+    "productId": "5ae978fa-afac-4c96-8f88-cc7222f5c71e",
+    "synliga": 0,
+    "dolda": 9,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "6025c0ee": {
+    "productId": "6025c0ee-afe6-4585-9824-c2a12767a66c",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": []
+  }
+}
