@@ -1,0 +1,35 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+f2ef6adf 3 ur variantens avläsning eller omräknat
+f2ef6adf 13 ur variantens avläsning eller omräknat
+f2ef6adf 50 ur variantens avläsning eller omräknat
+f2ef6adf 8 ur variantens avläsning eller omräknat
+f2ef6adf 29,5 ur variantens avläsning eller omräknat
+f2ef6adf 47 ur variantens avläsning eller omräknat
+f2ef6adf 295 ur variantens avläsning eller omräknat
+f2ef6adf 470 ur variantens avläsning eller omräknat
+f2ef6adf 2 ur variantens avläsning eller omräknat
+f2ef6adf 34,8 ur variantens avläsning eller omräknat
+f2ef6adf 34,78 ur variantens avläsning eller omräknat
+f2ef6adf 600 ur variantens avläsning eller omräknat
+f2ef6adf 350 ur variantens avläsning eller omräknat
+f2ef6adf 1140 ur variantens avläsning eller omräknat
+f2ef6adf 130 ur variantens avläsning eller omräknat
+f2ef6adf 500 ur variantens avläsning eller omräknat
+d491d24e 1,52 ur variantens avläsning eller omräknat
+d491d24e 4,57 ur variantens avläsning eller omräknat
+d491d24e 6,97 ur variantens avläsning eller omräknat
+d491d24e 6 ur variantens avläsning eller omräknat
+d491d24e 8,71 ur variantens avläsning eller omräknat
+d491d24e 1524 ur variantens avläsning eller omräknat
+d491d24e 4572 ur variantens avläsning eller omräknat
+d491d24e 75 ur variantens avläsning eller omräknat
+d491d24e 60 ur variantens avläsning eller omräknat
+d491d24e 180 ur variantens avläsning eller omräknat
+a91d453b 4 ur variantens avläsning eller omräknat
+a91d453b 5 ur variantens avläsning eller omräknat
+a91d453b 10 ur variantens avläsning eller omräknat
+a91d453b 35 ur variantens avläsning eller omräknat
+a91d453b 20 ur variantens avläsning eller omräknat
+a91d453b 25 ur variantens avläsning eller omräknat
+a91d453b 2,1 ur variantens avläsning eller omräknat
