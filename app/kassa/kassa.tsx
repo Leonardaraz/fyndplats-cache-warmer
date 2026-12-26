@@ -1720,6 +1720,7 @@ export function Kassa({
                     <span className={`${s.fraktPris} ${harKorg && fraktOre === 0 ? s.gratis : ""}`}>{harKorg ? (fraktOre === 0 ? "Fri frakt" : kr(fraktOre)) : belopp(null)}</span>
                   </span>
                   <span className={s.fraktTid}>{levDatum ? `Beräknad leverans ${levDatum}` : DELIVERY_TIME}</span>
+                  <span className={s.fraktTid}>Hem till dig eller till ett ombud nära dig</span>
                   <span className={s.fraktTid}>Från EU-lager · spårningslänk via e-post när paketet skickas</span>
                 </span>
               </div>
