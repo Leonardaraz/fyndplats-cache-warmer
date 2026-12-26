@@ -1,0 +1,18 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+e987b249 59 källans ingress, upp till 59 grader
+e987b249 5 källans namn, fem värmezoner
+a2917da9 25 källans punkt om marginal
+a2917da9 50 källans frekvens
+a2917da9 60 källans frekvens
+66761bff 300 källans räkneexempel
+66761bff 40 källans punkt om marginal
+66761bff 50 källans typskylt
+66761bff 60 källans typskylt
+395c2080 6 källans mått i fot omräknat i specen
+395c2080 3,5 källans mått i fot omräknat
+395c2080 2,5 källans mått i fot omräknat
+395c2080 1,5 källans mått förrum 5 fot
+395c2080 0,4 källans material
+e5188f40 1,5 källans specifikation
+e5188f40 6 källans arbetsrum
