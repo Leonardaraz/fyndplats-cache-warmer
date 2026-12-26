@@ -1,0 +1,64 @@
+{
+  "8ff025df": {
+    "productId": "8ff025df-5e08-4082-bab8-ab99b135b88f",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 6,
+    "attBesluta": []
+  },
+  "dd9b20b9": {
+    "productId": "dd9b20b9-47b3-4f0b-8c93-b12a5e4acc03",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "dce2467b": {
+    "productId": "dce2467b-1e82-47dc-905d-76af7b0bc5ae",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "c55793b0": {
+    "productId": "c55793b0-a7fd-4155-823c-40baf600a45b",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1qa6fpq",
+        "betyg": 5,
+        "datum": "2026-07-29",
+        "foton": 0,
+        "text": "Landing gear fit nicely and runs very quietly! No complaints"
+      }
+    ]
+  },
+  "07d34a6c": {
+    "productId": "07d34a6c-8675-4007-91a8-740208c5663c",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "3d121ec7": {
+    "productId": "3d121ec7-cf1c-48f8-92f3-267b25421340",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
