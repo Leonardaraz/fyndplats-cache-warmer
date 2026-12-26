@@ -8,6 +8,4 @@ f58ca52f 8 källans 8 år och 8 tum
 f58ca52f 200 källans 200 mm
 f58ca52f 3 källans tre höjdlägen
 4752705a 2 källans två cyklar
-5b703ac7 4,5 källans 4,5 till 30 kg
-5b703ac7 30 källans 4,5 till 30 kg
 260faa41 3 källans tre lager
