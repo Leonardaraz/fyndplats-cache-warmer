@@ -1,0 +1,742 @@
+{
+ "runda": "runda-kombi-23",
+ "produkter": [
+  {
+   "kort": "1a279d1a",
+   "pid": "1a279d1a-96ad-4b92-a861-1014bf9f25cd",
+   "namn": "Sandankare i rostfritt stål, 45 eller 91 cm",
+   "slug": "sandankare-rostfritt-316",
+   "html": "<p>Ett skruvankare som håller båten eller vattenskotern kvar vid stranden och sandbanken.</p>\n\n<h2>Skruvas ner för hand</h2>\n<p>Det T-formade handtaget med skumgrepp vrider ner skruven i sanden och lyfts av efteråt.</p>\n\n<h2>Linan fjädrar</h2>\n<p>Den elastiska förtöjningslinan tar upp ryck från vågor och svall.</p>\n\n<h2>Tål salt vatten</h2>\n<p>Stål i kvalitet 316 står emot rost i både hav och insjö.</p>\n\n<h2>Två längder</h2>\n<p>45 cm för båtar under 6 meter och 91 cm för båtar under 7,5 meter.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>316 rostfritt stål</p></li>\n<li><p>45 eller 91 cm</p></li>\n<li><p>Avtagbart handtag</p></li>\n<li><p>Elastisk lina</p></li>\n<li><p>Bärväska</p></li>\n<li><p>För sand och grunt vatten</p></li>\n<li><p>Skumgrepp</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Material:</span> 316 rostfritt stål</p></li>\n<li><p><span style=\"font-weight: 700\">Längd:</span> 45 cm eller 91 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> cirka 1,4 kg eller 2,3 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Handtag:</span> 25 cm, avtagbart med skumgrepp</p></li>\n<li><p><span style=\"font-weight: 700\">Båtlängd:</span> under 6 meter för den korta, under 7,5 meter för den långa</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Skölj av sand och salt med sötvatten, torka och förvara i väskan.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken längd ska jag välja?</span></p>\n<p>Den korta till båtar under 6 meter och den långa till båtar under 7,5 meter.</p>\n<p><span style=\"font-weight: 700\">Hur fäster jag båten?</span></p>\n<p>Knyt den medföljande elastiska linan i ankarets ögla och i båten.</p>\n<p><span style=\"font-weight: 700\">Vilket underlag passar den?</span></p>\n<p>Sand, till exempel stränder, sandbankar och grunt vatten.</p>\n<p><span style=\"font-weight: 700\">Går handtaget att ta av?</span></p>\n<p>Ja, lyft av det när ankaret sitter.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Kontrollera att ankaret sitter fast innan du lämnar båten.</li>\n<li>Ha uppsikt över båten vid vind och vågor.</li>\n<li>Använd fler förtöjningar vid hårt väder.</li>\n<li>Se upp för den vassa spetsen och skruven.</li>\n<li>Skruva upp ankaret före avfärd.</li>\n</ul>",
+   "seoTitel": "Sandankare i rostfritt stål | Fyndplats",
+   "seoBesk": "Skruvankare i 316 rostfritt stål för strand och sandbank, med avtagbart handtag, elastisk lina och väska. 45 eller 91 cm.",
+   "media": [
+    {
+     "id": "b379ce_3d1f55d643fa49eb9a77bfa8ef04d95c~mv2.jpg",
+     "altText": "Kort sandankare med handtag i svart skum"
+    },
+    {
+     "id": "b379ce_37ca4c136bbc41d184e1c8e426396f7f~mv2.jpg",
+     "altText": "Ankaret nedskruvat i sanden med lina till båten"
+    },
+    {
+     "id": "b379ce_0083913a768a429fa933887f56e71c8f~mv2.jpg",
+     "altText": "Ankare med lina och bärväska"
+    },
+    {
+     "id": "b379ce_6355ebb5ca23431db07434b6246bb312~mv2.jpg",
+     "altText": "Skruven och spetsen på nära håll"
+    },
+    {
+     "id": "b379ce_bdc6f01cdd804e3fb0995fcea76439c4~mv2.jpg",
+     "altText": "Ankaret bredvid det avtagna handtaget"
+    },
+    {
+     "id": "b379ce_fe9e81e859674d0e99960468d6157716~mv2.jpg",
+     "altText": "Ankarstången med ögla och skruv"
+    },
+    {
+     "id": "b379ce_df79878650e74c889c4e5ededcb98c8a~mv2.jpg",
+     "altText": "Långt sandankare med handtag"
+    },
+    {
+     "id": "b379ce_389c035704414c808092e9229d23884b~mv2.jpg",
+     "altText": "Långt ankare med lina och väska"
+    },
+    {
+     "id": "b379ce_c8b98bb14a424e1fbb31e0b1fedcdef0~mv2.jpg",
+     "altText": "Långt ankare liggande snett med lina i öglan"
+    },
+    {
+     "id": "b379ce_7e0f2a06c8ab45ef9b566afa25d5237d~mv2.jpg",
+     "altText": "Långt ankare bredvid det avtagna handtaget"
+    },
+    {
+     "id": "b379ce_3eed710896284c1fbd79f58481fa8c37~mv2.jpg",
+     "altText": "Långa ankarstången med ögla och skruv"
+    }
+   ],
+   "kat": [
+    "Sport & Fritid",
+    "Båt & vattensport"
+   ],
+   "varianter": 2,
+   "textHash": "012d4f132a0b5365",
+   "textTecken": 2226
+  },
+  {
+   "kort": "edc14154",
+   "pid": "edc14154-230c-460a-ac88-cd72285d83df",
+   "namn": "Läsbänk för barn med sex fack och tre tyglådor",
+   "slug": "lasbank-barn-bokhylla-tyglador",
+   "html": "<p>En vit bänk där barnet kan sitta och läsa, med böcker och leksaker nära till hands.</p>\n\n<h2>En egen läshörna</h2>\n<p>Sitsen har en mjuk och avtagbar dyna på 89 x 34 cm.</p>\n\n<h2>Lådorna går att flytta</h2>\n<p>De tre tyglådorna kan stå under sitsen eller i facken på sidan.</p>\n\n<h2>Tippskydd och rundade hörn</h2>\n<p>Förankra bänken i väggen med tippskyddet. Hörnen är rundade.</p>\n\n<h2>Märkta delar</h2>\n<p>Delarna är märkta och anvisningen går steg för steg.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Sitsen bär 36 kg</p></li>\n<li><p>Sex fack</p></li>\n<li><p>Tre tyglådor</p></li>\n<li><p>Avtagbar dyna</p></li>\n<li><p>Tippskydd</p></li>\n<li><p>Rundade hörn</p></li>\n<li><p>Vit med grå dyna</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 109,3 x 40,2 x 76 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Dyna:</span> 89 x 34 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Sittkapacitet:</span> 36 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Per fack:</span> 9 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 26 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> vit med grå lådor och dyna</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av med en lätt fuktad trasa. Borsta eller torka av dynan och tyglådorna.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur mycket bär sitsen?</span></p>\n<p>36 kg, och varje fack 9 kg.</p>\n<p><span style=\"font-weight: 700\">Går lådorna att sätta på olika ställen?</span></p>\n<p>Ja, de passar både under sitsen och i sidofacken.</p>\n<p><span style=\"font-weight: 700\">Följer böcker och gosedjur med?</span></p>\n<p>Bänken levereras med dyna och tre tyglådor, övriga saker köps separat.</p>\n<p><span style=\"font-weight: 700\">Måste den sättas ihop?</span></p>\n<p>Ja, delarna är märkta och anvisning följer med.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Förankra bänken i väggen med tippskyddet.</li>\n<li>Bänken är till för att sitta på, klättring på hyllorna kan välta den.</li>\n<li>Högst 36 kg på sitsen.</li>\n<li>Ha uppsikt över små barn.</li>\n</ul>",
+   "seoTitel": "Läsbänk för barn med förvaring, vit | Fyndplats",
+   "seoBesk": "Vit förvaringsbänk för barnrummet med sittdyna, sex fack och tre grå tyglådor. Sitsen bär 36 kg. Mått 109 x 40 x 76 cm.",
+   "media": [
+    {
+     "id": "b379ce_8068fe87a72741408769d846a0c1e8cf~mv2.jpg",
+     "altText": "Vit läsbänk med grå tyglådor under sitsen"
+    },
+    {
+     "id": "b379ce_27b46b9ac0da4a4ab0b58f0f5e1d411a~mv2.jpg",
+     "altText": "Barn läser på bänken i ett barnrum"
+    },
+    {
+     "id": "b379ce_e61cd0bdd7814d869fb998c6ba1fd60b~mv2.jpg",
+     "altText": "Bänken med böcker i facken och lådor på sidan"
+    },
+    {
+     "id": "b379ce_17e2fed1d6c2459da2e424959c1fc9a5~mv2.jpg",
+     "altText": "Tom bänk med lådorna i sidofacken"
+    },
+    {
+     "id": "b379ce_2489a41f27c94f728327108f4cf9cbcd~mv2.jpg",
+     "altText": "Bänken rakt framifrån"
+    }
+   ],
+   "kat": [
+    "Barn & Familj",
+    "Barnmöbler"
+   ],
+   "sku": "FP-lasbank-barn",
+   "variantId": "5c429a93-8b36-4004-822e-0565f980889b",
+   "textHash": "f4681c62aa898a24",
+   "textTecken": 2075
+  },
+  {
+   "kort": "12bec928",
+   "pid": "12bec928-5718-4848-bad1-4798fc85e6b3",
+   "namn": "Trehjuling med föräldrahandtag och sufflett, 1 till 5 år",
+   "slug": "trehjuling-foraldrahandtag-sufflett",
+   "html": "<p>En trehjuling som följer barnet från de första turerna bakom föräldern till egen trampning.</p>\n\n<h2>Sex lägen</h2>\n<p>Ställ om den efter hand som barnet växer, från vuxenstyrd till egen cykling.</p>\n\n<h2>Föräldern styr</h2>\n<p>Handtaget har fyra höjder och styret går att fälla ihop inför förvaring och resor.</p>\n\n<h2>Stadig konstruktion</h2>\n<p>Triangelformad ram, breda hjul i EVA, dubbla bromsar bak och räcken runt sitsen.</p>\n\n<h2>Skugga och förvaring</h2>\n<p>Suffletten skyddar mot sol och korgen tar med sig småsaker.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Ålder 1 till 5 år</p></li>\n<li><p>Föräldrahandtag</p></li>\n<li><p>Sufflett</p></li>\n<li><p>Sex lägen</p></li>\n<li><p>Korg för småsaker</p></li>\n<li><p>Justerbar sits</p></li>\n<li><p>Blå och svart</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 97 x 54 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Handtagshöjd:</span> 80, 90, 94 eller 98 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 9 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Maxlast:</span> 25 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> kolstål, EVA och nylon</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> blå och svart</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av ram och hjul med en fuktig trasa och förvara den torrt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Från vilken ålder passar den?</span></p>\n<p>Från 12 månader upp till 5 år.</p>\n<p><span style=\"font-weight: 700\">Hur tungt får barnet väga?</span></p>\n<p>Högst 25 kg.</p>\n<p><span style=\"font-weight: 700\">Går höjden på handtaget att ändra?</span></p>\n<p>Ja, det finns fyra lägen.</p>\n<p><span style=\"font-weight: 700\">Går den att fälla ihop?</span></p>\n<p>Styret går att fälla ihop för förvaring och resor.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Ha alltid en vuxen nära barnet.</li>\n<li>Använd räcket runt sitsen när du skjuter.</li>\n<li>Cykla på plan mark långt från trappor, vägar och vatten.</li>\n<li>Sätt på barnet en hjälm vid cykling.</li>\n<li>Högst 25 kg.</li>\n</ul>",
+   "seoTitel": "Trehjuling med föräldrahandtag 1 till 5 år | Fyndplats",
+   "seoBesk": "Trehjuling i blått och svart för barn 1 till 5 år med föräldrahandtag, sufflett och korg. Handtaget ställs i fyra höjder.",
+   "media": [
+    {
+     "id": "b379ce_225413a54df44ae3b0a73b18349abfaa~mv2.jpg",
+     "altText": "Blå trehjuling med sufflett och föräldrahandtag"
+    },
+    {
+     "id": "b379ce_1aabec8bb78d43ae85f75172a3578373~mv2.jpg",
+     "altText": "Familj på promenad med barnet i trehjulingen"
+    },
+    {
+     "id": "b379ce_38b30ebf42174dab8ef5a42c868599b0~mv2.jpg",
+     "altText": "Trehjulingen snett framifrån och en mindre vy av ett annat läge"
+    },
+    {
+     "id": "b379ce_da2e629f5bb04baf9643089d25aa53b6~mv2.jpg",
+     "altText": "Trehjulingen sedd framifrån"
+    },
+    {
+     "id": "b379ce_d0d65f2d9cb043d189749000a9bb4d9c~mv2.jpg",
+     "altText": "Trehjulingen med trampor sedd snett"
+    },
+    {
+     "id": "b379ce_627566b6837e4eeaae2d53c439ce21be~mv2.jpg",
+     "altText": "Trehjulingen bakifrån med korg"
+    }
+   ],
+   "kat": [
+    "Barn & Familj",
+    "Utelek & Spel"
+   ],
+   "sku": "FP-trehjuling-6i1",
+   "variantId": "a9b120cc-d147-4594-8f3d-ffb3a07086d6",
+   "textHash": "8057200ae7dfaa99",
+   "textTecken": 2098
+  },
+  {
+   "kort": "c2982314",
+   "pid": "c2982314-55c3-4f67-b94c-6e987e6795b2",
+   "namn": "Chinsställ med dipstation, tolv höjder",
+   "slug": "chinsstall-dipstation-12-hojder",
+   "html": "<p>Ett fristående träningsställ för hemmet där du kör chins, dips, armhävningar och benlyft på samma plats.</p>\n\n<h2>Höjd efter dig</h2>\n<p>Den övre stången ställs i tolv lägen mellan 186 och 236 cm.</p>\n\n<h2>Stadig bas</h2>\n<p>H-formad fot med fyra halkfria sugfötter och rör i kolstål.</p>\n\n<h2>Mjukt stöd</h2>\n<p>Rygg och armstöd i PVC, och ryggdynan flyttas i fyra lägen.</p>\n\n<h2>Många övningar</h2>\n<p>Träna rygg, axlar, armar, mage och ben.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Bär upp till 150 kg</p></li>\n<li><p>Tolv höjder</p></li>\n<li><p>H-formad bas</p></li>\n<li><p>Ryggdyna i fyra lägen</p></li>\n<li><p>Sugfötter</p></li>\n<li><p>Rör i kolstål</p></li>\n<li><p>Vikt 21 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Maxlast:</span> 150 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Höjd:</span> 186 till 236 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Golvyta:</span> 91 x 98 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Rör:</span> 1,5 mm kolstål</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 21 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Stöd:</span> PVC</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av dynor och handtag efter passet och dra efter skruvarna då och då.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur högt blir stället?</span></p>\n<p>Mellan 186 och 236 cm beroende på läge, räkna med plats för huvudet ovanför.</p>\n<p><span style=\"font-weight: 700\">Vilka övningar kan jag göra?</span></p>\n<p>Chins, dips, benlyft, armhävningar och omvända roddar.</p>\n<p><span style=\"font-weight: 700\">Måste det skruvas fast i golvet?</span></p>\n<p>Det står fritt på sin H-formade bas.</p>\n<p><span style=\"font-weight: 700\">Går ryggdynan att flytta?</span></p>\n<p>Ja, framåt och bakåt i fyra lägen.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Ställ det på plant och hårt golv.</li>\n<li>Högst 150 kg.</li>\n<li>Dra åt alla skruvar och låspinnar före passet.</li>\n<li>Gör lugna rörelser, kraftiga svingar kan få stället att vicka.</li>\n<li>Håll barn och husdjur borta under träningen.</li>\n</ul>",
+   "seoTitel": "Chinsställ och dipstation 150 kg | Fyndplats",
+   "seoBesk": "Fristående ställ för chins, dips och benlyft med tolv höjder från 186 till 236 cm och H-formad bas med sugfötter. Bär 150 kg.",
+   "media": [
+    {
+     "id": "b379ce_ca0e9bfdcb694ec8b43d8ad09b7847bc~mv2.jpg",
+     "altText": "Svart chinsställ sett framifrån"
+    },
+    {
+     "id": "b379ce_8b690abbb3c54318af7598b4c3579725~mv2.jpg",
+     "altText": "Man tränar på ställets låga handtag"
+    },
+    {
+     "id": "b379ce_858db9737bd3402b803ef3f1071eecff~mv2.jpg",
+     "altText": "Stället snett framifrån och en man som gör chins"
+    },
+    {
+     "id": "b379ce_4c4fe324aae8404bb33eab5956c2834f~mv2.jpg",
+     "altText": "Stället med dynor och handtag"
+    },
+    {
+     "id": "b379ce_ebe439611c6142938adc459cd32778b4~mv2.jpg",
+     "altText": "Stället sett från sidan"
+    },
+    {
+     "id": "b379ce_ff7cb33ff4f74e5883424bacd3ad4cdb~mv2.jpg",
+     "altText": "Svart träningsställ snett från sidan"
+    }
+   ],
+   "kat": [
+    "Sport & Fritid",
+    "Träning & Gym"
+   ],
+   "sku": "FP-chinsstall-dip",
+   "variantId": "ace5b457-bd9f-453e-862e-d68e8e3c10b5",
+   "textHash": "2bdc63eec7d9bab6",
+   "textTecken": 2095
+  },
+  {
+   "kort": "c9f5e480",
+   "pid": "c9f5e480-042c-46a9-aac3-cb9d1165d2c9",
+   "namn": "Chinsställ med motståndsband och dipstation",
+   "slug": "chinsstall-dipstation-motstandsband",
+   "html": "<p>Ett träningsställ med chinsstång, dipstöd och motståndsband, för hela överkroppen hemma.</p>\n\n<h2>Band för fler övningar</h2>\n<p>De röda banden med handtag ger drag och pressövningar vid sidan av chins och dips.</p>\n\n<h2>Tolv höjder</h2>\n<p>Den övre stången ställs mellan 186 och 236 cm.</p>\n\n<h2>Stabil fot</h2>\n<p>H-formad bas med fyra halkfria sugfötter.</p>\n\n<h2>Mjuka dynor</h2>\n<p>Rygg och armstöd i PVC, och ryggdynan går att flytta i fyra lägen.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Bär upp till 150 kg</p></li>\n<li><p>Motståndsband</p></li>\n<li><p>Tolv höjder</p></li>\n<li><p>Dipstöd</p></li>\n<li><p>H-formad bas</p></li>\n<li><p>Ryggdyna i fyra lägen</p></li>\n<li><p>Vikt 21,5 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Maxlast:</span> 150 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Höjd:</span> 186 till 236 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Golvyta:</span> 91 x 98 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Rör:</span> 1,5 mm kolstål</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 21,5 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Stöd:</span> PVC</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av dynor, band och handtag efter passet och dra efter skruvarna då och då.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vad gör banden?</span></p>\n<p>De ger motstånd i drag och pressrörelser med handtagen.</p>\n<p><span style=\"font-weight: 700\">Hur högt går stången?</span></p>\n<p>Upp till 236 cm.</p>\n<p><span style=\"font-weight: 700\">Hur mycket bär stället?</span></p>\n<p>150 kg.</p>\n<p><span style=\"font-weight: 700\">Får det plats hemma?</span></p>\n<p>Golvytan är cirka 91 x 98 cm, och ovanför stången ska huvudet få plats.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Kontrollera band och karbinhakar före passet och byt skadade band.</li>\n<li>Ställ det på plant och hårt golv.</li>\n<li>Högst 150 kg.</li>\n<li>Gör lugna rörelser så att stället står stilla.</li>\n<li>Håll barn borta under träningen.</li>\n</ul>",
+   "seoTitel": "Chinsställ med motståndsband 150 kg | Fyndplats",
+   "seoBesk": "Träningsställ för chins och dips med motståndsband och handtag, tolv höjder från 186 till 236 cm. H-formad bas, bär 150 kg.",
+   "media": [
+    {
+     "id": "b379ce_cb8408c619494eaaaea111ba841177cc~mv2.jpg",
+     "altText": "Chinsställ med röda motståndsband framifrån"
+    },
+    {
+     "id": "b379ce_d4792f44b1af4693818126bf70760849~mv2.jpg",
+     "altText": "Man tränar med handtagen på stället"
+    },
+    {
+     "id": "b379ce_569338e564454ad3ab1831c950936b36~mv2.jpg",
+     "altText": "Stället snett och en man som gör chins"
+    },
+    {
+     "id": "b379ce_53d7089f67ad406dba4b3cac06e9407f~mv2.jpg",
+     "altText": "Stället med dipstöd och band"
+    },
+    {
+     "id": "b379ce_6e7d4c148b684486a9a884dd757702ef~mv2.jpg",
+     "altText": "Stället sett från sidan med band"
+    },
+    {
+     "id": "b379ce_939917d61dfd4e5cb4c7f6a309b22ea6~mv2.jpg",
+     "altText": "Svart ställ med röda band snett framifrån"
+    }
+   ],
+   "kat": [
+    "Sport & Fritid",
+    "Träning & Gym"
+   ],
+   "sku": "FP-chinsstall-band",
+   "variantId": "d6f40fc8-2d48-4f9f-bfbf-0c9fca7c6187",
+   "textHash": "33f020e290fbf277",
+   "textTecken": 2025
+  },
+  {
+   "kort": "06bc9681",
+   "pid": "06bc9681-d790-4343-9013-bf2479843cf2",
+   "namn": "Chinsställ med stödplatta och dipstation",
+   "slug": "chinsstall-stodplatta-dips",
+   "html": "<p>Ett kraftigt träningsställ med en stödplatta som gör det lättare att komma igång.</p>\n\n<h2>Stöd när du börjar</h2>\n<p>Den fällbara plattan hjälper till under övningen så att de första repetitionerna blir lättare.</p>\n\n<h2>Nio höjder</h2>\n<p>Den övre stången ställs mellan 185 och 220 cm.</p>\n\n<h2>Armbågsstöd i tre lägen</h2>\n<p>Ställ stöden efter armarnas längd.</p>\n\n<h2>Rejäl fot</h2>\n<p>H-formad bas med sugfötter och rör i kolstål.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Bär upp till 145 kg</p></li>\n<li><p>Fällbar stödplatta</p></li>\n<li><p>Nio höjder</p></li>\n<li><p>Armbågsstöd i tre lägen</p></li>\n<li><p>H-formad bas</p></li>\n<li><p>Röda dynor</p></li>\n<li><p>Vikt 29,2 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Maxlast:</span> 145 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Höjd:</span> 185 till 220 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Golvyta:</span> 111 x 98 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Rör:</span> 1,5 mm kolstål</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 29,2 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Stöd:</span> PVC</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av dynor och handtag efter passet och dra efter rattar och skruvar då och då.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vad är stödplattan till för?</span></p>\n<p>Den stöder under övningarna så att den som börjar kan träna sig upp.</p>\n<p><span style=\"font-weight: 700\">Går den att fälla undan?</span></p>\n<p>Ja, den kan läggas platt och låsas.</p>\n<p><span style=\"font-weight: 700\">Hur hög blir ställningen?</span></p>\n<p>Mellan 185 och 220 cm.</p>\n<p><span style=\"font-weight: 700\">Hur mycket bär den?</span></p>\n<p>145 kg.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Lås stödplattan innan du lägger vikt på den.</li>\n<li>Ställ stället på plant och hårt golv.</li>\n<li>Högst 145 kg.</li>\n<li>Dra åt skruvar och låsrattar före passet.</li>\n<li>Håll barn borta under träningen.</li>\n</ul>",
+   "seoTitel": "Chinsställ med stödplatta 145 kg | Fyndplats",
+   "seoBesk": "Träningsställ med fällbar stödplatta, armbågsstöd i tre lägen och nio höjder från 185 till 220 cm. Bär 145 kg.",
+   "media": [
+    {
+     "id": "b379ce_b47937a1139d4b6fb8b2915b8a6b8255~mv2.jpg",
+     "altText": "Chinsställ med röda dynor sett framifrån"
+    },
+    {
+     "id": "b379ce_872678fa294040109f7730af90255b45~mv2.jpg",
+     "altText": "Man gör benlyft på ställets armstöd"
+    },
+    {
+     "id": "b379ce_855b7012d3ab4ba796b0d521aaaa329a~mv2.jpg",
+     "altText": "Stället snett och en man som gör chins"
+    },
+    {
+     "id": "b379ce_18f3e40ee42a41218c7302cf4be8787f~mv2.jpg",
+     "altText": "Stället med stödplattan utfälld"
+    },
+    {
+     "id": "b379ce_e1b4d65b88e643a7bc4ecdef0ecff1f3~mv2.jpg",
+     "altText": "Stället sett snett bakifrån"
+    },
+    {
+     "id": "b379ce_c5856016d7054c0986db57fa69fd6cc1~mv2.jpg",
+     "altText": "Stället sett från sidan"
+    }
+   ],
+   "kat": [
+    "Sport & Fritid",
+    "Träning & Gym"
+   ],
+   "sku": "FP-chinsstall-platta",
+   "variantId": "51f887f6-63a1-4f69-89fb-6e235fdb6596",
+   "textHash": "d1539b0f166bd77a",
+   "textTecken": 1998
+  },
+  {
+   "kort": "c57d1cd1",
+   "pid": "c57d1cd1-9698-4e16-9de4-58fdbb14e72f",
+   "namn": "Serveringslucka i aluminium för matvagn",
+   "slug": "serveringslucka-aluminium-matvagn",
+   "html": "<p>En uppfällbar lucka i aluminium som blir försäljningsfönster på matvagnen, kiosken eller marknadsståndet.</p>\n\n<h2>Öppnar uppåt</h2>\n<p>Luckan lyfts 85 grader på två stänger och ger tak mot regn och sol över kunden.</p>\n\n<h2>Klar ruta eller tät skiva</h2>\n<p>Storleken 915 x 915 mm har en akrylruta på 4 mm. De tre större har en skiva i aluminiumkomposit.</p>\n\n<h2>Stängs och låses</h2>\n<p>Inbyggt handtag och lås håller luckan stängd vid körning och parkering.</p>\n\n<h2>Ram i aluminium</h2>\n<p>Tjock aluminiumram med inbränd lack och galvaniserade delar.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Fyra storlekar</p></li>\n<li><p>Öppnar 85 grader</p></li>\n<li><p>Handtag och lås</p></li>\n<li><p>Aluminiumram</p></li>\n<li><p>Två lyftstänger</p></li>\n<li><p>Akryl eller komposit</p></li>\n<li><p>Fungerar som tak</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">915 x 915 mm:</span> yttermått 943 x 943 x 80 mm, vikt 9,6 kg, klar akrylruta</p></li>\n<li><p><span style=\"font-weight: 700\">1346 x 838 mm:</span> yttermått 1374 x 866 x 80 mm, vikt 11,6 kg, kompositskiva</p></li>\n<li><p><span style=\"font-weight: 700\">1524 x 915 mm:</span> yttermått 1552 x 943 x 80 mm, vikt 14,1 kg, kompositskiva</p></li>\n<li><p><span style=\"font-weight: 700\">1880 x 1016 mm:</span> yttermått 1908 x 1044 x 80 mm, vikt 17 kg, kompositskiva</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> aluminiumlegering</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av ramen och rutan med mild såpa och en mjuk trasa. Akryl repas lätt av grova svampar.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken storlek har klar ruta?</span></p>\n<p>Den minsta har akrylruta. De tre större levereras med tät kompositskiva.</p>\n<p><span style=\"font-weight: 700\">Hur stort hål ska sågas?</span></p>\n<p>Hålet ska matcha måttet i storleksvalet, det är installationsmåttet.</p>\n<p><span style=\"font-weight: 700\">Går den att låsa?</span></p>\n<p>Ja, den har inbyggt handtag och lås.</p>\n<p><span style=\"font-weight: 700\">Kan jag byta skivan mot en ruta?</span></p>\n<p>På de större storlekarna går skivan att byta mot en ruta som köps separat.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Ta hjälp av en person till vid montering.</li>\n<li>Stäng och lås luckan före körning.</li>\n<li>Håll fingrarna borta från gångjärn och stänger.</li>\n<li>Montera luckan i en vägg som bär dess vikt.</li>\n<li>Markera luckan så att förbipasserande ser när den är öppen.</li>\n</ul>",
+   "seoTitel": "Serveringslucka i aluminium till matvagn | Fyndplats",
+   "seoBesk": "Uppfällbar serveringslucka i aluminium för matvagn eller kiosk. Öppnar 85 grader på två stänger, med handtag och lås.",
+   "media": [
+    {
+     "id": "b379ce_1bcf8348cf2e4f2aa17cf7fc79bc3a03~mv2.jpg",
+     "altText": "Lucka med klar ruta uppfälld på två stänger"
+    },
+    {
+     "id": "b379ce_2ec6a07cf2ea42529c0214f56c14cb73~mv2.jpg",
+     "altText": "Luckan med närbild på akrylrutans kant"
+    },
+    {
+     "id": "b379ce_10d349b440af47439dcfe815e320ee24~mv2.jpg",
+     "altText": "Uppfälld lucka med klar ruta sedd framifrån"
+    },
+    {
+     "id": "b379ce_0ea0d9420ed3485c8147f06dfde2c7ba~mv2.jpg",
+     "altText": "Luckan med klar ruta sedd från sidan"
+    },
+    {
+     "id": "b379ce_4ae5712fc51941698fad4a8bf90a883a~mv2.jpg",
+     "altText": "Stängd lucka med klar ruta och handtag"
+    },
+    {
+     "id": "b379ce_96e9f873ee784fd18d19abbf51b84758~mv2.jpg",
+     "altText": "Lucka med tät skiva uppfälld på två stänger"
+    },
+    {
+     "id": "b379ce_c1a11d92e3d14576b58f900e1b121399~mv2.jpg",
+     "altText": "Luckan med tät skiva och en matvagn infälld"
+    },
+    {
+     "id": "b379ce_cd18b957297044bfaa79f2a96af0bd25~mv2.jpg",
+     "altText": "Uppfälld lucka med skiva sedd framifrån"
+    },
+    {
+     "id": "b379ce_562aa481f6704fc3ab104577d7fd5bfd~mv2.jpg",
+     "altText": "Lucka med skiva sedd snett från sidan"
+    },
+    {
+     "id": "b379ce_bf45f69ddb2042b093d3f8bef09b24b4~mv2.jpg",
+     "altText": "Stängd lucka med tät skiva och handtag"
+    },
+    {
+     "id": "b379ce_50a9b0b1ebab40b9bf548f35916557bf~mv2.jpg",
+     "altText": "Bred uppfälld lucka med kompositskiva"
+    },
+    {
+     "id": "b379ce_4919cb369bb842aeb4c1454312137f51~mv2.jpg",
+     "altText": "Bred lucka och en glassbil som exempel"
+    },
+    {
+     "id": "b379ce_143740d7713f483a8be709c756699f1e~mv2.jpg",
+     "altText": "Bred lucka uppfälld framifrån"
+    },
+    {
+     "id": "b379ce_cfb254a8aa07418d844eff6e5a343b6f~mv2.jpg",
+     "altText": "Bred lucka sedd snett från sidan"
+    },
+    {
+     "id": "b379ce_557333b05b554e8681130dd21718f1b9~mv2.jpg",
+     "altText": "Extra bred lucka uppfälld på stänger"
+    },
+    {
+     "id": "b379ce_70b25f11cdb846b788c83137e95d7bdc~mv2.jpg",
+     "altText": "Extra bred lucka och en glassbil som exempel"
+    },
+    {
+     "id": "b379ce_5a35644c9fa54b9fa35d5da68801135c~mv2.jpg",
+     "altText": "Extra bred lucka sedd framifrån"
+    },
+    {
+     "id": "b379ce_33b213ef8e4a40b5aa447467350cb009~mv2.jpg",
+     "altText": "Extra bred lucka sedd från sidan"
+    },
+    {
+     "id": "b379ce_837143c236584722bfafa265d6c7819d~mv2.jpg",
+     "altText": "Extra bred stängd lucka med handtag"
+    }
+   ],
+   "kat": [
+    "Företag & Proffs",
+    "Butik, evenemang & trafik"
+   ],
+   "varianter": 4,
+   "textHash": "f7851b644e00d5cb",
+   "textTecken": 2473
+  },
+  {
+   "kort": "fdc40518",
+   "pid": "fdc40518-1400-4b30-99eb-42b0ca021d03",
+   "namn": "Golvstol med delat ryggstöd i fem lägen",
+   "slug": "golvstol-fem-lagen-svart",
+   "html": "<p>En låg stol att ha på golvet för läsning, spel och filmkvällar.</p>\n\n<h2>Fem lägen på ryggen</h2>\n<p>Sitt upprätt när du läser och luta dig bakåt när du vilar.</p>\n\n<h2>Delat ryggstöd</h2>\n<p>Två stöd följer ryggen på var sida om ryggraden.</p>\n\n<h2>Mjuk sits</h2>\n<p>Högdensitetsskum klätt i andningsbart linnetyg.</p>\n\n<h2>Viks ihop</h2>\n<p>Fäll ihop stolen och ställ undan den när den är ledig.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Fem ryggstödslägen</p></li>\n<li><p>Delat ryggstöd</p></li>\n<li><p>Linnetyg</p></li>\n<li><p>Metallram</p></li>\n<li><p>Bär 136 kg</p></li>\n<li><p>Hopfällbar</p></li>\n<li><p>Halkfri undersida</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Sitsbredd:</span> 50 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Kanttjocklek:</span> 10 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Maxlast:</span> 136 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> linnetyg, skum och metallram</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> svart</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Dammsug tyget och torka bort fläckar med en lätt fuktad trasa.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur många lägen har ryggstödet?</span></p>\n<p>Fem stycken.</p>\n<p><span style=\"font-weight: 700\">Hur tung person bär den?</span></p>\n<p>Upp till 136 kg.</p>\n<p><span style=\"font-weight: 700\">Glider den på golvet?</span></p>\n<p>Undersidan är halkfri.</p>\n<p><span style=\"font-weight: 700\">Går den att ha på balkongen?</span></p>\n<p>Ja, den går bra att sitta i där. Ta in den efteråt.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Ställ stolen på plant golv.</li>\n<li>Högst 136 kg.</li>\n<li>Håll fingrarna borta från lederna när ryggen fälls.</li>\n<li>Stolen är till för att sitta i, den är fel plats att stå på.</li>\n</ul>",
+   "seoTitel": "Golvstol med ryggstöd i fem lägen, svart | Fyndplats",
+   "seoBesk": "Svart golvstol i linnetyg med delat ryggstöd i fem lägen, högdensitetsskum och metallram. Bär 136 kg och viks ihop.",
+   "media": [
+    {
+     "id": "b379ce_dd7faf89d1324eee9843336813e8effb~mv2.jpg",
+     "altText": "Svart golvstol med delat ryggstöd"
+    },
+    {
+     "id": "b379ce_7548c86b12834ae682c0033681596456~mv2.jpg",
+     "altText": "Kvinna med hörlurar vilar i golvstolen"
+    },
+    {
+     "id": "b379ce_f8ccd0c77046418a88617f7c4b9e510b~mv2.jpg",
+     "altText": "Golvstolen sedd snett framifrån"
+    },
+    {
+     "id": "b379ce_edec522f0fa34cb789278d442b31e592~mv2.jpg",
+     "altText": "Golvstolens ryggstöd sett framifrån"
+    },
+    {
+     "id": "b379ce_81a883a05433454b84d46aded7869ce1~mv2.jpg",
+     "altText": "Hopfälld golvstol med ryggen nere"
+    },
+    {
+     "id": "b379ce_8d111aa7006e483cb035d6d6ff06eda4~mv2.jpg",
+     "altText": "Golvstolen sedd från sidan"
+    }
+   ],
+   "kat": [
+    "Möbler",
+    "Fåtöljer"
+   ],
+   "sku": "FP-golvstol-svart",
+   "variantId": "c621a0b4-a47a-45bc-9c12-eb4682a54741",
+   "textHash": "0883f7b3a2e146dc",
+   "textTecken": 1813
+  },
+  {
+   "kort": "f722d809",
+   "pid": "f722d809-200c-4d27-a02c-b8ae8ddb509d",
+   "namn": "Låsskena i aluminium med fjädertråd, 40 eller 50 st",
+   "slug": "lasskena-aluminium-fjadertrad",
+   "html": "<p>Ett system som klämmer fast plast och väv på växthuset, så att duken sitter spänt även när det blåser.</p>\n\n<h2>Så fungerar det</h2>\n<p>Skruva fast skenan, lägg duken över och vicka ner fjädertråden i spåret.</p>\n\n<h2>Tål väder</h2>\n<p>Skenan är av aluminiumlegering och står emot rost.</p>\n\n<h2>Belagd tråd</h2>\n<p>Fjädertråden har en kärna av järn med hölje i PE, som tål kyla och sol.</p>\n\n<h2>Flera användningar</h2>\n<p>Passar växthusplast, skuggväv och liknande material på olika slags växthus.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Skenor på 2 m</p></li>\n<li><p>Skruvar följer med</p></li>\n<li><p>PE-belagd tråd</p></li>\n<li><p>40 eller 50 st</p></li>\n<li><p>Aluminiumlegering</p></li>\n<li><p>Enkel montering</p></li>\n<li><p>För växthus och väv</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Längd per skena:</span> 2 m</p></li>\n<li><p><span style=\"font-weight: 700\">Bredd:</span> 3,2 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Höjd:</span> 1,3 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Godstjocklek:</span> 1,5 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Fjädertråd:</span> 2 m, järn med PE-hölje</p></li>\n<li><p><span style=\"font-weight: 700\">Antal:</span> 40 eller 50 st</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Borsta rent spåret från jord och löv och kontrollera att duken sitter spänt efter stormar.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vad kan jag fästa med skenan?</span></p>\n<p>Växthusplast, skuggväv och liknande.</p>\n<p><span style=\"font-weight: 700\">Följer skruvar med?</span></p>\n<p>Ja, skruvar följer med.</p>\n<p><span style=\"font-weight: 700\">Hur lång är varje skena?</span></p>\n<p>2 m, och fjädertråden är lika lång.</p>\n<p><span style=\"font-weight: 700\">Vilket antal ska jag välja?</span></p>\n<p>Räkna ihop längden på de kanter som ska fästas och dela med 2 m.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Bär handskar, kapade skenändar är vassa.</li>\n<li>Stå stadigt på stege när du monterar högt upp.</li>\n<li>Håll tummarna borta från spåret när tråden vickas i.</li>\n<li>Skydda ögonen när du borrar och kapar.</li>\n</ul>",
+   "seoTitel": "Låsskena med fjädertråd för växthus | Fyndplats",
+   "seoBesk": "Aluminiumskenor på 2 m med PE-belagd fjädertråd och skruvar för att fästa växthusplast eller skuggväv. 40 eller 50 st.",
+   "media": [
+    {
+     "id": "b379ce_1a4cd4cf622a476e8745391fa4db1e9b~mv2.jpg",
+     "altText": "Buntade aluminiumskenor med svarta fjädertrådar ovanpå"
+    },
+    {
+     "id": "b379ce_0ef493812fae43cc8ccc3b7a8647d0ff~mv2.jpg",
+     "altText": "Aluminiumskenor, fjädertråd och skruvar"
+    },
+    {
+     "id": "b379ce_38ef95b87ae441669ab959215cc5927d~mv2.jpg",
+     "altText": "Staplade skenor bredvid vågformad fjädertråd"
+    },
+    {
+     "id": "b379ce_c567653d756044dfb688653b3d687d9e~mv2.jpg",
+     "altText": "Bunt med blanka aluminiumskenor"
+    },
+    {
+     "id": "b379ce_8814aba002b34eb99ae3e36bcbb2e20d~mv2.jpg",
+     "altText": "Skenornas ändar i närbild"
+    },
+    {
+     "id": "b379ce_67fff1b8441d47d290835e7c1ff61be7~mv2.jpg",
+     "altText": "Skenans profil sedd från änden"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Växthus & Odling"
+   ],
+   "varianter": 2,
+   "textHash": "a3500422a1c24abc",
+   "textTecken": 2119
+  },
+  {
+   "kort": "5a6b8556",
+   "pid": "5a6b8556-1183-4f7c-838c-9621b25b8d44",
+   "namn": "Ritset till staffli med kritor, pennor och pappersrullar",
+   "slug": "ritset-staffli-kritor-papper",
+   "html": "<p>Allt material för en ritstund vid staffliet, vid bordet eller på golvet.</p>\n\n<h2>Kritor som dammar lite</h2>\n<p>24 dammfria kritor i 7 färger som går att rita med både på tavlan och ute på marken.</p>\n\n<h2>Pennor för vita tavlan</h2>\n<p>Sex tuschpennor i olika färger som torkas bort med en torr trasa.</p>\n\n<h2>Långa pappersrullar</h2>\n<p>Två rullar på 20 m som passar på staffliet eller kan rullas ut över bordet.</p>\n\n<h2>Till skolan och hemma</h2>\n<p>Passar lika bra i förskolan och klassrummet som i barnrummet.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>32 delar</p></li>\n<li><p>24 dammfria kritor</p></li>\n<li><p>6 whiteboardpennor</p></li>\n<li><p>2 pappersrullar</p></li>\n<li><p>Luktfria pennor</p></li>\n<li><p>Från 3 år</p></li>\n<li><p>Vikt 1,4 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Antal delar:</span> 32</p></li>\n<li><p><span style=\"font-weight: 700\">Kritor:</span> 24 st i 7 färger</p></li>\n<li><p><span style=\"font-weight: 700\">Pennor:</span> 6 st i 6 färger</p></li>\n<li><p><span style=\"font-weight: 700\">Papper:</span> 2 rullar, 20 m x 36 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Ålder:</span> från 3 år</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 1,4 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Lägg tillbaka korkarna efter användning och förvara papper torrt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Följer staffliet med?</span></p>\n<p>Setet innehåller ritmaterial, och staffli köps separat.</p>\n<p><span style=\"font-weight: 700\">Går kritan att tvätta bort?</span></p>\n<p>Kritan är vattenlöslig och torkas av med en fuktig trasa.</p>\n<p><span style=\"font-weight: 700\">Går pennorna att använda på vanlig whiteboard?</span></p>\n<p>Ja, de är avsedda för vita tavlor och torkas av torrt.</p>\n<p><span style=\"font-weight: 700\">Hur bred är pappersrullen?</span></p>\n<p>36 cm.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Avsett för barn från 3 år.</li>\n<li>Håll korkar och kritbitar borta från små barn.</li>\n<li>Ha uppsikt så att pennor och kritor hålls borta från munnen.</li>\n<li>Skydda golv och möbler under skapandet.</li>\n</ul>",
+   "seoTitel": "Ritset till barnstaffli, 32 delar | Fyndplats",
+   "seoBesk": "Påfyllnadsset till staffliet med 24 dammfria kritor, 6 whiteboardpennor och 2 pappersrullar på 20 m. För barn från 3 år.",
+   "media": [
+    {
+     "id": "b379ce_10a21745e06d465bbe9ea5bfddbbff58~mv2.jpg",
+     "altText": "Två vita pappersrullar stående"
+    },
+    {
+     "id": "b379ce_44fb86ab42534f9a954ffdee4f28606a~mv2.jpg",
+     "altText": "Barn ritar på en griffeltavla med setet i en infälld ring"
+    },
+    {
+     "id": "b379ce_ff64470c29f54c079a7843736d92a08d~mv2.jpg",
+     "altText": "Utrullad pappersrulle bredvid en stående rulle"
+    },
+    {
+     "id": "b379ce_8d030686f8d3414f987a8aab6a6b28eb~mv2.jpg",
+     "altText": "Whiteboardpennor lagda som en stjärna"
+    },
+    {
+     "id": "b379ce_235f6a5181f640fcbdc5fa0e351d0313~mv2.jpg",
+     "altText": "Tuschpennor i olika färger med korkarna av"
+    }
+   ],
+   "kat": [
+    "Barn & Familj",
+    "Leksaker & Spel"
+   ],
+   "sku": "FP-ritset-staffli",
+   "variantId": "c3ba8ca0-2993-4bc6-8290-8dce2cb9e54f",
+   "textHash": "5528b4fe82ca7076",
+   "textTecken": 2126
+  },
+  {
+   "kort": "639ab83c",
+   "pid": "639ab83c-9fa8-46a4-8363-679b7d68ba19",
+   "namn": "Biltält för SUV med nätfönster, 248 x 308 cm",
+   "slug": "biltalt-suv-natfonster",
+   "html": "<p>Ett tält som ansluter till bakluckan och gör bilen till en del av lägret, eller står för sig självt.</p>\n\n<h2>Vid bilen eller fristående</h2>\n<p>Passar de flesta små och medelstora SUV med lucka som öppnas uppåt och en bakre omkrets under 6,1 m.</p>\n\n<h2>Rymlig kub</h2>\n<p>248 x 308 cm golv och 230 cm i höjd ger plats att stå och för cirka fem personer.</p>\n\n<h2>Luft och insektsskydd</h2>\n<p>Nätfönster, dörrar och en toppventil släpper in luft och håller myggen ute.</p>\n\n<h2>Filmkväll i tältet</h2>\n<p>En filmduk följer med för kvällar med projektor.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>210T Oxford</p></li>\n<li><p>PU 2000 mm</p></li>\n<li><p>Glasfiberstänger</p></li>\n<li><p>Regntak och väska</p></li>\n<li><p>Nätfönster och toppventil</p></li>\n<li><p>Filmduk</p></li>\n<li><p>Vikt 10,9 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 248 x 308 x 230 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Tyg:</span> 210T Oxford</p></li>\n<li><p><span style=\"font-weight: 700\">Vattenpelare:</span> 2000 mm PU</p></li>\n<li><p><span style=\"font-weight: 700\">Stänger:</span> glasfiber</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 10,9 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> grå med limegröna kanter</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Skaka rent, torka av med en fuktig trasa och packa ner tältet först när det är helt torrt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Passar det min bil?</span></p>\n<p>Luckan ska öppnas uppåt och omkretsen baktill ska vara under 6,1 m.</p>\n<p><span style=\"font-weight: 700\">Går tältet att ha på egen hand?</span></p>\n<p>Ja, det kan stå för sig självt.</p>\n<p><span style=\"font-weight: 700\">Vilket väder klarar det?</span></p>\n<p>Det är gjort för lätt regn och vind upp till styrka 4.</p>\n<p><span style=\"font-weight: 700\">Hur många får plats?</span></p>\n<p>Cirka fem personer.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Ta ner tältet vid hård vind.</li>\n<li>Håll öppen eld, grill och gaslampor borta från tältet, kolmonoxid är livsfarlig inomhus.</li>\n<li>Förankra med stormlinor och pinnar.</li>\n<li>Vädra genom ventilen när ni sover i tältet.</li>\n<li>Parkera med dragen handbroms innan du ansluter tältet.</li>\n</ul>",
+   "seoTitel": "Biltält för SUV med regntak | Fyndplats",
+   "seoBesk": "Grått biltält för bakluckan på en SUV, 248 x 308 cm och 230 cm högt. 210T Oxford med PU 2000 mm, regntak och väska.",
+   "media": [
+    {
+     "id": "b379ce_e14599eae0754bfdb11af787e9beb2cc~mv2.jpg",
+     "altText": "Grått biltält anslutet till bakluckan på en bil"
+    },
+    {
+     "id": "b379ce_7ffe7c73fe7d4117974d039539b61c25~mv2.jpg",
+     "altText": "Biltältet uppsatt på en gräsäng vid skogen"
+    },
+    {
+     "id": "b379ce_ebe63b9ce6084e379abf1a498e7fed72~mv2.jpg",
+     "altText": "Biltältet sett snett från sidan med nätfönster"
+    },
+    {
+     "id": "b379ce_5b852948cd29452780a2670189220bbe~mv2.jpg",
+     "altText": "Öppen dörr med innerfickor av nät"
+    },
+    {
+     "id": "b379ce_8503f6e5f7e641f5bfb6651f2e1461e9~mv2.jpg",
+     "altText": "Tältet sett från gaveln med dörr och fönster"
+    }
+   ],
+   "kat": [
+    "Sport & Fritid",
+    "Camping & kylboxar"
+   ],
+   "sku": "FP-biltalt-suv",
+   "variantId": "b9f64c49-a446-4468-a8a3-b464725cff5c",
+   "textHash": "2c9ae46086c3a4fd",
+   "textTecken": 2264
+  },
+  {
+   "kort": "00998e63",
+   "pid": "00998e63-1271-482c-a8e9-38ad037d275e",
+   "namn": "Räckesspjälor i svart aluminium, 51-pack",
+   "slug": "rackesspjalor-aluminium-51-pack",
+   "html": "<p>Femtioen matta, svarta spjälor som ger altanräcket ett stramt och enhetligt utseende.</p>\n\n<h2>Platta och diskreta</h2>\n<p>Varje spjäla är 25 mm bred och 5,5 mm djup, så räcket känns luftigt.</p>\n\n<h2>Skydd mot väder</h2>\n<p>Matt pulverlack på ihåliga aluminiumrör står emot rost och repor.</p>\n\n<h2>Enkel att anpassa</h2>\n<p>Rören går att kapa till rätt längd och skruvas fast i överliggare och undre regel.</p>\n\n<h2>Ute och inne</h2>\n<p>Passar altaner, balkonger, trappor, verandor och staket.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>51 spjälor</p></li>\n<li><p>102 skruvar</p></li>\n<li><p>Aluminium</p></li>\n<li><p>Matt svart lack</p></li>\n<li><p>Ihåliga rör</p></li>\n<li><p>Går att kapa</p></li>\n<li><p>Cirka 75 cm</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Antal:</span> 51 spjälor</p></li>\n<li><p><span style=\"font-weight: 700\">Längd:</span> cirka 75 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Tvärsnitt:</span> 25 x 5,5 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Godstjocklek:</span> 0,8 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Skruvar:</span> 102 st</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 4,58 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av med vatten och en mjuk trasa. Skurmedel och stålull repar lacken.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur tätt ska de sitta?</span></p>\n<p>Med högst 10 cm mellanrum.</p>\n<p><span style=\"font-weight: 700\">Går de att korta?</span></p>\n<p>Ja, rören kan kapas.</p>\n<p><span style=\"font-weight: 700\">Följer skruvar med?</span></p>\n<p>Ja, 102 skruvar.</p>\n<p><span style=\"font-weight: 700\">Följer överliggare och stolpar med?</span></p>\n<p>Paketet innehåller spjälor och skruvar, resten av räcket köps separat.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Håll mellanrummet högst 10 cm så att små barn stannar på rätt sida.</li>\n<li>Kontrollera byggreglerna för räckets höjd.</li>\n<li>Se till att stolpar och överliggare sitter stadigt.</li>\n<li>Skydda ögonen när du borrar och kapar.</li>\n<li>Fila kapade ändar.</li>\n</ul>",
+   "seoTitel": "Räckesspjälor i aluminium 51-pack | Fyndplats",
+   "seoBesk": "Svarta räckesspjälor i pulverlackad aluminium, cirka 75 cm långa, med 102 skruvar. För altan, balkong, trappa och veranda.",
+   "media": [
+    {
+     "id": "b379ce_8d573d1baff048379264cf9ccc0e0e86~mv2.jpg",
+     "altText": "Svarta spjälor sedda i perspektiv"
+    },
+    {
+     "id": "b379ce_e7160e3df5e94c5992491caafee16d6a~mv2.jpg",
+     "altText": "Altanräcke med svarta spjälor vid en uteplats"
+    },
+    {
+     "id": "b379ce_6af1f8b1a5c347d19bff1a7836977da9~mv2.jpg",
+     "altText": "Spjälor med skruvar bredvid"
+    },
+    {
+     "id": "b379ce_5c725249f75e429196fa94f4a1492d22~mv2.jpg",
+     "altText": "Spjälor liggande i rad"
+    },
+    {
+     "id": "b379ce_2a1ce2775db34e1baa02b51fb29aed09~mv2.jpg",
+     "altText": "Raka svarta spjälor sida vid sida"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Trall & räcken"
+   ],
+   "sku": "FP-rackesspjalor-51",
+   "variantId": "a27a7fe0-59f7-4fe2-aba4-3607c8198117",
+   "textHash": "c1ce1eafff846d8c",
+   "textTecken": 2077
+  },
+  {
+   "kort": "11c02aa0",
+   "pid": "11c02aa0-6beb-4f76-89dd-e2d80a5e82e7",
+   "namn": "Trappräcke i smidesjärn för upp till 4 steg, svart",
+   "slug": "trapprackte-smide-4-steg",
+   "html": "<p>Ett stadigt grepp vid entrétrappan, med mjukt böjda linjer och snirklade ändar.</p>\n\n<h2>Passar fyra steg</h2>\n<p>Räcket anpassas till trappor med en höjd upp till 47,5 cm.</p>\n\n<h2>Solitt smide</h2>\n<p>Pulverlackat smidesjärn med kraftiga fotplattor.</p>\n\n<h2>Allt för monteringen</h2>\n<p>Bultar, träskruv, expander, insexnycklar och gaffelnyckel finns i paketet.</p>\n\n<h2>Flera underlag</h2>\n<p>Monteras i betong, tegel eller trä.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Upp till 4 steg</p></li>\n<li><p>Smidesjärn</p></li>\n<li><p>Pulverlackat</p></li>\n<li><p>Monteringssats följer med</p></li>\n<li><p>För utomhusbruk</p></li>\n<li><p>Vikt 13,6 kg</p></li>\n<li><p>Dekorativa ändar</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Material:</span> smidesjärn</p></li>\n<li><p><span style=\"font-weight: 700\">Antal steg:</span> upp till 4</p></li>\n<li><p><span style=\"font-weight: 700\">Höjd på trappan:</span> upp till 47,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Mellan stolparna:</span> 95,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Stolphöjder:</span> 97 och 106 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 13,6 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av med en fuktig trasa. Bättra repor i lacken för att hålla rosten borta.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Går det att montera på trätrappa?</span></p>\n<p>Ja, träskruvar följer med.</p>\n<p><span style=\"font-weight: 700\">Vilka fästen följer med?</span></p>\n<p>4 bultar M8, 8 träskruvar, 8 expanderskruvar, insexnycklar och gaffelnyckel.</p>\n<p><span style=\"font-weight: 700\">Kan det användas som skyddsräcke?</span></p>\n<p>Det är ett räcke att hålla i. Vid fallhöjder på 1 m eller mer krävs ett skyddsräcke.</p>\n<p><span style=\"font-weight: 700\">Får det monteras i en sluttning?</span></p>\n<p>Det är avsett för raka trappor.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Räcket är ett stöd att hålla i, vid fallhöjd på 1 m eller mer krävs skyddsräcke.</li>\n<li>Borra i sunt material och dra åt alla skruvar.</li>\n<li>Välj fästen som passar underlaget, gärna kraftigare ankare i hårt trafikerade trappor.</li>\n<li>Var två personer vid monteringen.</li>\n</ul>",
+   "seoTitel": "Trappräcke i smidesjärn för 4 steg | Fyndplats",
+   "seoBesk": "Svart räcke i smidesjärn för utetrappan med upp till 4 steg. Stolparna står 95,5 cm isär. Skruvar, bultar och verktyg följer med.",
+   "media": [
+    {
+     "id": "b379ce_b155d6befae246edb83995b1ed96a0e4~mv2.jpg",
+     "altText": "Svart trappräcke på betongtrappa med skruvar bredvid"
+    },
+    {
+     "id": "b379ce_dfcafa035450455c97aa7b1f511d8baf~mv2.jpg",
+     "altText": "Räcket monterat vid en lång betongtrappa"
+    },
+    {
+     "id": "b379ce_1365ca900ab74f7a91fd9e3d7091cae7~mv2.jpg",
+     "altText": "Räckets båge mellan två stolpar"
+    },
+    {
+     "id": "b379ce_0fcd0127f21948f48edad56d6fcaca48~mv2.jpg",
+     "altText": "Räcket sett snett framifrån"
+    },
+    {
+     "id": "b379ce_d7bb65207d5b4b97a306f2e399ef24bb~mv2.jpg",
+     "altText": "Räcket sett från sidan"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Trall & räcken"
+   ],
+   "sku": "FP-trappracke-smide",
+   "variantId": "affc7c8a-d3ae-47dd-96e1-d99af94d2f3f",
+   "textHash": "0819352350ae26c5",
+   "textTecken": 2206
+  },
+  {
+   "kort": "6841e4bb",
+   "pid": "6841e4bb-688a-4f2f-95f8-48e0a73102b7",
+   "namn": "Skrivbordsskärm i PET-filt, 152 x 61 cm ljusgrå",
+   "slug": "skrivbordsskarm-pet-ljusgra",
+   "html": "<p>En skärm som ramar in arbetsplatsen och dämpar det som händer runt omkring.</p>\n\n<h2>Mindre att titta på</h2>\n<p>Skärmen skymmer rörelser framför bordet och gör det lättare att hålla fokus.</p>\n\n<h2>Kläms fast</h2>\n<p>Två C-klämmor håller den på plats, och förborrade hål ger två monteringshöjder.</p>\n\n<h2>Går att nåla i</h2>\n<p>Fäst anteckningar, foton och listor direkt i tyget.</p>\n\n<h2>Rejäl stomme</h2>\n<p>Ram i kolstål och dubbla lager PET-tyg.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>152 x 61 cm</p></li>\n<li><p>Två C-klämmor</p></li>\n<li><p>Två monteringshöjder</p></li>\n<li><p>Går att nåla i</p></li>\n<li><p>Ram i kolstål</p></li>\n<li><p>PET-tyg</p></li>\n<li><p>Vikt 4,9 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Panel:</span> 152 x 61 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Djup med klämmor:</span> 82 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> PET-tyg i två lager, ram i kolstål</p></li>\n<li><p><span style=\"font-weight: 700\">Klämmor:</span> 2 st</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 4,9 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> ljusgrå</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Dammsug tyget med mjukt munstycke och torka ramen med en lätt fuktad trasa.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur fästs den?</span></p>\n<p>Med två C-klämmor på bordskanten.</p>\n<p><span style=\"font-weight: 700\">Går höjden att ändra?</span></p>\n<p>Ja, det finns två monteringshöjder.</p>\n<p><span style=\"font-weight: 700\">Går det att sätta upp papper på den?</span></p>\n<p>Ja, med nålar.</p>\n<p><span style=\"font-weight: 700\">Skadas bordet vid monteringen?</span></p>\n<p>Klämmorna fäster på kanten och skivan förblir hel.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Kontrollera att klämmorna sitter åt ordentligt.</li>\n<li>Fäst på en stabil bordsskiva med en kant som klämman kan greppa.</li>\n<li>Skärmen tål nålar men är fel plats att luta sig mot.</li>\n<li>Var försiktig med nålar kring barn.</li>\n</ul>",
+   "seoTitel": "Skrivbordsskärm ljusgrå 152 x 61 cm | Fyndplats",
+   "seoBesk": "Ljusgrå avskärmning på 152 x 61 cm som kläms fast på skrivbordet. Dubbla PET-tyglager, ram i kolstål och två klämmor.",
+   "media": [
+    {
+     "id": "b379ce_b35c4edc402a451490469410751496c6~mv2.jpg",
+     "altText": "Ljusgrå skärm på ett skrivbord sedd från utsidan"
+    },
+    {
+     "id": "b379ce_7beb708fa5ad472cabe9e07a3396dd97~mv2.jpg",
+     "altText": "Skärmen med lappar vid en arbetsplats"
+    },
+    {
+     "id": "b379ce_707150a4ded04975845b0653b56d9630~mv2.jpg",
+     "altText": "Skärmen fäst vid ett vitt skrivbord"
+    },
+    {
+     "id": "b379ce_a20c1597d396457e80ba1d2d64f4ef86~mv2.jpg",
+     "altText": "Skärmen med två svartvita klämmor"
+    },
+    {
+     "id": "b379ce_e7d667d41b5d4a239b8b5b2578d4380c~mv2.jpg",
+     "altText": "Arbetsbord med skärm bakom datorn"
+    },
+    {
+     "id": "b379ce_6d1a769fcd374d22b3bdb813c4f4e388~mv2.jpg",
+     "altText": "Skärmen snett bakifrån med stol vid bordet"
+    }
+   ],
+   "kat": [
+    "Möbler",
+    "Rumsavdelare"
+   ],
+   "sku": "FP-skrivbordsskarm",
+   "variantId": "e978a393-51e4-4118-8058-b5273025cfd5",
+   "textHash": "fc396d0be0abbc7d",
+   "textTecken": 2036
+  },
+  {
+   "kort": "dbf8637e",
+   "pid": "dbf8637e-8b8b-4bb9-bd14-b53a8606d9bb",
+   "namn": "Viktplatta i gjutjärn 20,4 kg för ryggsäck och träning",
+   "slug": "viktplatta-gjutjarn-ryggsack",
+   "html": "<p>En kompakt vikt som gör promenaden tyngre och fungerar lika bra till knäböj och utfall hemma.</p>\n\n<h2>I ryggsäcken</h2>\n<p>Lägg ner plattan för vandringsträning med belastning.</p>\n\n<h2>Spänns på ryggen</h2>\n<p>Hålen i sidorna gör att den kan spännas fast på ryggen med ett rep som köps separat.</p>\n\n<h2>Bra grepp</h2>\n<p>Breda handtag, rundade kanter och en yta som är halkfri.</p>\n\n<h2>Gjutjärn</h2>\n<p>Tålig mot rost och byggd för många pass.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>20,4 kg</p></li>\n<li><p>Breda handtag</p></li>\n<li><p>Sidohål</p></li>\n<li><p>Halkfri yta</p></li>\n<li><p>Gjutjärn</p></li>\n<li><p>38 x 24 cm</p></li>\n<li><p>Rundade kanter</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 20,4 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 38 x 24 x 4,4 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> gjutjärn</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> svart</p></li>\n<li><p><span style=\"font-weight: 700\">Antal:</span> 1 platta</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av efter passet och förvara torrt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Passar den i en vanlig ryggsäck?</span></p>\n<p>Plattan är 38 x 24 x 4,4 cm, jämför med facket i din väska.</p>\n<p><span style=\"font-weight: 700\">Går den att hålla i händerna?</span></p>\n<p>Ja, den har handtag i båda ändar.</p>\n<p><span style=\"font-weight: 700\">Följer rep med?</span></p>\n<p>Rep köps separat.</p>\n<p><span style=\"font-weight: 700\">Hur mycket väger den?</span></p>\n<p>20,4 kg.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Börja lugnt och öka belastningen efter hand.</li>\n<li>Lyft med böjda knän och rak rygg.</li>\n<li>Kontrollera att ryggsäcken tål tyngden.</li>\n<li>Rådgör med läkare vid rygg- eller knäbesvär.</li>\n<li>Håll barn borta, plattan är tung.</li>\n</ul>",
+   "seoTitel": "Viktplatta 20,4 kg för ryggsäck | Fyndplats",
+   "seoBesk": "Svart platta i gjutjärn på 20,4 kg med breda handtag. Lägg den i ryggsäcken för rucking eller använd den i styrketräningen.",
+   "media": [
+    {
+     "id": "b379ce_09511f5aeb1a411eac7f353e14910a17~mv2.jpg",
+     "altText": "Svart viktplatta med två breda handtag"
+    },
+    {
+     "id": "b379ce_563e6f0043264235b7fc9e10424f89fe~mv2.jpg",
+     "altText": "Kvinna gör knäböj med viktplattan"
+    },
+    {
+     "id": "b379ce_0bad7068b0ed42f89154d4fc92c71de2~mv2.jpg",
+     "altText": "Viktplattan och två personer som tränar"
+    },
+    {
+     "id": "b379ce_a938855ba7b043d2bf8c40ba7fedd05f~mv2.jpg",
+     "altText": "Plattan sedd från kanten"
+    },
+    {
+     "id": "b379ce_91fc68c7c27d43ce85676d287e0be1f0~mv2.jpg",
+     "altText": "Viktplattan stående snett"
+    },
+    {
+     "id": "b379ce_590e8ee0b7aa411db3c95a2f09ee2591~mv2.jpg",
+     "altText": "Viktplattan liggande snett"
+    }
+   ],
+   "kat": [
+    "Sport & Fritid",
+    "Träning & Gym"
+   ],
+   "sku": "FP-viktplatta-20",
+   "variantId": "3ae747ab-589d-47e5-aea8-28e8f98c4721",
+   "textHash": "7be2308bd4a0e21a",
+   "textTecken": 1872
+  },
+  {
+   "kort": "152ebadf",
+   "pid": "152ebadf-1a7c-4af2-9517-05519d7c5fb6",
+   "namn": "Klockspel med 30 toner, stativ, övningsplatta och väska",
+   "slug": "klockspel-30-toner-stativ",
+   "html": "<p>Ett komplett slagverksset för den som övar på skolan, i orkestern eller hemma.</p>\n\n<h2>30 stämda toner</h2>\n<p>Aluminiumstavar i två rader med tydliga notmarkeringar, från G5 till C8.</p>\n\n<h2>Stativ i rätt höjd</h2>\n<p>Ställ det mellan 65 och 94 cm och vinkla instrumentet efter spelaren.</p>\n\n<h2>Övningsplatta</h2>\n<p>En platta på 8 tum för att öva trumteknik tystare.</p>\n\n<h2>Lätt att ta med</h2>\n<p>Väskan i 1200D Oxford bärs i handen eller på ryggen.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>30 toner</p></li>\n<li><p>Stativ 65 till 94 cm</p></li>\n<li><p>Notställ följer med</p></li>\n<li><p>Övningsplatta</p></li>\n<li><p>Fyra klubbor</p></li>\n<li><p>Två trumstockar</p></li>\n<li><p>Bärväska</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Toner:</span> 30, från G5 till C8</p></li>\n<li><p><span style=\"font-weight: 700\">Instrument:</span> 60,4 x 35,5 x 5,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Stativhöjd:</span> 65 till 94 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> aluminium och trä</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 5,25 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Väska:</span> 1200D Oxford</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av stavarna med en torr trasa och packa ner instrumentet i väskan efter spel.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vad får jag i paketet?</span></p>\n<p>Klockspel, stativ, notställ, övningsplatta, fyra klubbor, två trumstockar, två klämmor, väska och manual.</p>\n<p><span style=\"font-weight: 700\">Passar den för barn?</span></p>\n<p>Den passar elever och vuxna, höjden går att sänka till 65 cm.</p>\n<p><span style=\"font-weight: 700\">Går stativet att fälla ihop?</span></p>\n<p>Ja, och allt förvaras i väskan.</p>\n<p><span style=\"font-weight: 700\">Vad är övningsplattan till?</span></p>\n<p>Den låter dig öva slagteknik tystare.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Ställ stativet på plant golv och dra åt rattarna.</li>\n<li>Ha uppsikt när barn spelar.</li>\n<li>Håll små barn borta från klubbor och smådelar.</li>\n<li>Skydda hörseln vid långa pass.</li>\n</ul>",
+   "seoTitel": "Klockspel 30 toner med stativ | Fyndplats",
+   "seoBesk": "Klockspel med 30 toner från G5 till C8, stativ för 65 till 94 cm, notställ, övningsplatta, klubbor, stockar och väska.",
+   "media": [
+    {
+     "id": "b379ce_f659c87e98174049af7682efb36019ad~mv2.jpg",
+     "altText": "Klockspel, stativ, väska och klubbor utlagda"
+    },
+    {
+     "id": "b379ce_54b9638dd40545c484e7e29380d43ed3~mv2.jpg",
+     "altText": "Klockspelet i bärväskan med klubbor"
+    },
+    {
+     "id": "b379ce_196bf7ee00724fd999df8832cf3b3da3~mv2.jpg",
+     "altText": "Uppsatt klockspel med väska och klubbor bredvid"
+    },
+    {
+     "id": "b379ce_254121984b9d407f82220f78a2fdffb4~mv2.jpg",
+     "altText": "Klockspel på stativ med notställ och platta"
+    },
+    {
+     "id": "b379ce_cd5ce330c44248c28e4fc4458e1705c2~mv2.jpg",
+     "altText": "Klockspelet på stativ sett framifrån"
+    },
+    {
+     "id": "b379ce_93ed26ffcf1b4314863b06d5d7b91f73~mv2.jpg",
+     "altText": "Klockspelet och stativet sett bakifrån"
+    }
+   ],
+   "kat": [
+    "Sport & Fritid",
+    "Hobby & musik"
+   ],
+   "sku": "FP-klockspel-30",
+   "variantId": "6c365efb-57d9-4a80-9f6e-f5c585dced13",
+   "textHash": "174149a2a51fda12",
+   "textTecken": 2128
+  }
+ ]
+}
