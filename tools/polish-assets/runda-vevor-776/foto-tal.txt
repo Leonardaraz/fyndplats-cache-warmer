@@ -1,0 +1,5 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+4a443ca9 230 spänning på etiketten
+4a443ca9 50 frekvens på etiketten
+1ad6d75c 20 minus 20 grader i punkterna
