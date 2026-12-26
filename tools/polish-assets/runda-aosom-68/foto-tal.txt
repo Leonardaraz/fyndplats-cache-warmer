@@ -1,0 +1,11 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+59d771b6 21 höhäckens höjd avläst på måttbilden
+dd0b0a4f 84 breddintervall avläst på måttbilden
+dd0b0a4f 91 breddintervall avläst på måttbilden
+dd0b0a4f 98 breddintervall avläst på måttbilden
+fda6e829 73 takfot 0,73 m i underlaget
+86ad7e54 2 hagens längd 200 cm uttryckt i meter
+86ad7e54 7 Jordbruksverkets riktmärke höns per kvadratmeter
+86ad7e54 0,3 Jordbruksverkets kortaste sida i meter
+86ad7e54 0,45 Jordbruksverkets fria höjd i meter
+86ad7e54 0,36 räknat 0,6 x 0,6 m
