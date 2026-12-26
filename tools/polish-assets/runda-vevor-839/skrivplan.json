@@ -2,45 +2,6 @@
  "runda": "runda-vevor-839",
  "produkter": [
   {
-   "kort": "e4492b97",
-   "pid": "e4492b97-0795-4da8-af21-41831aa4c80f",
-   "namn": "Saxdomkraft för husbil, 4 st, lyfthöjd 103 till 595 mm, med vev",
-   "slug": "saxdomkraft-husbil-4-pack",
-   "html": "<p>Fyra saxdomkrafter som håller husbilen stadig och hjälper dig att ställa den i våg på campingen.</p>\n\n<h2>Stabil när du parkerat</h2>\n<p>Domkrafterna placeras under husbilen och vevas upp så att den står stadigt. Bred fot och förstärkt topp ger god kontakt mot marken och underredet.</p>\n\n<h2>Lätt att veva</h2>\n<p>Den förlängda handveven gör att en person kan höja domkraften i lugn takt. Vev och hylsa medföljer.</p>\n\n<h2>Se när den står rakt</h2>\n<p>Magnetiska vattenpass fästs där du vill och visar när husbilen står plant.</p>\n\n<h2>Byggd för utomhusbruk</h2>\n<p>Stålet har en elektroforetisk beläggning som skyddar mot rost i vått väder.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Fyra saxdomkrafter i setet</p></li>\n<li><p>Lastkapacitet 2268 kg</p></li>\n<li><p>Lyfthöjd 103 till 595 mm</p></li>\n<li><p>Vev och hylsa medföljer</p></li>\n<li><p>Magnetiska vattenpass</p></li>\n<li><p>Stål med rostskydd</p></li>\n<li><p>Vikt 20,8 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Antal:</span> 4 domkrafter</p></li>\n<li><p><span style=\"font-weight: 700\">Lastkapacitet:</span> 2268 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Lyfthöjd:</span> 103 till 595 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 665 x 182 x 103 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Q235 stål och 45 stål</p></li>\n<li><p><span style=\"font-weight: 700\">Yta:</span> elektroforetisk beläggning</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 20,8 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av domkrafterna efter resan och håll skruven ren så att den går lätt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur mycket klarar de?</span></p>\n<p>Lastkapaciteten är 2268 kg.</p>\n<p><span style=\"font-weight: 700\">Hur högt går de?</span></p>\n<p>Från 103 till 595 mm.</p>\n<p><span style=\"font-weight: 700\">Vad får jag i paketet?</span></p>\n<p>Fyra domkrafter, vev, hylsa och magnetiska vattenpass.</p>\n<p><span style=\"font-weight: 700\">Passar de min husbil?</span></p>\n<p>Mät höjden under husbilen och jämför med lyfthöjden 103 till 595 mm.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Ställ domkrafterna på fast och plant underlag.</li>\n<li>Använd dem för att stabilisera en parkerad husbil.</li>\n</ul>",
-   "seoTitel": "Saxdomkraft för husbil, 4 st, 2268 kg | Fyndplats",
-   "seoBesk": "Fyra saxdomkrafter i stål för husbil med vev och magnetiska vattenpass. Lyfthöjd 103 till 595 mm och lastkapacitet 2268 kg.",
-   "media": [
-    {
-     "id": "b379ce_834c52cbe2594f7fbf5465c3d3bb415b~mv2.jpg",
-     "altText": "Svart saxdomkraft i nedvevat läge"
-    },
-    {
-     "id": "b379ce_f7d9be9bdbe6435f8907358d6cee08da~mv2.jpg",
-     "altText": "Två saxdomkrafter med vev"
-    },
-    {
-     "id": "b379ce_fa2bedb1619f4d3998e06beba7ad5d39~mv2.jpg",
-     "altText": "Saxdomkraft delvis uppvevad"
-    },
-    {
-     "id": "b379ce_163130a75a764290abe4780d0d9f4173~mv2.jpg",
-     "altText": "Saxdomkraft i högt läge"
-    },
-    {
-     "id": "b379ce_6a93a06ae94b40268ba4b9e29e2a3b70~mv2.jpg",
-     "altText": "Saxdomkraft snett framifrån med topplatta"
-    }
-   ],
-   "kat": [
-    "Bil & Garage",
-    "Husbil & husvagn"
-   ],
-   "sku": "FP-saxdomkraft-husbil-4st",
-   "variantId": "6e420419-9e92-42ed-bdfd-fcc4a8d6569e",
-   "textHash": "10ceb38a0c09a2bd",
-   "textTecken": 2262
-  },
-  {
    "kort": "05f39dae",
    "pid": "05f39dae-5af5-4376-bcc4-3cf453646c18",
    "namn": "Drivkoppling för Yamaha golfbil, bensin, 1985 till 1992, med drivrem",
