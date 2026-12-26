@@ -1,0 +1,27 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+45f539dd 90 90-graders fläns i källan
+45f539dd 12 12 fot i källan
+4b2819f3 11 12 x 1,52 x 0,61 = 11,1 kvm
+4b2819f3 40 minus 40 i källan
+4b2819f3 120 120 grader i källan
+4b2819f3 20 20 % i källan
+4b3ddae1 2 två tyglådor i bilderna
+4b3ddae1 4 fyra moduler i källan
+4b3ddae1 90 90° i källan
+4b3ddae1 10 10 minuter i källan
+61a0b0fb 213 2133 mm
+61a0b0fb 107 1067 mm
+61a0b0fb 2 2 personer och 2 rum i källan
+61a0b0fb 1 1 till 2 personer i källan
+62c3c086 16 16 mm i källan
+62c3c086 4 fyra hål och fyra steg i källan
+672fe2a4 150 1500 mm
+672fe2a4 100 1000 mm
+672fe2a4 70 700 mm
+672fe2a4 1023 1023,3 liter
+51b8b460 68 68 cm i källan
+51b8b460 544 544,3 kg
+51b8b460 4 set om 4
+51b8b460 47 47 mm rör i källan
+51b8b460 3,5 ST3,5 i källan
