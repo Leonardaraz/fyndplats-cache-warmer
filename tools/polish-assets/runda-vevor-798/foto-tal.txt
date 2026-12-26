@@ -1,0 +1,7 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+522a79f4 3 källans tre höjdinställningar
+486111ef 38 källans 380 mm
+8bbd69b5 2 källans dubbla lager
+8bbd69b5 3 källans tre höjder
+40883611 2 källans 2000 mm
