@@ -1,0 +1,7 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+9c401fbd 1529 900 CFM omräknat i källan
+415b1f86 241 241,3 mm avrundat
+8a044ce1 6,8 1,8 GPM omräknat till liter
+a0002fef 130 1300 mm i cm
+50d873bf 2267 2267,96 kg avrundat nedåt
