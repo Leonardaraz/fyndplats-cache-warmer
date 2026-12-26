@@ -1,0 +1,14 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+359e5e5c 220 källans spänning
+359e5e5c 240 källans spänning
+359e5e5c 12 källans frystid
+89ce1637 220 källans spänning
+89ce1637 240 källans spänning
+b2aa327e 17 källans punkt om fjärrkontrollen
+f0fc6aeb 20 källans punkt, 20 m
+b04b50c7 360 källans ledvinkel
+b04b50c7 8 källans zoom
+cf1370af 360 källans ledvinkel
+cf1370af 8 källans zoom
+359e5e5c 6 källans rubrik, sex hastigheter
