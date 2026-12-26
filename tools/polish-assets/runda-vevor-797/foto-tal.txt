@@ -1,0 +1,23 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+49e4d79a 50 källans 500,38 mm
+49e4d79a 5 källans 5 lägen
+95e0a9a9 230 källans 2300 mm
+95e0a9a9 153 källans 1530 mm
+95e0a9a9 120 källans 1200 mm
+95e0a9a9 3 källans tre personer
+bad755bc 12 källans 12 stolar
+bad755bc 2 källans två låsbara hjul
+bad755bc 4 källans fyra svänghjul
+f2430757 30 källans 300 mm
+f2430757 61 källans 61 liter
+0cbc3710 41 källans 409 mm
+0cbc3710 34 källans 341 mm
+64c5be0e 400 källans 400 grader
+64c5be0e 10 källans 10 grader och 10 kg
+90fc640b 15 källans 15 kg per lager
+90fc640b 865 källans 865 mm
+90fc640b 2 källans två nivåer
+470169d6 106 källans 106 cm
+470169d6 8 källans 8 cm
+470169d6 66 källans 66 cm
