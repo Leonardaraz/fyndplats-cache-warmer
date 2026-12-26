@@ -1,0 +1,917 @@
+{
+ "runda": "runda-vevor-838",
+ "produkter": [
+  {
+   "kort": "47e9f74b",
+   "pid": "47e9f74b-854d-4836-b1aa-c426e5f4993b",
+   "namn": "Stolsöverdrag i stretch för fällstolar, till bröllop och fest",
+   "slug": "stolsoverdrag-fallstol-stretch",
+   "html": "<p>Klä fällstolarna i tyg så ser dukningen genast mer genomtänkt ut.</p>\n\n<h2>Sitter tätt om stolen</h2>\n<p>Tyget i polyester och spandex är elastiskt och följer stolens form. Fyra elastiska fickor längst ner håller överdraget på plats runt stolsbenen.</p>\n\n<h2>Skyddar stolarna</h2>\n<p>Överdraget tar emot spill, fläckar och repor, både vid middagen inomhus och på festen i trädgården.</p>\n\n<h2>Snabbt att klä på</h2>\n<p>Dra överdraget över stolen och trä fickorna på de fyra benen. Tyget slätar ut sig när det spänns.</p>\n\n<h2>Tvätta och använd igen</h2>\n<p>Överdragen kan handtvättas, maskintvättas eller kemtvättas med ett milt tvättmedel.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>95 procent polyester och 5 procent spandex</p></li>\n<li><p>Fyra elastiska fickor för stolsbenen</p></li>\n<li><p>För fällstolar upp till 40 x 42 x 77 cm</p></li>\n<li><p>Maskintvätt, handtvätt eller kemtvätt</p></li>\n<li><p>Skrynkelfria efter påklädning</p></li>\n<li><p>Till bröllop, bankett och fest</p></li>\n<li><p>Finns i tre färger</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Material:</span> 95 procent polyester och 5 procent spandex</p></li>\n<li><p><span style=\"font-weight: 700\">Passar stolar upp till:</span> 40 x 42 x 77 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Stolstyp:</span> Fällstol</p></li>\n<li><p><span style=\"font-weight: 700\">Färger:</span> Svart, vit eller elfenbensvit</p></li>\n<li><p><span style=\"font-weight: 700\">Antal:</span> 30 eller 50 st</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Tvätta överdragen med ett milt tvättmedel, för hand, i maskin eller genom kemtvätt. Häng eller vik dem när de är torra.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka stolar passar de?</span></p>\n<p>Fällstolar upp till 40 x 42 x 77 cm, mätt i bredd, djup och höjd.</p>\n<p><span style=\"font-weight: 700\">Går de att tvätta i maskin?</span></p>\n<p>Ja, med ett milt tvättmedel. De går också att tvätta för hand eller kemtvätta.</p>\n<p><span style=\"font-weight: 700\">Medföljer rosetterna?</span></p>\n<p>Rosetterna och dekorationerna på miljöbilderna väljer du själv. Paketet är överdragen.</p>\n<p><span style=\"font-weight: 700\">Hur sitter de kvar?</span></p>\n<p>Med fyra elastiska fickor som träs på stolsbenen.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Håll överdragen borta från öppen låga och levande ljus.</li>\n<li>Kontrollera att fickorna sitter ordentligt på alla fyra ben innan någon sätter sig.</li>\n</ul>",
+   "seoTitel": "Stolsöverdrag för fällstolar i stretch | Fyndplats",
+   "seoBesk": "Elastiska överdrag i spandex för fällstolar upp till 40 x 42 x 77 cm. Kan tvättas i maskin. Välj färg och antal till bröllopet eller festen.",
+   "media": [
+    {
+     "id": "b379ce_70e3fc09dde24a4096d490fcc5e3f404~mv2.jpg",
+     "altText": "Svart stretchöverdrag på en fällstol sedd snett framifrån"
+    },
+    {
+     "id": "b379ce_da0962c8acc7421ba6b439970bc02af7~mv2.jpg",
+     "altText": "Stolar med svarta överdrag och rosa rosetter vid en pool"
+    },
+    {
+     "id": "b379ce_6643b8a109aa4d2eb967df0c6d3d7b4e~mv2.jpg",
+     "altText": "Svart överdrag på en fällstol rakt framifrån"
+    },
+    {
+     "id": "b379ce_d475f976e1ac43968ec8ef13f223a6b0~mv2.jpg",
+     "altText": "Svart överdrag sett snett bakifrån"
+    },
+    {
+     "id": "b379ce_397ba47f5b28489b85815700d3b0fea9~mv2.jpg",
+     "altText": "Svart överdrag sett från sidan"
+    },
+    {
+     "id": "b379ce_c2cb9e68e68f44cdac28cccc658bd764~mv2.jpg",
+     "altText": "Svart överdrag med stolsryggen sedd bakifrån"
+    },
+    {
+     "id": "b379ce_52f50ea3b31d491f9daa970cbf2187fc~mv2.jpg",
+     "altText": "Vitt stretchöverdrag på en fällstol"
+    },
+    {
+     "id": "b379ce_32b21572d1f148a7b35337a749ab0000~mv2.jpg",
+     "altText": "Dukade bord med vita stolsöverdrag och guldfärgade rosetter"
+    },
+    {
+     "id": "b379ce_df8e21e7b35c41d6b354b5a6822927b2~mv2.jpg",
+     "altText": "Vitt överdrag sett snett bakifrån"
+    },
+    {
+     "id": "b379ce_c53759a2d60f411cb51a228a6fbad192~mv2.jpg",
+     "altText": "Vitt överdrag sett från sidan"
+    },
+    {
+     "id": "b379ce_9190ddb824e74470af64f7cee5b07abc~mv2.jpg",
+     "altText": "Vitt överdrag bakifrån från andra hållet"
+    },
+    {
+     "id": "b379ce_24cdf93d15104e3fb814b941285d2d1f~mv2.jpg",
+     "altText": "Stolar med vita överdrag och rosa rosetter vid en pool"
+    },
+    {
+     "id": "b379ce_2cc710d3cbc742aaba15cfa6376524a6~mv2.jpg",
+     "altText": "Vitt överdrag snett framifrån"
+    },
+    {
+     "id": "b379ce_2c87eedb19c340a68e2225308bee98f8~mv2.jpg",
+     "altText": "Elfenbensvitt stretchöverdrag på en fällstol"
+    },
+    {
+     "id": "b379ce_18d3c259603f4d5597fbeb5410a3fdd2~mv2.jpg",
+     "altText": "Stolar med elfenbensvita överdrag och rosa rosetter vid en pool"
+    },
+    {
+     "id": "b379ce_3afd6f98edec4b3095db6376e8525168~mv2.jpg",
+     "altText": "Elfenbensvitt överdrag snett framifrån"
+    },
+    {
+     "id": "b379ce_3e1660f93d6c4d5b868dd1a3652e176b~mv2.jpg",
+     "altText": "Elfenbensvitt överdrag sett snett bakifrån"
+    },
+    {
+     "id": "b379ce_9b43c944bdd1438884b21572ecb11d45~mv2.jpg",
+     "altText": "Elfenbensvitt överdrag sett från sidan"
+    },
+    {
+     "id": "b379ce_3095cbed8d914cc69556124befcb9d1c~mv2.jpg",
+     "altText": "Elfenbensvitt överdrag bakifrån"
+    }
+   ],
+   "kat": [
+    "Jul & Högtider",
+    "Kalas & Fest"
+   ],
+   "varianter": 5,
+   "textHash": "98bf3e34b6a5d3e2",
+   "textTecken": 2444
+  },
+  {
+   "kort": "12468862",
+   "pid": "12468862-ddd6-4cee-87dc-fe163a2a0dae",
+   "namn": "Stolsöverdrag i stretch för bankettstolar, till bröllop och fest",
+   "slug": "stolsoverdrag-bankettstol-stretch",
+   "html": "<p>Ge matsalens eller festlokalens stolar samma eleganta utseende.</p>\n\n<h2>Följer stolens form</h2>\n<p>Tyget i polyester och spandex är töjbart och motstår skrynklor, så överdraget ligger slätt över rygg och sits.</p>\n\n<h2>Fickor för benen</h2>\n<p>Fyra elastiska fickor längst ner håller överdraget säkert på plats.</p>\n\n<h2>Till många stolar</h2>\n<p>Måtten passar de flesta stolar med öppna sidor, till exempel matstolar, stapelbara stolar och bankettstolar.</p>\n\n<h2>Enkel skötsel</h2>\n<p>Överdragen kan handtvättas, maskintvättas eller kemtvättas med ett milt tvättmedel.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>95 procent polyester och 5 procent spandex</p></li>\n<li><p>Fyra elastiska fickor för stolsbenen</p></li>\n<li><p>För stolar upp till 56 x 45 x 93,5 cm</p></li>\n<li><p>Maskintvätt, handtvätt eller kemtvätt</p></li>\n<li><p>Töjbart tyg som motstår skrynklor</p></li>\n<li><p>Till bröllop, bankett och fest</p></li>\n<li><p>Går att använda om och om igen</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Material:</span> 95 procent polyester och 5 procent spandex</p></li>\n<li><p><span style=\"font-weight: 700\">Passar stolar upp till:</span> 56 x 45 x 93,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Stolstyp:</span> Matstol, stapelstol och bankettstol</p></li>\n<li><p><span style=\"font-weight: 700\">Färger:</span> Elfenbensvit eller svart</p></li>\n<li><p><span style=\"font-weight: 700\">Antal:</span> 30, 50 eller 100 st beroende på färg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Tvätta överdragen med ett milt tvättmedel, för hand, i maskin eller genom kemtvätt. Vik ihop dem när de är torra.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka stolar passar de?</span></p>\n<p>Matstolar, stapelbara stolar och bankettstolar med öppna sidor, upp till 56 x 45 x 93,5 cm.</p>\n<p><span style=\"font-weight: 700\">Går de att tvätta i maskin?</span></p>\n<p>Ja, med ett milt tvättmedel. De går också att tvätta för hand eller kemtvätta.</p>\n<p><span style=\"font-weight: 700\">Ska de strykas?</span></p>\n<p>Det stretchiga tyget slätar ut sig när det spänns över stolen, så strykjärnet kan vila.</p>\n<p><span style=\"font-weight: 700\">Hur sätter man på dem?</span></p>\n<p>Dra överdraget över stolen och fäst de fyra fickorna runt benen.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Håll överdragen borta från öppen låga och levande ljus.</li>\n<li>Kontrollera att fickorna sitter ordentligt på alla fyra ben innan någon sätter sig.</li>\n</ul>",
+   "seoTitel": "Stolsöverdrag för bankettstolar i stretch | Fyndplats",
+   "seoBesk": "Elastiska överdrag i spandex för matstolar och bankettstolar upp till 56 x 45 x 93,5 cm. Kan tvättas i maskin. Välj färg och antal.",
+   "media": [
+    {
+     "id": "b379ce_7d89607f8d9144c0bb8fa0934ef3acd2~mv2.jpg",
+     "altText": "Elfenbensvitt stretchöverdrag på en bankettstol"
+    },
+    {
+     "id": "b379ce_d843a2042c0a4e1390bdbcd7f4b4e168~mv2.jpg",
+     "altText": "Rader av stolar med elfenbensvita överdrag i en trädgård"
+    },
+    {
+     "id": "b379ce_25104981618744cc8ccf2b789eed2fde~mv2.jpg",
+     "altText": "Elfenbensvitt överdrag snett framifrån"
+    },
+    {
+     "id": "b379ce_90486acd96f44f49a92208c564758163~mv2.jpg",
+     "altText": "Elfenbensvitt överdrag sett snett bakifrån"
+    },
+    {
+     "id": "b379ce_807d6888ab0947df9367c4e54ad81d72~mv2.jpg",
+     "altText": "Elfenbensvitt överdrag sett från sidan"
+    },
+    {
+     "id": "b379ce_2f2590e53cf14b9e86eda56f184d2c4b~mv2.jpg",
+     "altText": "Elfenbensvitt överdrag bakifrån"
+    },
+    {
+     "id": "b379ce_a279b294261e4e8f9413f8aed69855d3~mv2.jpg",
+     "altText": "Svart stretchöverdrag på en bankettstol"
+    },
+    {
+     "id": "b379ce_6a1000a40bf147dcbcec853116d776de~mv2.jpg",
+     "altText": "Rader av stolar med svarta överdrag i en trädgård"
+    },
+    {
+     "id": "b379ce_0f1ec0d9db1b4980a9c53ca47f09df0e~mv2.jpg",
+     "altText": "Svart överdrag snett framifrån"
+    },
+    {
+     "id": "b379ce_3284b1eeab9344568b8e6e58a7916f01~mv2.jpg",
+     "altText": "Svart överdrag sett snett bakifrån"
+    },
+    {
+     "id": "b379ce_7c5cfa1442b84ad7a85b0ceac6fad2b0~mv2.jpg",
+     "altText": "Svart överdrag sett från sidan"
+    },
+    {
+     "id": "b379ce_335418bc386f4f7fa58daae2678493f5~mv2.jpg",
+     "altText": "Svart överdrag bakifrån"
+    }
+   ],
+   "kat": [
+    "Jul & Högtider",
+    "Kalas & Fest"
+   ],
+   "varianter": 3,
+   "textHash": "17e52ff5f181a035",
+   "textTecken": 2469
+  },
+  {
+   "kort": "d2b074ef",
+   "pid": "d2b074ef-dbc8-4d2b-b9fd-9c5ce5632598",
+   "namn": "Svarta stolsöverdrag med öppen båge framtill, stretch, 50-pack",
+   "slug": "stolsoverdrag-svart-bage-50-pack",
+   "html": "<p>Femtio överdrag med en öppen båge framtill, för bröllopet och den stora middagen.</p>\n\n<h2>Bågen ger plats</h2>\n<p>Öppningen under sitsen gör att gästen kan skjuta in handväskan och fötterna under stolen.</p>\n\n<h2>Följer stolens form</h2>\n<p>Tyget i polyester och spandex är töjbart och motstår skrynklor.</p>\n\n<h2>Fickor för benen</h2>\n<p>Fyra elastiska fickor längst ner håller överdraget säkert på plats.</p>\n\n<h2>Enkel skötsel</h2>\n<p>Överdragen kan handtvättas, maskintvättas eller kemtvättas med ett milt tvättmedel.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>50 överdrag i svart</p></li>\n<li><p>Öppen båge framtill</p></li>\n<li><p>95 procent polyester och 5 procent spandex</p></li>\n<li><p>För stolar upp till 56 x 45 x 93,5 cm</p></li>\n<li><p>Fyra elastiska fickor för stolsbenen</p></li>\n<li><p>Maskintvätt, handtvätt eller kemtvätt</p></li>\n<li><p>Väger 6,75 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Antal:</span> 50 st</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Svart</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> 95 procent polyester och 5 procent spandex</p></li>\n<li><p><span style=\"font-weight: 700\">Passar stolar upp till:</span> 56 x 45 x 93,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 6,75 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Tvätta överdragen med ett milt tvättmedel, för hand, i maskin eller genom kemtvätt. Vik ihop dem när de är torra.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka stolar passar de?</span></p>\n<p>Matstolar, stapelbara stolar och bankettstolar med öppna sidor, upp till 56 x 45 x 93,5 cm.</p>\n<p><span style=\"font-weight: 700\">Vad är bågen till för?</span></p>\n<p>Den lämnar en öppning framtill så att väska och fötter får plats under stolen.</p>\n<p><span style=\"font-weight: 700\">Går de att tvätta i maskin?</span></p>\n<p>Ja, med ett milt tvättmedel.</p>\n<p><span style=\"font-weight: 700\">Medföljer rosetterna?</span></p>\n<p>Rosetterna och dukningen på miljöbilden väljer du själv. Paketet är 50 överdrag.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Håll överdragen borta från öppen låga och levande ljus.</li>\n<li>Kontrollera att fickorna sitter ordentligt på alla fyra ben innan någon sätter sig.</li>\n</ul>",
+   "seoTitel": "Svarta stolsöverdrag med båge, 50-pack | Fyndplats",
+   "seoBesk": "50 svarta stretchöverdrag med båge framtill för matstolar och bankettstolar upp till 56 x 45 x 93,5 cm. Kan tvättas i maskin.",
+   "media": [
+    {
+     "id": "b379ce_106ba18e66654ec3bee6fac2fad6e3c7~mv2.jpg",
+     "altText": "Svart stolsöverdrag med båge framtill sett snett framifrån"
+    },
+    {
+     "id": "b379ce_62b424fc94cc457e98d2b9d787fb786e~mv2.jpg",
+     "altText": "Långbord dukat till fest med svarta stolsöverdrag och guldfärgade rosetter"
+    },
+    {
+     "id": "b379ce_3a0adec573184b868a0216fe5d5daab6~mv2.jpg",
+     "altText": "Svart överdrag med båge från andra hållet"
+    },
+    {
+     "id": "b379ce_b1b9f7b219fd4462a2092e7168d05234~mv2.jpg",
+     "altText": "Svart överdrag sett snett bakifrån"
+    },
+    {
+     "id": "b379ce_266982290a2a4e8d837bd9b5fc665af6~mv2.jpg",
+     "altText": "Svart överdrag sett från sidan"
+    },
+    {
+     "id": "b379ce_c0e20844ce894356bb0c41a9e8548a83~mv2.jpg",
+     "altText": "Svart överdrag bakifrån"
+    }
+   ],
+   "kat": [
+    "Jul & Högtider",
+    "Kalas & Fest"
+   ],
+   "sku": "FP-stolsoverdrag-bage-svart-50",
+   "variantId": "976784df-629d-41dd-a0ad-60a0c018c52d",
+   "textHash": "f3d79e8e4791c187",
+   "textTecken": 2256
+  },
+  {
+   "kort": "5d249448",
+   "pid": "5d249448-e077-4f81-97cc-e07d759ea673",
+   "namn": "Svetsskärm i flamskyddad vinyl på hjul med ram i metall",
+   "slug": "svetsskarm-med-ram-pa-hjul",
+   "html": "<p>Skärma av svetsplatsen så att gnistor och ljusbåge stannar där arbetet sker.</p>\n\n<h2>Skyddar dem runt omkring</h2>\n<p>Den flamskyddande vinylen har UV-skydd i sex nivåer och hjälper till att skydda kollegor och lokal från gnistor och starkt ljus.</p>\n\n<h2>Rulla dit du vill</h2>\n<p>Fyra hjul som snurrar hela varvet gör skärmen lätt att flytta, och två av dem kan låsas.</p>\n\n<h2>Ram i metall</h2>\n<p>Duken sitter spänd i en ram av metall och fästs genom öljetter i kanterna.</p>\n\n<h2>Grön eller röd</h2>\n<p>Välj färg och storlek i listan så att skärmen passar din arbetsplats.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Flamskyddad vinyl</p></li>\n<li><p>UV-skydd i sex nivåer</p></li>\n<li><p>Fyra svängbara hjul, två med lås</p></li>\n<li><p>Ram i metall med öljettfäste</p></li>\n<li><p>Finns i två storlekar</p></li>\n<li><p>Grön eller röd duk</p></li>\n<li><p>Lätt att flytta mellan arbetsplatser</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Material:</span> Flamskyddande vinyl och metallram</p></li>\n<li><p><span style=\"font-weight: 700\">Storlek:</span> 183 x 183 cm eller 183 x 244 cm, grön</p></li>\n<li><p><span style=\"font-weight: 700\">Hjul:</span> 4 svängbara, 2 med lås</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Grön eller röd</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av duken med en mjuk trasa när den har svalnat och kontrollera att hjulen rullar fritt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Går hjulen att låsa?</span></p>\n<p>Ja, två av de fyra hjulen har lås.</p>\n<p><span style=\"font-weight: 700\">Vad är duken gjord av?</span></p>\n<p>Flamskyddande vinyl med UV-skydd i sex nivåer.</p>\n<p><span style=\"font-weight: 700\">Kan man flytta den?</span></p>\n<p>Ja, den står på fyra svängbara hjul.</p>\n<p><span style=\"font-weight: 700\">Ersätter den svetshjälmen?</span></p>\n<p>Skärmen skyddar omgivningen. Du som svetsar använder fortfarande svetshjälm och skyddskläder.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Lås hjulen innan du börjar svetsa.</li>\n<li>Använd alltid svetshjälm, handskar och heltäckande kläder.</li>\n<li>Kontrollera duken efter hål och skador före användning.</li>\n</ul>",
+   "seoTitel": "Svetsskärm på hjul med metallram | Fyndplats",
+   "seoBesk": "Flyttbar svetsskärm i flamskyddad vinyl med UV-skydd, metallram och fyra svängbara hjul varav två låsbara. Välj färg och storlek.",
+   "media": [
+    {
+     "id": "b379ce_41eb58accbaf4b33ba10b0436e8f0cc3~mv2.jpg",
+     "altText": "Grön svetsskärm i metallram på hjul rakt framifrån"
+    },
+    {
+     "id": "b379ce_a0361890661349e59b22a02408414e5a~mv2.jpg",
+     "altText": "Hopvikt grön svetsduk med öljett framför en svetsare"
+    },
+    {
+     "id": "b379ce_85ffe7ce1d4e4dd384db31214fcbf325~mv2.jpg",
+     "altText": "Grön svetsskärm snett framifrån"
+    },
+    {
+     "id": "b379ce_97f20c93108b47f78f3add71617dc671~mv2.jpg",
+     "altText": "Grön svetsskärm sedd från andra hållet"
+    },
+    {
+     "id": "b379ce_25187e5634634646a7540b12800f1a9f~mv2.jpg",
+     "altText": "Grön svetsskärm nästan från sidan"
+    },
+    {
+     "id": "b379ce_e77e6c9bfc8a47068d6cc05df9dceedd~mv2.jpg",
+     "altText": "Röd svetsskärm i metallram på hjul"
+    },
+    {
+     "id": "b379ce_726ffaf2d79645d794bcba2f82dd3c71~mv2.jpg",
+     "altText": "Hopvikt röd svetsduk med öljett framför en svetsare"
+    },
+    {
+     "id": "b379ce_7bee9652766c4dfa9a84cf689cad873c~mv2.jpg",
+     "altText": "Röd svetsskärm snett framifrån"
+    },
+    {
+     "id": "b379ce_123ec51be5c2484996cf4db705d715f7~mv2.jpg",
+     "altText": "Röd svetsskärm sedd från andra hållet"
+    },
+    {
+     "id": "b379ce_764604403352451d8b1090e03cc844d5~mv2.jpg",
+     "altText": "Röd svetsskärm nästan från sidan"
+    },
+    {
+     "id": "b379ce_33bf7e1b4e65485eb6186b1de5131461~mv2.jpg",
+     "altText": "Bred grön svetsskärm i metallram"
+    },
+    {
+     "id": "b379ce_133ef67b642446a7a408fbf5c7eca8c7~mv2.jpg",
+     "altText": "Bred grön svetsskärm snett framifrån"
+    },
+    {
+     "id": "b379ce_48b2f585a9764bb69c0278e5a2c10c96~mv2.jpg",
+     "altText": "Bred grön svetsskärm från andra hållet"
+    },
+    {
+     "id": "b379ce_9616b64679b0447b8ca594e20ff9d7a3~mv2.jpg",
+     "altText": "Bred grön svetsskärm nästan från sidan"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Svetsning"
+   ],
+   "varianter": 3,
+   "textHash": "e0c1757c599a21cf",
+   "textTecken": 2167
+  },
+  {
+   "kort": "b278396c",
+   "pid": "b278396c-949d-4859-8c41-ca3be0cb684f",
+   "namn": "Tredelad svetsskärm 3 x 1,8 m på hjul i flamskyddad vinyl, grön",
+   "slug": "svetsskarm-tredelad-gron-pa-hjul",
+   "html": "<p>Tre skärmar som tillsammans ramar in en hel svetsplats.</p>\n\n<h2>Stor täckning</h2>\n<p>Varje del mäter 1,8 x 1,8 m, och de tre delarna kan vinklas runt arbetsbänken.</p>\n\n<h2>Skydd mot gnistor och ljus</h2>\n<p>Den flamskyddande vinylen har UV-skydd i sex nivåer.</p>\n\n<h2>Tolv hjul</h2>\n<p>Alla hjul snurrar hela varvet och sex av dem går att låsa när skärmen står rätt.</p>\n\n<h2>Stadig ram</h2>\n<p>Varje del har en ram i metall där duken är spänd.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Tre delar på 1,8 x 1,8 m</p></li>\n<li><p>Flamskyddad vinyl</p></li>\n<li><p>UV-skydd i sex nivåer</p></li>\n<li><p>12 svängbara hjul, 6 med lås</p></li>\n<li><p>Ram i metall</p></li>\n<li><p>Grön duk</p></li>\n<li><p>Väger 21,06 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Antal delar:</span> 3</p></li>\n<li><p><span style=\"font-weight: 700\">Varje dels mått:</span> 1,8 x 1,8 m</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Flamskyddande vinyl och metallram</p></li>\n<li><p><span style=\"font-weight: 700\">Hjul:</span> 12 svängbara, 6 med lås</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Grön</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 21,06 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av dukarna med en mjuk trasa när de har svalnat och kontrollera att hjulen rullar fritt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur stor är skärmen?</span></p>\n<p>Den har tre delar som var och en mäter 1,8 x 1,8 m.</p>\n<p><span style=\"font-weight: 700\">Går delarna att vinkla?</span></p>\n<p>Ja, du kan ställa dem rakt eller vinkla in dem runt arbetsplatsen.</p>\n<p><span style=\"font-weight: 700\">Går hjulen att låsa?</span></p>\n<p>Ja, sex av de tolv hjulen har lås.</p>\n<p><span style=\"font-weight: 700\">Ersätter den svetshjälmen?</span></p>\n<p>Skärmen skyddar omgivningen. Du som svetsar använder fortfarande svetshjälm och skyddskläder.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Lås hjulen innan du börjar svetsa.</li>\n<li>Använd alltid svetshjälm, handskar och heltäckande kläder.</li>\n<li>Kontrollera dukarna efter hål och skador före användning.</li>\n</ul>",
+   "seoTitel": "Tredelad svetsskärm på hjul, grön | Fyndplats",
+   "seoBesk": "Tre sammankopplade svetsskärmar på 1,8 x 1,8 m i flamskyddad vinyl med UV-skydd, metallram och 12 svängbara hjul varav 6 låsbara.",
+   "media": [
+    {
+     "id": "b379ce_94596e1f86c942dcba9f12535c4d7871~mv2.jpg",
+     "altText": "Grön tredelad svetsskärm på hjul uppställd i vinkel"
+    },
+    {
+     "id": "b379ce_5698f14ea2ae40e8810c9ef8bdc9cfbc~mv2.jpg",
+     "altText": "Arbetare framför den gröna skärmen i en verkstadshall"
+    },
+    {
+     "id": "b379ce_bb5eaac43333450f8841ed70cbf646f3~mv2.jpg",
+     "altText": "Tredelad svetsskärm utfälld rakt framifrån"
+    },
+    {
+     "id": "b379ce_a0845a7df5494ed2aa0d018a8b93e4fc~mv2.jpg",
+     "altText": "Tredelad skärm med vänstra delen vinklad"
+    },
+    {
+     "id": "b379ce_535222360ab4420da037c025ef98909b~mv2.jpg",
+     "altText": "Tredelad skärm med högra delen vinklad"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Svetsning"
+   ],
+   "sku": "FP-svetsskarm-tredelad-gron",
+   "variantId": "e50640f6-cd7d-4cac-b79e-3418ac58f078",
+   "textHash": "5a2e91146a86c1e3",
+   "textTecken": 2137
+  },
+  {
+   "kort": "4df13fdc",
+   "pid": "4df13fdc-6822-4f99-a5c4-eada4b127f37",
+   "namn": "Arbetsbord i rostfritt stål med stänkskydd och underhylla",
+   "slug": "arbetsbord-rostfritt-stankskydd",
+   "html": "<p>En rejäl arbetsyta i rostfritt för storköket, hemmaköket eller verkstaden.</p>\n\n<h2>Rostfritt hela vägen</h2>\n<p>Skiva, hylla och ben är av rostfritt stål, och skivan bär upp till 227 kg.</p>\n\n<h2>Stänkskydd baktill</h2>\n<p>Kanten baktill har dämpning. Den stoppar vätska och matrester och minskar slamret.</p>\n\n<h2>Flyttbar underhylla</h2>\n<p>Underhyllan kan sättas i tre höjder så att grytor och backar får plats.</p>\n\n<h2>Krokar för redskapen</h2>\n<p>Fem krokar i rostfritt stål håller redskap och handdukar nära till hands.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Skiva, hylla och ben i rostfritt stål</p></li>\n<li><p>Skivan bär 227 kg</p></li>\n<li><p>Stänkskydd med dämpning baktill</p></li>\n<li><p>Underhylla i tre höjder</p></li>\n<li><p>Fem krokar i rostfritt stål</p></li>\n<li><p>Rundade kanter</p></li>\n<li><p>Höjd 89,4 cm</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 61 x 76 cm eller 61 x 122 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Höjd:</span> 89,4 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Maxlast skiva:</span> 227 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Maxlast underhylla:</span> minst 180 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Rostfritt stål</p></li>\n<li><p><span style=\"font-weight: 700\">Hyllhöjder:</span> 3 lägen</p></li>\n<li><p><span style=\"font-weight: 700\">Krokar:</span> 5 st</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av med en fuktig trasa och milt rengöringsmedel och torka torrt i borstningens riktning.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur mycket bär bordet?</span></p>\n<p>Skivan bär 227 kg och underhyllan minst 180 kg.</p>\n<p><span style=\"font-weight: 700\">Går hyllan att flytta?</span></p>\n<p>Ja, den kan sättas i tre höjder.</p>\n<p><span style=\"font-weight: 700\">Vilka mått finns det?</span></p>\n<p>61 x 76 cm och 61 x 122 cm. Välj i listan.</p>\n<p><span style=\"font-weight: 700\">Står det stadigt?</span></p>\n<p>Ja, bordet står på kulfötter som ger stabilitet när du arbetar.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Ställ bordet på ett plant golv.</li>\n<li>Lägg de tyngsta föremålen på underhyllan.</li>\n<li>Använd arbetshandskar vid monteringen.</li>\n</ul>",
+   "seoTitel": "Arbetsbord rostfritt med stänkskydd | Fyndplats",
+   "seoBesk": "Arbetsbord helt i rostfritt stål med stänkskydd, justerbar underhylla och krokar. Skivan bär 227 kg. Välj mått efter köket.",
+   "media": [
+    {
+     "id": "b379ce_03d462a04ff74bc19b007e8fb58fecc3~mv2.jpg",
+     "altText": "Arbetsbord i rostfritt stål med underhylla och stänkskydd framifrån"
+    },
+    {
+     "id": "b379ce_95aeac5b8af04253ba7f76079487189c~mv2.jpg",
+     "altText": "Arbetsbordet i ett kök med apparater, tallrikar och grytor"
+    },
+    {
+     "id": "b379ce_4a07bee938604ec8aecb2da241b1aced~mv2.jpg",
+     "altText": "Arbetsbordet snett framifrån med krokar på sidan"
+    },
+    {
+     "id": "b379ce_185f3b3918a047698d3ac5dd69096251~mv2.jpg",
+     "altText": "Arbetsbordet snett framifrån"
+    },
+    {
+     "id": "b379ce_1bb48cd075f14b42b1aea90a6ccb97a3~mv2.jpg",
+     "altText": "Skiva och underhylla sedda snett uppifrån"
+    },
+    {
+     "id": "b379ce_fd1e4ffb287a4d32982975eb17a6501f~mv2.jpg",
+     "altText": "Arbetsbordet sett från kortsidan"
+    },
+    {
+     "id": "b379ce_d1e1c8e376cf402a8b7810d3b658247e~mv2.jpg",
+     "altText": "Smalare arbetsbord i rostfritt stål framifrån"
+    },
+    {
+     "id": "b379ce_f84525d16e0843d6a3a50db2e9822f55~mv2.jpg",
+     "altText": "Det smalare bordet i ett kök med kaffemaskin och grytor"
+    },
+    {
+     "id": "b379ce_17db2a516ee244c9963ba45efdbad967~mv2.jpg",
+     "altText": "Det smalare bordet med krokar på sidan"
+    },
+    {
+     "id": "b379ce_0505a88117c84e4e9dff419c3afdff3e~mv2.jpg",
+     "altText": "Det smalare bordet snett framifrån"
+    },
+    {
+     "id": "b379ce_20867a5c30a848efacbd01feb7c87716~mv2.jpg",
+     "altText": "Det smalare bordet sett snett uppifrån"
+    },
+    {
+     "id": "b379ce_14284ddf52a448a3a2ee2d2cded5e47e~mv2.jpg",
+     "altText": "Det smalare bordet från kortsidan"
+    }
+   ],
+   "kat": [
+    "Företag & Proffs",
+    "Storkök & restaurang"
+   ],
+   "varianter": 2,
+   "textHash": "f8eafc2dc2bb56c0",
+   "textTecken": 2218
+  },
+  {
+   "kort": "4f8c1502",
+   "pid": "4f8c1502-478a-44d2-b7f8-f7aa19391dd1",
+   "namn": "Arbetsbord i rostfritt stål på hjul med stänkskydd",
+   "slug": "arbetsbord-rostfritt-pa-hjul-stankskydd",
+   "html": "<p>Ett arbetsbord som följer med dit jobbet finns, i köket, verkstaden eller ute vid grillen.</p>\n\n<h2>Rullar och står still</h2>\n<p>Hjulen på 7,5 cm gör bordet lätt att flytta. Två av dem kan låsas när du arbetar.</p>\n\n<h2>Rostfritt hela vägen</h2>\n<p>Skiva, hylla och ben är av rostfritt stål. Skivan bär 227 kg och underhyllan 187 kg.</p>\n\n<h2>Stänkskydd på 30 mm</h2>\n<p>Kanten baktill håller vätska och matrester borta från väggen.</p>\n\n<h2>Plats för redskap</h2>\n<p>Underhyllan kan sättas i tre höjder och fem krokar håller redskapen samlade.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Fyra hjul, två med lås</p></li>\n<li><p>Skivan bär 227 kg</p></li>\n<li><p>Stänkskydd på 30 mm</p></li>\n<li><p>Underhylla i tre höjder</p></li>\n<li><p>Fem krokar i rostfritt stål</p></li>\n<li><p>Böjda kanter</p></li>\n<li><p>Höjd 89,4 cm</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 61 x 122 cm eller 61 x 152 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Höjd:</span> 89,4 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Maxlast skiva:</span> 227 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Maxlast underhylla:</span> 187 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Hjul:</span> 7,5 cm, 2 med lås</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Rostfritt stål</p></li>\n<li><p><span style=\"font-weight: 700\">Krokar:</span> 5 st</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av med en fuktig trasa och milt rengöringsmedel och torka torrt i borstningens riktning.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Går hjulen att låsa?</span></p>\n<p>Ja, två av de fyra hjulen har lås.</p>\n<p><span style=\"font-weight: 700\">Hur mycket bär bordet?</span></p>\n<p>Skivan bär 227 kg och underhyllan 187 kg.</p>\n<p><span style=\"font-weight: 700\">Vilka mått finns det?</span></p>\n<p>61 x 122 cm och 61 x 152 cm. Välj i listan.</p>\n<p><span style=\"font-weight: 700\">Går underhyllan att flytta?</span></p>\n<p>Ja, den kan sättas i tre höjder.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Lås hjulen innan du börjar arbeta.</li>\n<li>Lägg de tyngsta föremålen på underhyllan.</li>\n<li>Använd arbetshandskar vid monteringen.</li>\n</ul>",
+   "seoTitel": "Rostfritt arbetsbord på hjul med stänkskydd | Fyndplats",
+   "seoBesk": "Arbetsbord i rostfritt stål på hjul med 30 mm stänkskydd, justerbar underhylla och krokar. Skivan bär 227 kg. Välj mått.",
+   "media": [
+    {
+     "id": "b379ce_ecc5e32f26264a0f85fd62201eacbf30~mv2.jpg",
+     "altText": "Arbetsbord i rostfritt stål på hjul med stänkskydd framifrån"
+    },
+    {
+     "id": "b379ce_95d0f81865e248dfb599a51d15e2447e~mv2.jpg",
+     "altText": "Arbetsbordet på hjul i ett kök med apparater och grytor"
+    },
+    {
+     "id": "b379ce_bc4631e7bf1a4c26887ae6353cd802f0~mv2.jpg",
+     "altText": "Arbetsbordet snett framifrån med krokar på sidan"
+    },
+    {
+     "id": "b379ce_e8094bc9f1374114bdd4b83d9e1f0a58~mv2.jpg",
+     "altText": "Arbetsbordet snett framifrån med hjul"
+    },
+    {
+     "id": "b379ce_13f99ab191074b0182a8052bbb642baf~mv2.jpg",
+     "altText": "Skiva och underhylla sedda snett uppifrån"
+    },
+    {
+     "id": "b379ce_9d0a3d6caed3433f9f4201c17bf6320c~mv2.jpg",
+     "altText": "Arbetsbordet sett från kortsidan"
+    },
+    {
+     "id": "b379ce_96b75203ce48431b82e7eab2fa96a2e9~mv2.jpg",
+     "altText": "Längre arbetsbord i rostfritt stål på hjul"
+    },
+    {
+     "id": "b379ce_2e292a6d4a7c4a168fefebdea62ee6aa~mv2.jpg",
+     "altText": "Det längre bordet i ett kök med mikrovågsugn och grytor"
+    },
+    {
+     "id": "b379ce_c479504fb7e3407582d168570c693d94~mv2.jpg",
+     "altText": "Det längre bordet med krokar på sidan"
+    },
+    {
+     "id": "b379ce_02b93709b51d410d9489957f321b918a~mv2.jpg",
+     "altText": "Det längre bordet snett framifrån"
+    },
+    {
+     "id": "b379ce_5124286797e44644be448d6fdad43d36~mv2.jpg",
+     "altText": "Det längre bordet sett snett uppifrån"
+    },
+    {
+     "id": "b379ce_605e38935dbc48e7b64c63b9eec6045c~mv2.jpg",
+     "altText": "Det längre bordet från kortsidan"
+    }
+   ],
+   "kat": [
+    "Företag & Proffs",
+    "Storkök & restaurang"
+   ],
+   "varianter": 2,
+   "textHash": "ffc603a456e1a87b",
+   "textTecken": 2183
+  },
+  {
+   "kort": "ad6123bb",
+   "pid": "ad6123bb-0dce-44a1-8eb9-b47eb16bfdf1",
+   "namn": "Arbetsbord i rostfritt stål 61 x 122 cm på hjul med underhylla",
+   "slug": "arbetsbord-rostfritt-hjul-61x122",
+   "html": "<p>Slät arbetsyta på hjul, lätt att köra fram när du ska laga, packa eller skruva.</p>\n\n<h2>Fri skiva runt om</h2>\n<p>Skivan är plan med böjda kanter, så att du kommer åt från alla sidor.</p>\n\n<h2>Låsbara hjul</h2>\n<p>Hjulen mäter 7,5 cm och två av dem kan låsas när bordet står rätt.</p>\n\n<h2>Tål tung utrustning</h2>\n<p>Skivan bär 227 kg och underhyllan 187 kg, och allt är av rostfritt stål.</p>\n\n<h2>Ordning på redskapen</h2>\n<p>Underhyllan kan sättas i tre höjder och fem krokar håller redskap nära till hands.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Skiva 61 x 122 cm</p></li>\n<li><p>Fyra hjul, två med lås</p></li>\n<li><p>Skivan bär 227 kg</p></li>\n<li><p>Underhylla i tre höjder</p></li>\n<li><p>Fem krokar i rostfritt stål</p></li>\n<li><p>Höjd 86,4 cm</p></li>\n<li><p>Väger 16,7 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 1220 x 610 x 864 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Maxlast skiva:</span> 227 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Maxlast underhylla:</span> 187 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Hjul:</span> 7,5 cm, 2 med lås</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Rostfritt stål</p></li>\n<li><p><span style=\"font-weight: 700\">Krokar:</span> 5 st</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 16,7 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av med en fuktig trasa och milt rengöringsmedel och torka torrt i borstningens riktning.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Går hjulen att låsa?</span></p>\n<p>Ja, två av de fyra hjulen har lås.</p>\n<p><span style=\"font-weight: 700\">Hur högt är bordet?</span></p>\n<p>86,4 cm.</p>\n<p><span style=\"font-weight: 700\">Hur mycket bär det?</span></p>\n<p>Skivan bär 227 kg och underhyllan 187 kg.</p>\n<p><span style=\"font-weight: 700\">Går underhyllan att flytta?</span></p>\n<p>Ja, den kan sättas i tre höjder.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Lås hjulen innan du börjar arbeta.</li>\n<li>Lägg de tyngsta föremålen på underhyllan.</li>\n<li>Använd arbetshandskar vid monteringen.</li>\n</ul>",
+   "seoTitel": "Rostfritt arbetsbord på hjul 61 x 122 cm | Fyndplats",
+   "seoBesk": "Rostfritt arbetsbord på hjul, 61 x 122 cm, med justerbar underhylla och fem krokar. Skivan bär 227 kg och två hjul kan låsas.",
+   "media": [
+    {
+     "id": "b379ce_855c74c8baa74bc8b5ef00684dcf1a79~mv2.jpg",
+     "altText": "Arbetsbord i rostfritt stål på hjul framifrån"
+    },
+    {
+     "id": "b379ce_3fc91849ba7a4039a683470b44b86c41~mv2.jpg",
+     "altText": "Arbetsbordet i ett kök med apparater, tallrikar och grytor"
+    },
+    {
+     "id": "b379ce_7e861f70c7a24546be2671dfdcb257a3~mv2.jpg",
+     "altText": "Bordet snett framifrån med krokar på sidan"
+    },
+    {
+     "id": "b379ce_710c12ce005147dd8c9b7e1419724c57~mv2.jpg",
+     "altText": "Bordet snett framifrån med underhylla"
+    },
+    {
+     "id": "b379ce_c16f483660ca42929497bf83cc535d55~mv2.jpg",
+     "altText": "Skivan sedd snett från sidan"
+    },
+    {
+     "id": "b379ce_5ec901e935ed48b98a0a371ba11298b0~mv2.jpg",
+     "altText": "Bordet sett från kortsidan"
+    }
+   ],
+   "kat": [
+    "Företag & Proffs",
+    "Storkök & restaurang"
+   ],
+   "sku": "FP-arbetsbord-hjul-61x122",
+   "variantId": "06a41102-f555-422c-9d42-7bbed015bfeb",
+   "textHash": "610b19a0bb016964",
+   "textTecken": 2099
+  },
+  {
+   "kort": "d18cce13",
+   "pid": "d18cce13-cd0a-4470-81cd-e3ba300f3301",
+   "namn": "Arbetsbord i rostfritt stål 61 x 122 cm med två underhyllor",
+   "slug": "arbetsbord-rostfritt-tva-hyllor",
+   "html": "<p>Tre plan i rostfritt stål ger plats för både arbetet och förvaringen.</p>\n\n<h2>Tre plan</h2>\n<p>Överst arbetar du och under finns två hyllor för grytor, apparater och backar.</p>\n\n<h2>Tål tunga saker</h2>\n<p>Skivan bär 227 kg, mittenhyllan 187 kg och den nedre hyllan 167 kg.</p>\n\n<h2>Rostfritt hela vägen</h2>\n<p>Skiva, hyllor och ben är av rostfritt stål och torkas enkelt av.</p>\n\n<h2>Böjda kanter</h2>\n<p>Kanterna på skiva och hyllor är böjda, vilket minskar stötar och repor.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Skiva 61 x 122 cm</p></li>\n<li><p>Två underhyllor</p></li>\n<li><p>Skivan bär 227 kg</p></li>\n<li><p>Helt i rostfritt stål</p></li>\n<li><p>Böjda kanter på skiva och hyllor</p></li>\n<li><p>Höjd 86,4 cm</p></li>\n<li><p>Väger 19,63 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 1219 x 610 x 864 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Maxlast skiva:</span> 227 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Maxlast mittenhylla:</span> 187 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Maxlast nedre hylla:</span> 167 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Rostfritt stål</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 19,63 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av med en fuktig trasa och milt rengöringsmedel och torka torrt i borstningens riktning.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur många hyllor har det?</span></p>\n<p>Två hyllor under arbetsskivan.</p>\n<p><span style=\"font-weight: 700\">Hur mycket bär det?</span></p>\n<p>Skivan bär 227 kg, mittenhyllan 187 kg och den nedre hyllan 167 kg.</p>\n<p><span style=\"font-weight: 700\">Hur högt är bordet?</span></p>\n<p>86,4 cm.</p>\n<p><span style=\"font-weight: 700\">Var passar det?</span></p>\n<p>I restaurangkök, hemmakök, garage och andra utrymmen där du vill ha en tålig yta.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Ställ bordet på ett plant golv.</li>\n<li>Lägg de tyngsta föremålen längst ner.</li>\n<li>Använd arbetshandskar vid monteringen.</li>\n</ul>",
+   "seoTitel": "Rostfritt arbetsbord med två hyllor 122 cm | Fyndplats",
+   "seoBesk": "Arbetsbord i rostfritt stål, 61 x 122 cm, med två underhyllor. Skivan bär 227 kg, mittenhyllan 187 kg och nedre hyllan 167 kg.",
+   "media": [
+    {
+     "id": "b379ce_9178165812334fcd89bc7b4ea0c29847~mv2.jpg",
+     "altText": "Arbetsbord i rostfritt stål med två underhyllor framifrån"
+    },
+    {
+     "id": "b379ce_b225c4d2384d451282810f8a43148dc2~mv2.jpg",
+     "altText": "Arbetsbordet i ett kök med grytor och brödrost på hyllorna"
+    },
+    {
+     "id": "b379ce_43b57f875f9242b5b72e20f71961f033~mv2.jpg",
+     "altText": "Bordet snett framifrån med tre plan"
+    },
+    {
+     "id": "b379ce_e3533f892d444fbba2fa6674a9fc8583~mv2.jpg",
+     "altText": "Bordet snett framifrån från andra hållet"
+    },
+    {
+     "id": "b379ce_1a956ad5b16042d5b80ee65ce0ef2c97~mv2.jpg",
+     "altText": "Bordet sett snett från sidan"
+    },
+    {
+     "id": "b379ce_2a09f4f0a3b2496b919d4e596a633cdd~mv2.jpg",
+     "altText": "Bordet sett från kortsidan"
+    }
+   ],
+   "kat": [
+    "Företag & Proffs",
+    "Storkök & restaurang"
+   ],
+   "sku": "FP-arbetsbord-hyllor-61x122",
+   "variantId": "aac30b6c-3ff4-41d6-827e-c75d00b0e7ee",
+   "textHash": "d6c4589773761582",
+   "textTecken": 2061
+  },
+  {
+   "kort": "5c4ce158",
+   "pid": "5c4ce158-1b51-4dfb-96b6-1d34b6303d9c",
+   "namn": "Arbetsbord i rostfritt stål 61 x 183 cm med överhyllor och lådor",
+   "slug": "arbetsbord-rostfritt-overhyllor-lador",
+   "html": "<p>En hel köksstation i rostfritt med hyllor ovanför, lådor i mitten och förvaring under.</p>\n\n<h2>Förvaring i tre nivåer</h2>\n<p>Två överhyllor håller kryddor och redskap, lådorna tar småsakerna och underhyllan de stora kärlen.</p>\n\n<h2>Byggt för tung användning</h2>\n<p>Skivan och underhyllan bär 227 kg vardera, överhyllan 90 kg och hängstället 45 kg.</p>\n\n<h2>Flyttbar underhylla</h2>\n<p>Underhyllan kan sättas i tre höjder efter kastruller och backar.</p>\n\n<h2>Står stadigt</h2>\n<p>Kulfötter håller bordet på plats och fem krokar tar hand om redskapen.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Skiva 61 x 183 cm</p></li>\n<li><p>Dubbla överhyllor</p></li>\n<li><p>3 lådor under skivan</p></li>\n<li><p>Skivan bär 227 kg</p></li>\n<li><p>Underhylla i tre höjder</p></li>\n<li><p>Fem krokar i rostfritt stål</p></li>\n<li><p>Väger 50,25 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 1829 x 610 x 1400 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Maxlast skiva:</span> 227 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Maxlast underhylla:</span> 227 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Maxlast överhylla:</span> 90 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Maxlast hängställ:</span> 45 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Lådor:</span> 3 st</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Rostfritt stål</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 50,25 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av med en fuktig trasa och milt rengöringsmedel och torka torrt i borstningens riktning.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur stort är bordet?</span></p>\n<p>183 cm brett, 61 cm djupt och 140 cm högt med överhyllorna.</p>\n<p><span style=\"font-weight: 700\">Hur många lådor har det?</span></p>\n<p>Tre lådor under arbetsskivan.</p>\n<p><span style=\"font-weight: 700\">Hur mycket bär det?</span></p>\n<p>Skivan och underhyllan bär 227 kg vardera, överhyllan 90 kg och hängstället 45 kg.</p>\n<p><span style=\"font-weight: 700\">Går underhyllan att flytta?</span></p>\n<p>Ja, den kan sättas i tre höjder.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Ställ bordet på ett plant golv.</li>\n<li>Lägg tunga saker längst ner och lätta saker på överhyllorna.</li>\n<li>Var två vid monteringen och använd arbetshandskar.</li>\n</ul>",
+   "seoTitel": "Arbetsbord med överhyllor och lådor 183 cm | Fyndplats",
+   "seoBesk": "Stort arbetsbord i rostfritt stål, 61 x 183 cm, med dubbla överhyllor, 3 lådor, underhylla och krokar. Skivan bär 227 kg.",
+   "media": [
+    {
+     "id": "b379ce_2f40718d69004009bb7a110738bea3e4~mv2.jpg",
+     "altText": "Arbetsbord i rostfritt stål med två överhyllor, tre lådor och underhylla"
+    },
+    {
+     "id": "b379ce_744860a42e624421bc76396ae1154988~mv2.jpg",
+     "altText": "Arbetsbordet i ett kök fyllt med burkar, flaskor och grytor"
+    },
+    {
+     "id": "b379ce_7bd779ab4d444c8ebfca84ec20dfd0eb~mv2.jpg",
+     "altText": "Arbetsbordet snett framifrån med överhyllorna"
+    },
+    {
+     "id": "b379ce_1290a66d795b4b0fa045fc16448920ce~mv2.jpg",
+     "altText": "Arbetsbordet från andra hållet"
+    },
+    {
+     "id": "b379ce_0c6a9e4df1e144a893d02ff3cde6b582~mv2.jpg",
+     "altText": "Arbetsbordet sett snett från sidan"
+    },
+    {
+     "id": "b379ce_99122596d6ce4e3b8951a7c6bbbe8370~mv2.jpg",
+     "altText": "Arbetsbordet rakt framifrån"
+    }
+   ],
+   "kat": [
+    "Företag & Proffs",
+    "Storkök & restaurang"
+   ],
+   "sku": "FP-arbetsbord-overhyllor-183",
+   "variantId": "aab0fc92-bd88-49ed-bf5c-e60a92cffb78",
+   "textHash": "73937062ffe3e1a9",
+   "textTecken": 2345
+  },
+  {
+   "kort": "c40e51f4",
+   "pid": "c40e51f4-0892-4840-a607-27953750cea4",
+   "namn": "Arbetsbord i rostfritt stål 76 x 122 cm på hjul med underhylla",
+   "slug": "arbetsbord-rostfritt-hjul-76x122",
+   "html": "<p>Extra djup arbetsyta på hjul för köket, garaget, verkstaden eller tvättstugan.</p>\n\n<h2>Djup skiva</h2>\n<p>Med 76 cm djup får du plats med både skärbräda och apparater.</p>\n\n<h2>Rostfritt stål</h2>\n<p>Skiva, hylla och ben är av rostfritt stål av typen 201.</p>\n\n<h2>På hjul</h2>\n<p>Fyra hjul gör att du kan rulla bordet dit du vill.</p>\n\n<h2>Hyllan går att flytta</h2>\n<p>Underhyllan fästs med skruvar och kan sättas i tre höjder.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Skiva 76 x 122 cm</p></li>\n<li><p>Fyra hjul</p></li>\n<li><p>Underhylla i tre höjder</p></li>\n<li><p>Rostfritt stål av typen 201</p></li>\n<li><p>Höjd 95,5 cm</p></li>\n<li><p>Till kök, garage och verkstad</p></li>\n<li><p>Väger 24,1 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 762 x 1219 x 954,6 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Rostfritt stål 201</p></li>\n<li><p><span style=\"font-weight: 700\">Hyllhöjder:</span> 3 lägen</p></li>\n<li><p><span style=\"font-weight: 700\">Hjul:</span> 4 st</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 24,1 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av med en fuktig trasa och milt rengöringsmedel och torka torrt så att ytan håller sig fin.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur stort är bordet?</span></p>\n<p>76 x 122 cm och 95,5 cm högt.</p>\n<p><span style=\"font-weight: 700\">Går det att flytta?</span></p>\n<p>Ja, det står på fyra hjul.</p>\n<p><span style=\"font-weight: 700\">Går hyllan att justera?</span></p>\n<p>Ja, den kan sättas i tre höjder.</p>\n<p><span style=\"font-weight: 700\">Vilket stål är det?</span></p>\n<p>Rostfritt stål av typen 201.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Ställ bordet på ett plant golv.</li>\n<li>Lägg de tyngsta föremålen på underhyllan.</li>\n<li>Använd arbetshandskar vid monteringen.</li>\n</ul>",
+   "seoTitel": "Rostfritt arbetsbord på hjul 76 x 122 cm | Fyndplats",
+   "seoBesk": "Djupt arbetsbord i rostfritt stål, 76 x 122 cm, på fyra hjul med underhylla som ställs i tre höjder. Väger 24,1 kg.",
+   "media": [
+    {
+     "id": "b379ce_b8754af5d2444c77894c77621cbefc69~mv2.jpg",
+     "altText": "Arbetsbord i rostfritt stål med underhylla på fyra hjul"
+    },
+    {
+     "id": "b379ce_9e5d64d0f6ca47cfaef38dfacc526d91~mv2.jpg",
+     "altText": "Familj på camping med mat framför arbetsbordet"
+    },
+    {
+     "id": "b379ce_3d7a7f7046954152b1f07ddac7613e84~mv2.jpg",
+     "altText": "Arbetsbordet med fyra hjul visade bredvid"
+    },
+    {
+     "id": "b379ce_4443694125894e689903890bf142682f~mv2.jpg",
+     "altText": "Arbetsbordet rakt framifrån"
+    },
+    {
+     "id": "b379ce_b7e279a726bd4b5e9dad619ccf86b58c~mv2.jpg",
+     "altText": "Arbetsbordet sett från kortsidan"
+    },
+    {
+     "id": "b379ce_493c7a407bc64909b9ef00465b72b210~mv2.jpg",
+     "altText": "Arbetsbordet snett framifrån"
+    }
+   ],
+   "kat": [
+    "Företag & Proffs",
+    "Storkök & restaurang"
+   ],
+   "sku": "FP-arbetsbord-hjul-76x122",
+   "variantId": "663b2ba0-d532-495c-af67-7b443451387d",
+   "textHash": "2762bc94da9ba104",
+   "textTecken": 1857
+  },
+  {
+   "kort": "6d5cc74a",
+   "pid": "6d5cc74a-21a2-4331-9a23-afdcd62f897b",
+   "namn": "Dräneringsplattor 31 x 31 cm i PP med klickfäste",
+   "slug": "draneringsplattor-31-cm-klickfaste",
+   "html": "<p>Lägg ett golv som vattnet rinner rakt igenom, i garaget, på uteplatsen eller i tvättstugan.</p>\n\n<h2>Vattnet rinner undan</h2>\n<p>Det öppna mönstret släpper igenom vatten så att ytan torkar fort.</p>\n\n<h2>Halksäker yta</h2>\n<p>Ovansidan är gjord för att ge fäste även när det är blött.</p>\n\n<h2>Klicka ihop för hand</h2>\n<p>Fästena i kanterna hakar i varandra, så du lägger golvet direkt för hand.</p>\n\n<h2>Tål vardagen</h2>\n<p>Plattorna i PP-plast är 15,1 mm tjocka och lätta att spola av.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Plattor på 31 x 31 cm</p></li>\n<li><p>Klickfästen i kanterna</p></li>\n<li><p>Släpper igenom vatten</p></li>\n<li><p>Halksäker yta</p></li>\n<li><p>Slitstark PP-plast</p></li>\n<li><p>15,1 mm tjocka</p></li>\n<li><p>Svart eller grå</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Plattans mått:</span> 310 x 310 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Tjocklek:</span> 15,1 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> PP-plast</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Svart eller grå</p></li>\n<li><p><span style=\"font-weight: 700\">Antal:</span> 12, 40, 50 eller 55 st beroende på färg</p></li>\n<li><p><span style=\"font-weight: 700\">Montering:</span> Klickfäste</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Spola av golvet med vatten och borsta bort smuts som fastnat i mönstret.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur stor yta täcker en platta?</span></p>\n<p>Varje platta är 31 x 31 cm. Tio plattor räcker till knappt en kvadratmeter.</p>\n<p><span style=\"font-weight: 700\">Hur monteras plattorna?</span></p>\n<p>Du klickar ihop dem för hand, rad för rad.</p>\n<p><span style=\"font-weight: 700\">Kan de ligga utomhus?</span></p>\n<p>Ja, de passar på uteplatsen, vid trädgårdsgången och i garaget.</p>\n<p><span style=\"font-weight: 700\">Går de att kapa?</span></p>\n<p>Kantplattorna kan skäras till med kniv eller såg.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Lägg plattorna på ett plant och fast underlag.</li>\n<li>Skär till kantplattorna försiktigt och håll händerna bakom eggen.</li>\n</ul>",
+   "seoTitel": "Dräneringsplattor 31 x 31 cm med klickfäste | Fyndplats",
+   "seoBesk": "Klickplattor i PP på 31 x 31 cm som släpper igenom vatten och har halksäker yta. För garage, uteplats, kök och trädgård. Välj antal och färg.",
+   "media": [
+    {
+     "id": "b379ce_c82a0eedeea04f44b6786a1b28fdca89~mv2.jpg",
+     "altText": "Två höga staplar med svarta dräneringsplattor"
+    },
+    {
+     "id": "b379ce_2fecde5d4a9c44b89145f3a06ab961c0~mv2.jpg",
+     "altText": "Några svarta dräneringsplattor lagda i en hög"
+    },
+    {
+     "id": "b379ce_b5dea622924d46ebb235b48167475773~mv2.jpg",
+     "altText": "En svart platta rakt uppifrån med klickfästen"
+    },
+    {
+     "id": "b379ce_331747101a1e4ab09ce90d7686536715~mv2.jpg",
+     "altText": "En svart platta sedd snett framifrån"
+    },
+    {
+     "id": "b379ce_883a5770990045b980a4e8793cffdb91~mv2.jpg",
+     "altText": "En stapel svarta plattor framifrån"
+    },
+    {
+     "id": "b379ce_a5c6fb7742c1477fbc321a4736dc79bc~mv2.jpg",
+     "altText": "Två staplar svarta plattor sedda snett"
+    },
+    {
+     "id": "b379ce_d99363fd2710448fba570ceba8605a57~mv2.jpg",
+     "altText": "Två staplar svarta plattor bredvid varandra"
+    },
+    {
+     "id": "b379ce_cd0128f9bf194a2787faa4e1e7337d01~mv2.jpg",
+     "altText": "En stapel grå dräneringsplattor"
+    },
+    {
+     "id": "b379ce_027bef46e2b14c5c8ed6862f3ee50a07~mv2.jpg",
+     "altText": "Några grå plattor lagda i en hög"
+    },
+    {
+     "id": "b379ce_297aa4cd4de14cc7bdfae23e9cd6a40e~mv2.jpg",
+     "altText": "En grå platta rakt uppifrån med klickfästen"
+    },
+    {
+     "id": "b379ce_415bf1e65f924eeab5851fd86dee9aed~mv2.jpg",
+     "altText": "En grå platta sedd snett framifrån"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Golv & golvverktyg"
+   ],
+   "varianter": 5,
+   "textHash": "b5eb0999d9647b5d",
+   "textTecken": 2101
+  },
+  {
+   "kort": "02a4551b",
+   "pid": "02a4551b-39c0-481d-ac02-fe97141ba6ea",
+   "namn": "Dräneringsplattor 31 x 31 cm i PP, klickgolv, 55-pack, grå",
+   "slug": "draneringsplattor-31-cm-55-pack",
+   "html": "<p>Bygg ett torrare golv med fäste på uteplatsen, vid poolen eller i garaget.</p>\n\n<h2>Vattnet rinner undan</h2>\n<p>Rutnätet och den förtjockade bottnen leder bort vatten snabbt, så att ytan torkar fort.</p>\n\n<h2>Grepp under fötterna</h2>\n<p>Den rutmönstrade ytan ger fäste även när den är blöt.</p>\n\n<h2>Klicka ihop</h2>\n<p>Plattorna snäpps fast i varandra och har platta hörn som ligger i jämnhöjd.</p>\n\n<h2>Lätt att hålla rent</h2>\n<p>Spola av eller torka av, så är plattorna fräscha igen.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>55 plattor</p></li>\n<li><p>310 x 310 mm</p></li>\n<li><p>Slitstark PP</p></li>\n<li><p>Snäppfäste</p></li>\n<li><p>Självdränerande</p></li>\n<li><p>Halksäker yta</p></li>\n<li><p>Grå</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Plattans mått:</span> 310 x 310 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Antal:</span> 55 st</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> PP-plast</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> grå</p></li>\n<li><p><span style=\"font-weight: 700\">Montering:</span> klicksystem</p></li>\n<li><p><span style=\"font-weight: 700\">Placering:</span> inomhus och utomhus</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Spola av med vatten och borsta bort smuts som fastnat i rutorna.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur stor yta täcker paketet?</span></p>\n<p>55 plattor på 310 x 310 mm räcker till omkring 5 kvadratmeter.</p>\n<p><span style=\"font-weight: 700\">Hur monteras plattorna?</span></p>\n<p>Du klickar ihop dem för hand.</p>\n<p><span style=\"font-weight: 700\">Kan de ligga utomhus?</span></p>\n<p>Ja, de passar uteplats, balkong och pool.</p>\n<p><span style=\"font-weight: 700\">Går de att använda i badrum?</span></p>\n<p>Ja, i våta utrymmen som badrum och bastu.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Lägg plattorna på ett plant och fast underlag.</li>\n<li>Skär till kantplattorna försiktigt med kniv eller såg.</li>\n</ul>",
+   "seoTitel": "Dräneringsplattor 31 x 31 cm, 55-pack | Fyndplats",
+   "seoBesk": "55 klickplattor i PP som släpper igenom vatten och ger grepp i våta utrymmen. Passar uteplats, pool, garage och badrum. Plattmått 310 x 310 mm.",
+   "media": [
+    {
+     "id": "b379ce_b0588ced33514c9c9477684521138f2d~mv2.jpg",
+     "altText": "Två staplar med grå dräneringsplattor"
+    },
+    {
+     "id": "b379ce_f997174af49747a2a7b803a783c114ce~mv2.jpg",
+     "altText": "Grå plattor utlagda på en uteplats med bord och stolar"
+    },
+    {
+     "id": "b379ce_050e670c588042809e46442d7e36690d~mv2.jpg",
+     "altText": "En grå platta sedd snett uppifrån"
+    },
+    {
+     "id": "b379ce_064abdee8df8427ab94648dbf39f138d~mv2.jpg",
+     "altText": "Plattan rakt uppifrån med klickfästen"
+    },
+    {
+     "id": "b379ce_bb06f3a0174b45158449890b3e61d7d6~mv2.jpg",
+     "altText": "Plattan med diagonalt rutnät"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Golv & golvverktyg"
+   ],
+   "sku": "FP-draneringsplattor-55-gra",
+   "variantId": "b09c81ef-451e-4a4b-85d3-bce42baa0422",
+   "textHash": "5d47f48b52eb6123",
+   "textTecken": 1954
+  },
+  {
+   "kort": "a20f61a5",
+   "pid": "a20f61a5-f773-41b6-ab97-d5ce37dec8d6",
+   "namn": "Bröllopsblommor med draperier i rosa och vitt för en båge",
+   "slug": "brollopsblommor-draperi-rosa-vit",
+   "html": "<p>Klä bröllopsbågen i mjukt tyg och blommor som håller formen hela dagen.</p>\n\n<h2>Två blomsterarrangemang</h2>\n<p>Ett hörnarrangemang och ett hängande arrangemang med pion, ros, dahlia och krysantemum i siden.</p>\n\n<h2>Två tunna draperier</h2>\n<p>Ett i dämpad rosa och ett i vitt, vardera 640 x 76 cm, i lätt och genomskinligt tyg.</p>\n\n<h2>Fäst där du vill</h2>\n<p>Blommorna och tyget går att sätta upp på en båge, på stolar eller på en vägg.</p>\n\n<h2>Håller färg och form</h2>\n<p>Sidenblommorna kan plockas fram igen till nästa fest.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Två blomsterarrangemang i siden</p></li>\n<li><p>Två draperier på 640 x 76 cm</p></li>\n<li><p>Rosa och vit färgskala</p></li>\n<li><p>Pion, ros, dahlia och krysantemum</p></li>\n<li><p>Tvättbart draperityg</p></li>\n<li><p>Till bröllop, förlovning och fest</p></li>\n<li><p>Väger 1,13 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Delar:</span> 2 arrangemang och 2 draperier</p></li>\n<li><p><span style=\"font-weight: 700\">Hörnarrangemang:</span> 85 x 53,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Hängande arrangemang:</span> 71 x 41 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Draperi:</span> 640 x 76 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Blommor:</span> Sidentyg</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Rosa och vit</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 1,13 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Förvara blommorna luftigt och torrt. Draperierna går att tvätta.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Medföljer bågen?</span></p>\n<p>Bågen väljer du själv. Paketet är blommorna och draperierna.</p>\n<p><span style=\"font-weight: 700\">Vilken båge passar de?</span></p>\n<p>De passar till exempel en båge på 1,5 x 1,8 m.</p>\n<p><span style=\"font-weight: 700\">Är blommorna äkta?</span></p>\n<p>De är konstgjorda och gjorda av sidentyg, så de håller formen länge.</p>\n<p><span style=\"font-weight: 700\">Kan de användas fler gånger?</span></p>\n<p>Ja, plocka ner dem efter festen och spara till nästa tillfälle.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Fäst blommorna stadigt så att de sitter kvar även när det blåser.</li>\n<li>Håll tyg och blommor borta från levande ljus och öppen låga.</li>\n</ul>",
+   "seoTitel": "Bröllopsblommor och draperi i rosa och vitt | Fyndplats",
+   "seoBesk": "Två arrangemang med sidenblommor och två tunna draperier i rosa och vitt, 640 x 76 cm, för bröllopsbågen.",
+   "media": [
+    {
+     "id": "b379ce_09a7d0ef9a844ac3ab582c42bac5822f~mv2.jpg",
+     "altText": "Två blomsterarrangemang med rosa och vita draperier bredvid hopvikta tyger"
+    },
+    {
+     "id": "b379ce_a2fc23e7590d48bd9b5d0cf819260535~mv2.jpg",
+     "altText": "Blommor och draperier monterade på en träbåge i en park"
+    },
+    {
+     "id": "b379ce_d5a8c3bbaa8140ca9c7ed0991738380a~mv2.jpg",
+     "altText": "Rosa och vitt draperi med blommor på en träbåge"
+    },
+    {
+     "id": "b379ce_2e3906dfd4934415be40b58dfec6689f~mv2.jpg",
+     "altText": "Bågen med blommor och draperier snett framifrån"
+    },
+    {
+     "id": "b379ce_1f3ea0ecb8ef4446ae38046b55009c97~mv2.jpg",
+     "altText": "Bågen med blommor och draperier rakt framifrån"
+    },
+    {
+     "id": "b379ce_88eb201551684461924f68c52589d393~mv2.jpg",
+     "altText": "Bågen med blommor och draperier sedd från andra hållet"
+    }
+   ],
+   "kat": [
+    "Jul & Högtider",
+    "Kalas & Fest"
+   ],
+   "sku": "FP-brollopsblommor-rosa-vit",
+   "variantId": "0ccb7870-3db1-4b05-9f80-9baaed3d29cc",
+   "textHash": "bcea05bc64370ffe",
+   "textTecken": 2278
+  },
+  {
+   "kort": "a4c1083f",
+   "pid": "a4c1083f-f064-476b-9ab4-6132e5beeade",
+   "namn": "Vita bröllopsblommor med vitt draperi för en båge",
+   "slug": "brollopsblommor-draperi-vit",
+   "html": "<p>En helvit dekoration som ger ceremonin ett lugnt och festligt uttryck.</p>\n\n<h2>Två blomsterarrangemang</h2>\n<p>Ett hörnarrangemang och ett hängande arrangemang med ros och pion i siden.</p>\n\n<h2>Ett tunt draperi</h2>\n<p>Det vita draperiet mäter 640 x 76 cm och är lätt och genomskinligt.</p>\n\n<h2>Fäst där du vill</h2>\n<p>Sätt upp blommorna och tyget på en båge, på stolar eller på en vägg.</p>\n\n<h2>Håller formen</h2>\n<p>Sidenblommorna kan plockas fram igen till nästa fest.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Två blomsterarrangemang i siden</p></li>\n<li><p>Ett draperi på 640 x 76 cm</p></li>\n<li><p>Helvit färgskala</p></li>\n<li><p>Ros och pion</p></li>\n<li><p>Tvättbart draperityg</p></li>\n<li><p>Till bröllop, förlovning och fest</p></li>\n<li><p>Väger 0,74 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Delar:</span> 2 arrangemang och 1 draperi</p></li>\n<li><p><span style=\"font-weight: 700\">Hörnarrangemang:</span> 92 x 60 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Hängande arrangemang:</span> 67 x 39,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Draperi:</span> 640 x 76 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Blommor:</span> Sidentyg</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Vit</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 0,74 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Förvara blommorna luftigt och torrt. Draperiet går att tvätta.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Medföljer bågen?</span></p>\n<p>Bågen väljer du själv. Paketet är blommorna och draperiet.</p>\n<p><span style=\"font-weight: 700\">Vilken båge passar de?</span></p>\n<p>De passar till exempel en båge på 1,5 x 1,8 m.</p>\n<p><span style=\"font-weight: 700\">Är blommorna äkta?</span></p>\n<p>De är konstgjorda och gjorda av sidentyg, så de håller formen länge.</p>\n<p><span style=\"font-weight: 700\">Kan de användas fler gånger?</span></p>\n<p>Ja, plocka ner dem efter festen och spara till nästa tillfälle.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Fäst blommorna stadigt så att de sitter kvar även när det blåser.</li>\n<li>Håll tyg och blommor borta från levande ljus och öppen låga.</li>\n</ul>",
+   "seoTitel": "Vita bröllopsblommor med draperi | Fyndplats",
+   "seoBesk": "Två arrangemang med vita sidenblommor och ett tunt vitt draperi på 640 x 76 cm för bröllopsbågen.",
+   "media": [
+    {
+     "id": "b379ce_cdac6ec2d90441a7bb695f074e0d0f42~mv2.jpg",
+     "altText": "Två vita blomsterarrangemang med draperi bredvid ett hopvikt tyg"
+    },
+    {
+     "id": "b379ce_c3f1e5f081fd457abed89456ada3873b~mv2.jpg",
+     "altText": "Vita blommor och draperi på en träbåge i en park"
+    },
+    {
+     "id": "b379ce_5f1b3e7ec8e547bbbd0240677070ae4e~mv2.jpg",
+     "altText": "Vitt draperi med blommor på en träbåge"
+    },
+    {
+     "id": "b379ce_3f685db3c9dc415da19ed363d5f718c2~mv2.jpg",
+     "altText": "Bågen med vita blommor snett framifrån"
+    },
+    {
+     "id": "b379ce_ee125f9c485b4d7ca2940ae00ad9f28e~mv2.jpg",
+     "altText": "Bågen med vita blommor rakt framifrån"
+    },
+    {
+     "id": "b379ce_bc92408425b34d23ad392e04aadeb857~mv2.jpg",
+     "altText": "Bågen med vita blommor sedd från andra hållet"
+    }
+   ],
+   "kat": [
+    "Jul & Högtider",
+    "Kalas & Fest"
+   ],
+   "sku": "FP-brollopsblommor-vit",
+   "variantId": "06a9daad-214b-4874-a8fa-1bfb50d2051a",
+   "textHash": "0c92230263dd433e",
+   "textTecken": 2176
+  },
+  {
+   "kort": "a51adfdf",
+   "pid": "a51adfdf-0b73-471d-a75c-8fe10263bbf1",
+   "namn": "Gula bröllopsblommor med vitt draperi för en båge",
+   "slug": "brollopsblommor-draperi-gul",
+   "html": "<p>Solgula blommor och vitt tyg för sommarbröllopet eller trädgårdsfesten.</p>\n\n<h2>Två blomsterarrangemang</h2>\n<p>Ett hörnarrangemang och ett hängande arrangemang med solros, pion, ros, krysantemum och dahlia i siden.</p>\n\n<h2>Ett tunt draperi</h2>\n<p>Det vita draperiet mäter 640 x 76 cm och är lätt och genomskinligt.</p>\n\n<h2>Fäst där du vill</h2>\n<p>Sätt upp blommorna och tyget på en båge, på stolar eller på en vägg.</p>\n\n<h2>Håller färg och form</h2>\n<p>Sidenblommorna kan plockas fram igen till nästa fest.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Två blomsterarrangemang i siden</p></li>\n<li><p>Ett draperi på 640 x 76 cm</p></li>\n<li><p>Gult och vitt</p></li>\n<li><p>Solros, pion, ros, krysantemum och dahlia</p></li>\n<li><p>Tvättbart draperityg</p></li>\n<li><p>Till bröllop, förlovning och fest</p></li>\n<li><p>Väger 0,73 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Delar:</span> 2 arrangemang och 1 draperi</p></li>\n<li><p><span style=\"font-weight: 700\">Hörnarrangemang:</span> 91 x 61 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Hängande arrangemang:</span> 69 x 43,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Draperi:</span> 640 x 76 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Blommor:</span> Sidentyg</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Gul och vit</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 0,73 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Förvara blommorna luftigt och torrt. Draperiet går att tvätta.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Medföljer bågen?</span></p>\n<p>Bågen väljer du själv. Paketet är blommorna och draperiet.</p>\n<p><span style=\"font-weight: 700\">Vilken båge passar de?</span></p>\n<p>De passar till exempel en båge på 1,5 x 1,8 m.</p>\n<p><span style=\"font-weight: 700\">Är blommorna äkta?</span></p>\n<p>De är konstgjorda och gjorda av sidentyg, så de håller formen länge.</p>\n<p><span style=\"font-weight: 700\">Vilka blommor är det?</span></p>\n<p>Solros, pion, ros, krysantemum och dahlia.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Fäst blommorna stadigt så att de sitter kvar även när det blåser.</li>\n<li>Håll tyg och blommor borta från levande ljus och öppen låga.</li>\n</ul>",
+   "seoTitel": "Gula bröllopsblommor med draperi | Fyndplats",
+   "seoBesk": "Två arrangemang med solrosor och andra sidenblommor i gult och vitt samt ett vitt draperi på 640 x 76 cm för bröllopsbågen.",
+   "media": [
+    {
+     "id": "b379ce_73516edcf2d840129dcc99580b1ba85a~mv2.jpg",
+     "altText": "Två gula blomsterarrangemang med draperi bredvid ett hopvikt tyg"
+    },
+    {
+     "id": "b379ce_53674365ef784815bcbd9318dd53e98b~mv2.jpg",
+     "altText": "Gula blommor och vitt draperi på en träbåge i en park"
+    },
+    {
+     "id": "b379ce_55dcdcaa95a04b2794fbe33a93b7c5b3~mv2.jpg",
+     "altText": "Vitt draperi med solrosor på en träbåge"
+    },
+    {
+     "id": "b379ce_560e533183374e3ba56d7c6857933c14~mv2.jpg",
+     "altText": "Bågen med gula blommor snett framifrån"
+    },
+    {
+     "id": "b379ce_625fe818829b488499b88c9e601b2643~mv2.jpg",
+     "altText": "Bågen med gula blommor rakt framifrån"
+    },
+    {
+     "id": "b379ce_c04c0af29b194c99bc597ef58a0534d9~mv2.jpg",
+     "altText": "Bågen med gula blommor sedd från andra hållet"
+    }
+   ],
+   "kat": [
+    "Jul & Högtider",
+    "Kalas & Fest"
+   ],
+   "sku": "FP-brollopsblommor-gul",
+   "variantId": "0b394e45-da38-4173-b2ce-85ee10eca42c",
+   "textHash": "5ef12d0e98e7d451",
+   "textTecken": 2219
+  },
+  {
+   "kort": "c816abf2",
+   "pid": "c816abf2-2d01-4b5f-8f7e-4f9fedca9a54",
+   "namn": "Gasfri svetstråd E71T-11 för MIG, rulle på 4,5 kg",
+   "slug": "svetstrad-gasfri-e71t-11-4-5-kg",
+   "html": "<p>Svetsa kolstål ute eller inne med en tråd som skyddar smältan själv.</p>\n\n<h2>Skyddar sig själv</h2>\n<p>Flussmedlet inne i tråden skyddar svetsen, så gasflaskan kan stå kvar.</p>\n\n<h2>För kolstål</h2>\n<p>Tråden är gjord för kolstål och har en draghållfasthet på minst 490 MPa.</p>\n\n<h2>Alla svetslägen</h2>\n<p>Den kan användas plant, stående, horisontellt och över huvudet.</p>\n\n<h2>Stor rulle</h2>\n<p>Rullen rymmer 4,5 kg och mäter 200 x 52 x 55 mm.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Gasfri rörtråd E71T-11</p></li>\n<li><p>4,5 kg på rulle</p></li>\n<li><p>Draghållfasthet minst 490 MPa</p></li>\n<li><p>För kolstål</p></li>\n<li><p>Alla svetslägen</p></li>\n<li><p>Spole 200 x 52 x 55 mm</p></li>\n<li><p>Två tråddiametrar att välja</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Typ:</span> Rörtråd E71T-11, självskyddande</p></li>\n<li><p><span style=\"font-weight: 700\">Material som svetsas:</span> Kolstål</p></li>\n<li><p><span style=\"font-weight: 700\">Draghållfasthet:</span> minst 490 MPa</p></li>\n<li><p><span style=\"font-weight: 700\">Diameter:</span> 0,8 eller 0,9 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Rullens vikt:</span> 4,5 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Spolens mått:</span> 200 x 52 x 55 mm</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Förvara rullen torrt och dammfritt och stäng in den i sin förpackning när den vilar.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Ska man ha gas?</span></p>\n<p>Tråden är gasfri. Flussmedlet i mitten skyddar svetsen.</p>\n<p><span style=\"font-weight: 700\">Vad kan man svetsa?</span></p>\n<p>Kolstål.</p>\n<p><span style=\"font-weight: 700\">Vilka diametrar finns?</span></p>\n<p>0,8 mm och 0,9 mm. Välj i listan.</p>\n<p><span style=\"font-weight: 700\">Kan man svetsa stående?</span></p>\n<p>Ja, tråden fungerar i alla svetslägen.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Använd svetshjälm, handskar och heltäckande kläder.</li>\n<li>Svetsa med god ventilation, rörtråd ger rök.</li>\n<li>Kontrollera att svetsen är inställd för gasfri rörtråd och rätt tråddiameter.</li>\n</ul>",
+   "seoTitel": "Gasfri svetstråd E71T-11, rulle 4,5 kg | Fyndplats",
+   "seoBesk": "Gasfri rörtråd E71T-11 för MIG-svetsning av kolstål, 4,5 kg på rulle. Fungerar i alla lägen. Välj tråddiameter.",
+   "media": [
+    {
+     "id": "b379ce_240b86d5026a45d1a21c48840dfa455c~mv2.jpg",
+     "altText": "Rulle med gasfri svetstråd sedd snett från sidan"
+    },
+    {
+     "id": "b379ce_23ab40adc0f4490987b970d3c0b944be~mv2.jpg",
+     "altText": "Svetsare i arbete bredvid trådrullen"
+    },
+    {
+     "id": "b379ce_322830a8afd4444993b79d8ff3832223~mv2.jpg",
+     "altText": "Trådrullen framför sin förpackning"
+    },
+    {
+     "id": "b379ce_85d1ef2b2d1841a2888270e91339a892~mv2.jpg",
+     "altText": "Trådrullen rakt framifrån med etikett"
+    },
+    {
+     "id": "b379ce_0210f764f027475f89645b85135f7e86~mv2.jpg",
+     "altText": "Trådrullen snett från sidan med blank tråd"
+    },
+    {
+     "id": "b379ce_acd355ba28bc4546b45a05dd07804a29~mv2.jpg",
+     "altText": "Trådrullen med etikett och nav"
+    },
+    {
+     "id": "b379ce_13a0bf7c4ffa4186a4a119cf10e99eda~mv2.jpg",
+     "altText": "Rulle med den tunnare tråden sedd från sidan"
+    },
+    {
+     "id": "b379ce_f293043b83d54325825cd78d8726afa2~mv2.jpg",
+     "altText": "Svetsare i arbete bredvid rullen med tunnare tråd"
+    },
+    {
+     "id": "b379ce_5cc36d9bc46842bd9ae27eee1833507d~mv2.jpg",
+     "altText": "Rullen med tunnare tråd framför sin förpackning"
+    },
+    {
+     "id": "b379ce_6d79f828304949aab92f33385294b813~mv2.jpg",
+     "altText": "Rullen med tunnare tråd framifrån"
+    },
+    {
+     "id": "b379ce_79e52fce504c4a8baeda06e098a5c3b3~mv2.jpg",
+     "altText": "Rullen med tunnare tråd snett från sidan"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Svetsning"
+   ],
+   "varianter": 2,
+   "textHash": "5288ff8934ac19b3",
+   "textTecken": 2082
+  }
+ ]
+}
