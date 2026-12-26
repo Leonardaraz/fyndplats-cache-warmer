@@ -1,0 +1,33 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+c2f83545 73,7 737 mm i källan
+c2f83545 30,5 305 mm i källan
+c2f83545 62 620 mm i källan
+c2f83545 28,2 282 mm i källan
+c2f83545 22,2 222 mm i källan
+c2f83545 5,5 55 mm i källan
+c2f83545 4 A4 papper
+6ecd301f 120 1200 mm i källan
+6ecd301f 72 720 mm i källan
+6ecd301f 51 510 mm i källan
+6ecd301f 23 230 mm i källan
+6ecd301f 29 290 mm i källan
+6ecd301f 34,5 345 mm i källan
+6ecd301f 44,5 445 mm i källan
+6ecd301f 13,5 135 mm i källan
+6ecd301f 3,8 rörets diameter
+a9e80ba8 122,7 1227 mm i källan
+a9e80ba8 74,3 743 mm i källan
+a9e80ba8 27 270 mm i källan
+6b4b9453 139,7 invändigt mått
+6b4b9453 10 tio stolpskor
+d5008aa6 20 16 små och 4 stora pinnar
+acecc888 38 3,8 cm i källan
+acecc888 62 6,2 cm i källan
+e80663f1 6,5 65 mm i källan
+e80663f1 52,5 525 mm i källan
+e80663f1 45 450 mm i källan
+e80663f1 31,5 315 mm i källan
+e80663f1 4 fyra remmar
+ab5c6d3f 47 470 mm i källan
+ab5c6d3f 243,8 2438 mm i källan
