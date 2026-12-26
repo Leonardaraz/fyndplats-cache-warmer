@@ -1,0 +1,15 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+750f8387 67 källans 670 mm i centimeter
+750f8387 108 källans 1080 mm i centimeter
+750f8387 70 källans 68 cm och 715 mm, avrundat
+f58df148 2,3 källans 7,5 fot och 95 tum, lägsta värdet
+f58df148 2 källans 6,5 fot och 85 tum, avrundat
+f58df148 10 källans 4 tum i centimeter
+7a07e5d3 60 källans 600 och 610 mm i centimeter
+7a07e5d3 4 12 plattor gånger 0,36 kvm
+d5316cd9 66 källans 26 tum i centimeter
+d5316cd9 52 källans 20,4 tum i centimeter
+d5316cd9 178 källans 70 tum i centimeter
+d5316cd9 34 källans 75 lbs i kilo
+bd2cfb89 2 två dörrar enligt bild och titel
