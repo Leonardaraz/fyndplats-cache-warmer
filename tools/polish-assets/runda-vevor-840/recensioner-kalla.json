@@ -1,0 +1,376 @@
+{
+  "f9796f41": {
+    "productId": "f9796f41-65ad-4938-9b83-fd206b485a25",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "cc007c0e": {
+    "productId": "cc007c0e-63b3-4f8a-87ad-0853134795fa",
+    "synliga": 0,
+    "dolda": 8,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "23d29530": {
+    "productId": "23d29530-c346-4a41-a9a9-8be7acd85f41",
+    "synliga": 0,
+    "dolda": 7,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "54b1f97a": {
+    "productId": "54b1f97a-12e6-486a-89cd-5b1166c88929",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "e2410782": {
+    "productId": "e2410782-ed67-45b3-af97-b8e440bdbdd8",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": [
+      {
+        "id": "gen-1t7t3ks",
+        "betyg": 4,
+        "datum": "2024-12-13",
+        "foton": 0,
+        "namn": true,
+        "text": "Bonjour Serait-il possible d'avoir une facture pour cet achat Merci. Nous sommes une association et avons besoin d'un suivi comptable rigoureux. Dans l'attente de votre retour.. Cordialement Mr ‹NAMN›"
+      }
+    ]
+  },
+  "f35ac564": {
+    "productId": "f35ac564-8187-4063-88ae-52e7511f37c7",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": []
+  },
+  "e4e7d499": {
+    "productId": "e4e7d499-1303-4710-83e3-8f3174593d16",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-d13uki",
+        "betyg": 5,
+        "datum": "2026-10-29",
+        "foton": 0,
+        "text": "für den Hausgebrauch super. Preis-Leistungs-Verhältnis top. deutlich angenehmer als mit dem hydraulischen...."
+      },
+      {
+        "id": "gen-4obzsu",
+        "betyg": 5,
+        "datum": "2026-10-26",
+        "foton": 0,
+        "text": "Works great, so easy to use, a lot lighter than a heavy floor jack. Picked my truck up with no problem."
+      },
+      {
+        "id": "gen-v0val9",
+        "betyg": 5,
+        "datum": "2026-10-24",
+        "foton": 0,
+        "text": "Llegó a tiempo y sube muy rápido mi coche en 10 minutos lo tengo subido y asegurado con borriquetas y dispuesto para hacer trabajo en el coche"
+      },
+      {
+        "id": "gen-hd49r0",
+        "betyg": 5,
+        "datum": "2026-10-11",
+        "foton": 0,
+        "text": "I've only used it once but it worked perfectly and the wide footprint worked well on the dirt without sinking in."
+      },
+      {
+        "id": "gen-74qomn",
+        "betyg": 5,
+        "datum": "2026-10-08",
+        "foton": 0,
+        "text": "I had a flat tire in the yard and the large base picked up the truck easily, Worked great."
+      }
+    ]
+  },
+  "70f11f43": {
+    "productId": "70f11f43-2787-41c9-ad33-bdd87956cd56",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "092c658e": {
+    "productId": "092c658e-c352-43bc-b356-5566bc615039",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 5,
+    "attBesluta": []
+  },
+  "3c17fae0": {
+    "productId": "3c17fae0-b0ef-4a4a-92fd-f910e1a951d7",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 5,
+    "attBesluta": []
+  },
+  "e981ac42": {
+    "productId": "e981ac42-74bf-4b9a-a19c-f45c09d61635",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-7gux7v",
+        "betyg": 4,
+        "datum": "2025-11-18",
+        "foton": 0,
+        "text": "Fit multiple cars but not mine. Check fitment before ordering."
+      }
+    ]
+  },
+  "f3bc28b0": {
+    "productId": "f3bc28b0-2f89-4e8a-9c10-5047490d7f6c",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-13ta73o",
+        "betyg": 5,
+        "datum": "2026-10-23",
+        "foton": 0,
+        "text": "Pratique pour les travaux de bonne longueur. Léger. Ce que je voulais"
+      },
+      {
+        "id": "gen-efombv",
+        "betyg": 5,
+        "datum": "2026-09-03",
+        "foton": 0,
+        "text": "Très bien. Très précis et bien utile! Longueur idéale."
+      }
+    ]
+  },
+  "104cd027": {
+    "productId": "104cd027-c35b-4ab1-8187-3aa1c9341db6",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-rfzxm",
+        "betyg": 5,
+        "datum": "2026-10-02",
+        "foton": 0,
+        "text": "Ottima fattura e qualità prezzo"
+      }
+    ]
+  },
+  "c5c3ac27": {
+    "productId": "c5c3ac27-6135-4e7e-aaba-62d51977e2e3",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 6,
+    "attBesluta": []
+  },
+  "51f3287d": {
+    "productId": "51f3287d-3b9b-47c8-a890-e982e3c050ee",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-spldqj",
+        "betyg": 5,
+        "datum": "2026-10-23",
+        "foton": 0,
+        "text": "adaptabilité et dimensions parfaites et bonne qualité."
+      },
+      {
+        "id": "gen-22l8gz",
+        "betyg": 5,
+        "datum": "2026-08-18",
+        "foton": 0,
+        "text": "Ottimo prodotto qualità prezzo! Si lascia agganciare facilmente con le cinture aggiunte! Spazio abbondante. Pratico anche da portare con maniglia! Copri birsa impermeabili incluso!"
+      },
+      {
+        "id": "gen-qujv3z",
+        "betyg": 4,
+        "datum": "2026-07-21",
+        "foton": 0,
+        "text": "Works for what I wanted. I can fit a helmet in it if needed and straps to the back of my xj650 maxim easily."
+      }
+    ]
+  },
+  "00733188": {
+    "productId": "00733188-8f0f-41f2-919a-b921bf894e3f",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-40tdb9",
+        "betyg": 5,
+        "datum": "2026-04-29",
+        "foton": 0,
+        "text": "Die Tasche ist super. Passt perfekt hat eine gute qualität viel stauraum und extra fächer grössere und kleinere. Ein must have für jederman der ne passende harley fährt."
+      },
+      {
+        "id": "gen-1cauddo",
+        "betyg": 5,
+        "datum": "2026-04-23",
+        "foton": 0,
+        "text": "La borsa è ben fatta ed è perfetta per le borse del Road Glide, prezzo molto interessante"
+      },
+      {
+        "id": "gen-1s4j9ct",
+        "betyg": 5,
+        "datum": "2026-02-04",
+        "foton": 0,
+        "text": "i used it on my road king soft bags and works perfect, i only bought one as the other side only is storage for bike stuff that doesn’t need to go into hotel rm built very well and the perfect size."
+      },
+      {
+        "id": "gen-1t065o4",
+        "betyg": 5,
+        "datum": "2025-10-04",
+        "foton": 0,
+        "text": "I've already recommended this to my friends. Sharing good finds – they've had positive experiences too."
+      },
+      {
+        "id": "gen-1u606lw",
+        "betyg": 4,
+        "datum": "2026-03-03",
+        "foton": 0,
+        "text": "Nach dem sie da war, alles ok gut verarbeitet, der Reißverschluss hatte etwas,preis Leistung sind aber OK"
+      }
+    ]
+  },
+  "b39f4e99": {
+    "productId": "b39f4e99-955d-4fc1-ac3d-d33c9b284b7c",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-g0uflq",
+        "betyg": 5,
+        "datum": "2026-10-26",
+        "foton": 0,
+        "text": "Arrived on time and in good condition. Easy assembly and working great."
+      },
+      {
+        "id": "gen-vpqg6x",
+        "betyg": 5,
+        "datum": "2026-09-29",
+        "foton": 0,
+        "text": "Exactly as described..well made and works perfectly"
+      },
+      {
+        "id": "gen-wecxg8",
+        "betyg": 5,
+        "datum": "2026-09-28",
+        "foton": 1,
+        "text": "Sehr sehr schneller Versand. Top Ware. So macht bestellen im Internet Spaß. Vielen lieben Dank"
+      },
+      {
+        "id": "gen-9o38km",
+        "betyg": 4,
+        "datum": "2026-09-12",
+        "foton": 0,
+        "text": "Had to trimm to fit my harborfreight.com winch. The way the winch mounts tye unit tilts. Its fine just seems weird."
+      }
+    ]
+  },
+  "55efab54": {
+    "productId": "55efab54-34e4-4c3e-924e-656910772e0e",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-9d70bt",
+        "betyg": 5,
+        "datum": "2026-08-21",
+        "foton": 0,
+        "text": "Bought it for home use and it fits perfectly. A small thing that made a big difference. Definitely worth the money."
+      }
+    ]
+  },
+  "0ad498f4": {
+    "productId": "0ad498f4-9bd7-440b-9f5c-5335ca18abd3",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-18bdkxl",
+        "betyg": 5,
+        "datum": "2026-09-16",
+        "foton": 1,
+        "text": "This thing is awesome! The memory function where it auto stops is amazing! I also liked being able to turn it 90 degrees on the trailer tongue so I have enough room to drop my tailgate."
+      }
+    ]
+  },
+  "f270dd0b": {
+    "productId": "f270dd0b-ed7e-4da1-9042-0c8649dd6ade",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-wx3v7e",
+        "betyg": 5,
+        "datum": "2026-11-20",
+        "foton": 0,
+        "text": "Tökéletesen tölti a LifePo4 250Ah akkumulátort, semmi gong vele, csak ajánlani tudom"
+      },
+      {
+        "id": "gen-c27mcp",
+        "betyg": 4,
+        "datum": "2026-05-23",
+        "foton": 0,
+        "text": "Egyszerűen beépíthető. Tudja az igért adatokat. Csendben dolgozik. A legkisebb teljesítményű koncertet választottam, gondolva az autó generátorára is."
+      }
+    ]
+  }
+}
