@@ -3,6 +3,6 @@
 9f2d7992 oversvamningsskydd-vattenfylld-7-meter
 add68cb0 pingisbord-inomhus-12-mm-med-hjul
 8bbd69b5 brodskap-horn-bambu-svart
-76b238fb gungstallning-fatgunga-100-cm
+76b238fb gungstallning-fatgunga-gron
 3e82e0d3 stad-50-kg-stal-runt-horn-blatt
 40883611 aluminiumprofil-3030-12-pack
