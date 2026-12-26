@@ -7,6 +7,7 @@
 // stå på samma gräns, se kommentaren i lib/shipping.ts.
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import {
   DELIVERY_MAX_DAYS,
   DELIVERY_MIN_DAYS,
@@ -40,4 +41,15 @@ test("hanteringstid och transporttid blir tillsammans leveranslöftet", () => {
   assert.equal(HANDLING_MAX_DAYS + TRANSIT_MAX_DAYS, DELIVERY_MAX_DAYS);
   assert.ok(HANDLING_MIN_DAYS <= HANDLING_MAX_DAYS);
   assert.ok(TRANSIT_MIN_DAYS >= 1 && TRANSIT_MIN_DAYS <= TRANSIT_MAX_DAYS);
+});
+
+// En av tre har avbrutit ett köp för att leveranssättet inte stod (auditen
+// 2026-12-21). Fraktbolaget avgör om paketet går hem eller till ett ombud, så
+// kassan och de vanliga frågorna säger båda, aldrig bara det ena.
+test("kassan och de vanliga frågorna säger att paketet kommer hem eller till ett ombud", () => {
+  const las = (fil: string) => readFileSync(new URL(`../${fil}`, import.meta.url), "utf8");
+  assert.match(las("app/kassa/kassa.tsx"), />Hem till dig eller till ett ombud</);
+  const fragor = las("app/vanliga-fragor/page.tsx");
+  assert.match(fragor, /q: "Kommer paketet hem eller till ett ombud\?"/);
+  assert.doesNotMatch(fragor, /hela vägen hem/);
 });

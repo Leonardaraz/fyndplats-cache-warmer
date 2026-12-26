@@ -73,8 +73,9 @@ const AMNEN: Amne[] = [
     intro: `Frakt ${STANDARD_SHIPPING_KR} kr, fri frakt över ${FREE_SHIPPING_OVER_KR} kr. Normal leveranstid är ${DELIVERY_TIME}.`,
     lankar: [{ href: "/sparning", text: "Spåra paket" }],
     fragor: [
-      { q: "Vad kostar frakten?", a: "Standardfrakt är 19 kr inom Sverige. Vid köp över 499 kr är frakten helt fri. Vi skickar med spårbar leverans hela vägen hem." },
+      { q: "Vad kostar frakten?", a: "Standardfrakt är 19 kr inom Sverige. Vid köp över 499 kr är frakten helt fri. Leveransen är alltid spårbar." },
       { q: "Hur lång är leveranstiden?", a: "Vanlig leveranstid är 3–6 arbetsdagar från beställning. Du får en spårningskod via mejl så snart paketet lämnar lagret. Under storhelger kan det ta något längre." },
+      { q: "Kommer paketet hem eller till ett ombud?", a: "Det beror på varan och på var du bor. Fraktbolaget lämnar paketet hemma hos dig eller hos ett ombud nära dig, och du ser vilket i spårningen. För stora paket kan fraktbolaget höra av sig och boka en tid." },
       { q: "Hur spårar jag min beställning?", a: "När ditt paket lämnar lagret skickar vi en mejlbekräftelse med en spårningskod. Klicka på länken i mejlet, eller ange spårningskoden på fyndplats.se/sparning så ser du var paketet är." },
       { q: "Vad händer om jag inte hämtar mitt paket?", a: EJ_UTHAMTAT_SVAR },
       { q: "Skickar ni utanför Sverige?", a: "För närvarande skickar vi bara inom Sverige. Vi tittar på att utöka till resten av Norden – håll utkik på vår Facebook- och Instagramsida." },
