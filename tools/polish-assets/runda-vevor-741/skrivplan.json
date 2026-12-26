@@ -1,0 +1,406 @@
+{
+ "runda": "runda-vevor-741",
+ "produkter": [
+  {
+   "kort": "83ca21fc",
+   "pid": "83ca21fc-4cbe-459a-9f81-fe7f5c2533ef",
+   "namn": "Takspikpistol för tryckluft, spik 19 till 45 mm",
+   "slug": "takspikpistol-tryckluft",
+   "html": "<p>En luftdriven takspikpistol för trådbandad spik till takshingel och takbeklädnad.</p>\n\n<h2>Två skjutlägen</h2>\n<p>Välj enkelskott för precision eller kontaktskott när det ska gå undan.</p>\n\n<h2>Djupet med en ratt</h2>\n<p>Ratten ställer hur långt spiken går in.</p>\n\n<h2>Laddar många åt gången</h2>\n<p>Magasinet rymmer upp till 120 spik.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Spik 19 till 45 mm</p></li>\n<li><p>Magasin för 120 spik</p></li>\n<li><p>4,8 till 7,5 bar</p></li>\n<li><p>Verktygsfri djupinställning</p></li>\n<li><p>Två skjutlägen</p></li>\n<li><p>Gummigrepp</p></li>\n<li><p>Luftanslutning 1/4 tum</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Spiktyp:</span> 15 graders trådbandad spiralspik</p></li>\n<li><p><span style=\"font-weight: 700\">Spiklängd:</span> 19 till 45 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Skaftdiameter:</span> 3,05 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Magasin:</span> 120 spik</p></li>\n<li><p><span style=\"font-weight: 700\">Arbetstryck:</span> 4,8 till 7,5 bar</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 300 x 285 x 115 mm</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Droppa lite luftverktygsolja i inloppet före arbetet och håll magasinet rent.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur drivs den?</span></p>\n<p>Med tryckluft, koppla den till en kompressor.</p>\n<p><span style=\"font-weight: 700\">Vilken spik passar?</span></p>\n<p>Trådbandad spiralspik i 15 graders vinkel, 19 till 45 mm lång.</p>\n<p><span style=\"font-weight: 700\">Får jag spik med?</span></p>\n<p>Fyra provspik följer med, resten köps separat.</p>\n<p><span style=\"font-weight: 700\">Vilka utföranden finns?</span></p>\n<p>Kolvtyp och cylindertyp.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Koppla från luften innan du rensar eller justerar. Bär skyddsglasögon och rikta verktyget bort från människor.</li>\n</ul>",
+   "seoTitel": "Takspikpistol för tryckluft, 120 spik | Fyndplats",
+   "seoBesk": "Luftdriven spikpistol för takshingel med magasin för 120 spik, två skjutlägen och verktygsfri djupinställning.",
+   "media": [
+    {
+     "id": "b379ce_dd2eb8e3012148c999a40eade788031e~mv2.jpg",
+     "altText": "Orange takspikpistol med magasin"
+    },
+    {
+     "id": "b379ce_4cdbcb4bf8a44396b01a04717689ecf0~mv2.jpg",
+     "altText": "Spikpistolen mot takshingel"
+    },
+    {
+     "id": "b379ce_a61ad5bf1e1e423bad74b295a46fea7c~mv2.jpg",
+     "altText": "Spikpistolen med skyddsglasögon"
+    },
+    {
+     "id": "b379ce_e9724d437b5c450caa3f0b3fc263df6d~mv2.jpg",
+     "altText": "Spikpistolen sedd snett uppifrån"
+    },
+    {
+     "id": "b379ce_430286b6b8924689b5fb7c637616ca6c~mv2.jpg",
+     "altText": "Magasinet öppnat bredvid verktyget"
+    },
+    {
+     "id": "b379ce_e0d8a0ab3fc946a9b596dd699879319b~mv2.jpg",
+     "altText": "Närbild på djupinställningen"
+    },
+    {
+     "id": "b379ce_0f67ccaf51ff403cad4cc26f84454a3e~mv2.jpg",
+     "altText": "Spikpistol i cylinderutförande"
+    },
+    {
+     "id": "b379ce_8a44a1c9e24141ca89c0c7a2a55e5f34~mv2.jpg",
+     "altText": "Arbete på tak med spikpistolen"
+    },
+    {
+     "id": "b379ce_fc27a647dba74726b937fd343407b0d9~mv2.jpg",
+     "altText": "Spikpistolen och glasögon"
+    },
+    {
+     "id": "b379ce_e80ff12261354e8190c07633f0a94471~mv2.jpg",
+     "altText": "Spikpistolen snett bakifrån"
+    },
+    {
+     "id": "b379ce_d71d0e3e59184a7890529dc30b391696~mv2.jpg",
+     "altText": "Öppet magasin på spikpistolen"
+    },
+    {
+     "id": "b379ce_991fe45632244a1e909cbb223e42057b~mv2.jpg",
+     "altText": "Närbild på nosen"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Kompressorer & tryckluft"
+   ],
+   "varianter": 2,
+   "textHash": "59aee673e0766723",
+   "textTecken": 1879
+  },
+  {
+   "kort": "a5f8a56c",
+   "pid": "a5f8a56c-3b95-4a97-8e8d-4990dfec7bdc",
+   "namn": "Förstärkt sugslang i PVC för pool och pump",
+   "slug": "sugslang-pvc-forstarkt",
+   "html": "<p>En förstärkt sugslang i PVC för att suga upp vatten ur pool, källare eller byggrop.</p>\n\n<h2>Behåller formen</h2>\n<p>Den styva spiralen gör att slangen står emot undertrycket när pumpen suger.</p>\n\n<h2>Två utföranden</h2>\n<p>Vit slang 50,8 mm och 7,6 m, eller svart slang 25 mm och 25 m.</p>\n\n<h2>Fungerar med pumpar</h2>\n<p>Passar pool-, sandfilter- och dränkbara pumpar.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Förstärkt PVC</p></li>\n<li><p>Vit: 50,8 mm x 7,6 m</p></li>\n<li><p>Svart: 25 mm x 25 m</p></li>\n<li><p>Slangklämmor medföljer</p></li>\n<li><p>Tål väder ute</p></li>\n<li><p>Kopplingar väljs själv</p></li>\n<li><p>För pool och pump</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Vit slang:</span> 50,8 mm innerdiameter, 7,6 m</p></li>\n<li><p><span style=\"font-weight: 700\">Svart slang:</span> 25 mm innerdiameter, 25 m</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> PVC</p></li>\n<li><p><span style=\"font-weight: 700\">Arbetstryck vit:</span> 0,8 bar</p></li>\n<li><p><span style=\"font-weight: 700\">Temperatur vit:</span> minus 23 till 51 grader</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Spola igenom slangen efter smutsigt vatten och låt den rinna ur före förvaring.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken längd får jag?</span></p>\n<p>Vit slang är 7,6 m och svart slang 25 m.</p>\n<p><span style=\"font-weight: 700\">Följer kopplingar med?</span></p>\n<p>Kopplingarna väljer du efter din pump och köps separat.</p>\n<p><span style=\"font-weight: 700\">Passar den till pool?</span></p>\n<p>Ja, den passar pooldränering.</p>\n<p><span style=\"font-weight: 700\">Går den att förlänga?</span></p>\n<p>Ja, med en skarvkoppling som köps separat.</p>",
+   "seoTitel": "Förstärkt sugslang i PVC för pool och pump | Fyndplats",
+   "seoBesk": "Spiralförstärkt PVC-slang för poolpumpar och dränering, i vitt 50,8 mm x 7,6 m eller svart 25 mm x 25 m, med slangklämmor.",
+   "media": [
+    {
+     "id": "b379ce_598309f462904499809ad8ea3a3bee96~mv2.jpg",
+     "altText": "Upprullad vit sugslang"
+    },
+    {
+     "id": "b379ce_de8cfaf1041d48ce8a6eef69ece9a122~mv2.jpg",
+     "altText": "Vit slang med två slangklämmor"
+    },
+    {
+     "id": "b379ce_c47c4ea0a5c94c64adf5e53681870c10~mv2.jpg",
+     "altText": "Vit slang sedd snett"
+    },
+    {
+     "id": "b379ce_842fcf424d064b6f9338008e274a3bf0~mv2.jpg",
+     "altText": "Vit slang i en hög"
+    },
+    {
+     "id": "b379ce_ad680343087649e0bb8ddf7db42396d5~mv2.jpg",
+     "altText": "Vit slang sedd framifrån"
+    },
+    {
+     "id": "b379ce_f3e4ca96493c4534bc66b4d9ed714613~mv2.jpg",
+     "altText": "Upprullad svart sugslang"
+    },
+    {
+     "id": "b379ce_cb6c997c3f7d41c4a74260ce04911146~mv2.jpg",
+     "altText": "Svart slang med slangklämmor"
+    },
+    {
+     "id": "b379ce_a379e875e7b845e79eb12dccc5bdd2b2~mv2.jpg",
+     "altText": "Svart slang sedd uppifrån"
+    },
+    {
+     "id": "b379ce_e823766154bb4f498578d20f12ab9158~mv2.jpg",
+     "altText": "Svart slang snett framifrån"
+    },
+    {
+     "id": "b379ce_5f987b6123434ca9b1c918c0cd95cb4e~mv2.jpg",
+     "altText": "Svart slang i en ring"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Pumpar"
+   ],
+   "varianter": 2,
+   "textHash": "0de2ccc62d196e4c",
+   "textTecken": 1700
+  },
+  {
+   "kort": "4daf78f4",
+   "pid": "4daf78f4-6e2d-4c32-b338-aa93cef77676",
+   "namn": "Hopfällbar sängbotten i plywood, 180 cm lång",
+   "slug": "sangbotten-plywood-hopfallbar",
+   "html": "<p>En hopfällbar sängbotten i plywood som ger madrassen ett jämnt stöd.</p>\n\n<h2>Fäll ut och lägg i</h2>\n<p>Åtta skivor hänger ihop med remmar, så du lägger ut dem i ett drag.</p>\n\n<h2>Stoppar att madrassen sjunker</h2>\n<p>Skivorna på 10 mm bär jämnt över hela ytan.</p>\n\n<h2>Luften kommer åt</h2>\n<p>Springor vid remmarna släpper igenom luft.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>180 x 90 eller 180 x 130 cm</p></li>\n<li><p>Furuplywood 10 mm</p></li>\n<li><p>8 delar</p></li>\n<li><p>Hopfällbar</p></li>\n<li><p>Remmar håller ihop</p></li>\n<li><p>Naturträ</p></li>\n<li><p>Monteras på en gång</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Storlekar:</span> 180 x 90 cm och 180 x 130 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Tjocklek:</span> 10 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Antal delar:</span> 8</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Furuplywood</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 8,45 kg för 180 x 90 cm</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av med en torr eller lätt fuktad trasa och låt torka före användning.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Passar den våningssäng?</span></p>\n<p>Ja, välj 180 x 90 eller 180 x 130 cm efter sängens storlek.</p>\n<p><span style=\"font-weight: 700\">Hur monteras den?</span></p>\n<p>Fäll ut skivorna på sängramen.</p>\n<p><span style=\"font-weight: 700\">Hur tjock är den?</span></p>\n<p>10 mm.</p>\n<p><span style=\"font-weight: 700\">Går den att vika undan?</span></p>\n<p>Ja, den viks ihop längs remmarna.</p>",
+   "seoTitel": "Hopfällbar sängbotten i plywood | Fyndplats",
+   "seoBesk": "Sängbotten i 10 mm furuplywood som fälls ut på sängramen. Åtta delar med remmar, 180 x 90 cm eller 180 x 130 cm.",
+   "media": [
+    {
+     "id": "b379ce_216e3fb6032a456eb5e9322c2563fbf7~mv2.jpg",
+     "altText": "Hopfällbar sängbotten i ljust trä"
+    },
+    {
+     "id": "b379ce_88611fc2db004142938f28c15fc5f73c~mv2.jpg",
+     "altText": "Sängbotten på en metallsäng"
+    },
+    {
+     "id": "b379ce_ef73bc70b5ff46ebbea4191db5136d21~mv2.jpg",
+     "altText": "Sängbotten hopvikt och utfälld"
+    },
+    {
+     "id": "b379ce_b750673be72b40e992ea300d5f9e5cdd~mv2.jpg",
+     "altText": "De åtta skivorna utlagda"
+    },
+    {
+     "id": "b379ce_0407dfbf7e0e4cb09e45ae275cc0d300~mv2.jpg",
+     "altText": "Skivorna sedda snett"
+    },
+    {
+     "id": "b379ce_263b8319d9854d1891c7ef4d2aa5423d~mv2.jpg",
+     "altText": "Plan sängbotten"
+    },
+    {
+     "id": "b379ce_c66364781a9c46679471786962cbf0a3~mv2.jpg",
+     "altText": "Bred sängbotten hopvikt"
+    },
+    {
+     "id": "b379ce_0dcc44f641ff45f9af8dd31cecdb0d57~mv2.jpg",
+     "altText": "Bred sängbotten på en säng"
+    },
+    {
+     "id": "b379ce_73eee105609f41a5bf66bb35df0fe370~mv2.jpg",
+     "altText": "Bred sängbotten rakt uppifrån"
+    },
+    {
+     "id": "b379ce_778da5eb3ab0437e9e762e238f4dc058~mv2.jpg",
+     "altText": "Bred sängbotten i vinkel"
+    },
+    {
+     "id": "b379ce_07deff9df24a4540a36518c1f1364970~mv2.jpg",
+     "altText": "Bred sängbotten plan"
+    }
+   ],
+   "kat": [
+    "Möbler",
+    "Sängar & sovrum"
+   ],
+   "varianter": 2,
+   "textHash": "f3610a199e9aa860",
+   "textTecken": 1566
+  },
+  {
+   "kort": "c34191da",
+   "pid": "c34191da-df2f-416c-b570-ab6b843225d3",
+   "namn": "Kamaxelsats till GM LS-motor 1999 till 2013, 9 delar",
+   "slug": "kamaxelsats-ls-motor-9-delar",
+   "html": "<p>En kamaxelsats till GM:s Gen III och IV LS-motorer med kamaxel, stötstänger, fjädrar och packningar.</p>\n\n<h2>Allt för bytet</h2>\n<p>Satsen består av kamaxel, stötstänger, fjädrar, packningar till kamkåpa och vattenpump samt tätningar.</p>\n\n<h2>Gjutjärn</h2>\n<p>Kamaxeln är av grått gjutjärn och härdad för slitstyrka.</p>\n\n<h2>Kontrollera passformen</h2>\n<p>Passar pickuper 1999 till 2013 med motorer på 4,8, 5,3, 6,0 och 6,2 liter.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>9 delar</p></li>\n<li><p>GM LS Gen III och IV</p></li>\n<li><p>1999 till 2013</p></li>\n<li><p>4,8 till 6,2 liter</p></li>\n<li><p>Grått gjutjärn</p></li>\n<li><p>Härdad kamaxel</p></li>\n<li><p>Kamaxel 500 mm</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Passar:</span> GM Gen III och IV LS-motorer 1999 till 2013</p></li>\n<li><p><span style=\"font-weight: 700\">Motorvolym:</span> 4,8, 5,3, 6,0 och 6,2 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Antal delar:</span> 9</p></li>\n<li><p><span style=\"font-weight: 700\">Kamaxelns mått:</span> 500 x 55 x 55 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Grått gjutjärn</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 7,1 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Förvara delarna inoljade och torrt tills de ska monteras.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka motorer passar den?</span></p>\n<p>LS-motorer på 4,8, 5,3, 6,0 och 6,2 liter.</p>\n<p><span style=\"font-weight: 700\">Vilka årsmodeller?</span></p>\n<p>1999 till 2013.</p>\n<p><span style=\"font-weight: 700\">Vad finns i satsen?</span></p>\n<p>Kamaxel, stötstänger, fjädrar, packningar och tätningar.</p>\n<p><span style=\"font-weight: 700\">Kan jag montera själv?</span></p>\n<p>Det kräver verktyg och vana vid motorarbete, annars bör en verkstad göra jobbet.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Jämför delarna med motorns verkstadshandbok före montering. Koppla från batteriet innan arbetet börjar.</li>\n</ul>",
+   "seoTitel": "Kamaxelsats till GM LS-motor, 9 delar | Fyndplats",
+   "seoBesk": "Komplett kamaxelsats till GM Gen III och IV LS-motorer på 4,8 till 6,2 liter med stötstänger, fjädrar och packningar.",
+   "media": [
+    {
+     "id": "b379ce_071d1c03173d4b628a1a14ee875cc9d4~mv2.jpg",
+     "altText": "Kamaxel i gjutjärn"
+    },
+    {
+     "id": "b379ce_f8c68baf261545edbf73369e19aa30f9~mv2.jpg",
+     "altText": "Kamaxeln mot mörk bakgrund"
+    },
+    {
+     "id": "b379ce_1d202c703dfd417596ade8280a6a43e1~mv2.jpg",
+     "altText": "Satsens delar utlagda"
+    },
+    {
+     "id": "b379ce_fbd65d992a02450d91e590552bc30784~mv2.jpg",
+     "altText": "Kamaxeln stående"
+    },
+    {
+     "id": "b379ce_d47a02aabf104b199d4b0db56974838f~mv2.jpg",
+     "altText": "Kamaxeln liggande"
+    },
+    {
+     "id": "b379ce_4daca7e7943647c1ac6cce2ea4735692~mv2.jpg",
+     "altText": "Kamaxeln sedd från änden"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Bildelar"
+   ],
+   "sku": "FP-kamaxelsats-ls-9",
+   "variantId": "6ea8c16f-edb9-4d6c-9a6a-b86cf6fb30cc",
+   "textHash": "73fee7f32039bf30",
+   "textTecken": 1965
+  },
+  {
+   "kort": "bb9e34dc",
+   "pid": "bb9e34dc-be36-44d7-8238-d5ba832f5f89",
+   "namn": "Kamaxelsats till GM LS-motor med stötstänger, 5 delar",
+   "slug": "kamaxelsats-ls-motor-5-delar",
+   "html": "<p>En kamaxelsats till GM:s Gen III och IV LS-motorer med kamaxel, stötstänger, fjädrar och ventiltätningar.</p>\n\n<h2>Fem delar till ventilsystemet</h2>\n<p>Kamaxel, stötstänger, fjädrar, ventiltätningar och ventilkäglor.</p>\n\n<h2>Gjutjärn</h2>\n<p>Kamaxeln är av grått gjutjärn och härdad för slitstyrka.</p>\n\n<h2>Kontrollera passformen</h2>\n<p>Passar pickuper 1999 till 2013 med motorer på 4,8, 5,3, 6,0 och 6,2 liter.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>5 delar</p></li>\n<li><p>GM LS Gen III och IV</p></li>\n<li><p>1999 till 2013</p></li>\n<li><p>4,8 till 6,2 liter</p></li>\n<li><p>Grått gjutjärn</p></li>\n<li><p>Stötstänger med kulor</p></li>\n<li><p>Kamaxel 500 mm</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Passar:</span> GM Gen III och IV LS-motorer 1999 till 2013</p></li>\n<li><p><span style=\"font-weight: 700\">Motorvolym:</span> 4,8, 5,3, 6,0 och 6,2 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Antal delar:</span> 5</p></li>\n<li><p><span style=\"font-weight: 700\">Kamaxelns mått:</span> 500 x 55 x 55 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Grått gjutjärn</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 6,6 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Förvara delarna inoljade och torrt tills de ska monteras.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka motorer passar den?</span></p>\n<p>LS-motorer på 4,8, 5,3, 6,0 och 6,2 liter.</p>\n<p><span style=\"font-weight: 700\">Vilka årsmodeller?</span></p>\n<p>1999 till 2013.</p>\n<p><span style=\"font-weight: 700\">Vad finns i satsen?</span></p>\n<p>Kamaxel, stötstänger, fjädrar, ventiltätningar och käglor.</p>\n<p><span style=\"font-weight: 700\">Kan jag montera själv?</span></p>\n<p>Det kräver verktyg och vana vid motorarbete, annars bör en verkstad göra jobbet.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Jämför delarna med motorns verkstadshandbok före montering. Koppla från batteriet innan arbetet börjar.</li>\n</ul>",
+   "seoTitel": "Kamaxelsats till GM LS-motor, 5 delar | Fyndplats",
+   "seoBesk": "Kamaxelsats till GM Gen III och IV LS-motorer på 4,8 till 6,2 liter med stötstänger, fjädrar och ventiltätningar.",
+   "media": [
+    {
+     "id": "b379ce_d71758e930734b659d85153165d01a3d~mv2.jpg",
+     "altText": "Kamaxel i gjutjärn"
+    },
+    {
+     "id": "b379ce_f024133c511744eb894866f7d1323a07~mv2.jpg",
+     "altText": "Kamaxeln mot mörk bakgrund"
+    },
+    {
+     "id": "b379ce_350bc42a22274558888c93d353ca0052~mv2.jpg",
+     "altText": "Kamaxel med stötstänger och fjädrar"
+    },
+    {
+     "id": "b379ce_be38adbcadfe445d9988683588af5109~mv2.jpg",
+     "altText": "Kamaxeln stående"
+    },
+    {
+     "id": "b379ce_556f252ad7a3428696add1e9df5d0fd6~mv2.jpg",
+     "altText": "Kamaxeln liggande"
+    },
+    {
+     "id": "b379ce_31635ed012df4d8c89031bc2253f600c~mv2.jpg",
+     "altText": "Kamaxeln sedd från änden"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Bildelar"
+   ],
+   "sku": "FP-kamaxelsats-ls-5",
+   "variantId": "9548ffe6-1697-4e31-b633-993cf867d557",
+   "textHash": "05a89f11be2e1aad",
+   "textTecken": 1956
+  },
+  {
+   "kort": "ad89ccc6",
+   "pid": "ad89ccc6-cf29-4721-bcc0-46a87bb2261a",
+   "namn": "Kamaxel med ventilfjädrar till GM LS-motor, 4 delar",
+   "slug": "kamaxel-ls-motor-med-fjadrar",
+   "html": "<p>En kamaxel med ventilfjädrar och tätningar till GM:s Gen III och IV LS-motorer.</p>\n\n<h2>Fyra delar</h2>\n<p>Kamaxel, fjädrar, ventiltätningar och ventilkäglor.</p>\n\n<h2>För slitna motorer</h2>\n<p>Byt kam och fjädrar när motorn drar olja eller har gått långt.</p>\n\n<h2>Kontrollera passformen</h2>\n<p>Passar pickuper 1999 till 2013 med motorer på 4,8, 5,3, 6,0 och 6,2 liter.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>4 delar</p></li>\n<li><p>GM LS Gen III och IV</p></li>\n<li><p>1999 till 2013</p></li>\n<li><p>4,8 till 6,2 liter</p></li>\n<li><p>Grått gjutjärn</p></li>\n<li><p>Ventilfjädrar och tätningar</p></li>\n<li><p>Kamaxel 500 mm</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Passar:</span> GM Gen III och IV LS-motorer 1999 till 2013</p></li>\n<li><p><span style=\"font-weight: 700\">Motorvolym:</span> 4,8, 5,3, 6,0 och 6,2 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Antal delar:</span> 4</p></li>\n<li><p><span style=\"font-weight: 700\">Kamaxelns mått:</span> 500 x 55 x 55 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Grått gjutjärn</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 5,6 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Förvara delarna inoljade och torrt tills de ska monteras.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka motorer passar den?</span></p>\n<p>LS-motorer på 4,8, 5,3, 6,0 och 6,2 liter.</p>\n<p><span style=\"font-weight: 700\">Får jag stötstänger med?</span></p>\n<p>Stötstängerna köps separat.</p>\n<p><span style=\"font-weight: 700\">Vilka årsmodeller?</span></p>\n<p>1999 till 2013.</p>\n<p><span style=\"font-weight: 700\">Kan jag montera själv?</span></p>\n<p>Det kräver verktyg och vana vid motorarbete, annars bör en verkstad göra jobbet.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Jämför delarna med motorns verkstadshandbok före montering. Koppla från batteriet innan arbetet börjar.</li>\n</ul>",
+   "seoTitel": "Kamaxel till GM LS-motor med fjädrar | Fyndplats",
+   "seoBesk": "Kamaxel i gjutjärn med fjädrar, tätningar och käglor till GM Gen III och IV LS-motorer på 4,8 till 6,2 liter.",
+   "media": [
+    {
+     "id": "b379ce_3073229cac614c21b4fdcdcb69e0e8ed~mv2.jpg",
+     "altText": "Kamaxel i gjutjärn"
+    },
+    {
+     "id": "b379ce_3d4a63a4937344ef988fb74d85d12d18~mv2.jpg",
+     "altText": "Kamaxeln mot mörk bakgrund"
+    },
+    {
+     "id": "b379ce_d79c173063a64099bf0c10740e184219~mv2.jpg",
+     "altText": "Kamaxel med fjädrar och tätningar"
+    },
+    {
+     "id": "b379ce_997371ad4af7489cb764ddf53eaabd25~mv2.jpg",
+     "altText": "Kamaxeln stående"
+    },
+    {
+     "id": "b379ce_ae189e6365ca4378a1d96151b26d23b8~mv2.jpg",
+     "altText": "Kamaxeln liggande"
+    },
+    {
+     "id": "b379ce_72c3d54708014e68817b5593b041f182~mv2.jpg",
+     "altText": "Kamaxeln sedd från änden"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Bildelar"
+   ],
+   "sku": "FP-kamaxel-ls-4",
+   "variantId": "2d2becc6-6c37-4ff1-8b30-4252719a9c5e",
+   "textHash": "d2d48ecfb43efe46",
+   "textTecken": 1894
+  },
+  {
+   "kort": "1ee736fd",
+   "pid": "1ee736fd-5952-4363-b608-174d39078fb9",
+   "namn": "Hopfällbar vattensäck i PVC, 205 liter",
+   "slug": "vattensack-hopfallbar",
+   "html": "<p>En hopfällbar vattensäck i PVC för bevattning, husbil eller vatten till campingen.</p>\n\n<h2>Stor volym som packas ihop</h2>\n<p>Fylld ger den upp till 205 liter, tom viks den till ett litet paket.</p>\n\n<h2>Tålig duk</h2>\n<p>Dubbelskiktad 1000D PVC med svetsade sömmar.</p>\n\n<h2>Fyra ringar</h2>\n<p>Spänn fast säcken på flaket eller taket med remmar.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Upp till 205 liter</p></li>\n<li><p>1000D PVC</p></li>\n<li><p>Svetsade sömmar</p></li>\n<li><p>Fyra fästringar</p></li>\n<li><p>Kran och kopplingar</p></li>\n<li><p>Lagningssats medföljer</p></li>\n<li><p>Hopfällbar</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Volym:</span> 205 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Mått fylld:</span> 99 x 59 x 44 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> PVC 1000D, 0,7 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Inlopp:</span> DN25</p></li>\n<li><p><span style=\"font-weight: 700\">Utlopp:</span> DN20</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 2,65 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Temperatur:</span> minus 15 till 75 grader</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Töm, skölj och torka säcken före förvaring så att den håller sig fräsch.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur mycket rymmer den?</span></p>\n<p>Upp till 205 liter.</p>\n<p><span style=\"font-weight: 700\">Vilka anslutningar finns?</span></p>\n<p>Inlopp DN25 och utlopp DN20 med kran.</p>\n<p><span style=\"font-weight: 700\">Kan jag laga den?</span></p>\n<p>Ja, lappar och lim finns i paketet.</p>\n<p><span style=\"font-weight: 700\">Går den att ha i ett flak?</span></p>\n<p>Ja, ringarna gör att den kan spännas fast.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Använd vattnet till bevattning och tvätt. Spänn fast säcken vid körning, full väger den över 200 kg.</li>\n</ul>",
+   "seoTitel": "Hopfällbar vattensäck 205 liter, PVC | Fyndplats",
+   "seoBesk": "Vattensäck på 205 liter i 1000D PVC med kran, kopplingar och fyra fästringar. Viks ihop när den är tom.",
+   "media": [
+    {
+     "id": "b379ce_3eeb9689a5dc416aa96a6340496027e6~mv2.jpg",
+     "altText": "Blå vattensäck fylld"
+    },
+    {
+     "id": "b379ce_6bdc91863fba43078001bfd21c061871~mv2.jpg",
+     "altText": "Vattensäcken på ett flak"
+    },
+    {
+     "id": "b379ce_d8f2632a379a4d1f864953c321b5db4e~mv2.jpg",
+     "altText": "Säcken med kran och tillbehör"
+    },
+    {
+     "id": "b379ce_44ea41be7c6245dda8174e24ffc05250~mv2.jpg",
+     "altText": "Säcken med kran framtill"
+    },
+    {
+     "id": "b379ce_afe00c8c049d43009b3331e86bfa3adc~mv2.jpg",
+     "altText": "Säcken med slang ansluten"
+    },
+    {
+     "id": "b379ce_c368a7315efa486e96c1eb54758beffa~mv2.jpg",
+     "altText": "Säcken sedd bakifrån"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Trädgårdsskötsel & Bevattning"
+   ],
+   "sku": "FP-vattensack-205",
+   "variantId": "1dd40e9d-9246-4618-a8f8-79ccc098d89f",
+   "textHash": "2bc57201ca60c26c",
+   "textTecken": 1869
+  },
+  {
+   "kort": "6c8862f1",
+   "pid": "6c8862f1-b5d5-4b26-b3e2-52ae1614100e",
+   "namn": "Strandtält pop-up för 2 personer med UPF 50",
+   "slug": "strandtalt-popup-2-personer",
+   "html": "<p>Ett strandtält för två som fälls upp av sig självt och ger skugga på sanden eller gräset.</p>\n\n<h2>Poppar upp</h2>\n<p>Ta ur väskan så öppnar det sig på några sekunder.</p>\n\n<h2>Skugga mot solen</h2>\n<p>Silverbelagd 190T polyester med UPF 50 skydd.</p>\n\n<h2>Står stadigt i vinden</h2>\n<p>Galvaniserade stålstänger, linor, pinnar och sandfickor.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Plats för två</p></li>\n<li><p>UPF 50</p></li>\n<li><p>190T silverbelagd duk</p></li>\n<li><p>Pop-up</p></li>\n<li><p>Sandfickor och pinnar</p></li>\n<li><p>Bärväska</p></li>\n<li><p>Vikt 1,25 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått uppfällt:</span> 200 x 142 x 114 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Packmått:</span> 46 x 46 x 6,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> 190T polyester, stålstänger</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 1,25 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Personer:</span> 2</p></li>\n<li><p><span style=\"font-weight: 700\">UV-skydd:</span> UPF 50</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Skaka ur sanden och låt tältet torka innan det viks ihop.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur snabbt sätts det upp?</span></p>\n<p>Det öppnar sig självt på några sekunder.</p>\n<p><span style=\"font-weight: 700\">Hur förankras det?</span></p>\n<p>Med linor, pinnar och sandfickorna.</p>\n<p><span style=\"font-weight: 700\">Hur stort är det packat?</span></p>\n<p>46 x 46 x 6,5 cm i väskan.</p>\n<p><span style=\"font-weight: 700\">Får det plats en hel familj?</span></p>\n<p>Tältet är gjort för två personer.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Förankra alltid och fäll ihop vid hård vind. Skuggan kompletterar solskyddsmedlet.</li>\n</ul>",
+   "seoTitel": "Strandtält pop-up för 2 med solskydd | Fyndplats",
+   "seoBesk": "Pop-up strandtält för två med silverbelagd duk, UPF 50, sandfickor, pinnar och bärväska. Väger 1,25 kg.",
+   "media": [
+    {
+     "id": "b379ce_e49b79a60a9a415f9acc1d26fd0fdd17~mv2.jpg",
+     "altText": "Blått strandtält med fönster"
+    },
+    {
+     "id": "b379ce_365a2c24c6d3406b90db723d656c89bb~mv2.jpg",
+     "altText": "Två personer i strandtältet"
+    },
+    {
+     "id": "b379ce_87f1435da1614a5991a761dee40b3354~mv2.jpg",
+     "altText": "Tältet packas i väskan"
+    },
+    {
+     "id": "b379ce_8ed5e53ad63a4a13b7f7a14c8b364ab7~mv2.jpg",
+     "altText": "Tältet rakt framifrån"
+    },
+    {
+     "id": "b379ce_4efdba1856244ad4b44581e8a9891035~mv2.jpg",
+     "altText": "Tältet sett från sidan"
+    },
+    {
+     "id": "b379ce_b6559af0f9a34b128e5c853e17f6d03e~mv2.jpg",
+     "altText": "Tältet sett snett uppifrån"
+    }
+   ],
+   "kat": [
+    "Sport & Fritid",
+    "Camping & kylboxar"
+   ],
+   "sku": "FP-strandtalt-popup",
+   "variantId": "9c0c9c1c-a92f-4902-b3a0-7690c36a1701",
+   "textHash": "e94d7637b9d42590",
+   "textTecken": 1756
+  }
+ ]
+}

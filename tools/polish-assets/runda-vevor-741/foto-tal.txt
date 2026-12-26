@@ -1,0 +1,29 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+83ca21fc 120 magasinets kapacitet
+a5f8a56c 0,8 11,76 PSI omräknat
+a5f8a56c 23 temperaturgräns i källan
+a5f8a56c 51 temperaturgräns i källan
+a5f8a56c 25 svart slang ur variantvalet
+4daf78f4 180 längd i centimeter
+4daf78f4 130 bredd i centimeter
+4daf78f4 90 bredd i centimeter
+c34191da 9 antal delar i källan
+bb9e34dc 5 antal delar i källan
+ad89ccc6 4 antal delar i källan
+1ee736fd 205 det lägre av två volymvärden
+1ee736fd 200 en full säck på 205 liter väger över 200 kg
+1ee736fd 99 990 mm i punkterna
+1ee736fd 59 590 mm
+1ee736fd 44 440 mm
+1ee736fd 25 DN-mått
+1ee736fd 20 DN-mått
+1ee736fd 75 temperaturgräns
+1ee736fd 15 temperaturgräns
+1ee736fd 0,7 duktjocklek
+6c8862f1 50 UPF 50+ ur källan
+6c8862f1 200 2000 mm
+6c8862f1 142 1420 mm
+6c8862f1 114 1140 mm
+6c8862f1 46 460 mm
+6c8862f1 6,5 65 mm
