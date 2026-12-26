@@ -1,0 +1,33 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "12f9218d": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "24de72a8": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: 3T maxlast: Denna manuella lyftanordning har en heltålskonstruktion som är stöt- och brotttålig, vilket gör att en person enkelt kan flytta laster upp till 3T / 6600 lbs. Perfekt för att dra fallna träd, lyfta stålbalkar, maskiner och motordelar. | Lastkapacitet : 6600 lbs / 3 T"
+ },
+ "3e38d6f7": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "73ace365": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Max lastkapacitet : 1650 lbs / 0,75 T"
+ },
+ "803deffe": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "f81e4da5": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "fdff2b6a": {
+  "tyska": "",
+  "svenska": ""
+ }
+}
