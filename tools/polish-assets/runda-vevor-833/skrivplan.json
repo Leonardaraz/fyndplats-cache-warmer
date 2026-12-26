@@ -127,49 +127,6 @@
    "textTecken": 1866
   },
   {
-   "kort": "617de128",
-   "pid": "617de128-9fc6-4227-842a-93f07e9d2188",
-   "namn": "Hydraulisk rörbockare för koppar och aluminium, 6 till 22 mm",
-   "slug": "hydraulisk-rorbockare-6-till-22-mm",
-   "html": "<p>Bocka rören snyggt med hydraulisk kraft i handen.</p>\n\n<h2>Hydraulik gör jobbet</h2>\n<p>Pumpen ger en jämn och arbetsbesparande böj.</p>\n\n<h2>Sju matriser</h2>\n<p>6, 8, 10, 12, 16, 19 och 22 mm samt motsvarande tumstorlekar.</p>\n\n<h2>Upp till 90 grader</h2>\n<p>Precisa vinklar för snäva rördragningar.</p>\n\n<h2>Tåliga formar</h2>\n<p>Matriserna är gjorda av höghållfast aluminiumlegering.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>6 till 22 mm</p></li>\n<li><p>7 matriser</p></li>\n<li><p>Upp till 90 grader</p></li>\n<li><p>Hydraulisk</p></li>\n<li><p>Koppar och aluminium</p></li>\n<li><p>Vägg 0,6 till 1,5 mm</p></li>\n<li><p>För kyla och VVS</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Matriser:</span> 6, 8, 10, 12, 16, 19 och 22 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Tumstorlekar:</span> 1/4, 5/16, 3/8, 1/2, 5/8, 3/4 och 7/8 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Rörmaterial:</span> Koppar och aluminium</p></li>\n<li><p><span style=\"font-weight: 700\">Väggtjocklek:</span> 0,6 till 1,5 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Största vinkel:</span> 90 grader</p></li>\n<li><p><span style=\"font-weight: 700\">Matrisernas material:</span> Aluminiumlegering</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av verktyget efter användning och förvara matriserna torrt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka rör kan jag bocka?</span></p>\n<p>Koppar- och aluminiumrör med väggtjocklek 0,6 till 1,5 mm.</p>\n<p><span style=\"font-weight: 700\">Vilka storlekar följer med?</span></p>\n<p>6 till 22 mm, sju matriser.</p>\n<p><span style=\"font-weight: 700\">Hur stor böj klarar den?</span></p>\n<p>Upp till 90 grader.</p>\n<p><span style=\"font-weight: 700\">Passar den luftkonditionering?</span></p>\n<p>Ja, den är gjord för kyl, AC och rörarbeten.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Håll fingrarna borta från matrisen under bockningen.</li>\n<li>Använd skyddsglasögon.</li>\n</ul>",
-   "seoTitel": "Hydraulisk rörbockare 6 till 22 mm | Fyndplats",
-   "seoBesk": "Bockningssats med hydraulik och sju matriser i aluminiumlegering för koppar- och aluminiumrör 6 till 22 mm, upp till 90 grader.",
-   "media": [
-    {
-     "id": "b379ce_d4d3d2fdecf84d69bddc48c8b91ff5d2~mv2.jpg",
-     "altText": "Svart hydraulisk rörbockare med kopparrör"
-    },
-    {
-     "id": "b379ce_20b62ee81cbe4bc6a038f775d862fa30~mv2.jpg",
-     "altText": "Hantverkare som bockar ett kopparrör uppe på en stege"
-    },
-    {
-     "id": "b379ce_e401ed8f31c54b6d815591001cb101bb~mv2.jpg",
-     "altText": "Rörbockaren med matriser och mothåll"
-    },
-    {
-     "id": "b379ce_1bbe8b8c3cae4f709df384d9b319a33b~mv2.jpg",
-     "altText": "Verktyget rakt uppifrån med rör i matrisen"
-    },
-    {
-     "id": "b379ce_00ac988dbc6a41399f7bb00500258e2e~mv2.jpg",
-     "altText": "Rörbockaren sedd snett med handtag"
-    },
-    {
-     "id": "b379ce_1a6b4e82614a49da917e2b0acc8b1b1a~mv2.jpg",
-     "altText": "Verktyget liggande med ett kopparrör"
-    }
-   ],
-   "kat": [
-    "Bygg & Renovering",
-    "VVS & vatten"
-   ],
-   "sku": "FP-rorbockare-hydraulisk-22mm",
-   "variantId": "20581974-aa5a-4c0f-9e7b-12769826f931",
-   "textHash": "697553b231131a58",
-   "textTecken": 1941
-  },
-  {
    "kort": "a003c31f",
    "pid": "a003c31f-296c-4026-a899-448ec5c2d16a",
    "namn": "Hydrauliska hjulvagnar för bil, 2-pack, 650 kg per vagn",
@@ -214,7 +171,7 @@
    "namn": "Vattenfilter för bänken i rostfritt stål med två filter och kran",
    "slug": "vattenfilter-rostfritt-gravitation",
    "html": "<p>Filtrera dricksvattnet med tyngdkraft, hemma eller i stugan.</p>\n\n<h2>Tyngdkraften sköter det</h2>\n<p>Häll vatten i övre kammaren och tappa upp ur kranen nedtill.</p>\n\n<h2>Två filter</h2>\n<p>Aktivt kol och keramik minskar klor med upp till 99 procent och fångar sediment och rost.</p>\n\n<h2>Rostfritt stål</h2>\n<p>Den sömlösa behållaren i SUS304 är tålig och lätt att torka av.</p>\n\n<h2>Tar lite plats</h2>\n<p>Delarna staplas i varandra när filtret ska förvaras.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>SUS304 rostfritt</p></li>\n<li><p>Två filter</p></li>\n<li><p>Övre kammare 7,8 liter</p></li>\n<li><p>Nedre kammare 8,5 liter</p></li>\n<li><p>Kran och stativ</p></li>\n<li><p>2600 liter per filterpar</p></li>\n<li><p>Vikt 3,5 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Övre kammare:</span> 7,8 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Nedre kammare:</span> 8,5 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> diameter 280 mm, höjd 495 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Filter:</span> 2 keramiska kolfilter</p></li>\n<li><p><span style=\"font-weight: 700\">Filterkapacitet:</span> upp till 2600 liter per par</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> SUS304 rostfritt stål</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 3,5 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Diska kärlen för hand och rengör filtren så som anvisningen visar.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Krävs ström?</span></p>\n<p>Filtret drivs av tyngdkraften.</p>\n<p><span style=\"font-weight: 700\">Går filtren att byta?</span></p>\n<p>Ja, de är utbytbara.</p>\n<p><span style=\"font-weight: 700\">Hur länge räcker ett filterpar?</span></p>\n<p>Upp till 2600 liter.</p>\n<p><span style=\"font-weight: 700\">Hur många räcker det till?</span></p>\n<p>Ungefär 1 till 4 personer.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Fyll på med kommunalt dricksvatten eller annat drickbart vatten.</li>\n<li>Håll kärlen rena för god hygien.</li>\n</ul>",
-   "seoTitel": "Vattenfilter i rostfritt stål | Fyndplats",
+   "seoTitel": "Vattenfilter rostfritt med keramiska filter | Fyndplats",
    "seoBesk": "Vattenfilter som drivs av tyngdkraften, i SUS304, med två keramiska kolfilter, kran och stativ. Minskar klor och förbättrar smaken.",
    "media": [
     {
