@@ -1,0 +1,20 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+c140b4dd 61 610 mm
+c140b4dd 76 762 mm
+c140b4dd 3 3 nivåer
+c140b4dd 4 4 hjul
+c140b4dd 2 2 med bromsar
+c140b4dd 5 5 cm
+9a6f7a85 40 400 mm
+9a6f7a85 42 420 mm
+9a6f7a85 77 770 mm
+9a6f7a85 12 12 st
+dcee5487 95 765 x 600 x 95
+3d046f34 12 12-pack
+3d046f34 73 73 cm
+3d046f34 20 -20 grader
+747f919d 165 1,65 cm i källan
+747f919d 7 7-växlad
+194ffcd8 2 2-pack
+11fafb53 80 80 liter
