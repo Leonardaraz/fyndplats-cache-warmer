@@ -1,0 +1,112 @@
+{
+  "1ba26645": {
+    "productId": "1ba26645-7eaf-4ae1-82d7-aa3626cafe68",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "b9c20727": {
+    "productId": "b9c20727-5a49-4bf2-b8c1-6f4b15223af6",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "f3d1753f": {
+    "productId": "f3d1753f-7980-4539-be53-8584bae09547",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": [
+      {
+        "id": "gen-11c2sp1",
+        "betyg": 5,
+        "datum": "2026-07-25",
+        "foton": 0,
+        "text": "Je me demande bien quelle personne censée peut faire ce genre de notice. On perd un temps fou à essayer de comprendre le sens."
+      },
+      {
+        "id": "gen-1c2moiw",
+        "betyg": 5,
+        "datum": "2026-07-16",
+        "foton": 0,
+        "text": "materiale meglio di quello che mi aspettassi, sembra solido, vedremo con il tempo! menzione all’assistenza, in quanto il mio pacco era in ritardo, che è stata gentile ed è intervenuta subito"
+      },
+      {
+        "id": "gen-uw87tz",
+        "betyg": 4,
+        "datum": "2025-05-04",
+        "foton": 0,
+        "text": "Le service client est vraiment exceptionnel! La table est un peu fragile cependant. Merci encore!"
+      }
+    ]
+  },
+  "62efc540": {
+    "productId": "62efc540-ecd4-4174-93e8-d97612c45e21",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "52f24c6a": {
+    "productId": "52f24c6a-3df9-4bc4-bcc6-e31d7800134c",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "c8fedaf4": {
+    "productId": "c8fedaf4-71ba-488c-a4bf-c3b5f69d1159",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-upyrhz",
+        "betyg": 5,
+        "datum": "2026-10-04",
+        "foton": 0,
+        "text": "Gillar dom bra. Har byggt en ställning till Europlastlådor till husbilen."
+      }
+    ]
+  },
+  "94135007": {
+    "productId": "94135007-b942-4fe5-b438-9b74854767f0",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 1,
+    "okandArtikel": 4,
+    "attBesluta": [
+      {
+        "id": "gen-1jhteht",
+        "betyg": 5,
+        "datum": "2026-09-04",
+        "foton": 0,
+        "text": "Très bon prix pour quantités et facile a installer"
+      }
+    ]
+  },
+  "adcc3cfa": {
+    "productId": "adcc3cfa-14f6-4951-ac96-13f1b130de44",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
