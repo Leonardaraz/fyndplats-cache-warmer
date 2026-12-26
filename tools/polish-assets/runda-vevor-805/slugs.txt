@@ -1,7 +1,7 @@
 43277d89 takduk-carport-morkgron-sex-meter
 1346ca44 takduk-carport-gra-sex-meter
 25e64b0f ledstang-utomhustrappa-svart
-534b366f motorstod-utombordare-trailer
+534b366f motorstod-trailer-utombordare
 a6511a7b slangvagn-silver-91-meter
 93285159 skotbord-hopfallbart-med-hjul
 85b08364 vaggmonterat-skotbord-med-sele
