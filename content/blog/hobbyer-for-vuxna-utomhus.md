@@ -50,7 +50,7 @@ Börja med ett tunnelväxthus. Ett [tunnelväxthus på 3 × 2 meter](/produkt/tu
 
 Har du bara en husvägg är ett [väggväxthus som är 76 cm djupt](/produkt/vaggvaxthus-200x76-cm) en underskattad lösning. Du sköter plantorna stående utanför, och fasaden ger tillbaka dagens värme när kvällen blir kall i maj.
 
-Två råd som avgör mer än storleken: **vädra**, för ett stängt växthus i junisol blir snabbt för varmt, och **förankra**, för en lätt duk åker i första höststormen. Fler modeller finns under [Växthus](/kategori/vaxthus) och [Tunnelväxthus](/kategori/tunnelvaxthus).
+Två råd som avgör mer än storleken: **vädra**, för ett stängt växthus i junisol blir snabbt för varmt, och **förankra**, för en lätt duk åker i första höststormen. Fler modeller finns under [Växthus](/kategori/vaxthus) och [Tunnelväxthus](/kategori/tunnelvaxthus), och i [köpguiden till växthus](/blogg/vaxthus-kopguide-2027) ser du vilken sort som passar din plats och när det behövs bygglov.
 
 ### 2. Odlingslådor och pallkragar
 

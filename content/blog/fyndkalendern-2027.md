@@ -64,7 +64,7 @@ Några av 2027 års datum är värda att skriva upp redan nu. Påsken kommer tid
 
 ## Januari: ordning efter julen
 
-Tjugondag Knut, onsdag 13 januari, är dagen då julen dansas ut och granen bärs ut. Januari är en bra månad att rensa och sortera, när julsakerna ändå ska packas ner. Ett klädställ i hallen eller en extra garderob i sovrummet tar hand om kläderna som annars hamnar på en stol: se [garderober och klädställ](/kategori/garderober-kladstall). I badrummet tar förvaringen ofta slut först, och ett [badrumsskåp](/kategori/badrumsskap) ger plats åt det som står framme kring handfatet.
+Tjugondag Knut, onsdag 13 januari, är dagen då julen dansas ut och granen bärs ut. Januari är en bra månad att rensa och sortera, när julsakerna ändå ska packas ner. Ett klädställ i hallen eller en extra garderob i sovrummet tar hand om kläderna som annars hamnar på en stol: se [garderober och klädställ](/kategori/garderober-kladstall). I badrummet tar förvaringen ofta slut först, och ett [badrumsskåp](/kategori/badrumsskap) ger plats åt det som står framme kring handfatet. Är det köket som är trångt ger en köksö på hjul både bänk och skåp, och i [köpguiden till köksöar](/blogg/kokso-kopguide-2027) ser du hur du mäter.
 
 Många börjar också året med att träna hemma. [Hantlar](/kategori/hantlar-hantelset) tar liten plats och går att använda även när det är mörkt ute. Vår guide [träna hemma utan utrustning](/blogg/trana-hemma-utan-utrustning) hjälper dig att komma i gång.
 
@@ -74,7 +74,7 @@ Februari är mitt i vintern, med sportlov någon gång under vecka 7–10 beroen
 
 ## Mars: förodla och planera våren
 
-I mars börjar många förodla tomater och sommarblommor på fönsterbänken, och ljuset räcker till lite mer för varje vecka. Ett [blomställ](/kategori/blomstall-vaxthyllor) med flera hyllor rymmer fler krukor nära fönstret. Den som odlar ute kan ställa i ordning sina [odlingslådor](/kategori/odlingslador) innan jorden tinat. I ett [växthus](/kategori/vaxthus) eller ett [tunnelväxthus](/kategori/tunnelvaxthus) kan du så tidigare än på friland. Påsken kommer tidigt i år, påskdagen är söndag 28 mars, så påskpyntet behöver fram redan i mitten av månaden.
+I mars börjar många förodla tomater och sommarblommor på fönsterbänken, och ljuset räcker till lite mer för varje vecka. Ett [blomställ](/kategori/blomstall-vaxthyllor) med flera hyllor rymmer fler krukor nära fönstret. Den som odlar ute kan ställa i ordning sina [odlingslådor](/kategori/odlingslador) innan jorden tinat. I ett [växthus](/kategori/vaxthus) eller ett [tunnelväxthus](/kategori/tunnelvaxthus) kan du så tidigare än på friland. Vilken sort som passar trädgården eller balkongen står i [köpguiden till växthus](/blogg/vaxthus-kopguide-2027). Påsken kommer tidigt i år, påskdagen är söndag 28 mars, så påskpyntet behöver fram redan i mitten av månaden.
 
 ## April: uteplatsen vaknar
 

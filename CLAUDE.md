@@ -10562,3 +10562,11 @@ hög på telefonen och klippte texten mitt i ord.
   "150 × 180 cm", "26 november" och tankstrecket.
 - Startsidans guidekort använder samma omslag i 4:3. `wixIForm`
   (`lib/bildformat.ts`) ändrar bara den färdiga bildens form, inte utsnittet.
+- **Två nya guider: växthus och köksö** (Leonard 2026-12-26, `vaxthus-kopguide-2027`
+  och `kokso-kopguide-2027`). Båda leder till kategorier som Google redan visar
+  men långt ner, och kategorisidorna visar guiden tillbaka av sig själva
+  (`lib/seo/blog-link-index.ts`). Mått, vikt och bärighet är hämtade ur varornas
+  egna texter. Bygglovet kommer från Boverket och måtten runt en köksö från en
+  kökstillverkare, med källrad i texten. ☠️ Ändras bygglovsreglerna ska guiden
+  och kategoritexterna `vaxthus` och `tunnelvaxthus` läsas om tillsammans.
+  Vakten är `lib/kopguider-vaxthus-kokso.test.ts`.

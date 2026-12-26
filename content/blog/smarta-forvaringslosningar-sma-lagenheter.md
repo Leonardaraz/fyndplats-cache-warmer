@@ -46,6 +46,8 @@ Vill du komma åt fler såna lösningar samlade på ett ställe kan du kika i Fy
 
 En oorganiserad köksdel är ofta inte en yta-fråga utan ett kaos-fråga. Lägg några timmar på att tömma alla kökslådor, slänga sånt du inte använt på ett år och sedan dela in lådorna med justerbara lådorganiserare. Plötsligt rymmer en standardlåda dubbelt så mycket som tidigare, och du hittar köksredskapen på två sekunder.
 
+Räcker lådorna ändå inte till kan en köksö på hjul ge både bänk och skåp, och när du är klar rullar du tillbaka den mot väggen. Vilken som passar ett litet kök står i [köpguiden till köksöar](/blogg/kokso-kopguide-2027).
+
 [![Lyftbart soffbord med dold förvaring i 2 fack, marmormönster](https://static.wixstatic.com/media/b379ce_f9f1bb5c2ee94e0f9ee3169ec38b66a9~mv2.jpg/v1/fit/w_1200,h_1200,q_85/file.jpg)](/produkt/lyftbart-soffbord-forvaring "Se i butiken →")
 
 ## 4. Magnetlist på insidan av skåpsdörren
