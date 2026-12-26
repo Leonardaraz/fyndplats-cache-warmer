@@ -1,0 +1,110 @@
+{
+  "1bec9e00": {
+    "productId": "1bec9e00-968e-49e3-b18b-074b79fe31b2",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "c19acf7f": {
+    "productId": "c19acf7f-453d-4548-bb48-a70eb31662af",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "089c8acd": {
+    "productId": "089c8acd-36a1-472d-9451-d1a6bc2ba026",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "04978fbb": {
+    "productId": "04978fbb-b69b-41a9-ac7a-c3e4bd00b716",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "046337cb": {
+    "productId": "046337cb-9ac4-4b5e-af06-6638f2beebd7",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "0d657c65": {
+    "productId": "0d657c65-3484-437f-b3ae-e69b97d1f41f",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "00bc1000": {
+    "productId": "00bc1000-4980-446a-bb0c-023d9374a5f6",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1uzis1h",
+        "betyg": 5,
+        "datum": "2026-10-22",
+        "foton": 0,
+        "text": "The platform is easy to set up and folds away for easy storage. Each leg can be set in one of four height positions so you can work in areas where the flooring is at different heights like on steps. The platform is light enough for one person to move but reassuringly solid underfoot. The standing area is wide enough to work comfortably."
+      },
+      {
+        "id": "gen-n72n16",
+        "betyg": 5,
+        "datum": "2026-10-11",
+        "foton": 0,
+        "text": "I love my scaffolding. It’s the best purchase I’ve made in 40 years. It was everything I expected it to be. I was able to pressure wash my entire house no problems. It’s very sturdy. I’m 72 years old and I didn’t feel wobbly at all."
+      },
+      {
+        "id": "gen-1um9e06",
+        "betyg": 5,
+        "datum": "2026-10-05",
+        "foton": 0,
+        "text": "purchased for use at community events too use as tables can easily adjust height when doing remedial tasks and won't hurt your back bending or stooping to do it. added split tops to them for tables work great!"
+      },
+      {
+        "id": "gen-1981tw6",
+        "betyg": 5,
+        "datum": "2026-10-04",
+        "foton": 0,
+        "text": "I don’t often review items but this is definitely worth reviewing. It’s an excellent piece of kit if an adjustable platform is what you’re after. It’s sturdy and reassuringly heavy, giving one the confidence just to get on with the job in hand. Thoroughly recommended."
+      },
+      {
+        "id": "gen-rjdj2z",
+        "betyg": 4,
+        "datum": "2026-10-20",
+        "foton": 0,
+        "text": "Très bon produit mais un peu lourd. En alu ça aurait était plus léger"
+      }
+    ]
+  },
+  "0b7752e5": {
+    "productId": "0b7752e5-6484-4d42-bcc7-ee69304cb4f2",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  }
+}
