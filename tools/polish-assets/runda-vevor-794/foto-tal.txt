@@ -1,0 +1,21 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+5ad2537f 25 källans 24,9 kg, avrundat
+5ad2537f 36 källans 36 cm
+5ad2537f 17 källans 17 cm
+ad7f6af1 58 källans 580 mm och 23 tum
+ad7f6af1 20 källans 200 mm
+ad7f6af1 280 källans punkt, lägsta värdet
+f3ea8699 19 källans 0,74 tum i mm
+f3ea8699 504 källans lådmått
+f3ea8699 413 källans lådmått
+c263a8ff 119 källans 1194 mm
+c263a8ff 35 källans 350 mm
+c263a8ff 5 källans fem vassblommor
+55064401 19 källans 190 mm fack och 19 månader
+55064401 14 källans 140 mm
+55064401 9 källans 90 mm
+55064401 3 källans 3-i-1
+b84af444 40 källans 400 mm
+14f64798 2 källans två snabblänkar
+55064401 1 källans 3-i-1
