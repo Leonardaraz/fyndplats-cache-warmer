@@ -1,0 +1,33 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+6897d4f4 18 18 st i källan
+6897d4f4 1,4 18 x 0,28 x 0,28 = 1,41 kvm
+69ac2b2d 6 6 hjul i källan
+69ac2b2d 2 2 gummisnören i källan
+69ac2b2d 9 9,00 kg
+64dce032 3,81 3,81 m i källan
+64dce032 50 UPF50+ i källan
+64dce032 2 2 dukar med fönster i källan
+64dce032 6 6 sidor i källan
+66ae21da 3 3-i-1 i källan
+66ae21da 0,3 0,3 mm i källan
+66ae21da 2 2 mm och 2 bredder i källan
+66ae21da 304 304 stål i källan
+66ae21da 303 303 stål i källan
+516521a2 2700 upp till 2700 kg i källan
+622c9eb1 2,3 2,3 m stege i källan
+622c9eb1 7 7 sektioner i källan
+622c9eb1 280 minst 280 kg i källan
+622c9eb1 1500 1500 mm i källan
+622c9eb1 420 420D i källan
+4cb82726 1,5 5 fot = 1,5 m
+4cb82726 1,6 ±1,6 % i källan
+4cb82726 600 600 psi i källan
+4cb82726 500 500 psi i källan
+4cb82726 350 350 psi i källan
+4cb82726 2 2 snabbkopplingar i källan
+5938289f 110 1100 mm
+5938289f 55 550 mm
+5938289f 1100 1100 mm i källan
+5938289f 550 550 mm i källan
+5938289f 6063 legering i källan
