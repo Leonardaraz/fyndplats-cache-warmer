@@ -105,10 +105,6 @@ c40e51f4 954,6 ur variantens avläsning eller omräknat
 6d5cc74a 55 ur variantens avläsning eller omräknat
 6d5cc74a 310 ur variantens avläsning eller omräknat
 6d5cc74a 10 ur variantens avläsning eller omräknat
-02a4551b 31 ur variantens avläsning eller omräknat
-02a4551b 55 ur variantens avläsning eller omräknat
-02a4551b 310 ur variantens avläsning eller omräknat
-02a4551b 5 ur variantens avläsning eller omräknat
 a20f61a5 640 ur variantens avläsning eller omräknat
 a20f61a5 76 ur variantens avläsning eller omräknat
 a20f61a5 85 ur variantens avläsning eller omräknat

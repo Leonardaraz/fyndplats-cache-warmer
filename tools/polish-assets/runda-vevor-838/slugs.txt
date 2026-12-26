@@ -10,7 +10,6 @@ d18cce13 arbetsbord-rostfritt-tva-hyllor
 5c4ce158 arbetsbord-rostfritt-overhyllor-lador
 c40e51f4 arbetsbord-rostfritt-hjul-76x122
 6d5cc74a draneringsplattor-31-cm-klickfaste
-02a4551b draneringsplattor-31-cm-55-pack
 a20f61a5 brollopsblommor-draperi-rosa-vit
 a4c1083f brollopsblommor-draperi-vit
 a51adfdf brollopsblommor-draperi-gul
