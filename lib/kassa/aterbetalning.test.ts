@@ -21,6 +21,7 @@ import {
   type Speglingslarm,
   type WixStripeBetalning,
 } from "./flode.ts";
+import { LANDER } from "../land.ts";
 
 const ORDER = "order-1";
 const kr = (ore: number) => (ore / 100).toFixed(2);
@@ -172,6 +173,11 @@ test("wixStripeBetalningar: ett belopp som inte går att läsa gör betalningen 
 test("speglingsbeslut: varje gren", () => {
   const b = (over: Partial<WixStripeBetalning> = {}): WixStripeBetalning => ({ betalningId: "p", transaktion: "ch_1", beloppOre: 65900, aterbetaltOre: 30000, pagar: false, okant: false, ...over });
   assert.deepEqual(speglingsbeslut(ORDER, b(), null), { gor: "inget", skal: "inte_var" });
+  // En annan butiks kassa kan dela Stripekontot, och den speglar sina egna återbetalningar.
+  for (const land of Object.values(LANDER)) {
+    if (land.stripeKalla === STRIPE_KALLA) continue;
+    assert.deepEqual(speglingsbeslut(ORDER, b(), laddning({ metadata: { kalla: land.stripeKalla, wixOrderId: ORDER } })), { gor: "inget", skal: "annan_butik" });
+  }
   assert.deepEqual(speglingsbeslut(ORDER, b(), laddning({ metadata: { kalla: "annat" } })), { gor: "larm", skal: "inte_kassans" });
   assert.deepEqual(speglingsbeslut(ORDER, b(), laddning({ metadata: { kalla: STRIPE_KALLA, wixOrderId: "order-2" } })), { gor: "larm", skal: "annan_order" });
   assert.deepEqual(speglingsbeslut(ORDER, b({ okant: true }), laddning()), { gor: "larm", skal: "okant_belopp" });

@@ -39,6 +39,7 @@ import {
 import TrustpilotReviewRequestEmail, {
   trustpilotReviewSubject,
 } from "@/emails/trustpilot-review-request";
+import { jobbstopp } from "@/lib/jobb";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -66,6 +67,8 @@ async function recordInvite(orderId: string, email: string, channel: string, res
 }
 
 export async function GET(request: Request) {
+  const stopp = jobbstopp("trustpilot-invite");
+  if (stopp) return stopp;
   if (!isAuthorised(request)) {
     return NextResponse.json({ ok: false, error: "unauthorised" }, { status: 401 });
   }

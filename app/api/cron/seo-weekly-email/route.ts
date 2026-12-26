@@ -14,6 +14,7 @@ import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { buildSeoHealthReport, renderSeoEmailHtml, seoEmailSubject } from "../../../../lib/seo-health";
 import { cronClock, isSwedishHour } from "../../../../lib/cron-time";
+import { jobbstopp } from "@/lib/jobb";
 
 // Mondays 08:00 Swedish time. `?force=1` bypasses the gate (post-deploy verify).
 const TARGET_SWEDISH_HOUR = 8;
@@ -33,6 +34,8 @@ function isAuthorised(request: Request): boolean {
 }
 
 export async function GET(request: Request) {
+  const stopp = jobbstopp("seo-weekly-email");
+  if (stopp) return stopp;
   if (!isAuthorised(request)) {
     return NextResponse.json({ ok: false, error: "unauthorised" }, { status: 401 });
   }

@@ -51,6 +51,7 @@ import {
   varmListor, type Pass,
 } from "../../../../lib/warm";
 import type { ListNyckel } from "../../../../lib/list-key";
+import { jobbstopp } from "@/lib/jobb";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -82,6 +83,8 @@ function authorisera(request: Request): AuthUtfall {
 }
 
 export async function GET(request: Request) {
+  const stopp = jobbstopp("varm-katalogen");
+  if (stopp) return stopp;
   const auth = authorisera(request);
   if (auth === "fel-token") {
     return NextResponse.json({ ok: false, error: "unauthorised" }, { status: 401 });
@@ -175,6 +178,8 @@ export async function GET(request: Request) {
  * inom samma maxDuration.
  */
 export async function POST(request: Request) {
+  const stopp = jobbstopp("varm-katalogen");
+  if (stopp) return stopp;
   const start = Date.now();
   const hemlighet = process.env.CRON_SECRET;
   if (!hemlighet) {

@@ -10519,3 +10519,42 @@ kom med VEVOR-trädet, Bygg & Renovering och Företag & Proffs.
   och Möbler nämnde inte de nya, och Trädgård sa fyra grupper när menyn har
   fem. ☠️ Inget test ser det: flyttas en kategori eller byter en grupp namn i
   `lib/meny-grupper.ts` ska avdelningens text läsas om.
+
+## Landet bygget gäller: `lib/land.ts` (2026-12-24)
+
+Koden kan byggas för flera länder, med ett Vercel-projekt per land.
+Miljövariabeln `NEXT_PUBLIC_LAND` säger vilket. **Sverige gäller när inget är
+satt**, och den svenska butiken är oförändrad. Ett okänt land stoppar bygget
+(`next.config.ts` läser landet först, och raden "Butiken byggs för SE" syns i
+byggloggen). `LAND` bär valuta, språk, adress, moms, betalsätt, Stripe-källa och
+bolag. Bolagets uppgifter står bara där.
+
+☠️ **Fyra saker som inte ska tas bort:**
+
+1. **Jobben** (`lib/jobb.ts`). Alla projekt får samma scheman ur `vercel.json`.
+   Varje rutt i `app/api/cron` börjar med `jobbstopp("<mappens namn>")`. Sverige
+   kör alla, ett annat land bara det som står i `JOBB_PER_LAND`. `jobb.test.ts`
+   laddar varje jobb som ett annat lands bygge och fäller ett som ringer ut, så
+   ett nytt jobb utan spärr fastnar i provet.
+2. **Ordrarna** (`lib/order-land.ts`). Alla länders ordrar ligger i samma
+   Wix-sajt, och valutan skiljer dem åt. `arKop` och `fetchWixOrder` ser bara den
+   här butikens. En order utan valuta räknas som svensk. `order-land.test.ts` har
+   listan över alla filer som läser Wix ordrar: en ny fil fäller provet tills den
+   har tagit ställning.
+3. **Wix-webhooken** får alla butikers ordrar. En order från ett annat land går
+   vidare till motorn (varan ska beställas) och stannar sedan: inget mejl, ingen
+   notis, ingen liggare, ingen statistik och ingen återbetalning.
+4. **Stripe.** Två butiker kan dela konto. `metadata.kalla` skiljer
+   betalningarna åt, och speglingen av återbetalningar larmar inte om en annan
+   butiks. Tvister i en annan butiks valuta larmar den butiken om.
+
+**Nya svenska värden fälls** av `svenska-marken.test.ts`: `SEK`, `sv-SE`, `"SE"`,
+`+46` och `fyndplats.se` får inte bli fler i någon fil. Ta värdet ur `LAND`, eller
+sätt om listan om filen bara hör till den svenska butiken (kommandot står i
+provet).
+
+`allowImportingTsExtensions` är på i `tsconfig.json`, så att rena moduler som
+proven laddar direkt kan importera varandra med `.ts`.
+
+Kontrollerat före mergen: 30 svenska sidor ur två lokala byggen, före och efter,
+gav samma text, samma taggar och samma strukturerade data.

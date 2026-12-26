@@ -21,6 +21,7 @@ import {
   uppdateraKassansLeveranstid,
   type Fraktalternativ,
 } from "@/lib/kassans-leveranstid";
+import { jobbstopp } from "@/lib/jobb";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -52,6 +53,8 @@ async function wix(path: string, init: { method: string; body?: unknown }): Prom
 }
 
 export async function GET(request: Request) {
+  const stopp = jobbstopp("leveransdatum-kassan");
+  if (stopp) return stopp;
   if (!isAuthorised(request)) {
     return NextResponse.json({ ok: false, error: "unauthorised" }, { status: 401 });
   }

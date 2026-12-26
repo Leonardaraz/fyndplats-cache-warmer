@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { LAND } from "./lib/land.ts";
+
+// Landet läses redan här, så att ett stavfel i NEXT_PUBLIC_LAND stoppar bygget i
+// stället för att ge en svensk butik i fel projekt. Raden syns i Vercels bygglogg.
+console.info(`Butiken byggs för ${LAND.kod}`);
 
 // Utfasade Kina-produkter (2026-06): sortimentet går helt till EU-lager (snabb
 // leverans). När dessa gamla produkter avpubliceras i Wix 301:as deras

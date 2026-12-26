@@ -37,6 +37,7 @@ import { andradeIWix, andradeRecensioner, kopteProdukter, uppdateraProduktsidor 
 import { varmningsplan, type AndradProdukt } from "../../../../lib/produkt-cache";
 import { bearerVarde, sammaHemlighet } from "../../../../lib/hemlig-jamforelse";
 import { arSakerSlug, kvarEfterPass, startaLed, varmAlla } from "../../../../lib/warm";
+import { jobbstopp } from "@/lib/jobb";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -56,6 +57,8 @@ const VANTA_FORE_VARMNING_MS = 5_000;
 const MARGINAL_MS = 100_000;
 
 export async function GET(request: Request) {
+  const stopp = jobbstopp("uppdatera-andrade");
+  if (stopp) return stopp;
   const start = Date.now();
   if (!process.env.CRON_SECRET) {
     console.error("[uppdatera-andrade] CRON_SECRET saknas i miljön — rutten är avstängd. Lägg in den i Vercel.");

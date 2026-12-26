@@ -9,6 +9,7 @@
 import { NextResponse } from "next/server";
 import { attSlappa } from "@/lib/kassa/flode";
 import { senasteKassaBetalningar, slappOrder } from "@/lib/kassa/wix-kassa";
+import { jobbstopp } from "@/lib/jobb";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -23,6 +24,8 @@ function behorig(req: Request): boolean {
 }
 
 export async function GET(req: Request) {
+  const stopp = jobbstopp("kassa-stadning");
+  if (stopp) return stopp;
   if (!behorig(req)) return NextResponse.json({ ok: false, error: "unauthorised" }, { status: 401 });
   try {
     const kandidater = attSlappa(await senasteKassaBetalningar(100), new Date()).slice(0, MAX_PER_KORNING);

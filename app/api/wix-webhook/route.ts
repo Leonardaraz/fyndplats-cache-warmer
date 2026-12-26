@@ -70,6 +70,7 @@ import { metaCapiConfigured, sendMetaCapiEvent } from "@/lib/meta-capi";
 import { firePush } from "@/lib/push-send";
 import { getProducts } from "@/lib/products";
 import { endLiveAuctionsForProducts } from "@/lib/auction-sold";
+import { arVarOrder, orderLand } from "@/lib/order-land";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -818,7 +819,17 @@ function classify(
 // token. Utan uppslaget svarade /omdome/<token> 404 för kunden och
 // ordersammanfattningen föll tyst bort ur mejlet (2026-08-22). Ett GUID kostar
 // ingen extra rundtur; se lib/wix-order-lookup.ts.
+//
+// ☠️ BARA DEN HÄR BUTIKENS ORDRAR (lib/order-land.ts). Alla som läser härifrån
+// bygger svenska mejl och sidor. En order från ett annat land ger null, som om den
+// inte fanns. Den som måste se alla länder tar hamtaWixOrder nedan.
 export async function fetchWixOrder(orderId: string): Promise<Record<string, unknown> | null> {
+  const order = await hamtaWixOrder(orderId);
+  return order && arVarOrder(order) ? order : null;
+}
+
+/** Ordern oavsett land. Bara för att bekräfta avsändaren och avgöra landet i POST. */
+async function hamtaWixOrder(orderId: string): Promise<Record<string, unknown> | null> {
   const key = process.env.WIX_API_KEY;
   const site = process.env.WIX_SITE_ID;
   if (!key || !site || !orderId) {
@@ -918,12 +929,32 @@ function orderIdForVerification(
 // Finns ordern i Wix? Svaret är också den version av ordern som mejlet och motorn
 // får, så den hämtas ny för varje meddelande (ett tiotal om dagen).
 //
-// ☠️ Bara Wix långa id (GUID) räknas som bevis. fetchWixOrder tar också emot det
+// ☠️ Bara Wix långa id (GUID) räknas som bevis. hamtaWixOrder tar också emot det
 // läsbara ordernumret, men numren kommer i följd och bevisar ingenting.
 async function lookupOrderForVerification(
   orderId: string | undefined,
 ): Promise<Record<string, unknown> | null> {
-  return orderId && isWixOrderGuid(orderId) ? fetchWixOrder(orderId) : null;
+  return orderId && isWixOrderGuid(orderId) ? hamtaWixOrder(orderId) : null;
+}
+
+/** Meddelanden om en order. Landet avgörs innan något av dem gör något. */
+const OM_EN_ORDER = new Set<EventKind>(["order_created", "order_shipped", "order_fulfillments_updated", "refund", "order_cancelled"]);
+
+/**
+ * Ordern som meddelandet gäller, för att avgöra landet: den som redan hämtats ur
+ * Wix, annars den i meddelandet, annars ur Wix. En sändning och en återbetalning
+ * bär bara orderns id. Null när Wix inte svarar: då läser ingen av grenarna
+ * ordern heller, och inget mejl går ut.
+ */
+async function ordernIMeddelandet(
+  hamtad: Record<string, unknown> | null,
+  entity: Record<string, unknown>,
+  orderId: string | undefined,
+): Promise<Record<string, unknown> | null> {
+  if (hamtad) return hamtad;
+  const iMeddelandet = (entity.order ?? entity) as Record<string, unknown>;
+  if (typeof iMeddelandet.currency === "string" && iMeddelandet.currency) return iMeddelandet;
+  return orderId ? hamtaWixOrder(orderId) : null;
 }
 
 // Meta-content_ids ur orderns rader. Wix lägger produkt-ID:t på
@@ -1268,6 +1299,18 @@ export async function POST(req: NextRequest) {
       eventType,
       digest: req.headers.get("digest"),
     });
+  }
+
+  // ☠️ EN ORDER FRÅN ETT ANNAT LAND STANNAR HÄR (lib/order-land.ts). Wix skickar
+  // alla butikers ordrar hit, och motorn har redan fått den ovan, för varan ska
+  // beställas. Mejlen, notiserna, liggaren, statistiken och återbetalningarna
+  // nedanför är den här butikens.
+  if (OM_EN_ORDER.has(kind)) {
+    const ordern = await ordernIMeddelandet(authoritativeOrder, entity, orderIdForVerification(kind, entity, entityId));
+    if (ordern && !arVarOrder(ordern)) {
+      console.log(`[wix-webhook] ${kind}: ordern hör till ${orderLand(ordern) ?? "ett okänt land"}, inget mer görs här`);
+      return NextResponse.json({ received: true, handled: false, reason: "annat land" }, { status: 200 });
+    }
   }
 
   // Abandoned checkout (wix.ecom.v1.abandoned_checkout, slug=created) — enqueue

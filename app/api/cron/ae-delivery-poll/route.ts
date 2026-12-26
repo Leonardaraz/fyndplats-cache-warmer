@@ -108,6 +108,7 @@ import {
   väntaPåGls,
   type LeveransBeslut,
 } from "@/lib/delivery-status";
+import { jobbstopp } from "@/lib/jobb";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -208,6 +209,8 @@ async function paminnOmOmbudet(
 }
 
 export async function GET(request: Request) {
+  const stopp = jobbstopp("ae-delivery-poll");
+  if (stopp) return stopp;
   if (!isAuthorised(request)) {
     return NextResponse.json({ ok: false, error: "unauthorised" }, { status: 401 });
   }

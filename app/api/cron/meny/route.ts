@@ -15,6 +15,7 @@
 import { NextResponse } from "next/server";
 import { byggOchSparaMeny } from "@/lib/sidhuvud-data";
 import { bearerVarde, sammaHemlighet } from "@/lib/hemlig-jamforelse";
+import { jobbstopp } from "@/lib/jobb";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -28,6 +29,8 @@ function behorig(request: Request): boolean {
 }
 
 export async function GET(request: Request) {
+  const stopp = jobbstopp("meny");
+  if (stopp) return stopp;
   if (!behorig(request)) return NextResponse.json({ ok: false, error: "unauthorised" }, { status: 401 });
   const start = Date.now();
   try {
