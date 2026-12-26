@@ -1,0 +1,7 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+959cd078 122 1220 mm i specifikationen
+7186f3c1 80 21 gpm omräknat till liter
+7186f3c1 250 3625 PSI omräknat till bar
+a69503b0 49 13 gpm omräknat till liter
+a69503b0 207 3000 PSI omräknat till bar
