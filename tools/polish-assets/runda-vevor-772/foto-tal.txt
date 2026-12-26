@@ -1,0 +1,8 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+e5735c2f 91 36 tum i källan
+e5735c2f 5 2 tum i källan
+e5735c2f 8 3,14 tum i källan
+e5735c2f 1,2 4 fot i källan
+e5735c2f 10,4 0,41 tum i källan
+9965f5fa 49 490 mm i specen
