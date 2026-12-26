@@ -1,5 +1,9 @@
 # Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
 # Form: <kort> <tal> <vad som lästes av eller räknades>
+02a4551b 31 ur variantens avläsning eller omräknat
+02a4551b 55 ur variantens avläsning eller omräknat
+02a4551b 310 ur variantens avläsning eller omräknat
+02a4551b 5 ur variantens avläsning eller omräknat
 03482ceb 90 ur variantens avläsning eller omräknat
 03482ceb 16 ur variantens avläsning eller omräknat
 03482ceb 9 ur variantens avläsning eller omräknat
