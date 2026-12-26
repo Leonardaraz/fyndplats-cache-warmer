@@ -1,0 +1,40 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+84724ccd 1746 1746 mm i källan
+84724ccd 914 914 mm i källan
+84724ccd 40 40 kg i källan
+ba1386da 4 4 bogar i källan
+ba1386da 244 2440 mm i källan
+ba1386da 250 250 cm i källan
+ba1386da 260 2464-2616 mm i namnet
+ba1386da 230 230 g per kvm i källan
+ba1386da 72 72 km/h i källan
+bbbf4187 30,5 30,5 m i källan
+bbbf4187 108 108 g/m² i källan
+bbbf4187 620 620N i källan
+bbbf4187 750 750N i källan
+e7ef0435 600 600 kg per vagn i källan
+e7ef0435 4 set med 4 i källan
+e7ef0435 305 305 mm i namnet
+e7ef0435 360 360 grader i källan
+8c03629b 2 två axlar på bilden
+8c03629b 3800 3800 kg i källan
+8c03629b 8 8-fästens i namnet
+8c03629b 165 165 mm i källan
+8c03629b 114,3 114,3 mm i källan
+15a2b2f5 47 47 delar i källan
+15a2b2f5 3 3 metalladaptrar i namnet
+15a2b2f5 2,5 2,5 bar i källan
+15a2b2f5 0,83 -0,83 bar i källan
+15a2b2f5 200 0 till 200 grader i källan
+15a2b2f5 6061 6061-T5 i källan
+87c4df9e 232 232 till 240 cm i källan
+87c4df9e 240 240 cm i källan
+87c4df9e 244 2440 mm i källan
+87c4df9e 21 209,6 mm i källan
+87c4df9e 31 311,2 mm i källan
+87c4df9e 2 20 mm i källan
+10fcc172 304 304 rostfritt stål i källan
+10fcc172 90 90 kg i källan
+10fcc172 58,5 585 mm i källan
+10fcc172 80,5 805 mm i källan
