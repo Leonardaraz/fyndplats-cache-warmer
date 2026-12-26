@@ -1,0 +1,112 @@
+{
+  "73ace365": {
+    "productId": "73ace365-b5c5-4dd1-8957-49b818965337",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "24de72a8": {
+    "productId": "24de72a8-7aac-4b39-b2d2-ecdb0ed1f8f0",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1dwyrv6",
+        "betyg": 5,
+        "datum": "2026-10-10",
+        "foton": 0,
+        "text": "ARTICLE TRES PRATIQUE JE M'EN SERT POUR DESOUCHER MES THUYAS ET CELA FONCTIONNE TRES BIEN JE RECOMMANDE"
+      },
+      {
+        "id": "gen-1x0nf8y",
+        "betyg": 5,
+        "datum": "2026-09-09",
+        "foton": 0,
+        "text": "Super Hebelzug mit ordentlich Gewicht. Verarbeitung sieht gut aus und mit 3 T zieht man einiges weg. Kann noch nix negatives sagen. Macht, was es soll."
+      },
+      {
+        "id": "gen-1o9u2ph",
+        "betyg": 4,
+        "datum": "2026-10-01",
+        "foton": 0,
+        "text": "Ich benutze bis zu drei dieser Kettenzüge gleichzeitig um größere Sträucher mitsamt ihren Wurzeln aus dem Boden zu ziehen. Ich bin mit der Technik insgesamt sehr zufrieden aber aus folgenden Gründen reicht es nicht für 5 Sterne: - die Sperren an den Haken, die ein Herausrutschen verhindern sollen, sind viel zu schwach ausgeführt. Bei allen drei Hebezügen waren die Sperren schon nach kurzem Einsatz so stark verbogen bzw. beschädigt dass sie keine Funktion mehr haben. - Bei einem der drei Hebezüge waren die Schrauben an dem schwarzen Handrad nicht angezogen. Ich habe das leider erst gemerkt als eine Schraube schon abgefallen war."
+      }
+    ]
+  },
+  "f81e4da5": {
+    "productId": "f81e4da5-d403-4c28-842b-191330aa2a65",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "fdff2b6a": {
+    "productId": "fdff2b6a-bddc-4928-b359-fffbe1aa9505",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "803deffe": {
+    "productId": "803deffe-5fe4-49da-a5c2-72fdb1764db1",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "3e38d6f7": {
+    "productId": "3e38d6f7-49f9-4cf5-b617-ff8edb93e35f",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "12f9218d": {
+    "productId": "12f9218d-a950-4d5c-9dea-b503d09bef9a",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1sebtpn",
+        "betyg": 5,
+        "datum": "2026-07-16",
+        "kopt": "4 st",
+        "foton": 0,
+        "text": "Vlotte levering en aantrekkelijke prijs voor een zeer degelijk en fraai uitgevoerd produkt. Zondermeer aan te bevelen."
+      },
+      {
+        "id": "gen-b8l51z",
+        "betyg": 4,
+        "datum": "2026-08-27",
+        "kopt": "10 st",
+        "foton": 0,
+        "text": "They look great,quality seems good. Happy with purchase so far."
+      },
+      {
+        "id": "gen-10em1xp",
+        "betyg": 4,
+        "datum": "2025-04-21",
+        "kopt": "4 st",
+        "foton": 0,
+        "text": "Las abrazaderas son muy buenas, calidad, resistencia, fuertes, no doy 5 estrellas porque seria estupendo unos tapones para ocultar los tornillos de apriete, sobre todo si están en el exterior."
+      }
+    ]
+  }
+}
