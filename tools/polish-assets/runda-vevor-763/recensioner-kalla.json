@@ -1,0 +1,121 @@
+{
+  "84ad0da9": {
+    "productId": "84ad0da9-f983-48cd-a2bf-5bf197efdc48",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "ae64056a": {
+    "productId": "ae64056a-ce98-4393-bd34-3ef99343f050",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1xu4o1z",
+        "betyg": 5,
+        "datum": "2026-10-18",
+        "foton": 0,
+        "text": "Chariot pratique avec les rampes amovible, bien robuste"
+      },
+      {
+        "id": "gen-e26hgy",
+        "betyg": 5,
+        "datum": "2026-09-09",
+        "foton": 0,
+        "text": "Tal cual descripcion muy robusto con posibilidad de varias configuraciones,... Por decir algo malo,la base podria llevar algo acolchado, si es para cargar algo delicado, la vase metalica llega a lastimar... En mi caso tableros."
+      },
+      {
+        "id": "gen-1umwhxh",
+        "betyg": 4,
+        "datum": "2026-08-13",
+        "foton": 0,
+        "text": "Trolley is great. Just the wheels are rubbish and the multi turning on all wheels is probably good for some but used outside it’s terrible."
+      }
+    ]
+  },
+  "776c327e": {
+    "productId": "776c327e-899d-48ad-958c-b555e609f080",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 5,
+    "attBesluta": []
+  },
+  "e03bab7f": {
+    "productId": "e03bab7f-b826-4354-a948-70687c80706c",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "8301f143": {
+    "productId": "8301f143-fb83-4498-8656-f9cfe384e0f3",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-ehf0hw",
+        "betyg": 5,
+        "datum": "2026-01-30",
+        "kopt": "10 nivåer",
+        "foton": 0,
+        "text": "un peu cher à l'achat pour du plastique, mais cette tour de rangement est bien pratique pour le scrapbooking et avec ses roulettes, elle est facile à déplacer"
+      },
+      {
+        "id": "gen-i4zznz",
+        "betyg": 5,
+        "datum": "2025-11-16",
+        "kopt": "6 nivåer",
+        "foton": 0,
+        "text": "I needed this because I already had the cases. It arrived in good condition. I just had to take it out of the box and insert my cases and it was ready to go. This is a great addition to my craft room helping to organize all my memorabilia."
+      }
+    ]
+  },
+  "919dcea7": {
+    "productId": "919dcea7-1b04-4a00-9cdc-f44bf0edecd0",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "d4287b4e": {
+    "productId": "d4287b4e-e007-4247-b55f-b06239a82d1c",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-vi2iqz",
+        "betyg": 4,
+        "datum": "2024-10-24",
+        "foton": 0,
+        "text": "Very good machine and heat press.. screens had and issue one the 6 was damaged. perhaps the mask tape that comes with the screens in the package hit the mesh.. and broke it.."
+      }
+    ]
+  },
+  "f0749fb9": {
+    "productId": "f0749fb9-58f7-4c0d-8321-12ad49a36430",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
