@@ -1,0 +1,26 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+52db9f60 19 19 l i källan
+2fc81f30 23 220+12 mm i källan, 9,2 tum på bilden
+2fc81f30 30 30 T i källan
+78f6e76a 4 four needle bearings i källan
+78f6e76a 544 544 kg i källan
+78f6e76a 170 170 000 PSI i källan
+a3f1a5d7 30 29,9 kg i namnet
+a3f1a5d7 70 över 70 % i källan
+e1fa3a4d 2 219 x 200 cm i namnet
+e1fa3a4d 1,75 1,75 tum nätöppningar i källan
+e1fa3a4d 420 420D i källan
+e1fa3a4d 4 4 markstag i namnet
+e84afa71 44 φ44 cm i källan
+e84afa71 48 450x480 mm i källan
+e84afa71 10 upp till 10 kg
+e84afa71 15 15 minuter i källan
+e7d8a547 1800 1800 kg i källan
+e7d8a547 3 3 högaffelanslutningar
+e7d8a547 50,8 50,8 mm i källan
+cfc1163b 3 3-delars set
+cfc1163b 2017 2017 i källan
+cfc1163b 2022 2022 i källan
+cfc1163b 2,35 2,35 mm i källan
+cfc1163b 4,76 4,76 kg i källan
