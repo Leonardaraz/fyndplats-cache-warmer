@@ -13,7 +13,7 @@ export function bloggKort(poster: readonly Post[]): BloggKortData[] {
   return poster.map((p) => {
     const amne = amneFor(p.slug);
     return {
-      slug: p.slug,
+      url: `/blogg/${p.slug}`,
       titel: bind(p.title),
       ingress: bind(kortIngress(p.excerpt, 170)),
       datum: fmtDate(p.date),

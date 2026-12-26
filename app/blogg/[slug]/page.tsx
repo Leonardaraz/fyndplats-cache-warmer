@@ -241,7 +241,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
               <PrefetchLink href="/blogg" className="blogg-tillbaka">Alla inlägg</PrefetchLink>
             </div>
             <div className="bi-fler-rad">
-              {fler.map((k) => <BloggKort key={k.slug} kort={k} rubrik="h3" ingress={false} sizes="(max-width:980px) min(78vw, 320px), 266px" />)}
+              {fler.map((k) => <BloggKort key={k.url} kort={k} rubrik="h3" ingress={false} sizes="(max-width:980px) min(78vw, 320px), 266px" />)}
             </div>
           </div>
         </section>

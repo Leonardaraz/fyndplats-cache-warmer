@@ -113,7 +113,7 @@ export function hittaAmne(ankare: string, finns: readonly { id: string }[]): str
 export function bind(text: string): string {
   return (text || "")
     .replace(/ ([–—]) /g, "\u00a0$1 ")
-    .replace(/(\d) (januari|februari|mars|april|maj|juni|juli|augusti|september|oktober|november|december|kr|cm|kg|W|V)\b/g, "$1\u00a0$2");
+    .replace(/(\d) (januari?|februari?|mars|marts|april|maj|juni|juli|augusti?|september|oktober|november|december|kr|cm|kg|W|V)\b/g, "$1\u00a0$2");
 }
 
 /** Över så många minuter säger siffran mest "orka": de guiderna bläddrar man i. */
@@ -159,9 +159,9 @@ function efter<T extends { slug: string }>(lista: readonly T[], slug: string): T
  * länkar in. Med de fyra nyaste i stället hade de flesta inläggen bara haft
  * länken från /blogg (Semrush 2026-11-11, lib/seo/grannlankar.ts).
  */
-export function lasVidare<T extends { slug: string }>(poster: readonly T[], slug: string, antal = 4): T[] {
-  const id = amneFor(slug).id;
-  const sammaAmne = efter(poster.filter((p) => amneFor(p.slug).id === id), slug).slice(0, 2);
+export function lasVidare<T extends { slug: string }>(poster: readonly T[], slug: string, antal = 4, amne: (slug: string) => string = (s) => amneFor(s).id): T[] {
+  const id = amne(slug);
+  const sammaAmne = efter(poster.filter((p) => amne(p.slug) === id), slug).slice(0, 2);
   const resten = efter(poster, slug).filter((p) => !sammaAmne.includes(p));
   return [...sammaAmne, ...resten].slice(0, antal);
 }

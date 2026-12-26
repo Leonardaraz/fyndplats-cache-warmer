@@ -18,7 +18,11 @@ const FORST = 12;
 const SIZES_STOR = "(max-width:600px) calc(100vw - 32px), (max-width:980px) calc(100vw - 52px), 636px";
 const SIZES_KORT = "(max-width:600px) calc(100vw - 32px), (max-width:980px) calc(50vw - 36px), 358px";
 
-export function BloggLista({ kort, amnen }: { kort: BloggKortData[]; amnen: AmneMedAntal[] }) {
+/** Orden på knapparna. Ett annat lands butik skickar sina egna (lib/dk/blog.ts). */
+const ORD = { alla: "Alla", valj: "Välj ämne", visa: "Visa alla {n} inlägg", las: "Läs inlägget" };
+
+export function BloggLista({ kort, amnen, ord = ORD }: { kort: BloggKortData[]; amnen: AmneMedAntal[]; ord?: typeof ORD }) {
+  const allaAnkare = ord.alla.toLowerCase();
   const [amne, setAmne] = useState("");
   const [alla, setAlla] = useState(false);
   const rad = useRef<HTMLUListElement>(null);
@@ -27,8 +31,8 @@ export function BloggLista({ kort, amnen }: { kort: BloggKortData[]; amnen: Amne
   // servern vet inte vad som står efter #, och båda ska rita samma sida först.
   const las = useCallback(() => {
     setAmne(hittaAmne(window.location.hash, amnen));
-    if (window.location.hash === "#alla") setAlla(true);
-  }, [amnen]);
+    if (window.location.hash === `#${allaAnkare}`) setAlla(true);
+  }, [amnen, allaAnkare]);
   useEffect(() => {
     const forsta = requestAnimationFrame(las);
     window.addEventListener("hashchange", las);
@@ -43,8 +47,8 @@ export function BloggLista({ kort, amnen }: { kort: BloggKortData[]; amnen: Amne
   }, [amne]);
 
   const skriv = (ankare: string) => window.history.replaceState(window.history.state, "", ankare ? `#${ankare}` : window.location.pathname);
-  const valj = (id: string) => { setAmne(id); skriv(id || (alla ? "alla" : "")); };
-  const visaAlla = () => { setAlla(true); skriv("alla"); };
+  const valj = (id: string) => { setAmne(id); skriv(id || (alla ? allaAnkare : "")); };
+  const visaAlla = () => { setAlla(true); skriv(allaAnkare); };
 
   // "Alla": det senaste stort och resten under. Ett ämne: bara kort, och alla.
   const [senast, ...resten] = kort;
@@ -52,18 +56,18 @@ export function BloggLista({ kort, amnen }: { kort: BloggKortData[]; amnen: Amne
   const synliga = amne || alla ? visar.length : FORST;
   return (
     <>
-      <ul className="bl-amnen" aria-label="Välj ämne" ref={rad}>
-        <li><button type="button" className="bl-amne" aria-pressed={!amne} onClick={() => valj("")}>Alla <span>{kort.length}</span></button></li>
+      <ul className="bl-amnen" aria-label={ord.valj} ref={rad}>
+        <li><button type="button" className="bl-amne" aria-pressed={!amne} onClick={() => valj("")}>{ord.alla} <span>{kort.length}</span></button></li>
         {amnen.map((a) => (
           <li key={a.id}><button type="button" className="bl-amne" aria-pressed={amne === a.id} onClick={() => valj(a.id)}>{a.namn} <span>{a.antal}</span></button></li>
         ))}
       </ul>
-      {!amne && senast && <BloggKort kort={senast} stor prio sizes={SIZES_STOR} />}
+      {!amne && senast && <BloggKort kort={senast} stor prio sizes={SIZES_STOR} las={ord.las} />}
       <div className="bl-kort">
-        {visar.map((k, i) => <BloggKort key={k.slug} kort={k} sizes={SIZES_KORT} dold={i >= synliga} />)}
+        {visar.map((k, i) => <BloggKort key={k.url} kort={k} sizes={SIZES_KORT} dold={i >= synliga} />)}
       </div>
       {visar.length > synliga && (
-        <p className="bl-fler"><button type="button" onClick={visaAlla}>Visa alla {kort.length} inlägg</button></p>
+        <p className="bl-fler"><button type="button" onClick={visaAlla}>{ord.visa.replace("{n}", String(kort.length))}</button></p>
       )}
     </>
   );

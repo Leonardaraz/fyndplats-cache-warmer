@@ -2,6 +2,8 @@
 // overskrift, "- " og "1. " for lister, "| a | b |" for tabeller, "? " for et spørgsmål,
 // [tekst](/side) for et link og {{adresse, adresse}} for varer. Ren modul.
 
+import { bind, lasVidare } from "../blogg-amnen.ts";
+import { bildAdress } from "./billede.ts";
 import { tillBild } from "./rader.ts";
 import type { Bild } from "./katalog.ts";
 
@@ -72,3 +74,86 @@ export function indeni(t: string): Bid[] {
   if (sidst < t.length) ud.push(t.slice(sidst));
   return ud;
 }
+
+// ── Listen og kortene ────────────────────────────────────────────────
+
+export const EMNER = [
+  { id: "boligen", navn: "Boligen" },
+  { id: "haven", navn: "Haven" },
+  { id: "spil", navn: "Spil og sport" },
+  { id: "garage", navn: "Garage og værktøj" },
+  { id: "camping", navn: "Camping" },
+  { id: "dyr", navn: "Dyr" },
+] as const;
+type Emne = (typeof EMNER)[number]["id"];
+
+/** Guidens emne, og hvor højt motivet står i det kvadratiske foto: 0 er øverst og 1 nederst. */
+export const GUIDER: Record<string, [Emne, number]> = {
+  "badevaerelse-opbevaring": ["boligen", 0.6],
+  "bedste-sovesofa": ["boligen", 0.6],
+  "hjemmekontor-indretning": ["boligen", 0.25],
+  "hvor-hoejt-skal-tv-haenge": ["boligen", 0.1],
+  "indretning-af-entre": ["boligen", 0.75],
+  "indretning-af-lille-sovevaerelse": ["boligen", 0.35],
+  "kunstigt-juletrae": ["boligen", 0.25],
+  "sofabord-hoejde": ["boligen", 0.6],
+  "spisebord-til-8-personer": ["boligen", 0.5],
+  "aeblemost-hjemmelavet": ["haven", 0.1],
+  "altan-indretning": ["haven", 0.85],
+  "byggetilladelse-til-skur-drivhus-og-carport": ["haven", 0.55],
+  "drivhus-fundament": ["haven", 0.45],
+  "goedning-af-graesplaene": ["haven", 0.95],
+  "hegn-i-skel": ["haven", 0.35],
+  "hoejbed-jord": ["haven", 0.36],
+  "pavillon-til-terrassen": ["haven", 0.5],
+  "rensning-af-fliser": ["haven", 0.8],
+  "basketkurv-hoejde": ["spil", 0.35],
+  "billard-regler": ["spil", 0.4],
+  "bordtennisbord-maal": ["spil", 0.33],
+  "cornhole-regler": ["spil", 0.35],
+  "dartskive-hoejde-og-afstand": ["spil", 0.35],
+  "oevelser-med-haandvaegte": ["spil", 0.25],
+  "garage-indretning": ["garage", 0.55],
+  "hjulbolte-moment": ["garage", 0.85],
+  "trailer-regler": ["garage", 0.5],
+  "vaerktoejskasse-indhold": ["garage", 0.3],
+  "pakkeliste-camping": ["camping", 0.55],
+  "vinteropbevaring-af-campingvogn": ["camping", 0.7],
+  "hoens-i-haven": ["dyr", 0.6],
+  "kradsetrae-til-store-katte": ["dyr", 0.4],
+};
+
+export const emneFor = (slug: string): { id: string; navn: string } => EMNER.find((e) => e.id === GUIDER[slug]?.[0]) ?? { id: "", navn: "Guide" };
+
+/** Knapperne over listen: de emner der har guider, i EMNERs rækkefølge. */
+export const emnerMedAntal = (alle: readonly Pick<Indlaeg, "slug">[]) =>
+  EMNER.map((e) => ({ ...e, namn: e.navn, antal: alle.filter((p) => emneFor(p.slug).id === e.id).length })).filter((e) => e.antal > 0);
+
+/** Fotoet skåret i kortets form 40:21, så motivet er med. */
+export function omslag({ slug, billede }: Pick<Indlaeg, "slug" | "billede">): string {
+  if (!billede) return "";
+  const { b, h } = billede;
+  const [B, H] = b * 21 > h * 40 ? [Math.round((h * 40) / 21), h] : [b, Math.round((b * 21) / 40)];
+  const y = Math.round((h - H) * (GUIDER[slug]?.[1] ?? 0.5));
+  return `${bildAdress(billede)}/v1/crop/x_${Math.round((b - B) / 2)},y_${y},w_${B},h_${H}/fill/w_1200,h_630,al_c,q_85/file.jpg`;
+}
+
+export const danskDato = (iso: string): string => new Date(`${iso}T12:00:00Z`).toLocaleDateString("da-DK", { day: "numeric", month: "long", year: "numeric" });
+
+export function blogkort(p: Indlaeg) {
+  const emne = emneFor(p.slug);
+  const kort = p.beskrivelse.length > 170 ? `${p.beskrivelse.slice(0, 170).replace(/\s+\S*$/, "")}…` : p.beskrivelse;
+  return { url: `/blog/${p.slug}`, titel: bind(p.overskrift), ingress: bind(kort), datum: danskDato(p.dato), iso: p.dato, amne: emne.id, amneNamn: emne.navn, cover: omslag(p) };
+}
+
+export const LISTEORD = { alla: "Alle", valj: "Vælg emne", visa: "Vis alle {n} guider", las: "Læs guiden" };
+
+/** Den kategori, teksten henviser mest til, eller tom tekst. */
+export function hovedkategori(t: string): string {
+  const antal = new Map<string, number>();
+  for (const m of t.matchAll(/\]\(\/kategori\/([a-z0-9-]+)\)/g)) antal.set(m[1], (antal.get(m[1]) ?? 0) + 1);
+  return [...antal].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "";
+}
+
+/** To i samme emne og de to næste, i en ring, så hver guide får links ind. */
+export const laesMere = (alle: readonly Indlaeg[], slug: string): Indlaeg[] => lasVidare(alle, slug, 4, (s) => emneFor(s).id);

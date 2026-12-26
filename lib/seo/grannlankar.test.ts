@@ -141,8 +141,9 @@ describe("sidorna använder ringen", () => {
   it("blogginlägget länkar till fyra andra ur en ring (lasVidare, lib/blogg-amnen.ts)", () => {
     const k = las("app", "blogg", "[slug]", "page.tsx");
     assert.match(k, /const fler = bloggKort\(lasVidare\(await getPosts\(\), p\.slug\)\);/);
-    assert.match(k, /\{fler\.map\(\(k\) => <BloggKort key=\{k\.slug\} kort=\{k\}/);
-    assert.match(las("components", "blogg-kort.tsx"), /href=\{`\/blogg\/\$\{kort\.slug\}`\}/);
+    assert.match(k, /\{fler\.map\(\(k\) => <BloggKort key=\{k\.url\} kort=\{k\}/);
+    assert.match(las("components", "blogg-kort.tsx"), /href=\{kort\.url\}/);
+    assert.match(las("lib", "blogg-kort.ts"), /url: `\/blogg\/\$\{p\.slug\}`,/);
   });
 });
 

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { blokke, indeni, sporgsmaal, tillIndlaeg } from "./blog.ts";
+import { blogkort, blokke, EMNER, emneFor, emnerMedAntal, GUIDER, hovedkategori, indeni, laesMere, omslag, sporgsmaal, tillIndlaeg } from "./blog.ts";
 
 test("teksten bliver til blokke: overskrifter, afsnit, lister, tabeller og varer", () => {
   assert.deepEqual(blokke("Første afsnit\nfortsætter.\n\n## En overskrift\n\n- a\n- b\n\n1. et\n2. to\n\n| Mål | Pris |\n| 80 cm | 100 kr. |\n\n{{bord-80-cm, stol-sort}}"), [
@@ -29,4 +29,51 @@ test("en række uden titel, tekst eller dato er intet indlæg", () => {
   assert.equal(tillIndlaeg(r)!.slug, "drivhus-guide");
   for (const over of [{ _id: "Forkert adresse" }, { titel: "" }, { dato: "i går" }]) assert.equal(tillIndlaeg({ ...r, ...over }), null);
   assert.equal(tillIndlaeg({ ...r, tekst: undefined })!.tekst, "");
+});
+
+const guide = (slug: string, over: Record<string, unknown> = {}) => tillIndlaeg({ _id: slug, titel: slug, beskrivelse: "Kort om guiden.", dato: "2027-01-10", tekst: "Intro.", billede: { id: "a.jpg", b: 2000, h: 2000 }, ...over })!;
+
+test("hvert emne har et navn og mindst to guider, og en ny guide uden emne hedder bare Guide", () => {
+  assert.equal(new Set(EMNER.map((e) => e.id)).size, EMNER.length);
+  const alle = Object.keys(GUIDER).map((s) => guide(s));
+  for (const e of emnerMedAntal(alle)) assert.ok(e.antal >= 2, e.navn);
+  assert.equal(emnerMedAntal(alle).reduce((n, e) => n + e.antal, 0), alle.length);
+  assert.deepEqual(emneFor("en-helt-ny-guide"), { id: "", navn: "Guide" });
+  assert.equal(emneFor("hegn-i-skel").navn, "Haven");
+});
+
+test("omslaget skæres i formen 40:21 ud fra, hvor motivet står", () => {
+  assert.equal(omslag(guide("hvor-hoejt-skal-tv-haenge")), "https://static.wixstatic.com/media/a.jpg/v1/crop/x_0,y_95,w_2000,h_1050/fill/w_1200,h_630,al_c,q_85/file.jpg");
+  assert.equal(omslag(guide("en-helt-ny-guide")), "https://static.wixstatic.com/media/a.jpg/v1/crop/x_0,y_475,w_2000,h_1050/fill/w_1200,h_630,al_c,q_85/file.jpg");
+  // Et bredt foto bliver skåret i siderne i stedet.
+  assert.match(omslag(guide("en-helt-ny-guide", { billede: { id: "b.jpg", b: 3000, h: 1050 } })), /x_500,y_0,w_2000,h_1050\//);
+  assert.equal(omslag(guide("uden", { billede: null })), "");
+});
+
+test("kortet har adressen, emnet, en dansk dato og en kort indledning", () => {
+  const k = blogkort(guide("hegn-i-skel", { overskrift: "Hegn i skel – hvem betaler?", beskrivelse: "x".repeat(20) + " " + "ord ".repeat(60) }));
+  assert.equal(k.url, "/blog/hegn-i-skel");
+  assert.equal(k.amneNamn, "Haven");
+  assert.equal(k.datum, "10. januar 2027");
+  assert.equal(k.titel, "Hegn i skel\u00a0– hvem betaler?");
+  assert.ok(k.ingress.length <= 172 && !k.ingress.endsWith(" "));
+});
+
+test("vejen til varerne er den kategori, teksten henviser mest til", () => {
+  assert.equal(hovedkategori("[a](/kategori/hegn) og [b](/kategori/drivhuse), [c](/kategori/hegn)"), "hegn");
+  assert.equal(hovedkategori("Ingen links."), "");
+});
+
+test("fire guider mere: to i samme emne og de to næste, og alle får links ind", () => {
+  const alle = Object.keys(GUIDER).map((s) => guide(s));
+  const ind = new Map<string, number>();
+  for (const p of alle) {
+    const mere = laesMere(alle, p.slug);
+    assert.equal(mere.length, 4);
+    assert.ok(!mere.some((m) => m.slug === p.slug));
+    assert.equal(new Set(mere.map((m) => m.slug)).size, 4);
+    assert.ok(mere.filter((m) => emneFor(m.slug).id === emneFor(p.slug).id).length >= 1, p.slug);
+    for (const m of mere) ind.set(m.slug, (ind.get(m.slug) ?? 0) + 1);
+  }
+  for (const p of alle) assert.ok((ind.get(p.slug) ?? 0) >= 2, p.slug);
 });
