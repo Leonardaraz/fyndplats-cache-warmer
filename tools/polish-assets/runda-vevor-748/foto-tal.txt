@@ -1,0 +1,8 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+1bec9e00 200 typskylten på baksidan
+1bec9e00 240 typskylten på baksidan
+1bec9e00 50 typskylten på baksidan
+c19acf7f 200 typskylten på baksidan
+c19acf7f 240 typskylten på baksidan
+c19acf7f 50 typskylten på baksidan
