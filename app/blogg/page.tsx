@@ -69,7 +69,7 @@ export default async function Blogg() {
           <div className="sechead">
             <div className="eyebrow">Blogg</div>
             <h1>Tips, guider &amp; nyheter</h1>
-            <p>Köpguider, idéer och svar på det kunderna frågar oss om.</p>
+            <p>Köpguider, idéer och svar på kundernas frågor.</p>
           </div>
         </div>
       </section>

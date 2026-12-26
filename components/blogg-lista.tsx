@@ -8,7 +8,7 @@
 // Valet står i adressen som ett ankare (/blogg#husdjur, /blogg#alla), så att
 // bakåt från ett inlägg landar i samma urval. Varför ett ankare och inte en
 // parameter står i lib/blogg-amnen.ts.
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { BloggKort, type BloggKortData } from "./blogg-kort";
 import { hittaAmne, type AmneMedAntal } from "../lib/blogg-amnen";
 
@@ -21,6 +21,7 @@ const SIZES_KORT = "(max-width:600px) calc(100vw - 32px), (max-width:980px) calc
 export function BloggLista({ kort, amnen }: { kort: BloggKortData[]; amnen: AmneMedAntal[] }) {
   const [amne, setAmne] = useState("");
   const [alla, setAlla] = useState(false);
+  const rad = useRef<HTMLUListElement>(null);
 
   // Adressens ämne, vid laddning och när någon trycker bakåt. I en effekt:
   // servern vet inte vad som står efter #, och båda ska rita samma sida först.
@@ -34,6 +35,13 @@ export function BloggLista({ kort, amnen }: { kort: BloggKortData[]; amnen: Amne
     return () => { cancelAnimationFrame(forsta); window.removeEventListener("hashchange", las); };
   }, [las]);
 
+  // På telefonen är knapparna en rad i sidled: den valda ska synas, också när
+  // ämnet kom ur adressen. Bara raden rullas, aldrig sidan.
+  useEffect(() => {
+    const vald = rad.current?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (vald && rad.current) rad.current.scrollLeft = vald.offsetLeft - rad.current.offsetLeft - (rad.current.clientWidth - vald.offsetWidth) / 2;
+  }, [amne]);
+
   const skriv = (ankare: string) => window.history.replaceState(window.history.state, "", ankare ? `#${ankare}` : window.location.pathname);
   const valj = (id: string) => { setAmne(id); skriv(id || (alla ? "alla" : "")); };
   const visaAlla = () => { setAlla(true); skriv("alla"); };
@@ -44,7 +52,7 @@ export function BloggLista({ kort, amnen }: { kort: BloggKortData[]; amnen: Amne
   const synliga = amne || alla ? visar.length : FORST;
   return (
     <>
-      <ul className="bl-amnen" aria-label="Välj ämne">
+      <ul className="bl-amnen" aria-label="Välj ämne" ref={rad}>
         <li><button type="button" className="bl-amne" aria-pressed={!amne} onClick={() => valj("")}>Alla <span>{kort.length}</span></button></li>
         {amnen.map((a) => (
           <li key={a.id}><button type="button" className="bl-amne" aria-pressed={amne === a.id} onClick={() => valj(a.id)}>{a.namn} <span>{a.antal}</span></button></li>
