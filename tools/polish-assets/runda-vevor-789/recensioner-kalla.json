@@ -1,0 +1,112 @@
+{
+  "111ebb27": {
+    "productId": "111ebb27-1ce3-4768-968e-509e8a21d301",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "28300c08": {
+    "productId": "28300c08-777f-4f78-9a13-928d2ac49cb5",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": []
+  },
+  "e52949ee": {
+    "productId": "e52949ee-9178-4fde-b76a-09f0528f6204",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "cf3b15ce": {
+    "productId": "cf3b15ce-d960-4e47-aecf-1a42afd105c6",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-eyzrgi",
+        "betyg": 5,
+        "datum": "2026-04-04",
+        "foton": 0,
+        "text": "vrlo kvalitetan proizvod,vrijedi svakog centa,montirao sam na gliser i otporan je na velike brzine preporučam svakome tko treba neka izabere ovaj tip biminija"
+      }
+    ]
+  },
+  "1846281c": {
+    "productId": "1846281c-23dc-48ba-b66d-2275cb2d54a6",
+    "synliga": 0,
+    "dolda": 7,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "928eb362": {
+    "productId": "928eb362-1e36-4244-8c5a-967327332029",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "5e1041eb": {
+    "productId": "5e1041eb-040a-4ba2-957f-31e2bd47e62a",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-579wy9",
+        "betyg": 5,
+        "datum": "2026-06-28",
+        "foton": 0,
+        "text": "Preis-leistungsverhältnis gute Maschine!"
+      }
+    ]
+  },
+  "e2c8f839": {
+    "productId": "e2c8f839-34f2-40f1-8b80-0dbeba740f57",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-184vgc6",
+        "betyg": 5,
+        "datum": "2026-10-07",
+        "foton": 0,
+        "text": "It’s very sturdy, you need space to setup and recommend two people. It hasn’t come loose or killed any of my annoying cats unfortunately, but there is time…"
+      },
+      {
+        "id": "gen-imbyeg",
+        "betyg": 5,
+        "datum": "2026-05-28",
+        "foton": 3,
+        "text": "I was skeptical about the sturdiness, what the shelves would actually look and feel like, and overall quality, but we are extremely impressed and happy with these shelves (we got two). The frame has multiple pieces to fasten together, but it's solid and sturdy. The levelling feet are also well made; we didn't even have to anchor the shelves to the wall. Haven't used the little hooks but they're good, too."
+      },
+      {
+        "id": "gen-17r4kbj",
+        "betyg": 4,
+        "datum": "2026-06-20",
+        "foton": 0,
+        "text": "léger mais qd mm solide j'ai rajouté des roulettes"
+      }
+    ]
+  }
+}
