@@ -1,0 +1,10 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+8b4469d5 70 27,5 tum omräknat
+8b4469d5 85 33,5 tum omräknat
+43f1b0f7 15 590 tum omräknat
+43f1b0f7 10 3,9 tum omräknat
+43f1b0f7 4 fyra ramar
+43f1b0f7 2 vikt och tjocklek
+82bdc486 6 sex bord
+82bdc486 50 last per bord
