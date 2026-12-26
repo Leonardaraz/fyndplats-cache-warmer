@@ -1,0 +1,128 @@
+{
+  "6897d4f4": {
+    "productId": "6897d4f4-1cd8-41f5-861b-91fb9b4e68d3",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "69ac2b2d": {
+    "productId": "69ac2b2d-1eb2-477a-aca5-4be53d65ce91",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": [
+      {
+        "id": "gen-1axt8vd",
+        "betyg": 4,
+        "datum": "2026-09-07",
+        "foton": 0,
+        "text": "Great little dolly. Wheels could be wider and more heftier."
+      }
+    ]
+  },
+  "64dce032": {
+    "productId": "64dce032-1070-4a0e-8789-945a04fc2eb5",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 6,
+    "attBesluta": []
+  },
+  "66ae21da": {
+    "productId": "66ae21da-baaf-4792-bf32-5eb036b813da",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-orx07i",
+        "betyg": 5,
+        "datum": "2026-07-03",
+        "foton": 0,
+        "text": "Super fonctionne parfaitement bien et très solide en métal"
+      },
+      {
+        "id": "gen-1fbu666",
+        "betyg": 4,
+        "datum": "2026-09-12",
+        "foton": 0,
+        "text": "The wife was tired of hand rolling pasta. She loves this device and I love her homemade lasagna!"
+      }
+    ]
+  },
+  "516521a2": {
+    "productId": "516521a2-a41c-4338-a283-c51cf0c11b24",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": [
+      {
+        "id": "gen-18xnyql",
+        "betyg": 5,
+        "datum": "2026-10-18",
+        "foton": 0,
+        "text": "I purchased this for cabinet work I needed to do for my house. Working with sheet goods is always a challenge. This setup easily and is VERY stable! I am VERY happy with this purchase. I even created fittings (3D printed) for the corners, center and edge legs so I can use inexpensive 2x4 lumber instead of the traditional 2\" 4x8 foam sheet. Not only does that make it easier to store but it also allows me to use this massive \"table\" as a work bench for assembling the cabinets when I'm not cutting plywood sheets."
+      }
+    ]
+  },
+  "622c9eb1": {
+    "productId": "622c9eb1-6f9b-4972-ba15-c9e57c27a4dc",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-5ey3ip",
+        "betyg": 5,
+        "datum": "2025-12-27",
+        "foton": 0,
+        "text": "Verrassend goede tent voor de prijs. Mooie materialen, stevig en robuust. Komt met alles er op en er aan. Zou het zeker aanraden!"
+      }
+    ]
+  },
+  "4cb82726": {
+    "productId": "4cb82726-e69c-40a5-8e0a-2df039b42b0c",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "5938289f": {
+    "productId": "5938289f-43f2-4181-9269-3ef8ceef5638",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1knfqqv",
+        "betyg": 5,
+        "datum": "2026-10-01",
+        "foton": 0,
+        "text": "Un prodis excelent, usor de montat. Calitate foarte buna si foarte usor!"
+      },
+      {
+        "id": "gen-1nf48ju",
+        "betyg": 5,
+        "datum": "2026-07-28",
+        "foton": 0,
+        "text": "Muy buen material y la medida perfecta para mi coche!"
+      }
+    ]
+  }
+}
