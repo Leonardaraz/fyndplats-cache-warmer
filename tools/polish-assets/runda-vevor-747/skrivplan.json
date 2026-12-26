@@ -39,8 +39,7 @@
     "Verktyg & Maskiner",
     "Arbetskläder & skydd"
    ],
-   "sku": "FP-varmejacka-dam-batteri",
-   "variantId": "0a893066-72e7-47fa-93fb-940c095a7d8d",
+   "varianter": 2,
    "textHash": "3ba765f843118436",
    "textTecken": 2113
   },
