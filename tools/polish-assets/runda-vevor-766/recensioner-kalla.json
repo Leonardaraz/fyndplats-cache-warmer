@@ -1,0 +1,104 @@
+{
+  "9e1974aa": {
+    "productId": "9e1974aa-6b06-474f-b875-a4d373c52cd3",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "91039e57": {
+    "productId": "91039e57-0787-4e66-b001-769db3ebb1ab",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 1,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "a04dc1a4": {
+    "productId": "a04dc1a4-1f98-4195-864e-43080a0fdb64",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "da80e7c8": {
+    "productId": "da80e7c8-0dd5-454f-bc75-73791c2812d5",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "d36a5b0e": {
+    "productId": "d36a5b0e-466d-48de-be36-e79e0206ef91",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1cejqb5",
+        "betyg": 5,
+        "datum": "2026-10-23",
+        "foton": 0,
+        "text": "The mat was delivered in good time, the measurements were correct and its functioning well in the kitchen"
+      },
+      {
+        "id": "gen-wuwq47",
+        "betyg": 5,
+        "datum": "2026-09-30",
+        "foton": 0,
+        "text": "This is a very sturdy product. I use it outside my back door on my deck, and it is holding a great."
+      },
+      {
+        "id": "gen-1rgbdm9",
+        "betyg": 5,
+        "datum": "2026-04-12",
+        "foton": 0,
+        "text": "High quality, awesome price, not too heavy. Perfect. Thank you."
+      }
+    ]
+  },
+  "a12b7254": {
+    "productId": "a12b7254-a708-443d-b3b3-7e99a75af3b5",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-1786gp1",
+        "betyg": 5,
+        "datum": "2026-10-26",
+        "foton": 0,
+        "text": "Habe die Basis für meine Hobelmaschine gekauft. Funktioniert perfekt. Preis- Leistung top Jederzeit wieder."
+      }
+    ]
+  },
+  "7bde3688": {
+    "productId": "7bde3688-e23d-47ad-8901-573dce4c2ad4",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "7cbb0653": {
+    "productId": "7cbb0653-309e-4919-a8c0-6d09f14bb3d5",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  }
+}
