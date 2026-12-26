@@ -1028,49 +1028,6 @@
    "variantId": "c672e704-f58f-4237-91ff-1e0b883dabe6",
    "textHash": "2953d264b79f2b97",
    "textTecken": 1798
-  },
-  {
-   "kort": "c56d9294",
-   "pid": "c56d9294-7c2e-4566-a007-cf382258d248",
-   "namn": "Mobil dieseltank 220 liter med 12 V pump och tankpistol",
-   "slug": "mobil-dieseltank-220l-12v",
-   "html": "<p>Tanka traktorn, lastaren eller båten där den står med en tank som får plats på flaket.</p>\n\n<h2>Pump på 12 V</h2>\n<p>Pumpen på 140 W drivs från ett 12 V batteri och ger 10,6 gallon, cirka 40 liter, per minut.</p>\n\n<h2>Ren diesel i tanken</h2>\n<p>Det uppgraderade filtret fångar smuts, och mätaren visar hur mycket du har pumpat.</p>\n\n<h2>Pistol med autostopp</h2>\n<p>Tankpistolen har tre låslägen och stänger av sig själv, och en roterande led hindrar slangen från att sno sig.</p>\n\n<h2>Tålig behållare</h2>\n<p>Tanken i LLDPE-plast står emot väder, har gaffelfickor och lyftspår och ett kombinerat lock med luftventil.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Tank på 220 liter för diesel</p></li>\n<li><p>12 V pump, 140 W</p></li>\n<li><p>Cirka 40 liter per minut</p></li>\n<li><p>Bränslemätare och filter</p></li>\n<li><p>Självstängande tankpistol</p></li>\n<li><p>Gaffelfickor och lyftspår</p></li>\n<li><p>Nivåmarkering från tom till full</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Volym:</span> 220 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> LLDPE-plast, svart med grått lock</p></li>\n<li><p><span style=\"font-weight: 700\">Pump:</span> 12 V likström, 140 W, 2800 varv per minut</p></li>\n<li><p><span style=\"font-weight: 700\">Flöde:</span> cirka 40 liter per minut</p></li>\n<li><p><span style=\"font-weight: 700\">Slang och anslutning:</span> 3/4 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 800 x 630 x 640 mm</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka bort spill direkt, rengör filtret regelbundet och lossa batterikablarna efter tankningen.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilket bränsle får tanken användas till?</span></p>\n<p>Endast diesel.</p>\n<p><span style=\"font-weight: 700\">Vilken spänning har pumpen?</span></p>\n<p>12 V likström, till exempel från ett fordonsbatteri.</p>\n<p><span style=\"font-weight: 700\">Hur snabbt tankar den?</span></p>\n<p>Cirka 40 liter per minut.</p>\n<p><span style=\"font-weight: 700\">Hur flyttas den?</span></p>\n<p>Med gaffeltruck eller med lyftband i spåren.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Fyll endast diesel i tanken.</li>\n<li>Tanka utomhus eller i välventilerade utrymmen och håll öppen eld och gnistor borta.</li>\n<li>Säkra tanken väl på flaket före transport.</li>\n</ul>",
-   "seoTitel": "Mobil dieseltank 220 liter med 12 V pump | Fyndplats",
-   "seoBesk": "Ta med dieseln till maskinen. Tank på 220 liter i polyeten med 12 V pump på cirka 40 liter i minuten, filter, mätare och självstängande pistol.",
-   "media": [
-    {
-     "id": "b379ce_cee03d2d40044a1195ea9877070bffd2~mv2.jpg",
-     "altText": "Mobil dieseltank med grått lock och slang"
-    },
-    {
-     "id": "b379ce_2deed9772991459e83dbe120a178dc38~mv2.jpg",
-     "altText": "Dieseltank på flaket till en pickup vid en åker"
-    },
-    {
-     "id": "b379ce_b5bb5fe5b4034fc3a7559e3d2ed5fa33~mv2.jpg",
-     "altText": "Hand som håller tankpistolen vid öppen tank"
-    },
-    {
-     "id": "b379ce_e260013bce0e410e92321a839dee09ea~mv2.jpg",
-     "altText": "Öppen dieseltank med pump och pistol"
-    },
-    {
-     "id": "b379ce_99f8105fa8b74e6ea7d107409418dff5~mv2.jpg",
-     "altText": "Öppen dieseltank med utdragen slang"
-    },
-    {
-     "id": "b379ce_c4c81b994da746ec8e8f7b75a431802f~mv2.jpg",
-     "altText": "Dieseltank sedd framifrån med stängt lock"
-    }
-   ],
-   "kat": [
-    "Bil & Garage",
-    "Verkstadsutrustning"
-   ],
-   "sku": "FP-dieseltank-220l-12v",
-   "variantId": "0b891920-d3c8-4f88-a056-602ca6f75b52",
-   "textHash": "66f6dc74ff6ae6f6",
-   "textTecken": 2321
   }
  ]
 }
