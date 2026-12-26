@@ -1,0 +1,5 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+5fdadc20 3 snabbkoppling 3/8 i punkterna
+5fdadc20 8 8 delar av 3/8
+6d677028 1 40 till 1
