@@ -1,0 +1,329 @@
+{
+ "runda": "runda-vevor-785",
+ "produkter": [
+  {
+   "kort": "3698bdb1",
+   "pid": "3698bdb1-40e6-4d1e-91b4-d59d3dd8cff8",
+   "namn": "Bränslevagn med handpump 113 liter, bensin och diesel",
+   "slug": "branslevagn-med-handpump-rod",
+   "html": "<p>En röd bränsletank på hjul med handpump, så att du tankar gräsklipparen, fyrhjulingen eller båten där de står.</p>\n\n<h2>Pumpa åt båda håll</h2>\n<p>Handpumpen matar ut bränsle när du vevar åt ett håll och suger tillbaka när du vänder.</p>\n\n<h2>Tungt fylld men lätt att rulla</h2>\n<p>Två stora hjul på 25 cm och två mindre på 6,5 cm bär tanken över grus och gräs.</p>\n\n<h2>Slang på 2,4 meter</h2>\n<p>Den böjliga slangen med munstycke når fram till påfyllningen, och en hållare samlar upp den efteråt.</p>\n\n<h2>Ståltank med jordklämma</h2>\n<p>Kolstål ger en tålig tank, och klämman leder bort statisk elektricitet vid tankningen.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Rymmer 113 liter</p></li>\n<li><p>Handpump åt båda håll</p></li>\n<li><p>Slang på 2,4 meter</p></li>\n<li><p>Två hjul på 25 cm</p></li>\n<li><p>Jordklämma mot gnistor</p></li>\n<li><p>Påfyllningsmätare</p></li>\n<li><p>Tank av kolstål</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Volym:</span> 113 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Bränsle:</span> Bensin, diesel och fotogen</p></li>\n<li><p><span style=\"font-weight: 700\">Tankmått:</span> 96 x 53 x 53 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Slanglängd:</span> 2,4 m</p></li>\n<li><p><span style=\"font-weight: 700\">Stora hjul:</span> 25 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Kolstål</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Röd</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka upp spill direkt, förvara vagnen upprätt och titta över slang och pump före varje användning.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka bränslen går den till?</span></p>\n<p>Bensin, diesel och fotogen.</p>\n<p><span style=\"font-weight: 700\">Kan pumpen dra tillbaka bränsle?</span></p>\n<p>Ja, veva åt andra hållet så sugs bränslet tillbaka till tanken.</p>\n<p><span style=\"font-weight: 700\">Var lägger man slangen efteråt?</span></p>\n<p>På slanghållaren på vagnen.</p>\n<p><span style=\"font-weight: 700\">Går den att rulla ute på gården?</span></p>\n<p>Ja, de stora hjulen klarar ojämnt underlag.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Tanka utomhus och långt från öppen eld och gnistor.</li>\n<li>Sätt fast jordklämman innan du börjar pumpa.</li>\n<li>Förvara bränsle utom räckhåll för barn.</li>\n</ul>",
+   "seoTitel": "Bränslevagn med handpump 113 liter, röd | Fyndplats",
+   "seoBesk": "Bränsletank på hjul för bensin, diesel och fotogen. Tvåvägs handpump, slang på 2,4 meter, jordklämma och mätare. Tank av kolstål, 113 liter.",
+   "media": [
+    {
+     "id": "b379ce_64638a4c2eb84686ac2aa01daa1890db~mv2.jpg",
+     "altText": "Röd bränslevagn med handpump och slang"
+    },
+    {
+     "id": "b379ce_68c8805ffb5640d086a00d767292d793~mv2.jpg",
+     "altText": "Slang som tankar en bil från vagnen"
+    },
+    {
+     "id": "b379ce_5dce2ee87f6a42729b1768ef73a08a59~mv2.jpg",
+     "altText": "Bränslevagnen sedd framifrån"
+    },
+    {
+     "id": "b379ce_c22203d54bd249e79c58d621ee8adb93~mv2.jpg",
+     "altText": "Tanken med hjulen sedd från sidan"
+    },
+    {
+     "id": "b379ce_ca39fb04eced43dcb0466a76b3f16273~mv2.jpg",
+     "altText": "Vagnen med pump och handtag"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Verkstadsutrustning"
+   ],
+   "sku": "FP-branslevagn-113",
+   "variantId": "13cd16a7-e75c-411d-8f1c-0fae606ff639",
+   "textHash": "4d06b4b88ba1a498",
+   "textTecken": 2309
+  },
+  {
+   "kort": "3d318d4c",
+   "pid": "3d318d4c-b55f-49a1-bbd9-6216f3272a5f",
+   "namn": "Hydraulisk hjulvagn för bil med fotpedal, lyfter 650 kg",
+   "slug": "hydraulisk-hjulvagn-for-bil",
+   "html": "<p>En hydraulisk hjulvagn som lyfter ett hjul, så att du kan skjuta bilen på plats i ett trångt garage.</p>\n\n<h2>Lyft med foten</h2>\n<p>Pumpa pedalen så lyfter de två rullarna däcket från golvet, och en avlastningsventil sänker det mjukt igen.</p>\n\n<h2>Rullar åt alla håll</h2>\n<p>Fyra svängbara hjul på 10 cm gör att bilen går att flytta i sidled, och fotbromsen håller den kvar.</p>\n\n<h2>Plats för breda däck</h2>\n<p>Armarna arbetar mellan 415 och 726 mm och tar däck upp till 305 mm bredd.</p>\n\n<h2>Rullar av aluminium</h2>\n<p>Stålramen tål tryck och rullarna av aluminiumlegering är skonsamma mot däcket.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Lyfter upp till 650 kg</p></li>\n<li><p>Hydraulik med fotpedal</p></li>\n<li><p>Fyra svängbara hjul</p></li>\n<li><p>Fotbroms</p></li>\n<li><p>Däck upp till 305 mm</p></li>\n<li><p>Rullar av aluminium</p></li>\n<li><p>Ram av stål</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Lastkapacitet:</span> 650 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Däckbredd:</span> högst 305 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Arbetsbredd:</span> 415 till 726 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Djup:</span> 630 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Höjd:</span> 338 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Hjul:</span> 10 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 18,9 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka rent hydrauliken efter användning och förvara vagnen torrt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur många vagnar får jag?</span></p>\n<p>En vagn för ett hjul.</p>\n<p><span style=\"font-weight: 700\">Vilka fordon passar den?</span></p>\n<p>Personbilar, stadsjeepar, pickuper, fyrhjulingar och traktorer inom viktgränsen.</p>\n<p><span style=\"font-weight: 700\">Vilket underlag passar?</span></p>\n<p>Plant och hårt golv, till exempel betong i garaget.</p>\n<p><span style=\"font-weight: 700\">Hur sänks bilen?</span></p>\n<p>Öppna avlastningsventilen så går hydrauliken ner mjukt.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Håll belastningen inom 650 kg per vagn.</li>\n<li>Arbeta under bilen bara när den står på pallbockar.</li>\n</ul>",
+   "seoTitel": "Hydraulisk hjulvagn för bil, 650 kg | Fyndplats",
+   "seoBesk": "Hjulvagn med fotpump som lyfter ett hjul och rullar bilen i sidled. Tar däck upp till 305 mm, med broms och hjul på 10 cm.",
+   "media": [
+    {
+     "id": "b379ce_dc0f11836d704bd4867bcab6216e407b~mv2.jpg",
+     "altText": "Röd hjulvagn med blanka rullar sedd uppifrån"
+    },
+    {
+     "id": "b379ce_4ee77cbcfa6f4db19b8131bef310429a~mv2.jpg",
+     "altText": "Hjulvagnen snett framifrån med pedalen"
+    },
+    {
+     "id": "b379ce_0932d31457b14710bef7fdefe3d6e994~mv2.jpg",
+     "altText": "Vagnen sedd från sidan"
+    },
+    {
+     "id": "b379ce_514d01b7fa7342f1b23bddd2fb8a7148~mv2.jpg",
+     "altText": "Hjulvagnen med fotpedalen uppfälld"
+    },
+    {
+     "id": "b379ce_6a50f026e3d64030a4269f6c6a80b2dc~mv2.jpg",
+     "altText": "Vagnen med sprint och kedja"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Domkrafter & billyftar"
+   ],
+   "sku": "FP-hjulvagn-hydraul-650",
+   "variantId": "0bcb6918-70ba-4c02-ad75-c845b2e38492",
+   "textHash": "f7df9dcf7d7abb88",
+   "textTecken": 2185
+  },
+  {
+   "kort": "bdcff9d5",
+   "pid": "bdcff9d5-8907-41cf-a99d-fa69ea135a82",
+   "namn": "Hopfällbart campingbord 117 x 55 cm med nätkorg, svart",
+   "slug": "campingbord-hopfallbart-med-natkorg",
+   "html": "<p>Ett svart campingbord som rullas ihop till ett litet paket och fälls upp till en hel matplats vid tältet eller husvagnen.</p>\n\n<h2>Tre höjder</h2>\n<p>Benen ställs från låg picknickhöjd upp till vanlig matbordshöjd så att bordet passar dina campingstolar.</p>\n\n<h2>Förvaring under skivan</h2>\n<p>Nätkorgen under skivan håller kryddor, bestick och småsaker borta från matytan.</p>\n\n<h2>Stabila stålben</h2>\n<p>Förstärkta stålrör och kryssande stag bär upp till 50 kg.</p>\n\n<h2>Plats för sällskapet</h2>\n<p>Fyra till sex personer kan sitta runt bordet.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Skiva 117 x 55 cm</p></li>\n<li><p>Tre höjder</p></li>\n<li><p>Rullbar skiva</p></li>\n<li><p>Bär upp till 50 kg</p></li>\n<li><p>Förvaringskorg under skivan</p></li>\n<li><p>Ben av stålrör</p></li>\n<li><p>Svart</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 1170 x 550 x 630 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Höjdlägen:</span> 3</p></li>\n<li><p><span style=\"font-weight: 700\">Maxlast:</span> 50 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Ben:</span> Stålrör</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Svart</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av skivan efter måltiden och låt korgen torka innan du rullar ihop bordet.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur många ryms runt bordet?</span></p>\n<p>Fyra till sex personer.</p>\n<p><span style=\"font-weight: 700\">Går höjden att ändra?</span></p>\n<p>Ja, benen har tre lägen.</p>\n<p><span style=\"font-weight: 700\">Hur tar man med det?</span></p>\n<p>Rulla ihop skivan så får bordet plats i bagaget.</p>\n<p><span style=\"font-weight: 700\">Var passar det?</span></p>\n<p>Vid tältet, husvagnen, fisket eller på altanen.</p>",
+   "seoTitel": "Hopfällbart campingbord 117 x 55 cm | Fyndplats",
+   "seoBesk": "Svart campingbord med rullbar skiva, tre höjder och nätkorg under. Ben av stålrör som bär upp till 50 kg, plats för fyra till sex personer.",
+   "media": [
+    {
+     "id": "b379ce_809a7783b6fa4aadb79cb659c5550714~mv2.jpg",
+     "altText": "Svart hopfällbart campingbord med nätkorg"
+    },
+    {
+     "id": "b379ce_3d365966e8ab493fae97023e9bba2ca5~mv2.jpg",
+     "altText": "Bordet dukat med grill och dryck i trädgården"
+    },
+    {
+     "id": "b379ce_ffd4ab5037974df397cb3ed39d20cb8d~mv2.jpg",
+     "altText": "Campingbordet med kastruller och mat på skivan"
+    },
+    {
+     "id": "b379ce_fde192cc72854b54adb45518cd17e3d6~mv2.jpg",
+     "altText": "Bordet snett framifrån"
+    },
+    {
+     "id": "b379ce_c74b877e4456492ba326e6ca297115a7~mv2.jpg",
+     "altText": "Campingbordet med ben och kryssande stag"
+    },
+    {
+     "id": "b379ce_ecb0cf7b330d4a478fee37dd9d3edc63~mv2.jpg",
+     "altText": "Bordet rakt framifrån"
+    }
+   ],
+   "kat": [
+    "Sport & Fritid",
+    "Camping & kylboxar"
+   ],
+   "sku": "FP-campingbord-117",
+   "variantId": "74959b2a-acb8-4fc0-8a62-28e3cebe8ca8",
+   "textHash": "c68cd7f1e4a42526",
+   "textTecken": 1748
+  },
+  {
+   "kort": "044afd7b",
+   "pid": "044afd7b-6d4e-4a79-8d5e-cf02f2953d1d",
+   "namn": "Tunnelväxthus 4,6 x 2 m med 8 nätfönster, vit",
+   "slug": "tunnelvaxthus-46-2-m-8-fonster",
+   "html": "<p>Ett vitt tunnelväxthus som ger tomater, gurkor och blommor en varm och skyddad plats från vår till höst.</p>\n\n<h2>Luft genom åtta fönster</h2>\n<p>Nätfönstren rullas upp så att värme och fukt släpps ut medan småkryp stannar utanpå nätet.</p>\n\n<h2>Galvaniserad stålstomme</h2>\n<p>Ringarna av galvaniserat stål står emot rost, och överbalk och diagonala stänger håller formen.</p>\n\n<h2>Tålig duk av polyeten</h2>\n<p>Överdraget är vattentätt, skyddar mot UV-strålar och står emot regn.</p>\n\n<h2>Gå rakt in</h2>\n<p>Dörren med dragkedja rullas upp och du går in med vattenkannan i handen.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Längd 4,6 meter</p></li>\n<li><p>8 nätfönster</p></li>\n<li><p>Dörr med dragkedja</p></li>\n<li><p>Galvaniserad stålstomme</p></li>\n<li><p>Duk av polyeten</p></li>\n<li><p>Diagonala stag</p></li>\n<li><p>Linor och pinnar följer med</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Storlek:</span> 4,6 x 2 x 2,1 m</p></li>\n<li><p><span style=\"font-weight: 700\">Ram:</span> Galvaniserat stål</p></li>\n<li><p><span style=\"font-weight: 700\">Överdrag:</span> PE</p></li>\n<li><p><span style=\"font-weight: 700\">Nätfönster:</span> 8</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Vit</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 16,9 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Borsta bort snö från taket direkt, spänn linorna igen efter blåst och torka duken innan den packas undan.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur vädrar man?</span></p>\n<p>Rulla upp nätfönstren och öppna dörren.</p>\n<p><span style=\"font-weight: 700\">Går det att förankra?</span></p>\n<p>Ja, pinnar och linor följer med.</p>\n<p><span style=\"font-weight: 700\">Vad kan man odla?</span></p>\n<p>Grönsaker och blommor som trivs med värme och fukt.</p>\n<p><span style=\"font-weight: 700\">Hur sätts stommen ihop?</span></p>\n<p>Med kopplingar, och skiftnycklar följer med i paketet.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Förankra växthuset väl och se över linorna före blåsigt väder.</li>\n<li>Borsta av snö så att stommen avlastas.</li>\n</ul>",
+   "seoTitel": "Tunnelväxthus 4,6 x 2 m med 8 fönster | Fyndplats",
+   "seoBesk": "Vitt tunnelväxthus i galvaniserat stål med PE-duk, åtta nätfönster som rullas upp och dörr med dragkedja. Mäter 4,6 x 2 x 2,1 meter.",
+   "media": [
+    {
+     "id": "b379ce_97b110c0d49546ab83dad44488163ede~mv2.jpg",
+     "altText": "Vitt tunnelväxthus sett från långsidan"
+    },
+    {
+     "id": "b379ce_aa2941257c6046bf9a37b9e2d732a0bf~mv2.jpg",
+     "altText": "Tunnelväxthus med blommor i trädgården"
+    },
+    {
+     "id": "b379ce_fa56e3c4f7ee4ebca29893f480c010a2~mv2.jpg",
+     "altText": "Växthuset med linor, pinnar och nycklar"
+    },
+    {
+     "id": "b379ce_f8c6ab271fec4570a9ae3fc20cc6fb10~mv2.jpg",
+     "altText": "Dörröppningen på växthusets gavel"
+    },
+    {
+     "id": "b379ce_5ac9f18c7f1c435f9b15c9037887449d~mv2.jpg",
+     "altText": "Tunnelväxthuset snett framifrån"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Tunnelväxthus"
+   ],
+   "sku": "FP-tunnelvaxthus-46x2",
+   "variantId": "e08aff5e-c51d-4dec-9ba7-57ec0f5c8774",
+   "textHash": "10eeb0fb761626d2",
+   "textTecken": 2091
+  },
+  {
+   "kort": "0ef7a077",
+   "pid": "0ef7a077-48c6-45d9-b8a1-8273991c202d",
+   "namn": "Lagerhylla 5 plan, 900 kg, 92 cm bred, svart",
+   "slug": "lagerhylla-5-plan-900-kg-92-cm",
+   "html": "<p>En stadig hylla med fem plan för verktyg, förråd och allt det tunga som annars hamnar på golvet.</p>\n\n<h2>Bär rejält</h2>\n<p>Varje plan tar 180 kg och hela hyllan 900 kg, tack vare stomme av kolstål och plan av MDF.</p>\n\n<h2>Flytta planen efter behag</h2>\n<p>Spåren i stolparna gör att höjden ställs in för både höga och låga saker.</p>\n\n<h2>Två hyllor i en</h2>\n<p>Stativet går att dela i två lägre enheter eller ställa intill varandra som arbetsbänk.</p>\n\n<h2>Förankra mot väggen</h2>\n<p>Expanderbultar, gummihylsor och brickor för väggfäste följer med.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>5 hyllplan</p></li>\n<li><p>180 kg per plan</p></li>\n<li><p>Totalt 900 kg</p></li>\n<li><p>Justerbar hyllhöjd</p></li>\n<li><p>Delbar i två enheter</p></li>\n<li><p>Väggfäste följer med</p></li>\n<li><p>Plastfötter skyddar golvet</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 923 x 415 x 1813 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Hyllplan:</span> 5</p></li>\n<li><p><span style=\"font-weight: 700\">Last per plan:</span> 180 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Total last:</span> 900 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Kolstål och MDF</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Svart</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av planen med en torr eller lätt fuktad trasa och håll MDF-skivorna torra.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur monteras den?</span></p>\n<p>Delarna snäpps ihop med den medföljande gummiklubban.</p>\n<p><span style=\"font-weight: 700\">Går den att dela?</span></p>\n<p>Ja, till två lägre hyllor.</p>\n<p><span style=\"font-weight: 700\">Kan den tippa?</span></p>\n<p>Fäst den i väggen med de medföljande fästena så står den säkert.</p>\n<p><span style=\"font-weight: 700\">Passar den i källaren?</span></p>\n<p>Ja, den är gjord för garage, lager, källare och verkstad.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Ställ de tyngsta sakerna längst ner.</li>\n<li>Fäst hyllan i väggen så att den står stadigt.</li>\n</ul>",
+   "seoTitel": "Lagerhylla med 5 plan, 900 kg, svart | Fyndplats",
+   "seoBesk": "Svart garagehylla med fem plan i kolstål och MDF, 180 kg per plan och 900 kg totalt. Justerbar höjd, delbar och med väggfäste.",
+   "media": [
+    {
+     "id": "b379ce_18394d40d48b426d9bf62064b6ac3c74~mv2.jpg",
+     "altText": "Svart lagerhylla med gummiklubba och handskar"
+    },
+    {
+     "id": "b379ce_ac48515c08894c0d915e2d0e1876ae4a~mv2.jpg",
+     "altText": "Hyllan med klubba och handskar bredvid"
+    },
+    {
+     "id": "b379ce_b94cc61139f145f39908422ad761d797~mv2.jpg",
+     "altText": "Hyllan delad till två låga enheter"
+    },
+    {
+     "id": "b379ce_5285bd4a5a274f4db0cd727b7b13a50a~mv2.jpg",
+     "altText": "Den låga delen med tre plan"
+    },
+    {
+     "id": "b379ce_0f6cc0ad39464a09becb39ba86e489e8~mv2.jpg",
+     "altText": "Närbild på fästet i stolpen"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Garageinredning"
+   ],
+   "sku": "FP-lagerhylla-900",
+   "variantId": "ab4f48b8-c640-4499-a47f-05bdb667162f",
+   "textHash": "6c460fb3a56e8181",
+   "textTecken": 2054
+  },
+  {
+   "kort": "182958c2",
+   "pid": "182958c2-aecf-48e6-88c2-9ef70ab2aeb6",
+   "namn": "Tung lagerhylla 5 plan, 1360 kg, 122 cm bred, svart",
+   "slug": "lagerhylla-tung-1360-kg-122-cm",
+   "html": "<p>En kraftig stålhylla med fem plan för verkstaden och lagret, där reservdelar och verktyg får väga.</p>\n\n<h2>Förstärkt kolstål</h2>\n<p>Stommen med ribbförstärkning klarar 272 kg per plan och 1360 kg totalt.</p>\n\n<h2>Höjden ställs efter lasten</h2>\n<p>Spåren i stolparna gör att höga hinkar och låga lådor får plats.</p>\n\n<h2>Dela i två bänkar</h2>\n<p>Ställ delarna bredvid varandra eller i vinkel som arbetsyta.</p>\n\n<h2>Stadig mot väggen</h2>\n<p>Tippskydd med expanderbultar och brickor följer med.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>5 plan i stål</p></li>\n<li><p>272 kg per plan</p></li>\n<li><p>1360 kg totalt</p></li>\n<li><p>Justerbar höjd</p></li>\n<li><p>Delbar i två enheter</p></li>\n<li><p>Tippskydd följer med</p></li>\n<li><p>Svart</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 122 x 46 x 183 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Hyllplan:</span> 5</p></li>\n<li><p><span style=\"font-weight: 700\">Last per plan:</span> 272 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Total last:</span> 1360 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Kolstål</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Svart</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av med en torr trasa och kontrollera då och då att alla hyllplan sitter ordentligt i spåren.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur mycket tål varje plan?</span></p>\n<p>272 kg.</p>\n<p><span style=\"font-weight: 700\">Hur monteras den?</span></p>\n<p>Delarna snäpps ihop, och gummiklubba och handskar följer med.</p>\n<p><span style=\"font-weight: 700\">Kan den ställas i ett hörn?</span></p>\n<p>Ja, de två delarna kan ställas i vinkel.</p>\n<p><span style=\"font-weight: 700\">Fäster man den i väggen?</span></p>\n<p>Ja, med tippskyddet som följer med.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Lägg det tyngsta längst ner.</li>\n<li>Montera tippskyddet innan du lastar högt.</li>\n</ul>",
+   "seoTitel": "Tung garagehylla 1360 kg, 122 cm bred | Fyndplats",
+   "seoBesk": "Stålhylla med fem plan, 272 kg per plan och 1360 kg totalt. Justerbara höjder, delbar i två bänkar och med tippskydd. 122 x 46 x 183 cm.",
+   "media": [
+    {
+     "id": "b379ce_5056aa07d962401697469a30cc6d549f~mv2.jpg",
+     "altText": "Svart garagehylla med fem plan"
+    },
+    {
+     "id": "b379ce_3003a2b198714201a297c254e0608f9c~mv2.jpg",
+     "altText": "Hyllorna i vinkel i ett garage med verktyg"
+    },
+    {
+     "id": "b379ce_ce9af074cbf046a8a03ce206a8d72c8a~mv2.jpg",
+     "altText": "Hyllan med gummiklubba och handskar bredvid"
+    },
+    {
+     "id": "b379ce_27235c362a7645e2a468fddebdf1c124~mv2.jpg",
+     "altText": "Lagerhyllan snett framifrån"
+    },
+    {
+     "id": "b379ce_b28aecdfb917424f92210831762a4f62~mv2.jpg",
+     "altText": "Två låga hyllor ställda i vinkel"
+    },
+    {
+     "id": "b379ce_f82fa290f56b402d97885c617f6ac8a2~mv2.jpg",
+     "altText": "Hyllan delad i två arbetsytor"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Garageinredning"
+   ],
+   "sku": "FP-lagerhylla-1360",
+   "variantId": "23269eb2-dc96-4344-8794-5eec9210c390",
+   "textHash": "27a7f55347de7951",
+   "textTecken": 1940
+  },
+  {
+   "kort": "6109d000",
+   "pid": "6109d000-f65c-4936-aa5e-14eaf692d40a",
+   "namn": "Kantlist i stål för rabatter, 5-pack, 99 cm, mörkgrå",
+   "slug": "kantlist-stal-5-pack-99-cm-morkgra",
+   "html": "<p>Mörkgrå kantlister som ritar en skarp linje mellan rabatt, gräsmatta och gång och går att böja efter trädgården.</p>\n\n<h2>Böj hur du vill</h2>\n<p>Listerna följer raka linjer, cirklar och slingrande former.</p>\n\n<h2>Spikar ner i jorden</h2>\n<p>Förlängda spikar på 80 mm håller kanten på plats.</p>\n\n<h2>Galvaniserat stål</h2>\n<p>Pulverlacken ovanpå skyddar mot rost, blekning och sprickor.</p>\n\n<h2>Haka ihop</h2>\n<p>Ändarna fästs i varandra till en sammanhängande kant.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>5 delar på 99 cm</p></li>\n<li><p>Synlig höjd 101 mm</p></li>\n<li><p>Spikar på 80 mm</p></li>\n<li><p>Galvaniserat stål</p></li>\n<li><p>Pulverlackad mörkgrå</p></li>\n<li><p>Går att böja</p></li>\n<li><p>Handskar följer med</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Antal:</span> 5 st</p></li>\n<li><p><span style=\"font-weight: 700\">Längd per del:</span> 99 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Synlig höjd:</span> 101 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Spikhöjd:</span> 80 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Tjocklek:</span> 1,5 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 6,15 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Borsta bort jord och löv och tryck ner spikarna igen om marken satt sig efter vintern.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur långt räcker paketet?</span></p>\n<p>Fem delar på 99 cm, knappt fem meter.</p>\n<p><span style=\"font-weight: 700\">Kan man göra runda rabatter?</span></p>\n<p>Ja, stålet böjs till cirklar och kurvor.</p>\n<p><span style=\"font-weight: 700\">Hur monteras de?</span></p>\n<p>Tryck ner spikarna i marken och haka ihop ändarna.</p>\n<p><span style=\"font-weight: 700\">Hur skyddar man händerna?</span></p>\n<p>Handskar följer med, använd dem vid monteringen.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Använd handskar, kanterna kan vara vassa.</li>\n<li>Ta reda på var ledningar och rör ligger innan du driver ner spikarna.</li>\n</ul>",
+   "seoTitel": "Kantlist i stål för rabatt, 5-pack | Fyndplats",
+   "seoBesk": "Fem böjbara kantlister i galvaniserat stål, 99 cm långa och 101 mm synliga, med spikar på 80 mm. Pulverlackade i mörkgrått.",
+   "media": [
+    {
+     "id": "b379ce_eca1d6f56cac44ac909e7f044d34755f~mv2.jpg",
+     "altText": "Mörkgrå kantlist med spikar"
+    },
+    {
+     "id": "b379ce_113822eaafd7485a9c8f4e2ad7704901~mv2.jpg",
+     "altText": "Kantlisten i slinga runt en trädgårdsgång"
+    },
+    {
+     "id": "b379ce_c07e32ad33a44a28bcfc254e5295b45c~mv2.jpg",
+     "altText": "Fem kantlister och ett par handskar"
+    },
+    {
+     "id": "b379ce_99a92b1077a2457795da01ec8ff3828e~mv2.jpg",
+     "altText": "Kantlisten sedd från sidan"
+    },
+    {
+     "id": "b379ce_3f8871ebdfd6494da42685f3cd27ba04~mv2.jpg",
+     "altText": "Listens spikar vända uppåt"
+    },
+    {
+     "id": "b379ce_b51b6043dc704d93b2efc41efb1940bc~mv2.jpg",
+     "altText": "Kantlisten böjd i en cirkel"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Trädgårdsanläggning & konstgräs"
+   ],
+   "sku": "FP-kantlist-stal-5",
+   "variantId": "99086490-721c-4399-9ba7-338f919054f4",
+   "textHash": "5e2020872538a574",
+   "textTecken": 1980
+  },
+  {
+   "kort": "8e05b31a",
+   "pid": "8e05b31a-ff73-4f9b-9c1e-1f34e56f12fc",
+   "namn": "Schackel 1/2 tum för bogsering, 4-pack, arbetslast 2 ton",
+   "slug": "schackel-bogsering-4-pack-2-ton",
+   "html": "<p>Fyra bygelschacklar med röd skruvsprint för dig som bogserar bil, terränghjuling eller lastbil.</p>\n\n<h2>Smidda i stål</h2>\n<p>Bygeln är av smitt 45-stål och sprinten av 40Cr-stål.</p>\n\n<h2>Sprint som skruvas av</h2>\n<p>Djupa gängor håller sprinten säkert och gör det lätt att koppla bogserlinan.</p>\n\n<h2>Tre lager ytskydd</h2>\n<p>Förzinkning, pulverlack och värmebehandling står emot rost i lera och väta.</p>\n\n<h2>Fyra stycken</h2>\n<p>Nog för fästen fram och bak, med reserv i bagaget.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>4 schacklar</p></li>\n<li><p>Arbetslast 2 ton</p></li>\n<li><p>Brottstyrka 8 ton</p></li>\n<li><p>Bygel 12 mm</p></li>\n<li><p>Sprint 15 mm</p></li>\n<li><p>Smitt stål</p></li>\n<li><p>Svart och röd</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Antal:</span> 4 st</p></li>\n<li><p><span style=\"font-weight: 700\">Arbetslast:</span> 2 ton</p></li>\n<li><p><span style=\"font-weight: 700\">Brottstyrka:</span> 8 ton</p></li>\n<li><p><span style=\"font-weight: 700\">Innerdiameter:</span> 34 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Godsets tjocklek:</span> 12 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Sprint:</span> 15 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 1,2 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Rengör och torka efter lera och väta, och smörj gängorna då och då.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Till vilka fordon passar de?</span></p>\n<p>Jeepar, terränghjulingar, lastbilar och stadsjeepar med bogserfästen som sprinten ryms i.</p>\n<p><span style=\"font-weight: 700\">Vad betyder arbetslasten?</span></p>\n<p>2 ton är lasten schackeln är märkt för, medan 8 ton är gränsen där den går sönder.</p>\n<p><span style=\"font-weight: 700\">Vad används de till?</span></p>\n<p>Bogsering och bärgning av fordon.</p>\n<p><span style=\"font-weight: 700\">Hur sätter man i sprinten?</span></p>\n<p>Skruva in den helt tills den sitter stumt.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Håll lasten under 2 ton per schackel.</li>\n<li>Skruva i sprinten helt innan du drar.</li>\n<li>Håll avstånd till linan under dragningen.</li>\n</ul>",
+   "seoTitel": "Bogserschackel 4-pack, arbetslast 2 ton | Fyndplats",
+   "seoBesk": "Fyra svarta bygelschacklar med röd skruvsprint för bogsering. Arbetslast 2 ton, brottstyrka 8 ton, smitt stål med tre lager ytskydd.",
+   "media": [
+    {
+     "id": "b379ce_88076bacfe2f4431a3670f77a76d7221~mv2.jpg",
+     "altText": "Svart schackel med röd skruvsprint"
+    },
+    {
+     "id": "b379ce_c6bdbed77b7c4a4e85d12c562cdea293~mv2.jpg",
+     "altText": "Fyra schacklar bredvid varandra"
+    },
+    {
+     "id": "b379ce_ba9c53e0842d469a8ba2b7c36ed8c800~mv2.jpg",
+     "altText": "Schackeln liggande med stämplad märkning"
+    },
+    {
+     "id": "b379ce_df45b3cded064099a6e0544e080b5249~mv2.jpg",
+     "altText": "Schackeln snett framifrån"
+    },
+    {
+     "id": "b379ce_8f5f7441c51e4875befdc445cf41d1c9~mv2.jpg",
+     "altText": "Schackeln sedd från sidan"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Biltillbehör"
+   ],
+   "sku": "FP-schackel-4pack-2t",
+   "variantId": "de610a84-1bb2-4414-add1-9f73d133102c",
+   "textHash": "40e817e8c3a02da8",
+   "textTecken": 2124
+  }
+ ]
+}

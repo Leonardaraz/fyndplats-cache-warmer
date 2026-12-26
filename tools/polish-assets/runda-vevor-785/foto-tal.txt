@@ -1,0 +1,6 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+182958c2 272 272,2 kg per hyllplan
+3698bdb1 113 30 gallon
+0ef7a077 92 923 mm
+6109d000 99 990 mm
