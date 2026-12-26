@@ -1,0 +1,28 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+e95cb027 81 810 mm innerlängd i källan
+e95cb027 35,5 355 mm innerbredd i källan
+e95cb027 9 90 mm djup i källan
+e95cb027 72 720 mm handtagslängd i källan
+e95cb027 25,4 25,4 cm lufthjul i källan
+cc5d94c9 3175 7000 lbs i källan
+cc5d94c9 2 två axlar i bild tre
+cc5d94c9 6 6-fästesaxel i källan
+7a93c18c 50 50 set i källan
+7a93c18c 75 75 mm i källan
+ecb00c51 86 863,6 mm i källan
+ecb00c51 3 tre stänger i bilden
+ecb00c51 75 75 kg i källan
+ed43c26d 152 1520 mm i källan
+ed43c26d 102 1020 mm i källan
+ed43c26d 61 610 mm i källan
+ed43c26d 30 30 cm vid axeln i källan
+ed43c26d 5 5 cm sugkoppar i källan
+8a384d0e 250 2500 mm i källan
+8a384d0e 122 1220 mm i källan
+8a384d0e 218 2180 mm i källan
+8a384d0e 2 2 rum i källan
+84fc14d3 77,5 775 mm i källan
+84fc14d3 150 1500 mm i källan
+84fc14d3 86 860 mm i källan
+84fc14d3 316 3160 mm i källan
