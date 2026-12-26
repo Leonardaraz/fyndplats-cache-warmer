@@ -1,0 +1,12 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+fce0e25d 155 längden i centimeter ur millimetermåttet
+fce0e25d 68 höjden i centimeter ur millimetermåttet
+287240dd 8 5/16 tum omräknat till millimeter
+287240dd 10 3/8 tum omräknat till millimeter
+287240dd 45 stålsorten ur källan
+288dcc1c 6 sex koner enligt produktnamnet
+e105c6f6 2000 PU2000 i källans produktnamn
+287240dd 3100 3 100 kg i källan
+287240dd 12600 12 600 kg i källan
+287240dd 80 G80 i källans produktnamn
