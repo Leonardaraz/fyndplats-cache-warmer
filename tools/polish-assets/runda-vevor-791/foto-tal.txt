@@ -1,0 +1,4 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+81bde9d0 2 källans namn och text om två snabblänkar
+5d85f011 10 källans 22 lbs per hylla, omräknat och avrundat nedåt
