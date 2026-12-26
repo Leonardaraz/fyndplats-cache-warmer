@@ -1,0 +1,18 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+c6ad1db8 71 variantens 71,12 cm
+42d73880 225 källans 225 cm
+42d73880 280 källans 280 cm
+42d73880 180 källans 180 kg
+8332c033 2 källans 2-pack
+8332c033 79 källans 790 mm
+8332c033 15 källans 150 mm
+8332c033 51 källans 51 cm
+9c92d9b5 2 källans två nycklar
+9c92d9b5 17 variantnamnet 24 x 17 x 18 tum
+9c92d9b5 18 variantnamnet 24 x 17 x 18 tum
+9c92d9b5 61 variantens 24 tum
+9c92d9b5 43 variantens 17 tum
+9c92d9b5 46 variantens 18 tum
+3a9c2c9c 20 variantens 20-delars set
+3a9c2c9c 22 variantens 22-delars set
