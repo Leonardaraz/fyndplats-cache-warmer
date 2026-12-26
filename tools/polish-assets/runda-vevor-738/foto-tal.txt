@@ -1,0 +1,7 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+31259025 152 bredden i centimeter ur millimetermåttet
+31259025 213 höjden i centimeter ur millimetermåttet
+4cdc3fe7 90 200 lbs omräknat till kilo, avrundat nedåt
+e2405932 76 76,2 mm i källan avrundat
+46fed52e 2 setet har två stöd enligt produktnamnet
