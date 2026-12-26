@@ -30,6 +30,10 @@
       "schedule": "50 2 * * *"
     },
     {
+      "path": "/api/cron/sakerhetskopia",
+      "schedule": "0 1 * * *"
+    },
+    {
       "path": "/api/cron/order-backfill",
       "schedule": "25 * * * *"
     },
@@ -58,7 +62,7 @@
       "schedule": "35 5 * * *"
     },
     {
-      "path": "/api/cron/vevor-lasare",
+      "path": "/api/cron/vevor-lasare?max=190",
       "schedule": "*/5 * * * *"
     },
     {

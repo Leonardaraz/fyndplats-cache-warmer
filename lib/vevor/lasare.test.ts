@@ -124,6 +124,34 @@ beforeEach(() => {
   m.lager.tillstand = { ...m.lager.tillstand, kartaAt: iso(START), prioriteradAt: iso(START), robots: sparadRobots() };
 });
 
+describe("hur långt efter kön ligger", () => {
+  // Mätt 2026-12-26: kön låg fem och en halv timme efter, och ingen loggrad sa
+  // det. Varje körning svarade "klar".
+  it("svaret och loggraden säger hur länge den äldsta sidan har väntat", async () => {
+    m.lager.sidrader.set(wid(1), rad(1, { nastaLasning: iso(START - 330 * 60_000) }));
+    m.lager.sidrader.set(wid(2), rad(2, { nastaLasning: iso(START - 60 * 60_000) }));
+    const s = await kor();
+    expect(s.koEfterMinuter).toBe(330);
+    expect(loggrad(s)).toContain("Kön låg 330 minuter efter.");
+  });
+
+  it("en tom kö ligger inte efter", async () => {
+    m.lager.sidrader.set(wid(1), rad(1, { nastaLasning: iso(START + TIMME) }));
+    const s = await kor();
+    expect(s.koEfterMinuter).toBe(0);
+    expect(loggrad(s)).toContain("Kön låg 0 minuter efter.");
+  });
+
+  it("en körning som aldrig läste kön säger ingenting om den", async () => {
+    laggIKon(1);
+    m.lager.tillstand = { ...m.lager.tillstand, aktiv: false };
+    const s = await kor({ manuell: false });
+    expect(s.utfall).toBe("avstangd");
+    expect(s.koEfterMinuter).toBeNull();
+    expect(loggrad(s)).not.toContain("Kön låg");
+  });
+});
+
 describe("föregående pris (steg 5)", () => {
   // Synken skriver ett nytt pris först när två avläsningar i rad ger samma
   // regelpris (lib/vevor/synk.ts). Den föregående följer med här.

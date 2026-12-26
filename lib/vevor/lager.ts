@@ -160,6 +160,12 @@ export interface Korningssummering {
   robots: { hamtad: boolean; regler: number; crawlDelaySek: number | null } | null;
   karta: { lasta: number; nya: number; borta: number; tillbaka: number; kvar: number } | null;
   prioritet: { het: number; publicerad: number; andrade: number } | null;
+  /**
+   * Så länge har kön väntat: den äldsta sidan som stod på tur när körningen
+   * läste kön, i minuter. Noll när ingen sida väntade, null när kön aldrig
+   * lästes. Växer talet hinner läsaren inte med (2026-12-26: 330 minuter).
+   */
+  koEfterMinuter: number | null;
   /** Sidor ur kön som lades tillbaka, utspridda, när en spärr stoppade körningen. */
   aterlagda: number;
   skrivna: { avlasningar: number; sidor: number; borta: number; misslyckade: number; fel: number };

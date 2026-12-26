@@ -115,9 +115,31 @@ den vägt tyngre i spärren för otolkbara sidor. Prioriteringen görs en gång 
 timmen (`lib/vevor/prioritet.ts`); innan steg 4 finns inga VEVOR-mappningar,
 och då är allt utkast.
 
-**Vad det kostar:** varje sida tar ~1,1 sekund, nästan bara väntan på nätet.
-Hela katalogen en gång per dygn är ~16 000 sidor, alltså ungefär fem timmar
-funktionstid per dygn, och upp till tretton under den första genomläsningen.
+☠️ **Läsaren hann inte med, och ingenting sa till (2026-12-26).** Den tog hundra
+sidor var femte minut och svarade "klar" varje gång. Mätt 03:00 UTC: 7 464
+publicerade, 919 med lågt lager eller obeställd order och 7 663 utkast. För att
+hålla intervallen ovan krävs drygt 3 100 läsningar i timmen, och kapaciteten var
+1 200. Kön är äldst först, så alla klasser blev lika sena: fem och en halv timme.
+En publicerad vara lästes ungefär var nionde timme i stället för var fjärde, och
+en med lågt lager var sjätte i stället för varje.
+
+- Schemat läser nu 190 sidor per körning (`?max=190` i `vercel.json`). Takten är
+  densamma, högst en sida i sekunden. Körningen håller på i drygt tre minuter i
+  stället för knappt två. Förseningen blir ungefär en timme: publicerade varor
+  var femte timme, lågt lager varannan.
+- `lib/vevor/lasare-schema.test.ts` räknar ut förseningen ur `INTERVALL_MS`,
+  schemat och de uppmätta antalen. Det fäller om en synlig vara skulle läsas mer
+  sällan än var sjätte timme, och om körningen inte hinner alla sina sidor. För
+  den gamla takten ger räknesättet 5,4 timmar, samma som mättes.
+- Loggraden säger hur länge den äldsta sidan har väntat ("Kön låg 330 minuter
+  efter."), och talet står i svaret som `koEfterMinuter`. ☠️ Växer det dag för
+  dag räcker takten inte till längre: varje ny publicerad vara läses sex gånger
+  om dygnet i stället för en. 190 sidor är nästan taket för en körning (210
+  sekunder läsning), så nästa steg är att läsa utkasten mer sällan.
+
+**Vad det kostar:** varje sida tar ~1 sekund, nästan bara väntan på nätet. Med
+190 sidor per körning blir det ungefär 17 timmar funktionstid per dygn (drygt 9
+med hundra). Skillnaden är ungefär 50 kr i månaden.
 Det syns på raden Fluid Provisioned Memory. Minnet ställs in per projekt i
 Vercels panel, inte per funktion, när Fluid compute är på.
 
