@@ -1,0 +1,7 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+81b8fdce 3 målets bredd i meter
+81b8fdce 2 målets höjd i meter
+3d33a0a7 4 antal vagnar enligt namnet
+fd3aabc0 2 antal palmer enligt namnet
+5dae864c 2 antal hyllor enligt namnet
