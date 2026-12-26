@@ -1,0 +1,35 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+f9796f41 35 ur variantens avläsning eller omräknat
+f9796f41 000 ur variantens avläsning eller omräknat
+f9796f41 120000 ur variantens avläsning eller omräknat
+cc007c0e 55 ur variantens avläsning eller omräknat
+cc007c0e 000 ur variantens avläsning eller omräknat
+cc007c0e 190000 ur variantens avläsning eller omräknat
+23d29530 66 ur variantens avläsning eller omräknat
+23d29530 000 ur variantens avläsning eller omräknat
+23d29530 225000 ur variantens avläsning eller omräknat
+54b1f97a 146 ur variantens avläsning eller omräknat
+54b1f97a 193 ur variantens avläsning eller omräknat
+54b1f97a 200 ur variantens avläsning eller omräknat
+54b1f97a 2 ur variantens avläsning eller omräknat
+54b1f97a 500000 ur variantens avläsning eller omräknat
+e2410782 322 ur variantens avläsning eller omräknat
+e2410782 369 ur variantens avläsning eller omräknat
+e2410782 200 ur variantens avläsning eller omräknat
+e2410782 1 ur variantens avläsning eller omräknat
+e2410782 100 ur variantens avläsning eller omräknat
+e2410782 000 ur variantens avläsning eller omräknat
+e2410782 260 ur variantens avläsning eller omräknat
+e2410782 2 ur variantens avläsning eller omräknat
+e2410782 1100000 ur variantens avläsning eller omräknat
+e2410782 1260000 ur variantens avläsning eller omräknat
+f35ac564 4 ur variantens avläsning eller omräknat
+e4e7d499 2 ur variantens avläsning eller omräknat
+3c17fae0 19 ur variantens avläsning eller omräknat
+3c17fae0 210 ur variantens avläsning eller omräknat
+e981ac42 1,6 ur variantens avläsning eller omräknat
+f3bc28b0 4 ur variantens avläsning eller omräknat
+51f3287d 4 ur variantens avläsning eller omräknat
+00733188 2 ur variantens avläsning eller omräknat
+55efab54 20 ur variantens avläsning eller omräknat

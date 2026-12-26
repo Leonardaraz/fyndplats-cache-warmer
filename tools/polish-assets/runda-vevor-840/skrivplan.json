@@ -1,0 +1,849 @@
+{
+ "runda": "runda-vevor-840",
+ "produkter": [
+  {
+   "kort": "f9796f41",
+   "pid": "f9796f41-65ad-4938-9b83-fd206b485a25",
+   "namn": "Värmeväxlare vatten till luft, 457 x 457 mm, koppar och aluminium",
+   "slug": "varmevaxlare-vatten-luft-457mm",
+   "html": "<p>Flytta värmen från pannans vatten till luften, med kopparrör och tätt packade aluminiumflänsar.</p>\n\n<h2>Vatten in, varm luft ut</h2>\n<p>Varmt vatten går genom kopparrören och fläkten blåser luft genom flänsarna. Luften tar med sig värmen ut i rummet eller ventilationskanalen.</p>\n\n<h2>Stor yta</h2>\n<p>Värmeytan är 457 x 457 mm med 217 flänsar och tre rader sömlösa kopparrör på 3/8 tum. Effekten är minst 120 000 BTU per timme, omkring 35 kW.</p>\n\n<h2>Tål tryck och värme</h2>\n<p>Rören är vakuumlödda och läckagetestade. Max arbetstryck är 2,5 MPa och aluminiumflänsarna har en beläggning av epoxi mot kalk.</p>\n\n<h2>Många användningar</h2>\n<p>Passar till vedpanna utomhus, vattenburen värme och kyla, lada, verkstad, odlingsrum och varmluftssystem.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Värmeyta 457 x 457 mm</p></li>\n<li><p>Minst 120 000 BTU per timme</p></li>\n<li><p>Tre rader kopparrör</p></li>\n<li><p>217 aluminiumflänsar</p></li>\n<li><p>Max arbetstryck 2,5 MPa</p></li>\n<li><p>Anslutning 28,6 x 35 mm</p></li>\n<li><p>Vikt 7,9 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Värmeyta:</span> 457 x 457 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> minst 120 000 BTU per timme</p></li>\n<li><p><span style=\"font-weight: 700\">Rör:</span> koppar, 3 rader, 3/8 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Flänsar:</span> 217 av aluminium</p></li>\n<li><p><span style=\"font-weight: 700\">Max arbetstryck:</span> 2,5 MPa</p></li>\n<li><p><span style=\"font-weight: 700\">Anslutning:</span> 28,6 x 35 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Yttermått:</span> 590 x 460 x 89 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 7,9 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Håll flänsarna rena med mjuk borste eller tryckluft så att luften går fritt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vad ska jag ha den till?</span></p>\n<p>Till att värma luft med varmt vatten, till exempel från en vedpanna utomhus.</p>\n<p><span style=\"font-weight: 700\">Hur stor är den?</span></p>\n<p>Värmeytan är 457 x 457 mm och yttermåttet 590 x 460 x 89 mm.</p>\n<p><span style=\"font-weight: 700\">Vilken effekt ger den?</span></p>\n<p>Minst 120 000 BTU per timme, omkring 35 kW.</p>\n<p><span style=\"font-weight: 700\">Vilka material är den gjord i?</span></p>\n<p>Rören är av koppar och flänsarna av aluminium med epoxibeläggning.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Låt en kunnig rörläggare koppla in värmeväxlaren mot ett trycksatt system.</li>\n<li>Se till att systemtrycket håller sig under 2,5 MPa.</li>\n</ul>",
+   "seoTitel": "Värmeväxlare vatten till luft 457 x 457 mm | Fyndplats",
+   "seoBesk": "Vatten till luft värmeväxlare på 457 x 457 mm med kopparrör och aluminiumflänsar, minst 120 000 BTU per timme. För vedpanna och vattenburen värme.",
+   "media": [
+    {
+     "id": "b379ce_f39c02fcf17e4193900b58b03ac6185f~mv2.jpg",
+     "altText": "Värmeväxlare med aluminiumflänsar och kopparrör vid ena sidan"
+    },
+    {
+     "id": "b379ce_3bd03c6abce44b9ea3519c3aa163ffbe~mv2.jpg",
+     "altText": "Närbild på kanten med kopparrören i rader"
+    },
+    {
+     "id": "b379ce_3932931a5244411d956028266ea5f15b~mv2.jpg",
+     "altText": "Illustration av värmen som går genom värmeväxlaren"
+    },
+    {
+     "id": "b379ce_c8f61392ea7b4ccb8f346c04cf28b4b5~mv2.jpg",
+     "altText": "Värmeväxlaren liggande, sedd snett uppifrån"
+    },
+    {
+     "id": "b379ce_431de7416ad2490f959a1000188a18b3~mv2.jpg",
+     "altText": "Värmeväxlaren snett framifrån med rördragningen"
+    },
+    {
+     "id": "b379ce_4a4840bb7ea1418d8ac38fb595d5fec5~mv2.jpg",
+     "altText": "Värmeväxlaren med anslutningarna uppåt"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Värme, ventilation & AC"
+   ],
+   "sku": "FP-vvx-luft-457",
+   "variantId": "95262eea-11f2-4b97-a070-5653b4fe48c2",
+   "textHash": "66eceeb4e36d2f0e",
+   "textTecken": 2576
+  },
+  {
+   "kort": "cc007c0e",
+   "pid": "cc007c0e-63b3-4f8a-87ad-0853134795fa",
+   "namn": "Värmeväxlare vatten till luft, 559 x 559 mm, koppar och aluminium",
+   "slug": "varmevaxlare-vatten-luft-559mm",
+   "html": "<p>En större värmeväxlare som flyttar värmen från vattnet ut i luften i ladan, verkstaden eller huset.</p>\n\n<h2>Vatten in, varm luft ut</h2>\n<p>Varmt vatten går genom kopparrören och fläkten blåser luft genom flänsarna. Luften tar med sig värmen ut i rummet eller ventilationskanalen.</p>\n\n<h2>Stor yta</h2>\n<p>Värmeytan är 559 x 559 mm med 266 flänsar och tre rader sömlösa kopparrör på 3/8 tum. Effekten är minst 190 000 BTU per timme, omkring 55 kW.</p>\n\n<h2>Tål tryck och värme</h2>\n<p>Rören är vakuumlödda och läckagetestade. Max arbetstryck är 2,5 MPa och aluminiumflänsarna har en beläggning av epoxi mot kalk.</p>\n\n<h2>Många användningar</h2>\n<p>Passar till vedpanna utomhus, vattenburen värme och kyla, lada, verkstad, odlingsrum och varmluftssystem.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Värmeyta 559 x 559 mm</p></li>\n<li><p>Minst 190 000 BTU per timme</p></li>\n<li><p>Tre rader kopparrör</p></li>\n<li><p>266 aluminiumflänsar</p></li>\n<li><p>Max arbetstryck 2,5 MPa</p></li>\n<li><p>Anslutning 28,6 x 35 mm</p></li>\n<li><p>Vikt 10,6 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Värmeyta:</span> 559 x 559 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> minst 190 000 BTU per timme</p></li>\n<li><p><span style=\"font-weight: 700\">Rör:</span> koppar, 3 rader, 3/8 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Flänsar:</span> 266 av aluminium</p></li>\n<li><p><span style=\"font-weight: 700\">Max arbetstryck:</span> 2,5 MPa</p></li>\n<li><p><span style=\"font-weight: 700\">Anslutning:</span> 28,6 x 35 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Yttermått:</span> 695 x 560 x 89 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 10,6 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Håll flänsarna rena med mjuk borste eller tryckluft så att luften går fritt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vad ska jag ha den till?</span></p>\n<p>Till att värma luft med varmt vatten, till exempel i en lada eller verkstad.</p>\n<p><span style=\"font-weight: 700\">Hur stor är den?</span></p>\n<p>Värmeytan är 559 x 559 mm och yttermåttet 695 x 560 x 89 mm.</p>\n<p><span style=\"font-weight: 700\">Vilken effekt ger den?</span></p>\n<p>Minst 190 000 BTU per timme, omkring 55 kW.</p>\n<p><span style=\"font-weight: 700\">Vilka material är den gjord i?</span></p>\n<p>Rören är av koppar och flänsarna av aluminium med epoxibeläggning.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Låt en kunnig rörläggare koppla in värmeväxlaren mot ett trycksatt system.</li>\n<li>Se till att systemtrycket håller sig under 2,5 MPa.</li>\n</ul>",
+   "seoTitel": "Värmeväxlare vatten till luft 559 x 559 mm | Fyndplats",
+   "seoBesk": "Vatten till luft värmeväxlare på 559 x 559 mm med kopparrör och aluminiumflänsar, minst 190 000 BTU per timme. För vedpanna och vattenburen värme.",
+   "media": [
+    {
+     "id": "b379ce_0c7790216e3245d3b6a6c1b699e8af0b~mv2.jpg",
+     "altText": "Värmeväxlare med aluminiumflänsar och kopparrör vid ena sidan"
+    },
+    {
+     "id": "b379ce_5fadc52fd80943448b9208a12566df05~mv2.jpg",
+     "altText": "Närbild på kanten med kopparrören i rader"
+    },
+    {
+     "id": "b379ce_8733e5103c1e40beac6ca2015c5c4bab~mv2.jpg",
+     "altText": "Illustration av värmen som går genom värmeväxlaren"
+    },
+    {
+     "id": "b379ce_2ca9fbab383b42a4ba1bc2edc0e63a89~mv2.jpg",
+     "altText": "Värmeväxlaren liggande, sedd snett uppifrån"
+    },
+    {
+     "id": "b379ce_6227f3dc5bef4dc7af1afb9230af84be~mv2.jpg",
+     "altText": "Värmeväxlaren snett framifrån med rördragningen"
+    },
+    {
+     "id": "b379ce_bb9a12ef8c1a44f4bcd51b7a3be961e0~mv2.jpg",
+     "altText": "Värmeväxlaren med anslutningarna uppåt"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Värme, ventilation & AC"
+   ],
+   "sku": "FP-vvx-luft-559",
+   "variantId": "6648b999-6108-433d-b69b-3cee683dd69e",
+   "textHash": "657c48339ac23037",
+   "textTecken": 2582
+  },
+  {
+   "kort": "23d29530",
+   "pid": "23d29530-c346-4a41-a9a9-8be7acd85f41",
+   "namn": "Värmeväxlare vatten till luft, 610 x 610 mm, koppar och aluminium",
+   "slug": "varmevaxlare-vatten-luft-610mm",
+   "html": "<p>Den stora värmeväxlaren för dig som ska värma ett rymligt utrymme med vatten från pannan.</p>\n\n<h2>Vatten in, varm luft ut</h2>\n<p>Varmt vatten går genom kopparrören och fläkten blåser luft genom flänsarna. Luften tar med sig värmen ut i rummet eller ventilationskanalen.</p>\n\n<h2>Stor yta</h2>\n<p>Värmeytan är 610 x 610 mm med 290 flänsar och tre rader sömlösa kopparrör på 3/8 tum. Effekten är minst 225 000 BTU per timme, omkring 66 kW.</p>\n\n<h2>Tål tryck och värme</h2>\n<p>Rören är vakuumlödda och läckagetestade. Max arbetstryck är 2,5 MPa och aluminiumflänsarna har en beläggning av epoxi mot kalk.</p>\n\n<h2>Många användningar</h2>\n<p>Passar till vedpanna utomhus, vattenburen värme och kyla, lada, verkstad, odlingsrum och varmluftssystem.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Värmeyta 610 x 610 mm</p></li>\n<li><p>Minst 225 000 BTU per timme</p></li>\n<li><p>Tre rader kopparrör</p></li>\n<li><p>290 aluminiumflänsar</p></li>\n<li><p>Max arbetstryck 2,5 MPa</p></li>\n<li><p>Anslutning 28,6 x 35 mm</p></li>\n<li><p>Vikt 12,3 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Värmeyta:</span> 610 x 610 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> minst 225 000 BTU per timme</p></li>\n<li><p><span style=\"font-weight: 700\">Rör:</span> koppar, 3 rader, 3/8 tum</p></li>\n<li><p><span style=\"font-weight: 700\">Flänsar:</span> 290 av aluminium</p></li>\n<li><p><span style=\"font-weight: 700\">Max arbetstryck:</span> 2,5 MPa</p></li>\n<li><p><span style=\"font-weight: 700\">Anslutning:</span> 28,6 x 35 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Yttermått:</span> 746 x 605 x 89 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 12,3 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Håll flänsarna rena med mjuk borste eller tryckluft så att luften går fritt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vad ska jag ha den till?</span></p>\n<p>Till att värma luft med varmt vatten i större utrymmen.</p>\n<p><span style=\"font-weight: 700\">Hur stor är den?</span></p>\n<p>Värmeytan är 610 x 610 mm och yttermåttet 746 x 605 x 89 mm.</p>\n<p><span style=\"font-weight: 700\">Vilken effekt ger den?</span></p>\n<p>Minst 225 000 BTU per timme, omkring 66 kW.</p>\n<p><span style=\"font-weight: 700\">Vilka material är den gjord i?</span></p>\n<p>Rören är av koppar och flänsarna av aluminium med epoxibeläggning.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Låt en kunnig rörläggare koppla in värmeväxlaren mot ett trycksatt system.</li>\n<li>Se till att systemtrycket håller sig under 2,5 MPa.</li>\n</ul>",
+   "seoTitel": "Värmeväxlare vatten till luft 610 x 610 mm | Fyndplats",
+   "seoBesk": "Vatten till luft värmeväxlare på 610 x 610 mm med kopparrör och aluminiumflänsar, minst 225 000 BTU per timme. För vedpanna och vattenburen värme.",
+   "media": [
+    {
+     "id": "b379ce_10ab3a52748e43a9a0e72618df3d093f~mv2.jpg",
+     "altText": "Värmeväxlare med aluminiumflänsar och kopparrör vid ena sidan"
+    },
+    {
+     "id": "b379ce_d768821330a94d4a89cc22b24571c4e2~mv2.jpg",
+     "altText": "Närbild på kanten med kopparrören i rader"
+    },
+    {
+     "id": "b379ce_56341c85c25f4c98afd1770558baff46~mv2.jpg",
+     "altText": "Illustration av värmen som går genom värmeväxlaren"
+    },
+    {
+     "id": "b379ce_395f0122202044c98aaf6286f31cbad8~mv2.jpg",
+     "altText": "Värmeväxlaren liggande, sedd snett uppifrån"
+    },
+    {
+     "id": "b379ce_b71b6f57219242159ec389c2e2cf3e69~mv2.jpg",
+     "altText": "Värmeväxlaren snett framifrån med rördragningen"
+    },
+    {
+     "id": "b379ce_65dfa54d287d470ca29015429d720940~mv2.jpg",
+     "altText": "Värmeväxlaren med anslutningarna uppåt"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Värme, ventilation & AC"
+   ],
+   "sku": "FP-vvx-luft-610",
+   "variantId": "919b4388-5ca1-4a87-8e72-e834c07598c0",
+   "textHash": "1b3e4027cf608199",
+   "textTecken": 2551
+  },
+  {
+   "kort": "54b1f97a",
+   "pid": "54b1f97a-12e6-486a-89cd-5b1166c88929",
+   "namn": "Plattvärmeväxlare 50 plattor, lödd, koppar och rostfritt stål",
+   "slug": "plattvarmevaxlare-50-plattor",
+   "html": "<p>Överför värme mellan två vätskekretsar, till golvvärme, tappvarmvatten eller snösmältning.</p>\n\n<h2>Kompakt och effektiv</h2>\n<p>Plattor på 127 x 305 mm med fiskbensmönster ger virvlar som flyttar värmen bra. Effekten är 500 000 till 660 000 BTU per timme, omkring 146 till 193 kW.</p>\n\n<h2>Lödd för tryck</h2>\n<p>Plattorna av rostfritt stål 316L är lödda med koppar i kanter och kontaktpunkter och läckagetestade med helium.</p>\n\n<h2>Fyra anslutningar</h2>\n<p>Portarna har utvändig gänga på 1 1/4 tum av amerikansk typ, NPT. Har du andra rörgängor löser en adapter det.</p>\n\n<h2>Stadigt monterad</h2>\n<p>Två fästen i rostfritt stål 304 följer med, så att värmeväxlaren hänger säkert på väggen.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>50 plattor</p></li>\n<li><p>500 000 till 660 000 BTU per timme</p></li>\n<li><p>Rostfritt stål 316L och koppar</p></li>\n<li><p>1 1/4 tums NPT, utvändig gänga</p></li>\n<li><p>Två rostfria fästen</p></li>\n<li><p>Driftstemperatur upp till 200 grader</p></li>\n<li><p>Vikt 8,52 kg med tillbehör</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Plattor:</span> 50 st, 127 x 305 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 500 000 till 660 000 BTU per timme</p></li>\n<li><p><span style=\"font-weight: 700\">Verkningsgrad:</span> 90 till 99 procent</p></li>\n<li><p><span style=\"font-weight: 700\">Anslutningar:</span> 4 st 1 1/4 tum NPT, utvändig gänga</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> rostfritt stål 304 och 316L, kopparlödning</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 301 x 126 x 157 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 8,52 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Spola igenom kretsarna och kontrollera kopplingarna då och då.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vad är den till för?</span></p>\n<p>Att överföra värme mellan två vätskor som hålls åtskilda, till exempel till golvvärme.</p>\n<p><span style=\"font-weight: 700\">Vilken gänga har portarna?</span></p>\n<p>Utvändig gänga på 1 1/4 tum, typ NPT.</p>\n<p><span style=\"font-weight: 700\">Följer fästen med?</span></p>\n<p>Ja, två fästen i rostfritt stål.</p>\n<p><span style=\"font-weight: 700\">Hur stor är den?</span></p>\n<p>301 x 126 x 157 mm och 8,52 kg med tillbehör.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Montera ett smutsfilter före värmeväxlaren så att plattorna hålls rena.</li>\n<li>Låt en kunnig rörläggare koppla in den mot värmesystemet.</li>\n</ul>",
+   "seoTitel": "Plattvärmeväxlare 50 plattor 127 x 305 mm | Fyndplats",
+   "seoBesk": "Lödd plattvärmeväxlare med 50 plattor i 316L och koppar. 500 000 till 660 000 BTU per timme, 1 1/4 tums NPT-anslutningar och två rostfria fästen.",
+   "media": [
+    {
+     "id": "b379ce_fcd219ed8f0d45ce901ee804e207a3ea~mv2.jpg",
+     "altText": "Lödd plattvärmeväxlare med två fästen bredvid"
+    },
+    {
+     "id": "b379ce_b9d6986d1ae0473188f6b803ca83d302~mv2.jpg",
+     "altText": "Plattvärmeväxlaren i ett pannrum"
+    },
+    {
+     "id": "b379ce_7d4cabea2db149dc8c7421cc87ac3eb2~mv2.jpg",
+     "altText": "Plattvärmeväxlaren snett framifrån med fästena"
+    },
+    {
+     "id": "b379ce_ab09f14022364406a92daaab174dc2d2~mv2.jpg",
+     "altText": "Värmeväxlaren stående med fyra anslutningar"
+    },
+    {
+     "id": "b379ce_2066259ec7fe4a6a8b6d39e0b0c2a33a~mv2.jpg",
+     "altText": "Värmeväxlaren liggande sedd från sidan"
+    },
+    {
+     "id": "b379ce_5d804d751c4a474dbe4224a5f32adce9~mv2.jpg",
+     "altText": "Framsidan med etikett och anslutningar"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Värme, ventilation & AC"
+   ],
+   "sku": "FP-plattvvx-50pl",
+   "variantId": "e056052f-3a60-46f0-9182-9f36d41c7b5e",
+   "textHash": "77074fe48b9296ad",
+   "textTecken": 2478
+  },
+  {
+   "kort": "e2410782",
+   "pid": "e2410782-ed67-45b3-af97-b8e440bdbdd8",
+   "namn": "Plattvärmeväxlare 100 plattor, lödd, koppar och rostfritt stål",
+   "slug": "plattvarmevaxlare-100plattor",
+   "html": "<p>Överför värme mellan två vätskekretsar, till golvvärme, tappvarmvatten eller snösmältning.</p>\n\n<h2>Kompakt och effektiv</h2>\n<p>Plattor på 127 x 305 mm med fiskbensmönster ger virvlar som flyttar värmen bra. Effekten är 1 100 000 till 1 260 000 BTU per timme, omkring 322 till 369 kW.</p>\n\n<h2>Lödd för tryck</h2>\n<p>Plattorna av rostfritt stål 316L är lödda med koppar i kanter och kontaktpunkter och läckagetestade med helium.</p>\n\n<h2>Fyra anslutningar</h2>\n<p>Portarna har utvändig gänga på 1 1/4 tum av amerikansk typ, NPT. Har du andra rörgängor löser en adapter det.</p>\n\n<h2>Stadigt monterad</h2>\n<p>Två fästen i rostfritt stål 304 följer med, så att värmeväxlaren hänger säkert på väggen.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>100 plattor</p></li>\n<li><p>1 100 000 till 1 260 000 BTU per timme</p></li>\n<li><p>Rostfritt stål 316L och koppar</p></li>\n<li><p>1 1/4 tums NPT, utvändig gänga</p></li>\n<li><p>Två rostfria fästen</p></li>\n<li><p>Driftstemperatur upp till 200 grader</p></li>\n<li><p>Vikt 15,2 kg med tillbehör</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Plattor:</span> 100 st, 127 x 305 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 1 100 000 till 1 260 000 BTU per timme</p></li>\n<li><p><span style=\"font-weight: 700\">Verkningsgrad:</span> 90 till 99 procent</p></li>\n<li><p><span style=\"font-weight: 700\">Anslutningar:</span> 4 st 1 1/4 tum NPT, utvändig gänga</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> rostfritt stål 304 och 316L, kopparlödning</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 301 x 126 x 246 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 15,2 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Spola igenom kretsarna och kontrollera kopplingarna då och då.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vad är den till för?</span></p>\n<p>Att överföra värme mellan två vätskor som hålls åtskilda, till exempel till golvvärme.</p>\n<p><span style=\"font-weight: 700\">Vilken gänga har portarna?</span></p>\n<p>Utvändig gänga på 1 1/4 tum, typ NPT.</p>\n<p><span style=\"font-weight: 700\">Följer fästen med?</span></p>\n<p>Ja, två fästen i rostfritt stål.</p>\n<p><span style=\"font-weight: 700\">Hur stor är den?</span></p>\n<p>301 x 126 x 246 mm och 15,2 kg med tillbehör.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Montera ett smutsfilter före värmeväxlaren så att plattorna hålls rena.</li>\n<li>Låt en kunnig rörläggare koppla in den mot värmesystemet.</li>\n</ul>",
+   "seoTitel": "Plattvärmeväxlare 100 plattor 127 x 305 mm | Fyndplats",
+   "seoBesk": "Lödd plattvärmeväxlare med 100 plattor i 316L och koppar. 1 100 000 till 1 260 000 BTU per timme, 1 1/4 tums NPT-anslutningar och två rostfria fästen.",
+   "media": [
+    {
+     "id": "b379ce_93835f5686084f3b85a6bcad54f5458d~mv2.jpg",
+     "altText": "Lödd plattvärmeväxlare med två fästen bredvid"
+    },
+    {
+     "id": "b379ce_605c69c900144817af32a64ede60c283~mv2.jpg",
+     "altText": "Plattvärmeväxlaren i ett pannrum"
+    },
+    {
+     "id": "b379ce_88c2d4dffb62428991fc61556a9fc590~mv2.jpg",
+     "altText": "Plattvärmeväxlaren snett framifrån med fästena"
+    },
+    {
+     "id": "b379ce_9889b8033dcd4d89893aa63619fee3f8~mv2.jpg",
+     "altText": "Värmeväxlaren stående med fyra anslutningar"
+    },
+    {
+     "id": "b379ce_734c5973daf7453da263601089a57207~mv2.jpg",
+     "altText": "Värmeväxlaren liggande sedd från sidan"
+    },
+    {
+     "id": "b379ce_01bea4651898403dacb301c684f8afde~mv2.jpg",
+     "altText": "Framsidan med etikett och anslutningar"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Värme, ventilation & AC"
+   ],
+   "sku": "FP-plattvvx-100pl",
+   "variantId": "ae34d6ff-dbe9-40fd-984f-de847c0c6dec",
+   "textHash": "e5758fd9f55f3199",
+   "textTecken": 2492
+  },
+  {
+   "kort": "f35ac564",
+   "pid": "f35ac564-8187-4063-88ae-52e7511f37c7",
+   "namn": "Plattvärmeväxlare 60 plattor med halvtumsanslutningar",
+   "slug": "plattvarmevaxlare-60-plattor",
+   "html": "<p>En liten och kraftig värmeväxlare som flyttar värme mellan två kretsar.</p>\n\n<h2>Liten men effektiv</h2>\n<p>De korrugerade plattorna skapar turbulens där de två medierna går åt motsatta håll, så att värmen överförs snabbt.</p>\n\n<h2>Lödd och robust</h2>\n<p>Plattorna av rostfritt stål 316L är ihoplödda med koppar i kanter och kontaktpunkter och tål högt tryck och hög temperatur.</p>\n\n<h2>Halvtumsportar</h2>\n<p>Fyra förtjockade portar med invändig BSP-gänga på 1/2 tum gör kopplingen enkel.</p>\n\n<h2>Många användningar</h2>\n<p>Vattenburen uppvärmning, oljekylning samt förångare och kondensor för köldmedium.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>60 plattor av 316L</p></li>\n<li><p>Fyra BSP-portar på 1/2 tum</p></li>\n<li><p>Max tryck 3,0 MPa</p></li>\n<li><p>Temperatur minus 196 till 225 grader</p></li>\n<li><p>19,4 x 7,2 x 16,1 cm</p></li>\n<li><p>Koppar i lödningen</p></li>\n<li><p>Två monteringsfästen</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Plattor:</span> 60 st</p></li>\n<li><p><span style=\"font-weight: 700\">Portar:</span> 1/2 tum BSP, invändig gänga</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> rostfritt stål 316L och koppar</p></li>\n<li><p><span style=\"font-weight: 700\">Max tryck:</span> 3,0 MPa</p></li>\n<li><p><span style=\"font-weight: 700\">Temperatur:</span> minus 196 till 225 grader C</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 19,4 x 7,2 x 16,1 cm</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Spola igenom värmeväxlaren då och då så att avlagringar hålls borta.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken gänga har portarna?</span></p>\n<p>Invändig BSP-gänga på 1/2 tum.</p>\n<p><span style=\"font-weight: 700\">Hur högt tryck klarar den?</span></p>\n<p>Upp till 3,0 MPa.</p>\n<p><span style=\"font-weight: 700\">Hur stor är den?</span></p>\n<p>19,4 x 7,2 x 16,1 cm.</p>\n<p><span style=\"font-weight: 700\">Vad kan den användas till?</span></p>\n<p>Vattenburen värme, oljekylning och som förångare eller kondensor.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Montera ett smutsfilter före värmeväxlaren så att plattorna hålls rena.</li>\n<li>Låt en kunnig person ansluta den i trycksatta system.</li>\n</ul>",
+   "seoTitel": "Plattvärmeväxlare 60 plattor, 1/2 tum BSP | Fyndplats",
+   "seoBesk": "Lödd plattvärmeväxlare med 60 plattor i 316L och koppar, fyra 1/2 tums BSP-portar och max 3,0 MPa. Kompakt mått 19,4 x 7,2 x 16,1 cm.",
+   "media": [
+    {
+     "id": "b379ce_a8933e922eca4bed978a51b4f6183f25~mv2.jpg",
+     "altText": "Värmeväxlaren med måtten utritade"
+    },
+    {
+     "id": "b379ce_31b4098332604205865bbaa0d65d07d0~mv2.jpg",
+     "altText": "De två monteringsfästena"
+    },
+    {
+     "id": "b379ce_0237a415cc52415fa42b77326c2649f6~mv2.jpg",
+     "altText": "Värmeväxlaren liggande med portarna uppåt"
+    },
+    {
+     "id": "b379ce_3984f64077a74b9a86850bd076b88166~mv2.jpg",
+     "altText": "Värmeväxlarens baksida med kopparfärgade plattor"
+    },
+    {
+     "id": "b379ce_8ccadb8bebfb4aebb813f90ec43bf3c6~mv2.jpg",
+     "altText": "Värmeväxlaren monterad med fästena"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Värme, ventilation & AC"
+   ],
+   "sku": "FP-plattvvx-60pl",
+   "variantId": "5b5426e7-d891-4182-9fe6-fc8cd1a21f6c",
+   "textHash": "62a27a59d9c53c09",
+   "textTecken": 2190
+  },
+  {
+   "kort": "e4e7d499",
+   "pid": "e4e7d499-1303-4710-83e3-8f3174593d16",
+   "namn": "Luftdomkraft 3 ton med tre bälgar och långt handtag",
+   "slug": "luftdomkraft-3-ton-tre-balgar",
+   "html": "<p>Lyft bilen på några sekunder med tryckluft, direkt från handtaget.</p>\n\n<h2>Snabbt lyft</h2>\n<p>Koppla in kompressorn och styr med ventilerna på handtaget. Bälgarna höjer bilen på några sekunder.</p>\n\n<h2>Stort lyftområde</h2>\n<p>Från 140 mm till 450 mm, så att den går under låga bilar och räcker till högre fordon.</p>\n\n<h2>Lätt att rulla fram</h2>\n<p>Det långa handtaget går att vinkla och två hjul gör att du placerar domkraften där den ska vara.</p>\n\n<h2>Stabil och tålig</h2>\n<p>Sex stålrör, tjocka gummibälgar och en halkfri gummiplatta ger ett säkert stöd. Basen är rostskyddad med pulverlack.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Lastkapacitet 3 ton</p></li>\n<li><p>Lyfthöjd 140 till 450 mm</p></li>\n<li><p>Tre gummibälgar</p></li>\n<li><p>Ventiler på handtaget</p></li>\n<li><p>Två hjul</p></li>\n<li><p>Halkfri gummiplatta</p></li>\n<li><p>Vikt 16,2 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Lastkapacitet:</span> 3 ton</p></li>\n<li><p><span style=\"font-weight: 700\">Lyfthöjd:</span> 140 till 450 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Arbetstryck:</span> 0,8 till 1,0 MPa</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 340 x 250 x 450 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 16,2 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av bälgarna efter användning och förvara domkraften torrt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vad driver den?</span></p>\n<p>Tryckluft från en kompressor, med arbetstryck 0,8 till 1,0 MPa.</p>\n<p><span style=\"font-weight: 700\">Hur högt lyfter den?</span></p>\n<p>Från 140 till 450 mm.</p>\n<p><span style=\"font-weight: 700\">Hur mycket klarar den?</span></p>\n<p>Upp till 3 ton.</p>\n<p><span style=\"font-weight: 700\">Hur väger den?</span></p>\n<p>16,2 kg, och den rullar på två hjul.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Ställ pallbockar under bilen innan du arbetar under den.</li>\n<li>Lyft på plant och hårt underlag med handbromsen i.</li>\n</ul>",
+   "seoTitel": "Luftdomkraft 3 ton med tre bälgar | Fyndplats",
+   "seoBesk": "Pneumatisk luftdomkraft med tre bälgar, lyfthöjd 140 till 450 mm och 3 ton lastkapacitet. Ventiler på handtaget, två hjul och gummiplatta.",
+   "media": [
+    {
+     "id": "b379ce_65cd815a5c5e43a7807cac43bf5abf28~mv2.jpg",
+     "altText": "Luftdomkraft med bälgarna nedsänkta och långt handtag"
+    },
+    {
+     "id": "b379ce_4fad140cda254a8f897c54c5fd18c6bb~mv2.jpg",
+     "altText": "Domkraften under en bil med bälgarna utfällda"
+    },
+    {
+     "id": "b379ce_e57e81f68e544fd39c44e6fc27da66f3~mv2.jpg",
+     "altText": "Domkraften utfälld med en liten bild av den nedsänkt"
+    },
+    {
+     "id": "b379ce_e262518c9cf3407983554678a910dc1a~mv2.jpg",
+     "altText": "Domkraften nedsänkt sedd från sidan"
+    },
+    {
+     "id": "b379ce_51f31502f9f2454ea71012203c9ff1eb~mv2.jpg",
+     "altText": "Domkraften nedsänkt med hjulen synliga"
+    },
+    {
+     "id": "b379ce_c93cdc7753b14d7b9bd0a5f16b1af653~mv2.jpg",
+     "altText": "Domkraften utfälld sedd snett bakifrån"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Domkrafter & billyftar"
+   ],
+   "sku": "FP-luftdomkraft-3t",
+   "variantId": "4f16b690-796d-41c9-b377-60f50868217d",
+   "textHash": "0fa59822fb80ceea",
+   "textTecken": 1987
+  },
+  {
+   "kort": "70f11f43",
+   "pid": "70f11f43-2787-41c9-ad33-bdd87956cd56",
+   "namn": "Elektrisk domkraft 5 ton med luftpump, 12 V, orange",
+   "slug": "elektrisk-domkraft-5-ton-orange",
+   "html": "<p>Byt däck och pumpa upp hjulet vid vägkanten med samma verktyg.</p>\n\n<h2>Lyfter med en knapp</h2>\n<p>Domkraften går på 12 V och höjer bilen mellan 155 och 450 mm. Det passar sedan, SUV, MPV och pickup.</p>\n\n<h2>Pumpar däcket</h2>\n<p>Den inbyggda luftpumpen ger 21,67 liter per minut upp till 150 psi och visar trycket medan du pumpar.</p>\n\n<h2>Stadigt stöd</h2>\n<p>Räfflat lyfthuvud och bas i aluminiumlegering håller bilen stilla under lyftet.</p>\n\n<h2>Redo vid stopp</h2>\n<p>LED-lampan lyser upp i mörkret och säkerhetshammaren krossar en ruta i nödläge. Allt ryms i lådan med varningstriangel.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Lastkapacitet 5 ton</p></li>\n<li><p>Lyfthöjd 155 till 450 mm</p></li>\n<li><p>Inbyggd luftpump</p></li>\n<li><p>Går på 12 V</p></li>\n<li><p>LED-lampa</p></li>\n<li><p>Säkerhetshammare</p></li>\n<li><p>Vikt 6,2 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Lastkapacitet:</span> 5 ton</p></li>\n<li><p><span style=\"font-weight: 700\">Lyfthöjd:</span> 155 till 450 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 12 V</p></li>\n<li><p><span style=\"font-weight: 700\">Luftflöde:</span> 21,67 liter per minut</p></li>\n<li><p><span style=\"font-weight: 700\">Max tryck:</span> 150 psi</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 370 x 170 x 270 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 6,2 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av domkraften efter användning och förvara den i lådan.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vad driver den?</span></p>\n<p>12 V, från bilens eluttag eller batteri.</p>\n<p><span style=\"font-weight: 700\">Kan jag pumpa däck med den?</span></p>\n<p>Ja, den har en inbyggd luftpump med tryckvisning.</p>\n<p><span style=\"font-weight: 700\">Hur högt lyfter den?</span></p>\n<p>Från 155 till 450 mm.</p>\n<p><span style=\"font-weight: 700\">Vilka bilar passar den?</span></p>\n<p>Sedan, SUV, MPV och pickup upp till 5 ton.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Ställ pallbockar under bilen innan du arbetar under den.</li>\n<li>Lyft på plant och hårt underlag med handbromsen i.</li>\n</ul>",
+   "seoTitel": "Elektrisk domkraft 5 ton med luftpump 12 V | Fyndplats",
+   "seoBesk": "Elektrisk hydraulisk domkraft för 12 V med inbyggd luftpump, lyfthöjd 155 till 450 mm och 5 ton. LED-ljus och säkerhetshammare i förvaringslådan.",
+   "media": [
+    {
+     "id": "b379ce_0a48639509cf4fbf8ca4c1b6669ef5f5~mv2.jpg",
+     "altText": "Orange elektrisk domkraft med utfälld lyftpelare"
+    },
+    {
+     "id": "b379ce_2fc5b5f99f3b4abbadfe8dfc97573d1e~mv2.jpg",
+     "altText": "En man pumpar ett däck med domkraftens luftslang"
+    },
+    {
+     "id": "b379ce_bf83ad51ad484da8941a51f9dc422180~mv2.jpg",
+     "altText": "Domkraften snett uppifrån med manometer"
+    },
+    {
+     "id": "b379ce_ee9c0ab071874b8aa6a53a47ff719aee~mv2.jpg",
+     "altText": "Domkraften sedd bakifrån med sladden"
+    },
+    {
+     "id": "b379ce_bfecec5b56194bc9a9ed5bd4ace9cfd4~mv2.jpg",
+     "altText": "Domkraften med lyftpelaren nedfälld och lampan framtill"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Domkrafter & billyftar"
+   ],
+   "sku": "FP-eldomkraft-5t-orange",
+   "variantId": "1a2b63a9-747a-408c-9ef5-a69d9147be61",
+   "textHash": "be4ba226de50d23c",
+   "textTecken": 2139
+  },
+  {
+   "kort": "092c658e",
+   "pid": "092c658e-c352-43bc-b356-5566bc615039",
+   "namn": "Luftdriven fettpump 40 liter med slang och fettspruta",
+   "slug": "fettpump-luftdriven-40-liter",
+   "html": "<p>Smörj bilar och maskiner direkt ur tunnan, med tryckluften som gör jobbet.</p>\n\n<h2>Stor behållare</h2>\n<p>40 liter fett räcker länge och du fyller på sällan. Den passar bilverkstad, lantbruk och båtvarv.</p>\n\n<h2>Hög kapacitet</h2>\n<p>Tryckförhållandet 50:1 pumpar upp till 740 g fett per minut och klarar fett av klass 0 till 3.</p>\n\n<h2>Lätt att flytta</h2>\n<p>Fyra hjul och ett brett handtag gör att du rullar pumpen dit maskinen står.</p>\n\n<h2>Vridbart munstycke</h2>\n<p>Fettsprutans munstycke snurrar fritt ett helt varv och hänger på sin krok när du tar paus. Slangen tål 60 MPa.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>40 liters behållare</p></li>\n<li><p>Tryckförhållande 50:1</p></li>\n<li><p>Upp till 740 g per minut</p></li>\n<li><p>Fettklass 0 till 3</p></li>\n<li><p>Lufttryck 0,6 till 0,8 MPa</p></li>\n<li><p>Fyra hjul</p></li>\n<li><p>Vikt 14,55 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Volym:</span> 40 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Tryckförhållande:</span> 50:1</p></li>\n<li><p><span style=\"font-weight: 700\">Flöde:</span> upp till 740 g per minut</p></li>\n<li><p><span style=\"font-weight: 700\">Fettklass:</span> 0 till 3</p></li>\n<li><p><span style=\"font-weight: 700\">Lufttryck:</span> 0,6 till 0,8 MPa</p></li>\n<li><p><span style=\"font-weight: 700\">Koppling:</span> NPT</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 475 x 365 x 870 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 14,55 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Håll fettet fritt från smuts och torka av sprutan efter användning.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vad driver den?</span></p>\n<p>Tryckluft på 0,6 till 0,8 MPa.</p>\n<p><span style=\"font-weight: 700\">Vilket fett kan jag använda?</span></p>\n<p>Fett av klass 0 till 3.</p>\n<p><span style=\"font-weight: 700\">Hur mycket rymmer den?</span></p>\n<p>40 liter.</p>\n<p><span style=\"font-weight: 700\">Vilken koppling har den?</span></p>\n<p>NPT, en amerikansk gänga, så ha gärna en adapter till hands.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Håll munstycket vänt bort från kroppen eftersom fett under högt tryck kan tränga in i huden.</li>\n<li>Koppla bort tryckluften före underhåll.</li>\n</ul>",
+   "seoTitel": "Luftdriven fettpump 40 liter med slang | Fyndplats",
+   "seoBesk": "Pneumatisk fettpump med 40 liters behållare, tryckförhållande 50:1, upp till 740 g fett per minut, högtrycksslang, fettspruta och fyra hjul.",
+   "media": [
+    {
+     "id": "b379ce_957f688da58a4306b4349af07f2dd55f~mv2.jpg",
+     "altText": "Orange fettpump på hjul bredvid fettsprutan och smådelar"
+    },
+    {
+     "id": "b379ce_db3f70aad4434c7fb59383b7304a570d~mv2.jpg",
+     "altText": "Fettpumpen på en byggarbetsplats bredvid en grävmaskin"
+    },
+    {
+     "id": "b379ce_516947a6176443cbb490fd9c36771e2c~mv2.jpg",
+     "altText": "Fettpumpen framifrån med fettspruta och tillbehör"
+    },
+    {
+     "id": "b379ce_e0b02a85169b409983e431e89c7ac479~mv2.jpg",
+     "altText": "Fettpumpen sedd framifrån"
+    },
+    {
+     "id": "b379ce_20e7e2338651411196062fb0c55c26c9~mv2.jpg",
+     "altText": "Fettpumpen snett framifrån med sprutan på kroken"
+    },
+    {
+     "id": "b379ce_fd72453279144cd3bc7851fb3d395410~mv2.jpg",
+     "altText": "Fettpumpen bakifrån med handtaget"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Verkstadsutrustning"
+   ],
+   "sku": "FP-fettpump-40l",
+   "variantId": "00197488-2f75-472c-a62c-9ec956c4e8e9",
+   "textHash": "9d32728edf048273",
+   "textTecken": 2233
+  },
+  {
+   "kort": "3c17fae0",
+   "pid": "3c17fae0-b0ef-4a4a-92fd-f910e1a951d7",
+   "namn": "Högtryckstvättpump 241 bar, horisontell axel 19 mm",
+   "slug": "hogtryckstvattpump-horisontell-axel",
+   "html": "<p>Byt pumpen och ge den gamla högtryckstvätten nytt tryck.</p>\n\n<h2>Kraft för utomhusjobb</h2>\n<p>Pumpen ger upp till 241 bar och 9,5 liter per minut. Rekommenderat arbetstryck är 210 bar för lång livslängd.</p>\n\n<h2>Passar många motorer</h2>\n<p>Gjord för horisontell axel på 19,05 mm på motorer om 6,5 till 7 hk med standard SAE-bultmönster.</p>\n\n<h2>Allt för montering</h2>\n<p>Fem munstycken, rengöringsstift, sifonslang, två axelkilar, fyra fjäderbrickor och fyra bultar M8 x 25 mm följer med.</p>\n\n<h2>Tålig yta</h2>\n<p>Pumphuset i anodiserad aluminium står emot korrosion, och vevhuset är underhållsfritt.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Upp till 241 bar</p></li>\n<li><p>9,5 liter per minut</p></li>\n<li><p>Axel 19,05 mm, horisontell</p></li>\n<li><p>För motorer 6,5 till 7 hk</p></li>\n<li><p>Fem munstycken</p></li>\n<li><p>Underhållsfritt vevhus</p></li>\n<li><p>Vikt 2,77 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Max tryck:</span> 241 bar</p></li>\n<li><p><span style=\"font-weight: 700\">Rekommenderat tryck:</span> 210 bar</p></li>\n<li><p><span style=\"font-weight: 700\">Flöde:</span> 9,5 liter per minut</p></li>\n<li><p><span style=\"font-weight: 700\">Axel:</span> 19,05 mm horisontell</p></li>\n<li><p><span style=\"font-weight: 700\">Motor:</span> 6,5 till 7 hk</p></li>\n<li><p><span style=\"font-weight: 700\">Inlopp:</span> 3/4 tum NH, amerikansk trädgårdsgänga</p></li>\n<li><p><span style=\"font-weight: 700\">Utlopp:</span> M22 x 1,5</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 2,77 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Spola pumpen ren efter användning och skydda den mot frost.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Passar den min motor?</span></p>\n<p>Den har horisontell axel på 19,05 mm och passar de flesta motorer om 6,5 till 7 hk med SAE-bultmönster.</p>\n<p><span style=\"font-weight: 700\">Vilken gänga har inloppet?</span></p>\n<p>3/4 tum NH, en amerikansk trädgårdsgänga, så räkna med en adapter.</p>\n<p><span style=\"font-weight: 700\">Vad följer med?</span></p>\n<p>Fem munstycken, rengöringsstift, sifonslang, axelkilar, brickor och bultar.</p>\n<p><span style=\"font-weight: 700\">Vilket tryck ska jag köra på?</span></p>\n<p>Omkring 210 bar ger längst livslängd.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Stäng av motorn och släpp trycket innan du byter delar.</li>\n<li>Rikta munstycket bort från människor och djur.</li>\n</ul>",
+   "seoTitel": "Högtryckstvättpump 241 bar, axel 19 mm | Fyndplats",
+   "seoBesk": "Utbytespump för högtryckstvätt med horisontell axel 19,05 mm. 241 bar, 9,5 liter per minut, fem munstycken, sifonslang och bultar.",
+   "media": [
+    {
+     "id": "b379ce_586290606ceb450e8a38f7d466943c6b~mv2.jpg",
+     "altText": "Högtryckspump med fem munstycken, slang och bultar"
+    },
+    {
+     "id": "b379ce_76a8005b4720410e893930a1b727e5d2~mv2.jpg",
+     "altText": "Pumpen framför en högtryckstvätt på gräset"
+    },
+    {
+     "id": "b379ce_6b03d0d5c48a442e8c06498469d86a08~mv2.jpg",
+     "altText": "Pumpen snett framifrån med tillbehören"
+    },
+    {
+     "id": "b379ce_07206c59001f4fd0b561e0c50e8085cc~mv2.jpg",
+     "altText": "Pumpen sedd ovanifrån med anslutningarna"
+    },
+    {
+     "id": "b379ce_2bca7c7579154e5c9debbc9de4ca4183~mv2.jpg",
+     "altText": "Pumpen sedd från sidan"
+    },
+    {
+     "id": "b379ce_c943be6741e34b339b74f6a7969aa787~mv2.jpg",
+     "altText": "Pumpen med utloppet i mässing"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Högtryckstvättar & rengöring"
+   ],
+   "sku": "FP-hogtryckspump-241",
+   "variantId": "91612808-a193-48c7-8b67-bdc64d253df3",
+   "textHash": "1bd7cbc32e362443",
+   "textTecken": 2410
+  },
+  {
+   "kort": "e981ac42",
+   "pid": "e981ac42-74bf-4b9a-a19c-f45c09d61635",
+   "namn": "Högtrycksbränslepump för Hyundai och Kia 1,6 liter, 2015 till 2018",
+   "slug": "hogtrycksbranslepump-hyundai-kia",
+   "html": "<p>En ersättningspump i rostfritt stål till din Hyundai eller Kia med 1,6-litersmotor.</p>\n\n<h2>Passform Hyundai</h2>\n<p>Accent och Sonata 2015 till 2017, Tucson 2016 till 2018 och Veloster 2016 till 2017, alla med radfyra på 1,6 liter.</p>\n\n<h2>Passform Kia</h2>\n<p>Forte5 2017 till 2018, Optima 2016 till 2017 och Rio 2015 till 2017 med samma motorstorlek.</p>\n\n<h2>Byggd för tryck</h2>\n<p>Rostfritt stål står emot slitage, korrosion och värme. Flödet är 50 till 80 liter per timme vid 0,5 MPa.</p>\n\n<h2>Tät montering</h2>\n<p>Inlopps och utloppsventilerna är dimensionerade som originalet för en läckagefri anslutning.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>För Hyundai och Kia 1,6 liter</p></li>\n<li><p>Årsmodell 2015 till 2018</p></li>\n<li><p>12 V likström</p></li>\n<li><p>Flöde 50 till 80 liter per timme</p></li>\n<li><p>Rostfritt stål</p></li>\n<li><p>Vikt 0,8 kg</p></li>\n<li><p>Mått 120 x 95 x 90 mm</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Passar:</span> Hyundai Accent, Sonata, Tucson, Veloster och Kia Forte5, Optima, Rio</p></li>\n<li><p><span style=\"font-weight: 700\">Motor:</span> radfyra 1,6 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 12 V likström</p></li>\n<li><p><span style=\"font-weight: 700\">Ström:</span> högst 0,8 A</p></li>\n<li><p><span style=\"font-weight: 700\">Flöde:</span> 50 till 80 liter per timme vid 0,5 MPa</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 120 x 95 x 90 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 0,8 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Byt gärna packningar och kontrollera anslutningarna vid monteringen.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka bilar passar den?</span></p>\n<p>Hyundai Accent, Sonata, Tucson och Veloster samt Kia Forte5, Optima och Rio med 1,6-litersmotor, inom årsmodellerna i listan ovan.</p>\n<p><span style=\"font-weight: 700\">Hur vet jag att den passar?</span></p>\n<p>Jämför kontakt, fäste och anslutningar med originalpumpen innan du beställer.</p>\n<p><span style=\"font-weight: 700\">Vilken spänning har den?</span></p>\n<p>12 V likström.</p>\n<p><span style=\"font-weight: 700\">Vem ska montera den?</span></p>\n<p>En verkstad, eftersom bränslesystemet står under högt tryck.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Släpp bränsletrycket innan pumpen lossas och arbeta med god ventilation.</li>\n<li>Låt en verkstad montera pumpen om du är osäker.</li>\n</ul>",
+   "seoTitel": "Högtrycksbränslepump Hyundai och Kia 1,6 | Fyndplats",
+   "seoBesk": "Högtrycksbränslepump på 12 V för flera Hyundai och Kia med 1,6 liters fyrcylindrig motor, årsmodell 2015 till 2018.",
+   "media": [
+    {
+     "id": "b379ce_e001bd9e61394c079184b5a5802d1e3b~mv2.jpg",
+     "altText": "Högtrycksbränslepump i stål med kontakt och fjäder"
+    },
+    {
+     "id": "b379ce_ceef12dbb74a44d9bdb4363745f00bfd~mv2.jpg",
+     "altText": "Händer håller pumpen ovanför en motor"
+    },
+    {
+     "id": "b379ce_cc3ca00ee97f4d6c82d0c6fa65f27c37~mv2.jpg",
+     "altText": "Pumpen sedd från sidan med anslutningsrör"
+    },
+    {
+     "id": "b379ce_629d8708e9ee4112b2a6fd800cbeacc6~mv2.jpg",
+     "altText": "Pumpen snett uppifrån med fjädern nedåt"
+    },
+    {
+     "id": "b379ce_885ec16e76c94ff7a0bc7dc49c7f61bb~mv2.jpg",
+     "altText": "Pumpen sedd ovanifrån"
+    },
+    {
+     "id": "b379ce_af64a91fe6ec4a6baaa107a5e068fd62~mv2.jpg",
+     "altText": "Pumpen med fästflänsen och kontakten"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Bildelar"
+   ],
+   "sku": "FP-branslepump-hyundai-kia",
+   "variantId": "dca38c67-d341-48c9-9f0e-3d05251e178e",
+   "textHash": "9252b8d7575c7b48",
+   "textTecken": 2432
+  },
+  {
+   "kort": "f3bc28b0",
+   "pid": "f3bc28b0-2f89-4e8a-9c10-5047490d7f6c",
+   "namn": "Digitalt vattenpass 1200 mm, magnetiskt med LED-display",
+   "slug": "digitalt-vattenpass-1200mm",
+   "html": "<p>Läs av lutningen i siffror, och sätt fast passet på stål så att händerna blir fria.</p>\n\n<h2>Tydliga siffror</h2>\n<p>Den belysta displayen visar vinkeln direkt och vänder sig när passet hålls upp och ner. Ett pip bekräftar 0 och 90 grader.</p>\n\n<h2>Fyra enheter</h2>\n<p>Växla mellan grader, procent, mm per meter och tum per fot efter jobbet.</p>\n\n<h2>Magnetisk bas</h2>\n<p>Starka magneter håller passet mot metall när du justerar stolpar, rör och räcken.</p>\n\n<h2>För byggarbetet</h2>\n<p>Hölje i aluminiumlegering, stänkskydd IP54 och libeller för 0, 45 och 90 grader. Väska med axelrem följer med.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Längd 1200 mm</p></li>\n<li><p>Magnetisk bas</p></li>\n<li><p>Belyst display</p></li>\n<li><p>Noggrannhet 0,1 grader vid 0 och 90</p></li>\n<li><p>Libeller för 0, 45 och 90 grader</p></li>\n<li><p>IP54 mot stänk</p></li>\n<li><p>Vikt 1,1 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Längd:</span> 1200 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 1200 x 30 x 64,5 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Noggrannhet:</span> 0,1 grader vid 0 och 90, annars 0,2 grader</p></li>\n<li><p><span style=\"font-weight: 700\">Upplösning:</span> 0,05 grader</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> aluminiumlegering</p></li>\n<li><p><span style=\"font-weight: 700\">Skyddsklass:</span> IP54</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 1,1 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av passet efter dagen och förvara det i väskan så att libellerna skyddas.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur exakt är det?</span></p>\n<p>0,1 grader vid 0 och 90 grader och 0,2 grader i andra vinklar.</p>\n<p><span style=\"font-weight: 700\">Sitter det på metall?</span></p>\n<p>Ja, basen har starka magneter.</p>\n<p><span style=\"font-weight: 700\">Kan jag läsa av i procent?</span></p>\n<p>Ja, du växlar mellan grader, procent, mm per meter och tum per fot.</p>\n<p><span style=\"font-weight: 700\">Hur långt är det?</span></p>\n<p>1200 mm.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Skydda passet mot slag så att mätningen förblir exakt.</li>\n<li>Håll passet på avstånd från elektronik som störs av magneter.</li>\n</ul>",
+   "seoTitel": "Digitalt vattenpass 1200 mm, magnetiskt | Fyndplats",
+   "seoBesk": "Magnetiskt digitalt vattenpass på 1200 mm med belyst display, tre libeller, IP54 och väska. Noggrannhet 0,1 grader vid 0 och 90 grader.",
+   "media": [
+    {
+     "id": "b379ce_075931aab6f749bb81879bd31de0bffd~mv2.jpg",
+     "altText": "Svart vattenpass med orange detaljer sett framifrån"
+    },
+    {
+     "id": "b379ce_898900349c2d422fb169aa620f06d724~mv2.jpg",
+     "altText": "Vattenpasset i jord med damm runt om"
+    },
+    {
+     "id": "b379ce_b156485a58c6415f8b319688287ecbda~mv2.jpg",
+     "altText": "Vattenpasset med väska och närbilder på libellerna"
+    },
+    {
+     "id": "b379ce_9a9c60725ffe4ef9a307f4eb9b51fb15~mv2.jpg",
+     "altText": "Vattenpasset stående på högkant"
+    },
+    {
+     "id": "b379ce_6994cf3a864544349ff3a0dd9432be49~mv2.jpg",
+     "altText": "Vattenpasset snett framifrån"
+    },
+    {
+     "id": "b379ce_9e66e6d8edaf4b30a04843701a64cab7~mv2.jpg",
+     "altText": "Vattenpasset sett från sidan med displayen"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Handverktyg"
+   ],
+   "sku": "FP-vattenpass-digitalt-1200",
+   "variantId": "877d712b-8f21-4409-a69e-3a61d9638466",
+   "textHash": "93657ffe91df0342",
+   "textTecken": 2235
+  },
+  {
+   "kort": "104cd027",
+   "pid": "104cd027-c35b-4ab1-8187-3aa1c9341db6",
+   "namn": "Motorcykelställ för fram och bakhjul, 360 kg, rött",
+   "slug": "motorcykelstall-fram-och-bak",
+   "html": "<p>Lyft motorcykeln på några sekunder när det är dags för däck, olja eller tvätt.</p>\n\n<h2>Fram och bak</h2>\n<p>Ett ställ för framgaffeln och ett för baksvingen, så att hela motorcykeln står på ställ.</p>\n\n<h2>Ställbara bredder</h2>\n<p>Framhuvudet går från 15 till 23 cm. Bak finns ett U-format huvud för 21 till 33 cm och ett L-format för 23 till 33 cm.</p>\n\n<h2>Stadiga i stål</h2>\n<p>Kraftiga stålrör, förstärkta klämmor och triangelformad bas håller cykeln stilla även under längre tid.</p>\n\n<h2>Rullar lätt</h2>\n<p>Plasthjul och långt handtag gör att du lyfter och flyttar med mindre slit på ryggen.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Upp till 360 kg tillsammans</p></li>\n<li><p>Fram och bakställ</p></li>\n<li><p>Justerbara gaffelhuvuden</p></li>\n<li><p>Däckaxel upp till 33 cm</p></li>\n<li><p>Halkfria gummiskydd</p></li>\n<li><p>Hjul på ställen</p></li>\n<li><p>Vikt 8,76 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Lastkapacitet:</span> 360 kg för båda</p></li>\n<li><p><span style=\"font-weight: 700\">Framställ:</span> 680 x 450 x 350 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Bakställ:</span> 770 x 540 x 350 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Gaffelbredd fram:</span> 15 till 23 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Bredd bak:</span> 21 till 33 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> stål</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 8,76 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka bort olja och smuts från ställen och smörj hjulen då och då.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka motorcyklar passar de?</span></p>\n<p>De flesta cyklar med en däckaxel på högst 33 cm, till exempel Yamaha, Honda, Kawasaki och Suzuki.</p>\n<p><span style=\"font-weight: 700\">Hur mycket bär de?</span></p>\n<p>Tillsammans upp till 360 kg.</p>\n<p><span style=\"font-weight: 700\">Vad får jag?</span></p>\n<p>Ett framställ, ett bakställ och gaffelhuvuden i olika former.</p>\n<p><span style=\"font-weight: 700\">Skyddas motorcykeln?</span></p>\n<p>Gaffelhuvudena har halkfria gummiskydd.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Ställ motorcykeln på plant och hårt underlag när du lyfter.</li>\n<li>Kontrollera att gaffelhuvudena sitter rätt innan du släpper taget.</li>\n</ul>",
+   "seoTitel": "Motorcykelställ fram och bak, 360 kg, rött | Fyndplats",
+   "seoBesk": "Två motorcykelställ i stål för fram och bakhjul med justerbara gaffelhuvuden, hjul och gummiskydd. Tillsammans bär de upp till 360 kg.",
+   "media": [
+    {
+     "id": "b379ce_d7918fc70764476ca74c020116336991~mv2.jpg",
+     "altText": "Två röda motorcykelställ för fram och bakhjul"
+    },
+    {
+     "id": "b379ce_bb59717227c548808f774c500bc31e26~mv2.jpg",
+     "altText": "Crossmotorcykel uppställd på båda ställen i ett garage"
+    },
+    {
+     "id": "b379ce_b7169c6055cc4d6585f379dd33966b63~mv2.jpg",
+     "altText": "Ställen med olika gaffelhuvuden och en motorcykel bredvid"
+    },
+    {
+     "id": "b379ce_d2a07246ed644040adc54bed613de356~mv2.jpg",
+     "altText": "De båda ställen sedda snett uppifrån"
+    },
+    {
+     "id": "b379ce_9215b654d4ab410db77a0c87d15338db~mv2.jpg",
+     "altText": "En motorcykel lyft med ställ fram och bak"
+    },
+    {
+     "id": "b379ce_8ef6f1e9bd88440d865fc220c740df1a~mv2.jpg",
+     "altText": "Ställen med gaffelhuvuden och hjul"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Verkstadsutrustning"
+   ],
+   "sku": "FP-mc-stall-fram-bak",
+   "variantId": "1a6b46a9-e137-4da5-bc78-abc41825fb9f",
+   "textHash": "eefe19e5fcc0c9c7",
+   "textTecken": 2290
+  },
+  {
+   "kort": "c5c3ac27",
+   "pid": "c5c3ac27-6135-4e7e-aaba-62d51977e2e3",
+   "namn": "Motorcykeltoppbox 65 liter i aluminium med lås, svart",
+   "slug": "motorcykeltoppbox-65-liter-aluminium",
+   "html": "<p>Plats för hjälm, regnkläder och packning bakom sadeln, med lås.</p>\n\n<h2>Rymlig</h2>\n<p>65 liter räcker till hjälm, regnjacka, handskar, skor och flaskor på dagsturen eller semesterresan.</p>\n\n<h2>Robust skal</h2>\n<p>Aluminium i 1,5 mm tjocklek med förstärkta hörn tål stötar. Det tätade locket står emot regn och damm.</p>\n\n<h2>Mjuk insida</h2>\n<p>Det avtagbara läderfodret skyddar sakerna i lådan.</p>\n\n<h2>Monteras på räcket</h2>\n<p>Basen har 25 hål och skruvas fast på motorcykelns pakethållare. Ryggkudde, reflexer och nycklar följer med.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>65 liter</p></li>\n<li><p>1,5 mm aluminium</p></li>\n<li><p>Lås i rostfritt stål</p></li>\n<li><p>Avtagbart läderfoder</p></li>\n<li><p>Monteringsbas med 25 hål</p></li>\n<li><p>Ryggkudde och reflexer</p></li>\n<li><p>Vikt 8,45 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Volym:</span> 65 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> aluminiumlegering 1,5 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 588 x 444 x 348 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> svart</p></li>\n<li><p><span style=\"font-weight: 700\">Lås:</span> rostfritt stål</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 8,45 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av boxen med fuktig trasa och kontrollera skruvarna till fästet.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Passar den min motorcykel?</span></p>\n<p>Den skruvas fast på pakethållaren. Basen har 25 hål och passar många modeller, bland annat Harley och Yamaha.</p>\n<p><span style=\"font-weight: 700\">Går den att låsa?</span></p>\n<p>Ja, lås i rostfritt stål och nycklar följer med.</p>\n<p><span style=\"font-weight: 700\">Hur mycket rymmer den?</span></p>\n<p>65 liter.</p>\n<p><span style=\"font-weight: 700\">Tål den regn?</span></p>\n<p>Ja, locket är tätat mot regn och damm.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Kontrollera fästet efter de första milen och sedan då och då.</li>\n<li>Håll packningen lätt och jämnt fördelad så att körningen påverkas så lite som möjligt.</li>\n</ul>",
+   "seoTitel": "Motorcykeltoppbox 65 liter i aluminium | Fyndplats",
+   "seoBesk": "Toppbox på 65 liter i 1,5 mm aluminium med läderfoder, lås, ryggkudde och reflexer. Monteringsbas för pakethållaren, svart.",
+   "media": [
+    {
+     "id": "b379ce_876e4cfe0832405a820723e00e23e660~mv2.jpg",
+     "altText": "Svart toppbox i aluminium med stängt lock"
+    },
+    {
+     "id": "b379ce_809aca6d46bc4cca8d7b3bb801a6a39e~mv2.jpg",
+     "altText": "Öppen toppbox på en motorcykel med hjälm och flaskor"
+    },
+    {
+     "id": "b379ce_01d025d76708416d8e8dc8076c69adb7~mv2.jpg",
+     "altText": "Toppboxen öppen bredvid kuddar, monteringsbas, reflexer och nycklar"
+    },
+    {
+     "id": "b379ce_0bdf517cc9064aa2b4222e7a63c5e752~mv2.jpg",
+     "altText": "Toppboxen framifrån med låset"
+    },
+    {
+     "id": "b379ce_e04150adb1d54d9a87440597818f12c1~mv2.jpg",
+     "altText": "Toppboxen snett bakifrån med monteringsfästet"
+    },
+    {
+     "id": "b379ce_8719922d99384acea5537d4730eb6b00~mv2.jpg",
+     "altText": "Toppboxen sedd rakt från sidan"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Takräcken & lastbärare"
+   ],
+   "sku": "FP-toppbox-65l",
+   "variantId": "b0ef29df-e866-454c-a4f3-7d3c72e3beb2",
+   "textHash": "c48be6c5d09ff642",
+   "textTecken": 2115
+  },
+  {
+   "kort": "51f3287d",
+   "pid": "51f3287d-3b9b-47c8-a890-e982e3c050ee",
+   "namn": "Motorcykelväska för baksätet, 22 till 34 liter, med regnskydd",
+   "slug": "motorcykelvaska-baksate-expanderbar",
+   "html": "<p>En väska som växer när lasten gör det, och följer med dig från cykeln.</p>\n\n<h2>Växer med lasten</h2>\n<p>Dra upp dragkedjan så går väskan från 22 till 34 liter. Då ryms hjälm, jacka och verktyg.</p>\n\n<h2>Sitter stadigt</h2>\n<p>Fyra remmar fästs under passagerarsätet och håller väskan på plats på touringcykel, cruiser eller cross.</p>\n\n<h2>Skydd mot väder</h2>\n<p>Oxfordtyg och konstläder står emot stänk och damm, och regnskyddet följer med.</p>\n\n<h2>Bär den som ryggsäck</h2>\n<p>Remmarna gör om väskan till ryggsäck eller handväska. Nätficka, snöre och reflex finns på utsidan.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>22 till 34 liter</p></li>\n<li><p>Regnskydd följer med</p></li>\n<li><p>Fyra remmar under sätet</p></li>\n<li><p>Kan bäras på ryggen</p></li>\n<li><p>Elastiskt snöre</p></li>\n<li><p>Reflexremsa</p></li>\n<li><p>Vikt 1,1 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Volym:</span> 22 till 34 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Oxford 1680D och PU-läder</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 390 x 310 x 200 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Utfälld:</span> 390 x 310 x 295 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 1,1 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av väskan med fuktig trasa och låt regnskyddet torka före förvaring.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur monteras den?</span></p>\n<p>Med fyra remmar under passagerarsätet.</p>\n<p><span style=\"font-weight: 700\">Ryms en hjälm?</span></p>\n<p>Ja, i det utfällda läget ryms en hjälm tillsammans med jacka och regnkläder.</p>\n<p><span style=\"font-weight: 700\">Är den vattentät?</span></p>\n<p>Tyget står emot stänk, och regnskyddet används vid regn.</p>\n<p><span style=\"font-weight: 700\">Kan jag bära den?</span></p>\n<p>Ja, som ryggsäck eller handväska.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Spänn remmarna innan du kör och kontrollera att väskan sitter still.</li>\n<li>Håll väskan och remmarna borta från avgasrör och hjul.</li>\n</ul>",
+   "seoTitel": "Motorcykelväska baksäte 22 till 34 liter | Fyndplats",
+   "seoBesk": "Expanderbar baksätesväska för motorcykel, 22 till 34 liter, med regnskydd, elastiskt snöre och remmar som gör den till ryggsäck.",
+   "media": [
+    {
+     "id": "b379ce_a4a937135b504b06ad3dbf5d5669128a~mv2.jpg",
+     "altText": "Svart motorcykelväska med korsade snören framtill"
+    },
+    {
+     "id": "b379ce_ddca81e45b6946c5a1b3a8d727a357ba~mv2.jpg",
+     "altText": "En person bär väskan i handtaget"
+    },
+    {
+     "id": "b379ce_8b3421d3ac594212bc21ba555cdb5cff~mv2.jpg",
+     "altText": "Väskan monterad bak på motorcykeln"
+    },
+    {
+     "id": "b379ce_e3a00bd666a04404a710aa482a847e3d~mv2.jpg",
+     "altText": "Väskans släta baksida"
+    },
+    {
+     "id": "b379ce_ad6845f1807647828ed67f503ee23bd6~mv2.jpg",
+     "altText": "Väskan med remmarna utlagda"
+    },
+    {
+     "id": "b379ce_ba315159834d4f3cbb57aeef564eb843~mv2.jpg",
+     "altText": "Väskan sedd från sidan med reflex"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Takräcken & lastbärare"
+   ],
+   "sku": "FP-mc-baksatesvaska",
+   "variantId": "32b8700a-5518-45c1-b49d-e7a81493285b",
+   "textHash": "8b45f6c41900589d",
+   "textTecken": 2061
+  },
+  {
+   "kort": "00733188",
+   "pid": "00733188-8f0f-41f2-919a-b921bf894e3f",
+   "namn": "Innerväska 18 liter för sadelväskor på Harley Davidson Touring",
+   "slug": "innervaska-sadelvaska-harley-touring",
+   "html": "<p>Lyft ur packningen på en gång och bär den med dig in.</p>\n\n<h2>Passar Touring</h2>\n<p>Gjord för plastsadelväskorna på Road Glide, Street Glide, Electra Glide och Road King av årsmodell 1993 till 2022.</p>\n\n<h2>Plats för mycket</h2>\n<p>18 liter med jacka, flaska, regnkläder och verktyg. Två framfickor, en bakficka och innerfickor håller ordning.</p>\n\n<h2>Lätt att bära</h2>\n<p>Handtag och avtagbar axelrem gör att du bär väskan som en vanlig bag efter turen.</p>\n\n<h2>Tåligt tyg</h2>\n<p>Oxfordtyg och nät står emot stänk, repor och damm, och reflexremsorna syns i mörkret.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>18 liter</p></li>\n<li><p>För Harley Davidson Touring</p></li>\n<li><p>Årsmodell 1993 till 2022</p></li>\n<li><p>Handtag och axelrem</p></li>\n<li><p>Två framfickor och bakficka</p></li>\n<li><p>Reflexremsor</p></li>\n<li><p>Vikt 0,9 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Volym:</span> 18 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 450 x 265 x 155 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Oxfordtyg 1680D och 210D, nät och vadd</p></li>\n<li><p><span style=\"font-weight: 700\">Passar:</span> Road Glide, Street Glide, Electra Glide, Road King</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 0,9 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Borsta bort damm och torka av tyget med fuktig trasa.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka motorcyklar passar den?</span></p>\n<p>Harley Davidson Touring 1993 till 2022 med hårda sadelväskor, som Road Glide och Road King.</p>\n<p><span style=\"font-weight: 700\">Är det en eller två väskor?</span></p>\n<p>En innerväska.</p>\n<p><span style=\"font-weight: 700\">Hur mycket rymmer den?</span></p>\n<p>18 liter.</p>\n<p><span style=\"font-weight: 700\">Kan den bäras på axeln?</span></p>\n<p>Ja, axelremmen följer med och går att ta av.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Stäng sadelväskans lock ordentligt innan du kör.</li>\n<li>Lägg tunga saker längst ner så att väskan sitter stilla.</li>\n</ul>",
+   "seoTitel": "Innerväska 18 liter för Harley Touring | Fyndplats",
+   "seoBesk": "Innerväska på 18 liter för hårda sadelväskor på Harley Davidson Touring 1993 till 2022, med handtag, axelrem och flera fickor.",
+   "media": [
+    {
+     "id": "b379ce_6667f5d93c324949aa0354b2669b2477~mv2.jpg",
+     "altText": "Svart innerväska med handtag och reflexkant"
+    },
+    {
+     "id": "b379ce_7e1b50e6ce8f42fea5eb550a8b33c9f0~mv2.jpg",
+     "altText": "Innerväskan i en öppen sadelväska på en motorcykel"
+    },
+    {
+     "id": "b379ce_64aedfd55c91471ba1d5fb3b0fba7e4a~mv2.jpg",
+     "altText": "Väskan med verktyg i framfickan och en motorcykel bakom"
+    },
+    {
+     "id": "b379ce_be1f5c50ffec404eaacd121c81ed915d~mv2.jpg",
+     "altText": "Innerväskan sedd från sidan"
+    },
+    {
+     "id": "b379ce_988e2a89d72b4fb3987294445ed78346~mv2.jpg",
+     "altText": "Innerväskan öppnad ovanifrån"
+    },
+    {
+     "id": "b379ce_7257156aa29c47b4bd806236aa329938~mv2.jpg",
+     "altText": "Innerväskan med dragkedjor och bärhandtag"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Takräcken & lastbärare"
+   ],
+   "sku": "FP-innervaska-harley-18l",
+   "variantId": "55b92675-7bf8-4b02-b197-6ef445480c58",
+   "textHash": "cb0d00139c737d75",
+   "textTecken": 2055
+  },
+  {
+   "kort": "b39f4e99",
+   "pid": "b39f4e99-955d-4fc1-ac3d-d33c9b284b7c",
+   "namn": "Balkvagn för lyftblock, 998 kg, I-balk 68 till 110 mm",
+   "slug": "balkvagn-lyftblock-1-ton",
+   "html": "<p>Flytta lasten längs balken i verkstaden med ett lyftblock under vagnen.</p>\n\n<h2>Justerbar bredd</h2>\n<p>Med brickor och distanser ställer du in vagnen för flänsar mellan 68 och 110 mm. Den går på raka och böjda I-balkar.</p>\n\n<h2>Passar små lyftblock</h2>\n<p>Gjord för elektriska lyftblock av typen PA200 till PA500, som låses med mutter och saxpinne.</p>\n\n<h2>Byggd för last</h2>\n<p>Skenor och axlar i legerat stål och dubbla hjul ger stadig gång. Märklasten är 998 kg.</p>\n\n<h2>Snabb att montera</h2>\n<p>Mät balken, lägg in brickorna, häng på lyftblocket och säkra. Tolv brickor och sex distanser följer med.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Märklast 998 kg</p></li>\n<li><p>I-balk 68 till 110 mm</p></li>\n<li><p>Dubbla hjul</p></li>\n<li><p>Legerat stål</p></li>\n<li><p>För PA200 till PA500</p></li>\n<li><p>Brickor och distanser följer med</p></li>\n<li><p>Vikt 9,5 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Märklast:</span> 998 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Flänsbredd:</span> 68 till 110 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 350 x 196 x 160 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> legerat stål</p></li>\n<li><p><span style=\"font-weight: 700\">Brickor:</span> 12 st på 1,5 mm och 6 distanser på 27 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 9,5 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Kontrollera muttrar, saxpinnar och hjul före varje lyft och torka av smuts.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Passar den min balk?</span></p>\n<p>Den passar I-balkar och H-balkar med flänsbredd 68 till 110 mm.</p>\n<p><span style=\"font-weight: 700\">Är den motordriven?</span></p>\n<p>Du skjuter vagnen för hand, och lyftblocket sköter själva lyftet.</p>\n<p><span style=\"font-weight: 700\">Vilka lyftblock passar?</span></p>\n<p>Elektriska lyftblock av typen PA200 till PA500.</p>\n<p><span style=\"font-weight: 700\">Hur mycket klarar den?</span></p>\n<p>Märklasten är 998 kg.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Se till att balken är dimensionerad för vagnen och lasten tillsammans.</li>\n<li>Håll lasten under märklasten och håll dig undan från det som lyfts.</li>\n</ul>",
+   "seoTitel": "Balkvagn för lyftblock 998 kg, I-balk | Fyndplats",
+   "seoBesk": "Manuell balkvagn i legerat stål för elektriska lyftblock, 998 kg, justerbar för I-balk med flänsbredd 68 till 110 mm. Dubbla hjul.",
+   "media": [
+    {
+     "id": "b379ce_929809a561934af8be97c9becb1abf54~mv2.jpg",
+     "altText": "Orange balkvagn med svarta hjul och fästskenor"
+    },
+    {
+     "id": "b379ce_01a1ccac07194ef0b2e0ea3c8a55d02d~mv2.jpg",
+     "altText": "Balkvagnen monterad på en balk i taket"
+    },
+    {
+     "id": "b379ce_665a2727c70e405f9d016af7beea57fb~mv2.jpg",
+     "altText": "Balkvagnen snett framifrån"
+    },
+    {
+     "id": "b379ce_aef8496798cf4d11b2246bba527f0f8e~mv2.jpg",
+     "altText": "Balkvagnen sedd från sidan med etiketten"
+    },
+    {
+     "id": "b379ce_5ac73e18d76c43d79e1ed88d529e82f2~mv2.jpg",
+     "altText": "Balkvagnen med muttrar och saxpinnar"
+    },
+    {
+     "id": "b379ce_204e93c716424997908addd2d341a023~mv2.jpg",
+     "altText": "Balkvagnen sedd ovanifrån"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Lyft & transport"
+   ],
+   "sku": "FP-balkvagn-1t",
+   "variantId": "17f9740f-2e09-4a31-97e6-4584694861e6",
+   "textHash": "ee46c194ca5b8ed7",
+   "textTecken": 2209
+  },
+  {
+   "kort": "55efab54",
+   "pid": "55efab54-34e4-4c3e-924e-656910772e0e",
+   "namn": "LED-profil i aluminium, V-form, 20 st på 1 meter med lock",
+   "slug": "led-profil-aluminium-v-form",
+   "html": "<p>Gör en LED-list till en snygg lampa i hörnet, under skåpet eller i bokhyllan.</p>\n\n<h2>Ljus i vinkel</h2>\n<p>V-formen sitter i hörnet och riktar ljuset snett ut, fint under köksskåp och i vitrinskåp.</p>\n\n<h2>Mjukt sken</h2>\n<p>Det mjölkfärgade locket jämnar ut ljuset så att punkterna i listen syns mindre.</p>\n\n<h2>Kylning och skydd</h2>\n<p>Anodiserat aluminium leder bort värmen från listen och locket håller damm och fukt borta.</p>\n\n<h2>Enkelt att montera</h2>\n<p>Skruva upp klämmorna, tryck fast profilen, lägg i listen, knäpp på locket och sätt på ändkåporna.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>20 profiler på 1 meter</p></li>\n<li><p>V-form för hörn</p></li>\n<li><p>Mjölkfärgat lock</p></li>\n<li><p>Anodiserat aluminium</p></li>\n<li><p>Ändkåpor och klämmor</p></li>\n<li><p>Sammanlagt 20 meter</p></li>\n<li><p>Du väljer LED-list själv</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Antal:</span> 20 st</p></li>\n<li><p><span style=\"font-weight: 700\">Längd:</span> 1 m per profil</p></li>\n<li><p><span style=\"font-weight: 700\">Form:</span> V-formad</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> anodiserat aluminium</p></li>\n<li><p><span style=\"font-weight: 700\">Lock:</span> mjölkfärgat</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av locket med en torr eller lätt fuktig trasa.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Följer LED-list med?</span></p>\n<p>Du får profiler, lock, ändkåpor och klämmor. LED-listen väljer du själv.</p>\n<p><span style=\"font-weight: 700\">Var passar de?</span></p>\n<p>I hörn, under skåp, i hyllor och garderober.</p>\n<p><span style=\"font-weight: 700\">Går de att kapa?</span></p>\n<p>Aluminiumprofiler kapas normalt med en finbladig såg, anpassa längden innan du monterar.</p>\n<p><span style=\"font-weight: 700\">Hur många får jag?</span></p>\n<p>Tjugo stycken på en meter.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Bryt strömmen till LED-listen innan du monterar eller byter.</li>\n<li>Grada av kapade ändar för att skydda händerna.</li>\n</ul>",
+   "seoTitel": "LED-profil i aluminium, V-form, 20 x 1 m | Fyndplats",
+   "seoBesk": "Tjugo V-formade LED-profiler på 1 meter med mjölkfärgat lock, ändkåpor och klämmor. Jämnt ljus i hörn, under skåp och i hyllor.",
+   "media": [
+    {
+     "id": "b379ce_a6e9b20623ee4432859935d1e136edc6~mv2.jpg",
+     "altText": "Vardagsrum med ljuslister i hörn och tak"
+    },
+    {
+     "id": "b379ce_651f36742a0b4fc5a847bd8f6eb3774a~mv2.jpg",
+     "altText": "Profilerna i V-form framför hyllor med färgat ljus"
+    },
+    {
+     "id": "b379ce_32486495725f4cb88afb40eab6426d93~mv2.jpg",
+     "altText": "Det mjölkfärgade locket för sig"
+    },
+    {
+     "id": "b379ce_75185f842f4b48888bfc117dfc4b5d15~mv2.jpg",
+     "altText": "Närbild på profilens ände med lock"
+    },
+    {
+     "id": "b379ce_022cd3861a8e4eabae25a6f8a8924c72~mv2.jpg",
+     "altText": "Närbild på profilen i V-form"
+    }
+   ],
+   "kat": [
+    "Hem & Inredning",
+    "Belysning"
+   ],
+   "sku": "FP-ledprofil-v-20st",
+   "variantId": "498b9c3c-ae90-4d63-8cb2-3861b467b01c",
+   "textHash": "dfcbfe293e595307",
+   "textTecken": 2033
+  },
+  {
+   "kort": "0ad498f4",
+   "pid": "0ad498f4-9bd7-440b-9f5c-5335ca18abd3",
+   "namn": "Elektrisk släpvagnsdomkraft 1470 kg, 12 V, med nödvev",
+   "slug": "elektrisk-slapvagnsdomkraft-12v",
+   "html": "<p>Sänk och höj dragstången med en knapptryckning i stället för att veva.</p>\n\n<h2>Knapp i stället för vev</h2>\n<p>Tvåvägsknappen kör domkraften upp eller ner. Minnesfunktionen hittar rätt höjd snabbt när du kopplar.</p>\n\n<h2>Trygg vid strömavbrott</h2>\n<p>Veven följer med och gör att du kan höja och sänka för hand om batteriet tar slut.</p>\n\n<h2>Ljus och översikt</h2>\n<p>LED-lampan lyser upp kopplingen i mörkret och batterinivån visas så att du vet läget.</p>\n\n<h2>Tål väder</h2>\n<p>Stommen i kolstål har galvaniserad yta mot rost och ett vattentätt skydd över motorn.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>1470 kg lastkapacitet</p></li>\n<li><p>Går på 12 V</p></li>\n<li><p>Motor på 350 W</p></li>\n<li><p>Slaglängd 434 mm</p></li>\n<li><p>LED-lampa och batterivisning</p></li>\n<li><p>Nödvev följer med</p></li>\n<li><p>Vikt 10,2 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Lastkapacitet:</span> 1470 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 12 V</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 350 W</p></li>\n<li><p><span style=\"font-weight: 700\">Slaglängd:</span> 434 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> kolstål, galvaniserat</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 10,2 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Håll röret rent, smörj då och då och dra på skyddet när släpet står ute.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vad driver den?</span></p>\n<p>Ett 12 V batteri.</p>\n<p><span style=\"font-weight: 700\">Vad gör jag om batteriet är tomt?</span></p>\n<p>Använd veven som följer med.</p>\n<p><span style=\"font-weight: 700\">Hur mycket klarar den?</span></p>\n<p>1470 kg.</p>\n<p><span style=\"font-weight: 700\">Passar den husvagn?</span></p>\n<p>Ja, den är gjord för släp, husvagn och hästtransport upp till angiven vikt.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Dra handbromsen och spärra hjulen innan du kör domkraften.</li>\n<li>Kontrollera att kablarna sitter rätt och att säkring finns nära batteriet.</li>\n</ul>",
+   "seoTitel": "Elektrisk släpvagnsdomkraft 1470 kg, 12 V | Fyndplats",
+   "seoBesk": "Elektrisk domkraft för släp och husvagn på 12 V och 350 W, 1470 kg. Minnesfunktion, LED-lampa, batterivisning, vev och väderskydd.",
+   "media": [
+    {
+     "id": "b379ce_e3cc54a0a4784916b694eb7eeb6f68fe~mv2.jpg",
+     "altText": "Svart elektrisk släpvagnsdomkraft med rund fot"
+    },
+    {
+     "id": "b379ce_3f08e419869747c5a18a08c24ab8f3f3~mv2.jpg",
+     "altText": "Domkraften monterad på dragstången till en husvagn"
+    },
+    {
+     "id": "b379ce_e604198b41f0436cabc789c3b6d2125a~mv2.jpg",
+     "altText": "Domkraften snett framifrån med knapparna"
+    },
+    {
+     "id": "b379ce_990ce442c9024bdab0278dff08a23da5~mv2.jpg",
+     "altText": "Domkraften med nedfälld fot"
+    },
+    {
+     "id": "b379ce_7131a35bb0c9467f9f4d5c8175ecc2e8~mv2.jpg",
+     "altText": "Domkraften framifrån med lampan"
+    },
+    {
+     "id": "b379ce_5649d5ce7c0445838dec8665ad687bde~mv2.jpg",
+     "altText": "Domkraften bakifrån med kablarna"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Domkrafter & billyftar"
+   ],
+   "sku": "FP-slapdomkraft-el-1470",
+   "variantId": "117c9643-d24c-4bf6-b8d2-7dd6ecb8eb18",
+   "textHash": "72327e095ef7f492",
+   "textTecken": 2055
+  },
+  {
+   "kort": "f270dd0b",
+   "pid": "f270dd0b-ed7e-4da1-9042-0c8649dd6ade",
+   "namn": "DC-DC laddare 12 V 20 A för reservbatteri, 250 W",
+   "slug": "dc-dc-batteriladdare-husbil-bat",
+   "html": "<p>Håll husbilens eller båtens extrabatteri laddat medan motorn går.</p>\n\n<h2>För flera batterier</h2>\n<p>Fungerar med bly-syra, AGM, GEL och litium, och kan väcka ett djupurladdat litiumbatteri.</p>\n\n<h2>Laddar i steg</h2>\n<p>Litium laddas i två steg och blybatteri i tre, med inställningar som du väljer på omkopplaren.</p>\n\n<h2>Skyddar elsystemet</h2>\n<p>Skydd mot över och underspänning, hög temperatur och fel polaritet. In och utgång är isolerade.</p>\n\n<h2>Lätt att montera</h2>\n<p>Kompakt hölje i aluminium med förborrade hål, som får plats där du vill ha den.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>12 V och 20 A</p></li>\n<li><p>Upp till 250 W</p></li>\n<li><p>Bly-syra, AGM, GEL och litium</p></li>\n<li><p>Ingång 8 till 16 V</p></li>\n<li><p>Två och trestegsladdning</p></li>\n<li><p>Inbyggda skydd</p></li>\n<li><p>Vikt 1,2 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Ingångsspänning:</span> 8 till 16 V</p></li>\n<li><p><span style=\"font-weight: 700\">Laddström:</span> 20 A</p></li>\n<li><p><span style=\"font-weight: 700\">Uteffekt:</span> högst 250 W</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning bly:</span> 13,2 till 14,7 V</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning litium:</span> 12,6 till 14,6 V</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> aluminiumlegering</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 1,2 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Håll fläktarna fria från damm och kontrollera kabelklämmorna då och då.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka batterier passar?</span></p>\n<p>Bly-syra, AGM, GEL och litium.</p>\n<p><span style=\"font-weight: 700\">Var kommer strömmen ifrån?</span></p>\n<p>Från fordonets generator eller startbatteri.</p>\n<p><span style=\"font-weight: 700\">Hur stor är den?</span></p>\n<p>Kompakt nog att monteras i skåp eller motorrum, och väger 1,2 kg.</p>\n<p><span style=\"font-weight: 700\">Följer säkringar med?</span></p>\n<p>Ja, två säkringar följer med.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Koppla polerna rätt och sätt säkring nära batteriet.</li>\n<li>Montera laddaren torrt och med luft omkring fläktarna.</li>\n</ul>",
+   "seoTitel": "DC-DC laddare 12 V 20 A för husbil och båt | Fyndplats",
+   "seoBesk": "Ladda reservbatteriet från bilens generator. DC-DC laddare på 12 V och 20 A för blybatteri och litium, 250 W, med skydd och säkringar.",
+   "media": [
+    {
+     "id": "b379ce_298c9260cfbd42a8a49a9bbf147d73f1~mv2.jpg",
+     "altText": "Svart och orange DC-DC laddare sedd framifrån"
+    },
+    {
+     "id": "b379ce_f9a28374b100461e8fbea7cbce7b3d7e~mv2.jpg",
+     "altText": "Laddaren med två gula säkringar"
+    },
+    {
+     "id": "b379ce_ebd7682273c7436bb0190c2a2a725576~mv2.jpg",
+     "altText": "Laddaren snett framifrån med fläktarna"
+    },
+    {
+     "id": "b379ce_82d6239a400c4372a61622a5d14e8d01~mv2.jpg",
+     "altText": "Laddarens gavel med fläktar och kontakter"
+    },
+    {
+     "id": "b379ce_e325164e8f0642ac819be5a3c445cb82~mv2.jpg",
+     "altText": "Laddaren med plintar och omkopplare på kortsidan"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Elbilsladdning & solenergi"
+   ],
+   "sku": "FP-dcdc-laddare-20a",
+   "variantId": "ce063bfe-7c0e-4b36-a380-590c420c21f0",
+   "textHash": "ca1b00a0d6d89288",
+   "textTecken": 2173
+  }
+ ]
+}
