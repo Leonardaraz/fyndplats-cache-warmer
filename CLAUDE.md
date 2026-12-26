@@ -5343,14 +5343,9 @@ samma fel:
 **Kategorisidan.** På mobilen göms brödsmulornas sista led och strecket före
 det (`.kat-hero:not(.prog-hero) .crumbs em`), som på produktsidan: namnet står
 som rubrik raden under, och på 40 av 168 sidor bröts spåret på två rader för
-det ledets skull. Listan i JSON-LD och i HTML:en är orörd. De 37 kategorier
-som visade mallraden "Noga utvalda fynd inom badrumsrenovering." har en egen
-ingress i `CATEGORY_INGRESS` (`lib/category-seo.ts`), skriven ur sidans egen
-A–Ö-lista. Den bär också metabeskrivningen. Titeln är orörd: en post i
-`CATEGORY_SEO` kräver redaktionell text i `lib/category-content.ts` och en
-sökordstitel väljs med sökdata. ☠️ Ingressen är sann den dag den skrevs. Byts
-sortimentet i en av de 37 ska raden skrivas om, som beskrivningarna i
-`CATEGORY_SEO`.
+det ledets skull. Listan i JSON-LD och i HTML:en är orörd. Raden under
+rubriken är kategorins egen beskrivning (`kategoriBeskrivning`), som också är
+metabeskrivningen. Se "Varje kategorisida har en egen text".
 
 **Sidfoten.** Sista raden står i två led (`.fbar-info`, `.fbar-lankar`). På
 mobilen står leden på var sin rad och länkarna skiljs åt med luft: raden bröts
@@ -5709,6 +5704,36 @@ utan sidfel; utan tema hämtas ingen av temats bilder.
 
 **Inte provat:** Safari och en riktig iPhone (ordets glas och golvets streck
 ritas av Safaris SVG-motor).
+
+### Mellandagsrea (Leonard 2026-12-25)
+
+*"fixa på svenska sidan att under mellandagarna så har den mellandagsrea design gör den
+10/10"*. `mellandagsrea` i `SASONGSTEMAN`: annandag jul 00:00 till och med nyårsafton,
+svensk tid. Ett rött vinterrum med ordet REA som en upplyst skylt i 3D, snö som faller och
+en driva som sidan tar vid i. Toppremsan, menyns REA-knapp, listsidornas band,
+auktionsbandet, nyhetsbrevet och sidfoten följer med.
+
+☠️ **Det här temat säger "rea", och då måste priset vara väsentligt lägre**
+(17 § marknadsföringslagen, i ordinarie sortiment och under en begränsad tid). Lagen har
+ingen gräns i procent. Den 25 december var 210 av 304 nedsatta varor sänkta med 5–9 %, och
+de är ingen rea. `REJAL_SANKNING` i `lib/mellandagsrea.ts` är 15 %: bara de varorna räknas
+och visas som rean (32 den dagen). På `/rea` står de först bland sidans
+egna kort (`forst` i `listaForSidan`), och resten kallas "lägre pris".
+
+Servern lägger in reans delar med riktiga tal: antalet, fyra varor i toppen med sänkningen
+i procent av 30-dagarspriset (avrundat nedåt), och raden "Nedsatt just nu". Färre än tolv
+reavaror, och startsidan ser ut som vanligt, fast röd. Inget slutdatum och inget "upp
+till": varje varas sänkning börjar och slutar för sig.
+
+- Reans delar bär `.mr-bara` och är dolda utan temat (en regel i `app/globals.css`). Sidan
+  ligger en timme i cachen, och efter nyår visar den då butiken som vanligt ändå.
+- Det som ändrar hjältens uppställning står under `.har-rea`, som bara servern sätter.
+- Skylten är en bild i sidan (38 kB på dator, 26 kB på mobil): webbläsaren hittar den
+  direkt, och kommer den inte fram står REA kvar som text. Drivan är en bakgrund i temats
+  stil. Båda ritas av `tools/tema/mellandagsrea/`.
+- På mobilen faller ett lager snö, och det slutar efter knappt två minuter. Två lager hade
+  legat kvar på grafikkortet under hela besöket. Mindre rörelse: snön står still.
+- En förhandsvisning bär alltid rean: `?tema=mellandagsrea`.
 
 ## Sidans kant på telefon: 16 px (Leonard 2026-11-29)
 
@@ -6150,13 +6175,13 @@ kortat men inte bytt.
   den 15:e.
   Efter jul behöver de tre nya datum, eller ett stycke utan datum. Elbils- och
   elkaminguiden är rättade 2026-12-22.
-- **Leveransdatumet hoppar över svenska helgdagar** (2026-12-22,
-  `lib/leveransdatum.ts`). Förut räknades bara lördag och söndag bort, så en
-  beställning den 22 december visade "fre 25 – ons 30 december" i stället för
-  "tis 29 december – tis 5 januari". Julafton, nyårsafton och midsommarafton
-  räknas som röda. Påsken räknas ut för varje år, så listan blir aldrig gammal.
-  Produktsidan, varukorgen, kassan, tacksidan och jobbet som skriver
-  leveranstiden i Wix-kassan läser samma funktion.
+- **Röda dagar räknas som vanliga vardagar i leveransdatumet** (Leonard 2026-12-25,
+  `lib/leveransdatum.ts`). Bara lördag och söndag hoppas över. Från 2026-12-22 till
+  dess hoppades också svenska helgdagar över, så en beställning på juldagen visade
+  "ons 30 december – tors 7 januari" i stället för "ons 30 december – mån 4 januari".
+  Produktsidan, varukorgen, kassan, tacksidan och jobbet som skriver leveranstiden i
+  Wix-kassan läser samma funktion. Att det kan ta längre under storhelger står i
+  frågorna på `/vanliga-fragor` och `/sparning`.
 - ☠️ **Inga lagersiffror eller antal varor i texten** ("Just nu har vi 144
   fordon"): de var fel inom några veckor. `lib/kopguider-3d.test.ts` fäller
   formuleringarna. Inga priser heller: de står på produktsidan.
@@ -10465,6 +10490,35 @@ Prov: `lib/smafel-2026-12-23.test.ts`, `lib/takt.test.ts`,
 
 **Väntar:** företagsvillkorens domstol (punkt 11) ändras först när butiken
 flyttar till aktiebolaget, i en ny version av villkoren.
+
+## Varje kategorisida har en egen text (Leonard 2026-12-25)
+
+"Har alla våra kategorisidor beskrivningar om inte borde det fixas o va med i
+nattens merge". Mätt på sajten samma kväll: 52 av 189 kategorisidor hade ingen
+text under varorna och bara kategorinamnet som titel, och 15 av dem visade
+mallraden "Noga utvalda fynd inom …" under rubriken. Det var de kategorier som
+kom med VEVOR-trädet, Bygg & Renovering och Företag & Proffs.
+
+- Alla har nu en post i `CATEGORY_SEO` (titel och beskrivning) och en i
+  `CATEGORY_CONTENT` (text och frågor). Reservlistan `CATEGORY_INGRESS` är
+  borta.
+- **Spärren:** `lib/category-seo.test.ts` läser menyns grupper
+  (`MENY_GRUPPER`) och de valda menybilderna (`MENY_BILD_VAL`) och fäller om en
+  kategori där saknar titel, beskrivning, text eller frågor. En ny kategori får
+  sin text i samma ändring som sin plats i menyn.
+- Titlarna är valda efter sökvolymerna i Sverige (december 2026). Ett
+  huvudsökord står i exakt en titel, och testets ordlista är utökad med de nya
+  sidornas ord. Domkraften, takräcket och handvinschen stod i titeln för Bil &
+  släp men har egna sidor sedan VEVOR-trädet, så Bil & släp har fått en ny titel
+  och text om spännband, dragkrokslås och släpvagnstillbehör.
+- Texterna beskriver varutypen, inte sortimentet (`lib/category-evergreen.ts`).
+  Varje varutyp som nämns är avstämd mot kategorins egen lista
+  (`/api/lista?k=kategori/<slug>`).
+- Avdelningarnas texter räknar upp sina undersidor. Verktyg & Maskiner, Bil &
+  Garage, Trädgård & Utemöbler, Sport & Fritid, Kök & Husgeråd, Hem & Inredning
+  och Möbler nämnde inte de nya, och Trädgård sa fyra grupper när menyn har
+  fem. ☠️ Inget test ser det: flyttas en kategori eller byter en grupp namn i
+  `lib/meny-grupper.ts` ska avdelningens text läsas om.
 
 ## Landet bygget gäller: `lib/land.ts` (2026-12-24)
 

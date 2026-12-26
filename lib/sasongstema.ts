@@ -58,6 +58,10 @@ export const SASONGSTEMAN: readonly Sasongstema[] = [
   // 01:00 UTC. Mergen är 03:00 på måndagen, så temat syns från första sidan
   // efter deployen.
   { namn: "cybermonday", fran: "2026-11-29T23:00:00Z", till: "2026-12-01T01:00:00Z" },
+  // Mellandagsrean (Leonard 2026-12-25). Annandag jul lördag 26 december 00:00 till och med
+  // nyårsafton, slut nyårsdagen 00:00 svensk tid. Vintertid (UTC+1). Temat säger "rea", så
+  // startsidan bär också riktiga nedsatta varor och deras antal (lib/mellandagsrea.ts).
+  { namn: "mellandagsrea", fran: "2026-12-25T23:00:00Z", till: "2026-12-31T23:00:00Z" },
 ];
 
 const NAMN = /^[a-z]+$/;

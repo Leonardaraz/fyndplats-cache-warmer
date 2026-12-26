@@ -30,6 +30,10 @@ import { GuideKarusell } from "../components/guide-karusell";
 import { CURATED_RESULT } from "../lib/curated-reviews";
 import { initialer } from "../lib/initialer";
 import { sprakLankar } from "../lib/dk/hreflang";
+import { saleProducts } from "../lib/rea";
+import { iRean, kortAntal, procentNed, REA_FORST, reaPagar, REJAL_SANKNING, valjReavaror } from "../lib/mellandagsrea";
+import { aktivtTema, TEMA_PROV } from "../lib/sasongstema";
+import { ReaSkylt, ReaSno } from "../components/rea-skylt";
 // Förslaget till ny startsida (2026-11-12). Allt står under .hem2.
 import "./startsida.css";
 
@@ -94,6 +98,9 @@ function filmenNu() {
   const nu = Date.now();
   return { nu, film: aktivFilm(nu) };
 }
+
+/** Om mellandagsrean gäller vid renderingen (lib/mellandagsrea.ts). */
+const reaNu = (antal: number) => reaPagar(aktivtTema(Date.now()), antal, TEMA_PROV);
 
 export default async function Home() {
   // sida: "startsidan" ger raderna en timmes cache. Utan den gäller auktionssidans
@@ -216,13 +223,23 @@ export default async function Home() {
   // hjältens reserv och som kandidatlista när Veckans fynd behöver fylla upp
   // sitt betygsgolv.
   const heleKatalogen = applyRatings(sortByNewest(allProducts).filter(isCleanImage), ratingMap);
-  const heroProducts = pickHero(
-    mixByCategory(applyRatings(freshClean, ratingMap), cols),
-    heleKatalogen,
-    4,
-    avdelning,
-    MIN_MED_OMDOMEN,
-  );
+  // Mellandagsrean: toppen visar varor som verkligen är nedsatta, och en rad till står under den.
+  // Resten av året är reaVaror tom och allt är som vanligt.
+  const nedsatta = saleProducts(allProducts);
+  const antalRea = iRean(nedsatta).length;
+  const rean = reaNu(antalRea);
+  const reaVaror = rean ? valjReavaror(heleKatalogen, 12, avdelning, REA_FORST) : [];
+  const reaIHjalten = reaVaror.length >= 12;
+  const heroProducts = reaIHjalten
+    ? reaVaror.slice(0, 4)
+    : pickHero(
+        mixByCategory(applyRatings(freshClean, ratingMap), cols),
+        heleKatalogen,
+        4,
+        avdelning,
+        MIN_MED_OMDOMEN,
+      );
+  const reaRad = reaIHjalten ? reaVaror.slice(4, 12) : [];
 
   // Äkta blur-up (8×8 webp från Wix-CDN, base64-cachad) för hjälte-mosaikens 4
   // bilder. Above-the-fold → litet antal, så server-fetchen är billig och tar
@@ -258,7 +275,7 @@ export default async function Home() {
     }),
   );
   // Veckans fynd får aldrig upprepa en produkt som redan ligger i hjälten.
-  const usedHero = new Set(heroProducts.map((p) => p.slug));
+  const usedHero = new Set([...heroProducts, ...reaRad].map((p) => p.slug));
 
   // Veckans fynd (8): nyaste produkterna ur de 100 senaste, MED en del REA
   // (onSale) inblandat — Leonards önskemål. Vi leder med upp till 3 nyaste
@@ -339,8 +356,11 @@ export default async function Home() {
         />
         {p.onSale && p.inStock && <span className="sale-badge">Rea</span>}
       </span>
+      {reaIHjalten && procentNed(p.priceNum, p.originalPriceNum) !== null && (
+        <span className="mr-bara mr-procent">−{procentNed(p.priceNum, p.originalPriceNum)}<small>%</small></span>
+      )}
       <span className="hinfo">
-        {i === 0 && <span className="hinfo-etikett" aria-hidden="true">{p.rating ? "Kundfavorit" : "Nytt i butiken"}</span>}
+        {i === 0 && <span className="hinfo-etikett" aria-hidden="true">{reaIHjalten ? "Nedsatt just nu" : p.rating ? "Kundfavorit" : "Nytt i butiken"}</span>}
         {/* Namnet står redan i bildens alt-text, som bär länkens namn. */}
         {i === 0 && <span className="hnamn" aria-hidden="true">{p.name}</span>}
         <span className="hrad">
@@ -376,8 +396,10 @@ export default async function Home() {
 
       {/* Danska startsidan för Google. Finns först när den butiken är öppen. */}
       {sprak && Object.entries(sprak).map(([l, adress]) => <link key={l} rel="alternate" hrefLang={l} href={adress} />)}
+      <div className={reaIHjalten ? "har-rea" : undefined}>
       <div className="hem2">
       <section className="hero">
+        {reaIHjalten && <ReaSno />}
         {/* Entrén startar när sidan är lugn (components/hero-entre.tsx), och
             varuväggen följer muspekaren några grader på dator (components/hero-lutning.tsx). */}
         <HeroEntre />
@@ -386,6 +408,7 @@ export default async function Home() {
           <div className="herogrid">
             <div className="heroinner">
               <span className="badge">✦ Trygg svensk e-handel · Nya fynd varje vecka</span>
+              {reaIHjalten && <ReaSkylt />}
               {/* Samma ord i samma ordning som förut ("Fyndplats — Noga utvalda
                   fynd, tryggt köp"), så rubriken läses likadant av Google och
                   skärmläsare. Butiksnamnet står som en liten etikett, eftersom
@@ -394,11 +417,20 @@ export default async function Home() {
               {/* Kort ingress. Den långa versionen upprepade frakt och kundtjänst,
                   som står i USP-remsan strax under — hjälten sa alltså samma sak
                   två gånger innan besökaren sett en enda produkt. */}
-              <p>Handplockade fynd inom möbler, hem, kök och trädgård – noga utvalda för svenska hem.</p>
+              <p className="mr-annars">Handplockade fynd inom möbler, hem, kök och trädgård – noga utvalda för svenska hem.</p>
+              {reaIHjalten && (
+                <p className="mr-bara mr-text"><b>{kortAntal(antalRea)}</b> är sänkta med minst {REJAL_SANKNING}&nbsp;% just nu{nedsatta.length > antalRea && <>, och {kortAntal(nedsatta.length - antalRea)} till har lägre pris</>}.</p>
+              )}
               {/* EN primärknapp. Två lika tunga knappar bredvid varandra tvingar
                   fram ett val innan man vet något; kategorierna får i stället en
                   tyst textlänk för den som hellre bläddrar. */}
-              <div className="btns">
+              {reaIHjalten && (
+                <div className="btns mr-bara mr-btns">
+                  <PrefetchLink className="btn btn-primary" href="/rea">Se hela rean</PrefetchLink>
+                  <PrefetchLink className="btn-quiet" href="/alla-produkter">Handla allt</PrefetchLink>
+                </div>
+              )}
+              <div className="btns mr-annars">
                 {/* Pilen bor på den tysta länken, inte här. Två pilar bredvid
                     varandra läste som två likvärdiga vägar — den fyllda knappen
                     behöver ingen, den syns ändå. */}
@@ -457,6 +489,25 @@ export default async function Home() {
           <a className="uspitem" href="/kontaktaoss"><svg viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.5 8.5 0 0 1-12.2 7.7L3 21l1.8-5.8A8.5 8.5 0 1 1 21 11.5Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" /></svg>Svensk kundtjänst</a>
         </div>
       </div>
+
+      {reaRad.length > 0 && (
+        <section className="sec mr-bara mr-rad" aria-label="Mellandagsrea">
+          <div className="container">
+            <div className="h2rad">
+              <div>
+                <div className="eyebrow">Mellandagsrea</div>
+                <h2>Nedsatt just nu</h2>
+              </div>
+              <PrefetchLink className="h2lank" href="/rea">Alla {kortAntal(antalRea)} <span aria-hidden="true">→</span></PrefetchLink>
+            </div>
+            <div className="prodgrid listgrid">
+              {reaRad.map((p) => (
+                <ProductCard p={p} key={p.slug} tvaKolumner />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {homeCats.length > 0 && (
         <section className="homecat-sec" id="kategorier">
@@ -610,6 +661,7 @@ export default async function Home() {
       )}
 
       <Newsletter />
+      </div>
       </div>
     </>
   );

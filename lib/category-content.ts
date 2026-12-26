@@ -36,8 +36,8 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
   "hem-inredning": {
     intro: [
       "Hem & Inredning samlar det som ger hemmet ljus, ordning och värme. Avdelningen har sex grupper: Inredning, Belysning, Förvaring, Badrum & tvätt, Värme och Teknik i hemmet. Soffor, bord, sängar och andra möbler finns i avdelningen Möbler.",
-      "Under Inredning finns Dekoration & prydnad med väggdekor och växtställ, Konstväxter i kruka för inne och ute och Speglar för hallen, sovrummet och vardagsrummet. Belysning samlar taklampor, bordslampor, vägglampor och ljusslingor, och Golvlampor har en egen sida. Förvaring & organisering har förvaringsbänkar, skåp, kubhyllor och hurtsar på hjul.",
-      "Badrum & tvätt består av Badrumsskåp, Badrumsspeglar, Badrum & hemtextil med medicinskåp och duschpallar, Tvättkorgar och Tvätt & städ med torktumlare, städvagnar och mopphinkar. Under Värme finns Elkaminer, Värmefläktar, Gnistskydd för den öppna spisen och Elementskydd som döljer elementet och ger en hylla ovanpå. Teknik i hemmet har Smart hem & säkerhet med hemlarm och övervakningskameror, Projektordukar och Hushållsapparater som klädångare och fönsterputsrobotar.",
+      "Under Inredning finns Dekoration & prydnad med väggdekor och växtställ, Konstväxter i kruka för inne och ute, Speglar för hallen, sovrummet och vardagsrummet och Mattor för golvet och entrén. Belysning samlar taklampor, bordslampor, vägglampor och ljusslingor, och Golvlampor har en egen sida. Förvaring & organisering har förvaringsbänkar, skåp, kubhyllor och hurtsar på hjul, och Kassaskåp har en egen sida.",
+      "Badrum & tvätt består av Badrumsskåp, Badrumsspeglar, Badrum & hemtextil med medicinskåp och duschpallar, Tvättkorgar och Tvätt & städ med torktumlare, städvagnar och mopphinkar. Under Värme finns Elkaminer, Värmefläktar, Gnistskydd för den öppna spisen och Elementskydd som döljer elementet och ger en hylla ovanpå. Teknik i hemmet har Smart hem & säkerhet med hemlarm och övervakningskameror, Hemelektronik & tillbehör med TV-lyftar och rattställ, Projektordukar och Hushållsapparater som klädångare och fönsterputsrobotar.",
       "Mät platsen innan du beställer. En spegel eller ett badrumsskåp ska passa väggen, ett elementskydd elementet och ett gnistskydd spisens öppning. För lampor är sockeln och färgtemperaturen det som avgör ljuset. Mått, material och teknisk data står i varje produktbeskrivning.",
       "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
     ],
@@ -60,8 +60,8 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
   "kok-husgerad": {
     intro: [
       "Kök & Husgeråd är avdelningen för det som används i köket varje dag. I menyn är den delad i två grupper: Apparater, med det som ska in i ett eluttag, och Kök & servering, med det som lagar, förvarar, bär och sorterar.",
-      "Under Apparater hittar du Köksmaskiner & Apparater med espressomaskiner, kapselmaskiner, köksmaskiner med degkrok, bordsdiskmaskiner och ismaskiner. Vattenkokare & brödrostar har frukostset där kokare och rost matchar varandra, Miniugnar & airfryers har bänkugnar och varmluftsfritöser, och Kyl & frys har minifrysar, kylskåp, dryckeskylar och vinkylar.",
-      "Under Kök & servering finns Köksredskap & Tillbehör med kastrullset och chafingdishar, Köksöar & köksvagnar för mer arbetsyta och förvaring på hjul, Serveringsvagnar & rullvagnar, Vinställ & vinkylar och Soptunnor med sensor, pedal eller flera fack för sortering. Mått, effekt och volym står i varje produktbeskrivning, så jämför dem med bänken, skåpet eller nischen innan du väljer.",
+      "Under Apparater hittar du Köksmaskiner & Apparater med espressomaskiner, kapselmaskiner, köksmaskiner med degkrok, bordsdiskmaskiner och ismaskiner. Vattenkokare & brödrostar har frukostset där kokare och rost matchar varandra, Miniugnar & airfryers har bänkugnar och varmluftsfritöser, och Kyl & frys har minifrysar, kylskåp, dryckeskylar och vinkylar. Glass-, is- & dessertmaskiner har slushmaskiner, mjukglassmaskiner och sockervaddsmaskiner, och Köttkvarnar & charkuteri har korvsprutor och skärmaskiner.",
+      "Under Kök & servering finns Köksredskap & Tillbehör med kastrullset och chafingdishar, Köksöar & köksvagnar för mer arbetsyta och förvaring på hjul, Serveringsvagnar & rullvagnar, Vinställ & vinkylar, Matförvaring & köksorganisering med brödlådor, kryddhyllor och utdragbara hyllor, och Soptunnor med sensor, pedal eller flera fack för sortering. Mått, effekt och volym står i varje produktbeskrivning, så jämför dem med bänken, skåpet eller nischen innan du väljer.",
       "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
     ],
     faq: [
@@ -151,15 +151,15 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
 
   "sport-fritid": {
     intro: [
-      "Sport & Fritid samlar det du tränar med hemma och det du tar med dig ut. I menyn är avdelningen delad i tre grupper: Träning, Spel & bollsport och Fritid. Bilprodukterna som tidigare låg här har flyttat till avdelningen Bil & Garage.",
-      "Under Träning finns Träning & Gym med gymstationer, spinningcyklar och stepbrädor, Hantlar & hantelset med hexhantlar, skivstänger och hantelställ, och Träningsbänkar som fälls ihop eller ställs i flera ryggvinklar. Motionscyklar har också pedaltränare för armar och ben, Boxningssäckar har boxställ och punchingbollar, och den nya underkategorin Träningskläder har yogabyxor, sport-bh och sömlösa träningsset i många färger.",
-      "Gruppen Spel & bollsport har Spel & bordsspel med pingisbord, biljardbord, pokerset och elektroniska darttavlor, Bollsport med basketkorgar för väggen, basketställ, rebounders och volleybollnät, och Fotbollsmål med mål för trädgården. Under Fritid finns Friluftsliv & Resa med tält, campingstolar och resväskor, Bil & Cykel med cykelkärror, cykelställ, cykellås och cykelväskor, och nya Hobby & musik med staffli, teleskop, metalldetektorer, tungtrummor och handpan.",
+      "Sport & Fritid samlar det du tränar med hemma och det du tar med dig ut. I menyn är avdelningen delad i tre grupper: Träning, Spel & bollsport och Fritid. Bilprodukterna ligger i avdelningen Bil & Garage.",
+      "Under Träning finns Träning & Gym med gymstationer, spinningcyklar och stepbrädor, Hantlar & hantelset med hexhantlar, skivstänger och hantelställ, och Träningsbänkar som fälls ihop eller ställs i flera ryggvinklar. Motionscyklar har också pedaltränare för armar och ben, Boxningssäckar har boxställ och punchingbollar, och Träningskläder har yogabyxor, sport-bh och sömlösa träningsset i många färger.",
+      "Gruppen Spel & bollsport har Spel & bordsspel med pingisbord, biljardbord, pokerset och elektroniska darttavlor, Bollsport med basketkorgar för väggen, basketställ, rebounders och volleybollnät, och Fotbollsmål med mål för trädgården. Under Fritid finns Friluftsliv & Resa med tält, campingstolar och resväskor, Camping & kylboxar med kylboxar för bilen, taktält och campingkök, Båt & vattensport, Jakt & fiske, Bil & Cykel med cykelkärror, cykelställ, cykellås och cykelväskor, Hobby & musik med staffli, teleskop, metalldetektorer, tungtrummor och handpan, och Hantverk & sömnad med drejskivor, värmepressar och sybord.",
       "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
     ],
     faq: [
       {
         q: "Var hittar jag biltillbehören?",
-        a: "De har flyttat till avdelningen Bil & Garage. Där ligger takräcken, takkorgar, domkrafter, dieselvärmare och vinschar under Bil & släp, och laddare för elbil under Elbilsladdning & solenergi. Under Bil & Cykel här finns i huvudsak cykeltillbehör.",
+        a: "I avdelningen Bil & Garage. Där har bland annat Domkrafter & billyftar, Takräcken & lastbärare, Vinschar, Dieselvärmare och Elbilsladdning & solenergi egna sidor. Under Bil & Cykel här finns i huvudsak cykeltillbehör.",
       },
       {
         q: "Hur väljer jag träningsbänk och hantlar?",
@@ -174,9 +174,9 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
 
   "tradgard-utemobler": {
     intro: [
-      "Trädgård & Utemöbler samlar det som hör till gräsmattan, altanen och balkongen. I menyn är avdelningen delad i fyra grupper: Uteplats, Odling, Förråd och Dekor. Utelek & Spel, med studsmattor, gungor och basketkorgar, har flyttat till Barn & Familj.",
-      "Under Uteplats finns Utemöbler med trädgårdsbord, gungbänkar, solstolar och dynor, Solskydd & Paviljonger med paviljonger, reservtak och pergolatak, Grill & Utekök med gasolgrillar, kolgrillar, grillvagnar och kylboxar, Eldkorgar & eldstäder, Terrassvärmare & infravärmare för vägg eller stativ, och Skärmtak & entrétak i polykarbonat eller glas för dörr och fönster.",
-      "Odling har Växthus med miniväxthus, väggväxthus och växthus i aluminium, Tunnelväxthus med foliehus och odlingstunnlar, Växthus & Odling med drivbänkar, växthusplast och spaljéer, Odlingslådor i metall, trä och komposit, Blomställ & växthyllor och Trädgårdsskötsel & bevattning med slangvindor, snöskyfflar och en batteridriven lövblås. Förråd har Redskapsbodar & förråd, Garagetält och Vedställ & vedbodar, och Dekor har Trädgårdsdekor & belysning med rosenbågar, ljusslingor, konstgjorda buxbomsklot och konstgräsplattor. Mät ytan innan du väljer, och läs i beskrivningen om produkten ska stå ute året runt eller tas in över vintern.",
+      "Trädgård & Utemöbler samlar det som hör till gräsmattan, altanen och balkongen. I menyn är avdelningen delad i fem grupper: Uteplats, Odling, Trädgårdsarbete, Förråd och Dekor. Utelek & Spel, med studsmattor, gungor och basketkorgar, har flyttat till Barn & Familj.",
+      "Under Uteplats finns Utemöbler med trädgårdsbord, gungbänkar, solstolar och dynor, Solskydd & Paviljonger med paviljonger, reservtak och pergolatak, Grill & Utekök med gasolgrillar, kolgrillar, grillvagnar och kylboxar, Eldkorgar & eldstäder, Terrassvärmare & infravärmare för vägg eller stativ, Skärmtak & entrétak i polykarbonat eller glas för dörr och fönster och Pool & spa med poolpumpar, filter, stegar och bastu.",
+      "Odling har Växthus med miniväxthus, väggväxthus och växthus i aluminium, Tunnelväxthus med foliehus och odlingstunnlar, Växthus & Odling med drivbänkar, växthusplast och spaljéer, Odlingslådor i metall, trä och komposit, Blomställ & växthyllor och Trädgårdsskötsel & bevattning med slangvindor, snöskyfflar och en batteridriven lövblås. Trädgårdsarbete har Trädgårdsmaskiner med jordfräsar och motorsågar, Staket & grindar och Trädgårdsanläggning & konstgräs med rabattkanter, markduk och grusgaller. Förråd har Redskapsbodar & förråd, Garagetält och Vedställ & vedbodar, och Dekor har Trädgårdsdekor & belysning med rosenbågar, ljusslingor, konstgjorda buxbomsklot och konstgräsplattor. Mät ytan innan du väljer, och läs i beskrivningen om produkten ska stå ute året runt eller tas in över vintern.",
       "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
     ],
     faq: [
@@ -201,7 +201,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     intro: [
       "Här samlar vi möblerna till hela hemmet, ordnade efter rum: Vardagsrum, Matplats, Sovrum, Hall och Kontor & gaming. Varje typ av möbel har sin egen sida, där du kan filtrera på mått, material, färg och pris och jämföra modellerna sida vid sida.",
       "Under Vardagsrum finns Soffor & bäddsoffor, Fåtöljer, Snurrfåtöljer, Öronlappsfåtöljer, Bäddfåtöljer och Massagestolar. Till dem hör Soffbord & småbord, Sidobord, TV-bänkar, Bokhyllor, Sideboards & vitrinskåp och Sittpuffar & fotpallar, och Rumsavdelare som skärmar av en del av rummet utan att du behöver bygga en vägg.",
-      "Matplats samlar Matbord & stolar med runda och utdragbara bord, Klaffbord som fälls ihop när middagen är slut, färdiga Matgrupper, Barbord och Pallar. I Sovrum hittar du Sängar & sovrum med sängramar och sängbänkar, Nattduksbord, Byråer och Garderober & klädställ. Hallen har Skoskåp & skobänkar och Klädhängare & hallmöbler, och under Kontor & gaming finns Kontorsstolar, Knästolar, Gamingstolar, Skrivbord och Hörnskrivbord, bland annat elektriska höj- och sänkbara skrivbord.",
+      "Matplats samlar Matbord & stolar med runda och utdragbara bord, Klaffbord som fälls ihop när middagen är slut, färdiga Matgrupper, Barbord och Pallar. I Sovrum hittar du Sängar & sovrum med sängramar och sängbänkar, Nattduksbord, Byråer och Garderober & klädställ. Hallen har Skoskåp & skobänkar och Klädhängare & hallmöbler, och under Kontor & gaming finns Kontorsstolar, Knästolar, Gamingstolar, Skrivbord och Hörnskrivbord, bland annat elektriska höj- och sänkbara skrivbord, och Kontorstillbehör med monitorarmar och arkivskåp.",
       "Mät innan du beställer. Bredd och djup avgör om möbeln ryms, men mät också dörrar och trapphus som den ska bäras igenom. För stolar och fåtöljer är sitthöjd och maxvikt lika viktiga, och en fåtölj med fällbar rygg behöver fritt utrymme bakom sig. Måtten står i varje produktbeskrivning.",
       "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
     ],
@@ -2942,23 +2942,24 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
 
   "bil-slap": {
     intro: [
-      "Här samlar vi utrustning för bilen, släpet, husbilen och motorcykeln: domkrafter och bilramper för service hemma, takräcke, takkorg och takväska för lasten på taket, handvinschar för båt och trailer, lyftar och stöd för motorcykeln, dieselvärmare för kupén, spännband, lastramper, starthjälp och däckpumpar.",
-      "Garagedomkraften lyfter 2,5 ton och har en låg profil som går in under bilar med lågt markfrigång. Luftdomkraften för 3 eller 5 ton drivs med tryckluft från kompressorn, och bilramperna med inbyggd domkraft höjer hjulet från 23 till 32,5 cm. På taket bär takräcket och takkorgen 90 kg, och takväskan rymmer 425 eller 595 liter.",
-      "Handvinscharna drar från 272 till 1588 kg. De största har två växlar: 8:1 när lasten är tung och 4:1 för att dra in bandet snabbt. För motorcykeln finns saxlyftar som bär 500 och 680 kg, en lyftbock, framhjulsstöd och paddockstöd. Dieselvärmarna finns på 2, 5 och 8 kW och värmer kupén utan att motorn går. Spännbanden har spärr och finns i 25 och 40 mm bredd.",
+      "Här samlar vi utrustning för släpet, bilen, traktorn och motorcykeln. Till lasten finns spännband, kätting med spännare och skenor att fästa remmar i. Till kopplingen finns dragkrokar, dragkrokslås och trepunktsfästen, och till släpet lådor, ramper, flyttare och hjulklossar. Här finns också mc-lyftar, kranar till flaket, dieselvärmare och starthjälp.",
+      "Lasten ska sitta fast även när du bromsar hårt eller väjer. Räkna ihop bandens tillåtna arbetslast, skydda dem mot vassa kanter och dra åt igen efter en stunds körning. Till maskiner och tunga fordon används kätting med spännare i stället för band.",
+      "Ett dragkrokslås gör det svårare att ta släpet. Mät kulkopplingen innan du väljer. I Sverige är dragkulan 50 mm, medan amerikanska kopplingar anges i tum.",
+      "Domkrafter, takräcken, vinschar och dieselvärmare har fått egna sidor med större urval. De ligger i samma avdelning, Bil & Garage.",
       "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
     ],
     faq: [
       {
-        q: "Hur stor domkraft behöver jag?",
-        a: "Domkraften lyfter bara en del av bilen, men välj ändå en som klarar bilens vikt med marginal. Garagedomkraften bär 2,5 ton och luftdomkraften 3 eller 5 ton. Ställ alltid bilen på pallbockar eller ramper innan du lägger dig under den.",
+        q: "Vilket dragkrokslås passar mitt släp?",
+        a: "Mät kulkopplingen och jämför med måtten i beskrivningen. Ett lås med stift går genom kopplingens handtag, och ett lås med bygel täcker själva kulskålen. Låset ska tas bort innan du kopplar släpet till bilen.",
       },
       {
-        q: "Vilken handvinsch passar min båt?",
-        a: "Utgå från vikten på båten och trailern och lägg till marginal för rampens lutning. Vinschen på 272 kg är gjord för mindre båtar, jetski och kajaker, och för tyngre båtar finns modeller på 725 och 1588 kg. De med nylonhölje skyddar mekaniken mot salt och vatten.",
+        q: "Hur många spännband behöver jag?",
+        a: "Så många att arbetslasten tillsammans räcker för lasten med god marginal, och aldrig färre än två. En hög eller rund last behöver fler. Transportstyrelsen har tabeller för hur last ska säkras.",
       },
       {
-        q: "Vad får jag lasta på takräcket?",
-        a: "Takräcket och takkorgen bär 90 kg, och takväskan bär 50 kg. Räkna med vikten på korgen eller boxen själv och fördela lasten jämnt. Kontrollera också hur mycket bilens tak får belastas, och håll lägre fart med last på taket.",
+        q: "Vad är en släpvagnsflyttare?",
+        a: "En kärra med dragkula som lyfter släpets koppling, så att du kan rulla släpet för hand på gården. Kontrollera att den klarar släpets vikt och trycket på kulan, och använd den på plant underlag.",
       },
     ],
   },
@@ -3259,20 +3260,24 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
   // texten om.
   "verktyg-maskiner": {
     intro: [
-      "Verktyg & Maskiner samlar det som behövs i verkstaden, i garaget och när du bygger eller lagar något hemma. Här finns Verktygsvagnar & verktygslådor och Verktyg & Hemmafix. Det som hör bilen, släpet och elbilsladdningen till finns i avdelningen Bil & Garage.",
-      "Under Verktygsvagnar & verktygslådor finns vagnar med låsbara lådor, verkstadsvagnar med öppna plan, verktygsskåp på hjul och för väggen och verktygslådor att bära. Vagnarna är av pulverlackerat stål och har upp till 16 lådor. På de flesta går två av hjulen att låsa, så att vagnen står still när du arbetar.",
-      "Verktyg & Hemmafix har sågbockar, arbetsbockar och verkstadsbänkar, kapsågsstativ och rullstöd, väggfräsar som fräser spår i betong och tegel, en MIG-svets och en CNC-fräs. Där finns också skjutdörrsbeslag för dörrar och möbler, säckkärror och transportvagnar, en trappstege och en arbetsplattform, slangvindor för tryckluft och en högtryckstvätt.",
-      "Läs bärförmågan innan du väljer. Den står per bock, per låda och per plan, och måtten och materialet står i varje produktbeskrivning.",
+      "Verktyg & Maskiner samlar det som behövs i verkstaden, i garaget och på bygget. I menyn är avdelningen delad i fyra grupper: Elverktyg & maskiner, Handverktyg, Förvaring & lyft och Arbetskläder. Det som hör bilen, släpet och husbilen till finns i avdelningen Bil & Garage.",
+      "Under Elverktyg & maskiner finns Elverktyg med bandsågar, kärnborrmaskiner och slipar, Verkstadsmaskiner med pressar, svarvar och hyvlar, Svetsning, Kompressorer & tryckluft, Högtryckstvättar & rengöring och Verktygstillbehör med borr, klingor och stativ. Handverktyg har en egen sida för momentnycklar, hylsor och skruvstycken, och Verktyg & Hemmafix har sågbockar, arbetsbockar och slangvindor.",
+      "Förvaring & lyft har Verktygsvagnar & verktygslådor, Lyft & transport med säckkärror, lyftbord och telfrar, och Stegar & ställningar. Under Arbetskläder & skydd finns värmesockor, arbetsstövlar och skyddshjälm.",
+      "Välj maskin efter jobbet och hur ofta du gör det. Kontrollera spänning och säkring för större maskiner, och läs bärförmågan på vagnar och bockar. Den anges per bock, per låda eller per plan.",
       "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
     ],
     faq: [
       {
         q: "Var hittar jag det som hör bilen till?",
-        a: "I avdelningen Bil & Garage. Där ligger domkrafter, takräcken, takkorgar, dieselvärmare och handvinschar under Bil & släp, och laddare för elbil och solpaneler under Elbilsladdning & solenergi. Handvinscharna för båt och trailer finns också kvar under Verktyg & Hemmafix.",
+        a: "I avdelningen Bil & Garage. Där har bland annat Domkrafter & billyftar, Bilverktyg, Verkstadsutrustning, Takräcken & lastbärare och Vinschar egna sidor.",
       },
       {
         q: "Var hittar jag verktygslådor och förvaring för verktyg?",
-        a: "Under Verktygsvagnar & verktygslådor. Där finns vagnar med lådor och lås, öppna verkstadsvagnar, verktygsskåp och lådor att bära. Garagehyllor i stål och en verktygsvägg med hålplåt finns under Verktyg & Hemmafix.",
+        a: "Under Verktygsvagnar & verktygslådor. Där finns vagnar med lådor och lås, öppna verkstadsvagnar, verktygsskåp och lådor att bära. Hyllor, skåp och väggpaneler för garaget finns under Garageinredning i avdelningen Bil & Garage.",
+      },
+      {
+        q: "Var finns material till bygget?",
+        a: "I avdelningen Bygg & Renovering. Där har golv, dörrar, beslag, el, VVS och färg egna sidor.",
       },
     ],
   },
@@ -3281,9 +3286,9 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
   // avdelningens enda synliga underkategorier den kvällen, avstämda mot sajten.
   "bil-garage": {
     intro: [
-      "Bil & Garage samlar det som hör bilen, släpet, husvagnen och motorcykeln till, och det som laddar elbilen. Här finns Bil & släp och Elbilsladdning & solenergi.",
-      "Under Bil & släp finns garagedomkrafter, en luftdomkraft och bilramper för service hemma, och pallbockar att ställa bilen på. För lasten på taket finns takräcke, takkorgar och takväska, och med handvinscharna drar du upp båten på trailern. För motorcykeln finns lyftar och stöd för fram- och bakhjulet. Där finns också spännband, lastramper, starthjälp och stödben och överdrag till husvagnen. Dieselvärmarna, som värmer kupén eller garaget utan att motorn går, har en egen sida: Dieselvärmare.",
-      "Elbilsladdning & solenergi har portabla laddare som ansluts till ett jordat vägguttag och en laddkabel med Typ 2 i båda ändar för laddbox och laddstolpe. Där finns också en stel solpanel för 12V-batterier i husbil, båt och fritidshus, en hopfällbar solpanel som laddar mobilen via USB och en hybridväxelriktare för ett eget elsystem.",
+      "Bil & Garage samlar det som hör bilen, släpet, husvagnen och motorcykeln till, och det som laddar elbilen. I menyn är avdelningen delad i fyra grupper: Verkstad, Bil, Släp & husbil och Laddning & solenergi.",
+      "Under Verkstad finns Domkrafter & billyftar, Verkstadsutrustning med oljesugar, lastramper och motorstativ, Bilverktyg med avdragare och däckverktyg och Garageinredning med arbetsbänkar, hyllor och golv. Gruppen Bil har Bildelar, Biltillbehör, Takräcken & lastbärare, Vinschar och Flakboxar & pickuptillbehör.",
+      "Släp & husbil har Bil & släp med spännband, dragkrokslås och lådor till släpet, Husbil & husvagn med trappor, överdrag och stödplattor, och Dieselvärmare, som värmer kupén eller garaget utan att motorn går. Under Elbilsladdning & solenergi finns portabla laddare som ansluts till ett jordat vägguttag, laddkablar och solpaneler.",
       "Kontrollera vad bilen och taket tål innan du lastar, och ställ alltid bilen på pallbockar eller ramper innan du lägger dig under den. Maxlast, mått och effekt står i varje produktbeskrivning.",
       "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
     ],
@@ -3293,12 +3298,1199 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
         a: "Ja, de portabla elbilsladdarna under Elbilsladdning & solenergi ansluts till ett vanligt jordat vägguttag. Laddkabeln med samma kontakt i båda ändar behöver däremot en laddbox eller en laddstolpe.",
       },
       {
-        q: "Var ligger handvinscharna?",
-        a: "Handvinscharna för båt och trailer finns under Bil & släp och även under Verktyg & Hemmafix i avdelningen Verktyg & Maskiner. Välj efter vikten på båten och trailern, med marginal för rampens lutning.",
+        q: "Var ligger vinscharna?",
+        a: "Elvinschar, handvinschar och tillbehör har en egen sida, Vinschar. Handvinschar för båt och trailer finns också under Bil & släp. Välj efter vikten på båten och trailern, med marginal för rampens lutning.",
       },
       {
         q: "Var hittar jag cykeltillbehör?",
         a: "Cykelkärror, cykelställ, cykellås och cykelväskor ligger under Bil & Cykel i avdelningen Sport & Fritid.",
+      },
+    ],
+  },
+
+  // ── De 52 som saknade text (Leonard 2026-12-25) ─────────────────────────────
+  // Samma ordning som i lib/category-seo.ts.
+  "arbetsklader-skydd": {
+    intro: [
+      "Här finns kläder och skydd för dig som arbetar ute, i skogen eller på bygget. Du hittar uppvärmda plagg som värmesockor, värmejacka och huvtröja med batteri, men också arbetsstövlar med förstärkt tåhätta, gummistövlar, fodrade tröjor och skyddshjälm med visir och hörselkåpor.",
+      "Uppvärmda plagg har tunna värmeslingor som drivs av ett laddningsbart batteri. Värmen ställs in i olika lägen, och ju varmare läge du väljer, desto kortare räcker laddningen. Ladda batterierna fulla innan du går ut, och välj ett lägre läge när du rör på dig.",
+      "Storleken avgör om plagget fungerar. Storlekarna är ofta amerikanska, så jämför med måttabellen i produktbeskrivningen innan du beställer. Stövlar behöver plats för en tjock strumpa, och en värmejacka ska sitta nära kroppen för att värmen ska kännas.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Hur länge räcker batteriet i värmesockor?",
+        a: "Det beror på vilket värmeläge du använder och hur kallt det är. På ett lågt läge räcker laddningen mycket längre än på full värme. Batteriets storlek och drifttiden hittar du i beskrivningen för varje produkt.",
+      },
+      {
+        q: "Kan jag tvätta en värmejacka?",
+        a: "Ta alltid ur batteriet först och skydda kontakten. Följ sedan tvättrådet på plagget, för värmeslingorna tål varken hård vridning eller hög värme. Låt plagget torka helt innan du sätter i batteriet igen.",
+      },
+      {
+        q: "Hur översätter jag amerikanska skostorlekar?",
+        a: "Utgå från fotens längd i centimeter och jämför med storlekstabellen i beskrivningen. Amerikanska herrstorlekar och damstorlekar skiljer sig åt, så kontrollera vilken tabell som gäller.",
+      },
+    ],
+  },
+  badrumsrenovering: {
+    intro: [
+      "Ska du renovera badrummet hittar du här det som sitter i duschen, vid badkaret och vid handfatet: duschset med takdusch och handdusch, duschpaneler i rostfritt stål, duschdörrar i härdat glas, nischer att bygga in i väggen, handfat i vit keramik och blandare för dusch, badkar och tvättställ.",
+      "Börja med måtten. En duschdörr ska passa öppningens bredd, och för ett handfat är det urtaget i bänkskivan och hålet för kranen som styr. Ett underlimmat handfat sitter under skivan, ett halvt infällt sticker upp en bit och ett bänkmonterat står ovanpå. Duschnischen byggs in innan du kaklar, så bestäm platsen tidigt.",
+      "Blandare som fästs på väggen har ett bestämt avstånd mellan varmt och kallt vatten. I Sverige är 160 mm vanligast, men 150 mm förekommer också. Mät dina rör och jämför med måttet i beskrivningen innan du beställer. En termostatblandare håller temperaturen jämn även när någon öppnar en kran i köket.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Vad är skillnaden mellan duschset och duschpanel?",
+        a: "Ett duschset består av takdusch, handdusch och blandare, antingen synligt på väggen eller inbyggt. En duschpanel samlar takdusch, handdusch och kroppsstrålar i en färdig panel som hängs på väggen och kopplas till vattnet.",
+      },
+      {
+        q: "Måste jag anlita en rörmokare?",
+        a: "Att byta en synlig blandare klarar den som är händig, men arbete i våtrum och rör i väggen ska göras fackmässigt. Kontrollera vad ditt försäkringsbolag och din bostadsrättsförening kräver innan du börjar.",
+      },
+      {
+        q: "Hur fungerar en beröringsfri kran?",
+        a: "En sensor känner av handen och öppnar vattnet, som stängs när du tar bort handen. Kranen drivs oftast av batterier som sitter i en box under handfatet. Kontrollera i beskrivningen om den ger blandat vatten eller bara kallt.",
+      },
+    ],
+  },
+  "bat-vattensport": {
+    intro: [
+      "Här finns tillbehör till båten, bryggan och trailern och det som behövs för en dag på vattnet. Till båten hittar du stegar, stolar, fendrar, ankare, biminitopp, självhäftande golv, bränsletank och styrning för utombordare. För kajaken finns vagnar, ställ och sitsar, och för badet bogserringar, paddleboard och uppblåsbar flytbrygga.",
+      "En stege till bryggan ska nå en bra bit under vattenytan även när vattnet står lågt, så mät från bryggans kant och ner. Till båten är en hopfällbar stege praktisk, och rostfritt stål tål saltvatten bättre än vanligt stål. Kontrollera maxlasten och hur stegen fästs.",
+      "Båtstyrning väljs efter motorns effekt. Mekanisk styrning med vajer passar mindre utombordare, medan hydraulisk styrning är lättare i ratten när motorn är stark. Mät den gamla vajern eller avståndet från ratten till motorn innan du beställer.",
+      "En kajakvagn gör vägen från bilen till vattnet lättare. Massiva däck får aldrig punktering, och breda ballonghjul rullar bättre i sand.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Hur långt ankarrep behöver jag?",
+        a: "En vanlig tumregel är ungefär fem gånger vattendjupet i lugnt väder och mer när det blåser. En bit kätting närmast ankaret gör att det ligger plant och får bättre fäste i botten.",
+      },
+      {
+        q: "Vilken fender ska jag välja?",
+        a: "Utgå från båtens längd och höjden på sidan. Ha minst tre på den sida som ligger mot bryggan, och justera höjden så att fendern tar emot stöten och inte skrovet.",
+      },
+      {
+        q: "Passar kajakvagnen även en kanot eller paddleboard?",
+        a: "Stöden på en kajakvagn går ofta att flytta i sidled, så att vagnen även kan bära en kanot eller en paddleboard. Jämför skrovets bredd och vikt med måtten och maxlasten i beskrivningen.",
+      },
+    ],
+  },
+  "beslag-jarnvaror": {
+    intro: [
+      "Här finns beslag för dig som bygger möbler, inreder verkstaden eller sätter upp en pergola: lådskenor, gångjärn, knoppar och hyllkonsoler till skåp och lådor, bordsben och hjul till egna bord, stolpfästen och bjälklagshängare till trädgårdsbygget och brevlådor för vägg, dörr eller stolpe.",
+      "Lådskenor säljs oftast i par och väljs efter lådans djup och vikt. Mät också utrymmet mellan lådan och stommen på båda sidor, för det måste stämma med skenans tjocklek. Skenor med lås håller lådan stängd i husbilen eller servicebilen, och mjukstängning bromsar lådan den sista biten.",
+      "Med ett par bordsben och en skiva bygger du ett eget matbord, skrivbord eller soffbord. Räkna ihop benens höjd och skivans tjocklek så att bordet hamnar i rätt höjd. Ett matbord brukar vara ungefär 75 cm högt. Justerbara fötter hjälper när golvet är ojämnt.",
+      "En trästolpe som står direkt i jord eller betong drar åt sig fukt. Med ett stolpfäste av stål kommer träet upp från marken, och stolpen går att byta utan att gjuta om.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Hur mäter jag för lådskenor?",
+        a: "Mät lådans djup inuti skåpet och välj en skena som är lika lång eller lite kortare. Kontrollera sedan att det finns plats för skenan på varje sida av lådan. Måttet för din skena hittar du i beskrivningen.",
+      },
+      {
+        q: "Vad betyder 4x4 och 6x6 på ett stolpfäste?",
+        a: "Det är amerikanska virkesmått i tum. En stolpe som kallas 4x4 är i verkligheten ungefär 89 x 89 mm, och 6x6 är ungefär 140 x 140 mm. Gå efter innermåttet i millimeter när du väljer till svenskt virke.",
+      },
+      {
+        q: "Hur mycket bär svängbara hjul?",
+        a: "Belastningen anges per hjul eller för hela satsen. Räkna med att vikten bärs av tre hjul även om vagnen har fyra, eftersom ett hjul lätt hamnar i luften på ojämnt golv.",
+      },
+    ],
+  },
+  bildelar: {
+    intro: [
+      "Den här sidan samlar delar och felsökningsutrustning för bil, lastbil, traktor och truck. Här finns motorfästen, turboaggregat, bromsskivor och avgasdelar för bestämda bilmodeller, förarstolar och sätesfjädring till traktor och gaffeltruck, lufthorn med kompressor och verktyg som rökmaskin och induktionsvärmare.",
+      "En reservdel måste passa exakt. Jämför originalnumret i beskrivningen med det som sitter på den gamla delen, och kontrollera årsmodell och motor. Är du osäker, fråga en verkstad eller vår kundtjänst innan du beställer.",
+      "En rökmaskin fyller ett slutet system med rök under lågt tryck, så att du ser var det läcker i insug, vakuumslangar eller avgassystem. En induktionsvärmare hettar upp en fastrostad mutter på kort tid utan öppen låga, vilket är tryggare nära plast och slangar.",
+      "Välj förarstol efter fästhålens mått och förarens vikt. En stol med fjädring tar upp stötar på ojämn mark, och en brytare i sitsen kan kopplas till maskinens säkerhetskrets.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Hur vet jag att delen passar min bil?",
+        a: "Gå efter originalnumret, inte bara bilmärket. Samma bilmodell kan ha olika delar beroende på årsmodell och motor. Numret sitter ofta på den gamla delen och finns annars i bilens servicedokumentation.",
+      },
+      {
+        q: "Vad använder man en rökmaskin till?",
+        a: "Till att hitta läckor som inte syns, till exempel i insugsrör, vakuumslangar och tankventilation. Röken pressas in med lågt tryck och tränger ut där det är otätt. Maskinen drivs från bilens 12-voltsbatteri.",
+      },
+      {
+        q: "Vad ska jag tänka på med en induktionsvärmare?",
+        a: "Metallen blir glödhet, så använd handskar och håll undan gummi, plast och bränsle. Verktyget skapar ett starkt magnetfält. Den som har pacemaker ska inte använda det.",
+      },
+    ],
+  },
+  biltillbehor: {
+    intro: [
+      "Biltillbehör för vardagen, resan och garaget. Här finns växelriktare, starthjälp och batteriladdare, förstärkare och subwoofer till bilstereon, ljuddämpande matta, bagagemattor och insynsskydd för bestämda bilmodeller, laststänger, bränsledunkar, snökedjor, hjullås och utrustning för bärgning. Till motorcykeln finns toppboxar och packväskor.",
+      "En växelriktare gör om batteriets 12 V till vanlig nätspänning. Räkna ihop effekten på det du vill driva och lägg till marginal, eftersom apparater med motor eller kompressor drar mer i starten. Ren sinusvåg passar känslig elektronik och motorer.",
+      "Välj starthjälp efter motorns storlek. En dieselmotor kräver mer ström än en bensinmotor, och en kall vinterdag behövs mer marginal. Ladda starthjälpen med jämna mellanrum, så att den fungerar när du behöver den.",
+      "Rep och remmar används på olika sätt. Ett kinetiskt rep är elastiskt och hjälper till att rycka loss en bil som sitter fast, medan en vanlig bärgningsrem inte fjädrar. Fäst alltid i bilens dragöglor och håll folk borta från repet.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Hur stor växelriktare behöver jag?",
+        a: "Lägg ihop effekten i watt på allt som ska vara på samtidigt och välj en växelriktare med marginal. En kylbox och en mobilladdare klarar sig med en liten, medan vattenkokare och hårtork kräver en stor växelriktare och grova kablar till batteriet.",
+      },
+      {
+        q: "Passar bagagemattan min bil?",
+        a: "Bagagemattor och insynsskydd är formade efter en bestämd modell och årsmodell. Jämför med registreringsbeviset, och kontrollera om det finns olika mattor för bilar med två och tre sätesrader.",
+      },
+      {
+        q: "Hur förvarar jag bensin säkert?",
+        a: "Ställ dunken svalt och ventilerat, väl stängd och långt från öppen låga. Fyll den inte ända upp, för bensin utvidgas när det blir varmt. Räddningstjänsten i din kommun vet hur mycket du får förvara hemma.",
+      },
+    ],
+  },
+  bilverktyg: {
+    intro: [
+      "Här finns specialverktygen för dig som mekar själv eller driver en liten verkstad: avdragare för nav, hjullager och kulleder, satser för bromsar och bromsrör, provare för kompression, kylsystem, tryck och elfel, verktyg för däck och hjulinställning och satser som trycker ut bucklor utan att skada lacken.",
+      "Börja med att ta reda på vad som sitter fast. En avdragare drar isär delar med jämn kraft, medan en glidhammare slår loss dem med korta ryck. Lager som ska sättas tillbaka pressas in med en lagersats, så att kraften hamnar på rätt ring och lagret inte skadas.",
+      "En kompressionsprovare visar om cylindrarna håller tätt, och en läckagetestare hjälper dig vidare till orsaken. För kylsystemet finns testare som trycksätter systemet och visar om det läcker. Kontrollera att adaptrarna i satsen passar din motor eller kylare.",
+      "Arbeta säkert: ställ bilen på pallbockar, använd skyddsglasögon och dra hjulmuttrarna med momentnyckel efteråt.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Hur luftar jag bromsarna själv?",
+        a: "En bromsluftare suger eller trycker ut den gamla vätskan vid varje hjul, så att du klarar jobbet utan medhjälpare. Fyll på med rätt bromsvätska under tiden så att behållaren aldrig blir tom. Är du osäker ska en verkstad kontrollera bromsarna innan du kör.",
+      },
+      {
+        q: "Vad är lackfri bucklereparation?",
+        a: "Bucklan trycks eller dras ut ur plåten utan spackel och ny lack. Det fungerar på mjuka bucklor där lacken är hel. Är kanten vass eller lacken sprucken behövs vanlig plåtreparation.",
+      },
+      {
+        q: "Kan jag byta däck på fälg hemma?",
+        a: "Med däckmaskin, däckjärn och ett verktyg som lossar däckkanten går det, men hjulet måste balanseras efteråt. Var extra försiktig om fälgen har tryckvakt, för ventilen med sensorn går lätt sönder.",
+      },
+    ],
+  },
+  "butik-evenemang-trafik": {
+    intro: [
+      "Utrustning för butiken, mässan, föreningen och arbetsplatsen. Här finns avspärrningsstolpar, trafikkoner och farthinder för trafik och köer, kabelskydd som leder sladdar tryggt över golvet, kundkorgar, kassalådor och skyltställ för butiken, och mässdiskar, talarstolar, lyckohjul och stolsvagnar för evenemang.",
+      "Till en kö inomhus räcker stolpar med band som rullas ut ur stolpens huvud. Till entréer, hotell och fester väljs ofta blanka stolpar med sammetsrep. Räkna antalet stolpar efter bandets eller repets längd, och kom ihåg att den sista stolpen också behövs.",
+      "Kabelskydd och farthinder i gummi väljs efter vad som ska köra över dem. Kontrollera hur många kanaler skyddet har, hur tjocka kablar som får plats och vilken axellast det klarar. Utomhus behöver farthindret skruvas fast i asfalten eller betongen.",
+      "Säljer du mat från vagn eller kiosk finns serveringsfönster i aluminium, och till disken etikettskrivare, kassalådor och sedelräknare.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Hur många avspärrningsstolpar behöver jag?",
+        a: "Dela köns längd med bandets längd och lägg till en stolpe för slutet. Är bandet två meter behöver en rak kö på tio meter sex stolpar. För en kö som svänger går det åt fler.",
+      },
+      {
+        q: "Klarar kabelskyddet en lastbil?",
+        a: "Det beror på axellasten. Kraftiga skydd i gummi klarar tung trafik, medan lätta skydd i plast är gjorda för gående och vagnar. Lasten anges i beskrivningen. Lägg kablarna i kanalerna så att locket går att stänga helt.",
+      },
+      {
+        q: "Kan företag och föreningar handla hos er?",
+        a: "Ja. Svenska företag och ekonomiska föreningar kan öppna ett företagskonto, och då visas priserna utan moms. Det går också bra att handla som vanlig kund.",
+      },
+    ],
+  },
+  "bygg-renovering": {
+    intro: [
+      "Bygg & Renovering samlar det du behöver när huset, lägenheten eller fritidshuset ska fixas. Avdelningen är uppdelad efter jobbet: VVS & vatten, Pumpar, El & installation, Värme, ventilation & AC, Badrumsrenovering, Golv & golvverktyg, Färg & tapet, Dörrar & dörrbeslag, Beslag & järnvaror, Byggmaterial & byggverktyg och Trall & räcken.",
+      "Ska du renovera badrummet börjar du under Badrumsrenovering, där duschset, handfat och blandare ligger. Rör, avlopp och vattenposter finns under VVS & vatten, och pumpar för brunn, källare och värmesystem har en egen sida. Under Golv & golvverktyg finns både själva golvet och verktygen som lägger det.",
+      "Planera ordningen innan du beställer. Rör och el dras först, sedan kommer väggar, golv och kakel, och sist dörrar, beslag och kranar. Mät två gånger och jämför med måtten i beskrivningen, särskilt för dörrar, duschväggar och rörkopplingar.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Vilket elarbete får jag göra själv?",
+        a: "Du får till exempel byta en trasig strömbrytare eller ett vägguttag om du vet hur man gör. Ny fast installation ska göras av ett registrerat elinstallationsföretag. Elsäkerhetsverket har en lista över vad som är tillåtet.",
+      },
+      {
+        q: "Var hittar jag verktygen till jobbet?",
+        a: "Elverktyg, handverktyg och maskiner ligger i avdelningen Verktyg & Maskiner. Där finns också stegar, arbetsplattformar och säckkärror.",
+      },
+      {
+        q: "Var finns fläktar och värme till bygget?",
+        a: "Under Värme, ventilation & AC. Där ligger kanalfläktar, golvfläktar, infravärmare och värmekanoner. Tänk på att den som värmer med bränsle inomhus måste ha god ventilation och en kolmonoxidvarnare.",
+      },
+    ],
+  },
+  "byggmaterial-byggverktyg": {
+    intro: [
+      "Material och verktyg för väggar, tak och golv. Här finns väggpaneler i 3D och lamell, akustikpaneler, takplattor, reflekterande isolering, lövskydd till hängrännan, hörnskydd, inspektionsluckor och polykarbonatpaneler. Bland verktygen finns gipslyft, gipsslip, spackelverktyg, byggstyltor, betongglättare och vibratorer.",
+      "En väggpanel är ett snabbt sätt att dölja en ojämn eller tråkig vägg. Självhäftande paneler kräver ett slätt och dammfritt underlag, medan lamellpaneler skruvas eller limmas. Beställ lite mer än väggens yta, för det går åt till kapning runt dörrar och fönster.",
+      "Reflekterande isolering är tunn och används bakom element, i garageporten, i skåpbilen och som ångtätt skikt. Den stoppar strålningsvärme men ersätter inte tjock isolering i en yttervägg.",
+      "Ska du sätta upp gips i tak håller en gipslyft skivan på plats medan du skruvar. Till skarvarna behövs remsa och spackel, och en gipsslip på långt skaft gör att du slipper stå på stege. Koppla dammsugare till slipen och använd andningsskydd.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Hur många väggpaneler behöver jag?",
+        a: "Mät väggens bredd och höjd, dra ifrån dörrar och fönster och dela med panelens yta. Lägg till ungefär tio procent för spill. Har panelen ett mönster som ska stämma mellan skarvarna går det åt lite mer.",
+      },
+      {
+        q: "Dämpar en akustikpanel ljud från grannen?",
+        a: "Nej, den gör rummet mindre ekande genom att fånga upp ljudet inne i rummet. Ljud som går genom väggen kräver en tyngre och tätare vägg.",
+      },
+      {
+        q: "Hur fungerar lövskydd för hängrännor?",
+        a: "Ett nät eller en borste i rännan släpper igenom vatten men håller löv och barr borta. Mät rännans bredd innan du beställer, och kontrollera stuprören en gång om året ändå.",
+      },
+    ],
+  },
+  "camping-kylboxar": {
+    intro: [
+      "Här finns utrustning för camping, bilresor och dagar vid stranden: kylboxar med kompressor, bilkylskåp och kylboxar för is, taktält, uppblåsbara tält och klocktält, campingkök med förvaring, hopfällbara bord och stolar, tältkaminer, duschtält och campingtoaletter.",
+      "En kylbox med kompressor håller samma temperatur oavsett hur varmt det är ute, och kan även frysa. Den drivs från bilens uttag och hemma från vägguttaget. En hård kylbox utan motor behöver is eller kylklampar men ingen ström, och håller kylan längre om den är förkyld och välfylld.",
+      "Taktält monteras på bilens takräcke. Kontrollera därför både räckets och bilens taklast i instruktionsboken innan du beställer. Ett uppblåsbart tält reser du på marken med en pump, utan stänger, och ett klocktält i canvas passar när du vill kunna stå upprätt och elda i en tältkamin.",
+      "Elda bara i tält som har uttag för skorsten. Ha alltid ventilation och en kolmonoxidvarnare.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Vad är skillnaden mellan kompressorkylbox och termoelektrisk kylbox?",
+        a: "En kompressorkylbox fungerar som ett litet kylskåp och klarar både kyl och frys. En termoelektrisk box sänker bara temperaturen en bit under luften utanför, så den räcker inte lika långt en varm dag.",
+      },
+      {
+        q: "Tömmer kylboxen bilbatteriet?",
+        a: "Ställ in kylboxens batteriskydd om den har ett sådant, så stängs den av innan batteriet blir för svagt. Står du stilla länge är ett eget fritidsbatteri eller en solpanel tryggare än bilens startbatteri.",
+      },
+      {
+        q: "Vilken bil klarar ett taktält?",
+        a: "Bilen behöver ett takräcke som tål tältets vikt under färd. Utgå från taklasten i bilens instruktionsbok och jämför med tältets vikt i beskrivningen. När bilen står stilla tål taket mer.",
+      },
+    ],
+  },
+  "domkrafter-billyftar": {
+    intro: [
+      "Här finns domkrafter och lyftar för bilen, släpet, motorcykeln och verkstaden. Garagedomkrafter på hjul används vid däckbyte, flaskdomkrafter tar liten plats och lyfter tungt, och luftdomkrafter arbetar snabbt om du har en kompressor. Här finns också pallbockar, bilramper, mc-lyftar, växellådslyftar, motorstativ och telfrar.",
+      "Välj efter bilens vikt och höjd. Totalvikten hittar du i registreringsbeviset, och en domkraft med marginal känns stadigare. Har bilen låg markfrigång behöver du en lågprofilsdomkraft som går in under tröskeln. Till en hög bil eller lätt lastbil är lyfthöjden viktigare.",
+      "Lyft bara i bilens lyftpunkter och på hårt, plant underlag. Domkraften är till för att lyfta, inte för att hålla bilen uppe. Ställ alltid bilen på pallbockar innan du lägger dig under den, och lägg klossar vid hjulen som står kvar på marken.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Hur stor domkraft behöver jag till en personbil?",
+        a: "En domkraft för två till tre ton räcker till de flesta personbilar. Kontrollera ändå totalvikten i registreringsbeviset, eftersom elbilar och stora stadsjeepar väger mer.",
+      },
+      {
+        q: "Vad är skillnaden mellan garagedomkraft och flaskdomkraft?",
+        a: "En garagedomkraft rullar på hjul och pumpas med ett långt handtag, vilket gör den snabb vid däckbyte. En flaskdomkraft är kompakt och lyfter tungt rakt uppåt. Den passar lastbilar, husbilar och jobb där det finns plats på höjden.",
+      },
+      {
+        q: "Hur sköter jag en hydraulisk domkraft?",
+        a: "Håll den ren och torr och förvara den nersänkt. Kontrollera oljenivån om den tappar tryck eller lyfter ojämnt, och fyll på med domkraftsolja, aldrig bromsvätska.",
+      },
+    ],
+  },
+  "dorrar-dorrbeslag": {
+    intro: [
+      "Här finns dörrar och det som sitter på dem: skjutdörrar i ladugårdsstil, vikdörrar, svängdörrar och garderobsdörrar, skenor och beslag för skjutdörrar, karmsatser för dörrar som går in i väggen, handtag och mekaniska kodlås och panikbeslag för utrymning. Till garaget finns öppnare, fjädrar och tätningslister, och till lagret remsgardiner i klar plast.",
+      "En skjutdörr på utsidan av väggen behöver fri vägg vid sidan av öppningen, minst lika bred som dörren. Kontrollera också att beslaget klarar dörrens vikt och tjocklek, och att det finns reglar i väggen att skruva i. En dörr som försvinner in i väggen sparar mer plats men kräver att väggen byggs om.",
+      "Mekaniska kodlås öppnas med en sifferkod och behöver varken batteri eller ström. De passar förråd, grindar och dörrar som delas av familjen eller personalen. Mät dörrens tjocklek innan du väljer, för låset monteras genom dörrbladet.",
+      "Garageportens fjädrar är hårt spända. Låt en montör byta dem om du saknar erfarenhet.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Hur lång skena behöver jag till skjutdörren?",
+        a: "Ungefär dubbla dörrbredden, så att dörren kan skjutas helt åt sidan. För två dörrar som möts på mitten behövs plats på båda sidor om öppningen. Är väggen kort finns beslag där dörrarna går om lott.",
+      },
+      {
+        q: "Är kodlåset säkert nog för ytterdörren?",
+        a: "Ett mekaniskt kodlås är praktiskt för förråd, grind och personaldörr. Till en bostads ytterdörr kan försäkringen kräva ett godkänt lås, så fråga ditt försäkringsbolag först.",
+      },
+      {
+        q: "Vad är ett panikbeslag?",
+        a: "En stång tvärs över dörren som öppnar den när någon trycker på den, utan nyckel. Det används på utrymningsdörrar i lokaler. Fråga den som ansvarar för brandskyddet vilken standard som gäller hos er.",
+      },
+    ],
+  },
+  "el-installation": {
+    intro: [
+      "Material och verktyg för elarbete, felsökning och egna elsystem. Här finns elskåp och kopplingsdosor, dragfjäder och dragtråd som får kabeln genom röret, kabelskalare och kabelsökare, värmekameror och termometrar, frekvensomriktare för trefasmotorer och delar till 12-voltssystem, solceller och små vindkraftverk.",
+      "IP-klassen säger hur väl en kapsling står emot damm och vatten. IP44 räcker under tak, medan IP65 eller högre behövs där regn och spolvatten kommer åt. Välj ett skåp som är större än du behöver i dag, så finns plats för fler komponenter senare.",
+      "En värmekamera visar ytans temperatur som färger i en bild. Den används för att hitta dragiga fönster, dålig isolering, fuktiga ställen och kontakter som blir för varma. Ju fler pixlar sensorn har, desto längre bort kan du stå och ändå se detaljer.",
+      "Arbete i den fasta elanläggningen ska göras av ett elinstallationsföretag. Bryt alltid strömmen och kontrollera att det är spänningslöst innan en dosa öppnas.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Får jag dra el själv?",
+        a: "Nej, ny fast installation ska göras av ett registrerat elinstallationsföretag. Däremot får du till exempel byta en trasig strömbrytare om du har kunskapen. Elsäkerhetsverket beskriver på sin webbplats vad som är tillåtet.",
+      },
+      {
+        q: "Vad gör en frekvensomriktare?",
+        a: "Den styr varvtalet på en trefasmotor och ger en mjuk start. En omriktare som matas med enfas gör att motorn kan köras även där det saknas trefas. Välj efter motorns märkström i ampere, inte bara efter effekten.",
+      },
+      {
+        q: "Vad är en dragfjäder?",
+        a: "En lång, böjlig stav eller tråd som skjuts genom elröret. Kabeln fästs i änden och dras tillbaka genom röret. Glasfiber leder inte ström och glider lätt i böjar.",
+      },
+    ],
+  },
+  elverktyg: {
+    intro: [
+      "Elverktyg för bygget, verkstaden och hobbyrummet. Här finns bandsågar för trä och metall, bordssågar, metallkapsågar, kärnborrmaskiner, magnetborrmaskiner, rivningshammare, gipsslipar, betongslipar, väggfräsar, överfräsar och hyvlar, och inspektionskameror som ser in i väggar, rör och motorer.",
+      "Materialet avgör valet. En kärnborrmaskin med diamantkrona tar stora hål i betong och tegel, till exempel för ventilation och avlopp. Till stålbalkar används en magnetborrmaskin som håller sig fast på balken. Ska du göra spår för kabel i en stenvägg är en väggfräs snabbare än mejsel.",
+      "En bandsåg för metall går långsammare än en för trä, och bladets tänder väljs efter godsets tjocklek. På en bordssåg är klyvbredden viktig om du ska dela skivor. Batteriverktyg är smidiga på stegen, men kontrollera om batteri och laddare ingår.",
+      "Använd skyddsglasögon, hörselskydd och andningsskydd. Betongdamm innehåller kvarts som är farligt att andas in, så koppla dammsugare eller vatten till maskinen.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Våt eller torr kärnborrning, vad ska jag välja?",
+        a: "Våtborrning är skonsammare mot borrkronan och behövs i armerad betong. Torrborrning är enklare inomhus och fungerar i tegel, lättbetong och annat mjukt murverk. Kontrollera att både maskinen och kronan är gjorda för det sätt du väljer.",
+      },
+      {
+        q: "Kan jag använda gipsslipen på gamla väggar?",
+        a: "Ja, den slipar spackel och gammal färg på väggar och tak. I äldre hus kan färgen innehålla bly, så ta reda på det innan du slipar. Koppla alltid på utsug och använd andningsskydd.",
+      },
+      {
+        q: "Vad ska jag titta på hos en inspektionskamera?",
+        a: "Sondens tjocklek avgör var den kommer in, och kabelns längd hur långt den når. En styrbar spets gör det lättare att se åt sidan. Kontrollera också hur tätt objektivet är om den ska användas i rör.",
+      },
+    ],
+  },
+  "farg-tapet": {
+    intro: [
+      "Här finns utrustning för att måla snabbare än med roller och pensel: airless färgsprutor, sprutpistoler för tryckluft, tryckbehållare för färg, popup-tält som fångar färgdimman, vagnar som målar raka linjer på asfalt och presenningar som skyddar golvet.",
+      "Valet beror på ytan. En airless färgspruta pressar ut färgen med högt tryck utan luft och täcker väggar, tak, fasader och plank på kort tid. En sprutpistol för tryckluft ger en finare yta på möbler, dörrar och detaljer, men kräver en kompressor med tillräckligt luftflöde.",
+      "Munstycket väljs efter färgen. Tunn lack behöver ett litet munstycke och tjock väggfärg ett större. Späd bara om färgtillverkaren tillåter det, och sila färgen så att munstycket inte täpps igen.",
+      "Täck det som inte ska målas, ordna ventilation och använd andningsskydd med rätt filter. Strålen från en airless spruta är så stark att den kan tränga in i huden. Rikta den aldrig mot någon, och släpp ut trycket innan du gör rent.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Vad är skillnaden mellan airless och HVLP?",
+        a: "Airless pressar färgen genom ett litet munstycke med högt tryck och passar stora ytor. HVLP använder mycket luft med lågt tryck. Det går långsammare men ger mindre färgdimma och en jämnare yta på mindre föremål.",
+      },
+      {
+        q: "Hur rengör jag färgsprutan?",
+        a: "Töm ut färgen och kör igenom vatten eller rätt lösningsmedel tills det som kommer ut är klart. Rengör filter och munstycke för sig. Gör det direkt efter varje jobb, för intorkad färg är svår att få bort.",
+      },
+      {
+        q: "Behöver jag ett målartält?",
+        a: "Ett tält skyddar omgivningen från färgdimma och håller damm borta från den våta ytan. Ett litet popup-tält räcker till modeller och detaljer, medan ett större rymmer möbler. Vädra ordentligt även när du målar i tält.",
+      },
+    ],
+  },
+  "flakboxar-pickuptillbehor": {
+    intro: [
+      "Här finns utrustning för pickupen, skåpbilen, lastbilen och släpet. Låsbara flaklådor håller verktygen torra och på plats, dieseltankar med pump gör att du kan tanka maskiner ute på jobbet, och laststänger, flakställ och nätpresenning håller lasten stilla.",
+      "Mät flaket innan du väljer låda. Kontrollera bredden mellan hjulhusen, höjden till flakkanten och att locket kan öppnas helt. Aluminium väger lite och rostar inte, medan stål tål hårdare slag. Gasfjädrar håller locket uppe när du har händerna fulla.",
+      "En dieseltank med 12 V-pump ansluts till bilens batteri. Fyll den bara med det bränsle den är gjord för, surra den ordentligt och ta reda på vilka regler som gäller när du kör bränsle på väg. Tänk också på vikten: en liter diesel väger drygt 0,8 kg.",
+      "Laststänger spänns mellan sidorna i skåpbilen eller på flaket och hindrar lasten från att glida framåt när du bromsar. Mät innerbredden och jämför med stångens längd.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Är flaklådan vattentät?",
+        a: "En tätningslist runt locket stänger ute regn och damm, men en flaklåda är inte gjord för att spolas med högtryckstvätt. Kontrollera i beskrivningen att lådan har list, och lägg känsliga verktyg i en egen väska.",
+      },
+      {
+        q: "Kan jag använda dieseltanken till bensin?",
+        a: "Nej, inte om det inte uttryckligen står i beskrivningen. Bensinångor är explosiva och kräver tank och pump som är gjorda för det.",
+      },
+      {
+        q: "Hur fäster jag lådan på flaket?",
+        a: "Lådan skruvas genom botten eller fästs i flakets kanter. Kontrollera att inget sitter under flaket innan du borrar, och täta hålen så att vatten inte tränger in.",
+      },
+    ],
+  },
+  "foretag-proffs": {
+    intro: [
+      "Företag & Proffs samlar utrustning för dig som driver restaurang, kafé, butik, salong eller en verksamhet med labb. Avdelningen har sidorna Storkök & restaurang, Butik, evenemang & trafik, Salong & spa och Vård & labb.",
+      "Till köket finns arbetsbord, diskbänkar och hyllor i rostfritt stål, fritös, stekbord, värmelådor och kylmontrar. Till butiken och evenemanget finns avspärrningsstolpar, kabelskydd, kundkorgar, kassalådor och mässdiskar. Till salongen finns schamposkålar och stolar, och till labbet mikroskop, vågar och mätare.",
+      "Kontrollera el, vatten och mått innan du beställer stor utrustning. En maskin för storkök kan kräva trefas eller en egen säkring, och diskbänkar behöver avlopp på rätt plats. Mät dörrar och trappor så att varan går in.",
+      "Den som serverar eller säljer mat ska registrera verksamheten hos kommunen, som också svarar på frågor om ytor och material som kommer i kontakt med livsmedel.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Kan vi handla som företag?",
+        a: "Ja. Svenska företag och ekonomiska föreningar kan öppna ett företagskonto, och då visas priserna utan moms. Villkoren finns på sidan Villkor för företagskonto. Det går också bra att handla som vanlig kund.",
+      },
+      {
+        q: "Passar maskinerna även hemma?",
+        a: "Ja, mycket fungerar i ett vanligt kök eller garage. Proffsmaskiner är ofta större, låter mer och kan kräva en starkare säkring, så läs effekten och måtten i beskrivningen först.",
+      },
+    ],
+  },
+  garageinredning: {
+    intro: [
+      "Få ordning i garaget, förrådet och verkstaden. Här finns arbetsbänkar, hyllor och skåp i stål, väggpaneler med krokar, ställ för däck, redskap och dunkar, golv i plattor eller på rulle och öppnare till garageporten.",
+      "Börja med väggarna. Det som kommer upp från golvet gör garaget större, och en väggpanel med krokar låter dig flytta om när behoven ändras. Skruva fast hyllor som ska bära tungt i väggen, och lägg det tunga längst ner.",
+      "Golvplattor som knäpps ihop läggs direkt på betongen utan lim och går att ta upp igen. Öppna plattor släpper igenom vatten och grus, medan släta är lättare att sopa. En matta på rulle täcker en hel bilplats på en gång.",
+      "En arbetsbänk ska stå stadigt och ha rätt höjd för dig. Justerbara ben är praktiskt om flera ska använda bänken. Har du bensin, lack eller lösningsmedel hemma finns gula skåp för brandfarliga vätskor.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Vilket golv ska jag välja till garaget?",
+        a: "Plattor är enkla att lägga och byta en och en. Kontrollera att de tål bilens vikt och en domkraft. Kör du in med snö och salt är öppna plattor praktiska, eftersom vattnet rinner undan under golvet.",
+      },
+      {
+        q: "Hur mycket bär hyllorna?",
+        a: "Bärförmågan anges per hyllplan och gäller när lasten är jämnt fördelad. Skruva fast hyllan i väggen, följ monteringsanvisningen och ställ den på ett plant golv.",
+      },
+      {
+        q: "Kan jag montera garageportsöppnaren själv?",
+        a: "Ja, om porten är rätt balanserad och du följer anvisningen. Porten ska gå lätt att lyfta för hand innan öppnaren kopplas på. Jämför portens höjd, bredd och vikt med uppgifterna i beskrivningen.",
+      },
+    ],
+  },
+  "glass-is-dessertmaskiner": {
+    intro: [
+      "Maskiner för glass, slush, is och sött. Här finns slushmaskiner för kiosk och hem, mjukglassmaskiner och glassmaskiner med inbyggd kompressor, maskiner som gör is till drinkar eller fina snöflingor, sockervaddsmaskiner till kalaset och chokladsmältare till fondue och konfekt.",
+      "En glassmaskin med kompressor kyler själv, så du slipper frysa in en skål dagen innan och kan göra en ny omgång direkt. En slushmaskin kyler och rör om tills drycken blir till mjuk is. Blandningen behöver tillräckligt med socker, annars fryser den till en klump.",
+      "Till försäljning är kapaciteten per timme viktig. Räkna på hur mycket du säljer en varm dag och välj maskin efter det. Kontrollera också måtten och effekten, och lämna luft runt maskinen så att kompressorn får ventilation.",
+      "Låt en maskin med kompressor stå upprätt några timmar efter leverans, gärna ett dygn, innan du startar den. Diska delarna som kommer i kontakt med maten före första användningen.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Hur lång tid tar det att göra slush?",
+        a: "Räkna med allt från en halvtimme till ett par timmar beroende på maskinen, mängden och hur kall blandningen är från början. Häll i kylskåpskall dryck, så går det fortare.",
+      },
+      {
+        q: "Kan jag använda läsk utan socker i slushmaskinen?",
+        a: "Dryck utan socker fryser till hård is i stället för att bli mjuk slush. Använd dryck med socker eller följ receptet i bruksanvisningen. Alkohol sänker fryspunkten och gör att det tar längre tid.",
+      },
+      {
+        q: "Hur gör jag rent maskinen?",
+        a: "Töm behållaren, kör igenom ljummet vatten med milt diskmedel och skölj. Ta isär de delar som går att lossa och låt dem torka. Säljer du till andra ska maskinen rengöras varje dag.",
+      },
+    ],
+  },
+  "golv-golvverktyg": {
+    intro: [
+      "Golv och verktygen som lägger det. Här finns självhäftande vinylgolv i trämönster och marmormönster, underlag för laminat och trägolv, plattor och mattor som kopplas ihop för garage, altan och våta utrymmen, manuella kakelskärare och sugkoppar som gör tunga plattor lättare att lyfta.",
+      "Självhäftande vinylplattor läggs på ett jämnt, torrt och dammfritt golv. Ojämnheter syns igenom, så spackla först. Skär plattorna med kniv och börja mitt i rummet, så blir kanterna lika breda på båda sidor.",
+      "Golvunderlag dämpar stegljud och tar upp små ojämnheter under laminat och parkett. Underlag med ångspärr används på betong, där fukt kan vandra uppåt. Läs golvtillverkarens krav innan du väljer tjocklek.",
+      "En manuell kakelskärare ritsar och bryter plattan utan damm och buller. Välj en som är längre än din platta, och tänk på diagonalen om du ska skära snett.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Kan jag lägga vinylgolv ovanpå det gamla golvet?",
+        a: "Ja, om det gamla golvet sitter fast, är plant och rent. Fyll fogarna i ett kakelgolv med spackel först, annars syns de igenom. Lägg inte självhäftande plattor på fuktig betong.",
+      },
+      {
+        q: "Hur räknar jag ut hur mycket golv jag behöver?",
+        a: "Multiplicera rummets längd med bredden och lägg till ungefär tio procent för spill. Har rummet vinklar eller ska du lägga golvet snett går det åt mer.",
+      },
+      {
+        q: "Klarar kakelskäraren granitkeramik?",
+        a: "Ja, om skärhjulet är av hårdmetall och plattan inte är tjockare än vad som anges i beskrivningen. Ritsa en gång med jämnt tryck och bryt sedan. Små utsågningar kräver en vinkelslip med diamantklinga.",
+      },
+    ],
+  },
+  handverktyg: {
+    intro: [
+      "Handverktyg för verkstaden, bygget och snickeriet. Här finns momentnycklar, hylsnyckelsatser och spärrnycklar, skruvstycken och tvingar som håller arbetet på plats, nitmutterverktyg, krymptänger och gängsatser, vattenpass och korslinjelaser, rörtänger, kakelskärare och städ för smide.",
+      "En momentnyckel ser till att skruven dras lagom hårt. Välj den efter momentet du behöver: nyckeln ska helst arbeta mitt i sitt område. Rätt moment för hjulmuttrarna står i bilens instruktionsbok. Skruva tillbaka nyckeln till sitt lägsta värde efter användning, så håller fjädern sin noggrannhet.",
+      "I en hylsnyckelsats är det hylsornas mått och fästets storlek som avgör. En kvarts tum är smidigt för små skruvar, tre åttondelar för bilen och en halv tum för det som sitter hårt. Kontrollera om satsen har millimeter, tum eller båda.",
+      "Ett skruvstycke ska vara tungt och fastskruvat i en stadig bänk. Till limning av trä behövs tvingar i par, och hellre för många än för få.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Vad är skillnaden mellan vanliga hylsor och krafthylsor?",
+        a: "Krafthylsor är tjockare, oftast mörka och gjorda i segare stål som tål slagen från en mutterdragare. Blanka hylsor är gjorda för handkraft och kan spricka i en slående maskin.",
+      },
+      {
+        q: "Hur ofta ska en momentnyckel kalibreras?",
+        a: "En vanlig rekommendation är en gång om året eller efter 5000 klick, och direkt om du tappat den. För hobbybruk räcker det långt att förvara den avlastad och aldrig använda den för att lossa skruvar.",
+      },
+      {
+        q: "Vad gör ett nitmutterverktyg?",
+        a: "Det fäster en gängad mutter i tunn plåt där det inte går att gänga. Du borrar ett hål, sätter i nitmuttern och drar ihop handtagen. Sedan skruvar du i en vanlig skruv.",
+      },
+    ],
+  },
+  "hantverk-somnad": {
+    intro: [
+      "För dig som skapar själv eller driver en liten verkstad. Här finns drejskivor, värmepressar för tröjor, kepsar och muggar, vinylskärare, lasergravörer, knappmaskiner, utrustning för screentryck, pressar för läder, valsverk och polermaskiner för smycken, airbrush och hopfällbara sybord.",
+      "Vill du trycka på tröjor är en plan värmepress grunden. Vinyl skärs till med en vinylskärare och pressas fast, medan sublimering färgar in trycket i tyg av polyester och i belagda muggar. Screentryck lönar sig när du ska göra samma tryck i stora serier.",
+      "En drejskiva med fotpedal låter dig styra farten och ha båda händerna i leran. Kontrollera skivans storlek och hur mycket lera motorn orkar med. En mindre skiva räcker långt för den som är nybörjare.",
+      "Lasergravörer kräver respekt. Använd skyddsglasögon som passar laserns våglängd om maskinen saknar hölje, ventilera bort röken och lämna den aldrig utan uppsikt.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Vilket tyg fungerar för sublimering?",
+        a: "Sublimering kräver polyester, helst vit eller ljus. På bomull fäster färgen inte, och då är värmeöverföringsvinyl ett bättre val. Muggar måste ha en yta som är gjord för sublimering.",
+      },
+      {
+        q: "Vad kan en vinylskärare göra?",
+        a: "Den skär ut bokstäver och former i självhäftande vinyl, tygvinyl och tunn kartong efter en bild från datorn. Med den gör du dekaler, skyltar och tröjtryck. Kontrollera vilka program och filformat skäraren stöder.",
+      },
+      {
+        q: "Vilken storlek på märken kan en knappmaskin göra?",
+        a: "Bara den storlek som formen är gjord för. Välj en maskin med utbytbara former om du vill göra märken i olika mått, och köp knappdelar i samma mått som formen.",
+      },
+    ],
+  },
+  "hemelektronik-tillbehor": {
+    intro: [
+      "Tillbehör för hemmabion, spelrummet, datorn och nätverket. Här finns rack och skåp för servrar och nätverk, TV-lyftar och TV-stativ, projektordukar, takhögtalare, rattställ och racingstolar för simulatorspel, vätskekylning till datorn och höljen för 3D-skrivare.",
+      "Ett rack mäts i enheter, som skrivs U. Räkna ihop höjden på din utrustning och lägg till plats för kylning och sådant du köper senare. Ett öppet rack ger god luftväxling och är lätt att komma åt, medan ett skåp med dörr och lås skyddar mot damm och obehöriga.",
+      "Rattstället ska passa din ratt och dina pedaler. Kontrollera hålbilden, om det finns fäste för växelspak och hur mycket stället går att justera. En stark ratt med direktdrift kräver ett stadigare ställ än en enkel ratt.",
+      "En TV-lyft höjer och sänker TV:n med fjärrkontroll, så att den kan gömmas i en möbel eller vid sängens fotända. Välj efter TV:ns vikt, storlek och fästets hålmönster, som kallas VESA.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Vad betyder U på ett serverrack?",
+        a: "U är ett höjdmått. En enhet är 44,45 mm hög, och ett rack med 12U rymmer tolv enheter. Utrustningens höjd anges på samma sätt, så det är bara att lägga ihop.",
+      },
+      {
+        q: "Passar rattstället min ratt?",
+        a: "Jämför rattens hålbild med ställets. Ställ för simulatorspel har ofta hål för de vanliga rattmärkena, men mät för säkerhets skull. Kontrollera även att pedalplattan rymmer dina pedaler.",
+      },
+      {
+        q: "Behöver takhögtalare en förstärkare?",
+        a: "Ja, passiva högtalare behöver en förstärkare. Välj en som klarar högtalarnas effekt och impedans, och räkna med antalet högtalare som ska kopplas in.",
+      },
+    ],
+  },
+  "hogtryckstvattar-rengoring": {
+    intro: [
+      "Utrustning för att göra rent, både på uppfarten och i smyckeskrinet. Här finns högtryckstvättar på batteri och med bensinmotor, ytrengörare, teleskopstavar, slangvinda och utbytespumpar till den högtryckstvätt du redan har, och ultraljudsrengörare för smycken, verktyg, förgasare och vinylskivor.",
+      "En ytrengörare, också kallad terrasstvätt, är en rund kåpa med roterande munstycken som kopplas till högtryckstvätten. Den rengör altan, uppfart och stenplattor jämnt och utan att det stänker. Kontrollera att kopplingen, trycket och flödet passar din tvätt.",
+      "En batteridriven högtryckstvätt behöver varken vägguttag eller lång sladd och passar cykeln, båten och balkongen. Trycket är lägre än i en stor tvätt. Det är skonsammare mot lack och trä men räcker inte till hårt sittande smuts på betong.",
+      "En ultraljudsrengörare skakar loss smuts med små bubblor i vatten och kommer åt där en borste inte når. Värme och lite diskmedel hjälper till.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Vad kan jag rengöra med ultraljud?",
+        a: "Smycken i guld och silver, glasögon, klockarmband i metall, verktyg, munstycken och motordelar. Undvik pärlor, opaler och andra mjuka stenar, limmade föremål och klockor som inte är vattentäta.",
+      },
+      {
+        q: "Passar ytrengöraren min högtryckstvätt?",
+        a: "Jämför tre saker: kopplingens storlek, tvättens tryck i bar och flödet i liter per minut. De ska ligga inom det som ytrengöraren är gjord för. En adapter kan behövas om kopplingen är av en annan typ.",
+      },
+      {
+        q: "Kan jag byta pump på högtryckstvätten?",
+        a: "Ja, om axelns diameter och längd och hålbilden på flänsen stämmer med motorn. Jämför också varvtalet, trycket och flödet med den gamla pumpen.",
+      },
+    ],
+  },
+  "husbil-husvagn": {
+    intro: [
+      "Tillbehör som gör livet i husbilen och husvagnen enklare. Här finns trappor att fälla ut eller ställa vid dörren, stödplattor, nivåkilar och stabilisatorer som får vagnen att stå stadigt, takfläktar, överdrag för vintern, solskydd till markisen, skydd till dörren och linjära ställdon för luckor och lådor.",
+      "Börja med att ställa vagnen plant i längdled och sidled med kilar och vattenpass. Sänk sedan stödbenen på plattor, så att de inte sjunker i mjuk mark. Stödben ska stabilisera vagnen, inte lyfta den.",
+      "Ett överdrag skyddar mot smuts, lavar och sol under vintern. Mät vagnens längd och höjd med markis och takluckor, och välj ett material som släpper ut fukt. Tvätta och torka vagnen innan du drar på överdraget.",
+      "En takfläkt drar ut varm luft och fukt från köket och duschen. Den monteras i ett urtag i taket och drivs av bodelsbatteriet. Mät öppningen innan du beställer.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Vilken trappa passar min husbil?",
+        a: "Mät avståndet från marken till dörröppningen när vagnen står uppställd. En infällbar trappa skruvas fast under tröskeln, medan en lös trappa kan flyttas. Kontrollera maxlasten och om du vill ha ledstång.",
+      },
+      {
+        q: "Vad används ett linjärt ställdon till?",
+        a: "Det är en elmotor som skjuter ut och drar in en stång. I husbilen används det till luckor, sängar, takfönster och TV-fästen. Välj efter slaglängd, kraft och om ditt system har 12 eller 24 V.",
+      },
+      {
+        q: "Vilken storlek på överdrag ska jag välja?",
+        a: "Mät vagnens längd utan dragstång och jämför med måtten i beskrivningen. Storleken anges ofta i fot, och en fot är 30,48 cm. Ett överdrag som är lite för stort går att spänna åt, men ett för litet går inte att stänga.",
+      },
+    ],
+  },
+  "jakt-fiske": {
+    intro: [
+      "Utrustning för jakt, fiske och skytte. Här finns gömslen och jakttält, vridbara jaktstolar, viltlyft och viltvagn, isfisketält i olika storlekar, vagnar med ballonghjul för strandfisket, håvar och färdiga fiskeset, mål för bågskytte och pumpar och kompressorer för luftgevär som laddas med tryckluft.",
+      "Ett isfisketält skyddar mot vinden och gör att du kan sitta längre på isen. Ett isolerat tält håller värmen bättre, men sörj för ventilation om du har en värmare igång. Förankra tältet innan du går in, för vinden tar lätt tag i det.",
+      "I ett jakttält är det sikten och tystnaden som räknas. Kontrollera höjden på fönstren från den stol du använder, och ställ gärna upp tältet i god tid så att viltet vänjer sig. Följ jaktlagen, fiskereglerna och markägarens villkor där du är.",
+      "Luftgevär av typen PCP fylls med luft till högt tryck. En handpump räcker för enstaka fyllningar, medan en kompressor är bekvämare om du skjuter ofta. Kontrollera vapnets maxtryck och använd torr, ren luft.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Hur tjock ska isen vara för ett isfisketält?",
+        a: "Räkna med minst 10 cm fast kärnis för en person till fots, och mer för en grupp med tält och utrustning. Kontrollera isen med ispik hela vägen ut, ha isdubbar runt halsen och gå aldrig ensam.",
+      },
+      {
+        q: "Kan jag använda en vanlig kompressor till ett PCP-gevär?",
+        a: "Nej, en verkstadskompressor når bara en bråkdel av trycket. Det behövs en handpump eller högtryckskompressor som är gjord för ändamålet.",
+      },
+      {
+        q: "Rullar strandvagnen i lös sand?",
+        a: "Ja, breda ballonghjul fördelar vikten så att vagnen inte gräver ner sig. Lasta det tunga över axeln, och skölj av hjul och axlar efter en dag vid saltvatten.",
+      },
+    ],
+  },
+  kassaskap: {
+    intro: [
+      "Ett kassaskåp håller pass, kontanter, smycken, dokument och reservnycklar samlade och låsta. Här finns skåp som öppnas med kod, fingeravtryck eller nyckel, väggkassaskåp att bygga in, deponiskåp med inkast för dagskassan och nyckelskåp för företag, föreningar och bilhandlare.",
+      "Välj storlek efter det du ska låsa in. Mät pärmen, datorn eller mappen som ska få plats och jämför med skåpets innermått, som alltid är mindre än yttermåtten. Det är lätt att underskatta behovet, så ta hellre en storlek större.",
+      "Skruva fast skåpet i golv eller vägg. Ett löst skåp går att bära ut, hur bra låset än är. Ställ det torrt och utom synhåll, gärna där det inte märks från ett fönster.",
+      "Byt ut koden från fabriken direkt, och spara reservnyckeln på ett annat ställe än i skåpet. Skriv aldrig koden på en lapp i närheten.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Vad händer om batteriet tar slut?",
+        a: "Öppna med reservnyckeln och byt batterier. Koden brukar finnas kvar i minnet, men prova den med dörren öppen innan du stänger skåpet igen.",
+      },
+      {
+        q: "Kan jag förvara vapen i kassaskåpet?",
+        a: "Nej, vapen ska låsas in i ett säkerhetsskåp som är godkänt för det. Kassaskåpen här är gjorda för värdesaker och dokument. Polisen beskriver på sin webbplats vad som krävs.",
+      },
+      {
+        q: "Är ett kassaskåp brandsäkert?",
+        a: "Ett vanligt kassaskåp skyddar i första hand mot stöld. Vill du skydda papper mot brand ska det tydligt stå i beskrivningen att skåpet eller väskan som följer med är gjord för det. Förvara ändå kopior av viktiga dokument på ett annat ställe.",
+      },
+    ],
+  },
+  "kompressorer-tryckluft": {
+    intro: [
+      "Här finns det som hör tryckluften till, i bilen och i verkstaden: bärbara kompressorer för 12 V, pumphuvuden till större kompressorer, slangvindor och luftslang, rör och kopplingar för en fast tryckluftsledning och verktyg som luftslagnyckel, häftpistol, spikpistol, sandbläster och blåspistol.",
+      "Verktygen styr vilken kompressor du behöver. Titta på luftflödet i liter per minut, inte bara trycket. En häftpistol drar lite luft, medan en sandbläster och en stor slagnyckel kräver mycket hela tiden. Kompressorn ska ge mer än verktyget förbrukar.",
+      "En slangvinda håller slangen borta från golvet och drar in den av sig själv. Med en fast ledning får du uttag där du arbetar. Lägg rören med lutning och en vattenavskiljare i slutet, så samlas inte kondensvatten i verktygen.",
+      "Till luftgevär som laddas med högt tryck finns särskilda kompressorer. De är inte gjorda för verktyg.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Kan en kompressor för 12 V driva verktyg?",
+        a: "Den är gjord för att pumpa däck, bollar och luftmadrasser. Verktyg behöver ett större och jämnare flöde från en kompressor med tank.",
+      },
+      {
+        q: "Hur ofta ska kompressorn tömmas på vatten?",
+        a: "Öppna ventilen i botten av tanken efter varje användning eller minst en gång i veckan. Kondensvatten som blir kvar ger rost och hamnar till slut i verktygen.",
+      },
+      {
+        q: "När behöver jag byta pumphuvud?",
+        a: "När kompressorn inte längre kommer upp i tryck, låter mer än förut eller släpper olja i luften. Jämför effekt, varvtal, antal cylindrar och hålbild med den gamla pumpen innan du beställer.",
+      },
+    ],
+  },
+  kontorstillbehor: {
+    intro: [
+      "Tillbehör för kontoret, skolan, lagret och hemmakontoret. Här finns monitorarmar, lådor och tangentbordshållare att fästa under skrivbordet, whiteboard i glas, arkivskåp och fack för post och dokument, etikettskrivare, laminatorer, pappersskärare och bindningsmaskiner, bokvagnar och ställ för tidskrifter och broschyrer.",
+      "En monitorarm lyfter skärmen till rätt höjd och frigör bordet. Skärmens överkant ska vara ungefär i ögonhöjd, så slipper du böja nacken. Kontrollera skärmens vikt och hur tjock bordsskiva fästet klarar.",
+      "En etikettskrivare med termotryck behöver ingen färg, bara rullar med rätt etiketter. För fraktsedlar är formatet 4 x 6 tum vanligt. Kontrollera att skrivaren fungerar med din dator och det program du skickar från.",
+      "En whiteboard i glas blir ren utan skuggor av gammal penna, men kräver starka magneter. Till en gipsvägg behövs fästen som klarar tavlans vikt.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Passar monitorarmen min skärm?",
+        a: "Titta efter fyra skruvhål på skärmens baksida. Avståndet mellan dem är oftast 75 x 75 eller 100 x 100 mm och kallas VESA. Kontrollera skärmens vikt utan fot och jämför med armens maxvikt.",
+      },
+      {
+        q: "Vad är skillnaden mellan varmlaminering och kallaminering?",
+        a: "Varmlaminering smälter ihop en plastficka runt papperet. Kallaminering fäster en självhäftande film med tryck och används för foton, vinyl och tryck som inte tål värme.",
+      },
+      {
+        q: "Behöver etikettskrivaren bläck?",
+        a: "Nej, en termoskrivare värmer fram texten på etiketten. Därför behövs termoetiketter. Förvara dem mörkt och svalt, eftersom de bleknar i solljus.",
+      },
+    ],
+  },
+  "kottkvarnar-charkuteri": {
+    intro: [
+      "Här finns maskiner och redskap för dig som tar hand om kött själv: köttkvarnar med vev eller motor, korvsprutor, skärmaskiner för pålägg, kött och ost, köttmörare, hamburgerpressar och bandsågar som klarar ben och fryst kött.",
+      "En manuell köttkvarn räcker för mindre mängder. Ska du mala vilt eller göra korv för hela vintern är det skönt med motor. Skär köttet i bitar, ta bort senor och håll det ordentligt kallt, så mals det rent i stället för att bli kladdigt.",
+      "En korvspruta trycker ut smeten jämnt och med mindre luft än en kvarn med korvhorn. Kontrollera vilka rör som följer med, eftersom rörets mått ska passa fjälstret. Stående modeller tar mindre plats på bänken och är lättare att fylla.",
+      "En skärmaskin ger jämna skivor av rökt kött, pålägg och ost. En större klinga klarar större bitar. Använd alltid klämhållaren i stället för handen, och dra ut kontakten innan du gör ren klingan.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Hur rengör jag köttkvarn och korvspruta?",
+        a: "Ta isär delarna direkt efter användning, diska dem för hand i varmt vatten och torka dem helt torra. Kontrollera i bruksanvisningen vad som tål diskmaskin. Smörj rörliga delar med olja som är gjord för livsmedel.",
+      },
+      {
+        q: "Kan jag skära djupfryst kött i skärmaskinen?",
+        a: "Låt köttet tina en bit först. Halvfryst kött är lätt att skära tunt, men genomfryst kött och ben kan skada klingan och motorn. Till det behövs en köttbandsåg.",
+      },
+      {
+        q: "Hur stor korvspruta behöver jag?",
+        a: "Räkna på hur mycket smet du gör åt gången. Tre till fem liter räcker för hemmet, och för ett jaktlag eller en gårdsbutik är tio liter eller mer bekvämare.",
+      },
+    ],
+  },
+  "lyft-transport": {
+    intro: [
+      "Flytta och lyft tungt utan att slita på ryggen. Här finns säckkärror, trappkärror, plattformsvagnar och servicevagnar, lyftbord på hjul, manuella och elektriska telfrar, palldragare, gafflar till lastare och traktor, kranvågar, lyftmagneter och timmertänger, och spännband, rep och kätting som säkrar lasten.",
+      "En säckkärra används för lådor, vitvaror och säckar. Ska du upp för trappor finns kärror med tre hjul på varje sida som kliver uppåt. En plattformsvagn passar när varorna ska långt på plant golv, och ett lyftbord när lasten ska upp i arbetshöjd.",
+      "Kontrollera alltid maxlasten och räkna med marginal. Balken som en telfer hänger i måste hålla för lasten och telfern tillsammans. Gå aldrig under hängande last, och använd inte lyftredskap som är slitna eller böjda.",
+      "Till pallar finns palldragare och pallgafflar. Mät pallens öppningar innan du väljer, för en europapall har andra mått än amerikanska pallar.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Vilken kärra klarar trappor?",
+        a: "En trappkärra har tre hjul på varje sida som roterar och tar ett steg i taget. Den gör jobbet lättare, men du bär fortfarande en del av vikten. Maxlasten är ofta lägre i trappa än på plant golv.",
+      },
+      {
+        q: "Behöver en telfer besiktigas?",
+        a: "På en arbetsplats ska lyftanordningar kontrolleras regelbundet, och den som lyfter ska ha kunskap om utrustningen. Arbetsmiljöverket beskriver reglerna. Hemma kontrollerar du själv krok, kätting och broms före varje lyft.",
+      },
+      {
+        q: "Hur mycket håller ett spännband?",
+        a: "Titta efter tillåten arbetslast, som är mycket lägre än brottstyrkan. Lasten säkras av flera band tillsammans, så räkna ihop dem. Byt ut ett band som har jack, slitna kanter eller skadad spärr.",
+      },
+    ],
+  },
+  "matforvaring-koksorganisering": {
+    intro: [
+      "Gör plats i köket och håll ordning på maten. Här finns skafferiskåp, brödlådor, kryddhyllor och korgar att hänga på skafferidörren, utdragbara lådor och hyllor till köksskåpen, lösningar för hörnskåp och sopkorgar som döljs under bänken. För catering och storkök finns isolerade matlådor, värmelådor och gastronormbehållare.",
+      "Utdragbara hyllor gör att du når det som står längst in utan att ligga på knä. Mät skåpets inre bredd, djup och höjd, och tänk på gångjärnen som sticker in en bit. I ett hörnskåp hjälper en karusell eller korgar som följer med ut när du öppnar luckan.",
+      "En brödlåda släpper in lite luft, så att brödet varken torkar ut eller blir fuktigt så fort. Töm den på smulor och torka av den med jämna mellanrum. Bambu ska torkas med fuktig trasa och inte ligga i vatten.",
+      "En isolerad matlåda för catering håller maten varm eller kall utan ström. Förvärm eller kyl lådan först och fyll den helt, så håller temperaturen längre.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Hur mäter jag för en utdragbar hylla?",
+        a: "Mät den fria bredden mellan gångjärnen, inte bara skåpets innerbredd. Mät sedan djupet från bakvägg till lucka. Jämför med måtten i beskrivningen och ha gärna en centimeters marginal.",
+      },
+      {
+        q: "Vad betyder GN 1/1?",
+        a: "GN, gastronorm, är en standard för behållare i storkök. GN 1/1 är 530 x 325 mm, och de andra storlekarna är delar av den. Därför passar behållarna i vagnar, ugnar och serveringsbänkar av olika märken.",
+      },
+      {
+        q: "Var finns behållare för torrvaror till husdjur?",
+        a: "Här finns behållare i rostfritt stål för hundmat. Foderautomater och matskåp för hund och katt ligger under Mat & Vattenskålar i avdelningen Husdjur.",
+      },
+    ],
+  },
+  mattor: {
+    intro: [
+      "Mattor för vardagsrummet, hallen, kontoret och garaget. Här finns tvättbara mattor, plyschmattor med lång lugg, dörrmattor och entrémattor med halkfri baksida, japanska tatamimattor som viks ihop, mattplattor, golvplattor och halkskydd att lägga under mattan.",
+      "Välj storlek efter möblerna. Vardagsrummet ser lugnare ut om åtminstone soffans främre ben står på mattan. Under ett matbord ska mattan räcka så långt att stolarna står kvar på den när du drar ut dem.",
+      "En tvättbar matta passar där det spills och där det finns barn eller husdjur. Kontrollera att den får plats i din tvättmaskin och följ tvättrådet. En entrématta gör nytta om den är så lång att man hinner ta ett par steg på den.",
+      "En tatamimatta av vassgräs är en traditionell japansk golvmatta. Den används under en futon eller vid yoga och meditation. Håll den torr och vädra den ibland.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Hur hindrar jag mattan från att glida?",
+        a: "Lägg ett mattunderlägg under. Det greppar mot både golvet och mattan och gör den mjukare att gå på. Klipp till underlägget så att det är ett par centimeter mindre än mattan runt om.",
+      },
+      {
+        q: "Kan mattan ligga på golvvärme?",
+        a: "En tunn matta fungerar oftast, men en tjock matta stänger inne värmen. Läs golvtillverkarens råd, särskilt för trägolv och laminat.",
+      },
+      {
+        q: "Hur får jag en ny matta att ligga plant?",
+        a: "Rulla mattan åt andra hållet en stund eller lägg något tungt på hörnen över natten. I ett varmt rum går det fortare. Stryk aldrig en matta med gummibaksida.",
+      },
+    ],
+  },
+  "pool-spa": {
+    intro: [
+      "Tillbehör för poolen, spabadet och bastun. Här finns poolpumpar, sandfilter och patronfilter, värmepumpar, poolduk och solskydd, stegar och räcken, rengöringsredskap, locklyft och trappa till spabadet, soldusch, isbadkar, bastuaggregat och infraröd bastu.",
+      "Pump och filter ska passa ihop och räcka till poolens storlek. Räkna ut poolens volym i kubikmeter först. En vanlig tumregel är att vattnet ska hinna passera filtret minst två gånger per dygn. Välj inte en pump som är starkare än filtret klarar.",
+      "Ett täcke med bubblor minskar avdunstningen och hjälper solen att värma vattnet. Lägg det med bubblorna nedåt och klipp till kanten efter poolen. Täcket är inget skydd för barn. Finns det små barn i närheten behövs staket eller ett lock som går att låsa.",
+      "Ett bastuaggregat väljs efter rummets volym. Ungefär 1 kW per kubikmeter är en vanlig utgångspunkt, och mer om bastun har stora glasytor. Låt en elektriker koppla in aggregatet.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Hur stor poolpump behöver jag?",
+        a: "Ta poolens volym i liter, dela med antalet timmar det får ta att cirkulera vattnet och jämför med pumpens flöde. Sex till åtta timmar är vanligt. Kontrollera också att filtret är gjort för det flödet.",
+      },
+      {
+        q: "Vad är skillnaden mellan sandfilter och patronfilter?",
+        a: "Ett sandfilter rensas genom att vattnet körs baklänges, och sanden byts med några års mellanrum. Ett patronfilter spolas rent för hand och tar mindre plats. Filterbollar kan användas i stället för sand och väger mycket mindre.",
+      },
+      {
+        q: "Hur varm blir en infraröd bastu?",
+        a: "Den värmer kroppen direkt med strålning, så luften behöver inte bli lika varm som i en vanlig bastu. Temperaturen ligger ofta på omkring 50 grader. Drick vatten och börja med korta pass.",
+      },
+    ],
+  },
+  pumpar: {
+    intro: [
+      "Pumpar för hus, tomt, båt och verkstad. Här finns djupbrunnspumpar, brunnspumpar med trycktank, dränkbara pumpar för smutsvatten, avloppspumpar och kvarnpumpar för toalett i källaren, cirkulationspumpar för värmesystemet, 12-voltspumpar för husbil och båt, dieselpumpar och vakuumpumpar.",
+      "Ta först reda på hur högt vattnet ska lyftas. En pump som står ovanför vattnet kan i praktiken bara suga från ungefär sju meters djup. Ligger vattenytan djupare behövs en djupbrunnspump som sänks ner i brunnen. Räkna också med höjden upp till kranen och förlusten i rören.",
+      "Flöde och tryck hänger ihop: ju högre pumpen ska lyfta, desto mindre vatten ger den. Titta därför på flödet vid just din höjd, inte bara på maxvärdet. För smutsvatten är det viktigt hur stora partiklar pumpen släpper igenom.",
+      "El och vatten ska hållas isär. Anslut dränkbara pumpar via jordfelsbrytare, och låt en elektriker göra fasta anslutningar.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Vad är en hydroforpump?",
+        a: "En pump med trycktank som håller jämnt tryck i huset. När du öppnar en kran tas vatten först ur tanken, och pumpen startar när trycket sjunker. Det ger färre starter, vilket är skonsamt för motorn.",
+      },
+      {
+        q: "Vilken pump behövs till en toalett i källaren?",
+        a: "En kvarnpump som maler ner papper och avfall och pumpar det genom ett smalt rör upp till avloppet. Kontrollera lyfthöjden och antalet inlopp. Våtservetter och tops ska aldrig spolas ner.",
+      },
+      {
+        q: "Kan jag pumpa bensin med en dieselpump?",
+        a: "Nej. Bensinångor är explosiva och kräver en pump som är gjord för bensin. Använd pumpen bara till de vätskor som anges i beskrivningen.",
+      },
+    ],
+  },
+  "salong-spa": {
+    intro: [
+      "Inredning och utrustning för frisörsalongen, hudvårdsrummet och dig som arbetar hemma hos kunden. Här finns schampostol och schamposkålar, salongsstol, salongsstation med lådor och skåp, mattor med urtag för stolen, handduksvärmare, sminkväska på hjul och rullbord i rostfritt stål.",
+      "En schamposkål ska kopplas till vatten och avlopp. Planera platsen innan du beställer och kontrollera anslutningarnas mått. Saknas vatten där du arbetar finns bärbara schamposkålar med pump och hinkar.",
+      "En stol med hydraulpump höjs med foten, så att du kan arbeta med rak rygg. Kontrollera maxvikten, stolsfotens diameter och att salongsmattan har urtag i samma form. En mjuk matta gör stor skillnad för den som står hela dagen.",
+      "Välj ytor som är lätta att torka av och som tål de medel du använder. Hårfärg som får torka in kan ge fläckar, så torka bort den direkt.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Behöver schamposkålen fast vatten?",
+        a: "En fast skål ansluts till varmt och kallt vatten och till avlopp, och det arbetet bör en VVS-installatör göra. En bärbar skål har egen pump och behållare och passar hemma hos kunden eller i en tillfällig lokal.",
+      },
+      {
+        q: "Var hittar jag hårtorkar och andra tillbehör?",
+        a: "Torkhuv och tillbehör för håret finns under Hår & Rakning i avdelningen Skönhet & Hälsa. Där finns också en egen sida för massagebänkar och behandlingsbänkar.",
+      },
+    ],
+  },
+  "staket-grindar": {
+    intro: [
+      "Staket och stängsel för trädgården, gården och arbetsplatsen. Här finns svetsat nät och hönsnät på rulle, stolpar och verktyg som slår ner och drar upp dem, trädgårdsgrindar, motorer till skjutgrinden, insynsskydd, elstängsel, tillfälliga staket och vikbara säkerhetsgrindar.",
+      "Maskornas storlek avgör vad nätet stoppar. Små maskor behövs för kycklingar, medan större maskor räcker för hund och får. Gräv gärna ner nätet en bit eller vik ut det längs marken där djur försöker gräva sig under.",
+      "Sätt hörnstolparna först och spänn en lina mellan dem. Stolpar av stål slås ner med en stolpdrivare, medan stolpar av trä håller längre i ett stolpfäste ovanför jorden. Räkna med tätare stolpar i backar och på blåsiga ställen.",
+      "Kontrollera reglerna innan du bygger. Ett plank kan kräva bygglov, och ett insynsskydd nära gränsen bör du stämma av med grannen.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Behöver jag bygglov för staket?",
+        a: "Ett lågt och glest staket kräver normalt inte bygglov, men ett högt och tätt plank gör det ofta. Kommunen tolkar reglerna, så fråga byggnadsnämnden innan du sätter upp något.",
+      },
+      {
+        q: "Hur fungerar ett elstängsel?",
+        a: "Ett aggregat skickar korta strömstötar genom tråden. Djuret får en obehaglig men ofarlig stöt och lär sig hålla avstånd. Jorda aggregatet väl, håll gräset borta från tråden och sätt upp varningsskyltar.",
+      },
+      {
+        q: "Passar grindöppnaren min skjutgrind?",
+        a: "Jämför grindens vikt och längd med det som öppnaren är gjord för. Grinden ska gå lätt att skjuta för hand innan motorn kopplas på. Klämskydd och fotoceller gör den säkrare.",
+      },
+    ],
+  },
+  "stegar-stallningar": {
+    intro: [
+      "Stegar för hemmet, bygget och vinden. Här finns teleskopstegar som skjuts ihop, multistegar som blir trappstege, anliggande stege eller arbetsbock, trappstegar och stegpallar, arbetsplattformar, vindstrappor, brandstegar och tillbehör som stegstöd och fotjämnare.",
+      "Välj höjd efter var du ska nå. En anliggande stege ska sticka upp ungefär en meter ovanför takfoten om du ska kliva av, och stå med omkring 75 graders lutning. På en trappstege står du aldrig på översta steget.",
+      "Kontrollera att varje steg i en teleskopstege klickar i lås innan du kliver upp. Ställ stegen på fast, plant underlag, och använd stegstöd eller fotjämnare i trappor och på ojämn mark. Har du mycket att göra på samma höjd är en arbetsplattform både säkrare och skönare för fötterna.",
+      "Håll alltid stegen borta från elledningar. Aluminium leder ström.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Vilken lutning ska en stege ha?",
+        a: "Ungefär 75 grader. Ett enkelt sätt är att ställa stegens fot en meter ut från väggen för varje fyra meter upp.",
+      },
+      {
+        q: "Är en teleskopstege stadig?",
+        a: "Ja, om stegen är låsta och den står rätt. Den fjädrar lite mer än en vanlig stege. Kontrollera maxlasten och torka rören rena från damm och grus, så fungerar låsningen.",
+      },
+      {
+        q: "Hur mäter jag för en vindstrappa?",
+        a: "Mät höjden från golvet till vindens golv, öppningens längd och bredd och den plats som trappan behöver när den fälls ut. Jämför med måtten i beskrivningen innan du sågar upp hålet.",
+      },
+    ],
+  },
+  "storkok-restaurang": {
+    intro: [
+      "Utrustning för restaurangen, kaféet, matvagnen och föreningsköket. Här finns arbetsbord, diskbänkar och hyllor i rostfritt stål, fritös, stekbord och pizzavärmare, värmelådor och värmemontrar, kylmontrar, ismaskiner och slushmaskiner, grönsaksskärare, stavmixrar, öltorn och stora kastruller.",
+      "Rostfritt stål är lätt att hålla rent och tål varma kärl. Ett arbetsbord med stänkskydd ställs mot väggen, och ett utan kan stå mitt i rummet. Med justerbara fötter står bordet plant även om golvet lutar mot brunnen.",
+      "Kontrollera elen innan du beställer. Fritöser, stekbord och värmeskåp drar mycket ström och kan behöva en egen säkring. Kylmontrar och ismaskiner behöver luft runt kompressorn, och en större ismaskin ska ha vatten och avlopp i närheten.",
+      "En verksamhet som serverar mat ska registreras hos kommunen. Fråga gärna om kraven på ytor, handfat och avlopp innan du inreder köket.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Hur stor fritös behöver jag?",
+        a: "Räkna på hur många portioner du gör i timmen. En liten fritös räcker för kaféet, medan en med dubbla kärl låter dig fritera fisk och potatis var för sig. Filtrera eller byt oljan när den mörknar.",
+      },
+      {
+        q: "Kan jag ha ett rostfritt arbetsbord hemma?",
+        a: "Ja, det passar i tvättstugan, bageriet och hobbyköket. Torka av längs med slipningen och undvik medel med klor, som kan ge fläckar.",
+      },
+      {
+        q: "Vad behövs till en matvagn?",
+        a: "Räkna med serveringslucka, vattentank, handfat, kyla och en plats för varmhållning. Ta kontakt med kommunen tidigt, både om livsmedelskontrollen och om tillståndet för platsen.",
+      },
+    ],
+  },
+  svetsning: {
+    intro: [
+      "Svetsar och det som behövs runt dem. Här finns MIG-svetsar, TIG-svetsar och kombisvetsar, plasmaskärare, punktsvetsar för plåt och batterier, svetsbord, vagnar, lägesställare för runda arbetsstycken, svetsskärmar och svetsfiltar, tråd, lödstationer och utsug för lödrök.",
+      "MIG är lätt att lära sig och passar plåt, balk och bilreparationer. Med gasfri rörtråd kan du svetsa utomhus utan gasflaska. TIG ger fina, precisa fogar i tunn plåt och rostfritt men kräver mer övning. Svetsning med elektrod, MMA, klarar grovt gods och en yta som inte är helt ren.",
+      "Välj svets efter plåtens tjocklek och din säkring. En hög ström är till liten nytta om huset har klena säkringar, så kontrollera vad maskinen kräver. Ett svetsbord med hål för tvingar gör det lättare att hålla delarna i rätt vinkel.",
+      "Använd svetshjälm, handskar och kläder som täcker huden. Häng upp en svetsskärm så att ingen tittar in i ljuset, lägg en svetsfilt över det som kan brinna och ha brandsläckare framme. Stanna kvar en stund efter att du slutat.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Vilken svets passar en nybörjare?",
+        a: "En MIG-svets, gärna en som klarar både gas och gasfri tråd. Tråden matas fram av sig själv, så du kan ägna dig åt fogen. Öva på spillbitar i samma tjocklek som det du ska svetsa.",
+      },
+      {
+        q: "Kan jag svetsa aluminium?",
+        a: "Ja, med en TIG-svets som ger växelström (AC) eller en MIG-svets med spolpistol och aluminiumtråd. Kontrollera att det anges i beskrivningen, för en vanlig MIG-svets klarar det inte.",
+      },
+      {
+        q: "Vad används en batteripunktsvets till?",
+        a: "Till att fästa nickelband på battericeller utan att hetta upp dem, vilket är svårt med lödkolv. Den används när man bygger eller lagar batteripaket.",
+      },
+    ],
+  },
+  "takracken-lastbarare": {
+    intro: [
+      "Mer plats på bilen och motorcykeln. Här finns takräcken och tvärbalkar i aluminium, takboxar, takväskor och takkorgar, skidhållare, lastnät, vattentank med dusch för takräcket och cykelställ för garaget. Till motorcykeln finns toppboxar, sadelväskor och stöd.",
+      "Takräcket måste passa bilen. Det finns räcken för bilar med upphöjd reling, med tät reling och utan reling. Mät också avståndet mellan fästpunkterna och jämför med räckets längd.",
+      "Räkna på vikten. Bilens taklast, som du hittar i instruktionsboken, gäller för räcke, box och last tillsammans. Räcket har en egen gräns, och det är det lägre värdet som gäller. Lägg det tunga i bagaget och det lätta på taket.",
+      "En takbox skyddar mot regn och smuts och går att låsa. En takkorg passar skrymmande saker som tål väta, och då behövs nät eller spännband. Kör lugnare med last på taket, och dra åt fästena igen efter en stund.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Vilket takräcke passar min bil?",
+        a: "Titta först på taket. En upphöjd reling går det att sticka handen under, en tät reling ligger an mot taket, och utan reling fästs räcket i dörröppningen. Jämför sedan måtten och beskrivningen med din bil.",
+      },
+      {
+        q: "Hur fort får jag köra med takbox?",
+        a: "Följ hastigheten som anges i bruksanvisningen för boxen och räcket. Bilen blir högre, drar mer bränsle och påverkas av sidvind, så sakta ner på broar och öppna sträckor.",
+      },
+      {
+        q: "Åt vilket håll ska skidorna ligga?",
+        a: "Lägg skidorna med spetsarna bakåt, så minskar både luftmotstånd och ljud. Kontrollera att bakluckan går att öppna innan du drar åt.",
+      },
+    ],
+  },
+  "tradgardsanlaggning-konstgras": {
+    intro: [
+      "Material för gångar, rabatter och uppfarter. Här finns rabattkanter i galvaniserat stål, cortenstål och plast, markduk och geotextil, grusgaller, konstgräs, trampplattor och trägångar på rulle, dammduk och dammluftare och barriärer som håller vattnet borta vid skyfall.",
+      "Duken väljs efter platsen. Vävd ogräsduk stoppar ogräs i rabatter och släpper igenom vatten. Geotextil av fiberduk läggs under grus och sten, så att gruset inte sjunker ner i jorden. Lägg skarvarna omlott och fäst kanterna med markspik.",
+      "Grusgaller håller gruset på plats på uppfarten och gör det lättare att gå och cykla. Underlaget avgör resultatet: gräv ur, lägg fiberduk och packa ett bärlager innan gallret kommer på. Fyll sedan med grus till strax över kanten.",
+      "En rabattkant gör gräsklippningen enklare och hindrar gräset från att vandra in i rabatten. Cortenstål får en rostbrun yta som skyddar stålet under, men den kan färga av sig på ljusa plattor i början.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Behöver jag markduk under konstgräs?",
+        a: "Ja, på mark. Den hindrar ogräs från att växa upp. Lägg ett plant, packat underlag med stenmjöl, sedan markduk och gräset överst. På en altan räcker det att ytan är ren och har avrinning.",
+      },
+      {
+        q: "Hur djupt ska rabattkanten sitta?",
+        a: "Slå ner den så att den står stadigt och sticker upp ett par centimeter. Då stannar gräset utanför och gräsklipparen når ändå fram. Vill du ha en upphöjd rabatt väljer du en högre kant.",
+      },
+      {
+        q: "Hur stor dammduk behöver jag?",
+        a: "Ta dammens längd, lägg till dubbla djupet och ungefär en halv meter i varje ände. Räkna bredden på samma sätt. Ta bort vassa stenar och lägg en skyddsduk under gummiduken.",
+      },
+    ],
+  },
+  tradgardsmaskiner: {
+    intro: [
+      "Maskiner och redskap för trädgård, skog och gård. Här finns motorsågar, stångsågar, häcksaxar och trimrar, jordfräsar och jordborrar, lövblåsar, gräsmatteluftare, räfsor och vagnar att dra efter traktorn eller fyrhjulingen, plattvibratorer, sågverk för motorsåg, snöskyfflar och tankar för bränsle.",
+      "Bensindrivna maskiner är starka och fungerar långt från närmaste uttag, men kräver service och rätt bränsle. Batteridrivna är tystare och startar direkt. Väger du mellan dem, tänk på hur stor tomten är och hur ofta du använder maskinen.",
+      "En jordfräs luckrar upp land och nya rabatter. Börja grunt och kör igenom en gång till. En gräsmatteluftare gör hål i gräsmattan så att vatten och luft når rötterna. Lufta på våren eller tidig höst när jorden är fuktig.",
+      "Använd hjälm med visir, hörselskydd, sågskyddsbyxor och stövlar när du sågar. Den som använder motorsåg i arbetet ska ha motorsågskörkort.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Vad är skillnaden mellan jordfräs och jordborr?",
+        a: "En jordfräs bearbetar hela ytan när du ska så eller plantera. En jordborr gör ett runt hål rakt ner, till exempel för staketstolpar och träd. Fråga Ledningskollen om kablar och rör innan du borrar.",
+      },
+      {
+        q: "Vilket bränsle ska jag använda i en tvåtaktsmotor?",
+        a: "Färdigblandad alkylatbensin för tvåtakt är skonsam mot både motorn och dig. Blandar du själv ska du följa bruksanvisningen: för lite olja förstör motorn, och för mycket ger rök. Blanda bara så mycket som går åt den närmaste månaden.",
+      },
+      {
+        q: "Kan jag såga egna brädor med motorsåg?",
+        a: "Ja, med ett motorsågsverk som styr sågen längs stocken. Använd klyvkedja, en stark såg och god tid. Det fungerar för plank, bjälkar och bordsskivor.",
+      },
+    ],
+  },
+  "trall-racken": {
+    intro: [
+      "Räcken och golv till altanen, trappan och balkongen. Här finns ledstänger och trappräcken för utomhusbruk, stolpar och vajer till vajerräcke, klämmor och stolpar för glasräcke, balusterstänger till träräcket och trallplattor som knäpps ihop ovanpå ett befintligt golv.",
+      "Mät trappans höjd, djup och antal steg innan du väljer. Ett ställbart räcke anpassas efter lutningen. Kontrollera också underlaget: i betong används expanderbult, i trä genomgående skruv, och en ledstång på vägg ska sitta i regel eller murverk.",
+      "Materialet styr skötseln. Aluminium rostar inte och väger lite. Rostfritt stål passar vid kusten, gärna i kvaliteten 316. Smidesjärn är tungt och klassiskt men behöver bättras med färg när ytan skadats.",
+      "Höjden på räcket och öppningarna i det styrs av Boverkets regler, så att ingen faller igenom eller ramlar över. Kontrollera vad som gäller för din altan innan du bygger.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Hur högt ska ett räcke vara?",
+        a: "Ungefär 90 cm är vanligt för trappor i småhus, och för balkonger högre upp krävs mer. Boverkets byggregler och din kommun talar om vad som gäller hos dig.",
+      },
+      {
+        q: "Hur tätt ska vajrarna sitta?",
+        a: "Så tätt att ett barn inte kan ta sig igenom. Högst 10 cm är den vanliga gränsen, och vajrarna måste vara väl spända eftersom de ger efter. Vågräta vajrar går att klättra på, så välj ett annat räcke där små barn vistas.",
+      },
+      {
+        q: "Kan trallplattor läggas direkt på balkongen?",
+        a: "Ja, på ett plant underlag med avrinning. De knäpps ihop utan verktyg och går att ta upp när du ska göra rent under dem.",
+      },
+    ],
+  },
+  "vard-labb": {
+    intro: [
+      "Utrustning för labbet, skolan, kliniken och den som är nyfiken. Här finns mikroskop och stereomikroskop, mätare för pH och TDS, precisionsvåg, centrifuger, laboratoriestativ, labbvagnar, kärl för flytande kväve, anatomiska modeller och ögondusch.",
+      "Ett vanligt mikroskop belyser provet underifrån och visar celler, bakterier och tunna snitt. Ett stereomikroskop förstorar mindre men ger djup i bilden och plats att arbeta, vilket passar smycken, elektronik och insekter. Ett trinokulärt mikroskop har ett extra rör för kamera.",
+      "En pH-mätare behöver kalibreras med buffertlösning, och elektroden ska förvaras fuktig. Skölj den med avjoniserat vatten mellan proven. Räkna med att elektroden behöver bytas med tiden.",
+      "Flytande kväve ger köldskador och tränger undan syret i luften. Använd skyddshandskar och visir, och arbeta i ett ventilerat rum.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Vilken förstoring behöver jag?",
+        a: "För växtceller och blod räcker 400 gånger. Bakterier kräver 1000 gånger och immersionsolja. Högre siffror än så ger sällan fler detaljer, eftersom ljusets våglängd sätter gränsen.",
+      },
+      {
+        q: "Kan utrustningen användas i vården?",
+        a: "Utgå från att den är gjord för utbildning, hobby och laboratoriearbete. För diagnos och behandling av patienter krävs CE-märkta medicintekniska produkter, så kontrollera det innan du beställer till vården.",
+      },
+      {
+        q: "Vad visar en TDS-mätare?",
+        a: "Mängden lösta ämnen i vattnet, till exempel salter och mineraler, i ppm. Den används till akvarier, odling i vatten och för att se när ett vattenfilter behöver bytas. Den visar inte om det finns bakterier.",
+      },
+    ],
+  },
+  "varme-ventilation-ac": {
+    intro: [
+      "Utrustning för att värma, kyla och vädra hus, garage, växthus och verkstad. Här finns kanalfläktar, väggfläktar, takfläktar och golvfläktar, slang och galler för ventilation, infravärmare, dieselvärmare och värmekanoner, fördelare för golvvärme, sotningssatser och rör och mätare till luftkonditionering.",
+      "En kanalfläkt sitter i ventilationsröret och väljs efter rörets diameter och luftflödet i kubikmeter per timme. Räkna ut rummets volym och hur ofta luften ska bytas. Ett kolfilter tar bort lukt men bromsar flödet, så välj en starkare fläkt om du använder filter.",
+      "En fläkt som drar ut luft behöver också friskluft in, annars blir det undertryck. I ett hus med eldstad kan det göra att röken går åt fel håll.",
+      "Värmekanoner och dieselvärmare förbränner bränsle. Använd dem bara med god ventilation eller med avgaserna ledda ut ur rummet, och ha alltid en kolmonoxidvarnare.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Hur stor kanalfläkt behöver jag?",
+        a: "Multiplicera rummets längd, bredd och höjd och sedan med antalet gånger luften ska bytas per timme. Välj en fläkt med marginal, för böjar, lång slang och filter minskar flödet.",
+      },
+      {
+        q: "Kan jag själv arbeta med köldmediet i en luftvärmepump?",
+        a: "Nej, den som arbetar med fluorerade köldmedier ska vara certifierad, och köldmediet får aldrig släppas ut. Slangar, vågar och återvinningsmaskiner är till för den som har rätt behörighet.",
+      },
+      {
+        q: "Vad gör en golvvärmefördelare?",
+        a: "Den delar upp det varma vattnet på golvvärmens slingor och låter dig ställa in flödet i varje rum. Välj en med samma antal grenar som du har slingor, och kontrollera att kopplingarna passar rörets diameter.",
+      },
+    ],
+  },
+  verkstadsmaskiner: {
+    intro: [
+      "Maskiner för dig som bygger, reparerar och tillverkar. Här finns verkstadspressar och dornpressar, svarvar för metall och trä, bänkborrpressar, planhyvlar och frässlädar, maskiner som bockar, valsar och klipper plåt, blästerskåp, spånsugar, lasergravörer, vinylskärare och delar till CNC-maskiner.",
+      "Mät platsen och golvet först. En svarv eller press väger mycket och ska stå plant, helst fastskruvad. Kontrollera också spänningen: det finns maskiner för vanligt vägguttag och maskiner som kräver trefas eller en frekvensomriktare.",
+      "Till en verkstadspress väljs tryckkraften efter de lager och bussningar du ska pressa. På en svarv är det avståndet mellan dubbarna och diametern över bädden som bestämmer hur stora arbetsstycken som får plats. En planhyvel ger jämntjocka brädor, och hyvelbredden avgör vilket virke du kan köra.",
+      "Roterande maskiner tar tag i lösa kläder, handskar och långt hår. Använd skyddsglasögon, ta ur chucknyckeln innan du startar och koppla spånsug till träbearbetningen.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Vad är skillnaden mellan planhyvel och rikthyvel?",
+        a: "En planhyvel, även kallad tjocklekshyvel, gör brädan lika tjock överallt. En rikthyvel gör en sida plan och rak. Är virket skevt behöver du rikta en sida först, annars följer skevheten med.",
+      },
+      {
+        q: "Hur många ton behöver pressen?",
+        a: "För hjullager och bussningar på personbil räcker ofta tolv till tjugo ton. En mindre press passar remskivor, små lager och modellbygge.",
+      },
+      {
+        q: "Behöver jag kompressor till blästerskåpet?",
+        a: "Ja, skåpet drivs med tryckluft. Blästring kräver stort luftflöde, så jämför skåpets behov i liter per minut med vad kompressorn ger.",
+      },
+    ],
+  },
+  verkstadsutrustning: {
+    intro: [
+      "Utrustning för bilverkstaden, lantbruket och garaget där du mekar själv. Här finns fettsprutor, oljesugar och tråg för spillolja, pumpar och tankar för bränsle, lastramper, hjulvagnar, motorstativ och krypbrädor, fjäderbenskompressorer och hylsnycklar, och uppblåsbara lackboxar med fläkt.",
+      "Ett oljebyte blir renare med en oljesug som drar upp oljan genom oljestickans rör, eller med ett tråg på hjul som rullas in under bilen. Spillolja är farligt avfall och ska aldrig hällas i avloppet.",
+      "Lastramper väljs efter fordonets vikt och flakets höjd. Ju längre ramp, desto flackare lutning och desto lättare är det att få upp gräsklipparen, motorcykeln eller snöskotern. Fäst rampen i släpet så att den inte glider.",
+      "Med hjulvagnar går det att flytta en bil i sidled i ett trångt garage. En uppblåsbar lackbox håller dammet borta när du lackerar, men du behöver ändå andningsskydd med rätt filter och luft som ventileras ut.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Var lämnar jag spilloljan?",
+        a: "På kommunens återvinningscentral, i en tät och märkt dunk. Blanda den inte med bensin, glykol eller bromsvätska, för då blir den svår att återvinna.",
+      },
+      {
+        q: "Vad är en fjäderbenskompressor?",
+        a: "Ett verktyg som trycker ihop fjädern så att stötdämparen kan bytas. Fjädern har stor kraft, så arbeta enligt anvisningen och låt en verkstad göra jobbet om du är osäker.",
+      },
+      {
+        q: "Hur lång lastramp behöver jag?",
+        a: "Räkna med att rampen ska vara ungefär tre till fyra gånger så lång som höjden på flaket. För ett fordon med låg markfrigång behövs en ännu längre.",
+      },
+    ],
+  },
+  verktygstillbehor: {
+    intro: [
+      "Tillbehör som får maskinerna att göra mer. Här finns hålsågar, kärnborr och diamantklingor för betong och stål, sågblad, borr och bits, tappfräsar för stockmöbler, sågbockar och stativ till kapsåg och bordssåg, chuckar och spännhylsor, borrslipare och aluminiumprofiler för egna konstruktioner.",
+      "Fästet måste stämma. SDS Plus sitter i vanliga borrhammare, SDS Max i större, och Weldon används i magnetborrmaskiner. Kontrollera också hålets diameter på klingan och maskinens varvtal, som aldrig får vara högre än det klingan är märkt för.",
+      "Diamantborr för betong finns för våt och torr borrning. Vatten kyler segmenten och ger längre livslängd, särskilt i armerad betong. Till stål används andra kronor, så läs vad kronan är gjord för.",
+      "Ett stativ ger bättre precision än en ostadig bänk. Till långa brädor behövs stöd på båda sidor om sågen, till exempel rullstativ i samma höjd som bordet.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Vad betyder siffrorna på en aluminiumprofil?",
+        a: "De anger profilens mått i millimeter. 2020 är 20 x 20 mm, 2040 är 20 x 40 mm och 4040 är 40 x 40 mm. Muttrar och vinklar ska vara gjorda för samma spårbredd.",
+      },
+      {
+        q: "Vilken hålsåg ska jag ha till betong?",
+        a: "En hålsåg med hårdmetallskär och SDS-fäste klarar tegel och lättbetong, till exempel för eldosor. I armerad betong behövs en borrkrona med diamant.",
+      },
+      {
+        q: "Lönar det sig att slipa borr?",
+        a: "Ja, ett slött borr bränner och vandrar. En borrslipare ger spetsen rätt vinkel igen. Kontrollera vilka diametrar den är gjord för och om den klarar hårdmetall.",
+      },
+    ],
+  },
+  vinschar: {
+    intro: [
+      "Vinschar och tillbehör för att dra upp, dra loss och dra in. Här finns elvinschar för 12 V till fyrhjuling, terrängbil och släp, handvinschar till båttrailern, handdragare och taljor, och det som hör till: syntetrep, vajer, kastblock, schacklar, fästen och bärgningsremmar.",
+      "Välj dragkraft efter fordonets vikt. En vanlig tumregel är minst en och en halv gånger totalvikten, eftersom lera, snö och lutning gör det tyngre. Den angivna dragkraften gäller med repet nästan helt utdraget. När trumman är full drar vinschen svagare.",
+      "Syntetrep är lätt och samlar mindre rörelseenergi än vajer om det går av, men det måste skyddas mot vassa kanter och sol. Stålvajer tål nötning bättre men kan få vassa trådar, så använd alltid handskar.",
+      "Med ett kastblock går det hälften så fort, men vinschen drar ungefär dubbelt så starkt. Stå aldrig i linje med ett spänt rep, och lägg en filt eller dämpare över det.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Hur stark vinsch behöver jag till fyrhjulingen?",
+        a: "Ta fyrhjulingens vikt med förare och last och multiplicera med ett och ett halvt. För en vanlig fyrhjuling hamnar det runt ett ton. En större vinsch väger mer och drar mer ström från batteriet.",
+      },
+      {
+        q: "Räcker bilens batteri till vinschen?",
+        a: "Ja, för korta drag med motorn igång. En vinsch drar mycket ström, så låt den vila mellan dragen. Använd kablarna som följer med och sätt en brytare nära batteriet.",
+      },
+      {
+        q: "Vilken vinsch passar båttrailern?",
+        a: "En handvinsch med rem räcker för en vanlig fritidsbåt. Utgå från båtens vikt och lägg till marginal för rampens lutning. Är båten tung är en vinsch med växlar lättare att veva.",
+      },
+    ],
+  },
+  "vvs-vatten": {
+    intro: [
+      "Rör, avlopp och vatten för villan, fritidshuset och dig som arbetar med VVS. Här finns diskhoar och handfat, avloppsrensare och avloppskameror, verktyg som kapar, bockar, gängar och pressar rör, frostsäkra vattenposter och vattenutkastare, dräneringsrännor och brunnslock, vattenfilter och varmvattenberedare.",
+      "Vid stopp i avloppet räcker ofta en enkel rensare med vev. Sitter stoppet långt in behövs en maskin med längre fjäder och skärare, och med en avloppskamera ser du vad som är fel innan du gräver. Välj fjäderns tjocklek efter rörets diameter.",
+      "En frostsäker vattenpost stänger vattnet nere i marken och tömmer sig själv, så att den kan stå ute hela vintern. Posten ska stå i dränerande grus, och slangen måste tas bort när det blir kallt.",
+      "När rör ska kopplas ihop är det systemet som bestämmer. Pressbackarna måste ha samma profil som kopplingen, till exempel V, M, U eller TH, och gängan måste vara av samma standard.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
+    ],
+    faq: [
+      {
+        q: "Vad är skillnaden mellan BSP och NPT?",
+        a: "Det är två standarder för rörgängor med olika vinkel och stigning. De passar inte ihop utan adapter, även om de ser lika ut. I Sverige används BSP, ofta skrivet G eller R, medan NPT är amerikansk.",
+      },
+      {
+        q: "Hur får jag bort ett stopp i avloppet?",
+        a: "Börja med vattenlåset och en vaskrensare. Hjälper inte det matar du in en rensfjäder med roterande rörelse tills motståndet släpper, och spolar sedan med varmt vatten. Undvik starka kemikalier, som kan skada rören.",
+      },
+      {
+        q: "Får jag koppla in vattnet själv?",
+        a: "Att byta blandare eller diskho klarar den som är händig. Nya rör i vägg och golv och arbete i våtrum bör göras av en VVS-installatör, och försäkringen kan kräva det.",
       },
     ],
   },

@@ -633,3 +633,169 @@
   /* Butikens regel för mindre rörelse når inte ::before och ::after. */
   :root[data-tema="cybermonday"] .hero::after{animation:none}
 }
+
+/* ══ Mellandagsrea (Leonard 2026-12-25) ═════════════════════════════════════
+   "fixa på svenska sidan att under mellandagarna så har den mellandagsrea design
+   gör den 10/10". Annandag jul till och med nyårsafton (lib/sasongstema.ts).
+
+   Ett rött vinterrum: ordet REA som en upplyst skylt i 3D med snö på, snö som
+   faller och en driva som varorna står i och sidan tar vid i. Som de andra
+   temana byts nattens och studions variabler, så toppremsan, sidhuvudets linje,
+   listsidornas band, auktionsbandet, nyhetsbrevet och sidfoten följer med.
+   ☠️ DET HÄR TEMAT SÄGER "REA", och därför bär servern med riktiga nedsatta varor
+   och deras antal (lib/mellandagsrea.ts). Allt som ändrar hjältens uppställning
+   står under .har-rea, som servern bara sätter när rean finns. Saknas den ser
+   hjälten ut som vanligt, fast röd.
+   Skylten och drivan ritas av tools/tema/mellandagsrea.py. Drivan går att lägga
+   kant i kant. ☠️ Skylten och drivan ligger som bakgrunder, inte som <img>:
+   då hämtas de bara när temat gäller. */
+:root[data-tema="mellandagsrea"]{
+  --natt:linear-gradient(160deg,#22040A 0%,#4A0915 48%,#74101F 100%);
+  --natt-remsa:linear-gradient(90deg,#8A0E1F 0%,#B3142A 50%,#8A0E1F 100%);
+  --natt-golv:#22040A;
+  --natt-ljus:#FFF8F3;
+  --natt-dampad:#F3D3CC;
+  --natt-knapp:linear-gradient(100deg,#FFFFFF 0%,#FFE8D9 100%);
+  --natt-knapp-over:linear-gradient(100deg,#FFF4EC 0%,#FFD9C2 100%);
+  --natt-knapp-text:#8A0D1E;
+  --natt-knapp-kant:#C98F80;
+  --natt-knapp-skugga:rgba(20,0,4,.7);
+  --studio-ljus:255,224,196;
+  --studio-glod:255,104,84;
+  --studio-bricka:linear-gradient(180deg,#FFFFFF 0%,#FFFCFA 60%,#FBEFEA 100%);
+  --glod:rgba(255,104,84,.22);
+  --glod-svag:rgba(255,224,196,.07);
+  --glod-sken:rgba(255,224,196,.10);
+  --glod-stark:rgba(255,104,84,.30);
+  --glod-lugn:rgba(255,104,84,.11);
+  --glod-sken-stark:rgba(255,224,196,.13);
+  --glod-a:#FFC98C;
+  --glod-ljus:#FFDDB3;
+  --glod-linje:linear-gradient(90deg,rgba(179,20,42,0) 4%,rgba(179,20,42,.9) 28%,#F2A65A 50%,rgba(179,20,42,.9) 72%,rgba(179,20,42,0) 96%);
+  --glod-ord:linear-gradient(100deg,#FFF3DF 0%,#FFD49A 46%,#F5A254 100%);
+}
+
+/* Toppremsan och menyns REA-knapp. På mobilen står snöstjärnan ensam: där får
+   texten bara två rader (CLS, se .promorow i globals.css). */
+:root[data-tema="mellandagsrea"] .promo b.klarna-mark{color:#FFD3E0}
+:root[data-tema="mellandagsrea"] .promotext::before{content:"";display:inline-block;width:13px;height:13px;margin-right:8px;
+  vertical-align:-2px;background:url(/tema/snostjarna.svg) center/contain no-repeat}
+@media(min-width:901px){
+  :root[data-tema="mellandagsrea"] .promotext::before{content:"Mellandagsrea";width:auto;height:auto;padding:0 12px 0 21px;
+    margin-right:12px;border-right:1px solid rgba(255,255,255,.3);background-position:left center;background-size:13px 13px;
+    font-family:var(--font-display),Georgia,serif;font-style:italic;font-weight:500;font-size:var(--text-sm);
+    letter-spacing:.01em;color:var(--glod-ljus);vertical-align:0}
+}
+:root[data-tema="mellandagsrea"] .meganav-rea{padding:5px 13px;margin-right:-6px;border-radius:999px;color:#fff;background:#B3142A}
+:root[data-tema="mellandagsrea"] .meganav-rea:hover{color:#fff;background:#8A0E1F}
+
+/* Snön som faller: små flingor långt bort och några stora nära. Varje lager är
+   en ruta högre än hjälten och glider en ruta nedåt, så att slutet är likadant
+   som början. Bara transform. */
+:root[data-tema="mellandagsrea"] .mr-sno{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 96%);mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 96%)}
+:root[data-tema="mellandagsrea"] .mr-sno i{position:absolute;left:0;right:0;top:-560px;bottom:0;opacity:.75;
+  background:url(/tema/sno-langt.svg) 0 0/560px 560px;will-change:transform;animation:mrSnoLangt 34s linear infinite}
+:root[data-tema="mellandagsrea"] .mr-sno i+i{top:-640px;opacity:.8;background:url(/tema/sno-nara.svg) 0 0/640px 640px;animation:mrSnoNara 21s linear infinite}
+@keyframes mrSnoLangt{to{transform:translate3d(0,560px,0)}}
+@keyframes mrSnoNara{to{transform:translate3d(0,640px,0)}}
+:root[data-tema="mellandagsrea"] .mr-mark{position:absolute;z-index:0;left:0;right:0;bottom:-1px;height:112px;pointer-events:none;
+  background:url(/tema/snodriva.webp) center bottom/auto 100% repeat-x;
+  background-image:image-set(url(/tema/snodriva.avif) type("image/avif"),url(/tema/snodriva.webp) type("image/webp"))}
+
+/* Skylten: "Mellandags" i butikens kursiv över REA. */
+:root[data-tema="mellandagsrea"] .mr-skylt{position:relative;width:min(100%,560px);margin:0 0 6px -14px}
+:root[data-tema="mellandagsrea"] .mr-skylt .mr-mellan{position:relative;z-index:1;max-width:none;margin:0 0 -30px 18px;
+  font-family:var(--font-display),Georgia,serif;font-style:italic;font-weight:560;font-size:clamp(46px,4.9vw,68px);line-height:1;letter-spacing:-.03em;
+  color:#FFF8F3;text-shadow:0 2px 0 rgba(90,6,18,.7),0 6px 22px rgba(30,0,6,.75)}
+/* Typsnittet gäller bara texten REA, som syns om bilden inte kommer fram. */
+:root[data-tema="mellandagsrea"] .mr-rea img{display:block;width:100%;height:auto;aspect-ratio:1120/472;font:800 clamp(84px,11vw,150px)/1.3 var(--font-display),Georgia,serif;letter-spacing:.04em;color:#FFD9A0}
+
+/* Startsidans hjälte under rean. */
+:root[data-tema="mellandagsrea"] .har-rea .mr-annars{display:none}
+:root[data-tema="mellandagsrea"] .har-rea .hero>.container{position:relative;z-index:1}
+:root[data-tema="mellandagsrea"] .har-rea .hem2 .herogrid{padding:30px 0 112px}
+:root[data-tema="mellandagsrea"] .har-rea .hem2 .herogrid::before{background:radial-gradient(min(620px,44vw) 300px at calc(76% - 193px) 56%,rgba(255,132,96,.34),transparent 72%),
+  radial-gradient(560px 280px at 15% 24%,rgba(255,120,84,.26),transparent 70%)}
+:root[data-tema="mellandagsrea"] .har-rea .hem2 .hero .mr-mellan{margin-bottom:-30px;color:#FFF8F3}
+:root[data-tema="mellandagsrea"] .har-rea .hem2 .hero h1{font-size:clamp(22px,2.05vw,29px);line-height:1.15;letter-spacing:-.012em;margin:0 0 8px}
+:root[data-tema="mellandagsrea"] .har-rea .hem2 .h1-rad::after{content:none}
+:root[data-tema="mellandagsrea"] .har-rea .hem2 .hero .mr-text{max-width:46ch;margin-bottom:22px}
+:root[data-tema="mellandagsrea"] .har-rea .hem2 .hero .mr-text b{color:#FFF8F3;font-weight:700}
+:root[data-tema="mellandagsrea"] .har-rea .hem2 .hero .herotrust{margin-top:24px}
+
+/* Varorna står i snön: ingen spegling, och skuggan är rödbrun i stället för svart. */
+:root[data-tema="mellandagsrea"] .har-rea .hem2 .hero .heromosaic{-webkit-box-reflect:initial}
+:root[data-tema="mellandagsrea"] .har-rea .hem2 .hero .herotile,
+:root[data-tema="mellandagsrea"] .har-rea .hem2 .hero .herotile:hover{-webkit-box-reflect:initial;
+  box-shadow:inset 0 1.5px 0 #fff,0 0 0 1px rgba(255,236,224,.7),0 34px 40px -26px rgba(70,4,16,.75),0 0 110px -26px rgba(255,120,84,.55)}
+:root[data-tema="mellandagsrea"] .har-rea .hem2 .herotile .sale-badge{display:none}
+:root[data-tema="mellandagsrea"] .mr-procent{position:absolute;z-index:3;left:12px;top:12px;min-width:56px;height:56px;padding:0 9px;border-radius:999px;
+  display:grid;grid-auto-flow:column;align-content:center;justify-content:center;align-items:baseline;gap:1px;
+  background:radial-gradient(120% 120% at 30% 16%,#E32A41 0%,#C8102E 46%,#980B22 100%);color:#fff;
+  font-size:18px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;box-shadow:0 0 0 2px #fff,0 8px 16px -6px rgba(110,4,22,.7)}
+:root[data-tema="mellandagsrea"] .mr-procent small{font-size:12px;font-weight:700}
+:root[data-tema="mellandagsrea"] .herotile-stor .mr-procent{left:16px;top:16px;min-width:76px;height:76px;font-size:26px}
+:root[data-tema="mellandagsrea"] .herotile-stor .mr-procent small{font-size:16px}
+:root[data-tema="mellandagsrea"] .har-rea .hem2 .hinfo-etikett{color:#A81227}
+:root[data-tema="mellandagsrea"] .har-rea .hem2 .hero .hrad{align-items:flex-end}
+:root[data-tema="mellandagsrea"] .har-rea .hem2 .hero .htag{display:flex;flex-direction:column-reverse;color:#A81227;line-height:1.1}
+:root[data-tema="mellandagsrea"] .har-rea .hem2 .hero .htag-old{margin:0 0 2px}
+:root[data-tema="mellandagsrea"] .har-rea .hem2 .mcol .herotile:not(.herotile-stor) .hrating-count{display:none}
+
+/* Löftena ligger på snön, och raden med nedsatta varor tar vid. */
+:root[data-tema="mellandagsrea"] .har-rea .hem2 .usp{background:#fff;border-bottom:0}
+:root[data-tema="mellandagsrea"] .har-rea .hem2 .uspitem{color:#3A0A12}
+:root[data-tema="mellandagsrea"] .har-rea .hem2 .uspitem svg,
+:root[data-tema="mellandagsrea"] .har-rea .hem2 a.uspitem:hover,
+:root[data-tema="mellandagsrea"] .har-rea .hem2 a.uspitem:focus-visible{color:#A81227}
+:root[data-tema="mellandagsrea"] .har-rea .hem2 .mr-rad{padding:44px 0 24px}
+:root[data-tema="mellandagsrea"] .har-rea .hem2 .mr-rad .eyebrow{color:#A81227}
+
+/* Rea-sidans band: skylten till höger på dator, ovanför rubriken på mobil. */
+:root[data-tema="mellandagsrea"] .har-rea .butik-hero>.container{position:relative;z-index:1}
+/* Bandets ljuspöl och ljuskägla hade lagt ett orange sken på snön. */
+:root[data-tema="mellandagsrea"] .har-rea .butik-hero .mr-mark{z-index:1}
+:root[data-tema="mellandagsrea"] .har-rea .butik-hero{padding-bottom:132px;--band-pol:0;--band-glod:0}
+:root[data-tema="mellandagsrea"] .har-rea .butik-hero .mr-skylt{position:absolute;right:0;bottom:-54px;width:min(440px,38vw);margin:0}
+:root[data-tema="mellandagsrea"] .har-rea .butik-hero .mr-mellan{font-size:clamp(34px,3.9vw,54px);margin:0 0 -22px 14px}
+:root[data-tema="mellandagsrea"] .har-rea .butik-hero-inner{max-width:calc(100% - min(440px,38vw) - 36px)}
+
+@media(max-width:880px){
+  /* Ett lager snö räcker på telefonen, och det slutar falla efter en stund: två
+     hela lager hade legat kvar på grafikkortet under hela besöket. */
+  :root[data-tema="mellandagsrea"] .mr-sno i{animation-iteration-count:3}
+  :root[data-tema="mellandagsrea"] .mr-sno i+i{display:none}
+  :root[data-tema="mellandagsrea"] .mr-mark{height:76px}
+  :root[data-tema="mellandagsrea"] .har-rea .hem2 .herogrid{padding:14px 0 26px;gap:16px}
+  :root[data-tema="mellandagsrea"] .har-rea .hem2 .mr-skylt{width:min(100% + 12px,480px);margin:0 0 2px -8px}
+  :root[data-tema="mellandagsrea"] .har-rea .hem2 .hero .mr-mellan{font-size:clamp(34px,11.4vw,52px);margin:0 0 -20px 12px}
+  :root[data-tema="mellandagsrea"] .har-rea .hem2 .hero h1{font-size:clamp(19px,5.6vw,24px);margin-bottom:6px}
+  :root[data-tema="mellandagsrea"] .har-rea .hem2 .hero .mr-text{margin-bottom:16px}
+  :root[data-tema="mellandagsrea"] .har-rea .hem2 .hero .herotrust{margin-top:16px}
+  :root[data-tema="mellandagsrea"] .har-rea .hem2 .heromosaic{padding-bottom:26px}
+  :root[data-tema="mellandagsrea"] .har-rea .hem2 .hero .htag-old{font-size:11px;letter-spacing:-.01em}
+  :root[data-tema="mellandagsrea"] .har-rea .hem2 .mr-rad{padding:26px 0 12px}
+  /* Brickraden klipper det som sticker ut, så brickorna får ingen stor glöd här. */
+  :root[data-tema="mellandagsrea"] .har-rea .hem2 .hero .herotile,
+  :root[data-tema="mellandagsrea"] .har-rea .hem2 .hero .herotile:hover{box-shadow:inset 0 1.5px 0 #fff,0 0 0 1px rgba(255,236,224,.7),0 12px 14px -10px rgba(70,4,16,.6)}
+  :root[data-tema="mellandagsrea"] .mr-procent,
+  :root[data-tema="mellandagsrea"] .herotile-stor .mr-procent{left:7px;top:7px;min-width:42px;height:42px;padding:0 6px;font-size:14px}
+  :root[data-tema="mellandagsrea"] .mr-procent small,
+  :root[data-tema="mellandagsrea"] .herotile-stor .mr-procent small{font-size:10px}
+  :root[data-tema="mellandagsrea"] .har-rea .butik-hero{padding-bottom:92px}
+  :root[data-tema="mellandagsrea"] .har-rea .butik-hero .mr-skylt{position:relative;right:auto;bottom:auto;width:min(100%,330px);margin:0 0 14px -6px}
+  :root[data-tema="mellandagsrea"] .har-rea .butik-hero .mr-mellan{font-size:38px;margin:0 0 -16px 10px}
+  /* Skylten är rubriken på telefonen, så att varorna inte hamnar längre ner. Rubriken
+     står kvar för Google och skärmläsare. */
+  :root[data-tema="mellandagsrea"] .har-rea .butik-hero-inner{max-width:none}
+  :root[data-tema="mellandagsrea"] .har-rea .butik-hero-eyebrow,
+  :root[data-tema="mellandagsrea"] .har-rea .butik-hero-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+/* De minsta telefonerna: ett femsiffrigt pris ryms inte på samma rad som ordet. */
+@media(max-width:370px){
+  :root[data-tema="mellandagsrea"] .har-rea .hem2 .hero .htag-old s{display:block}
+}
+@media(prefers-reduced-motion:reduce){
+  :root[data-tema="mellandagsrea"] .mr-sno i{animation:none}
+}
