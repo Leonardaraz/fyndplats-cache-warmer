@@ -1,0 +1,30 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+964d23bc 204 ur variantens avläsning eller omräknat
+964d23bc 99 ur variantens avläsning eller omräknat
+964d23bc 140 ur variantens avläsning eller omräknat
+964d23bc 100 ur variantens avläsning eller omräknat
+964d23bc 110 ur variantens avläsning eller omräknat
+964d23bc 34 ur variantens avläsning eller omräknat
+964d23bc 52 ur variantens avläsning eller omräknat
+964d23bc 85 ur variantens avläsning eller omräknat
+964d23bc 28 ur variantens avläsning eller omräknat
+964d23bc 32 ur variantens avläsning eller omräknat
+964d23bc 37 ur variantens avläsning eller omräknat
+964d23bc 9 ur variantens avläsning eller omräknat
+964d23bc 25 ur variantens avläsning eller omräknat
+964d23bc 5 ur variantens avläsning eller omräknat
+964d23bc 2,7 ur variantens avläsning eller omräknat
+964d23bc 1,5 ur variantens avläsning eller omräknat
+7cb72a7a 14 ur variantens avläsning eller omräknat
+a536496d 90 ur variantens avläsning eller omräknat
+a536496d 74 ur variantens avläsning eller omräknat
+a536496d 5 ur variantens avläsning eller omräknat
+a536496d 4 ur variantens avläsning eller omräknat
+b9bb9214 458 ur variantens avläsning eller omräknat
+b9bb9214 585 ur variantens avläsning eller omräknat
+b9bb9214 412 ur variantens avläsning eller omräknat
+b9bb9214 550 ur variantens avläsning eller omräknat
+b9bb9214 600 ur variantens avläsning eller omräknat
+b9bb9214 18,9 ur variantens avläsning eller omräknat
+b9bb9214 3 ur variantens avläsning eller omräknat
