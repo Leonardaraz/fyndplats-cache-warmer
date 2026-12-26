@@ -1,0 +1,33 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "1bd6ece7": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Hög kompatibilitet: Norris NSR-kamaxel, kompatibel med Norris-lastbilar 1999-2013 GM Gen3/4. Passar LS-lastbilsmotorer och är lämplig för motorer med 4,8L, 5,3L, 6,0L och 6,2L slagvolymer."
+ },
+ "220b6510": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Minsta statiska styrka : 3 307 lbs/1,5 T"
+ },
+ "395ca663": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "457b0e01": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "4c3cee1f": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "ab07a289": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "ffe36f7c": {
+  "tyska": "",
+  "svenska": ""
+ }
+}

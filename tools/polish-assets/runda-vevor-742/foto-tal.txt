@@ -1,0 +1,15 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+ab07a289 22 variantens rördimension
+ab07a289 1 antal i förpackningen
+220b6510 160 det lägsta av tre personvärden
+220b6510 280 det lägsta av två materialvärden
+4c3cee1f 60 högsta värmenivån
+457b0e01 12 variant: 8 till 12 personer
+457b0e01 3 variant
+457b0e01 4,8 variant
+457b0e01 3,6 variant
+457b0e01 2,2 variant
+457b0e01 5 variant
+457b0e01 8 variant
+395ca663 30 304,8 mm
