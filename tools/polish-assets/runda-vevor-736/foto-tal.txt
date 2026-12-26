@@ -1,11 +1,5 @@
 # Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
 # Form: <kort> <tal> <vad som lästes av eller räknades>
-458ba4c6 4 mått, steg och vikt för den längre modellen ur variantspecifikationen
-458ba4c6 5 mått, steg och vikt för den längre modellen ur variantspecifikationen
-458ba4c6 161 mått, steg och vikt för den längre modellen ur variantspecifikationen
-458ba4c6 127 mått, steg och vikt för den längre modellen ur variantspecifikationen
-458ba4c6 7,8 mått, steg och vikt för den längre modellen ur variantspecifikationen
-458ba4c6 5,4 mått, steg och vikt för den längre modellen ur variantspecifikationen
 1938bbc0 2000 längd och rakhet för den längre skenan ur variantspecifikationen
 1938bbc0 0,1 längd och rakhet för den längre skenan ur variantspecifikationen
 1938bbc0 4 längd och rakhet för den längre skenan ur variantspecifikationen
