@@ -12,7 +12,8 @@ utanför Wix, och tar bort sig själv efter 30 dygn.
 
 - ☠️ **Hellre ingen kopia än en halv.** Går en sida av katalogen inte att läsa,
   saknas markören fast det finns mer, eller läses färre än 5 000 produkter,
-  sparas ingenting. Filen läses tillbaka och räknas efteråt.
+  sparas ingenting. Filen läses tillbaka och räknas, och är den trasig raderas
+  den: annars hade den sett ut som en färsk kopia.
 - Kopian bär inga inköpspriser och inga artikelnummer: `MERCHANT_DATA` hämtas
   aldrig.
 - Utkast kopieras inte. De har leverantörens text och går att importera igen.
@@ -53,5 +54,5 @@ Kör `ta` före en ändring som skriver på många sidor.
 
 Motorn behöver ett privat Blob-lager kopplat till projektet. Utan det svarar
 rutterna 503 och ingenting larmar. Anropen görs med fetch i stället för
-`@vercel/blob`, som drog med sig 24 andra paket för tre anrop. Rubrikerna är
+`@vercel/blob`, som drog med sig 24 andra paket för fyra anrop. Rubrikerna är
 jämförda med paketets egna (3.0.1).

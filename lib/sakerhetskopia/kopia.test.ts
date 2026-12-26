@@ -100,6 +100,9 @@ class MinnesLager implements Kopialager {
   async spara(namn: string, gz: Uint8Array): Promise<void> {
     this.filer.set(namn, this.forvansk(gz));
   }
+  async radera(namn: string): Promise<void> {
+    this.filer.delete(namn);
+  }
   async las(namn: string): Promise<Uint8Array> {
     const gz = this.filer.get(namn);
     if (!gz) throw new Error("filen finns inte");
@@ -126,8 +129,8 @@ describe("kopian tas", () => {
     const { wix, anrop } = falskWix([...katalog(250), produkt(900, { visible: false })]);
     const u = await tagKopia({ wix, lager, klocka }, { golv: 100 });
     expect(u).toMatchObject({ tagen: true, minskat: false, forra: null });
-    expect(u.fil?.antal).toBe(250);
-    const text = gunzipSync(await lager.las(u.fil?.namn ?? "")).toString("utf8");
+    expect(u.fil.antal).toBe(250);
+    const text = gunzipSync(await lager.las(u.fil.namn)).toString("utf8");
     const rader = text.trimEnd().split("\n").map((r) => JSON.parse(r) as Obj);
     expect(rader).toHaveLength(250);
     expect(rader[0]).toEqual(produkt(1));
@@ -161,6 +164,8 @@ describe("kopian tas", () => {
       const lager = new MinnesLager();
       lager.forvansk = f;
       await expect(tagKopia({ wix: falskWix(katalog(120)).wix, lager, klocka }, { golv: 1 })).rejects.toThrow("tillbaka");
+      // Annars hade den sett ut som en färsk kopia: inget larm, och en återställning ur en trasig fil.
+      expect(await lager.lista()).toEqual([]);
     }
   });
 
@@ -237,7 +242,7 @@ describe("en sida läggs tillbaka", () => {
     const { fil } = await tagKopia({ wix: w.wix, lager, klocka }, { golv: 1 });
     andra(w.butik.get(pid(2)) as Obj);
     w.anrop.length = 0;
-    return { ...w, lager, namn: fil?.namn ?? "" };
+    return { ...w, lager, namn: fil.namn };
   }
 
   it("torrt läge skriver ingenting och räknar sidorna som skiljer sig", async () => {
@@ -320,7 +325,7 @@ describe("en sida läggs tillbaka", () => {
     const w = falskWix([produkt(1, { plainDescription: "" }), produkt(2)]);
     const { fil } = await tagKopia({ wix: w.wix, lager, klocka }, { golv: 1 });
     (w.butik.get(pid(1)) as Obj).plainDescription = "<p>Skriven efter kopian</p>";
-    const u = await aterstall({ wix: w.wix, lager }, { namn: fil?.namn ?? "", pids: [pid(1)], falt: ALLA, skriv: true, bekrafta: 1 });
+    const u = await aterstall({ wix: w.wix, lager }, { namn: fil.namn, pids: [pid(1)], falt: ALLA, skriv: true, bekrafta: 1 });
     expect(u.ok).toBe(false);
     expect(u.rader[0].fel).toContain("tom");
     expect(w.butik.get(pid(1))?.plainDescription).toBe("<p>Skriven efter kopian</p>");
@@ -332,7 +337,7 @@ describe("en sida läggs tillbaka", () => {
     const w = falskWix([produkt(1, { plainDescription: text }), produkt(2)]);
     const { fil } = await tagKopia({ wix: w.wix, lager, klocka }, { golv: 1 });
     (w.butik.get(pid(1)) as Obj).plainDescription = "";
-    await aterstall({ wix: w.wix, lager }, { namn: fil?.namn ?? "", pids: [pid(1)], falt: ["plainDescription"], skriv: true, bekrafta: 1 });
+    await aterstall({ wix: w.wix, lager }, { namn: fil.namn, pids: [pid(1)], falt: ["plainDescription"], skriv: true, bekrafta: 1 });
     expect(w.butik.get(pid(1))?.plainDescription).toBe(text);
   });
 

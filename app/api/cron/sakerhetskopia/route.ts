@@ -57,13 +57,13 @@ export async function GET(req: NextRequest) {
       { golv: GOLV, tvinga: req.nextUrl.searchParams.get("tvinga") === "1" },
     );
     const rad =
-      `[sakerhetskopia] ${u.tagen ? "tagen" : "nattens fanns redan"}: ${u.fil?.antal ?? 0} produkter, ` +
-      `${((u.fil?.bytes ?? 0) / 1e6).toFixed(1)} MB, ${Math.round((Date.now() - start) / 1000)} s` +
+      `[sakerhetskopia] ${u.tagen ? "tagen" : "nattens fanns redan"}: ${u.fil.antal} produkter, ` +
+      `${(u.fil.bytes / 1e6).toFixed(1)} MB, ${Math.round((Date.now() - start) / 1000)} s` +
       (u.forra && u.tagen ? `, förra ${u.forra.antal}` : "");
     console.log(rad);
     if (u.tagen) await audit("sakerhetskopia", "cron", rad);
     await skickaLarm(larmOmMinskning(u));
-    return NextResponse.json({ ok: true, tagen: u.tagen, taget: u.fil?.taget, antal: u.fil?.antal, bytes: u.fil?.bytes, minskat: u.minskat });
+    return NextResponse.json({ ok: true, tagen: u.tagen, taget: u.fil.taget, antal: u.fil.antal, bytes: u.fil.bytes, minskat: u.minskat });
   } catch (err) {
     const fel = felText(err);
     console.error(`[sakerhetskopia] föll: ${fel}`);

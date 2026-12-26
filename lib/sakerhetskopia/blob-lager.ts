@@ -1,7 +1,7 @@
 // Kopiorna i Vercels lagring (Blob): ett privat lager, skilt från Wix.
 //
 // Anropen görs med fetch i stället för paketet @vercel/blob. Det drog 2026-12-26
-// med sig 24 andra paket för tre anrop, och mejlen gör redan likadant
+// med sig 24 andra paket för fyra anrop, och mejlen gör redan likadant
 // (lib/email/resend.ts). Rubrikerna är paketets egna (version 3.0.1).
 
 import { type Kopiafil, type Kopialager, tolkaFilnamn } from "./kopia";
@@ -76,5 +76,13 @@ export class BlobKopialager implements Kopialager {
   async las(namn: string): Promise<Uint8Array> {
     const svar = await this.anrop("läsa kopian", `https://${this.nyckel.lager}.private.blob.vercel-storage.com/${namn}?cache=0`);
     return new Uint8Array(await svar.arrayBuffer());
+  }
+
+  async radera(namn: string): Promise<void> {
+    await this.anrop("radera en trasig kopia", `${API}/delete`, {
+      method: "POST",
+      body: JSON.stringify({ urls: [namn] }),
+      headers: { "content-type": "application/json" },
+    });
   }
 }

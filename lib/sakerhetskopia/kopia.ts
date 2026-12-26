@@ -40,6 +40,7 @@ export interface Kopialager {
   lista(): Promise<Kopiafil[]>;
   spara(namn: string, gz: Uint8Array): Promise<void>;
   las(namn: string): Promise<Uint8Array>;
+  radera(namn: string): Promise<void>;
 }
 
 const TIMME = 3_600_000;
@@ -108,7 +109,7 @@ async function* katalogsidor(wix: WixAnrop): AsyncGenerator<Obj[]> {
 export interface Kopiautfall {
   /** Falskt när nattens kopia redan fanns. */
   tagen: boolean;
-  fil: Kopiafil | null;
+  fil: Kopiafil;
   forra: Kopiafil | null;
   /** Mer än var tionde sida är borta sedan förra kopian. */
   minskat: boolean;
@@ -144,13 +145,15 @@ export async function tagKopia(
   const namn = filnamn(start, antal);
   await deps.lager.spara(namn, gz);
 
-  let tillbaka = 0;
+  // En trasig fil får inte ligga kvar: den hade sett ut som en färsk kopia, och larmet uteblivit.
   try {
+    let tillbaka = 0;
     for await (const rad of rader(await deps.lager.las(namn))) if (rad.startsWith("{") && rad.endsWith("}")) tillbaka++;
+    if (tillbaka !== antal) throw new Error(`${tillbaka} av ${antal} produkter`);
   } catch (e) {
+    await deps.lager.radera(namn);
     throw new Error(`kopian gick inte att läsa tillbaka: ${felText(e)}`);
   }
-  if (tillbaka !== antal) throw new Error(`kopian gav ${tillbaka} av ${antal} produkter tillbaka`);
 
   return {
     tagen: true,
@@ -172,7 +175,7 @@ const LARM_EFTER_MS = 36 * TIMME;
 const tal = (n: number) => n.toLocaleString("sv-SE").replace(/\s/g, " ");
 
 export function larmOmMinskning(u: Kopiautfall): Larm | null {
-  if (!u.minskat || !u.fil || !u.forra) return null;
+  if (!u.minskat || !u.forra) return null;
   return {
     amne: "Butiken har många färre varor än förra natten",
     text: [
@@ -259,7 +262,7 @@ export interface Aterstallningsutfall {
   avbrutet?: string;
 }
 
-/** Så många sidor får plats i ett anrop: två läsningar och högst två skrivningar per sida. */
+/** Så många sidor hinns med i ett anrop. Var och en läses och skrivs för sig. */
 export const MAX_ATERSTALLNING = 40;
 
 const PRODUKTFALT = "?fields=PLAIN_DESCRIPTION&fields=MEDIA_ITEMS_INFO";
@@ -293,7 +296,7 @@ export async function aterstall(
   }
 
   const lasNu = async (pid: string) => produktAv(await deps.wix("GET", `/stores/v3/products/${pid}${PRODUKTFALT}`));
-  const rad: Aterstallningsrad[] = [];
+  const svar: Aterstallningsrad[] = [];
   for (const pid of o.pids) {
     try {
       const nu = await lasNu(pid);
@@ -306,21 +309,21 @@ export async function aterstall(
           : skiljer.includes("media") && tapparValbild(kopia, nu)
             ? "kopians bildlista saknar en bild som ett färgval pekar på"
             : null;
-      rad.push(fel ? { kort: kort(pid), ok: false, skiljer, fel } : { kort: kort(pid), ok: true, skiljer });
+      svar.push(fel ? { kort: kort(pid), ok: false, skiljer, fel } : { kort: kort(pid), ok: true, skiljer });
     } catch (e) {
-      rad.push({ kort: kort(pid), ok: false, fel: felText(e) });
+      svar.push({ kort: kort(pid), ok: false, fel: felText(e) });
     }
   }
-  const attSkriva = rad.filter((r) => r.ok && r.skiljer && r.skiljer.length > 0).length;
-  const provad = rad.every((r) => r.ok);
-  if (!o.skriv) return { ok: provad, attSkriva, rader: rad };
-  if (!provad) return { ok: false, attSkriva, rader: rad, avbrutet: "en sida klarade inte villkoren. Ingenting skrivet" };
+  const attSkriva = svar.filter((r) => r.ok && r.skiljer && r.skiljer.length > 0).length;
+  const provad = svar.every((r) => r.ok);
+  if (!o.skriv) return { ok: provad, attSkriva, rader: svar };
+  if (!provad) return { ok: false, attSkriva, rader: svar, avbrutet: "en sida klarade inte villkoren. Ingenting skrivet" };
   if (o.bekrafta !== attSkriva) {
-    return { ok: false, attSkriva, rader: rad, avbrutet: `bekrafta ska vara ${attSkriva}, antalet från torrkörningen. Ingenting skrivet` };
+    return { ok: false, attSkriva, rader: svar, avbrutet: `bekrafta ska vara ${attSkriva}, antalet från torrkörningen. Ingenting skrivet` };
   }
 
   for (const [i, pid] of o.pids.entries()) {
-    const skiljer = rad[i].skiljer ?? [];
+    const skiljer = svar[i].skiljer ?? [];
     if (skiljer.length === 0) continue;
     const kopia = iKopian.get(pid) as Obj;
     try {
@@ -334,11 +337,11 @@ export async function aterstall(
       }
       const efter = await lasNu(pid);
       const kvar = jamforSida(kopia, efter, skiljer);
-      if (kvar.length > 0) rad[i] = { ...rad[i], ok: false, fel: `skiljer sig fortfarande efter skrivningen: ${kvar.join(", ")}` };
+      if (kvar.length > 0) svar[i] = { ...svar[i], ok: false, fel: `skiljer sig fortfarande efter skrivningen: ${kvar.join(", ")}` };
       else await deps.uppfriska?.(String(efter.slug));
     } catch (e) {
-      rad[i] = { ...rad[i], ok: false, fel: felText(e) };
+      svar[i] = { ...svar[i], ok: false, fel: felText(e) };
     }
   }
-  return { ok: rad.every((r) => r.ok), attSkriva, rader: rad };
+  return { ok: svar.every((r) => r.ok), attSkriva, rader: svar };
 }

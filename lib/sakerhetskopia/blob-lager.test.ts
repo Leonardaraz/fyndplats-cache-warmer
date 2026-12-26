@@ -60,10 +60,18 @@ describe("kopian i Vercels lagring", () => {
     expect(anrop[0].rubriker.get("authorization")).toBe(`Bearer ${NYCKEL.token}`);
   });
 
+  it("raderar en fil på dess namn", async () => {
+    const { f, anrop } = falskFetch(() => Response.json({}));
+    await new BlobKopialager(NYCKEL, f).radera(NAMN);
+    expect(anrop[0].url.href).toBe("https://vercel.com/api/blob/delete");
+    expect(anrop[0].init.method).toBe("POST");
+    expect(JSON.parse(String(anrop[0].init.body))).toEqual({ urls: [NAMN] });
+  });
+
   it("☠️ ett nej från lagret kastar med koden men aldrig med nyckeln", async () => {
     const { f } = falskFetch(() => Response.json({ error: { code: "forbidden", message: `nej till ${NYCKEL.token}` } }, { status: 403 }));
     const lager = new BlobKopialager(NYCKEL, f);
-    for (const forsok of [() => lager.lista(), () => lager.las(NAMN), () => lager.spara(NAMN, new Uint8Array([1]))]) {
+    for (const forsok of [() => lager.lista(), () => lager.las(NAMN), () => lager.spara(NAMN, new Uint8Array([1])), () => lager.radera(NAMN)]) {
       const fel = await forsok().then(
         () => "",
         (e: Error) => e.message,
