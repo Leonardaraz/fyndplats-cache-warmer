@@ -1,0 +1,30 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+84ad0da9 152 1524 mm i källan
+84ad0da9 213 2134 mm i källan
+ae64056a 91,4 914 mm i källan
+ae64056a 85,8 858 mm i källan
+776c327e 3 nämnaren i 3/8 tum
+776c327e 8 kedjestorlek
+776c327e 39 handtagslängd i källan
+776c327e 4 fyra uppsättningar
+776c327e 2 131 4700 lbs i källan
+776c327e 3 220 7100 lbs i källan
+e03bab7f 123 1228 mm i källan
+e03bab7f 62 619 mm i källan
+e03bab7f 181 1813 mm i källan
+8301f143 36,2 362 mm i källan
+8301f143 40,5 405 mm i källan
+8301f143 102 1020 mm i källan
+8301f143 6 valet 6 nivåer
+8301f143 4 fyra hjul på bilderna
+919dcea7 143 bildens och namnets höjd
+919dcea7 180 vikbar 180 grader
+d4287b4e 25 avrundat 25,4 cm
+d4287b4e 36 avrundat 35,6 cm
+d4287b4e 15 590 tum tejp
+d4287b4e 6 sex ramar
+f0749fb9 164 1640 mm i källan
+f0749fb9 170 1702 mm i källan
+f0749fb9 1,8 18 mm i källan
+f0749fb9 4 fyra paneler
