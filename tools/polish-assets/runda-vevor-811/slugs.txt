@@ -2,7 +2,7 @@ cf263644 sjosattningshjul-gummibat-381-mm
 1a684ab3 hundtvattstation-rostfri-ramp-157-cm
 29b36181 traningsnat-baseboll-slagstall-7x7
 b08012c7 arbetsstall-hopfallbart-2445-x-1255
-964d23bc brostmaskin-incline-fly-bakre-axlar
+964d23bc flymaskin-ovre-brost-justerbar-sits
 7cb72a7a jaktvagn-hopfallbar-227-kg
 a536496d spelbord-mahjong-fallbart-90-cm
 b9bb9214 utekokslador-infallda-rostfria
