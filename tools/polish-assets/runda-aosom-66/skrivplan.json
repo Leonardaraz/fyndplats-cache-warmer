@@ -41,45 +41,6 @@
    "textTecken": 2546
   },
   {
-   "kort": "0bde8a20",
-   "pid": "0bde8a20-35da-4dd6-a53b-adb206eb1f6a",
-   "namn": "Golvlampa i guldfärgat stål med vit textilskärm och fotbrytare",
-   "slug": "golvlampa-guld-textilskarm-fotbrytare",
-   "html": "<p><span style=\"font-weight: 700\">Golvlampa i guldfärg</span> med böjd stång och trumformad skärm som sprider ett mjukt ljus vid soffan, läsfåtöljen eller sängen.</p>\n\n<h2>Mjukt ljus</h2>\n<p>Skärmen i linnelook av polyester dämpar ljuset och ger en varm stämning i rummet.</p>\n\n<h2>Tänds med foten</h2>\n<p>Fotbrytaren gör att du tänder och släcker med händerna fria.</p>\n\n<h2>Stadig stomme</h2>\n<p>Stången av stål och den runda foten ger lampan bra balans.</p>\n\n<h2>Välj ljuskälla</h2>\n<p>Ljuskällan köps separat och ska ha sockel E27. LED, halogen och glödlampor går bra.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Höjd 163,5 cm</p></li>\n<li><p>Trumformad skärm i linnelook</p></li>\n<li><p>Tänds och släcks med fotbrytare</p></li>\n<li><p>Sockel E27 för lampa upp till 40 W</p></li>\n<li><p>Stålstomme i guldfärg</p></li>\n<li><p>Kabel på 1,8 m</p></li>\n<li><p>Rund fot på 26 cm i diameter</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Höjd:</span> 163,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Yttermått:</span> 64 × 38 cm (L × B)</p></li>\n<li><p><span style=\"font-weight: 700\">Skärm:</span> 38 cm i diameter, 24 cm hög</p></li>\n<li><p><span style=\"font-weight: 700\">Fot:</span> 26 cm i diameter, 2,5 cm hög</p></li>\n<li><p><span style=\"font-weight: 700\">Kabel:</span> 1,8 m</p></li>\n<li><p><span style=\"font-weight: 700\">Sockel:</span> E27, ljuskällan köps separat</p></li>\n<li><p><span style=\"font-weight: 700\">Högsta effekt:</span> 40 W</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 220 till 240 V, 50 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Stål och skärm av linneimiterande polyester</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Guld med vit skärm</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 4,9 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Paketmått:</span> 40 × 18,5 × 44,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">I förpackningen:</span> En golvlampa och en anvisning</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Skärmen sätts ihop för hand innan lampan tas i bruk. Dra ur kontakten och damma av skärmen med en torr trasa eller mjuk borste.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken ljuskälla passar?</span></p>\n<p>En lampa med sockel E27 på högst 40 W, och den köps separat.</p>\n<p><span style=\"font-weight: 700\">Går det att använda LED?</span></p>\n<p>Ja, LED går bra, liksom halogenlampor och vanliga glödlampor.</p>\n<p><span style=\"font-weight: 700\">Hur tänder man lampan?</span></p>\n<p>Med fotbrytaren, så händerna är fria.</p>\n<p><span style=\"font-weight: 700\">Monterar man skärmen själv?</span></p>\n<p>Ja, skärmen sätts ihop när lampan kommer.</p>\n<p><span style=\"font-weight: 700\">Var passar den?</span></p>\n<p>Vid soffan, i läshörnan eller bredvid sängen.</p>",
-   "seoTitel": "Golvlampa i guld med vit skärm | Fyndplats",
-   "seoBesk": "Golvlampa i guldfärgat stål med trumformad skärm i linnelook, fotbrytare och 1,8 m kabel. Tar lampa med sockel E27 upp till 40 W.",
-   "media": [
-    {
-     "id": "b379ce_5febef9d7dd44c2f85358dd5af3cfd46~mv2.jpg",
-     "altText": "Golvlampa i guldfärg med vit skärm på vit bakgrund"
-    },
-    {
-     "id": "b379ce_7318fc9964564dce83b8327592133b4f~mv2.jpg",
-     "altText": "Lampan tänd bredvid en grön soffa i vardagsrummet"
-    },
-    {
-     "id": "b379ce_a21dbba78b8b4b77b36104c8fa1253c8~mv2.jpg",
-     "altText": "Lampan bredvid en soffa och små runda bord"
-    },
-    {
-     "id": "b379ce_06827ed08cbe49a1a95719e31eddbdab~mv2.jpg",
-     "altText": "Lampan i ett sovrum bredvid en säng"
-    },
-    {
-     "id": "b379ce_c7163c643a684bd29aaf6aa20167435d~mv2.jpg",
-     "altText": "Måttbild: lampans höjd, skärmens mått och fotens diameter"
-    }
-   ],
-   "kat": [
-    "Hem & Inredning",
-    "Golvlampor"
-   ],
-   "sku": "FP-golvlampa-guld-vit-skarm",
-   "variantId": "bcabf8bd-d8a7-4621-ac27-8f9dabecb153",
-   "textHash": "f243eeefa7bba589",
-   "textTecken": 2799
-  },
-  {
    "kort": "92add32d",
    "pid": "92add32d-94c0-4534-8642-7cc6ce0aa8b4",
    "namn": "Gnistskydd för öppen spis i tre delar, svart metall, 123 × 70 cm",
