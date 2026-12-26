@@ -1,5 +1,7 @@
 # Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
 # Form: <kort> <tal> <vad som lästes av eller räknades>
+ea7120d3 2,9 6,5 lbs i bild fjorton
+ea7120d3 5 11 lbs i bild fjorton
 06cebcc5 1815 lastkapaciteten 1,815 ton skriven i kilo
 19e31fc5 15 variantvalet Rund femton fot
 19e31fc5 30 variantvalet Oval femton gånger trettio fot
