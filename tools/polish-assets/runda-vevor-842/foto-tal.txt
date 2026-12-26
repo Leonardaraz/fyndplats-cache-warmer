@@ -1,0 +1,30 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+88280183 10 ur variantens avläsning eller omräknat
+88280183 30 ur variantens avläsning eller omräknat
+88280183 76 ur variantens avläsning eller omräknat
+88280183 128 ur variantens avläsning eller omräknat
+88280183 96 ur variantens avläsning eller omräknat
+89a76a14 30 ur variantens avläsning eller omräknat
+89a76a14 40 ur variantens avläsning eller omräknat
+2d20cde5 310 ur variantens avläsning eller omräknat
+2d20cde5 315 ur variantens avläsning eller omräknat
+2d20cde5 355 ur variantens avläsning eller omräknat
+2d20cde5 385 ur variantens avläsning eller omräknat
+2d20cde5 431 ur variantens avläsning eller omräknat
+2d20cde5 460 ur variantens avläsning eller omräknat
+2d20cde5 508 ur variantens avläsning eller omräknat
+2d20cde5 537 ur variantens avläsning eller omräknat
+2d20cde5 420 ur variantens avläsning eller omräknat
+2d20cde5 533 ur variantens avläsning eller omräknat
+2d20cde5 539 ur variantens avläsning eller omräknat
+2d20cde5 85 ur variantens avläsning eller omräknat
+2d20cde5 383 ur variantens avläsning eller omräknat
+2d20cde5 1 ur variantens avläsning eller omräknat
+2d20cde5 2 ur variantens avläsning eller omräknat
+0361f7ba 4 ur variantens avläsning eller omräknat
+54465c3f 3 ur variantens avläsning eller omräknat
+f55c8384 12 ur variantens avläsning eller omräknat
+4223ef95 2 ur variantens avläsning eller omräknat
+4223ef95 60 ur variantens avläsning eller omräknat
+4223ef95 40,5 ur variantens avläsning eller omräknat
