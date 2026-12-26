@@ -1,0 +1,12 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+d126b410 297,5 2975 mm i cm
+d126b410 96,5 965 mm i cm
+d126b410 3 omkring 3 meter av 2975 mm
+fcb1713f 21 48000 lbs omräknat
+4cd1458e 240 2400 mm i cm
+4cd1458e 120 1200 mm i cm
+33a90b1a 183 1829 mm i cm
+33a90b1a 244 2438 mm i cm
+ac31d7bb 125 125 till 291 i namnet
+ac31d7bb 283 122 till 283 i punkterna
