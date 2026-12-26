@@ -1,0 +1,1 @@
+gate-axel.py vagnens mått skrivs som längd 53 cm och bredd 45 cm, så som måttbilden visar. Källans L och B läses annars som bredd och djup
