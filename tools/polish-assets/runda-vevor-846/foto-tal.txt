@@ -1,0 +1,41 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+f68eb0c7 36 ur variantens avläsning eller omräknat
+f68eb0c7 2200 ur variantens avläsning eller omräknat
+f68eb0c7 200 ur variantens avläsning eller omräknat
+f68eb0c7 170 ur variantens avläsning eller omräknat
+f68eb0c7 45 ur variantens avläsning eller omräknat
+f68eb0c7 40 ur variantens avläsning eller omräknat
+f68eb0c7 15 ur variantens avläsning eller omräknat
+f68eb0c7 7,6 ur variantens avläsning eller omräknat
+f68eb0c7 2 200 ur variantens avläsning eller omräknat
+e9d34bd4 360 ur variantens avläsning eller omräknat
+e9d34bd4 20 ur variantens avläsning eller omräknat
+e9d34bd4 000 ur variantens avläsning eller omräknat
+e9d34bd4 20000 ur variantens avläsning eller omräknat
+e9d34bd4 20 000 ur variantens avläsning eller omräknat
+e9d34bd4 240 ur variantens avläsning eller omräknat
+e9d34bd4 65 ur variantens avläsning eller omräknat
+e9d34bd4 3 ur variantens avläsning eller omräknat
+b73f2219 5 ur variantens avläsning eller omräknat
+b73f2219 7,4 ur variantens avläsning eller omräknat
+b73f2219 8000 ur variantens avläsning eller omräknat
+b73f2219 6 ur variantens avläsning eller omräknat
+b73f2219 10 ur variantens avläsning eller omräknat
+b73f2219 40 ur variantens avläsning eller omräknat
+b73f2219 59 ur variantens avläsning eller omräknat
+b73f2219 13 ur variantens avläsning eller omräknat
+b73f2219 1,2 ur variantens avläsning eller omräknat
+2f4fb8a8 5000 ur variantens avläsning eller omräknat
+2f4fb8a8 100 ur variantens avläsning eller omräknat
+2f4fb8a8 380 ur variantens avläsning eller omräknat
+2f4fb8a8 415 ur variantens avläsning eller omräknat
+2f4fb8a8 50 ur variantens avläsning eller omräknat
+2f4fb8a8 9,1 ur variantens avläsning eller omräknat
+2f4fb8a8 3,2 ur variantens avläsning eller omräknat
+2f4fb8a8 1,2 ur variantens avläsning eller omräknat
+2f4fb8a8 8,2 ur variantens avläsning eller omräknat
+2f4fb8a8 695 ur variantens avläsning eller omräknat
+2f4fb8a8 420 ur variantens avläsning eller omräknat
+2f4fb8a8 760 ur variantens avläsning eller omräknat
+2f4fb8a8 155 ur variantens avläsning eller omräknat
