@@ -1,0 +1,24 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+92863469 244 källans 243,8 cm
+92863469 145 källans 149,7 kg
+92863469 132 källans 1,32 m
+92863469 112 källans 1,12 m
+969e3f7b 366 källans 366 cm
+969e3f7b 183 källans 183 cm
+969e3f7b 35 källans 35 mm
+969e3f7b 45 källans 45 mm
+92602947 300 källans 3000 mm
+92602947 35 källans 34,92 mm
+92602947 44 källans 44,45 mm
+92602947 152 källans 1524 mm
+7a816579 199 källans 199,6 kg
+f8aa0a33 87 källans 870 mm
+f8aa0a33 215 källans 2150 mm
+f8aa0a33 180 källans 1800 mm
+f8aa0a33 3 källans tre färger
+9c6b6afa 300 källans 300 cm
+9c6b6afa 91 källans 91 cm
+e985bb2b 98 källans 980 mm
+e985bb2b 38 källans 385 mm
+e985bb2b 87 källans 870 mm
