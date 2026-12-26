@@ -1,0 +1,22 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+0c9b10ec 63 630 mm = 63 cm
+0c9b10ec 40 400 mm = 40 cm
+0c9b10ec 35 350 mm = 35 cm
+0c9b10ec 55 550 mm = 55 cm
+0c9b10ec 32,5 325 mm = 32,5 cm
+0c9b10ec 34,5 345 mm = 34,5 cm
+1ab9fb13 9,7 105 kvadratfot = 9,75 m2
+1ab9fb13 2 m2 = kvadratmeter
+11ced584 5 0,5 cm = 5 mm
+1afe6406 149 1490 mm = 149 cm
+1afe6406 109 1090 mm = 109 cm
+34a0baa7 71,5 715 mm = 71,5 cm
+34a0baa7 52 520 mm = 52 cm
+34a0baa7 72,5 725 mm = 72,5 cm
+34a0baa7 107 1070 mm = 107 cm
+12e15c21 195 1950 mm = 195 cm
+12e15c21 59,8 598 mm = 59,8 cm
+12e15c21 74,5 745 mm = 74,5 cm
+3c568c10 2 två rep i källan
+12e15c21 1 9-i-1 i källan
