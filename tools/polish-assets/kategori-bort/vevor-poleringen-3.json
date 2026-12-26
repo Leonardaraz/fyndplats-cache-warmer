@@ -1,0 +1,53 @@
+{
+  "namn": "vevor-poleringen-3",
+  "rader": [
+    {
+      "kort": "9cc0caee",
+      "pid": "9cc0caee-13ac-4a79-b07b-e90c6ee91af7",
+      "bort": [
+        "Trädgård & Utemöbler > Trädgårdsmaskiner",
+        "Trädgård & Utemöbler"
+      ],
+      "behall": [
+        "Bil & Garage",
+        "Bil & Garage > Biltillbehör"
+      ]
+    },
+    {
+      "kort": "1e441137",
+      "pid": "1e441137-b881-44b8-90a7-245651041e4c",
+      "bort": [
+        "Trädgård & Utemöbler > Trädgårdsmaskiner",
+        "Trädgård & Utemöbler"
+      ],
+      "behall": [
+        "Bil & Garage",
+        "Bil & Garage > Biltillbehör"
+      ]
+    },
+    {
+      "kort": "52db9f60",
+      "pid": "52db9f60-f749-45cc-9573-1a8d41791ce1",
+      "bort": [
+        "Trädgård & Utemöbler > Trädgårdsmaskiner",
+        "Trädgård & Utemöbler"
+      ],
+      "behall": [
+        "Bil & Garage",
+        "Bil & Garage > Verkstadsutrustning"
+      ]
+    },
+    {
+      "kort": "d30a1f63",
+      "pid": "d30a1f63-011d-4829-9483-7289fb831d94",
+      "bort": [
+        "Hem & Inredning > Hemelektronik & tillbehör",
+        "Hem & Inredning"
+      ],
+      "behall": [
+        "Elektronik & Tillbehör",
+        "Elektronik & Tillbehör > Dator & Gaming"
+      ]
+    }
+  ]
+}
