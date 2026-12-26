@@ -1,0 +1,141 @@
+{
+  "f722d809": {
+    "productId": "f722d809-200c-4d27-a02c-b8ae8ddb509d",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 9,
+    "attBesluta": []
+  },
+  "5a6b8556": {
+    "productId": "5a6b8556-1183-4f7c-838c-9621b25b8d44",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "639ab83c": {
+    "productId": "639ab83c-9fa8-46a4-8363-679b7d68ba19",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 1,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "00998e63": {
+    "productId": "00998e63-1271-482c-a8e9-38ad037d275e",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": []
+  },
+  "11c02aa0": {
+    "productId": "11c02aa0-6beb-4f76-89dd-e2d80a5e82e7",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-1w9ky7x",
+        "betyg": 5,
+        "datum": "2026-10-23",
+        "foton": 0,
+        "text": "I have purchased 4 of these and they are beautiful but scratch easily. A can of spray paint cures the problem."
+      },
+      {
+        "id": "gen-e8gxj6",
+        "betyg": 4,
+        "datum": "2026-02-22",
+        "foton": 0,
+        "text": "Railings nice but the hardware that comes with it kinda stinks bolts. Couple of the bolts broke off when tightening so I would suggest when you anchor it maybe get some real good anchors instead of the ones that are supplied with it."
+      },
+      {
+        "id": "gen-jc10wh",
+        "betyg": 4,
+        "datum": "2022-08-06",
+        "foton": 0,
+        "namn": true,
+        "text": "Bonjour J'ai bien reçu la commande en parfait état. Le montage a été facile et rapide et le rendu est super. Je souhaite recevoir une facture ou y accéder Remerciements Cordialement ‹NAMN›"
+      }
+    ]
+  },
+  "6841e4bb": {
+    "productId": "6841e4bb-688a-4f2f-95f8-48e0a73102b7",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-sug3wa",
+        "betyg": 5,
+        "datum": "2026-03-13",
+        "foton": 0,
+        "text": "Exactly what I was looking for. Made from high quality materials, and the added holes gives you two options, one with a taller back, and one with a lower back (allowing you to block more cables and privacy below the table). I opted for the lower back and was very happy I made the purchase. This was the exact length and specifications I was expecting."
+      },
+      {
+        "id": "gen-jzxgp9",
+        "betyg": 5,
+        "datum": "2025-10-26",
+        "foton": 0,
+        "text": "Multiple configurations possible. Improves work environment."
+      }
+    ]
+  },
+  "dbf8637e": {
+    "productId": "dbf8637e-8b8b-4bb9-bd14-b53a8606d9bb",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "152ebadf": {
+    "productId": "152ebadf-1a7c-4af2-9517-05519d7c5fb6",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1q33l2d",
+        "betyg": 5,
+        "datum": "2026-08-19",
+        "foton": 0,
+        "text": "Needed something like this for a while now. Stays in tune even after long sessions. Can't fault it for the price."
+      },
+      {
+        "id": "gen-1f0uukv",
+        "betyg": 5,
+        "datum": "2026-05-06",
+        "foton": 0,
+        "text": "l'ho comprato per mio figlio che il prossimo anno farà la prima media in una sezione ad indirizzo musicale ed e è rimasto soddisfatto, funziona bene e passa parecchio tempo a suonarlo"
+      },
+      {
+        "id": "gen-26sfke",
+        "betyg": 5,
+        "datum": "2026-01-29",
+        "foton": 0,
+        "text": "Great product! Delivered within its delivery expectation and just prior to Christmas. Thanks"
+      },
+      {
+        "id": "gen-1if7hcg",
+        "betyg": 4,
+        "datum": "2026-03-17",
+        "foton": 0,
+        "text": "Nice tone and a new challenge for me and the grand children. Good quality"
+      }
+    ]
+  }
+}
