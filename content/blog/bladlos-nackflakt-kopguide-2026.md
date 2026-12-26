@@ -3,9 +3,12 @@ title: "Bladlös nackfläkt – köpguide: så väljer du rätt"
 slug: bladlos-nackflakt-kopguide-2026
 meta_description: "Allt du behöver veta innan du köper en bladlös nackfläkt: skillnaden mot vanliga fläktar, tre saker att kolla och hur du använder den rätt."
 category: Köpguider
+butikskategori: alla
 publish_date: 2026-05-26
-cover: https://static.wixstatic.com/media/b379ce_4af5ca27811e42b99a57da6fc19972fd~mv2.jpeg
-alt: "Två händer som böjer en vit, bladlös nackfläkt för att visa att bygeln är mjuk"
+cover: https://static.wixstatic.com/media/b379ce_e8a07b1405104a85b9ff4ea49d3dec57~mv2.jpg/v1/crop/x_0,y_380,w_1600,h_840/fill/w_1200,h_630,al_c,q_85/file.jpg
+alt: "Kvinna som svalkar sig framför en golvfläkt i ett ljust vardagsrum"
+cover_vara: /produkt/golvflakt-metall-tre-hastigheter-vaggmonterbar
+cover_varunamn: "Golvfläkt i metall med tre hastigheter"
 ---
 
 # Bladlös nackfläkt – köpguide: så väljer du rätt
@@ -48,7 +51,7 @@ Under 300 gram upplevs sällan som besvärande. Tyngre modeller börjar belasta 
 
 ## Utforska mer hos Fyndplats
 
-Håll dig sval i sommar med fler fynd inom [Skönhet & Hälsa](/kategori/skonhet-halsa) och [Hushållsapparater](/kategori/hushallsapparater) — eller gör hela uteplatsen redo med [Gör uteplatsen sommarklar](/blogg/gor-uteplatsen-sommarklar-2026).
+Håll dig sval i sommar med fler fynd inom [Skönhet & Hälsa](/kategori/skonhet-halsa) och [Hushållsapparater](/kategori/hushallsapparater) – eller gör hela uteplatsen redo med [Gör uteplatsen sommarklar](/blogg/gor-uteplatsen-sommarklar-2026).
 
 
 ## Vanliga frågor

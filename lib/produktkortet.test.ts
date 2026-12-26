@@ -138,22 +138,21 @@ describe("Fyndauktionens kort är kvar som kort med ram", () => {
   });
 });
 
-// Bloggens lista bygger sina artikelkort på samma klass (.prod). När brickan
-// blev grunden följde de med, och två saker blev sämre: rubriken kapades vid
-// två rader (18 av 44 på 1024 px) och fotot tonades av blandningsläget.
-describe("bloggens artikelkort delar brickan men har egna regler", () => {
-  it("kortet bär klassen blogg-kort", () => {
-    assert.match(las("app", "blogg", "page.tsx"), /<a className="prod blogg-kort" key=\{p\.slug\} href=\{`\/blogg\/\$\{p\.slug\}`\}>/);
+// Bloggens lista byggde sina artikelkort på produktkortets klass (.prod). När
+// brickan blev grunden följde de med, och två saker blev sämre: rubriken
+// kapades vid två rader och fotot tonades av blandningsläget. Sedan 2026-12-26
+// har de ett eget kort (components/blogg-kort.tsx, app/blogg/blogg.css).
+describe("bloggens kort är inget produktkort", () => {
+  it("listan och Läs vidare använder .bk, inte .prod", () => {
+    for (const f of [["app", "blogg", "page.tsx"], ["app", "blogg", "[slug]", "page.tsx"], ["components", "blogg-lista.tsx"], ["components", "blogg-kort.tsx"]]) {
+      assert.doesNotMatch(las(...f), /className="[^"]*\bprod(grid)?\b/, f.join("/"));
+    }
+    assert.match(las("components", "blogg-kort.tsx"), /className=\{klass\}/);
   });
 
-  it("rubriken får tre rader, och omslaget har ingen ram", () => {
-    assert.match(css, /\.prod\.blogg-kort \.pname\{-webkit-line-clamp:3\}/);
-    // Ramen på datorn gäller produktkortet, inte bloggens omslag.
-    assert.match(css, /\.prod:not\(\.auction-card\):not\(\.blogg-kort\) \.pimg\{border:1px solid var\(--line\)\}/);
-  });
-
-  it("reglerna står efter grundens, så de vinner även vid lika vikt", () => {
-    assert.ok(css.indexOf(".prod.blogg-kort .pname{") > css.indexOf(".shoplista .prod .pname{-webkit-line-clamp:3}"));
+  it("rubriken kapas aldrig", () => {
+    const blogg = las("app", "blogg", "blogg.css");
+    assert.doesNotMatch(blogg.match(/\.blogg2 \.bk-titel\{[^}]*\}/)![0], /line-clamp|overflow:hidden/);
   });
 });
 

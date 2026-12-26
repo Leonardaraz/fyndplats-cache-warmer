@@ -5,8 +5,10 @@ slug: julpynt-inomhus-kopguide-2026
 meta_description: "Julpynt inomhus 2026: köpguide till julbyar i trä, girlanger med LED och timer, små bordsgranar och lysande snögubbar – och vad du ska kolla före köp."
 category: Köpguider
 publish_date: 2026-09-25
-cover: /blog-julpynt-inomhus.jpg
-alt: "Julpynt inomhus 2026: upplyst julby i trä formad som en ljusbåge, snötäckt julgran i lykta med 100 LED, julgirlang med kottar och röda bär samt handmålad snögubbe med lysande lykta"
+cover: https://static.wixstatic.com/media/b379ce_f4e90fafd64747ba96e879d203a990ac~mv2.jpg/v1/crop/x_0,y_475,w_2000,h_1050/fill/w_1200,h_630,al_c,q_85/file.jpg
+alt: "Ljusbåge i trä med en liten julby och granar, tänd på en spiselhylla bredvid levande ljus"
+cover_vara: /produkt/julby-tra-ljusbage-20-led
+cover_varunamn: "Julby i trä som ljusbåge"
 ---
 
 # Julpynt inomhus 2026 – köpguide till julbyar, girlanger och små granar
@@ -16,7 +18,7 @@ Julpynt inomhus handlar sällan om en enda stor sak. Det är fönsterbänken som
 ## Snabbval – våra favoriter
 
 - **Mest stämning i fönstret:** [julby i trä formad som en ljusbåge](/produkt/julby-tra-ljusbage-20-led) med 20 LED och motiv i tre nivåer.
-- **Bäst på byrån eller hallbordet:** [julgran 120 cm i lykta](/produkt/julgran-120-cm-i-lykta-med-100-led) – foten är en lysande lykta, inte ett kryss att dölja.
+- **Bäst på byrån eller hallbordet:** [julgran 120 cm i lykta](/produkt/julgran-120-cm-i-lykta-med-led) – foten är en lysande lykta, inte ett kryss att dölja.
 - **Bäst längs trappräcket:** [julgirlang 180 cm med 50 LED och timer](/produkt/julgirlang-180-cm-50-led-timer) – batteridriven, så ingen sladd behövs.
 - **Bäst på skrivbordet:** [julgran 60 cm med 50 LED och timer](/produkt/julgran-60-cm-led-timer-kottar-bar), med kottar och röda bär på plats.
 - **Bäst för barnen:** [julgranståg med ljus och musik](/produkt/julgranstag-med-ljus-och-musik) som kör runt inne i granen.
@@ -30,7 +32,7 @@ Första advent infaller söndagen den 29 november 2026. Beräknad leverans är 3
 
 ### 1. Batteri eller sladd?
 
-Det avgör var pyntet kan stå. **Batteridrivet** – julbyarna, [girlangen med timer](/produkt/julgirlang-180-cm-50-led-timer), [granen på 92 cm](/produkt/julgran-92-cm-led-batteri-kottar) och snögubbarna – kan stå mitt på ett bord eller högt upp på en hylla där det inte finns något uttag. Batterierna ingår inte i någon av dem, så köp dem samtidigt: julbyarna tar två eller tre AA, snögubben med lykta två AAA. **Med nätadapter** – den [fiberoptiska granen](/produkt/fiberoptisk-julgran-120-cm-stjarna), [granen i lykta](/produkt/julgran-120-cm-i-lykta-med-100-led) och [LED-björken](/produkt/led-bjork-120-cm-72-lampor) – behöver ett uttag inom räckhåll. Sladden är 1,8 m, 2 m respektive 5 m.
+Det avgör var pyntet kan stå. **Batteridrivet** – julbyarna, [girlangen med timer](/produkt/julgirlang-180-cm-50-led-timer), [granen på 92 cm](/produkt/julgran-92-cm-led-batteri-kottar) och snögubbarna – kan stå mitt på ett bord eller högt upp på en hylla där det inte finns något uttag. Batterierna ingår inte i någon av dem, så köp dem samtidigt: julbyarna tar två eller tre AA, snögubben med lykta två AAA. **Med nätadapter** – den [fiberoptiska granen](/produkt/fiberoptisk-julgran-120-cm-stjarna), [granen i lykta](/produkt/julgran-120-cm-i-lykta-med-led) och [LED-björken](/produkt/led-bjork-120-cm-72-lampor) – behöver ett uttag inom räckhåll. Sladden är 1,8 m, 2 m respektive 5 m.
 
 ### 2. Har den timer?
 
@@ -38,7 +40,7 @@ En timer gör att du slipper tända och släcka varje kväll. Girlangerna med LE
 
 ### 3. Mät platsen – särskilt djupet
 
-En fönsterbänk är ofta bara några decimeter djup. Julbyarna är 10–12 cm djupa och 45 cm breda, alltså gjorda för just fönsterbänkar och hyllor. En liten gran tar mer plats än man tror: [granen på 90 cm](/produkt/julgran-90-cm-i-vit-kruka) är 66 cm över, [granen i lykta](/produkt/julgran-120-cm-i-lykta-med-100-led) 70 cm. Mät bordsskivan innan du bestämmer dig.
+En fönsterbänk är ofta bara några decimeter djup. Julbyarna är 10–12 cm djupa och 45 cm breda, alltså gjorda för just fönsterbänkar och hyllor. En liten gran tar mer plats än man tror: [granen på 90 cm](/produkt/julgran-90-cm-i-vit-kruka) är 66 cm över, [granen i lykta](/produkt/julgran-120-cm-i-lykta-med-led) 70 cm. Mät bordsskivan innan du bestämmer dig.
 
 ### 4. Varmvitt eller färg?
 
@@ -52,7 +54,7 @@ Konstgjorda grenar ligger ihoptryckta i kartongen. Räkna med ungefär fem minut
 
 En upplyst julby är det närmaste man kommer en adventsljusstake med berättelse. Alla tre byarna är 45 cm breda och drivs med batterier, så de kan stå i fönstret utan att en sladd hänger ner mot elementet.
 
-[![Upplyst julby i trä formad som en ljusbåge med hus, kyrka, granar och tomte](https://static.wixstatic.com/media/b379ce_6d552629810f4ddd86e6fcace81dde2e~mv2.jpg)](/produkt/julby-tra-ljusbage-20-led "Julby i trä som ljusbåge")
+[![Upplyst julby i trä formad som en ljusbåge med hus, kyrka, granar och tomte](https://static.wixstatic.com/media/b379ce_988c75d9d6434b69a6f0d4f7c7fd2e14~mv2.jpg)](/produkt/julby-tra-ljusbage-20-led "Julby i trä som ljusbåge")
 
 Vår favorit är [julbyn formad som en ljusbåge](/produkt/julby-tra-ljusbage-20-led). Under en båge av snöklädda granar står hus, en kyrka, en snögubbe och en tomte med säck i tre nivåer, och i sockeln lyser en tryckt vinterby upp bakifrån. Den har 20 LED-lampor, är 35 cm hög och kommer färdigmonterad. Den tar 3 AA-batterier.
 
@@ -65,7 +67,7 @@ Vår favorit är [julbyn formad som en ljusbåge](/produkt/julby-tra-ljusbage-20
 
 En girlang gör mycket med lite. Den tar ingen golvyta och förvandlar ett trappräcke eller en dörröppning på några minuter.
 
-[![Julgirlang 180 cm med snöpudrade kvistar, kottar, röda bär och 50 varmvita LED](https://static.wixstatic.com/media/b379ce_b0f332cfd0bb42379207128d5e2f09d2~mv2.jpg)](/produkt/julgirlang-180-cm-50-led-timer "Julgirlang 180 cm med LED och timer")
+[![Julgirlang 180 cm med snöpudrade kvistar, kottar, röda bär och 50 varmvita LED](https://static.wixstatic.com/media/b379ce_0024a1e9bb2e4dc68d50c5837798d0d1~mv2.jpg)](/produkt/julgirlang-180-cm-50-led-timer "Julgirlang 180 cm med LED och timer")
 
 - [Julgirlang 180 cm med 50 LED och timer](/produkt/julgirlang-180-cm-50-led-timer) – 216 snöpudrade kvistar på en böjlig trådkärna, sex kottar och sex bärklasar. Den drivs med 3 AA-batterier och kan därför hänga över en dörr eller runt ett trappräcke där det saknas uttag. Timern tänder den i sex timmar i taget. Gjord för inomhusbruk.
 - [Julgirlang 1,8 m med 50 varmvita LED](/produkt/julgirlang-1-8-m-led-kottar-bar) – 135 grenspetsar med snöade toppar, sex kottar och sex bärkvistar och en timer på sex timmar. Grenarna är böjliga och materialet svårantändligt. Passar på trappan, spiselkransen, väggen, fönstret eller dörren.
@@ -75,11 +77,11 @@ En girlang gör mycket med lite. Den tar ingen golvyta och förvandlar ett trapp
 
 Alla har inte plats för en gran på 180 cm – och alla vill inte bara ha en. En liten gran på byrån, i hallen eller på kontoret ger julkänsla utan att ta över rummet.
 
-[![Snötäckt julgran 120 cm som står i en lysande lykta i antikmässingston](https://static.wixstatic.com/media/b379ce_09067058005e44cb9b79ee91204243d7~mv2.jpg)](/produkt/julgran-120-cm-i-lykta-med-100-led "Julgran 120 cm i lykta")
+[![Snötäckt julgran 120 cm som står i en lysande lykta i antikmässingston](https://static.wixstatic.com/media/b379ce_a9fcbbd9843748069eed7cc033385742~mv2.jpg)](/produkt/julgran-120-cm-i-lykta-med-led "Julgran 120 cm i lykta")
 
 ### Den som gör foten till en poäng: julgran i lykta
 
-Vår [julgran på 120 cm i lykta](/produkt/julgran-120-cm-i-lykta-med-100-led) står i en fyrkantig lykta i antikmässingston med ett välvt glasfönster som lyser inifrån. Granen har 242 snöbeklädda spetsar och 100 varmvita lysdioder i åtta ljuslägen, från fast sken till blink och toning. Den sätts ihop i två delar på 10–15 minuter och är gjord för inomhusbruk. Ställ den på en byrå eller ett hallbord och vänd fönstret ut mot rummet.
+Vår [julgran på 120 cm i lykta](/produkt/julgran-120-cm-i-lykta-med-led) står i en fyrkantig lykta i antikmässingston med ett välvt glasfönster som lyser inifrån. Granen har 242 snöbeklädda spetsar och 100 varmvita lysdioder i åtta ljuslägen, från fast sken till blink och toning. Den sätts ihop i två delar på 10–15 minuter och är gjord för inomhusbruk. Ställ den på en byrå eller ett hallbord och vänd fönstret ut mot rummet.
 
 ### Små granar med LED och timer
 
@@ -90,12 +92,12 @@ Vår [julgran på 120 cm i lykta](/produkt/julgran-120-cm-i-lykta-med-100-led) s
 
 - [Julgran 90 cm i vit kruka](/produkt/julgran-90-cm-i-vit-kruka) – grön med vit rimfrost på spetsar som böjer sig nedåt som under snötyngd. Krukan gör att du slipper både granmatta och synligt stativ. Fungerar både på golvet bredvid en fåtölj och på ett stadigt bord.
 - [Julgran 100 cm med snöade spetsar och kottar](/produkt/julgran-100-cm-sno-kottar) i guldfärgad kruka, med 12 kottar. Flamskyddad plast och bara för inomhusbruk.
-- [Konstgjord julgran 120 cm med snö](/produkt/konstgjord-julgran-120-cm-med-sno) – grenarna sitter på gångjärn och fäller ut sig själva, och granen är stor nog för vanliga julgranskulor. Foten ingår.
+- [Konstgjord julgran 120 cm med snö](/produkt/konstgjord-julgran-150-cm-med-sno?variant=7365194c-d3e1-4da6-b5d3-e200fe9f7807) – grenarna sitter på gångjärn och fäller ut sig själva, och granen är stor nog för vanliga julgranskulor. Foten ingår.
 - [Julgransset med tre snötäckta granar](/produkt/julgransset-3-storlekar-snotackta-90-150cm) på 90, 120 och 150 cm – ställ dem i en grupp eller sprid ut dem i olika rum.
 
 ### Den som lyser i alla färger: fiberoptisk gran
 
-[![Fiberoptisk julgran 120 cm med lysande stjärna och ljus i flera färger](https://static.wixstatic.com/media/b379ce_e5fe8bd6ac8243c3903e2acaa35e16ed~mv2.jpg)](/produkt/fiberoptisk-julgran-120-cm-stjarna "Fiberoptisk julgran 120 cm")
+[![Fiberoptisk julgran 120 cm med lysande stjärna och ljus i flera färger](https://static.wixstatic.com/media/b379ce_afe9a568d0f0472d9a8855ad5b141f7a~mv2.jpg)](/produkt/fiberoptisk-julgran-120-cm-stjarna "Fiberoptisk julgran 120 cm")
 
 I den [fiberoptiska julgranen på 120 cm](/produkt/fiberoptisk-julgran-120-cm-stjarna) sitter ljuset i själva grenspetsarna av glasfiber, så själva LED-belysningen syns nästan inte – granen lyser i stället i flera färger. Stjärnan i toppen lyser också. Den är Ø60 cm, står på en fot av metall och ansluts med medföljande nätadapter – den är klar så fort grenarna vikts ut.
 
@@ -103,7 +105,7 @@ I den [fiberoptiska julgranen på 120 cm](/produkt/fiberoptisk-julgran-120-cm-st
 
 ## Lysande figurer – för hylla, fönster och hörn
 
-[![Handmålad snögubbe 43 cm som håller ett rådjur och en lysande lykta](https://static.wixstatic.com/media/b379ce_a5d276d131b84528bdacb82057aa9bc4~mv2.jpg)](/produkt/snogubbe-43-cm-lykta "Snögubbe 43 cm med lykta")
+[![Handmålad snögubbe 43 cm som håller ett rådjur och en lysande lykta](https://static.wixstatic.com/media/b379ce_37d6276a0b90455595e1ed9a3c7e948f~mv2.jpg)](/produkt/snogubbe-43-cm-lykta "Snögubbe 43 cm med lykta")
 
 Vår [snögubbe på 43 cm med lysande lykta](/produkt/snogubbe-43-cm-lykta) är handmålad i gjuten magnesiumoxid och håller ett litet rådjur i ena armen och en lykta i den andra. Ljuset sitter i lyktan – ett varmvitt sken att synas i mörkret, inte en lampa att läsa vid. Dygnstimern tänder den åtta timmar varje kväll. Den väger 4 kg och tar 2 AAA-batterier.
 
@@ -113,7 +115,7 @@ Vår [snögubbe på 43 cm med lysande lykta](/produkt/snogubbe-43-cm-lykta) är 
 
 ## Kring granen – tåg och krage
 
-[![Julgranståg med ånglok, vagnar och tomtens släde på ett spår som hängs i granen](https://static.wixstatic.com/media/b379ce_1a50889445d24d39883aeab1c05a1a67~mv2.png)](/produkt/julgranstag-med-ljus-och-musik "Julgranståg med ljus och musik")
+[![Julgranståg med ånglok, vagnar och tomtens släde på ett spår som hängs i granen](https://static.wixstatic.com/media/b379ce_4665f5f77cb84f659bf6a7323a9ff887~mv2.jpg)](/produkt/julgranstag-med-ljus-och-musik "Julgranståg med ljus och musik")
 
 Vårt [julgranståg med ljus och musik](/produkt/julgranstag-med-ljus-och-musik) kör inte bara på golvet. Rälsen läggs till en ring på 89 cm och hängs med stöttor mitt inne i granen, så tåget kör runt i ögonhöjd och lämnar golvet fritt för klapparna. Loket har strålkastare, spelar julmusik och tutar, och i setet ingår personvagn, godsvagn och tomtens släde. Vill du hellre ha det traditionellt lägger du spåret runt granfoten. Tåget rekommenderas från 3 år och tar AA-batterier.
 
@@ -121,7 +123,7 @@ Vill du dölja granfoten är [julgranskragen i trä](/produkt/julgranskrage-tra-
 
 ## Julpynt inomhus rum för rum
 
-1. **Hallen – första intrycket.** En [snögubbe med välkomstskylt](/produkt/snogubbe-46-cm-valkomstskylt) på hyllan och [granen i lykta](/produkt/julgran-120-cm-i-lykta-med-100-led) på hallbordet. Timern gör att det lyser när du kommer hem.
+1. **Hallen – första intrycket.** En [snögubbe med välkomstskylt](/produkt/snogubbe-46-cm-valkomstskylt) på hyllan och [granen i lykta](/produkt/julgran-120-cm-i-lykta-med-led) på hallbordet. Timern gör att det lyser när du kommer hem.
 2. **Trappan – det som binder ihop våningarna.** Vira [girlangen med timer](/produkt/julgirlang-180-cm-50-led-timer) runt trappräcket. Den är batteridriven, så ingen sladd löper längs stegen.
 3. **Vardagsrummet – fönstret och spiselkransen.** Ställ en [julby](/produkt/julby-tra-ljusbage-20-led) i fönstret och lägg en [girlang med kottar och bär](/produkt/julgirlang-1-8-m-led-kottar-bar) längs spiselkransen. En [LED-björk](/produkt/led-bjork-120-cm-72-lampor) fyller ett tomt hörn.
 4. **Köket och matbordet – nära men inte i vägen.** Lägg den [gröna girlangen utan lampor](/produkt/konstgjord-julgirlang) längs mitten av bordet och låt den lysande julbyn stå på en hylla ovanför.

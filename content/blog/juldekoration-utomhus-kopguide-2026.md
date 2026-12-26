@@ -5,8 +5,10 @@ slug: juldekoration-utomhus-kopguide-2026
 meta_description: "Juldekoration utomhus 2026: uppblåsbara tomtar och snögubbar, lysande figurer, LED-björkar och lyktstolpar – och vad du ska kolla innan du köper."
 category: Köpguider
 publish_date: 2026-09-25
-cover: /blog-juldekoration-utomhus.jpg
-alt: "Juldekoration utomhus 2026: uppblåsbar tomte i släde med två renar och gran, uppblåsbar snögubbefamilj, uppblåsbar pepparkaksgubbe med polkagriskäpp och julyktstolpe med grangirlang"
+cover: https://static.wixstatic.com/media/b379ce_e82b223ef4fc44a2a6f31c4da4176807~mv2.jpg/v1/crop/x_0,y_522,w_2000,h_1050/fill/w_1200,h_630,al_c,q_85/file.jpg
+alt: "Uppblåsbar portbåge med lysande tomte och snögubbe framför en juldekorerad ytterdörr"
+cover_vara: /produkt/uppblasbar-portbage-245-cm-tomte-snogubbe
+cover_varunamn: "Uppblåsbar portbåge med tomte och snögubbe"
 ---
 
 # Juldekoration utomhus 2026 – köpguide till uppblåsbara tomtar, ljusfigurer och LED-björkar
@@ -58,7 +60,7 @@ Uppblåsbara figurer är stora och syns på långt håll. De är uppe på några
 
 ### Tomte i släde med renar
 
-[![Uppblåsbar tomte i släde dragen av tre renar med gröna täcken, 319 cm lång](https://static.wixstatic.com/media/b379ce_b64b12d3141e407dacd4e412c4d7953c~mv2.jpg)](/produkt/uppblasbar-tomte-slade-tre-renar "Uppblåsbar tomte i släde med tre renar")
+[![Uppblåsbar tomte i släde dragen av tre renar med gröna täcken, 319 cm lång](https://static.wixstatic.com/media/b379ce_74fe00b7eacd4a82bbc885bed41d6a3d~mv2.jpg)](/produkt/uppblasbar-tomte-slade-tre-renar "Uppblåsbar tomte i släde med tre renar")
 
 Vill du ha hela ekipaget på gräsmattan är vår [uppblåsbara tomte i släde med tre renar](/produkt/uppblasbar-tomte-slade-tre-renar) svaret. Renarna bär halsdukar och gröna täcken med snöflingor, och ekipaget är 319 cm långt, 132 cm högt och bara 59 cm djupt – perfekt längs en häck eller kanten av uppfarten. Åtta markspett, åtta linor och två sandsäckar följer med. Fler slädar att välja mellan:
 
@@ -69,7 +71,7 @@ Vill du ha hela ekipaget på gräsmattan är vår [uppblåsbara tomte i släde m
 
 ### Tomten som rör sig
 
-[![Uppblåsbar juldekoration där en tomte åker upp och ner ur ett grönt julklappspaket under en gran](https://static.wixstatic.com/media/b379ce_3eb3f306c52d4b5a9fb1dd49e458e6a1~mv2.jpg)](/produkt/uppblasbar-juldekoration-med-rorlig-tomte "Uppblåsbar juldekoration med rörlig tomte")
+[![Uppblåsbar juldekoration där en tomte åker upp och ner ur ett grönt julklappspaket under en gran](https://static.wixstatic.com/media/b379ce_a7e51c872aa24152b74ba9625daf6d95~mv2.jpg)](/produkt/uppblasbar-juldekoration-med-rorlig-tomte "Uppblåsbar juldekoration med rörlig tomte")
 
 Vår [uppblåsbara juldekoration med rörlig tomte](/produkt/uppblasbar-juldekoration-med-rorlig-tomte) står inte still: ur ett grönt julklappspaket med röd rosett åker tomten upp och ner under en pyntad gran, så höjden växlar mellan 160 och 213 cm. Två fläktar i sockeln håller den uppe, och fem ljusslingor lyser inifrån. Med 67 cm bredd och 80 cm djup får den plats på en trappavsats eller bredvid ytterdörren – och det är den figuren barnen stannar till för.
 
@@ -85,7 +87,7 @@ Vår [uppblåsbara juldekoration med rörlig tomte](/produkt/uppblasbar-juldekor
 
 ## Uppblåsbar snögubbe – för hela vintern
 
-[![Uppblåsbar snögubbefamilj 180 cm med två vuxna snögubbar och ett snögubbebarn](https://static.wixstatic.com/media/b379ce_5de43917ac7b46dba44592f868b2f790~mv2.jpg)](/produkt/uppblasbar-snogubbefamilj-180-cm "Uppblåsbar snögubbefamilj 180 cm")
+[![Uppblåsbar snögubbefamilj 180 cm med två vuxna snögubbar och ett snögubbebarn](https://static.wixstatic.com/media/b379ce_a3d24005781c4614b97ce50c43a7ff78~mv2.jpg)](/produkt/uppblasbar-snogubbefamilj-180-cm "Uppblåsbar snögubbefamilj 180 cm")
 
 En snögubbe säger vinter snarare än jul, och det gör att den kan stå kvar en bit in i januari. Vår [uppblåsbara snögubbefamilj på 180 cm](/produkt/uppblasbar-snogubbefamilj-180-cm) är två vuxna snögubbar och ett barn mellan dem, 165 cm bred och IP44-klassad – en dekoration för gräsmattan framför huset eller ytan vid garageporten. Fler snögubbar:
 
@@ -97,7 +99,7 @@ En snögubbe säger vinter snarare än jul, och det gör att den kan stå kvar e
 
 ## Pepparkaksgubbar – julens gladaste figurer
 
-[![Uppblåsbar pepparkaksgubbe 245 cm med polkagriskäpp, tomteluva och tre paket](https://static.wixstatic.com/media/b379ce_1a7260d1aa034ca4b67a62391c78254e~mv2.jpg)](/produkt/uppblasbar-pepparkaksgubbe-245-cm-med-polkagriskapp "Uppblåsbar pepparkaksgubbe 245 cm")
+[![Uppblåsbar pepparkaksgubbe 245 cm med polkagriskäpp, tomteluva och tre paket](https://static.wixstatic.com/media/b379ce_d7159b475be541bda49111fae27d4600~mv2.jpg)](/produkt/uppblasbar-pepparkaksgubbe-245-cm-med-polkagriskapp "Uppblåsbar pepparkaksgubbe 245 cm")
 
 Vår [uppblåsbara pepparkaksgubbe på 245 cm](/produkt/uppblasbar-pepparkaksgubbe-245-cm-med-polkagriskapp) lutar sig mot en polkagriskäpp, håller upp ett grönt paket och har två till vid fötterna. Sex vita LED lyser inifrån, och tre sandsäckar följer med för uppfart och altan. Räkna med 170 cm i bredd. Fler pepparkaksgubbar:
 
@@ -115,7 +117,7 @@ Vår [uppblåsbara pepparkaksgubbe på 245 cm](/produkt/uppblasbar-pepparkaksgub
 
 Ljusfigurer har en stomme och behöver ingen fläkt. De står kvar även när strömmen är av och passar där en uppblåsbar figur blir för stor: i rabatten, på trappan eller under taket på altanen.
 
-[![Lysande snögubbefamilj i tre storlekar med svarta hattar och röda halsdukar, 128 varmvita LED](https://static.wixstatic.com/media/b379ce_cf9a83b4db92406d8a54d37b5369edac~mv2.jpg)](/produkt/lysande-snogubbefamilj-tre-delar-128-led "Lysande snögubbefamilj i tre delar")
+[![Lysande snögubbefamilj i tre storlekar med svarta hattar och röda halsdukar, 128 varmvita LED](https://static.wixstatic.com/media/b379ce_a3e8cee0826d4d3ab032f5116fa82303~mv2.jpg)](/produkt/lysande-snogubbefamilj-tre-delar-128-led "Lysande snögubbefamilj i tre delar")
 
 Vår [lysande snögubbefamilj i tre delar](/produkt/lysande-snogubbefamilj-tre-delar-128-led) är 91,5, 83 och 51 cm hög, med 128 varmvita LED inuti vitt nät på en rostskyddad stålram. Alla tre drivs från samma adapter med 5 meter kabel, de kommer färdigmonterade och trycks ner i gräs eller rabatt med jordspett. På rad tar de ungefär en och en halv meter.
 
@@ -125,12 +127,12 @@ Den [lysande jultomten på 93 cm](/produkt/lysande-jultomte-93-cm-97-led) står 
 
 - [LED-björk 150 cm med 120 varmvita lampor](/produkt/led-bjork-150-cm-120-varmvita-lampor) – tre ljusstyrkor och markankare, för inomhus eller en balkong under tak.
 - [LED-björk 150 cm med 96 kallvita dioder](/produkt/led-bjork-150-cm-96-dioder) – brun stam, bara grenar och fast sken. IP44, med en platt fot och fyra markspett för jord eller gräs.
-- [LED-björk 180 cm med 96 LED](/produkt/led-bjork-180-cm-96-led) – vit stam, 12 böjbara grenar som tål mer pynt. Inomhus och ute under tak.
+- [LED-björk 180 cm med 96 LED](/produkt/led-bjork-120-cm-72-lampor?variant=81ea02f1-73dd-4297-8c86-c480d1d3facb) – vit stam, 12 böjbara grenar som tål mer pynt. Inomhus och ute under tak.
 - [LED-björk 120 cm med 72 lampor](/produkt/led-bjork-120-cm-72-lampor) – åtta grenar och en fot på 17 × 17 cm. Väger 1,3 kg och flyttas lätt mellan altan och vardagsrum.
 
 ## Lyktstolpar och små granar vid entrén
 
-[![Julyktstolpe 150 cm med lykthuvud, grangirlang, röd rosett och 50 varmvita LED](https://static.wixstatic.com/media/b379ce_88938a3d9921476489ae9e9ba5669ed1~mv2.jpg)](/produkt/julyktstolpe-150-cm-med-girlang-och-50-led "Julyktstolpe 150 cm med grangirlang")
+[![Julyktstolpe 150 cm med lykthuvud, grangirlang, röd rosett och 50 varmvita LED](https://static.wixstatic.com/media/b379ce_8c2841b7bd7747b88fe568e3de188a3b~mv2.jpg)](/produkt/julyktstolpe-150-cm-med-girlang-och-50-led "Julyktstolpe 150 cm med grangirlang")
 
 Entrén är det gästerna ser på nära håll, och där gör en lykta mer än en jättefigur. Vår [julyktstolpe på 150 cm](/produkt/julyktstolpe-150-cm-med-girlang-och-50-led) har lykthuvud, grangirlang med röd rosett och grandekor kring foten, med 50 varmvita lampor i grönskan. Kottar och bärklasar levereras lösa så att du fördelar dem själv. Den är IP44-klassad och flamskyddad, men sladden är 1,5 m – placera den nära uttaget.
 

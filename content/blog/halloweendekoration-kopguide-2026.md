@@ -5,8 +5,10 @@ slug: halloweendekoration-kopguide-2026
 meta_description: "Köpguide till halloweendekoration 2026: uppblåsbara figurer, animerade häxor och zombier, hängande spöken – och vad du ska kolla innan du köper."
 category: Köpguider
 publish_date: 2026-09-24
-cover: /blog-halloween.jpg
-alt: "Halloweendekoration 2026: uppblåsbar halloweenport med pumpor, uppblåsbar pumpa med svart katt, animerad häxa och tre lysande spöken"
+cover: https://static.wixstatic.com/media/b379ce_0247df67fbc248809c84755f7ed65c97~mv2.jpg/v1/crop/x_0,y_522,w_2000,h_1050/fill/w_1200,h_630,al_c,q_85/file.jpg
+alt: "Uppblåsbar port med pumpor och texten Halloween, tänd framför en kyrkogård i dimma"
+cover_vara: /produkt/uppblasbar-halloweenport-pumpor
+cover_varunamn: "Uppblåsbar halloweenport"
 ---
 
 # Halloweendekoration 2026 – köpguide till uppblåsbart, animerat och hängande pynt
@@ -53,13 +55,13 @@ Uppblåsbara figurer är stora och syns på långt håll – det är dem man lä
 
 ### Entréporten: halloweenport med pumpor
 
-[![Uppblåsbar halloweenport 3,25 m bred med pumpor, fladdermöss och lysdioder](https://static.wixstatic.com/media/b379ce_11e2b8b70ba44f0e91dfe49f30b6c966~mv2.jpg)](/produkt/uppblasbar-halloweenport-pumpor "Uppblåsbar halloweenport med pumpor")
+[![Uppblåsbar halloweenport 3,25 m bred med pumpor, fladdermöss och lysdioder](https://static.wixstatic.com/media/b379ce_4feab5af7c4a4e1ea2ddf397e67001c6~mv2.jpg)](/produkt/uppblasbar-halloweenport-pumpor "Uppblåsbar halloweenport med pumpor")
 
 Vill du göra entrén till en upplevelse finns inget som slår en port att gå igenom. Vår [uppblåsbara halloweenport med pumpor](/produkt/uppblasbar-halloweenport-pumpor) är 3,25 meter bred och drygt 3,2 meter hög, med pumpor och fladdermöss och tio lysdioder. Placera den över gången till dörren så blir varje besök en entré. Föredrar du spöken finns även en [uppblåsbar halloweenport med fyra spöken](/produkt/uppblasbar-halloweenport-fyra-spoken), 3 × 3 meter.
 
 ### Guidens största: jätteskelett 310 cm
 
-[![Uppblåsbart halloweenskelett 310 cm med blodröd tunga och lysande ögon](https://static.wixstatic.com/media/b379ce_0b77aa3dc23548ed86a19c4d3e94951d~mv2.jpg)](/produkt/uppblasbart-jatteskelett-310-cm "Uppblåsbart jätteskelett 310 cm")
+[![Uppblåsbart halloweenskelett 310 cm med blodröd tunga och lysande ögon](https://static.wixstatic.com/media/b379ce_f98b1ee71f1b4a4cab388dbf8e6edf92~mv2.jpg)](/produkt/uppblasbart-jatteskelett-310-cm "Uppblåsbart jätteskelett 310 cm")
 
 Vårt [uppblåsbara jätteskelett på 310 cm](/produkt/uppblasbart-jatteskelett-310-cm) med blodröd tunga och lysande ögon är guidens högsta figur. Det blåses upp på ungefär en minut och levereras med förvaringsväska. Välj en plats med fri höjd över tre meter – inga grenar eller elledningar ovanför.
 
@@ -92,7 +94,7 @@ Vår [animerade halloweenhäxa på 183 cm](/produkt/halloweenhaxa-183-cm) vrider
 
 ### Jump scare: pumpaskelettet som skjuter upp
 
-[![Animerad halloweenfigur 173 cm där pumpahuvudet skjuter upp och avslöjar ett lysande skelett](https://static.wixstatic.com/media/b379ce_5a6e5a9ba1694224bbaaaef8261b56c4~mv2.jpg)](/produkt/pop-up-pumpaskelett-173-cm "Pop up-pumpaskelett 173 cm")
+[![Animerad halloweenfigur 173 cm där pumpahuvudet skjuter upp och avslöjar ett lysande skelett](https://static.wixstatic.com/media/b379ce_01cf3ace80f14aa0a2813a71e9871192~mv2.jpg)](/produkt/pop-up-pumpaskelett-173-cm "Pop up-pumpaskelett 173 cm")
 
 Vill du få gästerna att hoppa till är [pop up-pumpaskelettet på 173 cm](/produkt/pop-up-pumpaskelett-173-cm) rätt val: pumpahuvudet skjuter upp och avslöjar ett lysande skelett, till skratt och kråkläten. Ställ det precis vid dörren.
 
@@ -113,7 +115,7 @@ Vill du få gästerna att hoppa till är [pop up-pumpaskelettet på 173 cm](/pro
 
 Hängande figurer tar ingen golvyta och är perfekta under ett verandatak, i en portal eller i en gren vid grinden.
 
-[![Hängande halloweenmumie 142 cm med röda ögon och spindlar](https://static.wixstatic.com/media/b379ce_32fe911b0f5347fe815635bfd3a2bb23~mv2.jpg)](/produkt/halloween-mumie-142-cm-ljud "Hängande halloweenmumie 142 cm")
+[![Hängande halloweenmumie 142 cm med röda ögon och spindlar](https://static.wixstatic.com/media/b379ce_41508c88bde04dd49ea3de9c18acd1d2~mv2.jpg)](/produkt/halloween-mumie-142-cm-ljud "Hängande halloweenmumie 142 cm")
 
 Vår [hängande halloweenmumie på 142 cm](/produkt/halloween-mumie-142-cm-ljud) har röda ögon och ylar och skrattar när den hör ljud eller känner beröring. Häng den inomhus eller under tak. Fler att välja mellan:
 
@@ -140,7 +142,7 @@ Vår [krypande halloweenzombie på 159 cm](/produkt/krypande-zombie-halloween) k
 
 Ska du ha halloweenfest inne räcker det långt med några figurer på rätt ställen.
 
-[![Animerad halloweenhäxa 47 cm som rör om i en kittel](https://static.wixstatic.com/media/b379ce_6c674d72a0f44850b900e67217041cae~mv2.jpg)](/produkt/animerad-bordshaxa-47-cm "Animerad bordshäxa 47 cm")
+[![Animerad halloweenhäxa 47 cm som rör om i en kittel](https://static.wixstatic.com/media/b379ce_cf7bbd04d7a345069aec0f0ea8c4f35e~mv2.jpg)](/produkt/animerad-bordshaxa-47-cm "Animerad bordshäxa 47 cm")
 
 Vår [animerade bordshäxa på 47 cm](/produkt/animerad-bordshaxa-47-cm) rör om i en grönt lysande kittel, har röda ögon och skrattar. Hon är gjord för bord och hylla och blir en självklar mittpunkt vid godisskålen. Fler för inomhusbruk:
 

@@ -925,11 +925,6 @@ h1,h2,h3{text-wrap:balance}
 .prod.auction-card:focus-visible{outline-offset:2px}
 .prod.auction-card .pimg{border-radius:0;background:var(--surface-2);isolation:auto;transition:none}
 .prod.auction-card .pbody{padding:16px}
-/* Bloggens artikelkort delar brickan men är inget produktkort. Rubriken får
-   tre rader: då ryms varje rubrik hel på alla bredder (två rader kapade 18 av
-   44 på 1024 px, mätt 2026-11-18). Omslaget fyller plattan kant i kant, utan
-   ram. */
-.prod.blogg-kort .pname{-webkit-line-clamp:3}
 /* Pris OVANFÖR, "Köp"-knapp UNDER (vertikal stack). På smala kort fanns tidigare
    en horisontell space-between-layout, men priset (nowrap "Från X" + ev. överstruket
    gammalt pris) kunde då flöda ut ur sitt flex-utrymme och hamna OVANPÅ knappen.
@@ -4768,7 +4763,7 @@ body:has([data-kassa-sida]){background:var(--surface-1)}
   .fpay .paymarks{display:grid;grid-template-columns:repeat(3,60px);justify-content:start}
   .fpay .paymarks .pay{width:100%}
 }
-/* "Tillbaka till bloggen" under en köpguide: 21 px hög. */
+/* "Alla inlägg" under ett blogginlägg: 21 px hög. */
 .blogg-tillbaka{display:inline-block;padding:12px 0;margin:-12px 0}
 
 /* ── Reservhöjd för Safari före 15 (aspect-ratio saknas, 2026-11-20) ──

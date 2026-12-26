@@ -5,8 +5,10 @@ slug: fynda-smart-online
 meta_description: "Lär dig fynda smart online: jämför pris, kvalitet och frakt och betala tryggt med Klarna. Hitta prisvärda produkter för hela familjen hos Fyndplats."
 category: Köpguider
 publish_date: 2026-06-08
-cover: https://static.wixstatic.com/media/b379ce_f6ece097489f4686b03413195121a74a~mv2.png
-alt: "Person som handlar smart online hos Fyndplats – prisvärda produkter för hela familjen"
+cover: https://static.wixstatic.com/media/b379ce_4e0b13eccb7c40cab9d3dac11bfb40b5~mv2.jpg/v1/crop/x_0,y_124,w_2000,h_1050/fill/w_1200,h_630,al_c,q_85/file.jpg
+alt: "Kvinna i en kontorsstol som handlar i mobilen, med en kattunge i knät"
+cover_vara: /produkt/xxl-kontorsstol-svart-fallbara-armstod-180-kg
+cover_varunamn: "XXL-kontorsstol i svart konstläder"
 ---
 
 # Fynda smart online 2026: så handlar du prisvärt för hela familjen

@@ -1,0 +1,33 @@
+<!doctype html>
+<!--
+  Ett omslag av flera foton sida vid sida (välkomstinlägget, 2026-12-26).
+  Ritas med rita.cjs: "mall": "mosaik.html" och en lista "rutor" med
+  { bild, x, y, w, h, mitt }. "mitt" är CSS object-position, alltså vilken del
+  av fotot som syns när det klipps till rutan.
+-->
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1800px;height:945px;overflow:hidden;background:#FFF8F1}
+img{position:absolute;object-fit:cover;display:block}
+</style>
+</head>
+<body>
+<script>
+(() => {
+  const B = window.BILD;
+  if (!B) return;
+  for (const r of B.rutor) {
+    const i = document.createElement("img");
+    i.src = r.bild;
+    i.alt = "";
+    Object.assign(i.style, { left: r.x + "px", top: r.y + "px", width: r.w + "px", height: r.h + "px", objectPosition: r.mitt || "50% 50%" });
+    document.body.append(i);
+  }
+  window.KLAR = Promise.all([...document.images].map((i) => i.decode().catch(() => null)));
+})();
+</script>
+</body>
+</html>

@@ -5,8 +5,10 @@ slug: mobilforbudet-ar-den-latta-delen
 meta_description: "Mobilförbudet i skolan är rätt – men det är den lätta delen. En text om de sex timmarna efter skolklockan, tråkighetens värde och vad som fyller tomrummet."
 category: Krönika
 publish_date: 2026-07-19
-cover: https://static.wixstatic.com/media/b379ce_67dfa4f235a8497a8f50ec74705c84b6~mv2.jpeg
-alt: "Barnstaffli i trä – kreativ, skärmfri lek för barn"
+cover: https://static.wixstatic.com/media/b379ce_db6837f20cb941c7b511400251a32363~mv2.jpg/v1/crop/x_0,y_152,w_1600,h_840/fill/w_1200,h_630,al_c,q_85/file.jpg
+alt: "Tre barn klättrar och gungar på en klätterställning i trä inne i ett ljust rum"
+cover_vara: /produkt/klatterstallning-tra-inomhus-rutschkana-gungor-klattervagg
+cover_varunamn: "Klätterställning i trä med rutschkana och gungor"
 ---
 
 # Mobilförbudet är den lätta delen
@@ -39,18 +41,18 @@ Att förbjuda är lätt. Att fylla tomrummet är det svåra – och det är vår
 
 ## Skärmfria favoriter för eftermiddagarna
 
-Om ni vill fylla timmarna med något annat än flödet – några av våra favoriter som funkar helt utan skärm, alla i lager just nu:
+Om ni vill fylla timmarna med något annat än flödet är det här sex favoriter som funkar helt utan skärm:
 
-- **Kreativt:** [Barnstaffli i trä 3-i-1](/produkt/barnstaffli-tra-3-i-1) – 629 kr
-- **Rörelse inomhus:** [Klättertriangel i naturträ (Montessori)](/produkt/klattertriangel-barn-naturtra) – 1 549 kr
-- **Fantasilek:** [Tågbana i trä, 70 delar](/produkt/tagbana-i-tra-70-delar) – 629 kr
-- **Bygga:** [Kulbana byggsats](/produkt/kulbana-byggsats-110-delar) – 559 kr
-- **De minsta:** [Aktivitetstavla – Montessori busy board](/produkt/aktivitetstavla-barn-montessori) – 999 kr
-- **Utelek:** [Mudkök i trä för utomhus](/produkt/mudkok-barn-tra-utomhus-lekkok) – 1 149 kr
+- **Kreativt:** [Barnstaffli i trä 3-i-1](/produkt/barnstaffli-tra-3-i-1)
+- **Rörelse inomhus:** [Klättertriangel i naturträ (Montessori)](/produkt/klattertriangel-barn-naturtra)
+- **Fantasilek:** [Tågbana i trä, 70 delar](/produkt/tagbana-i-tra-70-delar)
+- **Bygga:** [Kulbana byggsats](/produkt/kulbana-byggsats-110-delar)
+- **De minsta:** [Aktivitetstavla för väggen, formad som en lastbil](/produkt/aktivitetstavla-lastbil-vaggmonterad)
+- **Utelek:** [Mudkök i trä för utomhus](/produkt/mudkok-barn-tra-utomhus-lekkok)
 
 ## Utforska mer hos Fyndplats
 
-Fyll eftermiddagarna med [Leksaker & Spel](/kategori/leksaker-spel) och [Barn & Familj](/kategori/barn-familj) — och läs vår guide till [leksaker barn faktiskt leker med](/blogg/leksaker-till-barn-guide).
+Fyll eftermiddagarna med [Leksaker & Spel](/kategori/leksaker-spel) och [Barn & Familj](/kategori/barn-familj) – och läs vår guide till [leksaker barn faktiskt leker med](/blogg/leksaker-till-barn-guide).
 
 ## Få fler texter och nyheter
 

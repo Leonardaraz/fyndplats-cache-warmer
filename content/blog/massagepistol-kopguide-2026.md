@@ -5,8 +5,8 @@ slug: massagepistol-kopguide-2026
 meta_description: "Köpguide till massagepistol: fyra specifikationer som faktiskt påverkar resultatet, vad du kan strunta i och hur du använder den säkert."
 category: Köpguider
 publish_date: 2026-05-26
-cover: https://static.wixstatic.com/media/b379ce_94a303a489b04dd085d35d23318cbe26~mv2.jpeg
-alt: "Hand som håller en svart massagepistol med rund kula, bredvid extra massagehuvuden"
+cover: https://static.wixstatic.com/media/b379ce_7d3d1cdb250c4d06aa5827f2a9c3a048~mv2.jpg/v1/crop/x_0,y_522,w_2000,h_1050/fill/w_1200,h_630,al_c,q_85/file.jpg
+alt: "Kvinna som stretchar på en blå träningsmatta i ett soligt vardagsrum"
 ---
 
 # Massagepistol – köpguide: så väljer du rätt modell

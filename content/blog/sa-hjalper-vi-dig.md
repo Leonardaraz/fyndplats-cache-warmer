@@ -11,7 +11,7 @@ alt: "Kvinna som ler och pratar i telefon vid skrivbordet hemma"
 
 # Fråga oss – vi hjälper till med allt
 
-Hos oss finns alltid en människa att fråga. Ring eller mejla om vad som helst — vi löser det tillsammans, och du behöver inte lista ut något själv.
+Hos oss finns alltid en människa att fråga. Ring eller mejla om vad som helst – vi löser det tillsammans, och du behöver inte lista ut något själv.
 
 Här är vad du kan be oss om.
 
@@ -19,9 +19,9 @@ Här är vad du kan be oss om.
 
 Det här gör vi oftast, och det är det vi tycker mest om.
 
-Beskriv vad du är ute efter — färg, mått, vad det ska användas till, hur det ska stå eller hängas. Sedan gör vi allt vi kan för att hitta den.
+Beskriv vad du är ute efter – färg, mått, vad det ska användas till, hur det ska stå eller hängas. Sedan gör vi allt vi kan för att hitta den.
 
-Vi har lagt timmar på att få fram exakt rätt produkt åt kunder. Bredd, längd, djup, höjd — vad det än gäller. Och vi gör det gärna igen.
+Vi har lagt timmar på att få fram exakt rätt produkt åt kunder. Bredd, längd, djup, höjd – vad det än gäller. Och vi gör det gärna igen.
 
 **Du behöver inte veta vad produkten heter.** Beskriv den med dina egna ord, så förstår vi.
 
@@ -45,9 +45,9 @@ Du kan också följa ditt paket själv på [Spåra paket](/sparning).
 
 ## Ångrat dig? Det ska vara enkelt
 
-Du har 30 dagars öppet köp på allt vi säljer — dubbelt så länge som lagens 14 dagars ångerrätt — och vi gör inget krångel av det.
+Du har 30 dagars öppet köp på allt vi säljer – dubbelt så länge som lagens 14 dagars ångerrätt – och vi gör inget krångel av det.
 
-Anmäl returen på [Ångra köp](/angra-kop), så återkommer vi med instruktioner. Är något skadat vid leverans — mejla oss med ordernummer och en bild, så löser vi det med en ny produkt eller återbetalning.
+Anmäl returen på [Ångra köp](/angra-kop), så återkommer vi med instruktioner. Är något skadat vid leverans – mejla oss med ordernummer och en bild, så löser vi det med en ny produkt eller återbetalning.
 
 Villkoren i sin helhet finns på [Returer & ångerrätt](/returer).
 
@@ -59,22 +59,22 @@ Men vi är människor. Ser du ett mått som inte kan stämma, en bild som visar 
 
 ## Du får ta den tid du behöver
 
-Fundera klart. Sov på saken. Fråga oss så många gånger du vill — det kostar dig ingenting, och vi blir aldrig trötta på frågor.
+Fundera klart. Sov på saken. Fråga oss så många gånger du vill – det kostar dig ingenting, och vi blir aldrig trötta på frågor.
 
-Du hittar ingen nedräkning på våra produktsidor, inga påhittade "3 kvar i lager" och ingen rabatt som går ut om fjorton minuter. Den enda klockan på sajten står i [Fyndauktionen](/fyndauktion), och den är på riktigt — en auktion stänger när den stänger.
+Du hittar ingen nedräkning på våra produktsidor, inga påhittade "3 kvar i lager" och ingen rabatt som går ut om fjorton minuter. Den enda klockan på sajten står i [Fyndauktionen](/fyndauktion), och den är på riktigt – en auktion stänger när den stänger.
 
 Vi vill hellre att du köper rätt än att du köper nu.
 
 ## Så når du oss
 
-> **Telefon** — [073-663 09 90](tel:+46736630990), vardagar 09–17
-> **Mejl** — [info@fyndplats.com](mailto:info@fyndplats.com)
-> **Formulär** — [Kontakta oss](/kontaktaoss)
+> **Telefon** – [073-663 09 90](tel:+46736630990), vardagar 09–17
+> **Mejl** – [info@fyndplats.com](mailto:info@fyndplats.com)
+> **Formulär** – [Kontakta oss](/kontaktaoss)
 
 Vi svarar oftast på mejl inom några timmar, inte sällan på kvällen efter stängning.
 
 Fler svar finns på [Vanliga frågor](/vanliga-fragor) och [Kundtjänst](/kundtjanst).
 
-Men är du osäker på något — hör bara av dig. Det är därför vi finns.
+Men är du osäker på något – hör bara av dig. Det är därför vi finns.
 
 *Omslagsfoto: [Shixart1985](https://commons.wikimedia.org/wiki/File:Elderly_woman_sitting_at_her_office_table_and_laughing_while_talking_on_the_phone.jpg), Wikimedia Commons, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Beskuren.*
