@@ -1,0 +1,15 @@
+ce46cbe2 76 30 tum, variantvärdet 25x76x213 cm
+ce46cbe2 91 variantvärdet 25x91x213 cm
+ce46cbe2 112 variantvärdet 25x112x213 cm
+ce46cbe2 122 48 tum omräknat
+ce46cbe2 210 2100 mm handtagslängd
+ce46cbe2 25 254 mm djup
+ce46cbe2 201 stålsorten i källan
+457b0e01 12 variant: 8 till 12 personer
+457b0e01 3 variant
+457b0e01 4,8 variant
+457b0e01 3,6 variant
+457b0e01 2,2 variant
+457b0e01 5 variant
+457b0e01 8 variant
+83ca21fc 120 magasinets kapacitet
