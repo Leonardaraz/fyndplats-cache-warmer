@@ -1,0 +1,7 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+c9776f12 40 4040 i källan
+34b6013e 120 1200 mm i specen
+34b6013e 60 600 mm i specen
+d33ce4e4 2 källan säger ett par
+e4d0214e 4 4,0 kg i specen
