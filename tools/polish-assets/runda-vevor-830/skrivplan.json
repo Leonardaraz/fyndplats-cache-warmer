@@ -2,45 +2,6 @@
  "runda": "runda-vevor-830",
  "produkter": [
   {
-   "kort": "02a4551b",
-   "pid": "02a4551b-39c0-481d-ac02-fe97141ba6ea",
-   "namn": "Dräneringsplattor 31 x 31 cm i PP, klickgolv, 55-pack, grå",
-   "slug": "draneringsplattor-31-cm-55-pack",
-   "html": "<p>Bygg ett torrare golv med fäste på uteplatsen, vid poolen eller i garaget.</p>\n\n<h2>Vattnet rinner undan</h2>\n<p>Rutnätet och den förtjockade bottnen leder bort vatten snabbt, så att ytan torkar fort.</p>\n\n<h2>Grepp under fötterna</h2>\n<p>Den rutmönstrade ytan ger fäste även när den är blöt.</p>\n\n<h2>Klicka ihop</h2>\n<p>Plattorna snäpps fast i varandra och har platta hörn som ligger i jämnhöjd.</p>\n\n<h2>Lätt att hålla rent</h2>\n<p>Spola av eller torka av, så är plattorna fräscha igen.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>55 plattor</p></li>\n<li><p>310 x 310 mm</p></li>\n<li><p>Slitstark PP</p></li>\n<li><p>Snäppfäste</p></li>\n<li><p>Självdränerande</p></li>\n<li><p>Halksäker yta</p></li>\n<li><p>Grå</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Plattans mått:</span> 310 x 310 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Antal:</span> 55 st</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> PP-plast</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> grå</p></li>\n<li><p><span style=\"font-weight: 700\">Montering:</span> klicksystem</p></li>\n<li><p><span style=\"font-weight: 700\">Placering:</span> inomhus och utomhus</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Spola av med vatten och borsta bort smuts som fastnat i rutorna.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur stor yta täcker paketet?</span></p>\n<p>55 plattor på 310 x 310 mm räcker till omkring 5 kvadratmeter.</p>\n<p><span style=\"font-weight: 700\">Hur monteras plattorna?</span></p>\n<p>Du klickar ihop dem för hand.</p>\n<p><span style=\"font-weight: 700\">Kan de ligga utomhus?</span></p>\n<p>Ja, de passar uteplats, balkong och pool.</p>\n<p><span style=\"font-weight: 700\">Går de att använda i badrum?</span></p>\n<p>Ja, i våta utrymmen som badrum och bastu.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Lägg plattorna på ett plant och fast underlag.</li>\n<li>Skär till kantplattorna försiktigt med kniv eller såg.</li>\n</ul>",
-   "seoTitel": "Dräneringsplattor 31 x 31 cm, 55-pack | Fyndplats",
-   "seoBesk": "55 klickplattor i PP som släpper igenom vatten och ger grepp i våta utrymmen. Passar uteplats, pool, garage och badrum. Plattmått 310 x 310 mm.",
-   "media": [
-    {
-     "id": "b379ce_b0588ced33514c9c9477684521138f2d~mv2.jpg",
-     "altText": "Två staplar med grå dräneringsplattor"
-    },
-    {
-     "id": "b379ce_f997174af49747a2a7b803a783c114ce~mv2.jpg",
-     "altText": "Grå plattor utlagda på en uteplats med bord och stolar"
-    },
-    {
-     "id": "b379ce_050e670c588042809e46442d7e36690d~mv2.jpg",
-     "altText": "En grå platta sedd snett uppifrån"
-    },
-    {
-     "id": "b379ce_064abdee8df8427ab94648dbf39f138d~mv2.jpg",
-     "altText": "Plattan rakt uppifrån med klickfästen"
-    },
-    {
-     "id": "b379ce_bb06f3a0174b45158449890b3e61d7d6~mv2.jpg",
-     "altText": "Plattan med diagonalt rutnät"
-    }
-   ],
-   "kat": [
-    "Bygg & Renovering",
-    "Golv & golvverktyg"
-   ],
-   "sku": "FP-draneringsplattor-55-gra",
-   "variantId": "b09c81ef-451e-4a4b-85d3-bce42baa0422",
-   "textHash": "5d47f48b52eb6123",
-   "textTecken": 1954
-  },
-  {
    "kort": "03482ceb",
    "pid": "03482ceb-201f-44c5-bd98-93b542e9bded",
    "namn": "Projektorduk på stativ 90 tum, 16:9, 200 x 113 cm",
