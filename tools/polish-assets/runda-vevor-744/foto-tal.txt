@@ -1,7 +1,5 @@
 # Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
 # Form: <kort> <tal> <vad som lästes av eller räknades>
-c4fdf4e1 220 källans spänning
-c4fdf4e1 240 källans spänning
 aafaf4c5 220 märkskylten på motorn
 aafaf4c5 240 märkskylten på motorn
 aafaf4c5 50 märkskylten och källans kapacitet

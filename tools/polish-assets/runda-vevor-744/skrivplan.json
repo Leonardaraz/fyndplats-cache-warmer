@@ -2,45 +2,6 @@
  "runda": "runda-vevor-744",
  "produkter": [
   {
-   "kort": "c4fdf4e1",
-   "pid": "c4fdf4e1-623f-49a1-8907-de9bd1aa6e7b",
-   "namn": "Sockervaddsmaskin 1000 W med kupa och rostfri skål, rosa",
-   "slug": "sockervaddsmaskin-1000w-rosa",
-   "html": "<p>En rosa sockervaddsmaskin med skål i rostfritt stål och genomskinlig kupa, för kalaset eller marknadsståndet.</p>\n\n<h2>Tre steg till sockervadd</h2>\n<p>Sätt i kontakten, häll i socker och förvärm några minuter. Sedan är det bara att snurra.</p>\n\n<h2>Kupan håller det rent</h2>\n<p>Den genomskinliga kupan av akryl samlar upp sockertrådarna, skyddar mot damm och insekter och håller fingrar borta från huvudet.</p>\n\n<h2>Jämn värme</h2>\n<p>En temperaturregulator håller värmen stabil och skonar motorn under långa pass.</p>\n\n<h2>Tål vardagen</h2>\n<p>Skål i rostfritt stål, huvud i livsmedelsklassad aluminium och pulverlackerat hölje som står emot rost.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Skål i rostfritt stål</p></li>\n<li><p>Värmeeffekt 1000 W</p></li>\n<li><p>Genomskinlig kupa</p></li>\n<li><p>Upp till 3500 varv i minuten</p></li>\n<li><p>Förvärmning på 2 till 3 minuter</p></li>\n<li><p>Sockerskopa följer med</p></li>\n<li><p>Vikt 4,5 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 220 till 240 V, 50 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 1000 W</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 380 x 380 x 338 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Kupans mått:</span> 395 x 395 x 330 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 4,5 kg och kupan 0,75 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Rostfritt stål, aluminium och akryl</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Dra ur kontakten, låt maskinen svalna och torka bort sockerrester från skål, huvud och kupa.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilket socker går att använda?</span></p>\n<p>Kristallsocker, hårt karamellsocker och mjölksocker.</p>\n<p><span style=\"font-weight: 700\">Hur länge kan den gå?</span></p>\n<p>Den klarar en timme i sträck.</p>\n<p><span style=\"font-weight: 700\">Hur lång tid tar det att komma igång?</span></p>\n<p>Förvärm i två till tre minuter.</p>\n<p><span style=\"font-weight: 700\">Vilken färg har den?</span></p>\n<p>Rosa.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Anslut till 220 till 240 V. Håll fingrarna borta från det snurrande huvudet och kör maskinen högst en timme i sträck.</li>\n</ul>",
-   "seoTitel": "Sockervaddsmaskin 1000 W med kupa, rosa | Fyndplats",
-   "seoBesk": "Rosa sockervaddsmaskin på 1000 W med rostfri skål, genomskinlig kupa och sockerskopa. Förvärmer på 2 till 3 minuter. För kalas och marknad.",
-   "media": [
-    {
-     "id": "b379ce_0268e471bc754e1dbbd031c0c30b3c14~mv2.jpg",
-     "altText": "Rosa sockervaddsmaskin med genomskinlig kupa framifrån"
-    },
-    {
-     "id": "b379ce_396b300f790442aaa8130b1639e4d173~mv2.jpg",
-     "altText": "Sockervadd i flera färger lyfts ur maskinen på ett tivoli"
-    },
-    {
-     "id": "b379ce_d800bdc7f6d342028b4cd4370e22ae04~mv2.jpg",
-     "altText": "Maskinen snett framifrån med verktyg bredvid"
-    },
-    {
-     "id": "b379ce_bce74f6a353e4634be478de8fcb253e0~mv2.jpg",
-     "altText": "Maskinen med kupan sedd snett från sidan"
-    },
-    {
-     "id": "b379ce_580075bd4a68472e8fcb9d637892b9c7~mv2.jpg",
-     "altText": "Skålen och snurrhuvudet sedda uppifrån"
-    }
-   ],
-   "kat": [
-    "Kök & Husgeråd",
-    "Glass-, is- & dessertmaskiner"
-   ],
-   "sku": "FP-sockervaddsmaskin-rosa",
-   "variantId": "2f0219b5-0541-4398-b766-87143d69b8d3",
-   "textHash": "9b466e2135308ab2",
-   "textTecken": 2226
-  },
-  {
    "kort": "aafaf4c5",
    "pid": "aafaf4c5-199b-4e6b-8882-18c1f6d8a052",
    "namn": "Elektrisk spannmålskvarn 3000 W för torr och våt malning",
