@@ -10544,7 +10544,9 @@ hög på telefonen och klippte texten mitt i ord.
   (`/v1/crop/…/fill/w_1200,h_630,…`), så att utsnittet är valt och inte råkar
   bli. En bild i `/public` går ut orörd, så den har två mindre versioner:
   kör `python3 tools/bloggbild/sma.py` när ett omslag där byts. Omslag av flera
-  foton ritas med `tools/bloggbild/mosaik.html`.
+  foton ritas med `tools/bloggbild/mosaik.html`. Medlemskapets och auktionens
+  omslag var 4:3 och kapades mitt i korten, så de är ritade på nytt i studion
+  (`tools/bloggbild/nyheter.json`). Testet mäter filen.
 - **Fält i frontmatter:** `cover_vara` och `cover_varunamn` ger raden "På
   bilden: …" under omslaget, och `butikskategori` väljer vart rutan sist leder
   ("alla" = butiken). Utan den räknas kategorin ut ur inläggets länkar

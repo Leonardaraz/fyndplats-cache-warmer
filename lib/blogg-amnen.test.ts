@@ -7,6 +7,14 @@ import { getLocalPosts } from "./local-blog.ts";
 
 const post = (slug: string, date = "2026-01-01") => ({ slug, date });
 
+/** Bredd och höjd ur en JPEG: ramhuvudet (SOF0–SOF2) efter de andra blocken. */
+function jpegMatt(d: Buffer): { b: number; h: number } {
+  for (let i = 2; i < d.length; i += 2 + d.readUInt16BE(i + 2)) {
+    if (d[i + 1] >= 0xc0 && d[i + 1] <= 0xc2) return { b: d.readUInt16BE(i + 7), h: d.readUInt16BE(i + 5) };
+  }
+  throw new Error("ingen JPEG");
+}
+
 describe("varje inlägg har ett ämne", () => {
   it("inget inlägg i content/blog saknas i AMNE_FOR, och ingen rad pekar på ett inlägg som inte finns", async () => {
     const sluggar = (await getLocalPosts()).map((p) => p.slug).sort();
@@ -117,6 +125,9 @@ describe("omslagen", () => {
       assert.ok(p.alt && p.alt !== p.title, `${p.slug}: bildtexten ska beskriva bilden, inte upprepa rubriken`);
       if (p.cover.startsWith("/")) {
         assert.ok(existsSync(rot + p.cover), p.cover);
+        // Originalet är den största i srcset. En bild i 4:3 kapade medlemskorten på mitten.
+        const m = jpegMatt(readFileSync(rot + p.cover));
+        assert.ok(Math.abs(m.b / m.h - 40 / 21) < 0.02, `${p.slug}: ${p.cover} är ${m.b} × ${m.h}, inte 40:21`);
         for (const b of LOKALA_BREDDER) {
           const fil = `${rot}/blogg-sma/${p.cover.slice(1).replace(/\.[a-z]+$/, "")}-${b}.webp`;
           assert.ok(existsSync(fil), `${p.slug}: kör tools/bloggbild/sma.py`);

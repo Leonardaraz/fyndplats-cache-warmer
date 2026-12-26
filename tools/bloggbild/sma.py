@@ -17,8 +17,6 @@ ROT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../..")
 UT = os.path.join(ROT, "public/blogg-sma")
 W, H = 40, 21
 BREDDER = (800, 1200)
-# Hur långt ner utsnittet börjar när bilden är högre än formen (0 = överst).
-HOJD = {"blog-sa-hjalper-vi-dig": 0.25}
 
 os.makedirs(UT, exist_ok=True)
 behall = set()
@@ -30,10 +28,7 @@ for md in sorted(glob.glob(os.path.join(ROT, "content/blog/*.md"))):
     namn = os.path.splitext(os.path.basename(kalla))[0]
     im = Image.open(kalla).convert("RGB")
     b, h = im.size
-    if b * H > h * W:
-        nb = round(h * W / H); x = (b - nb) // 2; im = im.crop((x, 0, x + nb, h))
-    else:
-        nh = round(b * H / W); y = round((h - nh) * HOJD.get(namn, 0.5)); im = im.crop((0, y, b, y + nh))
+    assert abs(b / h - W / H) < 0.02, f"{namn} är {b} × {h}. Beskär originalet till 40:21 först, så att alla tre storlekarna visar samma sak."
     for bredd in BREDDER:
         fil = f"{namn}-{bredd}.webp"
         im.resize((bredd, round(bredd * H / W)), Image.LANCZOS).save(os.path.join(UT, fil), "WEBP", quality=78, method=6)

@@ -5,7 +5,7 @@ slug: sa-hjalper-vi-dig
 meta_description: "Hittar du inte produkten? Krånglar frakten? Vill du hellre ringa än klicka? Hos Fyndplats behöver du inte lista ut något själv. Här är allt du kan be oss om hjälp med – och hur du når oss."
 category: Guider
 publish_date: 2026-09-09
-cover: /blog-sa-hjalper-vi-dig.jpg
+cover: /blog-kundtjanst.jpg
 alt: "Kvinna som ler och pratar i telefon vid skrivbordet hemma"
 ---
 
