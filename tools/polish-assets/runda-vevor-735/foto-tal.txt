@@ -1,0 +1,21 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+4b6ac3bc 50,7 mått och vikt för de andra storlekarna ur variantspecifikationen
+4b6ac3bc 50 mått och vikt för de andra storlekarna ur variantspecifikationen
+4b6ac3bc 54,5 mått och vikt för de andra storlekarna ur variantspecifikationen
+4b6ac3bc 85 mått och vikt för de andra storlekarna ur variantspecifikationen
+4b6ac3bc 67,5 mått och vikt för de andra storlekarna ur variantspecifikationen
+4b6ac3bc 82,5 mått och vikt för de andra storlekarna ur variantspecifikationen
+4b6ac3bc 115 mått och vikt för de andra storlekarna ur variantspecifikationen
+4b6ac3bc 61 mått och vikt för de andra storlekarna ur variantspecifikationen
+4b6ac3bc 91,2 mått och vikt för de andra storlekarna ur variantspecifikationen
+4b6ac3bc 49 mått och vikt för de andra storlekarna ur variantspecifikationen
+4b6ac3bc 4 mått och vikt för de andra storlekarna ur variantspecifikationen
+4b6ac3bc 14,05 mått och vikt för de andra storlekarna ur variantspecifikationen
+4b6ac3bc 15,86 mått och vikt för de andra storlekarna ur variantspecifikationen
+5ef56f0b 50 mått och vikt för den smalare storleken ur variantspecifikationen
+5ef56f0b 32 mått och vikt för den smalare storleken ur variantspecifikationen
+5ef56f0b 1280 mått och vikt för den smalare storleken ur variantspecifikationen
+5ef56f0b 812 mått och vikt för den smalare storleken ur variantspecifikationen
+5ef56f0b 85 mått och vikt för den smalare storleken ur variantspecifikationen
+5ef56f0b 2,5 mått och vikt för den smalare storleken ur variantspecifikationen
