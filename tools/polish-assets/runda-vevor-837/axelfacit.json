@@ -1,0 +1,57 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "7d1164df": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "7d94465c": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "7e5b7fff": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "7f507ca1": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "7f919b1a": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Arbetsbelastningsgräns : 6000 lbs/2,7 T | Brottstyrka : 18000 lbs/8,2 T"
+ },
+ "8594bdaf": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "961d9ee4": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "9b465c20": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "ac4fc8f1": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Arbetsbelastningsgräns : 6000 lbs/2,7 T | Brottstyrka : 18000 lbs/8,2 T"
+ },
+ "bae2538f": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "c8a9ae2c": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "c9dec6fb": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "d15b17e9": {
+  "tyska": "",
+  "svenska": ""
+ }
+}
