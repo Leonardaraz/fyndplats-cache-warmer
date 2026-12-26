@@ -1,0 +1,28 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+a66e413a 212,5 källans 2125 mm
+a66e413a 10 källans 22 lbs per våning
+a66e413a 2 källans 2 rullar per våning
+134c76d2 38 källans 38 mm
+134c76d2 76 källans 76,2 mm
+134c76d2 500 källans 500 varv
+134c76d2 1 källans 1/2 tum
+134c76d2 2 källans 1/2 tum
+e091ef4f 3 källans tre storlekar
+e091ef4f 89 källans 89 mm
+e091ef4f 64 källans 64 mm
+e091ef4f 1 källans 1/2 tum
+e091ef4f 2 källans 1/2 tum
+e091ef4f 500 källans 500 varv
+a71096ac 2 källans 2 delar och 2 mm
+a71096ac 1 källans 1 set
+bfe16b46 140 källans 5 kubikfot
+bfe16b46 91 källans flakmått
+bfe16b46 62,5 källans flakmått
+bfe16b46 16 källans hjulstorlek
+bf62cd3c 2 källans två dörrar
+4b9d0ebb 3 källans 300 cm och 10 fot
+dc0e2310 32 källans 320 mm
+dc0e2310 42,5 källans 425 mm
+dc0e2310 2 källans dubbla lager
+dc0e2310 3 källans tre höjder
