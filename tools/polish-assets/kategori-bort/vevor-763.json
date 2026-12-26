@@ -1,0 +1,53 @@
+{
+"namn": "vevor-763",
+"rader": [
+{
+"kort": "42776757",
+"pid": "42776757-26ab-404c-8d26-d97328429caf",
+"bort": [
+"Bil & Garage > Domkrafter & billyftar",
+"Bil & Garage"
+],
+"behall": [
+"Verktyg & Maskiner > Lyft & transport",
+"Verktyg & Maskiner"
+]
+},
+{
+"kort": "5e01ff95",
+"pid": "5e01ff95-1e3e-4dbe-a4f2-71f12d9c9287",
+"bort": [
+"Bil & Garage > Domkrafter & billyftar",
+"Bil & Garage"
+],
+"behall": [
+"Verktyg & Maskiner > Lyft & transport",
+"Verktyg & Maskiner"
+]
+},
+{
+"kort": "fa3cdc92",
+"pid": "fa3cdc92-3e52-4833-b201-f1875a2fb0d0",
+"bort": [
+"Bil & Garage > Domkrafter & billyftar",
+"Bil & Garage"
+],
+"behall": [
+"Verktyg & Maskiner > Lyft & transport",
+"Verktyg & Maskiner"
+]
+},
+{
+"kort": "7e49bd77",
+"pid": "7e49bd77-dc39-4c55-9f6c-6d9aa5250d86",
+"bort": [
+"Bil & Garage > Biltillbehör",
+"Bil & Garage"
+],
+"behall": [
+"Verktyg & Maskiner > Lyft & transport",
+"Verktyg & Maskiner"
+]
+}
+]
+}
