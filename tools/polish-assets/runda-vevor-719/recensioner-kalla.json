@@ -1,0 +1,104 @@
+{
+  "9f6893e8": {
+    "productId": "9f6893e8-4f57-4bb4-9f33-e20e32ba641d",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "971a04e1": {
+    "productId": "971a04e1-fa1a-4711-b1c6-238a1f12648d",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "1e72ea5c": {
+    "productId": "1e72ea5c-eca6-40be-969f-d11682bece94",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "dc85d1ed": {
+    "productId": "dc85d1ed-fc70-48c6-9cc4-6736c7c0faa9",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "8bbcfdb0": {
+    "productId": "8bbcfdb0-dbed-43d0-8bbb-49e36c9fc55f",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-ioxfur",
+        "betyg": 4,
+        "datum": "2026-07-25",
+        "foton": 0,
+        "text": "Great box for the price. I purchased it for a battery box on the front of my toy hauler and it works great. May be a little thin walled if you plan to haul heavy tools around mobile. Anchored in a select location would be fine."
+      }
+    ]
+  },
+  "84516989": {
+    "productId": "84516989-c690-4a57-bea0-887a9fb43957",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "ed75f22c": {
+    "productId": "ed75f22c-b4de-41ef-8531-dfd41007aa0c",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-12xe4a0",
+        "betyg": 5,
+        "datum": "2026-10-27",
+        "foton": 0,
+        "text": "Bon produit monté sur un pont moto 500kg Juste un petit ajustage de la descente un peu rapide Mais comme c est réglable tout va bien je recommande ce produit"
+      },
+      {
+        "id": "gen-75atv0",
+        "betyg": 5,
+        "datum": "2026-10-10",
+        "foton": 0,
+        "text": "Fatastisk hjælp til min manuel tiptrailer, løfter nemt 2 tons uden problemer."
+      },
+      {
+        "id": "gen-dwa0ua",
+        "betyg": 5,
+        "datum": "2026-09-22",
+        "foton": 0,
+        "text": "Pompe hydraulique électrique installé a la place d une pompe manuelle sur une remorque -benne, facile à installer très bon fonctionnement satisfait de cet achat! Je recommande sans hésiter."
+      }
+    ]
+  },
+  "3daf55d1": {
+    "productId": "3daf55d1-8972-4ff4-a4ec-fc6538532f99",
+    "synliga": 0,
+    "dolda": 7,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  }
+}
