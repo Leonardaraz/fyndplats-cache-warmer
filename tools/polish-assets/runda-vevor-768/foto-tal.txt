@@ -1,0 +1,28 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+54a25c17 2 två daisy chains
+54a25c17 10 11 yards
+973373d3 4 fyra stolpar
+973373d3 8 åtta bultsatser
+973373d3 2440 längd 2440 mm
+e46a36d6 3000 3 ton
+e46a36d6 6 variant 6 m
+e46a36d6 3 variant 3 m
+7f908294 2 två kanter
+7f908294 132 1320 mm
+7f908294 60 600 mm
+7ab55140 4 fyra steg
+7ab55140 167 1670 mm
+7ab55140 51,5 515 mm
+7ab55140 61,5 615 mm
+7ab55140 44 440 mm
+7ab55140 17 170 mm
+7ab55140 90 90,72 kg
+715e9afb 2 två uttag
+715e9afb 134,6 1346 mm
+715e9afb 45,7 457 mm
+715e9afb 135 135 cm
+5a99d88c 6 sex plan
+5a99d88c 140 1399 mm
+5a99d88c 270 270 kg per plan
+5a99d88c 1600 totalt

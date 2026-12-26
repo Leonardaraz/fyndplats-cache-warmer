@@ -1,0 +1,36 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "52b58d1a": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "54a25c17": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "5a99d88c": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "715e9afb": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "7ab55140": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "7f908294": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "973373d3": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "e46a36d6": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Lastkapacitet : 6600 lbs / 3 T"
+ }
+}
