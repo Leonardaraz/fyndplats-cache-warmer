@@ -1,0 +1,31 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+2f1b6d16 10 källans namn, tio i ett
+2f1b6d16 452 källans mått 45,2 cm
+2f1b6d16 380 källans mått 38 cm
+2f1b6d16 457 källans mått 45,7 cm
+2f1b6d16 360 källans punkt
+2f1b6d16 50 källans punkt om yttemperatur
+f0729922 220 källans spänning
+f0729922 30 källans temperaturområde
+ffff94e0 220 källans spänning
+ffff94e0 30 källans temperaturområde
+ffff94e0 5 källans fem lager
+333f50a3 230 källans spänning EU
+c00e309c 0 källans fyllning från 0
+bd658224 18 källans spänning
+bd658224 15 käft V15
+bd658224 22 käft V22
+bd658224 28 käft V28
+6526bb60 510 källans punkt, väv
+6526bb60 200 källans punkt vattentäthet
+6526bb60 40 källans temperaturtolerans
+6526bb60 50 källans UPF50
+6526bb60 10 valets storlek
+6526bb60 14 valets storlek
+6526bb60 15 valets storlek
+6526bb60 16 valets storlek
+6526bb60 18 valets storlek
+6526bb60 19 valets storlek
+6526bb60 20 valets storlek
+2f1b6d16 1 källans namn, tio i ett
