@@ -1,0 +1,142 @@
+{
+  "7c259799": {
+    "productId": "7c259799-264d-464c-ab9d-f3c19ab64378",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "eabe8c4a": {
+    "productId": "eabe8c4a-900d-43e7-b05b-9db43e33de2d",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-175ruc8",
+        "betyg": 5,
+        "datum": "2026-07-29",
+        "foton": 0,
+        "text": "Muy buena sombrilla se vé de calidad el abatible por botón es una maravilla, volveré a comprar sin duda"
+      },
+      {
+        "id": "gen-so83my",
+        "betyg": 5,
+        "datum": "2026-07-28",
+        "foton": 0,
+        "text": "Great purchase! Cute umbrella for my pool deck. Easy to assemble and quick delivery. Good quality and highly recommend."
+      }
+    ]
+  },
+  "d8fbdb64": {
+    "productId": "d8fbdb64-95a5-490f-b1cb-f90987465f3f",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-1w3uett",
+        "betyg": 5,
+        "datum": "2026-01-24",
+        "foton": 0,
+        "text": "The fabric bench with storage box is a game-changer for my small bedroom. It’s sturdy, the beige color matches my decor perfectly, and the storage space is just right for extra pillows and blankets. Super easy to assemble too! Highly recommend for anyone needing both seating and organization."
+      },
+      {
+        "id": "gen-15vvzsv",
+        "betyg": 4,
+        "datum": "2026-10-29",
+        "foton": 0,
+        "text": "Works great. Using it to store sports cards and will seat 2 adults."
+      }
+    ]
+  },
+  "7e998f4b": {
+    "productId": "7e998f4b-8af4-4773-837e-9fbf6b3bd99f",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 5,
+    "attBesluta": []
+  },
+  "08b6affe": {
+    "productId": "08b6affe-c429-4d42-8fab-1877ed924ba2",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": [
+      {
+        "id": "gen-qa3ssn",
+        "betyg": 5,
+        "datum": "2026-10-19",
+        "foton": 1,
+        "text": "This kayak cart is about the best bang for your buck cart out there. The large wheels make it easy to get around all sorts of terrain. The kick stand makes it super easy to load and unload the kayak. The pull straps make it easy to sinch down. It folding mostly flat is a wonder for storage. I cannot recommend this cart enough."
+      },
+      {
+        "id": "gen-c7i8km",
+        "betyg": 4,
+        "datum": "2026-09-07",
+        "foton": 0,
+        "text": "Iits ok but thank goodness I dont have to go very far with it. It was cheap enough..."
+      }
+    ]
+  },
+  "9f538bd1": {
+    "productId": "9f538bd1-71e4-43f6-9c73-755d8c5d5afb",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 5,
+    "attBesluta": []
+  },
+  "fe8a137b": {
+    "productId": "fe8a137b-5540-48b2-a82b-3a816054b31d",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-1h51nvl",
+        "betyg": 4,
+        "datum": "2026-10-12",
+        "foton": 0,
+        "text": "This is a very nice product once it is set up, but setting it up and taking it down are rather difficult. I like to camp while I’m traveling, but would not set up these shelves unless I was staying somewhere for several nights."
+      }
+    ]
+  },
+  "2fd1ea67": {
+    "productId": "2fd1ea67-dad8-4609-a9a1-34d937532670",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-qyob8r",
+        "betyg": 5,
+        "datum": "2026-03-24",
+        "foton": 0,
+        "text": "A very practical, light and easy to store table 100% recommended"
+      },
+      {
+        "id": "gen-1x6w9k1",
+        "betyg": 5,
+        "datum": "2026-01-18",
+        "foton": 0,
+        "text": "VERY nice, sturdy, and durable. I have used it many times since I received it. I'm definitely buying another one."
+      }
+    ]
+  }
+}
