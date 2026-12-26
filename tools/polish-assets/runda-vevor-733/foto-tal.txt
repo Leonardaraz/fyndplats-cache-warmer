@@ -1,0 +1,37 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+06cebcc5 1815 lastkapaciteten 1,815 ton skriven i kilo
+19e31fc5 15 variantvalet Rund femton fot
+19e31fc5 30 variantvalet Oval femton gånger trettio fot
+19e31fc5 4,6 omräkning av femton fot till meter
+19e31fc5 9,1 omräkning av trettio fot till meter
+19e31fc5 2 produktvikt för minsta varianten
+19e31fc5 9,4 produktvikt för tyngsta varianten
+19e31fc5 3,6 variantens specifikation
+19e31fc5 6,3 variantens specifikation
+19e31fc5 7,2 variantens specifikation
+19e31fc5 9,5 variantens specifikation
+19e31fc5 9,6 variantens specifikation
+3b850c03 317 lastkapaciteten 700 lbs omräknad till kilo
+3b850c03 15,6 variantens specifikation
+3b850c03 181 variantens specifikation
+3b850c03 91 variantens specifikation
+3b850c03 30 variantens storlek
+3b850c03 7,65 variantens specifikation
+8ad33ef9 13 variantens specifikation
+8ad33ef9 3,3 variantens specifikation
+8ad33ef9 40,6 variantens specifikation
+8ad33ef9 625 variantens storlek
+8ad33ef9 85 variantens specifikation
+8ad33ef9 850 variantens storlek
+ea7120d3 1,6 variantens specifikation
+ea7120d3 215 variantens storlek
+ea7120d3 245 variantens specifikation
+ea7120d3 270 variantens storlek
+ea7120d3 280 variantens storlek
+ea7120d3 360 variantens storlek
+ea7120d3 5,4 variantens specifikation
+eca1e2e3 100 variantvalet paket om hundra
+eca1e2e3 13,3 variantens specifikation
+eca1e2e3 45 stolsmåttet i millimeter skrivet i centimeter
+eca1e2e3 51 stolsmåttet i millimeter skrivet i centimeter
