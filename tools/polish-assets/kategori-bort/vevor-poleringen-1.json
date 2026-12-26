@@ -1,0 +1,29 @@
+{
+  "namn": "vevor-poleringen-1",
+  "rader": [
+    {
+      "kort": "3d121ec7",
+      "pid": "3d121ec7-cf1c-48f8-92f3-267b25421340",
+      "bort": [
+        "Sport & Fritid > Spel & bordsspel",
+        "Sport & Fritid"
+      ],
+      "behall": [
+        "Barn & Familj",
+        "Barn & Familj > Utelek & Spel"
+      ]
+    },
+    {
+      "kort": "ecb00c51",
+      "pid": "ecb00c51-f865-4fa1-a1aa-dca7639f9ee9",
+      "bort": [
+        "Trädgård & Utemöbler > Utemöbler",
+        "Trädgård & Utemöbler"
+      ],
+      "behall": [
+        "Hem & Inredning",
+        "Hem & Inredning > Förvaring & Organisering"
+      ]
+    }
+  ]
+}
