@@ -1,0 +1,13 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+c4fdf4e1 220 källans spänning
+c4fdf4e1 240 källans spänning
+aafaf4c5 220 märkskylten på motorn
+aafaf4c5 240 märkskylten på motorn
+aafaf4c5 50 märkskylten och källans kapacitet
+8c90acd5 34 13,5 tum omräknat
+8c90acd5 6,7 22 fot omräknat
+3c049b0b 2,4 källans 2.4L
+3c049b0b 430 stålsorten
+3be2ed9e 430 stålsorten
+251bdfe6 20 källans punkt, 20 m
