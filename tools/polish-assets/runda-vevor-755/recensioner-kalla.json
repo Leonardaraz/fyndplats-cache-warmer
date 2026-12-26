@@ -1,0 +1,98 @@
+{
+  "52db9f60": {
+    "productId": "52db9f60-f749-45cc-9573-1a8d41791ce1",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 6,
+    "attBesluta": [
+      {
+        "id": "gen-a0fu3e",
+        "betyg": 4,
+        "datum": "2026-08-13",
+        "foton": 0,
+        "text": "This is a beautiful gas can, however, it is hard to hold open and pour, being an average sized woman!"
+      }
+    ]
+  },
+  "2fc81f30": {
+    "productId": "2fc81f30-5da2-4b86-8121-0ac906dd1fd9",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1923jb3",
+        "betyg": 5,
+        "datum": "2026-08-30",
+        "foton": 0,
+        "text": "Have not used it, but the day I am going to need it - it will be perfect."
+      }
+    ]
+  },
+  "78f6e76a": {
+    "productId": "78f6e76a-3ce5-4fb0-918d-df7a8381cde4",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-8n5jp6",
+        "betyg": 5,
+        "datum": "2026-07-18",
+        "foton": 0,
+        "text": "Estupenda barra relación calidad precio"
+      }
+    ]
+  },
+  "a3f1a5d7": {
+    "productId": "a3f1a5d7-3a9a-43bd-af4f-a90f86a9800d",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": []
+  },
+  "e1fa3a4d": {
+    "productId": "e1fa3a4d-603f-43de-bdb2-8b0dab791156",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "e84afa71": {
+    "productId": "e84afa71-d360-4f50-9980-e74fe03f1596",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "e7d8a547": {
+    "productId": "e7d8a547-2877-4391-a6c0-92f2ea2d54b2",
+    "synliga": 0,
+    "dolda": 8,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "cfc1163b": {
+    "productId": "cfc1163b-3bc2-47eb-a172-7c1dca9eb609",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
