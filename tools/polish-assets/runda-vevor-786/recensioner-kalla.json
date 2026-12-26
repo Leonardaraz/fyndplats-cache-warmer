@@ -1,0 +1,90 @@
+{
+  "9562e55c": {
+    "productId": "9562e55c-482d-45e6-b777-02838923de6c",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 8,
+    "attBesluta": []
+  },
+  "4cba55bf": {
+    "productId": "4cba55bf-eedd-4c4a-9a57-0c64329441a2",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "64d7f6b8": {
+    "productId": "64d7f6b8-229b-4f05-9cf4-f2144acc8c73",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": []
+  },
+  "1b22f409": {
+    "productId": "1b22f409-207b-4adc-a4ab-95a239b3b56f",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-1h7144k",
+        "betyg": 5,
+        "datum": "2026-10-26",
+        "foton": 0,
+        "text": "Have had it for 2 weeks. Seems and feels very sturdy. We use it to prevent from balls etc to fall of the terrass. It does the job perfectly. Nice black finish"
+      }
+    ]
+  },
+  "3f29132b": {
+    "productId": "3f29132b-8f8c-4de8-b353-487a52fe16c4",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "8eba0538": {
+    "productId": "8eba0538-9ab8-4389-9fa2-c431244e2661",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-k3ievy",
+        "betyg": 5,
+        "datum": "2025-11-10",
+        "foton": 0,
+        "text": "Good sturdy well made box. I’ve been wanting one for a while and found these. Was skeptical of the quality until I received it. It’s a good heavy built box that holds gallon oil jugs, antifreeze, and windshield washer fluid jugs standing upright. I would definitely recommend it."
+      }
+    ]
+  },
+  "5e69025e": {
+    "productId": "5e69025e-314b-45df-8045-1f33a13690ed",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "670caa17": {
+    "productId": "670caa17-bd90-4876-b66f-06b4ee9fe8bf",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  }
+}
