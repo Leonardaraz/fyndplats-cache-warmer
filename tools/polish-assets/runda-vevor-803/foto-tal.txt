@@ -1,0 +1,30 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+9fab5874 41 källans 41 tum
+9fab5874 1041 källans 1041 mm
+9fab5874 1195 källans 1195 mm
+23d21add 39 källans 39-41 tum
+23d21add 41 källans 39-41 tum
+23d21add 110 källans 1100 mm
+95587611 3 källans 3 hylsor
+95587611 180 källans 180 cm
+04016257 14 källans 13,97 mm
+04016257 80 källans 800 mm
+04016257 52 källans 520 mm
+04016257 149 källans 149 cm
+7fb2209a 35 källans 35 l
+7fb2209a 5 källans 5 V
+7fb2209a 2 källans 2 A
+7fb2209a 21 källans 21 W
+b0f29413 7 källans 7-i-1 och 7 tum
+b0f29413 6 källans 6-12 timmar
+b0f29413 12 källans 6-12 timmar
+b0f29413 100 källans 100 m
+b0f29413 240 källans 240 V
+b0f29413 5 källans 5 V
+2af62800 7 källans 7 färger
+2af62800 15 källans 15 W
+2af62800 12 källans 12-24 V
+2af62800 24 källans 12-24 V
+2af62800 2 källans dubbla mugghållare
+9f033b0f 4 källans 4 hjul
