@@ -1,0 +1,112 @@
+{
+  "959cd078": {
+    "productId": "959cd078-01b8-4f82-8d9b-ee6fbdeb7bba",
+    "synliga": 0,
+    "dolda": 7,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "f3f8873d": {
+    "productId": "f3f8873d-7bb0-4684-8268-8f2d222376f7",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "7186f3c1": {
+    "productId": "7186f3c1-0199-4927-ad46-44631a806a53",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1y0t050",
+        "betyg": 5,
+        "datum": "2025-10-16",
+        "foton": 0,
+        "text": "Buen producto y de calidad! Recomiendo comprar, relación calidad precio muy buena, y es tal y como se describe."
+      },
+      {
+        "id": "gen-leyigx",
+        "betyg": 4,
+        "datum": "2025-03-13",
+        "foton": 0,
+        "text": "Used on my tractor for snow plow. Used 2 times total. First time for about an hour Second time i noticed oil on my driveway after about 30 minutes..finally figured out where it was coming from. Pn rhe very back of it there is a plug wit a C-clip. There must be an O ring behind it that is leaking. It only leaks when operating the blade. If the blade is up or down there is no leak. But while operating to raise or lower the blade it leaks"
+      },
+      {
+        "id": "gen-pjkq3o",
+        "betyg": 3,
+        "datum": "2026-04-02",
+        "foton": 0,
+        "text": "Product was of sufficient use and response of company was good."
+      }
+    ]
+  },
+  "a69503b0": {
+    "productId": "a69503b0-b9df-4992-9666-839b34398842",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "3e7fc03c": {
+    "productId": "3e7fc03c-ad6a-47e0-85c1-c430bbed3ca4",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "98153003": {
+    "productId": "98153003-5394-4a94-b0d5-73c6072e701d",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-lo1v4s",
+        "betyg": 5,
+        "datum": "2026-09-02",
+        "foton": 0,
+        "text": "Great table, unfortunately it was too big for what I needed."
+      }
+    ]
+  },
+  "133b39ea": {
+    "productId": "133b39ea-ac56-4275-b881-fd7543825534",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "28c457c9": {
+    "productId": "28c457c9-4585-408e-a4ad-ac0c23fb882b",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-199n6fp",
+        "betyg": 5,
+        "datum": "2026-10-24",
+        "foton": 0,
+        "text": "Anchored my 6x6 pergola posts to an existing concrete slab with these. The posts sit snug, they look clean at the base, and they keep the wood up off the concrete. Powder coat matches the VEVOR pergola brackets, so the whole build ties together. Would buy again"
+      }
+    ]
+  }
+}
