@@ -10524,7 +10524,7 @@ kom med VEVOR-trädet, Bygg & Renovering och Företag & Proffs.
 
 En av tre som handlar på nätet har avbrutit ett köp för att leveranssättet inte
 stod (auditen 2026-12-21, punkt 11). Kassans leveransruta säger därför "Hem till
-dig eller till ett ombud nära dig", och samma besked är en egen fråga i
+dig eller till ett ombud", och samma besked är en egen fråga i
 /vanliga-fragor. Båda sägs alltid: fraktbolaget avgör (GLS lämnar till DSV och
 DPD till PostNord, `lib/sista-led.ts`), så kassan får aldrig lova bara det ena.
 "Hela vägen hem" är borta ur svaret om frakten. `lib/shipping.test.ts` vaktar.

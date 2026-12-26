@@ -48,7 +48,7 @@ test("hanteringstid och transporttid blir tillsammans leveranslöftet", () => {
 // kassan och de vanliga frågorna säger båda, aldrig bara det ena.
 test("kassan och de vanliga frågorna säger att paketet kommer hem eller till ett ombud", () => {
   const las = (fil: string) => readFileSync(new URL(`../${fil}`, import.meta.url), "utf8");
-  assert.match(las("app/kassa/kassa.tsx"), /Hem till dig eller till ett ombud nära dig/);
+  assert.match(las("app/kassa/kassa.tsx"), />Hem till dig eller till ett ombud</);
   const fragor = las("app/vanliga-fragor/page.tsx");
   assert.match(fragor, /q: "Kommer paketet hem eller till ett ombud\?"/);
   assert.doesNotMatch(fragor, /hela vägen hem/);
