@@ -1,0 +1,113 @@
+{
+  "59e1aa30": {
+    "productId": "59e1aa30-1e7a-4eac-b3f3-7d9b82889223",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "bdddf56c": {
+    "productId": "bdddf56c-edef-48ca-865e-8c57d254fd9b",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-19kb9cw",
+        "betyg": 5,
+        "datum": "2026-07-22",
+        "kopt": "360K Btu/h",
+        "foton": 0,
+        "text": "Works great with my heat pump, precise temp control, pool stays at steady temperature."
+      },
+      {
+        "id": "gen-rxi6tl",
+        "betyg": 5,
+        "datum": "2026-07-19",
+        "kopt": "210K Btu/h",
+        "foton": 0,
+        "text": "316 stainless steel is solid, no rust after two months, safe to use by the coast too."
+      },
+      {
+        "id": "gen-1fjilv9",
+        "betyg": 5,
+        "datum": "2026-06-27",
+        "kopt": "600K Btu/h",
+        "foton": 0,
+        "text": "Holds temperature steadily after reaching set point, no need to keep adjusting, effortless."
+      }
+    ]
+  },
+  "672b7e7f": {
+    "productId": "672b7e7f-91f2-416b-90c2-9f88f6397928",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 6,
+    "attBesluta": [
+      {
+        "id": "gen-1c07nf9",
+        "betyg": 5,
+        "datum": "2026-10-28",
+        "kopt": "75,6 cc",
+        "foton": 0,
+        "text": "Bladblazer werkt uitstekend. Start probleemloos. Oorbescherming zeker nuttig tijdens gebruik. Gewicht is minder geschikt voor niet al te sterke personen. Wel echt blij met aankoop gezien positieve prijs kwaliteit ratio."
+      }
+    ]
+  },
+  "79632a65": {
+    "productId": "79632a65-3cd6-470b-8ff6-e6a2f159515f",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": [
+      {
+        "id": "gen-v5k3r7",
+        "betyg": 5,
+        "datum": "2025-11-26",
+        "kopt": "153 st Marble Run Set",
+        "foton": 0,
+        "text": "this was the second kit It was cool for a while. Kid loved it. I guess us 80s and 90s are simple. this 2010 Kids attention span just didnt last. Bought 2 different kits. they all combine. Made some cool race ways with them. Now they sit and collect dust. Garage sale next year."
+      },
+      {
+        "id": "gen-13dqg1h",
+        "betyg": 5,
+        "datum": "2025-11-26",
+        "kopt": "150 marmorspårsatser",
+        "foton": 0,
+        "text": "It was cool for a while. Kid loved it. I guess us 80s and 90s are simple. this 2010 Kids attention span just didnt last. Bought 2 different kits. they all combine. Made some cool race ways with them. Now they sit and collect dust. Garage sale next year."
+      },
+      {
+        "id": "gen-zjij18",
+        "betyg": 5,
+        "datum": "2025-11-17",
+        "kopt": "153 st Marble Run Set",
+        "foton": 0,
+        "text": "This marble game set has impressed me with its solid construction and ease of use. It meets European quality expectations and feels like a product designed with real attention to detail."
+      },
+      {
+        "id": "gen-1h8tcws",
+        "betyg": 5,
+        "datum": "2025-06-10",
+        "kopt": "110 marmorspårsatser",
+        "foton": 0,
+        "text": "So i bought this for my 3 year old daughter. i set it up last night around 5pm. she played with it until bed. woke up at 7am. and was playing with it by 7:02 and hasn't stopped yet. it's noon on day 2. this toy is magic. talk about self-play and wanting time to just sit and rest while your child is occupied. this toy is better than 100 tablets or other screens. truly amazing"
+      },
+      {
+        "id": "gen-bdd15w",
+        "betyg": 3,
+        "datum": "2026-10-23",
+        "kopt": "153 st Marble Run Set",
+        "foton": 0,
+        "text": "My kid loved it a lot but sadly the mechanisms is turning clockwise instead of counterclockwise as it should."
+      }
+    ]
+  }
+}
