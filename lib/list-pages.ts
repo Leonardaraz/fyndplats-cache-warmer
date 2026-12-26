@@ -156,6 +156,9 @@ export function listaForSidan(
   ordnad: Product[],
   nyckel: ListNyckel,
   specDefs: readonly FacettDef[] = [],
+  /** Ställer om sidans egna kort. De står kvar när resten av listan kommer. En kort lista
+   *  lämnas som den är: där räknar webbläsaren ordningen själv. */
+  forst?: (lista: Product[]) => Product[],
 ): { products: ListProduct[]; lista?: ListaInfo; facetter?: SpecFacett[] } {
   // Måttfiltren räknas på HELA listan, här på servern, så panelen öppnas
   // färdig (skalor och staplar) innan resten av listan hämtats.
@@ -166,6 +169,7 @@ export function listaForSidan(
   // inget att hämta: sidan får hela listan och ShopBrowser räknar allt själv —
   // då behöver korten sina mått.
   if (ordnad.length <= FORSTA_KORT) return { products: forClient(ordnad, undefined, nycklar), ...medFacetter };
+  if (forst) return listaForSidan(forst(ordnad), nyckel, specDefs);
   // Längre listor: måtten följer med listan från /api/lista, inte med sidans
   // första kort — filtren väntar ändå på hela listan.
   const forsta = ordnad.slice(0, FORSTA_KORT);

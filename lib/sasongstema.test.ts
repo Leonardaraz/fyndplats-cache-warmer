@@ -162,6 +162,29 @@ describe("Cyber Monday", () => {
   });
 });
 
+describe("Mellandagsrean", () => {
+  const mr = SASONGSTEMAN.find((t) => t.namn === "mellandagsrea")!;
+
+  it("annandag jul till och med nyårsafton, svensk tid", () => {
+    assert.equal(svenskTid(mr.fran), "2026-12-26 00:00");
+    assert.equal(svenskTid(mr.till), "2027-01-01 00:00");
+    assert.equal(aktivtTema(ms(mr.fran) - 1), null);
+    for (const d of ["26", "27", "28", "29", "30", "31"]) assert.equal(aktivtTema(ms(`2026-12-${d}T11:00:00Z`)), "mellandagsrea", d);
+    assert.equal(aktivtTema(ms(mr.till) - 1), "mellandagsrea"); // nyårsafton 23:59:59
+    assert.equal(aktivtTema(ms(mr.till)), null);
+  });
+
+  it("skriptet sätter samma tema som aktivtTema, minut för minut över båda skiftena", () => {
+    for (const mitt of [mr.fran, mr.till]) {
+      for (let m = -3; m <= 3; m++) {
+        const nu = ms(mitt) + m * 60_000;
+        const vantat = aktivtTema(nu);
+        assert.deepEqual(korSkript(TEMA_SKRIPT, nu), vantat ? { "data-tema": vantat } : {}, `${mitt} ${m} min`);
+      }
+    }
+  });
+});
+
 // ── Provläget: ett kommande tema går att se på en förhandsvisning ────────
 describe("provläget (?tema=) finns bara på förhandsvisningar", () => {
   /** Kör skriptet med en adress och ett minne som ligger kvar mellan körningarna. */
@@ -309,8 +332,9 @@ describe("app/sasongstema.css", () => {
     const text = [...CSS.matchAll(/content:"([^"]*)"/g)].map((m) => m[1]).filter((t) => t !== "");
     assert.ok(text.includes("Singles Day · 11.11") && text.includes("Singles Day 11.11"), text.join(" | "));
     assert.ok(text.includes("Singles Week · till söndag") && text.includes("Singles Week"), text.join(" | "));
-    // Inga priser, procent eller ord som lovar ett erbjudande i något temas text.
-    for (const t of text) assert.doesNotMatch(t, /%|\bkr\b|rabatt|rea\b|erbjudande|billig|spara|upp till/i, t);
+    // Inga priser, procent eller ord som lovar ett erbjudande i något temas text. Mellandagsrean
+    // får säga sitt namn: startsidan och /rea bär riktiga nedsatta varor då (lib/mellandagsrea.ts).
+    for (const t of text.filter((t) => t !== "Mellandagsrea")) assert.doesNotMatch(t, /%|\bkr\b|rabatt|rea\b|erbjudande|billig|spara|upp till/i, t);
   });
 
   it("Black Week-temana skriver ut sitt namn och sina dagar", () => {

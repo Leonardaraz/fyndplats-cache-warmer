@@ -6,6 +6,9 @@ import { jsonLdString, pageMeta } from "../../lib/seo";
 import { ShopBrowser } from "../../components/shopbrowser";
 import { ListaAntalText } from "../../components/lista-antal";
 import { ProductIndex } from "../../components/product-index";
+import { iRean, reanLede, reaPagar, rejaltForst } from "../../lib/mellandagsrea";
+import { aktivtTema, TEMA_PROV } from "../../lib/sasongstema";
+import { ReaSkylt, ReaSno } from "../../components/rea-skylt";
 import { REA_TITLE, REA_H1, REA_INTRO, REA_META_DESC, reaLede, saleProducts } from "../../lib/rea";
 
 // ISR 1 h — samma takt som /alla-produkter, /kategori och sitemapen. Rean byts
@@ -23,6 +26,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return meta;
 }
 
+/** Om mellandagsrean gäller vid renderingen (lib/mellandagsrea.ts). */
+const reaNu = (antal: number) => reaPagar(aktivtTema(Date.now()), antal, TEMA_PROV);
+
 export default async function Rea() {
   const all = forListings(await getHelaKatalogen());
   const rea = saleProducts(all);
@@ -30,6 +36,8 @@ export default async function Rea() {
   // Ordnad med samma dag som webbläsaren får — se ordnaLista i lib/list-pages.
   const dagMs = currentDayMs();
   const list = await ordnaLista(rea, dagMs);
+  const antalRea = iRean(list).length;
+  const rean = reaNu(antalRea);
 
   const pageUrl = "https://www.fyndplats.se/rea";
   const breadcrumbLd = {
@@ -52,12 +60,15 @@ export default async function Rea() {
   };
 
   return (
+    <div className={rean ? "har-rea" : undefined}>
     <div className="alla-prod">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(collectionPageLd) }} />
 
       <section className="butik-hero alla-prod-hero">
+        {rean && <ReaSno />}
         <div className="container">
+          {rean && <ReaSkylt />}
           <nav className="butik-crumbs" aria-label="Brödsmulor">
             <a href="/">Hem</a>
             <span aria-hidden="true">/</span>
@@ -69,7 +80,7 @@ export default async function Rea() {
             <span className="butik-hero-eyebrow">Nedsatta priser</span>
             <h1 className="butik-hero-title">{REA_H1}</h1>
             <p className="butik-hero-lede">
-              {reaLede(list.length)}
+              {rean ? reanLede(antalRea, list.length) : reaLede(list.length)}
               {list.length > 0 && (
                 <span className="butik-hero-meta"><span><ListaAntalText antal={list.length} /></span><span>Fri frakt över 499 kr</span><span>30 dagars öppet köp</span></span>
               )}
@@ -84,7 +95,7 @@ export default async function Rea() {
             <>
               {/* De första korten och en sammanfattning för filtren; resten
                   hämtar ShopBrowser från /api/lista (lib/list-pages.ts). */}
-              <ShopBrowser {...listaForSidan(list, "rea")} dayMs={dagMs} />
+              <ShopBrowser {...listaForSidan(list, "rea", [], rean ? rejaltForst : undefined)} dayMs={dagMs} />
 
               {/* Rutnätet visar 24 åt gången bakom en JS-knapp, och att Google
                   FAKTISKT når reavarorna är hela poängen med sidan. Listan är
@@ -120,6 +131,7 @@ export default async function Rea() {
           </div>
         </section>
       )}
+    </div>
     </div>
   );
 }
