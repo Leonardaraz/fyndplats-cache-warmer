@@ -1,0 +1,4 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+5191b883 324 bredden i centimeter ur millimetermåttet
+6684b89a 2 två dörrar enligt produktnamnet
