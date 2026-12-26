@@ -1,0 +1,31 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+f38d85a5 16 sexton lådor
+f38d85a5 5 fem våningar
+f38d85a5 50 50 kg per våning
+a4ea10d7 6 sex koner
+a4ea10d7 2 två reflexkragar
+7ec71cdf 2 två dunkar
+7ec71cdf 19 19 l
+d26e5d2e 1,5 1545 mm
+d26e5d2e 3 från 3 år
+72b76f35 65 650 mm
+72b76f35 12,5 125 mm
+72b76f35 2 två uttagstyper
+e1775f76 150 1,5 m
+e1775f76 190 1,9 m
+e1775f76 125 1250 mm
+e1775f76 70 700 mm
+e1775f76 152 1520 mm
+e1775f76 20 200 mm
+e1775f76 44 440 mm
+e1775f76 195 1950 mm
+e1775f76 3 tre vinklar
+1ca55f5a 4 fyra lägen
+39ba77ed 106 1060 mm
+39ba77ed 39 390 mm
+39ba77ed 72 720 mm
+39ba77ed 37 370 mm
+39ba77ed 76 760 mm
+39ba77ed 2 två draperingar
+39ba77ed 4 fyra delar
