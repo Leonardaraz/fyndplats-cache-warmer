@@ -1,0 +1,113 @@
+{
+  "83ca21fc": {
+    "productId": "83ca21fc-4cbe-459a-9f81-fe7f5c2533ef",
+    "synliga": 0,
+    "dolda": 7,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "a5f8a56c": {
+    "productId": "a5f8a56c-3b95-4a97-8e8d-4990dfec7bdc",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "4daf78f4": {
+    "productId": "4daf78f4-6e2d-4c32-b338-aa93cef77676",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-ixttvg",
+        "betyg": 5,
+        "datum": "2026-09-07",
+        "kopt": "180x130x1 cm",
+        "foton": 0,
+        "text": "The wood boards are solid. However; the product would be excellent if the manufacturer will come up with a way to keep them from sliding."
+      },
+      {
+        "id": "gen-1xmc1xo",
+        "betyg": 5,
+        "datum": "2026-09-07",
+        "kopt": "180x90x1 cm",
+        "foton": 0,
+        "text": "The boards are solid. However; the manufacturer could come a little way to keep them from sliding, this product would be perfect."
+      }
+    ]
+  },
+  "c34191da": {
+    "productId": "c34191da-df2f-416c-b570-ab6b843225d3",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "bb9e34dc": {
+    "productId": "bb9e34dc-be36-44d7-8238-d5ba832f5f89",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "ad89ccc6": {
+    "productId": "ad89ccc6-cf29-4721-bcc0-46a87bb2261a",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "1ee736fd": {
+    "productId": "1ee736fd-5952-4363-b608-174d39078fb9",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1m4kn9s",
+        "betyg": 5,
+        "datum": "2026-09-09",
+        "foton": 0,
+        "text": "Super durchdachtes System leicht in der Handhabung. Hohe Qualität und gut verklebte Ausshülle, dürfte lange den Anforderungen gerecht werden. Fixe Auftragsabwicklung Gute Kommunikation"
+      },
+      {
+        "id": "gen-vx85zp",
+        "betyg": 5,
+        "datum": "2026-07-04",
+        "foton": 1,
+        "text": "Ottimo prodotto e oltretutto utile per le zone senza acqua."
+      },
+      {
+        "id": "gen-1fpl66v",
+        "betyg": 4,
+        "datum": "2026-07-28",
+        "foton": 0,
+        "text": "Très bien, seulement donne une forte odeur de plastique a l eau"
+      }
+    ]
+  },
+  "6c8862f1": {
+    "productId": "6c8862f1-b5d5-4b26-b3e2-52ae1614100e",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
