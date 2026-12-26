@@ -2,45 +2,6 @@
  "runda": "runda-kombi-30",
  "produkter": [
   {
-   "kort": "3acedbd9",
-   "pid": "3acedbd9-7593-4833-b7eb-cca1764c48c2",
-   "namn": "Förvaringslåda för graderade samlarkort med 4 fack och nyckellås",
-   "slug": "forvaringslada-graderade-samlarkort",
-   "html": "<p>Samla korten i en stadig låda som går att låsa och ta med till mässan.</p>\n\n<h2>Plats för många kort</h2>\n<p>Lådan rymmer upp till 108 kort graderade av PSA, 76 från BGS, 84 från SGC eller 388 i toploaders.</p>\n\n<h2>Stöd i varje fack</h2>\n<p>Fyra fack och 20 flyttbara skumavdelare håller korten på plats så att de står stadigt.</p>\n\n<h2>Låsbar</h2>\n<p>Ett nyckellås med två nycklar stänger lådan.</p>\n\n<h2>Tålig utsida</h2>\n<p>Aluminiumram, förstärkta metallhörn och gummifötter tar stötarna.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>4 fack</p></li>\n<li><p>Upp till 108 graderade kort</p></li>\n<li><p>Nyckellås med 2 nycklar</p></li>\n<li><p>20 skumavdelare</p></li>\n<li><p>Aluminiumram</p></li>\n<li><p>Bärhandtag</p></li>\n<li><p>Väger 1,9 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 425 x 255 x 165 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 1,9 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Fack:</span> 4</p></li>\n<li><p><span style=\"font-weight: 700\">Kort från PSA:</span> upp till 108</p></li>\n<li><p><span style=\"font-weight: 700\">Kort i toploaders:</span> upp till 388</p></li>\n<li><p><span style=\"font-weight: 700\">Lås:</span> nyckellås</p></li>\n<li><p><span style=\"font-weight: 700\">Ram:</span> aluminium</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av utsidan med en torr trasa och förvara lådan torrt och svalt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka graderingar passar?</span></p>\n<p>Facken är anpassade för kort från PSA, BGS och SGC.</p>\n<p><span style=\"font-weight: 700\">Får lösa kort plats?</span></p>\n<p>Ja, lådan går även att använda till lösa kort.</p>\n<p><span style=\"font-weight: 700\">Följer nycklar med?</span></p>\n<p>Ja, två nycklar.</p>\n<p><span style=\"font-weight: 700\">Går avdelarna att flytta?</span></p>\n<p>Ja, skumavdelarna placeras efter hur många kort du har.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Förvara nycklarna åtskilt från lådan.</li>\n<li>Bär lådan i handtaget med låset stängt.</li>\n<li>Skydda lådan mot långvarig fukt.</li>\n<li>Håll lådan borta från direkt sol när korten ligger i.</li>\n</ul>",
-   "seoTitel": "Förvaringslåda för graderade kort, 4 fack | Fyndplats",
-   "seoBesk": "Låsbar låda med aluminiumram för graderade samlarkort: 4 fack, 20 skumavdelare och plats för upp till 108 kort från PSA.",
-   "media": [
-    {
-     "id": "b379ce_14d9047566654c2cb23af951266d69f2~mv2.jpg",
-     "altText": "Svart låda med handtag, nycklar och skumdelar"
-    },
-    {
-     "id": "b379ce_4a118714288b4324a659087317c9671c~mv2.jpg",
-     "altText": "Öppen låda med samlarkort i fyra rader"
-    },
-    {
-     "id": "b379ce_2f4fe56e520947b6ae9ac2a70a7a0253~mv2.jpg",
-     "altText": "Tom öppen låda med fack och skuminlägg"
-    },
-    {
-     "id": "b379ce_6ac1b590bf834e81973951527a0d12e0~mv2.jpg",
-     "altText": "Stängd låda sedd framifrån med två spännen"
-    },
-    {
-     "id": "b379ce_205cbbf42f7949e5bb7ed3d18aedf445~mv2.jpg",
-     "altText": "Stängd låda sedd snett bakifrån"
-    }
-   ],
-   "kat": [
-    "Hem & Inredning",
-    "Förvaring & Organisering"
-   ],
-   "sku": "FP-kortlada-108",
-   "variantId": "3bc3e512-af40-4317-b6c6-baef5703fa94",
-   "textHash": "aece976be35e7332",
-   "textTecken": 2135
-  },
-  {
    "kort": "0979b4bd",
    "pid": "0979b4bd-fced-40a3-be21-3aa839fa11c8",
    "namn": "Handpan i d-moll med 9 toner, 56 cm, med väska och stativ",
