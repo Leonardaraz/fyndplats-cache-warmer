@@ -1,0 +1,16 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+1128f753 91 bredare tal i källans namn som 91,4 cm
+1128f753 152 källans namn 152,4 cm
+1128f753 51 källans namn 50,8 cm
+1128f753 30 källans namn 30,5 cm
+1128f753 20 källans namn 20,3 cm
+1128f753 3,0 det lilla ställets vikt i källan
+671753ec 6 källans area 6 kvadratmillimeter
+f68e0ff9 15 1524 cm i källan
+228a705a 51 källans 50,8 mm
+228a705a 76 källans 76,2 mm
+228a705a 61 källans 610 mm
+228a705a 15 källans 15240 mm
+da02f221 230 varning för nätspänning
+da02f221 7 sju dagar i källans namn
