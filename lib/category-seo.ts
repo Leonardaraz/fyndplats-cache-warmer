@@ -651,9 +651,9 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
       "Vinställ för golv och vägg, vinhyllor med glashållare, köksmöbler med vinställ och vinkylar för 12 till 20 flaskor som ställs mellan 5 och 18 °C.",
   },
   "bil-slap": {
-    title: "Domkraft, takräcke & handvinsch – bil och släp",
+    title: "Spännband, dragkrokslås & släpvagnstillbehör",
     description:
-      "Garagedomkrafter och luftdomkrafter, takräcke, takkorg och takväska, handvinschar för båt och trailer, mc-lyftar, dieselvärmare, spännband och lastramper.",
+      "Spännband, kedjespännare och skenor för lasten, dragkrokar och dragkrokslås, lådor och ramper till släpet, släpvagnsflyttare, mc-lyftar och dieselvärmare.",
   },
   bollsport: {
     title: "Basketkorg & rebounder – volleyboll, tennis",
@@ -727,12 +727,277 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
   "verktyg-maskiner": {
     title: "Verktyg & maskiner till verkstaden och garaget",
     description:
-      "Verktygsvagnar och verktygslådor med lås, sågbockar och verkstadsbänkar, väggfräsar, MIG-svets, skjutdörrsbeslag, säckkärror och slangvindor för tryckluft.",
+      "Elverktyg och handverktyg, verkstadsmaskiner, svetsar, kompressorer och högtryckstvättar, verktygsvagnar, säckkärror, stegar och arbetskläder till verkstaden.",
   },
   "bil-garage": {
     title: "Bilutrustning för bilen, släpet och husvagnen",
     description:
       "Domkrafter och bilramper, takräcken och takkorgar, handvinschar, dieselvärmare, mc-lyftar, portabla elbilsladdare och solpaneler för husbil och båt.",
+  },
+
+  // ── De 52 som bara hade kategorinamnet som titel (Leonard 2026-12-25) ───────
+  // VEVOR-trädet, Bygg & Renovering och Företag & Proffs. Titeln följer
+  // sökvolymerna i Sverige (december 2026), och varje varutyp i texterna är
+  // avstämd mot kategorins egen lista samma kväll.
+  "arbetsklader-skydd": {
+    title: "Värmesockor, värmejacka & arbetsstövlar",
+    description:
+      "Värmesockor och värmejacka med laddningsbart batteri, arbetsstövlar med tåhätta, gummistövlar och skyddshjälm med visir för dig som arbetar ute i kylan.",
+  },
+  badrumsrenovering: {
+    title: "Duschset, duschpanel, handfat & badkarsblandare",
+    description:
+      "Duschset med takdusch, duschpaneler, duschdörrar och duschnischer att kakla in, handfat i keramik, badkarsblandare och beröringsfria kranar till badrummet.",
+  },
+  "bat-vattensport": {
+    title: "Båttillbehör – badstege, båtstol & kajakvagn",
+    description:
+      "Båtstegar och bryggstegar, båtstolar, fendrar, ankare, båtstyrning och bränsletank till båten, och kajakvagnar, kajakställ, paddleboard och bogserringar.",
+  },
+  "beslag-jarnvaror": {
+    title: "Lådskenor, bordsben, stolpfästen & brevlådor",
+    description:
+      "Lådskenor med lås eller mjukstängning, bordsben i svart stål, skåpgångjärn, svängbara hjul, hyllkonsoler, stolpfästen för trästolpar, brevlådor och paketlådor.",
+  },
+  bildelar: {
+    title: "Bildelar, rökmaskin & induktionsvärmare",
+    description:
+      "Motorfästen, turbo, avgasdelar och lufthorn till bilen, förarstolar till traktor och truck, och rökmaskiner och induktionsvärmare för dig som mekar själv.",
+  },
+  biltillbehor: {
+    title: "Biltillbehör, växelriktare & starthjälp",
+    description:
+      "Växelriktare som ger 230 V i bilen, starthjälp och batteriladdare, bilförstärkare och subwoofer, bagagemattor, laststänger, bränsledunkar och bärgningsrep.",
+  },
+  bilverktyg: {
+    title: "Bilverktyg – avdragare, däckmaskin & bucklorsats",
+    description:
+      "Avdragare för nav och lager, glidhammare, bucklorsatser, bromsluftare, bördelverktyg, kompressionsprovare, kylsystemtestare, däckverktyg och hjulinställning.",
+  },
+  "butik-evenemang-trafik": {
+    title: "Butiksinredning, farthinder & kabelskydd",
+    description:
+      "Avspärrningsstolpar med band eller sammetsrep, kabelskydd och farthinder i gummi, trafikkoner, kundkorgar, kassalådor, mässdiskar, talarstolar och broschyrställ.",
+  },
+  "bygg-renovering": {
+    title: "Bygg & renovering – VVS, el, golv, dörrar & färg",
+    description:
+      "VVS och pumpar, elskåp och kabelverktyg, fläktar och golvvärme, duschset och handfat, vinylgolv, färgsprutor, skjutdörrar, beslag, ledstänger och väggpaneler.",
+  },
+  "byggmaterial-byggverktyg": {
+    title: "Väggpanel, takplattor, isolering & gipsverktyg",
+    description:
+      "Väggpaneler i 3D och lamell, akustikpaneler, takplattor i PVC, isolering med aluminiumfolie, lövskydd för hängrännan, och verktyg för gips och betong.",
+  },
+  "camping-kylboxar": {
+    title: "Kylbox till bilen, taktält & campingkök",
+    description:
+      "Kylbox med kompressor och bilkylskåp för 12 och 24 V, hårda kylboxar, taktält och uppblåsbara tält, campingkök, campingbord, tältkamin och campingtoalett.",
+  },
+  "domkrafter-billyftar": {
+    title: "Domkraft, garagedomkraft, mc-lyft & pallbockar",
+    description:
+      "Garagedomkraft, flaskdomkraft och luftdomkraft, pallbockar och bilramper, mc-lyft, växellådslyft, släpvagnsdomkraft och telfer för garaget och verkstaden.",
+  },
+  "dorrar-dorrbeslag": {
+    title: "Skjutdörr med beslag, dörrhandtag & kodlås",
+    description:
+      "Skjutdörrar i ladugårdsstil och skjutdörrsbeslag med skena, dörrar som går in i väggen, garderobsdörrar, dörrhandtag, kodlås, panikbeslag och garageportsöppnare.",
+  },
+  "el-installation": {
+    title: "Elskåp, dragfjäder, kabelskalare & värmekamera",
+    description:
+      "Elskåp och kopplingsdosor för utomhusbruk, dragfjäder och dragtråd i glasfiber, kabelskalare, värmekameror, frekvensomriktare och batteriisolatorer för 12 V.",
+  },
+  elverktyg: {
+    title: "Elverktyg – bandsåg, bordssåg & kärnborrmaskin",
+    description:
+      "Bandsågar, bordssågar och kapsågar, kärnborrmaskiner, rivningshammare, gipsslip, betongslip, träfräsar, inspektionskameror och batteridrivna verktyg för bygget.",
+  },
+  "farg-tapet": {
+    title: "Färgspruta, sprutpistol & tält för sprutmålning",
+    description:
+      "Airless färgsprutor på stativ och vagn, sprutpistoler, tryckbehållare för färg, målartält för sprutlackering, linjemålare, presenningar och sandbläster.",
+  },
+  "flakboxar-pickuptillbehor": {
+    title: "Flaklåda, verktygslåda för flak & dieseltank",
+    description:
+      "Flaklådor och verktygslådor i aluminium med lås, lådor till släpet, dieseltankar med 12 V-pump, laststänger, flakställ och presenning till pickup och lastbil.",
+  },
+  "foretag-proffs": {
+    title: "Storkök, butik, salong & labb för företag",
+    description:
+      "Utrustning för företag: rostfria arbetsbord, diskbänkar och slushmaskiner till storköket, avspärrning och kundkorgar till butiken, inredning till salong och labb.",
+  },
+  garageinredning: {
+    title: "Garageinredning – arbetsbänk, hylla & garagegolv",
+    description:
+      "Arbetsbänkar och lagerhyllor, skåp och väggpaneler för verktyg, garagegolv i plattor eller på rulle, däckställ, redskapsställ och garageportsöppnare.",
+  },
+  "glass-is-dessertmaskiner": {
+    title: "Slushmaskin, mjukglassmaskin & ismaskin",
+    description:
+      "Slushmaskiner, mjukglassmaskiner och glassmaskiner med kompressor, maskiner för snöflingeis, sockervaddsmaskiner, chokladsmältare och ismaskiner för kafé och fest.",
+  },
+  "golv-golvverktyg": {
+    title: "Vinylgolv, kakelskärare & golvunderlag",
+    description:
+      "Självhäftande vinylgolv och golvunderlag, golvplattor och dräneringsmattor att koppla ihop, manuella kakelskärare och sugkoppar för att lyfta kakel och glas.",
+  },
+  handverktyg: {
+    title: "Handverktyg, momentnyckel & hylsnyckelsats",
+    description:
+      "Momentnycklar, hylsnyckelsatser och spärrnycklar, bänkskruvstycken och tvingar, nitmutterverktyg, krymptänger, gängsatser, laserinstrument, städ och rörtänger.",
+  },
+  "hantverk-somnad": {
+    title: "Drejskiva, värmepress, vinylskärare & sybord",
+    description:
+      "Drejskivor, värmepressar och muggpressar för tryck, vinylskärare, lasergravörer, knappmaskiner, screentryck, verktyg för läder och smycken och hopfällbara sybord.",
+  },
+  "hemelektronik-tillbehor": {
+    title: "Serverrack, TV-stativ, rattställ & takhögtalare",
+    description:
+      "Serverrack och nätverksskåp, motordriven TV-lyft och TV-stativ på hjul, rattställ och racingstol för simulatorspel, takhögtalare och projektordukar.",
+  },
+  "hogtryckstvattar-rengoring": {
+    title: "Högtryckstvätt på batteri & terrasstvätt",
+    description:
+      "Batteridriven högtryckstvätt, terrasstvätt för altan och uppfart, pumpar och teleskopstavar till högtryckstvätten och ultraljudsrengörare för smycken och delar.",
+  },
+  "husbil-husvagn": {
+    title: "Husvagnstillbehör & husbilstillbehör – trappor",
+    description:
+      "Husbilstrappor och stödblock, nivåkilar och stödplattor, takfläkt för 12 V, överdrag, solskydd till markisen, dörrskydd och ställdon till husvagn och husbil.",
+  },
+  "jakt-fiske": {
+    title: "Jakttält, isfisketält, PCP-pump & strandvagn",
+    description:
+      "Jakttält och jaktstolar i kamouflage, isfisketält med isolering, strandvagn för fiske, håvar och fiskeset, viltlyft, bågskyttemål och pumpar för luftgevär.",
+  },
+  kassaskap: {
+    title: "Kassaskåp & nyckelskåp – kod eller fingeravtryck",
+    description:
+      "Kassaskåp med kodlås, nyckel eller fingeravtryck för hem och kontor, väggkassaskåp för inbyggnad, deponiskåp med inkast och nyckelskåp för företag och föreningar.",
+  },
+  "kompressorer-tryckluft": {
+    title: "Kompressor 12 V, slangvinda & tryckluftsverktyg",
+    description:
+      "Bärbara kompressorer för 12 V, slangvindor och tryckluftsledning, luftslagnycklar, häftpistoler och spikpistoler, sandbläster och pumphuvuden till kompressorn.",
+  },
+  kontorstillbehor: {
+    title: "Monitorarm, whiteboard & etikettskrivare",
+    description:
+      "Monitorarmar, whiteboard i glas, etikettskrivare, arkivskåp och dokumentsorterare, laminatorer, pappersskärare, bindningsmaskiner och ställ för broschyrer.",
+  },
+  "kottkvarnar-charkuteri": {
+    title: "Köttkvarn, korvspruta, skärmaskin & köttbandsåg",
+    description:
+      "Köttkvarnar och korvsprutor i rostfritt stål, skärmaskiner för pålägg och kött, köttmörare, hamburgerpressar och köttbandsågar för hemmet, jägaren och köket.",
+  },
+  "lyft-transport": {
+    title: "Säckkärra, lyftbord, telfer & plattformsvagn",
+    description:
+      "Säckkärror och trappkärror, plattformsvagnar, lyftbord på hjul, telfrar, palldragare, pallgafflar, kranvågar, spännband och kätting för tunga lyft och flyttar.",
+  },
+  "matforvaring-koksorganisering": {
+    title: "Kryddhylla, brödlåda & skafferiskåp till köket",
+    description:
+      "Skafferiskåp, brödlådor i bambu, kryddhyllor, utdragbara hyllor och hörnkarusell, isolerade matlådor för catering och gastronormbehållare i rostfritt stål.",
+  },
+  mattor: {
+    title: "Mattor – tvättbar matta, dörrmatta & tatamimatta",
+    description:
+      "Tvättbara mattor och mjuka plyschmattor, dörrmattor och entrémattor, vikbara tatamimattor i vassgräs, mattunderlägg som håller mattan på plats och mattplattor.",
+  },
+  "pool-spa": {
+    title: "Pooltillbehör – poolpump, sandfilter & poolstege",
+    description:
+      "Poolpumpar och sandfilter, poolvärmepumpar, solskydd och poolduk, stegar och räcken till pool och spa, isbadkar, bastuaggregat och infraröd bastu för hemmet.",
+  },
+  pumpar: {
+    title: "Vattenpump, djupbrunnspump & dränkbar pump",
+    description:
+      "Vattenpumpar för brunn, tomt och källare: djupbrunnspumpar, brunnspumpar med trycktank, dränkbara pumpar och avloppspumpar, cirkulationspumpar och dieselpumpar.",
+  },
+  "salong-spa": {
+    title: "Schampostol, schamposkål & frisörstol för salong",
+    description:
+      "Schampostol och schamposkålar, frisörstol och salongsstation, salongsmattor, handduksvärmare och sminkväska på hjul för frisörer, stylister och små salonger.",
+  },
+  "staket-grindar": {
+    title: "Staket, stängsel, hönsnät, grind & insynsskydd",
+    description:
+      "Stängselnät och hönsnät på rulle, staketstolpar, grindar, öppnare till skjutgrinden, insynsskydd i trä, stål och konstgjord murgröna, elstängsel och säkerhetsgrind.",
+  },
+  "stegar-stallningar": {
+    title: "Stege, teleskopstege, vindstrappa & trappstege",
+    description:
+      "Teleskopstegar och multistegar i aluminium, trappstegar och stegpallar, arbetsplattformar, vindstrappor, brandstegar, stegstöd och gipsstyltor för rätt arbetshöjd.",
+  },
+  "storkok-restaurang": {
+    title: "Storköksutrustning – rostfri diskbänk & fritös",
+    description:
+      "Rostfria arbetsbord och diskbänkar, fritös, stekbord och värmelådor, kylmontrar och slushmaskiner, grönsaksskärare, chafing dish och behållare till storköket.",
+  },
+  svetsning: {
+    title: "MIG-svets, TIG-svets, plasmaskärare & svetsbord",
+    description:
+      "MIG-svets, TIG-svets och elektrodsvets, plasmaskärare, punktsvetsar för plåt och batterier, svetsbord, svetsskärmar och svetsfiltar, svetstråd och lödstationer.",
+  },
+  "takracken-lastbarare": {
+    title: "Takräcke, takbox, takkorg & skidhållare till bil",
+    description:
+      "Takräcken med lås i aluminium, takbox och takväska, takkorgar, hållare för skidor och snowboard, vattentank för taket och toppbox och väskor till motorcykeln.",
+  },
+  "tradgardsanlaggning-konstgras": {
+    title: "Rabattkant, markduk, grusgaller & konstgräs",
+    description:
+      "Rabattkanter i stål, cortenstål och plast, markduk mot ogräs, geotextil och grusgaller till uppfarten, konstgräs på rulle, trampplattor och dammduk.",
+  },
+  tradgardsmaskiner: {
+    title: "Jordfräs, motorsåg, stångsåg & gräsmatteluftare",
+    description:
+      "Elektriska jordfräsar, motorsågar och stångsågar, häcksaxar, jordborrar, plattvibratorer, gräsmatteluftare, redskap att dra efter traktorn och bränsletankar.",
+  },
+  "trall-racken": {
+    title: "Ledstång & trappräcke utomhus – räcken och trall",
+    description:
+      "Ledstänger och trappräcken för utomhusbruk i aluminium, rostfritt stål och smidesjärn, vajerräcke, glasräcke, balusterstänger och trallplattor att knäppa ihop.",
+  },
+  "vard-labb": {
+    title: "Mikroskop, pH-mätare & labbutrustning",
+    description:
+      "Mikroskop med LED-belysning, pH-mätare och TDS-mätare, precisionsvåg, centrifuger, labbvagnar, skelettmodell och ögondusch för skolan, labbet och kliniken.",
+  },
+  "varme-ventilation-ac": {
+    title: "Fläkt & ventilation – kanalfläkt och takfläkt",
+    description:
+      "Kanalfläktar, takfläktar och golvfläktar, ventilationsslang, dieselvärmare och värmekanoner, infravärmare, golvvärmefördelare, sotningssatser och delar till AC.",
+  },
+  verkstadsmaskiner: {
+    title: "Verkstadspress, svarv, planhyvel & blästerskåp",
+    description:
+      "Hydrauliska verkstadspressar, metallsvarv och träsvarv, planhyvlar och borrpressar, blästerskåp, maskiner som bockar och klipper plåt och lasergravörer.",
+  },
+  verkstadsutrustning: {
+    title: "Fettspruta, oljesug, lastramper & motorstativ",
+    description:
+      "Fettsprutor och oljesugar, spilloljetankar, bränslepumpar och dieseltankar, lastramper, hjulvagnar för bil, motorstativ, krypbrädor och uppblåsbar lackbox.",
+  },
+  verktygstillbehor: {
+    title: "Hålsåg, kärnborr, sågblad & aluminiumprofiler",
+    description:
+      "Hålsågar och kärnborr för betong och stål, diamantklingor, sågblad och bitssatser, stativ till sågar, svarvchuckar, borrslipare och aluminiumprofiler med T-spår.",
+  },
+  vinschar: {
+    title: "Vinsch – elvinsch 12 V, handvinsch & vinschrep",
+    description:
+      "Elvinschar för 12 V till fyrhjuling, terrängbil och trailer, handvinschar med rem, vinschrep och vajer, kastblock, schacklar, bärgningsremmar och bärgningsbrädor.",
+  },
+  "vvs-vatten": {
+    title: "VVS – diskho, avloppsrensare & vattenutkastare",
+    description:
+      "Diskhoar i rostfritt stål, avloppsrensare och maskiner mot stopp, avloppskameror, rörverktyg, frostsäkra vattenposter, dräneringsrännor och vattenfilter.",
   },
 };
 
@@ -741,98 +1006,11 @@ export function categorySeo(slug: string): CategorySeo | undefined {
   return CATEGORY_SEO[slug];
 }
 
-// ── Ingress för kategorier som ännu saknar sökordstitel ──────────────────────
-//
-// 37 av 168 kategorisidor visade mallraden "Noga utvalda fynd inom
-// badrumsrenovering." under rubriken (mätt på sajten 2026-11-18): avdelningarna
-// Bygg & Renovering och Företag & Proffs och de underkategorier som kom med
-// VEVOR-sortimentet. En post i CATEGORY_SEO kräver också redaktionell text i
-// lib/category-content.ts (intro och FAQ), och den görs när sidan poleras. Tills
-// dess bär de här raderna sidans ingress och metabeskrivning. Titeln är orörd:
-// en sökordstitel väljs med sökdata, inte i förbigående.
-//
-// Samma krav som beskrivningarna ovan: sant mot sortimentet (varje text är
-// skriven ur sidans egen A–Ö-lista 2026-11-18), unik, 110–165 tecken, ingen
-// markup. När en kategori får sin post i CATEGORY_SEO ska raden bort härifrån;
-// lib/category-seo.test.ts fäller om en slug står på båda ställena.
-export const CATEGORY_INGRESS: Record<string, string> = {
-  "bygg-renovering":
-    "VVS och pumpar, el och installation, värme och ventilation, badrumsrenovering, golv, färgsprutor, skjutdörrsbeslag, beslag och byggmaterial till renoveringen.",
-  "foretag-proffs":
-    "Arbetsbord och diskhoar i rostfritt stål till storköket, avspärrningsstolpar och kabelramper till butik och evenemang, mikroskop och labbvagnar till labbet.",
-  badrumsrenovering:
-    "Duschdörrar och skjutdörrar till badkar, duschpaneler och duschset med takdusch, infällda duschnischer, handfat i keramik, badkarsblandare och sensorkranar.",
-  "beslag-jarnvaror":
-    "Bordsben i svart stål, svängbara hjul med broms, nivelleringshjul, lådskenor, skåpgångjärn, skåpknoppar, stolpfästen och brevlådor för montering i dörr eller vägg.",
-  biltillbehor:
-    "Bagagemattor och insynsskydd till utvalda bilmodeller, sätesöverdrag, hjullås, bärgningsremmar, växelriktare, verktygslåda för lastbilsflak och golfbilsöverdrag.",
-  bilverktyg:
-    "Avdragare för hjulnav och hjullager, glidhammare och bucklorsatser, bördelverktyg för bromsrör, kompressions- och kylsystemtestare, däckverktyg och slagnycklar.",
-  "butik-evenemang-trafik":
-    "Avspärrningsstolpar med band och sammetsrep, kabelramper och farthinder i gummi, kassalådor, kundkorgar, mässdiskar, serveringsfönster och bagagevagnar för hotell.",
-  "byggmaterial-byggverktyg":
-    "Väggpaneler i 3D och lamell, takplattor i PVC, polykarbonatpaneler, isoleringsrullar och rännskydd, och gipsverktyg som flatbox, gipsstyltor och avjämningskniv.",
-  "bat-vattensport":
-    "Båtstegar, båtstolar, fendrar, ankare, bränsletank och bimini-överdrag till båten, och kajakvagnar, kajakstolar, takställ för kajaker och pump till paddleboard.",
-  "camping-kylboxar":
-    "Kompressorkylboxar och bilkylskåp på 38 till 60 liter, kylboxar i hårdplast, tält i canvas, campingkök och campingbord, campingstolar och campingtoaletter.",
-  "dorrar-dorrbeslag":
-    "Skjutdörrar i ladugårdsstil, skjutdörrsbeslag med skena, skensatser för vikbara dörrar, dörrhandtag, brevlådor, paketlådor, grindbeslag och remsgardiner i klar PVC.",
-  "el-installation":
-    "Kabeldragare och dragtråd i glasfiber, kabelskalare, kabelhållare för spolar, kopplingsdosor och elskåp i rostfritt stål, värmekameror och handhållna vindmätare.",
-  elverktyg:
-    "Bandsågar, kap- och geringssåg, bandslip, kompakt träfräs, kärnborrmaskin för våtborrning, sladdlöst multiverktyg, polermaskin för bil och inspektionskameror.",
-  "farg-tapet":
-    "Luftlösa färgsprutor på stativ och vagn, HVLP-sprutpistoler, tryckbehållare för färg, lackeringstält för spraymålning, linjemålare och presenning som skyddar golvet.",
-  garageinredning:
-    "Arbetsbänkar med träskiva, lagerhyllor och förvaringsskåp i stål, garagegolv i plattor och på rulle, hållare för trädgårdsredskap och parkeringsstopp i gummi.",
-  "golv-golvverktyg":
-    "Självhäftande vinylgolv, mattplattor, golvunderlägg och dräneringsmattor, dansgolv i PVC, manuella kakelskärare och sugkoppar för att lyfta glas och granit.",
-  handverktyg:
-    "Hylsnyckelsatser, tång- och skiftnyckelsatser, tvingar, rörtänger och rörpressverktyg, gängreparationssatser, mätklockor och självnivellerande laser med grön stråle.",
-  "hantverk-somnad":
-    "Drejskivor, sybord med förvaring, knappmaskiner, muggpressar för sublimering, polermaskiner och valsverk för smycken, stansmaskiner för läder och silkscreenramar.",
-  "kompressorer-tryckluft":
-    "Luftslagnycklar i 1/2 och 1 tum, kompressorpumpar, bärbar kompressor för 12 V, sandbläster på 40 liter, pneumatisk häftpistol, luftpistol och tryckluftsledning.",
-  kontorstillbehor:
-    "Monitorarmar för en eller två skärmar, arkivskåp och dokumentsorterare, whiteboard i glas, tidskriftsställ, laminator, kambindningsmaskin och pappersgiljotin för A4.",
-  "lyft-transport":
-    "Säckkärror, plattformsvagnar och fatvagnar, kättingtelfrar och kranvågar, pallgafflar och gaffelförlängningar, panelvagnar för skivor och stocklyftare.",
-  "matforvaring-koksorganisering":
-    "Skafferiskåp, kryddhyllor och hörnkaruseller, brödlådor, ingrediensbehållare på hjul, gastronormbehållare i rostfritt stål och isolerade matbärare för catering.",
-  "pool-spa":
-    "Locklyft och trappor till spabadet, poolräcken i rostfritt stål, sandfilter, poolborstar och rengöringskit, solskydd för poolen och vattenrutschkanor för barn.",
-  pumpar:
-    "Avloppspumpar och maceratorpump för gråvatten, hydroforpump med trycktank, handpumpar i gjutjärn för brunnen, vattenpumpar för 12 V, bränslepumpar och vakuumpumpar.",
-  "staket-grindar":
-    "Svetsat trådnät och hönsnät på rulle, staketstolpar, stolpdrivare och stolpdragare, insynsskydd, säkerhetsgrind, grindbeslag, markankare och elstängselaggregat.",
-  "storkok-restaurang":
-    "Arbetsbord, diskhoar och hyllor i rostfritt stål, kylmontrar, dryckesdispensrar och slushmaskiner, grönsaksskärare, hamburgerpress och bagarställ till storköket.",
-  svetsning:
-    "MIG-svets på 200 A, punktsvetsar för batterier, svetsbord på hjul, svetsskärm med tre paneler, vinda för svetskablar, lödstation och utsug för lödrök.",
-  "takracken-lastbarare":
-    "Takräcken med lastkorg, takbox och takväskor, skidhållare med lås och lastnät till bilen, och toppboxar, sadelväskor och sidoväskor till motorcykeln.",
-  "tradgardsanlaggning-konstgras":
-    "Ogräsduk i flera bredder, rabattkanter i cortenstål, galvaniserat stål och plast, grusgaller, stigplattor, konstgräsplattor och utrullbar trädgårdsgång i cederträ.",
-  tradgardsmaskiner:
-    "Elektriska jordfräsar, gräsmatteluftare och krattor att dra efter traktorn, gräsmattevält, sladdlös häcksax, lövblås med ryggsele och sågverk för motorsåg.",
-  verkstadsmaskiner:
-    "Arborpressar och hydraulisk verkstadspress, mini-metallsvarv, glidvalsar och rullbockare för plåt, kryssbord för borr och fräs, delningshuvud och linjärskenor.",
-  verkstadsutrustning:
-    "Hylsnyckelsatser och spärrnycklar, lastramper i stål och aluminium, hjulvagnar för bil, motorcykelställ, oljesug och oljepump, fettspruta och krypstol.",
-  verktygstillbehor:
-    "Sågbockar och rullstativ, stativ till bordssåg, kärnborr och hålsågar, SDS Plus-mejslar, sågblad till multiverktyg, spännhylssatser, svarvchuckar och frässlädar.",
-  vinschar:
-    "Elvinschar för 12 V, handvinschar med rem, handdragare med spärr, talja med rep, kastblock och vinschkabel i stål, och bärgningsremmar och bärgningsbrädor.",
-  "vvs-vatten":
-    "Rörbockare och rörställ, avloppsrensare med rensspiral, diskhoar i rostfritt stål, frostfria utomhuskranar, dräneringsrännor med galler, brunnslock och hydroforpump.",
-  "vard-labb":
-    "Mikroskop från monokulära till trinokulära, precisionsvåg, pH- och TDS-mätare, destillationssats i borosilikatglas, labbvagnar, skelettmodeller och ögondusch.",
-  "varme-ventilation-ac":
-    "Infravärmare på 2 500 och 3 000 W, kanalfläktar och ventilationsslang, utsugsfläkt, tornfläkt, golvvärmefördelare, koldioxidmätare och tillbehör till dieselvärmare.",
-};
-
-/** Kategorins egen beskrivning: sökordsposten om den finns, annars ingressen. */
+/**
+ * Kategorins egen beskrivning, som sidan visar under rubriken och skickar till
+ * Google. undefined för en kategori som är nyare än filen: då visar sidan sin
+ * mallrad. Varje kategori i menyn ska ha en (lib/category-seo.test.ts fäller).
+ */
 export function kategoriBeskrivning(slug: string): string | undefined {
-  return CATEGORY_SEO[slug]?.description ?? CATEGORY_INGRESS[slug];
+  return CATEGORY_SEO[slug]?.description;
 }
