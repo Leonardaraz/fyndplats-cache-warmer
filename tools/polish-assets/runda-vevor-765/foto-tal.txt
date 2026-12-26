@@ -1,0 +1,13 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+6cad20ce 12 fyra skenor och åtta ändkåpor
+77ced3ba 3 tre knivar
+9b52f2cc 38 3,8 cm i källan
+9b52f2cc 62 6,2 cm i källan
+6887edcd 11,4 volym
+422a063a 4 fyra monteringshål
+422a063a 2 två nycklar
+e06ea638 595 rattstödets lägsta höjd
+e06ea638 755 rattstödets högsta höjd
+4bc829bf 12 sex par
+4bc829bf 3 justering i tre led
