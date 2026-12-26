@@ -1,0 +1,53 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+458ba4c6 4 mått, steg och vikt för den längre modellen ur variantspecifikationen
+458ba4c6 5 mått, steg och vikt för den längre modellen ur variantspecifikationen
+458ba4c6 161 mått, steg och vikt för den längre modellen ur variantspecifikationen
+458ba4c6 127 mått, steg och vikt för den längre modellen ur variantspecifikationen
+458ba4c6 7,8 mått, steg och vikt för den längre modellen ur variantspecifikationen
+458ba4c6 5,4 mått, steg och vikt för den längre modellen ur variantspecifikationen
+1938bbc0 2000 längd och rakhet för den längre skenan ur variantspecifikationen
+1938bbc0 0,1 längd och rakhet för den längre skenan ur variantspecifikationen
+1938bbc0 4 längd och rakhet för den längre skenan ur variantspecifikationen
+b8c7a06b 1067 nätmått och vikt för övriga storlekar ur variantspecifikationen
+b8c7a06b 1829 nätmått och vikt för övriga storlekar ur variantspecifikationen
+b8c7a06b 1219 nätmått och vikt för övriga storlekar ur variantspecifikationen
+b8c7a06b 1676 nätmått och vikt för övriga storlekar ur variantspecifikationen
+b8c7a06b 1372 nätmått och vikt för övriga storlekar ur variantspecifikationen
+b8c7a06b 3,1 nätmått och vikt för övriga storlekar ur variantspecifikationen
+b8c7a06b 8,77 nätmått och vikt för övriga storlekar ur variantspecifikationen
+b8c7a06b 4 nätmått och vikt för övriga storlekar ur variantspecifikationen
+b8c7a06b 5 nätmått och vikt för övriga storlekar ur variantspecifikationen
+b8c7a06b 195 nätmått och vikt för övriga storlekar ur variantspecifikationen
+c788ed70 700 längder och last för övriga längder ur variantspecifikationen
+c788ed70 750 längder och last för övriga längder ur variantspecifikationen
+c788ed70 850 längder och last för övriga längder ur variantspecifikationen
+c788ed70 900 längder och last för övriga längder ur variantspecifikationen
+c788ed70 1000 längder och last för övriga längder ur variantspecifikationen
+c788ed70 1500 längder och last för övriga längder ur variantspecifikationen
+c788ed70 38,6 längder och last för övriga längder ur variantspecifikationen
+c788ed70 85,7 längder och last för övriga längder ur variantspecifikationen
+c788ed70 70 längder och last för övriga längder ur variantspecifikationen
+c788ed70 150 längder och last för övriga längder ur variantspecifikationen
+c788ed70 10 längder och last för övriga längder ur variantspecifikationen
+c788ed70 000 längder och last för övriga längder ur variantspecifikationen
+c788ed70 114 längder och last för övriga längder ur variantspecifikationen
+c38ed2b5 493 mått, antal och vikt för det kvadratiska 2-packet ur variantspecifikationen
+c38ed2b5 1,34 mått, antal och vikt för det kvadratiska 2-packet ur variantspecifikationen
+c38ed2b5 2 mått, antal och vikt för det kvadratiska 2-packet ur variantspecifikationen
+4fe62fcc 1820 längder, bredder, vikter för övriga varianter ur variantspecifikationen
+4fe62fcc 2130 längder, bredder, vikter för övriga varianter ur variantspecifikationen
+4fe62fcc 140 längder, bredder, vikter för övriga varianter ur variantspecifikationen
+4fe62fcc 12,9 längder, bredder, vikter för övriga varianter ur variantspecifikationen
+4fe62fcc 26,6 längder, bredder, vikter för övriga varianter ur variantspecifikationen
+4fe62fcc 30,7 längder, bredder, vikter för övriga varianter ur variantspecifikationen
+4fe62fcc 36,2 längder, bredder, vikter för övriga varianter ur variantspecifikationen
+4fe62fcc 4 längder, bredder, vikter för övriga varianter ur variantspecifikationen
+4fe62fcc 2 längder, bredder, vikter för övriga varianter ur variantspecifikationen
+4fe62fcc 20 längder, bredder, vikter för övriga varianter ur variantspecifikationen
+4fe62fcc 3 längder, bredder, vikter för övriga varianter ur variantspecifikationen
+ef78c7b1 5 djupet ur användningstipset
+ef78c7b1 10 djupet ur användningstipset
+f8be0477 3,6 motorvolym i litermått ur fordonslistan
+f8be0477 6 motorvolym i litermått ur fordonslistan
+f8be0477 12 motorvolym i litermått ur fordonslistan

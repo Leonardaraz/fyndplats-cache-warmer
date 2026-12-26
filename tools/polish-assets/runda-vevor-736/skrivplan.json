@@ -1,0 +1,627 @@
+{
+ "runda": "runda-vevor-736",
+ "produkter": [
+  {
+   "kort": "458ba4c6",
+   "pid": "458ba4c6-05b7-407f-a708-8be41d2c3a30",
+   "namn": "Trappräcke i rostfritt stål, ställbar vinkel, för 2 till 5 steg",
+   "slug": "trappracke-rostfritt-stallbar",
+   "html": "<p>Ett ledstångsräcke i blankt rostfritt stål som ger stöd vid entrétrappan, även där trappan står fritt.</p>\n\n<h2>Två längder</h2>\n<p>Välj 3,5 fot för 2 till 3 trappsteg eller 5,4 fot för 4 till 5 trappsteg.</p>\n\n<h2>Ställbar vinkel</h2>\n<p>Vinkeln går att ställa från 0 till 45 grader så att räcket följer trappans lutning.</p>\n\n<h2>Tål väder</h2>\n<p>Räcket är gjort av 304 rostfritt stål med spegelblank yta och torkas rent med vatten och trasa.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Rostfritt 304-stål</p></li>\n<li><p>Tål upp till 200 kg</p></li>\n<li><p>Vinkel 0 till 45 grader</p></li>\n<li><p>För 2 till 3 eller 4 till 5 steg</p></li>\n<li><p>Skruvar och verktyg medföljer</p></li>\n<li><p>Fästs i betong, tegel eller trä</p></li>\n<li><p>Spegelblank yta</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått 3,5 fot:</span> 106 x 86 cm, 72 cm mellan stolparna</p></li>\n<li><p><span style=\"font-weight: 700\">Mått 5,4 fot:</span> 161 x 86 cm, 127 cm mellan stolparna</p></li>\n<li><p><span style=\"font-weight: 700\">Rör:</span> 5,1 cm, 1,2 mm gods</p></li>\n<li><p><span style=\"font-weight: 700\">Fotplatta:</span> 8,5 cm, 3 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Borrhål:</span> 9 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 6,3 eller 7,8 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Maxlast:</span> 200 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av räcket med vatten och en mjuk trasa.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken längd ska jag välja?</span></p>\n<p>3,5 fot passar 2 till 3 steg och 5,4 fot passar 4 till 5 steg.</p>\n<p><span style=\"font-weight: 700\">Var kan det monteras?</span></p>\n<p>På trappor av betong, tegel eller trä, inomhus och utomhus.</p>\n<p><span style=\"font-weight: 700\">Går vinkeln att ändra?</span></p>\n<p>Ja, från 0 till 45 grader.</p>\n<p><span style=\"font-weight: 700\">Måste det fästas i en vägg?</span></p>\n<p>Räcket står på egna fötter och skruvas fast i trappan.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Belasta räcket med högst 200 kg och dra åt alla skruvar ordentligt.</li>\n</ul>",
+   "seoTitel": "Trappräcke i rostfritt stål, ställbar vinkel | Fyndplats",
+   "seoBesk": "Ledstång i 304 rostfritt stål för entrétrappan, med vinkel 0 till 45 grader, last upp till 200 kg och två längder för 2 till 5 steg.",
+   "media": [
+    {
+     "id": "b379ce_b473ff7774644bf69b486791a8920b27~mv2.jpg",
+     "altText": "Rostfritt ledstångsräcke med två stolpar och mellanstag"
+    },
+    {
+     "id": "b379ce_23227801ecbc42c7a2749244671fc72e~mv2.jpg",
+     "altText": "Räcket monterat vid en entrétrappa med rosor"
+    },
+    {
+     "id": "b379ce_324f0a95f6384f19b638a14e59820b52~mv2.jpg",
+     "altText": "Räcket med skruvar, expanderbultar och nyckel"
+    },
+    {
+     "id": "b379ce_379c040be04b49888a7c2de6b9be4dcd~mv2.jpg",
+     "altText": "Räcket sett snett från sidan"
+    },
+    {
+     "id": "b379ce_ff8b501c9d7841c8bb2964e3656dfd03~mv2.jpg",
+     "altText": "Räcket sett framifrån"
+    },
+    {
+     "id": "b379ce_f9edc3b16b3949c8b50f0659d52aaf3c~mv2.jpg",
+     "altText": "Medföljande skruvar och verktyg"
+    },
+    {
+     "id": "b379ce_9bafd0ee82464eaba8a43d342f88d1c3~mv2.jpg",
+     "altText": "Skruvar och verktyg till det längre räcket"
+    },
+    {
+     "id": "b379ce_fcba7518df3a4f59a7ca8f97a7831f06~mv2.jpg",
+     "altText": "Räcket monterat vid en trappa i kvällsljus"
+    },
+    {
+     "id": "b379ce_d5abb8a28f7c49d69f293b2c48125e15~mv2.jpg",
+     "altText": "Det längre räcket med tillbehör"
+    },
+    {
+     "id": "b379ce_28f2d36a591b46378f18f6cf84556ecb~mv2.jpg",
+     "altText": "Det längre räcket sett framifrån"
+    },
+    {
+     "id": "b379ce_7aebd4cf40df4af1b7a5ec8fbce3bd41~mv2.jpg",
+     "altText": "Det längre räcket sett snett från sidan"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Trall & räcken"
+   ],
+   "varianter": 2,
+   "textHash": "39db2c878c05d471",
+   "textTecken": 2094
+  },
+  {
+   "kort": "1938bbc0",
+   "pid": "1938bbc0-1e7b-4429-89f9-2daf6337e64f",
+   "namn": "Linjärskenor HGR20 med 4 glidblock, 2 st, 1000 eller 2000 mm",
+   "slug": "linjarskenor-hgr-glidblock",
+   "html": "<p>Två linjärskenor med fyra glidblock för en jämn och styrd rörelse i egna byggen och maskiner.</p>\n\n<h2>Jämn gång</h2>\n<p>Kullagrade block glider tyst och med låg friktion längs skenan.</p>\n\n<h2>Rak och noggrann</h2>\n<p>Skenorna är härdade till HRC 58 till 62 och har jämna hålavstånd för enkel montering.</p>\n\n<h2>Två längder</h2>\n<p>Välj 1000 eller 2000 mm beroende på hur lång väg maskinen ska gå.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Två skenor och fyra glidblock</p></li>\n<li><p>HGR20 med skenbredd 20 mm</p></li>\n<li><p>Längd 1000 eller 2000 mm</p></li>\n<li><p>Kullagrade block</p></li>\n<li><p>Rostskyddad yta</p></li>\n<li><p>Ändkåpor och skenklämmor</p></li>\n<li><p>För fräs, 3D-skrivare och skärbord</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Antal:</span> 2 skenor och 4 block</p></li>\n<li><p><span style=\"font-weight: 700\">Blocktyp:</span> HGH20CA</p></li>\n<li><p><span style=\"font-weight: 700\">Skenbredd:</span> 20 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Längd:</span> 1000 eller 2000 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Rakhet:</span> 0,05 mm per 1000 mm eller 0,1 mm per 2000 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Hårdhet:</span> HRC 58 till 62</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Kolstål och aluminium</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Håll skenorna rena från spån och damm och smörj blocken regelbundet.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vad får jag i satsen?</span></p>\n<p>Två skenor, fyra glidblock, ändkåpor och skenklämmor.</p>\n<p><span style=\"font-weight: 700\">Vilka längder finns?</span></p>\n<p>1000 mm och 2000 mm.</p>\n<p><span style=\"font-weight: 700\">Vad kan jag bygga med dem?</span></p>\n<p>Fräsmaskiner, 3D-skrivare, skärmaskiner och andra byggen med rak rörelse.</p>\n<p><span style=\"font-weight: 700\">Rostar de?</span></p>\n<p>Den elektropläterade ytan skyddar mot rost, även i fuktiga källare.</p>",
+   "seoTitel": "Linjärskenor HGR20 med 4 glidblock, 2 st | Fyndplats",
+   "seoBesk": "Två linjärskenor HGR20 med fyra kullagrade glidblock HGH20CA för fräs, 3D-skrivare och egna byggen. Längd 1000 eller 2000 mm.",
+   "media": [
+    {
+     "id": "b379ce_cae8afe751e8402e944c71667bfdd0bf~mv2.jpg",
+     "altText": "Två linjärskenor med fyra svarta glidblock"
+    },
+    {
+     "id": "b379ce_15300e9f841645d5ac2391842cfd5150~mv2.jpg",
+     "altText": "Närbild på ett glidblock på skenan"
+    },
+    {
+     "id": "b379ce_14df7d0156d3478aa0f0728579f2fd9f~mv2.jpg",
+     "altText": "Skenorna och ett löst glidblock"
+    },
+    {
+     "id": "b379ce_e51f4abac8fc4272b5b553da5311bd2c~mv2.jpg",
+     "altText": "Skenorna sedda uppifrån"
+    },
+    {
+     "id": "b379ce_a0cc0eaf04ca4d67879bc6e415d84eb7~mv2.jpg",
+     "altText": "Skenorna diagonalt med block"
+    },
+    {
+     "id": "b379ce_12c11f04cfb3484687d7aa70a5facc2a~mv2.jpg",
+     "altText": "Närbild på glidblocket med smörjnippel"
+    },
+    {
+     "id": "b379ce_c02f092a6ac841c3b0409d0aae3579fa~mv2.jpg",
+     "altText": "De längre skenorna med fyra block"
+    },
+    {
+     "id": "b379ce_f2db9c133c134b3cb145a1b77bb7fd92~mv2.jpg",
+     "altText": "Närbild på blocket på den längre skenan"
+    },
+    {
+     "id": "b379ce_451fcb99e68e4ec39a13bd8422ddc370~mv2.jpg",
+     "altText": "De längre skenorna och ett löst block"
+    },
+    {
+     "id": "b379ce_b8cc6ecee51b44a8b097528255e230b4~mv2.jpg",
+     "altText": "De längre skenorna sedda uppifrån"
+    },
+    {
+     "id": "b379ce_d23571a12e7b49679c9af4f9a478f086~mv2.jpg",
+     "altText": "De längre skenorna diagonalt"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Verkstadsmaskiner"
+   ],
+   "varianter": 2,
+   "textHash": "f712b83bfec382c6",
+   "textTecken": 1942
+  },
+  {
+   "kort": "b8c7a06b",
+   "pid": "b8c7a06b-48f7-41c6-bf75-47ab631cc0cb",
+   "namn": "Studsnät för baseboll och softboll, fem storlekar",
+   "slug": "studsnat-baseboll-softboll",
+   "html": "<p>Ett studsnät för baseboll och softboll som skickar tillbaka bollen så att du kan träna ensam.</p>\n\n<h2>Fem storlekar</h2>\n<p>Varje storlek har sin egen ram, från ett dubbelsidigt nät till ett böjt nät och ett med målruta.</p>\n\n<h2>Träna kast och fångst</h2>\n<p>Ändra vinkeln och öva på höga bollar, hårda slag och markbollar.</p>\n\n<h2>Stadig stålram</h2>\n<p>Ramen är byggd av kolstål och nätet av PE, och markpinnar håller nätet på plats.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Fem storlekar att välja</p></li>\n<li><p>Stålram och PE-nät</p></li>\n<li><p>Markpinnar medföljer</p></li>\n<li><p>Går att fälla ihop</p></li>\n<li><p>För baseboll och softboll</p></li>\n<li><p>Träna ensam eller i lag</p></li>\n<li><p>För trädgården och planen</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Nätmått:</span> 914 x 1372, 1067 x 1829, 1219 x 1676, 1219 x 1372 eller 1219 x 1829 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Ram:</span> Kolstål Q195</p></li>\n<li><p><span style=\"font-weight: 700\">Nät:</span> PE-lina</p></li>\n<li><p><span style=\"font-weight: 700\">Vinklar:</span> 4 eller 5 lägen på de flesta storlekar</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> Från 3,1 till 8,77 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Skaka av jord och gräs och förvara nätet torrt när säsongen är slut.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken storlek ska jag välja?</span></p>\n<p>Mindre nät passar trädgården, medan de största ger en bredare träffyta.</p>\n<p><span style=\"font-weight: 700\">Går vinkeln att ändra?</span></p>\n<p>Ja, på de flesta storlekar finns 4 eller 5 lägen, och det minsta nätet vänds mellan två sidor.</p>\n<p><span style=\"font-weight: 700\">Hur står det stadigt?</span></p>\n<p>Med markpinnar som slås ner i marken.</p>\n<p><span style=\"font-weight: 700\">Går det att ta med sig?</span></p>\n<p>Ja, det fälls ihop.</p>",
+   "seoTitel": "Studsnät för baseboll och softboll, 5 storlekar | Fyndplats",
+   "seoBesk": "Rebounder med stålram och PE-nät för baseboll och softboll. Fem storlekar med egna ramar, markpinnar och vinklar att träna från.",
+   "media": [
+    {
+     "id": "b379ce_9c65e00630fe48e1a7981cbd1d365693~mv2.jpg",
+     "altText": "Rött och svart studsnät med markpinnar"
+    },
+    {
+     "id": "b379ce_79656fd682a64326923330b678ae590a~mv2.jpg",
+     "altText": "Nätet uppställt på en gräsplan"
+    },
+    {
+     "id": "b379ce_c097e6fc7e5d4650888d5dff10d57539~mv2.jpg",
+     "altText": "Nätet framifrån med markpinnar"
+    },
+    {
+     "id": "b379ce_66481b2189324668a0d0918b2ec81779~mv2.jpg",
+     "altText": "Nätet sett snett från sidan"
+    },
+    {
+     "id": "b379ce_c895af2b7928400884ec4f42d59df41c~mv2.jpg",
+     "altText": "Nätet sett från sidan"
+    },
+    {
+     "id": "b379ce_a6c6711057fa431ca2efb85527cd7c0f~mv2.jpg",
+     "altText": "Nätet sett framifrån"
+    },
+    {
+     "id": "b379ce_ddfd500323ed441db237952cb9747d33~mv2.jpg",
+     "altText": "Ljust studsnät med röd målruta"
+    },
+    {
+     "id": "b379ce_767da8cd415b4991b6160c71a7f6bf6b~mv2.jpg",
+     "altText": "Ljusa nätet uppställt på gräs"
+    },
+    {
+     "id": "b379ce_54f5bc4f3e7d4e468a29bd28ac1fbc68~mv2.jpg",
+     "altText": "Ljusa nätet med markpinnar"
+    },
+    {
+     "id": "b379ce_39050b99efbf48aca079df333bc12121~mv2.jpg",
+     "altText": "Ljusa nätet sett snett"
+    },
+    {
+     "id": "b379ce_93442f129d4c416891e45314fb95d246~mv2.jpg",
+     "altText": "Ljusa nätet sett framifrån"
+    },
+    {
+     "id": "b379ce_964a25b7020441f392bbb74b982f93c3~mv2.jpg",
+     "altText": "Ljusa nätet rakt framifrån"
+    },
+    {
+     "id": "b379ce_6b30b92d45904cb9b9d19b88a702fb7d~mv2.jpg",
+     "altText": "Böjt rött studsnät med tillbehör"
+    },
+    {
+     "id": "b379ce_ea11d73c300a431ca44d6af1f80e8cd1~mv2.jpg",
+     "altText": "Böjda nätet uppställt på gräs"
+    },
+    {
+     "id": "b379ce_f0a4bf50d5e741d79c634b2dcdd7e11d~mv2.jpg",
+     "altText": "Böjda nätet snett framifrån med tillbehör"
+    },
+    {
+     "id": "b379ce_8aed17efb4274b88b9b983fe1f03e7d3~mv2.jpg",
+     "altText": "Böjda nätet sett snett"
+    },
+    {
+     "id": "b379ce_f612a8fd595f472ca05ac6d2043c6000~mv2.jpg",
+     "altText": "Böjda nätet sett från sidan"
+    },
+    {
+     "id": "b379ce_94b20fd41af74937a25f367b37b5c44d~mv2.jpg",
+     "altText": "Böjda nätet framifrån"
+    },
+    {
+     "id": "b379ce_c94a9af75e4b47c5989f281ec9955255~mv2.jpg",
+     "altText": "Gult studsnät med öppen ruta i mitten"
+    },
+    {
+     "id": "b379ce_6a241cc0d39a4fc6aae4588ebfa65aff~mv2.jpg",
+     "altText": "Gula nätet uppställt på gräs"
+    },
+    {
+     "id": "b379ce_5dcae5c879034d1f9862a41c49ea7d53~mv2.jpg",
+     "altText": "Gula nätet med tillbehör"
+    },
+    {
+     "id": "b379ce_abe8b5b95cf244a9a254cc53748acc84~mv2.jpg",
+     "altText": "Gula nätet sett snett"
+    },
+    {
+     "id": "b379ce_e38bbe22f4b44c9bbb1f45efb333c86f~mv2.jpg",
+     "altText": "Gula nätet sett från sidan"
+    },
+    {
+     "id": "b379ce_0b4f9a50b5794f2598fa92732be74d51~mv2.jpg",
+     "altText": "Gula nätet framifrån"
+    },
+    {
+     "id": "b379ce_8207f1b41c564231823577a32442952e~mv2.jpg",
+     "altText": "Svart studsnät med målruta och tillbehör"
+    },
+    {
+     "id": "b379ce_3ca689caa68f4692807a878d962e9f2b~mv2.jpg",
+     "altText": "Svarta nätet uppställt på gräs"
+    },
+    {
+     "id": "b379ce_9888a33b878f445f9f500bcd9223267b~mv2.jpg",
+     "altText": "Svarta nätet framifrån med tillbehör"
+    },
+    {
+     "id": "b379ce_058c5516f01d4fca822612be73189830~mv2.jpg",
+     "altText": "Svarta nätet sett snett"
+    },
+    {
+     "id": "b379ce_6eeafab43e6d48a098d57f2d4c05395f~mv2.jpg",
+     "altText": "Svarta nätet sett från sidan"
+    },
+    {
+     "id": "b379ce_4d5c0bd4fd164673b771780243a04c20~mv2.jpg",
+     "altText": "Svarta nätet rakt framifrån"
+    }
+   ],
+   "kat": [
+    "Sport & Fritid",
+    "Bollsport"
+   ],
+   "varianter": 5,
+   "textHash": "27222d286252e4f3",
+   "textTecken": 1875
+  },
+  {
+   "kort": "c788ed70",
+   "pid": "c788ed70-62db-4ab2-9090-40e563f117da",
+   "namn": "Lådskenor för tung last, helt utdragbara, 70 till 150 cm",
+   "slug": "ladskenor-tung-last-utdragbara",
+   "html": "<p>Ett par kraftiga lådskenor som drar ut lådan helt, också med tunga saker i.</p>\n\n<h2>Hela lådan fram</h2>\n<p>Tre delar skjuter ut så att du når längst bak i lådan.</p>\n\n<h2>Tyst och smidigt</h2>\n<p>Dubbla rader med kullager rullar jämnt, och nylondelar dämpar när lådan stängs.</p>\n\n<h2>Sju längder</h2>\n<p>Välj från 70 till 150 cm efter lådans djup, med sidomontering och vanliga hålavstånd.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Klarar upp till 114 kg</p></li>\n<li><p>Helt utdragbara i tre delar</p></li>\n<li><p>Sju längder</p></li>\n<li><p>Sidomonterade</p></li>\n<li><p>Kullager i dubbla rader</p></li>\n<li><p>Zinkpläterat stål</p></li>\n<li><p>Skruvar medföljer</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Längder:</span> 700, 750, 800, 850, 900, 1000 eller 1500 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Maxlast:</span> 114 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Last helt utdragna:</span> Från 38,6 till 85,7 kg beroende på längd</p></li>\n<li><p><span style=\"font-weight: 700\">Tjocklek:</span> 2 mm kolstål Q235B</p></li>\n<li><p><span style=\"font-weight: 700\">Profil:</span> 53 x 19,5 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Yta:</span> Zinkpläterad</p></li>\n<li><p><span style=\"font-weight: 700\">Cykler:</span> Upp till 10 000</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka rent skenorna från damm och spån med jämna mellanrum.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilken längd ska jag välja?</span></p>\n<p>Välj en skena som är lika lång som eller kortare än lådans djup.</p>\n<p><span style=\"font-weight: 700\">Hur mycket håller de?</span></p>\n<p>Upp till 114 kg, och med lådan helt utdragen mellan 38,6 och 85,7 kg beroende på längd.</p>\n<p><span style=\"font-weight: 700\">Hur monteras de?</span></p>\n<p>På lådans sidor, med vanliga hålavstånd som passar många skåp.</p>\n<p><span style=\"font-weight: 700\">Var passar de?</span></p>\n<p>I köksskåp, verktygsbänkar, husbilar, pickupförvaring och industriskåp.</p>",
+   "seoTitel": "Lådskenor för tung last, 70 till 150 cm | Fyndplats",
+   "seoBesk": "Kraftiga lådskenor i zinkpläterat stål, helt utdragbara med kullager. Klarar upp till 114 kg. Sju längder från 70 till 150 cm.",
+   "media": [
+    {
+     "id": "b379ce_c010a76ecd90494996a0eb0173354239~mv2.jpg",
+     "altText": "Två lådskenor och skruvar"
+    },
+    {
+     "id": "b379ce_fb710011f3a84fb6933c669165c2c01a~mv2.jpg",
+     "altText": "Skenorna liggande framifrån"
+    },
+    {
+     "id": "b379ce_6daea870856f48fcb16a88c6c3ef1cd3~mv2.jpg",
+     "altText": "Skenorna diagonalt"
+    },
+    {
+     "id": "b379ce_c578d48662304b989ef3c37c8e172e05~mv2.jpg",
+     "altText": "Skenorna sedda från baksidan"
+    },
+    {
+     "id": "b379ce_e1f4cf337cc54d99935a33d37c96de69~mv2.jpg",
+     "altText": "Två långa lådskenor med skruvar"
+    },
+    {
+     "id": "b379ce_0918bb64dc7e4b55982c926e345e036f~mv2.jpg",
+     "altText": "Långa skenorna framifrån"
+    },
+    {
+     "id": "b379ce_5184c2f9cec343f490a10a90596551c2~mv2.jpg",
+     "altText": "Långa skenorna diagonalt"
+    },
+    {
+     "id": "b379ce_25aee4d2be024a998d24e5cb65593040~mv2.jpg",
+     "altText": "Långa skenorna från baksidan"
+    },
+    {
+     "id": "b379ce_9bafc056e4ad4964b4bb6bfc771a67c8~mv2.jpg",
+     "altText": "Skenorna på den medellånga längden med skruvar"
+    },
+    {
+     "id": "b379ce_eab6596c810f4d20b9b6147c30fc412e~mv2.jpg",
+     "altText": "Skenorna sedda framifrån"
+    },
+    {
+     "id": "b379ce_f4b020b2743740f08f50ad57b850ab3e~mv2.jpg",
+     "altText": "Skenorna snett"
+    },
+    {
+     "id": "b379ce_484294fa32cf4649934c0e2d42a32d6b~mv2.jpg",
+     "altText": "Skenorna från baksidan"
+    },
+    {
+     "id": "b379ce_405ca0e9c5a1496f9de4dcdc986d81d0~mv2.jpg",
+     "altText": "Skenorna i nästa längd med skruvar"
+    },
+    {
+     "id": "b379ce_5f4f2cea5c7347998a10bcd8e4e4dace~mv2.jpg",
+     "altText": "Skenorna framifrån i samma längd"
+    },
+    {
+     "id": "b379ce_78cc09e74b0f4202ba5dde6a0b76f81b~mv2.jpg",
+     "altText": "Skenorna snett uppifrån"
+    },
+    {
+     "id": "b379ce_7786fd20b76541c0adedcb3ede7d98ae~mv2.jpg",
+     "altText": "Skenorna från baksidan i samma längd"
+    },
+    {
+     "id": "b379ce_0911e7ffac67477a9f73ece8ad0e8eff~mv2.jpg",
+     "altText": "Ännu en längd med skruvar"
+    },
+    {
+     "id": "b379ce_db4a3df707644edbaa22034dd8ab2625~mv2.jpg",
+     "altText": "Skenorna sedda rakt framifrån"
+    },
+    {
+     "id": "b379ce_ad1cd6bee8b24bb288aedbd769d927be~mv2.jpg",
+     "altText": "Skenorna diagonalt med öppna ändar"
+    },
+    {
+     "id": "b379ce_8721e193ba4c44c690b34b2713603c94~mv2.jpg",
+     "altText": "Skenornas baksida med hål"
+    },
+    {
+     "id": "b379ce_298de361f40f4a82a421e04d0c9eea79~mv2.jpg",
+     "altText": "Kortare skenor med skruvar"
+    },
+    {
+     "id": "b379ce_f381606c09cd463b80d60b91dc254076~mv2.jpg",
+     "altText": "Kortare skenorna framifrån"
+    },
+    {
+     "id": "b379ce_39d7f8ac97194d89bb602ff05a854165~mv2.jpg",
+     "altText": "Kortare skenornas baksida"
+    },
+    {
+     "id": "b379ce_460ac0fd9bed4b409d6c93e97c432a06~mv2.jpg",
+     "altText": "Kortare skenorna diagonalt"
+    },
+    {
+     "id": "b379ce_2a344e2f60734ccca0b21032f746d0bc~mv2.jpg",
+     "altText": "De kortaste skenorna med skruvar"
+    },
+    {
+     "id": "b379ce_40218e2d9270455f9067c9a03e9e42d7~mv2.jpg",
+     "altText": "Kortaste skenorna framifrån"
+    },
+    {
+     "id": "b379ce_51c08d636cc44924b12f6d752ddfbbce~mv2.jpg",
+     "altText": "Kortaste skenorna diagonalt"
+    },
+    {
+     "id": "b379ce_ccd1f5715aad4886a0b15b20480c52df~mv2.jpg",
+     "altText": "Kortaste skenornas baksida"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Beslag & järnvaror"
+   ],
+   "varianter": 7,
+   "textHash": "389a499610182767",
+   "textTecken": 1985
+  },
+  {
+   "kort": "c38ed2b5",
+   "pid": "c38ed2b5-7df8-4772-8619-e21b579d0a0f",
+   "namn": "Fettfilter för storkök i rostfritt stål, 6-pack eller 2-pack",
+   "slug": "fettfilter-storkok-rostfritt",
+   "html": "<p>Fettfilter i rostfritt stål för köksfläkten i storkök, restaurang eller food truck.</p>\n\n<h2>Fångar fettet</h2>\n<p>Tre rännor och tio avlopp samlar upp oljan och låter luften passera.</p>\n\n<h2>Lätt att ta ur</h2>\n<p>Handtag på två sidor gör filtren enkla att lyfta i och ur.</p>\n\n<h2>Diskas enkelt</h2>\n<p>Tvätta med tvål och vatten eller kör dem i diskmaskinen.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>430 rostfritt stål</p></li>\n<li><p>393 x 493 eller 493 x 493 mm</p></li>\n<li><p>Paket med 6 eller 2 filter</p></li>\n<li><p>Handtag på två sidor</p></li>\n<li><p>Tål diskmaskin</p></li>\n<li><p>Tre rännor för fett</p></li>\n<li><p>För restaurangkök och food truck</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Storlekar:</span> 393 x 493 x 45 mm (6 st) eller 493 x 493 x 45 mm (2 st)</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Rostfritt stål 430</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt per filter:</span> 1,12 kg eller 1,34 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Typ:</span> Baffelfilter</p></li>\n<li><p><span style=\"font-weight: 700\">Skötsel:</span> Tål diskmaskin</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Tvätta filtren med tvål och vatten eller i diskmaskin och låt dem torka före montering.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka mått finns?</span></p>\n<p>393 x 493 mm i 6-pack och 493 x 493 mm i 2-pack, båda 45 mm djupa.</p>\n<p><span style=\"font-weight: 700\">Får jag en köksfläkt med?</span></p>\n<p>Köksfläkten köps separat. Du får filtren.</p>\n<p><span style=\"font-weight: 700\">Tål de diskmaskin?</span></p>\n<p>Ja, de går att köra i en vanlig diskmaskin.</p>\n<p><span style=\"font-weight: 700\">Hur tar man ur dem?</span></p>\n<p>Lyft med de två handtagen och dra ut filtret.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Rengör filtren regelbundet, fettavlagringar kan börja brinna.</li>\n</ul>",
+   "seoTitel": "Fettfilter för storkök, rostfritt | Fyndplats",
+   "seoBesk": "Baffelfilter i 430 rostfritt stål för köksfläktar i restaurang och food truck. 393 x 493 mm eller 493 x 493 mm, tål diskmaskin.",
+   "media": [
+    {
+     "id": "b379ce_c1330a0a00664d048892173ef043715b~mv2.jpg",
+     "altText": "Sex fettfilter i rostfritt stål på rad"
+    },
+    {
+     "id": "b379ce_ab8a703bfccb4278a3722da496355f41~mv2.jpg",
+     "altText": "Filtren monterade i en fläkt i ett storkök"
+    },
+    {
+     "id": "b379ce_c9884e39722540dea5e4295e1e83b36e~mv2.jpg",
+     "altText": "Ett filter framifrån med handtag"
+    },
+    {
+     "id": "b379ce_ad58c313cab64ec59f7e827427c5767d~mv2.jpg",
+     "altText": "Filtret sett snett uppifrån"
+    },
+    {
+     "id": "b379ce_1f45a8c5368041e7bb06eb608ca8b1d4~mv2.jpg",
+     "altText": "Baksidan av filtret med handtag"
+    },
+    {
+     "id": "b379ce_9f148ed98428405b9e504846e70d23d3~mv2.jpg",
+     "altText": "Två kvadratiska filter"
+    },
+    {
+     "id": "b379ce_41dba95e7fb54c2f84bd196972a5d23e~mv2.jpg",
+     "altText": "Kvadratiska filter monterade i ett kök"
+    },
+    {
+     "id": "b379ce_42ae853c086541ecb618948d7bc50f31~mv2.jpg",
+     "altText": "Två filter framifrån"
+    },
+    {
+     "id": "b379ce_0764e6a902d24e968c26040cf7f69d52~mv2.jpg",
+     "altText": "Två filter snett framifrån"
+    },
+    {
+     "id": "b379ce_16e1dba65d2944a7bd364fbc7c18332a~mv2.jpg",
+     "altText": "Två filter staplade"
+    },
+    {
+     "id": "b379ce_02c386bde8ca4d1c897128da5b5961a4~mv2.jpg",
+     "altText": "Kvadratiskt filter från baksidan"
+    }
+   ],
+   "kat": [
+    "Företag & Proffs",
+    "Storkök & restaurang"
+   ],
+   "varianter": 2,
+   "textHash": "a1fd2c81dd09d329",
+   "textTecken": 1881
+  },
+  {
+   "kort": "4fe62fcc",
+   "pid": "4fe62fcc-b564-47fa-819e-472437c29b91",
+   "namn": "Gaffelförlängare till truck, 1520 till 2130 mm, upp till 2086 kg",
+   "slug": "gaffelforlangare-truck-orange",
+   "html": "<p>Gaffelförlängare i stål som gör gafflarna längre när lasten är bred eller djup.</p>\n\n<h2>Sitter fast</h2>\n<p>Bottenlåset och en 20 mm hög rektangulär låsögla håller förlängarna på plats även på ojämnt underlag.</p>\n\n<h2>Snabb montering</h2>\n<p>Träd på dem och säkra i tre steg för hand.</p>\n\n<h2>Fyra mått</h2>\n<p>Välj 1520, 1820 eller 2130 mm i längd, med bredd 115 mm, eller 1820 mm med 140 mm bredd.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Klarar upp till 2086,5 kg</p></li>\n<li><p>Q235 stål</p></li>\n<li><p>Bottenlås och låsögla</p></li>\n<li><p>Monteras för hand</p></li>\n<li><p>Fyra längder och bredder</p></li>\n<li><p>Orange lack</p></li>\n<li><p>Säljs som ett par</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Längder:</span> 1520, 1820 eller 2130 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Innerbredd:</span> 115 mm, eller 140 mm på en modell</p></li>\n<li><p><span style=\"font-weight: 700\">Passar gafflar:</span> Upp till 10,2 cm breda, 12,9 cm för 140 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Q235 stål</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 21,4, 26,6, 30,7 eller 36,2 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Maxlast:</span> 2086,5 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Orange</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av förlängarna efter användning och se över låsen innan du lyfter.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka gafflar passar?</span></p>\n<p>De 115 mm breda passar gafflar upp till 10,2 cm, den 140 mm breda passar upp till 12,9 cm.</p>\n<p><span style=\"font-weight: 700\">Hur monteras de?</span></p>\n<p>Träd på dem, säkra låset och bygeln i tre steg.</p>\n<p><span style=\"font-weight: 700\">Hur mycket får de bära?</span></p>\n<p>Högst 2086,5 kg, och truckens egen lyftkapacitet sätter också gränsen.</p>\n<p><span style=\"font-weight: 700\">Säljs de styckvis?</span></p>\n<p>De säljs som ett par.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Lyft högst 2086,5 kg och håll dig inom truckens egen kapacitet.</li>\n</ul>",
+   "seoTitel": "Gaffelförlängare till truck, par, stål | Fyndplats",
+   "seoBesk": "Orange gaffelförlängare i stål med bottenlås och låsögla för pallgafflar. Längder från 1520 till 2130 mm, upp till 2086,5 kg.",
+   "media": [
+    {
+     "id": "b379ce_8aeea3713ab94fcaa403d71f2f89b35d~mv2.jpg",
+     "altText": "Två orange gaffelförlängare bredvid varandra"
+    },
+    {
+     "id": "b379ce_6ac815b06aeb4264b5abf84f3ca6239b~mv2.jpg",
+     "altText": "Förlängarna framför en truck med en låda"
+    },
+    {
+     "id": "b379ce_410c846b3c154b718b28f114b86a7c1c~mv2.jpg",
+     "altText": "Förlängarna diagonalt"
+    },
+    {
+     "id": "b379ce_fbc0273e410449e4bb9bbd5f256c8927~mv2.jpg",
+     "altText": "Förlängarna framifrån med logga"
+    },
+    {
+     "id": "b379ce_d83f8b362a724eb6a7ca2397ac00e53f~mv2.jpg",
+     "altText": "Förlängarna sedda från undersidan"
+    },
+    {
+     "id": "b379ce_27b419ef8ba74022b38b3d1d7bf791c9~mv2.jpg",
+     "altText": "Längre förlängare framför en truck"
+    },
+    {
+     "id": "b379ce_25244720caf94681874c2794bcae04e0~mv2.jpg",
+     "altText": "Längre förlängarna diagonalt"
+    },
+    {
+     "id": "b379ce_514e04da2a624a39ac15bd919cc1650f~mv2.jpg",
+     "altText": "Längre förlängarna med logga"
+    },
+    {
+     "id": "b379ce_25eb2b07b9684ac7ba2ac29bf4a2a98d~mv2.jpg",
+     "altText": "Längre förlängarna uppifrån"
+    },
+    {
+     "id": "b379ce_489fa8bec19549e0a81fc2daf547432f~mv2.jpg",
+     "altText": "Förlängare i ett annat mått"
+    },
+    {
+     "id": "b379ce_5358320cd66a4757a4d1190ba519f32a~mv2.jpg",
+     "altText": "Förlängarna bredvid en truck"
+    },
+    {
+     "id": "b379ce_d926965f57ec4004b03eea2bc16372f7~mv2.jpg",
+     "altText": "Förlängarna snett framifrån"
+    },
+    {
+     "id": "b379ce_d5aab39e968d4ee5b5372492b1835104~mv2.jpg",
+     "altText": "Förlängarna sedda från sidan"
+    },
+    {
+     "id": "b379ce_d73753a8a9704cf9a4e80f34e3a08312~mv2.jpg",
+     "altText": "Förlängarna diagonalt i ett annat mått"
+    },
+    {
+     "id": "b379ce_1b5b3c68fd954385aa7c8d745cec354b~mv2.jpg",
+     "altText": "Långa förlängare bredvid en truck"
+    },
+    {
+     "id": "b379ce_89e6d1850e6c4b2ca53462cd6c74c257~mv2.jpg",
+     "altText": "Långa förlängarna liggande"
+    },
+    {
+     "id": "b379ce_4f899774527546b485f3e3cd50433e14~mv2.jpg",
+     "altText": "Långa förlängarna framifrån"
+    },
+    {
+     "id": "b379ce_b627d18e881641358303ce3c2ad6395f~mv2.jpg",
+     "altText": "Långa förlängarnas öppna ändar"
+    }
+   ],
+   "kat": [
+    "Verktyg & Maskiner",
+    "Lyft & transport"
+   ],
+   "varianter": 4,
+   "textHash": "20423c57f66d5966",
+   "textTecken": 2064
+  },
+  {
+   "kort": "ef78c7b1",
+   "pid": "ef78c7b1-4574-4b12-b792-d5a45f45ed5b",
+   "namn": "Eldglas 4,5 kg, klart och reflekterande, 12,7 mm",
+   "slug": "eldglas-klart-reflekterande",
+   "html": "<p>Klart, reflekterande eldglas som glittrar i elden och döljer brännarrören.</p>\n\n<h2>Härdat glas</h2>\n<p>Glaset är härdat och tillverkat av kvartssand och tål upp till 600 grader och håller färg och form.</p>\n\n<h2>Ren eld</h2>\n<p>Glasbitarna är rökfria, luktfria och askfria.</p>\n\n<h2>Fler användningar</h2>\n<p>Bitarna fungerar även som dekor i trädgården.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>4,5 kg klart eldglas</p></li>\n<li><p>Bitar på 12,7 mm</p></li>\n<li><p>Härdat glas</p></li>\n<li><p>Tål upp till 600 grader</p></li>\n<li><p>Reflekterande yta</p></li>\n<li><p>Till eldstad och eldfat</p></li>\n<li><p>Dekor även i trädgården</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 4,5 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Storlek:</span> 12,7 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Härdat glas av kvartssand</p></li>\n<li><p><span style=\"font-weight: 700\">Temperatur:</span> Upp till 600 grader</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Klar, reflekterande</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Skölj glaset med en blandning av lika delar vatten och vinäger och låt det torka helt innan du eldar igen.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur tjockt lager ska jag lägga?</span></p>\n<p>Fyll på till 5 till 10 cm djup.</p>\n<p><span style=\"font-weight: 700\">Tål glaset värmen?</span></p>\n<p>Ja, upp till 600 grader.</p>\n<p><span style=\"font-weight: 700\">Hur rengör jag det?</span></p>\n<p>Med lika delar vatten och vinäger, och sedan torka helt.</p>\n<p><span style=\"font-weight: 700\">Ger det rök eller aska?</span></p>\n<p>Glaset i sig är fritt från rök, lukt och aska.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Glaset ska vara helt torrt innan det hettas upp, fukt kan få bitarna att spricka.</li>\n</ul>",
+   "seoTitel": "Eldglas 4,5 kg, klart och reflekterande | Fyndplats",
+   "seoBesk": "Härdat eldglas i 12,7 mm bitar som glittrar i eldstaden och döljer gasrör. Tål upp till 600 grader och är rökfritt.",
+   "media": [
+    {
+     "id": "b379ce_4efa8704aadd427ebdfef04a8a63a9fc~mv2.jpg",
+     "altText": "Klart reflekterande eldglas i en hög"
+    },
+    {
+     "id": "b379ce_7b2d4b6fe48c456f8e82bdfee787f79b~mv2.jpg",
+     "altText": "Eldglaset i ett fyrkantigt eldbord"
+    },
+    {
+     "id": "b379ce_616ecbfb59e94398984784ebf061a327~mv2.jpg",
+     "altText": "Närbild på de klara glasbitarna"
+    },
+    {
+     "id": "b379ce_988af3c2f4e34ed5a67aa194efe8220a~mv2.jpg",
+     "altText": "En hög med glasbitar sedd uppifrån"
+    },
+    {
+     "id": "b379ce_8292849d415d47349cf5bff92bad000a~mv2.jpg",
+     "altText": "Glasbitar i närbild mot vit botten"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Eldkorgar & eldstäder"
+   ],
+   "sku": "FP-eldglas-klart",
+   "variantId": "f5a11171-b799-4ffd-be44-41cdcfff69ce",
+   "textHash": "cdde4346329cfe66",
+   "textTecken": 1810
+  },
+  {
+   "kort": "f8be0477",
+   "pid": "f8be0477-7f26-412b-84e3-c0aa4699ab82",
+   "namn": "Generator 12 V till Buick, Chevrolet, GMC och Saturn 3,6 liter",
+   "slug": "generator-buick-chevrolet-gmc",
+   "html": "<p>En ersättningsgenerator som ger laddning när den gamla har gett upp.</p>\n\n<h2>Passar vissa bilmodeller</h2>\n<p>Buick Enclave Base 3,6 liter 2012 till 2013, Chevrolet Traverse LT 3,6 liter 2009 till 2016, GMC Acadia SLT 3,6 liter 2007 till 2015 och Saturn Outlook V6 3,6 liter 2007 till 2010.</p>\n\n<h2>Stabil laddning</h2>\n<p>Generatorn ger 12 volt likström och har en remskiva med 6 spår.</p>\n\n<h2>Tål värme</h2>\n<p>Aluminiumhus med kylfläkt och kopparlindning leder bort värmen.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Ersättning för originalet</p></li>\n<li><p>12 volt</p></li>\n<li><p>Remskiva med 6 spår</p></li>\n<li><p>Aluminiumhus</p></li>\n<li><p>Kylfläkt</p></li>\n<li><p>Kopparlindning</p></li>\n<li><p>170 A laddström</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 12 V likström</p></li>\n<li><p><span style=\"font-weight: 700\">Ström:</span> 170 A</p></li>\n<li><p><span style=\"font-weight: 700\">Remskiva:</span> 6 spår</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Aluminiumhus, lindning i koppar</p></li>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 175 x 145 x 200 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 7,25 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Kontrollera att remmen är hel och rätt spänd när generatorn byts.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka bilar passar den?</span></p>\n<p>Se listan över Buick, Chevrolet, GMC och Saturn under Passar vissa bilmodeller.</p>\n<p><span style=\"font-weight: 700\">Vilken spänning ger den?</span></p>\n<p>12 volt likström med upp till 170 A.</p>\n<p><span style=\"font-weight: 700\">Vilka tecken tyder på fel generator?</span></p>\n<p>Svåra starter, tänd batterilampa och svaga lampor kan vara tecken på det.</p>\n<p><span style=\"font-weight: 700\">Hur många spår har remskivan?</span></p>\n<p>Sex spår.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Lossa batteriets minuspol före byte av generator.</li>\n</ul>",
+   "seoTitel": "Generator till Buick, Chevrolet, GMC, Saturn | Fyndplats",
+   "seoBesk": "Ersättningsgenerator på 12 volt för Buick Enclave, Chevrolet Traverse, GMC Acadia och Saturn Outlook med 3,6-litersmotor.",
+   "media": [
+    {
+     "id": "b379ce_bfcde3c860584f518ef5f71051469a48~mv2.jpg",
+     "altText": "Generator i aluminium med svart remskiva"
+    },
+    {
+     "id": "b379ce_d02664cda58b45fd9b4ea74e43b43f98~mv2.jpg",
+     "altText": "Sprängskiss över generatorns delar"
+    },
+    {
+     "id": "b379ce_f1eed72ee7eb4bf6b1a0ad4f77ef30eb~mv2.jpg",
+     "altText": "Generatorn snett med remskivan framåt"
+    },
+    {
+     "id": "b379ce_ea24304d9a4648fdab5f144f1f43c209~mv2.jpg",
+     "altText": "Generatorn sedd från sidan"
+    },
+    {
+     "id": "b379ce_7b4e0eeb718f464fbd5574328ad6bb5f~mv2.jpg",
+     "altText": "Generatorn sedd snett uppifrån"
+    }
+   ],
+   "kat": [
+    "Bil & Garage",
+    "Bildelar"
+   ],
+   "sku": "FP-generator-gm-v",
+   "variantId": "abb7a99d-c263-49d9-bafe-f73e631c96ae",
+   "textHash": "3d7dfcc1f33cd2e7",
+   "textTecken": 1953
+  }
+ ]
+}
