@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { danskBygge } from "./lib/dk/bygge.ts";
 import { LAND } from "./lib/land.ts";
 
 // Landet läses redan här, så att ett stavfel i NEXT_PUBLIC_LAND stoppar bygget i
@@ -457,4 +458,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default LAND.kod === "DK" ? danskBygge(nextConfig) : nextConfig;

@@ -38,10 +38,22 @@ test("ett annat land kör bara det som står i listan, och listan nämner bara j
   assert.equal(korsJobbet("ett-nytt-jobb", "DK"), false);
 });
 
-test("varje schema i vercel.json går till ett jobb i app/api/cron", () => {
+// Ett annat lands jobb finns bara i det landets bygge (.dk.ts, lib/dk/bygge.ts). I det
+// svenska svarar adressen 404.
+const andraLandsJobb = readdirSync("app/(dk)/api/cron");
+
+test("varje schema i vercel.json går till ett jobb som finns", () => {
   for (const { path } of scheman) {
     const m = path.match(/^\/api\/cron\/([a-z0-9-]+)(\?.*)?$/);
-    assert.ok(m && jobb.includes(m[1]), path);
+    assert.ok(m && (jobb.includes(m[1]) || andraLandsJobb.includes(m[1])), path);
+  }
+});
+
+test("☠️ ett annat lands jobb har ett eget namn och kan inte hamna i det svenska bygget", () => {
+  for (const namn of andraLandsJobb) {
+    assert.match(namn, /^dk-/);
+    assert.equal(jobb.includes(namn), false, namn);
+    assert.deepEqual(readdirSync(`app/(dk)/api/cron/${namn}`), ["route.dk.ts"]);
   }
 });
 

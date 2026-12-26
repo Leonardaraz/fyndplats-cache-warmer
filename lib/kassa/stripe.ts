@@ -301,14 +301,29 @@ export async function aterbetalaDel(laddning: string, ore: number, nyckel: strin
   return stripeAnrop<{ id: string; status: string }>("POST", "/refunds", { charge: laddning, amount: ore, reason: "requested_by_customer", metadata }, nyckel);
 }
 
-/** Kontots återbetalningar skapade efter `sedanSek`, med betalningens metadata (vilken order). */
-export async function listaAterbetalningar(sedanSek: number, maxSidor = 2): Promise<{ id: string; metadata: Record<string, string> | null }[]> {
-  const rader = await listaAlla<{ id: string; payment_intent: string | { metadata?: Record<string, string> } | null }>(
+export interface Aterbetalningsrad {
+  id: string;
+  /** Betalningens metadata: vilken order och vilken kassa. */
+  metadata: Record<string, string> | null;
+  status: string;
+  ore: number;
+  skapadSek: number;
+}
+
+/** Kontots återbetalningar skapade efter `sedanSek`. */
+export async function listaAterbetalningar(sedanSek: number, maxSidor = 2): Promise<Aterbetalningsrad[]> {
+  const rader = await listaAlla<{ id: string; status: string; amount: number; created: number; payment_intent: string | { metadata?: Record<string, string> } | null }>(
     "/refunds",
     { created: { gte: sedanSek }, expand: ["data.payment_intent"] },
     maxSidor,
   );
-  return rader.map((r) => ({ id: r.id, metadata: typeof r.payment_intent === "object" && r.payment_intent ? (r.payment_intent.metadata ?? null) : null }));
+  return rader.map((r) => ({
+    id: r.id,
+    metadata: typeof r.payment_intent === "object" && r.payment_intent ? (r.payment_intent.metadata ?? null) : null,
+    status: r.status,
+    ore: r.amount,
+    skapadSek: r.created,
+  }));
 }
 
 /** En tvist: kunden har bestridit betalningen hos sin bank eller hos Klarna. */

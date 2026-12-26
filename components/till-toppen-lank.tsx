@@ -11,10 +11,10 @@
  * En <button>: det finns ingen adress att gå till. Stilen kommer från
  * `.fbar a,.fbar button`.
  */
-export function TillToppenLank() {
+export function TillToppenLank({ text = "Till toppen" }: { text?: string }) {
   return (
     <button type="button" className="fbar-topp" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
-      Till toppen <span aria-hidden="true">↑</span>
+      {text} <span aria-hidden="true">↑</span>
     </button>
   );
 }

@@ -40,13 +40,14 @@ function tsxFiler(rot: string): string[] {
   return ut;
 }
 
-const KOMPONENTEN = join("components", "tidigare-pris.tsx");
+/** En per land: uttrycket och reglerna är olika (lib/tidigare-pris.ts och lib/dk/tilbud.ts). */
+const KOMPONENTERNA = [join("components", "tidigare-pris.tsx"), join("components", "dk", "foerpris.tsx")];
 const filer = [...tsxFiler("app"), ...tsxFiler("components")];
 
 test("inget överstruket belopp renderas utanför komponenten", () => {
   const fynd: string[] = [];
   for (const fil of filer) {
-    if (fil === KOMPONENTEN) continue;
+    if (KOMPONENTERNA.includes(fil)) continue;
     const kallkod = readFileSync(fil, "utf8")
       // Kommentarer får nämna taggarna (card-gallery.tsx skriver "<del>" om en adressdel).
       .replace(/\/\*[\s\S]*?\*\//g, "")
@@ -83,6 +84,6 @@ test("ytorna som visar ett tidigare pris går genom komponenten", () => {
 });
 
 test("komponenten stryker bara beloppet, aldrig uttrycket", () => {
-  const kallkod = readFileSync(KOMPONENTEN, "utf8");
+  const kallkod = readFileSync(KOMPONENTERNA[0], "utf8");
   assert.match(kallkod, /<span className="tidigare-pris-uttryck">\{kort \? UTTRYCK_KORT : `\$\{UTTRYCK_LANG\}:`\}<\/span>\{" "\}\s*<s>\{belopp\}<\/s>/);
 });

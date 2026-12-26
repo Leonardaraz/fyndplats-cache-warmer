@@ -1,0 +1,121 @@
+// Det sökmotorer, AI-tjänster och jämförelsesajter läser: robots, sidkartan, llms.txt,
+// flödena och hreflang-kartan. Ren modul.
+//
+// ☠️ I läget stängd säger inget av det något om butiken. I läget visning syns sidorna,
+// men ingenting erbjuds till försäljning: flödena och hreflang väntar tills den öppnar.
+
+import { bildIStorlek } from "./billede.ts";
+import { absolut, bolag, DK } from "./butik.ts";
+import { MINST_FOR_GOOGLE, variantPris, visasForGoogle, type Katalog } from "./katalog.ts";
+import { tillatelser, type Installningar, type Lage } from "./lage.ts";
+import { graenser, stiAf } from "./prissider.ts";
+import { returOpsummering } from "./retur.ts";
+import { tilbud } from "./tilbud.ts";
+
+type Butik = Pick<Katalog, "varor" | "priser" | "kort" | "kategorier" | "avdelningar" | "listor">;
+
+export const INFOSIDER = ["/kundeservice", "/levering", "/returnering", "/reklamation", "/fortryd-aftale", "/om-os", "/handelsbetingelser", "/privatlivspolitik", "/cookies"];
+const IKKE_FOR_ROBOTTER = ["/kasse", "/kurv", "/favoritter", "/ordre", "/soeg", "/api/", "/feed/"];
+
+export function robotsTxt(lage: Lage): string {
+  if (!tillatelser(lage).google) return "User-agent: *\nDisallow: /\n";
+  return ["User-agent: *", ...IKKE_FOR_ROBOTTER.map((s) => `Disallow: ${s}`), "", `Sitemap: ${absolut("/sitemap.xml")}`, ""].join("\n");
+}
+
+const xml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+interface Side {
+  sti: string;
+  billede?: string;
+  dato?: string;
+}
+/** Alle sider, søgemaskinerne må finde. Tom, når butikken er stængt. */
+export function sider(b: Butik, lage: Lage, guider: { slug: string; dato: string }[] = [], fund = 0): Side[] {
+  if (!tillatelser(lage).google) return [];
+  return [
+    { sti: "/" },
+    { sti: "/kategorier" },
+    ...[...b.listor].filter(([, l]) => visasForGoogle(l)).map(([id]) => ({ sti: `/kategori/${id}` })),
+    ...[...b.listor].flatMap(([id, l]) => { const g = graenser(l).at(-1); return g ? [{ sti: `/kategori/${id}/${stiAf(g)}` }] : []; }),
+    ...[...b.kort.values()].map((k) => ({ sti: `/produkt/${k.adress}`, ...(k.bild ? { billede: bildIStorlek(k.bild, 1200) } : {}) })),
+    ...(visasForGoogle(tilbud(b.kort.values())) ? [{ sti: "/tilbud" }] : []),
+    ...(fund >= MINST_FOR_GOOGLE ? [{ sti: "/dagens-fund" }] : []),
+    ...(guider.length ? [{ sti: "/blog" }, ...guider.map((g) => ({ sti: `/blog/${g.slug}`, dato: g.dato }))] : []),
+    ...INFOSIDER.map((sti) => ({ sti })),
+  ];
+}
+
+export function sidkort(...a: Parameters<typeof sider>): string {
+  const rader = sider(...a).map(({ sti, billede, dato }) => `<url><loc>${xml(absolut(sti))}</loc>${dato ? `<lastmod>${dato}</lastmod>` : ""}${billede ? `<image:image><image:loc>${xml(billede)}</image:loc></image:image>` : ""}</url>`);
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${rader.join("\n")}\n</urlset>\n`;
+}
+
+export type Flodesnavn = "google" | "pricerunner" | "gowish";
+const AXLER: Record<string, string> = { farve: "color", mål: "size", størrelse: "size", længde: "size", materiale: "material" };
+
+/** Google Shoppings format. PriceRunner och GoWish läser samma, men bara varor i lager. */
+export function flode(b: Butik, lage: Lage, navn: Flodesnavn): string | null {
+  if (lage !== "oppen") return null;
+  const poster: string[] = [];
+  for (const kort of b.kort.values()) {
+    const v = b.varor.get(kort.id)!;
+    const kategori = b.kategorier.get(v.kategori);
+    const afdeling = kategori?.avdelning ? b.kategorier.get(kategori.avdelning) : undefined;
+    for (const x of v.varianter) {
+      const { pris, lager } = variantPris(b.priser.get(v._id), x.id);
+      if (pris === null || (navn !== "google" && lager === 0)) continue;
+      const billede = v.bilder[x.bild ?? 0] ?? v.bilder[0];
+      const flere = v.bilder.filter((y) => y.id !== billede.id).slice(0, 8);
+      const felter: [string, string][] = [
+        ["id", x.id],
+        ["title", [v.namn, ...x.val].join(", ").slice(0, 150)],
+        ["description", v.beskrivning],
+        ["link", absolut(`/produkt/${v.adress}${v.varianter.length > 1 ? `?variant=${x.id}` : ""}`)],
+        ["image_link", bildIStorlek(billede, 1200)],
+        ...flere.map((y): [string, string] => ["additional_image_link", bildIStorlek(y, 1200)]),
+        ["price", `${pris.toFixed(2)} ${DK.valuta}`],
+        ["availability", lager > 0 ? "in_stock" : "out_of_stock"],
+        ["condition", "new"],
+        ["brand", "Fyndplats"],
+        ["identifier_exists", "no"],
+        ["product_type", [afdeling?.namn, kategori?.namn].filter(Boolean).join(" > ")],
+        ...(v.varianter.length > 1 ? ([["item_group_id", v._id]] as [string, string][]) : []),
+        ...v.val.flatMap((a, i): [string, string][] => (AXLER[a.namn.toLowerCase()] ? [[AXLER[a.namn.toLowerCase()], x.val[i]]] : [])),
+        ...(v.paket?.kg ? ([["shipping_weight", `${v.paket.kg} kg`]] as [string, string][]) : []),
+      ];
+      poster.push(
+        `<item>\n${felter.map(([k, t]) => `  <g:${k}>${xml(t)}</g:${k}>`).join("\n")}\n  <g:shipping>\n    <g:country>${DK.kod}</g:country>\n    <g:price>0.00 ${DK.valuta}</g:price>\n  </g:shipping>\n</item>`,
+      );
+    }
+  }
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n<channel>\n<title>Fyndplats</title>\n<link>${absolut("/")}</link>\n<description>Fyndplats, varer til hjem og have</description>\n${poster.join("\n")}\n</channel>\n</rss>\n`;
+}
+
+export function llmsTxt(b: Butik, inst: Installningar): string {
+  if (!tillatelser(inst.lage).google) return "";
+  const c = bolag();
+  const link = (navn: string, sti: string, mer = "") => `- [${navn}](${absolut(sti)})${mer ? `: ${mer}` : ""}`;
+  return [
+    "# Fyndplats",
+    "",
+    "> Dansk webshop med møbler, havemøbler, drivhuse, højbede og udstyr til hjemmet, kæledyr og fritid. Priserne er i danske kroner med moms, og leveringen er gratis.",
+    "",
+    `- Levering i Danmark: gratis, normalt ${inst.leveranstid}. Ikke til Bornholm, Grønland og Færøerne.`,
+    `- Returnering: ${returOpsummering(inst.returdage)} Kunden betaler returfragten.`,
+    "- Reklamationsret: 2 år.",
+    `- Sælger: ${c.namn}, ${c.registrering}, ${c.moms}. Kontakt: ${c.mejl}.`,
+    ...(inst.lage === "visning" ? [`- Butikken åbner ${inst.oppnar}. Man kan ikke købe endnu.`] : []),
+    "",
+    ...b.avdelningar.flatMap((a) => {
+      const kategorier = a.kategorier.filter((k) => (b.listor.get(k._id)?.length ?? 0) > 0);
+      return kategorier.length ? [`## ${a.namn}`, "", ...kategorier.map((k) => link(k.namn, `/kategori/${k._id}`, k.beskrivning)), ""] : [];
+    }),
+    "## Hjælp",
+    "",
+    link("Kundeservice", "/kundeservice"),
+    link("Levering", "/levering"),
+    link("Fortrydelse og returnering", "/returnering"),
+    link("Handelsbetingelser", "/handelsbetingelser"),
+    "",
+  ].join("\n");
+}

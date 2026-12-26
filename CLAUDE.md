@@ -10558,3 +10558,148 @@ proven laddar direkt kan importera varandra med `.ts`.
 
 Kontrollerat före mergen: 30 svenska sidor ur två lokala byggen, före och efter,
 gav samma text, samma taggar och samma strukturerade data.
+
+## Ett annat lands butik: filerna `.dk.tsx` och `.dk.ts` (2026-12-24)
+
+Bygget med `NEXT_PUBLIC_LAND=DK` innehåller **bara** filer som slutar på `.dk.tsx`
+och `.dk.ts` (`pageExtensions` i `lib/dk/bygge.ts`). Ingen svensk sida, rutt,
+webhook, omdirigering eller proxy finns i det, och inget av det danska finns i
+det svenska bygget. Allt nytt är alltså stängt tills någon lägger dit en fil.
+
+- Sidorna och rutterna: `app/(dk)/`, `app/layout.dk.tsx`, `app/not-found.dk.tsx`.
+- Komponenterna: `components/dk/`. De använder samma klasser ur `globals.css`, så
+  butikerna ser likadana ut. Egna regler står i `app/dk.css`.
+- Logiken: `lib/dk/`, rena moduler med prov bredvid. Mejlen: `emails/dk/mejl.tsx`.
+- Data: egna Wix-samlingar bara för admin (`lib/dk/samlingar.ts`). Motorn skriver
+  pris och lager, butiken läser. `lib/dk/data.ts` är enda vägen in.
+
+☠️ **Det som inte ska tas bort:**
+
+1. **Tre lägen** (`lib/dk/lage.ts`), raden `default` i inställningssamlingen:
+   `stangd` (noindex överallt), `visning` (öppen för Google, ingenting går att
+   köpa) och `oppen`. Saknas raden är butiken stängd. Korgen och kassan läser
+   läget färskt (`farskaInstallningar`), aldrig ur den sparade kopian.
+2. **Summan räknas av servern** ur prislistan i samma stund som kunden betalar.
+   Korgen bär bara vara, variant och antal. Skiljer summan sig från den kunden såg
+   skapas ingenting.
+3. **Pengarna reserveras vid köpet och dras en gång**, när varje vara i ordern har
+   ett spårningsnummer (`lib/dk/kasse/flow.ts`). Avbryts ordern i Wix före det
+   släpps reservationen. Fem dagar utan nummer ger ett larm.
+4. **Det som bara får hända en gång tar ett krav**: en rad med fast id som bara en
+   kan skapa (`krav` i `deps.ts`). Kundens retur, Stripes webhook och jobbet kör
+   samma funktioner, ofta samtidigt.
+5. **Ordern läggs i Wix obetald och utan mejl från Wix.** `Create Order` tar fem
+   anrop i timmen: en nekad order väntar i kön, och kunden har redan sin
+   bekräftelse. Svarar Wix inte alls letas ordern upp innan den läggs igen.
+6. **Orderbekräftelsen är avtalet**: betingelserna och ångerblanketten följer med som
+   pdf. Ändras `components/dk/vilkaarstekst.tsx`, ändra också `VILKAAR_DATO`.
+
+7. **Utan säljarens postadress i `lib/land.ts` är butiken stängd**, vad raden än
+   säger. Adressen måste stå på sidan, i villkoren och i orderbekräftelsen. Den är
+   ifylld sedan 2026-12-25, så nu är det bara läget i Wix som håller butiken stängd.
+8. **Inloggningen i läget stängd** (`proxy.las.ts`, `lib/dk/las.ts`). Den är med i
+   bygget bara när `BUTIK_LOSEN` är satt i Vercel, minst tio tecken. Valfritt namn och
+   det lösenordet släpper in. Utan variabeln visar en stängd butik ingenting alls.
+   Ta bort variabeln när butiken har öppnat: då försvinner spärren ur bygget, och
+   ingen sida behöver gå genom den. Stripes webhook och jobben släpps alltid förbi.
+9. **hreflang** (`lib/dk/hreflang.ts`, `hreflang-karta.ts`): varusidorna och
+   startsidan länkar till samma sida i den andra butiken, åt båda hållen och bara i
+   läget `oppen`. Den svenska varusidan läser bara varans egna två rader, aldrig hela
+   listan (punkt 15). På startsidan ritas länken i sidan och inte med
+   `generateMetadata`, som flyttade hela sidhuvudet.
+10. **Min konto** (`/konto`, `lib/dk/konto.ts`) är inloggning med en kod eller en länk i
+    ett mejl, med samma koder, spärrar och kaka som i Sverige (`lib/medlem/`). Svaret är
+    detsamma om adressen är känd eller inte, och länken loggar inte in förrän kunden
+    trycker: annars förbrukar ett mejlprogram som hämtar länken den. Nyckeln är
+    `MEDLEM_JWT_SECRET`, annars `CRON_SECRET`, minst sexton tecken. Kortare: stängt.
+11. ☠️ **Medlemspriset går aldrig under golvet** (`lib/dk/medlemspris.ts`), och golvet når
+    aldrig webbläsaren: det säger vad varan kostar oss. Nivån räknas ur orderraderna vid
+    varje besök (`lib/dk/niveau.ts`), och korgen och kassan räknar priset på servern.
+    Varusidan är densamma för alla och hämtar medlemspriset efteråt.
+12. ☠️ **Ett tidigare pris visas bara när dansk lag tillåter det** (`lib/dk/tilbud.ts`):
+    det lägsta under de 30 dagarna före sänkningen, i högst tio dagar, och aldrig förrän
+    butiken har varit öppen i 30 dagar. Öppningsdagen är `aabnet` i inställningsraden.
+    Utan den visas inget tidigare pris alls. Vi skriver aldrig ut ett slutdatum: priset
+    följer leverantören och kan bli kvar. Medlemsrabatten läggs inte på ett sänkt pris.
+13. ☠️ **Betyget är tillverkarens eget** (`karakter` på varuraden, skrivet av motorn). Aldrig
+    ett snitt av recensionerna i `FyndplatsImportedReviews`: importen tar bort dem under
+    tre stjärnor, och danska riktlinjer förbjuder att välja ut omdömen efter om de är bra
+    eller dåliga. Texterna i `FyndplatsDkOmtaler` ska av samma skäl vara alla vi har för
+    varan, också de dåliga. Bara de som inte handlar om varan (leveransen, fakturan, en
+    annan vara) utelämnas. Sidan säger att det är så.
+14. **Tilbud** (`/tilbud`) länkas och visas för Google först när minst fem varor har ett
+    tidigare pris enligt punkt 12.
+15. ☠️ **Ingen sparad läsning med märken, eller med kortare tid än ett dygn**
+    (`lib/dk/spejl.ts`, bevakas av `spejl.test.ts`). Varje sida läser katalogen, och Next för
+    över läsningens tid och märken till sidan. Med 60 sekunder på inställningen blev varje
+    sida en minut gammal, och ETT ändrat pris byggde om alla sidor, också villkoren (uppmätt
+    i ett riktigt bygge 2026-12-25). Nu ligger raderna i instansens minne: allt läses en
+    gång, sedan bara det som ändrats. Sidorna ligger ett dygn, och `dk-friske` bygger om just
+    de sidor som visar en ändrad rad (`lib/dk/friske.ts`). `--experimental-build-mode compile`
+    visar inte felet: mät `cache-control` och `x-nextjs-cache` i ett helt bygge.
+16. ☠️ **Dagens fund** (`lib/dk/fund.ts`): motorn väljer varorna och skriver dagens hela
+    prisstege i en rad per vara. Priset räknas ur klockan, lika för sidan, korgen och kassan,
+    och kassan håller det en halvtimme längre än sidan. Priserna längre fram når aldrig
+    webbläsaren. Det överstrukna priset är startpriset, som ska ha varit det lägsta i 30 dagar.
+
+17. ☠️ **Ingen reklam utan ett bekräftat ja** (`lib/dk/nyhedsbrev.ts`, markedsføringsloven
+    § 10). Kunden kryssar i själv, får ett mejl och trycker på en knapp. Raden i
+    `FyndplatsDkNyhedsbrev` är beviset: texten, stället och tiderna, kvar i två år efter
+    avanmälan. `samtykke()` är den enda vägen till att skicka reklam. Svaret är detsamma
+    oavsett om adressen redan är anmäld. Själva nyhetsbreven skickas inte av koden.
+18. ☠️ **Påminnelsen om en kvarlämnad varukorg är reklam** (`lib/dk/kurvhusk.ts`) och går
+    bara till den som är anmäld: ett kryss i kassan följt av att kunden går räknas inte som
+    ett samtycke (Forbrugerombudsmandens vejledning om spamforbuddet). Kassan skickar
+    adressen när kunden lämnar fältet, och servern sparar ingenting om den inte är anmäld.
+    Ett mejl efter en timme, högst ett på tre dygn, aldrig efter ett dygn eller ett köp.
+19. ☠️ **Två butiker kan dela Stripe-konto** (Leonard 2026-12-25). Betalningarna hålls isär
+    på `metadata.kalla`: webhooken, jobben, återbetalningarna och tvisterna rör bara sina
+    egna. Betalsätten hålls isär med `STRIPE_PMC` ("pmc_…", en egen uppsättning i Stripe):
+    utan den gäller kontots standard i båda kassorna, och då syns MobilePay i den svenska
+    när det slås på för den danska. Ett konto hör till ett bolag, så två säljare kräver två
+    konton (docs.stripe.com/get-started/account/multiple-accounts).
+20. ☠️ **Kundens bank kan stoppa en återbetalning i efterhand**, upp till 30 dagar senare
+    (docs.stripe.com/refunds). Stripe lägger då tillbaka beloppet, och speglingen ser en
+    skillnad mot Wix igen. Jobbet gör inget nytt försök (`forsigtigt` i
+    `lib/dk/kasse/spejl.ts`): kunden kan redan ha fått pengarna på ett annat sätt. I stället
+    läser det kontots återbetalningar 50 dagar bakåt och larmar en gång för varje som
+    stoppats, och för varje som väntat i mer än tre dagar (`tilbagebetalingslarm`). Den som
+    väntar saknar oftast täckning på Stripe-kontot.
+21. **Kassan går att prova mot Stripes riktiga testläge utan nycklar.** `stripe sandbox create`
+    i Stripes kommandoverktyg, utan inloggning, ger ett tillfälligt testkonto i sju dagar.
+    Det är amerikanskt: kort i danska kronor, bankens kontroll, reservation, dragning,
+    avbrott, återbetalning och webhooken går att prova (gjort 2026-12-25), men varken
+    MobilePay eller Klarna. `stripe listen` skickar webhooken till en lokal server.
+22. **Kassan minns kunden** (`lib/dk/kasse/minde.ts`). MobilePay och Klarna lämnar sidan,
+    så det kunden skrev ligger i fliken (`fp-kasse`) tills ordern är klar: den som avbryter
+    slipper skriva om allt. Kommer sidan ur webbläsarens minne (`pageshow`) släpper knappen,
+    och är ordern redan betald går kunden till den. Kryssar kunden själv i rutan sparas
+    uppgifterna i webbläsaren till nästa köp (`fp-oplysninger`), annars tas de bort. Är
+    kunden inloggad fylls kontots adress i. Det som sparas står på `/cookies`.
+
+23. ☠️ **Bolagets namn måste vara registrerat innan butiken öppnar** (`namnRegistrerat` i
+    `lib/land.ts`, prövas i `saljarenKlar`, `lib/dk/lage.ts`). Så länge fältet är `false`
+    är butiken `stangd`, vad raden i Wix än säger: ett aktiebolag får inte uppträda under
+    ett namn som inte är registrerat (aktiebolagslagen 28 kap. 5 §). Namnet, numren och
+    adressen står bara i `lib/land.ts`; sidorna, mejlen, bilagorna och den strukturerade
+    datan läser dem. `momsnrILandet` är platsen för landets eget momsnummer: när den är
+    ifylld visas det i stället för det svenska.
+24. **Varor med el eller batterier säger var de lämnas när de är utslitna**
+    (`lib/dk/elaffald.ts`, fältet `el` på varuraden). Danska elektronikaffalds-
+    bekendtgørelsen § 52 räknar upp fem saker som ska stå där varan säljs, och provet
+    kontrollerar dem. En återförsäljare i Danmark måste inte ta emot kundens gamla vara
+    (§ 24 stk. 6), så det lovar texten inte, till skillnad från i Sverige.
+25. **Bläddringen** (`lib/dk/nabo.ts`) följer kategorisidans ordning och hoppar över det som
+    är slutsålt. `/kategorier` och `/om-os` använder klasserna från `/butik` och `/omoss`.
+    Antal skrivs med `lib/dk/antal.ts`, så att det står "1 vare" och "2.052 varer".
+
+Språket vaktas av `lib/dk/sprog.test.ts`: varje text i koden som en kund kan se
+läses, och en svensk bokstav eller ett vanligt svenskt ord fäller provet. Loggar,
+kommentarer och larmen till oss är svenska.
+
+Jobben är tre, `dk-kasse`, `dk-friske` och `dk-besked`, i `app/(dk)/api/cron/`. De står i samma
+`vercel.json` som de svenska och svarar 404 i det svenska projektet.
+
+Kör den lokalt: `NEXT_PUBLIC_LAND=DK DK_DATA=<json-fil> npx next build
+--experimental-build-mode compile` och sedan `next start`. Filen har fälten `varor`,
+`priser`, `kategorier` och `installningar`, som samlingarna.

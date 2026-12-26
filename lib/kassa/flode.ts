@@ -1358,6 +1358,14 @@ export type Speglingsbeslut =
   | { gor: "larm"; skal: Exclude<AterLarmskal, "fel"> }
   | { gor: "aterbetala"; ore: number; nyckel: string };
 
+/** Vilken butiks kassa som speglar. Två kassor kan dela Stripekonto. */
+export interface Kassabutik {
+  /** `metadata.kalla` på kassans betalningar. */
+  kalla: string;
+  valuta: string;
+}
+const SVENSK_KASSA: Kassabutik = { kalla: STRIPE_KALLA, valuta: "sek" };
+
 /** Står i återbetalningens metadata.kalla i Stripe: speglad från Wix. */
 export const STRIPE_ATER_KALLA = "fp-kassa-ater";
 
@@ -1404,13 +1412,14 @@ export function wixStripeBetalningar(t: OrderTransaktioner): WixStripeBetalning[
  * Vad som ska göras med en Stripe-betalning på ordern, ur Wix och Stripes
  * egna siffror. Allt som inte stämmer larmar i stället för att flytta pengar.
  */
-export function speglingsbeslut(orderId: string, b: WixStripeBetalning, l: Laddning | null): Speglingsbeslut {
+export function speglingsbeslut(orderId: string, b: WixStripeBetalning, l: Laddning | null, butik: Kassabutik = SVENSK_KASSA): Speglingsbeslut {
   if (!l) return { gor: "inget", skal: "inte_var" };
-  if (ANDRA_BUTIKERS_KASSOR.has(l.metadata.kalla ?? "")) return { gor: "inget", skal: "annan_butik" };
-  if (l.metadata.kalla !== STRIPE_KALLA) return { gor: "larm", skal: "inte_kassans" };
+  const kalla = l.metadata.kalla ?? "";
+  if (kalla !== butik.kalla && (kalla === STRIPE_KALLA || ANDRA_BUTIKERS_KASSOR.has(kalla))) return { gor: "inget", skal: "annan_butik" };
+  if (kalla !== butik.kalla) return { gor: "larm", skal: "inte_kassans" };
   if (l.metadata.wixOrderId && l.metadata.wixOrderId !== orderId) return { gor: "larm", skal: "annan_order" };
   if (b.okant || b.beloppOre === null) return { gor: "larm", skal: "okant_belopp" };
-  if (b.beloppOre !== l.dragetOre || l.valuta !== "sek") return { gor: "larm", skal: "olika_belopp" };
+  if (b.beloppOre !== l.dragetOre || l.valuta !== butik.valuta) return { gor: "larm", skal: "olika_belopp" };
   if (b.aterbetaltOre > l.dragetOre) return { gor: "larm", skal: "over_beloppet" };
   if (l.aterbetaltOre > b.aterbetaltOre) return { gor: "larm", skal: "stripe_fore_wix" };
   if (l.aterbetaltOre === b.aterbetaltOre) return b.pagar ? { gor: "vanta" } : { gor: "inget", skal: "lika" };
@@ -1471,23 +1480,23 @@ const SPEGLING_RUNDOR = 3;
  * Stripe inte går att läsa; ett nekat återbetalningsanrop blir ett larm, och en
  * krock med en samtidig spegling ett omtag med båda sidor lästa på nytt.
  */
-export async function speglaAterbetalningar(deps: AterbetalningDeps, orderId: string): Promise<Speglingsutfall> {
+export async function speglaAterbetalningar(deps: AterbetalningDeps, orderId: string, butik: Kassabutik = SVENSK_KASSA): Promise<Speglingsutfall> {
   const vila = deps.vila ?? ((ms: number) => new Promise<void>((klar) => setTimeout(klar, ms)));
   let aterbetalda = 0;
   for (let runda = 1; ; runda++) {
-    const r = await speglaEnRunda(deps, orderId);
+    const r = await speglaEnRunda(deps, orderId, butik);
     aterbetalda += r.aterbetalda;
     if (!r.krock || runda >= SPEGLING_RUNDOR) return { aterbetalda, vantar: r.vantar || r.krock, larm: r.larm };
     await vila(300 * runda);
   }
 }
 
-async function speglaEnRunda(deps: AterbetalningDeps, orderId: string): Promise<Speglingsutfall & { krock: boolean }> {
+async function speglaEnRunda(deps: AterbetalningDeps, orderId: string, butik: Kassabutik): Promise<Speglingsutfall & { krock: boolean }> {
   const logg = deps.logg ?? (() => {});
   const utfall = { aterbetalda: 0, vantar: false, larm: [] as Speglingslarm[], krock: false };
   for (const b of wixStripeBetalningar(await deps.orderTransaktioner(orderId))) {
     const l = await deps.hamtaLaddning(b.transaktion);
-    const beslut = speglingsbeslut(orderId, b, l);
+    const beslut = speglingsbeslut(orderId, b, l, butik);
     const larm = (skal: AterLarmskal, kod?: string) =>
       utfall.larm.push({
         skal,
@@ -1553,11 +1562,11 @@ export function larmnyckel(orderId: string, l: Speglingslarm): string {
  * gjorts i Stripes panel och inte i Wix): bara kassans betalningar med en
  * order, varje order en gång.
  */
-export function ordrarMedStripeAterbetalning(rader: { metadata: Record<string, string> | null }[]): string[] {
+export function ordrarMedStripeAterbetalning(rader: { metadata: Record<string, string> | null }[], butik: Kassabutik = SVENSK_KASSA): string[] {
   const ut = new Set<string>();
   for (const r of rader) {
     const m = r.metadata;
-    if (m?.kalla === STRIPE_KALLA && m.wixOrderId) ut.add(m.wixOrderId);
+    if (m?.kalla === butik.kalla && m.wixOrderId) ut.add(m.wixOrderId);
   }
   return [...ut];
 }

@@ -70,7 +70,7 @@ const FIGUR_DATOR = 1.3;
  *  första felet, som förut. */
 const gavUpp = (im: HTMLImageElement) => im.hasAttribute("data-fp-dold") || !im.hasAttribute("data-fp");
 
-function MattBild({ foto, vagrat, lodrat }: { foto: MattFoto; vagrat: string; lodrat: string }) {
+export function MattBild({ foto, vagrat, lodrat }: { foto: MattFoto; vagrat: string; lodrat: string }) {
   const [fotoFel, setFotoFel] = useState(false);
   const bildRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
