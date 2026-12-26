@@ -17,8 +17,10 @@ name: Säkerhetskopia — ta, lista och lägg tillbaka
 #
 # ☠️ LOGGEN ÄR PUBLIK. Jobbet skriver bara kort-id, fältnamn, ok/fel och antal.
 #
-# Samma kö som skrivningen av en runda: två skrivningar mot samma butik samtidigt
-# kan ge revisionskonflikter.
+# Läget skriv står i samma kö som skrivningen av en runda: två skrivningar mot
+# samma butik samtidigt kan ge revisionskonflikter. De andra lägena läser bara och
+# har en egen kö. ☠️ GitHub behåller en enda väntande körning per kö och avbryter
+# den förra, så en läsning i poleringens kö hade kunnat stryka någon annans runda.
 
 on:
   workflow_dispatch:
@@ -55,7 +57,7 @@ on:
         type: string
 
 concurrency:
-  group: polish-write
+  group: ${{ inputs.lage == 'skriv' && 'polish-write' || 'sakerhetskopia' }}
   cancel-in-progress: false
 
 permissions: {}
