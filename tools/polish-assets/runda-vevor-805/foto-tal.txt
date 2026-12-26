@@ -1,0 +1,61 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+43277d89 3 källans titel 3 x 6 m
+43277d89 6 källans titel 3 x 6 m
+43277d89 6,09 källans 6,09 m
+43277d89 210 källans 210 g
+43277d89 50 källans UV50
+43277d89 44 källans 44 snören
+43277d89 4 källans 4 benkjolar
+43277d89 60 källans 0,6 m
+43277d89 6,1 källans 6,1 kg
+1346ca44 3 källans titel 3 x 6 m
+1346ca44 6 källans 6000 mm
+1346ca44 3,43 källans 3430 mm
+1346ca44 210 källans 210 g
+1346ca44 40 källans 40 snören
+1346ca44 50 källans 0,5 m
+1346ca44 4,2 källans 4,2 kg
+25e64b0f 0 källans 0 grader
+25e64b0f 40 källans 40 grader
+25e64b0f 90 källans 90 kg
+25e64b0f 480 variantens 480 mm
+25e64b0f 900 variantens 900 mm
+25e64b0f 6 källans 60 mm
+25e64b0f 2 källans 2-3 steg
+25e64b0f 3 källans 2-3 steg
+25e64b0f 1 källans fallhöjd 1 m
+534b366f 58 källans 584,2 mm
+534b366f 89 källans 889 mm
+534b366f 100 källans 100 hk
+534b366f 1,8 källans 1,8 kg
+a6511a7b 91 källans 9144 cm
+a6511a7b 61 källans 6096 cm
+a6511a7b 12,7 källans 12,7 mm
+a6511a7b 15,88 källans 15,88 mm
+a6511a7b 67,5 källans 675 mm
+a6511a7b 90 källans 900 mm
+a6511a7b 38,5 källans 385 mm
+a6511a7b 11,2 källans 11,2 kg
+a6511a7b 3 källans 3/4
+a6511a7b 4 källans 3/4
+93285159 4 källans 4 nivåer
+93285159 14,97 källans 14,97 kg
+93285159 15 källans 14,97 kg avrundat
+93285159 84,8 källans 848 mm
+93285159 74,5 källans 745 mm
+93285159 103 källans 1030 mm
+93285159 109 källans 1090 mm
+93285159 4,8 källans 4,80 kg
+85b08364 20 källans 20 kg
+85b08364 86 källans 860 mm
+85b08364 56,5 källans 565 mm
+85b08364 50 källans 500 mm
+85b08364 10 källans 10 kg
+fe0a00f9 3 källans 3048 mm
+fe0a00f9 130 källans 4,27 fot
+fe0a00f9 305 källans 10 fot
+fe0a00f9 315 källans 3148 mm
+fe0a00f9 2,5 källans 1 tum
+fe0a00f9 5 källans 5 kg
+fe0a00f9 14,6 källans 14,6 kg
