@@ -1,0 +1,8 @@
+a797c237 lyftbordsvagn-hydraulisk-orange
+2138a92c motorpall-stege-topside
+74f60834 kylbox-for-inbyggnad-rostfri
+71db4e54 personalskap-nio-fack-metall
+23ca41c5 momentnyckel-sats-fyrkant-liten
+20f949ef arbetsbord-rostfritt-tre-plan
+81da8869 kabelramp-golv-tvapack
+902ebf08 stansmaskin-lader-manuell
