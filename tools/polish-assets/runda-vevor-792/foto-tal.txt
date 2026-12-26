@@ -1,0 +1,6 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+b5b6261a 1,1 källans 1105 mm avrundat till meter
+114dfecf 60 källans 600 mm i centimeter
+832913c6 33 källans 3,3 cm i millimeter
+3144cb2a 3 källans namn säger tre flikar
