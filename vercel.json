@@ -58,7 +58,7 @@
       "schedule": "35 5 * * *"
     },
     {
-      "path": "/api/cron/vevor-lasare",
+      "path": "/api/cron/vevor-lasare?max=190",
       "schedule": "*/5 * * * *"
     },
     {

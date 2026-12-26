@@ -316,8 +316,9 @@ fel, och efter fem minuters paus gick resten rent
 
 ### En vara som syns i butiken räknas som publicerad (2026-12-25)
 
-Läsaren går på registrets `draftStatus`: en publicerad vara läses var fjärde timme, och varje
-timme när lagret är tre eller färre. Ett utkast läses en gång om dygnet. Poleringen publicerar
+Läsaren går på registrets `draftStatus`: en publicerad vara ska läsas var fjärde timme, och varje
+timme när lagret är tre eller färre. Ett utkast läses en gång om dygnet. (Hur långt efter kön
+ligger i verkligheten står i `07-vevor-steg-2-lasaren.md`, under *Takten*.) Poleringen publicerar
 först i Wix och stämplar raden sedan, och när stämpeln uteblev syntes ingenting: 318 varor gick
 att köpa men lästes som utkast. En slutsåld vara kunde alltså säljas i upp till ett dygn.
 

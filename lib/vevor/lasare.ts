@@ -190,6 +190,7 @@ function tomSummering(start: number): Korningssummering {
     robots: null,
     karta: null,
     prioritet: null,
+    koEfterMinuter: null,
     aterlagda: 0,
     skrivna: { avlasningar: 0, sidor: 0, borta: 0, misslyckade: 0, fel: 0 },
   };
@@ -806,6 +807,7 @@ export async function korVevorLasare(deps: LasarDeps, val: Korval): Promise<Korn
 
     // ── 6. Kön ──
     const ko = await lager.forfallna(nuIso, val.maxSidor + KONTROLLER);
+    s.koEfterMinuter = ko.length > 0 ? Math.round((start - Date.parse(ko[0].nastaLasning)) / MINUT) : 0;
     let tillfalligaIFoljd = 0;
     let lastaIKon = 0;
     for (const r of ko) {
@@ -907,6 +909,7 @@ export function loggrad(s: Korningssummering): string {
     `${s.slutForutILager} av ${s.forutILager} som var i lager förut slutsålda), ${s.saknade} saknade, ` +
     `${t} otolkbara, ${s.tillfalliga} tillfälliga fel, ${s.sparrade} spärrade av robots.txt. ` +
     `Kontroller ${s.kontroller.ok}/${s.kontroller.lasta}. ` +
+    (s.koEfterMinuter === null ? "" : `Kön låg ${s.koEfterMinuter} minuter efter. `) +
     `Skrivet: ${s.skrivna.avlasningar} avläsningar, ${s.skrivna.sidor} sidor, ${s.skrivna.borta} borta, ` +
     `${s.skrivna.misslyckade} okända, ${s.skrivna.fel} fel.` +
     (s.aterlagda ? ` ${s.aterlagda} sidor tillbaka i kön.` : "") +
