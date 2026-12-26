@@ -1,0 +1,8 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+9cdde929 1 enkelt drev bak på fotot
+dbd67386 275 omräknat från 4000 psi
+dbd67386 200 omräknat från 2900 psi
+dbd67386 100 omräknat från 1500 psi och 212 grader F
+ef26bb60 70 omräknat från 158 grader F
+ef26bb60 20 omräknat från minus 4 grader F
