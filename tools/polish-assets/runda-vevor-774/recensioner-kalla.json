@@ -1,0 +1,98 @@
+{
+  "113a1cd8": {
+    "productId": "113a1cd8-946e-4ab2-928c-48d6578bc87b",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "ce7dfbe8": {
+    "productId": "ce7dfbe8-04b1-42a4-9f71-ede93fd97216",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "c71d7a79": {
+    "productId": "c71d7a79-d0d9-45fb-b5b9-f107ca984e41",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 5,
+    "attBesluta": []
+  },
+  "a65ce1d1": {
+    "productId": "a65ce1d1-79c9-48b5-ba26-5e48307b4a5b",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "e13ac41d": {
+    "productId": "e13ac41d-26b9-4955-864d-371999627675",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-160kpwd",
+        "betyg": 5,
+        "datum": "2026-11-12",
+        "foton": 0,
+        "text": "For the price it does well"
+      }
+    ]
+  },
+  "9b515e72": {
+    "productId": "9b515e72-d4f3-45ce-9cad-0bc042a03701",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "e2028038": {
+    "productId": "e2028038-9516-400e-884d-8c0592579f18",
+    "synliga": 0,
+    "dolda": 7,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-887yf3",
+        "betyg": 5,
+        "datum": "2026-08-28",
+        "foton": 0,
+        "text": "Bought for my 7 and 4 year old daughters. Very good for practicing in the backyard. The goal itself was very easy to assemble."
+      }
+    ]
+  },
+  "0843585f": {
+    "productId": "0843585f-3af8-4892-9049-957a308c956f",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-qw3e6x",
+        "betyg": 4,
+        "datum": "2026-10-24",
+        "foton": 0,
+        "text": "I've installed pocket door kits costing more than 10x that aren't any better when new... Longevity might not be the same but we'll see. For the price it's worth replacing a couple of times."
+      }
+    ]
+  }
+}
