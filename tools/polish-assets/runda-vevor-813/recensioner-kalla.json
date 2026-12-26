@@ -1,0 +1,128 @@
+{
+  "5ac78a13": {
+    "productId": "5ac78a13-d4de-4a30-a4ca-043496eab65a",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "f4a5d18a": {
+    "productId": "f4a5d18a-b6c5-44a3-bc94-d54269631746",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-8de6h9",
+        "betyg": 5,
+        "datum": "2026-09-02",
+        "foton": 0,
+        "text": "Très pratique Dommage qu’il n’y ait pas un crochet pour le pommeau de douche"
+      },
+      {
+        "id": "gen-kbjcfs",
+        "betyg": 5,
+        "datum": "2026-09-01",
+        "foton": 0,
+        "text": "Très bien conçu, à l'aise pour la douche, je recommande."
+      },
+      {
+        "id": "gen-dupz4z",
+        "betyg": 4,
+        "datum": "2026-09-23",
+        "foton": 0,
+        "text": "Assez bien,il y a un sac avec des sardines,un fond pour ne pas être direct au sol et un sac pour mettre de 20 L d eau. Juste un peu technique pour replier"
+      }
+    ]
+  },
+  "b6e6f6d0": {
+    "productId": "b6e6f6d0-81f7-49b8-a59b-58f6ff4c441b",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "5b865016": {
+    "productId": "5b865016-949d-4e71-8cd2-5ea8f2597c2f",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 5,
+    "attBesluta": []
+  },
+  "17a43b60": {
+    "productId": "17a43b60-9f99-4408-9da1-0e20f42d84b1",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-1aeb77a",
+        "betyg": 5,
+        "datum": "2026-09-13",
+        "foton": 1,
+        "text": "Excellent craftmanship, well built. Easy to use and soilid. stable, and rolls easily. My only criticism is the directions said to bleed the cylinder by renoving the screw and pumping the handle, then replace the screw. The problem is the bleed screw is not a screw, it is a rubber plug. That would not be a problem, except the rubber plug is directly below the arm shaft and it is almost impossible to remove the plug. Worse however is replacing the rubber plug. It needs to be pushed back in, which is also almost impossible to do with no working room below the arm shaft."
+      }
+    ]
+  },
+  "3c518eee": {
+    "productId": "3c518eee-e116-4909-9cc6-d1bef80b29e5",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-17l5d1",
+        "betyg": 5,
+        "datum": "2026-08-28",
+        "foton": 0,
+        "text": "Bought to replace our old steps for the hot tub. While not as solid as the other one, the two handles are a plus, and the third step helps. Also got the swivel railing for getting out of the tub, so it helps our aging bodies."
+      },
+      {
+        "id": "gen-onz261",
+        "betyg": 3,
+        "datum": "2026-08-13",
+        "foton": 0,
+        "text": "For a product to have the worst instructions you really have to try hard. Even accidentally, you can put together somewhat comprehensible directions on how to assemble. But to make the instructions baffling you need to work at it - small diagrams, ambiguous part identification, unclear which fasteners to use. Luckily this was not a complex set of parts. I figured it out. But it took 3x longer than it should have. The stairs are fine. Once you wrestle with the instructions."
+      }
+    ]
+  },
+  "f78b0b43": {
+    "productId": "f78b0b43-d726-4913-8620-1deb6d8d8eeb",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "2c45fedd": {
+    "productId": "2c45fedd-79d2-4192-a5ae-472fbabd8ef5",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-9aaubp",
+        "betyg": 5,
+        "datum": "2026-06-29",
+        "foton": 0,
+        "namn": true,
+        "text": "Bona relació qualitat/‹NAMN›. És just el que buscàvem."
+      }
+    ]
+  }
+}
