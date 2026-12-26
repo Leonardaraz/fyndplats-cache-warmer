@@ -10534,7 +10534,8 @@ hög på telefonen och klippte texten mitt i ord.
 - **Ämnet** står i `AMNE_FOR` i `lib/blogg-amnen.ts`, inte i inläggets
   `category`. Ett nytt inlägg får sin rad där, annars fäller testet. Valet står
   i adressen som ankare (`/blogg#husdjur`), aldrig som parameter: en parameter
-  hade gett Google nio adresser till med samma innehåll.
+  hade gett Google nio adresser till med samma innehåll. Knapparna är länkar
+  till ankarna: ett tryck innan sidans kod har laddats gjorde annars ingenting.
 - **Inlägget** (`app/blogg/[slug]/page.tsx`): rubriken i studiobandet
   (`.sidtopp`), omslaget halvvägs ner ur det, innehåll (en rad man öppnar på
   telefonen, en spalt som följer med på datorn, från fyra delar), hopfällda
