@@ -1,0 +1,17 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+540bb6e2 49 490 mm = 49 cm
+540bb6e2 33,3 333 mm = 33,3 cm
+540bb6e2 154,5 1545 mm = 154,5 cm
+621d396b 40 400 mm = 40 cm
+621d396b 30,5 305 mm = 30,5 cm
+65166ecd 99 990 mm = 99 cm
+65166ecd 80 802 mm
+65166ecd 80,2 802 mm = 80,2 cm
+5ae978fa 85 85 % i källan
+5ae978fa 15 15 % i källan
+6025c0ee 8 8-pack
+6025c0ee 680 680,39 kg avrundat
+50aa0701 101 101,6 cm i källan
+5ae978fa 50 UPF 50 i källan
+6025c0ee 45 45# stål i källan
