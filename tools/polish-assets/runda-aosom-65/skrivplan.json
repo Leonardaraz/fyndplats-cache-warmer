@@ -119,45 +119,6 @@
    "textTecken": 2243
   },
   {
-   "kort": "b99330ec",
-   "pid": "b99330ec-bf03-4e64-9451-b17b5a409972",
-   "namn": "LED-spegel till badrum, 100 × 80 cm med högtalare och klocka",
-   "slug": "led-badrumsspegel-100x80-hogtalare",
-   "html": "<p><span style=\"font-weight: 700\">Badrumsspegel med LED</span> som lyser jämnt runt om, spelar din musik och visar klockan.</p>\n\n<h2>Välj ljuset</h2>\n<p>Växla mellan 3000, 4500 och 6500 K och dimra steglöst från 10 till 100 procent. Senaste inställningen sparas.</p>\n\n<h2>Imfri yta</h2>\n<p>En yta på 30 × 40 cm värms så att du ser dig själv efter duschen.</p>\n\n<h2>Närbild för detaljer</h2>\n<p>Den runda zonen, 18 cm i diameter, förstorar tre gånger, bra för smink och rakning.</p>\n\n<h2>Musik och tid</h2>\n<p>Den inbyggda högtalaren på 6 W spelar från telefonen via Bluetooth och klockan syns i glaset.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Tre ljusfärger och dimmer</p></li>\n<li><p>Antiimfunktion</p></li>\n<li><p>Högtalare med Bluetooth</p></li>\n<li><p>Förstoring tre gånger</p></li>\n<li><p>Digital klocka</p></li>\n<li><p>Kapslingsklass IP44</p></li>\n<li><p>Minne för ljusinställningen</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 100 × 3 × 80 cm (B × D × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Imfri yta:</span> 30 × 40 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Förstoringszon:</span> 18 cm i diameter</p></li>\n<li><p><span style=\"font-weight: 700\">Ljusflöde:</span> 2200 lm</p></li>\n<li><p><span style=\"font-weight: 700\">Färgtemperatur:</span> 3000, 4500 och 6500 K</p></li>\n<li><p><span style=\"font-weight: 700\">Effekt:</span> 54 W totalt</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 200 till 240 V, 50 och 60 Hz</p></li>\n<li><p><span style=\"font-weight: 700\">Kapslingsklass:</span> IP44</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Aluminium och härdat glas</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Silver</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 12 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Paketmått:</span> 108 × 88 × 6,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">I förpackningen:</span> En spegel, anslutningsdosa, två väggskruvar, två pluggar och en bruksanvisning</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka glaset med en mjuk trasa och undvik starka rengöringsmedel. Anslutningen till elnätet görs av en behörig elektriker.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Går ljuset att dimra?</span></p>\n<p>Ja, steglöst.</p>\n<p><span style=\"font-weight: 700\">Kan man spela musik?</span></p>\n<p>Ja, via Bluetooth från telefonen.</p>\n<p><span style=\"font-weight: 700\">Vem kopplar in den?</span></p>\n<p>En behörig elektriker.</p>\n<p><span style=\"font-weight: 700\">Tål den badrumsmiljön?</span></p>\n<p>Spegeln har kapslingsklass IP44.</p>\n<p><span style=\"font-weight: 700\">Hur mycket förstorar den runda zonen?</span></p>\n<p>Tre gånger.</p>",
-   "seoTitel": "LED-spegel 100 × 80 cm med högtalare | Fyndplats",
-   "seoBesk": "Badrumsspegel 100 × 80 cm med LED, tre ljusfärger, dimmer, antiimfunktion, högtalare med Bluetooth, klocka och förstoring. IP44.",
-   "media": [
-    {
-     "id": "b379ce_0c600d9e94fd4c02aa00d60dab8184cd~mv2.jpg",
-     "altText": "Rektangulär badrumsspegel med ljusram och rund förstoringszon"
-    },
-    {
-     "id": "b379ce_5d770601985f47cd8f29179e3e4e2a7b~mv2.jpg",
-     "altText": "Spegeln över ett handfat med tecknade noter runt högtalaren"
-    },
-    {
-     "id": "b379ce_8ad456d5de9d4527b451c0c611e6f0a6~mv2.jpg",
-     "altText": "Spegeln över ett handfat i ett ljust badrum"
-    },
-    {
-     "id": "b379ce_51a5c1cef418453b8e21f882024cfad9~mv2.jpg",
-     "altText": "Spegeln med varmt ljus över ett mörkt tvättställ"
-    },
-    {
-     "id": "b379ce_9caaf24d39c24b6eafa2116dd36ee951~mv2.jpg",
-     "altText": "Måttbild: spegelns bredd, höjd och förstoringszon"
-    }
-   ],
-   "kat": [
-    "Hem & Inredning",
-    "Badrumsspeglar"
-   ],
-   "sku": "FP-led-badrumsspegel-100x80-hogtalare",
-   "variantId": "08a07731-b6a6-4dd7-9021-fc4a6b9ae19d",
-   "textHash": "50a9e4abfc2b0858",
-   "textTecken": 2698
-  },
-  {
    "kort": "496d6321",
    "pid": "496d6321-3c4c-48f1-9035-bc820881ebbf",
    "namn": "Konstgjord julgran 180 cm, grön med 1050 grenspetsar",
