@@ -1,0 +1,11 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+ce7dfbe8 137 1370 mm i specen
+c71d7a79 76 760 mm i specen
+c71d7a79 38 380 mm i specen
+c71d7a79 190,5 1905 mm i specen
+9b515e72 96,5 965 mm i specen
+9b515e72 190 1900 mm i specen
+9b515e72 35 350 mm i specen
+e2028038 3,65 3650 mm i specen
+e2028038 1,82 1820 mm i specen
