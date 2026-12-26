@@ -1,0 +1,36 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+5d055289 366 144 tum i specifikationen
+5d055289 3,6 144 tum i specifikationen
+5d055289 2 78 tum hög
+5d055289 198 78 tum i specifikationen
+5d055289 360 360 grader i källan
+7de80740 1800 1800 kg i källan
+7de80740 3 3 höspjutskopplingar
+7de80740 74 74 cm i källan
+7de80740 50,8 50,8 mm i källan
+883f7d22 330 330 liter i källan
+883f7d22 85 850 mm i källan
+883f7d22 75 750 mm i källan
+883f7d22 20 -20 grader i källan
+883f7d22 60 60 grader i källan
+fabe68df 180 1800 mm i källan
+fabe68df 90 900 mm och 90 kg i källan
+fabe68df 75 750 mm i källan
+fabe68df 15 15 mm i källan
+affe1d0f 3,6 3,6 m i källan
+affe1d0f 6 6 m i källan
+affe1d0f 210 210 g i källan
+affe1d0f 48 48 öljetter i källan
+affe1d0f 50 UV50+ i källan
+e3a5cdb8 4 4 stolpfötter på bild tre
+e3a5cdb8 6 6 takfästen på bild tre
+e3a5cdb8 2 2 mm kolstål i källan
+e3a5cdb8 92 92 mm i källan
+bd55aa60 10 10 st i källan
+bd55aa60 1,5 1,5 meter i namnet
+bd55aa60 152,4 152,4 cm i källan
+bd55aa60 2 2 mm i källan
+9b087194 2 2-pack i källan
+9b087194 12 12 mm i källan
+9b087194 600 600D i källan
