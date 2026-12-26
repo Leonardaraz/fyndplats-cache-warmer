@@ -1,0 +1,32 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+9e1974aa 4,5 tolv plattor gånger 61 x 61 cm
+9e1974aa 12 antal plattor
+91039e57 168 167,7 cm avrundat
+91039e57 167,7 produktbredd 1677 mm
+91039e57 39,7 djup 397 mm
+91039e57 63,6 höjd 636 mm
+91039e57 16 ben 162 mm
+91039e57 3 uttag och kabelhål
+91039e57 2 USB portar och hyllor
+a04dc1a4 152 1524 mm
+a04dc1a4 40 krukans höjd 400 mm
+a04dc1a4 22 krukans sida 220 mm
+a04dc1a4 12 stammar
+da80e7c8 104 104,1 cm
+da80e7c8 140 139,7 cm
+da80e7c8 4 fyra våningar
+d36a5b0e 152,4 1524 mm
+d36a5b0e 91,4 914 mm
+d36a5b0e 152 152,4 cm
+d36a5b0e 91 91,4 cm
+d36a5b0e 10 minusgrader
+d36a5b0e 50 plusgrader
+a12b7254 45,7 457,2 mm
+a12b7254 61 609,6 mm
+a12b7254 67,3 673,1 mm
+a12b7254 80 800,7 mm
+a12b7254 4 antal hjul
+a12b7254 2 två av varje hjultyp
+7bde3688 2 två lås
+7cbb0653 2 två kranar, kopplingar och slangar
