@@ -1,0 +1,89 @@
+{
+  "069ec507": {
+    "productId": "069ec507-1904-4901-9bdc-1192a2d11c57",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "0e2a165c": {
+    "productId": "0e2a165c-244b-488e-bf2a-005dda054796",
+    "synliga": 0,
+    "dolda": 8,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-yyg3eo",
+        "betyg": 5,
+        "datum": "2026-09-17",
+        "foton": 0,
+        "text": "With these weights paired with the vest I'm getting thick af 💪"
+      },
+      {
+        "id": "gen-qqfpmm",
+        "betyg": 5,
+        "datum": "2026-09-09",
+        "foton": 0,
+        "text": "These weights are perfect. To add onto what I had in my weight vest. Very well-made and accurate weight."
+      }
+    ]
+  },
+  "75446725": {
+    "productId": "75446725-a10c-461e-94c9-31241ecb71eb",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "a1ba4422": {
+    "productId": "a1ba4422-6e9b-4340-a364-6398c0da0326",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "ac7a7f54": {
+    "productId": "ac7a7f54-3dbb-4126-8894-2e24359f9a44",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 4,
+    "attBesluta": []
+  },
+  "84fc266c": {
+    "productId": "84fc266c-5665-4c07-9c34-7cdababf3af2",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "1b2d19ce": {
+    "productId": "1b2d19ce-1d24-4f46-ab2b-2200e8076f06",
+    "synliga": 0,
+    "dolda": 7,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "d94530d3": {
+    "productId": "d94530d3-1d15-484d-ba3a-009fe718549b",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  }
+}
