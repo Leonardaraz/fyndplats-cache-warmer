@@ -1,0 +1,8 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+e6192f13 198,7 1987 mm i cm
+e6192f13 96,5 965 mm i cm
+07fb301f 5,4 1,42 GPM omräknat till liter
+e6192f13 2 omkring 2 meter av 1987 mm
+2eb923cf 23 73 grader F i Celsius
+2eb923cf 60 140 grader F i Celsius
