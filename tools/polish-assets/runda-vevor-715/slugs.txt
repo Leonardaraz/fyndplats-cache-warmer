@@ -1,6 +1,6 @@
 cb65f5e0 guldvaser-brollop-tolvpack
 72f766d0 kopparror-minisplit-ledning
-660115c7 varmevaxlare-vatten-luft
+660115c7 varmevaxlare-vatten-luft-stor
 805628a3 kabelskydd-golv-tre-delar
 425d7e66 rostfri-vajer-for-racken
 8de2d237 elmotor-enfas-kompressor
