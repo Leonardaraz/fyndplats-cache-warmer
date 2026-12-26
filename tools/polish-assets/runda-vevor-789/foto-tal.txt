@@ -1,0 +1,6 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+111ebb27 300 källans egenskaper, storlek 300x400x220 cm
+111ebb27 400 källans egenskaper, storlek 300x400x220 cm
+111ebb27 220 källans egenskaper, storlek 300x400x220 cm
+28300c08 12 källans namn på pumpen, 12V DC
