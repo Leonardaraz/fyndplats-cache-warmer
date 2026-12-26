@@ -1,0 +1,6 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+eea64096 20 20 x 24 tum i namnet
+eea64096 24 20 x 24 tum i namnet
+eea64096 1470 1470 cm i punkterna
+53cd54c8 4 fyra steg
