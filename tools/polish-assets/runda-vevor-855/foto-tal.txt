@@ -8,8 +8,6 @@ aa03e1b0 2 två spelare i namnet
 aa03e1b0 5 fem bollar i namnet
 b81b01e1 8 G1/8 ur punkterna
 b81b01e1 1 G1/8 ur punkterna
-cd1f673c 8 8-i-1 ur namnet
-cd1f673c 28 28,00 kg
 eac929ce 2 2-tums ur namnet
 eac929ce 50,8 2 tum i mm
 eac929ce 2,5 ur namnet
