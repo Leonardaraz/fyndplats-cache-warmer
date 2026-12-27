@@ -1,0 +1,6 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+1b1946bb 197 omräknat från 1970 mm i källan
+1b1946bb 50 omräknat från 500 mm i källan
+1b1946bb 60 omräknat från 600 mm i källan
+d587cf49 4 antal flaskor i flaskstället på fotot
