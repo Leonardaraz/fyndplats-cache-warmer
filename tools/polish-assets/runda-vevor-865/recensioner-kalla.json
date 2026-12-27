@@ -1,0 +1,55 @@
+{
+  "fc691990": {
+    "productId": "fc691990-6563-42e6-9e64-03bd6e3b0b94",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-14m7p6t",
+        "betyg": 5,
+        "datum": "2026-09-14",
+        "foton": 0,
+        "text": "Produit conforme à ma commande filtre parfaitement l'eau de la ville"
+      }
+    ]
+  },
+  "eb444904": {
+    "productId": "eb444904-3c8a-4c09-8b5e-f48483d008c2",
+    "synliga": 0,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": []
+  },
+  "d0f67fb9": {
+    "productId": "d0f67fb9-9fa8-4e53-b31b-57536dece6af",
+    "synliga": 0,
+    "dolda": 2,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "fa3c31c2": {
+    "productId": "fa3c31c2-e7a6-48ba-89ab-da3e63b43b5e",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "03a59a2c": {
+    "productId": "03a59a2c-d667-4a57-a5e1-6dcd470ae3ae",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
