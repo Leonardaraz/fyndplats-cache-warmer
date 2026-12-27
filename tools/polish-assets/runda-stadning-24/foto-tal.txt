@@ -1,0 +1,2 @@
+d38db7a0 40 sitsens diameter, läst i måttritningen
+d38db7a0 5 stoppningens tjocklek, läst i måttritningen
