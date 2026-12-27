@@ -1,0 +1,64 @@
+{
+  "0e7c402c": {
+    "productId": "0e7c402c-b180-4cf6-b689-1114ac4a56f0",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "0f17db49": {
+    "productId": "0f17db49-15b5-427e-ad94-8e88e35c1ff6",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "1b1946bb": {
+    "productId": "1b1946bb-ebb5-4c51-a9c6-6d2747a79bf1",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "70bebd5e": {
+    "productId": "70bebd5e-89e4-4584-8e8f-804041740f6a",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "d587cf49": {
+    "productId": "d587cf49-bcd1-406d-ab00-e0ce271da935",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-169htge",
+        "betyg": 5,
+        "datum": "2026-06-11",
+        "foton": 0,
+        "text": "It was easy to buy, the logistics tracking was clear, and the trolley had a good load-bearing capacity; it held more than a dozen bottles of wine without any problems."
+      }
+    ]
+  },
+  "e8c44628": {
+    "productId": "e8c44628-afc1-4ba4-9572-e3b4be58e61e",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
