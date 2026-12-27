@@ -53,6 +53,10 @@ export const produktTagg = (wixId: string) => `produkt-${wixId}`;
 export const recensionsTagg = (wixId: string) => `recensioner-${wixId}`;
 /** Motorns produktsäkerhetsuppgifter (GPSR). */
 export const gpsrTagg = (wixId: string) => `gpsr-${wixId}`;
+/** Bärs av de ANDRA sidorna, de slutsålda som tipsar om varan (lib/lager-nu.ts).
+ *  Töms bara när varan inte längre går att köpa: en ny text eller ett nytt pris
+ *  på varan bygger inte om dem. Finns inte bland produktensTaggar med flit. */
+export const tipsTagg = (wixId: string) => `tips-${wixId}`;
 
 /** Alla taggar en produktsida bär per produkt — för en tömning för hand
  *  (/api/admin/revalidate?tag=…). Den automatiska tömningen tar bara den tagg
@@ -84,6 +88,31 @@ export interface AndradProdukt {
   synlig?: boolean;
   /** Wix `updatedDate` (ISO), när avsändaren vet det. Styr när sidan värms, se `varmningsplan`. */
   uppdaterad?: string;
+  /** Varan går inte att köpa längre, eller kan ha tagit slut: töm också de
+   *  slutsålda sidorna som tipsar om den (`tipsTagg`). */
+  tips?: boolean;
+}
+
+/** Det av Wix V3-produkten som avgör vad som töms. */
+export interface V3Rad {
+  id?: string;
+  slug?: string;
+  visible?: boolean;
+  updatedDate?: string;
+  inventory?: { availabilityStatus?: string };
+}
+
+/** En ändrad produkt i Wix som en post i planen. `null` utan id. */
+export function andradUrWix(p: V3Rad): AndradProdukt | null {
+  if (!p.id) return null;
+  return {
+    id: p.id,
+    slug: p.slug,
+    vad: "produkt",
+    ...(typeof p.visible === "boolean" ? { synlig: p.visible } : {}),
+    ...(p.updatedDate ? { uppdaterad: p.updatedDate } : {}),
+    ...(p.visible === false || p.inventory?.availabilityStatus === "OUT_OF_STOCK" ? { tips: true } : {}),
+  };
 }
 
 /** Högst så många gamla slugar per produkt. */
@@ -127,7 +156,7 @@ export function planeraUppdatering(
   poster: readonly AndradProdukt[],
   slugPerId: ReadonlyMap<string, string> = new Map(),
 ): Uppdateringsplan {
-  const perId = new Map<string, { slug?: string; gamla: Set<string>; produkt: boolean; recensioner: boolean }>();
+  const perId = new Map<string, { slug?: string; gamla: Set<string>; produkt: boolean; recensioner: boolean; tips: boolean }>();
   let ogiltiga = 0;
   for (const p of poster) {
     if (!p || typeof p !== "object" || !giltigtId(p.id)) {
@@ -135,12 +164,13 @@ export function planeraUppdatering(
       continue;
     }
     const id = p.id.trim().toLowerCase();
-    const rad = perId.get(id) ?? { gamla: new Set<string>(), produkt: false, recensioner: false };
+    const rad = perId.get(id) ?? { gamla: new Set<string>(), produkt: false, recensioner: false, tips: false };
     if (giltigSlug(p.slug)) rad.slug = p.slug.trim();
     const gamla = Array.isArray(p.gamlaSlugs) ? p.gamlaSlugs.slice(0, MAX_GAMLA_SLUGS) : [];
     for (const g of gamla) if (giltigSlug(g)) rad.gamla.add(g.trim());
     if (p.vad === "recensioner") rad.recensioner = true;
     else rad.produkt = true;
+    if (p.tips === true) rad.tips = true;
     perId.set(id, rad);
   }
 
@@ -149,6 +179,7 @@ export function planeraUppdatering(
   for (const [id, rad] of perId) {
     if (rad.produkt) taggar.push(produktTagg(id));
     if (rad.recensioner) taggar.push(recensionsTagg(id));
+    if (rad.tips) taggar.push(tipsTagg(id));
   }
   const sokvagar = new Set<string>();
   const slugs: string[] = [];

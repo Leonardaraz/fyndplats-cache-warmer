@@ -4533,6 +4533,17 @@ periodens slut.
     för småbarn under rubriken "Liknande varor". Mätt på flödets 1 500 slutsålda
     varor: 1 050 får tre, 88 två, 144 en och 218 ingen. Under gränsen blandas
     det: en oljepress fick en stekplatta (0,30).
+  - ☠️ **Förslagen kontrolleras mot lagret när sidan byggs, och sidan byggs om
+    när ett av dem tar slut** (Leonard 2026-12-27: en slutsåld torktumlare
+    tipsade om en annan slutsåld). Sidan ligger i cachen i upp till ett dygn,
+    och katalogen i instansens minne kan vara timmar gammal. `slutsaldaNu`
+    (`lib/lager-nu.ts`) frågar Wix om just förslagen, en slutsåld byts mot
+    nästa i tur, och svaret bär en tagg per förslag (`tipsTagg`). Cronen
+    `uppdatera-andrade` tömmer taggen när varan är slut eller dold, och efter
+    ett köp. Mätt före: 9 av 227 sidor med en ruta tipsade om en slutsåld vara.
+  - Sidorna för varor i lager gör ingen sådan kontroll: "Liknande produkter"
+    där kan ligga efter i upp till ett dygn. En fråga till Wix per sida och
+    dygn för hela sortimentet är inte värd det.
   - ☠️ Raderna ligger utanför elementet med `role="status"`: en skärmläsare ska
     läsa upp beskedet, inte tre länkar.
   - ☠️ Importera aldrig `next/image` som `Image` i `components/productview.tsx`.

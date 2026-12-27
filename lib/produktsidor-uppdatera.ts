@@ -20,7 +20,7 @@
 //     /api/review-andringar listar produkter vars recensioner ändrats sedan en tidpunkt.
 
 import { revalidatePath, revalidateTag } from "next/cache";
-import { behoverSlug, planeraUppdatering, type AndradProdukt, type Uppdateringsplan } from "./produkt-cache";
+import { andradUrWix, behoverSlug, planeraUppdatering, type AndradProdukt, type Uppdateringsplan, type V3Rad } from "./produkt-cache";
 
 const WIX_API_KEY = process.env.WIX_API_KEY;
 const WIX_SITE_ID = process.env.WIX_SITE_ID || "e6d27e90-4749-4720-9afe-0bbe91c1b3d3";
@@ -85,9 +85,8 @@ async function wixPost<T>(url: string, kropp: unknown, namn: string): Promise<T>
   return (await res.json()) as T;
 }
 
-interface V3Produkt { id?: string; slug?: string; visible?: boolean; updatedDate?: string }
 interface V3Svar {
-  products?: V3Produkt[];
+  products?: V3Rad[];
   pagingMetadata?: { hasNext?: boolean; cursors?: { next?: string } };
 }
 
@@ -124,14 +123,8 @@ export async function andradeIWix(sedan: string): Promise<{ produkter: AndradPro
   });
   for (let sida = 1; ; sida++) {
     for (const p of svar.products ?? []) {
-      if (!p.id) continue;
-      produkter.push({
-        id: p.id,
-        slug: p.slug,
-        vad: "produkt",
-        ...(typeof p.visible === "boolean" ? { synlig: p.visible } : {}),
-        ...(p.updatedDate ? { uppdaterad: p.updatedDate } : {}),
-      });
+      const rad = andradUrWix(p);
+      if (rad) produkter.push(rad);
     }
     const nasta = svar.pagingMetadata?.cursors?.next;
     if (!svar.pagingMetadata?.hasNext || !nasta) return { produkter, trunkerad: false };
@@ -181,7 +174,9 @@ export async function kopteProdukter(sedan: string): Promise<AndradProdukt[]> {
     cursor = svar.pagingMetadata?.cursors?.next || undefined;
     if (!cursor) break;
   }
-  return [...ids].map((id) => ({ id, vad: "produkt" as const }));
+  // Köpet kan ha tagit den sista: de slutsålda sidorna som tipsar om varan byggs
+  // också om. Ordrarna är få, så lagret behöver inte läsas först.
+  return [...ids].map((id) => ({ id, vad: "produkt" as const, tips: true }));
 }
 
 /**
