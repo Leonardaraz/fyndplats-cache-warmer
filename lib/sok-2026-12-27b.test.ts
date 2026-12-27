@@ -1,0 +1,176 @@
+// lib/sok-2026-12-27b.test.ts
+//
+// Run with: `npm test` (node --test --experimental-strip-types).
+//
+// En vända till med sökningen samma kväll (Leonard 2026-12-27: "ta en till vända
+// så kolla om du kan hitta fler sökfel"). Sökningarna är kundernas och Googles
+// frågor mot butiken, namnen är katalogens, kortade.
+
+import test from "node:test";
+import assert from "node:assert/strict";
+import { rankaMedForslag, rankaMedInfo } from "./search.ts";
+
+const svar = (namn: string[], q: string) => rankaMedInfo(namn, (n) => n, q);
+const sok = (namn: string[], q: string) => svar(namn, q).traffar;
+
+// Katalogens vanliga ord, så att ett led känns igen som det gör i butiken.
+const STOMME = [
+  "Barnvagn i stål", "Skottkärra i stål", "Stålhylla fem plan", "Stålbord 120 cm", "Stålskåp med lås", "Stålram till säng", "Stål i rulle",
+  "Metallhylla fyra plan", "Metallskåp med två dörrar", "Metallbord med hylla", "Metalldetektor för barn", "Metall och trä",
+  "Bilvagn för barn", "Bilramp 2-pack", "Bilstol", "Bilhylla för garage", "Bil i trä",
+  "Korgstol i rotting", "Korghylla på hjul", "Korgvas", "Korg med lock",
+  "Vagn på hjul med korg", "Trädgårdsvagn 300 kg", "Verktygsvagn med sju lådor", "Serveringsvagn i trä",
+  "Verktygslåda i plast", "Verktygsskåp med lås", "Verktygsväska", "Verktyg 100 delar",
+  "Hylla i ek", "Skåp i vitt", "Bord i ek", "Stol i trä", "Låda med lock", "Väska i tyg", "Vas i glas", "Ramp i trä",
+  "Pall i stål med dyna", "Barpall i sammet", "Fotpall i konstläder", "Stegpall med två steg",
+];
+
+test("varan går före egenskapen när inget namn har båda orden", () => {
+  // ☠️ "portabel massagebänk" visade campingtoaletter, "mobil köksö" ett handfat
+  // och "rustikt klaffbord" en trädgårdsbänk: det ovanligaste ordet stod kvar, och varan ströks.
+  const varor = [
+    "Portabel campingtoalett 5 L", "Portabel elbilsladdare typ 2", "Portabelt trumset för barn", "Massagebänk i tre zoner med aluminiumram", "Hopfällbar massagebänk i två zoner",
+    "Mobilt handfat med vattentank", "Mobilt TV-stativ för 32–70 tum", "Köksö på hjul med massiv träskiva", "Köksö med fällbar skiva",
+    "Rustik trädgårdsbänk med vagnshjul", "Klaffbord i bambu 149,5 cm", "Klaffbord ek med svart stativ",
+    "Aktiv subwoofer 8 tum", "Konstgjord växtvägg med blommor", "Växtvägg av konstgrönt, 12-pack",
+    "Eldriven trehjuling för barn", "Eldriven massagefåtölj", "Elfyrhjuling för barn 12 V", "Sparkfyrhjuling för barn",
+    ...STOMME,
+  ];
+  assert.deepEqual(sok(varor, "portabel massagebänk").sort(), ["Hopfällbar massagebänk i två zoner", "Massagebänk i tre zoner med aluminiumram"]);
+  assert.deepEqual(svar(varor, "portabel massagebänk").strukna, ["portabel"]);
+  assert.deepEqual(sok(varor, "mobil köksö").sort(), ["Köksö med fällbar skiva", "Köksö på hjul med massiv träskiva"]);
+  assert.deepEqual(sok(varor, "rustikt klaffbord").sort(), ["Klaffbord ek med svart stativ", "Klaffbord i bambu 149,5 cm"]);
+  assert.deepEqual(sok(varor, "aktiv växtvägg").sort(), ["Konstgjord växtvägg med blommor", "Växtvägg av konstgrönt, 12-pack"]);
+  assert.deepEqual(sok(varor, "eldriven fyrhjuling barn").sort(), ["Elfyrhjuling för barn 12 V", "Sparkfyrhjuling för barn"]);
+  // Finns en vara med båda orden är svaret som förut.
+  assert.deepEqual(sok(varor, "portabel campingtoalett"), ["Portabel campingtoalett 5 L"]);
+});
+
+test("det ovanliga ordet vinner inte över varan", () => {
+  // ☠️ "kontorsstol nätsits" gav en soffgrupp, "hörn badrumsskåp" en läshörna
+  // och "säker och rymlig hamsterbur" ett halksäkert mattunderlägg.
+  const varor = [
+    ...Array.from({ length: 12 }, (_, i) => `Kontorsstol med ${70 + i} cm hög rygg`), "Soffgrupp i vit metall med nätsitsar", "Fyra stapelbara trädgårdsstolar med nätsits",
+    ...Array.from({ length: 8 }, (_, i) => `Smalt badrumsskåp ${20 + i} cm`), "Läshörna för barn", "Duschsits för hörn att kakla på", ...Array.from({ length: 20 }, (_, i) => `Hörnhylla i ${i + 3} plan`),
+    ...Array.from({ length: 9 }, (_, i) => `Hamsterbur med ${i + 2} våningar`), "Halksäkert mattunderlägg", "Säker förvaring av vapen",
+    "Hundbadkar i rostfritt stål", "Badrumstillbehör i rostfritt stål", ...STOMME,
+  ];
+  assert.ok(sok(varor, "kontorsstol nätsits").every((n) => n.startsWith("Kontorsstol")));
+  assert.ok(sok(varor, "hörn badrumsskåp").every((n) => n.includes("badrumsskåp")));
+  assert.ok(sok(varor, "säker och rymlig hamsterbur").every((n) => n.startsWith("Hamsterbur")));
+  assert.deepEqual(sok(varor, "tillbehör hundbadkar"), ["Hundbadkar i rostfritt stål"]);
+});
+
+test("utomhus och barn är inga varor", () => {
+  // ☠️ "julbelysning utomhus granris" gav grillvagnar: "Loungeset utomhus" gjorde "utomhus" till varan.
+  const varor = [...Array.from({ length: 6 }, (_, i) => `Loungeset utomhus ${i + 3} delar`), "Grillvagn utomhus 86 cm", ...Array.from({ length: 6 }, (_, i) => `Elbil barn ${i + 6} V`), "Julbelysning 10 m", "Ljusslinga som julbelysning, 20 m", ...STOMME];
+  assert.ok(sok(varor, "julbelysning utomhus granris").every((n) => /julbelysning/i.test(n)));
+  assert.deepEqual(sok(varor, "cykelhjälm barn"), []);
+  assert.deepEqual(sok(varor, "cykelhjälm utomhus"), []);
+  // ☠️ "elmoped barn" gav 697 varor för barn: ordet träffade "med pedal" med två stavfel, och räknades som känt.
+  assert.deepEqual(sok([...varor, "Digitalpiano med pedal", "Trumma med pedaler för barn"], "elmoped barn"), []);
+});
+
+test("varan som ordet slutar på går före sammanhanget", () => {
+  // ☠️ "operatörsstol traktor" gav trampbilar: stolen ströks och traktorn stod kvar.
+  const varor = ["Trampbil traktor med släp", "Eltraktor för barn", "Traktor i trä", "Förarstol till traktor", "Kontorsstol i nätväv", "Barnstol i trä", "Gungstol i ek", "Barstol 2-pack", "Matstol i sammet", ...STOMME];
+  assert.deepEqual(sok(varor, "operatörsstol traktor"), ["Förarstol till traktor"]);
+  assert.equal(svar(varor, "operatörsstol traktor").rattat, "stol traktor");
+  // Konstgjord är en egenskap.
+  const trad = [...Array.from({ length: 9 }, (_, i) => `Konstgjord buxbom ${i + 40} cm`), "Konstgjort olivträd 179 cm", "Konstgjort olivträd med kruka", "Konstgjord häck på rulle", ...STOMME];
+  assert.deepEqual(sok(trad, "konstgjord olivträd").sort(), ["Konstgjort olivträd 179 cm", "Konstgjort olivträd med kruka"]);
+});
+
+test("frågeord och årtal hör inte till varan", () => {
+  // ☠️ "hur mycket väger en julgran" gav en matstation "för mycket stora hundar".
+  const varor = ["Matstation för mycket stora hundar", "Hopfällbar säckvagn som väger 7 kg", "Julgran 210 cm", "Konstgjord julgran med plastfot", "Hönshus i trä", "Bäddfåtölj i sammet", ...STOMME];
+  for (const q of ["hur mycket väger en julgran", "julgran 2026", "julgran bäst i test", "vad kostar en julgran 2026"]) {
+    assert.deepEqual(sok(varor, q).sort(), ["Julgran 210 cm", "Konstgjord julgran med plastfot"], q);
+    assert.deepEqual(svar(varor, q).strukna, [], q);
+  }
+  assert.deepEqual(sok(varor, "hönshus till salu"), ["Hönshus i trä"]);
+  assert.deepEqual(sok(varor, "bäddfåtölj online"), ["Bäddfåtölj i sammet"]);
+  // Bara frågeord är ingen sökning: "köpa" blev "koppar".
+  assert.deepEqual(svar(["Vattenkanna 9 koppar", "Bastu i trä"], "köpa"), { traffar: [], strukna: [] });
+  assert.deepEqual(svar(["Vattenkanna 9 koppar", "Bastu i trä"], "bästa pris"), { traffar: [], strukna: [] });
+});
+
+test("ett riktigt sammansatt ord rättas inte till ett ovanligt ord som liknar", () => {
+  // ☠️ "korgvagn" blev "korvvagn" (en leksak), "stålpall" en ståpall och "bilförvaring" barnförvaring.
+  const varor = ["Sittpall med förvaring", "Knäpall för trädgården", "Trappall i björk", "Korvvagn i trä för barn", "Ståpall som gungar", "Barnförvaring 76 cm", "Förvaring för bil och garage", "Garageförvaring i plast", "Skoförvaring i bambu", "Leksaksförvaring", ...STOMME];
+  assert.deepEqual(sok(varor, "korgvagn"), ["Vagn på hjul med korg"]);
+  assert.equal(svar(varor, "korgvagn").rattat, undefined);
+  assert.deepEqual(sok(varor, "stålpall"), ["Pall i stål med dyna"]);
+  assert.equal(sok(varor, "bilförvaring")[0], "Förvaring för bil och garage");
+  // Två riktiga ord i ett letas inte bland ord som bara liknar.
+  assert.deepEqual(sok(["Riktställ för cykelhjul", "Cykelhjul 26 tum", "Cykel för barn", "Hjälm till svetsare", ...STOMME], "cykelhjälm barn"), []);
+  assert.equal(svar(["Musikbord för baby", "Blompall med mosaik", "Soffbord i glas", ...STOMME], "mosaikbord").rattat, "bord");
+  // Ett vanligt ord med en bokstav fel rättas som förut.
+  const bord = [...Array.from({ length: 30 }, (_, i) => `Matbord ${100 + i} cm i ek`), "Redskapsbod i plåt", "Plåtbod 4 m²", "Förrådsbod i gran", "Mat till katt", ...STOMME];
+  assert.equal(svar(bord, "matbod").rattat, "matbord");
+  // ☠️ Och ett glömt foge-s är ett stavfel, fast båda delarna är riktiga ord.
+  const skap = [...Array.from({ length: 6 }, (_, i) => `Badrumsskåp ${40 + i} cm`), "Köksskåp i vitt", "Köksskåp med glas", "Matta för badrum", "Kök i trä för barn", "Vägskylt för barn", "Väggskåp i ek", "Väggskåp med lås", ...STOMME];
+  assert.equal(svar(skap, "badrumskåp").rattat, "badrumsskåp");
+  assert.equal(svar(skap, "kökskåp").rattat, "köksskåp");
+});
+
+test("ett sammansatt ord som vi saknar visar varan det slutar på, med besked", () => {
+  // ☠️ "terrassmarkis", "beachvolleybollnät" och "tryckluftsborrmaskin" gav ingenting, fast butiken har 50 markiser.
+  const varor = [
+    ...Array.from({ length: 6 }, (_, i) => `Markis med vev ${200 + i * 50} × 150 cm`), "Sidomarkis 180 cm", "Fönstermarkis i polyester",
+    "Volleybollnät 9 m med stolpar", "Volleybollnät för tre", "Volleybollnät med väska", "Volleybollnät utomhus", "Volleybollnät 6 m", "Badmintonnät 3 m",
+    "Skyddshjälm vit med visir", ...STOMME,
+  ];
+  const m = svar(varor, "terrassmarkis");
+  assert.equal(m.rattat, "markis");
+  assert.equal(m.traffar.length, 8);
+  assert.equal(svar(varor, "beachvolleybollnät").rattat, "volleybollnät");
+  assert.equal(svar(varor, "terrassmarkis 200 cm").rattat, "markis 200 cm");
+  assert.equal(svar(varor, "terrassmarkis bäst i test").rattat, "markis");
+  assert.equal(svar(varor, "köpa terrassmarkis").rattat, "markis");
+  assert.ok(sok(varor, "terrassmarkis 200 cm")[0].startsWith("Markis med vev 200"));
+  // Sista ledet ska vara ett ord för sig: "ledning" gör inte "höstinredning" till en ledning.
+  const slang = [...Array.from({ length: 7 }, (_, i) => `Tryckluftsledning ${i + 10} m`), ...Array.from({ length: 6 }, (_, i) => `Träningsapparat ${i + 1}`), ...STOMME];
+  assert.deepEqual(sok(slang, "höstinredning"), []);
+  assert.deepEqual(sok(slang, "destillationsapparat"), []);
+  // "aktivering" är ingen ring, och "bärgningsdrag" inget överdrag.
+  assert.deepEqual(sok([...Array.from({ length: 6 }, (_, i) => `Stödring ${i + 3} m`), ...Array.from({ length: 6 }, (_, i) => `Sätesöverdrag ${i + 2} delar`), "Ring i stål", "Drag i mässing", ...STOMME], "aktivering"), []);
+  // Namnen som också har det första ledet går först.
+  const pressar = ["French press för kaffe", "Stanspress för läder", "Hamburgerpress i stål", "Hydraulisk verkstadspress 20 ton", "Verkstadspress 12 ton", "Kaffepress 1 liter", "Press för tofu", ...STOMME];
+  assert.equal(sok(pressar, "hydraulpressar")[0], "Hydraulisk verkstadspress 20 ton");
+  assert.equal(svar(pressar, "hydraulpressar").rattat, "press");
+  // ☠️ Ett ärligt noll står kvar: butiken har ingen cykelhjälm, och en enda skyddshjälm är inget svar.
+  assert.deepEqual(sok(varor, "cykelhjälm"), []);
+  assert.deepEqual(sok(varor, "cykelhjälm barn"), []);
+});
+
+test("samma sak med ett annat namn", () => {
+  const par: [string, string][] = [
+    ["läkemedelsskåp", "Medicinskåp med lås 46 × 48 cm"], ["grilltält", "Grillpaviljong med dubbeltak"], ["hundlatrin", "Hundtoalett med konstgräs"],
+    ["jackhängare", "Klädhängare i bambu med 8 krokar"], ["laserdome", "Lasertag 4 spelare"], ["kedjespel", "Kedjetelfer manuell 1 ton"],
+    ["verktygshurts", "Verktygsvagn med 16 lådor"], ["tyngdväst", "Viktväst med löstagbara vikter"], ["slagdocka", "Boxdocka 178 cm"],
+    ["plåtskjul", "Metallskjul med skjutdörrar"], ["metallbod", "Metallskjul med skjutdörrar"], ["gymnastikbalk", "Balansbom för barn 2,4 m"],
+    ["hopplåda", "Plyo box i svart trä"], ["datastol", "Kontorsstol i nätväv"], ["grävskopa", "Grävmaskin att sitta på för barn"], ["läskkyl", "Dryckeskyl 44 liter"],
+    ["fällsäng", "Hopfällbar säng på hjul med madrass"], ["vägghängt skötbord", "Väggmonterat skötbord i trä"], ["flyttbar köksö", "Köksö på hjul"],
+    ["mobilt tvättställ", "Mobilt handfat med vattentank"], ["klappbord", "Klaffbord i bambu"], ["hundinhägnad", "Hundhage i stål"], ["slanghaspel", "Slangvinda för väggen"],
+    ["konfektionsställ", "Klädhängare i bambu med 8 krokar"], ["ölkyl", "Dryckeskyl 44 liter"], ["laddbox", "Elbilsladdare typ 2"], ["plattsåg", "Kakelskärare 600 mm"],
+  ];
+  const varor = [...new Set(par.map(([, n]) => n)), "Plastskjul med golv", "Dockskåp i trä", "Kantlist i stål", "Hundbur i metall", ...STOMME];
+  for (const [q, n] of par) assert.equal(sok(varor, q)[0], n, q);
+});
+
+test("söksidan normaliserar varunamnen en gång per varulista, inte vid varje sökning", () => {
+  // Söksidan fick 15 269 namn att gå igenom vid varje sökning: 90 av 95 ms.
+  const lista = Array.from({ length: 400 }, (_, i) => ({ n: `Matbord ${i + 60} cm i ek` }));
+  let last = 0;
+  const namnet = (v: { n: string }) => (last++, v.n);
+  assert.equal(rankaMedForslag(lista, namnet, "matbord").utfall.traffar.length, 400);
+  last = 0;
+  assert.equal(rankaMedForslag(lista, namnet, "bord").utfall.traffar.length, 400);
+  assert.ok(last < 20, `${last} namn lästes om`);
+  // En annan lista, och en lista som bytt innehåll, får sina egna namn.
+  assert.equal(rankaMedForslag([{ n: "Soffa i sammet" }], namnet, "soffa").utfall.traffar.length, 1);
+  const bytt = lista.map((v) => ({ ...v }));
+  bytt[0].n = "Soffa i sammet";
+  assert.equal(rankaMedForslag(bytt, namnet, "soffa").utfall.traffar.length, 1);
+});
