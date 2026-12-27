@@ -1,0 +1,11 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+62f146c3 4 antal ur namnet
+62f146c3 3 3M är limmets märke i punkterna
+69114bb4 560 56 cm i punkterna är 560 mm
+99135d4b 8 antal spellägen ur namnet
+99135d4b 228,6 2286 mm
+9ec98031 214 2140 mm
+9ec98031 112 1120 mm
+9ec98031 213 2130 mm
+cd625111 30 305 mm är 30 cm
