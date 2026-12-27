@@ -33,7 +33,6 @@
    ],
    "kat": [
     "Husdjur",
-    "Hund",
     "Hundburar"
    ],
    "sku": "FP-hundbur-mobel-skjutdorr-100",
@@ -73,7 +72,7 @@
    ],
    "kat": [
     "Möbler",
-    "Förvaring"
+    "Sittpuffar & fotpallar"
    ],
    "sku": "FP-sittpall-forvaring-flatad",
    "variantId": "832a1949-7994-405a-b94c-cd5d570f6d79",
@@ -111,8 +110,8 @@
     }
    ],
    "kat": [
-    "Hem & Inredning",
-    "Köksmaskiner"
+    "Kök & Husgeråd",
+    "Köksmaskiner & Apparater"
    ],
    "sku": "FP-buffevarmare-2-i-1",
    "variantId": "66ea2b5a-bd4f-426a-8b5b-6f18c731f687",
@@ -151,7 +150,8 @@
    ],
    "kat": [
     "Möbler",
-    "Stolar & Fåtöljer"
+    "Fåtöljer",
+    "Snurrfåtöljer"
    ],
    "sku": "FP-massagefatolj-varme-chenille",
    "variantId": "4c71a260-5ebc-4cc1-b694-7c7261442bf0",
@@ -190,7 +190,8 @@
    ],
    "kat": [
     "Möbler",
-    "Stolar & Fåtöljer"
+    "Fåtöljer",
+    "Snurrfåtöljer"
    ],
    "sku": "FP-relaxfatolj-tva-motorer",
    "variantId": "6cfca277-eed1-423b-a88a-600d4e9e24c4",
@@ -229,7 +230,6 @@
    ],
    "kat": [
     "Husdjur",
-    "Hund",
     "Hundvagnar"
    ],
    "sku": "FP-hundvagn-tre-hjul-rod",
@@ -268,8 +268,8 @@
     }
    ],
    "kat": [
-    "Barn & Baby",
-    "Lek & Lärande"
+    "Barn & Familj",
+    "Leksaker & Spel"
    ],
    "sku": "FP-byggklossar-skum-9-delar",
    "variantId": "a1e322c5-607a-4a11-a49b-db48092a0609",
@@ -307,8 +307,8 @@
     }
    ],
    "kat": [
-    "Barn & Baby",
-    "Lek & Lärande"
+    "Barn & Familj",
+    "Leksaker & Spel"
    ],
    "sku": "FP-lekplats-bollhav-skum",
    "variantId": "c99b58a5-213a-4379-8e7c-99ed637672ac",
