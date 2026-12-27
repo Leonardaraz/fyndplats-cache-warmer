@@ -1,0 +1,112 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "05c91630": {
+  "tyska": "L40 x B40 x H132 cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 132,
+  "bredd": 40,
+  "djup": 40
+ },
+ "0a4be3cd": {
+  "tyska": "150L x 90B x 25H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 25,
+  "bredd": 150,
+  "djup": 90
+ },
+ "0b17669e": {
+  "tyska": "70L x 30B x 25H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 25,
+  "bredd": 70,
+  "djup": 30
+ },
+ "378cd212": {
+  "tyska": "120L x 60B x 74H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 74,
+  "bredd": 120,
+  "djup": 60
+ },
+ "3b67e612": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ¶ ✔ Stuhlmaße: 63B x 64T x 63H cm | ¶ ✔ Tischmaße: 62L x 37B x 52H cm | ¶ ✔ Sitzgröße: 59B x 62T cm | ¶ ✔ Rückengröße: 59B x 30H cm | Mått: 63L x 64B x 63H cm"
+ },
+ "3d872eca": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ¶ ✔ Stuhlabmessungen: 45L x 48,5B x 82H cm | ¶ ✔ Sitzgröße: 40B x 40T x 46H cm | ¶ ✔ Rückenlehnenmaße: 42B x 39H cm | ¶ ✔ Gefaltete Größe: 45L x 97B x 7,5H cm | Mått: 48,5L x 45B x 82H cm"
+ },
+ "47524d2c": {
+  "tyska": "150L x 62B x 88H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 88,
+  "bredd": 150,
+  "djup": 62
+ },
+ "4d5c508e": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ¶ ✔ Maße pro Set: L99 x B65 x H94cm | Mått: 99L x 65B x 94Hcm"
+ },
+ "50d8807a": {
+  "tyska": "¶ ✔ Gesamthöhe: 52 cm",
+  "svenska": "",
+  "bokstaver": "H",
+  "hojd": 52,
+  "axelkalla": "tyska raden 'Gesamthöhe' (kallan har ingen totalmattrad)"
+ },
+ "761eefaf": {
+  "tyska": "128B x 104T x 196H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 104,
+  "hojd": 196,
+  "bredd": 128
+ },
+ "9cf41b84": {
+  "tyska": "25L x 6B x 37,5H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 37.5,
+  "bredd": 25,
+  "djup": 6
+ },
+ "b6cdf76b": {
+  "tyska": "¶ ✔ Gesamthöhe: 60cm",
+  "svenska": "",
+  "bokstaver": "H",
+  "hojd": 60,
+  "axelkalla": "tyska raden 'Gesamthöhe' (kallan har ingen totalmattrad)"
+ },
+ "bca19735": {
+  "tyska": "180L x 90B x 59H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 59,
+  "bredd": 180,
+  "djup": 90
+ },
+ "cae58211": {
+  "tyska": "35L x 35B x 60H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 60,
+  "bredd": 35,
+  "djup": 35
+ },
+ "db58e9a7": {
+  "tyska": "108L x 86B x 62,5H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 62.5,
+  "bredd": 108,
+  "djup": 86
+ }
+}
