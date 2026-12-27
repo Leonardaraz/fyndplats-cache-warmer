@@ -5,7 +5,6 @@ fa7ca5c5 konstgjord-bambu-svart-kruka
 e98ef716 elektronisk-darttavla-skap-27-spel
 e59affb3 hopfallbar-traningsmatta-180x80-gra
 e86bff15 kontorsstol-nat-nackstod-svart
-c401337d kontorsstol-vit-konstlader-hog-rygg
 6df0ce88 stalskap-lasbart-gratt-80x40
 bb29459d glastavla-manadskalender-90x60
 20ba8e58 konstgjorda-ormbunkar-tva-stycken
