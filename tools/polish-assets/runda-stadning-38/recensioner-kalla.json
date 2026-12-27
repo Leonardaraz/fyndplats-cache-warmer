@@ -1,0 +1,38 @@
+{
+  "b4e50c87": {
+    "productId": "b4e50c87-5cbe-4f46-9848-419ed406b700",
+    "synliga": 2,
+    "dolda": 4,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-zmg15n",
+        "betyg": 5,
+        "datum": "2026-05-17",
+        "kopt": "2 st",
+        "foton": 0,
+        "text": "Good product, it’s much better than what I bought elsewhere, easy to use, and truly acts as a deterrent for thieves."
+      }
+    ]
+  },
+  "187b29e8": {
+    "productId": "187b29e8-084e-491a-9b76-06319c8116ac",
+    "synliga": 1,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "9fab5874": {
+    "productId": "9fab5874-9fbd-4699-b3cc-48ab56563048",
+    "synliga": 1,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
