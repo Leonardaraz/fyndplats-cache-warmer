@@ -1,0 +1,2 @@
+gate-lager.py 67786c00 saldo 0 gäller den transparenta, och den bruna färgen med lager läggs in på sidan
+gate-axel.py canopyns 195 cm är bredden (Breite) i källan 75L x 195B, texten säger rätt
