@@ -208,3 +208,38 @@ test("ett färdigt ord skrivs inte färdigt en gång till, och två ord med ett 
   const under = ["Underlägg för stödben på husvagn", "Halkfritt mattunderlägg 3 m", "Matta i ull", "Underlägg till kastrull", ...STOMME];
   assert.equal(sok(under, "matta underlägg")[0], "Halkfritt mattunderlägg 3 m");
 });
+
+test("breda ord ger varorna som hör dit, inte det som liknar i stavning", () => {
+  // ☠️ "bilvård" blev "biljard", "sängkläder" "sängläder", "vintersport" "viktersport" och
+  // "städutrustning" visade smedernas städ. Inget varunamn har orden.
+  const varor = ["Hopfällbart biljardbord", "Högtryckstvätt 180 bar", "Enkelhornsstäd i gjutet stål", "Städvagn med tre hyllor", "Moppset med hink",
+    "Sittbänk i konstläder", "Huvudkudde i memory foam", "Bäddmadrass 90 cm", "Hockeyträningsredskap med fem delar", "Träningsbänk med lutning", "Skivstång 120 cm",
+    "Hantelset 20 kg", "Fågellekplats i trä", "Gungställning i metall", "Rutschkana för barn", "Bikupa med tio ramar", "Shuffleboardbord 9 fot", "Riggutrustning till yoga",
+    "Väggställ för elverktyg", "Bördelverktyg för bromsrör", "Cykelverktyg 9-i-1", "Uppblåsbar tomte på hjul", "Julkrans 60 cm", "Hålsåg 60 mm", "Hålsågssats 19 delar", "Bastu för två", ...STOMME];
+  const forst = (q: string, n: number) => sok(varor, q).slice(0, n).sort();
+  assert.deepEqual(sok(varor, "bilvård"), ["Högtryckstvätt 180 bar"]);
+  assert.deepEqual(forst("städutrustning", 9), ["Moppset med hink", "Städvagn med tre hyllor"]);
+  assert.deepEqual(forst("sängkläder", 9), ["Bäddmadrass 90 cm", "Huvudkudde i memory foam"]);
+  assert.deepEqual(forst("styrketräning", 9), ["Hantelset 20 kg", "Skivstång 120 cm", "Träningsbänk med lutning"]);
+  assert.deepEqual(forst("lekplats", 9), ["Gungställning i metall", "Rutschkana för barn"].sort());
+  assert.deepEqual(sok(varor, "biodling"), ["Bikupa med tio ramar"]);
+  // "vinter" lästes som "vikter", och "sim" som "rigg".
+  const vikter = [...varor, "Vikter till skivstång 2 × 5 kg", "Vikter i gjutjärn", "Sportmatta", "Sportväska"];
+  assert.deepEqual(svar(vikter, "vintersport"), { traffar: [], strukna: [] });
+  assert.notEqual(svar(varor, "simutrustning").rattat, "riggutrustning");
+  // Ett rättstavat ord för något butiken inte har ger inget, hellre än det som ligger nära i stavning.
+  assert.deepEqual(svar([...varor, "Viktat digitalpiano med pedal", "Elmotor 2,2 kW"], "elmoped"), { traffar: [], strukna: [] });
+  // "elverktyg" står inte i "cykelverktyg" och "jul" inte i "hjul".
+  assert.deepEqual(sok(varor, "elverktyg"), ["Väggställ för elverktyg"]);
+  assert.deepEqual(sok(varor, "julsaker"), ["Julkrans 60 cm"]);
+  // "hälsa" är inte "hålsåg": ä och å är två bokstäver. Utan prickar går båda ("halsag").
+  assert.ok(!sok(varor, "hälsa").some((n) => /^Hålså/.test(n)), sok(varor, "hälsa").join(" | "));
+  assert.equal(sok(varor, "halsag")[0], "Hålsåg 60 mm");
+  // ☠️ Och orden får inte själva bli mål för en rättning: "mätutrustning" blev "hästutrustning" och
+  // "partytillbehör" delades till "par sytillbehör".
+  const mat = [...varor, "Hönät för rundbalar", "pH-mätare i fickformat", "Partytält 3 × 6 m", "Knappmaskin för 44 mm knappar"];
+  assert.deepEqual(sok(mat, "mätutrustning"), ["pH-mätare i fickformat"]);
+  assert.ok(!sok(mat, "partytillbehör").includes("Knappmaskin för 44 mm knappar"));
+  // Med besked om vilket ord som visas.
+  assert.equal(svar(varor, "träningsredskap").rattat, "träningsutrustning");
+});

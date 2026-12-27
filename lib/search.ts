@@ -369,6 +369,66 @@ const ENVAGS: Record<string, string[]> = {
   flyttbar: ["på hjul"],
   rullbar: ["på hjul"],
   tvättställ: ["handfat"],
+  // ── Breda ord som inget namn har (2026-12-27).
+  // ☠️ DE RÄTTADES TILL NÄRMASTE STAVNING: "bilvård" blev "biljard",
+  // "sängkläder" "sängläder", "vintersport" "viktersport", "bageriutrustning"
+  // studioväskor, och "städutrustning" visade smedernas städ. Varje mål är
+  // räknat i namnen samma dag. Målen jämförs som delsträng: "elskåp" är inte
+  // med under elmaterial, för det står i "spegelskåp".
+  styrketräning: ["hantel", "hantlar", "kettlebell", "skivstång", "viktskiv", "träningsbänk", "viktbänk", "multigym", "smithmaskin", "power rack", "chinsstång", "viktväst", "benpress"],
+  fitness: ["motionscykel", "crosstrainer", "roddmaskin", "gåband", "multigym", "hantel", "kettlebell", "träningsbänk", "vibrationsplatta"],
+  träningsmaskin: ["motionscykel", "spinningcykel", "crosstrainer", "roddmaskin", "gåband", "multigym", "smithmaskin", "träningsapparat", "kabelmaskin", "vibrationsplatta", "benpress"],
+  städutrustning: ["städvagn", "mopp", "golvsopmaskin", "dammsugare", "skurmaskin"],
+  städredskap: ["städvagn", "mopp", "golvsopmaskin", "dammsugare", "skurmaskin"],
+  bilvård: ["högtryckstvätt", "rengöringspistol", "handdammsugare"],
+  bilvårdsprodukter: ["högtryckstvätt", "rengöringspistol", "handdammsugare"],
+  biodling: ["bikup", "honungsslung"],
+  biodlingsutrustning: ["bikup", "honungsslung"],
+  snöredskap: ["snöskyffel", "snöplog", "isskrap", "snökedj"],
+  snöröjning: ["snöskyffel", "snöplog", "isskrap", "snökedj"],
+  hästutrustning: ["hönät", "höhäck", "foderhäck", "höställ"],
+  hästtillbehör: ["hönät", "höhäck", "foderhäck", "höställ"],
+  ridutrustning: ["hönät", "höhäck", "foderhäck", "höställ"],
+  sängkläder: ["huvudkudde", "memory foam-kudde", "bäddmadrass", "kilkudde"],
+  badrumstillbehör: ["badrumshylla", "handdukshållare", "handduksställ", "handdukstork", "tvålpump", "badrumsspegel"],
+  vardagsrumsmöbler: ["soffbord", "tv-bänk", "fåtölj", "soffa", "bokhylla", "vitrinskåp", "sideboard", "skänk"],
+  sovrumsmöbler: ["sängram", "sängbord", "nattduksbord", "byrå", "garderob", "sminkbord", "dubbelsäng", "enkelsäng", "sänggavel", "sängbänk"],
+  förvaringsmöbler: ["förvaringsskåp", "skänk", "sideboard", "byrå", "bokhylla", "vitrinskåp", "förvaringsbänk", "hallmöbel"],
+  klädförvaring: ["garderob", "klädställ", "klädskåp", "klädhängare", "byrå"],
+  skoförvaring: ["skoskåp", "skohylla", "skoställ", "skobänk"],
+  lekplats: ["lekställning", "gungställning", "klätterställning", "rutschkana", "lekstuga", "sandlåda", "klätterkupol"],
+  lekplatsutrustning: ["lekställning", "gungställning", "klätterställning", "rutschkana", "lekstuga", "sandlåda", "klätterkupol"],
+  lekredskap: ["lekställning", "gungställning", "klätterställning", "rutschkana", "lekstuga", "sandlåda", "klätterkupol"],
+  hjälpmedel: ["rollator", "duschpall", "duschstol", "duschsits", "toalettförhöj", "vårdsäng", "rullstol", "stödhandtag"],
+  rörelsehjälpmedel: ["rollator", "duschpall", "duschstol", "duschsits", "toalettförhöj", "vårdsäng", "rullstol", "stödhandtag"],
+  crossfit: ["kettlebell", "plyo", "hoppbox", "skivstång", "viktväst"],
+  cardio: ["motionscykel", "crosstrainer", "roddmaskin", "gåband", "stepper"],
+  kondition: ["motionscykel", "crosstrainer", "roddmaskin", "gåband", "stepper"],
+  konditionsträning: ["motionscykel", "crosstrainer", "roddmaskin", "gåband", "stepper"],
+  elspis: ["kokplatta", "induktionshäll"],
+  elfläkt: ["golvfläkt", "bordsfläkt", "takfläkt", "väggfläkt"],
+  elpiano: ["digitalpiano", "keyboard"],
+  gatukök: ["korvgrill", "fritös", "hamburger", "stekhäll"],
+  julgransfot: ["julgranskrage"],
+  julgranfot: ["julgranskrage"],
+  granfot: ["julgranskrage"],
+  mätutrustning: ["mätare", "mätstång", "lasernivå", "mikrometer", "termometer", "mätklocka"],
+  mätinstrument: ["mätare", "mätstång", "lasernivå", "mikrometer", "termometer", "mätklocka"],
+  mätverktyg: ["mätare", "mätstång", "lasernivå", "mikrometer", "termometer", "mätklocka"],
+  hälsa: ["massage", "bastu", "ljusterapi", "rollator", "duschpall"],
+  sytillbehör: ["symaskin", "provdocka", "knappmaskin", "tygskär"],
+  sömnad: ["symaskin", "provdocka", "knappmaskin", "tygskär"],
+  motorcykeltillbehör: ["motorcykelgarage", "motorcykellyft", "motorcykelstöd", "motorcykelstativ", "motorcykelskydd", "motorcykelställ", "motorcykelväsk", "lyft för motorcykel", "mc-lyft"],
+  traktortillbehör: ["trepunkt", "balspjut"],
+  musikinstrument: ["gitarr", "trumset", "handpan", "klockspel", "keyboard", "cajon", "saxofon", "cymbal", "trumpet", "xylofon"],
+  utebelysning: ["solcellslampa", "solcellslykt", "lyktstolp", "ljusslinga", "strålkastare", "pollare"],
+  elmaterial: ["kopplingsdosa", "kapsling", "kabelkanal", "vägguttag"],
+  värmekällor: ["kamin", "värmare", "värmefläkt", "värmekanon"],
+  bageriutrustning: ["degblandare", "köksmaskin", "bakplåt", "jäskorg", "pizzaugn"],
+  bakredskap: ["degblandare", "köksmaskin", "bakplåt", "jäskorg", "pizzaugn"],
+  butiksinredning: ["provdocka", "gridwall", "griffeltavla", "kundkorg", "varukorg", "klädställ"],
+  packmaterial: ["bubbelplast", "packtejp", "flyttfilt"],
+  emballage: ["bubbelplast", "packtejp", "flyttfilt"],
 };
 
 // Släpp en kvarvarande ändelsevokal efter stemming så böjningar kollapsar till en
@@ -1298,6 +1358,8 @@ const BARARE = [
   // Påfyllt 2026-12-27, när butiken gått från 7 900 till 15 400 varor: "våg" gav
   // växelriktare med sinusvåg, "tig" allt fyrkantigt och kraftigt, "port" sportnät.
   "sinusvåg", "mikrovåg", "sport", "matris", "ktig", "ntig", "ftig",
+  // "julsaker" visade fyrhjulingar, och "lekplats" en pinne till fågelburen.
+  "hjul", "fågellekplats", "luftkondition",
 ];
 
 // En romersk stol är en träningsbänk: namnet på något annat än ordet säger.
@@ -1311,6 +1373,25 @@ const BORJAR_SOM = ["mikrometer", "mikroskop", "mikrofon", "mikrofiber", "vevor"
 // också, skrivna på samma sätt.
 let bararAlla: string[] | null = null;
 
+/**
+ * Har kunden skrivit andra prickar än namnet, överallt där orden annars är
+ * lika? "hälsa" gav hålsågarna: utan prickar är "halsa" början på "halsag".
+ * Den som inte skriver några prickar ("halsag") når dem som förut.
+ */
+function andraPrickar(nameNorm: string, namnVikt: string, unit: Unit): boolean {
+  const s = unit.stem ?? unit.tok;
+  if (unit.vikt === s) return false;
+  for (let i = namnVikt.indexOf(unit.vikt); i >= 0; i = namnVikt.indexOf(unit.vikt, i + 1)) {
+    let lika = true;
+    for (let j = 0; j < unit.vikt.length && lika; j++) {
+      const n = nameNorm[i + j];
+      lika = s[j] === n || s[j] === unit.vikt[j] || n === unit.vikt[j];
+    }
+    if (lika) return false;
+  }
+  return true;
+}
+
 /** Står träffen på plats `i` inne i ett av bärarorden (se BARARE)? */
 function iBarare(text: string, s: string, i: number): boolean {
   bararAlla ??= [...new Set([...BARARE, ...BARARE.map(vik)])];
@@ -1319,6 +1400,16 @@ function iBarare(text: string, s: string, i: number): boolean {
     if (d > 0 && i >= d && text.startsWith(b, i - d)) return true;
   }
   return false;
+}
+
+/**
+ * "el" är ofta slutet på ordet före: "spegEL|skåp" är inget elskåp och
+ * "cykEL|verktyg" inget elverktyg (2026-12-27). Efter en konsonant är det inte
+ * förledet el, utom efter ett foge-s ("utomhuselbox"). Eldstad och element börjar på riktigt så.
+ */
+function elSlutarOrdet(text: string, s: string, i: number): boolean {
+  if (s.length < 5 || !s.startsWith("el") || /^el[del]/.test(s)) return false;
+  return text[i - 1] === "s" ? text.endsWith("dies", i) : /[bcdfghjklmnpqrtvwxz]/.test(text[i - 1]);
 }
 
 /** Står `s` i texten som ett ord, i början av ett ord eller efter ett helt förled? */
@@ -1330,6 +1421,7 @@ function forledOk(text: string, s: string, i: number): boolean {
   if (fore === 0) return true;
   const forled = text.slice(j, i);
   if (/\d/.test(forled)) return true;
+  if (elSlutarOrdet(text, s, i)) return false;
   if (fore >= 3) return !/*#__NOINLINE__*/ iBarare(text, s, i);
   return fore === 2 && KORTA_FORLED.has(forled);
 }
@@ -1516,7 +1608,7 @@ function tokenQuality(unit: Unit, nameNorm: string, lage: Lage, namnVikt: string
   // Synonymen står bara efter huvuddelen ("Lekcenter med rutschkana" för
   // "rutschbana"): en träff, men efter varorna som heter så.
   if (namnd) return SYNONYM_NAMND;
-  if (lage >= VIKT && (!um || (um.vikt & ~nmv) === 0) && starIOrd(namnVikt, unit.vikt)) return UTAN_PRICKAR;
+  if (lage >= VIKT && (!um || (um.vikt & ~nmv) === 0) && starIOrd(namnVikt, unit.vikt) && !andraPrickar(nameNorm, namnVikt, unit)) return UTAN_PRICKAR;
   if (lage >= STAVFEL && stavfelOk && s.length >= 5) {
     const maxDist = s.length >= 7 ? 2 : 1;
     // Med namnlistans ord räknade i förväg slås avståndet upp (se felPerOrd).
@@ -1660,7 +1752,14 @@ const FRASER: readonly (readonly [string, string])[] = [
   ["cat tree", "klösträd"], ["air fryer", "airfryer"], ["bar stool", "barstol"], ["office chair", "kontorsstol"],
   ["coffee table", "soffbord"], ["dining table", "matbord"], ["garden furniture", "utemöbler"], ["book shelf", "bokhylla"],
   ["diesel heater", "dieselvärmare"], ["slush machine", "slushmaskin"], ["slush maker", "slushmaskin"], ["chicken coop", "hönshus"], ["ice maker", "ismaskin"], ["pizza oven", "pizzaugn"],
-  ["gaming chair", "gamingstol"], ["bunk bed", "våningssäng"], ["kids toys", "leksaker"],
+  ["gaming chair", "gamingstol"], ["bunk bed", "våningssäng"], ["kids toys", "leksaker"], ["nested coffee", "satsbord"], ["nesting tables", "satsbord"],
+  // Svenska ord för samma sak (2026-12-27). "träningsredskap" gav en vara och
+  // "träningsutrustning" 497, "lyftredskap" inga och "lyftutrustning" 589.
+  ["träningsredskap", "träningsutrustning"], ["gymredskap", "gymutrustning"], ["lyftredskap", "lyftutrustning"], ["fiskeredskap", "fiskeutrustning"],
+  ["friluftsutrustning", "friluftsliv"], ["partytillbehör", "festtillbehör"], ["måleriutrustning", "målartillbehör"], ["kontorsmaterial", "kontorstillbehör"],
+  ["barnrumsmöbler", "barnmöbler"], ["bebissaker", "babysaker"], ["bebistillbehör", "babytillbehör"], ["utomhusleksaker", "uteleksaker"], ["trädgårdsleksaker", "uteleksaker"],
+  ["kalastillbehör", "festtillbehör"], ["julsaker", "julpynt"], ["julprylar", "julpynt"], ["altanmöbler", "utemöbler"], ["terrassmöbler", "utemöbler"], ["uteplatsmöbler", "utemöbler"],
+  ["elektronik", "hemelektronik"], ["mc tillbehör", "motorcykeltillbehör"], ["mc-tillbehör", "motorcykeltillbehör"], ["mctillbehör", "motorcykeltillbehör"],
 ];
 
 /** Sökningen med en engelsk fras bytt mot katalogens ord, eller null när ingen fras står i den. */
@@ -2901,9 +3000,12 @@ function ordstatus(u: Unit, bok: Ordbok, arBegrepp: (u: Unit) => boolean, begrep
 // Begreppsorden som rättningen känner utöver katalogens ord: synonymerna och
 // envägsorden. "trägårdsmöbler" ska bli "trädgårdsmöbler" fast inget namn har
 // ordet.
+// ☠️ Inte de breda orden på ett allmänt huvudord: "mätutrustning" blev
+// "hästutrustning", två fel ifrån (2026-12-27). Slutet är lika hos dem alla.
+const BRETT_SLUT = /(?:utrustning|tillbehör|redskap|material|produkter)$/;
 let fastaBegrepp: string[] | null = null;
 function begreppsord(): string[] {
-  return (fastaBegrepp ??= [...new Set([...SYNONYM_GROUPS.flat(), ...Object.keys(ENVAGS)])].filter((o) => /^[a-zåäöé]{5,}$/.test(o)));
+  return (fastaBegrepp ??= [...new Set([...SYNONYM_GROUPS.flat(), ...Object.keys(ENVAGS)])].filter((o) => /^[a-zåäöé]{5,}$/.test(o) && !BRETT_SLUT.test(o)));
 }
 
 /** Ord som aldrig ska rättas till något annat: de är inte felstavade, butiken saknar dem bara. */
@@ -2911,7 +3013,7 @@ const RATTAS_INTE = new Set(["ikea", "jysk", "rusta", "biltema", "jula", "clas",
   // Fler butikers namn, och vårt eget: "fyndhallen" blev "handhållen" (2026-12-27).
   "dollarstore", "fyndhallen", "fyndiq", "finafynd", "prisjakt", "pricerunner", "trustpilot", "fyndplats", "fyndplatsen",
   // Rättstavade ord som inget namn har. De blev kantlister och lasthållare.
-  "packlista", "farthållare"]);
+  "packlista", "farthållare", "vintersport", "ridning", "elmoped"]);
 
 // Tangenterna som ligger intill varandra på ett svenskt tangentbord. Mobilens
 // tangenter är små, och ett fel landar oftast på grannen: "fläkg" är "fläkt"
@@ -3311,6 +3413,13 @@ function forledNamn(x: string, bok: Ordbok): number {
  * hur vanligt sista ledet är, och tolv av 1 484 felstavningar slutade rättas.
  */
 function hellreSammansatt(t: string, rattat: string, bok: Ordbok): boolean {
+  // Samma breda huvudord i båda: då är det bara förledet som skiljer, och
+  // "simutrustning" är inte "riggutrustning".
+  const slut = BRETT_SLUT.exec(t)?.[0];
+  if (slut && rattat.endsWith(slut)) {
+    const a = vik(t.slice(0, -slut.length));
+    if (ordAvstand(a, vik(rattat.slice(0, -slut.length)), 2) > (a.length <= 5 ? 1 : 2)) return true;
+  }
   const led = huvudled(t, bok);
   // Två av katalogens ord i ett, mot ett ord som nästan inget namn har.
   if (!led) return tvaOrd(t, bok) && (bok.antal.get(rattat) ?? 0) <= 2;
@@ -3757,7 +3866,7 @@ function rankaSomVanligt<T>(items: T[], nameOf: (item: T) => string, skrivet: st
   // (2026-11-24). Märket ensamt ger varorna som nämner det, annars noll härifrån.
   // Varorna som säljs under märket hos jämförelsesajterna läggs till efteråt
   // (medMarkesvaror, 2026-11-26).
-  if ((u.liknande || u.rattat) && baraMarken(query)) return { traffar: [], strukna: [] };
+  if ((u.liknande || u.rattat) && (baraMarken(query) || RATTAS_INTE.has(normalize(query)))) return { traffar: [], strukna: [] };
   // ☠️ "katt träd" GAV 13 VAROR OCH "kattträd" 96, "ute möbler" 12 och
   // "utemöbler" 254, "soff bord" 54 och "soffbord" 123 (2026-11-21). Skrivna
   // isär söktes orden var för sig: bara varor som nämner både katt och träd
@@ -5046,7 +5155,7 @@ function delSomOrd(x: string): Unit {
  */
 function luddigaDelningar(p: Prepared, kanda: () => Set<string>, bok: Ordbok, begrepp: readonly string[], arBegrepp: (u: Unit) => boolean): { delad: string; hel: string }[] {
   const ord = tokenize(p.q);
-  if (ord.length !== 1 || ord[0].length < 8 || !/^[a-zåäöé]+$/.test(ord[0])) return [];
+  if (ord.length !== 1 || ord[0].length < 8 || RATTAS_INTE.has(ord[0]) || !/^[a-zåäöé]+$/.test(ord[0])) return [];
   const t = ord[0];
   const k = kanda();
   const kand = (x: string) => x.length >= 3 && (arKandDel(x, k) || (x.length >= 4 && arBegrepp(delSomOrd(x))));
