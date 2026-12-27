@@ -1,0 +1,28 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "1d734a3c": {
+  "tyska": "✔ Gesamthöhe: 90 cm",
+  "svenska": "",
+  "bokstaver": "H",
+  "hojd": 90,
+  "axelkalla": "tyska raden 'Gesamthöhe' (kallan har ingen totalmattrad)"
+ },
+ "46554a59": {
+  "tyska": "80L x 36B x 43,5H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 43.5,
+  "bredd": 80,
+  "djup": 36
+ },
+ "500d1230": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Tekniska specifikationer     Mått:  295 × 295 × 258 cm (L × B × H) | ✔ Größe: 2,95L x 2,95B x 2,58H m | Tekniska specifikationer     Mått:  2,95L x 2,95B x 2,58H m"
+ },
+ "f1e10198": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Tekniska specifikationer     Mått per vägg:  295 × 195 cm (B × H) | ✔ Abmessungen je Seitenwand: 295B x 195H cm | ✔ Fenstergröße: 143B x 130H cm | ✔ Türgröße: 145B x 190H cm | Tekniska specifikationer     Mått:  295B x 195H cm"
+ }
+}
