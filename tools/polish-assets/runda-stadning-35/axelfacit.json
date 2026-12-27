@@ -1,0 +1,40 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "207d113e": {
+  "tyska": "76L x 43,5B x 177H cm ✔ Pflanzbereich-Abmessungen: 69,5L x 39B x 26H cm ✔ Gitter-Abmessungen: 76B x 140H cm ✔ Erweiterte Dach-Abmessungen: 76L x 16B cm ✔ Abmessungen jedes Regals: 73L x 17B cm ✔ Belastbarkeit: 50 kg (Pflanzbereich), 10 kg (Regal) Lieferumfang: ✔ 1 x Hochbeet mit Spalier ✔ 1 x Anleitung Tekniska specifikationer Mått: 76L x 43,5B x 177H cm Färg: Grau Material: Tannenholz Vikt: 12 kg Paketmått: 85 × 38 × 26 cm",
+  "svenska": "",
+  "bokstaver": "LBHLBHBHLBLBLBH",
+  "hojd": 177,
+  "bredd": 76,
+  "djup": 43.5
+ },
+ "51d991c5": {
+  "tyska": "110L x 44B x 181H cm ✔ Gartenbeet Abmessungen: 87B x 40T x 30H cm ✔ Pflanzbereich Abmessungen: 85B x 39T x 24H cm ✔ Gitter Abmessungen: 110B x 44T x 150H cm ✔ Belastbarkeit: 10 kg (Gitter) Lieferumfang: ✔ 1 x Hochbeet mit Rankengitter ✔ 1 x Gebrauchsanleitung Tekniska specifikationer Mått: 110L x 44B x 181H cm Färg: Orange Material: Tannenholz Vikt: 13,1 kg Paketmått: 117,5 × 21 × 43 cm",
+  "svenska": "",
+  "bokstaver": "LBHBTHBTHBTHLBH",
+  "hojd": 181,
+  "djup": 40,
+  "bredd": 110
+ },
+ "d3f44625": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: Mått per vägg:  352 × 205 cm (B × H) | Ersatzvorhang für Pavillon, 4er-Set, für 3x3m Pavillons, 302x205cm |  Verlängern Sie die Lebensdauer Ihres Pavillons und genießen Sie Ihren Garten in vollen Zügen - ersetzen Sie einfach Ihre alten Seitenwände durch diese vier brandneuen Seitenteile von . Jeder Vorhang ist aus dickem Polyester gefertigt, um eine lange Lebensdauer zu gewährleisten. Es bietet einen angenehmen Sichtschutz und hält den Innenraum trocken und geschützt. Die Vorhänge lassen sich leicht und schnell auf- und abbauen. So steht Ihrer Gartenfeier nichts mehr im Wege! Beschreibung: ✔ Klettverschluss zur einfachen Befestigung bei Nichtgebrauch ✔ Strapazierfähiges und langlebiges Polyester schützt Sie im Inneren ✔ Doppelseitiger Reißverschluss zum einfachen Öffnen und Schließen ✔ C-Ringe für quadratische/abgerundete Stangen und Haken für Gleitschienen enthalten ✔ Geeignet für die meisten 3x3m-Pavillons ✔ Nicht waschen ✔ Hinweis: messen Sie den Pavillonrahmen vor dem Kauf aus Technische Daten: ✔ Farbe: Hellgrau ✔ Material: 100 % Polyester ✔ Anwendbar für die meisten 3x3m Gartenpavillons ✔ Maße je Seitenwand: 302L x 205H cm ✔ Zubehör: Seitenwände x 4, C-Ringe x 40, Haken x 40 Lieferumfang: ✔ 4 x Seitenwände ✔ 40 x C-Ringe ✔ 40 x Haken Tekniska specifikationer Mått: 302L x 205H cm Färg: Hellgrau Material: Polyester Vikt: 5 kg Paketmått: 50 × 9 × 40 cm"
+ },
+ "d4b9fe38": {
+  "tyska": "40L x 40B x 88H cm ✔ Innenmaße je Höhle: Ø37 x 38H cm ✔ Oberer Bereich: Ø40 x 8H cm ✔ Türöffnung: 2 x Ø16,5 cm ✔ Größe der Kratzmatte: 28B x 23H cm ✔ Empfohlenes Katzengewicht: bis 7 kg Lieferumfang: ✔ 1 x Katzentonne ✔ 1 x Anleitung Tekniska specifikationer Mått: 40 x 40 x 88 cm Färg: Beige Material: Spanplatte Vikt: 7,8 kg Paketmått: 42 × 42 × 32 cm",
+  "svenska": "",
+  "bokstaver": "LBHHHBH",
+  "hojd": 88,
+  "bredd": 40,
+  "djup": 40
+ },
+ "d6ec49b8": {
+  "tyska": "183L x 60B x 30H cm ✔ Pflanzbereich Abmessungen: 182L x 59B x 30H cm Lieferumfang: ✔ 2 x Verzinktes Hochbeet ✔ 1 Paar Handschuhe ✔ 1 x Anleitung Tekniska specifikationer Mått: 183L x 60B x 30H cm Färg: Silber Material: Metall Vikt: 15,5 kg Paketmått: 54 × 37,5 × 15,5 cm",
+  "svenska": "",
+  "bokstaver": "LBHLBHLBH",
+  "hojd": 30,
+  "bredd": 183,
+  "djup": 60
+ }
+}
