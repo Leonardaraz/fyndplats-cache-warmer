@@ -1,0 +1,9 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+53af7866 5 burkarna i lådan, 5 till 10 cm linjebredd
+fd1e8b1f 6 åldersgräns avläst på produktetiketten
+c23ac875 14 öljetter
+c23ac875 99 karbinhake
+fe1c8757 140 1400 mm
+62597026 2 kategori två
+7ab544a4 76 762 mm avrundat
