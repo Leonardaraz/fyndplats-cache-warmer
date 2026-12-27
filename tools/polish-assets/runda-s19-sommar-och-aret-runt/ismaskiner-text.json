@@ -15,7 +15,7 @@
     "faq": [
       {
         "q": "Hur snabbt gör en ismaskin is?",
-        "a": "En liten maskin för köksbänken gör en omgång på mellan sju och arton minuter, beroende på hur många isbitar den gör åt gången, och fortsätter tills korgen är full. Häll bort den första omgången efter att maskinen har stått oanvänd. Kallt vatten går fortare än ljummet."
+        "a": "En liten maskin för köksbänken gör en omgång på mellan sex och tjugo minuter, beroende på modellen och hur tjock isen ska bli, och fortsätter tills korgen är full. Häll bort den första omgången efter att maskinen har stått oanvänd. Kallt vatten går fortare än ljummet."
       },
       {
         "q": "Behöver ismaskinen vatten och avlopp?",
@@ -33,7 +33,7 @@
   },
   "facit": {
     "urval": "25 ismaskiner, snöflingeismaskiner och iskrossar. INTE med: slushmaskiner och leksaksmaskiner.",
-    "bänkmaskin": "portabel-ismaskin-12-kg-per-dygn '9 isbitar på 7 minuter', isbitsmaskin-20-kg-sjalvrengorande '24 isbitar på 14–18 min', bankismaskin-rostfritt-stal 'Vattentank på 3,2 liter'.",
+    "bänkmaskin": "portabel-ismaskin-12-kg-per-dygn '9 isbitar på 7 minuter', isbitsmaskin-20-kg-sjalvrengorande '24 isbitar på 14–18 min', bankismaskin-rostfritt-stal 'Vattentank på 3,2 liter' och '10, 15 respektive 20 minuter', 11 kg-maskinen '6–12 minuter'. Därför sex till tjugo minuter.",
     "isbehållare": "ismaskin-kommersiell-163-kg-dygn-isbehallare, ismaskin-isbehallare-136-kg-isbrickor.",
     "iskross": "iskross-fyra-blad-skal-lock.",
     "mjölk, juice, kaffe": "snoflingeismaskin-40-kg-dygn-260-w: 'mjölk, juice, läsk eller kaffe'.",

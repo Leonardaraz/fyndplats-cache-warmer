@@ -90,6 +90,11 @@ nya varor i de gamla, breda kategorierna.
 källa som bär påståendet. Bygglovsreglerna är lästa hos Boverket och tältreglerna hos
 Naturvårdsverket samma dag.
 
+Före mergen prövades påståendena mot alla 784 varusidor, och åtta texter skärptes: akryl
+och spärr står på de flesta varor men inte alla, isen tar sex till tjugo minuter, och
+bygglovsreglerna fick med höjden och gränsen på 45 kvadratmeter tillsammans. Skriv "de
+flesta" så fort en enda vara avviker, och räkna i stället för att minnas.
+
 De breda sidorna hade orden i titeln. Nu släpper de dem, så att två sidor inte tävlar:
 
 - Helt ny text: Solskydd & Paviljonger, Utelek & Spel, Kalas & Fest, Färg & tapet och Lek &
