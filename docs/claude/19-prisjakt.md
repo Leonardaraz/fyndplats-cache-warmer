@@ -9,7 +9,19 @@ bara på en hemlig adress i butiken. Adressen och koden står inte här; se
 butikens `CLAUDE.md` (grenen `headless-site`).
 
 `GET /api/prisjakt-artiklar` → `lib/feed/prisjakt-artiklar.ts` ger butiken
-Wix-variant-id → `{ mpn, marke }` för alla Aosom-rader, när flödet byggs.
+Wix-variant-id → `{ mpn, marke }` för alla Aosom- och VEVOR-rader, när flödet byggs.
+
+**VEVOR är med sedan 2026-12-28 (Leonards ja samma dag).** Butiken visar redan
+märket VEVOR, också i flödena, men artikelnumret saknades. Mätt i Business Center
+samma dag: 16 730 erbjudanden, 789 matchade. Av 160 avlästa matchningar var 60
+VEVOR-varor, alla med EAN, och bara 590 av 10 125 VEVOR-varianter har en. Av 149
+slumpvis valda omatchade VEVOR-varor hade 37 (25 %) en produktsida hos Prisjakt
+med samma artikelnummer, 33 av dem med ändelsen (V0, V2 …) kvar, så hela numret
+skickas. De 37 och två Aosom-varor matchades för hand i Business Center, och
+Prisjakt godkände alla 39 inom en minut. Av 82 slumpvis valda omatchade
+Aosom-varor hade tre en sida med rätt märke: där är det produktsidorna hos
+Prisjakt som saknas. Butiken behöver ingen ändring, den läser posten per
+variant-id.
 
 Fem egenskaper som inte ska tas bort:
 
