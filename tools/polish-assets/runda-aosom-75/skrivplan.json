@@ -2,45 +2,6 @@
  "runda": "runda-aosom-75",
  "produkter": [
   {
-   "kort": "99cef48b",
-   "pid": "99cef48b-2935-42f9-8001-6ca351795643",
-   "namn": "Hönsgård i förzinkat stål med välvt tak och gångdörr",
-   "slug": "honsgard-forzinkat-stal-valvt-tak",
-   "html": "<p><span style=\"font-weight: 700\">En hönsgård att gå in i</span>, byggd av förzinkat stål med vattentät takduk och plastklätt sexkantsnät. Den finns i två längder, 1,7 m och 5,1 m, båda 2,8 m breda och 1,9 m höga.</p>\n\n<h2>Gå in och sköt om</h2>\n<p>Gångdörren mäter 56 × 170 cm, så du kan gå in för att fylla på foder, byta vatten och städa. Dörren stängs med dubbla förzinkade reglar.</p>\n\n<h2>Tak som skyddar mot regn och sol</h2>\n<p>Det välvda taket har en duk i 420D oxfordtyg som är vattentät och tål solens UV-strålar. Under duken är sidorna klädda med nät, så att luft och ljus kommer in.</p>\n\n<h2>Välj längd efter flocken</h2>\n<p>Den kortare gården är 2,8 × 1,7 m, cirka 4,7 kvadratmeter, och har plats för 5 till 8 höns. Den längre är 2,8 × 5,1 m, cirka 14,2 kvadratmeter, och har plats för 15 till 24 höns. Gården kan också användas till kaniner, ankor och gäss.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Förzinkad stålram med 19 mm rör</p></li>\n<li><p>Vattentät och UV-beständig takduk</p></li>\n<li><p>Plastklätt sexkantsnät</p></li>\n<li><p>Gångdörr på 56 × 170 cm</p></li>\n<li><p>Dubbla förzinkade reglar på dörren</p></li>\n<li><p>Finns som 2,8 × 1,7 m och 2,8 × 5,1 m</p></li>\n<li><p>Fungerar även till kaniner, ankor och gäss</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 2,8 × 1,7 × 1,9 m eller 2,8 × 5,1 × 1,9 m</p></li>\n<li><p><span style=\"font-weight: 700\">Yta:</span> cirka 4,7 eller 14,2 kvadratmeter</p></li>\n<li><p><span style=\"font-weight: 700\">Takfot:</span> 108 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Takduk:</span> 420D oxfordtyg, vattentät och UV-beständig</p></li>\n<li><p><span style=\"font-weight: 700\">Dörr:</span> 56 × 170 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Rör:</span> förzinkat stål, diameter 19 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> silver</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 19,5 kg för den kortare och 30 kg för den längre</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Ställ gården på ett plant underlag. Se över reglar, nät och duk med jämna mellanrum och skaka av snö och löv från taket. En monteringsanvisning ligger i förpackningen.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur många höns får plats?</span></p>\n<p>5 till 8 höns i den kortare och 15 till 24 höns i den längre.</p>\n<p><span style=\"font-weight: 700\">Kan man gå in i gården?</span></p>\n<p>Ja, dörren mäter 56 × 170 cm. Takfoten ligger på 108 cm och taket välver sig upp till 1,9 m.</p>\n<p><span style=\"font-weight: 700\">Vilka djur passar den till?</span></p>\n<p>Höns, men även kaniner, ankor och gäss.</p>\n<p><span style=\"font-weight: 700\">Vad är takduken gjord av?</span></p>\n<p>Den är av 420D oxfordtyg som är vattentätt och UV-beständigt.</p>\n<p><span style=\"font-weight: 700\">Vad följer med?</span></p>\n<p>Hönsgården och en monteringsanvisning. Hönshus, foderskål och vattenautomat köps separat.</p>",
-   "seoTitel": "Hönsgård i förzinkat stål med tak | Fyndplats",
-   "seoBesk": "Hönsgård i förzinkat stål med vattentät takduk, plastklätt sexkantsnät och gångdörr på 56 × 170 cm. Finns i två längder.",
-   "media": [
-    {
-     "id": "b379ce_e325aa8f596d4c739b2e05c4121e96ff~mv2.jpg",
-     "altText": "Hönsgård i förzinkat stål med välvt tak, sexkantsnät och gångdörr, mot vit bakgrund"
-    },
-    {
-     "id": "b379ce_043c9e1bdb9246f1ada8331ebebcb87b~mv2.jpg",
-     "altText": "Hönsgården på gräs med höns, ett litet hönshus och en vattenautomat framför en röd lada"
-    },
-    {
-     "id": "b379ce_87c53d717d4345acb10e92a71f22f57b~mv2.jpg",
-     "altText": "Höns som går omkring inne i gården med den grå takduken ovanför"
-    },
-    {
-     "id": "b379ce_66d35baa74dc4619b4a7bfb18905149f~mv2.jpg",
-     "altText": "Fyra höns och en foderautomat i hönsgården en solig dag"
-    },
-    {
-     "id": "b379ce_bfdbf476c10542a8af23bfea467d1905~mv2.jpg",
-     "altText": "Måttbild på den kortare hönsgården med bredd, djup, höjd och dörrmått"
-    }
-   ],
-   "kat": [
-    "Husdjur",
-    "Fjäderfä"
-   ],
-   "sku": "FP-honsgard-valvt-tak",
-   "variantId": "4c25ec8f-7eba-498d-a657-9aa64cf1af43",
-   "textHash": "6cd748166ab73526",
-   "textTecken": 2920
-  },
-  {
    "kort": "67e46419",
    "pid": "67e46419-8a6a-4c15-ba7d-d214e0c41460",
    "namn": "Hundbur som möbel med skjutdörr och sidodörr, 100 × 60 × 68 cm",
