@@ -571,6 +571,11 @@ type Ordlista = {
   ids: Int32Array;
   /** Avstånden per sökord och antal fel, de senast använda. */
   tabeller: Map<string, Uint8Array>;
+  /** Orden utan prickar och deras masker, när de behövts (se ordfilter). */
+  vikt?: string[];
+  maskVikt?: Int32Array;
+  /** Om ordet träffas av ett sökord, per sökord (se iNamnet): 0 = inte prövat, 1 = nej, 2 = ja. */
+  star: Map<string, Uint8Array>;
 };
 
 /** Samma tecken som BOKSTAV, på teckenkoden. */
@@ -648,7 +653,7 @@ function byggOrdlista(namn: readonly string[]): Ordlista {
   start[namn.length] = ids.length;
   const mask = new Int32Array(ord.length);
   for (let w = 0; w < ord.length; w++) mask[w] = stavmask(ord[w]);
-  return { ord, mask, start, ids: Int32Array.from(ids), tabeller: new Map() };
+  return { ord, mask, start, ids: Int32Array.from(ids), tabeller: new Map(), star: new Map() };
 }
 
 /** Inget ord i tabellen ligger inom felen. */
@@ -779,7 +784,101 @@ function stavfelsmasker(p: Prepared, pm: Sokmasker, stavfelOk?: readonly boolean
  * namnets plats: maskerna, namnet med fogar utan prickar, huvuddelen (fylls i
  * när den behövs) och ordlistan för stavfelsledet.
  */
-type Listdata = { mask: Int32Array; maskVikt: Int32Array | null; fogatVikt: string[] | null; huvud: (string | undefined)[]; lista?: Ordlista };
+type Listdata = { mask: Int32Array; maskVikt: Int32Array | null; fogatVikt: string[] | null; huvud: (string | undefined)[]; lista: Ordlista };
+
+// ── Ordfiltret: varje ord prövas en gång, inte i varje namn (2026-12-27) ─────
+//
+// ☠️ KATALOGEN FÖRDUBBLADES OCH VARJE TANGENT MED DEN. Motorn letade i namnens
+// text: 15 382 namn, bokstav för bokstav, vid varje tangent. Men namnen är
+// skrivna med 18 000 olika ord, och nästan allt som kan träffa står INNE I ett
+// ord. Orden prövas därför en gång, och sedan räcker det att slå upp vilka ord
+// varje namn har (ordlistan har dem redan, för stavfelsledet). Ett namn som inte
+// har något av orden jämförs inte alls.
+//
+// Filtret ändrar inga svar: det släpper igenom varje namn som kan träffa.
+// Undantaget är ett sökord som ligger över ett bindestreck ("tvbänk" i
+// "TV-bänk"), och namn med bindestreck går därför förbi filtret när sökningen
+// har ett sådant ord (`fogar`). Kvittot är att alla frågor i
+// tools/sok-matning/utfall.ts ger samma svar med och utan det.
+
+/** Den längsta följden bokstäver och siffror i texten: den står inne i ett ord i varje namn som har texten. */
+function langstaDel(t: string): string {
+  let bast = "";
+  for (const d of t.match(/[a-zåäöé0-9]+/g) ?? []) if (d.length > bast.length) bast = d;
+  return bast;
+}
+
+/** Vilka ord i listan som kan ge en träff för sökningen, eller null när det inte går att säga. */
+function ordfilter(p: Prepared, lista: Ordlista, lage: Lage, stavfelOk: readonly boolean[] | undefined): { ord: Uint8Array; fogar: boolean } | null {
+  if (p.units.length === 0) return null;
+  const texter = new Set<string>(p.former ?? []);
+  const vikta = new Set<string>();
+  for (const u of p.units) {
+    texter.add(u.tok);
+    texter.add(u.stem);
+    if (u.ihopNasta) texter.add(u.ihopNasta);
+    if (u.helord) continue;
+    for (const f of u.former ?? []) texter.add(f);
+    for (const f of u.syn ?? []) texter.add(f);
+    for (const nd of ENVAGS_NALAR.get(u.key) ?? []) texter.add(nd);
+    if (lage >= VIKT) vikta.add(u.vikt);
+  }
+  const { ord, mask } = lista;
+  const ut = new Uint8Array(ord.length);
+  const marka = (orden: readonly string[], masker: Int32Array, sokta: Iterable<string>): boolean => {
+    for (const text of sokta) {
+      const del = langstaDel(text);
+      if (!del) return false;
+      const m = stavmask(del);
+      for (let w = 0; w < orden.length; w++) if (ut[w] === 0 && (m & ~masker[w]) === 0 && orden[w].includes(del)) ut[w] = 1;
+    }
+    return true;
+  };
+  if (!marka(ord, mask, texter)) return null;
+  if (vikta.size > 0) {
+    const utan = (lista.vikt ??= ord.map(vik));
+    if (!marka(utan, (lista.maskVikt ??= Int32Array.from(utan, stavmask)), vikta)) return null;
+  }
+  if (lage >= STAVFEL) {
+    for (let i = 0; i < p.units.length; i++) {
+      const u = p.units[i];
+      if (u.helord || u.stem.length < 5 || (stavfelOk && !stavfelOk[i])) continue;
+      const fel = felPerOrd(lista, u.stem, u.stem.length >= 7 ? 2 : 1);
+      for (let w = 0; w < ut.length; w++) if (fel[w] !== INGET_FEL) ut[w] = 1;
+    }
+  }
+  return { ord: ut, fogar: p.ihop !== null || p.units.some((u) => u.fogRe !== null) };
+}
+
+/** Har namn `ni` något av orden som filtret märkt? */
+function harNagotOrd(filter: Uint8Array, lista: Ordlista, ni: number): boolean {
+  const { start, ids } = lista;
+  for (let k = start[ni], slut = start[ni + 1]; k < slut; k++) if (filter[ids[k]] === 1) return true;
+  return false;
+}
+
+const BARA_ORDTECKEN = /^[a-zåäöé0-9]+$/;
+/**
+ * starIOrd för hela namnet `ni`, ord för ord ur listan. Allt den regeln läser
+ * (förledet, bärarorden, ändelsen) ligger inne i ordet, så svaret är ordets och
+ * inte namnets. Bara för ett sökord som är ett enda ord.
+ */
+function iNamnet(ld: Listdata | undefined, ni: number, nameNorm: string, s: string, egna: (() => ReadonlySet<string>) | undefined): boolean {
+  if (!ld || ni < 0) return starIOrd(nameNorm, s, egna);
+  const { star, ord, start, ids } = ld.lista;
+  let t = star.get(s);
+  if (!t) {
+    if (!BARA_ORDTECKEN.test(s)) return starIOrd(nameNorm, s, egna);
+    if (star.size >= 48) star.delete(star.keys().next().value as string);
+    star.set(s, (t = new Uint8Array(ord.length)));
+  }
+  for (let k = start[ni], slut = start[ni + 1]; k < slut; k++) {
+    const w = ids[k];
+    if (t[w] === 0) t[w] = starIOrd(ord[w], s, egna) ? 2 : 1;
+    if (t[w] === 2) return true;
+  }
+  return false;
+}
 
 // ── Utan prickar och sammanskrivet ───────────────────────────────────────────
 // Den som skriver på ett tangentbord utan å, ä och ö skriver "fatolj" och
@@ -1193,7 +1292,7 @@ function stamStar(text: string, s: string): boolean {
 // nytt funktionsobjekt i varje varv av slingan: ett per varunamn och varv. I
 // Node syns det inte (där körs källkoden), men i webbläsaren var det de två
 // tyngsta posterna i profilen. lib/sok-minifierat.test.ts håller det.
-function tokenQuality(unit: Unit, nameNorm: string, lage: Lage, namnVikt: string, stavfelOk: boolean, fogat: string, lista: Ordlista | undefined, ni: number, um: Unitmasker | undefined, nm: number, nmv: number, egna: (() => Set<string>) | undefined): Ordtraff {
+function tokenQuality(unit: Unit, nameNorm: string, lage: Lage, namnVikt: string, stavfelOk: boolean, fogat: string, ld: Listdata | undefined, ni: number, um: Unitmasker | undefined, nm: number, nmv: number, egna: (() => Set<string>) | undefined): Ordtraff {
   const { stem: s, key } = unit;
   if (unit.helord) {
     if (starSomOrd(nameNorm, s)) return HEL;
@@ -1202,11 +1301,11 @@ function tokenQuality(unit: Unit, nameNorm: string, lage: Lage, namnVikt: string
     return unit.ihopNasta && ordBorjar(nameNorm, unit.ihopNasta) ? HEL : INGEN;
   }
   const kanS = !um || (um.s & ~nm) === 0;
-  if (unit.baraMitt ? false : unit.kortStam ? ((!um || (um.tok & ~nm) === 0) && starIOrd(nameNorm, unit.tok, egna)) || (kanS && (unit.stamMedAndelse ? /*#__NOINLINE__*/ stamStar(nameNorm, s) : ordStar(nameNorm, s))) : kanS && starIOrd(nameNorm, s, egna)) return HEL;
+  if (unit.baraMitt ? false : unit.kortStam ? ((!um || (um.tok & ~nm) === 0) && iNamnet(ld, ni, nameNorm, unit.tok, egna)) || (kanS && (unit.stamMedAndelse ? /*#__NOINLINE__*/ stamStar(nameNorm, s) : ordStar(nameNorm, s))) : kanS && iNamnet(ld, ni, nameNorm, s, egna)) return HEL;
   if (unit.former && !unit.baraMitt) {
     for (let k = 0; k < unit.former.length; k++) {
       if (um && (um.former[k] & ~nm) !== 0) continue;
-      if (starIOrd(nameNorm, unit.former[k], egna)) return HEL;
+      if (iNamnet(ld, ni, nameNorm, unit.former[k], egna)) return HEL;
     }
   }
   if (unit.fogRe && fogat && kanS && sammanskrivet(fogat, unit.fogRe, false).var) return HEL;
@@ -1231,7 +1330,7 @@ function tokenQuality(unit: Unit, nameNorm: string, lage: Lage, namnVikt: string
   if (lage >= STAVFEL && stavfelOk && s.length >= 5) {
     const maxDist = s.length >= 7 ? 2 : 1;
     // Med namnlistans ord räknade i förväg slås avståndet upp (se felPerOrd).
-    const fel = lista && ni >= 0 ? /*#__NOINLINE__*/ felINamn(lista, ni, s, maxDist) : fuzzyOrdslut(s, nameNorm, maxDist);
+    const fel = ld && ni >= 0 ? /*#__NOINLINE__*/ felINamn(ld.lista, ni, s, maxDist) : fuzzyOrdslut(s, nameNorm, maxDist);
     if (fel === 1) return ETT_FEL;
     if (fel === 2) return TVA_FEL;
   }
@@ -1867,7 +1966,7 @@ function matchPrepared(
   const plats = ni ?? -1;
   const nm = ld && pm ? ld.mask[plats] : -1;
   const nmv = ld && pm && ld.maskVikt ? ld.maskVikt[plats] : -1;
-  const fras = !p.baraMitt && (!pm || (pm.q & ~nm) === 0) && starIOrd(nameNorm, q, p.egna) && ((!p.kantFore && !p.kantEfter) || frasStar(nameNorm, q, p.kantFore, p.kantEfter));
+  const fras = !p.baraMitt && (!pm || (pm.q & ~nm) === 0) && iNamnet(ld, plats, nameNorm, q, p.egna) && ((!p.kantFore && !p.kantEfter) || frasStar(nameNorm, q, p.kantFore, p.kantEfter));
   if (fras && !p.former) {
     const huvud = huvudAv(nameNorm, ld, plats);
     const iHuvud = starIOrd(huvud, q, p.egna);
@@ -1891,7 +1990,7 @@ function matchPrepared(
       if (pm && (pm.former[n] & ~nm) !== 0) continue;
       const f = p.former[n];
       const star = n === 0 ? starIOrd : ordStar;
-      if (!star(nameNorm, f, p.egna)) continue;
+      if (n === 0 ? !iNamnet(ld, plats, nameNorm, f, p.egna) : !ordStar(nameNorm, f)) continue;
       k = Math.max(k, kant(nameNorm, f, p.egna));
       iHuvud ||= star(huvudAv(nameNorm, ld, plats), f, p.egna);
     }
@@ -1927,7 +2026,7 @@ function matchPrepared(
   const fogatOrd = fogatU !== nameNorm ? fogatU : "";
   for (let i = 0; i < units.length; i++) {
     const u = units[i];
-    const t = /*#__NOINLINE__*/ tokenQuality(u, nameNorm, lage, vikt, stavfelOk ? stavfelOk[i] : true, fogatOrd, ld?.lista, plats, pm?.units[i], nm, nmv, p.egna);
+    const t = /*#__NOINLINE__*/ tokenQuality(u, nameNorm, lage, vikt, stavfelOk ? stavfelOk[i] : true, fogatOrd, ld, plats, pm?.units[i], nm, nmv, p.egna);
     sum += t.qual;
     if (t.qual > 0) {
       hit++;
@@ -3456,16 +3555,18 @@ function raknaInre<T>(items: T[], nameOf: (item: T) => string, query: string, no
       maskVikt: vikta ? (sparat.maskVikt ??= Int32Array.from(vikta, stavmask)) : null,
       fogatVikt: fogade && vikta ? (sparat.fogatVikt ??= fogade.map(vik)) : null,
       huvud: (sparat.huvud ??= new Array<string | undefined>(namn.length)),
-      lista: lage >= STAVFEL ? (sparat.ordlista ??= byggOrdlista(namn)) : undefined,
+      lista: listaFor(namn, sparat),
     };
     const pm = sokmasker(sokning);
     // Förfiltret (se sokmasker): namn som inte kan träffa hoppas över.
     const utanPrickar = lage >= VIKT ? ld.maskVikt : null;
     const nagonVikt = utanPrickar ? pm.nagonVikt : INGA_MASKER;
     const fel = lage >= STAVFEL ? stavfelsmasker(sokning, pm, stavfelOk) : null;
+    const filter = ordfilter(sokning, ld.lista, lage, stavfelOk);
     const rader: Rad[] = [];
     for (let i = 0; i < items.length; i++) {
       if (!/*#__NOINLINE__*/ kanTraffa(pm.nagon, nagonVikt, fel, ld.mask[i], utanPrickar ? utanPrickar[i] : 0)) continue;
+      if (filter && !/*#__NOINLINE__*/ harNagotOrd(filter.ord, ld.lista, i) && !(filter.fogar && (fogade ? fogade[i] !== namn[i] : namn[i].includes("-")))) continue;
       const m = /*#__NOINLINE__*/ matchPrepared(namn[i], sokning, lage, fogade ? fogade[i] : undefined, vikta ? vikta[i] : undefined, k, stavfelOk, ld, i, pm);
       if (m.score > 0) rader.push({ item: items[i], i, ...m });
     }
