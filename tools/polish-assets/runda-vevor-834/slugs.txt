@@ -1,4 +1,3 @@
-05ede4df trebackschuck-svarv-200-mm
 296bd2d1 inversionsbord-hopfallbart-136-kg
 54798956 pilates-reformer-aluminium-221-cm
 8fd9c45f pilates-reformer-lonn-240-cm
@@ -11,6 +10,3 @@ cb4597a8 tunnelvaxthus-445-x-194-cm
 9cdc2829 barngrind-utdragbar-300-cm-svart
 acf0d1ed barngrind-utdragbar-500-cm-svart
 dbee3d16 barngrind-utdragbar-280-cm-vit
-a9e34391 barngrind-utdragbar-145-cm-vit
-259673d7 barngrind-utdragbar-185-cm-gra
-20fed54b barngrind-utdragbar-143-cm
