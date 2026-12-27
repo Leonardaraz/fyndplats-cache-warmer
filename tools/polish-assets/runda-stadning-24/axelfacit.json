@@ -8,17 +8,6 @@
   "bredd": 210,
   "djup": 140
  },
- "463b807e": {
-  "tyska": "38B x 42T x 82-104H cm",
-  "svenska": "42L x 41B x 82-104H cm",
-  "bokstaver": "BTH",
-  "djup": 42,
-  "hojd": [
-   82,
-   104
-  ],
-  "bredd": 38
- },
  "d38db7a0": {
   "tyska": "41,5B x 41,5T x 46H cm",
   "svenska": "41,5L x 41,5B x 46H cm",
@@ -26,13 +15,5 @@
   "djup": 41.5,
   "hojd": 46,
   "bredd": 41.5
- },
- "f0ee6c6a": {
-  "tyska": "76,5L x 52B x 95H cm",
-  "svenska": "",
-  "bokstaver": "LBH",
-  "hojd": 95,
-  "bredd": 76.5,
-  "djup": 52
  }
 }
