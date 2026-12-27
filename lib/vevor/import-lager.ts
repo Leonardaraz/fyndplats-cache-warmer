@@ -31,6 +31,12 @@ export interface Importsummering {
   redanImporterade: number;
   hinder: Record<Hinder, number>;
   fel: number;
+  /**
+   * Artiklar som hoppades över för att en delad vallista i Wix är full
+   * (lib/wix/valtak.ts). Inga bilder uppladdade, prövas igen i nästa varv.
+   * Saknas i körningar från före 2026-12-11.
+   */
+  valtak?: number;
   /** Wix-id för produkter som skapades men inte fick någon mappningsrad. */
   foraldralosa: string[];
   bilder: Record<Bildmonster, number> & { utanEgna: number };
@@ -95,6 +101,11 @@ export interface Importtillstand {
   /** Körningar i följd som stoppats av fel. Larmet går vid tre. */
   stoppIFoljd: number;
   larmAt: string | null;
+  /**
+   * Senaste larmet om att körningen hoppat över artiklar för att en Wix-vallista
+   * är full (punkt 10 i lib/vevor/import.ts). Högst ett om dygnet.
+   */
+  valtakLarmAt: string | null;
   senasteKorning: Importsummering | null;
 }
 
@@ -108,6 +119,7 @@ export const TOMT_IMPORTTILLSTAND: Importtillstand = {
   foraldralosa: [],
   stoppIFoljd: 0,
   larmAt: null,
+  valtakLarmAt: null,
   senasteKorning: null,
 };
 

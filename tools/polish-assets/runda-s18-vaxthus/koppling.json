@@ -1,0 +1,792 @@
+{
+ "kontrollsumma": 2825138201,
+ "formel": "FNV-1a över 'slug:id,id,…|slug:…' i planens ordning, id sorterade",
+ "foraldrar": {
+  "tradgard-utemobler": "653ab052-6952-4ce7-842d-ad691cd8206d"
+ },
+ "kategorier": [
+  {
+   "slug": "vaxthus",
+   "namn": "Växthus",
+   "foralder": "tradgard-utemobler",
+   "beskrivning": "Växthus till trädgård, altan och balkong: miniväxthus med hyllor, väggväxthus, tomatväxthus med duk och växthus i aluminium och trä.",
+   "namnvakt": "växthus|foliehus|drivhus",
+   "produkter": [
+    {
+     "id": "d44fd4bd-3d69-444e-a4e3-d6cee94e00d1",
+     "lager": true,
+     "namn": "Bågformat foliehus med sandficka, 180×180×200 cm"
+    },
+    {
+     "id": "ad667726-de28-4500-8911-0d1d45bc601b",
+     "lager": true,
+     "namn": "Bågtunnelväxthus med fyra rulldörrar, grönt, 360x90x90 cm"
+    },
+    {
+     "id": "3e60d4ee-c960-4eff-9237-0994f21c6833",
+     "lager": true,
+     "namn": "Bågtunnelväxthus med fyra rulldörrar, transparent, 360x90x90 cm"
+    },
+    {
+     "id": "0fc3c252-94d2-4c05-b916-bfaf7e1ae356",
+     "lager": true,
+     "namn": "Foliehus 198 × 275 cm med hyllor, rullbar dörr och sex nätfönster"
+    },
+    {
+     "id": "be595bfd-afc4-4929-bd9d-8ed575294271",
+     "lager": true,
+     "namn": "Foliehus 200 × 75 cm, 188 cm högt – rullbar dörr och två nätfönster"
+    },
+    {
+     "id": "2b5c2a89-bc91-4e05-aafa-eb558c5e7559",
+     "lager": true,
+     "namn": "Foliehus med fönster och dörr i stål, 300x100x200 cm"
+    },
+    {
+     "id": "ff590562-1185-45c0-b763-7a8c10750edd",
+     "lager": false,
+     "namn": "Foliehus med nätdörr och stödstänger, 396×300×200 cm"
+    },
+    {
+     "id": "05fc296e-a2c3-478d-aa2a-59c72c5fd1a8",
+     "lager": true,
+     "namn": "Foliehus med sadeltak 300 × 595 × 200 cm – PE-duk, rullbar dörr och nätfönster"
+    },
+    {
+     "id": "62d2071e-96ee-48e7-aa23-709992fdfc92",
+     "lager": true,
+     "namn": "Foliehus med tre trådhyllor, 300x150x213 cm"
+    },
+    {
+     "id": "5556a448-00b5-4566-983b-4f41aed116d7",
+     "lager": false,
+     "namn": "Genomskinligt tunnelväxthus med förzinkad ram och rulldörrar"
+    },
+    {
+     "id": "b8496223-4b9e-43d0-91b0-3a425da67f39",
+     "lager": true,
+     "namn": "Grönt tunnelväxthus i förzinkat stål med rullbar dörr och nätfönster"
+    },
+    {
+     "id": "b725bb2e-fd2b-4d34-81b2-856f38229543",
+     "lager": true,
+     "namn": "Gångbart växthus med fyra hyllor – genomskinligt, 142 × 73 cm, 195 cm högt"
+    },
+    {
+     "id": "a7d1a29b-81c4-4890-bf58-6a0a99b53e0c",
+     "lager": true,
+     "namn": "Gångtunnelväxthus, genomskinligt, 40 fixeringsklammer, 300x200x195 cm"
+    },
+    {
+     "id": "525d6fa0-34d2-4126-b21f-fc3805899cad",
+     "lager": true,
+     "namn": "Hopfällbart växthus med rullbar dörr och två fönster – 238 × 178 × 240 cm"
+    },
+    {
+     "id": "ec7c8ea5-c5a3-4c22-bf59-bda8db458d18",
+     "lager": true,
+     "namn": "Litet växthus 180 cm med dörr och fönster – stålstomme, UV-tåligt skydd"
+    },
+    {
+     "id": "b46705f9-6cc9-4e13-9a40-26753ac06726",
+     "lager": true,
+     "namn": "Litet växthus 180 × 92 × 92 cm med PE-duk och två fönster som rullas upp"
+    },
+    {
+     "id": "a8cd3914-2931-45a9-a07b-9fa2ce9d89ba",
+     "lager": true,
+     "namn": "Litet växthus 200 × 100 cm – två dörrar med dragkedja, 178 cm högt"
+    },
+    {
+     "id": "e891b752-0a58-4519-8ea7-a3e0460a42e2",
+     "lager": true,
+     "namn": "Lågt plastväxthus med rullfönster – stålram och UV-folie"
+    },
+    {
+     "id": "4c07b33b-1afa-41db-8151-18d041066a04",
+     "lager": true,
+     "namn": "Minidrivhus 59 × 39 × 127 cm – tre hyllplan och rulldörr"
+    },
+    {
+     "id": "679e72f9-33f9-4e1b-8211-b5522b701390",
+     "lager": true,
+     "namn": "Minidrivhus i trä 90 × 52 cm med uppfällbart lock på stötta"
+    },
+    {
+     "id": "9aad3c55-bed0-4737-bd8f-61f2f4906bbd",
+     "lager": true,
+     "namn": "Miniväxthus 180 × 60 × 60 cm med tre fönster som rullas upp – PE-duk och stålram"
+    },
+    {
+     "id": "278089ec-d92a-401f-9e53-2941e7119f7c",
+     "lager": false,
+     "namn": "Miniväxthus 90 × 90 × 145 cm med två dörrar med dragkedja – transparent duk"
+    },
+    {
+     "id": "f7f48b68-9b71-4a99-bf2f-741d84e4f6f9",
+     "lager": false,
+     "namn": "Miniväxthus för övervintring av växter med rullbar dörr och fönster – vitt"
+    },
+    {
+     "id": "83a5fc0e-39ae-4aa8-b45e-211294c88385",
+     "lager": true,
+     "namn": "Miniväxthus i trä 100 × 65 cm med uppfällbart tak på stötta"
+    },
+    {
+     "id": "4a01e8d0-d745-4507-abfd-ce92159b7d10",
+     "lager": true,
+     "namn": "Miniväxthus med fem hyllplan 69 × 49 × 193 cm – dörr och plastöverdrag"
+    },
+    {
+     "id": "80718634-6b63-4925-9c45-0baa5f4e6964",
+     "lager": true,
+     "namn": "Miniväxthus med fyra hyllplan 100 × 45 × 160 cm – rullbar dörr och UV-duk"
+    },
+    {
+     "id": "47101c1c-4ad7-4052-8fe3-d311cac5ea91",
+     "lager": true,
+     "namn": "Miniväxthus med fyra hyllplan 70 × 50 × 160 cm – stålram och plastöverdrag"
+    },
+    {
+     "id": "0562a1a2-d298-45fb-9c05-75c096732885",
+     "lager": true,
+     "namn": "Miniväxthus med fyra hyllplan och plastöverdrag – 69 × 50 × 165 cm"
+    },
+    {
+     "id": "94ee540a-843b-438b-b83d-9350345d999b",
+     "lager": true,
+     "namn": "Miniväxthus med hyllor och nätfönster, UV-beständigt – 143 × 74 × 190 cm"
+    },
+    {
+     "id": "389e10ce-6a4b-44a0-af19-8297a09058b5",
+     "lager": true,
+     "namn": "Miniväxthus med rullbart tak och sidofönster – 240 × 90 × 90 cm"
+    },
+    {
+     "id": "d1254024-9581-4df7-b863-dc0964e42859",
+     "lager": true,
+     "namn": "Miniväxthus med tre hyllor och rullbar dörr i plastfolie – 69 × 49 × 125 cm"
+    },
+    {
+     "id": "c0bd2fed-37f6-4016-b66a-d022a1f4e43e",
+     "lager": true,
+     "namn": "Miniväxthus med tre hyllplan, hjul och dragkedjedörr – 69 × 49 × 130 cm"
+    },
+    {
+     "id": "0949823b-e161-4e71-9b10-c55b8f573523",
+     "lager": true,
+     "namn": "Miniväxthus med tre nivåer 143 × 46 × 151 cm – sex trådhyllor och två dörrar"
+    },
+    {
+     "id": "d0f79df0-4cfd-4336-9305-d90b69e194e3",
+     "lager": true,
+     "namn": "Miniväxthus med tre nivåer 144 × 48 × 152 cm – plastduk och rullbara dörrar"
+    },
+    {
+     "id": "11d486a3-5a81-45ef-89dc-284538475b12",
+     "lager": true,
+     "namn": "Miniväxthus med två odlingsytor, 185x94x150 cm"
+    },
+    {
+     "id": "0d29b1cb-ffbb-4edb-b7da-5f2d63de86e7",
+     "lager": true,
+     "namn": "Plastväxthus med bågtak och nätfönster – 200 cm högt, grönt eller vitt"
+    },
+    {
+     "id": "0dcbf034-d016-443e-836c-5e741fc5e00d",
+     "lager": true,
+     "namn": "Plastväxthus med välvt tak, sex rullbara fönster och dörr – 295 × 200 × 200 cm"
+    },
+    {
+     "id": "97f5f728-d291-45ed-8435-dfdec4a9f0a3",
+     "lager": false,
+     "namn": "Pop-up-foliehus med sadeltak, 295x200x270 cm"
+    },
+    {
+     "id": "601ae5f5-8945-4182-a018-b799b8badb50",
+     "lager": true,
+     "namn": "Portabelt växthus 180 × 180 cm, 200 cm högt – rullbar dörr och fönster"
+    },
+    {
+     "id": "eac7fdca-756a-495f-a056-4ffc26a6ce17",
+     "lager": true,
+     "namn": "Premiumväxthus med svart aluminiumram, takfönster och skjutdörr"
+    },
+    {
+     "id": "52b12860-0063-442e-bf0b-bb8f847414b1",
+     "lager": true,
+     "namn": "Rundbågigt växthus med nätfönster, 395×195×190 cm"
+    },
+    {
+     "id": "1054d6a2-44f5-4092-ad01-6b9df8f368ab",
+     "lager": true,
+     "namn": "Smalt miniväxthus med tre nivåer 100 × 40 × 150 cm – vit duk och rullbar dörr"
+    },
+    {
+     "id": "67b9ec87-bea1-4700-932d-f8640055b181",
+     "lager": true,
+     "namn": "Tomatväxthus 170 cm med rullport och två nätfönster"
+    },
+    {
+     "id": "4a989230-0ec8-4fff-ae25-c39cc57becf7",
+     "lager": true,
+     "namn": "Tomatväxthus 196 × 77 × 197 cm med rullbar dörr och två nätfönster"
+    },
+    {
+     "id": "2071f140-ba5c-40e9-b40b-fd56f988c814",
+     "lager": true,
+     "namn": "Tomatväxthus 400 × 120 × 170 cm – välvt tak med vattentät duk och jordspett"
+    },
+    {
+     "id": "0667fc10-0304-43a2-9e75-694ccdfa77ef",
+     "lager": true,
+     "namn": "Tomatväxthus med fyra fönster, 245x200x198 cm"
+    },
+    {
+     "id": "c0110cd1-f07d-4024-b0c5-9bd8cbbcb747",
+     "lager": true,
+     "namn": "Tomatväxthus med grön duk – två rulldörrar, 200 × 100 × 178 cm"
+    },
+    {
+     "id": "f837b05d-99cc-4c72-9c0d-5b5bd63a0a9a",
+     "lager": true,
+     "namn": "Tomatväxthus med nätfönster, 200x100x215 cm"
+    },
+    {
+     "id": "51af5715-7cc9-4555-87cf-c92676dae8c0",
+     "lager": true,
+     "namn": "Tomatväxthus med upphöjd odlingsbädd – foliehus i stål, 141 × 141 × 190 cm"
+    },
+    {
+     "id": "5b2164f3-fbbd-40fb-808f-0c1310671391",
+     "lager": true,
+     "namn": "Tomatväxthus med välvt tak och öppna sidor – 400 × 120 × 170 cm"
+    },
+    {
+     "id": "ab0a3134-6887-43b0-9aa2-f3aa85ed1feb",
+     "lager": true,
+     "namn": "Tunnelväxthus 20 x 10 x 7 fot med galvaniserad stålram och PE-överdrag"
+    },
+    {
+     "id": "98b6d1d5-8ff8-430f-bb75-df76f49a778d",
+     "lager": true,
+     "namn": "Tunnelväxthus 200 × 500 × 205 cm – PE-duk, stålram, dörr och nätfönster"
+    },
+    {
+     "id": "780691bb-4a06-4af3-9667-bbbc26b2021c",
+     "lager": true,
+     "namn": "Tunnelväxthus 3 × 2 m – 6 m², genomskinlig duk och nätfönster"
+    },
+    {
+     "id": "4d1be3b0-33a2-4358-8baf-15b294b8a967",
+     "lager": true,
+     "namn": "Tunnelväxthus 3,5 × 3 m – 10 m² odlingsyta, 6 fönster och dragkedjedörr"
+    },
+    {
+     "id": "d438fc3e-3a6b-4f24-8c1d-979e8c317b57",
+     "lager": true,
+     "namn": "Tunnelväxthus 3,95 × 3 m – 11,9 m² med rullbara sidoväggar"
+    },
+    {
+     "id": "44662bbc-d6f6-43e1-b310-d1a3a39ce61c",
+     "lager": true,
+     "namn": "Tunnelväxthus 300 × 100 cm – smalt med två dörrar och fyra fönster"
+    },
+    {
+     "id": "bfeda955-03d9-46c3-9d2b-e074b2d272ab",
+     "lager": true,
+     "namn": "Tunnelväxthus 300 × 595 × 200 cm – stålrör, PE-duk, rullbar dörr och nätfönster"
+    },
+    {
+     "id": "0a8d565b-da1a-4713-8e9f-3f542d4717d5",
+     "lager": true,
+     "namn": "Tunnelväxthus 395 × 100 × 80 cm, vit PE, stålstomme och fyra upprullbara dörrar"
+    },
+    {
+     "id": "95acf909-5b04-4855-af71-a5a2d68352be",
+     "lager": true,
+     "namn": "Tunnelväxthus 450 × 200 cm – 9 m², vit PE-duk och 6 fönster"
+    },
+    {
+     "id": "45d2a5ee-a5d9-4d1a-b499-8672bb6d3a64",
+     "lager": true,
+     "namn": "Tunnelväxthus 5,95 × 3 m – 17,9 m² med åtta nätfönster"
+    },
+    {
+     "id": "fa247a75-db8f-47ba-af57-3aedaf251b47",
+     "lager": true,
+     "namn": "Tunnelväxthus 5,97 × 2,95 m – 17,6 m², 12 fönster och gångjärnsdörr"
+    },
+    {
+     "id": "7f51c1c3-365d-4f45-9698-e1d9f97dd508",
+     "lager": true,
+     "namn": "Tunnelväxthus 6x3 m – komplett med stålstomme och PE-duk, 18 m², 8 fönster"
+    },
+    {
+     "id": "3e6fe711-f81b-4801-aa21-0d9ba4f99e52",
+     "lager": true,
+     "namn": "Tunnelväxthus i galvaniserat stål med PE-duk – rullbara dörrar och nätfönster"
+    },
+    {
+     "id": "9ea9b87b-5150-4ba0-90f3-1aba27fa8717",
+     "lager": true,
+     "namn": "Tunnelväxthus i galvaniserat stål, 3 x 2 x 2 m, 6 meshfönster, grönt PE"
+    },
+    {
+     "id": "eb573303-d97f-49ab-b39d-03b1543a48a4",
+     "lager": true,
+     "namn": "Tunnelväxthus i galvaniserat stål, 3,6 x 2 x 2 m, med grönt PE-överdrag"
+    },
+    {
+     "id": "970177ee-491d-498f-b043-493e55819ca8",
+     "lager": true,
+     "namn": "Tunnelväxthus i galvaniserat stål, 4,5 x 2 x 2 m, 8 nätfönster, grönt PE"
+    },
+    {
+     "id": "3627023e-5fb0-4d29-952c-f83935f88080",
+     "lager": true,
+     "namn": "Tunnelväxthus i stål och PE-duk – tre längder med rullbar dörr och nätfönster"
+    },
+    {
+     "id": "9fb1ff7f-a4d5-4f9f-b6a9-7a19d8a19f84",
+     "lager": true,
+     "namn": "Tunnelväxthus i vit plastfolie med sex fönster – 445 × 300 × 205 cm"
+    },
+    {
+     "id": "9480e62f-37f3-42eb-87c3-12b4ee2f928b",
+     "lager": true,
+     "namn": "Tunnelväxthus med plastfolie och metallrör – dörr och fönster, 200 cm högt"
+    },
+    {
+     "id": "00e49c84-080f-47cf-b38b-89c90994f67b",
+     "lager": true,
+     "namn": "Tunnelväxthus med rullbar dörr och fönster, 200×300×200 cm"
+    },
+    {
+     "id": "1aa75bd9-7f6f-4a81-868e-e68e136abde1",
+     "lager": true,
+     "namn": "Tunnelväxthus med rullbara dörrar och sex nätfönster – 358 × 210 × 210 cm"
+    },
+    {
+     "id": "cd270969-4c57-454f-856b-347009a61107",
+     "lager": true,
+     "namn": "Tunnelväxthus med rullbara fönster och dragkedjedörr – 590 × 300 × 200 cm"
+    },
+    {
+     "id": "f5f02f8a-ef76-414f-8d59-1a82071c601b",
+     "lager": true,
+     "namn": "Tunnelväxthus med solskyddsnät och rullbara sidoväggar"
+    },
+    {
+     "id": "8482926e-553f-40f3-94c6-e9b08e8a76bd",
+     "lager": true,
+     "namn": "Tunnelväxthus med stålram, rulldörr och 12 fönster, 590 × 295 × 198 cm"
+    },
+    {
+     "id": "15dee6da-e99a-4bb5-8714-1cad7596d583",
+     "lager": true,
+     "namn": "Tunnelväxthus med tre rullbara dragkedjedörrar och stålram – 295 × 100 × 80 cm"
+    },
+    {
+     "id": "5466fe81-fb5a-449b-8973-a79629e730fc",
+     "lager": true,
+     "namn": "Tunnelväxthus med uppvikbara sidoväggar – två längder, dörr och nätfönster"
+    },
+    {
+     "id": "4e10c6c4-bd74-4ab9-afbd-f74c29cd6d2a",
+     "lager": true,
+     "namn": "Tvårumsväxthus med rullbar dörr och fyra ventilationshål – 100 × 80 × 150 cm"
+    },
+    {
+     "id": "8b9778bd-0892-4bac-bf89-701850910658",
+     "lager": true,
+     "namn": "Vitt tunnelväxthus 300 × 200 × 200 cm – uppvikbara sidoväggar och insektsnät"
+    },
+    {
+     "id": "5cec1f40-a2cf-487a-a602-4c9e4549d2af",
+     "lager": true,
+     "namn": "Väggväxthus 200 cm med rulldörr och två nätfönster"
+    },
+    {
+     "id": "fd0ada87-c2c0-473d-a6dc-f629ef34b824",
+     "lager": true,
+     "namn": "Väggväxthus 200 × 76 cm – lutande tak, dragkedjedörr och jordankare"
+    },
+    {
+     "id": "f8d3a8fd-b17d-4c2c-a2e6-9a37aeb79c18",
+     "lager": true,
+     "namn": "Väggväxthus i aluminium med skjutdörr och takfönster, 192×68×196 cm"
+    },
+    {
+     "id": "eadb1015-5084-4a4d-a743-cc04780a29e3",
+     "lager": true,
+     "namn": "Väggväxthus med ogräsduk och upprullningsbar framvägg"
+    },
+    {
+     "id": "cba70f59-80ee-41cf-8d38-c43d277b91ec",
+     "lager": false,
+     "namn": "Växthus 128 × 70 × 170 cm med rullbar dörr – foliehus i stål för tomater"
+    },
+    {
+     "id": "8498de60-9c93-4ea5-a01c-1d1d51e6b49d",
+     "lager": false,
+     "namn": "Växthus 190 cm med åtta hyllplan och rullbar dragkedjedörr"
+    },
+    {
+     "id": "fd90d931-1267-4ce9-83ea-03dd2c23eff3",
+     "lager": true,
+     "namn": "Växthus 244 × 180 cm med hyllställ – 18 hyllplan och ståhöjd"
+    },
+    {
+     "id": "a26e3503-d01d-4165-9273-df05dc4beccd",
+     "lager": true,
+     "namn": "Växthus av plastfolie med dörr och sex rullbara nätfönster – 200 × 300 × 200 cm"
+    },
+    {
+     "id": "0e2d3be0-e4c6-4d58-bc15-ee29265649c0",
+     "lager": true,
+     "namn": "Växthus av plastfolie med fönster och dörr – 180 × 100 × 168 cm"
+    },
+    {
+     "id": "eff308d4-a3ad-4f37-83f2-ec7d10f38a87",
+     "lager": true,
+     "namn": "Växthus av plastfolie med hyllor och rullbar dörr – 141 × 72 × 191 cm"
+    },
+    {
+     "id": "77220e5d-820b-44e6-b32e-b4a51048d24f",
+     "lager": true,
+     "namn": "Växthus av plastfolie med rullbar dörr och sidofönster – 200 × 140 × 200 cm"
+    },
+    {
+     "id": "501e0b18-6520-42f7-a71a-f642416073ff",
+     "lager": true,
+     "namn": "Växthus av plastfolie med rullbar dörr och sidofönster – 450 × 300 × 205 cm"
+    },
+    {
+     "id": "a2d6f42d-322f-476d-a0a6-52f94753f329",
+     "lager": true,
+     "namn": "Växthus av plastfolie med sex fönster och rullbar dörr – 350 × 300 × 200 cm"
+    },
+    {
+     "id": "6cd86ce8-0a73-4d83-9744-f9069d929275",
+     "lager": true,
+     "namn": "Växthus av plastfolie med sidofönster och rullbar dörr – 200 × 76 × 168 cm"
+    },
+    {
+     "id": "5f7566a1-464f-4df3-a4ab-6a544afe7ffd",
+     "lager": true,
+     "namn": "Växthus i aluminium 3,65 m² med takfönster och skjutdörr"
+    },
+    {
+     "id": "ca16f9ab-99e6-4eee-b156-777fd5e54753",
+     "lager": true,
+     "namn": "Växthus i aluminium med skjutdörr och takfönster, 190×132×201 cm"
+    },
+    {
+     "id": "b5ba12b8-7b0f-416e-8077-15785ec32f85",
+     "lager": true,
+     "namn": "Växthus i aluminium med takfönster och skjutdörr – 190 × 252 × 201 cm"
+    },
+    {
+     "id": "3f9df78f-9211-46de-9e86-d75edbc68bde",
+     "lager": true,
+     "namn": "Växthus i aluminium och polykarbonat med skjutdörr – 190 × 132 × 201 cm"
+    },
+    {
+     "id": "3f5d8190-e2cf-42a9-a20c-70f0775ed87d",
+     "lager": true,
+     "namn": "Växthus i klar PVC-folie med två rullfönster och stålram, 180 × 90 × 90 cm"
+    },
+    {
+     "id": "f4974047-c748-42eb-90d0-5df1dc4d39ff",
+     "lager": true,
+     "namn": "Växthus i trä med pergola, sadeltak och polykarbonatpaneler, 2,45 × 1,86 m"
+    },
+    {
+     "id": "787c7d66-dffe-4a02-8564-864d60ef0a61",
+     "lager": true,
+     "namn": "Växthus i trä med sluttande tak, polykarbonatpaneler och hyllor, 2,45 × 1,86 m"
+    },
+    {
+     "id": "5f7bf4a9-dfe8-4fe0-8406-65af746a46d6",
+     "lager": true,
+     "namn": "Växthus med dörr och hyllor – 143 × 143 × 195 cm, transparent plastöverdrag"
+    },
+    {
+     "id": "7fa0c077-dc55-4adb-b488-5966792c7dae",
+     "lager": true,
+     "namn": "Växthus med fyra hyllplan och rullbar dörr – 120 × 186 × 190 cm"
+    },
+    {
+     "id": "8320bd6b-0762-4e02-bf13-b7c3fb4cc311",
+     "lager": true,
+     "namn": "Växthus med plastfolie och stålram – dörr, takfönster, 180 × 100 × 168 cm"
+    },
+    {
+     "id": "1a46d2af-2d48-4150-a001-07f607b2e723",
+     "lager": false,
+     "namn": "Växthus med takfönster och skjutdörr, grönt, 190x252x201 cm"
+    },
+    {
+     "id": "caef0212-fd64-4bcf-964d-6fcc89d1344f",
+     "lager": true,
+     "namn": "Växthus med tre dragkedjedörrar och hyllplan i tre våningar – 215 × 46 × 151 cm"
+    },
+    {
+     "id": "f3a71061-d9d7-4a92-b7cd-b43269492d6b",
+     "lager": true,
+     "namn": "Växthusskåp i trä 178 cm med fyra plan och låsbara dörrar"
+    },
+    {
+     "id": "c816963e-a6f1-4322-a537-6f49c173161d",
+     "lager": true,
+     "namn": "Växthusskåp i trä med två hyllplan, 58×44×78 cm"
+    }
+   ]
+  },
+  {
+   "slug": "tunnelvaxthus",
+   "namn": "Tunnelväxthus",
+   "foralder": "tradgard-utemobler",
+   "beskrivning": "Tunnelväxthus, foliehus och odlingstunnlar med stålram och duk av PE-plast, med dörr i gaveln och nätfönster.",
+   "namnvakt": "tunnel|foliehus|plastväxthus|växthus av plastfolie|rundbågigt växthus|portabelt växthus|tomatväxthus med fyra fönster",
+   "produkter": [
+    {
+     "id": "ad667726-de28-4500-8911-0d1d45bc601b",
+     "lager": true,
+     "namn": "Bågtunnelväxthus med fyra rulldörrar, grönt, 360x90x90 cm"
+    },
+    {
+     "id": "3e60d4ee-c960-4eff-9237-0994f21c6833",
+     "lager": true,
+     "namn": "Bågtunnelväxthus med fyra rulldörrar, transparent, 360x90x90 cm"
+    },
+    {
+     "id": "0fc3c252-94d2-4c05-b916-bfaf7e1ae356",
+     "lager": true,
+     "namn": "Foliehus 198 × 275 cm med hyllor, rullbar dörr och sex nätfönster"
+    },
+    {
+     "id": "ff590562-1185-45c0-b763-7a8c10750edd",
+     "lager": false,
+     "namn": "Foliehus med nätdörr och stödstänger, 396×300×200 cm"
+    },
+    {
+     "id": "05fc296e-a2c3-478d-aa2a-59c72c5fd1a8",
+     "lager": true,
+     "namn": "Foliehus med sadeltak 300 × 595 × 200 cm – PE-duk, rullbar dörr och nätfönster"
+    },
+    {
+     "id": "5556a448-00b5-4566-983b-4f41aed116d7",
+     "lager": false,
+     "namn": "Genomskinligt tunnelväxthus med förzinkad ram och rulldörrar"
+    },
+    {
+     "id": "b8496223-4b9e-43d0-91b0-3a425da67f39",
+     "lager": true,
+     "namn": "Grönt tunnelväxthus i förzinkat stål med rullbar dörr och nätfönster"
+    },
+    {
+     "id": "a7d1a29b-81c4-4890-bf58-6a0a99b53e0c",
+     "lager": true,
+     "namn": "Gångtunnelväxthus, genomskinligt, 40 fixeringsklammer, 300x200x195 cm"
+    },
+    {
+     "id": "38f70f83-a58a-4569-843f-9c88e17a7e96",
+     "lager": true,
+     "namn": "Låg odlingstunnel med nätfönster – 45 cm hög, i två längder"
+    },
+    {
+     "id": "99d105f8-0118-4b26-a476-c3587d27a08e",
+     "lager": true,
+     "namn": "Odlingstunnel 350 × 100 × 80 cm – tre dörrar med dragkedja, stålram"
+    },
+    {
+     "id": "4cfb861a-380a-446b-87af-aa7c0bbe007c",
+     "lager": true,
+     "namn": "Odlingstunnel 395 × 100 × 80 cm – fyra dörrar med dragkedja, stålram"
+    },
+    {
+     "id": "d674d035-9b14-4328-acf5-8baa676d1a12",
+     "lager": true,
+     "namn": "Odlingstunnel med rulldörr – 200 × 100 cm, 80 cm hög"
+    },
+    {
+     "id": "0d29b1cb-ffbb-4edb-b7da-5f2d63de86e7",
+     "lager": true,
+     "namn": "Plastväxthus med bågtak och nätfönster – 200 cm högt, grönt eller vitt"
+    },
+    {
+     "id": "0dcbf034-d016-443e-836c-5e741fc5e00d",
+     "lager": true,
+     "namn": "Plastväxthus med välvt tak, sex rullbara fönster och dörr – 295 × 200 × 200 cm"
+    },
+    {
+     "id": "601ae5f5-8945-4182-a018-b799b8badb50",
+     "lager": true,
+     "namn": "Portabelt växthus 180 × 180 cm, 200 cm högt – rullbar dörr och fönster"
+    },
+    {
+     "id": "52b12860-0063-442e-bf0b-bb8f847414b1",
+     "lager": true,
+     "namn": "Rundbågigt växthus med nätfönster, 395×195×190 cm"
+    },
+    {
+     "id": "0667fc10-0304-43a2-9e75-694ccdfa77ef",
+     "lager": true,
+     "namn": "Tomatväxthus med fyra fönster, 245x200x198 cm"
+    },
+    {
+     "id": "ab0a3134-6887-43b0-9aa2-f3aa85ed1feb",
+     "lager": true,
+     "namn": "Tunnelväxthus 20 x 10 x 7 fot med galvaniserad stålram och PE-överdrag"
+    },
+    {
+     "id": "98b6d1d5-8ff8-430f-bb75-df76f49a778d",
+     "lager": true,
+     "namn": "Tunnelväxthus 200 × 500 × 205 cm – PE-duk, stålram, dörr och nätfönster"
+    },
+    {
+     "id": "780691bb-4a06-4af3-9667-bbbc26b2021c",
+     "lager": true,
+     "namn": "Tunnelväxthus 3 × 2 m – 6 m², genomskinlig duk och nätfönster"
+    },
+    {
+     "id": "4d1be3b0-33a2-4358-8baf-15b294b8a967",
+     "lager": true,
+     "namn": "Tunnelväxthus 3,5 × 3 m – 10 m² odlingsyta, 6 fönster och dragkedjedörr"
+    },
+    {
+     "id": "d438fc3e-3a6b-4f24-8c1d-979e8c317b57",
+     "lager": true,
+     "namn": "Tunnelväxthus 3,95 × 3 m – 11,9 m² med rullbara sidoväggar"
+    },
+    {
+     "id": "44662bbc-d6f6-43e1-b310-d1a3a39ce61c",
+     "lager": true,
+     "namn": "Tunnelväxthus 300 × 100 cm – smalt med två dörrar och fyra fönster"
+    },
+    {
+     "id": "bfeda955-03d9-46c3-9d2b-e074b2d272ab",
+     "lager": true,
+     "namn": "Tunnelväxthus 300 × 595 × 200 cm – stålrör, PE-duk, rullbar dörr och nätfönster"
+    },
+    {
+     "id": "0a8d565b-da1a-4713-8e9f-3f542d4717d5",
+     "lager": true,
+     "namn": "Tunnelväxthus 395 × 100 × 80 cm, vit PE, stålstomme och fyra upprullbara dörrar"
+    },
+    {
+     "id": "95acf909-5b04-4855-af71-a5a2d68352be",
+     "lager": true,
+     "namn": "Tunnelväxthus 450 × 200 cm – 9 m², vit PE-duk och 6 fönster"
+    },
+    {
+     "id": "45d2a5ee-a5d9-4d1a-b499-8672bb6d3a64",
+     "lager": true,
+     "namn": "Tunnelväxthus 5,95 × 3 m – 17,9 m² med åtta nätfönster"
+    },
+    {
+     "id": "fa247a75-db8f-47ba-af57-3aedaf251b47",
+     "lager": true,
+     "namn": "Tunnelväxthus 5,97 × 2,95 m – 17,6 m², 12 fönster och gångjärnsdörr"
+    },
+    {
+     "id": "7f51c1c3-365d-4f45-9698-e1d9f97dd508",
+     "lager": true,
+     "namn": "Tunnelväxthus 6x3 m – komplett med stålstomme och PE-duk, 18 m², 8 fönster"
+    },
+    {
+     "id": "3e6fe711-f81b-4801-aa21-0d9ba4f99e52",
+     "lager": true,
+     "namn": "Tunnelväxthus i galvaniserat stål med PE-duk – rullbara dörrar och nätfönster"
+    },
+    {
+     "id": "9ea9b87b-5150-4ba0-90f3-1aba27fa8717",
+     "lager": true,
+     "namn": "Tunnelväxthus i galvaniserat stål, 3 x 2 x 2 m, 6 meshfönster, grönt PE"
+    },
+    {
+     "id": "eb573303-d97f-49ab-b39d-03b1543a48a4",
+     "lager": true,
+     "namn": "Tunnelväxthus i galvaniserat stål, 3,6 x 2 x 2 m, med grönt PE-överdrag"
+    },
+    {
+     "id": "970177ee-491d-498f-b043-493e55819ca8",
+     "lager": true,
+     "namn": "Tunnelväxthus i galvaniserat stål, 4,5 x 2 x 2 m, 8 nätfönster, grönt PE"
+    },
+    {
+     "id": "3627023e-5fb0-4d29-952c-f83935f88080",
+     "lager": true,
+     "namn": "Tunnelväxthus i stål och PE-duk – tre längder med rullbar dörr och nätfönster"
+    },
+    {
+     "id": "9fb1ff7f-a4d5-4f9f-b6a9-7a19d8a19f84",
+     "lager": true,
+     "namn": "Tunnelväxthus i vit plastfolie med sex fönster – 445 × 300 × 205 cm"
+    },
+    {
+     "id": "9480e62f-37f3-42eb-87c3-12b4ee2f928b",
+     "lager": true,
+     "namn": "Tunnelväxthus med plastfolie och metallrör – dörr och fönster, 200 cm högt"
+    },
+    {
+     "id": "00e49c84-080f-47cf-b38b-89c90994f67b",
+     "lager": true,
+     "namn": "Tunnelväxthus med rullbar dörr och fönster, 200×300×200 cm"
+    },
+    {
+     "id": "1aa75bd9-7f6f-4a81-868e-e68e136abde1",
+     "lager": true,
+     "namn": "Tunnelväxthus med rullbara dörrar och sex nätfönster – 358 × 210 × 210 cm"
+    },
+    {
+     "id": "cd270969-4c57-454f-856b-347009a61107",
+     "lager": true,
+     "namn": "Tunnelväxthus med rullbara fönster och dragkedjedörr – 590 × 300 × 200 cm"
+    },
+    {
+     "id": "f5f02f8a-ef76-414f-8d59-1a82071c601b",
+     "lager": true,
+     "namn": "Tunnelväxthus med solskyddsnät och rullbara sidoväggar"
+    },
+    {
+     "id": "8482926e-553f-40f3-94c6-e9b08e8a76bd",
+     "lager": true,
+     "namn": "Tunnelväxthus med stålram, rulldörr och 12 fönster, 590 × 295 × 198 cm"
+    },
+    {
+     "id": "15dee6da-e99a-4bb5-8714-1cad7596d583",
+     "lager": true,
+     "namn": "Tunnelväxthus med tre rullbara dragkedjedörrar och stålram – 295 × 100 × 80 cm"
+    },
+    {
+     "id": "5466fe81-fb5a-449b-8973-a79629e730fc",
+     "lager": true,
+     "namn": "Tunnelväxthus med uppvikbara sidoväggar – två längder, dörr och nätfönster"
+    },
+    {
+     "id": "8b9778bd-0892-4bac-bf89-701850910658",
+     "lager": true,
+     "namn": "Vitt tunnelväxthus 300 × 200 × 200 cm – uppvikbara sidoväggar och insektsnät"
+    },
+    {
+     "id": "a26e3503-d01d-4165-9273-df05dc4beccd",
+     "lager": true,
+     "namn": "Växthus av plastfolie med dörr och sex rullbara nätfönster – 200 × 300 × 200 cm"
+    },
+    {
+     "id": "501e0b18-6520-42f7-a71a-f642416073ff",
+     "lager": true,
+     "namn": "Växthus av plastfolie med rullbar dörr och sidofönster – 450 × 300 × 205 cm"
+    },
+    {
+     "id": "a2d6f42d-322f-476d-a0a6-52f94753f329",
+     "lager": true,
+     "namn": "Växthus av plastfolie med sex fönster och rullbar dörr – 350 × 300 × 200 cm"
+    }
+   ]
+  }
+ ]
+}

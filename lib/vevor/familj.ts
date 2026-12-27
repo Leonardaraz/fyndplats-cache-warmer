@@ -23,7 +23,8 @@
 // 3. ☠️ Ett syskon som redan sitter på en produkt följer inte med. Det hade
 //    blivit samma vara på två sidor.
 // 4. Ett syskon som är slut följer med med saldo 0. Annars hade det blivit en
-//    egen produkt när det kommer tillbaka.
+//    egen produkt när det kommer tillbaka. ☠️ Ett utgånget syskon (`utgatt`)
+//    följer inte med: det kommer inte tillbaka (`medlemshinder`, 2026-12-10).
 // 5. ☠️ Ett syskon vars avläsning saknar betyg (läst före steg 8), specifikation
 //    eller recensionernas artikel (läst före 2026-10-30) gör att hela familjen
 //    väntar på nästa läsning. Annars hade det lämnats utanför familjen och
@@ -61,8 +62,9 @@ import type { AliExpressProduct } from "@/lib/import/types";
 import type { Avlasning, Sidrad } from "./lager";
 import { medlemshinder, specifikation, kostnadUsd, vevorProdukt, type Prisunderlag } from "./to-product";
 import { BILDER_PER_PRODUKT, type Bildval } from "./bilder";
-import { arFunktionsrad, familjensKlass } from "./axelklass";
+import { TILLATNA, arFunktionsrad, axelklass, familjensKlass } from "./axelklass";
 import { radHarModellnummer } from "@/lib/polish/modellnummer";
+import { valnamnFor } from "@/lib/import/valnamn";
 
 export type FamiljSkal =
   | "utan_egenskaper"
@@ -387,11 +389,27 @@ export function vevorFamiljeProdukt(
   const [ankare] = f.medlemmar;
   const bas = vevorProdukt(ankare, pris, bilder);
   const spec = familjensSpec(f.medlemmar, f.axlar);
-  const varianter = f.medlemmar.map((m) => {
-    const v = familjeVarden(m, f.axlar);
+  const vardenPerMedlem = f.medlemmar.map((m) => familjeVarden(m, f.axlar));
+  // ☠️ Valnamn efter sort (lib/import/valnamn.ts, docs/claude/49-valtaket.md):
+  // VEVOR:s "Storlek" med bara mått i flera led heter "Mått" i Wix, så att den
+  // delade listan "Storlek" inte fylls igen. Namnen skickas som manuella namn
+  // nedan och går förbi översättningens egen omdöpning, därför görs den här.
+  // ☠️ Bara ett namn som familjeregeln godkänner. Sammanslagningen
+  // (lib/vevor/sammanslagning.ts) och familjeplanen (lib/vevor/familjeregel-plan.ts)
+  // läser sidans axlar med Wix-namnet. "Mått" och "Diameter" är storlek där.
+  // "Vikt" och "Volym" är oklara och hade stoppat sidan, så de axlarna heter
+  // Storlek. Vikter och volymer återkommer på många varor och fyller knappt listan.
+  const valnamn = valnamnFor(
+    f.axlar,
+    (k) => vardenPerMedlem.map((v) => v[k] ?? ""),
+    (namn, varden) => TILLATNA.has(axelklass(namn, varden)),
+  );
+  const iWix = (k: string) => valnamn.get(k) ?? k;
+  const varianter = f.medlemmar.map((m, i) => {
+    const v = vardenPerMedlem[i];
     return {
       supplierVariantId: m.sku,
-      options: Object.fromEntries(f.axlar.map((k) => [k, v[k]])),
+      options: Object.fromEntries(f.axlar.map((k) => [iWix(k), v[k]])),
       costUsd: kostnadUsd(m, pris),
       // Bufferten är 0 (Leonard 2026-10-28): VEVOR:s saldo rakt av.
       stock: m.saldo > 0 ? m.saldo : 0,
@@ -400,7 +418,7 @@ export function vevorFamiljeProdukt(
   });
   const namn: Record<string, string> = {};
   for (const v of varianter) for (const varde of Object.values(v.options)) namn[varde] = varde;
-  const axel = f.bildaxel;
+  const axel = f.bildaxel ? iWix(f.bildaxel) : null;
   const galleri = axel ? familjensBilder(f.medlemmar, bildval, (i) => varianter[i].options[axel], nyckel) : null;
   return {
     ...bas,
@@ -408,7 +426,7 @@ export function vevorFamiljeProdukt(
     inStock: varianter.some((v) => v.stock > 0),
     specifications: spec,
     variantNameOverrides: namn,
-    axisNameOverrides: Object.fromEntries(f.axlar.map((k) => [k, k])),
+    axisNameOverrides: Object.fromEntries(f.axlar.map((k) => [iWix(k), iWix(k)])),
     ...(axel && galleri && galleri.imageUrls.length > 0
       ? {
           imageUrls: galleri.imageUrls,

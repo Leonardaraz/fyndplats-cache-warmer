@@ -1,0 +1,58 @@
+{
+  "slug": "vaxthus",
+  "namn": "Växthus",
+  "seo": {
+    "title": "Växthus – miniväxthus, väggväxthus & drivhus",
+    "description": "Växthus till trädgård, altan och balkong: miniväxthus med hyllor, väggväxthus mot huset, tomatväxthus med duk och växthus i aluminium med polykarbonat."
+  },
+  "content": {
+    "intro": [
+      "Med ett växthus kan du så tidigare på våren och skörda längre in på hösten. Här finns växthus i olika storlekar och material: miniväxthus med hyllor till altanen och balkongen, väggväxthus som står mot huset, tomatväxthus med duk och växthus i aluminium eller trä med skivor av polykarbonat.",
+      "Börja med platsen. Växthuset behöver sol, lä och plan mark, och dörren ska gå att öppna helt. På en altan eller längs en fasad räcker ett miniväxthus eller ett väggväxthus långt. Vill du gå in och arbeta stående behöver du ståhöjd, så jämför höjden i beskrivningen med din egen längd.",
+      "Ett växthus med stålram och plastduk väger lite och går att ta ner till vintern. Polykarbonat på en ram av aluminium eller trä är styvare och tänkt att stå kvar, men kräver ett plant underlag och mer tid vid monteringen. Förankra växthuset samma dag som du bygger det, för det fångar vind som ett segel. Vill du odla i rader direkt i jorden har tunnelväxthusen en egen sida.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Behövs bygglov för ett växthus?",
+        "a": "Oftast inte. Ett växthus räknas som en komplementbyggnad. Enligt Boverket får den byggas utan lov inom detaljplan om den är högst 30 kvadratmeter, har en nock på högst 4,0 meter och står minst 4,5 meter från tomtgränsen. Närmare gränsen behövs grannens skriftliga medgivande. Tomtens lovfria byggnader får tillsammans vara högst 45 kvadratmeter. Kommunen kan ha egna regler för ditt område, så fråga där först."
+      },
+      {
+        "q": "Vilket växthus är bäst: polykarbonat, glas eller plastduk?",
+        "a": "Det beror på hur länge växthuset ska stå. Plastduk väger lite och är lätt att ta ner, men solen sliter på den och den behöver bytas med tiden. Polykarbonat splittras inte, väger mindre än glas och håller värmen bättre när skivan har dubbla väggar. En sådan skiva kallas också kanalplast. Glas är klart och tål repor bättre, men det är tungt och kräver en stadig grund."
+      },
+      {
+        "q": "Kan växthuset stå ute på vintern?",
+        "a": "Ta av duken innan snön kommer, eller ta ner hela växthuset. Duken är gjord för regn och inte för snölast. Ett växthus med polykarbonat kan stå kvar om du skottar taket när snön ligger tjock. Jämför med taklasten, om den står i beskrivningen."
+      },
+      {
+        "q": "Hur hindrar jag att växthuset blåser bort?",
+        "a": "Ställ det i lä, gärna mot en vägg eller ett plank. Tryck ner markpinnarna helt, spänn linorna och gräv ner dukens kant om den har en. En sockel förankras i marken med markankare. I ett miniväxthus med hyllor ställer du tunga krukor längst ner, så välter det inte lika lätt."
+      },
+      {
+        "q": "Vilket växthus passar på balkongen?",
+        "a": "Ett smalt miniväxthus med hyllor. Mät golvytan och räkna med plats för att öppna dörren. Kontrollera hur mycket varje hyllplan bär, för krukor med våt jord är tunga. Öppna när solen ligger på, för i ett litet växthus stiger värmen snabbt även tidigt på våren."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "106 synliga växthus 2026-12-22: varor som heter växthus, foliehus, drivhus eller växthusskåp. Dukar, plast, värmare, fläktar, växtlampor, odlingstält, drivbänkar och odlingslådor med överdrag ligger kvar i Växthus & Odling och Odlingslådor.",
+    "så tidigare och skörda längre": "bb3d824d 'så tidigare på våren och skörda längre in på hösten'; c816963e 'förlänger odlingssäsongen'.",
+    "miniväxthus till altan och balkong": "4c07b33b 'får plats på en balkong, längs en husvägg eller i ett hörn av altanen'; d1254024 'passar på balkongen, verandan, terrassen'.",
+    "väggväxthus mot huset": "5cec1f40 'en solbelyst vägg lagrar värme under dagen'; fd0ada87, f8d3a8fd och eadb1015.",
+    "tomatväxthus med duk": "67b9ec87, c0110cd1 och f837b05d.",
+    "aluminium eller trä med polykarbonat": "Aluminium: 5f7566a1, ca16f9ab, b5ba12b8, 3f9df78f, eac7fdca. Trä: 787c7d66 och f4974047.",
+    "plan mark och lä": "be595bfd 'Ställ foliehuset på plan mark och i lä'; 5f7566a1 'Underlaget ska vara plant innan du börjar'.",
+    "fångar vind som ett segel": "5f7566a1 och 4d1be3b0, ordagrant.",
+    "duken tas ner till vintern": "4c07b33b 'Ta ner duken över vintern'; 95acf909 'Ta ner duken inför vintern'; a8cd3914 'duken är gjord för regn, inte för snölast'.",
+    "duken behöver bytas med tiden": "942ed73c 'Några säsonger. PE-väv bryts ner av UV-ljus'.",
+    "polykarbonat splittras inte och väger mindre än glas": "5f7566a1 '4 mm polykarbonat, som varken splittras eller väger som glas'.",
+    "dubbla väggar håller värmen": "f8d3a8fd 'dubbelväggiga polykarbonatskivorna … håller värmen kvar'; 787c7d66 'flerväggigt polykarbonat … minskar värmeförlusten'.",
+    "skotta taket": "5f7566a1 'Skotta av taket när snön ligger tjock', taklast 40 kg/m².",
+    "sockel med markankare": "5f7566a1 'Sockeln är förzinkad och förankras med de fyra markankare som följer med'.",
+    "hyllplanens maxlast": "4c07b33b 5 kg, 80718634 10 kg, 4a01e8d0 15 kg per hyllplan.",
+    "värmen stiger snabbt": "44662bbc 'ett smalt växthus värms upp fort just för att luftvolymen är liten'; bb3d824d 'stiger temperaturen fort även i mars'.",
+    "bygglov": "Boverkets PBL kunskapsbank, 'Bygglov för nybyggnad av komplementbyggnad', läst 2026-12-22: växthus nämns som exempel, 30,0 m² byggnadsarea och 4,0 m taknockshöjd inom detaljplan, 45 m² sammanlagt, 9 kap. 4 § PBL. Avståndet till gränsen: 9 kap. 34–35 §§ PBL och broschyren 'Får jag bygga?' (2026).",
+    "sökord": "växthus 33 100 i månaden (74 000 i mars och april), litet växthus 3 600, växthus mot vägg 2 900, miniväxthus 1 900, väggväxthus 1 600, drivhus 1 300, växthus balkong 1 000, växthus bygglov 720 (Keyword Planner, Sverige, 2026-12-22)."
+  }
+}

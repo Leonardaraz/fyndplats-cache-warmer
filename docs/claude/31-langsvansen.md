@@ -20,6 +20,34 @@ konkurrent redan rankar med samma sidtyp. Urvalsregeln och mätningen står i
 dealproffsen ligger på plats 1–5 med samma upplägg, är det domänens styrka som
 bromsar. Då är nästa steg externa länkar, inte fler sidor.
 
+### Septembersidorna mätta, och vårens fyra sidor (2026-12-22)
+
+Search Console 22 november till 19 december: de fem S14-sidorna låg på plats 11,5,
+22,8, 29,0, 34,6 och 35,0. Ingen nådde sida ett. Provet ovan gav alltså svaret att
+det är domänens styrka som bromsar (`32-domanens-lankar.md`).
+
+Leonard sade ändå ja till Klaffbord, Fotbollsmål och Rutschkanor 2026-12-22, inför
+våren. De gör det lättare för kunden att hitta, och de ger bloggen något att länka
+till. Bloggen är det som får klick: 44 inlägg gav 279 klick och 183 kategorisidor
+127. Dieselvärmare följde med på hans ja samma kväll. Kategorierna skapades i Wix och
+butiken mergades 2026-12-23 (#987). Underlaget och Wix-steget ligger i
+`tools/polish-assets/runda-s17-varens-kategorier/`.
+
+- **Lova inte sida ett för en ny kategori.** Räkna med plats 10 till 35 tills domänen
+  har länkar.
+- ☠️ **Kategorin skapas i Wix före butikens merge.** Butiken svarar 404 på en
+  kategori som inte finns i Wix, och menyn och bloggen länkar dit direkt.
+- **Kontrollera också de dolda kategorierna** innan ett namn räknas som ledigt
+  (`returnNonVisibleCategories: true`): 209 finns och 192 syns efter de sex nya.
+- **Växthus och Tunnelväxthus kom samma kväll** (runda S18, Leonard: "Kör punkt 2 och 5").
+  Växthus söks 74 000 gånger i mars och i april. Växthus & Odling behåller varorna men
+  handlar nu om växthusplast, drivbänkar och tillbehör. Underlaget ligger i
+  `tools/polish-assets/runda-s18-vaxthus/`.
+- ☠️ **Dela en stor kategori så här: den gamla sidan ska byta ämne samma dag.** Annars har
+  tre sidor samma sökord, och Google väljer själv.
+- ☠️ **Polerspärren ser inte sammansatta ord.** "Miniväxthus" och "foliehus" kräver inte
+  kategorin Växthus (`lib/polish/typkategori.ts`). De läggs dit för hand i kategoristeget.
+
 ### Brödsmulan: produktens egen avdelning först (2026-11-04)
 
 ChatGPT:s audit 2026-11-03 hittade en uppresningsfåtölj med brödsmulan Skönhet & Hälsa →

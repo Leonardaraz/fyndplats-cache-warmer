@@ -14,12 +14,23 @@
 //     hämtningsfel — en rad per produkt med AliExpress- + sajtlänk (ersätter
 //     per-produkt- och per-körnings-mejlen som stängdes av 2026-07-14)
 //   - VEVOR-sidor publicerade utan komplett produktsäkerhet (GPSR), med Wix-id
+//     (och samma läsning stämplar synliga varor som registret kallar ogranskade,
+//     lib/vevor/stampla-synliga.ts)
 //   - Status: synk-rollup, öppna sync-larm, auktionens live/kö
 //
-// Mejlet skickas ÄVEN när allt är grönt — uteblivet morgonmejl är i sig
-// larmet om att vakten/cronen dött. Datakällorna läses var för sig
-// (best-effort): en trasig källa blir en egen rad i mejlet i stället för
-// att tysta hela vakten.
+// ☠️ CRONEN MEJLAR INTE (Leonard 2026-12-02: "vi behöver det inte"). Vakten
+// kör varje morgon som förut, skriver sin audit-rad och svarar med ämnesraden
+// och räknarna, men skickar inget mejl. Mejlet går att få på begäran med
+// `?mejla=1`, till exempel via workflowen "Order guard (manuell trigger)" med
+// `mejla` ikryssat. Förr skickades det varje dag, också när allt var grönt.
+//
+// Följden: inget når längre Leonard av sig självt om fastnade ordrar, obetalda
+// AliExpress-ordrar, spårningsfel, en synk som inte kört, en utgången
+// AliExpress-token eller VEVOR-sidor som inte får säljas. Ordrarna syns i
+// /admin, resten i mejlet på begäran (docs/claude/39-orderpipelinen.md).
+//
+// Datakällorna läses var för sig (best-effort): en trasig källa blir en egen
+// rad i rapporten i stället för att tysta hela vakten.
 
 import { NextResponse, type NextRequest } from "next/server";
 import { isAuthorized } from "@/lib/auth";
@@ -35,11 +46,16 @@ import {
   buildSyncDigest,
   rollupSyncRuns,
   SYNC_DIGEST_WINDOW_MS,
+  tillVaktensOrder,
   type GuardExtras,
   type GuardOrderInput,
 } from "@/lib/orders/guard";
+import type { WixOrder } from "@/lib/orders/types";
 import { searchProductSummaries } from "@/lib/wix/client";
 import { vevorPubliceradeUtanGpsr } from "@/lib/vevor/gpsr-vakt";
+import { stamplaSynliga } from "@/lib/vevor/stampla-synliga";
+import { patcha, satt } from "@/lib/db/wix-data-klient";
+import { col } from "@/lib/db/wix-kollektioner";
 import { wixGpsrLager } from "@/lib/vevor/gpsr-lager";
 import { sendEmail } from "@/lib/email/resend";
 import { audit } from "@/lib/audit";
@@ -105,12 +121,11 @@ export async function GET(req: NextRequest) {
     let orders: GuardOrderInput[] = [];
     try {
       const raw = await fetchOrders(isoDaysAgo(ORDER_LOOKBACK_DAYS), { maxPages: 5 });
-      orders = raw.map((o) => ({
-        id: o.id,
-        number: o.number,
-        createdAt: o._createdDate ?? o.createdDate,
-        paymentStatus: o.paymentStatus,
-      }));
+      // `tillVaktensOrder` lägger till en väntad uppgift per orderrad, så att
+      // vakten jämför per rad: en order där bara den första raden fick sin
+      // uppgift ser inte längre hel ut. Typen i `lib/wix/orders.ts` är en
+      // smalare projektion av samma svar, därav överlämningen.
+      orders = raw.map((o) => tillVaktensOrder(o as unknown as WixOrder));
     } catch (err) {
       sectionErrors.push(`Wix-ordrar gick inte att hämta: ${(err as Error).message.slice(0, 150)}`);
     }
@@ -176,29 +191,48 @@ export async function GET(req: NextRequest) {
     }
 
     const vevor = await vevorKoll;
+    let vevorStampel = { stamplade: 0, fel: 0 };
     if (vevor.ok) {
       extras.vevorUtanGpsr = vevor.ids.utanGpsr;
       extras.vevorSparrade = vevor.ids.sparrade;
+      // Synliga varor vars stämpel uteblev (lib/vevor/stampla-synliga.ts). Villkoret gör
+      // att en rad som ändrats sedan läsningen lämnas ifred.
+      vevorStampel = await stamplaSynliga(vevor.ids.ostamplade, (id) =>
+        patcha(
+          col("WIX_DATA_COL_MAPPINGS", "FyndplatsMappings"),
+          id,
+          [satt("draftStatus", "published"), satt("reviewedAt", new Date(now).toISOString())],
+          { draftStatus: "pending_review" },
+        ));
+      if (vevorStampel.stamplade || vevorStampel.fel) {
+        console.log(`[order-guard] ${vevorStampel.stamplade} synliga VEVOR-varor stämplade som publicerade, ${vevorStampel.fel} fel`);
+      }
     }
     else sectionErrors.push(`VEVOR-sidornas produktsäkerhet gick inte att kontrollera: ${vevor.fel}`);
 
     const findings = buildGuardFindings({ orders, tasks, auditEntries, nowMs: now });
     const email = buildGuardEmail(findings, extras, now);
 
-    const to =
-      process.env.OPS_ALERT_EMAIL
-      ?? process.env.HEALTH_ALERT_EMAIL
-      ?? "info@fyndplats.com";
+    // Bara på begäran (se huvudet): cronen skickar aldrig `mejla`.
+    const mejla = req.nextUrl.searchParams.get("mejla") === "1";
     let emailResult: { id?: string; skipped?: string } = {};
-    try {
-      emailResult = await sendEmail({
-        to,
-        subject: email.subject,
-        bodyHtml: email.html,
-        bodyText: email.text,
-      });
-    } catch (err) {
-      emailResult = { skipped: `send-fel: ${(err as Error).message.slice(0, 150)}` };
+    if (!mejla) {
+      emailResult = { skipped: "avstängt" };
+    } else {
+      const to =
+        process.env.OPS_ALERT_EMAIL
+        ?? process.env.HEALTH_ALERT_EMAIL
+        ?? "info@fyndplats.com";
+      try {
+        emailResult = await sendEmail({
+          to,
+          subject: email.subject,
+          bodyHtml: email.html,
+          bodyText: email.text,
+        });
+      } catch (err) {
+        emailResult = { skipped: `send-fel: ${(err as Error).message.slice(0, 150)}` };
+      }
     }
 
     const counts = {
@@ -210,6 +244,7 @@ export async function GET(req: NextRequest) {
       pollErrorTasks: findings.pollErrors.length,
       vevorUtanGpsr: extras.vevorUtanGpsr?.length ?? null,
       vevorSparrade: extras.vevorSparrade?.length ?? null,
+      vevorStamplade: vevorStampel.stamplade,
       sectionErrors: sectionErrors.length,
       email: emailResult.id ? "sent" : emailResult.skipped ?? "unknown",
     };

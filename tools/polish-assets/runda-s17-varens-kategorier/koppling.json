@@ -1,0 +1,669 @@
+{
+ "kontrollsumma": 595306171,
+ "formel": "FNV-1a över 'slug:id,id,…|slug:…' i planens ordning, id sorterade",
+ "foraldrar": {
+  "mobler": "9b7a7e8e-36c4-4a1f-841a-309bd2f0a895",
+  "sport-fritid": "de100f8d-755f-433d-90b2-9b18edb41b9d",
+  "barn-familj": "83c8248a-2d41-42fe-a8c8-0202a4630686",
+  "bil-garage": "2f708fca-260d-4665-9516-800388457783"
+ },
+ "kategorier": [
+  {
+   "slug": "klaffbord",
+   "namn": "Klaffbord",
+   "foralder": "mobler",
+   "beskrivning": "Klaffbord och slagbord till kök och matplats: runda, ovala och rektangulära, på hjul eller fasta ben, med hyllor, lådor eller skåp.",
+   "namnvakt": "klaffbord|fällbord|fällbart matbord|hopfällbart matbord",
+   "produkter": [
+    {
+     "id": "03373078-4ad3-4d65-8e28-4012ef853acb",
+     "lager": true,
+     "namn": "Fällbart matbord 160 cm – från 44 cm smal konsol till bord för fyra"
+    },
+    {
+     "id": "06ef6f12-348c-4eb8-a13b-7275ef8bab04",
+     "lager": true,
+     "namn": "Klaffbord i bambu 149,5 cm – två klaffar och två hyllplan, bär 150 kg"
+    },
+    {
+     "id": "087a83ae-6995-4818-8a29-2e725947c80a",
+     "lager": true,
+     "namn": "Klaffbord på hjul för sex med förvaring – 130 × 80 cm, 80 × 30 cm hopfällt"
+    },
+    {
+     "id": "1beeab94-a6ff-419d-8315-5b52763b54a5",
+     "lager": true,
+     "namn": "Klaffbord på hjul med två hyllor – 133,4 × 80 cm, plats för fyra personer"
+    },
+    {
+     "id": "1ce217ba-3e75-41f6-bbc1-b8fc7a458d03",
+     "lager": true,
+     "namn": "Fällbart matbord för två till fyra personer med låda och hjul – 114,5 × 70 cm"
+    },
+    {
+     "id": "3fc9c9d2-d31a-43cf-a6f8-3ac34501346e",
+     "lager": true,
+     "namn": "Runt klaffbord Ø110 cm i cementgrå melamin"
+    },
+    {
+     "id": "5177371b-9829-480f-a2e8-d33073d77cc0",
+     "lager": true,
+     "namn": "Runt klaffbord Ø100 cm på hjul med öppen hylla – fälls ihop till 33 cm"
+    },
+    {
+     "id": "53225be6-0cc6-444a-bbb0-c712f9587ea4",
+     "lager": true,
+     "namn": "Klaffbord i furu med två uppfällbara klaffar för fyra till sex personer"
+    },
+    {
+     "id": "7e487213-c525-47a4-8ade-65d14a17c2b3",
+     "lager": true,
+     "namn": "Klaffbord på hjul 140 cm – två hyllplan, hopfällt till 50 cm"
+    },
+    {
+     "id": "85f1694f-75b0-44da-955a-f6ef25cc2dab",
+     "lager": true,
+     "namn": "Klaffbord 120 × 80 cm på hjul – fälls ihop till 26 cm"
+    },
+    {
+     "id": "88eb3627-9e71-4a2d-b588-1116b43a24c6",
+     "lager": true,
+     "namn": "Klaffbord med skåp på hjul – två klaffar, 70 × 83 cm, plats för fyra personer"
+    },
+    {
+     "id": "934caba5-cbfb-4007-ac19-15efe5936af3",
+     "lager": true,
+     "namn": "Klaffbord 120 × 80 cm på hjul – vit skiva och teakfärg, 15 cm djupt hopfällt"
+    },
+    {
+     "id": "9a485726-bf18-4189-8028-fc4796c94930",
+     "lager": true,
+     "namn": "Klaffbord i furu för två till fyra – 60, 85 eller 110 × 86 cm"
+    },
+    {
+     "id": "a67f4999-b021-4d01-ae51-70ac8d1501c2",
+     "lager": true,
+     "namn": "Hopfällbart matbord på hjul med två lådor och skåp – 120 × 60 × 76,5 cm"
+    },
+    {
+     "id": "a6bd7d56-20aa-4738-bba8-25acaea36ee3",
+     "lager": true,
+     "namn": "Klaffbord med fyra hyllfack, 169 × 60 cm – 33 cm hopfällt"
+    },
+    {
+     "id": "af70689b-a168-4373-8594-5d711acac901",
+     "lager": true,
+     "namn": "Klaffbord 168 cm med två lådor och fyra hyllor"
+    },
+    {
+     "id": "c23dab52-7d10-415a-9071-4712d1b979c8",
+     "lager": true,
+     "namn": "Fällbord med hyllor – matbord för små utrymmen, 20 cm djupt hopfällt"
+    },
+    {
+     "id": "c76381ae-1f51-494a-9f46-50da9f098f13",
+     "lager": true,
+     "namn": "Ovalt klaffbord 163 cm – två klaffar, vitt med ekfärgad skiva"
+    },
+    {
+     "id": "e7a451ab-481d-4198-9708-3ae7b4f2b99c",
+     "lager": true,
+     "namn": "Klaffbord med förvaring 120 cm – två lådor, skåp och sex hjul"
+    },
+    {
+     "id": "eb812b46-6e0a-4d40-9b29-cdd65853c725",
+     "lager": true,
+     "namn": "Klaffbord ek med svart stomme – fällbart matbord 140 cm på hjul för 6 personer"
+    },
+    {
+     "id": "ee3885cf-c695-40d2-8ea6-6e8074fae0f8",
+     "lager": true,
+     "namn": "Fällbart matbord med hjul och 2 hyllor – klaffbord för 6 personer, svart"
+    },
+    {
+     "id": "f53c076a-15ba-4c11-ae38-212885b24cd5",
+     "lager": true,
+     "namn": "Matgrupp 3 delar — klaffbord 70/110 cm och två stolar"
+    },
+    {
+     "id": "fda82673-e1d1-4b81-a0f6-619e52f27a1f",
+     "lager": true,
+     "namn": "Runt klaffbord 80 cm i naturträlook med vit stålram – viker ihop till 11,5 cm"
+    }
+   ]
+  },
+  {
+   "slug": "fotbollsmal",
+   "namn": "Fotbollsmål",
+   "foralder": "sport-fritid",
+   "beskrivning": "Fotbollsmål med nät till trädgården: popup-mål, hopfällbara minimål, mål i stål, metall och plast, och mål med barriärnät.",
+   "namnvakt": "fotbollsmål",
+   "produkter": [
+    {
+     "id": "1e028a3a-74b5-4368-a718-eff8e8d31f78",
+     "lager": true,
+     "namn": "Fotbollsmål 3,6 x 1,8 m med vitt nät, röd målram, bärväska och markstag"
+    },
+    {
+     "id": "208e2018-bc00-474e-a60a-d377893a507f",
+     "lager": true,
+     "namn": "Fotbollsmål av stål i två storlekar med väderbeständigt nät och markpinnar"
+    },
+    {
+     "id": "209d200a-873c-4815-9040-f69b9e40d07b",
+     "lager": false,
+     "namn": "Fotbollsmål 3 × 2 m i järn med PE-nät, skumstoppning och markpinnar, svart"
+    },
+    {
+     "id": "329184c4-f77a-4233-8995-b5e053682e73",
+     "lager": true,
+     "namn": "Fotbollsmål 300 × 200 cm med nät och 7 markpinnar"
+    },
+    {
+     "id": "45d4cbd7-9aa4-4bd2-956d-edf3c40ac2c9",
+     "lager": true,
+     "namn": "Fotbollsmål 240 × 160 cm med vadderad ram och nät"
+    },
+    {
+     "id": "4f7c87ea-e9b5-47a4-8984-4912bb5b83f4",
+     "lager": true,
+     "namn": "Fotbollsmål 180 × 60 × 120 cm med skumskydd, nät och fem markankare"
+    },
+    {
+     "id": "4fb24b6f-2475-4a35-b2b5-b3521e5e12fc",
+     "lager": true,
+     "namn": "Pop-up fotbollsmål 150 × 110 cm med bärväska"
+    },
+    {
+     "id": "5ee3dda6-2618-4dc8-98c7-5f0e62543aa0",
+     "lager": true,
+     "namn": "Fotbollsmål av stål med vitt nät och målmarkering – 186 × 62 × 123 cm"
+    },
+    {
+     "id": "87520910-d8c8-40c3-a617-e4d7a17bba02",
+     "lager": true,
+     "namn": "Vitt fotbollsmål av metall med nät – 301 × 120 × 200 cm, sex markankare"
+    },
+    {
+     "id": "92a8feb7-3ff8-4e84-b10b-d367b6feaac5",
+     "lager": true,
+     "namn": "Bärbart fotbollsmål 12 × 6 fot med bärväska, orange eller gult"
+    },
+    {
+     "id": "95943bc2-91fd-42b2-93d0-8fe3f69e3585",
+     "lager": true,
+     "namn": "Fotbollsmål med returnät, 242 × 184 cm, vitt järnrör och polyesternät"
+    },
+    {
+     "id": "963264e1-7984-4e93-9381-f0a566f42f48",
+     "lager": true,
+     "namn": "Bärbart fotbollsmål i PVC med PE-nät, 12 × 6 fot (3,6 × 1,8 m), bärväska"
+    },
+    {
+     "id": "b6122d31-fe90-48aa-ad74-454523a0fac7",
+     "lager": false,
+     "namn": "Två popup-fotbollsmål i blått med bärväska – 123 × 80 × 80 cm"
+    },
+    {
+     "id": "b70d6aa4-2f19-4f15-8258-bc67f500ad14",
+     "lager": true,
+     "namn": "Fotbollsmål med stort barriärnät och markpinnar för trädgården"
+    },
+    {
+     "id": "c3f319ad-e37d-4102-bd00-e4cacf613c82",
+     "lager": true,
+     "namn": "Fällbara fotbollsmål, två i set, med bärväska – 183 × 90 × 90 cm"
+    },
+    {
+     "id": "cb2f11ac-8587-44b4-91cf-20c75296de60",
+     "lager": true,
+     "namn": "Fotbollsmål med barriärnät 29 × 10 fot, två målnät, järnrör och PE-nät"
+    },
+    {
+     "id": "d00a842d-25f0-450c-a342-510da7d69d1d",
+     "lager": false,
+     "namn": "Fotbollsmål med ram av järnrör och PE-nät, 3660 × 1830 × 1220 mm"
+    },
+    {
+     "id": "d16f677e-45fa-4293-90ba-890959b1579c",
+     "lager": true,
+     "namn": "Fotbollsmål 2-pack – hopfällbara minimål 90 × 36 × 60 cm med nät och pinnar"
+    },
+    {
+     "id": "dc79274c-69c4-4e4e-9c14-9e4c6fa737e8",
+     "lager": true,
+     "namn": "Fotbollsmål 300 × 120 × 200 cm – metallram, polyesternät och markankare"
+    },
+    {
+     "id": "f095ca87-4593-471a-82e5-8e2ebc6b35ba",
+     "lager": false,
+     "namn": "Fotbollsmål 300 × 120 × 200 cm med skumskydd och PVC-klädda stolpar"
+    }
+   ]
+  },
+  {
+   "slug": "rutschkanor",
+   "namn": "Rutschkanor",
+   "foralder": "barn-familj",
+   "beskrivning": "Rutschkanor för inne och ute: låga kanor för småbarn, lekset, klätterställningar i trä, klätterkupoler och vattenrutschkana.",
+   "namnvakt": "rutschkan|rutschbana",
+   "produkter": [
+    {
+     "id": "0103d4a7-15d6-48f5-8a4d-c1f625a5482a",
+     "lager": true,
+     "namn": "Lekset 4-i-1 för småbarn – gunga, rutschkana, klätterdel och basketkorg, grått"
+    },
+    {
+     "id": "01d8e819-55eb-48dd-8546-56dc1c7cb2dd",
+     "lager": true,
+     "namn": "Klätterställning 3-i-1 i trä – hopfällbar med rutschkana och klättervägg"
+    },
+    {
+     "id": "0e2b93bb-15ab-435f-b238-10f1fcefb68d",
+     "lager": true,
+     "namn": "Rutschbana 5-i-1 för barn med kikare och basketkorg"
+    },
+    {
+     "id": "12086179-443c-4c3d-814c-96ee5edd2439",
+     "lager": true,
+     "namn": "Klätterkupol 2,44 m med rutschkana för 2 till 3 barn"
+    },
+    {
+     "id": "184e281e-fb05-4962-a00c-77bb169248ae",
+     "lager": true,
+     "namn": "Rutschkana 7-i-1 med grodor – kikare, ritbräda och basketkorg, för 1–3 år"
+    },
+    {
+     "id": "18d00f98-8043-4118-9634-d44f44d38e3b",
+     "lager": true,
+     "namn": "Lekstuga i cederträ med rutschkana, klättervägg, picknickbord och sandlåda"
+    },
+    {
+     "id": "1bc0c04e-4e8d-4daa-9f38-be92490afb0b",
+     "lager": true,
+     "namn": "Klätterställning 5-i-1 för barn – gunga, rutschkana och klätternät"
+    },
+    {
+     "id": "1d7abb31-008d-4a1a-bd34-1b6d159fabbc",
+     "lager": true,
+     "namn": "Lekstuga med rutschkana för småbarn från 1 år, med basketkorg och kryptunnel"
+    },
+    {
+     "id": "2082f566-8274-49b9-b483-6229cd4f10e1",
+     "lager": true,
+     "namn": "Lekcenter med rutschkana, gunga och basketkorg, hopfällbar rutschkana, 1–3 år"
+    },
+    {
+     "id": "2437acc2-5cfe-4651-b638-a1e5dab36d98",
+     "lager": true,
+     "namn": "Mjukt klätterset med trappa, rutschkana och pall för barn 1–3 år"
+    },
+    {
+     "id": "2485b8a5-97d9-46e1-b6d9-be8438c59b85",
+     "lager": true,
+     "namn": "Klätterställning 6-i-1 i trä för inomhus – nät, ringar och rutschkana, 3–6 år"
+    },
+    {
+     "id": "298e9d06-ff98-4bf7-b131-43dfb24302a4",
+     "lager": true,
+     "namn": "Lekställning med rutschkana och klättervägg – 5-i-1 för barn 3–6 år"
+    },
+    {
+     "id": "2a0d3898-625f-4e30-8c0e-8ccabb3b9fc5",
+     "lager": true,
+     "namn": "Klätterställning i trä för inomhusbruk med rutschkana, gungor och klättervägg"
+    },
+    {
+     "id": "30f21947-320d-44e6-81f5-ca7f8559bd22",
+     "lager": true,
+     "namn": "Rutschkana för barn med basketkorg och klättertrappa – 3-i-1, hopfällbar, 146 cm"
+    },
+    {
+     "id": "34dcc3f3-2b06-42c6-8d51-082145b67ad8",
+     "lager": true,
+     "namn": "Klätterställning i furu för barn 2–6 år med rutschkana, gunga och klättervägg"
+    },
+    {
+     "id": "352bb8bc-2ea1-4d86-95bd-a666eee3acd2",
+     "lager": true,
+     "namn": "Klätterställning i trä med klättervägg, rutschkana och basketkorg – 3–6 år"
+    },
+    {
+     "id": "36917bcb-3947-4fcc-80d4-94c6bb63c247",
+     "lager": true,
+     "namn": "Klätterkupol med rutschkana 2,4 m – galvaniserat stål för 2–3 barn"
+    },
+    {
+     "id": "4b9346a3-4869-481d-97dd-b7ac48b986d8",
+     "lager": true,
+     "namn": "Barnrutschkana 3-i-1, 133 cm med tvåstegs stege och basketkorg"
+    },
+    {
+     "id": "4daf2de1-27a7-49c0-b403-a7c4b128655f",
+     "lager": true,
+     "namn": "Rutschkana 7-i-1 som slott – bro, tunnel, ratt och basketkorg, för 1–3 år"
+    },
+    {
+     "id": "51ad9485-59dc-4c2f-bd1d-942981b09efb",
+     "lager": true,
+     "namn": "Rutschkana 7-i-1 med lekstuga – whiteboard, kikare och basketkorg, för 1–4 år"
+    },
+    {
+     "id": "736c3af4-0291-4631-98cd-ed9a11b020a7",
+     "lager": true,
+     "namn": "Lekset med rutschkana, gunga och bil – 7-i-1 för barn 1–4 år"
+    },
+    {
+     "id": "7d914d36-9866-49aa-9579-f7fcb886494b",
+     "lager": true,
+     "namn": "Barnrutschkana 5-i-1 för småbarn 1–3 år"
+    },
+    {
+     "id": "93783f9e-1d5c-4764-9e0b-aea141cdca80",
+     "lager": true,
+     "namn": "Pikler triangel klätterset 9 i 1 i massivt trä med båge och rutschkana"
+    },
+    {
+     "id": "95fc6c53-5d00-4407-adcf-29ddaafc527d",
+     "lager": true,
+     "namn": "Klätterställning för barn 4-i-1 – klätterbåge, ramp, rutschkana och vippa"
+    },
+    {
+     "id": "96451d83-733f-4ade-bc8d-e02b4f8fb9cc",
+     "lager": true,
+     "namn": "Rutschkana för småbarn formad som en giraff – basketkorg och boll, 1–3 år"
+    },
+    {
+     "id": "b03bd2cc-86a8-41f6-a515-522bc199bd54",
+     "lager": true,
+     "namn": "Lekställning 7-i-1 med rutschkana och basketkorg – kikare, tunnel och låda"
+    },
+    {
+     "id": "b3d60f53-fee1-495b-be8e-7491eb766e24",
+     "lager": true,
+     "namn": "Gungställning 5-i-1 med rutschkana för sju barn – 382 × 196 × 203 cm"
+    },
+    {
+     "id": "b464a034-8df4-4c02-af4a-27e7717d8d0f",
+     "lager": true,
+     "namn": "Lekset 9-i-1 med två rutschkanor och gunga – basketkorg och kikare, för 1–3 år"
+    },
+    {
+     "id": "c16687cc-412f-4035-bcba-1bf61baf28de",
+     "lager": true,
+     "namn": "Lekset 11-i-1 för barn 1–4 år – rutschkana, gunga, lekstuga och basketkorg"
+    },
+    {
+     "id": "c387e649-c60e-4afd-8122-5d760f73e460",
+     "lager": true,
+     "namn": "Hopfällbar rutschkana 5-i-1 för småbarn – klätterdel och basketkorg, 1–3 år"
+    },
+    {
+     "id": "c75c7b95-cdd4-4c8c-94a2-e24faaf3fe6d",
+     "lager": true,
+     "namn": "Klätterset 5-i-1 i trä med rutschkana – för barn 18–48 månader, bär 50 kg"
+    },
+    {
+     "id": "cb6ee35e-7617-40fc-bba7-83618bd31464",
+     "lager": true,
+     "namn": "Vattenrutschkana för barn, 165 cm med sprinkler och glidmatta – orange"
+    },
+    {
+     "id": "d20e9ac0-6ba9-41b7-b46c-f366123d3375",
+     "lager": false,
+     "namn": "Vattenrutschkana för barn, 305 cm med sprinkler – blå, för trädgården"
+    },
+    {
+     "id": "db607b53-8780-4cfa-8795-3b03f7299edc",
+     "lager": true,
+     "namn": "Rutschkana för småbarn i raketdesign – 1,35 m rutschbana, för 1,5–3 år"
+    }
+   ]
+  },
+  {
+   "slug": "dieselvarmare",
+   "namn": "Dieselvärmare",
+   "foralder": "bil-garage",
+   "beskrivning": "Dieselvärmare till garage, husbil, husvagn och båt: portabla med inbyggd tank, värmare med separat tank, och tillbehör.",
+   "namnvakt": "dieselvärmare",
+   "produkter": [
+    {
+     "id": "055d2193-37fa-46a5-88df-690ecbf4b907",
+     "lager": false,
+     "namn": "Dieselvärmare 5–8 kW svart allt-i-ett – Bluetooth-app, CO-larm och fjärrkontroll"
+    },
+    {
+     "id": "0763c9cd-0d13-4e35-9808-7f9317b6063d",
+     "lager": true,
+     "namn": "Dieselvärmare 5–8 kW röd 12 V med två nivåskalor – LCD-panel och fjärrkontroll"
+    },
+    {
+     "id": "134379d5-4ea0-4e47-9106-838e3002bcef",
+     "lager": true,
+     "namn": "Dieselvärmare 5–8 kW orange 12 V med två nivåskalor och Bluetooth-app"
+    },
+    {
+     "id": "14560b83-a3be-4f6b-bfb6-5f0b1f043644",
+     "lager": true,
+     "namn": "Dieselvärmare portabel 12–24 V, 3,9 kW, 5 l tank, grön med orange handtag"
+    },
+    {
+     "id": "189debc7-34ed-47d2-a827-572f4cb91cc8",
+     "lager": true,
+     "namn": "Dieselvärmare portabel 12–24 V, 4,46 kW, 7,5 l tank, app och fjärrkontroll"
+    },
+    {
+     "id": "1ac61ce0-2cea-418a-8c8a-e903ff703b96",
+     "lager": true,
+     "namn": "Dieselvärmare 5–8 kW vit – 12 V med 10 L tank, LCD-panel och fjärrkontroll"
+    },
+    {
+     "id": "26ad6510-cec7-421a-bda2-77b461d8ad3a",
+     "lager": true,
+     "namn": "Dieselvärmare 12V/24V 8 kW – portabel allt-i-ett med fjärrkontroll och LCD"
+    },
+    {
+     "id": "2ea82432-c27f-4dad-a5c2-64457bb4d98d",
+     "lager": true,
+     "namn": "Dieselvärmare portabel 12–24 V, 4,1 kW, 9 l tank, orange"
+    },
+    {
+     "id": "328d0a67-3f05-4305-be97-2b9bd942b338",
+     "lager": true,
+     "namn": "Dieselvärmare med dubbla motorer 3,16 kW, 12 till 24 V, fjärrkontroll"
+    },
+    {
+     "id": "347f36e8-b453-4fe6-befc-0ca3aa1cd239",
+     "lager": true,
+     "namn": "Dieselvärmare 2 kW orange – 10 L tank, LCD-panel och fjärrkontroll"
+    },
+    {
+     "id": "3b518912-055f-415d-92b3-b1326c63d58f",
+     "lager": true,
+     "namn": "Dieselvärmare 5–8 kW blå – 10 L tank, LCD-panel och fjärrkontroll"
+    },
+    {
+     "id": "3d7024aa-146f-441f-80af-0b0e3442126d",
+     "lager": true,
+     "namn": "Dieselvärmare 5–8 kW svart allt-i-ett 12 V – LCD-panel och fjärrkontroll på 30 m"
+    },
+    {
+     "id": "4e508ae9-eb64-404d-bf99-c088578952d0",
+     "lager": true,
+     "namn": "Dieselvärmare 8 kW orange allt-i-ett med lock – 4 L tank, fjärrkontroll, CO-larm"
+    },
+    {
+     "id": "56d327f6-0bb2-4876-961c-fa2eb467bc31",
+     "lager": true,
+     "namn": "Dieselvärmare 10 liter med dubbla motorer och fjärrkontroll"
+    },
+    {
+     "id": "587db989-92f4-4140-9a24-ce18df85461d",
+     "lager": true,
+     "namn": "Dieselvärmare 12 V 2/5/8 kW – kupévärmare med app eller LCD-panel"
+    },
+    {
+     "id": "5b5ae34d-a17e-45eb-b38d-754ed9416004",
+     "lager": true,
+     "namn": "Dieselvärmare 8 kW grå med förvaringslåda – 5 L tank och Bluetooth-app"
+    },
+    {
+     "id": "5d849a7c-eb9e-4fcd-8f7c-2277bbe11232",
+     "lager": true,
+     "namn": "Dieselvärmare 5–8 kW orange med separat tank – färgdisplay och röstmeddelande"
+    },
+    {
+     "id": "5e964d36-9212-43f9-b21a-31d2c97d747c",
+     "lager": true,
+     "namn": "Dieselvärmare 5–8 kW kamouflage – Bluetooth-app, CO-larm och nätadapter"
+    },
+    {
+     "id": "60180927-6d1b-4e53-b4f6-e55343eee60d",
+     "lager": true,
+     "namn": "Dieselvärmare 2 kW vit – Bluetooth-app, CO-larm och nätadapter"
+    },
+    {
+     "id": "69611db2-68e3-4963-9db8-3f0db80ed77e",
+     "lager": true,
+     "namn": "Ledningssats för dieselvärmare med avgasrör, två luftkanaler och två ventiler"
+    },
+    {
+     "id": "6bf8f824-45bc-48a8-8f87-65d875750ffa",
+     "lager": true,
+     "namn": "Dieselvärmare portabel 12–24 V, 3,19 kW, 5 l tank, stående modell"
+    },
+    {
+     "id": "787b206d-a966-4238-ba9a-1e8fc20dbfe3",
+     "lager": true,
+     "namn": "Dieselvärmare 5–8 kW blå med två handtag – LCD-panel och fjärrkontroll"
+    },
+    {
+     "id": "799c7c32-33a8-4c7f-928e-ca2a045b5269",
+     "lager": true,
+     "namn": "Dieselvärmare 2 kW orange – Bluetooth-app, höjdkompensation och 10 L tank"
+    },
+    {
+     "id": "7d80b384-5426-4744-8b2f-6d7286eec4d2",
+     "lager": true,
+     "namn": "Glödstiftssats 8 V, 85 W, för dieselvärmare på 2, 5 och 8 kW, med verktyg"
+    },
+    {
+     "id": "8e351385-1013-40ba-82ad-6757d86b06aa",
+     "lager": true,
+     "namn": "Dieselvärmare 8 kW orange allt-i-ett – 4,5 L tank, fjärrkontroll och CO-larm"
+    },
+    {
+     "id": "93e761b2-90a4-4342-abee-232534a81589",
+     "lager": true,
+     "namn": "Dieselvärmare 5–8 kW med kolfibermönster – 12 V, 10 L tank och fjärrkontroll"
+    },
+    {
+     "id": "9588538b-1000-4f72-9a00-1f2abeed21ff",
+     "lager": true,
+     "namn": "Dieselvärmare portabel 12–24 V, 3,19 kW, 6 l tank, liggande modell"
+    },
+    {
+     "id": "968a598f-53d1-45cc-a1b6-8cbdf13f34e8",
+     "lager": true,
+     "namn": "Dieselvärmare 5–8 kW blå med bärhandtag – LCD-panel och fjärrkontroll"
+    },
+    {
+     "id": "9894ee36-8cd2-4c14-bcea-5eee233d962a",
+     "lager": true,
+     "namn": "Kontrollpanel med LCD-skärm och fjärrkontroll för dieselvärmare, 5 V"
+    },
+    {
+     "id": "a099f9b4-48bf-49b0-a826-92d2fba50110",
+     "lager": true,
+     "namn": "Dieselvärmare 5–8 kW svart med rött handtag – Bluetooth-app och CO-larm"
+    },
+    {
+     "id": "ae6a3aaf-6490-4e7f-9507-0a55ebed578b",
+     "lager": true,
+     "namn": "Dieselvärmare portabel 12–24 V, 3,56 kW, 7 l tank, orange"
+    },
+    {
+     "id": "af58273a-eb2b-4e4c-9082-f3f7d2a05b17",
+     "lager": false,
+     "namn": "Dieselvärmare 5–8 kW orange – färgdisplay, fjärrkontroll och röstmeddelande"
+    },
+    {
+     "id": "b0cdbe50-8e48-4673-9cbe-89a96968f1e7",
+     "lager": false,
+     "namn": "Avgasgenomföring för dieselvärmare 24 mm, vinklad, rostfritt stål 316"
+    },
+    {
+     "id": "b502c29b-66fa-4d98-8d71-23e7f7f90a06",
+     "lager": true,
+     "namn": "Dieselvärmare 5–8 kW orange – Bluetooth-app, höjdkompensation och 10 L tank"
+    },
+    {
+     "id": "b961dd89-9bd1-4831-9b0a-1b9acbf424b9",
+     "lager": true,
+     "namn": "Dieselvärmare 5–8 kW röd 12–24 V – svart LCD-panel och fjärrkontroll"
+    },
+    {
+     "id": "ba5540d9-a21a-4d47-990f-5bda4b908963",
+     "lager": false,
+     "namn": "Bränsleslangssats för dieselvärmare med 2 slangar på 5 m, 2 filter, 24 klämmor"
+    },
+    {
+     "id": "bd8b8752-9c2a-4fcf-9a1c-a141c7f1f940",
+     "lager": true,
+     "namn": "Dieselvärmare 5–8 kW kamouflage allt-i-ett – 7 L tank, Bluetooth-app och CO-larm"
+    },
+    {
+     "id": "be8e63a5-ab9e-42da-811c-5a34b52d2e47",
+     "lager": true,
+     "namn": "Dieselvärmare 5–8 kW orange 12 V med svart sockel och Bluetooth-app"
+    },
+    {
+     "id": "cfd71137-27ab-4d6a-9ec3-df4acee6595a",
+     "lager": true,
+     "namn": "Dieselvärmare 5–8 kW röd – fjärrkontroll, blå LCD-panel och förvärmning"
+    },
+    {
+     "id": "d1d549ac-fe6d-4701-95c3-163fa13ea25d",
+     "lager": true,
+     "namn": "Dieselvärmare 5–8 kW vit allt-i-ett – 5 L tank, Bluetooth-app och CO-larm"
+    },
+    {
+     "id": "d7c7c7d7-a2fd-4812-8a23-3e04a1ecae98",
+     "lager": true,
+     "namn": "Dieselvärmare portabel 12–24 V, 3,9 kW, 5 l tank, grön och svart"
+    },
+    {
+     "id": "db12fb3e-544e-4193-8f17-c70ccfb1d379",
+     "lager": true,
+     "namn": "Luftkanalsats för dieselvärmare med Y-koppling och 2 luftutsläpp"
+    },
+    {
+     "id": "f169d305-cd97-4523-8b48-3fcfc0d65c1d",
+     "lager": false,
+     "namn": "Avgasböj för dieselvärmare 25 mm, flexibel, rostfritt stål, med 2 slangklämmor"
+    },
+    {
+     "id": "f6657dbe-c95f-4253-a489-d7b3eae3b039",
+     "lager": true,
+     "namn": "Dieselvärmare 8 kW orange allt-i-ett – färgdisplay och röstmeddelande"
+    },
+    {
+     "id": "fa4ec2d4-27ee-45c1-a053-88e8af19e5ed",
+     "lager": false,
+     "namn": "Bränslepump 12 V för dieselvärmare, 22 ml per 1000 slag"
+    },
+    {
+     "id": "fe9f89e3-6202-41bf-9db8-e68ceed7ccee",
+     "lager": true,
+     "namn": "Dieselvärmare 8 kW orange – 4,5 L tank, Bluetooth-app, lampa och kompass"
+    },
+    {
+     "id": "fea3552d-93a3-49db-8455-27d8ce179065",
+     "lager": true,
+     "namn": "Dieselvärmare 2 kW röd – 12 V med 10 L tank, LCD-panel och fjärrkontroll"
+    }
+   ]
+  }
+ ],
+ "kontrollsumma_utan_dieselvarmare": 3571801323
+}

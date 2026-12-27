@@ -3,7 +3,7 @@
 // En AliExpress-produkt vars axel bara har ETT värde (t.ex. en fast dimension
 // "60X34X70 cm", eller en enda färg) ger idag en meningslös 1-vals-rullista i Wix —
 // kunden har inget att välja. Värre: varje sådant unikt mått läggs i butikens DELADE
-// "Storlek"-lista och fyller den mot Wix:s 100-vals-tak (se lib/wix/customization-identity.ts).
+// "Storlek"-lista och fyller den mot Wix tak på 1 000 val per lista (lib/wix/limits.ts, docs/claude/49-valtaket.md).
 //
 // Lösning (djup-auditerad, "mest premium + mest långsiktigt"): en axel som inte
 // DIFFERENTIERAR några varianter (exakt 1 distinkt värde, närvarande på ALLA varianter)

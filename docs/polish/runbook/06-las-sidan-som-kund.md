@@ -1,8 +1,17 @@
 ## 6. Läs sidan som kund
 
 Grindarna kontrollerar fält. Det här steget läser texten, och det fångar det som grindarna
-släpper igenom: sidor som stämmer i varje fält men ändå läser illa. Läs hela texten
-uppifrån som någon som funderar på att köpa:
+släpper igenom: sidor som stämmer i varje fält men ändå läser illa.
+
+Läs först det som syns utan att trycka: namnet, de fyra första punkterna under
+*Egenskaper* (rutan vid priset), raderna `Mått`, `Vikt` och `Material` (måttsektionen) och
+ingressen. Den som inte trycker på *Läs mer* ser bara dem (steg 5, *Så visar produktsidan
+texten*).
+
+- Räcker de för att förstå vad varan är och varför den är bra?
+- Går varje punkt i rutan att förstå utan texten runt omkring?
+
+Läs sedan hela texten uppifrån som någon som funderar på att köpa:
 
 - Låter något defensivt?
 - Upprepas ett mått med ett tvivel?

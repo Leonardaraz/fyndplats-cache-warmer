@@ -1,15 +1,16 @@
-// Read-only observability för Wix Stores V3:s butiks-globala val-tak (100 val per delad
-// customization). Fas 0 av den varaktiga planen: BARA query + rapport — INGA mutationer.
+// Read-only observability för Wix Stores V3:s butiks-globala val-tak (1 000 val per delad
+// customization sedan hösten 2026; det var 100 i juni, se WIX_MAX_CHOICES_PER_CUSTOMIZATION).
+// Fas 0 av den varaktiga planen: BARA query + rapport — INGA mutationer.
 // Senare faser (auto-prune-cron, self-heal) lägger till skrivande funktioner här, var och
 // en bakom dry-run + audit-gate. Datakällan (global fyllnadsgrad per hink) som denna modul
 // ger behövs av alla efterföljande faser.
 //
 // Bakgrund: varje produkts option länkas till en delad, butiks-global customization matchad
-// på (name + customizationRenderType). När en sådan hink når 100 val nekas VARJE ny import
-// vars option landar där — även en produkt med 1 val. Se lib/wix/customization-identity.ts.
+// på (name + customizationRenderType). När en sådan hink är full nekas varje ny import
+// som behöver ett NYTT val där. Se lib/wix/customization-identity.ts och lib/wix/valtak.ts.
 
 import { WIX_BASE, wixHeaders } from "./client";
-import { KATALOG_SIDTAK, WIX_MAX_CHOICES_PER_CUSTOMIZATION } from "./limits";
+import { KATALOG_SIDTAK, WIX_MAX_CHOICES_PER_CUSTOMIZATION, WIX_VALTAK_LARM } from "./limits";
 import { customizationIdentityKey, type WixCustomizationRenderType } from "./customization-identity";
 
 /** Ett enskilt val i en customization (id behövs för att kunna ta bort det). */
@@ -123,7 +124,7 @@ export function buildHeadroomReport(
   customizations: WixCustomization[],
   opts: { warnAt?: number; limit?: number } = {},
 ): CustomizationHeadroomReport {
-  const warnAt = opts.warnAt ?? 85;
+  const warnAt = opts.warnAt ?? WIX_VALTAK_LARM;
   const limit = opts.limit ?? WIX_MAX_CHOICES_PER_CUSTOMIZATION;
   const options = customizations.filter((c) => c.customizationType === "PRODUCT_OPTION");
 
@@ -143,7 +144,9 @@ export function buildHeadroomReport(
     })
     .sort((a, b) => b.choiceCount - a.choiceCount || a.name.localeCompare(b.name));
 
-  // Anomali-detektor: två customization-id med samma (name+renderType) borde inte finnas.
+  // Anomali-detektor: två customization-id med samma (name+renderType) kan inte finnas –
+  // Wix svarar 409 ALREADY_EXISTS på ett sådant försök (prov 2026-12-11). Dyker en upp
+  // ändå har Wix ändrat regeln, och då ska customization-identity.ts ses över.
   const seen = new Map<string, number>();
   for (const b of buckets) seen.set(b.key, (seen.get(b.key) ?? 0) + 1);
   const duplicateKeys = [...seen.entries()].filter(([, n]) => n > 1).map(([k]) => k);
@@ -248,18 +251,33 @@ export interface ChoicePrunePlan {
 export interface PrunePlan {
   /** Helt tomma PRODUCT_OPTION-hinkar (0 val) → kan raderas. */
   emptyToDelete: { id: string; name: string; renderType: WixCustomizationRenderType }[];
-  /** Hinkar med föräldralösa val att ta bort. */
+  /**
+   * PRODUCT_OPTION-hinkar med val där INGET val används av någon produkt → raderas hela.
+   *
+   * ☠️ Wix nekar remove-choices som skulle tömma en lista: "A customization with choices must
+   * keep at least 1 choice" (400). Mätt 2026-12-12 i första skarpa körningen: 110 listor och
+   * 372 val gick inte att ta bort ett i taget. Wix:s dokumentation för Delete Customization:
+   * en PRODUCT_OPTION-lista går inte att radera medan den är tilldelad en produkt, så Wix
+   * nekar själv om en produkt hann börja använda listan efter skanningen.
+   */
+  unusedToDelete: { id: string; name: string; renderType: WixCustomizationRenderType; choiceCount: number }[];
+  /** Hinkar med föräldralösa val att ta bort. Listan behåller minst ett använt val. */
   choicePrunes: ChoicePrunePlan[];
+  /** Val som tas bort ett i taget (choicePrunes). Valen i unusedToDelete räknas inte här. */
   totalOrphanChoices: number;
 }
 
 /**
  * PUR planerare (testbar utan live). Givet customizations (med choices) + komplett
- * användnings-set: vilka tomma hinkar kan raderas och vilka val är föräldralösa.
- * Endast PRODUCT_OPTION beaktas (modifiers har egna raderingsregler).
+ * användnings-set: vilka tomma och oanvända hinkar kan raderas och vilka val är föräldralösa.
+ *
+ * ☠️ Endast PRODUCT_OPTION beaktas. En MODIFIER-lista raderas fritt av Wix och plockas då
+ * bort från alla produkter som använder den (Wix dokumentation för Delete Customization),
+ * och produktskanningen läser bara `options`, inte tillvalen. Rör aldrig MODIFIER.
  */
 export function planCustomizationPrune(customizations: WixCustomization[], usage: ChoiceUsage): PrunePlan {
   const emptyToDelete: PrunePlan["emptyToDelete"] = [];
+  const unusedToDelete: PrunePlan["unusedToDelete"] = [];
   const choicePrunes: ChoicePrunePlan[] = [];
   let totalOrphanChoices = 0;
 
@@ -272,6 +290,11 @@ export function planCustomizationPrune(customizations: WixCustomization[], usage
     }
     const used = usage.get(c.id) ?? new Set<string>();
     const orphans = choices.filter((ch) => ch.choiceId && !used.has(ch.choiceId));
+    if (orphans.length === choices.length) {
+      // Ingen produkt använder något val: hela listan raderas (Wix nekar att tömma den).
+      unusedToDelete.push({ id: c.id, name: c.name, renderType: c.renderType, choiceCount: choices.length });
+      continue;
+    }
     if (orphans.length) {
       totalOrphanChoices += orphans.length;
       choicePrunes.push({
@@ -285,7 +308,7 @@ export function planCustomizationPrune(customizations: WixCustomization[], usage
       });
     }
   }
-  return { emptyToDelete, choicePrunes, totalOrphanChoices };
+  return { emptyToDelete, unusedToDelete, choicePrunes, totalOrphanChoices };
 }
 
 /** MUTATION: ta bort val ur en customization (batchat ≤100, trådar revision). Wix nekar val i bruk. */
@@ -313,7 +336,10 @@ async function removeChoices(id: string, choiceIds: string[], revision?: string)
   return { removed, failures };
 }
 
-/** MUTATION: radera en (tom) customization. Wix nekar om den är tilldelad någon produkt. */
+/**
+ * MUTATION: radera en tom eller oanvänd PRODUCT_OPTION-lista. Wix nekar om den är tilldelad
+ * någon produkt. Anropas aldrig för en MODIFIER (se planCustomizationPrune).
+ */
 async function deleteCustomization(id: string): Promise<{ ok: boolean; error?: string }> {
   const res = await fetch(`${WIX_BASE}/stores/v3/customizations/${encodeURIComponent(id)}`, {
     method: "DELETE",
@@ -326,35 +352,62 @@ async function deleteCustomization(id: string): Promise<{ ok: boolean; error?: s
 export interface PruneResult {
   dryRun: boolean;
   emptyDeleted: number;
+  /** Oanvända listor (planens unusedToDelete) som raderades hela. */
+  unusedDeleted: number;
   choicesRemoved: number;
   failures: string[];
+  /** Skälet när körningen avbröts före en skrivning (ett synkfönster öppnade). Resten tas nästa körning. */
+  stoppad?: string;
 }
 
 /**
  * Verkställer en plan. dryRun=true (DEFAULT) muterar INGET — bara rapporterar vad som SKULLE
  * tas bort. Sätt PRUNE_DRY_RUN=false (i routen) för skarp drift. Hårdfaller aldrig — samlar fel.
  */
-export async function executePrune(plan: PrunePlan, opts: { dryRun: boolean }): Promise<PruneResult> {
+export async function executePrune(
+  plan: PrunePlan,
+  opts: {
+    dryRun: boolean;
+    /**
+     * Frågas före varje skrivning. Ett skäl (till exempel att Aosoms synkfönster har öppnat,
+     * lib/wix/synkfonster.ts) stoppar körningen innan nästa skrivning. Det som är gjort står kvar.
+     */
+    avbryt?: () => string | null;
+  },
+): Promise<PruneResult> {
   if (opts.dryRun) {
     return {
       dryRun: true,
       emptyDeleted: plan.emptyToDelete.length,
+      unusedDeleted: plan.unusedToDelete.length,
       choicesRemoved: plan.totalOrphanChoices,
       failures: [],
     };
   }
-  const failures: string[] = [];
-  let choicesRemoved = 0;
+  const r: PruneResult = { dryRun: false, emptyDeleted: 0, unusedDeleted: 0, choicesRemoved: 0, failures: [] };
+  // Frågas före varje skrivning; ett skäl stoppar resten och står i svaret.
+  const stopp = (): boolean => {
+    const skal = opts.avbryt?.() ?? null;
+    if (skal) r.stoppad = skal;
+    return skal !== null;
+  };
   for (const cp of plan.choicePrunes) {
-    const r = await removeChoices(cp.id, cp.orphanChoiceIds, cp.revision);
-    choicesRemoved += r.removed;
-    failures.push(...r.failures);
+    if (stopp()) return r;
+    const x = await removeChoices(cp.id, cp.orphanChoiceIds, cp.revision);
+    r.choicesRemoved += x.removed;
+    r.failures.push(...x.failures);
   }
-  let emptyDeleted = 0;
   for (const e of plan.emptyToDelete) {
-    const r = await deleteCustomization(e.id);
-    if (r.ok) emptyDeleted++;
-    else if (r.error) failures.push(`delete ${e.name}: ${r.error}`);
+    if (stopp()) return r;
+    const x = await deleteCustomization(e.id);
+    if (x.ok) r.emptyDeleted++;
+    else if (x.error) r.failures.push(`delete ${e.name}: ${x.error}`);
   }
-  return { dryRun: false, emptyDeleted, choicesRemoved, failures };
+  for (const u of plan.unusedToDelete) {
+    if (stopp()) return r;
+    const x = await deleteCustomization(u.id);
+    if (x.ok) r.unusedDeleted++;
+    else if (x.error) r.failures.push(`delete ${u.name}: ${x.error}`);
+  }
+  return r;
 }

@@ -204,8 +204,12 @@ Varningar du ska läsa:
   sidas färg- och storlekssyskon"** (`plan`, sedan `importera`). Den tar sidans wix-id,
   inte ett artikelnummer, och tar med rader som nattens import hoppar över för att frakten
   kostar mer än varan. Samma vara som en av sidans färger importeras aldrig.
-- **Wix delar valen över hela butiken.** `Färg` hade 293 val och `Storlek` 203 den
-  2026-09-27. Välj korta etiketter som kan återanvändas.
+- **Wix delar valen över hela butiken, och en lista tar högst 1 000 val.** `Storlek` hade 920
+  val och `Färg` (text) 372 den 2026-12-12, efter städningen (`docs/claude/49-valtaket.md`).
+  Stava exakt som ett val som redan finns (`110 × 85 cm`, inte `110x85 cm`), så används det
+  valet och inget nytt läggs till. Verktyget döper axeln till `Storlek` också när värdet är mått
+  i flera led. Är listan full nekar Wix (`400 Choices limit`) och ingenting står kvar: flagga
+  sidan till Leonard och döp inte om axeln för hand.
 
 ## Färger som inte kom via verktyget
 

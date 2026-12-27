@@ -1,0 +1,47 @@
+{
+  "slug": "dieselvarmare",
+  "namn": "Dieselvärmare",
+  "seo": {
+    "title": "Dieselvärmare till garage, husbil och båt",
+    "description": "Dieselvärmare för garage, husbil, husvagn och båt: portabla allt-i-ett med inbyggd tank, värmare med separat tank, app eller fjärrkontroll, och tillbehör."
+  },
+  "content": {
+    "intro": [
+      "En dieselvärmare ger torr och jämn värme där det saknas element: i garaget, husbilen, husvagnen, skåpbilen eller båten. Här samlar vi portabla värmare med inbyggd tank, värmare med separat tank för fast montering, och tillbehör som avgasrör, luftkanaler och kontrollpaneler.",
+      "Portabel eller fast? En allt-i-ett har tank, fläkt och panel i samma låda med handtag, så den kan du flytta mellan garaget och bilen. En värmare med separat tank byggs in och passar den som ska ha värmen på samma ställe. Titta också på spänningen: personbilar och husbilar har normalt 12 volt, medan lastbilar ofta har 24.",
+      "Värmen kommer ur bränslet, så jämför förbrukningen på full effekt i beskrivningen. Liter per timme gånger nio ger ungefär effekten i kilowatt. Ett litet utrymme med isolering behöver mycket mindre än ett kallt garage.",
+      "Avgaserna ska alltid ut i det fria. De innehåller kolmonoxid, som varken syns eller luktar. Kör aldrig värmaren inne i ett stängt garage utan att avgasröret går ut, håll den borta från bensinångor och ha en egen kolmonoxidvarnare där någon sover. Låt en kunnig person montera en fast installation.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Hur mycket diesel drar en dieselvärmare på en natt?",
+        "a": "Ta förbrukningen i beskrivningen gånger antalet timmar. Drar värmaren 0,3 liter i timmen blir det 3 liter på tio timmar. På låg effekt går det åt mindre."
+      },
+      {
+        "q": "Kan man använda en dieselvärmare i garaget?",
+        "a": "Ja, om avgasröret leds ut i det fria och det inte finns bensinångor i rummet. Ställ värmaren stadigt på ett underlag som inte brinner, håll fritt framför varmluften och lämna den inte utan tillsyn. Fråga gärna ditt försäkringsbolag vad som gäller hos dem."
+      },
+      {
+        "q": "Går en dieselvärmare på 230 volt?",
+        "a": "Värmaren går på 12 eller 24 volt. I garaget behövs därför en nätadapter eller ett bilbatteri. Läs i beskrivningen om en adapter följer med. Köper du en separat ska den klara startströmmen, eftersom glödstiftet drar mest när värmaren tänds."
+      },
+      {
+        "q": "Hur mycket ström drar den ur batteriet?",
+        "a": "Mest vid start, när glödstiftet värms. Sedan går det åt ström till fläkten och bränslepumpen. Ska värmaren gå hela natten är ett fritidsbatteri bättre än startbatteriet. Stäng alltid av på panelen och låt värmaren kyla ner sig själv innan du bryter strömmen."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "47 synliga varor 2026-12-22, 41 i lager: 39 värmare (37 i lager) och åtta tillbehör med ordet dieselvärmare i namnet (fyra i lager).",
+    "garage, husbil, husvagn, skåpbil och båt": "5e964d36 'för garage, husbil och camping'; 3d7024aa 'I bilar, husbilar, bussar, skåpbilar, lastbilar, husvagnar och båtar'; 93e761b2 'bilar, husbilar, husvagnar, lastbilar och båtar'; 26ad6510 'bil, lastbil, husbil, husvagn, båt och skåpbil'.",
+    "portabla med inbyggd tank": "d1d549ac, bd8b8752, 4e508ae9, 6bf8f824, 9588538b, ae6a3aaf, 14560b83, d7c7c7d7, 2ea82432 och 189debc7.",
+    "separat tank": "5d849a7c, 3b518912, 1ac61ce0 och 347f36e8.",
+    "tillbehör": "f169d305 (avgasböj), 69611db2 (avgasrör och luftkanaler), db12fb3e (luftkanaler), 9894ee36 (kontrollpanel).",
+    "app eller fjärrkontroll": "App: 60180927, bd8b8752, fe9f89e3. Fjärrkontroll: 93e761b2, b961dd89, 328d0a67.",
+    "gånger nio": "Diesel innehåller 9,8 kWh per liter (35,3 MJ, https://www.vibilagare.se/bilfragan/ar-energiinnehallet-olika-i-diesel), och en del går ut med avgaserna. Leverantörens egna nyare modeller stämmer med regeln: 0,35 l/h är märkt 3,19 kW och 0,37 l/h 3,16 kW.",
+    "nätadapter": "60180927 och 5e964d36 levereras med nätadapter. Andra gör det inte.",
+    "avgaserna ut i det fria": "2ea82432 'Avgasröret ska alltid ledas ut i friluftsluft'.",
+    "sökord": "dieselvärmare 9 900 sökningar i månaden (januari och februari 27 100, november 22 200), dieselvärmare garage 1 300, dieselvärmare bil 1 300, dieselvärmare 12v 480, dieselvärmare husbil 390, dieselvärmare båt 320 (Google Keyword Planner via HYPD, Sverige, 2026-12-22)."
+  }
+}

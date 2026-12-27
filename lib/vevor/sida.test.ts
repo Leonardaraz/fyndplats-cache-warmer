@@ -108,6 +108,47 @@ describe("tolkaProduktsida", () => {
   it("en slutsåld sida: lager 0 och OutOfStock, överens", () => {
     const t = tolkaProduktsida(testsida({ lager: 0, tillganglighet: "https://schema.org/OutOfStock" }));
     expect(t.ok && t.sida.saldo).toBe(0);
+    // Slutsåld är inte utgången: fältet finns bara på en utgången vara.
+    expect(t.ok && "utgatt" in t.sida).toBe(false);
+  });
+
+  describe("☠️ en utgången vara (Discontinued) är slut, inte okänd (2026-12-10)", () => {
+    const UTGATT = "https://schema.org/Discontinued";
+
+    it("lager 0 och Discontinued: slut, saldo 0 och märkt utgången", () => {
+      const t = tolkaProduktsida(testsida({ lager: 0, tillganglighet: UTGATT }));
+      expect(t.ok).toBe(true);
+      expect(t.ok && [t.sida.saldo, t.sida.utgatt]).toEqual([0, true]);
+    });
+
+    it("☠️ siffran på en utgången sida är inget lager: 192 blir 0", () => {
+      // Uppmätt: 31 av 257 utgångna sidor bar stock över noll, och ingen av de 31 hade en köpknapp.
+      for (const lager of [1, 192, 1360, "115"]) {
+        const t = tolkaProduktsida(testsida({ lager, tillganglighet: UTGATT }));
+        expect(t.ok && [t.sida.saldo, t.sida.utgatt], String(lager)).toEqual([0, true]);
+      }
+    });
+
+    it("☠️ en utgången sida som saknar lager eller pris är fortfarande okänd", () => {
+      expect(tolkaProduktsida(testsida({ lager: null, tillganglighet: UTGATT }))).toEqual({ ok: false, fel: "saknar_lager" });
+      expect(tolkaProduktsida(testsida({ pris: null, tillganglighet: UTGATT }))).toEqual({ ok: false, fel: "saknar_pris" });
+    });
+
+    it("också med http i stället för https, som schema.org tillåter", () => {
+      const t = tolkaProduktsida(testsida({ lager: 3, tillganglighet: "http://schema.org/Discontinued" }));
+      expect(t.ok && [t.sida.saldo, t.sida.utgatt]).toEqual([0, true]);
+    });
+
+    it("en sida i lager bär inget utgången-fält, och allt annat okänt är fortfarande okänt", () => {
+      const iLager = tolkaProduktsida(testsida({ lager: 5 }));
+      expect(iLager.ok && [iLager.sida.saldo, "utgatt" in iLager.sida]).toEqual([5, false]);
+      for (const tillganglighet of ["https://schema.org/PreOrder", "https://schema.org/LimitedAvailability", ""]) {
+        expect(tolkaProduktsida(testsida({ lager: 0, tillganglighet })), tillganglighet).toEqual({
+          ok: false,
+          fel: "okand_tillganglighet",
+        });
+      }
+    });
   });
 
   it("lagertal som sträng tas emot, som sidan ibland skriver dem", () => {

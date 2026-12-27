@@ -5,10 +5,13 @@ import type { ProductMappingRecord } from "@/lib/store";
 import { getV3ProductBySlug } from "@/lib/wix/v3-products";
 import { fetchOrderByNumber } from "@/lib/wix/orders";
 import { parseLookupInput, leverantorskallaFor } from "@/lib/import/source-link";
-import { aosomArtikelForTask } from "@/lib/aosom/artiklar";
+import { aosomArtikelForTask, artikelForTask } from "@/lib/aosom/artiklar";
 import { unstable_cache } from "next/cache";
 import { lankaVarianter, feedLankar } from "@/lib/aosom/variant-lank";
 import { fetchAosomFeed } from "@/lib/aosom/feed";
+import { VEVOR_ID_PREFIX } from "@/lib/store/leverantorsprefix";
+import { WixVevorLager } from "@/lib/vevor/lager";
+import { lankaVevorVarianter, type Artikelsida } from "@/lib/vevor/variant-lank";
 
 /** Leverantörskällan för EN produkt (och, vid ordernummer, en orderrad). */
 export interface KallRad {
@@ -26,7 +29,7 @@ export interface KallRad {
   orderrad?: { sku?: string; quantity: number; productName?: string };
   /** Något att kontrollera innan beställning (t.ex. färgen gick inte att avgöra). */
   varning?: string;
-  /** Mappningens egen Aosom-artikel, när raden kom från en orderrad. */
+  /** Mappningens egen artikel (Aosom eller VEVOR), när raden kom från en orderrad. */
   huvudartikel?: string;
 }
 
@@ -58,13 +61,26 @@ function kallaFor(
   const kalla = leverantorskallaFor(mapping);
   let artikelnummer = kalla.artikelnummer;
   let varning: string | undefined;
-  const huvudartikel = rad && kalla.leverantor === "aosom" ? kalla.artikelnummer : undefined;
+  // Sidans huvudartikel, bara på en orderrad hos en leverantör med en artikel
+  // per variant. Sätts i grenarna nedan: ett `?:` på leverantören fäller
+  // leverantörsgrinden (lib/store/leverantorsval-grind.test.ts, R1).
+  let huvudartikel: string | undefined;
   // En sammanslagen Aosom-sida bär en artikel per färg. Orderradens variant
   // avgör vilken; går den inte att avgöra sägs det, i stället för att gissa.
   if (rad && kalla.leverantor === "aosom") {
+    huvudartikel = kalla.artikelnummer;
     const svar = aosomArtikelForTask({ wixVariantId: rad.variantId, sku: rad.sku, variantChoices: {} }, mapping);
     if ("artikel" in svar) artikelnummer = svar.artikel;
     else varning = `Kontrollera färgen hos Aosom: ${svar.skal}. Numret nedan är sidans huvudartikel.`;
+  }
+  // Det gör en sammanslagen VEVOR-sida också, med en artikel per storlek,
+  // förpackning eller färg. Order 10383 (2026-12-07): kunden köpte 4 st
+  // H71 x B20 tum, och knappen öppnade huvudartikeln, 1 st H60 x B15 tum.
+  if (rad && kalla.leverantor === "vevor") {
+    huvudartikel = kalla.artikelnummer;
+    const svar = artikelForTask({ wixVariantId: rad.variantId, sku: rad.sku, variantChoices: {} }, mapping, VEVOR_ID_PREFIX);
+    if ("artikel" in svar) artikelnummer = svar.artikel;
+    else varning = `Kontrollera varianten hos VEVOR: ${svar.skal}. Länken nedan är sidans huvudartikel.`;
   }
   return {
     wixProductId,
@@ -92,6 +108,17 @@ const cachadeFeedLankar = unstable_cache(
   ["aosom-feed-lankar-v1"],
   { revalidate: 6 * 60 * 60, tags: ["aosom-feed-lankar"] },
 );
+
+/**
+ * Var VEVOR-artiklarnas sidor ligger, ur läsarens avläsningar (artikel →
+ * sökväg). En läsning per uppslag: bara de artiklar en orderrad behöver.
+ */
+async function lasVevorSidor(artiklar: string[]): Promise<Map<string, Artikelsida>> {
+  const avlasningar = await new WixVevorLager().avlasningar(artiklar);
+  const ut = new Map<string, Artikelsida>();
+  for (const [artikel, a] of avlasningar) ut.set(artikel, { sokvag: a.sokvag, borta: a.borta });
+  return ut;
+}
 
 const SAKNAR_MAPPNING = (id: string) =>
   `Produkten (${id.slice(0, 8)}…) saknar leverantörsmappning i FyndplatsMappings. ` +
@@ -145,20 +172,29 @@ export async function lookupSourceAction(input: string): Promise<LookupResult> {
       );
       // Aosom har en egen adress per artikel. Utan den öppnade knappen sidans
       // förvalda variant, inte den kunden köpte (order 10052, 2026-09-30).
-      const kallor = await lankaVarianter(
-        rader.filter((r): r is KallRad => !("fel" in r)),
-        cachadeFeedLankar,
-      );
-      let i = 0;
-      const lankade = rader.map((r) => ("fel" in r ? r : kallor[i++]));
+      // VEVOR också, ur läsarens avläsningar (order 10383, 2026-12-07). Raderna
+      // delas först: Aosoms funktion laddar ner Aosoms flöde så fort en rad
+      // bär en annan artikel än huvudartikeln, även en VEVOR-rad.
+      const kallrader = rader.filter((r): r is KallRad => !("fel" in r));
+      const vevorRader = kallrader.filter((r) => r.leverantor === "VEVOR");
+      const ovrigaRader = kallrader.filter((r) => r.leverantor !== "VEVOR");
+      const [ovrigaLankade, vevorLankade] = await Promise.all([
+        lankaVarianter(ovrigaRader, cachadeFeedLankar),
+        lankaVevorVarianter(vevorRader, lasVevorSidor),
+      ]);
+      const ersatt = new Map<KallRad, KallRad>();
+      ovrigaRader.forEach((r, i) => ersatt.set(r, ovrigaLankade[i]));
+      vevorRader.forEach((r, i) => ersatt.set(r, vevorLankade[i]));
+      const lankade = rader.map((r) => ("fel" in r ? r : (ersatt.get(r) ?? r)));
       return { ok: true, matchedBy: "order", order: order.number, rader: lankade };
     } else if (target.kind === "sku") {
       // ⚠️ EN SKU KAN SITTA PÅ FLERA PRODUKTER. Importen härleder variant-SKU:n
       // ur den tyska titelns första ord, så syskon får samma sträng — batch 66
       // hade sex produkter på två SKU:er. Också här: vägra och lista.
-      const traffar = (await getStore().listMappings()).filter((m) =>
-        (m.variants ?? []).some((v) => (v.sku ?? "").toLowerCase() === target.sku.toLowerCase()),
-      );
+      //
+      // Wix söker i varianterna. Förut lästes hela tabellen för en SKU
+      // (20 532 rader, 19 sekunder, mätt 2026-12-16).
+      const traffar = await getStore().mappningarMedSku(target.sku);
       if (traffar.length === 0) {
         return {
           ok: false,

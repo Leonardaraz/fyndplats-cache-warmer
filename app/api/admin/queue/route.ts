@@ -29,11 +29,9 @@ export async function GET(req: NextRequest) {
   const authErr = checkToken(req);
   if (authErr) return authErr;
 
-  const store = getStore();
-  const all = await store.listMappings();
-  const pending = all
-    .filter((m) => (m.draftStatus ?? "published") === "pending_review")
-    .sort((a, b) => (b.createdAt ?? "").localeCompare(a.createdAt ?? ""));
+  // Bara utkasten, nyast först, filtrerade och sorterade i Wix. Förut lästes
+  // alla ~20 500 mappningar för att plocka fram dem (lib/store/granskningsko.ts).
+  const pending = await getStore().listPendingReview({});
 
   return NextResponse.json({ count: pending.length, items: pending });
 }

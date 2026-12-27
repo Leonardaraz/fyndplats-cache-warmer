@@ -41,15 +41,23 @@ describe("customizationIdentityKey", () => {
 });
 
 describe("customizationHeadroom / isCustomizationNearLimit", () => {
-  it("headroom = 100 - antal, aldrig negativt", () => {
-    expect(customizationHeadroom(24)).toBe(76);
-    expect(customizationHeadroom(97)).toBe(3);
-    expect(customizationHeadroom(100)).toBe(0);
-    expect(customizationHeadroom(120)).toBe(0);
+  // Wix tak är 1 000 val per delad lista sedan hösten 2026 (var 100 i juni).
+  // Uppmätt 2026-12-11: "Storlek" nekades på 999 med "more then 1000 choices".
+  it("headroom = 1 000 - antal, aldrig negativt", () => {
+    expect(customizationHeadroom(24)).toBe(976);
+    expect(customizationHeadroom(913)).toBe(87);
+    expect(customizationHeadroom(999)).toBe(1);
+    expect(customizationHeadroom(1000)).toBe(0);
+    expect(customizationHeadroom(1200)).toBe(0);
   });
-  it("nära taket vid default 85", () => {
-    expect(isCustomizationNearLimit(84)).toBe(false);
-    expect(isCustomizationNearLimit(85)).toBe(true);
-    expect(isCustomizationNearLimit(97)).toBe(true);
+  it("nära taket vid default 900 – 100 är inte längre nära", () => {
+    expect(isCustomizationNearLimit(100)).toBe(false);
+    expect(isCustomizationNearLimit(899)).toBe(false);
+    expect(isCustomizationNearLimit(900)).toBe(true);
+    expect(isCustomizationNearLimit(999)).toBe(true);
+  });
+  it("en egen larmnivå går fortfarande att ange", () => {
+    expect(isCustomizationNearLimit(85, 85)).toBe(true);
+    expect(isCustomizationNearLimit(84, 85)).toBe(false);
   });
 });

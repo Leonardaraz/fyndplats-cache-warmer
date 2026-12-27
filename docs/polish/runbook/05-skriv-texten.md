@@ -8,8 +8,8 @@ Skriv allt i rundans filer. Ingen text skrivs direkt i ett anrop.
 |---|---|---|
 | **Namn** (H1) | `namn.tsv` (`kort ⇥ namn`) | Börjar med fokussökordet. Högst 80 tecken, eftersom Wix avvisar fler. Produkttypen är vad varan faktiskt är. Måste namnet kortas stryks färgen före det som hindrar en missuppfattning om vad som ingår (`utan stomme`). |
 | **Slug** | `slugs.txt` (`kort slug`) | ASCII, gemener och bindestreck, med fokussökordet. |
-| **SEO-titel** | `seo.tsv` (`kort ⇥ titel ⇥ meta`) | Börjar med fokussökordet. Högst 60 tecken inklusive ` \| Fyndplats`. Skiljer den sig inte från namnet struntar butiken i både titeln och metan och visar `{namn} \| Fyndplats` och första stycket. |
-| **Meta** | `seo.tsv` | Sikta på högst 155 tecken (`gate-seo.py` fäller över 160), med nyttan och sökordet och inga påståenden som inte är verifierade. |
+| **SEO-titel** | `seo.tsv` (`kort ⇥ titel ⇥ meta`) | Börjar med fokussökordet. Högst 60 tecken inklusive ` \| Fyndplats`. Skiljer den sig inte från namnet struntar butiken i både titeln och metan och visar `{namn} \| Fyndplats` och första stycket. ☠️ Titeln får inte stå på en annan publicerad sida: textsteget frågar butiken och vägrar hela planen, och ett kommatecken eller tankstreck gör inte en ny titel. Lägg det som skiljer varan från syskonen i titeln: mått, material, färg eller en funktion. |
+| **Meta** | `seo.tsv` | Sikta på högst 155 tecken (`gate-seo.py` fäller över 160), med nyttan och sökordet och inga påståenden som inte är verifierade. Samma regel som titeln: två publicerade sidor får inte dela metabeskrivning. |
 
 Fokussökordet står i namnet, sluggen och titeln. Det som skiljer produkten från ett syskon
 som får en egen sida ska synas i alla tre. Ett färg- eller storlekssyskon som ska bli ett val
@@ -88,6 +88,38 @@ storlekslänkarna på en sammanslagen sida (mätt: länkarna oförändrade efter
   rundans filer.
 - **Inga länkar i produkttexten.** Karusellen *Liknande produkter* länkar mellan
   produktsidorna och menyn till kategorierna. `gate.py` fäller en länk.
+
+#### Så visar produktsidan texten (2026-12-07)
+
+Produktsidan visar inte beskrivningen uppifrån och ned. Den plockar ut fyra delar, och det
+mesta som kunden läser utan att trycka kommer ur dem:
+
+| Del på sidan | Var den står | Kommer ur |
+|---|---|---|
+| **Det viktigaste**, en ruta med fyra bockar | vid priset, ovanför köpknappen | de fyra första `<li>` under `<h2>Egenskaper</h2>`, ordagrant |
+| **Måtten**, en tabell och ibland en ritning på huvudbilden | före *Om produkten* | raderna `Mått`, `Vikt` och `Material` i *Tekniska specifikationer* |
+| **Om produkten** | under måtten | ingressen, alltså det första `<p>`. Resten ligger bakom *Läs mer* |
+| Fällbara rader med plus | under *Om produkten* | flikrubrikerna, med samma regler som ovan |
+
+- **Ingressen är det enda stycket som kunden ser utan att trycka.** Skriv den som ett
+  enda `<p>` som säger vad varan är och varför den är bra, med fokussökordet, och skriv
+  ingenting före den. Allt efter den första `</p>` ligger bakom *Läs mer*, alltså
+  säljavsnitten och *Egenskaper*. Den texten står kvar i sidans HTML, så Google läser den
+  som förut. Delas ingressen i två stycken syns bara det första.
+- **De fyra första punkterna under *Egenskaper* är de som säljer.** Lägg de fyra starkaste
+  först: skälen att köpa, som vad som ingår, kapaciteten, den viktigaste funktionen eller
+  måttet som avgör. Varje punkt ska gå att förstå utan texten runt omkring. Håll den under
+  ungefär 45 tecken, så ryms den på en rad på telefonen. Mätt 2026-12-07: 34 tecken på den
+  minsta telefonen, 45 på en iPhone 13 och 51 på den största. Längre punkter bryts på flera
+  rader och trycker ned köpknappen. Listan ska stå direkt under rubriken: en annan rubrik
+  eller ett fetstilt stycke emellan gör att rutan uteblir, och utan lista finns ingen ruta.
+- **Måtten läses ur *Tekniska specifikationer*.** `Mått: 90 × 60 × 75 cm` blir Längd 90,
+  Bredd 60 och Höjd 75 i tabellen. När talen är bredd och djup (skåp, hyllor, soffor)
+  skriver du axlarna efter talen, `Mått: 80 × 40 × 180 cm (B × D × H)`, så står det Bredd
+  och Djup. Filtren läser båda formerna likadant. Ritningen kräver alla tre talen. `Vikt`
+  är varans egen vikt; `Fraktvikt` och `Paketmått` visas aldrig. `Material` visas med stor
+  första bokstav när raden har högst 120 tecken. En sida där valen gäller storlek eller mått
+  får ingen måttsektion, eftersom beskrivningens mått då bara gäller ett av valen.
 
 #### Filtren på kategorisidorna läser texten (2026-09-27)
 
@@ -177,6 +209,34 @@ inte veta, o andra saker som man måste veta kan stå med på ett snyggt sätt."
   ("leverantören anger", "tillverkaren rekommenderar", "enligt uppgift") och visa aldrig
   att vi inte vet ("framgår inte", "vi har inga uppgifter om", "vi kan inte lova").
   `gate.py` fångar de vanligaste formerna, inte alla.
+- ☠️ **Inga negativa meningar om vad sidan saknar** *(Leonard 2026-12-13: "du skriver inte det
+  finns ingen uppgift om", "vi skriver inte negativa saker")*. Skriv aldrig "Det finns ingen
+  uppgift om …", "Källan innehåller ingen …", "Sidan lovar ingen …", "Sidan bekräftar inte
+  …", "Specifikationen anger inte …", "uppgift saknas" eller "kan inte garanteras", varken i
+  brödtexten, i Vanliga frågor, i spec-tabellen eller i **Produktsäkerhet**. Saknar källan
+  ett intyg, ett prov, en vikt eller ett mått skriver du ingenting om saken och låter raden
+  eller meningen utgå. En Produktsäkerhet-rad ska säga något som gäller varan, till
+  exempel *Rostfritt stål för livsmedel.*; finns inget sådant skrivs
+  ingen rad. Skriv inte heller en fråga i Vanliga frågor som bara har ett "nej" eller
+  "det framgår inte" till svar. Faktaegenskaper hos varan är inget förbud ("Batterier ingår
+  inte", "Ingen montering krävs"). Grinden NEGATIV fäller formerna ovan.
+- ☠️ **Texten handlar om varan, aldrig om underlaget** *(Leonard 2026-12-23: "Fixa alla dom där
+  texterna som inte var bra")*. 1 760 publicerade sidor lät som anteckningar: "Specifikationen
+  anger 88 cm, medan en punkt säger 90", "Hjulen anges vara tysta", "Vad visas på bilderna?".
+  De är omskrivna. Skriv uppgiften rakt: *Hyllan är 90 cm hög.* Nämn aldrig specifikationen,
+  punkterna, beskrivningen, titeln, säljbilden eller sidan som avsändare, och skriv inte att
+  något "anges", "uppges" eller "beskrivs som".
+  - Säger underlagen olika väljer du talet enligt steg 4 och **nämner inte valet**. Går de inte
+    att förena utgår uppgiften. Lista den i `FLAGGADE.md` eller `FLAGGADE-VEVOR.md`.
+  - Säg vad varan gör, inte vad den "är avsedd att" eller "ska" göra: *Filten håller värmen*, inte
+    *Filten ska hålla värmen*. En riktig anvisning är undantaget: *Hålet ska vara 650 × 380 mm.*
+  - Berätta inte vad bilderna visar: kunden ser dem. Syns något på bilden som inte ingår skriver
+    du det som ett villkor: *Säcken på bilderna köper du separat.*
+    Frågan "Vad visas på bilderna?" är borttagen på alla 3 400 sidor som hade den
+    (`tools/polish-assets/bildfraga/`, Leonards ja 2026-12-24). Skriv den inte igen.
+  - Grinden KÄLLPRAT (`gatelib.KALLPRAT`, kör i `gate.py`, `gate-seo.py`, `gate-alt.py`,
+    `gate-kort.py`, `gate-fragment.py` och `gate-kategori.py`) fäller formerna. Skriv om
+    meningen, kvittera den inte.
 - Be aldrig kunden mäta, väga eller kontrollera om varan duger, och lägg inte till ett
   tvivel om ett mått som redan står i tabellen.
 - En gräns som är en del av köpet, som maxlast, förankring i väggen, batterier som inte
@@ -362,6 +422,18 @@ raden. "Uppresningsfåtölj" kräver Uppresningsfåtöljer; "fåtöljskydd" och 
 ingenting (`lib/polish/typkategori.ts`). Ska produkten medvetet inte ligga där skriver du
 `kort ⇥ kategori ⇥ skäl` i `kategori-undantag.tsv`, och `bygg-skrivplan.py` lägger det i
 planens `katUndantag`. Skälet står kvar i rundans katalog.
+
+⚠️ **Sammansatta ord ser spärren inte, så de lägger du dit själv (2026-12-22).** Miniväxthus,
+väggväxthus, tomatväxthus, plastväxthus, foliehus och drivhus ska ligga i Växthus. Är det en
+tunnel eller ett foliehus med stålbågar och ingång i gaveln, eller en låg odlingstunnel, ska
+den också ligga i Tunnelväxthus. Låga odlingstunnlar ligger bara i Tunnelväxthus. Dukar,
+växthusplast, värmare och drivbänkar ligger bara i Växthus & Odling. Båda kategorierna finns
+i Wix sedan 2026-12-23 (runda S18).
+
+⚠️ **En byggvärmare på diesel hör inte till Dieselvärmare (2026-12-22).** Den sidan handlar om
+värmare till garage, husbil och båt, med avgasrör och 12 eller 24 volt. En varmluftsvärmare för
+verkstad och bygge, ofta 10 kW och uppåt, ligger i Värme, ventilation & AC. Heter den
+"Dieselvärmare …" kräver spärren kategorin: undanta den med `katUndantag` och skriv skälet.
 
 Sökordskategorin är den sida som rankar på huvudordet. **Dess text beskriver varutypen och
 aldrig sortimentet** *(Leonard 2026-11-04: "Fixa kategoribeskrivningarna och skriv så det

@@ -26,7 +26,8 @@ slutsteg, mulberry32), en dragning per bokstav, och `deriveInitials` rättar ock
 initialer ur riktiga namn ("Wolfgang Weber" blir inte "W.W.").
 
 ☠️ **Dagen före bytte verktyget bara Y, X, Z och W, och sa aldrig till butiken.**
-Butiken cachar varje produkts recensioner i sex timmar (tagg `recensioner-<id>`), och
+Butiken cachar varje produkts recensioner i sex timmar (ett dygn sedan 2026-12-13;
+tagg `recensioner-<id>`), och
 dess egen bevakning frågar `/api/review-andringar`, som svarar **501** så länge
 recensionerna ligger i Wix Data (`DRIFTEN_I_WIX`). Det är orsaken till raden i
 avsnittet *Rätta en enskild recension* om att butikens cron loggade `recensioner –`.

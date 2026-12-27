@@ -372,15 +372,16 @@ raderas för gott:
   (`uppdateraProduktsidor(..., { vad: "recensioner" })` mot butikens
   `/api/admin/uppdatera-produkter`).
 
-☠️ **Utan det sista steget ligger en ändrad recension kvar på sidan i sex timmar.**
+☠️ **Utan det sista steget ligger en ändrad recension kvar på sidan i upp till ett dygn**
+(sex timmar före 2026-12-13).
 Mätt 2026-10-29: en dold recension syntes fortfarande 80 minuter efter att den döljts.
 Butikens cron `/api/cron/uppdatera-andrade` frågar motorns `/api/review-andringar` var
 femte minut, men loggade `recensioner –` på varje rad (det som `andradeRecensioner` ger
 när svaret saknas, inte när det är tomt). Orsaken är utredd 2026-10-30: motorns
 `/api/review-andringar` svarar 501 så länge recensionerna ligger i Wix Data
 (`DRIFTEN_I_WIX`), se *Initialerna: aldrig Q, W, X, Y, Z och aldrig bokstavsordning*.
-Därför sker inget förrän säkerhetsnätet (`revalidate = 21600`)
-går ut. Wix-vägen hjälper inte: den tömmer produktens post och sida, men inte
+Därför sker inget förrän säkerhetsnätet (`revalidate = 86400` sedan 2026-12-13,
+21600 dessförinnan) går ut. Wix-vägen hjälper inte: den tömmer produktens post och sida, men inte
 recensionshämtningen, som har egen tagg (`recensioner-<id>`). Det som tömmer just den
 är `vad: "recensioner"`. Vercels `invalidate_by_tags` hittar inte butikens cache
 ("CDN Cache Namespace not found") och `revalidateTag("reviews")` gör ~3 700 sidor
@@ -390,5 +391,5 @@ inaktuella på en gång, så båda är fel verktyg för en enskild produkt.
 
 ⚠️ Verifiera en rättelse mot `/api/reviews/<produkt-id>` (visar ändringen inom en minut,
 CDN-cache med stale-while-revalidate), inte mot produktsidan förrän butiken sagts till
-eller sex timmar gått. `/api/review-aggregates` ligger också i en CDN-cache (en timme eller
+eller ett dygn gått. `/api/review-aggregates` ligger också i en CDN-cache (en timme eller
 mer) och visar gamla antalet längre.

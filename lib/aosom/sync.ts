@@ -54,7 +54,10 @@ import {
   type SynkadLeverantor,
 } from "../sync/leverantorsrad";
 import { MIN_WIX_PRODUKTER, type WixProduktPris } from "../wix/v3-products";
+import { mapWithConcurrency } from "../concurrency";
 import type { RestockUtskick } from "../restock/notify";
+import { andringSyns } from "../sync/synlig-andring";
+import type { Sidutfall } from "../headless/lagersidor";
 
 const DEFAULT_LIMIT = 400;
 const DEFAULT_TIME_BUDGET_MS = 240_000;
@@ -141,18 +144,70 @@ export interface AosomLagerUtfall {
 }
 
 /**
- * Tak på hur mycket ett pris får ändras i EN körning, i procent.
+ * TAKET PÅ EN PRISÄNDRING ÄR BORTA (Leonard 2026-11-25).
  *
  * Prissynken är avsiktligt tvåvägs och automatisk (Leonards beslut 2026-08-28):
- * stiger inköpet ska priset upp, sjunker det ska priset ner. Men en feed-rad med
- * en trasig siffra — en frakt som råkar bli 0, ett grossistpris med fel decimal —
- * får inte slå igenom till kund. Över taket skrivs ingenting och raden hamnar i
- * `varningar` för en människa att titta på.
+ * stiger inköpet ska priset upp, sjunker det ska priset ner. Från 2026-08-28
+ * till 2026-11-25 fanns ett tak på 40 % per körning (`MAX_PRISANDRING_PCT`):
+ * över det skrevs ingenting, och raden stod i `varningar` tills en människa
+ * godkänt hoppet. Taket höll kvar priser i dagar utan att någon såg det (14
+ * VEVOR-varor 42–95 % under regelpriset, fem Aosom-varor 40–54 % från det),
+ * och Leonard tog bort det: först för VEVOR ("ta bort 40% taket som håller
+ * kvar priserna och jag behöver godkänna"), sedan för Aosom ("ta bort aosoms
+ * tak också").
+ *
+ * Taket står nu i leverantörens profil (`maxPrisandringPct`, null för båda).
+ * Grenen och godkännandet (`godkannPrisandring`) står kvar och prövas direkt
+ * mot `planeraPris`.
+ *
+ * ☠️ VAD SOM ÄR KVAR MOT EN TRASIG SIFFRA. Aosom: gränsen för en trasig feed
+ * (`MIN_FEED_RADER`), golvet `MIN_RIMLIGT_PRIS_SEK`, och att en rad som inte
+ * skickas till Sverige aldrig prissätts (`planeraProdukt`). VEVOR: två
+ * avläsningar i rad med samma regelpris, och läsarens egna kontroller. En
+ * enstaka feed-rad med fel decimal eller en frakt som blivit 0 skrivs alltså
+ * vid nästa priskörning. Därför `STORT_PRISHOPP_PCT` nedan.
  */
-export const MAX_PRISANDRING_PCT = 40;
+
+/**
+ * Ett prishopp större än så, i procent, som skrivs för en leverantör UTAN tak
+ * står i körningens `storaHopp`: ingen har godkänt det, så det ska gå att se
+ * i efterhand vilka priser som flyttade sig mest.
+ */
+export const STORT_PRISHOPP_PCT = 40;
 
 /** Priser under detta är alltid fel. Skyddar mot en tom eller nollad feed-rad. */
 const MIN_RIMLIGT_PRIS_SEK = 20;
+
+/**
+ * Så många produkter prisskrivs samtidigt. Priset är per produkt hos Wix (ett
+ * GET och en PATCH var), så tempot avgör hur många priser en körning hinner.
+ *
+ * ☠️ EN I TAGET, MÄTT 2026-11-11. Med tre samtidiga svarade Wix edge-spärr 429
+ * efter några hundra skrivningar (nio fel på 581 priser), och körningen
+ * stoppade på `strypt`. Med en i taget gick 3 968 priser i tre jobb utan ett
+ * enda 429, i 39 priser per minut. Spärren utlöses av tempo
+ * (`aosomSkrivPausMs`) och går inte att vänta ut inom en körning. Två
+ * samtidiga är inte provat.
+ *
+ * Det räcker: en körning om 660 sekunder hinner drygt 400 priser, och schemat
+ * har fyra om dagen. `?samtidiga=` på rutten finns kvar för den som vill mäta
+ * en högre takt för hand. Svarar Wix ändå 429 avbryts körningen när felen blir
+ * många (`STRYPNING_STOPP`).
+ */
+export const PRIS_SAMTIDIGA = 1;
+
+/**
+ * Så många prisskrivningar i EN tugga får falla på 429 innan körningen avbryts
+ * (`stoppedBy: "strypt"`). Att fortsätta mot en spärr som redan slagit till
+ * ger bara fler fel, och varje fel är ett pris som får vänta till nästa körning.
+ */
+export const STRYPNING_STOPP = 5;
+
+/** Är felet Wix sätt att säga "för många anrop"? Felen bär statusen i texten. */
+export function arStrypning(fel: unknown): boolean {
+  const text = fel instanceof Error ? fel.message : String(fel);
+  return /\(429\)|\b429:/.test(text);
+}
 
 export interface AosomSyncOptions {
   /** Torrkörning. DEFAULT TRUE — samma husregel som svepet och bildfixen. */
@@ -178,9 +233,11 @@ export interface AosomSyncOptions {
   /** Hoppa över prisdelen och synka bara lager. */
   skipPrices?: boolean;
   /**
-   * Wix-produkter vars prisändring får gå förbi MAX_PRISANDRING_PCT i den här
-   * körningen. En människa har tittat på hoppet och godkänt det (Leonards beslut
-   * 2026-09-30: gunghästens rosa, 1 199 → 699 kr).
+   * Wix-produkter vars prisändring får gå förbi profilens tak
+   * (`maxPrisandringPct`) i den här körningen. En människa har tittat på hoppet
+   * och godkänt det (Leonards beslut 2026-09-30: gunghästens rosa, 1 199 → 699
+   * kr). Ingen leverantör har ett tak sedan 2026-11-25, så valet gör ingenting
+   * förrän en profil får ett igen.
    *
    * ☠️ BARA TAKET SLÄPPS. Regelpriset, golvet, prislåset, facit i butiken och
    * skrivordningen är desamma. Godkännandet gäller exakt de angivna id:na och
@@ -188,6 +245,34 @@ export interface AosomSyncOptions {
    * taket igen.
    */
   godkannPrisandring?: ReadonlySet<string>;
+  /**
+   * Gå ETT HELT VARV: börja efter `after`, gå till slutet, fortsätt från början
+   * och sluta vid `after`. Utan `after` är det samma sak som förut.
+   *
+   * Priskörningen går så (2026-11-11). En körning som fortsätter efter en
+   * sparad markör ska ändå granska hela katalogen den dagen, inte bara
+   * svansen: annars väntar huvudet ett dygn till. Markören flyttas som förut,
+   * så en körning som inte hinner varvet fortsätter där den stannade.
+   */
+  varv?: boolean;
+  /**
+   * Hur många PRODUKTER som får prisskrivas samtidigt. Default
+   * `PRIS_SAMTIDIGA`. En produkts egna varianter skrivs alltid i följd: två
+   * skrivningar på samma produkt samtidigt krockar på revisionen.
+   */
+  prisSamtidiga?: number;
+  /**
+   * Efter så här många millisekunder från körningens start påbörjas ingen ny
+   * prisskrivning. Default: ingen gräns.
+   *
+   * ☠️ `timeBudgetMs` kollas bara FÖRE varje tugga, och en tugga med femtio
+   * prisskrivningar tar över två minuter en i taget. 2026-11-11 dog en skarp
+   * körning på Vercels tidsgräns mitt i en tugga: priserna stod i butiken, men
+   * tuggan stämplades aldrig, markören sparades inte och ingen loggrad skrevs.
+   * Priserna som inte hinns med räknas i `prisUppskjutna` och skrivs av nästa
+   * körning. Det som redan skrivits stämplas som vanligt.
+   */
+  prisSlutMs?: number;
 }
 
 export interface AosomSyncSummary {
@@ -199,6 +284,12 @@ export interface AosomSyncSummary {
   lagerUppdaterade: number;
   /** Produkter vars pris skrevs om. */
   prisUppdaterade: number;
+  /**
+   * Produkter vars nya pris INTE skrevs för att körningens tid var slut
+   * (`prisSlutMs`). De är granskade och ligger före markören, och skrivs av
+   * nästa körning. Ska vara 0 en vanlig natt.
+   */
+  prisUppskjutna: number;
   /** Nollade för att raden saknades i feeden (tillfälligt bortplockad hos Aosom). */
   urFeeden: number;
   /** Nollade för att saldot låg på eller under bufferten. */
@@ -389,10 +480,29 @@ export interface AosomSyncSummary {
   restockUtskick: ({ wixProductId: string } & RestockUtskick)[];
   /** Varför bevakarna inte gick att läsa, eller null. Då mejlades ingen i körningen. */
   restockFel: string | null;
+  /**
+   * Produkter där kunden ser ett annat antal efter skrivningen
+   * (lib/sync/synlig-andring.ts), dolda utkast medräknade. I torrläge:
+   * produkter där det SKULLE hända.
+   */
+  synligaAndringar: number;
+  /** Produktsidor butiken tog emot för ombyggnad efter lagerskrivningarna. */
+  sidorFornyade: number;
+  /**
+   * Varför någon sida inte förnyades, eller null.
+   *
+   * ☠️ Nästa körning ser ingen skillnad och säger inte till igen: sidan visar
+   * då det gamla antalet tills butikens dygnscache går ut.
+   */
+  sidorFel: string | null;
   misslyckade: number;
   kvar: number;
   cursor: string | null;
-  stoppedBy: "klart" | "limit" | "tidsbudget";
+  /**
+   * `strypt`: Wix svarade 429 på så många prisskrivningar i en tugga att
+   * körningen avbröts (`STRYPNING_STOPP`). Markören står där den stannade.
+   */
+  stoppedBy: "klart" | "limit" | "tidsbudget" | "strypt";
   /**
    * `wixProductId` är produktens PUBLIKA id och det som workflowen skriver ut.
    * `sku` är Aosoms artikelnummer och får aldrig nå en publik logg — se
@@ -407,6 +517,11 @@ export interface AosomSyncSummary {
    * skrivs ut i en publik Actions-logg.
    */
   godkandaHopp: { wixProductId: string; fran: number; till: number; andringPct: number }[];
+  /**
+   * Prishopp över `STORT_PRISHOPP_PCT` som planen skriver utan godkännande,
+   * för att leverantören inte har något tak (VEVOR). Bara wix-id och belopp.
+   */
+  storaHopp: { wixProductId: string; fran: number; till: number; andringPct: number }[];
 }
 
 /**
@@ -481,6 +596,21 @@ export interface AosomSyncDeps {
    * ☠️ FACIT ÄR WIX, INTE MAPPNINGEN. Se `jamforelsePris` nedan.
    */
   listWixPriser: () => Promise<Map<string, WixProduktPris>>;
+  /**
+   * Butikens priser för JUST de här produkterna, `wixProductId` → pris. Finns
+   * den läser synken priserna per tugga och anropar aldrig `listWixPriser`.
+   *
+   * ☠️ VARFÖR (2026-11-11). `listWixPriser` läser HELA butikens prislista före
+   * loopen, 100 produkter per anrop, också VEVOR-utkasten som Aosom-synken
+   * aldrig rör. En körning på EN produkt tog 115 sekunder 2026-10-30, och av
+   * priskörningens 240 sekunder blev så lite kvar att den hann 50–100
+   * produkter. När Aosom flyttade nästan alla priser 3–9 november tog ett varv
+   * över fyra dygn, och 5 020 priser låg fel 2026-11-11.
+   *
+   * En produkt som inte kommer med i svaret är "saknas" (`jamforelsePris`) och
+   * får inget pris skrivet, precis som förut.
+   */
+  lasWixPriserFor?: (wixProductIds: string[]) => Promise<Map<string, WixProduktPris>>;
   /** Alla Aosom-mappningar. */
   listAosom: () => Promise<ProductMappingRecord[]>;
   /**
@@ -596,6 +726,12 @@ export interface AosomSyncDeps {
     wixProductId: string,
     opts: { visaPris: boolean; varianter: string[] },
   ) => Promise<RestockUtskick>;
+  /**
+   * Säger till butiken vilka produktsidor som visar fel antal
+   * (lib/headless/lagersidor.ts). Anropas en gång per körning, efter alla
+   * tuggor. Saknas depen (testerna) är antalet på sidan upp till ett dygn gammalt.
+   */
+  fornyaSidor?: (wixProductIds: string[]) => Promise<Sidutfall>;
   fx: AosomFx;
   rules: PricingRules;
   now?: () => number;
@@ -721,6 +857,8 @@ export interface Produktplan {
   fleraVarningar?: NonNullable<Produktplan["varning"]>[];
   /** Hopp över taket som skrivs för att produkten är godkänd, per variant. */
   godkandaHopp?: GodkantHopp[];
+  /** Hopp över `STORT_PRISHOPP_PCT` som skrivs för att leverantören saknar tak, per variant. */
+  storaHopp?: GodkantHopp[];
   /**
    * Butikens saldo skiljer sig från stämpeln, för produkten eller för minst en
    * variant på en sammanslagen sida. Sätts av `motButikensSaldo` efter
@@ -825,7 +963,10 @@ export function vantarPaFlodet(
   return Number.isFinite(t) && nuMs - t < fonsterMs;
 }
 
-/** Ett prishopp över taket som en människa godkänt för den här körningen. */
+/**
+ * Ett prishopp som skrivs: över taket och godkänt av en människa för den här
+ * körningen (`godkandaHopp`), eller stort hos en leverantör utan tak (`storaHopp`).
+ */
 export interface GodkantHopp {
   fran: number;
   till: number;
@@ -847,13 +988,15 @@ export interface VariantPlan {
 }
 
 /** Prisdelen av en plan, för EN artikel mot ETT facit. */
-interface Prisutfall {
+export interface Prisutfall {
   nyttPris: number | null;
   nyLandad: number | null;
   konkurrent: KonkurrentUtfall;
   utanWixPris: boolean;
   varning: Produktplan["varning"];
   godkantHopp: GodkantHopp | null;
+  /** Ett hopp över `STORT_PRISHOPP_PCT` som skrivs för att leverantören saknar tak. */
+  stortHopp: GodkantHopp | null;
   /** Ett nytt pris väntar på en andra avläsning med samma regelpris. */
   prisVantar: boolean;
 }
@@ -895,8 +1038,12 @@ function regelprisFor(
  * sammanslagen sida prissätts med EXAKT samma regel som en vanlig rad. En
  * kopia hade glidit isär — huset har betalat för det tre gånger
  * (SHIP_AXIS_RE, EU_TULL_CODES, mapWithConcurrency).
+ *
+ * Exporteras för proven: taket (`profil.maxPrisandringPct`) och godkännandet
+ * (`tillatHopp`) prövas här med en profil som har ett tak, eftersom ingen
+ * leverantör har ett sedan 2026-11-25.
  */
-function planeraPris(
+export function planeraPris(
   nyLandad: number,
   forraLandad: number | null,
   profil: Leverantorsprofil,
@@ -928,6 +1075,7 @@ function planeraPris(
     utanWixPris: false,
     varning: null,
     godkantHopp: null,
+    stortHopp: null,
     prisVantar: false,
   };
   if (regel.typ === "fryst") return ut;
@@ -962,7 +1110,8 @@ function planeraPris(
   }
   if (gammalt > 0) {
     const andringPct = ((pris - gammalt) / gammalt) * 100;
-    if (Math.abs(andringPct) > MAX_PRISANDRING_PCT) {
+    const tak = profil.maxPrisandringPct;
+    if (tak !== null && Math.abs(andringPct) > tak) {
       // Tvåvägssynken är medvetet automatisk, men ett hopp av den här
       // storleken är oftare en trasig feed-rad än en verklig prisändring.
       if (!tillatHopp) {
@@ -972,6 +1121,10 @@ function planeraPris(
       // Godkänt av en människa för den här körningen: skrivs som vilket pris
       // som helst, men räknas för sig så att det syns i loggen.
       ut.godkantHopp = { fran: gammalt, till: pris, andringPct: Math.round(andringPct) };
+    } else if (tak === null && Math.abs(andringPct) > STORT_PRISHOPP_PCT) {
+      // Leverantören har inget tak (VEVOR, Leonard 2026-11-25): hoppet skrivs
+      // som vilket pris som helst. Ingen har godkänt det, så det står i raden.
+      ut.stortHopp = { fran: gammalt, till: pris, andringPct: Math.round(andringPct) };
     }
     if (pris !== gammalt) {
       ut.nyttPris = pris;
@@ -1071,10 +1224,10 @@ export function planeraProdukt(
   //
   // ☠️ OCH EJ SKEPPBAR RAD PRISSÄTTS INTE. `landedCostEur` adderar
   // sentinelfrakten rakt av, så regelpriset blir 17 619 kr på en vara som
-  // kostar 58 € — ett tal som bara MAX_PRISANDRING_PCT hindrar från att nå
-  // kund. Det taket är en spärr mot trasiga feed-rader, inte en prissättare,
-  // och en varning som fyrar varje natt på ett känt tillstånd är samma
-  // falsklarm som `regelGäller` byggdes för att ta bort.
+  // kostar 58 €. Sedan taket på prisändringen togs bort (2026-11-25) är det
+  // här den ENDA spärren mellan det talet och kunden: utan den skrivs priset
+  // vid nästa priskörning. Före det stoppade taket hoppet, och raden fyrade en
+  // varning varje natt på ett känt tillstånd.
   if (besked.landad === null || opts.skipPrices || !variant) return plan;
 
   // ☠️ LÅST PRIS RÖRS INTE. Leonards beslut per rad — se `prisLast` i
@@ -1112,6 +1265,7 @@ export function planeraProdukt(
   plan.nyLandad = pr.nyLandad;
   if (pr.prisVantar) plan.prisVantar = true;
   if (pr.godkantHopp) plan.godkandaHopp = [pr.godkantHopp];
+  if (pr.stortHopp) plan.storaHopp = [pr.stortHopp];
   return plan;
 }
 
@@ -1152,6 +1306,7 @@ export function planeraFlerartikel(
   if (!profil) return planeraOkand(m, bild.artikel);
   const varianter: VariantPlan[] = [];
   const godkanda: GodkantHopp[] = [];
+  const stora: GodkantHopp[] = [];
   const tillatHopp = opts.godkannPrisandring?.has(m.wixProductId) ?? false;
   const varningar: NonNullable<Produktplan["varning"]>[] = [];
   const plan: Produktplan = {
@@ -1228,6 +1383,7 @@ export function planeraFlerartikel(
     if (pr.prisVantar) plan.prisVantar = true;
     if (pr.varning) varningar.push(pr.varning);
     if (pr.godkantHopp) godkanda.push(pr.godkantHopp);
+    if (pr.stortHopp) stora.push(pr.stortHopp);
     vp.nyttPris = pr.nyttPris;
     vp.nyLandad = pr.nyLandad;
   }
@@ -1237,6 +1393,7 @@ export function planeraFlerartikel(
   plan.varning = varningar[0] ?? null;
   if (varningar.length > 1) plan.fleraVarningar = varningar.slice(1);
   if (godkanda.length > 0) plan.godkandaHopp = godkanda;
+  if (stora.length > 0) plan.storaHopp = stora;
   return plan;
 }
 
@@ -1690,6 +1847,21 @@ export function aterkomnaLagerrader(
   return tillbaka.length > 0 ? tillbaka : null;
 }
 
+/**
+ * Vad prisskrivningen på EN produkt blev (FAS 4). Skrivningarna görs flera
+ * produkter åt gången och bokförs efteråt i tuggans ordning.
+ */
+interface Prisskrivning {
+  /** Sammanslagen sida: varianterna vars pris skrevs. */
+  skrivna: VariantPlan[];
+  /** Sammanslagen sida: varianterna vars skrivning föll, med artikeln som felraden bär. */
+  fel: { sku: string; fel: unknown }[];
+  /** Vanlig sida: felet om skrivningen föll, annars null. */
+  kast: unknown;
+  /** Minst ett pris på produkten skrevs inte för att tiden var slut (`prisSlutMs`). */
+  uppskjuten: boolean;
+}
+
 /** Aosom-synken: motorn med Aosoms feed som källa. Oförändrad utåt sedan steg 5. */
 export async function runAosomSync(
   deps: AosomSyncDeps,
@@ -1755,9 +1927,14 @@ export async function korSynk(
   //
   // Priset för att fortsätta är att körningen inte får se frisk ut: felet går
   // ut i `prislistaFel` → svaret, loggraden, audit-raden och workflow-jobbet.
+  //
+  // ☠️ MED `lasWixPriserFor` LÄSES PRISERNA PER TUGGA I STÄLLET (2026-11-11),
+  // bara för tuggans produkter och precis innan de planeras. Hela-listan-vägen
+  // nedan finns kvar för en uppsättning deps utan den läsaren. Se depens
+  // kommentar för mätningen som byggde den.
   let wixPriser = new Map<string, WixProduktPris>();
   let prislistaFel: string | null = null;
-  if (!opts.skipPrices) {
+  if (!opts.skipPrices && !deps.lasWixPriserFor) {
     try {
       wixPriser = await deps.listWixPriser();
       if (wixPriser.size < MIN_WIX_PRODUKTER) {
@@ -1815,8 +1992,17 @@ export async function korSynk(
     .filter((m) => arISynkensUrval(m, prefix))
     .map((m) => ({ m, sku: artikelUtanPrefix(m, prefix), bild: artikelbild(m, prefix) }))
     .filter((x) => !onlySkus || artiklarPaRaden(x.m, prefix).some((a) => onlySkus.has(a)))
-    .filter((x) => !opts.after || x.sku.localeCompare(opts.after) > 0)
+    .filter((x) => opts.varv || !opts.after || x.sku.localeCompare(opts.after) > 0)
     .sort((a, b) => a.sku.localeCompare(b.sku));
+  // ── ETT HELT VARV (`varv`) ─────────────────────────────────────────────
+  // Raderna efter markören först, sedan de från början fram till och med
+  // markören. Ordningen inom varje del är oförändrad artikelnummerordning, och
+  // markören som går ut är fortfarande den sist granskade raden.
+  if (opts.varv && opts.after) {
+    const after = opts.after;
+    const forstaEfter = mappningar.findIndex((x) => x.sku.localeCompare(after) > 0);
+    if (forstaEfter > 0) mappningar.push(...mappningar.splice(0, forstaEfter));
+  }
 
   // ── PRISER PER VARIANT, FÖR DE SAMMANSLAGNA SIDORNA ────────────────────
   // En sida vars färger kostar olika har inget produktpris att jämföra mot —
@@ -1851,12 +2037,42 @@ export async function korSynk(
     }
   };
 
+  // ── PRISER PER TUGGA, FÖR DE VANLIGA SIDORNA (`lasWixPriserFor`) ────────
+  // Bara produkterna vars pris kan komma att skrivas: sammanslagna sidor läser
+  // sitt facit per variant ovan, och en tvetydig rad får inget pris alls.
+  //
+  // ☠️ INGET SVAR ALLS ÄR ETT LÄSFEL, INTE EN TOM KATALOG. Samma hållning som
+  // `MIN_WIX_PRODUKTER` på hela listan: frågar vi efter tuggans produkter och
+  // får noll tillbaka skrivs inget pris i tuggan, och felet går ut i
+  // `prislistaFel`. En enstaka produkt som saknas i svaret är "saknas" och
+  // räknas i `utanWixPris`, som förut.
+  let tuggprisFel: string | null = null;
+  const lasWixPriserForTugga = async (
+    tugga: readonly { m: ProductMappingRecord; bild: Artikelbild }[],
+  ): Promise<Map<string, WixProduktPris>> => {
+    if (!deps.lasWixPriserFor) return wixPriser;
+    const idn = tugga.filter((x) => x.bild.typ === "en").map((x) => x.m.wixProductId);
+    if (planval.skipPrices || idn.length === 0) return new Map();
+    try {
+      const svar = await deps.lasWixPriserFor(idn);
+      if (svar.size === 0) {
+        throw new Error(`butiken svarade utan en enda av tuggans ${idn.length} produkter`);
+      }
+      return svar;
+    } catch (err) {
+      const fel = err instanceof Error ? err.message : String(err);
+      tuggprisFel ??= `butikens priser gick inte att läsa för en tugga: ${fel}`;
+      return new Map();
+    }
+  };
+
   const summary: AosomSyncSummary = {
     dryRun,
     feedRader: kallan.antal,
     granskade: 0,
     lagerUppdaterade: 0,
     prisUppdaterade: 0,
+    prisUppskjutna: 0,
     urFeeden: 0,
     slutsalda: 0,
     ejSkeppbara: 0,
@@ -1889,6 +2105,9 @@ export async function korSynk(
     restockEjSkickade: 0,
     restockUtskick: [],
     restockFel: null,
+    synligaAndringar: 0,
+    sidorFornyade: 0,
+    sidorFel: null,
     misslyckade: 0,
     kvar: mappningar.length,
     cursor: null,
@@ -1896,13 +2115,21 @@ export async function korSynk(
     errors: [],
     varningar: [],
     godkandaHopp: [],
+    storaHopp: [],
   };
 
   /** Antal produkter vi FAKTISKT skrivit. Det är den här `limit` gäller. */
   let skrivna = 0;
+  /** Produkter som prisskrivs samtidigt. Sjunker till 1 vid första 429 (FAS 4). */
+  let prisSamtidiga = Math.max(1, Math.floor(opts.prisSamtidiga ?? PRIS_SAMTIDIGA));
+  /** Wix svarade 429 på så många prisskrivningar i en tugga att körningen ska avbrytas. */
+  let strypt = false;
+  const prisSlutMs = opts.prisSlutMs ?? Number.POSITIVE_INFINITY;
 
   /** Produkter med väntande restock-bevakare. Läses första gången en produkt kommer tillbaka. */
   let bevakade: Set<string> | null = null;
+  /** Produkter där kunden ser ett annat antal än sidan i butikens cache. */
+  const synligaAndringar = new Set<string>();
 
   // ── LOOPEN GÅR I TUGGOR, INTE EN PRODUKT I TAGET ────────────────────────
   // Ordningen inom tuggan är oförändrad artikelnummerordning, och HELA tuggan
@@ -1926,6 +2153,12 @@ export async function korSynk(
       summary.stoppedBy = "tidsbudget";
       break;
     }
+    // Wix stryper prisskrivningarna (se FAS 4). Förra tuggan är stämplad och
+    // markören står efter den, så nästa körning fortsätter här.
+    if (strypt) {
+      summary.stoppedBy = "strypt";
+      break;
+    }
 
     const tuggstorlek = Math.max(1, Math.min(CHUNK_PRODUKTER, limit - skrivna));
     const tugga = mappningar.slice(i, i + tuggstorlek);
@@ -1938,6 +2171,7 @@ export async function korSynk(
     // batchningen möjlig: vi vet vilka rader som ska med i anropet innan vi
     // gör det.
     const variantPriser = await lasVariantPriserFor(tugga);
+    const tuggansPriser = await lasWixPriserForTugga(tugga);
     const allaPlaner = tugga.map(({ m, sku, bild }) => {
       // ☠️ SYNKEN PLANERAR BARA KÄLLANS LEVERANTÖRS RADER. Urvalet går på
       // prefixet (`aosom:`, `vevor:`), men leverantören avgörs av
@@ -1950,7 +2184,7 @@ export async function korSynk(
         return planeraFlerartikel(m, bild, perSku, variantPriser.get(m.wixProductId), deps, planval);
       }
       if (bild.typ === "tvetydig") return planeraTvetydig(m, sku, bild.skal);
-      return planeraProdukt(m, sku, perSku.get(sku), wixPriser.get(m.wixProductId), deps, planval);
+      return planeraProdukt(m, sku, perSku.get(sku), tuggansPriser.get(m.wixProductId), deps, planval);
     });
     // ☠️ OKÄNT RÖRS INTE. En plan märkt `okand` når varken avdraget,
     // rättelsen mot butiken, skrivningen eller stämpeln — den räknas och
@@ -1988,6 +2222,7 @@ export async function korSynk(
       if (p.varning) summary.varningar.push({ ...p.varning, wixProductId: p.m.wixProductId });
       for (const v of p.fleraVarningar ?? []) summary.varningar.push({ ...v, wixProductId: p.m.wixProductId });
       for (const h of p.godkandaHopp ?? []) summary.godkandaHopp.push({ ...h, wixProductId: p.m.wixProductId });
+      for (const h of p.storaHopp ?? []) summary.storaHopp.push({ ...h, wixProductId: p.m.wixProductId });
     }
 
     // ── FAS 2: LÄS LAGERPOSTERNA FÖR HELA TUGGAN, I ETT ANROP ────────────
@@ -2072,6 +2307,8 @@ export async function korSynk(
     /** wixProductId → antal Wix-varianter som mappningen inte känner till. */
     const okandaPerProdukt = new Map<string, number>();
     const rader: { id: string; revision: string; quantity: number; produkt: string }[] = [];
+    /** Lagerrad → saldot Wix bekräftade, också på en produkt där en annan rad föll. */
+    const bekraftat = new Map<string, number>();
     for (const p of planer) {
       const pid = p.m.wixProductId;
       if (lagerfel) {
@@ -2102,6 +2339,7 @@ export async function korSynk(
         const felPerProdukt = new Map<string, string>();
         for (const r of rader) {
           const fel = fallna.get(r.id);
+          if (!fallna.has(r.id)) bekraftat.set(r.id, r.quantity);
           if (fel && !felPerProdukt.has(r.produkt)) felPerProdukt.set(r.produkt, fel);
         }
         // ☠️ En produkt är OK bara när INGEN av dess rader föll. Halvskrivet
@@ -2132,6 +2370,7 @@ export async function korSynk(
       for (const produkt of new Set(rader.map((r) => r.produkt))) {
         lagerOk.set(produkt, !saknarRad.has(produkt));
       }
+      for (const r of rader) bekraftat.set(r.id, r.quantity);
     }
 
     // ☠️ OKÄNDA VARIANTER SKA SYNAS, INTE BARA NOLLAS. Nollningen gör sidan
@@ -2158,6 +2397,13 @@ export async function korSynk(
           error: lagerfel,
         });
       }
+    }
+
+    // ── SIDOR DÄR KUNDEN SER SKILLNAD ────────────────────────────────────
+    // Butiken får beskedet efter loopen, i ett anrop för hela körningen.
+    for (const p of planer) {
+      const pid = p.m.wixProductId;
+      if (andringSyns(posterPerProdukt.get(pid) ?? [], bekraftat)) synligaAndringar.add(pid);
     }
 
     // ── TILLBAKA I LAGER ─────────────────────────────────────────────────
@@ -2188,8 +2434,86 @@ export async function korSynk(
 
     // ── FAS 4: PRISET — PER PRODUKT ──────────────────────────────────────
     // Priset är per produkt hos Wix (`updateV3VariantPrices` tar ett
-    // produkt-id), så den delen kan inte batchas. Den är också den lilla
-    // delen: efter konvergens vill nästan inga priser skrivas.
+    // produkt-id), så den delen kan inte batchas som lagret.
+    //
+    // ☠️ "DEN LILLA DELEN" HÖLL INTE (2026-11-11). Kommentaren här sa att nästan
+    // inga priser vill skrivas efter konvergens. Aosom flyttade nästan alla
+    // priser två gånger på en vecka, och med en skrivning i taget hann en
+    // körning 60–100 priser: 5 020 låg fel. Skrivningarna görs därför FÖRST,
+    // `prisSamtidiga` produkter åt gången, och bokförs sedan i tuggans ordning
+    // i loopen nedan. En produkts egna varianter skrivs i följd.
+    //
+    // Samma grindar som förut avgör vem som får skrivas: en tvetydig rad får
+    // inget pris, och en produkt vars lagerskrivning föll rörs inte alls.
+    const skaPrisskrivas = (p: Produktplan): boolean => {
+      if (p.tvetydig) return false;
+      if (p.nyttSaldo !== null && lagerOk.get(p.m.wixProductId) !== true) return false;
+      if (p.varianter) return p.varianter.some((v) => v.nyttPris !== null && v.nyLandad !== null);
+      return p.nyttPris !== null && p.nyLandad !== null && !!p.variant;
+    };
+    const skrivPriserna = async (p: Produktplan): Promise<Prisskrivning> => {
+      const ut: Prisskrivning = { skrivna: [], fel: [], kast: null, uppskjuten: false };
+      const tidenSlut = () => !dryRun && now() - start >= prisSlutMs;
+      if (p.varianter) {
+        // ☠️ EN VARIANT I TAGET, och ett fel fäller bara den varianten. Gick
+        // den första färgens pris igenom ska det stämplas även om den andras
+        // föll — annars jämför nästa körning mot butiken, ser rätt pris och
+        // lämnar mappningens tal gammalt för alltid.
+        for (const v of p.varianter) {
+          if (v.nyttPris === null || v.nyLandad === null) continue;
+          if (tidenSlut()) {
+            ut.uppskjuten = true;
+            continue;
+          }
+          try {
+            if (!dryRun) {
+              await deps.setPrice(
+                p.m.wixProductId,
+                { wixVariantId: v.wixVariantId, sku: v.sku },
+                v.nyttPris,
+                v.nyLandad,
+              );
+            }
+            ut.skrivna.push(v);
+          } catch (err) {
+            ut.fel.push({ sku: v.artikel, fel: err });
+          }
+        }
+        return ut;
+      }
+      if (tidenSlut()) {
+        ut.uppskjuten = true;
+        return ut;
+      }
+      try {
+        if (!dryRun && p.variant && p.nyttPris !== null && p.nyLandad !== null) {
+          await deps.setPrice(
+            p.m.wixProductId,
+            { wixVariantId: p.variant.wixVariantId, sku: p.variant.sku },
+            p.nyttPris,
+            p.nyLandad,
+          );
+        }
+      } catch (err) {
+        ut.kast = err;
+      }
+      return ut;
+    };
+    const attPrisskriva = planer.filter(skaPrisskrivas);
+    const prisutfall = new Map<Produktplan, Prisskrivning>();
+    const utfallen = await mapWithConcurrency(attPrisskriva, dryRun ? 1 : prisSamtidiga, skrivPriserna);
+    attPrisskriva.forEach((p, k) => prisutfall.set(p, utfallen[k] as Prisskrivning));
+    // ☠️ SVARAR WIX 429 GÅR RESTEN EN I TAGET, och blir felen många avbryts
+    // körningen efter tuggan (se `STRYPNING_STOPP`). Tempot utlöser spärren,
+    // så det enda som hjälper är att sakta ner.
+    let strypta = 0;
+    for (const u of utfallen) {
+      if (u.kast && arStrypning(u.kast)) strypta++;
+      strypta += u.fel.filter((f) => arStrypning(f.fel)).length;
+    }
+    if (strypta > 0) prisSamtidiga = 1;
+    if (strypta >= STRYPNING_STOPP) strypt = true;
+
     for (const p of planer) {
       if (p.tvetydig) {
         summary.errors.push({
@@ -2214,50 +2538,34 @@ export async function korSynk(
         let skrevPris = false;
         /** Sammanslagen sida: de varianter vars pris faktiskt skrevs. */
         const prisSkrivna: VariantPlan[] = [];
-        if (p.varianter) {
-          // ☠️ EN VARIANT I TAGET, och ett fel fäller bara den varianten. Gick
-          // den första färgens pris igenom ska det stämplas även om den andras
-          // föll — annars jämför nästa körning mot butiken, ser rätt pris och
-          // lämnar mappningens tal gammalt för alltid.
-          for (const v of p.varianter) {
-            if (v.nyttPris === null || v.nyLandad === null) continue;
-            try {
-              if (!dryRun) {
-                await deps.setPrice(
-                  p.m.wixProductId,
-                  { wixVariantId: v.wixVariantId, sku: v.sku },
-                  v.nyttPris,
-                  v.nyLandad,
-                );
-              }
-              summary.prisUppdaterade++;
-              prisSkrivna.push(v);
-              skrevPris = true;
-            } catch (err) {
-              summary.misslyckade++;
-              summary.errors.push({
-                sku: v.artikel,
-                wixProductId: p.m.wixProductId,
-                error: err instanceof Error ? err.message : String(err),
-              });
-            }
+        const utfall = prisutfall.get(p);
+        if (utfall?.uppskjuten) summary.prisUppskjutna++;
+        if (utfall && p.varianter) {
+          for (const v of utfall.skrivna) {
+            summary.prisUppdaterade++;
+            prisSkrivna.push(v);
+            skrevPris = true;
           }
-        } else if (p.nyttPris !== null && p.nyLandad !== null && p.variant) {
-          if (!dryRun) {
-            await deps.setPrice(
-              p.m.wixProductId,
-              { wixVariantId: p.variant.wixVariantId, sku: p.variant.sku },
-              p.nyttPris,
-              p.nyLandad,
-            );
+          for (const f of utfall.fel) {
+            summary.misslyckade++;
+            summary.errors.push({
+              sku: f.sku,
+              wixProductId: p.m.wixProductId,
+              error: f.fel instanceof Error ? f.fel.message : String(f.fel),
+            });
           }
+        } else if (utfall && !utfall.uppskjuten) {
+          // Föll skrivningen kastas felet här, där det föll förut, så
+          // lagerräkningen ovan och felraden nedan blir desamma.
+          if (utfall.kast) throw utfall.kast;
           summary.prisUppdaterade++;
           skrevPris = true;
         }
 
         if (skrevPris) prisSkrivet.add(p.m.wixProductId);
         if (!skrevLager && !skrevPris) {
-          summary.oforandrade++;
+          // En uppskjuten prisskrivning är inte "oförändrad": priset stämmer inte än.
+          if (!utfall?.uppskjuten) summary.oforandrade++;
           continue;
         }
         skrivna++;
@@ -2325,8 +2633,22 @@ export async function korSynk(
     }
   }
 
-  if (variantPrisFel) {
-    summary.prislistaFel = summary.prislistaFel ? `${summary.prislistaFel}; ${variantPrisFel}` : variantPrisFel;
+  // ── BUTIKENS SIDOR ───────────────────────────────────────────────────────
+  // Sist, när alla skrivningar är gjorda: Wix läsning kan släpa efter en
+  // skrivning, och en sida som byggs om för tidigt får med det gamla antalet.
+  summary.synligaAndringar = synligaAndringar.size;
+  if (!dryRun && synligaAndringar.size > 0 && deps.fornyaSidor) {
+    try {
+      const svar = await deps.fornyaSidor([...synligaAndringar]);
+      summary.sidorFornyade = svar.sidor;
+      summary.sidorFel = svar.fel;
+    } catch (err) {
+      summary.sidorFel = err instanceof Error ? err.message.slice(0, 200) : String(err);
+    }
+  }
+
+  for (const fel of [variantPrisFel, tuggprisFel]) {
+    if (fel) summary.prislistaFel = summary.prislistaFel ? `${summary.prislistaFel}; ${fel}` : fel;
   }
   if (summary.kvar <= 0) summary.cursor = null;
   return summary;
@@ -2358,6 +2680,36 @@ export function aosomSkrivPausMs(): number {
   return Number.isFinite(n) && n >= 0 ? n : 120;
 }
 
+/** Så många sammanslagna sidors variantpriser läses samtidigt. Läsningar, så taket är högre än för skrivningar. */
+const LAS_SAMTIDIGA = 4;
+
+/** Väntan före andra och tredje försöket när Wix svarar 429. */
+const OMFORSOK_VID_429_MS: readonly number[] = [1_000, 3_000];
+
+/**
+ * Kör `fn`, och gör om den när Wix svarar 429 (`arStrypning`). Andra fel
+ * kastas direkt.
+ *
+ * ☠️ TRAPPAN ÄR KORT MED FLIT. Edge-spärren går inte att vänta ut inom en
+ * körning (`aosomSkrivPausMs`), så tre försök räcker för en tillfällig topp
+ * och kostar högst fyra sekunder. Faller det tredje räknar körningen felet
+ * som en strypning och saktar ner (`STRYPNING_STOPP`).
+ */
+export async function medOmforsokVid429<T>(
+  fn: () => Promise<T>,
+  pauserMs: readonly number[] = OMFORSOK_VID_429_MS,
+  sov: (ms: number) => Promise<unknown> = (ms) => new Promise((r) => setTimeout(r, ms)),
+): Promise<T> {
+  for (let forsok = 0; ; forsok++) {
+    try {
+      return await fn();
+    } catch (err) {
+      if (!arStrypning(err) || forsok >= pauserMs.length) throw err;
+      await sov(pauserMs[forsok] as number);
+    }
+  }
+}
+
 /**
  * Motorns beroenden mot skarpa systemet, utom källan och mappningarna: Wix
  * lager och priser, stämplarna, ordrarna, auktionerna och restock-mejlen.
@@ -2379,15 +2731,21 @@ export async function gemensammaSynkDeps(): Promise<Omit<SynkDeps, "listMappning
 
   return {
     listWixPriser: () => v3.listV3ProductPrices(),
+    // Priserna för tuggans produkter, ett anrop per tugga. Hela butikens
+    // prislista läses inte längre före loopen — se depens kommentar.
+    lasWixPriserFor: (ids) => v3.listV3ProductPriserFor(ids),
     lasLagerposter: (ids) => wix.queryInventoryItemsByProductIds(ids),
-    // Ett GET per färgsammanslagen sida, en i taget, och bara för tuggans
-    // sidor (`lasVariantPriserFor`). De var ~360 den 2026-10-13 — lästa alla
-    // på en gång åt de hela tidsbudgeten. Ett fel ska fälla prisdelen synligt
+    // Ett GET per färgsammanslagen sida, och bara för tuggans sidor
+    // (`lasVariantPriserFor`). De var ~360 den 2026-10-13 — lästa alla på en
+    // gång åt de hela tidsbudgeten — och 1 032 den 2026-11-11, då en
+    // torrkörning över katalogen tog fyra varv om 3,5 minuter. Läses därför
+    // `LAS_SAMTIDIGA` åt gången. Ett fel ska fälla prisdelen synligt
     // (`prislistaFel`), inte gissas förbi.
     lasVariantPriser: async (ids) => {
-      const ut = new Map<string, Map<string, number>>();
-      for (const id of ids) ut.set(id, await v3.getV3VariantPriser(id));
-      return ut;
+      const svar = await mapWithConcurrency(ids, LAS_SAMTIDIGA, (id) =>
+        medOmforsokVid429(() => v3.getV3VariantPriser(id)),
+      );
+      return new Map(ids.map((id, i) => [id, svar[i] as Map<string, number>] as const));
     },
     // Pacingen ligger kvar trots att anropen är ~40 i stället för ~2 000.
     // Den kostar fem sekunder på ett helt svep och är den enda kuren mot en
@@ -2409,14 +2767,19 @@ export async function gemensammaSynkDeps(): Promise<Omit<SynkDeps, "listMappning
       //
       // Sjunde gången samma lärdom i det här repot: ett svar utan fel är inget
       // kvitto. Räkna efter.
-      const resultat = await v3.updateV3VariantPrices(wixProductId, [
+      //
+      // Ett 429 görs om (`medOmforsokVid429`): Wix avvisade anropet, så
+      // ingenting är skrivet, och skrivningen läser produkten på nytt varje
+      // gång. Andra fel görs inte om — en PATCH som kan ha gått fram ska inte
+      // skickas en gång till på en gammal revision.
+      const resultat = await medOmforsokVid429(() => v3.updateV3VariantPrices(wixProductId, [
         {
           ...(variant.wixVariantId ? { wixVariantId: variant.wixVariantId } : {}),
           ...(variant.sku ? { sku: variant.sku } : {}),
           actualPrice: grossSek,
           costAmount: Math.round(landedCostSek),
         },
-      ]);
+      ]));
       if (resultat.updated === 0) {
         throw new Error(
           `prisskrivningen matchade ingen variant på ${wixProductId} `
@@ -2450,6 +2813,13 @@ export async function gemensammaSynkDeps(): Promise<Omit<SynkDeps, "listMappning
     mejlaBevakare: async (wixProductId, opts) => {
       const { mejlaBevakare } = await import("../restock/notify");
       return mejlaBevakare(wixProductId, opts);
+    },
+    fornyaSidor: async (ids) => {
+      const [{ fornyaLagersidor }, { uppdateraProduktsidor }] = await Promise.all([
+        import("../headless/lagersidor"),
+        import("../headless/produktsidor"),
+      ]);
+      return fornyaLagersidor(ids, { produkter: wix.searchProductSummaries, uppdatera: uppdateraProduktsidor });
     },
     fx: { usdToSek: rules.usdToSek },
     rules,

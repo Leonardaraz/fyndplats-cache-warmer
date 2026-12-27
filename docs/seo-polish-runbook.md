@@ -23,6 +23,32 @@
 - Butik **Fyndplats**, site ID `e6d27e90-4749-4720-9afe-0bbe91c1b3d3`, **Catalog V3**.
   V1-siten `8c62127f-…` används inte.
 - Allt kunden ser skrivs på **svenska**.
+- ☠️ **Vi skriver aldrig negativa saker på en produktsida** *(Leonard 2026-12-13, efter att
+  serveringsbrickans flik Produktsäkerhet sagt att källan saknade intyg: "du skriver inte det
+  finns ingen uppgift om", "vi skriver inte negativa saker")*. Ingen mening säger vad sidan,
+  källan eller varan *inte* har, anger eller lovar: **"Det finns ingen uppgift om …"**,
+  **"Källan innehåller ingen …"**, **"Sidan lovar ingen …"**, **"Sidan bekräftar inte …"**,
+  "uppgift saknas", "anges inte", "kan inte garanteras", "Uppgifterna återges inte som
+  löfte". Det som saknas lämnas bara ute, och sidan skriver det den kan stå för. Regeln
+  gäller allt kunden ser: brödtext, Vanliga frågor (ingen fråga utan ett positivt svar),
+  spec-tabellens värden, **fliken Produktsäkerhet** (butiken bygger den ur
+  `<h2>Produktsäkerhet</h2>`-listan i beskrivningen, så en rad som bara förklarar vad som
+  inte intygats stryks hellre än skrivs) samt SEO-titel och meta. Det är bara meningar om
+  *vad vi inte vet eller inte lovar* som förbjuds. En faktaegenskap hos varan står kvar
+  ("Batterier ingår inte", "Ingen montering krävs", "Stolen saknar armstöd"). Grinden
+  **NEGATIV** (`gatelib.NEGATIV`, kör i `gate.py`, `gate-seo.py`, `gate-kategori.py` och
+  `livegrind.py`) fäller de vanliga formerna, inte alla, så läs sidan som kund (steg 6) med
+  samma fråga. De drygt 1 300 sidor som redan hade sådana meningar städades 2026-12-13 med
+  `tools/seo-negativt/negativt.js` (verktyget går att köra torrt mot en sida). Två genomgångar
+  av hela butiken efteråt gav inga fler träffar. Meningar som börjar "Uppgifterna skiljer sig åt"
+  togs bort 2026-12-13 med `tools/seo-negativt/skiljer.js`, och de vanliga formerna av
+  källhänvisning ("Specifikationen anger att …", "enligt punkterna", "står olika") städades
+  samma dag med `tools/seo-negativt/kallprat.js` (prov: `node tools/seo-negativt/prov-kallprat.js`).
+  De längre meningarna där underlagen jämfördes ("Specifikationen anger …, och punkterna anger
+  …") gick inte att städa maskinellt. 1 760 sidor skrevs om för hand 2026-12-23 och 2026-12-24
+  (`tools/polish-assets/kallprat-883/LAS-MIG.md`). Nya texter nämner aldrig källan, punkterna eller
+  specifikationen som avsändare. Grinden **KÄLLPRAT** (`gatelib.KALLPRAT`) fäller formerna, och
+  steg 5 säger hur man skriver i stället.
 - **Rör inte priset.** Prissättningen är Leonards beslut.
 - Butiken är headless Next.js på Vercel och uppdateras utan ny deploy. Produktsidan cachas i
   sex timmar, men butikens cron `uppdatera-andrade` bygger om en ändrad sida inom fem minuter.
@@ -129,8 +155,14 @@ punkterna under *Efter skriv* kontrollerar du efteråt.
 **Text**
 
 - Namn, slug, titel och meta är på svenska och bär fokussökordet, och namn, slug och titel
-  skiljer sig från syskonen. Inget husmärke, inget artikelnummer och inget `Skickas från`.
+  skiljer sig från syskonen. Titeln och metan står inte på någon annan publicerad sida
+  (textsteget vägrar annars planen). Inget husmärke, inget artikelnummer och inget
+  `Skickas från`.
 - Ingen tysk text finns kvar, inte heller i `Färg`-värdet.
+- Ingressen är ett enda `<p>` som säger vad varan är och varför den är bra: det är den enda
+  text som kunden ser utan att trycka på *Läs mer*. De fyra första punkterna under
+  `Egenskaper` är de starkaste, korta och begripliga var för sig, eftersom de står i rutan
+  vid priset (steg 5, *Så visar produktsidan texten*).
 - De tre flikrubrikerna står ordagrant, i rätt ordning och som rena `<h2>`. Allt innehåll
   i brödtexten står före den första.
 - Skötseltexten är konkret. Vanliga frågor har fyra till åtta verkliga frågor, högst en som
@@ -233,6 +265,8 @@ som ser friskt ut men har fel innehåll, inte ett felmeddelande.
   fäller bara på nya fynd och på fynd i målklasserna. Äldre avvikelser som flikrubriker eller
   fraktvikt stoppar alltså inte en städning som inte rör dem, och `grind-undantag.txt` räknar
   upp dem. Produkter med flera varianter skrivs med `sammanslagna.tsv` (sedan 2026-09-30).
+  Ligger måttbilden med flit bland en färgs bilder (en sida med färgval) får sidan en rad i
+  `behall-bildordning.tsv`, annars flyttar mediasteget den sist (2026-11-14).
   Sidor vars oförändrade slug fälls av skrivplanens formkontroll (`212-manchester`,
   `med-100`) går inte att skriva med workflowen: byt adress och lägg en omdirigering.
 - **Katalogsvep** (tomma alt-texter, löv utan förälder, leverantörskoder i publicerad text)

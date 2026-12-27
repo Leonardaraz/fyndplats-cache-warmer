@@ -1,10 +1,15 @@
 name: Order guard (manuell trigger)
 
 # Manuell trigger för /api/cron/order-guard ("morgonkollen"). Det ordinarie
-# schemat ligger i Vercel Cron (vercel.json, 04:45 UTC dagligen) — den här
-# workflown har MEDVETET inget schedule: den skulle annars skicka ett andra
-# morgonmejl. Den finns för att kunna testa/köra vakten på begäran utan att
-# känna till CRON_SECRET (dispatch → curl med repo-secreten).
+# schemat ligger i Vercel Cron (vercel.json, 04:45 UTC dagligen) och skickar
+# sedan 2026-12-02 inget mejl (Leonard: "vi behöver det inte"). Den här
+# workflown kör vakten på begäran utan att känna till CRON_SECRET (dispatch →
+# curl med repo-secreten). Kryssa i `mejla` för att få rapporten som mejl;
+# annars syns bara ämnesraden och räknarna här.
+#
+# ☠️ Loggen är publik (publikt repo): svaret bär bara ämnesrad och räknare,
+# aldrig ordernummer, namn eller adresser. Rapporten med detaljer finns bara
+# i mejlet.
 #
 # Återanvänder befintliga repository secrets:
 #   POLL_TRACKING_URL — bas-URL:en härleds härifrån (byter path-suffix)
@@ -12,6 +17,11 @@ name: Order guard (manuell trigger)
 
 on:
   workflow_dispatch:
+    inputs:
+      mejla:
+        description: "Skicka morgonkollen som mejl"
+        type: boolean
+        default: false
 
 jobs:
   guard:
@@ -21,6 +31,7 @@ jobs:
         run: |
           url="${{ secrets.POLL_TRACKING_URL }}"
           url="${url%/api/cron/poll-tracking}/api/cron/order-guard"
+          if [ "${{ inputs.mejla }}" = "true" ]; then url="$url?mejla=1"; fi
           response=$(curl -sS -w "\n%{http_code}" \
             -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
             "$url")

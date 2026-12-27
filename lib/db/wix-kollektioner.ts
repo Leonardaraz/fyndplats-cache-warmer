@@ -31,7 +31,7 @@ export interface KollektionSpec {
 const asc = (path: string) => ({ path, order: "ASC" as const });
 const desc = (path: string) => ({ path, order: "DESC" as const });
 
-function col(namn: string, fallback: string): string {
+export function col(namn: string, fallback: string): string {
   return process.env[namn] ?? fallback;
 }
 

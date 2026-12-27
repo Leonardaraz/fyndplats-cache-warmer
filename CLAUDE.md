@@ -180,6 +180,14 @@ underrubrik.
     - ☠️ Korten GRINDAS sedan 2026-09-16 — och de byggs ur en fil
     - ☠️ Tre publicerade/utkastade sidor var EN kattlåda (2026-09-16)
     - ☠️ Flera produkter kan dela EN SKU — kolla varje batch
+  - `05-aosom-synken/41-en-priskorning-om-dagen.md`: En priskörning om dagen, och den hinner hela katalogen (2026-11-11)
+    - ☠️ Vad som gjorde den långsam
+    - Vad som ändrades
+    - ☠️ Wix stryper på tempo: tre skydd
+    - Sex egenskaper som inte ska tas bort
+    - Vad som inte är mätt
+  - `05-aosom-synken/42-antalet-pa-sidan.md`: ☠️ Antalet på produktsidan var upp till ett dygn gammalt (2026-12-25)
+    - Synken säger till själv
 - `06-vevor-steg-1-och-3-leverantorstyp.md`: VEVOR: steg 1 och 3 — leverantören är en uttömmande typ (2026-10-21)
   - Steg 1: varje val mellan leverantörer tar ställning till alla
   - Steg 3: synken tar emot ett besked, inte en Aosom-rad
@@ -187,10 +195,14 @@ underrubrik.
 - `07-vevor-steg-2-lasaren.md`: VEVOR: steg 2, läsaren av produktsidorna (2026-10-29)
   - ☠️ VEVOR visar två sidmallar, och läsaren kände bara den ena (2026-10-30)
   - Familjens specifikation per variant (2026-10-30)
+  - ☠️ En utgången vara (`Discontinued`) är slut, inte okänd (2026-12-10)
 - `08-vevor-steg-4-importen.md`: VEVOR: steg 4, importen som osynliga utkast (2026-10-29)
 - `09-vevor-steg-5-synken.md`: VEVOR: steg 5, synken (2026-10-29)
   - Katalogtaken
   - Vad en körning läser
+  - Stoppade prishopp: syns i raden och godkänns för hand (2026-11-25)
+  - Taket på 40 % är borta för VEVOR (Leonard 2026-11-25)
+  - En vara som syns i butiken räknas som publicerad (2026-12-25)
 - `10-vevor-steg-7-gpsr.md`: VEVOR: steg 7, publiceringsspärren och produktsäkerheten (2026-10-29)
 - `11-vevor-steg-8-syskon-betyg-recensioner.md`: VEVOR: steg 8, syskon, betyg och recensioner vid importen (2026-10-29)
   - Familjeregeln: bara färg, storlek, längd och förpackning delar en sida (2026-10-30)
@@ -215,6 +227,7 @@ underrubrik.
   - ☠️ En tappad stämpel gör omkörningen till 499 → 549 → 609
   - Kvittot
 - `16-automatisk-rea.md`: Automatisk rea: jämförpriset följer lagen (`lib/pricing/rea.ts`, 2026-11-01)
+  - Nya varor får rea (Leonard 2026-11-25)
 - `17-dealproffsen.md`: Dealproffsen: vi jämför inte med dem (Leonard 2026-10-21)
   - ☠️ Och den hittade ett tyst tak som redan var passerat (2026-09-14)
   - ☠️ Familjer med många publicerade sidor ger krockar (2026-09-15)
@@ -238,6 +251,7 @@ underrubrik.
 - `29-sidovagnarna-1200-nyaste.md`: ☠️ Butikens sidovagnar läste bara de 1 200 nyaste produkterna (2026-09-24)
 - `30-menyns-underkategorier.md`: ☠️ Menyns underkategorier syntes inte för Google (2026-09-24)
 - `31-langsvansen.md`: Långsvansen bärs av smala kategorier, inte av produktsidor (2026-09-24)
+  - Septembersidorna mätta, och vårens fyra sidor (2026-12-22)
   - Brödsmulan: produktens egen avdelning först (2026-11-04)
 - `32-domanens-lankar.md`: ☠️ Domänen saknar riktiga länkar — det är bromsen nu (2026-09-24)
 - `33-slutsalda-sidor-med-trafik.md`: Slutsålda sidor med trafik: omdirigera bara det som är borta för gott (2026-10-18)
@@ -259,12 +273,16 @@ underrubrik.
 - `39-orderpipelinen.md`: ☠️ Orderpipelinen hade EN väg in, och inget nät under (2026-08-31)
   - `/api/cron/order-backfill` är nätet (`lib/orders/backfill.ts`)
   - Larmet går via mejl, för det är den enda kanal som fungerar
+  - ☠️ Nätet jämför per orderrad, inte per order (2026-11-14)
+  - ☠️ Saknad säkerhetsinställning nekar i drift (2026-11-14)
   - En manuellt lagd AliExpress-order är osynlig tills numret kopplas (2026-09-01)
   - Faktura och kvitto: våra egna, inte Wix (2026-10-09)
   - Den gamla GitHub-värmaren är borttagen (2026-10-31)
   - Spårningen hämtas av Vercels cron, inte av GitHub (2026-10-29)
   - Aosom-ordern har ingen automatik alls — den läggs OCH skeppas för hand
+  - Styckegods med Hellmann: källan bor i butiken (2026-12-13)
   - ☠️ Ett fullt CMS gör importen till en dubblettfabrik
+  - ☠️ Morgonkollen mejlar inte längre (Leonard 2026-12-02)
 - `40-flytten-tillbaka-till-wix.md`: Flytten tillbaka till Wix CMS (Elite, 2026-10-29)
   - Avslutet 2026-11-05: sista delta och Postgres-vägarna borta
 - `41-drift-datan-i-postgres.md`: ☠️ Drift-datan bodde i Postgres 2026-08-31 till 2026-10-29 (historik)
@@ -297,9 +315,41 @@ underrubrik.
   - Wix-gränser som styr formen
   - E2: golvet ur motorn (`/api/medlem/golv`)
   - E3: företagen i kön (motorn)
+  - Medlemspriserna står på under Black Week 23–29/11 (beslut 2026-11-14)
   - Kvar till E2
+- `47-seo-titlar-egna.md`: SEO-titeln och metabeskrivningen ska vara sidans egna (2026-11-11)
+  - Spärren i poleringens skrivning (`lib/polish/seo-unik.ts`)
+  - Rätta publicerade sidor: `seo-titel.yml`
+  - De 66 sidorna: `semrush-1` och `semrush-2`
+  - Inte gjort
 - `44-mediainventering.md`: Mediainventering: "utan katalogreferens" är inte "oanvänd"
 - `45-fyndauktionens-antal-och-sparr.md`: Fyndauktionen: tio fynd om dagen och 30-dagarsspärren (2026-11-04)
   - Antalet per dag (`lib/auction/antal.ts`)
+  - Ticken klarar 50 och 100 om dagen (`lib/auction/tick.ts`, planens del C2)
   - 30-dagarsspärren (`lib/auction/trettio-dagar.ts`)
   - Strömbrytaren och första påslaget
+  - ☠️ Kön stod still 12–14/11: skyddsräcket räknade spärrens avslag (2026-11-14)
+  - Pristaket: inget fynd över 2 000 kr (`lib/auction/pristak.ts`, 2026-11-18)
+- `48-valordning.md`: Valens ordning: storlekar och antal från minst till störst (2026-12-09)
+  - Regeln (`lib/wix/val-ordning.ts`)
+  - Sammanslagningarna
+  - Befintliga sidor: `valordning.yml` (`lib/wix/valordning-kor.ts`)
+  - Körningen 2026-12-09: 24 sidor
+  - Inte gjort
+- `49-valtaket.md`: Wix delade vallistor: "Storlek" blev full (2026-12-11)
+  - Så fungerar listorna
+  - Vad som mättes 2026-12-11
+  - Vad som byggdes
+  - Steg 2: namn efter vad valet är
+  - Steg 3: larm samma dag och städjobbet utanför synkfönstren
+  - Måndagslarmet: bara när det finns något nytt
+  - Första skarpa städningen (2026-12-12)
+  - Plan: Storlek till Mått på befintliga sidor (2026-12-12)
+  - Vad som återstår
+- `50-adminsidan.md`: Adminsidans översikt: snabb, och utan lönsamhetstabellen (2026-12-15)
+  - Vad som gjorde den långsam
+  - Granskningskön: Wix räknar och sorterar (2026-12-15)
+  - Fyra sidor till: bara det som används (2026-12-16)
+  - Vad som finns kvar att göra
+  - Ramen och menyn
+  - Så provas sidan lokalt

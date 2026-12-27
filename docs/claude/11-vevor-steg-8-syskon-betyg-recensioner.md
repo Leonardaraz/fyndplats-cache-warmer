@@ -41,7 +41,9 @@ Sju egenskaper som inte ska tas bort:
    varianternas artiklar genom `vevorArtiklar` på mappningen (`$hasSome`,
    uppmätt mot skarpa Wix 2026-10-29).
 4. **Ett syskon som är slut följer med med saldo 0**, så att det inte blir en
-   egen produkt när det kommer tillbaka.
+   egen produkt när det kommer tillbaka. ☠️ Ett utgånget syskon (`utgatt`,
+   VEVOR:s `Discontinued`) följer inte med: det kommer inte tillbaka
+   (2026-12-10, steg 2-avsnittet om utgångna varor).
 5. ☠️ **Ett syskon utan betyg gör att hela familjen väntar**, och så gör ett
    syskon som inte lästs alls men står i läsarens kö (`arPaVag`, sedan
    2026-10-30, Leonard: *"Gör det som blir proffsigast och effektivare"*).
@@ -338,8 +340,12 @@ Sju egenskaper som inte ska tas bort:
    också (`funktion_skiljer:<etikett>`). Artikelns egna rader (modell, artikelnummer, vikt,
    förpackning, EAN, garanti) räknas inte, med samma lista som importen (`INTE_AXEL` i
    `lib/vevor/familj.ts`). Utan den stoppade raden *Modell* varje par i den första
-   torrkörningen (2026-11-07, ledstången). En ny axel heter Färg, Mönster, Storlek, Längd eller
-   Förpackning; en familj från importen behåller sina axelnamn.
+   torrkörningen (2026-11-07, ledstången). En ny axel heter Färg, Mönster, Storlek, Mått,
+   Diameter, Längd eller Förpackning (`NYA_AXLAR`), och verktyget döper den efter sort som
+   importen (`dopNyaAxlar`, sedan 2026-12-11): `Storlek` med mått i flera led blir `Mått`, med en
+   varning i planen. Sidans egna axlar behåller sina namn, så givarens värde anges med sidans
+   axelnamn: `Mått=…` på en sida med Mått, annars stoppar `saknar_varde_utkast:Mått`. En familj
+   från importen behåller sina axelnamn. Se `docs/claude/49-valtaket.md`.
 2. **Sidan vi behåller får vara ett opolerat utkast.** Två syskonutkast blir ett, och poleringen
    skriver sedan sidan som en sammanslagen sida (`sammanslagna.tsv`). En publicerad sida går
    också, men där stoppar ett namn som bär sidans värde (`namnet_bar_varde:<axel>`). På ett

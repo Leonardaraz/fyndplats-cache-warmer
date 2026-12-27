@@ -67,6 +67,88 @@ expedieras SKA tjata, och tjatet upphör av sig självt när skrivningen går
 igenom. **Bara raderna som inte hann skrivas listas** — annars beställer man om
 en rad som redan ligger i `/admin` och kunden får två paket.
 
+### ☠️ Nätet jämför per orderrad, inte per order (2026-11-14)
+
+Webhooken skriver en uppgift per orderrad, en i taget. Faller skrivningen efter
+första raden har ordern en uppgift av två. Förut räckte den uppgiften för att
+ordern skulle räknas som hel: både återhämtningen (`lib/orders/backfill.ts`) och
+vakten (`lib/orders/guard.ts`) jämförde på order-id. Den andra varan låg då utan
+uppgift, och ingen fick veta det. Fyndet kom ur en extern kodgranskning.
+
+**Mätt samma dag mot butiken (bara läsning):** 192 ordrar sedan mitten av juni,
+182 med en betalstatus som räknas, 12 med flera rader, 214 uppgifter. 181 hade
+en uppgift för varje rad, 0 var delvis skapade och 1 saknade uppgifter helt (den
+är äldre än orderflödet). Felet fanns alltså i koden, men ingen kund hade
+drabbats.
+
+Nu:
+
+1. **En jämförelse, delad.** `saknadeUppgifter()` i `guard.ts` jämför uppgiftens
+   egen nyckel (`order:rad`, den `deriveTasks` sätter). Återhämtningen och vakten
+   anropar samma funktion, och `vantadeUppgifter()` i `tasks.ts` ger båda samma
+   väntelista. Skriver de var sin jämförelse blir de förr eller senare oense.
+2. **Bara det som saknas skrivs.** En uppgift som finns får inget skrivförsök:
+   den kan redan vara beställd, betald eller skickad. En avbruten uppgift räknas
+   som att raden HAR sin uppgift och skapas inte om.
+3. **Vakten säger hur många rader som saknas** ("1 av 2 orderrader saknar
+   task"), så att hela ordern inte läggs om för hand. Vaktens rutt bygger
+   orderbilden med `tillVaktensOrder()`; utan den faller vakten tyst tillbaka på
+   den grövre frågan, och ett prov läser rutten för att fälla det.
+4. **Respiten gäller också en delvis skapad order.** Webhooken kan vara mitt i
+   skrivandet.
+5. ☠️ **En avbruten order får aldrig nya uppgifter**, också om den står som
+   betald. Cronens orderläsning lämnar redan ute avbrutna ordrar, men spärren
+   står i återhämtningen också, så att den inte hänger på att varje anropare
+   minns filtret.
+6. ☠️ **En delvis återbetald order: den återskapade raden hålls för granskning**
+   (`refundFlagged`). Återbetalningen bär inga radnummer, så vi vet inte om
+   raden som saknas är den som betalades tillbaka. Webhooken flaggar av samma
+   skäl orderns öppna uppgifter (`flagTasksForOrderRefund`). Utan flaggan kunde
+   en vara som redan betalats tillbaka beställas hos leverantören.
+
+Sammanfattningen bär `missingLines` (rader) bredvid `missing` (ordrar), och
+loggraden säger båda. Mutationskontrollen fällde 24 av 24 ändringar i de två
+modulerna.
+
+### ☠️ Saknad säkerhetsinställning nekar i drift (2026-11-14)
+
+Tre skydd var skrivna som tillval: saknades inställningen släppte de igenom.
+
+| Skydd | Variabel | Förut, utan variabeln | Nu, utan variabeln |
+|---|---|---|---|
+| `/admin` | `ADMIN_BASIC_USER`, `ADMIN_BASIC_PASS` | sidorna öppna | 503 med konfigurationsfel |
+| Vidarebefordran från butiken | `WEBHOOK_FORWARD_SECRET` | rubriken `X-Forwarded-From` räckte | rubriken räcker inte, signaturen prövas |
+| Wix signatur | `WIX_WEBHOOK_PUBLIC_KEY` | osignerad kropp togs emot | osignerad kropp nekas (401) |
+
+Saknas BÅDE hemligheten och nyckeln svarar `/api/wix-order` 503 "Webhooken är
+inte konfigurerad". 503 och inte 401: Wix och butiken försöker igen på 5xx, och
+återhämtningen tar det som ändå tappas.
+
+**I produktionen var alla tre inställda när det mättes** (2026-11-14: `/admin`
+svarade 401, en osignerad webhook 401 med och utan rubriken). Ändringen skyddar
+mot att en variabel tappas vid en flytt, ett nytt projekt eller en rensning i
+Vercel: en spärr man måste komma ihåg glöms bort.
+
+- **`lib/sakerhetslage.ts` avgör läget.** Öppet utan inställning är det bara i
+  `next dev` och i proven (`NODE_ENV` `development` eller `test`). Allt annat är
+  stängt, också förhandsbyggen och ett saknat eller okänt `NODE_ENV`.
+- **Det stängda läget är förvalet i varje funktion.** `adminAuthDecision`,
+  `isTrustedForward` och `parseWebhookBody` tar det öppna läget som ett
+  uttryckligt argument. Den som glömmer argumentet får det stängda.
+- **Det öppna läget försvagar aldrig ett skydd som ÄR inställt.** Med nyckel
+  krävs alltid signatur, med hemlighet krävs alltid rätt hemlighet.
+- **Felmeddelanden och loggrader nämner variablernas namn, aldrig deras
+  värden.**
+- ☠️ **`WEBHOOK_FORWARD_SECRET` måste vara densamma i butiken och i motorn.**
+  Byts den på ena sidan nekas varje order tills den andra är bytt. Byt på båda
+  i samma stund, och läs sedan att nästa order får sina uppgifter.
+- **Svarar `/admin` 503 på ett förhandsbygge** saknar Preview-miljön
+  variablerna. Lägg in dem där; det är inget driftfel.
+
+Inga påhittade orderhändelser skickas till produktionen för att prova detta.
+Proven anropar rutten som en funktion mot ett lager i minnet, med `NODE_ENV`
+ställt till `production`. Mutationskontrollen fällde 16 av 16 ändringar.
+
 ### En manuellt lagd AliExpress-order är osynlig tills numret kopplas (2026-09-01)
 
 Order 10025: lagd för hand i AliExpress konsumentkassa (kampanj/kupong
@@ -286,6 +368,30 @@ grenen. **Vår rutt är alltså en leveransberoende sedan dess** — går den s�
 uteblir inte bara spårningssidan utan också leveransmejlen för de paket 17TRACK
 inte ser.
 
+### Styckegods med Hellmann: källan bor i butiken (2026-12-13)
+
+Aosoms stora möbler kan gå som styckegods med Hellmann (road). Order 10398
+levererades 11 december men stod på "Registrerat" i Spåra paket, och inget
+levererat-mejl gick. 17TRACK följer inte Hellmanns road-nummer, och vår
+`/api/tracking-events` känner bara AliExpress-ordrar.
+
+Källan bor i butiken (`headless-site`, PR #979), bredvid GLS-källan, och inte
+här: `lib/hellmann-track.ts` och `lib/hellmann-source.ts`. Både Spåra paket
+(`/api/track`) och leveranspollen (`/api/cron/ae-delivery-poll`) använder den.
+Motorn behövde ingen ändring. ☠️ Bygg ingen Hellmann-adapter i
+`/api/tracking-events`, för då frågas Hellmann två gånger för samma paket.
+
+- Det som slås upp är kollinumret (NVE) som `shipManually` skriver i
+  Wix-sändningen. Uppslaget går mot Hellmanns publika sökning
+  (`/public/api/v1/road/search?hps.collino=`). `carrier` i `shipManually` når
+  bara Wix-sändningens `shippingProvider`, inte tasken, och butiken behöver
+  det inte.
+- Efter två dygn utan händelser säger Spåra paket "Vi kan inte visa händelser
+  för det här paketet ännu" i stället för "Registrerat". Det gäller alla
+  fraktbolag.
+- Hela beskrivningen står i butikens CLAUDE.md, i avsnittet "Styckegods med
+  Hellmann".
+
 ### ☠️ Ett fullt CMS gör importen till en dubblettfabrik
 
 Ordningen i `lib/aosom/import-run.ts` är påtvingad: mappningen behöver
@@ -320,3 +426,38 @@ avsnitt.
 **Regeln: en pipeline med exakt en väg in behöver ett nät under sig.** Och den
 gamla, åttonde gången: ett fel som bara syns som en 500 i en cron ingen läser
 är ett fel ingen upptäcker.
+
+### ☠️ Morgonkollen mejlar inte längre (Leonard 2026-12-02)
+
+Leonard 2026-12-02 om morgonkollens dagliga mejl: *"vi behöver det inte"*.
+Han valde "inga mejl alls" framför "bara när något behöver dig", sedan han fått
+veta att november gav 10 gröna mejl och 11 "⚠️ behöver dig" (bland annat
+AliExpress-ordrar som väntade på att läggas, en publicerad VEVOR-sida som inte
+får säljas och återbetalningar att granska).
+
+**Så fungerar det nu.** `/api/cron/order-guard` körs varje morgon 04:45 UTC som
+förut: fynden byggs, audit-raden `order-guard` skrivs med räknarna, och svaret
+bär ämnesraden. Men cronen skickar inget mejl (`email: "avstängt"` i
+audit-raden). Mejlet går bara att få på begäran med `?mejla=1`: workflowen
+**"Order guard (manuell trigger)"** med `mejla` ikryssat. Workflowens logg är
+publik och visar bara ämnesrad och räknare. Detaljerna finns bara i mejlet.
+
+**Följden, uttryckligen.** Inget av det här når längre Leonard av sig självt:
+
+- betalda ordrar utan leveransuppgift, ordrar som väntar på att läggas eller
+  betalas hos AliExpress (som annullerar obetalda efter ungefär ett dygn),
+  sena leveranser och ordrar som kräver granskning. De syns i `/admin`.
+- spårningsfel, en synk som inte kört, en utgången AliExpress-token och
+  VEVOR-sidor som är publicerade utan produktsäkerhet eller inte får säljas.
+  De syns bara i mejlet på begäran.
+- att vakten själv dött. Förr var ett uteblivet morgonmejl larmet. Nu syns det
+  bara som en saknad audit-rad eller i Vercels körlogg.
+
+Nätet under orderpipelinen (`/api/cron/order-backfill`) larmar fortfarande via
+mejl när det hittar en order som saknas: det är ett händelselarm, inte ett
+dagligt mejl. Butikens dagliga "God morgon"-mejl (`/api/cron/morning-email` i
+butikens `vercel.json`) togs bort samma dag.
+
+`lib/orders/morgonkoll-mejlar-inte.test.ts` fäller om cronen börjar mejla igen,
+om vakten slutar köra eller om workflowen mejlar utan att `mejla` är ikryssat.
+Ska mejlet tillbaka är det ett beslut av Leonard, inte en lagning.

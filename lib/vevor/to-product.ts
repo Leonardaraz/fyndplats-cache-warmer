@@ -56,6 +56,12 @@ export type Hinder =
   | "borta"
   | "misslyckad"
   | "gammal"
+  /**
+   * VEVOR har slutat sälja artikeln (`Discontinued`, lib/vevor/sida.ts,
+   * 2026-12-10). Den importeras inte, och den följer inte med i en familj som
+   * slutsåld variant: en slutsåld kommer tillbaka, en utgången gör det inte.
+   */
+  | "utgatt"
   /** Snittet under 3,8 med minst fem recensioner. */
   | "lagt_betyg"
   /** Avläsningen är från före steg 8 och bär inget betyg: väntar på nästa läsning. */
@@ -108,6 +114,7 @@ export function importhinder(a: Avlasning, nu: number): Hinder | null {
   if (a.misslyckadAt && Date.parse(a.misslyckadAt) >= Date.parse(a.lastAt)) return "misslyckad";
   const alder = nu - Date.parse(a.lastAt);
   if (!Number.isFinite(alder) || alder > MAX_ALDER_IMPORT_MS || alder < -60_000) return "gammal";
+  if (a.utgatt) return "utgatt";
   if (!a.levererasTillSe || a.flode !== VART_FLODE || a.status === "ej_levererbar") return "ej_levererbar";
   if (a.status !== "i_lager" || !(a.saldo > 0)) return "ej_i_lager";
   return betygshinder(a) ?? spechinder(a) ?? recensionshinder(a);

@@ -10,8 +10,13 @@ name: VEVOR — lägg ett syskon som färg, storlek, längd eller förpackning p
 #     varden = "Storlek=813 mm" eller "Färg=Grå; Storlek=120 cm".
 #   - Sidans värde (varden_behall) behövs bara på en axel sidan får för
 #     FÖRSTA gången. Sedan står sidans val i Wix och i mappningen.
-#   - En ny axel heter Färg, Mönster, Storlek, Längd eller Förpackning. En familj från
-#     importen behåller sina egna axelnamn.
+#   - Skriv värdet med det axelnamn sidan redan har: på en sida med Mått anges
+#     Mått=…, annars stoppar saknar_varde_utkast:Mått.
+#   - En ny axel heter Färg, Mönster, Storlek, Mått, Diameter, Längd eller
+#     Förpackning och döps efter sort (2026-12-11): Storlek med mått i flera led
+#     blir Mått, och planen varnar. Listan Storlek delas av hela butiken och är
+#     nästan full (docs/claude/49-valtaket.md). En familj från importen behåller
+#     sina egna axelnamn.
 #   - En variant per körning — kör igen för nästa syskon.
 #   - Ligger givaren UTE krävs omdirigera=ja: dess adress omdirigeras hit och
 #     den avpubliceras. Recensionerna kopieras alltid, med givarens variant.
@@ -54,7 +59,7 @@ on:
         required: true
         type: string
       varden:
-        description: "Givarens värden, t.ex. Storlek=813 mm eller Färg=Grå; Storlek=120 cm"
+        description: "Givarens värden med sidans axelnamn, t.ex. Storlek=813 mm, Mått=120 x 60 cm eller Färg=Grå; Storlek=120 cm"
         required: true
         type: string
       varden_behall:

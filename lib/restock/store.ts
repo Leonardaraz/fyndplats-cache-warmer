@@ -77,6 +77,26 @@ async function save(id: string, data: Record<string, unknown>): Promise<void> {
   }
 }
 
+interface WixRad {
+  id?: string;
+  data?: Omit<RestockSubscriber, "id"> & { _id?: string };
+}
+
+/**
+ * Bevakaren ur Wix egen rad.
+ *
+ * ☠️ ID:T HETER `_id` I WIX, INTE `id`. Raden lämnades förut som den var, och
+ * `id` blev `undefined`: mejlet gick iväg men ingen bevakare bockades av
+ * (hittat 2026-12-24, då 0 av 60 var stämplade). Bara våra egna fält följer
+ * med, så att Wix systemfält inte sparas tillbaka som data.
+ */
+function tillBevakare(rad: WixRad | undefined): RestockSubscriber | null {
+  const id = rad?.data?._id ?? rad?.id;
+  if (!rad?.data || !id) return null;
+  const { productId, email, subscribedAt, notifiedAt } = rad.data;
+  return { id, productId, email, subscribedAt, notifiedAt: notifiedAt ?? null };
+}
+
 async function get(id: string): Promise<RestockSubscriber | null> {
   const url = `${WIX_BASE}/data/v2/items/${encodeURIComponent(id)}?dataCollectionId=${encodeURIComponent(COL)}`;
   const res = await fetch(url, { method: "GET", headers: headers() });
@@ -88,8 +108,8 @@ async function get(id: string): Promise<RestockSubscriber | null> {
     }
     throw new Error(`Wix Data get ${COL} (${res.status}): ${text.slice(0, 300)}`);
   }
-  const body = (await res.json()) as { dataItem?: { data?: RestockSubscriber } };
-  return body.dataItem?.data ?? null;
+  const body = (await res.json()) as { dataItem?: WixRad };
+  return tillBevakare(body.dataItem);
 }
 
 async function query(
@@ -120,8 +140,8 @@ async function query(
     }
     throw new Error(`Wix Data query ${COL} (${res.status}): ${text.slice(0, 300)}`);
   }
-  const body = (await res.json()) as { dataItems?: { data?: RestockSubscriber }[] };
-  return (body.dataItems ?? []).map((d) => d.data).filter((d): d is RestockSubscriber => Boolean(d));
+  const body = (await res.json()) as { dataItems?: WixRad[] };
+  return (body.dataItems ?? []).map(tillBevakare).filter((d): d is RestockSubscriber => d !== null);
 }
 
 export type SubscribeOutcome = "subscribed" | "already_subscribed" | "resubscribed";
@@ -182,9 +202,12 @@ export class RestockStore {
   /** Stämplar notifiedAt på en lista av prenumeranter (efter skickat mejl). */
   async markNotified(ids: string[], at = new Date().toISOString()): Promise<void> {
     for (const id of ids) {
+      // Ett tomt id betyder att kunden fått mejlet men inte går att bocka av. Säg till.
+      if (!id) throw new Error("bevakaren saknar id och kan inte stämplas");
       const existing = await get(id);
       if (!existing) continue;
-      await save(id, { ...existing, notifiedAt: at });
+      const { id: _id, ...falt } = existing;
+      await save(id, { ...falt, notifiedAt: at });
     }
   }
 }

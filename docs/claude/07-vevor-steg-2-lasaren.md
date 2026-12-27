@@ -60,7 +60,8 @@ Elva egenskaper som inte ska tas bort:
    artikeln okänd när avläsningen är äldre än 12 timmar, när läsaren är fryst,
    och direkt när senaste försöket misslyckades (`misslyckadAt`: tidsgräns,
    tolkningsfel, en första 404, en spärr i robots.txt). En giltig läsning
-   nollar det.
+   nollar det. En utgången vara (`Discontinued`) är inte okänd utan slut, se
+   avsnittet om utgångna varor nedan (2026-12-10).
 5. ☠️ **Fem spärrar skriver ingen avläsning från körningen:** en kontrollsida
    (tio kända produkter, varje körning) saknar pris, lager eller
    artikelnummer; tre kontrollsidor är slutsålda; fler än 10 % otolkbara;
@@ -266,3 +267,72 @@ står inte i fliken.
 Befintliga familjeutkast rättas av samma workflow som ovan: planen räknar dem i
 `attByta`, och fliken byts ut från rubriken till nästa rubrik. Varje artikel ska
 vara läst med den nya läsaren (`ej_omlast` annars).
+
+### ☠️ En utgången vara (`Discontinued`) är slut, inte okänd (2026-12-10)
+
+Leonards knappmaskin stod i lager hos oss fast VEVOR:s sida visade den som
+utgången ("Avbryta" i stället för köpknappen). VEVOR märker en vara som inte
+säljs längre med availability `Discontinued` i JSON-LD. Läsaren kände bara
+`InStock` och `OutOfStock`, så sidan blev tolkningsfelet
+`okand_tillganglighet`, och ett tolkningsfel rör aldrig lagret (egenskap 4
+ovan). Varan stod kvar i lager så länge den varit utgången.
+
+Knappmaskinen är en familj med fyra artiklar. Två är slutsålda och lästes rätt
+(saldo 0). De två andra är utgångna: senaste giltiga läsningen var 24 november
+med saldo 18 och 61, och varje läsning sedan dess var tolkningsfelet. Synken
+fick beskedet okänt för dem och lät 18 och 61 stå kvar, så produkten stod i
+lager. På VEVOR:s engelska sida står "Out of stock", på den svenska "Avbryta",
+och ingen av dem har köpknapp.
+
+Mätt samma kväll, bara läsning:
+
+| | |
+|--:|---|
+| 257 | sidor med `tolkningsfel:okand_tillganglighet` (15 590 `ok`) |
+| 257 av 257 | hade availability `Discontinued` när de hämtades, och den nya läsaren läser alla 257 som slut |
+| 31 | av dem visar `stock` över noll, upp till 1 360 |
+| 135 | av de 257 bär våra produkter, 115 produkter i Wix |
+| 36 | av de 115 produkterna stod i lager hos oss, helt eller för någon variant |
+| 9 | av dem synliga i butiken (för två av dem gällde det en variant av flera) |
+| 215 | avläsningar där senaste försöket var tolkningsfelet; 21 av dem sa i lager vid den förra giltiga läsningen, 194 slut |
+
+Alla 31 utgångna sidor med lager kvar renderades i Chromium: ingen hade en
+köpknapp, alla 31 visade "Avbryta". 40 vanliga publicerade sidor tolkas exakt
+likadant med och utan rättelsen. I odlingstältets familj länkar syskonet som
+fortfarande säljs inte den utgångna storleken (`DETAIL_ATTR_LINK`).
+
+Läsarens alla 16 354 sidor samma kväll: 15 590 `ok`, 482 `saknas` (480 aldrig
+lästa, 479 redan borta, ingen synlig produkt i lager), 257 utgångna och 25
+`saknar_sku` (aldrig lästa, ingen produkt: 13 med plus i artikelnumret och 12
+med andra tecken, som läsaren avvisar med flit). Inga andra tolkningsfel.
+
+Regeln sedan dess (`tolkaProduktsida`, `lib/vevor/sida.ts`):
+
+1. ☠️ `Discontinued` är slut: saldot blir **0**, vad sidan än skriver, och
+   avläsningen bär `utgatt: true`. Synken får beskedet `slut` och nollar
+   lagret som för en slutsåld vara. Sidan ligger kvar, som för en borttagen
+   AliExpress-listning.
+2. ☠️ Allt annat än `InStock`, `OutOfStock` och `Discontinued` är fortfarande
+   okänt (`PreOrder`, `LimitedAvailability`, tomt), och en utgången sida som
+   saknar pris eller lager likaså.
+3. Spärrarna gäller utgångna sidor som slutsålda: tre utgångna kontrollsidor i
+   en körning, eller fler än 40 % slutsålda bland varor som var i lager förut,
+   stoppar körningen. Ett VEVOR som plötsligt visar allt som utgånget fångas
+   alltså av samma spärr som ett som visar allt som slutsålt. Bara 21 av de
+   utgångna var i lager vid förra giltiga läsningen, så spärren mot slutsålda
+   (fler än 40 % av minst 20) nås inte av dem.
+4. ☠️ En utgången artikel importeras inte och följer inte med i en familj
+   (hindret `utgatt`, `importhinder` i `lib/vevor/to-product.ts`), och
+   sammanslagningen tar den inte som givare (`utkast_utgangen_hos_vevor`). En
+   slutsåld syskon följer fortfarande med med saldo 0, för den kan komma
+   tillbaka. En utgången gör det inte.
+
+Efter deployen: de utgångna sidorna läses om i sin vanliga takt (heta varje
+timme, publicerade var fjärde, utkast en gång per dygn), och synken nollar
+lagret i körningen efter. Avläsningarna vars senaste försök var tolkningsfelet
+ska falla från 215 mot noll inom ett dygn. ☠️ `okantBesked` i synkens rad
+faller bara med de utgångna: de flesta okända beskeden är utkast som läses en
+gång per dygn, och en avläsning äldre än tolv timmar är okänd med flit (6 185
+av 15 807 avläsningar vid mätningen, 39 %). **Inte gjort, med flit:** en egen etikett "Utgått" i
+butiken eller att bevakare av en utgången vara får besked. Varan visas som slut
+i lager tills Leonard bestämt något annat.

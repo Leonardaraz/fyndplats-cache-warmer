@@ -214,6 +214,24 @@ describe("en vanlig körning", () => {
     expect(Date.parse(r.nastaLasning) - START).toBe(24 * TIMME);
   });
 
+  it("☠️ en utgången vara skrivs som slut med saldo 0, och synken får beskedet slut (2026-12-10)", async () => {
+    // Som knappmaskinen: förra giltiga avläsningen sa i lager, och varje läsning
+    // efter den var ett tolkningsfel (okand_tillganglighet), så synken såg den
+    // som okänd och lät lagret stå kvar.
+    laggIKon(1);
+    m.lager.avlasningsrader.set(
+      skuFor(1),
+      testAvlasning({ sku: skuFor(1), webbId: wid(1), status: "i_lager", misslyckadAt: iso(START - TIMME) }),
+    );
+    m.svar.set(1, sida(1, { lager: 115, tillganglighet: "https://schema.org/Discontinued" }));
+    const s = await kor();
+    expect(s).toMatchObject({ utfall: "klar", giltiga: 1, slutsalda: 1, iLager: 0, tolkningsfel: {} });
+    const a = m.lager.avlasningsrader.get(skuFor(1))!;
+    expect(a).toMatchObject({ status: "slut", saldo: 0, utgatt: true, misslyckadAt: null });
+    expect(m.lager.sidrader.get(wid(1))).toMatchObject({ senastUtfall: "ok" });
+    expect(vevorRad(a, START, false)).toMatchObject({ status: "slut", saldo: 0 });
+  });
+
   it("en aldrig läst sida blir utkast efter första läsningen", async () => {
     m.lager.sidrader.set(wid(1), rad(1, { klass: "katalog", sku: null }));
     await kor();

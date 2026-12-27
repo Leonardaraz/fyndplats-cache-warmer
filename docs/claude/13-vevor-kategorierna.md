@@ -92,7 +92,8 @@ avdelning och underkategori. Första regel som passar vinner.
   dryckesdispenser är värme. Märkningen görs som för vapenskåpen, på alla
   VEVOR-rader och i samma steg, och en publicerad spritapparat räknas i
   `spritapparat.publicerade`. Morgonmejlet listar synliga vapenskåp och
-  spritapparater för sig ("VEVOR-SIDOR SOM INTE FÅR SÄLJAS"). Bryggutrustning
+  spritapparater för sig ("VEVOR-SIDOR SOM INTE FÅR SÄLJAS"), men mejlas bara på
+  begäran sedan 2026-12-02 (39-orderpipelinen.md). Bryggutrustning
   utan destillator (jästankar, bryggsystem, kittlar) säljs som vanligt.
 - **Publiceringsspärren** (`lib/publicering.ts`) vägrar ett märkt vapenskåp och
   en märkt spritapparat på alla vägar, före GPSR, och kön visar "🔒 Vapenskåp,
@@ -182,7 +183,8 @@ Kvar, med flit:
 flyttar produktens `updatedDate` (inte mätt) ser butikens cron
 `uppdatera-andrade` tusentals ändrade produkter, och över 3 000 på elva minuter
 kapar den fönstret: de äldsta ändringarna, också prisändringar på synliga
-sidor, väntar då på säkerhetsnätet (sex timmar). Mät `updatedDate` på en
+sidor, väntar då på säkerhetsnätet (ett dygn sedan 2026-12-13, sex timmar
+dessförinnan). Mät `updatedDate` på en
 kopplad produkt efter första varvet och läs butikens logg efter `[uppdatera]
 fler än`.
 

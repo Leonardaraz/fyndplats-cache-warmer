@@ -103,6 +103,86 @@ LEV = (r"\b([Ll]everant[öo]r\w*|[Tt]illverkaren anger|vi vet inte|enligt uppgif
        r"|i underlaget för|[Uu]nderlaget för (?:just )?(?:den|det) här"
        r"|[Mm]askinsatt\w*)\b")
 HOMO = r"[Ѐ-ӿͰ-Ͽ]"
+# ☠️ INGA NEGATIVA MENINGAR OM VAD SIDAN SAKNAR (Leonard 2026-12-13: "du skriver inte det
+# finns ingen uppgift om", "vi skriver inte negativa saker"). Serveringsbrickans flik
+# Produktsäkerhet sa att källan saknade intyg och att sidan inte bekräftade något, och
+# samma slags meningar låg på drygt 1 300 sidor (VEVOR-rundorna 199 och framåt och de
+# äldre Aosom-sidorna). De städades 2026-12-13 (tools/seo-negativt/negativt.js).
+# LEV ovan tog "framgår inte", "anges inte" och "kan inte garantera", men inte
+# "Det finns ingen uppgift om", "Källan innehåller ingen" eller "Sidan lovar ingen".
+#
+# ⚠️ MÖNSTRET ÄR MEDVETET SNÄVT. Det fäller bara meningar om LUCKOR I UPPGIFTERNA. En
+# egenskap hos varan är ingen lucka och får stå: "Det finns ingen motor att ladda",
+# "Materialet innehåller inga ftalater", "Paketet innehåller inte batterier", "Stolen
+# saknar armstöd", "Ingen montering krävs", "högra sidan har inga hyllplan". Den första
+# versionen av rensaren (inte grinden) tog just de meningarna bort på ca hundra sidor
+# innan det upptäcktes. Testet i lib/polish/gatelib.test.ts kräver båda hållen.
+# "Uppgifterna skiljer sig åt" är en annan fråga (motstridiga källor) och står INTE här.
+_NEG = r"(?:inte|ingen|inget|inga|ej)"
+_SUBJ = (r"(?:källan|specifikationen|beskrivningen|beskrivningarna|punkterna|punktlistan|namnet|titeln"
+         r"|säljbilden|säljbilderna|måttbilden|produktdata|produktdatan|bilderna|bilden|fotona|fotot|underlaget)")
+_VERB = (r"(?:innehåller|anger|nämner|saknar|har|säger|listar|skriver|lovar|bekräftar|återger|garanterar"
+         r"|ger|visar|specificerar|beskriver|redovisar|förklarar)")
+NEGATIV = (r"(?i)(?<!\w)(?:"
+           r"det (?:finns|fanns) (?:ingen|inga|inget) (?:\w+ )?(?:uppgift\w*|information\w*|angiv\w+|intyg\w*"
+           r"|dokumentation\w*|belägg|provning\w*|källa|källor|data)"
+           r"|" + _SUBJ + r" " + _VERB + r" (?:därför |dessutom |heller )?" + _NEG +
+           r"|" + _SUBJ + r" " + _NEG + r" " + _VERB +
+           r"|sidan (?:lovar|bekräftar|återger|anger|nämner|garanterar|specificerar|redovisar|förklarar)"
+           r" (?:därför |dessutom |heller )?" + _NEG +
+           r"|sidan " + _NEG + r" (?:lovar|bekräftar|återger|anger|nämner|garanterar|specificerar|redovisar|förklarar)"
+           r"|vi (?:anger|skriver|nämner|lovar|bekräftar) (?:därför |dessutom |heller )?(?:inte|ingen|inget|inga)"
+           r"|(?:nämner|redovisar|specificerar|förklarar|listar) (?:ingen|inga|inget|inte)"
+           r"|(?:bekräftar|lovar|garanterar) (?:därför |dessutom )?(?:inte|ingen|inget|inga|varken)"
+           r"|kan inte garanteras|garanteras inte|anges (?:inte|ingen|inga|inget)"
+           r"|(?:ingen|inga) (?:uppgift|uppgifter|information) (?:om|finns|är|på)"
+           r"|uppgift(?:en|er|erna)? (?:om [^.]{0,60} )?saknas|informationen saknas"
+           r"|saknas (?:uppgift|uppgifter|information)"
+           r"|(?:är|var) (?:inte|ej) (?:angiv\w+|specificerad\w*|uppgiv\w+)"
+           r"|återges inte|återger inte)(?!\w)")
+
+# ☠️ INGET KÄLLPRAT (Leonard 2026-12-23: "Fixa alla dom där texterna som inte var bra").
+# 1 760 publicerade sidor jämförde våra underlag med varandra i stället för att berätta om
+# varan: "Specifikationen anger 88 cm, medan en punkt säger 90", "Bilderna visar …", "Hjulen
+# anges vara tysta". De skrevs om för hand. Regeln hade stått i runbooken sedan 2026-12-13 men
+# ingen grind fällde formerna, så varje ny runda kunde göra om felet.
+#
+# Säger underlagen olika väljs talet som skyddar kunden (det större för yttermått, det mindre för
+# innermått och last), och valet nämns inte. Se docs/polish/runbook/05-skriv-texten.md.
+#
+# ⚠️ Mätt mot sidorna själva 2026-12-24: minst 99 av 100 gamla texter fälls och ingen av de nya
+# (kallprat-grind.test.ts bygger om dem och räknar). Orden med två betydelser fälls bara som
+# avsändare: "Specifikationen anger" men inte "Tekniska specifikationer", "sidan anger" men inte
+# "på sidan av" eller "märkningen på sidan anger", "punkterna säger" men inte "smörj punkterna". "Källan" och "måttbilden" står
+# inte ensamma i mönstret: avfallskärlen sorterar "direkt vid källan", och en paviljong får
+# hänvisa till måttbilden i galleriet.
+# livegrind.py kör den inte på hela sidan: kundernas recensioner säger "precis som beskrivningen".
+_AVS = (r"(?:källan|källorna|specifikation(?:en|stabellen)|produktspecifikationen|(?:produkt)?beskrivning(?:en|arna)"
+        r"|punkterna|(?:en|ena|andra|första|sista) punkt(?:en)?|punkten|rubriken|(?:produkt)?namnet|titeln"
+        r"|(?:produkt)?texten|texterna|tabellen|måttraden|faktarutan|databladet"
+        r"|(?:tillbehörs|innehålls|pack|leverans)listan|utkastet|(?<!på )sidan"
+        r"|(?:mått|produkt|pack|innehålls|tillbehörs|monterings)?bild(?:en|erna)|måttritning(?:en|arna)|foto(?:t|na))")
+_SAGER = r"(?:anger|angav|uppger|nämner|noterar|säger|skriver|kallar|listar|räknar upp|redovisar|återger)"
+KALLPRAT = (r"(?i)(?<!\w)(?:"
+            # Ord som bara kan betyda vårt underlag.
+            r"källtext\w*|punktlist(?:a|an|or|orna)|säljbild\w*|säljtext\w*|produktnamnet|specifikationens"
+            # Avsändaren: "enligt punkterna", "specifikationen anger", "punkterna och beskrivningen nämner".
+            r"|enligt (?:\w+ )?" + _AVS +
+            r"|" + _AVS + r" (?:och (?:\w+ )?" + _AVS + r" )?(?:också |även |däremot |själv )?" + _SAGER +
+            r"|(?:i|på) (?:specifikationen|beskrivningen|titeln|rubriken|tabellen|måttraden) (?:står|anges|nämns)"
+            # Bilden som avsändare. En sida som visar bilderna behöver inte berätta vad som syns på dem.
+            r"|(?:bild(?:en|erna)|foto(?:t|na)) visar"
+            r"|(?:en|ett|två|tre|fyra|flera|andra|första|den|det|varje) (?:bild(?:en|er)?|foto(?:t|n)?) visar"
+            r"|vad (?:visas på|visar) bilderna"
+            r"|på (?:\w+ av )?(?:bild(?:en|erna)|foto(?:t|na)|en bild|ett foto) (?:syns|sitter|står|ligger|hänger)"
+            # Tvivlet: varan har en egenskap, den "anges" inte ha den.
+            r"|anges (?:vara|som|till|ha|olika|också|även|passa|klara|tåla|bära|rymma|hålla|ge|kunna|ta|fungera|räcka"
+            r"|skydda|minska|dämpa|motstå|motverka|förhindra|förlänga|expandera)|uppges|beskrivs som|normer anges"
+            r"|nämns (?:i|på|bland|bara|inte|också)|tillverkarens (?:tabell|uppgift\w*|siffr\w+)"
+            # Två uppgifter ställda mot varandra.
+            r"|står olika|(?:uppgifterna|värdena|siffrorna) (?:skiljer sig|går isär)|motsäger"
+            r"|uppgifterna (?:[^.<]{0,40} )?stämmer inte|stämmer inte (?:helt |exakt )?överens"
+            r")(?!\w)")
 
 # ☠️ RUNDANS EGNA ORD NÅR KUNDEN (2026-09-27). "Det här är rundans enda
 # gungstol utan trä", "rundans minsta tomte", "den djupaste bakåtlutningen i
@@ -501,7 +581,7 @@ MODELLNR = (r"\b(?:[Aa]rtikelmodell(?:nummer)?|[Mm]odellnummer|[Mm]odellnr|[Pp]r
             r"|\bModell\s*:(?:\s|<[^>]*>)*(?=[A-Z0-9.-]*\d)[A-Z0-9][A-Z0-9.-]{2,}\b")
 
 GRINDAR = [("HUSMÄRKE", MARKEN_I), ("ARTIKELNUMMER", ARTNR), ("MODELLNUMMER", MODELLNR), ("FRAKTLAND", LAND),
-           ("LEVERANTÖR", LEV), ("TYSK REST", TYSKA), ("STAVNING", STAV),
+           ("LEVERANTÖR", LEV), ("NEGATIV", NEGATIV), ("KÄLLPRAT", KALLPRAT), ("TYSK REST", TYSKA), ("STAVNING", STAV),
            ("HOMOGLYF", HOMO), ("INTERNT ORD", INTERNT), ("SYMBOL", SYMBOL),
            ("OSYNLIGT TECKEN", OSYNLIG)]
 

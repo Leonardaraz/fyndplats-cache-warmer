@@ -5,6 +5,7 @@ import { isDryRun } from "../audit";
 import { skapaWixAnrop } from "../polish/skrivplan-wix";
 import { KOSTNAD_EJ_LASBAR, KOSTNADSFALT, arKostnadNekadSvar, variantsInfoMedKostnad } from "./produkt-kostnad";
 import { refreshVariantMedia } from "./variant-media";
+import { isSwatchOption } from "./option-render";
 
 // Exporterad så read-only-moduler (t.ex. lib/wix/prune-customizations.ts) kan
 // återanvända bas-URL + auth-headers utan att duplicera dem.
@@ -100,10 +101,6 @@ export function wixHeaders(): Record<string, string> {
   return headers;
 }
 
-/** En option blir färg-swatch om alla dess val har en colorCode. */
-function isSwatchOption(o: { choices: { colorCode?: string }[] }): boolean {
-  return o.choices.length > 0 && o.choices.every((c) => Boolean(c.colorCode));
-}
 
 /** Bygger V3-request-body från vårt interna produktformat. */
 export function buildCreateProductBody(input: WixProductInput): Record<string, unknown> {

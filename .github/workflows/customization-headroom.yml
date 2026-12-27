@@ -2,10 +2,12 @@ name: Wix customization headroom
 
 # Pingar /api/cron/customization-headroom en gång i veckan (READ-ONLY). Endpointen
 # loggar hur fulla butikens delade variant-listor (customizations) är och VARNAR för
-# dem som närmar sig Wix:s hårda 100-vals-tak — så vi ser i god tid när en lista riskerar
+# dem som närmar sig Wix hårda tak på 1 000 val (larm vid 900) — så vi ser i god tid när en lista riskerar
 # att börja neka importer (i stället för att upptäcka det vid en 400 i kassan).
 #
-# Muterar INGENTING — bara läser + loggar. Senare faser (auto-prune) får egna workflows.
+# Muterar ingenting i butiken. Mejlar ett larm bara när en lista har något nytt (når 900,
+# minst 10 val till sedan förra larmet, eller full) och sparar larmets läge i en rad i
+# FyndplatsSyncMarkor (lib/wix/headroom-larm.ts). GitHub startar schemat ofta timmar sent.
 #
 # Använder GitHub Actions istället för Vercel Cron eftersom Vercel Hobby bara tillåter
 # daglig schemaläggning. Samma pattern som refresh-tokens.yml.

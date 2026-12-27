@@ -45,6 +45,16 @@ describe("importhinder", () => {
     expect(importhinder(testAvlasning({ lastAt: gammal }), NU)).toBe("gammal");
   });
 
+  it("☠️ en utgången artikel importeras inte och följer inte med i en familj (2026-12-10)", () => {
+    const utgangen = testAvlasning({ status: "slut", saldo: 0, utgatt: true });
+    expect(importhinder(utgangen, NU)).toBe("utgatt");
+    expect(medlemshinder(utgangen, NU)).toBe("utgatt");
+    // En slutsåld följer med i familjen, en utgången gör det inte.
+    expect(medlemshinder(testAvlasning({ status: "slut", saldo: 0 }), NU)).toBeNull();
+    // En misslyckad eller gammal avläsning säger inte om den fortfarande är utgången.
+    expect(importhinder({ ...utgangen, misslyckadAt: "2026-10-29T11:00:00.000Z" }, NU)).toBe("misslyckad");
+  });
+
   it("ett misslyckat försök före den giltiga avläsningen hindrar inte", () => {
     expect(importhinder(testAvlasning({ misslyckadAt: "2026-10-29T09:00:00.000Z" }), NU)).toBeNull();
   });

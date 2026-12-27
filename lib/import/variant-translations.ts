@@ -10,6 +10,8 @@
 // Universella värden (S/M/L/XL, antal, mått som "10cm") lämnas avsiktligt
 // oöversatta — de saknas i tabellen och faller därför tillbaka på råvärdet.
 
+import { STORLEK, valnamnEfterSort } from "./valnamn";
+
 export const AXIS_TRANSLATIONS: Record<string, string> = {
   color: "Färg",
   colour: "Färg",
@@ -1803,6 +1805,21 @@ export function buildTranslatorFromBase(
       m.set(raw, t);
     }
     valueByAxis.set(axis, m);
+  }
+  // ☠️ Valnamn efter sort (lib/import/valnamn.ts, docs/claude/49-valtaket.md): en
+  // ny produkts "Storlek" med bara mått i flera led heter "Mått", med bara volymer
+  // "Volym" och så vidare. Wix delade lista "Storlek" blev full 2026-12-11. Ett
+  // manuellt namn rörs inte, och ett namn som en annan axel redan har tas inte.
+  // Görs efter loopen: värdena är redan översatta, och options() och
+  // axisKeyedMap läser namnen härifrån, så allt följer med.
+  const slutnamn = new Set(axisName.values());
+  for (const [axis, namn] of axisName) {
+    if (namn !== STORLEK || manualAxes.has(axis)) continue;
+    const nytt = valnamnEfterSort(namn, [...(valueByAxis.get(axis)?.values() ?? [])]);
+    if (nytt === namn || slutnamn.has(nytt)) continue;
+    axisName.set(axis, nytt);
+    slutnamn.delete(namn);
+    slutnamn.add(nytt);
   }
   const tAxis = (axis: string) => axisName.get(axis) ?? baseAxis(axis);
   const tValue = (axis: string, value: string) => valueByAxis.get(axis)?.get(value) ?? baseValue(value);

@@ -11,9 +11,14 @@ import {
   planeraFlerartikel,
   LAGER_BUFFERT,
   MIN_FEED_RADER,
-  MAX_PRISANDRING_PCT,
+  STORT_PRISHOPP_PCT,
+  planeraPris,
   jamforelsePris,
   aterkomnaLagerrader,
+  PRIS_SAMTIDIGA,
+  STRYPNING_STOPP,
+  arStrypning,
+  medOmforsokVid429,
   type AosomSyncDeps,
   type SaldOrderrad,
 } from "./sync";
@@ -23,7 +28,7 @@ import type { AosomRow } from "./feed";
 import type { ProductMappingRecord } from "../store";
 import type { PricingRules } from "../import/types";
 import { computePriceWithRules } from "../import/pricing";
-import type { Leverantorsrad } from "../sync/leverantorsrad";
+import { AOSOM_PROFIL, type Leverantorsprofil, type Leverantorsrad } from "../sync/leverantorsrad";
 import { aosomArtikelbild } from "./artiklar";
 
 const FX = { eurToSek: 11.1, usdToSek: 10.5 };
@@ -320,69 +325,131 @@ describe("runAosomSync", () => {
     expect(priser[0].variant.wixVariantId).not.toBe("A-1");
   });
 
-  it("ett prishopp över taket BLOCKERAS och rapporteras", async () => {
-    // En frakt som råkat bli 0 eller ett grossistpris med fel decimal får aldrig
-    // nå kund. Automatiken är tvåvägs, inte blind.
-    const { d, priser } = deps({
+  it("☠️ Aosom har inget tak (Leonard 2026-11-25): ett prishopp över 40 % SKRIVS, och står i storaHopp", async () => {
+    // Fram till 2026-11-25 stoppades hoppet och väntade på ett godkännande. Nu
+    // följer priset regelpriset, och raden säger vilka priser som hoppade.
+    const { d, priser, sparade } = deps({
       fetchFeed: async () => feedMed(rad("A-1", { wholesaleEur: 400 })),
       listAosom: async () => [mappning("A-1")],
     });
     const s = await runAosomSync(d, { dryRun: false });
-    expect(priser).toHaveLength(0);
-    expect(s.varningar).toHaveLength(1);
-    expect(s.varningar[0].sku).toBe("A-1");
-    // ☠️ Det publika id:t följer med — det är vad workflowen skriver ut.
-    // Artikelnumret stannar i svaret och når aldrig den publika loggen.
-    expect(s.varningar[0].wixProductId).toBe("wix-A-1");
-    expect(Math.abs(s.varningar[0].andringPct)).toBeGreaterThan(MAX_PRISANDRING_PCT);
+    expect(priser).toHaveLength(1);
+    expect(s.varningar).toEqual([]);
+    expect(s.godkandaHopp).toEqual([]);
+    expect(s.storaHopp).toEqual([expect.objectContaining({ wixProductId: "wix-A-1", fran: BASPRIS, till: priser[0].pris })]);
+    expect(Math.abs(s.storaHopp[0].andringPct)).toBeGreaterThan(STORT_PRISHOPP_PCT);
+    // ☠️ Bara det publika id:t och beloppen: raden skrivs i en publik logg.
+    expect(Object.values(s.storaHopp[0])).not.toContain("A-1");
+    expect(Object.keys(s.storaHopp[0]).sort()).toEqual(["andringPct", "fran", "till", "wixProductId"]);
+    // Samma skrivväg som ett vanligt pris: mappningen följer butiken.
+    expect(sparade[0].variants[0].grossSek).toBe(priser[0].pris);
   });
 
-  describe("godkannPrisandring — en människa släpper taket för en produkt (2026-09-30)", () => {
-    // Gunghästens rosa: 1 199 kr i butiken, 699 kr enligt husets regel. Hoppet
-    // är −42 %, taket stoppar det, och Leonard godkände sänkningen.
-    const hopp = () =>
-      deps({
+  it("en torrkörning skriver inget men säger vilka stora hopp den skulle skriva", async () => {
+    const { d, priser } = deps({
+      fetchFeed: async () => feedMed(rad("A-1", { wholesaleEur: 400 })),
+      listAosom: async () => [mappning("A-1")],
+    });
+    const s = await runAosomSync(d, { dryRun: true });
+    expect(priser).toHaveLength(0);
+    expect(s.storaHopp.map((h) => h.wixProductId)).toEqual(["wix-A-1"]);
+  });
+
+  it("ett hopp på högst 40 % skrivs utan att stå i storaHopp", async () => {
+    const { d, priser } = deps({
+      fetchFeed: async () => feedMed(rad("A-1", { wholesaleEur: 45 })),
+      listAosom: async () => [mappning("A-1")],
+    });
+    const s = await runAosomSync(d, { dryRun: false });
+    expect(priser).toHaveLength(1);
+    expect(s.storaHopp).toEqual([]);
+  });
+
+  it("godkannPrisandring gör ingenting utan tak: hoppet skrivs och räknas som stort, inte som godkänt", async () => {
+    for (const godkannPrisandring of [new Set(["wix-A-1"]), new Set(["wix-B-2"])]) {
+      const { d, priser } = deps({
         fetchFeed: async () => feedMed(rad("A-1", { wholesaleEur: 400 })),
         listAosom: async () => [mappning("A-1")],
       });
-
-    it("ett godkänt hopp skrivs och räknas för sig", async () => {
-      const { d, priser, sparade } = hopp();
-      const s = await runAosomSync(d, { dryRun: false, godkannPrisandring: new Set(["wix-A-1"]) });
-      expect(priser).toHaveLength(1);
-      expect(s.varningar).toHaveLength(0);
-      expect(s.godkandaHopp).toEqual([
-        expect.objectContaining({ wixProductId: "wix-A-1", fran: BASPRIS, till: priser[0].pris }),
-      ]);
-      expect(Math.abs(s.godkandaHopp[0].andringPct)).toBeGreaterThan(MAX_PRISANDRING_PCT);
-      // Samma skrivväg som ett vanligt pris: mappningen följer butiken.
-      expect(sparade[0].variants[0].grossSek).toBe(priser[0].pris);
-    });
-
-    it("☠️ KONTROLL: ett godkännande för en ANNAN produkt släpper inte taket", async () => {
-      const { d, priser } = hopp();
-      const s = await runAosomSync(d, { dryRun: false, godkannPrisandring: new Set(["wix-B-2"]) });
-      expect(priser).toHaveLength(0);
-      expect(s.varningar).toHaveLength(1);
-      expect(s.godkandaHopp).toEqual([]);
-    });
-
-    it("☠️ ett godkänt hopp bär aldrig artikelnumret — raden skrivs i en publik logg", async () => {
-      const { d } = hopp();
-      const s = await runAosomSync(d, { dryRun: true, godkannPrisandring: new Set(["wix-A-1"]) });
-      expect(s.godkandaHopp).toHaveLength(1);
-      expect(Object.values(s.godkandaHopp[0])).not.toContain("A-1");
-      expect(Object.keys(s.godkandaHopp[0]).sort()).toEqual(["andringPct", "fran", "till", "wixProductId"]);
-    });
-
-    it("ett hopp under taket räknas inte som godkänt, även när produkten är godkänd", async () => {
-      const { d, priser } = deps({
-        fetchFeed: async () => feedMed(rad("A-1", { wholesaleEur: 45 })),
-        listAosom: async () => [mappning("A-1")],
-      });
-      const s = await runAosomSync(d, { dryRun: false, godkannPrisandring: new Set(["wix-A-1"]) });
+      const s = await runAosomSync(d, { dryRun: false, godkannPrisandring });
       expect(priser).toHaveLength(1);
       expect(s.godkandaHopp).toEqual([]);
+      expect(s.storaHopp).toHaveLength(1);
+    }
+  });
+
+  describe("taket och godkännandet står kvar i motorn, för en profil som har ett tak", () => {
+    // Ingen leverantör har ett tak sedan 2026-11-25. Grenen prövas direkt mot
+    // `planeraPris` med Aosoms profil och det gamla taket på 40 %, så att ett
+    // tak är ett tal i en profil den dag det behövs igen. Gunghästens rosa
+    // (2026-09-30): 1 199 kr i butiken, 699 kr enligt regeln, och Leonard
+    // godkände sänkningen.
+    const MED_TAK: Leverantorsprofil = { ...AOSOM_PROFIL, maxPrisandringPct: 40 };
+    const pdeps = { fx: FX, rules: REGLER, now: () => Date.parse("2026-11-25T12:00:00.000Z") };
+    const dyr = landadKostnadSek(rad("A-1", { wholesaleEur: 400 }), FX.eurToSek);
+    const nagotDyrare = landadKostnadSek(rad("A-1", { wholesaleEur: 45 }), FX.eurToSek);
+    const plan = (landad: number, profil: Leverantorsprofil, tillat = false) =>
+      planeraPris(landad, null, profil, undefined, undefined, { pris: BASPRIS }, "A-1", pdeps, tillat);
+
+    it("över taket utan godkännande: inget pris, och raden står i varningar", () => {
+      const ut = plan(dyr, MED_TAK);
+      expect(ut.nyttPris).toBeNull();
+      expect(ut.varning).toMatchObject({ sku: "A-1", fran: BASPRIS });
+      expect(Math.abs(ut.varning!.andringPct)).toBeGreaterThan(40);
+      expect(ut.godkantHopp).toBeNull();
+      expect(ut.stortHopp).toBeNull();
+    });
+
+    it("över taket med godkännande: priset skrivs och räknas som godkänt, inte som stort", () => {
+      const ut = plan(dyr, MED_TAK, true);
+      expect(ut.nyttPris).toBeGreaterThan(BASPRIS);
+      expect(ut.varning).toBeNull();
+      expect(ut.godkantHopp).toEqual({ fran: BASPRIS, till: ut.nyttPris, andringPct: expect.any(Number) });
+      expect(ut.stortHopp).toBeNull();
+    });
+
+    it("☠️ taket gäller åt båda hållen: en sänkning över taket stoppas också (gunghästens rosa)", () => {
+      // Butiken står på det dubbla, regeln ger baspriset: −50 %.
+      const vanlig = landadKostnadSek(rad("A-1"), FX.eurToSek);
+      const butik = BASPRIS * 2;
+      const sank = (tillat: boolean) =>
+        planeraPris(vanlig, null, MED_TAK, undefined, undefined, { pris: butik }, "A-1", pdeps, tillat);
+
+      const utan = sank(false);
+      expect(utan.nyttPris).toBeNull();
+      expect(utan.varning).toEqual({ sku: "A-1", fran: butik, till: BASPRIS, andringPct: -50 });
+      expect(utan.godkantHopp).toBeNull();
+
+      const med = sank(true);
+      expect(med.nyttPris).toBe(BASPRIS);
+      expect(med.varning).toBeNull();
+      expect(med.godkantHopp).toEqual({ fran: butik, till: BASPRIS, andringPct: -50 });
+      expect(med.stortHopp).toBeNull();
+    });
+
+    it("under taket: priset skrivs, och ett godkännande räknas inte", () => {
+      const ut = plan(nagotDyrare, MED_TAK, true);
+      expect(ut.nyttPris).not.toBeNull();
+      expect(ut.godkantHopp).toBeNull();
+      expect(ut.stortHopp).toBeNull();
+    });
+
+    it("☠️ utan tak (profilerna i drift): samma hopp skrivs och står som stort", () => {
+      expect(AOSOM_PROFIL.maxPrisandringPct).toBeNull();
+      const ut = plan(dyr, AOSOM_PROFIL);
+      expect(ut.nyttPris).toBeGreaterThan(BASPRIS);
+      expect(ut.varning).toBeNull();
+      expect(ut.godkantHopp).toBeNull();
+      expect(ut.stortHopp).toEqual({ fran: BASPRIS, till: ut.nyttPris, andringPct: expect.any(Number) });
+    });
+
+    it("☠️ golvet för ett rimligt pris gäller med och utan tak: under 20 kr skrivs aldrig", () => {
+      for (const profil of [MED_TAK, AOSOM_PROFIL]) {
+        const ut = plan(1, profil, true);
+        expect(ut.nyttPris).toBeNull();
+        expect(ut.varning).toMatchObject({ sku: "A-1", fran: BASPRIS });
+        expect(ut.stortHopp).toBeNull();
+      }
     });
   });
 
@@ -546,20 +613,19 @@ describe("☠️ prissynken jämför mot Wix, inte mot mappningen", () => {
     expect(s.oforandrade).toBe(2);
   });
 
-  it("☠️ taket räknas mot BUTIKENS pris, inte mappningens", async () => {
+  it("☠️ hoppet räknas mot BUTIKENS pris, inte mappningens", async () => {
     // Butiken ligger så lågt att vägen tillbaka till regelpriset är ett stort
-    // hopp. Det ska hamna i varningar för mänskligt öga, inte skrivas rakt av.
+    // hopp. Sedan 2026-11-25 skrivs det, och raden säger vad kunden såg före.
     const lagt = Math.round(BASPRIS * 0.5);
     const { d, priser } = deps({
       listWixPriser: async () => wixPriser({ "wix-A-1": lagt }),
     });
     const s = await runAosomSync(d, { dryRun: false });
 
-    expect(priser).toHaveLength(0);
-    expect(s.varningar).toHaveLength(1);
-    expect(s.varningar[0].sku).toBe("A-1");
-    expect(s.varningar[0].fran).toBe(lagt);
-    expect(Math.abs(s.varningar[0].andringPct)).toBeGreaterThan(MAX_PRISANDRING_PCT);
+    expect(priser).toEqual([expect.objectContaining({ id: "wix-A-1", pris: BASPRIS })]);
+    expect(s.varningar).toEqual([]);
+    expect(s.storaHopp).toEqual([expect.objectContaining({ wixProductId: "wix-A-1", fran: lagt, till: BASPRIS })]);
+    expect(s.storaHopp[0].andringPct).toBeGreaterThan(STORT_PRISHOPP_PCT);
   });
 
   it("☠️ en produkt som saknas i butiken får INGET pris skrivet", async () => {
@@ -577,8 +643,8 @@ describe("☠️ prissynken jämför mot Wix, inte mot mappningen", () => {
     // sakna butikspris, och prissynken hade tystnat helt utan att någon märkte.
     const { d, priser } = deps({
       // Priset avviker 10 % från det synken räknar fram — utan spärren hade
-      // den här produkten definitivt fått ett nytt pris skrivet (10 % ligger
-      // under MAX_PRISANDRING_PCT). Med spärren skrivs ingenting.
+      // den här produkten definitivt fått ett nytt pris skrivet. Med spärren
+      // skrivs ingenting.
       listWixPriser: async () =>
         new Map([["wix-A-1", { priceSek: Math.round(BASPRIS * 1.1), variantCount: 1 }]]),
       listAosom: async () => [mappning("A-1", { aosomSyncedQty: 0 })],
@@ -919,28 +985,30 @@ describe("prisLast — låst pris", () => {
     expect(s.granskade).toBe(2);
   });
 
-  it("☠️ en låst rad hamnar ALDRIG i varningar", async () => {
-    // Grinden ligger FÖRE uträkningen med flit. Ett pris vi ändå inte tänker
-    // skriva ska inte kunna larma för ett hopp som aldrig skulle blivit av —
-    // ett falsklarm som alltid fyrar lär mottagaren att sluta läsa, och då är
-    // även det äkta larmet borta.
-    const LÅNGT_BORT = BASPRIS * 3; // > MAX_PRISANDRING_PCT åt endera hållet
+  it("☠️ en låst rad skrivs ALDRIG, hur långt priset än ligger från regeln, och står inte bland hoppen", async () => {
+    // Grinden ligger FÖRE uträkningen med flit. Sedan taket togs bort
+    // (2026-11-25) är låset det enda som håller ett pris kvar där Leonard satt
+    // det: ett pris vi inte tänker skriva ska varken skrivas eller stå i raden.
+    const LÅNGT_BORT = BASPRIS * 3;
     const låst = deps({
       listAosom: async () => [mappning("A-1", { prisLast: true })],
       listWixPriser: async () => wixPriser({ "wix-A-1": LÅNGT_BORT }),
     });
     const s = await runAosomSync(låst.d, { dryRun: false });
+    expect(låst.priser).toEqual([]);
     expect(s.varningar).toEqual([]);
+    expect(s.storaHopp).toEqual([]);
     expect(s.prisLasta).toBe(1);
 
-    // KONTROLL: utan låset ÄR det en varning — annars mäter testet ingenting.
+    // KONTROLL: utan låset skrivs regelpriset — annars mäter testet ingenting.
     const olåst = deps({
       listAosom: async () => [mappning("A-1")],
       listWixPriser: async () => wixPriser({ "wix-A-1": LÅNGT_BORT }),
     });
     const s2 = await runAosomSync(olåst.d, { dryRun: false });
-    expect(s2.varningar).toHaveLength(1);
-    expect(Math.abs(s2.varningar[0].andringPct)).toBeGreaterThan(MAX_PRISANDRING_PCT);
+    expect(olåst.priser).toEqual([expect.objectContaining({ id: "wix-A-1", pris: BASPRIS })]);
+    expect(s2.storaHopp).toEqual([expect.objectContaining({ wixProductId: "wix-A-1", fran: LÅNGT_BORT, till: BASPRIS })]);
+    expect(s2.storaHopp[0].andringPct).toBeLessThan(-STORT_PRISHOPP_PCT);
   });
 
   it("låset gäller BARA sin egen rad", async () => {
@@ -999,7 +1067,9 @@ describe("☠️ en levande fyndauktion äger priset (2026-10-13)", () => {
     expect(lager).toEqual([{ id: "wix-A-1", antal: S50 }]);
   });
 
-  it("☠️ en produkt i auktion hamnar ALDRIG i varningar", async () => {
+  it("☠️ en produkt i auktion får ALDRIG sitt pris skrivet, hur långt det än ligger från regeln", async () => {
+    // Sedan taket togs bort (2026-11-25) är auktionslåset det enda som håller
+    // synken borta från auktionens pris.
     const LÅNGT_BORT = BASPRIS * 3;
     const iAuktion = deps({
       lasAuktionsprodukter: async () => new Set(["wix-A-1"]),
@@ -1007,16 +1077,19 @@ describe("☠️ en levande fyndauktion äger priset (2026-10-13)", () => {
       listWixPriser: async () => wixPriser({ "wix-A-1": LÅNGT_BORT }),
     });
     const s = await runAosomSync(iAuktion.d, { dryRun: false });
+    expect(iAuktion.priser).toEqual([]);
     expect(s.varningar).toEqual([]);
+    expect(s.storaHopp).toEqual([]);
     expect(s.iAuktion).toBe(1);
 
-    // KONTROLL: utan auktion ÄR det en varning.
+    // KONTROLL: utan auktion skrivs regelpriset.
     const utan = deps({
       listAosom: async () => [mappning("A-1")],
       listWixPriser: async () => wixPriser({ "wix-A-1": LÅNGT_BORT }),
     });
     const s2 = await runAosomSync(utan.d, { dryRun: false });
-    expect(s2.varningar).toHaveLength(1);
+    expect(utan.priser).toEqual([expect.objectContaining({ id: "wix-A-1", pris: BASPRIS })]);
+    expect(s2.storaHopp).toHaveLength(1);
   });
 
   it("☠️ en sammanslagen sida i auktion får inget pris på NÅGON färg", async () => {
@@ -1146,16 +1219,18 @@ describe("☠️ ej skeppbar rad — fraktsentinelen gatas i SYNKEN, inte bara v
 
   it("☠️ hamnar INTE i `varningar` — det är ett känt tillstånd, inte ett larm", async () => {
     // Det här är testet som fäller om grinden tas bort: utan den räknas
-    // sentinelfrakten in, hoppet spränger MAX_PRISANDRING_PCT och raden dyker
-    // upp som en varning varje natt. Ett falsklarm som alltid fyrar lär
-    // mottagaren att sluta läsa — samma argument som bakom `regelGäller`.
-    const { d } = deps({
+    // sentinelfrakten in. Före 2026-11-25 stoppade taket det hoppet och raden
+    // fyrade en varning varje natt. ☠️ Sedan taket togs bort är grinden den
+    // ENDA spärren: utan den skrivs ett pris på tiotusentals kronor.
+    const { d, priser } = deps({
       fetchFeed: async () => feedMed(rad("A-1", { seFreightEur: SENTINEL }), rad("B-2")),
     });
 
     const s = await runAosomSync(d, { dryRun: false });
 
     expect(s.varningar).toHaveLength(0);
+    expect(s.storaHopp).toEqual([]);
+    expect(priser.map((p) => p.id)).not.toContain("wix-A-1");
   });
 
   it("☠️ räknas INTE som slutsåld — 'Aosom har slut' och 'skickas inte hit' är olika besked", async () => {
@@ -1277,7 +1352,7 @@ describe("konkurrentregeln — pris mot dealproffsen (2026-09-15)", () => {
     expect(s.konkurrentGolv).toBe(1);
   });
 
-  it("målet över taket → taket gäller, och hoppet håller sig under MAX_PRISANDRING_PCT", async () => {
+  it("målet över taket → konkurrentregelns tak gäller, och hoppet blir inget stort hopp", async () => {
     // Landad 832,50 → tak 1 248,75 → charm9 nedåt 1 239. Deras 2 000 hade gett 1 960.
     const { d, priser } = deps({
       listAosom: async () => [mappning("A-1", { prisgrupp: "A", konkurrent: farskt(2000) })],
@@ -1287,7 +1362,8 @@ describe("konkurrentregeln — pris mot dealproffsen (2026-09-15)", () => {
     expect(priser).toEqual([expect.objectContaining({ id: "wix-A-1", pris: 1239 })]);
     expect(s.konkurrentTak).toBe(1);
     expect(s.varningar).toEqual([]);
-    expect((1239 - BASPRIS) / BASPRIS * 100).toBeLessThan(MAX_PRISANDRING_PCT);
+    expect(s.storaHopp).toEqual([]);
+    expect((1239 - BASPRIS) / BASPRIS * 100).toBeLessThan(STORT_PRISHOPP_PCT);
   });
 
   it("grupp B ligger längre under än grupp A", async () => {
@@ -1438,22 +1514,19 @@ describe("färgsammanslagna sidor — en artikel per variant", () => {
     expect(sparade[0].variants[0].grossSek).toBe(BASPRIS);
   });
 
-  it("☠️ ett godkänt hopp sänker den ENA färgen — och utan godkännande står taket kvar", async () => {
-    // Samma form som gunghästen: en färg ligger långt över husets regel.
+  it("☠️ ett stort hopp sänker den ENA färgen, utan godkännande, och står i storaHopp", async () => {
+    // Samma form som gunghästen: en färg ligger långt över husets regel. Före
+    // 2026-11-25 stoppade taket sänkningen tills Leonard godkänt den.
     const billig = rad("G-7", { qty: 13, wholesaleEur: 5, seFreightEur: 5 });
-    const utan = stolDeps({}, [rad("A-1"), billig]);
-    const s1 = await runAosomSync(utan.d, { dryRun: false });
-    expect(utan.priser).toHaveLength(0);
-    expect(s1.varningar).toEqual([expect.objectContaining({ wixProductId: "wix-stol" })]);
-    expect(s1.varningar[0].andringPct).toBeLessThan(-MAX_PRISANDRING_PCT);
-
     const med = stolDeps({}, [rad("A-1"), billig]);
-    const s2 = await runAosomSync(med.d, { dryRun: false, godkannPrisandring: new Set(["wix-stol"]) });
+    const s2 = await runAosomSync(med.d, { dryRun: false });
     expect(med.priser).toEqual([
       expect.objectContaining({ id: "wix-stol", variant: { wixVariantId: "wixvar-gra", sku: "FP-stol-gra" } }),
     ]);
     expect(s2.varningar).toEqual([]);
-    expect(s2.godkandaHopp).toEqual([expect.objectContaining({ wixProductId: "wix-stol", fran: BASPRIS })]);
+    expect(s2.godkandaHopp).toEqual([]);
+    expect(s2.storaHopp).toEqual([expect.objectContaining({ wixProductId: "wix-stol", fran: BASPRIS })]);
+    expect(s2.storaHopp[0].andringPct).toBeLessThan(-STORT_PRISHOPP_PCT);
     // Den svarta färgen rörs inte.
     expect(med.sparade[0].variants[0].grossSek).toBe(BASPRIS);
   });
@@ -2197,6 +2270,120 @@ describe("aterkomnaLagerrader — slut i butiken före, i lager efter", () => {
   });
 });
 
+describe("butiken får veta när kunden ser ett annat antal (2026-12-25)", () => {
+  // Butikens produktsida ligger i cache i ett dygn och töms när produktens
+  // ändringsdatum flyttas. En lagerskrivning flyttar det inte: av 271 synliga
+  // varor vars lager ändrats samma morgon hade 6 fått ett nytt datum.
+  function sidDeps(saldo: Record<string, number>, over: Partial<AosomSyncDeps> = {}) {
+    const fornyade: string[][] = [];
+    const x = deps({
+      fetchFeed: async () => feedMed(rad("A-1", { qty: LAGER_BUFFERT + 5 }), rad("B-2", { qty: LAGER_BUFFERT + 40 })),
+      lasLagerposter: async (ids) => ids.map((id) => lagerpost(id, saldo[id] ?? 0)),
+      fornyaSidor: async (ids) => {
+        fornyade.push([...ids]);
+        return { sidor: ids.length, fel: null };
+      },
+      ...over,
+    });
+    return { ...x, fornyade };
+  }
+
+  it("☠️ 'Endast 2 kvar' som blev 5 förnyar sidan, 300 som blev 40 gör det inte", async () => {
+    const { d, fornyade } = sidDeps({ "wix-A-1": 2, "wix-B-2": 300 });
+    const s = await runAosomSync(d, { dryRun: false });
+    expect(s.lagerUppdaterade).toBe(2);
+    expect(fornyade).toEqual([["wix-A-1"]]);
+    expect(s.synligaAndringar).toBe(1);
+    expect(s.sidorFornyade).toBe(1);
+    expect(s.sidorFel).toBeNull();
+  });
+
+  it("inget som syns: butiken ringer vi inte", async () => {
+    const { d, fornyade } = sidDeps({ "wix-A-1": 5, "wix-B-2": 300 });
+    const s = await runAosomSync(d, { dryRun: false });
+    expect(fornyade).toEqual([]);
+    expect(s.synligaAndringar).toBe(0);
+  });
+
+  it("torrkörningen räknar sidorna men säger inget till butiken", async () => {
+    const { d, fornyade } = sidDeps({ "wix-A-1": 2, "wix-B-2": 0 });
+    const s = await runAosomSync(d);
+    expect(s.synligaAndringar).toBe(2);
+    expect(s.sidorFornyade).toBe(0);
+    expect(fornyade).toEqual([]);
+  });
+
+  it("☠️ en lagerskrivning som föll förnyar ingen sida: butiken har kvar det gamla", async () => {
+    const { d, fornyade } = sidDeps({ "wix-A-1": 2, "wix-B-2": 0 }, {
+      skrivLager: async (updates) => ({
+        lyckade: updates.filter((u) => u.id !== "inv-wix-A-1").map((u) => u.id),
+        misslyckade: [{ id: "inv-wix-A-1", fel: "INVALID_REVISION" }],
+      }),
+    });
+    await runAosomSync(d, { dryRun: false });
+    expect(fornyade).toEqual([["wix-B-2"]]);
+  });
+
+  it("☠️ föll en färg av två förnyas sidan ändå: den andra färgens antal är skrivet", async () => {
+    // Nästa körning ser ingen skillnad på den skrivna färgen och hade aldrig sagt till.
+    const bas = mappning("A-1");
+    const stol: ProductMappingRecord = {
+      ...bas,
+      wixProductId: "wix-stol",
+      variants: [
+        { ...bas.variants[0], sku: "FP-stol-svart", wixVariantId: "wixvar-svart", choices: { Färg: "Svart" } },
+        { ...bas.variants[0], supplierVariantId: "G-7", sku: "FP-stol-gra", wixVariantId: "wixvar-gra", choices: { Färg: "Grå" } },
+      ],
+    };
+    const { d, fornyade } = sidDeps({}, {
+      fetchFeed: async () => feedMed(rad("A-1", { qty: LAGER_BUFFERT + 5 }), rad("G-7", { qty: LAGER_BUFFERT + 4 })),
+      listAosom: async () => [stol],
+      lasLagerposter: async () => [
+        { id: "inv-svart", revision: "1", productId: "wix-stol", variantId: "wixvar-svart", quantity: 2 },
+        { id: "inv-gra", revision: "1", productId: "wix-stol", variantId: "wixvar-gra", quantity: 1 },
+      ],
+      skrivLager: async () => ({ lyckade: ["inv-svart"], misslyckade: [{ id: "inv-gra", fel: "INVALID_REVISION" }] }),
+    });
+    const s = await runAosomSync(d, { dryRun: false, skipPrices: true });
+    expect(s.misslyckade).toBe(1);
+    expect(fornyade).toEqual([["wix-stol"]]);
+  });
+
+  it("butiken får ETT besked per körning, inte ett per tugga", async () => {
+    const skus = Array.from({ length: 70 }, (_, i) => `C-${String(i).padStart(2, "0")}`);
+    const { d, fornyade } = sidDeps({}, {
+      fetchFeed: async () => feedMed(...skus.map((k) => rad(k))),
+      listAosom: async () => skus.map((k) => mappning(k)),
+      lasMappningar: async (ids) => new Map(ids.map((id) => [id, mappning(id.replace(/^wix-/, ""))] as const)),
+    });
+    await runAosomSync(d, { dryRun: false, skipPrices: true });
+    expect(fornyade).toHaveLength(1);
+    expect(fornyade[0]).toHaveLength(70);
+  });
+
+  it("☠️ svarar butiken inte är synken ändå klar, och felet syns", async () => {
+    const { d, sparade } = sidDeps({ "wix-A-1": 2, "wix-B-2": 300 }, {
+      fornyaSidor: async () => {
+        throw new Error("nätet föll");
+      },
+    });
+    const s = await runAosomSync(d, { dryRun: false });
+    expect(s.lagerUppdaterade).toBe(2);
+    expect(sparade).toHaveLength(2);
+    expect(s.misslyckade).toBe(0);
+    expect(s.sidorFornyade).toBe(0);
+    expect(s.sidorFel).toBe("nätet föll");
+  });
+
+  it("utan beroendet (ett prov, en körning för hand) går synken som förut", async () => {
+    const { d } = sidDeps({ "wix-A-1": 2, "wix-B-2": 300 }, { fornyaSidor: undefined });
+    const s = await runAosomSync(d, { dryRun: false });
+    expect(s.synligaAndringar).toBe(1);
+    expect(s.sidorFornyade).toBe(0);
+    expect(s.sidorFel).toBeNull();
+  });
+});
+
 describe("restock-mejl i Aosom-synken (2026-09-30)", () => {
   function restockDeps(over: Partial<AosomSyncDeps> = {}, bevakade = ["wix-A-1"]) {
     const utskick: { id: string; visaPris: boolean; varianter: string[] }[] = [];
@@ -2933,5 +3120,424 @@ describe("☠️ steg 3: körningen rör inte en rad vars fält och id är oense
     expect(s.okantBesked).toBe(0);
     expect(s.urFeeden).toBe(1);
     expect(lager).toContainEqual({ id: "wix-B-2", antal: 0 });
+  });
+});
+
+// ---------------------------------------------------------------------------
+// En priskörning om dagen (2026-11-11)
+// ---------------------------------------------------------------------------
+//
+// ☠️ Vad som byggde testerna. Aosom flyttade nästan alla priser två gånger på en
+// vecka (3–9 november). Priskörningen läste hela butikens prislista före loopen
+// (en körning på EN produkt tog 115 sekunder) och skrev sedan ett pris i taget,
+// så den hann 50–100 produkter av 5 051. En torrkörning 2026-11-11 visade 5 020
+// priser som låg fel, och en skarp körning samma dag dog på Vercels tidsgräns
+// mitt i en tugga.
+describe("☠️ en priskörning om dagen: per tugga, flera åt gången, ett helt varv (2026-11-11)", () => {
+  const DYRARE = { wholesaleEur: 60 };
+  const NYTT = computePriceWithRules(
+    landadKostnadSek(rad("x", DYRARE), FX.eurToSek) / FX.usdToSek,
+    REGLER,
+    null,
+  ).grossSek;
+  const skus = (n: number) => Array.from({ length: n }, (_, i) => `P-${String(i + 1).padStart(3, "0")}`);
+
+  /** Butikens svar på en fråga om utpekade produkter. `null` = produkten saknas i svaret. */
+  function butiken(over: Record<string, number | null> = {}) {
+    const fragor: string[][] = [];
+    const las = async (ids: string[]) => {
+      fragor.push([...ids]);
+      const m = new Map<string, WixProduktPris>();
+      for (const id of ids) {
+        if (over[id] === null) continue;
+        m.set(id, { priceSek: over[id] ?? BASPRIS, variantCount: 1 });
+      }
+      return m;
+    };
+    return { las, fragor };
+  }
+
+  /** `n` produkter vars regelpris är NYTT medan butiken står på BASPRIS. Saldot stämmer redan. */
+  function katalog(n: number, over: Partial<AosomSyncDeps> = {}) {
+    const alla = skus(n);
+    const b = butiken();
+    const x = deps({
+      fetchFeed: async () => feedMed(...alla.map((sku) => rad(sku, DYRARE))),
+      listAosom: async () => alla.map((sku) => mappning(sku, { aosomSyncedQty: S50 })),
+      lasLagerposter: async (ids) => ids.map((id) => lagerpost(id, S50)),
+      listWixPriser: async () => {
+        throw new Error("hela butikens prislista ska aldrig läsas");
+      },
+      lasWixPriserFor: b.las,
+      ...over,
+    });
+    return { ...x, fragor: b.fragor };
+  }
+
+  it("förutsättningen: det nya priset skiljer sig och är inget stort hopp", () => {
+    expect(NYTT).not.toBe(BASPRIS);
+    expect(Math.abs((NYTT - BASPRIS) / BASPRIS) * 100).toBeLessThan(STORT_PRISHOPP_PCT);
+  });
+
+  describe("priserna läses per tugga", () => {
+    it("☠️ hela butikens prislista läses aldrig: bara tuggans produkter", async () => {
+      const { d, priser, fragor } = katalog(3);
+      const s = await runAosomSync(d, { dryRun: false });
+
+      expect(fragor).toEqual([["wix-P-001", "wix-P-002", "wix-P-003"]]);
+      expect(s.prislistaFel).toBeNull();
+      expect(s.prisUppdaterade).toBe(3);
+      expect(priser.map((x) => x.pris)).toEqual([NYTT, NYTT, NYTT]);
+    });
+
+    it("en fråga per tugga, inte en per produkt", async () => {
+      const { d, fragor } = katalog(120);
+      await runAosomSync(d, { dryRun: true });
+      expect(fragor.map((f) => f.length)).toEqual([50, 50, 20]);
+    });
+
+    it("☠️ inget svar alls är ett LÄSFEL: inget pris skrivs och körningen ser inte frisk ut", async () => {
+      const { d, priser } = katalog(3, { lasWixPriserFor: async () => new Map() });
+      const s = await runAosomSync(d, { dryRun: false });
+
+      expect(priser).toEqual([]);
+      expect(s.prisUppdaterade).toBe(0);
+      expect(s.utanWixPris).toBe(3);
+      expect(s.prislistaFel).toMatch(/priser gick inte att läsa/);
+    });
+
+    it("☠️ kastar läsningen skrivs inget pris, men lagret synkas", async () => {
+      const alla = skus(2);
+      const { d, priser, lager } = katalog(2, {
+        lasWixPriserFor: async () => {
+          throw new Error("Wix svarade 503");
+        },
+        fetchFeed: async () => feedMed(...alla.map((sku) => rad(sku, { ...DYRARE, qty: 13 }))),
+      });
+      const s = await runAosomSync(d, { dryRun: false });
+
+      expect(priser).toEqual([]);
+      expect(s.prislistaFel).toMatch(/503/);
+      expect(lager).toEqual([
+        { id: "wix-P-001", antal: S13 },
+        { id: "wix-P-002", antal: S13 },
+      ]);
+    });
+
+    it("en produkt som saknas i svaret får inget pris, de andra skrivs", async () => {
+      const b = butiken({ "wix-P-002": null });
+      const { d, priser } = katalog(3, { lasWixPriserFor: b.las });
+      const s = await runAosomSync(d, { dryRun: false });
+
+      expect(priser.map((x) => x.id)).toEqual(["wix-P-001", "wix-P-003"]);
+      expect(s.utanWixPris).toBe(1);
+      expect(s.prislistaFel).toBeNull();
+    });
+
+    it("prisdelen avstängd (`skipPrices`): butiken frågas inte alls", async () => {
+      const { d, fragor } = katalog(3);
+      await runAosomSync(d, { dryRun: false, skipPrices: true });
+      expect(fragor).toEqual([]);
+    });
+
+    it("utan den nya läsaren går synken som förut, på hela prislistan", async () => {
+      const { d, priser } = deps({
+        fetchFeed: async () => feedMed(rad("A-1", DYRARE), rad("B-2")),
+      });
+      const s = await runAosomSync(d, { dryRun: false });
+      expect(priser.map((x) => x.id)).toEqual(["wix-A-1"]);
+      expect(s.prislistaFel).toBeNull();
+    });
+  });
+
+  describe("ett helt varv (`varv`)", () => {
+    const ordningen = async (opts: Parameters<typeof runAosomSync>[1]) => {
+      const { d, priser } = katalog(4);
+      const s = await runAosomSync(d, { dryRun: false, prisSamtidiga: 1, ...opts });
+      return { s, ordning: priser.map((x) => x.id.replace("wix-", "")) };
+    };
+
+    it("☠️ börjar efter markören, går till slutet och tar sedan början fram till markören", async () => {
+      const { s, ordning } = await ordningen({ varv: true, after: "P-002" });
+
+      expect(ordning).toEqual(["P-003", "P-004", "P-001", "P-002"]);
+      expect(s.granskade).toBe(4);
+      expect(s.kvar).toBe(0);
+      expect(s.stoppedBy).toBe("klart");
+      expect(s.cursor).toBeNull();
+    });
+
+    it("utan `varv` betyder markören som förut: bara det som ligger efter den", async () => {
+      const { s, ordning } = await ordningen({ after: "P-002" });
+      expect(ordning).toEqual(["P-003", "P-004"]);
+      expect(s.granskade).toBe(2);
+    });
+
+    it("ett varv som inte hinner klart lämnar markören där det stannade", async () => {
+      const { s, ordning } = await ordningen({ varv: true, after: "P-002", limit: 1 });
+
+      expect(ordning).toEqual(["P-003"]);
+      expect(s.stoppedBy).toBe("limit");
+      expect(s.cursor).toBe("P-003");
+      expect(s.kvar).toBe(3);
+    });
+
+    it("utan markör, eller med en markör efter sista raden, börjar varvet från början", async () => {
+      expect((await ordningen({ varv: true })).ordning).toEqual(["P-001", "P-002", "P-003", "P-004"]);
+      expect((await ordningen({ varv: true, after: "ZZZ" })).ordning).toEqual([
+        "P-001", "P-002", "P-003", "P-004",
+      ]);
+    });
+  });
+
+  describe("prisskrivningarna går flera åt gången", () => {
+    /** En prisskrivning som tar tid, och som räknar hur många som är i luften. */
+    function langsam(fel: (id: string) => Error | null = () => null) {
+      const matt = { iLuften: 0, max: 0, perProdukt: new Map<string, number>(), maxPerProdukt: 0, anrop: [] as string[] };
+      const setPrice: AosomSyncDeps["setPrice"] = async (id) => {
+        matt.anrop.push(id);
+        matt.iLuften++;
+        matt.max = Math.max(matt.max, matt.iLuften);
+        const egna = (matt.perProdukt.get(id) ?? 0) + 1;
+        matt.perProdukt.set(id, egna);
+        matt.maxPerProdukt = Math.max(matt.maxPerProdukt, egna);
+        await new Promise((r) => setTimeout(r, 3));
+        matt.iLuften--;
+        matt.perProdukt.set(id, egna - 1);
+        const f = fel(id);
+        if (f) throw f;
+      };
+      return { setPrice, matt };
+    }
+
+    it("☠️ högst `prisSamtidiga` produkter skrivs samtidigt, och alla skrivs", async () => {
+      const { setPrice, matt } = langsam();
+      const { d, sparade } = katalog(8, { setPrice });
+      const s = await runAosomSync(d, { dryRun: false, prisSamtidiga: 3 });
+
+      expect(matt.max).toBe(3);
+      expect(s.prisUppdaterade).toBe(8);
+      expect(sparade).toHaveLength(8);
+      expect(sparade.every((m) => m.variants[0].grossSek === NYTT)).toBe(true);
+    });
+
+    it("☠️ default är EN i taget: tre samtidiga fick Wix att strypa (mätt 2026-11-11)", async () => {
+      const { setPrice, matt } = langsam();
+      const { d, sparade } = katalog(8, { setPrice });
+      const s = await runAosomSync(d, { dryRun: false });
+      expect(PRIS_SAMTIDIGA).toBe(1);
+      expect(matt.max).toBe(1);
+      // Takten ändrar inte utfallet: alla åtta skrivs och stämplas.
+      expect(s.prisUppdaterade).toBe(8);
+      expect(sparade).toHaveLength(8);
+    });
+
+    it("en torrkörning skriver ingenting, men räknar vad som skulle skrivas", async () => {
+      const { setPrice, matt } = langsam();
+      const { d } = katalog(8, { setPrice });
+      const s = await runAosomSync(d, { dryRun: true });
+      expect(matt.anrop).toEqual([]);
+      expect(s.prisUppdaterade).toBe(8);
+    });
+
+    it("☠️ ett fel på en produkt bokförs på DEN produkten, och de andra stämplas", async () => {
+      const { setPrice } = langsam((id) => (id === "wix-P-002" ? new Error("Wix sa 409") : null));
+      const { d, sparade } = katalog(4, { setPrice });
+      const s = await runAosomSync(d, { dryRun: false, prisSamtidiga: 3 });
+
+      expect(s.prisUppdaterade).toBe(3);
+      expect(s.misslyckade).toBe(1);
+      expect(s.errors.map((e) => e.wixProductId)).toEqual(["wix-P-002"]);
+      expect(sparade.map((m) => m.wixProductId)).toEqual(["wix-P-001", "wix-P-003", "wix-P-004"]);
+    });
+
+    it("☠️ en sammanslagen sidas varianter skrivs i följd, aldrig två samtidigt på samma produkt", async () => {
+      const bas = mappning("A-1");
+      const landadGra = landadKostnadSek(rad("G-7"), FX.eurToSek);
+      const stol: ProductMappingRecord = {
+        ...bas,
+        wixProductId: "wix-stol",
+        aosomSyncedQty: 2 * S50,
+        variants: [
+          { ...bas.variants[0], sku: "FP-stol-svart", wixVariantId: "wixvar-svart", choices: { Färg: "Svart" }, aosomSyncedQty: S50 },
+          {
+            supplierVariantId: "G-7", sku: "FP-stol-gra", wixVariantId: "wixvar-gra", choices: { Färg: "Grå" },
+            costUsd: landadGra / FX.usdToSek, landedCostSek: landadGra, grossSek: BASPRIS, aosomSyncedQty: S50,
+          },
+        ],
+      };
+      const { setPrice, matt } = langsam();
+      const b = butiken();
+      const { d } = deps({
+        fetchFeed: async () => feedMed(rad("A-1", DYRARE), rad("G-7", DYRARE), rad("B-2", DYRARE)),
+        listAosom: async () => [stol, mappning("B-2", { aosomSyncedQty: S50 })],
+        lasLagerposter: async () => [
+          { id: "inv-svart", revision: "1", productId: "wix-stol", variantId: "wixvar-svart", quantity: S50 },
+          { id: "inv-gra", revision: "1", productId: "wix-stol", variantId: "wixvar-gra", quantity: S50 },
+          lagerpost("wix-B-2", S50),
+        ],
+        lasVariantPriser: async () =>
+          new Map([["wix-stol", new Map([["wixvar-svart", BASPRIS], ["wixvar-gra", BASPRIS]])]]),
+        lasWixPriserFor: b.las,
+        setPrice,
+      });
+      const s = await runAosomSync(d, { dryRun: false, prisSamtidiga: 3 });
+
+      expect(s.prisUppdaterade).toBe(3);
+      expect(matt.maxPerProdukt).toBe(1);
+      expect(matt.max).toBe(2);
+      // Den sammanslagna sidan läser sitt facit per variant, inte ur prisfrågan.
+      expect(b.fragor).toEqual([["wix-B-2"]]);
+    });
+  });
+
+  describe("Wix stryper (429)", () => {
+    const strypt = (id: string) => new Error(`updateV3VariantPrices PATCH ${id} (429): Too Many Requests`);
+
+    it("arStrypning känner igen felens två former, och bara dem", () => {
+      expect(arStrypning(new Error("updateV3VariantPrices PATCH abc (429): x"))).toBe(true);
+      expect(arStrypning(new Error("getV3VariantPriser(abc) 429: x"))).toBe(true);
+      expect(arStrypning(new Error("updateV3VariantPrices PATCH abc (409): revision"))).toBe(false);
+      expect(arStrypning(new Error("priset 1429 kr avvisades (400)"))).toBe(false);
+      expect(arStrypning("okänt")).toBe(false);
+    });
+
+    it(`☠️ ${STRYPNING_STOPP} strypta skrivningar i en tugga avbryter körningen, och markören står efter tuggan`, async () => {
+      const strypta = new Set(skus(STRYPNING_STOPP).map((x) => `wix-${x}`));
+      const { d, priser } = katalog(60, {
+        setPrice: async (id, variant, pris, kostnad) => {
+          if (strypta.has(id)) throw strypt(id);
+          priser.push({ id, pris, kostnad, variant });
+        },
+      });
+      const s = await runAosomSync(d, { dryRun: false });
+
+      expect(s.stoppedBy).toBe("strypt");
+      expect(s.granskade).toBe(50);
+      expect(s.kvar).toBe(10);
+      expect(s.cursor).toBe("P-050");
+      expect(s.misslyckade).toBe(STRYPNING_STOPP);
+      expect(s.prisUppdaterade).toBe(50 - STRYPNING_STOPP);
+    });
+
+    it("☠️ efter ett enda 429 går resten av körningen en produkt i taget", async () => {
+      let iLuften = 0;
+      const maxPerTugga = [0, 0];
+      const { d } = katalog(60, {
+        setPrice: async (id) => {
+          const tugga = Number(id.slice(-3)) <= 50 ? 0 : 1;
+          iLuften++;
+          maxPerTugga[tugga] = Math.max(maxPerTugga[tugga], iLuften);
+          await new Promise((r) => setTimeout(r, 2));
+          iLuften--;
+          if (id === "wix-P-007") throw strypt(id);
+        },
+      });
+      const s = await runAosomSync(d, { dryRun: false, prisSamtidiga: 3 });
+
+      expect(s.stoppedBy).toBe("klart");
+      expect(s.misslyckade).toBe(1);
+      expect(maxPerTugga).toEqual([3, 1]);
+    });
+
+    it("andra fel än 429 saktar inte ner och avbryter inte", async () => {
+      const { d } = katalog(60, {
+        setPrice: async (id) => {
+          if (Number(id.slice(-3)) <= 10) throw new Error(`updateV3VariantPrices PATCH ${id} (409): revision`);
+        },
+      });
+      const s = await runAosomSync(d, { dryRun: false });
+      expect(s.stoppedBy).toBe("klart");
+      expect(s.misslyckade).toBe(10);
+      expect(s.granskade).toBe(60);
+    });
+
+    describe("medOmforsokVid429", () => {
+      it("gör om ett 429 efter en paus och lämnar svaret", async () => {
+        const pauser: number[] = [];
+        let n = 0;
+        const svar = await medOmforsokVid429(
+          async () => {
+            if (++n < 3) throw strypt("p");
+            return "skrivet";
+          },
+          [1_000, 3_000],
+          async (ms) => void pauser.push(ms),
+        );
+        expect(svar).toBe("skrivet");
+        expect(pauser).toEqual([1_000, 3_000]);
+      });
+
+      it("☠️ andra fel görs ALDRIG om: en PATCH som kan ha gått fram skickas inte igen", async () => {
+        let n = 0;
+        await expect(
+          medOmforsokVid429(
+            async () => {
+              n++;
+              throw new Error("updateV3VariantPrices PATCH p (500): boom");
+            },
+            [1, 1],
+            async () => {},
+          ),
+        ).rejects.toThrow(/500/);
+        expect(n).toBe(1);
+      });
+
+      it("ger upp när pauserna är slut, med det sista felet", async () => {
+        let n = 0;
+        await expect(
+          medOmforsokVid429(
+            async () => {
+              n++;
+              throw strypt("p");
+            },
+            [1, 1],
+            async () => {},
+          ),
+        ).rejects.toThrow(/429/);
+        expect(n).toBe(3);
+      });
+    });
+  });
+
+  describe("tiden tar slut mitt i en tugga (`prisSlutMs`)", () => {
+    it("☠️ priserna som inte hinns med skjuts upp: de räknas, och det som skrevs stämplas", async () => {
+      let klocka = 0;
+      const { d, priser, sparade } = katalog(5, {
+        now: () => klocka,
+        setPrice: async (id, variant, pris, kostnad) => {
+          klocka += 100;
+          priser.push({ id, pris, kostnad, variant });
+        },
+      });
+      const s = await runAosomSync(d, { dryRun: false, prisSamtidiga: 1, prisSlutMs: 250 });
+
+      // 0 → skriv, 100 → skriv, 200 → skriv, 300 ≥ 250 → resten skjuts upp.
+      expect(priser.map((x) => x.id)).toEqual(["wix-P-001", "wix-P-002", "wix-P-003"]);
+      expect(s.prisUppdaterade).toBe(3);
+      expect(s.prisUppskjutna).toBe(2);
+      expect(s.misslyckade).toBe(0);
+      // En uppskjuten prisskrivning är inte "oförändrad": priset stämmer inte än.
+      expect(s.oforandrade).toBe(0);
+      expect(sparade.map((m) => m.wixProductId)).toEqual(["wix-P-001", "wix-P-002", "wix-P-003"]);
+    });
+
+    it("utan gräns skjuts ingenting upp", async () => {
+      let klocka = 0;
+      const { d } = katalog(5, { now: () => klocka, setPrice: async () => void (klocka += 100_000) });
+      const s = await runAosomSync(d, { dryRun: false, prisSamtidiga: 1, timeBudgetMs: 10_000_000 });
+      expect(s.prisUppdaterade).toBe(5);
+      expect(s.prisUppskjutna).toBe(0);
+    });
+
+    it("en torrkörning skjuter aldrig upp: den ska räkna hela tuggan", async () => {
+      // Klockan går en sekund per avläsning, så gränsen är passerad långt
+      // innan första priset planeras.
+      let klocka = 0;
+      const { d } = katalog(5, { now: () => (klocka += 1_000) });
+      const s = await runAosomSync(d, { dryRun: true, prisSlutMs: 1, timeBudgetMs: 10_000_000 });
+      expect(s.prisUppdaterade).toBe(5);
+      expect(s.prisUppskjutna).toBe(0);
+    });
   });
 });

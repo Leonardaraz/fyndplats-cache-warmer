@@ -4,7 +4,7 @@
 
 import Link from "next/link";
 import { getStore } from "@/lib/store/factory";
-import { LEVERANTORER, type MappingSupplier, type ProductMappingRecord } from "@/lib/store/index";
+import { LEVERANTORER, type KoFilter, type MappingSupplier, type ProductMappingRecord } from "@/lib/store/index";
 import { mappingSupplier, vevorSkuOf } from "@/lib/store/supplier";
 import { gpsrStatus, gpsrStatusText, type GpsrStatus } from "@/lib/vevor/gpsr";
 import { wixGpsrLager } from "@/lib/vevor/gpsr-lager";
@@ -37,21 +37,6 @@ const LEVERANTORSNAMN: Record<MappingSupplier, string> = {
 
 function arLeverantor(v: unknown): v is MappingSupplier {
   return typeof v === "string" && (LEVERANTORER as readonly string[]).includes(v);
-}
-
-function pendingFirst(a: ProductMappingRecord, b: ProductMappingRecord): number {
-  return (b.createdAt ?? "").localeCompare(a.createdAt ?? "");
-}
-
-/**
- * Sortering "EU först": hasEuWarehouse=true upp, sedan datum desc.
- * Tål att hasEuWarehouse saknas (= treat as false).
- */
-function euFirst(a: ProductMappingRecord, b: ProductMappingRecord): number {
-  const aEu = a.hasEuWarehouse ? 1 : 0;
-  const bEu = b.hasEuWarehouse ? 1 : 0;
-  if (aEu !== bEu) return bEu - aEu;
-  return pendingFirst(a, b);
 }
 
 const WAREHOUSE_BADGE: Record<
@@ -108,25 +93,45 @@ export default async function QueuePage({
   const sortMode = sp.sort === "eu" ? "eu" : "date";
 
   const store = getStore();
-  const all = await store.listMappings();
-  // Säljar-score (Feature 6) — slå upp status per supplierId för kö-badgen.
-  const suppliers = await getSupplierStore()
-    .listAll()
-    .catch(() => [] as SupplierRecord[]);
-  const supplierById = new Map(suppliers.map((s) => [s.supplierId, s]));
-  const sortFn = sortMode === "eu" ? euFirst : pendingFirst;
-  const pendingAll = all
-    .filter((m) => (m.draftStatus ?? "published") === "pending_review")
-    .sort(sortFn);
-  let pending = euOnly
-    ? pendingAll.filter((m) => m.hasEuWarehouse === true)
-    : pendingAll;
-  if (polishOnly) pending = pending.filter((m) => m.needsAiPolish === true);
-  // Prisspärren: går att filtrera fram, precis som EU och polering. En räknare
+  // Prisspärren går att filtrera fram, precis som EU och polering. En räknare
   // utan filter är svår att agera på när kön är lång.
-  if (priceOnly) pending = pending.filter((m) => typeof m.priceUnverified === "string");
-  if (lev) pending = pending.filter((m) => mappingSupplier(m) === lev);
-  const visade = visaAlla ? pending : pending.slice(0, MAX_KORT);
+  const filter: KoFilter = { euOnly, polishOnly, priceOnly, ...(lev ? { leverantor: lev } : {}) };
+  const harFilter = euOnly || polishOnly || priceOnly || lev !== null;
+  // Allt läses samtidigt, och ingenting av det växer med katalogen: varje antal
+  // är en räkning i Wix och korten är högst MAX_KORT rader. Sidan läste förut
+  // alla 20 509 mappningar, 15–19 sekunder (lib/store/granskningsko.ts).
+  // Chipsens antal gäller hela kön, oavsett vilka filter som är på.
+  const [
+    totalPending,
+    euPendingCount,
+    polishPendingCount,
+    // Prisspärren: produkter som hålls som utkast för att variantpriserna inte
+    // gick att bekräfta. De är det mest brådskande i kön — en felprissatt produkt
+    // säljer med fel marginal så fort någon publicerar den.
+    priceUnverifiedCount,
+    antalPerLeverantor,
+    antalIFiltret,
+    visade,
+    recent,
+    suppliers,
+  ] = await Promise.all([
+    store.countPendingReview(),
+    store.countPendingReview({ euOnly: true }),
+    store.countPendingReview({ polishOnly: true }),
+    store.countPendingReview({ priceOnly: true }),
+    Promise.all(LEVERANTORER.map((l) => store.countPendingReview({ leverantor: l }))),
+    harFilter ? store.countPendingReview(filter) : null,
+    store.listPendingReview({ filter, sort: sortMode, limit: visaAlla ? undefined : MAX_KORT }),
+    store.listReviewedNewestFirst(10),
+    // Säljar-score (Feature 6) — slå upp status per supplierId för kö-badgen.
+    getSupplierStore()
+      .listAll()
+      .catch(() => [] as SupplierRecord[]),
+  ]);
+  /** Antalet i kön med de filter som är på. */
+  const antal = antalIFiltret ?? totalPending;
+  const perLeverantor = new Map<MappingSupplier, number>(LEVERANTORER.map((l, i) => [l, antalPerLeverantor[i] ?? 0]));
+  const supplierById = new Map(suppliers.map((s) => [s.supplierId, s]));
   // GPSR-status som spärren ser den: artikelns egen rad, annars standardraden.
   // Mappningens fält är importens status och följer inte standardraden.
   const gpsrEffektiv = new Map<string, GpsrStatus>();
@@ -144,25 +149,10 @@ export default async function QueuePage({
       /* Raderna gick inte att läsa: kortet visar importens status. Spärren läser själv. */
     }
   }
-  const recent = all
-    .filter((m) => m.draftStatus === "published" || m.draftStatus === "rejected")
-    .sort(pendingFirst)
-    .slice(0, 10);
-  const totalPending = pendingAll.length;
-  const euPendingCount = pendingAll.filter((m) => m.hasEuWarehouse === true).length;
-  const polishPendingCount = pendingAll.filter((m) => m.needsAiPolish === true).length;
-  // Prisspärren: produkter som hålls som utkast för att variantpriserna inte
-  // gick att bekräfta. De är det mest brådskande i kön — en felprissatt produkt
-  // säljer med fel marginal så fort någon publicerar den.
-  const priceUnverifiedCount = pendingAll.filter((m) => typeof m.priceUnverified === "string").length;
-  const perLeverantor = new Map<string, number>();
-  for (const m of pendingAll) {
-    const l = mappingSupplier(m);
-    perLeverantor.set(l, (perLeverantor.get(l) ?? 0) + 1);
-  }
 
-  // Aggregera bild-analys-statistik för översikt högst upp.
-  const stats = pending.reduce(
+  // Bild-analys och kategorier för korten som visas. Förut gällde summan hela
+  // kön, och det krävde att alla rader lästes.
+  const stats = visade.reduce(
     (acc, m) => {
       for (const e of m.imageAnalysis ?? []) {
         acc[e.verdict]++;
@@ -188,7 +178,7 @@ export default async function QueuePage({
         <b>Publicera valda</b>).
       </p>
 
-      {pending.length > 0 ? (
+      {visade.length > 0 ? (
         <div
           style={{
             background: "#f8fafc",
@@ -200,7 +190,8 @@ export default async function QueuePage({
             color: "#334155",
           }}
         >
-          <b>AI-sammanfattning:</b> {stats.ok} bilder OK,{" "}
+          <b>AI-sammanfattning{visade.length < antal ? ` för de ${visade.length} som visas` : ""}:</b> {stats.ok}{" "}
+          bilder OK,{" "}
           <span style={{ color: VERDICT_COLOR.warn }}>{stats.warn} med varning</span>,{" "}
           <span style={{ color: VERDICT_COLOR.reject }}>{stats.reject} avvisade</span>. Kategorier:{" "}
           {stats.autoCat} auto-tilldelade, {stats.suggestedCat} föreslagna,{" "}
@@ -262,14 +253,14 @@ export default async function QueuePage({
         />
       </div>
 
-      <h2>Väntar på granskning ({pending.length}{pending.length !== totalPending ? ` av ${totalPending}` : ""})</h2>
-      {visade.length < pending.length ? (
+      <h2>Väntar på granskning ({antal}{antal !== totalPending ? ` av ${totalPending}` : ""})</h2>
+      {visade.length < antal ? (
         <p style={{ fontSize: 13, color: "#475569" }}>
           Visar de första {visade.length}. Smalna av med filtren ovan, eller{" "}
-          <Link href={buildQs(sp, { alla: "1" })}>visa alla {pending.length}</Link> (tung sida).
+          <Link href={buildQs(sp, { alla: "1" })}>visa alla {antal}</Link> (tung sida).
         </p>
       ) : null}
-      {pending.length === 0 ? (
+      {visade.length === 0 ? (
         <p style={{ color: "#888" }}>Inga produkter väntar på granskning.</p>
       ) : (
         <form>

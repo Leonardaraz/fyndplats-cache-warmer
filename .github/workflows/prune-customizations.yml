@@ -2,7 +2,8 @@ name: Wix prune customizations
 
 # Pingar /api/cron/prune-customizations nattligen. Städar SKRÄP ur butikens delade
 # variant-listor: tomma customizations + föräldralösa val (val som ingen produkt använder),
-# så listorna hålls lean och inte kryper mot Wix:s 100-vals-tak.
+# så listorna hålls lean och inte kryper mot Wix:s tak på 1 000 val per lista
+# (docs/claude/49-valtaket.md).
 #
 # ⚠️ DRY-RUN DEFAULT PÅ: endpointen muterar INGET förrän PRUNE_DRY_RUN=false sätts i Vercel
 # env. Tills dess loggar den bara vad den SKULLE ta bort — granska utskriften nedan först.
@@ -15,7 +16,11 @@ name: Wix prune customizations
 
 on:
   schedule:
-    - cron: "0 3 * * *" # nattligen 03:00 UTC (lågtrafik)
+    # 04:58 UTC (2026-12-11): förut 03:00, tolv minuter före Aosoms synkfönster 03:12–03:29.
+    # Katalogsvepet tar runt fyra minuter och GitHub startar ofta schemat sent, så skrivningarna
+    # kunde hamna i fönstret. Nu efter VEVOR:s fönster (:45–:57) och långt före Aosoms 06:12.
+    # Rutten stannar ändå före varje skrivning om ett fönster har öppnat.
+    - cron: "58 4 * * *"
   workflow_dispatch:
 
 env:

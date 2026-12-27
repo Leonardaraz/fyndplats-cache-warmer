@@ -7,8 +7,8 @@
 // från sitt ordinariepris (LIVE-priset i katalogen) till sitt eget −7 %-golv
 // (ur variantens landade kostnad i FyndplatsMappings). Enkel-variant-produkter
 // blir en en-element-track. lib/auction/seed avgör kvalificering (synlig, i
-// lager, ingen befintlig rea, känd kostnad per variant, ≥10 % rabatt på minst
-// en variant) och köordning. Sedan:
+// lager, ingen befintlig rea, ingen variant över pristaket 2 000 kr, känd
+// kostnad per variant, ≥10 % rabatt på minst en variant) och köordning. Sedan:
 //
 //   • STARTADE live-auktioner rörs ALDRIG (mitt i sin auktionsdag); live-rader
 //     som väntar på nästa 07:00 får dagens pris och stege (lib/auction/seed planSeed)
@@ -52,6 +52,7 @@ import {
   type SeedInput,
   type SeedRejection,
   type SeedVariantInput,
+  raknaForsvunna,
 } from "@/lib/auction/seed";
 
 export const runtime = "nodejs";
@@ -249,11 +250,15 @@ export async function GET(req: NextRequest) {
       outOfStock: 0,
       noVariants: 0,
       existingSale: 0,
+      overPristak: 0,
       noCost: 0,
       thinMargin: 0,
     };
     const excludedSamples: Partial<Record<SeedRejection, string[]>> = {};
     const included: SeedCandidate[] = [];
+    // Produkter som pristaket stoppade (lib/auction/pristak.ts): de lämnar kön
+    // med ett belagt skäl, och skyddsräcket nedan räknar dem inte.
+    const takStoppade = new Set<string>();
 
     for (const row of catalog) {
       const override = overrideCost.get(row.id);
@@ -296,6 +301,7 @@ export async function GET(req: NextRequest) {
         excluded.noCost++;
         (excludedSamples.noCost ??= []).length < 20 && excludedSamples.noCost!.push(row.slug);
       } else {
+        if (verdict.reason === "overPristak") takStoppade.add(row.id);
         excluded[verdict.reason]++;
         (excludedSamples[verdict.reason] ??= []).length < 20 &&
           excludedSamples[verdict.reason]!.push(row.slug);
@@ -320,6 +326,9 @@ export async function GET(req: NextRequest) {
     const stoppade = { prishistorik: 0, nyssAuktionerad: 0 };
     const detaljer: Partial<Record<Historikdetalj, number>> = {};
     const prov: { prishistorik: string[]; nyssAuktionerad: string[] } = { prishistorik: [], nyssAuktionerad: [] };
+    // Produkter som spärren stoppade: de lämnar kön med ett belagt skäl, och
+    // skyddsräcket nedan räknar dem inte (se där).
+    const sparrStoppade = new Set<string>();
     const urval: SeedCandidate[] = [];
     for (const c of included) {
       const forra = radPer.get(c.productId);
@@ -346,10 +355,13 @@ export async function GET(req: NextRequest) {
       if (prov[utfall.skal].length < 10) prov[utfall.skal].push(c.slug);
       // Torrläge: avslaget räknas men kandidaten står kvar.
       if (!sparr.pa) urval.push(c);
+      else sparrStoppade.add(c.productId);
     }
 
     const order = assignQueueOrder(urval);
     const { toSave, toRemove, skippedLive, refreshedLive, liveNotRefreshed } = planSeed(urval, existing, order, nuMs);
+    const forsvunna = raknaForsvunna(toRemove, new Set([...sparrStoppade, ...takStoppade]));
+    const borttagnaPristak = toRemove.filter((x) => takStoppade.has(x.productId)).length;
 
     const report: Record<string, unknown> = {
       apply,
@@ -372,6 +384,8 @@ export async function GET(req: NextRequest) {
       refreshedLive,
       liveNotRefreshed,
       removeFromQueue: toRemove.map((r) => r.slug),
+      removeFromQueueSparren: toRemove.length - forsvunna - borttagnaPristak,
+      removeFromQueuePristak: borttagnaPristak,
       launchLineup: toSave
         .filter((d) => d.status === "queued" && (d.queueOrder ?? 0) <= 5)
         .sort((a, b) => a.queueOrder - b.queueOrder)
@@ -396,12 +410,21 @@ export async function GET(req: NextRequest) {
     // Skyddsräcke för den schemalagda körningen: försvinner en stor del av kön
     // på en gång är det nästan alltid katalogläsningen som brustit, inte
     // sortimentet. Då skrivs ingenting; ?force=1 kör ändå.
+    //
+    // ☠️ RÄCKET RÄKNAR BARA DET SOM FÖRSVINNER, INTE DET SPÄRREN STOPPAR
+    // (2026-11-14). Aosoms priser i kapp 11/11 höjde cirka 4 300 priser, och
+    // 30-dagarsspärren stoppade då 393 av 845 köade fynd, med ett belagt skäl
+    // per fynd. Räcket räknade dem som en trasig katalogläsning, seeden skrev
+    // ingenting tre nätter i rad (12–14/11), och ticken främjade ur en kö där
+    // fem av morgondagens tio inte längre klarade spärren. En spärr som inte
+    // går att läsa stoppar redan ovan (historikFel), så det spärren stoppar här
+    // är alltid belagt.
     const queuedBefore = existing.filter((e) => e.status === "queued").length;
     const removeLimit = Math.max(50, Math.ceil(queuedBefore * 0.2));
     const force = req.nextUrl.searchParams.get("force") === "1";
-    if (apply && !force && toRemove.length > removeLimit) {
+    if (apply && !force && forsvunna > removeLimit) {
       report.ok = false;
-      report.error = `Skulle ta bort ${toRemove.length} av ${queuedBefore} köade (gräns ${removeLimit}); inget skrevs. Granska rapporten och kör med force=1 om det stämmer.`;
+      report.error = `Skulle ta bort ${forsvunna} av ${queuedBefore} köade utan spärrens eller pristakets skäl (gräns ${removeLimit}); inget skrevs. Granska rapporten och kör med force=1 om det stämmer.`;
       return NextResponse.json(report);
     }
 
