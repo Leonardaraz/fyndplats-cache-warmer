@@ -1,0 +1,22 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+deeaec8e 100 spänning på leverantörsbild
+deeaec8e 240 spänning på leverantörsbild
+deeaec8e 50 frekvens på leverantörsbild
+deeaec8e 60 frekvens på leverantörsbild
+10d56eff 500 måttskiss
+10d56eff 358 måttskiss
+10d56eff 2,11 vikt på leverantörsbild
+10d56eff 4 paketinnehåll på bild
+6c8e7de6 865 måttskiss
+6c8e7de6 528 måttskiss
+6c8e7de6 3,52 vikt på leverantörsbild
+6c8e7de6 4 paketinnehåll på bild
+fb309148 866 måttskiss
+fb309148 562 måttskiss
+fb309148 3,54 vikt på leverantörsbild
+fb309148 4 paketinnehåll på bild
+749d575d 1116 måttskiss
+749d575d 612 måttskiss
+749d575d 4,76 vikt på leverantörsbild
+749d575d 4 paketinnehåll på bild
