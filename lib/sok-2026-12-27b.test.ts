@@ -185,10 +185,11 @@ test("söksidan normaliserar varunamnen en gång per varulista, inte vid varje s
 
 test("varan själv går före en vara som bara nämner den", () => {
   // Kundernas egna sökningar: "bilar" började med ett hundgaller till bilen, och "matta barn" med ett lektält.
-  const galler = ["Hundgaller 90 cm", "Hundgaller med dörr", "Hundgaller i stål"];
+  // Hälften av hundgallren heter "Hundgaller bil": det är en vara ändå.
+  const galler = ["Hundgaller 90 cm", "Hundgaller i stål", "Hundgaller bil, upp till 152 cm"];
   const utan = STOMME.filter((n) => !/bil/i.test(n));
   assert.deepEqual(sok(["Hundgaller bil justerbart 87–135 cm", "Takbox till bil", "Elbil för barn", "Åkbil för småbarn", ...galler, ...utan], "bilar"),
-    ["Elbil för barn", "Åkbil för småbarn", "Hundgaller bil justerbart 87–135 cm", "Takbox till bil"]);
+    ["Elbil för barn", "Åkbil för småbarn", "Hundgaller bil justerbart 87–135 cm", "Hundgaller bil, upp till 152 cm", "Takbox till bil"]);
   // ☠️ Ett ovanligt ord före varan gör den inte till något annat: ordningen är katalogens.
   const tunnor = ["Oval soptunna med sensor", "Takspänd soptunna", "Två soptunnor i stål", "Höj- och sänkbar soptunna", "Soptunna 60 liter", ...utan];
   assert.deepEqual(sok(tunnor, "soptunna").slice(0, 4), tunnor.slice(0, 4));

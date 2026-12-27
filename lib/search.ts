@@ -3155,7 +3155,8 @@ const GRANS_EFTER = /^(?:$| (?:med|för|i|till|på|av|från|under|över|utan)(?:
  * följer en gräns, 0 = inget av dem (en egenskap, ett märke, ett räkneord).
  *
  * Skillnaden syns på vad som följer: efter "golvlampa" kommer "med", "i" eller
- * ett mått i 96 % av namnen, efter "oval" i 18 och efter "japansk" i inget.
+ * ett mått i 96 % av namnen och efter "hundgaller" i hälften, men efter "oval"
+ * i 18 och efter "japansk" i inget. Alla ord över 40 % är varor (2026-12-27).
  */
 type Inledande = { ord: (string | null)[]; slag: Uint8Array };
 function inledandeOrd(namn: readonly string[]): Inledande {
@@ -3172,7 +3173,7 @@ function inledandeOrd(namn: readonly string[]): Inledande {
   });
   for (let i = 0; i < ord.length; i++) {
     const s = ord[i] === null ? undefined : antal.get(ord[i]!);
-    if (s && s[0] >= 3 && s[1] >= s[0] * 0.6) slag[i] = 2;
+    if (s && s[0] >= 3 && s[1] >= s[0] * 0.4) slag[i] = 2;
   }
   return { ord, slag };
 }
