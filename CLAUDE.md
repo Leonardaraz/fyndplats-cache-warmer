@@ -10692,6 +10692,14 @@ det svenska bygget. Allt nytt är alltså stängt tills någon lägger dit en fi
 25. **Bläddringen** (`lib/dk/nabo.ts`) följer kategorisidans ordning och hoppar över det som
     är slutsålt. `/kategorier` och `/om-os` använder klasserna från `/butik` och `/omoss`.
     Antal skrivs med `lib/dk/antal.ts`, så att det står "1 vare" och "2.052 varer".
+26. **Sökningen görs i webbläsaren, i en egen tråd** (`components/dk/soege-arbejder.ts`).
+    Den hämtar `/api/soegefil` (`lib/dk/soegefil.ts`) när någon rör sökrutan, bygger
+    registret och svarar på varje tangent, så skrivandet väntar aldrig på den. Servern
+    svarar med samma kod (`lib/dk/soegesvar.ts`) på `/soeg` och i reserven `/api/soeg`, och
+    ett prov kräver samma svar från båda. Reglerna står i `lib/dk/sok.ts`, var och en med
+    ett prov. ☠️ En ny regel mäts mot en hel varulista före och efter
+    (`tools/sok-matning/dk-matning.mjs`): den som ser rätt ut i tre exempel kan vara fel i
+    det fjärde.
 
 Språket vaktas av `lib/dk/sprog.test.ts`: varje text i koden som en kund kan se
 läses, och en svensk bokstav eller ett vanligt svenskt ord fäller provet. Loggar,

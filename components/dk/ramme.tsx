@@ -37,7 +37,7 @@ export function Sidehoved({ traad, kop, oppnar }: { traad: Menyavdelning[]; kop:
             <Mark />
             Fyndplats
           </Link>
-          <Soegefelt />
+          <Soegefelt slags="bred" />
           <span className="dk-hojre">
             <Link className="cartbtn dk-kontoknap" href="/konto" prefetch={false} aria-label="Min konto">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -52,7 +52,7 @@ export function Sidehoved({ traad, kop, oppnar }: { traad: Menyavdelning[]; kop:
         </div>
         <div className="hsearch-mobile">
           <div className="container">
-            <Soegefelt />
+            <Soegefelt slags="mobil" />
           </div>
         </div>
         <div className="container hnav">

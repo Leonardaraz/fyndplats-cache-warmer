@@ -1,14 +1,23 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { byggSokindex, sok } from "./sok.ts";
+import { byggSokindex, sok, type Sokpost } from "./sok.ts";
 
-const poster = [
-  { id: "1", namn: "Sengebord med to skuffer, hvid", kategori: "Sengeborde", sokord: ["natbord", "sengebord hvid"], val: ["Hvid"], iLager: true },
-  { id: "2", namn: "Højbed i zink, 180 × 90 cm", kategori: "Højbede og drivbænke", sokord: ["højbed", "plantekasse"], val: [], iLager: true },
-  { id: "3", namn: "Badeværelsesskab, smalt", kategori: "Badeværelsesskabe", sokord: ["højskab"], val: [], iLager: false },
-  { id: "4", namn: "Smalt skab til køkken", kategori: "Køkkenskabe", sokord: [], val: ["Grå", "Hvid"], iLager: true },
-];
-const index = byggSokindex(poster);
+const v = (id: string, namn: string, kategori: string, mer: Partial<Sokpost> = {}): Sokpost => ({ id, namn, kategori, val: [], iLager: true, omtalt: 0, ...mer });
+const index = byggSokindex(
+  [
+    v("1", "Sengebord med to skuffer, hvid", "sengeborde", { val: ["Hvid"] }),
+    v("2", "Højbed i zink, 180 × 90 cm", "hojbede"),
+    v("3", "Badeværelsesskab, smalt", "badskabe", { iLager: false }),
+    v("4", "Smalt skab til køkken", "kokskabe", { val: ["Grå", "Hvid"] }),
+  ],
+  [
+    { id: "badevaerelse", namn: "Badeværelse", sokord: [], avdelning: null },
+    { id: "sengeborde", namn: "Sengeborde", sokord: ["natbord", "sengebord hvid"], avdelning: "moebler" },
+    { id: "hojbede", namn: "Højbede og drivbænke", sokord: ["højbed", "plantekasse"], avdelning: "have" },
+    { id: "badskabe", namn: "Badeværelsesskabe", sokord: ["højskab"], avdelning: "badevaerelse" },
+    { id: "kokskabe", namn: "Køkkenskabe", sokord: [], avdelning: "koekken" },
+  ],
+);
 const s = (q: string) => sok(index, q);
 
 test("hela ord, delar av ord och flera ord", () => {

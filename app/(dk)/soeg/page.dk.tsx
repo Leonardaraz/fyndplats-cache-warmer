@@ -18,8 +18,8 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 
 export default async function Soegeside({ searchParams }: Props) {
   const [q, butik] = await Promise.all([laes(searchParams), hamtaKatalog()]);
-  const { varer, iAlt } = soegeside(butik, q);
-  const kategorier = q ? soegKategorier(butik, q, 8) : [];
+  const { varer, iAlt, besked } = soegeside(butik, q);
+  const kategorier = q ? soegKategorier(butik.index, `${q} `, 8) : [];
   return (
     <section className="sec dk-soeg">
       <div className="container">
@@ -36,6 +36,11 @@ export default async function Soegeside({ searchParams }: Props) {
             ))}
           </div>
         )}
+        {besked && (
+          <p className="sok-besked" role="status">
+            {besked}
+          </p>
+        )}
         {varer.length > 0 ? (
           <>
             {iAlt > varer.length && (
@@ -47,7 +52,7 @@ export default async function Soegeside({ searchParams }: Props) {
           </>
         ) : (
           <>
-            <p className="sok-besked">{q ? "Ingen varer matcher din søgning. Prøv et kortere ord, eller vælg en afdeling herunder." : "Skriv i søgefeltet, eller vælg en afdeling herunder."}</p>
+            <p className="sok-besked">{q ? (besked ? "Søg uden prisen, eller vælg en afdeling herunder." : "Ingen varer matcher din søgning. Prøv et kortere ord, eller vælg en afdeling herunder.") : "Skriv i søgefeltet, eller vælg en afdeling herunder."}</p>
             <div className="sok-kategorier">
               {butik.avdelningar.map((a) => (
                 <Link key={a._id} href={`/kategori/${a._id}`} prefetch={false}>

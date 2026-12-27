@@ -22,7 +22,8 @@ import { byggKatalog, medFoerpris, raknaKurv, type Katalog, type Raknad, type Va
 import { tolkaInstallningar, type Installningar } from "./lage";
 import { tillKategori, tillPris, tillVara } from "./rader";
 import { K_DK } from "./samlingar";
-import { byggSokindex, type Sokindex } from "./sok";
+import { byggIndex } from "./soegesvar";
+import type { Sokindex } from "./sok";
 import { spejl, type Spegelbild } from "./spejl";
 import { utanSpar } from "./utan-spar";
 
@@ -108,14 +109,9 @@ function byggButik([varor, priser, kategorier, egne]: Rad[][], aabnet: string | 
     new Map(priser.map((r) => [String(r._id), medFoerpris(tillPris(r), Date.now(), aabnet)] as const)),
     kategorier.flatMap((r) => tillKategori(r) ?? []),
   );
-  const index = byggSokindex(
-    [...katalog.kort.values()].map((k) => {
-      const v = katalog.varor.get(k.id)!;
-      const kat = katalog.kategorier.get(v.kategori);
-      return { id: k.id, namn: v.namn, kategori: kat?.namn ?? "", sokord: kat?.sokord ?? [], val: v.val.flatMap((x) => x.varden.map((w) => w.namn)), iLager: k.iLager };
-    }),
-  );
-  return { ...katalog, index };
+  // Sökningens index byggs när någon söker: de flesta sidor läser bara varorna.
+  let index: Sokindex | undefined;
+  return { ...katalog, get index() { return (index ??= byggIndex(katalog)); } };
 }
 
 /** Hela raden, med alla bilder och texten, för varans egen sida. */
