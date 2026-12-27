@@ -8,7 +8,8 @@
 
 import test from "node:test";
 import assert from "node:assert/strict";
-import { rankaMedForslag, rankaMedInfo } from "./search.ts";
+import { readFileSync } from "node:fs";
+import { baraFrageord, rankaMedForslag, rankaMedInfo } from "./search.ts";
 
 const svar = (namn: string[], q: string) => rankaMedInfo(namn, (n) => n, q);
 const sok = (namn: string[], q: string) => svar(namn, q).traffar;
@@ -93,6 +94,11 @@ test("frågeord och årtal hör inte till varan", () => {
   // Bara frågeord är ingen sökning: "köpa" blev "koppar".
   assert.deepEqual(svar(["Vattenkanna 9 koppar", "Bastu i trä"], "köpa"), { traffar: [], strukna: [] });
   assert.deepEqual(svar(["Vattenkanna 9 koppar", "Bastu i trä"], "bästa pris"), { traffar: [], strukna: [] });
+  // Och söksidan letar då inte efter frågeordet i beskrivningarna: "pris" och "köpa" står i många.
+  assert.equal(baraFrageord("bästa pris"), true);
+  assert.equal(baraFrageord("bästa soffan"), false);
+  assert.equal(baraFrageord(""), false);
+  assert.match(readFileSync(new URL("../app/sok/page.tsx", import.meta.url), "utf8"), /kategorier\.length === 0 && !kortOrd\(fraga\) && !baraFrageord\(fraga\)/);
 });
 
 test("ett riktigt sammansatt ord rättas inte till ett ovanligt ord som liknar", () => {

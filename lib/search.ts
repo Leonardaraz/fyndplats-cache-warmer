@@ -1644,6 +1644,11 @@ function utanFrageord(query: string): string | null {
   return utan.some((o) => !FRASORD.has(normalize(o))) ? utan.join(" ") : null;
 }
 
+/** Är sökningen bara frågeord ("bästa pris", "köpa")? Då finns inget att leta efter, inte i beskrivningarna heller. */
+export function baraFrageord(query: string): boolean {
+  return utanFrageord(utanMarken(query)) === null;
+}
+
 // ── Engelska fraser → katalogens ord (2026-11-21) ────────────────────────────
 // "christmas tree", "fire pit" och "dog bed" gav noll träffar eller skräp
 // ("dog" stod i "bulldog-koppling" och "kamadogrill"). Enstaka engelska ord

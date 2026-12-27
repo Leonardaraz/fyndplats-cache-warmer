@@ -9,7 +9,7 @@ import { populartNu } from "../../lib/sok-tom";
 import { sidhuvudsdata } from "../../lib/sidhuvud-data";
 import { populara } from "../../lib/sidhuvud-val";
 import { attachRatings } from "../../lib/review-aggregates";
-import { kapadFraga, kortOrd, markesnamn, matchaKategorier, normalize, rankaMedForslag, varanHeterSa, type Kategoridata } from "../../lib/search";
+import { baraFrageord, kapadFraga, kortOrd, markesnamn, matchaKategorier, normalize, rankaMedForslag, varanHeterSa, type Kategoridata } from "../../lib/search";
 import { NAMNNYCKLAR } from "../../lib/namnnycklar-data";
 import { BARA_I_UNDERKATEGORIN } from "../../lib/bara-i-underkategorin";
 import { sokKategorier, varansKategorier, type Sokkategorier } from "../../lib/sok-begrepp";
@@ -159,7 +159,7 @@ export default async function Sok({ searchParams }: { searchParams: Promise<{ q?
       namn = ordnat.namn;
       if (utfall.marke) marke = markesnamn(utfall.marke);
       if (prisordna) prisordning = utfall.hemma ? "kategori" : "namn";
-    } else if (kategorier.length === 0 && !kortOrd(fraga)) {
+    } else if (kategorier.length === 0 && !kortOrd(fraga) && !baraFrageord(fraga)) {
       // ☠️ Aldrig för två bokstäver: de står i nästan varje beskrivning.
       // Reserven i beskrivningarna, bara när varken ett namn eller en kategori
       // matchar. "trädgårdsmöbler" gav förut en presenning, en högtryckstvätt
