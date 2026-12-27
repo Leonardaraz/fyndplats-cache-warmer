@@ -610,7 +610,7 @@ test("uppvärmningen i steg, i vilken ordning som helst, ändrar inga svar", () 
   for (const ordning of [(s: (() => void)[]) => s, (s: (() => void)[]) => [...s].reverse(), (s: (() => void)[]) => s.slice(3), (s: (() => void)[]) => s.slice(0, 2), (s: (() => void)[]) => [s[4], s[2]]]) {
     const namn = VAROR.map((v) => normalize(v.n));
     const steg = forberedKatalogSteg(VAROR, namn, kd);
-    assert.equal(steg.length, 6);
+    assert.equal(steg.length, 5);
     for (const gor of ordning(steg)) gor();
     for (const [q, svar] of facit) assert.equal(somText(rankaMedInfo(VAROR, (v) => v.n, q, namn, kd)), svar, q);
   }

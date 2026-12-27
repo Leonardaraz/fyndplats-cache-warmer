@@ -630,35 +630,90 @@ export function ordlistansOrd(namn: readonly string[]): { ord: string[][]; antal
   };
 }
 
+/** 1 för tecknen som bildar ord (arBokstavskod), på teckenkoden. */
+const ORDTECKEN = Uint8Array.from({ length: 256 }, (_, c) => (arBokstavskod(c) ? 1 : 0));
+
+// ☠️ ETT ORD KLIPPS UT EN GÅNG, INTE I VARJE NAMN (2026-12-27). Namnen har
+// 170 000 ord men bara 18 000 olika. Förut klipptes varje ord ut och slogs upp i
+// en Map, och det var den tyngsta delen av uppvärmningen. Nu räknas två
+// kontrollsummor över orden medan namnet läses, och ordet klipps ut bara första
+// gången det syns. Två olika ord med samma längd och samma båda summor (64
+// bitar) finns inte bland så få.
 function byggOrdlista(namn: readonly string[]): Ordlista {
-  const plats = new Map<string, number>();
   const ord: string[] = [];
+  const summaA: number[] = [];
+  const summaB: number[] = [];
   const start = new Int32Array(namn.length + 1);
-  const ids: number[] = [];
+  let ids = new Int32Array(Math.max(64, namn.length * 14));
+  let antal = 0;
+  // Öppen tabell: plats → ordets nummer + 1, som dubblas när den är halvfull.
+  let rutor = new Int32Array(1 << 15);
   for (let i = 0; i < namn.length; i++) {
-    start[i] = ids.length;
+    start[i] = antal;
     const text = namn[i];
     const n = text.length;
     // Orden som fuzzyOrdslut ser dem: följder av bokstäver och siffror.
     for (let a = 0; a < n; ) {
-      if (!arBokstavskod(text.charCodeAt(a))) { a++; continue; }
-      let b = a + 1;
-      while (b < n && arBokstavskod(text.charCodeAt(b))) b++;
-      const w = text.slice(a, b);
-      let id = plats.get(w);
-      if (id === undefined) {
-        id = ord.length;
-        ord.push(w);
-        plats.set(w, id);
+      let c = text.charCodeAt(a);
+      if (c > 255 || ORDTECKEN[c] === 0) { a++; continue; }
+      let x = -2128831035;
+      let y = 0;
+      let b = a;
+      do {
+        x = Math.imul(x ^ c, 16777619);
+        y = (Math.imul(y, 31) + c) | 0;
+        b++;
+        c = b < n ? text.charCodeAt(b) : 0;
+      } while (c < 256 && ORDTECKEN[c] === 1);
+      let id = -1;
+      let p = (x ^ (x >>> 15)) & (rutor.length - 1);
+      for (let r = rutor[p]; r !== 0; p = (p + 1) & (rutor.length - 1), r = rutor[p]) {
+        if (summaA[r - 1] === x && summaB[r - 1] === y && ord[r - 1].length === b - a) { id = r - 1; break; }
       }
-      ids.push(id);
+      if (id < 0) {
+        id = ord.length;
+        ord.push(text.slice(a, b));
+        summaA.push(x);
+        summaB.push(y);
+        rutor[p] = id + 1;
+        if (ord.length * 2 > rutor.length) {
+          rutor = new Int32Array(rutor.length * 2);
+          for (let w = 0; w < ord.length; w++) {
+            let q = (summaA[w] ^ (summaA[w] >>> 15)) & (rutor.length - 1);
+            while (rutor[q] !== 0) q = (q + 1) & (rutor.length - 1);
+            rutor[q] = w + 1;
+          }
+        }
+      }
+      if (antal === ids.length) {
+        const fler = new Int32Array(ids.length * 2);
+        fler.set(ids);
+        ids = fler;
+      }
+      ids[antal++] = id;
       a = b;
     }
   }
-  start[namn.length] = ids.length;
-  const mask = new Int32Array(ord.length);
-  for (let w = 0; w < ord.length; w++) mask[w] = stavmask(ord[w]);
-  return { ord, mask, start, ids: Int32Array.from(ids), tabeller: new Map(), star: new Map() };
+  start[namn.length] = antal;
+  return { ord, mask: Int32Array.from(ord, stavmask), start, ids: ids.slice(0, antal), tabeller: new Map(), star: new Map() };
+}
+
+/** Namnens teckenmasker ur ordens: ett namn har de tecken dess ord har. */
+function namnmasker(lista: Ordlista, ordmask: Int32Array): Int32Array {
+  const { start, ids } = lista;
+  const ut = new Int32Array(start.length - 1);
+  for (let i = 0; i < ut.length; i++) {
+    let m = 0;
+    for (let k = start[i], slut = start[i + 1]; k < slut; k++) m |= ordmask[ids[k]];
+    ut[i] = m;
+  }
+  return ut;
+}
+
+/** Orden utan prickar och deras masker, räknade när de först behövs. */
+function ordenUtanPrickar(lista: Ordlista): { vikt: string[]; mask: Int32Array } {
+  const vikt = (lista.vikt ??= lista.ord.map(vik));
+  return { vikt, mask: (lista.maskVikt ??= Int32Array.from(vikt, stavmask)) };
 }
 
 /** Inget ord i tabellen ligger inom felen. */
@@ -789,7 +844,7 @@ function stavfelsmasker(p: Prepared, pm: Sokmasker, stavfelOk?: readonly boolean
  * namnets plats: maskerna, namnet med fogar utan prickar, huvuddelen (fylls i
  * när den behövs) och ordlistan för stavfelsledet.
  */
-type Listdata = { mask: Int32Array; maskVikt: Int32Array | null; fogatVikt: string[] | null; huvud: (string | undefined)[]; lista: Ordlista };
+type Listdata = { mask: Int32Array; maskVikt: Int32Array | null; fogatVikt: (string | undefined)[] | null; huvud: (string | undefined)[]; lista: Ordlista };
 
 // ── Ordfiltret: varje ord prövas en gång, inte i varje namn (2026-12-27) ─────
 //
@@ -841,8 +896,8 @@ function ordfilter(p: Prepared, lista: Ordlista, lage: Lage, stavfelOk: readonly
   };
   if (!marka(ord, mask, texter)) return null;
   if (vikta.size > 0) {
-    const utan = (lista.vikt ??= ord.map(vik));
-    if (!marka(utan, (lista.maskVikt ??= Int32Array.from(utan, stavmask)), vikta)) return null;
+    const utan = ordenUtanPrickar(lista);
+    if (!marka(utan.vikt, utan.mask, vikta)) return null;
   }
   if (lage >= STAVFEL) {
     for (let i = 0; i < p.units.length; i++) {
@@ -1782,13 +1837,37 @@ function ledenFor(egna: ReadonlySet<string>): Leden {
   if (!l) LEDEN.set(egna, (l = byggLeden(egna)));
   return l;
 }
+// Varje ord delas på varje ställe, och nästan inga delar är ord. En kontrollsumma
+// per början och slut, mot en bitkarta över de egna ordens, säger nej utan att
+// klippa ut något: summan för slutet räknas ur ordets och början. Säger den ja
+// prövas delen som förut.
+const LED_BITAR = 1 << 19;
+const POT31 = Int32Array.from({ length: 64 }, () => 1);
+for (let i = 1; i < 64; i++) POT31[i] = Math.imul(POT31[i - 1], 31);
 function byggLeden(egna: ReadonlySet<string>): Leden {
   const led = new Set<string>(), forled = new Set<string>(), efterled = new Set<string>();
   const inleder = new Map<string, number>(), forsta = new Map<string, string>();
+  const karta = new Int32Array(LED_BITAR >> 5);
+  const ruta = (h: number): number => (h ^ (h >>> 13)) & (LED_BITAR - 1);
   for (const t of egna) {
-    for (let k = 3; k <= t.length - 3; k++) {
+    let h = 0;
+    for (let i = 0; i < t.length; i++) h = (Math.imul(h, 31) + t.charCodeAt(i)) | 0;
+    const r = ruta(h);
+    karta[r >> 5] |= 1 << (r & 31);
+  }
+  const kanVara = (h: number): boolean => { const r = ruta(h); return (karta[r >> 5] & (1 << (r & 31))) !== 0; };
+  const summa = new Int32Array(64);
+  for (const t of egna) {
+    const n = t.length;
+    if (n < 6 || n >= 64) continue;
+    for (let i = 0; i < n; i++) summa[i + 1] = (Math.imul(summa[i], 31) + t.charCodeAt(i)) | 0;
+    for (let k = 3; k <= n - 3; k++) {
+      const s = t.charCodeAt(k - 1) === 115;
+      const kanFore = kanVara(summa[k]) || (s && k >= 4 && kanVara(summa[k - 1]));
+      const kanRest = kanVara((summa[n] - Math.imul(summa[k], POT31[n - k])) | 0);
+      if (!kanFore && !kanRest) continue;
       const fore = t.slice(0, k), rest = t.slice(k);
-      const utanS = k >= 4 && fore.endsWith("s") && egna.has(fore.slice(0, -1)) ? fore.slice(0, -1) : "";
+      const utanS = s && k >= 4 && egna.has(fore.slice(0, -1)) ? fore.slice(0, -1) : "";
       if (utanS || egna.has(fore)) {
         led.add(rest);
         if (rest.length >= 5 && !efterled.has(rest)) {
@@ -2028,7 +2107,7 @@ function matchPrepared(
   }
   const vikt = lage >= VIKT ? (viktNamn ?? vik(nameNorm)) : "";
   if (ihop && lage >= VIKT && (ihop.flerOrd || fogat !== nameNorm) && (!pm || (pm.ihopVikt & ~nmv) === 0)) {
-    const t = sammanskrivet(ld?.fogatVikt ? ld.fogatVikt[plats] : vik(fogat), ihop.reVikt, ihop.flerOrd);
+    const t = sammanskrivet(ld?.fogatVikt ? (ld.fogatVikt[plats] ??= vik(fogat)) : vik(fogat), ihop.reVikt, ihop.flerOrd);
     if (t.var) return { score: t.var === 2 ? 93 : 86, full: true, kant: t.slutarOrd ? 5 : 1, vikt: true };
   }
   if (units.length === 0) return none;
@@ -3567,21 +3646,23 @@ function raknaInre<T>(items: T[], nameOf: (item: T) => string, query: string, no
   const kanda: boolean[] = new Array(p.units.length).fill(false);
   type Rad = { item: T; i: number } & NameMatch;
   const varv = (lage: Lage, sokning: Prepared = p, stavfelOk?: readonly boolean[]): Rad[] => {
-    const fogade = sokning.ihop ? (sparat.fogat ??= namn.map(medFogar)) : null;
-    const vikta = lage >= VIKT ? (sparat.vikt ??= namn.map(vik)) : null;
+    // Namnet med fogar och utan prickar räknas för de namn som jämförs, inte för hela katalogen.
+    const fogade = sokning.ihop ? (sparat.fogat ??= new Array<string | undefined>(namn.length)) : null;
+    const vikta = lage >= VIKT ? (sparat.vikt ??= new Array<string | undefined>(namn.length)) : null;
+    const lista = listaFor(namn, sparat);
     const k = sokning === p ? kanda : undefined;
     // Det som är räknat i förväg för listan (se Listdata), och sökningens masker.
     const ld: Listdata = {
-      mask: (sparat.mask ??= Int32Array.from(namn, stavmask)),
-      maskVikt: vikta ? (sparat.maskVikt ??= Int32Array.from(vikta, stavmask)) : null,
-      fogatVikt: fogade && vikta ? (sparat.fogatVikt ??= fogade.map(vik)) : null,
+      mask: (sparat.mask ??= namnmasker(lista, lista.mask)),
+      maskVikt: vikta ? (sparat.maskVikt ??= namnmasker(lista, ordenUtanPrickar(lista).mask)) : null,
+      fogatVikt: fogade && vikta ? (sparat.fogatVikt ??= new Array<string | undefined>(namn.length)) : null,
       huvud: (sparat.huvud ??= new Array<string | undefined>(namn.length)),
-      lista: listaFor(namn, sparat),
+      lista,
     };
     const pm = sokmasker(sokning);
     // Förfiltret (se sokmasker): namn som inte kan träffa hoppas över.
-    const utanPrickar = lage >= VIKT ? ld.maskVikt : null;
-    const nagonVikt = utanPrickar ? pm.nagonVikt : INGA_MASKER;
+    const maskVikt = lage >= VIKT ? ld.maskVikt : null;
+    const nagonVikt = maskVikt ? pm.nagonVikt : INGA_MASKER;
     const fel = lage >= STAVFEL ? stavfelsmasker(sokning, pm, stavfelOk) : null;
     const filter = ordfilter(sokning, ld.lista, lage, stavfelOk);
     const kandidat = filter ? kandidatNamn(filter.ord, ld.lista) : null;
@@ -3589,8 +3670,8 @@ function raknaInre<T>(items: T[], nameOf: (item: T) => string, query: string, no
     const rader: Rad[] = [];
     for (let i = 0; i < items.length; i++) {
       if (kandidat && kandidat[i] === 0 && !(streck && streck[i] === 1)) continue;
-      if (!/*#__NOINLINE__*/ kanTraffa(pm.nagon, nagonVikt, fel, ld.mask[i], utanPrickar ? utanPrickar[i] : 0)) continue;
-      const m = /*#__NOINLINE__*/ matchPrepared(namn[i], sokning, lage, fogade ? fogade[i] : undefined, vikta ? vikta[i] : undefined, k, stavfelOk, ld, i, pm);
+      if (!/*#__NOINLINE__*/ kanTraffa(pm.nagon, nagonVikt, fel, ld.mask[i], maskVikt ? maskVikt[i] : 0)) continue;
+      const m = /*#__NOINLINE__*/ matchPrepared(namn[i], sokning, lage, fogade ? (fogade[i] ??= medFogar(namn[i])) : undefined, vikta ? (vikta[i] ??= vik(namn[i])) : undefined, k, stavfelOk, ld, i, pm);
       if (m.score <= 0) continue;
       // Träffen är ett eget objekt per namn (bara INGEN_TRAFF delas): raden är
       // samma objekt med varan på, i stället för en kopia av varje fält.
@@ -4639,9 +4720,9 @@ function ofardigtSammansatt(
 // Namnlistans övriga former, sparade per lista: sökrutorna skickar samma
 // normaliserade lista vid varje tangent (rankaForslag i lib/sok-index.ts).
 type ListFormer = {
-  fogat?: string[]; vikt?: string[]; ord?: Set<string>; antal?: Map<string, number>; egna?: Set<string>; led?: Set<string>; slut?: string[]; bok?: Ordbok;
+  fogat?: (string | undefined)[]; vikt?: (string | undefined)[]; ord?: Set<string>; antal?: Map<string, number>; egna?: Set<string>; led?: Set<string>; slut?: string[]; bok?: Ordbok;
   // Räknat i förväg för varven (se Listdata): namnens ord, teckenmasker, fogade namn utan prickar och huvuddelar.
-  ordlista?: Ordlista; mask?: Int32Array; maskVikt?: Int32Array; fogatVikt?: string[]; huvud?: (string | undefined)[];
+  ordlista?: Ordlista; mask?: Int32Array; maskVikt?: Int32Array; fogatVikt?: (string | undefined)[]; huvud?: (string | undefined)[];
   // De senaste svaren för den här namnlistan (se rankaInre).
   svar?: Svarsminne;
 };
@@ -4856,6 +4937,9 @@ function raknaOrdforrad(namn: readonly string[], fran: number, till: number, ant
   }
 }
 
+/** En jämförare för alla: localeCompare(…, "sv") slår upp språket vid varje jämförelse. */
+const SVENSK = new Intl.Collator("sv");
+
 function fardigtOrdforrad(antal: Map<string, number>, forst: Map<string, number>): Ordforrad {
   const alla: ReadonlySet<string> = new Set(antal.keys());
   const duger = (o: string) =>
@@ -4895,11 +4979,11 @@ function fardigtOrdforrad(antal: Map<string, number>, forst: Map<string, number>
   }
   const ord = [...perNyckel.entries()]
     .map(([nyckel, v]) => ({ text: v.text, vikt: vik(v.text), nyckel, antal: v.antal, varu: varu.get(nyckel) ?? 0 }))
-    .sort((a, b) => b.antal - a.antal || a.text.localeCompare(b.text, "sv"));
+    .sort((a, b) => b.antal - a.antal || SVENSK.compare(a.text, b.text));
   // Den tomma rutans exempel: orden som oftast INLEDER ett namn är varutyper.
   const sedda = new Set<string>();
   const exempel: string[] = [];
-  for (const [o] of [...forst.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "sv"))) {
+  for (const [o] of [...forst.entries()].sort((a, b) => b[1] - a[1] || SVENSK.compare(a[0], b[0]))) {
     if (o.length < 5 || !duger(o) || (forst.get(o) ?? 0) < 5) continue;
     const nyckel = canon(o);
     if (sedda.has(nyckel)) continue;
@@ -4991,7 +5075,7 @@ export function sokforslag(forrad: Ordforrad, skrivet: string, max = 3): string[
       // Börjar ingen vara så MED prickarna föreslås ingenting: "vå" är inte "vagn".
       varor = varor.filter((o) => o.text.startsWith(sist));
     }
-    varor.sort((a, b) => b.varu - a.varu || b.antal - a.antal || a.text.localeCompare(b.text, "sv"));
+    varor.sort((a, b) => b.varu - a.varu || b.antal - a.antal || SVENSK.compare(a.text, b.text));
     const korta: string[] = [];
     for (const o of varor) {
       if (korta.some((v) => (o.text.startsWith(v) && o.text.length - v.length <= 3) || (v.startsWith(o.text) && v.length - o.text.length <= 3))) continue;
@@ -5164,7 +5248,8 @@ export function forberedKatalog<T>(items: T[], normNamn: readonly string[], kd?:
  * tangent som trycktes under tiden fick vänta på den. Sökrutan gör nu ett
  * steg per ledig stund (lib/sok-rankning.ts, varmUpp), så att en tangent
  * hinner emellan. Det som inte hunnit byggas byggs vid första sökningen.
- * Stegen är sex, vart och ett under 25 ms på en dator med kall kod.
+ * Stegen är fem sedan 2026-12-27: namnen utan prickar och med fogar räknas nu
+ * bara för de namn som jämförs.
  */
 export function forberedKatalogSteg<T>(items: T[], normNamn: readonly string[], kd?: Kategoridata<T>): (() => void)[] {
   const sparat = formerFor(normNamn);
@@ -5180,16 +5265,12 @@ export function forberedKatalogSteg<T>(items: T[], normNamn: readonly string[], 
       sparat.led ??= sistaLed(egna);
       sparat.ord ??= kandaOrd(lista);
     },
-    // Namnen utan prickar, och deras teckenmasker (varven).
+    // Orden utan prickar, namnens teckenmasker och ordlistan vänd (varven).
     () => {
-      const vikta = (sparat.vikt ??= normNamn.map(vik));
-      sparat.mask ??= Int32Array.from(normNamn, stavmask);
-      sparat.maskVikt ??= Int32Array.from(vikta, stavmask);
-    },
-    // Namnen med fogar, med och utan prickar (sammanskrivna sökord).
-    () => {
-      const fogade = (sparat.fogat ??= normNamn.map(medFogar));
-      sparat.fogatVikt ??= fogade.map(vik);
+      const lista = listaFor(normNamn, sparat);
+      sparat.mask ??= namnmasker(lista, lista.mask);
+      sparat.maskVikt ??= namnmasker(lista, ordenUtanPrickar(lista).mask);
+      kandidatNamn(new Uint8Array(lista.ord.length), lista);
     },
     // Kategorierna och varornas medlemskap (begreppsorden).
     () => {
