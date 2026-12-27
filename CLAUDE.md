@@ -10570,3 +10570,32 @@ hög på telefonen och klippte texten mitt i ord.
   kökstillverkare, med källrad i texten. ☠️ Ändras bygglovsreglerna ska guiden
   och kategoritexterna `vaxthus` och `tunnelvaxthus` läsas om tillsammans.
   Vakten är `lib/kopguider-vaxthus-kokso.test.ts`.
+
+## SEO-paketet: 22 nya sidor, lättare avdelningar och bildraden (Leonard 2026-12-27)
+
+Leonard valde punkt 3, 4, 6, 7, 8 och 9 i SEO-rapporten samma dag.
+
+- **22 nya kategorisidor** (parasoller, pergolor, tält, sminkbord, gungstolar …). Varorna,
+  sökningarna, Wix-steget och texternas källor står i motorns
+  `tools/polish-assets/runda-s19-sommar-och-aret-runt/README.md`. ☠️ Kategorierna måste finnas i
+  Wix innan butiken mergas, annars är menyns länkar döda.
+- **Ett huvudord, en titel.** De breda sidorna släppte orden som fick en egen sida.
+  `lib/category-seo.test.ts` fäller om ett ord står i två titlar.
+- **Avdelningarnas A–Ö-lista bär bara varor utan underkategori** (`utanUnderkategoriAv` i
+  `lib/slutsalda-lankar.ts`). Listan var 776 av Trädgårdens 1 241 kB. Räknat på sajtens egna
+  länkar får underkategorierna 2,6 % mer länkvärde och varje vara 6 % mindre. En underkategori
+  som är för liten för Google räknas inte, så att ingen vara blir utan länk.
+- **Googles bildrad provas på 20 kategorisidor** (`BILDRAD_PA_PROV` i `lib/seo/item-list.ts`).
+  Google kräver en vara med bild, namn och adress per rad. ⚠️ För varor i Sverige hänvisar
+  Google till programmet för prisjämförelsetjänster, så det är osäkert om en butik får raden.
+  Har inget synts i Search Console efter åtta veckor töms listan.
+- **Bloggens omslag hos Wix visas som WebP i kvalitet 75** (`wixOmslag` i `lib/blogg-amnen.ts`)
+  och hämtas före skripten. ☠️ `preload` höjer inte prioriteten av sig självt; `fetchPriority`
+  måste stå bredvid. Delningsbilden är kvar som JPEG.
+- **Gamla adresser** (`next.config.ts`): sjutton döda går till en liknande vara eller sida, och 51
+  utfasade varor går till sin kategori i ett steg, också från sin äldsta Wix-adress. Det vi inte
+  säljer (hönät, smycken, tandborstar) svarar 404 med flit.
+- **Frågor som underrubriker läses** (`lib/faq-jsonld.ts`): fyra varor hade frågor kunden såg men
+  Google inte fick.
+- **Kattlådan i XXL** nekades av Google Shopping för grafiken på huvudbilden.
+  `lib/feed/flodesbild.ts` skickar en annan av varans bilder i flödet. Butikens bild är orörd.

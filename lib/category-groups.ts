@@ -387,7 +387,7 @@ export const KATEGORI_HERO_PRODUKT: Record<string, string> = {
   "studsmattor": "barntrampolin-justerbart-handtag-hopfallbar-tva-barn",
   "gungstallningar": "gungstallning-fatgunga-gron",
   "taktalt": "taktalt-aluminium-10-fonster-led",
-  "talt": "tunneltalt-tva-personer-fortalt-orange",
+  "talt": "snabbtalt-tva-vuxna-ett-barn-takdel-dubbla-ingangar",
   "sminkbord": "sminkbord-ekfarg-vridbar-spegel-fyra-lador",
   "avlastningsbord-konsolbord": "konsolbord-rotting-tva-lador-hylla-mdf",
   "brevlador-paketlador": "modern-brevlada-morkgra-kuvertfront",

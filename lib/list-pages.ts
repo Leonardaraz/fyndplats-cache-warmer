@@ -210,6 +210,8 @@ export function utanKategorisida(products: Product[], collections: Collection[])
  * `listade` är forListings(alla), samma mängder som robots-taggen räknar på.
  */
 export function utanUnderkategori(rader: Product[], active: Collection, collections: Collection[], listade: Product[], alla: Product[]): Product[] {
+  // De flesta sidor är underkategorier och listar allt: räkna inte hela katalogen för dem.
+  if (active.parentId || rader.length === 0) return rader;
   const antal = seoAntalPerKategori(listade, alla, collections);
   return utanUnderkategoriAv(rader, active, collections, (id) => categoryIndexable(antal.get(id) || 0));
 }

@@ -188,7 +188,7 @@ export const MENY_BILD_VAL: Readonly<Record<string, string>> = {
   "sport-fritid": "kettlebell-10-kg-sandfylld",
   "traning-gym": "justerbar-stepbrada",
   "friluftsliv-resa": "resvaska-66-cm-hart-skal",
-  "talt": "tunneltalt-tva-personer-fortalt-orange",
+  "talt": "snabbtalt-tva-vuxna-ett-barn-takdel-dubbla-ingangar",
   "taktalt": "taktalt-aluminium-10-fonster-led",
   "bil-cykel": "barncykel-stodhjul-2-i-1",
   "boxningssackar": "fristaende-boxningssack-160-230-cm",

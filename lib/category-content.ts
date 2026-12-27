@@ -2098,7 +2098,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
 
   "kladhangare-hallmobler": {
     intro: [
-      "Här hittar du klädhängare, klädställningar och hallmöbler: fristående klädhängare med krokar, klädställ på hjul, en öppen klädställning med tre stänger och hallmöbler som samlar krokar, bänk och skoförvaring i en och samma möbel. Här finns också öppna garderober, ett paraplyställ med droppskål, skoskåp och skobänkar till hallen.",
+      "Här hittar du klädhängare, klädställningar och hallmöbler: fristående klädhängare med krokar, klädställ på hjul, en öppen klädställning med tre stänger och hallmöbler som samlar krokar, bänk och skoförvaring i en och samma möbel. Klädställningar har en egen sida. Här finns också öppna garderober, ett paraplyställ med droppskål, skoskåp och skobänkar till hallen.",
       "Klädhängaren i furu har åtta krokar på olika höjder. Klädstället med paraplyställ tar bara 30,5 × 30,5 cm golv och har tolv krokar på tre höjder. Klädställningen på hjul ställs i höjd mellan 95 och 170 cm och i bredd mellan 86 och 160 cm.",
       "Hallmöblerna har bänk, skobänk eller en tygkommod med sju lådor under krokarna. Hallmöbeln 3-i-1 har en bänk som bär 110 kg och levereras med tippskydd. Till den som vill sitta ner och ta på skorna finns också hallbänkar och sittbänkar, en med rullade armstöd och flera med förvaring under sitsen. Bänkarna bär mellan 120 och 330 kg.",
       "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
@@ -3766,7 +3766,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     intro: [
       "Jul & Högtider samlar det som hör årets fester till: konstgjorda granar, pynt och belysning för julen, figurer för halloween och det som behövs när ni ska ha kalas. Avdelningen har fyra underkategorier: Julgranar, Juldekoration, Halloweendekoration och Kalas & Fest.",
       "Under Julgranar finns konstgjorda granar i smala och breda modeller, med eller utan konstsnö, kottar och bär, granar med inbyggd LED-belysning, små granar i kruka, set med tre granar och en julgranskrage i trä som döljer foten. Juldekoration har uppblåsbara tomtar, snögubbar, pepparkaksgubbar och renar med LED för trädgården och entrén, lysande figurer, julbyar i trä, adventskalendrar med lådor, julgirlanger och julkransar.",
-      "Halloweendekoration har animerade figurer som rör sig, låter och lyser, flera med rörelsesensor som startar dem när någon går förbi, hängande spöken och skelett, och uppblåsbara spökträd, pumpor och portar för trädgården. Kalas & Fest samlar partytält och pop-up-tält, runda bordsdukar, stolsöverdrag och stolband, en sockervaddsmaskin och en kylvagn på hjul.",
+      "Halloweendekoration har animerade figurer som rör sig, låter och lyser, flera med rörelsesensor som startar dem när någon går förbi, hängande spöken och skelett, och uppblåsbara spökträd, pumpor och portar för trädgården. Kalas & Fest samlar bakgrundsstativ, runda bordsdukar, stolsöverdrag och stolband, discokulor, en sockervaddsmaskin och en kylvagn på hjul. Partytält har en egen sida under Trädgård & Utemöbler.",
       "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
     ],
     faq: [
@@ -4819,7 +4819,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
   },
   "staket-grindar": {
     intro: [
-      "Staket och stängsel för trädgården, gården och arbetsplatsen. Här finns svetsat nät och hönsnät på rulle, stolpar och verktyg som slår ner och drar upp dem, trädgårdsgrindar, motorer till skjutgrinden, insynsskydd, elstängsel, tillfälliga staket och vikbara säkerhetsgrindar.",
+      "Staket och stängsel för trädgården, gården och arbetsplatsen. Här finns svetsat nät och hönsnät på rulle, stolpar och verktyg som slår ner och drar upp dem, trädgårdsgrindar, motorer till skjutgrinden, elstängsel, tillfälliga staket och vikbara säkerhetsgrindar. Insynsskydd har en egen sida.",
       "Maskornas storlek avgör vad nätet stoppar. Små maskor behövs för kycklingar, medan större maskor räcker för hund och får. Gräv gärna ner nätet en bit eller vik ut det längs marken där djur försöker gräva sig under.",
       "Sätt hörnstolparna först och spänn en lina mellan dem. Stolpar av stål slås ner med en stolpdrivare, medan stolpar av trä håller längre i ett stolpfäste ovanför jorden. Räkna med tätare stolpar i backar och på blåsiga ställen.",
       "Kontrollera reglerna innan du bygger. Ett plank kan kräva bygglov, och ett insynsskydd nära gränsen bör du stämma av med grannen.",
