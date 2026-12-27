@@ -33,7 +33,8 @@
    ],
    "kat": [
     "Husdjur",
-    "Hund"
+    "Hund",
+    "Hundburar"
    ],
    "sku": "FP-hundbur-mobel-skjutdorr-100",
    "variantId": "dfbdea13-47fe-4455-83ad-d6a0cb31b363",
@@ -228,7 +229,8 @@
    ],
    "kat": [
     "Husdjur",
-    "Hund"
+    "Hund",
+    "Hundvagnar"
    ],
    "sku": "FP-hundvagn-tre-hjul-rod",
    "variantId": "8643bac6-393c-4d8f-ae9b-6c0c5b9f682f",
