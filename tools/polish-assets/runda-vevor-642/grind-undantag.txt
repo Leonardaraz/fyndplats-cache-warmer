@@ -1,0 +1,2 @@
+# <skript> <skäl> — se bygg-skrivplan.py
+bygg-axelfacit.py källtexten har ingen måttrad: måtten står bara på måttbilderna, är avlästa där som bredd, djup och höjd per modell och står i foto-tal.txt

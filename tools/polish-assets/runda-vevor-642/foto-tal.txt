@@ -1,0 +1,9 @@
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+14d38f6e 125 bredd i mm på måttbilden, 4 kW
+14d38f6e 126 djup i mm på måttbilden, 4 kW
+14d38f6e 186 höjd i mm på måttbilden, 4 kW
+14d38f6e 161 bredd i mm på måttbilden, 7,5 kW
+14d38f6e 177 djup i mm på måttbilden, 7,5 kW
+14d38f6e 250 höjd i mm på måttbilden, 7,5 kW
+14d38f6e 1 '1-fas' är samma sak som källans 'enfas'
