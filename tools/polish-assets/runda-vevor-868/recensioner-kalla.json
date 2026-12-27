@@ -1,0 +1,53 @@
+{
+  "1c6fd086": {
+    "productId": "1c6fd086-1f58-4911-8d98-d60ea94c58cf",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "9f701d6f": {
+    "productId": "9f701d6f-d894-4c0b-bbf9-878a9f169c9e",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "c1b4f267": {
+    "productId": "c1b4f267-47fd-40a2-b5a3-23fdf5636a7c",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1q7idoq",
+        "betyg": 5,
+        "datum": "2026-10-19",
+        "foton": 0,
+        "text": "Also ich kann mich nicht beschweren.Gutes stativ und leinwand.Gibt nichts negatives zu sagen."
+      },
+      {
+        "id": "gen-1qs3dzw",
+        "betyg": 5,
+        "datum": "2026-09-16",
+        "foton": 1,
+        "text": "Très satisfaite de mon achat je recommande la qualité et top et pas compliqué a monter"
+      }
+    ]
+  },
+  "93c197cd": {
+    "productId": "93c197cd-8d14-457c-890c-3ea3575149d0",
+    "synliga": 0,
+    "dolda": 1,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  }
+}
