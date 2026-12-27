@@ -10695,4 +10695,7 @@ framme.
 - ☠️ Bilderna fylls på i samma rader efteråt. Den som visar en rad ur indexet måste rita om när
   de kommit (`narSokbilderna`) eller vänta (`laddaSokIndexMedBilder`), annars står kortet utan bild.
 
+**Orimligt långa sökningar** kapas vid 120 tecken (`kapadFraga`). Ett ord på 5 000 tecken fällde
+motorn, och `/sok` svarade med ett fel.
+
 **Inte provat:** en riktig telefon. Strypningen gör processorn långsammare men är ingen iPhone.

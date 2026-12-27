@@ -1055,6 +1055,7 @@ export function SearchBox({ onNavigate, helskarm = false, bred = false }: {
         <input
           ref={inputRef}
           name="q"
+          maxLength={120}
           value={q}
           onChange={(e) => onType(e.target.value)}
           onFocus={onFocus}

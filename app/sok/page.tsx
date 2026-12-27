@@ -9,7 +9,7 @@ import { populartNu } from "../../lib/sok-tom";
 import { sidhuvudsdata } from "../../lib/sidhuvud-data";
 import { populara } from "../../lib/sidhuvud-val";
 import { attachRatings } from "../../lib/review-aggregates";
-import { kortOrd, markesnamn, matchaKategorier, normalize, rankaMedForslag, varanHeterSa, type Kategoridata } from "../../lib/search";
+import { kapadFraga, kortOrd, markesnamn, matchaKategorier, normalize, rankaMedForslag, varanHeterSa, type Kategoridata } from "../../lib/search";
 import { NAMNNYCKLAR } from "../../lib/namnnycklar-data";
 import { BARA_I_UNDERKATEGORIN } from "../../lib/bara-i-underkategorin";
 import { sokKategorier, varansKategorier, type Sokkategorier } from "../../lib/sok-begrepp";
@@ -51,8 +51,10 @@ async function kategoridata(): Promise<Kategoridata<Product> | undefined> {
   return { kat: tabell.kat, av: (p) => varansKategorier(p, tabell, BARA_I_UNDERKATEGORIN), nycklar: (p) => NAMNNYCKLAR[p.slug] };
 }
 
-export default async function Sok({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
-  const { q = "" } = await searchParams;
+export default async function Sok({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
+  // Står q två gånger i adressen gäller den första, och en orimligt lång sökning kapas.
+  const { q: iAdressen = "" } = await searchParams;
+  const q = kapadFraga(Array.isArray(iAdressen) ? (iAdressen[0] ?? "") : iAdressen);
   const term = q.trim();
   // ETT ENSAMT PRISTAK ("under 500", "under 300 kr") är ingen sökning på ord:
   // förut söktes talet, och svaret var 26 varor med "500" i namnet. Gränserna

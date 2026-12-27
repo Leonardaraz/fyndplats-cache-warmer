@@ -3238,7 +3238,13 @@ export function sokningensNycklar(skrivet: string): string[] {
 //
 // `kd` är kategorierna och vilka varje vara hör till (se Kategoridata). Utan
 // den söks bara namnen, som förut.
-export function rankaMedInfo<T>(items: T[], nameOf: (item: T) => string, skrivet: string, normNamn?: readonly string[], kd?: Kategoridata<T>): Sokutfall<T> {
+/** Längre än så är ingen sökning. Butikens namn är högst 80 tecken. */
+const LANGSTA_FRAGA = 120;
+/** Sökningen, kapad när den är orimligt lång: ett ord på 5 000 tecken fällde motorn (2026-12-27). */
+export const kapadFraga = (q: string): string => (q.length > LANGSTA_FRAGA ? q.slice(0, LANGSTA_FRAGA) : q);
+
+export function rankaMedInfo<T>(items: T[], nameOf: (item: T) => string, fraga: string, normNamn?: readonly string[], kd?: Kategoridata<T>): Sokutfall<T> {
+  const skrivet = kapadFraga(fraga);
   return medMarkesvaror(medNamntraff(rankaSomVanligt(items, nameOf, skrivet, normNamn, kd), items, skrivet, kd), items, skrivet, kd);
 }
 
@@ -5263,7 +5269,8 @@ export function menadeDu<T>(varor: readonly T[], namn: (v: T) => string, fraga: 
  * kunden var på väg att skriva ("få" → fåtölj) och säger det (`visar`).
  * Längre ord rankas som förut.
  */
-export function rankaMedForslag<T>(items: T[], nameOf: (item: T) => string, skrivet: string, kd?: Kategoridata<T>): { utfall: Sokutfall<T>; visar: string } {
+export function rankaMedForslag<T>(items: T[], nameOf: (item: T) => string, fraga: string, kd?: Kategoridata<T>): { utfall: Sokutfall<T>; visar: string } {
+  const skrivet = kapadFraga(fraga);
   const query = utanMarken(skrivet);
   if (kortOrd(query)) {
     // Bokstäverna själva rankas bara när ordet de leder till inte ger något.

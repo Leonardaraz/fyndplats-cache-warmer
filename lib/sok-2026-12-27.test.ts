@@ -9,7 +9,7 @@
 
 import test from "node:test";
 import assert from "node:assert/strict";
-import { rankaMedInfo, rankByName } from "./search.ts";
+import { kapadFraga, rankaMedForslag, rankaMedInfo, rankByName } from "./search.ts";
 
 const sok = (namn: string[], q: string) => rankByName(namn, (n) => n, q);
 
@@ -163,4 +163,16 @@ test("ett bindestreck gör en sammansättning, och en romersk stol är ett trän
   assert.deepEqual(sok(["Sidobord på hjul", "Matbord 110 cm", ...fyll, "Hopfällbart DJ-bord i svart"].slice(0, 2).concat("Hopfällbart DJ-bord i svart", fyll), "bord"), ["Sidobord på hjul", "Matbord 110 cm", "Hopfällbart DJ-bord i svart"]);
   assert.equal(sok(["Hopfällbara stolar i böjträ", "Romersk stol och träningsbänk", "Kontorsstol med hög rygg"], "stol").at(-1), "Romersk stol och träningsbänk");
   assert.equal(sok(["Romersk stol och träningsbänk", "Kontorsstol med hög rygg"], "romersk stol")[0], "Romersk stol och träningsbänk");
+});
+
+test("en orimligt lång sökning fäller inte motorn", () => {
+  // ☠️ Ett ord på 5 000 tecken gav "Invalid regular expression", och söksidan svarade med ett fel.
+  const namn = ["Soffa i sammet", "Stol i trä"];
+  for (const q of ["a".repeat(5000), "stol ".repeat(2000), "1".repeat(3000)]) {
+    assert.doesNotThrow(() => rankaMedForslag(namn, (n) => n, q));
+    assert.doesNotThrow(() => rankaMedInfo(namn, (n) => n, q));
+  }
+  assert.deepEqual(sok(namn, `soffa${" ".repeat(300)}`), ["Soffa i sammet"]);
+  assert.equal(kapadFraga("soffa i sammet"), "soffa i sammet");
+  assert.equal(kapadFraga("x".repeat(500)).length, 120);
 });
