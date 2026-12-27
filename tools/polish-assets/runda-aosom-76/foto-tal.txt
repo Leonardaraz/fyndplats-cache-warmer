@@ -1,0 +1,11 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+066dd1e7 38 höjdlägen på måttbilden och i källan
+2b134c56 32,5 höjdläge på måttbilden
+2b134c56 82 höjdläge på måttbilden
+2b134c56 72 höjdläge på måttbilden
+2b134c56 58 höjdläge och bredd
+2b134c56 44 höjdläge på måttbilden
+12ffff14 5 fem växter enligt källan
+12ffff14 16 bredd på måttbilden och i källan
+12ffff14 21 måttbilden och källan
+12ffff14 18 måttbilden och källan
