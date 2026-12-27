@@ -5,9 +5,7 @@ ef228990 trepunktsdragkrok-traktor-2-tum
 0374fb5b utekokslucka-infallda-handtag
 8d666621 rabattkant-stal-pa-rulle
 257b1873 latsdrag-stang-kabelmaskin
-0f9623ce bakgrundsstativ-bage-guld-set
 a897ae49 bakgrundsbage-guld-vit-tygpanel
-7d1e72df bakgrundsbage-guld-2-2-m
 03d70058 projektorduk-stativ-60-80-tum
 eae9a812 draneringsplattor-klick-50-st
 6f09dae7 spannband-sparr-38mm-6m-4-pack
