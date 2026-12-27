@@ -1,38 +1,5 @@
 {
  "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
- "1552e5c2": {
-  "tyska": "350L x 260B cm",
-  "svenska": "",
-  "axellos": "totalraden har tva tal utan H eller T (350L x 260B cm) — vilken axel det andra talet ar gar inte att avgora ur raden"
- },
- "232f0483": {
-  "tyska": "47,7L x 37,5B x 66,8H cm",
-  "svenska": "",
-  "bokstaver": "LBH",
-  "hojd": 66.8,
-  "bredd": 47.7,
-  "djup": 37.5
- },
- "2a0237a0": {
-  "tyska": "3L x 3B m",
-  "svenska": "",
-  "axellos": "totalraden har tva tal utan H eller T (3L x 3B m) — vilken axel det andra talet ar gar inte att avgora ur raden"
- },
- "57bf3e66": {
-  "tyska": "",
-  "svenska": ""
- },
- "71161049": {
-  "tyska": "136L x 134B x 97-155H cm",
-  "svenska": "",
-  "bokstaver": "LBH",
-  "hojd": [
-   97,
-   155
-  ],
-  "bredd": 136,
-  "djup": 134
- },
  "7be52de1": {
   "tyska": "53L x 49B x 36H cm",
   "svenska": "",
@@ -40,47 +7,5 @@
   "hojd": 36,
   "bredd": 53,
   "djup": 49
- },
- "842c99d5": {
-  "tyska": "90L x 45B x 183H cm",
-  "svenska": "",
-  "bokstaver": "LBH",
-  "hojd": 183,
-  "bredd": 90,
-  "djup": 45
- },
- "a9ae5776": {
-  "tyska": "21,5L x 37,2B x 57H cm",
-  "svenska": "",
-  "bokstaver": "LBH",
-  "hojd": 57,
-  "bredd": 21.5,
-  "djup": 37.2
- },
- "bc2332a4": {
-  "tyska": "150B x 43T x 162,5H cm",
-  "svenska": "",
-  "bokstaver": "BTH",
-  "djup": 43,
-  "hojd": 162.5,
-  "bredd": 150
- },
- "ea150f6d": {
-  "tyska": "",
-  "svenska": "",
-  "axellos": "inget totalmått i källan; bara delmått: ✔ max. Liegenmaß (ohne Dach): L187 x B58 x H36 cm | ✔ Klappmaß: 71L x 10,5B x 58H cm | ✔ Dachmaß: 42L x 50B cm | Mått:  187L x 58B x 36H cm"
- },
- "f9b88a15": {
-  "tyska": "",
-  "svenska": "",
-  "axellos": "inget totalmått i källan; bara delmått: ✔ Größe: 2L x 2B x 2,4H m"
- },
- "fc78b5df": {
-  "tyska": "2,95L x 2,95B x 2,55H m",
-  "svenska": "",
-  "bokstaver": "LBH",
-  "hojd": 2.55,
-  "bredd": 2.95,
-  "djup": 2.95
  }
 }

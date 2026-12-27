@@ -1,110 +1,11 @@
 {
-  "7be52de1": {
-    "productId": "7be52de1-588d-41e2-86f2-359d06782f55",
-    "synliga": 0,
-    "dolda": 0,
-    "kundVantar": 0,
-    "annanArtikel": 0,
-    "okandArtikel": 0,
-    "attBesluta": []
-  },
-  "a9ae5776": {
-    "productId": "a9ae5776-6aff-4c39-8abf-004f4cd33cba",
-    "synliga": 0,
-    "dolda": 0,
-    "kundVantar": 0,
-    "annanArtikel": 0,
-    "okandArtikel": 0,
-    "attBesluta": []
-  },
-  "232f0483": {
-    "productId": "232f0483-90fb-4b74-8c50-5ce6cfe5631c",
-    "synliga": 0,
-    "dolda": 0,
-    "kundVantar": 0,
-    "annanArtikel": 0,
-    "okandArtikel": 0,
-    "attBesluta": []
-  },
-  "fc78b5df": {
-    "productId": "fc78b5df-3ba6-4bfa-ba70-981681cbeec3",
-    "synliga": 0,
-    "dolda": 0,
-    "kundVantar": 0,
-    "annanArtikel": 0,
-    "okandArtikel": 0,
-    "attBesluta": []
-  },
-  "f9b88a15": {
-    "productId": "f9b88a15-7abd-40e9-987b-fd8433701aba",
-    "synliga": 0,
-    "dolda": 0,
-    "kundVantar": 0,
-    "annanArtikel": 0,
-    "okandArtikel": 0,
-    "attBesluta": []
-  },
-  "57bf3e66": {
-    "productId": "57bf3e66-8f70-430e-9fbb-e061efae89e3",
-    "synliga": 0,
-    "dolda": 0,
-    "kundVantar": 0,
-    "annanArtikel": 0,
-    "okandArtikel": 0,
-    "attBesluta": []
-  },
-  "2a0237a0": {
-    "productId": "2a0237a0-f3f7-4bf5-8f54-6b618f3d251e",
-    "synliga": 0,
-    "dolda": 0,
-    "kundVantar": 0,
-    "annanArtikel": 0,
-    "okandArtikel": 0,
-    "attBesluta": []
-  },
-  "1552e5c2": {
-    "productId": "1552e5c2-b519-43b4-bb9e-889fb2df06b1",
-    "synliga": 0,
-    "dolda": 0,
-    "kundVantar": 0,
-    "annanArtikel": 0,
-    "okandArtikel": 0,
-    "attBesluta": []
-  },
-  "ea150f6d": {
-    "productId": "ea150f6d-38c4-429f-a4c6-17f2b0eb3daa",
-    "synliga": 0,
-    "dolda": 0,
-    "kundVantar": 0,
-    "annanArtikel": 0,
-    "okandArtikel": 0,
-    "attBesluta": []
-  },
-  "71161049": {
-    "productId": "71161049-21cc-44a5-a86e-0b0575c38d36",
-    "synliga": 0,
-    "dolda": 0,
-    "kundVantar": 0,
-    "annanArtikel": 0,
-    "okandArtikel": 0,
-    "attBesluta": []
-  },
-  "842c99d5": {
-    "productId": "842c99d5-0dab-4374-85a3-a899d89a983b",
-    "synliga": 0,
-    "dolda": 0,
-    "kundVantar": 0,
-    "annanArtikel": 0,
-    "okandArtikel": 0,
-    "attBesluta": []
-  },
-  "bc2332a4": {
-    "productId": "bc2332a4-cc75-48a6-b9dc-b64d4602712d",
-    "synliga": 0,
-    "dolda": 0,
-    "kundVantar": 0,
-    "annanArtikel": 0,
-    "okandArtikel": 0,
-    "attBesluta": []
-  }
+ "7be52de1": {
+  "productId": "7be52de1-588d-41e2-86f2-359d06782f55",
+  "synliga": 0,
+  "dolda": 0,
+  "kundVantar": 0,
+  "annanArtikel": 0,
+  "okandArtikel": 0,
+  "attBesluta": []
+ }
 }
