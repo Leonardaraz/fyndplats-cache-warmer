@@ -1,0 +1,6 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+8ea9839f 35 omräknat från 346 mm i källan
+8ea9839f 60 omräknat från 600 mm i källan
+8ea9839f 26 omräknat från 260,4 mm i källan
+8ea9839f 41 omräknat från 412,8 mm i källan
