@@ -574,6 +574,8 @@ type Ordlista = {
   /** Orden utan prickar och deras masker, när de behövts (se ordfilter). */
   vikt?: string[];
   maskVikt?: Int32Array;
+  /** Vilka namn som har ett bindestreck (se ordfilter). */
+  streck?: Uint8Array;
   /** Omvänt: ord w står i namnen namnIds[namnStart[w] .. namnStart[w + 1]) (se kandidatNamn). */
   namnStart?: Int32Array;
   namnIds?: Int32Array;
@@ -3583,12 +3585,19 @@ function raknaInre<T>(items: T[], nameOf: (item: T) => string, query: string, no
     const fel = lage >= STAVFEL ? stavfelsmasker(sokning, pm, stavfelOk) : null;
     const filter = ordfilter(sokning, ld.lista, lage, stavfelOk);
     const kandidat = filter ? kandidatNamn(filter.ord, ld.lista) : null;
+    const streck = kandidat && filter!.fogar ? (ld.lista.streck ??= Uint8Array.from(namn, (n) => (n.includes("-") ? 1 : 0))) : null;
     const rader: Rad[] = [];
     for (let i = 0; i < items.length; i++) {
-      if (kandidat && kandidat[i] === 0 && !(filter!.fogar && namn[i].includes("-"))) continue;
+      if (kandidat && kandidat[i] === 0 && !(streck && streck[i] === 1)) continue;
       if (!/*#__NOINLINE__*/ kanTraffa(pm.nagon, nagonVikt, fel, ld.mask[i], utanPrickar ? utanPrickar[i] : 0)) continue;
       const m = /*#__NOINLINE__*/ matchPrepared(namn[i], sokning, lage, fogade ? fogade[i] : undefined, vikta ? vikta[i] : undefined, k, stavfelOk, ld, i, pm);
-      if (m.score > 0) rader.push({ item: items[i], i, ...m });
+      if (m.score <= 0) continue;
+      // Träffen är ett eget objekt per namn (bara INGEN_TRAFF delas): raden är
+      // samma objekt med varan på, i stället för en kopia av varje fält.
+      const rad = m as Rad;
+      rad.item = items[i];
+      rad.i = i;
+      rader.push(rad);
     }
     return rader;
   };
