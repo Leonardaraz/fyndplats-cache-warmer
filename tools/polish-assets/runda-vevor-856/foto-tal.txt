@@ -1,0 +1,31 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+8d09d8f9 24 andra storleksvalet
+8d09d8f9 600 600 mm i den större källans namn
+445b4357 6 storleksval
+445b4357 8 storleksval
+445b4357 1740 källans lamellängd 6 fot
+445b4357 2350 källans lamellängd 8 fot
+445b4357 1,8 källans stängselhöjd 6 fot
+445b4357 2,4 källans stängselhöjd 8 fot
+445b4357 6,6 källans nettovikt 6 fot
+445b4357 8,9 källans nettovikt 8 fot
+445b4357 98 procent insynsskydd ur punkterna
+5f77d196 10 paketval
+5f77d196 20 paketval
+5f77d196 4,1 källans vikt 10 st
+5f77d196 8,2 källans vikt 20 st
+5f77d196 44 bildtext i paketbilden 10 st
+5f77d196 130 bildtext i paketbilden 10 st
+5f77d196 90 bildtext i paketbilden 20 st
+5f77d196 260 bildtext i paketbilden 20 st
+06d24c4f 300 längdval
+06d24c4f 16,16 källans vikt 300 m
+06d24c4f 798 798,3 kg avrundat nedåt
+10018749 25 andra diametervalet
+10018749 1000 andra längden
+10018749 58 HRC58 ur punkterna
+10018749 66 HRC66 ur punkterna
+10018749 10 pläteringens tjocklek ur punkterna
+10018749 0,1 ytjämnhet
+10018749 0,22 ytjämnhet
