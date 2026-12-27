@@ -1,0 +1,34 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+f447b498 108 omräknat från 1080 mm i källan
+8b97076b 2 två enkla fästspår räknade på bilden
+8b97076b 13 skenans bredd 5.1 tum på måttskissen
+8b97076b 5 spåravstånd 2.0 tum på måttskissen
+8b97076b 8 antal ringbeslag, band och ändlock räknade på bilden
+4fcff679 43 ho 16.9 tum på måttskissen
+4fcff679 31 ho 12.4 tum på måttskissen
+4fcff679 19 ho 7.5 tum djup på måttskissen
+4fcff679 130 hyllpilar på bilden
+4fcff679 190 hyllpilar på bilden
+4fcff679 250 hyllpilar på bilden
+4fcff679 201 SUS201 på leverantörsbilden
+4fcff679 35 kranhål 35 mm på leverantörsbilden
+2e0262e9 43 ho 16.9 tum på måttskissen
+2e0262e9 31 ho 12.4 tum på måttskissen
+2e0262e9 19 ho 7.5 tum djup på måttskissen
+2e0262e9 63,5 låda 635 mm på leverantörsbilden
+2e0262e9 37 låda 370 mm på leverantörsbilden
+2e0262e9 12 låda 120 mm på leverantörsbilden
+2e0262e9 130 hyllpilar på bilden
+2e0262e9 190 hyllpilar på bilden
+2e0262e9 250 hyllpilar på bilden
+2e0262e9 201 SUS201 på leverantörsbilden
+2e0262e9 635 lådans mått på bilden
+2e0262e9 370 lådans mått på bilden
+2e0262e9 120 lådans mått på bilden
+4fcff679 150 1500 mm i källan
+4fcff679 50 500 mm i källan
+4fcff679 94 940 mm i källan
+2e0262e9 120 1202 mm i källan
+2e0262e9 50 501 mm i källan
+2e0262e9 94 940 mm i källan
