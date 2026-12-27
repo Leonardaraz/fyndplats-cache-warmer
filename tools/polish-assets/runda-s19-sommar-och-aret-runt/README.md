@@ -9,7 +9,7 @@ söker mycket på, där vi har tjugo varor eller fler men ingen egen sida.
 
 | Sida | Avdelning | Sökningar i månaden (Keyword Planner, 2026-12-27) | Varor | I lager |
 |---|---|---|--:|--:|
-| Parasoller | Trädgård & Utemöbler | 27 100, maj 74 000 | 22 | 21 |
+| Parasoller | Trädgård & Utemöbler | 27 100, maj 74 000 | 21 | 20 |
 | Pergolor | Trädgård & Utemöbler | 27 100, maj 49 500 | 28 | 26 |
 | Paviljonger | Trädgård & Utemöbler | 14 800, maj 40 500 | 85 | 80 |
 | Partytält | Trädgård & Utemöbler | 18 100, juni 49 500 | 22 | 21 |
@@ -47,21 +47,25 @@ Utan sida: kylboxar (de ligger redan samlade i Camping & kylboxar), basketkorgar
 
 ```
 cd tools/polish-assets/runda-s17-varens-kategorier
-python3 -I bygg_skapa.py torrt  --korta --runda ../runda-s19-sommar-och-aret-runt
-python3 -I bygg_skapa.py skarpt --korta --runda ../runda-s19-sommar-och-aret-runt
-python3 -I bygg_skapa.py las    --korta --runda ../runda-s19-sommar-och-aret-runt
+python3 -I bygg_skapa.py torrt  --korta --hoppa-dolda --runda ../runda-s19-sommar-och-aret-runt
+python3 -I bygg_skapa.py skarpt --korta --hoppa-dolda --runda ../runda-s19-sommar-och-aret-runt
+python3 -I bygg_skapa.py las    --korta --hoppa-dolda --runda ../runda-s19-sommar-och-aret-runt
 ```
 
-- Kontrollsumma **2859931216**, 795 kopplingar, 785 varor.
-- `--korta` är ny. Med 795 hela id:n blir koden för lång för ExecuteWixAPI, så planen bär
+- Kontrollsumma **3166093427**, 794 kopplingar, 784 varor.
+- `--korta` är ny. Med 794 hela id:n blir koden för lång för ExecuteWixAPI, så planen bär
   de åtta första tecknen. De slås upp bland avdelningarnas varor, och kontrollsumman
   räknas på de hela id:na, så en krock stoppar körningen i stället för att koppla fel vara.
+- `--hoppa-dolda` är ny. Samma eftermiddag som planen gjordes slog en annan chatt ihop
+  färger, och fjorton varor doldes på en halvtimme. Dolda varor hoppas över och står i
+  svaret, resten kopplas. Är de fler än var tjugonde stoppas allt. Kör `torrt` först och
+  titta på `hoppade`: varan som tog emot färgen ska finnas i planen.
 - ☠️ **Skapa kategorierna FÖRE butikens merge**, utanför synkfönstren (:12–:29 UTC var
   tredje timme och :45–:57 varje timme). Annars är menyns 22 länkar döda.
 - Kopplingarna är additiva. Varorna ligger kvar i sina gamla kategorier, och inget namn
   ändras: Solskydd & Paviljonger och Garderober & klädställ heter som förut.
 - Provat i minnet: `node prova_skapa.mjs . ../runda-s18-vaxthus` och
-  `KORTA=1 node prova_skapa.mjs ../runda-s19-sommar-och-aret-runt`, fjorton prov var.
+  `KORTA=1 node prova_skapa.mjs ../runda-s19-sommar-och-aret-runt` (sexton prov).
 - Läst mot Wix 2026-12-27: 209 kategorier, inget av de 22 namnen är taget, femton
   avdelningar och inga två varor med samma åtta tecken.
 

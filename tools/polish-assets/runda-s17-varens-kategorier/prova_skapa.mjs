@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 const HAR = dirname(fileURLToPath(import.meta.url));
 const rundor = (process.argv.length > 2 ? process.argv.slice(2) : ["."]).map((r) => resolve(HAR, r));
 const KORTA = process.env.KORTA ? ["--korta"] : [];
-const kod = (runda, lage) => execFileSync("python3", ["-I", "bygg_skapa.py", lage, "--runda", runda, ...KORTA], { cwd: HAR, encoding: "utf8" });
+const kod = (runda, lage, mer = []) => execFileSync("python3", ["-I", "bygg_skapa.py", lage, "--runda", runda, ...KORTA, ...mer], { cwd: HAR, encoding: "utf8" });
 const plan = new Map(rundor.map((r) => [r, JSON.parse(readFileSync(r + "/koppling.json", "utf8"))]));
 
 const nyButik = () => {
@@ -29,7 +29,7 @@ const sida = (body, lista) => {
   const a = Number(p.cursor ?? 0);
   return { del: lista.slice(a, a + 100), pagingMetadata: { cursors: { next: a + 100 < lista.length ? String(a + 100) : undefined } } };
 };
-const kor = async (runda, lage, b) => {
+const kor = async (runda, lage, b, mer = []) => {
   const svara = (s, body) => {
     if (s === "/categories/v1/categories/query") { const r = sida(body, b.kat); return { categories: r.del, pagingMetadata: r.pagingMetadata }; }
     if (s === "/stores/v3/products/query") return { products: body.query.filter.id.$in.map((i) => b.varor.get(i)).filter(Boolean) };
@@ -47,7 +47,7 @@ const kor = async (runda, lage, b) => {
     throw new Error("okänd adress " + s);
   };
   const wix = { request: async ({ url, body }) => ({ data: svara(url.replace("https://www.wixapis.com", ""), body) }) };
-  return new Function("wix", "return (" + kod(runda, lage) + ")()")(wix).catch((e) => ({ kast: e.message, rader: [], ut: [], stopp: [] }));
+  return new Function("wix", "return (" + kod(runda, lage, mer) + ")()")(wix).catch((e) => ({ kast: e.message, rader: [], ut: [], stopp: [] }));
 };
 
 let fel = 0;
@@ -86,6 +86,36 @@ for (const [namn, andra] of [
   andra(x);
   const u = await kor(sista, "skarpt", x);
   kolla(namn + " stoppar före första skrivningen", u.stopp?.length > 0 && x.skrivningar === 0, u.stopp?.[0]);
+}
+// --hoppa-dolda: en annan chatt kan slå ihop färger samma kväll. Då är några varor
+// dolda eller borta, och resten ska kopplas ändå. Är det många är det något annat.
+if (process.env.KORTA) {
+  const H = ["--hoppa-dolda"];
+  const unika = [...new Set(sistaPlan.kategorier.flatMap((k) => k.produkter.map((x) => x.id)))];
+  const kopplingar = (ids) => sistaPlan.kategorier.flatMap((k) => k.produkter).filter((x) => ids.includes(x.id)).length;
+  const x = nyButik();
+  const borta = [unika[3], unika[40], unika[41]];
+  x.varor.get(borta[0]).visible = false;
+  x.varor.delete(borta[1]);
+  for (const k of x.kat) k.varor = k.varor.filter((id) => id !== borta[2]);
+  x.varor.delete(borta[2]);
+  const u = await kor(sista, "skarpt", x, H);
+  const gjorda = (u.ut ?? []).reduce((n, r) => n + (r.utfall?.totalSuccesses ?? 0), 0);
+  const allt = sistaPlan.kategorier.reduce((n, k) => n + k.produkter.length, 0);
+  kolla("dolda varor hoppas över och resten kopplas", !u.kast && u.ut?.length === sistaPlan.kategorier.length && gjorda === allt - kopplingar(borta) && u.hoppade?.length === kopplingar(borta), `${gjorda} av ${allt}, hoppade ${u.hoppade?.length} ${u.kast ?? ""}`);
+  const l = await kor(sista, "las", x, H);
+  kolla("återläsningen skiljer på dolda och glömda", l.saknasSynliga === 0 && l.rader?.every((r) => !r.fel && r.extra === 0), `saknas synliga ${l.saknasSynliga}`);
+  const nya = x.kat.find((k) => k.slug === k0.slug); nya.varor.pop();
+  const l2 = await kor(sista, "las", x, H);
+  kolla("en glömd synlig vara syns i återläsningen", l2.saknasSynliga === 1, `saknas synliga ${l2.saknasSynliga}`);
+  const y = nyButik();
+  for (const id of unika.slice(0, Math.ceil(unika.length / 15))) y.varor.get(id).visible = false;
+  const v = await kor(sista, "skarpt", y, H);
+  kolla("för många dolda stoppar före första skrivningen", v.stopp?.length > 0 && y.skrivningar === 0, v.stopp?.[0]);
+  const z = nyButik();
+  z.varor.get(unika[5]).name = "Kattklösträd";
+  const w = await kor(sista, "skarpt", z, H);
+  kolla("fel sorts vara stoppar också med --hoppa-dolda", w.stopp?.length > 0 && z.skrivningar === 0, w.stopp?.[0]);
 }
 console.log(fel ? "FALLER: " + fel : "ALLT OK");
 process.exit(fel ? 1 : 0);
