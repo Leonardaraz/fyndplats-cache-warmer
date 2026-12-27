@@ -4,7 +4,7 @@ import { listPris } from "../../../lib/price-range";
 import { BARA_I_UNDERKATEGORIN } from "../../../lib/bara-i-underkategorin";
 import { byggOrdforrad } from "../../../lib/search";
 import { kategoriRad, sokKategorier, varansKategorier } from "../../../lib/sok-begrepp";
-import { katalogensSokordning } from "../../../lib/sok-ordning";
+import { sokkatalog } from "../../../lib/sok-katalog";
 import { NAMNNYCKLAR } from "../../../lib/namnnycklar-data";
 
 // Lightweight product index for the search autocomplete: name / slug / image / price.
@@ -44,9 +44,9 @@ export async function GET() {
   // instansen startade (lib/katalog-alder.ts).
   //
   // ORDNINGEN ÄR EN DEL AV SVARET: lika bra träffar står i indexets ordning, i
-  // sökrutan och på söksidans kalla väg. Nyast först, uttalat, och samma som
-  // söksidan rankar i (lib/sok-ordning.ts).
-  const products = katalogensSokordning(await getProductsFarska());
+  // sökrutan och på söksidans kalla väg. Populärast först och sedan nyast,
+  // samma som söksidan rankar i (lib/sok-katalog.ts, lib/sok-ordning.ts).
+  const products = await sokkatalog(await getProductsFarska());
   // KATEGORIERNA FÖLJER MED (2026-11-20). "barnmöbler" gav två varor, för ordet
   // står inte i namnen: sökningen läser nu också vilka kategorier varan ligger
   // i (lib/search.ts, "Kategorierna som begrepp"). Varje rad bär sina

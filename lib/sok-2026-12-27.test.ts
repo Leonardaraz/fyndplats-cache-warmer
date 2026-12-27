@@ -9,7 +9,7 @@
 
 import test from "node:test";
 import assert from "node:assert/strict";
-import { rankByName } from "./search.ts";
+import { rankaMedInfo, rankByName } from "./search.ts";
 
 const sok = (namn: string[], q: string) => rankByName(namn, (n) => n, q);
 
@@ -109,4 +109,58 @@ test("en avledning är en träff, sist, och en böjning av ett annat ord är ing
   assert.deepEqual(sok(par, "par"), ["Bilramper 2-pack, 3629 kg per par"]);
   const form = ["Golvlampa i bågform med marmorfot", "Bågformad golvlampa med skärm"];
   assert.equal(sok(form, "bågform").length, 2);
+});
+
+test("en omtyckt sammansättning går före en okänd vara som råkar heta bara ordet", () => {
+  // Katalogen står populärast först. "stol" började med "Romersk stol", en träningsbänk,
+  // före varenda kontorsstol, och "skåp" med tre skåp för brandfarliga vätskor.
+  const fyll = Array.from({ length: 2500 }, (_, i) => `Vara nummer ${i}`);
+  const katalog = ["Kontorsstol med hög rygg", ...fyll, "Romersk stol för ryggträning"];
+  assert.deepEqual(sok(katalog, "stol"), ["Kontorsstol med hög rygg", "Romersk stol för ryggträning"]);
+  // Den som heter exakt så har ett försprång: en säng går före en solsäng som är lite mer omtyckt.
+  const sangar = ["Solsäng i textilen", ...fyll.slice(0, 900), "Hopfällbar säng på hjul", ...fyll.slice(900)];
+  assert.deepEqual(sok(sangar, "säng"), ["Hopfällbar säng på hjul", "Solsäng i textilen"]);
+});
+
+test("ett é är en bokstav", () => {
+  // "buffévärmare" delades vid é, så "värmare" stod som eget ord före varenda dieselvärmare.
+  const namn = ["Buffévärmare 2-pack i rostfritt stål", "Vattenkokare i svart och roséguld", "Trädgårdsrosor i guld", "Rosenbåge i guldfärgad metall"];
+  assert.deepEqual(sok(namn, "roséguld"), ["Vattenkokare i svart och roséguld"]);
+  assert.deepEqual(sok(["Spaljé i trä 180 cm", "Bågspaljé i metall"], "spalje"), ["Spaljé i trä 180 cm", "Bågspaljé i metall"]);
+  assert.deepEqual(sok(["Cafébord i stål för två", "Runt kafébord"], "cafe"), ["Cafébord i stål för två"]);
+});
+
+// ── Kategorierna: ordets egen hylla ─────────────────────────────────────────
+const KAT = [
+  { n: "Möbler", f: -1 }, { n: "Soffor & bäddsoffor", f: 0 }, { n: "Barn & Familj", f: -1 }, { n: "Barnmöbler", f: 2 },
+  { n: "Hem & Inredning", f: -1 }, { n: "Mattor", f: 4 }, { n: "Bil & Garage", f: -1 }, { n: "Biltillbehör", f: 6 }, { n: "Sport & Fritid", f: -1 },
+  { n: "Husdjur", f: -1 }, { n: "Hundbäddar & hundsoffor", f: 9 },
+];
+const medKat = (varor: { n: string; k: number[] }[], q: string) => rankaMedInfo(varor, (v) => v.n, q, undefined, { kat: KAT, av: (v) => v.k }).traffar.map((v) => v.n);
+
+test("kategorin som heter som sökordet går först, också när ordet finns i mycket annat", () => {
+  // "mattor" visade ljuddämpning till bilen och en brottningsmatta före mattorna i kategorin Mattor.
+  const varor = [
+    { n: "Ljuddämpande matta för bilar", k: [7] }, { n: "Brottningsmatta i skum", k: [8] }, { n: "Yogamatta 6 mm", k: [8] }, { n: "Gymmatta i gummi", k: [8] },
+    { n: "Golfmatta för bilen", k: [7] }, { n: "Tvättbar bohemisk matta 1,8 x 2,7 m", k: [5] }, { n: "Entrématta 152 x 91 cm", k: [5] }, { n: "Garagematta i filt", k: [5] },
+  ];
+  for (const q of ["matta", "mattor"]) assert.deepEqual(medKat(varor, q).slice(0, 3).sort(), ["Entrématta 152 x 91 cm", "Garagematta i filt", "Tvättbar bohemisk matta 1,8 x 2,7 m"]);
+});
+
+test("barnsoffan står efter sofforna när kunden inte skrivit barn", () => {
+  const varor = [
+    { n: "Barnsoffa i jordgubbsdesign", k: [1, 3] }, { n: "Tresitssoffa 212 cm i manchester", k: [1] }, { n: "Bäddsoffa 102 cm i teddylook", k: [1] },
+    { n: "Hörnsoffa med schäslong", k: [1] }, { n: "Trädgårdssoffa i rotting", k: [4] },
+    { n: "Hundsoffa 64 cm med rygg", k: [10] },
+  ];
+  assert.deepEqual(medKat(varor, "soffa"), ["Tresitssoffa 212 cm i manchester", "Bäddsoffa 102 cm i teddylook", "Hörnsoffa med schäslong", "Barnsoffa i jordgubbsdesign", "Trädgårdssoffa i rotting", "Hundsoffa 64 cm med rygg"]);
+  assert.equal(medKat(varor, "barnsoffa")[0], "Barnsoffa i jordgubbsdesign");
+});
+
+test("ett bindestreck gör en sammansättning, och en romersk stol är ett träningsredskap", () => {
+  const fyll = Array.from({ length: 2500 }, (_, i) => `Vara nummer ${i}`);
+  // "DJ-bord" räknades som ett eget "bord" och fick försprånget.
+  assert.deepEqual(sok(["Sidobord på hjul", "Matbord 110 cm", ...fyll, "Hopfällbart DJ-bord i svart"].slice(0, 2).concat("Hopfällbart DJ-bord i svart", fyll), "bord"), ["Sidobord på hjul", "Matbord 110 cm", "Hopfällbart DJ-bord i svart"]);
+  assert.equal(sok(["Hopfällbara stolar i böjträ", "Romersk stol och träningsbänk", "Kontorsstol med hög rygg"], "stol").at(-1), "Romersk stol och träningsbänk");
+  assert.equal(sok(["Romersk stol och träningsbänk", "Kontorsstol med hög rygg"], "romersk stol")[0], "Romersk stol och träningsbänk");
 });

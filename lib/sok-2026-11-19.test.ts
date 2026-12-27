@@ -758,7 +758,7 @@ test("sökrutan visar förslagets varor och säger vilket ord det gäller", asyn
   // ☠️ Söksidan rankar med samma regel, och två bokstäver letar aldrig i beskrivningarna.
   assert.match(sida, /const \{ utfall, visar: ordet \} = rankaMedForslag\(all, \(p\) => p\.name, fraga, await kategoridata\(\)\);/);
   // `all` är katalogen i sökningens ordning (lib/sok-ordning.test.ts).
-  assert.match(sida, /const all = term \? katalogensSokordning\(await getProducts\(\)\) : \[\];/);
+  assert.match(sida, /const all = term \? await sokkatalog\(await getProducts\(\)\) : \[\];/);
   assert.match(sida, /else if \(kategorier\.length === 0 && !kortOrd\(fraga\)\) \{/);
   assert.match(sida, /if \(visar\) kategorier = matchaKategorier\(visar, allaKategorier, 3\);/);
   assert.match(kall, /const \{ utfall: u, visar \} = rankaMedForslag\(kandidater\(lista, slutsalda\), \(p\) => p\.name, prisfraga\.fraga, kategoridata\(slutsalda\)\);/);

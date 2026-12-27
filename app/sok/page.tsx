@@ -16,7 +16,8 @@ import { sokKategorier, varansKategorier, type Sokkategorier } from "../../lib/s
 import { plattaKategorier, type SokKategori } from "../../lib/sok-kategorier";
 import { harPris, lagstaPris, sidaForPristak, tolkaPris, villHaBilligast } from "../../lib/sok-pris";
 import { sidaForSokning } from "../../lib/sok-sidor";
-import { billigastForst, katalogensSokordning, kopbaraForst, namnForst } from "../../lib/sok-ordning";
+import { sokkatalog } from "../../lib/sok-katalog";
+import { billigastForst, kopbaraForst, namnForst } from "../../lib/sok-ordning";
 
 export const metadata: Metadata = {
   title: "Sök",
@@ -99,9 +100,9 @@ export default async function Sok({ searchParams }: { searchParams: Promise<{ q?
     return <SokKall kategorier={kategorier} popularaKategorier={popularaKategorier} q={q} />;
   }
 
-  // Katalogen i sökningens ordning, nyast först: lika bra träffar står då i
+  // Katalogen i sökningens ordning, populärast först: lika bra träffar står då i
   // samma ordning här som i sökrutan och på den kalla vägen (lib/sok-ordning.ts).
-  const all = term ? katalogensSokordning(await getProducts()) : [];
+  const all = term ? await sokkatalog(await getProducts()) : [];
   // Tokeniserad, stam-medveten matchning (lib/search) — samma som autocomplete:
   // NAMN-träffar först, rankade på relevans-score ("knivset" → knivhållare,
   // "halsband" → kedjehalsband). Beskrivning/specs-matchning används BARA som

@@ -82,7 +82,7 @@ const SUFFIXES = [
 // tal × tal med mellanslag, och talet skilt från sin enhet. Bara där en siffra
 // står intill, så "g310", "500fg" och "3d" rörs inte.
 const MATT_GANGER = /(\d)\s*[x×]\s*(?=\d)/g;
-const MATT_ENHET = /(\d)(cm|mm|kg|tum|liter|w|v|l|m)(?![a-zåäö0-9])/g;
+const MATT_ENHET = /(\d)(cm|mm|kg|tum|liter|w|v|l|m)(?![a-zåäöé0-9])/g;
 // "13 in 1", "3in1" och "3 i 1" är samma sak som namnens "13-i-1" (en kunds sökning 2026-12).
 const FLER_I_ETT = /(\d)\s*-?\s*in?\s*-?\s*1(?![\d.,/])/g;
 
@@ -93,7 +93,7 @@ export function normalize(s: string): string {
 
 // Dela på allt som inte är bokstav/siffra (bindestreck, mellanslag, "&", "/").
 export function tokenize(s: string): string[] {
-  return normalize(s).split(/[^a-zåäö0-9]+/i).filter((t) => t.length > 0);
+  return normalize(s).split(/[^a-zåäöé0-9]+/i).filter((t) => t.length > 0);
 }
 
 // Lätt stemmer: ta bort ETT känt suffix. Fler-teckens suffix kräver att stammen
@@ -575,7 +575,7 @@ type Ordlista = {
 
 /** Samma tecken som BOKSTAV, på teckenkoden. */
 function arBokstavskod(c: number): boolean {
-  return (c >= 97 && c <= 122) || (c >= 48 && c <= 57) || c === 229 || c === 228 || c === 246;
+  return (c >= 97 && c <= 122) || (c >= 48 && c <= 57) || c === 229 || c === 228 || c === 246 || c === 233;
 }
 
 /**
@@ -795,7 +795,7 @@ export function vik(s: string): string {
 // ("stol").
 const FOG = "\u0001";
 function medFogar(s: string): string {
-  return s.includes("-") ? s.replace(/([a-zåäö0-9])-(?=[a-zåäö0-9])/g, "$1" + FOG) : s;
+  return s.includes("-") ? s.replace(/([a-zåäöé0-9])-(?=[a-zåäöé0-9])/g, "$1" + FOG) : s;
 }
 
 /** Kortare än så jämförs inget sammanskrivet: "tv å" ska inte bli "två". */
@@ -952,7 +952,7 @@ const arBeskrivning = (tok: string): boolean => tok.length >= 6 && BESKRIVNING.t
 // Namnet med bindestrecken inne i ord borttagna: "tv-bänkar" blir "tvbänkar".
 // Bara för kategorinamnen (kategoriPoang); i varunamnen går samma sak genom
 // fogarna nedan, som håller reda på var delarna börjar och slutar.
-const utanBindestreck = (n: string): string => (n.includes("-") ? n.replace(/([a-zåäö0-9])-(?=[a-zåäö0-9])/g, "$1") : n);
+const utanBindestreck = (n: string): string => (n.includes("-") ? n.replace(/([a-zåäöé0-9])-(?=[a-zåäöé0-9])/g, "$1") : n);
 
 // `fogat` är namnet med fogar (medFogar) när det har ett bindestreck inne i
 // ett ord, annars tomt. Ett sökord som står sammanskrivet över en fog träffar
@@ -1011,6 +1011,9 @@ const BARARE = [
   "sinusvåg", "mikrovåg", "sport", "matris", "ktig", "ntig", "ftig",
 ];
 
+// En romersk stol är en träningsbänk: namnet på något annat än ordet säger.
+const NAMN_PA_ANNAT = ["romersk stol"];
+
 // Ord som börjar som ett annat sökord utan att ha med det att göra: en
 // mikrometer är ingen mikro, och VEVOR är inte flera vevar. Bara för ordningen (se kant).
 const BORJAR_SOM = ["mikrometer", "mikroskop", "mikrofon", "mikrofiber", "vevor", "tiger", "portabel", "portabl", "gastro", "programmer", "fotogen"];
@@ -1049,11 +1052,11 @@ function forledOk(text: string, s: string, i: number): boolean {
 // "lås" fortfarande träffa "låsbar" (den som skriver "bär" är oftast på väg
 // mot "bärbar"), men sist i ordningen: se restArOrd.
 const BARER = ["frukostbar", "hexbar", "hemmabar", "kaffebar", "minibar", "vinbar", "poolbar", "cocktailbar", "soundbar", "snackbar", "salladsbar", "juicebar", "utebar"];
-const BAR_SLUT = /^(?:bar[ta]?)(?![a-zåäö0-9])/;
+const BAR_SLUT = /^(?:bar[ta]?)(?![a-zåäöé0-9])/;
 // "armlös" är ingen lös fotpall och "halkfri" ingen fri vikt: samma sak för dem.
 const ANDELSER = new Set(["lös", "fri", "rik"]);
 function barAdjektiv(text: string, s: string, i: number): boolean {
-  if (i > 0 && ANDELSER.has(s) && BOKSTAV.test(text[i - 1])) return /^[ta]*$/.test(/^[a-zåäö0-9]*/.exec(text.slice(i + s.length))![0]);
+  if (i > 0 && ANDELSER.has(s) && BOKSTAV.test(text[i - 1])) return /^[ta]*$/.test(/^[a-zåäöé0-9]*/.exec(text.slice(i + s.length))![0]);
   if (s !== "bar" || i === 0 || !BOKSTAV.test(text[i - 1]) || !BAR_SLUT.test(text.slice(i, i + 5))) return false;
   return !BARER.some((b) => i + 3 >= b.length && text.startsWith(b, i + 3 - b.length));
 }
@@ -1108,7 +1111,7 @@ function forledArOrd(text: string, i: number, egna: ReadonlySet<string>): boolea
 /** Står `s` på plats `i` inne i ett ord utan att vara ett led i det ("skjUTVagn")? */
 function mittIEttOrd(text: string, s: string, i: number, egna: ReadonlySet<string>): boolean {
   if (i === 0 || !BOKSTAV.test(text[i - 1])) return false;
-  const efter = /^[a-zåäö0-9]*/.exec(text.slice(i + s.length))![0];
+  const efter = /^[a-zåäöé0-9]*/.exec(text.slice(i + s.length))![0];
   // Sist i ordet, eller böjt: ett okänt förled kan vara ett märke ("Pinnstolar").
   if (efter === "" && s.length <= 3) return bojtAnnatOrd(text, s, i, egna);
   if (efter === "" || (efter.length > 1 && BOJNING.has(efter))) return false;
@@ -1138,7 +1141,7 @@ function starIOrd(text: string, s: string, egna?: () => ReadonlySet<string>): bo
 function ordStar(text: string, s: string, _egna?: () => ReadonlySet<string>): boolean {
   const kort = s.length <= 3;
   for (let i = text.indexOf(s); i >= 0; i = text.indexOf(s, i + 1)) {
-    const efter = /^[a-zåäö0-9]*/.exec(text.slice(i + s.length))![0];
+    const efter = /^[a-zåäöé0-9]*/.exec(text.slice(i + s.length))![0];
     if ((efter === "" || (BOJNING.has(efter) && (!kort || efter.length > 1))) && forledOk(text, s, i)) return true;
   }
   return false;
@@ -1156,7 +1159,7 @@ function synonymStar(nameNorm: string, f: string, egna: (() => Set<string>) | un
   let huvudSlut = -2;
   for (let i = nameNorm.indexOf(f); i >= 0; i = nameNorm.indexOf(f, i + 1)) {
     if (!forledOk(nameNorm, f, i)) continue;
-    const efter = /^[a-zåäö0-9]*/.exec(nameNorm.slice(i + f.length))![0];
+    const efter = /^[a-zåäöé0-9]*/.exec(nameNorm.slice(i + f.length))![0];
     const star = efter === ""
       || (BOJNING.has(efter) ? !INTE_BOJT.has(f + efter) : efter.length >= 3 && (!egna || restArOrd(efter, egna())));
     if (!star) continue;
@@ -1173,7 +1176,7 @@ function synonymStar(nameNorm: string, f: string, egna: (() => Set<string>) | un
 /** Står stammen `s` i ett ord med en böjningsändelse efter ("soff" i "soffa", "soffor" och "hörnsoffan")? */
 function stamStar(text: string, s: string): boolean {
   for (let i = text.indexOf(s); i >= 0; i = text.indexOf(s, i + 1)) {
-    const efter = /^[a-zåäö0-9]*/.exec(text.slice(i + s.length))![0];
+    const efter = /^[a-zåäöé0-9]*/.exec(text.slice(i + s.length))![0];
     if (efter !== "" && BOJNING.has(efter) && forledOk(text, s, i)) return true;
   }
   return false;
@@ -1258,7 +1261,7 @@ export const LEVERANTORSMARKEN: readonly string[] = [
 // ett nekande ord framför ("utan homcom"): ingen vara heter så, så det finns inget att välja bort.
 // ☠️ Utan bakåtblick ((?<!…)): Safari före 16.4 kan inte läsa en sådan, och då laddas inte sökningen alls.
 // Blanktecknet efter märket lämnas därför kvar, så att nästa märke i raden har sin gräns ("Outsunny PawHut").
-const MARKE_RE = new RegExp(`(^|[^a-zåäö0-9])(?:(?:utan|ej|inte)\\s+)?(?:${LEVERANTORSMARKEN.join("|")})(?![a-zåäö0-9])(?:\\s*[:;,.®™©–—|/-]+)*`, "gi");
+const MARKE_RE = new RegExp(`(^|[^a-zåäöé0-9])(?:(?:utan|ej|inte)\\s+)?(?:${LEVERANTORSMARKEN.join("|")})(?![a-zåäöé0-9])(?:\\s*[:;,.®™©–—|/-]+)*`, "gi");
 
 /**
  * Sökningen utan leverantörernas märken: "Homcom Barnelbil" → "Barnelbil".
@@ -1282,7 +1285,7 @@ function baraMarken(query: string): boolean {
 
 export function utanMarken(query: string): string {
   const kvar = query.replace(MARKE_RE, "$1 ");
-  if (kvar === query || !/[a-zåäö0-9]/i.test(kvar)) return query;
+  if (kvar === query || !/[a-zåäöé0-9]/i.test(kvar)) return query;
   return kvar.replace(/[\s:;,.–—|/-]+$/, "").replace(/\s+/g, " ").trim();
 }
 
@@ -1365,7 +1368,7 @@ const NEKAS_OCKSA: Record<string, string[]> = {
 /** Sökningen utan "utan X" (och "… och Y"), och orden som nekas. Null när sökningen inte nekar något. */
 export function tolkaUtan(query: string): { fraga: string; inte: string[] } | null {
   const ord = normalize(query).split(/\s+/).filter(Boolean);
-  const arOrd = (t: string | undefined): t is string => !!t && /^[a-zåäö][a-zåäö-]{2,}$/.test(t) && !STOPWORDS.has(t) && !NEKAR.has(t);
+  const arOrd = (t: string | undefined): t is string => !!t && /^[a-zåäöé][a-zåäöé-]{2,}$/.test(t) && !STOPWORDS.has(t) && !NEKAR.has(t);
   for (let k = 0; k < ord.length - 1; k++) {
     if (!NEKAR.has(ord[k]) || !arOrd(ord[k + 1])) continue;
     const inte = [ord[k + 1]];
@@ -1473,7 +1476,7 @@ function prepare(query: string): Prepared {
   for (let i = 0; i < units.length - 1; i++) {
     const u = units[i];
     const nasta = units[i + 1];
-    if (u.helord && !u.egenskap && /^[a-zåäö]+$/.test(u.tok) && /^[a-zåäö]/.test(nasta.tok) && nasta.stem.length >= 3) u.ihopNasta = u.tok + nasta.stem;
+    if (u.helord && !u.egenskap && /^[a-zåäöé]+$/.test(u.tok) && /^[a-zåäöé]/.test(nasta.tok) && nasta.stem.length >= 3) u.ihopNasta = u.tok + nasta.stem;
   }
   const ord = tokenize(q);
   const ihop = ord.join("");
@@ -1519,7 +1522,7 @@ function mainPart(nameNorm: string): string {
 // en "bockare" är ingen bock, en "laddare" ingen ladd och en "krans" ingen
 // kran. Förut gick rörbockaren före sågbockarna och dörrkransen före kranarna.
 const BOJNING = new Set<string>(["erna", "arna", "orna", "en", "et", "ar", "er", "or", "na", "an", "n", "t", "a", "e", "set"]);
-const BOKSTAV = /[a-zåäö0-9]/;
+const BOKSTAV = /[a-zåäöé0-9]/;
 
 //
 // Sedan 2026-11-19 räknas också VAR i namnet ordet står. Huvuddelen (före
@@ -1550,10 +1553,11 @@ function kant(nameNorm: string, s: string, egna?: () => Set<string>): number {
     const borjar = i === 0 || !BOKSTAV.test(nameNorm[i - 1]);
     // En plats som inte är en träff räknas inte ("ring" i "Förvaring med ring").
     if (!borjar && (!forledOk(nameNorm, s, i) || barAdjektiv(nameNorm, s, i))) continue;
-    const efter = /^[a-zåäö0-9]*/.exec(nameNorm.slice(i + s.length))![0];
+    const efter = /^[a-zåäöé0-9]*/.exec(nameNorm.slice(i + s.length))![0];
     // "brunn" är inte brun i en annan form: ett n läggs inte till efter ett n.
     const slutar = efter === "" || (BOJNING.has(efter) && (!kort || efter.length > 1) && !(efter === "n" && s.endsWith("n")));
     if (borjar && BORJAR_SOM.some((a) => a.length > s.length && a.startsWith(s) && nameNorm.startsWith(a, i))) continue;
+    if (NAMN_PA_ANNAT.some((a) => i >= a.length - s.length && a.endsWith(s) && nameNorm.startsWith(a, i - (a.length - s.length)))) continue;
     let k = borjar ? 1 : 0;
     // ☠️ "grill- och stekplatta" ÄR EN GRILLPLATTA, INGEN GRILL (2026-11-21).
     // Ett bindestreck som hänger före ett mellanslag säger att ordet är första
@@ -1565,6 +1569,8 @@ function kant(nameNorm: string, s: string, egna?: () => Set<string>): number {
       if (!(borjar && ENHETSORD.has(s) && /\d ?$/.test(nameNorm.slice(Math.max(0, i - 2), i)))) {
         if (huvudSlut === -2) huvudSlut = nameNorm.search(HUVUDDEL_SLUT);
         k += huvudSlut < 0 || i < huvudSlut ? 5 : 3;
+        // "DJ-bord" och "TV-bänk" är sammansättningar, som "matbord", inget eget ord.
+        if (borjar && i >= 2 && nameNorm[i - 1] === "-" && BOKSTAV.test(nameNorm[i - 2]) && !/\d/.test(nameNorm[i - 2])) k -= 1;
       }
     } else if (borjar && egna) {
       const ord = egna();
@@ -1626,7 +1632,7 @@ function annatOrd(ord: string, s: string, egna: Set<string>): boolean {
 /** Orden på tre tecken eller fler som står för sig i något namn. */
 function egnaOrd(lista: Ordlista): Set<string> {
   const ord = new Set<string>();
-  for (const t of lista.ord) if (t.length >= 3 && /^[a-zåäö]+$/.test(t)) ord.add(t);
+  for (const t of lista.ord) if (t.length >= 3 && /^[a-zåäöé]+$/.test(t)) ord.add(t);
   return ord;
 }
 
@@ -1787,7 +1793,7 @@ function forberedSokning(query: string, namn: readonly string[]): Prepared {
   const ordlista = listaFor(namn, sparat).ord;
   for (const u of p.units) {
     // En böjd form som katalogen har ("motorcykel" för "motorcyklar") är ett ord vid en kant.
-    if (u.helord || u.egenskap || u.tok.length < 4 || !/^[a-zåäö]+$/.test(u.tok) || (u.former && u.former.length > 0)) continue;
+    if (u.helord || u.egenskap || u.tok.length < 4 || !/^[a-zåäöé]+$/.test(u.tok) || (u.former && u.former.length > 0)) continue;
     const st = u.stem.length >= 3 ? u.stem : u.tok;
     let vidKant = false;
     for (let k = 0; k < ordlista.length && !vidKant; k++) {
@@ -2054,6 +2060,14 @@ export type Sokutfall<T> = {
 
 /** Färre hela träffar än så, och sökningen har en färg eller ett mått: fyll på. */
 export const FYLL_PA_UNDER = 24;
+/**
+ * Så många platser i katalogens ordning (populärast först) väger det att varan
+ * heter exakt sökordet och inte en sammansättning av det (se ordna). Mätt på 40
+ * breda ord mot 15 382 varor: med 2 000 går sängarna före solsängarna och
+ * mattorna före bilmattorna, och "stol", "skåp" och "bord" börjar med det
+ * kunderna köper.
+ */
+const EGET_ORD_FORSPRANG = 2000;
 
 /**
  * Orden att markera i en träff: sökorden som de skrevs, deras stammar och
@@ -2155,7 +2169,7 @@ function katInfoFor(kat: readonly SokKat[]): KatInfo[] {
       // Mjuka bindestreck (U+00AD) står i långa kategorinamn för radbrytningen.
       const namn = normalize((k.n || "").replace(/­/g, ""));
       const ord = [...new Set([...tokenize(namn), ...tokenize(utanBindestreck(namn))])]
-        .filter((o) => o.length >= 3 && !STOPWORDS.has(o) && /^[a-zåäö]+$/.test(o));
+        .filter((o) => o.length >= 3 && !STOPWORDS.has(o) && /^[a-zåäöé]+$/.test(o));
       return { namn, ord, vikta: ord.map(vik), lem: ord.map(ordformer), delar: namn.split(/\s*[&,]\s*|\s+och\s+/).filter(Boolean).length };
     });
     katInfoCache.set(kat, info);
@@ -2195,7 +2209,7 @@ function katSlagFor(p: Prepared, info: readonly KatInfo[]): Uint8Array[] | null 
   let nagon = false;
   const ut = p.units.map((u) => {
     const rad = new Uint8Array(info.length);
-    if (u.helord || u.egenskap || !/^[a-zåäö]+$/.test(u.tok) || INGET_BEGREPP.has(vik(u.tok))) return rad;
+    if (u.helord || u.egenskap || !/^[a-zåäöé]+$/.test(u.tok) || INGET_BEGREPP.has(vik(u.tok))) return rad;
     const uVikt = utanPrickar(u);
     for (let c = 0; c < info.length; c++) {
       const s = /*#__NOINLINE__*/ katSlag(u, uVikt, info[c]);
@@ -2324,7 +2338,7 @@ type Ordbok = {
 function ordbokFor(namn: readonly string[], sparat: ListFormer): Ordbok {
   if (sparat.bok) return sparat.bok;
   const antal = (sparat.antal ??= ordAntal(listaFor(namn, sparat)));
-  const ord = [...antal.keys()].filter((o) => o.length >= 3 && /^[a-zåäö]+$/.test(o)).sort();
+  const ord = [...antal.keys()].filter((o) => o.length >= 3 && /^[a-zåäöé]+$/.test(o)).sort();
   const ordVikt = ord.map(vik);
   const medPrickar = new Map<string, string>();
   for (let i = 0; i < ord.length; i++) {
@@ -2333,7 +2347,7 @@ function ordbokFor(namn: readonly string[], sparat: ListFormer): Ordbok {
   }
   const forsta = new Map<string, number>();
   for (const n of namn) {
-    const o = /^[a-zåäö]+/.exec(n)?.[0];
+    const o = /^[a-zåäöé]+/.exec(n)?.[0];
     if (o && o.length >= 4) forsta.set(o, (forsta.get(o) ?? 0) + 1);
   }
   // Per plats, så att rättningen slipper slå upp varje ord vid varje tangent.
@@ -2536,7 +2550,7 @@ function ordstatus(u: Unit, bok: Ordbok, arBegrepp: (u: Unit) => boolean, begrep
 // ordet.
 let fastaBegrepp: string[] | null = null;
 function begreppsord(): string[] {
-  return (fastaBegrepp ??= [...new Set([...SYNONYM_GROUPS.flat(), ...Object.keys(ENVAGS)])].filter((o) => /^[a-zåäö]{5,}$/.test(o)));
+  return (fastaBegrepp ??= [...new Set([...SYNONYM_GROUPS.flat(), ...Object.keys(ENVAGS)])].filter((o) => /^[a-zåäöé]{5,}$/.test(o)));
 }
 
 /** Ord som aldrig ska rättas till något annat: de är inte felstavade, butiken saknar dem bara. */
@@ -2595,7 +2609,7 @@ function narmasteOrd(t: string, tak: number, bok: Ordbok, begrepp: readonly stri
 }
 const narmastMinne = new WeakMap<Ordbok, WeakMap<readonly string[], Map<string, string | null>>>();
 function narmasteOrdRaknat(t: string, tak: number, bok: Ordbok, begrepp: readonly string[]): string | null {
-  if (t.length < 4 || RATTAS_INTE.has(t) || !/^[a-zåäö]+$/.test(t)) return null;
+  if (t.length < 4 || RATTAS_INTE.has(t) || !/^[a-zåäöé]+$/.test(t)) return null;
   const tv = vik(t);
   const tMask = bokstavsmask(tv);
   const forsta = tv[0];
@@ -2684,7 +2698,7 @@ function begreppsformer(begrepp: readonly string[]): Begreppsform[] {
  * åt olika håll.
  */
 function felstavadBorjan(t: string, bok: Ordbok, begrepp: readonly string[]): { ord: string; vikt: number } | null {
-  if (t.length < 4 || RATTAS_INTE.has(t) || !/^[a-zåäö]+$/.test(t)) return null;
+  if (t.length < 4 || RATTAS_INTE.has(t) || !/^[a-zåäöé]+$/.test(t)) return null;
   const tv = vik(t);
   // Per rättad början: orden som börjar så, hur vanliga de är tillsammans, och
   // hur många varor felet kräver för att vara trovärdigt (`minst`).
@@ -2777,7 +2791,7 @@ function varuAntal(w: string, bok: Ordbok): number {
 
 /** Får ordet prövas mot ordboken? Korta ord, tal, färger och mått rörs inte. */
 function provas(u: Unit): boolean {
-  return !u.helord && !u.egenskap && u.tok.length >= 4 && /^[a-zåäö]+$/.test(u.tok);
+  return !u.helord && !u.egenskap && u.tok.length >= 4 && /^[a-zåäöé]+$/.test(u.tok);
 }
 
 /**
@@ -2863,7 +2877,7 @@ function skrivOm(p: Prepared, bok: Ordbok, begrepp: readonly string[], arBegrepp
     // söks ordet som förut.
     else okanda[i] = !(bok.ord[forstaPlats(bok.ord, u.stem)] ?? "").startsWith(u.stem);
   });
-  return { q: byten.size === 0 ? null : p.q.replace(/[a-zåäö0-9]+/g, (t) => byten.get(t) ?? t), besked, okanda, finnsInte };
+  return { q: byten.size === 0 ? null : p.q.replace(/[a-zåäöé0-9]+/g, (t) => byten.get(t) ?? t), besked, okanda, finnsInte };
 }
 
 // ── JÄMFÖRELSESAJTENS NAMN PÅ VARAN (Leonard 2026-11-25) ────────────────────
@@ -2893,7 +2907,7 @@ export const MINST_ORD = 3;
 // som blandar siffror och bokstäver utan att vara ett mått.
 const AOSOM_ARTIKEL = /^(?:\d{2}[a-z]|[a-z]\d{2}|\d[a-z]\d|\d{3})-\d{3}[a-z0-9]*$/;
 const DELAT_ARTIKEL = /^[a-z0-9]+(?:[-_][a-z0-9]+)+$/;
-const MATT = /^\d+(?:[.,]\d+)?(?:x\d+(?:[.,]\d+)?)*[a-zåäö]{0,3}$/;
+const MATT = /^\d+(?:[.,]\d+)?(?:x\d+(?:[.,]\d+)?)*[a-zåäöé]{0,3}$/;
 
 /** Ordet ser ut som ett artikelnummer, inte som ett ord eller ett mått. */
 export function artikelnummerlikt(ord: string): boolean {
@@ -3242,7 +3256,7 @@ export function hopskrivetBegrepp(query: string, iKatalogen?: (ord: string) => b
   for (let k = 0; k < ord.length - 1; k++) {
     const a = ord[k];
     const b = ord[k + 1];
-    if (!/^[a-zåäö]{2,}$/.test(a) || !/^[a-zåäö]{3,}$/.test(b) || STOPWORDS.has(a) || STOPWORDS.has(b) || NEKAR.has(a) || NEKAR.has(b)) continue;
+    if (!/^[a-zåäöé]{2,}$/.test(a) || !/^[a-zåäöé]{3,}$/.test(b) || STOPWORDS.has(a) || STOPWORDS.has(b) || NEKAR.has(a) || NEKAR.has(b)) continue;
     const nyckel = begreppsnyckel(a + b);
     if (!SYN.has(nyckel) && !ENVAGS_NALAR.has(nyckel) && !(iKatalogen && iKatalogen(a + b))) continue;
     return [...ord.slice(0, k), a + b, ...ord.slice(k + 2)].join(" ");
@@ -3459,7 +3473,14 @@ function raknaInre<T>(items: T[], nameOf: (item: T) => string, query: string, no
   };
   // Poängen först, sedan ordgränsen (kant). Sorteringen är stabil, så
   // katalogens ordning gäller mellan likvärdiga träffar.
-  const ordna = (rader: Rad[]): Rad[] => rader.sort((a, b) => b.score - a.score || (b.kant ?? 0) - (a.kant ?? 0));
+  // ☠️ "MATBORD" ÄR LIKA MYCKET ETT BORD SOM "BORD" (2026-12-27). Eget ord i
+  // huvuddelen (6) gick före varje sammansättning (5), så "stol" visade en
+  // träningsbänk som heter "Romersk stol" före varenda kontorsstol. Nu avgör
+  // katalogens ordning, populärast först, och den som heter exakt så står
+  // EGET_ORD_FORSPRANG platser längre fram än den annars hade gjort.
+  const plats = (r: Rad): number => ((r.kant ?? 0) >= 6 ? r.i - EGET_ORD_FORSPRANG : r.i);
+  const jamfor = (a: Rad, b: Rad): number => b.score - a.score || Math.min(b.kant ?? 0, 5) - Math.min(a.kant ?? 0, 5) || plats(a) - plats(b);
+  const ordna = (rader: Rad[]): Rad[] => rader.sort(jamfor);
   const sortera = (rader: Rad[]) => ordna(rader).map((r) => r.item);
   const hela = (rader: Rad[]): Sokutfall<T> => ({ traffar: sortera(rader), strukna: [] });
 
@@ -3544,10 +3565,22 @@ function raknaInre<T>(items: T[], nameOf: (item: T) => string, query: string, no
     let hemma = 0;
     let ute = 0;
     for (const r of ordnade) if (arVaran(r)) { if (iHemmet[r.i] === 1) hemma++; else ute++; }
-    const harHem = hemma >= HEM_MINST && hemma > ute && ute > 0;
+    // ☠️ HETER KATEGORIN BARA SOM ORDET är den hemmet också när ordet finns i mer
+    // annat (2026-12-27): "mattor" visade ljuddämpning till bilen och
+    // brottningsmattor före kategorin Mattor, för 200 varor av 287 ligger i
+    // Träning, Bil och Bygg. "Matbord & stolar" är två sorters varor och räknas inte.
+    const heterSa = valda.some((v) => v.slag === K_LIKA && info[v.c].delar === 1 && info[v.c].ord.length === 1);
+    const harHem = hemma >= HEM_MINST && (hemma > ute || heterSa) && ute > 0;
+    // Barnsoffan ligger i både Soffor och Barnmöbler. Har kunden inte skrivit barn
+    // eller hund står den efter de andra i hemmet, hur omtyckt den än är.
+    const smaKunder = kd.kat.map((k, c) => /^(?:barn & familj|husdjur)$/i.test(k.n) ? c : -1).filter((c) => c >= 0);
+    const underSma = (c: number): boolean => smaKunder.some((s) => s === c || arUnder(kd.kat, c, s));
+    const forSma = (r: Rad): boolean => (m.egna[r.i] ?? []).some((k) => underSma(k >= 0 ? k : -k - 1));
+    const delaSma = harHem && !valda.some((v) => v.slag === K_LIKA && underSma(v.c));
     const forst = harHem
       ? [
-          ...ordnade.filter((r) => iHemmet[r.i] === 1 && arVaran(r)),
+          ...ordnade.filter((r) => iHemmet[r.i] === 1 && arVaran(r) && !(delaSma && forSma(r))),
+          ...(delaSma ? ordnade.filter((r) => iHemmet[r.i] === 1 && arVaran(r) && forSma(r)) : []),
           ...ordnade.filter((r) => iHemmet[r.i] !== 1 && arVaran(r)),
           ...ordnade.filter((r) => iKategorin[r.i] === 1 && !arVaran(r)),
         ]
@@ -3934,7 +3967,7 @@ function raknaInre<T>(items: T[], nameOf: (item: T) => string, query: string, no
     for (const r of scored) {
       if (!((r.mask ?? 0) & (1 << i))) continue;
       med++;
-      const forstaOrdet = /^[a-zåäö0-9-]*/.exec(namn[r.i])![0];
+      const forstaOrdet = /^[a-zåäöé0-9-]*/.exec(namn[r.i])![0];
       if (former.some((f) => ordStar(forstaOrdet, f))) forst++;
     }
     return med > 0 && forst >= VARUTYP_MINST * med;
@@ -3977,7 +4010,7 @@ function raknaInre<T>(items: T[], nameOf: (item: T) => string, query: string, no
   if (okantStruket && !p.units.some((u, i) => i < 31 && (behall & (1 << i)) !== 0 && arVarutyp(u, i))) return { traffar: [], strukna: [] };
   const rader = scored
     .filter((r) => ((r.mask ?? 0) & behall) === behall)
-    .sort((a, b) => varde(b, behall) - varde(a, behall) || b.score - a.score || (b.kant ?? 0) - (a.kant ?? 0));
+    .sort((a, b) => varde(b, behall) - varde(a, behall) || jamfor(a, b));
   return { traffar: rader.map((r) => r.item), strukna: p.units.filter((_, i) => i >= 31 || !(behall & (1 << i))).map((u) => u.tok) };
 }
 
@@ -4006,7 +4039,7 @@ function rattaStavning(p: Prepared, okanda: readonly boolean[], bok: Ordbok, beg
   for (let i = 0; i < p.units.length; i++) {
     if (!okanda[i]) continue;
     const u = p.units[i];
-    if (u.helord || u.egenskap || u.tok.length < 5 || !/^[a-zåäö]+$/.test(u.tok) || allmantSammansatt(u.tok, bok)) return null;
+    if (u.helord || u.egenskap || u.tok.length < 5 || !/^[a-zåäöé]+$/.test(u.tok) || allmantSammansatt(u.tok, bok)) return null;
     // Tre fel i ord på tolv tecken och uppåt, två från åtta (narmasteOrd).
     // Ett kortare ord som prövningen mot ordboken redan lämnat utan rättning
     // har ingen här heller: samma regler, samma svar.
@@ -4016,7 +4049,7 @@ function rattaStavning(p: Prepared, okanda: readonly boolean[], bok: Ordbok, beg
     byten.set(u.tok, bast);
   }
   if (byten.size === 0) return null;
-  return p.q.replace(/[a-zåäö0-9]+/g, (t) => byten.get(t) ?? t);
+  return p.q.replace(/[a-zåäöé0-9]+/g, (t) => byten.get(t) ?? t);
 }
 
 /** Har orden samma bokstäver, bara i annan ordning? */
@@ -4098,7 +4131,7 @@ function omljudsformer(tok: string): string[] {
 }
 
 function regelbundnaFormer(tok: string): string[] {
-  if (!/^[a-zåäö]{4,}$/.test(tok)) return [];
+  if (!/^[a-zåäöé]{4,}$/.test(tok)) return [];
   if (tok.endsWith("a")) return [`${tok.slice(0, -1)}or`];
   if (tok.endsWith("e")) return [`${tok.slice(0, -1)}ar`];
   if (tok.length >= 5 && tok.endsWith("el")) return [`${tok.slice(0, -2)}lar`, `${tok.slice(0, -2)}ler`];
@@ -4170,7 +4203,7 @@ const INTE_ENTAL = new Set(["steg", "rak", "rack", "filt"]);
  * en färg eller ett mått ("rosor" är inte "rosa", "medar" inte "med").
  */
 function ensamtOrdsFormer(u: Unit, antal: () => (ord: string) => boolean): string[] | undefined {
-  if (u.helord || u.egenskap || !/^[a-zåäö]+$/.test(u.tok)) return undefined;
+  if (u.helord || u.egenskap || !/^[a-zåäöé]+$/.test(u.tok)) return undefined;
   const former = [u.tok, ...(u.former ?? [])];
   if (!INTE_BOJT.has(u.tok)) {
     const finns = antal();
@@ -4302,7 +4335,7 @@ export function medDeladeOrd(query: string, namn: readonly string[], kat: readon
     return SYN.has(nyckel) || ENVAGS_NALAR.has(nyckel);
   };
   const val = ord.map((t): string[] => {
-    if (t.length < 2 * KORTASTE_DEL || !/^[a-zåäö]+$/.test(t) || STOPWORDS.has(t)) return [];
+    if (t.length < 2 * KORTASTE_DEL || !/^[a-zåäöé]+$/.test(t) || STOPWORDS.has(t)) return [];
     if (arKandDel(t, kanda()) || begrepp.includes(t)) return [];
     // Ett ord i synonymtabellen har sin betydelse därifrån, också böjt
     // ("cykelvagnen" är en cykelkärra).
@@ -4327,7 +4360,7 @@ export function medDeladeOrd(query: string, namn: readonly string[], kat: readon
   }
   return ut;
 }
-const SOKORD_RE = /[a-zåäö0-9]+/g;
+const SOKORD_RE = /[a-zåäöé0-9]+/g;
 /** Här räknas bara ord som står i namnen: kategoriernas begreppsord går en annan väg (kategoriVarv). */
 const ALDRIG_BEGREPP = (): boolean => false;
 
@@ -4350,7 +4383,7 @@ function delSomOrd(x: string): Unit {
  */
 function luddigaDelningar(p: Prepared, kanda: () => Set<string>, bok: Ordbok, begrepp: readonly string[], arBegrepp: (u: Unit) => boolean): { delad: string; hel: string }[] {
   const ord = tokenize(p.q);
-  if (ord.length !== 1 || ord[0].length < 8 || !/^[a-zåäö]+$/.test(ord[0])) return [];
+  if (ord.length !== 1 || ord[0].length < 8 || !/^[a-zåäöé]+$/.test(ord[0])) return [];
   const t = ord[0];
   const k = kanda();
   const kand = (x: string) => x.length >= 3 && (arKandDel(x, k) || (x.length >= 4 && arBegrepp(delSomOrd(x))));
@@ -4422,7 +4455,7 @@ function ofardigtSammansatt(
   info: readonly KatInfo[],
   arBegrepp: (u: Unit) => boolean,
 ): string[] {
-  if (t.length < 2 * KORTASTE_DEL - 1 || !/^[a-zåäö]+$/.test(t)) return [];
+  if (t.length < 2 * KORTASTE_DEL - 1 || !/^[a-zåäöé]+$/.test(t)) return [];
   const k = kanda();
   const kand = (x: string) => x.length >= KORTASTE_DEL && (arKandDel(x, k) || (x.length >= 4 && arBegrepp(delSomOrd(x))));
   const borjarPa = (b: string, h: string): boolean => h.length > b.length && saknarBaraPrickar(b, h.slice(0, b.length));
@@ -4458,7 +4491,7 @@ function ofardigtSammansatt(
       if (plats < 0 || (plats > 0 && BOKSTAV.test(n[plats - 1]))) continue;
       const sedda = new Set<string>();
       for (const o of tokenize(n)) {
-        if (!/^[a-zåäö]+$/.test(o)) continue;
+        if (!/^[a-zåäöé]+$/.test(o)) continue;
         const oVikt = vik(o);
         for (let j = oVikt.indexOf(bVikt); j >= 0; j = oVikt.indexOf(bVikt, j + 1)) {
           const h = o.slice(j);
