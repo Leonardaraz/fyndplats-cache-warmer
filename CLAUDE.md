@@ -10631,3 +10631,16 @@ och påverkar inte om varan godkänns.
 - Kvittot står i Merchant Center, Produkter, "Behöver åtgärdas". Google behöver upp till tre
   dygn. I oktober 2026 fastnade filmer hos Google själva (Search Engine Roundtable), så ett
   "Video not processed" behöver inte vara vårt fel.
+
+## Spårningssidan visar inte AliExpress datum (Leonard 2026-12-27)
+
+`/sparning` skrev "Beräknad leverans" med datumet AliExpress har räknat ut, när paketet kom ur
+deras egen källa. Leonard vill inte ha det där. Ett sådant paket får nu ingen rad alls, inte
+heller vår vanliga "3–6 arbetsdagar". Märket, stegen och historiken är som förut.
+
+- `lib/ae-source.ts` läser inte datumet längre, och `/api/track` svarar `utanDatum: true`. Ordet
+  säger inte varför, för svaret är öppet.
+- Samma sak när 17TRACK har paketet hos AliExpress eget fraktbolag, Cainiao
+  (`datumFranAliExpress` i `lib/sparning-lage.ts`).
+- Andra paket är oförändrade: budets datum när det finns, annars vår leveranstid. Det gäller
+  också ett AliExpress-paket som PostNord har räknat ut dagen för.
