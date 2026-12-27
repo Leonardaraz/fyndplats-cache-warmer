@@ -1,0 +1,48 @@
+{
+ "runda": "runda-vevor-872",
+ "produkter": [
+  {
+   "kort": "32f9cd79",
+   "pid": "32f9cd79-db51-4c28-a5b2-ebb47145e525",
+   "namn": "Skjutdörrsstomme för vägg med träklädda reglar, 610 till 762 mm",
+   "slug": "stomme-skjutdorr-med-traregel",
+   "html": "<p>En stomme för en skjutdörr som glider in i väggen, med träklädda reglar, mjukstängning och en skena som går att kapa.</p>\n\n<h2>Reglar med träytor</h2>\n<p>Reglarna i öppningen har ytor av trä, så att skivor och lister kan fästas direkt i träet. Stålet runt dem hindrar spikar från att tränga in i dörren.</p>\n\n<h2>Stänger lugnt</h2>\n<p>Mjukstängningen bromsar in dörren så att den stänger lugnt och tyst.</p>\n\n<h2>Tre hjul i vagnen</h2>\n<p>Löpvagnen har tre hjul som fördelar vikten, så att dörren går stadigt i skenan.</p>\n\n<h2>Kapas efter öppningen</h2>\n<p>Skenan går att korta, för dörrar med bredd från 610 till 762 mm.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Dörrbredd 610 till 762 mm</p></li>\n<li><p>Dörrhöjd upp till 2032 mm</p></li>\n<li><p>Dörrvikt 30 till 60 kg</p></li>\n<li><p>Reglar med träytor</p></li>\n<li><p>Mjukstängning</p></li>\n<li><p>Skenan går att kapa</p></li>\n<li><p>Stomme i stål och trä</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Dörrbredd:</span> 610 till 762 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Dörrhöjd:</span> 80 tum, 2032 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Dörrtjocklek:</span> 20 till 32 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Dörrvikt:</span> 30 till 60 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Monterad stomme:</span> 1545 x 90 x 2135 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> trä och stål Q235A</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> brun och silver</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt med tillbehör:</span> 11,04 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Håll skenan ren och fri från damm och torka av metalldelarna med en torr trasa.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Får man med ett dörrblad?</span></p>\n<p>Dörrbladet köps separat.</p>\n<p><span style=\"font-weight: 700\">Vilka dörrar passar?</span></p>\n<p>Dörrar med bredd 610 till 762 mm, tjocklek 20 till 32 mm och vikt 30 till 60 kg.</p>\n<p><span style=\"font-weight: 700\">Går skenan att korta?</span></p>\n<p>Ja, den kan kapas efter öppningen.</p>\n<p><span style=\"font-weight: 700\">Vad är träytorna till för?</span></p>\n<p>Skivor och lister kan skruvas direkt i träet på reglarna.</p>\n<p><span style=\"font-weight: 700\">Hur mycket väger satsen?</span></p>\n<p>Den väger 11,04 kg med alla tillbehör.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Flytta ledningar och rör ur väggen innan stommen monteras.</li>\n<li>Skruva fast stommen ordentligt i golv, tak och väggreglar.</li>\n<li>Var två när ni hänger dörrbladet.</li>\n</ul>",
+   "seoTitel": "Skjutdörrsstomme med träklädda reglar | Fyndplats",
+   "seoBesk": "Stomme i stål och trä för skjutdörr som glider in i väggen, med träklädda reglar och mjukstängning. För dörrbredd 610 till 762 mm.",
+   "media": [
+    {
+     "id": "b379ce_7331f0be3c85485caa1ed646aba6ddf9~mv2.jpg",
+     "altText": "Stomme för skjutdörr med träklädda reglar och skena upptill"
+    },
+    {
+     "id": "b379ce_3ab65e3e61274709bf9057d11aeee260~mv2.jpg",
+     "altText": "Skjutdörr monterad i en vägg framför ett kök"
+    },
+    {
+     "id": "b379ce_1c249ad0cc0041f3a31a76b5c1a305c6~mv2.jpg",
+     "altText": "Stommens delar med löpvagnar, skruvar och beslag"
+    },
+    {
+     "id": "b379ce_23e5d1279ebb429ca136d60fb74563b7~mv2.jpg",
+     "altText": "Skenor i metall och trä"
+    },
+    {
+     "id": "b379ce_022e1e3ee3934673be3b45eaeaafcf31~mv2.jpg",
+     "altText": "Löpvagn med hjul och mjukstängning"
+    },
+    {
+     "id": "b379ce_40804b0e5d5445a49130bb312214b971~mv2.jpg",
+     "altText": "Närbild på reglarna runt det mörka dörrbladet"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Dörrar & dörrbeslag"
+   ],
+   "sku": "FP-skjutdorrstomme-traregel",
+   "variantId": "fcc3bee7-a286-4229-b55e-1373c1b614e4",
+   "textHash": "433c10c95c4f9c79",
+   "textTecken": 2567
+  }
+ ]
+}
