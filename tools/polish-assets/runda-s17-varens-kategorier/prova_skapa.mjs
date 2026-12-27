@@ -1,6 +1,7 @@
 // Provar bygg_skapa.py mot en påhittad butik, utan nät. Rundorna körs i den ordning de ges:
 //   node prova_skapa.mjs                                  (bara den här rundan)
 //   node prova_skapa.mjs . ../runda-s18-vaxthus           (två rundor efter varandra)
+//   KORTA=1 node prova_skapa.mjs ../runda-s19-sommar-och-aret-runt   (planen med korta id)
 // Butiken tar högst 100 varor per anrop, så som Wix svar är begränsat.
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -9,14 +10,18 @@ import { fileURLToPath } from "node:url";
 
 const HAR = dirname(fileURLToPath(import.meta.url));
 const rundor = (process.argv.length > 2 ? process.argv.slice(2) : ["."]).map((r) => resolve(HAR, r));
-const kod = (runda, lage) => execFileSync("python3", ["-I", "bygg_skapa.py", lage, "--runda", runda], { cwd: HAR, encoding: "utf8" });
+const KORTA = process.env.KORTA ? ["--korta"] : [];
+const kod = (runda, lage) => execFileSync("python3", ["-I", "bygg_skapa.py", lage, "--runda", runda, ...KORTA], { cwd: HAR, encoding: "utf8" });
 const plan = new Map(rundor.map((r) => [r, JSON.parse(readFileSync(r + "/koppling.json", "utf8"))]));
 
 const nyButik = () => {
   const foraldrar = Object.entries(Object.assign({}, ...[...plan.values()].map((p) => p.foraldrar)));
-  const kat = foraldrar.map(([slug, id]) => ({ id, slug, name: slug.replaceAll("-", " "), visible: true, varor: [] }));
+  const kat = foraldrar.map(([slug, id]) => ({ id, slug, name: slug.replaceAll("-", " "), visible: true, parentCategory: { id: "tradets-rot" }, varor: [] }));
   while (kat.length < 203) kat.push({ id: "g" + kat.length, slug: "gammal-" + kat.length, name: "Gammal " + kat.length, visible: true, varor: [] });
   const varor = new Map([...plan.values()].flatMap((p) => p.kategorier.flatMap((k) => k.produkter.map((x) => [x.id, { id: x.id, name: x.namn, visible: true }]))));
+  // Varorna ligger redan i sin avdelning. En av dem ligger i två, som i Wix.
+  for (const p of plan.values()) for (const k of p.kategorier) kat.find((c) => c.slug === k.foralder).varor.push(...k.produkter.map((x) => x.id));
+  kat[1]?.varor.push([...varor.keys()][0]);
   return { kat, varor, skrivningar: 0, storst: 0 };
 };
 const sida = (body, lista) => {
@@ -74,6 +79,8 @@ for (const [namn, andra] of [
   ["avdelningen är dold", (x) => { x.kat.find((k) => k.slug === k0.foralder).visible = false; }],
   ["namnet är upptaget av en dold kategori", (x) => { Object.assign(x.kat[50], { name: k0.namn, visible: false }); }],
   ["adressen är upptagen", (x) => { x.kat[50].slug = k0.slug; }],
+  // Bara med korta id: två varor som börjar likadant går inte att skilja åt.
+  ...(process.env.KORTA ? [["två varor med samma början", (x) => { x.kat[0].varor.push(k0.produkter[0].id.slice(0, 8) + "-0000-4000-8000-000000000000"); }]] : []),
 ]) {
   const x = nyButik();
   andra(x);

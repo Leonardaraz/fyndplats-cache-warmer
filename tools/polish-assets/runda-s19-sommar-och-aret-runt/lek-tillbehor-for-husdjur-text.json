@@ -1,0 +1,42 @@
+{
+  "slug": "lek-tillbehor-for-husdjur",
+  "namn": "Lek & Tillbehör för husdjur",
+  "seo": {
+    "title": "Agility för hund, hundlucka, kattkoja & katthjul",
+    "description": "Agilityset och agilityhinder, hundluckor för dörr och vägg, kattkojor, katthjul, kattunnlar, fågelburar och hundtoaletter. Hundtrappor har en egen sida."
+  },
+  "content": {
+    "intro": [
+      "Ett djur som får använda kroppen är ett lugnare djur. Här finns agilityset och agilityhinder till trädgården, hundluckor för dörr och vägg, kattkojor, katthyllor, katthjul och kattunnlar, hundtoaletter till balkongen, fågelburar och filter till akvariet. Hundtrappor & hundramper har en egen sida.",
+      "Agility kräver ingen egen bana. Börja med låga hopphinder och en rak tunnel, belöna mycket och höj först när hunden är säker. Hinder med fötter som fylls med vatten eller sand står stadigt på gräset. Låt inte valpar hoppa högt, för deras leder är inte färdigväxta.",
+      "Till en hundlucka mäter du hunden: bredden över bröstet och höjden från golvet till ryggen, plus några centimeter. Till ett katthjul är det kattens längd som avgör. Den ska kunna springa utan att svanka, annars blir det aldrig använt.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Vad ingår i ett agilityset?",
+        "a": "Hopphinder, tunnel, hoppring och slalomkäppar i olika kombinationer. Ett litet set räcker för att prova. Till en hund som redan kan grunderna är ett set med tunnel och slalom roligare. Kontrollera att det följer med en väska om ni ska ta det med er."
+      },
+      {
+        "q": "Vilken storlek på hundlucka ska jag välja?",
+        "a": "Mät hunden där den är bredast och högst och lägg till ungefär fem centimeter. Mät sedan dörrens tjocklek, för luckan är gjord för ett visst mått. Sätt den så att underkanten hamnar i höjd med hundens mage, så att den kan kliva igenom utan att huka sig."
+      },
+      {
+        "q": "Hur vänjer jag katten vid ett katthjul?",
+        "a": "Låt hjulet stå still första dagarna och lägg godis i det. Använd sedan en leksak eller en ljuspunkt som katten följer, några minuter i taget. En del katter springer första kvällen, andra behöver flera veckor. Tvinga aldrig upp den."
+      },
+      {
+        "q": "Var hittar jag hundtrappor och ramper?",
+        "a": "På sidan Hundtrappor & hundramper under Husdjur. Där finns trappor till soffan och sängen, ramper till bilen och råd om vad som passar en liten, tung eller gammal hund."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "Alla varor ligger kvar här. Texten handlar om dem som inte har en egen sida.",
+    "agilityset, hinder, slalom, hoppring": "11 agilityset, 9 hopphinder, 9 med slalom och 4 med hoppring 2026-12-27.",
+    "hundluckor": "10 hundluckor, för dörr och vägg.",
+    "katthjul, löphjul": "5 kattträningshjul och 4 löphjul.",
+    "fågelbur, akvariefilter, hundtoalett": "7, 5 och 5 varor.",
+    "fötter som fylls": "texten som sidan hade: 'fylls fötterna med vatten eller sand'."
+  }
+}

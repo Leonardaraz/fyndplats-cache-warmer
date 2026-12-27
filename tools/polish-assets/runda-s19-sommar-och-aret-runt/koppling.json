@@ -1,0 +1,4188 @@
+{
+ "kontrollsumma": 2859931216,
+ "formel": "FNV-1a över 'slug:id,id,…|slug:…' i planens ordning, id sorterade",
+ "foraldrar": {
+  "tradgard-utemobler": "653ab052-6952-4ce7-842d-ad691cd8206d",
+  "barn-familj": "83c8248a-2d41-42fe-a8c8-0202a4630686",
+  "sport-fritid": "de100f8d-755f-433d-90b2-9b18edb41b9d",
+  "mobler": "9b7a7e8e-36c4-4a1f-841a-309bd2f0a895",
+  "bygg-renovering": "b5caa5b0-49b0-4edb-a5c9-77207e67d7ee",
+  "kok-husgerad": "dd650fed-4549-480a-969a-d3e7732cd789",
+  "husdjur": "a2b4369f-50dc-49c4-b1d2-4367cf7f3692"
+ },
+ "kategorier": [
+  {
+   "slug": "parasoller",
+   "namn": "Parasoller",
+   "foralder": "tradgard-utemobler",
+   "beskrivning": "Parasoller till uteplats, balkong och strand, med vev och lutning, och parasollfötter och vikter som håller dem på plats.",
+   "namnvakt": "parasoll",
+   "produkter": [
+    {
+     "id": "152a915d-2049-4628-b3b7-4eca1fb1aca0",
+     "lager": true,
+     "namn": "Myggnät till parasoll Ø 300 cm – 230 cm långt, med blixtlås"
+    },
+    {
+     "id": "2a5a75df-97fa-4816-8458-f8fa29ff3a39",
+     "lager": true,
+     "namn": "Parasollfot för markmontering – parasollhållare i stål 34/38/48 mm"
+    },
+    {
+     "id": "328dc88c-32e4-4146-bedd-f0080bd5b021",
+     "lager": true,
+     "namn": "Parasollvikter 2-pack i bronsfärgat harts – 14 kg per platta, 66 × 47 × 4,2 cm"
+    },
+    {
+     "id": "32e6ea15-d61c-437b-8438-39b170b7b84c",
+     "lager": true,
+     "namn": "Parasollvikter för hängparasoll 2-pack – fyllbara HDPE-plattor, 80–105 kg"
+    },
+    {
+     "id": "413ccd61-26bf-4d29-ba2b-6326eb6a6e38",
+     "lager": true,
+     "namn": "Dubbelparasoll XXL med vev – beige, 455 × 270 × 240 cm, stålstomme"
+    },
+    {
+     "id": "42eead58-2886-4019-801f-3271a1f54b30",
+     "lager": true,
+     "namn": "Parasollvikter 4-pack för kryssfot, fylls med vatten eller sand"
+    },
+    {
+     "id": "4b704125-4eb5-4b3c-baf1-0fc247241c89",
+     "lager": true,
+     "namn": "Parasoll Ø260 cm med vev – aluminium, lutbart, brunt"
+    },
+    {
+     "id": "57988115-b904-4961-8da5-d82974b35e2b",
+     "lager": true,
+     "namn": "Strandparasoll 2-i-1 Ø210 cm – sidoväggar och UV50"
+    },
+    {
+     "id": "6f7712e5-7f28-4f9f-8a6c-29b2b5ac7df8",
+     "lager": true,
+     "namn": "Parasollfot i bronsfärgat harts, 9 kg – för stänger på 38 och 48 mm"
+    },
+    {
+     "id": "7491ab34-150c-4273-96e2-c4472d50f727",
+     "lager": true,
+     "namn": "Parasollfot cement 12 kg – bronsfärgad rund fot, parasoll upp till 2 m"
+    },
+    {
+     "id": "7b2be3bc-40d6-4cdb-877c-4481e01809e8",
+     "lager": true,
+     "namn": "Parasollvikter 4-pack 51 × 51 cm, fylls med sand eller vatten"
+    },
+    {
+     "id": "7d13294f-9515-4ce8-8c43-62cf3064f84a",
+     "lager": true,
+     "namn": "Parasollfot 18 kg, Ø 45 cm – fylld med betong, för stänger på 32, 38 och 48 mm"
+    },
+    {
+     "id": "816b2781-6053-4af1-b6f9-aa64812729a8",
+     "lager": true,
+     "namn": "Parasoll med LED – dubbelparasoll 4,5 m med 48 sol-lampor och vev, khaki/grå"
+    },
+    {
+     "id": "85e1f248-a251-4025-b9d4-9a8477a132ff",
+     "lager": true,
+     "namn": "Parasollvikter för frihängande parasoll, 2 delar upp till 105 kg"
+    },
+    {
+     "id": "86dadcad-c781-427e-a384-6a77252c014c",
+     "lager": true,
+     "namn": "Tikiparasoll med halmtak, lutbart 30 grader, diameter 1981 mm"
+    },
+    {
+     "id": "9bdd1962-bea1-499f-ba3a-a86fe69c2248",
+     "lager": true,
+     "namn": "Rektangulärt parasoll 200 × 150 cm – trästång med tre lutningslägen"
+    },
+    {
+     "id": "bb0454c1-9d30-4dc3-b796-9514e37d8825",
+     "lager": true,
+     "namn": "Svart parasollfot 12 kg – rund fot Ø44 cm för 38/48 mm"
+    },
+    {
+     "id": "cc493831-3d59-4cff-8a1f-2586a454f575",
+     "lager": true,
+     "namn": "Parasollfot på hjul, fylls till 20 kg, svart, 45 × 45 cm"
+    },
+    {
+     "id": "e01dc49e-e5c7-4edd-8fc7-f33edfc2d569",
+     "lager": false,
+     "namn": "Parasoll Ø300 cm i trä – dubbeltak och 8 spröt, elfenben"
+    },
+    {
+     "id": "e6608012-a9b6-40c8-b05e-27b1711ae77a",
+     "lager": true,
+     "namn": "Viktplattor till parasoll – fyra plattor, 89 × 89 × 10,5 cm, fylls med sand"
+    },
+    {
+     "id": "e8b0de29-bb4f-4f29-b5d8-fb54744583c1",
+     "lager": true,
+     "namn": "Parasoll Ø 265 cm med lutning och vev – himmelsblått med 15 cm volang"
+    },
+    {
+     "id": "eabe8c4a-900d-43e7-b05b-9db43e33de2d",
+     "lager": true,
+     "namn": "Tikiparasoll 180 cm med halmtak och lutning, naturfärg"
+    }
+   ]
+  },
+  {
+   "slug": "pergolor",
+   "namn": "Pergolor",
+   "foralder": "tradgard-utemobler",
+   "beskrivning": "Pergolor i stål med skjutbart tak, takdukar till pergolan och fästen och stolpbaser för dig som bygger i trä.",
+   "namnvakt": "pergola",
+   "produkter": [
+    {
+     "id": "01437e28-68f5-42ec-9097-2231725feda4",
+     "lager": true,
+     "namn": "Pergola 298 × 213 cm med skjutbart tak"
+    },
+    {
+     "id": "147b3ff3-2abf-4a1a-a2fe-7a67fceb06b9",
+     "lager": true,
+     "namn": "Pergolatak 298 × 293 cm i polyester, reservduk till 3 × 3 m"
+    },
+    {
+     "id": "1a03bc8b-7f0b-4ec1-91a8-f0622d016b6c",
+     "lager": true,
+     "namn": "Pergola 3 × 3 m med skjutbart tak i grått, stålstomme"
+    },
+    {
+     "id": "2236fee0-503f-4c1d-84d6-966366269c2f",
+     "lager": true,
+     "namn": "Pergolafäste fyrvägs för 4 × 4 tum (92 × 92 mm), stål, 2 st, 48 skruvar ingår"
+    },
+    {
+     "id": "22dbd372-2c17-403d-ae2d-adb35c5ac2a3",
+     "lager": true,
+     "namn": "Pergolatak 298 × 293 cm – reservduk mörkgrå, utan stomme"
+    },
+    {
+     "id": "272ff9b6-f3e8-4766-beee-75e575c7ab23",
+     "lager": true,
+     "namn": "Pergolabeslag 4 pack, T formade, för 92 x 92 mm träbalkar, kolstål"
+    },
+    {
+     "id": "377ece2b-baa6-415e-bde8-c5fcef568ac0",
+     "lager": true,
+     "namn": "Skuggväv för pergola – 90% solskydd i HDPE med öljetter, för trädgård"
+    },
+    {
+     "id": "416f1ce5-00ee-4269-9334-309d38ba43d2",
+     "lager": true,
+     "namn": "Reservtak till pergola 3 × 3 m med skjuttak"
+    },
+    {
+     "id": "47d19bd8-4e3d-4f99-a976-c581b647f536",
+     "lager": true,
+     "namn": "Takduk till skjutbar pergola 4 × 3 m, 350 × 260 cm"
+    },
+    {
+     "id": "4d609098-8f67-41c3-a293-3c62068be69b",
+     "lager": true,
+     "namn": "Pergolakit med sneda trevägsfästen i svart pulverlackerat kolstål"
+    },
+    {
+     "id": "62cbf419-83cb-4019-87fb-4b858c677c66",
+     "lager": true,
+     "namn": "Pergolasats med 4 trevägs hörnfästen och 4 stolpfästen, 142 mm"
+    },
+    {
+     "id": "6db903d8-9ae3-466b-96a5-3d82e67a87ca",
+     "lager": true,
+     "namn": "Pergolakit med 2 fyrvägsfästen och 2 stolpfästen för 142 × 142 mm trä"
+    },
+    {
+     "id": "70a63795-80d6-4b66-bef0-3e5943f1275b",
+     "lager": true,
+     "namn": "Pergolakit i kolstål, fyra snedställda fästen och fyra stolpbaser"
+    },
+    {
+     "id": "74cf2278-edbd-4dee-aa1c-b38734b3aa88",
+     "lager": true,
+     "namn": "Pergolakit 92 × 92 mm: 4 trevägshörnfästen och 4 stolpfästen i kolstål"
+    },
+    {
+     "id": "771c73a6-193b-4bf9-b424-15180abbace6",
+     "lager": true,
+     "namn": "Pergolafäste 15 x 15 cm, 4 trevägs hörnfästen i svart kolstål"
+    },
+    {
+     "id": "91a45b46-9bc9-4c43-9fd0-63de541629de",
+     "lager": true,
+     "namn": "Takduk till pergola med skjutbart tak, grå, 350 × 260 cm"
+    },
+    {
+     "id": "9304f8b8-afdd-4b6d-af65-7844247fa55a",
+     "lager": true,
+     "namn": "Pergolatak 250 × 255 cm till indragbart tak – tio dräneringshål"
+    },
+    {
+     "id": "9880229a-706c-4f10-92c6-5450ba539475",
+     "lager": true,
+     "namn": "Pergola med skjuttak 400 × 300 cm i stål"
+    },
+    {
+     "id": "99befa9f-4367-4cff-b16f-9b1057f70259",
+     "lager": false,
+     "namn": "Pergola 3 × 3 m med sluttande tak – galvaniserad ram och polyestertak UPF 30+"
+    },
+    {
+     "id": "9a3600f8-54f4-4aa3-95c3-8297ad6cf253",
+     "lager": false,
+     "namn": "Pergolamarkis 2,85 × 2 m – veckad reservduk, mörkgrå, utan stomme"
+    },
+    {
+     "id": "aaba10ff-dfb2-46bf-b0b9-434fcb012938",
+     "lager": true,
+     "namn": "Trevägs pergolafästen för 92 × 92 mm trästolpar, 4 st, kolstål"
+    },
+    {
+     "id": "d9b561c9-f37b-4e10-af1c-c0c05bba43bf",
+     "lager": true,
+     "namn": "Pergolafästen T-formade, 2 trevägsfästen för 92 × 92 mm trä, kolstål"
+    },
+    {
+     "id": "e0c6d1a5-044d-4f16-9997-2c78bcd76127",
+     "lager": true,
+     "namn": "Pergolabeslag med snedställt fyrvägsfäste och två baser för 92 × 92 mm trä"
+    },
+    {
+     "id": "e3a5cdb8-2759-4521-92bb-6289f8e018f8",
+     "lager": true,
+     "namn": "Pergolafästen för sadeltak, 92 x 92 mm virke, svart stål"
+    },
+    {
+     "id": "e7e7d9ba-81b7-40d4-b8fd-7be28d16ed3e",
+     "lager": true,
+     "namn": "Pergolakit med 2 fyrvägs hörnfästen och 2 stolpfästen för 92 x 92 mm trä"
+    },
+    {
+     "id": "edcc6c5e-15ba-4c45-87b2-4b009ef18cd3",
+     "lager": true,
+     "namn": "Pergolakit 92 × 92 mm: 4 trevägsfästen, 2 fyrvägsfästen och 6 stolpbaser"
+    },
+    {
+     "id": "f1439c38-6d1c-4eef-a784-1264885c832f",
+     "lager": true,
+     "namn": "Pergola med välvt tak och justerbart solskydd, 3048 x 3048 mm"
+    },
+    {
+     "id": "f8e40586-85c1-4384-a977-0424c0ccf56a",
+     "lager": true,
+     "namn": "Pergolafästen, 2 fyrvägs hörnfästen för 15 x 15 cm pelare, svarta"
+    }
+   ]
+  },
+  {
+   "slug": "paviljonger",
+   "namn": "Paviljonger",
+   "foralder": "tradgard-utemobler",
+   "beskrivning": "Paviljonger med dubbeltak, gardiner och myggnät, pop up-paviljonger, grillpaviljonger och nya takdukar och sidoväggar.",
+   "namnvakt": "paviljong",
+   "produkter": [
+    {
+     "id": "01e1c916-4e52-4dad-bedb-ffeeea5ac71e",
+     "lager": true,
+     "namn": "Sidogardiner till paviljong 3 × 3 m, fyra stycken i beige"
+    },
+    {
+     "id": "0489855d-7792-4ccd-a05e-b204fd6c37af",
+     "lager": true,
+     "namn": "Pop-up paviljong 3,6 × 3,6 m, sexkantig med myggnät och sidoväggar, brun"
+    },
+    {
+     "id": "0539f303-78fb-4d6a-9a0a-dc184fefd00f",
+     "lager": true,
+     "namn": "Transparent presenning för paviljong, PVC 200 g/m², 400 × 300 cm"
+    },
+    {
+     "id": "0a63bb37-70a8-4d15-9f13-5c5e21099f21",
+     "lager": true,
+     "namn": "Takduk till paviljong 3 × 4 m med myggnät i takventilen"
+    },
+    {
+     "id": "0b8582bd-b51d-4836-8f2f-7fa3ff0a0a68",
+     "lager": true,
+     "namn": "Paviljong 3x3 m – partytält med stålstomme, dräneringshål och spännlinor"
+    },
+    {
+     "id": "0d225366-2dd3-46c9-a205-2a3e2852a7ac",
+     "lager": true,
+     "namn": "Grillpaviljong med två hyllor, två korgar och dubbeltak – 240 × 150 × 257 cm"
+    },
+    {
+     "id": "0dad2583-8b9f-4745-b77b-1d59d1a5b1c6",
+     "lager": true,
+     "namn": "Ersättningstak till paviljong 3 × 3 m i gräddvit Oxford 600D med avrinningshål"
+    },
+    {
+     "id": "145de22a-dde5-4c5d-8859-3206411a44f3",
+     "lager": true,
+     "namn": "Grillpaviljong 2,43 x 1,5 m med dubbelt tak och sidohyllor, mörkgrå"
+    },
+    {
+     "id": "17385e67-318f-4a6a-9032-b2fff9a44627",
+     "lager": true,
+     "namn": "Transparent sidovägg till paviljong i PVC, 3 × 2 m, med öljetter"
+    },
+    {
+     "id": "17bebbab-ba86-44f4-a76b-bf098ac17119",
+     "lager": true,
+     "namn": "Myggnätsväggar till paviljong 3 × 4 m, fyra delar med dragkedja"
+    },
+    {
+     "id": "1c112fd3-13db-4117-8a76-088c0c67d86d",
+     "lager": true,
+     "namn": "Reservtak till paviljong 300 × 400 cm med dubbeltak, mörkgrått"
+    },
+    {
+     "id": "1c7374f8-a8ec-46cb-9836-43865fa6c604",
+     "lager": true,
+     "namn": "Grillpaviljong med dubbelt tak och två sidohyllor, 243 × 150 × 250 cm"
+    },
+    {
+     "id": "1c8eef91-5a0c-4be6-a0b2-72bb66700373",
+     "lager": true,
+     "namn": "Popup-paviljong med myggnät, 3,66 x 3,66 m"
+    },
+    {
+     "id": "1cc1c9fc-4457-44d8-8177-48bf169aa04b",
+     "lager": true,
+     "namn": "Takduk till paviljong 3 × 4 m med dubbeltak och kardborrfästen"
+    },
+    {
+     "id": "27c7b37a-535f-4286-95f4-df9ba5542029",
+     "lager": true,
+     "namn": "Pop-up-paviljongtält med nätväggar, 6-sidigt, 3 × 3 m, grönt"
+    },
+    {
+     "id": "297eae7c-ca7d-4a7d-b8cc-a9cb40379cce",
+     "lager": false,
+     "namn": "Paviljong 3x6 m i svart – pop up med fyra avtagbara sidoväggar"
+    },
+    {
+     "id": "2bfaf6dd-40d5-41b1-a9d5-c799dfffc705",
+     "lager": true,
+     "namn": "Paviljongtak 3 × 3 m dubbeltak – kaffebrun reservduk, utan stomme"
+    },
+    {
+     "id": "342f5b7f-087c-4e30-83bb-d20f620c124c",
+     "lager": true,
+     "namn": "Sidoväggar i tre delar med dragkedja för 3 × 3 m paviljong – 300 × 200 cm"
+    },
+    {
+     "id": "34d7c84a-2726-4eee-a4eb-ab47816af5f2",
+     "lager": true,
+     "namn": "Grillpaviljong i stål med dubbelt tak, 2,43 x 1,5 m, mörkgrå"
+    },
+    {
+     "id": "38f19e1a-e2e6-41f3-81ba-e3330057f2e0",
+     "lager": true,
+     "namn": "Paviljong 3 × 3 m i mörkgrått med dubbeltak, UPF 50+ och metallram"
+    },
+    {
+     "id": "3e014d73-a2a5-4237-9283-acd45641ea1b",
+     "lager": true,
+     "namn": "Paviljongöverdrag 3,66 x 6,10 m med väggar och fönster"
+    },
+    {
+     "id": "3e372ae5-c9cb-48e3-9575-d55d42703d09",
+     "lager": true,
+     "namn": "Popup-paviljong 2 × 2 m med fyra sidoväggar"
+    },
+    {
+     "id": "3f9fda98-bb9e-4331-ae60-d8d6525c71f1",
+     "lager": true,
+     "namn": "Paviljongtak 3 × 3 m med dubbeltak – reservduk utan stomme"
+    },
+    {
+     "id": "49c34708-63bd-41e7-86e7-cc70e5644ac0",
+     "lager": true,
+     "namn": "Paviljong 294 × 294 cm med dubbeltak och myggnätsväggar, gråbeige"
+    },
+    {
+     "id": "4adca46e-544c-4974-9987-d1560b72b9ab",
+     "lager": true,
+     "namn": "Väggar till paviljong 6-pack i brunt oxfordtyg"
+    },
+    {
+     "id": "500d1230-3735-42f2-ba11-9ea735da456f",
+     "lager": true,
+     "namn": "Paviljong 3 × 3 m med fyra sidoväggar och fönster"
+    },
+    {
+     "id": "507ae3d5-f932-4404-b32e-3dea31611e7b",
+     "lager": true,
+     "namn": "Paviljongtak 3 × 3 m med dubbeltak – reservduk i creme, utan stomme"
+    },
+    {
+     "id": "5520eff3-b8a2-47f9-822b-6224ddbf2732",
+     "lager": true,
+     "namn": "Pop up-paviljong med myggnät, 6-sidig – 10×10 & 12×12 ft"
+    },
+    {
+     "id": "58ee5811-a33c-4aec-8c19-ec9012f19bf1",
+     "lager": true,
+     "namn": "Hopfällbar paviljong med sidoväggar och fönster, 2,5 × 2,5 m"
+    },
+    {
+     "id": "5e4c043a-4395-4235-8d98-8547be5e91a5",
+     "lager": true,
+     "namn": "Hopfällbar paviljong med sex nätväggar, 5,85 × 2,95 m, grå"
+    },
+    {
+     "id": "5fc7169b-34b0-4ae5-be3d-174cf32cac8b",
+     "lager": true,
+     "namn": "Vinteröverdrag för paviljong 3,66 × 4,87 m med hårt tak, 180G PE, beige"
+    },
+    {
+     "id": "60eaf40e-34b5-4fd4-a02c-908198441db5",
+     "lager": true,
+     "namn": "Paviljongtak 3 × 3 m med dubbeltak – reservduk utan stomme"
+    },
+    {
+     "id": "64dce032-1070-4a0e-8789-945a04fc2eb5",
+     "lager": true,
+     "namn": "Paviljongtält 3,81 m sexkantigt med myggnät och 6 vindskydd, brunt"
+    },
+    {
+     "id": "66714337-2468-4fe8-b69d-051d86fcfccc",
+     "lager": false,
+     "namn": "Mörkgrå paviljong med dubbeltak och gardiner – 296 × 296 × 265 cm"
+    },
+    {
+     "id": "667b5696-d14e-4804-813b-d84c67852fa5",
+     "lager": true,
+     "namn": "Grillpaviljong 245 × 152 cm med välvt tak, hyllor och krokar"
+    },
+    {
+     "id": "67a43acf-932b-4e17-a0b6-dc694ba4c7bf",
+     "lager": true,
+     "namn": "Paviljong med nätväggar, dubbeltak och fyra hörnhyllor – 2,99 × 2,99 × 2,74 m"
+    },
+    {
+     "id": "70884284-acc0-4f8d-9ef5-b818d7228bbd",
+     "lager": true,
+     "namn": "Pop-up paviljong 2,95 × 2,95 m, hopfällbar med väska"
+    },
+    {
+     "id": "719ed522-a82b-4f3a-83ce-97b011828506",
+     "lager": true,
+     "namn": "Paviljongtak 3 × 3 m i kaffebrun Oxford 600D med två nivåer – utan stomme"
+    },
+    {
+     "id": "71f5fd79-a016-4406-b7be-912374ddd865",
+     "lager": true,
+     "namn": "Popup-paviljong med myggnät, 6 sidor, 3,51 x 3,51 m, brun"
+    },
+    {
+     "id": "74a1e85c-7161-442f-9917-f56cbf963d4f",
+     "lager": true,
+     "namn": "Pop-up-paviljongtält med nätväggar, 13-sidigt, 4,57 × 4,57 m, beige"
+    },
+    {
+     "id": "768c76fb-1661-44df-8b7c-f26cac3b4aa2",
+     "lager": true,
+     "namn": "Paviljong med dubbeltak och myggnät, cremevit, 294 × 294 cm"
+    },
+    {
+     "id": "790d5e08-f9d5-46d6-92f8-1026ea3bf184",
+     "lager": true,
+     "namn": "Pop up paviljong 3,6 x 3,6 m med nätväggar, grå"
+    },
+    {
+     "id": "7b9f441e-e20b-4695-8bbc-63daa5d2633c",
+     "lager": true,
+     "namn": "Grillpaviljong med polykarbonattak och två hyllor – 240 × 150 × 250 cm"
+    },
+    {
+     "id": "80fee2db-bfa5-4b6b-ab0b-f5273bb6055b",
+     "lager": false,
+     "namn": "Sidoväggar till paviljong 3 × 3 eller 3 × 4 m – två väggar med fönster"
+    },
+    {
+     "id": "86c60239-41c8-4952-9454-15e9b51398c3",
+     "lager": true,
+     "namn": "Paviljong 294 × 294 cm med dubbeltak – myggnät och 195 cm fri höjd"
+    },
+    {
+     "id": "86f1e346-0d26-43d0-a2cb-99e9a66e7a8f",
+     "lager": true,
+     "namn": "Grillpaviljong med kryddhyllor, krokar och LED-ljus – 243 × 148 × 248 cm"
+    },
+    {
+     "id": "8f775319-458e-4a07-b3f8-cc8ad48031e9",
+     "lager": true,
+     "namn": "Pop-up paviljong 3,3 × 3,3 m med solcellslampor och myggnät, brun"
+    },
+    {
+     "id": "9109ccb8-4fd9-407f-aa3d-d22997d160b2",
+     "lager": true,
+     "namn": "Vinteröverdrag för paviljong 3,08 × 4,39 m med två fönster och dörr, 180 g PE"
+    },
+    {
+     "id": "9961b076-b035-4341-bb85-737e74929275",
+     "lager": true,
+     "namn": "Pop-up-paviljongtält med nätväggar, 13-sidigt, 3,96 × 3,96 m, grönt"
+    },
+    {
+     "id": "9a6f4c1c-9e70-41da-852f-d937902927c6",
+     "lager": true,
+     "namn": "Fällbar paviljong med nätväggar och höjdjustering – 392 × 392 × 283 cm"
+    },
+    {
+     "id": "9c78a73a-7d2b-4a91-9985-b29caabf5890",
+     "lager": false,
+     "namn": "Paviljong 390 × 290 cm med dubbelt tak, nätgardiner och sidoväggar – kaffebrun"
+    },
+    {
+     "id": "9d59dd24-5109-49d8-ab9b-b78d0fbfafeb",
+     "lager": true,
+     "namn": "Ventilerat reservtak till paviljong, 298 × 298 cm, cremevitt"
+    },
+    {
+     "id": "9ea3331d-d509-4f01-9b86-c579c264d3b0",
+     "lager": true,
+     "namn": "Ersättningstak till paviljong 3 × 4 meter, dubbeltak, kaffebrunt"
+    },
+    {
+     "id": "9f20ad6f-c572-4e06-849a-eb64896e3146",
+     "lager": true,
+     "namn": "Kupolpaviljong för sex till åtta personer, cremevit, 350 × 350 cm"
+    },
+    {
+     "id": "a0e4d980-026b-49f6-8ef7-a025e536dd22",
+     "lager": true,
+     "namn": "Paviljong 390 × 300 cm med metalltak, gardiner och nät för 8 personer"
+    },
+    {
+     "id": "a4bb236a-c840-4bbd-b7c3-5c2c46218ea2",
+     "lager": true,
+     "namn": "Paviljong med solcellsdriven LED-belysning och myggnät, grå, 336 cm"
+    },
+    {
+     "id": "abc2fb8b-56e4-45cf-aba5-20b2a8544124",
+     "lager": true,
+     "namn": "Popup paviljong 3,6×3,6 m med 4 nätväggar och UPF50+ tak"
+    },
+    {
+     "id": "b2bca978-2079-4e14-9c51-792e4c3a9a4c",
+     "lager": true,
+     "namn": "Uppfällbart paviljongtält 3,66 x 3,66 m med nätfönster och 6 vindskydd"
+    },
+    {
+     "id": "b439b9c4-791a-4b8e-bd92-cfd933d4e7d2",
+     "lager": true,
+     "namn": "Grillpaviljong 2,43 x 1,5 m med dubbeltak och sidohyllor, mörkgrå"
+    },
+    {
+     "id": "b5f1b724-5609-449d-8a39-2113068ab818",
+     "lager": true,
+     "namn": "Paviljong med dubbeltak och gardiner – 400 × 300 × 280 cm"
+    },
+    {
+     "id": "b6ebc5ba-1fb0-462a-9b85-3c4056a8e81d",
+     "lager": true,
+     "namn": "Paviljongtak 3 × 3 m dubbeltak – mörkgrön reservduk, utan stomme"
+    },
+    {
+     "id": "bc7cde27-3a2f-4cd9-93aa-6211b98d9cfa",
+     "lager": true,
+     "namn": "Hopfällbar paviljong med sidoväggar och fönster, 3 × 3 m"
+    },
+    {
+     "id": "bd9d3c43-03c4-40bf-9158-5cbceee14c79",
+     "lager": true,
+     "namn": "Hopfällbar paviljong med sidoväggar, ljusgrå, 248 × 248 cm"
+    },
+    {
+     "id": "be3411ab-b1b9-4282-b1c1-2831908f5065",
+     "lager": true,
+     "namn": "Pop up-paviljongtält med myggnät och 6 vindskydd, 3,05 × 3,05 m, grönt"
+    },
+    {
+     "id": "c5d47cb4-a84c-4ebb-82fc-c019a1cf6883",
+     "lager": true,
+     "namn": "Takduk till paviljong 3 × 3 m med dräneringshål"
+    },
+    {
+     "id": "c748b270-084c-48bc-8846-a90856694beb",
+     "lager": true,
+     "namn": "Paviljong 3 × 3 m med plåttak, gardiner och myggnät, valnöt"
+    },
+    {
+     "id": "cbb7ba90-4570-4213-96b9-0c1af174196e",
+     "lager": true,
+     "namn": "Hopfällbar paviljong med fyra sidoväggar och fönster, grå, 2 × 2 m"
+    },
+    {
+     "id": "d01a6d2b-d9d9-4e06-8236-7c94df9e1f20",
+     "lager": true,
+     "namn": "Paviljongtak 3 × 3 m i Oxfordväv 370 g/m² – reservduk utan stomme"
+    },
+    {
+     "id": "d3f44625-1dd9-4527-8187-a1c0d4cc688d",
+     "lager": true,
+     "namn": "Sidoväggar till paviljong, 4-pack, ljusgrå med dragkedja"
+    },
+    {
+     "id": "d78f7211-8c88-4f68-8be4-e00c96a3c441",
+     "lager": true,
+     "namn": "Paviljong 3 × 3,6 m – dubbeltak och myggnät, träeffekt"
+    },
+    {
+     "id": "d8ada591-7af3-487c-8ba8-ad02e4ccbe61",
+     "lager": true,
+     "namn": "Paviljong med dubbeltak och myggnät med dragkedja – 295 × 295 × 275 cm"
+    },
+    {
+     "id": "dabd19d7-903f-449d-aa97-3a7372b281d7",
+     "lager": true,
+     "namn": "Paviljong 3 × 3,6 m med dubbeltak och myggnät – plats för åtta personer"
+    },
+    {
+     "id": "dbfa3a26-3e9f-4795-9f8e-ed3bbe28778f",
+     "lager": true,
+     "namn": "Hardtop-paviljong 300 cm med polykarbonattak – gardiner och myggnät"
+    },
+    {
+     "id": "dc7d2513-788c-4952-9412-72c57ee853d6",
+     "lager": true,
+     "namn": "Paviljongtak 3 × 4 m med dubbeltak – reservduk utan stomme"
+    },
+    {
+     "id": "e21f113b-95ae-4e1c-9fe7-0b5fe54a1d2c",
+     "lager": true,
+     "namn": "Reservtak till paviljong 3 × 3 m med dubbeltak och dräneringshål"
+    },
+    {
+     "id": "e396d263-3b6e-4e78-8870-a7f098a16228",
+     "lager": true,
+     "namn": "Vinteröverdrag för paviljong 3,68 x 4,9 m, beige"
+    },
+    {
+     "id": "e85fa416-1f69-4c02-b635-93c7840e2663",
+     "lager": true,
+     "namn": "Paviljong med dubbeltak och nätväggar, 2,97 × 2,97 m, kaffebrun"
+    },
+    {
+     "id": "e890574d-885b-450e-abc2-1b6b8a2136e9",
+     "lager": true,
+     "namn": "Popup-paviljong 3 × 3 m, vit, med fyra sandsäckar och bärväska"
+    },
+    {
+     "id": "e969501f-2e47-4493-b2ba-7ee625fe9a0b",
+     "lager": true,
+     "namn": "Reservtak till paviljong 3 × 3 m – ventilerad topp och 8 dräneringshål"
+    },
+    {
+     "id": "ed02dd38-9226-45ef-bf53-001167c2fe89",
+     "lager": true,
+     "namn": "Popup-paviljong i brunt med nätväggar och soltak, 4,57 × 4,57 × 2,2 m"
+    },
+    {
+     "id": "ed39d891-521c-4a5a-b929-5cfb1620e579",
+     "lager": true,
+     "namn": "Pop-up-paviljong med nätväggar, 3,6 x 3,6 m, 6 sidor, grön"
+    },
+    {
+     "id": "f0cd0166-4058-4f10-ab4f-5da7a8c7226d",
+     "lager": true,
+     "namn": "Takduk till paviljong 3 × 3 m med dubbeltak, benvit"
+    },
+    {
+     "id": "f1014537-7b7b-4563-b72a-a15708f1ec1d",
+     "lager": true,
+     "namn": "Pop-up-paviljong och partytält 2,95 × 2,95 m, vit, med tre sidoväggar"
+    },
+    {
+     "id": "f1e10198-c519-47c0-850c-4c05a0b1c31a",
+     "lager": true,
+     "namn": "Sidoväggar till paviljong, 2-pack, med fönster och dörr, 295 × 195 cm"
+    },
+    {
+     "id": "f82e0042-fcec-4c3b-9869-d483410d4682",
+     "lager": false,
+     "namn": "Grillpaviljong med välvt tak och krokar – 215 × 150 × 220 cm"
+    }
+   ]
+  },
+  {
+   "slug": "partytalt",
+   "namn": "Partytält",
+   "foralder": "tradgard-utemobler",
+   "beskrivning": "Partytält och pop up-tält med väggar till fest och marknad, och uppblåsbara festtält med fläkt.",
+   "namnvakt": "partytält|nattklubbstält|pop-?\\s?up|popup|paviljong|baldakin",
+   "produkter": [
+    {
+     "id": "0b8582bd-b51d-4836-8f2f-7fa3ff0a0a68",
+     "lager": true,
+     "namn": "Paviljong 3x3 m – partytält med stålstomme, dräneringshål och spännlinor"
+    },
+    {
+     "id": "297eae7c-ca7d-4a7d-b8cc-a9cb40379cce",
+     "lager": false,
+     "namn": "Paviljong 3x6 m i svart – pop up med fyra avtagbara sidoväggar"
+    },
+    {
+     "id": "30d47331-3ff1-4fac-8816-e500de2c41f4",
+     "lager": true,
+     "namn": "Pop up-tält med sidoväggar och fönster, 5,9 x 2,96 m, vitt"
+    },
+    {
+     "id": "3ab078ad-fdb3-4967-8670-70f11a3d0c16",
+     "lager": true,
+     "namn": "Pop up baldakin med sidoväggar, 304,8 x 304,8 cm"
+    },
+    {
+     "id": "3e372ae5-c9cb-48e3-9575-d55d42703d09",
+     "lager": true,
+     "namn": "Popup-paviljong 2 × 2 m med fyra sidoväggar"
+    },
+    {
+     "id": "3eb52634-9f5a-441c-abb5-9de9a6696c3f",
+     "lager": true,
+     "namn": "Pop-up-tält 3 × 3 m – fyra väggar och justerbar höjd, mörkgrått"
+    },
+    {
+     "id": "3ec36c5c-c667-4d17-9411-0f68afb46ce0",
+     "lager": true,
+     "namn": "Partytält 3 × 3 m – stålstomme och PE-tak, 252 cm nockhöjd"
+    },
+    {
+     "id": "4499c541-a2fc-4a13-b8ba-fa2966ccae03",
+     "lager": true,
+     "namn": "Vit sidovägg med tre fönster till partytält, 597 × 200 cm"
+    },
+    {
+     "id": "6d3cfb59-9c97-4301-a307-2313eb1e3398",
+     "lager": true,
+     "namn": "Uppblåsbart nattklubbstält 8 x 6 x 4 m med blåsmaskin på 1100 W"
+    },
+    {
+     "id": "70884284-acc0-4f8d-9ef5-b818d7228bbd",
+     "lager": true,
+     "namn": "Pop-up paviljong 2,95 × 2,95 m, hopfällbar med väska"
+    },
+    {
+     "id": "7a8efe74-5a29-47a3-8667-af18b6030153",
+     "lager": true,
+     "namn": "Hopfällbart partytält 3 × 6 meter med sidoväggar, mörkblått"
+    },
+    {
+     "id": "7bb0c650-5e52-4c41-8200-200292bae23d",
+     "lager": true,
+     "namn": "Uppblåsbart nattklubbstält 9 x 6 x 4 m med blåsmaskin 1100 W, svart"
+    },
+    {
+     "id": "7db29345-92dc-440b-bb8c-2929a4bf3cda",
+     "lager": true,
+     "namn": "Pop-up-tält 3,5 × 3,5 m – dubbeltak med UPF50+, mörkgrått"
+    },
+    {
+     "id": "9b13a069-752c-4692-a1e3-ad8ae608da94",
+     "lager": true,
+     "namn": "Partytält 6 × 3 m – sex väggar och fyra fönster, vitt"
+    },
+    {
+     "id": "b10f058b-4a30-4cec-9277-03d6722b79a6",
+     "lager": true,
+     "namn": "Popup-tält 3 × 3 m med sidoväggar och bärväska på hjul, svart, blå eller vit"
+    },
+    {
+     "id": "b16c1ce7-00c0-42a2-bc65-fd65f87cfc34",
+     "lager": true,
+     "namn": "Uppblåsbart nattklubbstält 5,4 x 5 meter med fläkt 680 W, svart"
+    },
+    {
+     "id": "bb5297b7-abbf-4f35-8a8d-e4a037fe4b50",
+     "lager": true,
+     "namn": "Pop-up-tält 6 × 3 m – sex väggar och justerbar höjd"
+    },
+    {
+     "id": "d5713f41-7c34-46d7-ba61-33664af87ebb",
+     "lager": true,
+     "namn": "Popup-tält 304,8 x 304,8 cm med väggar och väska, vit"
+    },
+    {
+     "id": "e890574d-885b-450e-abc2-1b6b8a2136e9",
+     "lager": true,
+     "namn": "Popup-paviljong 3 × 3 m, vit, med fyra sandsäckar och bärväska"
+    },
+    {
+     "id": "f1014537-7b7b-4563-b72a-a15708f1ec1d",
+     "lager": true,
+     "namn": "Pop-up-paviljong och partytält 2,95 × 2,95 m, vit, med tre sidoväggar"
+    },
+    {
+     "id": "fa5c395c-2071-47a2-85bb-08873ba24bb0",
+     "lager": true,
+     "namn": "Popup-tält 304,8 x 609,6 cm med väggar, vitt"
+    },
+    {
+     "id": "fd8564ea-0756-4381-a078-134e5aba5714",
+     "lager": true,
+     "namn": "Uppblåsbart partytält i svart, 5 x 4 x 3,8 m, med 680 W fläkt"
+    }
+   ]
+  },
+  {
+   "slug": "markiser",
+   "namn": "Markiser",
+   "foralder": "tradgard-utemobler",
+   "beskrivning": "Markiser med vev till altan och balkong, fristående markiser, sidomarkiser och markiser till husbil och bil.",
+   "namnvakt": "markis",
+   "produkter": [
+    {
+     "id": "173fb2c4-b0eb-4dc2-8b6a-8b622c71c799",
+     "lager": true,
+     "namn": "Manuell markis med vev, 2,4 × 1,8 m, för uteplats och balkong"
+    },
+    {
+     "id": "2deb2270-582b-498c-aa1e-5b9e2ec924f1",
+     "lager": true,
+     "namn": "Gelenkarmsmarkis med vev för vägg, grå, 250 cm bred, utfall 350 cm"
+    },
+    {
+     "id": "2fa69362-cf41-4762-a344-6ad6176ed8bd",
+     "lager": true,
+     "namn": "Manuell markis 300 x 250 cm i mörkgrått med vev"
+    },
+    {
+     "id": "3ae79fc9-fedd-41ec-8cb9-41bedccfcbf7",
+     "lager": false,
+     "namn": "Markis med vev 200 × 150 cm – fristående infällbar, grön"
+    },
+    {
+     "id": "4647ef45-ba4d-4ba9-a828-da9225454fc2",
+     "lager": true,
+     "namn": "Manuell infällbar markis med vev för uteplats och balkong"
+    },
+    {
+     "id": "4dca0dcf-d57c-4fe0-82bb-5bc7d475e48c",
+     "lager": true,
+     "namn": "Infällbar bilmarkis för biltak med polyestertak, två storlekar"
+    },
+    {
+     "id": "516734c2-f559-426e-b01c-651a9ba8f40c",
+     "lager": false,
+     "namn": "Markis med handvev och randig duk i svart och vitt – 395 × 245 cm"
+    },
+    {
+     "id": "52a71e8b-f2ad-4621-b4a9-c10289505722",
+     "lager": false,
+     "namn": "Bilmarkis med 270 graders täckning, 280 g polyestertyg och aluminiumram"
+    },
+    {
+     "id": "55197cbb-0a78-4a7a-b009-fc7ecbbba2c9",
+     "lager": false,
+     "namn": "Fristående markis med teleskopstänger och handvev – 300 × 150 × 170–280 cm"
+    },
+    {
+     "id": "56759c4c-55cf-4100-b2c1-ae0e1de74a77",
+     "lager": false,
+     "namn": "Markis med handvev och justerbar lutning i mörkgrått – 350 × 300 cm"
+    },
+    {
+     "id": "60acb16b-99fa-418c-bb35-dff80162f775",
+     "lager": true,
+     "namn": "Manuell markis utan borrning med vev, mörkgrå polyester, 150 till 400 cm"
+    },
+    {
+     "id": "6526bb60-52c2-4999-bc60-8a385f210ee1",
+     "lager": true,
+     "namn": "Elektrisk markis för husbil, 12 V, sju bredder"
+    },
+    {
+     "id": "68e8bcd9-abd4-4c4a-81b5-e830becd1d5a",
+     "lager": true,
+     "namn": "Manuell infällbar markis med vev, mörkgrå, 350 × 300 eller 400 × 300 cm"
+    },
+    {
+     "id": "70ef279b-cd0a-4db0-ac3b-c13cb5b75ca6",
+     "lager": true,
+     "namn": "Fristående markis, höjdjusterbar 220–310 cm, mörkgrå"
+    },
+    {
+     "id": "9652d8a5-5974-404a-bf20-8982beff7999",
+     "lager": true,
+     "namn": "Sidomarkis infällbar grå, 300 cm lång och 180 cm hög"
+    },
+    {
+     "id": "a9e8d613-9ccf-4020-bcc0-657d764244b9",
+     "lager": false,
+     "namn": "Utdragbar sidomarkis i svart, 180 x 600 cm, polyester och aluminium"
+    },
+    {
+     "id": "adf55c50-def7-44d1-914e-d588c05c2d11",
+     "lager": true,
+     "namn": "Manuell infällbar markis 250 x 200 cm, mörkgrå polyester"
+    },
+    {
+     "id": "aef13918-f72b-467c-8b7d-84bbf6b61eec",
+     "lager": true,
+     "namn": "Utdragbar sidomarkis för altan och balkong, 300 cm"
+    },
+    {
+     "id": "be469c2f-3838-43ab-b17d-d070e2809c55",
+     "lager": true,
+     "namn": "Markis med handvev och blåvit randig duk – 396 × 300 cm"
+    },
+    {
+     "id": "bee36f80-c3da-40a2-a57a-f3505073e853",
+     "lager": true,
+     "namn": "Vertikalmarkis för balkong, vindskydd, grå"
+    },
+    {
+     "id": "c0e44ca4-fa6e-4813-a116-c589b08cd5ba",
+     "lager": true,
+     "namn": "Husbilsmarkis manuell med aluminiumram, tre storlekar"
+    },
+    {
+     "id": "c54f3599-33cc-4415-8b45-517b010a487b",
+     "lager": true,
+     "namn": "Sidomarkis för bil 3 x 2,1 m med förlängda sidor och väska"
+    },
+    {
+     "id": "ce3911cc-b9f2-4752-a859-f73c531b4828",
+     "lager": true,
+     "namn": "Bilmarkis 270 grader med LED-belysning, 12 V eller USB"
+    },
+    {
+     "id": "dddb05c6-6fbf-4062-9c54-a7ad42a3e9f5",
+     "lager": true,
+     "namn": "Husbilsmarkis 6 x 2,2 m med aluminiumram, manuell"
+    },
+    {
+     "id": "fb33d165-ff78-40a9-8a30-c90a4df0c14f",
+     "lager": true,
+     "namn": "Fordonsmarkis med 270 graders täckning, 2,4 m hög, med bärväska"
+    }
+   ]
+  },
+  {
+   "slug": "insynsskydd",
+   "namn": "Insynsskydd",
+   "foralder": "tradgard-utemobler",
+   "beskrivning": "Insynsskydd till balkong, altan och staket: konstgjord häck på rulle, skärmar i stål och trä, sidomarkiser och lameller.",
+   "namnvakt": "insynsskydd|häck|murgrön|utomhusskärm|sidomarkis|vertikalmarkis",
+   "produkter": [
+    {
+     "id": "01caa714-50df-48f4-89c0-93b249b18805",
+     "lager": true,
+     "namn": "Fristående insynsskydd med bladmönster, svart stål, 119 × 184 cm"
+    },
+    {
+     "id": "02da4e45-f6c7-4319-a0ca-4922fce904e7",
+     "lager": true,
+     "namn": "Fristående utomhusskärm i svart metall, 3 paneler, bredd 113 cm, höjd 183 cm"
+    },
+    {
+     "id": "0dbde6c8-23bc-460e-b06c-17e326b0ce66",
+     "lager": true,
+     "namn": "Insynsskydd i vit metall, 120 × 193 cm, tre paneler med mönster och fötter"
+    },
+    {
+     "id": "1484dbb7-3452-4713-bbb1-e4103fb1987b",
+     "lager": true,
+     "namn": "Insynsskydd för utomhus med fyra blomlådor, svart stål, 243 × 150 cm"
+    },
+    {
+     "id": "150cc05d-730d-4131-8663-b0293e6c579e",
+     "lager": true,
+     "namn": "Insynsskydd för flätstängsel, 4 fot grön eller 6 fot svart"
+    },
+    {
+     "id": "19a0f4a1-88e3-48f4-989a-88dc66540952",
+     "lager": true,
+     "namn": "Konstgjort murgrönsstängsel på rulle, 1,5 × 4 m, med blad av tyg och nätbaksida"
+    },
+    {
+     "id": "1f53c75c-5dd2-427a-a389-f4b3340021bf",
+     "lager": true,
+     "namn": "Konstgjord häck 300 × 150 cm – mörkgrönt insynsskydd med lappade blad"
+    },
+    {
+     "id": "244f8cb5-1d49-415f-a4c4-3fdb2a441ac2",
+     "lager": true,
+     "namn": "Konstgjord häck på rulle 300 × 100 cm med ljus- och mörkgröna blad"
+    },
+    {
+     "id": "33796fc9-4fd1-459e-83ac-7d0df918d21d",
+     "lager": true,
+     "namn": "Expanderbart insynsskydd med konstgjorda blad och blommor, 64,9 x 310 cm"
+    },
+    {
+     "id": "4a38393c-9a5d-45c3-9ffd-d2534a02f19d",
+     "lager": true,
+     "namn": "Expanderbar häck av konstgjord murgröna, 63,5 × 320 cm, insynsskydd"
+    },
+    {
+     "id": "5504a1c0-fdad-43c9-96a1-1cb70e5986cc",
+     "lager": true,
+     "namn": "Hopfällbart insynsskydd med fyra blomlådor av trä – 133 × 62 × 165 cm"
+    },
+    {
+     "id": "5c9ea3e7-5752-441d-b49c-b36bf7c88117",
+     "lager": true,
+     "namn": "Insynsskydd av konstgjord murgröna på rulle, 142 x 237 cm"
+    },
+    {
+     "id": "6120ff59-c781-49b6-bf90-5e2f28fd8487",
+     "lager": true,
+     "namn": "Fristående insynsskydd i svart galvaniserat stål, 96 x 152,4 cm, med markspett"
+    },
+    {
+     "id": "672002fc-c9d8-48f7-a3f4-75b38f71e58d",
+     "lager": true,
+     "namn": "Konstgjord murgröna på rulle 236 x 182 cm, insynsskydd"
+    },
+    {
+     "id": "6bca5470-5962-49de-93ff-f0c829984a39",
+     "lager": true,
+     "namn": "Fristående insynsskydd i trä med markspett, 91 × 186 cm"
+    },
+    {
+     "id": "727e95ba-fee0-45c5-9467-da0a1463d410",
+     "lager": true,
+     "namn": "Insynsskydd för staket på rulle – fyra rullar i grått, 19 cm höga"
+    },
+    {
+     "id": "756a7cd2-0cbd-46f5-9d6c-2848503b43a2",
+     "lager": true,
+     "namn": "Konstgjord häck på rulle 300 × 150 cm – UV-beständigt insynsskydd"
+    },
+    {
+     "id": "77187429-f217-4e82-bbbc-aff2a56f1dee",
+     "lager": true,
+     "namn": "Konstgjort murgrönsstängsel i rulle, 142 x 237 cm, för insynsskydd"
+    },
+    {
+     "id": "7ef0b8f2-45af-4eb0-bee7-8696d3114403",
+     "lager": true,
+     "namn": "Insynsskydd för staket – PVC-remsa 50 m × 19 cm, mörkgrå med 30 klämmor"
+    },
+    {
+     "id": "8bd85161-1388-4e56-99d1-8f6c80c929ec",
+     "lager": true,
+     "namn": "Konstgjort murgrönsstaket på rulle med nätbaksida, 1,5 × 3 m"
+    },
+    {
+     "id": "9652d8a5-5974-404a-bf20-8982beff7999",
+     "lager": true,
+     "namn": "Sidomarkis infällbar grå, 300 cm lång och 180 cm hög"
+    },
+    {
+     "id": "9916f33e-27aa-4be8-ad35-0ebad31f5a0c",
+     "lager": true,
+     "namn": "Odlingslåda med insynsskydd i bladmönster, 90 × 180 cm, svart"
+    },
+    {
+     "id": "a11f2626-5a51-434f-892e-b104ed836c3c",
+     "lager": true,
+     "namn": "Insynsskydd i svart metall, 120 × 183 cm, fem paneler med mönster och fötter"
+    },
+    {
+     "id": "a131ef7f-9437-4e18-bdc6-bc32dbe5c86b",
+     "lager": true,
+     "namn": "Blomlåda med insynsskydd och bladmönster, svart metall"
+    },
+    {
+     "id": "a9e8d613-9ccf-4020-bcc0-657d764244b9",
+     "lager": false,
+     "namn": "Utdragbar sidomarkis i svart, 180 x 600 cm, polyester och aluminium"
+    },
+    {
+     "id": "aef13918-f72b-467c-8b7d-84bbf6b61eec",
+     "lager": true,
+     "namn": "Utdragbar sidomarkis för altan och balkong, 300 cm"
+    },
+    {
+     "id": "bee36f80-c3da-40a2-a57a-f3505073e853",
+     "lager": true,
+     "namn": "Vertikalmarkis för balkong, vindskydd, grå"
+    },
+    {
+     "id": "c8376256-4757-4327-a363-366f464b3745",
+     "lager": true,
+     "namn": "Konstgjord häck på rulle 300 × 100 cm med lönnliknande blad"
+    },
+    {
+     "id": "e327c4d1-76c3-4294-9425-ba7f96e5d9a4",
+     "lager": true,
+     "namn": "Insynsskydd för nätstaket, lameller i grönt eller svart"
+    },
+    {
+     "id": "e43fc20d-c7d4-44de-bd1f-f1b27eec40a8",
+     "lager": true,
+     "namn": "Spaljé i trä 2-pack – utdragbart insynsskydd och växtstöd, 180 cm"
+    },
+    {
+     "id": "ef975b16-3fc6-43ea-9b55-5bc74d11985d",
+     "lager": true,
+     "namn": "Konstgjord häck buxbom 12 paneler 50,8 x 50,8 cm"
+    },
+    {
+     "id": "fa43e578-ca0d-483f-82f9-2bce44ec8687",
+     "lager": true,
+     "namn": "Insynsskydd med odlingslåda och lövmönster, 61 × 113 cm, svart"
+    },
+    {
+     "id": "fbb87ca3-9b65-418a-a90e-47a09722eda8",
+     "lager": true,
+     "namn": "Konstgjord häck i mörkgrönt med djupt flikiga blad som insynsskydd"
+    },
+    {
+     "id": "fcbeb156-74a9-4b7e-93a3-f05967acc3a5",
+     "lager": true,
+     "namn": "Konstgjort murgrönsstaket som insynsskydd, 2440 × 1830 mm, i rulle"
+    }
+   ]
+  },
+  {
+   "slug": "hammockar",
+   "namn": "Hammockar",
+   "foralder": "tradgard-utemobler",
+   "beskrivning": "Hammockar för två och tre med tak och dynor, gungbänkar, verandagungor i trä och överdrag.",
+   "namnvakt": "hammock|hollywoodgunga|gungsoffa|trädgårdsgunga|verandagunga|gungbänk",
+   "produkter": [
+    {
+     "id": "02bd743d-fe8e-4953-94ac-9497b5bcdd9a",
+     "lager": true,
+     "namn": "Hammock för tre med tak och sidobrickor, mörkgrå, 208 × 121 × 172 cm"
+    },
+    {
+     "id": "05d5206a-ba52-43a1-8b10-ce5f358f08f5",
+     "lager": true,
+     "namn": "Gungbänk för två med stativ i metall, svart med bronston, 167 cm"
+    },
+    {
+     "id": "12354d63-14a2-44ec-bd09-a32a78534f03",
+     "lager": true,
+     "namn": "Hammock för tre som fälls till liggbädd, grå, 210 × 125 × 170 cm"
+    },
+    {
+     "id": "179aa068-3495-46b4-8e90-7a4797e91074",
+     "lager": true,
+     "namn": "Gungbänk för en person som blir liggplats, med lutbart tak – 108 × 145 × 169 cm"
+    },
+    {
+     "id": "289191a5-34a6-4329-a953-2f4f80662d53",
+     "lager": true,
+     "namn": "Träverandagunga för 2 till 3 personer med mugghållare, 170 × 71 × 60 cm"
+    },
+    {
+     "id": "29bb70e3-6c8d-4a50-97eb-837084586ef3",
+     "lager": true,
+     "namn": "Skyddsöverdrag för trädgårdsgunga 215 × 155 × 150 cm – grått med dragkedja"
+    },
+    {
+     "id": "2b9669be-dc7f-4715-af70-2fe8de15b45d",
+     "lager": true,
+     "namn": "Gungbänk i granträ för två med sidohyllor och mugghållare – 183 × 120 × 160 cm"
+    },
+    {
+     "id": "2de2c549-ae36-46ba-82e7-77e832703a1e",
+     "lager": true,
+     "namn": "Hammock med tak, 3-sits – justerbart ryggstöd och 240 kg bärkraft"
+    },
+    {
+     "id": "3612fc5a-5cc5-41ef-b5ed-671bf27c616b",
+     "lager": true,
+     "namn": "Hammock i furu 236 cm med soltak – fälls ner till bädd, bär 300 kg"
+    },
+    {
+     "id": "39a5c0bf-ac33-4a1d-ad94-a0dabf7dccce",
+     "lager": true,
+     "namn": "Hollywoodgunga 3-sits – randig dyna och vinkelbart tak"
+    },
+    {
+     "id": "40a2169e-a28c-46b5-9c21-65884e4bbe08",
+     "lager": true,
+     "namn": "Hammock för två med mittbord och tak, grå med mörkgrå dynor"
+    },
+    {
+     "id": "40cba17c-27fd-40ce-9205-9f4912ceebf4",
+     "lager": true,
+     "namn": "Gungsoffa för tre som blir säng, med myggnät och tak, grå"
+    },
+    {
+     "id": "41432776-1d24-4e9c-9732-b9a7bd1d9a5f",
+     "lager": true,
+     "namn": "Hammock för tre med randig dyna och ställbart tak, grå"
+    },
+    {
+     "id": "4495dfbf-b998-4a9e-b269-9ce05a740e88",
+     "lager": true,
+     "namn": "Verandagunga i vitt trä med kedjor, 152 cm"
+    },
+    {
+     "id": "48b39365-8b9c-44f9-b8bb-5351ee79e677",
+     "lager": true,
+     "namn": "Hammock för två med soltak och sidohyllor, brun och grå"
+    },
+    {
+     "id": "4a29b998-c763-41f0-82a4-2e4ae27ebc31",
+     "lager": true,
+     "namn": "Hammock för två med justerbart tak och tjocka dynor, beige"
+    },
+    {
+     "id": "5a8285cd-608a-4560-8131-0171b1871b2b",
+     "lager": true,
+     "namn": "Trädgårdshammock för tre med grönvit dyna och ställbart tak"
+    },
+    {
+     "id": "5ed6bf24-e202-4ca0-b3be-dedc430087e6",
+     "lager": true,
+     "namn": "Hammock för tre med sandbeige dynor, tak och träliknande armstöd"
+    },
+    {
+     "id": "624832c0-6f67-44fc-9860-883bac4a1dc3",
+     "lager": true,
+     "namn": "Överdrag till tresitsig hollywoodgunga i svart oxfordtyg – 185 × 76 × 81 cm"
+    },
+    {
+     "id": "69513a61-9e15-429f-9a28-2d31d2a86a2b",
+     "lager": true,
+     "namn": "Gungbänk 3-sits för trädgård och balkong – svart, nätklädsel"
+    },
+    {
+     "id": "6db99b9b-cfda-4f4c-b65f-8d48462113f8",
+     "lager": true,
+     "namn": "Hollywoodgunga för tre i svart och silver med soltak – 171 × 108 × 154 cm"
+    },
+    {
+     "id": "72bdbb46-1400-4360-9035-e5f7650877a6",
+     "lager": true,
+     "namn": "Hammock för tre med två sidobord och tak, grå, 271 cm bred"
+    },
+    {
+     "id": "786edb92-59be-4e8c-a1c6-0d4a7f597297",
+     "lager": true,
+     "namn": "Skyddsöverdrag för hammock 205 cm i Oxford-tyg med dragkedjor och resår"
+    },
+    {
+     "id": "86808b63-89f4-41a3-ae78-6c267f053911",
+     "lager": true,
+     "namn": "Hollywoodgunga i lärkträ med bäddfunktion och tak – 225,5 × 130 × 180 cm"
+    },
+    {
+     "id": "916443c5-604f-4ae2-a014-5db39a329e64",
+     "lager": true,
+     "namn": "Hammock för två med justerbart soltak och tjocka dynor, mörkgrå"
+    },
+    {
+     "id": "91f5c078-39ac-4be8-8a04-327e48d28dea",
+     "lager": true,
+     "namn": "Hammocköverdrag i oxfordtyg – blixtlås, snörlås och två storlekar"
+    },
+    {
+     "id": "96a93a6b-9285-4a22-b0fc-d1b486f9fcdc",
+     "lager": true,
+     "namn": "Verandagunga i trä, 1,5 m, vit, med kedjor och mugghållare"
+    },
+    {
+     "id": "99b82c79-ee28-4530-8d97-a897e5705e3a",
+     "lager": true,
+     "namn": "Verandagunga i trä, 1,4 m, 360 kg, med kedjor, förkolnad brun"
+    },
+    {
+     "id": "a08bd9da-350b-44df-bbcc-72f4858ae773",
+     "lager": true,
+     "namn": "Hammock för tre med soltak och sidofickor, brun och svart"
+    },
+    {
+     "id": "a2f9cb7c-aab0-4f22-a33e-b86359fe173b",
+     "lager": true,
+     "namn": "Hammock för tre med tak, blir även dagbädd, mörkgrå, 195 × 117 × 175 cm"
+    },
+    {
+     "id": "aa8a4349-10ff-4e34-9424-a0c2c1620fb1",
+     "lager": true,
+     "namn": "Hammock för tre med sidobord och ställbart tak, grå och svart"
+    },
+    {
+     "id": "aba5f540-ad41-4457-9eff-d2d7273a109b",
+     "lager": true,
+     "namn": "Hammock för tre med vinklingsbart tak, svart, 172 cm"
+    },
+    {
+     "id": "b1a61612-0784-4771-85db-f57ca0475f0b",
+     "lager": true,
+     "namn": "Hollywoodgunga med bäddfunktion och myggnät – 3-sits, 240 × 140 × 197 cm"
+    },
+    {
+     "id": "b77e5f14-6e76-475b-9941-1e3d19121086",
+     "lager": false,
+     "namn": "Hollywoodgunga för tre med justerbart soltak och stålram – 198 × 118 × 168 cm"
+    },
+    {
+     "id": "bce2b024-5569-44ce-937c-d85161c034cc",
+     "lager": true,
+     "namn": "Hollywoodgunga med liggfunktion och justerbart tak – tre sitsar, bär 340 kg"
+    },
+    {
+     "id": "c08e8cf3-135b-4769-9366-b5378d5135f3",
+     "lager": true,
+     "namn": "Hollywoodgunga för två i mörkgrått och svart med justerbart tak och kuddar"
+    },
+    {
+     "id": "ce7dfbe8-04b1-42a4-9f71-ede93fd97216",
+     "lager": true,
+     "namn": "Verandagunga i massivt trä, vit, 137 cm"
+    },
+    {
+     "id": "d5323be0-32f1-42ad-b529-b4d058863a7c",
+     "lager": true,
+     "namn": "Hammock för tre med dubbeltak, myggnät och bäddfunktion"
+    },
+    {
+     "id": "dc414317-6aad-4d53-a725-774a2cf92748",
+     "lager": true,
+     "namn": "Gungbänk 2-sits för trädgård – textilenväv, bär 200 kg, 120 cm"
+    },
+    {
+     "id": "e84f6eb5-7d9c-423b-8f73-0c00a6ba44a8",
+     "lager": true,
+     "namn": "Trädgårdsgunga i trä 1,5 m med mugghållare, brun"
+    },
+    {
+     "id": "ea1c4fea-1f8c-4d8d-9856-f20e90679df9",
+     "lager": true,
+     "namn": "Verandagunga i trä, 1,2 m, vit, med hängande kedjor"
+    },
+    {
+     "id": "ea766927-9985-4af1-b9b9-af2d55de7bd9",
+     "lager": false,
+     "namn": "Skyddsöverdrag för hollywoodgunga i svart oxfordtyg – 220 × 125 × 172 cm"
+    },
+    {
+     "id": "ec4b455e-d4e7-4f13-ac4b-6d13ca09d145",
+     "lager": true,
+     "namn": "Gungbänk för två med mittbord i glas, brun stomme och grå väv"
+    },
+    {
+     "id": "f58191ce-f95f-4a11-b739-cfcd174c8b56",
+     "lager": true,
+     "namn": "Trädgårdsgunga för tre med ställbart tak och sidofickor, mörkgrå"
+    },
+    {
+     "id": "fa406db3-1ee0-4ca0-9a7b-5c99e8cae369",
+     "lager": true,
+     "namn": "Hammock för två med vinklingsbart tak och nätsits, svart, 172 cm"
+    }
+   ]
+  },
+  {
+   "slug": "hangmattor-hangstolar",
+   "namn": "Hängmattor & hängstolar",
+   "foralder": "tradgard-utemobler",
+   "beskrivning": "Hängmattor, hängmattestativ i stål, hängstolar med stativ och lösa ställ till hängstolen.",
+   "namnvakt": "hängmatt|hängstol|hängfåtölj",
+   "produkter": [
+    {
+     "id": "0f77925e-1a41-4c18-ab09-15060ef7cd75",
+     "lager": true,
+     "namn": "Hängstol för två i PE-rattan med stativ och dynor – 170 × 100 × 185 cm"
+    },
+    {
+     "id": "10c2f5e7-eb3c-4bdc-89e4-b1764aaf61bb",
+     "lager": true,
+     "namn": "Hopfällbart hängmattestativ i två längder, svart stål"
+    },
+    {
+     "id": "1837f27b-1103-41a2-a48c-519d401b4eff",
+     "lager": true,
+     "namn": "Hängfåtölj för två i konstrotting med solskydd, hopfällbar – 170 × 100 × 185 cm"
+    },
+    {
+     "id": "1f97b9b4-f884-4af4-bc8c-eca00135e155",
+     "lager": true,
+     "namn": "Hängstol med randig dyna och armstöd – 100 × 106 cm, bär 100 kg"
+    },
+    {
+     "id": "2af8b8e6-05f8-481d-ba23-458511e26190",
+     "lager": true,
+     "namn": "Hängstol i bollform med stativ och dyna, sandbeige, 116 × 125 cm"
+    },
+    {
+     "id": "300523a5-70e4-40b3-bcfb-5c078669f7d4",
+     "lager": true,
+     "namn": "Vadderad hängmatta 200 × 140 cm – löstagbar kudde och tidningsficka"
+    },
+    {
+     "id": "33f4bfcf-3bf9-44c0-a7fd-e89f28ec0f2b",
+     "lager": true,
+     "namn": "Hängstol i bohemstil med fransar och stora dynor, mörkgrå"
+    },
+    {
+     "id": "39ba9af2-80a5-4ddc-8037-0865d2cec886",
+     "lager": true,
+     "namn": "Stativ till hängstol med bricka, svart metall, 215 cm högt"
+    },
+    {
+     "id": "3a8808bb-29e7-47b1-9969-7b30b3d5917a",
+     "lager": true,
+     "namn": "Hängmattestativ i metall för hängmattor upp till 330 cm, svart"
+    },
+    {
+     "id": "44857a32-8848-46e8-8a5c-f8b64c34930b",
+     "lager": false,
+     "namn": "Hängmattestativ 313–388 cm – justerbar bom, bär 120 kg"
+    },
+    {
+     "id": "4a40f885-4766-46ab-a368-005eada1044d",
+     "lager": true,
+     "namn": "Ställning för hängstol i A-form, svart stål, 183 cm hög"
+    },
+    {
+     "id": "5becb693-75e2-4cad-ba59-99f005127bd0",
+     "lager": true,
+     "namn": "Hängstol med stativ – fristående äggstol med nackstöd, mörkgrå"
+    },
+    {
+     "id": "648a9257-aea3-4b70-aa55-c98af4ff98b4",
+     "lager": true,
+     "namn": "Hängstol för två med stativ – 240 kg, två dynor och förvaringsfickor"
+    },
+    {
+     "id": "6681ae28-e2cf-480f-bb27-29adb3607b87",
+     "lager": true,
+     "namn": "Hängstol med stativ och nackstöd – 120 kg, hopfällbar korg, ljusgrå"
+    },
+    {
+     "id": "6a412747-c800-431c-a445-49dc2188b239",
+     "lager": true,
+     "namn": "Hängstol med ställ och tjocka dynor, hopfällbar korg, grå"
+    },
+    {
+     "id": "756e7dbb-edd4-4cce-9fc6-bed6ce687bf2",
+     "lager": true,
+     "namn": "Hängstolsställ i svart pulverlackat stål, bär 150 kg"
+    },
+    {
+     "id": "76766101-ce5e-4cd9-afd7-d6580e54d5a7",
+     "lager": true,
+     "namn": "Hängmattestativ i metall med krokar, svart, 360 cm"
+    },
+    {
+     "id": "76ac907c-beed-4b2c-896c-750d1ec29e93",
+     "lager": false,
+     "namn": "Hängmatta 2 personer 400 cm – träspridare, bär 210 kg"
+    },
+    {
+     "id": "814b4e85-c6e7-4710-8a40-87584fcaf00d",
+     "lager": true,
+     "namn": "Hängstol för två med stativ – 240 kg, mugghållare och hopfällbar korg"
+    },
+    {
+     "id": "81944a0b-b761-4718-bdd1-995effa615b4",
+     "lager": true,
+     "namn": "Överdrag till hängstol, svart, Ø196 × 230 cm, med dragkedja"
+    },
+    {
+     "id": "846ce43c-52e6-406b-8303-67d5bcac855f",
+     "lager": true,
+     "namn": "Hängstol med ställ, ljusgrå korg med tjock dyna, 180 cm"
+    },
+    {
+     "id": "87689f8d-0c1e-4376-8336-d89ba287cb24",
+     "lager": false,
+     "namn": "3-i-1 hängmattestativ, hopfällbart, svart/silver"
+    },
+    {
+     "id": "91573d0c-8e13-4477-93de-f6da9a803c3c",
+     "lager": true,
+     "namn": "Stativ till hängstol, justerbar höjd 195 till 230 cm, svart stål"
+    },
+    {
+     "id": "e25420d1-9729-4720-8b4e-e42cb0728246",
+     "lager": true,
+     "namn": "Hängmattestativ i svart stål med hjul och bärväska, 290 cm"
+    },
+    {
+     "id": "e724c68b-157a-49cd-9d0b-d83c3d17e24a",
+     "lager": true,
+     "namn": "Hängmattestativ i svart stål, 300 cm, för hängmattor till 3,05 m"
+    },
+    {
+     "id": "ebe19d71-2993-4426-80fe-3d46c721ba50",
+     "lager": true,
+     "namn": "Vadderad hängmatta för två med kudde och ficka, grå, 200 × 140 cm"
+    },
+    {
+     "id": "ebec4bc1-73f1-44f4-a7df-1d9aa1007a8e",
+     "lager": false,
+     "namn": "Hängstol i konstrotting med väderskydd – 150 kg, 195 cm hög"
+    },
+    {
+     "id": "fb110454-e5c5-446c-8a09-a106ea8de73b",
+     "lager": true,
+     "namn": "Ställning för hängstol i C-form, svart metall, 221 cm hög"
+    },
+    {
+     "id": "fdc5e5af-8422-4e12-a88f-b99ae79d3353",
+     "lager": true,
+     "namn": "Hängstol i makramé med sits- och ryggdyna, 145 kg, beige"
+    }
+   ]
+  },
+  {
+   "slug": "solsangar-solstolar",
+   "namn": "Solsängar & solstolar",
+   "foralder": "tradgard-utemobler",
+   "beskrivning": "Solsängar och solstolar till altan, pool och strand, hopfällbara eller i konstrotting, och dynor till solsängen.",
+   "namnvakt": "solsäng|solstol|strandstol|zero gravity|liggstol|vilstol",
+   "produkter": [
+    {
+     "id": "020f6029-8b51-4a05-abfd-100706c92546",
+     "lager": true,
+     "namn": "Relaxstol zero gravity med dyna 226 kg"
+    },
+    {
+     "id": "066dd1e7-8496-4dcc-a934-0e31e3d3b21d",
+     "lager": true,
+     "namn": "Hopfällbar solsäng med huvudkudde och elastisk upphängning, 189 × 58 cm"
+    },
+    {
+     "id": "09c603ff-1afa-4700-8068-dd3b495e3508",
+     "lager": true,
+     "namn": "Hopfällbar solsäng med ryggstöd i fem lägen och bärhandtag, 187 cm"
+    },
+    {
+     "id": "1174c0c4-3a69-4813-b2b9-a2dd2615eba7",
+     "lager": true,
+     "namn": "Solsäng med soltak – hopfällbar, ryggstöd i fyra lägen, bär 120 kg"
+    },
+    {
+     "id": "19d1176e-87fc-450b-bf41-e77913d07528",
+     "lager": true,
+     "namn": "Hopfällbar solsäng med ansiktsöppning och tre kuddar, 187 cm"
+    },
+    {
+     "id": "2070dfbd-32f3-4c34-8c18-e1d44d6d21b6",
+     "lager": true,
+     "namn": "Solsäng i polyrotting med justerbart ryggstöd, hjul och dyna – 200 × 73 cm"
+    },
+    {
+     "id": "220a3dd1-ee11-498f-84d3-2af2a6720c92",
+     "lager": true,
+     "namn": "Solsäng i grå PE-rotting med kapell och ryggstöd i fyra lägen"
+    },
+    {
+     "id": "28d54652-cd75-442e-90a7-913eb6715bc2",
+     "lager": true,
+     "namn": "Grå hopfällbar solsäng med fyra rygglägen, 197 × 58 × 30 cm"
+    },
+    {
+     "id": "293f4760-e218-482c-ae0e-4cc4088352ff",
+     "lager": true,
+     "namn": "Solsäng hopfällbar med huvudkudde och sidoficka, svart"
+    },
+    {
+     "id": "2a16c507-8005-4785-b24e-8b934d00b0fb",
+     "lager": true,
+     "namn": "Solsäng i textilen med huvudkudde – ryggstöd i flera lägen, bär 165 kg"
+    },
+    {
+     "id": "2b134c56-854a-49d9-830b-12867fdee04e",
+     "lager": true,
+     "namn": "Hopfällbar solsäng med sidoficka och nackkudde, fem rygglägen"
+    },
+    {
+     "id": "3fd5f44d-9dc4-4ae0-bfef-621de41b167e",
+     "lager": true,
+     "namn": "Zero Gravity-fåtölj med kudde, nackstöd och mugghållare, bär 226,8 kg"
+    },
+    {
+     "id": "4182c8bc-8490-4cb1-8199-c43c4806ea7d",
+     "lager": true,
+     "namn": "Två hopfällbara solsängar med solskydd och sidoficka, sandbeige"
+    },
+    {
+     "id": "41eeaac0-3873-4dee-9dd9-c45ead180571",
+     "lager": true,
+     "namn": "Hopfällbar solsäng med nackkudde och sidficka, grå, 189 × 58 cm"
+    },
+    {
+     "id": "49237400-a122-4cc6-a8e8-9f8302e24492",
+     "lager": false,
+     "namn": "Hopfällbar solstol i akacia – avtagbar fotdel, bär 160 kg"
+    },
+    {
+     "id": "49de42ad-71e9-438f-a968-505d0a38eb98",
+     "lager": true,
+     "namn": "Solstolar 2-pack med dynor – 5 lägen, fällbara, tål 120 kg"
+    },
+    {
+     "id": "4e60b8cb-35c1-409b-91bb-ced0ac30afa3",
+     "lager": true,
+     "namn": "Hopfällbar solsäng 187 cm beige – ryggstöd i fyra lägen, tål 120 kg"
+    },
+    {
+     "id": "4f8eb3e4-f79d-4415-b3dd-47a6d4135725",
+     "lager": true,
+     "namn": "Solsängsset i konstrotting: två solsängar och sidobord, grå"
+    },
+    {
+     "id": "5658e521-6c63-43f0-b9f4-13950af628ba",
+     "lager": true,
+     "namn": "Två hopfällbara solsängar i stål med ryggstöd i fem lägen, 188 cm"
+    },
+    {
+     "id": "6334f635-a7ba-4cc1-ad7d-ef0a9cbfd6e2",
+     "lager": true,
+     "namn": "Dyna till solsäng och bänk med band, 198 × 65 × 13 cm"
+    },
+    {
+     "id": "6972a328-a61e-45ba-99db-b893753788c7",
+     "lager": true,
+     "namn": "Dyna till solsäng med nackkudde – grå, 198 × 53 × 5 cm"
+    },
+    {
+     "id": "6b379ecc-d727-45ff-b384-fbf88d6784ce",
+     "lager": true,
+     "namn": "Hopfällbar solsäng i nättyg med nackkudde, ljusgrå, 189 × 58 cm"
+    },
+    {
+     "id": "6cacc502-1518-47db-8404-e56a38685baf",
+     "lager": true,
+     "namn": "Grå solsäng med läshål och nackkudde, hopfällbar, 194 cm"
+    },
+    {
+     "id": "77a4844f-4b49-49ec-a623-8f42ff8dd140",
+     "lager": true,
+     "namn": "Svart hopfällbar solsäng med elastisk upphängning, 197 × 58 cm"
+    },
+    {
+     "id": "81c64f6e-0045-455e-a01a-3089fb135df2",
+     "lager": true,
+     "namn": "Hopfällbar vilstol med avtagbart fotstöd och fyra lutningslägen, grå och blå"
+    },
+    {
+     "id": "8332c033-62c1-4874-abf1-46874d727f32",
+     "lager": true,
+     "namn": "Strandstolar 2-pack med hög rygg, hopfällbara, ljusblå"
+    },
+    {
+     "id": "8e510ab8-b916-4c9d-9312-438da63a80ac",
+     "lager": true,
+     "namn": "Solstolar 2-pack med bord, hopfällbara nollgravitationsstolar, beige"
+    },
+    {
+     "id": "8f21a666-2dbc-4956-8595-03a69d486bb2",
+     "lager": true,
+     "namn": "Hopfällbar solsäng med ansiktshål och justerbart ryggstöd"
+    },
+    {
+     "id": "95b4f2c6-d8b1-4497-b47a-61c68e15bef8",
+     "lager": true,
+     "namn": "Dynor till solsäng 2-pack – 196 × 55 × 8 cm i mörkgrå polyester med fästband"
+    },
+    {
+     "id": "9722e1ae-8927-4eac-a4b4-8171c78daaa1",
+     "lager": true,
+     "namn": "Solsängsset med två solsängar och sidobord – metallram och andningsbar duk"
+    },
+    {
+     "id": "9ed7ad7a-c130-4f73-95f4-8b38cbbc678c",
+     "lager": true,
+     "namn": "Solstolar 2-pack med stoppat nackstöd – rygg i fem lägen, bär 120 kg"
+    },
+    {
+     "id": "9f091f90-2df2-4191-ad51-78b97b0ee712",
+     "lager": true,
+     "namn": "Hopfällbar strandstol med hög rygg och mugghållare, ljusblå, 136 kg"
+    },
+    {
+     "id": "a008f06a-d50d-42ec-b9f1-78db1dc2893a",
+     "lager": true,
+     "namn": "Solsäng med dyna, nackkudde och sidoficka, mörkgrå, 189 × 68 cm"
+    },
+    {
+     "id": "a2ee7f23-aba5-4795-b033-14b88e064d16",
+     "lager": true,
+     "namn": "Solsäng i aluminium, hopfällbar med fem lägen, 1 eller 2 st"
+    },
+    {
+     "id": "a4de1b71-8d05-4d07-b198-0aa56f128c59",
+     "lager": true,
+     "namn": "Solsäng med tjock dyna, huvudkudde och sidoficka, svart och ljusgrå"
+    },
+    {
+     "id": "aabad464-17c1-4508-911e-76c2a3459762",
+     "lager": true,
+     "namn": "Gungande liggstol med mesh och avtagbar nackkudde – 150 × 62 × 88 cm"
+    },
+    {
+     "id": "b28b4e74-0bff-415d-9778-7f68a2250732",
+     "lager": true,
+     "namn": "Hopfällbar solsäng i aluminium med kudde och ryggstöd i fyra lägen"
+    },
+    {
+     "id": "c5fd959b-e67c-446f-9f98-e2b94582d8b8",
+     "lager": false,
+     "namn": "Två solsängar i S-form – hopfällbar aluminiumram och andningsbar duk, bär 120 kg"
+    },
+    {
+     "id": "c5fec5d1-79ed-4157-9651-c85137ef5261",
+     "lager": false,
+     "namn": "Hopfällbar solsäng 2-pack med parasoll och sidoficka – trädgård & pool"
+    },
+    {
+     "id": "c8940211-f242-45fc-966a-d0bb69b0146a",
+     "lager": true,
+     "namn": "Hopfällbar solsäng med ansiktsöppning och tre kuddar, 190 cm"
+    },
+    {
+     "id": "ca1e7c61-6c1a-4dcf-aaa8-215902587752",
+     "lager": true,
+     "namn": "Hopfällbar solsäng med avtagbart solskydd, 187 × 58 cm"
+    },
+    {
+     "id": "d6a11ae3-8ec3-44bd-9317-081e98793d4a",
+     "lager": true,
+     "namn": "Solsäng med dyna och huvudkudde – ryggstöd i sju lägen, 165 kg"
+    },
+    {
+     "id": "ddf051b8-19d7-451a-be41-b8403afcd8bc",
+     "lager": true,
+     "namn": "Zero gravity-fåtölj med dyna, bricka och nackstöd, 90°–170°, 226,8 kg"
+    },
+    {
+     "id": "df3ee9c2-c286-40a2-86e0-e1ad35214883",
+     "lager": true,
+     "namn": "Fotpall för solstol i HDPE, hopfällbar, vit"
+    },
+    {
+     "id": "e5ecb739-1d6c-49c2-a122-b99cd911c3c2",
+     "lager": true,
+     "namn": "Hopfällbar solsäng med nackkudde och fyra rygglägen, ljusblå, 189 × 58 cm"
+    },
+    {
+     "id": "ffdb99fa-a7e8-4266-82d0-e2ff1bd12115",
+     "lager": true,
+     "namn": "S-formad solsäng i konstrotting med dyna"
+    }
+   ]
+  },
+  {
+   "slug": "studsmattor",
+   "namn": "Studsmattor",
+   "foralder": "barn-familj",
+   "beskrivning": "Studsmattor för barn och för träning, och kantskydd och hoppdukar till stora studsmattor.",
+   "namnvakt": "studsmatt|trampolin",
+   "produkter": [
+    {
+     "id": "018a5303-f8f7-49d2-857c-0ea09de75526",
+     "lager": false,
+     "namn": "Studsmatta för träning Ø102 cm – hopfällbar med justerbart handtag"
+    },
+    {
+     "id": "0aca1b33-e288-451e-9f12-1f1f65c721cf",
+     "lager": true,
+     "namn": "Kantskydd till studsmatta Ø366 cm – 30 cm i bredd, med skumstoppning"
+    },
+    {
+     "id": "0e8b5b97-3fb2-49fe-a00f-ae9b76157304",
+     "lager": true,
+     "namn": "Blå barnstudsmatta med säkerhetsnät och basketkorg, för barn från 3 år"
+    },
+    {
+     "id": "11350d4b-8c6c-4dd8-bb2a-c3181dc39d8d",
+     "lager": true,
+     "namn": "Studsmatta för barn 150 cm med säkerhetsnät, justerbart handtag och tillbehör"
+    },
+    {
+     "id": "125094dc-db41-41ce-a3cc-b6586b2354d0",
+     "lager": true,
+     "namn": "Barntrampolin med justerbart handtag för två barn, hopfällbar, 1435 × 970 mm"
+    },
+    {
+     "id": "136d2897-f8e8-4718-923c-c7e0bce13daf",
+     "lager": true,
+     "namn": "Kantskydd till studsmatta 366 cm, rött, gult och blått"
+    },
+    {
+     "id": "14fb0f98-7b44-4396-9cca-2438cc40cb72",
+     "lager": true,
+     "namn": "Kantskydd till studsmatta – 15 mm stoppning, tål sol och väder"
+    },
+    {
+     "id": "1cfb793f-9752-44f8-a488-be81cbe4854e",
+     "lager": true,
+     "namn": "Ersättningsmatta till rund studsmatta på 14 fot med 72 V-ringar"
+    },
+    {
+     "id": "1d684079-c020-4837-98eb-25be32413d04",
+     "lager": true,
+     "namn": "Ersättningsmatta till rund studsmatta på 15 fot med 96 V-ringar"
+    },
+    {
+     "id": "3197b4b5-0fe3-4ae3-9fc5-4d8587dd7fe7",
+     "lager": true,
+     "namn": "Studsmatta Ø102 cm med handtag i fyra höjder – bär 150 kg"
+    },
+    {
+     "id": "39319e6c-3a58-4cb1-a2aa-8dfa86c9b5f3",
+     "lager": false,
+     "namn": "Studsmatta för barn Ø163 cm med skyddsnät – hoppyta Ø110 cm, 3–10 år"
+    },
+    {
+     "id": "3de94d52-d52b-4b0c-b9c0-30697eed4f14",
+     "lager": false,
+     "namn": "Studsmatta för barn med säkerhetsnät och justerbart handtag, 142 cm, rosa"
+    },
+    {
+     "id": "3f7ef4a1-4d9e-4937-9db1-ae042c10b442",
+     "lager": false,
+     "namn": "Studsmatta med gummirep och handtag – åttkantig, 128 cm, bär 200 kg"
+    },
+    {
+     "id": "44d4907b-e19b-43a1-b054-222f647588e3",
+     "lager": true,
+     "namn": "Kantskydd till studsmatta – skumstoppning som täcker fjädrar och stålkant"
+    },
+    {
+     "id": "6f4d7474-de7e-4964-b12f-c0b30e3a3fef",
+     "lager": true,
+     "namn": "Hopfällbar barnstudsmatta med handtag, blå"
+    },
+    {
+     "id": "762eefca-d809-4e25-8faf-959f5f77f699",
+     "lager": false,
+     "namn": "Minitrampolin med handtag 102 cm (40 tum), 34 gummirep, max 150 kg"
+    },
+    {
+     "id": "7ab714b3-0e94-4779-aeb7-7dacfbea6f9f",
+     "lager": false,
+     "namn": "Hopfällbar studsmatta för träning med T-handtag i tre höjder – 104 × 104 cm"
+    },
+    {
+     "id": "7eafc17d-942b-48c9-b331-0585fd2bb9cd",
+     "lager": false,
+     "namn": "Sexkantig studsmatta för barn 122 cm, rosa"
+    },
+    {
+     "id": "86b5b487-d89a-4455-bc5d-eb73860cc5d9",
+     "lager": false,
+     "namn": "Sexkantig studsmatta för barn 122 cm, blå"
+    },
+    {
+     "id": "89de95be-8626-495f-a0cf-93dc7960020b",
+     "lager": true,
+     "namn": "Barnstudsmatta med handtag för två barn"
+    },
+    {
+     "id": "8c59959b-3b4d-4ac9-8679-5ad23d8393e5",
+     "lager": true,
+     "namn": "Fitnesstrampolin med justerbart skumhandtag och tysta fotplattor, svart och grön"
+    },
+    {
+     "id": "97efbc49-ad24-4b2d-86ee-f0c889dcab3e",
+     "lager": false,
+     "namn": "Hopfällbar barnstudsmatta, 91,4 cm, med skumhandtag, för barn från 3 år"
+    },
+    {
+     "id": "9c60b34d-79d6-4230-b327-5127bada16c1",
+     "lager": true,
+     "namn": "Tyst studsmatta 102 cm med handtag, 36 gummirep"
+    },
+    {
+     "id": "9f4b6c8b-4aa8-4593-a9fe-b180af3c9f8b",
+     "lager": false,
+     "namn": "Fitness trampolin hopfällbar 130 cm med justerbart handtag, 42 gummirep"
+    },
+    {
+     "id": "a2618d26-efd8-45d2-a3d2-6b772c7a7363",
+     "lager": true,
+     "namn": "Studsmatta för barn 140 cm med högt säkerhetsnät och skumskydd, blå och gul"
+    },
+    {
+     "id": "a8f46ff0-2b7d-4130-9518-0ccd07108628",
+     "lager": false,
+     "namn": "Studsmatta för barn 140 cm utan fjädrar, med skyddsnät"
+    },
+    {
+     "id": "b353b130-67a9-426d-8da6-44eab15d8db9",
+     "lager": true,
+     "namn": "Svart träningsstudsmatta med T-handtag och 36 elastiska rep – Ø 102 cm"
+    },
+    {
+     "id": "b37077a2-d1c3-4e2d-9ae3-6d61cc609762",
+     "lager": true,
+     "namn": "Fällbar fitnesstrampolin med handtag, svart, 128 cm"
+    },
+    {
+     "id": "b547509e-7e36-4e9c-8687-6e8023c24407",
+     "lager": false,
+     "namn": "Hoppduk till studsmatta Ø 323 cm – 72 V-ringar för 14 cm fjädrar"
+    },
+    {
+     "id": "d26e5d2e-01fc-4de2-a163-5d0b8db4220e",
+     "lager": true,
+     "namn": "Studsmatta för barn 1,5 m med nät och basketkorg, rosa"
+    },
+    {
+     "id": "d291492d-d841-46c2-a7b8-c62d4dd309f4",
+     "lager": true,
+     "namn": "Ersättningsmatta för studsmatta, 373 cm, 72 V-ringar, för ram på 14 fot"
+    },
+    {
+     "id": "deb56aab-9d26-4fd7-8cc8-76f3feecb1c9",
+     "lager": false,
+     "namn": "Rosa barnstudsmatta 92 cm med handtag – hopfällbar, för barn från 3 år"
+    },
+    {
+     "id": "f1559bd0-26ef-46d4-b463-5de3cf9f0ea2",
+     "lager": true,
+     "namn": "Sexkantig studsmatta för barn 122 cm, grön"
+    },
+    {
+     "id": "f5724d92-8d99-4177-82c2-b912dd3b0b3e",
+     "lager": true,
+     "namn": "Hopfällbar studsmatta för träning Ø122 cm med justerbart handtag"
+    },
+    {
+     "id": "fe9c8e65-6ff1-4d53-a173-2e88edd5523d",
+     "lager": false,
+     "namn": "Barntrampolin 1,5 m med säkerhetsnät och basketkorg – för två barn"
+    }
+   ]
+  },
+  {
+   "slug": "gungstallningar",
+   "namn": "Gungställningar",
+   "foralder": "barn-familj",
+   "beskrivning": "Gungställningar i stål, kompisgungor och fågelbogungor, och beslag till en gungställning i trä.",
+   "namnvakt": "gungställning|gunga|gungfäst",
+   "produkter": [
+    {
+     "id": "16a26891-8e6b-4852-88a4-2a476ba8dbb1",
+     "lager": true,
+     "namn": "Gungställning 280 cm med två gungor och glidgunga för två"
+    },
+    {
+     "id": "18226585-69fb-40ea-8ee9-f59d87e7ba66",
+     "lager": true,
+     "namn": "Gungställning med bred gungsits, svart A-ram av stål"
+    },
+    {
+     "id": "2411cfb9-3183-45c6-bb6b-07a600935f7b",
+     "lager": true,
+     "namn": "Gungställningsfästen 4-pack för stolpar 91 x 91 mm, vinkelbara"
+    },
+    {
+     "id": "2447e340-6728-45ff-be56-94a5efc2ee18",
+     "lager": false,
+     "namn": "Gungställning med tallriksgunga och bältesgunga, grön A-ram av stål"
+    },
+    {
+     "id": "26e65e54-acfd-4d23-a25f-434e4f64e3a5",
+     "lager": true,
+     "namn": "Klätterkupol 3,05 m med fatgunga för 4 till 5 barn"
+    },
+    {
+     "id": "28f60173-fe07-477f-8c5b-4658b6fa3773",
+     "lager": true,
+     "namn": "Hollywoodgunga för barn i rosa med regnbågsmönster och solskydd – tål 60 kg"
+    },
+    {
+     "id": "3afdaf1b-dd23-4991-81b6-68128dc33dd7",
+     "lager": true,
+     "namn": "Gungställningsfästen A-ram i grönt stål med 2 sittplatser och 4 hängare"
+    },
+    {
+     "id": "43708a6f-336e-430a-8cbe-544e0c3e0cc5",
+     "lager": true,
+     "namn": "Gungställning med tallriksgunga på 100 cm, blå och orange A-ram av stål"
+    },
+    {
+     "id": "5460fdff-f7a1-43b7-a491-c8e9b4bb75c5",
+     "lager": true,
+     "namn": "Klätterkupol 3,05 m med hängmatta och gunga, 340 kg"
+    },
+    {
+     "id": "560760da-5874-4e06-aa4c-83cb8e707064",
+     "lager": true,
+     "namn": "Fågelbogunga Ø100 cm – kompisgunga i Oxfordtyg, bär 100 kg"
+    },
+    {
+     "id": "5ec143fb-0df1-4797-a15c-a7c95e1ed72a",
+     "lager": true,
+     "namn": "Klätterkupol med gunga och hängmatta 3 m – för 4–5 barn"
+    },
+    {
+     "id": "665026f8-b2b0-4a5a-806b-6b8b643ec1f0",
+     "lager": true,
+     "namn": "Gungställning med tallriksgunga och två bältesgungor, blå och orange A-ram"
+    },
+    {
+     "id": "73ef922a-0f7f-4867-92cd-924f52784c4c",
+     "lager": true,
+     "namn": "Gungställning med bred gungsits och två bältesgungor, vit och grön A-ram"
+    },
+    {
+     "id": "76b238fb-766a-4871-bffb-e014361298ec",
+     "lager": true,
+     "namn": "Gungställning med fatgunga 100 cm och markankare, grön"
+    },
+    {
+     "id": "79b4295e-e7d1-48dc-890f-a13b707a712e",
+     "lager": true,
+     "namn": "Hollywoodgunga för barn med solskydd, djungelmönster och två säkerhetsbälten"
+    },
+    {
+     "id": "7a816579-482c-491b-bb85-519815dab7fd",
+     "lager": true,
+     "namn": "Gungställning med fatgunga 100 cm, svart och blå"
+    },
+    {
+     "id": "88b9c863-f787-49a1-a3c9-dda1df00985b",
+     "lager": true,
+     "namn": "3-i-1 gungställning med lektält, gunga och gymnastikringar – 283 × 180 × 182 cm"
+    },
+    {
+     "id": "9926f75d-cf63-4fe1-a425-3dfbc0ca513b",
+     "lager": true,
+     "namn": "Gungställning med tallriksgunga och bältesgunga, blå och orange A-ram av stål"
+    },
+    {
+     "id": "b3d60f53-fee1-495b-be8e-7491eb766e24",
+     "lager": true,
+     "namn": "Gungställning 5-i-1 med rutschkana för sju barn – 382 × 196 × 203 cm"
+    },
+    {
+     "id": "c5ccd011-4227-408a-a32e-cb387494884c",
+     "lager": true,
+     "namn": "Klätterkupol 305 cm med fatgunga, 450 kg, för 4 till 5 barn"
+    },
+    {
+     "id": "c6c57215-a4e9-46c3-a149-dc41425919fc",
+     "lager": true,
+     "namn": "Klätterkupol 305 cm med gunga och hängmatta, 450 kg"
+    },
+    {
+     "id": "ca0a9ae8-934c-4c36-8343-cb608bcdbf9d",
+     "lager": true,
+     "namn": "Nästgunga för barn i grönt och svart – Ø98 cm, plats för 1–2 barn, bär 150 kg"
+    },
+    {
+     "id": "d17e275d-4b42-4e05-8b9d-44f10c77f589",
+     "lager": false,
+     "namn": "Nästgunga för upp till fyra barn – 148 × 77 cm, bär 300 kg, justerbara rep"
+    },
+    {
+     "id": "d9fa791d-bf25-4e77-a663-0bc8d9e90038",
+     "lager": true,
+     "namn": "Gungställning med två gungor, stege och klätternät – 260 × 185 × 180 cm, 3–8 år"
+    },
+    {
+     "id": "e118ae32-a429-493b-9b55-27eff563fe9f",
+     "lager": true,
+     "namn": "Fågelbogunga Ø110 cm – blå, två justerbara rep, bär 100 kg"
+    },
+    {
+     "id": "e7092b5e-ae11-405c-b21b-be084dc5a101",
+     "lager": true,
+     "namn": "A-ramsfästen för gungställning i kolstål, ben 4 × 4 och balk 4 × 6 tum"
+    },
+    {
+     "id": "ee0e9bc1-0d83-40e8-9852-e356dc3b3ddd",
+     "lager": true,
+     "namn": "Gungfästen A-ram för gungställning i trä, 2 fästen och 4 hängare, grön"
+    },
+    {
+     "id": "f72e66ee-071f-4b05-a0dd-38d0ffac773c",
+     "lager": true,
+     "namn": "Gungställning för småbarn med 4 sandsäckar, hopfällbar, från 3 år"
+    },
+    {
+     "id": "f8599023-d7b6-4c45-a095-6bf72aeed895",
+     "lager": false,
+     "namn": "Gungställning för barn med gunga, stående gunga och ringar – 285 × 160 × 181 cm"
+    },
+    {
+     "id": "fcd30ab0-c63c-4116-a338-6d40bf149da6",
+     "lager": true,
+     "namn": "Barngunga för trädgård med tak – 2-sits med lejonmönster, gul"
+    }
+   ]
+  },
+  {
+   "slug": "talt",
+   "namn": "Tält",
+   "foralder": "sport-fritid",
+   "beskrivning": "Campingtält, familjetält, uppblåsbara tält, vandringstält, klocktält och tält till bilens baklucka.",
+   "namnvakt": "tält",
+   "produkter": [
+    {
+     "id": "00109677-e749-4931-87d1-c5fad93ccc43",
+     "lager": true,
+     "namn": "Familjetält med två rum för 4 personer – 470 × 220 × 150 cm"
+    },
+    {
+     "id": "0a04207e-e28b-478e-9d63-19abb4492ddb",
+     "lager": true,
+     "namn": "Tunneltält för 2 personer med sovdel och vardagsrum – 420 × 200 × 150 cm"
+    },
+    {
+     "id": "0db934e7-d3d1-4f6e-9464-87a65074d949",
+     "lager": true,
+     "namn": "Klocktält i Oxford-tyg, diameter 4 m, för 3 till 4 personer, med spisuttag"
+    },
+    {
+     "id": "111ebb27-1ce3-4768-968e-509e8a21d301",
+     "lager": true,
+     "namn": "Uppblåsbart campingtält för 5 till 8 personer, beige"
+    },
+    {
+     "id": "11c11d1a-b0d5-4b0f-906c-4293522295cb",
+     "lager": true,
+     "namn": "Uppblåsbart tält för 2–4 personer med laddningsbar pump, 229 × 229 × 177 cm"
+    },
+    {
+     "id": "157af61d-87e4-42c2-a5bc-3162d8f1e027",
+     "lager": true,
+     "namn": "Popup-tält för 3 till 4 personer med nätfönster, 229 x 229 cm"
+    },
+    {
+     "id": "1674a1a9-3c60-4a7b-be3f-103f6ce29db5",
+     "lager": true,
+     "namn": "Kupoltält för två personer, 210 × 210 × 150 cm – vattentätt 3000 mm"
+    },
+    {
+     "id": "196a013a-c75c-43f3-b7bd-bd3d000233a0",
+     "lager": true,
+     "namn": "SUV-campingtält med dubbla skikt som monteras bak på bilen, 250 × 250 × 200 cm"
+    },
+    {
+     "id": "1c8b94ef-5d81-44dd-8deb-934e766d109b",
+     "lager": true,
+     "namn": "Tunneltält för två med förtält, lampkrok och bärväska, orange"
+    },
+    {
+     "id": "1ffa869f-21c9-4ccc-ac85-a3fceffaf503",
+     "lager": true,
+     "namn": "Klocktält i poly-bomullscanvas med spisuttag, 5 m i diameter, beige"
+    },
+    {
+     "id": "237667bb-5dab-4a07-9473-4a4c7dc96392",
+     "lager": true,
+     "namn": "Uppblåsbart tält för tre personer, 220 × 220 × 200 cm – med skärmtak"
+    },
+    {
+     "id": "2ba4f295-c309-480a-9291-772ed1289485",
+     "lager": true,
+     "namn": "Tunneltält för fyra personer med sovrum och vardagsrum – 460 × 260 × 190 cm"
+    },
+    {
+     "id": "2d83ad12-345d-4c6b-8c7f-cdc144e9fa6c",
+     "lager": true,
+     "namn": "Varmtält tipi 4 personer – 3,2 m pyramidtält med kaminuttag & myggnät"
+    },
+    {
+     "id": "2e447f25-93f5-4560-8ed9-0ae82834ac5f",
+     "lager": true,
+     "namn": "Naturehike Cloud Up lättviktstält 2 personer – Base eller UL"
+    },
+    {
+     "id": "2ff9c475-04bb-4a07-a5e6-b149d64ac7e0",
+     "lager": true,
+     "namn": "Campingtält för 6 till 9 personer med tre sovrum och förtält, 615 cm"
+    },
+    {
+     "id": "30162f21-21ba-4e62-a4db-b9efe028eea0",
+     "lager": true,
+     "namn": "Kupoltält för två personer – vattentätt yttertält på 3000 mm, 210 × 150 × 110 cm"
+    },
+    {
+     "id": "344299c2-cc8b-4791-a430-9c1d82dd0a66",
+     "lager": true,
+     "namn": "Canvas klocktält 6 x 4 m med spisuttag, 10 till 12 personer, ljusbeige"
+    },
+    {
+     "id": "3560976c-9e57-42f9-9568-4f453c36e92a",
+     "lager": true,
+     "namn": "Familjetält med två rum för 3 personer – 475 × 264 × 172 cm"
+    },
+    {
+     "id": "37552605-c603-4183-ac47-a10533977de1",
+     "lager": true,
+     "namn": "Snabbtält för 4 till 6 personer, popup-ram, 330 x 213 x 204 cm"
+    },
+    {
+     "id": "393d8190-c288-4ed4-b9db-e882196ed432",
+     "lager": true,
+     "namn": "Klocktält 5 meter för 5 till 7 personer, beige, med kaminuttag"
+    },
+    {
+     "id": "3e9796c2-8638-4ef6-935a-fc8c139830c1",
+     "lager": true,
+     "namn": "Naturehike Mongar trekkingtält – 210T, 20D eller 15D UL"
+    },
+    {
+     "id": "3f9244c7-3be9-4d28-ac7c-1a8688502abe",
+     "lager": true,
+     "namn": "Klocktält 3 m i oxfordväv med kaminuttag, 2 till 3 pers"
+    },
+    {
+     "id": "457b0e01-f710-4758-a5c5-5e8ca29c5370",
+     "lager": true,
+     "namn": "Uppblåsbart familjetält med handpump, 3 till 12 personer"
+    },
+    {
+     "id": "498e4ff0-47f1-4e00-a465-32a44c50fe50",
+     "lager": true,
+     "namn": "SUV-tält för bakluckan, 3,05 × 2,74 × 2,2 m, för upp till sex personer"
+    },
+    {
+     "id": "4e5f742c-9bd1-4514-b866-5e4537383b63",
+     "lager": true,
+     "namn": "Bell-tält i canvas med spisuttag, diameter 3, 4 eller 5 m, mörkgrönt"
+    },
+    {
+     "id": "4f79dd51-9a00-4e20-b919-422a280954c2",
+     "lager": true,
+     "namn": "Bakluckstält för SUV med skuggmarkis, vattentätt PU2000 mm, 1,5 × 1,5 m"
+    },
+    {
+     "id": "5643e83d-e920-48bf-819c-03bc93c0d7ea",
+     "lager": true,
+     "namn": "Uppblåsbart kabintält med laddningsbar pump, 300 × 300 × 225 cm, grönt"
+    },
+    {
+     "id": "58692e16-e645-47b6-a49e-c13bde407073",
+     "lager": true,
+     "namn": "Uppblåsbart pickuptält med luftbalkar och handpump för 2 till 3 personer"
+    },
+    {
+     "id": "58ccd9bc-c91b-4cbb-bbbb-d64d6b59cf59",
+     "lager": true,
+     "namn": "Kupoltält för 2 personer med tambur och sovdel, ljusblått"
+    },
+    {
+     "id": "5b34b394-3aa6-4252-a03e-aada74405b4a",
+     "lager": true,
+     "namn": "Uppblåsbart campingtält 3 × 3 × 2,3 m med handpump, 300D oxfordduk"
+    },
+    {
+     "id": "5cc6a174-5cc7-454c-85dc-6efdac3fad33",
+     "lager": true,
+     "namn": "Naturehike Opalus tunneltält för 3 personer – förtält med två dörrar"
+    },
+    {
+     "id": "636dcec0-c8d8-4ae2-8188-86ddc921acca",
+     "lager": true,
+     "namn": "Uppblåsbart familjetält med laddningsbar pump för 6 till 8 personer"
+    },
+    {
+     "id": "639ab83c-9fa8-46a4-8363-679b7d68ba19",
+     "lager": true,
+     "namn": "Baktält till SUV för camping, 248 x 308 cm"
+    },
+    {
+     "id": "6c9dd940-e887-431c-8e16-cfa0806d0a35",
+     "lager": true,
+     "namn": "Tunneltält 6–8 personer 450 × 215 cm – två sovrum och bärväska"
+    },
+    {
+     "id": "6fe086fd-141a-4912-aa0e-a3b23ffc52de",
+     "lager": true,
+     "namn": "Vintertält för 2 personer med kaminuttag, pyramid 3,2 m"
+    },
+    {
+     "id": "71f91499-e580-4884-8d19-69174c2e8ac4",
+     "lager": true,
+     "namn": "Tält för pickupflak 1,5 till 1,8 m med markis"
+    },
+    {
+     "id": "79002649-8584-46b8-9708-64d047816d71",
+     "lager": true,
+     "namn": "Tunneltält för 2 personer med sovdel och vardagsdel – 330 × 190 × 120 cm"
+    },
+    {
+     "id": "7dec57f0-a549-48dd-b64d-b2ba095ba44a",
+     "lager": true,
+     "namn": "Familjetält 4–6 personer 590 cm – två sovrum och förtält"
+    },
+    {
+     "id": "859afd38-3ced-4fd2-92ff-210a8aae9936",
+     "lager": true,
+     "namn": "Pickuptält för lastbilsflak i tre storlekar, vattentätt PU2000"
+    },
+    {
+     "id": "870bcc17-b8b4-4ef3-82f9-abe70c2ae545",
+     "lager": false,
+     "namn": "Campingtält för 3–4 personer med två dörrar – 320 × 240 × 130 cm"
+    },
+    {
+     "id": "88fa29aa-82fb-46d4-8ce2-976ef491011b",
+     "lager": true,
+     "namn": "Tunneltält för fyra personer med sov- och vardagsrum, vattentätt 3000 mm"
+    },
+    {
+     "id": "8923334d-e93c-4ff2-86f4-951e658e5146",
+     "lager": true,
+     "namn": "Uppblåsbart campingtält för 2 till 4 personer med pump, 300 × 200 × 200 cm"
+    },
+    {
+     "id": "8f2ac8ec-672a-43a4-83af-5414d4616a8f",
+     "lager": true,
+     "namn": "Tunneltält för 4 personer med sovdel och vardagsrum – 565 × 370 × 200 cm"
+    },
+    {
+     "id": "90b6a606-db44-46f0-8186-72d32ae8d66a",
+     "lager": true,
+     "namn": "Snabbtält för två vuxna och ett barn med extra takdel – 210 × 210 × 140 cm"
+    },
+    {
+     "id": "92e63308-3ddd-4f9a-af0f-eda793d3cfb7",
+     "lager": true,
+     "namn": "Tält för SUV med baklucka, 3,23 x 2,44 x 2,2 m, med nätfönster"
+    },
+    {
+     "id": "9a170b08-d795-424e-8390-37584345015a",
+     "lager": true,
+     "namn": "Familjetält för fyra med två sovrum och förtält, grönt, 405 × 305 cm"
+    },
+    {
+     "id": "9a911ab5-7063-40c6-a1e0-d03f672b73d3",
+     "lager": true,
+     "namn": "Uppblåsbart campingtält – lufttält med pump och kaminhål, 3 × 2 till 4 × 3 m"
+    },
+    {
+     "id": "a4cdccf8-09f7-48aa-b7d9-da3752650707",
+     "lager": true,
+     "namn": "Flaktält för pickup, flak 1,5 till 1,8 m"
+    },
+    {
+     "id": "a6128860-7e7b-4d03-b00a-f044bccca41f",
+     "lager": true,
+     "namn": "Naturehike Mongar Pro vandringstält – 1 eller 2 personer"
+    },
+    {
+     "id": "a7ed1124-72e1-4c1d-90aa-6d1639d85da2",
+     "lager": true,
+     "namn": "Naturehike cykeltält 1 person – 1,3 kg och 40 cm packmått"
+    },
+    {
+     "id": "a9cdcd39-aca0-42df-afae-6b476f37debc",
+     "lager": true,
+     "namn": "Pop up-tält med dubbla väggar för tre personer, orange och blått"
+    },
+    {
+     "id": "b34a9f8c-b399-4704-a7e2-4807766669c7",
+     "lager": true,
+     "namn": "Uppblåsbart tält för 4 till 6 personer med pump"
+    },
+    {
+     "id": "b7b37ce6-86ce-4218-8f7b-b2e133543c2f",
+     "lager": true,
+     "namn": "Uppblåsbart campingtält för 5 till 8 personer med pump, grönt, 400 x 300 cm"
+    },
+    {
+     "id": "c7b8e910-8f28-4b4b-8413-bde018e18bb9",
+     "lager": true,
+     "namn": "Uppblåsbart tält för 2–3 personer – 2 rum, pump och 3000 mm vattenpelare"
+    },
+    {
+     "id": "c9c98333-da20-46a8-9a82-35e592eca296",
+     "lager": true,
+     "namn": "Tunneltält för 4 personer 555 cm – två sovrum och vardagsrum"
+    },
+    {
+     "id": "d06918ec-6777-4a76-9e6e-ea3f1bbd4a04",
+     "lager": true,
+     "namn": "Campingtält för 4–6 personer, 350 × 350 × 205 cm – vattentätt 3000 mm"
+    },
+    {
+     "id": "d12aa5e4-f4f6-4d60-9db8-da752aa1d164",
+     "lager": true,
+     "namn": "Campingtält för 4 personer med sovdel och förrum – 300 × 250 × 130 cm"
+    },
+    {
+     "id": "d4c7cfe3-23e4-4119-84f9-976ec543e479",
+     "lager": true,
+     "namn": "Popup-campingtält med navram för 4–6 personer, 330 × 213 × 204 cm"
+    },
+    {
+     "id": "dce2467b-1e82-47dc-905d-76af7b0bc5ae",
+     "lager": true,
+     "namn": "Uppblåsbart tält i jurtstil för 2 till 4 personer"
+    },
+    {
+     "id": "dcff284b-a174-454a-8066-3ab342cfbdbb",
+     "lager": true,
+     "namn": "Naturehike Star River UL tvåmanstält – 1,44 kg och två förrum"
+    },
+    {
+     "id": "dd9b20b9-47b3-4f0b-8c93-b12a5e4acc03",
+     "lager": true,
+     "namn": "Uppblåsbart campingtält med extra tak, 2 till 4 personer"
+    },
+    {
+     "id": "e105c6f6-b685-4a66-8b17-1c9d4f549339",
+     "lager": true,
+     "namn": "Campingtält för SUV med veranda, 5 till 8 personer"
+    },
+    {
+     "id": "e4b000fa-31a0-4bf8-b826-d09aec82105a",
+     "lager": true,
+     "namn": "Tunneltält 4 personer 530 cm – vardagsrum och takfönster"
+    },
+    {
+     "id": "e98221ed-fa15-42fc-b21c-00dba5f7745c",
+     "lager": true,
+     "namn": "Naturehike Cloud Up Pro kupoltält – 1, 2 eller 3 personer"
+    },
+    {
+     "id": "f121baf5-1e04-47f5-bffb-a2cc2f761894",
+     "lager": true,
+     "namn": "SUV-tält för camping, 2,4 × 2,4 m, för 5 till 8 personer, med nätfönster"
+    },
+    {
+     "id": "f3ce6cec-3513-4b43-86a2-3c775532b98a",
+     "lager": true,
+     "namn": "Uppblåsbart SUV-tält med markis och luftpump, 2438 × 2042 × 2020 mm"
+    },
+    {
+     "id": "f40a6c3c-67f4-492d-a6d5-91e030f193ee",
+     "lager": true,
+     "namn": "Naturehike Star River 2 campingtält 2 personer – två förrum"
+    }
+   ]
+  },
+  {
+   "slug": "taktalt",
+   "namn": "Taktält",
+   "foralder": "sport-fritid",
+   "beskrivning": "Taktält till bilen med hårt skal eller i tyg, med madrass och stege.",
+   "namnvakt": "taktält",
+   "produkter": [
+    {
+     "id": "08dcfe70-5e58-40ad-a05a-2602738b96d7",
+     "lager": true,
+     "namn": "Taktält med hårt skal för 2 till 3 personer, med stege"
+    },
+    {
+     "id": "0ba6526b-54c2-4bb8-85e9-587e2ee0624f",
+     "lager": true,
+     "namn": "Hopfällbart taktält i aluminium för 2 till 3 personer med 10 fönster och LED"
+    },
+    {
+     "id": "120965e1-f8fd-4a37-bf02-3736f89ffe02",
+     "lager": true,
+     "namn": "Taktält i aluminium med hårt skal, tre dörrar, 2560 × 2220 × 1520 mm öppet"
+    },
+    {
+     "id": "2d23b2eb-3c47-4e7d-b461-4b004c1af76a",
+     "lager": true,
+     "namn": "Taktält med hårdskal – gasfjädrar, madrass och teleskopstege"
+    },
+    {
+     "id": "622c9eb1-6f9b-4972-ba15-c9e57c27a4dc",
+     "lager": true,
+     "namn": "Taktält för bil med stege och madrass, 2 vuxna och 1 barn"
+    },
+    {
+     "id": "69305f4c-3333-4f63-afbf-ac28fef44686",
+     "lager": true,
+     "namn": "Taktält i aluminium med hårt skal, två dörrar, 2120 × 1320 × 950 mm öppet"
+    },
+    {
+     "id": "6aa79770-9bed-40db-b8be-cf87df274d14",
+     "lager": true,
+     "namn": "Hopfällbart taktält med aluminiumstänger för 2 vuxna och 1 barn med stege"
+    },
+    {
+     "id": "aad32f77-aa54-4411-8c36-59ad0ddb8787",
+     "lager": true,
+     "namn": "Taktält i aluminium med hårt skal, tre dörrar, 2535 × 1320 × 1520 mm öppet"
+    },
+    {
+     "id": "c4f11309-8002-4e8d-ae42-53938d69d53e",
+     "lager": true,
+     "namn": "Hårdskaligt taktält för 2 vuxna och 1 barn med teleskopstege"
+    },
+    {
+     "id": "f9c41b0e-d988-4ac5-810b-da42e3a061f8",
+     "lager": true,
+     "namn": "Taktält med hårt aluminiumskal för 2 till 3 personer med teleskopstege"
+    }
+   ]
+  },
+  {
+   "slug": "sminkbord",
+   "namn": "Sminkbord",
+   "foralder": "mobler",
+   "beskrivning": "Sminkbord med spegel, lampor och lådor, sminkbord för barn och sminkpallar.",
+   "namnvakt": "smink",
+   "produkter": [
+    {
+     "id": "0f7021fb-b223-4f86-80dc-825a1683c05f",
+     "lager": false,
+     "namn": "Sminkstol grå i teddytyg – vippfunktion och kromad fot"
+    },
+    {
+     "id": "1857b226-9620-4105-94f1-25cc455753df",
+     "lager": true,
+     "namn": "Sminkbord med tio LED-lampor, spegel i tre delar och sju lådor – 110 cm"
+    },
+    {
+     "id": "223b9ca7-6d94-4320-b61e-f8f9b40275cb",
+     "lager": true,
+     "namn": "Sminkbord med spegel och 12 LED-lampor – sju lådor, eluttag och USB, vitt"
+    },
+    {
+     "id": "34acc52f-d89a-4647-9504-1976cf1d6983",
+     "lager": true,
+     "namn": "Sminkbord för barn i vitt och trä – pall, spegel och låda, 3–6 år"
+    },
+    {
+     "id": "34e4947c-11ab-4d6d-9847-48f6c8dc3c7d",
+     "lager": false,
+     "namn": "Pall till sminkbord i ljusgrå sammet – Ø35 cm, på hjul, sitthöjd 49–61 cm"
+    },
+    {
+     "id": "3df185a4-8ddc-4451-800c-a8da1a849a0e",
+     "lager": true,
+     "namn": "Sminkbord för barn i rosa med pall – avtagbar spegel, blir skrivbord, 3–6 år"
+    },
+    {
+     "id": "3fbd5e8c-7d33-41e1-936f-723ed9efa3eb",
+     "lager": true,
+     "namn": "Sminkbord för barn med hjärtvingar och pall – avtagbar spegel, rosa, från 3 år"
+    },
+    {
+     "id": "46d37df4-86d2-4fef-9345-46439bf544ef",
+     "lager": true,
+     "namn": "Sminkbord för barn 2-i-1 med trefaldig spegel, skrivbord och stol – vitt"
+    },
+    {
+     "id": "4a8a98dd-d104-45f2-9493-31f92a467ae9",
+     "lager": true,
+     "namn": "Sminkbord för barn med spegel och stol – lila, blir skrivbord, 3–8 år"
+    },
+    {
+     "id": "4cc8a7d3-c038-4ab9-bd8f-8661083e67e1",
+     "lager": true,
+     "namn": "Sminkbord med uppfällbar spegel och pall – vitt, 60 × 40 × 129,8 cm"
+    },
+    {
+     "id": "67be1d62-62d3-493c-aa08-25a201cd7560",
+     "lager": false,
+     "namn": "Sminkbord med spegel, låda och sidohylla, vit"
+    },
+    {
+     "id": "6b91821a-de53-4f1e-ba56-d9172d5d3cd9",
+     "lager": true,
+     "namn": "Sminkbord 90 × 144,7 cm med LED-spegel och dold förvaring – vitt"
+    },
+    {
+     "id": "885b6a40-5a4c-4af6-b10a-a7e9a29f49b2",
+     "lager": true,
+     "namn": "Sminkbord 3-i-1 med uppfällbar spegel, lådor och rullpall, vitt"
+    },
+    {
+     "id": "88a841f1-c960-4bae-b408-52ef74c3cdc9",
+     "lager": true,
+     "namn": "Sminkbord för barn med LED-spegel och pall – rosa, två lådor, för 3–8 år"
+    },
+    {
+     "id": "8d2e36a5-77a9-4aab-879a-6b09951b3593",
+     "lager": true,
+     "namn": "Sminkbord med spegel och pall – uppfällbar spegel, 7 fack och låda, vit"
+    },
+    {
+     "id": "94b4242d-ec07-4392-b94e-05ae3559dcf4",
+     "lager": true,
+     "namn": "Kompakt sminkbord med välvd spegel och tre lådor, vitt – 80 × 40 × 135 cm"
+    },
+    {
+     "id": "97fecb99-c433-41ea-8ded-704434b1a1e2",
+     "lager": true,
+     "namn": "Sminkbord för barn med pall och spegel – 3–6 år, låda och rundade hörn"
+    },
+    {
+     "id": "9bde8456-92f8-4a0f-84d0-f4f6252acf70",
+     "lager": true,
+     "namn": "Sminkbord barn med stol – rund spegel, två öppna fack, 3–8 år"
+    },
+    {
+     "id": "a5454821-28f8-4fe7-acdd-73b1dc6bbceb",
+     "lager": true,
+     "namn": "Sminkstol i teddytyg med vippfunktion – kromad fot, sitthöjd 46–56 cm"
+    },
+    {
+     "id": "ab5f2a13-2068-4bce-b9f7-e9e19c268fc3",
+     "lager": true,
+     "namn": "Sminkbord för barn med oval spegel och pall – vitt, två lådor, för 3–8 år"
+    },
+    {
+     "id": "ac2b61dd-2619-444b-a301-7e9dc81c2d7e",
+     "lager": true,
+     "namn": "Sminkbord för barn med LED-spegel, stol och tre plastlådor – vitt och rosa"
+    },
+    {
+     "id": "ac8f9d1b-1883-492f-b598-bfc325f1e350",
+     "lager": true,
+     "namn": "Sminkbord med belyst spegel, två lådor och tre fack, vitt – 80 × 40 × 135 cm"
+    },
+    {
+     "id": "af72a543-76d3-4596-a23e-c9b5fb9508e9",
+     "lager": false,
+     "namn": "Sminkbord med belyst spegel, pall och sex lådor, vitt – 120 × 40 × 140 cm"
+    },
+    {
+     "id": "c61c471d-029f-4c51-b85d-3ddb229962e3",
+     "lager": false,
+     "namn": "Sminkbord för barn med björnspegel och stol – rosa och vitt, stor låda, 3–8 år"
+    },
+    {
+     "id": "c68c2ca0-22de-4a2c-83e6-c20b6234b907",
+     "lager": true,
+     "namn": "Sminkbord för barn med tredelad spegel och pall – vit, 85 cm, för 3–6 år"
+    },
+    {
+     "id": "e0085cd1-6ef6-45ed-b0e4-9ed50893dd1c",
+     "lager": false,
+     "namn": "Kompakt sminkbord med spegel, lådor, hyllor och stoppad pall med förvaring"
+    },
+    {
+     "id": "e128f090-7a97-4359-b937-a5cce6bb613b",
+     "lager": true,
+     "namn": "Sminkbord för barn med pall, akrylspegel, låda och sju tillbehör – rosa"
+    },
+    {
+     "id": "e4a986ad-438e-4090-996f-53863ec7d358",
+     "lager": true,
+     "namn": "Sminkstol rosa i långhårig konstpäls – 360° vridbar, 8,9 kg"
+    },
+    {
+     "id": "e8f7eaed-8dfc-48ba-a3fc-50388ce96931",
+     "lager": false,
+     "namn": "Sminkbord barn 2-i-1 – avtagbar spegel, blir skrivbord, 79,5 cm"
+    },
+    {
+     "id": "f0cf4e31-5487-4f5a-8b24-4fa83505ac06",
+     "lager": true,
+     "namn": "Sminkbord barn – leksakssminkbord med spegel, ljus, ljud och pall, 31 delar"
+    },
+    {
+     "id": "fb0bf4f0-6f67-46ff-b022-4bccd4a4bf5c",
+     "lager": true,
+     "namn": "Sminkpall i teddytyg – rund pall Ø40 cm, 45 cm hög, bär 120 kg"
+    },
+    {
+     "id": "fd6fe91a-643e-4d13-8767-4009a3810981",
+     "lager": true,
+     "namn": "Sminkbord i ekfärg med vridbar spegel och fyra lådor – 90 × 50 × 127,5 cm"
+    }
+   ]
+  },
+  {
+   "slug": "avlastningsbord-konsolbord",
+   "namn": "Avlastningsbord & konsolbord",
+   "foralder": "mobler",
+   "beskrivning": "Smala konsolbord och avlastningsbord till hallen, bakom soffan och mot väggen.",
+   "namnvakt": "konsolbord|avlastningsbord|sidobord",
+   "produkter": [
+    {
+     "id": "01aaa2de-7ba3-4e54-ac6b-10058dce84e1",
+     "lager": true,
+     "namn": "Konsolbord 100 × 30 × 91 cm med upphöjd kant – rustik brun med svart ram"
+    },
+    {
+     "id": "10cd6afb-34b0-40dc-9c9b-4f7dc510fa58",
+     "lager": true,
+     "namn": "Smalt konsolbord 75 cm i marmorlook – 24 cm djupt med justerbara fötter"
+    },
+    {
+     "id": "1a5b0d42-62b4-4ddb-bc7a-c9697f2143e3",
+     "lager": true,
+     "namn": "Smalt sidobord med eluttag och USB, 45 × 18 cm – svart, med tyglåda och hylla"
+    },
+    {
+     "id": "294067d8-d384-4133-8392-588bf0084c32",
+     "lager": true,
+     "namn": "Konsolbord 100 cm i marmorlook"
+    },
+    {
+     "id": "2f734f34-92fe-4d72-bb70-34bec9929a14",
+     "lager": true,
+     "namn": "Konsolbord med fyra nivåer i svart stål, 110 × 30 × 75 cm"
+    },
+    {
+     "id": "31e2fcd8-3cbe-4dbc-af2c-3ab84170ddf4",
+     "lager": true,
+     "namn": "Konsolbord med bordsskiva i marmorlook och guldfärgad metallram, 180 cm"
+    },
+    {
+     "id": "4ac15358-c815-448a-92de-559e3b7e6a59",
+     "lager": true,
+     "namn": "Konsolbord i rotting med två lådor och hylla, 1000 x 300 x 745 mm"
+    },
+    {
+     "id": "52e6079f-6fb4-4c6c-8fad-fe510266925d",
+     "lager": true,
+     "namn": "Lantligt konsolbord 120 x 30 x 80 cm, tre lådor och bottenhylla, vit och brun"
+    },
+    {
+     "id": "64dffca7-5854-457f-b3b5-f20002f7496b",
+     "lager": true,
+     "namn": "Konsolbord i glas med tre nivåer, järnram och tippskydd, 100 cm"
+    },
+    {
+     "id": "66a93bed-d4bf-4c0b-9c4d-584ccdb70c48",
+     "lager": true,
+     "namn": "Konsolbord med glasskiva och guldfärgade X-ben, 114,3 × 45,7 cm"
+    },
+    {
+     "id": "6d5f3ea7-68eb-432e-a9b4-47f4418a1324",
+     "lager": true,
+     "namn": "Konsolbord i stål 90 cm, två plan"
+    },
+    {
+     "id": "73b4c1b4-a862-41bf-9b0c-ec507f692849",
+     "lager": true,
+     "namn": "Smalt konsolbord med konstmarmor och metallram, 100 x 30 x 81 cm"
+    },
+    {
+     "id": "819711b7-4141-42b8-9f40-97c9b4483c36",
+     "lager": false,
+     "namn": "Konsolbord med svart skiva och guldfärgade stålrörsben, 100 × 30 × 81 cm"
+    },
+    {
+     "id": "8ba14f3c-dd34-418c-8a2a-e2db2bc2e936",
+     "lager": true,
+     "namn": "Konsolbord med två lådor i trälook, 100 × 30 × 85 cm"
+    },
+    {
+     "id": "905f6cd8-476d-46cf-8662-72a05799002d",
+     "lager": true,
+     "namn": "Konsolbord 101 cm med tre hyllplan"
+    },
+    {
+     "id": "97b1d071-0dc8-4a9e-a2c8-65da0e4ebd93",
+     "lager": true,
+     "namn": "Avlastningsbord med laddstation – fällbar skiva, två eluttag, USB och USB-C"
+    },
+    {
+     "id": "99b5a965-a3dd-4a14-b17a-ac5f8663c2d3",
+     "lager": true,
+     "namn": "Konsolbord i glas med två nivåer, järnram och tippskydd, 107 cm"
+    },
+    {
+     "id": "9a880464-03d1-40f8-aeeb-21c6a0ade92b",
+     "lager": true,
+     "namn": "Smalt sidobord med tygficka – 49 × 19 × 55 cm, mörkbrunt och svart stål"
+    },
+    {
+     "id": "9b027508-5446-4158-9ba7-dee757578cf2",
+     "lager": true,
+     "namn": "Smalt konsolbord i metall 55 cm, tre plan"
+    },
+    {
+     "id": "9e9d94d4-cf6c-4c83-9982-d86d634252b9",
+     "lager": true,
+     "namn": "Konsolbord 110 cm med två lådor"
+    },
+    {
+     "id": "ad0e62cb-f4a6-4a7d-b477-0d0329a56e34",
+     "lager": true,
+     "namn": "Smalt konsolbord med dolt fack, brun spånskiva, 160 × 35 × 85 cm"
+    },
+    {
+     "id": "add52fb7-8c43-48ae-837d-8e636cf78a94",
+     "lager": true,
+     "namn": "Konsolbord med två lådor i flätad rotting, ljust trä"
+    },
+    {
+     "id": "ba2a1ab2-4745-49cc-917e-51108a6aa5c3",
+     "lager": false,
+     "namn": "Konsolbord i industristil med två lådor, öppen hylla och metallstomme"
+    },
+    {
+     "id": "cd753d3d-4dc7-4f12-a430-82e3ca4e3b47",
+     "lager": true,
+     "namn": "Smalt sidobord med tre glashyllor, 40 × 18 × 62 cm – svart stålram"
+    },
+    {
+     "id": "d4fbca27-fb2d-4ced-a748-ceba8862f787",
+     "lager": true,
+     "namn": "Smalt konsolbord med laddstation – 160 × 20 × 80 cm, brun skiva och svart stål"
+    },
+    {
+     "id": "d8dba09e-f8bf-4eec-a3fe-5c594eb21adf",
+     "lager": false,
+     "namn": "Konsolbord som blir matbord — 48 till 240 cm i fem lägen"
+    },
+    {
+     "id": "de93846e-d008-43aa-bc57-9287c7990c26",
+     "lager": true,
+     "namn": "Konsolbord i rotting med tre lådor och hylla, 130,5 × 30 × 81,5 cm"
+    },
+    {
+     "id": "e37dd9e2-8052-499d-995e-93a614a66b68",
+     "lager": true,
+     "namn": "Konsolbord med låda 80 cm – underrede i stål, 56 cm fritt under"
+    },
+    {
+     "id": "ea9e579b-4704-403a-8b48-1dbce567847f",
+     "lager": true,
+     "namn": "Konsolbord i klar akryl, 964 x 381 x 740 mm"
+    },
+    {
+     "id": "eb364af8-54d8-485d-965c-1f8921390f33",
+     "lager": false,
+     "namn": "Smalt sidobord med tre hyllor och böjd metallram, 60 × 30 × 65 cm"
+    },
+    {
+     "id": "efa4b5d6-af1a-409c-b704-3e3b37851915",
+     "lager": true,
+     "namn": "Smalt sidobord med tre plan och tidningsficka – 18 cm djupt, brun och svart"
+    },
+    {
+     "id": "f1db7935-b913-40eb-8ad5-943568cf1f79",
+     "lager": true,
+     "namn": "Konsolbord i klar akryl med 2 nivåer, 19,3 x 100 x 80 cm"
+    },
+    {
+     "id": "ff10ccf5-8837-43d8-8d33-aa47252a4b3f",
+     "lager": true,
+     "namn": "Smalt sidobord med tre plan – 43 × 18 × 62,5 cm, metallram"
+    }
+   ]
+  },
+  {
+   "slug": "brevlador-paketlador",
+   "namn": "Brevlådor & paketlådor",
+   "foralder": "bygg-renovering",
+   "beskrivning": "Brevlådor och postlådor med lås för vägg och dörr, och paketlådor med inkast för brev och paket.",
+   "namnvakt": "brevlåd|postlåd|paketlåd|paketbrevlåd",
+   "produkter": [
+    {
+     "id": "110d38dc-c6ff-410c-b99d-aae8d7a4fa0b",
+     "lager": true,
+     "namn": "Paketlåda för utomhusbruk 985 mm i svart metall med lås"
+    },
+    {
+     "id": "1273c579-af51-4e8c-9967-07e6ebf33ad3",
+     "lager": true,
+     "namn": "Paketbrevlåda för vägg i förzinkat stål, svart, 35 liter"
+    },
+    {
+     "id": "13e4ca86-5667-4240-ad16-1828823dd9d2",
+     "lager": true,
+     "namn": "Postlåda för montering genom dörren, med inkast, nyckellås och två nycklar, stål"
+    },
+    {
+     "id": "25ad84ab-d352-45da-96ab-6bc0049f8924",
+     "lager": true,
+     "namn": "Paketlåda med kodlås 44 x 35 x 58 cm, vägg eller golv, svart"
+    },
+    {
+     "id": "28cbd076-5252-430a-ba4f-2474bb6fd83d",
+     "lager": true,
+     "namn": "Paketlåda i galvaniserat stål med kodlås, vägg- eller golvmontering, svart"
+    },
+    {
+     "id": "30010d1a-3418-45aa-9ccb-fcbe0a82f93a",
+     "lager": true,
+     "namn": "Brevlåda genom väggen med kodlås, regnskydd och dräneringshål, svart"
+    },
+    {
+     "id": "3352c15c-7120-4c6f-b3da-16c903f354fd",
+     "lager": true,
+     "namn": "Paketlåda i svart metall för utomhusbruk, 1130 mm, med låsbar dörr"
+    },
+    {
+     "id": "35360ea0-90fa-465f-951a-76d758dea236",
+     "lager": true,
+     "namn": "Modern brevlåda i mörkgrått – kuvertfront, lås och tidningshållare"
+    },
+    {
+     "id": "4a23be88-88b0-418e-96ed-f8f041998e6c",
+     "lager": true,
+     "namn": "Paketlåda i metall för utomhusbruk, 1100 mm hög, låsbar, svart"
+    },
+    {
+     "id": "4e02092f-9b8c-4f8c-a3d3-f4eca7e421e4",
+     "lager": true,
+     "namn": "Brevlåda för vägg i förzinkat stål, antracitgrå, 32 × 45 cm"
+    },
+    {
+     "id": "52fcd29d-7f90-42df-9282-84830fb83766",
+     "lager": true,
+     "namn": "Paketbrevlåda väggmonterad 825 mm, låsbar med 6 nycklar, svart metall"
+    },
+    {
+     "id": "593050cc-9e97-4817-9c2a-c0ece1080c71",
+     "lager": true,
+     "namn": "Brevlåda i svart metall med lås och tre fönster – 36,5 × 11,5 × 29 cm"
+    },
+    {
+     "id": "5adc12f2-0606-482a-944b-16567877f78e",
+     "lager": true,
+     "namn": "Paketlåda 112 cm i metall med nyckellås, svart och brun"
+    },
+    {
+     "id": "676e567f-e41e-421d-9831-36c436f27ea2",
+     "lager": true,
+     "namn": "Brevlåda för vägg med tidningshållare – mörkgrå, lås och två nycklar"
+    },
+    {
+     "id": "763652e8-ba99-4664-88ff-5a87038dd0f5",
+     "lager": true,
+     "namn": "Brevlåda genom väggen i stål med lås, mörkgrå"
+    },
+    {
+     "id": "7b28c74a-33b5-4929-85e0-04eddbce2b72",
+     "lager": true,
+     "namn": "Paketlåda för utomhusbruk med brevinkast, lås och stöldskydd, 120 cm hög"
+    },
+    {
+     "id": "838893e9-32e3-4797-8bb2-39f71638ca7c",
+     "lager": true,
+     "namn": "Brevlåda för montering genom dörr i svart stål med kombinationslås, 360 mm hög"
+    },
+    {
+     "id": "87d22b6d-a553-4b7f-82be-69fafd4cfe3d",
+     "lager": true,
+     "namn": "Brevlåda genom dörren med kombinationslås och regnflik, mörkgrå"
+    },
+    {
+     "id": "90339a12-6ab2-4e3c-b463-628fc863d064",
+     "lager": true,
+     "namn": "Väggmonterad brevlåda i stål med kombinationslås, 330 × 178 × 430 mm"
+    },
+    {
+     "id": "b1ffb8bb-015c-4ce5-8dc9-dd40d6bc80ad",
+     "lager": true,
+     "namn": "Brevlådestolpe i pulverlackerat stål, 109,5 cm, vit eller svart"
+    },
+    {
+     "id": "d62e65c7-839e-452a-8f74-824ca4f30a4e",
+     "lager": true,
+     "namn": "Paketlåda i svart metall med brevinkast och lås, 1200 mm"
+    },
+    {
+     "id": "dd13253e-00dd-49e7-b1a0-a93a7d50387a",
+     "lager": true,
+     "namn": "Stående paketbrevlåda med brevinkast, svart stål, 103 cm"
+    },
+    {
+     "id": "dd23b546-1571-48db-b5cb-b3a3569fc797",
+     "lager": true,
+     "namn": "Paketlåda med lås, galvaniserat stål, svart, 98 cm hög"
+    }
+   ]
+  },
+  {
+   "slug": "ismaskiner",
+   "namn": "Ismaskiner",
+   "foralder": "kok-husgerad",
+   "beskrivning": "Ismaskiner till köksbänken, baren och restaurangen, iskrossar och maskiner för snöflingeis.",
+   "namnvakt": "ismaskin|isbitsmaskin|iskross",
+   "produkter": [
+    {
+     "id": "05c841fa-ed40-47b2-97cb-884355d79525",
+     "lager": true,
+     "namn": "Ismaskin kommersiell 204 kg/dygn, maskinhuvud med 182 isfack, stål och PE-plast"
+    },
+    {
+     "id": "172a5258-0fa4-441f-b6b2-841a769a0eae",
+     "lager": true,
+     "namn": "Snöflingeismaskin 20 kg/dygn, svart, 170 W, 0,8 l tank, autorengöring"
+    },
+    {
+     "id": "25152442-8e54-4fc1-a84a-a3bc569d7129",
+     "lager": true,
+     "namn": "Ismaskin kommersiell 163 kg/dygn med 113 kg isbehållare och pekskärm"
+    },
+    {
+     "id": "35c8aa89-392f-4796-8f3b-00a5047a92b9",
+     "lager": true,
+     "namn": "Ismaskin 36 kg per dygn med 6 kg islager, 32 isbitar per omgång"
+    },
+    {
+     "id": "4d322f96-eff2-41e9-8c9e-e84d69836e09",
+     "lager": true,
+     "namn": "Ismaskin kommersiell 136 kg/dygn, maskinhuvud med 132 isfack i rostfritt stål"
+    },
+    {
+     "id": "4eca97db-8306-4759-b9f0-e7a903b44ddc",
+     "lager": true,
+     "namn": "Snöflingeismaskin 80 kg/dygn, 360 W, 1,8 l tank, steglös hastighet 0–100"
+    },
+    {
+     "id": "517661f1-8f5b-477e-8c24-524d68f59394",
+     "lager": true,
+     "namn": "Bänkismaskin i rostfritt stål, 20 kg is per dygn, vattentank på 3,2 liter"
+    },
+    {
+     "id": "687601f4-33a4-42c6-8dc8-a92003d9472c",
+     "lager": true,
+     "namn": "Elektrisk ismaskin för finhackad snöis, 1,8 liter, 300 W, blå"
+    },
+    {
+     "id": "72fa7063-7dbc-4653-a512-d1e89ea666d9",
+     "lager": true,
+     "namn": "Ismaskin kommersiell 250 kg/dygn, maskinhuvud med 182 isfack i rostfritt stål"
+    },
+    {
+     "id": "8ec83375-1b58-4263-9242-3c94c4895165",
+     "lager": true,
+     "namn": "Kommersiell ismaskin 70 kg per dygn i rostfritt stål med LED-display"
+    },
+    {
+     "id": "8efca7bd-96f5-47bd-9a99-43fccd06c083",
+     "lager": true,
+     "namn": "Portabel ismaskin 12 kg per dygn – 9 isbitar på 7 minuter, självrengörande"
+    },
+    {
+     "id": "9b8064a5-74e7-4e14-aff0-3b20454264ff",
+     "lager": true,
+     "namn": "Ismaskin kommersiell 181 kg/dygn, maskinhuvud med 182 isfack, stål 430"
+    },
+    {
+     "id": "aefa1436-2a75-4f91-9aef-f54c1cec826e",
+     "lager": true,
+     "namn": "Kommersiell ismaskin 45 kg per 24 timmar, rostfritt stål, LED-display"
+    },
+    {
+     "id": "b1a4244c-0410-4784-bad8-bd2287e7fd51",
+     "lager": true,
+     "namn": "Isbitsmaskin 20 kg per dygn – 24 isbitar på 14–18 min, självrengörande"
+    },
+    {
+     "id": "b9636502-8246-4f40-8777-e2038fd31859",
+     "lager": true,
+     "namn": "Ismaskin kommersiell 163 kg/dygn, maskinhuvud med 156 isfack och 700 W"
+    },
+    {
+     "id": "b97a2499-c8fb-4ab1-b9c1-7190e359b3f9",
+     "lager": false,
+     "namn": "Ismaskin 40 kg per 24 timmar med 6 kg islager och dubbelt vatteninlopp"
+    },
+    {
+     "id": "c7e6e586-a915-4c14-b8ea-2ae7412dcc72",
+     "lager": true,
+     "namn": "Iskross 300 W med fyra blad, skål och lock, silver"
+    },
+    {
+     "id": "cd30486d-5e78-4199-8ffb-c440a5599610",
+     "lager": true,
+     "namn": "Kommersiell ismaskin 50 kg per dag med 36 iskuber, rostfritt stål"
+    },
+    {
+     "id": "d7a9f71f-127d-4f92-a990-03152c2ef3f6",
+     "lager": true,
+     "namn": "Kommersiell ismaskin 209 kg per 24 timmar med isbehållare på 112 kg"
+    },
+    {
+     "id": "d84f15d7-1435-4f8f-96e2-0cab58a70d91",
+     "lager": true,
+     "namn": "Snöflingeismaskin 40 kg/dygn, 260 W, 1,8 l tank, steglös hastighet 0–100"
+    },
+    {
+     "id": "eabcc3a6-5297-42dc-ba95-ad1813050217",
+     "lager": true,
+     "namn": "Snöflingeismaskin 60 kg/dygn, 260 W, 1,8 l tank, steglös hastighet 0–100"
+    },
+    {
+     "id": "f343333c-e221-4cb5-875a-ef2abae31196",
+     "lager": true,
+     "namn": "Ismaskin kommersiell 204 kg/dygn med 113 kg isbehållare och pekskärm"
+    },
+    {
+     "id": "f751c738-f520-47e9-81b5-eade63ed8e2b",
+     "lager": true,
+     "namn": "Kommersiell ismaskin med isbehållare, 136 kg is per dygn och 132 isbrickor"
+    },
+    {
+     "id": "fd50f49d-b78c-467e-887b-69541737e441",
+     "lager": true,
+     "namn": "Ismaskin för bänkskiva, 11 kg per dag, med isskopa och två isstorlekar"
+    },
+    {
+     "id": "fed49387-5b04-49cc-a504-fe7f6345fbb2",
+     "lager": true,
+     "namn": "Ismaskin kommersiell 59 kg/dygn med 14 kg islager, 50 isbitar per omgång"
+    }
+   ]
+  },
+  {
+   "slug": "kladstallningar",
+   "namn": "Klädställningar",
+   "foralder": "mobler",
+   "beskrivning": "Klädställningar på hjul eller fasta fötter i metall och bambu, med klädstänger och hyllor.",
+   "namnvakt": "klädställ",
+   "produkter": [
+    {
+     "id": "05928e11-f90c-486d-8319-df770026eb73",
+     "lager": true,
+     "namn": "Klädställ i bambu på hjul med två klädstänger och skohylla – 80 × 40 × 160 cm"
+    },
+    {
+     "id": "06d3f6cd-8b60-40aa-b57b-359cffd92dbd",
+     "lager": true,
+     "namn": "Klädställ med sju hyllor och fyra klädstänger, 186,95 × 38 × 192 cm"
+    },
+    {
+     "id": "0a44960f-0625-4be7-8ff6-21e96575f28b",
+     "lager": true,
+     "namn": "Fristående klädställ i kolstål, 4 hängstänger, 8 hyllor, 1740 x 450 x 1800 mm"
+    },
+    {
+     "id": "0f68262a-fcbd-4c3b-95b6-873e0528949d",
+     "lager": true,
+     "namn": "Klädställ i bambu 90 × 30 × 145 cm – klädstång, fyra sidohyllor och övre hylla"
+    },
+    {
+     "id": "1dfb9b0b-3bb3-4414-9308-6ac226d72a9b",
+     "lager": true,
+     "namn": "Öppen klädställning 182 cm med tre stänger"
+    },
+    {
+     "id": "27ae43b2-550e-4284-96ae-2fe6627ed8d8",
+     "lager": true,
+     "namn": "Klädställning i tornform med fyra hyllor och åtta krokar – svart metall, 179 cm"
+    },
+    {
+     "id": "358b50de-1759-4049-a59b-cf233689193b",
+     "lager": true,
+     "namn": "Klädställ i kolstål med fyra hyllor och hängstång, bär 227 kg"
+    },
+    {
+     "id": "3dc622f9-665e-4e12-a55b-2e69ad330b8a",
+     "lager": true,
+     "namn": "Klädställ i bambu med två krokar och skohylla – 116 × 43,5 × 160 cm"
+    },
+    {
+     "id": "49a2b489-40bb-4637-b415-8f97467873d8",
+     "lager": true,
+     "namn": "Klädställning i kolstål med tre hängstänger och sex hyllor, 114 cm bred"
+    },
+    {
+     "id": "56a65248-659f-4fcd-aae0-8166576ea83d",
+     "lager": true,
+     "namn": "Rullande klädställning i kolstål med två hängstänger och två hyllor"
+    },
+    {
+     "id": "5874495d-1f99-40b5-8d9c-8476134b255a",
+     "lager": false,
+     "namn": "Klädställ i bambu på hjul med skohylla och byxstång – 41 × 50 × 105 cm"
+    },
+    {
+     "id": "59b018aa-82f3-4f7e-8c54-a99f698232d7",
+     "lager": true,
+     "namn": "Rullande klädställning i kolstål med sidokrokar och 4 hjul, 90 kg statiskt"
+    },
+    {
+     "id": "5cdc868a-a511-4911-af69-ed8a725ccf47",
+     "lager": true,
+     "namn": "Klädställning på hjul – justerbar höjd 95–170 cm och bredd 86–160 cm, bär 25 kg"
+    },
+    {
+     "id": "61355ceb-57c3-4f29-ab99-3398fa070492",
+     "lager": true,
+     "namn": "Klädställ i bambu på hjul – två kavajgalgar, byxhållare och skohylla"
+    },
+    {
+     "id": "64cf1d1c-60a1-4f54-9bf7-dbd108c79d06",
+     "lager": true,
+     "namn": "Fristående klädställning i svart stål med 6 hyllor och 4 stänger, 363 kg"
+    },
+    {
+     "id": "7c1b5abf-b574-42a8-ad18-c2e045217b89",
+     "lager": true,
+     "namn": "Klädställ med 4 hängstänger och 10 hyllor i svart stål, 193 × 40 × 194 cm"
+    },
+    {
+     "id": "7d9afdf7-469e-4fee-a872-4a2040f05338",
+     "lager": true,
+     "namn": "Klädställ i vit metall på hjul – 79 cm stång och skohylla"
+    },
+    {
+     "id": "81ecd6f2-6542-4003-8a2f-5f45b7dda77d",
+     "lager": true,
+     "namn": "Rullande klädställ i svart kolstål med tre hyllor och två hängstänger, 204 kg"
+    },
+    {
+     "id": "86223d8e-6249-406f-a307-109b009facf7",
+     "lager": true,
+     "namn": "Rullande klädställning med två hängstänger och förvaringskorg i kolstål"
+    },
+    {
+     "id": "94e97a5b-5dfc-4380-9672-787a3aae881c",
+     "lager": true,
+     "namn": "Rullande klädställ med höjdställbar stång 87–145 cm och nedre hylla"
+    },
+    {
+     "id": "9e6bfcdb-fd14-4d57-bf16-f1468bfab71d",
+     "lager": true,
+     "namn": "Klädställ för barn med spegel, klädstång och fem förvaringsytor – vitt"
+    },
+    {
+     "id": "9f786fd8-7da7-4927-9d66-ad1f0e6bd9f1",
+     "lager": true,
+     "namn": "Klädställ på hjul 171 cm med 61 cm stång, fem krokar och skohylla – vitt"
+    },
+    {
+     "id": "a3eed3ef-e105-4d94-b658-8cf8bf91ca06",
+     "lager": true,
+     "namn": "Klädställ på hjul med trådkorg och tre krokar, 175 cm, vit"
+    },
+    {
+     "id": "a86a2e9a-fa84-421a-aecd-5d5ed09a96bf",
+     "lager": true,
+     "namn": "Klädställning för barn i trä med spegel – Montessori utklädningsgarderob, 120 cm"
+    },
+    {
+     "id": "abb75d7f-3bdc-490d-af5f-ab5491ec55d1",
+     "lager": true,
+     "namn": "Rullande klädställning i svart kolstål med tre hyllor, 1162 x 450 x 2040 mm"
+    },
+    {
+     "id": "c65defce-2a8f-4a8a-a280-e94a259f42e0",
+     "lager": true,
+     "namn": "Rullande klädställning med tre hyllplan och sidokrokar, 47 × 43,5 × 180,5 cm"
+    },
+    {
+     "id": "e01d8c16-9a89-492c-9f62-3c22aed29b0a",
+     "lager": false,
+     "namn": "Rullande klädställning i kolstål med två hängstänger och hyllplan, 195,5 cm hög"
+    },
+    {
+     "id": "eb504e79-3058-4172-8de9-ef013766864c",
+     "lager": true,
+     "namn": "Rullande klädställ med två hängstänger, justerbar höjd och längd"
+    },
+    {
+     "id": "f1caa827-a838-4d5f-9588-4143fe8c6042",
+     "lager": true,
+     "namn": "Klädställning i svart stål med skohylla, 1010 × 400 × 1510 mm"
+    },
+    {
+     "id": "f209abee-25bd-4a7c-84a8-4b14010e4ae1",
+     "lager": true,
+     "namn": "Klädställ på hjul med två hängstänger och två hyllor, 915 × 450 × 2040 mm"
+    }
+   ]
+  },
+  {
+   "slug": "fargsprutor",
+   "namn": "Färgsprutor",
+   "foralder": "bygg-renovering",
+   "beskrivning": "Airless färgsprutor, sprutpistoler för tryckluft, tryckbehållare, slangar och munstycken.",
+   "namnvakt": "spruta|sprutpistol|färg",
+   "produkter": [
+    {
+     "id": "07d54a9b-7aac-4a75-bc09-d7a3e14971bf",
+     "lager": true,
+     "namn": "Tryckbehållare för sprutmålning, 2 liter, med två sprutpistoler"
+    },
+    {
+     "id": "25374744-0ede-41d7-8880-208db7e2e60a",
+     "lager": true,
+     "namn": "Membranspruta för färg på vagn, 900 W, 1800 psi, 1,8 l/min"
+    },
+    {
+     "id": "36288b59-0ab8-4b23-956b-2e007a00c955",
+     "lager": true,
+     "namn": "Airless färgspruta på stativ, 650 W, 3000 psi, 1,17 l/min, slang 7,6 m"
+    },
+    {
+     "id": "3846bb0f-8ddb-4308-a838-26ba6a9c6081",
+     "lager": true,
+     "namn": "Färgtryckstank 10 L med sprutpistol, 3 m slangar och tryckmätare"
+    },
+    {
+     "id": "38b49508-4ca2-4651-a937-041dc25397d9",
+     "lager": true,
+     "namn": "Airless färgspruta med vagn och membranpump, 1800 W, 22,75 MPa"
+    },
+    {
+     "id": "3d1cc5ca-e795-485e-80b8-75f9fd71f39a",
+     "lager": true,
+     "namn": "HVLP-sprutpistol med 600 ml färgkopp och 3 munstycken (1,3, 1,4 och 1,7 mm)"
+    },
+    {
+     "id": "3f957b1a-a72d-42a0-bd6b-30103cd7debf",
+     "lager": true,
+     "namn": "Luftlös färgspruta på 2000 W med stativ, 9 m högtrycksslang och sprutpistol"
+    },
+    {
+     "id": "43abb9d4-0ff3-4413-8537-58637c534c2c",
+     "lager": true,
+     "namn": "Airless sprutpistol 3600 psi med munstycke 517 och filter"
+    },
+    {
+     "id": "475c15b3-bacb-4e9e-b805-17e652382ba2",
+     "lager": true,
+     "namn": "Airless färgspruta med vagn och membranpump, 1700 W, 3000 psi"
+    },
+    {
+     "id": "49f39047-20f7-418f-9888-3b4c6afb88e7",
+     "lager": true,
+     "namn": "Airless slangsats med sprutpistol, fem munstycken och stänger, 3600 psi"
+    },
+    {
+     "id": "5382379f-b56b-432b-97e8-e3020574af8a",
+     "lager": true,
+     "namn": "Högtrycksslang för färgspruta, 7,62 m, 1/4 tum, 4350 psi"
+    },
+    {
+     "id": "5d90fd93-ca6e-478c-8fa4-cc764950bd38",
+     "lager": true,
+     "namn": "Färgtryckbehållare 10 liter med två sprutpistoler, 1,5 och 4 mm"
+    },
+    {
+     "id": "615b5f7b-1df3-4fbe-9985-a473c6f96cfa",
+     "lager": true,
+     "namn": "LVLP luftsprutpistol med kopp på 600 ml och 3 munstycken, 1,3/1,4/1,7 mm"
+    },
+    {
+     "id": "63297fbc-0d99-4b6b-b391-d2f00a42d124",
+     "lager": true,
+     "namn": "Airless färgspruta med vagn och membranpump, 1500 W, 2800 psi"
+    },
+    {
+     "id": "681e92a8-b11d-4364-b10b-00504f123287",
+     "lager": true,
+     "namn": "Airless färgspruta 2200 W med 9 m högtrycksslang och förlängningsstång"
+    },
+    {
+     "id": "6babedad-3768-4666-bae4-482c9b821d54",
+     "lager": true,
+     "namn": "Membranspruta för färg på vagn, 2000 W, 3300 psi, 3,5 l/min"
+    },
+    {
+     "id": "71cee64a-7b48-4dd0-a893-b9b9540f5780",
+     "lager": true,
+     "namn": "Airless färgspruta på orange vagn, 1100 W, 9 m slang"
+    },
+    {
+     "id": "75019757-55ce-4c99-8676-465ddf29ff1e",
+     "lager": true,
+     "namn": "Färgtryckbehållare 20 liter med hjul, justerbart tryck upp till 70 psi"
+    },
+    {
+     "id": "796c5ddc-3733-4871-9d6f-f667382e1a2a",
+     "lager": true,
+     "namn": "Högtrycksslang för färgspruta 15 m, 1/4 tum, upp till 300 bar"
+    },
+    {
+     "id": "7ce067c0-7fea-42f5-981c-5bb114caa4f2",
+     "lager": true,
+     "namn": "Airless sprutpistol med slang på 50 fot, förlängningsstång och spets, 3600 PSI"
+    },
+    {
+     "id": "7f6302fb-51b7-4754-83dd-5bb10db88e1a",
+     "lager": true,
+     "namn": "Färgbehållare med tryck, 2 liter, sprutpistol 1,8 mm, slangar 3 m, max 45 psi"
+    },
+    {
+     "id": "8688ac23-7425-4d68-a59c-01b34872fd43",
+     "lager": true,
+     "namn": "Airless färgspruta 3000 PSI – elektrisk målarspruta 750W/950W för vägg och tak"
+    },
+    {
+     "id": "9b21a3d1-8079-4529-b239-c46b638288fc",
+     "lager": true,
+     "namn": "Färgtryckbehållare 30 liter med omrörare, justerbart tryck upp till 70 psi"
+    },
+    {
+     "id": "a4f4ffcb-0e2f-4015-a958-4713fccf4996",
+     "lager": true,
+     "namn": "Airless färgspruta 1500 W på vagn, 3300 psi, 5 munstycken"
+    },
+    {
+     "id": "a9350d6e-0534-4dee-8670-850d034fb830",
+     "lager": true,
+     "namn": "3-delat luftsprutpistolset, munstycken 1,0/1,4/1,8 mm, koppar 100/1000/1000 ml"
+    },
+    {
+     "id": "acba9ece-4985-40e0-9437-13729865ed5b",
+     "lager": true,
+     "namn": "Tryckbehållare för sprayfärg 15 liter med sprutpistol och slangar"
+    },
+    {
+     "id": "b4c197dd-6dfc-49d0-8a5f-ed5014b14a1d",
+     "lager": true,
+     "namn": "Sifonmatad sprutpistol med munstycke på 1,8 mm och färgkopp på 1000 ml"
+    },
+    {
+     "id": "b634a1c1-39d8-4e6b-9ca2-555faba00512",
+     "lager": true,
+     "namn": "Airless färgspruta 1500 W med 9 m slang och förlängning"
+    },
+    {
+     "id": "bd650733-9337-4da9-9e5f-1816f45623b2",
+     "lager": true,
+     "namn": "Tryckbehållare för sprayfärg 10 liter med automatisk omrörning"
+    },
+    {
+     "id": "c422fa2b-b9b0-436e-91c1-099fd800fe97",
+     "lager": true,
+     "namn": "Airless sprutpistol 3600 psi med fem munstycken, filter och borste"
+    },
+    {
+     "id": "c549556c-5123-435a-83f8-a38eee6fef35",
+     "lager": true,
+     "namn": "Airless-färgspruta 1500 W med 9 m högtrycksslang och sprutpistol"
+    },
+    {
+     "id": "c7fb1db0-6959-45bc-88b9-69eeff2e6b31",
+     "lager": true,
+     "namn": "Airless färgspruta med vagn, 1100 W, membranpump och 10 m slang"
+    },
+    {
+     "id": "d62b0a3d-9e4d-448e-9f0c-9b93a5220b3c",
+     "lager": true,
+     "namn": "Luftsprutpistol för texturering med behållare på 4,5 liter och 3 munstycken"
+    },
+    {
+     "id": "de994154-29c0-4867-9e3f-3517f84937c7",
+     "lager": true,
+     "namn": "Luftlös färgspruta på 1800 W med 9 m högtrycksslang och förlängningsstång"
+    },
+    {
+     "id": "ea2d93a5-2e4f-4c04-8c4c-a5ee397945dc",
+     "lager": true,
+     "namn": "Färgtrycksbehållare 30 liter med automatisk omrörning och sprutpistol"
+    },
+    {
+     "id": "f1d88e03-5ef7-4984-96df-88c6883f44c4",
+     "lager": true,
+     "namn": "Färgtryckbehållare 10 liter med manometer, max 70 psi"
+    }
+   ]
+  },
+  {
+   "slug": "diskhoar-diskbankar",
+   "namn": "Diskhoar & diskbänkar",
+   "foralder": "bygg-renovering",
+   "beskrivning": "Diskhoar i rostfritt stål och granitkomposit och fristående rostfria diskbänkar med kran.",
+   "namnvakt": "diskho|diskbänk",
+   "produkter": [
+    {
+     "id": "01755211-95e0-4200-b001-85d9e59d1db9",
+     "lager": true,
+     "namn": "Fristående diskbänk i rostfritt stål med blandare och hylla, 100 cm"
+    },
+    {
+     "id": "09912085-dbb7-485e-b622-7748195d7ac9",
+     "lager": true,
+     "namn": "Diskho med tre fack i rostfritt stål 304, 254 x 356 x 254 mm per fack"
+    },
+    {
+     "id": "0f9051b6-9206-4655-aeca-eb61f2d8bc97",
+     "lager": true,
+     "namn": "Rullande diskbänk i rostfritt stål med diskho, kran och hjul, 1000 x 500 mm"
+    },
+    {
+     "id": "2f886c90-e3ef-41ad-a56c-f7a1913a5830",
+     "lager": true,
+     "namn": "Undermonterad diskho i svart granitkomposit med tillbehör, 76,2 × 45,7 cm"
+    },
+    {
+     "id": "3175a4b6-2555-4e02-979e-081ae7c92293",
+     "lager": true,
+     "namn": "Utomhusdiskbänk i rostfritt stål med blandare, 100 × 51,5 × 100 cm"
+    },
+    {
+     "id": "34cca494-98a0-4e16-abb9-4749e39fdb1e",
+     "lager": true,
+     "namn": "Undermonterad diskho 76 × 43 cm i rostfritt stål 304 med avloppskit"
+    },
+    {
+     "id": "3bca8bd4-f77b-4f5d-890b-df56f61bbcc8",
+     "lager": true,
+     "namn": "Undermonterad diskho i rostfritt stål med en ho, 850 × 450 × 190 mm"
+    },
+    {
+     "id": "3c37aa5f-9de4-48a8-a0ff-2558c1db772f",
+     "lager": true,
+     "namn": "Rostfri diskbänk med låda, kran och underhylla 1000 x 500 x 940 mm"
+    },
+    {
+     "id": "438331b5-3d1e-43e5-91dd-d0b3fac8aefd",
+     "lager": true,
+     "namn": "Diskbänk i rostfritt stål med en ho, kran och skåp med skjutdörrar"
+    },
+    {
+     "id": "4bca4fb8-44f9-48fc-a5d1-d9bc39403bc5",
+     "lager": true,
+     "namn": "Fristående diskbänk i rostfritt stål med kran och hylla"
+    },
+    {
+     "id": "4ee9db1c-f5fd-4d30-a5cd-27f8cb959cbe",
+     "lager": true,
+     "namn": "Svart diskho 85 x 46 cm med vattenfallskran, skärbräda och tillbehör"
+    },
+    {
+     "id": "7bd892fd-0686-4c9f-a712-4689c595214b",
+     "lager": true,
+     "namn": "Arbetsbänk i rostfritt stål med diskho, kran och hjul, 1200 × 500 × 1055 mm"
+    },
+    {
+     "id": "8081495c-5452-4365-aff6-328b3f373884",
+     "lager": true,
+     "namn": "Toppmonterad diskho 84 cm i svart granitkomposit med galler"
+    },
+    {
+     "id": "825102b5-e003-44ac-9a5e-5fe36959ce41",
+     "lager": true,
+     "namn": "Diskho i rostfritt stål med ett fack, högt stänkskydd och justerbara fötter"
+    },
+    {
+     "id": "8a5b956e-03d9-4a53-86d0-8e8b29b5725b",
+     "lager": true,
+     "namn": "Toppmonterad diskho i rostfritt stål 304, 55 x 45 cm"
+    },
+    {
+     "id": "927e0efa-a07e-4beb-a452-f67392459072",
+     "lager": true,
+     "namn": "Diskho i rostfritt stål med 1 fack, kran och ben, fristående, 145 liter"
+    },
+    {
+     "id": "99510380-0f74-4cdd-804a-76c7ddfbf1d1",
+     "lager": true,
+     "namn": "Fristående diskho i rostfritt stål med 1 fack, kran och ben, 533,4 × 1041 mm"
+    },
+    {
+     "id": "9acf5c55-ac24-4168-b5d8-af6eca5b7ab2",
+     "lager": true,
+     "namn": "Rostfri diskbänk med kran och underhylla 1000 x 500 x 940 mm"
+    },
+    {
+     "id": "9b0b0d3e-967c-48fe-8265-c35997065cc8",
+     "lager": true,
+     "namn": "Toppmonterad diskbänk i rostfritt stål 304, svart, 55 × 45 cm, djup 19 cm"
+    },
+    {
+     "id": "9ca9fba1-8a4e-443a-9286-47e1d8caddac",
+     "lager": true,
+     "namn": "Diskho med frontlucka i rostfritt stål, 30, 33 eller 36 tum"
+    },
+    {
+     "id": "a2ca56d1-b964-41b0-91ec-9fc1cadb1848",
+     "lager": true,
+     "namn": "Diskho 68 × 45 cm, toppmonterad, svart rostfritt stål, med avloppskit"
+    },
+    {
+     "id": "a647cb77-de64-4f1e-a726-b449eac848ee",
+     "lager": true,
+     "namn": "Köksdiskbänk i svart granitkomposit, ett kar, 635 × 559 × 254 mm, toppmonterad"
+    },
+    {
+     "id": "aa3786b0-3062-4270-916c-378026207b8e",
+     "lager": true,
+     "namn": "Undermonterad diskho i rostfritt stål, 70 x 43 cm"
+    },
+    {
+     "id": "add52ca7-6bb5-42b4-8bf5-c47feb236387",
+     "lager": true,
+     "namn": "Diskbänk med skåp i rostfritt stål, 1160 mm, blandare och slangar"
+    },
+    {
+     "id": "baad806e-32f6-474c-a0b6-764a4aeee767",
+     "lager": true,
+     "namn": "Fristående diskbänk i rostfritt stål med kran, 1200 x 500 x 940 mm"
+    },
+    {
+     "id": "bc305349-6c6f-47a3-8a44-f2c0d0557937",
+     "lager": true,
+     "namn": "Fristående diskho i rostfritt stål med kran och hylla, 1000 x 500 x 940 mm"
+    },
+    {
+     "id": "bedf5db6-beaf-400e-bd42-f4b1a07acffa",
+     "lager": true,
+     "namn": "Toppmonterad diskho 40 x 45 cm, svart rostfritt stål 304, med avloppskit"
+    },
+    {
+     "id": "c2f9f432-cd40-4235-8dea-654c9e38d91a",
+     "lager": true,
+     "namn": "Diskho 85 x 45 cm i rostfritt stål med enkel ho och sil"
+    },
+    {
+     "id": "d5ae66f1-0bcd-4980-91a0-dcaf67ba6c3f",
+     "lager": true,
+     "namn": "Toppmonterad diskho i rostfritt stål 304, 400 x 450 mm, med avloppskit"
+    },
+    {
+     "id": "d943e05e-2e93-47d3-9ac1-bd4533ba6223",
+     "lager": true,
+     "namn": "Fristående diskho i rostfritt stål med kran, ett fack och hylla"
+    },
+    {
+     "id": "f2a4ecda-6f36-4a0f-9738-576aec4e6983",
+     "lager": true,
+     "namn": "Diskho med tre fack i 304 rostfritt stål med avrinningsbrädor och stänkskydd"
+    },
+    {
+     "id": "f34b53ad-0830-4882-aca3-f4954339ed82",
+     "lager": true,
+     "namn": "Fristående diskho i rostfritt stål med kran och ben, en ho"
+    },
+    {
+     "id": "fc8895be-2fbe-42f1-b0b4-130c3993a06d",
+     "lager": true,
+     "namn": "Diskho i rostfritt stål med låda, kran och hyllplan, 1200 × 500 × 940 mm"
+    },
+    {
+     "id": "fd850ac1-f489-443a-a4e1-3e40466ca436",
+     "lager": true,
+     "namn": "Diskbänk i rostfritt stål med kran och två hyllplan, 1200 × 500 × 940 mm"
+    },
+    {
+     "id": "feceafb4-b333-46e2-a958-71923d107317",
+     "lager": true,
+     "namn": "Diskho med tre hoar i rostfritt stål, 152 cm, med kran"
+    }
+   ]
+  },
+  {
+   "slug": "gungstolar",
+   "namn": "Gungstolar",
+   "foralder": "mobler",
+   "beskrivning": "Gungstolar och gungfåtöljer för vardagsrummet, barnrummet och uteplatsen.",
+   "namnvakt": "gung",
+   "produkter": [
+    {
+     "id": "081f82f1-b8b1-4b34-a908-f203c9176947",
+     "lager": true,
+     "namn": "Gungstol i chenille med medar i bok – 53 cm bred sits, bär 120 kg"
+    },
+    {
+     "id": "17607420-b1e1-4cae-88b2-ae1e97803690",
+     "lager": false,
+     "namn": "Gungstol i mörkgrå sammetslook med rutstickad rygg, armstöd och träkurvor"
+    },
+    {
+     "id": "25405611-c72d-4428-b5e8-e4c3bf6794a9",
+     "lager": true,
+     "namn": "Gungstol i manchester med bokmedar – rygg 66 cm, bär 120 kg"
+    },
+    {
+     "id": "26e5897c-968c-4c9e-abeb-cb78bc61b1b8",
+     "lager": true,
+     "namn": "Gungstol i gräddvit bouclé med ergonomisk rygg och trästomme"
+    },
+    {
+     "id": "2c0f466e-a770-422a-84c2-de374626862c",
+     "lager": true,
+     "namn": "Gungstol med fotpall i fleece – öronlappsrygg, nackkudde och medar i bok"
+    },
+    {
+     "id": "2d1834ff-5bd8-4bc0-860a-d7fe932009a1",
+     "lager": true,
+     "namn": "Gungstol med fällbar rygg i tre lägen och dolt fotstöd"
+    },
+    {
+     "id": "2e3ae7be-0ac1-4a54-aa66-4bb2c937b3ac",
+     "lager": true,
+     "namn": "Gungstolar för uteplatsen i HIPS, set om två, svarta, bär 180 kg"
+    },
+    {
+     "id": "2fdb6aae-599c-4c3f-939d-fde34b6b30a7",
+     "lager": true,
+     "namn": "Gungstol för barn i teddytyg med regnbåge, 50 × 45 × 44 cm"
+    },
+    {
+     "id": "3b1f93c0-6df7-4230-b614-cad2f40a50be",
+     "lager": true,
+     "namn": "Gungstol för trädgård och balkong, mörkgrå metall med nätsits"
+    },
+    {
+     "id": "3fb45f4f-6d8d-4606-be11-42792ddfa8a1",
+     "lager": true,
+     "namn": "Gungstol med pall i gräddvit linnelook – bär 150 kg"
+    },
+    {
+     "id": "477cba23-8e09-4fde-866a-051bcab22bdb",
+     "lager": true,
+     "namn": "Gungstol i grått mikrofibertyg med fotstöd i fyra lägen och sidoficka – stålram"
+    },
+    {
+     "id": "48432e48-5261-4508-9ee7-5b876c108497",
+     "lager": true,
+     "namn": "Gungstol i mörkgrå sammet med rutstickad rygg och bokmedar"
+    },
+    {
+     "id": "4f975ee9-143a-49ae-81a2-76af7751c216",
+     "lager": true,
+     "namn": "Gungfåtölj med utdragbart fotstöd i grå linnelook – tål 120 kg"
+    },
+    {
+     "id": "4f98b924-3803-473c-b68a-76996e751e60",
+     "lager": true,
+     "namn": "Gungstol i gräddvitt teddytyg med knappad rygg och gummiträmedar"
+    },
+    {
+     "id": "501e19f4-e4d2-4889-a22f-beeb5efdced8",
+     "lager": true,
+     "namn": "Gungfåtölj i linnelook med fotstöd i fem lägen – 12 cm dyna"
+    },
+    {
+     "id": "51d0bf3f-758c-4f2d-ba0d-78518862551e",
+     "lager": true,
+     "namn": "Gungstol med fotpall i grå linnelook – rutstickad rygg, bär 130 kg"
+    },
+    {
+     "id": "57807680-2d9c-421f-9591-818fc7bbff76",
+     "lager": false,
+     "namn": "Gungstol i manchester med sidofickor och 11° gungvinkel"
+    },
+    {
+     "id": "5934c050-0d3f-42e2-9fe9-677f454a3f13",
+     "lager": true,
+     "namn": "Gungfåtölj med fotstöd i grå linnelook – björkplywood, bär 120 kg"
+    },
+    {
+     "id": "5937d12b-a566-4905-af94-41ced4e62340",
+     "lager": true,
+     "namn": "Klassisk gungstol i gummiträ med löstagbar ländkudde"
+    },
+    {
+     "id": "5a1e8d57-a54e-473d-a37a-3192b4086f8a",
+     "lager": true,
+     "namn": "Gungstol med nackstöd i sammet – medar i gummiträ, bär 120 kg"
+    },
+    {
+     "id": "63f3a60f-b97f-4d98-820b-1dd89079344a",
+     "lager": true,
+     "namn": "Bred gungstol i chenille med stålbas – 80 cm"
+    },
+    {
+     "id": "67a84f9e-7a47-42cc-920e-3ea75b600e3e",
+     "lager": true,
+     "namn": "Gungstol med massage i åtta punkter och ländvärme"
+    },
+    {
+     "id": "6c50fee9-69c4-4af6-b12e-3267aeea6c2e",
+     "lager": true,
+     "namn": "Gungstol med fotpall i linnelook – bär 130 kg"
+    },
+    {
+     "id": "790934c8-3ee3-4690-a989-07d506020a32",
+     "lager": true,
+     "namn": "Gungstol utomhus 155 cm – zero gravity och avtagbar nackkudde"
+    },
+    {
+     "id": "87ef1108-da80-498d-9d97-ca7ed5ce0f8b",
+     "lager": true,
+     "namn": "Gungstolsset med två gungstolar och sidobord i konstrotting – 63 × 82 × 75 cm"
+    },
+    {
+     "id": "8a7d899f-7081-40c7-b6e1-5b5c47844aa5",
+     "lager": true,
+     "namn": "Barngungstol i imiterat lammskinn med rygg- och armstöd – för barn 1,5–3 år"
+    },
+    {
+     "id": "8b0b8e65-be07-4cd8-a700-05bee3211b48",
+     "lager": false,
+     "namn": "Gungstol i granträ för trädgård och balkong – hög rygg, tål 113 kg"
+    },
+    {
+     "id": "8bd5cc30-6600-4c3f-9835-1e5f1ac2175f",
+     "lager": true,
+     "namn": "Gungfåtölj med fotstöd i fem lägen – 12 cm dyna, björk"
+    },
+    {
+     "id": "8e7a2b9a-1a5f-405a-a4fd-b3a80f945deb",
+     "lager": false,
+     "namn": "Gungstol med fickor i krämvit flanell – ram i gummiträ, 27 cm tjock sits"
+    },
+    {
+     "id": "944c3385-462f-4d19-8dd5-db0fa9954c7f",
+     "lager": true,
+     "namn": "Gungstol med 60 cm bred sits, ländkudde och sidoficka"
+    },
+    {
+     "id": "9c1889f1-45fa-4a19-9c15-667180a579f2",
+     "lager": true,
+     "namn": "Gungande fåtölj med fotpall, rygg till 135° – gräddvit"
+    },
+    {
+     "id": "9ee68df3-f9a6-461b-bdce-f4749d8c0eb5",
+     "lager": true,
+     "namn": "Gungstol med glidfunktion för uteplatsen"
+    },
+    {
+     "id": "a1553dc1-e2bb-469c-9cc1-774261dc6a05",
+     "lager": false,
+     "namn": "Gungstol i massivt granträ för trädgården – ergonomiskt formad, med armstöd"
+    },
+    {
+     "id": "aa474a47-99c1-4a6a-8eb7-576a7213bc58",
+     "lager": true,
+     "namn": "Gungstol med fotstöd i fem lägen – böjd ram i björkfaner, bär 120 kg"
+    },
+    {
+     "id": "b4441140-5eaa-48de-b761-b24918b2887c",
+     "lager": true,
+     "namn": "Gungstol i teddytyg med rutstickad rygg och medar i gummiträ – bär 120 kg"
+    },
+    {
+     "id": "ba0697d5-a1d3-47cd-aa09-baaaacdd57e3",
+     "lager": true,
+     "namn": "Gungstol i grå PE-rotting med grågrön sittdyna för trädgård och terrass"
+    },
+    {
+     "id": "bbcb8f31-ec87-4c4e-892f-976c9a9b49dd",
+     "lager": true,
+     "namn": "Armlös gungstol i ljusgrå linnelook – 72 cm bred sits, avtagbart överdrag"
+    },
+    {
+     "id": "bc32d396-5436-4dd5-8275-44b8cfa4c71f",
+     "lager": true,
+     "namn": "Gungstol i teddyfleece med bokmedar – bär 120 kg, rygg 66 cm"
+    },
+    {
+     "id": "bde44d3c-98dd-499b-8b5f-335be7e8221e",
+     "lager": true,
+     "namn": "Gungstol i grått teddytyg med sidoficka – helt stativ i metall"
+    },
+    {
+     "id": "c6ea520e-081b-4705-89ed-61ac70702265",
+     "lager": true,
+     "namn": "Gungstol i teddyfleece med träram – bär 150 kg"
+    },
+    {
+     "id": "ceb8d80c-4b4b-4b6d-9522-e45f07f59046",
+     "lager": true,
+     "namn": "Gungstol i gräddvitt teddytyg med sidofickor – 21 cm tjock sits"
+    },
+    {
+     "id": "d551aa1d-156a-49d8-b84b-616f813cf6b4",
+     "lager": true,
+     "namn": "Gungfåtölj med lös fotpall i linnelook – sits 48 × 48 cm, bär 120 kg"
+    },
+    {
+     "id": "ea30c358-73a1-43a1-9886-03c39fd40d83",
+     "lager": true,
+     "namn": "Gungstol i akaciaträ med hög rygg och dynor – 60 × 89 × 107 cm"
+    },
+    {
+     "id": "f642ba45-e23b-4c75-a772-29a52ef14cb3",
+     "lager": true,
+     "namn": "Gungstol med fotpall i vitt fleece – gungar 90–130 grader"
+    },
+    {
+     "id": "fbba0de8-8b11-4c9c-ac90-2c34632516e8",
+     "lager": true,
+     "namn": "Gungfåtölj med fotpall i konstläder, 135°"
+    }
+   ]
+  },
+  {
+   "slug": "hundtrappor-hundramper",
+   "namn": "Hundtrappor & hundramper",
+   "foralder": "husdjur",
+   "beskrivning": "Hundtrappor och hundramper till soffan, sängen och bilen, och trappor för katter.",
+   "namnvakt": "trappa|ramp",
+   "produkter": [
+    {
+     "id": "03406b33-a231-4a51-8f5f-b2d51cba6029",
+     "lager": true,
+     "namn": "Husdjurstrappa med fyra steg i plysch – 60 cm hög, bär 10 kg"
+    },
+    {
+     "id": "03715963-a864-4dd0-a120-eda1452bc17d",
+     "lager": true,
+     "namn": "Hopfällbar hundtrappa med förvaring – 3 steg, gräddvit"
+    },
+    {
+     "id": "087f923b-e390-4ceb-8062-93feb2ff4096",
+     "lager": true,
+     "namn": "Husdjurstrappa med kattgrotta och förvaring i ljusgrått tyg – 40,5 cm hög"
+    },
+    {
+     "id": "09b769c4-5e34-4863-b6e1-12f88f9f2b13",
+     "lager": true,
+     "namn": "Hundtrappa för bil, 5 steg, hopfällbar, upp till 90 kg"
+    },
+    {
+     "id": "11436227-fd8c-4e88-ab5d-3aaf2eb9f932",
+     "lager": true,
+     "namn": "Hopfällbar husdjurstrappa 2 steg i mörkt konstläder"
+    },
+    {
+     "id": "16f4632f-271f-4adb-8f4b-2488edbce54f",
+     "lager": true,
+     "namn": "Hopfällbar bilramp för hund i aluminium, 180 cm, mörkgrå"
+    },
+    {
+     "id": "1ae60dbc-2a66-4211-9bd7-be8323576d26",
+     "lager": true,
+     "namn": "Kattrappa med fyra steg, koja under trappan och lekboll"
+    },
+    {
+     "id": "1b308688-b88d-470f-8299-dedacfab5d85",
+     "lager": true,
+     "namn": "Hundtrappa för bilar med 4 steg, hopfällbar i aluminium, 4,16 kg"
+    },
+    {
+     "id": "1b64abde-77db-471e-ad4e-3b26e69c5bc3",
+     "lager": false,
+     "namn": "Hundramp med plattform 125 cm – 35,5 cm hög, max 50 kg"
+    },
+    {
+     "id": "1c7269b1-af06-4e08-afe9-de45fd65f3e4",
+     "lager": true,
+     "namn": "Djurtrappa med tre steg för katt och liten hund – 45 × 35 × 34 cm, beige plysch"
+    },
+    {
+     "id": "2166c50f-fbda-4171-ac2d-514e3a881459",
+     "lager": true,
+     "namn": "Hopfällbar hundtrappa till bil – tio steg, fyra halklister och 25 kg maxlast"
+    },
+    {
+     "id": "22a3c252-d71b-4a31-b5e3-c9b4b584e608",
+     "lager": true,
+     "namn": "Kattrappa i stål med klösbräda av sisal, tre steg och boll – 53 cm hög"
+    },
+    {
+     "id": "2a897617-3134-4234-98c9-354303319dbf",
+     "lager": true,
+     "namn": "Hundtrappa i ekfärgat trä med tre steg för små hundar – 30 cm hög"
+    },
+    {
+     "id": "2d2fced3-64b8-4723-8d67-83d6cca7fa2d",
+     "lager": true,
+     "namn": "Hopfällbar hundtrappa i furu med 4 steg, 630 × 470 × 490 mm"
+    },
+    {
+     "id": "314d4582-40f9-49e2-a831-07db7ade940e",
+     "lager": false,
+     "namn": "Hundramp i furu, höjdjusterbar och vikbar, med räcken – upp till 40 kg"
+    },
+    {
+     "id": "35fb9fdb-2b05-45f6-8453-1fd758429650",
+     "lager": false,
+     "namn": "Hopfällbar hundramp för bil, 180 × 50,8 cm, svart oxfordtyg, 113 kg"
+    },
+    {
+     "id": "3838c362-b516-4809-93c3-1d0c191e6da5",
+     "lager": true,
+     "namn": "Hopfällbar hundramp för bil, 160 x 43,2 cm, bär upp till 113 kg"
+    },
+    {
+     "id": "42b4e41e-e027-471b-b5ab-e9ff9296cdfe",
+     "lager": true,
+     "namn": "Hundtrappa i trä med 2 steg, hopfällbar, 370 × 470 × 260 mm"
+    },
+    {
+     "id": "47557bfd-5329-44d6-9ead-c5258d546e63",
+     "lager": true,
+     "namn": "Hopfällbar hundtrappa för bil med 4 steg och två justerbara höjdlägen"
+    },
+    {
+     "id": "4c25eb86-8fba-42d5-a22f-0e399ea2e72d",
+     "lager": true,
+     "namn": "Husdjurstrappa 4 steg med sisalstolpar – 59 cm, max 50 kg"
+    },
+    {
+     "id": "4d9ba658-4d60-44b0-af6b-2e29b4968f9f",
+     "lager": true,
+     "namn": "Kattrappa med klösstolpar och boll – tre eller fyra steg, för djur under 4,5 kg"
+    },
+    {
+     "id": "4edd020d-ca3a-4fb3-a1f1-9eb6a69ac57e",
+     "lager": true,
+     "namn": "Hopfällbar hundramp i furu för säng och soffa, 6 höjder 35–70 cm, bär 250 lbs"
+    },
+    {
+     "id": "524523c2-cf9a-4710-8bc2-02acc26fe0da",
+     "lager": true,
+     "namn": "Hundramper för trappor, 4-pack, i trä med filtyta"
+    },
+    {
+     "id": "543b9076-943e-46c3-85a0-9dbbfbb90965",
+     "lager": true,
+     "namn": "Hundtrappa för små hundar och katter – avtagbart plyschöverdrag"
+    },
+    {
+     "id": "559c8aad-e4f7-43a9-a2e8-c31df46c9705",
+     "lager": true,
+     "namn": "Hundtrappa i grått med två, tre eller fyra steg – tvättbart överdrag"
+    },
+    {
+     "id": "5b591046-53bf-4481-80d1-de48e6ea27c5",
+     "lager": true,
+     "namn": "Hundtrappa i trä med 3 steg, hopfällbar, 510 × 470 × 370 mm"
+    },
+    {
+     "id": "5b73bead-f56f-4f95-b20b-89218d6e8c7d",
+     "lager": true,
+     "namn": "Hundtrappa med förvaring 3 steg – mattklädd trappa för hund och katt"
+    },
+    {
+     "id": "664f280b-5d91-4c94-8da6-8098bfb74301",
+     "lager": false,
+     "namn": "Hundramp i furu med plattform och tre avtagbara räcken – upp till 30 kg"
+    },
+    {
+     "id": "68f93b33-8b6b-478b-b06d-45a448ac9fa0",
+     "lager": true,
+     "namn": "Vikbar husdjurstrappa med 4 steg och halkskyddsmatta"
+    },
+    {
+     "id": "71e8e879-f162-4d1f-a0b3-5d0e6acedce4",
+     "lager": true,
+     "namn": "Husdjurstrappa i skum med avtagbart steg – 39 cm, max 15 kg"
+    },
+    {
+     "id": "731926db-68b9-4bf3-811b-f64c924b8cbc",
+     "lager": true,
+     "namn": "Hundramp för bil, fyrfaldig i aluminium, 180 cm, för hundar upp till 50 kg"
+    },
+    {
+     "id": "762cc411-d74a-400b-b796-64e442af7f72",
+     "lager": true,
+     "namn": "Kattrappa 3 steg i bouclé – 34 cm, max 10 kg"
+    },
+    {
+     "id": "7ab55140-6948-45cc-b5e3-f557a7d61dd4",
+     "lager": true,
+     "namn": "Hundtrappa för bil 4 steg, hopfällbar med konstgräs"
+    },
+    {
+     "id": "7c14955d-b491-4057-8503-1f9fa3bac433",
+     "lager": true,
+     "namn": "Hopfällbar hundramp i trä för säng och soffa, 4 höjdlägen, 89 cm lång"
+    },
+    {
+     "id": "85df585b-d3f5-4bfd-8fda-b6d70cc64d0c",
+     "lager": true,
+     "namn": "Hopfällbar hundtrappa i trä med 5 steg, 780 × 470 × 660 mm"
+    },
+    {
+     "id": "86f2baae-ed8e-49a0-a865-49e2b6f6a2e5",
+     "lager": false,
+     "namn": "Hundramp för säng och soffa, 188 cm, trä med filtyta och sidoräcken, 90 kg"
+    },
+    {
+     "id": "8919f83f-f4d0-4cdd-a2d5-60490e012a42",
+     "lager": true,
+     "namn": "Hundramp för bil 160 cm hopfällbar i 4 delar"
+    },
+    {
+     "id": "8a2b5c6a-40e0-4de5-a986-7d4fa67aa240",
+     "lager": true,
+     "namn": "Trätrappa för husdjur i furu, 3 eller 4 steg, med tygklädda steg"
+    },
+    {
+     "id": "8cb35d14-0355-49e3-ac80-3c6d8c5c322a",
+     "lager": true,
+     "namn": "Hopfällbar hundramp för bil, 180 cm, aluminium, upp till 113 kg"
+    },
+    {
+     "id": "8d692d3d-653b-48d9-8028-3029700953c2",
+     "lager": true,
+     "namn": "Hopfällbar hundtrappa för bil med fyra steg"
+    },
+    {
+     "id": "8d8e714f-28a9-40b2-bfbb-cd2665e3194f",
+     "lager": true,
+     "namn": "Hopfällbar hundramp 1000 mm med 5 höjdlägen i furu"
+    },
+    {
+     "id": "8f6147b5-7d27-4762-93f8-05c776755df4",
+     "lager": true,
+     "namn": "Husdjurstrappa 3 steg med sisalstolpar – 34 cm, max 50 kg"
+    },
+    {
+     "id": "911818e3-1a69-476a-8bf6-b8e52d5d6abd",
+     "lager": true,
+     "namn": "Hundramp för bil 155 cm – hopfällbar med konstgräs, bär upp till 90 kg"
+    },
+    {
+     "id": "935cd17b-5069-4301-8a97-f324f1df9e5d",
+     "lager": false,
+     "namn": "Hundramp till hög säng 61 cm – fyra lägen i furu, max 40 kg"
+    },
+    {
+     "id": "93d1f14d-331c-4548-a7cf-7cb0fffa2bd9",
+     "lager": true,
+     "namn": "Hopfällbar hundtrappa 3 steg – 36,5 cm, max 10 kg"
+    },
+    {
+     "id": "944335e8-d6ff-4a79-bd3b-720d859af301",
+     "lager": true,
+     "namn": "Hundramp för bilar 180 × 43,2 cm, fyrfaldig och hopfällbar, tål 113 kg"
+    },
+    {
+     "id": "96d2803c-63aa-444a-a69b-fc4a34c8c5e0",
+     "lager": true,
+     "namn": "Hopfällbar husdjurstrappa 2 steg i grått konstläder"
+    },
+    {
+     "id": "96f8c58a-99e6-4046-af4a-15ec37523057",
+     "lager": true,
+     "namn": "Hundtrappa för bil med fyra steg, hopfällbar, stöd upp till 90 kg"
+    },
+    {
+     "id": "9d3f9ef1-7743-4250-a823-a08a362b66cb",
+     "lager": false,
+     "namn": "Hopfällbar hundramp till bil 158 cm – viks till 45 cm"
+    },
+    {
+     "id": "a6c13686-6982-48bb-8d16-69820d036c6d",
+     "lager": true,
+     "namn": "Hundtrappa för bil med fem steg, hopfällbar i aluminium, justerbar lutning"
+    },
+    {
+     "id": "b5158c04-a066-495a-809d-678def9ac758",
+     "lager": true,
+     "namn": "Hopfällbar hundtrappa för bil med 5 steg i aluminium, bär 150 lbs, halkfri yta"
+    },
+    {
+     "id": "bb620ccd-acc0-406e-9402-d8e7445019c2",
+     "lager": true,
+     "namn": "Hundramp för bil, femfaldig med reflexer och justerbar krok, 180 cm"
+    },
+    {
+     "id": "c38f929e-2bfa-4354-8de6-5948e022b4e0",
+     "lager": true,
+     "namn": "Hopfällbar hundtrappa med förvaring – 3 steg, mörkblå"
+    },
+    {
+     "id": "cc7d622d-47db-42b0-bc0e-0539beedf231",
+     "lager": true,
+     "namn": "Hundtrappa för bil, 4 steg, extra bred och hopfällbar, 180 kg"
+    },
+    {
+     "id": "deb61320-f95b-46ae-b3d4-75430fb8bc55",
+     "lager": true,
+     "namn": "Husdjurstrappa med klösstolpar och plyschsteg för katter och små hundar"
+    },
+    {
+     "id": "ed1ea8dc-dbb7-4bcc-9d7e-723438d6aef5",
+     "lager": false,
+     "namn": "Hundramp till soffa 47,5 cm – fyra höjder, fälls till 5 cm, max 15 kg"
+    },
+    {
+     "id": "f384c51d-b404-469b-9b41-a2f48690b619",
+     "lager": true,
+     "namn": "Hundtrappa 4 steg med avtagbara dynor – 54,2 cm, max 30 kg"
+    },
+    {
+     "id": "f62a0318-e8a2-421c-9638-7b70e91a4e0b",
+     "lager": true,
+     "namn": "Hundtrappa i furu med 5 steg och fast ram, 910 × 430 × 630 mm"
+    }
+   ]
+  }
+ ]
+}

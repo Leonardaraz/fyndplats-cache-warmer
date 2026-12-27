@@ -1,0 +1,44 @@
+{
+  "slug": "brevlador-paketlador",
+  "namn": "Brevlådor & paketlådor",
+  "seo": {
+    "title": "Brevlåda & postlåda med lås – även paketlåda",
+    "description": "Brevlådor och postlådor med lås för vägg, genom väggen eller genom dörren, och paketlådor där leveransen ligger låst tills du kommer hem. I pulverlackat stål."
+  },
+  "content": {
+    "intro": [
+      "En brevlåda ska vara tät, gå att låsa och vara lätt att hitta för den som bär ut posten. Här finns brevlådor för väggen, postlådor som monteras genom väggen eller dörren så att du tömmer dem inifrån, en stolpe att sätta brevlådan på och paketlådor med inkast för både brev och paket.",
+      "Får du ofta paket är en paketlåda värd sin plats. Budet lägger paketet i en lucka, och en spärr gör att det inte går att ta ut samma väg. Kontrollera största paketmåttet i beskrivningen och jämför med det du brukar beställa.",
+      "Montera lådan så att regnet inte slår rakt in i inkastet, och skruva fast en paketlåda i marken eller väggen så att ingen kan bära i väg den. Galvaniserat och pulverlackat stål tål väder, och dräneringshål i botten släpper ut fukten.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Var ska brevlådan sitta?",
+        "a": "Posten ska kunna lämnas utan att brevbäraren behöver gå in på tomten, så i villaområden står lådan oftast vid tomtgränsen med inkastet mot gatan. Ungefär en meter över marken är en bra höjd. PostNord bestämmer om lådorna ska stå samlade på din gata, så fråga dem innan du flyttar eller sätter upp en ny."
+      },
+      {
+        "q": "Nyckel eller kodlås?",
+        "a": "Med kodlås slipper familjen dela på nycklar, och koden går att byta. Ett nyckellås är enklare och har ingen kod att glömma, men spara extranyckeln på ett säkert ställe. Smörj låset på hösten, så fryser det inte lika lätt."
+      },
+      {
+        "q": "Hur stora paket får plats i en paketlåda?",
+        "a": "Titta på inkastets mått och inte på lådans. Det är öppningen som avgör vad budet kan lägga i. Ett paket som en skokartong går ofta ner, men långa och platta paket kan fastna. Större leveranser går till ombudet som vanligt."
+      },
+      {
+        "q": "Hur monterar jag en brevlåda genom väggen?",
+        "a": "Mät väggens tjocklek först och jämför med vad lådan är gjord för. Såga hålet så att det lutar svagt utåt, så att vatten rinner ut och inte in, och täta runt om. Kontrollera att det inte går el eller bärande reglar där du ska såga, och ta hjälp av en hantverkare om du är osäker."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "23 brevlådor, postlådor, paketlådor och en brevlådestolpe. INTE med: lekstugan med brevlåda.",
+    "genom väggen eller dörren": "brevlada-genom-vaggen-kodlas-regnskydd, postlada-genom-dorren-inkast-nyckellas, vaggmonterad-brevlada-stal-kombinationslas 'för väggar upp till 18 cm'.",
+    "spärr": "paketlada-112-cm-svart-brun 'Envägsspärr'.",
+    "kodlås": "paketlada-galvaniserat-stal-kodlas, paketlada-kodlas-vagg-svart.",
+    "brev och paket": "paketbrevlada-staende-svart-103-cm 'brevinkast'.",
+    "dräneringshål": "modern-brevlada-morkgra-kuvertfront.",
+    "höjd ungefär en meter": "Biltema återger PostNords råd 90 till 110 cm (läst 2026-12-27). PostNords egen sida gick inte att läsa automatiskt.",
+    "sökord": "brevlåda 14 800, postlåda 9 900, brevlåda med lås 1 000, paketlåda 480."
+  }
+}

@@ -20,6 +20,11 @@ Fem egenskaper som inte ska tas bort:
    rader (metodens schema, 2026-12-22), och motorn delar upp på samma sätt
    (KOPPLA_PER_ANROP). Växthus har 106: i ett enda anrop hade kategorin kunnat
    skapas utan att varorna följde med.
+
+Med --korta skickas bara de åtta första tecknen av varje id, så att en plan med
+hundratals varor blir en femtedel så lång. Hela id:t slås upp bland avdelningarnas
+varor, och kontrollsumman räknas på de hela. Saknas en vara, eller börjar två
+likadant, stämmer den inte och då skrivs ingenting.
 """
 import json
 import pathlib
@@ -32,6 +37,7 @@ RUNDA = pathlib.Path(sys.argv[sys.argv.index("--runda") + 1]).resolve() if "--ru
 
 JS = r"""async function() {
   const PLAN = __PLAN__;
+  const KORTA = __KORTA__;
   const VANTAD = __SUMMA__;
   const LAGE = "__LAGE__";
   const BAS = "https://www.wixapis.com";
@@ -62,6 +68,28 @@ JS = r"""async function() {
     throw new Error("kategoriträdet tog inte slut");
   };
   const trad = await lasTrad();
+  const varorI = async (id) => {
+    const ids = [];
+    let markor = null;
+    for (let i = 0; i < 60; i++) {
+      const cursorPaging = markor ? { limit: 100, cursor: markor } : { limit: 100 };
+      const d = await post("/categories/v1/categories/" + id + "/list-items", { cursorPaging, treeReference: TRAD });
+      ids.push(...(d.items || []).map((x) => x.catalogItemId));
+      markor = d.pagingMetadata && d.pagingMetadata.cursors && d.pagingMetadata.cursors.next;
+      if (!markor || !(d.items || []).length) return ids;
+    }
+    throw new Error("kategorins varor tog inte slut");
+  };
+  for (const k of PLAN) if (KORTA) k.produkter = k.produkter.match(/.{8}/g);
+  if (KORTA && LAGE !== "las") {
+    // En avdelning har en parentCategory i svaret, men dess id pekar inte på någon kategori (läst 2026-12-27).
+    const kand = new Set(trad.map((c) => c.id));
+    const avdelningar = trad.filter((c) => !kand.has((c.parentCategory || {}).id) && c.visible !== false && c.name !== "All Products");
+    const alla = new Set((await Promise.all(avdelningar.map((c) => varorI(c.id)))).flat());
+    const hela = new Map();
+    for (const id of alla) hela.set(id.slice(0, 8), hela.has(id.slice(0, 8)) ? "två varor börjar på " + id.slice(0, 8) : id);
+    for (const k of PLAN) k.produkter = k.produkter.map((kort) => hela.get(kort) || kort);
+  }
 
   if (LAGE === "las") {
     const rader = [];
@@ -69,24 +97,17 @@ JS = r"""async function() {
     for (const k of PLAN) {
       const c = trad.find((x) => x.name === k.namn);
       if (!c) { ut.push({ slug: k.slug, fel: "finns inte" }); continue; }
-      const ids = [];
-      let markor = null;
-      for (let i = 0; i < 20; i++) {
-        const cursorPaging = markor ? { limit: 100, cursor: markor } : { limit: 100 };
-        const d = await post("/categories/v1/categories/" + c.id + "/list-items", { cursorPaging, treeReference: TRAD });
-        ids.push(...(d.items || []).map((x) => x.catalogItemId));
-        markor = d.pagingMetadata && d.pagingMetadata.cursors && d.pagingMetadata.cursors.next;
-        if (!markor || !(d.items || []).length) break;
-      }
+      const ids = await varorI(c.id);
       rader.push([k.slug, ids]);
       const plan = new Set(k.produkter);
-      ut.push({ slug: k.slug, wixSlug: c.slug, id: c.id, synlig: c.visible, foralder: c.parentCategory && c.parentCategory.id === k.foralderId, antal: ids.length, plan: k.produkter.length, extra: ids.filter((i) => !plan.has(i)).length });
+      ut.push({ slug: k.slug, wixSlug: c.slug, id: c.id, synlig: c.visible, foralder: c.parentCategory && c.parentCategory.id === k.foralderId, antal: ids.length, plan: k.produkter.length, extra: ids.filter((i) => !plan.has(KORTA ? i.slice(0, 8) : i)).length });
     }
     return { rader: ut, lika: summa(rader) === VANTAD, kategorier: trad.length };
   }
 
   // Vakterna. Faller en av dem skrivs ingenting.
   const stopp = [];
+  for (const k of PLAN) for (const id of k.produkter) if (id.length !== 36) stopp.push(k.slug + ": hittar inte varan " + id);
   if (summa(PLAN.map((k) => [k.slug, k.produkter])) !== VANTAD) stopp.push("kontrollsumman stämmer inte");
   const namnUpptagna = new Set(trad.map((c) => (c.name || "").toLowerCase()));
   const sluggar = new Set(trad.flatMap((c) => [c.slug, adress(c.name || "")]));
@@ -114,7 +135,7 @@ JS = r"""async function() {
       else if (!ord.test(p.name || "")) stopp.push(k.slug + ": fel sorts vara " + id.slice(0, 8));
     }
   }
-  if (stopp.length || LAGE !== "skarpt") return { lage: LAGE, stopp, kategorier: trad.length, produkter: produkt.size, planerade: PLAN.map((k) => k.slug + " " + k.produkter.length) };
+  if (stopp.length || LAGE !== "skarpt") return { lage: LAGE, stopp: stopp.slice(0, 20), antalStopp: stopp.length, kategorier: trad.length, produkter: produkt.size, planerade: PLAN.map((k) => k.slug + " " + k.produkter.length) };
 
   // Skrivningen.
   const ut = [];
@@ -141,6 +162,7 @@ def main() -> None:
     if lage not in ("torrt", "skarpt", "las"):
         sys.exit(__doc__)
     utan = "--utan-dieselvarmare" in sys.argv
+    korta = "--korta" in sys.argv
     k = json.loads((RUNDA / "koppling.json").read_text(encoding="utf-8"))
     plan = [
         {
@@ -150,7 +172,7 @@ def main() -> None:
             "foralderId": k["foraldrar"][c["foralder"]],
             "beskrivning": c["beskrivning"],
             "namnvakt": c["namnvakt"],
-            "produkter": [p["id"] for p in c["produkter"]],
+            "produkter": "".join(p["id"][:8] for p in c["produkter"]) if korta else [p["id"] for p in c["produkter"]],
         }
         for c in k["kategorier"]
         if not (utan and c["slug"] == "dieselvarmare")
@@ -158,6 +180,7 @@ def main() -> None:
     summa = k["kontrollsumma_utan_dieselvarmare" if utan else "kontrollsumma"]
     print(
         JS.replace("__PLAN__", json.dumps(plan, ensure_ascii=False))
+        .replace("__KORTA__", "true" if korta else "false")
         .replace("__SUMMA__", str(summa))
         .replace("__LAGE__", lage)
     )

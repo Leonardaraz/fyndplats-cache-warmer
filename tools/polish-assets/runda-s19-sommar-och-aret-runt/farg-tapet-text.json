@@ -1,0 +1,42 @@
+{
+  "slug": "farg-tapet",
+  "namn": "Färg & tapet",
+  "seo": {
+    "title": "Målartält, linjemålare, tapet & presenningar",
+    "description": "Målartält för sprutmålning, linjemålare för sprayburk, självhäftande tapet, presenningar och sandbläster. Färgsprutor och sprutpistoler har en egen sida."
+  },
+  "content": {
+    "intro": [
+      "Allt runt målningen, från skyddet på golvet till linjerna på parkeringen. Här finns målartält som fångar färgdimman, vagnar och stavar som målar raka linjer med sprayburk, självhäftande tapet, presenningar, tejpdispensrar och sandbläster för det som ska bli rent innan det målas. Färgsprutor har en egen sida.",
+      "Ett målartält håller dammet borta från den våta ytan och färgen borta från allt annat. Välj storlek efter det som ska målas, med plats att gå runt det med sprutan. Vädra alltid och använd andningsskydd med rätt filter, också när tältet står ute.",
+      "Linjer blir raka om underlaget är torrt och sopat. Märk ut med ett snöre först, håll jämn fart och måla en provlinje på en kartong. Asfalt suger mer färg än betong, så räkna med mer sprayfärg första gången.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Behöver jag ett målartält?",
+        "a": "Ja, om du sprutar inne, i garaget eller nära något som inte får bli prickigt. Ett litet popup-tält räcker till modeller och detaljer, medan ett större rymmer möbler. Ett tält med golv och nätfönster fångar dimman och släpper ändå in luft."
+      },
+      {
+        "q": "Hur målar jag raka linjer på asfalt?",
+        "a": "Sopa rent, spänn ett snöre och följ det med en linjemålare för sprayburk. Vagnen håller burken i rätt höjd, så att linjen blir lika bred hela vägen. Måla när det är torrt och minst tio grader varmt, och vänta med att köra på färgen tills den är genomtorr."
+      },
+      {
+        "q": "Fäster självhäftande tapet på min vägg?",
+        "a": "På en slät, torr och målad vägg, ja. På struktur, nymålat eller tapet som redan släpper fäster den sämre. Prova en bit i ett hörn och vänta ett dygn. Börja uppifrån och stryk ut luften med en mjuk skrapa."
+      },
+      {
+        "q": "Vad är skillnaden mellan sandbläster och slipning?",
+        "a": "Sandblästern skjuter korn med tryckluft och når in i hörn, gängor och svetsar där ett slippapper inte kommer åt. Den tar rost och gammal färg snabbt men kan skada tunn plåt och mjukt trä. Bär täckande hjälm och handskar, och använd ett skåp till små delar."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "Alla varor ligger kvar här. Texten handlar om dem som inte har en egen sida.",
+    "målartält": "malartalt-sprutmalning-golv-natfonster 'med golv och nätfönster', lackeringstalt-popup-spraymalning.",
+    "linjemålare": "linjemalare-sprayburk-tvahjulig-markeringsvagn, linjemålningsstav med hjul.",
+    "självhäftande tapet": "självhäftande tapet svart sprucken textur och vit trästruktur.",
+    "presenning, tejpdispenser, sandbläster": "stor presenning 609,6 x 914,4 cm, tejpdispenser för vattenaktiverad tejp, sandblästringsskåp 60 gallon.",
+    "tio grader": "Vanligt lägsta gränsvärde på linjefärg; burkens anvisning gäller."
+  }
+}
