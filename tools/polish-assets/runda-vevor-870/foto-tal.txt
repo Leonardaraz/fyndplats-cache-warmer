@@ -1,0 +1,17 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+e9aa73a3 3 spänningen på etiketten på fotot
+e9aa73a3 2 antalet batterier på etiketten
+e9aa73a3 1,5 batterispänningen på etiketten
+e9aa73a3 260 måttet på originalfotot
+e9aa73a3 210 måttet på originalfotot
+e9aa73a3 405 måttet på originalfotot
+e9aa73a3 650 hastighetsvredet på originalfotot
+e9aa73a3 750 hastighetsvredet på originalfotot
+e9aa73a3 850 hastighetsvredet på originalfotot
+e9aa73a3 1000 hastighetsvredet på originalfotot
+e9aa73a3 1950 hastighetsvredet på originalfotot
+e9aa73a3 5 rotationslägen på originalfotot
+e9aa73a3 4 fyra hållare på fotot
+e9aa73a3 12 driftschemat på originalfotot
+e9aa73a3 3,5 akrylens tjocklek på originalfotot
