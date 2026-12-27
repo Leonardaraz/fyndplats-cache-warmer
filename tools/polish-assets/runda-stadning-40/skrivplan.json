@@ -1,0 +1,44 @@
+{
+ "runda": "runda-stadning-40",
+ "produkter": [
+  {
+   "kort": "1b79f347",
+   "pid": "1b79f347-e454-4972-8a42-72be0fa71b05",
+   "namn": "Linjemarkeringsmaskin för 9 sprayburkar, linje 50 till 100 mm",
+   "slug": "linjemarkeringsmaskin-9-burkar-svart",
+   "html": "<p>Dra raka linjer gående på parkeringen, i lagret eller på planen med vanliga sprayburkar.</p><h2>Raka linjer</h2><p>Den inbyggda styrpilen hjälper dig att hålla kursen, och bredden ställs mellan 50 och 100 mm.</p><h2>Burkarna med på vagnen</h2><p>Det finns plats för 9 burkar, så att du byter snabbt och kan jobba längre. Sprayburkarna köps separat.</p><h2>Lätt att köra</h2><p>Fyra hjul och ett långt handtag gör att en person klarar markeringen.</p><h2>Går att fälla ihop</h2><p>Den fälls ihop för förvaring och transport, och ramen är förmonterad så att maskinen snabbt är klar att använda.</p><h2>Egenskaper</h2><ul><li><p>Linjebredd 50 till 100 mm</p></li><li><p>Plats för 9 sprayburkar</p></li><li><p>Fyra hjul</p></li><li><p>Styrpil för raka linjer</p></li><li><p>Hopfällbar</p></li><li><p>Ram i kolstål</p></li><li><p>Adaptermunstycke för sprayburkar</p></li></ul><h2>Tekniska specifikationer</h2><ul><li><p><span style=\"font-weight: 700\">Typ:</span> För sprayfärg</p></li><li><p><span style=\"font-weight: 700\">Antal hjul:</span> 4</p></li><li><p><span style=\"font-weight: 700\">Burkplatser:</span> 9</p></li><li><p><span style=\"font-weight: 700\">Linjebredd:</span> 50 till 100 mm</p></li><li><p><span style=\"font-weight: 700\">Material:</span> Kolstål</p></li><li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 8,85 kg</p></li></ul><h2>Användning och skötsel</h2><p>Torka bort färgrester direkt efter användning och rengör munstycket så att det sprutar jämnt.</p><h2>Vanliga frågor</h2><p><span style=\"font-weight: 700\">Vilka burkar passar?</span></p><p>Vanliga sprayburkar för markering, tack vare adaptermunstycket.</p><p><span style=\"font-weight: 700\">Hur breda blir linjerna?</span></p><p>Från 50 till 100 mm.</p><p><span style=\"font-weight: 700\">Kan en person köra den?</span></p><p>Ja, den är gjord för att skötas av en person.</p><p><span style=\"font-weight: 700\">Hur förvaras den?</span></p><p>Fäll ihop den och ställ den torrt.</p><h2>Produktsäkerhet</h2><ul><li><p>Arbeta utomhus eller med god ventilation när du sprayar.</p></li><li><p>Håll burkarna borta från värme och öppen eld.</p></li></ul>",
+   "seoTitel": "Linjemarkeringsmaskin för 9 sprayburkar | Fyndplats",
+   "seoBesk": "Dra raka linjer med vanliga sprayburkar. Fyra hjul, styrpil, linjebredd 50 till 100 mm, plats för 9 burkar och hopfällbar ram i kolstål.",
+   "media": [
+    {
+     "id": "b379ce_4ac2d1683b7448c7802ffb185ac75e94~mv2.jpg",
+     "altText": "Svart linjemarkeringsvagn med gult handtagsfäste"
+    },
+    {
+     "id": "b379ce_19989464d24c4d2eb27a61e927374e55~mv2.jpg",
+     "altText": "Vagnen med gula sprayburkar vid en målad linje"
+    },
+    {
+     "id": "b379ce_5e104214d3484e7695c1884b15d75154~mv2.jpg",
+     "altText": "Vagnen sedd från sidan"
+    },
+    {
+     "id": "b379ce_80c31183e3f344eda9a073211c42dfcc~mv2.jpg",
+     "altText": "Vagnen snett framifrån"
+    },
+    {
+     "id": "b379ce_a852e5d0376f4af2b053a301e1976ed1~mv2.jpg",
+     "altText": "Vagnen sedd från andra sidan"
+    }
+   ],
+   "kat": [
+    "Bygg & Renovering",
+    "Färg & tapet"
+   ],
+   "sku": "FP-linjemarkering-9-burkar-svart",
+   "variantId": "e7fa3b76-9fae-4308-9e1f-808f413912b8",
+   "textHash": "26cea006a35e12f0",
+   "textTecken": 2120
+  }
+ ]
+}
