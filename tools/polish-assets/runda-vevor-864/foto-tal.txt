@@ -1,0 +1,5 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+277f959f 230 Spänningen står som AC230V i specifikationen
+9d0d7db1 2 Vikt 2 kg i specifikationen
+4f4480af 90 Varningsetiketten på väskans lock visar böj mindre än 90 grader
