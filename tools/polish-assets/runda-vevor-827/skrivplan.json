@@ -84,49 +84,6 @@
    "textTecken": 2435
   },
   {
-   "kort": "1061a80e",
-   "pid": "1061a80e-7b4e-442c-8616-f94f8a47b369",
-   "namn": "Cirkulationspump 22 W för värme, 50 liter per minut, 1 1/2 tum",
-   "slug": "cirkulationspump-22w-50-liter-varme",
-   "html": "<p>En snål cirkulationspump som håller värmen i rörelse och anpassar sig efter huset.</p>\n\n<h2>Fem styrlägen</h2>\n<p>Välj automatik, fast hastighet, konstant tryck, proportionellt tryck eller nattläge efter hur ditt system är byggt.</p>\n\n<h2>Snål i drift</h2>\n<p>Permanentmagnetmotorn med elektronisk styrning drar högst 22 W, och energitalet EEI är högst 0,23.</p>\n\n<h2>Tyst gång</h2>\n<p>Den borstlösa motorn med kopparkärna går med högst 45 dB och slits lite.</p>\n\n<h2>Tål värme</h2>\n<p>Huset i gjutjärn med isolerande skal klarar vattentemperaturer från 2 till 110 grader.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Flöde upp till 50 liter per minut</p></li>\n<li><p>Lyfthöjd upp till 4 m</p></li>\n<li><p>Effekt högst 22 W</p></li>\n<li><p>Fem styrlägen</p></li>\n<li><p>Gängad anslutning 1 1/2 tum</p></li>\n<li><p>Backventil och två tätningsringar</p></li>\n<li><p>Hus i gjutjärn</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Max flöde:</span> 50 liter per minut</p></li>\n<li><p><span style=\"font-weight: 700\">Max lyfthöjd:</span> 4 m</p></li>\n<li><p><span style=\"font-weight: 700\">Max effekt:</span> 22 W</p></li>\n<li><p><span style=\"font-weight: 700\">Energital:</span> EEI högst 0,23</p></li>\n<li><p><span style=\"font-weight: 700\">Spänning:</span> 220 V</p></li>\n<li><p><span style=\"font-weight: 700\">Anslutning:</span> 1 1/2 tum gängad, NPT</p></li>\n<li><p><span style=\"font-weight: 700\">Vattentemperatur:</span> 2 till 110 grader</p></li>\n<li><p><span style=\"font-weight: 700\">Vikt:</span> 2,5 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Montera pumpen torrt och se till att ett läckage kan rinna undan. Lufta systemet före start.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur mycket ström drar den?</span></p>\n<p>Högst 22 W.</p>\n<p><span style=\"font-weight: 700\">Vilka rör passar den?</span></p>\n<p>Den har gängad anslutning på 1 1/2 tum. Jämför gänga och mått med din gamla pump före köp.</p>\n<p><span style=\"font-weight: 700\">Hur varmt vatten klarar den?</span></p>\n<p>Från 2 till 110 grader.</p>\n<p><span style=\"font-weight: 700\">Hur högljudd är den?</span></p>\n<p>Högst 45 dB.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Låt en behörig installatör göra elanslutningen.</li>\n<li>Stäng av strömmen och vattnet före montering.</li>\n</ul>",
-   "seoTitel": "Cirkulationspump 22 W för värme, 50 l/min | Fyndplats",
-   "seoBesk": "Snål cirkulationspump med 22 W för värmesystem. 50 liter per minut, 4 m lyfthöjd, fem styrlägen, gjutjärnshus och anslutning 1 1/2 tum.",
-   "media": [
-    {
-     "id": "b379ce_5738efd820934a468c934d6b651e8510~mv2.jpg",
-     "altText": "Orange cirkulationspump med styrpanel och kopplingar"
-    },
-    {
-     "id": "b379ce_585a5718dd4649c8b20248b3b8111ba7~mv2.jpg",
-     "altText": "Pumpen monterad vid en fördelare för golvvärme"
-    },
-    {
-     "id": "b379ce_a636c43d39c74ea09832dd093ea8e2c7~mv2.jpg",
-     "altText": "Pumpen med isolerande skal och kopplingar"
-    },
-    {
-     "id": "b379ce_21a4dbb7c255412ebff489cea53f81bb~mv2.jpg",
-     "altText": "Pumpens styrpanel snett uppifrån"
-    },
-    {
-     "id": "b379ce_46b07d67cf1440a38704964587b21de8~mv2.jpg",
-     "altText": "Pumpen med svart skal sedd framifrån"
-    },
-    {
-     "id": "b379ce_d92582a8c8e642e88d0815035f303e38~mv2.jpg",
-     "altText": "Pumphuset i gjutjärn snett underifrån"
-    }
-   ],
-   "kat": [
-    "Bygg & Renovering",
-    "Pumpar"
-   ],
-   "sku": "FP-cirkulationspump-varme",
-   "variantId": "481aa55d-75a6-4a6f-8a6d-c32d498acc26",
-   "textHash": "4beab06a3fb90046",
-   "textTecken": 2270
-  },
-  {
    "kort": "5cfaff76",
    "pid": "5cfaff76-8ee9-4465-a601-7eb5918757df",
    "namn": "Växelriktare 12 V till 230 V, 1500 W modifierad sinus, USB och typ C",
