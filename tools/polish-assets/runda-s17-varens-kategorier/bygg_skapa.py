@@ -77,12 +77,14 @@ JS = r"""async function() {
     throw new Error("kategoriträdet tog inte slut");
   };
   const trad = await lasTrad();
-  const varorI = async (id) => {
+  // medUnder: en vara kan ligga bara i underkategorin och saknas då i avdelningens egen lista.
+  // Det gällde nio av 784 varor 2026-12-27. Alla nio syntes i butiken.
+  const varorI = async (id, medUnder = false) => {
     const ids = [];
     let markor = null;
     for (let i = 0; i < 60; i++) {
       const cursorPaging = markor ? { limit: 100, cursor: markor } : { limit: 100 };
-      const d = await post("/categories/v1/categories/" + id + "/list-items", { cursorPaging, treeReference: TRAD });
+      const d = await post("/categories/v1/categories/" + id + "/list-items", { cursorPaging, treeReference: TRAD, includeItemsFromSubcategories: medUnder });
       ids.push(...(d.items || []).map((x) => x.catalogItemId));
       markor = d.pagingMetadata && d.pagingMetadata.cursors && d.pagingMetadata.cursors.next;
       if (!markor || !(d.items || []).length) return ids;
@@ -95,7 +97,7 @@ JS = r"""async function() {
     // En avdelning har en parentCategory i svaret, men dess id pekar inte på någon kategori (läst 2026-12-27).
     const kand = new Set(trad.map((c) => c.id));
     const avdelningar = trad.filter((c) => !kand.has((c.parentCategory || {}).id) && c.visible !== false && c.name !== "All Products");
-    const alla = new Set((await Promise.all(avdelningar.map((c) => varorI(c.id)))).flat());
+    const alla = new Set((await Promise.all(avdelningar.map((c) => varorI(c.id, true)))).flat());
     const hela = new Map();
     for (const id of alla) hela.set(id.slice(0, 8), hela.has(id.slice(0, 8)) ? "två varor börjar på " + id.slice(0, 8) : id);
     for (const k of PLAN) k.produkter = k.produkter.map((kort) => hela.get(kort) || kort);
@@ -119,13 +121,13 @@ JS = r"""async function() {
     // En vara som saknas ska vara dold eller borta. Är den synlig glömdes den.
     const kand = new Set(trad.map((c) => c.id));
     const avdelningar = trad.filter((c) => !kand.has((c.parentCategory || {}).id) && c.visible !== false && c.name !== "All Products");
-    const alla = [...new Set((await Promise.all(avdelningar.map((c) => varorI(c.id)))).flat())].filter((id) => saknas.includes(id.slice(0, 8)));
+    const alla = [...new Set((await Promise.all(avdelningar.map((c) => varorI(c.id, true)))).flat())].filter((id) => saknas.includes(id.slice(0, 8)));
     const synliga = [];
     for (let i = 0; i < alla.length; i += 100) {
       const d = await post("/stores/v3/products/query", { query: { filter: { id: { $in: alla.slice(i, i + 100) } }, cursorPaging: { limit: 100 } } });
       synliga.push(...(d.products || []).filter((p) => p.visible !== false).map((p) => p.name));
     }
-    return { rader: ut, saknas: saknas.length, saknasSynliga: synliga.length, synliga: synliga.slice(0, 10), kategorier: trad.length };
+    return { rader: ut, saknas: saknas.length, saknasSynliga: synliga.length, synliga: synliga.slice(0, 10), okanda: saknas.filter((x) => !alla.some((id) => id.startsWith(x))), kategorier: trad.length };
   }
 
   // Vakterna. Faller en av dem skrivs ingenting.
@@ -164,7 +166,7 @@ JS = r"""async function() {
     const ord = new RegExp(k.namnvakt, "i");
     if (HOPPA) {
       const borta = (id) => !produkt.get(id) || produkt.get(id).visible === false;
-      hoppade.push(...k.produkter.filter(borta).map((id) => k.slug + " " + id.slice(0, 8)));
+      hoppade.push(...k.produkter.filter(borta).map((id) => k.slug + " " + ((produkt.get(id) || {}).slug || id.slice(0, 8))));
       k.produkter = k.produkter.filter((id) => !borta(id));
     }
     for (const id of k.produkter) {

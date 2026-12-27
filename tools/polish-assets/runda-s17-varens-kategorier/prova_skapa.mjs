@@ -17,10 +17,12 @@ const plan = new Map(rundor.map((r) => [r, JSON.parse(readFileSync(r + "/kopplin
 const nyButik = () => {
   const foraldrar = Object.entries(Object.assign({}, ...[...plan.values()].map((p) => p.foraldrar)));
   const kat = foraldrar.map(([slug, id]) => ({ id, slug, name: slug.replaceAll("-", " "), visible: true, parentCategory: { id: "tradets-rot" }, varor: [] }));
+  for (const [slug, id] of foraldrar) kat.push({ id: "under-" + slug, slug: "under-" + slug, name: "Under " + slug, visible: true, parentCategory: { id }, varor: [] });
   while (kat.length < 203) kat.push({ id: "g" + kat.length, slug: "gammal-" + kat.length, name: "Gammal " + kat.length, visible: true, varor: [] });
   const varor = new Map([...plan.values()].flatMap((p) => p.kategorier.flatMap((k) => k.produkter.map((x) => [x.id, { id: x.id, name: x.namn, visible: true }]))));
-  // Varorna ligger redan i sin avdelning. En av dem ligger i två, som i Wix.
-  for (const p of plan.values()) for (const k of p.kategorier) kat.find((c) => c.slug === k.foralder).varor.push(...k.produkter.map((x) => x.id));
+  // Varorna ligger redan i sin avdelning. En av dem ligger i två, som i Wix. Var sjunde ligger
+  // bara i underkategorin: då saknas den i avdelningens egen lista (nio av 784 den 2026-12-27).
+  for (const p of plan.values()) for (const k of p.kategorier) k.produkter.forEach((x, i) => kat.find((c) => c.slug === (i % 7 === 6 ? "under-" : "") + k.foralder).varor.push(x.id));
   kat[1]?.varor.push([...varor.keys()][0]);
   return { kat, varor, skrivningar: 0, storst: 0 };
 };
@@ -43,7 +45,7 @@ const kor = async (runda, lage, b, mer = []) => {
       return { bulkActionMetadata: { totalSuccesses: body.items.length, totalFailures: 0, undetailedFailures: 0 } };
     }
     const [, lista] = s.match(/^\/categories\/v1\/categories\/([^/]+)\/list-items$/) ?? [];
-    if (lista) { const r = sida(body, b.kat.find((k) => k.id === lista).varor); return { items: r.del.map((id) => ({ catalogItemId: id })), pagingMetadata: r.pagingMetadata }; }
+    if (lista) { const under = body.includeItemsFromSubcategories ? b.kat.filter((k) => k.parentCategory?.id === lista) : []; const r = sida(body, [b.kat.find((k) => k.id === lista), ...under].flatMap((k) => k.varor)); return { items: r.del.map((id) => ({ catalogItemId: id })), pagingMetadata: r.pagingMetadata }; }
     throw new Error("okänd adress " + s);
   };
   const wix = { request: async ({ url, body }) => ({ data: svara(url.replace("https://www.wixapis.com", ""), body) }) };
@@ -105,11 +107,12 @@ if (process.env.KORTA) {
   kolla("dolda varor hoppas över och resten kopplas", !u.kast && u.ut?.length === sistaPlan.kategorier.length && gjorda === allt - kopplingar(borta) && u.hoppade?.length === kopplingar(borta), `${gjorda} av ${allt}, hoppade ${u.hoppade?.length} ${u.kast ?? ""}`);
   const l = await kor(sista, "las", x, H);
   kolla("återläsningen skiljer på dolda och glömda", l.saknasSynliga === 0 && l.rader?.every((r) => !r.fel && r.extra === 0), `saknas synliga ${l.saknasSynliga}`);
+  kolla("en vara som inte ligger någonstans räknas upp", l.okanda?.length === 1 && l.okanda[0] === borta[2].slice(0, 8), `okända ${l.okanda}`);
   const nya = x.kat.find((k) => k.slug === k0.slug); nya.varor.pop();
   const l2 = await kor(sista, "las", x, H);
   kolla("en glömd synlig vara syns i återläsningen", l2.saknasSynliga === 1, `saknas synliga ${l2.saknasSynliga}`);
   const y = nyButik();
-  for (const id of unika.slice(0, Math.ceil(unika.length / 15))) y.varor.get(id).visible = false;
+  for (const id of unika.slice(0, Math.floor(Math.max(10, allt / 20)) + 1)) y.varor.get(id).visible = false;
   const v = await kor(sista, "skarpt", y, H);
   kolla("för många dolda stoppar före första skrivningen", v.stopp?.length > 0 && y.skrivningar === 0, v.stopp?.[0]);
   const z = nyButik();

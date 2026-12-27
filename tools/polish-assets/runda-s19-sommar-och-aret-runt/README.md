@@ -60,6 +60,13 @@ python3 -I bygg_skapa.py las    --korta --hoppa-dolda --runda ../runda-s19-somma
   färger, och fjorton varor doldes på en halvtimme. Dolda varor hoppas över och står i
   svaret, resten kopplas. Är de fler än var tjugonde stoppas allt. Kör `torrt` först och
   titta på `hoppade`: varan som tog emot färgen ska finnas i planen.
+- ☠️ **En vara kan ligga bara i underkategorin.** Då saknas den i avdelningens egen lista,
+  och så är det för 499 varor (läst 2026-12-27). Första torrkörningen mot Wix hade hoppat
+  över nio varor som syns i butiken. Uppslagningen läser därför med
+  `includeItemsFromSubcategories`. En vara som inte ligger någonstans hamnar i `okanda` i
+  svaret från `las`: slå upp den på hela numret, den kan vara synlig.
+- Torrkörd mot Wix 14:27 UTC 2026-12-27: alla namn och adresser lediga, 3 av 784 varor
+  dolda, och de tre mottagarna finns i planen.
 - ☠️ **Skapa kategorierna FÖRE butikens merge**, utanför synkfönstren (:12–:29 UTC var
   tredje timme och :45–:57 varje timme). Annars är menyns 22 länkar döda.
 - Kopplingarna är additiva. Varorna ligger kvar i sina gamla kategorier, och inget namn
