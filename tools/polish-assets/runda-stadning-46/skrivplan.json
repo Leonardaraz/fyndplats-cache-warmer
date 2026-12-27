@@ -48,7 +48,6 @@
     }
    ],
    "kat": [
-    "All Products",
     "Trädgård & Utemöbler",
     "Solskydd & Paviljonger"
    ],
@@ -119,7 +118,6 @@
     }
    ],
    "kat": [
-    "All Products",
     "Trädgård & Utemöbler",
     "Redskapsbodar & förråd"
    ],
@@ -230,7 +228,6 @@
     }
    ],
    "kat": [
-    "All Products",
     "Möbler",
     "Garderober & klädställ"
    ],
@@ -285,8 +282,7 @@
     }
    ],
    "kat": [
-    "Friluftsliv & Resa",
-    "All Products"
+    "Friluftsliv & Resa"
    ],
    "varianter": 2,
    "textHash": "dd6000276fe46bd8",
@@ -360,7 +356,6 @@
    ],
    "kat": [
     "Växthus & Odling",
-    "All Products",
     "Trädgård & Utemöbler",
     "Odlingslådor"
    ],
