@@ -54,7 +54,6 @@
    "kat": [
     "Trädgård & Utemöbler",
     "Odlingslådor",
-    "All Products",
     "Växthus & Odling"
    ],
    "varianter": 2,
@@ -104,7 +103,6 @@
     }
    ],
    "kat": [
-    "All Products",
     "Tvätt & städ",
     "Hem & Inredning"
    ],
@@ -200,8 +198,7 @@
    ],
    "kat": [
     "Trädgård & Utemöbler",
-    "Odlingslådor",
-    "All Products"
+    "Odlingslådor"
    ],
    "varianter": 4,
    "textHash": "a1927281c7d0922f",
@@ -281,7 +278,6 @@
     "Sängar & sovrum",
     "Möbler",
     "Matbord & stolar",
-    "All Products",
     "Hem & Inredning"
    ],
    "varianter": 3,
