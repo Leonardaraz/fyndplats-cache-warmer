@@ -1,0 +1,1 @@
+bygg-axelfacit.py verktyget läser bara Aosoms tyska och engelska måttrader och kan inte läsa VEVOR:s svenska rader. Där källan har axelord står de i samma ordning på sidan, annars anges måtten som ett totalmått utan axelbokstäver

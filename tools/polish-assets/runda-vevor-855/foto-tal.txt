@@ -1,0 +1,22 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+aa03e1b0 202 2020 mm
+aa03e1b0 136 1360 mm
+aa03e1b0 205 2050 mm
+aa03e1b0 8 antal spellägen ur namnet
+aa03e1b0 2 två spelare i namnet
+aa03e1b0 5 fem bollar i namnet
+b81b01e1 8 G1/8 ur punkterna
+b81b01e1 1 G1/8 ur punkterna
+cd1f673c 8 8-i-1 ur namnet
+cd1f673c 28 28,00 kg
+eac929ce 2 2-tums ur namnet
+eac929ce 50,8 2 tum i mm
+eac929ce 2,5 ur namnet
+eac929ce 3 ur namnet
+f050ccd0 7 övre kammaren
+f050ccd0 2 två kolfilter
+f050ccd0 2600 lägsta av källans två filtertal
+f843718e 9 nio volymnivåer i specifikationen
+a8a72163 245 monterade mått
+a8a72163 227 monterade mått
