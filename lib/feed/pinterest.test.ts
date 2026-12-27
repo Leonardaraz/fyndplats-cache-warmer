@@ -70,7 +70,16 @@ describe("giltigtPinterestGtin", () => {
   });
 });
 
+const FILM = "\n      <g:video_link>https://video.wixstatic.com/video/b379ce_a/1080p/mp4/file.mp4</g:video_link>";
+
 describe("tillPinterest", () => {
+  it("får inte produktfilmen, som bara går till Google", () => {
+    const ren = vara("a", "in_stock", [`${WIX}/v1/fit/w_2000,h_2000,q_90/file.jpg`]);
+    const med = ren.replace("\n      <g:availability>", `${FILM}\n      <g:availability>`);
+    assert.ok(med.includes("video_link"));
+    assert.equal(tillPinterest(flode(med)), tillPinterest(flode(ren)));
+  });
+
   it("rättar lagerstatus, extrabilder och identifier_exists, och lägger till g:gtin", () => {
     const xml = tillPinterest(
       flode(

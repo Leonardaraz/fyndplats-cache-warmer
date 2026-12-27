@@ -39,6 +39,8 @@ const ITEM_RE = /<item>[\s\S]*?<\/item>/g;
 const PRICE_RE = /<g:price>([\d.]+) SEK<\/g:price>/;
 const SALE_RE = /\n?[ \t]*<g:sale_price>([\d.]+) SEK<\/g:sale_price>/;
 const LABEL_RE = /\n?[ \t]*<g:custom_label_\d>[^<]*<\/g:custom_label_\d>/g;
+/** Produktfilmen går bara till Google (lib/feed/google-film.ts). */
+const FILM_RE = /\n?[ \t]*<g:video_link>[^<]*<\/g:video_link>/g;
 const ID_RE = /<g:id>([^<]*)<\/g:id>/;
 const IDENTIFIER_RE = /\n?[ \t]*<g:identifier_exists>[^<]*<\/g:identifier_exists>/g;
 
@@ -78,6 +80,7 @@ export function pricerunnerItem(item: string, s: PricerunnerShipping, gtin?: str
     .replace(SALE_RE, "")
     .replace(PRICE_RE, `<g:price>${pris.toFixed(2)} SEK</g:price>`)
     .replace(LABEL_RE, "")
+    .replace(FILM_RE, "")
     .replace(/\n?[ \t]*<\/item>$/, `${gtinTagg}${shipping}\n    </item>`);
 }
 

@@ -10608,3 +10608,26 @@ Leonard valde punkt 3, 4, 6, 7, 8 och 9 i SEO-rapporten samma dag.
 - ☠️ **En ny länk högt upp i en guide kan byta rutan längst ner.** Den leder till kategorin som
   guiden länkar mest till, och till den första vid lika många. Terrassvärmarguiden skickade
   kunden till Insynsskydd. Sätt `butikskategori` i guidens huvud när ämnet är givet.
+
+## Produktfilmerna till Google Shopping (Leonard 2026-12-27)
+
+En film på en produktsida kommer inte med i Googles videoresultat: där ska filmen vara sidans
+huvudsak. Noll i rapporten Videoindexering är alltså rätt. Däremot visar Shopping, de fria
+listorna och AI-svaren filmer ur varulistan (`g:video_link`) sedan 2026-06-30. Det är gratis
+och påverkar inte om varan godkänns.
+
+- `lib/feed/google-film.ts` väljer den största mp4-filen som klarar Googles krav: minst 720p och
+  16:9, 9:16 eller 1:1 med två procents marginal. En film utanför kraven skickas inte.
+- **Inga nya anrop till Wix.** Filmen står i listan butiken ändå hämtar (`media.items`, V1) och
+  sparas som `film` på varan, "<fil-id>/<storlek>". Listan kapar inte: alla 3 071 filmer fanns
+  där 2026-12-27, en av dem på plats 48.
+- ☠️ **En vara i flera färger får ingen film i flödet.** Filmen visar en färg, och inte alltid
+  huvudbildens: hörnbäddsoffan i mörkgrått har en film på den beiga. Det gäller 534 varor. Vill
+  man skicka dem också måste någon först skriva vilken färg varje film visar.
+- ☠️ **Filmen går bara till Google.** PriceRunner, Pinterest, GoWish och Prisjakt byggs ur Googles
+  XML, så var och en tar bort raden (`FILM_RE`). Ett nytt flöde måste göra samma sak.
+- Mätt på dagens lista: 2 447 varor och 2 602 av 18 924 rader får film, 109 filmer klarar inte
+  kraven, och filen växer från 6,11 till 6,18 MB komprimerad (gränsen är 10).
+- Kvittot står i Merchant Center, Produkter, "Behöver åtgärdas". Google behöver upp till tre
+  dygn. I oktober 2026 fastnade filmer hos Google själva (Search Engine Roundtable), så ett
+  "Video not processed" behöver inte vara vårt fel.

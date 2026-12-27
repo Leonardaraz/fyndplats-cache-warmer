@@ -26,6 +26,7 @@ import { PRODUKTSIDA_SEKUNDER, produktTagg } from "./produkt-cache";
 import { kortLivslangd } from "./kort-livslangd";
 import { markeUrV3, svepaVarumarken } from "./varumarken-svep";
 import { forstaVideo, type ProduktVideo } from "./produkt-video";
+import { filmForGoogle } from "./feed/google-film";
 import { rattaProduktlankar } from "./interna-lankar";
 import { behallNy, forGammal, KATALOG_FARSK_MS } from "./katalog-alder";
 import { kravHel, ProduktenEjHamtad, TOM_KATEGORILISTA } from "./hel-katalog";
@@ -130,6 +131,8 @@ export type Product = {
   /** Produktens video, när den har en (lib/produkt-video.ts). Sätts bara av
    *  getProduct: listsidorna visar ingen video och ska inte bära den. */
   video?: ProduktVideo | null;
+  /** Filmen Google-flödet skickar, "<fil-id>/<storlek>" (lib/feed/google-film.ts). */
+  film?: string;
 };
 
 // Färgnamn → CSS hex för premium color-swatch när per-choice bilder saknas. Utbruten
@@ -408,6 +411,7 @@ function mapProduct(p: any): Product {
     hasRange,
     img: (p.media && p.media.mainMedia && p.media.mainMedia.image && p.media.mainMedia.image.url) || gallery[0] || "",
     gallery: gallery.slice(0, 6),
+    film: filmForGoogle(mediaItems),
     imageAlts,
     blurb: clipText(stripHtml(firstP ? firstP[1] : p.description || ""), 220),
     specs: clipText(stripHtml(specsSection ? specsSection.description : ""), 400),

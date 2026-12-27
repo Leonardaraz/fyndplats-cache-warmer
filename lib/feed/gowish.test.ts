@@ -101,7 +101,16 @@ describe("gowishItem", () => {
   });
 });
 
+const FILM = "\n      <g:video_link>https://video.wixstatic.com/video/b379ce_a/1080p/mp4/file.mp4</g:video_link>";
+
 describe("tillGowish", () => {
+  it("får inte produktfilmen, som bara går till Google", () => {
+    const vara = item({ id: "a" });
+    const med = vara.replace("\n      <g:availability>", `${FILM}\n      <g:availability>`);
+    assert.ok(med.includes("video_link"));
+    assert.equal(tillGowish(feed([med]), S), tillGowish(feed([vara]), S));
+  });
+
   const google = feed([
     item({ id: "a", price: "1719.00", sale: "1539.00", labels: true }),
     item({ id: "b", stock: "out_of_stock" }),
