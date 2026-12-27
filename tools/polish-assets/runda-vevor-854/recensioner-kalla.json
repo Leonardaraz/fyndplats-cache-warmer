@@ -1,0 +1,132 @@
+{
+  "62f146c3": {
+    "productId": "62f146c3-71c0-4095-825f-43e142c4a3f5",
+    "synliga": 0,
+    "dolda": 3,
+    "kundVantar": 0,
+    "annanArtikel": 1,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "9acf79d0": {
+    "productId": "9acf79d0-e010-41a9-9ba0-1ec2a20c6aec",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "69114bb4": {
+    "productId": "69114bb4-4917-4b2a-a27e-98278a1ee5ac",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "99135d4b": {
+    "productId": "99135d4b-32ac-4537-adf5-2058d5afc02b",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-mzuyfr",
+        "betyg": 5,
+        "datum": "2026-10-16",
+        "foton": 0,
+        "text": "Bought this item for my grandsons 14 and 12. It took them 3 hours to assemble it. They have had so much fun playing and competing with each other. Best investment."
+      },
+      {
+        "id": "gen-in1sqn",
+        "betyg": 5,
+        "datum": "2026-03-04",
+        "foton": 0,
+        "text": "Great game. Bought this game so that kids can play in my playroom. Great purchase for the price however, checked Walmat and it was 20 bucks cheaper, which I found interesting. Nevertheless, it works well for it's intended purpose until we purchase better quality games."
+      },
+      {
+        "id": "gen-1b5dote",
+        "betyg": 5,
+        "datum": "2026-01-23",
+        "foton": 0,
+        "text": "It’s much better than what’s out there in the marketplace. It’s not perfect but the quality is above what you get at Walmart"
+      },
+      {
+        "id": "gen-1c5jilo",
+        "betyg": 5,
+        "datum": "2025-12-19",
+        "foton": 0,
+        "text": "My son and I have endless fun on this and the whole family enjoys it."
+      },
+      {
+        "id": "gen-nhqexh",
+        "betyg": 5,
+        "datum": "2025-01-17",
+        "foton": 0,
+        "text": "This product is awesome! The quality is amazing and it is well made. We have had hours of fun already. It is large and you will need space, but the wheels make it easy to move. High score so far is 30!!!! Need practice lol"
+      },
+      {
+        "id": "gen-1lsooh2",
+        "betyg": 5,
+        "datum": "2024-12-28",
+        "foton": 0,
+        "text": "This product was a great pick. We needed a good sturdy arcade court to use for my son. He demolished the previous two trying to dunk. This model doesn't allow him to do that which is good. Lol. But is very sturdy. The directions were pretty easy to follow. The only issue was that the wrench that was sent with it to put together doesn't work properly. We had to use another wrench I purchased. Good value for my money. Super fun for kids, teens and adults."
+      }
+    ]
+  },
+  "9ec98031": {
+    "productId": "9ec98031-294b-4d9d-b279-1151dbbc204c",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "c26eec59": {
+    "productId": "c26eec59-a191-4105-90b8-a02a1b5913b3",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "afbcf96c": {
+    "productId": "afbcf96c-2af2-498f-ba40-110793852d25",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 3,
+    "attBesluta": []
+  },
+  "cd625111": {
+    "productId": "cd625111-8a78-4cbb-af38-dbf71d38f399",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1akgerm",
+        "betyg": 5,
+        "datum": "2026-09-21",
+        "foton": 0,
+        "text": "Montato da circa un mese e per ora va alla grande. Sincero mi aspettavo di meno invece sono rimasto sorpreso. Ottimo rapporto qualità prezzo"
+      },
+      {
+        "id": "gen-1o1k63e",
+        "betyg": 4,
+        "datum": "2026-10-27",
+        "foton": 0,
+        "text": "Honestly sounds great the wiring kit it came with was pretty crummy though but a cheap kit from the store fixed that"
+      }
+    ]
+  }
+}
