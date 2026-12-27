@@ -153,6 +153,8 @@ test("samma sak med ett annat namn", () => {
     ["hopplåda", "Plyo box i svart trä"], ["datastol", "Kontorsstol i nätväv"], ["grävskopa", "Grävmaskin att sitta på för barn"], ["läskkyl", "Dryckeskyl 44 liter"],
     ["fällsäng", "Hopfällbar säng på hjul med madrass"], ["vägghängt skötbord", "Väggmonterat skötbord i trä"], ["flyttbar köksö", "Köksö på hjul"],
     ["mobilt tvättställ", "Mobilt handfat med vattentank"], ["klappbord", "Klaffbord i bambu"], ["hundinhägnad", "Hundhage i stål"], ["slanghaspel", "Slangvinda för väggen"],
+    ["löpband", "Hopfällbart gåband 1–6 km/h"], ["ihopvikbart löpband", "Hopfällbart gåband 1–6 km/h"], ["julkalender i trä", "Adventskalender i trä"], ["blästerskåp", "Sandblästringsskåp 40 gallon"],
+    ["entretak plexiglas", "Entrétak 195 cm i polykarbonat"], ["inhägnad för hund", "Hundhage i stål"], ["diesel heater", "Dieselvärmare 8 kW"],
     ["konfektionsställ", "Klädhängare i bambu med 8 krokar"], ["ölkyl", "Dryckeskyl 44 liter"], ["laddbox", "Elbilsladdare typ 2"], ["plattsåg", "Kakelskärare 600 mm"],
   ];
   const varor = [...new Set(par.map(([, n]) => n)), "Plastskjul med golv", "Dockskåp i trä", "Kantlist i stål", "Hundbur i metall", ...STOMME];

@@ -10709,4 +10709,36 @@ framme.
 **Orimligt långa sökningar** kapas vid 120 tecken (`kapadFraga`). Ett ord på 5 000 tecken fällde
 motorn, och `/sok` svarade med ett fel.
 
+### En vända till samma kväll: 4 278 av Googles frågor mot butiken
+
+Leonard: "ta en till vända så kolla om du kan hitta fler sökfel". Varje fråga som gav noll, ett
+struket ord eller ett rättat ord lästes. Tomma svar: 307 förut, 194 nu. Räknetiden för alla
+frågorna: 61,7 och 49,6 sekunder. Felstavningarna av de 300 vanligaste varuorden rättas lika
+ofta som förut (1 460 och 1 459 av 1 484).
+
+- **Varan går före egenskapen** när ett sökord måste strykas. "portabel massagebänk" visade
+  campingtoaletter och "kontorsstol nätsits" en soffgrupp: det ovanligaste ordet stod kvar.
+  `arAttribut` säger vad som är en egenskap, `varuordet` vad varan är enligt namnet, och ett
+  varuord väger `VARA_FORE` mer. Mer än så får det inte väga: "dvd-vägghylla" ska visa det som
+  är till skivor.
+- **Ett riktigt sammansatt ord rättas inte till ett ovanligt ord som liknar** ("korgvagn" blev
+  "korvvagn"). `hellreSammansatt` väger första ledet mot det rättade ordet.
+  - ☠️ "badrumskåp" och "kökskåp" ÄR felstavningar, fast båda leden är riktiga ord: det är
+    foge-s:et som saknas. Första versionen sänkte rättningen från 98,4 till 97,6 procent.
+- **Ett sammansatt ord som katalogen inte har visar varan det slutar på**, med besked om vilket
+  ord träffarna gäller: "terrassmarkis" visar markiserna (`huvudled`, `medHuvudledet`).
+  - ☠️ Sista ledet ska stå för sig i ett namn och inleda minst fem. Utan det blev
+    "höstinredning" tryckluftsledningar. Vaga led ("maskin", "hållare", "ring") står i
+    `VAGT_HUVUD`, och då gäller första ledet ("blästermaskin").
+  - "cykelhjälm" är fortfarande ett ärligt noll: butiken har ingen hjälm att visa.
+- **Frågeorden tas bort ur sökningen** (`utanFrageord`): "köpa", "bäst i test", "hur mycket
+  väger", årtal. "billiga kökstillbehör" gav noll och "kökstillbehör" 990. Bara frågeord är
+  ingen sökning.
+- **Fler ord för samma vara** i `SYNONYM_GROUPS` och `ENVAGS`. Varje mål är läst i namnen
+  samma kväll.
+- **Söksidan läser varunamnen en gång per katalog** (`namnenI`), inte vid varje sökning: en
+  vanlig sökning tar 6 till 10 ms på servern i stället för 55 till 110.
+
+Frågelistan checkas inte in. Den hämtas ur Search Console när sökningen ska mätas igen.
+
 **Inte provat:** en riktig telefon. Strypningen gör processorn långsammare men är ingen iPhone.

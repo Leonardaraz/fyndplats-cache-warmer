@@ -200,7 +200,7 @@ const SYNONYM_GROUPS: string[][] = [
   ["nattduksbord", "sängbord", "nattygsbord"],
   ["skohylla", "skoställ"],
   ["hundbädd", "hundsäng", "hundkorg"],
-  ["odlingslåda", "pallkrage", "odlingsbädd", "planteringslåda"],
+  ["odlingslåda", "pallkrage", "odlingsbädd", "planteringslåda", "odlingskrage"],
   ["kattlåda", "kattoalett", "katttoalett"],
   ["skrivbord", "datorbord", "desk"],
   ["sideboard", "skänk"],
@@ -248,7 +248,7 @@ const SYNONYM_GROUPS: string[][] = [
   // andra heter varmluftsfritös. Eldstäderna heter eldstad, eldkorg och
   // eldskål om vartannat ("eldfat" står kvar som envägsord nedan).
   ["varmluftsfritös", "airfryer"],
-  ["eldstad", "eldkorg", "eldskål", "firepit"],
+  ["eldstad", "eldkorg", "eldskål", "firepit", "eldningskorg"],
   // ── 2026-12-27: samma vara, ett annat ord i kundens och Googles frågor.
   ["väggmonterad", "vägghängd", "väggfast"],
 ];
@@ -338,6 +338,22 @@ const ENVAGS: Record<string, string[]> = {
   slanghaspel: ["slangvinda", "slangupprullare"],
   slangrulle: ["slangvinda", "slangupprullare"],
   drone: ["drönare"],
+  löpband: ["gåband"],
+  julkalender: ["adventskalender"],
+  bollfångarnät: ["bollstopp"],
+  blästerskåp: ["sandbläst"],
+  blästerbox: ["sandbläst"],
+  blästeraggregat: ["sandbläst"],
+  farstutak: ["entrétak"],
+  inhägnad: ["hundhage", "hundgrind", "hundgård", "kaninhage", "smådjurshage"],
+  djurinhägnad: ["hundhage", "hundgrind", "hundgård", "kaninhage", "smådjurshage"],
+  myggtält: ["myggnät"],
+  salladskyl: ["salladsbänk"],
+  trappkärra: ["trappklätt", "säckkärra"],
+  kattungelåda: ["kattlåda"],
+  busksax: ["häcksax"],
+  undulatbur: ["fågelbur"],
+  papegojbur: ["fågelbur"],
   manchestertyg: ["manchester"],
   fågelgunga: ["fågelbogunga"],
   stekbord: ["plancha", "stekhäll"],
@@ -1599,7 +1615,7 @@ const STOPWORDS = new Set([
   // "bäst i test", "online" och årtalen kommer från Google och gav beskedet
   // "träffarna utan test". Inget av orden är ett varuord i de 15 269 namnen.
   // "rabatt" är INTE med: en rabattkant är en vara.
-  "mycket", "väger", "värd", "test", "online", "salu", "kampanj", "offert", "ålder", "förslag", "idé", "ideer", "idéer", "inspiration", "bara", "göra", "gör", "du", "rekommendera", "rekommenderar", "recension", "recensioner", "omdöme", "omdömen",
+  "mycket", "väger", "värd", "test", "online", "salu", "kampanj", "offert", "ålder", "förslag", "idé", "ideer", "idéer", "inspiration", "inspo", "bara", "göra", "gör", "du", "rekommendera", "rekommenderar", "recension", "recensioner", "omdöme", "omdömen",
   "2024", "2025", "2026", "2027", "2028", "2029",
 ]);
 
@@ -1638,6 +1654,7 @@ const FRASER: readonly (readonly [string, string])[] = [
   ["christmas tree", "julgran"], ["christmas trees", "julgran"], ["fire pit", "eldstad"], ["dog bed", "hundbädd"],
   ["cat tree", "klösträd"], ["air fryer", "airfryer"], ["bar stool", "barstol"], ["office chair", "kontorsstol"],
   ["coffee table", "soffbord"], ["dining table", "matbord"], ["garden furniture", "utemöbler"], ["book shelf", "bokhylla"],
+  ["diesel heater", "dieselvärmare"], ["slush machine", "slushmaskin"], ["slush maker", "slushmaskin"], ["chicken coop", "hönshus"], ["ice maker", "ismaskin"], ["pizza oven", "pizzaugn"],
   ["gaming chair", "gamingstol"], ["bunk bed", "våningssäng"], ["kids toys", "leksaker"],
 ];
 
@@ -3165,7 +3182,7 @@ const HUVUD_MINST = 5;
 const VAGT_HUVUD = new Set([
   "maskin", "maskiner", "apparat", "apparater", "system", "enhet", "enheter", "hållare", "fäste", "fästen", "skydd", "stativ", "ställ", "set", "sats", "kit",
   "del", "delar", "skiva", "skivor", "platta", "plattor", "båge", "bågar", "profil", "profiler", "vägg", "väggar", "lager", "list", "lister", "stång", "stänger",
-  "material", "modell", "hjälp", "dator", "bana", "banor", "hus", "rum", "plats", "vara", "järn", "pelare", "drag", "ring", "ringar", "ding", "gång", "slag", "hål", "tag", "ben", "duk", "tips", "tyg", "trä", "metall", "plast", "glas", "läder", "stål", "sten", "plåt", "papper", "test", "spel", "bar", "bart", "bara", "lös", "fri", "rik",
+  "material", "modell", "hjälp", "lösning", "lösningar", "dator", "bana", "banor", "hus", "rum", "plats", "vara", "järn", "pelare", "drag", "ring", "ringar", "ding", "gång", "slag", "hål", "tag", "ben", "duk", "tips", "tyg", "trä", "metall", "plast", "glas", "läder", "stål", "sten", "plåt", "papper", "test", "spel", "bar", "bart", "bara", "lös", "fri", "rik",
 ]);
 
 /**
@@ -3202,8 +3219,9 @@ function huvudled(t: string, bok: Ordbok): Huvudled | null {
       // bokstäver räcker bara för varorna i KORTA_VAROR.
       if (!kant && form.length < 5 && !(t.length >= 9 && KORTA_VAROR.has(form))) continue;
       // Ett långt ord är varan också när namnen börjar med något annat: "Bärbart volleybollnät".
-      const namn = Math.max(varuAntal(form, bok), form.length >= 8 ? (bok.antal.get(form) ?? 0) : 0);
-      if (namn >= HUVUD_MINST) { ut = { huvud: form, namn, kant, forled: utanS, slut: huvud }; break; }
+      const langt = form.length >= 8 ? (bok.antal.get(form) ?? 0) : 0;
+      const namn = Math.max(varuAntal(form, bok), langt);
+      if (namn >= HUVUD_MINST || langt >= 3) { ut = { huvud: form, namn, kant, forled: utanS, slut: huvud }; break; }
     }
   }
   if (sparat.size >= 200) sparat.clear();
@@ -3283,7 +3301,7 @@ function medHuvudledet(query: string, bok: Ordbok, okant: (tok: string) => boole
     bytt = t;
     const led = huvudled(t, bok);
     if (led) { forled = led.forled; return (ord = led.huvud); }
-    for (const vagt of VAGT_HUVUD) {
+    for (const vagt of VAGA_ELLER_ALLMANNA) {
       if (vagt.length < 4 || !t.endsWith(vagt)) continue;
       const fore = t.slice(0, -vagt.length);
       // Utan foge-s när formen är säker ("destillations" → "destillation", men inte "trapets" → "trapet").
@@ -3297,6 +3315,7 @@ function medHuvudledet(query: string, bok: Ordbok, okant: (tok: string) => boole
   });
   return ord ? { q, ord, forled, bytt } : null;
 }
+const VAGA_ELLER_ALLMANNA = [...VAGT_HUVUD, ...ALLMANNA_HUVUDORD].sort((a, b) => b.length - a.length);
 /** I hur många namn står ett ord som börjar så? */
 function namnSomBorjar(x: string, bok: Ordbok): number {
   let n = 0;
@@ -4516,7 +4535,8 @@ function raknaInre<T>(items: T[], nameOf: (item: T) => string, query: string, no
       med++;
       const forstaOrdet = /^[a-zåäöé0-9-]*/.exec(namn[r.i])![0];
       const varan = varuordet(namn[r.i]);
-      if (former.some((f) => ordStar(forstaOrdet, f) || ordStar(varan, f))) forst++;
+      // Också skrivet utan prickar: "entretak" är "Entrétak".
+      if (former.some((f) => ordStar(forstaOrdet, f) || ordStar(varan, f)) || ordStar(vik(varan), u.vikt)) forst++;
     }
     return med > 0 && forst >= VARUTYP_MINST * med;
   });
@@ -4575,7 +4595,8 @@ function raknaInre<T>(items: T[], nameOf: (item: T) => string, query: string, no
   // VARA: ett ord som namnen börjar med ("Soffa …", "Kontorsstol …"), inte
   // bara ett sammanhang ("… för barn", "Hund…") eller en färg. "chesterfield
   // soffa" visar fortfarande sofforna, för soffa är vad varan är.
-  const okantStruket = p.units.some((u, i) => okant[i] && !(behall & (1 << i)) && u.tok.length >= 4);
+  // En egenskap som inget namn har ("ihopvikbart") är ingen vara som saknas.
+  const okantStruket = p.units.some((u, i) => okant[i] && !(behall & (1 << i)) && u.tok.length >= 4 && !arAttribut(u.tok));
   if (okantStruket && !varutyp.some((v, i) => v && (behall & (1 << i)) !== 0)) return { traffar: [], strukna: [] };
   const rader = scored
     .filter((r) => ((r.mask ?? 0) & behall) === behall)
