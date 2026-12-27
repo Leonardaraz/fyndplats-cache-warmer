@@ -120,7 +120,7 @@ describe("byggPrisjaktArtiklar", () => {
     expect(artiklar.varianter).toEqual({ v1: { mpn: "TEST-0001", marke: "HOMCOM" } });
     expect(artiklar.produkter).toEqual({});
     expect(rakning).toMatchObject({ aosomRader: 1, enArtikel: 1, medMarke: 1, utanMarke: 0 });
-    expect(rakning.markeKalla).toEqual({ flodet: 1, mappningen: 0, gpsr: 0 });
+    expect(rakning.markeKalla).toEqual({ flodet: 1, mappningen: 0, gpsr: 0, vevor: 0 });
   });
 
   it("en vara vars enda märke är Aosom behåller numret men får inget märke", () => {
@@ -155,7 +155,7 @@ describe("byggPrisjaktArtiklar", () => {
       "v-bla": { mpn: "TEST-0011", marke: "HOMCOM" },
     });
     expect(rakning).toMatchObject({ sammanslagna: 1, sammanslagnaVarianter: 2 });
-    expect(rakning.markeKalla).toEqual({ flodet: 1, mappningen: 1, gpsr: 0 });
+    expect(rakning.markeKalla).toEqual({ flodet: 1, mappningen: 1, gpsr: 0, vevor: 0 });
   });
 
   it("mappningens adress gäller inte färgerna på en sammanslagen sida", () => {
@@ -183,16 +183,75 @@ describe("byggPrisjaktArtiklar", () => {
     expect(rakning.tvetydiga).toBe(1);
   });
 
-  it("rör bara Aosom-rader", () => {
+  it("rör bara Aosom- och VEVOR-rader, och ingen pensionerad rad", () => {
     const ae = { wixProductId: "p4", supplierProductId: "1005006000000000", variants: [{ wixVariantId: "v4", supplierVariantId: "1" }] };
-    const vevor = { wixProductId: "p5", supplier: "vevor", supplierProductId: "vevor:TEST-0005", variants: [{ wixVariantId: "v5" }] };
+    const okand = { wixProductId: "p5", supplier: "okand-leverantor", supplierProductId: "x:TEST-0005", variants: [{ wixVariantId: "v5" }] };
     const pensionerad = { wixProductId: "p6", supplier: "aosom", supplierProductId: "", variants: [{ wixVariantId: "v6" }] };
+    const pensioneradVevor = { wixProductId: "p7", supplier: "vevor", supplierProductId: "", variants: [{ wixVariantId: "v7" }] };
     const { artiklar, rakning } = byggPrisjaktArtiklar(
-      [ae, vevor, pensionerad] as unknown as ProductMappingRecord[],
+      [ae, okand, pensionerad, pensioneradVevor] as unknown as ProductMappingRecord[],
       kallor(),
     );
     expect(artiklar).toEqual({ varianter: {}, produkter: {} });
-    expect(rakning.aosomRader).toBe(0);
+    expect(rakning).toMatchObject({ aosomRader: 0, vevorRader: 0 });
+  });
+
+  it("en VEVOR-vara får sitt nummer med ändelsen kvar och märket VEVOR", () => {
+    const rad = {
+      wixProductId: "p20",
+      supplier: "vevor",
+      supplierProductId: "vevor:TESTVEVOR0000000001V2",
+      sourceUrl: adress("homcom-stuhl", "TESTVEVOR0000000001V2"),
+      variants: [{ wixVariantId: "v20", supplierVariantId: "TESTVEVOR0000000001V2", sku: "FP-test", choices: {} }],
+    };
+    // Aosoms märkeskällor läses inte för en VEVOR-rad.
+    const { artiklar, rakning } = byggPrisjaktArtiklar(
+      [rad] as unknown as ProductMappingRecord[],
+      kallor({ TESTVEVOR0000000001V2: adress("outsunny-x", "TESTVEVOR0000000001V2") }, { TESTVEVOR0000000001V2: "HOMCOM" }),
+    );
+    expect(artiklar.varianter).toEqual({ v20: { mpn: "TESTVEVOR0000000001V2", marke: "VEVOR" } });
+    expect(artiklar.produkter).toEqual({});
+    expect(rakning).toMatchObject({ aosomRader: 0, vevorRader: 1, enArtikel: 1, medMarke: 1, utanMarke: 0 });
+    expect(rakning.markeKalla).toEqual({ flodet: 0, mappningen: 0, gpsr: 0, vevor: 1 });
+  });
+
+  it("en sammanslagen VEVOR-sida ger varje variant sin egen artikel, en tvetydig får ingenting", () => {
+    const variant = (artikel: string, id: string, farg: string) => ({
+      supplierVariantId: artikel,
+      wixVariantId: id,
+      sku: `FP-test-${farg}`,
+      choices: { Färg: farg },
+    });
+    const hel = {
+      wixProductId: "p21",
+      supplier: "vevor",
+      supplierProductId: "vevor:TESTVEVOR0000000010V0",
+      variants: [variant("TESTVEVOR0000000010V0", "v-a", "svart"), variant("TESTVEVOR0000000011V0", "v-b", "vit")],
+    };
+    const tvetydig = {
+      wixProductId: "p22",
+      supplier: "vevor",
+      supplierProductId: "vevor:TESTVEVOR0000000020V0",
+      variants: [variant("TESTVEVOR0000000021V0", "v-c", "svart"), variant("TESTVEVOR0000000022V0", "v-d", "vit")],
+    };
+    const { artiklar, rakning } = byggPrisjaktArtiklar([hel, tvetydig] as unknown as ProductMappingRecord[], kallor());
+    expect(artiklar.varianter).toEqual({
+      "v-a": { mpn: "TESTVEVOR0000000010V0", marke: "VEVOR" },
+      "v-b": { mpn: "TESTVEVOR0000000011V0", marke: "VEVOR" },
+    });
+    expect(rakning).toMatchObject({ vevorRader: 2, sammanslagna: 1, sammanslagnaVarianter: 2, tvetydiga: 1 });
+  });
+
+  it("ett VEVOR-nummer med punkt får ingen post: butiken hade ändå inte skrivit det", () => {
+    const rad = {
+      wixProductId: "p23",
+      supplier: "vevor",
+      supplierProductId: "vevor:TESTVEVOR1.5MM0001V0",
+      variants: [{ wixVariantId: "v23", supplierVariantId: "TESTVEVOR1.5MM0001V0", sku: "FP-test", choices: {} }],
+    };
+    const { artiklar, rakning } = byggPrisjaktArtiklar([rad] as unknown as ProductMappingRecord[], kallor());
+    expect(artiklar.varianter).toEqual({});
+    expect(rakning).toMatchObject({ vevorRader: 1, ogiltigtNummer: 1 });
   });
 
   it("ett nummer som inte ser ut som ett nummer får ingenting", () => {
