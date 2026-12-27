@@ -1,0 +1,7 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+93c197cd 2 antalet självgängande skruvar står i kontaktbladet
+93c197cd 4 antalet expanderbultar står i kontaktbladet
+1c6fd086 5 fem hyllplan syns på fotona
+9f701d6f 5 fem hyllplan syns på fotona
+c1b4f267 200 står i specifikationen
