@@ -1,44 +1,4 @@
 {
  "runda": "runda-aosom-74",
- "produkter": [
-  {
-   "kort": "7be52de1",
-   "pid": "7be52de1-588d-41e2-86f2-359d06782f55",
-   "namn": "Hundbilstol för små hundar under 5 kg, med två remmar och säkerhetskoppel",
-   "slug": "hundbilstol-sma-hundar-under-5-kg",
-   "html": "<p><span style=\"font-weight: 700\">En mjuk bilstol för små hundar</span> och andra husdjur under 5 kg. Den hängs upp i bilsätet med två justerbara remmar, och ett inre koppel håller husdjuret kvar i stolen under färden.</p>\n\n<h2>Två remmar och bilbältet</h2>\n<p>Stolen fästs med två justerbara remmar och har en genomföring för bilens säkerhetsbälte. Fästremmarna justeras upp till 130 respektive 110 cm.</p>\n\n<h2>Inre säkerhetskoppel</h2>\n<p>Kopplet inne i stolen ställs in upp till 45 cm. Fäst det i husdjurets sele så att det sitter stadigt.</p>\n\n<h2>Mjuk dyna och överdrag som tvättas</h2>\n<p>Dynan är 45 × 40 × 6 cm. Överdraget med dragkedja går att ta av och tvätta i maskin.</p>\n\n<h2>Även en transportväska</h2>\n<p>Stolen går också att bära med sig som transportväska, så husdjuret har sin vanliga plats även på besök.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>För husdjur under 5 kg</p></li>\n<li><p>Två justerbara fästremmar</p></li>\n<li><p>Inre säkerhetskoppel upp till 45 cm</p></li>\n<li><p>Överdrag som går att maskintvätta</p></li>\n<li><p>Genomföring för bilens säkerhetsbälte</p></li>\n<li><p>Går att bära som transportväska</p></li>\n<li><p>Canvas av hundra procent bomull</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 53 × 49 × 36 cm (L × B × H)</p></li>\n<li><p><span style=\"font-weight: 700\">Innermått:</span> 32 × 28 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Kant, sidor och rygg:</span> 11, 9 och 23 cm höga</p></li>\n<li><p><span style=\"font-weight: 700\">Dyna:</span> 45 × 40 × 6 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Koppel:</span> upp till 45 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Fästremmar:</span> upp till 130 och 110 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> canvas av ren bomull med PP-fyllning</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> ljusgrå och cremevit</p></li>\n<li><p><span style=\"font-weight: 700\">Husdjurets vikt:</span> under 5 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 3 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Paketmått:</span> 49 × 21 × 21 cm</p></li>\n<li><p><span style=\"font-weight: 700\">I förpackningen:</span> en bilstol och en bruksanvisning</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Ta av överdraget med dragkedjan och tvätta det i maskin. Kontrollera remmar och koppel före varje resa och montera stolen efter bruksanvisningen.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Vilka hundar passar den till?</span></p>\n<p>Husdjur under 5 kg, till exempel chihuahua, yorkshireterrier, dvärgpudel eller malteser.</p>\n<p><span style=\"font-weight: 700\">Går överdraget att tvätta?</span></p>\n<p>Ja, det tas av med dragkedjan och tvättas i maskin.</p>\n<p><span style=\"font-weight: 700\">Hur sitter stolen fast?</span></p>\n<p>Med två justerbara remmar och en genomföring för bilbältet.</p>\n<p><span style=\"font-weight: 700\">Kan jag bära hunden i den?</span></p>\n<p>Ja, den går att använda som transportväska.</p>",
-   "seoTitel": "Hundbilstol för små hundar under 5 kg | Fyndplats",
-   "seoBesk": "Bilstol för små husdjur under 5 kg i bomullscanvas. Två justerbara remmar, inre koppel, mjuk dyna och avtagbart överdrag för maskintvätt.",
-   "media": [
-    {
-     "id": "b379ce_4f65ac341c4946c08af6b59c2634304f~mv2.jpg",
-     "altText": "Hundbilstol i grå- och vitmönstrad canvas med cremevit dyna och bruna handtag, på vit bakgrund"
-    },
-    {
-     "id": "b379ce_f5e5c9a64e71499cb5415c0254510938~mv2.jpg",
-     "altText": "En liten pomeranian ligger i bilstolen som sitter fast på ett framsäte"
-    },
-    {
-     "id": "b379ce_abdb7dcd2682496784b4a3e994c4257b~mv2.jpg",
-     "altText": "En vit liten hund sitter i bilstolen i baksätet på en bil"
-    },
-    {
-     "id": "b379ce_fa51e2d6bb904a09bdc295a87b618ee0~mv2.jpg",
-     "altText": "Närbild på det bruna handtaget och den cremevita dynan"
-    },
-    {
-     "id": "b379ce_b7fb845c9a214d579bd46310baaa1161~mv2.jpg",
-     "altText": "Måttbild på hundbilstolen med innermått och yttermått"
-    }
-   ],
-   "kat": [
-    "Husdjur",
-    "Selar, Koppel & Transport"
-   ],
-   "sku": "FP-hundbilstol-liten-gra",
-   "variantId": "57e51641-62e4-47c6-9f8c-fa789c1ac2f0",
-   "textHash": "332868d7f8fd6540",
-   "textTecken": 2981
-  }
- ]
+ "produkter": []
 }
