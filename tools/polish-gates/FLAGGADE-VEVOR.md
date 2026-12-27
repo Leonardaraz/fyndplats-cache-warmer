@@ -624,6 +624,25 @@ Ett utkast anges med sitt Wix-id.
 | e2b2861f | **Lyfts ur runda vevor-nf-4.** Polykarbonatpaneler, 14 st, 0,32 tum. Position 2–6 är VEVOR:s säljbilder med inbränd engelsk text (*80% High Light Transmission*, *Heavy-Duty Double-Layer Honeycomb Structure*, *Suitable For -40°C To 120°C*, *Bendable And Cuttable* och *Covers Up To 109.9 SQ.FT*), och position 1 bär etiketten *14 PCS*, så ingen ren bild återstår. **Fråga till Leonard:** ska varan vänta på egna bilder? Väntar. | vevor-nf-4 | väntar |
 | aa26f5ed | **Lyfts ur runda vevor-nf-4.** Konstgjort olivträd på 210 cm. Källan blandar två varor: texten beskriver ett *fikusträd* av gummisilke med en *förinstallerad koffert*, tabellen ett olivträd av PE (2134 mm, 80 frukter), och rubriken säger 210 cm och svart kruka. Bilderna visar olika träd: position 1, 3, 4 och 6 ett träd i svart kruka, position 5 ett annat träd med rakare grenar och position 2 ett mindre träd i grå kruka. **Fråga till Leonard:** ska sidan skrivas ur tabellen och rubriken, eller ska varan vänta på egna bilder? Väntar. | vevor-nf-4 | väntar |
 | a73169c4 | **Lyfts ur runda vevor-nf-4.** Konstgjort dracaenaträd på 1829 mm. Källan beskriver en produktfamilj (*fyra tropiska växttyper*, 1,2–1,8 m och *höjder på 1,5 och 1,8 meter*), medan tabellen anger en dracaena på 1829 mm med fem stjälkar. Bilderna visar vit kruka (position 1, 3, 4 och 5) och svart kruka (position 6), en hängetikett med den engelska texten *6 ft* (position 3) och ett foto med en kvinna, ett barn och en hund (position 2). **Fråga till Leonard:** ska sidan skrivas ur tabellen, eller ska varan vänta på egna bilder? Väntar. | vevor-nf-4 | väntar |
+| e95a7e36, 17b232da, aac4f59d, 9e0d4ddf, 10274315, 898b267c, 170ed69e, 8aac4b20, 38fa3b48, 4c31e685, 2bc75d7b, 53e2d323, 4c6f7eae, 430cbdec, 7db567f2, 8be1ea8c, 4e63eeae, d1db6824, b4f2600e | Eldrivna, och källan anger ingen nätspänning. Vissa VEVOR-varor är märkta 110–120 V, så de hålls. | gör-alla 2026-12 | väntar |
+| 3cac1845, e87ba362 | Laddare med okänd spänning. | gör-alla 2026-12 | väntar |
+| a0890b49 | Laddaren har amerikansk kontakt på bilden. | gör-alla 2026-12 | väntar |
+| c22f4fde | cETLus-märkningen tyder på nordamerikanskt utförande. | gör-alla 2026-12 | väntar |
+| 31ce0add, e4dd1184, d7d23b23, 3120b79e, bb0c3889, f1597fec, 3ed28f3c, 1bf23a2d, 0a4d5416 | Amerikansk spänning eller kabelstandard (110 eller 120 V, SOOW/AWG). | gör-alla 2026-12 | väntar |
+| acbf72c0, c23d1394, 2db13300 | Gaspilot till gaskamin utan CE-märkning. | gör-alla 2026-12 | väntar |
+| fe7d2ffa, 74430d2f | Skyddsskor utan CE-märkning. | gör-alla 2026-12 | väntar |
+| 7f9513ec, b0ea75ce | Destillationsapparat för oljor. Frågan är om regeln om spritapparater gäller. | gör-alla 2026-12 | väntar |
+| 4f2ed11c | Spänningen anges inte, och huvudbilden är en tabell med modellnummer. | gör-alla 2026-12 | väntar |
+| 331a0ee3 | Dubblett av c7447d7e, och spänningen anges inte. | gör-alla 2026-12 | väntar |
+| c778f78f | Dubblett av d6e4392b. | gör-alla 2026-12 | väntar |
+| 9bb02daa | Tredje storleksvalet (1,21 × 51,2 m) stämmer inte med specifikationens 1,27 × 49,98 m. | gör-alla 2026-12 | väntar |
+| 1d07e2b8, 2ef5e26a | Säljbilder med engelsk text, för få rena bilder. | gör-alla 2026-12 | väntar |
+| c8a96f56 | Lastkapaciteten säger emot sig själv (0,75 ton, 0,6 ton och 1322 lbs). | gör-alla 2026-12 | väntar |
+| b3f59d25 | Färgvalen ljusgrå och mörkgrå saknar egna bilder, och varianterna är olika byggda. | gör-alla 2026-12 | väntar |
+| f60f840e | Bilderna visar femplansmodellen även för fyrplansvalet, och orange saknar bild. | gör-alla 2026-12 | väntar |
+| 0191f2fb | Valnamnen stämmer inte med måtten, och aluminium och stål ligger i samma val. | gör-alla 2026-12 | väntar |
+| b5b1e8d0 | Två serier utan förklarad skillnad, samma bilder. | gör-alla 2026-12 | väntar |
+| 2346a5df | För få rena bilder: miljöbilden bär AI-märkningen och rörbilderna upprepar varandra. | gör-alla 2026-12 | väntar |
 
 ## Lärdomar
 
