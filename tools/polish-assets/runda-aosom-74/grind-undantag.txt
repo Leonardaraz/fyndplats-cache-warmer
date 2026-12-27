@@ -1,0 +1,1 @@
+bygg-axelfacit.py källan för 57bf3e66 saknar totalmåttsrad. Måtten 3 × 4 m står i källans namn och takets mått är lästa på måttbilden

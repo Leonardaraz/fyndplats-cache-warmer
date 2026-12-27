@@ -1,0 +1,21 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+2a0237a0 174 stommens sida på måttbilden
+57bf3e66 90 lilla taket på måttbilden
+57bf3e66 185 lilla taket på måttbilden
+57bf3e66 175 sidan hörn till topp på måttbilden
+57bf3e66 300 stora taket 3 m på måttbilden
+57bf3e66 400 stora taket 4 m på måttbilden
+a9ae5776 18 innerhinkens mått på måttbilden
+a9ae5776 26 innerhinkens mått på måttbilden
+a9ae5776 53 innerhinkens höjd på måttbilden
+a9ae5776 85 höjd med öppet lock på måttbilden
+ea150f6d 27 liggytans höjd på måttbilden
+f9b88a15 200 2 m omräknat till cm
+f9b88a15 240 2,4 m omräknat till cm
+f9b88a15 210 210D läst på leverantörsbilden
+fc78b5df 115 hopfälld längd på måttbilden
+fc78b5df 19 hopfällt mått på måttbilden
+fc78b5df 193 takfot 1,93 m omräknat till cm
+1552e5c2 2 tillåten avvikelse 350±2 cm läst på leverantörsbilden
+842c99d5 2 spaljén har två delar med varsitt mått
+fc78b5df 8 fyra spiralpinnar och fyra L-pinnar i förpackningen
