@@ -119,23 +119,6 @@
       }
     ]
   },
-  "7c9fc06e": {
-    "productId": "7c9fc06e-82ae-4f06-ada1-c301e37ad0eb",
-    "synliga": 0,
-    "dolda": 5,
-    "kundVantar": 0,
-    "annanArtikel": 0,
-    "okandArtikel": 2,
-    "attBesluta": [
-      {
-        "id": "gen-c1dgy1",
-        "betyg": 5,
-        "datum": "2026-10-26",
-        "foton": 0,
-        "text": "L'anneau est assez large pour y passer 3 ou 4 élingues"
-      }
-    ]
-  },
   "dc8be3be": {
     "productId": "dc8be3be-0f64-4a75-a918-9b0084728a18",
     "synliga": 0,

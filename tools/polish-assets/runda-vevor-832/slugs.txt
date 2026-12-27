@@ -4,7 +4,6 @@ c686d959 valphage-klara-paneler-tva-rum
 d1f8e658 slipkapa-dammutsug-vinkelslip
 db92c5bc maskinskruvstad-100-mm-vridbar
 303a5b04 lastnat-pickupflak-1370-mm
-7c9fc06e d-schackel-3-4-tum-2-pack
 dc8be3be d-schackel-5-8-tum-4-pack
 03b5b4d9 kantlist-rostfargad-10-pack
 fb5320fb branslevagn-handpump-132l
