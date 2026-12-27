@@ -2,49 +2,6 @@
  "runda": "runda-vevor-855",
  "produkter": [
   {
-   "kort": "aa03e1b0",
-   "pid": "aa03e1b0-091e-4280-9ba3-4bbdf7e1bbb6",
-   "namn": "Hopfällbart basketspel för 2 med 5 bollar och 38 mm stålram",
-   "slug": "basketspel-hopfallbart-5-bollar-38mm",
-   "html": "<p>Ett hopfällbart basketspel för två spelare med fem bollar, resultattavla och luftpump. Skottduell hemma i spelrummet, källaren eller garaget.</p>\n\n<h2>Duell med poängtavla</h2>\n<p>Två korgar och en elektronisk resultattavla med speltimer, ljudeffekter och åtta spellägen.</p>\n\n<h2>Kraftig ram</h2>\n<p>Ramen i pulverlackade järnrör på 38 mm har två slags fötter, och rampen är i tyg 600D Oxford.</p>\n\n<h2>Fälls ihop efter matchen</h2>\n<p>Den hopfällbara konstruktionen sparar 75 procent utrymme och är lätt att flytta undan.</p>\n\n<h2>Klart att spela</h2>\n<p>Fem bollar, två korgar och en luftpump följer med. Tre AA-batterier till räknaren köps separat.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Två korgar för två spelare</p></li>\n<li><p>Fem bollar och pump följer med</p></li>\n<li><p>Åtta spellägen och timer</p></li>\n<li><p>Järnrör på 38 mm</p></li>\n<li><p>Fälls ihop och sparar plats</p></li>\n<li><p>Ramp i 600D Oxfordtyg</p></li>\n<li><p>Passar 2,4 m takhöjd</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Mått:</span> 202 x 136 x 205 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Spellägen:</span> 8</p></li>\n<li><p><span style=\"font-weight: 700\">Bollar:</span> 5</p></li>\n<li><p><span style=\"font-weight: 700\">Batterier:</span> 3 AA, köps separat</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Järnrör 38 mm och 600D Oxfordtyg</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Svart och vit</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 21,3 kg</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av ramen med en fuktig trasa och pumpa bollarna när de blivit mjuka. Ta ur batterierna om spelet ska stå länge.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur många bollar följer med?</span></p>\n<p>Fem stycken.</p>\n<p><span style=\"font-weight: 700\">Hur högt i tak bör det vara?</span></p>\n<p>Omkring 2,4 m.</p>\n<p><span style=\"font-weight: 700\">Vilka batterier passar?</span></p>\n<p>Tre AA, som köps separat.</p>\n<p><span style=\"font-weight: 700\">Går det att fälla ihop?</span></p>\n<p>Ja, och det sparar 75 procent utrymme.</p>\n<p><span style=\"font-weight: 700\">Vem monterar det?</span></p>\n<p>Två vuxna sätter ihop ram, nät och ryggstöd.</p>\n\n<h2>Produktsäkerhet</h2>\n<ul>\n<li>Två vuxna ska montera spelet.</li>\n<li>Ställ det på ett plant golv.</li>\n<li>Håll små delar och batterier borta från små barn.</li>\n<li>Klämrisk när spelet fälls ihop, håll fingrarna borta från lederna.</li>\n</ul>",
-   "seoTitel": "Kraftigt basketspel för två med 5 bollar | Fyndplats",
-   "seoBesk": "Hopfällbart basketspel för två med resultattavla, åtta spellägen, fem bollar och pump. Ram i järnrör på 38 mm för spelrummet eller garaget.",
-   "media": [
-    {
-     "id": "b379ce_63b7b8cff29a4894b6e1947a1290ecb6~mv2.jpg",
-     "altText": "Basketspel med två korgar sett framifrån"
-    },
-    {
-     "id": "b379ce_9cf26202e1c84bc2a0c965f308cb10f5~mv2.jpg",
-     "altText": "Två personer spelar basket i ett rum"
-    },
-    {
-     "id": "b379ce_6292c79eb28249a3b53afa5eb29684dd~mv2.jpg",
-     "altText": "Basketspelet med bollar och luftpump"
-    },
-    {
-     "id": "b379ce_13cc9741ad3c4ea4a897fe2901ae423a~mv2.jpg",
-     "altText": "Basketspelet sett snett från vänster"
-    },
-    {
-     "id": "b379ce_68e2d4b7af3d4f06ae850f58e240b1b9~mv2.jpg",
-     "altText": "Basketspelet sett snett från höger"
-    },
-    {
-     "id": "b379ce_728c2e83d1d447768c939df91f7a1a31~mv2.jpg",
-     "altText": "Basketspelet med nät på sidorna"
-    }
-   ],
-   "kat": [
-    "Sport & Fritid",
-    "Spel & bordsspel"
-   ],
-   "sku": "FP-basketspel-5bollar",
-   "variantId": "5ed7ad9a-5dc7-41d6-82fb-cce21b532bc9",
-   "textHash": "9fa076290d78dd9b",
-   "textTecken": 2483
-  },
-  {
    "kort": "b81b01e1",
    "pid": "b81b01e1-fb55-4eb3-813d-f0fbd2fcbdf8",
    "namn": "Digital hydraulisk tryckmätare 700 bar med slang och kopplingar",
