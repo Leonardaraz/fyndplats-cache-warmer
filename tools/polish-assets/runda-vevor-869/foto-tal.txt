@@ -1,0 +1,11 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+5f44de7d 220 spänningen på märkskylten på fotot
+5f44de7d 240 spänningen på märkskylten på fotot
+0f62bbad 4300 omräknat från 2550 CFM till kubikmeter i timmen
+a58dd52d 1310 måttet på originalfotot
+a58dd52d 270 måttet på originalfotot
+a58dd52d 300 måttet på originalfotot
+a58dd52d 960 stativhöjden på originalfotot
+a58dd52d 13,3 vikten på originalfotot
+a58dd52d 12 adapterns uttag på originalfotot
