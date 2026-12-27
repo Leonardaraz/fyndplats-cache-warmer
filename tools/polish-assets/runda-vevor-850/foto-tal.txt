@@ -1,0 +1,22 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+4023ec64 8 sammanslagen variant 8-pack
+4023ec64 4 antal ur spec
+71a50094 70 avläst på måttskissen för den mindre duken
+71a50094 95 avläst på måttskissen
+71a50094 177,8 avläst på måttskissen
+8ea9839f 35 valet för den större luckan
+8ea9839f 60 valet för den större luckan
+8ea9839f 26 valet för den mindre luckan
+8ea9839f 41 valet för den mindre luckan
+9c44b1ae 137 vägghöjden 54 tum ur specifikationen omräknad
+b8ebea0d 137 vägghöjden 54 tum ur specifikationen omräknad
+ed4007f3 137 vägghöjden 54 tum ur specifikationen omräknad
+bd343198 26 avläst på CE-skylten i produktbilden
+bd343198 52 två brännare om 26 kW
+4023ec64 2 två reflexkragar på fotot
+580027dd 4 fyra hjul på fotot
+d041c81a 4 fyra hjul på fotot
+f64f7174 4 fyra hjul på fotot
+71a50094 2 två klämmor, ur källtexten
+8ea9839f 2 två storlekar på luckan
