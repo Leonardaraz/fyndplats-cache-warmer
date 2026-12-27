@@ -1,0 +1,5 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+473636d1 14,2 omräknat från 31,3 pund
+a73169c4 1,8 höjden 1829 mm
+a73169c4 5 antal stjälkar
