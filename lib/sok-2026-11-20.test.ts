@@ -423,8 +423,10 @@ test("de tre vägarna skickar kategorierna till samma rankning", () => {
   const las = (f: string) => readFileSync(new URL(f, import.meta.url), "utf8");
   // Sökindexet: varans platser på varje rad, och tabellen sist.
   const rutt = las("../app/api/search-index/route.ts");
-  assert.match(rutt, /\.\.\.kategorierFor\(p, kategorier\)/);
-  assert.match(rutt, /index\.push\(kategoriRad\(kategorier\.kat, byggOrdforrad\(products\.map\(\(p\) => p\.name\)\)\.exempel\)\)/);
+  const raderna = las("./sok-indexrader.ts");
+  assert.match(raderna, /\.\.\.kategorierFor\(p, kategorier\)/);
+  assert.match(rutt, /index\.push\(kategoriRad\(kat, forrad\.exempel\)\)/);
+  assert.match(las("../app/api/sokfil/route.ts"), /packaSokfil\(rader, kat, forrad\)/);
   // Sökrutan: tabellen lyfts av indexet och följer med till rankningen.
   const index = las("./sok-index.ts");
   assert.match(index, /lasKategoriRad\(/);
@@ -616,7 +618,8 @@ test("uppvärmningen i steg, i vilken ordning som helst, ändrar inga svar", () 
   }
   // Sökrutan gör ett steg per ledig stund, och bara en gång per hämtat index.
   const rankning = readFileSync(new URL("./sok-rankning.ts", import.meta.url), "utf8");
-  assert.match(rankning, /\.\.\.\(ordforrad\.has\(idx\) \? \[\] : byggOrdforradSteg\(idx\.map\(\(h\) => h\.n\), \(f\) => \{ if \(!ordforrad\.has\(idx\)\) ordforrad\.set\(idx, f\); \}\)\),/);
+  assert.match(rankning, /\.\.\.\(ordforrad\.has\(idx\) \? \[\] : forradssteg\(idx\)\),/);
+  assert.match(rankning, /return byggOrdforradSteg\(idx\.map\(\(h\) => h\.n\), \(f\) => \{ if \(!ordforrad\.has\(idx\)\) ordforrad\.set\(idx, f\); \}\);/);
   assert.match(rankning, /\(\) => \{ steg\?\.push\(\.\.\.forberedKatalogSteg\(idx, namnFor\(idx\), kategoridata\(\)\)\); \},/);
   assert.match(rankning, /steg\.shift\(\)\?\.\(\);\n    if \(steg\.length > 0\) vanta\(\);/);
   // Varje steg väntar på nästa bild, det första på två: ett steg som börjar
@@ -691,7 +694,8 @@ test("☠️ sökläget byggde ordförrådet innan det kunde öppnas: indexet b�
   // Servern räknar dem med samma funktion på samma namn som rutan gjorde, och
   // rutan tar de färdiga när de finns.
   const las = (f: string) => readFileSync(new URL(f, import.meta.url), "utf8");
-  assert.match(las("../app/api/search-index/route.ts"), /kategoriRad\(kategorier\.kat, byggOrdforrad\(products\.map\(\(p\) => p\.name\)\)\.exempel\)/);
+  assert.match(las("./sok-indexrader.ts"), /forrad: byggOrdforrad\(products\.map\(\(p\) => p\.name\)\)/);
+  assert.match(las("../app/api/search-index/route.ts"), /kategoriRad\(kat, forrad\.exempel\)/);
   assert.match(las("./sok-index.ts"), /exempel = lasSokexempel\(d\[d\.length - 1\]\);\n\s+d\.pop\(\);/);
   assert.match(las("./sok-rankning.ts"), /const fardiga = sokExempelHamtade\(\);\n  return \(fardiga\.length > 0 \? fardiga : ordforradFor\(idx\)\.exempel\)\.slice\(0, max\);/);
 });

@@ -570,7 +570,7 @@ test("☠️ de stora listorna: webbläsarens cachetid är lika lång som CDN:ts
   // Mätt på www 2026-11-21: sökindexet kom med `age: 2356` och `max-age=300`,
   // alltså för gammalt redan när det kom fram, utan ETag. Varje sidladdning
   // hämtade om 561 kB (varulistan 792 kB, bildkartan 410 kB).
-  for (const fil of ["../app/api/search-index/route.ts", "../app/api/lista/route.ts", "../app/api/kort-bilder/route.ts"]) {
+  for (const fil of ["../app/api/sokfil/route.ts", "../app/api/search-index/route.ts", "../app/api/lista/route.ts", "../app/api/kort-bilder/route.ts"]) {
     const m = /const CACHE = "public, max-age=(\d+), s-maxage=(\d+), stale-while-revalidate=\d+";/.exec(readFileSync(new URL(fil, import.meta.url), "utf8"));
     assert.ok(m, `${fil}: hittar inte CACHE`);
     assert.equal(m[1], m[2], `${fil}: max-age ska vara lika med s-maxage`);

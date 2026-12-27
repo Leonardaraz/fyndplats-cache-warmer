@@ -65,6 +65,7 @@ describe("katalogen i minnet förnyas för flödena", () => {
   it("sitemapen, sökindexet och timjobbet börjar med en färsk katalog", () => {
     assert.match(las("lib", "site-urls.ts"), /export async function getSiteUrls\(\)[^{]*\{[\s\S]{0,700}await getProductsFarska\(\);\s*const \[prodEntries/);
     assert.match(las("app", "api", "search-index", "route.ts"), /const products = await sokkatalog\(await getProductsFarska\(\)\);/);
+    assert.match(las("app", "api", "sokfil", "route.ts"), /const products = await sokkatalog\(await getProductsFarska\(\)\);/);
     assert.match(las("app", "api", "cron", "warm-and-ping", "route.ts"), /await getProductsFarska\(\);\s*const entries = await getProductSitemapEntries\(\);/);
   });
 
@@ -82,6 +83,7 @@ describe("katalogen i minnet förnyas för flödena", () => {
     assert.deepEqual(hittade.sort(), [
       "app/api/cron/warm-and-ping/route.ts",
       "app/api/search-index/route.ts",
+      "app/api/sokfil/route.ts",
       "app/feed/google.xml/route.ts",
       "app/feed/products.xml/route.ts",
     ]);

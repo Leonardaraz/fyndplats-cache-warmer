@@ -234,7 +234,8 @@ describe("de tre vägarna använder regeln", () => {
   });
 
   it("sökindexet står i samma ordning", () => {
-    assert.match(las("app", "api", "search-index", "route.ts"), /const products = await sokkatalog\(await getProductsFarska\(\)\);[\s\S]{0,900}const index: object\[\] = products\.map\(/);
+    for (const rutt of ["sokfil", "search-index"]) assert.match(las("app", "api", rutt, "route.ts"), /const products = await sokkatalog\(await getProductsFarska\(\)\);\n  const \{ rader, kat, forrad \} = await indexrader\(products\);/);
+    assert.match(las("lib", "sok-indexrader.ts"), /const rader = products\.map\(/);
     // Betygen läses av samma funktion på båda ställena, och ett fel ger en ordning som inte sparas.
     const katalog = las("lib", "sok-katalog.ts");
     assert.match(katalog, /if \(Object\.keys\(betyg\)\.length === 0\) return popularastForst\(katalog, poang\);/);

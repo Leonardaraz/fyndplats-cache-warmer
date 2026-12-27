@@ -639,15 +639,43 @@ const ORDTECKEN = Uint8Array.from({ length: 256 }, (_, c) => (arBokstavskod(c) ?
 // kontrollsummor över orden medan namnet läses, och ordet klipps ut bara första
 // gången det syns. Två olika ord med samma längd och samma båda summor (64
 // bitar) finns inte bland så få.
+class Ordtabell {
+  readonly ord: string[] = [];
+  private readonly a: number[] = [];
+  private readonly b: number[] = [];
+  // Öppen tabell: plats → ordets nummer + 1. Dubblas när den är halvfull.
+  private rutor = new Int32Array(1 << 15);
+  /** Numret för ordet text[fran .. till), med dess två summor. */
+  nummer(text: string, fran: number, till: number, x: number, y: number): number {
+    const sista = this.rutor.length - 1;
+    let p = (x ^ (x >>> 15)) & sista;
+    for (let r = this.rutor[p]; r !== 0; p = (p + 1) & sista, r = this.rutor[p]) {
+      if (this.a[r - 1] === x && this.b[r - 1] === y && this.ord[r - 1].length === till - fran) return r - 1;
+    }
+    const id = this.ord.length;
+    this.ord.push(text.slice(fran, till));
+    this.a.push(x);
+    this.b.push(y);
+    this.rutor[p] = id + 1;
+    if (this.ord.length * 2 > this.rutor.length) this.vax();
+    return id;
+  }
+  private vax(): void {
+    const rutor = new Int32Array(this.rutor.length * 2);
+    for (let w = 0; w < this.ord.length; w++) {
+      let q = (this.a[w] ^ (this.a[w] >>> 15)) & (rutor.length - 1);
+      while (rutor[q] !== 0) q = (q + 1) & (rutor.length - 1);
+      rutor[q] = w + 1;
+    }
+    this.rutor = rutor;
+  }
+}
+
 function byggOrdlista(namn: readonly string[]): Ordlista {
-  const ord: string[] = [];
-  const summaA: number[] = [];
-  const summaB: number[] = [];
+  const tabell = new Ordtabell();
   const start = new Int32Array(namn.length + 1);
   let ids = new Int32Array(Math.max(64, namn.length * 14));
   let antal = 0;
-  // Öppen tabell: plats → ordets nummer + 1, som dubblas när den är halvfull.
-  let rutor = new Int32Array(1 << 15);
   for (let i = 0; i < namn.length; i++) {
     start[i] = antal;
     const text = namn[i];
@@ -665,36 +693,17 @@ function byggOrdlista(namn: readonly string[]): Ordlista {
         b++;
         c = b < n ? text.charCodeAt(b) : 0;
       } while (c < 256 && ORDTECKEN[c] === 1);
-      let id = -1;
-      let p = (x ^ (x >>> 15)) & (rutor.length - 1);
-      for (let r = rutor[p]; r !== 0; p = (p + 1) & (rutor.length - 1), r = rutor[p]) {
-        if (summaA[r - 1] === x && summaB[r - 1] === y && ord[r - 1].length === b - a) { id = r - 1; break; }
-      }
-      if (id < 0) {
-        id = ord.length;
-        ord.push(text.slice(a, b));
-        summaA.push(x);
-        summaB.push(y);
-        rutor[p] = id + 1;
-        if (ord.length * 2 > rutor.length) {
-          rutor = new Int32Array(rutor.length * 2);
-          for (let w = 0; w < ord.length; w++) {
-            let q = (summaA[w] ^ (summaA[w] >>> 15)) & (rutor.length - 1);
-            while (rutor[q] !== 0) q = (q + 1) & (rutor.length - 1);
-            rutor[q] = w + 1;
-          }
-        }
-      }
       if (antal === ids.length) {
         const fler = new Int32Array(ids.length * 2);
         fler.set(ids);
         ids = fler;
       }
-      ids[antal++] = id;
+      ids[antal++] = tabell.nummer(text, a, b, x, y);
       a = b;
     }
   }
   start[namn.length] = antal;
+  const { ord } = tabell;
   return { ord, mask: Int32Array.from(ord, stavmask), start, ids: ids.slice(0, antal), tabeller: new Map(), star: new Map() };
 }
 
@@ -1765,7 +1774,7 @@ function kant(nameNorm: string, s: string, egna?: () => Set<string>): number {
 const ENHETSORD = new Set(["bar", "ton", "tum", "liter", "watt", "volt", "grader", "varv", "gram", "lux", "lumen", "psi"]);
 
 /** Börjar resten av en sammansättning med ett ord som står för sig i katalogen (med eller utan foge-s)? */
-function restArOrd(rest: string, egna: Set<string>): boolean {
+function restArOrd(rest: string, egna: ReadonlySet<string>): boolean {
   // "låsbar" är inget lås med en bar: "-bar" är adjektivets ändelse.
   if (/^bar[ta]?$/.test(rest)) return false;
   for (const r of rest.startsWith("s") ? [rest, rest.slice(1)] : [rest]) {
@@ -1775,7 +1784,7 @@ function restArOrd(rest: string, egna: Set<string>): boolean {
 }
 
 /** Som restArOrd, men också ett led som går igen utan att stå för sig ("turbo|aggregat", "pellets|driven"). */
-function restArLed(rest: string, egna: Set<string>): boolean {
+function restArLed(rest: string, egna: ReadonlySet<string>): boolean {
   if (restArOrd(rest, egna)) return true;
   const { efterled } = ledenFor(egna);
   return efterled.has(rest) || (rest.startsWith("s") && efterled.has(rest.slice(1)));
@@ -1787,7 +1796,7 @@ function restArLed(rest: string, egna: Set<string>): boolean {
  * med ett längre ord ur katalogen, och resten är också ett ord. Eller så går
  * fogen mitt i `s`: "kabel|hållare" har inget kabelhål, "ceder|träd" är inte trä.
  */
-function annatOrd(ord: string, s: string, egna: Set<string>): boolean {
+function annatOrd(ord: string, s: string, egna: ReadonlySet<string>): boolean {
   if (AVLETT_SLUT.test(ord.slice(s.length))) return false;
   if (!restArLed(ord.slice(s.length), egna)) {
     for (let n = 3; n < s.length; n++) {
@@ -4860,7 +4869,7 @@ export type Ordforrad = {
   /** De vanligaste varuorden (namnens första ord), för den tomma rutan. */
   exempel: string[];
   /** Varje ord som står i något namn, utan prickar: säger om ett ord är färdigskrivet. */
-  former: ReadonlySet<string>;
+  former: { has(o: string): boolean };
 };
 
 const ORD_RE = /[a-zåäöé]+(?:-[a-zåäöé]+)*/g;
@@ -4935,6 +4944,46 @@ function raknaOrdforrad(namn: readonly string[], fran: number, till: number, ant
     for (const o of new Set(ordINamnet)) antal.set(o, (antal.get(o) ?? 0) + 1);
     forst.set(ordINamnet[0], (forst.get(ordINamnet[0]) ?? 0) + 1);
   }
+}
+
+/** Orden i namnen som ORD_RE ser dem (bokstäver, med bindestreck emellan), utan prickar. */
+function formerUrNamnen(namn: readonly string[]): Set<string> {
+  const tabell = new Ordtabell();
+  const bokstav = (c: number): boolean => c < 256 && ORDTECKEN[c] === 1 && c > 57;
+  for (const rad of namn) {
+    const text = (rad || "").toLowerCase();
+    const n = text.length;
+    for (let a = 0; a < n; ) {
+      let c = text.charCodeAt(a);
+      if (!bokstav(c)) { a++; continue; }
+      let x = -2128831035;
+      let y = 0;
+      let b = a;
+      do {
+        x = Math.imul(x ^ c, 16777619);
+        y = (Math.imul(y, 31) + c) | 0;
+        b++;
+        c = b < n ? text.charCodeAt(b) : 0;
+      } while (bokstav(c) || (c === 45 && b + 1 < n && bokstav(text.charCodeAt(b + 1))));
+      tabell.nummer(text, a, b, x, y);
+      a = b;
+    }
+  }
+  return new Set(tabell.ord.map(vik));
+}
+
+/**
+ * Ordförrådet ur sökfilen (lib/sok-fil.ts), där servern redan har räknat det.
+ * Det enda som räknas här är vilka ord som är färdigskrivna (`former`), och det
+ * först när någon frågar: sökrutan gör det i en ledig stund.
+ */
+export function ordforradUrFil(f: { t: readonly string[]; a: readonly number[]; v: readonly number[]; ex: readonly string[] }, namn: readonly string[]): Ordforrad {
+  let former: Set<string> | null = null;
+  return {
+    ord: f.t.map((text, i) => ({ text, vikt: vik(text), nyckel: canon(text), antal: f.a[i], varu: f.v[i] })),
+    exempel: [...f.ex],
+    former: { has: (o) => (former ??= formerUrNamnen(namn)).has(o) },
+  };
 }
 
 /** En jämförare för alla: localeCompare(…, "sv") slår upp språket vid varje jämförelse. */
@@ -5215,15 +5264,18 @@ export function menadeDu<T>(varor: readonly T[], namn: (v: T) => string, fraga: 
  * Längre ord rankas som förut.
  */
 export function rankaMedForslag<T>(items: T[], nameOf: (item: T) => string, skrivet: string, kd?: Kategoridata<T>): { utfall: Sokutfall<T>; visar: string } {
-  const utfall = rankaMedInfo(items, nameOf, skrivet, undefined, kd);
+  const query = utanMarken(skrivet);
+  if (kortOrd(query)) {
+    // Bokstäverna själva rankas bara när ordet de leder till inte ger något.
+    const mal = visaVarorFor(query, menadeDu(items, nameOf, query), 0);
+    const forMalet = mal ? rankaMedInfo(items, nameOf, mal, undefined, kd) : null;
+    if (mal && forMalet && forMalet.traffar.length > 0) return { utfall: forMalet, visar: mal };
+    return { utfall: rankaMedInfo(items, nameOf, skrivet, undefined, kd), visar: "" };
+  }
   // En rättad stavning visas på samma sätt som ordet för två bokstäver:
   // sidan säger vilket ord träffarna gäller.
-  const query = utanMarken(skrivet);
-  if (!kortOrd(query)) return { utfall, visar: utfall.rattat ?? "" };
-  const mal = visaVarorFor(query, menadeDu(items, nameOf, query), utfall.traffar.length);
-  if (!mal) return { utfall, visar: "" };
-  const forMalet = rankaMedInfo(items, nameOf, mal, undefined, kd);
-  return forMalet.traffar.length > 0 ? { utfall: forMalet, visar: mal } : { utfall, visar: "" };
+  const utfall = rankaMedInfo(items, nameOf, skrivet, undefined, kd);
+  return { utfall, visar: utfall.rattat ?? "" };
 }
 
 /**

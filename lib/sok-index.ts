@@ -1,11 +1,12 @@
 // lib/sok-index.ts
 //
-// Sökindexet (/api/search-index), hämtat en gång per sidbesök och delat av
+// Sökfilen (/api/sokfil, förut /api/search-index), hämtad en gång per sidbesök och delad av
 // sidhuvudets sökruta (components/searchbox.tsx) och kontaktformulärets
 // produktväljare (components/kontakt-produkt.tsx). Utbrutet ur searchbox.tsx
 // 2026-11-07, med skälen kvar nedan. Rankningen av förslagen: lib/sok-rankning.ts.
 
 import { lasKategoriRad, lasSokexempel, type SokKat } from "./sok-begrepp";
+import { taEmotSokfil, type ForradIFil } from "./sok-fil";
 import { tidsgransSignal } from "./tidsgrans-signal";
 
 // o = slutsåld (sätts bara på slutsålda produkter, se /api/search-index).
@@ -41,6 +42,12 @@ let inflight: Promise<SokTraff[] | null> | null = null;
 let kategorier: readonly SokKat[] = [];
 // Den tomma rutans sökexempel, som står i samma rad. Tom för ett index utan dem.
 let exempel: readonly string[] = [];
+// Ordförrådet som servern räknat (lib/sok-fil.ts). null för den äldre filen:
+// då byggs det ur namnen, som förut.
+let forrad: ForradIFil | null = null;
+// Löftet om bilderna, och de som vill rita om när de kommit.
+let bilder: Promise<boolean> = Promise.resolve(true);
+const lyssnare = new Set<() => void>();
 
 // ETT MISSLYCKANDE FICK INTE BLI PERMANENT. Förr satte .catch() inflight till
 // ett löst löfte om [] — och eftersom `cache` bara sätts i lyckade fallet var
@@ -67,7 +74,40 @@ const TIMEOUT_MS = 20_000;
 export function laddaSokIndex(): Promise<SokTraff[] | null> {
   if (cache) return Promise.resolve(cache);
   if (!inflight) {
-    inflight = fetch("/api/search-index", { signal: tidsgransSignal(TIMEOUT_MS) })
+    inflight = fetch("/api/sokfil", { signal: tidsgransSignal(TIMEOUT_MS) })
+      .then((r) => {
+        if (!r.ok) throw new Error(String(r.status));
+        // Raderna kommer så snart sökningen går att göra; bilderna fylls på i dem strax efter.
+        return taEmotSokfil(r, (klart) => {
+          bilder = klart;
+          void klart.then(() => { for (const f of [...lyssnare]) f(); });
+        });
+      })
+      .then((fil) => {
+        if (!fil) throw new Error("form");
+        kategorier = fil.kat;
+        exempel = fil.exempel;
+        forrad = fil.forrad;
+        cache = fil.rader;
+        return fil.rader;
+      })
+      .catch(gamlaFilen)
+      .catch(() => {
+        inflight = null; // låt nästa anrop försöka igen
+        return null; // ett fel, inte en tom katalog
+      });
+  }
+  return inflight;
+}
+
+/**
+ * Den äldre filen (/api/search-index), när den nya inte går att läsa: en flik
+ * som är nyare än servern den pratar med (en deploy som backats). Ett avbrutet
+ * eller tappat nät är inget skäl att hämta 1 MB till.
+ */
+function gamlaFilen(fel: unknown): Promise<SokTraff[]> {
+  if (!(fel instanceof Error) || !/^(?:404|form)$/.test(fel.message)) throw fel;
+  return fetch("/api/search-index", { signal: tidsgransSignal(TIMEOUT_MS) })
       .then((r) => {
         if (!r.ok) throw new Error(String(r.status));
         return r.json();
@@ -82,13 +122,28 @@ export function laddaSokIndex(): Promise<SokTraff[] | null> {
         }
         cache = d;
         return d;
-      })
-      .catch(() => {
-        inflight = null; // låt nästa anrop försöka igen
-        return null; // ett fel, inte en tom katalog
       });
-  }
-  return inflight;
+}
+
+/**
+ * Bilderna i sökfilen kommer efter raderna (lib/sok-fil.ts). Den som ritar rader
+ * ur indexet ritar om när de är framme. Svarar med hur man slutar lyssna.
+ */
+export function narSokbilderna(f: () => void): () => void {
+  lyssnare.add(f);
+  return () => { lyssnare.delete(f); };
+}
+
+/** Indexet när också bilderna är framme (eller har fallit): för den som visar en vara och inte ritar om. */
+export async function laddaSokIndexMedBilder(): Promise<SokTraff[] | null> {
+  const idx = await laddaSokIndex();
+  await bilder;
+  return idx;
+}
+
+/** Ordförrådet som kom med sökfilen, eller null när det får byggas ur namnen. */
+export function sokForradHamtat(): ForradIFil | null {
+  return forrad;
 }
 
 /** Indexet om det redan är hämtat, annars null. Hämtar inget. */
