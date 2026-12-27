@@ -1,0 +1,4 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+c56d9294 40 10,6 gallon i minuten omräknat till liter
+ef228990 3,8 0,15 tum omräknat till millimeter
