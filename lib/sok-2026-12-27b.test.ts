@@ -182,3 +182,28 @@ test("söksidan normaliserar varunamnen en gång per varulista, inte vid varje s
   bytt[0].n = "Soffa i sammet";
   assert.equal(rankaMedForslag(bytt, namnet, "soffa").utfall.traffar.length, 1);
 });
+
+test("varan själv går före en vara som bara nämner den", () => {
+  // Kundernas egna sökningar: "bilar" började med ett hundgaller till bilen, och "matta barn" med ett lektält.
+  const galler = ["Hundgaller 90 cm", "Hundgaller med dörr", "Hundgaller i stål"];
+  const utan = STOMME.filter((n) => !/bil/i.test(n));
+  assert.deepEqual(sok(["Hundgaller bil justerbart 87–135 cm", "Takbox till bil", "Elbil för barn", "Åkbil för småbarn", ...galler, ...utan], "bilar"),
+    ["Elbil för barn", "Åkbil för småbarn", "Hundgaller bil justerbart 87–135 cm", "Takbox till bil"]);
+  // ☠️ Ett ovanligt ord före varan gör den inte till något annat: ordningen är katalogens.
+  const tunnor = ["Oval soptunna med sensor", "Takspänd soptunna", "Två soptunnor i stål", "Höj- och sänkbar soptunna", "Soptunna 60 liter", ...utan];
+  assert.deepEqual(sok(tunnor, "soptunna").slice(0, 4), tunnor.slice(0, 4));
+  const mattor = ["Lektält för barn 1–5 år med matta", "Gymnastikräck för barn med ringar och matta", "Kraschmatta för barn 150 cm", "Pusselmatta för barn i skum", "Matta i ull", ...STOMME];
+  assert.deepEqual(sok(mattor, "matta barn").slice(0, 2).sort(), ["Kraschmatta för barn 150 cm", "Pusselmatta för barn i skum"]);
+  // Ett ord som ingen vara heter ändrar ingenting: ordningen är katalogens.
+  assert.deepEqual(sok(["Hylla för kontor", "Lampa till kontor", "Matta för kontor"], "kontor"), ["Hylla för kontor", "Lampa till kontor", "Matta för kontor"]);
+});
+
+test("ett färdigt ord skrivs inte färdigt en gång till, och två ord med ett tappat a är ett", () => {
+  // ☠️ "mesa bord" blev "metall bord" och visade mikroskop. Bara det sista ordet kan vara halvskrivet.
+  const varor = [...Array.from({ length: 8 }, (_, i) => `Metallbord ${i + 80} cm`), ...Array.from({ length: 5 }, (_, i) => `Metallstativ ${i + 2} plan`), "Mikroskop med bord i metall", "Soffbord i ek", "Matbord i ek", ...STOMME];
+  assert.notEqual(svar(varor, "mesa bord").rattat, "metall bord");
+  assert.deepEqual(svar(varor, "mesa bord").strukna, ["mesa"]);
+  // "matta underlägg" är mattunderlägg.
+  const under = ["Underlägg för stödben på husvagn", "Halkfritt mattunderlägg 3 m", "Matta i ull", "Underlägg till kastrull", ...STOMME];
+  assert.equal(sok(under, "matta underlägg")[0], "Halkfritt mattunderlägg 3 m");
+});

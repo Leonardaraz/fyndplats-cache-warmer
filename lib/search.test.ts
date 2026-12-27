@@ -382,7 +382,14 @@ test("rankByName i tre varv ger samma lista som ett varv med reserverna pålagda
       // skrevs om utan besked (2026-11-20): med prickarna ("fatolj" →
       // "fåtölj") eller färdigskrivet ("uppresningsfåtö" → "uppresningsfåtölj").
       const utfall = rankaMedInfo(namn, (n) => n, p);
-      assert.deepEqual(utfall.traffar, ettVarv(namn, utfall.rattat ?? utfall.sokt ?? p), p);
+      // Samma varor och samma poäng på varje plats. Mellan lika poäng går varan
+      // före en vara som bara nämner den sedan 2026-12-27: prövat för sig i
+      // lib/sok-2026-12-27b.test.ts.
+      const sokt = utfall.rattat ?? utfall.sokt ?? p;
+      const ett = ettVarv(namn, sokt);
+      const poang = (n: string) => nameMatch(n, sokt, katalogFor(namn)).score;
+      assert.deepEqual([...utfall.traffar].sort(), [...ett].sort(), p);
+      assert.deepEqual(utfall.traffar.map(poang), ett.map(poang), p);
     }
   }
 });
