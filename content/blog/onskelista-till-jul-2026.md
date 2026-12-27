@@ -5,6 +5,7 @@ slug: onskelista-till-jul-2026
 meta_description: "Skriv en önskelista som går att handla efter: sju enkla regler inför julen 2026, och så sparar du varor från Fyndplats i GoWish med ett tryck."
 primary_keyword: önskelista jul
 category: Nyheter
+butikskategori: alla
 publish_date: 2026-11-26
 # 1800×945, alltså formen 1200×630 som sidan reserverar. Allt viktigt står i
 # mittkvadraten (x 427–1372): bloggkortens 1:1-beskärning och startsidans

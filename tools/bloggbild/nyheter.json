@@ -1,0 +1,56 @@
+[
+ {
+  "ut": "public/blog-medlemskap-3d.jpg",
+  "typ": "omslag",
+  "etikett": "FYNDPLATS MEDLEM",
+  "rubrik": "Bli medlem",
+  "accent": "gratis och utan lösenord",
+  "kort": [
+   {
+    "niva": "Silver",
+    "x": 478,
+    "y": 800,
+    "storlek": 400,
+    "z": -60,
+    "ry": 18
+   },
+   {
+    "niva": "VIP",
+    "x": 1322,
+    "y": 800,
+    "storlek": 400,
+    "z": -60,
+    "ry": -18
+   },
+   {
+    "niva": "Guld",
+    "x": 900,
+    "y": 840,
+    "storlek": 450,
+    "z": 40,
+    "ry": 0
+   }
+  ]
+ },
+ {
+  "ut": "public/blog-fyndauktion-3d.jpg",
+  "typ": "omslag",
+  "etikett": "FYNDAUKTIONEN",
+  "rubrik": "Priset sjunker varje timme",
+  "accent": "tills någon köper",
+  "rubrikStorlek": 84,
+  "trappa": {
+   "antal": 12,
+   "bredd": 1010,
+   "glapp": 10,
+   "hogst": 340,
+   "lagst": 80,
+   "y": 850,
+   "tidStorlek": 26,
+   "tider": {
+    "0": "kl 07",
+    "11": "kl 18"
+   }
+  }
+ }
+]

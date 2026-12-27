@@ -44,7 +44,10 @@ export function unsplashIForm(url: string, ar: `${number}:${number}`): string {
 //   form. De växer aldrig: den sida som är för lång kortas.
 // - En naken adress utan transform: den får en fill i rutans form. Laddaren
 //   hade annars gett den `fit`, som behåller bildens egen form.
-// - Allt annat (crop, fit, lokala filer, andra värdar) lämnas orört.
+// - En beskärning följd av fill (…/v1/crop/…/fill/w_1200,h_630,…, bloggens
+//   miljöbilder sedan 2026-12-26): bara fill-delen ändras. Utsnittet i
+//   originalet är valt för hand och rörs inte.
+// - Allt annat (ren crop, fit, lokala filer, andra värdar) lämnas orört.
 //
 // ☠️ Använd den bara där rutan har en ANNAN form än bilden och beskär den. Ett
 // omslag som visas i sin egen form (blogginläggets sida) ska inte gå hit.
@@ -62,8 +65,9 @@ export function wixIForm(url: string, ar: `${number}:${number}`): string {
     const h = a >= b ? Math.round((NAKEN_KANT * b) / a) : NAKEN_KANT;
     return `${naken[1]}/v1/fill/w_${w},h_${h},al_c,q_72/file.webp`;
   }
-  // Bara en ren fill: i en crop-adress är första w_/h_ en rektangel i originalet.
-  const m = url.match(/^(.*\/v1\/fill\/)w_(\d+),h_(\d+)(.*)$/);
+  // Fill-delens mått. I en crop-adress är första w_/h_ en rektangel i originalet,
+  // så den hoppas över.
+  const m = url.match(/^(.*\/v1\/(?:crop\/[^/]+\/)?fill\/)w_(\d+),h_(\d+)(.*)$/);
   if (!m) return url;
   const w = Number(m[2]);
   const h = Number(m[3]);

@@ -53,6 +53,16 @@ export function linkedPathsInHtml(html: string): string[] {
   return out;
 }
 
+/** Kategorin ett inlägg länkar mest till (sluggen), den första vid lika många. Tom text utan kategori. */
+export function huvudkategori(html: string): string {
+  const antal = new Map<string, number>();
+  for (const vag of linkedPathsInHtml(html)) {
+    if (vag.startsWith("/kategori/")) antal.set(vag, (antal.get(vag) || 0) + 1);
+  }
+  const flest = Math.max(0, ...antal.values());
+  return [...antal].find(([, n]) => n === flest)?.[0].slice("/kategori/".length) || "";
+}
+
 /**
  * Bygger indexet sökväg → inlägg som länkar dit. Ren funktion (ingen fs, ingen
  * cache) så den går att testa direkt.

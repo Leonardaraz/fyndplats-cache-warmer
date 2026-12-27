@@ -80,9 +80,17 @@ describe("wixIForm", () => {
     assert.match(wixIForm(OMSLAG, "1:1"), /\/v1\/fill\/w_630,h_630,al_c,q_85\/leksakskok-kopguide\.jpg$/);
   });
 
-  it("lämnar allt annat orört: beskärning, fit, lokala filer och Unsplash", () => {
+  it("ett omslag klippt ur ett större foto: utsnittet står kvar, och bara den färdiga bilden får rutans form", () => {
+    // Bloggens miljöbilder (2026-12-26). Rutan på startsidan är 4:3 och
+    // omslaget 1,9:1, så utan det här förstorades de 1,4 gånger.
+    const omslag = "https://static.wixstatic.com/media/b379ce_abc~mv2.jpg/v1/crop/x_0,y_399,w_2000,h_1050/fill/w_1200,h_630,al_c,q_85/file.jpg";
+    assert.equal(wixIForm(omslag, "4:3"), "https://static.wixstatic.com/media/b379ce_abc~mv2.jpg/v1/crop/x_0,y_399,w_2000,h_1050/fill/w_840,h_630,al_c,q_85/file.jpg");
+    assert.equal(wixIForm(omslag, "1:1"), "https://static.wixstatic.com/media/b379ce_abc~mv2.jpg/v1/crop/x_0,y_399,w_2000,h_1050/fill/w_630,h_630,al_c,q_85/file.jpg");
+  });
+
+  it("lämnar allt annat orört: ren beskärning, fit, lokala filer och Unsplash", () => {
     for (const url of [
-      "https://static.wixstatic.com/media/b379ce_abc~mv2.jpg/v1/crop/x_44,y_0,w_1512,h_1512/fill/w_600,h_600,al_c,q_72/file.webp",
+      "https://static.wixstatic.com/media/b379ce_abc~mv2.jpg/v1/crop/x_44,y_0,w_1512,h_1512/file.webp",
       "https://static.wixstatic.com/media/b379ce_abc~mv2.jpg/v1/fit/w_800,h_800,q_80/file.webp",
       "https://static.wixstatic.com/media/b379ce_abc~mv2.jpg?x=1",
       "/blog-eu-tull-2026.jpg",
@@ -98,16 +106,10 @@ describe("wixIForm", () => {
     assert.equal(iRutansForm("/blog-eu-tull-2026.jpg", "4:3"), "/blog-eu-tull-2026.jpg");
   });
 
-  it("bloggkorten ber om en kvadrat, och sizes är rutans bredd i rutnätet", () => {
-    const sida = readFileSync(join(import.meta.dirname, "..", "app", "blogg", "page.tsx"), "utf8");
-    assert.match(sida, /<Image src=\{iRutansForm\(p\.cover, "1:1"\)\} alt=\{p\.alt \|\| p\.title\} fill sizes="\(max-width:540px\) calc\( 100vw - 52px\), \(max-width:900px\) calc\( 50vw - 36px\), \(max-width:1179px\) calc\( 25vw - 28px\), 267px"/);
-    // 267 px, inte kortens 265: bloggkortet har ingen ram (app/globals.css). Med
-    // 265 hade en fil på 265 px valts och förstorats i en ruta på 267.
-    const css = readFileSync(join(import.meta.dirname, "..", "app", "globals.css"), "utf8");
-    assert.match(css, /\.prod:not\(\.auction-card\):not\(\.blogg-kort\) \.pimg\{border:1px solid/);
-    // Inläggets egen sida visar omslaget i dess egen form och går inte hit.
-    const inlagg = readFileSync(join(import.meta.dirname, "..", "app", "blogg", "[slug]", "page.tsx"), "utf8");
-    assert.doesNotMatch(inlagg, /iRutansForm|wixIForm/);
+  it("bloggens egna sidor visar omslaget i dess egen form och går inte hit", () => {
+    for (const f of [["app", "blogg", "page.tsx"], ["app", "blogg", "[slug]", "page.tsx"], ["components", "blogg-kort.tsx"], ["components", "blogg-bild.tsx"]]) {
+      assert.doesNotMatch(readFileSync(join(import.meta.dirname, "..", ...f), "utf8"), /iRutansForm\(|wixIForm\(/, f.join("/"));
+    }
   });
 
   it("guidekorten på startsidan ber om omslaget i rutans form", () => {

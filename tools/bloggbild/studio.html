@@ -5,6 +5,9 @@
   spegling, i samma ljus som startsidans hjälte och auktionens studio.
   Ritas till en bild med rita.cjs, som lägger beskrivningen i window.BILD.
   Tre sorter: "omslag" (1800 × 945), "val" och "steg" (1200 × 1200).
+  På golvet står "brickor" (varor), "pelare" (steg med ett värde), "kort"
+  (medlemskort i nivåns färg, samma metaller som app/konto/konto.module.css)
+  eller en "trappa" (Fyndauktionen: ett steg ner för varje timme).
 -->
 <html lang="sv">
 <head>
@@ -92,6 +95,28 @@ h1 span,h2 span{display:block;color:var(--orange)}
 .varde{position:absolute;left:0;right:0;text-align:center;font-family:"Rubrik",Georgia,serif;font-weight:600;color:var(--text);letter-spacing:-.02em}
 .varde small{display:block;font-family:"Geist",Arial,sans-serif;font-weight:600;letter-spacing:.2em;color:var(--orange);margin-top:6px}
 .rad{position:absolute;left:0;right:0;text-align:center;color:var(--dampad);font-weight:450;line-height:1.3}
+
+/* ── Medlemskorten ──────────────────────────────────────────────── */
+.kort{position:absolute;inset:0;border-radius:26px;overflow:hidden;color:var(--ink);background:var(--bg);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.10);
+  -webkit-box-reflect:below 12px linear-gradient(180deg,transparent 0%,transparent 60%,rgba(255,255,255,.16) 100%)}
+.kort::before{content:"";position:absolute;inset:-60% -40%;background:linear-gradient(115deg,transparent 38%,var(--sken) 47%,rgba(255,255,255,.04) 53%,transparent 60%)}
+.kort::after{content:"";position:absolute;right:-18%;bottom:-46%;width:78%;aspect-ratio:1;border-radius:50%;border:26px solid rgba(255,255,255,.07)}
+.kort[data-niva="Silver"]{--bg:linear-gradient(135deg,#e7ebee 0%,#c3cad1 46%,#f4f6f8 70%,#aab3bc 100%);--ink:#18222b;--sken:rgba(255,255,255,.22)}
+.kort[data-niva="Guld"]{--bg:linear-gradient(135deg,#f8e8b4 0%,#eccb6e 38%,#dcb04a 62%,#f4d98c 100%);--ink:#2b1d02;--sken:rgba(255,255,255,.3)}
+.kort[data-niva="VIP"]{--bg:linear-gradient(135deg,#0c0c0e 0%,#1d1a1f 55%,#3a2f1c 100%);--ink:#f1d384;--sken:rgba(241,211,132,.12)}
+.kort div{position:absolute;left:8%;right:8%;top:9%;display:flex;align-items:center;gap:.5em;font-weight:800;letter-spacing:-.01em}
+.kort div i{margin-left:auto;font-style:normal;font-weight:650;font-size:.62em;letter-spacing:.2em}
+.kort b{position:absolute;left:8%;bottom:9%;font-family:"Rubrik",Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1}
+
+/* ── Auktionens trappa ──────────────────────────────────────────── */
+.trappsteg{position:absolute;border-radius:12px 12px 4px 4px;
+  background:linear-gradient(180deg,color-mix(in srgb,#FF8A3D var(--varm),#6B5345) 0%,color-mix(in srgb,#C2410C var(--varm),#33271F) 58%,color-mix(in srgb,#7A2A08 var(--varm),#1C1512) 100%);
+  box-shadow:inset 0 2px 0 rgba(255,226,200,.55),inset 0 0 0 1px rgba(255,255,255,.07);
+  -webkit-box-reflect:below 10px linear-gradient(180deg,transparent 0%,transparent 40%,rgba(255,255,255,.14) 100%)}
+.trappsteg.tand{background:linear-gradient(180deg,#FF9A52 0%,#E8590C 55%,#A63A08 100%);
+  box-shadow:inset 0 2px 0 rgba(255,240,226,.8),0 0 90px -6px rgba(244,118,48,.75)}
+.tid{position:absolute;transform:translateX(-50%);color:var(--dampad);font-weight:600;letter-spacing:.02em;white-space:nowrap}
 .fot{position:absolute;left:0;right:0;text-align:center;color:rgba(255,250,245,.62);font-weight:500;letter-spacing:.02em}
 </style>
 </head>
@@ -169,8 +194,37 @@ h1 span,h2 span{display:block;color:var(--orange)}
     if (p.rad) document.body.append(el("div", "rad", { top: p.y + 30 + "px", left: p.x - 190 + "px", width: "380px", right: "auto", fontSize: (p.radStorlek || B.radStorlek || 27) + "px" }, p.rad));
   };
 
+  // Medlemskorten: x är mitten, y underkanten, som brickorna.
+  const medlemskort = (k) => {
+    const w = k.storlek, h = w / 1.586;
+    const p = el("div", "plats", { left: k.x - w / 2 + "px", top: k.y - h + "px", width: w + "px", height: h + "px",
+      transform: `translateZ(${k.z || 0}px) rotateY(${k.ry || 0}deg) rotateX(2deg)` });
+    p.append(el("div", "pol", { bottom: -w * 0.16 + "px", width: w * 1.4 + "px", height: w * 0.3 + "px" }));
+    p.append(el("div", "skugga", { bottom: -w * 0.04 + "px", width: w * 0.98 + "px", height: w * 0.12 + "px" }));
+    const kort = el("div", "kort", null, `<div style="font-size:${w * 0.062}px"><img src="kub.svg" alt="" width="${w * 0.075}">Fyndplats<i>MEDLEM</i></div><b style="font-size:${w * 0.15}px">${esc(k.niva)}</b>`);
+    kort.dataset.niva = k.niva;
+    p.append(kort);
+    scen.append(p);
+  };
+
+  // Trappan: ett steg för varje timme, det sista tänt.
+  const trappa = (t) => {
+    const steg = (t.bredd - (t.antal - 1) * t.glapp) / t.antal;
+    for (let i = 0; i < t.antal; i++) {
+      const h = t.hogst - ((t.hogst - t.lagst) * i) / (t.antal - 1);
+      const x = (W - t.bredd) / 2 + i * (steg + t.glapp);
+      const s = el("div", i === t.antal - 1 ? "trappsteg tand" : "trappsteg", { left: x + "px", top: t.y - h + "px", width: steg + "px", height: h + "px" });
+      s.style.setProperty("--varm", Math.round(100 * (i / (t.antal - 1)) ** 1.5) + "%"); // varmare för varje sänkning
+      scen.append(s);
+      const tid = (t.tider || {})[i];
+      if (tid) scen.append(el("div", "tid", { left: x + steg / 2 + "px", top: t.y - h - t.tidStorlek * 1.6 + "px", fontSize: t.tidStorlek + "px" }, esc(tid)));
+    }
+  };
+
   (B.brickor || []).forEach(lagg);
   (B.pelare || []).forEach(pelare);
+  (B.kort || []).forEach(medlemskort);
+  if (B.trappa) trappa(B.trappa);
   if (B.fot) document.body.append(el("div", "fot", { bottom: (B.fotY || 46) + "px", fontSize: (B.fotStorlek || 22) + "px" }, esc(B.fot)));
 
   window.KLAR = Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode().catch(() => null))]);

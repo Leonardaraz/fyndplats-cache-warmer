@@ -6,11 +6,10 @@ meta_description: "Bli medlem hos Fyndplats gratis och utan lösenord. Ditt eget
 primary_keyword: medlemskap
 category: Nyheter
 publish_date: 2026-11-07
-# 1200×900 med allt viktigt i mittkvadraten: bloggkortens 1:1-beskärning tar
-# bara x 150–1050. Bilderna i texten är 1200×1200, eftersom inläggets
-# bildrutor visas kvadratiska (.prose figure.blog-product-img).
-cover: /blog-medlemskap.jpg
-alt: "Tre medlemskort från Fyndplats i silver, guld och svart, under rubriken Bli medlem. Gratis och utan lösenord."
+# Ritas ur tools/bloggbild/nyheter.json. Bilderna i texten är 1200×1200, eftersom
+# inläggets bildrutor visas kvadratiska.
+cover: /blog-medlemskap-3d.jpg
+alt: "Tre medlemskort från Fyndplats i silver, guld och svart, under rubriken Bli medlem gratis och utan lösenord"
 ---
 
 # Bli medlem hos Fyndplats: så funkar ditt konto – för dig och för företag

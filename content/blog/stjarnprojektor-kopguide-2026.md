@@ -5,8 +5,10 @@ slug: stjarnprojektor-kopguide-2026
 meta_description: "Köpguide till stjärnprojektor: två huvudtyper, vad du ska kolla innan du köper och hur du får ut mest av den."
 category: Köpguider
 publish_date: 2026-05-26
-cover: https://static.wixstatic.com/media/b379ce_98c199ddbd214c84aee53665e779987c~mv2.jpeg
-alt: "Stjärnprojektor formad som en sittande astronaut i vitt, med fjärrkontroll och sladd bredvid"
+cover: https://static.wixstatic.com/media/b379ce_c8eafd226c304794a6564d770623d868~mv2.jpg/v1/crop/x_0,y_475,w_2000,h_1050/fill/w_1200,h_630,al_c,q_85/file.jpg
+alt: "Familj i en säng som tittar på ett blågrönt norrsken i taket från en projektorlampa"
+cover_vara: /produkt/golvlampa-vattenvagsprojektor-rgb-ljus-183-cm
+cover_varunamn: "Golvlampa med vattenvågsprojektor"
 ---
 
 # Stjärnprojektor till barnrummet – köpguide: så väljer du rätt

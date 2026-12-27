@@ -4,9 +4,12 @@ seo_title: "Nytt för garaget: domkraft & MC-stöd"
 slug: nytt-for-garaget-2026
 meta_description: "Nyinkommet för garaget hos Fyndplats: elektrisk domkraft 12V 5 ton, depåstöd för MC och automatisk grindöppnare för skjutgrind."
 category: Verktyg
+butikskategori: bil-garage
 publish_date: 2026-06-16
-cover: https://static.wixstatic.com/media/b379ce_02b457a5fe6a47729bb00a6c98bc9830~mv2.jpg
-alt: "Nyheter för garaget hos Fyndplats – elektrisk domkraft, MC-depåstöd och grindöppnare"
+cover: https://static.wixstatic.com/media/b379ce_35d7ec09beb14548afe9f1e4b2c84acf~mv2.jpg/v1/crop/x_0,y_190,w_2000,h_1050/fill/w_1200,h_630,al_c,q_85/file.jpg
+alt: "Man som byter däck vid vägkanten med en elektrisk mutterdragare, bilen upplyft med domkraft"
+cover_vara: /produkt/elektrisk-domkraft-5-ton-luftpump-mutterdragare-kit
+cover_varunamn: "Elektrisk domkraft 5 ton med luftpump och mutterdragare"
 ---
 
 # Nytt för garaget: domkraft, MC-stöd & grindöppnare
@@ -17,13 +20,13 @@ Vi har fyllt på med praktiska nyheter för garaget, uppfarten och dig som mekar
 
 [![Elektrisk domkraft 12V, 5 ton hydraulisk med däckpump och LED](https://static.wixstatic.com/media/b379ce_02b457a5fe6a47729bb00a6c98bc9830~mv2.jpg)](/produkt/elektrisk-domkraft-12v-bil-5-ton "Elektrisk domkraft 12V, 5 ton")
 
-En hydraulisk 12V-domkraft på hela 5 ton med inbyggd däckpump och LED-belysning – lyft bilen på sekunder direkt från cigarettuttaget. Perfekt vid hjulbyte på uppfarten eller vid vägkanten. **1 459 kr.**
+En hydraulisk 12V-domkraft på hela 5 ton med inbyggd däckpump och LED-belysning – lyft bilen på sekunder direkt från cigarettuttaget. Perfekt vid hjulbyte på uppfarten eller vid vägkanten.
 
 ## Depåstöd för MC – 385 kg
 
 [![Depåstöd för MC i stål med U- och L-gaffel och hjul](https://static.wixstatic.com/media/b379ce_2e6ca574bea740ffa92044becbb79de5~mv2.jpg)](/produkt/depastod-mc-hjulstod "Depåstöd för MC, 385 kg")
 
-Ett stabilt hjulstöd i stål (385 kg) med både U- och L-gaffel och hjul för enkel förflyttning. Lyft hojen säkert för kedjesmörjning, däckbyte och vinterförvaring. **Från 729 kr.**
+Ett stabilt hjulstöd i stål (385 kg) med både U- och L-gaffel och hjul för enkel förflyttning. Lyft hojen säkert för kedjesmörjning, däckbyte och vinterförvaring.
 
 ## Så väljer du rätt för garaget
 
