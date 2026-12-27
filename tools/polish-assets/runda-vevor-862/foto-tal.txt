@@ -1,0 +1,12 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+71a50094 70 val och måttbild
+71a50094 95 höjd för 70 tum på måttbilden
+71a50094 177,8 diagonal för 70 tum på måttbilden
+abdda894 130 omräknat från 5.1 in på måttbilden
+abdda894 51 omräknat från 2.0 in på måttbilden
+abdda894 61 omräknat från 2.4 in på måttbilden
+abdda894 13 omräknat från 0.5 in på måttbilden
+abdda894 5 omräknat från 2 tum bandbredd på bilden
+abdda894 3,66 omräknat från 12 fot på bilden
+abdda894 8 M8 på bilden
