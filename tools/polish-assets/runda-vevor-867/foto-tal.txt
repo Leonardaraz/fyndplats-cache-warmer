@@ -1,0 +1,33 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+ee288bf9 880 måttbild
+ee288bf9 240 måttbild
+ee288bf9 210 måttbild
+ee288bf9 12,7 specbild
+ee288bf9 3 specbild, paketlista
+ee288bf9 95 specbild
+12670f0c 19,0 specbild
+12670f0c 5 specbild, paketlista
+12670f0c 95 specbild
+ae69b18f 880 måttbild
+ae69b18f 240 måttbild
+ae69b18f 210 måttbild
+ae69b18f 15,5 specbild
+ae69b18f 5 specbild, paketlista
+ae69b18f 3 specbild, paketlista
+ae69b18f 360 källtexten
+6daf85c0 13,3 specbild
+3796c099 880 måttbild
+3796c099 240 måttbild
+3796c099 210 måttbild
+3796c099 16,0 specbild
+3796c099 5 specbild, paketlista
+3796c099 3 specbild, paketlista
+145c4e81 510 måttbild
+145c4e81 240 måttbild
+145c4e81 210 måttbild
+145c4e81 3 specbild, paketlista
+beea11fd 400 måttbild
+beea11fd 240 måttbild
+beea11fd 210 måttbild
+beea11fd 9,0 specbild
