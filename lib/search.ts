@@ -1322,7 +1322,7 @@ function starIOrd(text: string, s: string, egna?: () => ReadonlySet<string>): bo
 // inte ett ensamt a, e, n, s eller t: "ros" + "a" är en färg och "ros" + "t"
 // är rost.
 /** Står grundformen `s` som ett ord eller sist i ett ord, med högst en böjningsändelse efter? */
-function ordStar(text: string, s: string, _egna?: () => ReadonlySet<string>): boolean {
+function ordStar(text: string, s: string): boolean {
   const kort = s.length <= 3;
   for (let i = text.indexOf(s); i >= 0; i = text.indexOf(s, i + 1)) {
     const efter = /^[a-zåäöé0-9]*/.exec(text.slice(i + s.length))![0];

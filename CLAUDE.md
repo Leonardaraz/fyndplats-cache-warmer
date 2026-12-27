@@ -7287,6 +7287,9 @@ träffar, rutan klippte tolv och sänkte sedan de slutsålda bland dem), och den
 kalla vägen rankade i varulistans ordning medan indexet och servern står
 nyast först. Lika bra träffar står i den ordning de kom in.
 
+(Sedan 2026-12-27 är ordningen populärast först och sedan nyast, se "Sökningen
+med dubbelt så många varor". Att det är EN ordning gäller som förut.)
+
 `lib/sok-ordning.ts` är nu den enda regeln: katalogen rankas nyast först
 (`katalogensSokordning`, i sökindexet och på söksidan; `kandidater` följer
 indexets ordning), det köpbara läggs först bland alla träffar (`kopbaraForst`)
@@ -7379,7 +7382,7 @@ telefon.
 
 **Sett men inte ändrat:**
 
-- Lika bra träffar står nyast först. "bilar" börjar därför med ett hundgaller
+- (Ändrat 2026-12-27: populärast först.) Lika bra träffar står nyast först. "bilar" börjar därför med ett hundgaller
   för bilen, som råkar vara nyast. Dyrast först gav rimligare listor i ett
   prov mot indexet, men det är ett val om sortimentet och Leonards att göra.
 - Bildkartan väger 406 kB och hämtas av listsidorna från tredje omgången
@@ -7640,7 +7643,8 @@ flödenas 14 och de tio om tangentbordet är gröna.
   och det går inte att veta.
 - En sökning på flera ord där ett av dem är ett sammansatt ord som inget
   namn har ("svart kontorsmöbler") delas inte. Bara ett ensamt sökord delas.
-- Lika bra träffar står fortfarande nyast först (se avsnittet ovan).
+- Lika bra träffar står fortfarande nyast först (se avsnittet ovan). Ändrat
+  2026-12-27: populärast först.
 
 ## Sökfältets fart: samma svar, en fjärdedel av arbetet (Leonard 2026-11-20)
 
@@ -10644,3 +10648,51 @@ heller vår vanliga "3–6 arbetsdagar". Märket, stegen och historiken är som 
   (`datumFranAliExpress` i `lib/sparning-lage.ts`).
 - Andra paket är oförändrade: budets datum när det finns, annars vår leveranstid. Det gäller
   också ett AliExpress-paket som PostNord har räknat ut dagen för.
+
+## Sökningen med dubbelt så många varor (Leonard 2026-12-27)
+
+"Vi har fått många nya produkter sen sist vi optimera sökfältet, är vårt sökfält optimerad för
+dom också." Mätt mot alla 15 382 varor (7 886 vid genomgången i november):
+
+**Träffarna.** Kundernas egna sökord gav rätt varor, men ett tjugotal korta ord gjorde det inte.
+"vas" visade vasstaket, "ris" motionscyklar och "våg" sinusvågsväxelriktare.
+
+- Bokstäver mitt i ett annat ord är ingen träff för ett ord på högst fyra bokstäver
+  (`mittIEttOrd` i `lib/search.ts`). Vilka ord som är delar av sammansättningar läses ur
+  katalogen själv (`byggLeden`), inte ur en lista.
+- Ett kort ord är varan också när det står sist i ett sammansatt ("kattbur" är en bur) eller
+  före bindestrecket ("DJ-bord").
+- Ordets egen kategori går först: "soffa" visar soffor före barnsoffor, "mattor" kategorin
+  Mattor. Barnens och djurens varor kommer efter de andra i samma kategori.
+- 14 178 frågor före och efter: ingen gick från träff till noll.
+
+**Ordningen.** Lika bra träffar stod nyast först, så varje import hamnade överst. Nu står de
+populärast först (egna köp och omdömen, `popularScore`) och sedan nyast (`popularastForst` i
+`lib/sok-ordning.ts`). `lib/sok-katalog.ts` är vägen in för indexet och söksidan.
+
+- ☠️ Går omdömena inte att läsa byggs ordningen utan dem, och då sparas den inte.
+- Den tomma rutans "Populära produkter" är de första raderna i samma lista, så de är nu de
+  populära och inte de nyaste.
+
+**Farten.** Allt här ändrar hur svaret räknas, aldrig svaret: 14 130 frågor och 8 568
+halvskrivna ord gav exakt samma lista.
+
+- Orden slås upp i en vänd ordlista (`ordfilter`, `kandidatNamn`). Varje ord i katalogen prövas
+  en gång per sökning, inte en gång i varje namn.
+- Förberedelsen räknar varje ord en gång och är fem steg, och ordförrådet kommer färdigt från
+  servern.
+- I Chromium med processorn strypt fyra gånger, samma dag och samma dator, förut och nu: rutan
+  öppen med varor 756 och 549 ms, längsta väntan på en tangent 251 och 112 ms, blockerat medan
+  tio ord skrivs 2 561 och 1 364 ms.
+
+**Filen.** Sökrutan hämtar `/api/sokfil` (`lib/sok-fil.ts`) i stället för `/api/search-index`.
+Varje fält står i en egen lista och det som är lika i bildadresserna skrivs en gång. Svaret är
+två rader: allt sökningen behöver, och sist bilderna. Sökningen börjar när den första raden är
+framme.
+
+- ☠️ `/api/search-index` ligger kvar. En flik som öppnades före bytet läser den, och den nya
+  sökrutan faller tillbaka på den när `/api/sokfil` svarar 404 eller har fel form.
+- ☠️ Bilderna fylls på i samma rader efteråt. Den som visar en rad ur indexet måste rita om när
+  de kommit (`narSokbilderna`) eller vänta (`laddaSokIndexMedBilder`), annars står kortet utan bild.
+
+**Inte provat:** en riktig telefon. Strypningen gör processorn långsammare men är ingen iPhone.
