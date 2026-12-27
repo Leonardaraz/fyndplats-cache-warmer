@@ -10712,9 +10712,10 @@ motorn, och `/sok` svarade med ett fel.
 ### En vända till samma kväll: 4 278 av Googles frågor mot butiken
 
 Leonard: "ta en till vända så kolla om du kan hitta fler sökfel". Varje fråga som gav noll, ett
-struket ord eller ett rättat ord lästes. Tomma svar: 307 förut, 194 nu. Räknetiden för alla
-frågorna: 61,7 och 49,6 sekunder. Felstavningarna av de 300 vanligaste varuorden rättas lika
-ofta som förut (1 460 och 1 459 av 1 484).
+struket ord eller ett rättat ord lästes, och sedan 220 breda ord ("sängkläder", "lyftredskap").
+Tomma svar: 307 förut, 186 nu. Räknetiden för alla frågorna är oförändrad eller lägre.
+Felstavningarna av de 300 vanligaste varuorden rättas lika ofta som förut (1 460 förut och
+1 461 nu, av 1 484). Av 14 005 frågor byggda ur varunamnen går ingen från träff till noll.
 
 - **Varan går före egenskapen** när ett sökord måste strykas. "portabel massagebänk" visade
   campingtoaletter och "kontorsstol nätsits" en soffgrupp: det ovanligaste ordet stod kvar.
@@ -10736,6 +10737,19 @@ ofta som förut (1 460 och 1 459 av 1 484).
   ingen sökning.
 - **Fler ord för samma vara** i `SYNONYM_GROUPS` och `ENVAGS`. Varje mål är läst i namnen
   samma kväll.
+- **Varan själv före en vara som bara nämner den.** "bilar" började med ett hundgaller till
+  bilen och "brödrost" med en vattenkokare. När en annan vara inleder namnet går träffen efter
+  (`inledandeOrd`). Vad som är en vara syns på vad som följer: efter "golvlampa" kommer "med",
+  "i" eller ett mått i 96 procent av namnen, efter "oval" i 18. Gränsen är 40 procent.
+  - ☠️ Första versionen tog "första ordet som inte är en egenskap". Då sjönk "Oval soptunna"
+    och "Två köksstolar".
+- **Breda ord ger varorna som hör dit** (`ENVAGS`, `FRASER`). Inget varunamn har dem, så de
+  rättades till närmaste stavning: "bilvård" blev "biljard", "sängkläder" "sängläder", och
+  "städutrustning" visade smedernas städ. "träningsredskap" gav 1 vara och ger 497.
+  - ☠️ De nya orden blir själva mål för rättningen och delningen. "mätutrustning" blev
+    "hästutrustning" och "partytillbehör" "par sytillbehör". `BRETT_SLUT` håller dem utanför.
+- **Bokstäver som råkar stå i ett annat ord:** "jul" gav 169 fyrhjulingar, "elskåp" 22
+  spegelskåp och "hälsa" hålsågarna (`BARARE`, `elSlutarOrdet`, `andraPrickar`).
 - **Söksidan läser varunamnen en gång per katalog** (`namnenI`), inte vid varje sökning: en
   vanlig sökning tar 6 till 10 ms på servern i stället för 55 till 110.
 

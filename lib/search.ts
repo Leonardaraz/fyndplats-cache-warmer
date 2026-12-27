@@ -401,6 +401,7 @@ const ENVAGS: Record<string, string[]> = {
   lekredskap: ["lekställning", "gungställning", "klätterställning", "rutschkana", "lekstuga", "sandlåda", "klätterkupol"],
   hjälpmedel: ["rollator", "duschpall", "duschstol", "duschsits", "toalettförhöj", "vårdsäng", "rullstol", "stödhandtag"],
   rörelsehjälpmedel: ["rollator", "duschpall", "duschstol", "duschsits", "toalettförhöj", "vårdsäng", "rullstol", "stödhandtag"],
+  elcross: ["elmotorcykel"],
   crossfit: ["kettlebell", "plyo", "hoppbox", "skivstång", "viktväst"],
   cardio: ["motionscykel", "crosstrainer", "roddmaskin", "gåband", "stepper"],
   kondition: ["motionscykel", "crosstrainer", "roddmaskin", "gåband", "stepper"],
@@ -1707,6 +1708,7 @@ const STOPWORDS = new Set([
   // "bäst i test", "online" och årtalen kommer från Google och gav beskedet
   // "träffarna utan test". Inget av orden är ett varuord i de 15 269 namnen.
   // "rabatt" är INTE med: en rabattkant är en vara.
+  "skaffa", "skaffar", "beställa", "beställ", "handla", "sälja", "leta",
   "mycket", "väger", "värd", "test", "online", "salu", "kampanj", "offert", "ålder", "förslag", "idé", "ideer", "idéer", "inspiration", "inspo", "bara", "göra", "gör", "du", "rekommendera", "rekommenderar", "recension", "recensioner", "omdöme", "omdömen",
   "2024", "2025", "2026", "2027", "2028", "2029",
 ]);
@@ -1759,7 +1761,7 @@ const FRASER: readonly (readonly [string, string])[] = [
   ["friluftsutrustning", "friluftsliv"], ["partytillbehör", "festtillbehör"], ["måleriutrustning", "målartillbehör"], ["kontorsmaterial", "kontorstillbehör"],
   ["barnrumsmöbler", "barnmöbler"], ["bebissaker", "babysaker"], ["bebistillbehör", "babytillbehör"], ["utomhusleksaker", "uteleksaker"], ["trädgårdsleksaker", "uteleksaker"],
   ["kalastillbehör", "festtillbehör"], ["julsaker", "julpynt"], ["julprylar", "julpynt"], ["altanmöbler", "utemöbler"], ["terrassmöbler", "utemöbler"], ["uteplatsmöbler", "utemöbler"],
-  ["elektronik", "hemelektronik"], ["mc tillbehör", "motorcykeltillbehör"], ["mc-tillbehör", "motorcykeltillbehör"], ["mctillbehör", "motorcykeltillbehör"],
+  ["elektronik", "hemelektronik"], ["elmoped barn", "elmotorcykel barn"], ["moped barn", "elmotorcykel barn"], ["barnmoped", "elmotorcykel barn"], ["mc tillbehör", "motorcykeltillbehör"], ["mc-tillbehör", "motorcykeltillbehör"], ["mctillbehör", "motorcykeltillbehör"],
 ];
 
 /** Sökningen med en engelsk fras bytt mot katalogens ord, eller null när ingen fras står i den. */
@@ -3448,8 +3450,10 @@ function medHuvudledet(query: string, bok: Ordbok, okant: (tok: string) => boole
     if (ord || t.length < 6 || STOPWORDS.has(t) || !okant(t)) return t;
     bytt = t;
     const led = huvudled(t, bok);
-    if (led) { forled = led.forled; return (ord = led.huvud); }
-    for (const vagt of VAGA_ELLER_ALLMANNA) {
+    // "verktyg" är en vara men säger inte vilken: "rörbockningsverktyg" är rörbockarna, när de finns.
+    const brett = led?.huvud === "verktyg";
+    if (led && !brett) { forled = led.forled; return (ord = led.huvud); }
+    for (const vagt of brett ? ["verktyg"] : VAGA_ELLER_ALLMANNA) {
       if (vagt.length < 4 || !t.endsWith(vagt)) continue;
       const fore = t.slice(0, -vagt.length);
       // Utan foge-s när formen är säker ("destillations" → "destillation", men inte "trapets" → "trapet").
@@ -3459,6 +3463,7 @@ function medHuvudledet(query: string, bok: Ordbok, okant: (tok: string) => boole
         if (f.length >= 5 && n >= (f.length >= 8 ? 1 : f.length >= 6 ? 3 : HUVUD_MINST)) return (ord = f);
       }
     }
+    if (led) { forled = led.forled; return (ord = led.huvud); }
     return t;
   });
   return ord ? { q, ord, forled, bytt } : null;

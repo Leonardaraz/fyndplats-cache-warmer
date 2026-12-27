@@ -240,6 +240,13 @@ test("breda ord ger varorna som hör dit, inte det som liknar i stavning", () =>
   const mat = [...varor, "Hönät för rundbalar", "pH-mätare i fickformat", "Partytält 3 × 6 m", "Knappmaskin för 44 mm knappar"];
   assert.deepEqual(sok(mat, "mätutrustning"), ["pH-mätare i fickformat"]);
   assert.ok(!sok(mat, "partytillbehör").includes("Knappmaskin för 44 mm knappar"));
+  // "verktyg" säger inte vad varan är: det gör förledet.
+  const ror = [...varor, "Rörbockare för kopparrör", "Rörbockare 9–25 mm", "Rörbockare med pump", "Hydraulisk rörbockare 12 ton", "Matriser för rörbockning", ...Array.from({ length: 6 }, (_, i) => `Verktyg för lager ${i + 20} mm`)];
+  assert.match(sok(ror, "hydraulisk rörbockningsverktyg")[0], /rörbockare/i);
+  assert.equal(svar(ror, "specialverktyg").rattat, "verktyg");
+  // Barnens elcross heter elmotorcykel, och "skaffa" är ett frågeord.
+  assert.deepEqual(sok([...varor, "Elmotorcykel för barn 12 V", "Äppelkross 7 liter"], "elcross"), ["Elmotorcykel för barn 12 V"]);
+  assert.deepEqual(sok(varor, "skaffa bikupa"), ["Bikupa med tio ramar"]);
   // Med besked om vilket ord som visas.
   assert.equal(svar(varor, "träningsredskap").rattat, "träningsutrustning");
 });
