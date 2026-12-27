@@ -50,16 +50,6 @@
 8fd9c45f 680 ur variantens avläsning eller omräknat
 8fd9c45f 81 ur variantens avläsning eller omräknat
 8fd9c45f 240 ur variantens avläsning eller omräknat
-71a50094 100 ur variantens avläsning eller omräknat
-71a50094 254 ur variantens avläsning eller omräknat
-71a50094 227 ur variantens avläsning eller omräknat
-71a50094 127 ur variantens avläsning eller omräknat
-71a50094 16 ur variantens avläsning eller omräknat
-71a50094 9 ur variantens avläsning eller omräknat
-71a50094 200 ur variantens avläsning eller omräknat
-71a50094 250 ur variantens avläsning eller omräknat
-71a50094 160 ur variantens avläsning eller omräknat
-71a50094 3 ur variantens avläsning eller omräknat
 7a078cdb 3 ur variantens avläsning eller omräknat
 7a078cdb 231 ur variantens avläsning eller omräknat
 7a078cdb 1595 ur variantens avläsning eller omräknat
