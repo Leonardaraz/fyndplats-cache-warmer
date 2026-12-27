@@ -195,6 +195,12 @@ test("varan själv går före en vara som bara nämner den", () => {
   assert.deepEqual(sok(tunnor, "soptunna").slice(0, 4), tunnor.slice(0, 4));
   const mattor = ["Lektält för barn 1–5 år med matta", "Gymnastikräck för barn med ringar och matta", "Kraschmatta för barn 150 cm", "Pusselmatta för barn i skum", "Matta i ull", ...STOMME];
   assert.deepEqual(sok(mattor, "matta barn").slice(0, 2).sort(), ["Kraschmatta för barn 150 cm", "Pusselmatta för barn i skum"]);
+  // En studsmatta och en hängmatta är inga mattor. Den som skriver ordet själv når dem.
+  const medStuds = [...mattor, "Studsmatta för barn 140 cm", "Hängmatta med ställning", "Tvättbar matta 160 × 230 cm"];
+  assert.ok(!sok(medStuds, "matta barn").includes("Studsmatta för barn 140 cm"));
+  assert.ok(!sok(medStuds, "mattor").some((n) => /studs|häng/i.test(n)), sok(medStuds, "mattor").join(" | "));
+  assert.equal(sok(medStuds, "studsmatta")[0], "Studsmatta för barn 140 cm");
+  assert.equal(sok(medStuds, "hängmattor")[0], "Hängmatta med ställning");
   // Ett ord som ingen vara heter ändrar ingenting: ordningen är katalogens.
   assert.deepEqual(sok(["Hylla för kontor", "Lampa till kontor", "Matta för kontor"], "kontor"), ["Hylla för kontor", "Lampa till kontor", "Matta för kontor"]);
 });

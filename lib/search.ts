@@ -1361,6 +1361,8 @@ const BARARE = [
   "sinusvåg", "mikrovåg", "sport", "matris", "ktig", "ntig", "ftig",
   // "julsaker" visade fyrhjulingar, och "lekplats" en pinne till fågelburen.
   "hjul", "fågellekplats", "luftkondition",
+  // "matta barn" visade studsmattor.
+  "studsmatta", "studsmattor", "hängmatta", "hängmattor",
 ];
 
 // En romersk stol är en träningsbänk: namnet på något annat än ordet säger.
