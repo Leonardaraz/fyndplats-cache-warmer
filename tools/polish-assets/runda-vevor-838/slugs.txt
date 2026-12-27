@@ -2,7 +2,7 @@
 12468862 stolsoverdrag-bankettstol-stretch
 5d249448 svetsskarm-med-ram-pa-hjul
 b278396c svetsskarm-tredelad-gron-pa-hjul
-4df13fdc arbetsbord-rostfritt-stankskydd
+4df13fdc arbetsbord-rostfritt-underhylla-krokar
 4f8c1502 arbetsbord-rostfritt-pa-hjul-stankskydd
 ad6123bb arbetsbord-rostfritt-hjul-61x122
 d18cce13 arbetsbord-rostfritt-tva-hyllor
