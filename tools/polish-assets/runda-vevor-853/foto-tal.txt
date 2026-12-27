@@ -1,0 +1,7 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+1a0f3b2c 1 antal personer 1 till 4 ur punkterna
+222d855a 1800 4000 lbs i punkterna är 1814 kg, avrundat nedåt; namnets 9000 lbs och specifikationens 4082 kg motsäger, så det lägsta används
+48a5ac31 8 antal spellägen ur namnet
+48a5ac31 4 antal bollar ur namnet
+59aa39d4 5 2 x 2 tum i namnet är 5 x 5 cm
