@@ -1,0 +1,60 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+e5c5e6da 10 antal val
+e5c5e6da 33 val 45x30x33
+e5c5e6da 61 val
+e5c5e6da 43 val
+e5c5e6da 46 val
+e5c5e6da 76 omräknat från 30 tum
+e5c5e6da 36 omräknat från 14 tum
+e5c5e6da 41 omräknat från 16 tum
+e5c5e6da 91 val
+e5c5e6da 112 val
+e5c5e6da 152 omräknat från 60 tum
+e5c5e6da 14 val i tum
+e5c5e6da 16 val i tum
+e5c5e6da 17 val i tum
+e5c5e6da 24 val i tum
+e5c5e6da 60 val i tum
+e5c5e6da 30 val i tum
+e5c5e6da 45 val
+f5ab544c 0,1 omräknat från 4 mil
+f5ab544c 0,15 omräknat från 6 mil
+f5ab544c 0,25 omräknat från 10 mil
+f5ab544c 0,3 omräknat från 12 mil
+f5ab544c 1,83 omräknat från 6 fot
+f5ab544c 6,1 omräknat från 20 fot
+f5ab544c 7,62 omräknat från 25 fot
+f5ab544c 15,24 omräknat från 50 fot
+f5ab544c 6 val
+f5ab544c 50 val
+f5ab544c 25 val
+f5ab544c 20 val
+f5ab544c 4 val i mil
+f5ab544c 10 val
+f5ab544c 12 val i mil
+f5ab544c 100 val
+f81dd906 660 val
+f81dd906 609 val
+f81dd906 711 val
+f81dd906 482 val
+f81dd906 774 val
+f81dd906 533 val
+f81dd906 787 val
+f81dd906 889 val
+f81dd906 610 val
+f81dd906 914 val
+f81dd906 534 val
+f81dd906 990 val
+f81dd906 1067 val
+b8c9170a 6 val och bild
+b8c9170a 10,5 nettovikt för 6 st på leverantörens måttbild
+b8c9170a 24 skruvar i 4-pack på måttbilden
+b8c9170a 12 skruvar i 4-pack på måttbilden
+b8c9170a 36 skruvar i 6-pack på måttbilden
+b8c9170a 18 skruvar i 6-pack på måttbilden
+b8c9170a 4,8 skruvdimension på måttbilden
+b8c9170a 30 skruvlängd på måttbilden
+b8c9170a 50 skruvlängd på måttbilden
+b8c9170a 97 bredd på måttbilden
+b8c9170a 155 djup på måttbilden
