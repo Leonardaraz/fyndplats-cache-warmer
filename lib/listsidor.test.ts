@@ -29,7 +29,8 @@ for (const [fil, nyckel] of Object.entries(SIDOR)) {
 
   test(`${fil}: ordnar listan med samma dag som webbläsaren får`, () => {
     assert.match(src, /const dagMs = currentDayMs\(\);/);
-    assert.match(src, /const list = await ordnaLista\(.*, dagMs\);/);
+    // Kategorisidan går genom ordnaKategorin, som märker delarna och sedan kör ordnaLista.
+    assert.match(src, /const list = await ordna(Lista|Kategorin)\(.*, dagMs\);/);
     const sb = src.match(/<ShopBrowser\b[^>]*\/>/g) ?? [];
     assert.equal(sb.length, 1, "en ShopBrowser per sida");
     assert.match(sb[0], /dayMs=\{dagMs\}/, "ShopBrowser måste få samma dag, annars sorteras rutnätet om vid laddning");
@@ -59,11 +60,13 @@ test("/api/lista räknar samma lista som sidorna", () => {
   assert.match(route, /forListClient\(lista, dagMs, specNycklar\)/);
   assert.match(route, /const specNycklar = await specNycklarFor\(nyckel\);/);
   assert.match(route, /Cache-Control/);
-  // Samma urval som kategorisidan: kategoriProdukter + dedupeProducts + ordnaLista.
-  assert.match(lib, /ordnaLista\(dedupeProducts\(kategoriProdukter\(active, collections, produkter\)\), dagMs\)/);
+  // Samma urval som kategorisidan: kategoriProdukter + dedupeProducts + ordnaKategorin,
+  // med samma slug och samma dag. Den slutar i ordnaLista som alla andra listor.
+  assert.match(lib, /ordnaKategorin\(dedupeProducts\(kategoriProdukter\(active, collections, produkter\)\), active\.slug, dagMs\)/);
+  assert.match(lib, /export async function ordnaKategorin\([^)]*\)[^{]*\{\s*return ordnaLista\(list\.map\([\s\S]*?\), dagMs\);\s*\}/);
   const kat = readFileSync("app/kategori/[slug]/page.tsx", "utf8");
   assert.match(kat, /kategoriProdukter\(active, collections, products\)/);
-  assert.match(kat, /ordnaLista\(dedupeProducts\(catList\), dagMs\)/);
+  assert.match(kat, /ordnaKategorin\(dedupeProducts\(catList\), active\.slug, dagMs\)/);
 });
 
 test("ShopBrowser: sidans egna kort flyttas inte när hela listan kommer", () => {

@@ -648,7 +648,7 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
   taktalt: {
     title: "Taktält till bilen – hårt skal eller tyg",
     description:
-      "Taktält till bilen för två till tre personer: hårt skal i aluminium eller ABS som reser sig med gasfjädrar, och hopfällbara taktält i tyg. Med madrass och stege.",
+      "Taktält till bilen för två till tre personer: hårt skal i aluminium eller ABS, ofta med gasfjädrar, och hopfällbara taktält i tyg. Med madrass och stege.",
   },
   talt: {
     title: "Tält för 2, 4 och 6 personer – även uppblåsbara",

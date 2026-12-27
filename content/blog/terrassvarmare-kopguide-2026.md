@@ -11,6 +11,7 @@ secondary_keywords:
   - värma uteplatsen
   - infravärmare vägg
 category: Köpguider
+butikskategori: terrassvarmare-infravarmare
 publish_date: 2026-09-03
 updated_date: 2026-12-22
 cover: https://static.wixstatic.com/media/b379ce_d497bf41591f42a68a452be2abf131ed~mv2.jpg/v1/crop/x_0,y_114,w_2000,h_1050/fill/w_1200,h_630,al_c,q_85/file.jpg

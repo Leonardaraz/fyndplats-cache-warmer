@@ -19,7 +19,9 @@ import { asciiSlug } from "./category-slug.ts";
 import { grupperaUnderkategorier } from "./meny-grupper.ts";
 import { MENY_BILD_VAL } from "./meny-bild-val.ts";
 import { KONFIGURERADE } from "./spec-config.ts";
-import { djupareKategori } from "./feed/djupare-kategori.ts";
+import { arDelPaSidan, djupareKategori } from "./feed/djupare-kategori.ts";
+import { getLocalPosts } from "./local-blog.ts";
+import { huvudkategori } from "./seo/blog-link-index.ts";
 
 type Ny = { namn: string; avdelning: string; rubrik: string; google: number; nod: string; ord: RegExp };
 
@@ -248,6 +250,22 @@ test("varorna behåller sin Google-kategori när den nya sidan blir deras först
     ["solsangar-solstolar", "Dyna till solsäng med nackkudde – grå, 198 × 53 × 5 cm", 4453],
     ["studsmattor", "Studsmatta för barn 150 cm med säkerhetsnät, justerbart handtag och tillbehör", undefined],
     ["studsmattor", "Kantskydd till studsmatta Ø366 cm – 30 cm i bredd, med skumstoppning", 5524],
+    ["hangmattor-hangstolar", "Stativ till hängstol med bricka, svart metall, 215 cm högt", 6737],
+    ["hangmattor-hangstolar", "Ställning för hängstol i A-form, svart stål, 183 cm hög", 6737],
+    ["hangmattor-hangstolar", "Hängstolsställ i svart pulverlackat stål, bär 150 kg", 6737],
+    ["hangmattor-hangstolar", "Hängstol med ställ och tjocka dynor, hopfällbar korg, grå", undefined],
+    ["hangmattor-hangstolar", "Hängstol för två med stativ – 240 kg, två dynor och förvaringskorg", undefined],
+    // Träningsstudsmattorna har samma nod som i Träning & Gym, oavsett vilken sida Wix nämner först.
+    ["studsmattor", "Fitness trampolin hopfällbar 130 cm med justerbart handtag, 42 gummirep", 499792],
+    ["studsmattor", "Fitnesstrampolin med justerbart skumhandtag och tysta fotplattor", 499792],
+    ["studsmattor", "Svart träningsstudsmatta med T-handtag och 36 elastiska rep – 102 cm", 499792],
+    ["studsmattor", "Studsmatta för träning Ø102 cm – hopfällbar med justerbart handtag", 499792],
+    ["studsmattor", "Minitrampolin med handtag 102 cm (40 tum), 34 gummirep, max 150 kg", 499792],
+    ["studsmattor", "Tyst studsmatta 102 cm med handtag, 36 gummirep", 499792],
+    ["studsmattor", "Studsmatta Ø102 cm med handtag i fyra höjder – bär 150 kg", 499792],
+    ["studsmattor", "Barntrampolin med justerbart handtag för två barn, hopfällbar, blå", undefined],
+    ["studsmattor", "Rosa barnstudsmatta 92 cm med handtag – hopfällbar, för barn från 3 år", undefined],
+    ["studsmattor", "Studsmatta för barn med säkerhetsnät och justerbart handtag, 150 cm", undefined],
     ["gungstallningar", "Gungställning med fatgunga 100 cm och markankare, grön", undefined],
     ["gungstallningar", "Gungställningsfästen 4-pack för stolpar 91 x 91 mm, vinkelbara", 6269],
     ["gungstallningar", "A-ramsfästen för gungställning i kolstål, ben 4 × 4 och balk 4 × 6 tum", 6269],
@@ -287,4 +305,62 @@ test("Växthus & Odling handlar om det som inte har en egen sida", () => {
   const intro = CATEGORY_CONTENT["vaxthus-odling"].intro.join(" ");
   assert.match(intro, /Under Växthus ligger/);
   assert.match(intro, /under Tunnelväxthus ligger/);
+});
+
+// Rutan sist i en guide leder till kategorin som guiden länkar mest till, och till
+// den första vid lika många. De nya sidorna länkas högst upp i flera guider, och då
+// bytte rutan ämne: terrassvärmarguiden skickade kunden till Insynsskydd.
+test("rutan sist i guiden leder dit guiden handlar om", async () => {
+  const inlagg = new Map((await getLocalPosts()).map((p) => [p.slug, p]));
+  for (const [slug, kategori] of [
+    ["terrassvarmare-kopguide-2026", "terrassvarmare-infravarmare"],
+    ["smarta-forvaringslosningar-sma-lagenheter", "garderober-kladstall"],
+    ["verktyg-for-nyborjare", "verktyg-hemmafix"],
+    ["fynda-smart-online", "alla"],
+    ["paviljong-kopguide-2026", "paviljonger"],
+    ["uppblasbart-talt-kopguide-2026", "talt"],
+  ]) {
+    const p = inlagg.get(slug);
+    assert.ok(p, slug);
+    assert.equal(p.butikskategori || huvudkategori(p.contentHtml), kategori, slug);
+  }
+});
+
+// Startsidans rad med avdelningar visar alla. När Bygg och Företag kom med blev de
+// tretton, och ett tak på tolv hade tagit bort den minsta.
+test("startsidan visar alla avdelningar", () => {
+  const sida = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
+  const rad = sida.split("\n").find((r) => r.includes("const homeCats ="));
+  assert.ok(rad, "raden med homeCats finns");
+  assert.doesNotMatch(rad, /slice\(/);
+});
+
+test("beslag, dukar och överdrag märks som delar på sina egna sidor", () => {
+  for (const [slug, namn, del] of [
+    ["pergolor", "Pergolakit 92 × 92 mm: 4 trevägsfästen, 2 fyrvägsfästen och 6 stolpbaser", true],
+    ["pergolor", "Pergolatak 250 × 255 cm till indragbart tak – tio dräneringshål", true],
+    ["pergolor", "Pergola 3 × 3 m med skjutbart tak i grått, stålstomme", false],
+    ["gungstallningar", "A-ramsfästen för gungställning i kolstål, ben 4 × 4 och balk 4 × 6 tum", true],
+    ["gungstallningar", "Fågelbogunga Ø110 cm – blå, två justerbara rep, bär 100 kg", false],
+    ["parasoller", "Parasollfot 18 kg, Ø 45 cm – fylld med betong, för stänger på 32, 38 och 48 mm", true],
+    ["parasoller", "Parasoll Ø300 cm i trä – dubbeltak och 8 spröt, elfenben", false],
+    ["studsmattor", "Kantskydd till studsmatta 366 cm, rött, gult och blått", true],
+    ["studsmattor", "Fitness trampolin hopfällbar 130 cm med justerbart handtag, 42 gummirep", false],
+    ["hangmattor-hangstolar", "Stativ till hängstol med bricka, svart metall, 215 cm högt", true],
+    ["hangmattor-hangstolar", "Vadderad hängmatta 200 × 140 cm – löstagbar kudde och tidningsficka", false],
+    ["sminkbord", "Sminkpall i teddytyg – rund pall Ø40 cm, 45 cm hög, bär 120 kg", true],
+    // Paviljonger blandas med flit: titeln lovar paviljongtak också.
+    ["paviljonger", "Paviljongtak 3 × 3 m med dubbeltak – reservduk utan stomme", false],
+    // En gammal sida ändras inte.
+    ["utelek-spel", "Kantskydd till studsmatta 366 cm, rött, gult och blått", false],
+  ] as const) assert.equal(arDelPaSidan(slug, namn), del, `${slug}: ${namn}`);
+});
+
+// Servern och webbläsaren räknar ordningen var för sig, så märket måste följa med
+// på alla tre ställena. Annars byter korten plats när hela listan har hämtats.
+test("märket på delarna når sidan, listan som hämtas och webbläsaren", () => {
+  const las = (fil: string) => readFileSync(new URL(fil, import.meta.url), "utf8");
+  assert.match(las("../app/kategori/[slug]/page.tsx"), /ordnaKategorin\(dedupeProducts\(catList\), active\.slug, dagMs\)/);
+  assert.match(las("./list-pages.ts"), /return ordnaKategorin\(dedupeProducts\(kategoriProdukter\(active, collections, produkter\)\), active\.slug, dagMs\);/);
+  assert.match(las("./products.ts"), /if \(p\.sist\) lp\.sist = true;/);
 });

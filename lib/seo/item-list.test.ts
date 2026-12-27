@@ -1,6 +1,7 @@
 // Run: node --test --experimental-strip-types 'lib/**/*.test.ts'
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { BILDRAD_PA_PROV, bildradItemList, listsidansItemList } from "./item-list.ts";
 import { CATEGORY_SEO } from "../category-seo.ts";
 
@@ -68,9 +69,25 @@ test("bildraden: varje rad är en vara med bild, namn, adress och pris", () => {
 });
 
 test("bildraden: en vara med flera priser får lägsta och högsta, samma som kortets \"från\"", () => {
-  const flera = vara(1, { hasRange: true, priceFromNum: 299, priceNum: 349, variantTable: [{ priceNum: 349 }, { priceNum: 299 }, { priceNum: 599 }] });
-  const lista = bildradItemList(SITE, "Terrarier", SITE, [flera, vara(2), vara(3)]) as { itemListElement: { item: { offers: object } }[] };
-  assert.deepEqual(lista.itemListElement[0].item.offers, { "@type": "AggregateOffer", lowPrice: 299, highPrice: 599, priceCurrency: "SEK" });
+  // Samma fält som katalogen ger listorna (mapProduct i lib/products.ts). Grundpriset
+  // kan vara det lägsta, eller ett i mitten.
+  const flera = (priceNum: number, extra = {}) => vara(1, { hasRange: true, priceFromNum: 299, priceToNum: 599, priceNum, ...extra });
+  const pris = (p: ReturnType<typeof vara>) =>
+    (bildradItemList(SITE, "Terrarier", SITE, [p, vara(2), vara(3)]) as { itemListElement: { item: { offers: object } }[] }).itemListElement[0].item.offers;
+  const spann = { "@type": "AggregateOffer", lowPrice: 299, highPrice: 599, priceCurrency: "SEK" };
+  assert.deepEqual(pris(flera(349)), spann);
+  assert.deepEqual(pris(flera(299)), spann);
+  // En katalog från före fältet: spannet sägs ändå, utan att hitta på det högsta priset.
+  assert.deepEqual(pris(flera(299, { priceToNum: undefined })), { "@type": "AggregateOffer", lowPrice: 299, priceCurrency: "SEK" });
+});
+
+// Provet ovan matar in priserna själv. Första versionen läste ett fält som listorna
+// aldrig har, och då gick bara lägsta priset ut till Google (granskat 2026-12-27).
+test("katalogen ger listorna både lägsta och högsta priset", () => {
+  const kod = readFileSync(new URL("../products.ts", import.meta.url), "utf8");
+  const karta = kod.slice(kod.indexOf("function mapProduct("), kod.indexOf("function extractOptions("));
+  assert.match(karta, /priceFromNum: hasRange && minV != null \? minV : undefined,/);
+  assert.match(karta, /priceToNum: hasRange && maxV != null \? maxV : undefined,/);
 });
 
 test("bildraden: bara korten som syns från början, och platserna räknas utan hål", () => {

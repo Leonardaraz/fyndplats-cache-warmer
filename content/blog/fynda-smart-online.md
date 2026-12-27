@@ -4,6 +4,7 @@ seo_title: "Fynda smart online 2026 – handla prisvärt"
 slug: fynda-smart-online
 meta_description: "Lär dig fynda smart online: jämför pris, kvalitet och frakt och betala tryggt med Klarna. Hitta prisvärda produkter för hela familjen hos Fyndplats."
 category: Köpguider
+butikskategori: alla
 publish_date: 2026-06-08
 cover: https://static.wixstatic.com/media/b379ce_4e0b13eccb7c40cab9d3dac11bfb40b5~mv2.jpg/v1/crop/x_0,y_124,w_2000,h_1050/fill/w_1200,h_630,al_c,q_85/file.jpg
 alt: "Kvinna i en kontorsstol som handlar i mobilen, med en kattunge i knät"

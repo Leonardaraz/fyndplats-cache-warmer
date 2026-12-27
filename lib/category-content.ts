@@ -302,8 +302,8 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
   "brevlador-paketlador": {
     intro: [
       "En brevlåda ska vara tät, gå att låsa och vara lätt att hitta för den som bär ut posten. Här finns brevlådor för väggen, postlådor som monteras genom väggen eller dörren så att du tömmer dem inifrån, en stolpe att sätta brevlådan på och paketlådor med inkast för både brev och paket.",
-      "Får du ofta paket är en paketlåda värd sin plats. Budet lägger paketet i en lucka, och en spärr gör att det inte går att ta ut samma väg. Kontrollera största paketmåttet i beskrivningen och jämför med det du brukar beställa.",
-      "Montera lådan så att regnet inte slår rakt in i inkastet, och skruva fast en paketlåda i marken eller väggen så att ingen kan bära i väg den. Galvaniserat och pulverlackat stål tål väder, och dräneringshål i botten släpper ut fukten.",
+      "Får du ofta paket är en paketlåda värd sin plats. Budet lägger paketet i en lucka, och på de flesta lådor hindrar en spärr att det tas ut samma väg. Kontrollera största paketmåttet i beskrivningen och jämför med det du brukar beställa.",
+      "Montera lådan så att regnet inte slår rakt in i inkastet, och skruva fast en paketlåda i marken eller väggen så att ingen kan bära i väg den. Galvaniserat och pulverlackat stål tål väder, och med dräneringshål i botten rinner vattnet ut.",
       "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
     ],
     faq: [
@@ -313,7 +313,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       },
       {
         q: "Nyckel eller kodlås?",
-        a: "Med kodlås slipper familjen dela på nycklar, och koden går att byta. Ett nyckellås är enklare och har ingen kod att glömma, men spara extranyckeln på ett säkert ställe. Smörj låset på hösten, så fryser det inte lika lätt.",
+        a: "Med kodlås slipper familjen dela på nycklar, och koden går oftast att byta. Ett nyckellås är enklare och har ingen kod att glömma, men spara extranyckeln på ett säkert ställe. Smörj låset på hösten, så fryser det inte lika lätt.",
       },
       {
         q: "Hur stora paket får plats i en paketlåda?",
@@ -383,7 +383,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
 
   fargsprutor: {
     intro: [
-      "Med en färgspruta målar du på en förmiddag det som annars tar en helg med roller. Här finns airless färgsprutor på stativ eller vagn för väggar, tak och fasader, sprutpistoler som drivs av en kompressor, tryckbehållare för dig som målar mycket och slangar, munstycken och pistoler som reservdelar.",
+      "En färgspruta gör störst nytta när det är mycket som ska målas. Här finns airless färgsprutor på stativ eller vagn för väggar, tak och fasader, sprutpistoler som drivs av en kompressor, tryckbehållare för dig som målar mycket och slangar, munstycken och pistoler som reservdelar.",
       "Välj efter jobbet. En airless färgspruta pressar ut färgen med högt tryck och utan luft, och passar stora ytor och tjock väggfärg. En sprutpistol för tryckluft finfördelar färgen och ger en slät yta på snickerier, men kompressorn måste orka med den luftmängd som pistolen kräver.",
       "Förarbetet tar längst tid. Täck allt som inte ska målas, sila färgen och prova på en kartong tills strålen är jämn. Håll pistolen vinkelrätt mot väggen på ungefär 30 cm avstånd och låt stråken överlappa. Bär andningsskydd, och rikta aldrig en airless spruta mot någon: trycket kan pressa in färg under huden.",
       "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
@@ -604,7 +604,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     faq: [
       {
         q: "Hur högt får ett insynsskydd vara utan bygglov?",
-        a: "Inom detaljplan får ett plank enligt Boverket vara högst 1,8 meter om det står inom 3,6 meter från huset, och högst 1,2 meter längre bort. Står det närmare tomtgränsen än 4,5 meter behöver du grannens skriftliga ja. Ett vanligt glest staket kräver inget lov. Fråga kommunen om ditt område har egna regler.",
+        a: "Inom detaljplan får ett plank enligt Boverket vara högst 1,8 meter om det står inom 3,6 meter från huset, och högst 1,2 meter längre bort. Är det högre än 1,2 meter och står närmare tomtgränsen än 4,5 meter behöver du också grannens skriftliga ja. Ett vanligt glest staket kräver inget lov. Fråga kommunen om ditt område har egna regler.",
       },
       {
         q: "Hur fäster jag ett insynsskydd på balkongen?",
@@ -635,7 +635,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     faq: [
       {
         q: "Hur snabbt gör en ismaskin is?",
-        a: "En liten maskin för köksbänken gör en omgång på mellan sju och arton minuter, beroende på hur många isbitar den gör åt gången, och fortsätter tills korgen är full. Häll bort den första omgången efter att maskinen har stått oanvänd. Kallt vatten går fortare än ljummet.",
+        a: "En liten maskin för köksbänken gör en omgång på mellan sex och tjugo minuter, beroende på modellen och hur tjock isen ska bli, och fortsätter tills korgen är full. Häll bort den första omgången efter att maskinen har stått oanvänd. Kallt vatten går fortare än ljummet.",
       },
       {
         q: "Behöver ismaskinen vatten och avlopp?",
@@ -825,7 +825,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       },
       {
         q: "Behöver jag bygglov för en paviljong?",
-        a: "En pop up-paviljong som du tar ner efter helgen är ingen byggnad. En paviljong som står kvar kan räknas som en, och då gäller reglerna för komplementbyggnader: inom detaljplan högst 30 kvadratmeter och minst 4,5 meter till tomtgränsen, om inte grannen har sagt ja skriftligt. Kommunens byggnadsnämnd ger besked.",
+        a: "En pop up-paviljong som du tar ner efter helgen är ingen byggnad. En paviljong som står kvar kan räknas som en, och då gäller reglerna för komplementbyggnader: inom detaljplan högst 30 kvadratmeter, högst 4,0 meter till nocken och minst 4,5 meter till tomtgränsen, om inte grannen har sagt ja skriftligt. Tomtens lovfria byggnader får tillsammans vara högst 45 kvadratmeter. Kommunens byggnadsnämnd ger besked.",
       },
       {
         q: "Hur håller jag myggen ute?",
@@ -844,7 +844,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     faq: [
       {
         q: "Behöver jag bygglov för en pergola?",
-        a: "Nej, inte för en öppen pergola med glest placerade ribbor, enligt Boverket. Får den ett tak kan den räknas som en byggnad, och då avgör storleken och platsen. Inom detaljplan får en fristående byggnad vid ett småhus vara högst 30 kvadratmeter, och den ska stå minst 4,5 meter från tomtgränsen om grannen inte har sagt ja skriftligt. Fråga kommunen om du är osäker.",
+        a: "Nej, inte för en öppen pergola med glest placerade ribbor, enligt Boverket. Får den ett tak kan den räknas som en byggnad. Inom detaljplan gäller då högst 30 kvadratmeter, högst 4,0 meter till nocken och minst 4,5 meter till tomtgränsen, om inte grannen har sagt ja skriftligt. Tomtens lovfria byggnader får tillsammans vara högst 45 kvadratmeter. Fråga kommunen om du är osäker.",
       },
       {
         q: "Vad är skillnaden mellan pergola och paviljong?",
@@ -910,7 +910,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       },
       {
         q: "Från vilken ålder passar ett sminkbord för barn?",
-        a: "Oftast från tre år, men kontrollera åldern i beskrivningen. Barnens sminkbord är lägre och har en spegel av akryl, som inte splittras som glas. Går spegeln att ta av blir bordet ett vanligt skrivbord när leken är slut.",
+        a: "Oftast från tre år, men kontrollera åldern i beskrivningen. Barnens sminkbord är lägre och har oftast en spegel av akryl, som inte splittras som glas. Går spegeln att ta av blir bordet ett vanligt skrivbord när leken är slut.",
       },
       {
         q: "Går ett sminkbord att använda som skrivbord?",
@@ -979,8 +979,8 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
 
   taktalt: {
     intro: [
-      "Med ett taktält är sängen bäddad när du kommer fram. Här finns taktält med hårt skal i aluminium eller ABS som reser sig med gasfjädrar, och hopfällbara taktält i tyg som viks ut över bilens sida. En skummadrass och en teleskopstege hör till.",
-      "Kontrollera bilen först. Takräcket måste tåla mer än till en takbox, och kravet är utsatt på varje taktält. Bilens instruktionsbok säger hur mycket taket får bära när du kör. Tältets vikt plus räckets egen vikt ska rymmas inom det. Står bilen stilla klarar taket mer, och det är då ni ligger i tältet.",
+      "Med ett taktält är sängen bäddad när du kommer fram. Här finns taktält med hårt skal i aluminium eller ABS, de flesta med gasfjädrar som lyfter taket, och hopfällbara taktält i tyg som viks ut över bilens sida. En skummadrass och en teleskopstege hör till.",
+      "Kontrollera bilen först. Takräcket måste tåla mer än till en takbox, här omkring 275 kg, och det exakta kravet står på varje taktält. Bilens instruktionsbok säger hur mycket taket får bära när du kör. Tältets vikt plus räckets egen vikt ska rymmas inom det. Står bilen stilla klarar taket mer, och det är då ni ligger i tältet.",
       "Ett hårt skal går fort att resa, är lågt under färden och skyddar tältet mot väder. Ett hopfällbart taktält i tyg kan ge större liggyta. Räkna med att bilen blir högre och skriv upp den nya höjden på en lapp vid ratten, så att du inte kör in i ett garage.",
       "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp.",
     ],
@@ -995,7 +995,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
       },
       {
         q: "Hur lång tid tar det att resa ett taktält?",
-        a: "Ett taktält med hårt skal öppnas på någon minut: lossa spännena och tryck upp, så gör gasfjädrarna resten. Ett hopfällbart tar några minuter till, eftersom det ska vikas ut och regnskyddet spännas. Öva hemma en gång i dagsljus.",
+        a: "Ett taktält med hårt skal öppnas på någon minut: lossa spännena och tryck upp. På de flesta gör gasfjädrar resten. Ett hopfällbart tar några minuter till, eftersom det ska vikas ut och regnskyddet spännas. Öva hemma en gång i dagsljus.",
       },
       {
         q: "Kan taktältet sitta kvar på bilen hela sommaren?",

@@ -398,3 +398,21 @@ test("korten för en topp tas ur sidans kort och de extra, och en lucka ger null
   assert.equal(kortForSlugs(["a", "x"], sidan, extra), null);
   assert.deepEqual(kortForSlugs(["b"], sidan, undefined), [{ slug: "b", n: 2 }]);
 });
+
+// Pergolor började med beslag och takdukar (granskat 2026-12-27): de har flest
+// omdömen. Den som söker på pergola vill se en pergola först.
+test("delar kommer efter själva varorna i Rekommenderat, i samma inbördes ordning", () => {
+  const varor = [
+    { id: "fäste", collectionIds: ["a"], rating: { count: 40, exact: 5 }, sist: true },
+    { id: "pergola", collectionIds: ["a"], createdAt: 1 },
+    { id: "takduk", collectionIds: ["b"], rating: { count: 20, exact: 5 }, sist: true },
+    { id: "pergola med tak", collectionIds: ["a"], rating: { count: 2, exact: 5 }, createdAt: 2 },
+  ];
+  const uni = new Set<string>();
+  assert.deepEqual(orderRecommended(varor, uni, 1_000_000).map((x) => x.id), ["pergola med tak", "pergola", "fäste", "takduk"]);
+  // Utan märkta varor är ordningen den som den alltid har varit.
+  const utan = varor.map((v) => ({ ...v, sist: undefined }));
+  assert.deepEqual(orderRecommended(utan, uni, 1_000_000).map((x) => x.id)[0], "fäste");
+  // "Populärast" är ett rankat påstående och rörs inte.
+  assert.deepEqual(orderPopular(varor, uni).map((x) => x.id), orderPopular(utan, uni).map((x) => x.id));
+});

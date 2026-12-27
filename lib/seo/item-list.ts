@@ -75,17 +75,19 @@ export type BildradProdukt = ListadProdukt & {
   currency: string;
   priceNum: number;
   priceFromNum?: number;
+  priceToNum?: number;
   hasRange?: boolean;
-  variantTable?: { priceNum: number }[];
 };
 
 /** Samma pris som kortet visar: ett pris, eller lägsta och högsta när kortet säger "Från". */
 function erbjudande(p: BildradProdukt): object {
-  const priser = (p.variantTable ?? []).map((v) => v.priceNum).filter((n) => n > 0);
-  const lagst = p.priceFromNum ?? 0;
-  const hogst = Math.max(...priser, p.priceNum);
-  if (p.hasRange && lagst > 0 && hogst > lagst) {
-    return { "@type": "AggregateOffer", lowPrice: lagst, highPrice: hogst, priceCurrency: p.currency };
+  if (p.hasRange && p.priceFromNum) {
+    return {
+      "@type": "AggregateOffer",
+      lowPrice: p.priceFromNum,
+      ...(p.priceToNum ? { highPrice: p.priceToNum } : {}),
+      priceCurrency: p.currency,
+    };
   }
   return { "@type": "Offer", price: p.priceNum, priceCurrency: p.currency };
 }

@@ -11,6 +11,7 @@ secondary_keywords:
   - förvaringslösningar små utrymmen
   - förvaringsidéer hemmet
 category: Hem & inredning
+butikskategori: garderober-kladstall
 publish_date: 2026-05-30
 cover: https://static.wixstatic.com/media/b379ce_521bf1ef46c8487bb274976b7cb98c98~mv2.jpg/v1/crop/x_0,y_332,w_2000,h_1050/fill/w_1200,h_630,al_c,q_85/file.jpg
 alt: "Hörnhylla med böcker, växter och tyglådor bredvid en golvlampa i ett litet vardagsrum"

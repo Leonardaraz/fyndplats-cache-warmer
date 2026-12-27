@@ -10588,7 +10588,9 @@ Leonard valde punkt 3, 4, 6, 7, 8 och 9 i SEO-rapporten samma dag.
 - **Googles bildrad provas på 20 kategorisidor** (`BILDRAD_PA_PROV` i `lib/seo/item-list.ts`).
   Google kräver en vara med bild, namn och adress per rad. ⚠️ För varor i Sverige hänvisar
   Google till programmet för prisjämförelsetjänster, så det är osäkert om en butik får raden.
-  Har inget synts i Search Console efter åtta veckor töms listan.
+  Har inget synts i Search Console efter åtta veckor töms listan. ☠️ Listornas varor har inget
+  `variantTable`, det finns bara på produktsidan. Högsta priset är `priceToNum`. Första versionen
+  skickade bara lägsta priset och provet var grönt, för det matade in fältet självt.
 - **Bloggens omslag hos Wix visas som WebP i kvalitet 75** (`wixOmslag` i `lib/blogg-amnen.ts`)
   och hämtas före skripten. ☠️ `preload` höjer inte prioriteten av sig självt; `fetchPriority`
   måste stå bredvid. Delningsbilden är kvar som JPEG.
@@ -10599,3 +10601,10 @@ Leonard valde punkt 3, 4, 6, 7, 8 och 9 i SEO-rapporten samma dag.
   Google inte fick.
 - **Kattlådan i XXL** nekades av Google Shopping för grafiken på huvudbilden.
   `lib/feed/flodesbild.ts` skickar en annan av varans bilder i flödet. Butikens bild är orörd.
+- **Varan först, delarna sist** på elva av de nya sidorna, i "Rekommenderat". Pergolor började
+  med beslag och takdukar, för de har flest omdömen. `arDelPaSidan`
+  (`lib/feed/djupare-kategori.ts`) läser namnet, `ordnaKategorin` (`lib/list-pages.ts`) märker
+  varan med `sist`, och märket följer med till webbläsaren. Gamla sidor rörs inte.
+- ☠️ **En ny länk högt upp i en guide kan byta rutan längst ner.** Den leder till kategorin som
+  guiden länkar mest till, och till den första vid lika många. Terrassvärmarguiden skickade
+  kunden till Insynsskydd. Sätt `butikskategori` i guidens huvud när ämnet är givet.

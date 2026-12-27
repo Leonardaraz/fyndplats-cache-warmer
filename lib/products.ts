@@ -59,9 +59,13 @@ export type Product = {
   priceFrom?: string;
   /** Lägsta variantpriset som tal — se priceFromNum i mapProduct. */
   priceFromNum?: number;
+  /** Högsta variantpriset som tal, bara när varianterna har olika pris. */
+  priceToNum?: number;
   /** Ordinariepriset som tal, bara när produkten är nedsatt. */
   originalPriceNum?: number;
   hasRange?: boolean;
+  /** Del eller tillbehör på kategorisidan den visas på (ordnaKategorin i lib/list-pages.ts). */
+  sist?: boolean;
   img: string;
   gallery: string[];
   blurb: string;
@@ -397,6 +401,8 @@ function mapProduct(p: any): Product {
     // VISAS formateras från talen med formatPrice(), så butiken skriver
     // "1 369 kr" i stället för Wix "1369,00kr".
     priceFromNum: hasRange && minV != null ? minV : undefined,
+    // Kortet säger bara "Från". Det högsta behövs i märkningen (lib/seo/item-list.ts).
+    priceToNum: hasRange && maxV != null ? maxV : undefined,
     originalPriceNum:
       p.price && p.price.discountedPrice != null && p.price.discountedPrice < p.price.price ? p.price.price : undefined,
     hasRange,
@@ -1302,6 +1308,8 @@ export type ListProduct = {
   originalPriceNum?: number;
   hasRange?: boolean;
   onSale?: boolean;
+  /** Efter själva varorna i "Rekommenderat" (lib/sort-products.ts). */
+  sist?: boolean;
   inStock: boolean;
   stockQuantity?: number;
   colors?: string[];
@@ -1440,6 +1448,7 @@ export function forClient(products: Product[], medBild?: ReadonlySet<string>, sp
     if (p.originalPriceNum) lp.originalPriceNum = p.originalPriceNum;
     if (p.hasRange) lp.hasRange = true;
     if (p.onSale) lp.onSale = true;
+    if (p.sist) lp.sist = true;
     // 0 kvar i lager är ett riktigt värde, inte en avsaknad — typkollen, inte
     // truthiness, avgör här.
     if (typeof p.stockQuantity === "number") lp.stockQuantity = p.stockQuantity;

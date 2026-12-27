@@ -23,6 +23,7 @@ import { attachRatings } from "./review-aggregates";
 import { currentDayMs, orderRecommended, topparPerSortering, type Sortering } from "./sort-products";
 import { universalCollectionIds } from "./related-pick";
 import { produkterIKategorin } from "./bara-i-underkategorin";
+import { arDelPaSidan } from "./feed/djupare-kategori";
 import { slutsaldaIKategorinAv, slutsaldaUtanKategorisidaAv, utanKategorisidaAv, utanUnderkategoriAv } from "./slutsalda-lankar";
 import { categoryIndexable, seoAntalPerKategori } from "./category-threshold";
 import { saleProducts } from "./rea";
@@ -78,6 +79,14 @@ export async function ordnaLista(list: Product[], dagMs: number): Promise<Produc
 }
 
 /**
+ * Kategorisidans lista i "Rekommenderat". På sidorna för en sorts vara (pergolor,
+ * gungställningar) märks beslag, dukar och överdrag, så att varan själv kommer först.
+ */
+export async function ordnaKategorin(list: Product[], slug: string, dagMs: number): Promise<Product[]> {
+  return ordnaLista(list.map((p) => (arDelPaSidan(slug, p.name) ? { ...p, sist: true } : p)), dagMs);
+}
+
+/**
  * Hela listan för en nyckel, ordnad — det /api/lista svarar med. null när
  * nyckeln inte motsvarar någon sida.
  */
@@ -89,7 +98,7 @@ export async function listaFor(nyckel: ListNyckel, dagMs: number): Promise<Produ
   const collections = await getCollections();
   const active = collections.find((c) => c.slug === slug);
   if (!active) return null;
-  return ordnaLista(dedupeProducts(kategoriProdukter(active, collections, produkter)), dagMs);
+  return ordnaKategorin(dedupeProducts(kategoriProdukter(active, collections, produkter)), active.slug, dagMs);
 }
 
 /**

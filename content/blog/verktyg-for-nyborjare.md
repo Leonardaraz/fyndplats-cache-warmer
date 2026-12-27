@@ -11,6 +11,7 @@ secondary_keywords:
   - verktygslåda nybörjare
   - basverktyg hemmet
 category: Verktyg
+butikskategori: verktyg-hemmafix
 publish_date: 2026-05-30
 cover: https://static.wixstatic.com/media/b379ce_ec617ddd461f4ed2a39d03368f123fff~mv2.jpg/v1/crop/x_0,y_570,w_2000,h_1050/fill/w_1200,h_630,al_c,q_85/file.jpg
 alt: "Verktygslåda på hjul med gula detaljer på golvet i en verkstad"

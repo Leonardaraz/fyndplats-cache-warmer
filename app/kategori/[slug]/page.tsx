@@ -4,7 +4,7 @@ import { jsonLdString } from "../../../lib/seo";
 import type { Metadata } from "next";
 import { redirect, notFound } from "next/navigation";
 import { getHelaKatalogen, getHelaKategorier, getCollections, getAllCategorySlugs, forListings, dedupeProducts } from "../../../lib/products";
-import { kategoriProdukter, listaForSidan, ordnaLista, slutsaldaIKategorin, specDefsFor, utanUnderkategori } from "../../../lib/list-pages";
+import { kategoriProdukter, listaForSidan, ordnaKategorin, slutsaldaIKategorin, specDefsFor, utanUnderkategori } from "../../../lib/list-pages";
 import { currentDayMs } from "../../../lib/sort-products";
 import { CategoryDropdown } from "../../../components/categorydropdown";
 import { ShopBrowser } from "../../../components/shopbrowser";
@@ -121,7 +121,7 @@ export default async function Kategori({ params }: { params: Promise<{ slug: str
   // blinkade om och sökmotorerna läste andra produkter än kunden såg. Se
   // lib/list-pages.ts.
   const dagMs = currentDayMs();
-  const list = await ordnaLista(dedupeProducts(catList), dagMs);
+  const list = await ordnaKategorin(dedupeProducts(catList), active.slug, dagMs);
   // A–Ö-listan längst ner. Avdelningarna listar bara varorna som saknar
   // underkategori; resten står på sin underkategoris sida (lib/slutsalda-lankar.ts).
   const alfabetet = utanUnderkategori(list, active, collections, products, allProducts);
