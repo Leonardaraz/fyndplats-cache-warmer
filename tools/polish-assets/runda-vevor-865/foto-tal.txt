@@ -1,0 +1,15 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+fc691990 285 mått i specen
+d0f67fb9 53 höjd 530 mm ur måttskissen
+fa3c31c2 350 måttskiss
+fa3c31c2 330 måttskiss
+fa3c31c2 360 måttskiss
+fa3c31c2 340 måttskiss
+fa3c31c2 355 måttskiss
+03a59a2c 440 lådans mått på bilden
+03a59a2c 370 lådans mått på bilden
+03a59a2c 120 lådans mått på bilden
+03a59a2c 100 1000 mm i specen
+03a59a2c 50 502 mm i specen
+03a59a2c 94 940 mm i specen
