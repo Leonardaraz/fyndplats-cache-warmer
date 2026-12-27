@@ -1363,6 +1363,10 @@ const BARARE = [
   "hjul", "fågellekplats", "luftkondition",
   // "matta barn" visade studsmattor.
   "studsmatta", "studsmattor", "hängmatta", "hängmattor",
+  // "kalas" (stammen "kala") visade kabelskalare och en köldmedieskala.
+  "skala",
+  // "träningsutrustning" började med en yogahängmatta "med riggutrustning".
+  "riggutrustning", "studioutrustning",
 ];
 
 // En romersk stol är en träningsbänk: namnet på något annat än ordet säger.
@@ -1758,11 +1762,14 @@ const FRASER: readonly (readonly [string, string])[] = [
   ["diesel heater", "dieselvärmare"], ["slush machine", "slushmaskin"], ["slush maker", "slushmaskin"], ["chicken coop", "hönshus"], ["ice maker", "ismaskin"], ["pizza oven", "pizzaugn"],
   ["gaming chair", "gamingstol"], ["bunk bed", "våningssäng"], ["kids toys", "leksaker"], ["nested coffee", "satsbord"], ["nesting tables", "satsbord"],
   // Svenska ord för samma sak (2026-12-27). "träningsredskap" gav en vara och
-  // "träningsutrustning" 497, "lyftredskap" inga och "lyftutrustning" 589.
-  ["träningsredskap", "träningsutrustning"], ["gymredskap", "gymutrustning"], ["lyftredskap", "lyftutrustning"], ["fiskeredskap", "fiskeutrustning"],
+  // "träning" 494, "lyftredskap" inga och "lyftutrustning" 589. "träning" är en
+  // kategori, och "tränings-" i namnen har bara 89 av dess varor.
+  ["träningsutrustning", "träning"], ["träningsredskap", "träning"], ["träningsgrejer", "träning"], ["träningsprylar", "träning"], ["träningssaker", "träning"],
+  ["gymutrustning", "träning"], ["gymredskap", "träning"], ["lyftredskap", "lyftutrustning"], ["fiskeredskap", "fiskeutrustning"],
   ["friluftsutrustning", "friluftsliv"], ["partytillbehör", "festtillbehör"], ["måleriutrustning", "målartillbehör"], ["kontorsmaterial", "kontorstillbehör"],
   ["barnrumsmöbler", "barnmöbler"], ["bebissaker", "babysaker"], ["bebistillbehör", "babytillbehör"], ["utomhusleksaker", "uteleksaker"], ["trädgårdsleksaker", "uteleksaker"],
   ["kalastillbehör", "festtillbehör"], ["julsaker", "julpynt"], ["julprylar", "julpynt"], ["altanmöbler", "utemöbler"], ["terrassmöbler", "utemöbler"], ["uteplatsmöbler", "utemöbler"],
+  ["matta barn", "lekmatta"], ["matta för barn", "lekmatta"], ["mattor barn", "lekmatta"], ["mattor för barn", "lekmatta"], ["barnmatta", "lekmatta"], ["barnmattor", "lekmatta"],
   ["elektronik", "hemelektronik"], ["elmoped barn", "elmotorcykel barn"], ["moped barn", "elmotorcykel barn"], ["barnmoped", "elmotorcykel barn"], ["mc tillbehör", "motorcykeltillbehör"], ["mc-tillbehör", "motorcykeltillbehör"], ["mctillbehör", "motorcykeltillbehör"],
 ];
 
@@ -1931,7 +1938,9 @@ function prepare(query: string): Prepared {
 // plats och användning. "kruka" ska visa krukor före "Konstgjord växt i
 // kruka", och "säng" sängar före "Förvaring under sängen". Kommat ska följas
 // av ett mellanslag: "1,5 m" är ett tal, inget skiljetecken.
-const HUVUDDEL_SLUT = / [–—-] |[,:] | \(| (?:med|för|till|utan|i|på|som|under|över|av|mot|vid|från) /;
+// "genom", "mellan" och "bakom" sedan 2026-12-27: "dörrar" började med
+// "Nyckelinkast genom dörren".
+const HUVUDDEL_SLUT = / [–—-] |[,:] | \(| (?:med|för|till|utan|i|på|som|under|över|av|mot|vid|från|genom|mellan|bakom) /;
 function mainPart(nameNorm: string): string {
   const cut = nameNorm.search(HUVUDDEL_SLUT);
   return cut >= 0 ? nameNorm.slice(0, cut) : nameNorm;
@@ -3254,7 +3263,7 @@ function varuAntal(w: string, bok: Ordbok): number {
 
 const FORSTA_ORDET = /^[a-zåäöé]+(?:-[a-zåäöé0-9]+)*/;
 /** En gräns efter ett ord: slutet, ett tal, ett skiljetecken eller "med", "för", "i". Inte bindestrecket i "höj- och sänkbart". */
-const GRANS_EFTER = /^(?:$| (?:med|för|i|till|på|av|från|under|över|utan)(?: |$)|(?!- ) ?[^a-zåäöé ])/;
+const GRANS_EFTER = /^(?:$| (?:med|för|i|till|på|av|från|under|över|utan|genom)(?: |$)|(?!- ) ?[^a-zåäöé ])/;
 /**
  * Det första ordet i varje namn ("hundgaller" i "Hundgaller bil …"), och om det
  * är en vara: 2 = ja, enligt alla namn som börjar så, 1 = i det här namnet

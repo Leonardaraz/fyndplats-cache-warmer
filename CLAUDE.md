@@ -10745,11 +10745,14 @@ Felstavningarna av de 300 vanligaste varuorden rättas lika ofta som förut (1 4
     och "Två köksstolar".
 - **Breda ord ger varorna som hör dit** (`ENVAGS`, `FRASER`). Inget varunamn har dem, så de
   rättades till närmaste stavning: "bilvård" blev "biljard", "sängkläder" "sängläder", och
-  "städutrustning" visade smedernas städ. "träningsredskap" gav 1 vara och ger 497.
+  "städutrustning" visade smedernas städ. "träningsredskap" gav 1 vara och ger 494.
   - ☠️ De nya orden blir själva mål för rättningen och delningen. "mätutrustning" blev
     "hästutrustning" och "partytillbehör" "par sytillbehör". `BRETT_SLUT` håller dem utanför.
 - **Bokstäver som råkar stå i ett annat ord:** "jul" gav 169 fyrhjulingar, "elskåp" 22
-  spegelskåp och "hälsa" hålsågarna (`BARARE`, `elSlutarOrdet`, `andraPrickar`).
+  spegelskåp och "hälsa" hålsågarna (`BARARE`, `elSlutarOrdet`, `andraPrickar`). En studsmatta
+  är ingen matta, och "genom dörren" säger var varan sitter (`HUVUDDEL_SLUT`).
+- **Alla kategoriers namn är prövade som sökord** (423 ord), och första varan är läst på vart
+  och ett. Gör om det när nya kategorier kommer till: det är orden kunderna ser i menyn.
 - **Söksidan läser varunamnen en gång per katalog** (`namnenI`), inte vid varje sökning: en
   vanlig sökning tar 6 till 10 ms på servern i stället för 55 till 110.
 

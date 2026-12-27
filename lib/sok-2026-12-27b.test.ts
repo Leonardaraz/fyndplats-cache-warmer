@@ -194,7 +194,8 @@ test("varan själv går före en vara som bara nämner den", () => {
   const tunnor = ["Oval soptunna med sensor", "Takspänd soptunna", "Två soptunnor i stål", "Höj- och sänkbar soptunna", "Soptunna 60 liter", ...utan];
   assert.deepEqual(sok(tunnor, "soptunna").slice(0, 4), tunnor.slice(0, 4));
   const mattor = ["Lektält för barn 1–5 år med matta", "Gymnastikräck för barn med ringar och matta", "Kraschmatta för barn 150 cm", "Pusselmatta för barn i skum", "Matta i ull", ...STOMME];
-  assert.deepEqual(sok(mattor, "matta barn").slice(0, 2).sort(), ["Kraschmatta för barn 150 cm", "Pusselmatta för barn i skum"]);
+  const talt = ["Lekhus för barn med tält och tunnel", "Barnsäng för barn i furu med tält", "Lektält för barn 120 cm", "Tipitält för barn i bomull", ...STOMME];
+  assert.deepEqual(sok(talt, "tält barn").slice(0, 2).sort(), ["Lektält för barn 120 cm", "Tipitält för barn i bomull"]);
   // En studsmatta och en hängmatta är inga mattor. Den som skriver ordet själv når dem.
   const medStuds = [...mattor, "Studsmatta för barn 140 cm", "Hängmatta med ställning", "Tvättbar matta 160 × 230 cm"];
   assert.ok(!sok(medStuds, "matta barn").includes("Studsmatta för barn 140 cm"));
@@ -254,5 +255,20 @@ test("breda ord ger varorna som hör dit, inte det som liknar i stavning", () =>
   assert.deepEqual(sok([...varor, "Elmotorcykel för barn 12 V", "Äppelkross 7 liter"], "elcross"), ["Elmotorcykel för barn 12 V"]);
   assert.deepEqual(sok(varor, "skaffa bikupa"), ["Bikupa med tio ramar"]);
   // Med besked om vilket ord som visas.
-  assert.equal(svar(varor, "träningsredskap").rattat, "träningsutrustning");
+  assert.equal(svar(varor, "träningsredskap").rattat, "träning");
+});
+
+test("kategoriernas ord: kalas, dörrar, träningsutrustning och barnmattor", () => {
+  const varor = ["Automatisk kabelskalare 1,5–25 mm", "Digital köldmedieskala 100 kg", "Partytält 3 × 6 m", "Nyckelinkast genom dörren", "Skjutdörr i furu", "Salongsdörrar i vit furu",
+    "Yogahängmatta med riggutrustning", "Träningsbänk med lutning", "Träningsapparat för mage", "Väska för studioutrustning", "Värmematta för mat med barnlås", "Lektält för barn med matta", "Lekmatta 160 cm", "Babylekmatta i skum", ...STOMME];
+  // ☠️ "kalas" har stammen "kala", och den står i "kabelskalare" och "skala".
+  assert.deepEqual(sok(varor, "kalas"), []);
+  assert.deepEqual(sok(varor, "kabelskalare"), ["Automatisk kabelskalare 1,5–25 mm"]);
+  // "genom dörren" säger var varan sitter, inte vad den är.
+  assert.deepEqual(sok(varor, "dörrar").slice(0, 3), ["Skjutdörr i furu", "Salongsdörrar i vit furu", "Nyckelinkast genom dörren"]);
+  // "utrustning" i ett namn är sällan det kunden söker, men hela ordet når sin vara.
+  assert.match(sok(varor, "träningsutrustning")[0], /^Tränings/);
+  assert.deepEqual(sok(varor, "studioutrustning"), ["Väska för studioutrustning"]);
+  // Barnens mattor heter lekmatta.
+  for (const q of ["matta barn", "barnmatta", "matta för barn", "barnmattor"]) assert.deepEqual(sok(varor, q).slice(0, 2).sort(), ["Babylekmatta i skum", "Lekmatta 160 cm"], q);
 });
