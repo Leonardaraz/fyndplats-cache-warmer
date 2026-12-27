@@ -3177,7 +3177,7 @@ const allmantSammansatt = (t: string, bok: Ordbok): boolean => allmantForled(t, 
 //
 // I ett sammansatt ord säger sista ledet vad varan är. Slutar ordet på en vara
 // som butiken har ("vagn", "markis") är det ett riktigt ord, och det rättas
-// bara till ett ord som är vanligare än så ("matbod" är "matbord"). Har ingen
+// bara till ett ord som är klart vanligare ("matbod" är "matbord"). Har ingen
 // vara båda leden visas varorna det slutar på, med besked om vilket ord
 // träffarna gäller.
 
@@ -3190,6 +3190,9 @@ const VAGT_HUVUD = new Set([
   "material", "modell", "hjälp", "lösning", "lösningar", "dator", "bana", "banor", "hus", "rum", "plats", "vara", "järn", "pelare", "drag", "ring", "ringar", "ding", "gång", "slag", "hål", "tag", "ben", "duk", "tips", "tyg", "trä", "metall", "plast", "glas", "läder", "stål", "sten", "plåt", "papper", "test", "spel", "bar", "bart", "bara", "lös", "fri", "rik",
 ]);
 
+/** Varor på fyra och fem bokstäver som räcker som sista led också efter ett förled som katalogen inte har. */
+const KORTA_VAROR = new Set(["stol", "bord", "säng", "pump", "skåp", "pall", "bänk", "tält", "bock", "soffa"]);
+
 /**
  * Ordet delat vid det längsta sista led som är en vara i butiken:
  * "tryckluftsborrmaskin" → "tryckluft" + "borrmaskin". Null när inget är det.
@@ -3199,7 +3202,6 @@ const VAGT_HUVUD = new Set([
  * att många namn slutade så, och "höstinredning" visade tryckluftsledningar
  * ("ledning" slutar på "edning") och "destillationsapparat" träningsapparater.
  */
-const KORTA_VAROR = new Set(["stol", "bord", "säng", "pump", "skåp", "pall", "bänk", "tält", "bock", "soffa"]);
 type Huvudled = { huvud: string; namn: number; kant: boolean; forled: string; slut: string };
 function huvudled(t: string, bok: Ordbok): Huvudled | null {
   if (t.length < 6 || !/^[a-zåäöé]+$/.test(t) || arAttribut(t)) return null;
