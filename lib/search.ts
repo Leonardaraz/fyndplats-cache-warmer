@@ -574,6 +574,9 @@ type Ordlista = {
   /** Orden utan prickar och deras masker, när de behövts (se ordfilter). */
   vikt?: string[];
   maskVikt?: Int32Array;
+  /** Omvänt: ord w står i namnen namnIds[namnStart[w] .. namnStart[w + 1]) (se kandidatNamn). */
+  namnStart?: Int32Array;
+  namnIds?: Int32Array;
   /** Om ordet träffas av ett sökord, per sökord (se iNamnet): 0 = inte prövat, 1 = nej, 2 = ja. */
   star: Map<string, Uint8Array>;
 };
@@ -850,11 +853,27 @@ function ordfilter(p: Prepared, lista: Ordlista, lage: Lage, stavfelOk: readonly
   return { ord: ut, fogar: p.ihop !== null || p.units.some((u) => u.fogRe !== null) };
 }
 
-/** Har namn `ni` något av orden som filtret märkt? */
-function harNagotOrd(filter: Uint8Array, lista: Ordlista, ni: number): boolean {
-  const { start, ids } = lista;
-  for (let k = start[ni], slut = start[ni + 1]; k < slut; k++) if (filter[ids[k]] === 1) return true;
-  return false;
+/** Namnen som har något av de märkta orden, en plats per namn. */
+function kandidatNamn(filter: Uint8Array, lista: Ordlista): Uint8Array {
+  const { start, ids, ord } = lista;
+  let { namnStart, namnIds } = lista;
+  if (!namnStart || !namnIds) {
+    // Ordlistan vänd: i vilka namn varje ord står. Räknas en gång per katalog.
+    namnStart = new Int32Array(ord.length + 1);
+    for (let k = 0; k < ids.length; k++) namnStart[ids[k] + 1]++;
+    for (let w = 0; w < ord.length; w++) namnStart[w + 1] += namnStart[w];
+    const nasta = namnStart.slice();
+    namnIds = new Int32Array(ids.length);
+    for (let i = 0; i + 1 < start.length; i++) for (let k = start[i]; k < start[i + 1]; k++) namnIds[nasta[ids[k]]++] = i;
+    lista.namnStart = namnStart;
+    lista.namnIds = namnIds;
+  }
+  const ut = new Uint8Array(start.length - 1);
+  for (let w = 0; w < filter.length; w++) {
+    if (filter[w] === 0) continue;
+    for (let k = namnStart[w], slut = namnStart[w + 1]; k < slut; k++) ut[namnIds[k]] = 1;
+  }
+  return ut;
 }
 
 const BARA_ORDTECKEN = /^[a-zåäöé0-9]+$/;
@@ -3563,10 +3582,11 @@ function raknaInre<T>(items: T[], nameOf: (item: T) => string, query: string, no
     const nagonVikt = utanPrickar ? pm.nagonVikt : INGA_MASKER;
     const fel = lage >= STAVFEL ? stavfelsmasker(sokning, pm, stavfelOk) : null;
     const filter = ordfilter(sokning, ld.lista, lage, stavfelOk);
+    const kandidat = filter ? kandidatNamn(filter.ord, ld.lista) : null;
     const rader: Rad[] = [];
     for (let i = 0; i < items.length; i++) {
+      if (kandidat && kandidat[i] === 0 && !(filter!.fogar && namn[i].includes("-"))) continue;
       if (!/*#__NOINLINE__*/ kanTraffa(pm.nagon, nagonVikt, fel, ld.mask[i], utanPrickar ? utanPrickar[i] : 0)) continue;
-      if (filter && !/*#__NOINLINE__*/ harNagotOrd(filter.ord, ld.lista, i) && !(filter.fogar && (fogade ? fogade[i] !== namn[i] : namn[i].includes("-")))) continue;
       const m = /*#__NOINLINE__*/ matchPrepared(namn[i], sokning, lage, fogade ? fogade[i] : undefined, vikta ? vikta[i] : undefined, k, stavfelOk, ld, i, pm);
       if (m.score > 0) rader.push({ item: items[i], i, ...m });
     }
@@ -4914,6 +4934,9 @@ export function sokforslag(forrad: Ordforrad, skrivet: string, max = 3): string[
   let slutarVikt = 0;
   const tagna = new Set(delar.slice(0, -1).map((d) => canon(d)));
   for (const o of forrad.ord) {
+    // De flesta orden varken börjar eller slutar som det skrivna. De sorteras
+    // bort först: slingan går över hela ordförrådet vid varje tangent.
+    if (!o.vikt.startsWith(p) && !(p.length >= 4 && o.vikt.length > p.length + 1 && ((helt ? o.text.endsWith(sist) : o.vikt.endsWith(p)) || o.nyckel.endsWith(pNyckel)))) continue;
     if (o.vikt === p || tagna.has(o.nyckel)) continue;
     // En böjning av ordet som redan står i rutan för inte sökningen vidare:
     // "soffor" → "soffa", "stol" → "stolar". Är ordet inte färdigskrivet gör
