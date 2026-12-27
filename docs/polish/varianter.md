@@ -25,7 +25,9 @@ Rå AliExpress-varianter kan bära namn som är obegripliga eller direkt vilsele
 
 **Omdöpning på plats går INTE.** `choice.name` speglar den låsta `choice.key`. Ett försök att PATCH:a nya namn med bevarade `choiceId` ger `428 MISSING_VARIANT_OPTION_CHOICE` med `optionsMissingChoice: ["färg","modell"]` — Wix tolkar det som "ta bort optionen, skapa en ny" och hittar då varken gamla eller nya val. PATCH:en faller atomiskt, så inget går sönder av försöket.
 
-**Rätt väg — ersätt optionen och laga följdskadorna i ordning:**
+✅ **Men ett nytt val på en BEFINTLIG variant behåller id, SKU och lagerpost** *(mätt 2026-12-27 på frekvensomriktaren `14d38f6e`, två varianter)*. `5HP 220V` och `10HP 220V` blev `4 kW (5 hk)` och `7,5 kW (10 hk)` i EN PATCH: optionen utan id:n (`name`, `optionRenderType`, valen med bara `name`, `choiceType` och `linkedMedia: [{id}]`), och varje variant med sitt **befintliga `id`**, `sku`, `price`, `visible: true`, `revenueDetails.cost` och `optionChoiceNames` med det nya namnet. Fältmasken var `options`, `variantsInfo`, `visible` och `media`, så galleriet byttes i samma anrop. Efteråt var variant-id, SKU och lagerposter desamma, varje val hade sina bilder och variantens egen bild var valets första. Då behövs varken steg 3 eller 4 nedan, bara steg 5 (mappningens `choices`). Läs ändå tillbaka id och lagerposter: försvinner de gäller stegen nedan.
+
+**Den äldre vägen — ersätt optionen och laga följdskadorna i ordning:**
 
 1. **Säkerhetskopiera först** till scratchpad: per variant `sku`, `wixVariantId`, pris, synlighet, lagersaldo och lagerpostens id. Utan den kan du inte återställa.
 2. **PATCH `options` + `variantsInfo`** (`fieldMask: ["options","variantsInfo"]`). Skicka optionen HELT utan id:n — nytt `name`, nya `choices` med bara `name` + `choiceType` — och identifiera varje variant med `optionChoiceNames` (`optionName` + `choiceName` + `renderType`, alla tre krävs). **Behåll varje `sku` och pris exakt.** `linkedMedia: [{id}]` kan skickas inline med de nya valen och överlever — variantbilderna behöver alltså inte länkas om separat.

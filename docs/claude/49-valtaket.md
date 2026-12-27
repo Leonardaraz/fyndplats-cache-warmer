@@ -234,6 +234,8 @@ Innan något skrivs:
 
 1. Varianterna ska behålla sina id. Enligt Wix dokumentation behålls en variant som skickas med
    sitt id, och en variant utan id skapas som ny. Mät det på en dold testprodukt först.
+   Mätt 2026-12-27 på en publicerad sida utan saldo (`14d38f6e`, två val fick nya namn i en PATCH): id, SKU och
+   lagerposter var desamma efteråt. Axelns namn byttes inte i det provet. Se `docs/polish/varianter.md`.
 2. Kopplingen byter nyckel i samma steg (`variants[].choices`: Storlek → Mått). Ordern hittar
    varianten på SKU och sedan på valens namn (`lib/orders/place-order.ts`).
 3. Valens bilder (`linkedMedia`) följer med oförändrade.
