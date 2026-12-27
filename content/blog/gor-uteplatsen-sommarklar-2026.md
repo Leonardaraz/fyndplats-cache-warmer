@@ -24,13 +24,13 @@ Börja med sittplatsen. Det här modulära [loungesetet i rotting](/produkt/loun
 
 [![Dubbelparasoll 4,5 m med 48 inbyggda sol-lampor och vev](https://static.wixstatic.com/media/b379ce_488a67f818e041efabe0dbdc8fa67b1e~mv2.jpg)](/produkt/parasoll-med-led "Parasoll med LED – dubbelparasoll 4,5 m")
 
-Skugga är skillnaden mellan en uteplats man flyr och en man älskar. Det här [dubbelparasollet på 4,5 m](/produkt/parasoll-med-led) har **48 soldrivna LED-lampor** i ribborna – skugga när solen står på, stämningsljus när kvällen kommer, helt utan sladd. Veven gör det enkelt att fälla upp och ned.
+Skugga är skillnaden mellan en uteplats man flyr och en man älskar. Det här [dubbelparasollet på 4,5 m](/produkt/parasoll-med-led) har **48 soldrivna LED-lampor** i ribborna – skugga när solen står på, stämningsljus när kvällen kommer, helt utan sladd. Veven gör det enkelt att fälla upp och ned. Fler storlekar, fötter och vikter finns bland våra [parasoller](/kategori/parasoller).
 
 ## 3. Hammock med tak – den självklara vilo­platsen
 
 [![Hammock med tak, 3-sits med justerbart ryggstöd](https://static.wixstatic.com/media/b379ce_e2497c123ced44ea8cd405c348be249d~mv2.jpg)](/produkt/hammock-med-tak-3-sits "Hammock med tak, 3-sits")
 
-Varje uteplats behöver en plats där man bara *är*. Den här [3-sits-hammocken med tak](/produkt/hammock-med-tak-3-sits) har justerbart ryggstöd och bär upp till 240 kg – taket ger skugga och håller lätt duggregn borta så hängläget håller längre in på kvällen.
+Varje uteplats behöver en plats där man bara *är*. Den här [3-sits-hammocken med tak](/produkt/hammock-med-tak-3-sits) har justerbart ryggstöd och bär upp till 240 kg – taket ger skugga och håller lätt duggregn borta så hängläget håller längre in på kvällen. Se alla [hammockar](/kategori/hammockar), eller välj en [hängmatta eller hängstol](/kategori/hangmattor-hangstolar) om platsen är liten.
 
 ## 4. Golvfläkt med vattendimma – svalka när det blir för varmt
 
@@ -42,7 +42,7 @@ När värmeböljan slår till räcker inte parasollet. Den här [golvfläkten me
 
 [![Kylbox på hjul 56 L, rullande drinkvagn med flasköppnare](https://static.wixstatic.com/media/b379ce_678c99c01e754cc2a06dc0c15a08e90d~mv2.jpg)](/produkt/kylbox-pa-hjul-56l "Kylbox på hjul 56 L – rullande drinkvagn")
 
-Slut på spring till kylen. Den här [rullande kylvagnen på 56 liter](/produkt/kylbox-pa-hjul-56l) håller dryck och tilltugg iskallt vid bordet, har inbyggd flasköppnare och rullar dit festen är. Perfekt för grillkvällen, kräftskivan eller bara en lat söndag på altanen.
+Slut på spring till kylen. Den här [rullande kylvagnen på 56 liter](/produkt/kylbox-pa-hjul-56l) håller dryck och tilltugg iskallt vid bordet, har inbyggd flasköppnare och rullar dit festen är. Perfekt för grillkvällen, kräftskivan eller bara en lat söndag på altanen. Ska många ha is i glaset gör en [ismaskin](/kategori/ismaskiner) ny is medan ni äter.
 
 ## 6. Hopfällbar kolgrill – grilla var som helst
 
@@ -58,8 +58,8 @@ När kvällsluften svalnar håller en eld sällskapet kvar. Den här [eldkorgen 
 
 ## Så gör du uteplatsen sommarklar – kort checklista
 
-- **Börja med skugga och sittplats.** Bekväma platser + skugga är det som faktiskt avgör om uteplatsen används. Resten är guldkant.
-- **Tänk i "zoner".** En lounge-del att umgås i, en hammock att vila i och en yta att äta vid gör en liten uteplats större.
+- **Börja med skugga och sittplats.** Bekväma platser + skugga är det som faktiskt avgör om uteplatsen används. En [solsäng](/kategori/solsangar-solstolar) räknas också. Resten är guldkant.
+- **Tänk i "zoner".** En lounge-del att umgås i, en hammock att vila i och en yta att äta vid gör en liten uteplats större. Ett [insynsskydd](/kategori/insynsskydd) mellan zonerna eller mot grannen gör den mer ombonad.
 - **Planera för värmen.** En fläkt med dimma eller ett parasoll med rejäl spännvidd räddar de hetaste dagarna – se fler tips i vår [trädgård & utemöbler-kategori](/kategori/tradgard-utemobler).
 - **Förläng säsongen.** Eldkorg, filtar och stämningsljus gör att kvällarna håller längre in på hösten.
 - **Välj tåligt.** Konstrotting, pulverlackat stål och Oxford-tyg klarar svensk sommar bättre än billiga material – och håller fler säsonger.
@@ -68,7 +68,7 @@ När kvällsluften svalnar håller en eld sällskapet kvar. Den här [eldkorgen 
 
 ### Hur skuggar jag uteplatsen bäst?
 
-Ett parasoll med stor spännvidd (gärna ett dubbelparasoll) ger flexibel skugga som följer solen, medan en markis eller skuggväv passar fasta lägen. Vill du ha både skugga på dagen och ljus på kvällen är ett [parasoll med inbyggd LED](/produkt/parasoll-med-led) det smidigaste valet.
+Ett parasoll med stor spännvidd (gärna ett dubbelparasoll) ger flexibel skugga som följer solen, medan en [markis](/kategori/markiser) eller skuggväv passar fasta lägen. Vill du ha både skugga på dagen och ljus på kvällen är ett [parasoll med inbyggd LED](/produkt/parasoll-med-led) det smidigaste valet.
 
 ### Tål utemöblerna att stå ute hela sommaren?
 

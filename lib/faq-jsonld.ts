@@ -50,20 +50,25 @@ function fetText(styckeInnehall: string): string | null {
 }
 
 /**
- * Plockar ut fråga/svar-paren. Två former stöds:
+ * Plockar ut fråga/svar-paren. Tre former stöds:
  *   A) `<p><strong>F</strong><br/>S</p>`  — ett stycke per par (generatorns form)
  *   B) `<p><b>F</b></p><p>S</p>`          — två stycken per par (Ricos form)
+ *   C) `<h3>F</h3><p>S</p>`               — frågan som underrubrik (äldre texter)
  * Ett par tas bara med när BÅDE fråga och svar har innehåll.
  */
 export function parseFaq(descriptionHtml: string): FaqPar[] {
   const sektion = extractFaqSection(descriptionHtml);
   if (!sektion) return [];
 
-  const stycken = [...sektion.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)].map((m) => m[1]);
+  const stycken = [...sektion.matchAll(/<(p|h3)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map((m) => ({ rubrik: m[1].toLowerCase() === "h3", inre: m[2] }));
   const par: FaqPar[] = [];
   let oppenFraga: string | null = null;
 
-  for (const inre of stycken) {
+  for (const { rubrik, inre } of stycken) {
+    if (rubrik) {
+      oppenFraga = avkoda(inre) || null;
+      continue;
+    }
     const fraga = fetText(inre);
     if (fraga) {
       // Form A: resten av samma stycke är svaret.

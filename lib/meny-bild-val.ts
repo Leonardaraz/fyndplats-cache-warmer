@@ -16,6 +16,10 @@
 // inklippta detaljbilder, en hundramp för Selar och transport, och depåstöd för
 // Bil & Garage.
 //
+// Runda S19 (2026-12-27): 22 nya sidor, och sex gamla fick en ny bild. De sex
+// visade en vara som nu har en egen sida: ett partytält, ett tält, en gungfåtölj,
+// en färgspruta, ett insynsskydd och en paviljong.
+//
 // Ett val som slutar gälla (produkten slut, dold eller borttagen) faller tyst
 // tillbaka på det automatiska urvalet. En ny kategori får också det.
 //
@@ -45,7 +49,7 @@ export const MENY_BILD_VAL: Readonly<Record<string, string>> = {
   // Möbler
   "mobler": "tvasitssoffa-sammetslook-traben-117-cm",
   "kontorsstolar": "ergonomisk-kontorsstol-nackstod",
-  "fatoljer": "gungfatolj-fotstod-fem-lagen-bjork",
+  "fatoljer": "reclinerfatolj-graddvit-chenille-gungar-snurrar",
   "soffor-baddsoffor": "hornsoffa-schaslong-230-cm-vandbar-bla-chenille",
   "matbord-stolar": "runt-matbord-100-cm-for-fyra-svart-stal",
   "klaffbord": "klaffbord-furu-tva-klaffar-fyra-sex-personer",
@@ -72,6 +76,10 @@ export const MENY_BILD_VAL: Readonly<Record<string, string>> = {
   "hornskrivbord": "hornskrivbord-150x150-natur-svart",
   "gamingstolar": "gamingstol-med-fotstod-kattoron",
   "garderober-kladstall": "tyggarderob-med-hjul-morkgra",
+  "kladstallningar": "rullande-kladstallning-kolstal-sidokrokar-hjul-bromsar",
+  "sminkbord": "sminkbord-ekfarg-vridbar-spegel-fyra-lador",
+  "avlastningsbord-konsolbord": "konsolbord-rotting-tva-lador-hylla-mdf",
+  "gungstolar": "gungstol-gra-teddy-sidoficka-metall",
   "knastolar": "knastol-ryggstod-manchester",
   "uppresningsfatoljer": "uppresningsfatolj-svart-konstlader-45-grader",
   "kontorstillbehor": "arkivskap-stal-fyra-lador-las-hangmappar",
@@ -86,6 +94,7 @@ export const MENY_BILD_VAL: Readonly<Record<string, string>> = {
   "miniugnar-airfryers": "miniugn-32-liter",
   "serveringsvagnar-rullvagnar": "serveringsvagn-med-hjul-barvagn-3-plan",
   "kyl-frys": "minifrys-35-liter-svart",
+  "ismaskiner": "portabel-ismaskin-12-kg-per-dygn",
   "matforvaring-koksorganisering": "skafferiskap-vitt-fyra-dorrar-lada-hyllplan",
   // Trädgård & Utemöbler
   "tradgard-utemobler": "tradgardsbank-utomhus-metall-tra",
@@ -93,7 +102,16 @@ export const MENY_BILD_VAL: Readonly<Record<string, string>> = {
   "tunnelvaxthus": "plastvaxthus-valvt-tak-sex-fonster-295-200",
   "vaxthus-odling": "drivbank-tra-100-cm",
   "utemobler": "loungeset-rotting-5-delar",
-  "solskydd-paviljonger": "pop-up-paviljong-myggnat-6-sidig",
+  "solskydd-paviljonger": "kupoltalt-35x35-oppna-sidor-ljusblatt",
+  "parasoller": "parasoll-265-cm-lutning-vev-himmelsbla-volang",
+  "markiser": "gelenkarmsmarkis-vev-vagg-gra",
+  "pergolor": "pergola-skjutbart-tak-gra",
+  "paviljonger": "pop-up-paviljong-solcellslampor-myggnat-brun",
+  "partytalt": "partytalt-hopfallbart-sidovaggar-morkblatt",
+  "insynsskydd": "insynsskydd-odlingslada-lovmonster-svart",
+  "solsangar-solstolar": "solsang-hopfallbar-ljusbla-nackkudde",
+  "hammockar": "hammock-tre-liggbadd-gra",
+  "hangmattor-hangstolar": "hangstol-med-stall-hopfallbar-korg-gra",
   "grill-utekok": "kolgrill-pa-hjul-83-cm",
   "tradgardsskotsel-bevattning": "slangvagn-tradgard",
   "tradgardsdekor-belysning": "tradgardsfontan-med-pump",
@@ -107,19 +125,22 @@ export const MENY_BILD_VAL: Readonly<Record<string, string>> = {
   "odlingslador": "upphojda-odlingslador-2-pack",
   "pool-spa": "bubbelpoolracke-aluminium-vridbart-justerbart",
   "tradgardsmaskiner": "grasmatteluftare-spikar-v-handtag-extra-vikt",
-  "staket-grindar": "insynsskydd-trad-fristaende-markspett-91-x-186-cm",
+  "staket-grindar": "stangselnat-122-cm-15-meter",
   "tradgardsanlaggning-konstgras": "konstgrasplattor-sammankopplade-dranering-turf",
   // Bygg & Renovering
   "bygg-renovering": "sensorkran-handfat-beroringsfri-krom",
   "vvs-vatten": "avloppsskruv-762-cm-kabel-automatisk-matning-hand-eller-borr",
+  "diskhoar-diskbankar": "diskho-granitkomposit-84-cm-svart",
   "pumpar": "lufthydraulisk-pump-fjarrkontroll",
   "el-installation": "dragtrad-glasfiber-ram-bromshandtag",
   "varme-ventilation-ac": "golvvarmefordelare-2-grenar-rostfritt-stal",
   "badrumsrenovering": "infalld-duschnisch-rostfritt-stal-silver",
   "golv-golvverktyg": "manuell-kakelskarare-1200-mm-laserpositionering-aluminiumram",
-  "farg-tapet": "airless-fargspruta-vagn-membranpump-1800-w-22-75-mpa",
+  "farg-tapet": "linjemalare-sprayburk-tvahjulig-markeringsvagn-linjebredd-80-mm",
+  "fargsprutor": "airless-fargspruta-vagn-membranpump-1800-w-22-75-mpa",
   "dorrar-dorrbeslag": "skjutdorrsbeslag-ladugardsdorr-j-hangare-tvadelad-skena",
   "beslag-jarnvaror": "hairpin-bordsben-tjocka-stanger-set-om-fyra-71-cm",
+  "brevlador-paketlador": "modern-brevlada-morkgra-kuvertfront",
   "byggmaterial-byggverktyg": "vaggpaneler-3d-stenimitation-pu-fyra-paneler",
   // Barn & Familj
   "barn-familj": "tagbana-i-tra-70-delar",
@@ -133,6 +154,8 @@ export const MENY_BILD_VAL: Readonly<Record<string, string>> = {
   "barnmobler": "barnbord-med-stol",
   "motorcyklar-for-barn": "elmotorcykel-barn",
   "utelek-spel": "barngunga-tradgard-med-tak",
+  "studsmattor": "barntrampolin-justerbart-handtag-hopfallbar-tva-barn",
+  "gungstallningar": "gungstallning-fatgunga-gron",
   "rutschkanor": "barnrutschkana-133-cm-basketkorg",
   // Skönhet & Hälsa
   "skonhet-halsa": "led-ljusterapi-ansikte-pdt-lampa-7-farger",
@@ -160,10 +183,13 @@ export const MENY_BILD_VAL: Readonly<Record<string, string>> = {
   "hundvagnar": "hundvagn-stor-hund-30-kg",
   "valphagar-hundhagar": "hopfallbar-hundhage",
   "hundgrindar": "justerbar-hundgrind",
+  "hundtrappor-hundramper": "hundtrappa-ekfargat-tra-tre-steg-sma-hundar",
   // Sport & Fritid
   "sport-fritid": "kettlebell-10-kg-sandfylld",
   "traning-gym": "justerbar-stepbrada",
-  "friluftsliv-resa": "naturehike-star-river-2-campingtalt-2-personer",
+  "friluftsliv-resa": "resvaska-66-cm-hart-skal",
+  "talt": "tunneltalt-tva-personer-fortalt-orange",
+  "taktalt": "taktalt-aluminium-10-fonster-led",
   "bil-cykel": "barncykel-stodhjul-2-i-1",
   "boxningssackar": "fristaende-boxningssack-160-230-cm",
   "hantlar-hantelset": "hexhantlar-par-12-5-kg-gummiklatt",
@@ -181,7 +207,7 @@ export const MENY_BILD_VAL: Readonly<Record<string, string>> = {
   "jul-hogtider": "talljulgran-210-cm-505-grenspetsar",
   "julgranar": "konstgjord-julgran-med-sno",
   "juldekoration": "konstgjord-julgirlang",
-  "kalas-fest": "popup-talt-6x3-m-sex-vaggar-justerbar-hojd",
+  "kalas-fest": "brollopsvaser-guld-20-st",
   // Verktyg & Maskiner
   "verktyg-maskiner": "karnborrmaskin-vatborrning-tva-hastigheter",
   "verktygsvagnar-verktygslador": "verktygsvaska-elektriker-33-fack",

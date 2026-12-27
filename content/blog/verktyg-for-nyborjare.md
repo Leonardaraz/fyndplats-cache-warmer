@@ -139,6 +139,7 @@ Det är lätt att hamna i fällan att köpa varje cool gadget på köpfest:
 - En **stickåg** är fantastisk, men du behöver den inte före du klarat dig med fogsvansen i ett halvår.
 - En **rondellslip** är specialverktyg.
 - **Specialtänger** (avbitar-, kombi-, spetstänger): köp efter behov.
+- En **färgspruta** lönar sig först när du har en hel fasad eller ett långt staket att måla. Då finns de bland våra [färgsprutor](/kategori/fargsprutor).
 - En **laser-vattenpass** är fantastisk men en 200-kronors klassiker räcker för det mesta.
 
 Köp specialverktyg när du har en *specifik* uppgift – inte i förebyggande syfte.

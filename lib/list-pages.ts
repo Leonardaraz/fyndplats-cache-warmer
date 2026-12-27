@@ -23,7 +23,8 @@ import { attachRatings } from "./review-aggregates";
 import { currentDayMs, orderRecommended, topparPerSortering, type Sortering } from "./sort-products";
 import { universalCollectionIds } from "./related-pick";
 import { produkterIKategorin } from "./bara-i-underkategorin";
-import { slutsaldaIKategorinAv, slutsaldaUtanKategorisidaAv, utanKategorisidaAv } from "./slutsalda-lankar";
+import { slutsaldaIKategorinAv, slutsaldaUtanKategorisidaAv, utanKategorisidaAv, utanUnderkategoriAv } from "./slutsalda-lankar";
+import { categoryIndexable, seoAntalPerKategori } from "./category-threshold";
 import { saleProducts } from "./rea";
 import { listOversikt, type ListOversikt } from "./list-overview";
 import { listaUrl, type ListNyckel } from "./list-key";
@@ -201,6 +202,16 @@ export function listaForSidan(
  */
 export function utanKategorisida(products: Product[], collections: Collection[]): Product[] {
   return utanKategorisidaAv(products, collections);
+}
+
+/**
+ * Raderna i kategorisidans A–Ö-lista: allt på en underkategori, och på en
+ * avdelning bara det som ingen underkategori listar (lib/slutsalda-lankar.ts).
+ * `listade` är forListings(alla), samma mängder som robots-taggen räknar på.
+ */
+export function utanUnderkategori(rader: Product[], active: Collection, collections: Collection[], listade: Product[], alla: Product[]): Product[] {
+  const antal = seoAntalPerKategori(listade, alla, collections);
+  return utanUnderkategoriAv(rader, active, collections, (id) => categoryIndexable(antal.get(id) || 0));
 }
 
 /** Kategorins slutsålda produkter, till listan "Slut i lager just nu" (lib/slutsalda-lankar.ts). */

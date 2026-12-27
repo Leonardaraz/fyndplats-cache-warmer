@@ -4,7 +4,7 @@ import { jsonLdString } from "../../../lib/seo";
 import type { Metadata } from "next";
 import { redirect, notFound } from "next/navigation";
 import { getHelaKatalogen, getHelaKategorier, getCollections, getAllCategorySlugs, forListings, dedupeProducts } from "../../../lib/products";
-import { kategoriProdukter, listaForSidan, ordnaLista, slutsaldaIKategorin, specDefsFor } from "../../../lib/list-pages";
+import { kategoriProdukter, listaForSidan, ordnaLista, slutsaldaIKategorin, specDefsFor, utanUnderkategori } from "../../../lib/list-pages";
 import { currentDayMs } from "../../../lib/sort-products";
 import { CategoryDropdown } from "../../../components/categorydropdown";
 import { ShopBrowser } from "../../../components/shopbrowser";
@@ -18,6 +18,7 @@ import { categoryProgrammaticLinks, blogLinksForPage } from "../../../lib/seo/pr
 import { ProgCrossLinks } from "../../../components/programmatic";
 import { PrefetchLink } from "../../../components/prefetch-link";
 import { categoryIndexable, seoAntalPerKategori } from "../../../lib/category-threshold";
+import { BILDRAD_PA_PROV, bildradItemList } from "../../../lib/seo/item-list";
 
 // ISR: kategorisidorna förgenereras (generateStaticParams) men regenereras i
 // bakgrunden var timme, så nya/ändrade produkter i en kategori syns utan en ny
@@ -121,7 +122,10 @@ export default async function Kategori({ params }: { params: Promise<{ slug: str
   // lib/list-pages.ts.
   const dagMs = currentDayMs();
   const list = await ordnaLista(dedupeProducts(catList), dagMs);
-  const slutsalda = slutsaldaIKategorin(active, collections, allProducts);
+  // A–Ö-listan längst ner. Avdelningarna listar bara varorna som saknar
+  // underkategori; resten står på sin underkategoris sida (lib/slutsalda-lankar.ts).
+  const alfabetet = utanUnderkategori(list, active, collections, products, allProducts);
+  const slutsalda = utanUnderkategori(slutsaldaIKategorin(active, collections, allProducts), active, collections, products, allProducts);
   // Förälder (om detta är en subkategori) → för brödsmulor.
   const parent = active.parentId ? collections.find((c) => c.id === active.parentId) : undefined;
   // Programmatiska SEO-länkar för kategorin (pris-tiers + bäst-i-test) — bara
@@ -195,6 +199,12 @@ export default async function Kategori({ params }: { params: Promise<{ slug: str
     "@type": "BreadcrumbList",
     itemListElement: crumbItems,
   };
+  // Tjugo kategorisidor provar Googles bildrad: samma lista, men varje rad är en
+  // vara med bild och pris (lib/seo/item-list.ts). Då står listan för sig, som i
+  // Googles exempel, och CollectionPage nedan bär ingen andra lista.
+  const bildradLd = BILDRAD_PA_PROV.has(active.slug)
+    ? bildradItemList("https://www.fyndplats.se", active.name, `https://www.fyndplats.se/kategori/${active.slug}`, list)
+    : null;
   // CollectionPage + ItemList för kategorin (samma mönster som /butik och
   // /alla-produkter) så Google förstår sidan som en produktlistning, inte bara
   // en brödsmulekedja. ItemList:en kapas till 50 för att hålla payloaden rimlig.
@@ -206,7 +216,7 @@ export default async function Kategori({ params }: { params: Promise<{ slug: str
     description: `Handla ${kategoriIMening(active.name)} hos Fyndplats – noga utvalda fynd till smarta priser.`,
     isPartOf: { "@type": "WebSite", name: "Fyndplats", url: "https://www.fyndplats.se/" },
     numberOfItems: list.length,
-    mainEntity: {
+    ...(bildradLd ? {} : { mainEntity: {
       "@type": "ItemList",
       // numberOfItems måste matcha antalet faktiskt uppräknade itemListElement
       // (vi kapar till 50), annars är ItemList:en internt inkonsistent och Google
@@ -218,7 +228,7 @@ export default async function Kategori({ params }: { params: Promise<{ slug: str
         url: `https://www.fyndplats.se/produkt/${p.slug}`,
         name: p.name,
       })),
-    },
+    } }),
   };
   // FAQPage-JSON-LD när huvudkategorin har en FAQ (samma mönster som blogginläggen).
   // Frågorna/svaren renderas synligt nedan → uppfyller Googles krav på att FAQ-
@@ -239,6 +249,7 @@ export default async function Kategori({ params }: { params: Promise<{ slug: str
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(collectionPageLd) }} />
+      {bildradLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(bildradLd) }} />}
       {faqLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(faqLd) }} />}
 
       <section className="kat-hero">
@@ -305,8 +316,12 @@ export default async function Kategori({ params }: { params: Promise<{ slug: str
           {/* Crawlbart A–Ö-index för kategorin: gridden visar 24 (perf-gräns) och
               på statiskt renderade kategorisidor saknas "Visa fler"-knappen helt
               i server-HTML (Suspense-fallback) → utan denna lista fick svans-
-              produkterna inga kategori-ankarlänkar alls. Ren text = noll perf. */}
-          <ProductIndex products={list} title={`Alla inom ${kategoriIMening(active.name)} A–Ö`} />
+              produkterna inga kategori-ankarlänkar alls. En avdelning listar
+              bara det som ingen underkategori listar. */}
+          <ProductIndex
+            products={alfabetet}
+            title={`${alfabetet.length === list.length ? "Alla" : "Fler varor"} inom ${kategoriIMening(active.name)} A–Ö`}
+          />
           {/* Slutsålda produkter döljs i rutnätet men lever kvar som sidor med
               bevakning. Utan den här listan länkade ingen sida till dem
               (slutsaldaIKategorin i lib/list-pages.ts). */}

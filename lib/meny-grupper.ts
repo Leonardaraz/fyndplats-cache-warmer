@@ -64,10 +64,10 @@ export function ordnaAvdelningar<T extends { name: string; count: number }>(avde
 
 export const MENY_GRUPPER: Record<string, MenyGrupp[]> = {
   mobler: [
-    { rubrik: "Vardagsrum", slugs: ["soffor-baddsoffor", "fatoljer", "snurrfatoljer", "oronlappsfatoljer", "baddfatoljer", "uppresningsfatoljer", "massagestolar", "soffbord-smabord", "sidobord", "tv-bankar", "bokhyllor", "sideboards-vitrinskap", "sittpuffar-fotpallar", "rumsavdelare"] },
+    { rubrik: "Vardagsrum", slugs: ["soffor-baddsoffor", "fatoljer", "snurrfatoljer", "oronlappsfatoljer", "baddfatoljer", "uppresningsfatoljer", "gungstolar", "massagestolar", "soffbord-smabord", "sidobord", "tv-bankar", "bokhyllor", "sideboards-vitrinskap", "sittpuffar-fotpallar", "rumsavdelare"] },
     { rubrik: "Matplats", slugs: ["matbord-stolar", "klaffbord", "matgrupper", "barbord", "pallar"] },
-    { rubrik: "Sovrum", slugs: ["sangar-sovrum", "nattduksbord", "byraer", "garderober-kladstall"] },
-    { rubrik: "Hall", slugs: ["skoskap-skobankar", "kladhangare-hallmobler"] },
+    { rubrik: "Sovrum", slugs: ["sangar-sovrum", "nattduksbord", "sminkbord", "byraer", "garderober-kladstall", "kladstallningar"] },
+    { rubrik: "Hall", slugs: ["skoskap-skobankar", "avlastningsbord-konsolbord", "kladhangare-hallmobler"] },
     { rubrik: "Kontor & gaming", slugs: ["kontorsstolar", "knastolar", "gamingstolar", "skrivbord", "hornskrivbord", "kontorstillbehor"] },
   ],
   "hem-inredning": [
@@ -79,18 +79,21 @@ export const MENY_GRUPPER: Record<string, MenyGrupp[]> = {
     { rubrik: "Teknik i hemmet", slugs: ["smart-hem-sakerhet", "hemelektronik-tillbehor", "projektordukar", "hushallsapparater"] },
   ],
   "kok-husgerad": [
-    { rubrik: "Apparater", slugs: ["koksmaskiner-apparater", "vattenkokare-brodrostar", "miniugnar-airfryers", "kyl-frys", "glass-is-dessertmaskiner", "kottkvarnar-charkuteri"] },
+    { rubrik: "Apparater", slugs: ["koksmaskiner-apparater", "vattenkokare-brodrostar", "miniugnar-airfryers", "kyl-frys", "ismaskiner", "glass-is-dessertmaskiner", "kottkvarnar-charkuteri"] },
     { rubrik: "Kök & servering", slugs: ["koksredskap-tillbehor", "koksoar-koksvagnar", "serveringsvagnar-rullvagnar", "vinstall-vinkylar", "matforvaring-koksorganisering", "soptunnor"] },
   ],
   "tradgard-utemobler": [
-    { rubrik: "Uteplats", slugs: ["utemobler", "solskydd-paviljonger", "grill-utekok", "eldkorgar-eldstader", "terrassvarmare-infravarmare", "skarmtak-entretak", "pool-spa"] },
+    { rubrik: "Uteplats", slugs: ["utemobler", "solsangar-solstolar", "hammockar", "hangmattor-hangstolar", "grill-utekok", "eldkorgar-eldstader", "terrassvarmare-infravarmare", "pool-spa"] },
+    // Egen rubrik sedan runda S19 (2026-12-27): allt som ger skugga eller stänger
+    // ute insyn. Uteplats hade annars fått sexton rader.
+    { rubrik: "Sol & skugga", slugs: ["parasoller", "markiser", "pergolor", "paviljonger", "partytalt", "insynsskydd", "solskydd-paviljonger", "skarmtak-entretak"] },
     { rubrik: "Odling", slugs: ["vaxthus", "tunnelvaxthus", "vaxthus-odling", "odlingslador", "blomstall-vaxthyllor", "tradgardsskotsel-bevattning"] },
     { rubrik: "Trädgårdsarbete", slugs: ["tradgardsmaskiner", "staket-grindar", "tradgardsanlaggning-konstgras"] },
     { rubrik: "Förråd", slugs: ["redskapsbodar-forrad", "garagetalt", "vedstall-vedbodar"] },
     { rubrik: "Dekor", slugs: ["tradgardsdekor-belysning"] },
   ],
   husdjur: [
-    { rubrik: "Hund", slugs: ["hundbaddar-hundsoffor", "hundburar", "hundkojor", "hundgrindar", "valphagar-hundhagar", "hundvagnar", "selar-koppel-transport"] },
+    { rubrik: "Hund", slugs: ["hundbaddar-hundsoffor", "hundburar", "hundkojor", "hundgrindar", "hundtrappor-hundramper", "valphagar-hundhagar", "hundvagnar", "selar-koppel-transport"] },
     { rubrik: "Katt", slugs: ["klostrad", "kattlador", "katthus"] },
     { rubrik: "Smådjur, fåglar & reptiler", slugs: ["kaninburar-marsvinsburar", "hamsterburar-gnagarburar", "honshus-honsgardar", "terrarier"] },
     { rubrik: "För alla djur", slugs: ["mat-vattenskalar", "lek-tillbehor-for-husdjur", "palsvard-skotsel"] },
@@ -98,12 +101,12 @@ export const MENY_GRUPPER: Record<string, MenyGrupp[]> = {
   "barn-familj": [
     { rubrik: "Leksaker", slugs: ["leksaker-spel", "leksakskok", "gunghastar-gungdjur", "baby-smabarn"] },
     { rubrik: "Åkfordon", slugs: ["elbilar-for-barn", "motorcyklar-for-barn", "sparkcyklar-for-barn"] },
-    { rubrik: "Barnrum & utelek", slugs: ["barnmobler", "utelek-spel", "rutschkanor", "sandlador"] },
+    { rubrik: "Barnrum & utelek", slugs: ["barnmobler", "utelek-spel", "studsmattor", "gungstallningar", "rutschkanor", "sandlador"] },
   ],
   "sport-fritid": [
     { rubrik: "Träning", slugs: ["traning-gym", "hantlar-hantelset", "traningsbankar", "motionscyklar", "boxningssackar", "traningsklader"] },
     { rubrik: "Spel & bollsport", slugs: ["spel-bordsspel", "bollsport", "fotbollsmal"] },
-    { rubrik: "Fritid", slugs: ["friluftsliv-resa", "camping-kylboxar", "bat-vattensport", "jakt-fiske", "bil-cykel", "hobby-musik", "hantverk-somnad"] },
+    { rubrik: "Fritid", slugs: ["talt", "taktalt", "friluftsliv-resa", "camping-kylboxar", "bat-vattensport", "jakt-fiske", "bil-cykel", "hobby-musik", "hantverk-somnad"] },
   ],
   // VEVOR-trädet 2026-10-31. Avdelningen hette Verktyg & Fordon, och bilen,
   // släpet och elbilsladdningen har flyttat till Bil & Garage.
@@ -120,8 +123,8 @@ export const MENY_GRUPPER: Record<string, MenyGrupp[]> = {
     { rubrik: "Laddning & solenergi", slugs: ["elbilsladdning-solenergi"] },
   ],
   "bygg-renovering": [
-    { rubrik: "VVS & el", slugs: ["vvs-vatten", "pumpar", "el-installation", "varme-ventilation-ac", "badrumsrenovering"] },
-    { rubrik: "Golv, färg & dörrar", slugs: ["golv-golvverktyg", "farg-tapet", "dorrar-dorrbeslag", "beslag-jarnvaror"] },
+    { rubrik: "VVS & el", slugs: ["vvs-vatten", "diskhoar-diskbankar", "pumpar", "el-installation", "varme-ventilation-ac", "badrumsrenovering"] },
+    { rubrik: "Golv, färg & dörrar", slugs: ["golv-golvverktyg", "farg-tapet", "fargsprutor", "dorrar-dorrbeslag", "brevlador-paketlador", "beslag-jarnvaror"] },
     { rubrik: "Bygg", slugs: ["byggmaterial-byggverktyg", "trall-racken"] },
   ],
   // Företag & Proffs har fyra underkategorier och inga rubriker: de visas i
