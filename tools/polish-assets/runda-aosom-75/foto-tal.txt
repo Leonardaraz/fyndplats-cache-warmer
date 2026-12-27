@@ -1,0 +1,13 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+99cef48b 5 höns 5 till 8 i källan
+99cef48b 24 höns 15 till 24 för den längre
+959edf45 6 6 tums hjul på leverantörsbilden
+959edf45 360 framhjul 360 grader
+0418cc67 180 radens längd på måttbilden
+959edf45 3 tre extra ytor i källan
+99cef48b 15 syskonet bbd6586d: 15 till 24 höns
+99cef48b 30 syskonet bbd6586d: vikt 30 kg
+99cef48b 5,1 syskonet bbd6586d: längd 510 cm
+99cef48b 14,2 syskonet bbd6586d: 14,2 kvadratmeter
+0418cc67 9 nio delar i setet, räknade i källan
+d288fee7 15 femton delar enligt källan
