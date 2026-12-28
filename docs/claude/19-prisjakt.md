@@ -23,6 +23,10 @@ Aosom-varor hade tre en sida med rätt märke: där är det produktsidorna hos
 Prisjakt som saknas. Butiken behöver ingen ändring, den läser posten per
 variant-id.
 
+Kvittot, nästa flödesbygge samma natt (01:38 svensk tid): 16 362 varor i flödet
+och `g:mpn` på 15 529 av dem, mot 6 324 bygget före. Motorn gav 20 999 poster ur
+5 896 Aosom-rader och 11 726 VEVOR-rader på 23 sekunder.
+
 Fem egenskaper som inte ska tas bort:
 
 1. ☠️ **Bara `REVIEW_INGEST_SECRET`, inte `CRON_SECRET`.** Svaret bär numren i
@@ -51,3 +55,28 @@ Fem egenskaper som inte ska tas bort:
 
 `rakning` i svaret säger hur många rader, märken (per källa), tvetydiga sidor och
 krockar körningen gav. Testerna använder bara påhittade nummer (`TEST-…`).
+
+### Felaktiga matchningar: så hittas och rättas de (2026-12-28)
+
+Leonard samma dag: "fixa felen". Alla 828 matchningar jämfördes med Prisjakts
+produktsidor. 49 låg fel: fyra olika soffbord på en och samma sida, fem
+kontorsstolar på en annan, en garderob på ett plåtskåp.
+
+- **Så hittas de.** Produktsöket i Business Center träffar också artikelnummer och
+  EAN som inte syns på produktsidan, och våra egna uppgifter hamnar inte där bara
+  för att varan är kopplad. Sök på varans artikelnummer, sedan på dess EAN. Kommer
+  sidan varan ligger på inte upp är matchningen misstänkt, och då avgör namn, mått
+  och färg. 695 av 828 stämde på artikelnumret.
+- **Finns rätt sida: matcha om.** En ny matchning flyttar varan också när den redan
+  är kopplad, klart inom någon minut. Sex varor flyttades så, och tre omatchade
+  kopplades på exakt artikelnummer.
+- ☠️ **En matchning går inte att ta bort.** Business Center har ingen sådan
+  funktion. Finns ingen rätt sida återstår "Föreslå ny produkt" med märke,
+  artikelnummer, EAN och det som skiljer varorna åt. 43 förslag är skickade.
+  Panelen visar dem inte efteråt, så kvittot är att varan byter sida. Texten har en
+  gräns: 287 tecken nekades ("Invalid additional informations"), 216 gick.
+- **Vår egen kod kan vara orsaken.** Tre EAN i butikens `lib/feed/prisjakt-gtin.ts`
+  står hos Prisjakt på andra varors sidor. De tas bort i butikens #1005. En kod som
+  hamnar på fel sida ska alltid bort därifrån, annars drar flödet tillbaka varan.
+- Produkter från märket Northio är samma varor under ett annat märke. Matcha inte
+  mot dem.
