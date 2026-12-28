@@ -1,0 +1,6 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+8ecb0c7e 2,98 takdukens sidor på måttbilden
+8ecb0c7e 2,2 hörn till topp på måttbilden
+8ecb0c7e 0,2 ramens tolerans på måttbilden
+8ecb0c7e 5 uppsättningstiden i källan
+8ecb0c7e 1 en takduk och en anvisning enligt leveransinnehållet
