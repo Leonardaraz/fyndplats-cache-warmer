@@ -12,6 +12,21 @@
 // - högst 30 par, namn och värde högst 250 tecken,
 // - gruppens titel 1–150 tecken, samma för alla varianter.
 
+/**
+ * Google-attributet för ett val, efter valets namn. Svenska (katalogens val är
+ * översatta vid import) och engelska råformer som säkerhetsnät för äldre
+ * produkter. "Mått" är samma sak som "Storlek": Wix delar en vallista per namn,
+ * och rena mått ("120 × 60 cm") ligger i listan Mått sedan 2026-12-28.
+ */
+export function googleAttr(optionName: string): "color" | "size" | "material" | "pattern" | null {
+  const n = optionName.trim().toLowerCase();
+  if (n === "färg" || n === "color" || n === "colour") return "color";
+  if (n === "storlek" || n === "mått" || n === "längd" || n === "size" || n === "length") return "size";
+  if (n === "material") return "material";
+  if (n === "mönster" || n === "pattern") return "pattern";
+  return null;
+}
+
 export type Optionspar = { name: string; value: string };
 
 const MAX_PAR = 30;

@@ -29,7 +29,7 @@ import {
 } from "@/lib/products";
 import { bildForVariant, type ValBild } from "@/lib/variant-color-image";
 import { uteslutenFranGoogle } from "@/lib/google-uteslutna";
-import { variantOptionXml, variantOptioner } from "@/lib/google-variant-option";
+import { googleAttr, variantOptionXml, variantOptioner } from "@/lib/google-variant-option";
 import { visaAxelnamn, visaValnamn } from "@/lib/variant-lage";
 
 export const runtime = "nodejs";
@@ -395,17 +395,6 @@ function taxonomyFor(
   return { productType, googleCategory };
 }
 
-// Google-attribut per optionsnamn. Svenska (katalogens options är översatta
-// vid import) + engelska råformer som säkerhetsnät för äldre produkter.
-function googleAttr(optionName: string): "color" | "size" | "material" | "pattern" | null {
-  const n = optionName.trim().toLowerCase();
-  if (n === "färg" || n === "color" || n === "colour") return "color";
-  if (n === "storlek" || n === "längd" || n === "size" || n === "length") return "size";
-  if (n === "material") return "material";
-  if (n === "mönster" || n === "pattern") return "pattern";
-  return null;
-}
-
 /**
  * Prisband för Shopping-kampanjens budgivning (custom_label_0). Räknas på det
  * pris kunden betalar, så bandet följer med när priset ändras — därför ligger
@@ -528,7 +517,7 @@ function feedItem(
   pushDesc(product?.specs);
   const description = (descParts.join(" ") || decodeEntities(productName)).slice(0, 5000);
 
-  // Variant-attribut: Färg→color, Storlek/Längd→size, Material→material,
+  // Variant-attribut: Färg→color, Storlek/Mått/Längd→size, Material→material,
   // Mönster→pattern. Custom-options (Modell, Paket …) ligger redan i titeln;
   // som särskiljande fallback sätts g:size till valnamnen om size saknas
   // (Google kräver minst ett särskiljande attribut per item_group).
