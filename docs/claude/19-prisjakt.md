@@ -80,3 +80,22 @@ kontorsstolar på en annan, en garderob på ett plåtskåp.
   hamnar på fel sida ska alltid bort därifrån, annars drar flödet tillbaka varan.
 - Produkter från märket Northio är samma varor under ett annat märke. Matcha inte
   mot dem.
+
+### Matchningen för hand: 4 169 av 16 411 varor (2026-12-28)
+
+Leonard samma dag: "Kan du matcha alla manuellt". Före var 840 matchade.
+
+- **Prisjakt själva tog omkring 500.** De läste flödet med VEVOR-numren 08:19 och
+  var klara sju minuter senare, med 1 356 matchade.
+- **Resten söktes en och en på artikelnummer och EAN** i Business Center, och
+  kopplades när numret stod på en sida av rätt märke. 3 002 skickades, och 2 999 låg
+  på rätt sida vid kontrollen 09:06. Tre var inte klara.
+- **VEVOR:** hela numret först, sedan utan `V` och siffran sist. **Aosom:** numret
+  och märket i sidans namn. Saknar numret färgkod avgör mått och färg, och är något
+  av dem fel kopplas varan inte.
+- ⚠️ **De 12 242 som är kvar har ingen säker sida hos Prisjakt.** 6 214 VEVOR- och
+  5 206 Aosom-varor gav ingen säker träff, och omkring 800 saknar artikelnummer. Ny
+  matchning ger inget förrän Prisjakt lägger upp fler sidor.
+- 142 av dem finns bara under märket Northio och är inte kopplade.
+- Business Center visar inte artikelnumren. De lästes ur vårt eget flöde i samma
+  webbläsare. Adressen hämtas ur panelen och skrivs aldrig ut.
