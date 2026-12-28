@@ -1,0 +1,52 @@
+{
+  "44322c94": {
+    "productId": "44322c94-81cc-4628-ab70-7f5c83ff607a",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-1ou0otd",
+        "betyg": 5,
+        "datum": "2026-08-04",
+        "foton": 0,
+        "text": "Plates are great and true to size also weight is bang on"
+      },
+      {
+        "id": "gen-thyqbg",
+        "betyg": 3,
+        "datum": "2026-08-09",
+        "foton": 0,
+        "text": "These plates work well. As advertised. They are used daily."
+      }
+    ]
+  },
+  "33551187": {
+    "productId": "33551187-b593-4d36-be80-638ea97e8f67",
+    "synliga": 0,
+    "dolda": 5,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 1,
+    "attBesluta": []
+  },
+  "3acedbd9": {
+    "productId": "3acedbd9-7593-4833-b7eb-cca1764c48c2",
+    "synliga": 0,
+    "dolda": 6,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 2,
+    "attBesluta": [
+      {
+        "id": "gen-itekcx",
+        "betyg": 5,
+        "datum": "2026-09-14",
+        "foton": 1,
+        "text": "This is the second purchase that I have made on this website. The boxes were were purchased for my kids ball card collections and they are an amazing product. I will continue to purchase from this website."
+      }
+    ]
+  }
+}
