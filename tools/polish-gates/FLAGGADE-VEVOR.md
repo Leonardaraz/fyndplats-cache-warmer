@@ -1879,3 +1879,31 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 **Öppet för Leonard.** (1) Urvalet av utkast med unikt namn är nu tomt: de som återstår är familjer, tvillingar, fordons- eller märkesspecifika varor, elapparater utan spänning i källan eller 120 V-varor. Det är samma beslut som väntar sedan (mj): ska VEVOR-syskon få slås ihop till en sida med ett nytt verktyg, eller får storlekar och modeller ligga som egna sidor (flera gör det redan: `4868282a` och `da64a07b`, `a8caef5e`, `cafe24c5`, `7e3fcf35`)? (2) Får varor som passar ett visst bilmärke eller en viss modell (lastmattor, avgasgrenrör, golfbilsdelar med flera) polera med märkesnamnet i en passformsrad, eller ska de hållas som hittills? Grindarna stoppar märkesnamn i sidtexten, så en passformsrad med märke kräver ett beslut om undantag. (3) Samma fråga som tidigare om varor utan uppgift om spänning eller batteri, nu även blendern `dd934f85` som är gjord för AC 120 V och 60 Hz.
 
 **Husbilsmarkisen `cb0ba291` (18 fot, två färger) hålls (2026-12-27).** Samma vara som publicerade `dddb05c6` i en kortare längd. Sammanslagningen klarar inte en givare med två varianter (`utkast_flera_varianter`), och utkastets två varianter har samma SKU:er som den publicerade sidan. Att publicera den skulle lägga samma SKU på två sidor. Väntar på Leonards besked.
+
+**Hålls efter omgranskningen av parkerade utkast (2026-12-28).** Sju andra parkerade utkast publicerades i runda 875.
+
+- `9aabac1b` vinylskärare 1245 mm rödljus: egen sida enligt familjeregeln (Mac/SignCut). Hålls: bara bild 1 utan engelsk text och AI-märkning.
+- `a8ec59cd` ba11a865 c09b71d2 vapenskap=true: publiceras aldrig (c09b71d2 kan vara falsklarm, öppen fråga).
+- `1b8d7f34` dykflaska: öppen fråga.
+- `e85c6b24` LED-takarmatur utan angiven spänning: hålls med övriga elvaror utan spänning.
+- `5926fd37` apelsinpress: ingen spänning angiven, hålls med övriga elvaror.
+- `b1156ea6` rullpall: flaggad medicinteknik, kräver Leonards ja.
+- `532e769a` skivstång: de röda valen har inga egna bilder (familjeregeln).
+- `6a85375b` snöskyffel: två olika skyfflar på samma sida.
+- `b5a5bf9f` bäddsoffa: har två eluttag och USB av okänd kontakt och spänning.
+- `3f0fce45` kontakt: amerikanskt släpvagnskontaktdon (SAE).
+- `5516f56b` bildel: bilderna visar en annan bil än titeln.
+- `5967b1bd` endast fyra rena bilder.
+- `a21dd281` endast två unika bilder.
+- `bbe3fce4` endast två unika bilder.
+- `c75364a4` endast fyra unika bilder.
+- `1933de3d` endast en ren bild, resten med engelsk text.
+- `8a6d3a02` endast en ren bild, resten med engelsk text.
+- `eaa5f4fe` endast en ren bild, resten med engelsk text.
+- `fc33cc24` endast en ren bild, resten med engelsk text.
+- `fc949486` endast en ren bild, resten med engelsk text.
+- `4d25527b` endast en ren bild, resten med engelsk text.
+- `5912e0cc` endast en ren bild, resten med engelsk text.
+- `8c5d9f6b` för få rena bilder.
+- `33254a06` för få rena bilder.
+- `6df603ed` för få rena bilder.
