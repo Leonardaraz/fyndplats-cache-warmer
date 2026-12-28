@@ -1,0 +1,4 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+8dfbee8e 50 antal brickor enligt källtexten
+ba8bef0f 12 antal hänglås, står i källtexten
