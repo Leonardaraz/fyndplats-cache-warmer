@@ -3,7 +3,9 @@
 Punkt 3 och 4 i SEO-rapporten (Leonard 2026-12-27: "Gör 3,4,6,7,8,9"). Ämnen som folk
 söker mycket på, där vi har tjugo varor eller fler men ingen egen sida.
 
-**Läget: inget är skapat i Wix och inget är mergat.** Det väntar på Leonards ja.
+**Läget: ute sedan natten till 2026-12-28.** Kategorierna skapades 02:01 UTC och butikens
+PR 1003 mergades 02:02 (Leonards ja 2026-12-27). 27 av 27 texter är lästa på den riktiga
+sidan.
 
 ## 1. Sidorna
 
@@ -43,7 +45,12 @@ en egen sida bredvid Tält: ordet söks nästan lika ofta (14 800 mot 18 100).
 Utan sida: kylboxar (de ligger redan samlade i Camping & kylboxar), basketkorgar
 (Bollsport) och cykelvagnar (Hundvagnar och Bil & Cykel).
 
-## 2. Wix (inte gjort)
+## 2. Wix (gjort 2026-12-28 02:01 UTC)
+
+231 kategorier (209 + 22) och 779 av 794 kopplingar, inga fel. Femton varor hoppades över:
+en annan chatt hade slagit ihop dem med andra varor samma dygn. Tolv av mottagarna fanns i
+planen. Tre gör det inte och lämnades utanför: två brevlådor ligger på en sida som heter
+nyckelinkast, och en skuggväv på en solskyddsduk.
 
 ```
 cd tools/polish-assets/runda-s17-varens-kategorier
@@ -120,7 +127,7 @@ I samma utkast ligger punkt 6 till 9: bildraden på prov (`lib/seo/item-list.ts`
 avdelningssidorna (`lib/slutsalda-lankar.ts`), omslagen (`lib/blogg-amnen.ts`) och de gamla
 adresserna (`next.config.ts`).
 
-## 5. Småfelen i Wix (inte gjort)
+## 5. Småfelen i Wix (gjort 2026-12-28 02:03 UTC, 23 av 23)
 
 `smafel.json`: vanliga frågor på 13 växthus, fyra titlar och fyra beskrivningar som två
 varor delade, och två paviljongtak som hette exakt likadant fast det lilla taket är 90 × 90
@@ -134,8 +141,11 @@ node bygg_smafel.mjs skarpt      # efter Leonards ja
 
 ## 6. Mät efter mergen
 
-1. `python3 livekoll.py --runda ../runda-s19-sommar-och-aret-runt`: 27 av 27 rätt.
-2. Menyn, `/butik` och brödsmulan på en vara ur varje ny sida.
+1. `python3 livekoll.py --runda ../runda-s19-sommar-och-aret-runt`: 27 av 27 rätt
+   (02:20 UTC 2026-12-28).
+2. Menyn, `/butik` och brödsmulan på en vara ur varje ny sida. ☠️ Startsidan byggdes med
+   den sparade menyn från före kategorierna och hade 189 länkar när alla andra sidor hade
+   211. Den rättar sig själv: sidan byggs om en gång i timmen.
 3. Googles bildrad: Search Console, Förbättringar, "Produktutdrag". Ger den inget på åtta
    veckor töms listan `BILDRAD_PA_PROV`.
 4. Search Console i mars: plats och visningar för orden i tabellen.
