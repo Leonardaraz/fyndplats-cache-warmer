@@ -27,6 +27,47 @@ export function googleAttr(optionName: string): "color" | "size" | "material" | 
   return null;
 }
 
+type Val = { option: string; choice: string };
+export type Flodesattribut = Partial<Record<"color" | "size" | "material" | "pattern", string>>;
+
+/**
+ * Variantens särskiljande egenskaper i flödet. Google kräver att varianterna i
+ * en grupp skiljer sig åt i färg, storlek, material eller mönster. En axel utan
+ * eget attribut (Förpackning, Effekt) blir storleken när storlek saknas. Finns
+ * storleken följer den axeln med i den bara när `krock` är sant, alltså när två
+ * varianter i gruppen annars hade varit lika: "4 st / 4x4" och "8 st / 4x4".
+ */
+export function flodesattribut(val: readonly Val[], krock = false): Flodesattribut {
+  const ut: Flodesattribut = {};
+  const utanAttribut: string[] = [];
+  /** Storleken och allt som annars hade fallit bort, i sidans ordning. */
+  const iStorleken: string[] = [];
+  for (const v of val) {
+    const a = googleAttr(v.option);
+    const ny = a !== null && !ut[a];
+    if (ny) ut[a] = v.choice;
+    if (a === null) utanAttribut.push(v.choice);
+    if (!ny || a === "size") iStorleken.push(v.choice);
+  }
+  if (krock && iStorleken.length) ut.size = iStorleken.join(" / ");
+  else if (!ut.size && utanAttribut.length) ut.size = utanAttribut.join(" / ");
+  return ut;
+}
+
+/** Grupperna (produkterna) där två varianter hade fått exakt samma egenskaper. */
+export function krockandeGrupper(rader: Iterable<{ grupp: string; val: readonly Val[] }>): Set<string> {
+  const sedda = new Set<string>();
+  const ut = new Set<string>();
+  for (const { grupp, val } of rader) {
+    if (!grupp) continue;
+    const a = flodesattribut(val);
+    const nyckel = JSON.stringify([grupp, a.color, a.size, a.material, a.pattern]);
+    if (sedda.has(nyckel)) ut.add(grupp);
+    sedda.add(nyckel);
+  }
+  return ut;
+}
+
 export type Optionspar = { name: string; value: string };
 
 const MAX_PAR = 30;

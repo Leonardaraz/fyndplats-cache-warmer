@@ -29,7 +29,7 @@ import {
 } from "@/lib/products";
 import { bildForVariant, type ValBild } from "@/lib/variant-color-image";
 import { uteslutenFranGoogle } from "@/lib/google-uteslutna";
-import { googleAttr, variantOptionXml, variantOptioner } from "@/lib/google-variant-option";
+import { flodesattribut, googleAttr, krockandeGrupper, variantOptionXml, variantOptioner } from "@/lib/google-variant-option";
 import { visaAxelnamn, visaValnamn } from "@/lib/variant-lage";
 
 export const runtime = "nodejs";
@@ -410,10 +410,19 @@ function prisband(pris: number): string {
 }
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
+/** Variantens val med namn och värde, i sidans ordning. */
+function valen(v: any): { option: string; choice: string }[] {
+  return (v?.optionChoices || [])
+    .map((oc: any) => ({
+      option: oc?.optionChoiceNames?.optionName || "",
+      choice: oc?.optionChoiceNames?.choiceName || "",
+    }))
+    .filter((c: { choice: string }) => c.choice);
+}
+
 /** Variantens färg, eller tom sträng. */
 function fargval(v: any): string {
-  const val = (v?.optionChoices || []).find((oc: any) => googleAttr(oc?.optionChoiceNames?.optionName || "") === "color");
-  return val?.optionChoiceNames?.choiceName || "";
+  return valen(v).find((c) => googleAttr(c.option) === "color")?.choice ?? "";
 }
 
 function feedItem(
@@ -424,6 +433,7 @@ function feedItem(
   valbilder: ReadonlyMap<string, ValBild> | undefined,
   flerVarianter: boolean,
   fleraFarger: boolean,
+  krock: boolean,
   marke: string,
 ): string | null {
   const pd = v?.productData || {};
@@ -433,12 +443,7 @@ function feedItem(
   if (uteslutenFranGoogle(pd.productId)) return null;
 
   const productName: string = pd.name || product?.name || "";
-  const choices: { option: string; choice: string }[] = (v?.optionChoices || [])
-    .map((oc: any) => ({
-      option: oc?.optionChoiceNames?.optionName || "",
-      choice: oc?.optionChoiceNames?.choiceName || "",
-    }))
-    .filter((c: any) => c.choice);
+  const choices = valen(v);
 
   const suffix = choices.map((c) => c.choice).join(" / ");
   const title = (suffix ? `${productName} - ${suffix}` : productName).slice(0, 150);
@@ -518,20 +523,13 @@ function feedItem(
   const description = (descParts.join(" ") || decodeEntities(productName)).slice(0, 5000);
 
   // Variant-attribut: Färg→color, Storlek/Mått/Längd→size, Material→material,
-  // Mönster→pattern. Custom-options (Modell, Paket …) ligger redan i titeln;
-  // som särskiljande fallback sätts g:size till valnamnen om size saknas
-  // (Google kräver minst ett särskiljande attribut per item_group).
-  const attrs: Record<string, string> = {};
-  const custom: string[] = [];
-  for (const c of choices) {
-    const a = googleAttr(c.option);
-    if (a) { if (!attrs[a]) attrs[a] = c.choice; }
-    else custom.push(c.choice);
-  }
-  if (!attrs.size && custom.length) attrs.size = custom.join(" / ");
+  // Mönster→pattern. Andra val (Modell, Förpackning …) ligger redan i titeln, och
+  // hamnar i g:size när storlek saknas eller när två varianter annars hade varit
+  // lika (lib/google-variant-option.ts).
+  const attrs = flodesattribut(choices, krock);
   const attrLines = (["color", "size", "material", "pattern"] as const)
     .filter((a) => attrs[a])
-    .map((a) => `\n      <g:${a}>${xmlEscape(attrs[a])}</g:${a}>`)
+    .map((a) => `\n      <g:${a}>${xmlEscape(attrs[a] ?? "")}</g:${a}>`)
     .join("");
   // Varje axel med sitt eget namn och värde, som på sidan (variant_option), och
   // gruppens gemensamma titel. Bara när produkten har fler än en variant
@@ -617,6 +615,7 @@ export async function GET(request?: Request) {
     const pid = v?.productData?.productId || "";
     antalVarianter.set(pid, (antalVarianter.get(pid) ?? 0) + 1);
   }
+  const krockar = krockandeGrupper(variants.map((v) => ({ grupp: v?.productData?.productId || "", val: valen(v) })));
   const iFleraFarger = varorIFleraFarger(variants.map((v) => ({ produkt: v?.productData?.productId || "", farg: fargval(v) })));
 
   const items: string[] = [];
@@ -633,7 +632,7 @@ export async function GET(request?: Request) {
     // 2 836 av 3 393 produkter NOLL extrabilder (2026-09-24): svepet läser bara
     // de 1 200 nyaste produkterna, och drygt hälften av dem är dolda utkast.
     const gallery = galleries.get(pid) || byId.get(pid)?.gallery || [];
-    const line = feedItem(v, byId.get(pid), gallery, taxonomy, valbilderPerProdukt.get(pid), (antalVarianter.get(pid) ?? 0) > 1, iFleraFarger.has(pid), varumarke(marken.get(pid)));
+    const line = feedItem(v, byId.get(pid), gallery, taxonomy, valbilderPerProdukt.get(pid), (antalVarianter.get(pid) ?? 0) > 1, iFleraFarger.has(pid), krockar.has(pid), varumarke(marken.get(pid)));
     if (line) items.push(line);
   }
 
