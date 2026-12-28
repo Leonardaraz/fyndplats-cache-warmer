@@ -1,5 +1,6 @@
-// Aosoms artikelnummer och varumärke per Wix-variant, för butikens
-// Prisjakt-flöde. Ren logik, ingen IO.
+// Leverantörens artikelnummer och varumärke per Wix-variant, för butikens
+// Prisjakt-flöde: Aosom sedan 2026-10-28, VEVOR sedan 2026-12-28. Ren logik,
+// ingen IO.
 //
 // VARFÖR DEN FINNS (Leonard 2026-10-28). Prisjakt matchade 9 av 6 818
 // erbjudanden. Deras produktsidor för Aosom-varor heter märke plus Aosoms
@@ -23,6 +24,14 @@
 //   3. lib/gpsr/aosom-data.json — samma härledning ur flödet, gjord 2026-09-27.
 // Ger ingen av dem ett känt märke står Fyndplats kvar i flödet.
 //
+// VEVOR (Leonard 2026-12-28). Butiken visar redan märket VEVOR på varorna, också i
+// flödena, men artikelnumret saknades. Mätt i Business Center samma dag:
+//   - Av 160 avlästa matchade erbjudanden var 60 VEVOR-varor, alla 60 med EAN.
+//     Bara 590 av 10 125 VEVOR-varianter har en EAN i flödet.
+//   - Av 149 slumpvis valda omatchade VEVOR-varor hade 37 (25 %) en produktsida
+//     hos Prisjakt med samma artikelnummer, 33 av dem med ändelsen (V0, V2 …)
+//     kvar. Därför skickas hela numret.
+//
 // "Aosom" räknas inte som ett märke (Leonard 2026-10-28), oavsett stora eller
 // små bokstäver. Ger en källa "Aosom" prövas nästa, och ger ingen ett annat
 // märke blir märket null. Artikelnumret följer med ändå. markeUrAosomUrl rörs
@@ -30,12 +39,15 @@
 
 import { createHash, timingSafeEqual } from "node:crypto";
 import type { ProductMappingRecord } from "../store";
-import { isAosomMapping } from "../store/supplier";
-import { aosomArtikelbild, arIAosomSynkensUrval } from "../aosom/artiklar";
+import { assertNever } from "../assert-never";
+import { mappingSupplier } from "../store/supplier";
+import { AOSOM_ID_PREFIX, VEVOR_ID_PREFIX } from "../store/leverantorsprefix";
+import { arISynkensUrval, artikelbild } from "../aosom/artiklar";
 import { markeUrAosomUrl } from "../gpsr/aosom";
+import { VEVOR_MARKE } from "../vevor/gpsr";
 
 export interface PrisjaktArtikel {
-  /** Aosoms artikelnummer utan prefixet "aosom:". */
+  /** Leverantörens artikelnummer utan prefixet ("aosom:", "vevor:"). */
   mpn: string;
   /** Varans märke som det står på varan, eller null när ingen säker källa finns. */
   marke: string | null;
@@ -52,11 +64,14 @@ export interface PrisjaktArtiklar {
   produkter: Record<string, PrisjaktArtikel>;
 }
 
-export type MarkeKalla = "flodet" | "mappningen" | "gpsr";
+/** "vevor" är VEVOR-varornas fasta märke. De andra tre är Aosoms, se `markeFor`. */
+export type MarkeKalla = "flodet" | "mappningen" | "gpsr" | "vevor";
 
 export interface PrisjaktArtikelRakning {
   /** Aosom-rader med Wix-id och artikel. */
   aosomRader: number;
+  /** VEVOR-rader med Wix-id och artikel. */
+  vevorRader: number;
   /** Sidor där radens artikel gäller hela sidan. */
   enArtikel: number;
   /** Sammanslagna sidor, en artikel per variant. */
@@ -82,7 +97,12 @@ export interface MarkeKallor {
   gpsrMarke: (artikel: string) => string | null;
 }
 
-/** Aosoms nummer: versaler, siffror och bindestreck, 7–12 tecken (uppmätt 2026-10-28). Marginal åt båda hållen. */
+/**
+ * Versaler, siffror och bindestreck: Aosoms nummer har 7–12 tecken (uppmätt
+ * 2026-10-28), VEVOR:s 19 eller 22 (2026-12-28). Marginal åt båda hållen.
+ * Samma regel som butikens `giltigtMpn`. Ett femtiotal av VEVOR:s nummer bär en
+ * punkt och får ingen post.
+ */
 const ARTIKEL_RE = /^[A-Za-z0-9][A-Za-z0-9-]{2,39}$/;
 
 export function arArtikelnummer(s: string): boolean {
@@ -108,7 +128,7 @@ export function markeFor(
   artikel: string,
   radensAdress: string | undefined,
   kallor: MarkeKallor,
-): { marke: string | null; kalla: MarkeKalla | null } {
+): Markessvar {
   const flodet = markeUrAosomUrl(kallor.flodetsAdresser.get(artikel));
   if (arVarumarke(flodet)) return { marke: flodet, kalla: "flodet" };
 
@@ -124,8 +144,38 @@ export function markeFor(
 
 type Rad = Pick<ProductMappingRecord, "wixProductId" | "supplier" | "supplierProductId" | "variants" | "sourceUrl">;
 
+type Markessvar = { marke: string | null; kalla: MarkeKalla | null };
+
+/** Hur en leverantörs rader läses: prefixet på artikelnumret, räknaren och märket. */
+interface Lasning {
+  prefix: string;
+  raknare: "aosomRader" | "vevorRader";
+  marke: (artikel: string, radensAdress: string | undefined) => Markessvar;
+}
+
+/** Läsningen för radens leverantör, eller null när dess nummer inte går till Prisjakt. */
+function lasningFor(m: Rad, kallor: MarkeKallor): Lasning | null {
+  const leverantor = mappingSupplier(m);
+  switch (leverantor) {
+    case "aosom":
+      return {
+        prefix: AOSOM_ID_PREFIX,
+        raknare: "aosomRader",
+        marke: (artikel, radensAdress) => markeFor(artikel, radensAdress, kallor),
+      };
+    case "vevor":
+      // Ett enda märke, det som butiken redan visar. Aosoms källor läses inte.
+      return { prefix: VEVOR_ID_PREFIX, raknare: "vevorRader", marke: () => ({ marke: VEVOR_MARKE, kalla: "vevor" }) };
+    case "aliexpress":
+    case "okand":
+      return null;
+    default:
+      return assertNever(leverantor, "leverantör");
+  }
+}
+
 /**
- * Alla Aosom-rader → artikel och märke per variant.
+ * Alla Aosom- och VEVOR-rader → artikel och märke per variant.
  *
  * ☠️ Ingenting gissas. En tvetydig sida, ett nummer som inte ser ut som ett
  * nummer, och en nyckel som två rader ger olika svar får ingen post alls.
@@ -136,6 +186,7 @@ export function byggPrisjaktArtiklar(
 ): { artiklar: PrisjaktArtiklar; rakning: PrisjaktArtikelRakning } {
   const rakning: PrisjaktArtikelRakning = {
     aosomRader: 0,
+    vevorRader: 0,
     enArtikel: 0,
     sammanslagna: 0,
     sammanslagnaVarianter: 0,
@@ -145,7 +196,7 @@ export function byggPrisjaktArtiklar(
     konflikter: 0,
     medMarke: 0,
     utanMarke: 0,
-    markeKalla: { flodet: 0, mappningen: 0, gpsr: 0 },
+    markeKalla: { flodet: 0, mappningen: 0, gpsr: 0, vevor: 0 },
   };
   type Post = PrisjaktArtikel & { kalla: MarkeKalla | null };
   const varianter = new Map<string, Post>();
@@ -157,7 +208,7 @@ export function byggPrisjaktArtiklar(
     stangda: Set<string>,
     nyckel: string,
     artikel: string,
-    radensAdress: string | undefined,
+    market: Markessvar,
   ) => {
     if (!arArtikelnummer(artikel)) {
       rakning.ogiltigtNummer++;
@@ -173,26 +224,25 @@ export function byggPrisjaktArtiklar(
       }
       return;
     }
-    const { marke, kalla } = markeFor(artikel, radensAdress, kallor);
-    karta.set(nyckel, { mpn: artikel, marke, kalla });
+    karta.set(nyckel, { mpn: artikel, ...market });
   };
 
   for (const m of mappningar) {
-    if (!isAosomMapping(m)) continue;
-    if (!arIAosomSynkensUrval(m)) continue;
-    rakning.aosomRader++;
+    const lasning = lasningFor(m, kallor);
+    if (!lasning || !arISynkensUrval(m, lasning.prefix)) continue;
+    rakning[lasning.raknare]++;
 
-    const bild = aosomArtikelbild(m);
+    const bild = artikelbild(m, lasning.prefix);
     switch (bild.typ) {
       case "en": {
         rakning.enArtikel++;
         const varianterPaRaden = m.variants ?? [];
         const variantId = varianterPaRaden.length === 1 ? (varianterPaRaden[0].wixVariantId ?? "").trim() : "";
         if (variantId) {
-          lagg(varianter, krockar.varianter, variantId, bild.artikel, m.sourceUrl);
+          lagg(varianter, krockar.varianter, variantId, bild.artikel, lasning.marke(bild.artikel, m.sourceUrl));
         } else {
           rakning.utanVariantId++;
-          lagg(produkter, krockar.produkter, m.wixProductId, bild.artikel, m.sourceUrl);
+          lagg(produkter, krockar.produkter, m.wixProductId, bild.artikel, lasning.marke(bild.artikel, m.sourceUrl));
         }
         break;
       }
@@ -201,7 +251,8 @@ export function byggPrisjaktArtiklar(
         for (const v of bild.varianter) {
           rakning.sammanslagnaVarianter++;
           // Mappningens adress hör till radens egen artikel, inte till färgerna.
-          lagg(varianter, krockar.varianter, v.wixVariantId, v.artikel, v.artikel === bild.artikel ? m.sourceUrl : undefined);
+          const radensAdress = v.artikel === bild.artikel ? m.sourceUrl : undefined;
+          lagg(varianter, krockar.varianter, v.wixVariantId, v.artikel, lasning.marke(v.artikel, radensAdress));
         }
         break;
       }

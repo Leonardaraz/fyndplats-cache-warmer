@@ -1,6 +1,6 @@
 // GET /api/prisjakt-artiklar
 //
-// Aosoms artikelnummer och varumärke per Wix-variant, för butikens
+// Aosoms och VEVOR:s artikelnummer och varumärke per Wix-variant, för butikens
 // Prisjakt-flöde på den hemliga adressen (headless-site, app/feed/[fil]/route.ts).
 // Logiken och skälen står i lib/feed/prisjakt-artiklar.ts.
 //
@@ -64,9 +64,9 @@ export async function GET(req: NextRequest) {
 
   const poster = Object.keys(artiklar.varianter).length + Object.keys(artiklar.produkter).length;
   console.info(
-    `[prisjakt-artiklar] ${poster} poster ur ${rakning.aosomRader} Aosom-rader, ` +
+    `[prisjakt-artiklar] ${poster} poster ur ${rakning.aosomRader} Aosom-rader och ${rakning.vevorRader} VEVOR-rader, ` +
       `${rakning.medMarke} med märke (flödet ${rakning.markeKalla.flodet}, mappningen ${rakning.markeKalla.mappningen}, ` +
-      `GPSR ${rakning.markeKalla.gpsr}), ${rakning.utanMarke} utan, ${rakning.tvetydiga} tvetydiga, ` +
+      `GPSR ${rakning.markeKalla.gpsr}, VEVOR ${rakning.markeKalla.vevor}), ${rakning.utanMarke} utan, ${rakning.tvetydiga} tvetydiga, ` +
       `${rakning.ogiltigtNummer} ogiltiga nummer, ${rakning.konflikter} krockar` +
       `${flodetFel ? ", Aosom-flödet gick inte att läsa" : ""} (${Math.round((Date.now() - start) / 100) / 10} s)`,
   );
