@@ -1,0 +1,139 @@
+{
+ "runda": "runda-stadning-54",
+ "produkter": [
+  {
+   "kort": "12670f0c",
+   "pid": "12670f0c-6371-4082-80c2-8cd16c24aa1b",
+   "namn": "Vinylskärare med Bluetooth, app och stativ",
+   "slug": "vinylskarare-bluetooth-stativ",
+   "html": "<p>Skyltskärare med 630 eller 780 mm skärbredd som kopplas till Windows eller Mac med Bluetooth, USB eller COM. Stativ och licenskort till programvara följer med.</p><h2>Trådlöst eller med kabel</h2><p>Anslut med Bluetooth och appen eller dra en USB- eller seriekabel. Maskinen fungerar med Artcut, Graph-Cut, SignCut, SignMaster och CorelDRAW.</p><h2>Bred bana för stora motiv</h2><p>Välj 630 eller 780 mm skärbredd. Båda räcker till butiksskyltar, dekaler till bilen och stora fönstertexter.</p><h2>Precision i detaljerna</h2><p>Noggrannheten är 0,1 mm. Hastigheten ställs mellan 20 och 800 mm/s och skärkraften mellan 20 och 500 gf.</p><h2>Kom igång direkt</h2><p>Till 630 mm ligger 5 materialrullar, verktygssats, kniv- och pennhållare och ett USB-minne i kartongen.</p><h2>Egenskaper</h2><ul><li><p>630 eller 780 mm skärbredd</p></li><li><p>Bluetooth, USB och COM</p></li><li><p>Fungerar med Windows och Mac</p></li><li><p>Skär med 0,1 mm noggrannhet</p></li><li><p>Stativ med fyra låsbara hjul</p></li><li><p>5 rullar material till 630 mm</p></li><li><p>Kraft 20 till 500 gf och fart upp till 800 mm/s</p></li></ul><h2>Tekniska specifikationer</h2><ul><li><p><span style=\"font-weight: 700\">Största skärbredd:</span> 630 eller 780 mm, beroende på val</p></li><li><p><span style=\"font-weight: 700\">Effekt:</span> 95 W</p></li><li><p><span style=\"font-weight: 700\">Anslutning:</span> Bluetooth med app, USB och COM</p></li><li><p><span style=\"font-weight: 700\">Operativsystem:</span> Windows och Mac</p></li><li><p><span style=\"font-weight: 700\">Hastighet:</span> 20 till 800 mm/s</p></li><li><p><span style=\"font-weight: 700\">Skärkraft:</span> 20 till 500 gf</p></li><li><p><span style=\"font-weight: 700\">Materialtjocklek:</span> Upp till 1 mm</p></li><li><p><span style=\"font-weight: 700\">Nettovikt för 630 mm:</span> 19,0 kg</p></li></ul><h2>Användning och skötsel</h2><p>Dammtorka banan och rullarna efter skärning. Förvara materialrullarna liggande på stången eller i ett torrt skåp.</p><h2>Vanliga frågor</h2><p><span style=\"font-weight: 700\">Går den att använda med Mac?</span></p><p>Ja, den fungerar med både Windows och Mac.</p><p><span style=\"font-weight: 700\">Måste den kopplas med sladd?</span></p><p>Bluetooth med app fungerar trådlöst, och USB eller COM går också bra.</p><p><span style=\"font-weight: 700\">Hur bred vinyl tar den?</span></p><p>Den skär motiv upp till 630 eller 780 mm breda, beroende på vald modell.</p><p><span style=\"font-weight: 700\">Följer det med material?</span></p><p>Till 630 mm ligger 5 rullar förbrukningsmaterial i kartongen.</p><h2>Produktsäkerhet</h2><ul><li><p>Skärhuvudets knivar är vassa, så håll fingrarna borta medan maskinen arbetar.</p></li><li><p>Dra ur sladden före rengöring och säkringsbyte.</p></li><li><p>Ställ maskinen på plant golv och lås hjulen.</p></li></ul>",
+   "seoTitel": "Vinylskärare med Bluetooth, 630 eller 780 mm | Fyndplats",
+   "seoBesk": "Skyltskärare med 630 eller 780 mm skärbredd för Windows och Mac. Bluetooth med app, USB och COM samt stativ med hjul.",
+   "media": [
+    {
+     "id": "b379ce_9e9006e74b7c445ba25964975f7bd29a~mv2.jpg",
+     "altText": "Svart vinylskärare på stativ med blå vinyl, programkort, minne och kniv"
+    },
+    {
+     "id": "b379ce_fa09f99086de49c3bf4c15cf927e8894~mv2.jpg",
+     "altText": "Svart vinylskärare på stativ snett framifrån"
+    },
+    {
+     "id": "b379ce_28ba422b01b14c9ea4ca378559784328~mv2.jpg",
+     "altText": "Vinylskärare som skär en stor blå dekal inomhus"
+    },
+    {
+     "id": "b379ce_89e897320e35485bb4a7f2bddc1384c7~mv2.jpg",
+     "altText": "Vinylskärare på stativ sedd rakt framifrån"
+    },
+    {
+     "id": "b379ce_d1de909aa3fd4a0b99b67cc29494b1c2~mv2.jpg",
+     "altText": "Vinylskärare sedd snett från sidan med rullstången"
+    },
+    {
+     "id": "b379ce_e72b911d1de449068c0543670edde908~mv2.jpg",
+     "altText": "Måttskiss över skäraren med verktyg, rullar och kablar"
+    },
+    {
+     "id": "b379ce_9492adae511849d08290bb0455ec538e~mv2.jpg",
+     "altText": "Bredare vinylskärare på stativ med blå vinyl, programkort och minne bredvid"
+    }
+   ],
+   "kat": [
+    "Sport & Fritid",
+    "Hantverk & sömnad"
+   ],
+   "varianter": 2,
+   "textHash": "39379dafe053a8e3",
+   "textTecken": 2822
+  },
+  {
+   "kort": "ee288bf9",
+   "pid": "ee288bf9-e1d9-454f-b01f-db5684e6a440",
+   "namn": "Vinylskärare med stativ och SignMaster",
+   "slug": "vinylskarare-stativ-signmaster",
+   "html": "<p>En vinylskärare med stativ för den som gör skyltar, fönsterdekor och fordonsdekaler. Välj 615, 765 eller 1245 mm skärbredd. Programmet SignMaster för Windows följer med.</p><h2>Tre skärbredder att välja mellan</h2><p>Stora motiv får plats i ett stycke, vilket ger mindre pusslande vid monteringen. Noggrannheten är 0,1 mm, vilket märks på små bokstäver och runda former.</p><h2>Jämn matning genom långa jobb</h2><p>Två fjäderbelastade tryckrullar och en halkfri matningsrulle håller vinylen rak från första till sista snittet.</p><h2>Ställ in kraft och hastighet</h2><p>Hastigheten går från 20 till 800 mm/s och skärkraften från 20 till 500 gf. Ta det lugnt med fina detaljer och öka farten på stora bokstäver.</p><h2>Rullande stativ</h2><p>Maskinen står på ett stativ med fyra låsbara hjul och en stång för materialrullen. Modellen med 1245 mm har även en uppsamlingskorg.</p><h2>Egenskaper</h2><ul><li><p>615, 765 eller 1245 mm skärbredd</p></li><li><p>Skär med 0,1 mm noggrannhet</p></li><li><p>SignMaster för Windows följer med</p></li><li><p>USB och COM för anslutning</p></li><li><p>Hastighet 20 till 800 mm/s</p></li><li><p>Skärkraft 20 till 500 gf</p></li><li><p>Stativ med hjul och rullstång</p></li></ul><h2>Tekniska specifikationer</h2><ul><li><p><span style=\"font-weight: 700\">Största skärbredd:</span> 615, 765 eller 1245 mm, beroende på val</p></li><li><p><span style=\"font-weight: 700\">Effekt:</span> 95 W</p></li><li><p><span style=\"font-weight: 700\">Hastighet:</span> 20 till 800 mm/s</p></li><li><p><span style=\"font-weight: 700\">Skärkraft:</span> 20 till 500 gf</p></li><li><p><span style=\"font-weight: 700\">Materialtjocklek:</span> Upp till 1 mm</p></li><li><p><span style=\"font-weight: 700\">Anslutning:</span> USB och COM</p></li><li><p><span style=\"font-weight: 700\">Maskinhuvudets mått för 615 mm:</span> 880 x 240 x 210 mm</p></li><li><p><span style=\"font-weight: 700\">Nettovikt för 615 mm:</span> 12,7 kg</p></li></ul><h2>Användning och skötsel</h2><p>Torka av maskinen med en mjuk, torr trasa och håll matningsrullarna fria från vinylrester.</p><h2>Vanliga frågor</h2><p><span style=\"font-weight: 700\">Vilket program följer med?</span></p><p>SignMaster för Windows.</p><p><span style=\"font-weight: 700\">Hur ansluts den till datorn?</span></p><p>Med USB-kabel eller seriekabel till COM-porten, båda följer med.</p><p><span style=\"font-weight: 700\">Vilka material går att skära?</span></p><p>Vinyl, transferfilm, självhäftande papper, magnetpapper och bildekor upp till 1 mm.</p><p><span style=\"font-weight: 700\">Vad följer med i kartongen?</span></p><p>Till 615 mm följer knivhållare, pennhållare, 3 knivar, USB-minne, kablar, verktyg, säkring och bruksanvisning med.</p><h2>Produktsäkerhet</h2><ul><li><p>Skärhuvudets knivar är vassa, så håll fingrarna borta medan maskinen arbetar.</p></li><li><p>Dra ur sladden före rengöring och säkringsbyte.</p></li><li><p>Lås hjulen innan du börjar skära.</p></li></ul>",
+   "seoTitel": "Vinylskärare med stativ, 615 till 1245 mm | Fyndplats",
+   "seoBesk": "Vinylskärare med 615, 765 eller 1245 mm skärbredd, stativ med hjul, USB och COM, 0,1 mm noggrannhet och SignMaster för Windows.",
+   "media": [
+    {
+     "id": "b379ce_9692edad814d49139c6b2292a8abc733~mv2.jpg",
+     "altText": "Vinylskärare på stativ med blå vinyl och programkort, minne och knivar bredvid"
+    },
+    {
+     "id": "b379ce_5294e7c70c02434b9fb70628246d93ef~mv2.jpg",
+     "altText": "Vinylskärare på stativ sedd rakt framifrån"
+    },
+    {
+     "id": "b379ce_9e6c9efa3a6943e698a3e385bcb8f555~mv2.jpg",
+     "altText": "Vinylskärare som skär en blå skylt i en verkstad"
+    },
+    {
+     "id": "b379ce_976e51df527c4ea4bc4e9fc2a43dd594~mv2.jpg",
+     "altText": "Vinylskärare på stativ sedd snett från sidan"
+    },
+    {
+     "id": "b379ce_a3d66c2a28624fcf870b59ad025d5ee1~mv2.jpg",
+     "altText": "Måttskiss över vinylskäraren med tillbehören uppradade"
+    },
+    {
+     "id": "b379ce_107351fbc1734aa0bfacc0aa50514ce4~mv2.jpg",
+     "altText": "Bredare vinylskärare på stativ med blå vinyl och knivar bredvid"
+    },
+    {
+     "id": "b379ce_47a33e1804e24b86aeceec7d293b0172~mv2.jpg",
+     "altText": "Stor vinylskärare med uppsamlingskorg och blå vinyl på stativ"
+    }
+   ],
+   "kat": [
+    "Sport & Fritid",
+    "Hantverk & sömnad"
+   ],
+   "varianter": 3,
+   "textHash": "41fe42c8bde4106c",
+   "textTecken": 2937
+  },
+  {
+   "kort": "3796c099",
+   "pid": "3796c099-5cd0-4b27-858a-2a060a7f30b9",
+   "namn": "Vinylskärare med rödljus och uppsamlingskorg",
+   "slug": "vinylskarare-rodljus-korg",
+   "html": "<p>Vinylskärare som skär längs konturerna på utskrivna motiv. Rikta den röda pricken mot första markeringen så läser maskinen av resten. Välj 615 eller 765 mm skärbredd. Stativ med uppsamlingskorg.</p><h2>Skriv ut först och skär sedan</h2><p>Du ställer in origo för hand med rödljuset och maskinen avläser sedan de övriga registreringsmärkena och skär runt trycket.</p><h2>Korgen fångar materialet</h2><p>Den färdigskurna vinylen samlas i tygkorgen framtill på stativet och hamnar en bit från golvet.</p><h2>Följer med i paketet</h2><p>Till 615 mm följer A3-skärmatta, 5 rullar självhäftande vinyl, hobbykniv, 3 skärknivar, USB-minne och SignCut med.</p><h2>Kraft och fart efter material</h2><p>Skärkraften ställs mellan 20 och 500 gf och hastigheten mellan 20 och 800 mm/s.</p><h2>Egenskaper</h2><ul><li><p>Rödljus för konturskärning</p></li><li><p>615 eller 765 mm skärbredd</p></li><li><p>Stativ med uppsamlingskorg</p></li><li><p>Skärmatta och vinylrullar följer med</p></li><li><p>Skär med 0,1 mm noggrannhet</p></li><li><p>Knappsats och LCD-skärm</p></li><li><p>USB och COM till Windows</p></li></ul><h2>Tekniska specifikationer</h2><ul><li><p><span style=\"font-weight: 700\">Största skärbredd:</span> 615 eller 765 mm, beroende på val</p></li><li><p><span style=\"font-weight: 700\">Effekt:</span> 95 W</p></li><li><p><span style=\"font-weight: 700\">Hastighet:</span> 20 till 800 mm/s</p></li><li><p><span style=\"font-weight: 700\">Skärkraft:</span> 20 till 500 gf</p></li><li><p><span style=\"font-weight: 700\">Materialtjocklek:</span> Upp till 1 mm</p></li><li><p><span style=\"font-weight: 700\">Anslutning:</span> USB och COM</p></li><li><p><span style=\"font-weight: 700\">Maskinhuvudets mått för 615 mm:</span> 880 x 240 x 210 mm</p></li><li><p><span style=\"font-weight: 700\">Vikt för 615 mm:</span> 16,0 kg</p></li></ul><h2>Användning och skötsel</h2><p>Töm korgen och borsta rent skärbanan efter varje jobb. Torka höljet med en torr trasa.</p><h2>Vanliga frågor</h2><p><span style=\"font-weight: 700\">Kan den skära runt utskrivna bilder?</span></p><p>Ja, med registreringsmärken och det röda ljuset som riktmedel.</p><p><span style=\"font-weight: 700\">Vad samlar korgen upp?</span></p><p>Det skurna materialet som matas ut framför maskinen.</p><p><span style=\"font-weight: 700\">Vilken programvara används?</span></p><p>SignMaster för Windows, och SignCut finns med i paketet.</p><p><span style=\"font-weight: 700\">Hur bred är maskinen?</span></p><p>I 615 mm mäter maskinhuvudet 880 x 240 x 210 mm. Det andra valet skär 765 mm.</p><h2>Produktsäkerhet</h2><ul><li><p>Skärhuvudets knivar är vassa, så håll fingrarna borta medan maskinen arbetar.</p></li><li><p>Dra ur sladden före rengöring och säkringsbyte.</p></li><li><p>Lås hjulen innan du börjar skära.</p></li></ul>",
+   "seoTitel": "Vinylskärare med rödljus, 615 eller 765 mm | Fyndplats",
+   "seoBesk": "Vinylskärare för konturskärning med rödljus, 615 eller 765 mm skärbredd och stativ med uppsamlingskorg.",
+   "media": [
+    {
+     "id": "b379ce_505bf69afaf94559b7324c8f332c655e~mv2.jpg",
+     "altText": "Vinylskärare med korg som skär blå vinyl, tillbehör och vinylrullar bredvid"
+    },
+    {
+     "id": "b379ce_3de25d6d19b74d3fb84c286eef97ad68~mv2.jpg",
+     "altText": "Vinylskärare med uppsamlingskorg sedd framifrån"
+    },
+    {
+     "id": "b379ce_1e567ddc99df4272858d1f6a46037c5b~mv2.jpg",
+     "altText": "Vinylskärare med korg som fångar en blå skylt"
+    },
+    {
+     "id": "b379ce_837464c393b84fe2a9dcd22ddb11b980~mv2.jpg",
+     "altText": "Vinylskärare med tom korg sedd snett från sidan"
+    },
+    {
+     "id": "b379ce_0761fc78d89b42529a93974e2df16a9c~mv2.jpg",
+     "altText": "Måttskiss över skäraren med tillbehör och vinylrullar"
+    },
+    {
+     "id": "b379ce_22ec44d89c3f42568bb895a2ae3949e5~mv2.jpg",
+     "altText": "Bredare vinylskärare med korg, tillbehör och vinylrullar bredvid"
+    }
+   ],
+   "kat": [
+    "Sport & Fritid",
+    "Hantverk & sömnad"
+   ],
+   "varianter": 2,
+   "textHash": "355b5136e29a0ca5",
+   "textTecken": 2770
+  }
+ ]
+}
