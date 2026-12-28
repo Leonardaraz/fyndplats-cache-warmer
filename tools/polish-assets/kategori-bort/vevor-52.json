@@ -1,0 +1,53 @@
+{
+ "namn": "vevor-52",
+ "rader": [
+  {
+   "kort": "cf92bb97",
+   "pid": "cf92bb97-06ef-4b15-b15e-372998d2034a",
+   "bort": [
+    "Bil & Garage",
+    "Bil & Garage > Domkrafter & billyftar"
+   ],
+   "behall": [
+    "Verktyg & Maskiner",
+    "Verktyg & Maskiner > Lyft & transport"
+   ]
+  },
+  {
+   "kort": "a890dbbb",
+   "pid": "a890dbbb-bfa9-4d76-a98b-dbd6ee76ad47",
+   "bort": [
+    "Bil & Garage",
+    "Bil & Garage > Domkrafter & billyftar"
+   ],
+   "behall": [
+    "Verktyg & Maskiner",
+    "Verktyg & Maskiner > Lyft & transport"
+   ]
+  },
+  {
+   "kort": "b9fed360",
+   "pid": "b9fed360-9032-4f27-a3c7-aedb3ea8099e",
+   "bort": [
+    "Bil & Garage",
+    "Bil & Garage > Domkrafter & billyftar"
+   ],
+   "behall": [
+    "Verktyg & Maskiner",
+    "Verktyg & Maskiner > Lyft & transport"
+   ]
+  },
+  {
+   "kort": "4d9e424a",
+   "pid": "4d9e424a-0a4f-4214-9ba4-b27c688066d5",
+   "bort": [
+    "Kök & Husgeråd > Miniugnar & airfryers"
+   ],
+   "behall": [
+    "Kök & Husgeråd",
+    "Företag & Proffs",
+    "Företag & Proffs > Storkök & restaurang"
+   ]
+  }
+ ]
+}
