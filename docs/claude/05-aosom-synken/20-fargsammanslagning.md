@@ -93,7 +93,9 @@ samma workflow fyra lägen, ett per körning:
 | `wix_klar` | en körning föll efter Wix | bara återläsning, mappning och resten |
 | `klar` | artikeln sitter redan på sidan | bara givarens efterarbete |
 
-- **Axlar:** `Färg`, `Storlek` eller båda — se nästa avsnitt.
+- **Axlar:** `Färg`, storleken eller båda — se nästa avsnitt. Storleken heter `Storlek`, eller
+  `Mått` när varje värde är ett rent mått med flera led (sedan 2026-12-29,
+  `docs/claude/49-valtaket.md`). En sida som redan har ett av namnen behåller det.
 - **Fler val:** kör workflowen en gång per syskon. Sidans värde (`farg_behall`,
   `storlek_behall`) behövs bara första gången en axel läggs till; sedan står
   sidans val i Wix och i mappningen.

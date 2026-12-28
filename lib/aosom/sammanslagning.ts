@@ -7,8 +7,8 @@
 // samma vara i en annan färg eller en annan storlek. Att publicera varje sådan
 // som en egen sida ger flera URL:er för samma produkt; att pensionera dem
 // slänger varor vi kan sälja. Svaret är att lägga artikeln som en variant på en
-// sida: optionerna "Färg" och "Storlek", en variant per artikel, och en färg
-// som byter huvudbild.
+// sida: optionerna "Färg" och "Storlek" (eller "Mått"), en variant per artikel,
+// och en färg som byter huvudbild.
 //
 // Efter sammanslagningen bär sidan en Aosom-artikel PER VARIANT. Resten av
 // koden läser det via lib/aosom/artiklar.ts: synken speglar varje variants
@@ -24,6 +24,15 @@
 // butikens väljare (headless-site, lib/variant-multi.ts) dämpar en kombination
 // som saknas och byter till en som finns. En kombination Aosom inte säljer ska
 // inte heller finnas på sidan.
+//
+// STORLEKEN HETER "STORLEK" ELLER "MÅTT" (Leonard 2026-12-28)
+//
+// Wix delar en vallista per namn över hela butiken, och den rymmer 1 000 val
+// (docs/claude/49-valtaket.md). "Storlek" stod på 950, och de flesta nya valen
+// var rena mått som den här filen lade dit. En NY storleksaxel heter därför
+// "Mått" när varje värde är ett mått med flera led, som i importen
+// (lib/import/valnamn.ts). En axel sidan redan har behåller sitt namn, och en
+// sida har aldrig båda.
 //
 // FYRA LÄGEN, ETT PER KÖRNING
 //
@@ -67,6 +76,7 @@ import { KOSTNAD_EJ_LASBAR, lasMedKostnad, variantsInfoMedKostnad } from "../wix
 import { refreshVariantMedia, variantbildSteg } from "../wix/variant-media";
 import { ordnaEfterStorlek } from "../wix/val-ordning";
 import { SKU_MAX } from "../import/sku";
+import { valnamnEfterSort } from "../import/valnamn";
 import { harVerkligSeFrakt, type AosomRow } from "./feed";
 import { synligtSaldo } from "./sync";
 import { aosomArtikelbild, aosomArtiklarPaRaden, radensArtikel } from "./artiklar";
@@ -80,9 +90,14 @@ type MappningsVariant = ProductMappingRecord["variants"][number];
 /**
  * Axlarna en variant kan skilja sig på, i den ordning en ny sida får dem. Samma
  * ord som AE-sidornas optioner, och samma som butikens väljare letar efter.
+ * Storleken heter "Storlek" eller "Mått", aldrig båda på samma sida.
  */
-export const AXLAR = ["Färg", "Storlek"] as const;
+export const AXLAR = ["Färg", "Storlek", "Mått"] as const;
 export type Axel = (typeof AXLAR)[number];
+/** Namnen storleksaxeln kan ha: två vallistor i Wix, samma sorts axel. */
+export type Storleksaxel = Exclude<Axel, "Färg">;
+/** Så många axlar kan en sida ha: färgen och storleken. */
+const MAX_AXLAR = 2;
 /** Ett värde per axel: en variants plats bland valen. */
 export type Koordinat = Partial<Record<Axel, string>>;
 
@@ -355,6 +370,20 @@ function lankadeBilder(c: Obj): string[] {
 }
 
 const arAxel = (s: string): s is Axel => (AXLAR as readonly string[]).includes(s);
+const arStorleksaxel = (s: string): s is Storleksaxel => arAxel(s) && s !== "Färg";
+
+/**
+ * Vad storleksaxeln heter. Har sidan en, i mappningen eller i Wix, behåller den
+ * sitt namn: då hittar också en omkörning efter en halv körning rätt. Får sidan
+ * axeln nu heter den "Mått" när varje värde är ett rent mått med flera led,
+ * annars "Storlek".
+ */
+function storleksaxelFor(finns: ReadonlySet<string>, varden: readonly (string | undefined)[]): Storleksaxel {
+  if (finns.has("Storlek")) return "Storlek";
+  if (finns.has("Mått")) return "Mått";
+  const givna = varden.map((v) => (v ?? "").trim()).filter(Boolean);
+  return valnamnEfterSort("Storlek", givna) === "Mått" ? "Mått" : "Storlek";
+}
 
 /** Axelns kortform i hindrens namn: `farg_lika`, `saknar_storlek_behall`. */
 const kodFor = (axel: Axel) => (axel === "Färg" ? "farg" : "storlek");
@@ -365,16 +394,16 @@ const kodFor = (axel: Axel) => (axel === "Färg" ? "farg" : "storlek");
  * 2026-08-08), annars från storleken.
  */
 export function bildAxel(axlar: readonly Axel[]): Axel {
-  return axlar.includes("Färg") ? "Färg" : "Storlek";
+  return axlar.includes("Färg") ? "Färg" : (axlar.find(arStorleksaxel) ?? "Storlek");
 }
 
-/** Givarens (eller sidans) värden, utan de tomma. */
-function givnaVarden(farg: string | undefined, storlek: string | undefined): Koordinat {
+/** Givarens (eller sidans) värden, utan de tomma. Storleken hamnar på sidans storleksaxel. */
+function givnaVarden(farg: string | undefined, storlek: string | undefined, storleksaxel: Storleksaxel): Koordinat {
   const ut: Koordinat = {};
   const f = (farg ?? "").trim();
   const s = (storlek ?? "").trim();
   if (f) ut.Färg = f;
-  if (s) ut.Storlek = s;
+  if (s) ut[storleksaxel] = s;
   return ut;
 }
 
@@ -601,8 +630,6 @@ export function planeraSammanslagning(input: SammanslagningInput, l: Sammanslagn
     if (!hinder.includes(h)) hinder.push(h);
   };
   const varningar: string[] = [];
-  const givetUtkast = givnaVarden(input.fargUtkast, input.storlekUtkast);
-  const givetBehall = givnaVarden(input.fargBehall, input.storlekBehall);
 
   // Sidans huvudvariant: den som bär radens egen artikel. Efter en halv körning
   // har Wix flera varianter, och ordningen mellan dem är inget att lita på.
@@ -626,6 +653,9 @@ export function planeraSammanslagning(input: SammanslagningInput, l: Sammanslagn
   }
   const okandaNycklar = [...nycklar].filter((k) => !arAxel(k));
   const wixOrdning = optionerAv(l.wp).map((o) => String(o.name ?? ""));
+  const storleksaxel = storleksaxelFor(new Set([...nycklar, ...wixOrdning]), [input.storlekBehall, input.storlekUtkast]);
+  const givetUtkast = givnaVarden(input.fargUtkast, input.storlekUtkast, storleksaxel);
+  const givetBehall = givnaVarden(input.fargBehall, input.storlekBehall, storleksaxel);
   const plats = (a: Axel) => {
     const i = wixOrdning.indexOf(a);
     return i < 0 ? 100 + AXLAR.indexOf(a) : i;
@@ -676,7 +706,7 @@ export function planeraSammanslagning(input: SammanslagningInput, l: Sammanslagn
   // ☠️ Wix tar högst SKU_MAX (40) tecken — sidans SKU plus givarens värden
   // spränger det lätt. Då blir det `sku_for_lang` i PLANEN; annars hade först
   // `byt` fallit, på en 400 från Wix.
-  const delar = (["Storlek", "Färg"] as const)
+  const delar = (["Storlek", "Mått", "Färg"] as const)
     .filter((a) => axlar.includes(a) && nyttVal[a] && !lika(nyttVal[a]!, huvudKoordinat[a] ?? ""))
     .map((a) => fargSlug(nyttVal[a]!));
   const skuUtkast = (input.sku ?? "").trim() || (skuBehall && delar.length ? `${skuBehall}-${delar.join("-")}` : "");
@@ -743,7 +773,7 @@ export function planeraSammanslagning(input: SammanslagningInput, l: Sammanslagn
   if ((dm.variants ?? []).length !== 1) hindra("utkast_flera_varianter");
 
   // ── Axlarna och värdena ──────────────────────────────────────────────────
-  if (okandaNycklar.length) hindra("annan_axel");
+  if (okandaNycklar.length || fore.filter(arStorleksaxel).length > 1) hindra("annan_axel");
   if (sammanslagen && (fore.length === 0 || pmV.some((v) => fore.some((a) => !valFor(v, a))))) {
     hindra("behall_mappning_saknar_val");
   }
@@ -800,8 +830,14 @@ export function planeraSammanslagning(input: SammanslagningInput, l: Sammanslagn
       varningar.push(`beskrivningen nämner sidans ${a.toLowerCase()} — läs om texten efter sammanslagningen`);
     }
   }
-  if (nyaVarden.includes("Storlek")) {
+  if (nyaVarden.some(arStorleksaxel)) {
     varningar.push("beskrivningens mått gäller bara en av storlekarna — skriv om spec-fliken efter sammanslagningen");
+  }
+  if (nyaAxlar.includes("Mått")) {
+    varningar.push('storleksvalet heter "Mått" på sidan: varje värde är ett rent mått (docs/claude/49-valtaket.md)');
+  }
+  if (fore.includes("Mått") && nyaVarden.includes("Mått") && valnamnEfterSort("Storlek", [nyttVal["Mått"]!]) !== "Mått") {
+    varningar.push(`"${nyttVal["Mått"]}" är inget rent mått, men sidans val heter "Mått" — kontrollera att det ser rätt ut för kunden`);
   }
   if (axlar.length > 1 && kombinationer > varianter) {
     varningar.push(
@@ -869,11 +905,12 @@ export function planeraSammanslagning(input: SammanslagningInput, l: Sammanslagn
     hindra("behall_har_redan_optioner");
     return plan;
   }
-  if (optioner.length > AXLAR.length) {
+  if (optioner.length > MAX_AXLAR) {
     hindra("flera_optioner_stods_inte");
     return plan;
   }
-  if (optioner.some((o) => !arAxel(String(o.name ?? "")))) {
+  const optionsnamn = optioner.map((o) => String(o.name ?? ""));
+  if (optionsnamn.some((n) => !arAxel(n)) || optionsnamn.filter(arStorleksaxel).length > 1) {
     hindra("annan_axel");
     return plan;
   }

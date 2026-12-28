@@ -108,6 +108,23 @@ describe("WixFargbildLager", () => {
     expect((await l.lasAllaFilIdn()).sort()).toEqual(["f1", "f9"]);
   });
 
+  it("☠️ bytValId är EN skrivning, och tiderna och bekräftelsen står kvar", async () => {
+    const l = new WixFargbildLager();
+    await l.ersattForProdukt("P", [rad({ filId: "f1" }), rad({ choiceId: "c2", filId: "f3" })]);
+    await l.bekraftaWix("P", "c1");
+    const fore = structuredClone([...minne.kol(NYA.fargbilder).values()][0]) as { rader: Record<string, unknown>[] };
+    expect(await l.bytValId("P", { c1: "ny1" })).toBe(1);
+    const efter = [...minne.kol(NYA.fargbilder).values()][0] as { rader: Record<string, unknown>[] };
+    const paFil = (rader: Record<string, unknown>[]) => new Map(rader.map((r) => [r.filId, r]));
+    expect(paFil(efter.rader).get("f1")).toEqual({ ...paFil(fore.rader).get("f1"), choiceId: "ny1" });
+    expect(paFil(efter.rader).get("f3")).toEqual(paFil(fore.rader).get("f3"));
+    expect(efter.rader).toHaveLength(2);
+    // Inget att byta: ingen skrivning, och en sida utan rader skapar inget dokument.
+    expect(await l.bytValId("P", { okand: "x" })).toBe(0);
+    expect(await l.bytValId("Q", { c1: "x" })).toBe(0);
+    expect(minne.kol(NYA.fargbilder).size).toBe(1);
+  });
+
   it("en sida utan rader tas bort i stället för att ligga kvar tom", async () => {
     const l = new WixFargbildLager();
     await l.ersattForProdukt("P", [rad({})]);

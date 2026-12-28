@@ -41,6 +41,13 @@ export interface FargbildLager {
    * efter en lyckad återläsning. En ersättning nollställer markeringen.
    */
   bekraftaWix(wixProductId: string, choiceId?: string): Promise<void>;
+  /**
+   * Valen har fått nya id i Wix (sidans val flyttades till en annan vallista,
+   * lib/wix/storlek-till-matt-kor.ts). Raderna byter id, och allt annat, också
+   * bekräftelsen, står kvar. `karta`: gammalt id → nytt. Svarar med antalet
+   * rader som bytte.
+   */
+  bytValId(wixProductId: string, karta: Readonly<Record<string, string>>): Promise<number>;
 }
 
 export interface SkrivetVal {
@@ -99,6 +106,19 @@ export class MinnesFargbildLager implements FargbildLager {
 
   async lasAllaFilIdn(): Promise<string[]> {
     return [...new Set(this.rader.map((r) => r.filId))];
+  }
+
+  async bytValId(wixProductId: string, karta: Readonly<Record<string, string>>): Promise<number> {
+    let antal = 0;
+    for (const r of this.rader) {
+      const nytt = r.wixProductId === wixProductId ? karta[r.choiceId] : undefined;
+      if (!nytt) continue;
+      const bekraftad = this.bekraftade.delete(this.nyckel(r));
+      r.choiceId = nytt;
+      if (bekraftad) this.bekraftade.add(this.nyckel(r));
+      antal++;
+    }
+    return antal;
   }
 
   async ersattForProdukt(wixProductId: string, rader: TabellRad[]): Promise<void> {
@@ -205,6 +225,14 @@ export class WixFargbildLager implements FargbildLager {
       for (const r of d.rader ?? []) idn.add(r.filId);
     }
     return [...idn];
+  }
+
+  async bytValId(wixProductId: string, karta: Readonly<Record<string, string>>): Promise<number> {
+    const rader = await this.dok(wixProductId);
+    const antal = rader.filter((r) => karta[r.choiceId]).length;
+    if (antal === 0) return 0;
+    await this.skriv(wixProductId, rader.map((r) => (karta[r.choiceId] ? { ...r, choiceId: karta[r.choiceId] } : r)));
+    return antal;
   }
 
   async ersattForProdukt(wixProductId: string, rader: TabellRad[]): Promise<void> {

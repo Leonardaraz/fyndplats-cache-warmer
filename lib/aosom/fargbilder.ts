@@ -145,10 +145,12 @@ export function arOpolerad(g: { namn: string; bilder: { alt: string }[] }): bool
  * grå", och ", bild N" från den andra — samma form som sammanslagningen alltid
  * skrivit, så att två bilder på samma sida aldrig bär samma text.
  */
-export function altFor(namn: string, val: { Färg?: string; Storlek?: string }, n: number): string {
+export function altFor(namn: string, val: { Färg?: string; Storlek?: string; Mått?: string }, n: number): string {
   const delar: string[] = [];
   if (val.Färg) delar.push(`färgen ${val.Färg.toLowerCase()}`);
-  if (val.Storlek) delar.push(`storleken ${val.Storlek}`);
+  // Storleksvalet heter "Storlek" eller "Mått" (docs/claude/49-valtaket.md); meningen är densamma.
+  const storlek = val.Storlek ?? val["Mått"];
+  if (storlek) delar.push(`storleken ${storlek}`);
   const bas = delar.length ? `${namn} i ${delar.join(" och ")}` : namn;
   return n === 1 ? bas : `${bas}, bild ${n}`;
 }

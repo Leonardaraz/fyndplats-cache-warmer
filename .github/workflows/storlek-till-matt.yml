@@ -1,0 +1,101 @@
+name: Vallistan Storlek — flytta sidors rena mått till listan Mått
+
+# Leonard 2026-12-28: "Ja gör allt noggrant". Wix delar en vallista per namn över
+# hela butiken, och en lista rymmer 1 000 val. "Storlek" stod på 950. Sidor där
+# varje storlek är ett mått med flera led ("120 × 60 cm") hör hemma i "Mått", som
+# importen redan använder. Bakgrunden står i docs/claude/49-valtaket.md, och hela
+# förloppet i lib/wix/storlek-till-matt-kor.ts.
+#
+# ☠️ TORRKÖRNING ÄR DEFAULT (läget `plan`). Läs planen innan du kör `skriv`.
+# ☠️ Bara valets namn ändras. Efter varje skrivning läses produkten och lagret om
+#    och jämförs med läget före: id, SKU, pris, kostnad, bilder, synlighet och
+#    lager ska stå still. Minsta avvikelse stoppar körningen, och resten listas
+#    som ej nådda.
+# ☠️ Aldrig i ett synkfönster: Aosoms :12–:29 var tredje timme och VEVOR-synkens
+#    minut 45–57 vägras.
+# ☠️ Bara Aosom- och VEVOR-sidor. AliExpress-sidor vägras.
+# ☠️ Föll en körning halvvägs: kör samma id igen, den gör bara det som återstår.
+#    `tillbaka` flyttar sidorna från Mått till Storlek igen.
+# ☠️ Svaret bär aldrig SKU, kostnad eller artikelnummer — loggen är PUBLIK.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "plan = torrkörning (skriver inget) · skriv = flytta · tillbaka = flytta tillbaka till Storlek"
+        required: true
+        default: "plan"
+        type: choice
+        options:
+          - plan
+          - skriv
+          - tillbaka
+      ids:
+        description: "Wix-produkt-id, kommaseparerade (högst 25)"
+        required: true
+        type: string
+
+jobs:
+  storlek-till-matt:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Kör
+        env:
+          BASE: ${{ secrets.POLL_TRACKING_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          MODE: ${{ inputs.mode }}
+          IDS: ${{ inputs.ids }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "${BASE:-}" ] || [ -z "${CRON_SECRET:-}" ]; then
+            # ☠️ TILL STDERR — en ::error::-rad på stdout slukas av en
+            # kommandosubstitution.
+            echo "::error::POLL_TRACKING_URL eller CRON_SECRET saknas" >&2
+            exit 1
+          fi
+
+          url="${BASE%/api/cron/poll-tracking}/api/admin/storlek-till-matt"
+          apply=false
+          tillbaka=false
+          [ "${MODE}" != "plan" ] && apply=true
+          [ "${MODE}" = "tillbaka" ] && tillbaka=true
+          kropp=$(jq -nc --arg ids "${IDS}" --argjson apply "${apply}" --argjson tillbaka "${tillbaka}" \
+            '{ids: $ids, apply: $apply, tillbaka: $tillbaka}')
+
+          echo "Läge: ${MODE} (apply=${apply}, tillbaka=${tillbaka})"
+          svar=$(curl -sS --max-time 320 -X POST \
+            -H "Authorization: Bearer ${CRON_SECRET}" \
+            -H "Content-Type: application/json" \
+            -d "${kropp}" \
+            "${url}")
+
+          # ☠️ HELA jq-PROGRAMMET INDENTERAT — en rad med mindre indrag än
+          # blocket avslutar YAML:ens `run: |`.
+          echo "$svar" | jq -r '
+            .utfall[]? |
+            "\(.productId[0:8])  \(.status)  \(if .synlig == true then "publicerad" elif .synlig == false then "utkast" else "–" end)  \(.namn)",
+            "    \(.fran) → \(.till): \(.val | join(" · "))\(if (.andraAxlar | length) > 0 then "  (även \(.andraAxlar | join(", ")))" else "" end)\(if (.bildrader // 0) > 0 then "  bildrader: \(.bildrader)" else "" end)",
+            (.hinder[]? | "    [hinder] \(.)"),
+            (.avvikelser[]? | "    [AVVIKELSE] \(.)"),
+            (if .fel then "    [fel] \(.fel)" else empty end)
+          ' || true
+          echo "$svar" | jq -r '
+            "",
+            "Flyttade: \([.utfall[]? | select(.status == "flyttad")] | length)",
+            "Skulle flyttas: \([.utfall[]? | select(.status == "skulle_flyttas")] | length)",
+            "Halvgjorda: \([.utfall[]? | select(.status == "halvgjord")] | length)",
+            "Redan flyttade: \([.utfall[]? | select(.status == "redan_flyttad")] | length)",
+            "Inget att flytta: \([.utfall[]? | select(.status == "inget_att_flytta")] | length)",
+            "Hinder: \([.utfall[]? | select(.status == "hinder")] | length)"
+          ' || true
+
+          if [ "$(echo "$svar" | jq -r '.ok')" != "true" ]; then
+            echo "::error::$(echo "$svar" | jq -r '.stoppad // .error // "körningen stannade"')" >&2
+            echo "$svar" | jq -r '.ejNadda[]? | "    [ej nådd] \(.)"' >&2 || true
+            exit 1
+          fi
+          if [ "${MODE}" = "plan" ]; then
+            echo "TORRKÖRNING: ingenting skrevs. Kör om med läge 'skriv' när planen ser rimlig ut." || true
+          fi
+          exit 0
