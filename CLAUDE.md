@@ -238,6 +238,7 @@ underrubrik.
 - `18-google-shopping.md`: Google Shopping: huvudfeed i butiksrepot, TILLÄGGSFEED här (2026-09-15)
   - Fyra egenskaper som inte ska tas bort
 - `19-prisjakt.md`: Prisjakt: artikelnummer och märke till butikens hemliga flöde (2026-10-28)
+  - Felaktiga matchningar: så hittas och rättas de (2026-12-28)
 - `20-aosom-recensioner.md`: Aosom-recensioner: hämtas i webbläsaren, läses in via rutt (2026-09-16)
 - `21-recensioner-fore-2021.md`: Recensioner daterade före 2021 visas inte (2026-09-23)
 - `22-aliexpress-kon-toms.md`: AliExpress-kön töms: väntande AliExpress-recensioner döljs (2026-10-06)
