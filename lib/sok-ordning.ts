@@ -20,7 +20,8 @@
 //
 // Nu gäller en regel på alla tre ställena (sökrutan, servern, den kalla vägen):
 //
-//   • varorna rankas i katalogens ordning, nyast först (`katalogensSokordning`
+//   • varorna rankas i katalogens ordning, populärast först och sedan nyast
+//     (sedan 2026-12-27, se popularastForst; före det nyast först, `katalogensSokordning`
 //     här, och `kandidater` i lib/sok-kall.ts som följer sökindexets ordning),
 //   • det köpbara först bland alla träffar (`kopbaraForst`), sedan klipps listan.
 //
@@ -86,15 +87,40 @@ export function nyastForst<T extends MedAlder>(varor: readonly T[]): T[] {
   return [...varor].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0) || String(a.id ?? "").localeCompare(String(b.id ?? "")));
 }
 
+/**
+ * Populärast först (egen försäljning och omdömen, `popularScore` i
+ * lib/sort-products.ts, samma poäng som sorteringen "Populärast"), sedan nyast.
+ *
+ * ☠️ NYAST FÖRST VISADE DET SENAST IMPORTERADE (2026-12-27). På två månader gick
+ * butiken från 7 900 till 15 400 varor, och en bred sökning visade importens
+ * senaste: "skåp" började med tre skåp för brandfarliga vätskor, "stol" med
+ * fällstolar i sexpack. Lika bra träffar står nu i den ordning kunderna själva
+ * har visat vad de vill ha. En vara utan försäljning och omdömen står efter dem,
+ * nyast först, och hittas som förut av den som skriver vad den heter.
+ */
+export function popularastForst<T extends MedAlder>(varor: readonly T[], poang: (p: T) => number): T[] {
+  const p = new Map(varor.map((v) => [v, poang(v)]));
+  return nyastForst(varor).sort((a, b) => p.get(b)! - p.get(a)!);
+}
+
 // Katalogen är en array som lever tills den förnyas (lib/products.ts), så
 // ordningen räknas en gång per katalog och inte en gång per sökning.
 const ordnad = new WeakMap<object, unknown[]>();
 
-/** Katalogen i den ordning sökningen rankar den, för sökindexet och söksidan. */
-export function katalogensSokordning<T extends MedAlder>(katalog: readonly T[]): T[] {
-  let ut = ordnad.get(katalog) as T[] | undefined;
+/** Katalogen i sökningens ordning när den redan är räknad, annars undefined. */
+export function ordnadKatalog<T extends MedAlder>(katalog: readonly T[]): T[] | undefined {
+  return ordnad.get(katalog) as T[] | undefined;
+}
+
+/**
+ * Katalogen i den ordning sökningen rankar den. Sökindexet och söksidan går
+ * genom `sokkatalog` (lib/sok-katalog.ts), som läser betygen. Utan poäng gäller
+ * nyast först.
+ */
+export function katalogensSokordning<T extends MedAlder>(katalog: readonly T[], poang?: (p: T) => number): T[] {
+  let ut = ordnadKatalog(katalog);
   if (!ut) {
-    ut = nyastForst(katalog);
+    ut = poang ? popularastForst(katalog, poang) : nyastForst(katalog);
     ordnad.set(katalog, ut);
   }
   return ut;

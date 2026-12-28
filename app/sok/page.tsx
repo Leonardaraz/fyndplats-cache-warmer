@@ -9,14 +9,15 @@ import { populartNu } from "../../lib/sok-tom";
 import { sidhuvudsdata } from "../../lib/sidhuvud-data";
 import { populara } from "../../lib/sidhuvud-val";
 import { attachRatings } from "../../lib/review-aggregates";
-import { kortOrd, markesnamn, matchaKategorier, normalize, rankaMedForslag, varanHeterSa, type Kategoridata } from "../../lib/search";
+import { baraFrageord, kapadFraga, kortOrd, markesnamn, matchaKategorier, normalize, rankaMedForslag, varanHeterSa, type Kategoridata } from "../../lib/search";
 import { NAMNNYCKLAR } from "../../lib/namnnycklar-data";
 import { BARA_I_UNDERKATEGORIN } from "../../lib/bara-i-underkategorin";
 import { sokKategorier, varansKategorier, type Sokkategorier } from "../../lib/sok-begrepp";
 import { plattaKategorier, type SokKategori } from "../../lib/sok-kategorier";
 import { harPris, lagstaPris, sidaForPristak, tolkaPris, villHaBilligast } from "../../lib/sok-pris";
 import { sidaForSokning } from "../../lib/sok-sidor";
-import { billigastForst, katalogensSokordning, kopbaraForst, namnForst } from "../../lib/sok-ordning";
+import { sokkatalog } from "../../lib/sok-katalog";
+import { billigastForst, kopbaraForst, namnForst } from "../../lib/sok-ordning";
 
 export const metadata: Metadata = {
   title: "Sök",
@@ -50,8 +51,10 @@ async function kategoridata(): Promise<Kategoridata<Product> | undefined> {
   return { kat: tabell.kat, av: (p) => varansKategorier(p, tabell, BARA_I_UNDERKATEGORIN), nycklar: (p) => NAMNNYCKLAR[p.slug] };
 }
 
-export default async function Sok({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
-  const { q = "" } = await searchParams;
+export default async function Sok({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
+  // Står q två gånger i adressen gäller den första, och en orimligt lång sökning kapas.
+  const { q: iAdressen = "" } = await searchParams;
+  const q = kapadFraga(Array.isArray(iAdressen) ? (iAdressen[0] ?? "") : iAdressen);
   const term = q.trim();
   // ETT ENSAMT PRISTAK ("under 500", "under 300 kr") är ingen sökning på ord:
   // förut söktes talet, och svaret var 26 varor med "500" i namnet. Gränserna
@@ -99,9 +102,9 @@ export default async function Sok({ searchParams }: { searchParams: Promise<{ q?
     return <SokKall kategorier={kategorier} popularaKategorier={popularaKategorier} q={q} />;
   }
 
-  // Katalogen i sökningens ordning, nyast först: lika bra träffar står då i
+  // Katalogen i sökningens ordning, populärast först: lika bra träffar står då i
   // samma ordning här som i sökrutan och på den kalla vägen (lib/sok-ordning.ts).
-  const all = term ? katalogensSokordning(await getProducts()) : [];
+  const all = term ? await sokkatalog(await getProducts()) : [];
   // Tokeniserad, stam-medveten matchning (lib/search) — samma som autocomplete:
   // NAMN-träffar först, rankade på relevans-score ("knivset" → knivhållare,
   // "halsband" → kedjehalsband). Beskrivning/specs-matchning används BARA som
@@ -156,7 +159,7 @@ export default async function Sok({ searchParams }: { searchParams: Promise<{ q?
       namn = ordnat.namn;
       if (utfall.marke) marke = markesnamn(utfall.marke);
       if (prisordna) prisordning = utfall.hemma ? "kategori" : "namn";
-    } else if (kategorier.length === 0 && !kortOrd(fraga)) {
+    } else if (kategorier.length === 0 && !kortOrd(fraga) && !baraFrageord(fraga)) {
       // ☠️ Aldrig för två bokstäver: de står i nästan varje beskrivning.
       // Reserven i beskrivningarna, bara när varken ett namn eller en kategori
       // matchar. "trädgårdsmöbler" gav förut en presenning, en högtryckstvätt

@@ -75,6 +75,11 @@ De två sista behöver ett bygge som svarar (`npx next build && npx next start
 979 ms blockerat och 58 ms som längsta väntan för en tangent (www samma kväll:
 8 217 ms och 513 ms).
 
+Mätt 2026-12-27 (15 382 varor), förut och efter ändringen samma dag: tio ord i webbläsaren 2 561
+och 1 364 ms blockerat, 251 och 112 ms som längsta väntan för en tangent, och öppningen 756 och
+549 ms. Sökrutan hämtar sedan dess `/api/sokfil`. Verktygen läser fortfarande
+`/api/search-index`, som har samma rader i samma ordning.
+
 ☠️ **Jämför aldrig ett lokalt bygge med www, och aldrig med en mätning från
 en annan dag** (2026-11-21). Ett lokalt bygge av dagens kod gav 86–99 ms som
 längsta väntan för en tangent och www 41–63 ms: det såg ut som en försämring.

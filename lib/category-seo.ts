@@ -86,9 +86,9 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
       "Kontorsstolar med nätrygg, nackstöd, fotstöd eller massage, stolar som bär upp till 220 kg, ritstolar med fotring och sadelpallar.",
   },
   fatoljer: {
-    title: "Fåtölj – reclinerfåtölj, gungstol & tv-fåtölj",
+    title: "Fåtölj – reclinerfåtölj, vilstol & tv-fåtölj",
     description:
-      "Reclinerfåtöljer och tv-fåtöljer med fotstöd, gungstolar på bokmedar, vilstolar i böjd björk, golvfåtöljer och fåtöljer med motor som hjälper dig upp.",
+      "Reclinerfåtöljer och tv-fåtöljer med fotstöd, vilstolar i böjd björk, golvfåtöljer, loungefåtöljer och fåtöljer med motor som hjälper dig upp.",
   },
   "soffor-baddsoffor": {
     title: "Soffa & bäddsoffa – hörnsoffa och modulsoffa",
@@ -106,9 +106,9 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
       "Elektriska höj- och sänkbara skrivbord med minnesfunktion, ståbord på hjul, fällbara skrivbord och väggskrivbord, gamingbord med LED och barnskrivbord.",
   },
   "soffbord-smabord": {
-    title: "Soffbord, satsbord, sängbord & konsolbord",
+    title: "Soffbord med förvaring, satsbord & sängbord",
     description:
-      "Lyftbara soffbord med dolda fack, soffbord med LED, satsbord i glas och marmorlook, bord i C-form på hjul, smala konsolbord och vägghängda sängbord.",
+      "Lyftbara soffbord med dolda fack, soffbord med LED, satsbord i glas och marmorlook, runda brickbord, bord i C-form på hjul och vägghängda sängbord.",
   },
   "sangar-sovrum": {
     title: "Sängram & sängbänk i furu, metall och tyg",
@@ -119,6 +119,11 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
     title: "Rumsavdelare – vikbar skärmvägg med 3–8 paneler",
     description:
       "Vikbara rumsavdelare med tre till åtta paneler i bambu, polypropenväv, pappersrep och tyg, 120 till 320 cm breda och 170 till 182 cm höga.",
+  },
+  "avlastningsbord-konsolbord": {
+    title: "Avlastningsbord & konsolbord – smalt hallbord",
+    description:
+      "Smala konsolbord och avlastningsbord till hallen, bakom soffan eller mot väggen: i glas, marmorlook, rotting, akryl och metall, med lådor, hyllplan eller eluttag.",
   },
   "baby-smabarn": {
     title: "Lekmatta, gåvagn & babygunga – för de minsta",
@@ -151,7 +156,7 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
       "Barbord med två eller fyra pallar, barbord med stolar, höj- och sänkbara barbord, ett vridbart barbord med glasskåp och en hopfällbar bardisk.",
   },
   barnmobler: {
-    title: "Barnfåtölj, barnsoffa, sminkbord & barngarderob",
+    title: "Barnfåtölj, barnsoffa, barnbord & barngarderob",
     description:
       "Barnmöbler till barnrummet: barnfåtöljer och barnsoffor, barnbord med stolar, barnskrivbord, sminkbord för barn, leksakshyllor och låga barngarderober.",
   },
@@ -180,6 +185,11 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
     description:
       "Fristående boxningssäckar med fyllbar fot eller förfyllda, boxsäcksställ, punchingbollar, boxställ med speedball och väggfästen, 125–231 cm höga.",
   },
+  "brevlador-paketlador": {
+    title: "Brevlåda & postlåda med lås – även paketlåda",
+    description:
+      "Brevlådor och postlådor med lås för vägg, genom väggen eller genom dörren, och paketlådor där leveransen ligger låst tills du kommer hem. I pulverlackat stål.",
+  },
   byraer: {
     title: "Byrå – smal eller bred, vit eller med tyglådor",
     description:
@@ -194,6 +204,11 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
     title: "Dieselvärmare till garage, husbil och båt",
     description:
       "Dieselvärmare för garage, husbil, husvagn och båt: portabla allt-i-ett med inbyggd tank, värmare med separat tank, app eller fjärrkontroll, och tillbehör.",
+  },
+  "diskhoar-diskbankar": {
+    title: "Rostfri diskbänk & diskho – svart, granit, stål",
+    description:
+      "Diskhoar i rostfritt stål, svart stål och granitkomposit för montering ovanpå eller under bänkskivan, och fristående rostfria diskbänkar med kran och hylla.",
   },
   "elbilar-for-barn": {
     title: "Elbil för barn – fyrhjuling, traktor & gokart",
@@ -215,6 +230,11 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
     description:
       "Elkaminer med LED-lågor och 1200–2000 W värme: väggkaminer för inbyggnad, fristående modeller och små elkaminer på ben. De flesta går utan värme.",
   },
+  fargsprutor: {
+    title: "Färgspruta & sprutpistol – airless och HVLP",
+    description:
+      "Airless färgsprutor för väggar, tak och fasad, sprutpistoler för tryckluft till möbler och lister, tryckbehållare för större jobb och slangar och munstycken.",
+  },
   "forvaring-organisering": {
     title: "Förvaring – förvaringsbänk, skåp & hurts på hjul",
     description:
@@ -226,9 +246,9 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
       "Fotbollsmål med nät till trädgården: popup-mål som viks ihop, hopfällbara minimål, mål i stål, metall och plast, och mål med barriärnät som stoppar bollen.",
   },
   "friluftsliv-resa": {
-    title: "Campingutrustning – tält, sovsäckar, resväskor",
+    title: "Campingutrustning – sovsäckar, stolar, resväskor",
     description:
-      "Tält för en till åtta personer, sovsäckar och liggunderlag, campingstolar och bord, kylboxar, vandringsryggsäckar, resväskor och tillbehör till husvagnen.",
+      "Sovsäckar och liggunderlag, campingstolar och bord, kylboxar, vandringsryggsäckar, strandvagnar, metalldetektorer, resväskor och tillbehör till husvagnen.",
   },
   garagetalt: {
     title: "Garagetält för motorcykel, cyklar och redskap",
@@ -255,15 +275,35 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
     description:
       "Gunghästar och gungdjur för barn – klassiska i trä och mjuka i plysch med ljud, bälte och ryggstöd. Kontrollera ålder och maxvikt innan du väljer modell.",
   },
+  gungstallningar: {
+    title: "Gungställning & kompisgunga till trädgården",
+    description:
+      "Gungställning i stål med gungor, kompisgunga eller glidgunga, fågelbogunga att hänga i ett träd och beslag för dig som bygger en egen gungställning i trä.",
+  },
+  gungstolar: {
+    title: "Gungstol & gungfåtölj – vardagsrum och altan",
+    description:
+      "Gungstolar och gungfåtöljer i teddy, bouclé, linnelook och manchester, med fotpall eller fotstöd, och gungstolar i trä, metall och konstrotting för uteplatsen.",
+  },
   halloweendekoration: {
     title: "Halloweendekoration utomhus – spöken och skelett",
     description:
       "Halloweendekoration för trädgård och entré: uppblåsbara spöken, pumpor och liemän upp till 3,7 m, och animerade häxor och zombier med ljus och ljud.",
   },
+  hammockar: {
+    title: "Hammock med tak – tvåsits, tresits & gungsoffa",
+    description:
+      "Hammock för två eller tre med justerbart soltak och dynor, hammock som blir bädd, gungbänk och verandagunga i trä. Även överdrag som skyddar under vintern.",
+  },
   "hamsterburar-gnagarburar": {
     title: "Hamsterbur & gnagarbur – stora, i flera plan",
     description:
       "Hamsterburar i trä, akryl och glas, dvärghamsterbur, burar med rörsystem och gnagarburar för råtta, degu och chinchilla. Flera med djup bädd.",
+  },
+  "hangmattor-hangstolar": {
+    title: "Hängmatta med stativ & hängstol – ute och inne",
+    description:
+      "Hängmattor med spridarbom, hängmattestativ i svart stål, hängstol med stativ för en eller två personer, äggstol i konstrotting och lösa ställ till hängstolen.",
   },
   "hantlar-hantelset": {
     title: "Hantlar & hantelset – justerbara och hexhantlar",
@@ -305,6 +345,11 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
     description:
       "Hundkojor i gran och plast för hundar upp till 30 kg – upphöjda, med veranda, asfalttak eller tak som fälls upp – och en inomhuskoja i MDF.",
   },
+  "hundtrappor-hundramper": {
+    title: "Hundtrappa & hundramp – till bil, säng och soffa",
+    description:
+      "Hundtrappor och hundramper som skonar hundens leder: hopfällbara ramper och trappor till bilen, och trappor i trä, skum och plysch till sängen och soffan.",
+  },
   hundvagnar: {
     title: "Hundvagn & cykelvagn för hund – upp till 40 kg",
     description:
@@ -314,6 +359,16 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
     title: "Klädångare, ångstation & ultraljudstvätt",
     description:
       "Små torktumlare för väggen eller bänken, uppvärmt torkställ, klädångare och ångstation, ultraljudstvättar, fönsterputsrobot och sladdlös handdammsugare.",
+  },
+  insynsskydd: {
+    title: "Insynsskydd till balkong, altan och staket",
+    description:
+      "Insynsskydd till balkong, altan och trädgård: konstgjord häck och murgröna på rulle, skärmar i stål och trä, sidomarkiser och remsor som vävs in i staketet.",
+  },
+  ismaskiner: {
+    title: "Ismaskin – isbitar till hem, bar och restaurang",
+    description:
+      "Ismaskiner för köksbänken som gör isbitar på några minuter, större ismaskiner med isbehållare till bar och restaurang, iskross och maskiner för snöflingeis.",
   },
   juldekoration: {
     title: "Juldekoration utomhus – uppblåsbar tomte och ren",
@@ -326,9 +381,9 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
       "Konstgjorda julgranar från 47 till 225 cm: smala pelargranar, täta granar med över 2 000 grenspetsar, snötäckta modeller och granar med LED-belysning.",
   },
   "kalas-fest": {
-    title: "Partytält, sockervaddsmaskin & festdukning",
+    title: "Festdekoration, bordsdukar & sockervaddsmaskin",
     description:
-      "Partytält och pop-up-tält från 3 × 3 till 6 × 3 m, kylvagn på hjul, sockervaddsmaskin, runda bordsdukar, stolsöverdrag och stolband för fest och bröllop.",
+      "Festdekoration till bröllop, dop och kalas: bakgrundsstativ och bågar, vaser och blomsterställ i guld, bordsdukar, stolsöverdrag, discokulor och sockervadd.",
   },
   "kaninburar-marsvinsburar": {
     title: "Kaninbur, kaninhus & marsvinsbur – inne och ute",
@@ -346,9 +401,14 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
       "Kattlådor med lock, tak och toppingång, rostfria kattlådor upp till 130 liter och kattlådsskåp som döljer lådan i en möbel – flera med kolfilter mot lukt.",
   },
   "kladhangare-hallmobler": {
-    title: "Klädhängare, klädställning, hallmöbel & hallbänk",
+    title: "Klädhängare, hallmöbel & hallbänk med förvaring",
     description:
-      "Klädhängare och klädställningar på hjul, med skohylla eller paraplyställ, hallmöbler med krokar och bänk samt hallbänkar och sittbänkar med förvaring.",
+      "Klädhängare med krokar, skohylla eller paraplyställ, hallmöbler som har krokar, bänk och skoförvaring i ett, och hallbänkar och sittbänkar med förvaring.",
+  },
+  kladstallningar: {
+    title: "Klädställning på hjul, klädställ & klädstång",
+    description:
+      "Klädställningar på hjul eller fasta fötter i metall och bambu, med en eller flera klädstänger, hyllor och plats för skor. Till sovrum, hall, tvättstuga och butik.",
   },
   klaffbord: {
     title: "Klaffbord & slagbord – hopfällbara matbord",
@@ -391,9 +451,9 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
       "Hopfällbara rollatorer som bär 136 kg, duschpallar och en duschstol som bär upp till 158 kg, toalettförhöjning, ljusterapilampa på 10 000 lux och sittdyna.",
   },
   "lek-tillbehor-for-husdjur": {
-    title: "Hundtrappa, hundramp, agility & kattbädd",
+    title: "Agility för hund, hundlucka, kattkoja & katthjul",
     description:
-      "Hundtrappor och hundramper till soffa, säng och bil, agilityset och agilityhinder i trä, kattkojor, kattrappor, katthjul och en automatisk kattleksak.",
+      "Agilityset och agilityhinder, hundluckor för dörr och vägg, kattkojor, katthjul, kattunnlar, fågelburar och hundtoaletter. Hundtrappor har en egen sida.",
   },
   "leksaker-spel": {
     title: "Gåbil, balanscykel & klätterställning för barn",
@@ -404,6 +464,11 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
     title: "Leksakskök & barnkök i trä, MDF och plast",
     description:
       "Leksakskök och barnkök för barn från 3 år – i trä, MDF och plast, med ugn, diskho och ljud, flera med rinnande vatten och upp till 92 delar.",
+  },
+  markiser: {
+    title: "Markis till altan & balkong – även sidomarkis",
+    description:
+      "Markiser med vev till altan och balkong, fristående markis som sätts upp utan att borra, sidomarkis mot insyn och vind och markiser till husbil och bil.",
   },
   "massage-aterhamtning": {
     title: "Massage för hemmet – benmassage och fotmassage",
@@ -465,6 +530,26 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
     description:
       "Stegpallar, pianopallar på 45–58 cm, rullpallar och sadelpallar på hjul, salongspallar, barpallar, verkstadspallar och stapelbara sittpallar i fyrpack.",
   },
+  parasoller: {
+    title: "Parasoll & parasollfot – lutbara, stora, med vev",
+    description:
+      "Parasoll till uteplats, balkong och strand: lutbara med vev, dubbelparasoll, rektangulära och tikiparasoll med halmtak. Parasollfötter och vikter finns också.",
+  },
+  partytalt: {
+    title: "Partytält & pop up-tält – 3x3 och 3x6 meter",
+    description:
+      "Partytält och pop up-tält med väggar och fönster till trädgårdsfesten, studenten och marknaden. Även uppblåsbara festtält med fläkt och lösa sidoväggar.",
+  },
+  paviljonger: {
+    title: "Paviljong 3x3 & 3x4 m – även paviljongtak",
+    description:
+      "Paviljong med dubbeltak, gardiner och myggnät, pop up-paviljong som fälls upp på några minuter, grillpaviljong och nytt tak eller nya väggar till din paviljong.",
+  },
+  pergolor: {
+    title: "Pergola med tak – pergolatak, fästen & beslag",
+    description:
+      "Pergola i stål med skjutbart tak till uteplatsen, nya takdukar till din pergola och pergolafästen, beslag och stolpbaser för dig som bygger själv i trä.",
+  },
   projektordukar: {
     title: "Projektorduk – motoriserad, manuell & på stativ",
     description:
@@ -501,9 +586,9 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
       "Sideboards, skänkar och höga köksskåp i vitt, högglans, metall och rotting, med lådor och skåp, och vitrinskåp med glas- eller akryldörrar för vägg och golv.",
   },
   sidobord: {
-    title: "Sidobord & avlastningsbord – runda och C-formade",
+    title: "Sidobord – runda, C-formade och på hjul",
     description:
-      "Sidobord och avlastningsbord: runda bord i metall, rotting och stenlook, C-format bord som skjuts in under soffan och sidobord med eluttag och USB.",
+      "Sidobord till soffan och fåtöljen: runda bord i metall, rotting och stenlook, C-format bord som skjuts in under soffan och sidobord med eluttag och USB.",
   },
   "sittpuffar-fotpallar": {
     title: "Sittpuff, fotpall & puff med förvaring",
@@ -520,15 +605,25 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
     description:
       "Skoskåp för 8 till 30 par, smala från 15 cm djup, skoskåp med spegeldörrar och tippfack, skobänkar med sittdyna och skohyllor i bambu och metall.",
   },
+  sminkbord: {
+    title: "Sminkbord med spegel, lampor och lådor",
+    description:
+      "Sminkbord med spegel och lådor till sovrummet, med LED-lampor runt spegeln eller uppfällbar spegel i skivan. Sminkbord för barn, sminkpallar och sminkstolar.",
+  },
   snurrfatoljer: {
     title: "Snurrfåtölj – vrids 360°, på ben eller fast fot",
     description:
       "Snurrfåtöljer som vrids 360 grader: på ben eller på fot, med fotpall, med gaslyft eller med ryggstöd som fälls bakåt, och flera reclinerfåtöljer.",
   },
-  "solskydd-paviljonger": {
-    title: "Paviljong 3x3, paviljongtak & pop up-tält",
+  "solsangar-solstolar": {
+    title: "Solsäng & solstol – hopfällbar, med dyna",
     description:
-      "Paviljonger och pop up-tält från 3 × 3 till 6 × 3 m, paviljongtak i 3 × 3 och 3 × 4 m, partytält, parasoll med fot, markiser och skärmtak i polykarbonat.",
+      "Solsäng och solstol till altan, pool och strand: hopfällbara i stål och aluminium, solsängar i konstrotting, med dyna, nackkudde eller solskydd. Även strandstolar.",
+  },
+  "solskydd-paviljonger": {
+    title: "Strandtält, skärmtält & solskydd till uteplatsen",
+    description:
+      "Strandtält och strandtak med UPF 50, skärmtält med nät mot myggen, solskyddsduk och presenningar. Parasoller, markiser och paviljonger har egna sidor.",
   },
   soptunnor: {
     title: "Soptunna & sopsorteringskärl – sensor och pedal",
@@ -544,6 +639,21 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
     title: "Spegel – helkroppsspegel, väggspegel, golvspegel",
     description:
       "Speglar till hall, sovrum och badrum: helkroppsspeglar och golvspeglar, väggspeglar med olika ramar, fönsterspeglar med spröjs och LED-speglar.",
+  },
+  studsmattor: {
+    title: "Studsmatta för barn & träning – med skyddsnät",
+    description:
+      "Studsmatta för barn med skyddsnät eller handtag, hopfällbar studsmatta för träning hemma och delar till den stora studsmattan: kantskydd och hoppduk.",
+  },
+  taktalt: {
+    title: "Taktält till bilen – hårt skal eller tyg",
+    description:
+      "Taktält till bilen för två till tre personer: hårt skal i aluminium eller ABS, ofta med gasfjädrar, och hopfällbara taktält i tyg. Med madrass och stege.",
+  },
+  talt: {
+    title: "Tält för 2, 4 och 6 personer – även uppblåsbara",
+    description:
+      "Campingtält och familjetält med sovrum och vardagsdel, uppblåsbara tält med pump, lätta vandringstält, klocktält för glamping och tält som fästs på bilen.",
   },
   terrarier: {
     title: "Terrarium i glas – för ödla, orm och spindel",
@@ -596,14 +706,14 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
       "Uppresningsfåtöljer som lyfter och tippar sitsen framåt när du ska resa dig och fälls bakåt till liggläge, med eller utan massage och ländvärme.",
   },
   "utelek-spel": {
-    title: "Studsmatta för barn, gungställning & hoppborg",
+    title: "Hoppborg, klätterkupol & trampbil för barn",
     description:
-      "Studsmattor för barn med skyddsnät, basketkorgar för väggen, flyttbart basketställ, gungställning, fågelbogunga, hoppborg med pool och sandlådor.",
+      "Utelek för gräsmattan och gården: hoppborgar, klätterkupoler, basketkorgar, trampbilar, dragvagnar och plaskdammar. Studsmattor och gungor har egna sidor.",
   },
   utemobler: {
-    title: "Utemöbler – loungeset, trädgårdsbänk & hängstol",
+    title: "Utemöbler – loungeset, bistroset & trädgårdsbänk",
     description:
-      "Utemöbler för altan, balkong och trädgård: loungeset i konstrotting, trädgårdsbänkar och bord, matgrupper, hängstolar med stativ, solsängar och dynboxar.",
+      "Utemöbler för altan, balkong och trädgård: loungeset i konstrotting, matgrupper och bistroset, trädgårdsbänkar, trädgårdsbord, stolar, dynor och dynboxar.",
   },
   "valphagar-hundhagar": {
     title: "Valphage & hundhage – inomhus och utomhus",
@@ -755,9 +865,9 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
       "Båtstegar och bryggstegar, båtstolar, fendrar, ankare, båtstyrning och bränsletank till båten, och kajakvagnar, kajakställ, paddleboard och bogserringar.",
   },
   "beslag-jarnvaror": {
-    title: "Lådskenor, bordsben, stolpfästen & brevlådor",
+    title: "Lådskenor, bordsben, stolpfästen & möbelhjul",
     description:
-      "Lådskenor med lås eller mjukstängning, bordsben i svart stål, skåpgångjärn, svängbara hjul, hyllkonsoler, stolpfästen för trästolpar, brevlådor och paketlådor.",
+      "Lådskenor med lås eller mjukstängning, bordsben i svart stål, skåpgångjärn, svängbara hjul, hyllkonsoler och stolpfästen för trästolpar.",
   },
   bildelar: {
     title: "Bildelar, rökmaskin & induktionsvärmare",
@@ -790,9 +900,9 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
       "Väggpaneler i 3D och lamell, akustikpaneler, takplattor i PVC, isolering med aluminiumfolie, lövskydd för hängrännan, och verktyg för gips och betong.",
   },
   "camping-kylboxar": {
-    title: "Kylbox till bilen, taktält & campingkök",
+    title: "Kylbox till bilen, campingkök & campingbord",
     description:
-      "Kylbox med kompressor och bilkylskåp för 12 och 24 V, hårda kylboxar, taktält och uppblåsbara tält, campingkök, campingbord, tältkamin och campingtoalett.",
+      "Kylbox med kompressor och bilkylskåp för 12 och 24 V, hårda kylboxar för is, campingkök, campingbord, duschtält, tältkaminer och campingtoaletter.",
   },
   "domkrafter-billyftar": {
     title: "Domkraft, garagedomkraft, mc-lyft & pallbockar",
@@ -815,9 +925,9 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
       "Bandsågar, bordssågar och kapsågar, kärnborrmaskiner, rivningshammare, gipsslip, betongslip, träfräsar, inspektionskameror och batteridrivna verktyg för bygget.",
   },
   "farg-tapet": {
-    title: "Färgspruta, sprutpistol & tält för sprutmålning",
+    title: "Målartält, linjemålare, tapet & presenningar",
     description:
-      "Airless färgsprutor på stativ och vagn, sprutpistoler, tryckbehållare för färg, målartält för sprutlackering, linjemålare, presenningar och sandbläster.",
+      "Målartält för sprutmålning, linjemålare för sprayburk, självhäftande tapet, presenningar och sandbläster. Färgsprutor och sprutpistoler har en egen sida.",
   },
   "flakboxar-pickuptillbehor": {
     title: "Flaklåda, verktygslåda för flak & dieseltank",
@@ -835,9 +945,9 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
       "Arbetsbänkar och lagerhyllor, skåp och väggpaneler för verktyg, garagegolv i plattor eller på rulle, däckställ, redskapsställ och garageportsöppnare.",
   },
   "glass-is-dessertmaskiner": {
-    title: "Slushmaskin, mjukglassmaskin & ismaskin",
+    title: "Slushmaskin, mjukglassmaskin & glassmaskin",
     description:
-      "Slushmaskiner, mjukglassmaskiner och glassmaskiner med kompressor, maskiner för snöflingeis, sockervaddsmaskiner, chokladsmältare och ismaskiner för kafé och fest.",
+      "Slushmaskiner, mjukglassmaskiner och glassmaskiner med kompressor, maskiner för snöflingeis, sockervaddsmaskiner och chokladsmältare för kafé, kiosk och fest.",
   },
   "golv-golvverktyg": {
     title: "Vinylgolv, kakelskärare & golvunderlag",
@@ -925,9 +1035,9 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
       "Schampostol och schamposkålar, frisörstol och salongsstation, salongsmattor, handduksvärmare och sminkväska på hjul för frisörer, stylister och små salonger.",
   },
   "staket-grindar": {
-    title: "Staket, stängsel, hönsnät, grind & insynsskydd",
+    title: "Staket, stängsel, hönsnät & trädgårdsgrind",
     description:
-      "Stängselnät och hönsnät på rulle, staketstolpar, grindar, öppnare till skjutgrinden, insynsskydd i trä, stål och konstgjord murgröna, elstängsel och säkerhetsgrind.",
+      "Stängselnät och hönsnät på rulle, staketstolpar, trädgårdsgrindar, öppnare till skjutgrinden, elstängsel, säkerhetsgrindar och tillfälliga staket.",
   },
   "stegar-stallningar": {
     title: "Stege, teleskopstege, vindstrappa & trappstege",
@@ -935,7 +1045,7 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
       "Teleskopstegar och multistegar i aluminium, trappstegar och stegpallar, arbetsplattformar, vindstrappor, brandstegar, stegstöd och gipsstyltor för rätt arbetshöjd.",
   },
   "storkok-restaurang": {
-    title: "Storköksutrustning – rostfri diskbänk & fritös",
+    title: "Storköksutrustning – arbetsbord & fritös",
     description:
       "Rostfria arbetsbord och diskbänkar, fritös, stekbord och värmelådor, kylmontrar och slushmaskiner, grönsaksskärare, chafing dish och behållare till storköket.",
   },
@@ -995,9 +1105,9 @@ export const CATEGORY_SEO: Record<string, CategorySeo> = {
       "Elvinschar för 12 V till fyrhjuling, terrängbil och trailer, handvinschar med rem, vinschrep och vajer, kastblock, schacklar, bärgningsremmar och bärgningsbrädor.",
   },
   "vvs-vatten": {
-    title: "VVS – diskho, avloppsrensare & vattenutkastare",
+    title: "Avloppsrensare, rörverktyg & vattenutkastare",
     description:
-      "Diskhoar i rostfritt stål, avloppsrensare och maskiner mot stopp, avloppskameror, rörverktyg, frostsäkra vattenposter, dräneringsrännor och vattenfilter.",
+      "Avloppsrensare och maskiner mot stopp, avloppskameror, rörbockare och pressverktyg, frostsäkra vattenposter, dräneringsrännor och vattenfilter.",
   },
 };
 

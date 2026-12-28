@@ -4,8 +4,9 @@
 // alla EU-fraktkedjor — "Carrier cannot be detected" för t.ex. PostNord
 // parcel connect och de polska last-mile-bolagen — men AliExpress känner
 // alltid sin egen order. Cache-warmerns /api/tracking-events slår upp
-// spårningsnumret → AliExpress-ordern → deras egna händelser + beräknad
-// leverans. Svaren är rena transportdata (inga kund-/orderfält).
+// spårningsnumret → AliExpress-ordern → deras egna händelser. Svaren är rena
+// transportdata (inga kund-/orderfält). Deras beräknade leverans läses inte:
+// den ska aldrig visas (Leonard 2026-12-27, lib/sparning-lage).
 //
 // Bruten ur app/api/track/route.ts 2026-09-01 så att TVÅ konsumenter delar
 // den:
@@ -25,8 +26,8 @@ export const AE_EVENTS_URL =
   process.env.CACHE_WARMER_TRACKING_URL
   ?? "https://fyndplats-cache-warmer.vercel.app/api/tracking-events";
 
-/** 17TRACK ger ETA som datum-sträng ("2026-06-10"), AliExpress som epoch-ms.
- *  Formatera till svensk läsbar form ("10 juni 2026"). Returnerar null om
+/** 17TRACK ger ETA som datum-sträng ("2026-06-10"). Formatera till svensk
+ *  läsbar form ("10 juni 2026"). Returnerar null om
  *  saknas/ogiltigt → UI:n faller då tillbaka på "3–6 arbetsdagar". */
 export function fmtEtaSv(s: string | null | undefined): string | null {
   if (!s) return null;
@@ -39,7 +40,6 @@ export type AeTracking = {
   /** Maskerad/normaliserad transportör, eller "Transportör" för AE:s egna
    *  "Seller Shipping …"-namn. */
   carrier: string;
-  eta: string | null;
   /** Härledd ur AE:s RÅA texter — AliExpress har ingen status-enum. */
   status: AeStatus;
   /** Översatta, ursprungs-skrubbade händelser, nyast först. */
@@ -67,7 +67,6 @@ export async function fetchAliExpressEvents(
     if (!res.ok) return null;
     const body = (await res.json()) as {
       carrier?: string | null;
-      etaTimestamp?: number | null;
       events?: Array<{ time?: string; description?: string }>;
     };
     const rawEvents = body.events ?? [];
@@ -87,12 +86,11 @@ export async function fetchAliExpressEvents(
     // AliExpress "Seller Shipping …"-namn är inte kundvänliga → generisk etikett.
     const rawCarrier = body.carrier ?? "";
     const carrier = /seller shipping/i.test(rawCarrier) ? "Transportör" : maskCarrier(rawCarrier);
-    const eta = body.etaTimestamp ? fmtEtaSv(new Date(body.etaTimestamp).toISOString()) : null;
     // Status härleds ur RÅA texterna (före översättning) — levererade paket
     // ska visa "Levererad", inte fastna på "På väg" (AliExpress saknar enum).
     const texter = rawEvents.map((e) => e.description ?? "");
     const status = deriveAeStatus(texter);
-    return { carrier, eta, status, events, texter };
+    return { carrier, status, events, texter };
   } catch {
     return null;
   }

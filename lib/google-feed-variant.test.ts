@@ -12,7 +12,8 @@ const pdp = readFileSync("components/productview.tsx", "utf8");
 
 test("flödet tar bilden ur valens bilder före variantens media", () => {
   // v.media är produktens huvudbild på varje variant — får aldrig stå först.
-  assert.match(feed, /const image: string = bildForVariant\(v\?\.optionChoices, valbilder\) \|\| v\?\.media\?\.image\?\.url \|\| mainImg;/);
+  // Bara en vara vars huvudbild Google nekar går före (lib/feed/flodesbild.ts).
+  assert.match(feed, /const image: string = flodesbild\(slug, gallery\) \|\| bildForVariant\(v\?\.optionChoices, valbilder\) \|\| v\?\.media\?\.image\?\.url \|\| mainImg;/);
   assert.match(feed, /const valbilderPerProdukt = await fetchVariantImageMaps\(\);/);
   assert.match(feed, /valbilderPerProdukt\.get\(pid\)/);
 });

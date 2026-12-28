@@ -55,3 +55,22 @@ export const LAGE_TEXT: Record<"retur" | "pausad" | "misslyckad" | "avvikelse", 
   misslyckad: { fore: "Leveransen kunde inte genomföras. Se historiken nedan, och hör av dig till", efter: "om du undrar." },
   avvikelse: { fore: "Det har uppstått en avvikelse i leveransen. Vi följer paketet – hör av dig till", efter: "om du undrar." },
 };
+
+/**
+ * AliExpress eget fraktbolag (Cainiao) i 17TRACK. Datumet därifrån är samma
+ * beräkning som AliExpress gör själv.
+ */
+export function datumFranAliExpress(bud: string | null | undefined): boolean {
+  return /cainiao|aliexpress/i.test(bud ?? "");
+}
+
+/**
+ * Det som står efter "Beräknad leverans", eller null när raden inte ska visas.
+ *
+ * ☠️ Sidan visar aldrig ett datum som AliExpress har räknat ut (Leonard
+ * 2026-12-27), och inte vår vanliga leveranstid i stället: AliExpress-paketet
+ * får ingen rad alls. Svaret bär `utanDatum`, som inte säger varför.
+ */
+export function beraknadLeverans(d: { eta?: string | null; utanDatum?: boolean }, standard: string): string | null {
+  return d.utanDatum ? null : d.eta || standard;
+}

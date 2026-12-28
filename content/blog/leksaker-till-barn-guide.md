@@ -77,7 +77,7 @@ Nu vill de flesta tävla. Basketkorgen höjs i steg om 10 cm, från 210 till 260
 - **Ge leken en plats.** En leksak som står framme används. En som ligger i en garderob glöms bort.
 - **Låt barnet ha tråkigt en stund.** Det är ofta då den riktiga leken börjar. Vi har skrivit mer om det i [Mobilförbudet är den lätta delen](/blogg/mobilforbudet-ar-den-latta-delen).
 
-Allt för leken finns under [Leksaker och spel](/kategori/leksaker-spel). För gården finns [rutschkanor](/kategori/rutschkanor), gungor, sandlådor och mer under [Utelek](/kategori/utelek-spel).
+Allt för leken finns under [Leksaker och spel](/kategori/leksaker-spel). För gården finns [studsmattor](/kategori/studsmattor), [gungställningar](/kategori/gungstallningar), [rutschkanor](/kategori/rutschkanor), sandlådor och mer under [Utelek](/kategori/utelek-spel).
 
 ## Vanliga frågor
 

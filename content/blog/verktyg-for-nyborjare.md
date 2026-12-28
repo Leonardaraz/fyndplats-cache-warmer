@@ -11,6 +11,7 @@ secondary_keywords:
   - verktygslåda nybörjare
   - basverktyg hemmet
 category: Verktyg
+butikskategori: verktyg-hemmafix
 publish_date: 2026-05-30
 cover: https://static.wixstatic.com/media/b379ce_ec617ddd461f4ed2a39d03368f123fff~mv2.jpg/v1/crop/x_0,y_570,w_2000,h_1050/fill/w_1200,h_630,al_c,q_85/file.jpg
 alt: "Verktygslåda på hjul med gula detaljer på golvet i en verkstad"
@@ -139,6 +140,7 @@ Det är lätt att hamna i fällan att köpa varje cool gadget på köpfest:
 - En **stickåg** är fantastisk, men du behöver den inte före du klarat dig med fogsvansen i ett halvår.
 - En **rondellslip** är specialverktyg.
 - **Specialtänger** (avbitar-, kombi-, spetstänger): köp efter behov.
+- En **färgspruta** lönar sig först när du har en hel fasad eller ett långt staket att måla. Då finns de bland våra [färgsprutor](/kategori/fargsprutor).
 - En **laser-vattenpass** är fantastisk men en 200-kronors klassiker räcker för det mesta.
 
 Köp specialverktyg när du har en *specifik* uppgift – inte i förebyggande syfte.

@@ -50,6 +50,8 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 300;
 
 import { djupareKategori } from "../../../lib/feed/djupare-kategori";
+import { flodesbild } from "../../../lib/feed/flodesbild";
+import { filmrad, varorIFleraFarger } from "../../../lib/feed/google-film";
 import { KAMPANJ_2026_09 } from "../../../lib/kampanj-2026-09";
 import { varumarke } from "../../../lib/varumarke";
 import { arTomtFlode, flodessvar, flodessvarUrKopia, huvudsvar, lasare } from "../../../lib/feed/prisjakt-svar";
@@ -232,6 +234,30 @@ const GOOGLE_CATEGORY_BY_SLUG: Record<string, number> = {
   // Runda S18 (2026-12-22): samma nod som namnregeln i Växthus & Odling gav dem.
   vaxthus: 693,                     // Home & Garden > Lawn & Garden > Gardening > Greenhouses
   tunnelvaxthus: 693,               // Home & Garden > Lawn & Garden > Gardening > Greenhouses
+  // Runda S19 (2026-12-27), samma kontroll mot taxonomifilen. Reservdelar, dynor,
+  // överdrag och beslag får sin egen nod ur namnet (lib/feed/djupare-kategori.ts).
+  parasoller: 719,                  // Home & Garden > Lawn & Garden > Outdoor Living > Outdoor Umbrellas & Sunshades
+  pergolor: 703,                    // Home & Garden > Lawn & Garden > Outdoor Living > Outdoor Structures > Garden Arches, Trellises, Arbors & Pergolas
+  paviljonger: 716,                 // Home & Garden > Lawn & Garden > Outdoor Living > Outdoor Structures > Canopies & Gazebos
+  partytalt: 716,                   // Home & Garden > Lawn & Garden > Outdoor Living > Outdoor Structures > Canopies & Gazebos
+  markiser: 499907,                 // Home & Garden > Lawn & Garden > Outdoor Living > Awnings
+  insynsskydd: 502973,              // Hardware > Fencing & Barriers > Fence Panels
+  hammockar: 718,                   // Home & Garden > Lawn & Garden > Outdoor Living > Porch Swings
+  "hangmattor-hangstolar": 7197,    // Furniture > Chairs > Hanging Chairs
+  "solsangar-solstolar": 4105,      // Furniture > Outdoor Furniture > Outdoor Seating > Sunloungers
+  studsmattor: 1738,                // Toys & Games > Outdoor Play Equipment > Trampolines
+  gungstallningar: 6271,            // Toys & Games > Outdoor Play Equipment > Swing Sets & Playsets
+  talt: 1022,                       // Sporting Goods > Outdoor Recreation > Camping & Hiking > Tents
+  taktalt: 1022,                    // Sporting Goods > Outdoor Recreation > Camping & Hiking > Tents
+  sminkbord: 6360,                  // Furniture > Cabinets & Storage > Vanities > Bedroom Vanities
+  "avlastningsbord-konsolbord": 1602, // Furniture > Tables > Accent Tables > Sofa Tables
+  kladstallningar: 5714,            // Home & Garden > Household Supplies > Storage & Organization > Clothing & Closet Storage > Closet Organizers & Garment Racks
+  gungstolar: 2002,                 // Furniture > Chairs > Rocking Chairs
+  "brevlador-paketlador": 706,      // Home & Garden > Decor > Mailboxes
+  fargsprutor: 2465,                // Hardware > Tools > Paint Tools > Paint Sprayers
+  "diskhoar-diskbankar": 2757,      // Hardware > Plumbing > Plumbing Fixtures > Sinks > Kitchen & Utility Sinks
+  ismaskiner: 4161,                 // Home & Garden > Kitchen & Dining > Kitchen Appliances > Ice Makers
+  "hundtrappor-hundramper": 6973,   // Animals & Pet Supplies > Pet Supplies > Pet Steps & Ramps
   "skarmtak-entretak": 499907,      // … > Lawn & Garden > Outdoor Living > Awnings
   gnistskydd: 2365,                 // … > Fireplace & Wood Stove Accessories > Fireplace Screens
   elementskydd: 7110,               // … > Household Appliance Accessories > Heating Radiator Accessories
@@ -395,6 +421,12 @@ function prisband(pris: number): string {
 }
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
+/** Variantens färg, eller tom sträng. */
+function fargval(v: any): string {
+  const val = (v?.optionChoices || []).find((oc: any) => googleAttr(oc?.optionChoiceNames?.optionName || "") === "color");
+  return val?.optionChoiceNames?.choiceName || "";
+}
+
 function feedItem(
   v: any,
   product: Product | undefined,
@@ -402,6 +434,7 @@ function feedItem(
   taxonomy: { productType?: string; googleCategory?: number },
   valbilder: ReadonlyMap<string, ValBild> | undefined,
   flerVarianter: boolean,
+  fleraFarger: boolean,
   marke: string,
 ): string | null {
   const pd = v?.productData || {};
@@ -454,7 +487,8 @@ function feedItem(
   // samma bild för olika färger. Bilden tas nu ur valens länkade bilder med
   // samma källor och ordning som produktsidan (valbilder i
   // lib/variant-color-image.ts); saknas en sådan blir det huvudbilden, som förut.
-  const image: string = bildForVariant(v?.optionChoices, valbilder) || v?.media?.image?.url || mainImg;
+  // Nekar Google varans huvudbild går en annan av dess bilder ut (lib/feed/flodesbild.ts).
+  const image: string = flodesbild(slug, gallery) || bildForVariant(v?.optionChoices, valbilder) || v?.media?.image?.url || mainImg;
   if (!image) return null;
 
   // Extra bilder: galleriet exkl. huvudbilden OCH exkl. den valda item-bilden,
@@ -471,6 +505,9 @@ function feedItem(
     .slice(0, 10)
     .map((g) => `\n      <g:additional_image_link>${xmlEscape(g)}</g:additional_image_link>`)
     .join("");
+
+  // Varans film. Den visar bara en färg, så en vara i flera färger får ingen.
+  const film = fleraFarger ? "" : filmrad(product?.film);
 
   // RIKARE beskrivning (audit 2026-08-11): feeden skickade bara seoDescription —
   // metabeskrivningen på ~150 tecken — vilket gav Google nästan inget att matcha
@@ -534,7 +571,7 @@ function feedItem(
       <g:title>${xmlEscape(title)}</g:title>
       <g:description>${xmlEscape(description)}</g:description>
       <g:link>${xmlEscape(link)}</g:link>
-      <g:image_link>${xmlEscape(image)}</g:image_link>${additional}
+      <g:image_link>${xmlEscape(image)}</g:image_link>${additional}${film}
       <g:availability>${inStock ? "in_stock" : "out_of_stock"}</g:availability>
       <g:price>${regular.toFixed(2)} SEK</g:price>${onSale ? `\n      <g:sale_price>${amount.toFixed(2)} SEK</g:sale_price>` : ""}
       <g:brand>${xmlEscape(marke)}</g:brand>
@@ -591,6 +628,7 @@ export async function GET(request?: Request) {
     const pid = v?.productData?.productId || "";
     antalVarianter.set(pid, (antalVarianter.get(pid) ?? 0) + 1);
   }
+  const iFleraFarger = varorIFleraFarger(variants.map((v) => ({ produkt: v?.productData?.productId || "", farg: fargval(v) })));
 
   const items: string[] = [];
   const taxonomyCache = new Map<string, { productType?: string; googleCategory?: number }>();
@@ -606,7 +644,7 @@ export async function GET(request?: Request) {
     // 2 836 av 3 393 produkter NOLL extrabilder (2026-09-24): svepet läser bara
     // de 1 200 nyaste produkterna, och drygt hälften av dem är dolda utkast.
     const gallery = galleries.get(pid) || byId.get(pid)?.gallery || [];
-    const line = feedItem(v, byId.get(pid), gallery, taxonomy, valbilderPerProdukt.get(pid), (antalVarianter.get(pid) ?? 0) > 1, varumarke(marken.get(pid)));
+    const line = feedItem(v, byId.get(pid), gallery, taxonomy, valbilderPerProdukt.get(pid), (antalVarianter.get(pid) ?? 0) > 1, iFleraFarger.has(pid), varumarke(marken.get(pid)));
     if (line) items.push(line);
   }
 

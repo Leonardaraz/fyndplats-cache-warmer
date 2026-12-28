@@ -4,7 +4,7 @@ import { orderEventsNewestFirst } from "@/lib/track-i18n";
 import { DELIVERY_TIME } from "@/lib/shipping";
 import { harKommitTillSverige, sistaLedRuta, type SistaLedInfo } from "@/lib/sista-led";
 import { transportorRad } from "@/lib/carrier-mask";
-import { LAGE_TEXT, lageMarke, sparningsLage } from "@/lib/sparning-lage";
+import { LAGE_TEXT, beraknadLeverans, lageMarke, sparningsLage } from "@/lib/sparning-lage";
 
 // Anropar /api/track i headless (Next.js API-route) som proxar till 17TRACK
 // API och bevarar anonymisering (CN/HK/TW/SG/MY-events strippade, kinesiska
@@ -65,6 +65,8 @@ type TrackResp = {
   statusCode?: number | string;
   delivered?: boolean;
   eta?: string | null;
+  /** Raden "Beräknad leverans" visas inte (lib/sparning-lage beraknadLeverans). */
+  utanDatum?: boolean;
   carrier?: string;
   /** Vem som delar ut i Sverige, när det inte är samma som `carrier`. */
   sistaLed?: string;
@@ -206,6 +208,7 @@ export function TrackingWidget() {
   // avvikelse (lib/sparning-lage). events[0] är den senaste händelsen.
   const lage = sparningsLage(status, delivered, events[0]);
   const marke = lageMarke(lage);
+  const beraknad = data ? beraknadLeverans(data, DELIVERY_TIME) : null;
   // Rutan om sista ledet: vem som delar ut i Sverige, deras nummer när det är
   // ett annat än vårt, och en knapp till deras spårning (ombudets adress och
   // öppettider, eller bokningen av leveransdagen).
@@ -291,15 +294,17 @@ export function TrackingWidget() {
             <span className={`track-badge ${marke.klass}`}>{marke.text}</span>
           </div>
 
-          <div className="track-eta">
-            {lage === "levererad" ? (
-              <>Ditt paket är <b>levererat</b>. Tack för att du handlar hos Fyndplats.</>
-            ) : lage === "pa-vag" ? (
-              <>Beräknad leverans: <b>{data.eta || DELIVERY_TIME}</b></>
-            ) : (
-              <>{LAGE_TEXT[lage].fore} <a href="mailto:info@fyndplats.com">info@fyndplats.com</a> {LAGE_TEXT[lage].efter}</>
-            )}
-          </div>
+          {(lage !== "pa-vag" || beraknad) && (
+            <div className="track-eta">
+              {lage === "levererad" ? (
+                <>Ditt paket är <b>levererat</b>. Tack för att du handlar hos Fyndplats.</>
+              ) : lage === "pa-vag" ? (
+                <>Beräknad leverans: <b>{beraknad}</b></>
+              ) : (
+                <>{LAGE_TEXT[lage].fore} <a href="mailto:info@fyndplats.com">info@fyndplats.com</a> {LAGE_TEXT[lage].efter}</>
+              )}
+            </div>
+          )}
 
           <Steg stage={finalStage} delivered={delivered} />
 

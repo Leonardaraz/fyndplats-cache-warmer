@@ -45,7 +45,9 @@ test("titlarna använder kundspråk, inte den interna hyllskylten", () => {
   assert.match(categorySeo("mat-vattenskalar")!.title, /skålar/i);
   assert.match(categorySeo("hundgrindar")!.title, /[Hh]undgrind/);
   assert.match(categorySeo("gamingstolar")!.title, /[Gg]amingstol/);
-  assert.match(categorySeo("lek-tillbehor-for-husdjur")!.title, /[Hh]undtrappa/);
+  // Runda S19: hundtrapporna fick en egen sida, och Lek & Tillbehör tog agility.
+  assert.match(categorySeo("lek-tillbehor-for-husdjur")!.title, /[Aa]gility/);
+  assert.match(categorySeo("hundtrappor-hundramper")!.title, /[Hh]undtrappa/);
   assert.match(categorySeo("klostrad")!.title, /[Kk]lösträd/);
   assert.match(categorySeo("elbilar-for-barn")!.title, /[Ee]lbil/);
   // Runda S9: hantlarna fick en egen sida, och Träning & Gym tog hemmagym i stället.
@@ -97,8 +99,16 @@ test("titlarna använder kundspråk, inte den interna hyllskylten", () => {
 // trädet, Bygg & Renovering och Företag & Proffs). Domkraften, takräcket och
 // handvinschen har egna sidor sedan dess, så Bil & släp släppte dem och tog
 // spännbanden, dragkrokslåsen och släpvagnstillbehören.
+// Runda S19 (2026-12-27): 22 nya sidor, och de breda sidor som hade orden släppte dem.
 test("ett huvudsökord finns i exakt en kategorititel", () => {
   const ord = [
+    /parasoll(?!fot)/i, /parasollfot/i, /pergola(?!tak)/i, /paviljong(?!tak)/i, /partytält/i, /pop up-tält/i,
+    /(?<![a-zåäö])markis/i, /sidomarkis/i, /hammock/i, /hängmatta/i, /hängstol/i, /solsäng/i,
+    /solstol/i, /gungställning/i, /kompisgunga/i, /(?<![a-zåäö-])tält/i, /strandtält/i, /skärmtält/i,
+    /konsolbord/i, /klädställ(?!ning)/i, /gungstol/i, /gungfåtölj/i, /postlåda/i, /paketlåda/i, /ismaskin/i,
+    /sprutpistol/i, /diskbänk/i, /hundtrappa/i, /hundramp/i, /agility/i, /hoppborg/i,
+    /målartält/i, /linjemålare/i, /sockervadd/i, /klätterkupol/i, /klätterställning/i,
+    // "Sminkbord med spegel" söks för sig och är ingen spegel: därav (?<!med ) nedan.
     /klösträd/i, /elbil(?!sladd)/i, /sparkcykel/i, /hundbädd/i, /hundbur/i, /kattlåd/i, /katthus/i,
     /hundkoj/i, /gunghäst/i, /leksakskök/i, /sandlåd/i, /garagetält/i, /redskapsbod/i,
     /halloween/i, /juldekoration/i, /eldkorg/i, /konstgjorda växter/i,
@@ -108,7 +118,7 @@ test("ett huvudsökord finns i exakt en kategorititel", () => {
     /massagestol/i, /tv-bänk/i, /skoskåp/i, /köksö/i, /boxningssäck/i,
     /kaninbur/i, /hamsterbur/i, /terrari/i, /hönshus/i, /hundvagn/i, /vedställ/i,
     /hantl/i, /träningsbänk/i, /motionscykel/i, /hemmagym/i,
-    /\bspegel\b/i, /badrumsspegel/i, /sidobord/i, /avlastningsbord/i, /nattduksbord/i,
+    /(?<!med )\bspegel\b/i, /badrumsspegel/i, /sidobord/i, /avlastningsbord/i, /nattduksbord/i,
     /byrå/i, /bokhyll/i, /tvättkorg/i, /vattenkokare/i, /brödrost/i,
     /\bpall\b/i, /stegpall/i, /duschpall/i, /pianopall/i, /rullpall/i, /sittpuff/i, /fotpall/i,
     /klädhängare/i, /klädställning/i, /hallmöbel/i, /hallbänk/i, /sideboard/i, /skänk/i,

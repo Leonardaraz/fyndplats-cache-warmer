@@ -7,7 +7,8 @@
 
 import test from "node:test";
 import assert from "node:assert/strict";
-import { LAGE_TEXT, lageMarke, sparningsLage } from "./sparning-lage.ts";
+import { readFileSync } from "node:fs";
+import { LAGE_TEXT, beraknadLeverans, datumFranAliExpress, lageMarke, sparningsLage } from "./sparning-lage.ts";
 
 test("levererat vinner över allt annat", () => {
   assert.equal(sparningsLage("Delivered", true), "levererad");
@@ -42,4 +43,35 @@ test("ett paket på väg är på väg, även utan händelser", () => {
   assert.equal(sparningsLage("", false), "pa-vag");
   assert.equal(sparningsLage("InfoReceived", false, undefined), "pa-vag");
   assert.deepEqual(lageMarke("pa-vag"), { text: "På väg till dig", klass: "transit" });
+});
+
+test("beräknad leverans: källans datum, annars vår leveranstid", () => {
+  assert.equal(beraknadLeverans({ eta: "30 december 2026" }, "3–6 arbetsdagar"), "30 december 2026");
+  assert.equal(beraknadLeverans({ eta: null }, "3–6 arbetsdagar"), "3–6 arbetsdagar");
+  assert.equal(beraknadLeverans({}, "3–6 arbetsdagar"), "3–6 arbetsdagar");
+});
+
+test("ett AliExpress-paket får ingen beräknad leverans (Leonard 2026-12-27)", () => {
+  assert.equal(beraknadLeverans({ eta: null, utanDatum: true }, "3–6 arbetsdagar"), null);
+  assert.equal(beraknadLeverans({ eta: "9 januari 2027", utanDatum: true }, "3–6 arbetsdagar"), null);
+});
+
+test("AliExpress eget fraktbolag i 17TRACK ger samma datum, de andra buden sina egna", () => {
+  for (const namn of ["Cainiao", "Cainiao Global", "AliExpress Selection Standard", "aliexpress"]) assert.equal(datumFranAliExpress(namn), true, namn);
+  for (const namn of ["PostNord Sweden", "DHL", "GLS", "PPL CZ", "Hellmann", "", null, undefined]) assert.equal(datumFranAliExpress(namn), false, String(namn));
+});
+
+test("AliExpress datum når aldrig sidan, och svaret säger inte varför", () => {
+  const las = (fil: string) => readFileSync(new URL(`../${fil}`, import.meta.url), "utf8");
+  const kalla = las("lib/ae-source.ts");
+  assert.doesNotMatch(kalla, /etaTimestamp|\beta:/);
+  const rutt = las("app/api/track/route.ts");
+  const ae = rutt.slice(rutt.indexOf("function buildAeBody"), rutt.indexOf("function buildGlsBody"));
+  assert.match(ae, /utanDatum: true/);
+  assert.doesNotMatch(ae, /\beta\b:/);
+  const sjutton = rutt.slice(rutt.indexOf("function buildResponse"), rutt.indexOf("export async function GET"));
+  assert.match(sjutton, /\.some\(\(p\) => datumFranAliExpress\(p\.provider\?\.name\)\) \? \{ utanDatum: true \} : \{ eta \}/);
+  const vy = las("components/tracking.tsx");
+  assert.match(vy, /beraknadLeverans\(data, DELIVERY_TIME\)/);
+  assert.doesNotMatch(vy, /data\.eta \|\| DELIVERY_TIME/);
 });

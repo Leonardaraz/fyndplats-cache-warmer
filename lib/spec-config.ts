@@ -108,6 +108,11 @@ const KATEGORIER: Record<string, Rad> = {
   "sideboards-vitrinskap": ["b", "h", "d", "ld", "eg:l", "m"],
   "kladhangare-hallmobler": ["b", "h", "d", "pl", "m"],
   "rumsavdelare": ["b", "h", "m"],
+  // Runda S19 2026-12-27.
+  "sminkbord": ["b", "h", "d", "ld", "eg:l", "m"],
+  "avlastningsbord-konsolbord": [...BORD, "ld"],
+  "kladstallningar": ["b", "h", "d", "ml", "eg:h", "m"],
+  "gungstolar": STOLAR,
 
   // ── Trädgård & Utemöbler ──
   "tradgard-utemobler": ["b", "d", "h", "eg:vus", "m"],
@@ -115,6 +120,16 @@ const KATEGORIER: Record<string, Rad> = {
   "tunnelvaxthus": TAKTALT,
   "vaxthus-odling": TAKTALT,
   "solskydd-paviljonger": TAKTALT,
+  // Runda S19 2026-12-27.
+  "pergolor": TAKTALT,
+  "paviljonger": TAKTALT,
+  "partytalt": TAKTALT,
+  "parasoller": [["b", "Bredd"], "h", "eg:us", "m"],
+  "markiser": ["b", ["d", "Utfall"], "eg:vu", "m"],
+  "insynsskydd": ["b", "h", "eg:u", "m"],
+  "hammockar": ["b", "sp", "ml", "eg:vu", "m"],
+  "hangmattor-hangstolar": ["b", "h", "ml", "m"],
+  "solsangar-solstolar": [["b", "Längd"], "ml", "eg:h", "m"],
   "redskapsbodar-forrad": TAKTALT,
   "garagetalt": TAKTALT,
   "skarmtak-entretak": ["b", "d", "m"],
@@ -127,6 +142,11 @@ const KATEGORIER: Record<string, Rad> = {
   "eldkorgar-eldstader": [["b", "Diameter"], "h", "fo", "m"],
   "terrassvarmare-infravarmare": ["w", "h", "br"],
   "utelek-spel": ["a", "b", "m"],
+
+  // ── Bygg & Renovering ── (avdelningen har ingen egen rad)
+  "brevlador-paketlador": ["b", "h", "d", "m"],
+  "fargsprutor": ["w", "l", "kg"],
+  "diskhoar-diskbankar": ["b", "d", "h", "m"],
 
   // ── Husdjur ──
   "husdjur": ["dj", ["b", "Längd"], ["d", "Bredd"], "h", "m"],
@@ -146,12 +166,15 @@ const KATEGORIER: Record<string, Rad> = {
   "mat-vattenskalar": ["dj", "l", "m"],
   "selar-koppel-transport": ["dj", "ml", "m"],
   "lek-tillbehor-for-husdjur": DJURTILLBEHOR,
+  "hundtrappor-hundramper": ["h", "ml", ["b", "Längd"], "m"],
 
   // ── Barn & Familj ──
   "barn-familj": ["a", "ml", "eg:bf", "m"],
   "leksaker-spel": ["a", "eg:bf", "m"],
   "baby-smabarn": ["a", "ml", "eg:b", "m"],
   "rutschkanor": ["a", "ml", "m"],
+  "studsmattor": ["a", "ml", ["b", "Diameter"], "m"],
+  "gungstallningar": ["a", "ml", "h", "m"],
   "elbilar-for-barn": BARNFORDON,
   "motorcyklar-for-barn": BARNFORDON,
   "sparkcyklar-for-barn": ["a", "ml", "m"],
@@ -168,12 +191,15 @@ const KATEGORIER: Record<string, Rad> = {
   "hantlar-hantelset": ["kg", "m"],
   "boxningssackar": ["kg", "h", "m"],
   "friluftsliv-resa": ["kg", "eg:vus", "m"],
+  "talt": [["b", "Längd"], ["d", "Bredd"], "h", "kg"],
+  "taktalt": [["b", "Längd"], ["d", "Bredd"], "h", "kg"],
   "bil-cykel": ["w", "ml", "kg", "eg:bl", "m"],
 
   // ── Kök & Husgeråd ──
   "kok-husgerad": ["w", "l", "b", "h", "eg:t", "m"],
   "koksmaskiner-apparater": APPARATER,
   "miniugnar-airfryers": APPARATER,
+  "ismaskiner": ["w", "b", "h", "l", "kg"],
   "vattenkokare-brodrostar": ["l", "w"],
   "soptunnor": ["l", "b", "h", "eg:h", "m"],
   "koksoar-koksvagnar": VAGNAR,

@@ -53,7 +53,8 @@ test("☠️ den byggda sökmotorn skapar inga funktioner i slingan över namnen
   // Minifieraren döper om variablerna, och "$" är ett av namnen den delar ut:
   // mönstret godtar det överallt där ett namn står (2026-11-21, då listan med
   // sökord råkade få just det namnet och provet inte hittade slingan).
-  const slinga = /for\(let ([\w$]+)=0;\1<[\w$]+\.length;\1\+\+\)\{if\(!([\w$]+)\([\w$]+\.nagon,[^)]*\)\)continue;let [\w$]+=([\w$]+)\(/.exec(kod);
+  // Ordfiltret står först i samma villkor sedan 2026-12-27: en uppslagning i en tabell.
+  const slinga = /for\(let ([\w$]+)=0;\1<[\w$]+\.length;\1\+\+\)\{if\([^{};]*?!([\w$]+)\([\w$]+\.nagon,[^)]*\)\)continue;let [\w$]+=([\w$]+)\(/.exec(kod);
   assert.ok(slinga, "hittar inte slingan över namnen i den minifierade koden");
   // Inget funktionsuttryck som anropas direkt efter förfiltrets villkor.
   assert.doesNotMatch(kod, /if\(!function\(/);
@@ -68,7 +69,7 @@ test("☠️ den byggda sökmotorn skapar inga funktioner i slingan över namnen
   assert.doesNotMatch(kod, /\?function\([\w$]+,[\w$]+,[\w$]+,[\w$]+\)\{let [\w$]+=function\(/);
   // Källan bär markeringarna (det är de som håller bygget ifrån inbakningen).
   const kalla = readFileSync(new URL("./search.ts", import.meta.url), "utf8");
-  for (const anrop of ["kanTraffa(pm.nagon", "matchPrepared(namn[i]", "tokenQuality(u, nameNorm", "felINamn(lista, ni", "felPerOrd(lista, s", "kantFor(nameNorm, u", "iBarare(text, s, i)", "katSlag(u, uVikt", "poangFor(", "kategoriformFor(k.name)", "synonymStar(nameNorm, f", "stamStar(nameNorm, s"]) {
+  for (const anrop of ["kanTraffa(pm.nagon", "matchPrepared(namn[i]", "tokenQuality(u, nameNorm", "felINamn(ld.lista, ni", "felPerOrd(lista, s", "kantFor(nameNorm, u", "iBarare(text, s, i)", "katSlag(u, uVikt", "poangFor(", "kategoriformFor(k.name)", "synonymStar(nameNorm, f", "stamStar(nameNorm, s"]) {
     assert.ok(kalla.includes(`/*#__NOINLINE__*/ ${anrop}`), `anropet ${anrop} saknar /*#__NOINLINE__*/`);
   }
   assert.doesNotMatch(kalla, /^function tokenQuality\([^)]*=[^)]*\)/m);

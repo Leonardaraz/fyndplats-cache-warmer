@@ -167,4 +167,4 @@ Det står på produktsidan. På de flesta bär den fasta delen 20–40 kg och de
 
 ### Kan jag ha spis eller diskho i köksön?
 
-Inte i de här. De är möbler utan el, vatten och avlopp. En köksö med spis eller diskho är en ombyggnad av köket, där en elektriker och en rörmokare behövs.
+Inte i de här. De är möbler utan el, vatten och avlopp. En köksö med spis eller diskho är en ombyggnad av köket, där en elektriker och en rörmokare behövs. Själva hon hittar du bland våra [diskhoar och diskbänkar](/kategori/diskhoar-diskbankar).

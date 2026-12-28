@@ -162,7 +162,8 @@ test("precision (rot): 'barn' matchar barnstol men INTE expanderbar", () => {
 // ── "Visa alla resultat" (2026-09-24) ───────────────────────────────────────
 test("fras bara i namnets tillägg → 90, i huvuddelen → 100", () => {
   assert.equal(nameScore("Lekmatta 160 × 100 cm med stadsmotiv", "matta"), 100);
-  assert.equal(nameScore("Klösträd 200 cm med sex nivåer – tre grottor och hängmatta", "matta"), 90);
+  assert.equal(nameScore("Lektält 120 cm med bollar – två fönster och lekmatta", "matta"), 90);
+  assert.equal(nameScore("Klösträd 200 cm med sex nivåer – tre grottor och hängmatta", "matta"), 0); // En hängmatta är ingen matta (2026-12-27).
   assert.equal(nameScore("Sidobord för soffan i svart stål", "soffa"), 90);
   assert.equal(nameScore("Bäddsoffa 2-sits i beige sammet – ryggstöd i tre lägen", "soffa"), 100);
 });
@@ -205,12 +206,12 @@ test("rankByName: delträffar bara när inget matchar alla sökord", () => {
 
 test("rankByName: sorterar på relevans", () => {
   const names = [
-    "Klösträd 200 cm med sex nivåer – tre grottor och hängmatta",
+    "Lektält 120 cm med bollar – två fönster och lekmatta",
     "Lekmatta 160 × 100 cm med stadsmotiv",
   ];
   assert.deepEqual(rankByName(names, (n) => n, "matta"), [
     "Lekmatta 160 × 100 cm med stadsmotiv",
-    "Klösträd 200 cm med sex nivåer – tre grottor och hängmatta",
+    "Lektält 120 cm med bollar – två fönster och lekmatta",
   ]);
 });
 
@@ -382,7 +383,14 @@ test("rankByName i tre varv ger samma lista som ett varv med reserverna pålagda
       // skrevs om utan besked (2026-11-20): med prickarna ("fatolj" →
       // "fåtölj") eller färdigskrivet ("uppresningsfåtö" → "uppresningsfåtölj").
       const utfall = rankaMedInfo(namn, (n) => n, p);
-      assert.deepEqual(utfall.traffar, ettVarv(namn, utfall.rattat ?? utfall.sokt ?? p), p);
+      // Samma varor och samma poäng på varje plats. Mellan lika poäng går varan
+      // före en vara som bara nämner den sedan 2026-12-27: prövat för sig i
+      // lib/sok-2026-12-27b.test.ts.
+      const sokt = utfall.rattat ?? utfall.sokt ?? p;
+      const ett = ettVarv(namn, sokt);
+      const poang = (n: string) => nameMatch(n, sokt, katalogFor(namn)).score;
+      assert.deepEqual([...utfall.traffar].sort(), [...ett].sort(), p);
+      assert.deepEqual(utfall.traffar.map(poang), ett.map(poang), p);
     }
   }
 });

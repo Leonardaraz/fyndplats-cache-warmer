@@ -130,6 +130,17 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
     R(/hopfällbar|fällbar/, 3358, "Furniture > Chairs > Folding Chairs & Stools"),
     R(null, 1463, "Furniture > Chairs > Table & Bar Stools"),
   ],
+  // Runda S19 (2026-12-27).
+  sminkbord: [
+    R(/leksakssminkbord/, 3229, "Toys & Games > Toys > Pretend Play"),
+    R(/^(\S+ )?(sminkpall|sminkstol)|^pall till sminkbord/, 4241, "Furniture > Benches > Vanity Benches"),
+  ],
+  "avlastningsbord-konsolbord": [
+    R(/sidobord|^avlastningsbord/, 1549, "Furniture > Tables > Accent Tables > End Tables"),
+  ],
+  gungstolar: [
+    R(/trädgård|uteplats|utomhus|rotting|akacia/, 6828, "Furniture > Outdoor Furniture > Outdoor Seating > Outdoor Chairs"),
+  ],
   rumsavdelare: [
     R(/skrivbordsavdelare/, 6909, "Furniture > Office Furniture Accessories > Workstation & Cubicle Accessories"),
     R(null, 4163, "Furniture > Room Dividers"),
@@ -270,7 +281,8 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
     // Dynor bara först i namnet: "två stolar med dynor" är stolar.
     R(/^(\S+ )?(dyna|dynor|dynset|sittdyn|stolsdyn|bänkdyn|pallkudd)/, 4453, "Home & Garden > Decor > Chair & Sofa Cushions"),
     R(/dynbox|dynlåda|dynförvaring|förvaringsbox|förvaringslåda|förvaringskista/, 7310, "Furniture > Outdoor Furniture > Outdoor Storage Boxes"),
-    R(/hängmatt(e|s)?(stativ|ställ)/, 6737, "Home & Garden > Lawn & Garden > Outdoor Living > Hammock Parts & Accessories"),
+    // Ett löst ställ är ett tillbehör. "Hängstol med stativ" är en stol.
+    R(/hängmatt(e|s)?(stativ|ställ)|^hängstolsställ|^(stativ|ställning|ställ) (till|för) häng/, 6737, "Home & Garden > Lawn & Garden > Outdoor Living > Hammock Parts & Accessories"),
     R(/hängmatta/, 717, "Home & Garden > Lawn & Garden > Outdoor Living > Hammocks"),
     R(/hammock|hollywoodgunga|gungsoffa|hängsoffa|trädgårdsgunga/, 718, "Home & Garden > Lawn & Garden > Outdoor Living > Porch Swings"),
     R(/hängstol|hängfåtölj|äggstol/, 7197, "Furniture > Chairs > Hanging Chairs"),
@@ -392,6 +404,15 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
     R(/vattenfilterkanna/, 765, "Home & Garden > Kitchen & Dining > Kitchen Appliances > Water Filters"),
     R(/diskho/, 2757, "Hardware > Plumbing > Plumbing Fixtures > Sinks > Kitchen & Utility Sinks"),
   ],
+  ismaskiner: [
+    R(/iskross|snöfling|snöis/, 749, "Home & Garden > Kitchen & Dining > Kitchen Appliances > Ice Crushers & Shavers"),
+  ],
+  "brevlador-paketlador": [
+    R(/brevlådestolpe/, 6334, "Home & Garden > Decor > Mailbox Accessories > Mailbox Posts"),
+  ],
+  fargsprutor: [
+    R(/^(högtrycksslang|sugslang|munstyck)/, 7019, "Hardware > Tool Accessories > Paint Tool Accessories"),
+  ],
   "vvs-vatten": [
     R(/diskho/, 2757, "Hardware > Plumbing > Plumbing Fixtures > Sinks > Kitchen & Utility Sinks"),
     R(/avloppsskruv|avloppsrengöring|avloppsrensare/, 1932, "Hardware > Plumbing > Plumbing Fixture Hardware & Parts > Drain Components > Drain Openers"),
@@ -426,6 +447,39 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
     R(/^solskyddsnät för \S*markis/, 499908, "Home & Garden > Lawn & Garden > Outdoor Living > Awning Accessories"),
     R(/markis|skärmtak|entrétak/, 499907, "Home & Garden > Lawn & Garden > Outdoor Living > Awnings"),
     R(/parasoll|solsegel/, 719, "Home & Garden > Lawn & Garden > Outdoor Living > Outdoor Umbrellas & Sunshades"),
+  ],
+  // Runda S19 (2026-12-27): sidorna har sin nod i GOOGLE_CATEGORY_BY_SLUG, och här
+  // står bara det som inte är själva varan.
+  parasoller: [
+    R(/^(\S+ )?(parasollfot|parasollställ|parasollhållare|parasollvikt|viktplatt)|till (häng)?parasoll/, 6751, "Home & Garden > Lawn & Garden > Outdoor Living > Outdoor Umbrella & Sunshade Accessories"),
+  ],
+  pergolor: [
+    R(/^(\S+ )?(pergolabeslag|pergolafäst)|^pergola(kit|sats)/, 7092, "Hardware > Hardware Accessories > Brackets & Reinforcement Braces"),
+    R(/^(reservduk|reservtak|pergolatak|pergolamarkis|takduk|skuggväv)/, 6105, "Home & Garden > Lawn & Garden > Outdoor Living > Outdoor Structures > Canopy & Gazebo Accessories"),
+  ],
+  paviljonger: [
+    R(/^(ventilerat |transparent )?(reservduk|reservtak|ersättningstak|paviljongtak|takduk|presenning|sidoväggar|sidovägg|sidogardiner|väggar till|myggnät|nätväggar|vinteröverdrag|paviljongöverdrag)/, 6105, "Home & Garden > Lawn & Garden > Outdoor Living > Outdoor Structures > Canopy & Gazebo Accessories"),
+  ],
+  partytalt: [
+    R(/^(vit |svart )?(sidovägg|sidoväggar)/, 6105, "Home & Garden > Lawn & Garden > Outdoor Living > Outdoor Structures > Canopy & Gazebo Accessories"),
+  ],
+  insynsskydd: [
+    R(/konstgjor|murgrön/, 6265, "Home & Garden > Decor > Artificial Flora"),
+    R(/sidomarkis|vertikalmarkis/, 499907, "Home & Garden > Lawn & Garden > Outdoor Living > Awnings"),
+    R(/odlingslåda|blomlåd/, 721, "Home & Garden > Lawn & Garden > Gardening > Pots & Planters"),
+    R(/spaljé/, 499894, "Home & Garden > Lawn & Garden > Gardening > Plant Cages & Supports"),
+    R(/lamell|flätstängsel|pvc-remsa|på rulle/, 502983, "Hardware > Fencing & Barriers > Fence & Gate Accessories"),
+  ],
+  hammockar: [R(/^(\S+ )?(överdrag|skyddsöverdrag|hammocköverdrag)/, 6964, "Furniture > Outdoor Furniture Accessories > Outdoor Furniture Covers")],
+  "hangmattor-hangstolar": [
+    R(/^(\S+ )?(överdrag|skyddsöverdrag|hammocköverdrag)/, 6964, "Furniture > Outdoor Furniture Accessories > Outdoor Furniture Covers"),
+    // Ett löst ställ är ett tillbehör. "Hängstol med stativ" är en stol.
+    R(/hängmatt(e|s)?(stativ|ställ)|^hängstolsställ|^(stativ|ställning|ställ) (till|för) häng/, 6737, "Home & Garden > Lawn & Garden > Outdoor Living > Hammock Parts & Accessories"),
+    R(/hängmatta/, 717, "Home & Garden > Lawn & Garden > Outdoor Living > Hammocks"),
+  ],
+  "solsangar-solstolar": [
+    R(/^(\S+ )?(dyna|dynor)/, 4453, "Home & Garden > Decor > Chair & Sofa Cushions"),
+    R(/^fotpall/, 6822, "Furniture > Outdoor Furniture > Outdoor Ottomans"),
   ],
   "tradgardsdekor-belysning": [
     R(/solcellslampa|solcellslykta|solcellsbelysning|trädgårdsbelysning|marklampa|lyktstolpe|pollare/, 7400, "Home & Garden > Lighting > Landscape Pathway Lighting"),
@@ -568,6 +622,15 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
     R(/rutschkan|rutschban/, null, BEHALL),
     R(/lekstuga|lekhus/, 1251, "Toys & Games > Outdoor Play Equipment > Playhouses"),
     R(/gungställning|lekställning|klätterställning|klätterkupol|klättertorn/, 6271, "Toys & Games > Outdoor Play Equipment > Swing Sets & Playsets"),
+  ],
+  studsmattor: [
+    // Träningsstudsmattan får samma nod som i Träning & Gym. Barnens är leksaker.
+    R(/^(?!.*barn).*(träning|fitness|minitrampolin|gummirep|handtag)/, 499792, "Sporting Goods > Exercise & Fitness > Cardio"),
+    R(/^(kantskydd|skyddsnät|reservnät|ersättningsmatta|reservmatta|hoppduk)/, 5524, "Toys & Games > Outdoor Play Equipment > Trampoline Accessories"),
+  ],
+  gungstallningar: [
+    R(/^(\S+ )?(gungfäst|a-ramsfäst|gungställningsfäst)/, 6269, "Toys & Games > Outdoor Play Equipment > Swing Set & Playset Accessories"),
+    R(/^(barngunga|fågelbogunga|nästgunga|kompisgunga|hollywoodgunga)/, 6270, "Toys & Games > Outdoor Play Equipment > Play Swings"),
   ],
   "baby-smabarn": [
     R(/barnvagn|sittvagn|sulky|syskonvagn|joggingvagn/, 568, "Baby & Toddler > Baby Transport > Baby Strollers"),
@@ -1045,6 +1108,22 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
     R(null, 5663, "Health & Beauty > Personal Care > Massage & Relaxation"),
   ],
 };
+
+// Sidorna där delarna står efter själva varorna i "Rekommenderat" (lib/list-pages.ts).
+// Pergolor började med beslag och takdukar, för de har flest omdömen, och
+// Gungställningar med fästen (granskat 2026-12-27). Paviljonger är inte med: titeln
+// lovar paviljongtak också, och där blandas de.
+const DELAR_SIST: ReadonlySet<string> = new Set([
+  "parasoller", "pergolor", "partytalt", "hammockar", "hangmattor-hangstolar", "solsangar-solstolar",
+  "studsmattor", "gungstallningar", "sminkbord", "brevlador-paketlador", "fargsprutor",
+]);
+// Googles noder för delar och tillbehör till varorna på de sidorna.
+const DELNODER: ReadonlySet<number> = new Set([6751, 7092, 6105, 6964, 6737, 4453, 6822, 5524, 6269, 4241, 6334, 7019]);
+
+/** Är varan en del eller ett tillbehör på sidan `slug`, enligt namnet? */
+export function arDelPaSidan(slug: string, titel: string): boolean {
+  return DELAR_SIST.has(slug) && DELNODER.has(djupareKategori(slug, titel) ?? 0);
+}
 
 /** Namnets huvud: det som står före första tankstrecket eller bindestrecket med mellanslag. */
 function huvud(text: string): string {

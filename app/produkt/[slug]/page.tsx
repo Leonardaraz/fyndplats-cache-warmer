@@ -15,7 +15,8 @@ import { BUTIKENS_MARKE, varumarke } from "../../../lib/varumarke";
 import { valjBrodsmula } from "../../../lib/breadcrumb-category";
 import { categoryIndexable, seoAntalPerKategori } from "../../../lib/category-threshold";
 import { pickRelated, SAMMA_TYP } from "../../../lib/related-pick";
-import { I_RUTAN, I_SEKTIONEN, nedanfor } from "../../../lib/slut-forslag";
+import { forslagILager, I_RUTAN, I_SEKTIONEN, nedanfor } from "../../../lib/slut-forslag";
+import { slutsaldaNu } from "../../../lib/lager-nu";
 import { listPris } from "../../../lib/price-range";
 import { produktGrannar } from "../../../lib/product-neighbours";
 import { ProductBrowse } from "../../../components/product-browse";
@@ -395,9 +396,14 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   // variation, bara varor i lager och aldrig ett annat djurslag. All logik i den
   // testade rena pickRelated(), se lib/related-pick.ts och
   // lib/related-products.test.ts. En slutsåld vara visar dessutom upp till tre av
-  // samma sort direkt under beskedet, och de upprepas inte här (lib/slut-forslag.ts).
-  const iRutan = p.inStock ? [] : pickRelated(p, all, I_RUTAN, SAMMA_TYP);
-  const related: Product[] = await attachRatings(nedanfor(pickRelated(p, all, I_SEKTIONEN + iRutan.length), iRutan));
+  // samma sort direkt under beskedet, och de upprepas inte här. På den sidan
+  // kontrolleras förslagen mot lagret innan de visas (lib/slut-forslag.ts).
+  const valjForslag = (utom: ReadonlySet<string>) => {
+    const iRutan = p.inStock ? [] : pickRelated(p, all, I_RUTAN, SAMMA_TYP, utom);
+    return { iRutan, under: nedanfor(pickRelated(p, all, I_SEKTIONEN + iRutan.length, 0, utom), iRutan) };
+  };
+  const { iRutan, under } = p.inStock ? valjForslag(new Set()) : await forslagILager(valjForslag, slutsaldaNu);
+  const related: Product[] = await attachRatings(under);
 
   // Föregående/nästa, så man slipper backa till kategorisidan för varje produkt.
   //

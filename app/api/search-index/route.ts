@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server";
-import { getCollections, getProductsFarska } from "../../../lib/products";
-import { listPris } from "../../../lib/price-range";
-import { BARA_I_UNDERKATEGORIN } from "../../../lib/bara-i-underkategorin";
-import { byggOrdforrad } from "../../../lib/search";
-import { kategoriRad, sokKategorier, varansKategorier } from "../../../lib/sok-begrepp";
-import { katalogensSokordning } from "../../../lib/sok-ordning";
-import { NAMNNYCKLAR } from "../../../lib/namnnycklar-data";
+import { getProductsFarska } from "../../../lib/products";
+import { kategoriRad } from "../../../lib/sok-begrepp";
+import { indexrader } from "../../../lib/sok-indexrader";
+import { sokkatalog } from "../../../lib/sok-katalog";
 
+// ☠️ DEN ÄLDRE FORMEN (2026-12-27). Sökrutan läser /api/sokfil sedan dess, samma
+// innehåll i kolumner. Den här finns kvar för flikar som öppnades före bytet, och
+// som reserv när den nya inte går att läsa (lib/sok-index.ts).
+//
 // Lightweight product index for the search autocomplete: name / slug / image / price.
 // Cached and revalidated hourly so the dropdown filters instantly client-side after a
 // single fetch (no per-keystroke network round-trips).
@@ -44,59 +45,17 @@ export async function GET() {
   // instansen startade (lib/katalog-alder.ts).
   //
   // ORDNINGEN ÄR EN DEL AV SVARET: lika bra träffar står i indexets ordning, i
-  // sökrutan och på söksidans kalla väg. Nyast först, uttalat, och samma som
-  // söksidan rankar i (lib/sok-ordning.ts).
-  const products = katalogensSokordning(await getProductsFarska());
-  // KATEGORIERNA FÖLJER MED (2026-11-20). "barnmöbler" gav två varor, för ordet
-  // står inte i namnen: sökningen läser nu också vilka kategorier varan ligger
-  // i (lib/search.ts, "Kategorierna som begrepp"). Varje rad bär sina
-  // kategorier som platser i tabellen (`k`), och tabellen står som indexets
-  // SISTA rad. I samma svar, så att platserna aldrig pekar i en annan version
-  // av tabellen, och som en rad utan namn och slug, så att en äldre sida som
-  // hämtar indexet går förbi den (lib/sok-index.ts tar bort den).
-  //
-  // Faller kategoriläsningen skickas indexet utan dem, och sökningen söker i
-  // namnen som förut.
-  const kategorier = sokKategorier(await getCollections().catch(() => []));
-  const index: object[] = products.map((p) => ({
-    n: p.name,
-    s: p.slug,
-    i: p.img,
-    // Samma prisformat som resten av butiken. Rutten skickade förr Wix rå-sträng
-    // ("1 759,00kr"), så sökförslagen var den enda ytan kvar med det gamla
-    // formatet — synligt i dropdownen medan produktkort, produktsida,
-    // listsidor och startsidan alla säger "1 759 kr" via formatPrice.
-    //
-    // "FRÅN" MÅSTE MED. Ett första försök skrev bara formatPrice(priceNum) och
-    // tappade spann-prefixet. Uppmätt över 186 produkter från tolv kategorier:
-    // 28 av dem (15 %) har prisspann, och för dem sa kortet "Från 1 179 kr"
-    // medan sökförslaget sa "1 179 kr" — samma siffra (priceNum och
-    // priceFromNum var lika i 28 fall av 28), men utan att antyda att det finns
-    // dyrare varianter. Halvvägs efterliknat är sämre än inte alls.
-    //
-    // Samma tre fall som components/productcard, i samma ordning (listPris i
-    // lib/price-range.ts, som kontaktformulärets produktkort också använder).
-    p: listPris(p),
-    ...(p.inStock ? {} : { o: 1 }),
-    ...kategorierFor(p, kategorier),
-    // JÄMFÖRELSESAJTENS NAMN PÅ VARAN, SOM NYCKLAR (2026-11-25). Kunden som
-    // söker på det namn PriceRunner eller Prisjakt visar ska få varan först
-    // (lib/search.ts, namnnyckel). Raden bär bara enkelriktade summor, aldrig
-    // namnet, och bara de varor som har ett sådant namn får fältet.
-    ...(NAMNNYCKLAR[p.slug] ? { x: NAMNNYCKLAR[p.slug] } : {}),
-  }));
+  // sökrutan och på söksidans kalla väg. Populärast först och sedan nyast,
+  // samma som söksidan rankar i (lib/sok-katalog.ts, lib/sok-ordning.ts).
+  const products = await sokkatalog(await getProductsFarska());
+  const { rader, kat, forrad } = await indexrader(products);
   // DEN TOMMA RUTANS SÖKEXEMPEL FÖLJER MED I SAMMA RAD (2026-11-20). Rutan
   // visar "Sök till exempel" över de populära varorna, och orden kommer ur
   // katalogens ordförråd. Webbläsaren byggde det innan sökläget kunde öppnas:
   // 130–160 ms på en strypt telefon, mätt i den största uppgiften vid
   // öppningen. Här räknas de en gång i timmen i stället, med samma funktion
   // på samma namn, så orden är desamma. Utan dem räknar rutan själv som förut.
-  if (kategorier.kat.length > 0) index.push(kategoriRad(kategorier.kat, byggOrdforrad(products.map((p) => p.name)).exempel));
+  const index: object[] = [...rader];
+  if (kat.length > 0) index.push(kategoriRad(kat, forrad.exempel));
   return NextResponse.json(index, { headers: { "Cache-Control": CACHE } });
-}
-
-/** Radens `k`, eller ingenting när varan inte ligger i någon känd kategori. */
-function kategorierFor(p: { id: string; collectionIds: string[] }, kategorier: ReturnType<typeof sokKategorier>): { k?: number[] } {
-  const k = varansKategorier(p, kategorier, BARA_I_UNDERKATEGORIN);
-  return k ? { k } : {};
 }

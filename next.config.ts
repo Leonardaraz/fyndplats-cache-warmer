@@ -60,6 +60,61 @@ const RETIRED_REDIRECT_OVERRIDES: Record<string, string> = {
   // katalogen; ögonmasken har ingen, så närmaste levande kategori.
   "sladdlos-handdammsugare-bil": "/produkt/sladdlos-handdammsugare-30000pa-borstlos-bil",
   "uppvarmd-ogonmask": "/kategori/kropp-valbefinnande",
+  // SEO-rapporten 2026-12-27: varorna vars gamla adress visades minst åtta gånger
+  // i Google på sex månader och där butiken säljer något av samma slag. Glas,
+  // myggdödare, smycken och mobilskal har ingen egen hylla och ligger kvar på
+  // /alla-produkter. Projektorn och nackfläkten har varsin guide.
+  "4k-stod-projektor-med-300-ansi": "/blogg/barbar-projektor-kopguide-2026",
+  "bladlos-nackflakt": "/blogg/bladlos-nackflakt-kopguide-2026",
+  "spikmatta-akupressurmatta-kudde-rygg-nacke": "/kategori/massage-aterhamtning",
+  "infrarod-led-terapi-pad-rodljus": "/kategori/massage-aterhamtning",
+  "shiatsu-massageapparat-for-nacke-och-axel": "/kategori/massage-aterhamtning",
+  "handhallen-kladangare": "/kategori/hushallsapparater",
+  "elektrisk-luddborttagare": "/kategori/hushallsapparater",
+  "elektrisk-rengoringsborste-8-i-1-sladdlos": "/kategori/hushallsapparater",
+  "speedy-tail-2-0-olika-interaktiv": "/kategori/lek-tillbehor-for-husdjur",
+  "duschmunstycke-hogtryck": "/kategori/badrumsrenovering",
+  "bidedusch-toalett": "/kategori/badrumsrenovering",
+  "manuell-mathackare": "/kategori/koksredskap-tillbehor",
+  "silikonmatta-for-diskbank-vattensamlare-och-avlastningsyta": "/kategori/koksredskap-tillbehor",
+  "digital-stektermometer": "/kategori/koksredskap-tillbehor",
+  "hopfallbart-mikrovagslock-stankskydd": "/kategori/koksredskap-tillbehor",
+  "whiskey-stenar-i-rostfritt-stal-4": "/kategori/koksredskap-tillbehor",
+  "svamphallare-diskho-sjalvhaftande-rostfritt-stal": "/kategori/koksredskap-tillbehor",
+  "elektrisk-konservoppnare": "/kategori/koksredskap-tillbehor",
+  "mandolinskarare-rostfritt-stal": "/kategori/koksredskap-tillbehor",
+  "snabbtorkande-diatomitmatta-for-kok-och-badrum": "/kategori/badrum-hemtextil",
+  "badrumshylla-vaggmonterad-duschhylla-i-rostfritt-stal": "/kategori/badrum-hemtextil",
+  "duschskrapa-i-silikon-for-glas-speglar": "/kategori/badrum-hemtextil",
+  "hopfallbar-djurhage-sexkantig-lekbur-for-smadjur": "/kategori/valphagar-hundhagar",
+  "babyleksak-vattenfylld-tummy-time-lekmatta-100": "/kategori/baby-smabarn",
+  "barnsked-i-mjuk-silikon-traningssked": "/kategori/baby-smabarn",
+  "silikonbitring-for-bebis-mjuk-och-saker": "/kategori/baby-smabarn",
+  "babygym-i-tra-stabil-aktivitetsstallning": "/kategori/baby-smabarn",
+  "barnsakerhet-horn-och-kantsskydd-i-mjuk": "/kategori/baby-smabarn",
+  "napphallare-i-silikon-och-tra-saker": "/kategori/baby-smabarn",
+  "hopfallbar-matstol-for-barn-justerbar": "/kategori/barnmobler",
+  "transparent-dorrstopp-i-silikon-sjalvhaftande": "/kategori/dorrar-dorrbeslag",
+  "tuggskyddad-hamsterbur-med-tillbehor-rymlig": "/kategori/hamsterburar-gnagarburar",
+  "digital-bagagevag": "/kategori/friluftsliv-resa",
+  "lyxig-necessar-med-flera-fack": "/kategori/friluftsliv-resa",
+  "resenacessar-vattentalig-och-rymlig-necessar": "/kategori/friluftsliv-resa",
+  "1-ars-fotobanner-12-manader-fodelsedagsgirlang": "/kategori/kalas-fest",
+  "nackkudde-for-bil-memory-foam-universal": "/kategori/biltillbehor",
+  "elektrisk-klovard-husdjur": "/kategori/palsvard-skotsel",
+  "mjuk-skyddskrage-for-katt-sot-design": "/kategori/palsvard-skotsel",
+  "hundbajspasehallare-med-krok-praktisk-dispenser": "/kategori/selar-koppel-transport",
+  "elektrisk-precisionsskruvdragare": "/kategori/elverktyg",
+  "solnedgangslampa-projektionslampa-med-16-farger": "/kategori/belysning",
+  "portabel-fruktmixer-med-12-blad": "/kategori/koksmaskiner-apparater",
+  "elektrisk-vinoppnare": "/kategori/vinstall-vinkylar",
+  "sminkspegel-10x-led": "/kategori/speglar",
+  "montessori-koksleksak-i-tra-pedagogiskt-kokset": "/kategori/leksakskok",
+  "traleksak-med-bondgardsdjur-stapel-och-balansleksak": "/kategori/leksaker-spel",
+  "digital-hopprep": "/kategori/traning-gym",
+  "magtranare-ab-hjul": "/kategori/traning-gym",
+  "mini-luftfuktare": "/kategori/varme-ventilation-ac",
+  "varmluftsborste-med-lock-och-stylingfunktion-160": "/kategori/har-rakning",
 };
 // Målet för en utfasad produkts adress. De tre /product-page/-raderna med ny
 // slug läser samma mål, så att de inte pekar på en adress som själv
@@ -70,6 +125,11 @@ const chinaRedirects = RETIRED_CHINA_SLUGS.filter((s) => !KEEP_LIVE.has(s)).map(
   destination: retiredDestination(slug),
   permanent: true,
 }));
+// Samma mål från varans ännu äldre Wix-adress, i ett steg. Utan de här raderna
+// går /product-page/<slug> först till /produkt/<slug> och sedan vidare.
+const chinaWixRedirects = Object.entries(RETIRED_REDIRECT_OVERRIDES)
+  .filter(([slug]) => !(slug in LEGACY_WIX_REDIRECTS))
+  .map(([slug, destination]) => ({ source: `/product-page/${slug}`, destination, permanent: true }));
 
 // OBS: tömda kategorier hanteras INTE här längre. Kategori-routen
 // (app/kategori/[slug]/page.tsx) redirectar tomma/okända kategorier → /butik och
@@ -222,6 +282,7 @@ const nextConfig: NextConfig = {
       // annars skickar den dem till en /produkt/-sida som 404:ar. Se
       // LEGACY_WIX_REDIRECTS överst för mätningen som motiverar listan.
       ...legacyWixRedirects,
+      ...chinaWixRedirects,
 
       // Wildcard: täcker de 204 produkter vars slug är oförändrad.
       { source: "/product-page/:slug", destination: "/produkt/:slug", permanent: true },
@@ -444,6 +505,24 @@ const nextConfig: NextConfig = {
       // Hittade när hela sajtens interna länkar kontrollerades 2026-10-08.
       { source: "/produkt/f%C3%A4llbart-skrivbord-70-cm-skarmhylla", destination: "/produkt/klappbart-skrivbord-70-cm-skarmhylla", permanent: true },
       { source: "/produkt/f%C3%A4llbart-skrivbord-80-cm-hjul", destination: "/produkt/klappbart-skrivbord-80-cm-hjul", permanent: true },
+
+      // Döda adresser som fortfarande visas i Google (SEO-rapporten 2026-12-27).
+      // Varje mål är samma sorts vara eller den sida adressen skulle ha gått
+      // till. Hönät, tandborstar, smycken, laddare och högtalare säljer vi inte,
+      // så de adresserna svarar 404 med flit.
+      { source: "/produkt/stor-fagelbur", destination: "/produkt/fagelbur-med-lekplats-hjul", permanent: true },
+      { source: "/produkt/fagelbur-med-tillbehor", destination: "/produkt/fagelbur-svart-stal-bricka-matlador-76-cm", permanent: true },
+      { source: "/produkt/bollkastare-for-hund", destination: "/produkt/bollkastare-hund-tre-kastlangder-sex-bollar", permanent: true },
+      { source: "/produkt/kolgrill-hopfallbar-justerbar-hojd-sidobord", destination: "/produkt/hopfallbar-kolgrill-sidobord", permanent: true },
+      { source: "/produkt/krakfotsnyckel-sats-14-delar-27-50-mm", destination: "/produkt/krakfotsnycklar-27-50-mm", permanent: true },
+      { source: "/produkt/snoskyffel-stalskaft-d-handtag-46-cm-bla", destination: "/produkt/snoskyffel-stalkant-d-handtag", permanent: true },
+      { source: "/produkt/upblasbar-vinkande-tomte-184-cm", destination: "/produkt/uppblasbar-vinkande-tomte-184-cm", permanent: true },
+      { source: "/produkt/elektrisk-multikokare-mini-riskokare-non-stick", destination: "/kategori/koksmaskiner-apparater", permanent: true },
+      { source: "/produkt/baseus-vd1-bilkamera-3k-fram-och-bak", destination: "/kategori/biltillbehor", permanent: true },
+      { source: "/kategori/elektronik", destination: "/kategori/smart-hem-sakerhet", permanent: true },
+      { source: "/post/astronaut-stj%C3%A4rnprojektor-2026-s%C3%A5-f%C3%B6rvandlar-du-barnrummet-till-en-galax", destination: "/blogg/stjarnprojektor-kopguide-2026", permanent: true },
+      { source: "/blogg/hobby-for-vuxen", destination: "/blogg/hobby-for-vuxna", permanent: true },
+      { source: "/sekrestesspolicy", destination: "/sekretesspolicy", permanent: true },
 
       // Utfasade Kina-produkter → /alla-produkter (se RETIRED_CHINA_SLUGS överst).
       // Specifika /produkt/<slug>-paths; matchar före ev. framtida wildcard.
