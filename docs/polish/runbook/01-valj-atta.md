@@ -289,8 +289,9 @@ ta nästa.
 
 ### Syskon blir val på sidan
 
-En publicerad Aosom-sida kan bära en Aosom-artikel per variant, med valen `Färg`, `Storlek`
-eller båda. Synken, beställningsfilen och Google-flödet läser artikeln per variant. Syskonet
+En publicerad Aosom-sida kan bära en Aosom-artikel per variant, med valen `Färg`, storleken
+(`Storlek` eller `Mått`) eller båda. Synken, beställningsfilen och Google-flödet läser artikeln
+per variant. Syskonet
 läggs in med **"Dubbletter — lägg ett utkast som färg eller storlek på en publicerad
 sida"**, ett syskon per körning. Hela arbetsgången och alla hinder står i
 [`polish/syskon.md`](../syskon.md).
