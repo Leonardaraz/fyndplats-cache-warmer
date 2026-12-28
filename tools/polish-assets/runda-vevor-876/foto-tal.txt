@@ -1,0 +1,5 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+44322c94 8,75 vikten tryckt på varje platta
+44322c94 4 8,75 lbs omräknat till kilo, cirka 4 kg per platta
+44322c94 8 två plattor om cirka 4 kg
