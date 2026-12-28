@@ -1,0 +1,12 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+44e3307a 8 valet Kvantitet 8 och bilderna av två uppsättningar
+44e3307a 50 omräknat från 19,7 tum
+44e3307a 75 omräknat från 29,5 tum
+44e3307a 100 omräknat från 39,4 tum
+44e3307a 148 omräknat från 58,3 tum
+d79d439a 61 valets namn i butiken
+d79d439a 183 valets namn i butiken
+d79d439a 152 valets namn i butiken
+d79d439a 305 valets namn i butiken
+d79d439a 19 valets namn i butiken
