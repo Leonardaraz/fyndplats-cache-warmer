@@ -1,0 +1,6 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+0fc09236 2 två reflexpartier enligt fotot och texten
+1a0b7dd5 2 två slangklämmor och två skruvar räknade på bilden
+3ee08b81 50 508 mm omräknat till cirka 50 cm
+3ee08b81 90 914 mm omräknat till cirka 90 cm
