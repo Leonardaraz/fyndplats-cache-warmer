@@ -1,0 +1,4 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+4d88fff0 3 bredden 300 cm omräknad till 3 m
+4d88fff0 5,1 längden 510 cm omräknad till meter
+4d88fff0 6,8 längden 680 cm omräknad till meter
