@@ -1,0 +1,42 @@
+{
+  "slug": "solskydd-paviljonger",
+  "namn": "Solskydd & Paviljonger",
+  "seo": {
+    "title": "Strandtält, skärmtält & solskydd till uteplatsen",
+    "description": "Strandtält och strandtak med UPF 50, skärmtält med nät mot myggen, solskyddsduk och presenningar. Parasoller, markiser och paviljonger har egna sidor."
+  },
+  "content": {
+    "intro": [
+      "Solskydd för dagen på stranden, gräsmattan och campingen. Här samlas det som ger skugga: strandtält och strandtak som hålls på plats av sandsäckar, skärmtält med nät runt om, kupoltält med öppna sidor, solskyddsduk att spänna upp och presenningar. Parasoller, Markiser, Pergolor, Paviljonger och Partytält har egna sidor, och de varorna ligger också här.",
+      "Till stranden är packmåttet och solskyddet viktigast. Fyll sandsäckarna på plats och spänn linorna snett utåt, så ligger taket still även när det blåser in från havet. Ställ öppningen bort från vinden, och ta ner tältet när vinden tar i.",
+      "Ett skärmtält är ett rum av nät. Det släpper igenom luften men inte myggen, och passar runt ett bord på campingen eller i trädgården. Titta på ståhöjden och hur många stolar som får plats. Låt tyget torka innan du packar ihop det, annars möglar det.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Vad betyder UPF 50?",
+        "a": "Det är ett mått på hur mycket av solens UV-strålning som tyget stoppar. UPF 50 släpper igenom högst en femtiondel, alltså två procent. Skuggan skyddar inte mot ljus som studsar från sand och vatten, så använd solkräm också i tältet."
+      },
+      {
+        "q": "Vad är skillnaden mellan strandtält och skärmtält?",
+        "a": "Ett strandtält är öppet framåt, lätt att bära och gjort för skugga och lä några timmar. Ett skärmtält är högre, har nät runt om och dragkedja i öppningen, och kan stå hela helgen på campingen. Vill du sova i det behöver du ett vanligt tält med golv och regnskydd."
+      },
+      {
+        "q": "Hur fäster jag ett soltak i sanden?",
+        "a": "Med sandsäckar i stället för pinnar. Fyll dem helt, gräv ner dem en bit och låt linorna gå snett ut från hörnen. På gräs är vanliga tältpinnar bättre. Känn efter i linorna då och då, för sanden ger efter när vinden rycker."
+      },
+      {
+        "q": "Var hittar jag parasoll, markis och paviljong?",
+        "a": "De har egna sidor under Trädgård & Utemöbler: Parasoller, Markiser, Pergolor, Paviljonger och Partytält. Där finns råd om storlek, montering och hur de förankras. Reservdelar som takdukar, sidoväggar och parasollfötter ligger på samma sida som varan."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "Alla varor ligger kvar här. Texten handlar om dem som inte har en egen sida: strandtält, skärmtält, kupoltält, solskyddsduk och presenningar.",
+    "strandtält och strandtak med UPF 50, sandsäckar": "strandtalt-upf50-tre-meter, strandtalt-solskydd-med-sandsackar, strandtalt-aluminiumstanger-sandsackar.",
+    "skärmtält med nät": "pop-up-skarmtalt-tva-rum-natsidor, popup-skarmtalt-natvaggar-12-till-15-personer.",
+    "kupoltält med öppna sidor": "kupoltalt-35x35-oppna-sidor-ljusblatt.",
+    "solskyddsduk, presenning": "solskyddsduk 90 % av HDPE, presenning 6 × 4 m i grön PE.",
+    "UPF 50": "1/50 = 2 procent."
+  }
+}

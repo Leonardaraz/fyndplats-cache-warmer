@@ -1,0 +1,49 @@
+{
+  "slug": "talt",
+  "namn": "Tält",
+  "seo": {
+    "title": "Tält för 2, 4 och 6 personer – även uppblåsbara",
+    "description": "Campingtält och familjetält med sovrum och vardagsdel, uppblåsbara tält med pump, lätta vandringstält, klocktält för glamping och tält som fästs på bilen."
+  },
+  "content": {
+    "intro": [
+      "Rätt tält beror på hur du tar dig dit. Här samlar vi campingtält och familjetält med sovrum och vardagsdel, uppblåsbara tält som reses med pump, lätta tält för vandring och cykel, klocktält med uttag för kamin och tält som kopplas till bilens baklucka eller flak.",
+      "Personantalet på ett tält räknar med att man ligger tätt och att packningen ligger någon annanstans. Är ni fyra och vill ha väskorna inne är ett tält för sex skönare. Titta också på höjden. Ett tält där du kan stå upp gör skillnad när det regnar en hel dag.",
+      "Vattenpelaren säger hur mycket vatten duken håller emot innan det tränger igenom, och ett yttertält på 3 000 mm klarar svenskt sommarregn bra. Ett förtält är platsen för blöta skor och packning. Laga aldrig mat och grilla aldrig inne i tältet: elden kan ta duken, och kolmonoxid varken syns eller luktar.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Vilken storlek på tält ska jag välja?",
+        "a": "Räkna dem som ska sova och lägg till en eller två platser för packningen. Ett par klarar sig med ett tält för två eller tre, och en familj på fyra trivs i ett för sex med två sovrum. Ska du bära tältet på ryggen går vikten först, och då får det vara lite trångt."
+      },
+      {
+        "q": "Är uppblåsbara tält stabila?",
+        "a": "Ja, luftbalkarna ger efter i vinden och reser sig igen i stället för att knäckas. De blir styva först vid rätt tryck, så pumpa till det som står i anvisningen. Ta med lagningslappar. Ett uppblåsbart tält väger mer än ett med bågar, så det passar bilsemestern bättre än vandringen."
+      },
+      {
+        "q": "Vad betyder vattenpelare?",
+        "a": "Det är ett mått på hur tät duken är: hur hög en pelare av vatten kan vara innan vattnet trycks genom tyget. Golvet behöver tåla mer än taket, eftersom knän och liggunderlag trycker mot den blöta marken."
+      },
+      {
+        "q": "Var får jag tälta i Sverige?",
+        "a": "Allemansrätten ger dig rätt att tälta någon enstaka natt i naturen, en bra bit från bostadshus och utan att skada mark eller odling. Vill ni vara många eller stanna längre frågar ni markägaren. I nationalparker och naturreservat gäller egna regler, och kommunen kan ha förbud på till exempel badplatser."
+      },
+      {
+        "q": "Kan jag elda i ett klocktält?",
+        "a": "Ja, i en tältkamin och bara om tältet har ett färdigt uttag för skorstenen. Ställ kaminen på ett eldfast underlag, håll en ventil öppen och ha alltid en kolmonoxidvarnare i tältet. Låt elden slockna innan du somnar."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "67 tält för camping, vandring och bil. INTE med: partytält, paviljonger, strandtält, skärmtält, duschtält, isfisketält, jakttält, lektält och taktält (egen sida).",
+    "sovrum och vardagsdel": "tunneltalt-4-personer-555-cm-tva-sovrum, familjetalt-4-6-personer-590-cm.",
+    "uppblåsbara": "uppblasbart-campingtalt, uppblasbart-familjetalt-pump, uppblasbart-talt-tre-personer-220-cm.",
+    "vandring och cykel": "naturehike-star-river-ul-tvamanstalt '1,44 kg', naturehike-cykeltalt-1-person.",
+    "klocktält med kaminuttag och eldfast matta": "bell-talt-canvas-spisuttag 'Spisuttag och eldfast matta', klocktalt-3-m-med-kaminuttag.",
+    "baklucka och flak": "suv-talt-baklucka-sex-personer, flaktalt-pickup-1-5-till-1-8-m.",
+    "3 000 mm": "campingtalt-fyra-till-sex-personer 'vattentätt 3000 mm'.",
+    "tälta en natt, avstånd, reservat, kommun": "Naturvårdsverket, allemansrätten och tältning, läst 2026-12-27.",
+    "sökord": "tält 18 100 (juli 49 500), uppblåsbart tält 4 400, tält 4 personer 4 400 (juli 14 800), campingtält 1 600, familjetält 1 300."
+  }
+}

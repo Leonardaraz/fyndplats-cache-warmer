@@ -346,6 +346,7 @@ underrubrik.
   - Steg 3: larm samma dag och städjobbet utanför synkfönstren
   - Måndagslarmet: bara när det finns något nytt
   - Första skarpa städningen (2026-12-12)
+  - Rena mått flyttas till Mått (Leonard 2026-12-28)
   - Plan: Storlek till Mått på befintliga sidor (2026-12-12)
   - Vad som återstår
 - `50-adminsidan.md`: Adminsidans översikt: snabb, och utan lönsamhetstabellen (2026-12-15)

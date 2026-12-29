@@ -16,8 +16,11 @@
 // 1. ☠️ Bara axeln "Storlek" byter namn, och bara när VARJE värde är samma sort.
 //    Ett ensamt mått ("75 mm") kan vara en längd, en bredd eller en diameter och
 //    heter Storlek som förut. Hellre kvar än fel.
-// 2. ☠️ Namnet sätts bara när en ny produkt skapas. Befintliga sidor rörs inte,
-//    och synken matchar varianter på sparade kopplingar, inte på namn.
+// 2. ☠️ Namnet sätts bara när valet är nytt: en ny produkt, eller en sida som får
+//    valet av en hopslagning (lib/aosom/sammanslagning.ts, lib/vevor/sammanslagning.ts).
+//    Ett val som redan finns på en sida byter namn bara med flyttverktyget
+//    (lib/wix/storlek-till-matt-kor.ts). Synken matchar varianter på sparade
+//    kopplingar, inte på namn.
 // 3. Ett namn som en annan axel på produkten redan har tas inte.
 // 4. En klädstorlek med mått inom parentes ("S (120 × 60 cm)") är en storlek.
 // 5. Ett mått med flera led måste ha en längdenhet ("120 × 60" utan enhet kan

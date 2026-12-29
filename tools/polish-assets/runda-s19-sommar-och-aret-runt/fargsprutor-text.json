@@ -1,0 +1,46 @@
+{
+  "slug": "fargsprutor",
+  "namn": "Färgsprutor",
+  "seo": {
+    "title": "Färgspruta & sprutpistol – airless och HVLP",
+    "description": "Airless färgsprutor för väggar, tak och fasad, sprutpistoler för tryckluft till möbler och lister, tryckbehållare för större jobb och slangar och munstycken."
+  },
+  "content": {
+    "intro": [
+      "En färgspruta gör störst nytta när det är mycket som ska målas. Här finns airless färgsprutor på stativ eller vagn för väggar, tak och fasader, sprutpistoler som drivs av en kompressor, tryckbehållare för dig som målar mycket och slangar, munstycken och pistoler som reservdelar.",
+      "Välj efter jobbet. En airless färgspruta pressar ut färgen med högt tryck och utan luft, och passar stora ytor och tjock väggfärg. En sprutpistol för tryckluft finfördelar färgen och ger en slät yta på snickerier, men kompressorn måste orka med den luftmängd som pistolen kräver.",
+      "Förarbetet tar längst tid. Täck allt som inte ska målas, sila färgen och prova på en kartong tills strålen är jämn. Håll pistolen vinkelrätt mot väggen på ungefär 30 cm avstånd och låt stråken överlappa. Bär andningsskydd, och rikta aldrig en airless spruta mot någon: trycket kan pressa in färg under huden.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Vad är skillnaden mellan airless och HVLP?",
+        "a": "En airless färgspruta trycker ut färgen genom ett litet hål med högt tryck och täcker stora ytor snabbt. HVLP använder mycket luft med lågt tryck. Det går långsammare men ger mindre färgdimma och en jämnare yta på dörrar, lister och möbler. HVLP kräver en kompressor, det gör inte airless."
+      },
+      {
+        "q": "Vilket munstycke ska jag ha?",
+        "a": "Numret på ett airlessmunstycke säger två saker. Första siffran gånger fem är strålens bredd i centimeter, och de två sista är hålets storlek i tusendels tum. Ett 517 ger alltså en stråle på omkring 25 cm och passar väggfärg. Till lack på snickerier väljer du ett mindre hål."
+      },
+      {
+        "q": "Kan jag spruta vanlig väggfärg?",
+        "a": "Ja, med en airless färgspruta går det ofta utan att späda. Läs på burken vad färgtillverkaren säger om sprutning, munstycke och tryck. I en sprutpistol för tryckluft behöver väggfärg nästan alltid spädas, och den ska alltid silas."
+      },
+      {
+        "q": "Hur gör jag rent färgsprutan?",
+        "a": "Gör det direkt, innan färgen torkar. Släpp ut trycket och kör sedan vatten genom slang och pistol om färgen är vattenburen, eller rätt lösningsmedel om den är oljebaserad, tills det som kommer ut är klart. Ta isär munstycke och filter och borsta dem rena."
+      },
+      {
+        "q": "Hur stor kompressor behöver jag till sprutpistolen?",
+        "a": "Titta på pistolens luftförbrukning i liter per minut. Kompressorn ska leverera mer än så vid arbetstrycket, annars sjunker trycket och färgen spottar. En LVLP-pistol drar mindre luft än en HVLP-pistol och passar därför en mindre kompressor."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "36 färgsprutor, sprutpistoler, tryckbehållare och slangar. INTE med: airbrush, målartält, linjemålare och sandbläster (de ligger kvar i Färg & tapet och Hobby).",
+    "stativ och vagn": "airless-fargspruta-stativ-hogtryck, airless-fargspruta-vagn-1500-w-2800.",
+    "tryckluft": "hvlp-sprutpistol-600-ml-fargkopp-3, lvlp-luftsprutpistol-kopp-munstycken.",
+    "tryckbehållare": "fargtryckbehallare-10-liter-2-pistoler, tryckbehallare-sprayfarg-15-liter.",
+    "517": "airless-sprutpistol-3600-psi 'munstycke 517'. 5 × 5 cm = 25 cm på 30 cm avstånd, 0,017 tum.",
+    "sökord": "färgspruta 6 600 (juli 9 900), sprutpistol 720, målarspruta 320, airless färgspruta 210."
+  }
+}

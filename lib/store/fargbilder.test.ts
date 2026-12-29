@@ -40,4 +40,17 @@ describe("MinnesFargbildLager", () => {
     await expect(l.ersattForProdukt("p1", [rad(), rad({ ordning: 1 })])).rejects.toThrow(/två gånger/);
     await expect(l.ersattForVal("p1", "v1", [rad({ choiceId: "v2" })])).rejects.toThrow(/annat val/);
   });
+
+  it("bytValId flyttar raderna till valets nya id och behåller resten, också bekräftelsen", async () => {
+    const l = new MinnesFargbildLager();
+    await l.ersattForProdukt("p1", [rad(), rad({ choiceId: "v2", choiceName: "Svart", filId: "f2" }), rad({ choiceId: "", filId: "f9", plats: "gemensam" })]);
+    await l.ersattForProdukt("p2", [rad({ wixProductId: "p2" })]);
+    await l.bekraftaWix("p1", "v1");
+    expect(await l.bytValId("p1", { v1: "n1", finnsinte: "n2" })).toBe(1);
+    expect((await l.lasForProdukt("p1")).map((r) => [r.choiceId, r.filId]).sort()).toEqual([["", "f9"], ["n1", "f1"], ["v2", "f2"]]);
+    const val = await l.lasSkrivnaVal();
+    expect(val.find((v) => v.choiceId === "n1")!.bekraftad).toBe(true);
+    expect(val.find((v) => v.choiceId === "v2")!.bekraftad).toBe(false);
+    expect((await l.lasForProdukt("p2"))[0].choiceId).toBe("v1");
+  });
 });

@@ -18,7 +18,8 @@
 ## Vad den gör
 
 En Aosom-artikel blir en **variant** på en publicerad Aosom-sida. Varianten ligger på
-optionen `Färg`, på `Storlek` eller på båda. Efteråt har sidan en artikel per variant.
+optionen `Färg`, på storleken eller på båda. Efteråt har sidan en artikel per variant.
+Storleken heter `Storlek` eller `Mått`, se [Storlek eller Mått](#storlek-eller-mått).
 Synken speglar varje variants saldo och pris för sig, beställningsfilen beställer den
 variant kunden valde, och importens dubblettspärr ser alla artiklarna. Allt det läser
 artiklarna via `lib/aosom/artiklar.ts`.
@@ -47,6 +48,20 @@ bara bokstäver, mellanslag, bindestreck och snedstreck. En storlek har högst 3
 får innehålla siffror, bokstäver, `×`, `x`, komma, punkt, snedstreck och bindestreck, men
 inte ha formen av ett artikelnummer. Värden utanför det ger `farg_ogiltig` eller
 `storlek_ogiltig`.
+
+### Storlek eller Mått
+
+Du anger alltid storleken i `storlek_utkast` och `storlek_behall`. Verktyget väljer namnet
+(sedan 2026-12-29):
+
+- Sidan har redan ett val för storleken: det behåller sitt namn, `Storlek` eller `Mått`.
+- Sidan får valet nu, och både sidans och givarens värde är ett rent mått med flera led
+  (`110 × 85 cm`): det heter `Mått`. Planen säger det i en varning.
+- Allt annat (`90 cm`, `2-sits`, `4 × 15 liter`): det heter `Storlek`.
+
+Skälet är att Wix har en gemensam lista per namn för hela butiken, och `Storlek` är nästan
+full (`docs/claude/49-valtaket.md`). Kunden ser namnet ovanför valen. En sida med `Mått` som
+får ett värde som inte är ett rent mått ger en varning: kontrollera att det ser rätt ut.
 
 Vilka axlar sidan får beror på vad den har från början:
 
@@ -154,7 +169,7 @@ Hindren stoppar körningen. Varningarna stoppar ingenting men ska läsas.
 | `behall_tvetydig` | Sidans mappning går inte att tolka entydigt. | Flagga. |
 | `givaren_redan_sammanslagen` | Givaren bär redan flera artiklar. | Välj en givare med en artikel. |
 | `utkast_flera_varianter`, `utkast_flera_varianter_i_wix` | Givaren har mer än en variant. | Verktyget tar bara givare med en variant. |
-| `annan_axel`, `flera_optioner_stods_inte` | Sidan har en option som inte heter `Färg` eller `Storlek`, eller för många optioner. | Flagga. |
+| `annan_axel`, `flera_optioner_stods_inte` | Sidan har en option som inte heter `Färg`, `Storlek` eller `Mått`, har både `Storlek` och `Mått`, eller har för många optioner. | Flagga. |
 | `behall_har_redan_optioner` | Wix har optioner som mappningen inte känner till, till exempel handlagda. | Flagga. De är inte verktygets. |
 | `behall_mappning_saknar_val`, `behall_mappning_matchar_inte_wix`, `behall_variant_matchar_inte`, `behall_flera_varianter` | Mappningen och Wix är inte överens om sidans varianter. | Flagga. Skriv inte för hand. |
 | `saknar_farg_utkast`, `saknar_storlek_utkast` | Sidan har en axel som givaren saknar värde på. | Ange givarens värde på varje axel. |
@@ -204,12 +219,12 @@ Varningar du ska läsa:
   sidas färg- och storlekssyskon"** (`plan`, sedan `importera`). Den tar sidans wix-id,
   inte ett artikelnummer, och tar med rader som nattens import hoppar över för att frakten
   kostar mer än varan. Samma vara som en av sidans färger importeras aldrig.
-- **Wix delar valen över hela butiken, och en lista tar högst 1 000 val.** `Storlek` hade 920
-  val och `Färg` (text) 372 den 2026-12-12, efter städningen (`docs/claude/49-valtaket.md`).
+- **Wix delar valen över hela butiken, och en lista tar högst 1 000 val.** `Storlek` hade 950
+  val, `Färg` (text) 402 och `Mått` 162 den 2026-12-28 (`docs/claude/49-valtaket.md`).
   Stava exakt som ett val som redan finns (`110 × 85 cm`, inte `110x85 cm`), så används det
-  valet och inget nytt läggs till. Verktyget döper axeln till `Storlek` också när värdet är mått
-  i flera led. Är listan full nekar Wix (`400 Choices limit`) och ingenting står kvar: flagga
-  sidan till Leonard och döp inte om axeln för hand.
+  valet och inget nytt läggs till. Rena mått med flera led hamnar i `Mått`, se
+  [Storlek eller Mått](#storlek-eller-mått). Är listan full nekar Wix (`400 Choices limit`) och
+  ingenting står kvar: flagga sidan till Leonard och döp inte om axeln för hand.
 
 ## Färger som inte kom via verktyget
 

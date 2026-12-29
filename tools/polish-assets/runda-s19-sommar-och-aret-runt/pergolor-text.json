@@ -1,0 +1,48 @@
+{
+  "slug": "pergolor",
+  "namn": "Pergolor",
+  "seo": {
+    "title": "Pergola med tak – pergolatak, fästen & beslag",
+    "description": "Pergola i stål med skjutbart tak till uteplatsen, nya takdukar till din pergola och pergolafästen, beslag och stolpbaser för dig som bygger själv i trä."
+  },
+  "content": {
+    "intro": [
+      "En pergola ramar in uteplatsen och ger skugga utan väggar. Här finns färdiga pergolor i stål med tak som skjuts fram och tillbaka på skenor, takdukar som ersätter en sliten duk och beslag för dig som hellre bygger i trä: trevägsfästen, fyrvägsfästen, T-fästen och stolpbaser.",
+      "Ett skjutbart tak drar du fram när solen står högt och skjuter undan när du vill ha ljuset. Duken skyddar mot sol och lätt regn, men den är ett solskydd och inget vintertak. Ta ner den före snön, och förankra stommen i marken eller på altanen så att den står stadigt när det blåser.",
+      "Bygger du själv väljer du fästen efter virkets verkliga mått. Ett beslag för fyra gånger fyra tum är gjort för virke på omkring 90 mm, och måttet står på varje produkt. Hörnfästena håller ihop stolpe och balkar i varje hörn, och stolpbaserna lyfter träet från marken så att det inte suger åt sig fukt.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Behöver jag bygglov för en pergola?",
+        "a": "Nej, inte för en öppen pergola med glest placerade ribbor, enligt Boverket. Får den ett tak kan den räknas som en byggnad. Inom detaljplan gäller då högst 30 kvadratmeter, högst 4,0 meter till nocken och minst 4,5 meter till tomtgränsen, om inte grannen har sagt ja skriftligt. Tomtens lovfria byggnader får tillsammans vara högst 45 kvadratmeter. Fråga kommunen om du är osäker."
+      },
+      {
+        "q": "Vad är skillnaden mellan pergola och paviljong?",
+        "a": "En pergola har raka balkar och öppna sidor och står ofta intill huset eller över ett matbord. En paviljong är ett fristående uterum med eget tak, ofta med gardiner eller myggnät. Vill du kunna växla mellan sol och skugga passar en pergola med skjutbart tak. Vill du ha skydd åt alla håll passar en paviljong."
+      },
+      {
+        "q": "Hur många fästen går det åt?",
+        "a": "En fristående pergola med fyra stolpar behöver fyra hörnfästen och fyra stolpbaser. Bygger du längre med sex stolpar behövs också två fästen där balkarna möts på långsidorna. Rita upp pergolan först och räkna knutpunkterna, så vet du vad du ska beställa."
+      },
+      {
+        "q": "Går det att byta bara takduken?",
+        "a": "Ja, om stommen är hel. Mät dukens längd och bredd och avståndet mellan stolparna, och jämför med måtten i beskrivningen. Takdukarna säljs utan stomme. Små dräneringshål i duken släpper ut regnvattnet, så att det inte samlas i fickor."
+      },
+      {
+        "q": "Tål taket på en pergola regn?",
+        "a": "Duken är oftast vattenavvisande och inte helt vattentät, så den klarar en vanlig skur. Ligger vatten kvar i en ficka töjs duken, så häll av det och spänn om. Skjut ihop taket vid hårt regn och när det blåser upp."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "28 pergolor, takdukar, beslag och en skuggväv. INTE med: växthus med pergola och planteringslåda med pergolatak.",
+    "skjutbart tak på skenor, stål": "pergola-skjutbart-tak-gra, pergola-skjutbart-tak-gra-298, pergola-skjuttak-stal-khaki.",
+    "takdukar": "pergolatak-reservduk-cremevit, pergolatak-298x293-vaggmonterat-morkgra, takduk-pergola-skjutbart-tak-gra.",
+    "fästen": "trevägs, fyrvägs, T-formade och snedställda i svart kolstål. 4 × 4 tum = 89–92 mm: pergolakit-kolstal-snedstallda-fasten-stolpbaser (89 × 89) och pergolakit-92-mm-….",
+    "fyra hörn + två mellan": "pergolakit-tra-92-x-92-mm-12-delar: '4 trevägsfästen, 2 fyrvägsfästen och 6 stolpbaser'.",
+    "vattenavvisande, inte vattentät, dräneringshål": "pergolamarkis-285x2-utdragbar-morkgra.",
+    "bygglov": "Boverket, Vad får jag bygga utan bygglov (mur, plank, altan och annat; bygga en ny byggnad), läst 2026-12-27.",
+    "sökord": "pergola 27 100 (maj 49 500), pergola med tak 6 600 (maj 14 800)."
+  }
+}

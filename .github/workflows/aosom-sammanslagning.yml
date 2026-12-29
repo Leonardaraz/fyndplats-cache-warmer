@@ -10,6 +10,9 @@ name: Dubbletter — lägg ett utkast som färg eller storlek på en publicerad 
 #     lägger till. En sida kan ha färg, storlek eller båda.
 #   - Sidans värde (farg_behall, storlek_behall) behövs bara på en axel sidan
 #     får för FÖRSTA gången. Sedan står sidans val i Wix och i mappningen.
+#   - Storleken heter "Storlek" på sidan, eller "Mått" när varje värde är ett rent
+#     mått med flera led ("110 × 85 cm"). Verktyget väljer; ett val sidan redan har
+#     behåller sitt namn (docs/claude/49-valtaket.md).
 #   - Alla kombinationer behöver inte finnas. En kombination Aosom inte säljer
 #     visar butiken som ej valbar.
 #   - En variant per körning — kör igen för nästa syskon.

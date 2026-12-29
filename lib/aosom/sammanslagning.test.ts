@@ -813,17 +813,17 @@ describe("sammanslagning — storlek", () => {
 
   it("en storlek blir optionen Storlek, med storleken i SKU:n och alt-texten", async () => {
     const { deps, rader, w } = miljo();
-    const svar = await korSammanslagning(STORLEK, deps, { apply: true });
+    const svar = await korSammanslagning({ ...STORLEK, storlekBehall: "90 cm", storlekUtkast: "110 cm" }, deps, { apply: true });
     expect(svar.ok).toBe(true);
-    expect(svar.plan.skuUtkast).toBe("FP-stol-110-85-cm");
+    expect(svar.plan.skuUtkast).toBe("FP-stol-110-cm");
     const option = (w.produkter.sida.options as Obj[])[0];
     expect(option.name).toBe("Storlek");
-    expect(valPa(w).map((c) => c.name)).toEqual(["90 × 70 cm", "110 × 85 cm"]);
+    expect(valPa(w).map((c) => c.name)).toEqual(["90 cm", "110 cm"]);
     const alt = ((w.produkter.sida.media as Obj).itemsInfo as { items: Obj[] }).items.at(-1)!.altText;
-    expect(alt).toBe("Kontorsstol med nackstöd i storleken 110 × 85 cm");
+    expect(alt).toBe("Kontorsstol med nackstöd i storleken 110 cm");
     expect(rader.get("sida")!.variants.map((v) => v.choices)).toEqual([
-      { Storlek: "90 × 70 cm" },
-      { Storlek: "110 × 85 cm" },
+      { Storlek: "90 cm" },
+      { Storlek: "110 cm" },
     ]);
   });
 
@@ -831,12 +831,12 @@ describe("sammanslagning — storlek", () => {
     const { deps, rader, w } = miljo();
     const svar = await korSammanslagning({ ...STORLEK, storlekBehall: "110 × 85 cm", storlekUtkast: "90 × 70 cm" }, deps, { apply: true });
     expect(svar.ok).toBe(true);
-    expect(svar.plan.varden.Storlek).toEqual(["90 × 70 cm", "110 × 85 cm"]);
+    expect(svar.plan.varden.Mått).toEqual(["90 × 70 cm", "110 × 85 cm"]);
     expect(valPa(w).map((c) => c.name)).toEqual(["90 × 70 cm", "110 × 85 cm"]);
     // Varianterna och mappningen följer artiklarna, inte valens ordning.
     expect(rader.get("sida")!.variants.map((v) => [v.supplierVariantId, v.choices])).toEqual([
-      ["A-1", { Storlek: "110 × 85 cm" }],
-      ["G-7", { Storlek: "90 × 70 cm" }],
+      ["A-1", { Mått: "110 × 85 cm" }],
+      ["G-7", { Mått: "90 × 70 cm" }],
     ]);
   });
 
@@ -1061,9 +1061,9 @@ describe("sammanslagning — färg och storlek på samma sida", () => {
     expect(plan).toMatchObject({
       tillstand: "ny",
       hinder: [],
-      axlar: ["Färg", "Storlek"],
-      nyaAxlar: ["Färg", "Storlek"],
-      varden: { Färg: ["Svart", "Grå"], Storlek: ["90 × 70 cm", "110 × 85 cm"] },
+      axlar: ["Färg", "Mått"],
+      nyaAxlar: ["Färg", "Mått"],
+      varden: { Färg: ["Svart", "Grå"], Mått: ["90 × 70 cm", "110 × 85 cm"] },
       varianter: 2,
       saknadeKombinationer: 2,
       skuUtkast: "FP-stol-110-85-cm-gra",
@@ -1073,23 +1073,23 @@ describe("sammanslagning — färg och storlek på samma sida", () => {
 
     const svar = await korSammanslagning(BADA, deps, { apply: true });
     expect(svar.ok).toBe(true);
-    // Färgen bär bilderna — butiken tar kombinationens bild därifrån. Storleken är text.
+    // Färgen bär bilderna — butiken tar kombinationens bild därifrån. Måttet är text.
     expect(axelVal(w, "Färg").map((c) => [c.name, bildPa(c)])).toEqual([["Svart", "bild-s1"], ["Grå", "bild-u1"]]);
-    expect(axelVal(w, "Storlek").map((c) => [c.name, bildPa(c)])).toEqual([["90 × 70 cm", undefined], ["110 × 85 cm", undefined]]);
+    expect(axelVal(w, "Mått").map((c) => [c.name, bildPa(c)])).toEqual([["90 × 70 cm", undefined], ["110 × 85 cm", undefined]]);
     expect(varianterPa(w).map((v) => [v.sku, platsPa(v)])).toEqual([
-      ["FP-stol", { Färg: "Svart", Storlek: "90 × 70 cm" }],
-      ["FP-stol-110-85-cm-gra", { Färg: "Grå", Storlek: "110 × 85 cm" }],
+      ["FP-stol", { Färg: "Svart", Mått: "90 × 70 cm" }],
+      ["FP-stol-110-85-cm-gra", { Färg: "Grå", Mått: "110 × 85 cm" }],
     ]);
     const alt = ((w.produkter.sida.media as Obj).itemsInfo as { items: Obj[] }).items.at(-1)!.altText;
     expect(alt).toBe("Kontorsstol med nackstöd i färgen grå och storleken 110 × 85 cm");
 
     const sida = rader.get("sida")!;
     expect(sida.variants.map((v) => [v.supplierVariantId, v.choices])).toEqual([
-      ["A-1", { Färg: "Svart", Storlek: "90 × 70 cm" }],
-      ["G-7", { Färg: "Grå", Storlek: "110 × 85 cm" }],
+      ["A-1", { Färg: "Svart", Mått: "90 × 70 cm" }],
+      ["G-7", { Färg: "Grå", Mått: "110 × 85 cm" }],
     ]);
     // En order som bara bär valen beställer rätt artikel.
-    const task = { wixVariantId: "", sku: "", variantChoices: { Färg: "Grå", Storlek: "110 × 85 cm" } };
+    const task = { wixVariantId: "", sku: "", variantChoices: { Färg: "Grå", Mått: "110 × 85 cm" } };
     expect(aosomArtikelForTask(task, sida)).toEqual({ artikel: "G-7" });
     expect(rader.get("utkast")!.draftStatus).toBe("rejected");
   });
@@ -1182,15 +1182,18 @@ describe("sammanslagning — färg och storlek på samma sida", () => {
     expect(platsPa(varianterPa(w).at(-1)!)).toEqual({ Färg: "Grå", Storlek: "80 cm" });
   });
 
-  it("☠️ en storlekssida som får färg behåller storlekarnas bilder — sidans färg får ingen", async () => {
+  it.each([
+    ["Storlek", "90 cm", "110 cm"],
+    ["Mått", "90 × 70 cm", "110 × 85 cm"],
+  ])("☠️ en storlekssida (%s) som får färg behåller storlekarnas bilder — sidans färg får ingen", async (axel, liten, stor) => {
     const { deps, w } = fyra();
     await korSammanslagning(
-      { behall: "sida", utkast: "utkast", storlekBehall: "90 × 70 cm", storlekUtkast: "110 × 85 cm" },
+      { behall: "sida", utkast: "utkast", storlekBehall: liten, storlekUtkast: stor },
       deps,
       { apply: true },
     );
     const svar = await korSammanslagning(
-      { behall: "sida", utkast: "utkast2", fargBehall: "Svart", fargUtkast: "Blå", storlekUtkast: "90 × 70 cm" },
+      { behall: "sida", utkast: "utkast2", fargBehall: "Svart", fargUtkast: "Blå", storlekUtkast: liten },
       deps,
       { apply: true },
     );
@@ -1198,15 +1201,15 @@ describe("sammanslagning — färg och storlek på samma sida", () => {
     expect(svar.plan.skuUtkast).toBe("FP-stol-bla");
     // Butiken tar bilden från färgen när den har en, annars från storleken:
     // de svarta varianterna visar fortfarande sin storleks bild.
-    expect(axelVal(w, "Storlek").map((c) => [c.name, bildPa(c)])).toEqual([
-      ["90 × 70 cm", "bild-s1"],
-      ["110 × 85 cm", "bild-u1"],
+    expect(axelVal(w, axel).map((c) => [c.name, bildPa(c)])).toEqual([
+      [liten, "bild-s1"],
+      [stor, "bild-u1"],
     ]);
     expect(axelVal(w, "Färg").map((c) => [c.name, bildPa(c)])).toEqual([["Svart", undefined], ["Blå", "bild-b1"]]);
     expect(varianterPa(w).map(platsPa)).toEqual([
-      { Storlek: "90 × 70 cm", Färg: "Svart" },
-      { Storlek: "110 × 85 cm", Färg: "Svart" },
-      { Storlek: "90 × 70 cm", Färg: "Blå" },
+      { [axel]: liten, Färg: "Svart" },
+      { [axel]: stor, Färg: "Svart" },
+      { [axel]: liten, Färg: "Blå" },
     ]);
   });
 
@@ -1283,6 +1286,194 @@ describe("sammanslagning — färg och storlek på samma sida", () => {
       expect(text).not.toMatch(/A-1|G-7|H-8|J-9/);
       expect(text).not.toMatch(/525|560|landed|costUsd/);
     }
+  });
+});
+
+// ── Rena mått i listan Mått (Leonard 2026-12-28) ────────────────────────────
+// Wix delar en vallista per namn över hela butiken, och den rymmer 1 000 val
+// (docs/claude/49-valtaket.md). "Storlek" stod på 950, och 17 av de 25 senaste
+// var rena mått som sammanslagningen hade lagt där. En ny storleksaxel heter nu
+// "Mått" när varje värde är ett mått med flera led, som i importen.
+describe("sammanslagning — rena mått får valet Mått", () => {
+  const MATT: SammanslagningInput = {
+    behall: "sida", utkast: "utkast", storlekBehall: "90 × 70 cm", storlekUtkast: "110 × 85 cm",
+  };
+  const axel = (w: ReturnType<typeof fejkWix>, namn: string) =>
+    ((((w.produkter.sida.options as Obj[]).find((o) => o.name === namn))?.choicesSettings) as { choices: Obj[] } | undefined)?.choices;
+  const axelnamn = (w: ReturnType<typeof fejkWix>) => (w.produkter.sida.options as Obj[]).map((o) => o.name);
+
+  function tvaUtkast(over: { sparaFaller?: number } = {}) {
+    const w = fejkWix();
+    laggTillUtkast2(w);
+    const m = miljo({
+      wix: w,
+      feed: TRE,
+      mappningar: [
+        mappning("A-1", "sida"),
+        mappning("G-7", "utkast", { draftStatus: "pending_review", needsAiPolish: true }),
+        mappningUtkast2(),
+      ],
+      sparaFaller: over.sparaFaller,
+    });
+    return { ...m, w };
+  }
+
+  it("en ny storleksaxel med mått i flera led heter Mått, i Wix och i mappningen", async () => {
+    const { deps, rader, w } = miljo();
+    const plan = (await korSammanslagning(MATT, deps)).plan;
+    expect(plan).toMatchObject({
+      tillstand: "ny", hinder: [], axlar: ["Mått"], nyaAxlar: ["Mått"], nyaVarden: ["Mått"],
+      nyttVal: { Mått: "110 × 85 cm" }, sidansVal: { Mått: "90 × 70 cm" },
+      varden: { Mått: ["90 × 70 cm", "110 × 85 cm"] }, skuUtkast: "FP-stol-110-85-cm",
+    });
+    // Den som kör ser vad valet kommer att heta, fast den skrev in en storlek.
+    expect(plan.varningar.join(" ")).toMatch(/heter "Mått"/);
+    expect(plan.varningar.join(" ")).toMatch(/spec-fliken/);
+
+    const svar = await korSammanslagning(MATT, deps, { apply: true });
+    expect(svar.ok).toBe(true);
+    expect(axelnamn(w)).toEqual(["Mått"]);
+    expect(axel(w, "Mått")!.map((c) => c.name)).toEqual(["90 × 70 cm", "110 × 85 cm"]);
+    // Bilderna kopplas till valen precis som förut.
+    expect(axel(w, "Mått")!.map(bildPa)).toEqual(["bild-s1", "bild-u1"]);
+    const alt = ((w.produkter.sida.media as Obj).itemsInfo as { items: Obj[] }).items.at(-1)!.altText;
+    expect(alt).toBe("Kontorsstol med nackstöd i storleken 110 × 85 cm");
+    expect(rader.get("sida")!.variants.map((v) => v.choices)).toEqual([
+      { Mått: "90 × 70 cm" },
+      { Mått: "110 × 85 cm" },
+    ]);
+    expect(svar.steg.join(" ")).toMatch(/mått 110 × 85 cm tillagd/);
+  });
+
+  it.each([
+    ["ett ensamt mått", "90 cm", "110 cm"],
+    ["ett mått och något annat", "90 × 70 cm", "2-sits"],
+    ["antal", "4 × 15 liter", "3 × 15 liter"],
+  ])("heter Storlek som förut: %s", async (_skal, behall, utkast) => {
+    const { deps } = miljo();
+    const plan = (await korSammanslagning({ ...MATT, storlekBehall: behall, storlekUtkast: utkast }, deps)).plan;
+    expect(plan.hinder).toEqual([]);
+    expect(plan.axlar).toEqual(["Storlek"]);
+    expect(plan.varningar.join(" ")).not.toMatch(/heter "Mått"/);
+  });
+
+  it("☠️ en sida som redan har Storlek behåller namnet, också för rena mått", async () => {
+    const { deps, rader, w } = tvaUtkast();
+    await korSammanslagning({ ...MATT, storlekBehall: "90 cm", storlekUtkast: "110 cm" }, deps, { apply: true });
+    const svar = await korSammanslagning({ behall: "sida", utkast: "utkast2", storlekUtkast: "130 × 85 cm" }, deps, { apply: true });
+    expect(svar.ok).toBe(true);
+    expect(svar.plan).toMatchObject({ tillstand: "utoka", axlar: ["Storlek"], nyaAxlar: [] });
+    expect(axelnamn(w)).toEqual(["Storlek"]);
+    expect(rader.get("sida")!.variants.map((v) => Object.keys(v.choices))).toEqual([["Storlek"], ["Storlek"], ["Storlek"]]);
+  });
+
+  it("☠️ en sida med Mått får ett mått till: id, bilder och SKU på de gamla varianterna står still", async () => {
+    const { deps, rader, w } = tvaUtkast();
+    await korSammanslagning(MATT, deps, { apply: true });
+    const fore = varianterPa(w).map((v) => [v.id, v.sku, prisPa(v)]);
+    const svar = await korSammanslagning({ behall: "sida", utkast: "utkast2", storlekUtkast: "130 × 95 cm" }, deps, { apply: true });
+    expect(svar.ok).toBe(true);
+    expect(svar.plan).toMatchObject({ tillstand: "utoka", hinder: [], axlar: ["Mått"], nyaAxlar: [], varianter: 3 });
+    expect(axel(w, "Mått")!.map((c) => [c.name, bildPa(c)])).toEqual([
+      ["90 × 70 cm", "bild-s1"], ["110 × 85 cm", "bild-u1"], ["130 × 95 cm", "bild-b1"],
+    ]);
+    expect(varianterPa(w).map((v) => [v.id, v.sku, prisPa(v)])).toEqual([...fore, ["var-ny-2", "FP-stol-130-95-cm", "679"]]);
+    expect(rader.get("sida")!.variants.map((v) => [v.supplierVariantId, v.choices])).toEqual([
+      ["A-1", { Mått: "90 × 70 cm" }],
+      ["G-7", { Mått: "110 × 85 cm" }],
+      ["H-8", { Mått: "130 × 95 cm" }],
+    ]);
+  });
+
+  it("varnar när givarens värde inte är ett rent mått på en sida med Mått, men stoppar inte", async () => {
+    const { deps } = tvaUtkast();
+    await korSammanslagning(MATT, deps, { apply: true });
+    const plan = (await korSammanslagning({ behall: "sida", utkast: "utkast2", storlekUtkast: "2-sits" }, deps)).plan;
+    expect(plan.hinder).toEqual([]);
+    expect(plan.axlar).toEqual(["Mått"]);
+    expect(plan.varningar.join(" ")).toMatch(/"2-sits" är inget rent mått/);
+  });
+
+  it("☠️ föll mappningen efter att Mått skrevs: omkörningen ser att Wix är klart och gör bara resten", async () => {
+    const { deps, rader, w, fall } = tvaUtkast();
+    fall(1);
+    await expect(korSammanslagning(MATT, deps, { apply: true })).rejects.toThrow(/databasen/);
+    const skrivningar = () => w.anrop.filter(arVariantskrivning).length;
+    expect(skrivningar()).toBe(1);
+    const svar = await korSammanslagning(MATT, deps, { apply: true });
+    expect(svar.ok).toBe(true);
+    expect(svar.plan.tillstand).toBe("wix_klar");
+    expect(skrivningar()).toBe(1);
+    expect(rader.get("sida")!.variants.map((v) => v.choices)).toEqual([{ Mått: "90 × 70 cm" }, { Mått: "110 × 85 cm" }]);
+  });
+
+  it("☠️ skrev en äldre körning Storlek innan den föll: omkörningen gör klart med Storlek", async () => {
+    const { deps, w, fall } = tvaUtkast();
+    fall(1);
+    await expect(korSammanslagning(MATT, deps, { apply: true })).rejects.toThrow(/databasen/);
+    // Som sammanslagningen skrev före 2026-12-28: samma sida, men valet heter Storlek.
+    const s = JSON.stringify(w.produkter.sida).replaceAll('"Mått"', '"Storlek"');
+    w.produkter.sida = JSON.parse(s) as Obj;
+    const plan = (await korSammanslagning(MATT, deps)).plan;
+    expect(plan.tillstand).toBe("wix_klar");
+    expect(plan.axlar).toEqual(["Storlek"]);
+  });
+
+  it("☠️ hinder: en sida med både Storlek och Mått, och en sida där mappningen och Wix heter olika", async () => {
+    const { deps, rader, w } = tvaUtkast();
+    await korSammanslagning(MATT, deps, { apply: true });
+    const ny: SammanslagningInput = { behall: "sida", utkast: "utkast2", storlekUtkast: "130 × 95 cm" };
+
+    // Mappningen säger Storlek, Wix säger Mått (en flytt som bara blev halv).
+    const sparad = structuredClone(rader.get("sida")!);
+    rader.set("sida", { ...sparad, variants: sparad.variants.map((v) => ({ ...v, choices: { Storlek: v.choices["Mått"] } })) });
+    const halv = await korSammanslagning(ny, deps, { apply: true });
+    expect(halv.ok).toBe(false);
+    expect(halv.plan.hinder).toContain("behall_mappning_matchar_inte_wix");
+    rader.set("sida", sparad);
+
+    // Bara kopplingen bär båda.
+    rader.set("sida", { ...sparad, variants: sparad.variants.map((v) => ({ ...v, choices: { ...v.choices, Storlek: v.choices["Mått"] } })) });
+    expect((await korSammanslagning(ny, deps, { apply: true })).plan.hinder).toContain("annan_axel");
+    rader.set("sida", sparad);
+
+    // Båda axlarna på samma sida.
+    const optioner = w.produkter.sida.options as Obj[];
+    w.produkter.sida.options = [...optioner, { ...structuredClone(optioner[0]), name: "Storlek" }];
+    rader.set("sida", { ...sparad, variants: sparad.variants.map((v) => ({ ...v, choices: { ...v.choices, Storlek: v.choices["Mått"] } })) });
+    const bada = await korSammanslagning(ny, deps, { apply: true });
+    expect(bada.ok).toBe(false);
+    expect(bada.plan.hinder).toContain("annan_axel");
+  });
+
+  it("en färgsida får axeln Mått, och färgen bär fortfarande bilderna", async () => {
+    const { deps, rader, w } = tvaUtkast();
+    await korSammanslagning(PAR, deps, { apply: true });
+    const svar = await korSammanslagning(
+      { behall: "sida", utkast: "utkast2", fargUtkast: "Blå", storlekUtkast: "110 × 85 cm", storlekBehall: "90 × 70 cm" },
+      deps,
+      { apply: true },
+    );
+    expect(svar.ok).toBe(true);
+    expect(svar.plan).toMatchObject({ axlar: ["Färg", "Mått"], nyaAxlar: ["Mått"], skuUtkast: "FP-stol-110-85-cm-bla" });
+    expect(axelnamn(w)).toEqual(["Färg", "Mått"]);
+    expect(axel(w, "Färg")!.map((c) => [c.name, bildPa(c)])).toEqual([["Svart", "bild-s1"], ["Grå", "bild-u1"], ["Blå", "bild-b1"]]);
+    expect(rader.get("sida")!.variants.map((v) => v.choices)).toEqual([
+      { Färg: "Svart", Mått: "90 × 70 cm" },
+      { Färg: "Grå", Mått: "90 × 70 cm" },
+      { Färg: "Blå", Mått: "110 × 85 cm" },
+    ]);
+  });
+
+  it("hindren heter som förut: storleken saknas, är lika eller är ogiltig", async () => {
+    const { deps } = tvaUtkast();
+    expect((await korSammanslagning({ ...MATT, storlekUtkast: "90 × 70 CM" }, deps)).plan.hinder).toContain("storlek_lika");
+    expect((await korSammanslagning({ ...MATT, storlekBehall: "" }, deps)).plan.hinder).toContain("saknar_storlek_behall");
+    await korSammanslagning(MATT, deps, { apply: true });
+    expect((await korSammanslagning({ behall: "sida", utkast: "utkast2", fargBehall: "Svart", fargUtkast: "Blå" }, deps)).plan.hinder)
+      .toContain("saknar_storlek_utkast");
+    expect((await korSammanslagning({ behall: "sida", utkast: "utkast2", storlekUtkast: "110 × 85 cm" }, deps)).plan.hinder)
+      .toContain("kombinationen_finns");
   });
 });
 

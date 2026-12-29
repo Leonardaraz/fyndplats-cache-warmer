@@ -202,6 +202,47 @@ GitHub hade inte kört schemat en enda gång sedan städningen slogs på. Den st
   oförändrade (`lib/polish/skrivplan.ts`, SKU-steget). Skrivningar direkt i Wix syns inte i
   motorns logg.
 
+### Rena mått flyttas till Mått (Leonard 2026-12-28)
+
+Måndagslarmet 2026-12-28: Storlek 950 av 1 000, 25 fler än veckan före. De 25 sitter på tretton
+sidor som ändrades den 27 och 28 december, när syskon slogs ihop: tolv Aosom-sidor och en
+VEVOR-sida. 17 av dem är rena mått ("60 × 39 × 120 cm") som Aosom-hopslagningen lade i Storlek, för
+den kände bara det namnet. Leonard sa ja till att hopslagningen byter namn och att sidorna flyttas
+("Ja gör allt noggrant").
+
+**Hopslagningen** (`lib/aosom/sammanslagning.ts`). En ny storleksaxel heter Mått när varje värde är
+ett mått med flera led, samma regel som importens (`valnamnEfterSort`). En axel sidan redan har
+behåller sitt namn. Koden har alltså två namn för samma sorts axel (`arStorleksaxel`), och en sida
+har aldrig båda (`annan_axel`). VEVOR-hopslagningen gjorde redan så.
+
+**Flyttverktyget** (`lib/wix/storlek-till-matt-kor.ts`, workflowen "Vallistan Storlek — flytta sidors
+rena mått till listan Mått"). Ett läge för plan, ett för att skriva och ett för att flytta tillbaka,
+högst 25 sidor per körning. Sju egenskaper som inte ska tas bort:
+
+1. ☠️ Bara valets namn får ändras. Hela produkten och lagret läses före och efter och jämförs fält
+   för fält, och minsta avvikelse stoppar körningen. Koden är `valordning-kor.ts` egen kontroll.
+2. ☠️ Varianterna skickas med sina id och valen med namn (`byggVariantbildKropp`). En variant utan id
+   blir en ny i Wix, och då tappar ordrarna, varukorgarna och Googles flöde den.
+3. ☠️ Valen får nya id, för de hör till listan. Kopplingen (`variants[].choices`) och
+   färgbildstabellen (`choiceId`) byter i samma steg, och båda läses tillbaka.
+4. Av kopplingen skrivs bara fältet `variants`, på en rad som läses om precis före.
+5. Föll något efter Wix-skrivningen gör en omkörning bara resten (`halvgjord` i planen).
+6. AliExpress-sidor vägras, och ingenting skrivs i ett synkfönster.
+7. Ett val som listan Mått stavar annorlunda (stora och små bokstäver) stoppar sidan: Wix sparar
+   listans stavning, och då hade sidans text ändrats.
+
+**Butiken** läser namnet ur Wix och visar det ovanför valen. Google-flödet (`googleAttr`) och den
+strukturerade datan (`lib/variant-jsonld.ts` på `headless-site`) räknar Mått som storlek.
+
+**Platserna**, räknat 2026-12-28 på de 437 sidorna med listan Storlek: 102 VEVOR-sidor (26 dolda) och
+63 Aosom-sidor bär bara rena mått. De dolda ger Storlek 945 → 858 använda val och Mått 162 → 257. Alla
+165 ger 491 och 609.
+
+☠️ **En flytt flyttar lasten, den minskar den inte.** Storlek och Mått växte tillsammans från 924 val
+den 11 december till 1 112 den 28 december, och båda rymmer 2 000. Går det lika fort räcker det till
+mitten av mars. Nästa steg är då fler namn: Längd, Bredd, Höjd och Diameter för ensamma mått, när det
+går att säga vad måttet mäter.
+
 ### Plan: Storlek till Mått på befintliga sidor (2026-12-12)
 
 `lib/wix/storlek-till-matt.ts` räknar ut vad importens regel (steg 2) skulle göra med sidorna
@@ -244,16 +285,13 @@ Innan något skrivs:
 
 ### Vad som återstår
 
-- **Butiken kan lära sig namnen.** `googleAttr` i Google-flödet och `variesBy` i den strukturerade
-  datan kan räkna "Mått", "Diameter", "Volym" och "Vikt" som storlek. Inte nödvändigt: för en
-  produkt med en axel blir flödet detsamma. Inte byggt.
+- **Butiken kan lära sig fler namn.** Mått räknas som storlek i Google-flödet och den strukturerade
+  datan. "Diameter", "Volym" och "Vikt" gör det inte. Inte nödvändigt: för en produkt med en axel
+  blir flödet detsamma.
 - **Samma form på måtten.** Ett nytt mått som bara skiljer sig i formen från ett befintligt val
   borde återanvända det valet. Liten vinst: 14 par av 913 val. Inte byggt.
-- **Aosom-sammanslagningen döper alla storleksaxlar till "Storlek"** (`AXLAR`), också mått i flera
-  led, och är nu den största källan till nya val i "Storlek". Att låta den använda "Mått" kräver
-  omskrivning på 19 ställen i en modul som skriver direkt till publicerade sidor, och namnet syns
-  för kunden där. Sammanslagningarna går inte heller genom förkontrollen, men de nekas utan skada
-  när listan är full (steg 3). Inte ändrat, kräver Leonards besked.
+- **Sammanslagningarna går inte genom förkontrollen**, men de nekas utan skada när listan är full
+  (steg 3).
 - **Två körningar samtidigt.** Minnet av listorna finns per funktion. Tar en VEVOR- och en
   Aosom-körning den sista platsen i samma lista samtidigt, nekar Wix den ena efter bilderna, som
   förut. Ovanligt, och inte ändrat.
@@ -261,7 +299,7 @@ Innan något skrivs:
   VEVOR-sammanslagningen döper en ny axel efter sort, och sedan 2026-12-12 säger poleringens
   dokument det (`docs/polish/vevor.md`, `docs/claude/11-vevor-steg-8-syskon-betyg-recensioner.md`,
   workflowens hjälptext): givarens värde skrivs med sidans axelnamn, `Mått=…` på en sida med Mått.
-  `docs/polish/syskon.md` säger att Aosom-verktyget lägger mått i "Storlek", att listan nästan är
-  full, att ett befintligt val ska stavas exakt, och att en sida flaggas när Wix nekar.
+  `docs/polish/syskon.md` säger när Aosom-verktyget döper valet till Storlek och när till Mått, att
+  ett befintligt val ska stavas exakt, och att en sida flaggas när Wix nekar.
 - **Läsningen behöver delas före ungefär 25 000 produkter** (se tiden ovan). Till exempel en sida
   i taget över flera anrop med markören sparad mellan dem. Inte byggt.

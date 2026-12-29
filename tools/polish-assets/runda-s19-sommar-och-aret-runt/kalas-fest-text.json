@@ -1,0 +1,45 @@
+{
+  "slug": "kalas-fest",
+  "namn": "Kalas & Fest",
+  "seo": {
+    "title": "Festdekoration, bordsdukar & sockervaddsmaskin",
+    "description": "Festdekoration till bröllop, dop och kalas: bakgrundsstativ och bågar, vaser och blomsterställ i guld, bordsdukar, stolsöverdrag, discokulor och sockervadd."
+  },
+  "content": {
+    "intro": [
+      "En fest blir till i detaljerna. Här finns det som förvandlar en lokal eller en trädgård: bakgrundsstativ och bågar till fotoväggen, vaser, ljuslyktor och blomsterställ i guld och glas, bordsdukar och stolsöverdrag till långborden, discokulor och en sockervaddsmaskin till kalaset. Partytält har en egen sida.",
+      "Räkna borden först. Dukar till runda bord ska hänga ner ungefär lika långt runt om, så mät bordets diameter och lägg till det dubbla av hur långt duken ska falla. Stolsöverdrag i stretch passar de flesta bankettstolar, men mät ryggens höjd och sitsens bredd innan du beställer många.",
+      "Sätt upp bakgrunden dagen innan. Ett stativ för bakgrund behöver sandsäckar på fötterna, särskilt ute, och tyget blir slätare om det ångas på plats. Ställ höga vaser så att gästerna ser varandra över eller under blommorna.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Hur stor duk behöver jag till ett runt bord?",
+        "a": "Mät bordets diameter och lägg till det dubbla av hur långt duken ska hänga ner. Är bordet 180 cm och fallet 60 cm blir det alltså 300 cm. Vill du att duken ska nå golvet räknar du med bordets höjd, oftast omkring 75 cm."
+      },
+      {
+        "q": "Passar stolsöverdragen mina stolar?",
+        "a": "Överdrag i stretch töjer sig och passar de flesta bankettstolar och matstolar utan armstöd. Mät ryggens höjd, sitsens bredd och djup och jämför med måtten i beskrivningen. Till fällstolar finns egna överdrag, för de har en annan form."
+      },
+      {
+        "q": "Hur får jag bakgrundsstativet att stå stadigt?",
+        "a": "Fäll ut fötterna helt och lägg en sandsäck på varje. Dra tyget jämnt och fäst det med klämmor i båda kanterna. Ute behövs dessutom linor bakåt, eftersom ett uppspänt tyg fångar vinden."
+      },
+      {
+        "q": "Var hittar jag partytält?",
+        "a": "På sidan Partytält under Trädgård & Utemöbler. Där finns partytält med stålstomme, pop up-tält med väggar och uppblåsbara festtält, och råd om hur stort tält ni behöver."
+      },
+      {
+        "q": "Hur fungerar en sockervaddsmaskin?",
+        "a": "Skålen i mitten värms upp och snurrar, och sockret slungas ut som tunna trådar som du fångar på en pinne. Låt maskinen bli varm först och häll i lite socker i taget. Torka ur skålen när den har svalnat, för varmt socker bränns."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "Alla varor ligger kvar här. Texten handlar om dem som inte har en egen sida.",
+    "bakgrundsstativ, bågar, vaser, blomsterställ, dukar, överdrag, discokulor": "läst i varunamnen 2026-12-27, till exempel bakgrundsstativ-…, bröllopsvaser-guld-20-st och stolsöverdrag i stretch.",
+    "sandsäckar och klämmor": "bakgrundsstativ 298 x 300 cm 'med klämmor och sandsäckar'.",
+    "egna överdrag till fällstolar": "stolsöverdrag i stretch för fällstolar, vita, 12-pack.",
+    "räkneexempel": "180 + 2 × 60 = 300 cm."
+  }
+}
