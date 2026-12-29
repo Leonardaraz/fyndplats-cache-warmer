@@ -1,0 +1,29 @@
+{
+  "namn": "vevor-1229",
+  "rader": [
+    {
+      "kort": "7e9a4672",
+      "pid": "7e9a4672-1366-4eaf-aabe-78feef7e9835",
+      "bort": [
+        "Bygg & Renovering > Pumpar",
+        "Bygg & Renovering"
+      ],
+      "behall": [
+        "Verktyg & Maskiner",
+        "Verktyg & Maskiner > Verkstadsmaskiner"
+      ]
+    },
+    {
+      "kort": "0fc09236",
+      "pid": "0fc09236-1596-4ca0-8b06-81b1b9830183",
+      "bort": [
+        "Bygg & Renovering > Beslag & järnvaror",
+        "Bygg & Renovering"
+      ],
+      "behall": [
+        "Företag & Proffs",
+        "Företag & Proffs > Butik, evenemang & trafik"
+      ]
+    }
+  ]
+}
