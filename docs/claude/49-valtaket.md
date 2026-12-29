@@ -238,6 +238,22 @@ strukturerade datan (`lib/variant-jsonld.ts` på `headless-site`) räknar Mått 
 63 Aosom-sidor bär bara rena mått. De dolda ger Storlek 945 → 858 använda val och Mått 162 → 257. Alla
 165 ger 491 och 609.
 
+**Körningen natten till 29 december: de dolda.** 25 av 26 utkast flyttade (ett som prov kvällen
+före), utan hinder eller avvikelser. Det 26:e, `6b1d2f38`, står i `FLAGGADE-VEVOR.md` och väntar på
+Leonards beslut, så det rördes inte. Efter städningen: Storlek 950 → 860 val och Mått 162 → 255.
+Alla val i båda listorna används, och alla 501 sidor med någon av dem har sina val kvar. 23 sidor
+tog 65 sekunder.
+
+- ☠️ **Wix läsning släpade 30–50 sekunder efter skrivningen.** Motorn läste tillbaka den nya
+  versionen direkt, medan en annan inloggning fick den gamla (revision 10 i stället för 11) på tre
+  läsningar i rad. Jämför `revision` och vänta en minut innan en sida döms som oflyttad.
+- **`physicalProperties` går från att saknas till att vara tomt (`{}`)** på sidor som aldrig har
+  skrivits med det här receptet. Inget innehåll ändras, och kontrollen räknar dem som lika.
+- ☠️ **Städjobbet går inte när schemat säger.** Det står 04:58 UTC, men GitHub startade det
+  11:25–13:52 den 25–28 december. Den 28 hann VEVOR:s fönster öppna och jobbet tog inte bort
+  någonting. Starta `prune-customizations.yml` för hand efter en flytt, minst fem minuter efter den
+  sista skrivningen och utanför synkfönstren. Det tog under tre minuter.
+
 ☠️ **En flytt flyttar lasten, den minskar den inte.** Storlek och Mått växte tillsammans från 924 val
 den 11 december till 1 112 den 28 december, och båda rymmer 2 000. Går det lika fort räcker det till
 mitten av mars. Nästa steg är då fler namn: Längd, Bredd, Höjd och Diameter för ensamma mått, när det
