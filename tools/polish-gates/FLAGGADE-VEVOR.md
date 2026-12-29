@@ -1912,3 +1912,16 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 - `32a44ebb` inversionsbord som marknadsförs för att avlasta rygg och nerver: möjlig medicinteknik, väntar på Leonards beslut (jämför `464a5e6a`).
 - `e4492b97` domkraft till husbil: antalet domkrafter i förpackningen framgår inte, och höjderna säger emot varandra.
 - `1b1fc135` destillationsset i glas: destillationsutrustning (jämför spritapparatregeln), väntar på Leonards beslut.
+
+## Utkast som hålls efter genomgången 2026-12-29
+
+- `928c4f0c` alkoholdestillator: spritapparat, publiceras aldrig.
+- `64068114` `7f9f6928` `c43acf26` `a90c3ee5` flaggade medicinteknik (duschstol, medicinsk vagn, ortopedisk bädd, matta): kräver Leonards ja.
+- `935a56fc` elektrisk sjukhussäng: möjlig medicinteknik, kräver Leonards ja.
+- `1d66b2b7` `55068bd7` snurrstolar marknadsförda för autistiska barn: möjlig medicinteknik, kräver Leonards ja.
+- `6f20bf16` värmelampa för sprutbox: AC 110 V.
+- `e91ab2c4` `d2655032` `73c500c8` `86f9fdd0` elvaror utan angiven spänning (pizzaugn, två luftmattor, köksmaskin).
+- `8fbc6db7` `b8d20191` `3d5b82ef` `ad2d09ff` `9e60e8b3` färre än fem rena bilder.
+- `ffeb875f` fiolset: de bruna färgvalen har inga egna bilder (familjeregeln).
+- `961b2604` digital avläsning: bilderna bär AI-märkning och engelsk rubrik.
+- `9fd7afc5` rullpall: utkastet har noll bilder.

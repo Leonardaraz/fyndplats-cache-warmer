@@ -7182,3 +7182,14 @@ beslut — se den samlade frågan om detta.
 - `59981199` sidoväggar: väggbredden säger emot sig (302 cm i texten, 352 cm i rubriken och måttbilden), och antalet ringar likaså (40 eller 48).
 - `6d7620c3` pergoladuk: längden säger emot sig (488 cm i texten, 5,48 m i passformsbilden), och antalet i förpackningen (2 eller 1).
 - `1e08c94d` hortensia: huvudbilden visar två plantor medan innehållslistan säger en.
+
+## Utkast som hålls efter genomgången 2026-12-29
+
+- `468fa643` `560872aa` `3e13e6ec` `61981c46` `4a72d9ce` minikylskåp: energimärkningen saknas i källan.
+- `c39369cb` dryckeskyl, `efca618b` `34fddb92` vinkylar: energimärkningen saknas i källan.
+- `1c5e8fda` minitorktumlare: energimärkningen saknas i källan.
+- `489d3fb6` träbänk: samma vara som den publicerade `e1a1b0db`.
+- `d1833d18` hörnskrivbord med eluttag: amerikansk spänning.
+- `944ec1db` `a0010907` `9ef72cf4` bollkastare för hund: amerikansk nätadapter i lådan, väntar på Leonards beslut.
+- `efdaa563` `2e854898` `5ce1c7ed` djurbostäder: faller i djurbostadsgrinden (FAIL). Pensioneras först efter Leonards ja.
+- `b63d9c17` `cbe4e749` `dc7f9e55` `52704c29` `6445e19e` djurbostäder: djurbostadsgrinden säger HOLD, kvar som utkast.
