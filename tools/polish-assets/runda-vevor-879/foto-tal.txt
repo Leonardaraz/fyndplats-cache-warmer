@@ -1,0 +1,34 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+33fe8ba3 0,9 mått ur valens namn, omräknat från fot och mil
+33fe8ba3 15 mått ur valens namn, omräknat från fot och mil
+33fe8ba3 1,5 mått ur valens namn, omräknat från fot och mil
+33fe8ba3 30 mått ur valens namn, omräknat från fot och mil
+33fe8ba3 3 mått ur valens namn, omräknat från fot och mil
+33fe8ba3 7,3 mått ur valens namn, omräknat från fot och mil
+33fe8ba3 0,10 mått ur valens namn, omräknat från fot och mil
+33fe8ba3 0,25 mått ur valens namn, omräknat från fot och mil
+33fe8ba3 0,15 mått ur valens namn, omräknat från fot och mil
+33fe8ba3 4 mått ur valens namn, omräknat från fot och mil
+33fe8ba3 6 mått ur valens namn, omräknat från fot och mil
+33fe8ba3 10 mått ur valens namn, omräknat från fot och mil
+33fe8ba3 50 mått ur valens namn, omräknat från fot och mil
+33fe8ba3 100 mått ur valens namn, omräknat från fot och mil
+33fe8ba3 5 mått ur valens namn, omräknat från fot och mil
+33fe8ba3 24 mått ur valens namn, omräknat från fot och mil
+956e8d39 40 mått ur valens namn, omräknat till metriskt
+956e8d39 15 mått ur valens namn, omräknat till metriskt
+956e8d39 16 mått ur valens namn, omräknat till metriskt
+956e8d39 48 mått ur valens namn, omräknat till metriskt
+956e8d39 198 mått ur valens namn, omräknat till metriskt
+956e8d39 393,6 mått ur valens namn, omräknat till metriskt
+956e8d39 1 mått ur valens namn, omräknat till metriskt
+956e8d39 1,2 mått ur valens namn, omräknat till metriskt
+956e8d39 5 mått ur valens namn, omräknat till metriskt
+956e8d39 10 mått ur valens namn, omräknat till metriskt
+a34a2c79 390 höjder och antal ur valens namn
+a34a2c79 400 höjder och antal ur valens namn
+a34a2c79 450 höjder och antal ur valens namn
+a34a2c79 530 höjder och antal ur valens namn
+a34a2c79 1 höjder och antal ur valens namn
+a34a2c79 2 höjder och antal ur valens namn
