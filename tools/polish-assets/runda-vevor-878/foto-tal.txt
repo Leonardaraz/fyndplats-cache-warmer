@@ -1,0 +1,26 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+74e579c4 270 600 lbs för en ramp omräknat till cirka 270 kg
+74e579c4 540 1200 lbs för paret omräknat till cirka 540 kg
+74e579c4 98,5 985 mm omräknat till cm
+74e579c4 2 två ramper
+02de570f 3 tre steg enligt texten om gaslyften
+02de570f 5 fem hjul räknade på fotot
+02de570f 54 54 x 54 cm produktstorlek
+38ea6338 3 tre motståndsband
+38ea6338 4 skumrulle med fyra positioner
+38ea6338 2 två längdnivåer
+f2d34995 136 136,08 kg avrundat
+d34ebe35 150 1499 mm omräknat till cirka 150 cm
+62a8f794 61 mått ur valens namn, omräknat till metriskt
+62a8f794 91 mått ur valens namn, omräknat till metriskt
+62a8f794 122 mått ur valens namn, omräknat till metriskt
+62a8f794 15 mått ur valens namn, omräknat till metriskt
+62a8f794 30 mått ur valens namn, omräknat till metriskt
+62a8f794 24 mått ur valens namn, omräknat till metriskt
+62a8f794 36 mått ur valens namn, omräknat till metriskt
+62a8f794 48 mått ur valens namn, omräknat till metriskt
+62a8f794 50 mått ur valens namn, omräknat till metriskt
+62a8f794 100 mått ur valens namn, omräknat till metriskt
+62a8f794 5 mått ur valens namn, omräknat till metriskt
+62a8f794 19 mått ur valens namn, omräknat till metriskt

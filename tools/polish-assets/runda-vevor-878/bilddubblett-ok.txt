@@ -1,0 +1,19 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+74e579c4 1 5 sedda från olika håll
+02de570f 3 5 sedd från olika håll
+02de570f 1 3 olika vinklar
+f2d34995 3 5 olika lutning
+f2d34995 5 6 med och utan kudde
+d34ebe35 3 4 sedd från olika håll
+3d9724d1 1 5 sedd från olika håll
+62a8f794 1 7 olika storlekar
+62a8f794 1 12 olika storlekar
+62a8f794 1 17 olika storlekar
+62a8f794 1 22 olika storlekar
+62a8f794 7 12 olika storlekar
+62a8f794 7 17 olika storlekar
+62a8f794 7 22 olika storlekar
+62a8f794 12 17 olika storlekar
+62a8f794 12 22 olika storlekar
+62a8f794 17 22 olika storlekar
+62a8f794 4 6 olika vinklar
