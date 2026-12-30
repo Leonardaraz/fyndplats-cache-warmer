@@ -1,0 +1,29 @@
+{
+ "namn": "vevor-881",
+ "rader": [
+  {
+   "kort": "dd7f58f9",
+   "pid": "dd7f58f9-0e0a-4b61-88aa-914c52c8e8d1",
+   "bort": [
+    "Hem & Inredning",
+    "Hem & Inredning > Mattor"
+   ],
+   "behall": [
+    "Sport & Fritid",
+    "Sport & Fritid > Båt & vattensport"
+   ]
+  },
+  {
+   "kort": "4112eb63",
+   "pid": "4112eb63-2c87-4216-a389-dd39d0602c43",
+   "bort": [
+    "Bil & Garage",
+    "Bil & Garage > Domkrafter & billyftar"
+   ],
+   "behall": [
+    "Verktyg & Maskiner",
+    "Verktyg & Maskiner > Lyft & transport"
+   ]
+  }
+ ]
+}
