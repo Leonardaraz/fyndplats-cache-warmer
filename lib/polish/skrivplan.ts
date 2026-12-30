@@ -31,6 +31,7 @@
 
 import { idPerNamn, lasKategoritradet, type KategoriNod } from "@/lib/wix/kategoritrad";
 import { saknadeTypkategorier } from "@/lib/polish/typkategori";
+import { UPPLOSTA } from "@/lib/polish/typregler";
 import { WIX_MAX_BILDER_PER_PRODUKT } from "../wix/limits";
 import { lasMedKostnad, variantMedKostnad } from "../wix/produkt-kostnad";
 import { MODELLNR } from "./modellnummer";
@@ -502,7 +503,17 @@ export async function stegKategorier(plan: Skrivplan, wix: WixAnrop, torr: boole
       sammanfattning: "0 skrivna",
     };
   }
-  const saknas = [...new Set(plan.produkter.flatMap((p) => p.kat).filter((n) => !idn.has(n)))];
+  const namnen = [...new Set(plan.produkter.flatMap((p) => p.kat))];
+  const upplosta = namnen.filter((n) => UPPLOSTA[n] && trad.some((k) => k.namn === n && !k.synlig));
+  if (upplosta.length) {
+    return {
+      ok: false,
+      rader: [],
+      avbrutet: `${upplosta.map((n) => `${n} är upplöst: ${UPPLOSTA[n]}`).join("; ")} — ingenting skrivet`,
+      sammanfattning: "0 skrivna",
+    };
+  }
+  const saknas = namnen.filter((n) => !idn.has(n));
   if (saknas.length) {
     // ☠️ Ett okänt namn skriver INGENTING — inte ens för de andra produkterna.
     return {

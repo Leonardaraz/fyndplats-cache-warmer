@@ -31,6 +31,13 @@ egen sida. Räkna länkarna från varornas brödsmulor före och efter för varj
 från Google, och ge sorten en samling när en sådan sida annars tappar. Så fick Sittbänkar &
 förvaringsbänkar samlingen Sittpuffar & fotpallar (82 länkar hade annars blivit 48).
 
+Sorterna har ingen egen prissida (/under-1000-kr/barstolar leder till /kategori/barstolar).
+66 av de 88 hade annars fått en sida till med nästan samma varor, som tävlat om samma ord. De
+äldre kategoriernas prissidor är kvar (`harPrissida` i butikens `lib/typsidor.ts`).
+
+Verktyg & Hemmafix och Bil & Cykel ligger kvar som dolda i Wix. En polerplan som ändå pekar dit
+stoppas i torrkörningen, med besked om vart varan ska (`UPPLOSTA` i `lib/polish/typregler.ts`).
+
 ## En ny sortssida: så gör du
 
 1. Regeln i `lib/polish/typregler.ts` (motorn) med ett riktigt varunamn i provet. Den fyller

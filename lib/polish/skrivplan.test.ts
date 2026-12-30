@@ -462,6 +462,26 @@ describe("stegKategorier", () => {
     expect(anrop.some((a) => a.sokvag.includes("add-items"))).toBe(false);
   });
 
+  // Runda S20: Verktyg & Hemmafix är upplöst. Wix behåller den som dold, så
+  // namnet finns kvar i trädet, och varan hade hamnat i en sida ingen ser.
+  it("☠️ en upplöst kategori stoppar planen när den är dold, och säger vart varan ska", async () => {
+    const trad = (visible: boolean) => ({
+      categories: [
+        ...KATEGORIER.categories,
+        { id: "kat-vm", name: "Verktyg & Maskiner" },
+        { id: "kat-vh", name: "Verktyg & Hemmafix", visible, parentCategory: { id: "kat-vm" } },
+      ],
+    });
+    const p = plan([produkt({ kat: ["Verktyg & Maskiner", "Verktyg & Hemmafix"] })]);
+    const dold = fakeWix(() => trad(false));
+    const u = await stegKategorier(p, dold.wix, true);
+    expect(u.ok).toBe(false);
+    expect(u.avbrutet).toMatch(/Verktyg & Hemmafix är upplöst: .*Elverktyg.*ingenting skrivet/);
+    expect(dold.anrop.some((a) => a.sokvag.includes("add-items"))).toBe(false);
+    // Före rundan är den synlig, och då går planen igenom som förut.
+    expect((await stegKategorier(p, fakeWix(() => trad(true)).wix, true)).ok).toBe(true);
+  });
+
   it("kopplar per kategori med Wix Stores app-id, och ALREADY_EXISTS räknas som kopplad", async () => {
     const andra = produkt({ kort: "2b3c4d5e", pid: "2b3c4d5e-0000-4000-8000-000000000001", slug: "andra", sku: "FP-andra", kat: ["Hem & Inredning", "Möbler"] });
     const { wix, anrop } = fakeWix((a) => {

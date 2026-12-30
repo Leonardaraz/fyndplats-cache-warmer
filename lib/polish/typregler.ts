@@ -134,6 +134,15 @@ export const TYPREGLER: readonly Typregel[] = [
   { kategori: "Kabelskydd", avdelning: "Företag & Proffs", samling: "Butik, evenemang & trafik", ord: /kabelskydd|kabelramp|kabelbro/ },
 ]
 
+/**
+ * Kategorier som runda S20 löste upp, och vart varorna ska i stället. Wix behåller
+ * dem som dolda, så namnet går att slå upp, men ingen kund ser sidan.
+ */
+export const UPPLOSTA: Readonly<Record<string, string>> = {
+  "Verktyg & Hemmafix": "välj varans egen sida, till exempel Handverktyg, Elverktyg eller Verktygstillbehör",
+  "Bil & Cykel": "välj Cyklar & cykeltillbehör",
+};
+
 const SLUT =
   /(?<![\p{L}\p{N}_])(?:med|för|i|på|till|och|av|utan|från|under|över|mot|vid|som|samt|inklusive|inkl|per|eller|ur|åt|plus|om)(?![\p{L}\p{N}_])/iu;
 
