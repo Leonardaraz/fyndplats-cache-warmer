@@ -1,0 +1,9 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+45dafe25 190 1905 mm omräknat till cm
+1e5d331c 180 1805 mm omräknat till cm
+1e5d331c 185 1850 mm omräknat till cm
+5b136780 2,0 källan skriver 2.0 Ah med punkt
+169ea86b 3 namnet säger trippelfällbara
+1e5d331c 4 bild 1 och 4: två fötter med två hjul var
+41c635d7 2 namnet säger dubbla korgar
