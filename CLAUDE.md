@@ -10847,7 +10847,8 @@ Google-flödet läser samma lista.
   (`components/sasongsslut.tsx`).
 - **Prissidorna**: en ny sort har ingen egen (`harPrissida`). 66 av 88 hade annars fått en sida till
   med nästan samma varor. De äldre kategoriernas är kvar, för de har klick från Google.
-- **Google-flödet**: `product_type` är oförändrat (avdelning och samling). Googles egen kategori
+- **Google-flödet**: `product_type` byts på ungefär 1 000 varor: de som flyttar, och namnbytet på cyklarna.
+  En vara som bara får en egen sort behåller sin samling där (`taxonomyFor`). Googles egen kategori
   blev exaktare på 1 444 varor. `lib/feed/djupare-kategori.ts` bär reglerna från Verktyg & Hemmafix,
   som är upplöst.
 
