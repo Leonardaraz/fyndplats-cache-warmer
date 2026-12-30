@@ -32,12 +32,13 @@ const varmade = new Set<string>();
 //
 // Bara samma foto (samma fil-id), bara en bild som faktiskt är hämtad och
 // minst 250 px bred (sökförslagens 46 px-ruta duger inte i en bildruta på
-// 544 px), och bara en stund efter trycket. Gränsen var 300 px tills kortets
-// bild på datorn började hämtas i exakt rutans bredd, 259 eller 265 px
-// (lib/bild-sizes.ts, 2026-11-25): med 300 hade datorn tappat kortets bild.
+// 544 px), och bara en stund efter trycket. ☠️ Gränsen ska ligga under kortets
+// bild på datorn, som hämtas i exakt rutans bredd: 247 px (KORT_DATOR i
+// lib/bild-sizes.ts). Ligger den över tappar datorn kortets bild, och rutan
+// står tom efter trycket. Den var 300 till 2026-11-25 och 250 till 2026-12-30.
 const KORTBILD_GALLER_MS = 15_000;
 /** Minsta bredd för en redan hämtad bild i produktsidans stora bildruta. Galleriets förhandsbild (components/gallery.tsx) har samma gräns. */
-export const KORTBILD_MINSTA_BREDD = 250;
+export const KORTBILD_MINSTA_BREDD = 240;
 let kortbild: { nyckel: string; url: string; nar: number } | null = null;
 
 /** Utdatabredden i en Wix-adress: sista w_ (en crop-del har sin egen w_ före). */

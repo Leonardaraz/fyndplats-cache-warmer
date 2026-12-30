@@ -21,7 +21,7 @@ import {
   FAST_FRAN,
   HERO_SIZES,
   HJALTE_DATOR,
-  KORT_DATOR,
+  KORT_DATOR, KORT_TELEFON,
   TILE_SIZES,
   kortSizes,
 } from "./bild-sizes.ts";
@@ -81,9 +81,10 @@ const MARGINAL = 2 * tal(/\n:root\{--sidkant:(\d+)px\}/, "--sidkant");
 const KANT_TILL = tal(/\n@media\(max-width:(\d+)px\)\{:root\{--sidkant:\d+px\}\}/, "telefonens --sidkant");
 const MARGINAL_MOBIL = 2 * tal(/\n@media\(max-width:\d+px\)\{:root\{--sidkant:(\d+)px\}\}/, "telefonens --sidkant");
 const marg = (vw: number) => (vw <= KANT_TILL ? MARGINAL_MOBIL : MARGINAL);
-const KORT_GAP = tal(/\n\.prodgrid\{display:grid;grid-template-columns:repeat\(4,1fr\);gap:\d+px (\d+)px\}/, ".prodgrid gap");
-const KORT_GAP_LUFTIG = tal(/\n\.alla-prod \.prodgrid\{gap:\d+px (\d+)px\}/, ".alla-prod .prodgrid gap");
-const KORT_RAM = tal(/@media\(min-width:881px\)\{\s*\.prod:not\(\.auction-card\):not\(\.blogg-kort\) \.pimg\{border:(\d+)px solid/, "kortets ram");
+const KORT_GAP = tal(/\n\.prodgrid\{display:grid;grid-template-columns:repeat\(4,1fr\);gap:(\d+)px\}/, ".prodgrid gap");
+const KORT_GAP_LUFTIG = tal(/\n\.alla-prod \.prodgrid\{gap:(\d+)px\}/, ".alla-prod .prodgrid gap");
+// Luften mellan kortets kant och fotot, lika stor i varje bredd (2026-12-30).
+const KORT_LUFT = tal(/\n\.prod\{display:flex;flex-direction:column;padding:\d+px (\d+)px \d+px;/, "kortets luft i sidled");
 const PDP_GAP = tal(/\n\.pdp\{display:grid;grid-template-columns:1fr 1fr;gap:(\d+)px;/, ".pdp gap");
 const HJALTE_RAM = tal(/\n\.gallery \.gmain\{[^}]*border:(\d+)px solid/, ".gmain ram");
 
@@ -94,8 +95,9 @@ test("☠️ rutornas mått på datorn är layoutens: ändras CSS:en ska bildbre
   assert.equal(MARGINAL, 52);
   assert.equal(MARGINAL_MOBIL, 32);
   assert.equal(KANT_TILL, 600);
-  // Fyra kort i sidans bredd, minus ramen på var sida.
-  assert.equal((SIDA - MARGINAL - 3 * KORT_GAP) / 4 - 2 * KORT_RAM, KORT_DATOR);
+  // Fyra kort i sidans bredd, minus luften på var sida om fotot.
+  assert.equal((SIDA - MARGINAL - 3 * KORT_GAP) / 4 - 2 * KORT_LUFT, KORT_DATOR);
+  assert.equal(KORT_DATOR, 247);
   // Två spalter på produktsidan, minus ramen runt bilden.
   assert.equal((SIDA - MARGINAL - PDP_GAP) / 2 - 2 * HJALTE_RAM, HJALTE_DATOR);
   for (const b of [KORT_DATOR, HJALTE_DATOR]) assert.ok(Number.isInteger(b), `${b} är inte ett heltal: då kan filen aldrig bli exakt`);
@@ -103,20 +105,20 @@ test("☠️ rutornas mått på datorn är layoutens: ändras CSS:en ska bildbre
 
 test("☠️ /alla-produkter och /rea: luftigt rutnät, och bilden ritas ändå pixel för pixel i kortets fil", () => {
   // Leonard 2026-11-25: de två sidorna ska ha sina 28 px i sidled. Bildrutan är
-  // då 259 px, och kortets fil 265. Skalas filen ned till rutan blir den
-  // suddig (2 % för bred: 93 % av den gamla bildens kantskärpa), och en egen
-  // fil på 259 px återanvänds inte av Chrome när 265-filen redan ligger i
+  // då 241 px, och kortets fil 247. Skalas filen ned till rutan blir den
+  // suddig (en fil som nästan passar är det suddigaste som finns), och en egen
+  // fil på 241 px återanvänds inte av Chrome när 247-filen redan ligger i
   // minnet. Därför ritas bilden i sin egen storlek och rutan skär bort kanten.
   assert.equal(KORT_GAP_LUFTIG, 28, ".alla-prod .prodgrid ska ha 28 px i sidled");
-  const ruta = (SIDA - MARGINAL - 3 * KORT_GAP_LUFTIG) / 4 - 2 * KORT_RAM;
-  assert.equal(ruta, 259);
+  const ruta = (SIDA - MARGINAL - 3 * KORT_GAP_LUFTIG) / 4 - 2 * KORT_LUFT;
+  assert.equal(ruta, 241);
   // Kanten som skärs bort är ett helt antal pixlar på var sida: annars hamnar
   // bilden mellan två pixlar, och en halv pixel fel är också en omskalning.
   const kant = (KORT_DATOR - ruta) / 2;
   assert.equal(kant, 3);
   assert.ok(Number.isInteger(kant) && kant > 0 && kant / KORT_DATOR < 0.02, "högst 2 % av bilden skärs bort i en kant");
   const regler = css.replace(/\/\*[\s\S]*?\*\//g, "");
-  const m = regler.match(/@media\(min-width:(\d+)px\)\{\s*\.alla-prod \.prodgrid \.pimg-slide\{overflow:hidden\}\s*\.alla-prod \.prodgrid \.prod:not\(\.auction-card\):not\(\.blogg-kort\) \.pimg img\{([^}]*)\}\s*\}/);
+  const m = regler.match(/@media\(min-width:(\d+)px\)\{\s*\.alla-prod \.prodgrid \.pimg-slide\{overflow:hidden\}\s*\.alla-prod \.prodgrid \.prod \.pimg img\{([^}]*)\}\s*\}/);
   assert.ok(m, "regeln som ritar bilden i sin egen storlek saknas i app/globals.css");
   // Samma gräns som `sizes`: där sidan blir fast bred.
   assert.equal(Number(m[1]), FAST_FRAN);
@@ -126,7 +128,7 @@ test("☠️ /alla-produkter och /rea: luftigt rutnät, och bilden ritas ändå 
     `width:${KORT_DATOR}px!important;height:${KORT_DATOR}px!important;max-width:none!important;left:calc((100% - ${KORT_DATOR}px)/2)!important;top:calc((100% - ${KORT_DATOR}px)/2)!important;right:auto!important;bottom:auto!important`,
   );
   // ☠️ max-width:none: grundregeln img{max-width:100%} höll annars bilden på rutans bredd,
-  // och den ritades 259 px bred, förskjuten 3 px (provet mot det första bygget fällde det).
+  // och den ritades i rutans bredd, förskjuten 3 px (provet mot det första bygget fällde det).
   assert.match(regler, /\nimg\{display:block;max-width:100%\}/);
   // Rutan skär: utan overflow:hidden hade bilden stuckit ut över ramen.
   assert.match(regler, /\n\.prod \.pimg\{aspect-ratio:1;position:relative;overflow:hidden;/);
@@ -149,8 +151,8 @@ test("☠️ /alla-produkter och /rea: luftigt rutnät, och bilden ritas ändå 
     .filter((x) => /(?:^|;)\s*(?:gap|column-gap|grid-template-columns)\s*:/.test(x[2]))
     .map((x) => `${x[1].trim()}{${x[2]}}`);
   assert.deepEqual(egna, [
-    ".prodgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 20px}",
-    ".alla-prod .prodgrid{gap:38px 28px}",
+    ".prodgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}",
+    ".alla-prod .prodgrid{gap:28px}",
     // Kategorisidan på dator: tre kort i tre av de fyra kolumnerna, bredvid
     // filtren. lib/kategori-dator.test.ts räknar ut att kortet är lika brett.
     ".kat-lista .prodgrid.listgrid{grid-template-columns:repeat(3,minmax(0,1fr))}",
@@ -159,11 +161,12 @@ test("☠️ /alla-produkter och /rea: luftigt rutnät, och bilden ritas ändå 
   assert.equal(kortSizes.length, 1);
 });
 
-test("☠️ srcset har rutornas bredder i 1x och 2x, och next.config.ts har samma listor", () => {
-  for (const b of [KORT_DATOR, HJALTE_DATOR]) {
-    assert.ok(KANDIDATER.includes(b), `${b} saknas`);
-    assert.ok(KANDIDATER.includes(2 * b), `${2 * b} saknas`);
-  }
+test("☠️ srcset har rutornas bredder, och next.config.ts har samma listor", () => {
+  for (const b of [KORT_DATOR, HJALTE_DATOR, 2 * HJALTE_DATOR, KORT_TELEFON]) assert.ok(KANDIDATER.includes(b), `${b} saknas`);
+  // ☠️ Kortets dubbla bredd (494) står INTE i listan (2026-12-30): då hade varje
+  // telefon valt den i stället för 530, som de redan hämtar, och varje kortbild
+  // hade fått göras om hos Wix vid första besöket.
+  assert.ok(!KANDIDATER.includes(2 * KORT_DATOR));
   assert.deepEqual(KANDIDATER, [...KANDIDATER].sort((a, b) => a - b), "bredderna står i storleksordning");
   assert.equal(new Set(KANDIDATER).size, KANDIDATER.length);
   // Next: de små bredderna ska alla vara mindre än den minsta stora.
@@ -178,14 +181,15 @@ test("☠️ srcset har rutornas bredder i 1x och 2x, och next.config.ts har sam
   assert.deepEqual(lista("deviceSizes"), [...BILD_BREDDER_STORA]);
 });
 
-test("☠️ på datorn väljs en fil som är exakt så bred som rutan, i 1x och 2x", () => {
+test("☠️ på datorn väljs en fil som är exakt så bred som rutan", () => {
   // Från 1180 px är sidan fast: en bärbar, en stor skärm och en surfplatta på tvären.
   for (const vw of [1180, 1280, 1366, 1440, 1536, 1728, 1920, 2560, 3840]) {
-    for (const dpr of [1, 2]) {
-      assert.equal(vald(kortSizes(true), vw, dpr), KORT_DATOR * dpr, `kort ${vw}@${dpr}`);
-      assert.equal(vald(kortSizes(false), vw, dpr), KORT_DATOR * dpr, `kort ensam ${vw}@${dpr}`);
-      assert.equal(vald(HERO_SIZES, vw, dpr), HJALTE_DATOR * dpr, `hjälte ${vw}@${dpr}`);
-    }
+    assert.equal(vald(kortSizes(true), vw, 1), KORT_DATOR, `kort ${vw}`);
+    assert.equal(vald(kortSizes(false), vw, 1), KORT_DATOR, `kort ensam ${vw}`);
+    for (const dpr of [1, 2]) assert.equal(vald(HERO_SIZES, vw, dpr), HJALTE_DATOR * dpr, `hjälte ${vw}@${dpr}`);
+    // Kortet i 2x: 750 px, 1,52 gånger det som ritas. Mätt 2026-12-30 på tio
+    // foton: 95 % av den exakta filens kantskärpa, mot 83 % med 530-filen.
+    assert.equal(vald(kortSizes(true), vw, 2), 750, `kort ${vw}@2`);
   }
 });
 
@@ -197,8 +201,9 @@ test("☠️ vid zoom och skalning väljs en fil som är 1,5–2 gånger det som
   // tillsammans, och en Mac (2x) på 80, 90 och 110 %.
   const vanliga = [0.75, 0.8, 0.9, 1.1, 1.125, 1.25, 1.35, 1.375, 1.5, 1.6, 1.8, 2.2, 2.5];
   const fall = [
-    ["kort", kortSizes(true), KORT_DATOR, [...vanliga, 1.75]],
-    ["kort ensam", kortSizes(false), KORT_DATOR, [...vanliga, 1.75]],
+    // 75 % zoom står för sig nedan: mellan 247 och 384 finns ingen fil.
+    ["kort", kortSizes(true), KORT_DATOR, [...vanliga.filter((d) => d !== 0.75), 1.75, 2, 3]],
+    ["kort ensam", kortSizes(false), KORT_DATOR, [...vanliga.filter((d) => d !== 0.75), 1.75, 2, 3]],
     // Huvudbilden har ingen bredd mellan 1200 och 1920: 160 % på en Mac
     // (1,6 dppx) får 1920 (2,21x) och står därför inte här, liksom 175 %.
     ["hjälte", HERO_SIZES, HJALTE_DATOR, vanliga.filter((d) => d !== 1.6)],
@@ -212,6 +217,8 @@ test("☠️ vid zoom och skalning väljs en fil som är 1,5–2 gånger det som
       }
     }
   }
+  // Kortet på 75 % zoom: 384 för 185 px, 2,07 gånger. Hellre det än 247 (1,33x).
+  assert.equal(vald(kortSizes(true), 1920, 0.75), 384);
   // Det Leonard såg: 90 % zoom. Förut 265 och 530, nu 384 och 828.
   assert.equal(vald(kortSizes(true), 2133, 0.9), 384);
   assert.equal(vald(HERO_SIZES, 2133, 0.9), 828);
@@ -222,7 +229,7 @@ test("☠️ vid zoom och skalning väljs en fil som är 1,5–2 gånger det som
   assert.equal(vald(HERO_SIZES, 1280, 1.5), 1200);
 });
 
-test("zoomens villkor står bara i datorns gren, och 1x och 2x säger rutan", () => {
+test("zoomens villkor står bara i datorns gren", () => {
   for (const s of [kortSizes(true), kortSizes(false), HERO_SIZES]) {
     const delar = s.split(",").map((d) => d.trim());
     const forsta = delar.findIndex((d) => d.includes("resolution"));
@@ -232,21 +239,21 @@ test("zoomens villkor står bara i datorns gren, och 1x och 2x säger rutan", ()
     // Inget vw i datorns del: Next läser vw-termerna för att stryka kandidater.
     assert.ok(delar.slice(forsta).every((d) => !/vw/.test(d)), s);
   }
-  const ex = "(-webkit-device-pixel-ratio:1) 265px, (-webkit-device-pixel-ratio:2) 265px";
-  assert.ok(kortSizes(true).endsWith(`(resolution:1dppx) 265px, (resolution:2dppx) 265px, ${ex}, 424px`), kortSizes(true));
+  // Kortet: rutan i 1x, annars en större fil. Huvudbilden: rutan i 1x och 2x.
+  assert.ok(kortSizes(true).endsWith("(resolution:1dppx) 247px, (-webkit-device-pixel-ratio:1) 247px, 375px"), kortSizes(true));
   assert.ok(
     HERO_SIZES.endsWith("(resolution:1dppx) 542px, (resolution:2dppx) 542px, (-webkit-device-pixel-ratio:1) 542px, (-webkit-device-pixel-ratio:2) 542px, (min-resolution:1.45dppx) 800px, 868px"),
     HERO_SIZES,
   );
 });
 
-test("Safari före 16 (utan `resolution`) får rutans fil vid 1x och 2x genom -webkit-villkoren", () => {
+test("Safari före 16 (utan `resolution`) får samma filer genom -webkit-villkoren", () => {
   // En webbläsare som inte förstår ett villkor räknar det som falskt. Stryk
-  // resolution-villkoren och räkna som den: 1x och 2x ska ändå bli exakta.
+  // resolution-villkoren och räkna som den: filerna ska ändå bli desamma.
   const utanResolution = (s: string) => s.split(", ").filter((d) => !/^\((min-)?resolution:/.test(d)).join(", ");
   for (const vw of [1180, 1440, 1920]) {
     for (const dpr of [1, 2]) {
-      assert.equal(vald(utanResolution(kortSizes(true)), vw, dpr), KORT_DATOR * dpr, `kort ${vw}@${dpr}`);
+      assert.equal(vald(utanResolution(kortSizes(true)), vw, dpr), vald(kortSizes(true), vw, dpr), `kort ${vw}@${dpr}`);
       assert.equal(vald(utanResolution(HERO_SIZES), vw, dpr), HJALTE_DATOR * dpr, `hjälte ${vw}@${dpr}`);
     }
   }
@@ -275,30 +282,30 @@ test("bildrutorna: 35 % av galleriets bredd på telefon, 36 % upp till 760 px (.
 test("kortet: rutnätets kolumnbredd i varje brytpunkt", () => {
   // .prodgrid.listgrid upp till 540 px: inom sidans marginal, 12 px mellanrum.
   const listGap = tal(/\.prodgrid\.listgrid\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\);gap:\d+px (\d+)px\}/, ".prodgrid.listgrid gap");
-  for (const vw of [360, 390, 414, 430, 540]) nara(visad(kortSizes(true), vw), (vw - MARGINAL_MOBIL - listGap) / 2, `två kort ${vw}`);
+  const luft = 2 * KORT_LUFT;
+  for (const vw of [360, 390, 414, 430, 540]) nara(visad(kortSizes(true), vw), (vw - MARGINAL_MOBIL - listGap) / 2 - luft, `två kort ${vw}`);
   // Ett kort i full bredd.
-  nara(visad(kortSizes(false), 390), 390 - MARGINAL_MOBIL, "ett kort 390");
-  // Två kort med 20 px mellanrum, upp till 900 px. Från 881 px har kortet ram,
-  // och strängen säger då två pixlar mer än rutan, aldrig mindre.
-  for (const vw of [541, 600, 601, 768, 880]) nara(visad(kortSizes(true), vw), (vw - marg(vw) - KORT_GAP) / 2, `två kort ${vw}`);
-  // Fyra kort med ram, upp till 1179 px, och sedan fast bredd.
-  for (const vw of [901, 1000, 1100, 1179]) nara(visad(kortSizes(true), vw), (vw - MARGINAL - 3 * KORT_GAP) / 4 - 2 * KORT_RAM, `fyra kort ${vw}`);
+  nara(visad(kortSizes(false), 390), 390 - MARGINAL_MOBIL - luft, "ett kort 390");
+  // Två kort med 20 px mellanrum, upp till 900 px.
+  for (const vw of [541, 600, 601, 768, 880, 900]) nara(visad(kortSizes(true), vw), (vw - marg(vw) - KORT_GAP) / 2 - luft, `två kort ${vw}`);
+  // Fyra kort upp till 1179 px, och sedan fast bredd.
+  for (const vw of [901, 1000, 1100, 1179]) nara(visad(kortSizes(true), vw), (vw - MARGINAL - 3 * KORT_GAP) / 4 - luft, `fyra kort ${vw}`);
   for (const vw of [1180, 1181, 1440, 1920, 2560]) assert.equal(visad(kortSizes(true), vw), KORT_DATOR);
 });
 
 test("/alla-produkter och /rea: samma kort, men tre i bredd mellan 761 och 900 px", () => {
   // Rutnätet där har egna regler i smala fönster. Strängen är kortets vanliga,
   // och den får säga mer än rutan men aldrig märkbart mindre.
-  assert.match(css, /@media\(max-width:900px\)\{\.alla-prod \.prodgrid\{grid-template-columns:repeat\(3,1fr\);gap:28px 20px\}\}/);
-  assert.match(css, /@media\(max-width:760px\)\{\.alla-prod \.prodgrid\{grid-template-columns:repeat\(2,1fr\);gap:24px 16px\}\}/);
+  assert.match(css, /@media\(max-width:900px\)\{\.alla-prod \.prodgrid\{grid-template-columns:repeat\(3,1fr\);gap:20px\}\}/);
+  assert.match(css, /@media\(max-width:760px\)\{\.alla-prod \.prodgrid\{grid-template-columns:repeat\(2,1fr\);gap:16px\}\}/);
   const s = kortSizes(true);
-  for (const vw of [761, 800, 900]) assert.ok(visad(s, vw) >= (vw - MARGINAL - 2 * 20) / 3, `tre kort ${vw}`);
+  for (const vw of [761, 800, 900]) assert.ok(visad(s, vw) >= (vw - MARGINAL - 2 * 20) / 3 - 2 * KORT_LUFT, `tre kort ${vw}`);
   // Två kort med 16 px mellanrum: rutan är 2 px bredare än strängen säger (0,7 %).
-  for (const vw of [600, 760]) assert.ok((vw - marg(vw) - 16) / 2 - visad(s, vw) <= 2, `två kort ${vw}`);
+  for (const vw of [600, 760]) assert.ok((vw - marg(vw) - 16) / 2 - 2 * KORT_LUFT - visad(s, vw) <= 2, `två kort ${vw}`);
   // Fyra kort från 901 px, med 28 px mellanrum: rutan är 6 px smalare än
   // strängen säger. Filen blir aldrig för liten, och högst 6 px för stor.
   for (const vw of [901, 1000, 1179]) {
-    const ruta = (vw - MARGINAL - 3 * KORT_GAP_LUFTIG) / 4 - 2 * KORT_RAM;
+    const ruta = (vw - MARGINAL - 3 * KORT_GAP_LUFTIG) / 4 - 2 * KORT_LUFT;
     assert.ok(visad(s, vw) >= ruta && visad(s, vw) - ruta <= 6.01, `fyra kort ${vw}: ${visad(s, vw)} mot ${ruta}`);
   }
 });
@@ -307,10 +314,11 @@ test("telefonen får aldrig en för liten fil, och en lättare än förut", () =
   // iPhone 390 px i 3x: hjälten 1084w, bildrutorna 384w.
   assert.equal(vald(HERO_SIZES, 390, 3), 1084);
   assert.equal(vald(TILE_SIZES, 390, 3), 384);
-  // Kortet på telefon: rutan är 173 px på en iPhone (390 px), 519 px i 3x (16 px kant sedan 2026-11-29).
-  // Förut valdes 640w, nu 530w: 31 % färre pixlar.
-  assert.equal(vald(kortSizes(true), 390, 3), 530);
-  assert.equal(vald(kortSizes(true), 430, 3), 640);
+  // Kortet på telefon: rutan är 153 px på en iPhone (390 px), 459 px i 3x. Alla
+  // vanliga telefoner i 3x hämtar samma fil som före 2026-12-30, så den ligger
+  // redan varm hos Wix. En stor telefon (430 px) går från 640 till 530.
+  for (const vw of [360, 375, 390, 393, 402, 412, 430]) assert.equal(vald(kortSizes(true), vw, 3), KORT_TELEFON, `kort ${vw}@3`);
+  assert.equal(vald(kortSizes(true), 412, 2.625), KORT_TELEFON);
   assert.equal(vald(kortSizes(true), 414, 2), 384);
   // Aldrig färre pixlar än rutan gånger skärmens täthet.
   for (const [vw, dpr] of [[360, 2], [360, 3], [390, 3], [412, 2.625], [414, 2], [430, 3], [768, 2], [1024, 2], [1180, 2], [1440, 1], [1440, 2], [1920, 1]] as const) {
@@ -348,8 +356,8 @@ test("☠️ en bild i exakt storlek zoomar inte vid hover", () => {
   assert.doesNotMatch(regler, /\.prod:hover \.pimg-main[^{]*\{[^}]*transform:scale/);
   assert.doesNotMatch(regler, /\.prod:hover \.pimg-alt[^{]*\{[^}]*transform:scale/);
   assert.doesNotMatch(regler, /\.gallery \.gmain:hover img\{[^}]*transform:scale/);
-  // Kortet svarar ändå på pekaren: plattan lyfter.
-  assert.match(regler, /\.prod:not\(\.auction-card\):hover \.pimg\{transform:translateY\(-4px\)/);
+  // Kortet svarar ändå på pekaren: skuggan blir djupare.
+  assert.match(regler, /\.prod:not\(\.auction-card\):hover\{box-shadow:var\(--e-kort-upp\)\}/);
 });
 
 test("☠️ skärpningen står i laddarna, inte i tightFillUrl", () => {
@@ -363,20 +371,21 @@ test("☠️ skärpningen står i laddarna, inte i tightFillUrl", () => {
   assert.doesNotMatch(kod("lib", "wix-image.ts"), /usm_|medSkarpning|WIX_SKARPNING/);
 });
 
-test("☠️ bara kortet och huvudbilden hämtas i de exakta bredderna 530 och 542", () => {
+test("☠️ bara kortet och huvudbilden hämtas i de egna bredderna 247, 530 och 542", () => {
   // Alla andra bilder går genom den globala laddaren och får 640 px för 530w
   // och 542w, som förut: en bild som beskärs i sin ruta behöver fler pixlar än
   // sizes säger (bloggkorten förstorades 1,16 gånger), och Unsplash-fotona har
-  // ingen skärpning.
+  // ingen skärpning. Och 265 px för 247w (2026-12-30): kortets fil blev smalare
+  // än Nexts 256, men bara kortet och produktsidans bildrutor får den.
   const global = kod("lib", "image-loader.ts");
-  assert.match(global, /const SOM_FORR: Record<number, number> = \{ 530: 640, 542: 640 \};/);
+  assert.match(global, /const SOM_FORR: Record<number, number> = \{ 247: 265, 530: 640, 542: 640 \};/);
   assert.match(global, /export default function fyndImageLoader\(\{ src, width: begard, quality \}: ImageLoaderProps\): string \{\s+const width = SOM_FORR\[begard\] \?\? begard;/);
-  // Tabellen täcker varje bredd som finns för en exakt ruta och inte ersätter
-  // en av Nexts egna (256 → 265 och 1080 → 1084 är aldrig mindre än förut).
+  // Tabellen täcker varje bredd som finns för kortets eller huvudbildens skull,
+  // utom 1084, som ersätter Nexts 1080 och aldrig är mindre än förut.
   const NEXTS = [32, 48, 64, 96, 128, 256, 384, 640, 750, 828, 1080, 1200, 1920, 2048, 3840];
   const nya = KANDIDATER.filter((k) => !NEXTS.includes(k));
-  assert.deepEqual(nya, [KORT_DATOR, 2 * KORT_DATOR, HJALTE_DATOR, 2 * HJALTE_DATOR]);
-  assert.ok(KORT_DATOR >= 256 && KORT_DATOR < 384 && 2 * HJALTE_DATOR >= 1080 && 2 * HJALTE_DATOR < 1200);
+  assert.deepEqual(nya, [KORT_DATOR, KORT_TELEFON, HJALTE_DATOR, 2 * HJALTE_DATOR]);
+  assert.ok(2 * HJALTE_DATOR >= 1080 && 2 * HJALTE_DATOR < 1200);
   // Kortet har huvudbildens laddare på alla sina bilder och i förladdningen.
   const kort = kod("components", "card-gallery.tsx");
   assert.equal(kort.split("loader={wixMainLoader}").length - 1, 3, "huvudbilden, andra bilden och svepets bilder");

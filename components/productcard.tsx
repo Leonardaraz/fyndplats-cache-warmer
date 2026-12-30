@@ -7,6 +7,8 @@ import { Stars } from "./stars";
 import { reviewCountLabel } from "../lib/rating";
 import { formatPrice } from "../lib/price-range";
 import { TidigarePris } from "./tidigare-pris";
+import { delaNamn } from "../lib/kort-namn";
+import { fraktKort } from "../lib/shipping";
 
 /** `priority` = kortet ligger sannolikt ovanför vikningen. Sätter eager +
  *  fetchPriority=high + preload på huvudbilden. Listsidorna sätter den på de
@@ -28,6 +30,10 @@ export function ProductCard({ p, priority = false, href, tvaKolumner = false, bi
   // hela gallery[] för 787 produkter kostade 364 kB i klient-payloaden. Övriga
   // ytor skickar fortfarande hela Product, och då plockas den ut här som förut.
   const altImg = p.altImg ?? p.gallery?.find((g) => g !== p.img);
+  // Vad varan är, och detaljerna i grått under (lib/kort-namn.ts).
+  const namn = delaNamn(p.name);
+  // Kortets lägsta pris avgör, så "Fri frakt" stämmer för varje val på sidan.
+  const frakt = fraktKort(p.hasRange ? p.priceFromNum : p.priceNum);
   const lowStock = p.inStock && typeof p.stockQuantity === "number" && p.stockQuantity > 0 && p.stockQuantity <= 5;
   return (
     // next/link, inte <a>: ett vanligt <a> gör en FULL sidladdning — hela appen
@@ -66,7 +72,18 @@ export function ProductCard({ p, priority = false, href, tvaKolumner = false, bi
           : <KortBildfonster naraForst={bildFonster} slug={p.slug} img={p.img} altImg={altImg} name={p.name} priority={priority} createdAt={p.createdAt} tvaKolumner={tvaKolumner} direkt={bildDirekt} />)}
       </div>
       <div className="pbody">
-        <div className="pname">{p.name}</div>
+        {/* ☠️ .pname ska läsas som varans namn, tecken för tecken: hjärtat
+            hämtar namnet härifrån (components/wishlist.tsx) och länkens text är
+            det Google läser. Därför ligger skiljetecknet kvar, dolt för ögat. */}
+        <div className="pname">
+          <span className="pname-rubrik">{namn.rubrik}</span>
+          {namn.detalj && (
+            <>
+              <span className="sr-only">{namn.skilje}</span>
+              <span className="pname-detalj">{namn.detalj}</span>
+            </>
+          )}
+        </div>
         {/* Betyget sitter mellan namn och pris: kunden ser vad andra tyckt i
             samma ögonkast som priset, i stället för först efter ett klick in på
             produktsidan.
@@ -122,10 +139,11 @@ export function ProductCard({ p, priority = false, href, tvaKolumner = false, bi
               />
             )}
           </span>
+          <span className={frakt.fri ? "pfrakt fri" : "pfrakt"}>{frakt.text}</span>
           {/* Ingen knapp. Hela kortet är länken till produktsidan (se
               <PrefetchLink className="prod"> ovan), och "Visa produkt →" sa
               samma sak en gång till på varje kort, på en egen rad. Med
-              hovrande pekare tonar en pil in i plattans hörn (.pimg::after i
+              hovrande pekare tonar en pil in i fotots hörn (.pimg::after i
               globals.css). Slutsålda varor bär märket "Slutsåld" på fotot. */}
         </div>
       </div>

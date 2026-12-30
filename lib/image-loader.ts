@@ -36,13 +36,13 @@ import type { ImageLoaderProps } from "next/image";
 import { wixMediaKey } from "./wix-image";
 import { medSkarpning, skalaWixSvans, WIX_SKARPNING } from "./wix-crop";
 
-// ☠️ BREDDERNA 530 OCH 542 ÄR KORTETS OCH HUVUDBILDENS, INTE ALLAS (2026-11-25).
+// ☠️ BREDDERNA 247, 530 OCH 542 ÄR KORTETS OCH HUVUDBILDENS, INTE ALLAS (2026-11-25).
 //
-// De står i srcset för att produktkortet (265 px, 530 i dubbel täthet) och
-// produktsidans huvudbild (542 px) ska få en fil som är exakt så bred som
-// rutan (lib/bild-sizes.ts). De två har sin egen laddare (lib/hjalte-loader.ts).
+// De står i srcset för att produktkortet (247 px på datorn, 530 på en telefon)
+// och produktsidans huvudbild (542 px) ska få en fil som passar rutan
+// (lib/bild-sizes.ts). De två har sin egen laddare (lib/hjalte-loader.ts).
 // Varje ANNAN bild går genom laddaren här, och för dem betyder 530w och 542w
-// samma fil som förut, 640 px:
+// samma fil som förut, 640 px, och 247w 265 px:
 //
 // - En bild som beskärs i sin ruta (object-fit:cover i en ruta med annan form)
 //   behöver fler pixlar än `sizes` säger. Bloggkorten på /blogg och /kopguider
@@ -52,9 +52,10 @@ import { medSkarpning, skalaWixSvans, WIX_SKARPNING } from "./wix-crop";
 //   skala ned från gör dem mjukare.
 //
 // Bredden i srcset (530w) stämmer då inte med filen (640 px), men den styr
-// bara VALET av fil. 265 och 1084 står inte här: de har tagit över efter
-// Nexts 256 och 1080 och är aldrig mindre än dem.
-const SOM_FORR: Record<number, number> = { 530: 640, 542: 640 };
+// bara VALET av fil. 1084 står inte här: den har tagit över efter Nexts 1080
+// och är aldrig mindre än den. 265 var kortets fil till 2026-12-30 och tog över
+// efter Nexts 256: den finns kvar för alla andra bilder.
+const SOM_FORR: Record<number, number> = { 247: 265, 530: 640, 542: 640 };
 
 export default function fyndImageLoader({ src, width: begard, quality }: ImageLoaderProps): string {
   const width = SOM_FORR[begard] ?? begard;

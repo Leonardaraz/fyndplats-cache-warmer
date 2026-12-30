@@ -32,7 +32,7 @@ const tal = (text: string, re: RegExp, vad: string) => {
 
 test("varorna får tre av de fyra gamla kolumnerna, och kortet är lika brett som förut", () => {
   const b = block();
-  const glapp = tal(css, /\n\.prodgrid\{display:grid;grid-template-columns:repeat\(4,1fr\);gap:\d+px (\d+)px\}/, "rutnätets mellanrum");
+  const glapp = tal(css, /\n\.prodgrid\{display:grid;grid-template-columns:repeat\(4,1fr\);gap:(\d+)px\}/, "rutnätets mellanrum");
   const minus = tal(b, /\.kat-lista>\.container\{[^}]*;grid-template-columns:minmax\(0,1fr\) calc\(75% - (\d+)px\)/, "varornas kolumn");
   assert.match(b, /\.kat-lista \.prodgrid\.listgrid\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)\}/);
   // Sidans bredd minus marginalen: 948 px i ett fönster på 1 000, 1 128 från 1 180.
