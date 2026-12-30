@@ -10759,3 +10759,8 @@ Felstavningarna av de 300 vanligaste varuorden rättas lika ofta som förut (1 4
 Frågelistan checkas inte in. Den hämtas ur Search Console när sökningen ska mätas igen.
 
 **Inte provat:** en riktig telefon. Strypningen gör processorn långsammare men är ingen iPhone.
+
+## Skuggan på datorns meny och sökförslagen är ljusare (Leonards ja 2026-12-30)
+
+De bär `--e-panel` (10 %). Förut bar de `--e4` (40 %), och kanten blev grå mot den vita sidan.
+`--e4` är kvar på de andra rutorna.

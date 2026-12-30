@@ -129,6 +129,8 @@
   --e2:0 1px 2px rgba(28,28,28,.06),0 4px 10px -4px rgba(28,28,28,.16);
   --e3:0 2px 4px rgba(28,28,28,.06),0 12px 24px -12px rgba(28,28,28,.28);
   --e4:0 4px 8px rgba(28,28,28,.07),0 24px 48px -20px rgba(28,28,28,.40);
+  /* Menyn och sökförslagen fälls ner över hela sidan. Där blev --e4 en grå kant (Leonard 2026-12-30). */
+  --e-panel:0 8px 24px rgba(28,28,28,.10);
   --e-ring:0 0 0 3px rgba(194,65,12,.18);
 
   /* ── Radie ────────────────────────────────────────────────────────────
@@ -293,7 +295,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdro
 /* max-height i dvh (dynamisk viewport, följer mobil-webbläsarens menyer) +
    overflow-scroll: listan kan aldrig växa ner bakom Safaris bottenfält —
    "Visa alla resultat" (sticky nedan) förblir alltid klickbar. */
-.sugg{position:absolute;top:calc(100% + 8px);left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--e4);padding:6px;z-index:200;animation:suggIn .16s ease;max-height:min(640px,var(--sok-max,calc(100dvh - 200px)));overflow-y:auto;overscroll-behavior:contain}
+.sugg{position:absolute;top:calc(100% + 8px);left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--e-panel);padding:6px;z-index:200;animation:suggIn .16s ease;max-height:min(640px,var(--sok-max,calc(100dvh - 200px)));overflow-y:auto;overscroll-behavior:contain}
 @keyframes suggIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .sugg-item{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:var(--r-sm);cursor:pointer;transition:background .15s}
 .sugg-item.active{background:var(--warm)}
@@ -500,7 +502,7 @@ html[data-sok-dator] body::after{content:"";position:fixed;inset:0;z-index:49;ba
 .meganav-rea:hover{color:#9A2D08}
 .mm-rea{font-weight:700;color:var(--brand) !important}
 
-.meganav-panel{position:absolute;top:100%;left:0;right:0;z-index:55;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);box-shadow:var(--e4);animation:megaIn .2s cubic-bezier(.2,.7,.2,1);max-height:calc(100vh - 160px);max-height:calc(100dvh - 160px);overflow-y:auto;overscroll-behavior:contain}
+.meganav-panel{position:absolute;top:100%;left:0;right:0;z-index:55;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);box-shadow:var(--e-panel);animation:megaIn .2s cubic-bezier(.2,.7,.2,1);max-height:calc(100vh - 160px);max-height:calc(100dvh - 160px);overflow-y:auto;overscroll-behavior:contain}
 @keyframes megaIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 /* Alla paneler ligger i HTML:en (se meganav.tsx). Vid byte mellan två öppna
    paneler glider den nya inte in, precis som när samma element bytte innehåll. */
