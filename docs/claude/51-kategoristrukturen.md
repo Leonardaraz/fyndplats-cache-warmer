@@ -4,7 +4,7 @@ Leonard 2026-12-30: "Dags att göra full audit på vår kategoristruktur om det 
 bärttre och att alla produkter o deras brödsmulor är på rätt kategori". Runda S20,
 `tools/polish-assets/runda-s20-kategoristruktur/`.
 
-**Läget: byggt och provat, väntar på Leonards ja.** Ingenting är ändrat i Wix eller butiken än.
+**Läget: Leonard sa ja 2026-12-30. Går ut natten till 2027-01-01.** Ingenting är ändrat i Wix eller butiken än.
 
 ## Så hänger det ihop
 

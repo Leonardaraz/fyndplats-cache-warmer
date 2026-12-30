@@ -4,7 +4,7 @@ Leonard 2026-12-30: full granskning av kategoristrukturen, varorna och brödsmul
 att våra ändringar ska leda till förbättrad seo o inte tapp". Bakgrunden och reglerna står i
 `docs/claude/51-kategoristrukturen.md`.
 
-**Läget: väntar på Leonards ja.** Ingenting är skrivet i Wix.
+**Läget: Leonard sa ja 2026-12-30. Körs natten till 2027-01-01 02:00 UTC.** Ingenting är skrivet i Wix än.
 
 ## Planen
 
