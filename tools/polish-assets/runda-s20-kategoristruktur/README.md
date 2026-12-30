@@ -50,3 +50,7 @@ provad åt båda hållen mot en låtsas-Wix med alla riktiga varor.
 - `flytt.json`: planen.
 - `butiken.patch.xz`: butikens del (headless-site, ovanpå 430f18630) tills den har en egen PR.
   Läses in med `xz -dc butiken.patch.xz | git am`. Tas bort när PR:n finns.
+- `kortet.patch.xz`: produktkortets nya utseende (vitt kort med mjuk skugga, namnet i två delar,
+  "Fri frakt"), ovanpå butikens del. ☠️ Läggs ut bara om Leonard har sagt ja efter att ha sett det
+  färdigt. Provat: 4 583 prov, lokalt bygge, åtta bredder. Läses in på samma sätt, efter
+  `butiken.patch.xz`, och tas bort samtidigt.
