@@ -1,0 +1,110 @@
+{
+  "777d9566": {
+    "productId": "777d9566-70d4-4f33-8bd1-df7a2a76bb3f",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "4bfd16f6": {
+    "productId": "4bfd16f6-fd9f-4bd6-a680-07e53a24cde9",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "33caf42e": {
+    "productId": "33caf42e-20ac-4d42-8d8a-6f0aeacddc0f",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "dd7f58f9": {
+    "productId": "dd7f58f9-0e0a-4b61-88aa-914c52c8e8d1",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "ed830ed3": {
+    "productId": "ed830ed3-25f5-404b-aeda-e29f8cff980a",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "61950eca": {
+    "productId": "61950eca-79c7-4030-b8f6-d15a89d97813",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "2da3fb2a": {
+    "productId": "2da3fb2a-8d64-4a1a-b06d-1ee3df9c0db7",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "f36d34fd": {
+    "productId": "f36d34fd-ccc8-45a7-97c6-b1c41f50e9db",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-bbd1wm",
+        "betyg": 5,
+        "datum": "2026-09-14",
+        "foton": 0,
+        "text": "Great quality from Vevor again. Quick delivery and exactly what’s been advertised"
+      },
+      {
+        "id": "gen-oivn39",
+        "betyg": 5,
+        "datum": "2026-08-26",
+        "foton": 0,
+        "text": "Máquina muy buena prestaciones y calidad para su precio superó mis expectativas"
+      },
+      {
+        "id": "gen-rnkgp2",
+        "betyg": 5,
+        "datum": "2026-08-24",
+        "foton": 0,
+        "text": "quoi dire,mis a part que ça ponce bien, fait bien son boulot rien a redire, pas lourd et une bonne prise en main, moins de fatigue sur une longue période a poncer"
+      },
+      {
+        "id": "gen-kg2s85",
+        "betyg": 5,
+        "datum": "2026-08-17",
+        "foton": 0,
+        "text": "ME PARECE COJONUDA Y RESPONDE A MIS EXPECTATIVAS.MUY BUENA COMPRA."
+      },
+      {
+        "id": "gen-1i7pwpb",
+        "betyg": 5,
+        "datum": "2026-07-16",
+        "foton": 0,
+        "text": "Funciona muy bien, pero cuesta controlar el gatillo, en un poco desesperante. Pero en general va muy bien"
+      }
+    ]
+  }
+}
