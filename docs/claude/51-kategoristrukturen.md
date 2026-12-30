@@ -17,6 +17,10 @@ Wix har två nivåer: avdelning och underkategori. Butiken visar tre, utan att n
   direkt under avdelningen i Wix. Vilken samling den hör till står bara i butikens kod
   (headless-site `lib/typsidor.ts`: `TYPSIDOR`, `MODER` och `SAMLINGAR`).
 
+En sort kan höra till flera samlingar (`aven` i samma fil). En rullpall ligger i Pallar och en
+ritstol i Kontorsstolar, och båda är Arbetsstolar & sadelstolar. Varans brödsmula visar den
+samling varan ligger i.
+
 En vara ligger i avdelningen, i samlingen och i sorten. Brödsmulan blir då
 "Möbler / Skrivbord / Höj- & sänkbara skrivbord". Ligger varan bara i sorten hoppas samlingen
 över.
@@ -29,7 +33,8 @@ cykeltillbehör. De gamla adresserna leder vidare.
 ☠️ **De gamla sidorna får inte tappa.** Varorna ligger kvar i sin samling när sorten får en
 egen sida. Räkna länkarna från varornas brödsmulor före och efter för varje sida som får klick
 från Google, och ge sorten en samling när en sådan sida annars tappar. Så fick Sittbänkar &
-förvaringsbänkar samlingen Sittpuffar & fotpallar (82 länkar hade annars blivit 48).
+förvaringsbänkar samlingen Sittpuffar & fotpallar (82 länkar hade annars blivit 48), och sju
+sorter till fick en samling när räkningen gjordes om mot fyra månaders klick.
 
 Sorterna har ingen egen prissida (/under-1000-kr/barstolar leder till /kategori/barstolar).
 66 av de 88 hade annars fått en sida till med nästan samma varor, som tävlat om samma ord. De
