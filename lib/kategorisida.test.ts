@@ -38,9 +38,14 @@ test("säsongssidan utan köpbara varor visar de slutsålda i stället för ett 
   assert.match(sida, /slutsaldaIKategorin\(active, collections, allProducts\)/);
 });
 
-// Bildens poäng säger hur ren bilden är, inte om den visar sidans vara. På en
-// typsida har menyn redan en granskad bild av rätt sort, så den går före.
-test("en typsida visar menyns granskade bild, en äldre sida sin egen som förut", () => {
-  assert.match(sida, /const vald = KATEGORI_HERO_PRODUKT\[slug\] \?\? \(Object\.hasOwn\(TYPSIDOR, slug\) \? MENY_BILD_VAL\[slug\] : undefined\);/);
+// Bildens poäng säger hur ren bilden är, inte om den visar sidans vara: Handverktyg
+// fick ett smalt vattenpass. Menyn har en granskad bild för varje kategori, så den
+// går före. Är varan slut eller dold faller sidan tillbaka på poängen som förut.
+test("sidan och knapparna visar menyns granskade bild", () => {
+  assert.match(sida, /const vald = KATEGORI_HERO_PRODUKT\[slug\] \?\? MENY_BILD_VAL\[slug\];/);
   for (const slug of Object.keys(TYPSIDOR)) assert.ok(MENY_BILD_VAL[slug], `${slug} saknar bild i lib/meny-bild-val.ts`);
+});
+
+test("texten på säsongssidan har luft före korten", () => {
+  assert.match(readFileSync("app/globals.css", "utf8"), /\.sasongsslut\{[^}]*margin:/);
 });

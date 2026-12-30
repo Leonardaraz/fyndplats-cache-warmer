@@ -21,7 +21,7 @@ import { ProgCrossLinks } from "../../../components/programmatic";
 import { PrefetchLink } from "../../../components/prefetch-link";
 import { categoryIndexable, seoAntalPerKategori } from "../../../lib/category-threshold";
 import { MENY_BILD_VAL } from "../../../lib/meny-bild-val";
-import { TYPSIDOR, moderFor, typerUnder } from "../../../lib/typsidor";
+import { moderFor, typerUnder } from "../../../lib/typsidor";
 import { BILDRAD_PA_PROV, bildradItemList } from "../../../lib/seo/item-list";
 
 // ISR: kategorisidorna förgenereras (generateStaticParams) men regenereras i
@@ -79,13 +79,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 /**
- * Kategorins bästa produktbild: den valda produkten i KATEGORI_HERO_PRODUKT, på
- * en typsida menyns granskade bild (lib/meny-bild-val.ts), annars den högst
+ * Kategorins bästa produktbild: den valda produkten i KATEGORI_HERO_PRODUKT,
+ * annars menyns granskade bild (lib/meny-bild-val.ts), annars den högst
  * poängsatta bilden som inte är bortvald. Används för heron
  * och för underkategoriernas chips.
  */
 function produktBild(slug: string, lista: { slug: string; img: string; imageScore: number }[]): string {
-  const vald = KATEGORI_HERO_PRODUKT[slug] ?? (Object.hasOwn(TYPSIDOR, slug) ? MENY_BILD_VAL[slug] : undefined);
+  const vald = KATEGORI_HERO_PRODUKT[slug] ?? MENY_BILD_VAL[slug];
   return (
     (vald ? lista.find((p) => p.slug === vald && p.img)?.img : "") ||
     [...lista]

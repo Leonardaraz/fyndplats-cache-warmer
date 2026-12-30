@@ -23,6 +23,7 @@
 import { cache } from "react";
 import { getHelaKatalogen, getCollections, dedupeProducts, mixByCategory, type Product, type Collection } from "../products";
 import { produkterIKategorin, BARA_I_UNDERKATEGORIN } from "../bara-i-underkategorin";
+import { perKatalog } from "../per-katalog";
 import { formatPrice } from "../price-range";
 import { getPosts, type Post } from "../blog";
 import { getLocalPosts } from "../local-blog";
@@ -114,8 +115,17 @@ function collByName(collections: Collection[], name: string): Collection | undef
 
 // Produkter i en kategori (huvudkategori → inkl. underkategorier), bara i lager.
 // Samma urval som kategorisidan (lib/bara-i-underkategorin.ts).
-function productsInCategory(products: Product[], collections: Collection[], cat: Collection): Product[] {
-  return produkterIKategorin(products, cat, collections).filter((p) => p.inStock);
+//
+// ☠️ RÄKNAS EN GÅNG PER KATALOG (lib/per-katalog.ts). Listan över giltiga
+// prissidor behöver varje kategoris varor, och varje kategorisida och prissida
+// behöver listan. Utan minnet gick varje sida igenom alla varor en gång per
+// kategori och prisgräns: 1,7 av 2,2 sekunder per kategorisida (mätt 2026-12-30
+// med 15 354 varor och 298 kategorier). Listorna delas: ändra aldrig i dem.
+const iLagerPerKategori = perKatalog((products: Product[], collections: Collection[]) =>
+  new Map(collections.map((c) => [c.id, produkterIKategorin(products, c, collections).filter((p) => p.inStock)])));
+
+function productsInCategory(products: Product[], collections: Collection[], cat: Collection): readonly Product[] {
+  return iLagerPerKategori(products, collections).get(cat.id) ?? [];
 }
 
 function relatedPosts(posts: Post[], keywords: string[], limit = 3): { title: string; slug: string }[] {
@@ -364,9 +374,12 @@ function typeCore(products: Product[], collections: Collection[], cfg: TypeConfi
   return { cfg, path, seed, products: resolved, priceRange, topName, intro, faqs, bodyWords };
 }
 
+const kopguidesidor = perKatalog((products: Product[], collections: Collection[]) =>
+  TYPES.filter((cfg) => typeCore(products, collections, cfg)).map((c) => c.slug));
+
 export const getValidTypeSlugs = cache(async (): Promise<string[]> => {
   const [products, collections] = await Promise.all([getHelaKatalogen(), getCollections()]);
-  return TYPES.filter((cfg) => typeCore(products, collections, cfg)).map((c) => c.slug);
+  return kopguidesidor(products, collections);
 });
 
 export const resolveKopguide = cache(async (slug: string): Promise<KopguideView | null> => {
@@ -473,8 +486,7 @@ function tierCore(products: Product[], collections: Collection[], cat: Collectio
   return { cat, price, path, seed, products: list, alla, minPrice, intro, bodyWords };
 }
 
-export const getValidPriceTierParams = cache(async (): Promise<{ price: number; categorySlug: string }[]> => {
-  const [products, collections] = await Promise.all([getHelaKatalogen(), getCollections()]);
+const prissidor = perKatalog((products: Product[], collections: Collection[]) => {
   const out: { price: number; categorySlug: string }[] = [];
   for (const price of PRICE_TIERS) {
     for (const cat of collections) {
@@ -482,6 +494,11 @@ export const getValidPriceTierParams = cache(async (): Promise<{ price: number; 
     }
   }
   return out;
+});
+
+export const getValidPriceTierParams = cache(async (): Promise<{ price: number; categorySlug: string }[]> => {
+  const [products, collections] = await Promise.all([getHelaKatalogen(), getCollections()]);
+  return prissidor(products, collections);
 });
 
 export const resolvePriceTier = cache(async (price: number, categorySlug: string): Promise<PriceTierView | null> => {
@@ -594,7 +611,7 @@ function hubCore(
     prissidor: tierParams,
     iKategorin: (slug) => {
       const cat = collections.find((c) => c.slug === slug);
-      return cat ? productsInCategory(products, collections, cat) : [];
+      return cat ? [...productsInCategory(products, collections, cat)] : [];
     },
     dedupe: dedupeProducts,
     blanda: (lista) => mixByCategory(lista, collections),
@@ -697,9 +714,12 @@ function interestCore(products: Product[], collections: Collection[], cfg: Inter
   return { cfg, path, seed, products: list, intro, faqs, bodyWords };
 }
 
+const intressesidor = perKatalog((products: Product[], collections: Collection[]) =>
+  INTERESTS.filter((cfg) => interestCore(products, collections, cfg)).map((c) => c.slug));
+
 export const getValidInterestSlugs = cache(async (): Promise<string[]> => {
   const [products, collections] = await Promise.all([getHelaKatalogen(), getCollections()]);
-  return INTERESTS.filter((cfg) => interestCore(products, collections, cfg)).map((c) => c.slug);
+  return intressesidor(products, collections);
 });
 
 export const resolveInterest = cache(async (slug: string): Promise<InterestView | null> => {
@@ -791,8 +811,7 @@ export const resolveInterest = cache(async (slug: string): Promise<InterestView 
 // härleds ur de FAKTISKA produkterna: varje giltigt intresse hör hemma i den
 // huvudkategori där flest av dess produkter bor. Garanterar ≥1 kategorisk
 // inlänk per giltigt intresse; subkategorisidor ärver toppens intressen.
-const interestsByTopCategory = cache(async (): Promise<Map<string, InterestConfig[]>> => {
-  const [products, collections] = await Promise.all([getHelaKatalogen(), getCollections()]);
+const intressenPerAvdelning = perKatalog((products: Product[], collections: Collection[]): Map<string, InterestConfig[]> => {
   const topOf = new Map<string, string>();
   for (const c of collections) topOf.set(c.id, c.parentId ?? c.id);
   const out = new Map<string, InterestConfig[]>();
@@ -811,6 +830,11 @@ const interestsByTopCategory = cache(async (): Promise<Map<string, InterestConfi
     out.set(best, [...(out.get(best) || []), cfg]);
   }
   return out;
+});
+
+const interestsByTopCategory = cache(async (): Promise<Map<string, InterestConfig[]>> => {
+  const [products, collections] = await Promise.all([getHelaKatalogen(), getCollections()]);
+  return intressenPerAvdelning(products, collections);
 });
 
 // Programmatiska länkar att visa PÅ en kategorisida (/kategori/{slug}). Bara
