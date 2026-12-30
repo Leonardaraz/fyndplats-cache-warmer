@@ -10841,6 +10841,8 @@ Google-flödet läser samma lista.
   /kategori/halloweendekoration slutat svara: alla varor var slutsålda, och sidan skickade till
   /butik fast den låg på plats 9 i Google under hösten. Nu visar den de slutsålda varorna
   (`components/sasongsslut.tsx`).
+- **Prissidorna**: en ny sort har ingen egen (`harPrissida`). 66 av 88 hade annars fått en sida till
+  med nästan samma varor. De äldre kategoriernas är kvar, för de har klick från Google.
 - **Google-flödet**: `product_type` är oförändrat (avdelning och samling). Googles egen kategori
   blev exaktare på 1 444 varor. `lib/feed/djupare-kategori.ts` bär reglerna från Verktyg & Hemmafix,
   som är upplöst.

@@ -211,6 +211,18 @@ export function sortklass(slug: string): 0 | 1 | 2 {
   return SAMLINGAR.has(slug) ? 2 : 1;
 }
 
+/**
+ * Får kategorin en egen sida per prisgräns (/under-1000-kr/…)? Inte de nya
+ * sorterna: de är redan smala, och 66 av 88 hade fått en sida till med nästan
+ * samma varor. Den hade tävlat med sorten om samma ord i Google. Kunden har
+ * prisfiltret på sidan, och adressen leder till kategorin.
+ *
+ * De äldre kategorierna behåller sina, för de har klick från Google.
+ */
+export function harPrissida(slug: string): boolean {
+  return !Object.hasOwn(TYPSIDOR, slug);
+}
+
 /** Samlingen en kategori hör till, om den finns bland `alla` och ligger i samma avdelning. */
 export function moderFor<C extends { slug: string; parentId: string | null }>(
   kategori: C,

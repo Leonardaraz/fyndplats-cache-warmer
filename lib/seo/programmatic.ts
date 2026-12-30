@@ -35,6 +35,7 @@ import * as T from "./programmatic-templates";
 import * as S from "./programmatic-select";
 import { prisgrannar, ringEfter } from "./grannlankar";
 import { byggPrisOversikt, type HubCore, prisLista } from "./pris-oversikt";
+import { harPrissida } from "../typsidor";
 import { getHiddenFromFeatured } from "../image-scores";
 import { MOSAIC_DENYLIST } from "../category-groups";
 import { productCountLabel, tusental } from "../rating";
@@ -463,6 +464,7 @@ type TierCore = {
 };
 
 function tierCore(products: Product[], collections: Collection[], cat: Collection, price: number): TierCore | null {
+  if (!harPrissida(cat.slug)) return null;
   const inCat = productsInCategory(products, collections, cat).filter((p) => p.priceNum > 0 && p.priceNum <= price);
   // Leonard 2026-11-29: "Alla kategorier med under 1000 kr kategori måste ha en
   // visa mer knapp så man kan bläddra mellan alla produkter under 1000 kr och

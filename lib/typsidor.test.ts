@@ -7,7 +7,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { TYPSIDOR, MODER, SAMLINGAR, sortklass, moderFor, typerUnder } from "./typsidor.ts";
+import { TYPSIDOR, MODER, SAMLINGAR, harPrissida, sortklass, moderFor, typerUnder } from "./typsidor.ts";
 import { asciiSlug } from "./category-slug.ts";
 import { CATEGORY_SEO } from "./category-seo.ts";
 import { CATEGORY_CONTENT } from "./category-content.ts";
@@ -74,6 +74,21 @@ test("sortklass: typsida före egen sort före samling", () => {
   assert.equal(sortklass("en-helt-ny-kategori"), 1);
   assert.equal(sortklass("forvaring-organisering"), 2);
   for (const s of SAMLINGAR) assert.equal(sortklass(s), 2, `${s} är både samling och typsida`);
+});
+
+// ☠️ 66 av de 88 hade fått en sida till, "Barstolar under 1 000 kr", med nästan
+// samma varor. De äldre sidornas prissidor har klick från Google och är kvar.
+test("en ny sort har ingen egen prissida, och de äldre har sin kvar", () => {
+  assert.equal(harPrissida("barstolar"), false);
+  assert.equal(harPrissida("torkstallningar"), false);
+  for (const slug of ["matbord-stolar", "byraer", "julgranar", "golvlampor", "snurrfatoljer", "mobler", "constructor"]) {
+    assert.equal(harPrissida(slug), true, slug);
+  }
+  // Regeln sitter där sidan byggs, så att länkarna, översikten, sidkartan och
+  // adressen själv får samma svar.
+  const kod = readFileSync("lib/seo/programmatic.ts", "utf8");
+  const karna = kod.slice(kod.indexOf("function tierCore("), kod.indexOf("const prissidor = "));
+  assert.match(karna, /if \(!harPrissida\(cat\.slug\)\) return null;/);
 });
 
 test("moderFor och typerUnder håller sig till avdelningen", () => {
