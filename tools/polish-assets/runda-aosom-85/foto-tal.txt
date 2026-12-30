@@ -1,0 +1,5 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+464950b0 69 bild 3: 69 cm i bredd och 97 cm längs medarna, källans bokstäver ger omvänt
+0e23eca1 2 bild 3 visar två kartonger
+851a6e4c 2 bild 3 visar två kartonger
+210d6d3e 725 157 x 77 x 60 cm ger 725 340 kubikcentimeter, cirka 725 liter

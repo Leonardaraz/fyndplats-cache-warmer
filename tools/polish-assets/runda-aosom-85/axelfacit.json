@@ -1,0 +1,67 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "0783730c": {
+  "tyska": "60B x 40T x 80H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 40,
+  "hojd": 80,
+  "bredd": 60
+ },
+ "0e23eca1": {
+  "tyska": "150B x 40T x 76H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 40,
+  "hojd": 76,
+  "bredd": 150
+ },
+ "210d6d3e": {
+  "tyska": "160L x 80B x 60H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 60,
+  "bredd": 160,
+  "djup": 80
+ },
+ "301dab8f": {
+  "tyska": "120L x 60B x 30,5H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 30.5,
+  "bredd": 120,
+  "djup": 60
+ },
+ "464950b0": {
+  "tyska": "B97 x T69 x H93 cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 69,
+  "hojd": 93,
+  "bredd": 97
+ },
+ "4da9bbef": {
+  "tyska": "54B x 71T x 93H cm",
+  "svenska": "",
+  "axelkalla": "tyska raden 'Sessel' (etiketten bar ett bestämningsord)",
+  "bokstaver": "BTH",
+  "djup": 71,
+  "hojd": 93,
+  "bredd": 54
+ },
+ "8299d5d6": {
+  "tyska": "✔ Gesamthöhe: 90 cm",
+  "svenska": "",
+  "bokstaver": "H",
+  "hojd": 90,
+  "axelkalla": "tyska raden 'Gesamthöhe' (kallan har ingen totalmattrad)"
+ },
+ "851a6e4c": {
+  "tyska": "75B x 35T x 165H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 35,
+  "hojd": 165,
+  "bredd": 75
+ }
+}
