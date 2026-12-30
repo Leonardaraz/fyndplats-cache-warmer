@@ -1,0 +1,28 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+7ed934de 6 läst på dornarnas märkning i produktbilden
+7ed934de 10 läst på dornarnas märkning i produktbilden
+7ed934de 24 läst på dornarnas märkning i produktbilden
+7ed934de 1 läst på dornarnas märkning i produktbilden
+7ed934de 4 läst på dornarnas märkning i produktbilden
+7ed934de 20 läst på dornarnas märkning i produktbilden
+7ed934de 5 läst på dornarnas märkning i produktbilden
+7ed934de 16 läst på dornarnas märkning i produktbilden
+7ed934de 18 läst på dornarnas märkning i produktbilden
+7ed934de 3 läst på dornarnas märkning i produktbilden
+7ed934de 8 läst på dornarnas märkning i produktbilden
+fe203d9a 40 läst ur produktnamnet och av märkningen på objektiv och okular i bilden
+fe203d9a 5000 läst ur produktnamnet och av märkningen på objektiv och okular i bilden
+fe203d9a 4 läst ur produktnamnet och av märkningen på objektiv och okular i bilden
+fe203d9a 10 läst ur produktnamnet och av märkningen på objektiv och okular i bilden
+fe203d9a 100 läst ur produktnamnet och av märkningen på objektiv och okular i bilden
+fe203d9a 2 läst ur produktnamnet och av märkningen på objektiv och okular i bilden
+86e89106 330 läst ur tillverkarens måttbild på trumstolen
+86e89106 410 läst ur tillverkarens måttbild på trumstolen
+ac115335 14 läst ur källans mått i tum
+ac115335 5,5 läst ur källans mått i tum
+ac115335 5 läst ur källans mått i tum
+ac115335 20 läst ur källans mått i tum
+4112eb63 40 läst ur tillverkarens måttbild på röret
+4112eb63 2,8 läst ur tillverkarens måttbild på röret
+be0b0bc6 2 räknat i paketbilden: boxar och handskar
