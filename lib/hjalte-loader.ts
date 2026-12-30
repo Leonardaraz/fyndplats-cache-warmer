@@ -21,6 +21,7 @@
 // en förlustfri WebP av det, i snitt 438 kB i stället för 147 kB i telefonens
 // storlek (mätt 2026-12-06). Alla tre vägarna nedan byter för samma lista.
 import type { ImageLoaderProps } from "next/image";
+import { rutansFil } from "./bild-sizes";
 import { arTackandePng, PNG_JPEG_KVALITET, somJpeg } from "./png-jpeg";
 import { PNG_TACKANDE } from "./png-tackande";
 import { medSkarpning } from "./wix-crop";
@@ -35,6 +36,11 @@ export function wixMainLoader({ src, width, quality }: ImageLoaderProps): string
   // byta adress. Samma sak gäller JPEG-bytet för PNG-originalen.
   if (arTackandePng(wixMediaKey(src), PNG_TACKANDE)) return somJpeg(medSkarpning(tightFillUrl(src, width, width, PNG_JPEG_KVALITET)));
   return medSkarpning(tightFillUrl(src, width, width, quality || 72));
+}
+
+/** Bildrutorna under huvudbilden: samma filer som före kortets nya bredd. */
+export function wixRutaLoader(p: ImageLoaderProps): string {
+  return wixMainLoader({ ...p, width: rutansFil(p.width) });
 }
 
 /** Produktsidans huvudbild och förstoringens baslager: hela bilden, q_80. */

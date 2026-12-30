@@ -21,7 +21,7 @@ import {
   FAST_FRAN,
   HERO_SIZES,
   HJALTE_DATOR,
-  KORT_DATOR, KORT_TELEFON,
+  KORT_DATOR, KORT_TELEFON, rutansFil,
   TILE_SIZES,
   kortSizes,
 } from "./bild-sizes.ts";
@@ -326,6 +326,18 @@ test("telefonen får aldrig en för liten fil, och en lättare än förut", () =
       assert.ok(vald(s, vw, dpr) >= Math.floor(visad(s, vw) * dpr), `${namn} ${vw}@${dpr}`);
     }
   }
+});
+
+// 247w kom till för kortets skull (2026-12-30). Bildrutorna under huvudbilden är
+// 173 px breda och får samma 265-fil som förut: 2 % skarpare, och den ligger
+// redan färdig hos Wix för varje vara. Alla andra bredder är oförändrade.
+test("☠️ produktsidans bildrutor hämtar samma filer som före kortets nya bredd", () => {
+  assert.equal(rutansFil(KORT_DATOR), 265);
+  for (const w of KANDIDATER.filter((k) => k !== KORT_DATOR)) assert.equal(rutansFil(w), w);
+  assert.match(kod("lib", "hjalte-loader.ts"), /export function wixRutaLoader\(p: ImageLoaderProps\): string \{\s+return wixMainLoader\(\{ \.\.\.p, width: rutansFil\(p\.width\) \}\);\s+\}/);
+  const galleri = kod("components", "gallery.tsx");
+  assert.match(galleri, /src=\{video!\.poster\}\s+loader=\{wixRutaLoader\}/);
+  assert.match(galleri, /loader=\{g\.includes\("static\.wixstatic\.com"\) \? wixRutaLoader : undefined\}/);
 });
 
 test("de första korten hämtas med hög prioritet (next/image sätter den inte själv)", () => {

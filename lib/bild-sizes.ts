@@ -43,8 +43,7 @@
 //
 // Kortets ruta var 265 px till 2026-12-30, när kortet fick luft runt fotot.
 // Mätt samma dag på tio kort i en ruta på 247 px, i 1x: 247-filen 100 %, 265
-// 82 %, 384 90 %. Bildrutorna under hjälten (173 px) får 247 i stället för
-// 265: 98 % av skärpan.
+// 82 %, 384 90 %. Bildrutorna under hjälten har kvar sin 265-fil (rutansFil).
 //
 // ☠️ Ändrar du rutnätets mellanrum, kortets luft eller sidans bredd i
 // app/globals.css ändras måtten. lib/bild-sizes.test.ts räknar ut dem ur
@@ -151,6 +150,11 @@ export const BILD_BREDDER_STORA = [640, 750, 828, 2 * HJALTE_DATOR, 1200, 1920, 
 
 /** Hjältebilden på produktsidan. Två spalter från 761 px, fast bredd från 1180. */
 export const HERO_SIZES = `(max-width:600px) calc( 100vw - ${MARGINAL_MOBIL}px), (max-width:760px) calc( 100vw - ${MARGINAL}px), (max-width:${FAST_FRAN - 1}px) calc( 50vw - 48px), ${datornsSizes(HJALTE_DATOR, [1, 2], `(min-resolution:1.45dppx) ${HJALTE_OMSKALAD_HOG}px, ${HJALTE_OMSKALAD}px`)}`;
+
+/** Filen för bildrutorna under hjälten. 247w kom till för kortets skull
+ *  (2026-12-30); rutorna får 265 px som förut. Den är 2 % skarpare i en ruta på
+ *  173 px och ligger redan färdig hos Wix för varje vara. */
+export const rutansFil = (bredd: number) => (bredd === KORT_DATOR ? 265 : bredd);
 
 /** Bildrutorna under hjälten: 35 % av galleriets bredd på en telefon och 36 %
  *  upp till 760 px i mobilens svepbara rad (.gtile), tre i bredd på dator (172,67 px: de går inte jämnt ut, så
