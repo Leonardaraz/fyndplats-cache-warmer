@@ -58,13 +58,23 @@ export function huvudfras(namn: string): string {
   return SMA(m && m.index > 1 ? s.slice(0, m.index) : s).trim();
 }
 
+// Bläddringsraden frågar efter brödsmulan för varje vara i katalogen (15 354 den
+// 30 december 2026). Kategorinamnets ord och listan med avdelningar räknas därför
+// en gång per namn och en gång per lista, inte en gång per vara.
+const STAMMAR = new Map<string, readonly string[]>();
+const AVDELNINGAR = new WeakMap<object, Map<string, BrodsmuleKategori>>();
+
 /** Orden i kategorinamnet, utan pluraländelse: "Skoskåp & skobänkar" → skoskåp, skobänk. */
-function stammar(kategorinamn: string): string[] {
-  return SMA(kategorinamn)
+function stammar(kategorinamn: string): readonly string[] {
+  const fanns = STAMMAR.get(kategorinamn);
+  if (fanns) return fanns;
+  const ut = SMA(kategorinamn)
     .split(/[^a-zåäöéü]+/)
     .filter((o) => o.length >= 4 && !["till", "barn", "tillbehör"].includes(o))
     .map((o) => o.replace(/möbler$/, "möb").replace(/speglar$/, "spegel").replace(/(or|ar|er)$/, ""))
     .filter((o) => o.length >= 3);
+  STAMMAR.set(kategorinamn, ut);
+  return ut;
 }
 
 export function valjBrodsmula<C extends BrodsmuleKategori>(
@@ -74,7 +84,8 @@ export function valjBrodsmula<C extends BrodsmuleKategori>(
   indexerbar: (antal: number) => boolean,
   regler: BrodsmuleRegler<C> = {},
 ): { avdelning?: C; moder?: C; underkategori?: C } {
-  const avdelningar = new Map(alla.filter((c) => c.parentId === null).map((c) => [c.id, c]));
+  let avdelningar = AVDELNINGAR.get(alla) as Map<string, C> | undefined;
+  if (!avdelningar) AVDELNINGAR.set(alla, (avdelningar = new Map(alla.filter((c) => c.parentId === null).map((c) => [c.id, c]))));
   const fras = regler.namn ? huvudfras(regler.namn) : "";
   /** Lägst först: sort, om namnet säger något annat, antal varor. */
   const rang = (c: C): [number, number, number] => {

@@ -51,7 +51,7 @@ export const TYPSIDOR: Readonly<Record<string, Typsida>> = {
   "matstolar-koksstolar": { namn: "Matstolar & köksstolar", avdelning: "Möbler", moder: "matbord-stolar", google: 5886, nod: "Furniture > Chairs > Kitchen & Dining Room Chairs" },
   baddsoffor: { namn: "Bäddsoffor", avdelning: "Möbler", moder: "soffor-baddsoffor", google: 450, nod: "Furniture > Futons" },
   hornsoffor: { namn: "Hörnsoffor", avdelning: "Möbler", moder: "soffor-baddsoffor", google: 460, nod: "Furniture > Sofas" },
-  "sittbankar-forvaringsbankar": { namn: "Sittbänkar & förvaringsbänkar", avdelning: "Möbler", moder: null, google: 6851, nod: "Furniture > Benches > Storage & Entryway Benches" },
+  "sittbankar-forvaringsbankar": { namn: "Sittbänkar & förvaringsbänkar", avdelning: "Möbler", moder: "sittpuffar-fotpallar", google: 6851, nod: "Furniture > Benches > Storage & Entryway Benches" },
   "hoj-sankbara-skrivbord": { namn: "Höj- & sänkbara skrivbord", avdelning: "Möbler", moder: "skrivbord", google: 4191, nod: "Furniture > Office Furniture > Desks" },
   "skohyllor-skostall": { namn: "Skohyllor & skoställ", avdelning: "Möbler", moder: "skoskap-skobankar", google: 5559, nod: "Home & Garden > Household Supplies > Storage & Organization > Clothing & Closet Storage > Shoe Racks & Organizers" },
   bordsben: { namn: "Bordsben", avdelning: "Möbler", moder: null, google: 6911, nod: "Furniture > Table Accessories > Table Legs" },
