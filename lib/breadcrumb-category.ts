@@ -19,27 +19,85 @@
 // modulen saknar beroenden och går att testa med node --test. Regeln har
 // fortfarande bara en definition, i lib/category-threshold.ts.
 
+// ── TRE NIVÅER (Leonard 2026-12-30, runda S20) ──────────────────────────────
+//
+// Den smalaste var oftast rätt men inte alltid. Mätt på alla 15 354 varor den
+// 30 december: 37 massagefåtöljer visades under Skönhet & Hälsa / Massage &
+// Återhämtning, 11 skoskåp under Klädhängare & hallmöbler och sex sidobord
+// under Avlastningsbord. Nu avgörs det i tur och ordning (lib/typsidor.ts):
+//   1. typsidan (Barstolar), sedan en egen sort (Sidobord), sist en samling
+//      som blandar sorter (Förvaring & Organisering),
+//   2. mellan två sorter den som varans namn säger,
+//   3. annars den smalaste, som förut.
+// Hör typen till en samling som varan också ligger i visas den emellan:
+// "Möbler / Skrivbord / Höj- & sänkbara skrivbord". Så behåller de gamla
+// sidorna sina länkar när typerna får egna.
+//
+// Reglerna skickas in av samma skäl som tröskeln: modulen är fri från importer.
+
 export type BrodsmuleKategori = { id: string; name: string; slug: string; parentId: string | null };
+
+export type BrodsmuleRegler<C> = {
+  /** Varans namn. Utan det gäller bara sorten och storleken. */
+  namn?: string;
+  /** 0 = typsida, 1 = egen sort, 2 = samling (lib/typsidor.ts). */
+  sortklass?: (slug: string) => number;
+  /** Samlingen en typsida hör till (lib/typsidor.ts). */
+  moderFor?: (kategori: C, alla: readonly C[]) => C | undefined;
+};
+
+const SMA = (s: string) => s.toLocaleLowerCase("sv-SE");
+
+/** Det som avslutar namnets huvudfras: preposition, tankstreck, komma, parentes eller kolon. */
+const SLUT = /\s(?:med|för|i|på|till|och|av|utan|från|under|över|mot|vid|som|samt|inklusive|per|eller|ur|åt|om)\s|\s?[–—]\s?|\s-\s|[|,(:;+]/i;
+
+/** "Smalt sidobord med eluttag och USB" → "smalt sidobord". */
+export function huvudfras(namn: string): string {
+  const s = namn.trim();
+  const m = SLUT.exec(s);
+  return SMA(m && m.index > 1 ? s.slice(0, m.index) : s).trim();
+}
+
+/** Orden i kategorinamnet, utan pluraländelse: "Skoskåp & skobänkar" → skoskåp, skobänk. */
+function stammar(kategorinamn: string): string[] {
+  return SMA(kategorinamn)
+    .split(/[^a-zåäöéü]+/)
+    .filter((o) => o.length >= 4 && !["till", "barn", "tillbehör"].includes(o))
+    .map((o) => o.replace(/möbler$/, "möb").replace(/speglar$/, "spegel").replace(/(or|ar|er)$/, ""))
+    .filter((o) => o.length >= 3);
+}
 
 export function valjBrodsmula<C extends BrodsmuleKategori>(
   egna: C[],
   alla: C[],
   antal: Map<string, number>,
   indexerbar: (antal: number) => boolean,
-): { avdelning?: C; underkategori?: C } {
+  regler: BrodsmuleRegler<C> = {},
+): { avdelning?: C; moder?: C; underkategori?: C } {
   const avdelningar = new Map(alla.filter((c) => c.parentId === null).map((c) => [c.id, c]));
-  let underkategori: C | undefined;
+  const fras = regler.namn ? huvudfras(regler.namn) : "";
+  /** Lägst först: sort, om namnet säger något annat, antal varor. */
+  const rang = (c: C): [number, number, number] => {
+    const klass = regler.sortklass ? regler.sortklass(c.slug) : 1;
+    // Samlingarnas namn är vida ("Lyft & transport"), så där får namnet inte avgöra.
+    const annat = klass < 2 && fras && !stammar(c.name).some((s) => fras.includes(s)) ? 1 : 0;
+    return [klass, annat, antal.get(c.id) || 0];
+  };
+  let bast: { c: C; r: [number, number, number] } | undefined;
   for (const c of egna) {
-    if (!c.parentId || !avdelningar.has(c.parentId)) continue;
-    const n = antal.get(c.id) || 0;
-    if (!indexerbar(n)) continue;
-    if (!underkategori) {
-      underkategori = c;
-      continue;
+    if (!c.parentId || !avdelningar.has(c.parentId) || !indexerbar(antal.get(c.id) || 0)) continue;
+    const r = rang(c);
+    if (bast) {
+      const d = r[0] - bast.r[0] || r[1] - bast.r[1] || r[2] - bast.r[2];
+      if (d > 0 || (d === 0 && c.slug >= bast.c.slug)) continue;
     }
-    const m = antal.get(underkategori.id) || 0;
-    if (n < m || (n === m && c.slug < underkategori.slug)) underkategori = c;
+    bast = { c, r };
   }
-  if (underkategori) return { avdelning: avdelningar.get(underkategori.parentId as string), underkategori };
-  return { avdelning: egna.find((c) => c.parentId === null) || egna[0] };
+  const underkategori = bast?.c;
+  if (!underkategori) return { avdelning: egna.find((c) => c.parentId === null) || egna[0] };
+  const avdelning = avdelningar.get(underkategori.parentId as string);
+  const samling = regler.moderFor?.(underkategori, alla);
+  const moder =
+    samling && egna.some((c) => c.id === samling.id) && indexerbar(antal.get(samling.id) || 0) ? samling : undefined;
+  return moder ? { avdelning, moder, underkategori } : { avdelning, underkategori };
 }

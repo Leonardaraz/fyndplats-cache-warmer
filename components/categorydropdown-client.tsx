@@ -37,14 +37,17 @@ export function CategoryDropdownClient({ tree, totalProducts, activeSlug, sidans
   // Hitta vad knappen ska visa när stängd
   let activeLabel = "Alla kategorier";
   let activeCount: number | null = totalProducts;
+  // En säsongskategori där allt är slutsålt står inte i trädet. Då säger knappen
+  // "Alla kategorier" med hela sortimentets antal, inte sidans nolla.
+  let iTradet = !activeSlug;
   if (activeSlug) {
     for (const root of tree) {
-      if (root.slug === activeSlug) { activeLabel = root.name; activeCount = root.count; break; }
+      if (root.slug === activeSlug) { activeLabel = root.name; activeCount = root.count; iTradet = true; break; }
       const sub = root.subs.find((s) => s.slug === activeSlug);
-      if (sub) { activeLabel = sub.name; activeCount = sub.count; break; }
+      if (sub) { activeLabel = sub.name; activeCount = sub.count; iTradet = true; break; }
     }
   }
-  if (aktivtAntal !== null) activeCount = aktivtAntal;
+  if (iTradet && aktivtAntal !== null) activeCount = aktivtAntal;
   // Samma tal på den aktiva raden i panelen som på knappen.
   const antalFor = (slug: string, count: number) => (slug === activeSlug && aktivtAntal !== null ? aktivtAntal : count);
 

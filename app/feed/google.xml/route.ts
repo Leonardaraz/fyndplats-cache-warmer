@@ -50,6 +50,7 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 300;
 
 import { djupareKategori } from "../../../lib/feed/djupare-kategori";
+import { TYPSIDOR } from "../../../lib/typsidor";
 import { flodesbild } from "../../../lib/feed/flodesbild";
 import { filmrad, varorIFleraFarger } from "../../../lib/feed/google-film";
 import { KAMPANJ_2026_09 } from "../../../lib/kampanj-2026-09";
@@ -88,7 +89,7 @@ function decodeEntities(s: string): string {
 
 // Kategorislug → Googles produkttaxonomi-ID (audit 2026-08-11: attributet
 // saknades helt, 0/916 items — Google fick gissa kategori själv). BARA säkra,
-// vedertagna toppnivå-/välkända ID:n; blandkategorier (barn-familj, bil-cykel)
+// vedertagna toppnivå-/välkända ID:n; blandkategorier (barn-familj)
 // utelämnas MEDVETET — fel kategori är sämre än ingen (Google gissar då rätt
 // oftare själv). Fullständig taxonomi: google.com/basepages/producttype/taxonomy.txt
 const GOOGLE_CATEGORY_BY_SLUG: Record<string, number> = {
@@ -287,7 +288,6 @@ const GOOGLE_CATEGORY_BY_SLUG: Record<string, number> = {
   "elektronik-tillbehor": 222,       // Electronics
   "dator-gaming": 222,
   mobiltillbehor: 222,
-  "verktyg-hemmafix": 632,           // Hardware
   // Mode
   "mode-accessoarer": 166,           // Apparel & Accessories
   "vaskor-necessarer": 5181,         // Luggage & Bags
@@ -386,11 +386,17 @@ function taxonomyFor(
   const mine = ids.map((id) => byColId.get(id)).filter((c): c is Collection => Boolean(c));
   // Utan samling i Wix: bara namnet kan ge en nod (halloweenfigurerna, varning 157).
   if (mine.length === 0) return { googleCategory: djupareKategori("utan-kategori", product?.name) };
-  const child = mine.find((c) => c.parentId) || mine[0];
+  // En typsida (lib/typsidor.ts) väljs bara när varan inte ligger i någon annan
+  // underkategori: varan behåller sin kategoristig när dess sort får en egen sida.
+  const under = mine.filter((c) => c.parentId);
+  const child = under.find((c) => !Object.hasOwn(TYPSIDOR, c.slug)) || under[0] || mine[0];
+  const typ = under.find((c) => Object.hasOwn(TYPSIDOR, c.slug));
   const parent = child.parentId ? byColId.get(child.parentId) : undefined;
   const productType = parent && parent.id !== child.id ? `${parent.name} > ${child.name}` : child.name;
   const googleCategory =
     djupareKategori(child.slug, product?.name) ??
+    // Namnet gav ingen djupare nod: typsidans är smalare än kartans.
+    (typ ? TYPSIDOR[typ.slug].google : undefined) ??
     GOOGLE_CATEGORY_BY_SLUG[child.slug] ?? (parent ? GOOGLE_CATEGORY_BY_SLUG[parent.slug] : undefined);
   return { productType, googleCategory };
 }

@@ -50,8 +50,9 @@ test("titlarna använder kundspråk, inte den interna hyllskylten", () => {
   assert.match(categorySeo("hundtrappor-hundramper")!.title, /[Hh]undtrappa/);
   assert.match(categorySeo("klostrad")!.title, /[Kk]lösträd/);
   assert.match(categorySeo("elbilar-for-barn")!.title, /[Ee]lbil/);
-  // Runda S9: hantlarna fick en egen sida, och Träning & Gym tog hemmagym i stället.
-  assert.match(categorySeo("traning-gym")!.title, /[Hh]emmagym/);
+  // Runda S20: hemmagymmen fick en egen sida, och Träning & Gym samlar redskapen.
+  assert.match(categorySeo("traning-gym")!.title, /[Tt]räningsredskap/);
+  assert.match(categorySeo("hemmagym-kraftstationer")!.title, /[Hh]emmagym/);
   assert.match(categorySeo("hantlar-hantelset")!.title, /[Hh]antlar/);
   assert.match(categorySeo("knastolar")!.title, /[Kk]nästol/);
   assert.match(categorySeo("uppresningsfatoljer")!.title, /[Uu]ppresningsfåtölj/);
@@ -103,7 +104,7 @@ test("titlarna använder kundspråk, inte den interna hyllskylten", () => {
 test("ett huvudsökord finns i exakt en kategorititel", () => {
   const ord = [
     /parasoll(?!fot)/i, /parasollfot/i, /pergola(?!tak)/i, /paviljong(?!tak)/i, /partytält/i, /pop up-tält/i,
-    /(?<![a-zåäö])markis/i, /sidomarkis/i, /hammock/i, /hängmatta/i, /hängstol/i, /solsäng/i,
+    /(?<![a-zåäö])markis/i, /sidomarkis/i, /hammock/i, /(?<!yoga)hängmatta/i, /hängstol/i, /solsäng/i,
     /solstol/i, /gungställning/i, /kompisgunga/i, /(?<![a-zåäö-])tält/i, /strandtält/i, /skärmtält/i,
     /konsolbord/i, /klädställ(?!ning)/i, /gungstol/i, /gungfåtölj/i, /postlåda/i, /paketlåda/i, /ismaskin/i,
     /sprutpistol/i, /diskbänk/i, /hundtrappa/i, /hundramp/i, /agility/i, /hoppborg/i,
@@ -119,7 +120,7 @@ test("ett huvudsökord finns i exakt en kategorititel", () => {
     /kaninbur/i, /hamsterbur/i, /terrari/i, /hönshus/i, /hundvagn/i, /vedställ/i,
     /hantl/i, /träningsbänk/i, /motionscykel/i, /hemmagym/i,
     /(?<!med )\bspegel\b/i, /badrumsspegel/i, /sidobord/i, /avlastningsbord/i, /nattduksbord/i,
-    /byrå/i, /bokhyll/i, /tvättkorg/i, /vattenkokare/i, /brödrost/i,
+    /byrå/i, /(?<!barn)bokhyll/i, /tvättkorg/i, /vattenkokare/i, /brödrost/i,
     /\bpall\b/i, /stegpall/i, /duschpall/i, /pianopall/i, /rullpall/i, /sittpuff/i, /fotpall/i,
     /klädhängare/i, /klädställning/i, /hallmöbel/i, /hallbänk/i, /sideboard/i, /skänk/i,
     /vitrinskåp/i, /vinställ/i, /vinkyl/i, /vinhylla/i, /barnfåtölj/i, /barnsoffa/i,
@@ -157,6 +158,20 @@ test("ett huvudsökord finns i exakt en kategorititel", () => {
     /kanalfläkt/i, /takfläkt/i, /verkstadspress/i, /planhyvel/i, /blästerskåp/i, /fettspruta/i, /oljesug/i,
     /lastramp/i, /motorstativ/i, /hålsåg/i, /aluminiumprofil/i, /elvinsch/i, /handvinsch/i, /diskho/i,
     /avloppsrensare/i, /vattenutkastare/i, /spännband/i, /dragkrokslås/i, /släpvagnstillbehör/i,
+    // Runda S20 (2026-12-30): typsidorna i lib/typsidor.ts.
+    /barstol/i, /matstolar/i, /bäddsoffa/i, /hörnsoffa/i, /sittbänk/i, /förvaringsbänk/i, /sänkbart skrivbord/i,
+    /skohylla/i, /skoställ/i, /hurts/i, /arkivskåp/i, /sadelstol/i, /anslagstavla/i, /taklampa/i, /bordslampa/i,
+    /förvaringslåda/i, /smyckesskåp/i, /smyckeskrin/i, /shoppingvagn/i, /torkställning/i, /gardinstång/i,
+    /pizzaugn/i, /vattenfilter/i, /balkongmöbler/i, /utesoffa/i, /trädgårdsbänk/i, /dynbox/i, /kolgrill/i,
+    /ogräsduk/i, /blomlåda/i, /balkonglåda/i, /slangvinda/i, /kompost/i, /bastuaggregat/i, /fågelmatare/i,
+    /elstängsel/i, /växtlampa/i, /handfat(?!s)/i, /duschvägg/i, /duschdörr/i, /akustikpanel/i, /barngrind/i,
+    /trappgrind/i, /barnbord/i, /barnskrivbord/i, /leksaksförvaring/i, /barnbokhyll/i, /balanscykel/i,
+    /trehjuling/i, /lekstuga/i, /lektält/i, /fågelbur/i, /hundlucka/i, /kattlucka/i, /viktväst/i, /kraftstation/i,
+    /roddmaskin/i, /pilates/i, /gymgolv/i, /biljardbord/i, /pingisbord/i, /cykelvagn(?! för hund)/i, /cykelkärra/i, /(?<!tor)cykelställ/i,
+    /kylbox/i, /bilkylskåp/i, /campingstol/i, /campingbord/i, /digitalpiano/i, /kajak(?!vagn)/i, /krysslaser/i,
+    /vattenpass/i, /skruvstäd/i, /plattformsvagn/i, /lyftblock/i, /palltruck/i, /inspektionskamera/i, /endoskop/i,
+    /lastsäkring/i, /bensindunk/i, /laddkabel/i, /subwoofer/i, /bilförstärkare/i, /lagerhylla/i, /garagehylla/i,
+    /sällskapsspel/i, /träningsredskap/i, /lyftutrustning/i, /mountainbike/i, /barnsäng/i, /skötbord/i, /snöskyffel/i,
   ];
   for (const re of ord) {
     const traffar = Object.entries(CATEGORY_SEO).filter(([, s]) => re.test(s.title)).map(([slug]) => slug);

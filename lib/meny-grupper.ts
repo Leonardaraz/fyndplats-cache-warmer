@@ -62,72 +62,81 @@ export function ordnaAvdelningar<T extends { name: string; count: number }>(avde
   return [...avdelningar].sort((a, b) => plats(a.name) - plats(b.name) || b.count - a.count);
 }
 
+// Runda S20 (2026-12-30): 88 typsidor (lib/typsidor.ts). En typ står direkt efter
+// sin samling, så att kunden ser vad som hör ihop. Soffor & fåtöljer, Utemöbler,
+// Utelek, Cykel, Hobby och Badrum & kök är nya rubriker: utan dem hade kolumnerna
+// fått upp till sjutton rader.
 export const MENY_GRUPPER: Record<string, MenyGrupp[]> = {
   mobler: [
-    { rubrik: "Vardagsrum", slugs: ["soffor-baddsoffor", "fatoljer", "snurrfatoljer", "oronlappsfatoljer", "baddfatoljer", "uppresningsfatoljer", "gungstolar", "massagestolar", "soffbord-smabord", "sidobord", "tv-bankar", "bokhyllor", "sideboards-vitrinskap", "sittpuffar-fotpallar", "rumsavdelare"] },
-    { rubrik: "Matplats", slugs: ["matbord-stolar", "klaffbord", "matgrupper", "barbord", "pallar"] },
-    { rubrik: "Sovrum", slugs: ["sangar-sovrum", "nattduksbord", "sminkbord", "byraer", "garderober-kladstall", "kladstallningar"] },
-    { rubrik: "Hall", slugs: ["skoskap-skobankar", "avlastningsbord-konsolbord", "kladhangare-hallmobler"] },
-    { rubrik: "Kontor & gaming", slugs: ["kontorsstolar", "knastolar", "gamingstolar", "skrivbord", "hornskrivbord", "kontorstillbehor"] },
+    { rubrik: "Soffor & fåtöljer", slugs: ["soffor-baddsoffor", "baddsoffor", "hornsoffor", "fatoljer", "snurrfatoljer", "oronlappsfatoljer", "baddfatoljer", "uppresningsfatoljer", "gungstolar", "massagestolar", "sittpuffar-fotpallar"] },
+    { rubrik: "Vardagsrum", slugs: ["soffbord-smabord", "sidobord", "tv-bankar", "bokhyllor", "sideboards-vitrinskap", "rumsavdelare"] },
+    { rubrik: "Matplats", slugs: ["matbord-stolar", "matgrupper", "klaffbord", "matstolar-koksstolar", "barstolar", "barbord", "pallar", "bordsben"] },
+    { rubrik: "Sovrum", slugs: ["sangar-sovrum", "nattduksbord", "sminkbord", "byraer", "garderober-kladstall", "kladstallningar", "sittbankar-forvaringsbankar"] },
+    { rubrik: "Hall", slugs: ["skoskap-skobankar", "skohyllor-skostall", "avlastningsbord-konsolbord", "kladhangare-hallmobler"] },
+    { rubrik: "Kontor & gaming", slugs: ["kontorsstolar", "gamingstolar", "knastolar", "arbetsstolar-sadelstolar", "skrivbord", "hoj-sankbara-skrivbord", "hornskrivbord", "hurtsar-arkivskap", "whiteboards-anslagstavlor", "kontorstillbehor"] },
   ],
   "hem-inredning": [
-    { rubrik: "Inredning", slugs: ["dekoration-prydnad", "konstvaxter", "speglar", "mattor"] },
-    { rubrik: "Belysning", slugs: ["belysning", "golvlampor"] },
-    { rubrik: "Förvaring", slugs: ["forvaring-organisering", "kassaskap"] },
-    { rubrik: "Badrum & tvätt", slugs: ["badrumsskap", "badrumsspeglar", "badrum-hemtextil", "tvattkorgar", "tvatt-stad"] },
+    { rubrik: "Inredning", slugs: ["dekoration-prydnad", "konstvaxter", "speglar", "mattor", "gardinstanger-gardinskenor"] },
+    { rubrik: "Belysning", slugs: ["belysning", "taklampor", "bordslampor", "golvlampor", "takflaktar"] },
+    { rubrik: "Förvaring", slugs: ["forvaring-organisering", "forvaringslador", "smyckeskrin-smyckesskap", "kassaskap", "shoppingvagnar"] },
+    { rubrik: "Badrum & tvätt", slugs: ["badrumsskap", "medicinskap", "badrumsspeglar", "badrum-hemtextil", "tvattkorgar", "torkstallningar", "tvatt-stad"] },
     { rubrik: "Värme", slugs: ["elkaminer", "varmeflaktar", "gnistskydd", "elementskydd"] },
     { rubrik: "Teknik i hemmet", slugs: ["smart-hem-sakerhet", "hemelektronik-tillbehor", "projektordukar", "hushallsapparater"] },
   ],
   "kok-husgerad": [
-    { rubrik: "Apparater", slugs: ["koksmaskiner-apparater", "vattenkokare-brodrostar", "miniugnar-airfryers", "kyl-frys", "ismaskiner", "glass-is-dessertmaskiner", "kottkvarnar-charkuteri"] },
-    { rubrik: "Kök & servering", slugs: ["koksredskap-tillbehor", "koksoar-koksvagnar", "serveringsvagnar-rullvagnar", "vinstall-vinkylar", "matforvaring-koksorganisering", "soptunnor"] },
+    { rubrik: "Apparater", slugs: ["koksmaskiner-apparater", "vattenkokare-brodrostar", "miniugnar-airfryers", "pizzaugnar", "kyl-frys", "ismaskiner", "glass-is-dessertmaskiner", "slushmaskiner", "kottkvarnar-charkuteri"] },
+    { rubrik: "Kök & servering", slugs: ["koksredskap-tillbehor", "koksoar-koksvagnar", "koksskap-skafferiskap", "matforvaring-koksorganisering", "serveringsvagnar-rullvagnar", "vinstall-vinkylar", "vattenfilter", "soptunnor"] },
   ],
   "tradgard-utemobler": [
-    { rubrik: "Uteplats", slugs: ["utemobler", "solsangar-solstolar", "hammockar", "hangmattor-hangstolar", "grill-utekok", "eldkorgar-eldstader", "terrassvarmare-infravarmare", "pool-spa"] },
-    // Egen rubrik sedan runda S19 (2026-12-27): allt som ger skugga eller stänger
-    // ute insyn. Uteplats hade annars fått sexton rader.
+    { rubrik: "Utemöbler", slugs: ["utemobler", "utesoffor-loungegrupper", "balkongmobler", "tradgardsbankar", "solsangar-solstolar", "hammockar", "hangmattor-hangstolar", "dynboxar-forvaringsboxar"] },
+    { rubrik: "Grill, värme & bad", slugs: ["grill-utekok", "kolgrillar", "eldkorgar-eldstader", "terrassvarmare-infravarmare", "pool-spa", "poolpumpar-poolfilter", "bastu-bastuaggregat"] },
     { rubrik: "Sol & skugga", slugs: ["parasoller", "markiser", "pergolor", "paviljonger", "partytalt", "insynsskydd", "solskydd-paviljonger", "skarmtak-entretak"] },
-    { rubrik: "Odling", slugs: ["vaxthus", "tunnelvaxthus", "vaxthus-odling", "odlingslador", "blomstall-vaxthyllor", "tradgardsskotsel-bevattning"] },
-    { rubrik: "Trädgårdsarbete", slugs: ["tradgardsmaskiner", "staket-grindar", "tradgardsanlaggning-konstgras"] },
+    { rubrik: "Odling", slugs: ["vaxthus", "tunnelvaxthus", "vaxthus-odling", "vaxtlampor-inomhusodling", "odlingslador", "blomlador-balkonglador", "blomstall-vaxthyllor", "komposter", "tradgardsskotsel-bevattning", "slangvindor"] },
+    { rubrik: "Trädgårdsarbete", slugs: ["tradgardsmaskiner", "tradgardsanlaggning-konstgras", "rabattkanter", "markduk-ograsduk", "staket-grindar", "honsnat-stangsel"] },
     { rubrik: "Förråd", slugs: ["redskapsbodar-forrad", "garagetalt", "vedstall-vedbodar"] },
-    { rubrik: "Dekor", slugs: ["tradgardsdekor-belysning"] },
+    { rubrik: "Dekor", slugs: ["tradgardsdekor-belysning", "solcellslampor", "fagelmatare-fladdermusholkar"] },
   ],
   husdjur: [
     { rubrik: "Hund", slugs: ["hundbaddar-hundsoffor", "hundburar", "hundkojor", "hundgrindar", "hundtrappor-hundramper", "valphagar-hundhagar", "hundvagnar", "selar-koppel-transport"] },
     { rubrik: "Katt", slugs: ["klostrad", "kattlador", "katthus"] },
-    { rubrik: "Smådjur, fåglar & reptiler", slugs: ["kaninburar-marsvinsburar", "hamsterburar-gnagarburar", "honshus-honsgardar", "terrarier"] },
-    { rubrik: "För alla djur", slugs: ["mat-vattenskalar", "lek-tillbehor-for-husdjur", "palsvard-skotsel"] },
+    { rubrik: "Smådjur, fåglar & reptiler", slugs: ["kaninburar-marsvinsburar", "hamsterburar-gnagarburar", "honshus-honsgardar", "fagelburar", "terrarier"] },
+    { rubrik: "För alla djur", slugs: ["mat-vattenskalar", "lek-tillbehor-for-husdjur", "kattluckor-hundluckor", "palsvard-skotsel"] },
   ],
   "barn-familj": [
     { rubrik: "Leksaker", slugs: ["leksaker-spel", "leksakskok", "gunghastar-gungdjur", "baby-smabarn"] },
-    { rubrik: "Åkfordon", slugs: ["elbilar-for-barn", "motorcyklar-for-barn", "sparkcyklar-for-barn"] },
-    { rubrik: "Barnrum & utelek", slugs: ["barnmobler", "utelek-spel", "studsmattor", "gungstallningar", "rutschkanor", "sandlador"] },
+    { rubrik: "Åkfordon", slugs: ["elbilar-for-barn", "motorcyklar-for-barn", "sparkcyklar-for-barn", "balanscyklar-trehjulingar"] },
+    { rubrik: "Barnrum", slugs: ["barnmobler", "barnbord-barnskrivbord", "barnfatoljer-barnsoffor", "leksaksforvaring-barnbokhyllor", "barngrindar"] },
+    { rubrik: "Utelek", slugs: ["utelek-spel", "studsmattor", "klatterstallningar", "gungstallningar", "rutschkanor", "lekstugor-lektalt", "hoppborgar", "sandlador"] },
   ],
   "sport-fritid": [
-    { rubrik: "Träning", slugs: ["traning-gym", "hantlar-hantelset", "traningsbankar", "motionscyklar", "boxningssackar", "traningsklader"] },
-    { rubrik: "Spel & bollsport", slugs: ["spel-bordsspel", "bollsport", "fotbollsmal"] },
-    { rubrik: "Fritid", slugs: ["talt", "taktalt", "friluftsliv-resa", "camping-kylboxar", "bat-vattensport", "jakt-fiske", "bil-cykel", "hobby-musik", "hantverk-somnad"] },
+    { rubrik: "Träning", slugs: ["traning-gym", "hemmagym-kraftstationer", "hantlar-hantelset", "traningsbankar", "motionscyklar", "roddmaskiner", "boxningssackar", "pilates-yoga", "viktvastar", "traningsmattor-gymgolv", "traningsklader"] },
+    { rubrik: "Spel & bollsport", slugs: ["spel-bordsspel", "biljardbord-spelbord", "darttavlor", "bollsport", "basketkorgar", "fotbollsmal"] },
+    { rubrik: "Fritid", slugs: ["talt", "taktalt", "camping-kylboxar", "kylboxar-bilkylskap", "campingstolar-campingbord", "friluftsliv-resa", "bat-vattensport", "kajak-sup", "jakt-fiske"] },
+    { rubrik: "Cykel", slugs: ["cyklar-cykeltillbehor", "cykelvagnar-cykelkarror", "cykelstall"] },
+    { rubrik: "Hobby", slugs: ["hobby-musik", "musikinstrument", "hantverk-somnad"] },
   ],
   // VEVOR-trädet 2026-10-31. Avdelningen hette Verktyg & Fordon, och bilen,
-  // släpet och elbilsladdningen har flyttat till Bil & Garage.
+  // släpet och elbilsladdningen har flyttat till Bil & Garage. Verktyg &
+  // Hemmafix blandade sågbockar med dörrar och är upplöst (runda S20).
   "verktyg-maskiner": [
-    { rubrik: "Elverktyg & maskiner", slugs: ["elverktyg", "verkstadsmaskiner", "svetsning", "kompressorer-tryckluft", "hogtryckstvattar-rengoring", "verktygstillbehor"] },
-    { rubrik: "Handverktyg", slugs: ["handverktyg", "verktyg-hemmafix"] },
-    { rubrik: "Förvaring & lyft", slugs: ["verktygsvagnar-verktygslador", "lyft-transport", "stegar-stallningar"] },
+    { rubrik: "Elverktyg & maskiner", slugs: ["elverktyg", "verkstadsmaskiner", "svetsning", "kompressorer-tryckluft", "hogtryckstvattar-rengoring", "inspektionskameror-endoskop", "verktygstillbehor"] },
+    { rubrik: "Handverktyg", slugs: ["handverktyg", "hylsnyckelsatser-verktygssatser", "momentnycklar", "vattenpass-lasrar", "skruvstad-stad"] },
+    { rubrik: "Förvaring & lyft", slugs: ["verktygsvagnar-verktygslador", "lyft-transport", "sackkarror-transportvagnar", "telfrar-lyftblock", "lyftbord-pallyftare", "stegar-stallningar"] },
     { rubrik: "Arbetskläder", slugs: ["arbetsklader-skydd"] },
   ],
   "bil-garage": [
-    { rubrik: "Verkstad", slugs: ["domkrafter-billyftar", "verkstadsutrustning", "bilverktyg", "garageinredning"] },
-    { rubrik: "Bil", slugs: ["bildelar", "biltillbehor", "takracken-lastbarare", "vinschar", "flakboxar-pickuptillbehor"] },
-    { rubrik: "Släp & husbil", slugs: ["bil-slap", "husbil-husvagn", "dieselvarmare"] },
-    { rubrik: "Laddning & solenergi", slugs: ["elbilsladdning-solenergi"] },
+    { rubrik: "Verkstad", slugs: ["domkrafter-billyftar", "verkstadsutrustning", "bilverktyg", "garageinredning", "arbetsbankar", "lagerhyllor-garagehyllor"] },
+    { rubrik: "Bil & mc", slugs: ["bildelar", "biltillbehor", "bilstereo-subwoofers", "takracken-lastbarare", "vinschar", "flakboxar-pickuptillbehor", "bensindunkar-bransletankar", "mc-lyftar-mc-tillbehor"] },
+    { rubrik: "Släp & husbil", slugs: ["bil-slap", "spannband-lastsakring", "husbil-husvagn", "dieselvarmare"] },
+    { rubrik: "Laddning & solenergi", slugs: ["elbilsladdning-solenergi", "elbilsladdare-laddkablar"] },
   ],
   "bygg-renovering": [
-    { rubrik: "VVS & el", slugs: ["vvs-vatten", "diskhoar-diskbankar", "pumpar", "el-installation", "varme-ventilation-ac", "badrumsrenovering"] },
-    { rubrik: "Golv, färg & dörrar", slugs: ["golv-golvverktyg", "farg-tapet", "fargsprutor", "dorrar-dorrbeslag", "brevlador-paketlador", "beslag-jarnvaror"] },
-    { rubrik: "Bygg", slugs: ["byggmaterial-byggverktyg", "trall-racken"] },
+    { rubrik: "VVS & el", slugs: ["vvs-vatten", "pumpar", "el-installation", "varme-ventilation-ac"] },
+    { rubrik: "Badrum & kök", slugs: ["badrumsrenovering", "handfat-tvattstall", "blandare-kranar", "duschset-takduschar", "duschvaggar-duschdorrar", "diskhoar-diskbankar"] },
+    { rubrik: "Golv, färg & dörrar", slugs: ["golv-golvverktyg", "farg-tapet", "fargsprutor", "dorrar-dorrbeslag", "skjutdorrar-skjutdorrsbeslag", "kodlas-dorrlas", "brevlador-paketlador", "beslag-jarnvaror"] },
+    { rubrik: "Bygg", slugs: ["byggmaterial-byggverktyg", "akustikpaneler-vaggpaneler", "trall-racken", "ledstanger-trappracken"] },
   ],
-  // Företag & Proffs har fyra underkategorier och inga rubriker: de visas i
+  // Företag & Proffs har fem underkategorier och inga rubriker: de visas i
   // Wix ordning, som Skönhet & Hälsa.
 };
 

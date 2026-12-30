@@ -12,7 +12,7 @@ const sub = (slug: string) => ({ id: slug, slug });
 test("varje underkategori kommer med exakt en gång, okända sist under Mer", () => {
   const subs = ["kontorsstolar", "soffor-baddsoffor", "ny-kategori", "gamingstolar", "byraer"].map(sub);
   const g = grupperaUnderkategorier("mobler", subs);
-  assert.deepEqual(g.map((x) => x.rubrik), ["Vardagsrum", "Sovrum", "Kontor & gaming", "Mer"]);
+  assert.deepEqual(g.map((x) => x.rubrik), ["Soffor & fåtöljer", "Sovrum", "Kontor & gaming", "Mer"]);
   assert.deepEqual(g.flatMap((x) => x.subs.map((s) => s.slug)).sort(), subs.map((s) => s.slug).sort());
   assert.deepEqual(g.at(-1)?.subs.map((s) => s.slug), ["ny-kategori"]);
 });
@@ -95,14 +95,14 @@ test("varje avdelning med rubriker är en avdelning i menyn, med butikens slug",
 test("Bil & Garage och Verktyg & Maskiner med alla underkategorier synliga", () => {
   const bil = ["domkrafter-billyftar", "verkstadsutrustning", "bilverktyg", "garageinredning", "bildelar", "biltillbehor",
     "takracken-lastbarare", "vinschar", "flakboxar-pickuptillbehor", "bil-slap", "husbil-husvagn", "elbilsladdning-solenergi"].map(sub);
-  assert.deepEqual(grupperaUnderkategorier("bil-garage", bil).map((g) => g.rubrik), ["Verkstad", "Bil", "Släp & husbil", "Laddning & solenergi"]);
+  assert.deepEqual(grupperaUnderkategorier("bil-garage", bil).map((g) => g.rubrik), ["Verkstad", "Bil & mc", "Släp & husbil", "Laddning & solenergi"]);
   const verktyg = ["elverktyg", "verkstadsmaskiner", "svetsning", "kompressorer-tryckluft", "hogtryckstvattar-rengoring",
-    "verktygstillbehor", "handverktyg", "verktyg-hemmafix", "verktygsvagnar-verktygslador", "lyft-transport",
+    "verktygstillbehor", "handverktyg", "verktygsvagnar-verktygslador", "lyft-transport",
     "stegar-stallningar", "arbetsklader-skydd"].map(sub);
   assert.deepEqual(grupperaUnderkategorier("verktyg-maskiner", verktyg).map((g) => g.rubrik), ["Elverktyg & maskiner", "Handverktyg", "Förvaring & lyft", "Arbetskläder"]);
   const bygg = ["vvs-vatten", "pumpar", "el-installation", "varme-ventilation-ac", "badrumsrenovering", "golv-golvverktyg",
     "farg-tapet", "dorrar-dorrbeslag", "beslag-jarnvaror", "byggmaterial-byggverktyg", "trall-racken"].map(sub);
-  assert.deepEqual(grupperaUnderkategorier("bygg-renovering", bygg).map((g) => g.rubrik), ["VVS & el", "Golv, färg & dörrar", "Bygg"]);
+  assert.deepEqual(grupperaUnderkategorier("bygg-renovering", bygg).map((g) => g.rubrik), ["VVS & el", "Badrum & kök", "Golv, färg & dörrar", "Bygg"]);
   // Ingen hamnar under "Mer": varje underkategori har en rubrik.
   for (const [avd, subs] of [["bil-garage", bil], ["verktyg-maskiner", verktyg], ["bygg-renovering", bygg]] as const) {
     assert.equal(grupperaUnderkategorier(avd, subs).flatMap((g) => g.subs).length, subs.length, avd);
@@ -122,9 +122,12 @@ test("VEVOR:s nya underkategorier i de gamla avdelningarna hamnar under en rubri
     assert.ok(!g.some((x) => x.rubrik === "Mer"), `${avd}: ${g.find((x) => x.rubrik === "Mer")?.subs.map((s) => s.slug)}`);
     assert.equal(g.flatMap((x) => x.subs).length, slugs.length, avd);
   }
-  // Så länge de nya är dolda ser dagens meny ut som förut: Fritid behåller sina tre.
-  assert.deepEqual(grupperaUnderkategorier("sport-fritid", ["friluftsliv-resa", "bil-cykel", "hobby-musik"].map(sub)),
-    [{ rubrik: "Fritid", subs: ["friluftsliv-resa", "bil-cykel", "hobby-musik"].map(sub) }]);
+  // Cykeln och hobbyn har egna rubriker sedan runda S20 (2026-12-30).
+  assert.deepEqual(grupperaUnderkategorier("sport-fritid", ["friluftsliv-resa", "cyklar-cykeltillbehor", "hobby-musik"].map(sub)), [
+    { rubrik: "Fritid", subs: [sub("friluftsliv-resa")] },
+    { rubrik: "Cykel", subs: [sub("cyklar-cykeltillbehor")] },
+    { rubrik: "Hobby", subs: [sub("hobby-musik")] },
+  ]);
 });
 
 test("natten efter VEVOR-trädet: bara de synliga underkategorierna, inga tomma rubriker", () => {
@@ -134,8 +137,8 @@ test("natten efter VEVOR-trädet: bara de synliga underkategorierna, inga tomma 
     { rubrik: "Släp & husbil", subs: [sub("bil-slap")] },
     { rubrik: "Laddning & solenergi", subs: [sub("elbilsladdning-solenergi")] },
   ]);
-  assert.deepEqual(grupperaUnderkategorier("verktyg-maskiner", [sub("verktygsvagnar-verktygslador"), sub("verktyg-hemmafix")]), [
-    { rubrik: "Handverktyg", subs: [sub("verktyg-hemmafix")] },
+  assert.deepEqual(grupperaUnderkategorier("verktyg-maskiner", [sub("verktygsvagnar-verktygslador"), sub("handverktyg")]), [
+    { rubrik: "Handverktyg", subs: [sub("handverktyg")] },
     { rubrik: "Förvaring & lyft", subs: [sub("verktygsvagnar-verktygslador")] },
   ]);
   // En avdelning utan en enda synlig underkategori ger ingen rubrik alls.

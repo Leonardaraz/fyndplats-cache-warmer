@@ -7,7 +7,7 @@
 
 import test from "node:test";
 import assert from "node:assert/strict";
-import { categorySignalIsUsable, keepCategory, medForaldrar } from "./category-filter.ts";
+import { categorySignalIsUsable, keepCategory, medForaldrar, medSasong } from "./category-filter.ts";
 
 test("signalen är oanvändbar när ingen produkt bär kategori", () => {
   assert.equal(categorySignalIsUsable(0), false);
@@ -50,4 +50,28 @@ test("en avdelning utan egna produkter visas när en underkategori har produkter
   assert.equal(keepCategory("verktyg", used), false);
   // Indata lämnas orörd.
   assert.equal(new Set(["julgranar"]).has("jul"), false);
+});
+
+// /kategori/halloweendekoration svarade 307 till /butik den 30 december 2026:
+// alla varor var slutsålda efter säsongen. Sidan låg på plats 9 i Google under
+// hösten, och en sida som skickar vidare i tio månader får börja om.
+test("en säsongskategori räknas som använd så länge den har en vara, också slutsåld", () => {
+  const kategorier = [
+    { id: "jul", slug: "jul-hogtider" },
+    { id: "halloween", slug: "halloweendekoration" },
+    { id: "julgranar", slug: "julgranar" },
+    { id: "hattar", slug: "hattar" },
+  ];
+  const sasong = new Set(["halloweendekoration", "julgranar"]);
+  const alla = [{ collectionIds: ["halloween"] }, { collectionIds: ["hattar"] }, {}];
+  const ut = medSasong(new Set(["jul"]), alla, kategorier, sasong);
+  assert.deepEqual([...ut].sort(), ["halloween", "jul"]);
+  // Hattar är ingen säsong, och Julgranar har inga varor alls: de döljs som förut.
+  assert.equal(ut.has("hattar"), false);
+  assert.equal(ut.has("julgranar"), false);
+});
+
+test("utan kategorisignal läggs ingen säsong till, för då visas ändå alla", () => {
+  const ut = medSasong(new Set(), [{ collectionIds: [] }], [{ id: "h", slug: "halloweendekoration" }], new Set(["halloweendekoration"]));
+  assert.equal(ut.size, 0);
 });

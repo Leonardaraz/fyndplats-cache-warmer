@@ -112,7 +112,7 @@ Halloween är söndag 31 oktober, samma natt som vintertiden börjar. Halloweend
 
 ## November: fars dag, Black Friday och första advent
 
-Fars dag är söndag 14 november, och till en pappa som fixar själv är [verktyg](/kategori/verktyg-hemmafix) en säker present. Black Friday är fredag 26 november och första advent söndag 28 november, samma helg. Kommer paketen när ingen är hemma är en låsbar [paketlåda](/kategori/brevlador-paketlador) bra att ha på plats. November är också månaden då flest letar efter ett [sminkbord](/kategori/sminkbord). Då ska adventsljusstaken och [juldekorationen](/kategori/juldekoration) fram. En [konstgjord julgran](/kategori/julgranar) kan stå uppe från första advent till tjugondag Knut utan att barra. Sökningarna på julgranar och juldekoration toppar i november och december, så beställ i god tid. Läs mer i vår [köpguide om konstgjord julgran](/blogg/konstgjord-julgran-kopguide-2026).
+Fars dag är söndag 14 november, och till en pappa som fixar själv är [verktyg](/kategori/verktyg-maskiner) en säker present. Black Friday är fredag 26 november och första advent söndag 28 november, samma helg. Kommer paketen när ingen är hemma är en låsbar [paketlåda](/kategori/brevlador-paketlador) bra att ha på plats. November är också månaden då flest letar efter ett [sminkbord](/kategori/sminkbord). Då ska adventsljusstaken och [juldekorationen](/kategori/juldekoration) fram. En [konstgjord julgran](/kategori/julgranar) kan stå uppe från första advent till tjugondag Knut utan att barra. Sökningarna på julgranar och juldekoration toppar i november och december, så beställ i god tid. Läs mer i vår [köpguide om konstgjord julgran](/blogg/konstgjord-julgran-kopguide-2026).
 
 ## December: lucia, julbord och julafton
 

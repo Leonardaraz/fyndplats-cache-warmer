@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
-import { categorySignalIsUsable, keepCategory, medForaldrar } from "./category-filter";
+import { categorySignalIsUsable, keepCategory, medForaldrar, medSasong } from "./category-filter";
+import { SASONGSKATEGORIER } from "./category-threshold";
 import { imgKey } from "./image-alt";
 import { agareMedAltText, kopplingarPerOption, medAgareUrAltText, type Kopplingar } from "./variant-bilder";
 import { formatPrice } from "./price-range";
@@ -1850,6 +1851,7 @@ async function fetchCollections(): Promise<Collection[]> {
     // också försvinner ur navigationen — annars leder menyn till en sida utan
     // ett enda köpbart kort. Kategorisidan 307:ar då till /butik och SJÄLVLÄKER:
     // fylls varan på finns kategorin här igen vid nästa revalidate.
+    // Undantaget är säsongskategorierna, som står kvar året runt (medSasong).
     const used = new Set<string>();
     for (const p of forListings(products)) for (const cid of (p.collectionIds || [])) used.add(cid);
 
@@ -1879,13 +1881,14 @@ async function fetchCollections(): Promise<Collection[]> {
     const raa = kategorier.map((c: any) => ({
       id: c._id || c.id,
       name: c.name,
+      slug: asciiSlug(c.name || ""),
       parentId: (c.parentCategory && c.parentCategory._id) || null,
       index: (c.parentCategory && typeof c.parentCategory.index === "number") ? c.parentCategory.index : 0,
     }));
     // En avdelning med bara underkategorier (Jul & Högtider, Verktyg & Maskiner,
     // Bil & Garage) har inga egna produkter i Wix. Den räknas som använd när en
     // underkategori är det.
-    const anvanda = medForaldrar(used, raa);
+    const anvanda = medForaldrar(medSasong(used, products, raa, SASONGSKATEGORIER), raa);
     const list: Collection[] = raa
       .filter((c: { id: string; name: string }) =>
         c.id && c.name && !/all products/i.test(c.name) && keepCategory(c.id, anvanda))

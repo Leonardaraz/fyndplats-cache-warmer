@@ -383,6 +383,17 @@ const nextConfig: NextConfig = {
       // solenergi flyttade till Bil & Garage men har kvar sina adresser.
       { source: "/kategori/verktyg-fordon", destination: "/kategori/verktyg-maskiner", permanent: true },
 
+      // Runda S20 (2026-12-30). Verktyg & Hemmafix blandade sågbockar, dörrar,
+      // bordsben och pumpar, och varorna ligger nu i sin rätta kategori. Bil &
+      // Cykel sålde cykeltillbehör och heter det. Prissidorna följer med: en av
+      // dem fick ett klick från Google i december.
+      { source: "/kategori/verktyg-hemmafix", destination: "/kategori/verktyg-maskiner", permanent: true },
+      { source: "/kategori/bil-cykel", destination: "/kategori/cyklar-cykeltillbehor", permanent: true },
+      ...[200, 500, 1000].flatMap((pris) => [
+        { source: `/under-${pris}-kr/verktyg-hemmafix`, destination: `/under-${pris}-kr/verktyg-maskiner`, permanent: true },
+        { source: `/under-${pris}-kr/bil-cykel`, destination: `/under-${pris}-kr/cyklar-cykeltillbehor`, permanent: true },
+      ]),
+
       // Gamla Wix-sajtens rot-adresser (ihopskrivna slugs, ofta med åäö).
       { source: "/barn-och-familj", destination: "/kategori/barn-familj", permanent: true },
       { source: "/hem-elektronik", destination: "/kategori/smart-hem-sakerhet", permanent: true },
