@@ -48,3 +48,5 @@ provad åt båda hållen mot en låtsas-Wix med alla riktiga varor.
 - `rattningar.py`: vilka varor som låg fel och vart de ska.
 - `bygg_flytt.py`, `typer.mjs`, `las_butiken.mjs`: räknar planen.
 - `flytt.json`: planen.
+- `butiken.patch.xz`: butikens del (headless-site, ovanpå 430f18630) tills den har en egen PR.
+  Läses in med `xz -dc butiken.patch.xz | git am`. Tas bort när PR:n finns.
