@@ -29,6 +29,8 @@ export type Typsida = {
   avdelning: string;
   /** Samlingen typen hör till, som slug. null: direkt under avdelningen. */
   moder: string | null;
+  /** Andra samlingar i samma avdelning som varorna kan ligga i. En rullpall ligger i Pallar, en ritstol i Kontorsstolar. */
+  aven?: readonly string[];
   /** Googles kategori för en vara som bara ligger här, med taxonomins namn. */
   google: number;
   nod: string;
@@ -41,7 +43,7 @@ export const TYPSIDOR: Readonly<Record<string, Typsida>> = {
   bordslampor: { namn: "Bordslampor", avdelning: "Hem & Inredning", moder: "belysning", google: 4636, nod: "Home & Garden > Lighting > Lamps" },
   takflaktar: { namn: "Takfläktar", avdelning: "Hem & Inredning", moder: null, google: 1700, nod: "Home & Garden > Household Appliances > Climate Control Appliances > Fans > Ceiling Fans" },
   forvaringslador: { namn: "Förvaringslådor", avdelning: "Hem & Inredning", moder: "forvaring-organisering", google: 5631, nod: "Home & Garden > Household Supplies > Storage & Organization > Household Storage Containers" },
-  "smyckeskrin-smyckesskap": { namn: "Smyckeskrin & smyckesskåp", avdelning: "Hem & Inredning", moder: null, google: 5974, nod: "Health & Beauty > Jewelry Cleaning & Care > Jewelry Holders" },
+  "smyckeskrin-smyckesskap": { namn: "Smyckeskrin & smyckesskåp", avdelning: "Hem & Inredning", moder: "forvaring-organisering", google: 5974, nod: "Health & Beauty > Jewelry Cleaning & Care > Jewelry Holders" },
   medicinskap: { namn: "Medicinskåp", avdelning: "Hem & Inredning", moder: "badrumsskap", google: 2418, nod: "Home & Garden > Bathroom Accessories > Medicine Cabinets" },
   shoppingvagnar: { namn: "Shoppingvagnar", avdelning: "Hem & Inredning", moder: null, google: 126, nod: "Hardware > Tools > Dollies & Hand Trucks" },
   torkstallningar: { namn: "Torkställningar", avdelning: "Hem & Inredning", moder: "tvatt-stad", google: 2677, nod: "Home & Garden > Household Supplies > Laundry Supplies > Drying Racks & Hangers" },
@@ -51,17 +53,17 @@ export const TYPSIDOR: Readonly<Record<string, Typsida>> = {
   "matstolar-koksstolar": { namn: "Matstolar & köksstolar", avdelning: "Möbler", moder: "matbord-stolar", google: 5886, nod: "Furniture > Chairs > Kitchen & Dining Room Chairs" },
   baddsoffor: { namn: "Bäddsoffor", avdelning: "Möbler", moder: "soffor-baddsoffor", google: 450, nod: "Furniture > Futons" },
   hornsoffor: { namn: "Hörnsoffor", avdelning: "Möbler", moder: "soffor-baddsoffor", google: 460, nod: "Furniture > Sofas" },
-  "sittbankar-forvaringsbankar": { namn: "Sittbänkar & förvaringsbänkar", avdelning: "Möbler", moder: "sittpuffar-fotpallar", google: 6851, nod: "Furniture > Benches > Storage & Entryway Benches" },
+  "sittbankar-forvaringsbankar": { namn: "Sittbänkar & förvaringsbänkar", avdelning: "Möbler", moder: "sittpuffar-fotpallar", aven: ["sangar-sovrum", "kladhangare-hallmobler"], google: 6851, nod: "Furniture > Benches > Storage & Entryway Benches" },
   "hoj-sankbara-skrivbord": { namn: "Höj- & sänkbara skrivbord", avdelning: "Möbler", moder: "skrivbord", google: 4191, nod: "Furniture > Office Furniture > Desks" },
   "skohyllor-skostall": { namn: "Skohyllor & skoställ", avdelning: "Möbler", moder: "skoskap-skobankar", google: 5559, nod: "Home & Garden > Household Supplies > Storage & Organization > Clothing & Closet Storage > Shoe Racks & Organizers" },
   bordsben: { namn: "Bordsben", avdelning: "Möbler", moder: null, google: 6911, nod: "Furniture > Table Accessories > Table Legs" },
   "hurtsar-arkivskap": { namn: "Hurtsar & arkivskåp", avdelning: "Möbler", moder: "kontorstillbehor", google: 463, nod: "Furniture > Cabinets & Storage > File Cabinets" },
-  "arbetsstolar-sadelstolar": { namn: "Arbetsstolar & sadelstolar", avdelning: "Möbler", moder: null, google: 2045, nod: "Furniture > Office Furniture > Office Chairs" },
+  "arbetsstolar-sadelstolar": { namn: "Arbetsstolar & sadelstolar", avdelning: "Möbler", moder: "kontorsstolar", aven: ["pallar"], google: 2045, nod: "Furniture > Office Furniture > Office Chairs" },
   "whiteboards-anslagstavlor": { namn: "Whiteboards & anslagstavlor", avdelning: "Möbler", moder: "kontorstillbehor", google: 971, nod: "Office Supplies > Presentation Supplies > Dry-Erase Boards" },
   // Kök & Husgeråd
-  pizzaugnar: { namn: "Pizzaugnar", avdelning: "Kök & Husgeråd", moder: null, google: 6278, nod: "Home & Garden > Kitchen & Dining > Kitchen Appliances > Toasters & Grills > Pizza Makers & Ovens" },
+  pizzaugnar: { namn: "Pizzaugnar", avdelning: "Kök & Husgeråd", moder: "koksmaskiner-apparater", google: 6278, nod: "Home & Garden > Kitchen & Dining > Kitchen Appliances > Toasters & Grills > Pizza Makers & Ovens" },
   "koksskap-skafferiskap": { namn: "Köksskåp & skafferiskåp", avdelning: "Kök & Husgeråd", moder: "matforvaring-koksorganisering", google: 6934, nod: "Furniture > Cabinets & Storage > Kitchen Cabinets" },
-  vattenfilter: { namn: "Vattenfilter", avdelning: "Kök & Husgeråd", moder: null, google: 765, nod: "Home & Garden > Kitchen & Dining > Kitchen Appliances > Water Filters" },
+  vattenfilter: { namn: "Vattenfilter", avdelning: "Kök & Husgeråd", moder: "koksmaskiner-apparater", google: 765, nod: "Home & Garden > Kitchen & Dining > Kitchen Appliances > Water Filters" },
   slushmaskiner: { namn: "Slushmaskiner", avdelning: "Kök & Husgeråd", moder: "glass-is-dessertmaskiner", google: 5156, nod: "Home & Garden > Kitchen & Dining > Kitchen Appliances > Frozen Drink Makers" },
   // Trädgård & Utemöbler
   balkongmobler: { namn: "Balkongmöbler", avdelning: "Trädgård & Utemöbler", moder: "utemobler", google: 6367, nod: "Furniture > Outdoor Furniture > Outdoor Furniture Sets" },
@@ -71,7 +73,7 @@ export const TYPSIDOR: Readonly<Record<string, Typsida>> = {
   kolgrillar: { namn: "Kolgrillar", avdelning: "Trädgård & Utemöbler", moder: "grill-utekok", google: 2985, nod: "Home & Garden > Kitchen & Dining > Kitchen Appliances > Outdoor Grills" },
   "markduk-ograsduk": { namn: "Markduk & ogräsduk", avdelning: "Trädgård & Utemöbler", moder: "tradgardsanlaggning-konstgras", google: 6381, nod: "Home & Garden > Lawn & Garden > Gardening > Landscape Fabric" },
   rabattkanter: { namn: "Rabattkanter", avdelning: "Trädgård & Utemöbler", moder: "tradgardsanlaggning-konstgras", google: 502986, nod: "Hardware > Fencing & Barriers > Garden Borders & Edging" },
-  "blomlador-balkonglador": { namn: "Blomlådor & balkonglådor", avdelning: "Trädgård & Utemöbler", moder: null, google: 721, nod: "Home & Garden > Lawn & Garden > Gardening > Pots & Planters" },
+  "blomlador-balkonglador": { namn: "Blomlådor & balkonglådor", avdelning: "Trädgård & Utemöbler", moder: "odlingslador", google: 721, nod: "Home & Garden > Lawn & Garden > Gardening > Pots & Planters" },
   slangvindor: { namn: "Slangvindor", avdelning: "Trädgård & Utemöbler", moder: "tradgardsskotsel-bevattning", google: 4199, nod: "Hardware > Hardware Accessories > Tool Storage & Organization > Garden Hose Storage" },
   komposter: { namn: "Komposter", avdelning: "Trädgård & Utemöbler", moder: "tradgardsskotsel-bevattning", google: 6436, nod: "Home & Garden > Lawn & Garden > Gardening > Composting > Composters" },
   "poolpumpar-poolfilter": { namn: "Poolpumpar & poolfilter", avdelning: "Trädgård & Utemöbler", moder: "pool-spa", google: 2981, nod: "Home & Garden > Pool & Spa > Pool & Spa Accessories > Pool & Spa Filters" },
@@ -83,7 +85,7 @@ export const TYPSIDOR: Readonly<Record<string, Typsida>> = {
   // Bygg & Renovering
   "ledstanger-trappracken": { namn: "Ledstänger & trappräcken", avdelning: "Bygg & Renovering", moder: "trall-racken", google: 499949, nod: "Hardware > Building Materials > Handrails & Railing Systems" },
   "handfat-tvattstall": { namn: "Handfat & tvättställ", avdelning: "Bygg & Renovering", moder: "badrumsrenovering", google: 2886, nod: "Hardware > Plumbing > Plumbing Fixtures > Sinks > Bathroom Sinks" },
-  "blandare-kranar": { namn: "Blandare & kranar", avdelning: "Bygg & Renovering", moder: null, google: 2032, nod: "Hardware > Plumbing > Plumbing Fixtures > Faucets" },
+  "blandare-kranar": { namn: "Blandare & kranar", avdelning: "Bygg & Renovering", moder: "badrumsrenovering", aven: ["vvs-vatten"], google: 2032, nod: "Hardware > Plumbing > Plumbing Fixtures > Faucets" },
   "duschset-takduschar": { namn: "Duschset & takduschar", avdelning: "Bygg & Renovering", moder: "badrumsrenovering", google: 2206, nod: "Hardware > Plumbing > Plumbing Fixture Hardware & Parts > Shower Parts" },
   "duschvaggar-duschdorrar": { namn: "Duschväggar & duschdörrar", avdelning: "Bygg & Renovering", moder: "badrumsrenovering", google: 1779, nod: "Hardware > Plumbing > Plumbing Fixture Hardware & Parts > Shower Parts > Shower Doors & Enclosures" },
   "skjutdorrar-skjutdorrsbeslag": { namn: "Skjutdörrar & skjutdörrsbeslag", avdelning: "Bygg & Renovering", moder: "dorrar-dorrbeslag", google: 6343, nod: "Hardware > Building Materials > Door Hardware" },
@@ -130,7 +132,7 @@ export const TYPSIDOR: Readonly<Record<string, Typsida>> = {
   "bensindunkar-bransletankar": { namn: "Bensindunkar & bränsletankar", avdelning: "Bil & Garage", moder: null, google: 502975, nod: "Hardware > Fuel Containers & Tanks" },
   "elbilsladdare-laddkablar": { namn: "Elbilsladdare & laddkablar", avdelning: "Bil & Garage", moder: "elbilsladdning-solenergi", google: 8231, nod: "Vehicles & Parts > Vehicle Parts & Accessories > Motor Vehicle Parts > Motor Vehicle Power & Electrical Systems" },
   "bilstereo-subwoofers": { namn: "Bilstereo & subwoofers", avdelning: "Bil & Garage", moder: "biltillbehor", google: 2833, nod: "Vehicles & Parts > Vehicle Parts & Accessories > Motor Vehicle Electronics > Motor Vehicle Subwoofers" },
-  "mc-lyftar-mc-tillbehor": { namn: "MC-lyftar & mc-tillbehör", avdelning: "Bil & Garage", moder: null, google: 8236, nod: "Vehicles & Parts > Vehicle Parts & Accessories > Vehicle Maintenance, Care & Decor > Vehicle Repair & Specialty Tools" },
+  "mc-lyftar-mc-tillbehor": { namn: "MC-lyftar & mc-tillbehör", avdelning: "Bil & Garage", moder: "domkrafter-billyftar", aven: ["takracken-lastbarare"], google: 8236, nod: "Vehicles & Parts > Vehicle Parts & Accessories > Vehicle Maintenance, Care & Decor > Vehicle Repair & Specialty Tools" },
   "lagerhyllor-garagehyllor": { namn: "Lagerhyllor & garagehyllor", avdelning: "Bil & Garage", moder: "garageinredning", google: 465, nod: "Furniture > Shelving > Bookcases & Standing Shelves" },
   arbetsbankar: { namn: "Arbetsbänkar", avdelning: "Bil & Garage", moder: "garageinredning", google: 3919, nod: "Hardware > Hardware Accessories > Tool Storage & Organization > Work Benches" },
   // Företag & Proffs
@@ -223,14 +225,25 @@ export function harPrissida(slug: string): boolean {
   return !Object.hasOwn(TYPSIDOR, slug);
 }
 
-/** Samlingen en kategori hör till, om den finns bland `alla` och ligger i samma avdelning. */
+/**
+ * Samlingarna en kategori hör till, huvudsamlingen först. Bara de som finns bland
+ * `alla` och ligger i samma avdelning. Varans brödsmula visar den varan ligger i.
+ */
+export function modrarFor<C extends { slug: string; parentId: string | null }>(
+  kategori: C,
+  alla: readonly C[],
+): C[] {
+  if (!Object.hasOwn(MODER, kategori.slug) || kategori.parentId === null) return [];
+  const slugs = [MODER[kategori.slug], ...(TYPSIDOR[kategori.slug]?.aven ?? [])];
+  return slugs.flatMap((slug) => alla.find((c) => c.slug === slug && c.parentId === kategori.parentId) ?? []);
+}
+
+/** Huvudsamlingen: den som sortens egen sida visar i sin brödsmula. */
 export function moderFor<C extends { slug: string; parentId: string | null }>(
   kategori: C,
   alla: readonly C[],
 ): C | undefined {
-  const slug = Object.hasOwn(MODER, kategori.slug) ? MODER[kategori.slug] : undefined;
-  if (!slug) return undefined;
-  return alla.find((c) => c.slug === slug && c.parentId !== null && c.parentId === kategori.parentId);
+  return modrarFor(kategori, alla)[0];
 }
 
 /** Typsidorna under en samling, i samma ordning som `alla`. */
@@ -238,5 +251,5 @@ export function typerUnder<C extends { slug: string; parentId: string | null }>(
   samling: C,
   alla: readonly C[],
 ): C[] {
-  return alla.filter((c) => moderFor(c, alla)?.slug === samling.slug);
+  return alla.filter((c) => modrarFor(c, alla).some((m) => m.slug === samling.slug));
 }

@@ -10833,6 +10833,10 @@ Google-flödet läser samma lista.
 - **Brödsmulan** (`lib/breadcrumb-category.ts`): sorten, sedan en egen underkategori, sist en
   samling. Mellan två av samma slag går den som varans namn säger, annars den smalaste. Samlingen
   står emellan när varan ligger i den.
+- **En sort kan höra till flera samlingar** (`moder` och `aven`). En rullpall ligger i Pallar och en
+  ritstol i Kontorsstolar, och båda är Arbetsstolar & sadelstolar. Varans brödsmula visar den
+  samling varan ligger i, och sorten är en knapp på båda sidorna. Med bara en samling hade Pallar
+  gått från 60 länkar till 24. Nu 50, och Kontorsstolar är kvar på 183.
 - **Menyn** (`lib/meny-grupper.ts`): en lista i listan är en samling och dess sorter. Sorterna ritas
   som smala rader utan bild. Med bild på varje rad blev Möblers panel 740 px hög på 1 366 × 900 och
   kapades. Nu är den 660, mot 629 med 88 sidor färre. Rubrikernas ordning är vald så att kolumnerna

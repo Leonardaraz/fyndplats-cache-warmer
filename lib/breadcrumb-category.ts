@@ -42,8 +42,8 @@ export type BrodsmuleRegler<C> = {
   namn?: string;
   /** 0 = typsida, 1 = egen sort, 2 = samling (lib/typsidor.ts). */
   sortklass?: (slug: string) => number;
-  /** Samlingen en typsida hör till (lib/typsidor.ts). */
-  moderFor?: (kategori: C, alla: readonly C[]) => C | undefined;
+  /** Samlingarna en typsida hör till, huvudsamlingen först (lib/typsidor.ts). */
+  modrarFor?: (kategori: C, alla: readonly C[]) => readonly C[];
 };
 
 const SMA = (s: string) => s.toLocaleLowerCase("sv-SE");
@@ -107,8 +107,8 @@ export function valjBrodsmula<C extends BrodsmuleKategori>(
   const underkategori = bast?.c;
   if (!underkategori) return { avdelning: egna.find((c) => c.parentId === null) || egna[0] };
   const avdelning = avdelningar.get(underkategori.parentId as string);
-  const samling = regler.moderFor?.(underkategori, alla);
-  const moder =
-    samling && egna.some((c) => c.id === samling.id) && indexerbar(antal.get(samling.id) || 0) ? samling : undefined;
+  const moder = regler
+    .modrarFor?.(underkategori, alla)
+    .find((m) => egna.some((c) => c.id === m.id) && indexerbar(antal.get(m.id) || 0));
   return moder ? { avdelning, moder, underkategori } : { avdelning, underkategori };
 }

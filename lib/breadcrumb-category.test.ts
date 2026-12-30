@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { huvudfras, valjBrodsmula, type BrodsmuleKategori } from "./breadcrumb-category.ts";
-import { moderFor, sortklass } from "./typsidor.ts";
+import { modrarFor, sortklass } from "./typsidor.ts";
 import { asciiSlug } from "./category-slug.ts";
 import { categoryIndexable, countPerCategoryPage } from "./category-threshold.ts";
 
@@ -71,7 +71,7 @@ test("en underkategori vars förälder inte är en avdelning hoppas över", () =
 });
 
 // ── Tre nivåer: avdelning › samling › typ (runda S20, 2026-12-30) ───────────
-const REGLER = { sortklass, moderFor };
+const REGLER = { sortklass, modrarFor };
 const avd = (namn: string): BrodsmuleKategori => ({ id: asciiSlug(namn), name: namn, slug: asciiSlug(namn), parentId: null });
 const under = (namn: string, a: BrodsmuleKategori): BrodsmuleKategori => ({ id: asciiSlug(namn), name: namn, slug: asciiSlug(namn), parentId: a.id });
 const M = avd("Möbler"), H = avd("Hem & Inredning"), F = avd("Skönhet & Hälsa");
@@ -82,6 +82,7 @@ const trad = {
   sidobord: under("Sidobord", M), avlastning: under("Avlastningsbord & konsolbord", M),
   hall: under("Klädhängare & hallmöbler", M), skoskap: under("Skoskåp & skobänkar", M),
   dekoration: under("Dekoration & Prydnad", H), vaxter: under("Konstväxter", H),
+  kontorsstolar: under("Kontorsstolar", M), arbete: under("Arbetsstolar & sadelstolar", M),
 };
 const trädet = [M, H, F, ...Object.values(trad)];
 const n20 = new Map(Object.values(trad).map((c) => [c.id, 60]));
@@ -95,6 +96,13 @@ const smula = (namn: string, ...egna: BrodsmuleKategori[]) => {
 test("samlingen och typen visas båda, så att ingen gammal sida tappar sina länkar", () => {
   assert.equal(smula("Barstolar 2-pack i sammet", trad.bord, trad.barstolar), "mobler/matbord-stolar/barstolar");
   assert.equal(smula("Elektriskt skrivbord 140 cm", trad.skrivbord, trad.hoj), "mobler/skrivbord/hoj-sankbara-skrivbord");
+});
+
+test("en sort med flera samlingar visas under den varan ligger i", () => {
+  assert.equal(smula("Rullpall i konstläder", trad.pallar, trad.arbete), "mobler/pallar/arbetsstolar-sadelstolar");
+  assert.equal(smula("Ritstol med fotring", trad.kontorsstolar, trad.arbete), "mobler/kontorsstolar/arbetsstolar-sadelstolar");
+  assert.equal(smula("Sadelstol på hjul", trad.pallar, trad.kontorsstolar, trad.arbete), "mobler/kontorsstolar/arbetsstolar-sadelstolar");
+  assert.equal(smula("Arbetsstol för verkstaden", trad.arbete), "mobler/arbetsstolar-sadelstolar");
 });
 
 test("samlingen visas bara när varan själv ligger där och sidan får indexeras", () => {
@@ -151,7 +159,7 @@ test("produktsidan, kategorisidan och sitemapen räknar på samma sätt", () => 
   // Alla tre räknar med seoAntalPerKategori, som också håller
   // säsongskategorierna i index (lib/category-threshold.ts).
   assert.match(sida, /const antalPerSida = seoAntalPerKategori\(forListings\(all\), all, cols\);/);
-  assert.match(sida, /valjBrodsmula\(egna, navCols, antalPerSida, categoryIndexable, \{ namn, sortklass, moderFor \}\)/);
+  assert.match(sida, /valjBrodsmula\(egna, navCols, antalPerSida, categoryIndexable, \{ namn, sortklass, modrarFor \}\)/);
   const karta = readFileSync("lib/site-urls.ts", "utf8");
   assert.match(karta, /const allaProdukter = await getProducts\(\);/);
   assert.match(karta, /seoAntalPerKategori\(forListings\(allaProdukter\), allaProdukter, collections\)/);

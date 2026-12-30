@@ -13,7 +13,7 @@ import { attachRatings } from "../../../lib/review-aggregates";
 import { getProduct, getProducts, getCollections, dedupeProducts, forListings, type Product } from "../../../lib/products";
 import { BUTIKENS_MARKE, varumarke } from "../../../lib/varumarke";
 import { valjBrodsmula } from "../../../lib/breadcrumb-category";
-import { moderFor, sortklass } from "../../../lib/typsidor";
+import { modrarFor, sortklass } from "../../../lib/typsidor";
 import { categoryIndexable, seoAntalPerKategori } from "../../../lib/category-threshold";
 import { pickRelated, SAMMA_TYP } from "../../../lib/related-pick";
 import { forslagILager, I_RUTAN, I_SEKTIONEN, nedanfor } from "../../../lib/slut-forslag";
@@ -136,7 +136,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const all = await getProducts();
   const antalPerSida = seoAntalPerKategori(forListings(all), all, cols);
   const brodsmulaFor = (egna: typeof cols, namn: string) =>
-    valjBrodsmula(egna, navCols, antalPerSida, categoryIndexable, { namn, sortklass, moderFor });
+    valjBrodsmula(egna, navCols, antalPerSida, categoryIndexable, { namn, sortklass, modrarFor });
   const brodsmula = brodsmulaFor(ownCats, p.name);
   // Produkttextens länkar till syskon som slagits ihop eller fått ny adress
   // ritas med målets adress, så att länken inte går genom en omdirigering

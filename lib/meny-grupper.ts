@@ -87,14 +87,14 @@ export const MENY_GRUPPER: Record<string, MenyGrupp[]> = {
   "hem-inredning": [
     G("Inredning", "dekoration-prydnad", "konstvaxter", "speglar", "mattor", "gardinstanger-gardinskenor"),
     G("Belysning", ["belysning", "taklampor", "bordslampor", "golvlampor"], "takflaktar"),
-    G("Förvaring", ["forvaring-organisering", "forvaringslador"], "smyckeskrin-smyckesskap", "kassaskap", "shoppingvagnar"),
+    G("Förvaring", ["forvaring-organisering", "forvaringslador", "smyckeskrin-smyckesskap"], "kassaskap", "shoppingvagnar"),
     G("Badrum & tvätt", ["badrumsskap", "medicinskap", "badrumsspeglar"], "badrum-hemtextil", "tvattkorgar", ["tvatt-stad", "torkstallningar"]),
     G("Värme", "elkaminer", "varmeflaktar", "gnistskydd", "elementskydd"),
     G("Teknik i hemmet", "smart-hem-sakerhet", ["hemelektronik-tillbehor", "projektordukar"], "hushallsapparater"),
   ],
   "kok-husgerad": [
-    G("Apparater", "koksmaskiner-apparater", "vattenkokare-brodrostar", "miniugnar-airfryers", "pizzaugnar", "kyl-frys", "ismaskiner", ["glass-is-dessertmaskiner", "slushmaskiner"], "kottkvarnar-charkuteri"),
-    G("Kök & servering", "koksredskap-tillbehor", "koksoar-koksvagnar", ["matforvaring-koksorganisering", "koksskap-skafferiskap"], "serveringsvagnar-rullvagnar", "vinstall-vinkylar", "vattenfilter", "soptunnor"),
+    G("Apparater", ["koksmaskiner-apparater", "pizzaugnar", "vattenfilter"], "vattenkokare-brodrostar", "miniugnar-airfryers", "kyl-frys", "ismaskiner", ["glass-is-dessertmaskiner", "slushmaskiner"], "kottkvarnar-charkuteri"),
+    G("Kök & servering", "koksredskap-tillbehor", "koksoar-koksvagnar", ["matforvaring-koksorganisering", "koksskap-skafferiskap"], "serveringsvagnar-rullvagnar", "vinstall-vinkylar", "soptunnor"),
   ],
   "tradgard-utemobler": [
     G("Utemöbler", ["utemobler", "utesoffor-loungegrupper", "balkongmobler", "tradgardsbankar", "dynboxar-forvaringsboxar", "solsangar-solstolar", "hammockar"], "hangmattor-hangstolar"),
@@ -103,7 +103,7 @@ export const MENY_GRUPPER: Record<string, MenyGrupp[]> = {
     G("Trädgårdsarbete", "tradgardsmaskiner", ["tradgardsanlaggning-konstgras", "rabattkanter", "markduk-ograsduk"], ["staket-grindar", "honsnat-stangsel"]),
     G("Grill, värme & bad", ["grill-utekok", "kolgrillar"], "eldkorgar-eldstader", "terrassvarmare-infravarmare", ["pool-spa", "poolpumpar-poolfilter", "bastu-bastuaggregat"]),
     G("Förråd", ["redskapsbodar-forrad", "garagetalt", "vedstall-vedbodar"]),
-    G("Odling", ["vaxthus-odling", "vaxthus", "tunnelvaxthus", "vaxtlampor-inomhusodling"], "odlingslador", "blomlador-balkonglador", "blomstall-vaxthyllor", ["tradgardsskotsel-bevattning", "komposter", "slangvindor"]),
+    G("Odling", ["vaxthus-odling", "vaxthus", "tunnelvaxthus", "vaxtlampor-inomhusodling"], ["odlingslador", "blomlador-balkonglador"], "blomstall-vaxthyllor", ["tradgardsskotsel-bevattning", "komposter", "slangvindor"]),
   ],
   husdjur: [
     G("Hund", "hundbaddar-hundsoffor", "hundburar", "hundkojor", "hundgrindar", "hundtrappor-hundramper", "valphagar-hundhagar", "hundvagnar", "selar-koppel-transport"),
@@ -141,7 +141,7 @@ export const MENY_GRUPPER: Record<string, MenyGrupp[]> = {
   ],
   "bygg-renovering": [
     G("VVS & el", "vvs-vatten", "pumpar", "el-installation", "varme-ventilation-ac"),
-    G("Badrum & kök", ["badrumsrenovering", "duschset-takduschar", "duschvaggar-duschdorrar", "handfat-tvattstall"], "blandare-kranar", "diskhoar-diskbankar"),
+    G("Badrum & kök", ["badrumsrenovering", "duschset-takduschar", "duschvaggar-duschdorrar", "handfat-tvattstall", "blandare-kranar"], "diskhoar-diskbankar"),
     G("Golv, färg & dörrar", "golv-golvverktyg", ["farg-tapet", "fargsprutor"], ["dorrar-dorrbeslag", "skjutdorrar-skjutdorrsbeslag", "kodlas-dorrlas"], "brevlador-paketlador", "beslag-jarnvaror"),
     G("Bygg", ["byggmaterial-byggverktyg", "akustikpaneler-vaggpaneler"], ["trall-racken", "ledstanger-trappracken"]),
   ],

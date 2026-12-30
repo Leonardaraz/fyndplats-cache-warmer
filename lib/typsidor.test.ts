@@ -7,7 +7,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { TYPSIDOR, MODER, SAMLINGAR, harPrissida, sortklass, moderFor, typerUnder } from "./typsidor.ts";
+import { TYPSIDOR, MODER, SAMLINGAR, harPrissida, sortklass, moderFor, modrarFor, typerUnder } from "./typsidor.ts";
 import { asciiSlug } from "./category-slug.ts";
 import { CATEGORY_SEO } from "./category-seo.ts";
 import { CATEGORY_CONTENT } from "./category-content.ts";
@@ -100,6 +100,35 @@ test("moderFor och typerUnder håller sig till avdelningen", () => {
   assert.equal(moderFor(fel, [avd, bord, fel]), undefined);
   assert.equal(moderFor(bord, [avd, bord, stol]), undefined);
   assert.deepEqual(typerUnder(bord, [avd, bord, stol, fel]).map((c) => c.id), ["s"]);
+});
+
+// En rullpall ligger i Pallar och en ritstol i Kontorsstolar, och båda är
+// Arbetsstolar & sadelstolar. Med en enda samling hade Pallar tappat hälften av
+// sina länkar, eller Kontorsstolar, som är en av sidorna med mest klick.
+test("en sort kan höra till flera samlingar, huvudsamlingen först", () => {
+  const avd = { id: "m", slug: "mobler", parentId: null }, kok = { id: "k", slug: "kok-husgerad", parentId: null };
+  const i = (id: string, slug: string, parentId = "m") => ({ id, slug, parentId });
+  const alla = [avd, kok, i("p", "pallar"), i("ks", "kontorsstolar"), i("a", "arbetsstolar-sadelstolar"), i("x", "barstolar")];
+  const arbete = alla[4];
+  assert.deepEqual(modrarFor(arbete, alla).map((c) => c.slug), ["kontorsstolar", "pallar"]);
+  assert.equal(moderFor(arbete, alla)?.slug, "kontorsstolar");
+  assert.deepEqual(typerUnder(alla[2], alla).map((c) => c.slug), ["arbetsstolar-sadelstolar"]);
+  assert.deepEqual(typerUnder(alla[3], alla).map((c) => c.slug), ["arbetsstolar-sadelstolar"]);
+  assert.deepEqual(modrarFor(alla[3], alla), []);
+});
+
+test("de andra samlingarna finns, ligger i sortens avdelning och har ingen egen samling", () => {
+  const avdelningAv = new Map(
+    Object.entries(MENY_GRUPPER).flatMap(([avd, g]) => g.flatMap((x) => x.slugs.map((s) => [s, avd] as const))),
+  );
+  for (const [slug, t] of Object.entries(TYPSIDOR)) {
+    for (const s of t.aven ?? []) {
+      assert.notEqual(s, t.moder, slug);
+      assert.ok(t.moder, `${slug}: den första samlingen ska stå i moder`);
+      assert.ok(!Object.hasOwn(MODER, s), `${slug}: ${s} har själv en samling`);
+      assert.equal(avdelningAv.get(s), asciiSlug(t.avdelning), `${slug}: ${s}`);
+    }
+  }
 });
 
 test("egna Googlekategorier med taxonomins namn, minst två nivåer djupa", () => {
