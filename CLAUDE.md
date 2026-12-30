@@ -10817,3 +10817,42 @@ Provat i en riktig webbläsare i åtta bredder (320–1366 px): inget krockar, i
 sticker ut, och 40 av 40 namn på startsidan och /kategori/mobler är exakt varans.
 
 Inte gjort: kortet visar inte hur många färger eller storlekar varan finns i.
+
+## Kategorierna i tre nivåer: avdelning, samling och sort (Leonard 2026-12-30)
+
+Leonard: "Dags att göra full audit på vår kategoristruktur … och att alla produkter o deras
+brödsmulor är på rätt kategori", och "Kom ihåg att våra ändringar ska leda till förbättrad seo o
+inte tapp". Runda S20. Reglerna och Wix-steget står i motorns
+`docs/claude/51-kategoristrukturen.md`.
+
+**`lib/typsidor.ts` är källan.** Wix har två nivåer. En SORT (Barstolar) och en SAMLING (Matbord &
+stolar) är båda underkategorier i Wix, och vilken samling en sort hör till står bara här: `MODER`.
+Ingen adress är ändrad. Brödsmulan, bläddringsraden, knapparna på en samling, filtren och
+Google-flödet läser samma lista.
+
+- **Brödsmulan** (`lib/breadcrumb-category.ts`): sorten, sedan en egen underkategori, sist en
+  samling. Mellan två av samma slag går den som varans namn säger, annars den smalaste. Samlingen
+  står emellan när varan ligger i den.
+- **Menyn** (`lib/meny-grupper.ts`): en lista i listan är en samling och dess sorter. Sorterna ritas
+  som smala rader utan bild. Med bild på varje rad blev Möblers panel 740 px hög på 1 366 × 900 och
+  kapades. Nu är den 660, mot 629 med 88 sidor färre. Rubrikernas ordning är vald så att kolumnerna
+  blir jämnhöga.
+- **Säsongssidorna** svarar 200 året runt (`medSasong` i `lib/category-filter.ts`). I december hade
+  /kategori/halloweendekoration slutat svara: alla varor var slutsålda, och sidan skickade till
+  /butik fast den låg på plats 9 i Google under hösten. Nu visar den de slutsålda varorna
+  (`components/sasongsslut.tsx`).
+- **Google-flödet**: `product_type` är oförändrat (avdelning och samling). Googles egen kategori
+  blev exaktare på 1 444 varor. `lib/feed/djupare-kategori.ts` bär reglerna från Verktyg & Hemmafix,
+  som är upplöst.
+
+☠️ **Kategorisidan räknade om alla prissidor vid varje visning.** Listan över giltiga prissidor går
+igenom varje vara för varje kategori och prisgräns, och den räknades en gång per sida: 1,7 av 2,2
+sekunder. Med 88 kategorier till hade den kostnaden blivit dubbelt så hög. `lib/per-katalog.ts`
+räknar sådant en gång per hämtad katalog. Mätt lokalt med 15 354 varor och 298 kategorier:
+kategorisidan 2,2 → 0,5 s, prissidan 2,5 → 0,3 s, produktsidan 0,95 → 0,6 s. 26 sidor jämförda före
+och efter, tecken för tecken i det kunden ser: ingen skillnad. Svaren delas av alla sidor, så ingen
+får ändra i dem, och bara uträkningar som enbart beror på varorna och kategorierna hör dit.
+
+**Provat:** 4 560 prov. Alla 298 kategorisidor lästa i ett lokalt bygge där planen låg som en
+låtsasdel i `lib/products.ts`: 89 nya texter på plats, inga dubbla titlar, inga trasiga länkar.
+Menyn på dator och mobil, brödsmulan på 360, 390 och 1 366 px.
