@@ -1,0 +1,5 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+38ee80f2 1900 omräkning av 1400 ft-lb till Nm
+38ee80f2 76 omräkning av 20 gallon till liter
+3fe68e2a 204 avrundning av 204,1 kg
