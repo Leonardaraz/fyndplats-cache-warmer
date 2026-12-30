@@ -1,0 +1,12 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+4bfd16f6 1,01 värde för ett av de andra två måtten, ur deras utkast
+4bfd16f6 10,06 värde för ett av de andra två måtten, ur deras utkast
+4bfd16f6 10,13 värde för ett av de andra två måtten, ur deras utkast
+4bfd16f6 4,0 värde för ett av de andra två måtten, ur deras utkast
+4bfd16f6 1,16 värde för ett av de andra två måtten, ur deras utkast
+4bfd16f6 26,52 värde för ett av de andra två måtten, ur deras utkast
+4bfd16f6 30,71 värde för ett av de andra två måtten, ur deras utkast
+4bfd16f6 10,7 värde för ett av de andra två måtten, ur deras utkast
+f36d34fd 85 3 CFM omräknat till liter per minut
+f36d34fd 6,2 90 PSI omräknat till bar
