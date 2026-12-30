@@ -1,0 +1,1 @@
+bygg-axelfacit.py texten är sidans tidigare, verifierade svenska text och ändras inte; bara namn och rubriktaggar blir färgneutrala
