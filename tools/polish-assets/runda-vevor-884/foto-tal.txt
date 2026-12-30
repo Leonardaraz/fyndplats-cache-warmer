@@ -1,0 +1,8 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+cb37b87b 0,6 tjockleken hos det tunnare utförandet
+cb37b87b 6,6 vikten hos det tunnare utförandet
+cb37b87b 30 förvärmning för det tunnare utförandet
+cb37b87b 5 gräddtid för det tunnare utförandet
+cb37b87b 7 gräddtid för det tunnare utförandet
+bc0a873d 5 bandets längd enligt märkningen på produkten i bilden
