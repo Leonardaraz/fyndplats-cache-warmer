@@ -7,11 +7,11 @@ import { Stars } from "./stars";
 import { reviewCountLabel } from "../lib/rating";
 import { formatPrice } from "../lib/price-range";
 import { TidigarePris } from "./tidigare-pris";
-import { delaNamn, harLangtOrd, radDelar } from "../lib/kort-namn";
+import { delaNamn, radDelar } from "../lib/kort-namn";
 import { fraktKort } from "../lib/shipping";
 
-/** Namnets text, där "2-i-1" och "4-pack" står kvar på en rad. */
-const Rader = ({ text }: { text: string }) => radDelar(text).map((del, i) => (i % 2 ? <span className="ihop" key={i}>{del}</span> : del));
+/** Namnets text: "2-i-1" står på en rad, och bara ett ord som är bredare än kortet avstavas. */
+const Rader = ({ text }: { text: string }) => radDelar(text).map((del, i) => (del.sort ? <span className={del.sort} key={i}>{del.text}</span> : del.text));
 
 /** `priority` = kortet ligger sannolikt ovanför vikningen. Sätter eager +
  *  fetchPriority=high + preload på huvudbilden. Listsidorna sätter den på de
@@ -79,7 +79,7 @@ export function ProductCard({ p, priority = false, href, tvaKolumner = false, bi
             hämtar namnet härifrån (components/wishlist.tsx) och länkens text är
             det Google läser. Därför ligger skiljetecknet kvar, dolt för ögat. */}
         <div className="pname">
-          <span className={harLangtOrd(namn.rubrik) ? "pname-rubrik avstava" : "pname-rubrik"}><Rader text={namn.rubrik} /></span>
+          <span className="pname-rubrik"><Rader text={namn.rubrik} /></span>
           {namn.detalj && (
             <>
               <span className="sr-only">{namn.skilje}</span>

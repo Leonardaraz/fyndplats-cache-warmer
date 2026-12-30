@@ -10804,6 +10804,10 @@ Det som är lätt att ha sönder:
   göras om hos Wix. En Mac får 750 px: 95 % av skärpan, mot 83 % med 530.
 - ☠️ **`KORTBILD_MINSTA_BREDD` ska ligga under kortets fil på datorn.** Med 250,
   som förut, hade produktsidans stora bild stått tom medan den laddade.
+- ☠️ **Avstavningen sitter på det långa ordet, inte på namnet.** `text-wrap:balance` gör raderna
+  jämna, och med avstavning på hela namnet delades ord som fick plats ("Ultraljudsren-görare").
+  Ordet är en egen ruta (`.avstava`) och delas bara när det är bredare än kortet: 113 ord på en
+  iPhone, 330 på 360 px. Provat på alla 15 354 namn i fyra bredder.
 - ☠️ **Ingen lookbehind i `lib/kort-namn.ts`.** Kortet körs i kundens webbläsare,
   och Safari före 16.4 hade stannat på hela sidan.
 - Fotot är 20 px smalare än kortet. Med märkena 10 px in gick "Endast 3 kvar" in

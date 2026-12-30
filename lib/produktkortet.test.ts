@@ -107,15 +107,15 @@ describe("produktkortet är ett vitt kort med mjuk skugga (Leonard 2026-12-30)",
 
 describe("namnet i två delar: vad varan är, och detaljerna i grått under", () => {
   it("kortet skriver delarna i ordning, med skiljetecknet dolt mellan dem", () => {
-    assert.match(kort, /import \{ delaNamn, harLangtOrd, radDelar \} from "\.\.\/lib\/kort-namn";/);
+    assert.match(kort, /import \{ delaNamn, radDelar \} from "\.\.\/lib\/kort-namn";/);
     assert.match(kort, /const namn = delaNamn\(p\.name\);/);
     // ☠️ Hjärtat läser .pname, och länkens text är det Google läser: delarna och
     // skiljetecknet ska ligga i .pname, i den ordningen och utan något emellan.
-    assert.match(kort, /<div className="pname">\s*<span className=\{harLangtOrd\(namn\.rubrik\) \? "pname-rubrik avstava" : "pname-rubrik"\}><Rader text=\{namn\.rubrik\} \/><\/span>\s*\{namn\.detalj && \(\s*<>\s*<span className="sr-only">\{namn\.skilje\}<\/span>\s*<span className="pname-detalj"><Rader text=\{namn\.detalj\} \/><\/span>\s*<\/>\s*\)\}\s*<\/div>/);
+    assert.match(kort, /<div className="pname">\s*<span className="pname-rubrik"><Rader text=\{namn\.rubrik\} \/><\/span>\s*\{namn\.detalj && \(\s*<>\s*<span className="sr-only">\{namn\.skilje\}<\/span>\s*<span className="pname-detalj"><Rader text=\{namn\.detalj\} \/><\/span>\s*<\/>\s*\)\}\s*<\/div>/);
   });
 
   it('"2-i-1" och "4-pack" bryts inte mitt i', () => {
-    assert.match(kort, /const Rader = \(\{ text \}: \{ text: string \}\) => radDelar\(text\)\.map\(\(del, i\) => \(i % 2 \? <span className="ihop" key=\{i\}>\{del\}<\/span> : del\)\);/);
+    assert.match(kort, /const Rader = \(\{ text \}: \{ text: string \}\) => radDelar\(text\)\.map\(\(del, i\) => \(del\.sort \? <span className=\{del\.sort\} key=\{i\}>\{del\.text\}<\/span> : del\.text\)\);/);
     assert.match(css, /\.prod \.ihop\{white-space:nowrap\}/);
   });
 
@@ -127,8 +127,9 @@ describe("namnet i två delar: vad varan är, och detaljerna i grått under", ()
     // text-wrap:balance: inget ensamt "cm" på sista raden, och aldrig en rad till.
     assert.match(css, /\.prod \.pname-rubrik,\.prod \.pname-detalj\{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;text-wrap:balance\}/);
     assert.match(css, /\.prod \.pname-rubrik\{-webkit-line-clamp:5\}/);
-    // Safari på iOS 14–16 kan bara -webkit-hyphens.
-    assert.match(css, /\.prod \.pname-rubrik\.avstava\{-webkit-hyphens:auto;hyphens:auto\}/);
+    // Det långa ordet är en egen ruta: det avstavas bara när det är bredare än
+    // kortet. Safari på iOS 14–16 kan bara -webkit-hyphens.
+    assert.match(css, /\.prod \.avstava\{display:inline-block;max-width:100%;-webkit-hyphens:auto;hyphens:auto\}/);
     assert.match(css, /\.prod \.pname-detalj\{-webkit-line-clamp:4;margin-top:3px;font-size:12\.5px;font-weight:400;line-height:1\.3;color:var\(--soft\)\}/);
     // Samma kort överallt: listorna har ingen egen gräns längre.
     assert.doesNotMatch(css, /\.shoplista \.prod \.pname/);

@@ -5,7 +5,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { delaNamn, harLangtOrd, radDelar } from "./kort-namn.ts";
+import { delaNamn, radDelar } from "./kort-namn.ts";
 
 const delar = (namn: string) => {
   const d = delaNamn(namn);
@@ -54,31 +54,36 @@ describe("namnet delas där beskrivningen slutar och detaljerna börjar", () => 
   });
 });
 
-// Mätt 2026-12-30: 113 av 15 354 namn har ett ord som är bredare än kortets text
-// på en iPhone (153 px), och 329 på en liten Android (138 px). De avstavas. Alla
-// andra namn bryts bara mellan ord: "Manchester-fåtölj" är sämre än en rad till.
-describe("bara ett riktigt långt ord avstavas", () => {
-  it("sjutton tecken eller fler", () => {
-    for (const n of ["Avgränsningsstolpar i stål", "Diamantkärnborrmaskin 230 mm", "Kraftig högtryckstvättspump"]) assert.equal(harLangtOrd(n), true, n);
-    for (const n of ["Manchesterfåtölj med fotpall och vingrygg", "Bäddfåtölj med armstöd i gummiträ", "Mercedes-Benz-elbil", ""]) assert.equal(harLangtOrd(n), false, n);
-  });
-});
+// Två sorters ord behöver hjälp när namnet bryts på flera rader:
+//
+// - "2-i-1" och "4-pack": webbläsaren får bryta efter varje bindestreck. På en
+//   telefon delades 153 namn till "2-i-" på en rad och "1" på nästa.
+// - Ett riktigt långt ord: 113 av 15 354 namn har ett som är bredare än kortets
+//   text på en iPhone (153 px), och 329 på en liten Android (138 px). De ska
+//   avstavas, men bara när ordet inte får plats på en egen rad. Med avstavning
+//   på hela namnet blev "Ultraljudsrengörare" till "Ultraljudsren-görare" fast
+//   det fick plats, för att raderna skulle bli jämna (mätt 2026-12-31).
+describe("ord som behöver hjälp när namnet bryts", () => {
+  const delar = (t: string) => radDelar(t).map((d) => (d.sort ? `[${d.sort}:${d.text}]` : d.text)).join("|");
 
-// Webbläsaren får bryta efter varje bindestreck. På en telefon delades 153 namn
-// till "2-i-" på en rad och "1" på nästa (mätt 2026-12-30).
-describe("ett tal med bindestreck står på en rad", () => {
-  it("varannan del är talet, och resten är texten runt om", () => {
-    assert.deepEqual(radDelar("Gåbil Land Rover Discovery 2-i-1 med skjutstång"), ["Gåbil Land Rover Discovery ", "2-i-1", " med skjutstång"]);
-    assert.deepEqual(radDelar("4-pack stolar och 3-sits soffa"), ["", "4-pack", " stolar och ", "3-sits", " soffa"]);
-    assert.deepEqual(radDelar("rosa, 3-delad, 5-stegsstege"), ["rosa, ", "3-delad,", " ", "5-stegsstege", ""]);
+  it("ett tal med bindestreck hålls ihop på en rad", () => {
+    assert.equal(delar("Gåbil Land Rover Discovery 2-i-1 med skjutstång"), "Gåbil Land Rover Discovery |[ihop:2-i-1]| med skjutstång");
+    assert.equal(delar("4-pack stolar och 3-sits soffa"), "[ihop:4-pack]| stolar och |[ihop:3-sits]| soffa");
+    assert.equal(delar("rosa, 3-delad, 5-stegsstege"), "rosa, |[ihop:3-delad,]| |[ihop:5-stegsstege]");
+  });
+
+  it("ett ord på sjutton tecken eller fler får avstavas, och bara det ordet", () => {
+    assert.equal(delar("Ultraljudsrengörare 2 liter"), "[avstava:Ultraljudsrengörare]| 2 liter");
+    assert.equal(delar("Kraftig högtryckstvättspump för bil"), "Kraftig |[avstava:högtryckstvättspump]| för bil");
+    assert.equal(delar("VVS-översvämningsbarriär i stål"), "VVS-|[avstava:översvämningsbarriär]| i stål");
   });
 
   it("all annan text är en enda del", () => {
-    for (const t of ["Bäddfåtölj med armstöd i gummiträ", "höj- och sänkbar sits 42–50 cm", "Halloween-clown", "CO2-mätare", ""]) assert.deepEqual(radDelar(t), [t], t);
+    for (const t of ["Bäddfåtölj med armstöd i gummiträ", "Manchesterfåtölj med fotpall och vingrygg", "höj- och sänkbar sits 42–50 cm", "Halloween-clown", "CO2-mätare"]) assert.deepEqual(radDelar(t), [{ text: t, sort: "" }], t);
   });
 
   it("☠️ delarna är texten, tecken för tecken", () => {
-    for (const t of ["2-i-1", " 2-i-1 ", "a  2-i-1  b", "1-2 3-4 5-6", "Provdocka höjd 130-168 cm"]) assert.equal(radDelar(t).join(""), t, JSON.stringify(t));
+    for (const t of ["2-i-1", " 2-i-1 ", "a  2-i-1  b", "1-2 3-4 5-6", "Provdocka höjd 130-168 cm", "Diamantkärnborrmaskin", "x-Diamantkärnborrmaskin-y", ""]) assert.equal(radDelar(t).map((d) => d.text).join(""), t, JSON.stringify(t));
   });
 
   // Kortet körs i kundens webbläsare. Safari före 16.4 kan inte lookbehind, och

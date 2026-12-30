@@ -19,23 +19,27 @@ export type KortNamn = { rubrik: string; skilje: string; detalj: string };
 /** "(30, 35 och 40 cm)": ett skiljetecken inne i en parentes delar inget. */
 const iParentes = (fore: string) => fore.lastIndexOf("(") > fore.lastIndexOf(")");
 
-/** Har första delen ett ord som kan vara bredare än kortet på en telefon? Bara
- *  då får webbläsaren avstava: annars bryts namnet mellan orden. */
-export const harLangtOrd = (rubrik: string) => /[^\s-]{17,}/.test(rubrik);
-
-/** Texten i delar, där varannan del är ett tal med bindestreck: "2-i-1",
- *  "4-pack", "130-168". De ska stå på en rad, för webbläsaren får annars bryta
- *  efter varje bindestreck. ☠️ Ingen lookbehind i uttrycket: Safari före 16.4
- *  kan det inte, och då hade hela sidan stannat. */
-export function radDelar(text: string): string[] {
-  const ut: string[] = [];
+/** Texten i delar. Två sorters ord behöver hjälp när namnet bryts:
+ *
+ *  - `ihop`: ett tal med bindestreck ("2-i-1", "4-pack", "130-168") ska stå på
+ *    en rad. Webbläsaren får annars bryta efter varje bindestreck.
+ *  - `avstava`: ett ord på sjutton tecken eller fler kan vara bredare än kortet
+ *    på en telefon. Det blir en egen ruta, och avstavas bara när det är det.
+ *
+ *  ☠️ Ingen lookbehind i uttrycket: Safari före 16.4 kan det inte, och då hade
+ *  hela sidan stannat. */
+export type NamnDel = { text: string; sort: "" | "ihop" | "avstava" };
+export function radDelar(text: string): NamnDel[] {
+  const ut: NamnDel[] = [];
   let fran = 0;
-  for (const m of text.matchAll(/(^|\s)(\d+-\S{1,12})(?=\s|$)/g)) {
+  for (const m of text.matchAll(/(^|[\s-])(\d+-\S{1,12}|[^\s-]{17,})(?=[\s-]|$)/g)) {
     const start = m.index + m[1].length;
-    ut.push(text.slice(fran, start), m[2]);
+    if (start > fran) ut.push({ text: text.slice(fran, start), sort: "" });
+    ut.push({ text: m[2], sort: /^\d/.test(m[2]) ? "ihop" : "avstava" });
     fran = start + m[2].length;
   }
-  return [...ut, text.slice(fran)];
+  if (fran < text.length || !ut.length) ut.push({ text: text.slice(fran), sort: "" });
+  return ut;
 }
 
 export function delaNamn(namn: string): KortNamn {
