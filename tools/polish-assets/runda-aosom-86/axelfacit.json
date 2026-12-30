@@ -1,0 +1,19 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "52abe499": {
+  "tyska": "120L x 120B x 106H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 106,
+  "bredd": 120,
+  "djup": 120
+ },
+ "71258e63": {
+  "tyska": "240L x 120B x 60H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 60,
+  "bredd": 240,
+  "djup": 120
+ }
+}
