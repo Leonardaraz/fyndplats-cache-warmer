@@ -1,0 +1,3 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+040c37d2 4 bild 3 visar fyra kartonger
+85b5116a 63 bild 3: panelerna sitter 63 cm i bredd och 37,5 cm i höjd, källans bokstäver ger omvänt
