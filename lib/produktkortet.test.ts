@@ -63,6 +63,9 @@ describe("produktkortet är ett vitt kort med mjuk skugga (Leonard 2026-12-30)",
     assert.match(block, /\.prod:not\(\.auction-card\):hover \.pname\{color:var\(--brand\)\}/);
     assert.match(block, /\.prod:not\(\.auction-card\) \.pimg::after\{content:"→";[^}]*opacity:0;[^}]*pointer-events:none\}/);
     assert.match(block, /\.prod:not\(\.auction-card\):hover \.pimg::after,\.prod:not\(\.auction-card\):focus-visible \.pimg::after\{opacity:1;transform:none\}/);
+    // Pilen är bara för ögat: skärmläsaren sa "högerpil" mitt i varans namn. Den
+    // första raden är reserven för webbläsare som inte kan alternativ text.
+    assert.match(block, /\.pimg::after\{content:"→";content:"→" \/ "";/);
     // Ingen transform på kortet eller plattan: på kortet bröt den svepet mellan
     // bilderna på iPhone, och ett foto som lyfter inne i ett kort lossnar från det.
     assert.doesNotMatch(css, /\.prod:hover\{transform/);

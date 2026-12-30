@@ -916,7 +916,7 @@ h1,h2,h3{text-wrap:balance}
   .prod:not(.auction-card):hover{box-shadow:var(--e-kort-upp)}
   .prod:not(.auction-card){transition:box-shadow .25s ease}
   .prod:not(.auction-card):hover .pname{color:var(--brand)}
-  .prod:not(.auction-card) .pimg::after{content:"→";position:absolute;right:12px;bottom:12px;z-index:3;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.96);color:var(--brand);font-size:var(--text-lg);font-weight:700;line-height:1;box-shadow:var(--e2);opacity:0;transform:translateY(8px) scale(.92);transition:opacity .25s ease,transform .3s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+  .prod:not(.auction-card) .pimg::after{content:"→";content:"→" / "";position:absolute;right:12px;bottom:12px;z-index:3;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.96);color:var(--brand);font-size:var(--text-lg);font-weight:700;line-height:1;box-shadow:var(--e2);opacity:0;transform:translateY(8px) scale(.92);transition:opacity .25s ease,transform .3s cubic-bezier(.2,.7,.2,1);pointer-events:none}
   .prod:not(.auction-card):hover .pimg::after,.prod:not(.auction-card):focus-visible .pimg::after{opacity:1;transform:none}
 }
 @media (prefers-reduced-motion:reduce){.prod:not(.auction-card),.prod:not(.auction-card) .pimg::after{transition:none}}
