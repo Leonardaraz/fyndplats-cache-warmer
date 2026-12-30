@@ -133,6 +133,16 @@ describe("namnet i två delar: vad varan är, och detaljerna i grått under", ()
   });
 });
 
+// Mätt 2026-12-31 på 320 px (en gammal iPhone SE): "30-dagarspris 1 139 kr" gick
+// 4–7 px in i kortets luft. Raden får bryta före beloppet, aldrig mitt i det.
+describe("det tidigare priset ryms i kortet på varje telefon", () => {
+  it("raden får bryta, beloppet hålls ihop", () => {
+    assert.match(css, /\.prod \.pprice-old\{white-space:normal\}/);
+    assert.match(css, /\.prod \.pprice-old s\{white-space:nowrap\}/);
+    assert.ok(css.indexOf(".prod .pprice-old{") > css.indexOf(".pprice-old{font-size:"));
+  });
+});
+
 describe("Fri frakt under priset", () => {
   it("raden följer kassans regel och kortets lägsta pris", () => {
     assert.match(kort, /import \{ fraktKort \} from "\.\.\/lib\/shipping";/);

@@ -958,6 +958,9 @@ h1,h2,h3{text-wrap:balance}
 .pprice-now{white-space:nowrap}
 .pprice-old{font-size:var(--text-xs);font-weight:600;color:#5f574f;white-space:nowrap}
 .pprice-old s{color:#7c746b}
+/* På kortet får raden bryta före beloppet, aldrig mitt i det: 320 px breda telefoner. */
+.prod .pprice-old{white-space:normal}
+.prod .pprice-old s{white-space:nowrap}
 /* Tidigare pris (7 a § prisinformationslagen): uttrycket står som vanlig text och
    bara beloppet stryks över. */
 .tidigare-pris s{text-decoration:line-through}
