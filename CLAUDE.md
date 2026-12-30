@@ -5413,6 +5413,9 @@ själva varan får stå.
 
 ## Produktkortet är en bricka, överallt (Leonard 2026-11-18)
 
+> Ersatt 2026-12-30: kortet är ett vitt kort med mjuk skugga. Se "Produktkortet:
+> vitt kort med mjuk skugga" sist i filen. Fyndauktionens kort är som här.
+
 Leonards ord: "visuellt sexig ska det vara", och korten "super sexigt visuellt
 o optimerat". Samma dag fick infosidorna rubriktypsnittet, lådorna ett
 gemensamt tomt läge och kundtjänsten ett ord. `lib/produktkortet.test.ts`
@@ -9269,6 +9272,9 @@ om listan får dubbletter, tomma fält eller ett datum i framtiden.
 
 ## Bildernas skärpa på datorn: filen är exakt så bred som rutan (Leonard 2026-11-25)
 
+> Kortets ruta är 247 px sedan 2026-12-30 (241 på /alla-produkter och /rea), och
+> talen 265, 259 och 424 nedan gäller tiden före. Regeln är densamma.
+
 Leonard: "kolla … om bilder på hemsidan på datorn alltså produktbilder o så om
 de är i sämre upplösning för det ser suddigare ut på dator".
 
@@ -10764,3 +10770,46 @@ Frågelistan checkas inte in. Den hämtas ur Search Console när sökningen ska 
 
 De bär `--e-panel` (10 %). Förut bar de `--e4` (40 %), och kanten blev grå mot den vita sidan.
 `--e4` är kvar på de andra rutorna.
+
+## Produktkortet: vitt kort med mjuk skugga (Leonard 2026-12-30)
+
+Leonard valde design nummer 1 av nio ("Kör på nummer!"): vit sida, Apples skugga
+runt varje vara, luft runt fotot, namnet i två delar och "Fri frakt" under
+priset. Alla listor med varor har samma kort, på mobil och dator. Fyndauktionens
+kort är ett eget och är orört.
+
+| Del | Så är den | Var |
+|---|---|---|
+| Skuggan | 8 % i vila, 16 % under pekaren; kortet står still | `--e-kort`, `--e-kort-upp` i `app/globals.css` |
+| Fotot | 10 px luft på var sida i varje bredd, ingen ram | `.prod` och `.prod .pimg` |
+| Namnet | vad varan är i fet stil, detaljerna i grått under | `lib/kort-namn.ts` |
+| Frakten | "Fri frakt" från 500 kr, annars "Fri frakt över 499 kr"; inget på en slutsåld vara | `fraktKort` i `lib/shipping.ts` |
+| Märkena | 4 px in i fotots hörn; "Rea" och "Endast X kvar" under varandra | slutet av märkenas block i `app/globals.css` |
+
+Mätt på alla 15 354 namn: 15 006 går att dela, vid första skiljetecknet eller
+annars vid ordet "med". 9 namn kapas på en iPhone (390 px), 75 på en liten
+Android (360 px) och inget på datorn. Före bytet var det 0,7 % på iPhone och
+5,6 % på 360 px. Sidan väger inte mer än förut (103 kB gzip
+mot 106 på /kategori/fatoljer).
+
+Det som är lätt att ha sönder:
+
+- ☠️ **Texten i `.pname` är namnet tecken för tecken**, med skiljetecknet dolt
+  för ögat. Hjärtat läser varans namn därifrån (`components/wishlist.tsx`), och
+  länkens text är det Google läser om varan.
+- ☠️ **Luften på 10 px styr bildens bredd.** 267 − 20 = 247 px, och filen är
+  exakt så bred. `lib/bild-sizes.test.ts` räknar ut det ur stilen och fäller.
+- ☠️ **494 px (247 i 2x) står inte i srcset, med flit.** Då hade varje telefon
+  valt den i stället för 530, som de redan hämtar, och varje kortbild hade fått
+  göras om hos Wix. En Mac får 750 px: 95 % av skärpan, mot 83 % med 530.
+- ☠️ **`KORTBILD_MINSTA_BREDD` ska ligga under kortets fil på datorn.** Med 250,
+  som förut, hade produktsidans stora bild stått tom medan den laddade.
+- ☠️ **Ingen lookbehind i `lib/kort-namn.ts`.** Kortet körs i kundens webbläsare,
+  och Safari före 16.4 hade stannat på hela sidan.
+- Fotot är 20 px smalare än kortet. Med märkena 10 px in gick "Endast 3 kvar" in
+  under hjärtat på varje telefon. På 374 px och smalare står bara "3 kvar".
+
+Provat i en riktig webbläsare i åtta bredder (320–1366 px): inget krockar, inget
+sticker ut, och 40 av 40 namn på startsidan och /kategori/mobler är exakt varans.
+
+Inte gjort: kortet visar inte hur många färger eller storlekar varan finns i.

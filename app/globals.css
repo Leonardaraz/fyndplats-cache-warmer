@@ -894,13 +894,20 @@ h1,h2,h3{text-wrap:balance}
 .prod .pimg{aspect-ratio:1;position:relative;overflow:hidden;isolation:isolate;border-radius:var(--r-sm);background:#fff}
 .prod .pbody{flex:1;display:flex;flex-direction:column;padding:10px 0 0}
 /* Namnet i två delar: vad varan är står fett, måtten och detaljerna i grått
-   under. Mätt 2026-12-30 på alla 15 354 namn i kortets bredd på en iPhone
-   (153 px): med fyra rader till första delen och tre till detaljerna får alla
-   utom 0,6 % plats. Med hela namnet i en vikt och fyra rader kapades 9,3 %.
+   under. Mätt 2026-12-30 på alla 15 354 namn: med fyra rader till första delen
+   och tre till detaljerna kapas 9 namn på en iPhone (390 px), 75 på en liten
+   Android (360 px) och inget på datorn. Med hela namnet i en vikt och fyra
+   rader kapades 9,3 % i samma kort.
    Radsteget växer bara i de rader som har ett långt namn. */
 .prod .pname{font-size:var(--text-sm);font-weight:600;line-height:1.35;overflow-wrap:break-word;transition:color .2s}
-.prod .pname-rubrik,.prod .pname-detalj{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+/* balance fördelar orden jämnt på raderna: inget ensamt "cm" sist, och aldrig en
+   rad mer. En webbläsare som inte kan det bryter som förut. */
+.prod .pname-rubrik,.prod .pname-detalj{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;text-wrap:balance}
 .prod .pname-rubrik{-webkit-line-clamp:4}
+/* Bara namn med ett riktigt långt ord avstavas (harLangtOrd i lib/kort-namn.ts). */
+.prod .pname-rubrik.avstava{-webkit-hyphens:auto;hyphens:auto}
+/* "2-i-1" och "4-pack" bryts inte vid bindestrecket (radDelar i lib/kort-namn.ts). */
+.prod .ihop{white-space:nowrap}
 .prod .pname-detalj{-webkit-line-clamp:3;margin-top:3px;font-size:12.5px;font-weight:400;line-height:1.3;color:#6b625a}
 /* Med hovrande pekare: skuggan blir djupare, namnet tar märkesfärgen och en pil
    tonar in i fotots hörn. Kortet och fotot står stilla: på iPhone fyrar :hover
@@ -2978,6 +2985,15 @@ body:has(.drawer.show) .cookiebar,body:has(.mobilemenu.open) .cookiebar{visibili
 /* Slutsåld (OOS) badge on product cards — produkten visas men markeras slutsåld */
 .oos-badge{position:absolute;top:10px;left:10px;z-index:3;background:#52606D;color:#fff;font-size:var(--text-xs);font-weight:700;padding:5px 10px;border-radius:var(--r-xs);letter-spacing:.02em;text-transform:uppercase;box-shadow:var(--e2)}
 .prod:has(.oos-badge) .pimg-main{opacity:.62;filter:grayscale(.18)}
+/* På produktkortet står märkena och hjärtat 4 px in i fotots hörn: luften runt
+   fotot är redan deras avstånd till kortets kant. Med 10 px, som förut, gick
+   "Endast 3 kvar" in under hjärtat på en telefon, och på de minsta står bara
+   antalet. "Rea" och "Endast X kvar" står under varandra. */
+.prod:not(.auction-card) .wl-heart{top:4px;right:4px}
+.prod:not(.auction-card) :is(.sale-badge,.low-stock-badge,.oos-badge){top:4px;left:4px}
+.prod :is(.low-stock-badge,.oos-badge){padding:5px 8px}
+.prod:not(.auction-card) .sale-badge+.low-stock-badge{top:34px}
+@media(max-width:374px){.prod .kvar-endast{display:none}}
 
 /* Ribbon badge on product cards */
 

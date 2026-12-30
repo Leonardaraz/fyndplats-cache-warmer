@@ -104,20 +104,28 @@ describe("produktkortet är ett vitt kort med mjuk skugga (Leonard 2026-12-30)",
 
 describe("namnet i två delar: vad varan är, och detaljerna i grått under", () => {
   it("kortet skriver delarna i ordning, med skiljetecknet dolt mellan dem", () => {
-    assert.match(kort, /import \{ delaNamn \} from "\.\.\/lib\/kort-namn";/);
+    assert.match(kort, /import \{ delaNamn, harLangtOrd, radDelar \} from "\.\.\/lib\/kort-namn";/);
     assert.match(kort, /const namn = delaNamn\(p\.name\);/);
     // ☠️ Hjärtat läser .pname, och länkens text är det Google läser: delarna och
     // skiljetecknet ska ligga i .pname, i den ordningen och utan något emellan.
-    assert.match(kort, /<div className="pname">\s*<span className="pname-rubrik">\{namn\.rubrik\}<\/span>\s*\{namn\.detalj && \(\s*<>\s*<span className="sr-only">\{namn\.skilje\}<\/span>\s*<span className="pname-detalj">\{namn\.detalj\}<\/span>\s*<\/>\s*\)\}\s*<\/div>/);
+    assert.match(kort, /<div className="pname">\s*<span className=\{harLangtOrd\(namn\.rubrik\) \? "pname-rubrik avstava" : "pname-rubrik"\}><Rader text=\{namn\.rubrik\} \/><\/span>\s*\{namn\.detalj && \(\s*<>\s*<span className="sr-only">\{namn\.skilje\}<\/span>\s*<span className="pname-detalj"><Rader text=\{namn\.detalj\} \/><\/span>\s*<\/>\s*\)\}\s*<\/div>/);
   });
 
-  // Mätt 2026-12-30 på alla 15 354 namn i kortets bredd på en iPhone (153 px):
-  // med fyra rader till första delen och tre till detaljerna får alla utom 0,6 %
-  // plats. Med hela namnet i en vikt och fyra rader kapades 9,3 %.
+  it('"2-i-1" och "4-pack" bryts inte mitt i', () => {
+    assert.match(kort, /const Rader = \(\{ text \}: \{ text: string \}\) => radDelar\(text\)\.map\(\(del, i\) => \(i % 2 \? <span className="ihop" key=\{i\}>\{del\}<\/span> : del\)\);/);
+    assert.match(css, /\.prod \.ihop\{white-space:nowrap\}/);
+  });
+
+  // Mätt 2026-12-30 på alla 15 354 namn: med fyra rader till första delen och tre
+  // till detaljerna kapas 9 namn på en iPhone (390 px), 75 på en liten Android
+  // (360 px) och inget på datorn. Med hela namnet i en vikt kapades 9,3 %.
   it("första delen får fyra rader och detaljerna tre", () => {
     assert.match(css, /\.prod \.pname\{font-size:var\(--text-sm\);font-weight:600;line-height:1\.35;overflow-wrap:break-word;transition:color \.2s\}/);
-    assert.match(css, /\.prod \.pname-rubrik,\.prod \.pname-detalj\{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden\}/);
+    // text-wrap:balance: inget ensamt "cm" på sista raden, och aldrig en rad till.
+    assert.match(css, /\.prod \.pname-rubrik,\.prod \.pname-detalj\{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;text-wrap:balance\}/);
     assert.match(css, /\.prod \.pname-rubrik\{-webkit-line-clamp:4\}/);
+    // Safari på iOS 14–16 kan bara -webkit-hyphens.
+    assert.match(css, /\.prod \.pname-rubrik\.avstava\{-webkit-hyphens:auto;hyphens:auto\}/);
     assert.match(css, /\.prod \.pname-detalj\{-webkit-line-clamp:3;margin-top:3px;font-size:12\.5px;font-weight:400;line-height:1\.3;color:#6b625a\}/);
     // Samma kort överallt: listorna har ingen egen gräns längre.
     assert.doesNotMatch(css, /\.shoplista \.prod \.pname/);
@@ -129,7 +137,8 @@ describe("Fri frakt under priset", () => {
   it("raden följer kassans regel och kortets lägsta pris", () => {
     assert.match(kort, /import \{ fraktKort \} from "\.\.\/lib\/shipping";/);
     assert.match(kort, /const frakt = fraktKort\(p\.hasRange \? p\.priceFromNum : p\.priceNum\);/);
-    assert.match(kort, /<span className=\{frakt\.fri \? "pfrakt fri" : "pfrakt"\}>\{frakt\.text\}<\/span>/);
+    // En slutsåld vara går inte att köpa: där säger raden inget.
+    assert.match(kort, /\{p\.inStock && <span className=\{frakt\.fri \? "pfrakt fri" : "pfrakt"\}>\{frakt\.text\}<\/span>\}/);
     // Sist i kortet, efter priset.
     assert.ok(kort.indexOf('"pfrakt fri"') > kort.indexOf('className="pprice-old"'));
   });
@@ -140,6 +149,39 @@ describe("Fri frakt under priset", () => {
     assert.match(css, /\.prod \.pfrakt\.fri\{font-weight:600;color:#157a43\}/);
     assert.match(css, /\.delivery-callout-stock\{color:#157a43;/);
     assert.match(css, /\.prod \.pfrakt\.fri::before\{content:"";[^}]*-webkit-mask:url\("data:image\/svg\+xml,[^"]+"\)[^}]*mask:url\("data:image\/svg\+xml,[^"]+"\)[^}]*background:currentColor/);
+  });
+});
+
+describe("märkena och hjärtat i fotots hörn", () => {
+  const tal = (re: RegExp) => Number(css.match(re)?.[1]);
+  const kant = tal(/\.prod:not\(\.auction-card\) \.wl-heart\{top:4px;right:(\d+)px\}/);
+
+  it("hjärtats tryckyta på 44 px ryms i fotot, som skär av det som sticker ut", () => {
+    const hjarta = tal(/\.wl-heart\{[^}]*width:(\d+)px/);
+    const utanfor = tal(/\.wl-heart::after\{content:"";position:absolute;inset:-(\d+)px\}/);
+    assert.equal(hjarta + 2 * utanfor, 44);
+    assert.ok(kant >= utanfor, `${kant} px från kanten, tryckytan går ${utanfor} px utanför hjärtat`);
+  });
+
+  // ☠️ Fotot är 20 px smalare än kortet. Med märket 10 px in gick "Endast 3 kvar"
+  // in under hjärtat på varje telefon. Märket är 98 px brett (mätt 2026-12-30,
+  // 12 px fet text och 8 px luft på var sida).
+  it("Endast X kvar når inte hjärtat på någon telefon", () => {
+    assert.match(css, /\.prod:not\(\.auction-card\) :is\(\.sale-badge,\.low-stock-badge,\.oos-badge\)\{top:4px;left:4px\}/);
+    assert.match(css, /\.prod :is\(\.low-stock-badge,\.oos-badge\)\{padding:5px 8px\}/);
+    const foto = (vw: number) => (vw - 32 - 12) / 2 - 20;
+    for (const vw of [375, 384, 390, 393, 402, 412, 430, 440]) assert.ok(4 + 98 < foto(vw) - kant - 36, `${vw} px`);
+    // På de minsta står bara antalet: "3 kvar".
+    assert.ok(4 + 98 >= foto(360) - kant - 36);
+    assert.match(css, /@media\(max-width:374px\)\{\.prod \.kvar-endast\{display:none\}\}/);
+    assert.match(kort, /<span className="low-stock-badge"><span className="kvar-endast">Endast <\/span>\{p\.stockQuantity\} kvar<\/span>/);
+  });
+
+  // Till 2026-12-30 låg märkena på samma plats, och "Endast 3 kvar" täckte "Rea".
+  it("Rea och Endast X kvar står under varandra", () => {
+    // Lika stark som regeln ovanför och efter den, så att den vinner.
+    assert.match(css, /\.prod:not\(\.auction-card\) \.sale-badge\+\.low-stock-badge\{top:34px\}/);
+    assert.ok(css.indexOf(".sale-badge+.low-stock-badge{") > css.indexOf(":is(.sale-badge,.low-stock-badge,.oos-badge){"));
   });
 });
 

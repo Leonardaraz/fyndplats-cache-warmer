@@ -7,8 +7,11 @@ import { Stars } from "./stars";
 import { reviewCountLabel } from "../lib/rating";
 import { formatPrice } from "../lib/price-range";
 import { TidigarePris } from "./tidigare-pris";
-import { delaNamn } from "../lib/kort-namn";
+import { delaNamn, harLangtOrd, radDelar } from "../lib/kort-namn";
 import { fraktKort } from "../lib/shipping";
+
+/** Namnets text, där "2-i-1" och "4-pack" står kvar på en rad. */
+const Rader = ({ text }: { text: string }) => radDelar(text).map((del, i) => (i % 2 ? <span className="ihop" key={i}>{del}</span> : del));
 
 /** `priority` = kortet ligger sannolikt ovanför vikningen. Sätter eager +
  *  fetchPriority=high + preload på huvudbilden. Listsidorna sätter den på de
@@ -54,7 +57,7 @@ export function ProductCard({ p, priority = false, href, tvaKolumner = false, bi
             visas med badge + dämpad bild så kunden ser dem och kan bevaka. */}
         {!p.inStock && <span className="oos-badge">Slutsåld</span>}
         {p.onSale && p.inStock && <span className="sale-badge">Rea</span>}
-        {lowStock && <span className="low-stock-badge">Endast {p.stockQuantity} kvar</span>}
+        {lowStock && <span className="low-stock-badge"><span className="kvar-endast">Endast </span>{p.stockQuantity} kvar</span>}
         <WishlistHeart slug={p.slug} />
         {/* Bilderna serveras via den globala loadern (lib/image-loader.ts) direkt
             från Wix CDN med responsiv srcset — ingen /_next/image-optimerare. */}
@@ -76,11 +79,11 @@ export function ProductCard({ p, priority = false, href, tvaKolumner = false, bi
             hämtar namnet härifrån (components/wishlist.tsx) och länkens text är
             det Google läser. Därför ligger skiljetecknet kvar, dolt för ögat. */}
         <div className="pname">
-          <span className="pname-rubrik">{namn.rubrik}</span>
+          <span className={harLangtOrd(namn.rubrik) ? "pname-rubrik avstava" : "pname-rubrik"}><Rader text={namn.rubrik} /></span>
           {namn.detalj && (
             <>
               <span className="sr-only">{namn.skilje}</span>
-              <span className="pname-detalj">{namn.detalj}</span>
+              <span className="pname-detalj"><Rader text={namn.detalj} /></span>
             </>
           )}
         </div>
@@ -139,7 +142,8 @@ export function ProductCard({ p, priority = false, href, tvaKolumner = false, bi
               />
             )}
           </span>
-          <span className={frakt.fri ? "pfrakt fri" : "pfrakt"}>{frakt.text}</span>
+          {/* En slutsåld vara går inte att köpa: där säger raden inget. */}
+          {p.inStock && <span className={frakt.fri ? "pfrakt fri" : "pfrakt"}>{frakt.text}</span>}
           {/* Ingen knapp. Hela kortet är länken till produktsidan (se
               <PrefetchLink className="prod"> ovan), och "Visa produkt →" sa
               samma sak en gång till på varje kort, på en egen rad. Med

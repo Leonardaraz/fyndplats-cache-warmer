@@ -4,7 +4,8 @@
 // måtten och detaljerna i grått under. Varans namn i butiken ändras inte.
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { delaNamn } from "./kort-namn.ts";
+import { readFileSync } from "node:fs";
+import { delaNamn, harLangtOrd, radDelar } from "./kort-namn.ts";
 
 const delar = (namn: string) => {
   const d = delaNamn(namn);
@@ -50,6 +51,41 @@ describe("namnet delas där beskrivningen slutar och detaljerna börjar", () => 
 
   it("ett namn som inte går att dela står helt i första delen", () => {
     for (const n of ["Reservtak till carport 3,6 x 6 m i PE", "Julgran med ljus", "Medicinboll 5 kg", ""]) assert.deepEqual(delar(n), [n, ""], n);
+  });
+});
+
+// Mätt 2026-12-30: 113 av 15 354 namn har ett ord som är bredare än kortets text
+// på en iPhone (153 px), och 329 på en liten Android (138 px). De avstavas. Alla
+// andra namn bryts bara mellan ord: "Manchester-fåtölj" är sämre än en rad till.
+describe("bara ett riktigt långt ord avstavas", () => {
+  it("sjutton tecken eller fler", () => {
+    for (const n of ["Avgränsningsstolpar i stål", "Diamantkärnborrmaskin 230 mm", "Kraftig högtryckstvättspump"]) assert.equal(harLangtOrd(n), true, n);
+    for (const n of ["Manchesterfåtölj med fotpall och vingrygg", "Bäddfåtölj med armstöd i gummiträ", "Mercedes-Benz-elbil", ""]) assert.equal(harLangtOrd(n), false, n);
+  });
+});
+
+// Webbläsaren får bryta efter varje bindestreck. På en telefon delades 153 namn
+// till "2-i-" på en rad och "1" på nästa (mätt 2026-12-30).
+describe("ett tal med bindestreck står på en rad", () => {
+  it("varannan del är talet, och resten är texten runt om", () => {
+    assert.deepEqual(radDelar("Gåbil Land Rover Discovery 2-i-1 med skjutstång"), ["Gåbil Land Rover Discovery ", "2-i-1", " med skjutstång"]);
+    assert.deepEqual(radDelar("4-pack stolar och 3-sits soffa"), ["", "4-pack", " stolar och ", "3-sits", " soffa"]);
+    assert.deepEqual(radDelar("rosa, 3-delad, 5-stegsstege"), ["rosa, ", "3-delad,", " ", "5-stegsstege", ""]);
+  });
+
+  it("all annan text är en enda del", () => {
+    for (const t of ["Bäddfåtölj med armstöd i gummiträ", "höj- och sänkbar sits 42–50 cm", "Halloween-clown", "CO2-mätare", ""]) assert.deepEqual(radDelar(t), [t], t);
+  });
+
+  it("☠️ delarna är texten, tecken för tecken", () => {
+    for (const t of ["2-i-1", " 2-i-1 ", "a  2-i-1  b", "1-2 3-4 5-6", "Provdocka höjd 130-168 cm"]) assert.equal(radDelar(t).join(""), t, JSON.stringify(t));
+  });
+
+  // Kortet körs i kundens webbläsare. Safari före 16.4 kan inte lookbehind, och
+  // ett sådant uttryck hade stoppat hela sidan, inte bara namnet.
+  it("☠️ inget uttryck i filen använder lookbehind", () => {
+    const kod = readFileSync(new URL("./kort-namn.ts", import.meta.url), "utf8").replace(/^\s*(\/\/|\*|\/\*).*$/gm, "");
+    assert.doesNotMatch(kod, /\(\?<[=!]/);
   });
 });
 

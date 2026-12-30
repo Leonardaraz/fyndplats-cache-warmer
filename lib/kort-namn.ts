@@ -19,6 +19,25 @@ export type KortNamn = { rubrik: string; skilje: string; detalj: string };
 /** "(30, 35 och 40 cm)": ett skiljetecken inne i en parentes delar inget. */
 const iParentes = (fore: string) => fore.lastIndexOf("(") > fore.lastIndexOf(")");
 
+/** Har första delen ett ord som kan vara bredare än kortet på en telefon? Bara
+ *  då får webbläsaren avstava: annars bryts namnet mellan orden. */
+export const harLangtOrd = (rubrik: string) => /[^\s-]{17,}/.test(rubrik);
+
+/** Texten i delar, där varannan del är ett tal med bindestreck: "2-i-1",
+ *  "4-pack", "130-168". De ska stå på en rad, för webbläsaren får annars bryta
+ *  efter varje bindestreck. ☠️ Ingen lookbehind i uttrycket: Safari före 16.4
+ *  kan det inte, och då hade hela sidan stannat. */
+export function radDelar(text: string): string[] {
+  const ut: string[] = [];
+  let fran = 0;
+  for (const m of text.matchAll(/(^|\s)(\d+-\S{1,12})(?=\s|$)/g)) {
+    const start = m.index + m[1].length;
+    ut.push(text.slice(fran, start), m[2]);
+    fran = start + m[2].length;
+  }
+  return [...ut, text.slice(fran)];
+}
+
 export function delaNamn(namn: string): KortNamn {
   for (const monster of [SKILJETECKEN, FORE_MED]) {
     for (const m of namn.matchAll(monster)) {
