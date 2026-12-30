@@ -134,7 +134,7 @@ const NYA: Record<string, Ny> = {
     google: 2757, nod: "Hardware > Plumbing > Plumbing Fixtures > Sinks > Kitchen & Utility Sinks",
   },
   "ismaskiner": {
-    namn: "Ismaskiner", avdelning: "Kök & Husgeråd", rubrik: "Apparater", ord: /ismaskin/i,
+    namn: "Ismaskiner", avdelning: "Kök & Husgeråd", rubrik: "Kyla & glass", ord: /ismaskin/i,
     google: 4161, nod: "Home & Garden > Kitchen & Dining > Kitchen Appliances > Ice Makers",
   },
   "hundtrappor-hundramper": {

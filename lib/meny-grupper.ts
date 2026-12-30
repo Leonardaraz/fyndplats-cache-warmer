@@ -93,7 +93,8 @@ export const MENY_GRUPPER: Record<string, MenyGrupp[]> = {
     G("Teknik i hemmet", "smart-hem-sakerhet", ["hemelektronik-tillbehor", "projektordukar"], "hushallsapparater"),
   ],
   "kok-husgerad": [
-    G("Apparater", ["koksmaskiner-apparater", "pizzaugnar", "vattenfilter"], "vattenkokare-brodrostar", "miniugnar-airfryers", "kyl-frys", "ismaskiner", ["glass-is-dessertmaskiner", "slushmaskiner"], "kottkvarnar-charkuteri"),
+    G("Apparater", ["koksmaskiner-apparater", "pizzaugnar", "vattenfilter"], "vattenkokare-brodrostar", "miniugnar-airfryers", "kottkvarnar-charkuteri"),
+    G("Kyla & glass", "kyl-frys", "ismaskiner", ["glass-is-dessertmaskiner", "slushmaskiner"]),
     G("Kök & servering", "koksredskap-tillbehor", "koksoar-koksvagnar", ["matforvaring-koksorganisering", "koksskap-skafferiskap"], "serveringsvagnar-rullvagnar", "vinstall-vinkylar", "soptunnor"),
   ],
   "tradgard-utemobler": [

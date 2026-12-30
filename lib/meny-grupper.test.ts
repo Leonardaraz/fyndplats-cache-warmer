@@ -186,6 +186,17 @@ test("varje typsida som delar rubrik med sin samling ritas under den", () => {
   }
 });
 
+// ☠️ En lång grupp får löpa vidare i nästa spalt ("bred" i components/meganav.tsx).
+// Slushmaskiner hamnade då ensam överst i en egen spalt, skild från sin samling.
+test("en grupp med smala rader ryms i en spalt", () => {
+  for (const [avdelning, grupper] of Object.entries(MENY_GRUPPER)) {
+    for (const g of grupper) {
+      const smala = Object.keys(g.under).length;
+      if (smala) assert.ok(g.slugs.length - smala / 2 <= 8, `${avdelning}/${g.rubrik} delas över två spalter`);
+    }
+  }
+});
+
 test("båda menyerna ritar de smala raderna utan bild", () => {
   for (const [fil, klass] of [["components/meganav.tsx", "meganav-sub"], ["components/mobilenav.tsx", "mm-sub"]]) {
     const src = readFileSync(fil, "utf8");
