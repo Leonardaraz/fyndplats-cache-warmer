@@ -1,0 +1,33 @@
+{
+  "slug": "spannband-lastsakring",
+  "namn": "Spännband & lastsäkring",
+  "seo": {
+    "title": "Spännband, lastsäkring & kedjespännare",
+    "description": "Spännband med spärr och krokar, hjulsurrning, E-spårskenor, kedjebindare och surrningskedja i G80 för släp, flak och biltransport."
+  },
+  "content": {
+    "intro": [
+      "Last som flyttar sig är farligare än last som är tung. Här finns spännband med spärr i olika bredder, hjulsurrning för biltransport, skenor med E-spår för släp och skåp, och kedjespännare med kedja för maskiner.",
+      "Titta på siffran för arbetsbelastning, inte brottgränsen. Brottgränsen är där bandet går av, och arbetsbelastningen är vad du får räkna med. Ett släp med en gräsklippare klarar sig med smala band, medan en bil behöver en rem om varje hjul.",
+      "Kontrollera sömmar och krokar före varje resa och släng band med hack. Lägg kantskydd där bandet går över en skarp kant, och vrid det ett varv så slutar det fladdra. Efterdra efter någon mil, för lasten sätter sig.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Hur många spännband behövs?",
+        "a": "Minst två, och fler om lasten är lång, hög eller kan rulla. Lasten ska inte kunna röra sig åt något håll när du bromsar hårt. Den som kör ansvarar alltid för att den sitter fast."
+      },
+      {
+        "q": "Hur lossar man ett spännband med spärr?",
+        "a": "Dra i spärrhandtagets lås och fäll upp handtaget helt, tills det ligger rakt. Då släpper valsen och bandet går att dra ut. Håll undan fingrarna, för handtaget kan slå tillbaka."
+      },
+      {
+        "q": "När behövs kedja i stället för band?",
+        "a": "När lasten är tung, vass eller het, som en grävmaskin eller stålbalkar. Kedja i klass G80 och en spännare töjer sig inte och tål skarpa kanter. För bilar och möbler är band skonsammare."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "Varorna lästa en och en i sortimentet 2026-12-30."
+  }
+}

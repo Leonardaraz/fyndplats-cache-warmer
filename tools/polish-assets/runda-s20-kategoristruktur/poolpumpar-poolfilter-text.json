@@ -1,0 +1,33 @@
+{
+  "slug": "poolpumpar-poolfilter",
+  "namn": "Poolpumpar & poolfilter",
+  "seo": {
+    "title": "Poolpump, sandfilter & patronfilter till poolen",
+    "description": "Poolpumpar, sandfilter och filterpatroner till pool ovan och under mark: pumpar med silkorg och timer, filterbollar, reservpatroner och poolvärmepump."
+  },
+  "content": {
+    "intro": [
+      "Klart vatten handlar mer om cirkulation än om kemikalier. Här finns poolpumpar för pooler ovan mark, pumpar med variabel hastighet, sandfilter med flervägsventil, patronfilter, filterbollar och reservpatroner.",
+      "Räkna ut poolens volym först. Pumpen ska hinna cirkulera hela vattnet på ungefär fyra till åtta timmar, så dela liter i poolen med antalet timmar. Filtret måste klara minst samma flöde som pumpen, annars stiger trycket och vattnet pressas förbi.",
+      "Ett sandfilter backspolas och kräver lite arbete. Ett patronfilter fångar mindre partiklar och behöver ingen avloppsslang, men patronen ska sköljas ofta. Filterbollar väger en bråkdel av sanden och passar i samma tank om den är gjord för det.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Hur många timmar ska poolpumpen gå?",
+        "a": "Räkna med att hela vattenmängden ska passera filtret ett par gånger per dygn när poolen används. Dela upp det på två pass. Vid värme och många badande behövs mer, efter säsongen mindre."
+      },
+      {
+        "q": "Hur ofta byts sanden i ett sandfilter?",
+        "a": "Vart tredje till femte år vid vanlig användning. Backspola när manometern visar tydligt högre tryck än med rent filter. Använd filtersand, inte sandlådesand, för kornen måste vara rätt storlek."
+      },
+      {
+        "q": "Får jag koppla in poolpumpen själv?",
+        "a": "En pump med stickpropp ansluts till ett jordat uttag med jordfelsbrytare, på avstånd från vattnet. Ska den kopplas fast eller ha egen ledning krävs ett registrerat elinstallationsföretag."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "Varorna lästa en och en i sortimentet 2026-12-30."
+  }
+}

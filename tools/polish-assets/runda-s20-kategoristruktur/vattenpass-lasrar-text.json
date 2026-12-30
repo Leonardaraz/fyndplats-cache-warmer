@@ -1,0 +1,33 @@
+{
+  "slug": "vattenpass-lasrar",
+  "namn": "Vattenpass & lasrar",
+  "seo": {
+    "title": "Rotationslaser, krysslaser & vattenpass",
+    "description": "Rotationslasrar, självnivellerande lasernivåer med grön eller röd stråle, stativ och mätstänger, samt magnetiska och digitala vattenpass i flera längder."
+  },
+  "content": {
+    "intro": [
+      "En laser ritar en rak linje genom hela rummet, och då syns det direkt om något lutar. Här finns krysslasrar för kakel och köksmontering, rotationslasrar med mottagare för grund och altan, stativ och klassiska vattenpass med magnet.",
+      "Grön stråle syns bättre inomhus och i starkt ljus, röd drar mindre batteri. Utomhus i solsken syns strålen inte alls, och då behövs en mottagare som piper när den träffar nivån. En självnivellerande laser rätar upp sig själv om den står någorlunda plant.",
+      "Vattenpasset behövs ändå. Ett långt pass visar mer rättvist än ett kort på en vägg som buktar, och magneter håller det mot stål medan du skruvar. Ett digitalt visar graden, vilket är praktiskt till ramper och avloppsrör.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Hur exakt är en rotationslaser?",
+        "a": "Vanlig noggrannhet är någon eller några millimeter på tio meter. Kontrollera den själv: markera nivån på en vägg, vrid lasern 180 grader och mät igen. Skiljer det mer än angivet behöver den justeras."
+      },
+      {
+        "q": "Vilken laser behöver jag till en altan?",
+        "a": "En rotationslaser med mottagare och mätstång, för då kan du mäta plinthöjd ensam på långt avstånd. För väggar, kakel och skåp inne räcker en krysslaser."
+      },
+      {
+        "q": "Hur vet jag att vattenpasset visar rätt?",
+        "a": "Lägg det på en plan yta och läs av bubblan, vänd det sedan 180 grader på samma ställe. Visar bubblan samma läge är passet rakt. Gör samma sak lodrätt mot en vägg."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "Varorna lästa en och en i sortimentet 2026-12-30."
+  }
+}

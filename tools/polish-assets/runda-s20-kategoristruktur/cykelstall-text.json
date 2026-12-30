@@ -1,0 +1,33 @@
+{
+  "slug": "cykelstall",
+  "namn": "Cykelställ",
+  "seo": {
+    "title": "Cykelställ & cykelhållare – golv, vägg och tak",
+    "description": "Cykelställ för golv, vägg och tak: hopfällbara ställ, fristående rader för flera cyklar, stående parkering i lägenheten och cykellyft till garaget."
+  },
+  "content": {
+    "intro": [
+      "En cykel som lutar mot väggen faller förr eller senare. Här finns golvställ som håller bakhjulet, rader för flera cyklar i garaget, ställ där cykeln parkeras på höjden, fällbara väggkrokar och en cykellyft som hissar upp den i taket.",
+      "Välj efter hur ofta cykeln används. Vardagscykeln vill du bara rulla in i ett golvställ. Racern som vilar över vintern kan hänga på väggen eller i taket. Mät styrets bredd när flera cyklar ska stå bredvid varandra, för det är där de krockar.",
+      "Kontrollera att däckets bredd passar. Ett ställ för smala däck håller inte en mountainbike, och en elcykel är för tung för en del väggkrokar. Skärmar, korgar och skivbromsar behöver plats så att de inte böjs.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Skadar det cykeln att hänga i hjulet?",
+        "a": "Nej, ett helt hjul klarar cykelns vikt. Undvik att hänga den i en ram av kolfiber eller i en bromsskiva. Hydrauliska bromsar kan kännas svampiga efter lång tid upp och ner, pumpa dem då ett par gånger."
+      },
+      {
+        "q": "Var i lägenheten kan cykeln stå?",
+        "a": "Ett stående ställ tar ungefär lika mycket golv som en garderob. Lägg en matta under, för däcken drar in smuts. Cyklar får oftast inte stå i trapphuset, eftersom det är utrymningsväg."
+      },
+      {
+        "q": "Hur fäster man ett cykelställ i väggen?",
+        "a": "I en regel eller i betong med rätt plugg. Räkna med cykelns vikt och att du drar i den varje dag. Sätt kroken så att du kan lyfta cykeln rakt upp utan att vrida ryggen."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "Varorna lästa en och en i sortimentet 2026-12-30."
+  }
+}

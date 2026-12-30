@@ -1,0 +1,148 @@
+name: Kategori — flytta varor i en runda
+
+# Skapar nya kategorier och flyttar många varor mellan kategorier (runda S20,
+# 2026-12-30: 89 nya sidor och 3 381 varor). Planen är en fil i grenen:
+# tools/polish-assets/<runda>/flytt.json, räknad ur butikens läge samma dag.
+# Reglerna och skälen bor i lib/polish/kategori-flytt.ts.
+#
+# Stegen går i ordning, och varje steg körs torr → skriv → verifiera:
+#   skapa   de nya kategorierna
+#   till    de nya länkarna (bara det som läggs till, så inget försvinner för kunden)
+#   ------  butikens deploy: texter, meny och brödsmula för de nya sidorna
+#   bort    länkarna som inte ska finnas kvar. Vägrar om en ny länk saknas.
+#   dolj    kategorierna som är tomma efteråt
+#   visa    bara för vägen tillbaka: kategorierna som doldes visas igen
+#
+# Vägen tillbaka: samma plan med `tillbaka`, i ordningen visa, till, bort, dolj.
+#
+# ☠️ RUTTEN ÄR DEPLOYAD FRÅN `main`. `ref` styr bara vilken planfil som läses.
+# ☠️ LOGGEN ÄR PUBLIK. Jobbet skriver bara kort-id, kategorinamn, ok/fel och antal.
+#
+# Rutten vägrar själv skriva i leverantörernas synkfönster. Tar tiden slut kör
+# jobbet samma steg igen med det nya antalet, högst sex gånger.
+
+on:
+  workflow_dispatch:
+    inputs:
+      runda:
+        description: "Rundans katalog: tools/polish-assets/<runda>/flytt.json"
+        required: true
+        type: string
+      plan_sha256:
+        description: "sha256 av planfilen"
+        required: true
+        type: string
+      steg:
+        description: "skapa · till · (butikens deploy) · bort · dolj"
+        required: true
+        type: choice
+        options: [skapa, till, bort, dolj, visa]
+      lage:
+        description: "torr = pröva · skriv = skriv och läs tillbaka · verifiera = bara läs"
+        required: true
+        default: "torr"
+        type: choice
+        options: [torr, skriv, verifiera]
+      bekrafta:
+        description: "Läget skriv: antalet som torrkörningen sa"
+        required: false
+        default: ""
+        type: string
+      tillbaka:
+        description: "Vägen tillbaka: samma plan, vänd"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: polish-write
+  cancel-in-progress: false
+
+jobs:
+  kor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Kör
+        env:
+          BASE: ${{ secrets.POLL_TRACKING_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          RUNDA: ${{ inputs.runda }}
+          PLAN_SHA256: ${{ inputs.plan_sha256 }}
+          STEG: ${{ inputs.steg }}
+          LAGE: ${{ inputs.lage }}
+          BEKRAFTA: ${{ inputs.bekrafta }}
+          TILLBAKA: ${{ inputs.tillbaka }}
+        run: |
+          set -euo pipefail
+          if [ -z "${BASE:-}" ] || [ -z "${CRON_SECRET:-}" ]; then
+            echo "::error::POLL_TRACKING_URL eller CRON_SECRET saknas" >&2; exit 1
+          fi
+          if ! [[ "${RUNDA}" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
+            echo "::error::runda ska vara katalogens namn (små bokstäver, siffror och bindestreck)" >&2; exit 1
+          fi
+          if [ -n "${BEKRAFTA}" ] && ! [[ "${BEKRAFTA}" =~ ^[0-9]+$ ]]; then
+            echo "::error::bekrafta ska vara ett heltal" >&2; exit 1
+          fi
+          if [ "${LAGE}" = "skriv" ] && [ -z "${BEKRAFTA}" ]; then
+            echo "::error::Läget skriv kräver bekrafta = torrkörningens antal" >&2; exit 1
+          fi
+          fil="tools/polish-assets/${RUNDA}/flytt.json"
+          if [ ! -f "${fil}" ]; then
+            echo "::error::${fil} finns inte på ${GITHUB_REF_NAME}" >&2; exit 1
+          fi
+          faktisk=$(sha256sum "${fil}" | cut -d' ' -f1)
+          if [ "${faktisk}" != "${PLAN_SHA256}" ]; then
+            echo "::error::${fil} har sha256 ${faktisk}, inte den angivna. Ingenting skrivet." >&2; exit 1
+          fi
+          rot="${BASE%/api/cron/poll-tracking}"
+          echo "Plan ${fil}, ${GITHUB_REF_NAME}@${GITHUB_SHA:0:7}, steg ${STEG}, läge ${LAGE}, tillbaka ${TILLBAKA}"
+
+          anropa() {
+            jq -c --arg s "${STEG}" --arg l "$1" --arg b "$2" --argjson t "${TILLBAKA}" \
+              '{steg: $s, lage: $l, tillbaka: $t, plan: .} + (if $b != "" then {bekrafta: ($b | tonumber)} else {} end)' \
+              "${fil}" > kropp.json
+            http=$(curl -sS --max-time 310 -o svar.json -w '%{http_code}' -X POST \
+              -H "Authorization: Bearer ${CRON_SECRET}" -H "Content-Type: application/json" \
+              --data-binary @kropp.json "${rot}/api/admin/kategori-flytt") || http="000"
+            if ! jq -e . svar.json > /dev/null 2>&1; then
+              echo "== $1: HTTP ${http}, svaret är inte JSON" >&2; echo '{"ok":false}' > svar.json; return 1
+            fi
+            echo "== ${STEG} $1 (HTTP ${http}): $(jq -r '.sammanfattning // .error // "?"' svar.json)"
+            jq -r '.avbrutet // empty | "   AVBRUTET: \(.)"' svar.json
+            jq -r '.fel[]? | "   plan: \(.)"' svar.json
+            jq -r '.rader[]? | "   \(.kort // "-") [\(.kat // "-")] \(.fel)"' svar.json
+            [ "$(jq -r '.ok' svar.json)" = "true" ]
+          }
+          # Läsprojektionen släpar ibland 30–50 sekunder efter skrivningen.
+          verifiera() {
+            anropa verifiera "" && return 0
+            echo "Något föll. Väntar 60 s och läser om."; sleep 60; anropa verifiera ""
+          }
+
+          case "${LAGE}" in
+            torr)
+              anropa torr ""
+              echo "Att skriva: $(jq -r '.attSkriva' svar.json). Ange det i bekrafta i läget skriv."
+              ;;
+            verifiera) verifiera ;;
+            skriv)
+              n="${BEKRAFTA}"
+              for varv in 1 2 3 4 5 6; do
+                anropa skriv "${n}" && break
+                [ "$(jq -r '.kvar // 0' svar.json)" -gt 0 ] || { echo "::error::Skrivningen stannade. Läs raderna ovan." >&2; exit 1; }
+                echo "Varv ${varv}: $(jq -r '.kvar' svar.json) kvar. Väntar 45 s och räknar om."; sleep 45
+                anropa torr "" || exit 1
+                n=$(jq -r '.attSkriva' svar.json)
+                [ "${n}" -gt 0 ] || break
+              done
+              echo "Skrivet. Väntar 45 s före återläsningen."; sleep 45
+              verifiera
+              ;;
+          esac
+          echo "### ${RUNDA} — ${STEG} ${LAGE}: $(jq -r '.sammanfattning // "?"' svar.json)" >> "${GITHUB_STEP_SUMMARY}"

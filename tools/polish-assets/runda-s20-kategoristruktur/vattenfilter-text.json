@@ -1,0 +1,33 @@
+{
+  "slug": "vattenfilter",
+  "namn": "Vattenfilter",
+  "seo": {
+    "title": "Vattenfilter – gravitationsfilter & filterkanna",
+    "description": "Vattenfilter till köksbänken, stugan och hela huset: gravitationsfilter i rostfritt stål, filterkannor, filterpatroner, vattendestillatorer och reservfilter."
+  },
+  "content": {
+    "intro": [
+      "Ett vattenfilter tar bort smak, lukt och partiklar innan vattnet hamnar i glaset. Här finns gravitationsfilter i rostfritt stål som står på bänken utan anslutning, filterkannor för kylen, patroner som kopplas på ledningen till hela huset och destillatorer som kokar vattnet rent.",
+      "Börja med vad du vill få bort. Aktivt kol tar klorsmak och lukt. Sedimentfilter tar rost och sand, och polyfosfat minskar kalkavlagringar i pannan. Har du egen brunn ska vattnet analyseras på ett laboratorium först, så att du köper rätt filter.",
+      "Räkna in reservfiltren i kostnaden. Hur länge ett filter räcker anges i liter eller månader, och ett gammalt filter kan göra vattnet sämre än inget filter. Till stugan utan el är ett filter med självfall enklast, för det enda som krävs är att du fyller på upptill.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Behöver man vattenfilter i Sverige?",
+        "a": "Kommunalt dricksvatten är kontrollerat och går bra att dricka som det är. Ett filter är för smaken, för kalken eller för eget vatten. För en egen brunn är provet det som avgör."
+      },
+      {
+        "q": "Gör filtret sjövatten drickbart?",
+        "a": "Räkna inte med det. Ett kolfilter tar smak och lukt men inte säkert bakterier och virus. Koka vattnet eller använd ett filter som uttryckligen är gjort för att rena obehandlat vatten."
+      },
+      {
+        "q": "Hur ofta ska filtret bytas?",
+        "a": "Följ antalet liter eller månader i beskrivningen, och byt tidigare om flödet blir långsamt eller smaken kommer tillbaka. Skriv datumet på filtret när du sätter i det, och skölj ett nytt kolfilter innan första glaset."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "Varorna lästa en och en i sortimentet 2026-12-30."
+  }
+}

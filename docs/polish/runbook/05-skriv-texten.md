@@ -423,6 +423,13 @@ ingenting (`lib/polish/typkategori.ts`). Ska produkten medvetet inte ligga där 
 `kort ⇥ kategori ⇥ skäl` i `kategori-undantag.tsv`, och `bygg-skrivplan.py` lägger det i
 planens `katUndantag`. Skälet står kvar i rundans katalog.
 
+☠️ **Avdelningen, samlingen och sorten (runda S20, 2026-12-30).** Butikens brödsmula har tre
+nivåer: "Möbler / Skrivbord / Höj- & sänkbara skrivbord". De 88 sortssidorna har egna regler i
+`lib/polish/typregler.ts`, och spärren kräver både sorten och samlingen den hör till. Säger
+felet att två kategorier saknas lägger du till båda. Skriv raden `Möbler + Skrivbord + Höj- &
+sänkbara skrivbord`. Sortssidorna finns i Wix först när rundan är körd
+(`docs/claude/51-kategoristrukturen.md`); till dess kräver spärren dem inte.
+
 ⚠️ **Sammansatta ord ser spärren inte, så de lägger du dit själv (2026-12-22).** Miniväxthus,
 väggväxthus, tomatväxthus, plastväxthus, foliehus och drivhus ska ligga i Växthus. Är det en
 tunnel eller ett foliehus med stålbågar och ingång i gaveln, eller en låg odlingstunnel, ska

@@ -253,6 +253,17 @@ describe("uppslaget i Wix", () => {
     expect(byggUppslag(trad).fel).toEqual([]);
   });
 
+  // ☠️ Ett enda mål som saknas stoppar kopplingen för hela importen (byggUppslag).
+  it("cyklarna hittas före, under och efter bytet från Bil & Cykel (runda S20)", () => {
+    const mal = { avdelning: "Sport & Fritid", kategori: "Cyklar & cykeltillbehör" };
+    const nod = (id: string, namn: string, foralder: string | null) => ({ id, namn, foralder, synlig: true });
+    const sport = nod("sf", "Sport & Fritid", null), gammal = nod("bc", "Bil & Cykel", "sf"), ny = nod("cc", "Cyklar & cykeltillbehör", "sf");
+    expect(losMal([sport, gammal], mal)).toEqual({ avdelning: "sf", kategori: "bc" });
+    expect(losMal([sport, gammal, ny], mal)).toEqual({ avdelning: "sf", kategori: "cc" });
+    expect(losMal([sport, ny], mal)).toEqual({ avdelning: "sf", kategori: "cc" });
+    expect("fel" in losMal([sport], mal)).toBe(true);
+  });
+
   it("☠️ en underkategori under fel avdelning, ett namn två gånger eller en saknad avdelning ger fel", () => {
     const trad = tradEfter();
     const pumpar = trad.findIndex((k) => k.namn === "Pumpar");

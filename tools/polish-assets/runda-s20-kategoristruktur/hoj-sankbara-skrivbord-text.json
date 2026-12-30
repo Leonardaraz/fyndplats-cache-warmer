@@ -1,0 +1,33 @@
+{
+  "slug": "hoj-sankbara-skrivbord",
+  "namn": "Höj- & sänkbara skrivbord",
+  "seo": {
+    "title": "Höj- och sänkbart skrivbord – el & ståbord",
+    "description": "Höj- och sänkbara skrivbord med elmotor och minneshöjder, skrivbordsstativ för din egen skiva och ståbord på hjul som ställs om med ett handtag."
+  },
+  "content": {
+    "intro": [
+      "Den som växlar mellan att sitta och stå slipper sitta still en hel dag. Ett höj- och sänkbart skrivbord gör det med en knapptryckning. Här finns kompletta elskrivbord med skiva, skrivbordsstativ där du lägger på din egen skiva och lätta ståbord på hjul.",
+      "Ställ in höjden efter armbågarna. De ska vila i rät vinkel med axlarna nedsänkta, både sittande och stående. Är du lång eller kort är det bordets lägsta och översta läge du ska jämföra, inte bara hur brett det är.",
+      "En motor räcker för en laptop och en skärm. Dubbla motorer lyfter jämnare och tål mer, vilket märks när bordet är brett eller skivan tung. Minneshöjder gör att bordet faktiskt används, för då är det ett tryck i stället för att leta efter rätt läge.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Kan jag använda min egen bordsskiva?",
+        "a": "Ja, ett skrivbordsstativ säljs utan skiva. Kontrollera att skivans mått passar stativet och att den är tjock nog för skruvarna, gärna minst 2 cm. Väg in skivan när du räknar på maxlasten."
+      },
+      {
+        "q": "Hur länge ska man stå vid skrivbordet?",
+        "a": "Byt ställning ofta hellre än att stå länge. Börja med en kvart i taget någon gång på förmiddagen och på eftermiddagen. En mjuk matta under fötterna gör skillnad."
+      },
+      {
+        "q": "Drar ett elskrivbord mycket ström?",
+        "a": "Nej. Motorn går bara de sekunder bordet rör sig, och i vila är förbrukningen mycket liten. Vill du vara säker kan du bryta strömmen med en grenkontakt."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "Varorna lästa en och en i sortimentet 2026-12-30."
+  }
+}

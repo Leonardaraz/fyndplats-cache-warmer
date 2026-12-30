@@ -1,0 +1,33 @@
+{
+  "slug": "elbilsladdare-laddkablar",
+  "namn": "Elbilsladdare & laddkablar",
+  "seo": {
+    "title": "Elbilsladdare & laddkabel typ 2 – 11 och 22 kW",
+    "description": "Laddboxar, bärbara elbilsladdare och laddkablar typ 2 för en- och trefas: 11 och 22 kW, CEE- eller schukokontakt, med app, timer och förvaringsväska."
+  },
+  "content": {
+    "intro": [
+      "Hemmaladdning är billigast och skonsammast för batteriet, om utrustningen är rätt. Här finns laddstationer för väggen, bärbara laddare med CEE-kontakt som kan följa med till stugan, och laddkablar typ 2 för publika stolpar.",
+      "Bilens inbyggda laddare bestämmer farten. Tar den emot 11 kW hjälper det inte att köpa en kabel för 22, men det skadar inte heller. Kontrollera om huset har en eller tre faser och vilken huvudsäkring du har innan du väljer effekt.",
+      "En kabel för 32 A är tyngre än en för 16 A men räcker längre om du byter bil. Mät från stolpen till bilens lucka och lägg till en meter, så att kabeln kan ligga på marken utan att dras. Vik den aldrig hårt i kyla.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Får jag installera laddboxen själv?",
+        "a": "Nej, en laddbox kopplas in av ett registrerat elinstallationsföretag. De kontrollerar jordfelsbrytare och huvudsäkring och kan föreslå lastbalansering, så att propparna inte går när ugnen är på."
+      },
+      {
+        "q": "Kan man ladda elbilen i ett vanligt vägguttag?",
+        "a": "Det går i nödfall med låg ström, men ett vanligt uttag är inte gjort för full last timme efter timme och kan bli varmt. Låt en elektriker kontrollera uttaget, eller använd ett CEE-uttag."
+      },
+      {
+        "q": "Passar en typ 2-kabel min bil?",
+        "a": "Typ 2 är standard för laddning med växelström i Europa, så nästan varje ny elbil och laddhybrid har det uttaget. Vissa äldre japanska bilar har typ 1. Titta i laddluckan innan du beställer."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "Varorna lästa en och en i sortimentet 2026-12-30."
+  }
+}

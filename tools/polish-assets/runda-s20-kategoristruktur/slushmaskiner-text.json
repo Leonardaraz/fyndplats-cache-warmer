@@ -1,0 +1,33 @@
+{
+  "slug": "slushmaskiner",
+  "namn": "Slushmaskiner",
+  "seo": {
+    "title": "Slushmaskin – för hemmet, kiosken och baren",
+    "description": "Slushmaskiner med en eller flera tankar: små för hemmet och barnkalaset, kommersiella i rostfritt stål för kiosk, café och bar, även för frusna drinkar."
+  },
+  "content": {
+    "intro": [
+      "En slushmaskin fryser drycken medan den rör, så att det blir iskristaller i stället för en isklump. Här finns små slushmaskiner för köksbänken och barnkalaset, och kommersiella modeller i rostfritt stål med en, två eller tre tankar för kiosk, café och bar.",
+      "Tänk i koppar, inte i liter. En kopp slush är ungefär två och en halv deciliter, så en liten tank räcker till familjen medan ett café på sommaren behöver en stor. Flera tankar gör att du kan ha olika smaker samtidigt.",
+      "Sockret är det som gör slushen mjuk. För lite socker och drycken fryser till is runt skruven, för mycket och den stannar i flytande form. Alkohol sänker också fryspunkten, så frusna drinkar behöver längre tid. Ge maskinen luft bakom och ett eget uttag.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Kan man göra sockerfri slush?",
+        "a": "Det går i maskiner som har ett eget program för det, men vanlig lightläsk fryser till hårda bitar. Med en blandning av fruktjuice och lite socker eller glykos blir konsistensen jämnare."
+      },
+      {
+        "q": "Hur lång tid tar det att göra slush?",
+        "a": "Räkna med ungefär en halvtimme till en timme från rumsvarm dryck, och kortare tid om den är kylskåpskall. Fyll inte på varm dryck när maskinen redan är igång."
+      },
+      {
+        "q": "Hur rengör jag slushmaskinen?",
+        "a": "Töm tanken, kör ljummet vatten med lite diskmedel utan kyla och skölj tills vattnet är klart. Ta bort tappkran och packningar och diska dem för hand. Gör det varje dag när maskinen används i servering."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "Varorna lästa en och en i sortimentet 2026-12-30."
+  }
+}

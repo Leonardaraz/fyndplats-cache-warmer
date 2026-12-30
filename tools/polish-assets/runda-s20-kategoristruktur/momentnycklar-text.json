@@ -1,0 +1,33 @@
+{
+  "slug": "momentnycklar",
+  "namn": "Momentnycklar",
+  "seo": {
+    "title": "Momentnyckel – 1/4, 3/8 och 1/2 tum, digital",
+    "description": "Momentnycklar med klick eller digital display, i 1/4, 3/8 och 1/2 tum, momentskruvmejslar och momentmultiplikatorer för hjulbultar och motor."
+  },
+  "content": {
+    "intro": [
+      "En för hårt dragen hjulbult kan gå av, och en för löst dragen lossnar på vägen. En momentnyckel säger till när det är rätt. Här finns klickande momentnycklar, digitala med display och ljudsignal, små momentskruvmejslar och multiplikatorer för lastbilshjul.",
+      "Välj efter det moment du använder mest. Nyckeln är mest exakt i mitten av sitt område, så ta inte en stor nyckel eller små skruvar. Personbilshjul dras ofta runt 110 eller 140 Nm och passar en halvtumsnyckel, medan cykel och elektronik kräver betydligt mindre.",
+      "Dra jämnt och sluta när det klickar. Fortsätter du efter klicket blir momentet för högt. Skruva tillbaka inställningen till sitt minsta värde innan du lägger undan den, så håller fjädern sin noggrannhet.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Vilket moment ska hjulbultarna ha?",
+        "a": "Det står i bilens instruktionsbok och skiljer mellan modeller. Dra i kryss i två omgångar med bilen på marken, och efterdra efter några mil. Använd aldrig fett på bulten om det inte står att du ska."
+      },
+      {
+        "q": "Hur ofta behöver en momentnyckel kalibreras?",
+        "a": "En gång om året för den som arbetar yrkesmässigt, eller efter ungefär 5 000 drag. För hemmabruk räcker det att kontrollera den mot en annan nyckel, och direkt om den har tappats i golvet."
+      },
+      {
+        "q": "Går en momentnyckel att använda för att lossa?",
+        "a": "Nej. Att lossa hårt sittande bultar kan förstöra mekanismen. Ta ett vanligt spärrskaft eller en bomnyckel till det, och spara momentnyckeln till åtdragningen."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "Varorna lästa en och en i sortimentet 2026-12-30."
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "musikinstrument",
+  "namn": "Musikinstrument",
+  "seo": {
+    "title": "Digitalpiano, cajon & gitarr – musikinstrument",
+    "description": "Musikinstrument för nybörjare och hemmamusiker: digitalpianon, gitarrer, cajon, handpan, klockspel, cymbaler och saxofon samt fodral och väskor."
+  },
+  "content": {
+    "intro": [
+      "Det bästa instrumentet är det som blir spelat på. Här finns digitalpianon med vägda eller halvvägda tangenter, gitarrpaket för nybörjare, cajontrummor, handpan och ståltungtrummor, cymbaler, saxofon och fodral som skyddar på vägen till repetitionen.",
+      "Tänk på grannarna. Ett digitalpiano med hörlurar går att spela på när som helst, medan en saxofon hörs genom två väggar. En ståltungtrumma är stämd så att allt låter rätt tillsammans, och passar den som vill spela utan att kunna noter.",
+      "Till piano räcker 61 tangenter för att börja, men 88 behövs när styckena blir svårare. En gitarr i full storlek passar från tolv års ålder. Trä och skinn vill ha jämn luftfuktighet, så ställ inte instrumentet vid elementet.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Vilket instrument är lättast att börja med?",
+        "a": "Cajon och ståltungtrumma låter bra första dagen. Piano är logiskt eftersom tonerna ligger i ordning. Gitarr kräver några veckor innan fingertopparna vant sig, men sedan går det fort."
+      },
+      {
+        "q": "Vad är halvvägda tangenter?",
+        "a": "Tangenterna har fjädrar och lite tyngd, så motståndet blir ett mellanting mellan orgel och riktigt piano. Ska barnet gå på pianolektioner är vägda tangenter att föredra, för där tränas anslaget."
+      },
+      {
+        "q": "Hur ofta behöver en gitarr nya strängar?",
+        "a": "Var tredje månad om du spelar varje dag, annars en till två gånger om året. Matta och mörka strängar tappar klang och stämmer sämre. Torka av dem med en torr trasa efter spelet."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "Varorna lästa en och en i sortimentet 2026-12-30."
+  }
+}

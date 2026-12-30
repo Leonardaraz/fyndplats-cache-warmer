@@ -254,7 +254,7 @@ underrubrik.
 - `30-menyns-underkategorier.md`: ☠️ Menyns underkategorier syntes inte för Google (2026-09-24)
 - `31-langsvansen.md`: Långsvansen bärs av smala kategorier, inte av produktsidor (2026-09-24)
   - Septembersidorna mätta, och vårens fyra sidor (2026-12-22)
-  - Brödsmulan: produktens egen avdelning först (2026-11-04)
+  - Brödsmulan: sorten först, sedan samlingen (2026-12-30)
 - `32-domanens-lankar.md`: ☠️ Domänen saknar riktiga länkar — det är bromsen nu (2026-09-24)
 - `33-slutsalda-sidor-med-trafik.md`: Slutsålda sidor med trafik: omdirigera bara det som är borta för gott (2026-10-18)
 - `34-restock-bevakarna.md`: Restock-bevakarna (`/admin/restock-list`, 2026-09-30)
@@ -356,3 +356,8 @@ underrubrik.
   - Vad som finns kvar att göra
   - Ramen och menyn
   - Så provas sidan lokalt
+- `51-kategoristrukturen.md`: Kategoristrukturen: avdelning › samling › sort (2026-12-30)
+  - Så hänger det ihop
+  - En ny sortssida: så gör du
+  - Flyttverktyget
+  - Kategorikollen

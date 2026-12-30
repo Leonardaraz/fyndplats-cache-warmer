@@ -1,0 +1,33 @@
+{
+  "slug": "lyftbord-pallyftare",
+  "namn": "Lyftbord & pallyftare",
+  "seo": {
+    "title": "Lyftbord, palltruck & staplare – hydrauliska",
+    "description": "Hydrauliska lyftbord med enkel eller dubbel sax, palltruckar och staplare på hjul för verkstad, lager och butik. Lyfter till arbetshöjd med pedal eller el."
+  },
+  "content": {
+    "intro": [
+      "Ett lyftbord flyttar jobbet till dig i stället för tvärtom. Här finns hydrauliska lyftbordsvagnar som pumpas upp med foten, modeller med dubbel sax för högre lyft, ett elektriskt bord med fjärrkontroll, manuella palltruckar och små staplare.",
+      "Enkel sax bär mest, dubbel sax når högst. Mät från golvet till den bänk, hylla eller det skåp dit lasten ska, och jämför med bordets översta läge. Tänk också på hur lågt det går, för varje centimeter där nere är en centimeter du slipper lyfta själv.",
+      "Ställ lasten mitt på skivan och lås hjulen innan du höjer. Kör vagnen med bordet sänkt. En palltruck kräver plant golv, och gafflarna ska passa pallen du använder, oftast EUR-pall.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Hur sköter man ett hydrauliskt lyftbord?",
+        "a": "Smörj leder och hjul ett par gånger om året och kontrollera oljenivån. Sjunker bordet av sig självt med last finns det luft eller en sliten packning i cylindern. Pumpa några gånger utan last för att lufta."
+      },
+      {
+        "q": "Får man arbeta under ett höjt lyftbord?",
+        "a": "Nej, aldrig utan att saxen är mekaniskt låst med stöd som är gjorda för det. Hydraulik kan släppa. Håll händer och fötter borta från saxen när bordet sänks."
+      },
+      {
+        "q": "Vad är skillnaden mellan palltruck och staplare?",
+        "a": "En palltruck lyfter pallen precis så mycket att den går att rulla. En staplare har mast och lyfter till hyllhöjd, men bär oftast mindre och ska köras med lasten nere."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "Varorna lästa en och en i sortimentet 2026-12-30."
+  }
+}

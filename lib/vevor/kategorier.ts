@@ -103,7 +103,7 @@ export const TRADET: Readonly<Record<string, readonly string[]>> = {
   ],
   [SF]: [
     "Hantverk & sömnad", "Camping & kylboxar", "Båt & vattensport", "Jakt & fiske", "Träning & Gym", "Bollsport",
-    "Spel & bordsspel", "Hobby & musik", "Bil & Cykel", "Friluftsliv & Resa", "Boxningssäckar",
+    "Spel & bordsspel", "Hobby & musik", "Cyklar & cykeltillbehör", "Friluftsliv & Resa", "Boxningssäckar",
   ],
   [KH]: [
     "Glass-, is- & dessertmaskiner", "Matförvaring & köksorganisering", "Köttkvarnar & charkuteri",
@@ -133,9 +133,11 @@ export const TRADET: Readonly<Record<string, readonly string[]>> = {
   [JH]: ["Juldekoration", "Kalas & Fest", "Julgranar"],
 };
 
-/** Avdelningens tidigare namn i Wix (egenskap 3). */
+/** Tidigare namn i Wix, på en avdelning eller en underkategori (egenskap 3). */
 export const NAMNBYTEN: Readonly<Record<string, readonly string[]>> = {
   [VM]: ["Verktyg & Fordon"],
+  // Runda S20 (2026-12-30): sidan sålde cykeltillbehör och fick heta det.
+  "Cyklar & cykeltillbehör": ["Bil & Cykel"],
 };
 
 /** Underkategorier som flyttar mellan avdelningar: deras förra förälder (egenskap 3). */
@@ -269,12 +271,12 @@ export const REGLER: readonly Regel[] = [
   ["Bil>Däcktillbehör", /navkaps|hjulkaps/i, BG + "/Biltillbehör"],
   ["Bil>Däcktillbehör", null, BG + "/Bilverktyg"],
   ["Bil>Bogseringsutrustning", /kajak|kanot/i, SF + "/Båt & vattensport"],
-  ["Bil>Bogseringsutrustning", /cykelvagn|cykelsläp|cykelkärra/i, SF + "/Bil & Cykel"],
+  ["Bil>Bogseringsutrustning", /cykelvagn|cykelsläp|cykelkärra/i, SF + "/Cyklar & cykeltillbehör"],
   ["Bil>Bogseringsutrustning", null, BG + "/Bil & släp"],
   ["Bil>Lastbilstillbehör", null, BG + "/Flakboxar & pickuptillbehör"],
   ["Bil>Bildelar", null, BG + "/Bildelar"],
   ["Bil>Reservdelar", null, BG + "/Bildelar"],
-  ["Bil>Lastbärare>Cykelställ", /reparation|arbetsställ|monteringsställ/i, SF + "/Bil & Cykel"],
+  ["Bil>Lastbärare>Cykelställ", /reparation|arbetsställ|monteringsställ/i, SF + "/Cyklar & cykeltillbehör"],
   ["Bil>Lastbärare", null, BG + "/Takräcken & lastbärare"],
   ["Automotive>Cargo Carriers", null, BG + "/Takräcken & lastbärare"],
   ["Bil>Exteriöra biltillbehör>Vinsch", null, BG + "/Vinschar"],
@@ -303,8 +305,8 @@ export const REGLER: readonly Regel[] = [
   ["Sport och friluftsliv>Fiskeutrustning", null, SF + "/Jakt & fiske"],
   ["Sport och friluftsliv>Cykelutrustning>Barnbilar", /elbil|eldriven|elektrisk|batteri|\d ?v\b/i, BF + "/Elbilar för barn"],
   ["Sport och friluftsliv>Cykelutrustning>Barnbilar", null, BF + "/Utelek & Spel"],
-  ["Sport och friluftsliv>Cykelutrustning", null, SF + "/Bil & Cykel"],
-  ["Sport och friluftsliv>Sportskyddsutrustning", null, SF + "/Bil & Cykel"],
+  ["Sport och friluftsliv>Cykelutrustning", null, SF + "/Cyklar & cykeltillbehör"],
+  ["Sport och friluftsliv>Sportskyddsutrustning", null, SF + "/Cyklar & cykeltillbehör"],
   ["Sport och friluftsliv>Trampoliner", null, BF + "/Utelek & Spel"],
   ["Sport och friluftsliv>Friluftshobbyer", null, SF + "/Friluftsliv & Resa"],
   ["Sport och friluftsliv>Fritidsfordon", null, BG + "/Biltillbehör"],
@@ -617,15 +619,18 @@ export interface MalIdn {
 
 /**
  * Målet i Wix-trädet, eller varför det inte går. Avdelningen är en rotkategori
- * med målets namn eller ett tidigare namn (NAMNBYTEN). Underkategorin finns en
- * gång i trädet och ligger under avdelningen, eller under sin förra avdelning
+ * med målets namn eller ett tidigare namn (NAMNBYTEN). Underkategorin söks på
+ * samma sätt. Den finns en gång i trädet och ligger under avdelningen, eller under sin förra avdelning
  * när den flyttar (FLYTTADE).
  */
 export function losMal(trad: readonly KategoriNod[], mal: Mal): MalIdn | { fel: string } {
   const avdNamn = [mal.avdelning, ...(NAMNBYTEN[mal.avdelning] ?? [])];
   const avd = trad.filter((k) => k.foralder === null && avdNamn.includes(k.namn));
   if (avd.length !== 1) return { fel: `avdelningen ${mal.avdelning} finns ${avd.length} gånger` };
-  const kat = trad.filter((k) => k.namn === mal.kategori);
+  // Det nya namnet först: under bytet finns båda.
+  const kat = [mal.kategori, ...(NAMNBYTEN[mal.kategori] ?? [])]
+    .map((n) => trad.filter((k) => k.namn === n))
+    .find((l) => l.length > 0) ?? [];
   if (kat.length !== 1) return { fel: `underkategorin ${mal.kategori} finns ${kat.length} gånger` };
   const k = kat[0];
   if (k.foralder !== avd[0].id) {

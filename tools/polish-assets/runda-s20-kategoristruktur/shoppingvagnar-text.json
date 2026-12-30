@@ -1,0 +1,33 @@
+{
+  "slug": "shoppingvagnar",
+  "namn": "Shoppingvagnar",
+  "seo": {
+    "title": "Shoppingvagn & dramaten – hopfällbar på hjul",
+    "description": "Shoppingvagnar och hopfällbara kundvagnar till matvarorna, tvätten och marknaden: med avtagbar väska, dubbla korgar, svängbara hjul eller hjul för trappor."
+  },
+  "content": {
+    "intro": [
+      "Med en shoppingvagn slipper armarna bära hem veckans mat. Här finns lätta dragvagnar med avtagbar väska, hopfällbara kundvagnar i stål med stora korgar och vagnar med trippelhjul som klättrar uppför trappsteg.",
+      "Fyra hjul gör att vagnen står själv och går att skjuta framför sig, vilket är skönt för ryggen. Två hjul är lättare att dra på grus och upp på bussen. Mät hallen också, för vagnen ska kunna fällas ihop och stå någonstans mellan handlingarna.",
+      "En vattentät väska eller ett foder skyddar när det regnar, och går det att ta av kan det torkas ur. Bär du tungt är det handtagets höjd som avgör hur det känns, så välj ett som når upp till handen med armen rak.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Hur mycket rymmer en shoppingvagn?",
+        "a": "En vanlig matkasse är ungefär 25 liter. En väska runt 40 liter tar alltså nästan två kassar, medan en kundvagn med dubbla korgar rymmer en veckohandling för en familj."
+      },
+      {
+        "q": "Fungerar vagnen i trappor?",
+        "a": "En vagn med tre små hjul i varje sida rullar över trappkanten i stället för att hoppa. Vanliga hjul går också, men då drar du med mer kraft. Håll dig ovanför vagnen när du går ner."
+      },
+      {
+        "q": "Hur tar jag hand om hjulen?",
+        "a": "Torka av dem när det varit saltat ute och droppa lite olja på axeln ett par gånger om året. Då går de tyst och lätt. Ställ inte vagnen med våt väska hopfälld, låt den torka öppen."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "Varorna lästa en och en i sortimentet 2026-12-30."
+  }
+}

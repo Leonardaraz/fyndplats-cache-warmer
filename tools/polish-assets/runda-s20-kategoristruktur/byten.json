@@ -1,0 +1,589 @@
+{
+ "sidorna": [
+  [
+   "lib/category-seo.ts",
+   "\"Matbord & matstolar – runda bord och barstolar\"",
+   "\"Matbord – runda bord, utdragbara & köksbord\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Soffa & bäddsoffa – hörnsoffa och modulsoffa\"",
+   "\"Soffa – tvåsits, tresits, modulsoffa & schäslong\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Sängram & sängbänk i furu, metall och tyg\"",
+   "\"Säng & sängram i furu, metall och tyg\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Förvaring – förvaringsbänk, skåp & hurts på hjul\"",
+   "\"Förvaring – förvaringsskåp, hyllor & kistor\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Skrivbord – höj- och sänkbart, fällbart & gaming\"",
+   "\"Skrivbord – datorbord, fällbart & gamingbord\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Skoskåp, skobänk & skohylla till hallen\"",
+   "\"Skoskåp & skobänk till hallen – smalt, med sits\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Lådskenor, bordsben, stolpfästen & möbelhjul\"",
+   "\"Lådskenor, hyllkonsoler, stolpfäste & möbelhjul\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Pall – stegpall, pianopall, rullpall & sadelpall\"",
+   "\"Pall – stegpall, pianopall & sittpallar\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Monitorarm, whiteboard & etikettskrivare\"",
+   "\"Monitorarm, etikettskrivare & broschyrställ\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Taklampor, bordslampor & LED-belysning\"",
+   "\"Lampor & belysning – lampskärm och ljusslinga\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Fläkt & ventilation – kanalfläkt och takfläkt\"",
+   "\"Fläkt & ventilation – kanalfläkt och golvfläkt\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Badrumsskåp – högskåp, medicinskåp & spegelskåp\"",
+   "\"Badrumsskåp – högskåp, väggskåp & spegelskåp\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Torktumlare & städvagn – mopphink, torkställ\"",
+   "\"Torktumlare, städvagn & mopphink – tvätt & städ\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Kryddhylla, brödlåda & skafferiskåp till köket\"",
+   "\"Kryddhylla, brödlåda & matlåda – köksförvaring\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Slushmaskin, mjukglassmaskin & glassmaskin\"",
+   "\"Glassmaskin, mjukglassmaskin & chokladsmältare\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Utemöbler – loungeset, bistroset & trädgårdsbänk\"",
+   "\"Utemöbler – trädgårdsbord, stolar & stolsdynor\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Gasolgrill, kolgrill, plancha & kylbox\"",
+   "\"Gasolgrill, utekök, stekplatta & plancha\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Rabattkant, markduk, grusgaller & konstgräs\"",
+   "\"Konstgräs, grusgaller & trädgårdsgång\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Slangvagn, lövblås & trädgårdsredskap\"",
+   "\"Trädgårdsvagn, snöskyffel & trädgårdsredskap\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Kompressor 12 V, slangvinda & tryckluftsverktyg\"",
+   "\"Kompressor 12 V, spikpistol & tryckluftsverktyg\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Pooltillbehör – poolpump, sandfilter & poolstege\"",
+   "\"Pooltillbehör – poolstege, poolliner & räcke\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Staket, stängsel, hönsnät & trädgårdsgrind\"",
+   "\"Staket, staketstolpar, trädgårdsgrind & öppnare\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Solcellslampor, trädgårdsfontäner & dekor\"",
+   "\"Trädgårdsdekoration – fontän, spaljé & buxbom\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Ledstång & trappräcke utomhus – räcken och trall\"",
+   "\"Altanräcke, glasräcke, räckesstolpar & trall\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Duschset, duschpanel, handfat & badkarsblandare\"",
+   "\"Badrumsrenovering – duschnisch & ånggenerator\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Skjutdörr med beslag, dörrhandtag & kodlås\"",
+   "\"Dörrhandtag, vikdörr & svängdörr – dörrbeslag\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Väggpanel, takplattor, isolering & gipsverktyg\"",
+   "\"Isolering, takplåt, takplattor & gipsverktyg\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Barnfåtölj, barnsoffa, barnbord & barngarderob\"",
+   "\"Barnmöbler – barngarderob, barnsäng & skötbord\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Bokhylla – smal, låg, kubhylla & barnbokhylla\"",
+   "\"Bokhylla – smal, låg, hörnbokhylla & cd-hylla\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Gåbil, balanscykel & klätterställning för barn\"",
+   "\"Leksaker – gåbil, skumklossar & byggsats\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Hoppborg, klätterkupol & trampbil för barn\"",
+   "\"Trampbil, gokart & linbana – utelek för barn\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Agility för hund, hundlucka, kattkoja & katthjul\"",
+   "\"Agility för hund, hundtoalett & katthjul\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Hemmagym – chinsstång, stepbräda & pilates\"",
+   "\"Träningsredskap – vibrationsplatta, stepbräda\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Darttavla & pingisbord – biljard och poker\"",
+   "\"Sällskapsspel, pokerset, pusselbord & lyckohjul\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Kylbox till bilen, campingkök & campingbord\"",
+   "\"Campingkök, campingtoalett & duschtält\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Basketkorg & rebounder – volleyboll, tennis\"",
+   "\"Rebounder, hockeymål, volleybollnät – bollsport\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Staffli, handpan & metalldetektor – hobby\"",
+   "\"Staffli, metalldetektor & teleskop – hobby\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Båttillbehör – badstege, båtstol & kajakvagn\"",
+   "\"Båttillbehör – badstege, båtstol & bryggstege\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Handverktyg, momentnyckel & hylsnyckelsats\"",
+   "\"Handverktyg – rörtång, krymptång & fickhålsjigg\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Säckkärra, lyftbord, telfer & plattformsvagn\"",
+   "\"Lyftutrustning – pallgafflar, stålvajer & kran\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Spännband, dragkrokslås & släpvagnstillbehör\"",
+   "\"Dragkrok, släpvagnstillbehör & dragkrokslås\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Elbilsladdare & solpanel – laddkabel och solel\"",
+   "\"Solpanel, vindkraftverk & solcellsladdare\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Domkraft, garagedomkraft, mc-lyft & pallbockar\"",
+   "\"Domkraft, garagedomkraft, pallbockar & bilramper\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Garageinredning – arbetsbänk, hylla & garagegolv\"",
+   "\"Garageinredning – garagegolv, skåp & portöppnare\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Butiksinredning, farthinder & kabelskydd\"",
+   "\"Butiksinredning, farthinder & avspärrning\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Medicinskåp med lås, duschpallar och duschstol, tvättskåp och tvättkorgar i bambu, LED-speglar, mattor och en elektrisk värmefilt.\"",
+   "\"Duschpallar och duschstol, handduksvärmare och handdukshållare, hyllor och tvättskåp, tvättkorgar i bambu, LED-speglar, gardinskenor, panelgardiner och en värmefilt.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Här finns det som gör badrummet och tvättstugan lättare att använda: medicinskåp med lås, duschpallar och en duschstol, skåp och hyllor för tvätten, tvättkorgar och tvättsorterare i bambu, LED-speglar och en duschmatta i akaciaträ. Till hemtextilen hör mattor, en elektrisk värmefilt och en ställbar kilkudde för sängen.\"",
+   "\"Här finns det som gör badrummet och tvättstugan lättare att använda: duschpallar och en duschstol, handduksvärmare och handdukshållare, skåp och hyllor för tvätten, tvättkorgar och tvättsorterare i bambu, LED-speglar och en duschmatta i akaciaträ. Till hemtextilen hör panelgardiner, gardinskenor, en elektrisk värmefilt och en ställbar kilkudde för sängen.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Medicinskåpen hängs på väggen och låses med nyckel eller kodlås, och ett av dem är bara 20 cm brett och 12 cm djupt. Tvättsorteraren i bambu rymmer 83 liter i en tvättpåse och tre fack, och tvättskåpet på 70 × 38 cm har två korgar som fälls framåt. Flera LED-speglar har antiimma och är klassade IP44, och några har Bluetooth-högtalare och klocka i glaset.\"",
+   "\"Tvättsorteraren i bambu rymmer 83 liter i en tvättpåse och tre fack, och tvättskåpet på 70 × 38 cm har två korgar som fälls framåt. Flera LED-speglar har antiimma och är klassade IP44. Panelgardinerna hänger på en skena som ställs från 116 till 218 cm.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Mattorna finns från 160 × 120 till 160 × 230 cm. Värmefilten på 180 × 130 cm har 10 värmelägen mellan 24 och 42 °C och en timer som ställs på 1 till 10 timmar. Fler skåp och speglar finns på sidorna Badrumsskåp och Badrumsspeglar.\"",
+   "\"Värmefilten på 180 × 130 cm har 10 värmelägen mellan 24 och 42 °C och en timer som ställs på 1 till 10 timmar. Fler skåp och speglar finns på sidorna Badrumsskåp, Medicinskåp och Badrumsspeglar.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Vad skiljer ett medicinskåp från ett förbandsskåp?\"",
+   "\"Var ska handduksvärmaren sitta?\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Medicinskåpen låses med nyckel eller kodlås, så att mediciner hålls utom räckhåll för barn. Förbandsskåpet stängs med en magnet och går lätt att öppna med en hand, men en magnet håller ingen borta. Ska innehållet vara oåtkomligt behöver du ett skåp med lås.\"",
+   "\"Nära duschen eller badkaret, så att handduken nås utan att du måste gå över golvet, men inte där vattnet sprutar. Följ avstånden i bruksanvisningen. Ska värmaren anslutas fast till elen behöver du ett registrerat elinstallationsföretag.\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Spännband, kedjespännare och skenor för lasten, dragkrokar och dragkrokslås, lådor och ramper till släpet, släpvagnsflyttare, mc-lyftar och dieselvärmare.\"",
+   "\"Spännband, kedjespännare och skenor för lasten, dragkrokar och dragkrokslås, lådor och ramper till släpet, släpvagnsflyttare, bärgningsremmar och dieselvärmare.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Här samlar vi utrustning för släpet, bilen, traktorn och motorcykeln. Till lasten finns spännband, kätting med spännare och skenor att fästa remmar i. Till kopplingen finns dragkrokar, dragkrokslås och trepunktsfästen, och till släpet lådor, ramper, flyttare och hjulklossar. Här finns också mc-lyftar, kranar till flaket, dieselvärmare och starthjälp.\"",
+   "\"Här samlar vi utrustning för släpet, bilen, traktorn och motorcykeln. Till lasten finns spännband, kätting med spännare och skenor att fästa remmar i. Till kopplingen finns dragkrokar, dragkrokslås och trepunktsfästen, och till släpet lådor, ramper, flyttare och hjulklossar. Här finns också kranar till flaket, dieselvärmare och starthjälp.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Biltillbehör för vardagen, resan och garaget. Här finns växelriktare, starthjälp och batteriladdare, förstärkare och subwoofer till bilstereon, ljuddämpande matta, bagagemattor och insynsskydd för bestämda bilmodeller, laststänger, bränsledunkar, snökedjor, hjullås och utrustning för bärgning. Till motorcykeln finns toppboxar och packväskor.\"",
+   "\"Biltillbehör för vardagen, resan och garaget. Här finns växelriktare, starthjälp och batteriladdare, förstärkare och subwoofer till bilstereon, ljuddämpande matta, bagagemattor och insynsskydd för bestämda bilmodeller, laststänger, bränsledunkar, snökedjor, hjullås och utrustning för bärgning. Toppboxar och väskor till motorcykeln finns under MC-lyftar & mc-tillbehör.\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Garagedomkraft, flaskdomkraft och luftdomkraft, pallbockar och bilramper, mc-lyft, växellådslyft, släpvagnsdomkraft och telfer för garaget och verkstaden.\"",
+   "\"Garagedomkraft, flaskdomkraft och luftdomkraft, pallbockar och bilramper, mc-lyft, växellådslyft, saxlyft och släpvagnsdomkraft för garaget och verkstaden.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Här finns domkrafter och lyftar för bilen, släpet, motorcykeln och verkstaden. Garagedomkrafter på hjul används vid däckbyte, flaskdomkrafter tar liten plats och lyfter tungt, och luftdomkrafter arbetar snabbt om du har en kompressor. Här finns också pallbockar, bilramper, mc-lyftar, växellådslyftar, motorstativ och telfrar.\"",
+   "\"Här finns domkrafter och lyftar för bilen, släpet, motorcykeln och verkstaden. Garagedomkrafter på hjul används vid däckbyte, flaskdomkrafter tar liten plats och lyfter tungt, och luftdomkrafter arbetar snabbt om du har en kompressor. Här finns också pallbockar, bilramper, mc-lyftar, växellådslyftar, saxlyftar och motorstativ.\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Sovsäckar och liggunderlag, campingstolar och bord, kylboxar, vandringsryggsäckar, strandvagnar, metalldetektorer, resväskor och tillbehör till husvagnen.\"",
+   "\"Sovsäckar och liggunderlag, campingstolar och campingbord, fältsängar, vandringsryggsäckar och vandringsstavar, strandvagnar, metalldetektorer och resväskor.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Här samlar vi utrustning för campingen, vandringen och resan: sovsäckar, liggunderlag och campingsängar, campingstolar och campingbord, kylboxar och en kylvagn, vandringsryggsäckar och vandringsstavar, resväskor, och tillbehör till husvagnen och båten som stödben, överdrag, bryggstege och fendrar.\"",
+   "\"Här samlar vi utrustning för campingen, vandringen och resan: sovsäckar, liggunderlag och campingsängar, campingstolar och campingbord, vandringsryggsäckar och vandringsstavar, strandvagnar, metalldetektorer och resväskor. Kylboxarna finns under Camping & kylboxar, och tillbehören till husvagnen under Husbil & husvagn.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Tält och Taktält har egna sidor. Mumiesovsäcken finns med komfort ned till plus 4 eller minus 5 °C, och kylboxarna på 42,6 och 70 liter håller kylan i upp till 72 timmar på is utan ström.\"",
+   "\"Tält och Taktält har egna sidor. Mumiesovsäcken finns med komfort ned till plus 4 eller minus 5 °C.\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Förvaringsbänkar och puffar med plats under locket, förvaringsskåp, låsbara hurtsar, smala köksskåp, torkvagnar, klädställningar och leksaksförvaring.\"",
+   "\"Förvaringsskåp, byråer och hyllor, förvaringslådor och kistor, hurtsar på hjul, klädställningar, mediahyllor, smyckesskåp och shoppingvagnar till hela hemmet.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Här finns förvaring till hela hemmet: förvaringsbänkar och puffar med plats under locket, förvaringsskåp och köksskåp, hurtsar på hjul, hyllor i bambu och metall, klädställningar och modulgarderober, torkvagnar, mediahyllor, leksaksförvaring för barnrummet och shoppingvagnar. Byråer, bokhyllor, skoskåp och tvättkorgar har egna sidor.\"",
+   "\"Här finns förvaring till hela hemmet: förvaringsskåp och köksskåp, byråer och hyllor, puffar med plats under locket, förvaringslådor och kistor, hurtsar på hjul, klädställningar, mediahyllor, smyckesskåp och shoppingvagnar. Förvaringslådor, Smyckeskrin & smyckesskåp, Shoppingvagnar och Kassaskåp har egna sidor.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Förvaringsbänkarna är från 82 till 138 cm långa, och under locket ryms från 39 till 84 liter, nog för sängkläder och gästtäcken. Ottomanbänken på 125 cm har ett enda fack på 113 × 38 × 22 cm utan mittstöd. Förvaringspuffen i sammet rymmer 67 liter och fälls ihop till 7,5 cm när den inte behövs.\"",
+   "\"Förvaringspuffen i sammet rymmer 67 liter och fälls ihop till 7,5 cm när den inte behövs, och den i beige manchester har 97 liter under locket och bär 120 kg. Smyckesskåp finns för golvet, väggen och dörren, med lås och en spegel i helfigur.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Till kontoret finns hurtsar i stål med tre lådor på samma lås, och på den med hjul tar bottenlådan hängmappar i A4. Till köket finns smala skåp, som ett på 40 cm bredd och 180 cm höjd för luckan mellan kylen och väggen, köksvagnar med arbetsyta och en rullvagn som bara är 13 cm bred och ryms i glipor där inget annat får plats.\"",
+   "\"Till kontoret finns hurtsar i stål med tre lådor på samma lås, och på den med hjul tar bottenlådan hängmappar i A4. Till köket finns smala skåp, som ett på 40 cm bredd och 180 cm höjd för luckan mellan kylen och väggen, och en rullvagn som bara är 13 cm bred och ryms i glipor där inget annat får plats.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Torkvagnen med fyra nivåer bär 60 kg tvätt och är 13 cm djup hopfälld, och det uppvärmda torkstället drar 230 W. Klädställningen på hjul ställs från 95 till 170 cm i höjd och från 86 till 160 cm i bredd. Mediahyllan på 175 cm rymmer upp till 640 cd, och leksakshyllorna är i höjd för barn mellan 3 och 8 år.\"",
+   "\"Klädställningen på hjul ställs från 95 till 170 cm i höjd och från 86 till 160 cm i bredd, och mediahyllan på 175 cm rymmer upp till 640 cd. Till verkstaden och hobbyrummet finns stapelbara plastlådor, och till entrén paraplyställ och skohyllor.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Hur mycket ryms i en förvaringsbänk?\"",
+   "\"Hur mycket ryms i en förvaringspuff?\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Mät facket under locket, inte bänkens yttermått. Den ovala bänken på 82 cm rymmer 39 liter och bänken på 112 cm i manchester 84 liter. På flera håller en gaskolv eller ett stag locket uppe medan du packar.\"",
+   "\"De minsta tar en filt och några kuddar. Puffen i sammet rymmer 67 liter, den i gräddvitt 84 liter och den i beige manchester 97 liter. Mät facket under locket, inte puffens yttermått, om något bestämt ska få plats.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Byråer, Bokhyllor och Skoskåp & skobänkar ligger under Möbler, och Tvättkorgar under Badrum & tvätt i Hem & Inredning. Här samlar vi den förvaring som inte hör till någon av dem.\"",
+   "\"Byråer, Bokhyllor och Skoskåp & skobänkar ligger under Möbler, och Tvättkorgar under Badrum & tvätt i Hem & Inredning. På deras egna sidor kan du filtrera på mått, material och antal lådor.\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Små torktumlare för väggen eller bänken, uppvärmt torkställ, klädångare och ångstation, ultraljudstvättar, fönsterputsrobot och sladdlös handdammsugare.\"",
+   "\"Små torktumlare för väggen eller bänken, klädångare och ångstation, ultraljudstvättar, sladdlösa dammsugare, ozongeneratorer, kanalfläktar och tvättmaskinsställ.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Här samlar vi apparater som tar hand om tvätten, strykningen och städningen: små torktumlare för badrummet och tvättstugan, ett uppvärmt torkställ, en klädångare och en ångstation, ultraljudstvättar, en handhållen ångtvätt, en fönsterputsrobot och en sladdlös handdammsugare. Här finns också en kosmetikkyl med spegeldörr och en takfläkt med lampa.\"",
+   "\"Här samlar vi apparater som tar hand om tvätten, strykningen, städningen och luften: små torktumlare för badrummet och tvättstugan, klädångare och en ångstation, ultraljudstvättar, en handhållen ångtvätt, sladdlösa dammsugare, en fönsterputsrobot, ozongeneratorer, kanalfläktar och en luftavfuktare. Här finns också socklar och ställ som lyfter tvättmaskinen från golvet.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Torktumlarna tar 2,5, 4 eller 5 kg tvätt och är 48 eller 49 cm breda, så de ryms på en bänk eller ovanpå tvättmaskinen, och tre av dem kan hängas på väggen. De flesta värmer upp till 60 °C och stannar om luckan öppnas. Det uppvärmda torkstället drar 230 W och håller 45–55 grader, vilket passar ull och syntet som inte ska i tumlaren.\"",
+   "\"Torktumlarna tar 2,5, 4 eller 5 kg tvätt och är 48 eller 49 cm breda, så de ryms på en bänk eller ovanpå tvättmaskinen, och tre av dem kan hängas på väggen. De flesta värmer upp till 60 °C och stannar om luckan öppnas. Torkställ och torkvagnar har en egen sida, Torkställningar.\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Kontorsstolar med nätrygg, nackstöd, fotstöd eller massage, stolar som bär upp till 220 kg, ritstolar med fotring och sadelpallar.\"",
+   "\"Kontorsstolar med nätrygg, nackstöd, fotstöd eller massage, stolar som bär upp till 220 kg och ritstolar med fotring för höga skrivbord och ritbord.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Här finns kontorsstolar för hemmakontoret och arbetsplatsen: stolar med nätrygg och nackstöd, stoppade stolar i linnelook, bouclé och konstläder, chefsstolar med utdragbart fotstöd och kontorsstolar med massage och värme. För den som vill variera sittställningen finns ritstolar med fotring för höga bänkar, rullpallar och sadelpallar. Knästolar har en egen kategori.\"",
+   "\"Här finns kontorsstolar för hemmakontoret och arbetsplatsen: stolar med nätrygg och nackstöd, stoppade stolar i linnelook, bouclé och konstläder, chefsstolar med utdragbart fotstöd och kontorsstolar med massage och värme. För den som vill variera sittställningen finns ritstolar med fotring för höga bänkar. Rullpallar, sadelpallar och sadelstolar har en egen sida, Arbetsstolar & sadelstolar. Knästolar har en egen kategori.\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Agilityset och agilityhinder, hundluckor för dörr och vägg, kattkojor, katthjul, kattunnlar, fågelburar och hundtoaletter. Hundtrappor har en egen sida.\"",
+   "\"Agilityset och agilityhinder, hundluckor för dörr och vägg, kattkojor, katthjul, kattunnlar, hundtoaletter till balkongen och filter till akvariet.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Ett djur som får använda kroppen är ett lugnare djur. Här finns agilityset och agilityhinder till trädgården, hundluckor för dörr och vägg, kattkojor, katthyllor, katthjul och kattunnlar, hundtoaletter till balkongen, fågelburar och filter till akvariet. Hundtrappor & hundramper har en egen sida.\"",
+   "\"Ett djur som får använda kroppen är ett lugnare djur. Här finns agilityset och agilityhinder till trädgården, hundluckor för dörr och vägg, kattkojor, katthyllor, katthjul och kattunnlar, hundtoaletter till balkongen och filter till akvariet. Hundtrappor & hundramper har en egen sida.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Mattor för vardagsrummet, hallen, kontoret och garaget. Här finns tvättbara mattor, plyschmattor med lång lugg, dörrmattor och entrémattor med halkfri baksida, japanska tatamimattor som viks ihop, mattplattor, golvplattor och halkskydd att lägga under mattan.\"",
+   "\"Mattor för vardagsrummet, hallen och kontoret. Här finns tvättbara mattor, plyschmattor med lång lugg, dörrmattor och entrémattor med halkfri baksida, japanska tatamimattor som viks ihop, mattplattor och halkskydd att lägga under mattan. Golvplattor till garaget och våtrummet finns under Golv & golvverktyg.\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Stegpallar, pianopallar på 45–58 cm, rullpallar och sadelpallar på hjul, salongspallar, barpallar, verkstadspallar och stapelbara sittpallar i fyrpack.\"",
+   "\"Stegpallar, pianopallar på 45–58 cm, rullpallar och sadelpallar på hjul, salongspallar, sminkpallar, verkstadspallar och stapelbara sittpallar i fyrpack.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Här hittar du pallar till hela hemmet: stegpallar, pianopallar och pianobänkar, rullpallar och sadelpallar på hjul, salongspallar, barpallar, sminkpallar, stoppade pallar och stapelbara sittpallar i fyrpack. Det finns också verkstadspallar med verktygsfack eller verktygsbricka, en knäpall för trädgården och en trädgårdspall på hjul.\"",
+   "\"Här hittar du pallar till hela hemmet: stegpallar, pianopallar och pianobänkar, rullpallar och sadelpallar på hjul, salongspallar, sminkpallar, stoppade pallar och stapelbara sittpallar i fyrpack. Det finns också verkstadspallar med verktygsfack eller verktygsbricka och en trädgårdspall på hjul.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Mer plats på bilen och motorcykeln. Här finns takräcken och tvärbalkar i aluminium, takboxar, takväskor och takkorgar, skidhållare, lastnät, vattentank med dusch för takräcket och cykelställ för garaget. Till motorcykeln finns toppboxar, sadelväskor och stöd.\"",
+   "\"Mer plats på bilen och motorcykeln. Här finns takräcken och tvärbalkar i aluminium, takboxar, takväskor och takkorgar, skidhållare, lastnät och en vattentank med dusch för takräcket. Till motorcykeln finns toppboxar, sadelväskor och stöd.\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Elektriska jordfräsar, motorsågar och stångsågar, häcksaxar, jordborrar, plattvibratorer, gräsmatteluftare, redskap att dra efter traktorn och bränsletankar.\"",
+   "\"Elektriska jordfräsar, motorsågar och stångsågar, häcksaxar, jordborrar, plattvibratorer, gräsmatteluftare och redskap att dra efter traktorn.\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Fettsprutor och oljesugar, spilloljetankar, bränslepumpar och dieseltankar, lastramper, hjulvagnar för bil, motorstativ, krypbrädor och uppblåsbar lackbox.\"",
+   "\"Fettsprutor och oljesugar, spilloljetankar och bränslepumpar, lastramper, hjulvagnar för bil, motorstativ, krypbrädor och uppblåsbar lackbox.\""
+  ],
+  [
+   "lib/category-seo.ts",
+   "\"Utelek för gräsmattan och gården: hoppborgar, klätterkupoler, basketkorgar, trampbilar, dragvagnar och plaskdammar. Studsmattor och gungor har egna sidor.\"",
+   "\"Utelek för gräsmattan och gården: klätterkupoler, hoppborgar, studsmattor, trampbilar och gokarts, dragvagnar, linbanor och lekstugor till trädgården.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Det behövs inte mycket för att barnen ska stanna ute: något att klättra på, något att hoppa i och något att kasta i. Här finns hoppborgar med fläkt, klätterkupoler och klätterställningar, basketkorgar, trampbilar och dragvagnar, plaskdammar och lekstugor. Studsmattor, Gungställningar, Rutschkanor och Sandlådor har egna sidor.\"",
+   "\"Det behövs inte mycket för att barnen ska stanna ute: något att klättra på, något att hoppa i och något att köra. Här finns klätterkupoler och klätterställningar, hoppborgar med fläkt, trampbilar, gokarts och dragvagnar, linbanor och lekstugor. Klätterställningar, Hoppborgar, Lekstugor & lektält, Studsmattor, Gungställningar, Rutschkanor och Sandlådor har egna sidor.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Hur högt ska en basketkorg sitta?\"",
+   "\"Var kan barnen köra trampbil och gokart?\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"En riktig korg sitter 305 cm över marken. För barn är det för högt, så börja lägre och höj när de växer. Ett flyttbart basketställ går att ställa i höjd. En korg på väggen ska skruvas i betong, tegel eller en bärande regel.\"",
+   "\"På asfalt, plattor eller en hårt packad grusgång rullar den lätt. I gräs blir det tungt att trampa, särskilt för de minsta. Kör aldrig nära en väg, en trappa eller en pool, och låt barnet ha hjälm. Åldern och maxvikten står i produktbeskrivningen.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Här samlar vi möblerna till hela hemmet, ordnade efter rum: Vardagsrum, Matplats, Sovrum, Hall och Kontor & gaming. Varje typ av möbel har sin egen sida, där du kan filtrera på mått, material, färg och pris och jämföra modellerna sida vid sida.\"",
+   "\"Här samlar vi möblerna till hela hemmet, ordnade i sex grupper: Soffor & fåtöljer, Vardagsrum, Matplats, Sovrum, Hall och Kontor & gaming. Varje typ av möbel har sin egen sida, där du kan filtrera på mått, material, färg och pris och jämföra modellerna sida vid sida.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Under Vardagsrum finns Soffor & bäddsoffor, Fåtöljer, Snurrfåtöljer, Öronlappsfåtöljer, Bäddfåtöljer, Gungstolar och Massagestolar. Till dem hör Soffbord & småbord, Sidobord, TV-bänkar, Bokhyllor, Sideboards & vitrinskåp och Sittpuffar & fotpallar, och Rumsavdelare som skärmar av en del av rummet utan att du behöver bygga en vägg.\"",
+   "\"Under Soffor & fåtöljer finns Soffor & bäddsoffor, med egna sidor för Bäddsoffor och Hörnsoffor, och Fåtöljer med Snurrfåtöljer, Öronlappsfåtöljer, Bäddfåtöljer, Uppresningsfåtöljer, Gungstolar och Massagestolar. Vardagsrum har Soffbord & småbord, Sidobord, TV-bänkar, Bokhyllor, Sideboards & vitrinskåp och Rumsavdelare, som skärmar av en del av rummet utan att du behöver bygga en vägg.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Matplats samlar Matbord & stolar med runda och utdragbara bord, Klaffbord som fälls ihop när middagen är slut, färdiga Matgrupper, Barbord och Pallar. I Sovrum hittar du Sängar & sovrum med sängramar och sängbänkar, Nattduksbord, Sminkbord, Byråer, Garderober & klädställ och Klädställningar. Hallen har Skoskåp & skobänkar, Avlastningsbord & konsolbord och Klädhängare & hallmöbler, och under Kontor & gaming finns Kontorsstolar, Knästolar, Gamingstolar, Skrivbord och Hörnskrivbord, bland annat elektriska höj- och sänkbara skrivbord, och Kontorstillbehör med monitorarmar och arkivskåp.\"",
+   "\"Matplats samlar Matbord & stolar, Matgrupper, Klaffbord som fälls ihop när middagen är slut, Matstolar & köksstolar, Barstolar, Barbord, Pallar och Bordsben för dig som har en egen skiva. I Sovrum hittar du Sängar & sovrum, Nattduksbord, Sminkbord, Byråer, Garderober & klädställ, Klädställningar och Sittbänkar & förvaringsbänkar. Hallen har Skoskåp & skobänkar, Skohyllor & skoställ, Avlastningsbord & konsolbord och Klädhängare & hallmöbler. Under Kontor & gaming finns Kontorsstolar, Gamingstolar, Knästolar, Arbetsstolar & sadelstolar, Skrivbord, Höj- & sänkbara skrivbord, Hörnskrivbord, Hurtsar & arkivskåp, Whiteboards & anslagstavlor och Kontorstillbehör.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Byråer, Bokhyllor, Garderober & klädställ och Sideboards & vitrinskåp ligger här under Möbler. Förvaringsbänkar, kubhyllor och hurtsar på hjul finns under Förvaring & organisering i avdelningen Hem & Inredning. Utemöblerna har en egen sida i avdelningen Trädgård & Utemöbler.\"",
+   "\"Byråer, Bokhyllor, Garderober & klädställ, Sideboards & vitrinskåp och Sittbänkar & förvaringsbänkar ligger här under Möbler. Förvaringslådor, skåp och smyckesskåp finns under Förvaring i avdelningen Hem & Inredning. Utemöblerna har en egen grupp i avdelningen Trädgård & Utemöbler.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Under Inredning finns Dekoration & prydnad med väggdekor och växtställ, Konstväxter i kruka för inne och ute, Speglar för hallen, sovrummet och vardagsrummet och Mattor för golvet och entrén. Belysning samlar taklampor, bordslampor, vägglampor och ljusslingor, och Golvlampor har en egen sida. Förvaring & organisering har förvaringsbänkar, skåp, kubhyllor och hurtsar på hjul, och Kassaskåp har en egen sida.\"",
+   "\"Under Inredning finns Dekoration & prydnad med väggdekor och växtställ, Konstväxter i kruka för inne och ute, Speglar för hallen, sovrummet och vardagsrummet, Mattor för golvet och entrén och Gardinstänger & gardinskenor. Belysning samlar alla lampor, och Taklampor, Bordslampor, Golvlampor och Takfläktar har egna sidor. Under Förvaring finns Förvaring & organisering med skåp, hyllor och hurtsar, Förvaringslådor, Smyckeskrin & smyckesskåp, Kassaskåp och Shoppingvagnar.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Badrum & tvätt består av Badrumsskåp, Badrumsspeglar, Badrum & hemtextil med medicinskåp och duschpallar, Tvättkorgar och Tvätt & städ med torktumlare, städvagnar och mopphinkar. Under Värme finns Elkaminer, Värmefläktar, Gnistskydd för den öppna spisen och Elementskydd som döljer elementet och ger en hylla ovanpå. Teknik i hemmet har Smart hem & säkerhet med hemlarm och övervakningskameror, Hemelektronik & tillbehör med TV-lyftar och rattställ, Projektordukar och Hushållsapparater som klädångare och fönsterputsrobotar.\"",
+   "\"Badrum & tvätt består av Badrumsskåp, Medicinskåp, Badrumsspeglar, Badrum & hemtextil med duschpallar och handduksvärmare, Tvättkorgar, Torkställningar och Tvätt & städ med torktumlare, städvagnar och mopphinkar. Under Värme finns Elkaminer, Värmefläktar, Gnistskydd för den öppna spisen och Elementskydd som döljer elementet och ger en hylla ovanpå. Teknik i hemmet har Smart hem & säkerhet med hemlarm och övervakningskameror, Hemelektronik & tillbehör med TV-lyftar och rattställ, Projektordukar och Hushållsapparater som klädångare och fönsterputsrobotar.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Under Apparater hittar du Köksmaskiner & Apparater med espressomaskiner, kapselmaskiner, köksmaskiner med degkrok och bordsdiskmaskiner. Ismaskiner finns för hemmet och för restaurangen, Vattenkokare & brödrostar har frukostset där kokare och rost matchar varandra, Miniugnar & airfryers har bänkugnar och varmluftsfritöser, och Kyl & frys har minifrysar, kylskåp, dryckeskylar och vinkylar. Glass-, is- & dessertmaskiner har slushmaskiner, mjukglassmaskiner och sockervaddsmaskiner, och Köttkvarnar & charkuteri har korvsprutor och skärmaskiner.\"",
+   "\"Under Apparater hittar du Köksmaskiner & Apparater med espressomaskiner, kapselmaskiner, köksmaskiner med degkrok och bordsdiskmaskiner, Vattenkokare & brödrostar där kokare och rost matchar varandra, Miniugnar & airfryers med bänkugnar och varmluftsfritöser och Pizzaugnar för köksbänken och uteplatsen. Kyl & frys har minifrysar, kylskåp, dryckeskylar och vinkylar, och Ismaskiner finns för hemmet och för restaurangen. Slushmaskiner har en egen sida, Glass-, is- & dessertmaskiner har mjukglassmaskiner och sockervaddsmaskiner, och Köttkvarnar & charkuteri har korvsprutor och skärmaskiner.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Under Kök & servering finns Köksredskap & Tillbehör med kastrullset och chafingdishar, Köksöar & köksvagnar för mer arbetsyta och förvaring på hjul, Serveringsvagnar & rullvagnar, Vinställ & vinkylar, Matförvaring & köksorganisering med brödlådor, kryddhyllor och utdragbara hyllor, och Soptunnor med sensor, pedal eller flera fack för sortering. Mått, effekt och volym står i varje produktbeskrivning, så jämför dem med bänken, skåpet eller nischen innan du väljer.\"",
+   "\"Under Kök & servering finns Köksredskap & Tillbehör med kastrullset och chafingdishar, Köksöar & köksvagnar för mer arbetsyta och förvaring på hjul, Köksskåp & skafferiskåp, Matförvaring & köksorganisering med brödlådor, kryddhyllor och utdragbara hyllor, Serveringsvagnar & rullvagnar, Vinställ & vinkylar, Vattenfilter och Soptunnor med sensor, pedal eller flera fack för sortering. Mått, effekt och volym står i varje produktbeskrivning, så jämför dem med bänken, skåpet eller nischen innan du väljer.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Trädgård & Utemöbler samlar det som hör till gräsmattan, altanen och balkongen. I menyn är avdelningen delad i sex grupper: Uteplats, Sol & skugga, Odling, Trädgårdsarbete, Förråd och Dekor. Det barnen leker med ute ligger under Barn & Familj.\"",
+   "\"Trädgård & Utemöbler samlar det som hör till gräsmattan, altanen och balkongen. I menyn är avdelningen delad i sju grupper: Utemöbler, Grill, värme & bad, Sol & skugga, Odling, Trädgårdsarbete, Förråd och Dekor. Det barnen leker med ute ligger under Barn & Familj.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Under Uteplats finns Utemöbler med loungeset, trädgårdsbord och dynor, Solsängar & solstolar, Hammockar, Hängmattor & hängstolar, Grill & Utekök med gasolgrillar, kolgrillar, grillvagnar och kylboxar, Eldkorgar & eldstäder, Terrassvärmare & infravärmare för vägg eller stativ och Pool & spa med poolpumpar, filter, stegar och bastu. Sol & skugga har Parasoller, Markiser, Pergolor, Paviljonger, Partytält och Insynsskydd, Solskydd & Paviljonger med strandtält och skärmtält, och Skärmtak & entrétak i polykarbonat eller glas för dörr och fönster.\"",
+   "\"Under Utemöbler finns trädgårdsbord, stolar och dynor, Utesoffor & loungegrupper, Balkongmöbler, Trädgårdsbänkar, Solsängar & solstolar, Hammockar, Hängmattor & hängstolar och Dynboxar & förvaringsboxar. Grill, värme & bad har Grill & Utekök med gasolgrillar och grillvagnar, Kolgrillar, Eldkorgar & eldstäder, Terrassvärmare & infravärmare för vägg eller stativ, Pool & spa med poolstegar och pooldukar, Poolpumpar & poolfilter och Bastu & bastuaggregat. Sol & skugga har Parasoller, Markiser, Pergolor, Paviljonger, Partytält och Insynsskydd, Solskydd & Paviljonger med strandtält och skärmtält, och Skärmtak & entrétak i polykarbonat eller glas för dörr och fönster.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Odling har Växthus med miniväxthus, väggväxthus och växthus i aluminium, Tunnelväxthus med foliehus och odlingstunnlar, Växthus & Odling med drivbänkar, växthusplast och spaljéer, Odlingslådor i metall, trä och komposit, Blomställ & växthyllor och Trädgårdsskötsel & bevattning med slangvindor, snöskyfflar och en batteridriven lövblås. Trädgårdsarbete har Trädgårdsmaskiner med jordfräsar och motorsågar, Staket & grindar och Trädgårdsanläggning & konstgräs med rabattkanter, markduk och grusgaller. Förråd har Redskapsbodar & förråd, Garagetält och Vedställ & vedbodar, och Dekor har Trädgårdsdekor & belysning med rosenbågar, ljusslingor, konstgjorda buxbomsklot och konstgräsplattor. Mät ytan innan du väljer, och läs i beskrivningen om produkten ska stå ute året runt eller tas in över vintern.\"",
+   "\"Odling har Växthus med miniväxthus, väggväxthus och växthus i aluminium, Tunnelväxthus med foliehus och odlingstunnlar, Växthus & Odling med drivbänkar, växthusplast och spaljéer, Växtlampor & inomhusodling, Odlingslådor i metall, trä och komposit, Blomlådor & balkonglådor, Blomställ & växthyllor, Komposter, Slangvindor och Trädgårdsskötsel & bevattning med trädgårdsvagnar och snöskyfflar. Trädgårdsarbete har Trädgårdsmaskiner med jordfräsar och motorsågar, Trädgårdsanläggning & konstgräs med grusgaller, Rabattkanter, Markduk & ogräsduk, Staket & grindar och Hönsnät & stängsel. Förråd har Redskapsbodar & förråd, Garagetält och Vedställ & vedbodar, och Dekor har Trädgårdsdekor & belysning, Solcellslampor och Fågelmatare & fladdermusholkar. Mät ytan innan du väljer, och läs i beskrivningen om produkten ska stå ute året runt eller tas in över vintern.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"De har flyttat till Utelek & Spel under Barn & Familj, tillsammans med basketkorgar, bollnät och en hoppborg. Sandlådorna ligger också där, under Sandlådor.\"",
+   "\"De ligger i gruppen Utelek under Barn & Familj, där också klätterställningar, hoppborgar, lekstugor och sandlådor har egna sidor. Basketkorgarna finns under Sport & Fritid.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Bygg & Renovering samlar det du behöver när huset, lägenheten eller fritidshuset ska fixas. Avdelningen är uppdelad efter jobbet: VVS & vatten, Diskhoar & diskbänkar, Pumpar, El & installation, Värme, ventilation & AC, Badrumsrenovering, Golv & golvverktyg, Färg & tapet, Färgsprutor, Dörrar & dörrbeslag, Brevlådor & paketlådor, Beslag & järnvaror, Byggmaterial & byggverktyg och Trall & räcken.\"",
+   "\"Bygg & Renovering samlar det du behöver när huset, lägenheten eller fritidshuset ska fixas. I menyn är avdelningen delad i fyra grupper efter jobbet: VVS & el, Badrum & kök, Golv, färg & dörrar och Bygg.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Ska du renovera badrummet börjar du under Badrumsrenovering, där duschset, handfat och blandare ligger. Rör, avlopp och vattenposter finns under VVS & vatten, och pumpar för brunn, källare och värmesystem har en egen sida. Under Golv & golvverktyg finns både själva golvet och verktygen som lägger det.\"",
+   "\"Under VVS & el finns VVS & vatten med rör, avlopp och vattenposter, Pumpar för brunn, källare och värmesystem, El & installation och Värme, ventilation & AC. Badrum & kök har Badrumsrenovering, Handfat & tvättställ, Blandare & kranar, Duschset & takduschar, Duschväggar & duschdörrar och Diskhoar & diskbänkar. Under Golv, färg & dörrar finns både golvet och verktygen som lägger det, Färg & tapet, Färgsprutor, Dörrar & dörrbeslag, Skjutdörrar & skjutdörrsbeslag, Kodlås & dörrlås, Brevlådor & paketlådor och Beslag & järnvaror. Bygg har Byggmaterial & byggverktyg, Akustikpaneler & väggpaneler, Trall & räcken och Ledstänger & trappräcken.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Barn & Familj samlar det barnen leker med, åker på och sitter i, från de första månaderna till skolåldern. I menyn är avdelningen delad i tre grupper: Leksaker, Åkfordon och Barnrum & utelek.\"",
+   "\"Barn & Familj samlar det barnen leker med, åker på och sitter i, från de första månaderna till skolåldern. I menyn är avdelningen delad i fyra grupper: Leksaker, Åkfordon, Barnrum och Utelek.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Under Leksaker finns Leksaker & Spel med byggklossar, rittavlor och gåbilar, Leksakskök med lekkök och diskmaskiner i trä, MDF och plast, Gunghästar & gungdjur i plysch och trä och Baby & Småbarn med babybadkar, babygungor och lekmattor. Åkfordon har Elbilar för barn, som bilar, traktorer och fyrhjulingar med fjärrkontroll, Motorcyklar för barn med stödhjul och Sparkcyklar för barn med luftdäck och bromsar.\"",
+   "\"Under Leksaker finns Leksaker & Spel med byggklossar, rittavlor och gåbilar, Leksakskök med lekkök och diskmaskiner i trä, MDF och plast, Gunghästar & gungdjur i plysch och trä och Baby & Småbarn med babybadkar, babygungor och lekmattor. Åkfordon har Elbilar för barn, som bilar, traktorer och fyrhjulingar med fjärrkontroll, Motorcyklar för barn med stödhjul, Sparkcyklar för barn med luftdäck och bromsar och Balanscyklar & trehjulingar för de minsta.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Barnrum & utelek har Barnmöbler, som barnfåtöljer, barnsoffor och leksakshyllor, Sandlådor med tak eller lekkök, Studsmattor med skyddsnät, Gungställningar, Rutschkanor för inne och ute, och Utelek & Spel med hoppborgar, klätterkupoler och basketkorgar. Rekommenderad ålder och maxvikt står i varje produktbeskrivning, och det är dem du ska gå efter snarare än barnets längd eller hur stort det verkar.\"",
+   "\"Barnrum har Barnmöbler med barnsängar och skötbord, Barnbord & barnskrivbord, Barnfåtöljer & barnsoffor, Leksaksförvaring & barnbokhyllor och Barngrindar. Under Utelek finns Utelek & Spel med trampbilar och dragvagnar, Studsmattor med skyddsnät, Klätterställningar, Gungställningar, Rutschkanor för inne och ute, Lekstugor & lektält, Hoppborgar och Sandlådor med tak eller lekkök. Rekommenderad ålder och maxvikt står i varje produktbeskrivning, och det är dem du ska gå efter snarare än barnets längd eller hur stort det verkar.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"De ligger under Utelek & Spel i gruppen Barnrum & utelek, som har flyttat hit från Trädgård. Där finns också basketkorgar, bollnät och en hoppborg, och sandlådorna har en egen sida under Sandlådor.\"",
+   "\"De har egna sidor i gruppen Utelek, Studsmattor och Gungställningar. Där finns också klätterställningar, hoppborgar, lekstugor, rutschkanor och sandlådor. Basketkorgarna finns i avdelningen Sport & Fritid.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Smådjur, fåglar & reptiler har Kaninburar & marsvinsburar, Hamsterburar & gnagarburar, Hönshus & hönsgårdar och Terrarier. För alla djur samlar Mat- och vattenskålar, med matskåp, foderautomater och vattenfontäner, Lek & tillbehör för husdjur, med agilityset, katthjul och kattgrottor, och Pälsvård & skötsel med trimbord för hund. Mät djuret och platsen innan du väljer: längd och vikt för bädden, buren och vagnen, golvytan för hagen och öppningen för grinden.\"",
+   "\"Smådjur, fåglar & reptiler har Kaninburar & marsvinsburar, Hamsterburar & gnagarburar, Hönshus & hönsgårdar, Fågelburar och Terrarier. För alla djur samlar Mat- och vattenskålar, med matskåp, foderautomater och vattenfontäner, Lek & tillbehör för husdjur, med agilityset, katthjul och kattgrottor, Kattluckor & hundluckor och Pälsvård & skötsel med trimbord för hund. Mät djuret och platsen innan du väljer: längd och vikt för bädden, buren och vagnen, golvytan för hagen och öppningen för grinden.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Sport & Fritid samlar det du tränar med hemma och det du tar med dig ut. I menyn är avdelningen delad i tre grupper: Träning, Spel & bollsport och Fritid. Bilprodukterna ligger i avdelningen Bil & Garage.\"",
+   "\"Sport & Fritid samlar det du tränar med hemma och det du tar med dig ut. I menyn är avdelningen delad i fem grupper: Träning, Spel & bollsport, Fritid, Cykel och Hobby. Bilprodukterna ligger i avdelningen Bil & Garage.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Under Träning finns Träning & Gym med gymstationer, spinningcyklar och stepbrädor, Hantlar & hantelset med hexhantlar, skivstänger och hantelställ, och Träningsbänkar som fälls ihop eller ställs i flera ryggvinklar. Motionscyklar har också pedaltränare för armar och ben, Boxningssäckar har boxställ och punchingbollar, och Träningskläder har yogabyxor, sport-bh och sömlösa träningsset i många färger.\"",
+   "\"Under Träning finns Träning & Gym med stepbrädor, vibrationsplattor och balansbrädor, Hemmagym & kraftstationer, Hantlar & hantelset med hexhantlar, skivstänger och hantelställ, och Träningsbänkar som fälls ihop eller ställs i flera ryggvinklar. Motionscyklar har också pedaltränare för armar och ben, och bredvid dem står Roddmaskiner. Boxningssäckar har boxställ och punchingbollar, Pilates & yoga har pilatesreformer, och Viktvästar, Träningsmattor & gymgolv och Träningskläder har egna sidor.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Gruppen Spel & bollsport har Spel & bordsspel med pingisbord, biljardbord, pokerset och elektroniska darttavlor, Bollsport med basketkorgar för väggen, basketställ, rebounders och volleybollnät, och Fotbollsmål med mål för trädgården. Under Fritid finns Tält för camping, vandring och bil, Taktält, Friluftsliv & Resa med sovsäckar, campingstolar och resväskor, Camping & kylboxar med kylboxar för bilen och campingkök, Båt & vattensport, Jakt & fiske, Bil & Cykel med cykelkärror, cykelställ, cykellås och cykelväskor, Hobby & musik med staffli, teleskop, metalldetektorer, tungtrummor och handpan, och Hantverk & sömnad med drejskivor, värmepressar och sybord.\"",
+   "\"Gruppen Spel & bollsport har Spel & bordsspel med pokerset, pusselbord och lyckohjul, Biljardbord & spelbord, Darttavlor, Bollsport med rebounders och volleybollnät, Basketkorgar för väggen eller på stativ och Fotbollsmål för trädgården. Under Fritid finns Tält för camping, vandring och bil, Taktält, Camping & kylboxar med campingkök, Kylboxar & bilkylskåp, Campingstolar & campingbord, Friluftsliv & Resa med sovsäckar och resväskor, Båt & vattensport, Kajak & SUP och Jakt & fiske. Cykel har Cyklar & cykeltillbehör, Cykelvagnar & cykelkärror och Cykelställ, och Hobby har Hobby & musik med staffli, teleskop och metalldetektorer, Musikinstrument och Hantverk & sömnad med drejskivor, värmepressar och sybord.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"I avdelningen Bil & Garage. Där har bland annat Domkrafter & billyftar, Takräcken & lastbärare, Vinschar, Dieselvärmare och Elbilsladdning & solenergi egna sidor. Under Bil & Cykel här finns i huvudsak cykeltillbehör.\"",
+   "\"I avdelningen Bil & Garage. Där har bland annat Domkrafter & billyftar, Takräcken & lastbärare, Vinschar, Dieselvärmare och Elbilsladdning & solenergi egna sidor. Cykeln har en egen grupp här i Sport & Fritid.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Spel & bordsspel har pingisbord och biljardbord som fälls ihop, pokerset i väska och elektroniska darttavlor. Bollsport har basketkorgar för väggmontering, flyttbara basketställ, fotbollsmål och nät för volleyboll.\"",
+   "\"Biljardbord & spelbord har pingisbord och biljardbord som fälls ihop, Spel & bordsspel har pokerset i väska och pusselbord, och Darttavlor har elektroniska tavlor. Bollsport har nät för volleyboll och rebounders, och Basketkorgar och Fotbollsmål har egna sidor.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Under Elverktyg & maskiner finns Elverktyg med bandsågar, kärnborrmaskiner och slipar, Verkstadsmaskiner med pressar, svarvar och hyvlar, Svetsning, Kompressorer & tryckluft, Högtryckstvättar & rengöring och Verktygstillbehör med borr, klingor och stativ. Handverktyg har en egen sida för momentnycklar, hylsor och skruvstycken, och Verktyg & Hemmafix har sågbockar, arbetsbockar och slangvindor.\"",
+   "\"Under Elverktyg & maskiner finns Elverktyg med bandsågar, kärnborrmaskiner och slipar, Verkstadsmaskiner med pressar, svarvar och hyvlar, Svetsning, Kompressorer & tryckluft, Högtryckstvättar & rengöring, Inspektionskameror & endoskop och Verktygstillbehör med borr, klingor och stativ. Bredvid Handverktyg finns egna sidor för Hylsnyckelsatser & verktygssatser, Momentnycklar, Vattenpass & lasrar och Skruvstäd & städ.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Förvaring & lyft har Verktygsvagnar & verktygslådor, Lyft & transport med säckkärror, lyftbord och telfrar, och Stegar & ställningar. Under Arbetskläder & skydd finns värmesockor, arbetsstövlar och skyddshjälm.\"",
+   "\"Förvaring & lyft har Verktygsvagnar & verktygslådor, Lyft & transport, Säckkärror & transportvagnar, Telfrar & lyftblock, Lyftbord & pallyftare och Stegar & ställningar. Under Arbetskläder & skydd finns värmesockor, arbetsstövlar och skyddshjälm.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Under Verktygsvagnar & verktygslådor. Där finns vagnar med lådor och lås, öppna verkstadsvagnar, verktygsskåp och lådor att bära. Hyllor, skåp och väggpaneler för garaget finns under Garageinredning i avdelningen Bil & Garage.\"",
+   "\"Under Verktygsvagnar & verktygslådor. Där finns vagnar med lådor och lås, öppna verkstadsvagnar, verktygsskåp och lådor att bära. Arbetsbänkar, Lagerhyllor & garagehyllor och Garageinredning finns i avdelningen Bil & Garage.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Under Verkstad finns Domkrafter & billyftar, Verkstadsutrustning med oljesugar, lastramper och motorstativ, Bilverktyg med avdragare och däckverktyg och Garageinredning med arbetsbänkar, hyllor och golv. Gruppen Bil har Bildelar, Biltillbehör, Takräcken & lastbärare, Vinschar och Flakboxar & pickuptillbehör.\"",
+   "\"Under Verkstad finns Domkrafter & billyftar, Verkstadsutrustning med oljesugar, lastramper och motorstativ, Bilverktyg med avdragare och däckverktyg, Garageinredning med golv och portöppnare, Arbetsbänkar och Lagerhyllor & garagehyllor. Gruppen Bil & mc har Bildelar, Biltillbehör, Bilstereo & subwoofers, Takräcken & lastbärare, Vinschar, Flakboxar & pickuptillbehör, Bensindunkar & bränsletankar och MC-lyftar & mc-tillbehör.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Bil & Garage samlar det som hör bilen, släpet, husvagnen och motorcykeln till, och det som laddar elbilen. I menyn är avdelningen delad i fyra grupper: Verkstad, Bil, Släp & husbil och Laddning & solenergi.\"",
+   "\"Bil & Garage samlar det som hör bilen, släpet, husvagnen och motorcykeln till, och det som laddar elbilen. I menyn är avdelningen delad i fyra grupper: Verkstad, Bil & mc, Släp & husbil och Laddning & solenergi.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Släp & husbil har Bil & släp med spännband, dragkrokslås och lådor till släpet, Husbil & husvagn med trappor, överdrag och stödplattor, och Dieselvärmare, som värmer kupén eller garaget utan att motorn går. Under Elbilsladdning & solenergi finns portabla laddare som ansluts till ett jordat vägguttag, laddkablar och solpaneler.\"",
+   "\"Släp & husbil har Bil & släp med dragkrokar, dragkrokslås och lådor till släpet, Spännband & lastsäkring, Husbil & husvagn med trappor, överdrag och stödplattor, och Dieselvärmare, som värmer kupén eller garaget utan att motorn går. Under Laddning & solenergi finns Elbilsladdning & solenergi med solpaneler, och Elbilsladdare & laddkablar med portabla laddare som ansluts till ett jordat vägguttag.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Ja, de portabla elbilsladdarna under Elbilsladdning & solenergi ansluts till ett vanligt jordat vägguttag. Laddkabeln med samma kontakt i båda ändar behöver däremot en laddbox eller en laddstolpe.\"",
+   "\"Ja, de portabla laddarna under Elbilsladdare & laddkablar ansluts till ett vanligt jordat vägguttag. Laddkabeln med samma kontakt i båda ändar behöver däremot en laddbox eller en laddstolpe.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Cykelkärror, cykelställ, cykellås och cykelväskor ligger under Bil & Cykel i avdelningen Sport & Fritid.\"",
+   "\"Cyklar & cykeltillbehör, Cykelvagnar & cykelkärror och Cykelställ ligger i gruppen Cykel i avdelningen Sport & Fritid.\""
+  ],
+  [
+   "lib/category-content.ts",
+   "\"Företag & Proffs samlar utrustning för dig som driver restaurang, kafé, butik, salong eller en verksamhet med labb. Avdelningen har sidorna Storkök & restaurang, Butik, evenemang & trafik, Salong & spa och Vård & labb.\"",
+   "\"Företag & Proffs samlar utrustning för dig som driver restaurang, kafé, butik, salong eller en verksamhet med labb. Avdelningen har sidorna Storkök & restaurang, Butik, evenemang & trafik, Kabelskydd, Salong & spa och Vård & labb.\""
+  ]
+ ]
+}

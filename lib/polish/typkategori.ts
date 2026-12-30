@@ -17,11 +17,17 @@
 // kategorin. Ett ord som bara börjar likadant ("fåtöljskydd") kräver
 // ingenting, och det som står efter "med" ("med pall") räknas inte.
 //
+// SORTSSIDORNA (runda S20, 2026-12-30). Kategorier vars namn har flera ord ("Höj- &
+// sänkbara skrivbord", "Telfrar & lyftblock") kräver ingenting enligt regeln ovan.
+// De har egna regler i lib/polish/typregler.ts, och där krävs också samlingen som
+// sorten hör till ("Skrivbord"), så att brödsmulan får alla tre nivåerna.
+//
 // UNDANTAG. Planen kan undanta en kategori med ett skrivet skäl (`katUndantag`),
 // till exempel en akvarielampa som inte hör hemma i Lampor. Skälet står kvar i
 // rundans plan, så valet går att läsa i efterhand.
 
 import type { KategoriNod } from "../wix/kategoritrad";
+import { TYPREGLER, typtraffar } from "./typregler";
 
 const GEMENER = (s: string) => s.toLocaleLowerCase("sv-SE");
 
@@ -64,14 +70,25 @@ export interface Typkrav {
   ord: string;
 }
 
+/** Sidorna med egen regel. Den vet mer än namnet: en takfläkt till husbilen hör inte till Takfläktar. */
+const MED_REGEL = new Set(TYPREGLER.map((r) => r.kategori));
+
 /** Underkategorierna produktnamnet kräver. Bara synliga underkategorier räknas. */
 export function typkategorier(namn: string, trad: readonly KategoriNod[]): Typkrav[] {
   const ord = huvudord(namn);
   const ut: Typkrav[] = [];
   for (const k of trad) {
-    if (!k.foralder || !k.synlig) continue;
+    if (!k.foralder || !k.synlig || MED_REGEL.has(k.namn)) continue;
     const traff = ordformer(k.namn).find((f) => ord.has(f));
     if (traff) ut.push({ kategori: k.namn, ord: traff });
+  }
+  // Sorten och dess samling. En sida som inte finns i butiken än kräver ingenting.
+  const synliga = new Set(trad.filter((k) => k.foralder && k.synlig).map((k) => k.namn));
+  for (const { regel, ord: traff } of typtraffar(namn)) {
+    if (!synliga.has(regel.kategori)) continue;
+    for (const kategori of [regel.kategori, regel.samling]) {
+      if (kategori && synliga.has(kategori) && !ut.some((u) => u.kategori === kategori)) ut.push({ kategori, ord: traff });
+    }
   }
   return ut;
 }

@@ -1,0 +1,33 @@
+{
+  "slug": "bilstereo-subwoofers",
+  "namn": "Bilstereo & subwoofers",
+  "seo": {
+    "title": "Bilstereo – aktiv subwoofer & bilförstärkare",
+    "description": "Aktiva subwoofrar för under sätet, bilförstärkare i klass D och AB med en till fem kanaler, baspaket med kopplingskit och trådlös CarPlay-adapter."
+  },
+  "content": {
+    "intro": [
+      "Basen är det som saknas i de flesta originalstereor. En aktiv subwoofer under sätet löser det utan att ta bagaget i anspråk. Här finns platta subwoofrar med inbyggd förstärkare, bilförstärkare med en till fem kanaler och färdiga baspaket med kablar.",
+      "Jämför RMS, inte toppeffekt. RMS är vad förstärkaren orkar hela låten, medan toppeffekten bara gäller ett ögonblick. Högtalarens RMS ska ligga nära förstärkarens, och impedansen i ohm måste stämma så att den inte blir överhettad.",
+      "Dra strömmen direkt från batteriet med en säkring nära polen, och jorda i ren plåt med kort kabel. Lägg signalkabeln på andra sidan bilen, annars hörs motorn i högtalarna. Mät höjden under sätet innan du beställer, också med sätet i sitt nedersta läge.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Behöver man byta stereo för att sätta in subwoofer?",
+        "a": "Nej. En förstärkare med högnivåingång kopplas på bilens vanliga högtalarkablar. Har stereon lågnivåutgång blir ljudet renare."
+      },
+      {
+        "q": "Vad är skillnaden mellan klass D och klass AB?",
+        "a": "Klass D är effektiv, blir mindre varm och passar bas och trånga platser. Klass AB är större och varmare men anses låta mjukare i de höga tonerna. För subwoofer är klass D det vanliga valet."
+      },
+      {
+        "q": "Klarar bilens batteri en förstärkare?",
+        "a": "Ett vanligt system på några hundra watt fungerar när motorn går. Med mycket effekt behövs grövre kabel och ibland ett kraftigare batteri. Spela inte länge med motorn avstängd."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "Varorna lästa en och en i sortimentet 2026-12-30."
+  }
+}

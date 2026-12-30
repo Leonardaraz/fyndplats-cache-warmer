@@ -1,0 +1,33 @@
+{
+  "slug": "pizzaugnar",
+  "namn": "Pizzaugnar",
+  "seo": {
+    "title": "Pizzaugn – elektrisk bänkugn & för utomhusbruk",
+    "description": "Pizzaugnar för hemmakök, uteplats och servering: elektriska bänkugnar med pizzasten och hög temperatur, ugnar i rostfritt stål och modeller med dubbla däck."
+  },
+  "content": {
+    "intro": [
+      "En riktig pizza gräddas på några få minuter, och det kräver mer värme än en vanlig ugn kan ge. Här finns elektriska pizzaugnar för bänkskivan med sten, ugnar för uteplatsen och tvådäckade modeller för café och pizzeria.",
+      "Titta på temperaturen och stenens storlek. Ugnar som når över 400 grader ger en krispig botten och mjuk kant på ett par minuter, medan lägre temperatur passar pannpizza och bröd. Mät också bänken, för ugnen behöver luft runt om och ett eget vägguttag.",
+      "Pizzasten i kordierit håller värmen jämnt och tål temperaturskillnader. Under- och övervärme som ställs var för sig gör det lättare att få osten klar samtidigt som botten. Ska ugnen gå hela kvällen i en servering är rostfritt stål och termostat för varje däck värda pengarna.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Hur lång tid ska pizzastenen värmas?",
+        "a": "Minst en kvart i en ugn som når höga temperaturer, och gärna en halvtimme i en svagare. Stenen är varm när mjöl som strös på blir brunt på några sekunder."
+      },
+      {
+        "q": "Hur rengör jag pizzastenen?",
+        "a": "Låt den kallna helt och skrapa av det som bränt fast. Använd aldrig diskmedel eller vatten i mängder, för stenen suger åt sig och kan spricka nästa gång den blir varm. Mörka fläckar påverkar inte smaken."
+      },
+      {
+        "q": "Kan en elektrisk pizzaugn gå på vanligt uttag?",
+        "a": "De små gör det, men de drar mycket ström. Undvik att köra vattenkokare och ugn på samma säkring. Stora ugnar med dubbla däck kan behöva en egen grupp, och den ska en elektriker dra."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "Varorna lästa en och en i sortimentet 2026-12-30."
+  }
+}

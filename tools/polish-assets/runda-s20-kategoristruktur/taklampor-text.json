@@ -1,0 +1,33 @@
+{
+  "slug": "taklampor",
+  "namn": "Taklampor",
+  "seo": {
+    "title": "Taklampa, pendellampa & hänglampa – dimbar LED",
+    "description": "Taklampor och pendellampor till kök, sovrum och vardagsrum: LED med fjärrkontroll och dimmer, skärmar i linne och hampa, kristall och avlånga lampor över matbordet."
+  },
+  "content": {
+    "intro": [
+      "Taklampan bestämmer hur rummet känns när solen gått ner. Här finns pendellampor och hänglampor med skärm i linneoptik, sidenlook och hampa, LED-lampor med fjärrkontroll och platta kristallampor för rum med lågt i tak.",
+      "Över matbordet ska lampans underkant hänga ungefär 60 cm över skivan. Då lyser den upp maten utan att blända och skymmer inte den som sitter mittemot. I en hall eller ett sovrum där någon går under lampan vill du ha minst 210 cm fritt.",
+      "Titta på ljuset lika noga som på skärmen. Runt 3 000 K är varmt och passar kvällen, runt 4 000 K är mer neutralt och bra i kök. En dimmer gör att samma lampa räcker till både läxor och middag. Lampor med E14 och E27 får nytt ljus med en ny ljuskälla, medan inbyggd LED håller länge men byts tillsammans med armaturen.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Får jag installera taklampan själv?",
+        "a": "En lampa med stickpropp eller DCL-kontakt i taket får du ansluta själv. Saknas uttag i taket, eller ska ledningar dras om, är det ett jobb för ett registrerat elinstallationsföretag. Bryt alltid strömmen först."
+      },
+      {
+        "q": "Hur stor taklampa behöver rummet?",
+        "a": "En lampa över matbordet får gärna vara ungefär hälften till två tredjedelar så bred som bordet. I ett rum utan bord under kan du lägga ihop rummets längd och bredd i meter och tänka på summan i decimeter, så blir lampan lagom stor."
+      },
+      {
+        "q": "Går en taklampa med LED att dimra?",
+        "a": "Bara om det står att den är dimbar. En lampa med fjärrkontroll dimras med den, och då ska väggdimmern stå på fullt eller bytas mot en vanlig strömbrytare. Annars kan ljuset börja flimra."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "Varorna lästa en och en i sortimentet 2026-12-30."
+  }
+}
