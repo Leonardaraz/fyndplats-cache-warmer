@@ -894,21 +894,20 @@ h1,h2,h3{text-wrap:balance}
 .prod .pimg{aspect-ratio:1;position:relative;overflow:hidden;isolation:isolate;border-radius:var(--r-sm);background:#fff}
 .prod .pbody{flex:1;display:flex;flex-direction:column;padding:10px 0 0}
 /* Namnet i två delar: vad varan är står fett, måtten och detaljerna i grått
-   under. Mätt 2026-12-30 på alla 15 354 namn: med fyra rader till första delen
-   och tre till detaljerna kapas 9 namn på en iPhone (390 px), 75 på en liten
-   Android (360 px) och inget på datorn. Med hela namnet i en vikt och fyra
-   rader kapades 9,3 % i samma kort.
+   under. Mätt 2026-12-31 på alla 15 354 namn: med fem rader till första delen
+   och fyra till detaljerna kapas inget namn på en telefon från 360 px eller på
+   datorn. Med hela namnet i en vikt och fyra rader kapades 9,3 % i samma kort.
    Radsteget växer bara i de rader som har ett långt namn. */
 .prod .pname{font-size:var(--text-sm);font-weight:600;line-height:1.35;overflow-wrap:break-word;transition:color .2s}
 /* balance fördelar orden jämnt på raderna: inget ensamt "cm" sist, och aldrig en
    rad mer. En webbläsare som inte kan det bryter som förut. */
 .prod .pname-rubrik,.prod .pname-detalj{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;text-wrap:balance}
-.prod .pname-rubrik{-webkit-line-clamp:4}
+.prod .pname-rubrik{-webkit-line-clamp:5}
 /* Bara namn med ett riktigt långt ord avstavas (harLangtOrd i lib/kort-namn.ts). */
 .prod .pname-rubrik.avstava{-webkit-hyphens:auto;hyphens:auto}
 /* "2-i-1" och "4-pack" bryts inte vid bindestrecket (radDelar i lib/kort-namn.ts). */
 .prod .ihop{white-space:nowrap}
-.prod .pname-detalj{-webkit-line-clamp:3;margin-top:3px;font-size:12.5px;font-weight:400;line-height:1.3;color:var(--soft)}
+.prod .pname-detalj{-webkit-line-clamp:4;margin-top:3px;font-size:12.5px;font-weight:400;line-height:1.3;color:var(--soft)}
 /* Med hovrande pekare: skuggan blir djupare, namnet tar märkesfärgen och en pil
    tonar in i fotots hörn. Kortet och fotot står stilla: på iPhone fyrar :hover
    vid första beröringen, och en transform mitt i gesten bröt svepet mellan

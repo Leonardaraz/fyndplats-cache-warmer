@@ -116,17 +116,17 @@ describe("namnet i två delar: vad varan är, och detaljerna i grått under", ()
     assert.match(css, /\.prod \.ihop\{white-space:nowrap\}/);
   });
 
-  // Mätt 2026-12-30 på alla 15 354 namn: med fyra rader till första delen och tre
-  // till detaljerna kapas 9 namn på en iPhone (390 px), 75 på en liten Android
-  // (360 px) och inget på datorn. Med hela namnet i en vikt kapades 9,3 %.
-  it("första delen får fyra rader och detaljerna tre", () => {
+  // Mätt 2026-12-31 på alla 15 354 namn: inget kapas på en telefon från 360 px
+  // eller på datorn. Med en rad mindre i varje del kapades 9 namn på en iPhone
+  // och 75 på 360 px, och med hela namnet i en vikt och fyra rader 9,3 %.
+  it("första delen får fem rader och detaljerna fyra, så att inget namn kapas", () => {
     assert.match(css, /\.prod \.pname\{font-size:var\(--text-sm\);font-weight:600;line-height:1\.35;overflow-wrap:break-word;transition:color \.2s\}/);
     // text-wrap:balance: inget ensamt "cm" på sista raden, och aldrig en rad till.
     assert.match(css, /\.prod \.pname-rubrik,\.prod \.pname-detalj\{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;text-wrap:balance\}/);
-    assert.match(css, /\.prod \.pname-rubrik\{-webkit-line-clamp:4\}/);
+    assert.match(css, /\.prod \.pname-rubrik\{-webkit-line-clamp:5\}/);
     // Safari på iOS 14–16 kan bara -webkit-hyphens.
     assert.match(css, /\.prod \.pname-rubrik\.avstava\{-webkit-hyphens:auto;hyphens:auto\}/);
-    assert.match(css, /\.prod \.pname-detalj\{-webkit-line-clamp:3;margin-top:3px;font-size:12\.5px;font-weight:400;line-height:1\.3;color:var\(--soft\)\}/);
+    assert.match(css, /\.prod \.pname-detalj\{-webkit-line-clamp:4;margin-top:3px;font-size:12\.5px;font-weight:400;line-height:1\.3;color:var\(--soft\)\}/);
     // Samma kort överallt: listorna har ingen egen gräns längre.
     assert.doesNotMatch(css, /\.shoplista \.prod \.pname/);
     assert.match(las("components", "shopbrowser.tsx"), /className=\{`prodgrid listgrid shoplista\$\{vantar \? " is-vantar" : ""\}`\}/);

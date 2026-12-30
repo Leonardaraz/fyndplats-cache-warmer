@@ -10787,9 +10787,9 @@ kort är ett eget och är orört.
 | Märkena | 4 px in i fotots hörn; "Rea" och "Endast X kvar" under varandra | slutet av märkenas block i `app/globals.css` |
 
 Mätt på alla 15 354 namn: 15 006 går att dela, vid första skiljetecknet eller
-annars vid ordet "med". 9 namn kapas på en iPhone (390 px), 75 på en liten
-Android (360 px) och inget på datorn. Före bytet var det 0,7 % på iPhone och
-5,6 % på 360 px. Sidan väger inte mer än förut (103 kB gzip
+annars vid ordet "med". Inget namn kapas på en telefon från 360 px eller på
+datorn (fem rader till första delen, fyra till detaljerna). Före bytet kapades
+0,7 % på en iPhone och 5,6 % på 360 px. Sidan väger inte mer än förut (103 kB gzip
 mot 106 på /kategori/fatoljer).
 
 Det som är lätt att ha sönder:
