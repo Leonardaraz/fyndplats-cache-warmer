@@ -126,7 +126,7 @@ describe("namnet i två delar: vad varan är, och detaljerna i grått under", ()
     assert.match(css, /\.prod \.pname-rubrik\{-webkit-line-clamp:4\}/);
     // Safari på iOS 14–16 kan bara -webkit-hyphens.
     assert.match(css, /\.prod \.pname-rubrik\.avstava\{-webkit-hyphens:auto;hyphens:auto\}/);
-    assert.match(css, /\.prod \.pname-detalj\{-webkit-line-clamp:3;margin-top:3px;font-size:12\.5px;font-weight:400;line-height:1\.3;color:#6b625a\}/);
+    assert.match(css, /\.prod \.pname-detalj\{-webkit-line-clamp:3;margin-top:3px;font-size:12\.5px;font-weight:400;line-height:1\.3;color:var\(--soft\)\}/);
     // Samma kort överallt: listorna har ingen egen gräns längre.
     assert.doesNotMatch(css, /\.shoplista \.prod \.pname/);
     assert.match(las("components", "shopbrowser.tsx"), /className=\{`prodgrid listgrid shoplista\$\{vantar \? " is-vantar" : ""\}`\}/);
