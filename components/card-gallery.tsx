@@ -202,8 +202,8 @@ const arPekskarm = () =>
 // så att båda väljer samma bild.
 //
 // ☠️ KORTETS BILDER HAR wixMainLoader (lib/hjalte-loader.ts), inte den globala
-// (2026-11-25). På datorn är rutan 265 px bred, och filen ska vara exakt 265
-// eller 530 px: den globala laddaren ger 640 px för 530w, eftersom alla andra
+// (2026-11-25). På datorn är rutan 247 px bred, och filen ska vara exakt 247
+// px, på en telefon 530: den globala laddaren ger 640 px för 530w, eftersom alla andra
 // bilder ska ha de filstorlekar de alltid haft (lib/image-loader.ts).
 // Huvudbilden har sedan 2026-12-10 en egen laddare (wixHjalteLoader: hela
 // bilden, q_80); ett kort man tryckt på visas under den medan den hämtas

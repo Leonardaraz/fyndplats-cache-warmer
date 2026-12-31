@@ -136,7 +136,8 @@ describe("sidorna ritar listan", () => {
 
   it("kategorisidan lägger de slutsålda efter A–Ö-listan, ur HELA katalogen", () => {
     const sida = las("app", "kategori", "[slug]", "page.tsx");
-    assert.match(sida, /const slutsalda = utanUnderkategori\(slutsaldaIKategorin\(active, collections, allProducts\), active, collections, products, allProducts\);/);
+    assert.match(sida, /const allaSlutsalda = slutsaldaIKategorin\(active, collections, allProducts\);/);
+    assert.match(sida, /const slutsalda = utanUnderkategori\(allaSlutsalda, active, collections, products, allProducts\);/);
     assert.match(sida, /const alfabetet = utanUnderkategori\(list, active, collections, products, allProducts\);/);
     assert.match(sida, /<ProductIndex products=\{slutsalda\} title="Slut i lager just nu" \/>/);
     assert.ok(sida.indexOf("products={slutsalda}") > sida.indexOf("products={alfabetet}"), "listan med slutsålda ska stå efter A–Ö-listan");

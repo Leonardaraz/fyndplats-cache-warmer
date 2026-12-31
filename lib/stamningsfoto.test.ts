@@ -122,6 +122,6 @@ describe("en avdelning med foto har ingen vald produkt", () => {
 
   it("kategorisidan tar fotot före produkten", () => {
     const sida = readFileSync(join(import.meta.dirname, "..", "app", "kategori", "[slug]", "page.tsx"), "utf8");
-    assert.match(sida, /const curatedHero = categoryHero\(active\.name\);\n\s+const heroImg = curatedHero \|\| produktBild\(active\.slug, catList\);/);
+    assert.match(sida, /const curatedHero = categoryHero\(active\.name\);\n\s+const heroImg = curatedHero \|\| produktBild\(active\.slug, catList\.length > 0 \? catList : allaSlutsalda\);/);
   });
 });

@@ -25,7 +25,9 @@ describe("brödsmulorna på mobilens kategorisida", () => {
   it("hela spåret står kvar i HTML:en och i JSON-LD", () => {
     const sida = las("app", "kategori", "[slug]", "page.tsx");
     assert.match(sida, /<em>\{active\.name\}<\/em>/);
-    assert.match(sida, /name: active\.name, item: `https:\/\/www\.fyndplats\.se\/kategori\/\$\{active\.slug\}`/);
+    // Leden och sidan själv kommer ur samma lista (stig), avdelning › samling › sida.
+    assert.match(sida, /const stig = \[parent, moder, active\]/);
+    assert.match(sida, /name: c\.name, item: `https:\/\/www\.fyndplats\.se\/kategori\/\$\{c\.slug\}`/);
   });
 });
 

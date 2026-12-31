@@ -87,6 +87,20 @@ test("taxonomyFor frågar varans namn om en djupare nod före kartan", () => {
   assert.ok(karta > djup, "kartan ska prövas efter den djupare noden");
 });
 
+test("en ny typsida ger ingen vara en annan kategoristig i flödet, bara en djupare nod", () => {
+  // Varorna ligger kvar i sin samling, och taxonomyFor tar den första
+  // underkategorin. Kom typsidan först i Wix lista hade g:product_type bytts på
+  // 2 700 varor över en natt, och Shoppingkampanjen delar upp på den.
+  const start = kalla.indexOf("function taxonomyFor(");
+  const fn = kalla.slice(start, kalla.indexOf("\n}\n", start));
+  assert.match(fn, /const child = under\.find\(\(c\) => !Object\.hasOwn\(TYPSIDOR, c\.slug\)\) \|\| under\[0\] \|\| mine\[0\];/);
+  // Ordningen: varans namn, typsidans nod, kartan.
+  const djup = fn.indexOf("djupareKategori(child.slug, product?.name)");
+  const typ = fn.indexOf("TYPSIDOR[typ.slug].google");
+  const karta = fn.indexOf("GOOGLE_CATEGORY_BY_SLUG[child.slug]");
+  assert.ok(djup > 0 && typ > djup && karta > typ);
+});
+
 test("de flyttade underkategorierna behåller sina ID:n", () => {
   assert.equal(rader.get("bil-slap")?.id, 5613);                 // Vehicles & Parts > Vehicle Parts & Accessories
   assert.equal(rader.get("elbilsladdning-solenergi")?.id, 4714); // Hardware > Power & Electrical Supplies > Solar Panels

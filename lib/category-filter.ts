@@ -55,3 +55,29 @@ export function medForaldrar(
   for (const k of kategorier) if (k.parentId && used.has(k.id)) ut.add(k.parentId);
   return ut;
 }
+
+/**
+ * `used` plus varje säsongskategori som har en vara, också när alla är slutsålda.
+ *
+ * Halloween är över i november och varorna säljer slut. Utan den här raden
+ * försvann kategorin då ur listan, och sidan svarade 307 till /butik i tio
+ * månader (mätt 2026-12-30: /kategori/halloweendekoration, som låg på plats 9
+ * i Google under hösten). Nu svarar den 200 året runt. Menyn, startsidan och
+ * avdelningens knappar räknar bara köpbara varor, så där syns den först när
+ * det finns något att köpa igen.
+ *
+ * Utan signal (`used` tom) görs inget: då visas ändå alla kategorier.
+ */
+export function medSasong(
+  used: ReadonlySet<string>,
+  alla: ReadonlyArray<{ collectionIds?: string[] }>,
+  kategorier: ReadonlyArray<{ id: string; slug: string }>,
+  sasong: ReadonlySet<string>,
+): Set<string> {
+  const ut = new Set(used);
+  if (!categorySignalIsUsable(used.size)) return ut;
+  for (const k of kategorier) {
+    if (sasong.has(k.slug) && alla.some((p) => (p.collectionIds || []).includes(k.id))) ut.add(k.id);
+  }
+  return ut;
+}

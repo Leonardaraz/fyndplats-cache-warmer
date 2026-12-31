@@ -70,7 +70,7 @@ Ska tillbehören med på en resa, beställ i god tid: leveransen tar 3–6 arbet
 
 ## Utforska mer hos Fyndplats
 
-Hitta alla tillbehör i kategorin [Bil & Cykel](/kategori/bil-cykel), eller bläddra i hela [butiken](/butik). Ska cykeln följa med på semestern? Kolla vår [packlista för helgresan](/blogg/packlista-helgresa). Och för fler sommartips utomhus, se [Nytt för utelivet 2026](/blogg/nytt-for-utelivet-2026).
+Hitta alla tillbehör i kategorin [Cyklar & cykeltillbehör](/kategori/cyklar-cykeltillbehor), eller bläddra i hela [butiken](/butik). Ska cykeln följa med på semestern? Kolla vår [packlista för helgresan](/blogg/packlista-helgresa). Och för fler sommartips utomhus, se [Nytt för utelivet 2026](/blogg/nytt-for-utelivet-2026).
 
 ## Vanliga frågor
 

@@ -11,6 +11,7 @@
 // märker det står här.
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { KORT_DATOR } from "./bild-sizes.ts";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -391,7 +392,10 @@ describe("produktsidans huvudbild börjar hämtas i trycket", () => {
 
   it("kortets bild visas medan huvudbilden hämtas: samma foto, hämtad, stor nog och nyss", () => {
     assert.match(varm, /if \(!url \|\| !img\.complete \|\| img\.naturalWidth === 0\) continue;\s+if \(wixMediaKey\(url\) !== nyckel \|\| wixUtbredd\(url\) < KORTBILD_MINSTA_BREDD\) continue;/);
-    assert.match(varm, /const KORTBILD_MINSTA_BREDD = 250;/);
+    // ☠️ Gränsen ska ligga under kortets fil på datorn (247 px sedan 2026-12-30).
+    // Med 250 hade datorn tappat kortets bild, och rutan stått tom efter trycket.
+    const minst = Number(varm.match(/const KORTBILD_MINSTA_BREDD = (\d+);/)?.[1]);
+    assert.ok(minst <= KORT_DATOR && minst > 200, `gränsen ${minst} mot kortets ${KORT_DATOR}`);
     assert.match(varm, /if \(!bild \|\| !kortbild \|\| Date\.now\(\) - kortbild\.nar > KORTBILD_GALLER_MS\) return null;\s+return wixMediaKey\(bild\) === kortbild\.nyckel \? kortbild\.url : null;/);
     // Galleriet: kortets bild bara under det första lagret. Andra lager kan få
     // bildrutans fil på samma sätt (lib/produktbilder-fart.test.ts); utan någon

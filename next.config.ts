@@ -153,15 +153,15 @@ const nextConfig: NextConfig = {
     // behålls som dokumentation av tillåtna värdar; optimeraren är förbikopplad.
     loaderFile: "./lib/image-loader.ts",
     // ☠️ Bredderna i srcset är butikens egna, inte Nexts (2026-11-25). På datorn
-    // är kortets bildruta 265 px och produktsidans huvudbild 542 px. Finns
-    // exakt de bredderna, och det dubbla för skärmar med dubbel täthet, ritas
-    // filen pixel för pixel i stället för att skalas om, och det är skillnaden
+    // är kortets bildruta 247 px (265 till 2026-12-30) och produktsidans
+    // huvudbild 542 px. Finns exakt de bredderna ritas filen pixel för pixel i
+    // stället för att skalas om (530 är kortets fil på en telefon), och det är skillnaden
     // mellan en mjuk och en skarp bild (lib/bild-sizes.ts har mätningen).
     // Nexts 256 och 1080 är utbytta, inte kompletterade: varje bredd här
     // skrivs ut i varje bilds srcset, och en bredd strax över en annan ruta
     // gör den rutans bilder suddiga. Lägg inte till en bredd utan att mäta.
     // lib/bild-sizes.test.ts jämför talen med BILD_BREDDER_SMA och _STORA.
-    imageSizes: [32, 48, 64, 96, 128, 265, 384, 530, 542],
+    imageSizes: [32, 48, 64, 96, 128, 247, 384, 530, 542],
     deviceSizes: [640, 750, 828, 1084, 1200, 1920, 2048, 3840],
     // Kvaliteter som <Image quality> får be om. Laddaren ovan skickar talet
     // vidare till bildens egen CDN; utan raden varnar Next i utvecklingsläget.
@@ -382,6 +382,17 @@ const nextConfig: NextConfig = {
       // adressen hade svarat 404 efter namnbytet. Bil & släp och Elbilsladdning &
       // solenergi flyttade till Bil & Garage men har kvar sina adresser.
       { source: "/kategori/verktyg-fordon", destination: "/kategori/verktyg-maskiner", permanent: true },
+
+      // Runda S20 (2026-12-30). Verktyg & Hemmafix blandade sågbockar, dörrar,
+      // bordsben och pumpar, och varorna ligger nu i sin rätta kategori. Bil &
+      // Cykel sålde cykeltillbehör och heter det. Prissidorna följer med: en av
+      // dem fick ett klick från Google i december.
+      { source: "/kategori/verktyg-hemmafix", destination: "/kategori/verktyg-maskiner", permanent: true },
+      { source: "/kategori/bil-cykel", destination: "/kategori/cyklar-cykeltillbehor", permanent: true },
+      ...[200, 500, 1000].flatMap((pris) => [
+        { source: `/under-${pris}-kr/verktyg-hemmafix`, destination: `/under-${pris}-kr/verktyg-maskiner`, permanent: true },
+        { source: `/under-${pris}-kr/bil-cykel`, destination: `/under-${pris}-kr/cyklar-cykeltillbehor`, permanent: true },
+      ]),
 
       // Gamla Wix-sajtens rot-adresser (ihopskrivna slugs, ofta med åäö).
       { source: "/barn-och-familj", destination: "/kategori/barn-familj", permanent: true },

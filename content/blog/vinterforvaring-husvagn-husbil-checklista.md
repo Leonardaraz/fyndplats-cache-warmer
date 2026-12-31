@@ -99,7 +99,7 @@ Osäker på vilken effekt du behöver, eller hur avgasröret ska dras? Vi går i
 
 ## Utforska mer hos Fyndplats
 
-Mer till vagnen och turen hittar du inom [Friluftsliv & Resa](/kategori/friluftsliv-resa) och [Bil & Cykel](/kategori/bil-cykel). Läs gärna vår [köpguide för uppblåsbara tält](/blogg/uppblasbart-talt-kopguide-2026) om du campar vidare i höst, och [vad de nya tullreglerna betyder](/blogg/nya-tullreglerna-2026-eu-lager) för leveranser från EU-lager.
+Mer till vagnen och turen hittar du inom [Friluftsliv & Resa](/kategori/friluftsliv-resa) och [Husbil & husvagn](/kategori/husbil-husvagn). Läs gärna vår [köpguide för uppblåsbara tält](/blogg/uppblasbart-talt-kopguide-2026) om du campar vidare i höst, och [vad de nya tullreglerna betyder](/blogg/nya-tullreglerna-2026-eu-lager) för leveranser från EU-lager.
 
 ## Vanliga frågor
 

@@ -181,11 +181,6 @@ export function evergreenTraffar(text: string, undantag: readonly string[] = [])
  */
 export const TILLATNA: { slug: string; fras: string; skal: string }[] = [
   {
-    slug: "bil-cykel",
-    fras: "Lasta det tyngsta längst ner",
-    skal: "råd om kundens egen last, ingen jämförelse inom sortimentet",
-  },
-  {
     slug: "hundgrindar",
     fras: "det smalaste stället",
     skal: "råd om hur kunden mäter sin egen öppning",

@@ -1,9 +1,9 @@
 // Run: node --test --experimental-strip-types lib/produktkortet.test.ts
 //
-// Produktkortet är en bricka, överallt (Leonard 2026-11-18). Förut hade kortet
-// två utseenden: ramlösa brickor på startsidan, /butik och prissidorna, och ett
-// kort med ram och knappen "Visa produkt" i listorna. Reglerna står i stil och
-// markup, så proven läser källan.
+// Produktkortet ser likadant ut överallt (Leonard 2026-11-18), och sedan
+// 2026-12-30 är det ett vitt kort med mjuk skugga, namnet i två delar och
+// "Fri frakt" under priset. Reglerna står i stil och markup, så proven läser
+// källan.
 //
 // Samma fil vaktar de tre andra besluten från samma dag: sidans huvudrubrik i
 // rubriktypsnittet på infosidorna, lådornas gemensamma tomma läge och ett ord
@@ -18,14 +18,21 @@ const utanKommentarer = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, "");
 const css = utanKommentarer(las("app", "globals.css"));
 const kort = las("components", "productcard.tsx");
 
-describe("produktkortet är en bricka utan ram och utan knapp", () => {
-  it("grunden har ingen ram, ingen bakgrund och ingen skugga", () => {
-    assert.match(css, /(^|\})\s*\.prod\{display:flex;flex-direction:column\}/m);
-    // Plattan är vit sedan 2026-11-25 (lib/vit-platta.test.ts): fotot står på
-    // vitt utan blandningsläge, på varje sida och i varje bredd.
-    assert.match(css, /\.prod \.pimg\{aspect-ratio:1;position:relative;overflow:hidden;isolation:isolate;border-radius:var\(--r-lg\);background:#fff;/);
+describe("produktkortet är ett vitt kort med mjuk skugga (Leonard 2026-12-30)", () => {
+  // Leonard valde kortet ur nio designer: vit sida, Apples skugga runt varje
+  // vara, namnet i två delar och "Fri frakt" under priset. Fram till dess var
+  // kortet en bricka utan botten, med en tunn ram runt fotot på datorn.
+  it("skuggan är Apples: 8 % i vila och 16 % under pekaren", () => {
+    assert.match(css, /--e-kort:2px 4px 12px rgba\(0,0,0,\.08\);/);
+    assert.match(css, /--e-kort-upp:2px 4px 16px rgba\(0,0,0,\.16\);/);
+    assert.match(css, /(^|\})\s*\.prod\{display:flex;flex-direction:column;padding:10px 10px 14px;border-radius:var\(--r-lg\);background:#fff;box-shadow:var\(--e-kort\)\}/m);
+  });
+
+  it("fotot står på vitt med luft runt om, utan ram och utan blandningsläge", () => {
+    assert.match(css, /\.prod \.pimg\{aspect-ratio:1;position:relative;overflow:hidden;isolation:isolate;border-radius:var\(--r-sm\);background:#fff\}/);
     assert.doesNotMatch(css, /\.pimg img\{[^}]*mix-blend-mode/);
-    assert.match(css, /\.prod \.pbody\{flex:1;display:flex;flex-direction:column;padding:12px 2px 0\}/);
+    // Skuggan håller ihop kortet. En ram runt fotot blir en ruta i rutan.
+    assert.deepEqual(css.match(/[^{}]*\.pimg\{[^}]*border:[^}]*\}/g) ?? [], []);
   });
 
   it("knappen är borta ur kortet och ur stilen", () => {
@@ -34,22 +41,12 @@ describe("produktkortet är en bricka utan ram och utan knapp", () => {
     for (const fil of [las("app", "startsida.css"), las("app", "butik", "butik.css")]) assert.doesNotMatch(utanKommentarer(fil), /\.pbtn/);
   });
 
-  it("priset står sist i kortet och linjerar mellan grannkort", () => {
+  it("priset och frakten står sist i kortet och linjerar mellan grannkort", () => {
+    assert.match(css, /\.prod \.pbody\{flex:1;display:flex;flex-direction:column;padding:10px 0 0\}/);
     assert.match(css, /\.prod \.prow\{display:flex;flex-direction:column;align-items:stretch;margin-top:auto;padding-top:8px\}/);
     assert.match(css, /\.prod \.pprice\{font-size:var\(--text-lg\);font-weight:800;color:var\(--brand\);/);
-  });
-
-  it("namnet kapas vid två rader, och vid tre i listorna", () => {
-    assert.match(css, /\.prod \.pname\{font-size:var\(--text-sm\);font-weight:600;line-height:1\.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;/);
-    assert.match(css, /\.shoplista \.prod \.pname\{-webkit-line-clamp:3\}/);
-    assert.match(las("components", "shopbrowser.tsx"), /className=\{`prodgrid listgrid shoplista\$\{vantar \? " is-vantar" : ""\}`\}/);
-  });
-
-  // Mätt 2026-11-18 på förhandsvisningen: med tre rader kapades 42–63 % av
-  // namnen i listorna på en 393 px bred skärm (63–88 % på 360 px), där
-  // produktionen visade hela namnet. Med fyra kapas högst ett av 24.
-  it("på mobilen får listornas namn fyra rader, direkt efter grundregeln", () => {
-    assert.match(css, /\.shoplista \.prod \.pname\{-webkit-line-clamp:3\}\s*@media\(max-width:540px\)\{\.shoplista \.prod \.pname\{-webkit-line-clamp:4\}\}/);
+    // Priset är lika stort på mobilen som på datorn (16 px till 2026-12-30).
+    assert.doesNotMatch(css, /@media\([^)]*\)\{\.prod \.pprice\{font-size/);
   });
 
   it("brickans regler står på ett ställe: startsidan och /butik skriver inte över kortet", () => {
@@ -59,80 +56,156 @@ describe("produktkortet är en bricka utan ram och utan knapp", () => {
     assert.doesNotMatch(css, /\.alla-prod \.prod\b/);
   });
 
-  it("lyftet och pilen finns bara med hovrande pekare, och bara plattan flyttas", () => {
-    const hover = css.slice(css.indexOf("@media (hover:hover){\n  .prod:not(.auction-card):hover .pname"));
+  it("under pekaren blir skuggan djupare, och kortet står still", () => {
+    const hover = css.slice(css.indexOf("@media (hover:hover){\n  .prod:not(.auction-card):hover"));
     const block = hover.slice(0, hover.indexOf("\n}\n") + 3);
-    assert.match(block, /\.prod:not\(\.auction-card\):hover \.pimg\{transform:translateY\(-4px\);box-shadow:[^}]+\}/);
+    assert.match(block, /\.prod:not\(\.auction-card\):hover\{box-shadow:var\(--e-kort-upp\)\}/);
+    assert.match(block, /\.prod:not\(\.auction-card\):hover \.pname\{color:var\(--brand\)\}/);
     assert.match(block, /\.prod:not\(\.auction-card\) \.pimg::after\{content:"→";[^}]*opacity:0;[^}]*pointer-events:none\}/);
     assert.match(block, /\.prod:not\(\.auction-card\):hover \.pimg::after,\.prod:not\(\.auction-card\):focus-visible \.pimg::after\{opacity:1;transform:none\}/);
-    // Ingen transform på själva kortet: den bröt svepet mellan bilderna på iPhone.
+    // Pilen är bara för ögat: skärmläsaren sa "högerpil" mitt i varans namn. Den
+    // första raden är reserven för webbläsare som inte kan alternativ text.
+    assert.match(block, /\.pimg::after\{content:"→";content:"→" \/ "";/);
+    // Ingen transform på kortet eller plattan: på kortet bröt den svepet mellan
+    // bilderna på iPhone, och ett foto som lyfter inne i ett kort lossnar från det.
     assert.doesNotMatch(css, /\.prod:hover\{transform/);
-    assert.doesNotMatch(css.replace(/\.prod\.auction-card:hover\{[^}]*\}/g, ""), /\.prod[^{,]*:hover\{transform/);
+    assert.doesNotMatch(css.replace(/\.prod\.auction-card:hover\{[^}]*\}/g, ""), /\.prod[^{,]*:hover( \.pimg)?\{transform/);
   });
 
   it("tangentbordet ser var det står", () => {
-    assert.match(css, /\.prod:focus-visible\{outline:2px solid var\(--brand\);outline-offset:6px;border-radius:var\(--r-lg\)\}/);
+    assert.match(css, /\.prod:focus-visible\{outline:2px solid var\(--brand\);outline-offset:3px\}/);
   });
 
   it("rörelsen stängs av för den som bett om det", () => {
-    assert.match(css, /@media \(prefers-reduced-motion:reduce\)\{\.prod \.pimg,\.prod \.pimg::after\{transition:none\}\.prod:not\(\.auction-card\):hover \.pimg\{transform:none\}\}/);
+    // Samma väljare som reglerna de stänger av. Förut stod .prod .pimg::after här,
+    // som är svagare än .prod:not(.auction-card) .pimg::after: pilen rörde sig ändå.
+    assert.match(css, /@media \(prefers-reduced-motion:reduce\)\{\.prod:not\(\.auction-card\),\.prod:not\(\.auction-card\) \.pimg::after\{transition:none\}\}/);
   });
 
-  it("mobilens rutnät håller sig inom containern, så plattorna linjerar med rubriken", () => {
+  it("mobilens rutnät håller sig inom containern, så korten linjerar med rubriken", () => {
     // minmax(0,1fr) sedan 2026-11-29: ett kort som inte går att bryta får inte göra sin kolumn bredare.
-    assert.match(css, /@media\(max-width:540px\)\{\s*\.prodgrid\.listgrid\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\);gap:24px 12px\}\s*\.listgrid \.prod \.pbody\{padding:10px 2px 0\}\s*\}/);
+    assert.match(css, /@media\(max-width:540px\)\{\s*\.prodgrid\.listgrid\{grid-template-columns:repeat\(2,minmax\(0,1fr\)\);gap:14px 12px\}\s*\}/);
     assert.doesNotMatch(css, /\.prodgrid\.listgrid\{[^}]*margin-inline/);
   });
-});
 
-describe("på datorn har plattan en tunn ram (Leonard 2026-11-19), på varje sida (2026-11-25)", () => {
-  const start = "@media(min-width:881px){\n  .prod:not(.auction-card):not(.blogg-kort) .pimg{";
-  const regel = css.slice(css.indexOf(start));
-  const block = regel.slice(0, regel.indexOf("\n}") + 2);
-
-  it("ramen är blockets enda regel: plattan är redan vit i grunden", () => {
+  it("på datorn är texten en halv grad större och står längre in", () => {
+    const start = "@media(min-width:901px){\n  .prod:not(.auction-card){";
     assert.equal(css.split(start).length - 1, 1);
-    assert.equal(block, "@media(min-width:881px){\n  .prod:not(.auction-card):not(.blogg-kort) .pimg{border:1px solid var(--line)}\n}");
-  });
-
-  // Startsidan (.hem2) och /butik med prissidorna (.butik2) bar den varma
-  // plattan (#F4EEE8 med multiply) på datorn till 2026-11-25. Samma kort hade
-  // då två utseenden på datorn, och ett tredje på mobilen.
-  it("skyltfönstren har inget undantag: startsidan, /butik och prissidorna visar samma kort", () => {
-    assert.doesNotMatch(css, /:is\(\.hem2,\.butik2\) \.prod/);
-    assert.doesNotMatch(css, /\.(hem2|butik2|pris2) [^{}]*\.pimg/);
-    for (const fil of [las("app", "startsida.css"), las("app", "butik", "butik.css"), las("app", "under-pris.css")]) assert.doesNotMatch(utanKommentarer(fil), /\.pimg\b/);
-    assert.match(las("app", "page.tsx"), /className="hem2"/);
-    assert.match(las("app", "butik", "page.tsx"), /className="butik2"/);
-    assert.match(las("components", "price-hub-page.tsx"), /className="butik2 pris2"/);
-  });
-
-  it("regeln med ram står efter grundens, och före auktionens kort", () => {
-    assert.ok(css.indexOf(block) > css.indexOf(".prod .pimg{aspect-ratio:1;"));
-    assert.ok(css.indexOf(block) < css.indexOf(".prod.auction-card{"));
+    const block = css.slice(css.indexOf(start)).slice(0, css.slice(css.indexOf(start)).indexOf("\n}") + 2);
+    assert.match(block, /\.prod:not\(\.auction-card\)\{padding-bottom:18px\}/);
+    assert.match(block, /\.prod:not\(\.auction-card\) \.pbody\{padding:12px 4px 0\}/);
+    assert.match(block, /\.prod:not\(\.auction-card\) \.pname\{font-size:15px\}/);
+    assert.match(block, /\.prod \.pname-detalj\{font-size:13px\}/);
+    // Luften runt fotot är densamma i varje bredd: bildens bredd räknas ur den
+    // (lib/bild-sizes.ts), så den får inte ändras i sidled här.
+    assert.doesNotMatch(block, /padding(-left|-right|-inline)?:[^;}]*;?[^}]*\}\s*\.prod:not\(\.auction-card\) \.pimg/);
+    // Efter grunden, så att den vinner, och före auktionens kort.
+    assert.ok(css.indexOf(start) > css.indexOf(".prod .pname-detalj{"));
+    assert.ok(css.indexOf(start) < css.indexOf(".prod.auction-card{"));
   });
 });
 
-// Mätt på riktiga telefoner 2026-11-20: Safari på iPhone visade plattan vit,
-// också på startsidan, där Chromium och Samsung Internet visade den beige.
-// Sedan 2026-11-25 är plattan vit i grunden, så mobilen behöver inget eget
-// block: 880 px och smalare har grundens vita platta, utan ram.
-describe("på mobilen är plattan vit utan ram, i alla webbläsare (2026-11-20)", () => {
-  it("mobilen har inget eget block för plattan: grunden är redan vit", () => {
-    assert.doesNotMatch(css, /@media\(max-width:880px\)\{\n  \.prod:not\(\.auction-card\):not\(\.blogg-kort\) \.pimg\{/);
+describe("namnet i två delar: vad varan är, och detaljerna i grått under", () => {
+  it("kortet skriver delarna i ordning, med skiljetecknet dolt mellan dem", () => {
+    assert.match(kort, /import \{ delaNamn, radDelar \} from "\.\.\/lib\/kort-namn";/);
+    assert.match(kort, /const namn = delaNamn\(p\.name\);/);
+    // ☠️ Hjärtat läser .pname, och länkens text är det Google läser: delarna och
+    // skiljetecknet ska ligga i .pname, i den ordningen och utan något emellan.
+    assert.match(kort, /<div className="pname">\s*<span className="pname-rubrik"><Rader text=\{namn\.rubrik\} \/><\/span>\s*\{namn\.detalj && \(\s*<>\s*<span className="sr-only">\{namn\.skilje\}<\/span>\s*<span className="pname-detalj"><Rader text=\{namn\.detalj\} \/><\/span>\s*<\/>\s*\)\}\s*<\/div>/);
   });
 
-  it("ramen finns bara från 881 px: ingen annan regel ger plattan en ram", () => {
-    const ramar = css.match(/[^{}]*\.pimg\{[^}]*border:[^}]*\}/g) ?? [];
-    assert.deepEqual(ramar.map((r) => r.trim()), [".prod:not(.auction-card):not(.blogg-kort) .pimg{border:1px solid var(--line)}"]);
+  it('"2-i-1" och "4-pack" bryts inte mitt i', () => {
+    assert.match(kort, /const Rader = \(\{ text \}: \{ text: string \}\) => radDelar\(text\)\.map\(\(del, i\) => \(del\.sort \? <span className=\{del\.sort\} key=\{i\}>\{del\.text\}<\/span> : del\.text\)\);/);
+    assert.match(css, /\.prod \.ihop\{white-space:nowrap\}/);
+  });
+
+  // Mätt 2026-12-31 på alla 15 354 namn: inget kapas på en telefon från 360 px
+  // eller på datorn. Med en rad mindre i varje del kapades 9 namn på en iPhone
+  // och 75 på 360 px, och med hela namnet i en vikt och fyra rader 9,3 %.
+  it("första delen får fem rader och detaljerna fyra, så att inget namn kapas", () => {
+    assert.match(css, /\.prod \.pname\{font-size:var\(--text-sm\);font-weight:600;line-height:1\.35;overflow-wrap:break-word;transition:color \.2s\}/);
+    // text-wrap:balance: inget ensamt "cm" på sista raden, och aldrig en rad till.
+    assert.match(css, /\.prod \.pname-rubrik,\.prod \.pname-detalj\{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;text-wrap:balance\}/);
+    assert.match(css, /\.prod \.pname-rubrik\{-webkit-line-clamp:5\}/);
+    // Det långa ordet är en egen ruta: det avstavas bara när det är bredare än
+    // kortet. Safari på iOS 14–16 kan bara -webkit-hyphens.
+    assert.match(css, /\.prod \.avstava\{display:inline-block;max-width:100%;-webkit-hyphens:auto;hyphens:auto\}/);
+    assert.match(css, /\.prod \.pname-detalj\{-webkit-line-clamp:4;margin-top:3px;font-size:12\.5px;font-weight:400;line-height:1\.3;color:var\(--soft\)\}/);
+    // Samma kort överallt: listorna har ingen egen gräns längre.
+    assert.doesNotMatch(css, /\.shoplista \.prod \.pname/);
+    assert.match(las("components", "shopbrowser.tsx"), /className=\{`prodgrid listgrid shoplista\$\{vantar \? " is-vantar" : ""\}`\}/);
+  });
+});
+
+// Mätt 2026-12-31 på 320 px (en gammal iPhone SE): "30-dagarspris 1 139 kr" gick
+// 4–7 px in i kortets luft. Raden får bryta före beloppet, aldrig mitt i det.
+describe("det tidigare priset ryms i kortet på varje telefon", () => {
+  it("raden får bryta, beloppet hålls ihop", () => {
+    assert.match(css, /\.prod \.pprice-old\{white-space:normal\}/);
+    assert.match(css, /\.prod \.pprice-old s\{white-space:nowrap\}/);
+    assert.ok(css.indexOf(".prod .pprice-old{") > css.indexOf(".pprice-old{font-size:"));
+  });
+});
+
+describe("Fri frakt under priset", () => {
+  it("raden följer kassans regel och kortets lägsta pris", () => {
+    assert.match(kort, /import \{ fraktKort \} from "\.\.\/lib\/shipping";/);
+    assert.match(kort, /const frakt = fraktKort\(p\.hasRange \? p\.priceFromNum : p\.priceNum\);/);
+    // En slutsåld vara går inte att köpa: där säger raden inget.
+    assert.match(kort, /\{p\.inStock && <span className=\{frakt\.fri \? "pfrakt fri" : "pfrakt"\}>\{frakt\.text\}<\/span>\}/);
+    // Sist i kortet, efter priset.
+    assert.ok(kort.indexOf('"pfrakt fri"') > kort.indexOf('className="pprice-old"'));
+  });
+
+  it("fri frakt är grön med en bock, gränsen är grå utan", () => {
+    assert.match(css, /\.prod \.pfrakt\{display:flex;align-items:center;gap:5px;margin-top:5px;font-size:var\(--text-xs\);line-height:1\.3;color:var\(--soft\)\}/);
+    // Samma gröna som "I lager" i produktsidans leveransruta.
+    assert.match(css, /\.prod \.pfrakt\.fri\{font-weight:600;color:#157a43\}/);
+    assert.match(css, /\.delivery-callout-stock\{color:#157a43;/);
+    assert.match(css, /\.prod \.pfrakt\.fri::before\{content:"";[^}]*-webkit-mask:url\("data:image\/svg\+xml,[^"]+"\)[^}]*mask:url\("data:image\/svg\+xml,[^"]+"\)[^}]*background:currentColor/);
+  });
+});
+
+describe("märkena och hjärtat i fotots hörn", () => {
+  const tal = (re: RegExp) => Number(css.match(re)?.[1]);
+  const kant = tal(/\.prod:not\(\.auction-card\) \.wl-heart\{top:4px;right:(\d+)px\}/);
+
+  it("hjärtats tryckyta på 44 px ryms i fotot, som skär av det som sticker ut", () => {
+    const hjarta = tal(/\.wl-heart\{[^}]*width:(\d+)px/);
+    const utanfor = tal(/\.wl-heart::after\{content:"";position:absolute;inset:-(\d+)px\}/);
+    assert.equal(hjarta + 2 * utanfor, 44);
+    assert.ok(kant >= utanfor, `${kant} px från kanten, tryckytan går ${utanfor} px utanför hjärtat`);
+  });
+
+  // ☠️ Fotot är 20 px smalare än kortet. Med märket 10 px in gick "Endast 3 kvar"
+  // in under hjärtat på varje telefon. Märket är 98 px brett (mätt 2026-12-30,
+  // 12 px fet text och 8 px luft på var sida).
+  it("Endast X kvar når inte hjärtat på någon telefon", () => {
+    assert.match(css, /\.prod:not\(\.auction-card\) :is\(\.sale-badge,\.low-stock-badge,\.oos-badge\)\{top:4px;left:4px\}/);
+    assert.match(css, /\.prod :is\(\.low-stock-badge,\.oos-badge\)\{padding:5px 8px\}/);
+    const foto = (vw: number) => (vw - 32 - 12) / 2 - 20;
+    for (const vw of [375, 384, 390, 393, 402, 412, 430, 440]) assert.ok(4 + 98 < foto(vw) - kant - 36, `${vw} px`);
+    // På de minsta står bara antalet: "3 kvar".
+    assert.ok(4 + 98 >= foto(360) - kant - 36);
+    assert.match(css, /@media\(max-width:374px\)\{\.prod \.kvar-endast\{display:none\}\}/);
+    assert.match(kort, /<span className="low-stock-badge"><span className="kvar-endast">Endast <\/span>\{p\.stockQuantity\} kvar<\/span>/);
+  });
+
+  // Till 2026-12-30 låg märkena på samma plats, och "Endast 3 kvar" täckte "Rea".
+  it("Rea och Endast X kvar står under varandra", () => {
+    // Lika stark som regeln ovanför och efter den, så att den vinner.
+    assert.match(css, /\.prod:not\(\.auction-card\) \.sale-badge\+\.low-stock-badge\{top:34px\}/);
+    assert.ok(css.indexOf(".sale-badge+.low-stock-badge{") > css.indexOf(":is(.sale-badge,.low-stock-badge,.oos-badge){"));
   });
 });
 
 describe("Fyndauktionens kort är kvar som kort med ram", () => {
   it("har grundens gamla värden under en egen väljare", () => {
-    assert.match(css, /\.prod\.auction-card\{border:1px solid var\(--line\);border-radius:var\(--r-lg\);overflow:hidden;background:#fff;transition:transform \.25s,box-shadow \.25s;box-shadow:var\(--e1\)\}/);
+    // padding:0 och namnets två rader står här sedan grunden fick luft och två delar.
+    assert.match(css, /\.prod\.auction-card\{padding:0;border:1px solid var\(--line\);border-radius:var\(--r-lg\);overflow:hidden;background:#fff;transition:transform \.25s,box-shadow \.25s;box-shadow:var\(--e1\)\}/);
+    assert.match(css, /\.prod\.auction-card \.pname\{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden\}/);
     assert.match(css, /@media \(hover:hover\)\{\.prod\.auction-card:hover\{transform:translateY\(-5px\);box-shadow:var\(--e3\)\}\}/);
-    assert.match(css, /\.prod\.auction-card \.pimg\{border-radius:0;background:var\(--surface-2\);isolation:auto;transition:none\}/);
+    assert.match(css, /\.prod\.auction-card \.pimg\{border-radius:0;background:var\(--surface-2\);isolation:auto\}/);
     assert.match(css, /\.prod\.auction-card \.pbody\{padding:16px\}/);
     assert.match(las("components", "auction-card.tsx"), /className=\{`prod auction-card a-card\$\{a\.img2 \? "" : " noswap"\}`\}/);
   });

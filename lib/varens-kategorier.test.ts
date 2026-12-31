@@ -36,7 +36,7 @@ const NYA: Record<string, Ny> = {
     google: 1113, nod: "Sporting Goods > Athletics > Soccer > Soccer Goals",
   },
   "rutschkanor": {
-    namn: "Rutschkanor", avdelning: "Barn & Familj", rubrik: "Barnrum & utelek", ord: /rutschkana/i,
+    namn: "Rutschkanor", avdelning: "Barn & Familj", rubrik: "Utelek", ord: /rutschkana/i,
     google: 2867, nod: "Toys & Games > Outdoor Play Equipment > Slides",
   },
   "dieselvarmare": {
@@ -77,23 +77,23 @@ const NYA: Record<string, Ny> = {
     google: 502973, nod: "Hardware > Fencing & Barriers > Fence Panels",
   },
   "hammockar": {
-    namn: "Hammockar", avdelning: "Trädgård & Utemöbler", rubrik: "Uteplats", ord: /hammock/i,
+    namn: "Hammockar", avdelning: "Trädgård & Utemöbler", rubrik: "Utemöbler", ord: /hammock/i,
     google: 718, nod: "Home & Garden > Lawn & Garden > Outdoor Living > Porch Swings",
   },
   "hangmattor-hangstolar": {
-    namn: "Hängmattor & hängstolar", avdelning: "Trädgård & Utemöbler", rubrik: "Uteplats", ord: /hängmatta/i,
+    namn: "Hängmattor & hängstolar", avdelning: "Trädgård & Utemöbler", rubrik: "Utemöbler", ord: /hängmatta/i,
     google: 7197, nod: "Furniture > Chairs > Hanging Chairs",
   },
   "solsangar-solstolar": {
-    namn: "Solsängar & solstolar", avdelning: "Trädgård & Utemöbler", rubrik: "Uteplats", ord: /solsäng/i,
+    namn: "Solsängar & solstolar", avdelning: "Trädgård & Utemöbler", rubrik: "Utemöbler", ord: /solsäng/i,
     google: 4105, nod: "Furniture > Outdoor Furniture > Outdoor Seating > Sunloungers",
   },
   "studsmattor": {
-    namn: "Studsmattor", avdelning: "Barn & Familj", rubrik: "Barnrum & utelek", ord: /studsmatta/i,
+    namn: "Studsmattor", avdelning: "Barn & Familj", rubrik: "Utelek", ord: /studsmatta/i,
     google: 1738, nod: "Toys & Games > Outdoor Play Equipment > Trampolines",
   },
   "gungstallningar": {
-    namn: "Gungställningar", avdelning: "Barn & Familj", rubrik: "Barnrum & utelek", ord: /gungställning/i,
+    namn: "Gungställningar", avdelning: "Barn & Familj", rubrik: "Utelek", ord: /gungställning/i,
     google: 6271, nod: "Toys & Games > Outdoor Play Equipment > Swing Sets & Playsets",
   },
   "talt": {
@@ -118,7 +118,7 @@ const NYA: Record<string, Ny> = {
     google: 5714, nod: "Home & Garden > Household Supplies > Storage & Organization > Clothing & Closet Storage > Closet Organizers & Garment Racks",
   },
   "gungstolar": {
-    namn: "Gungstolar", avdelning: "Möbler", rubrik: "Vardagsrum", ord: /gungstol/i,
+    namn: "Gungstolar", avdelning: "Möbler", rubrik: "Soffor & fåtöljer", ord: /gungstol/i,
     google: 2002, nod: "Furniture > Chairs > Rocking Chairs",
   },
   "brevlador-paketlador": {
@@ -130,11 +130,11 @@ const NYA: Record<string, Ny> = {
     google: 2465, nod: "Hardware > Tools > Paint Tools > Paint Sprayers",
   },
   "diskhoar-diskbankar": {
-    namn: "Diskhoar & diskbänkar", avdelning: "Bygg & Renovering", rubrik: "VVS & el", ord: /diskho/i,
+    namn: "Diskhoar & diskbänkar", avdelning: "Bygg & Renovering", rubrik: "Badrum & kök", ord: /diskho/i,
     google: 2757, nod: "Hardware > Plumbing > Plumbing Fixtures > Sinks > Kitchen & Utility Sinks",
   },
   "ismaskiner": {
-    namn: "Ismaskiner", avdelning: "Kök & Husgeråd", rubrik: "Apparater", ord: /ismaskin/i,
+    namn: "Ismaskiner", avdelning: "Kök & Husgeråd", rubrik: "Kyla & glass", ord: /ismaskin/i,
     google: 4161, nod: "Home & Garden > Kitchen & Dining > Kitchen Appliances > Ice Makers",
   },
   "hundtrappor-hundramper": {
@@ -315,7 +315,7 @@ test("rutan sist i guiden leder dit guiden handlar om", async () => {
   for (const [slug, kategori] of [
     ["terrassvarmare-kopguide-2026", "terrassvarmare-infravarmare"],
     ["smarta-forvaringslosningar-sma-lagenheter", "garderober-kladstall"],
-    ["verktyg-for-nyborjare", "verktyg-hemmafix"],
+    ["verktyg-for-nyborjare", "verktyg-maskiner"],
     ["fynda-smart-online", "alla"],
     ["paviljong-kopguide-2026", "paviljonger"],
     ["uppblasbart-talt-kopguide-2026", "talt"],

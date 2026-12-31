@@ -31,6 +31,7 @@ import { listOversikt, type ListOversikt } from "./list-overview";
 import { listaUrl, type ListNyckel } from "./list-key";
 import { specOversikt, type FacettDef, type Nyckel, type SpecFacett } from "./spec-facets";
 import { facetterFor } from "./spec-config";
+import { moderFor } from "./typsidor";
 
 export type { ListNyckel };
 
@@ -106,7 +107,10 @@ export async function listaFor(nyckel: ListNyckel, dagMs: number): Promise<Produ
  * Tom för listor över hela sortimentet.
  */
 export function specDefsFor(active: Collection, collections: Collection[]): FacettDef[] {
-  const foraldrar: string[] = [];
+  // En typsida (lib/typsidor.ts) ärver sin samling före avdelningen:
+  // Bäddsoffor får soffornas filter, inte hela Möblers.
+  const moder = moderFor(active, collections);
+  const foraldrar: string[] = moder ? [moder.slug] : [];
   let c: Collection | undefined = active;
   for (let i = 0; i < 5 && c?.parentId; i++) {
     c = collections.find((x) => x.id === c!.parentId);

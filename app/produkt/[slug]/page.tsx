@@ -13,12 +13,13 @@ import { attachRatings } from "../../../lib/review-aggregates";
 import { getProduct, getProducts, getCollections, dedupeProducts, forListings, type Product } from "../../../lib/products";
 import { BUTIKENS_MARKE, varumarke } from "../../../lib/varumarke";
 import { valjBrodsmula } from "../../../lib/breadcrumb-category";
+import { modrarFor, sortklass } from "../../../lib/typsidor";
 import { categoryIndexable, seoAntalPerKategori } from "../../../lib/category-threshold";
 import { pickRelated, SAMMA_TYP } from "../../../lib/related-pick";
 import { forslagILager, I_RUTAN, I_SEKTIONEN, nedanfor } from "../../../lib/slut-forslag";
 import { slutsaldaNu } from "../../../lib/lager-nu";
 import { listPris } from "../../../lib/price-range";
-import { produktGrannar } from "../../../lib/product-neighbours";
+import { produktGrannar, type Hemvist } from "../../../lib/product-neighbours";
 import { ProductBrowse } from "../../../components/product-browse";
 import { harMattVal, mattUppgifter } from "../../../lib/spec-facets";
 import { mattFoto } from "../../../lib/foto-matt";
@@ -57,6 +58,9 @@ import "./gowish.css";
 // minut (mätt 2026-09-30, ~24 000 ombyggnader per dygn). Reservdata förkortar
 // livslängden till fem minuter via lib/kort-livslangd.ts, med flit.
 export const revalidate = 86400;
+
+/** Brödsmulans val per vara. Nyckeln är katalogen: en ny hämtning räknar om. */
+const HEMVISTER = new WeakMap<readonly Product[], Map<string, Hemvist>>();
 // dynamicParams=true: produkter utanför generateStaticParams (long-tail + nya
 // efter deploy) renderas on-demand vid första träffen och cachas sen.
 export const dynamicParams = true;
@@ -111,15 +115,18 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   }
 
   const cols = await getCollections();
-  // Brödsmulans/JSON-LD:ns kategorier: avdelning och den smalaste indexerbara
-  // underkategorin (lib/breadcrumb-category.ts) — men ALDRIG promo-/rotkollektioner
+  // Brödsmulans/JSON-LD:ns kategorier: avdelning, samling och varans sort
+  // (lib/breadcrumb-category.ts, lib/typsidor.ts) — men ALDRIG promo-/rotkollektioner
   // (All Products, REA, Populära). Avdelningen används för synlig brödsmula,
   // breadcrumb-JSON-LD OCH GA4-kategori, så alla tre är konsekventa. Faller
   // tillbaka på "Butik" (visuellt) / utelämnas (JSON-LD) om produkten saknar en
   // riktig kategori.
-  const ownCats = (p.collectionIds || [])
-    .map((id) => cols.find((c) => c.id === id))
-    .filter((c): c is (typeof cols)[number] => c !== undefined && !NAV_EXCLUDED.has(c.name));
+  const kategoriPer = new Map(cols.map((c) => [c.id, c]));
+  const egnaKategorier = (ids: string[] | undefined) =>
+    (ids || [])
+      .map((id) => kategoriPer.get(id))
+      .filter((c): c is (typeof cols)[number] => c !== undefined && !NAV_EXCLUDED.has(c.name));
+  const ownCats = egnaKategorier(p.collectionIds);
   // navCols, inte cols: promo-kollektionerna (REA, Populära, All Products) är
   // föräldralösa och hade annars kunnat bli "avdelningen" för en produkt som
   // ligger i dem — samma NAV_EXCLUDED-filter som ownCats redan går igenom.
@@ -127,7 +134,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   // Hela katalogen behövs ändå längre ner (relaterade, bläddring). Den är
   // modulcachad, så att hämta den redan här kostar inget extra anrop.
   const all = await getProducts();
-  const brodsmula = valjBrodsmula(ownCats, navCols, seoAntalPerKategori(forListings(all), all, cols), categoryIndexable);
+  const antalPerSida = seoAntalPerKategori(forListings(all), all, cols);
+  const brodsmulaFor = (egna: typeof cols, namn: string) =>
+    valjBrodsmula(egna, navCols, antalPerSida, categoryIndexable, { namn, sortklass, modrarFor });
+  const brodsmula = brodsmulaFor(ownCats, p.name);
   // Produkttextens länkar till syskon som slagits ihop eller fått ny adress
   // ritas med målets adress, så att länken inte går genom en omdirigering
   // (lib/interna-lankar.ts). Uppslaget görs bara för länkar vars slug inte är
@@ -143,6 +153,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   // FAQ och säkerhetsraderna läser den som den är (p.descriptionHtml).
   const beskrivningHtml = delaLangaStyckenIHtml(descriptionHtml);
   const primaryCol = brodsmula.avdelning;
+  const moderCol = brodsmula.moder;
   const subCol = brodsmula.underkategori;
 
   // Riktiga importerade kundrecensioner (social proof + schema.org). Tom om inga.
@@ -353,8 +364,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   ];
   if (primaryCol) {
     breadcrumbItems.push({ "@type": "ListItem", position: 2, name: primaryCol.name, item: `https://www.fyndplats.se/kategori/${primaryCol.slug}` });
-    if (subCol) {
-      breadcrumbItems.push({ "@type": "ListItem", position: 3, name: subCol.name, item: `https://www.fyndplats.se/kategori/${subCol.slug}` });
+    for (const kategori of [moderCol, subCol]) {
+      if (kategori) breadcrumbItems.push({ "@type": "ListItem", position: breadcrumbItems.length + 1, name: kategori.name, item: `https://www.fyndplats.se/kategori/${kategori.slug}` });
     }
     breadcrumbItems.push({ "@type": "ListItem", position: breadcrumbItems.length + 1, name: p.name, item: `https://www.fyndplats.se/produkt/${p.slug}` });
   } else {
@@ -423,7 +434,22 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   // cols bygger avdelningens alla avsnitt.
   //
   // navCols, inte cols: se ovan.
-  const grannar = produktGrannar(navCols, ownCats, all, p.slug, dedupeProducts);
+  //
+  // RADEN FÖLJER BRÖDSMULAN (runda S20): varje vara ligger i sin brödsmulas
+  // avdelning och i avsnittet för dess sort, så att "3 av 57 i Barstolar" och
+  // brödsmulan pekar på samma sida. Valet räknas en gång per hämtad katalog.
+  let hemvister = HEMVISTER.get(all);
+  if (!hemvister) HEMVISTER.set(all, (hemvister = new Map()));
+  const hemvistFor = (q: Product): Hemvist => {
+    let h = hemvister.get(q.id);
+    if (!h) {
+      const v = brodsmulaFor(egnaKategorier(q.collectionIds), q.name);
+      h = { avdelning: v.avdelning?.id ?? null, avsnitt: v.underkategori?.id ?? null };
+      hemvister.set(q.id, h);
+    }
+    return h;
+  };
+  const grannar = produktGrannar(navCols, ownCats, all, p.slug, dedupeProducts, hemvistFor);
 
   // Korskategori-upptäckt: länka vidare till övriga HUVUDavdelningar (exkl. produktens
   // egen). Bara giltiga /kategori/{slug} → noll 404. Samma on-brand chips som kategorisidan.
@@ -513,6 +539,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           {primaryCol ? (
             <>
               <a href={`/kategori/${primaryCol.slug}`}>{primaryCol.name}</a> <span>/</span>{" "}
+              {moderCol && (
+                <><a href={`/kategori/${moderCol.slug}`}>{moderCol.name}</a> <span>/</span> </>
+              )}
               {subCol && (
                 <><a href={`/kategori/${subCol.slug}`}>{subCol.name}</a> <span>/</span> </>
               )}

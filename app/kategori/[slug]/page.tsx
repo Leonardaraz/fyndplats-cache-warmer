@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { kategoriIMening } from "../../../lib/kategori-i-mening";
 import Image from "next/image";
 import { jsonLdString } from "../../../lib/seo";
@@ -8,6 +9,7 @@ import { kategoriProdukter, listaForSidan, ordnaKategorin, slutsaldaIKategorin, 
 import { currentDayMs } from "../../../lib/sort-products";
 import { CategoryDropdown } from "../../../components/categorydropdown";
 import { ShopBrowser } from "../../../components/shopbrowser";
+import { Sasongsslut } from "../../../components/sasongsslut";
 import { ProductIndex } from "../../../components/product-index";
 import { pageMeta } from "../../../lib/seo";
 import { MOSAIC_DENYLIST, categoryHero, KATEGORI_HERO_PRODUKT } from "../../../lib/category-groups";
@@ -18,6 +20,8 @@ import { categoryProgrammaticLinks, blogLinksForPage } from "../../../lib/seo/pr
 import { ProgCrossLinks } from "../../../components/programmatic";
 import { PrefetchLink } from "../../../components/prefetch-link";
 import { categoryIndexable, seoAntalPerKategori } from "../../../lib/category-threshold";
+import { MENY_BILD_VAL } from "../../../lib/meny-bild-val";
+import { moderFor, typerUnder } from "../../../lib/typsidor";
 import { BILDRAD_PA_PROV, bildradItemList } from "../../../lib/seo/item-list";
 
 // ISR: kategorisidorna förgenereras (generateStaticParams) men regenereras i
@@ -76,11 +80,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 /**
  * Kategorins bästa produktbild: den valda produkten i KATEGORI_HERO_PRODUKT,
- * annars den högst poängsatta bilden som inte är bortvald. Används för heron
+ * annars menyns granskade bild (lib/meny-bild-val.ts), annars den högst
+ * poängsatta bilden som inte är bortvald. Används för heron
  * och för underkategoriernas chips.
  */
 function produktBild(slug: string, lista: { slug: string; img: string; imageScore: number }[]): string {
-  const vald = KATEGORI_HERO_PRODUKT[slug];
+  const vald = KATEGORI_HERO_PRODUKT[slug] ?? MENY_BILD_VAL[slug];
   return (
     (vald ? lista.find((p) => p.slug === vald && p.img)?.img : "") ||
     [...lista]
@@ -125,9 +130,14 @@ export default async function Kategori({ params }: { params: Promise<{ slug: str
   // A–Ö-listan längst ner. Avdelningarna listar bara varorna som saknar
   // underkategori; resten står på sin underkategoris sida (lib/slutsalda-lankar.ts).
   const alfabetet = utanUnderkategori(list, active, collections, products, allProducts);
-  const slutsalda = utanUnderkategori(slutsaldaIKategorin(active, collections, allProducts), active, collections, products, allProducts);
-  // Förälder (om detta är en subkategori) → för brödsmulor.
+  const allaSlutsalda = slutsaldaIKategorin(active, collections, allProducts);
+  const slutsalda = utanUnderkategori(allaSlutsalda, active, collections, products, allProducts);
+  // Brödsmulan: avdelningen, samlingen (lib/typsidor.ts) och sidan själv.
+  // Samlingen står alltid med här, för en typsida hör alltid till sin samling.
+  // På varans egen sida visas den bara när varan också ligger där.
   const parent = active.parentId ? collections.find((c) => c.id === active.parentId) : undefined;
+  const moder = moderFor(active, collections);
+  const stig = [parent, moder, active].filter((c) => c !== undefined);
   // Programmatiska SEO-länkar för kategorin (pris-tiers + bäst-i-test) — bara
   // giltiga sidor, så aldrig en länk till 404.
   const progLinks = await categoryProgrammaticLinks(active.slug);
@@ -146,9 +156,13 @@ export default async function Kategori({ params }: { params: Promise<{ slug: str
   // Underkategorier till den kategori sidan visar → chips i filterpanelen.
   // Antalet räknas ur samma produktlista sidan renderar, så siffran är ett
   // löfte som håller vid klicket.
-  const subs = collections
-    .filter((c) => c.parentId === active.id)
-    .sort((a, b) => a.index - b.index)
+  // En samling visar sina typer (Skrivbord → Hörnskrivbord och Höj- & sänkbara).
+  // På avdelningen kommer typerna efter samlingarna, som är de knappar som syns
+  // före "Visa alla".
+  const barn = active.parentId ? typerUnder(active, collections) : collections.filter((c) => c.parentId === active.id);
+  const subs = [...barn]
+    .sort((a, b) =>
+      Number(moderFor(a, collections) !== undefined) - Number(moderFor(b, collections) !== undefined) || a.index - b.index)
     .map((c) => ({
       name: c.name,
       slug: c.slug,
@@ -180,7 +194,7 @@ export default async function Kategori({ params }: { params: Promise<{ slug: str
   // Hero-bild: curated Unsplash-lifestyle per huvudkategori (categoryHero), annars
   // den högst bild-poängsatta non-denylisted produktbilden i kategorin.
   const curatedHero = categoryHero(active.name);
-  const heroImg = curatedHero || produktBild(active.slug, catList);
+  const heroImg = curatedHero || produktBild(active.slug, catList.length > 0 ? catList : allaSlutsalda);
   // Föll vi tillbaka på en produktbild (subkategori)? Då renderas heron i en
   // 4:3-ram med object-fit:cover (is-product) så den kvadratiska produktbilden
   // centreras balanserat — varken inzoomad eller hopkrympt med bakgrund runtom.
@@ -191,8 +205,7 @@ export default async function Kategori({ params }: { params: Promise<{ slug: str
   const crumbItems = [
     { "@type": "ListItem", position: 1, name: "Hem", item: "https://www.fyndplats.se/" },
     { "@type": "ListItem", position: 2, name: "Butik", item: "https://www.fyndplats.se/butik" },
-    ...(parent ? [{ "@type": "ListItem", position: 3, name: parent.name, item: `https://www.fyndplats.se/kategori/${parent.slug}` }] : []),
-    { "@type": "ListItem", position: parent ? 4 : 3, name: active.name, item: `https://www.fyndplats.se/kategori/${active.slug}` },
+    ...stig.map((c, i) => ({ "@type": "ListItem", position: i + 3, name: c.name, item: `https://www.fyndplats.se/kategori/${c.slug}` })),
   ];
   const breadcrumbLd = {
     "@context": "https://schema.org",
@@ -259,7 +272,9 @@ export default async function Kategori({ params }: { params: Promise<{ slug: str
                 components/site.tsx) körs bara vid en hel sidladdning. */}
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
             <a href="/">Hem</a> <span>/</span> <PrefetchLink href="/butik">Butik</PrefetchLink> <span>/</span>
-            {parent && (<><PrefetchLink href={`/kategori/${parent.slug}`}>{parent.name}</PrefetchLink> <span>/</span> </>)}
+            {stig.slice(0, -1).map((c) => (
+              <Fragment key={c.id}><PrefetchLink href={`/kategori/${c.slug}`}>{c.name}</PrefetchLink> <span>/</span> </Fragment>
+            ))}
             <em>{active.name}</em>
           </nav>
           <div className="kat-hero-grid">
@@ -311,7 +326,11 @@ export default async function Kategori({ params }: { params: Promise<{ slug: str
               — samma verktyg som /alla-produkter. (Audit 2026-06-02 #7) */}
           {/* Sidan bär de första korten och en sammanfattning för filtren;
               resten hämtar ShopBrowser från /api/lista (lib/list-pages.ts). */}
-          <ShopBrowser {...listaForSidan(list, `kategori/${active.slug}`, specDefsFor(active, collections))} dayMs={dagMs} subs={subs} />
+          {list.length === 0 ? (
+            <Sasongsslut namn={active.name} products={allaSlutsalda} />
+          ) : (
+            <ShopBrowser {...listaForSidan(list, `kategori/${active.slug}`, specDefsFor(active, collections))} dayMs={dagMs} subs={subs} />
+          )}
 
           {/* Crawlbart A–Ö-index för kategorin: gridden visar 24 (perf-gräns) och
               på statiskt renderade kategorisidor saknas "Visa fler"-knappen helt

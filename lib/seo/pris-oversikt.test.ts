@@ -268,7 +268,7 @@ describe("Visa fler och miniatyrerna är inkopplade", () => {
     const kategori = regex("KATEGORI");
     assert.deepEqual(oversikt.exec("500-1")?.slice(1), ["500", "1"]);
     assert.deepEqual(kategori.exec("1000-hobby-musik-1")?.slice(1), ["1000", "hobby-musik", "1"]);
-    assert.deepEqual(kategori.exec("200-bil-cykel-12")?.slice(1), ["200", "bil-cykel", "12"]);
+    assert.deepEqual(kategori.exec("200-bil-slap-12")?.slice(1), ["200", "bil-slap", "12"]);
     // Översiktens nyckel tas först; den har bara två led och är aldrig en kategori.
     assert.equal(kategori.exec("1000-2"), null);
     for (const fel of ["1000-hobby-musik", "1000--1", "1000-Hobby-1", "1000-hobby_musik-1", "1000-hobby-musik-1&x=1", "x-hobby-1"]) {

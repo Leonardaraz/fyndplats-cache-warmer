@@ -77,15 +77,18 @@ describe("den varma plattan är borta ur stilen", () => {
 
 describe("produktkortet: vit platta på varje sida", () => {
   it("plattan är vit i grunden, och ingen sida skriver över den", () => {
-    assert.match(globals, /\.prod \.pimg\{[^}]*background:#fff;/);
+    assert.match(globals, /\.prod \.pimg\{[^}]*background:#fff[;}]/);
     const egna = valjareMed(globals, /background:/).filter((v) => /\.pimg$/.test(v) && v !== ".prod .pimg");
     // Fyndauktionens kort har fotot kant i kant: dess botten syns bara medan fotot laddar.
     assert.deepEqual(egna, [".prod.auction-card .pimg"]);
     for (const css of [start, butik, pris]) assert.doesNotMatch(css, /\.pimg\b/);
   });
 
-  it("på datorn har plattan en tunn ram, också på startsidan och /butik", () => {
-    assert.match(globals, /@media\(min-width:881px\)\{\n  \.prod:not\(\.auction-card\):not\(\.blogg-kort\) \.pimg\{border:1px solid var\(--line\)\}\n\}/);
+  // Datorn hade en tunn ram runt fotot (Leonard 2026-11-19). Sedan 2026-12-30 är
+  // hela kortet vitt med en mjuk skugga (lib/produktkortet.test.ts), på varje sida.
+  it("kortet är vitt med skugga och plattan har ingen ram, på varje sida", () => {
+    assert.match(globals, /\.prod\{[^}]*background:#fff;box-shadow:var\(--e-kort\)\}/);
+    for (const [fil, css] of STILAR) assert.deepEqual(valjareMed(css, /(^|;)\s*border:/).filter((v) => /\.pimg$/.test(v)), [], fil);
     assert.doesNotMatch(globals, /:is\(\.hem2,\.butik2\)/);
   });
 });
