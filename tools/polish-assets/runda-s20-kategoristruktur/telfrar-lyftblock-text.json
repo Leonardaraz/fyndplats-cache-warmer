@@ -1,0 +1,33 @@
+{
+  "slug": "telfrar-lyftblock",
+  "namn": "Telfrar & lyftblock",
+  "seo": {
+    "title": "Telfer, lyftblock & kättingtalja – el och hand",
+    "description": "Elektriska telfrar med fjärrkontroll, handtelfrar, spaklyftblock, taljor och balkvagnar för verkstad, garage och bygge, för både 230 V och trefas."
+  },
+  "content": {
+    "intro": [
+      "Det som är för tungt att lyfta ska inte lyftas med ryggen. Här finns eltelfrar med handkontroll eller fjärr, handtelfrar med kätting, spaklyftblock som drar och lyfter åt alla håll, balkvagnar som rullar lasten längs en I-balk och taljor med rep.",
+      "Räkna baklänges från taket. Balken eller bjälken måste klara lasten plus telferns egen vikt, och oftast är det den som är den svaga länken. Kontrollera lyfthöjden från golv till krok. Tung last kräver trefas, medan verkstaden hemma klarar sig på vanligt uttag.",
+      "Kättingens klass talar om hur starkt stålet är, G80 är standard för lyft. En handtelfer håller lasten med en broms som slår till när du släpper kättingen. Gå aldrig under en hängande last och lyft aldrig människor.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Vad är skillnaden mellan telfer och spaklyftblock?",
+        "a": "En telfer hänger i taket och lyfter rakt upp. Ett spaklyftblock har en spak i stället för en lång kätting och kan också dra i sidled, till exempel för att spänna ihop eller flytta något en kort bit."
+      },
+      {
+        "q": "Hur stor telfer behöver jag för en bilmotor?",
+        "a": "En personbilsmotor med låda väger sällan över 300 kg, men välj minst 500 kg för marginalen. Kontrollera att takbalken klarar vikten, annars är en motorlyft på golvet säkrare."
+      },
+      {
+        "q": "Behöver en telfer besiktigas?",
+        "a": "Ja, om den används i arbetet. Då gäller Arbetsmiljöverkets regler om kontroll av lyftanordningar. Hemma bör du ändå syna kätting, krok och spärr inför varje lyft och byta det som är slitet."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "Varorna lästa en och en i sortimentet 2026-12-30."
+  }
+}

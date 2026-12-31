@@ -1,0 +1,33 @@
+{
+  "slug": "cyklar-cykeltillbehor",
+  "namn": "Cyklar & cykeltillbehör",
+  "seo": {
+    "title": "Cykeltillbehör – mountainbike, dam- & barncykel",
+    "description": "Mountainbikes, cruisercyklar, damcyklar och barncyklar, cykelkärror och cykelställ, cykelväskor, cykellås, cykelpumpar, sadlar, pedaler och mekställ."
+  },
+  "content": {
+    "intro": [
+      "Här samlar vi cyklarna och det som hör till dem: mountainbikes, cruisercyklar, damcyklar och barncyklar, cykelkärror för last, pakethållarväskor, ramväskor och sadelväskor, hårda väskor för cykeln på flyget, cykellås, cykelpumpar, sadlar, pedaler och handtag, mekställ, en cykellyft för taket, ett cykeltält och displayer till elcykeln. Cykelvagnar & cykelkärror och Cykelställ har egna sidor.",
+      "En cykelkärra gör cykeln till ett lastfordon: fästet sitter kvar på cykeln, och kärran lossas när du är framme. Väskor på pakethållaren och i ramen håller ryggen fri, medan en ryggsäck med vätskeblåsa passar på stigen. En golvpump med manometer fyller däcken snabbt hemma, och en liten elektrisk pump som stannar vid inställt tryck ryms i väskan.",
+      "Välj cykelstorlek efter kroppen och inte bara efter hjulen. Ett barn som är nybörjare ska nå marken med båda fötterna när det sitter på sadeln, och stödhjulen tas av när balansen sitter. En cruiser eller damcykel med korg och pakethållare är gjord för vardagen i stan, och en mountainbike med grova däck för grus och stig.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Passar cykelpumpen min ventil?",
+        "a": "Titta på ventilen. Schrader är samma som på bilen, och Presta är smal med en liten mutter som skruvas upp först. Ett dubbelt pumphuvud passar båda. Kontrollera vilket tryck som står på däckets sida innan du pumpar."
+      },
+      {
+        "q": "Hur lastar jag en cykelkärra?",
+        "a": "Lägg det tunga i botten och över hjulaxeln, så går kärran stadigt och drar inte i cykeln. Spänn fast lasten och håll dig under maxlasten i beskrivningen. Med last blir bromssträckan längre, så sänk farten i nedförsbackar."
+      },
+      {
+        "q": "Vilket cykellås ska jag välja?",
+        "a": "Ett kättinglås går runt hjul, ram och en fast stolpe på en gång. Ett vikbart lås fälls ihop till ett litet paket och får plats i ett fäste på ramen. Lås alltid ramen, inte bara hjulet, mot något som sitter fast."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "Sidan hette Bil & Cykel. Varorna lästa i sortimentet 2026-12-30."
+  }
+}

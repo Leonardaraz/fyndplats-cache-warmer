@@ -89,3 +89,40 @@ describe("saknadeTypkategorier", () => {
     ).toEqual([]);
   });
 });
+
+// Runda S20: butikens tredje nivå. Sorten och samlingen den hör till krävs båda,
+// för brödsmulan visar samlingen bara när varan ligger där.
+describe("sortssidorna", () => {
+  const medSort: KategoriNod[] = [
+    ...trad,
+    { id: "ms", namn: "Matbord & stolar", foralder: MOBLER, synlig: true },
+    { id: "bs", namn: "Barstolar", foralder: MOBLER, synlig: true },
+    { id: "ss", namn: "Slushmaskiner", foralder: "k", synlig: false },
+  ];
+  const stol = { namn: "Barstol i sammet med ryggstöd – 2-pack", kat: ["Möbler"] };
+
+  it("en barstol kräver både Barstolar och Matbord & stolar", () => {
+    expect(saknadeTypkategorier(stol, medSort)).toEqual([
+      { kategori: "Barstolar", ord: "barstol" },
+      { kategori: "Matbord & stolar", ord: "barstol" },
+    ]);
+    expect(saknadeTypkategorier({ ...stol, kat: ["Möbler", "Matbord & stolar", "Barstolar"] }, medSort)).toEqual([]);
+  });
+
+  it("en sida som inte finns eller är dold kräver ingenting", () => {
+    expect(saknadeTypkategorier(stol, trad)).toEqual([]);
+    expect(saknadeTypkategorier({ namn: "Slushmaskin 2 × 12 liter", kat: [] }, medSort)).toEqual([]);
+  });
+
+  it("en sida med egen regel följer regeln, inte bara namnet", () => {
+    const hem: KategoriNod[] = [{ id: "tf", namn: "Takfläktar", foralder: "h", synlig: true }];
+    expect(typkategorier("Takfläkt i valnöt med tre träblad", hem).map((k) => k.kategori)).toEqual(["Takfläktar"]);
+    expect(typkategorier("Takfläkt 12 V för husbil med regnsensor", hem)).toEqual([]);
+  });
+
+  it("undantaget släpper den ena men inte den andra", () => {
+    expect(saknadeTypkategorier({ ...stol, katUndantag: [{ kat: "Matbord & stolar", skal: "provet" }] }, medSort)).toEqual([
+      { kategori: "Barstolar", ord: "barstol" },
+    ]);
+  });
+});

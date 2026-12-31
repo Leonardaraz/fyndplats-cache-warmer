@@ -1,0 +1,33 @@
+{
+  "slug": "kolgrillar",
+  "namn": "Kolgrillar",
+  "seo": {
+    "title": "Kolgrill & klotgrill – på hjul, med lock, smoker",
+    "description": "Kolgrillar med lock och termometer, klotgrillar, kolgrillar på vagn med sidobord, bärbara grillar till utflykten och rotisserigrill för helstekt."
+  },
+  "content": {
+    "intro": [
+      "Smaken av kol går inte att få på annat sätt. Här finns klotgrillar, stora kolgrillar på vagn med sidobord och lock, bärbara grillar för stranden, modeller med smoker och rotisserigrillar för den som ska helsteka.",
+      "Grillytan ska passa sällskapet. Räkna med en yta stor som två handflator per person, och lite till så att du kan ha en het och en svalare sida. Ett lock gör att du också kan grilla långsamt, och en termometer i locket visar när det är dags.",
+      "Kolgaller som går att höja och sänka styr värmen bättre än att flytta köttet. Ventiler under och i locket gör samma sak: mer luft ger mer värme. En asklåda gör rengöringen till ett par minuters jobb i stället för något man skjuter upp.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Hur vet jag när kolen är klar?",
+        "a": "När briketterna har en grå yta och inga lågor syns, oftast efter en halvtimme. En tändskorsten gör det snabbare och utan tändvätska. Håll handen en decimeter över gallret: orkar du bara tre sekunder är det hett."
+      },
+      {
+        "q": "Får man grilla på balkongen med kol?",
+        "a": "Ofta inte. Fastighetsägaren eller föreningen bestämmer, och röken stör grannarna. Vid eldningsförbud gäller särskilda regler också på egen tomt, så läs vad som gäller i din kommun."
+      },
+      {
+        "q": "Hur rengör jag kolgrillen?",
+        "a": "Borsta gallret medan det är varmt och olja det lätt. Töm askan när den är helt kall, gärna dagen efter, i ett plåtkärl. Aska som fått stå fuktig fräter på plåten."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "Varorna lästa en och en i sortimentet 2026-12-30."
+  }
+}

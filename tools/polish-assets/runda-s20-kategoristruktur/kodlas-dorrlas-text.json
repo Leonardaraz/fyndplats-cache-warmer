@@ -1,0 +1,33 @@
+{
+  "slug": "kodlas-dorrlas",
+  "namn": "Kodlås & dörrlås",
+  "seo": {
+    "title": "Kodlås & dörrlås – mekaniskt, utan batteri",
+    "description": "Mekaniska kodlås och dörrlås med knappsats för dörr och grind: utan batterier, med handtag eller trycke, enkelsidiga eller med knappar på båda sidor."
+  },
+  "content": {
+    "intro": [
+      "Med ett kodlås slipper du dela ut nycklar till förråd, källare och personalrum. Här finns mekaniska kodlås som fungerar utan batterier, lås med handtag eller trycke, modeller för grindar och ett smart cylinderlås som öppnas med fingeravtryck.",
+      "Mät dörrens tjocklek och hur långt in hålet sitter från kanten, det som kallas dorndjup. De två måtten avgör om låset går att montera utan att du borrar nytt. På en grind behöver låset dessutom tåla regn, och knappar på båda sidor hindrar någon från att sträcka in handen.",
+      "Ett mekaniskt lås bryr sig inte om kyla eller strömavbrott. Byt kod när någon slutar eller flyttar, och välj en kod där inte samma knappar slits. Till ytterdörren hemma är ett godkänt lås fortfarande det försäkringen frågar efter.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Räcker ett kodlås för hemförsäkringen?",
+        "a": "Oftast inte till ytterdörren. Försäkringsbolag kräver vanligen ett låskistelås i godkänd klass. Kodlåset är ett bra komplement till garage, förråd och innerdörrar. Fråga ditt bolag vad som gäller."
+      },
+      {
+        "q": "Hur byter jag kod på ett mekaniskt kodlås?",
+        "a": "Låset tas loss från dörren och stiften på baksidan flyttas om enligt anvisningen. Prova den nya koden flera gånger med dörren öppen innan du stänger. Skriv upp koden på ett säkert ställe."
+      },
+      {
+        "q": "Fungerar låset utomhus på vintern?",
+        "a": "Ja, men fukt som fryser kan göra knapparna tröga. Smörj med låsspray, inte med olja som blir seg i kyla, och sätt gärna ett litet tak eller en lucka över."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "Varorna lästa en och en i sortimentet 2026-12-30."
+  }
+}

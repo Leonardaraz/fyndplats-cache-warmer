@@ -1,0 +1,33 @@
+{
+  "slug": "kylboxar-bilkylskap",
+  "namn": "Kylboxar & bilkylskåp",
+  "seo": {
+    "title": "Kylbox & bilkylskåp till bilen – 12 och 24 V",
+    "description": "Kylboxar och bilkylskåp för bil, husbil och utflykt: kompressorkyl för 12, 24 och 230 V, hårda kylboxar utan el och rullande kylvagnar till festen."
+  },
+  "content": {
+    "intro": [
+      "Skillnaden mellan en kylbox och ett bilkylskåp är vem som gör jobbet: isen eller kompressorn. Här finns kompressorkylar som går på bilens uttag och håller minusgrader, hårda kylboxar med tjock isolering, flytande boxar för båten och kylvagnar på hjul för uteplatsen.",
+      "En kompressorkyl är rätt för långresan, husbilen och den som vill ha riktig frys. Den drar lite när den väl är kall och har oftast skydd som stänger av innan bilens batteri tar slut. En hård box med isblock räcker till helgen och behöver ingen el alls.",
+      "Räkna i flaskor och dagar. Runt 20 liter räcker till en dagsutflykt för två, medan en vecka med familjen kräver betydligt mer. Mät bagaget med locket öppet. Tunga boxar ska ha hjul eller handtag för två.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Hur länge håller en kylbox utan el kylan?",
+        "a": "En hård box med bra isolering och mycket is klarar ett par dygn, en mjuk kylväska några timmar. Kyl ner boxen i förväg, fyll ut tomrum med is och öppna locket så sällan som möjligt."
+      },
+      {
+        "q": "Laddar kylboxen ur bilbatteriet?",
+        "a": "Den kan göra det om motorn är avstängd länge. En kompressorkyl med batterivakt stänger av vid en inställd spänning. Står ni still i flera dygn behövs en extra batterilåda eller solpanel."
+      },
+      {
+        "q": "Vad är skillnaden på kompressorkyl och termoelektrisk?",
+        "a": "En kompressorkyl fungerar som kylskåpet hemma och når minusgrader även i värme. En termoelektrisk box kyler bara ett antal grader under luften omkring. På en varm strand räcker det sällan."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "Varorna lästa en och en i sortimentet 2026-12-30."
+  }
+}

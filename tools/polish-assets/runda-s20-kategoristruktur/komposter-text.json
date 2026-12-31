@@ -1,0 +1,33 @@
+{
+  "slug": "komposter",
+  "namn": "Komposter",
+  "seo": {
+    "title": "Kompost – rullkompost, kompostbehållare & galler",
+    "description": "Kompostbehållare till trädgården: tumlande med två kammare, stående behållare med lucka, kompostgaller för löv och maskkompost för köksavfall."
+  },
+  "content": {
+    "intro": [
+      "Löv, gräsklipp och kaffesump blir egen jord i stället för sopor. Här finns tumlande kompostbehållare som vänds med vev, stående behållare med lock och bottenlucka, kompostgaller för trädgårdsavfall och en maskkompost som kan stå inomhus.",
+      "En tumlande kompost går fort eftersom luften blandas in när du vrider. Har den två kammare fyller du den ena medan den andra blir färdig. Ett galler är enklast för stora mängder löv, men där får köksavfall inte läggas eftersom det lockar råttor.",
+      "Blanda alltid brunt och grönt. Gräsklipp och matrester är blött och kväverikt, löv och kvistar är torrt och kolrikt. Känns högen kladdig behöver den mer torrt, står den still behöver den vatten och en omrörning.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Får jag kompostera matavfall hemma?",
+        "a": "Ja, men det ska anmälas till kommunen och behållaren ska vara tät mot skadedjur, med lock och galler. Trädgårdsavfall får du oftast kompostera utan anmälan. Regler och blankett finns hos din kommun."
+      },
+      {
+        "q": "Hur lång tid tar det att få kompostjord?",
+        "a": "En sommar i en tumlande behållare som vrids ofta, ett till två år i en vanlig hög. Finfördela materialet så går det fortare. Jorden är klar när den luktar skog och du inte ser vad det var från början."
+      },
+      {
+        "q": "Vad ska man inte lägga i komposten?",
+        "a": "Kött och fisk, sjuka växter, rotogräs, kattsand, målat trä och aska från grillen. Citrusskal och äggskal går bra i små mängder men tar längre tid."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "Varorna lästa en och en i sortimentet 2026-12-30."
+  }
+}

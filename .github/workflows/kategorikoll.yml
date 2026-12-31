@@ -1,9 +1,8 @@
-name: Kategorikoll — brödsmulan och produkttypens kategori i hela katalogen
+name: Kategorikoll — varor som saknar sin sorts kategori
 
-# Bara läsning (planen A4/A5, 2026-11-04). Räknar butikens brödsmula före och
-# efter regeln "avdelningen produkten är kopplad till går först", och vilka
-# produkter som saknar kategorin deras namn pekar ut. Loggen är publik: svaret
-# bär antal, kategorinamn och Wix-id, aldrig produktnamn eller priser.
+# Bara läsning. Räknar vilka synliga varor som saknar kategorin som namnet pekar
+# ut, med samma regel som stoppar poleringen (lib/polish/typkategori.ts). Loggen
+# är publik: svaret bär antal, kategorinamn och Wix-id, aldrig namn eller priser.
 
 on:
   workflow_dispatch:

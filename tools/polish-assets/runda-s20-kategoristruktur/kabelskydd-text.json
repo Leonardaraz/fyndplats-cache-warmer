@@ -1,0 +1,33 @@
+{
+  "slug": "kabelskydd",
+  "namn": "Kabelskydd",
+  "seo": {
+    "title": "Kabelskydd & kabelramp för golv och bil",
+    "description": "Kabelskydd och kabelramper i gummi och PVC med en eller flera kanaler, för kontor, scen, marknad och byggarbetsplats. Tål gångtrafik, truck och bil."
+  },
+  "content": {
+    "intro": [
+      "En kabel tvärs över en gång är en olycka som väntar. En kabelramp gör den synlig och skyddar den från att köras sönder. Här finns låga skydd för kontorsgolvet, gummiramper med lock för scener och marknader, och kraftiga kabelbroar för tung trafik.",
+      "Räkna kablar och mät den tjockaste, för kanalens bredd och höjd skiljer. Ett lock som viks upp gör att du kan lägga i kabeln utan att dra ur den. Ramperna hakas i varandra, så dela gångens bredd med längden på varje del.",
+      "Välj efter vad som ska över. Till gångtrafik räcker ett mjukt skydd, medan bilar och truckar kräver en ramp med angiven axellast. Gul mitt och reflexer syns i mörker. Rullstolar behöver en låg ramp med flack lutning.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Ligger kabelskyddet kvar när bilar kör över?",
+        "a": "Gummi är tungt och ligger still i låg fart. På en väg där bilar bromsar eller svänger ska rampen skruvas i asfalten genom hålen som finns för det. Skydda ändarna så att ingen snubblar på dem."
+      },
+      {
+        "q": "Kan man lägga starkström och nätverk i samma kanal?",
+        "a": "Helst inte. Lägg dem i var sin kanal, annars kan strömkabeln störa signalen. En ramp med två eller fler kanaler löser det. Överbelasta inte kabeln, för värmen har svårt att komma ut."
+      },
+      {
+        "q": "Kan kabelramper ligga ute hela året?",
+        "a": "Gummi tål väta och kyla bra, men packad snö gör dem hala. Sopa dem rena och kontrollera locken efter vintern. Skydd av PVC blir styvare i kyla och passar bättre inomhus."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "Varorna lästa en och en i sortimentet 2026-12-30."
+  }
+}

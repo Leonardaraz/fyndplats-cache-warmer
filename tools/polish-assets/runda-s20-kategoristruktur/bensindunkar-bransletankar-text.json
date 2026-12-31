@@ -1,0 +1,33 @@
+{
+  "slug": "bensindunkar-bransletankar",
+  "namn": "Bensindunkar & bränsletankar",
+  "seo": {
+    "title": "Bensindunk, jeepdunk & bränsletank på hjul",
+    "description": "Bensindunkar och säkerhetsdunkar med pip, bränslevagnar på hjul med handpump eller 12 V-pump, dieseltankar för flaket och bränsletankar till båten."
+  },
+  "content": {
+    "intro": [
+      "Rätt behållare gör att bensinen hamnar i tanken och inte på uppfarten. Här finns dunkar i metall och plast med pip, säkerhetsdunkar med flamskydd och självstängande lock, bränslevagnar på hjul med pump, dieseltankar för pickupens flak och tankar till utombordaren.",
+      "Läs vad behållaren är gjord för. En dieseltank med elpump får inte användas till bensin om det inte uttryckligen står så, eftersom bensinångor antänds lätt. Räkna också på vikten: tjugo liter väger runt femton kilo, och en full vagn kräver plan mark.",
+      "Ställ dunken på marken när du fyller på, aldrig i bagaget eller på flaket, för då kan statisk elektricitet bildas. Fyll inte ända upp, eftersom bränsle utvidgar sig i värme. Förvara det svalt, ventilerat och långt från pannan.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Hur mycket bensin får man förvara hemma?",
+        "a": "Det finns gränser, och de är lägre i bostad och källare än i ett fristående förråd. Kontrollera vad som gäller hos räddningstjänsten i din kommun. Använd alltid en behållare som är gjord för bränsle."
+      },
+      {
+        "q": "Hur länge håller bensin i en dunk?",
+        "a": "Ungefär ett halvår för vanlig bensin i en tät dunk. Alkylatbensin håller i flera år och är bättre för gräsklippare och motorsåg. Skriv datum på dunken när du fyller den."
+      },
+      {
+        "q": "Får jag köra med en dieseltank på flaket?",
+        "a": "För privat bruk och små mängder är reglerna enkla, men tanken ska vara fastspänd, tät och hel. Används den i ett företag gäller regler för transport av farligt gods. Läs mer hos MSB innan du kör."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "Varorna lästa en och en i sortimentet 2026-12-30."
+  }
+}

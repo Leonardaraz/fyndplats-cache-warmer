@@ -1,0 +1,33 @@
+{
+  "slug": "rabattkanter",
+  "namn": "Rabattkanter",
+  "seo": {
+    "title": "Rabattkant & gräskant – stål, corten och plast",
+    "description": "Rabattkanter och gräskanter i galvaniserat stål, cortenstål och böjbar plast: håller gruset på plats och ger en ren linje mellan gräsmatta och rabatt."
+  },
+  "content": {
+    "intro": [
+      "En kant mellan gräs och rabatt sparar en timmes kantskärning varje månad. Här finns kantlister i galvaniserat stål och cortenstål som trycks ner i marken, svarta lister som nästan inte syns och böjbar plast på rulle med spikar.",
+      "Raka linjer blir snyggast i stål, mjuka kurvor är enklast i plast eller tunn plåt som går att böja för hand. Låt kanten sticka upp någon centimeter över gräset. Då håller den gruset inne men gräsklipparen kan fortfarande gå över.",
+      "Djupet under marken är det som stoppar rötterna. Kvickrot och kirskål går under en grund kant, så gräv djupare där de växer. Fukta marken dagen innan, eller skär en skåra med spade, så glider listen ner utan att bucklas.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Hur sätter man en rabattkant i stål?",
+        "a": "Skär en skåra längs ett snöre, ställ ner listen och slå på en träbit, aldrig direkt på plåten. Haka ihop skarvarna innan du slår ner hela vägen. Packa jorden mot båda sidorna."
+      },
+      {
+        "q": "Rostar cortenstål sönder?",
+        "a": "Nej, den bruna ytan är ett skydd som bildas de första månaderna. Den kan däremot färga av sig på ljus sten när det regnar, så lägg en bård av grus emellan eller välj galvat stål där."
+      },
+      {
+        "q": "Kan man köra med gräsklippare över kanten?",
+        "a": "Ja, om kanten ligger strax under klipphöjden. En robotklippare vill ha en körbar kant i nivå med gräset. Sticker listen upp mer får du trimma sista biten."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "Varorna lästa en och en i sortimentet 2026-12-30."
+  }
+}

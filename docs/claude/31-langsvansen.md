@@ -48,40 +48,23 @@ butiken mergades 2026-12-23 (#987). Underlaget och Wix-steget ligger i
 - ☠️ **Polerspärren ser inte sammansatta ord.** "Miniväxthus" och "foliehus" kräver inte
   kategorin Växthus (`lib/polish/typkategori.ts`). De läggs dit för hand i kategoristeget.
 
-### Brödsmulan: produktens egen avdelning först (2026-11-04)
+### Brödsmulan: sorten först, sedan samlingen (2026-12-30)
 
-ChatGPT:s audit 2026-11-03 hittade en uppresningsfåtölj med brödsmulan Skönhet & Hälsa →
-Massage & Återhämtning, medan bläddringsraden sa "4 av 244 i Fåtöljer". Det var två fel:
+Butiken (headless-site `lib/breadcrumb-category.ts`) väljer i tur och ordning: varans sort
+(Barstolar), en egen underkategori (Sidobord), sist en samling som blandar sorter
+(Förvaring & Organisering). Mellan två av samma slag går den som varans namn säger, och annars
+den smalaste. Samlingen visas mellan avdelningen och sorten när varan ligger i den.
+Bläddringsraden följer brödsmulan. Hela strukturen: `51-kategoristrukturen.md`.
 
-- **Data:** tre stolar var aldrig kopplade till Uppresningsfåtöljer (runda n328 m.fl.).
-  Kopplade 2026-11-04.
-- **Regeln:** butiken tog den smalaste underkategorin oavsett avdelning, och bläddringsraden
-  valde med en annan regel.
+☠️ **Regeln från november släpptes aldrig.** ChatGPT:s audit 2026-11-03 hittade en
+uppresningsfåtölj med brödsmulan Skönhet & Hälsa → Massage & Återhämtning. Här stod sedan att
+butiken väljer produktens egen avdelning först, men PR 860 blev liggande. Den 30 december
+hade 37 massagefåtöljer fortfarande fel brödsmula. Skriv "ute" först när sidan är läst.
 
-Butiken (headless-site `lib/breadcrumb-category.ts`) väljer nu den smalaste underkategorin
-bland produktens EGNA avdelningar först, och bläddringsraden följer brödsmulan.
-Långsvansregeln ovan står kvar inom avdelningen.
-
-☠️ **Men typkategorin går före avdelningen (Leonard 2026-11-05).** Kategorikollens första
-mätning av "egen avdelning först" gav 204 byten av 5 887. 150 av dem gick från typkategorin
-(Skoskåp & skobänkar 27, Bokhyllor 23, Byråer 16, TV-bänkar 13 …) till Hem & Inredning >
-Förvaring & Organisering, eftersom varorna är kopplade direkt till den avdelningen men inte
-till Möbler. Två julgranar hamnade under Dekoration & Prydnad. Regeln är nu: först den egna,
-indexerbara underkategori som ett ord i namnets huvudfras pekar ut (kategorinamnets led i
-plural eller singular), sedan egen avdelning, sedan den smalaste av alla. #860 väntade på
-rättelsen. Ordformerna skiljer sig med flit från polerspärrens: där räknas inte namn med
-flera ord. Kategoristeget i polerrundan stoppar
-dessutom en plan där namnets huvudfras pekar ut en kategori som saknas
-(`lib/polish/typkategori.ts`).
-
-**Kategorikollen** (workflow "Kategorikoll", `app/api/admin/kategorikoll`) räknar över hela
-katalogen. Den bara läser, och loggen bär antal, kategorinamn och Wix-id. Den räknar:
-
-- brödsmulan före och efter regeln, grupperad från → till;
-- produkterna vars namn pekar ut en kategori de inte ligger i.
-
-Regeln i `lib/kategorikoll/brodsmula.ts` är en kopia av butikens och används bara till
-mätningen. Testfallen är butikens, så att en skillnad syns.
+Kategoristeget i polerrundan stoppar en plan där namnet pekar ut en kategori som saknas
+(`lib/polish/typkategori.ts`), och sorternas egna regler står i `lib/polish/typregler.ts`.
+**Kategorikollen** (workflow "Kategorikoll", `app/api/admin/kategorikoll`) visar varorna som
+ändå saknar den. Loggen bär antal, kategorinamn och Wix-id.
 
 ☠️ **Kollens första körning (2026-11-05) dog på sida två med Wix 400 INVALID_CURSOR.**
 Frågan skickade filtret `visible: true` också tillsammans med markören, och markören bär

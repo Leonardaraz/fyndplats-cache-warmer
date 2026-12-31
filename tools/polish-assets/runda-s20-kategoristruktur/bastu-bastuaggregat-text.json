@@ -1,0 +1,33 @@
+{
+  "slug": "bastu-bastuaggregat",
+  "namn": "Bastu & bastuaggregat",
+  "seo": {
+    "title": "Bastuaggregat, infraröd bastu & bastufilt",
+    "description": "Bastuaggregat med timer och styrenhet, infraröda bastur i trä för två eller flera personer, hörnbastu och bastufiltar för den som inte har plats för ett rum."
+  },
+  "content": {
+    "intro": [
+      "En egen bastu kräver mindre plats än du tror. Här finns elektriska bastuaggregat för den som bygger eller byter, infraröda bastukabiner i hemlock som ställs upp i ett rum, och bastufiltar som rullas ihop efteråt.",
+      "Aggregatets effekt väljs efter rummets volym. En vanlig tumregel är ungefär 1 kW per kubikmeter, och mer om det finns glas, kakel eller sten i väggarna. Är effekten för låg blir bastun aldrig riktigt varm, är den för hög hinner inte stenarna med.",
+      "En infraröd kabin värmer kroppen direkt i stället för luften. Temperaturen är lägre och den är klar på en kvart. Den vill ha ett torrt rum med plant golv och ett uttag nära. Vill du kasta bad är det ett aggregat med stenar som gäller.",
+      "Du handlar tryggt med Klarna, får fri frakt över 499 kr och har 30 dagars öppet köp."
+    ],
+    "faq": [
+      {
+        "q": "Får jag installera ett bastuaggregat själv?",
+        "a": "Nej, ett aggregat som ansluts till trefas ska kopplas in av ett registrerat elinstallationsföretag. Följ säkerhetsavstånden till väggar och tak i anvisningen, för de skiljer sig mellan aggregat."
+      },
+      {
+        "q": "Vad är skillnaden mellan vanlig bastu och infraröd?",
+        "a": "I en vanlig bastu värms luften och stenarna, och du kan hälla på vatten. I en infraröd bastu värmer panelerna huden direkt vid lägre temperatur, utan ånga. Den drar mindre ström och värms upp snabbare."
+      },
+      {
+        "q": "Vem bör vara försiktig med bastu?",
+        "a": "Den som är gravid, har hjärtsjukdom, högt eller lågt blodtryck eller tar mediciner bör fråga vården först. Drick vatten, basta inte ensam om du är osäker och aldrig med alkohol i kroppen."
+      }
+    ]
+  },
+  "facit": {
+    "urval": "Varorna lästa en och en i sortimentet 2026-12-30."
+  }
+}
