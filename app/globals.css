@@ -532,9 +532,11 @@ html[data-sok-dator] body::after{content:"";position:fixed;inset:0;z-index:49;ba
 .meganav-grupp.bred,.meganav-grupp.utan-rubrik{display:block;break-inside:auto}
 .meganav-grupp-rubrik{margin:0 0 6px;padding:0 6px 7px;border-bottom:1px solid var(--line);font-size:var(--text-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);break-after:avoid}
 .meganav-sub{display:flex;align-items:center;gap:12px;padding:3px 8px 3px 5px;border-radius:12px;color:#3f3934;font-size:var(--text-sm);font-weight:500;line-height:1.25;break-inside:avoid;transition:background .15s,color .15s}
-/* En typ under sin samling (`under` i lib/meny-grupper.ts): samma vänsterkant
-   som samlingens namn, utan bild. Halva höjden, så att 46 underkategorier ryms. */
-.meganav-sub.typ{padding:4px 8px 4px 59px;font-weight:400;color:#5b524a}
+/* En sort under sin samling (`under` i lib/meny-grupper.ts): mindre bild mitt i
+   samma bildspalt, och namnet på samma vänsterkant som samlingens. Två
+   tredjedelar av höjden, så att Möblers 46 rader ryms. */
+.meganav-sub.typ{gap:18px;padding:1px 8px 1px 11px;font-weight:400;color:#5b524a}
+.meganav-sub.typ .mn-bild{width:30px;height:30px;border-radius:8px}
 .meganav-sub:hover,.meganav-sub.typ:hover{background:var(--warm);color:var(--brand)}
 .meganav-sub:focus-visible{outline:none;box-shadow:var(--e-ring)}
 .meganav-sub-name{flex:1;min-width:0;overflow-wrap:anywhere}
@@ -1358,9 +1360,16 @@ a.grat:hover,a.grat:focus-visible{background:rgba(255,255,255,.10);border-color:
 
 /* product page */
 .crumbs{font-size:var(--text-xs);color:var(--soft);padding:22px 0 4px}
-/* Brödsmulorna ligger på EN rad med separatorer emellan, så vertikal padding
-   räcker — ytorna kan bara krocka i sidled, och där skiljer separatorn dem. */
+/* Länkarna är 42 px höga för fingrets skull. Avdelaren skiljer dem i sidled. */
 .crumbs a{display:inline-block;padding:12px 2px}
+/* Tre led (avdelning, samling, sort) bryts på en smal telefon. Raderna står då
+   30 px isär i stället för 42. Rutan för fingret är lika stor, och de 6 px som
+   länkarna drar in läggs tillbaka över och under spåret, så att ett spår på en
+   rad står exakt där det stod. */
+@media(max-width:760px){
+  .crumbs a{margin-block:-6px}
+  .crumbs::before,.crumbs::after{content:"";display:block;height:6px}
+}
 .fbar a,.fbar button{display:inline-block;padding:11px 2px}
 .crumbs a:hover{color:var(--orange)}
 .crumbs em{color:var(--ink);font-style:normal;font-weight:600}
@@ -3418,15 +3427,21 @@ body:has(.drawer.show) .cookiebar,body:has(.mobilemenu.open) .cookiebar{visibili
 .catdrop-tree{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;margin-top:8px}
 @media(max-width:760px){.catdrop-tree{grid-template-columns:1fr;gap:14px}}
 .catdrop-group{display:flex;flex-direction:column;gap:2px;break-inside:avoid}
-.catdrop-main{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:10px 10px 8px;border-radius:var(--r-sm);color:var(--ink);transition:color .15s,background .15s}
+.catdrop-main{display:flex;align-items:center;gap:12px;padding:6px 10px 6px 8px;border-radius:var(--r-sm);color:var(--ink);transition:color .15s,background .15s}
 .catdrop-main:hover{color:var(--brand);background:var(--surface-1)}
 .catdrop-main.active{color:var(--brand);background:#fff;box-shadow:inset 0 0 0 1.5px var(--brand)}
-.catdrop-main-name{font-family:var(--font-display),Georgia,serif;font-size:var(--text-base);font-weight:600;letter-spacing:-.012em;line-height:1.2}
+.catdrop-main-name{flex:1;min-width:0;font-family:var(--font-display),Georgia,serif;font-size:var(--text-base);font-weight:600;letter-spacing:-.012em;line-height:1.2}
 .catdrop-subs{list-style:none;display:flex;flex-direction:column;gap:1px;padding:2px 0 6px 12px;border-left:1.5px solid #f0e7da;margin-left:12px}
-.catdrop-sub{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 10px;border-radius:var(--r-sm);color:#5c544c;font-size:var(--text-sm);font-weight:500;transition:color .15s,background .15s}
+.catdrop-sub{display:flex;align-items:center;gap:12px;padding:3px 10px 3px 6px;border-radius:var(--r-sm);color:#5c544c;font-size:var(--text-sm);font-weight:500;transition:color .15s,background .15s}
 .catdrop-sub:hover{color:var(--brand);background:var(--surface-1)}
 .catdrop-sub.active{color:var(--brand);background:rgba(194,65,12,.07);font-weight:600}
-.catdrop-sub-name{line-height:1.25}
+.catdrop-sub-name{flex:1;min-width:0;line-height:1.25;overflow-wrap:anywhere}
+/* Menyns bilder, och samma två storlekar: samlingen och dess sorter. */
+.catdrop-sub .mn-bild{width:36px;height:36px;border-radius:9px}
+.catdrop-sub.typ{gap:16px;padding-left:10px;font-weight:400}
+.catdrop-sub.typ.active{font-weight:600}
+.catdrop-sub.typ .mn-bild{width:28px;height:28px;border-radius:7px}
+.catdrop-main:hover .mn-bild,.catdrop-sub:hover .mn-bild,.catdrop-main.active .mn-bild,.catdrop-sub.active .mn-bild{border-color:#E7C3A7}
 .catdrop-count{font-size:var(--text-xs);font-weight:600;color:var(--soft);background:rgba(0,0,0,.04);padding:2px 8px;border-radius:var(--r-pill);letter-spacing:.01em;flex:0 0 auto}
 .catdrop-main.active .catdrop-count,.catdrop-sub.active .catdrop-count,.catdrop-main:hover .catdrop-count{color:var(--brand);background:rgba(194,65,12,.09)}
 /* Vit bricka på den tonade raden: två toner på varandra gav 4,1:1 (krav 4,5). */
@@ -3440,6 +3455,9 @@ body:has(.drawer.show) .cookiebar,body:has(.mobilemenu.open) .cookiebar{visibili
   .catdrop-panel::before{content:"";display:block;width:42px;height:4px;border-radius:var(--r-pill);background:#e3d9cb;margin:10px auto 0}
   .catdrop-panel-head{display:flex}
   .catdrop-panel-body{padding:14px 20px 28px}
+  .catdrop-sub{padding:4px 10px 4px 6px;font-size:var(--text-base)}
+  .catdrop-sub .mn-bild{width:44px;height:44px;border-radius:11px}
+  .catdrop-sub.typ .mn-bild{width:36px;height:36px;border-radius:9px}
 }
 @keyframes sheetIn{from{transform:translateY(100%)}to{transform:none}}
 
@@ -3515,8 +3533,10 @@ body:has(.drawer.show) .cookiebar,body:has(.mobilemenu.open) .cookiebar{visibili
 .mm-grupp-rubrik::before{content:"";flex:none;width:3px;height:12px;border-radius:2px;background:var(--brand)}
 .mm-grupp:first-child .mm-grupp-rubrik{margin-top:6px}
 .mm-sub{display:flex;align-items:center;gap:12px;min-height:58px;padding:5px 2px;border-bottom:1px solid #F3ECE4;font-size:var(--text-base);font-weight:500;color:var(--ink)}
-/* Typen under sin samling. 44 px är den minsta höjden för ett finger. */
-.mm-sub.typ{min-height:44px;padding-left:60px;font-weight:400;color:#4d453f}
+/* Sorten under sin samling: mindre bild mitt i samma bildspalt, namnet på
+   samma vänsterkant. Raden får inte bli lägre än 44 px (ett finger). */
+.mm-sub.typ{gap:16px;min-height:50px;padding-left:6px;font-weight:400;color:#4d453f}
+.mm-sub.typ .mn-bild{width:38px;height:38px;border-radius:9px}
 .mm-sub:hover .mm-sub-namn{color:var(--brand)}
 .mm-sub:focus-visible{outline:none;box-shadow:var(--e-ring);border-radius:12px}
 .mm-sub .mn-bild{width:46px;height:46px;border-radius:11px}

@@ -10840,9 +10840,17 @@ Google-flödet läser samma lista.
   samling varan ligger i, och sorten är en knapp på båda sidorna. Med bara en samling hade Pallar
   gått från 60 länkar till 24. Nu 50, och Kontorsstolar är kvar på 183.
 - **Menyn** (`lib/meny-grupper.ts`): en lista i listan är en samling och dess sorter. Sorterna ritas
-  som smala rader utan bild. Med bild på varje rad blev Möblers panel 740 px hög på 1 366 × 900 och
-  kapades. Nu är den 660, mot 629 med 88 sidor färre. Rubrikernas ordning är vald så att kolumnerna
-  blir jämnhöga.
+  som smala rader med en mindre bild, och namnet står på samma vänsterkant som samlingens.
+  Rubrikernas ordning är vald så att kolumnerna blir jämnhöga.
+- ☠️ **Varje rad i menyn har en bild** (Leonard 2026-12-31: "Vrf har du inte gett bilder på kategori
+  överallt"). Samma dag hade 115 av 272 rader ingen, med flit: det skulle synas vad som hör till vad.
+  Kunden ser luckor, inte en ordning. Storleken bär ordningen i stället: 46 och 38 px i mobilen, 42 och
+  30 på datorn. Med lika stora bilder blev Möblers panel 740 px hög på 1 366 × 900 och kapades; nu är
+  den 697 och syns hel.
+- **Listan Alla kategorier** på kategorisidan (`components/categorydropdown-client.tsx`) har menyns
+  bilder och menyns ordning. Den hade Wix ordning, och då låg de nya sorterna sist i sin avdelning.
+- **En ny bild i `lib/meny-bild-val.ts` ska gå att tyda i 30 px.** Vita varor på vitt, satser med många
+  små delar och varor som inte visar kategorin försvinner i den storleken. Femton byttes 2026-12-31.
 - **Säsongssidorna** svarar 200 året runt (`medSasong` i `lib/category-filter.ts`). I december hade
   /kategori/halloweendekoration slutat svara: alla varor var slutsålda, och sidan skickade till
   /butik fast den låg på plats 9 i Google under hösten. Nu visar den de slutsålda varorna

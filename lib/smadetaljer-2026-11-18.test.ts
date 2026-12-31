@@ -22,6 +22,13 @@ describe("brödsmulorna på mobilens kategorisida", () => {
     assert.match(css, /\.crumbs-pdp em,\.crumbs-pdp span:has\(\+ em\)\{display:none\}/);
   });
 
+  // Med tre led (avdelning, samling, sort) bryts spåret på en smal telefon, och
+  // länkarnas luft för fingret lade raderna 42 px isär. Nu 30, med lika stora rutor.
+  it("två rader står tätt på mobilen utan att rutan för fingret krymper", () => {
+    assert.match(css, /\.crumbs a\{display:inline-block;padding:12px 2px\}/);
+    assert.match(css, /@media\(max-width:760px\)\{\s*\.crumbs a\{margin-block:-6px\}\s*\.crumbs::before,\.crumbs::after\{content:"";display:block;height:6px\}\s*\}/);
+  });
+
   it("hela spåret står kvar i HTML:en och i JSON-LD", () => {
     const sida = las("app", "kategori", "[slug]", "page.tsx");
     assert.match(sida, /<em>\{active\.name\}<\/em>/);

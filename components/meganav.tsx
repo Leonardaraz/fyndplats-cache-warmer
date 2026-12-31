@@ -4,7 +4,7 @@ import { registreraKategorier } from "../lib/sok-kategorier";
 import type { CategoryNode } from "../lib/category-groups";
 import { AuctionDot } from "./auction-dot";
 import { productCountLabel } from "../lib/rating";
-import { grupperaUnderkategorier } from "../lib/meny-grupper";
+import { grupperaUnderkategorier, hogreAnEnSpalt } from "../lib/meny-grupper";
 import { AVDELNING_PRODUKT_KANT, hjalteAdress, menyBildIStorlek } from "../lib/meny-bilder";
 import { mjukaBindestreck } from "../lib/mjukt-bindestreck";
 import { useMenyAntal } from "./use-meny-antal";
@@ -147,17 +147,15 @@ export function MegaNav({ tree, hasBlog, hasSale }: { tree: CategoryNode[]; hasB
             />
             {m.subs.length > 0 ? (
               <div className="meganav-grid">
-                {/* En smal rad räknas som en halv: bara en grupp som är högre än
-                    en kolumn får delas ("bred"). */}
                 {grupperaUnderkategorier(m.slug, m.subs).map((g) => (
                   <div
                     key={g.rubrik ?? "alla"}
-                    className={!g.rubrik ? "meganav-grupp utan-rubrik" : g.subs.length - g.smala.size / 2 > 8 ? "meganav-grupp bred" : "meganav-grupp"}
+                    className={!g.rubrik ? "meganav-grupp utan-rubrik" : hogreAnEnSpalt(g) ? "meganav-grupp bred" : "meganav-grupp"}
                   >
                     {g.rubrik && <p className="meganav-grupp-rubrik">{g.rubrik}</p>}
                     {g.subs.map((s) => (
                       <a key={s.id} className={g.smala.has(s.slug) ? "meganav-sub typ" : "meganav-sub"} href={`/kategori/${s.slug}`} onClick={close}>
-                        {!g.smala.has(s.slug) && <MenyBild src={panelensBilder(i)?.bilder[s.slug]} />}
+                        <MenyBild src={panelensBilder(i)?.bilder[s.slug]} />
                         {/* Antalet står direkt efter namnet, så att ett långt
                             sammansatt ord (Trädgårdsanläggning) får hela bredden.
                             Ordet får dessutom ett mjukt bindestreck vid fogen, så
