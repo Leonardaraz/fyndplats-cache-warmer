@@ -1,0 +1,66 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "46bb879a": {
+  "tyska": "50L x 60B x 120H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 120,
+  "bredd": 50,
+  "djup": 60
+ },
+ "595068bb": {
+  "tyska": "B165 x T84 x H73 cm",
+  "svenska": "",
+  "axelkalla": "tyska raden 'Doppelsofa' (etiketten bar ett bestämningsord)",
+  "bokstaver": "BTH",
+  "djup": 84,
+  "hojd": 73,
+  "bredd": 165
+ },
+ "7657face": {
+  "tyska": "Ø49 x 58-84H cm",
+  "svenska": "",
+  "bokstaver": "H",
+  "hojd": [
+   58,
+   84
+  ]
+ },
+ "aa40b539": {
+  "tyska": "114L x 32B x 158H cm bei einer Gesamtkapazität von 92 L",
+  "svenska": "",
+  "bokstaver": "LBHL",
+  "hojd": 158,
+  "bredd": 114,
+  "djup": 32
+ },
+ "ed26e7e2": {
+  "tyska": "81B x 48T x 83H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 48,
+  "hojd": 83,
+  "bredd": 81
+ },
+ "ee75e1d3": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Stuhlabmessungen: 72L x 73B x 77H cm | ✔ Tischabmessungen: Ø45 x 45H cm | ✔ Sitzgröße: 43B x 48T cm | ✔ Rückengröße: 40L x 48B cm | ✔ Kissenmaße: Ø45 cm x 5T cm | Mått: 72L x 73B x 77H cm"
+ },
+ "efe56769": {
+  "tyska": "53L x 25B x 141H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 141,
+  "bredd": 53,
+  "djup": 25
+ },
+ "ff6ccf6e": {
+  "tyska": "260B x 118T x 183H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 118,
+  "hojd": 183,
+  "bredd": 260
+ }
+}
