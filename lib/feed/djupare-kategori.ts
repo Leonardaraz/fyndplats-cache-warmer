@@ -57,6 +57,9 @@ const TANGER = /kombinationstång|spetstång|polygrip|vattenpumpstång|låstång
 /** Skumklossar och mjuka klätterset. ☠️ Inte "klätterset" fritt: det finns i trä och furu också. */
 const SKUMKLOSSAR = /skumklossar|skumblock|mjuka (bygg)?klossar|mjukt klätterset|klätterset i (skum|sammet)|mjuklek/;
 
+/** Motorcykelns väskor och toppboxar, varan själv först i namnet. De ligger i Takräcken & lastbärare och i Biltillbehör. */
+const MC_VASKOR = /^motorcykel(väska|toppbox)|^toppbox till motorcykel|^(sadel|bak|sido|baksätes)väsk(a|or) (för|till) motorcykel/;
+
 /** Regler per underkategori. Nyckeln är kategorins slug (asciiSlug av namnet i Wix). */
 export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
   // ── Möbler ────────────────────────────────────────────────────────────────
@@ -254,6 +257,7 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
     R(/lampa|lampor/, 4636, "Home & Garden > Lighting > Lamps"),
   ],
   "tvatt-stad": [
+    R(/avfallskvarn/, 610, "Home & Garden > Kitchen & Dining > Kitchen Appliances > Garbage Disposals"),
     R(/torktumlare|tvättmaskin|centrifug/, 2706, "Home & Garden > Household Appliances > Laundry Appliances"),
     R(/dammsugare/, 619, "Home & Garden > Household Appliances > Vacuums"),
     R(/ångtvätt|ångmopp|golvtvätt|ångrengörare/, 616, "Home & Garden > Household Appliances > Floor & Steam Cleaners"),
@@ -417,6 +421,7 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
     R(/^(högtrycksslang|sugslang|munstyck)/, 7019, "Hardware > Tool Accessories > Paint Tool Accessories"),
   ],
   "vvs-vatten": [
+    R(/avfallskvarn/, 610, "Home & Garden > Kitchen & Dining > Kitchen Appliances > Garbage Disposals"),
     R(/diskho/, 2757, "Hardware > Plumbing > Plumbing Fixtures > Sinks > Kitchen & Utility Sinks"),
     R(/avloppsskruv|avloppsrengöring|avloppsrensare/, 1932, "Hardware > Plumbing > Plumbing Fixture Hardware & Parts > Drain Components > Drain Openers"),
     R(/rörbock/, 1667, "Hardware > Tools > Pipe & Bar Benders"),
@@ -722,6 +727,7 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
   // ── Sport & Fritid ────────────────────────────────────────────────────────
   "traning-gym": [
     R(/leggings|tights|sport-bh|träningstopp|shorts|t-shirt|tröja|jacka/, null, BEHALL),
+    R(/cykeltrainer/, 3868, "Sporting Goods > Outdoor Recreation > Cycling > Bicycle Accessories > Bicycle Trainers"),
     R(/löpband|gåband/, 997, "Sporting Goods > Exercise & Fitness > Cardio > Cardio Machines > Treadmills"),
     R(/roddmaskin/, 995, "Sporting Goods > Exercise & Fitness > Cardio > Cardio Machines > Rowing Machines"),
     R(/crosstrainer|elliptisk/, 992, "Sporting Goods > Exercise & Fitness > Cardio > Cardio Machines > Elliptical Trainers"),
@@ -775,6 +781,7 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
     R(/golvstol/, 500051, "Furniture > Chairs > Floor Chairs"),
   ],
   "friluftsliv-resa": [
+    R(/cykelreparationsställ/, 3428, "Sporting Goods > Outdoor Recreation > Cycling > Bicycle Accessories > Bicycle Stands & Storage"),
     R(/duschtält|omklädningstält|toalettält/, 502994, "Sporting Goods > Outdoor Recreation > Camping & Hiking > Portable Toilets & Showers > Portable Showers & Privacy Enclosures"),
     R(/campingtoalett|resetoalett/, 503009, "Sporting Goods > Outdoor Recreation > Camping & Hiking > Portable Toilets & Showers > Portable Toilets & Urination Devices"),
     R(/vindskydd/, 8079, "Sporting Goods > Outdoor Recreation > Camping & Hiking > Windbreaks"),
@@ -926,6 +933,9 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
     R(/kabelskalare/, 1469, "Hardware > Tools > Wire & Cable Hand Tools"),
     R(/kopplingsdosa/, 2006, "Hardware > Power & Electrical Supplies > Electrical Mount Boxes & Brackets"),
     R(/presstång/, 1958, "Hardware > Tools > Pliers"),
+    R(/^elcykelkit/, 500109, "Sporting Goods > Outdoor Recreation > Cycling > Bicycle Accessories > Electric Bicycle Conversion Kits"),
+    // Vindturbinen levereras ibland med en anemometer.
+    R(/^(vindturbin|vindkraftverk)/, 1218, "Hardware > Power & Electrical Supplies > Generators"),
     R(/anemometer/, 500058, "Hardware > Tools > Measuring Tools & Sensors > Anemometers"),
   ],
   "byggmaterial-byggverktyg": [
@@ -956,7 +966,18 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
   "pumpar": [
     R(/cirkulationspump/, 500101, "Hardware > Hardware Pumps > Utility Pumps"),
   ],
+  "takracken-lastbarare": [
+    R(MC_VASKOR, 5512, "Vehicles & Parts > Vehicle Parts & Accessories > Vehicle Storage & Cargo > Motorcycle Bags & Panniers"),
+    R(/^cykelväska för flyg/, 3558, "Sporting Goods > Outdoor Recreation > Cycling > Bicycle Accessories > Bicycle Transport Bags & Cases"),
+  ],
+  "hogtryckstvattar-rengoring": [
+    R(/dammsugare/, 619, "Home & Garden > Household Appliances > Vacuums"),
+  ],
+  "flakboxar-pickuptillbehor": [
+    R(/förvaringslåda|verktygslåda|flaklåda|flakbox/, 8378, "Vehicles & Parts > Vehicle Parts & Accessories > Vehicle Storage & Cargo > Truck Bed Storage Boxes & Organizers"),
+  ],
   "biltillbehor": [
+    R(MC_VASKOR, 5512, "Vehicles & Parts > Vehicle Parts & Accessories > Vehicle Storage & Cargo > Motorcycle Bags & Panniers"),
     R(/växelriktare/, 5142, "Hardware > Power & Electrical Supplies > Power Inverters"),
     R(/isskrapa|snöborste/, 5364, "Home & Garden > Lawn & Garden > Snow Removal > Ice Scrapers & Snow Brushes"),
   ],
@@ -973,6 +994,10 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
   ],
   "bat-vattensport": [
     R(/tube för båt/, 6301, "Sporting Goods > Outdoor Recreation > Boating & Water Sports > Towed Water Sports > Towable Rafts & Tubes"),
+    // Varan själv först i namnet. "Kajakvagn … för kajak och paddleboard" är ett tillbehör.
+    R(/^(uppblåsbar )?(stand up )?(paddleboard(?!pump)|paddelbräda|sup-bräda)/, 6288, "Sporting Goods > Outdoor Recreation > Boating & Water Sports > Surfing > Paddleboards"),
+    R(/^(uppblåsbar |hopfällbar )?kajak /, 1127, "Sporting Goods > Outdoor Recreation > Boating & Water Sports > Boating & Rafting > Kayaks"),
+    R(/kajakställ|kanotställ/, 8172, "Sporting Goods > Outdoor Recreation > Boating & Water Sports > Watercraft Storage Racks > Boat Storage Racks"),
   ],
   "beslag-jarnvaror": [
     R(/fönsterhandtag/, 499772, "Hardware > Building Materials > Window Hardware"),
@@ -1053,6 +1078,8 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
   "kompressorer-tryckluft": [R(/kompressor/, 2015, "Hardware > Tools > Compressors")],
   svetsning: [
     R(/svetshjälm|svetsmask|svetshandsk/, null, BEHALL),
+    // Vagnen till svetsen. "Svetsvagn 9-i-1" är själva svetsen.
+    R(/^svetsvagn (?!\d+-i-)/, 499947, "Hardware > Tool Accessories > Welding Accessories"),
     R(/svetsbord/, 3919, "Hardware > Hardware Accessories > Tool Storage & Organization > Work Benches"),
     R(/svets|plasmaskär/, 1238, "Hardware > Tools > Welding Guns & Plasma Cutters"),
   ],

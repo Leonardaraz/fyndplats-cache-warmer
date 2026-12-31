@@ -143,6 +143,16 @@ describe("djupareKategori: varans namn väljer en djupare nod", () => {
     ["garageinredning", "Väggställ för elverktyg – 2 hyllplan, 5 fack och 4 krokar", 3974],
     ["lyft-transport", "Stållina i rostfritt stål 304, 3/16 tum (4,76 mm), 7 × 19, 150 meter på rulle", 3053],
     ["bat-vattensport", "Tube för båt, 2 personer – uppblåsbar towable draglek", 6301],
+    // Brädan och kajaken är egna noder, och ställen har den som friluftsliv redan
+    // använder. Vagnar, sitsar och flottörer är tillbehör: sortens egen nod
+    // (kajak-sup i lib/typsidor.ts) gäller, så reglerna ger inget.
+    ["bat-vattensport", "Uppblåsbar stand up paddleboard 3,35 m med paddel, pump och ryggsäck, 168 kg", 6288],
+    ["bat-vattensport", "Uppblåsbar paddelbräda med sits och pump, 3,05 m, bär 150 kg", 6288],
+    ["bat-vattensport", "Uppblåsbar kajak för 2 personer, 318 kg, med 2 paddlar och handpump", 1127],
+    ["bat-vattensport", "Kajakställ för två kajaker eller SUP-brädor – fristående, bär 80 kg", 8172],
+    ["bat-vattensport", "Kajakvagn med breda 12-tums hjul, bär 145 kg, för kajak, kanot och paddleboard", undefined],
+    ["bat-vattensport", "Uppblåsbara kajakutriggare i PVC, två flottörer med stång", undefined],
+    ["bat-vattensport", "Kajaksits med ryggstöd och väska, vadderad, för kajak och SUP", undefined],
     ["beslag-jarnvaror", "Låsbart fönsterhandtag med nyckel – barnsäkert, vit", 499772],
     ["kalas-fest", "Ballongbåge rund 2 m – ballongring i metall som monteras utan verktyg", 6311],
     ["tradgardsmaskiner", "Domkraft för åkgräsklippare, 360 kg, lyfthöjd 0,6 m, hopfällbar", 503771],
@@ -302,6 +312,33 @@ describe("djupareKategori: varans namn väljer en djupare nod", () => {
     ["dorrar-dorrbeslag", "Skjutdörr inomhus i frostat glas – 91,4 × 203,2 cm, svart stålram och skena", 4634],
     ["cyklar-cykeltillbehor", "Vattentät sadelväska i 600D TPU med vredlås – WEST BIKING", 3778],
     ["traning-gym", "Boxställ 140–205 cm med två speedballs och kickdyna, rött", 3297],
+    // Runda S20 gav varor en ny underkategori, och de här fick en sämre nod än de
+    // haft (mätt på flödet 2026-12-31, alla byten av gren genomlästa).
+    ["takracken-lastbarare", "Motorcykeltoppbox 65 liter i aluminium med lås, svart", 5512],
+    ["takracken-lastbarare", "Toppbox till motorcykel i aluminium, 55 liter med lås", 5512],
+    ["takracken-lastbarare", "Sadelväskor för motorcykel, 2 st på 14 liter (28 liter), svarta, med axelrem", 5512],
+    ["takracken-lastbarare", "Sidoväskor till motorcykel, 2 × 23 liter, med lås och reflex", 5512],
+    ["takracken-lastbarare", "Bakväska för motorcykel av PVC med nättyg, 360 × 300 × 230 mm, svart", 5512],
+    ["takracken-lastbarare", "Cykelväska för flyg med TSA-lås", 3558],
+    ["takracken-lastbarare", "Motorcykelstativ fram och bak, 450 kg, svart", undefined],
+    ["biltillbehor", "Baksätesväska för motorcykel 10 liter med regnskydd", 5512],
+    ["biltillbehor", "Motorcykelväska för baksätet, 30 liter, Oxfordtyg, svart", 5512],
+    ["biltillbehor", "Motorcykelskärm 7 tum med trådlös CarPlay och Android Auto", undefined],
+    ["hogtryckstvattar-rengoring", "Våt- och torrdammsugare 1200W 3-i-1 med blåsfunktion, 20 L", 619],
+    ["hogtryckstvattar-rengoring", "Högtryckstvätt 3000 PSI med tillbehör", undefined],
+    // Vagnen före svetsen, men "9-i-1" är själva svetsen.
+    ["svetsning", "Svetsvagn 71 cm med tre hyllplan – två kedjor för gasflaskor", 499947],
+    ["svetsning", "Svetsvagn med två nivåer, fyra lådor och kedjor för två gasflaskor", 499947],
+    ["svetsning", "Svetsvagn 9-i-1, 200 A, MIG, TIG, elektrod och aluminium", 1238],
+    ["el-installation", "Elcykelkit 1000 W framhjul 26 tum, 48 V med display och gasreglage", 500109],
+    ["el-installation", "Vindturbin 500 W 12 V, tre blad, MPPT-regulator och anemometer", 1218],
+    ["el-installation", "Handhållen anemometer 4-i-1 med separat vinghjul", 500058],
+    ["traning-gym", "Cykelbord på hjul för cykeltrainer och löpband, höjd 800–1200 mm", 3868],
+    ["friluftsliv-resa", "Hopfällbart cykelreparationsställ med magnetisk verktygsbricka", 3428],
+    ["flakboxar-pickuptillbehor", "Förvaringslåda för pickupflak Tundra, svängbar och låsbar, svart", 8378],
+    ["flakboxar-pickuptillbehor", "Laststång för pickupflak med spärr, justerbar 150 till 180 cm", undefined],
+    ["vvs-vatten", "Avfallskvarn för diskbänk, likströmsmotor, 3820 varv per minut", 610],
+    ["tvatt-stad", "Avfallskvarn 3/4 hk, 3930 varv/min, kontinuerlig matning", 610],
     // Leggings stannar utanför klädnoderna.
     ["traning-gym", "Utsvängda leggings med rynkad bakdel", undefined],
     // Varor utan kategori i Wix: halloweenfigurerna får säsongsnoden.
