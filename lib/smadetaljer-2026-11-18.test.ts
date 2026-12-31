@@ -48,7 +48,7 @@ describe("sidfotens sista rad", () => {
   const rad = sidfot.slice(sidfot.indexOf('<div className="fbar">'), sidfot.indexOf("</footer>"));
 
   it("står i två led, och prickarna är egna element som mobilen gömmer", () => {
-    assert.match(rad, /<span className="fbar-info">© 2021–2026 Fyndplats · Trygg svensk e-handel<\/span>/);
+    assert.match(rad, /<span className="fbar-info" suppressHydrationWarning>© \{copyrightAr\(\)\} Fyndplats · Trygg svensk e-handel<\/span>/);
     assert.match(rad, /<span className="fbar-lankar">/);
     assert.equal((rad.match(/<span className="fbar-prick" aria-hidden="true"> · <\/span>/g) || []).length, 4);
     const mobil = css.slice(css.indexOf(".fbar .fbar-topp{display:none}"));
