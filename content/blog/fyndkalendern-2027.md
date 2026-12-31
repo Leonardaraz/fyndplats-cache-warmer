@@ -64,33 +64,39 @@ Några av 2027 års datum är värda att skriva upp redan nu. Påsken kommer tid
 
 ## Januari: ordning efter julen
 
-Tjugondag Knut, onsdag 13 januari, är dagen då julen dansas ut och granen bärs ut. Januari är en bra månad att rensa och sortera, när julsakerna ändå ska packas ner. Ett klädställ i hallen eller en extra garderob i sovrummet tar hand om kläderna som annars hamnar på en stol: se [garderober och klädställ](/kategori/garderober-kladstall). I badrummet tar förvaringen ofta slut först, och ett [badrumsskåp](/kategori/badrumsskap) ger plats åt det som står framme kring handfatet.
+Tjugondag Knut, onsdag 13 januari, är dagen då julen dansas ut och granen bärs ut. Januari är en bra månad att rensa och sortera, när julsakerna ändå ska packas ner. En [klädställning](/kategori/kladstallningar) i hallen eller en extra garderob i sovrummet tar hand om kläderna som annars hamnar på en stol: se [garderober och klädställ](/kategori/garderober-kladstall). I badrummet tar förvaringen ofta slut först, och ett [badrumsskåp](/kategori/badrumsskap) ger plats åt det som står framme kring handfatet. Är det köket som är trångt ger en köksö på hjul både bänk och skåp, och i [köpguiden till köksöar](/blogg/kokso-kopguide-2027) ser du hur du mäter.
+
+Januari är dessutom månaden då flest planerar om köket och letar efter en ny [diskho](/kategori/diskhoar-diskbankar).
 
 Många börjar också året med att träna hemma. [Hantlar](/kategori/hantlar-hantelset) tar liten plats och går att använda även när det är mörkt ute. Vår guide [träna hemma utan utrustning](/blogg/trana-hemma-utan-utrustning) hjälper dig att komma i gång.
 
 ## Februari: vila och mys inomhus
 
-Februari är mitt i vintern, med sportlov någon gång under vecka 7–10 beroende på var du bor och alla hjärtans dag söndag 14 februari. Gör sovrummet till ett rum att vila i. Ett [nattduksbord](/kategori/nattduksbord) på var sida av sängen ger plats för lampa, bok och laddare. Den som vill ge bort något större på alla hjärtans dag kan titta på en [massagestol](/kategori/massagestolar). Ska du jobba i garaget eller ut med husbilen i kylan ger en [dieselvärmare](/kategori/dieselvarmare) torr värme. En [sittpuff eller fotpall](/kategori/sittpuffar-fotpallar) gör tv-kvällarna bekvämare för hela familjen.
+Februari är mitt i vintern, med sportlov någon gång under vecka 7–10 beroende på var du bor och alla hjärtans dag söndag 14 februari. Gör sovrummet till ett rum att vila i. Ett [nattduksbord](/kategori/nattduksbord) på var sida av sängen ger plats för lampa, bok och laddare, och en [gungstol](/kategori/gungstolar) i hörnet blir en läsplats. Den som vill ge bort något större på alla hjärtans dag kan titta på en [massagestol](/kategori/massagestolar). Ska du jobba i garaget eller ut med husbilen i kylan ger en [dieselvärmare](/kategori/dieselvarmare) torr värme. En [sittpuff eller fotpall](/kategori/sittpuffar-fotpallar) gör tv-kvällarna bekvämare för hela familjen.
 
 ## Mars: förodla och planera våren
 
-I mars börjar många förodla tomater och sommarblommor på fönsterbänken, och ljuset räcker till lite mer för varje vecka. Ett [blomställ](/kategori/blomstall-vaxthyllor) med flera hyllor rymmer fler krukor nära fönstret. Den som odlar ute kan ställa i ordning sina [odlingslådor](/kategori/odlingslador) innan jorden tinat. I ett [växthus](/kategori/vaxthus) eller ett [tunnelväxthus](/kategori/tunnelvaxthus) kan du så tidigare än på friland. Påsken kommer tidigt i år, påskdagen är söndag 28 mars, så påskpyntet behöver fram redan i mitten av månaden.
+I mars börjar många förodla tomater och sommarblommor på fönsterbänken, och ljuset räcker till lite mer för varje vecka. Ett [blomställ](/kategori/blomstall-vaxthyllor) med flera hyllor rymmer fler krukor nära fönstret. Den som odlar ute kan ställa i ordning sina [odlingslådor](/kategori/odlingslador) innan jorden tinat. I ett [växthus](/kategori/vaxthus) eller ett [tunnelväxthus](/kategori/tunnelvaxthus) kan du så tidigare än på friland. Vilken sort som passar trädgården eller balkongen står i [köpguiden till växthus](/blogg/vaxthus-kopguide-2027). Påsken kommer tidigt i år, påskdagen är söndag 28 mars, så påskpyntet behöver fram redan i mitten av månaden.
 
 ## April: uteplatsen vaknar
 
-I april kommer trädgårdsmöblerna fram, och det är ofta då man ser vad som behöver bytas. Se över [utemöbler](/kategori/utemobler) innan säsongen börjar på riktigt, och ge gräsklipparen och cyklarna ett tak i en [redskapsbod](/kategori/redskapsbodar-forrad). Valborgsmässoafton är fredag 30 april. Den som vill elda hemma kan använda en [eldkorg](/kategori/eldkorgar-eldstader), men kontrollera först att det inte är eldningsförbud där du bor.
+I april kommer trädgårdsmöblerna fram, och det är ofta då man ser vad som behöver bytas. Se över [utemöbler](/kategori/utemobler) innan säsongen börjar på riktigt, och ge gräsklipparen och cyklarna ett tak i en [redskapsbod](/kategori/redskapsbodar-forrad). April är också månaden då flest söker efter [insynsskydd till balkongen](/kategori/insynsskydd) och efter en [gungställning](/kategori/gungstallningar) till barnen. Valborgsmässoafton är fredag 30 april. Den som vill elda hemma kan använda en [eldkorg](/kategori/eldkorgar-eldstader), men kontrollera först att det inte är eldningsförbud där du bor.
 
 ## Maj: barnen ut
 
 Kristi himmelsfärds dag är torsdag 6 maj, och många tar klämdag fredag 7 maj. När marken har torkat upp börjar säsongen för [motorcyklar för barn](/kategori/motorcyklar-for-barn) och [sparkcyklar för barn](/kategori/sparkcyklar-for-barn), och på gården gör [utelek och spel](/kategori/utelek-spel) mycket för de små. En [rutschkana](/kategori/rutschkanor) och ett [fotbollsmål](/kategori/fotbollsmal) på gräsmattan används hela sommaren. Läs vår [köpguide om elbilar och åkbilar för barn](/blogg/elbil-akbil-barn-kopguide) innan du väljer. Mors dag är söndag 30 maj.
 
+Maj är också månaden då flest letar efter en [studsmatta](/kategori/studsmattor), och det mesta till uteplatsen söks som mest: [parasoller](/kategori/parasoller), [markiser](/kategori/markiser), [pergolor](/kategori/pergolor), [solsängar](/kategori/solsangar-solstolar) och [hammockar](/kategori/hammockar). Den som beställer i april har det på plats när värmen kommer.
+
 ## Juni: midsommar så sent det går
 
-Midsommarafton är fredag 25 juni, sex dagar senare än 2026. Det ger lite extra tid att ställa i ordning trädgården och uteplatsen. En [paviljong](/kategori/solskydd-paviljonger) ger skugga och skydd när en regnskur drar in mitt i sillunchen, och [grillen](/kategori/grill-utekok) behöver vara på plats före långhelgen. Vår [köpguide om paviljonger](/blogg/paviljong-kopguide-2026) hjälper dig att välja storlek.
+Midsommarafton är fredag 25 juni, sex dagar senare än 2026. Det ger lite extra tid att ställa i ordning trädgården och uteplatsen. En [paviljong](/kategori/paviljonger) ger skugga och skydd när en regnskur drar in mitt i sillunchen, och [grillen](/kategori/grill-utekok) behöver vara på plats före långhelgen. Vår [köpguide om paviljonger](/blogg/paviljong-kopguide-2026) hjälper dig att välja storlek. Till studenten räcker ett [partytält](/kategori/partytalt), och när gästerna har gått är en [hängmatta](/kategori/hangmattor-hangstolar) svår att slå. Tar isen slut i frysen gör en [ismaskin](/kategori/ismaskiner) ny på några minuter.
 
 ## Juli: semester
 
-Juli är semestermånaden. Kylboxen och tältet ska med, se [camping och kylboxar](/kategori/camping-kylboxar), och den som ska ut på sjön hittar mer under [båt och vattensport](/kategori/bat-vattensport). Läs gärna vår guide om [uppblåsbara tält](/blogg/uppblasbart-talt-kopguide-2026) före avresan.
+Juli är semestermånaden. Kylboxen ska med, se [camping och kylboxar](/kategori/camping-kylboxar), och så [tältet](/kategori/talt) eller ett [taktält](/kategori/taktalt) till bilen, och den som ska ut på sjön hittar mer under [båt och vattensport](/kategori/bat-vattensport). Läs gärna vår guide om [uppblåsbara tält](/blogg/uppblasbart-talt-kopguide-2026) före avresan.
+
+Stannar du hemma är juli en bra månad att måla fasad och staket. Med en [färgspruta](/kategori/fargsprutor) går det fortare än med pensel.
 
 ## Augusti: skolstart och svala kvällar
 
@@ -98,15 +104,15 @@ Skolan börjar i mitten eller slutet av augusti, beroende på kommun. Ett [skriv
 
 ## September: när djuren flyttar in
 
-När kvällarna blir mörka och kalla är många katter mer inne, och då behövs något att klättra och klösa på. Ett [katthus](/kategori/katthus) eller ett [klösträd](/kategori/klostrad) sparar soffan. Hunden får gärna en ny [hundbädd](/kategori/hundbaddar-hundsoffor) inför vintern.
+När kvällarna blir mörka och kalla är många katter mer inne, och då behövs något att klättra och klösa på. Ett [katthus](/kategori/katthus) eller ett [klösträd](/kategori/klostrad) sparar soffan. Hunden får gärna en ny [hundbädd](/kategori/hundbaddar-hundsoffor) inför vintern, och en gammal hund har glädje av en [hundtrappa](/kategori/hundtrappor-hundramper) till soffan.
 
 ## Oktober: halloween och mörka kvällar
 
-Halloween är söndag 31 oktober, samma natt som vintertiden börjar. Halloweendekoration söks nästan bara i oktober och november, så börja tidigt: vår [köpguide om halloweendekoration](/blogg/halloweendekoration-kopguide-2026) visar vad som syns bäst ute. När vinterskorna och de blöta jackorna kommer fram blir hallen trång. Ett [skoskåp](/kategori/skoskap-skobankar) samlar skorna, och en [spegel](/kategori/speglar) vid dörren gör hallen ljusare. När det är mörkt redan vid femtiden ger en [elkamin](/kategori/elkaminer) både värme och en låga att titta på, utan skorsten.
+Halloween är söndag 31 oktober, samma natt som vintertiden börjar. Halloweendekoration söks nästan bara i oktober och november, så börja tidigt: vår [köpguide om halloweendekoration](/blogg/halloweendekoration-kopguide-2026) visar vad som syns bäst ute. När vinterskorna och de blöta jackorna kommer fram blir hallen trång. Ett [skoskåp](/kategori/skoskap-skobankar) samlar skorna, ett smalt [avlastningsbord](/kategori/avlastningsbord-konsolbord) tar hand om nycklar och post, och en [spegel](/kategori/speglar) vid dörren gör hallen ljusare. När det är mörkt redan vid femtiden ger en [elkamin](/kategori/elkaminer) både värme och en låga att titta på, utan skorsten.
 
 ## November: fars dag, Black Friday och första advent
 
-Fars dag är söndag 14 november, och till en pappa som fixar själv är [verktyg](/kategori/verktyg-hemmafix) en säker present. Black Friday är fredag 26 november och första advent söndag 28 november, samma helg. Då ska adventsljusstaken och [juldekorationen](/kategori/juldekoration) fram. En [konstgjord julgran](/kategori/julgranar) kan stå uppe från första advent till tjugondag Knut utan att barra. Sökningarna på julgranar och juldekoration toppar i november och december, så beställ i god tid. Läs mer i vår [köpguide om konstgjord julgran](/blogg/konstgjord-julgran-kopguide-2026).
+Fars dag är söndag 14 november, och till en pappa som fixar själv är [verktyg](/kategori/verktyg-maskiner) en säker present. Black Friday är fredag 26 november och första advent söndag 28 november, samma helg. Kommer paketen när ingen är hemma är en låsbar [paketlåda](/kategori/brevlador-paketlador) bra att ha på plats. November är också månaden då flest letar efter ett [sminkbord](/kategori/sminkbord). Då ska adventsljusstaken och [juldekorationen](/kategori/juldekoration) fram. En [konstgjord julgran](/kategori/julgranar) kan stå uppe från första advent till tjugondag Knut utan att barra. Sökningarna på julgranar och juldekoration toppar i november och december, så beställ i god tid. Läs mer i vår [köpguide om konstgjord julgran](/blogg/konstgjord-julgran-kopguide-2026).
 
 ## December: lucia, julbord och julafton
 

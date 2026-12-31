@@ -68,6 +68,15 @@ export const SHIPPING_SERVICE = "Spårbar frakt";
  *  alternativet; ett okänt pris (0) ger gränsen. */
 export const FRI_FRAKT_VARAN = "Fri frakt på den här varan";
 export const FRI_FRAKT_GRANS = `Fri frakt över ${FREE_SHIPPING_OVER_KR} kr`;
+/** Ger varan ensam fri frakt? Ett okänt pris (0, NaN) lovar aldrig det. */
+const gerFriFrakt = (prisKr: number) => Number.isFinite(prisKr) && prisKr > 0 && fraktKr(prisKr) === 0;
 export function fraktRad(prisKr: number): string {
-  return Number.isFinite(prisKr) && prisKr > 0 && fraktKr(prisKr) === 0 ? FRI_FRAKT_VARAN : FRI_FRAKT_GRANS;
+  return gerFriFrakt(prisKr) ? FRI_FRAKT_VARAN : FRI_FRAKT_GRANS;
+}
+
+/** Raden under priset på produktkortet (Leonard 2026-12-30), med samma regel.
+ *  Priset är kortets lägsta ("Från …"), så löftet håller för varje val. */
+export function fraktKort(prisKr: number | undefined): { fri: boolean; text: string } {
+  const fri = gerFriFrakt(prisKr ?? 0);
+  return { fri, text: fri ? "Fri frakt" : FRI_FRAKT_GRANS };
 }

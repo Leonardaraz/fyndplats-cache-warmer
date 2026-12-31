@@ -4533,6 +4533,17 @@ periodens slut.
     för småbarn under rubriken "Liknande varor". Mätt på flödets 1 500 slutsålda
     varor: 1 050 får tre, 88 två, 144 en och 218 ingen. Under gränsen blandas
     det: en oljepress fick en stekplatta (0,30).
+  - ☠️ **Förslagen kontrolleras mot lagret när sidan byggs, och sidan byggs om
+    när ett av dem tar slut** (Leonard 2026-12-27: en slutsåld torktumlare
+    tipsade om en annan slutsåld). Sidan ligger i cachen i upp till ett dygn,
+    och katalogen i instansens minne kan vara timmar gammal. `slutsaldaNu`
+    (`lib/lager-nu.ts`) frågar Wix om just förslagen, en slutsåld byts mot
+    nästa i tur, och svaret bär en tagg per förslag (`tipsTagg`). Cronen
+    `uppdatera-andrade` tömmer taggen när varan är slut eller dold, och efter
+    ett köp. Mätt före: 9 av 227 sidor med en ruta tipsade om en slutsåld vara.
+  - Sidorna för varor i lager gör ingen sådan kontroll: "Liknande produkter"
+    där kan ligga efter i upp till ett dygn. En fråga till Wix per sida och
+    dygn för hela sortimentet är inte värd det.
   - ☠️ Raderna ligger utanför elementet med `role="status"`: en skärmläsare ska
     läsa upp beskedet, inte tre länkar.
   - ☠️ Importera aldrig `next/image` som `Image` i `components/productview.tsx`.
@@ -5401,6 +5412,9 @@ märke på verktyget, och det är avgjort sedan 2026-10-28: VEVOR-loggan på
 själva varan får stå.
 
 ## Produktkortet är en bricka, överallt (Leonard 2026-11-18)
+
+> Ersatt 2026-12-30: kortet är ett vitt kort med mjuk skugga. Se "Produktkortet:
+> vitt kort med mjuk skugga" sist i filen. Fyndauktionens kort är som här.
 
 Leonards ord: "visuellt sexig ska det vara", och korten "super sexigt visuellt
 o optimerat". Samma dag fick infosidorna rubriktypsnittet, lådorna ett
@@ -7287,6 +7301,9 @@ träffar, rutan klippte tolv och sänkte sedan de slutsålda bland dem), och den
 kalla vägen rankade i varulistans ordning medan indexet och servern står
 nyast först. Lika bra träffar står i den ordning de kom in.
 
+(Sedan 2026-12-27 är ordningen populärast först och sedan nyast, se "Sökningen
+med dubbelt så många varor". Att det är EN ordning gäller som förut.)
+
 `lib/sok-ordning.ts` är nu den enda regeln: katalogen rankas nyast först
 (`katalogensSokordning`, i sökindexet och på söksidan; `kandidater` följer
 indexets ordning), det köpbara läggs först bland alla träffar (`kopbaraForst`)
@@ -7379,7 +7396,7 @@ telefon.
 
 **Sett men inte ändrat:**
 
-- Lika bra träffar står nyast först. "bilar" börjar därför med ett hundgaller
+- (Ändrat 2026-12-27: populärast först.) Lika bra träffar står nyast först. "bilar" börjar därför med ett hundgaller
   för bilen, som råkar vara nyast. Dyrast först gav rimligare listor i ett
   prov mot indexet, men det är ett val om sortimentet och Leonards att göra.
 - Bildkartan väger 406 kB och hämtas av listsidorna från tredje omgången
@@ -7640,7 +7657,8 @@ flödenas 14 och de tio om tangentbordet är gröna.
   och det går inte att veta.
 - En sökning på flera ord där ett av dem är ett sammansatt ord som inget
   namn har ("svart kontorsmöbler") delas inte. Bara ett ensamt sökord delas.
-- Lika bra träffar står fortfarande nyast först (se avsnittet ovan).
+- Lika bra träffar står fortfarande nyast först (se avsnittet ovan). Ändrat
+  2026-12-27: populärast först.
 
 ## Sökfältets fart: samma svar, en fjärdedel av arbetet (Leonard 2026-11-20)
 
@@ -9254,6 +9272,9 @@ om listan får dubbletter, tomma fält eller ett datum i framtiden.
 
 ## Bildernas skärpa på datorn: filen är exakt så bred som rutan (Leonard 2026-11-25)
 
+> Kortets ruta är 247 px sedan 2026-12-30 (241 på /alla-produkter och /rea), och
+> talen 265, 259 och 424 nedan gäller tiden före. Regeln är densamma.
+
 Leonard: "kolla … om bilder på hemsidan på datorn alltså produktbilder o så om
 de är i sämre upplösning för det ser suddigare ut på dator".
 
@@ -10757,3 +10778,283 @@ hög på telefonen och klippte texten mitt i ord.
 - Ett annat lands butik ritar sina guider med samma delar: `BloggLista` tar emot
   sina ord (`ord`), korten bär sin adress (`url`), och ämne och utsnitt per
   guide står i `GUIDER` i `lib/dk/blog.ts`.
+- **Två nya guider: växthus och köksö** (Leonard 2026-12-26, `vaxthus-kopguide-2027`
+  och `kokso-kopguide-2027`). Båda leder till kategorier som Google redan visar
+  men långt ner, och kategorisidorna visar guiden tillbaka av sig själva
+  (`lib/seo/blog-link-index.ts`). Mått, vikt och bärighet är hämtade ur varornas
+  egna texter. Bygglovet kommer från Boverket och måtten runt en köksö från en
+  kökstillverkare, med källrad i texten. ☠️ Ändras bygglovsreglerna ska guiden
+  och kategoritexterna `vaxthus` och `tunnelvaxthus` läsas om tillsammans.
+  Vakten är `lib/kopguider-vaxthus-kokso.test.ts`.
+
+## SEO-paketet: 22 nya sidor, lättare avdelningar och bildraden (Leonard 2026-12-27)
+
+Leonard valde punkt 3, 4, 6, 7, 8 och 9 i SEO-rapporten samma dag.
+
+- **22 nya kategorisidor** (parasoller, pergolor, tält, sminkbord, gungstolar …). Varorna,
+  sökningarna, Wix-steget och texternas källor står i motorns
+  `tools/polish-assets/runda-s19-sommar-och-aret-runt/README.md`. ☠️ Kategorierna måste finnas i
+  Wix innan butiken mergas, annars är menyns länkar döda.
+- **Ett huvudord, en titel.** De breda sidorna släppte orden som fick en egen sida.
+  `lib/category-seo.test.ts` fäller om ett ord står i två titlar.
+- **Avdelningarnas A–Ö-lista bär bara varor utan underkategori** (`utanUnderkategoriAv` i
+  `lib/slutsalda-lankar.ts`). Listan var 776 av Trädgårdens 1 241 kB. Räknat på sajtens egna
+  länkar får underkategorierna 2,6 % mer länkvärde och varje vara 6 % mindre. En underkategori
+  som är för liten för Google räknas inte, så att ingen vara blir utan länk.
+- **Googles bildrad provas på 20 kategorisidor** (`BILDRAD_PA_PROV` i `lib/seo/item-list.ts`).
+  Google kräver en vara med bild, namn och adress per rad. ⚠️ För varor i Sverige hänvisar
+  Google till programmet för prisjämförelsetjänster, så det är osäkert om en butik får raden.
+  Har inget synts i Search Console efter åtta veckor töms listan. ☠️ Listornas varor har inget
+  `variantTable`, det finns bara på produktsidan. Högsta priset är `priceToNum`. Första versionen
+  skickade bara lägsta priset och provet var grönt, för det matade in fältet självt.
+- **Bloggens omslag hos Wix visas som WebP i kvalitet 75** (`wixOmslag` i `lib/blogg-amnen.ts`)
+  och hämtas före skripten. ☠️ `preload` höjer inte prioriteten av sig självt; `fetchPriority`
+  måste stå bredvid. Delningsbilden är kvar som JPEG.
+- **Gamla adresser** (`next.config.ts`): sjutton döda går till en liknande vara eller sida, och 51
+  utfasade varor går till sin kategori i ett steg, också från sin äldsta Wix-adress. Det vi inte
+  säljer (hönät, smycken, tandborstar) svarar 404 med flit.
+- **Frågor som underrubriker läses** (`lib/faq-jsonld.ts`): fyra varor hade frågor kunden såg men
+  Google inte fick.
+- **Kattlådan i XXL** nekades av Google Shopping för grafiken på huvudbilden.
+  `lib/feed/flodesbild.ts` skickar en annan av varans bilder i flödet. Butikens bild är orörd.
+- **Varan först, delarna sist** på elva av de nya sidorna, i "Rekommenderat". Pergolor började
+  med beslag och takdukar, för de har flest omdömen. `arDelPaSidan`
+  (`lib/feed/djupare-kategori.ts`) läser namnet, `ordnaKategorin` (`lib/list-pages.ts`) märker
+  varan med `sist`, och märket följer med till webbläsaren. Gamla sidor rörs inte.
+- ☠️ **En ny länk högt upp i en guide kan byta rutan längst ner.** Den leder till kategorin som
+  guiden länkar mest till, och till den första vid lika många. Terrassvärmarguiden skickade
+  kunden till Insynsskydd. Sätt `butikskategori` i guidens huvud när ämnet är givet.
+
+## Produktfilmerna till Google Shopping (Leonard 2026-12-27)
+
+En film på en produktsida kommer inte med i Googles videoresultat: där ska filmen vara sidans
+huvudsak. Noll i rapporten Videoindexering är alltså rätt. Däremot visar Shopping, de fria
+listorna och AI-svaren filmer ur varulistan (`g:video_link`) sedan 2026-06-30. Det är gratis
+och påverkar inte om varan godkänns.
+
+- `lib/feed/google-film.ts` väljer den största mp4-filen som klarar Googles krav: minst 720p och
+  16:9, 9:16 eller 1:1 med två procents marginal. En film utanför kraven skickas inte.
+- **Inga nya anrop till Wix.** Filmen står i listan butiken ändå hämtar (`media.items`, V1) och
+  sparas som `film` på varan, "<fil-id>/<storlek>". Listan kapar inte: alla 3 071 filmer fanns
+  där 2026-12-27, en av dem på plats 48.
+- ☠️ **En vara i flera färger får ingen film i flödet.** Filmen visar en färg, och inte alltid
+  huvudbildens: hörnbäddsoffan i mörkgrått har en film på den beiga. Det gäller 534 varor. Vill
+  man skicka dem också måste någon först skriva vilken färg varje film visar.
+- ☠️ **Filmen går bara till Google.** PriceRunner, Pinterest, GoWish och Prisjakt byggs ur Googles
+  XML, så var och en tar bort raden (`FILM_RE`). Ett nytt flöde måste göra samma sak.
+- Mätt på dagens lista: 2 447 varor och 2 602 av 18 924 rader får film, 109 filmer klarar inte
+  kraven, och filen växer från 6,11 till 6,18 MB komprimerad (gränsen är 10).
+- Kvittot står i Merchant Center, Produkter, "Behöver åtgärdas". Google behöver upp till tre
+  dygn. I oktober 2026 fastnade filmer hos Google själva (Search Engine Roundtable), så ett
+  "Video not processed" behöver inte vara vårt fel.
+
+## Spårningssidan visar inte AliExpress datum (Leonard 2026-12-27)
+
+`/sparning` skrev "Beräknad leverans" med datumet AliExpress har räknat ut, när paketet kom ur
+deras egen källa. Leonard vill inte ha det där. Ett sådant paket får nu ingen rad alls, inte
+heller vår vanliga "3–6 arbetsdagar". Märket, stegen och historiken är som förut.
+
+- `lib/ae-source.ts` läser inte datumet längre, och `/api/track` svarar `utanDatum: true`. Ordet
+  säger inte varför, för svaret är öppet.
+- Samma sak när 17TRACK har paketet hos AliExpress eget fraktbolag, Cainiao
+  (`datumFranAliExpress` i `lib/sparning-lage.ts`).
+- Andra paket är oförändrade: budets datum när det finns, annars vår leveranstid. Det gäller
+  också ett AliExpress-paket som PostNord har räknat ut dagen för.
+
+## Sökningen med dubbelt så många varor (Leonard 2026-12-27)
+
+"Vi har fått många nya produkter sen sist vi optimera sökfältet, är vårt sökfält optimerad för
+dom också." Mätt mot alla 15 382 varor (7 886 vid genomgången i november):
+
+**Träffarna.** Kundernas egna sökord gav rätt varor, men ett tjugotal korta ord gjorde det inte.
+"vas" visade vasstaket, "ris" motionscyklar och "våg" sinusvågsväxelriktare.
+
+- Bokstäver mitt i ett annat ord är ingen träff för ett ord på högst fyra bokstäver
+  (`mittIEttOrd` i `lib/search.ts`). Vilka ord som är delar av sammansättningar läses ur
+  katalogen själv (`byggLeden`), inte ur en lista.
+- Ett kort ord är varan också när det står sist i ett sammansatt ("kattbur" är en bur) eller
+  före bindestrecket ("DJ-bord").
+- Ordets egen kategori går först: "soffa" visar soffor före barnsoffor, "mattor" kategorin
+  Mattor. Barnens och djurens varor kommer efter de andra i samma kategori.
+- 14 178 frågor före och efter: ingen gick från träff till noll.
+
+**Ordningen.** Lika bra träffar stod nyast först, så varje import hamnade överst. Nu står de
+populärast först (egna köp och omdömen, `popularScore`) och sedan nyast (`popularastForst` i
+`lib/sok-ordning.ts`). `lib/sok-katalog.ts` är vägen in för indexet och söksidan.
+
+- ☠️ Går omdömena inte att läsa byggs ordningen utan dem, och då sparas den inte.
+- Den tomma rutans "Populära produkter" är de första raderna i samma lista, så de är nu de
+  populära och inte de nyaste.
+
+**Farten.** Allt här ändrar hur svaret räknas, aldrig svaret: 14 130 frågor och 8 568
+halvskrivna ord gav exakt samma lista.
+
+- Orden slås upp i en vänd ordlista (`ordfilter`, `kandidatNamn`). Varje ord i katalogen prövas
+  en gång per sökning, inte en gång i varje namn.
+- Förberedelsen räknar varje ord en gång och är fem steg, och ordförrådet kommer färdigt från
+  servern.
+- I Chromium med processorn strypt fyra gånger, samma dag och samma dator, förut och nu: rutan
+  öppen med varor 756 och 549 ms, längsta väntan på en tangent 251 och 112 ms, blockerat medan
+  tio ord skrivs 2 561 och 1 364 ms.
+
+**Filen.** Sökrutan hämtar `/api/sokfil` (`lib/sok-fil.ts`) i stället för `/api/search-index`.
+Varje fält står i en egen lista och det som är lika i bildadresserna skrivs en gång. Svaret är
+två rader: allt sökningen behöver, och sist bilderna. Sökningen börjar när den första raden är
+framme.
+
+- ☠️ `/api/search-index` ligger kvar. En flik som öppnades före bytet läser den, och den nya
+  sökrutan faller tillbaka på den när `/api/sokfil` svarar 404 eller har fel form.
+- ☠️ Bilderna fylls på i samma rader efteråt. Den som visar en rad ur indexet måste rita om när
+  de kommit (`narSokbilderna`) eller vänta (`laddaSokIndexMedBilder`), annars står kortet utan bild.
+
+**Orimligt långa sökningar** kapas vid 120 tecken (`kapadFraga`). Ett ord på 5 000 tecken fällde
+motorn, och `/sok` svarade med ett fel.
+
+### En vända till samma kväll: 4 278 av Googles frågor mot butiken
+
+Leonard: "ta en till vända så kolla om du kan hitta fler sökfel". Varje fråga som gav noll, ett
+struket ord eller ett rättat ord lästes, och sedan 220 breda ord ("sängkläder", "lyftredskap").
+Tomma svar: 307 förut, 186 nu. Räknetiden för alla frågorna är oförändrad eller lägre.
+Felstavningarna av de 300 vanligaste varuorden rättas lika ofta som förut (1 460 förut och
+1 461 nu, av 1 484). Av 14 005 frågor byggda ur varunamnen går ingen från träff till noll.
+
+- **Varan går före egenskapen** när ett sökord måste strykas. "portabel massagebänk" visade
+  campingtoaletter och "kontorsstol nätsits" en soffgrupp: det ovanligaste ordet stod kvar.
+  `arAttribut` säger vad som är en egenskap, `varuordet` vad varan är enligt namnet, och ett
+  varuord väger `VARA_FORE` mer. Mer än så får det inte väga: "dvd-vägghylla" ska visa det som
+  är till skivor.
+- **Ett riktigt sammansatt ord rättas inte till ett ovanligt ord som liknar** ("korgvagn" blev
+  "korvvagn"). `hellreSammansatt` väger första ledet mot det rättade ordet.
+  - ☠️ "badrumskåp" och "kökskåp" ÄR felstavningar, fast båda leden är riktiga ord: det är
+    foge-s:et som saknas. Första versionen sänkte rättningen från 98,4 till 97,6 procent.
+- **Ett sammansatt ord som katalogen inte har visar varan det slutar på**, med besked om vilket
+  ord träffarna gäller: "terrassmarkis" visar markiserna (`huvudled`, `medHuvudledet`).
+  - ☠️ Sista ledet ska stå för sig i ett namn och inleda minst fem. Utan det blev
+    "höstinredning" tryckluftsledningar. Vaga led ("maskin", "hållare", "ring") står i
+    `VAGT_HUVUD`, och då gäller första ledet ("blästermaskin").
+  - "cykelhjälm" är fortfarande ett ärligt noll: butiken har ingen hjälm att visa.
+- **Frågeorden tas bort ur sökningen** (`utanFrageord`): "köpa", "bäst i test", "hur mycket
+  väger", årtal. "billiga kökstillbehör" gav noll och "kökstillbehör" 990. Bara frågeord är
+  ingen sökning.
+- **Fler ord för samma vara** i `SYNONYM_GROUPS` och `ENVAGS`. Varje mål är läst i namnen
+  samma kväll.
+- **Varan själv före en vara som bara nämner den.** "bilar" började med ett hundgaller till
+  bilen och "brödrost" med en vattenkokare. När en annan vara inleder namnet går träffen efter
+  (`inledandeOrd`). Vad som är en vara syns på vad som följer: efter "golvlampa" kommer "med",
+  "i" eller ett mått i 96 procent av namnen, efter "oval" i 18. Gränsen är 40 procent.
+  - ☠️ Första versionen tog "första ordet som inte är en egenskap". Då sjönk "Oval soptunna"
+    och "Två köksstolar".
+- **Breda ord ger varorna som hör dit** (`ENVAGS`, `FRASER`). Inget varunamn har dem, så de
+  rättades till närmaste stavning: "bilvård" blev "biljard", "sängkläder" "sängläder", och
+  "städutrustning" visade smedernas städ. "träningsredskap" gav 1 vara och ger 494.
+  - ☠️ De nya orden blir själva mål för rättningen och delningen. "mätutrustning" blev
+    "hästutrustning" och "partytillbehör" "par sytillbehör". `BRETT_SLUT` håller dem utanför.
+- **Bokstäver som råkar stå i ett annat ord:** "jul" gav 169 fyrhjulingar, "elskåp" 22
+  spegelskåp och "hälsa" hålsågarna (`BARARE`, `elSlutarOrdet`, `andraPrickar`). En studsmatta
+  är ingen matta, och "genom dörren" säger var varan sitter (`HUVUDDEL_SLUT`).
+- **Alla kategoriers namn är prövade som sökord** (423 ord), och första varan är läst på vart
+  och ett. Gör om det när nya kategorier kommer till: det är orden kunderna ser i menyn.
+- **Söksidan läser varunamnen en gång per katalog** (`namnenI`), inte vid varje sökning: en
+  vanlig sökning tar 6 till 10 ms på servern i stället för 55 till 110.
+
+Frågelistan checkas inte in. Den hämtas ur Search Console när sökningen ska mätas igen.
+
+**Inte provat:** en riktig telefon. Strypningen gör processorn långsammare men är ingen iPhone.
+
+## Skuggan på datorns meny och sökförslagen är ljusare (Leonards ja 2026-12-30)
+
+De bär `--e-panel` (10 %). Förut bar de `--e4` (40 %), och kanten blev grå mot den vita sidan.
+`--e4` är kvar på de andra rutorna.
+
+## Produktkortet: vitt kort med mjuk skugga (Leonard 2026-12-30)
+
+Leonard valde design nummer 1 av nio ("Kör på nummer!"): vit sida, Apples skugga
+runt varje vara, luft runt fotot, namnet i två delar och "Fri frakt" under
+priset. Alla listor med varor har samma kort, på mobil och dator. Fyndauktionens
+kort är ett eget och är orört.
+
+| Del | Så är den | Var |
+|---|---|---|
+| Skuggan | 8 % i vila, 16 % under pekaren; kortet står still | `--e-kort`, `--e-kort-upp` i `app/globals.css` |
+| Fotot | 10 px luft på var sida i varje bredd, ingen ram | `.prod` och `.prod .pimg` |
+| Namnet | vad varan är i fet stil, detaljerna i grått under | `lib/kort-namn.ts` |
+| Frakten | "Fri frakt" från 500 kr, annars "Fri frakt över 499 kr"; inget på en slutsåld vara | `fraktKort` i `lib/shipping.ts` |
+| Märkena | 4 px in i fotots hörn; "Rea" och "Endast X kvar" under varandra | slutet av märkenas block i `app/globals.css` |
+
+Mätt på alla 15 354 namn: 15 006 går att dela, vid första skiljetecknet eller
+annars vid ordet "med". Inget namn kapas på en telefon från 360 px eller på
+datorn (fem rader till första delen, fyra till detaljerna). Före bytet kapades
+0,7 % på en iPhone och 5,6 % på 360 px. Sidan väger inte mer än förut (103 kB gzip
+mot 106 på /kategori/fatoljer).
+
+Det som är lätt att ha sönder:
+
+- ☠️ **Texten i `.pname` är namnet tecken för tecken**, med skiljetecknet dolt
+  för ögat. Hjärtat läser varans namn därifrån (`components/wishlist.tsx`), och
+  länkens text är det Google läser om varan.
+- ☠️ **Luften på 10 px styr bildens bredd.** 267 − 20 = 247 px, och filen är
+  exakt så bred. `lib/bild-sizes.test.ts` räknar ut det ur stilen och fäller.
+- ☠️ **494 px (247 i 2x) står inte i srcset, med flit.** Då hade varje telefon
+  valt den i stället för 530, som de redan hämtar, och varje kortbild hade fått
+  göras om hos Wix. En Mac får 750 px: 95 % av skärpan, mot 83 % med 530.
+- ☠️ **`KORTBILD_MINSTA_BREDD` ska ligga under kortets fil på datorn.** Med 250,
+  som förut, hade produktsidans stora bild stått tom medan den laddade.
+- ☠️ **Avstavningen sitter på det långa ordet, inte på namnet.** `text-wrap:balance` gör raderna
+  jämna, och med avstavning på hela namnet delades ord som fick plats ("Ultraljudsren-görare").
+  Ordet är en egen ruta (`.avstava`) och delas bara när det är bredare än kortet: 113 ord på en
+  iPhone, 330 på 360 px. Provat på alla 15 354 namn i fyra bredder.
+- ☠️ **Ingen lookbehind i `lib/kort-namn.ts`.** Kortet körs i kundens webbläsare,
+  och Safari före 16.4 hade stannat på hela sidan.
+- Fotot är 20 px smalare än kortet. Med märkena 10 px in gick "Endast 3 kvar" in
+  under hjärtat på varje telefon. På 374 px och smalare står bara "3 kvar".
+
+Provat i en riktig webbläsare i åtta bredder (320–1366 px): inget krockar, inget
+sticker ut, och 40 av 40 namn på startsidan och /kategori/mobler är exakt varans.
+
+Inte gjort: kortet visar inte hur många färger eller storlekar varan finns i.
+
+## Kategorierna i tre nivåer: avdelning, samling och sort (Leonard 2026-12-30)
+
+Leonard: "Dags att göra full audit på vår kategoristruktur … och att alla produkter o deras
+brödsmulor är på rätt kategori", och "Kom ihåg att våra ändringar ska leda till förbättrad seo o
+inte tapp". Runda S20. Reglerna och Wix-steget står i motorns
+`docs/claude/51-kategoristrukturen.md`.
+
+**`lib/typsidor.ts` är källan.** Wix har två nivåer. En SORT (Barstolar) och en SAMLING (Matbord &
+stolar) är båda underkategorier i Wix, och vilken samling en sort hör till står bara här: `MODER`.
+Ingen adress är ändrad. Brödsmulan, bläddringsraden, knapparna på en samling, filtren och
+Google-flödet läser samma lista.
+
+- **Brödsmulan** (`lib/breadcrumb-category.ts`): sorten, sedan en egen underkategori, sist en
+  samling. Mellan två av samma slag går den som varans namn säger, annars den smalaste. Samlingen
+  står emellan när varan ligger i den.
+- **En sort kan höra till flera samlingar** (`moder` och `aven`). En rullpall ligger i Pallar och en
+  ritstol i Kontorsstolar, och båda är Arbetsstolar & sadelstolar. Varans brödsmula visar den
+  samling varan ligger i, och sorten är en knapp på båda sidorna. Med bara en samling hade Pallar
+  gått från 60 länkar till 24. Nu 50, och Kontorsstolar är kvar på 183.
+- **Menyn** (`lib/meny-grupper.ts`): en lista i listan är en samling och dess sorter. Sorterna ritas
+  som smala rader utan bild. Med bild på varje rad blev Möblers panel 740 px hög på 1 366 × 900 och
+  kapades. Nu är den 660, mot 629 med 88 sidor färre. Rubrikernas ordning är vald så att kolumnerna
+  blir jämnhöga.
+- **Säsongssidorna** svarar 200 året runt (`medSasong` i `lib/category-filter.ts`). I december hade
+  /kategori/halloweendekoration slutat svara: alla varor var slutsålda, och sidan skickade till
+  /butik fast den låg på plats 9 i Google under hösten. Nu visar den de slutsålda varorna
+  (`components/sasongsslut.tsx`).
+- **Prissidorna**: en ny sort har ingen egen (`harPrissida`). 66 av 88 hade annars fått en sida till
+  med nästan samma varor. De äldre kategoriernas är kvar, för de har klick från Google.
+- **Google-flödet**: `product_type` byts på ungefär 1 000 varor: de som flyttar, och namnbytet på cyklarna.
+  En vara som bara får en egen sort behåller sin samling där (`taxonomyFor`). Googles egen kategori
+  blev exaktare på 1 444 varor. `lib/feed/djupare-kategori.ts` bär reglerna från Verktyg & Hemmafix,
+  som är upplöst.
+
+☠️ **Kategorisidan räknade om alla prissidor vid varje visning.** Listan över giltiga prissidor går
+igenom varje vara för varje kategori och prisgräns, och den räknades en gång per sida: 1,7 av 2,2
+sekunder. Med 88 kategorier till hade den kostnaden blivit dubbelt så hög. `lib/per-katalog.ts`
+räknar sådant en gång per hämtad katalog. Mätt lokalt med 15 354 varor och 298 kategorier:
+kategorisidan 2,2 → 0,5 s, prissidan 2,5 → 0,3 s, produktsidan 0,95 → 0,6 s. 26 sidor jämförda före
+och efter, tecken för tecken i det kunden ser: ingen skillnad. Svaren delas av alla sidor, så ingen
+får ändra i dem, och bara uträkningar som enbart beror på varorna och kategorierna hör dit.
+
+**Provat:** 4 560 prov. Alla 298 kategorisidor lästa i ett lokalt bygge där planen låg som en
+låtsasdel i `lib/products.ts`: 89 nya texter på plats, inga dubbla titlar, inga trasiga länkar.
+Menyn på dator och mobil, brödsmulan på 360, 390 och 1 366 px.

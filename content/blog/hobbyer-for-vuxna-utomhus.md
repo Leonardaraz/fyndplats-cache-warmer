@@ -50,7 +50,7 @@ Börja med ett tunnelväxthus. Ett [tunnelväxthus på 3 × 2 meter](/produkt/tu
 
 Har du bara en husvägg är ett [väggväxthus som är 76 cm djupt](/produkt/vaggvaxthus-200x76-cm) en underskattad lösning. Du sköter plantorna stående utanför, och fasaden ger tillbaka dagens värme när kvällen blir kall i maj.
 
-Två råd som avgör mer än storleken: **vädra**, för ett stängt växthus i junisol blir snabbt för varmt, och **förankra**, för en lätt duk åker i första höststormen. Fler modeller finns under [Växthus](/kategori/vaxthus) och [Tunnelväxthus](/kategori/tunnelvaxthus).
+Två råd som avgör mer än storleken: **vädra**, för ett stängt växthus i junisol blir snabbt för varmt, och **förankra**, för en lätt duk åker i första höststormen. Fler modeller finns under [Växthus](/kategori/vaxthus) och [Tunnelväxthus](/kategori/tunnelvaxthus), och i [köpguiden till växthus](/blogg/vaxthus-kopguide-2027) ser du vilken sort som passar din plats och när det behövs bygglov.
 
 ### 2. Odlingslådor och pallkragar
 
@@ -118,7 +118,7 @@ Cykling är två hobbyer i en: turerna och pysslet med cykeln. Att själv kunna 
 
 Börja med ett [9-i-1 cykelverktyg](/produkt/9-i-1-cykelverktyg-insexnycklar-co2-ventil-west-biking) i fickan: fem insexnycklar, tre mejslar och en CO2-ventil på omkring 92 gram. Hemma är det ett [hopfällbart mekställ](/produkt/cykelmekstall-hopfallbart-arbetsstativ-cykel) som förändrar allt: cykeln sitter i arbetshöjd i en klämma som vrids 360 grader, och du har båda händerna fria.
 
-Vill du kombinera cykeln med tältet heter det bikepacking. Ett [cykeltält för en person](/produkt/naturehike-cykeltalt-1-person) väger 1,3 kg och packas till 40 × 15 × 15 cm, litet nog för en cykelväska. Fler idéer finns i [Cykeltillbehör för sommaren](/blogg/cykeltillbehor-sommar-2026) och i [Bil & cykel](/kategori/bil-cykel).
+Vill du kombinera cykeln med tältet heter det bikepacking. Ett [cykeltält för en person](/produkt/naturehike-cykeltalt-1-person) väger 1,3 kg och packas till 40 × 15 × 15 cm, litet nog för en cykelväska. Fler idéer finns i [Cykeltillbehör för sommaren](/blogg/cykeltillbehor-sommar-2026) och i [Cyklar & cykeltillbehör](/kategori/cyklar-cykeltillbehor).
 
 ### 7. Fiska och paddla
 

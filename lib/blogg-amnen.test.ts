@@ -2,7 +2,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { AMNEN, AMNE_FOR, amneFor, amnenMedAntal, bind, hittaAmne, lasMinuter, lasVidare, lokalaBredder, LOKALA_BREDDER, upprepar } from "./blogg-amnen.ts";
+import { AMNEN, AMNE_FOR, amneFor, amnenMedAntal, bind, hittaAmne, lasMinuter, lasVidare, lokalaBredder, LOKALA_BREDDER, upprepar, wixOmslag } from "./blogg-amnen.ts";
 import { getLocalPosts } from "./local-blog.ts";
 
 const post = (slug: string, date = "2026-01-01") => ({ slug, date });
@@ -144,5 +144,36 @@ describe("omslagen", () => {
   it("ingen mindre version utan inlägg", async () => {
     const anvanda = (await getLocalPosts()).filter((p) => p.cover.startsWith("/")).map((p) => lokalaBredder(p.cover).srcSet).join(" ");
     for (const f of readdirSync(new URL("../public/blogg-sma/", import.meta.url))) assert.ok(anvanda.includes(`/blogg-sma/${f} `), f);
+  });
+});
+
+// Runda S19, punkt 8 i SEO-rapporten 2026-12-27: omslaget är det största på
+// inläggets sida och kom som JPEG i kvalitet 85. Växthusguiden: 159 kB på en
+// telefon, 89 kB som WebP i kvalitet 75, utan synlig skillnad.
+describe("lättare omslag", () => {
+  it("ett omslag hos Wix visas som WebP i kvalitet 75, med utsnittet orört", () => {
+    const cover = "https://static.wixstatic.com/media/b379ce_abc~mv2.jpg/v1/crop/x_0,y_200,w_2000,h_1050/fill/w_1200,h_630,al_c,q_85/file.jpg";
+    assert.equal(wixOmslag(cover), "https://static.wixstatic.com/media/b379ce_abc~mv2.jpg/v1/crop/x_0,y_200,w_2000,h_1050/fill/w_1200,h_630,al_c,q_75/file.webp");
+    assert.equal(
+      wixOmslag("https://static.wixstatic.com/media/b379ce_abc~mv2.jpg/v1/fill/w_1200,h_630,al_c,q_85/leksakskok-kopguide.jpg"),
+      "https://static.wixstatic.com/media/b379ce_abc~mv2.jpg/v1/fill/w_1200,h_630,al_c,q_75/leksakskok-kopguide.webp",
+    );
+  });
+
+  it("omslag utan Wix-transform och bilder på andra ställen lämnas orörda", () => {
+    for (const u of ["/blog-fyndkalendern-2027.jpg", "https://static.wixstatic.com/media/b379ce_abc~mv2.jpg", "https://images.unsplash.com/photo-1?w=800", ""]) {
+      assert.equal(wixOmslag(u), u);
+    }
+  });
+
+  it("den stora bilden på inlägget hämtas först, och delningsbilden är kvar som JPEG", () => {
+    const komponent = readFileSync(new URL("../components/blogg-bild.tsx", import.meta.url), "utf8");
+    assert.match(komponent, /src=\{wixOmslag\(cover\)\}/);
+    assert.match(komponent, /preload=\{prio\}/);
+    assert.equal(komponent.match(/fetchPriority=\{prio \? "high" : undefined\}/g)?.length, 2, "båda sorternas omslag ska gå före skripten");
+    // Facebook, LinkedIn och Googles artikelbild läser originalet, inte WebP.
+    const sida = readFileSync(new URL("../app/blogg/[slug]/page.tsx", import.meta.url), "utf8");
+    assert.match(sida, /absolutCover\(p\.cover\)/);
+    assert.ok(!sida.includes("wixOmslag"));
   });
 });

@@ -11,6 +11,7 @@ secondary_keywords:
   - verktygslåda nybörjare
   - basverktyg hemmet
 category: Verktyg
+butikskategori: verktyg-maskiner
 publish_date: 2026-05-30
 cover: https://static.wixstatic.com/media/b379ce_ec617ddd461f4ed2a39d03368f123fff~mv2.jpg/v1/crop/x_0,y_570,w_2000,h_1050/fill/w_1200,h_630,al_c,q_85/file.jpg
 alt: "Verktygslåda på hjul med gula detaljer på golvet i en verkstad"
@@ -112,7 +113,7 @@ Köp ett enkelt set med borrar och bits – då har du allt på en gång.
 
 **Tips för Sverige:** I betongväggar (vanligt i 60–70-talsbyggen) behöver du en slagborr-funktion. Kolla att din borrmaskin har det innan du köper.
 
-Bra borrmaskiner och tillbehör finns i kategorin [Verktyg](https://www.fyndplats.se/kategori/verktyg-hemmafix) på Fyndplats.
+Bra borrmaskiner och tillbehör finns i kategorin [Elverktyg](https://www.fyndplats.se/kategori/elverktyg) på Fyndplats.
 
 ### 12. Borrar och plugg
 
@@ -139,6 +140,7 @@ Det är lätt att hamna i fällan att köpa varje cool gadget på köpfest:
 - En **stickåg** är fantastisk, men du behöver den inte före du klarat dig med fogsvansen i ett halvår.
 - En **rondellslip** är specialverktyg.
 - **Specialtänger** (avbitar-, kombi-, spetstänger): köp efter behov.
+- En **färgspruta** lönar sig först när du har en hel fasad eller ett långt staket att måla. Då finns de bland våra [färgsprutor](/kategori/fargsprutor).
 - En **laser-vattenpass** är fantastisk men en 200-kronors klassiker räcker för det mesta.
 
 Köp specialverktyg när du har en *specifik* uppgift – inte i förebyggande syfte.
@@ -167,7 +169,7 @@ Vill du läsa mer om praktisk förvaring i hemmet är [Smarta förvaringslösnin
 
 Du behöver inte bli hantverkare för att kunna lägenheten. Du behöver fjorton verktyg, en låda och cirka tio minuter mer tid än du tror på de flesta jobb. När det förvaras smart blir du den i kompisgänget som faktiskt kan hjälpa till – och du sparar tusentals kronor varje år på saker du tidigare hade ringt en hantverkare för.
 
-Verktygen i listan, plus tillbehör och förvaring, hittar du i [Fyndplats verktygsavdelning](https://www.fyndplats.se/kategori/verktyg-hemmafix). Och om du letar efter en bra present till en kompis som flyttat in i sin första lägenhet – en enkel verktygsstartkit är en av de mest använda julklappar man kan ge.
+Verktygen i listan, plus tillbehör och förvaring, hittar du i [Fyndplats verktygsavdelning](https://www.fyndplats.se/kategori/verktyg-maskiner). Och om du letar efter en bra present till en kompis som flyttat in i sin första lägenhet – en enkel verktygsstartkit är en av de mest använda julklappar man kan ge.
 
 ---
 

@@ -11,6 +11,7 @@ secondary_keywords:
   - värma uteplatsen
   - infravärmare vägg
 category: Köpguider
+butikskategori: terrassvarmare-infravarmare
 publish_date: 2026-09-03
 updated_date: 2026-12-22
 cover: https://static.wixstatic.com/media/b379ce_d497bf41591f42a68a452be2abf131ed~mv2.jpg/v1/crop/x_0,y_114,w_2000,h_1050/fill/w_1200,h_630,al_c,q_85/file.jpg
@@ -52,7 +53,7 @@ Tumregeln utomhus är **cirka 100 watt per kvadratmeter** du vill hålla behagli
 Tre saker äter av räckvidden mer än kvadratmetrarna gör:
 
 1. **Takhöjd och tak.** Ett skärmtak eller en pergola håller kvar strålningen. Helt öppen himmel kostar effekt.
-2. **Vindutsatthet.** Ett vindskydd på den sida vinden kommer ifrån gör mer för komforten än 500 extra watt.
+2. **Vindutsatthet.** Ett vindskydd eller [insynsskydd](/kategori/insynsskydd) på den sida vinden kommer ifrån gör mer för komforten än 500 extra watt.
 3. **Avstånd.** Strålningsvärme avtar snabbt med avståndet. Två meter från värmaren är en helt annan upplevelse än fyra.
 
 Sitter du oftast på samma plats – en matgrupp, en hörnsoffa – räcker 2000 W långt. Rör ni er över hela altanen, eller är läget öppet, ta 2500 W direkt.
@@ -100,7 +101,7 @@ Den här går på 2500 W med tre effektlägen, ställs mellan 1,13 och 1,8 meter
 
 ### Tak: när ytan ska vara helt fri
 
-Under pergola, i lusthus eller på en inglasad balkong är takmontage det snyggaste – värmen kommer uppifrån och ingenting står i vägen. Den här är 45 × 45 cm och bara 10 cm hög, går på 800, 1200 eller 2000 W och har LED-ljus som går att tända utan värmen, så den ersätter belysningen samtidigt. Fjärrkontroll och en meter kedja ingår.
+Under en [pergola](/kategori/pergolor), i lusthus eller på en inglasad balkong är takmontage det snyggaste – värmen kommer uppifrån och ingenting står i vägen. Den här är 45 × 45 cm och bara 10 cm hög, går på 800, 1200 eller 2000 W och har LED-ljus som går att tända utan värmen, så den ersätter belysningen samtidigt. Fjärrkontroll och en meter kedja ingår.
 
 [![Par som sitter i korgstolar under en kvadratisk terrassvärmare som hänger i taket på en uteplats](https://static.wixstatic.com/media/b379ce_ac5fd91525df4247b993bea0a263b609~mv2.jpg)](/produkt/hangande-terrassvarmare-kvadratisk-45-cm-led "Se i butiken →")
 
@@ -122,7 +123,7 @@ En sak att notera: den är **IP45**, precis som den kvadratiska takvärmaren, me
 
 1. **Köper på effekt i stället för på placering.** En välplacerad 2000 W slår en illa riktad 2500 W varje gång. Bestäm var du sitter först, välj monteringstyp därefter.
 2. **Monterar för högt.** En väggvärmare ska sitta ungefär 2–2,5 meter upp och lutas något nedåt. Sitter den för högt går värmen över huvudet på dig.
-3. **Glömmer fritt utrymme.** Håll avstånd till markiser, textilier och trä ovanför. Följ tillverkarens angivna minimimått – de finns i manualen och är inte förhandlingsbara.
+3. **Glömmer fritt utrymme.** Håll avstånd till [markiser](/kategori/markiser), textilier och trä ovanför. Följ tillverkarens angivna minimimått – de finns i manualen och är inte förhandlingsbara.
 4. **Struntar i vindskydd.** Infravärme klarar bris bättre än varmluft, men en vindavvisare på rätt sida höjer den upplevda temperaturen mer än ett effektsteg gör.
 5. **Låter den stå ute hela vintern.** IP-klassen är för väder under drift, inte för fem månaders frost och snölast. Ta in eller använd skyddshöljet – det ingår med de två väggmodellerna.
 

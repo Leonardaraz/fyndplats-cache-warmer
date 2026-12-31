@@ -11,6 +11,7 @@ secondary_keywords:
   - förvaringslösningar små utrymmen
   - förvaringsidéer hemmet
 category: Hem & inredning
+butikskategori: garderober-kladstall
 publish_date: 2026-05-30
 cover: https://static.wixstatic.com/media/b379ce_521bf1ef46c8487bb274976b7cb98c98~mv2.jpg/v1/crop/x_0,y_332,w_2000,h_1050/fill/w_1200,h_630,al_c,q_85/file.jpg
 alt: "Hörnhylla med böcker, växter och tyglådor bredvid en golvlampa i ett litet vardagsrum"
@@ -30,7 +31,7 @@ Den vanligaste missen i en liten lägenhet är att man möblerar i ögonhöjd oc
 
 Tips: en enkel hylla 25 cm under taket runt hela rummet kan rymma allt från reseväskor till säsongskläder och syns knappt visuellt.
 
-Saknas en inbyggd garderob ger en tyggarderob eller ett klädställ ett helt hängutrymme utan att du behöver borra i väggen. Du hittar dem bland våra [garderober och klädställ](/kategori/garderober-kladstall).
+Saknas en inbyggd garderob ger en tyggarderob eller en [klädställning](/kategori/kladstallningar) ett helt hängutrymme utan att du behöver borra i väggen. Du hittar dem bland våra [garderober och klädställ](/kategori/garderober-kladstall).
 
 [![Leksaksförvaring med 9 korgar i 3 hyllplan i barnhöjd](https://static.wixstatic.com/media/b379ce_89f5807706f94f06bd9b8df7b782a666~mv2.jpg)](/produkt/leksaksforvaring-med-korgar "Se i butiken →")
 
@@ -46,6 +47,8 @@ Vill du komma åt fler såna lösningar samlade på ett ställe kan du kika i Fy
 
 En oorganiserad köksdel är ofta inte en yta-fråga utan ett kaos-fråga. Lägg några timmar på att tömma alla kökslådor, slänga sånt du inte använt på ett år och sedan dela in lådorna med justerbara lådorganiserare. Plötsligt rymmer en standardlåda dubbelt så mycket som tidigare, och du hittar köksredskapen på två sekunder.
 
+Räcker lådorna ändå inte till kan en köksö på hjul ge både bänk och skåp, och när du är klar rullar du tillbaka den mot väggen. Vilken som passar ett litet kök står i [köpguiden till köksöar](/blogg/kokso-kopguide-2027).
+
 [![Lyftbart soffbord med dold förvaring i 2 fack, marmormönster](https://static.wixstatic.com/media/b379ce_f9f1bb5c2ee94e0f9ee3169ec38b66a9~mv2.jpg/v1/fit/w_1200,h_1200,q_85/file.jpg)](/produkt/lyftbart-soffbord-forvaring "Se i butiken →")
 
 ## 4. Magnetlist på insidan av skåpsdörren
@@ -54,7 +57,7 @@ En enkel magnetlist på insidan av köksskåpsdörren håller ordning på saxar,
 
 ## 5. Tänk vertikalt i hallen – det är där allt börjar krocka
 
-Hallen är där små lägenheter brukar haverera först: jackor, skor, nycklar, paket, mössor, hundkoppel. En väggmonterad krokstång med 5–8 krokar tar fyra centimeter på djupet och löser hälften av problemen direkt. Komplettera med ett smalt [skoskåp eller en skobänk](/kategori/skoskap-skobankar) och en bricka för nycklar på en hylla, så har du en hall som klarar tre människor utan att man behöver kliva över saker. En [spegel](/kategori/speglar) vid dörren gör dessutom hallen ljusare och får den att kännas större.
+Hallen är där små lägenheter brukar haverera först: jackor, skor, nycklar, paket, mössor, hundkoppel. En väggmonterad krokstång med 5–8 krokar tar fyra centimeter på djupet och löser hälften av problemen direkt. Komplettera med ett smalt [skoskåp eller en skobänk](/kategori/skoskap-skobankar) och ett smalt [avlastningsbord](/kategori/avlastningsbord-konsolbord) för nycklar och post, så har du en hall som klarar tre människor utan att man behöver kliva över saker. En [spegel](/kategori/speglar) vid dörren gör dessutom hallen ljusare och får den att kännas större.
 
 [![Tvättsorterare i bambu 144 L med 3 fack och uttagbara tygsäckar](https://static.wixstatic.com/media/b379ce_9113097992ed4f5fa36476d7d28117a7~mv2.jpg)](/produkt/tvattsorterare-bambu-144l-3-fack "Se i butiken →")
 
@@ -62,7 +65,7 @@ Hallen är där små lägenheter brukar haverera först: jackor, skor, nycklar, 
 
 Under sängen är förmodligen den mest underutnyttjade ytan i Sverige. Med flata förvaringslådor på hjul får du plats med säsongskläder, extra påslakan, presentpapper och allt annat som inte behöver vara åtkomligt varje dag. Välj lådor med lock som dammar ihop sig så slipper du obehagliga överraskningar i mars.
 
-Vid sängkanten gör ett [nattduksbord](/kategori/nattduksbord) med låda samma jobb för laddaren, boken och glasögonen. I ett trångt sovrum finns smala och väggmonterade modeller.
+Vid sängkanten gör ett [nattduksbord](/kategori/nattduksbord) med låda samma jobb för laddaren, boken och glasögonen. I ett trångt sovrum finns smala och väggmonterade modeller. Ett [sminkbord](/kategori/sminkbord) med uppfällbar spegel blir ett vanligt skrivbord när locket är stängt.
 
 ## 7. Dörrhängare – billigaste förvaringslösningen som finns
 

@@ -305,8 +305,11 @@ test('"har ni dieselvärmare": frågan hör inte till varan', () => {
     assert.deepEqual(u.strukna, [], q);
   }
   assert.deepEqual(new Set(traffar("vilken grill är bäst")), new Set(traffar("grill")));
-  // "typ" är inget frågeord: "elbilsladdare typ 2".
-  assert.notDeepEqual(traffar("typ"), traffar("har"));
+  // "typ" är inget frågeord: "elbilsladdare typ 2". Ett frågeord ensamt är
+  // ingen sökning, sedan 2026-12-27.
+  assert.deepEqual(sok("grill typ").strukna, ["typ"]);
+  assert.deepEqual(sok("har grill").strukna, []);
+  assert.deepEqual(traffar("har"), []);
 });
 
 // ── 6. Ett ärligt noll ──────────────────────────────────────────────────────
@@ -500,7 +503,8 @@ test("billigast: sökrutan och resultatsidan ger samma ordning", () => {
 test('"rea" och "fyndauktion" namnger en sida, inte en vara', () => {
   // Mätt samma dag: "rea" gav fem julgirlanger med REAlistiska barrgrenar,
   // "rean", "fyndauktion" och "auktion" noll träffar.
-  assert.ok(traffar("rea").some((n) => n.includes("realistiska")));
+  // Sedan 2026-12-27 är frågeorden ingen sökning på varor alls.
+  assert.deepEqual(traffar("rea"), []);
   assert.equal(sidaForSokning("rea", true), "/rea");
   assert.equal(sidaForSokning("  REA ", true), "/rea");
   assert.equal(sidaForSokning("rean", true), "/rea");
@@ -570,7 +574,7 @@ test("☠️ de stora listorna: webbläsarens cachetid är lika lång som CDN:ts
   // Mätt på www 2026-11-21: sökindexet kom med `age: 2356` och `max-age=300`,
   // alltså för gammalt redan när det kom fram, utan ETag. Varje sidladdning
   // hämtade om 561 kB (varulistan 792 kB, bildkartan 410 kB).
-  for (const fil of ["../app/api/search-index/route.ts", "../app/api/lista/route.ts", "../app/api/kort-bilder/route.ts"]) {
+  for (const fil of ["../app/api/sokfil/route.ts", "../app/api/search-index/route.ts", "../app/api/lista/route.ts", "../app/api/kort-bilder/route.ts"]) {
     const m = /const CACHE = "public, max-age=(\d+), s-maxage=(\d+), stale-while-revalidate=\d+";/.exec(readFileSync(new URL(fil, import.meta.url), "utf8"));
     assert.ok(m, `${fil}: hittar inte CACHE`);
     assert.equal(m[1], m[2], `${fil}: max-age ska vara lika med s-maxage`);

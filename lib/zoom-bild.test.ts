@@ -119,7 +119,8 @@ describe("galleriet och förstoringen använder adresserna", () => {
 
   it("☠️ korten och bildrutorna under huvudbilden är oförändrade (fill, q_72)", () => {
     assert.match(laddare, /return medSkarpning\(tightFillUrl\(src, width, width, quality \|\| 72\)\);/);
-    assert.equal(galleri.split("wixMainLoader").length - 1, 3, "importen, videorutan och bildrutorna");
+    assert.equal(galleri.split("wixRutaLoader").length - 1, 3, "importen, videorutan och bildrutorna");
+    assert.doesNotMatch(galleri, /wixMainLoader/);
     assert.equal(las("components", "card-gallery.tsx").split("loader={wixMainLoader}").length - 1, 3);
   });
 

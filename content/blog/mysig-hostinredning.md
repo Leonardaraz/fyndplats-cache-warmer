@@ -96,7 +96,7 @@ Materialet får gärna vara taktilt – mjuk teddy, ull eller chenille.
 Den klassiska svenska höstkulan: en stol, en lampa, en filt, en bok. Bara det här i ett hörn av rummet drar in höstkänslan.
 
 Du behöver:
-- En enskild stol (helst i ett hörn)
+- En enskild stol, gärna en [gungstol](/kategori/gungstolar), helst i ett hörn
 - En golvlampa eller bordslampa intill
 - En liten sidobord för koppen
 - En filt

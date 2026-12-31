@@ -53,6 +53,11 @@ test("☠️ variesBy tar bara egenskaper Google stöder", () => {
   assert.equal(schemaegenskap("Färg"), "color");
   assert.equal(schemaegenskap(" storlek "), "size");
   assert.equal(schemaegenskap("Mönster"), "pattern");
+  // Rena mått ("120 × 60 cm") heter Mått i Wix sedan 2026-12-28 (vallistan Storlek
+  // rymmer 1 000 val). För Google är det samma sak: varans storlek.
+  assert.equal(schemaegenskap("Mått"), "size");
+  assert.deepEqual(variesBy(["Färg", "Mått"]), ["https://schema.org/color", "https://schema.org/size"]);
+  assert.equal(schemaegenskap("Produktmått"), null);
   assert.equal(schemaegenskap("Antal"), null);
   assert.equal(schemaegenskap("Effekt"), null);
   assert.deepEqual(variesBy(["Färg", "Antal", "Storlek", "färg"]), ["https://schema.org/color", "https://schema.org/size"]);

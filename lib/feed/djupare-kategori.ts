@@ -108,6 +108,7 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
     R(null, 6369, "Furniture > Tables > Accent Tables"),
   ],
   "sangar-sovrum": [
+    R(/tatamimatta/, 598, "Home & Garden > Decor > Rugs"),
     R(/översängsbord/, null, BEHALL),
     R(/sminkbord/, 6360, "Furniture > Cabinets & Storage > Vanities > Bedroom Vanities"),
     R(/nattduksbord|sängbord/, 462, "Furniture > Tables > Nightstands"),
@@ -129,6 +130,17 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
     R(/fotpall/, 458, "Furniture > Ottomans"),
     R(/hopfällbar|fällbar/, 3358, "Furniture > Chairs > Folding Chairs & Stools"),
     R(null, 1463, "Furniture > Chairs > Table & Bar Stools"),
+  ],
+  // Runda S19 (2026-12-27).
+  sminkbord: [
+    R(/leksakssminkbord/, 3229, "Toys & Games > Toys > Pretend Play"),
+    R(/^(\S+ )?(sminkpall|sminkstol)|^pall till sminkbord/, 4241, "Furniture > Benches > Vanity Benches"),
+  ],
+  "avlastningsbord-konsolbord": [
+    R(/sidobord|^avlastningsbord/, 1549, "Furniture > Tables > Accent Tables > End Tables"),
+  ],
+  gungstolar: [
+    R(/trädgård|uteplats|utomhus|rotting|akacia/, 6828, "Furniture > Outdoor Furniture > Outdoor Seating > Outdoor Chairs"),
   ],
   rumsavdelare: [
     R(/skrivbordsavdelare/, 6909, "Furniture > Office Furniture Accessories > Workstation & Cubicle Accessories"),
@@ -270,7 +282,8 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
     // Dynor bara först i namnet: "två stolar med dynor" är stolar.
     R(/^(\S+ )?(dyna|dynor|dynset|sittdyn|stolsdyn|bänkdyn|pallkudd)/, 4453, "Home & Garden > Decor > Chair & Sofa Cushions"),
     R(/dynbox|dynlåda|dynförvaring|förvaringsbox|förvaringslåda|förvaringskista/, 7310, "Furniture > Outdoor Furniture > Outdoor Storage Boxes"),
-    R(/hängmatt(e|s)?(stativ|ställ)/, 6737, "Home & Garden > Lawn & Garden > Outdoor Living > Hammock Parts & Accessories"),
+    // Ett löst ställ är ett tillbehör. "Hängstol med stativ" är en stol.
+    R(/hängmatt(e|s)?(stativ|ställ)|^hängstolsställ|^(stativ|ställning|ställ) (till|för) häng/, 6737, "Home & Garden > Lawn & Garden > Outdoor Living > Hammock Parts & Accessories"),
     R(/hängmatta/, 717, "Home & Garden > Lawn & Garden > Outdoor Living > Hammocks"),
     R(/hammock|hollywoodgunga|gungsoffa|hängsoffa|trädgårdsgunga/, 718, "Home & Garden > Lawn & Garden > Outdoor Living > Porch Swings"),
     R(/hängstol|hängfåtölj|äggstol/, 7197, "Furniture > Chairs > Hanging Chairs"),
@@ -302,6 +315,7 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
   ],
   garagetalt: [R(null, 720, "Home & Garden > Lawn & Garden > Outdoor Living > Outdoor Structures > Sheds, Garages & Carports")],
   "tradgardsskotsel-bevattning": [
+    R(/sågbock/, 1201, "Hardware > Tools > Saw Horses"),
     R(/slangvinda|slangvagn|slangupprullare|slanghållare|slangbox/, 4199, "Hardware > Hardware Accessories > Tool Storage & Organization > Garden Hose Storage"),
     // Sprutan före slangen: "tryckspruta med slang" är en spruta.
     R(/tryckspruta|ryggspruta|spruta/, 1967, "Home & Garden > Lawn & Garden > Gardening > Gardening Tools > Lawn & Garden Sprayers"),
@@ -371,6 +385,7 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
     R(/mässdisk/, 5864, "Business & Industrial > Advertising & Marketing > Trade Show Counters"),
   ],
   "koksredskap-tillbehor": [
+    R(/knivset|kockkniv|kökskniv/, 665, "Home & Garden > Kitchen & Dining > Kitchen Tools & Utensils > Kitchen Knives"),
     // ☠️ Bryggrytorna får ingen nod: ölbryggning ligger nära Googles regler för alkohol.
     R(/bordsskydd/, 4143, "Home & Garden > Linens & Bedding > Table Linens > Tablecloths"),
     R(/chafing dish|buffébricka/, 6548, "Home & Garden > Kitchen & Dining > Kitchen Appliances > Food Warmers > Chafing Dishes"),
@@ -392,6 +407,15 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
     R(/vattenfilterkanna/, 765, "Home & Garden > Kitchen & Dining > Kitchen Appliances > Water Filters"),
     R(/diskho/, 2757, "Hardware > Plumbing > Plumbing Fixtures > Sinks > Kitchen & Utility Sinks"),
   ],
+  ismaskiner: [
+    R(/iskross|snöfling|snöis/, 749, "Home & Garden > Kitchen & Dining > Kitchen Appliances > Ice Crushers & Shavers"),
+  ],
+  "brevlador-paketlador": [
+    R(/brevlådestolpe/, 6334, "Home & Garden > Decor > Mailbox Accessories > Mailbox Posts"),
+  ],
+  fargsprutor: [
+    R(/^(högtrycksslang|sugslang|munstyck)/, 7019, "Hardware > Tool Accessories > Paint Tool Accessories"),
+  ],
   "vvs-vatten": [
     R(/diskho/, 2757, "Hardware > Plumbing > Plumbing Fixtures > Sinks > Kitchen & Utility Sinks"),
     R(/avloppsskruv|avloppsrengöring|avloppsrensare/, 1932, "Hardware > Plumbing > Plumbing Fixture Hardware & Parts > Drain Components > Drain Openers"),
@@ -406,6 +430,8 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
     R(/utomhuskran/, 2032, "Hardware > Plumbing > Plumbing Fixtures > Faucets"),
   ],
   "butik-evenemang-trafik": [
+    R(/talarstol|talarpulpet|talarpodium|podiumstativ|podium av/, 970, "Office Supplies > Presentation Supplies > Lecterns"),
+    R(/receptionsdisk/, 4191, "Furniture > Office Furniture > Desks"),
     R(/avspärrningsstolpar|avspärrningsset|sammetsrep|sammetslinor|säkerhetspollare/, 499958, "Hardware > Fencing & Barriers > Safety & Crowd Control Barriers"),
     R(/bakverksdisplay/, 4160, "Business & Industrial > Retail > Retail Display Cases"),
     R(/mässdisk/, 5864, "Business & Industrial > Advertising & Marketing > Trade Show Counters"),
@@ -426,6 +452,39 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
     R(/^solskyddsnät för \S*markis/, 499908, "Home & Garden > Lawn & Garden > Outdoor Living > Awning Accessories"),
     R(/markis|skärmtak|entrétak/, 499907, "Home & Garden > Lawn & Garden > Outdoor Living > Awnings"),
     R(/parasoll|solsegel/, 719, "Home & Garden > Lawn & Garden > Outdoor Living > Outdoor Umbrellas & Sunshades"),
+  ],
+  // Runda S19 (2026-12-27): sidorna har sin nod i GOOGLE_CATEGORY_BY_SLUG, och här
+  // står bara det som inte är själva varan.
+  parasoller: [
+    R(/^(\S+ )?(parasollfot|parasollställ|parasollhållare|parasollvikt|viktplatt)|till (häng)?parasoll/, 6751, "Home & Garden > Lawn & Garden > Outdoor Living > Outdoor Umbrella & Sunshade Accessories"),
+  ],
+  pergolor: [
+    R(/^(\S+ )?(pergolabeslag|pergolafäst)|^pergola(kit|sats)/, 7092, "Hardware > Hardware Accessories > Brackets & Reinforcement Braces"),
+    R(/^(reservduk|reservtak|pergolatak|pergolamarkis|takduk|skuggväv)/, 6105, "Home & Garden > Lawn & Garden > Outdoor Living > Outdoor Structures > Canopy & Gazebo Accessories"),
+  ],
+  paviljonger: [
+    R(/^(ventilerat |transparent )?(reservduk|reservtak|ersättningstak|paviljongtak|takduk|presenning|sidoväggar|sidovägg|sidogardiner|väggar till|myggnät|nätväggar|vinteröverdrag|paviljongöverdrag)/, 6105, "Home & Garden > Lawn & Garden > Outdoor Living > Outdoor Structures > Canopy & Gazebo Accessories"),
+  ],
+  partytalt: [
+    R(/^(vit |svart )?(sidovägg|sidoväggar)/, 6105, "Home & Garden > Lawn & Garden > Outdoor Living > Outdoor Structures > Canopy & Gazebo Accessories"),
+  ],
+  insynsskydd: [
+    R(/konstgjor|murgrön/, 6265, "Home & Garden > Decor > Artificial Flora"),
+    R(/sidomarkis|vertikalmarkis/, 499907, "Home & Garden > Lawn & Garden > Outdoor Living > Awnings"),
+    R(/odlingslåda|blomlåd/, 721, "Home & Garden > Lawn & Garden > Gardening > Pots & Planters"),
+    R(/spaljé/, 499894, "Home & Garden > Lawn & Garden > Gardening > Plant Cages & Supports"),
+    R(/lamell|flätstängsel|pvc-remsa|på rulle/, 502983, "Hardware > Fencing & Barriers > Fence & Gate Accessories"),
+  ],
+  hammockar: [R(/^(\S+ )?(överdrag|skyddsöverdrag|hammocköverdrag)/, 6964, "Furniture > Outdoor Furniture Accessories > Outdoor Furniture Covers")],
+  "hangmattor-hangstolar": [
+    R(/^(\S+ )?(överdrag|skyddsöverdrag|hammocköverdrag)/, 6964, "Furniture > Outdoor Furniture Accessories > Outdoor Furniture Covers"),
+    // Ett löst ställ är ett tillbehör. "Hängstol med stativ" är en stol.
+    R(/hängmatt(e|s)?(stativ|ställ)|^hängstolsställ|^(stativ|ställning|ställ) (till|för) häng/, 6737, "Home & Garden > Lawn & Garden > Outdoor Living > Hammock Parts & Accessories"),
+    R(/hängmatta/, 717, "Home & Garden > Lawn & Garden > Outdoor Living > Hammocks"),
+  ],
+  "solsangar-solstolar": [
+    R(/^(\S+ )?(dyna|dynor)/, 4453, "Home & Garden > Decor > Chair & Sofa Cushions"),
+    R(/^fotpall/, 6822, "Furniture > Outdoor Furniture > Outdoor Ottomans"),
   ],
   "tradgardsdekor-belysning": [
     R(/solcellslampa|solcellslykta|solcellsbelysning|trädgårdsbelysning|marklampa|lyktstolpe|pollare/, 7400, "Home & Garden > Lighting > Landscape Pathway Lighting"),
@@ -569,6 +628,15 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
     R(/lekstuga|lekhus/, 1251, "Toys & Games > Outdoor Play Equipment > Playhouses"),
     R(/gungställning|lekställning|klätterställning|klätterkupol|klättertorn/, 6271, "Toys & Games > Outdoor Play Equipment > Swing Sets & Playsets"),
   ],
+  studsmattor: [
+    // Träningsstudsmattan får samma nod som i Träning & Gym. Barnens är leksaker.
+    R(/^(?!.*barn).*(träning|fitness|minitrampolin|gummirep|handtag)/, 499792, "Sporting Goods > Exercise & Fitness > Cardio"),
+    R(/^(kantskydd|skyddsnät|reservnät|ersättningsmatta|reservmatta|hoppduk)/, 5524, "Toys & Games > Outdoor Play Equipment > Trampoline Accessories"),
+  ],
+  gungstallningar: [
+    R(/^(\S+ )?(gungfäst|a-ramsfäst|gungställningsfäst)/, 6269, "Toys & Games > Outdoor Play Equipment > Swing Set & Playset Accessories"),
+    R(/^(barngunga|fågelbogunga|nästgunga|kompisgunga|hollywoodgunga)/, 6270, "Toys & Games > Outdoor Play Equipment > Play Swings"),
+  ],
   "baby-smabarn": [
     R(/barnvagn|sittvagn|sulky|syskonvagn|joggingvagn/, 568, "Baby & Toddler > Baby Transport > Baby Strollers"),
     R(/lekhage|babyhage|lekgrind/, 539, "Baby & Toddler > Baby Toys & Activity Equipment > Play Yards"),
@@ -639,6 +707,7 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
     R(/transportbur|transportväska|transportbox|bärväska|bur\b/, 6251, "Animals & Pet Supplies > Pet Supplies > Pet Carriers & Crates"),
   ],
   "lek-tillbehor-for-husdjur": [
+    R(/^akvarium/, 3238, "Animals & Pet Supplies > Pet Supplies > Fish Supplies > Aquariums"),
     R(/agility|hinder|slalom|hundvippa|hundbro/, 6983, "Animals & Pet Supplies > Pet Supplies > Pet Agility Equipment"),
     R(/trappa|ramp/, 6973, "Animals & Pet Supplies > Pet Supplies > Pet Steps & Ramps"),
     // Katthjulet är en leksak trots klösmattan. Tunneln av trä och trådnät är
@@ -743,7 +812,7 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
     R(/lastväska för bärare på dragkrok/, 3472, "Vehicles & Parts > Vehicle Parts & Accessories > Vehicle Storage & Cargo > Motor Vehicle Carrying Racks"),
     R(/utomhusmatta/, 598, "Home & Garden > Decor > Rugs"),
   ],
-  "bil-cykel": [
+  "cyklar-cykeltillbehor": [
     R(/handskar|byxor|tröja|jacka|cykelkläder|keps/, null, BEHALL),
     R(/cykelkärra|cykelvagn|cykelsläp/, 3811, "Sporting Goods > Outdoor Recreation > Cycling > Bicycle Accessories > Bicycle Trailers"),
     R(/cykelställ|cykelhållare|cykelstativ|reparationsställ|cykelförvaring/, 3428, "Sporting Goods > Outdoor Recreation > Cycling > Bicycle Accessories > Bicycle Stands & Storage"),
@@ -809,6 +878,7 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
     R(/lotteritrumma|bingo/, 3749, "Toys & Games > Games > Bingo Sets"),
   ],
   "hobby-musik": [
+    R(/(förvarings|kort)låda för graderade kort/, 5631, "Home & Garden > Household Supplies > Storage & Organization > Household Storage Containers"),
     // Tillbehören först, och bara först i namnet: "gitarr med gigbag" är en
     // gitarr, men "gitarrstativ", "gitarrfodral" och "pianobänk" är det inte.
     R(/^(hopfällbart? |justerbart? )?gitarrstativ/, 3646, "Arts & Entertainment > Hobbies & Creative Arts > Musical Instrument & Orchestra Accessories > String Instrument Accessories > Guitar Accessories > Guitar Stands"),
@@ -835,69 +905,95 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
   ],
 
   // ── Verktyg & Maskiner ────────────────────────────────────────────────────
-  "verktyg-hemmafix": [
-    R(/verktygsväska|verktygsbag/, 6876, "Hardware > Hardware Accessories > Tool Storage & Organization > Tool Bags"),
-    R(/verktygsvagn|verktygsskåp|verktygskista/, 3280, "Hardware > Hardware Accessories > Tool Storage & Organization > Tool Cabinets & Chests"),
-    R(/verktygslåda/, 3980, "Hardware > Hardware Accessories > Tool Storage & Organization > Tool Boxes"),
-    R(/arbetsbänk|hobbybänk|verkstadsbänk|snickarbänk/, 3919, "Hardware > Hardware Accessories > Tool Storage & Organization > Work Benches"),
-    R(/verktygssats|verktygsset|mekanikersats|bitsats|bitssats/, 4919, "Hardware > Tools > Tool Sets"),
-    R(/hylshållare|verktygshållare|verktygstavla|verktygsvägg/, 3974, "Hardware > Hardware Accessories > Tool Storage & Organization"),
-    R(/hylsnyckelsats|hylssats/, 1195, "Hardware > Tools > Socket Drivers"),
-    R(/trappstege|stege|arbetsplattform/, 130, "Hardware > Tools > Ladders & Scaffolding"),
-    R(/ledstång|trappräcke/, 499949, "Hardware > Building Materials > Handrails & Railing Systems"),
-    R(/säckkärra|sackkärra|plattformsvagn|transportvagn|flyttvagn/, 126, "Hardware > Tools > Dollies & Hand Trucks"),
-    R(/domkraft/, 503771, "Business & Industrial > Material Handling > Lifts & Hoists > Jacks & Lift Trucks"),
-    R(/vinsch/, 503772, "Business & Industrial > Material Handling > Lifts & Hoists > Winches"),
-    R(/bordsben|hairpin/, 6911, "Furniture > Table Accessories > Table Legs"),
-    // Bara först i namnet: "kabelskalare för borrmaskin" är ett tillbehör.
-    R(/^(\S+ )?(skruvdragare|borrmaskin|slagborr|borrhammare)/, 1217, "Hardware > Tools > Drills"),
-    R(/tving|f-klämm|skruvstycke/, 2835, "Hardware > Tools > Tool Clamps & Vises"),
-    R(/hammare|slägga/, 1186, "Hardware > Tools > Hammers"),
-    R(TANGER, 1958, "Hardware > Tools > Pliers"),
-    R(/skiftnyckel|blocknyckel|ringnyckel|momentnyckel|spärrnyckel|nyckelsats|rörtång/, 1632, "Hardware > Tools > Wrenches"),
-    R(/skruvmejsel/, 1203, "Hardware > Tools > Screwdrivers"),
-    R(/vattenpass|måttband|avståndsmätare/, 1305, "Hardware > Tools > Measuring Tools & Sensors"),
-    R(/pannlampa|ficklampa/, 338, "Hardware > Tools > Flashlights & Headlamps"),
-    R(/arbetslampa|arbetsbelysning/, 5592, "Hardware > Tools > Work Lights"),
-    // Resten av gruppen, mätt på flödet 2026-11-16 (Pinterests varning 126).
-    // ☠️ Destillationsapparaterna får ingen nod: alkoholtillverkning ligger nära
-    // Googles regler för alkohol.
-    R(/färgspruta/, 2465, "Hardware > Tools > Paint Tools > Paint Sprayers"),
+  // Runda S20 (2026-12-30): Verktyg & Hemmafix är upplöst, och varorna ligger nu
+  // i den kategori de hör till. De regler som träffade dem står här, så att
+  // ingen vara fick en grundare nod av flytten (mätt på alla 15 354 varor).
+  "verktygstillbehor": [
     R(/arbetsbock|sågbock|stödbock/, 1201, "Hardware > Tools > Saw Horses"),
-    R(/badrumsfläkt/, 4485, "Home & Garden > Household Appliances > Climate Control Appliances > Fans > Ventilation Fans"),
+    R(/fickhålsjigg|pocket hole/, 6907, "Hardware > Tool Accessories > Jigs"),
+    R(/rullstöd|rullbock|sågstativ/, 4659, "Hardware > Tool Accessories > Tool Stands > Saw Stands"),
     R(/sågblad/, 2202, "Hardware > Tool Accessories > Tool Blades > Saw Blades"),
     R(/svarvstål/, 2174, "Hardware > Tool Accessories > Tool Blades"),
-    // Beslagen före dörren: "skjutdörrsbeslag" är beslag, "skjutdörr i glas" en dörr.
-    R(/skjutdörrsbeslag|beslagsats för (dubbla )?skjutdörr|skena för skjutdörr/, 6343, "Hardware > Building Materials > Door Hardware"),
-    R(/skjutdörr/, 4634, "Hardware > Building Materials > Doors > Home Doors"),
-    R(/fönsterhandtag/, 499772, "Hardware > Building Materials > Window Hardware"),
-    R(/takplåt/, 123, "Hardware > Building Materials > Roofing"),
-    R(/bucklutdragar|injektortestare|motorcykelställ/, 8236, "Vehicles & Parts > Vehicle Parts & Accessories > Vehicle Maintenance, Care & Decor > Vehicle Repair & Specialty Tools"),
-    R(/cnc-fräs/, 5077, "Hardware > Tools > Milling Machines"),
-    R(/cirkulationspump/, 500101, "Hardware > Hardware Pumps > Utility Pumps"),
-    R(/momentmejsel/, 1203, "Hardware > Tools > Screwdrivers"),
-    R(/endoskop|inspektionskamera|borescope/, 1305, "Hardware > Tools > Measuring Tools & Sensors"),
-    R(/anemometer/, 500058, "Hardware > Tools > Measuring Tools & Sensors > Anemometers"),
-    R(/laserstativ/, 5526, "Hardware > Tool Accessories > Measuring Tool & Sensor Accessories"),
-    R(/flyttfilt/, 500030, "Hardware > Hardware Accessories > Moving & Soundproofing Blankets & Covers"),
-    R(/polyesterrep|stållina/, 3053, "Hardware > Hardware Accessories > Chain, Wire & Rope > Ropes & Hardware Cable"),
-    R(/frekvensomriktare/, 5533, "Hardware > Power & Electrical Supplies > Power Converters"),
-    R(/kopplingsdosa/, 2006, "Hardware > Power & Electrical Supplies > Electrical Mount Boxes & Brackets"),
-    R(/hjuldolly|dragvagn|handvagn|krukvagn/, 126, "Hardware > Tools > Dollies & Hand Trucks"),
-    R(/svetsbord|svetsvagn/, 499947, "Hardware > Tool Accessories > Welding Accessories"),
-    R(/arbetsbord|kryssbord|fräsbord/, 3919, "Hardware > Hardware Accessories > Tool Storage & Organization > Work Benches"),
-    R(/plåtskåp|väggskåp för garage/, 3280, "Hardware > Hardware Accessories > Tool Storage & Organization > Tool Cabinets & Chests"),
+    R(/skalmejsel|sds/, 3944, "Hardware > Tool Accessories > Drill & Screwdriver Accessories"),
+  ],
+  "verktygsvagnar-verktygslador": [
+    R(/verktygsväska|verktygsbag/, 6876, "Hardware > Hardware Accessories > Tool Storage & Organization > Tool Bags"),
     R(/verktygsbälte/, 2485, "Hardware > Hardware Accessories > Tool Storage & Organization > Tool & Equipment Belts"),
-    R(/högtryckstvätt/, 1226, "Home & Garden > Lawn & Garden > Outdoor Power Equipment > Pressure Washers"),
-    R(/kabelsax|kabelskalare/, 1469, "Hardware > Tools > Wire & Cable Hand Tools"),
-    R(/kapsågstativ|stativ för kapsåg|rullstöd/, 4659, "Hardware > Tool Accessories > Tool Stands > Saw Stands"),
-    R(/lådsken/, 8470, "Hardware > Hardware Accessories > Drawer Slides"),
-    R(/kakelskärare|väggfräs/, 1180, "Hardware > Tools > Cutters"),
-    R(/rörgängning/, 1184, "Hardware > Tools > Taps & Dies"),
-    R(/skruvstäd/, 2835, "Hardware > Tools > Tool Clamps & Vises"),
-    R(/jigg/, 6907, "Hardware > Tool Accessories > Jigs"),
-    R(/sds max/, 3944, "Hardware > Tool Accessories > Drill & Screwdriver Accessories"),
-    R(/dammsugare/, 619, "Home & Garden > Household Appliances > Vacuums"),
+    R(/verktygsvagn|verktygsskåp|verktygskista|plåtskåp/, 3280, "Hardware > Hardware Accessories > Tool Storage & Organization > Tool Cabinets & Chests"),
+    R(/verktygslåda/, 3980, "Hardware > Hardware Accessories > Tool Storage & Organization > Tool Boxes"),
+  ],
+  "el-installation": [
+    R(/kabelskalare/, 1469, "Hardware > Tools > Wire & Cable Hand Tools"),
+    R(/kopplingsdosa/, 2006, "Hardware > Power & Electrical Supplies > Electrical Mount Boxes & Brackets"),
+    R(/presstång/, 1958, "Hardware > Tools > Pliers"),
+    R(/anemometer/, 500058, "Hardware > Tools > Measuring Tools & Sensors > Anemometers"),
+  ],
+  "byggmaterial-byggverktyg": [
+    R(/takplåt/, 123, "Hardware > Building Materials > Roofing"),
+    R(/betongspruta/, 1193, "Hardware > Tools > Masonry Tools"),
+  ],
+  "golv-golvverktyg": [
+    R(/golvplatt|klickplatt|dräneringsplatt|dräneringsmatt|vinylgolv|golvunderlag/, 2826, "Hardware > Building Materials > Flooring & Carpet"),
+  ],
+  "dorrar-dorrbeslag": [
+    // Beslagen före dörren: "skjutdörrsbeslag" är beslag, "skjutdörr i glas" en dörr.
+    R(/skjutdörrsbeslag|beslagsats för (dubbla )?skjutdörr|skena för skjutdörr|skensats/, 6343, "Hardware > Building Materials > Door Hardware"),
+    R(/dörrhandtag/, 1356, "Hardware > Building Materials > Door Hardware > Door Knobs & Handles"),
+    R(/skjutdörr|svängdörr|vikdörr|saloondörr|salongsdörr/, 4634, "Hardware > Building Materials > Doors > Home Doors"),
+  ],
+  "kontorstillbehor": [
+    R(/skärmstöd|skärmhöjare|skärmstativ|monitorställ|monitorarm/, 5489, "Electronics > Electronics Accessories > Computer Accessories > Computer Risers & Stands"),
+    R(/golvskydd för kontorsstol/, 6521, "Office Supplies > Office & Chair Mats > Chair Mats"),
+    R(/anslagstavla|korktavla/, 2401, "Office Supplies > Presentation Supplies > Display Boards > Bulletin Boards"),
+    R(/griffeltavla|kritstavla/, 965, "Office Supplies > Presentation Supplies > Chalkboards"),
+  ],
+  "husbil-husvagn": [
+    R(/husvagnsöverdrag|husbilsöverdrag/, 3436, "Vehicles & Parts > Vehicle Parts & Accessories > Vehicle Maintenance, Care & Decor > Vehicle Covers"),
+    R(/stödben/, 8228, "Vehicles & Parts > Vehicle Parts & Accessories > Motor Vehicle Parts > Motor Vehicle Towing"),
+  ],
+  // Enstaka varor som bytte underkategori och annars hade fått avdelningens nod.
+  // Ingen rad gäller resten av kategorin: den behåller sin egen nod.
+  "pumpar": [
+    R(/cirkulationspump/, 500101, "Hardware > Hardware Pumps > Utility Pumps"),
+  ],
+  "biltillbehor": [
+    R(/växelriktare/, 5142, "Hardware > Power & Electrical Supplies > Power Inverters"),
+    R(/isskrapa|snöborste/, 5364, "Home & Garden > Lawn & Garden > Snow Removal > Ice Scrapers & Snow Brushes"),
+  ],
+  "verkstadsutrustning": [
+    R(/verkstadspall|rullpall verkstad/, 8236, "Vehicles & Parts > Vehicle Parts & Accessories > Vehicle Maintenance, Care & Decor > Vehicle Repair & Specialty Tools"),
+  ],
+  "varme-ventilation-ac": [
+    // "Luftkonditionering med avfuktare" är ingen avfuktare.
+    R(/(?<!med |och |, )avfuktare/, 607, "Home & Garden > Household Appliances > Climate Control Appliances > Dehumidifiers"),
+    R(/badrumsfläkt/, 4485, "Home & Garden > Household Appliances > Climate Control Appliances > Fans > Ventilation Fans"),
+  ],
+  "storkok-restaurang": [
+    R(/diskho/, 2757, "Hardware > Plumbing > Plumbing Fixtures > Sinks > Kitchen & Utility Sinks"),
+  ],
+  "bat-vattensport": [
+    R(/tube för båt/, 6301, "Sporting Goods > Outdoor Recreation > Boating & Water Sports > Towed Water Sports > Towable Rafts & Tubes"),
+  ],
+  "beslag-jarnvaror": [
+    R(/fönsterhandtag/, 499772, "Hardware > Building Materials > Window Hardware"),
+  ],
+  "kalas-fest": [
+    R(/ballongbåge|ballongring/, 6311, "Arts & Entertainment > Party & Celebration > Party Supplies > Balloon Kits"),
+  ],
+  "tradgardsmaskiner": [
+    R(/domkraft/, 503771, "Business & Industrial > Material Handling > Lifts & Hoists > Jacks & Lift Trucks"),
+  ],
+  "vard-labb": [
+    R(/kalibreringslösning/, 3002, "Business & Industrial > Science & Laboratory > Laboratory Chemicals"),
+  ],
+  "hemelektronik-tillbehor": [
+    R(/nätverksskåp/, 5938, "Furniture > Cabinets & Storage > Storage Cabinets & Lockers"),
+  ],
+  // Bara varor som inte ligger i någon annan underkategori frågar en typsida.
+  "fagelmatare-fladdermusholkar": [
+    R(/fladdermus/, 500079, "Home & Garden > Decor > Bird & Wildlife Houses > Bat Houses"),
+    R(/fågelholk/, 699, "Home & Garden > Decor > Bird & Wildlife Houses > Birdhouses"),
+    R(/fågelmata(re|rstation)|fågelbord/, 698, "Home & Garden > Decor > Bird & Wildlife Feeders > Bird Feeders"),
   ],
   handverktyg: [
     // Lyfttänger och avdragare har ingen egen nod. Avdragarsatsens glidhammare
@@ -961,6 +1057,11 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
     R(/svets|plasmaskär/, 1238, "Hardware > Tools > Welding Guns & Plasma Cutters"),
   ],
   elverktyg: [
+    // Runda S20: ur Verktyg & Hemmafix. Bladet och stativet före sågen.
+    R(/väggfräs/, 1180, "Hardware > Tools > Cutters"),
+    R(/sågblad/, 2202, "Hardware > Tool Accessories > Tool Blades > Saw Blades"),
+    R(/sågstativ|stativ för kapsåg/, 4659, "Hardware > Tool Accessories > Tool Stands > Saw Stands"),
+    R(/arbetslampa|arbetsbelysning/, 5592, "Hardware > Tools > Work Lights"),
     R(/nibbler/, 1454, "Hardware > Tools > Cutters > Handheld Metal Shears & Nibblers"),
     R(/mutterdragare|slagskruvdragare/, 1221, "Hardware > Tools > Impact Wrenches & Drivers"),
     R(/skruvdragare|borrmaskin|borrhammare/, 1217, "Hardware > Tools > Drills"),
@@ -971,6 +1072,8 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
     R(/värmepistol|varmluftspistol/, 1220, "Hardware > Tools > Heat Guns"),
   ],
   "lyft-transport": [
+    R(/polyesterrep|allroundrep|stållina/, 3053, "Hardware > Hardware Accessories > Chain, Wire & Rope > Ropes & Hardware Cable"),
+    R(/hopfällbar handvagn/, 126, "Hardware > Tools > Dollies & Hand Trucks"),
     R(/säckkärra|sackkärra|handkärra|handtruck|transportvagn|plattformsvagn|flyttvagn|möbelhund|möbeldolly|möbelflyttare|panelvagn|trappvagn|fatvagn|stolsvagn/, 126, "Hardware > Tools > Dollies & Hand Trucks"),
     R(/lyftbord/, 131, "Business & Industrial > Material Handling > Lifts & Hoists"),
     // Viltlyften har en handvinsch men är en lyft.
@@ -1017,6 +1120,7 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
     R(/bead blaster/, 6938, "Hardware > Tools > Abrasive Blasters"),
   ],
   garageinredning: [
+    R(/verktygsvägg|väggställ för elverktyg/, 3974, "Hardware > Hardware Accessories > Tool Storage & Organization"),
     R(/verktygsskåp|verktygsvagn/, 3280, "Hardware > Hardware Accessories > Tool Storage & Organization > Tool Cabinets & Chests"),
     R(/arbetsbänk/, 3919, "Hardware > Hardware Accessories > Tool Storage & Organization > Work Benches"),
     R(/cykelhållare|cykelställ|cykelupphängning|cykellyft/, 3428, "Sporting Goods > Outdoor Recreation > Cycling > Bicycle Accessories > Bicycle Stands & Storage"),
@@ -1045,6 +1149,22 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
     R(null, 5663, "Health & Beauty > Personal Care > Massage & Relaxation"),
   ],
 };
+
+// Sidorna där delarna står efter själva varorna i "Rekommenderat" (lib/list-pages.ts).
+// Pergolor började med beslag och takdukar, för de har flest omdömen, och
+// Gungställningar med fästen (granskat 2026-12-27). Paviljonger är inte med: titeln
+// lovar paviljongtak också, och där blandas de.
+const DELAR_SIST: ReadonlySet<string> = new Set([
+  "parasoller", "pergolor", "partytalt", "hammockar", "hangmattor-hangstolar", "solsangar-solstolar",
+  "studsmattor", "gungstallningar", "sminkbord", "brevlador-paketlador", "fargsprutor",
+]);
+// Googles noder för delar och tillbehör till varorna på de sidorna.
+const DELNODER: ReadonlySet<number> = new Set([6751, 7092, 6105, 6964, 6737, 4453, 6822, 5524, 6269, 4241, 6334, 7019]);
+
+/** Är varan en del eller ett tillbehör på sidan `slug`, enligt namnet? */
+export function arDelPaSidan(slug: string, titel: string): boolean {
+  return DELAR_SIST.has(slug) && DELNODER.has(djupareKategori(slug, titel) ?? 0);
+}
 
 /** Namnets huvud: det som står före första tankstrecket eller bindestrecket med mellanslag. */
 function huvud(text: string): string {

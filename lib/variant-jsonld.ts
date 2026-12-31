@@ -16,7 +16,8 @@
 // 1. ☠️ Bara när produkten har minst två varianter med var sitt variant-id.
 //    En produkt utan val, eller där valen saknar id, beskrivs som förut.
 // 2. ☠️ variesBy tar bara de egenskaper Google stöder (färg, storlek, material,
-//    mönster). Andra axlar (Förpackning, Effekt, Längd) står i variantens namn.
+//    mönster). "Mått" är storlek. Andra axlar (Förpackning, Effekt, Längd) står
+//    i variantens namn.
 // 3. Ett val utan eget pris får produktens pris, och ett val utan bild
 //    produktens huvudbild.
 // 4. ☠️ Varje variant bär en egen beskrivning (2026-11-20). Search Console
@@ -41,7 +42,9 @@ export type Schemaegenskap = "color" | "size" | "material" | "pattern";
 
 const EGENSKAPER: { re: RegExp; egenskap: Schemaegenskap }[] = [
   { re: /^\s*f[äa]rg\s*$/i, egenskap: "color" },
-  { re: /^\s*storlek\s*$/i, egenskap: "size" },
+  // Storleken heter Storlek eller Mått: Wix delar en vallista per namn, och rena
+  // mått ("120 × 60 cm") ligger i listan Mått sedan 2026-12-28.
+  { re: /^\s*(?:storlek|m[åa]tt)\s*$/i, egenskap: "size" },
   { re: /^\s*material\s*$/i, egenskap: "material" },
   { re: /^\s*m[öo]nster\s*$/i, egenskap: "pattern" },
 ];

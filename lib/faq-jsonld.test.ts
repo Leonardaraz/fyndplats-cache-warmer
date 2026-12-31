@@ -41,3 +41,16 @@ test("script-serialiseringen kan inte bryta ut ur taggen", () => {
   assert.ok(!s.includes("</script>"));
   assert.ok(!s.includes("<"));
 });
+
+// SEO-rapporten 2026-12-27: fyra varor hade sina frågor som underrubriker, och
+// då fick Google inga frågor alls trots att kunden såg dem på sidan.
+test("läser frågor som står som H3-rubriker", () => {
+  const html =
+    "<h2>Användning och skötsel</h2><h3>Inte en fråga</h3><p>Torka av.</p>" +
+    "<h2>Vanliga frågor</h2><h3>Måste jag borra i väggen?</h3><p>Nej. Grinden kläms fast.</p>" +
+    "<h3>Kommer den monterad?</h3><p>Nej, den sätts ihop utan verktyg.</p><h3>Fråga utan svar?</h3>";
+  assert.deepEqual(parseFaq(html), [
+    { q: "Måste jag borra i väggen?", a: "Nej. Grinden kläms fast." },
+    { q: "Kommer den monterad?", a: "Nej, den sätts ihop utan verktyg." },
+  ]);
+});

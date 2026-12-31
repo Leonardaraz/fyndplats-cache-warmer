@@ -256,7 +256,7 @@ test("datafilen bär bara adresser och nycklar, aldrig ett namn", () => {
 });
 
 test("☠️ bara servern läser datafilen: sökrutan får nycklarna med indexet", () => {
-  const far = new Set(["app/api/search-index/route.ts", "app/sok/page.tsx"]);
+  const far = new Set(["lib/sok-indexrader.ts", "app/sok/page.tsx"]);
   const hittade: string[] = [];
   const ga = (mapp: string) => {
     for (const namn of readdirSync(join(ROT, mapp))) {
@@ -269,7 +269,7 @@ test("☠️ bara servern läser datafilen: sökrutan får nycklarna med indexet
   for (const mapp of ["app", "components", "lib"]) ga(mapp);
   assert.deepEqual(hittade.sort(), [...far].sort());
   // Indexet: fältet `x`, bara på de rader som har nycklar.
-  assert.match(las("app", "api", "search-index", "route.ts"), /\.\.\.\(NAMNNYCKLAR\[p\.slug\] \? \{ x: NAMNNYCKLAR\[p\.slug\] \} : \{\}\),/);
+  assert.match(las("lib", "sok-indexrader.ts"), /\.\.\.\(NAMNNYCKLAR\[p\.slug\] \? \{ x: NAMNNYCKLAR\[p\.slug\] \} : \{\}\),/);
   assert.match(las("lib", "sok-index.ts"), /export type SokTraff = \{ n: string; s: string; i: string; p: string; o\?: 1; k\?: number\[\]; x\?: string\[\] \};/);
   // De tre vägarna ger sökningen nycklarna.
   assert.match(las("lib", "sok-rankning.ts"), /\{ kat, av: radensKategorier, nycklar: radensNycklar \}/);

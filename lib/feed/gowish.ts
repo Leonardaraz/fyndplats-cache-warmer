@@ -40,6 +40,8 @@ const ITEM_RE = /<item>[\s\S]*?<\/item>/g;
 const PRICE_RE = /<g:price>([\d.]+) SEK<\/g:price>/;
 const SALE_RE = /<g:sale_price>([\d.]+) SEK<\/g:sale_price>/;
 const LABEL_RE = /\n?[ \t]*<g:custom_label_\d>[^<]*<\/g:custom_label_\d>/g;
+/** Produktfilmen går bara till Google (lib/feed/google-film.ts). */
+const FILM_RE = /\n?[ \t]*<g:video_link>[^<]*<\/g:video_link>/g;
 const ID_RE = /<g:id>([^<]*)<\/g:id>/;
 const IDENTIFIER_RE = /\n?[ \t]*<g:identifier_exists>[^<]*<\/g:identifier_exists>/g;
 
@@ -70,7 +72,7 @@ export function gowishItem(item: string, s: GowishShipping, gtin?: string): stri
   const ut = kod ? item.replace(IDENTIFIER_RE, "") : item;
   const gtinTagg = kod ? `\n      <g:gtin>${kod}</g:gtin>` : "";
 
-  return ut.replace(LABEL_RE, "").replace(/\n?[ \t]*<\/item>$/, `${gtinTagg}${shipping}\n    </item>`);
+  return ut.replace(LABEL_RE, "").replace(FILM_RE, "").replace(/\n?[ \t]*<\/item>$/, `${gtinTagg}${shipping}\n    </item>`);
 }
 
 /**

@@ -332,7 +332,7 @@ test("söksidans kalla väg lägger till de slutsålda ur sökindexet", async ()
   const { readFileSync } = await import("node:fs");
   const kalla = readFileSync(new URL("../components/sok-kall.tsx", import.meta.url), "utf8");
   assert.match(kalla, /kandidater\(lista, slutsalda\)/);
-  assert.match(kalla, /laddaSokIndex\(\)/);
+  assert.match(kalla, /laddaSokIndexMedBilder\(\)/);
 });
 
 // ── Sista genomgången av sökfältet (2026-11-19) ─────────────────────────────
@@ -723,7 +723,11 @@ test("sökrutan visar förslagets varor och säger vilket ord det gäller", asyn
   const { readFileSync } = await import("node:fs");
   const ruta = readFileSync(new URL("../components/searchbox.tsx", import.meta.url), "utf8");
   // Regeln avgör, och förslagets varor används bara när det finns några.
-  assert.match(ruta, /const mal = m\.visaVarorFor\(term, forslagen, svar\.totalt\);\s+if \(mal\) \{\s+const forMalet = m\.rankaForslagMedAntal\(idx, mal, antal\);\s+if \(forMalet\.totalt > 0\) \{ svar = forMalet; visar = mal; \}/);
+  assert.match(ruta, /const mal = direkt \? null : m\.visaVarorFor\(term, forslagen, svar\.totalt\);\s+if \(mal\) \{\s+const forMalet = m\.rankaForslagMedAntal\(idx, mal, antal\);\s+if \(forMalet\.totalt > 0\) \{ svar = forMalet; visar = mal; \}/);
+  // Två bokstäver räknas en gång, för ordet de leder till, och själva bokstäverna
+  // bara när det ordet inte gav något (2026-12-27).
+  assert.match(ruta, /const direkt = m\.kortOrd\(term\) \? m\.visaVarorFor\(term, forslagen, 0\) : null;\s+const forDirekt = direkt \? m\.rankaForslagMedAntal\(idx, direkt, antal\) : null;\s+let svar = forDirekt && forDirekt\.totalt > 0 \? forDirekt : m\.rankaForslagMedAntal\(/);
+  assert.match(ruta, /let visar = direkt && svar === forDirekt \? direkt : "";/);
   // Kategorierna räknas för samma ord som varorna.
   assert.match(ruta, /m\.matchaKategorier\(visar \|\| pris\.fraga, registreradeKategorier\(\), KATEGORIFORSLAG\)/);
   // Rubriken, foten och Enter gäller ordet som visas.
@@ -758,8 +762,8 @@ test("sökrutan visar förslagets varor och säger vilket ord det gäller", asyn
   // ☠️ Söksidan rankar med samma regel, och två bokstäver letar aldrig i beskrivningarna.
   assert.match(sida, /const \{ utfall, visar: ordet \} = rankaMedForslag\(all, \(p\) => p\.name, fraga, await kategoridata\(\)\);/);
   // `all` är katalogen i sökningens ordning (lib/sok-ordning.test.ts).
-  assert.match(sida, /const all = term \? katalogensSokordning\(await getProducts\(\)\) : \[\];/);
-  assert.match(sida, /else if \(kategorier\.length === 0 && !kortOrd\(fraga\)\) \{/);
+  assert.match(sida, /const all = term \? await sokkatalog\(await getProducts\(\)\) : \[\];/);
+  assert.match(sida, /else if \(kategorier\.length === 0 && !kortOrd\(fraga\) && !baraFrageord\(fraga\)\) \{/);
   assert.match(sida, /if \(visar\) kategorier = matchaKategorier\(visar, allaKategorier, 3\);/);
   assert.match(kall, /const \{ utfall: u, visar \} = rankaMedForslag\(kandidater\(lista, slutsalda\), \(p\) => p\.name, prisfraga\.fraga, kategoridata\(slutsalda\)\);/);
   // Sidan säger vilket ord träffarna gäller.

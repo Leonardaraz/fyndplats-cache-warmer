@@ -12,6 +12,62 @@
 // - högst 30 par, namn och värde högst 250 tecken,
 // - gruppens titel 1–150 tecken, samma för alla varianter.
 
+/**
+ * Google-attributet för ett val, efter valets namn. Svenska (katalogens val är
+ * översatta vid import) och engelska råformer som säkerhetsnät för äldre
+ * produkter. "Mått" är samma sak som "Storlek": Wix delar en vallista per namn,
+ * och rena mått ("120 × 60 cm") ligger i listan Mått sedan 2026-12-28.
+ */
+export function googleAttr(optionName: string): "color" | "size" | "material" | "pattern" | null {
+  const n = optionName.trim().toLowerCase();
+  if (n === "färg" || n === "color" || n === "colour") return "color";
+  if (n === "storlek" || n === "mått" || n === "längd" || n === "size" || n === "length") return "size";
+  if (n === "material") return "material";
+  if (n === "mönster" || n === "pattern") return "pattern";
+  return null;
+}
+
+type Val = { option: string; choice: string };
+export type Flodesattribut = Partial<Record<"color" | "size" | "material" | "pattern", string>>;
+
+/**
+ * Variantens särskiljande egenskaper i flödet. Google kräver att varianterna i
+ * en grupp skiljer sig åt i färg, storlek, material eller mönster. En axel utan
+ * eget attribut (Förpackning, Effekt) blir storleken när storlek saknas. Finns
+ * storleken följer den axeln med i den bara när `krock` är sant, alltså när två
+ * varianter i gruppen annars hade varit lika: "4 st / 4x4" och "8 st / 4x4".
+ */
+export function flodesattribut(val: readonly Val[], krock = false): Flodesattribut {
+  const ut: Flodesattribut = {};
+  const utanAttribut: string[] = [];
+  /** Storleken och allt som annars hade fallit bort, i sidans ordning. */
+  const iStorleken: string[] = [];
+  for (const v of val) {
+    const a = googleAttr(v.option);
+    const ny = a !== null && !ut[a];
+    if (ny) ut[a] = v.choice;
+    if (a === null) utanAttribut.push(v.choice);
+    if (!ny || a === "size") iStorleken.push(v.choice);
+  }
+  if (krock && iStorleken.length) ut.size = iStorleken.join(" / ");
+  else if (!ut.size && utanAttribut.length) ut.size = utanAttribut.join(" / ");
+  return ut;
+}
+
+/** Grupperna (produkterna) där två varianter hade fått exakt samma egenskaper. */
+export function krockandeGrupper(rader: Iterable<{ grupp: string; val: readonly Val[] }>): Set<string> {
+  const sedda = new Set<string>();
+  const ut = new Set<string>();
+  for (const { grupp, val } of rader) {
+    if (!grupp) continue;
+    const a = flodesattribut(val);
+    const nyckel = JSON.stringify([grupp, a.color, a.size, a.material, a.pattern]);
+    if (sedda.has(nyckel)) ut.add(grupp);
+    sedda.add(nyckel);
+  }
+  return ut;
+}
+
 export type Optionspar = { name: string; value: string };
 
 const MAX_PAR = 30;

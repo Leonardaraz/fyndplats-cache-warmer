@@ -4,7 +4,7 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import { SHIMMER_BLUR } from "../lib/lqip";
 import { tightFillUrl } from "../lib/wix-image";
-import { wixHjalteLoader, wixMainLoader, zoomAdress } from "../lib/hjalte-loader";
+import { wixHjalteLoader, wixRutaLoader, zoomAdress } from "../lib/hjalte-loader";
 import { KORTBILD_MINSTA_BREDD, kortbildFor, wixUtbredd } from "../lib/hjaltebild-varm";
 import { wixMediaKey } from "../lib/wix-media-key";
 import { altForImage } from "../lib/image-alt";
@@ -780,7 +780,7 @@ export function Gallery({
       {video!.poster && (
         <Image
           src={video!.poster}
-          loader={wixMainLoader}
+          loader={wixRutaLoader}
           alt=""
           fill
           placeholder="blur"
@@ -965,7 +965,7 @@ export function Gallery({
               >
                 <Image
                   src={g}
-                  loader={g.includes("static.wixstatic.com") ? wixMainLoader : undefined}
+                  loader={g.includes("static.wixstatic.com") ? wixRutaLoader : undefined}
                   alt={altForImage(g, i, alt, imageAlts)}
                   fill
                   placeholder="blur"

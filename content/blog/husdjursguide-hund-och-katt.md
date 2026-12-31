@@ -58,7 +58,7 @@ Katten vill se utan att synas. En plats högt upp slår nästan alltid en korg p
 ## Ut på resa
 
 - **I bilen** ska djuret sitta fast, i bur eller sele. Lös hund i kupén är farligt för er alla vid en inbromsning.
-- **Upp i bagageutrymmet:** en [hopfällbar ramp](/produkt/hundramp-bil-fyrfaldig-aluminium-180-cm) på 180 cm skonar leder och din rygg, för hundar upp till 50 kg.
+- **Upp i bagageutrymmet:** en [hopfällbar ramp](/produkt/hundramp-bil-fyrfaldig-aluminium-180-cm) på 180 cm skonar leder och din rygg, för hundar upp till 50 kg. Till soffan och sängen finns [hundtrappor och hundramper](/kategori/hundtrappor-hundramper).
 - **Längre dagar:** en [hundvagn](/kategori/hundvagnar) låter en gammal eller nyopererad hund följa med hela vägen.
 
 [![Hund som går nerför en ramp från ett bagageutrymme](https://static.wixstatic.com/media/b379ce_e1d8f2ae713b44f7ac978c3986b05feb~mv2.jpg)](/produkt/hundramp-bil-fyrfaldig-aluminium-180-cm "Hundramp för bil, 180 cm →")

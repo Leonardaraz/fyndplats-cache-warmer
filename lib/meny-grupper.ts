@@ -25,7 +25,8 @@
 //
 // Ren modul utan importer, så node --test kör den direkt.
 
-export type MenyGrupp = { rubrik: string; slugs: string[] };
+/** `under`: sort → samlingen den ritas under, som en smal rad. */
+export type MenyGrupp = { rubrik: string; slugs: string[]; under: Record<string, string> };
 
 // ── Avdelningarnas ordning ──────────────────────────────────────────────────
 //
@@ -62,69 +63,90 @@ export function ordnaAvdelningar<T extends { name: string; count: number }>(avde
   return [...avdelningar].sort((a, b) => plats(a.name) - plats(b.name) || b.count - a.count);
 }
 
+// EN LISTA I LISTAN ÄR EN SAMLING OCH DESS SORTER: den första ritas som vanligt,
+// med bild, och de andra som smala rader utan bild under den. Runda S20
+// (2026-12-30) lade till 88 typsidor (lib/typsidor.ts), och med bild på varje rad
+// blev Möblers panel högre än en vanlig skärm. Rubrikernas ordning är vald så att
+// kolumnerna blir jämnhöga: datorns meny fyller fyra kolumner i den här ordningen.
+type Rad = string | readonly [string, ...string[]];
+const G = (rubrik: string, ...rader: Rad[]): MenyGrupp => ({
+  rubrik,
+  slugs: rader.flat(),
+  under: Object.fromEntries(rader.flatMap((r) => (typeof r === "string" ? [] : r.slice(1).map((s) => [s, r[0]])))),
+});
+
 export const MENY_GRUPPER: Record<string, MenyGrupp[]> = {
   mobler: [
-    { rubrik: "Vardagsrum", slugs: ["soffor-baddsoffor", "fatoljer", "snurrfatoljer", "oronlappsfatoljer", "baddfatoljer", "uppresningsfatoljer", "massagestolar", "soffbord-smabord", "sidobord", "tv-bankar", "bokhyllor", "sideboards-vitrinskap", "sittpuffar-fotpallar", "rumsavdelare"] },
-    { rubrik: "Matplats", slugs: ["matbord-stolar", "klaffbord", "matgrupper", "barbord", "pallar"] },
-    { rubrik: "Sovrum", slugs: ["sangar-sovrum", "nattduksbord", "byraer", "garderober-kladstall"] },
-    { rubrik: "Hall", slugs: ["skoskap-skobankar", "kladhangare-hallmobler"] },
-    { rubrik: "Kontor & gaming", slugs: ["kontorsstolar", "knastolar", "gamingstolar", "skrivbord", "hornskrivbord", "kontorstillbehor"] },
+    G("Soffor & fåtöljer", ["soffor-baddsoffor", "baddsoffor", "hornsoffor"], ["fatoljer", "snurrfatoljer", "oronlappsfatoljer", "baddfatoljer", "uppresningsfatoljer", "gungstolar", "massagestolar"], "sittpuffar-fotpallar"),
+    G("Vardagsrum", ["soffbord-smabord", "sidobord"], "tv-bankar", "bokhyllor", "sideboards-vitrinskap", "rumsavdelare"),
+    G("Matplats", ["matbord-stolar", "matgrupper", "klaffbord", "matstolar-koksstolar", "barstolar", "barbord", "pallar", "bordsben"]),
+    G("Sovrum", ["sangar-sovrum", "nattduksbord"], "sminkbord", "byraer", ["garderober-kladstall", "kladstallningar"], "sittbankar-forvaringsbankar"),
+    G("Hall", ["skoskap-skobankar", "skohyllor-skostall"], "avlastningsbord-konsolbord", "kladhangare-hallmobler"),
+    G("Kontor & gaming", ["kontorsstolar", "gamingstolar", "knastolar", "arbetsstolar-sadelstolar"], ["skrivbord", "hoj-sankbara-skrivbord", "hornskrivbord"], ["kontorstillbehor", "hurtsar-arkivskap", "whiteboards-anslagstavlor"]),
   ],
   "hem-inredning": [
-    { rubrik: "Inredning", slugs: ["dekoration-prydnad", "konstvaxter", "speglar", "mattor"] },
-    { rubrik: "Belysning", slugs: ["belysning", "golvlampor"] },
-    { rubrik: "Förvaring", slugs: ["forvaring-organisering", "kassaskap"] },
-    { rubrik: "Badrum & tvätt", slugs: ["badrumsskap", "badrumsspeglar", "badrum-hemtextil", "tvattkorgar", "tvatt-stad"] },
-    { rubrik: "Värme", slugs: ["elkaminer", "varmeflaktar", "gnistskydd", "elementskydd"] },
-    { rubrik: "Teknik i hemmet", slugs: ["smart-hem-sakerhet", "hemelektronik-tillbehor", "projektordukar", "hushallsapparater"] },
+    G("Inredning", "dekoration-prydnad", "konstvaxter", "speglar", "mattor", "gardinstanger-gardinskenor"),
+    G("Belysning", ["belysning", "taklampor", "bordslampor", "golvlampor"], "takflaktar"),
+    G("Förvaring", ["forvaring-organisering", "forvaringslador", "smyckeskrin-smyckesskap"], "kassaskap", "shoppingvagnar"),
+    G("Badrum & tvätt", ["badrumsskap", "medicinskap", "badrumsspeglar"], "badrum-hemtextil", "tvattkorgar", ["tvatt-stad", "torkstallningar"]),
+    G("Värme", "elkaminer", "varmeflaktar", "gnistskydd", "elementskydd"),
+    G("Teknik i hemmet", "smart-hem-sakerhet", ["hemelektronik-tillbehor", "projektordukar"], "hushallsapparater"),
   ],
   "kok-husgerad": [
-    { rubrik: "Apparater", slugs: ["koksmaskiner-apparater", "vattenkokare-brodrostar", "miniugnar-airfryers", "kyl-frys", "glass-is-dessertmaskiner", "kottkvarnar-charkuteri"] },
-    { rubrik: "Kök & servering", slugs: ["koksredskap-tillbehor", "koksoar-koksvagnar", "serveringsvagnar-rullvagnar", "vinstall-vinkylar", "matforvaring-koksorganisering", "soptunnor"] },
+    G("Apparater", ["koksmaskiner-apparater", "pizzaugnar", "vattenfilter"], "vattenkokare-brodrostar", "miniugnar-airfryers", "kottkvarnar-charkuteri"),
+    G("Kyla & glass", "kyl-frys", "ismaskiner", ["glass-is-dessertmaskiner", "slushmaskiner"]),
+    G("Kök & servering", "koksredskap-tillbehor", "koksoar-koksvagnar", ["matforvaring-koksorganisering", "koksskap-skafferiskap"], "serveringsvagnar-rullvagnar", "vinstall-vinkylar", "soptunnor"),
   ],
   "tradgard-utemobler": [
-    { rubrik: "Uteplats", slugs: ["utemobler", "solskydd-paviljonger", "grill-utekok", "eldkorgar-eldstader", "terrassvarmare-infravarmare", "skarmtak-entretak", "pool-spa"] },
-    { rubrik: "Odling", slugs: ["vaxthus", "tunnelvaxthus", "vaxthus-odling", "odlingslador", "blomstall-vaxthyllor", "tradgardsskotsel-bevattning"] },
-    { rubrik: "Trädgårdsarbete", slugs: ["tradgardsmaskiner", "staket-grindar", "tradgardsanlaggning-konstgras"] },
-    { rubrik: "Förråd", slugs: ["redskapsbodar-forrad", "garagetalt", "vedstall-vedbodar"] },
-    { rubrik: "Dekor", slugs: ["tradgardsdekor-belysning"] },
+    G("Utemöbler", ["utemobler", "utesoffor-loungegrupper", "balkongmobler", "tradgardsbankar", "dynboxar-forvaringsboxar", "solsangar-solstolar", "hammockar"], "hangmattor-hangstolar"),
+    G("Dekor", ["tradgardsdekor-belysning", "solcellslampor"], "fagelmatare-fladdermusholkar"),
+    G("Sol & skugga", ["solskydd-paviljonger", "parasoller", "markiser", "pergolor", "paviljonger", "partytalt", "insynsskydd", "skarmtak-entretak"]),
+    G("Trädgårdsarbete", "tradgardsmaskiner", ["tradgardsanlaggning-konstgras", "rabattkanter", "markduk-ograsduk"], ["staket-grindar", "honsnat-stangsel"]),
+    G("Grill, värme & bad", ["grill-utekok", "kolgrillar"], "eldkorgar-eldstader", "terrassvarmare-infravarmare", ["pool-spa", "poolpumpar-poolfilter", "bastu-bastuaggregat"]),
+    G("Förråd", ["redskapsbodar-forrad", "garagetalt", "vedstall-vedbodar"]),
+    G("Odling", ["vaxthus-odling", "vaxthus", "tunnelvaxthus", "vaxtlampor-inomhusodling"], ["odlingslador", "blomlador-balkonglador"], "blomstall-vaxthyllor", ["tradgardsskotsel-bevattning", "komposter", "slangvindor"]),
   ],
   husdjur: [
-    { rubrik: "Hund", slugs: ["hundbaddar-hundsoffor", "hundburar", "hundkojor", "hundgrindar", "valphagar-hundhagar", "hundvagnar", "selar-koppel-transport"] },
-    { rubrik: "Katt", slugs: ["klostrad", "kattlador", "katthus"] },
-    { rubrik: "Smådjur, fåglar & reptiler", slugs: ["kaninburar-marsvinsburar", "hamsterburar-gnagarburar", "honshus-honsgardar", "terrarier"] },
-    { rubrik: "För alla djur", slugs: ["mat-vattenskalar", "lek-tillbehor-for-husdjur", "palsvard-skotsel"] },
+    G("Hund", "hundbaddar-hundsoffor", "hundburar", "hundkojor", "hundgrindar", "hundtrappor-hundramper", "valphagar-hundhagar", "hundvagnar", "selar-koppel-transport"),
+    G("Katt", "klostrad", "kattlador", "katthus"),
+    G("Smådjur, fåglar & reptiler", "kaninburar-marsvinsburar", "hamsterburar-gnagarburar", "honshus-honsgardar", "fagelburar", "terrarier"),
+    G("För alla djur", "mat-vattenskalar", ["lek-tillbehor-for-husdjur", "kattluckor-hundluckor"], "palsvard-skotsel"),
   ],
   "barn-familj": [
-    { rubrik: "Leksaker", slugs: ["leksaker-spel", "leksakskok", "gunghastar-gungdjur", "baby-smabarn"] },
-    { rubrik: "Åkfordon", slugs: ["elbilar-for-barn", "motorcyklar-for-barn", "sparkcyklar-for-barn"] },
-    { rubrik: "Barnrum & utelek", slugs: ["barnmobler", "utelek-spel", "rutschkanor", "sandlador"] },
+    G("Leksaker", ["leksaker-spel", "leksakskok"], "gunghastar-gungdjur", "baby-smabarn"),
+    G("Åkfordon", "elbilar-for-barn", "motorcyklar-for-barn", "sparkcyklar-for-barn", "balanscyklar-trehjulingar"),
+    G("Barnrum", ["barnmobler", "barnbord-barnskrivbord", "barnfatoljer-barnsoffor", "leksaksforvaring-barnbokhyllor"], "barngrindar"),
+    G("Utelek", ["utelek-spel", "gungstallningar", "hoppborgar", "studsmattor"], "klatterstallningar", "rutschkanor", "lekstugor-lektalt", "sandlador"),
   ],
   "sport-fritid": [
-    { rubrik: "Träning", slugs: ["traning-gym", "hantlar-hantelset", "traningsbankar", "motionscyklar", "boxningssackar", "traningsklader"] },
-    { rubrik: "Spel & bollsport", slugs: ["spel-bordsspel", "bollsport", "fotbollsmal"] },
-    { rubrik: "Fritid", slugs: ["friluftsliv-resa", "camping-kylboxar", "bat-vattensport", "jakt-fiske", "bil-cykel", "hobby-musik", "hantverk-somnad"] },
+    G("Träning", ["traning-gym", "hemmagym-kraftstationer", "hantlar-hantelset", "traningsbankar", "motionscyklar", "roddmaskiner", "boxningssackar", "pilates-yoga", "viktvastar", "traningsmattor-gymgolv"], "traningsklader"),
+    G("Spel & bollsport", ["spel-bordsspel", "biljardbord-spelbord", "darttavlor"], ["bollsport", "basketkorgar", "fotbollsmal"]),
+    G("Fritid", "talt", "taktalt", ["camping-kylboxar", "kylboxar-bilkylskap", "campingstolar-campingbord"], "friluftsliv-resa", ["bat-vattensport", "kajak-sup"], "jakt-fiske"),
+    G("Cykel", ["cyklar-cykeltillbehor", "cykelvagnar-cykelkarror", "cykelstall"]),
+    G("Hobby", ["hobby-musik", "musikinstrument"], "hantverk-somnad"),
   ],
   // VEVOR-trädet 2026-10-31. Avdelningen hette Verktyg & Fordon, och bilen,
-  // släpet och elbilsladdningen har flyttat till Bil & Garage.
+  // släpet och elbilsladdningen har flyttat till Bil & Garage. Verktyg &
+  // Hemmafix blandade sågbockar med dörrar och är upplöst (runda S20).
   "verktyg-maskiner": [
-    { rubrik: "Elverktyg & maskiner", slugs: ["elverktyg", "verkstadsmaskiner", "svetsning", "kompressorer-tryckluft", "hogtryckstvattar-rengoring", "verktygstillbehor"] },
-    { rubrik: "Handverktyg", slugs: ["handverktyg", "verktyg-hemmafix"] },
-    { rubrik: "Förvaring & lyft", slugs: ["verktygsvagnar-verktygslador", "lyft-transport", "stegar-stallningar"] },
-    { rubrik: "Arbetskläder", slugs: ["arbetsklader-skydd"] },
+    G("Elverktyg & maskiner", "elverktyg", "verkstadsmaskiner", "svetsning", "kompressorer-tryckluft", "hogtryckstvattar-rengoring", "inspektionskameror-endoskop", "verktygstillbehor"),
+    G("Handverktyg", ["handverktyg", "hylsnyckelsatser-verktygssatser", "momentnycklar", "vattenpass-lasrar", "skruvstad-stad"]),
+    G("Förvaring & lyft", "verktygsvagnar-verktygslador", ["lyft-transport", "sackkarror-transportvagnar", "telfrar-lyftblock", "lyftbord-pallyftare"], "stegar-stallningar"),
+    G("Arbetskläder", "arbetsklader-skydd"),
   ],
   "bil-garage": [
-    { rubrik: "Verkstad", slugs: ["domkrafter-billyftar", "verkstadsutrustning", "bilverktyg", "garageinredning"] },
-    { rubrik: "Bil", slugs: ["bildelar", "biltillbehor", "takracken-lastbarare", "vinschar", "flakboxar-pickuptillbehor"] },
-    { rubrik: "Släp & husbil", slugs: ["bil-slap", "husbil-husvagn", "dieselvarmare"] },
-    { rubrik: "Laddning & solenergi", slugs: ["elbilsladdning-solenergi"] },
+    G("Verkstad", "domkrafter-billyftar", "verkstadsutrustning", "bilverktyg", ["garageinredning", "arbetsbankar", "lagerhyllor-garagehyllor"]),
+    G("Bil & mc", "bildelar", ["biltillbehor", "bilstereo-subwoofers"], "takracken-lastbarare", "vinschar", "flakboxar-pickuptillbehor", "bensindunkar-bransletankar", "mc-lyftar-mc-tillbehor"),
+    G("Släp & husbil", ["bil-slap", "spannband-lastsakring"], "husbil-husvagn", "dieselvarmare"),
+    G("Laddning & solenergi", ["elbilsladdning-solenergi", "elbilsladdare-laddkablar"]),
   ],
   "bygg-renovering": [
-    { rubrik: "VVS & el", slugs: ["vvs-vatten", "pumpar", "el-installation", "varme-ventilation-ac", "badrumsrenovering"] },
-    { rubrik: "Golv, färg & dörrar", slugs: ["golv-golvverktyg", "farg-tapet", "dorrar-dorrbeslag", "beslag-jarnvaror"] },
-    { rubrik: "Bygg", slugs: ["byggmaterial-byggverktyg", "trall-racken"] },
+    G("VVS & el", "vvs-vatten", "pumpar", "el-installation", "varme-ventilation-ac"),
+    G("Badrum & kök", ["badrumsrenovering", "duschset-takduschar", "duschvaggar-duschdorrar", "handfat-tvattstall", "blandare-kranar"], "diskhoar-diskbankar"),
+    G("Golv, färg & dörrar", "golv-golvverktyg", ["farg-tapet", "fargsprutor"], ["dorrar-dorrbeslag", "skjutdorrar-skjutdorrsbeslag", "kodlas-dorrlas"], "brevlador-paketlador", "beslag-jarnvaror"),
+    G("Bygg", ["byggmaterial-byggverktyg", "akustikpaneler-vaggpaneler"], ["trall-racken", "ledstanger-trappracken"]),
   ],
-  // Företag & Proffs har fyra underkategorier och inga rubriker: de visas i
+  // Företag & Proffs har fem underkategorier och inga rubriker: de visas i
   // Wix ordning, som Skönhet & Hälsa.
 };
 
@@ -132,23 +154,28 @@ export const MENY_GRUPPER: Record<string, MenyGrupp[]> = {
  * Underkategorierna i menyns ordning, under sina rubriker. Varje underkategori
  * kommer med exakt en gång. De som inte står i MENY_GRUPPER hamnar sist under
  * "Mer" (eller utan rubrik, om avdelningen inte har några grupper alls).
+ *
+ * `smala`: sorterna som ritas utan bild under sin samling. Saknas samlingen i
+ * menyn (inga varor just nu) får sorten en vanlig rad, så att den inte ser ut
+ * att höra till raden ovanför.
  */
 export function grupperaUnderkategorier<T extends { slug: string }>(
   avdelning: string,
   subs: readonly T[],
-): { rubrik: string | null; subs: T[] }[] {
+): { rubrik: string | null; subs: T[]; smala: ReadonlySet<string> }[] {
   const grupper = MENY_GRUPPER[avdelning];
-  if (!grupper) return subs.length ? [{ rubrik: null, subs: [...subs] }] : [];
+  const inga: ReadonlySet<string> = new Set();
+  if (!grupper) return subs.length ? [{ rubrik: null, subs: [...subs], smala: inga }] : [];
   const bySlug = new Map(subs.map((s) => [s.slug, s]));
   const anvanda = new Set<string>();
-  const ut: { rubrik: string | null; subs: T[] }[] = [];
+  const ut: { rubrik: string | null; subs: T[]; smala: ReadonlySet<string> }[] = [];
   for (const g of grupper) {
     const i = g.slugs.map((s) => bySlug.get(s)).filter((s): s is T => !!s && !anvanda.has(s.slug));
     for (const s of i) anvanda.add(s.slug);
-    if (i.length) ut.push({ rubrik: g.rubrik, subs: i });
+    if (i.length) ut.push({ rubrik: g.rubrik, subs: i, smala: new Set(i.map((s) => s.slug).filter((s) => bySlug.has(g.under[s]))) });
   }
   const rest = subs.filter((s) => !anvanda.has(s.slug));
-  if (rest.length) ut.push({ rubrik: "Mer", subs: rest });
+  if (rest.length) ut.push({ rubrik: "Mer", subs: rest, smala: inga });
   return ut;
 }
 

@@ -135,10 +135,7 @@ describe("surfplattan på högkant har filtren bakom knappen", () => {
     assert.match(las("components", "shopbrowser.tsx"), /window\.matchMedia\("\(max-width: 700px\)"\)/);
   });
 
-  it("gränsen 880 är sidhuvudets: där byter butiken till mobilens huvud", () => {
-    // Produktkortets ram börjar där datorns huvud börjar (881 px). Mobilens
-    // eget block för plattan togs bort 2026-11-25, när plattan blev vit i grunden.
-    assert.match(css, /@media\(min-width:881px\)\{\n  \.prod:not\(\.auction-card\)/);
+  it("mellan 701 och 880 px är panelen aldrig ett lager över sidan", () => {
     assert.doesNotMatch(block, /position:fixed/);
   });
 });

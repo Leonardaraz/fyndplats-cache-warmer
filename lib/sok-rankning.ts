@@ -12,8 +12,8 @@
 // aldrig. Kontaktformulärets produktväljare importerar den som vanligt: den
 // sidan söker alltid.
 
-import { byggOrdforrad, byggOrdforradSteg, forberedKatalogSteg, kortOrd, markeraTraffar, markeringsord, markesnamn, matchaKategorier, normalize, rankaMedInfo, rankByName, sokforslagINamn, varanHeterSa, visaVarorFor, type Kategoridata, type Ordforrad } from "./search";
-import { sokExempelHamtade, sokKategorierHamtade, type SokTraff } from "./sok-index";
+import { byggOrdforrad, byggOrdforradSteg, forberedKatalogSteg, kortOrd, markeraTraffar, markeringsord, markesnamn, matchaKategorier, normalize, ordforradUrFil, rankaMedInfo, rankByName, sokforslagINamn, varanHeterSa, visaVarorFor, type Kategoridata, type Ordforrad } from "./search";
+import { sokExempelHamtade, sokForradHamtat, sokIndexHamtat, sokKategorierHamtade, type SokTraff } from "./sok-index";
 import { billigastForst, kopbaraForst, namnForst } from "./sok-ordning";
 import { prisTal, villHaBilligast } from "./sok-pris";
 
@@ -111,10 +111,15 @@ export function rankaForslagMedAntal(
 // byggOrdforrad): några millisekunder för 7 600 namn, sedan är varje förslag
 // en genomgång av ett par tusen ord.
 const ordforrad = new WeakMap<SokTraff[], Ordforrad>();
+/** Ordförrådet som servern räknat, när listan är den hämtade filens (lib/sok-fil.ts). */
+function urFilen(idx: SokTraff[]): Ordforrad | null {
+  const f = sokForradHamtat();
+  return f && idx === sokIndexHamtat() ? ordforradUrFil(f, idx.map((h) => h.n)) : null;
+}
 function ordforradFor(idx: SokTraff[]): Ordforrad {
   let f = ordforrad.get(idx);
   if (!f) {
-    f = byggOrdforrad(idx.map((h) => h.n));
+    f = urFilen(idx) ?? byggOrdforrad(idx.map((h) => h.n));
     ordforrad.set(idx, f);
   }
   return f;
@@ -154,7 +159,9 @@ export function sokexempelFor(idx: SokTraff[], max: number): string[] {
  * under tiden fick vänta. Nu lämnas turen tillbaka mellan stegen (namnen,
  * ordförrådet i fem omgångar och de sex i forberedKatalogSteg), så att en
  * tangent hinner emellan. Söker kunden innan ordförrådet är klart byggs det i
- * ett stycke då (ordforradFor), och stegens arbete kastas.
+ * ett stycke då (ordforradFor), och stegens arbete kastas. Sedan 2026-12-27
+ * kommer ordförrådet färdigt med sökfilen (lib/sok-fil.ts), och de fem
+ * omgångarna är två korta steg.
  *
  * ☠️ VARJE STEG VÄNTAR PÅ NÄSTA BILD (2026-11-20). En ledig stund kan komma
  * mellan att React har skrivit de populära varorna (eller en nyss tryckt
@@ -166,6 +173,11 @@ export function sokexempelFor(idx: SokTraff[], max: number): string[] {
  * inte upp: då byggs allt vid första sökningen, som förut.
  */
 const uppvarmda = new WeakSet<SokTraff[]>();
+/** Ordförrådet i steg: ur filen när servern räknat det (två korta steg), annars ur namnen. */
+function forradssteg(idx: SokTraff[]): (() => void)[] {
+  if (sokForradHamtat() && idx === sokIndexHamtat()) return [() => { ordforradFor(idx); }, () => { ordforradFor(idx).former.has(""); }];
+  return byggOrdforradSteg(idx.map((h) => h.n), (f) => { if (!ordforrad.has(idx)) ordforrad.set(idx, f); });
+}
 export function varmUpp(idx: SokTraff[]): void {
   // Rutan ber om uppvärmning varje gång pekaren eller fingret når den.
   if (uppvarmda.has(idx)) return;
@@ -189,7 +201,7 @@ export function varmUpp(idx: SokTraff[]): void {
     // till sist, när namnen är normaliserade.
     steg ??= [
       () => { namnFor(idx); },
-      ...(ordforrad.has(idx) ? [] : byggOrdforradSteg(idx.map((h) => h.n), (f) => { if (!ordforrad.has(idx)) ordforrad.set(idx, f); })),
+      ...(ordforrad.has(idx) ? [] : forradssteg(idx)),
       () => { steg?.push(...forberedKatalogSteg(idx, namnFor(idx), kategoridata())); },
     ];
     steg.shift()?.();

@@ -81,11 +81,12 @@ export function categoryInMainNav(count: number): boolean {
 // Listan är kort med flit. En vanlig kategori vars varor tagit slut för gott
 // ska fortfarande falla ur index; det är bara en säsong som kommer tillbaka.
 //
-// ☠️ Det här håller sidan i index så länge minst en vara finns i lager. Är ALLA
-// slutsålda tar getCollections bort kategorin, och sidan svarar 307 till
-// /butik som förut. Att låta den svara 200 då kräver ett eget läge för en
-// kategori utan en enda köpbar vara: rutnätet säger i dag "Inga produkter
-// matchade dina filter", vilket vore fel att visa. Det är inte gjort.
+// ☠️ Räkningen räckte inte. Den 30 december 2026 var alla halloweenvaror
+// slutsålda, och då tog getCollections bort kategorin: sidan svarade 307 till
+// /butik fast den räknades som indexerbar här. Därför behåller getCollections
+// säsongskategorierna så länge de har en enda vara (medSasong i
+// lib/category-filter.ts), och sidan visar de slutsålda varorna i stället för
+// ett tomt rutnät (components/sasongsslut.tsx).
 export const SASONGSKATEGORIER: ReadonlySet<string> = new Set([
   "halloweendekoration",
   "juldekoration",

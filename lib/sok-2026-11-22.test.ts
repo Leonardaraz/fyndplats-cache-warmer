@@ -230,23 +230,28 @@ test("delningen gäller bara ord som katalogen inte har, och bara när sökninge
   // Ett halvskrivet ord delas inte: "barnelb" är på väg mot något.
   assert.equal(sok("barnelb med fjärrkontroll").sokt, undefined);
   // En del på tre bokstäver är för kort för att vara säker: "trä" står för sig
-  // i ett namn, men "träelbil" delas inte, och svaret är ett ärligt noll.
+  // i ett namn, men "träelbil" delas inte. Sedan 2026-12-27 visas varan som
+  // ordet slutar på, med besked (huvudled), i stället för ingenting.
   assert.equal(sok("träelbil med fjärrkontroll").sokt, undefined);
-  assert.deepEqual(traffar("träelbil med fjärrkontroll"), []);
+  assert.equal(sok("träelbil med fjärrkontroll").rattat, "elbil med fjärrkontroll");
+  assert.deepEqual(traffar("träelbil med fjärrkontroll").sort(), ELBILAR_MED_FJARR);
 });
 
 test("☠️ båda delarna av det delade ordet ska stå kvar", () => {
-  // Skrivet isär stryker sökningen "elbil" och visar barncykeln. Ordet som
-  // delades är varutypen, och stryks en del av det är svaret en annan sökning:
-  // hellre ett ärligt noll, som förut.
+  // Ordet som delades är varan. Sedan 2026-12-27 går varan före det ovanliga
+  // ordet när något måste strykas, så "barnelbil med stödhjul" är elbilarna för
+  // barn, med beskedet att ingen av dem har stödhjul. Förut ströks "elbil", och
+  // svaret blev barncykeln (skrivet isär) eller ingenting (i ett ord).
   const isar = sok("barn elbil med stödhjul");
-  assert.deepEqual(isar.strukna, ["elbil"]);
-  assert.deepEqual(isar.traffar.map((v) => v.n), ["Barncykel 16 tum med stödhjul"]);
-  assert.deepEqual(traffar("barnelbil med stödhjul"), []);
-  assert.equal(sok("barnelbil med stödhjul").sokt, undefined);
-  // Ett delat svar utan träffar gäller inte heller: sökningen är som den skrevs.
-  assert.deepEqual(sok("barn elbil med stödhjul zzzz"), { traffar: [], strukna: [] });
-  assert.deepEqual(sok("barnelbil med stödhjul zzzz"), { traffar: [], strukna: [] });
+  assert.deepEqual(isar.strukna, ["stödhjul"]);
+  const ihop = sok("barnelbil med stödhjul");
+  assert.equal(ihop.sokt, "barn elbil med stödhjul");
+  assert.deepEqual(ihop.strukna, ["stödhjul"]);
+  assert.equal(ihop.traffar.length > 0 && ihop.traffar.every((v) => v.n.startsWith("Elbil")), true);
+  // Stryks en del av ordet är svaret en annan sökning, och delningen gäller inte.
+  for (const q of ["barnelbil med stödhjul", "barnelbil med stödhjul zzzz"]) {
+    for (const d of ["barn", "elbil"]) assert.equal(sok(q).strukna.includes(d), false, `${q}: ${d}`);
+  }
 });
 
 test("andra ord stryks som vanligt, med besked", () => {
@@ -279,12 +284,16 @@ test("sökningen som den skrevs gäller när delningen inte stryker färre ord",
 });
 
 test("delningen gäller också när sökningen som den skrevs strök ordet och visade resten", () => {
-  // "zzzzsoffa" går inte att dela: ordet stryks, och parasollerna visas med
+  // "zzzzqqqq" går inte att dela: ordet stryks, och parasollerna visas med
   // besked. Så svarade också "trädgårdssoffa parasoll" förut. Delad har en
   // vara alla orden, och ingenting stryks.
-  const okant = sok("zzzzsoffa parasoll");
-  assert.deepEqual(okant.strukna, ["zzzzsoffa"]);
+  const okant = sok("zzzzqqqq parasoll");
+  assert.deepEqual(okant.strukna, ["zzzzqqqq"]);
   assert.deepEqual(okant.traffar.map((v) => v.n).sort(), ["Loungesoffa med parasoll, grå", "Parasoll 3 m med vev"]);
+  // Slutar det okända ordet på en vara gäller varan, med besked (2026-12-27).
+  const slutet = sok("zzzzsoffa parasoll");
+  assert.equal(slutet.rattat, "soffa parasoll");
+  assert.deepEqual(slutet.traffar.map((v) => v.n), ["Loungesoffa med parasoll, grå"]);
   const u = sok("trädgårdssoffa parasoll");
   assert.deepEqual(u.strukna, []);
   assert.equal(u.sokt, "trädgård soffa parasoll");

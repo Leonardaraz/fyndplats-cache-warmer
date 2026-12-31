@@ -69,3 +69,29 @@ export function slutsaldaUtanKategorisidaAv<P extends Produkt>(
   if (!dolda) return [];
   return utanKategorisidaAv(allaProdukter.filter((p) => !p.inStock), kategorier);
 }
+
+/**
+ * Raderna i kategorisidans A–Ö-lista. En underkategori listar allt den har. En
+ * avdelning listar bara de varor som ingen underkategori listar.
+ *
+ * ☠️ VARFÖR (2026-12-27). Avdelningarnas sidor vägde 1,0–1,2 MB och bar
+ * 1 850–2 440 varulänkar var. Listan var 776 av Trädgårdens 1 241 kB, en gång
+ * som HTML och en gång till i sidans React-data. Alla utom 99 av 15 235 varor
+ * stod redan i sin underkategoris lista. Räknat på sajtens egna länkar (15 640
+ * sidor) får underkategorierna 2,6 % mer av länkvärdet utan den och varje vara
+ * 6 % mindre. Samma steg togs för /alla-produkter 2026-09-27.
+ *
+ * `faIndexeras` säger om underkategorins egen sida får stå i Google
+ * (categoryIndexable i lib/category-threshold.ts). Är den för liten följer
+ * sökmotorerna inte länkarna där i längden, och då står varan kvar här.
+ */
+export function utanUnderkategoriAv<P extends { collectionIds?: string[] }>(
+  produkter: readonly P[],
+  kategori: Kategori,
+  kategorier: readonly Kategori[],
+  faIndexeras: (kategoriId: string) => boolean,
+): P[] {
+  if (kategori.parentId || UTAN_EGEN_LISTA.has(kategori.slug)) return [...produkter];
+  const under = new Set(kategorier.filter((c) => c.parentId && faIndexeras(c.id)).map((c) => c.id));
+  return produkter.filter((p) => !(p.collectionIds || []).some((id) => under.has(id)));
+}

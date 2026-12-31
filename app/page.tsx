@@ -315,7 +315,7 @@ export default async function Home() {
   const allGroups = buildGroupCards(allProducts, cols);
   // Förslaget: alla avdelningar i storleksordning, med EN bild var (samma bild
   // som /butik visar). Datorn visar de åtta största, mobilens rad visar alla.
-  const homeCats = [...allGroups].sort((a, b) => b.count - a.count).slice(0, 12);
+  const homeCats = [...allGroups].sort((a, b) => b.count - a.count);
 
   // Köpguiderna, nyast först. Raden går att bläddra i genom ALLA inlägg
   // (2026-11-19: förut de tre senaste), men sidan bär bara de fyra första:

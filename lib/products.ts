@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
-import { categorySignalIsUsable, keepCategory, medForaldrar } from "./category-filter";
+import { categorySignalIsUsable, keepCategory, medForaldrar, medSasong } from "./category-filter";
+import { SASONGSKATEGORIER } from "./category-threshold";
 import { imgKey } from "./image-alt";
 import { agareMedAltText, kopplingarPerOption, medAgareUrAltText, type Kopplingar } from "./variant-bilder";
 import { formatPrice } from "./price-range";
@@ -26,6 +27,7 @@ import { PRODUKTSIDA_SEKUNDER, produktTagg } from "./produkt-cache";
 import { kortLivslangd } from "./kort-livslangd";
 import { markeUrV3, svepaVarumarken } from "./varumarken-svep";
 import { forstaVideo, type ProduktVideo } from "./produkt-video";
+import { filmForGoogle } from "./feed/google-film";
 import { rattaProduktlankar } from "./interna-lankar";
 import { behallNy, forGammal, KATALOG_FARSK_MS } from "./katalog-alder";
 import { kravHel, ProduktenEjHamtad, TOM_KATEGORILISTA } from "./hel-katalog";
@@ -59,9 +61,13 @@ export type Product = {
   priceFrom?: string;
   /** Lägsta variantpriset som tal — se priceFromNum i mapProduct. */
   priceFromNum?: number;
+  /** Högsta variantpriset som tal, bara när varianterna har olika pris. */
+  priceToNum?: number;
   /** Ordinariepriset som tal, bara när produkten är nedsatt. */
   originalPriceNum?: number;
   hasRange?: boolean;
+  /** Del eller tillbehör på kategorisidan den visas på (ordnaKategorin i lib/list-pages.ts). */
+  sist?: boolean;
   img: string;
   gallery: string[];
   blurb: string;
@@ -126,6 +132,8 @@ export type Product = {
   /** Produktens video, när den har en (lib/produkt-video.ts). Sätts bara av
    *  getProduct: listsidorna visar ingen video och ska inte bära den. */
   video?: ProduktVideo | null;
+  /** Filmen Google-flödet skickar, "<fil-id>/<storlek>" (lib/feed/google-film.ts). */
+  film?: string;
 };
 
 // Färgnamn → CSS hex för premium color-swatch när per-choice bilder saknas. Utbruten
@@ -397,11 +405,14 @@ function mapProduct(p: any): Product {
     // VISAS formateras från talen med formatPrice(), så butiken skriver
     // "1 369 kr" i stället för Wix "1369,00kr".
     priceFromNum: hasRange && minV != null ? minV : undefined,
+    // Kortet säger bara "Från". Det högsta behövs i märkningen (lib/seo/item-list.ts).
+    priceToNum: hasRange && maxV != null ? maxV : undefined,
     originalPriceNum:
       p.price && p.price.discountedPrice != null && p.price.discountedPrice < p.price.price ? p.price.price : undefined,
     hasRange,
     img: (p.media && p.media.mainMedia && p.media.mainMedia.image && p.media.mainMedia.image.url) || gallery[0] || "",
     gallery: gallery.slice(0, 6),
+    film: filmForGoogle(mediaItems),
     imageAlts,
     blurb: clipText(stripHtml(firstP ? firstP[1] : p.description || ""), 220),
     specs: clipText(stripHtml(specsSection ? specsSection.description : ""), 400),
@@ -1302,6 +1313,8 @@ export type ListProduct = {
   originalPriceNum?: number;
   hasRange?: boolean;
   onSale?: boolean;
+  /** Efter själva varorna i "Rekommenderat" (lib/sort-products.ts). */
+  sist?: boolean;
   inStock: boolean;
   stockQuantity?: number;
   colors?: string[];
@@ -1440,6 +1453,7 @@ export function forClient(products: Product[], medBild?: ReadonlySet<string>, sp
     if (p.originalPriceNum) lp.originalPriceNum = p.originalPriceNum;
     if (p.hasRange) lp.hasRange = true;
     if (p.onSale) lp.onSale = true;
+    if (p.sist) lp.sist = true;
     // 0 kvar i lager är ett riktigt värde, inte en avsaknad — typkollen, inte
     // truthiness, avgör här.
     if (typeof p.stockQuantity === "number") lp.stockQuantity = p.stockQuantity;
@@ -1837,6 +1851,7 @@ async function fetchCollections(): Promise<Collection[]> {
     // också försvinner ur navigationen — annars leder menyn till en sida utan
     // ett enda köpbart kort. Kategorisidan 307:ar då till /butik och SJÄLVLÄKER:
     // fylls varan på finns kategorin här igen vid nästa revalidate.
+    // Undantaget är säsongskategorierna, som står kvar året runt (medSasong).
     const used = new Set<string>();
     for (const p of forListings(products)) for (const cid of (p.collectionIds || [])) used.add(cid);
 
@@ -1866,13 +1881,14 @@ async function fetchCollections(): Promise<Collection[]> {
     const raa = kategorier.map((c: any) => ({
       id: c._id || c.id,
       name: c.name,
+      slug: asciiSlug(c.name || ""),
       parentId: (c.parentCategory && c.parentCategory._id) || null,
       index: (c.parentCategory && typeof c.parentCategory.index === "number") ? c.parentCategory.index : 0,
     }));
     // En avdelning med bara underkategorier (Jul & Högtider, Verktyg & Maskiner,
     // Bil & Garage) har inga egna produkter i Wix. Den räknas som använd när en
     // underkategori är det.
-    const anvanda = medForaldrar(used, raa);
+    const anvanda = medForaldrar(medSasong(used, products, raa, SASONGSKATEGORIER), raa);
     const list: Collection[] = raa
       .filter((c: { id: string; name: string }) =>
         c.id && c.name && !/all products/i.test(c.name) && keepCategory(c.id, anvanda))

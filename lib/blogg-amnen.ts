@@ -38,10 +38,12 @@ export const AMNE_FOR: Readonly<Record<string, string>> = {
   "mysig-hostinredning": "hem",
   "smarta-forvaringslosningar-sma-lagenheter": "hem",
   "barbar-projektor-kopguide-2026": "hem",
+  "kokso-kopguide-2027": "hem",
   "terrassvarmare-kopguide-2026": "tradgard",
   "paviljong-kopguide-2026": "tradgard",
   "gor-uteplatsen-sommarklar-2026": "tradgard",
   "nytt-for-utelivet-2026": "tradgard",
+  "vaxthus-kopguide-2027": "tradgard",
   "leksakskok-kopguide-2026": "barn",
   "elbil-akbil-barn-kopguide": "barn",
   "mobilforbudet-ar-den-latta-delen": "barn",
@@ -178,4 +180,16 @@ export function lokalaBredder(cover: string): { src: string; srcSet: string } {
   const namn = cover.replace(/^\/(.*)\.[a-z]+$/i, "$1");
   const sma = LOKALA_BREDDER.map((b) => `/blogg-sma/${namn}-${b}.webp ${b}w`);
   return { src: `/blogg-sma/${namn}-1200.webp`, srcSet: [...sma, `${cover} 1800w`].join(", ") };
+}
+
+/**
+ * Omslaget hos Wix som det visas på sidan: WebP i kvalitet 75 i stället för
+ * JPEG i kvalitet 85, samma som produktbilderna i inlägget. Utsnittet och
+ * storleken rörs inte. Växthusguidens omslag gick från 159 till 89 kB på en
+ * telefon (mätt 2026-12-27). Delningsbilden (og:image) och artikelns bild i
+ * märkningen läser `cover` som den står, för där behövs JPEG.
+ */
+export function wixOmslag(cover: string): string {
+  if (!cover.includes("static.wixstatic.com") || !cover.includes("/v1/")) return cover;
+  return cover.replace(/,q_\d+(?=[,/])/, ",q_75").replace(/\.(jpe?g|png)$/i, ".webp");
 }

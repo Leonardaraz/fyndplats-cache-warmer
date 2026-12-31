@@ -67,7 +67,7 @@ En upphöjd matplats lyfter skålarna från golvet, och ett matskåp samlar fode
 
 ## Hundtrappor och ramper
 
-En trappa eller ramp gör att hunden tar sig upp i soffan, sängen eller bilen utan att hoppa. Mät höjden dit hunden ska upp, och välj en trappa som når dit och bär hunden.
+En [hundtrappa eller hundramp](/kategori/hundtrappor-hundramper) gör att hunden tar sig upp i soffan, sängen eller bilen utan att hoppa. Mät höjden dit hunden ska upp, och välj en trappa som når dit och bär hunden.
 
 [![Hopfällbar hundtrappa 3 steg – 36,5 cm, max 10 kg](https://static.wixstatic.com/media/b379ce_4ad9826069bf4cd6bbf64d08eed6acb4~mv2.jpg)](/produkt/hopfallbar-hundtrappa-3-steg "Hopfällbar trappa, 36,5 cm →")
 [![Hundramp till hög säng 61 cm – fyra lägen i furu, max 40 kg](https://static.wixstatic.com/media/b379ce_427b4d2a2da342b997ef4b20240b9a8e~mv2.jpg)](/produkt/hundramp-sang-61-cm "Ramp till sängen, bär 40 kg →")
