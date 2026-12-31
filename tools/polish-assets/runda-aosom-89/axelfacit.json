@@ -1,0 +1,50 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "09d31319": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Gesamtdaten: (L-Form) L120 x B110 x H74,5 cm, (I-Form) L190 x B50 x H74,5 cm | ✔ Maße große Tischplatte: L120 x B50 cm | ✔ Maße pro Seitenregal: L44,8 x B15 x H22,8 cm | ✔ Maße pro S-Form-Regal: L100 x B30 x H69 cm"
+ },
+ "23135883": {
+  "tyska": "130B x 68T x 71H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 68,
+  "hojd": 71,
+  "bredd": 130
+ },
+ "51a7019c": {
+  "tyska": "278L x 135B x 177H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 177,
+  "bredd": 278,
+  "djup": 135
+ },
+ "55e5c683": {
+  "tyska": "90L x 77B x 53H cm",
+  "svenska": "",
+  "bokstaver": "LBH",
+  "hojd": 53,
+  "bredd": 90,
+  "djup": 77
+ },
+ "a017ae5f": {
+  "tyska": "45B x 40T x 90H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 40,
+  "hojd": 90,
+  "bredd": 45
+ },
+ "ba4ff8d5": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Ausgeklappte Größe: 133,4L x 80B x 75H cm | ✔ Einzelne gefaltete Größe: 80B x 83,2T x 75H cm | ✔ Gefaltete Größe: 80L x 33B x 75H cm | ✔ Offene Fachgröße: 71,5L x 24B x 5,5H cm"
+ },
+ "d8c4a828": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Sofamaße: 213B x 144T x 85H cm | ✔ Bettmaße: 185B x 120T x 41H cm | ✔ Sitzmaße: 185B x 58T x 41H cm | ✔ Rückenlehnenmaße: 185B x 47H x 25T cm | ✔ Armlehnenmaße: 85L x 55H cm"
+ }
+}

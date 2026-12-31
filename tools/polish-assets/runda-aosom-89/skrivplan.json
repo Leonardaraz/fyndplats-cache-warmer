@@ -1,0 +1,278 @@
+{
+ "runda": "runda-aosom-89",
+ "produkter": [
+  {
+   "kort": "23135883",
+   "pid": "23135883-118f-40a9-afc9-4505c6e52ba5",
+   "namn": "Förvaringslåda i förzinkat stål med lås och hjul, 442 liter, mörkgrå",
+   "slug": "forvaringslada-stal-lasbar-hjul-442l",
+   "html": "<p><span style=\"font-weight: 700\">Förvaringslåda i stål på hjul</span> för dynor, trädgårdsredskap och annat som ska ligga samlat på altanen eller i garaget.</p>\n\n<h2>Plats för mycket</h2>\n<p>Lådan rymmer 442 liter, med ett innerutrymme på 121 x 61 x 60 cm.</p>\n\n<h2>Lätt att öppna</h2>\n<p>Gasfjädrar hjälper locket upp och två stöttor håller det öppet medan du plockar. Locket går upp till 129 cm.</p>\n\n<h2>Lås och nycklar</h2>\n<p>Lådan går att låsa, och ett lås med tre nycklar följer med.</p>\n\n<h2>Rullar dit du vill</h2>\n<p>Fyra vridbara hjul med bromsar och ett handtag på sidan gör den enkel att flytta och ställa fast.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>442 liter förvaring</p></li>\n<li><p>Förzinkat stål med skyddande lackering</p></li>\n<li><p>Lås och tre nycklar</p></li>\n<li><p>Fyra hjul med bromsar</p></li>\n<li><p>Gasfjäderstöttat lock</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Yttermått:</span> 130 x 68 x 71 cm (B x D x H)</p></li>\n<li><p><span style=\"font-weight: 700\">Innermått:</span> 121 x 61 x 60 cm (B x D x H)</p></li>\n<li><p><span style=\"font-weight: 700\">Botten:</span> 127 x 65 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Markfrigång:</span> 7,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Höjd med öppet lock:</span> 129 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Volym:</span> 442 liter</p></li>\n<li><p><span style=\"font-weight: 700\">Högsta belastning:</span> 60 kg på locket och 40 kg inuti</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Förzinkat stål</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Mörkgrå</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 22 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Paketmått:</span> 142 x 74 x 7 cm</p></li>\n<li><p><span style=\"font-weight: 700\">I förpackningen:</span> Förvaringslåda, lås, tre nycklar, monteringshandskar och anvisning</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av lådan med en mjuk fuktig trasa. Den skyddande lackeringen motverkar rost och håller regnet borta från innehållet.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur mycket rymmer lådan?</span></p>\n<p>442 liter.</p>\n<p><span style=\"font-weight: 700\">Går den att låsa?</span></p>\n<p>Ja, lås och tre nycklar följer med.</p>\n<p><span style=\"font-weight: 700\">Kan man sitta saker ovanpå?</span></p>\n<p>Locket bär upp till 60 kg.</p>\n<p><span style=\"font-weight: 700\">Måste den monteras?</span></p>\n<p>Ja, montering krävs. Handskar och anvisning följer med.</p>",
+   "seoTitel": "Låsbar förvaringslåda i stål, 442 liter | Fyndplats",
+   "seoBesk": "Förvaringslåda i förzinkat stål, 442 liter, med lås, gasfjäderstöttat lock och fyra hjul med bromsar. 130 x 68 x 71 cm i mörkgrått.",
+   "media": [
+    {
+     "id": "b379ce_eedb1daee36d4521be00bfbae781e155~mv2.jpg",
+     "altText": "Mörkgrå förvaringslåda i stål på fyra hjul"
+    },
+    {
+     "id": "b379ce_fd10245233984ea09f182e1c672d1eca~mv2.jpg",
+     "altText": "Öppen förvaringslåda med dynor och filtar på en veranda"
+    },
+    {
+     "id": "b379ce_e204622aa34d4ed4beaa249d5f1c277f~mv2.jpg",
+     "altText": "Öppen förvaringslåda med trädgårdsredskap i en trädgård"
+    },
+    {
+     "id": "b379ce_de0a04a589734b87b651fa4d2e29075e~mv2.jpg",
+     "altText": "Öppen förvaringslåda med verktyg i ett garage"
+    },
+    {
+     "id": "b379ce_5a8cb85283884bf7a55b847742ccc016~mv2.jpg",
+     "altText": "Måttbild: förvaringslådans bredd, djup och höjd"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Utemöbler"
+   ],
+   "sku": "FP-forvaringslada-stal-hjul-morkgra",
+   "variantId": "258b7164-efd6-440d-aa7e-800286b5c6ef",
+   "textHash": "d0598ccd82b1eabc",
+   "textTecken": 2508
+  },
+  {
+   "kort": "55e5c683",
+   "pid": "55e5c683-f0e0-4147-9ed6-698b20b8b195",
+   "namn": "Garage för robotgräsklippare i förzinkat stål med uppfällbart tak, mörkgrå",
+   "slug": "garage-robotgrasklippare-stal-uppfallbart-tak-morkgra",
+   "html": "<p><span style=\"font-weight: 700\">Ett eget garage åt robotklipparen</span> som skyddar den mot regn ovanifrån när den står och laddar.</p>\n\n<h2>Lutande tak</h2>\n<p>Taket lutar så att regnvattnet rinner av i stället för att bli stående.</p>\n\n<h2>Fäll upp och sköt om</h2>\n<p>Det uppfällbara taket gör att du kommer åt klipparen för tillsyn och underhåll.</p>\n\n<h2>Öppen front</h2>\n<p>Klipparen kör rakt in genom öppningen, som är 69 cm bred och 45 cm hög.</p>\n\n<h2>Plåt som står ute</h2>\n<p>Panelerna är av förzinkat stål, 0,6 mm tjocka, med pulverlack som motverkar rost.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Förzinkat stål, pulverlackat</p></li>\n<li><p>Uppfällbart tak</p></li>\n<li><p>Lutande tak för avrinning</p></li>\n<li><p>Öppning 69 x 45 cm</p></li>\n<li><p>Monteringshandskar ingår</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Yttermått:</span> 90 x 77 x 53 cm (L x B x H)</p></li>\n<li><p><span style=\"font-weight: 700\">Innermått:</span> 76,5 x 68 x 45 cm (L x B x H)</p></li>\n<li><p><span style=\"font-weight: 700\">Öppning:</span> 69 x 45 cm (B x H)</p></li>\n<li><p><span style=\"font-weight: 700\">Takfotens höjd:</span> 53 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Plåttjocklek:</span> 0,6 mm</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Förzinkat stål</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Mörkgrå</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 16,5 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Paketmått:</span> 100,5 x 85 x 8 cm</p></li>\n<li><p><span style=\"font-weight: 700\">I förpackningen:</span> Garage till robotgräsklippare och anvisning</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Fäll upp taket då och då och sopa ur gräsrester. Torka av plåten med en fuktig trasa.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Passar min robotklippare?</span></p>\n<p>Jämför klipparen med öppningen, 69 x 45 cm, och innermåttet 76,5 x 68 x 45 cm.</p>\n<p><span style=\"font-weight: 700\">Kan taket öppnas?</span></p>\n<p>Ja, taket fälls upp.</p>\n<p><span style=\"font-weight: 700\">Ingår robotklipparen på bilderna?</span></p>\n<p>Det här är garaget, robotklipparen köps separat.</p>\n<p><span style=\"font-weight: 700\">Måste det monteras?</span></p>\n<p>Ja, montering krävs och en anvisning följer med.</p>",
+   "seoTitel": "Garage för robotgräsklippare i stål | Fyndplats",
+   "seoBesk": "Tak över robotgräsklipparen: garage i förzinkat stål med uppfällbart, lutande tak och öppen front. 90 x 77 x 53 cm i mörkgrått.",
+   "media": [
+    {
+     "id": "b379ce_7cbb336b81ba4210b993512abe6e7bd0~mv2.jpg",
+     "altText": "Mörkgrått garage för robotgräsklippare med öppen front"
+    },
+    {
+     "id": "b379ce_8ed78bc666b04c469e18dda5c25cb2f2~mv2.jpg",
+     "altText": "Orange robotgräsklippare parkerad i garaget på en gräsmatta"
+    },
+    {
+     "id": "b379ce_ec20a39aef3b445999aadd7da5a87138~mv2.jpg",
+     "altText": "Robotgräsklippare under garaget intill en husvägg"
+    },
+    {
+     "id": "b379ce_584c5ba5113b4b848f96b9a01930bfcb~mv2.jpg",
+     "altText": "Garaget med uppfällt tak över en svart robotgräsklippare"
+    },
+    {
+     "id": "b379ce_9f741c5d607344b7b9a8e30bedbaf996~mv2.jpg",
+     "altText": "Måttbild: garagets yttermått och öppning"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Trädgårdsmaskiner"
+   ],
+   "sku": "FP-klipparbo-stal-uppfallbart-morkgra",
+   "variantId": "5163d816-e5b7-432d-ba38-4416e384d410",
+   "textHash": "23954dfe0663e2d2",
+   "textTecken": 2294
+  },
+  {
+   "kort": "51a7019c",
+   "pid": "51a7019c-059f-447f-9a5e-e9b6bdf58eb9",
+   "namn": "Hammock för tre med glasbord på båda sidor och ställbart tak, svart",
+   "slug": "hammock-tre-sits-glasbord-stallbart-tak-svart",
+   "html": "<p><span style=\"font-weight: 700\">Hammock för tre</span> med eget bord på var sida, för långa kvällar på terrassen eller i trädgården.</p>\n\n<h2>Plats för tre</h2>\n<p>Sits och rygg har dynor med tjock bomullsfyllning, och sitthöjden är 47 cm.</p>\n\n<h2>Bord på båda sidor</h2>\n<p>Två runda bord med glasskiva, 40 cm i diameter, håller koppar och glas inom räckhåll.</p>\n\n<h2>Skugga efter solen</h2>\n<p>Takets vinkel går att ställa så att skuggan hamnar där du vill ha den.</p>\n\n<h2>Stadig ram</h2>\n<p>Ramen av stål bär upp till 300 kg.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Plats för tre personer</p></li>\n<li><p>Ställbar takvinkel</p></li>\n<li><p>Två glasbord, 40 cm</p></li>\n<li><p>Stålram för 300 kg</p></li>\n<li><p>Dynor med bomullsfyllning</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Yttermått:</span> 278 x 135 x 177 cm (L x B x H)</p></li>\n<li><p><span style=\"font-weight: 700\">Sitthöjd:</span> 47 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Ryggstödets höjd:</span> 50 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Tak:</span> 203 x 116 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Armstödets bredd:</span> 5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Sidobord:</span> Diameter 40 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Högsta belastning:</span> 300 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Metall, stål, polyester och glas</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Svart</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 44,5 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Paketmått:</span> 205 x 55 x 25 cm</p></li>\n<li><p><span style=\"font-weight: 700\">I förpackningen:</span> Hammock och anvisning</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Borsta av tyget och torka glasen med en fuktig trasa. Förvara dynorna torrt under vintern.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur många får plats?</span></p>\n<p>Tre personer.</p>\n<p><span style=\"font-weight: 700\">Hur mycket bär hammocken?</span></p>\n<p>300 kg.</p>\n<p><span style=\"font-weight: 700\">Går taket att ställa?</span></p>\n<p>Ja, takets vinkel går att justera.</p>\n<p><span style=\"font-weight: 700\">Måste den monteras?</span></p>\n<p>Ja, montering krävs och en anvisning följer med.</p>",
+   "seoTitel": "Hammock för tre med två sidobord | Fyndplats",
+   "seoBesk": "Hammock för tre med tak vars vinkel går att ställa, runda glasbord på båda sidor och tjocka dynor. Stålram, bär 300 kg.",
+   "media": [
+    {
+     "id": "b379ce_2e3502d3e0ee48619e9378d99b0c7b43~mv2.jpg",
+     "altText": "Svart hammock för tre med tak och runda sidobord"
+    },
+    {
+     "id": "b379ce_f03154b47008476da762ba71ccbfdd38~mv2.jpg",
+     "altText": "Hammocken på ett trädäck framför ett vitt hus"
+    },
+    {
+     "id": "b379ce_af81cfdd082a40f28fb7f26672c0c944~mv2.jpg",
+     "altText": "Närbild på dynan med knapp"
+    },
+    {
+     "id": "b379ce_39c5d4389b344c7fb71bcb20eea13468~mv2.jpg",
+     "altText": "Närbild på armstödet och ramen"
+    },
+    {
+     "id": "b379ce_250567f603cb4d68a0b58ba6cac9be79~mv2.jpg",
+     "altText": "Måttbild: hammockens mått från sidan och framifrån"
+    }
+   ],
+   "kat": [
+    "Trädgård & Utemöbler",
+    "Utemöbler"
+   ],
+   "sku": "FP-hammock-tresits-glasbord-svart",
+   "variantId": "3235ca46-e41c-43cb-aedf-1dccaa4189d4",
+   "textHash": "723ead6f0b319e7f",
+   "textTecken": 2274
+  },
+  {
+   "kort": "d8c4a828",
+   "pid": "d8c4a828-4c07-48e6-890e-db86aa8b95a2",
+   "namn": "Hörnbäddsoffa med vändbar schäslong och förvaring, grå, 213 cm",
+   "slug": "hornbaddsoffa-vandbar-schaslong-forvaring-213cm-gra",
+   "html": "<p><span style=\"font-weight: 700\">Soffa om dagen, gästsäng på natten:</span> en grå hörnbäddsoffa med förvaring under schäslongen.</p>\n\n<h2>Dra ut till säng</h2>\n<p>Bädden dras ut under sitsen och blir 185 x 120 cm.</p>\n\n<h2>Höger eller vänster</h2>\n<p>Schäslongen går att montera på den sida som passar rummet.</p>\n\n<h2>Förvaring under schäslongen</h2>\n<p>Sitsen på schäslongen fälls upp och gömmer ett fack för täcken, kuddar och sängkläder.</p>\n\n<h2>Skön sits</h2>\n<p>Skum med hög densitet och pocketfjädrar ger stöd, och tyget har en mjuk, sammetslik yta med stickningar.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Utdragbar bädd, 185 x 120 cm</p></li>\n<li><p>Schäslong till höger eller vänster</p></li>\n<li><p>Förvaring under schäslongen</p></li>\n<li><p>Fyra sidofickor</p></li>\n<li><p>Bär upp till 360 kg</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Soffans mått:</span> 213 x 144 x 85 cm (B x D x H)</p></li>\n<li><p><span style=\"font-weight: 700\">Bäddens mått:</span> 185 x 120 x 41 cm (B x D x H)</p></li>\n<li><p><span style=\"font-weight: 700\">Sittyta:</span> 185 x 58 cm, sitthöjd 41 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Sitsens tjocklek:</span> 10 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Ryggstöd:</span> 185 x 47 x 25 cm (B x H x D)</p></li>\n<li><p><span style=\"font-weight: 700\">Armstöd:</span> 85 x 55 cm (L x H)</p></li>\n<li><p><span style=\"font-weight: 700\">Högsta belastning:</span> 360 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Sammetstyg av 100 % polyester, skum, skivmaterial i flera lager och plast</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Grå</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 77 kg</p></li>\n<li><p><span style=\"font-weight: 700\">I förpackningen:</span> Tvåsitssoffa, schäslong, rygg- och sittkuddar och anvisning</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Dammsug tyget med mjukt munstycke och torka upp spill direkt med en ren trasa.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur stor blir sängen?</span></p>\n<p>185 x 120 cm.</p>\n<p><span style=\"font-weight: 700\">Kan schäslongen sitta till vänster?</span></p>\n<p>Ja, den går att montera till höger eller vänster.</p>\n<p><span style=\"font-weight: 700\">Finns det förvaring?</span></p>\n<p>Ja, under schäslongens sits och i fyra sidofickor.</p>\n<p><span style=\"font-weight: 700\">Måste soffan monteras?</span></p>\n<p>Ja, en anvisning steg för steg följer med.</p>",
+   "seoTitel": "Hörnbäddsoffa med förvaring, grå | Fyndplats",
+   "seoBesk": "Grå hörnbäddsoffa, 213 cm, med utdragbar bädd 185 x 120 cm, schäslong som monteras till höger eller vänster och förvaring under sitsen.",
+   "media": [
+    {
+     "id": "b379ce_cbf4085fd93f4d7daf0491c2ac0111c9~mv2.jpg",
+     "altText": "Grå hörnbäddsoffa med utdragen bädd"
+    },
+    {
+     "id": "b379ce_a94e9aa608984b5bbc7f36e32121b480~mv2.jpg",
+     "altText": "Hörnsoffan som soffa och som bädd med uppfälld förvaring"
+    },
+    {
+     "id": "b379ce_a6bd81b3cff647849f1830ffbe3aac55~mv2.jpg",
+     "altText": "Kvinna som ligger och läser på den utdragna bädden"
+    },
+    {
+     "id": "b379ce_d889ad04b351440d88a5d4c67c7a93f9~mv2.jpg",
+     "altText": "Kvinna som läser på schäslongen, här monterad till vänster"
+    },
+    {
+     "id": "b379ce_79cacfe76c384ae8b97e5d032aab2535~mv2.jpg",
+     "altText": "Måttbild: soffans och bäddens mått och högsta belastning"
+    }
+   ],
+   "kat": [
+    "Möbler",
+    "Soffor & bäddsoffor"
+   ],
+   "sku": "FP-hornbaddsoffa-forvaring-gra",
+   "variantId": "9f862b4b-c79d-431d-92e2-de7c64fefaa7",
+   "textHash": "68fb3d3197997802",
+   "textTecken": 2452
+  },
+  {
+   "kort": "ba4ff8d5",
+   "pid": "ba4ff8d5-c9e7-43a4-b92a-311bfb0ca122",
+   "namn": "Klaffbord på hjul med två hyllor, ekfärgade skivor och svart stomme",
+   "slug": "klaffbord-hjul-tva-hyllor-ek-svart",
+   "html": "<p><span style=\"font-weight: 700\">Matbord när du behöver det,</span> smalt möbelstycke när du inte gör det.</p>\n\n<h2>Tre storlekar i ett</h2>\n<p>Med båda klaffarna nere är bordet 33 cm brett, med en uppe 83,2 cm och fullt utfällt 133,4 cm för upp till fyra personer.</p>\n\n<h2>Hyllor under skivan</h2>\n<p>Två öppna hyllplan har plats för burkar, porslin eller sybehör.</p>\n\n<h2>Hjul med bromsar</h2>\n<p>Bordet rullar dit det behövs och hjulen går att bromsa.</p>\n\n<h2>Mer än matbord</h2>\n<p>Använd det som avlastning i köket, sybord eller skrivplats.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Två fällbara klaffar</p></li>\n<li><p>Plats för upp till fyra</p></li>\n<li><p>Två öppna hyllplan</p></li>\n<li><p>Hjul med bromsar</p></li>\n<li><p>Slätade kanter</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Utfällt:</span> 133,4 x 80 x 75 cm (L x B x H)</p></li>\n<li><p><span style=\"font-weight: 700\">En klaff uppe:</span> 83,2 x 80 x 75 cm (L x B x H)</p></li>\n<li><p><span style=\"font-weight: 700\">Hopfällt:</span> 33 x 80 x 75 cm (L x B x H)</p></li>\n<li><p><span style=\"font-weight: 700\">Hyllfack:</span> 71,5 x 24 x 5,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Högsta belastning:</span> 50 kg totalt, varav 10 kg på en klaff, 30 kg på skivan och 20 kg i hyllfacket</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Melaminbelagd spånskiva och metall</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Ek och svart</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 24 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Paketmått:</span> 90,5 x 58 x 14 cm</p></li>\n<li><p><span style=\"font-weight: 700\">I förpackningen:</span> Klaffbord och anvisning</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av skivorna med en lätt fuktig trasa och torka efter med en torr.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Hur litet blir bordet?</span></p>\n<p>33 x 80 cm med båda klaffarna nere.</p>\n<p><span style=\"font-weight: 700\">Hur många får plats?</span></p>\n<p>Upp till fyra personer när bordet är utfällt.</p>\n<p><span style=\"font-weight: 700\">Går hjulen att låsa?</span></p>\n<p>Ja, hjulen har bromsar.</p>\n<p><span style=\"font-weight: 700\">Måste det monteras?</span></p>\n<p>Ja, montering krävs och en anvisning följer med.</p>",
+   "seoTitel": "Klaffbord på hjul med hyllor, ek och svart | Fyndplats",
+   "seoBesk": "Klaffbord på hjul för upp till fyra personer, med två öppna hyllplan. Ekfärgade skivor och svart metallstomme, utfällt 133,4 x 80 cm.",
+   "media": [
+    {
+     "id": "b379ce_d7c80a9c54a5480da684c91f4424ecc9~mv2.jpg",
+     "altText": "Klaffbord i ek och svart med en klaff nere och två hyllor"
+    },
+    {
+     "id": "b379ce_90ed163fe1614897b6c17845d0ffc9a2~mv2.jpg",
+     "altText": "Utfällt klaffbord dukat i ett kök"
+    },
+    {
+     "id": "b379ce_ecb3588c315c464badc9ef60be04dd0d~mv2.jpg",
+     "altText": "Klaffbordet använt som sybord vid ett fönster"
+    },
+    {
+     "id": "b379ce_206667bb072a48c8a23ef3295c924298~mv2.jpg",
+     "altText": "Närbild på gångjärnet under skivan"
+    },
+    {
+     "id": "b379ce_e24e4e3a130247c694e2fbdc7a69d393~mv2.jpg",
+     "altText": "Måttbild: klaffbordet utfällt, med en klaff och hopfällt"
+    }
+   ],
+   "kat": [
+    "Möbler",
+    "Klaffbord"
+   ],
+   "sku": "FP-klaffbord-hjul-hyllor-ek-svart",
+   "variantId": "b89fc0fe-41a8-4b35-8078-2ce85fab5013",
+   "textHash": "af7f21c7b0bf3982",
+   "textTecken": 2284
+  },
+  {
+   "kort": "09d31319",
+   "pid": "09d31319-efe9-4255-80f6-bc6cc8f97d90",
+   "namn": "Vridbart hörnskrivbord med hyllor, naturfärg och vitt, 120 cm",
+   "slug": "vridbart-hornskrivbord-hyllor-120cm-natur-vit",
+   "html": "<p><span style=\"font-weight: 700\">Skrivbord som går att vrida</span> efter rummet: som ett L i hörnet eller rakt längs väggen.</p>\n\n<h2>L eller rakt</h2>\n<p>Vrid delarna till en L-form på 120 x 110 cm eller en rak bänk på 190 x 50 cm.</p>\n\n<h2>Stor arbetsyta</h2>\n<p>Den stora bordsskivan är 120 x 50 cm.</p>\n\n<h2>Hyllor på två håll</h2>\n<p>Sidohyllorna och de S-formade hyllorna håller böcker och pärmar nära till hands.</p>\n\n<h2>Lätt att torka av</h2>\n<p>Den melaminbelagda spånskivan står emot vattenstänk och torkas av med en fuktig trasa.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Vrids 360 grader</p></li>\n<li><p>L-form eller rak form</p></li>\n<li><p>Stor skiva, 120 x 50 cm</p></li>\n<li><p>S-formade hyllor och sidohyllor</p></li>\n<li><p>Melaminbelagd spånskiva</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">I L-form:</span> 120 x 110 x 74,5 cm (L x B x H)</p></li>\n<li><p><span style=\"font-weight: 700\">I rak form:</span> 190 x 50 x 74,5 cm (L x B x H)</p></li>\n<li><p><span style=\"font-weight: 700\">Stora skivan:</span> 120 x 50 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Sidohylla:</span> 44,8 x 15 x 22,8 cm per hylla</p></li>\n<li><p><span style=\"font-weight: 700\">S-hylla:</span> 100 x 30 x 69 cm</p></li>\n<li><p><span style=\"font-weight: 700\">Högsta belastning:</span> 50 kg totalt, 15 kg på skivan och 10 kg per hylla</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Melaminbelagd spånskiva</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Naturfärg och vitt</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 29,3 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Paketmått:</span> 132 x 61 x 13,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">I förpackningen:</span> Skrivbord och monteringsanvisning</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av med en fuktig trasa och torka torrt efteråt.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Går det att ha rakt?</span></p>\n<p>Ja, rakt mäter det 190 x 50 cm.</p>\n<p><span style=\"font-weight: 700\">Hur mycket bär skivan?</span></p>\n<p>15 kg, och hela bordet 50 kg.</p>\n<p><span style=\"font-weight: 700\">Kan det användas till annat?</span></p>\n<p>Ja, det fungerar även som matbord.</p>\n<p><span style=\"font-weight: 700\">Måste det monteras?</span></p>\n<p>Ja, en monteringsanvisning följer med.</p>",
+   "seoTitel": "Vridbart hörnskrivbord med hyllor | Fyndplats",
+   "seoBesk": "Hörnskrivbord som vrids 360 grader: L-form 120 x 110 cm eller rakt 190 x 50 cm, med hyllor. Melaminbelagd spånskiva i natur och vitt.",
+   "media": [
+    {
+     "id": "b379ce_0c12ef8adea848bea77259ebbed9424c~mv2.jpg",
+     "altText": "Vridbart hörnskrivbord i naturfärg och vitt med hyllor"
+    },
+    {
+     "id": "b379ce_10d12e5ea0474be5bd45d9daaa7d6f5e~mv2.jpg",
+     "altText": "Hörnskrivbordet med dator och böcker i ett arbetsrum"
+    },
+    {
+     "id": "b379ce_7398afc8c2964b5bac50d29b210673c5~mv2.jpg",
+     "altText": "Hörnskrivbordet använt som sminkbord i ett sovrum"
+    },
+    {
+     "id": "b379ce_88ac364780dc4285bbba9504b4125347~mv2.jpg",
+     "altText": "Skrivbordet med skärm och pärmar i hyllorna"
+    },
+    {
+     "id": "b379ce_d5976cd66f9746faa2bdfa77688db254~mv2.jpg",
+     "altText": "Måttbild: skrivbordets mått och högsta belastning"
+    }
+   ],
+   "kat": [
+    "Möbler",
+    "Hörnskrivbord"
+   ],
+   "sku": "FP-hornskrivbord-vridbart-natur-vit",
+   "variantId": "438e8bb0-231d-4489-9ff9-3debc983f6a6",
+   "textHash": "bb5feda4e35c5ed0",
+   "textTecken": 2331
+  },
+  {
+   "kort": "a017ae5f",
+   "pid": "a017ae5f-ee18-45ef-98e5-f1612e11a052",
+   "namn": "Smal byrå med sex lådor för skrivare och kontor, vit, höjd 90 cm",
+   "slug": "smal-byra-sex-lador-skrivare-kontor-vit",
+   "html": "<p><span style=\"font-weight: 700\">Smal byrå med sex lådor</span> bredvid skrivbordet, med plats för skrivaren på toppen.</p>\n\n<h2>Två lådhöjder</h2>\n<p>Lådorna finns i två höjder, så att pennor och gem hamnar för sig och papper för sig.</p>\n\n<h2>Skrivaren på toppen</h2>\n<p>Den förstärkta ovansidan bär 15 kg.</p>\n\n<h2>Lådor som går lätt</h2>\n<p>Stålskenor under lådbottnarna gör att lådorna glider lätt ut och in.</p>\n\n<h2>Tippskydd</h2>\n<p>Byrån förankras i väggen med det medföljande tippskyddet.</p>\n\n<h2>Egenskaper</h2>\n<ul>\n<li><p>Sex lådor i två höjder</p></li>\n<li><p>Ovansida för skrivare, 15 kg</p></li>\n<li><p>Stålskenor under lådorna</p></li>\n<li><p>Tippskydd för väggen</p></li>\n<li><p>Silverfärgade knoppar</p></li>\n</ul>\n\n<h2>Tekniska specifikationer</h2>\n<ul>\n<li><p><span style=\"font-weight: 700\">Yttermått:</span> 45 x 40 x 90 cm (B x D x H)</p></li>\n<li><p><span style=\"font-weight: 700\">Liten låda, inuti:</span> 37 x 33,5 x 5 cm (B x D x H)</p></li>\n<li><p><span style=\"font-weight: 700\">Stor låda, inuti:</span> 37 x 33,5 x 7 cm (B x D x H)</p></li>\n<li><p><span style=\"font-weight: 700\">Högsta belastning:</span> 45 kg totalt, 15 kg på ovansidan och 5 kg per låda</p></li>\n<li><p><span style=\"font-weight: 700\">Material:</span> Spånskiva med melamin</p></li>\n<li><p><span style=\"font-weight: 700\">Färg:</span> Vit med silverfärgade knoppar</p></li>\n<li><p><span style=\"font-weight: 700\">Fraktvikt:</span> 22 kg</p></li>\n<li><p><span style=\"font-weight: 700\">Paketmått:</span> 101 x 47 x 14,5 cm</p></li>\n<li><p><span style=\"font-weight: 700\">I förpackningen:</span> Byrå och anvisning</p></li>\n</ul>\n\n<h2>Användning och skötsel</h2>\n<p>Torka av ytorna med en lätt fuktig trasa.</p>\n\n<h2>Vanliga frågor</h2>\n<p><span style=\"font-weight: 700\">Kan skrivaren stå ovanpå?</span></p>\n<p>Ja, ovansidan bär 15 kg.</p>\n<p><span style=\"font-weight: 700\">Hur mycket tål en låda?</span></p>\n<p>5 kg.</p>\n<p><span style=\"font-weight: 700\">Hur förankras byrån?</span></p>\n<p>Med tippskyddet som skruvas fast i väggen.</p>\n<p><span style=\"font-weight: 700\">Måste den monteras?</span></p>\n<p>Ja, delarna är numrerade och en anvisning följer med.</p>",
+   "seoTitel": "Smal vit byrå med sex lådor | Fyndplats",
+   "seoBesk": "Smal vit byrå med sex lådor i två höjder, silverfärgade knoppar och tippskydd. 45 x 40 x 90 cm, ovansidan bär 15 kg.",
+   "media": [
+    {
+     "id": "b379ce_df93822dfa8849378402c5985071451a~mv2.jpg",
+     "altText": "Vit smal byrå med sex lådor och silverfärgade knoppar"
+    },
+    {
+     "id": "b379ce_89cef34969b2466f88f5431ed49fda2d~mv2.jpg",
+     "altText": "Byrån med en skrivare på toppen bredvid ett skrivbord"
+    },
+    {
+     "id": "b379ce_faf73624b02c45cfaa03e45e3edbb533~mv2.jpg",
+     "altText": "Byrån med alla sex lådorna utdragna"
+    },
+    {
+     "id": "b379ce_2a5bf1b4d5e94843a630ee40f1c566b6~mv2.jpg",
+     "altText": "Kvinna som tar fram papper ur en av lådorna"
+    },
+    {
+     "id": "b379ce_6545acabead44cb0b00060fd1a959521~mv2.jpg",
+     "altText": "Måttbild: byråns och lådornas mått"
+    }
+   ],
+   "kat": [
+    "Möbler",
+    "Byråer"
+   ],
+   "sku": "FP-byra-sex-lador-smal-vit",
+   "variantId": "39ffa4db-6399-4a39-b19a-d4113854d38f",
+   "textHash": "6bc035163ce9556a",
+   "textTecken": 2109
+  }
+ ]
+}
