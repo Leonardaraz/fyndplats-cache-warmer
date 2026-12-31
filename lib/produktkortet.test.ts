@@ -17,6 +17,7 @@ const las = (...delar: string[]) => readFileSync(join(import.meta.dirname, "..",
 const utanKommentarer = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, "");
 const css = utanKommentarer(las("app", "globals.css"));
 const kort = las("components", "productcard.tsx");
+const namndel = las("components", "kort-namn.tsx");
 
 describe("produktkortet är ett vitt kort med mjuk skugga (Leonard 2026-12-30)", () => {
   // Leonard valde kortet ur nio designer: vit sida, Apples skugga runt varje
@@ -107,15 +108,16 @@ describe("produktkortet är ett vitt kort med mjuk skugga (Leonard 2026-12-30)",
 
 describe("namnet i två delar: vad varan är, och detaljerna i grått under", () => {
   it("kortet skriver delarna i ordning, med skiljetecknet dolt mellan dem", () => {
-    assert.match(kort, /import \{ delaNamn, radDelar \} from "\.\.\/lib\/kort-namn";/);
-    assert.match(kort, /const namn = delaNamn\(p\.name\);/);
+    assert.match(kort, /<KortNamn namn=\{p\.name\} \/>/);
+    assert.match(namndel, /import \{ delaNamn, radDelar \} from "\.\.\/lib\/kort-namn";/);
+    assert.match(namndel, /const \{ rubrik, skilje, detalj \} = delaNamn\(namn\);/);
     // ☠️ Hjärtat läser .pname, och länkens text är det Google läser: delarna och
     // skiljetecknet ska ligga i .pname, i den ordningen och utan något emellan.
-    assert.match(kort, /<div className="pname">\s*<span className="pname-rubrik"><Rader text=\{namn\.rubrik\} \/><\/span>\s*\{namn\.detalj && \(\s*<>\s*<span className="sr-only">\{namn\.skilje\}<\/span>\s*<span className="pname-detalj"><Rader text=\{namn\.detalj\} \/><\/span>\s*<\/>\s*\)\}\s*<\/div>/);
+    assert.match(namndel, /<div className="pname">\s*<span className="pname-rubrik"><Rader text=\{rubrik\} \/><\/span>\s*\{detalj && \(\s*<>\s*<span className="sr-only">\{skilje\}<\/span>\s*<span className="pname-detalj"><Rader text=\{detalj\} \/><\/span>\s*<\/>\s*\)\}\s*<\/div>/);
   });
 
   it('"2-i-1" och "4-pack" bryts inte mitt i', () => {
-    assert.match(kort, /const Rader = \(\{ text \}: \{ text: string \}\) => radDelar\(text\)\.map\(\(del, i\) => \(del\.sort \? <span className=\{del\.sort\} key=\{i\}>\{del\.text\}<\/span> : del\.text\)\);/);
+    assert.match(namndel, /const Rader = \(\{ text \}: \{ text: string \}\) => radDelar\(text\)\.map\(\(del, i\) => \(del\.sort \? <span className=\{del\.sort\} key=\{i\}>\{del\.text\}<\/span> : del\.text\)\);/);
     assert.match(css, /\.prod \.ihop\{white-space:nowrap\}/);
   });
 

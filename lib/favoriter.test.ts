@@ -488,7 +488,9 @@ test("favoritsvar: det som finns, och det som inte längre finns", () => {
 test("kortets hjärta läser namn, pris och bild ur kortet det sitter på", () => {
   // Hjärtat får bara adressen som egenskap (listsidorna bär redan namnet och
   // priset en gång), och läser resten ur kortets egna element vid trycket.
-  const kort = las("components/productcard.tsx");
+  // Namnet ritas av en egen del, som det danska kortet också använder.
+  assert.match(las("components/productcard.tsx"), /<KortNamn namn=\{p\.name\} \/>/);
+  const kort = las("components/productcard.tsx") + las("components/kort-namn.tsx");
   for (const klass of ['className="prod"', 'className="pname"', 'className="pprice-now"']) {
     assert.ok(kort.includes(klass), `produktkortet har inte kvar ${klass}`);
   }

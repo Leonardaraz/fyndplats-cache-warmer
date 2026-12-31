@@ -7,9 +7,11 @@ import { Kortbilleder } from "./kortbilleder";
 import { snitTekst } from "../../lib/dk/omtaler";
 import { Stjerner } from "./stjerner";
 import { Hjerte } from "./favoritter";
+import { KortNamn } from "../kort-namn";
 
-/** Så bred är bilden: fyra kort på dator, tre på surfplatta, två på mobil. */
-const BREDD = "(min-width: 1000px) 265px, (min-width: 700px) 31vw, 46vw";
+/** Så bred är bilden: fyra kort på dator, tre på surfplatta, två på mobil. Kortets ruta är
+ *  247 punkter, som i Sverige: då ritas filen utan att skalas om. */
+const BREDD = "(min-width: 1000px) 247px, (min-width: 700px) 31vw, 46vw";
 
 export function Varekort({ k, forst = false }: { k: Kort; forst?: boolean }) {
   return (
@@ -17,11 +19,11 @@ export function Varekort({ k, forst = false }: { k: Kort; forst?: boolean }) {
     <Link className="prod" href={`/produkt/${k.adress}`} prefetch={false}>
       <div className="pimg">
         {!k.iLager && <span className="oos-badge">Udsolgt</span>}
-        {k.kvar && <span className="low-stock-badge">Kun {k.kvar} tilbage</span>}
+        {k.kvar && <span className="low-stock-badge"><span className="kvar-endast">Kun </span>{k.kvar} tilbage</span>}
         {k.bild && <Kortbilleder billede={bildAdress(k.bild)} {...(k.bild2 ? { naeste: bildAdress(k.bild2) } : {})} bredde={BREDD} forst={forst} />}
       </div>
       <div className="pbody">
-        <div className="pname">{k.namn}</div>
+        <KortNamn namn={k.namn} />
         {k.omt && (
           <div className="prating">
             <span className="sr-only">
@@ -44,6 +46,8 @@ export function Varekort({ k, forst = false }: { k: Kort; forst?: boolean }) {
               {k.foer && <Foerpris foer={k.foer} kort />}
             </span>
           </span>
+          {/* Leveringen er gratis på alle varer i Danmark. En udsolgt vare kan ikke købes: dér siger linjen intet. */}
+          {k.iLager && <span className="pfrakt fri">Gratis levering</span>}
         </div>
       </div>
     </Link>
