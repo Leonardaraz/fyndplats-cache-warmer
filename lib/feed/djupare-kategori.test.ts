@@ -323,9 +323,30 @@ describe("djupareKategori: varans namn väljer en djupare nod", () => {
     ["takracken-lastbarare", "Motorcykelstativ fram och bak, 450 kg, svart", undefined],
     ["biltillbehor", "Baksätesväska för motorcykel 10 liter med regnskydd", 5512],
     ["biltillbehor", "Motorcykelväska för baksätet, 30 liter, Oxfordtyg, svart", 5512],
-    ["biltillbehor", "Motorcykelskärm 7 tum med trådlös CarPlay och Android Auto", undefined],
+    ["biltillbehor", "Motorcykelskärm 7 tum med trådlös CarPlay och Android Auto", 505766],
+    ["biltillbehor", "Trådlös CarPlay-adapter 4-i-1 – Android Auto, AirPlay och Miracast", 505766],
+    ["biltillbehor", "Bilförstärkare 4 kanaler klass AB, 4 x 200 W, bryggbar", 891],
+    ["biltillbehor", "Monoblock-bilförstärkare klass D, 800 W RMS, med basfjärrkontroll", 891],
+    ["biltillbehor", "Subwoofer-baspaket med två 12-tums element, 490 W RMS, 12 V, med förstärkare", undefined],
     ["hogtryckstvattar-rengoring", "Våt- och torrdammsugare 1200W 3-i-1 med blåsfunktion, 20 L", 619],
     ["hogtryckstvattar-rengoring", "Högtryckstvätt 3000 PSI med tillbehör", undefined],
+    ["hogtryckstvattar-rengoring", "Golvskurmaskin, 3 rondeller och 3 borstar, 1200 till 1900 varv", 543602],
+    ["hogtryckstvattar-rengoring", "Vattenmatad stångsats 3,6 m för solpaneler och fönster, 20 m slang", 623],
+    ["hobby-musik", "Duett pianobänk med förvaringsfack och vadderad sits", 505328],
+    ["hobby-musik", "Digitalpiano 61 tangenter med stativ, pianobänk och sustainpedal", 76],
+    ["vinstall-vinkylar", "Köksö på hjul med glasdörrar – fällbar bänkskiva, vinställ, vit", 6374],
+    ["vinstall-vinkylar", "Vinställ på hjul i trä för 24 flaskor", 5578],
+    ["barnmobler", "Bokhylla barn 3-i-1 med tidningsställ och nattduksbord i rosa", 465],
+    ["barnmobler", "Nattduksbord för barn med två lådor", 462],
+    ["forvaring-organisering", "Hopfällbar kundvagn med två korgar och svängbara framhjul, svart", 126],
+    ["pool-spa", "Poolvärmepump 4160 W för ovanmarkspooler på 8 till 15 kubikmeter, 220 V", 5654],
+    ["pool-spa", "Liten poolpump 180 W, 10 800 l/h, ovan mark", 500098],
+    ["pool-spa", "Sandfilter för pool 406 mm, 110 l/min, med 7-vägsventil och filterkulor", undefined],
+    ["vvs-vatten", "Varmvattencirkulationspump med mekanisk timer, 100 W, 38 liter per minut", 500101],
+    ["kropp-valbefinnande", "Tröskelramp i aluminium – halkfri rullstolsramp med justerbar höjd", 520],
+    ["kropp-valbefinnande", "Rullstolsramp hopfällbar i aluminium, 122 cm – halkskyddad yta", 520],
+    ["kropp-valbefinnande", "Sheetmask med snigel & kollagen – ansiktsmask", undefined],
+    ["tradgardsskotsel-bevattning", "Trädklätterspikar i legerat stål, orange, ett par, bärförmåga 145 kg", 1827],
     // Vagnen före svetsen, men "9-i-1" är själva svetsen.
     ["svetsning", "Svetsvagn 71 cm med tre hyllplan – två kedjor för gasflaskor", 499947],
     ["svetsning", "Svetsvagn med två nivåer, fyra lådor och kedjor för två gasflaskor", 499947],
@@ -389,9 +410,9 @@ describe("DJUPARE_KATEGORIER: reglerna går att lita på", () => {
 
   it("varje nod är minst tre nivåer djup, utom de få löv som är grundare", () => {
     // Googles taxonomi har inget djupare under de här: Sofas, Futons,
-    // Ottomans, Room Dividers, Outdoor Play Equipment, Suitcases, Backpacks
-    // och Janitorial Carts & Caddies.
-    const grundaLov = new Set([460, 450, 458, 4163, 1249, 107, 100, 500086]);
+    // Ottomans, Room Dividers, Outdoor Play Equipment, Suitcases, Backpacks,
+    // Janitorial Carts & Caddies och Forestry & Logging.
+    const grundaLov = new Set([460, 450, 458, 4163, 1249, 107, 100, 500086, 1827]);
     for (const [slug, regler] of Object.entries(DJUPARE_KATEGORIER)) {
       for (const r of regler) {
         if (r.id === null) continue;

@@ -157,6 +157,8 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
 
   // ── Hem & Inredning ───────────────────────────────────────────────────────
   "forvaring-organisering": [
+    // Före korgarna: "kundvagn med två korgar" är en vagn.
+    R(/^(hopfällbar )?(kundvagn|shoppingvagn)/, 126, "Hardware > Tools > Dollies & Hand Trucks"),
     // Smyckesförvaring har en nod utanför kläderna; före krokarna, som förut.
     R(/smyckeskrin|smyckesskåp/, 5974, "Health & Beauty > Jewelry Cleaning & Care > Jewelry Holders"),
     // Resten av gruppen, mätt på flödet 2026-11-16 (Pinterests varning 126).
@@ -319,6 +321,7 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
   ],
   garagetalt: [R(null, 720, "Home & Garden > Lawn & Garden > Outdoor Living > Outdoor Structures > Sheds, Garages & Carports")],
   "tradgardsskotsel-bevattning": [
+    R(/^trädklätterspikar/, 1827, "Business & Industrial > Forestry & Logging"),
     R(/sågbock/, 1201, "Hardware > Tools > Saw Horses"),
     R(/slangvinda|slangvagn|slangupprullare|slanghållare|slangbox/, 4199, "Hardware > Hardware Accessories > Tool Storage & Organization > Garden Hose Storage"),
     // Sprutan före slangen: "tryckspruta med slang" är en spruta.
@@ -421,6 +424,7 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
     R(/^(högtrycksslang|sugslang|munstyck)/, 7019, "Hardware > Tool Accessories > Paint Tool Accessories"),
   ],
   "vvs-vatten": [
+    R(/cirkulationspump/, 500101, "Hardware > Hardware Pumps > Utility Pumps"),
     R(/avfallskvarn/, 610, "Home & Garden > Kitchen & Dining > Kitchen Appliances > Garbage Disposals"),
     R(/diskho/, 2757, "Hardware > Plumbing > Plumbing Fixtures > Sinks > Kitchen & Utility Sinks"),
     R(/avloppsskruv|avloppsrengöring|avloppsrensare/, 1932, "Hardware > Plumbing > Plumbing Fixture Hardware & Parts > Drain Components > Drain Openers"),
@@ -664,6 +668,8 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
     R(/sminkbord/, 6360, "Furniture > Cabinets & Storage > Vanities > Bedroom Vanities"),
     R(/skrivbord/, 4191, "Furniture > Office Furniture > Desks"),
     R(/skötbord/, 558, "Furniture > Baby & Toddler Furniture > Changing Tables"),
+    // Först i namnet: "Bokhylla barn … nattduksbord" är en bokhylla.
+    R(/^bokhylla/, 465, "Furniture > Shelving > Bookcases & Standing Shelves"),
     R(/nattduksbord/, 462, "Furniture > Tables > Nightstands"),
     R(/matstol/, 559, "Furniture > Baby & Toddler Furniture > High Chairs & Booster Seats"),
     R(/säng/, 6394, "Furniture > Baby & Toddler Furniture > Cribs & Toddler Beds"),
@@ -891,7 +897,7 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
     R(/^(hopfällbart? |justerbart? )?gitarrstativ/, 3646, "Arts & Entertainment > Hobbies & Creative Arts > Musical Instrument & Orchestra Accessories > String Instrument Accessories > Guitar Accessories > Guitar Stands"),
     R(/^(hårt |mjukt )?(bas)?gitarrfodral/, 3882, "Arts & Entertainment > Hobbies & Creative Arts > Musical Instrument & Orchestra Accessories > String Instrument Accessories > Guitar Accessories > Guitar Cases & Gig Bags"),
     R(/^(violin|viola|cello|fiol)fodral/, 503039, "Arts & Entertainment > Hobbies & Creative Arts > Musical Instrument & Orchestra Accessories > String Instrument Accessories > Orchestral String Instrument Accessories > Orchestral String Instrument Cases"),
-    R(/^(piano|keyboard)(bänk|pall)/, 505328, "Arts & Entertainment > Hobbies & Creative Arts > Musical Instrument & Orchestra Accessories > Music Benches & Stools"),
+    R(/^(duett )?(piano|keyboard)(bänk|pall)/, 505328, "Arts & Entertainment > Hobbies & Creative Arts > Musical Instrument & Orchestra Accessories > Music Benches & Stools"),
     R(/^keyboard(väska|fodral)/, 7357, "Arts & Entertainment > Hobbies & Creative Arts > Musical Instrument & Orchestra Accessories > Musical Keyboard Accessories > Musical Keyboard Bags & Cases"),
     R(/^trumväsk|^väska .*trum/, 7100, "Arts & Entertainment > Hobbies & Creative Arts > Musical Instrument & Orchestra Accessories > Percussion Accessories > Cymbal & Drum Cases"),
     R(/^(\S+ )?sprutbox/, 6887, "Hardware > Tool Accessories > Paint Tool Accessories > Airbrush Accessories"),
@@ -966,18 +972,31 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
   "pumpar": [
     R(/cirkulationspump/, 500101, "Hardware > Hardware Pumps > Utility Pumps"),
   ],
+  "kropp-valbefinnande": [
+    R(/rullstolsramp|tröskelramp/, 520, "Health & Beauty > Health Care > Mobility & Accessibility > Accessibility Equipment"),
+  ],
+  // Sandfilter och patroner har sortens nod (Poolpumpar & poolfilter, lib/typsidor.ts).
+  "pool-spa": [
+    R(/poolvärmepump/, 5654, "Home & Garden > Pool & Spa > Pool & Spa Accessories > Pool Heaters"),
+    R(/^(liten )?poolpump/, 500098, "Hardware > Hardware Pumps > Pool, Fountain & Pond Pumps"),
+  ],
   "takracken-lastbarare": [
     R(MC_VASKOR, 5512, "Vehicles & Parts > Vehicle Parts & Accessories > Vehicle Storage & Cargo > Motorcycle Bags & Panniers"),
     R(/^cykelväska för flyg/, 3558, "Sporting Goods > Outdoor Recreation > Cycling > Bicycle Accessories > Bicycle Transport Bags & Cases"),
   ],
   "hogtryckstvattar-rengoring": [
     R(/dammsugare/, 619, "Home & Garden > Household Appliances > Vacuums"),
+    R(/golvskurmaskin/, 543602, "Home & Garden > Household Appliances > Floor & Steam Cleaners > Floor Scrubbers"),
+    R(/stångsats/, 623, "Home & Garden > Household Supplies > Household Cleaning Supplies"),
   ],
   "flakboxar-pickuptillbehor": [
     R(/förvaringslåda|verktygslåda|flaklåda|flakbox/, 8378, "Vehicles & Parts > Vehicle Parts & Accessories > Vehicle Storage & Cargo > Truck Bed Storage Boxes & Organizers"),
   ],
   "biltillbehor": [
     R(MC_VASKOR, 5512, "Vehicles & Parts > Vehicle Parts & Accessories > Vehicle Storage & Cargo > Motorcycle Bags & Panniers"),
+    // Bara först i namnet: "Subwoofer-baspaket … med förstärkare" är en subwoofer.
+    R(/^(monoblock[- ])?bilförstärkare/, 891, "Vehicles & Parts > Vehicle Parts & Accessories > Motor Vehicle Electronics > Motor Vehicle Amplifiers"),
+    R(/carplay/, 505766, "Vehicles & Parts > Vehicle Parts & Accessories > Motor Vehicle Electronics > Motor Vehicle A/V Players & In-Dash Systems"),
     R(/växelriktare/, 5142, "Hardware > Power & Electrical Supplies > Power Inverters"),
     R(/isskrapa|snöborste/, 5364, "Home & Garden > Lawn & Garden > Snow Removal > Ice Scrapers & Snow Brushes"),
   ],
@@ -1157,6 +1176,8 @@ export const DJUPARE_KATEGORIER: Readonly<Record<string, readonly Regel[]>> = {
 
   // ── Kök & Husgeråd ────────────────────────────────────────────────────────
   "vinstall-vinkylar": [
+    // Först i namnet: "Köksö på hjul … vinställ" är en köksö.
+    R(/^köksö/, 6374, "Furniture > Carts & Islands > Kitchen Islands"),
     R(/vinkyl/, 4539, "Home & Garden > Kitchen & Dining > Kitchen Appliances > Wine Fridges"),
     R(/vinskåp|barskåp/, 6357, "Furniture > Cabinets & Storage > Wine & Liquor Cabinets"),
     R(/vinställ|vinhylla|vinrack/, 5578, "Furniture > Cabinets & Storage > Wine Racks"),

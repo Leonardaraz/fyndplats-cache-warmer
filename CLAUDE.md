@@ -2323,9 +2323,10 @@ Från bytet till 16.5.3, som gick ut 2026-12-25, kom varje flöde därför fram 
 märkning, och CDN:en packade gzip-filen en gång till. Den som packar upp en gång
 fick en gzip-fil i stället för XML.
 
-- **Google klarade det.** Mätt i Merchant Center 31/12: varor uppdaterade natten
-  före, med filmlänken som kom i flödet först den 28 december, och inga kontofel.
-  Om Meta, Pinterest, Prisjakt, PriceRunner och GoWish gjorde det är inte mätt.
+- **Google och Prisjakt klarade det.** Merchant Center 31/12: ett pris som ändrats
+  efter den 27 december, en vara från den 28:e och inga kontofel. Prisjakt läste
+  artikelnummer som kom i flödet den 28:e och kopplade omkring 500 varor på dem. Om
+  Meta, Pinterest, PriceRunner och GoWish gjorde det är inte mätt.
 - **Ingen kontroll såg det.** Proven läste Response-objektet, som var rätt; felet
   ligger i sändaren efter det. Jobbet läste flödena tolv gånger om dygnet och
   skrev "200". Och en hämtning med `curl --compressed` gav en gzip-fil redan den
