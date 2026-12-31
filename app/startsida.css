@@ -212,6 +212,7 @@
   .hem2 .usprow{flex-wrap:nowrap}
   .hem2 .uspitem{padding:11px 7px;gap:7px;font-size:var(--text-xs);white-space:nowrap}
 }
+@media(min-width:601px) and (max-width:640px){.hem2 .uspitem{padding-inline:4px;gap:6px}}
 
 /* ── Kategorierna: en bild var, åtta i stället för fyra ───────────── */
 .hem2 .katrad{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 18px}
