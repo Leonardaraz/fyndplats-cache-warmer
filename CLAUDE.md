@@ -2312,26 +2312,32 @@ samma gamla fil. De körs nu vid anrop (`force-dynamic`, `maxDuration` 300).
 produktion 2026-11-11: `/feed/prisjakt.xml` (11,4 MB, strömmat sedan
 2026-10-28) gav MISS tre gånger i rad och byggdes om på 48–70 s varje gång,
 medan bildsitemapen gav MISS och sedan HIT. Dokumentationens 20 MB för
-strömmade svar håller alltså inte. De tre flödena skickas därför
-gzip-komprimerade: 19,1 MB blir 2,5 MB, och det ryms.
+strömmade svar håller alltså inte.
 
-☠️ **CDN:en håller en kopia per Accept-Encoding-sträng.** Mätt på förhandsbygget
-samma natt med `Vary: Accept-Encoding`: "gzip" gav MISS och sedan HIT, men
-"gzip, deflate, br", "gzip, deflate" och "br, gzip" gav alla MISS. Varje läsare
-hade fått sin egen kopia, och den vi värmer hade inte hjälpt Google. Därför har
-varje flöde två adresser (`lib/feed/prisjakt-svar.ts`):
+☠️ **Packa aldrig ett svar själv (2026-12-31).** Mellan 2026-11-11 och 12-31
+skickades flödena gzip-packade med `Content-Encoding: gzip`, från en egen adress
+(`/feed/gz/<fil>`), så att de skulle rymmas i CDN:en. Next 16.4.5 och senare tar
+bort `Content-Encoding` ur en rutts svar men skickar kroppen som den är
+(`FORBIDDEN_HEADERS` i `next/dist/server/send-response.js`, vercel/next.js#101192).
+Från bytet till 16.5.3, som gick ut 2026-12-25, kom varje flöde därför fram utan
+märkning, och CDN:en packade gzip-filen en gång till. Den som packar upp en gång
+fick en gzip-fil i stället för XML.
 
-- **`/feed/<fil>`** är adressen läsarna har. `next.config.ts` skriver om den
-  till `/feed/gz/<fil>` för den som tar emot gzip (`beforeFiles`, före CDN:en).
-  Den som inte gör det får XML:en okomprimerad och strömmad som förut; det
-  svaret behålls inte av CDN:en och byggs vid varje hämtning.
-- **`/feed/gz/<fil>`** (`app/feed/gz/[fil]/route.ts`) svarar alltid med gzip
-  och **utan `Vary`**. Det är den enda kopian i CDN:en, lika för alla. Lägg
-  aldrig `Vary: Accept-Encoding` där: då är uppdelningen tillbaka.
-
-Listan över flöden står på tre ställen (omskrivningen, rutten och jobbet), och
-`lib/feed/prisjakt-svar.test.ts` fäller om de går isär. Över 8 MB komprimerat
-loggas en varning; dit är det ungefär tre gånger dagens katalog.
+- **Google klarade det.** Mätt i Merchant Center 31/12: varor uppdaterade natten
+  före, med filmlänken som kom i flödet först den 28 december, och inga kontofel.
+  Om Meta, Pinterest, Prisjakt, PriceRunner och GoWish gjorde det är inte mätt.
+- **Ingen kontroll såg det.** Proven läste Response-objektet, som var rätt; felet
+  ligger i sändaren efter det. Jobbet läste flödena tolv gånger om dygnet och
+  skrev "200". Och en hämtning med `curl --compressed` gav en gzip-fil redan den
+  27 december, men den packades upp för hand i stället för att utredas.
+- **Nu skickas XML:en som den är, strömmad**, och CDN:en packar den åt varje
+  läsare. `/feed/gz/` och omskrivningen i `next.config.ts` är borta. CDN:en håller
+  ingen kopia, men det gjorde den nästan aldrig ändå: läsaren får kopian ur
+  Runtime Cache.
+- **Två spärrar.** `lib/feed/nexts-sandare.test.ts` läser svaren genom Nexts egen
+  sändare, så att en ny Next-version som ändrar det fäller proven före en deploy.
+  `/api/cron/farska-floden` läser början av varje öppet flöde och loggar
+  `INTE XML` som ett fel, också när svaret är 200.
 
 ☠️ **`stale-while-revalidate` är två timmar, inte ett dygn** (`FLODE_CACHE`).
 CDN:en ger det gamla svaret medan nästa byggs, och med ett dygn fick den som
@@ -2339,9 +2345,9 @@ hämtar en gång om dygnet (Google Merchant Center) alltid förra dygnets fil.
 Nu är ett svar aldrig äldre än tre timmar: ett äldre är borta, och hämtningen
 bygger ett nytt (10–75 s uppmätt, långsamt men rätt).
 **`/api/cron/farska-floden`** (varannan timme, `lib/flodesvarmning.ts`) hämtar
-sitemapen och de tre flödena en gång, så att det ska hända sällan. Prisjakts
-hemliga adress står inte i listan och får aldrig göra det.
-☠️ Mätt 2026-11-15: det räcker inte för ett flöde som hämtas en gång om
+sitemapen och början av de tre öppna flödena. Prisjakts hemliga adress står inte
+i listan och får aldrig göra det.
+☠️ Mätt 2026-11-15: CDN:en räcker inte för ett flöde som hämtas en gång om
 dygnet. CDN:en hade tappat kopian före varje körning (MISS fyra gånger av
 fyra på Pinterest-, Google- och PriceRunner-flödet). De flödena och det
 hemliga Prisjakt-flödet sparas därför i Runtime Cache, och alla flödesrutter
@@ -2551,9 +2557,7 @@ Så stängs ett öppet flöde när läsaren har bytt till en hemlig adress:
 produktflöde" i katalogen "Fyndplats" i Pinterest Business (Kataloger →
 Fyndplats → Datakälla; Sverige, svenska, SEK, hämtas var 24:e timme). Flödet
 byggs ur Google-flödet i `lib/feed/pinterest.ts`, som PriceRunner- och
-Prisjakt-flödena, och skickas komprimerat via `/feed/gz/pinterest.xml`. Det står
-näst sist i listorna (omskrivningen, gz-rutten och `/api/cron/farska-floden`),
-före GoWish-flödet (2026-11-25).
+Prisjakt-flödena.
 
 Skillnaderna mot Google-flödet, alla mätta i Pinterests "Testa din datakälla"
 2026-11-15:
@@ -2636,15 +2640,14 @@ PriceRunner och Prisjakt: "borde vi inte fixa dom med?". Mätt samma förmiddag:
 Nu:
 
 - ☠️ **Varje flödesrutt har en egen HEAD som aldrig bygger** (`huvudsvar` i
-  `lib/feed/prisjakt-svar.ts`): de fyra under `/feed/`, `/feed/gz/[fil]`, det
-  öppna Prisjakt-flödet (borttaget 2026-11-26) och de hemliga adresserna, där ett fel filnamn ger 404
-  också på HEAD. Svaret har samma rubriker som GET och `Cache-Control:
-  no-store`, och längd och tid när det finns en sparad kopia. Provet fäller en
-  rutt utan HEAD och en HEAD som bygger.
+  `lib/feed/prisjakt-svar.ts`): de öppna under `/feed/` och de hemliga
+  adresserna, där ett fel filnamn ger 404 också på HEAD. Svaret har samma
+  rubriker som GET och `Cache-Control: no-store`, och tiden när det finns en
+  sparad kopia. Provet fäller en rutt utan HEAD och en HEAD som bygger.
 - **Google-, PriceRunner-, Pinterest- och det hemliga Prisjakt-flödet sparas i
   Vercels Runtime Cache** (`lib/feed/flodeslager.ts`: `LAGRADE_FLODEN` och
-  `PRISJAKT_HEMLIG_KOPIA`). Läsaren får kopian när den är yngre än tre timmar;
-  den okomprimerade adressen packar upp den. Saknas kopian byggs flödet som
+  `PRISJAKT_HEMLIG_KOPIA`). Läsaren får kopian, uppackad, när den är yngre än
+  tre timmar. Saknas kopian byggs flödet som
   förut, och det som byggdes sparas efter svaret (`lib/feed/kopiesvar.ts`).
   Anropad utan anrop bygger en rutt alltid.
 - ☠️ **Jobbet bygger Google-flödet EN gång** och gör PriceRunner-, Pinterest-
@@ -2676,7 +2679,7 @@ Nu:
 - **Nyckeln bär driftsättningen** (`VERCEL_DEPLOYMENT_ID`): efter en deploy
   finns ingen kopia förrän jobbet körts eller någon hämtat flödet, och ingen
   deploy läser en kopia som äldre kod byggde.
-- **Loggen säger vem som hämtar**: `[flode] /feed/gz/pinterest.xml ur kopian,
+- **Loggen säger vem som hämtar**: `[flode] /feed/pinterest.xml ur kopian,
   14 min gammal (gzip, deflate; Pinterestbot/1.0)`. Bara Accept-Encoding och
   robotens namn ur User-Agent (`lasare`). ☠️ Bara de första 512 tecknen av
   User-Agent läses: regexen tar kvadratisk tid mot längden, och en User-Agent
@@ -2684,7 +2687,7 @@ Nu:
 - Mätt på förhandsbygget (Pinterest-flödet, 2026-11-15): HEAD 0,5–0,9 s (förut
   52 s), GET ur kopian 0,9 s med gzip och 2,0 s utan (förut 50–80 s), samma
   byte. Vercel skickar `Accept-Encoding: gzip` till rutten också när läsaren
-  inte skickat någon, och packar själv upp svaret åt en sådan läsare.
+  inte skickat någon. Sedan 2026-12-31 skickas alltid XML:en uppackad.
 - Kostnad: runt 1 600 skrivenheter per körning för de fyra (en enhet är 8 kB,
   och filerna är 2–3 MB som gzip och en tredjedel större som base64), tolv
   gånger om dygnet, och lika många läsenheter för kontrollen. Ungefär tre
@@ -9215,10 +9218,8 @@ servern. Det byggs alltså inte.
 GoWish bad om butikens Google Shopping-flöde i XML. Leonard: "feeden vi
 skickar ska va som pricerunner att den har med alla ean/gtin nummer".
 `https://www.fyndplats.se/feed/gowish.xml` byggs ur Google-flödet i
-`lib/feed/gowish.ts`, som PriceRunner-, Prisjakt- och Pinterest-flödena, och
-skickas komprimerat via `/feed/gz/gowish.xml`. Det står sist i listorna
-(omskrivningen i `next.config.ts`, `KOMPRIMERADE_FLODEN`, `LAGRADE_FLODEN`,
-`BYGGARE`, värmningen och `/api/cron/farska-floden`).
+`lib/feed/gowish.ts`, som PriceRunner-, Prisjakt- och Pinterest-flödena. Det
+står sist i listorna (`LAGRADE_FLODEN` och `/api/cron/farska-floden`).
 
 Skillnaderna mot Google-flödet:
 

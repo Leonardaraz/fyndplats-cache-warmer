@@ -26,11 +26,11 @@ export async function anvandbartHuvud(fil: string): Promise<Huvud | null> {
 
 /**
  * Sparar det som just byggdes, efter svaret: läsaren väntar inte på lagret.
- * `byggd` är när bygget började. `gz` skickas med när rutten redan gzippat.
+ * `byggd` är när bygget började.
  */
-export function sparaEfterSvaret(fil: string, namn: string, byggd: number, xml: string, gz?: Uint8Array): void {
+export function sparaEfterSvaret(fil: string, namn: string, byggd: number, xml: string): void {
   after(async () => {
-    const sparad = await sparaKopia(fil, gz ?? gzipFlode(xml), { byggd, xmlByte: Buffer.byteLength(xml) });
+    const sparad = await sparaKopia(fil, gzipFlode(xml), { byggd, xmlByte: Buffer.byteLength(xml) });
     if (!sparad) console.warn(`[flode] ${namn}: kopian sparades inte`);
   });
 }

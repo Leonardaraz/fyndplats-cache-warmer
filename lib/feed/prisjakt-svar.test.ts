@@ -1,28 +1,26 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { gunzipSync } from "node:zlib";
 import {
   FLODE_CACHE,
-  FLODE_VARNING_BYTE_GZIP,
-  KOMPRIMERADE_FLODEN,
   arTomtFlode,
   flodessvar,
   flodessvarUrKopia,
   gzipFlode,
   huvudsvar,
-  komprimeratFlodessvar,
-  komprimeratSvar,
-  komprimeratSvarUrKopia,
   kopiansCacheControl,
   lasare,
   prisjaktRakning,
   strommatXml,
-  tarEmotGzip,
 } from "./prisjakt-svar.ts";
-import { FLODEN_ATT_HALLA_FARSKA } from "../flodesvarmning.ts";
+import { ADRESSER_ATT_HAMTA } from "../flodesvarmning.ts";
 import nextConfig from "../../next.config.ts";
+
+/** Flödena med öppen adress. */
+const OPPNA_FLODEN = ["google.xml", "products.xml", "pinterest.xml"];
+/** Vad läsarna säger att de tar emot (loggen 2026-12-30), och några till. */
+const LASARE = [undefined, "gzip", "gzip,deflate", "gzip, compress, deflate, br", "br, gzip, deflate", "identity", "gzip;q=0"];
 
 /** Kör `f` med console.error och console.warn tystade, och ger tillbaka det som skrevs. */
 function tyst<T>(f: () => T): { svar: T; fel: string[]; varningar: string[] } {
@@ -68,56 +66,35 @@ describe("strommatXml", () => {
   });
 });
 
-describe("tarEmotGzip", () => {
-  it("sant för varje vanlig rubrik som nämner gzip", () => {
-    for (const rubrik of ["gzip", "gzip, deflate", "gzip, deflate, br", "br, gzip, deflate, zstd", "deflate,gzip", "GZIP", "x-gzip", "gzip;q=0.8, identity;q=0.5", "br;q=1.0, gzip ; q=0.5"]) {
-      assert.equal(tarEmotGzip(rubrik), true, rubrik);
-    }
-  });
-
-  it("falskt utan gzip, med q=0 och utan rubrik", () => {
-    for (const rubrik of [null, undefined, "", "identity", "br", "deflate, br", "*", "gzip;q=0", "gzip;q=0.0, br", "notgzip", "gzipped"]) {
-      assert.equal(tarEmotGzip(rubrik), false, String(rubrik));
-    }
-  });
-});
-
 describe("flodessvar", () => {
   const xml = `<?xml version="1.0"?><rss>${"<item>Sängbord å ä ö – 499 kr</item>\n".repeat(5000)}</rss>`;
   const med = (acceptEncoding?: string) =>
     new Request("https://www.fyndplats.se/feed/google.xml", acceptEncoding === undefined ? {} : { headers: { "accept-encoding": acceptEncoding } });
 
-  it("den som tar emot gzip får flödet komprimerat, med längd, och samma XML när det packas upp", async () => {
-    const res = flodessvar(xml, med("gzip, deflate, br"));
-    assert.equal(res.headers.get("content-encoding"), "gzip");
-    const kropp = Buffer.from(await res.arrayBuffer());
-    assert.equal(res.headers.get("content-length"), String(kropp.byteLength));
-    assert.equal(gunzipSync(kropp).toString("utf8"), xml);
-    assert.ok(kropp.byteLength < Buffer.byteLength(xml) / 5, "svaret ska vara mycket mindre än XML:en");
-  });
-
-  it("utan anrop kommer flödet okomprimerat och strömmat: så läser rutterna varandra", async () => {
-    const res = flodessvar(xml);
-    assert.equal(res.headers.get("content-encoding"), null);
-    assert.equal(res.headers.get("content-length"), null);
-    assert.equal(await res.text(), xml);
-  });
-
-  it("en läsare som inte tar emot gzip får samma XML okomprimerad", async () => {
-    for (const rubrik of [undefined, "identity", "br", "gzip;q=0"]) {
-      const res = flodessvar(xml, med(rubrik));
-      assert.equal(res.headers.get("content-encoding"), null, String(rubrik));
-      assert.equal(await res.text(), xml);
+  it("☠️ flödet packas aldrig här, vad läsaren än tar emot: Next tar bort märkningen och CDN:en packar en gång till", async () => {
+    for (const ae of LASARE) {
+      const res = flodessvar(xml, med(ae));
+      assert.equal(res.headers.get("content-encoding"), null, String(ae));
+      assert.equal(res.headers.get("content-length"), null, "strömmat: ett svar över 4,5 MB får inte skickas i ett stycke");
+      const { text, bitar } = await lasAllt(res.body!);
+      assert.equal(text, xml);
+      assert.ok(bitar > 1);
     }
   });
 
-  it("båda svaren säger att de beror på Accept-Encoding, annars ger CDN:en gzip till den som inte kan läsa det", () => {
+  it("utan anrop samma XML: så läser rutterna varandra", async () => {
+    const res = flodessvar(xml);
+    assert.equal(res.headers.get("content-encoding"), null);
+    assert.equal(await res.text(), xml);
+  });
+
+  it("svaret säger att det beror på Accept-Encoding, för CDN:en packar det efter läsaren", () => {
     assert.equal(flodessvar(xml, med("gzip")).headers.get("vary"), "Accept-Encoding");
     assert.equal(flodessvar(xml, med("identity")).headers.get("vary"), "Accept-Encoding");
     assert.equal(flodessvar(xml).headers.get("vary"), "Accept-Encoding");
   });
 
-  it("XML med rätt teckenkodning och CDN-tiden, lika i båda svaren", () => {
+  it("XML med rätt teckenkodning och CDN-tiden", () => {
     for (const res of [flodessvar(xml, med("gzip")), flodessvar(xml)]) {
       assert.equal(res.headers.get("content-type"), "application/xml; charset=utf-8");
       assert.equal(res.headers.get("cache-control"), FLODE_CACHE);
@@ -140,28 +117,6 @@ describe("flodessvar", () => {
     assert.equal(res.headers.get("content-type"), "application/xml; charset=utf-8");
   });
 
-  it("varnar när det komprimerade svaret närmar sig CDN:ens gräns, och bara då", () => {
-    assert.ok(FLODE_VARNING_BYTE_GZIP < 10_000_000, "varningen ska komma före gränsen på 10 MB");
-    const varningar: string[] = [];
-    const forr = console.warn;
-    console.warn = (...a: unknown[]) => void varningar.push(a.join(" "));
-    try {
-      flodessvar(xml, med("gzip"));
-      assert.equal(varningar.length, 0);
-      // Brus går inte att komprimera: 9 miljoner slumpade tecken blir över 8 MB också som gzip.
-      const brus = Buffer.alloc(9_000_000);
-      let tal = 1;
-      for (let i = 0; i < brus.length; i++) {
-        tal = (Math.imul(tal, 1103515245) + 12345) >>> 0;
-        brus[i] = (tal >>> 16) & 0xff;
-      }
-      flodessvar("<item>" + brus.toString("latin1"), med("gzip"));
-      assert.equal(varningar.length, 1);
-      assert.match(varningar[0], /^\[flode\] det komprimerade svaret är \d+\.\d MB\./);
-    } finally {
-      console.warn = forr;
-    }
-  });
 });
 
 describe("ett tomt flöde skickas aldrig", () => {
@@ -176,8 +131,8 @@ describe("ett tomt flöde skickas aldrig", () => {
   });
 
   it("en läsare utifrån får 503 som inte sparas, och felet loggas med adressen", async () => {
-    for (const bygg of [() => flodessvar(tomt, anrop), () => komprimeratFlodessvar(tomt, "/feed/google.xml")]) {
-      const { svar, fel } = tyst(bygg);
+    {
+      const { svar, fel } = tyst(() => flodessvar(tomt, anrop));
       assert.equal(svar.status, 503);
       assert.equal(svar.headers.get("cache-control"), "no-store");
       assert.equal(svar.headers.get("retry-after"), "600");
@@ -196,83 +151,42 @@ describe("ett tomt flöde skickas aldrig", () => {
   });
 
   it("ett flöde med varor går igenom", () => {
-    const { svar, fel } = tyst(() => [flodessvar(fullt, anrop), komprimeratFlodessvar(fullt, "/feed/google.xml")]);
-    assert.deepEqual(svar.map((r) => r.status), [200, 200]);
+    const { svar, fel } = tyst(() => flodessvar(fullt, anrop));
+    assert.equal(svar.status, 200);
     assert.equal(fel.length, 0);
   });
 });
 
-describe("komprimeratFlodessvar: adressen som alltid svarar med gzip", () => {
-  const xml = `<?xml version="1.0"?><rss>${"<item>Sängbord å ä ö – 499 kr</item>\n".repeat(5000)}</rss>`;
+describe("flödenas adresser", () => {
+  type Regel = { source: string; destination: string };
 
-  it("gzip med längd, och samma XML när det packas upp", async () => {
-    const res = komprimeratFlodessvar(xml, "/feed/google.xml");
-    assert.equal(res.status, 200);
-    assert.equal(res.headers.get("content-encoding"), "gzip");
-    assert.equal(res.headers.get("content-type"), "application/xml; charset=utf-8");
-    assert.equal(res.headers.get("cache-control"), FLODE_CACHE);
-    const kropp = Buffer.from(await res.arrayBuffer());
-    assert.equal(res.headers.get("content-length"), String(kropp.byteLength));
-    assert.equal(gunzipSync(kropp).toString("utf8"), xml);
-  });
-
-  it("☠️ utan Vary: annars håller CDN:en en kopia per Accept-Encoding-sträng igen", () => {
-    assert.equal(komprimeratFlodessvar(xml, "/feed/google.xml").headers.get("vary"), null);
-  });
-});
-
-describe("omskrivningen i next.config.ts", () => {
-  type Regel = { source: string; destination: string; has?: { type: string; key: string; value?: string }[] };
-  const regler = async (): Promise<{ beforeFiles: Regel[]; afterFiles: Regel[] }> =>
-    (await nextConfig.rewrites!()) as unknown as { beforeFiles: Regel[]; afterFiles: Regel[] };
-
-  it("en regel per komprimerat flöde, före filerna, till adressen som alltid svarar med gzip", async () => {
-    const { beforeFiles } = await regler();
-    assert.deepEqual(
-      beforeFiles.map((r) => [r.source, r.destination]),
-      KOMPRIMERADE_FLODEN.map((fil) => [`/feed/${fil}`, `/feed/gz/${fil}`]),
-    );
-    for (const r of beforeFiles) {
-      assert.equal(r.has?.length, 1);
-      assert.equal(r.has?.[0].type, "header");
-      assert.equal(r.has?.[0].key, "accept-encoding");
-    }
-  });
-
-  it("regeln träffar den som tar emot gzip och ingen annan", async () => {
-    const { beforeFiles } = await regler();
-    const re = new RegExp(`^${beforeFiles[0].has?.[0].value}$`);
-    for (const ja of ["gzip", "gzip, deflate", "gzip, deflate, br", "gzip, deflate, br, zstd", "br, gzip", "deflate,gzip", "gzip;q=0.8, identity;q=0.5", "br;q=1.0, gzip;q=0.5"]) {
-      assert.ok(re.test(ja), ja);
-      assert.equal(tarEmotGzip(ja), true, ja);
-    }
-    for (const nej of ["", "identity", "br", "deflate, br", "*", "notgzip", "gzipped"]) {
-      assert.ok(!re.test(nej), nej);
-    }
-  });
-
-  it("Prisjakt-flödena och den gamla webhooken är orörda", async () => {
-    const { beforeFiles, afterFiles } = await regler();
-    assert.ok(!beforeFiles.some((r) => r.source.includes("prisjakt")));
+  it("☠️ ingen omskrivning till en packad adress: /feed/gz finns inte längre", async () => {
+    const regler = (await nextConfig.rewrites!()) as unknown as Record<string, Regel[]>;
+    assert.ok(!Object.values(regler).flat().some((r) => /\/feed\//.test(r.source + r.destination)));
+    assert.equal(existsSync(join(import.meta.dirname, "..", "..", "app", "feed", "gz")), false);
     // Sitemapens omdirigering sedan 2026-12-03 (app/api/sidkarta, lib/sitemap-xml.test.ts).
-    assert.deepEqual(afterFiles, [
+    assert.deepEqual(regler.afterFiles, [
       { source: "/_functions/track_webhook", destination: "/api/track17-webhook" },
       { source: "/sitemap.xml", destination: "/api/sidkarta" },
     ]);
   });
 
-  it("rutten bygger samma flöden, och jobbet håller samma flöden färska", () => {
-    const byggare = readFileSync(join(import.meta.dirname, "byggare.ts"), "utf8");
-    const nycklar = [...byggare.matchAll(/^  "([a-z.]+)": \(\) => \w+\(\),$/gm)].map((m) => m[1]);
-    assert.deepEqual(nycklar, [...KOMPRIMERADE_FLODEN]);
-    const rutt = readFileSync(join(import.meta.dirname, "..", "..", "app", "feed", "gz", "[fil]", "route.ts"), "utf8");
-    assert.match(rutt, /if \(!arKomprimeratFlode\(fil\)\) return finnsInte\(\);/);
-    assert.match(rutt, /const xml = await \(await BYGGARE\[fil\]\(\)\)\.text\(\);/);
-    assert.match(rutt, /if \(arTomtFlode\(xml\)\) return tomtFlodeSvar\(`\/feed\/\$\{fil\}`\);/);
-    assert.deepEqual(
-      FLODEN_ATT_HALLA_FARSKA.filter((p) => p.startsWith("/feed/")),
-      KOMPRIMERADE_FLODEN.map((fil) => `/feed/${fil}`),
-    );
+  it("☠️ ingen rutt i butiken packar sitt svar själv", () => {
+    const rot = join(import.meta.dirname, "..", "..");
+    const trafar: string[] = [];
+    const ga = (mapp: string) => {
+      for (const post of readdirSync(join(rot, mapp), { withFileTypes: true })) {
+        const vag = `${mapp}/${post.name}`;
+        if (post.isDirectory()) ga(vag);
+        else if (/\.tsx?$/.test(post.name) && !/\.test\.tsx?$/.test(post.name) && /["']content-encoding["']\s*[:\],]/i.test(readFileSync(join(rot, vag), "utf8"))) trafar.push(vag);
+      }
+    };
+    for (const mapp of ["app", "lib"]) ga(mapp);
+    assert.deepEqual(trafar, [], "Next tar bort märkningen och skickar kroppen packad (lib/feed/prisjakt-svar.ts)");
+  });
+
+  it("jobbet provar varje öppet flöde", () => {
+    assert.deepEqual(ADRESSER_ATT_HAMTA.filter((p) => p.startsWith("/feed/")), OPPNA_FLODEN.map((fil) => `/feed/${fil}`));
   });
 });
 
@@ -296,46 +210,26 @@ describe("svaren ur den sparade kopian", () => {
   const gz = gzipFlode(xml);
   const nu = Date.parse("2026-11-15T10:00:00Z");
   const kopia = { gz, byggd: nu - 30 * 60_000, xmlByte: Buffer.byteLength(xml) };
-  const med = (ae?: string) => new Request("https://www.fyndplats.se/feed/pinterest.xml", ae === undefined ? {} : { headers: { "accept-encoding": ae } });
 
-  it("gz-adressen: exakt de sparade byten, med längd, tid och utan Vary", async () => {
-    const res = komprimeratSvarUrKopia(kopia, nu);
+  it("☠️ XML:en uppackad och strömmad, samma tecken som byggdes", async () => {
+    const res = flodessvarUrKopia(kopia, { nu });
     assert.equal(res.status, 200);
-    assert.equal(res.headers.get("content-encoding"), "gzip");
+    assert.equal(res.headers.get("content-encoding"), null);
+    assert.equal(res.headers.get("content-length"), null, "strömmat: ett svar över 4,5 MB får inte skickas i ett stycke");
     assert.equal(res.headers.get("content-type"), "application/xml; charset=utf-8");
-    assert.equal(res.headers.get("content-length"), String(gz.byteLength));
     assert.equal(res.headers.get("last-modified"), new Date(kopia.byggd).toUTCString());
-    assert.equal(res.headers.get("vary"), null);
-    assert.deepEqual(Buffer.from(await res.arrayBuffer()), gz);
-  });
-
-  it("den som inte tar emot gzip får XML:en uppackad och strömmad, samma tecken som byggdes", async () => {
-    for (const ae of [undefined, "identity", "br", "gzip;q=0"]) {
-      const res = flodessvarUrKopia(kopia, med(ae), { nu });
-      assert.equal(res.headers.get("content-encoding"), null, ae);
-      assert.equal(res.headers.get("content-length"), null, "strömmat: ett svar över 4,5 MB får inte skickas i ett stycke");
-      assert.equal(res.headers.get("vary"), "Accept-Encoding");
-      const { text, bitar } = await lasAllt(res.body!);
-      assert.equal(text, xml);
-      assert.ok(bitar > 1);
-    }
+    assert.equal(res.headers.get("vary"), "Accept-Encoding");
+    const { text, bitar } = await lasAllt(res.body!);
+    assert.equal(text, xml);
+    assert.ok(bitar > 1);
   });
 
   it("egna rubriker läggs till sist: det hemliga Prisjakt-flödets X-Robots-Tag och stale-if-error", () => {
     const cc = `${kopiansCacheControl(1800)}, stale-if-error=86400`;
-    for (const ae of ["gzip", undefined]) {
-      const res = flodessvarUrKopia(kopia, med(ae), { nu, rubriker: { "X-Robots-Tag": "noindex", "Cache-Control": cc } });
-      assert.equal(res.headers.get("x-robots-tag"), "noindex");
-      assert.equal(res.headers.get("cache-control"), cc);
-      assert.equal(res.headers.get("content-type"), "application/xml; charset=utf-8");
-    }
-  });
-
-  it("den som tar emot gzip på /feed/<fil> (utan omskrivningen) får de sparade byten", async () => {
-    const res = flodessvarUrKopia(kopia, med("gzip, deflate"), { nu });
-    assert.equal(res.headers.get("content-encoding"), "gzip");
-    assert.equal(res.headers.get("vary"), "Accept-Encoding");
-    assert.deepEqual(Buffer.from(await res.arrayBuffer()), gz);
+    const res = flodessvarUrKopia(kopia, { nu, rubriker: { "X-Robots-Tag": "noindex", "Cache-Control": cc } });
+    assert.equal(res.headers.get("x-robots-tag"), "noindex");
+    assert.equal(res.headers.get("cache-control"), cc);
+    assert.equal(res.headers.get("content-type"), "application/xml; charset=utf-8");
   });
 
   it("CDN-tiden räknas från bygget: en timme räknat från då, minst en minut, och det gamla i högst två till", () => {
@@ -344,56 +238,39 @@ describe("svaren ur den sparade kopian", () => {
     assert.equal(kopiansCacheControl(3590), "public, max-age=60, s-maxage=60, stale-while-revalidate=7200");
     assert.equal(kopiansCacheControl(7200), "public, max-age=60, s-maxage=60, stale-while-revalidate=7200");
     assert.equal(kopiansCacheControl(-50), "public, max-age=3600, s-maxage=3600, stale-while-revalidate=7200");
-    assert.equal(komprimeratSvarUrKopia(kopia, nu).headers.get("cache-control"), kopiansCacheControl(1800));
+    assert.equal(flodessvarUrKopia(kopia, { nu }).headers.get("cache-control"), kopiansCacheControl(1800));
     assert.equal(FLODE_CACHE, kopiansCacheControl(0), "en ny kopia får samma tid som ett nytt bygge");
   });
 
-  it("ett nytt bygge skickas som förut: samma byte som sparas", async () => {
-    const res = komprimeratSvar(gz);
-    assert.equal(res.headers.get("cache-control"), FLODE_CACHE);
-    assert.equal(res.headers.get("vary"), null);
-    assert.deepEqual(Buffer.from(await res.arrayBuffer()), gz);
-  });
 });
 
 describe("huvudsvar: HEAD bygger aldrig", () => {
   const huvud = { byggd: Date.parse("2026-11-15T09:00:00Z"), gzByte: 2_879_046, xmlByte: 19_600_000 };
 
-  it("gz-adressen med kopia: längden och tiden ur kopian, ingen kropp", async () => {
-    const res = huvudsvar({ komprimerat: true, kopia: huvud });
+  it("med kopia: tiden ur kopian, ingen kropp, ingen längd och ingen packning", () => {
+    const res = huvudsvar({ kopia: huvud });
     assert.equal(res.status, 200);
     assert.equal(res.body, null);
-    assert.equal(res.headers.get("content-encoding"), "gzip");
-    assert.equal(res.headers.get("content-length"), "2879046");
+    assert.equal(res.headers.get("content-encoding"), null);
+    assert.equal(res.headers.get("content-length"), null);
     assert.equal(res.headers.get("last-modified"), "Sun, 15 Nov 2026 09:00:00 GMT");
     assert.equal(res.headers.get("content-type"), "application/xml; charset=utf-8");
     assert.equal(res.headers.get("cache-control"), "no-store");
-    assert.equal(res.headers.get("vary"), null);
+    assert.equal(res.headers.get("vary"), "Accept-Encoding");
   });
 
-  it("utan kopia: bara typen, ingen längd och ingen tid", () => {
-    for (const komprimerat of [true, false]) {
-      const res = huvudsvar({ komprimerat, kopia: null });
+  it("utan kopia: ingen tid heller", () => {
+    for (const res of [huvudsvar(), huvudsvar({ kopia: null })]) {
       assert.equal(res.status, 200);
-      assert.equal(res.headers.get("content-length"), null);
       assert.equal(res.headers.get("last-modified"), null);
       assert.equal(res.headers.get("content-type"), "application/xml; charset=utf-8");
     }
   });
 
-  it("/feed/<fil>: som GET, strömmat utan längd och med Vary", () => {
-    const res = huvudsvar({ komprimerat: false, kopia: huvud });
-    assert.equal(res.headers.get("content-encoding"), null);
-    assert.equal(res.headers.get("content-length"), null);
-    assert.equal(res.headers.get("vary"), "Accept-Encoding");
-    assert.equal(res.headers.get("last-modified"), "Sun, 15 Nov 2026 09:00:00 GMT");
-  });
-
   it("☠️ varje flödesrutt har en egen HEAD som aldrig bygger", () => {
     const rot = join(import.meta.dirname, "..", "..", "app", "feed");
     const rutter = [
-      ...KOMPRIMERADE_FLODEN.map((f) => join(f, "route.ts")),
-      join("gz", "[fil]", "route.ts"),
+      ...OPPNA_FLODEN.map((f) => join(f, "route.ts")),
       join("[fil]", "route.ts"),
     ];
     for (const fil of rutter) {
@@ -403,7 +280,7 @@ describe("huvudsvar: HEAD bygger aldrig", () => {
       const slut = kalla.indexOf("\n}\n", start);
       const kropp = kalla.slice(start, slut);
       assert.ok(slut > start);
-      for (const forbjudet of ["GET(", "googleFeed(", "BYGGARE", "fetch", "tillPinterest", "lasKopia(", "flodessvar(", "Xml(", "hamtaPrisjaktArtiklar"]) {
+      for (const forbjudet of ["GET(", "googleFeed(", "fetch", "tillPinterest", "lasKopia(", "flodessvar(", "Xml(", "hamtaPrisjaktArtiklar"]) {
         assert.ok(!kropp.includes(forbjudet), `${fil}: HEAD får inte röra ${forbjudet}`);
       }
       assert.match(kropp, /return huvudsvar\(/);
@@ -415,7 +292,7 @@ describe("huvudsvar: HEAD bygger aldrig", () => {
   });
 
   it("huvudsvar tar egna rubriker men skriver aldrig över typen och CDN-tiden", () => {
-    const res = huvudsvar({ komprimerat: false, rubriker: { "X-Robots-Tag": "noindex", "Content-Type": "text/html", "Cache-Control": "public, max-age=99" } });
+    const res = huvudsvar({ rubriker: { "X-Robots-Tag": "noindex", "Content-Type": "text/html", "Cache-Control": "public, max-age=99" } });
     assert.equal(res.headers.get("x-robots-tag"), "noindex");
     assert.equal(res.headers.get("content-type"), "application/xml; charset=utf-8");
     assert.equal(res.headers.get("cache-control"), "no-store");

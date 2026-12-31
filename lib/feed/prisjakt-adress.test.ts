@@ -78,7 +78,6 @@ describe("den hemliga adressen i repot", () => {
       "app/feed/google.xml/route.ts",
       "app/feed/products.xml/route.ts",
       "app/feed/pinterest.xml/route.ts",
-      "app/feed/gz/[fil]/route.ts",
       "lib/feed/harledda.ts",
     ]) {
       assert.doesNotMatch(las(p), /prisjakt-motor|hamtaPrisjaktArtiklar|prisjaktHemligXml|prisjakt-hemlig|<g:mpn>/, p);

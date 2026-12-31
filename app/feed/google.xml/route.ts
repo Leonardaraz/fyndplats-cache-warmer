@@ -576,11 +576,11 @@ function feedItem(
 export async function GET(request?: Request) {
   // ☠️ En läsare utifrån får den sparade kopian (lib/feed/flodeslager.ts) när
   // den är yngre än tre timmar; /api/cron/farska-floden bygger den varannan
-  // timme. Anropad utan anrop (PriceRunner, Pinterest, Prisjakt, gz-rutten)
+  // timme. Anropad utan anrop (PriceRunner, Pinterest, Prisjakt, GoWish)
   // bygger rutten ALLTID.
   if (request) {
     const kopia = await anvandbarKopia("google.xml", request, "/feed/google.xml");
-    if (kopia) return flodessvarUrKopia(kopia, request);
+    if (kopia) return flodessvarUrKopia(kopia);
   }
   const byggd = Date.now();
   // Fyra batchade, cachade källor — inga per-produkt-anrop:
@@ -653,7 +653,6 @@ ${items.join("\n")}
 </rss>`;
 
   if (request && !arTomtFlode(xml)) sparaEfterSvaret("google.xml", "/feed/google.xml", byggd, xml);
-  // flodessvar varnar i loggen om det komprimerade svaret närmar sig CDN:ens gräns.
   return flodessvar(xml, request);
 }
 
@@ -661,5 +660,5 @@ ${items.join("\n")}
 // svar utan kropp. Se `huvudsvar` i lib/feed/prisjakt-svar.ts.
 export async function HEAD(request: Request) {
   console.log(`[flode] HEAD /feed/google.xml (${lasare(request)})`);
-  return huvudsvar({ komprimerat: false, kopia: await anvandbartHuvud("google.xml") });
+  return huvudsvar({ kopia: await anvandbartHuvud("google.xml") });
 }
