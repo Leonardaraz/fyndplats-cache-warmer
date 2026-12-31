@@ -10723,6 +10723,18 @@ det svenska bygget. Allt nytt är alltså stängt tills någon lägger dit en fi
     ett prov. ☠️ En ny regel mäts mot en hel varulista före och efter
     (`tools/sok-matning/dk-matning.mjs`): den som ser rätt ut i tre exempel kan vara fel i
     det fjärde.
+27. **Varje lista med kategorier har kategorins bild** (`components/dk/kategoribillede.tsx`,
+    2026-12-31): menyn, `/kategorier`, "Find efter behov", sökfältet, `/soeg` och felsidan.
+    Bilderna hämtas på ett ställe (`/api/menu`), en gång per sidvisning, och ligger inte i
+    HTML:en. `lib/dk/kategoribillede.test.ts` fäller en ny lista utan bilder.
+    ☠️ **Den första varan är sällan en bra bild i 30 px**: "Pavilloner" visade en takplåt och
+    "Sminkeborde" en stol. Valen står i `lib/dk/menubilleder.ts`: avdelningarnas egna, våra
+    egna, sedan de svenska (`lib/meny-bild-val.ts`), och först därefter den första varan.
+28. **Inga hål** (`lib/dk/huller.test.ts`): startsidan visar fyra guider, inte tre, `/om-os`
+    visar alla avdelningar med en sista ruta som fyller raden, och sidfoten har den svenska
+    butikens platser på telefonen och tre spalter på surfplattan. ☠️ MobilePay är bredare än
+    de andra betalmärkena, så raden är 352 px här mot 325 i Sverige. Räkna med det när ett
+    märke läggs till.
 
 Språket vaktas av `lib/dk/sprog.test.ts`: varje text i koden som en kund kan se
 läses, och en svensk bokstav eller ett vanligt svenskt ord fäller provet. Loggar,

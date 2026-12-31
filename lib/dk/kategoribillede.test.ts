@@ -62,6 +62,11 @@ describe("kategoriernes billeder", () => {
     assert.ok(med >= 14, `kun ${med} links med billede`);
   });
 
+  it("knapperne øverst på kategorisiden har de samme billeder som menuen", () => {
+    assert.match(laes("app", "(dk)", "kategori", "[slug]", "page.dk.tsx"), /billede: kategoribilleder\(butik\)\[k\._id\]/);
+    assert.match(laes("app", "(dk)", "api", "menu", "route.dk.ts"), /Response\.json\(kategoribilleder\(await hamtaKatalog\(\)\)/);
+  });
+
   it("siden, der ikke findes, viser afdelingerne", () => {
     const side = laes("app", "not-found.dk.tsx");
     assert.match(side, /<Kategoribillede id=\{a\.adresse\} \/>/);

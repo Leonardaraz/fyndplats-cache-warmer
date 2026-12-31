@@ -9,6 +9,7 @@ import { bildAdress } from "../../../../lib/dk/billede";
 import { hamtaInstallningar, hamtaKatalog } from "../../../../lib/dk/data";
 import { facetter, INGEN } from "../../../../lib/dk/filter";
 import { visasForGoogle } from "../../../../lib/dk/katalog";
+import { kategoribilleder } from "../../../../lib/dk/menu";
 import { graenser } from "../../../../lib/dk/prissider";
 import { sideMeta, sporgsmaalSchema } from "../../../../lib/dk/seo";
 
@@ -69,10 +70,7 @@ export default async function Kategoriside({ params }: Props) {
             <Underkategorier
               navn={afdeling ? `Mere i ${afdeling.namn}` : kategori.samler ? "Udvalgte kategorier" : `Kategorier i ${kategori.namn}`}
               alle={!afdeling}
-              liste={naboer.map((k) => {
-                const l = butik.listor.get(k._id)!;
-                return { adresse: k._id, navn: k.namn, antal: l.length, billede: l[0]?.bild?.id };
-              })}
+              liste={naboer.map((k) => ({ adresse: k._id, navn: k.namn, antal: butik.listor.get(k._id)!.length, billede: kategoribilleder(butik)[k._id] }))}
             />
           )}
           <Vareliste kort={kort.length > MED_SIDEN ? kort.slice(0, FORSTE) : kort} total={kort.length} grund={kort.length > MED_SIDEN ? facetter(kort, INGEN) : undefined} hent={`/api/liste/${kategori._id}`} />

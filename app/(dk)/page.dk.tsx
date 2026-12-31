@@ -38,7 +38,7 @@ const Ikon = ({ d }: { d: string }) => (
 export default async function Forside() {
   const [butik, inst, indlaeg, { aktive }] = await Promise.all([hamtaKatalog(), hamtaInstallningar(), hamtaBlog(), hamtaDagensFund()]);
   const fund = aktive.slice(0, 4);
-  const guider = indlaeg.slice(0, 3);
+  const guider = indlaeg.slice(0, 4);
   const temaer = [...butik.kategorier.values()].filter((k) => k.samler && visasForGoogle(butik.listor.get(k._id) ?? [])).sort((a, b) => a.ordning - b.ordning);
   const { kop } = tillatelser(inst.lage);
   // En vara ur varje avdelnings första kategorier, så att raden visar bredden.
@@ -215,7 +215,7 @@ export default async function Forside() {
           </div>
         </section>
       )}
-      {guider.length === 3 && (
+      {guider.length === 4 && (
         <section className="sec dk-blog">
           <div className="container">
             <div className="h2rad">
@@ -224,7 +224,7 @@ export default async function Forside() {
                 Se alle <span aria-hidden="true">→</span>
               </Link>
             </div>
-            <div className="prodgrid">
+            <div className="prodgrid dk-guider">
               {guider.map((p) => (
                 <Blogkort key={p.slug} p={p} />
               ))}

@@ -2,6 +2,29 @@
    butikerna ser likadana ut. */
 .dk-hojre{display:flex;align-items:center;gap:8px;margin-left:auto}
 .dk-fod-tekst{font-size:var(--text-sm);color:#a39c93;max-width:30ch}
+/* Sidefoden på tavlen: mærket øverst og de tre spalter ved siden af hinanden. To og to
+   efterlod en halv skærm tom under mærket, for afdelingerne er elleve. */
+@media(min-width:761px) and (max-width:900px){
+  .fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fgrid>.fbrandblock{grid-column:1/-1}
+}
+/* De seks betalingsmærker: 352 px på én række med MobilePay (325 i Sverige), ellers tre og
+   tre. På de smalleste telefoner stod Klarna alene på anden række. */
+@container (max-width:356px){
+  .fpay .paymarks{display:grid;grid-template-columns:repeat(3,60px);justify-content:start}
+  .fpay .paymarks .pay{width:100%}
+  .fpay .paymarks .dk-pay-mobilepay.dk-pay-mobilepay{width:100%;padding:0;font-size:10.5px}
+}
+@media(max-width:387px){
+  .pdp-actions .paymarks{gap:4px}
+  .paymarks .dk-pay-mobilepay.dk-pay-mobilepay{padding:0 4px;font-size:10.5px}
+}
+/* Nederste linje: med adresse og momsnummer er den for lang til én række på tavlen. */
+@media(min-width:761px) and (max-width:1000px){
+  .fbar-info{display:block}
+  .fbar-prick{display:none}
+  .fbar-lankar{display:flex;flex-wrap:wrap;justify-content:center;column-gap:20px}
+}
 .dk-pay-mobilepay{width:auto;padding:0 8px;font:700 11.5px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#4763EE;letter-spacing:-.2px}
 .dk-kort-bild,.dk-kort .pimg-alt{object-fit:contain!important;background:#fff}
 .dk-kurvrader{list-style:none;margin:0;padding:0}
@@ -100,6 +123,11 @@
 .dk-tilbage a{color:var(--brand);font-weight:600;text-decoration:underline}
 .dk-blog-kort{margin-top:6px;font-size:var(--text-sm);line-height:1.5;color:var(--soft);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .prod.blogg-kort .pname{-webkit-line-clamp:3}
+/* Forsidens fire guider: to og to på telefonen, uden teksten, så de ikke fylder fire skærme. */
+@media(max-width:640px){
+  .prodgrid.dk-guider{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+  .dk-guider .dk-blog-kort{display:none}
+}
 .dk-guide .dk-blogvarer{margin:28px 0;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .dk-guide .dk-blogvarer a{color:inherit;font-weight:inherit;text-decoration:none}
 .dk-guide .dk-blogvarer p{margin:0;font-size:inherit;line-height:inherit;color:inherit}

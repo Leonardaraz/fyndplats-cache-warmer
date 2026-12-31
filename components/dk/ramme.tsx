@@ -75,7 +75,7 @@ export function Sidefod({ traad, tilbud, fund }: { traad: Menyavdelning[]; tilbu
           </div>
           <p className="dk-fod-tekst">Møbler, have, værktøj og udstyr til hjemmet. Priserne er i danske kroner med moms og levering.</p>
         </div>
-        <nav className="fcol" aria-label="Afdelinger">
+        <nav className="fcol fcol-handla" aria-label="Afdelinger">
           <div className="fhead">Køb</div>
           <Link prefetch={false} href="/kategorier">
             Alle kategorier
@@ -96,7 +96,7 @@ export function Sidefod({ traad, tilbud, fund }: { traad: Menyavdelning[]; tilbu
             </Link>
           )}
         </nav>
-        <nav className="fcol" aria-label="Hjælp">
+        <nav className="fcol fcol-hjalp" aria-label="Hjælp">
           <div className="fhead">Hjælp</div>
           <Link prefetch={false} href="/kundeservice">
             Kundeservice
@@ -123,10 +123,12 @@ export function Sidefod({ traad, tilbud, fund }: { traad: Menyavdelning[]; tilbu
             Om os
           </Link>
         </nav>
-        <div className="fcol">
-          <div className="fhead">Kontakt</div>
-          <a href={`mailto:${b.mejl}`}>{b.mejl}</a>
-          <a href={`tel:${b.telefon.replace(/ /g, "")}`}>{b.telefon}</a>
+        <div className="fcol fcol-kontakt">
+          <div className="fkontakt">
+            <div className="fhead">Kontakt</div>
+            <a href={`mailto:${b.mejl}`}>{b.mejl}</a>
+            <a href={`tel:${b.telefon.replace(/ /g, "")}`}>{b.telefon}</a>
+          </div>
           <div className="fpay">
             <span className="fsocial-rubrik">Betal trygt</span>
             <Betalingsmaerker />
