@@ -14,8 +14,10 @@ import { gorBakomInert } from "../../lib/bakom-inert";
 import { bildAdress } from "../../lib/dk/billede";
 import { kr } from "../../lib/dk/pris";
 import type { Forslag, Vareforslag } from "../../lib/dk/soegesvar";
+import { kategoriSlug } from "../../lib/kategori-slug";
 import { lasSidan } from "../../lib/las-sidan";
 import { arPil, nastaIRutnat } from "../../lib/sok-tangenter";
+import { Kategoribillede } from "./kategoribillede";
 import { spoerg, varmSoegning } from "./soegning";
 
 type Slags = "bred" | "mobil" | "menu";
@@ -331,7 +333,7 @@ export function Soegefelt({ slags = "menu", vedValg }: { slags?: Slags; vedValg?
       {slags === "mobil" &&
         kategorier.map((k) => (
           <a key={k.href} className={`sugg-chip sugg-chip-kat${paa(k.href)}`} {...link(k.href)}>
-            <Ruder px={14} />
+            <Kategoribillede id={kategoriSlug(k.href) ?? ""} reserve={<Ruder px={14} />} />
             {k.navn}
           </a>
         ))}
@@ -426,7 +428,7 @@ export function Soegefelt({ slags = "menu", vedValg }: { slags?: Slags; vedValg?
                 <div className="sugg-head">Kategorier</div>
                 {kategorier.map((k) => (
                   <a key={k.href} className={`sugg-bred-rad sugg-bred-kat${paa(k.href)}`} {...link(k.href)} onPointerEnter={() => hentSiden(k.href)}>
-                    <Ruder />
+                    <Kategoribillede id={kategoriSlug(k.href) ?? ""} reserve={<Ruder />} />
                     <span>{k.navn}</span>
                     <span className="sugg-bred-pil" aria-hidden="true">
                       →
@@ -504,9 +506,16 @@ export function Soegefelt({ slags = "menu", vedValg }: { slags?: Slags; vedValg?
             {slags === "menu" &&
               kategorier.map((k, i) => (
                 <a key={k.href} id={`${id}-${i}`} role="option" aria-selected={i === valgt} className={`sugg-item sugg-kat${i === valgt ? " active" : ""}${paa(k.href)}`} {...link(k.href)}>
-                  <span className="sugg-kat-ikon" aria-hidden="true">
-                    <Ruder px={18} />
-                  </span>
+                  <Kategoribillede
+                    id={kategoriSlug(k.href) ?? ""}
+                    klasse="sugg-img sugg-kat-bild"
+                    px={46}
+                    reserve={
+                      <span className="sugg-kat-ikon" aria-hidden="true">
+                        <Ruder px={18} />
+                      </span>
+                    }
+                  />
                   <span className="sugg-name">{k.navn}</span>
                   <span className="sugg-kat-pil" aria-hidden="true">
                     →

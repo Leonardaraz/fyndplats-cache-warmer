@@ -64,10 +64,10 @@ export function ordnaAvdelningar<T extends { name: string; count: number }>(avde
 }
 
 // EN LISTA I LISTAN ÄR EN SAMLING OCH DESS SORTER: den första ritas som vanligt,
-// med bild, och de andra som smala rader utan bild under den. Runda S20
-// (2026-12-30) lade till 88 typsidor (lib/typsidor.ts), och med bild på varje rad
-// blev Möblers panel högre än en vanlig skärm. Rubrikernas ordning är vald så att
-// kolumnerna blir jämnhöga: datorns meny fyller fyra kolumner i den här ordningen.
+// och de andra som smala rader med mindre bild under den. Runda S20 (2026-12-30)
+// lade till 88 typsidor (lib/typsidor.ts), och med lika höga rader blev Möblers
+// panel högre än en vanlig skärm. Rubrikernas ordning är vald så att kolumnerna
+// blir jämnhöga: datorns meny fyller fyra kolumner i den här ordningen.
 type Rad = string | readonly [string, ...string[]];
 const G = (rubrik: string, ...rader: Rad[]): MenyGrupp => ({
   rubrik,
@@ -155,9 +155,12 @@ export const MENY_GRUPPER: Record<string, MenyGrupp[]> = {
  * kommer med exakt en gång. De som inte står i MENY_GRUPPER hamnar sist under
  * "Mer" (eller utan rubrik, om avdelningen inte har några grupper alls).
  *
- * `smala`: sorterna som ritas utan bild under sin samling. Saknas samlingen i
- * menyn (inga varor just nu) får sorten en vanlig rad, så att den inte ser ut
- * att höra till raden ovanför.
+ * `smala`: sorterna som ritas som en smal rad under sin samling, med en lite
+ * mindre bild. Saknas samlingen i menyn (inga varor just nu) får sorten en
+ * vanlig rad, så att den inte ser ut att höra till raden ovanför.
+ *
+ * ☠️ Varje rad har en bild. Till 2026-12-31 ritades sorterna utan, för att
+ * visa vad som hör till vad, och Leonard läste luckorna som bilder som saknas.
  */
 export function grupperaUnderkategorier<T extends { slug: string }>(
   avdelning: string,
@@ -177,6 +180,19 @@ export function grupperaUnderkategorier<T extends { slug: string }>(
   const rest = subs.filter((s) => !anvanda.has(s.slug));
   if (rest.length) ut.push({ rubrik: "Mer", subs: rest, smala: inga });
   return ut;
+}
+
+/** Så många vanliga rader (49 px) ryms i en spalt i datorns meny innan gruppen får delas. */
+const SPALTENS_RADER = 9;
+
+/**
+ * Är gruppen högre än en spalt i datorns meny? Bara då får den löpa vidare i
+ * nästa ("bred" i components/meganav.tsx): annars hamnar en sort ensam överst i
+ * en egen spalt, skild från sin samling. En smal rad är 33 px, alltså två
+ * tredjedelar av en vanlig.
+ */
+export function hogreAnEnSpalt(g: { subs: readonly unknown[]; smala: ReadonlySet<string> }): boolean {
+  return g.subs.length - g.smala.size / 3 > SPALTENS_RADER;
 }
 
 // ── Säsongsavdelningar ──────────────────────────────────────────────────────

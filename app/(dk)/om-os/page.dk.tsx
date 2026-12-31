@@ -129,8 +129,7 @@ export default async function OmOs() {
               </Link>
             </div>
             <div className="om-kat-grid">
-              {/* Ti fylder rækkerne. Resten står under "Se alle kategorier". */}
-              {afdelinger.slice(0, 10).map((a) => {
+              {afdelinger.map((a) => {
                 const billede = afdelingsbillede(butik, a._id);
                 return (
                   <Link className="om-kat" key={a._id} href={`/kategori/${a._id}`} prefetch={false}>
@@ -140,6 +139,17 @@ export default async function OmOs() {
                   </Link>
                 );
               })}
+              {/* Fylder den sidste række, hvor mange afdelinger der end er (app/globals.css, --s). */}
+              <Link className="om-kat om-kat-alla" href="/kategorier" prefetch={false}>
+                <span className="om-kat-bild">
+                  <span className="om-kat-tal">{tal(butik.kort.size)}</span>
+                  <span>varer i alle afdelinger</span>
+                </span>
+                <span className="om-kat-namn">Hele sortimentet</span>
+                <span className="om-kat-antal">
+                  Se alle kategorier <span aria-hidden="true">→</span>
+                </span>
+              </Link>
             </div>
           </div>
         </section>

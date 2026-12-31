@@ -8,9 +8,9 @@
 //    direkt i stället för att vänta på ett bygge: CDN:en behåller inte ett
 //    flöde som hämtas en gång om dygnet (mätt 2026-11-15). Förut byggdes
 //    Google-flödet tre gånger per körning, en gång per flöde.
-// 2. Hämtar sitemapen och de tre öppna flödena en gång, så att CDN:ens kopia
-//    förnyas varannan timme. De sparade flödena kommer då ur kopian, och raden
-//    visar vad läsaren får. Skälet och mätningen står i lib/flodesvarmning.ts.
+// 2. Hämtar sitemapen, så att CDN:ens kopia förnyas varannan timme, och början av
+//    de tre öppna flödena, för att se att läsaren får XML. Ett svar som inte är
+//    XML är ett fel, också när det svarar 200. Skälet står i lib/flodesvarmning.ts.
 //
 // ☠️ Jobbet känner inte till Prisjakts hemliga adress och får aldrig göra det.
 // Det bygger flödet med motorns nummer och sparar det under ett namn
@@ -119,7 +119,7 @@ export async function GET(request: Request) {
   const lager = arVercelsLager() ? "Runtime Cache" : "BARA PROCESSENS MINNE";
 
   const { utfall, hoppade } = await hamtaFloden(SITE, { budgetMs: Math.max(10_000, BUDGET_MS - (Date.now() - start)) });
-  const fel = utfall.filter((u) => u.status !== 200);
+  const fel = utfall.filter((u) => u.status !== 200 || !u.lasbart);
   const rad =
     `[farska-floden] kopior (${lager}) ${kopior.rad} | ` +
     `${utfall.map(flodesrad).join(" | ")}${hoppade.length ? ` | hoppade: ${hoppade.join(", ")}` : ""}`;

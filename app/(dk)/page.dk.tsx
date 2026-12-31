@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Schema } from "../../components/dk/broedkrummer";
 import { Blogkort } from "../../components/dk/blogkort";
+import { Kategoribillede } from "../../components/dk/kategoribillede";
 import { Nyhedsbrev } from "../../components/dk/nyhedsbrev";
 import { Varekort } from "../../components/dk/varekort";
 import { antalVarer } from "../../lib/dk/antal";
@@ -206,6 +207,7 @@ export default async function Forside() {
             <nav className="dk-prislinks" aria-label="Find efter behov">
               {temaer.map((t) => (
                 <Link key={t._id} href={`/kategori/${t._id}`} prefetch={false}>
+                  <Kategoribillede id={t._id} />
                   {t.namn}
                 </Link>
               ))}

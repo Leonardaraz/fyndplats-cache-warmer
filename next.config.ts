@@ -179,18 +179,7 @@ const nextConfig: NextConfig = {
     ],
   },
   async rewrites() {
-    // ☠️ Flödena: den som tar emot gzip får adressen som alltid svarar
-    // komprimerat. CDN:en håller en kopia per Accept-Encoding-sträng om svaret
-    // varierar på rubriken, så variationen görs HÄR, före CDN:en, och blir två
-    // adresser med var sin kopia (lib/feed/prisjakt-svar.ts, mätt 2026-11-11).
-    // beforeFiles: /feed/<fil> är en riktig rutt och hade annars gått före.
-    const komprimeradeFloden = ["google.xml", "products.xml", "pinterest.xml"].map((fil) => ({
-      source: `/feed/${fil}`,
-      has: [{ type: "header" as const, key: "accept-encoding", value: "(.*[, ])?gzip([,; ].*)?" }],
-      destination: `/feed/gz/${fil}`,
-    }));
     return {
-      beforeFiles: komprimeradeFloden,
       fallback: [],
       afterFiles: [
       // 17TRACK-push: dashboardens webhook-URL ärvdes från Velo och pekar på

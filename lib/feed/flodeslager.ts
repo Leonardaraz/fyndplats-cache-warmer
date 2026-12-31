@@ -15,10 +15,11 @@
 //
 // HUR.
 // - /api/cron/farska-floden bygger Google-flödet varannan timme, gör de andra
-//   ur det och sparar gzip-filerna här. /feed/gz/<fil>, /feed/<fil> och den
-//   hemliga Prisjakt-adressen svarar ur kopian när den är yngre än tre timmar
-//   (LAGER_MAX_ALDER_S, samma gräns som FLODE_CACHE). Annars byggs flödet som
-//   förut, och det som byggdes sparas efter svaret.
+//   ur det och sparar gzip-filerna här. /feed/<fil> och de hemliga adresserna
+//   svarar ur kopian när den är yngre än tre timmar (LAGER_MAX_ALDER_S, samma
+//   gräns som FLODE_CACHE), och packar upp den först: läsaren får alltid XML
+//   (lib/feed/prisjakt-svar.ts). Annars byggs flödet som förut, och det som
+//   byggdes sparas efter svaret.
 // - ☠️ En post får vara högst 2 MB (vercel.com/docs/runtime-cache, Limits), och
 //   Pinterest-flödet är 2,9 MB som gzip. Filen sparas därför i bitar om 512 kB
 //   (base64, eftersom värdet skickas som JSON) under en egen generation, och

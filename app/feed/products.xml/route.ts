@@ -177,5 +177,5 @@ ${items.join("\n")}
 // svar utan kropp. Se `huvudsvar` i lib/feed/prisjakt-svar.ts.
 export async function HEAD(request: Request) {
   console.log(`[flode] HEAD /feed/products.xml (${lasare(request)})`);
-  return huvudsvar({ komprimerat: false });
+  return huvudsvar();
 }

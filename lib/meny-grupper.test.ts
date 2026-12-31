@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
-  MENY_GRUPPER, AVDELNINGSORDNING, grupperaUnderkategorier, ordnaAvdelningar, avdelningIHuvudmenyn, manadISverige,
+  MENY_GRUPPER, AVDELNINGSORDNING, grupperaUnderkategorier, hogreAnEnSpalt, ordnaAvdelningar, avdelningIHuvudmenyn, manadISverige,
 } from "./meny-grupper.ts";
 import { MODER } from "./typsidor.ts";
 import { asciiSlug } from "./category-slug.ts";
@@ -154,8 +154,8 @@ test("natten efter VEVOR-trädet: bara de synliga underkategorierna, inga tomma 
 });
 
 // Runda S20: med 88 nya sidor blev Möblers panel högre än en vanlig skärm. En
-// sort som hör till en samling ritas därför som en smal rad utan bild under den.
-test("sorterna under en samling blir smala rader, allt annat behåller sin bild", () => {
+// sort som hör till en samling ritas därför som en smal rad under den.
+test("sorterna under en samling blir smala rader, allt annat vanliga", () => {
   const g = grupperaUnderkategorier("mobler", ["kontorsstolar", "gamingstolar", "skrivbord", "hornskrivbord", "hurtsar-arkivskap"].map(sub));
   assert.equal(g.length, 1);
   assert.deepEqual([...g[0].smala], ["gamingstolar", "hornskrivbord"]);
@@ -191,16 +191,44 @@ test("varje typsida som delar rubrik med sin samling ritas under den", () => {
 test("en grupp med smala rader ryms i en spalt", () => {
   for (const [avdelning, grupper] of Object.entries(MENY_GRUPPER)) {
     for (const g of grupper) {
-      const smala = Object.keys(g.under).length;
-      if (smala) assert.ok(g.slugs.length - smala / 2 <= 8, `${avdelning}/${g.rubrik} delas över två spalter`);
+      const smala = new Set(Object.keys(g.under));
+      if (smala.size) assert.equal(hogreAnEnSpalt({ subs: g.slugs, smala }), false, `${avdelning}/${g.rubrik} delas över två spalter`);
     }
   }
 });
 
-test("båda menyerna ritar de smala raderna utan bild", () => {
+// ☠️ Leonard 2026-12-31: "Vrf har du inte gett bilder på kategori överallt". De smala
+// raderna ritades utan bild, och luckorna såg ut som bilder som inte hade laddats.
+test("varje rad i båda menyerna har en bild, också sorterna under en samling", () => {
   for (const [fil, klass] of [["components/meganav.tsx", "meganav-sub"], ["components/mobilenav.tsx", "mm-sub"]]) {
     const src = readFileSync(fil, "utf8");
     assert.match(src, new RegExp(`className=\\{g\\.smala\\.has\\(s\\.slug\\) \\? "${klass} typ" : "${klass}"\\}`), fil);
-    assert.match(src, /\{!g\.smala\.has\(s\.slug\) && <MenyBild /, fil);
+    // Bilden är länkens första barn, utan villkor.
+    assert.match(src, /<a key=\{s\.id\}[^>]*>\s*<MenyBild src=\{[^{}]*bilder\[s\.slug\]\} \/>/, fil);
+    assert.doesNotMatch(src, /smala\.has\(s\.slug\) (&&|\?) <MenyBild/, fil);
   }
+});
+
+// Listan "Alla kategorier" på kategorisidan (components/categorydropdown-client.tsx)
+// hade Wix ordning, så de 88 nya sorterna låg sist i sin avdelning, långt från
+// samlingen de hör till, och ingen rad hade bild.
+test("listan Alla kategorier har menyns ordning och en bild på varje rad", () => {
+  const src = readFileSync("components/categorydropdown-client.tsx", "utf8");
+  assert.match(src, /grupperaUnderkategorier\(root\.slug, root\.subs\)\.flatMap\(\(g\) =>\s*g\.subs\.map\(\(s\) => \(/);
+  assert.doesNotMatch(src, /root\.subs\.map\(/, "Wix ordning");
+  assert.match(src, /<MenyBild src=\{bilder\?\.bilder\[s\.slug\]\} \/>/);
+  assert.match(src, /<MenyBild src=\{bilder\?\.bilder\[root\.slug\]\} \/>/);
+  // Bilderna hämtas redan när fingret går ner på knappen, som i menyerna.
+  assert.match(src, /onPointerDown=\{\(\) => void hamtaMenyBilder\(\)\}/);
+});
+
+// En smal rad i datorns meny är två tredjedelar så hög som en vanlig (33 mot 49 px).
+test("bara en grupp som är högre än en spalt får delas i datorns meny", () => {
+  const rader = (n: number) => Array.from({ length: n }, (_, i) => `r${i}`);
+  const g = (antal: number, smala: number) => ({ subs: rader(antal), smala: new Set(rader(smala)) });
+  assert.equal(hogreAnEnSpalt(g(9, 0)), false);
+  assert.equal(hogreAnEnSpalt(g(10, 0)), true);
+  assert.equal(hogreAnEnSpalt(g(11, 8)), false, "Soffor & fåtöljer: tre samlingar och åtta sorter");
+  assert.equal(hogreAnEnSpalt(g(12, 9)), false);
+  assert.equal(hogreAnEnSpalt(g(13, 9)), true);
 });

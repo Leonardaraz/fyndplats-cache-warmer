@@ -5,6 +5,7 @@ import "../../butik/butik.css";
 import Image from "next/image";
 import Link from "next/link";
 import { Broedkrummer } from "../../../components/dk/broedkrummer";
+import { Kategoribillede } from "../../../components/dk/kategoribillede";
 import { antalKategorier, antalVarer, tal } from "../../../lib/dk/antal";
 import { bildAdress } from "../../../lib/dk/billede";
 import { hamtaDagensFund, hamtaInstallningar, hamtaKatalog } from "../../../lib/dk/data";
@@ -95,6 +96,11 @@ export default async function Kategorier() {
             })}
             <a className="b2-avd b2-avd-alla" href="#kategorier">
               <span className="b2-avd-bild b2-alla-yta" aria-hidden="true">
+                <span className="b2-alla-bilder">
+                  {afdelinger.slice(0, 9).map((a) => (
+                    <Kategoribillede key={a.id} id={a.id} px={68} />
+                  ))}
+                </span>
                 <span className="b2-alla-tal">{tal(iAlt)}</span>
                 <span className="b2-alla-text">kategorier i alle afdelinger</span>
               </span>
@@ -130,7 +136,8 @@ export default async function Kategorier() {
                     {a.kategorier.map((k) => (
                       <li key={k.id}>
                         <a href={`/kategori/${k.id}`}>
-                          <span>{k.name}</span>
+                          <Kategoribillede id={k.id} />
+                          <span className="b2-sub-namn">{k.name}</span>
                           <span className="b2-sub-antal">{tal(k.count)}</span>
                         </a>
                       </li>
@@ -159,6 +166,7 @@ export default async function Kategorier() {
             <nav className="dk-prislinks" aria-label="Find efter behov">
               {temaer.map((t) => (
                 <a key={t.id} href={`/kategori/${t.id}`}>
+                  <Kategoribillede id={t.id} />
                   {t.name}
                 </a>
               ))}

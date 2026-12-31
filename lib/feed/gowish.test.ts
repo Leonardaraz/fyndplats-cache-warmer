@@ -163,12 +163,10 @@ describe("☠️ GoWish-flödet får EAN-kartan FLODE_GTIN och är inlagt övera
   // läsare (onskeskyen-import) hämtar den hemliga adressen (lib/feed/hemlig-adress.ts),
   // och GoWish skrev "The new feed has been implemented". Flödet byggs bara av
   // den hemliga rutten och jobbet, och sparas så att adressen svarar direkt.
-  it("☠️ den öppna adressen är stängd: ingen rutt, ingen komprimerad tvilling, ingen värmning", () => {
+  it("☠️ den öppna adressen är stängd: ingen rutt, och jobbet hämtar den inte", () => {
     assert.equal(existsSync(join(ROT, "app/feed/gowish.xml")), false);
-    assert.doesNotMatch(kod("lib/feed/prisjakt-svar.ts"), /KOMPRIMERADE_FLODEN = \[[^\]]*"gowish\.xml"/);
-    assert.doesNotMatch(kod("next.config.ts"), /komprimeradeFloden = \[[^\]]*"gowish\.xml"/);
+    assert.doesNotMatch(kod("next.config.ts"), /\/feed\/gowish\.xml/);
     assert.doesNotMatch(kod("lib/flodesvarmning.ts"), /\/feed\/gowish\.xml/);
-    assert.doesNotMatch(kod("lib/feed/byggare.ts"), /gowish/);
   });
 
   it("flödet byggs och sparas av jobbet och byggs av den hemliga rutten, med samma byggare", () => {

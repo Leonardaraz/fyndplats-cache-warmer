@@ -320,6 +320,13 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdro
    kategoritecknet där fotot annars står och en pil där priset står. */
 .sugg-kat .sugg-name{font-weight:700;-webkit-line-clamp:1}
 .sugg-kat-ikon{width:46px;height:46px;border-radius:var(--r-sm);background:var(--warm);color:var(--brand);display:grid;place-items:center;flex-shrink:0}
+/* Kategorins egen bild i stället för tecknet (Leonard 2026-12-31). Vit som varans, i en tunn ram. */
+.sugg-kat-bild{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.sugg-kat-bild img,.sugg-bred-kat .chip-bild img{object-fit:contain}
+.sugg-kat-bild img{display:block;width:100%;height:100%;opacity:0;transition:opacity .25s ease}
+.sugg-kat-bild img[data-ok]{opacity:1}
+.sugg-chip-kat .chip-bild{width:26px;height:26px;margin:-5px 0 -5px -8px}
+.sugg-bred-kat .chip-bild{width:30px;height:30px;margin:-4px 0;border-radius:8px;box-shadow:inset 0 0 0 1px var(--line)}
 .sugg-kat-pil{font-size:var(--text-base);font-weight:700;color:var(--brand);padding-right:2px}
 /* Sökrutans sista genomgång (2026-11-19): krysset, senaste sökningar och vägarna vidare utan träff. */
 .search-rensa{flex:none;background:none;border:0;padding:0;display:grid;place-items:center;width:28px;height:28px;margin:-4px -8px -4px 0;border-radius:50%;color:var(--soft);cursor:pointer;transition:background .15s,color .15s}
@@ -532,9 +539,11 @@ html[data-sok-dator] body::after{content:"";position:fixed;inset:0;z-index:49;ba
 .meganav-grupp.bred,.meganav-grupp.utan-rubrik{display:block;break-inside:auto}
 .meganav-grupp-rubrik{margin:0 0 6px;padding:0 6px 7px;border-bottom:1px solid var(--line);font-size:var(--text-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);break-after:avoid}
 .meganav-sub{display:flex;align-items:center;gap:12px;padding:3px 8px 3px 5px;border-radius:12px;color:#3f3934;font-size:var(--text-sm);font-weight:500;line-height:1.25;break-inside:avoid;transition:background .15s,color .15s}
-/* En typ under sin samling (`under` i lib/meny-grupper.ts): samma vänsterkant
-   som samlingens namn, utan bild. Halva höjden, så att 46 underkategorier ryms. */
-.meganav-sub.typ{padding:4px 8px 4px 59px;font-weight:400;color:#5b524a}
+/* En sort under sin samling (`under` i lib/meny-grupper.ts): mindre bild mitt i
+   samma bildspalt, och namnet på samma vänsterkant som samlingens. Två
+   tredjedelar av höjden, så att Möblers 46 rader ryms. */
+.meganav-sub.typ{gap:18px;padding:1px 8px 1px 11px;font-weight:400;color:#5b524a}
+.meganav-sub.typ .mn-bild{width:30px;height:30px;border-radius:8px}
 .meganav-sub:hover,.meganav-sub.typ:hover{background:var(--warm);color:var(--brand)}
 .meganav-sub:focus-visible{outline:none;box-shadow:var(--e-ring)}
 .meganav-sub-name{flex:1;min-width:0;overflow-wrap:anywhere}
@@ -1036,7 +1045,7 @@ footer{background:var(--natt-golv);color:#cfcac3;margin-top:64px}
 /* Sidor som slutar med det mörka .om-slut-blocket går rakt över i sidfoten,
    utan ett vitt band emellan. */
 main:has(.om-slut)+footer{margin-top:0}
-.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.4fr;gap:30px;padding:48px 0 30px}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.4fr;gap:30px;padding:48px var(--sidkant) 30px}
 .fbrand{display:flex;align-items:center;gap:10px;font-weight:800;color:#fff;font-size:var(--text-lg);margin-bottom:12px}
 .fbrand .mark{width:30px;height:30px}
 .fcol .fhead{color:#fff;font-size:var(--text-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px;opacity:.85}
@@ -1358,9 +1367,16 @@ a.grat:hover,a.grat:focus-visible{background:rgba(255,255,255,.10);border-color:
 
 /* product page */
 .crumbs{font-size:var(--text-xs);color:var(--soft);padding:22px 0 4px}
-/* Brödsmulorna ligger på EN rad med separatorer emellan, så vertikal padding
-   räcker — ytorna kan bara krocka i sidled, och där skiljer separatorn dem. */
+/* Länkarna är 42 px höga för fingrets skull. Avdelaren skiljer dem i sidled. */
 .crumbs a{display:inline-block;padding:12px 2px}
+/* Tre led (avdelning, samling, sort) bryts på en smal telefon. Raderna står då
+   30 px isär i stället för 42. Rutan för fingret är lika stor, och de 6 px som
+   länkarna drar in läggs tillbaka över och under spåret, så att ett spår på en
+   rad står exakt där det stod. */
+@media(max-width:760px){
+  .crumbs a{margin-block:-6px}
+  .crumbs::before,.crumbs::after{content:"";display:block;height:6px}
+}
 .fbar a,.fbar button{display:inline-block;padding:11px 2px}
 .crumbs a:hover{color:var(--orange)}
 .crumbs em{color:var(--ink);font-style:normal;font-weight:600}
@@ -3186,7 +3202,7 @@ body:has(.drawer.show) .cookiebar,body:has(.mobilemenu.open) .cookiebar{visibili
 }
 
 /* #7 Branded 404 */
-.nf-wrap{padding:80px 0 100px;text-align:center}
+.nf-wrap{padding:80px var(--sidkant) 100px;text-align:center}
 .nf{max-width:640px;margin:0 auto}
 .nf-num{font-family:var(--font-display,Georgia,serif);font-size:clamp(120px,18vw,200px);font-weight:700;line-height:1;color:var(--brand);letter-spacing:-.04em;margin-bottom:8px}
 .nf-title{font-family:var(--font-display,Georgia,serif);font-size:clamp(28px,4vw,42px);font-weight:600;color:var(--ink);margin-bottom:16px;letter-spacing:-.018em}
@@ -3195,7 +3211,7 @@ body:has(.drawer.show) .cookiebar,body:has(.mobilemenu.open) .cookiebar{visibili
 .nf-cats{padding:28px;background:var(--warm);border-radius:var(--r-lg);margin-top:20px}
 .nf-cats-label{font-size:var(--text-xs);font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--brand);margin-bottom:14px}
 .nf-cats-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.nf-cats-row a{display:inline-block;padding:9px 18px;background:#fff;border:1px solid var(--line);border-radius:var(--r-pill);font-size:var(--text-sm);font-weight:600;color:var(--ink);transition:border-color .15s,background .15s,color .15s}
+.nf-cats-row a{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:4px 18px;background:#fff;border:1px solid var(--line);border-radius:var(--r-pill);font-size:var(--text-sm);font-weight:600;color:var(--ink);transition:border-color .15s,background .15s,color .15s}
 .nf-cats-row a:hover{border-color:var(--brand);background:#fff;color:var(--brand)}
 
 /* #9 Sidbyten: ingen övergång mellan dokument (borttagen 2026-10-07).
@@ -3418,15 +3434,21 @@ body:has(.drawer.show) .cookiebar,body:has(.mobilemenu.open) .cookiebar{visibili
 .catdrop-tree{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;margin-top:8px}
 @media(max-width:760px){.catdrop-tree{grid-template-columns:1fr;gap:14px}}
 .catdrop-group{display:flex;flex-direction:column;gap:2px;break-inside:avoid}
-.catdrop-main{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:10px 10px 8px;border-radius:var(--r-sm);color:var(--ink);transition:color .15s,background .15s}
+.catdrop-main{display:flex;align-items:center;gap:12px;padding:6px 10px 6px 8px;border-radius:var(--r-sm);color:var(--ink);transition:color .15s,background .15s}
 .catdrop-main:hover{color:var(--brand);background:var(--surface-1)}
 .catdrop-main.active{color:var(--brand);background:#fff;box-shadow:inset 0 0 0 1.5px var(--brand)}
-.catdrop-main-name{font-family:var(--font-display),Georgia,serif;font-size:var(--text-base);font-weight:600;letter-spacing:-.012em;line-height:1.2}
+.catdrop-main-name{flex:1;min-width:0;font-family:var(--font-display),Georgia,serif;font-size:var(--text-base);font-weight:600;letter-spacing:-.012em;line-height:1.2}
 .catdrop-subs{list-style:none;display:flex;flex-direction:column;gap:1px;padding:2px 0 6px 12px;border-left:1.5px solid #f0e7da;margin-left:12px}
-.catdrop-sub{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 10px;border-radius:var(--r-sm);color:#5c544c;font-size:var(--text-sm);font-weight:500;transition:color .15s,background .15s}
+.catdrop-sub{display:flex;align-items:center;gap:12px;padding:3px 10px 3px 6px;border-radius:var(--r-sm);color:#5c544c;font-size:var(--text-sm);font-weight:500;transition:color .15s,background .15s}
 .catdrop-sub:hover{color:var(--brand);background:var(--surface-1)}
 .catdrop-sub.active{color:var(--brand);background:rgba(194,65,12,.07);font-weight:600}
-.catdrop-sub-name{line-height:1.25}
+.catdrop-sub-name{flex:1;min-width:0;line-height:1.25;overflow-wrap:anywhere}
+/* Menyns bilder, och samma två storlekar: samlingen och dess sorter. */
+.catdrop-sub .mn-bild{width:36px;height:36px;border-radius:9px}
+.catdrop-sub.typ{gap:16px;padding-left:10px;font-weight:400}
+.catdrop-sub.typ.active{font-weight:600}
+.catdrop-sub.typ .mn-bild{width:28px;height:28px;border-radius:7px}
+.catdrop-main:hover .mn-bild,.catdrop-sub:hover .mn-bild,.catdrop-main.active .mn-bild,.catdrop-sub.active .mn-bild{border-color:#E7C3A7}
 .catdrop-count{font-size:var(--text-xs);font-weight:600;color:var(--soft);background:rgba(0,0,0,.04);padding:2px 8px;border-radius:var(--r-pill);letter-spacing:.01em;flex:0 0 auto}
 .catdrop-main.active .catdrop-count,.catdrop-sub.active .catdrop-count,.catdrop-main:hover .catdrop-count{color:var(--brand);background:rgba(194,65,12,.09)}
 /* Vit bricka på den tonade raden: två toner på varandra gav 4,1:1 (krav 4,5). */
@@ -3440,6 +3462,9 @@ body:has(.drawer.show) .cookiebar,body:has(.mobilemenu.open) .cookiebar{visibili
   .catdrop-panel::before{content:"";display:block;width:42px;height:4px;border-radius:var(--r-pill);background:#e3d9cb;margin:10px auto 0}
   .catdrop-panel-head{display:flex}
   .catdrop-panel-body{padding:14px 20px 28px}
+  .catdrop-sub{padding:4px 10px 4px 6px;font-size:var(--text-base)}
+  .catdrop-sub .mn-bild{width:44px;height:44px;border-radius:11px}
+  .catdrop-sub.typ .mn-bild{width:36px;height:36px;border-radius:9px}
 }
 @keyframes sheetIn{from{transform:translateY(100%)}to{transform:none}}
 
@@ -3515,8 +3540,10 @@ body:has(.drawer.show) .cookiebar,body:has(.mobilemenu.open) .cookiebar{visibili
 .mm-grupp-rubrik::before{content:"";flex:none;width:3px;height:12px;border-radius:2px;background:var(--brand)}
 .mm-grupp:first-child .mm-grupp-rubrik{margin-top:6px}
 .mm-sub{display:flex;align-items:center;gap:12px;min-height:58px;padding:5px 2px;border-bottom:1px solid #F3ECE4;font-size:var(--text-base);font-weight:500;color:var(--ink)}
-/* Typen under sin samling. 44 px är den minsta höjden för ett finger. */
-.mm-sub.typ{min-height:44px;padding-left:60px;font-weight:400;color:#4d453f}
+/* Sorten under sin samling: mindre bild mitt i samma bildspalt, namnet på
+   samma vänsterkant. Raden får inte bli lägre än 44 px (ett finger). */
+.mm-sub.typ{gap:16px;min-height:50px;padding-left:6px;font-weight:400;color:#4d453f}
+.mm-sub.typ .mn-bild{width:38px;height:38px;border-radius:9px}
 .mm-sub:hover .mm-sub-namn{color:var(--brand)}
 .mm-sub:focus-visible{outline:none;box-shadow:var(--e-ring);border-radius:12px}
 .mm-sub .mn-bild{width:46px;height:46px;border-radius:11px}
@@ -3967,7 +3994,10 @@ body:has(.drawer.show) .cookiebar,body:has(.mobilemenu.open) .cookiebar{visibili
 /* Per-produkt-sektioner */
 .prog-prodsecs{display:flex;flex-direction:column;gap:26px}
 .prog-prodsec{display:grid;grid-template-columns:280px 1fr;gap:26px;align-items:stretch;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:#fff}
-.prog-prodsec-img{position:relative;min-height:220px;background:var(--warm);display:block}
+/* Hela varan på vitt (2026-12-31). Bilderna är kvadrater, och en låg och bred ruta med
+   cover kapade kaffeurnan upptill och nedtill på telefonen. */
+.prog-prodsec-img{position:relative;min-height:240px;background:#fff;display:block;border-right:1px solid var(--line)}
+.prog-prodsec-img img{object-fit:contain}
 .prog-prodsec-img .prog-badge{position:absolute;top:14px;left:14px;z-index:2}
 .prog-prodsec-body{padding:24px 26px;display:flex;flex-direction:column;gap:12px}
 .prog-prodsec-body h3{font-size:var(--text-lg);font-weight:700;letter-spacing:-.01em;margin:0}
@@ -3982,6 +4012,16 @@ body:has(.drawer.show) .cookiebar,body:has(.mobilemenu.open) .cookiebar{visibili
 .prog-faq-sec{padding-bottom:8px}
 .prog-links{display:flex;flex-wrap:wrap;gap:12px}
 .prog-link-chip{display:inline-flex;align-items:center;padding:11px 18px;border:1.5px solid var(--line);border-radius:var(--r-pill);font-size:var(--text-sm);font-weight:600;color:var(--ink);background:#fff;transition:border-color .18s,background .18s,transform .15s}
+/* Kategorins bild i en knapp (components/kategori-bild.tsx). Rund som pillret, samma
+   mått som i underkategoriernas knappar (.subchip-bild). */
+.chip-bild{flex:none;display:block;width:32px;height:32px;border-radius:50%;overflow:hidden;background:#fff}
+.chip-bild img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s ease}
+.chip-bild img[data-ok]{opacity:1}
+@media(prefers-reduced-motion:reduce){.chip-bild img{transition:none}}
+/* Knappens luft är lika på båda sidor. Bilden drar sig själv ut mot kanten, så att en
+   knapp utan bild (svaret från /api/meny-bilder uteblev) inte blir sned. */
+.prog-link-chip .chip-bild,.nf-cats-row .chip-bild,.sok-kategorier .chip-bild{margin-left:-12px}
+.prog-link-bild{gap:9px;padding:4px 18px;min-height:44px}
 .prog-link-chip:hover{border-color:var(--orange);background:var(--warm);transform:translateY(-1px)}
 /* Många länkar på mobilen: EN rad i sidled, kant i kant med skärmen, som
    underkategorierna (.subchips). Som rader blev prissidans 19 länkar ett torn
@@ -3999,7 +4039,7 @@ body:has(.drawer.show) .cookiebar,body:has(.mobilemenu.open) .cookiebar{visibili
 
 @media(max-width:760px){
   .prog-prodsec{grid-template-columns:1fr}
-  .prog-prodsec-img{min-height:200px}
+  .prog-prodsec-img{min-height:0;aspect-ratio:4/3;border-right:0;border-bottom:1px solid var(--line)}
 }
 
 /* --- Kundrecensioner (importerade AliExpress-omdömen) -------------------- */
@@ -4633,6 +4673,27 @@ a.om-fakta-kort:hover b,a.om-fakta-kort:focus-visible b{color:var(--brand)}
 .om-kat:hover,.om-kat:focus-visible{transform:translateY(-3px);box-shadow:var(--e3)}
 .om-kat-bild{position:relative;aspect-ratio:4/3;background:var(--line)}
 .om-kat-bild img{object-fit:cover}
+/* Sista rutan fyller raden, som på /butik (lib/rutnat-hal.test.ts). Kortet är lika
+   högt som grannarna, och den mörka ytan tar det som texten lämnar. */
+.om-kat-alla{--s:1;grid-column:span var(--s)}
+.om-kat-alla .om-kat-bild{flex:1 1 auto;aspect-ratio:auto;min-height:110px;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;padding:16px;
+  background:var(--ink);color:#fff;transition:background .2s}
+.om-kat-alla:hover .om-kat-bild,.om-kat-alla:focus-visible .om-kat-bild{background:var(--brand)}
+.om-kat-tal{font-family:var(--font-display),Georgia,serif;font-size:clamp(28px,3vw,38px);font-weight:600;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.om-kat-tal+span{font-size:var(--text-xs);line-height:1.4;opacity:.82}
+@media(min-width:1001px){
+  .om-kat-alla:nth-child(5n+1){--s:5}
+  .om-kat-alla:nth-child(5n+2){--s:4}
+  .om-kat-alla:nth-child(5n+3){--s:3}
+  .om-kat-alla:nth-child(5n+4){--s:2}
+}
+@media(min-width:641px) and (max-width:1000px){
+  .om-kat-alla:nth-child(3n+1){--s:3}
+  .om-kat-alla:nth-child(3n+2){--s:2}
+}
+@media(max-width:640px){
+  .om-kat-alla:nth-child(2n+1){--s:2}
+}
 .om-kat-namn{font-weight:750;font-size:var(--text-base);padding:14px 16px 2px}
 .om-kat-antal{font-size:var(--text-sm);color:var(--soft);padding:0 16px 16px}
 
@@ -4751,8 +4812,8 @@ body:has([data-kassa-sida]){background:var(--surface-1)}
    sökningen har strukit ett ord eller fyllt på med varor utan färgen i namnet. */
 .sok-kategorier{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 22px}
 .sok-kategorier-etikett{font-size:var(--text-xs);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-right:2px}
-.sok-kategorier a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;background:#fff;border:1px solid var(--line);border-radius:var(--r-pill);font-size:var(--text-sm);font-weight:700;color:var(--ink);transition:border-color .15s,color .15s,box-shadow .15s}
-.sok-kategorier a span{color:var(--brand)}
+.sok-kategorier a{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;background:#fff;border:1px solid var(--line);border-radius:var(--r-pill);font-size:var(--text-sm);font-weight:700;color:var(--ink);transition:border-color .15s,color .15s,box-shadow .15s}
+.sok-kategorier .sok-kategorier-pil{color:var(--brand)}
 @media (hover:hover){.sok-kategorier a:hover{border-color:var(--brand);color:var(--brand);box-shadow:var(--e1)}}
 .sok-besked{margin:0 0 22px;padding:14px 18px;background:var(--warm);border-radius:var(--r-md);font-size:var(--text-sm);line-height:1.5;color:#5c544c;max-width:760px}
 .sok-besked-knapp{background:none;border:0;font:inherit;font-weight:700;color:var(--brand);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:2px 0}
@@ -4815,6 +4876,8 @@ body:has([data-kassa-sida]){background:var(--surface-1)}
 @supports not (aspect-ratio:1/1){
   .prod .pimg::before,.gtile::before,.kat-hero-img.is-product::before,.sugg-kort-bild::before,.sugg-skelett span::before{content:"";display:block;padding-top:100%}
   .om-kat-bild::before{content:"";display:block;padding-top:75%}
+  .om-kat-alla .om-kat-bild::before{display:none}
+  .prog-prodsec-img::before{content:"";display:block;padding-top:75%}
   .om-hero-bild::before{content:"";display:block;padding-top:80%}
   .kat-hero-img::before{content:"";display:block;padding-top:66.667%}
   @media(max-width:900px){.om-hero-bild::before{padding-top:62.5%}}

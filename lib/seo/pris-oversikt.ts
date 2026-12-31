@@ -28,6 +28,15 @@ export type PrisLank = { href: string; label: string };
  *  prissida för gränsen; annars är den en ren rubrik över sina kategorier. */
 export type PrisGrupp = { namn: string; href: string | null; antal: number; kategorier: PrisKategori[] };
 
+/**
+ * Knapparna under avdelningens rubrik i registret. En avdelning där ingen kategori har
+ * en egen prissida får en knapp till sig själv: annars stod rubriken ensam på sin rad.
+ */
+export function gruppensKnappar(g: PrisGrupp): PrisKategori[] {
+  if (g.kategorier.length > 0 || !g.href) return g.kategorier;
+  return [{ href: g.href, namn: `Allt i ${g.namn}`, antal: g.antal }];
+}
+
 export type HubCore<P extends HubProdukt> = {
   path: string;
   price: number;

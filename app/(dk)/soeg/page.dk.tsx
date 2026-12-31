@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Kategoribillede } from "../../../components/dk/kategoribillede";
 import { Vareliste } from "../../../components/dk/vareliste";
 import { hamtaInstallningar, hamtaKatalog } from "../../../lib/dk/data";
 import { sideMeta } from "../../../lib/dk/seo";
+import { kategoriSlug } from "../../../lib/kategori-slug";
 import { soegeside, soegKategorier } from "../../../lib/dk/soegesvar";
 
 type Props = { searchParams: Promise<{ q?: string | string[] }> };
@@ -31,7 +33,8 @@ export default async function Soegeside({ searchParams }: Props) {
             <span className="sok-kategorier-etikett">Kategorier</span>
             {kategorier.map((k) => (
               <Link key={k.href} href={k.href} prefetch={false}>
-                {k.navn} <span aria-hidden="true">→</span>
+                <Kategoribillede id={kategoriSlug(k.href) ?? ""} />
+                {k.navn} <span className="sok-kategorier-pil" aria-hidden="true">→</span>
               </Link>
             ))}
           </div>
@@ -56,7 +59,8 @@ export default async function Soegeside({ searchParams }: Props) {
             <div className="sok-kategorier">
               {butik.avdelningar.map((a) => (
                 <Link key={a._id} href={`/kategori/${a._id}`} prefetch={false}>
-                  {a.namn} <span aria-hidden="true">→</span>
+                  <Kategoribillede id={a._id} />
+                  {a.namn} <span className="sok-kategorier-pil" aria-hidden="true">→</span>
                 </Link>
               ))}
             </div>

@@ -1,32 +1,17 @@
 "use client";
 // Menyn på datorn och på mobilen. Samma träd i båda: avdelningarna och deras
-// kategorier. Bilderna hämtas först när menyn ska öppnas (/api/menu), så att de
-// inte ligger i varje sida.
+// kategorier. Bilderna ligger inte i sidan: components/dk/kategoribillede.tsx hämtar dem.
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { bildAdress } from "../../lib/dk/billede";
 import type { Menyavdelning } from "../../lib/dk/menu";
 import { lasSidan } from "../../lib/las-sidan";
 import { usePanelFokus } from "../use-panel-fokus";
+import { forvarmKategoribilleder, hentKategoribilleder, useKategoribilleder } from "./kategoribillede";
 import { Soegefelt } from "./soegefelt";
-
-type Bilder = Record<string, string>;
-let hamtning: Promise<Bilder> | null = null;
-const hamtaBilder = () =>
-  (hamtning ??= fetch("/api/menu")
-    .then((r) => (r.ok ? (r.json() as Promise<Bilder>) : Promise.reject(new Error(String(r.status)))))
-    .catch(() => {
-      hamtning = null;
-      return {};
-    }));
-
-function useBilder(): [Bilder, () => void] {
-  const [bilder, setBilder] = useState<Bilder>({});
-  return [bilder, useCallback(() => void hamtaBilder().then(setBilder), [])];
-}
 
 function Menubillede({ id, klasse = "mn-bild", px = 56 }: { id?: string; klasse?: string; px?: number }) {
   return (
@@ -49,7 +34,9 @@ const Kryds = () => (
 
 export function Hovedmenu({ traad }: { traad: Menyavdelning[] }) {
   const [aktiv, setAktiv] = useState<number | null>(null);
-  const [bilder, hent] = useBilder();
+  const bilder = useKategoribilleder() ?? {};
+  const hent = () => void hentKategoribilleder();
+  useEffect(() => forvarmKategoribilleder(), []);
   const ur = useRef<ReturnType<typeof setTimeout> | null>(null);
   const bliv = () => {
     if (ur.current) clearTimeout(ur.current);
@@ -126,7 +113,9 @@ export function Mobilmenu({ traad }: { traad: Menyavdelning[] }) {
   const [valgt, setValgt] = useState<string | null>(null);
   // Avdelningen står kvar medan panelen glider tillbaka.
   const [vist, setVist] = useState<string | null>(null);
-  const [bilder, hent] = useBilder();
+  const bilder = useKategoribilleder() ?? {};
+  const hent = () => void hentKategoribilleder();
+  useEffect(() => forvarmKategoribilleder(), []);
   const panel = useRef<HTMLDivElement>(null);
   const luk = () => setAaben(false);
   const tilbage = () => setValgt(null);

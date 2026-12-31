@@ -4,7 +4,7 @@ import { jsonLdString } from "../../lib/seo";
 import { getProducts, forListings } from "../../lib/products";
 import { getCategoryTree, categoryHero } from "../../lib/category-groups";
 import { tightFillUrl } from "../../lib/wix-image";
-import { productCountLabel } from "../../lib/rating";
+import { productCountLabel, tusental } from "../../lib/rating";
 import { getSocialProof } from "../../lib/social-proof-live";
 
 // Om oss (2026-09-30). Sidan var löptext och punktlistor i samma mall som
@@ -277,6 +277,15 @@ export default async function OmOss() {
                   <span className="om-kat-antal">{productCountLabel(k.count)}</span>
                 </a>
               ))}
+              {/* Fyller sista raden, som på /butik. */}
+              <a className="om-kat om-kat-alla" href="/alla-produkter">
+                <span className="om-kat-bild">
+                  <span className="om-kat-tal">{tusental(products.length)}</span>
+                  <span>produkter i alla avdelningar</span>
+                </span>
+                <span className="om-kat-namn">Hela sortimentet</span>
+                <span className="om-kat-antal">Se alla <span aria-hidden="true">→</span></span>
+              </a>
             </div>
           </div>
         </section>

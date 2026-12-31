@@ -265,7 +265,7 @@ export function MobileNav({ tree = [], hasBlog = false, hasSale = false }: { tre
                       {g.rubrik && <p className="mm-grupp-rubrik">{g.rubrik}</p>}
                       {g.subs.map((s) => (
                         <a key={s.id} className={g.smala.has(s.slug) ? "mm-sub typ" : "mm-sub"} href={`/kategori/${s.slug}`} onClick={closeMenu}>
-                          {!g.smala.has(s.slug) && <MenyBild src={bilder?.bilder[s.slug]} />}
+                          <MenyBild src={bilder?.bilder[s.slug]} />
                           <span className="mm-sub-namn">{mjukaBindestreck(s.name)}</span>
                           {antal?.[s.slug] !== undefined && <span className="mm-sub-count">{antal[s.slug]}</span>}
                         </a>
