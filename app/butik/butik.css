@@ -177,8 +177,9 @@
   /* Knapparna: 40 px höga, som på telefonen. */
   .butik2 .b2-rader .b2-grupp-lista{grid-column:2/-1;grid-row:1;display:flex;flex-wrap:wrap;gap:8px;margin:-6px;padding:6px}
   .butik2 .b2-rader .b2-grupp-lista li{flex:0 0 auto;max-width:100%}
-  .butik2 .b2-rader .b2-grupp-lista a{justify-content:flex-start;gap:8px;min-height:40px;padding:0 15px 0 4px;border:1px solid var(--line);
+  .butik2 .b2-rader .b2-grupp-lista a{justify-content:flex-start;gap:8px;min-height:40px;padding:0 15px;border:1px solid var(--line);
     border-radius:var(--r-pill);background:#fff;font-weight:500;white-space:nowrap;transition:color .15s,border-color .15s}
+  .butik2 .b2-rader .chip-bild{margin-left:-11px}
   .butik2 .b2-rader .b2-grupp-lista a:hover,.butik2 .b2-rader .b2-grupp-lista a:focus-visible{border-color:var(--brand)}
   .butik2 .b2-rader .b2-sub-antal{font-weight:600}
   @supports selector(:has(a)){
@@ -265,9 +266,9 @@
   .butik2 .b2-grupp-lista::-webkit-scrollbar{display:none}
   .butik2 .b2-grupp-lista li{flex:0 0 auto}
   /* Bilden först i pillret, rund som det. Samma mått som på prissidorna (app/under-pris.css). */
-  .butik2 .b2-grupp-lista a{justify-content:flex-start;gap:9px;min-height:46px;padding:0 15px 0 5px;border:1px solid var(--line);
+  .butik2 .b2-grupp-lista a{justify-content:flex-start;gap:9px;min-height:46px;padding:0 15px;border:1px solid var(--line);
     border-radius:var(--r-pill);background:#fff;white-space:nowrap}
-  .butik2 .b2-grupp-lista .chip-bild{width:36px;height:36px}
+  .butik2 .b2-grupp-lista .chip-bild{width:36px;height:36px;margin-left:-10px}
   .butik2 .b2-sub-antal{display:none}
   .butik2 .b2-tryggt ul{grid-template-columns:repeat(2,minmax(0,1fr))}
   .butik2 .b2-tryggt li{border-left:0;border-top:1px solid var(--line)}

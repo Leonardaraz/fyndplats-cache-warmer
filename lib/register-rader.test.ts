@@ -119,7 +119,7 @@ describe("stilen: raderna gäller datorn, telefonen sveper som förut", () => {
 
   it("raden är ett rutnät: namnet, knapparna och 'Alla N'", () => {
     assert.match(block, /\.butik2 \.b2-rader \.b2-grupp\{position:relative;display:grid;grid-template-columns:minmax\(0,236px\) minmax\(0,1fr\) 96px;/);
-    assert.match(block, /\.butik2 \.b2-rader \.b2-grupp-lista a\{[^}]*min-height:40px;padding:0 15px 0 4px;border:1px solid var\(--line\);\s*border-radius:var\(--r-pill\);background:#fff;/);
+    assert.match(block, /\.butik2 \.b2-rader \.b2-grupp-lista a\{[^}]*min-height:40px;padding:0 15px;border:1px solid var\(--line\);\s*border-radius:var\(--r-pill\);background:#fff;/);
     assert.match(block, /\.butik2 \.b2-rader \.b2-grupp-ord\{display:inline\}/);
   });
 
@@ -154,7 +154,7 @@ describe("stilen: raderna gäller datorn, telefonen sveper som förut", () => {
     assert.match(mobil, /\.butik2 \.b2-grupp-lista\{position:relative;display:flex;gap:8px;margin-inline:calc\(-1\*var\(--sidkant\)\);padding:2px var\(--sidkant\) 4px;overflow-x:auto;/);
     assert.match(mobil, /\.butik2 \.b2-sub-antal\{display:none\}/);
     // Kategorins bild står först i pillret sedan 2026-12-31 (components/kategori-bild.tsx).
-    assert.match(mobil, /\.butik2 \.b2-grupp-lista \.chip-bild\{width:36px;height:36px\}/);
+    assert.match(mobil, /\.butik2 \.b2-grupp-lista \.chip-bild\{width:36px;height:36px;margin-left:-10px\}/);
     assert.doesNotMatch(mobil.slice(0, mobil.indexOf("\n}\n")), /b2-rader|b2-vaxla|b2-fler/);
   });
 });

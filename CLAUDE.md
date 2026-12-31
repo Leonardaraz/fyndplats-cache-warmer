@@ -10892,6 +10892,8 @@ syskon? Det frågar också om sista raden i varje rutnät är full och om någon
 | Felsidan | texten i telefonens kant | sidmarginal |
 | /kopguider | varubilderna kapade upptill och nedtill på telefonen | hela varan |
 | /under-500-kr och /under-1000-kr | "Husdjur 34" som ensam rubrik utan knapp | "Allt i Husdjur" |
+| /for-dig-som/har-katt | sex varor i fyra spalter, fem av dem tunnlar | åtta, först klösträd, kattlåda och kattbo |
+| Startsidans löften och returens fem steg | en ensam ruta på sista raden | fulla rader |
 
 - **Kategorins bild** kommer ur menyns bildkarta (`components/kategori-bild.tsx`). Den hämtas en gång
   per sidvisning av sidhuvudet, så en ny lista kostar varken en hämtning eller plats i HTML:en.
@@ -10901,6 +10903,8 @@ syskon? Det frågar också om sista raden i varje rutnät är full och om någon
   blev tretton stod hålet där i sex veckor. Nu räknar stilen (`--s` i `app/butik/butik.css`).
 - ☠️ **`padding: 48px 0 30px` på en klass bredvid `.container` tar bort sidmarginalen.** Skriv
   `var(--sidkant)`.
+- **Bilderna hämtas senast 1,2 s efter att sidan laddat klart** (`forvarmMenyBilder`). Med 5 s såg den
+  som rullade direkt tomma rutor: webbläsaren blir inte ledig medan man rullar.
 - Fyra grindar i `npm test`: `lib/kategori-bild.test.ts` (varje länk till en kategori har en bild
   eller ett skrivet undantag), `lib/rutnat-hal.test.ts` (fulla rader för 8 till 20 avdelningar),
   `lib/sidkant.test.ts` och knappen i `lib/seo/pris-oversikt.test.ts`.

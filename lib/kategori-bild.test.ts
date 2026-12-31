@@ -92,7 +92,9 @@ describe("kategoriernas bilder", () => {
     const bild = las("components", "kategori-bild.tsx");
     assert.doesNotMatch(bild.replace(/^\/\/.*$/gm, ""), /hamtaMenyBilder|forvarmMenyBilder|useEffect|fetch\(/);
     assert.match(bild, /if \(!src && \(svar \|\| reserv\)\) return <>\{reserv\}<\/>;/);
-    // Den som startar hämtningen: sidhuvudets båda menyer, på varje sida.
+    // Den som startar hämtningen: sidhuvudets båda menyer, på varje sida, och senast
+    // 1,2 s efter att sidan laddat klart. Med 5 s såg den som rullade direkt tomma rutor.
+    assert.match(las("components", "use-meny-bilder.tsx"), /requestIdleCallback\(\(\) => void hamtaMenyBilder\(\), \{ timeout: 1200 \}\)/);
     for (const fil of ["meganav.tsx", "mobilenav.tsx"]) assert.match(las("components", fil), /forvarmMenyBilder\(\)/, fil);
   });
 });

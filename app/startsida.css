@@ -206,6 +206,13 @@
   .hem2 .uspitem{flex:0 0 auto;padding:11px 12px;font-size:var(--text-xs)}
 }
 
+/* Surfplatta: de fyra löftena ryms på en rad med lite mindre luft. Förut stod det
+   fjärde ensamt på en egen rad i 700–880 px (2026-12-31). */
+@media(min-width:601px) and (max-width:880px){
+  .hem2 .usprow{flex-wrap:nowrap}
+  .hem2 .uspitem{padding:11px 7px;gap:7px;font-size:var(--text-xs);white-space:nowrap}
+}
+
 /* ── Kategorierna: en bild var, åtta i stället för fyra ───────────── */
 .hem2 .katrad{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 18px}
 .hem2 .kat{display:block;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
