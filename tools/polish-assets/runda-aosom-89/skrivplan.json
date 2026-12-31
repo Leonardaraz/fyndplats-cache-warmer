@@ -33,7 +33,8 @@
    ],
    "kat": [
     "Trädgård & Utemöbler",
-    "Utemöbler"
+    "Utemöbler",
+    "Förvaringslådor"
    ],
    "sku": "FP-forvaringslada-stal-hjul-morkgra",
    "variantId": "258b7164-efd6-440d-aa7e-800286b5c6ef",
@@ -111,7 +112,8 @@
    ],
    "kat": [
     "Trädgård & Utemöbler",
-    "Utemöbler"
+    "Utemöbler",
+    "Hammockar"
    ],
    "sku": "FP-hammock-tresits-glasbord-svart",
    "variantId": "3235ca46-e41c-43cb-aedf-1dccaa4189d4",
@@ -150,7 +152,9 @@
    ],
    "kat": [
     "Möbler",
-    "Soffor & bäddsoffor"
+    "Soffor & bäddsoffor",
+    "Bäddsoffor",
+    "Hörnsoffor"
    ],
    "sku": "FP-hornbaddsoffa-forvaring-gra",
    "variantId": "9f862b4b-c79d-431d-92e2-de7c64fefaa7",
