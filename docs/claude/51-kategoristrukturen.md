@@ -4,7 +4,24 @@ Leonard 2026-12-30: "Dags att göra full audit på vår kategoristruktur om det 
 bärttre och att alla produkter o deras brödsmulor är på rätt kategori". Runda S20,
 `tools/polish-assets/runda-s20-kategoristruktur/`.
 
-**Läget: Leonard sa ja 2026-12-30. Går ut natten till 2027-01-01.** Ingenting är ändrat i Wix eller butiken än.
+**Ute sedan 2026-12-31 04:31 UTC** (motorns PR 1009, butikens PR 1008). Leonard sa ja den 30
+december och 05:05 svensk tid den 31: "allt mergas nu kategorierna också".
+
+| Steg | UTC | Resultat |
+|---|---|---|
+| Planen omräknad | 04:09 | 15 434 varor, 3 398 berörs. Tio länkar till och sex bort mer än dagen före, för nya varor |
+| `skapa` | 04:15–04:17 | 89 av 89 kategorier finns och syns |
+| `till` | 04:18–04:21 | 3 815 av 3 815 länkar |
+| Butikens deploy | 04:27–04:31 | Alla 89 sidor lästa på www: 200, rätt rubrik, egen titel, text, frågor och kort |
+| `bort` | 04:31–04:34 | 1 675 av 1 675 länkar |
+| `dolj` | 04:34–04:36 | Verktyg & Hemmafix och Bil & Cykel |
+
+- ☠️ **Förhandsbygget går inte att granska om det byggdes före `skapa`.** Varje driftsättning har
+  sin egen kopia av varukatalogen. De nya sidorna svarade 307 till /butik i förhandsvisningen,
+  för dess kopia var äldre än kategorierna. Bygg lokalt efter `till`, eller läs www efter deployen:
+  där byggs kopian om.
+- Butikens bygge tar tre och en halv minut i stället för tretton. Prissidorna räknas en gång per
+  katalog (`lib/per-katalog.ts` på `headless-site`).
 
 ## Så hänger det ihop
 
