@@ -80,7 +80,34 @@
   .butik2 .b2-avd:hover .b2-avd-namn{color:var(--brand)}
 }
 .butik2 .b2-avd:focus-visible .b2-avd-namn{color:var(--brand)}
-/* Den tolfte rutan: hela sortimentet i butikens mörka ton, utan bild. */
+/* Den sista rutan: hela sortimentet i butikens mörka ton, utan bild. Den tar de
+   spalter som är kvar i raden (--s), så att den aldrig slutar med ett hål. När
+   avdelningarna var elva var den tolfte rutan (4 + 4 + 4); med tretton stod halva
+   sista raden tom på datorn (2026-12-31, lib/rutnat-hal.test.ts).
+   Höjden räknas ur bredden, så att den är lika hög som grannens foto. */
+.butik2 .b2-avdrad{--g:18px}
+.butik2 .b2-avd-alla{--s:1;grid-column:span var(--s);container-type:inline-size}
+.butik2 .b2-avd-alla .b2-alla-yta{aspect-ratio:auto;min-height:120px;height:calc((75cqw - .75*var(--g)*(var(--s) - 1))/var(--s))}
+/* En bred ruta med bara en siffra var en svart yta: avdelningarnas bilder i en rad till höger. */
+.butik2 .b2-alla-bilder{display:none}
+@media(min-width:601px){
+  .butik2 .b2-alla-bilder{position:absolute;right:22px;bottom:22px;display:flex}
+  .butik2 .b2-alla-bilder .chip-bild{width:clamp(38px,8cqw,68px);height:clamp(38px,8cqw,68px);margin-left:-1.4cqw;box-shadow:0 0 0 3px var(--ink);transition:box-shadow .2s}
+  .butik2 .b2-avd-alla:hover .chip-bild,.butik2 .b2-avd-alla:focus-visible .chip-bild{box-shadow:0 0 0 3px var(--brand)}
+}
+@container (max-width:380px){.butik2 .b2-alla-bilder{display:none}}
+@media(min-width:1101px){
+  .butik2 .b2-avd-alla:nth-child(4n+1){--s:4}
+  .butik2 .b2-avd-alla:nth-child(4n+2){--s:3}
+  .butik2 .b2-avd-alla:nth-child(4n+3){--s:2}
+}
+@media(min-width:601px) and (max-width:1100px){
+  .butik2 .b2-avd-alla:nth-child(3n+1){--s:3}
+  .butik2 .b2-avd-alla:nth-child(3n+2){--s:2}
+}
+@media(max-width:600px){
+  .butik2 .b2-avd-alla:nth-child(2n+1){--s:2}
+}
 .butik2 .b2-alla-yta{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:6px;padding:22px;
   background:var(--ink);color:#fff;transition:background .2s}
 .butik2 .b2-alla-tal{font-family:var(--font-display),Georgia,serif;font-size:clamp(34px,3.6vw,46px);font-weight:600;line-height:1;
@@ -92,7 +119,7 @@
 /* ── Populärt just nu: brickor utan ram och utan knapp ───────────── */
 .butik2 .b2-populart{padding-top:44px}
 
-/* ── Registret: alla kategorier i text ───────────────────────────── */
+/* ── Registret: alla kategorier ──────────────────────────────────── */
 .butik2 .b2-registersek{background:var(--surface-1);border-top:1px solid var(--line)}
 /* GRUNDEN: spalter med rader av text. Den gäller prissidornas register
    (components/price-hub-page.tsx), som har få kategorier och en miniatyr på
@@ -150,7 +177,7 @@
   /* Knapparna: 40 px höga, som på telefonen. */
   .butik2 .b2-rader .b2-grupp-lista{grid-column:2/-1;grid-row:1;display:flex;flex-wrap:wrap;gap:8px;margin:-6px;padding:6px}
   .butik2 .b2-rader .b2-grupp-lista li{flex:0 0 auto;max-width:100%}
-  .butik2 .b2-rader .b2-grupp-lista a{justify-content:flex-start;gap:8px;min-height:40px;padding:0 15px;border:1px solid var(--line);
+  .butik2 .b2-rader .b2-grupp-lista a{justify-content:flex-start;gap:8px;min-height:40px;padding:0 15px 0 4px;border:1px solid var(--line);
     border-radius:var(--r-pill);background:#fff;font-weight:500;white-space:nowrap;transition:color .15s,border-color .15s}
   .butik2 .b2-rader .b2-grupp-lista a:hover,.butik2 .b2-rader .b2-grupp-lista a:focus-visible{border-color:var(--brand)}
   .butik2 .b2-rader .b2-sub-antal{font-weight:600}
@@ -221,7 +248,7 @@
   .butik2 .h2rad .h2lank{grid-column:2;grid-row:1}
   .butik2 .h2rad h2{grid-column:1/-1;grid-row:2}
   .butik2 .b2-avdsek{padding-bottom:16px}
-  .butik2 .b2-avdrad{gap:22px 12px}
+  .butik2 .b2-avdrad{gap:22px 12px;--g:12px}
   .butik2 .b2-avd-text{flex-direction:column;gap:2px;padding-top:9px}
   .butik2 .b2-avd-namn{font-size:var(--text-base)}
   .butik2 .b2-avd-tag{display:none}
@@ -237,8 +264,10 @@
     scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-padding-inline:var(--sidkant)}
   .butik2 .b2-grupp-lista::-webkit-scrollbar{display:none}
   .butik2 .b2-grupp-lista li{flex:0 0 auto}
-  .butik2 .b2-grupp-lista a{min-height:40px;padding:0 15px;border:1px solid var(--line);border-radius:var(--r-pill);background:#fff;
-    white-space:nowrap}
+  /* Bilden först i pillret, rund som det. Samma mått som på prissidorna (app/under-pris.css). */
+  .butik2 .b2-grupp-lista a{justify-content:flex-start;gap:9px;min-height:46px;padding:0 15px 0 5px;border:1px solid var(--line);
+    border-radius:var(--r-pill);background:#fff;white-space:nowrap}
+  .butik2 .b2-grupp-lista .chip-bild{width:36px;height:36px}
   .butik2 .b2-sub-antal{display:none}
   .butik2 .b2-tryggt ul{grid-template-columns:repeat(2,minmax(0,1fr))}
   .butik2 .b2-tryggt li{border-left:0;border-top:1px solid var(--line)}

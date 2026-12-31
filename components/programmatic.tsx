@@ -11,6 +11,8 @@ import { formatPrice } from "../lib/price-range";
 import { jsonLdString } from "../lib/seo";
 import type { ResolvedProduct, CrossLink } from "../lib/seo/programmatic";
 import { svepRad } from "../lib/seo/grannlankar";
+import { kategoriSlug } from "../lib/kategori-slug";
+import { KategoriBild } from "./kategori-bild";
 import { SHIMMER_BLUR } from "../lib/lqip";
 
 export function ProgSchemas({ schemas }: { schemas: object[] }) {
@@ -113,7 +115,7 @@ export function ProductSection({ p }: { p: ResolvedProduct }) {
     <article className="prog-prodsec">
       <a className="prog-prodsec-img" href={`/produkt/${p.slug}`} aria-label={p.name}>
         {p.img && (
-          <Image src={p.img} alt={p.name} fill sizes="(max-width:760px) 100vw, 280px" placeholder="blur" blurDataURL={SHIMMER_BLUR} style={{ objectFit: "cover" }} />
+          <Image src={p.img} alt={p.name} fill sizes="(max-width:760px) 100vw, 280px" placeholder="blur" blurDataURL={SHIMMER_BLUR} />
         )}
         <span className={`prog-badge ${ROLE_CLASS[p.role] || "prog-badge-good"}`}>{p.role}</span>
       </a>
@@ -162,13 +164,16 @@ export function ProgCrossLinks({
   svepbar?: boolean;
 }) {
   if (links.length === 0 && (!blogLinks || blogLinks.length === 0)) return null;
+  // Bild på alla knappar eller ingen: se lib/kategori-slug.ts.
+  const bilder = links.every((l) => kategoriSlug(l.href));
   return (
     <section className="sec prog-links-sec">
       <div className="container">
         <h2 className="prog-h2">{title}</h2>
         <div className={svepbar && svepRad(links.length) ? "prog-links prog-links-svep" : "prog-links"}>
           {links.map((l, i) => (
-            <a key={`l${i}`} className="prog-link-chip" href={l.href}>
+            <a key={`l${i}`} className={bilder ? "prog-link-chip prog-link-bild" : "prog-link-chip"} href={l.href}>
+              {bilder && <KategoriBild slug={kategoriSlug(l.href)!} klass="chip-bild" />}
               {l.label}
             </a>
           ))}

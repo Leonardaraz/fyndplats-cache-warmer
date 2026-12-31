@@ -11,6 +11,7 @@ import { trackSearch } from "../lib/analytics";
 import { productCountLabel, tusental } from "../lib/rating";
 import { rentNamn, type SokKategori } from "../lib/sok-kategorier";
 import { inomPris, lagstaPris, prisText } from "../lib/sok-pris";
+import { KategoriBild } from "./kategori-bild";
 
 export type SokData = {
   traffar: ListProduct[];
@@ -57,7 +58,7 @@ function Kategorier({ lista, etikett }: { lista: SokKategori[]; etikett: string 
     <nav className="sok-kategorier" aria-label="Kategorier som matchar sökningen">
       <span className="sok-kategorier-etikett">{etikett}</span>
       {lista.map((k) => (
-        <a key={k.slug} href={`/kategori/${k.slug}`}>{rentNamn(k.name)} <span aria-hidden="true">→</span></a>
+        <a key={k.slug} href={`/kategori/${k.slug}`}><KategoriBild slug={k.slug} />{rentNamn(k.name)} <span className="sok-kategorier-pil" aria-hidden="true">→</span></a>
       ))}
     </nav>
   );
@@ -228,7 +229,7 @@ export function SokVy({ q, data }: { q: string; data: SokData | "laddar" | "fel"
                   <div className="nf-cats-label">Populära kategorier</div>
                   <div className="nf-cats-row">
                     {klar.popularaKategorier.map((c) => (
-                      <a key={c.slug} href={`/kategori/${c.slug}`}>{rentNamn(c.name)}</a>
+                      <a key={c.slug} href={`/kategori/${c.slug}`}><KategoriBild slug={c.slug} />{rentNamn(c.name)}</a>
                     ))}
                   </div>
                 </div>

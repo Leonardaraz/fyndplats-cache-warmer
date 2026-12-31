@@ -16,6 +16,7 @@ import { rullaDirekt } from "./use-landa-vid-bilder";
 import { lasSokmarke, medSokmarke, utanSokmarke, type Sokmarke } from "../lib/sok-atervand";
 import { arPil, nastaIRutnat } from "../lib/sok-tangenter";
 import type { Fonster } from "../lib/sidminne";
+import { KategoriBild } from "./kategori-bild";
 
 // Hur många förslag vi visar (sökträffar + tomt-fält-lägets populära). 7, inte
 // 8: på mobil täckte Safaris bottenmeny "Visa alla resultat"-knappen när listan
@@ -1100,7 +1101,7 @@ export function SearchBox({ onNavigate, helskarm = false, bred = false }: {
               <div className="sugg-bred-grupp">
                 <div className="sugg-head">Kategorier</div>
                 {kategorier.map((k) => (
-                  <a key={k.slug} href={`/kategori/${k.slug}`} className={`sugg-bred-rad sugg-bred-kat${pavag === `/kategori/${k.slug}` ? " pavag" : ""}`} onPointerEnter={() => forhamta(`/kategori/${k.slug}`)} onClick={(e) => { e.preventDefault(); goKategori(k.slug); }}><Rutor storlek={16} /><span>{rentNamn(k.name)}</span><span className="sugg-bred-pil" aria-hidden="true">→</span></a>
+                  <a key={k.slug} href={`/kategori/${k.slug}`} className={`sugg-bred-rad sugg-bred-kat${pavag === `/kategori/${k.slug}` ? " pavag" : ""}`} onPointerEnter={() => forhamta(`/kategori/${k.slug}`)} onClick={(e) => { e.preventDefault(); goKategori(k.slug); }}><KategoriBild slug={k.slug} reserv={<Rutor storlek={16} />} /><span>{rentNamn(k.name)}</span><span className="sugg-bred-pil" aria-hidden="true">→</span></a>
                 ))}
               </div>
             )}
@@ -1192,7 +1193,7 @@ export function SearchBox({ onNavigate, helskarm = false, bred = false }: {
               ))}
               {/* Sökläget: kategorierna står här som chips, så att varorna får raderna under. */}
               {rutnat && kategorier.map((k) => (
-                <a key={k.slug} href={`/kategori/${k.slug}`} className={`sugg-chip sugg-chip-kat${pavag === `/kategori/${k.slug}` ? " pavag" : ""}`} onTouchStart={() => forhamta(`/kategori/${k.slug}`)} onClick={(e) => { e.preventDefault(); goKategori(k.slug); }}><Rutor storlek={14} />{rentNamn(k.name)}</a>
+                <a key={k.slug} href={`/kategori/${k.slug}`} className={`sugg-chip sugg-chip-kat${pavag === `/kategori/${k.slug}` ? " pavag" : ""}`} onTouchStart={() => forhamta(`/kategori/${k.slug}`)} onClick={(e) => { e.preventDefault(); goKategori(k.slug); }}><KategoriBild slug={k.slug} reserv={<Rutor storlek={14} />} />{rentNamn(k.name)}</a>
               ))}
             </div>
           )}
@@ -1226,7 +1227,7 @@ export function SearchBox({ onNavigate, helskarm = false, bred = false }: {
               role="option"
               aria-selected={j === active}
             >
-              <span className="sugg-kat-ikon" aria-hidden="true"><Rutor /></span>
+              <KategoriBild slug={k.slug} klass="sugg-img sugg-kat-bild" reserv={<span className="sugg-kat-ikon" aria-hidden="true"><Rutor /></span>} />
               <span className="sugg-name">{rentNamn(k.name)}</span>
               <span className="sugg-kat-pil" aria-hidden="true">→</span>
             </a>

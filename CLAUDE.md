@@ -10873,3 +10873,37 @@ får ändra i dem, och bara uträkningar som enbart beror på varorna och katego
 **Provat:** 4 560 prov. Alla 298 kategorisidor lästa i ett lokalt bygge där planen låg som en
 låtsasdel i `lib/products.ts`: 89 nya texter på plats, inga dubbla titlar, inga trasiga länkar.
 Menyn på dator och mobil, brödsmulan på 360, 390 och 1 366 px.
+
+## Granskning av luckor på hela sajten (Leonard 2026-12-31)
+
+"Gör audit att det inte finns andra sånna buggar hur kunde du missa det där", om menyn där bara
+en del av kategorierna hade bild. Varje sidtyp, alla 298 kategorisidor och 72 varusidor lästes i
+518, 820 och 1 366 px. Provet frågar en sak om varje lista: har alla rader samma delar som sina
+syskon? Det frågar också om sista raden i varje rutnät är full och om någon text når skärmkanten.
+
+| Var | Fel | Nu |
+|---|---|---|
+| /butik, "Alla kategorier" | 285 kategorier utan bild | bild på alla, som på prissidorna |
+| "Utforska fler avdelningar" på varu- och kategorisidor | bara namn | bild på alla |
+| Sökfältets, söksidans och felsidans kategorier | ett tecken eller bara namn | kategorins bild |
+| /butik på datorn | halva sista raden tom: 13 avdelningar + 1 ruta i 4 spalter | sista rutan fyller raden |
+| /omoss | två hål i rutnätet (13 i 5 spalter) | samma ruta som på /butik |
+| Sidfoten, alla sidor | kant i kant på surfplatta, 26 px utanför på datorn | i linje med sidan |
+| Felsidan | texten i telefonens kant | sidmarginal |
+| /kopguider | varubilderna kapade upptill och nedtill på telefonen | hela varan |
+| /under-500-kr och /under-1000-kr | "Husdjur 34" som ensam rubrik utan knapp | "Allt i Husdjur" |
+
+- **Kategorins bild** kommer ur menyns bildkarta (`components/kategori-bild.tsx`). Den hämtas en gång
+  per sidvisning av sidhuvudet, så en ny lista kostar varken en hämtning eller plats i HTML:en.
+- ☠️ **En rad har bild på alla knappar eller ingen.** Raderna där köpguider och prissidor är
+  blandade med kategorier är text (`lib/kategori-slug.ts`).
+- ☠️ **Räkna aldrig rutor för hand.** Den sista rutan på /butik ritades för elva avdelningar. När de
+  blev tretton stod hålet där i sex veckor. Nu räknar stilen (`--s` i `app/butik/butik.css`).
+- ☠️ **`padding: 48px 0 30px` på en klass bredvid `.container` tar bort sidmarginalen.** Skriv
+  `var(--sidkant)`.
+- Fyra grindar i `npm test`: `lib/kategori-bild.test.ts` (varje länk till en kategori har en bild
+  eller ett skrivet undantag), `lib/rutnat-hal.test.ts` (fulla rader för 8 till 20 avdelningar),
+  `lib/sidkant.test.ts` och knappen i `lib/seo/pris-oversikt.test.ts`.
+
+**Varför det missades.** Prov och mått frågade om det som ändrats stämde med planen, och planen sa
+"utan bild". Ingen fråga löd: ser alla rader i samma lista likadana ut? Ställ den om varje ny lista.
