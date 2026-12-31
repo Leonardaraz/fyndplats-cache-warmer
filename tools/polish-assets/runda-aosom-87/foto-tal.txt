@@ -1,0 +1,13 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+0c1a6fd0 2019 Jordbruksverkets föreskrift SJVFS 2019:15 (L 80): klassen för skallängd 16-20 cm, golvyta 0,5 m2 och höjd 30 cm; värmeplats högst 50 grader
+0c1a6fd0 15 Jordbruksverkets föreskrift SJVFS 2019:15 (L 80): klassen för skallängd 16-20 cm, golvyta 0,5 m2 och höjd 30 cm; värmeplats högst 50 grader
+0c1a6fd0 80 Jordbruksverkets föreskrift SJVFS 2019:15 (L 80): klassen för skallängd 16-20 cm, golvyta 0,5 m2 och höjd 30 cm; värmeplats högst 50 grader
+0c1a6fd0 16 Jordbruksverkets föreskrift SJVFS 2019:15 (L 80): klassen för skallängd 16-20 cm, golvyta 0,5 m2 och höjd 30 cm; värmeplats högst 50 grader
+0c1a6fd0 20 Jordbruksverkets föreskrift SJVFS 2019:15 (L 80): klassen för skallängd 16-20 cm, golvyta 0,5 m2 och höjd 30 cm; värmeplats högst 50 grader
+0c1a6fd0 0,5 Jordbruksverkets föreskrift SJVFS 2019:15 (L 80): klassen för skallängd 16-20 cm, golvyta 0,5 m2 och höjd 30 cm; värmeplats högst 50 grader
+0c1a6fd0 30 Jordbruksverkets föreskrift SJVFS 2019:15 (L 80): klassen för skallängd 16-20 cm, golvyta 0,5 m2 och höjd 30 cm; värmeplats högst 50 grader
+0c1a6fd0 50 Jordbruksverkets föreskrift SJVFS 2019:15 (L 80): klassen för skallängd 16-20 cm, golvyta 0,5 m2 och höjd 30 cm; värmeplats högst 50 grader
+93a7dada 150 sittbredden avläst i måttbilden, position 3
+93a7dada 55 sittdjupet avläst i måttbilden, position 3
+93a7dada 201 takets bredd avläst i måttbilden, position 3
+93a7dada 118 takets djup avläst i måttbilden, position 3
