@@ -4,17 +4,18 @@ Leonard 2026-12-30: full granskning av kategoristrukturen, varorna och brödsmul
 att våra ändringar ska leda till förbättrad seo o inte tapp". Bakgrunden och reglerna står i
 `docs/claude/51-kategoristrukturen.md`.
 
-**Läget: Leonard sa ja 2026-12-30. Körs natten till 2027-01-01 02:00 UTC.** Ingenting är skrivet i Wix än.
+**Läget: Leonard sa ja 2026-12-30, och 2026-12-31 05:05 svensk tid: "allt mergas nu kategorierna
+också".** Planen är omräknad 04:09 UTC den 31 december.
 
 ## Planen
 
 | Vad | Antal |
 |---|--:|
-| Varor i butiken, alla genomgångna | 15 354 |
+| Varor i butiken, alla genomgångna | 15 434 |
 | Nya sidor | 88, och Bil & Cykel som blir Cyklar & cykeltillbehör |
-| Varor som berörs | 3 389 |
-| Nya länkar | 3 805 |
-| Länkar som tas bort | 1 669 |
+| Varor som berörs | 3 398 |
+| Nya länkar | 3 815 |
+| Länkar som tas bort | 1 675 |
 | Kategorier som döljs när de är tomma | 2 |
 
 Ingen gammal adress försvinner utom Verktyg & Hemmafix och Bil & Cykel. De hade inga klick från
