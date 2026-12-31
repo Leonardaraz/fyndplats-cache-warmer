@@ -91,6 +91,28 @@ Workflowen "Kategorikoll" räknar vilka synliga varor som saknar kategorin som n
 med samma regel som stoppar poleringen. Efter planen saknar 69 av 15 354 varor den, och alla är
 medvetna undantag (pop-up-tält i Partytält, spännband till båttrailer, gravyrskruvstäd).
 
+### ☠️ Kollen såg bara två slag av kategorier (2026-12-31)
+
+Leonard samma dag, om menyn: "Gör audit att det inte finns andra sånna buggar hur kunde du missa
+det där". Efter runda S20 skrev jag att alla varor var genomgångna. 129 låg ändå fel: två
+domkrafter under Cyklar, en kaffeurna under glassmaskiner, träningsskor under arbetskläder,
+dieselpumpar som bara stod i verkstadsutrustning.
+
+- **Orsaken.** Spärren kände igen kategorier med ett enda ord i namnet (Vinschar) och de 88
+  sorterna från S20 (`typregler.ts`). Ungefär hundra äldre kategorier med flera ord ("Domkrafter
+  & billyftar", "Takräcken & lastbärare") hade ingen regel alls. En vara i dem kunde ligga var som
+  helst utan att något sa ifrån, och kollen rapporterade 69 undantag som om det vore allt.
+- **Rättelsen.** `lib/polish/namnregler.ts` har en regel för varje äldre kategori där namnet säkert
+  avgör. Orden är mätta mot alla 15 354 varunamn: ett ord som bara ofta stämmer står inte där.
+  Med de reglerna saknar 170 varor sin kategori före runda S21 och 69 efter, samma medvetna
+  undantag som förut.
+- **Så hittades resten.** Reglerna fångar inte allt. Två prov till: varans närmaste grannar (varorna
+  med mest lika namn ligger i en annan kategori) och huvudordet som är ensamt i sin kategori.
+- **En kategori utan regel är inte kontrollerad.** Skriv aldrig "alla varor är genomgångna" ur en
+  koll utan att ha räknat vilka kategorier den faktiskt prövar.
+
+Flytten är runda S21 (`tools/polish-assets/runda-s21-fel-hylla`): 129 varor, inga nya sidor.
+
 ☠️ Till runda S20 hade motorn en kopia av butikens brödsmuleregel. Kopian byttes 2026-11-05,
 men butikens PR 860 släpptes aldrig, så kollen mätte i två månader en regel som inte fanns.
 Butikens regel bor nu bara i butiken (`lib/breadcrumb-category.ts`).

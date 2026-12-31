@@ -72,7 +72,7 @@ export const TYPREGLER: readonly Typregel[] = [
   { kategori: "Fågelmatare & fladdermusholkar", avdelning: "Trädgård & Utemöbler", ord: /fågelmat|fågelholk|fladdermus|fågelbad|fågelbord/ },
   { kategori: "Hönsnät & stängsel", avdelning: "Trädgård & Utemöbler", samling: "Staket & grindar", ord: /hönsnät|trådnät|stängsel|metallnät|kedjelänk|plastnät|nätstaket|elband/, inte: /murgrön|silt|insynsskydd/ },
   { kategori: "Solcellslampor", avdelning: "Trädgård & Utemöbler", samling: "Trädgårdsdekor & Belysning", ord: /solcells(lamp|lykt|gat)|gatubelysning|solcellslyktor/ },
-  { kategori: "Växtlampor & inomhusodling", avdelning: "Trädgård & Utemöbler", samling: "Växthus & Odling", ord: /växtlamp|odlingstält|odlingslampa|hydropon/, hela: /växthylla med odlingslamp|inomhusväxthus med växtlamp/ },
+  { kategori: "Växtlampor & inomhusodling", avdelning: "Trädgård & Utemöbler", samling: "Växthus & Odling", ord: /växtlamp|odlingstält|odlingslampa|hydropon/, hela: /växthylla med odlingslamp|inomhusväxthus med (växt|odlings)lamp/ },
   // Bygg & Renovering
   { kategori: "Ledstänger & trappräcken", avdelning: "Bygg & Renovering", samling: "Trall & räcken", ord: /ledst[åä]ng|trappräcke|trappledst|smidesjärnsräcke/, inte: /spa och badtunna|pool/ },
   { kategori: "Handfat & tvättställ", avdelning: "Bygg & Renovering", ord: /handfat/, inte: /blandare|handfatskran|skåp|mobilt/ },
@@ -113,7 +113,7 @@ export const TYPREGLER: readonly Typregel[] = [
   { kategori: "Vattenpass & lasrar", avdelning: "Verktyg & Maskiner", samling: "Handverktyg", ord: /rotationslaser|lasernivå|krysslaser|korslinje|punktlaser|vattenpass|laserstativ/ },
   { kategori: "Skruvstäd & städ", avdelning: "Verktyg & Maskiner", samling: "Handverktyg", ord: /skruvstäd|skruvstycke|(?<![a-zåäöéü0-9])städ(?![a-zåäöéü0-9])|enkelhornsstäd|hornstäd|smedsstäd|stålstäd/, inte: /för rör|rörskruv|rör på/ },
   { kategori: "Säckkärror & transportvagnar", avdelning: "Verktyg & Maskiner", samling: "Lyft & transport", ord: /säckkärr|sackkärr|säckvagn|plattformsvagn|trappvagn|skjutvagn|handkärr|handtruck|gipsvagn|panelvagn|möbeldolly|möbelvagn|transportvagn/, inte: /barn|trädgård|festival|nätsidor|shoppingvagn/ },
-  { kategori: "Telfrar & lyftblock", avdelning: "Verktyg & Maskiner", samling: "Lyft & transport", ord: /telfer|lyftblock|talja|lyftanordning|balkvagn/, hela: /elektrisk lyftvinsch|^(bärbar )?elvinsch (230 v|250 kg|499 kg|1000 kg)|^löpvagn för lyftblock/ },
+  { kategori: "Telfrar & lyftblock", avdelning: "Verktyg & Maskiner", samling: "Lyft & transport", ord: /telfer|lyftblock|talja|lyftanordning|balkvagn|spaklyft/, hela: /elektrisk lyftvinsch|^(bärbar )?elvinsch (230 v|250 kg|499 kg|1000 kg)|^löpvagn för lyftblock/ },
   { kategori: "Lyftbord & pallyftare", avdelning: "Verktyg & Maskiner", samling: "Lyft & transport", ord: /lyftbord|palltruck|pallstaplare|staplare/, inte: /motorcykel/ },
   { kategori: "Inspektionskameror & endoskop", avdelning: "Verktyg & Maskiner", ord: /endoskop|inspektionskamera|avloppskamera|rörinspektion/ },
   // Bil & Garage
@@ -121,9 +121,9 @@ export const TYPREGLER: readonly Typregel[] = [
   { kategori: "Bensindunkar & bränsletankar", avdelning: "Bil & Garage", ord: /bensindunk|bränsle(tank|dunk|vagn|behåll)|dieseltank|säkerhetsdunk|dieselvagn|dieselcaddy|bensintank|båtbränsletank/ },
   { kategori: "Elbilsladdare & laddkablar", avdelning: "Bil & Garage", samling: "Elbilsladdning & solenergi", ord: /elbilsladd|laddbox|laddstation|laddkabel/, inte: /elstängsel|solcell/, hela: /typ 2.*(kw|elbil|16 a|32 a)/ },
   { kategori: "Bilstereo & subwoofers", avdelning: "Bil & Garage", samling: "Biltillbehör", ord: /subwoofer|bilförstärk|carplay/, hela: /carplay/ },
-  { kategori: "MC-lyftar & mc-tillbehör", avdelning: "Bil & Garage", ord: /motorcykel(lyft|ställ|stöd|stativ|toppbox|väska|domkraft|chock|skärm|skydd)|mc-lyft|sadelväsk/, inte: /barn|leksak|byggsats|cykel wild|dubbel cykel/, hela: /lyftbord för motorcykel|toppbox.*motorcykel|baksätesväska för motorcykel|bakväska.*motorcykel|sidoväskor.*motorcykel/ },
+  { kategori: "MC-lyftar & mc-tillbehör", avdelning: "Bil & Garage", ord: /motorcykel(lyft|ställ|stöd|stativ|toppbox|väska|domkraft|chock|skärm|skydd)|mc-lyft|sadelväsk|paddockstöd|depåstöd/, inte: /barn|leksak|byggsats|cykel wild|dubbel cykel/, hela: /lyftbord för motorcykel|toppbox.*motorcykel|baksätesväska för motorcykel|bakväska.*motorcykel|sidoväskor.*motorcykel/ },
   { kategori: "Lagerhyllor & garagehyllor", avdelning: "Bil & Garage", samling: "Garageinredning", ord: /garagehyll|lagerhyll|förvaringshyll/, inte: /badrum|barn|kök|tvättmaskin|skafferi|dörr|ved/ },
-  { kategori: "Arbetsbänkar", avdelning: "Bil & Garage", samling: "Garageinredning", ord: /arbetsbänk|verkstadsbänk/, inte: /barn|rostfri/ },
+  { kategori: "Arbetsbänkar", avdelning: "Bil & Garage", samling: "Garageinredning", ord: /arbetsbänk|verkstadsbänk/, inte: /barn|rostfri/, hela: /^höj- och sänkbar arbetsbänk/ },
   // Sport & Fritid
   { kategori: "Kajak & SUP", avdelning: "Sport & Fritid", samling: "Båt & vattensport", ord: /kajak|paddleboard|paddelbräda|stand up/, inte: /lastbilsställ|bogser/, hela: /kajakställ/ },
   // Bygg & Renovering
