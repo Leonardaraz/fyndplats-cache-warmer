@@ -1925,3 +1925,30 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 - `ffeb875f` fiolset: de bruna färgvalen har inga egna bilder (familjeregeln).
 - `961b2604` digital avläsning: bilderna bär AI-märkning och engelsk rubrik.
 - `9fd7afc5` rullpall: utkastet har noll bilder.
+
+## Utkast som hålls efter genomgången 2026-12-31
+
+- `5b8f292b` `b13b8d06` elvaror utan angiven spänning.
+- `f6d176df` `e855c729` `e689669b` amerikansk kontakt eller sladd.
+- `d7bdbcb1` `d0420b4c` `cdd66b33` `619b7a20` `5594bc23` `fae14e8e` `68eacd36` `5c4b0352` `6644e012` `5608a123` `293c0d66` `d2629437` `994b7777` `707c495e` märkskylten visar 60 Hz.
+- `47a7dc86` kylbox till bil: energimärkningen saknas i källan.
+- `b4debc2c` `e077b32d` `5fed21fc` koldioxidlaser i klass 4, väntar på Leonards beslut.
+- `1fd9f1c8` `5f41fa71` rattar till fordon, väntar på Leonards beslut.
+- `71ca7809` `feb5e537` `4f80de9d` `bd50ecf1` dyktuber, väntar på Leonards beslut.
+- `e2644b25` `9553a4a5` räddningsstativ med trefot, väntar på Leonards beslut.
+- `8b6f9754` arboristrep, väntar på Leonards beslut.
+- `e9c51fe3` `08877445` skyddsskor med stålhätta utan CE-märkning i källan.
+- `0074d10f` sänggrind till småbarn, väntar på Leonards beslut.
+- `885f1fcb` destillator med värmeplatta: jämför spritapparatregeln, väntar på Leonards beslut.
+- `d9984a38` passformen anges bara med leverantörens egna modellnummer.
+- `dc705526` slangdiametern säger emot sig mellan valens namn och specifikationen och bilden.
+- `30f45935` tre olika skåpmodeller på en sida (familjeregeln).
+- `40a17cd6` kamouflagevalen har inga egna bilder.
+- `43db50b8` ställ med olika kapacitet och utförande på en sida (familjeregeln).
+- `86b9221b` måtten säger emot varandra, och valet är ett gränsfall i familjeregeln (Ark).
+- `0b926039` gränsfall i familjeregeln (Form): tre former med olika maxlast, samma grupp som `dca535bd`.
+- `5c422907` `09b07106` `194f0e4f` `9653602a` gränsfall i familjeregeln (Material), väntar på Leonards beslut.
+- `8248be25` prisavvikelse: valet 80 cm kostar 3 829 kr och 120 cm 1 459 kr, och det är två olika bord.
+- `b9cb4d1d` tvåpack golvställ och åttapack väggställ på samma sida (familjeregeln).
+- `4017788a` samma vara som den publicerade `64c2c279`.
+- `8662140e` bara fyra unika bilder.

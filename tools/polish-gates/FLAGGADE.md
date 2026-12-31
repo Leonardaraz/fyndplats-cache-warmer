@@ -7193,3 +7193,8 @@ beslut — se den samlade frågan om detta.
 - `944ec1db` `a0010907` `9ef72cf4` bollkastare för hund: amerikansk nätadapter i lådan, väntar på Leonards beslut.
 - `efdaa563` `2e854898` `5ce1c7ed` djurbostäder: faller i djurbostadsgrinden (FAIL). Pensioneras först efter Leonards ja.
 - `b63d9c17` `cbe4e749` `dc7f9e55` `52704c29` `6445e19e` djurbostäder: djurbostadsgrinden säger HOLD, kvar som utkast.
+
+## Utkast och sidor att se över efter genomgången 2026-12-31
+
+- `54c60162` `a52a96c7` `fec1f9b8` AliExpress-utkast (handpan, klinkerskärare, spännband): poleras inte.
+- `93a7dada` källan för den khakifärgade hammocken anger sittdynan 116 × 51,5 cm, sidan säger sittbredd 150 cm och djup 55 cm för båda färgerna. Bilderna visar samma konstruktion.
