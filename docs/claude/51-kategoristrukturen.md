@@ -15,6 +15,7 @@ december och 05:05 svensk tid den 31: "allt mergas nu kategorierna också".
 | Butikens deploy | 04:27–04:31 | Alla 89 sidor lästa på www: 200, rätt rubrik, egen titel, text, frågor och kort |
 | `bort` | 04:31–04:34 | 1 675 av 1 675 länkar |
 | `dolj` | 04:34–04:36 | Verktyg & Hemmafix och Bil & Cykel |
+| Google-flödet läst | 05:41 | 19 145 rader före och efter, inga id:n borta, ingen rad utan kategori. 134 varor fick en Google-kategori som var fel eller för grov; de rättas i PR 1011 |
 
 - ☠️ **Förhandsbygget går inte att granska om det byggdes före `skapa`.** Varje driftsättning har
   sin egen kopia av varukatalogen. De nya sidorna svarade 307 till /butik i förhandsvisningen,
