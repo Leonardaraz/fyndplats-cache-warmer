@@ -24,10 +24,13 @@ describe("sidefoden", () => {
   });
 
   it("de seks betalingsmærker står på én række eller tre og tre, aldrig fem og én", () => {
-    // Rækken er 352 px med MobilePay (73 + 4 × 46 + 60 + 5 × 7). I Sverige er den 325.
-    assert.match(css, /@container \(max-width:356px\)\{\s*\.fpay \.paymarks\{display:grid;grid-template-columns:repeat\(3,60px\);justify-content:start\}\s*\.fpay \.paymarks \.pay\{width:100%\}\s*\.fpay \.paymarks \.dk-pay-mobilepay\.dk-pay-mobilepay\{width:100%;padding:0;font-size:10\.5px\}/);
-    // Varesiden på de smalleste telefoner: 324 px på en skærm på 360.
-    assert.match(css, /@media\(max-width:387px\)\{\s*\.pdp-actions \.paymarks\{gap:4px\}\s*\.paymarks \.dk-pay-mobilepay\.dk-pay-mobilepay\{padding:0 4px;font-size:10\.5px\}/);
+    // Mærkerne måler selv deres plads, så det gælder i sidefoden, på varesiden og i kassen,
+    // også når spalten er smal på en bred skærm (tavlen). Rækken er 352 px, tæt 324 px.
+    const maerker = laes("components", "dk", "betalingsmaerker.tsx");
+    assert.match(maerker, /<div className="dk-maerker">\s*<ul className="paymarks"/);
+    assert.match(css, /\.dk-maerker\{container:dk-maerker\/inline-size;width:100%\}/);
+    assert.match(css, /@container dk-maerker \(max-width:353px\)\{\s*\.dk-maerker \.paymarks\.paymarks\{display:flex;gap:4px\}\s*\.dk-maerker \.paymarks \.dk-pay-mobilepay\.dk-pay-mobilepay\{padding:0 4px;font-size:10\.5px\}/);
+    assert.match(css, /@container dk-maerker \(max-width:325px\)\{\s*\.dk-maerker \.paymarks\.paymarks\{display:grid;grid-template-columns:repeat\(3,62px\);gap:7px\}\s*\.dk-maerker \.paymarks \.pay\.pay\{width:100%\}/);
   });
 
   it("den nederste linje står i to rækker på tavlen, for adressen er længere end i Sverige", () => {

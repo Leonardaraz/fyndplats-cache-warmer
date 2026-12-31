@@ -10733,8 +10733,9 @@ det svenska bygget. Allt nytt är alltså stängt tills någon lägger dit en fi
 28. **Inga hål** (`lib/dk/huller.test.ts`): startsidan visar fyra guider, inte tre, `/om-os`
     visar alla avdelningar med en sista ruta som fyller raden, och sidfoten har den svenska
     butikens platser på telefonen och tre spalter på surfplattan. ☠️ MobilePay är bredare än
-    de andra betalmärkena, så raden är 352 px här mot 325 i Sverige. Räkna med det när ett
-    märke läggs till.
+    de andra betalmärkena, så raden är 352 px här mot 325 i Sverige. Därför mäter märkena
+    själva sin plats (`.dk-maerker` i `app/dk.css`), i stället för skärmens bredd: spalten på
+    varusidan är smal också på en surfplatta. Räkna om gränserna när ett märke läggs till.
 
 Språket vaktas av `lib/dk/sprog.test.ts`: varje text i koden som en kund kan se
 läses, och en svensk bokstav eller ett vanligt svenskt ord fäller provet. Loggar,

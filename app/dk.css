@@ -8,16 +8,18 @@
   .fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .fgrid>.fbrandblock{grid-column:1/-1}
 }
-/* De seks betalingsmærker: 352 px på én række med MobilePay (325 i Sverige), ellers tre og
-   tre. På de smalleste telefoner stod Klarna alene på anden række. */
-@container (max-width:356px){
-  .fpay .paymarks{display:grid;grid-template-columns:repeat(3,60px);justify-content:start}
-  .fpay .paymarks .pay{width:100%}
-  .fpay .paymarks .dk-pay-mobilepay.dk-pay-mobilepay{width:100%;padding:0;font-size:10.5px}
+/* De seks betalingsmærker måler selv deres plads (components/dk/betalingsmaerker.tsx), i
+   sidefoden, på varesiden og i kassen. Rækken er 352 px med MobilePay (325 i Sverige), tæt
+   324 px, og ellers står de tre og tre. Klarna stod alene på anden række på smalle
+   telefoner og i den smalle spalte på tavlen. */
+.dk-maerker{container:dk-maerker/inline-size;width:100%}
+@container dk-maerker (max-width:353px){
+  .dk-maerker .paymarks.paymarks{display:flex;gap:4px}
+  .dk-maerker .paymarks .dk-pay-mobilepay.dk-pay-mobilepay{padding:0 4px;font-size:10.5px}
 }
-@media(max-width:387px){
-  .pdp-actions .paymarks{gap:4px}
-  .paymarks .dk-pay-mobilepay.dk-pay-mobilepay{padding:0 4px;font-size:10.5px}
+@container dk-maerker (max-width:325px){
+  .dk-maerker .paymarks.paymarks{display:grid;grid-template-columns:repeat(3,62px);gap:7px}
+  .dk-maerker .paymarks .pay.pay{width:100%}
 }
 /* Nederste linje: med adresse og momsnummer er den for lang til én række på tavlen. */
 @media(min-width:761px) and (max-width:1000px){
