@@ -117,6 +117,7 @@ test("gångertecknet är ett gångertecken, inte bokstaven x", () => {
 
 test("ett tal delas inte från ordet det räknar", () => {
   for (const ord of ["timmar", "dagar", "arbetsdagar", "minuter", "veckor", "månader", "år", "personer", "st"]) assert.equal(synligt(hartMellanslag(`inom 24 ${ord}.`)), `inom 24_${ord}.`);
+  for (const ord of ["dagars öppet köp", "års garanti", "timmars svarstid", "kronor"]) assert.equal(synligt(hartMellanslag(`har 30 ${ord}`)), `har 30_${ord}`);
   assert.equal(hartMellanslag("7 dagarna"), "7 dagarna");
 });
 

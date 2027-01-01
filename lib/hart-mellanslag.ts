@@ -4,7 +4,7 @@
 // Bara utseendet: texten görs om där den ritas. Den som går till Google, till ett mejl eller
 // sparas ska stå som den är skriven. En hel sida: hartNod i lib/hart-nod.ts.
 
-const ENHET = "kr|km/h|mm/s|cm|mm|km|m²|m³|m|kg|g|dl|cl|ml|liter|lux|lumen|kWh|Wh|kW|W|V|Ah|A|MHz|Hz|K|Nm|bar|hk|tum|ton|°C|°|%|st|personer|minuter|timmar|dagar|arbetsdagar|veckor|månader|år";
+const ENHET = "kr|km/h|mm/s|cm|mm|km|m²|m³|m|kg|g|dl|cl|ml|liter|lux|lumen|kWh|Wh|kW|W|V|Ah|A|MHz|Hz|K|Nm|bar|hk|tum|ton|°C|°|%|st|personer|kronor|(?:minuter|timmar|dagar|arbetsdagar|veckor|månader|år)s?";
 /** "1000 kr" i en mall bredvid "1 000 kr" i en annan: på sidan står beloppet på ett sätt. */
 const HOPSKRIVET = /(^|[^\d.,:\u00a0 ]|[^\d][ \u00a0])(\d{1,3})(\d{3}) kr(?![\wåäöÅÄÖ])/g;
 const TUSENTAL = /(\d) (?=\d{3}(?![\wåäöÅÄÖ]))/g;
