@@ -571,10 +571,14 @@ function hej(f: Faktura): string {
  * Ett mellanslag före en siffra blir ett hårt mellanslag, så att ett
  * kontonummer aldrig delas mellan två rader. Det första fakturamejlet bröt
  * kontonumret mellan två siffergrupper (2026-10-14). Värdet får fortfarande
- * brytas efter ett komma eller mellan två ord.
+ * brytas efter ett komma eller mellan två ord. Ett bindestreck i ett nummer är
+ * också ett ställe där raden får brytas ("Bankgiro 999-" och "0000"), så
+ * numret står i en egen ruta. Tecknet byts inte: numret ska gå att kopiera.
  */
-function utanRadbrytForeSiffra(html: string): string {
-  return html.replace(/ (?=\d)/g, "&nbsp;");
+function utanRadbrytISiffror(html: string): string {
+  return html
+    .replace(/ (?=\d)/g, "&nbsp;")
+    .replace(/\d+(?:&nbsp;\d+)*(?:-\d+)+/g, '<span style="white-space:nowrap;">$&</span>');
 }
 
 function sammanfattning(rader: [string, string][]): string {
@@ -583,21 +587,28 @@ ${rader
   .map(
     ([etikett, varde], i) => `  <tr>
     <td style="padding:${i === 0 ? 14 : 6}px 16px ${i === rader.length - 1 ? 14 : 6}px 16px;${LITEN}">${escapeHtml(etikett)}</td>
-    <td align="right" style="padding:${i === 0 ? 14 : 6}px 16px ${i === rader.length - 1 ? 14 : 6}px 16px;font-size:15px;font-weight:700;color:${b.ink};">${utanRadbrytForeSiffra(escapeHtml(varde))}</td>
+    <td align="right" style="padding:${i === 0 ? 14 : 6}px 16px ${i === rader.length - 1 ? 14 : 6}px 16px;font-size:15px;font-weight:700;color:${b.ink};">${utanRadbrytISiffror(escapeHtml(varde))}</td>
   </tr>`,
   )
   .join("\n")}
 </table>`;
 }
 
+/** Varorna med priset till höger, som i butikens ordermejl. */
 function varulista(f: Faktura): string {
-  return f.rader
-    .map(
-      (r) => `<p style="margin:0 0 6px 0;font-size:14px;line-height:1.5;color:${b.ink};">${r.antal} × ${escapeHtml(r.benamning)}${
-        r.detaljer.length ? ` <span style="${LITEN}">(${escapeHtml(r.detaljer.join(", "))})</span>` : ""
-      } <span style="white-space:nowrap;font-weight:600;">${escapeHtml(kronor(r.beloppOre))}</span></p>`,
-    )
-    .join("\n");
+  const cell = `padding:10px 0;border-bottom:1px solid ${b.line};font-size:14px;line-height:1.5;color:${b.ink};`;
+  return `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 4px 0;">
+${f.rader
+  .map(
+    (r) => `  <tr>
+    <td style="${cell}padding-right:16px;">${r.antal} × ${escapeHtml(r.benamning)}${
+      r.detaljer.length ? `<br /><span style="${LITEN}">${escapeHtml(r.detaljer.join(", "))}</span>` : ""
+    }</td>
+    <td align="right" valign="top" style="${cell}white-space:nowrap;font-weight:700;">${escapeHtml(kronor(r.beloppOre))}</td>
+  </tr>`,
+  )
+  .join("\n")}
+</table>`;
 }
 
 /** Mejlet som bär fakturan. PDF:en ligger som bilaga. */
@@ -663,7 +674,7 @@ export function kvittoMejl(f: Faktura, betaldDatum: string): KundMejl {
 <p style="${P}">${escapeHtml(inledning)}</p>
 ${sammanfattning([
   ["Betalt", belopp],
-  ["varav moms", kronor(f.moms.reduce((s, m) => s + m.ore, 0))],
+  ["Varav moms", kronor(f.moms.reduce((s, m) => s + m.ore, 0))],
   ["Betalningsdatum", betaldDatum],
   [f.kassakop ? "Order" : "Faktura", f.nummer],
 ])}

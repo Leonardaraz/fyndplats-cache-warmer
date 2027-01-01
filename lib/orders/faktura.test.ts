@@ -168,9 +168,21 @@ describe("texterna", () => {
     const r = byggFaktura(order(), NU, { ...BETALNING, betalaTill });
     if (!r.ok) throw new Error(r.fel);
     const m = fakturaMejl(r.faktura);
-    expect(m.html).toContain("Exempelbanken, clearing&nbsp;1234-5, konto&nbsp;123&nbsp;456&nbsp;789-0");
+    // Bindestrecket är också ett ställe där raden får brytas: "Bankgiro 999-" stod på en rad
+    // och "0000" på nästa i en telefon (granskningen 2027-01-01).
+    const ihop = (nr: string) => `<span style="white-space:nowrap;">${nr}</span>`;
+    expect(m.html).toContain(`Exempelbanken, clearing&nbsp;${ihop("1234-5")}, konto&nbsp;${ihop("123&nbsp;456&nbsp;789-0")}`);
+    expect(m.html).toContain(ihop("2026-11-08"));
     // Textversionen är oförändrad.
     expect(m.text).toContain(`Betala till: ${betalaTill}`);
+  });
+  it("varje vara har priset till höger, och etiketterna börjar med stor bokstav", () => {
+    const r = byggFaktura(order(), NU, BETALNING);
+    if (!r.ok) throw new Error(r.fel);
+    for (const m of [fakturaMejl(r.faktura), kvittoMejl(r.faktura, "2026-10-20")]) {
+      expect(m.html).toMatch(/<td style="[^"]*">1 × Uppresningsfåtölj[^<]*<\/td>\s*<td align="right" valign="top" style="[^"]*white-space:nowrap;[^"]*">6\s?559,00\s?kr<\/td>/);
+      expect(m.html).not.toContain(">varav");
+    }
   });
   it("fakturan och kvittot anger valutakoden, inte bara kr", () => {
     const r = byggFaktura(order(), NU, BETALNING);

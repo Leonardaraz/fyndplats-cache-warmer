@@ -36,6 +36,10 @@ describe("wrapInKundShell", () => {
     expect(html).toContain("Nu &lt;b&gt;finns&lt;/b&gt; den");
   });
 
+  it("sidfoten har samma två rader som i butikens mejl: adressen och webbplatsen", () => {
+    const html = wrapInKundShell("<p>x</p>", "y");
+    expect(html).toMatch(/>Fyndplats · Bergviksgatan 10, 152 44 Södertälje<\/p>\s*<p [^>]*><a href="https:\/\/www\.fyndplats\.se"[^>]*>www\.fyndplats\.se<\/a><\/p>/);
+  });
   it("innehållet hamnar mellan rubriken och sidfoten", () => {
     const html = wrapInKundShell('<p id="innehall">x</p>', "");
     const i = html.indexOf('id="innehall"');
@@ -47,7 +51,7 @@ describe("wrapInKundShell", () => {
 describe("kundSidfotText", () => {
   it("samma uppgifter som HTML-sidfoten", () => {
     expect(kundSidfotText()).toBe(
-      "Behöver du hjälp? Mejla info@fyndplats.com eller ring +46 73 663 09 90.\nFyndplats · www.fyndplats.se",
+      "Behöver du hjälp? Mejla info@fyndplats.com eller ring +46 73 663 09 90.\nFyndplats · Bergviksgatan 10, 152 44 Södertälje\nwww.fyndplats.se",
     );
   });
 });

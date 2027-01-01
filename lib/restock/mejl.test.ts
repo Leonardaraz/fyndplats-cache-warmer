@@ -49,7 +49,7 @@ describe("byggRestockMejl", () => {
 
   it("klartextversionen slutar med butikens sidfot", () => {
     const m = byggRestockMejl(BAS);
-    expect(m.text).toMatch(/--\nBehöver du hjälp\? Mejla info@fyndplats\.com eller ring \+46 73 663 09 90\.\nFyndplats · www\.fyndplats\.se$/);
+    expect(m.text).toMatch(/--\nBehöver du hjälp\? Mejla info@fyndplats\.com eller ring \+46 73 663 09 90\.\nFyndplats · Bergviksgatan 10, 152 44 Södertälje\nwww\.fyndplats\.se$/);
   });
 });
 

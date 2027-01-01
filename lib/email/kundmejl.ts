@@ -33,6 +33,7 @@ export const KUND_BRAND = {
   siteUrl: "https://www.fyndplats.se",
   supportEmail: "info@fyndplats.com",
   supportPhone: "+46 73 663 09 90",
+  adress: "Bergviksgatan 10, 152 44 Södertälje",
   instagram: "https://www.instagram.com/fyndplats/",
   facebook: "https://www.facebook.com/profile.php?id=100089607278056",
 } as const;
@@ -97,7 +98,8 @@ export function wrapInKundShell(bodyHtml: string, forhandstext: string): string 
                 <a href="${b.facebook}" style="${footerLink}">Facebook</a>
               </p>
               <hr style="border:0;border-top:1px solid ${b.line};margin:18px 0 14px 0;" />
-              <p style="${footerText}font-size:12px;">Fyndplats · <a href="${b.siteUrl}" style="${footerLink}">www.fyndplats.se</a></p>
+              <p style="${footerText}font-size:12px;">Fyndplats · ${b.adress}</p>
+              <p style="${footerText}font-size:12px;"><a href="${b.siteUrl}" style="${footerLink}">www.fyndplats.se</a></p>
             </td>
           </tr>
         </table>
@@ -113,6 +115,7 @@ export function kundSidfotText(): string {
   const b = KUND_BRAND;
   return [
     `Behöver du hjälp? Mejla ${b.supportEmail} eller ring ${b.supportPhone}.`,
-    "Fyndplats · www.fyndplats.se",
+    `Fyndplats · ${b.adress}`,
+    "www.fyndplats.se",
   ].join("\n");
 }
