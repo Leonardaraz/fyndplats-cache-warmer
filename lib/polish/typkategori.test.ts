@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { KategoriNod } from "../wix/kategoritrad";
-import { huvudfras, ordformer, saknadeTypkategorier, typkategorier } from "./typkategori";
+import { huvudfras, ordformer, saknadeTypkategorier, saknarUnderkategori, typkategorier } from "./typkategori";
 
 const MOBLER = "m";
 const trad: KategoriNod[] = [
@@ -124,5 +124,20 @@ describe("sortssidorna", () => {
     expect(saknadeTypkategorier({ ...stol, katUndantag: [{ kat: "Matbord & stolar", skal: "provet" }] }, medSort)).toEqual([
       { kategori: "Barstolar", ord: "barstol" },
     ]);
+  });
+});
+
+// 2027-01-01: fyra linjära ställdon låg bara i Verktyg & Maskiner. De syntes i
+// avdelningens lista men på ingen underkategorisida, och brödsmulan blev två steg.
+describe("saknarUnderkategori", () => {
+  it("bara avdelningen räcker inte", () => {
+    expect(saknarUnderkategori(["Möbler"], trad)).toBe(true);
+    expect(saknarUnderkategori(["Möbler", "Fåtöljer"], trad)).toBe(false);
+  });
+  it("en dold underkategori räknas inte: ingen kund ser den", () => {
+    expect(saknarUnderkategori(["Möbler", "Spritapparater"], trad)).toBe(true);
+  });
+  it("en tom lista skriver ingenting och prövas inte", () => {
+    expect(saknarUnderkategori([], trad)).toBe(false);
   });
 });

@@ -71,6 +71,7 @@ export const NAMNREGLER: readonly Namnregel[] = [
   { kategori: "Pumpar", ord: "(?:membran|diesel|dränk|smutsvatten|vakuum|vatten|spillvatten|avlopps|brunns|läns|fat)pump(?:ar)?|pumpautomat", inte: /husbil(?! och båt)|sprit|akvari/ },
   { kategori: "Trall & räcken", ord: "trallplattor|terrassplattor|däckplattor" },
   { kategori: "VVS & vatten", ord: "rörbockare" },
+  { kategori: "El & installation", ord: "ställdon" },
   { kategori: "Värme, ventilation & AC", ord: "golvfläkt|avfuktare" },
   { kategori: "Brevlådor & paketlådor", ord: "brevlåda|brevlådor|paketlåda|paketlådor" },
   // Barn & Familj

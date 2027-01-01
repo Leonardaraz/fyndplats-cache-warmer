@@ -130,6 +130,23 @@ publicerades den 30 december under Verkstadsutrustning och borde stå under Pump
 andra. Den kom till efter listan, så den är inte flyttad. **Kör kollen efter varje
 publiceringsrunda**, inte bara efter en flytt.
 
+### ☠️ Fyra varor låg bara i avdelningen, och kollen såg dem inte (2027-01-01)
+
+Fyra linjära ställdon låg i Verktyg & Maskiner utan underkategori. De syntes i avdelningens lista
+men på ingen underkategorisida, och brödsmulan blev två steg. Kollen räknade bara varor vars namn
+pekar ut en kategori, och ingen regel nämnde ställdon. Jag skrev samma natt att ingen vara saknar
+kategori. Det stämde för kategorier, inte för underkategorier.
+
+- **Poleringen stoppar det nu.** 67 av 4 487 varor i planerna har publicerats med bara en
+  avdelning. Kategoristeget skriver ingenting förrän planen har en synlig underkategori, eller
+  avdelningen är undantagen i `katUndantag` med ett skäl (`saknarUnderkategori` i
+  `lib/polish/typkategori.ts`).
+- **Kollen räknar dem.** `utanUnderkategori` i svaret ska vara 0. Det kräver ingen regel per sort,
+  så det fångar också sorter som ingen har tänkt på.
+- Ställdon har fått en egen regel (El & installation).
+
+De fyra och fatpumpen ovan flyttas i `tools/polish-assets/runda-s22-utan-underkategori`.
+
 ☠️ Till runda S20 hade motorn en kopia av butikens brödsmuleregel. Kopian byttes 2026-11-05,
 men butikens PR 860 släpptes aldrig, så kollen mätte i två månader en regel som inte fanns.
 Butikens regel bor nu bara i butiken (`lib/breadcrumb-category.ts`).

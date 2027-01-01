@@ -408,9 +408,11 @@ exakt som i Wix. Läs trädet varje runda (`POST /categories/v1/categories/query
 `lib/wix/kategoritrad.ts`). Trädet har drygt 200 kategorier, och utan flaggan saknas de dolda.
 Gissa aldrig ur minnet. Koppla
 föräldern, det smalaste lövet som passar och den sökordskategori som finns för
-produkttypen. Finns inget löv räcker föräldern. Välj aldrig `All Products`, eftersom Wix
-lägger till den själv. Workflowen slår upp namnen, och torrkörningen fäller ett namn som
-inte finns.
+produkttypen. ☠️ Föräldern ensam räcker inte (2027-01-01): 67 varor publicerades så, och fyra
+ställdon låg kvar utan underkategori. Kategoristeget stoppar det nu. Passar inget löv alls
+skriver du `kort ⇥ avdelning ⇥ skäl` i `kategori-undantag.tsv`. Välj aldrig `All Products`,
+eftersom Wix lägger till den själv. Workflowen slår upp namnen, och torrkörningen fäller ett
+namn som inte finns.
 
 ☠️ **Produkttypens kategori får inte saknas (2026-11-04).** Runda n328 kopplade en
 uppresningsfåtölj till Möbler, Fåtöljer och Massage & Återhämtning men inte till

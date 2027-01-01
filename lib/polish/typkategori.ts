@@ -22,6 +22,11 @@
 // De har egna regler i lib/polish/typregler.ts, och där krävs också samlingen som
 // sorten hör till ("Skrivbord"), så att brödsmulan får alla tre nivåerna.
 //
+// BARA AVDELNINGEN (2027-01-01). En vara i "Verktyg & Maskiner" utan underkategori syns
+// inte på någon underkategorisida, och brödsmulan blir två steg. 67 varor publicerades
+// så, och fyra ställdon låg kvar. `saknarUnderkategori` stoppar det, också när namnet
+// inte pekar ut någon kategori.
+//
 // DE ÄLDRE KATEGORIERNA med flera ord i namnet ("Domkrafter & billyftar") har regler
 // i lib/polish/namnregler.ts sedan 2026-12-31. Till dess krävde ingenting dem, och 125
 // varor hade hamnat på fel hylla.
@@ -109,4 +114,14 @@ export function saknadeTypkategorier(
   const har = new Set(p.kat);
   const undantagna = new Set((p.katUndantag ?? []).map((u) => u.kat));
   return typkategorier(p.namn, trad).filter((k) => !har.has(k.kategori) && !undantagna.has(k.kategori));
+}
+
+/**
+ * Sant när varan bara ligger i avdelningar, utan en synlig underkategori. En tom
+ * lista skriver ingenting i kategoristeget och prövas inte.
+ */
+export function saknarUnderkategori(kat: readonly string[], trad: readonly KategoriNod[]): boolean {
+  if (kat.length === 0) return false;
+  const under = new Set(trad.filter((k) => k.foralder && k.synlig).map((k) => k.namn));
+  return !kat.some((n) => under.has(n));
 }

@@ -32,6 +32,7 @@ const EXEMPEL: Record<string, string> = {
   "Trädgårdsskötsel & Bevattning": "Snöskyffel bred 56 cm med stålskaft och D-handtag",
   "Verktygsvagnar & verktygslådor": "Hopfällbar verktygsvagn med tre hyllplan – 65,1 × 39,2 cm",
   "VVS & vatten": "Manuell rörbockare med spärrhandtag och 7 matriser",
+  "El & installation": "Linjärt ställdon 12 V, slaglängd 150 mm, 1000 N, IP54",
   "Värme, ventilation & AC": "Golvfläkt med vattendimma – 90 W, jonisator",
   "Valphagar & hundhagar": "Hundgård för utomhusbruk med tak, 2 × 2 m",
   "Bildelar": "Drivkoppling för golfbil, aluminium, passar Yamaha G2 till G22",
