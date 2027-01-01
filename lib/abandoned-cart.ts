@@ -1,6 +1,6 @@
 // lib/abandoned-cart.ts
 // Påminnelsen om en övergiven kundvagn: ETT mejl, "Du glömde något i
-// kundvagnen", en timme efter att korgen lämnades, med en push samtidigt.
+// varukorgen", en timme efter att korgen lämnades, med en push samtidigt.
 //
 // ☠️ BARA FÖRSTA MEJLET (Leonard 2026-12-01: "Det räcker med första mailet att
 // du glömde något i kundvagnen mailet. Dom andra 2 påminnelserna inklusive
@@ -307,7 +307,7 @@ async function kassanAterVunnen(id: string): Promise<boolean> {
 // ---------------------------------------------------------------------------
 
 async function sendStep1(cart: CartRow): Promise<ProcessResult> {
-  const subject = 'Du glömde något i kundvagnen';
+  const subject = 'Du glömde något i varukorgen';
   const { html, text } = await renderAbandonedCart1({
     items: cart.items_json,
     recoverUrl: cart.recover_url ?? 'https://www.fyndplats.se',
@@ -340,7 +340,7 @@ async function sendStep1(cart: CartRow): Promise<ProcessResult> {
     userEmail: cart.email,
     channel: 'cart',
     title: 'Glömde du något? 🛒',
-    body: 'Din kundvagn väntar på dig – slutför köpet innan varorna tar slut.',
+    body: 'Din varukorg väntar på dig – slutför köpet innan varorna tar slut.',
     data: { type: 'abandoned_cart', cartId: cart.id, recoverUrl: cart.recover_url ?? undefined },
   });
   if (resendFel) return { cartId: cart.id, step: 1, action: 'error', error: `resend: ${resendFel}` };

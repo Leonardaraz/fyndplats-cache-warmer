@@ -111,7 +111,7 @@ function AbandonedCartBody(opts: LayoutOpts) {
         </Section>
       ) : null}
 
-      <Text style={text.h2}>Din kundvagn</Text>
+      <Text style={text.h2}>Din varukorg</Text>
       {opts.items.map((it, i) => (
         <Section key={i} style={rowStyle}>
           <Varurad

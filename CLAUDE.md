@@ -10965,6 +10965,7 @@ surfplatta och dator (1366 och 1920), och alla kundmejl. Varje fel nedan syntes 
 | Varukorgen | "Varukorg (1)" bredvid "Mina favoriter" med talet i en bricka | samma bricka (`.panel-antal`) |
 | Formulären | webbläsarens ruta täckte "Bevaka", och felen hade sex olika röda | egen text under fältet, en färg |
 | Kontaktformuläret på datorn | fälten slutade 116 px från kortets kant, 26 på andra sidan | fyller kortet |
+| Mejlen | länkar i löptext understrukna i tre mejl och inte i tre, "kundvagn" i påminnelsen | understrukna (`text.link`), "varukorg" som i butiken |
 | Auktionssidan | en ljusfläck gjorde innehållet 73 px bredare än telefonen | klipps i `.a-stage` |
 
 - ☠️ **En `@media`-regel som står FÖRE grundregeln med samma väljare gäller aldrig.** Fem sådana

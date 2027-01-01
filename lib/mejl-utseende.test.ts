@@ -8,7 +8,7 @@
 import "./prov-tsx.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readdirSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -144,4 +144,11 @@ test("en länk i löptexten ser likadan ut i alla mejl", () => {
       assert.match(stil, /text-decoration:underline/, `${namn}: ${stil}`);
     }
   }
+});
+
+test("korgen heter varukorg i mejlen, som i butiken", () => {
+  for (const [namn, html] of alla) assert.doesNotMatch(html, /kundvagn/i, namn);
+  const rader = readFileSync(join(import.meta.dirname, "abandoned-cart.ts"), "utf8").split("\n").filter((r) => /subject =|body: '/.test(r));
+  assert.equal(rader.length, 2);
+  for (const r of rader) assert.match(r, /varukorg/);
 });
