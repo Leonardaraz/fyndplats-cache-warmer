@@ -10971,6 +10971,12 @@ surfplatta och dator (1366 och 1920), och alla kundmejl. Varje fel nedan syntes 
 | Loggan i mejlen och bilden när en länk delas | tunn text, och kubens sida var rosa i delningsbilden | butikens feta logga och rubrikens typsnitt |
 | Grönt ("I lager", "Fri frakt", bockarna) | elva nyanser, tre i varukorgens låda | `--gron`, kassans |
 | Spårningens svar | en gammal korallröd kant, och steget paketet är i såg ut som ett fel | `--brand` |
+| Bildvisningen på telefonen | pilarna halvt bakom bilden, krysset vitt på vitt i liggande läge | mörka rundlar ovanpå bilden |
+| Varukorgen på en liggande telefon | huvudet och foten tog hela höjden, varan fick 30 px | hela lådan rullar |
+| Tacksidan | "270 kg" i varans namn i liten grå text | som resten av namnet |
+| Omdömesformuläret | webbläsarens grå "Choose Files", egna fält och en egen knapp | butikens knapp och fält |
+| Offerten | "Antal" och "Summa exkl. moms" ihop, summorna på olika kant | luft, en kant |
+| Köpvägen | 🎉, 🔥 och EU-flaggan, som blir bokstäverna "EU" i Windows | butikens ikoner |
 | Auktionssidan | en ljusfläck gjorde innehållet 73 px bredare än telefonen | klipps i `.a-stage` |
 
 - ☠️ **En `@media`-regel som står FÖRE grundregeln med samma väljare gäller aldrig.** Fem sådana
@@ -11008,6 +11014,15 @@ surfplatta och dator (1366 och 1920), och alla kundmejl. Varje fel nedan syntes 
   `TackOrder`), svara på `/api/track` och `/api/medlem/priser` med Playwrights `route.fulfill`,
   fotografera och ta bort sidan igen. De vyerna hade aldrig setts i en granskning förrän
   2027-01-01, och många av felen ovan låg där.
+- ☠️ **En väljare som `.rad span` träffar också namnets delar.** `<NamnText>` lägger måttet i en egen
+  `<span class="ihop">`. Skriv `.rad>span`. Det var så "270 kg" blev grått på tacksidan, samma dag
+  som namnet började ritas med `<NamnText>` där.
+- **Prova telefonen på sidan (844 × 390).** Paneler med fast huvud och fot, och bilder med knappar
+  ovanpå, går sönder där först. Regeln för en låg skärm är `@media (max-height:560px)`.
+- **Ett fält har minst 16 px text** (`--text-base`), annars zoomar iPhone in sidan när man trycker i det.
+- ☠️ **Ett helsidesfoto ljuger om Stripes ramar i kassan.** Playwright gör fönstret högre, och
+  kortfältet ritas 90 px brett. Ta vanliga skärmbilder av kassan, och kör den lokalt med Stripes
+  testnyckel: utan nyckel ritas bara reserven mot Wix betalsida.
 - **Två prov att köra i en webbläsare** mot en lokal kopia: `node scripts/delade-tal.cjs <sidor>`
   (tal som bryts, i tio bredder) och `node scripts/rubriker.cjs 518 <sidor>` (rubriker på samma
   nivå som ser olika ut på samma sida).
