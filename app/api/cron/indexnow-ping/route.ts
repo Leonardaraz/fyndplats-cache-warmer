@@ -19,6 +19,7 @@
 // måndag.
 import { NextResponse } from "next/server";
 import { pingAllSearchEngines } from "../../../../lib/indexnow";
+import { jobbstopp } from "@/lib/jobb";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -32,6 +33,8 @@ function isAuthorised(request: Request): boolean {
 }
 
 export async function GET(request: Request) {
+  const stopp = jobbstopp("indexnow-ping");
+  if (stopp) return stopp;
   if (!isAuthorised(request)) {
     return NextResponse.json({ ok: false, error: "unauthorised" }, { status: 401 });
   }

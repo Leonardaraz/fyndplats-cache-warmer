@@ -38,6 +38,8 @@ import { aterbetalningKassa, stripeKassa } from "@/lib/kassa/stripe-kassa";
 import { harStripe, listaAterbetalningar, listaAvsikter, listaTvister } from "@/lib/kassa/stripe";
 import { aterbetaldaOrdrar } from "@/lib/kassa/wix-kassa";
 import { larmaEnGang, skickaOpsMejl } from "@/lib/kassa/ops-larm";
+import { jobbstopp } from "@/lib/jobb";
+import { arAnnatLands } from "@/lib/order-land";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -153,7 +155,8 @@ async function natetAterbetalningar(start: number, nuSek: number) {
 const TVIST_SVARA = new Set(["needs_response", "warning_needs_response"]);
 
 async function natetTvister(nuSek: number) {
-  const tvister = (await listaTvister(nuSek - 3 * DYGN)).filter((t) => TVIST_SVARA.has(t.status));
+  // En annan butik på samma Stripekonto larmar om sina egna tvister. En okänd valuta hörs här.
+  const tvister = (await listaTvister(nuSek - 3 * DYGN)).filter((t) => TVIST_SVARA.has(t.status) && !arAnnatLands(t));
   const datum = (sek: number | null) => (sek ? new Date(sek * 1000).toLocaleDateString("sv-SE", { timeZone: "Europe/Stockholm" }) : "okänt datum");
   const mejlade = await larmaEnGang(
     tvister.map((t) => ({ nyckel: `kassa-tvist:${t.id}`, text: `${t.id}: ${kronor(t.amount)} (${t.currency.toUpperCase()}), skäl ${t.reason}, svara senast ${datum(t.svaraSenastSek)}.` })),
@@ -173,6 +176,8 @@ async function natetTvister(nuSek: number) {
 }
 
 export async function GET(req: Request) {
+  const stopp = jobbstopp("kassa-stripe");
+  if (stopp) return stopp;
   if (!behorig(req)) return NextResponse.json({ ok: false, error: "unauthorised" }, { status: 401 });
   if (!harStripe()) return NextResponse.json({ ok: true, hoppad: "stripe saknas" });
   const start = Date.now();

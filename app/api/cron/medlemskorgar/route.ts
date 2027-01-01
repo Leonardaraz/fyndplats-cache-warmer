@@ -32,6 +32,7 @@ import {
   orderMedKopflode,
 } from "@/lib/medlem/lager";
 import { skickaForetagGodkant, skickaOffertKlar } from "@/lib/medlem/mejl";
+import { jobbstopp } from "@/lib/jobb";
 
 async function aktivEpost(id: string): Promise<string | null> {
   const m = await hamtaMedlem(id);
@@ -75,6 +76,8 @@ function behorig(req: Request): boolean {
 }
 
 export async function GET(req: Request) {
+  const stopp = jobbstopp("medlemskorgar");
+  if (stopp) return stopp;
   if (!behorig(req)) return NextResponse.json({ ok: false, error: "unauthorised" }, { status: 401 });
   const start = Date.now();
   try {

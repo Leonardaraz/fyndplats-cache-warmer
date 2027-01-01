@@ -16,6 +16,7 @@
 
 import { NextResponse } from 'next/server';
 import { fetchDueCarts, processDueCart } from '@/lib/abandoned-cart';
+import { jobbstopp } from '@/lib/jobb';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs'; // we use node:crypto
@@ -32,6 +33,8 @@ function isAuthorised(request: Request): boolean {
 }
 
 export async function GET(request: Request) {
+  const stopp = jobbstopp('abandoned-cart-sender');
+  if (stopp) return stopp;
   if (!isAuthorised(request)) {
     return NextResponse.json({ ok: false, error: 'unauthorised' }, { status: 401 });
   }

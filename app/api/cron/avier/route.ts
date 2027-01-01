@@ -52,6 +52,7 @@ import { skickaOpsMejl } from "@/lib/kassa/ops-larm";
 import { reviewFormUrl } from "@/lib/review-token";
 import { fetchWixOrder, buildOrderConfirmationProps } from "@/app/api/wix-webhook/route";
 import DeliveryNotificationEmail, { deliverySubject } from "@/emails/delivery-notification";
+import { jobbstopp } from "@/lib/jobb";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -196,6 +197,8 @@ async function skickaAvi(id: string, rad: Rad, resendKey: string): Promise<Utfal
 }
 
 export async function GET(request: Request) {
+  const stopp = jobbstopp("avier");
+  if (stopp) return stopp;
   if (!aviBehorig(request.headers.get("authorization"), process.env)) {
     return NextResponse.json({ ok: false, error: "unauthorised" }, { status: 401 });
   }

@@ -9,6 +9,7 @@ import { wixFetch, WixApiError } from "@/lib/wix-client";
 import type { Forsok, KassaDeps, Korg, Kund, OrderTransaktioner, Rakning, Tidigare } from "./flode";
 import { arKorgensBetalning, KASSA_MARKOR, medOmforsok, platshallarbetalningar, wixAdress } from "./flode";
 import { orderBetald } from "./lastkorg";
+import { arVarOrder } from "../order-land";
 
 const korgSokvag = (id: string) => `/ecom/v2/carts/${encodeURIComponent(id)}`;
 
@@ -212,10 +213,13 @@ export async function orderBetalningar(orderId: string): Promise<string[]> {
  * 2026-11-06: Search Orders filtrerar på paymentStatus med $in och på
  * updatedDate. `fler` när det fanns fler än `max`: nätet säger det i loggen
  * i stället för att tyst hoppa över dem.
+ *
+ * Bara den här butikens ordrar (lib/order-land.ts): en annan butiks kassa speglar
+ * sina egna återbetalningar.
  */
 export async function aterbetaldaOrdrar(sedanIso: string, max: number): Promise<{ ids: string[]; fler: boolean }> {
   const svar = await forsokIgen(() =>
-    wixFetch<{ orders?: { id?: string }[]; metadata?: { hasNext?: boolean } }>({
+    wixFetch<{ orders?: { id?: string; currency?: string }[]; metadata?: { hasNext?: boolean } }>({
       method: "POST",
       path: "/ecom/v1/orders/search",
       body: {
@@ -227,7 +231,7 @@ export async function aterbetaldaOrdrar(sedanIso: string, max: number): Promise<
       },
     }),
   );
-  const ids = (svar?.orders ?? []).map((o) => o.id).filter((id): id is string => typeof id === "string" && id.length > 0);
+  const ids = (svar?.orders ?? []).filter(arVarOrder).map((o) => o.id).filter((id): id is string => typeof id === "string" && id.length > 0);
   return { ids, fler: Boolean(svar?.metadata?.hasNext) };
 }
 
@@ -307,6 +311,7 @@ interface OrderKort {
   cartId?: string;
   checkoutId?: string;
   number?: string;
+  currency?: string;
 }
 
 export async function hamtaBetalning(id: string): Promise<Betalningsbegaran | null> {
@@ -319,10 +324,11 @@ export async function hamtaBetalning(id: string): Promise<Betalningsbegaran | nu
   }
 }
 
+/** Ordern, eller null när den inte finns eller hör till en annan butik (lib/order-land.ts). */
 export async function hamtaOrder(id: string): Promise<OrderKort | null> {
   try {
     const svar = await wixFetch<{ order?: OrderKort }>({ path: `/ecom/v1/orders/${encodeURIComponent(id)}` });
-    return svar?.order ?? null;
+    return svar?.order && arVarOrder(svar.order) ? svar.order : null;
   } catch (e) {
     if (e instanceof WixApiError && e.status === 404) return null;
     throw e;

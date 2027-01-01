@@ -11,6 +11,7 @@
 
 import { NextResponse } from "next/server";
 import { korNattjobb } from "@/lib/medlem/nattjobb";
+import { jobbstopp } from "@/lib/jobb";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -23,6 +24,8 @@ function behorig(req: Request): boolean {
 }
 
 export async function GET(req: Request) {
+  const stopp = jobbstopp("medlemsnivaer");
+  if (stopp) return stopp;
   if (!behorig(req)) return NextResponse.json({ ok: false, error: "unauthorised" }, { status: 401 });
   const start = Date.now();
   try {

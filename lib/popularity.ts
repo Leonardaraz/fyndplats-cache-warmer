@@ -11,12 +11,15 @@
 // nyhet). Modul-cachad med TTL så produktlistningarna inte betalar ett
 // orders-svep per request — populäritet får vara timmes-färsk.
 
+import { arVarOrder } from "./order-land.ts";
+
 const TTL_MS = 30 * 60 * 1000; // 30 min — försäljning ändras långsamt
 const WINDOW_DAYS = 90;
 const MAX_PAGES = 30; // 30 × 100 ordrar ≫ butikens volym; skydd mot evighetsloop
 
 type WixOrderLike = {
   status?: string;
+  currency?: string;
   lineItems?: { quantity?: number; catalogReference?: { catalogItemId?: string } }[];
 };
 
@@ -29,6 +32,8 @@ export function aggregateSoldUnits(orders: ReadonlyArray<WixOrderLike>): Map<str
     // vår egen kassa (INITIALIZED, se lib/order-raknas.ts).
     const status = (o.status ?? "").toUpperCase();
     if (status === "CANCELED" || status === "INITIALIZED") continue;
+    // Det som säljer i ett annat land säger inget om vad som är populärt här.
+    if (!arVarOrder(o)) continue;
     for (const li of o.lineItems ?? []) {
       const id = li.catalogReference?.catalogItemId;
       if (!id) continue;

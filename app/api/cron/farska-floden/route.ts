@@ -28,6 +28,7 @@ import { PRISJAKT_HEMLIG_KOPIA, prisjaktHemligXml } from "../../../../lib/feed/p
 import { hamtaPrisjaktArtiklar } from "../../../../lib/feed/prisjakt-motor";
 import { type LagratFlode, arVercelsLager, sparaKopia } from "../../../../lib/feed/flodeslager";
 import { arTomtFlode, gzipFlode } from "../../../../lib/feed/prisjakt-svar";
+import { jobbstopp } from "@/lib/jobb";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -101,6 +102,8 @@ async function byggOchSpara(): Promise<{ rad: string; ok: boolean }> {
 }
 
 export async function GET(request: Request) {
+  const stopp = jobbstopp("farska-floden");
+  if (stopp) return stopp;
   const hemlig = process.env.CRON_SECRET;
   if (hemlig && request.headers.get("authorization") !== `Bearer ${hemlig}`) {
     return NextResponse.json({ ok: false, error: "unauthorised" }, { status: 401 });

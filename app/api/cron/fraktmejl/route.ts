@@ -10,6 +10,7 @@
 import { NextResponse } from "next/server";
 import { ordrarSomVantat, VANTETID_MIN } from "@/lib/shipping-email-batch";
 import { skickaSamlatFraktmejl } from "@/app/api/wix-webhook/route";
+import { jobbstopp } from "@/lib/jobb";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -21,6 +22,8 @@ function isAuthorised(request: Request): boolean {
 }
 
 export async function GET(request: Request) {
+  const stopp = jobbstopp("fraktmejl");
+  if (stopp) return stopp;
   if (!isAuthorised(request)) {
     return NextResponse.json({ ok: false, error: "unauthorised" }, { status: 401 });
   }

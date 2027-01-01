@@ -12,6 +12,7 @@
 
 import { NextResponse } from 'next/server';
 import { pollAbandonedCheckouts } from '@/lib/abandoned-checkout-poll';
+import { jobbstopp } from '@/lib/jobb';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -23,6 +24,8 @@ function isAuthorised(request: Request): boolean {
 }
 
 export async function GET(request: Request) {
+  const stopp = jobbstopp('abandoned-checkout-poller');
+  if (stopp) return stopp;
   if (!isAuthorised(request)) {
     return NextResponse.json({ ok: false, error: 'unauthorised' }, { status: 401 });
   }

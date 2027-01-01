@@ -21,6 +21,7 @@ import { Resend } from "resend";
 import { buildDashboard } from "../../../../lib/dashboard";
 import { renderMorningEmail } from "../../../../lib/dashboard-email";
 import { cronClock, isSwedishHour } from "../../../../lib/cron-time";
+import { jobbstopp } from "@/lib/jobb";
 
 // Mejlet ska landa 08:00 svensk tid. `?force=1` förbigår grinden (verifiering
 // efter deploy / manuell test mot själva cron-routen).
@@ -44,6 +45,8 @@ function isAuthorised(request: Request): boolean {
 }
 
 export async function GET(request: Request) {
+  const stopp = jobbstopp("morning-email");
+  if (stopp) return stopp;
   if (!isAuthorised(request)) {
     return NextResponse.json({ ok: false, error: "unauthorised" }, { status: 401 });
   }
