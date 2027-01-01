@@ -1,0 +1,9 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+c9dd4f6c 220 arbetstrycket i bar omräknat från PSI
+0851e5ab 275 arbetstrycket i bar omräknat från PSI
+89918af9 275 arbetstrycket i bar omräknat från PSI
+6e49c8da 11 dunkarnas volym i liter omräknad från gallon
+6e49c8da 19 dunkarnas volym i liter omräknad från gallon
+144b92f5 137 räckets längd avrundad från 137,1 cm
+601662d4 2,1 paketets yta räknad ur plattmått och antal
