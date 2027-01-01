@@ -2603,6 +2603,14 @@ Pinterest. Mätt på Pinterest-flödet 2026-11-15: varor med noll till två niv�
 - Ett nytt id läses ur taxonomifilen (taxonomy-with-ids.en-US.txt), inte ur
   minnet. Provet fäller samma id med två olika namn, och noder grundare än tre
   nivåer utom de få löv som saknar djupare noder.
+- **Ingen vara ska stå på översta nivån** (2027-01-01). 812 av 15 462 varor stod
+  på "Home & Garden", "Hardware" eller liknande, mest i kategorier som blandar
+  allt (Butik, evenemang & trafik, Byggmaterial, Kontorstillbehör). Google avråder
+  från det, och vår nod går före deras egen gissning. 246 regler, en per sort, tog
+  ner dem till 23: kläder, vapentillbehör och guldvaskning. Räkna om efter en stor
+  publiceringsrunda: samma uträkning som `taxonomyFor` på alla synliga varor.
+- Att låna noden ur varans andra underkategorier provades och valdes bort: en
+  presenning blev målarverktyg och en skylthållare storkök.
 
 **Kontot**, gjort i webbläsaren 2026-11-15 efter Leonards ja:
 
