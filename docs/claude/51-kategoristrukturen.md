@@ -4,7 +4,25 @@ Leonard 2026-12-30: "Dags att göra full audit på vår kategoristruktur om det 
 bärttre och att alla produkter o deras brödsmulor är på rätt kategori". Runda S20,
 `tools/polish-assets/runda-s20-kategoristruktur/`.
 
-**Läget: Leonard sa ja 2026-12-30. Går ut natten till 2027-01-01.** Ingenting är ändrat i Wix eller butiken än.
+**Ute sedan 2026-12-31 04:31 UTC** (motorns PR 1009, butikens PR 1008). Leonard sa ja den 30
+december och 05:05 svensk tid den 31: "allt mergas nu kategorierna också".
+
+| Steg | UTC | Resultat |
+|---|---|---|
+| Planen omräknad | 04:09 | 15 434 varor, 3 398 berörs. Tio länkar till och sex bort mer än dagen före, för nya varor |
+| `skapa` | 04:15–04:17 | 89 av 89 kategorier finns och syns |
+| `till` | 04:18–04:21 | 3 815 av 3 815 länkar |
+| Butikens deploy | 04:27–04:31 | Alla 89 sidor lästa på www: 200, rätt rubrik, egen titel, text, frågor och kort |
+| `bort` | 04:31–04:34 | 1 675 av 1 675 länkar |
+| `dolj` | 04:34–04:36 | Verktyg & Hemmafix och Bil & Cykel |
+| Google-flödet läst | 05:41 | 19 145 rader före och efter, inga id:n borta, ingen rad utan kategori. 134 varor fick en Google-kategori som var fel eller för grov; de rättas i PR 1011 |
+
+- ☠️ **Förhandsbygget går inte att granska om det byggdes före `skapa`.** Varje driftsättning har
+  sin egen kopia av varukatalogen. De nya sidorna svarade 307 till /butik i förhandsvisningen,
+  för dess kopia var äldre än kategorierna. Bygg lokalt efter `till`, eller läs www efter deployen:
+  där byggs kopian om.
+- Butikens bygge tar tre och en halv minut i stället för tretton. Prissidorna räknas en gång per
+  katalog (`lib/per-katalog.ts` på `headless-site`).
 
 ## Så hänger det ihop
 
@@ -72,6 +90,28 @@ Rättar du en enstaka vara räcker `kategori-bort.yml` (högst 30 rader).
 Workflowen "Kategorikoll" räknar vilka synliga varor som saknar kategorin som namnet pekar ut,
 med samma regel som stoppar poleringen. Efter planen saknar 69 av 15 354 varor den, och alla är
 medvetna undantag (pop-up-tält i Partytält, spännband till båttrailer, gravyrskruvstäd).
+
+### ☠️ Kollen såg bara två slag av kategorier (2026-12-31)
+
+Leonard samma dag, om menyn: "Gör audit att det inte finns andra sånna buggar hur kunde du missa
+det där". Efter runda S20 skrev jag att alla varor var genomgångna. 129 låg ändå fel: två
+domkrafter under Cyklar, en kaffeurna under glassmaskiner, träningsskor under arbetskläder,
+dieselpumpar som bara stod i verkstadsutrustning.
+
+- **Orsaken.** Spärren kände igen kategorier med ett enda ord i namnet (Vinschar) och de 88
+  sorterna från S20 (`typregler.ts`). Ungefär hundra äldre kategorier med flera ord ("Domkrafter
+  & billyftar", "Takräcken & lastbärare") hade ingen regel alls. En vara i dem kunde ligga var som
+  helst utan att något sa ifrån, och kollen rapporterade 69 undantag som om det vore allt.
+- **Rättelsen.** `lib/polish/namnregler.ts` har en regel för varje äldre kategori där namnet säkert
+  avgör. Orden är mätta mot alla 15 354 varunamn: ett ord som bara ofta stämmer står inte där.
+  Med de reglerna saknar 170 varor sin kategori före runda S21 och 69 efter, samma medvetna
+  undantag som förut.
+- **Så hittades resten.** Reglerna fångar inte allt. Två prov till: varans närmaste grannar (varorna
+  med mest lika namn ligger i en annan kategori) och huvudordet som är ensamt i sin kategori.
+- **En kategori utan regel är inte kontrollerad.** Skriv aldrig "alla varor är genomgångna" ur en
+  koll utan att ha räknat vilka kategorier den faktiskt prövar.
+
+Flytten är runda S21 (`tools/polish-assets/runda-s21-fel-hylla`): 129 varor, inga nya sidor.
 
 ☠️ Till runda S20 hade motorn en kopia av butikens brödsmuleregel. Kopian byttes 2026-11-05,
 men butikens PR 860 släpptes aldrig, så kollen mätte i två månader en regel som inte fanns.

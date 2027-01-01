@@ -254,6 +254,21 @@ tog 65 sekunder.
   någonting. Starta `prune-customizations.yml` för hand efter en flytt, minst fem minuter efter den
   sista skrivningen och utanför synkfönstren. Det tog under tre minuter.
 
+**Körningen 31 december: de synliga.** Alla 139 är flyttade, klart 05:08 UTC: först en ensam sida som
+lästes i butiken, sedan resten i sex omgångar. Efteråt lästes alla 139 på www, och 139 av 139 visar
+Mått utan en enda annan skillnad mot före. Städningen tog bort 367 val: **Storlek 862 → 495.** Mått är
+inte mätt efteråt; planen räknade med ungefär 610.
+
+- **Butiken först, sedan sidorna.** Deployen som räknar Mått som storlek i den strukturerade datan
+  (PR 1008) gick ut 04:31 UTC, och första sidan flyttades 04:36. Google har alltså aldrig sett en
+  sida utan storlek.
+- **Före och efter jämfördes på två sätt:** motorn läser hela produkten och lagret fält för fält,
+  och varje sida lästes i den riktiga butiken.
+- **Google-flödet:** valets namn är bytt på 439 rader, och `size` står på lika många rader som förut
+  (2 486).
+- ☠️ **"kopplingen läste inte tillbaka — kör om" är oftast bara en långsam läsning.** Tre omgångar
+  stannade så. Planläget visade `redan_flyttad`, och en omkörning 45 sekunder senare gick igenom.
+
 ☠️ **En flytt flyttar lasten, den minskar den inte.** Storlek och Mått växte tillsammans från 924 val
 den 11 december till 1 112 den 28 december, och båda rymmer 2 000. Går det lika fort räcker det till
 mitten av mars. Nästa steg är då fler namn: Längd, Bredd, Höjd och Diameter för ensamma mått, när det

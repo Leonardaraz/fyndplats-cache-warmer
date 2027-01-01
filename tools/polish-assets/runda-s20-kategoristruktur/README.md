@@ -4,8 +4,9 @@ Leonard 2026-12-30: full granskning av kategoristrukturen, varorna och brödsmul
 att våra ändringar ska leda till förbättrad seo o inte tapp". Bakgrunden och reglerna står i
 `docs/claude/51-kategoristrukturen.md`.
 
-**Läget: Leonard sa ja 2026-12-30, och 2026-12-31 05:05 svensk tid: "allt mergas nu kategorierna
-också".** Planen är omräknad 04:09 UTC den 31 december.
+**Klar 2026-12-31 04:36 UTC.** Alla steg är skrivna och återlästa. Tiderna och resultatet står i
+`docs/claude/51-kategoristrukturen.md`. `flytt.json` är planen som kördes (omräknad 04:09 UTC), så
+vägen tillbaka går att köra med den.
 
 ## Planen
 
@@ -49,9 +50,3 @@ provad åt båda hållen mot en låtsas-Wix med alla riktiga varor.
 - `rattningar.py`: vilka varor som låg fel och vart de ska.
 - `bygg_flytt.py`, `typer.mjs`, `las_butiken.mjs`: räknar planen.
 - `flytt.json`: planen.
-- `butiken.patch.xz`: butikens del (headless-site, ovanpå 430f18630) tills den har en egen PR.
-  Läses in med `xz -dc butiken.patch.xz | git am`. Tas bort när PR:n finns.
-- `kortet.patch.xz`: produktkortets nya utseende (vitt kort med mjuk skugga, namnet i två delar,
-  "Fri frakt"), ovanpå butikens del. ☠️ Läggs ut bara om Leonard har sagt ja efter att ha sett det
-  färdigt. Provat: 4 583 prov, lokalt bygge, åtta bredder. Läses in på samma sätt, efter
-  `butiken.patch.xz`, och tas bort samtidigt.

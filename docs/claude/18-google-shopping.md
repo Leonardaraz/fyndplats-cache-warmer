@@ -19,6 +19,15 @@ en del av sina varor en ny nod hos Google: av femton varor i Dieselvärmare som 
 bland hushållsapparaterna bytte sju. Räkna utfallet ur flödet före och efter, inte ur planen
 (`tools/polish-assets/runda-s17-varens-kategorier/`).
 
+☠️ **Huvudfeeden kom fram packad två gånger 25–31 december 2026.** Next 16.4.5 och senare
+tar bort `Content-Encoding` ur en rutts svar men skickar den packade kroppen, och Vercels CDN
+packade den en gång till. Alla butikens flöden drabbades, inte bara Googles. Google läste den
+ändå (nya priser och nya varor inne den 31:a, inga kontofel), och Prisjakt läste nya
+artikelnummer den 28:e. De andra läsarna är inte mätta. Räkna inte med det: läs det läsaren
+får, inte "200" i loggen. En hämtning med `curl --compressed` ska ge XML, inte en gzip-fil.
+Rättelsen och spärrarna står i butikens CLAUDE.md på `headless-site`, "Packa aldrig ett svar
+själv" (PR 1011).
+
 Det huvudfeeden inte kan bära är det som bara finns i mappningarna här:
 prisgruppen (A/B), prisbandet och konkurrensläget. Därför
 en **tilläggsfeed** (`lib/feed/google-shopping.ts`,

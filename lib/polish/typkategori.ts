@@ -22,11 +22,16 @@
 // De har egna regler i lib/polish/typregler.ts, och där krävs också samlingen som
 // sorten hör till ("Skrivbord"), så att brödsmulan får alla tre nivåerna.
 //
+// DE ÄLDRE KATEGORIERNA med flera ord i namnet ("Domkrafter & billyftar") har regler
+// i lib/polish/namnregler.ts sedan 2026-12-31. Till dess krävde ingenting dem, och 125
+// varor hade hamnat på fel hylla.
+//
 // UNDANTAG. Planen kan undanta en kategori med ett skrivet skäl (`katUndantag`),
 // till exempel en akvarielampa som inte hör hemma i Lampor. Skälet står kvar i
 // rundans plan, så valet går att läsa i efterhand.
 
 import type { KategoriNod } from "../wix/kategoritrad";
+import { namntraffar } from "./namnregler";
 import { TYPREGLER, typtraffar } from "./typregler";
 
 const GEMENER = (s: string) => s.toLocaleLowerCase("sv-SE");
@@ -89,6 +94,9 @@ export function typkategorier(namn: string, trad: readonly KategoriNod[]): Typkr
     for (const kategori of [regel.kategori, regel.samling]) {
       if (kategori && synliga.has(kategori) && !ut.some((u) => u.kategori === kategori)) ut.push({ kategori, ord: traff });
     }
+  }
+  for (const { kategori, ord: traff } of namntraffar(namn)) {
+    if (synliga.has(kategori) && !ut.some((u) => u.kategori === kategori)) ut.push({ kategori, ord: traff });
   }
   return ut;
 }
