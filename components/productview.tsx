@@ -1205,7 +1205,7 @@ export function ProductView({
           onPointerDown={avsiktAttKopa}
           onTouchStart={avsiktAttKopa}
         >
-          {!buyable ? "Slut" : added ? "✓" : busy ? "..." : "Lägg i varukorgen"}
+          {!buyable ? "Slut" : added ? "✓" : busy ? "…" : "Lägg i varukorgen"}
         </button>
       </div>
     </div>

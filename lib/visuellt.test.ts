@@ -397,3 +397,8 @@ test("spårningen och slutsåld har butikens orange och röda", () => {
   }
   assert.match(las("app/konto/konto.module.css"), /\.faltFel \{\s*color: var\(--sale-fill\);\s*font-weight: 600;/);
 });
+
+test("tre punkter är tecknet …, också i köpraden på telefonen", () => {
+  assert.doesNotMatch(las("components/productview.tsx"), /"\.\.\."/);
+  assert.match(las("components/productview.tsx"), /added \? "✓" : busy \? "…" : "Lägg i varukorgen"/);
+});
