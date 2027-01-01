@@ -434,7 +434,7 @@ test("omdömesformuläret ser ut som butikens andra formulär", () => {
   assert.match(form, /className="rf-valj"/);
   assert.match(form, /"Välj bilder"/);
   assert.match(form, /className="btn btn-primary rf-submit"/);
-  // Under 16 px zoomar iPhone in sidan när man trycker i fältet.
+  // Samma kant, text och markering som i kontaktformuläret (.cform).
   assert.match(css, /\.rf-textarea,\.rf-input\{[^}]*border:1\.5px solid var\(--line\)[^}]*font-size:var\(--text-base\)/);
   assert.match(css, /\.rf-textarea:focus,\.rf-input:focus\{outline:none;border-color:var\(--orange\)\}/);
   // Rubriken var mittad och texten under den till vänster.

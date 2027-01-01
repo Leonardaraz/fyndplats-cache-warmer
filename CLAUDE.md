@@ -11019,7 +11019,6 @@ surfplatta och dator (1366 och 1920), och alla kundmejl. Varje fel nedan syntes 
   som namnet började ritas med `<NamnText>` där.
 - **Prova telefonen på sidan (844 × 390).** Paneler med fast huvud och fot, och bilder med knappar
   ovanpå, går sönder där först. Regeln för en låg skärm är `@media (max-height:560px)`.
-- **Ett fält har minst 16 px text** (`--text-base`), annars zoomar iPhone in sidan när man trycker i det.
 - ☠️ **Ett helsidesfoto ljuger om Stripes ramar i kassan.** Playwright gör fönstret högre, och
   kortfältet ritas 90 px brett. Ta vanliga skärmbilder av kassan, och kör den lokalt med Stripes
   testnyckel: utan nyckel ritas bara reserven mot Wix betalsida.
