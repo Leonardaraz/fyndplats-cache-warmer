@@ -10966,6 +10966,8 @@ surfplatta och dator (1366 och 1920), och alla kundmejl. Varje fel nedan syntes 
 | Formulären | webbläsarens ruta täckte "Bevaka", och felen hade sex olika röda | egen text under fältet, en färg |
 | Kontaktformuläret på datorn | fälten slutade 116 px från kortets kant, 26 på andra sidan | fyller kortet |
 | Mejlen | länkar i löptext understrukna i tre mejl och inte i tre, "kundvagn" i påminnelsen | understrukna (`text.link`), "varukorg" som i butiken |
+| Mina sidor | svart "Lägg i varukorgen" och "Spåra paketet", ett grått plus som blev ett kryss, gata och postort på samma rad | butikens orange, samma tecken som andra frågor, två rader |
+| Inloggningen på telefonen | rutorna slutade 26 px före valet ovanför | samma kant |
 | Auktionssidan | en ljusfläck gjorde innehållet 73 px bredare än telefonen | klipps i `.a-stage` |
 
 - ☠️ **En `@media`-regel som står FÖRE grundregeln med samma väljare gäller aldrig.** Fem sådana
@@ -10992,6 +10994,9 @@ surfplatta och dator (1366 och 1920), och alla kundmejl. Varje fel nedan syntes 
   symboltypsnitt.
 - **Mejlens varurader och uppgifter** ritas av `emails/_rader.tsx`, så att alla mejl är lika.
   Länkarna har `BRAND.cta`: `#E5681F` mot vitt är 3,4:1.
+- **Mina sidor går att se utan konto.** Gör en tillfällig sida i `app/` som ritar `MinaSidorVy` med
+  påhittade uppgifter (`nivalage` räknar nivån), fotografera den och ta bort den igen. De inloggade
+  vyerna hade aldrig setts i en granskning förrän 2027-01-01, och fyra av felen ovan låg där.
 - **Två prov att köra i en webbläsare** mot en lokal kopia: `node scripts/delade-tal.cjs <sidor>`
   (tal som bryts, i tio bredder) och `node scripts/rubriker.cjs 518 <sidor>` (rubriker på samma
   nivå som ser olika ut på samma sida).

@@ -931,7 +931,7 @@
   gap: 6px;
   padding: 8px 14px;
   border-radius: var(--r-pill);
-  background: var(--ink);
+  background: var(--brand);
   color: #fff;
   font-size: var(--text-sm);
   font-weight: 700;
@@ -992,14 +992,14 @@
 }
 /* En mörk knapp utan pil: "Lägg i varukorgen" och "Spara" på de sparade
    varukorgarna. Spårningens pil hör till länkar som leder vidare. */
-.knappMork {
+.knappFylld {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 8px 14px;
   border: 0;
   border-radius: var(--r-pill);
-  background: var(--ink);
+  background: var(--brand);
   color: #fff;
   font: inherit;
   font-size: var(--text-sm);
@@ -1008,15 +1008,15 @@
   cursor: pointer;
   transition: transform 0.15s, box-shadow 0.15s;
 }
-.knappMork:hover:not(:disabled) {
+.knappFylld:hover:not(:disabled) {
   transform: translateY(-1px);
   box-shadow: var(--e2);
 }
-.knappMork:focus-visible {
+.knappFylld:focus-visible {
   outline: none;
   box-shadow: var(--e-ring);
 }
-.knappMork:disabled {
+.knappFylld:disabled {
   opacity: 0.65;
   cursor: progress;
 }
@@ -1111,15 +1111,19 @@
 .forklaring summary::-webkit-details-marker {
   display: none;
 }
+/* Samma tecken som på alla andra frågor (.om-fragor i globals.css). */
 .forklaring summary::after {
   content: "+";
-  font-size: 20px;
-  font-weight: 500;
-  color: var(--soft);
-  transition: transform 0.2s;
+  flex: none;
+  width: 20px;
+  text-align: center;
+  font-size: var(--text-xl);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--brand);
 }
 .forklaring[open] summary::after {
-  transform: rotate(45deg);
+  content: "−";
 }
 .forklaring p {
   margin: 0 0 14px;
@@ -1206,8 +1210,7 @@
 @media (prefers-reduced-motion: reduce) {
   .sparknapp,
   .kopIgen,
-  .knappMork,
-  .forklaring summary::after {
+  .knappFylld {
     transition: none;
   }
 }
@@ -1794,6 +1797,16 @@
 }
 
 @media (max-width: 520px) {
+  /* Rutorna slutar där växeln ovanför slutar. */
+  .inloggning {
+    max-width: none;
+  }
+  .foretagsrad {
+    max-width: none;
+  }
+  .foretagsstart {
+    max-width: none;
+  }
   /* Växeln fyller raden, så att båda valen är lika stora att träffa. */
   .kontotyp {
     display: grid;

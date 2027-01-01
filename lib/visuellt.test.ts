@@ -304,3 +304,22 @@ test("auktionens ljusfläck ritas inte utanför sidan", () => {
 test("länkarna i spårningssidans tre hjälpkort är lika stora", () => {
   assert.match(las("app/sparning/page.tsx"), /<p><a href="\/angra-kop">Ångra köp<\/a> · <a href="\/returer">/);
 });
+
+test("Mina sidor: knapparna, frågan och namnen ser ut som i resten av butiken", () => {
+  // "Lägg i varukorgen" var svart här, plustecknet grått och blev ett kryss, och "270 / kg" delades.
+  const css = las("app/konto/konto.module.css");
+  for (const v of ["sparknapp", "knappFylld"]) assert.match(css, new RegExp(`\\.${v} \\{[^}]*background: var\\(--brand\\);`), v);
+  assert.match(css, /\.forklaring summary::after \{[^}]*content: "\+";[^}]*color: var\(--brand\);/);
+  assert.match(css, /\.forklaring\[open\] summary::after \{\s*content: "−";\s*\}/);
+  assert.match(las("app/konto/mina-sidor.tsx"), /<NamnText text=\{forsta\.namn\} \/>[\s\S]{0,40}<NamnText text=\{forsta\.namn\} \/>/);
+  assert.equal(las("app/konto/foretag.tsx").match(/\.gata\}\s*<br \/>/g)?.length, 2, "gatan på en rad och postorten på nästa");
+});
+
+test("inloggningen på telefonen: rutorna slutar där knapparna ovanför slutar", () => {
+  // 460 px breda rutor under ett val på 486: kanterna stämde inte i en bred telefon.
+  const css = las("app/konto/konto.module.css");
+  for (const v of ["inloggning", "foretagsrad", "foretagsstart"]) {
+    const i = css.lastIndexOf(`.${v} {\n    `);
+    assert.match(css.slice(i, css.indexOf("}", i)), /max-width: none;/, v);
+  }
+});

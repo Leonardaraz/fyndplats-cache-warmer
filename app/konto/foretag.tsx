@@ -487,14 +487,18 @@ export function Foretagskonto({
             <div>
               <dt>Fakturaadress</dt>
               <dd>
-                {foretag.faktura.gata}, {postnrText(foretag.faktura.postnr)} {foretag.faktura.ort}
+                {foretag.faktura.gata}
+                <br />
+                {postnrText(foretag.faktura.postnr)} {foretag.faktura.ort}
               </dd>
             </div>
             {foretag.leverans && (
               <div>
                 <dt>Leveransadress</dt>
                 <dd>
-                  {foretag.leverans.gata}, {postnrText(foretag.leverans.postnr)} {foretag.leverans.ort}
+                  {foretag.leverans.gata}
+                  <br />
+                  {postnrText(foretag.leverans.postnr)} {foretag.leverans.ort}
                 </dd>
               </div>
             )}

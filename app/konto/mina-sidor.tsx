@@ -20,6 +20,7 @@ import { MinaFavoriter } from "./favoriter";
 import { SparadeKorgar } from "./sparade-korgar";
 import { HandlarSom } from "./handlar-som";
 import type { SparadKorgVy } from "@/lib/medlem/sparade";
+import { NamnText } from "@/components/namn-text";
 import s from "./konto.module.css";
 
 const STATUS: Record<OrderPaMinaSidor["status"], { text: string; ton: "ok" | "varning" | "neutral" }> = {
@@ -256,7 +257,7 @@ export function MinaSidorVy({
                     <p className={s.orderVaror}>
                       {/* Namnet kortas efter två rader; antalet och "och N varor till" står
                           på egen rad, så att de syns också efter ett långt namn. */}
-                      <span className={s.orderVaraNamn}>{lank ? <a href={`/produkt/${lank}`}>{forsta.namn}</a> : forsta.namn}</span>
+                      <span className={s.orderVaraNamn}>{lank ? <a href={`/produkt/${lank}`}><NamnText text={forsta.namn} /></a> : <NamnText text={forsta.namn} />}</span>
                       {forsta.antal > 1 || fler > 0 ? (
                         <span className={s.orderVaraFler}>
                           {[forsta.antal > 1 ? `${forsta.antal} st` : "", fler > 0 ? `och ${fler} ${fler === 1 ? "vara" : "varor"} till` : ""]
