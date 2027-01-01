@@ -336,6 +336,9 @@
  "lib/consent.ts": {
   "adress": 1
  },
+ "lib/copyright.ts": {
+  "locale": 1
+ },
  "lib/cron-time.ts": {
   "locale": 2
  },

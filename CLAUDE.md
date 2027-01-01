@@ -11113,6 +11113,8 @@ syskon? Det frågar också om sista raden i varje rutnät är full och om någon
   `var(--sidkant)`.
 - **Bilderna hämtas senast 1,2 s efter att sidan laddat klart** (`forvarmMenyBilder`). Med 5 s såg den
   som rullade direkt tomma rutor: webbläsaren blir inte ledig medan man rullar.
+- **Årtalet efter © räknas ut** (`lib/copyright.ts`), i sidfoten och i kassan. "2021–2026" stod
+  inskrivet för hand och hade blivit fel vid tolvslaget. `lib/copyright.test.ts` fäller ett nytt.
 - Fyra grindar i `npm test`: `lib/kategori-bild.test.ts` (varje länk till en kategori har en bild
   eller ett skrivet undantag), `lib/rutnat-hal.test.ts` (fulla rader för 8 till 20 avdelningar),
   `lib/sidkant.test.ts` och knappen i `lib/seo/pris-oversikt.test.ts`.
