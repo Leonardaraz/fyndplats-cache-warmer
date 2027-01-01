@@ -389,6 +389,8 @@ test("spårningen och slutsåld har butikens orange och röda", () => {
   // Den gamla korallen (#F84848) låg kvar i spårningens kant och punkt, och steget paketet är i var rött som ett fel.
   const css = las("app/globals.css");
   assert.match(css, /\.track-result::before\{[^}]*var\(--brand\)\)\}/);
+  // Brickan "På väg till dig" var 4,1:1 i 12 px.
+  assert.match(css, /\.track-badge\.transit\{background:#FCE7D8;color:#A8380A\}/);
   assert.match(css, /\.step\.current \.dot\{background:var\(--brand\);border-color:var\(--brand\);/);
   for (const v of ["\\.oos-banner-chip", "\\.varcard-oos", "\\.varswatch-oos", "\\.li-x:hover:not\\(:disabled\\)"]) {
     assert.match(css, new RegExp(`(?:^|[\\n}])\\s*${v}\\{[^}]*var\\(--sale-fill\\)`), v);
