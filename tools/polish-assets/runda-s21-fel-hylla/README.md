@@ -3,7 +3,14 @@
 Leonard 2026-12-31: "Gör audit att det inte finns andra sånna buggar". Bakgrunden står i
 `docs/claude/51-kategoristrukturen.md` under Kategorikollen.
 
-**Läget: väntar på Leonards ja.** Ingenting är skrivet i butiken.
+**Läget: klar 2027-01-01 kl. 03:10 svensk tid.** Leonard sa ja den 31 december ("Ja rätta allt").
+
+| Steg | UTC | Svar |
+|---|---|---|
+| Butiken läst, planen räknad | 02:02 | 15 462 varor, 129 berörs |
+| `till` skriv och verifiera | 02:06–02:07 | 189 av 189, 0 fel |
+| `bort` skriv och verifiera | 02:09–02:10 | 82 av 82, 0 fel |
+| Hela butiken läst igen | 02:12 | 129 av 129 rätt, 0 andra varor ändrade, 0 utan kategori |
 
 | Vad | Antal |
 |---|--:|

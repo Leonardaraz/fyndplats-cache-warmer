@@ -83,6 +83,15 @@ Hela rundan är provad åt båda hållen mot en låtsas-Wix med alla 15 354 rikt
 ☠️ Räkna om planen samma natt. Andra chattar publicerar och slår ihop varor varje dag. Fler
 än två procent försvunna varor stoppar körningen.
 
+☠️ **Flytta FÖRE butikens deploy när inga sidor är nya.** Bygget läser varulistan en gång, och
+kategorisidorna, menyn och flödena lever på den kopian tills den är en timme gammal
+(`lib/katalog-alder.ts` i butiken). Den 1 januari 2027 byggdes butiken 02:04 UTC och flytten skrevs
+02:06–02:10. Varusidornas brödsmula stämde direkt. Kategorilistorna bytte först efter en timme,
+och de som då byggdes om på en server med den gamla listan i minnet först ett varv till. Googles
+flöde byggdes om 02:37 ur samma kopia och fick det nya i nästa varv, 04:37. Med flytten först
+hade allt stämt när sidorna kom ut. Ordningen skapa, till, [deploy], bort gäller bara när en ny
+sida behövs.
+
 Rättar du en enstaka vara räcker `kategori-bort.yml` (högst 30 rader).
 
 ## Kategorikollen
@@ -112,6 +121,13 @@ dieselpumpar som bara stod i verkstadsutrustning.
   koll utan att ha räknat vilka kategorier den faktiskt prövar.
 
 Flytten är runda S21 (`tools/polish-assets/runda-s21-fel-hylla`): 129 varor, inga nya sidor.
+Körd 2027-01-01 kl. 03:06–03:10 svensk tid: 189 länkar till, 82 bort, 0 fel. Hela butiken lästes
+före och efter: 129 av 129 ligger rätt, ingen annan vara är ändrad och ingen saknar kategori.
+
+Kollen efteråt: 70 varor. 69 är undantagen ovan och en är ny, en fatpump med handvev som
+publicerades den 30 december under Verkstadsutrustning och borde stå under Pumpar som de fem
+andra. Den kom till efter listan, så den är inte flyttad. **Kör kollen efter varje
+publiceringsrunda**, inte bara efter en flytt.
 
 ☠️ Till runda S20 hade motorn en kopia av butikens brödsmuleregel. Kopian byttes 2026-11-05,
 men butikens PR 860 släpptes aldrig, så kollen mätte i två månader en regel som inte fanns.
