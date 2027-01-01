@@ -1,0 +1,69 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "7155668c": {
+  "tyska": "✔ Gesamthöhe: 60 cm",
+  "svenska": "",
+  "bokstaver": "H",
+  "hojd": 60,
+  "axelkalla": "tyska raden 'Gesamthöhe' (kallan har ingen totalmattrad)"
+ },
+ "85868600": {
+  "tyska": "73,5B x 74,5T x 77H cm, ideal für Ihr Wohnzimmer oder Arbeitszimmer",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 74.5,
+  "hojd": 77,
+  "bredd": 73.5
+ },
+ "bcaf70c7": {
+  "tyska": "221L x 140B x 196H cm (Pergola), 155L x 68B x 60H cm (Schaukelbank)",
+  "svenska": "",
+  "bokstaver": "LBHLBH",
+  "hojd": 196,
+  "bredd": 221,
+  "djup": 140
+ },
+ "c26c9564": {
+  "tyska": "",
+  "svenska": "",
+  "axellos": "inget totalmått i källan; bara delmått: ✔ Gesamtmaße (empfohlene Größe im ausgebreiteten Zustand): 70L x 80B x 190H cm | ✔ Topfgröße: Ø20 x 20H cm"
+ },
+ "d632bc97": {
+  "tyska": "303B x 123T x 197/184H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 123,
+  "hojd": [
+   197,
+   184
+  ],
+  "bredd": 303
+ },
+ "dbc8323f": {
+  "tyska": "147B x 117T x 80H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 117,
+  "hojd": 80,
+  "bredd": 147
+ },
+ "f4637b0b": {
+  "tyska": "131B x 275T x 181/165H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 275,
+  "hojd": [
+   181,
+   165
+  ],
+  "bredd": 131
+ },
+ "f849cf16": {
+  "tyska": "105B x 60T x 104H cm",
+  "svenska": "",
+  "bokstaver": "BTH",
+  "djup": 60,
+  "hojd": 104,
+  "bredd": 105
+ }
+}
