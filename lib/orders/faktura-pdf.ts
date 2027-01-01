@@ -122,6 +122,11 @@ const KUNDSPALT = X_ETIKETT - MARG - 16;
 /** Avståndet mellan en etikett och den längsta raden i dess värde. */
 const META_LUCKA = 12;
 export const STORLEK = { kund: 11, etikett: 9, varde: 10, leverans: 10 } as const;
+/**
+ * Avstånden i tabellen och i betalningsrutan, i punkter från textens baslinje. Texten ska stå
+ * mitt emellan linjerna: den satt 5 punkter under den övre och 13 över den undre.
+ */
+export const LUFT = { radUnder: 11, radOver: 16, rutaRubrik: 21, rutaText: 40, rutaHojd: 54 } as const;
 
 export interface Spaltrad {
   text: string;
@@ -263,6 +268,7 @@ export async function fakturaPdf(f: Faktura, val: PdfVal): Promise<Uint8Array> {
     }
     y -= 11;
   }
+  y -= 8;
 
   // Raderna.
   const kol = {
@@ -281,7 +287,7 @@ export async function fakturaPdf(f: Faktura, val: PdfVal): Promise<Uint8Array> {
     skriv(p, "Belopp", kol.belopp, yy, { font: fet, storlek: 9, hoger: true });
   };
   tabellhuvud(sida, y);
-  y -= 24;
+  y -= 22;
 
   const bredd = kol.antal - kol.benamning - 30;
   const radlista: { text: string[]; sub: string[]; antal: string; apris: string; moms: string; belopp: string }[] = [
@@ -312,23 +318,26 @@ export async function fakturaPdf(f: Faktura, val: PdfVal): Promise<Uint8Array> {
       sida = doc.addPage([A4.w, A4.h]);
       y = A4.h - MARG;
       tabellhuvud(sida, y);
-      y -= 24;
+      y -= 22;
     }
     skriv(sida, r.antal, kol.antal, y, { hoger: true });
     skriv(sida, r.apris, kol.apris + 40, y, { hoger: true });
     skriv(sida, r.moms, kol.moms, y, { hoger: true });
     skriv(sida, r.belopp, kol.belopp, y, { hoger: true, font: fet });
+    let sist = y;
     for (const t of r.text) {
       skriv(sida, t, kol.benamning, y);
+      sist = y;
       y -= 13;
     }
     for (const s of r.sub) {
       skriv(sida, s, kol.benamning, y, { storlek: 8.5, farg: GRA });
+      sist = y;
       y -= 11;
     }
-    y -= 4;
-    sida.drawLine({ start: { x: MARG - 6, y: y + 2 }, end: { x: A4.w - MARG + 6, y: y + 2 }, thickness: 0.6, color: LINJE });
-    y -= 10;
+    const linje = sist - LUFT.radUnder;
+    sida.drawLine({ start: { x: MARG - 6, y: linje }, end: { x: A4.w - MARG + 6, y: linje }, thickness: 0.6, color: LINJE });
+    y = linje - LUFT.radOver;
   }
 
   // Summor.
@@ -345,35 +354,34 @@ export async function fakturaPdf(f: Faktura, val: PdfVal): Promise<Uint8Array> {
   }
 
   // Betalningsrutan eller beskedet om att fakturan är betald.
-  y -= 6;
-  const rutaHojd = 58;
+  const ruta = y + 2;
   sida.drawRectangle({
     x: MARG - 6,
-    y: y - rutaHojd + 14,
+    y: ruta - LUFT.rutaHojd,
     width: A4.w - 2 * MARG + 12,
-    height: rutaHojd,
+    height: LUFT.rutaHojd,
     color: VARM,
     borderColor: ORANGE,
     borderWidth: 1,
   });
   if (val.typ === "kvitto") {
-    skriv(sida, `Betald ${val.betaldDatum ?? ""}. Tack!`, MARG + 6, y - 4, { font: fet, storlek: 12 });
+    skriv(sida, `Betald ${val.betaldDatum ?? ""}. Tack!`, MARG + 6, ruta - LUFT.rutaRubrik, { font: fet, storlek: 12 });
     skriv(
       sida,
       f.kassakop
         ? `Order ${f.nummer} är betald i sin helhet i kassan på ${SALJARE.webb}.`
         : `Fakturan ${f.nummer} är betald i sin helhet.`,
       MARG + 6,
-      y - 24,
+      ruta - LUFT.rutaText,
       { storlek: 10 },
     );
   } else {
-    skriv(sida, `Betala till: ${f.betalning.betalaTill}`, MARG + 6, y - 4, { font: fet, storlek: 12 });
+    skriv(sida, `Betala till: ${f.betalning.betalaTill}`, MARG + 6, ruta - LUFT.rutaRubrik, { font: fet, storlek: 12 });
     skriv(
       sida,
       `Skriv ${f.nummer} i meddelandet till mottagaren när du betalar. Förfallodatum ${f.forfallodatum}.`,
       MARG + 6,
-      y - 24,
+      ruta - LUFT.rutaText,
       { storlek: 10 },
     );
   }
