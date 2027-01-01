@@ -24,3 +24,25 @@ Resultat: `newsreader-rak.woff2` 36 kB och `newsreader-kursiv.woff2` 38 kB.
 Ett tecken som saknas i filerna ritas med reservtypsnittet. Behövs fler tecken
 eller vikter görs filerna om på samma sätt. `lib/typsnitt-reserv.test.ts` fäller
 om en fil växer över 48 kB, så att hela typsnittet inte läggs in av misstag.
+
+# Geist
+
+Brödtexten i butiken, hämtad av `next/font/google`.
+
+- Copyright 2024 The Geist Project Authors (https://github.com/vercel/geist-font).
+- Licens: SIL Open Font License 1.1, https://openfontlicense.org.
+
+## Delarna till bilderna (2027-01-01)
+
+`lib/bildtypsnitt.ts` har fyra små delar som text: Geist 500 och 800 och Newsreader 600
+och kursiv 500. De används i delningsbilden (`app/opengraph-image.tsx`) och loggan i
+mejlen (`app/email-logo/route.tsx`). Bildritaren läser inte woff2 och inte typsnitt med
+glidande vikt, så de är hämtade som ttf med bara de bokstäver som bilderna använder:
+
+```
+https://fonts.googleapis.com/css2?family=Geist:wght@800&text=Fyndplats
+https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@40,600&text=Noga utvalda fynd, tryggt köp.
+```
+
+Svaret pekar på en ttf-fil. Filen görs om till base64 och klistras in. Ändras en text i
+en bild måste delen göras om med de nya bokstäverna: `lib/bildtypsnitt.test.ts` fäller annars.

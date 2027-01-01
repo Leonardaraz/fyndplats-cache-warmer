@@ -128,7 +128,7 @@ export function EmailShell({
               <Img
                 src={BRAND.logoUrl}
                 alt="Fyndplats"
-                width="220"
+                width="189"
                 height="44"
                 style={baseStyles.logo}
               />

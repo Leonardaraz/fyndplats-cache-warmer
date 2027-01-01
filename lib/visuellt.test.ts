@@ -333,3 +333,42 @@ test("den ljusa orangen är aldrig textfärg, bara ikon och yta", () => {
   }
   assert.deepEqual(fel, []);
 });
+
+test("loggan i mejlen och delningsbilden har butikens feta text, rubrikens typsnitt och rätt kub", async () => {
+  // Bildritaren har bara ett tunt typsnitt och struntar tyst i fontWeight 800: loggan blev tunn i varje
+  // mejl och i varje delad länk, och kubens vänstra sida var rosa i delningsbilden.
+  await import("./prov-tsx.mjs");
+  const sharp = (await import("sharp")).default;
+  const rita = async (fil: string, namn: string) => {
+    const modul = (await import(fil)) as Record<string, () => Response | Promise<Response>>;
+    const { data, info } = await sharp(Buffer.from(await (await modul[namn]()).arrayBuffer())).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+    return { data, bredd: info.width };
+  };
+  type Bild = Awaited<ReturnType<typeof rita>>;
+  const ruta = (b: Bild, [x0, y0, x1, y1]: number[], vill: (r: number, g: number, bl: number) => boolean) => {
+    let n = 0;
+    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { const i = (y * b.bredd + x) * 3; if (vill(b.data[i], b.data[i + 1], b.data[i + 2])) n++; }
+    return n / ((x1 - x0) * (y1 - y0));
+  };
+  const mejl = await rita("../app/email-logo/route.tsx", "GET");
+  const delad = await rita("../app/opengraph-image.tsx", "default");
+  const vit = ruta(mejl, [190, 40, 490, 105], (r, g, b) => r > 200 && g > 200 && b > 200);
+  const svart = ruta(delad, [215, 90, 560, 175], (r, g, b) => r < 90 && g < 90 && b < 90);
+  const rod = (r: number, g: number, b: number) => r > 240 && g > 40 && g < 90 && b < 40;
+  assert.ok(vit > 0.24, `loggan i mejlen är tunn: ${vit.toFixed(3)}`);
+  assert.ok(svart > 0.24, `loggan i delningsbilden är tunn: ${svart.toFixed(3)}`);
+  assert.ok(ruta(mejl, [120, 40, 190, 100], rod) > 0.12, "kuben i mejlen");
+  assert.ok(ruta(delad, [100, 80, 200, 180], rod) > 0.12, "kuben i delningsbilden");
+  assert.match(las("app/opengraph-image.tsx"), /fontFamily: "Newsreader"/);
+});
+
+test("felsidan utan layout har två lika höga knappar i samma typsnitt", () => {
+  // En knapp ärver inte typsnittet, och bara den ena hade en kant: 2 px olika höga, i två typsnitt.
+  const sida = las("app/global-error.tsx");
+  assert.equal(sida.match(/fontFamily: "inherit"/g)?.length, 2);
+  assert.equal(sida.match(/border: "1px solid #[0-9a-zA-Z]+"/g)?.length, 2);
+});
+
+test("varunamnen i offerten hålls ihop som i resten av butiken", () => {
+  assert.match(las("app/offert/[id]/offert-vy.tsx"), /<td><NamnText text=\{r\.namn\} \/><\/td>/);
+});

@@ -8,17 +8,12 @@
 // Cached aggressively because every transactional email pulls this URL.
 
 import { ImageResponse } from "next/og";
+import { BildKub } from "@/components/bildlogga";
+import { GEIST_800 } from "@/lib/bildtypsnitt";
 
 export const runtime = "edge";
 export const contentType = "image/png";
 
-// Kubens ytfärger — pixel-samplade mellantoner ur faviconen (app/icon.png)
-// så mejl-loggan matchar header/flik/Google. Flata fyllningar (inte gradient):
-// Satori/ImageResponse-stödet för SVG-gradienter är opålitligt, och på 56 px
-// syns ingen skillnad.
-const CUBE_TOP = "#FF8D30";
-const CUBE_LEFT = "#FF3D0C";
-const CUBE_RIGHT = "#FF7A26";
 const HEADER_BG = "#222018";
 
 export async function GET() {
@@ -34,20 +29,16 @@ export async function GET() {
           gap: 18,
           background: HEADER_BG,
           padding: "0 24px",
-          fontFamily: "sans-serif",
+          fontFamily: "Geist",
         }}
       >
-        <svg width="56" height="56" viewBox="0 0 24 24">
-          <polygon points="12,1 21.6,6.5 12,12.1 2.4,6.5" fill={CUBE_TOP} />
-          <polygon points="2.4,6.5 12,12.1 12,23 2.4,17.3" fill={CUBE_LEFT} />
-          <polygon points="21.6,6.5 12,12.1 12,23 21.6,17.3" fill={CUBE_RIGHT} />
-        </svg>
+        <BildKub storlek={56} />
         <div
           style={{
             fontSize: 56,
             fontWeight: 800,
             color: "#FFFFFF",
-            letterSpacing: -1,
+            letterSpacing: "-0.02em",
             display: "flex",
           }}
         >
@@ -58,6 +49,7 @@ export async function GET() {
     {
       width: 600,
       height: 140,
+      fonts: [{ name: "Geist", data: GEIST_800.data(), weight: 800, style: "normal" }],
       headers: {
         "Cache-Control": "public, max-age=31536000, immutable",
       },
