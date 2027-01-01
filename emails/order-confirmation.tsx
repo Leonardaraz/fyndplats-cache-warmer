@@ -10,7 +10,7 @@ import {
   Text,
 } from "@react-email/components";
 import { BRAND, EmailShell, block, formatSEK, text } from "./_layout";
-import { harBilder, Uppgifter, Varurad } from "./_rader";
+import { harBilder, leveransdagar, Uppgifter, Varurad } from "./_rader";
 import { COMPLAINT_SHORT } from "../lib/retur-policy";
 import { delsummaInklMoms, momsetikett } from "../lib/vat";
 import type { OrderSakerhet } from "../lib/gpsr-order";
@@ -210,8 +210,8 @@ export default function OrderConfirmationEmail({
             {estimatedDelivery ? (
               <>
                 <Text style={text.h2}>Beräknad leverans</Text>
-                <Text style={{ fontSize: "14px", margin: 0, color: BRAND.ink }}>
-                  {estimatedDelivery}
+                <Text style={{ fontSize: "14px", margin: 0, lineHeight: "1.5", color: BRAND.ink }}>
+                  {leveransdagar(estimatedDelivery)}
                 </Text>
               </>
             ) : null}

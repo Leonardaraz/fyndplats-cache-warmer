@@ -5,6 +5,7 @@
 // stod ibland bredvid varandra och ibland under, och i ångerkvittot krockade ärendenumret
 // med datumet i en telefon. Nu ser raderna likadana ut i alla mejl.
 import { Column, Img, Row, Text } from "@react-email/components";
+import { hartMellanslag } from "../lib/hart-mellanslag";
 import { BRAND } from "./_layout";
 
 export interface VaruradProps {
@@ -18,6 +19,12 @@ export interface VaruradProps {
   /** Radens pris, längst till höger. */
   pris?: string;
 }
+
+/** Mått och tal på en rad, som i butiken. Utan det osynliga tecknet U+2060: äldre mejlprogram
+ *  ritar det som en ruta. */
+export const mejltext = (text: string): string => hartMellanslag(text).replaceAll("\u2060", "");
+/** "tis 5 januari – fre 8 januari" får bara brytas vid strecket. */
+export const leveransdagar = (text: string): string => text.split(" – ").map((dag) => dag.replaceAll(" ", "\u00a0")).join(" – ");
 
 const BILD = 56;
 const LITEN = { fontSize: "12px", color: BRAND.muted, margin: "2px 0 0 0", lineHeight: "1.5" } as const;
@@ -38,7 +45,7 @@ export function Varurad({ namn, antal, variant, bild, bildplats, pris }: Varurad
         </Column>
       ) : null}
       <Column style={{ verticalAlign: "top", ...(harBild ? { paddingLeft: "12px" } : {}) }}>
-        <Text style={NAMN}>{namn}</Text>
+        <Text style={NAMN}>{mejltext(namn)}</Text>
         {variant ? <Text style={LITEN}>{variant}</Text> : null}
         <Text style={LITEN}>{antal}</Text>
       </Column>

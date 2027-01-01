@@ -156,3 +156,15 @@ test("korgen heter varukorg i mejlen, som i butiken", () => {
 test("telefonnumret i sidfoten går att ringa med ett tryck, i alla mejl", () => {
   for (const [namn, html] of alla) assert.match(html, /<a [^>]*href="tel:\+46736630990"[^>]*>\+46\u00a073\u00a0663\u00a009\u00a090<\/a>/, namn);
 });
+
+test("ett mått och en leveransdag delas inte mellan två rader", async () => {
+  // "91 / × 61 cm" i varans namn och "fre 8 / januari" i den smala spalten.
+  const html = await mall("order-confirmation", "default", {
+    ...gemensamt, orderDate: "1 januari 2027", items: [{ ...varor[0], name: "Arbetsbord i rostfritt stål, 91 x 61 cm, med hylla" }], subtotal: 1299, tax: 259.8, shipping: 0, total: 1299, currency: "SEK",
+    shippingAddress: { fullName: "Anna Andersson", addressLine: "Storgatan 1", postalCode: "111 22", city: "Stockholm", country: "Sverige" },
+    paymentMethod: "Klarna", estimatedDelivery: "tis 5 januari – fre 8 januari", orderUrl: "https://www.fyndplats.se/sparning",
+  });
+  assert.match(html, />Arbetsbord i rostfritt stål, 91\u00a0×\u00a061\u00a0cm, med hylla</);
+  assert.match(html, /tis\u00a05\u00a0januari – fre\u00a08\u00a0januari/);
+  for (const [namn, h] of [["order", html], ...alla]) assert.ok(!h.includes("\u2060"), `${namn}: ett osynligt tecken som äldre mejlprogram ritar som en ruta`);
+});
