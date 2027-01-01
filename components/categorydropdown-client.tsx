@@ -13,8 +13,8 @@ import { hamtaMenyBilder, MenyBild, useMenyBilder } from "./use-meny-bilder";
 //   • Stängd: en enda knapp som visar aktiv kategori eller "Alla kategorier" + antal.
 //   • Öppen: en panel under knappen med 2-nivå-träd – huvudkategorier som rubriker,
 //     subkategorier indragna med count-badges. Aktiv kategori markeras i orange.
-//     Samma bilder och samma ordning som i menyn: sorterna står som smala rader
-//     under sin samling (lib/meny-grupper.ts). Till 2026-12-31 var ordningen
+//     Samma bilder och samma ordning som i menyn: sorterna står direkt under sin
+//     samling (lib/meny-grupper.ts), med samma rad. Till 2026-12-31 var ordningen
 //     Wix, och då låg de nya sorterna sist, långt från samlingen de hör till.
 //   • Mobil: panel slår om till en bottom-sheet (full-bredd, slide-up + backdrop).
 //   • Stänger på Escape, klick utanför eller efter navigering.
@@ -161,7 +161,7 @@ export function CategoryDropdownClient({ tree, totalProducts, activeSlug, sidans
                           g.subs.map((s) => (
                             <li key={s.id}>
                               <a
-                                className={`catdrop-sub ${g.smala.has(s.slug) ? "typ" : ""} ${isActive(s.slug) ? "active" : ""}`}
+                                className={`catdrop-sub ${isActive(s.slug) ? "active" : ""}`}
                                 href={`/kategori/${s.slug}`}
                                 onClick={() => setOpen(false)}
                               >

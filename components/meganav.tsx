@@ -154,7 +154,7 @@ export function MegaNav({ tree, hasBlog, hasSale }: { tree: CategoryNode[]; hasB
                   >
                     {g.rubrik && <p className="meganav-grupp-rubrik">{g.rubrik}</p>}
                     {g.subs.map((s) => (
-                      <a key={s.id} className={g.smala.has(s.slug) ? "meganav-sub typ" : "meganav-sub"} href={`/kategori/${s.slug}`} onClick={close}>
+                      <a key={s.id} className="meganav-sub" href={`/kategori/${s.slug}`} onClick={close}>
                         <MenyBild src={panelensBilder(i)?.bilder[s.slug]} />
                         {/* Antalet står direkt efter namnet, så att ett långt
                             sammansatt ord (Trädgårdsanläggning) får hela bredden.

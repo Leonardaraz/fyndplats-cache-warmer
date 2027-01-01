@@ -9,9 +9,7 @@ import { MODER } from "./typsidor.ts";
 import { asciiSlug } from "./category-slug.ts";
 
 const sub = (slug: string) => ({ id: slug, slug });
-/** Bara rubriken och raderna, utan vilka som är smala. */
-const grupper = (avdelning: string, subs: { id: string; slug: string }[]) =>
-  grupperaUnderkategorier(avdelning, subs).map(({ rubrik, subs: rader }) => ({ rubrik, subs: rader }));
+const grupper = grupperaUnderkategorier<{ id: string; slug: string }>;
 
 test("varje underkategori kommer med exakt en gång, okända sist under Mer", () => {
   const subs = ["kontorsstolar", "soffor-baddsoffor", "ny-kategori", "gamingstolar", "byraer"].map(sub);
@@ -153,19 +151,31 @@ test("natten efter VEVOR-trädet: bara de synliga underkategorierna, inga tomma 
   assert.deepEqual(grupper("foretag-proffs", fp), [{ rubrik: null, subs: fp }]);
 });
 
-// Runda S20: med 88 nya sidor blev Möblers panel högre än en vanlig skärm. En
-// sort som hör till en samling ritas därför som en smal rad under den.
-test("sorterna under en samling blir smala rader, allt annat vanliga", () => {
-  const g = grupperaUnderkategorier("mobler", ["kontorsstolar", "gamingstolar", "skrivbord", "hornskrivbord", "hurtsar-arkivskap"].map(sub));
-  assert.equal(g.length, 1);
-  assert.deepEqual([...g[0].smala], ["gamingstolar", "hornskrivbord"]);
-  // Hurtsarna hör till Kontorstillbehör. Finns den inte i menyn får de en vanlig
-  // rad, annars såg de ut att höra till skrivborden ovanför.
-  assert.equal(g[0].smala.has("hurtsar-arkivskap"), false);
-  assert.equal(grupperaUnderkategorier("mobler", [sub("ny-kategori")])[0].smala.size, 0);
+// ☠️ Leonard 2027-01-01, med en bild på mobilmenyn: "Äre bara jag är har några av dom inte
+// samma text typsnitt som dom andra". Sorterna under en samling (Slushmaskiner, Köksskåp)
+// ritades tunnare, gråare och med mindre bild, för att visa vad som hör till vad. 115 av
+// 272 rader såg ut som ett fel. En rad är en rad: samma text och samma bild överallt.
+test("☠️ alla rader i en meny ser likadana ut", () => {
+  for (const [fil, rad] of [
+    ["components/meganav.tsx", /<a key=\{s\.id\} className="meganav-sub" href=/],
+    ["components/mobilenav.tsx", /<a key=\{s\.id\} className="mm-sub" href=/],
+    // Listan på kategorisidan märker bara sidan man står på.
+    ["components/categorydropdown-client.tsx", /className=\{`catdrop-sub \$\{isActive\(s\.slug\) \? "active" : ""\}`\}/],
+  ] as [string, RegExp][]) {
+    const src = readFileSync(fil, "utf8");
+    assert.match(src, rad, fil);
+    assert.doesNotMatch(src, /smala|\btyp\b/, fil);
+  }
+  const css = readFileSync("app/globals.css", "utf8");
+  assert.doesNotMatch(css, /\.(meganav|mm|catdrop)-sub\.(?!active)[a-z]/, "en egen stil för vissa rader");
+  // På en telefon stannar hovringen där fingret tryckte: raden blev orange bland de andra.
+  for (const rad of [".mm-avd", ".mm-sub", ".catdrop-main", ".catdrop-sub"]) {
+    assert.match(css, new RegExp(`\\n@media\\(hover:hover\\)\\{\\${rad}:hover`), `${rad}:hover ska bara gälla med mus`);
+    assert.doesNotMatch(css, new RegExp(`\\n\\${rad}:hover[^,{]*\\{[^}]*(?<!-)color:`), `${rad}:hover färgar texten på telefonen`);
+  }
 });
 
-test("en smal rad står alltid direkt under sin samling eller en annan av dess sorter", () => {
+test("en sort står alltid direkt under sin samling eller en annan av dess sorter", () => {
   for (const [avdelning, grupper] of Object.entries(MENY_GRUPPER)) {
     for (const g of grupper) {
       let samling = "";
@@ -188,24 +198,20 @@ test("varje typsida som delar rubrik med sin samling ritas under den", () => {
 
 // ☠️ En lång grupp får löpa vidare i nästa spalt ("bred" i components/meganav.tsx).
 // Slushmaskiner hamnade då ensam överst i en egen spalt, skild från sin samling.
-test("en grupp med smala rader ryms i en spalt", () => {
+test("en grupp med sorter ryms i en spalt", () => {
   for (const [avdelning, grupper] of Object.entries(MENY_GRUPPER)) {
     for (const g of grupper) {
-      const smala = new Set(Object.keys(g.under));
-      if (smala.size) assert.equal(hogreAnEnSpalt({ subs: g.slugs, smala }), false, `${avdelning}/${g.rubrik} delas över två spalter`);
+      if (Object.keys(g.under).length) assert.equal(hogreAnEnSpalt({ subs: g.slugs }), false, `${avdelning}/${g.rubrik} delas över två spalter`);
     }
   }
 });
 
-// ☠️ Leonard 2026-12-31: "Vrf har du inte gett bilder på kategori överallt". De smala
-// raderna ritades utan bild, och luckorna såg ut som bilder som inte hade laddats.
-test("varje rad i båda menyerna har en bild, också sorterna under en samling", () => {
-  for (const [fil, klass] of [["components/meganav.tsx", "meganav-sub"], ["components/mobilenav.tsx", "mm-sub"]]) {
-    const src = readFileSync(fil, "utf8");
-    assert.match(src, new RegExp(`className=\\{g\\.smala\\.has\\(s\\.slug\\) \\? "${klass} typ" : "${klass}"\\}`), fil);
+// ☠️ Leonard 2026-12-31: "Vrf har du inte gett bilder på kategori överallt". Sorterna
+// ritades utan bild, och luckorna såg ut som bilder som inte hade laddats.
+test("varje rad i båda menyerna har en bild", () => {
+  for (const fil of ["components/meganav.tsx", "components/mobilenav.tsx"]) {
     // Bilden är länkens första barn, utan villkor.
-    assert.match(src, /<a key=\{s\.id\}[^>]*>\s*<MenyBild src=\{[^{}]*bilder\[s\.slug\]\} \/>/, fil);
-    assert.doesNotMatch(src, /smala\.has\(s\.slug\) (&&|\?) <MenyBild/, fil);
+    assert.match(readFileSync(fil, "utf8"), /<a key=\{s\.id\}[^>]*>\s*<MenyBild src=\{[^{}]*bilder\[s\.slug\]\} \/>/, fil);
   }
 });
 
@@ -222,13 +228,9 @@ test("listan Alla kategorier har menyns ordning och en bild på varje rad", () =
   assert.match(src, /onPointerDown=\{\(\) => void hamtaMenyBilder\(\)\}/);
 });
 
-// En smal rad i datorns meny är två tredjedelar så hög som en vanlig (33 mot 49 px).
+// En rad i datorns meny är 39 px, och en spalt rymmer elva under sin rubrik.
 test("bara en grupp som är högre än en spalt får delas i datorns meny", () => {
-  const rader = (n: number) => Array.from({ length: n }, (_, i) => `r${i}`);
-  const g = (antal: number, smala: number) => ({ subs: rader(antal), smala: new Set(rader(smala)) });
-  assert.equal(hogreAnEnSpalt(g(9, 0)), false);
-  assert.equal(hogreAnEnSpalt(g(10, 0)), true);
-  assert.equal(hogreAnEnSpalt(g(11, 8)), false, "Soffor & fåtöljer: tre samlingar och åtta sorter");
-  assert.equal(hogreAnEnSpalt(g(12, 9)), false);
-  assert.equal(hogreAnEnSpalt(g(13, 9)), true);
+  const g = (antal: number) => ({ subs: Array.from({ length: antal }, (_, i) => `r${i}`) });
+  assert.equal(hogreAnEnSpalt(g(11)), false, "Soffor & fåtöljer: elva rader");
+  assert.equal(hogreAnEnSpalt(g(12)), true);
 });

@@ -10847,17 +10847,23 @@ Google-flödet läser samma lista.
   ritstol i Kontorsstolar, och båda är Arbetsstolar & sadelstolar. Varans brödsmula visar den
   samling varan ligger i, och sorten är en knapp på båda sidorna. Med bara en samling hade Pallar
   gått från 60 länkar till 24. Nu 50, och Kontorsstolar är kvar på 183.
-- **Menyn** (`lib/meny-grupper.ts`): en lista i listan är en samling och dess sorter. Sorterna ritas
-  som smala rader med en mindre bild, och namnet står på samma vänsterkant som samlingens.
-  Rubrikernas ordning är vald så att kolumnerna blir jämnhöga.
+- **Menyn** (`lib/meny-grupper.ts`): en lista i listan är en samling och dess sorter, och sorterna
+  står direkt under sin samling. Rubrikernas ordning är vald så att kolumnerna blir jämnhöga.
 - ☠️ **Varje rad i menyn har en bild** (Leonard 2026-12-31: "Vrf har du inte gett bilder på kategori
   överallt"). Samma dag hade 115 av 272 rader ingen, med flit: det skulle synas vad som hör till vad.
-  Kunden ser luckor, inte en ordning. Storleken bär ordningen i stället: 46 och 38 px i mobilen, 42 och
-  30 på datorn. Med lika stora bilder blev Möblers panel 740 px hög på 1 366 × 900 och kapades; nu är
-  den 697 och syns hel.
+  Kunden ser luckor, inte en ordning.
+- ☠️ **Alla rader i menyn ser likadana ut** (Leonard 2027-01-01, med en bild på mobilmenyn: "Äre bara
+  jag är har några av dom inte samma text typsnitt som dom andra"). När sorterna fick bild dagen före
+  fick storleken bära ordningen i stället: tunnare och gråare text och mindre bild på 115 av 272 rader.
+  Det lästes också som ett fel. Nu samma text och samma bild på varje rad: 46 px i mobilen, 34 på datorn
+  och 36 (44 i mobilen) i listan på kategorisidan. 34 och inte 42, för Möbler har 46 rader: panelen är
+  682 px hög på 1 366 × 900 och syns hel. Provet i `lib/meny-grupper.test.ts` fäller en egen stil för
+  vissa rader.
+- ☠️ **Hovringsfärg på en listrad gäller bara med mus** (`@media(hover:hover)`). På en telefon stannar
+  hovringen där fingret tryckte, så en rad blev orange bland de andra när menyns nästa steg gled in.
 - **Listan Alla kategorier** på kategorisidan (`components/categorydropdown-client.tsx`) har menyns
   bilder och menyns ordning. Den hade Wix ordning, och då låg de nya sorterna sist i sin avdelning.
-- **En ny bild i `lib/meny-bild-val.ts` ska gå att tyda i 30 px.** Vita varor på vitt, satser med många
+- **En ny bild i `lib/meny-bild-val.ts` ska gå att tyda i 34 px.** Vita varor på vitt, satser med många
   små delar och varor som inte visar kategorin försvinner i den storleken. Femton byttes 2026-12-31.
 - **Säsongssidorna** svarar 200 året runt (`medSasong` i `lib/category-filter.ts`). I december hade
   /kategori/halloweendekoration slutat svara: alla varor var slutsålda, och sidan skickade till
@@ -10921,3 +10927,5 @@ syskon? Det frågar också om sista raden i varje rutnät är full och om någon
 
 **Varför det missades.** Prov och mått frågade om det som ändrats stämde med planen, och planen sa
 "utan bild". Ingen fråga löd: ser alla rader i samma lista likadana ut? Ställ den om varje ny lista.
+Dagen efter missades det igen, med tunnare text. `node scripts/lika-rader.cjs 518 "/#meny" <sidor>`
+läser varje lista i en webbläsare och skriver ut raderna som avviker. Kör den på nya listor.
