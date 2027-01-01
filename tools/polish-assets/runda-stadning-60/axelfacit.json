@@ -1,0 +1,27 @@
+{
+ "_om": "Genererad mekaniskt av polish-gates/bygg-axelfacit.py ur kallor.json. POSITIONELL: tal 1 = frontvänd horisontal, tal 2 = bortre, tal 3 = höjd. Bokstäverna är källans, inte facit — se skriptets docstring.",
+ "0c1a6fd0": {
+  "tyska": "140L x 91,5B x 36H cm ¶ ✔ Maße des Hauptverstecks: 91,5L x 40B x 34,5H cm ¶ ✔ Innenmaße des Hauptverstecks: 87,5L x 36B x 32,5H cm ¶ ✔ Fläche des Hauptverstecks: 0,315 m² ¶ ✔ Maße des Auslaufs: 100L x 91,5B x 36H cm ¶ ✔ Fläche des Auslaufs: 1 m² ¶ ✔ Obere Öffnungsklappe des Auslaufs: 91,5L x 36,5B cm ¶ ✔ Seitentür des Hauptverstecks: 33L x 26B cm ¶ ✔ Zugangstür des Auslaufs: 28L x 25B cm ¶ ✔ Drahtgitter: Ø 0,8 mm, 12 x 12 mm Maschenweite ¶ ✔ Geeignete Haustiere: Schildkröten, Kaninchen, Meerschweinchen und Igel ¶ ✔ Geeignete Panzerlänge für Schildkröten: bis zu 25 cm ¶ ✔ [art] ¶ Lieferumfang: ¶ ✔ 1 x Schildkrötenhaus ¶ ✔ 1 x Anleitung ¶ Tekniska specifikationer ¶ Mått: 140 x 91,5 x 36 cm ¶ Färg: grün ¶ Material: Fichtenholz, verzinktes Drahtgitter ¶ Vikt: 14,5 kg ¶ Paketmått: 110 × 48 × 28 cm ¶",
+  "svenska": "",
+  "bokstaver": "LBHLBHLBHLBHLBLBLB",
+  "hojd": 36,
+  "bredd": 140,
+  "djup": 91.5
+ },
+ "5ae73fb3": {
+  "tyska": "32,5L x 25B x 31H cm ¶ ✔ Obere Netztür: 25L x 21B cm ¶ ✔ Vordere Netztür: 29L x 15,5B cm ¶ ✔ Napfgröße: Ø13 x 5H cm ¶ ✔ Kissengröße: 31L x 24,5B cm ¶ ✔ [art] ¶ Lieferumfang: ¶ ✔ 1 x Fahrradkorb für Haustiere ¶ ✔ 1 x Hundenapf ¶ ✔ 1 x Anleitung ¶ Tekniska specifikationer ¶ Mått: 32,5 x 25 x 31 cm ¶ Färg: Grau ¶ Material: Polyester ¶ Vikt: 1,6 kg ¶ Paketmått: 35 × 33 × 11 cm ¶",
+  "svenska": "",
+  "bokstaver": "LBHLBLBHLB",
+  "hojd": 31,
+  "bredd": 32.5,
+  "djup": 25
+ },
+ "5b290282": {
+  "tyska": "",
+  "svenska": ""
+ },
+ "dbc8323f": {
+  "tyska": "",
+  "svenska": ""
+ }
+}
