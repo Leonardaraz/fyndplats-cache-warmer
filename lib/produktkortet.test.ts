@@ -161,8 +161,8 @@ describe("Fri frakt under priset", () => {
   it("fri frakt är grön med en bock, gränsen är grå utan", () => {
     assert.match(css, /\.prod \.pfrakt\{display:flex;align-items:center;gap:5px;margin-top:5px;font-size:var\(--text-xs\);line-height:1\.3;color:var\(--soft\)\}/);
     // Samma gröna som "I lager" i produktsidans leveransruta.
-    assert.match(css, /\.prod \.pfrakt\.fri\{font-weight:600;color:#157a43\}/);
-    assert.match(css, /\.delivery-callout-stock\{color:#157a43;/);
+    assert.match(css, /\.prod \.pfrakt\.fri\{font-weight:600;color:var\(--gron\)\}/);
+    assert.match(css, /\.delivery-callout-stock\{color:var\(--gron\);/);
     assert.match(css, /\.prod \.pfrakt\.fri::before\{content:"";[^}]*-webkit-mask:url\("data:image\/svg\+xml,[^"]+"\)[^}]*mask:url\("data:image\/svg\+xml,[^"]+"\)[^}]*background:currentColor/);
   });
 });

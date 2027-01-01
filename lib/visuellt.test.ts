@@ -372,3 +372,26 @@ test("felsidan utan layout har två lika höga knappar i samma typsnitt", () => 
 test("varunamnen i offerten hålls ihop som i resten av butiken", () => {
   assert.match(las("app/offert/[id]/offert-vy.tsx"), /<td><NamnText text=\{r\.namn\} \/><\/td>/);
 });
+
+test("butiken har ett grönt", () => {
+  // Elva nyanser för samma sak: i varukorgen stod tre i samma låda, och på varusidan var ikonen
+  // ljusare än texten bredvid. Kassans #157A3A klarar 4,8:1 på alla butikens ljusgröna ytor.
+  assert.match(las("app/globals.css"), /--gron:#157A3A;/);
+  const gamla = /#(0B6B3A|1B8A52|157A43|157A3A|1B7A3D|1E9E57|1F6B3A|1D6B3A|16804A|1F8A4C|137040|14532D|065F46)\b/i;
+  const fel: string[] = [];
+  for (const fil of ["app/globals.css", "app/konto/konto.module.css", "app/kassa/kassa.module.css", "app/fyndauktion/fyndauktion.module.css"]) {
+    for (const r of regler(fil)) for (const [e, v] of r.egenskaper) if (e !== "--gron" && gamla.test(v)) fel.push(`${fil}:${r.rad} ${r.valjare[0]} ${e}`);
+  }
+  assert.deepEqual(fel, []);
+});
+
+test("spårningen och slutsåld har butikens orange och röda", () => {
+  // Den gamla korallen (#F84848) låg kvar i spårningens kant och punkt, och steget paketet är i var rött som ett fel.
+  const css = las("app/globals.css");
+  assert.match(css, /\.track-result::before\{[^}]*var\(--brand\)\)\}/);
+  assert.match(css, /\.step\.current \.dot\{background:var\(--brand\);border-color:var\(--brand\);/);
+  for (const v of ["\\.oos-banner-chip", "\\.varcard-oos", "\\.varswatch-oos", "\\.li-x:hover:not\\(:disabled\\)"]) {
+    assert.match(css, new RegExp(`(?:^|[\\n}])\\s*${v}\\{[^}]*var\\(--sale-fill\\)`), v);
+  }
+  assert.match(las("app/konto/konto.module.css"), /\.faltFel \{\s*color: var\(--sale-fill\);\s*font-weight: 600;/);
+});

@@ -617,7 +617,7 @@
 }
 /* Medlemspriset gäller: grön prick, samma gröna som sidans övriga bekräftelser. */
 .snart[data-pa] .snartPrick {
-  background: #1f6b3a;
+  background: var(--gron);
   box-shadow: 0 0 0 4px rgba(31, 107, 58, 0.14);
 }
 
@@ -761,7 +761,7 @@
   right: 12px;
   font-size: 13px;
   font-weight: 800;
-  color: #1f6b3a;
+  color: var(--gron);
 }
 .dinNiva {
   font-size: 11px;
@@ -880,7 +880,7 @@
 }
 .chip[data-ton="ok"] {
   background: #e8f4ec;
-  color: #1f6b3a;
+  color: var(--gron);
 }
 .chip[data-ton="varning"] {
   background: #fff3df;
@@ -1332,10 +1332,11 @@
   line-height: 1.4;
 }
 .faltFel {
-  color: #8a1c10;
+  color: var(--sale-fill);
+  font-weight: 600;
 }
 .faltOk {
-  color: #1d6b3a;
+  color: var(--gron);
 }
 .faltHjalp {
   color: var(--soft);
@@ -1681,7 +1682,7 @@
   place-items: center;
   margin-bottom: 16px;
   color: #fff;
-  background: #1d6b3a;
+  background: var(--gron);
   box-shadow: 0 0 0 8px rgba(29, 107, 58, 0.12);
 }
 .klart[data-utfall="granskas"] .klartIkon {
