@@ -88,9 +88,10 @@ kategorisidorna, menyn och flödena lever på den kopian tills den är en timme 
 (`lib/katalog-alder.ts` i butiken). Den 1 januari 2027 byggdes butiken 02:04 UTC och flytten skrevs
 02:06–02:10. Varusidornas brödsmula stämde direkt. Kategorilistorna bytte först efter en timme,
 och de som då byggdes om på en server med den gamla listan i minnet först ett varv till. Googles
-flöde byggdes om 02:37 ur samma kopia och fick det nya i nästa varv, 04:37. Med flytten först
-hade allt stämt när sidorna kom ut. Ordningen skapa, till, [deploy], bort gäller bara när en ny
-sida behövs.
+flöde byggdes om 02:37 ur samma kopia och fick det nya i nästa varv, 04:37. Läst 04:10 och 04:40:
+alla 126 nya platser på kategorisidorna syns, de 54 borttagna är borta, och ingen vara visar sin
+gamla kategori i flödet. Med flytten först hade allt stämt när sidorna kom ut. Ordningen skapa,
+till, [deploy], bort gäller bara när en ny sida behövs.
 
 Rättar du en enstaka vara räcker `kategori-bort.yml` (högst 30 rader).
 

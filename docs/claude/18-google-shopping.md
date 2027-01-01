@@ -18,6 +18,14 @@ inte den smalaste, och ordningen går inte att styra. En ny smal kategori ger d�
 en del av sina varor en ny nod hos Google: av femton varor i Dieselvärmare som låg
 bland hushållsapparaterna bytte sju. Räkna utfallet ur flödet före och efter, inte ur planen
 (`tools/polish-assets/runda-s17-varens-kategorier/`).
+Samma sak efter runda S21: 92 av de 129 flyttade varorna visar en ny kategori i flödet, och 37
+visar en annan av sina rätta.
+
+Räknat 2027-01-01, inte gjort: låter man flödet välja samma underkategori som brödsmulan
+(`valjBrodsmula`) byter 1 012 av 15 457 varor nod hos Google. 168 får en djupare, 122 en grundare
+och 722 hamnar i en annan gren. Många blir bättre (tält, färgsprutor, dieselvärmare) och en del
+sämre (ett viktställ blir vikter, en snöskyffel blir en trädgårdsmaskin), för namnreglerna i
+`lib/feed/djupare-kategori.ts` hör till den gamla underkategorin. Det kräver nya namnregler först.
 
 ☠️ **Huvudfeeden kom fram packad två gånger 25–31 december 2026.** Next 16.4.5 och senare
 tar bort `Content-Encoding` ur en rutts svar men skickar den packade kroppen, och Vercels CDN
