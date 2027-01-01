@@ -78,7 +78,7 @@ export default function OrderCancellationEmail({
 
       <Text style={text.body}>
         Vill du beställa något annat hittar du vårt sortiment på{" "}
-        <Link href={BRAND.siteUrl} style={{ color: BRAND.cta }}>
+        <Link href={BRAND.siteUrl} style={text.link}>
           fyndplats.se
         </Link>
         .
@@ -86,7 +86,7 @@ export default function OrderCancellationEmail({
 
       <Text style={{ ...text.muted, marginTop: "16px" }}>
         Har du frågor om avbokningen? Hör av dig till oss på{" "}
-        <Link href={`mailto:${BRAND.supportEmail}`} style={{ color: BRAND.cta }}>
+        <Link href={`mailto:${BRAND.supportEmail}`} style={text.link}>
           {BRAND.supportEmail}
         </Link>{" "}
         så hjälper vi dig.

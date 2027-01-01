@@ -229,7 +229,7 @@ export default function OrderConfirmationEmail({
 
       <Text style={{ ...text.muted, marginTop: "20px" }}>
         Har du frågor om din order? Svara på det här mejlet eller kontakta oss på{" "}
-        <Link href={`mailto:${BRAND.supportEmail}`} style={{ color: BRAND.cta }}>
+        <Link href={`mailto:${BRAND.supportEmail}`} style={text.link}>
           {BRAND.supportEmail}
         </Link>.
       </Text>
@@ -237,7 +237,7 @@ export default function OrderConfirmationEmail({
         Ångrat dig? Du har totalt 30 dagar på dig att ångra eller returnera: 14 dagars
         lagstadgad ångerrätt, därefter vårt frivilliga öppna köp till och med dag 30.
         Ångra enkelt på{" "}
-        <Link href="https://www.fyndplats.se/angra-kop" style={{ color: BRAND.cta }}>
+        <Link href="https://www.fyndplats.se/angra-kop" style={text.link}>
           fyndplats.se/angra-kop
         </Link>
         .

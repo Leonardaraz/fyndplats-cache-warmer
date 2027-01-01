@@ -174,6 +174,8 @@ export function EmailShell({
 // Återanvändbara styles för innehållssektioner — exporteras så individuella
 // templates inte behöver duplicera typografi och därmed kan driva ifrån.
 export const text = {
+  /** En länk i löptext. Samma i alla mejl: <a> stryks under av sig själv, <Link> gör det inte. */
+  link: { color: BRAND.cta, textDecoration: "underline" },
   h1: {
     fontSize: "24px",
     fontWeight: 800,

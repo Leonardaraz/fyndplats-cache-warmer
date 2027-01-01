@@ -134,7 +134,7 @@ export default function WithdrawalReceiptEmail({
         Det är dagen du anmälde returen som avgör vilken period som gäller, inte dagen
         paketet är tillbaka hos oss. Frågor? Svara
         på det här mejlet eller mejla{" "}
-        <a href={`mailto:${BRAND.supportEmail}`} style={{ color: BRAND.cta }}>
+        <a href={`mailto:${BRAND.supportEmail}`} style={text.link}>
           {BRAND.supportEmail}
         </a>
         .

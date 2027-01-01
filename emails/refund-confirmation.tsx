@@ -49,7 +49,7 @@ export default function RefundConfirmationEmail({
 
       <Text style={{ ...text.muted, marginTop: "16px" }}>
         Om du inte ser beloppet inom en vecka – hör av dig till oss på{" "}
-        <a href={`mailto:${BRAND.supportEmail}`} style={{ color: BRAND.cta }}>
+        <a href={`mailto:${BRAND.supportEmail}`} style={text.link}>
           {BRAND.supportEmail}
         </a>{" "}
         så hjälper vi dig.

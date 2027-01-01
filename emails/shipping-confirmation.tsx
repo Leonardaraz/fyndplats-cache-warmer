@@ -131,7 +131,7 @@ export default function ShippingConfirmationEmail({
 
       <Text style={{ ...text.muted, marginTop: "20px" }}>
         Spårningen uppdateras automatiskt på{" "}
-        <Link href={`${BRAND.siteUrl}/sparning`} style={{ color: BRAND.cta }}>
+        <Link href={`${BRAND.siteUrl}/sparning`} style={text.link}>
           fyndplats.se/sparning
         </Link>
         . Det kan dröja 1–2 dagar innan första skanningen syns.

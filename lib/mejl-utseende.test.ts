@@ -133,3 +133,15 @@ test("en vara utan bild står i linje med dem som har en", async () => {
   const cell = fore.slice(fore.lastIndexOf("<td"));
   assert.match(cell, /padding-left:\s*12px/);
 });
+
+test("en länk i löptexten ser likadan ut i alla mejl", () => {
+  // <a> är understruken av sig själv och <Link> är det inte: adressen till kundtjänst var
+  // understruken i tre mejl och bara färgad i tre.
+  for (const [namn, html] of alla) {
+    const kropp = html.slice(0, html.indexOf("Behöver du hjälp?"));
+    for (const [, stil] of kropp.matchAll(/<a [^>]*style="([^"]*)"/g)) {
+      if (/background|border:|font-size:0/.test(stil)) continue; // knapparna
+      assert.match(stil, /text-decoration:underline/, `${namn}: ${stil}`);
+    }
+  }
+});
