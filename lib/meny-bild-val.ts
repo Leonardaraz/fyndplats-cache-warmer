@@ -23,6 +23,13 @@
 // Runda S20 (2026-12-30): 88 typsidor, och 45 gamla sidor fick en ny bild. Sexton
 // visade en vara som nu har en egen typsida, och för de andra var varan slutsåld.
 //
+// 2026-12-31: varje rad i menyn fick en bild, också sorterna (Leonard), och de
+// ritas så små som 30 px. Alla 298 bilder tittades igenom i den storleken, och
+// femton byttes: vita varor på vit botten (sidobord, rumsavdelare, barngrind,
+// garderob, takplattor, lampskärm), bilder med många små delar (volleybollset,
+// tångset, takkorg, kompressor) och varor som inte visade sin kategori (en
+// brevinkastlåda för Kassaskåp, ett par strumpor för Arbetskläder & skydd).
+//
 // Ett val som slutar gälla (produkten slut, dold eller borttagen) faller tyst
 // tillbaka på det automatiska urvalet. En ny kategori får också det.
 //
@@ -31,9 +38,10 @@
 export const MENY_BILD_VAL: Readonly<Record<string, string>> = {
   // Hem & Inredning
   "hem-inredning": "konstgjord-palm-180-cm-tyngd-kruka-15-blad",
-  "belysning": "trumlampskarmar-linne-2-set-33-cm",
+  "belysning": "taklampa-kristallskarm-guld",
   "dekoration-prydnad": "vaggdekor-metall-monsterablad-guld",
   "forvaring-organisering": "smal-byra-95-cm-5-lador",
+  "kassaskap": "kassaskap-knappsats-nycklar-51-liter",
   "hushallsapparater": "handhallen-angtvatt-angrengorare-kok-bad-bil",
   "badrum-hemtextil": "duschmatta-tra-akacia-91x51",
   "konstvaxter": "konstgjord-arecapalm-152-cm",
@@ -59,12 +67,12 @@ export const MENY_BILD_VAL: Readonly<Record<string, string>> = {
   "skrivbord": "skrivbord-ek-120cm-datorbord",
   "soffbord-smabord": "lyftbart-soffbord-forvaring",
   "sangar-sovrum": "stoppad-dubbelsang-135x190-gavelkuddar",
-  "rumsavdelare": "rumsavdelare-vikbar-6-paneler",
+  "rumsavdelare": "rumsavdelare-160-bambu",
   "baddfatoljer": "gastsang-4-i-1-sang-fatolj-pall",
   "massagestolar": "massagestol-4d-varme-zero-gravity",
-  "tv-bankar": "tv-bank-med-vagghylla-153-cm",
+  "tv-bankar": "tv-bank-120-cm-skjutdorrar-rustik",
   "skoskap-skobankar": "smalt-skoskap-2-luckor",
-  "sidobord": "sidobord-tva-plan-32-cm",
+  "sidobord": "sidobord-lada-oppet-fack-25-cm-smalt",
   "nattduksbord": "sangbord-2-pack-vit",
   "byraer": "byra-6-tyglador",
   "bokhyllor": "kubhylla-140-cm-10-fack",
@@ -78,7 +86,7 @@ export const MENY_BILD_VAL: Readonly<Record<string, string>> = {
   "matgrupper": "matgrupp-bord-70-cm-vita-ben",
   "hornskrivbord": "gamingskrivbord-l-form-skarmhojare-rgb-led-eluttag",
   "gamingstolar": "gamingstol-med-fotstod-kattoron",
-  "garderober-kladstall": "oppen-garderob-hjul-kladstang-spegel-hyllor-vit",
+  "garderober-kladstall": "tyggarderob-125-cm-tre-lador",
   "kladstallningar": "rullande-kladstallning-kolstal-sidokrokar-hjul-bromsar",
   "sminkbord": "sminkbord-ekfarg-vridbar-spegel-fyra-lador",
   "avlastningsbord-konsolbord": "konsolbord-rotting-tva-lador-hylla-mdf",
@@ -144,7 +152,7 @@ export const MENY_BILD_VAL: Readonly<Record<string, string>> = {
   "dorrar-dorrbeslag": "dorrhandtag-sekretesslas-5-pack-svart",
   "beslag-jarnvaror": "ladskenor-550-mm-med-las-1-par",
   "brevlador-paketlador": "modern-brevlada-morkgra-kuvertfront",
-  "byggmaterial-byggverktyg": "takplattor-pvc-vita-pinnmonster-limmade-eller-nedhangda",
+  "byggmaterial-byggverktyg": "trapetsplat-forzinkad-gron-12-pack",
   // Barn & Familj
   "barn-familj": "vattenbord-barn-fiskespel-tillbehor",
   "baby-smabarn": "babybadkar-med-stallning",
@@ -198,7 +206,7 @@ export const MENY_BILD_VAL: Readonly<Record<string, string>> = {
   "traningsbankar": "justerbar-traningsbank",
   "motionscyklar": "liggande-motionscykel-ryggstod",
   "spel-bordsspel": "basketspel-inomhus",
-  "bollsport": "volleybollnat-set",
+  "bollsport": "barbart-nat-stativ-barvaska-badminton-pickleball",
   "fotbollsmal": "fotbollsmal-2-pack-hopfallbara-minimal",
   "traningsklader": "svart-fleecehoodie-herr-m",
   "hobby-musik": "dronare-4k-gimbal-gps",
@@ -216,13 +224,16 @@ export const MENY_BILD_VAL: Readonly<Record<string, string>> = {
   "elverktyg": "bandslip-sex-hastigheter-handhallen-bankmonterad-slipband",
   "verkstadsmaskiner": "sandblastringsskap-40-gallon-blasterpistol-4-keramiska-munstycken",
   "svetsning": "mig-svets-multifunktion-4-i-1",
-  "kompressorer-tryckluft": "luftkompressor-barbar-dackpump-manometer-vaska",
+  "arbetsklader-skydd": "skyddshjalm-horselkapor-vit",
+  "kompressorer-tryckluft": "luftkompressorpump-tva-cylindrar-remdrift",
   "verktygstillbehor": "karnborrsats-magnetborrmaskin-elva-ringborrar-pilotstift-vaska",
-  "handverktyg": "tangset-20-delar-med-stall",
+  "handverktyg": "nitmutterverktyg-16-tum-nitmuttrar-13-dorn-fodral",
   "lyft-transport": "lyftarm-gaffeltruck-2-krokar",
   // Bil & Garage
   "bil-garage": "pallbockar-bil-par-sparrstang-lasstift",
-  "bil-slap": "takkorg-bil-lastkorg-vaska",
+  "bil-slap": "slapvagnsflyttare-kula-544-kg",
+  "bildelar": "kopplingssats-smart-forfour-fortwo",
+  "domkrafter-billyftar": "hydraulisk-flaskdomkraft-20-ton-lyfthojd-225-435-mm",
   "dieselvarmare": "dieselvarmare-5-8-kw-orange-12-volt-svart-sockel-bluetooth",
   "elbilsladdning-solenergi": "solpanel-12v-monokristallin",
   "verkstadsutrustning": "rullande-oljetrag-70-liter-12-v-pump-slang",
@@ -292,7 +303,7 @@ export const MENY_BILD_VAL: Readonly<Record<string, string>> = {
   "skjutdorrar-skjutdorrsbeslag": "skjutdorr-vit-mdf-skena-kolstal-beslag",
   "kodlas-dorrlas": "kodlas-med-handtag-silver",
   // Barn & Familj
-  "barngrindar": "barngrind-trappa-vit-justerbar",
+  "barngrindar": "barngrind-trappor-borrmonterad-778-1210-mm",
   "barnbord-barnskrivbord": "barnbord-med-stol",
   "barnfatoljer-barnsoffor": "barnfatolj-hjartformad-rygg-rosa",
   "leksaksforvaring-barnbokhyllor": "barnbokhylla-tre-bokfack-tva-tygboxar-lejon",

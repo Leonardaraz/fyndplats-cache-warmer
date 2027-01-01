@@ -37,6 +37,16 @@
 // nio matchningar Prisjakt gjort (Leonard). prisjakt-gtin.test.ts vaktar att den
 // inte kommer tillbaka.
 //
+// BORTTAGNA 2026-12-28, tre till ("fixa felen", Leonard). Koden står hos Prisjakt på
+// en annan varas produktsida, så flödet drog dit vår vara:
+//  - 395d5df2-…, sideboarden i vitt: låg på en annan artikel från samma märke.
+//  - cd15d2e3-…, den röda verktygslådan: låg på den orange.
+//  - 30f2fa5d-…, klösträdet på 86 cm: låg på samma sida som två andra klösträd.
+// Alla 828 matchningar gicks igenom samma natt. Av de 103 som hade en kod härifrån
+// låg 97 på sidan med rätt artikelnummer och två på en sida som stämmer på namnet.
+// Den sista, fältsängen 67351bf6-…, har Prisjakt lagt fel på namnet: dess kod står
+// inte på någon sida, så den ligger kvar.
+//
 // SÅ TAR MAN BORT DEM. Töm UTOKNING till `{}` för att gå tillbaka till de 50, eller
 // båda till `{}`. Flödet blir då byte för byte som förut.
 //
@@ -295,7 +305,6 @@ export const PRISJAKT_GTIN_UTOKNING: Readonly<Record<string, string>> = {
   "1fda181a-d2b1-4155-ac3c-2a5a310beac2": "4255826802642", // Rund förvaringspall i gräddvit teddyfleece med knappad topp – Ø…
   "0b6bff4e-ce12-49d3-98d5-75a930d3e2b8": "4255826893138", // Rund spegel Ø70 cm med guldfärgad ram i stål – splitterskydd oc…
   "12947c46-373e-4b3a-a48b-1cfa1f0eb7e7": "4255826835800", // Sideboard 120 cm i vitt med träskiva – låda, skåp och öppna fack
-  "395d5df2-54d1-4d1d-a6df-feaa6a8c0056": "4255633597137", // Sideboard i vitt med stor låda, skåp och tre öppna fack – 106 ×…
   "ea662ab9-dbbe-4125-9d4f-b508e20dd93b": "4255826886260", // Sittpuff i svart sammet med förvaring – Ø42 cm, guldfärgad stål…
   "a32ed15f-8aac-4e68-9a54-e82d6da1def7": "4255826802031", // Sittpuff oval 71 cm med förvaring under locket
   "e91b43e1-cc4d-4df5-9ae4-b2e35a727ecf": "4255633577078", // Skohylla i bambu 4 plan – 15,5 cm fritt per plan, 12 par
@@ -444,7 +453,6 @@ export const PRISJAKT_GTIN_UTOKNING: Readonly<Record<string, string>> = {
   "ce26b972-49a9-4d53-bb84-4b6685a49c3d": "4255633587879", // Klösträd 230–275 cm i grönt – kaktusform med katthus och hängma…
   "976b7ca3-22e9-409e-ba88-3c6a5057c165": "4255633596772", // Klösträd 61,5 cm i trä och jute – bädd och hoppyta på var sin s…
   "fd32378a-6de6-4914-bb1e-e01888bfbb6b": "4255633587947", // Klösträd 79 cm i vass och sisal – korgkoja med bädd på toppen
-  "30f2fa5d-3a25-4dcb-86cd-ec2b5110929a": "4255633595287", // Klösträd 86 cm med fyra klösklot – bädd på toppen och rund platå
   "1a4b9543-1030-4ec8-89f4-e1f9f6a05777": "4255633500649", // Klösträd 92 cm i mörkgrått – tjock sisalstam, bädd och hängande…
   "1ce477bf-5289-405a-96a1-864dc9c2625b": "4255633584007", // Klösträd 98 cm i fårdesign – liggtunnel, klösstolpar och svansl…
   "1047665e-7ab0-421f-87ec-067c16a51314": "4251774927864", // Klösträd i rotting 95 cm med hus och sisalstammar
@@ -966,7 +974,6 @@ export const PRISJAKT_GTIN_UTOKNING: Readonly<Record<string, string>> = {
   "2e2478a8-158d-4cf2-8a2a-4e62b49ab458": "4255826873802", // Verkstadsbänk 155 cm med hålplank, låda och två hyllplan
   "63eda3d7-997c-47cb-9b8a-ca6ebd2e7464": "4255826803007", // Verkstadsvagn i stål med två djupa plan – 84,5 cm på fyra hjul
   "b05e6588-73c1-415b-b7eb-de4c83231c37": "4255633587121", // Verktygslåda 45 cm med tre lådor och övre fack – röd med svarta…
-  "cd15d2e3-d179-4c6c-b07e-f4a2a9b3d5fd": "4255826882095", // Verktygslådor 3 delar i stål – stapelbart set på hjul med dragh…
   "7d8f8f5b-293e-46ab-aada-a91bc7df0a61": "4255826801751", // Verktygsvagn 102 cm med avtagbar överkista och låsbart skåp
   "23755c2d-c6ee-4d0b-9281-a4e4c3595fd8": "4255826803038", // Verktygsvagn 109 cm med 14 lådor – hålvägg, sidohylla och lock
   "f2dae20a-0d59-4ada-869c-856e4ed1d910": "4255826812948", // Verktygsvagn 69 cm med fem lådor och nyckellås – röd, tål 150 kg

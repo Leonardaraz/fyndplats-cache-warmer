@@ -1,6 +1,7 @@
 import { MAIN_ORDER } from "../lib/products";
 import { sidhuvudsdata } from "../lib/sidhuvud-data";
 import { populara } from "../lib/sidhuvud-val";
+import { KategoriBild } from "../components/kategori-bild";
 
 // Hämtar de FAKTISKA huvudkategorierna ur menyn i stället för hårdkodade slugs.
 // Tidigare pekade 404-sidan på gamla/gissade slugs (/kategori/elektronik,
@@ -39,7 +40,7 @@ export default async function NotFound() {
             <div className="nf-cats-label">Populära kategorier</div>
             <div className="nf-cats-row">
               {mains.map((c) => (
-                <a key={c.slug} href={`/kategori/${c.slug}`}>{c.name}</a>
+                <a key={c.slug} href={`/kategori/${c.slug}`}><KategoriBild slug={c.slug} />{c.name}</a>
               ))}
             </div>
           </div>

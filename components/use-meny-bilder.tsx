@@ -49,6 +49,10 @@ export function hamtaMenyBilder(): Promise<MenyBildsvar> {
  * första lediga stund, 0,7–1,6 s in i laddningen, och listan och mobilens
  * tretton miniatyrer tävlade då med sidans största bild på ett långsamt nät
  * (Lighthouse mobil 2026-11-15: produktsidans LCP cirka 300 ms sämre än www).
+ *
+ * Taket är 1,2 s efter load, då sidans största bild redan är framme. Med 5 s hann en
+ * kund som rullade direkt se listorna längre ner (components/kategori-bild.tsx) med
+ * tomma rutor (mätt 2026-12-31: webbläsaren blir inte ledig medan man rullar).
  */
 export function forvarmMenyBilder(): () => void {
   if (typeof window === "undefined" || svar || lofte) return () => {};
@@ -56,7 +60,7 @@ export function forvarmMenyBilder(): () => void {
   let id: number | undefined;
   const starta = () => {
     id = ledig
-      ? window.requestIdleCallback(() => void hamtaMenyBilder(), { timeout: 5000 })
+      ? window.requestIdleCallback(() => void hamtaMenyBilder(), { timeout: 1200 })
       : window.setTimeout(() => void hamtaMenyBilder(), 2500);
   };
   if (document.readyState === "complete") starta();

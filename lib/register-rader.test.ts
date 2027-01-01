@@ -153,6 +153,8 @@ describe("stilen: raderna gäller datorn, telefonen sveper som förut", () => {
     const mobil = css.slice(css.indexOf("@media(max-width:880px){"));
     assert.match(mobil, /\.butik2 \.b2-grupp-lista\{position:relative;display:flex;gap:8px;margin-inline:calc\(-1\*var\(--sidkant\)\);padding:2px var\(--sidkant\) 4px;overflow-x:auto;/);
     assert.match(mobil, /\.butik2 \.b2-sub-antal\{display:none\}/);
+    // Kategorins bild står först i pillret sedan 2026-12-31 (components/kategori-bild.tsx).
+    assert.match(mobil, /\.butik2 \.b2-grupp-lista \.chip-bild\{width:36px;height:36px;margin-left:-10px\}/);
     assert.doesNotMatch(mobil.slice(0, mobil.indexOf("\n}\n")), /b2-rader|b2-vaxla|b2-fler/);
   });
 });

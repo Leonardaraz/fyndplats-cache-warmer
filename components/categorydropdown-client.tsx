@@ -5,12 +5,17 @@ import { aktivGruppId, scrollTillAktiv } from "../lib/kategori-scroll";
 import { tusental } from "../lib/rating";
 import { lasSidan } from "../lib/las-sidan";
 import { giltigtAntal } from "../lib/lista-antal";
+import { grupperaUnderkategorier } from "../lib/meny-grupper";
 import { useHamtatListaAntal } from "./lista-antal";
+import { hamtaMenyBilder, MenyBild, useMenyBilder } from "./use-meny-bilder";
 
 // Premium "Kategorier ▾"-dropdown:
 //   • Stängd: en enda knapp som visar aktiv kategori eller "Alla kategorier" + antal.
 //   • Öppen: en panel under knappen med 2-nivå-träd – huvudkategorier som rubriker,
 //     subkategorier indragna med count-badges. Aktiv kategori markeras i orange.
+//     Samma bilder och samma ordning som i menyn: sorterna står som smala rader
+//     under sin samling (lib/meny-grupper.ts). Till 2026-12-31 var ordningen
+//     Wix, och då låg de nya sorterna sist, långt från samlingen de hör till.
 //   • Mobil: panel slår om till en bottom-sheet (full-bredd, slide-up + backdrop).
 //   • Stänger på Escape, klick utanför eller efter navigering.
 //   • Öppnas vid den aktiva kategorins grupp, så att dess underkategorier syns
@@ -26,6 +31,7 @@ export function CategoryDropdownClient({ tree, totalProducts, activeSlug, sidans
   sidansAntal?: number;
 }) {
   const [open, setOpen] = useState(false);
+  const bilder = useMenyBilder();
   // Sidans antal gäller för den aktiva raden, och byts mot hela listans längd
   // när ShopBrowser har hämtat den (lib/lista-antal.ts).
   const hamtatAntal = useHamtatListaAntal();
@@ -104,7 +110,8 @@ export function CategoryDropdownClient({ tree, totalProducts, activeSlug, sidans
         aria-expanded={open}
         aria-haspopup="true"
         aria-controls="catdrop-panel"
-        onClick={() => setOpen((o) => !o)}
+        onPointerDown={() => void hamtaMenyBilder()}
+        onClick={() => { void hamtaMenyBilder(); setOpen((o) => !o); }}
       >
         <span className="catdrop-btn-lbl">
           <span className="catdrop-btn-pre">Kategori:</span>
@@ -144,23 +151,27 @@ export function CategoryDropdownClient({ tree, totalProducts, activeSlug, sidans
                       href={`/kategori/${root.slug}`}
                       onClick={() => setOpen(false)}
                     >
+                      <MenyBild src={bilder?.bilder[root.slug]} />
                       <span className="catdrop-main-name">{root.name}</span>
                       <span className="catdrop-count">{tusental(antalFor(root.slug, root.count))}</span>
                     </a>
                     {root.subs.length > 0 && (
                       <ul className="catdrop-subs">
-                        {root.subs.map((s) => (
-                          <li key={s.id}>
-                            <a
-                              className={`catdrop-sub ${isActive(s.slug) ? "active" : ""}`}
-                              href={`/kategori/${s.slug}`}
-                              onClick={() => setOpen(false)}
-                            >
-                              <span className="catdrop-sub-name">{s.name}</span>
-                              <span className="catdrop-count">{tusental(antalFor(s.slug, s.count))}</span>
-                            </a>
-                          </li>
-                        ))}
+                        {grupperaUnderkategorier(root.slug, root.subs).flatMap((g) =>
+                          g.subs.map((s) => (
+                            <li key={s.id}>
+                              <a
+                                className={`catdrop-sub ${g.smala.has(s.slug) ? "typ" : ""} ${isActive(s.slug) ? "active" : ""}`}
+                                href={`/kategori/${s.slug}`}
+                                onClick={() => setOpen(false)}
+                              >
+                                <MenyBild src={bilder?.bilder[s.slug]} />
+                                <span className="catdrop-sub-name">{s.name}</span>
+                                <span className="catdrop-count">{tusental(antalFor(s.slug, s.count))}</span>
+                              </a>
+                            </li>
+                          )),
+                        )}
                       </ul>
                     )}
                   </div>

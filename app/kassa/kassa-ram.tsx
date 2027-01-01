@@ -9,6 +9,7 @@
 
 import Link from "next/link";
 import { Mark } from "../../components/mark";
+import { copyrightAr } from "../../lib/copyright";
 import s from "./kassa.module.css";
 
 export const Las = ({ storlek = 14 }: { storlek?: number }) => (
@@ -78,7 +79,7 @@ export function KassaFot() {
       <p className={s.fotKontakt}>
         Frågor om ditt köp? <a href="mailto:info@fyndplats.com">info@fyndplats.com</a> · <a href="tel:+46736630990">+46 73 663 09 90</a>
       </p>
-      <p className={s.fotRatt}>© 2021–2026 Fyndplats · Trygg svensk e-handel</p>
+      <p className={s.fotRatt} suppressHydrationWarning>© {copyrightAr()} Fyndplats · Trygg svensk e-handel</p>
     </footer>
   );
 }

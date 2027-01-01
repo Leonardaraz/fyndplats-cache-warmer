@@ -16,6 +16,7 @@ import { SHIMMER_BLUR } from "../../lib/lqip";
 import { FREE_SHIPPING_OVER_KR, STANDARD_SHIPPING_KR } from "../../lib/shipping";
 import { radenFallsUt, storstForst } from "../../lib/register-rader";
 import "./butik.css";
+import { KategoriBild } from "../../components/kategori-bild";
 
 export const metadata = pageMeta(
   "Butik – utforska hela vårt sortiment",
@@ -189,10 +190,14 @@ export default async function Butik() {
                 </PrefetchLink>
               );
             })}
-            {/* Den tolfte rutan: hela sortimentet. Elva avdelningar lämnade ett hål i
-                rutnätet på datorn (4 + 4 + 3). */}
+            {/* Den sista rutan: hela sortimentet. Den fyller sin rad, hur många
+                avdelningarna än är (butik.css, --s; lib/rutnat-hal.test.ts). */}
             <PrefetchLink className="b2-avd b2-avd-alla" href="/alla-produkter">
               <span className="b2-avd-bild b2-alla-yta" aria-hidden="true">
+                {/* Syns bara när rutan är minst två spalter bred (butik.css). */}
+                <span className="b2-alla-bilder">
+                  {groups.slice(0, 9).map((g) => <KategoriBild key={g.main.id} slug={g.main.slug} />)}
+                </span>
                 <span className="b2-alla-tal">{tusental(products.length)}</span>
                 <span className="b2-alla-text">produkter i alla avdelningar</span>
               </span>
@@ -231,8 +236,10 @@ export default async function Butik() {
               <h2>Alla kategorier</h2>
             </div>
           </div>
-          {/* Registret i text: varje underkategori en gång, utan bild. Förut bar varje
-              länk en egen tumnagel (127 bilder och 294 kB srcset).
+          {/* Registret: varje underkategori en gång, med menyns bild. Bilderna hämtas i
+              webbläsaren (components/kategori-bild.tsx) och bara de som syns, så de
+              ligger inte i sidans HTML (127 tumnaglar vägde 294 kB där). Mellan
+              2026-11-13 och 2026-12-31 stod listan utan bild.
               En rad per avdelning (2026-11-25, lib/register-rader.ts): namnet till
               vänster, kategorierna som knappar med de största först, och resten bakom
               "Alla N" (app/butik/butik.css, "/butik: en rad per avdelning"). Rutan som
@@ -262,7 +269,8 @@ export default async function Butik() {
                       {subs.map((s) => (
                         <li key={s.id}>
                           <a href={`/kategori/${s.slug}`}>
-                            <span>{s.name}</span>
+                            <KategoriBild slug={s.slug} />
+                            <span className="b2-sub-namn">{s.name}</span>
                             <span className="b2-sub-antal">{tusental(s.count)}</span>
                           </a>
                         </li>

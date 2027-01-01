@@ -7,14 +7,9 @@
 // lib/feed/pinterest-gtin.ts. Byggaren är `pinterestXml` (lib/feed/harledda.ts),
 // samma som jobbet använder.
 //
-// Skickas komprimerat via /feed/gz/pinterest.xml, som de andra stora flödena
-// (lib/feed/prisjakt-svar.ts). Hit kommer den som inte tar emot gzip, och
-// gz-rutten när den bygger (utan anrop).
-//
 // ☠️ En läsare utifrån får den sparade kopian (lib/feed/flodeslager.ts) när den
 // är yngre än tre timmar. Bara när ingen kopia duger byggs flödet här, och det
-// som byggdes sparas efter svaret. Anropad utan anrop bygger rutten ALLTID: det
-// är så gz-rutten får ett färskt flöde.
+// som byggdes sparas efter svaret. Anropad utan anrop bygger rutten ALLTID.
 
 import { GET as googleFeed } from "../google.xml/route";
 import { pinterestXml } from "@/lib/feed/harledda";
@@ -30,7 +25,7 @@ const FIL = "pinterest.xml";
 export async function GET(request?: Request) {
   if (request) {
     const kopia = await anvandbarKopia(FIL, request, `/feed/${FIL}`);
-    if (kopia) return flodessvarUrKopia(kopia, request);
+    if (kopia) return flodessvarUrKopia(kopia);
   }
   const byggd = Date.now();
   const xml = pinterestXml(await (await googleFeed()).text());
@@ -40,5 +35,5 @@ export async function GET(request?: Request) {
 
 export async function HEAD(request: Request) {
   console.log(`[flode] HEAD /feed/${FIL} (${lasare(request)})`);
-  return huvudsvar({ komprimerat: false, kopia: await anvandbartHuvud(FIL) });
+  return huvudsvar({ kopia: await anvandbartHuvud(FIL) });
 }

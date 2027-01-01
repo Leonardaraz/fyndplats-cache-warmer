@@ -15,6 +15,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pageMeta } from "../lib/seo";
 import { prisText, resolvePriceHub, resolvePriceList } from "../lib/seo/programmatic";
+import { gruppensKnappar } from "../lib/seo/pris-oversikt";
 import { tusental, productCountLabel, categoryCountLabel, kategoriOrd, avdelningOrd } from "../lib/rating";
 import { FREE_SHIPPING_OVER_KR, STANDARD_SHIPPING_KR } from "../lib/shipping";
 import { ProductCard } from "./productcard";
@@ -130,9 +131,9 @@ export async function PriceHubPage({ price }: { price: number }) {
                     {g.href ? <a href={g.href}>{g.namn}</a> : <span>{g.namn}</span>}
                     <span className="b2-grupp-antal">{tusental(g.antal)}</span>
                   </h3>
-                  {g.kategorier.length > 0 && (
+                  {gruppensKnappar(g).length > 0 && (
                     <ul className="b2-grupp-lista">
-                      {g.kategorier.map((k) => (
+                      {gruppensKnappar(g).map((k) => (
                         <li key={k.href}>
                           <a href={k.href}>
                             {/* Miniatyren som i menyn: kategorins slug är sista ledet i adressen. */}

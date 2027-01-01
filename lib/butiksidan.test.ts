@@ -56,7 +56,7 @@ describe("hastigheten: bilder bara där de bär något", () => {
   });
 
   it("avdelningarna har en bild var, i rutans form och lägre kvalitet", () => {
-    const avd = del('className="b2-avdrad"', "Den tolfte rutan");
+    const avd = del('className="b2-avdrad"', "Den sista rutan");
     assert.equal((avd.match(/<Image/g) ?? []).length, 1, "en <Image> i slingan");
     assert.match(avd, /unsplashIForm\(categoryHero\(g\.main\.name\), "4:3"\)/);
     assert.match(avd, /sizes="\(max-width:1100px\) 30vw, 270px"/);
@@ -67,7 +67,7 @@ describe("hastigheten: bilder bara där de bär något", () => {
   it("de fyra första avdelningsbilderna hämtas direkt men utan förtur, resten väntar", () => {
     // Mätt 2026-11-12: på 768–1 200 px är första radens bild större än rubriken,
     // på telefonen är rubriken och ingressen störst.
-    const avd = del('className="b2-avdrad"', "Den tolfte rutan");
+    const avd = del('className="b2-avdrad"', "Den sista rutan");
     assert.match(avd, /\{groups\.map\(\(g, i\) => \{/);
     assert.match(avd, /loading=\{i < 4 \? "eager" : undefined\}/);
     assert.doesNotMatch(sida, /preload|fetchPriority|\bpriority\b/);

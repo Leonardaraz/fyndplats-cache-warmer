@@ -165,12 +165,10 @@ describe("☠️ PriceRunner-flödet har bara den hemliga adressen", () => {
   const ROT = join(import.meta.dirname, "..", "..");
   const kod = (rel: string) => readFileSync(join(ROT, rel), "utf8");
 
-  it("den öppna adressen är stängd: ingen rutt, ingen komprimerad tvilling, ingen värmning", () => {
+  it("den öppna adressen är stängd: ingen rutt, och jobbet hämtar den inte", () => {
     assert.equal(existsSync(join(ROT, "app/feed/pricerunner.xml")), false);
-    assert.doesNotMatch(kod("lib/feed/prisjakt-svar.ts"), /KOMPRIMERADE_FLODEN = \[[^\]]*"pricerunner\.xml"/);
-    assert.doesNotMatch(kod("next.config.ts"), /komprimeradeFloden = \[[^\]]*"pricerunner\.xml"/);
+    assert.doesNotMatch(kod("next.config.ts"), /\/feed\/pricerunner\.xml/);
     assert.doesNotMatch(kod("lib/flodesvarmning.ts"), /\/feed\/pricerunner\.xml/);
-    assert.doesNotMatch(kod("lib/feed/byggare.ts"), /pricerunner/);
   });
 
   it("flödet byggs och sparas av jobbet och byggs av den hemliga rutten, med samma byggare", () => {

@@ -2,13 +2,15 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { FLODEN_ATT_HALLA_FARSKA, flodesrad, hamtaFloden } from "./flodesvarmning.ts";
+import { gzipSync } from "node:zlib";
+import { ADRESSER_ATT_HAMTA, flodesrad, hamtaFloden } from "./flodesvarmning.ts";
 
-const svar = (status: number, huvuden: Record<string, string>, kropp = "<x/>") =>
+const XML = '<?xml version="1.0" encoding="UTF-8"?>\n<rss/>';
+const svar = (status: number, huvuden: Record<string, string>, kropp: string | Uint8Array<ArrayBuffer> = XML) =>
   new Response(kropp, { status, headers: huvuden });
 
 describe("hamtaFloden", () => {
-  it("hämtar sitemapen och de fyra öppna flödena, ett i taget och i ordning", async () => {
+  it("hämtar sitemapen och de tre öppna flödena, ett i taget och i ordning", async () => {
     const anrop: string[] = [];
     let samtidigt = 0;
     let mest = 0;
@@ -29,25 +31,45 @@ describe("hamtaFloden", () => {
     ]);
     assert.equal(mest, 1);
     assert.deepEqual(hoppade, []);
-    assert.deepEqual(utfall.map((u) => [u.path, u.status, u.cache, u.alderS]), FLODEN_ATT_HALLA_FARSKA.map((p) => [p, 200, "STALE", 7586]));
+    assert.deepEqual(utfall.map((u) => [u.path, u.status, u.cache, u.alderS, u.lasbart]), ADRESSER_ATT_HAMTA.map((p) => [p, 200, "STALE", 7586, true]));
   });
 
-  it("läser svaret till slut", async () => {
-    let lasta = 0;
-    const hamta = (async () => {
-      const bitar = [new Uint8Array(10), new Uint8Array(20), new Uint8Array(30)];
-      const strom = new ReadableStream<Uint8Array>({
-        pull(c) {
-          const b = bitar.shift();
-          if (!b) return c.close();
-          lasta += b.length;
-          c.enqueue(b);
+  it("läser sitemapen till slut, så att CDN:en får sin kopia, men bara början av ett flöde på 26–41 MB", async () => {
+    const lasta: Record<string, number> = {};
+    const hamta = (async (adress: string) => {
+      const vag = new URL(adress).pathname;
+      lasta[vag] = 0;
+      const bitar = [XML.slice(0, 3), XML.slice(3, 20), "a".repeat(100), "b".repeat(100), "c".repeat(100)];
+      const strom = new ReadableStream<Uint8Array>(
+        {
+          pull(c) {
+            const b = bitar.shift();
+            if (b === undefined) return c.close();
+            lasta[vag]++;
+            c.enqueue(new TextEncoder().encode(b));
+          },
         },
-      });
+        { highWaterMark: 0 },
+      );
       return new Response(strom, { status: 200 });
     }) as unknown as typeof fetch;
-    await hamtaFloden("https://x", { hamta });
-    assert.equal(lasta, 60 * FLODEN_ATT_HALLA_FARSKA.length);
+    const { utfall } = await hamtaFloden("https://x", { hamta });
+    assert.ok(utfall.every((u) => u.lasbart), "början lästes i två bitar och är ändå XML");
+    assert.equal(lasta["/sitemap.xml"], 5);
+    for (const p of ADRESSER_ATT_HAMTA.filter((p) => p.startsWith("/feed/"))) assert.ok(lasta[p] <= 3, `${p}: ${lasta[p]} bitar lästa`);
+  });
+
+  it("☠️ en packad fil utan märkning är inte läsbar, fast den svarar 200: så gick flödena ut 25–31 december 2026", async () => {
+    const packad = new Uint8Array(gzipSync(XML));
+    const hamta = (async (adress: string) =>
+      String(adress).endsWith("/feed/google.xml") ? svar(200, {}, packad) : svar(200, {})) as unknown as typeof fetch;
+    const { utfall } = await hamtaFloden("https://x", { hamta });
+    assert.deepEqual(utfall.map((u) => [u.path, u.status, u.lasbart]), [
+      ["/sitemap.xml", 200, true],
+      ["/feed/google.xml", 200, false],
+      ["/feed/products.xml", 200, true],
+      ["/feed/pinterest.xml", 200, true],
+    ]);
   });
 
   it("ett fel i ett flöde stoppar inte de andra", async () => {
@@ -74,14 +96,18 @@ describe("hamtaFloden", () => {
   });
 
   it("listan bär aldrig Prisjakts adresser", () => {
-    for (const p of FLODEN_ATT_HALLA_FARSKA) assert.doesNotMatch(p, /prisjakt/i);
+    for (const p of ADRESSER_ATT_HAMTA) assert.doesNotMatch(p, /prisjakt/i);
   });
 });
 
 describe("flodesrad", () => {
   it("en rad med status, cache och ålder", () => {
-    assert.equal(flodesrad({ path: "/feed/google.xml", status: 200, cache: "STALE", alderS: 7586, ms: 412 }), "/feed/google.xml 200 STALE 7586 s (0,4 s)");
-    assert.equal(flodesrad({ path: "/sitemap.xml", status: 0, cache: "fel", alderS: 0, ms: 150_000 }), "/sitemap.xml fel fel 0 s (150,0 s)");
+    assert.equal(flodesrad({ path: "/feed/google.xml", status: 200, cache: "STALE", alderS: 7586, ms: 412, lasbart: true }), "/feed/google.xml 200 STALE 7586 s (0,4 s)");
+    assert.equal(flodesrad({ path: "/sitemap.xml", status: 0, cache: "fel", alderS: 0, ms: 150_000, lasbart: false }), "/sitemap.xml fel fel 0 s (150,0 s)");
+  });
+
+  it("säger till när svaret kom fram men inte är XML", () => {
+    assert.equal(flodesrad({ path: "/feed/google.xml", status: 200, cache: "MISS", alderS: 0, ms: 900, lasbart: false }), "/feed/google.xml 200 INTE XML MISS 0 s (0,9 s)");
   });
 });
 
@@ -96,5 +122,7 @@ describe("jobbet är schemalagt", () => {
     assert.match(rutt, /const BUDGET_MS = 240_000;/);
     assert.match(rutt, /const BYGGE_MS = 150_000;/);
     assert.match(rutt, /export const maxDuration = 300;/);
+    // Ett svar som inte är XML är ett fel, också när det svarar 200.
+    assert.match(rutt, /const fel = utfall\.filter\(\(u\) => u\.status !== 200 \|\| !u\.lasbart\);/);
   });
 });

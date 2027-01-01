@@ -2,6 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { giltigtGtin13, giltigtPrisjaktId } from "./prisjakt.ts";
+import { GTIN_CDON } from "./gtin-cdon.ts";
 import { PRISJAKT_GTIN, PRISJAKT_GTIN_URVAL, PRISJAKT_GTIN_UTOKNING } from "./prisjakt-gtin.ts";
 
 /** Spärr mot att hela katalogen hamnar i kartan av misstag. Går man över den ska testet ändras med avsikt. */
@@ -41,6 +42,19 @@ describe("PRISJAKT_GTIN (testet med koder)", () => {
   it("kontorsstolen som Prisjakt lade på en annan vara är borttagen (2026-10-28)", () => {
     assert.equal(Object.hasOwn(PRISJAKT_GTIN, "3921d391-dbaf-45d4-8710-a0cdb587a4bc"), false);
     assert.equal(Object.values(PRISJAKT_GTIN).includes("4255826823975"), false);
+  });
+
+  it("de tre koder som drog varan till fel produktsida är borttagna (2026-12-28)", () => {
+    for (const [id, kod] of [
+      ["395d5df2-54d1-4d1d-a6df-feaa6a8c0056", "4255633597137"],
+      ["cd15d2e3-d179-4c6c-b07e-f4a2a9b3d5fd", "4255826882095"],
+      ["30f2fa5d-3a25-4dcb-86cd-ec2b5110929a", "4255633595287"],
+    ]) {
+      assert.equal(Object.hasOwn(PRISJAKT_GTIN, id), false, id);
+      assert.equal(Object.values(PRISJAKT_GTIN).includes(kod), false, kod);
+      assert.equal(Object.hasOwn(GTIN_CDON, id), false, id);
+      assert.equal(Object.values(GTIN_CDON).includes(kod), false, kod);
+    }
   });
 
   it("ingen kod används på två varor", () => {
