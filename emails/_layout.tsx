@@ -144,7 +144,10 @@ export function EmailShell({
                 <Link href={`mailto:${BRAND.supportEmail}`} style={baseStyles.footerLink}>
                   {BRAND.supportEmail}
                 </Link>
-                {" "}eller ring {BRAND.supportPhone}
+                {" "}eller ring{" "}
+                <Link href={`tel:${BRAND.supportPhone.replace(/\s/g, "")}`} style={{ ...baseStyles.footerLink, whiteSpace: "nowrap" }}>
+                  {BRAND.supportPhone}
+                </Link>
               </Text>
               <Text style={baseStyles.socialRow}>
                 <Link href={BRAND.socials.instagram} style={{ ...baseStyles.footerLink, marginRight: "16px" }}>

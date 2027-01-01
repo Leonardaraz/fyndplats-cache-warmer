@@ -152,3 +152,7 @@ test("korgen heter varukorg i mejlen, som i butiken", () => {
   assert.equal(rader.length, 2);
   for (const r of rader) assert.match(r, /varukorg/);
 });
+
+test("telefonnumret i sidfoten går att ringa med ett tryck, i alla mejl", () => {
+  for (const [namn, html] of alla) assert.match(html, /<a [^>]*href="tel:\+46736630990"[^>]*>\+46\u00a073\u00a0663\u00a009\u00a090<\/a>/, namn);
+});
