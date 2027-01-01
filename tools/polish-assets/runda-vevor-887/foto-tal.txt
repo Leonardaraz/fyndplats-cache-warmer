@@ -1,0 +1,4 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+b57b2d3c 1 bordsskivans minsta tjocklek i cm, omräknad från tum
+b57b2d3c 3,5 bordsskivans tjocklek omräknad till cm från måtten i tum i källan
