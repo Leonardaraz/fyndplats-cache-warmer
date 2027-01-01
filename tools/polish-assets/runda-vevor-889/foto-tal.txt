@@ -1,0 +1,15 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+0ddb24fd 5,6 ytan räknad ur plattmått och antal
+0ddb24fd 7,4 ytan räknad ur plattmått och antal
+3f05722e 3,3 ytan räknad ur plattmått och antal
+3f05722e 5,6 ytan räknad ur plattmått och antal
+c4b70d53 39 benens lägsta höjd läst på måttbilden och omräknad från tum
+c4b70d53 48 benens mellanhöjd läst på måttbilden och omräknad från tum
+c4b70d53 63 benens högsta höjd läst på måttbilden och omräknad från tum
+c4b70d53 40 hopfällt mått läst på måttbilden och omräknat från tum
+c4b70d53 30 hopfällt mått läst på måttbilden och omräknat från tum
+c4b70d53 6 hopfälld tjocklek läst på måttbilden och omräknad från tum
+da93ac4d 45 total tjocklek i produktmåtten
+da93ac4d 244 bredden i cm, samma mått som i meter på sidan
+da93ac4d 305 längden i cm, samma mått som i meter på sidan
