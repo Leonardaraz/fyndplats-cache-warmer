@@ -497,7 +497,7 @@ html[data-sok-dator] body::after{content:"";position:fixed;inset:0;z-index:49;ba
 /* Tryckytan upp till 44px. Gapet på 20px är bredare än den vertikala
    utvidgningen, så grannlänkarnas ytor kan inte överlappa. */
 .nav a{display:inline-flex;align-items:center;min-height:44px}
-.nav a:hover{color:var(--orange)}
+.nav a:hover{color:var(--brand)}
 .cart{font-size:var(--text-sm);font-weight:600}
 
 /* ============================================================
@@ -1398,7 +1398,7 @@ a.grat:hover,a.grat:focus-visible{background:rgba(255,255,255,.10);border-color:
   .crumbs::before,.crumbs::after{content:"";flex:0 0 100%;height:6px}
 }
 .fbar a,.fbar button{display:inline-block;padding:11px 2px}
-.crumbs a:hover{color:var(--orange)}
+.crumbs a:hover{color:var(--brand)}
 .crumbs em{color:var(--ink);font-style:normal;font-weight:600}
 .crumbs span{opacity:.5}
 
@@ -2386,7 +2386,7 @@ body:has(.drawer.show) .cookiebar,body:has(.mobilemenu.open) .cookiebar{visibili
 @media(prefers-reduced-motion:reduce){.varswatch.active{animation:none}}
 .catbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:34px}
 .chip{display:inline-flex;align-items:center;min-height:44px;font-size:var(--text-sm);font-weight:600;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:var(--r-pill);padding:9px 18px;transition:border-color .2s,color .2s,background .2s}
-.chip:hover{border-color:var(--orange);color:var(--orange)}
+.chip:hover{border-color:var(--orange);color:var(--brand)}
 .chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
 /* shop toolbar: sort + price filter */
 .shopbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
@@ -2620,7 +2620,7 @@ a[href^="tel:"]{white-space:nowrap}
 .prose ul.retur-tidslinje{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0;padding:0;list-style:none}
 .prose ul.retur-tidslinje li{display:flex;flex-direction:column;gap:4px;background:var(--warm);border:1px solid var(--line);border-top:3px solid var(--orange);border-radius:var(--r-md);padding:14px 16px;margin:0}
 .prose ul.retur-tidslinje li::before{content:none}
-.prose ul.retur-tidslinje strong{font-size:var(--text-sm);letter-spacing:.04em;text-transform:uppercase;color:var(--orange)}
+.prose ul.retur-tidslinje strong{font-size:var(--text-sm);letter-spacing:.04em;text-transform:uppercase;color:var(--brand)}
 .prose ul.retur-tidslinje span{font-weight:600;line-height:1.35}
 @media (max-width:560px){.prose ul.retur-tidslinje{grid-template-columns:1fr}}
 
@@ -2673,7 +2673,7 @@ a[href^="tel:"]{white-space:nowrap}
 .angra-done .angra-muted{margin-top:4px}
 .cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:26px 0}
 .cc{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:20px;box-shadow:var(--e1)}
-.cc h4{font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.08em;color:var(--orange);margin-bottom:8px;font-weight:700}
+.cc h4{font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.08em;color:var(--brand);margin-bottom:8px;font-weight:700}
 .cc p{font-size:var(--text-base);margin:2px 0;line-height:1.5}
 /* FAQ accordion */
 .faq{display:flex;flex-direction:column;gap:12px;margin-top:8px}
@@ -3989,7 +3989,7 @@ a[href^="tel:"]{white-space:nowrap}
 .prog-table thead th{font-size:var(--text-xs);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);border-bottom:1.5px solid var(--line)}
 .prog-table tbody tr:last-child th,.prog-table tbody tr:last-child td{border-bottom:none}
 .prog-td-name a{display:flex;align-items:center;gap:12px;font-weight:600;color:var(--ink)}
-.prog-td-name a:hover{color:var(--orange)}
+.prog-td-name a:hover{color:var(--brand)}
 .prog-td-thumb{position:relative;width:48px;height:48px;flex:0 0 auto;border-radius:var(--r-sm);overflow:hidden;background:var(--warm)}
 .prog-td-price{font-weight:700;white-space:nowrap}
 .prog-td-cta{text-align:right}
@@ -4049,7 +4049,7 @@ a[href^="tel:"]{white-space:nowrap}
 .prog-prodsec-body{padding:24px 26px;display:flex;flex-direction:column;gap:12px}
 .prog-prodsec-body h3{font-size:var(--text-lg);font-weight:700;letter-spacing:-.01em;margin:0}
 .prog-prodsec-body h3 a{color:var(--ink)}
-.prog-prodsec-body h3 a:hover{color:var(--orange)}
+.prog-prodsec-body h3 a:hover{color:var(--brand)}
 .prog-prodsec-body p{font-size:var(--text-base);line-height:1.65;color:#3f3a34;margin:0}
 .prog-prodsec-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:8px}
 .prog-prodsec-foot .pprice-now{font-size:var(--text-lg);font-weight:800}
@@ -4086,7 +4086,7 @@ a[href^="tel:"]{white-space:nowrap}
 }
 .prog-bloglinks{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:var(--text-sm)}
 .prog-bloglinks-label{color:var(--soft);font-weight:600}
-.prog-bloglinks a{color:var(--orange);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.prog-bloglinks a{color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px}
 
 @media(max-width:760px){
   .prog-prodsec{grid-template-columns:1fr}
@@ -4851,11 +4851,9 @@ body:has([data-kassa-sida]){background:var(--surface-1)}
 .qnum{min-width:34px;font-size:var(--text-sm)}
 .li-x{min-height:44px;display:inline-flex;align-items:center;padding:0 8px;margin-right:-8px}
 
-/* Kontrast (WCAG 1.4.3, mätt med axe 2026-11-11). Kategorisidans länkar till
-   köpguiderna stod i --orange, 2,7:1 mot vitt; --brand ger 5,2:1 och är samma
-   ton som brödtextens länkar. Bläddringsradens "Föregående" och "Nästa" var
-   --soft med opacity .75, alltså 3,5:1 i 11 px; utan genomskinligheten 5,9:1. */
-.prog-bloglinks a{color:var(--brand)}
+/* Kontrast (WCAG 1.4.3, mätt med axe 2026-11-11). Bläddringsradens "Föregående"
+   och "Nästa" var --soft med opacity .75, alltså 3,5:1 i 11 px; utan
+   genomskinligheten 5,9:1. */
 .pbrowse-etikett{opacity:1}
 
 /* Sökning utan träff (app/sok/page.tsx): samma knappar och kategorirad som

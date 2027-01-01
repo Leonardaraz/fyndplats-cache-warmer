@@ -323,3 +323,13 @@ test("inloggningen på telefonen: rutorna slutar där knapparna ovanför slutar"
     assert.match(css.slice(i, css.indexOf("}", i)), /max-width: none;/, v);
   }
 });
+
+test("den ljusa orangen är aldrig textfärg, bara ikon och yta", () => {
+  // #F47A35 mot vitt är 2,8:1. Länkarna "Läs mer på bloggen" hade den, bredvid länkar i #C2410C.
+  const fel: string[] = [];
+  for (const r of regler("app/globals.css")) {
+    if (r.egenskaper.get("color") !== "var(--orange)") continue;
+    for (const v of r.valjare) if (!/svg$/.test(v)) fel.push(`${v} (rad ${r.rad})`);
+  }
+  assert.deepEqual(fel, []);
+});

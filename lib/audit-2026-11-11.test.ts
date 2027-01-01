@@ -43,7 +43,7 @@ describe("uppläst namn innehåller texten som syns (WCAG 2.5.3)", () => {
 
 describe("kontrast och knappstorlek", () => {
   it("kategorisidans guidelänkar står i --brand, inte i --orange", () => {
-    assert.equal(sista(".prog-bloglinks a"), ".prog-bloglinks a{color:var(--brand)}");
+    assert.match(sista(".prog-bloglinks a"), /^\.prog-bloglinks a\{color:var\(--brand\);/);
   });
 
   it("bläddringsradens etiketter har ingen genomskinlighet", () => {
