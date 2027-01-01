@@ -54,7 +54,7 @@ export default async function Avregistrera({
     <section className="sec">
       <div className="container-narrow">
         <div className="eyebrow">Fyndplats medlem</div>
-        <h1 className={s.rubrik}>{rubrik}</h1>
+        <h1 className={`${s.rubrik} ${s.display}`}>{rubrik}</h1>
         <p className={s.ingress}>{text}</p>
         {knapp && m && t ? (
           <form action={`/api/konto/avregistrera?m=${encodeURIComponent(m)}&t=${encodeURIComponent(t)}`} method="post">
@@ -63,9 +63,7 @@ export default async function Avregistrera({
             </button>
           </form>
         ) : (
-          <p className={s.hjalp}>
-            <a href="/konto">Till Mina sidor</a>
-          </p>
+          <a className="btn btn-primary" href="/konto">Till Mina sidor</a>
         )}
       </div>
     </section>

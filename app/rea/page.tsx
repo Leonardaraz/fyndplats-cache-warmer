@@ -107,7 +107,7 @@ export default async function Rea() {
           ) : (
             <div className="prog-intro">
               <p>
-                Just nu har vi inga nedsatta varor. Kika in igen om några dagar — eller
+                Just nu har vi inga nedsatta varor. Kika in igen om några dagar – eller
                 bläddra i <a href="/alla-produkter">hela sortimentet</a> under tiden.
               </p>
             </div>

@@ -410,7 +410,7 @@ export default async function Home() {
                   fynd, tryggt köp"), så rubriken läses likadant av Google och
                   skärmläsare. Butiksnamnet står som en liten etikett, eftersom
                   loggan står strax ovanför, och påståendet får två stora rader. */}
-              <h1><span className="h1-marke">Fyndplats —</span> <span className="h1-rad">Noga utvalda</span> fynd, <em>tryggt köp</em></h1>
+              <h1><span className="h1-marke">Fyndplats<span className="sr-only"> –</span></span> <span className="h1-rad">Noga utvalda</span> fynd, <em>tryggt köp</em></h1>
               {/* Kort ingress. Den långa versionen upprepade frakt och kundtjänst,
                   som står i USP-remsan strax under — hjälten sa alltså samma sak
                   två gånger innan besökaren sett en enda produkt. */}

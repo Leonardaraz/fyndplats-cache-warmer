@@ -100,6 +100,13 @@ describe("ord som behöver hjälp när namnet bryts", () => {
     for (const t of ["Bäddfåtölj med armstöd i gummiträ", "Manchesterfåtölj med fotpall och vingrygg", "höj- och sänkbar sits", "Halloween-clown", "CO2-mätare"]) assert.deepEqual(radDelar(t), [{ text: t, sort: "" }], t);
   });
 
+  it("ett kort förled står kvar hos sitt ord: X-rygg, GT-vinge, LED-list", () => {
+    // På en smal telefon stod "X-" ensamt sist på raden.
+    for (const ord of ["X-rygg", "GT-vinge", "TSA-lås", "LED-list", "L-form"]) assert.deepEqual(radDelar(`Stol med ${ord} i ek`), [{ text: "Stol med ", sort: "" }, { text: ord, sort: "ihop" }, { text: " i ek", sort: "" }], ord);
+    // Ett långt ord får brytas: det kan vara bredare än kortet.
+    assert.deepEqual(radDelar("LED-strålkastarramp"), [{ text: "LED-strålkastarramp", sort: "" }]);
+  });
+
   it("☠️ delarna är texten, tecken för tecken", () => {
     for (const t of ["2-i-1", " 2-i-1 ", "a  2-i-1  b", "1-2 3-4 5-6", "Provdocka höjd 130-168 cm", "Tyggarderob 103 × 43 × 162,5 cm, vit", "Matbord (185 x 90 cm)", "Diamantkärnborrmaskin", "x-Diamantkärnborrmaskin-y", ""]) assert.equal(radDelar(t).map((d) => d.text).join(""), t, JSON.stringify(t));
   });

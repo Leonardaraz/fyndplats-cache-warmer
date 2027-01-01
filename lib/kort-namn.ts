@@ -24,7 +24,7 @@ const iParentes = (fore: string) => fore.lastIndexOf("(") > fore.lastIndexOf(")"
 const TAL = "(?:\\d{1,3}(?: \\d{3})+|\\d+(?:[.,/]\\d+)?)";
 const ENHET = "(?:km\\/h|mm\\/s|m\\/s|l\\/min|cm|mm|km|m²|m³|m|kg|g|dl|cl|ml|liter|l|L|kWh|Wh|kW|W|V|Ah|A|MHz|Hz|Nm|bar|PSI|MPa|hk|tum|ton|lm|°C|°|%)";
 const MATT = `(?:${TAL}\\s?[×x]\\s?)*${TAL}(?:[–-]${TAL})?\\s${ENHET}`;
-const DELAS = new RegExp(`(^|[\\s(-])(?:(${MATT})(?=[\\s,.;:)–-]|$)|(\\d+-\\S{1,12}|[^\\s-]{17,})(?=[\\s-]|$))`, "g");
+const DELAS = new RegExp(`(^|[\\s(-])(?:(${MATT})(?=[\\s,.;:)–-]|$)|(\\d+-\\S{1,12}|[A-Za-zÅÄÖåäö]{1,3}-[a-zåäö]{2,10}(?=[\\s,.;:)]|$)|[^\\s-]{17,})(?=[\\s,.;:)-]|$))`, "g");
 /** Ett längre mått kan vara bredare än kortet på en smal telefon. */
 const LANGSTA_MATT = 16;
 
@@ -34,6 +34,7 @@ const LANGSTA_MATT = 16;
  *    en rad. Webbläsaren får annars bryta efter varje bindestreck.
  *  - `ihop`: ett mått bryts inte mellan talet och enheten ("212 / cm"). Ett långt
  *    ("103 × 43 × 162,5 cm") får brytas efter ett gångertecken.
+ *  - `ihop`: ett kort förled står kvar hos sitt ord ("X-rygg", "LED-list").
  *  - `avstava`: ett ord på sjutton tecken eller fler kan vara bredare än kortet
  *    på en telefon. Det blir en egen ruta, och avstavas bara när det är det.
  *
@@ -51,7 +52,7 @@ export function radDelar(text: string): NamnDel[] {
       if (sista >= 0) start += sista + (/\s/.test(m[2][sista + 1]) ? 2 : 1);
     }
     if (start > fran) ut.push({ text: text.slice(fran, start), sort: "" });
-    ut.push({ text: text.slice(start, slut), sort: m[2] || /^\d/.test(m[3]) ? "ihop" : "avstava" });
+    ut.push({ text: text.slice(start, slut), sort: m[2] || m[3].includes("-") ? "ihop" : "avstava" });
     fran = slut;
   }
   if (fran < text.length || !ut.length) ut.push({ text: text.slice(fran), sort: "" });

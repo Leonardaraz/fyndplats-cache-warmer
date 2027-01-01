@@ -15,7 +15,7 @@ export function renderAbandonedCart1(props: BaseProps): Promise<{ html: string; 
     items: props.items,
     subtotalMinor: props.subtotalMinor,
     currency: props.currency,
-    closing: 'Ingen brådska — vi sparar kundvagnen åt dig.',
+    closing: 'Ingen brådska – vi sparar kundvagnen åt dig.',
     unsubscribeUrl: props.unsubscribeUrl,
   });
 }

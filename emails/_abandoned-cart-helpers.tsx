@@ -188,7 +188,7 @@ ${opts.ctaLabel}: ${opts.ctaUrl}
 
 ${opts.closing ?? ""}
 ${opts.unsubscribeUrl ? `\nAvregistrera dig: ${opts.unsubscribeUrl}\n` : ""}
-— Fyndplats · ${BRAND.companyName}, ${BRAND.companyAddress}`;
+– Fyndplats · ${BRAND.companyName}, ${BRAND.companyAddress}`;
 
   return { html, text: textBody };
 }

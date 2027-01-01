@@ -27,6 +27,7 @@ import { Stars } from "./stars";
 import { GPSR_FLIK_RE, GPSR_FLIK_TITEL } from "../lib/gpsr-flik";
 import { rullaDirekt, useLandaVidBilder } from "./use-landa-vid-bilder";
 import { LANDA_SKRIPT } from "../lib/sidminne";
+import { flikRubriker } from "../lib/flik-rubriker";
 import { KONTAKT_FLIK_HTML, kontaktFlikLankar, normVariant } from "../lib/kontakt/kontakt";
 import { fraktRad } from "../lib/shipping";
 import { delaBeskrivning } from "../lib/om-produkten";
@@ -36,7 +37,7 @@ import { MattSektion } from "./matt-sektion";
 import { PrefetchLink } from "./prefetch-link";
 import type { SlutForslag } from "../lib/slut-forslag";
 import { NamnText } from "./namn-text";
-import { hartHtml, hartMellanslag } from "../lib/hart-mellanslag";
+import { gangertecken, hartHtml, hartMellanslag } from "../lib/hart-mellanslag";
 
 // V1-sajten visade dessa fyra sektioner som expanderbara accordion-flikar
 // under produktbeskrivningen. Migrationen fogade in dem som H2-block i
@@ -1160,7 +1161,7 @@ export function ProductView({
                         <div
                           className="pdp-flik-body"
                           dangerouslySetInnerHTML={{
-                            __html: hartHtml(CONTACT_FLIK_RE.test(f.title) ? kontaktFlikLankar(f.contentHtml, kontaktLank) : f.contentHtml),
+                            __html: flikRubriker(hartHtml(CONTACT_FLIK_RE.test(f.title) ? kontaktFlikLankar(f.contentHtml, kontaktLank) : f.contentHtml)),
                           }}
                         />
                       </details>
@@ -1190,11 +1191,11 @@ export function ProductView({
               framför valet i stället för varans namn; alla andra som förut. */}
           <div className="sticky-buy-price">{medlemsVisat ? medlemsVisat.belopp : displayPrice}</div>
           <div className="sticky-buy-name">
-            {medlemsVisat
+            {gangertecken(medlemsVisat
               ? `${medlemsVisat.etikett} · ${variantLabel ? fmtDim(variantLabel) : name}`
               : variantLabel
                 ? `${name} · ${fmtDim(variantLabel)}`
-                : name}
+                : name)}
           </div>
         </div>
         <button

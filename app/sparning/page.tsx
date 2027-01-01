@@ -137,9 +137,9 @@ export default function Sparning() {
               <h2>Frågor om spårning och leverans</h2>
             </div>
           </div>
-          <div className={s.faq}>
+          <div className={`om-fragor ${s.faq}`}>
             {FRAGOR.map((f) => (
-              <details key={f.q} className={s.faqRad}>
+              <details key={f.q}>
                 <summary>{f.q}</summary>
                 <p>{f.a}</p>
               </details>
@@ -165,7 +165,7 @@ export default function Sparning() {
             <div className="om-kontakt">
               <h3>Vill du ångra köpet?</h3>
               <p>Ångerrätten gäller även innan paketet hunnit fram.</p>
-              <p className="om-not"><a href="/angra-kop">Ångra köp</a> · <a href="/returer">Returer &amp; ångerrätt</a></p>
+              <p><a href="/angra-kop">Ångra köp</a> · <a href="/returer">Returer &amp; ångerrätt</a></p>
             </div>
             <div className="om-kontakt">
               <h3>Kundtjänst</h3>

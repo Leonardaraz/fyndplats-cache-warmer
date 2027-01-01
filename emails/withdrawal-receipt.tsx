@@ -49,7 +49,7 @@ export default function WithdrawalReceiptEmail({
       <Text style={text.h1}>Vi har tagit emot din ångeranmälan</Text>
       <Text style={text.body}>
         Tack! Det här är din bekräftelse på att vi tagit emot din anmälan om att ångra
-        köpet — ett <strong>lagstadgat mottagningskvitto</strong> enligt distansavtalslagen.
+        köpet – ett <strong>lagstadgat mottagningskvitto</strong> enligt distansavtalslagen.
         Spara det gärna.
       </Text>
 
@@ -66,7 +66,7 @@ export default function WithdrawalReceiptEmail({
 
       <Text style={{ ...text.muted, margin: "0 0 16px 0" }}>
         Kvittot bekräftar att vi tagit emot din ångran. Det är inte ett godkännande av
-        returen — vi behandlar ärendet och återkommer.
+        returen – vi behandlar ärendet och återkommer.
       </Text>
 
       <Text style={text.h2}>Det här ångrar du</Text>
@@ -116,7 +116,7 @@ export default function WithdrawalReceiptEmail({
           Är varan trasig eller felaktig?
         </Text>
         <Text style={{ ...text.body, margin: 0 }}>
-          Då är det en <strong>reklamation</strong>, inte en ångran — och då står{" "}
+          Då är det en <strong>reklamation</strong>, inte en ångran – och då står{" "}
           <strong>Fyndplats för returfrakten</strong>. Svara på det här mejlet med en kort
           beskrivning och <strong>foton</strong> på felet, så löser vi det. Reklamationsrätten
           är fristående från de 30 dagarna: du har <strong>tre år</strong> på dig enligt
@@ -129,7 +129,7 @@ export default function WithdrawalReceiptEmail({
         Under de första 14 dagarna får du undersöka produkten som du hade gjort i en butik;
         har den hanterats mer än så kan ett skäligt värdeminskningsavdrag göras. Ångrar du
         under dag 15–30 gäller vårt frivilliga öppna köp, och då ska produkten vara oanvänd,
-        komplett och i säljbart skick — då återbetalas produktens pris men inte frakten till
+        komplett och i säljbart skick – då återbetalas produktens pris men inte frakten till
         dig, och returen ska postas inom {POSTA_INOM_DAGAR} dagar från att du fått returadressen.
         Det är dagen du anmälde returen som avgör vilken period som gäller, inte dagen
         paketet är tillbaka hos oss. Frågor? Svara

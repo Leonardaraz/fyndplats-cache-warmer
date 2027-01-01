@@ -9,6 +9,7 @@
 import { useState } from "react";
 import { validateCustomerReview, FELTEXT } from "../lib/customer-review";
 import { IMAGE_FELTEXT, MAX_IMAGES, validateUpload } from "../lib/review-image";
+import { NamnText } from "./namn-text";
 
 interface Vara {
   productId: string;
@@ -190,7 +191,7 @@ function ProduktBlock({ token, vara }: { token: string; vara: Vara }) {
               ? "En av dina bilder kunde inte laddas upp och kom inte med."
               : `${läge.utelamnade} av dina bilder kunde inte laddas upp och kom inte med.`}{" "}
             Texten och betyget är sparade. Vill du försöka igen med bilderna kan du fylla i
-            formuläret en gång till — ditt omdöme uppdateras då i stället för att dubbleras.
+            formuläret en gång till – ditt omdöme uppdateras då i stället för att dubbleras.
           </p>
         ) : null}
       </div>
@@ -205,7 +206,7 @@ function ProduktBlock({ token, vara }: { token: string; vara: Vara }) {
           <img className="rf-img" src={vara.imageUrl} alt="" />
         ) : null}
         <div>
-          <div className="rf-name">{vara.name}</div>
+          <div className="rf-name"><NamnText text={vara.name} /></div>
           {vara.variant ? <div className="rf-variant">{vara.variant}</div> : null}
         </div>
       </div>

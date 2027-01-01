@@ -36,7 +36,7 @@ export default async function Avregistrera({
             <>
               <h1>Du är avregistrerad</h1>
               <p>
-                Du kommer inte längre att få vårt nyhetsbrev. Ledsen att se dig gå —
+                Du kommer inte längre att få vårt nyhetsbrev. Ledsen att se dig gå –
                 du är alltid välkommen tillbaka.{" "}
                 <a href="/butik" style={{ color: "var(--brand)", fontWeight: 600 }}>
                   Fortsätt till butiken →

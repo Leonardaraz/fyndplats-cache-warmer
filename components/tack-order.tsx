@@ -13,6 +13,7 @@
 import { tightFillUrl } from "../lib/wix-image";
 import { formatPrice } from "../lib/price-range";
 import type { OrderRad } from "../lib/wix-order-fields";
+import { NamnText } from "./namn-text";
 
 function kronor(n: number): string {
   if (Number.isInteger(n)) return formatPrice(n);
@@ -55,7 +56,7 @@ export function TackOrder({
               <span className="tack-rad-img" aria-hidden="true" />
             )}
             <span className="tack-rad-text">
-              <strong>{r.namn}</strong>
+              <strong><NamnText text={r.namn} /></strong>
               {r.variant ? <span>{r.variant}</span> : null}
               {r.antal > 1 ? <span>{r.antal} st</span> : null}
             </span>

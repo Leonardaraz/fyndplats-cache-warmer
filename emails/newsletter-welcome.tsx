@@ -14,7 +14,7 @@ export default function NewsletterWelcomeEmail({ unsubscribeUrl }: NewsletterWel
       <Text style={text.h1}>Tack för att du prenumererar!</Text>
       <Text style={text.body}>
         Välkommen till Fyndplats nyhetsbrev. Från och med nu får du våra bästa fynd,
-        nyheter och exklusiva erbjudanden direkt i inkorgen — varje vecka, utan spam.
+        nyheter och exklusiva erbjudanden direkt i inkorgen – varje vecka, utan spam.
       </Text>
 
       <Section style={{ textAlign: "center", margin: "24px 0 8px" }}>

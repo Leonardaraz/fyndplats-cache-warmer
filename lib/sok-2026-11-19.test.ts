@@ -732,7 +732,7 @@ test("sökrutan visar förslagets varor och säger vilket ord det gäller", asyn
   assert.match(ruta, /m\.matchaKategorier\(visar \|\| pris\.fraga, registreradeKategorier\(\), KATEGORIFORSLAG\)/);
   // Rubriken, foten och Enter gäller ordet som visas.
   // Sedan 2026-11-26 också märket, när sökningen bara var det (lib/sok-2026-11-26.test.ts).
-  assert.match(ruta, /const varuRubrik = visar \? `Visar “\$\{visar\}”` : marke \? \(rutnat \? `Säljs som \$\{marke\}` : `Säljs som \$\{marke\} hos prisjämförelsesajterna`\) : liknande \? "Närmast i stavning" : harPris\(pris\)/);
+  assert.match(ruta, /const varuRubrik = visar \? `Visar ”\$\{visar\}”` : marke \? \(rutnat \? `Säljs som \$\{marke\}` : `Säljs som \$\{marke\} hos prisjämförelsesajterna`\) : liknande \? "Närmast i stavning" : harPris\(pris\)/);
   assert.equal(ruta.split("varuRubrik}").length - 1, 3, "listans rubrik, söklägets och datorns panels");
   // En rättad stavning sägs på samma sätt, och bara stavningsnära träffar får sin egen rubrik.
   assert.match(ruta, /if \(!visar && svar\.rattat\) visar = svar\.rattat;/);
@@ -768,7 +768,7 @@ test("sökrutan visar förslagets varor och säger vilket ord det gäller", asyn
   assert.match(kall, /const \{ utfall: u, visar \} = rankaMedForslag\(kandidater\(lista, slutsalda\), \(p\) => p\.name, prisfraga\.fraga, kategoridata\(slutsalda\)\);/);
   // Sidan säger vilket ord träffarna gäller.
   const vy = readFileSync(new URL("../components/sok-vy.tsx", import.meta.url), "utf8");
-  assert.match(vy, /\{klar\.visar && \(\s+<p className="sok-besked">\s+Du skrev “\{term\}”\. Här är träffarna för <b>“\{klar\.visar\}”<\/b>\./);
+  assert.match(vy, /\{klar\.visar && \(\s+<p className="sok-besked">\s+Du skrev ”\{term\}”\. Här är träffarna för <b>”\{klar\.visar\}”<\/b>\./);
   assert.match(kall, /kategorier: visar \? matchaKategorier\(visar, registreradeKategorier\(\), 3\) : kategorier,/);
 });
 

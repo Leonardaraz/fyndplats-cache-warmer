@@ -4,7 +4,7 @@
 // lästes i telefon, surfplatta och dator. Varje prov här är ett fel som syntes då.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 const las = (fil: string) => readFileSync(join(import.meta.dirname, "..", fil), "utf8").replace(/\/\*[\s\S]*?\*\//g, (k) => k.replace(/[^\n]/g, ""));
@@ -164,7 +164,7 @@ test("textsidorna håller ihop tal, belopp och enheter", () => {
   ]) assert.match(las(fil), /return hartNod\(/, fil);
   assert.match(las("app/blogg/[slug]/page.tsx"), /__html: hartHtml\(html\)/);
   assert.match(las("components/product-index.tsx"), /__html: hartHtml\(indexHtml\(groups\)\)/);
-  assert.equal(las("components/productview.tsx").match(/__html: hartHtml\(/g)?.length, 3);
+  assert.equal(las("components/productview.tsx").match(/__html: (?:flikRubriker\()?hartHtml\(/g)?.length, 3);
 });
 
 test("en rubrik med egen storlek har rubriktypsnittet, utom i köpspalten och kassan", () => {
@@ -196,4 +196,111 @@ test("Lägg i varukorgen har samma färg överallt", () => {
 test("köpraden är lika bred som rutorna under den", () => {
   // Knappen stannade vid 340 px, så raden slutade 35 px före leveransrutan på datorn.
   assert.equal(gallerSist(".buy-rad .buy", "max-width")[0]?.varde, "none");
+});
+
+test("en hopfälld fråga har samma tecken överallt: + stängd och − öppen", () => {
+  // Öppen fråga visade "×" på infosidorna, "–" i köpguiderna och "−" på varusidan.
+  const delad = CSS.match(/\.faq summary::after,\.om-fragor summary::after,\.pdp-flik summary::after\{([^}]*)\}/)?.[1] ?? "";
+  assert.match(delad, /content:"\+"/);
+  assert.match(delad, /color:var\(--brand\)/);
+  assert.match(CSS, /\.faq details\[open\] summary::after,\.om-fragor details\[open\] summary::after,\.pdp-flik\[open\] summary::after\{content:"−"\}/);
+  for (const fil of ["app/globals.css", "app/sparning/sparning.module.css"]) assert.doesNotMatch(las(fil), /\[open\] summary::after\s*\{[^}]*rotate\(45deg\)/, fil);
+  assert.match(las("app/sparning/page.tsx"), /<div className=\{?[`"]om-fragor/);
+});
+
+test("köpguiden: samma luft ovanför och under frågorna", () => {
+  // 160 px ovanför "Vanliga frågor" och 16 px under, innan "Fortsätt utforska".
+  assert.equal(gallerSist(".prog-faq-sec", "padding-top").at(-1)?.varde, gallerSist(".prog-links-sec", "padding-top").at(-1)?.varde);
+  assert.deepEqual(gallerSist(".prog-faq-sec", "padding-bottom"), []);
+});
+
+test("fakta i siffror skrivs likadant på alla infosidor", () => {
+  // "24 h" på en sida och "24 timmar" på en annan, "3–6" med och utan arbetsdagar.
+  for (const fil of ["app/vanliga-fragor/page.tsx", "app/kopvillkor/page.tsx", "app/kundtjanst/page.tsx"]) {
+    assert.match(las(fil), /<small> arbetsdagar<\/small><\/b>\s*<span>Normal leveranstid<\/span>/, fil);
+    assert.doesNotMatch(las(fil), /<b>24 h<\/b>/, fil);
+  }
+});
+
+/** Kod utan kommentarer, så att ett tecken i en förklaring inte räknas som text på sidan. */
+const utanKommentarer = (fil: string) => las(fil).replace(/(^|[\s;,{(])\/\/[^\n]*/g, "$1");
+/** Allt kunden läser: sidorna, delarna och mejlen. Panelen och rutterna är inte kundens. */
+const kundfiler = (mapp: string): string[] =>
+  readdirSync(join(import.meta.dirname, "..", mapp), { recursive: true, encoding: "utf8" })
+    .filter((f) => f.endsWith(".tsx") && !/(^|[\\/])(admin|api)[\\/]/.test(f))
+    .map((f) => `${mapp}/${f}`);
+
+test("tankstrecket är kort och citattecknen svenska i all text kunden läser", () => {
+  // "—" på retursidorna, i guiderna och i mejlen, "–" på resten. “soffa” i sökningen och
+  // "de minimis" om tullen, medan offerten hade ”…”.
+  const BARA_FOR_OSS = new Set(["components/klarna-osm.tsx", "components/admin-rerun-button.tsx"]);
+  const texter = ["abandoned-cart", "category-content", "rea", "retur-policy", "seo", "seo/programmatic-templates"].map((f) => `lib/${f}.ts`);
+  const fel: string[] = [];
+  for (const fil of [...kundfiler("app"), ...kundfiler("components"), ...kundfiler("emails"), ...texter]) {
+    if (BARA_FOR_OSS.has(fil)) continue;
+    utanKommentarer(fil).split("\n").forEach((rad, i) => {
+      if (/—|“|&quot;/.test(rad)) fel.push(`${fil}:${i + 1} ${rad.trim().slice(0, 80)}`);
+    });
+  }
+  assert.deepEqual(fel, []);
+});
+
+test("startsidans överrad har samma streck som de andra", () => {
+  const sida = las("app/page.tsx");
+  assert.match(sida, /<span className="h1-marke">Fyndplats<span className="sr-only"> –<\/span><\/span>/);
+  const start = las("app/startsida.css");
+  assert.match(start, /\.hem2 \.h1-marke::after\{content:"";width:22px;height:2px;background:currentColor;border-radius:2px;opacity:\.55\}/);
+});
+
+test("varukorgen och favoriterna visar antalet på samma sätt", () => {
+  // "Varukorg (1)" bredvid "Mina favoriter" med talet i en rund bricka.
+  for (const fil of ["components/cart.tsx", "components/favoriter-lada.tsx"]) assert.match(las(fil), /<strong className="panel-rubrik">\s*(?:Varukorg|Mina favoriter)\s*\{count > 0 \? <span className="panel-antal" aria-label=\{`\$\{count\} st`\}>\{count\}<\/span> : null\}/, fil);
+});
+
+test("kategorilistan har samma typsnitt i alla rader", () => {
+  // Avdelningen stod i rubriktypsnittet och underkategorierna i det andra, som i menyn 2027-01-01.
+  for (const v of [".catdrop-main-name", ".catdrop-btn-name"]) assert.deepEqual(gallerSist(v, "font-family"), [], v);
+});
+
+test("bakom en förstorad bild lyser ingen text igenom", () => {
+  assert.equal(gallerSist(".lightbox", "background").at(-1)?.varde, "#14120f");
+});
+
+test("kontaktformulärets hjälptext är lika liten som de andra formulärens", () => {
+  // `.om-sektion p` vann över `.kprod-tips` och gjorde raden större än sin egen etikett.
+  assert.equal(gallerSist(".cform .kprod-tips", "font-size").at(-1)?.varde, "var(--text-xs)");
+});
+
+test("varje formulär säger själv vad som fattas, i butikens stil", () => {
+  // Webbläsarens egen ruta la sig över knappen "Bevaka", och dess text följer telefonens språk.
+  for (const fil of ["components/restock-form.tsx", "components/contactform.tsx"]) assert.match(las(fil), /<form className="[^"]+" onSubmit=\{\w+\} noValidate>/, fil);
+  for (const v of [".cform-fel", ".track-err", ".restock-error", ".angra-error", ".rf-error", ".drawer-offert-fel"]) assert.equal(gallerSist(v, "color").at(-1)?.varde, "var(--sale-fill)", v);
+});
+
+test("ett varunamn ritas på samma sätt överallt", () => {
+  // Kortet, korgen och favoriterna höll ihop "212 cm"; korgens förslag, kassan, auktionen och
+  // tacksidan visade namnet rakt av, och 1 410 varor har bokstaven x i sitt mått.
+  assert.match(las("components/namn-text.tsx"), /radDelar\(gangertecken\(text\)\)/);
+  for (const [fil, falt] of [["components/cart.tsx", "r.name"], ["components/auction-card.tsx", "a.name"], ["components/auction-hero-card.tsx", "a.name"], ["components/tack-order.tsx", "r.namn"], ["components/review-form.tsx", "vara.name"], ["components/kontakt-produkt.tsx", "produkt.namn"], ["app/kassa/kassa.tsx", "namn"]])
+    assert.ok(las(fil).includes(`<NamnText text={${falt}} />`), `${fil}: ${falt}`);
+  assert.match(las("components/searchbox.tsx"), /const highlight = \(rakt: string\) => \{\s*const name = gangertecken\(rakt\);/);
+});
+
+test("kontaktformulärets fält fyller kortet de står i", () => {
+  // 560 px fält i ett kort på 700: 26 px luft till vänster och 116 till höger.
+  assert.equal(gallerSist(".cform", "max-width").at(-1)?.varde ?? "none", "none");
+});
+
+test("nyhetsbrevets samtycke bryter inte e-postadress", () => {
+  assert.match(las("components/newsletter.tsx"), /<span>\{hartMellanslag\("Jag godkänner att Fyndplats sparar min e-postadress för marknadsföring \(kan avregistreras när som helst\)\."\)\}<\/span>/);
+});
+
+test("auktionens ljusfläck ritas inte utanför sidan", () => {
+  // Den gjorde sidans innehåll 73 px bredare än telefonen. Inget syntes, för html klipper,
+  // men en webbläsare som räknar innehållet kan låta sidan glida i sidled.
+  assert.equal(gallerSist(".a-stage", "overflow-x").at(-1)?.varde, "clip");
+});
+
+test("länkarna i spårningssidans tre hjälpkort är lika stora", () => {
+  assert.match(las("app/sparning/page.tsx"), /<p><a href="\/angra-kop">Ångra köp<\/a> · <a href="\/returer">/);
 });

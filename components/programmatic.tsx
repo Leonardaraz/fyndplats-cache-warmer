@@ -141,7 +141,7 @@ export function ProductSection({ p }: { p: ResolvedProduct }) {
 export function ProgFaq({ faqs }: { faqs: { q: string; a: string }[] }) {
   return hartNod(
     <section className="sec prog-faq-sec">
-      <div className="container container-narrow">
+      <div className="container">
         <h2 className="prog-h2">Vanliga frågor</h2>
         <div className="faq">
           {faqs.map((f, i) => (

@@ -60,7 +60,7 @@ export default function OrderCancellationEmail({
           Eftersom du betalat med <strong>Klarna</strong> hanteras
           avbokningen automatiskt av dem. Om du redan hunnit få en Klarna-faktura
           eller dragning kommer Klarna att avbryta eller återbetala beloppet
-          inom kort — du behöver inte göra något själv. Håll utkik efter ett
+          inom kort – du behöver inte göra något själv. Håll utkik efter ett
           meddelande från Klarna med detaljer.
         </Text>
       ) : refundInitiated ? (

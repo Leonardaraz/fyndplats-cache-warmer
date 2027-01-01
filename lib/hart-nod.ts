@@ -9,14 +9,25 @@ import { hartMellanslag } from "./hart-mellanslag";
 
 const ORORDA = new Set(["script", "style", "title", "textarea", "option"]);
 
+/** "Om {namn} under {pris} kr" är fyra barn i koden och en mening för den som läser. */
+function slaIhop(barn: ReactNode[]): ReactNode[] {
+  const ut: ReactNode[] = [];
+  for (const b of barn) {
+    const text = typeof b === "string" || typeof b === "number";
+    if (text && typeof ut.at(-1) === "string") ut[ut.length - 1] = `${ut.at(-1)}${b}`;
+    else ut.push(text ? String(b) : b);
+  }
+  return ut;
+}
+
 export function hartNod(nod: ReactNode): ReactNode {
   if (typeof nod === "string") return hartMellanslag(nod);
-  if (Array.isArray(nod)) return nod.map(hartNod);
+  if (Array.isArray(nod)) return slaIhop(nod).map(hartNod);
   if (!isValidElement(nod)) return nod;
   const el = nod as ReactElement<{ children?: ReactNode }>;
   if (typeof el.type === "string" && ORORDA.has(el.type)) return el;
   const barn = el.props.children;
   if (barn === undefined || barn === null || typeof barn === "function") return el;
   // Fasta barn skickas vart och ett, så att React inte tror att de är en lista utan nycklar.
-  return Array.isArray(barn) ? cloneElement(el, undefined, ...barn.map(hartNod)) : cloneElement(el, undefined, hartNod(barn));
+  return Array.isArray(barn) ? cloneElement(el, undefined, ...slaIhop(barn).map(hartNod)) : cloneElement(el, undefined, hartNod(barn));
 }

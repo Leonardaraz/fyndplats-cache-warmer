@@ -67,6 +67,7 @@ import { hasMarketingConsent } from "../../lib/consent";
 import { HEYLINK_NYCKEL, klickForKassan } from "../../lib/heylink";
 import { KassaFot, KassaHuvud, Las } from "./kassa-ram";
 import s from "./kassa.module.css";
+import { NamnText } from "../../components/namn-text";
 
 /**
  * Heylinks klick-id till betalningen, åt GoWish (lib/heylink-s2s.ts): bara med
@@ -1294,7 +1295,7 @@ export function Kassa({
             </span>
             <h1 className={s.rubrik}>Varukorgen är tom</h1>
             <p>Lägg något i varukorgen först, så kommer du hit när du vill betala.</p>
-            <a className={s.knappSekundar} href="/butik">Till butiken</a>
+            <a className={s.tomKnapp} href="/butik">Till butiken</a>
           </div>
         </div>
         <KassaFot />
@@ -1431,7 +1432,7 @@ export function Kassa({
                 {antal > 1 ? <span className={s.antal} aria-label={`${antal} st`}>{antal}</span> : null}
               </span>
               <span className={s.radText}>
-                <span className={s.radNamn}>{namn}</span>
+                <span className={s.radNamn}><NamnText text={namn} /></span>
                 {variant ? <span className={s.radVariant}>{variant}</span> : null}
               </span>
               <span className={s.radPris}>{radSumma(li)}</span>

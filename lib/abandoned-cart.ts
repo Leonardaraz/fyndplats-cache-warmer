@@ -340,7 +340,7 @@ async function sendStep1(cart: CartRow): Promise<ProcessResult> {
     userEmail: cart.email,
     channel: 'cart',
     title: 'Glömde du något? 🛒',
-    body: 'Din kundvagn väntar på dig — slutför köpet innan varorna tar slut.',
+    body: 'Din kundvagn väntar på dig – slutför köpet innan varorna tar slut.',
     data: { type: 'abandoned_cart', cartId: cart.id, recoverUrl: cart.recover_url ?? undefined },
   });
   if (resendFel) return { cartId: cart.id, step: 1, action: 'error', error: `resend: ${resendFel}` };

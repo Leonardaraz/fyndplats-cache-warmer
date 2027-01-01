@@ -847,7 +847,7 @@ export function CartDrawer() {
       <div className={`drawer-ov ${open ? "show" : ""}`} onClick={() => setOpen(false)} />
       <div ref={panelRef} className={`drawer ${open ? "show" : ""}`} role="dialog" aria-modal="true" aria-label="Varukorg" aria-hidden={!open} inert={!open}>
         <div className="drawer-head">
-          <strong>Varukorg{count > 0 ? ` (${count})` : ""}</strong>
+          <strong className="panel-rubrik">Varukorg {count > 0 ? <span className="panel-antal" aria-label={`${count} st`}>{count}</span> : null}</strong>
           <button className="panel-kryss" onClick={() => setOpen(false)} aria-label="Stäng"><Kryss /></button>
         </div>
         {fel && <p className="drawer-fel" role="alert">{fel}</p>}
@@ -964,7 +964,7 @@ export function CartDrawer() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   {r.img ? <img className="cart-reco-img" src={tightFillUrl(r.img, 160, 160)} alt={r.name} width={48} height={48} decoding="async" /> : <span className="cart-reco-img" />}
                   <span className="cart-reco-info">
-                    <span className="cart-reco-name">{r.name}</span>
+                    <span className="cart-reco-name"><NamnText text={r.name} /></span>
                     <span className="cart-reco-price">{r.price}</span>
                   </span>
                   <span className="cart-reco-arr" aria-hidden="true">→</span>

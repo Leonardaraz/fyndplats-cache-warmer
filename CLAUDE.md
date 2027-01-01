@@ -10934,8 +10934,8 @@ läser varje lista i en webbläsare och skriver ut raderna som avviker. Kör den
 
 ## Den visuella granskningen (Leonard 2027-01-01)
 
-"Gör audit att allt är visuellt perfekt". 55 sidor och 25 öppna lägen i telefon, surfplatta och
-dator, och alla kundmejl. Varje fel nedan syntes för kunden, och de flesta har ett prov i
+"Gör audit att allt är visuellt perfekt". 59 sidor och 27 öppna lägen i telefon (360, 390 och 518),
+surfplatta och dator (1366 och 1920), och alla kundmejl. Varje fel nedan syntes för kunden, och de flesta har ett prov i
 `lib/visuellt.test.ts` eller `lib/mejl-utseende.test.ts`.
 
 | Var | Fel | Nu |
@@ -10956,6 +10956,16 @@ dator, och alla kundmejl. Varje fel nedan syntes för kunden, och de flesta har 
 | /villkor/foretag | tabellen utan linjer: "momsRabatt" | `.prose table` |
 | "Läs mer på bloggen" på varusidan | köksöguiden under en smal byrå: namnets första ord räckte, fel guide på ungefär tusen varor | guiden ska länka till varan eller dess kategori, eller ha dess sort i rubriken (`tipsForVara`) |
 | Tal i text | "5 / 000 kr", "212 / cm", "3– / 6 arbetsdagar" på två rader, 554 ställen | hålls ihop |
+| Mått i varunamn | 1 410 varor med bokstaven x ("140 x 91 cm") bredvid 3 239 med "×" | "×" där namnet ritas |
+| Tankstreck och citattecken | "—" på retursidorna, i guiderna och mejlen, "–" på resten; “soffa” och "soffa" | – och ”soffa” |
+| Frågorna som fälls ut | en öppen visade "×", "–" eller "−", och spårningens låg utan kort | "−", i samma kort överallt |
+| Flikarna på varusidan | frågan lika långt från sitt svar som från svaret före | frågan vid sitt svar (`lib/flik-rubriker.ts`) |
+| Köpguiderna på telefonen | fem orange balkar under varandra i jämförelsen, 160 px luft över frågorna och 16 under | knappen till höger, samma luft |
+| Kategorilistan | avdelningen i rubriktypsnittet, underkategorierna i det andra | ett typsnitt |
+| Varukorgen | "Varukorg (1)" bredvid "Mina favoriter" med talet i en bricka | samma bricka (`.panel-antal`) |
+| Formulären | webbläsarens ruta täckte "Bevaka", och felen hade sex olika röda | egen text under fältet, en färg |
+| Kontaktformuläret på datorn | fälten slutade 116 px från kortets kant, 26 på andra sidan | fyller kortet |
+| Auktionssidan | en ljusfläck gjorde innehållet 73 px bredare än telefonen | klipps i `.a-stage` |
 
 - ☠️ **En `@media`-regel som står FÖRE grundregeln med samma väljare gäller aldrig.** Fem sådana
   låg i stilen, och alla fem var rättelser för telefonen som ingen hade sett att de inte tog.
@@ -10966,6 +10976,16 @@ dator, och alla kundmejl. Varje fel nedan syntes för kunden, och de flesta har 
   skrivet. ☠️ `hartNod` når inte in i en komponent: `Villkorstext` anropas därför, `{Villkorstext(…)}`.
 - **Belopp skrivs "1 000 kr".** Mallarna för prissidorna skriver "1000 kr" (så söker folk, och så
   står det i titeln), och `hartMellanslag` skriver om det där det ritas.
+- **Namnet ändras aldrig i Wix eller i flödena.** `gangertecken` byter x mot × bara där namnet
+  ritas: i `<NamnText>`, i sökförslagen och i texterna. "4x4" rörs inte.
+- **Tankstrecket är kort (–) och citattecknen svenska (”…”) i all text kunden läser.** Provet läser
+  app, components och emails och fäller "—", “ och `&quot;`. Panelen och loggarna är undantagna.
+- **Ett kort förled hålls ihop med sitt ord:** "e-post", "EU-lager" och "IP-adress" i text, "X-rygg"
+  och "LED-list" i varunamn. ☠️ I text bara de tre: tecknet är osynligt men finns i ordet, och ett
+  sökord som "LED-belysning" ska stå som det är skrivet.
+- **Ett formulär säger själv vad som fattas.** `noValidate` på formuläret, texten under fältet i
+  `.cform-fel` och markören i fältet. Webbläsarens ruta följer telefonens språk och lägger sig över
+  knappen.
 - **Panelerna** (meny, korg, favoriter, filter, kategorilista): rubriken är sans 16 px i 700 och
   krysset `<Kryss />` i en `.panel-kryss`. Aldrig tecknet ✕: telefonen hämtar det ur sitt eget
   symboltypsnitt.

@@ -55,9 +55,9 @@ export function WishlistDrawer() {
       <div className={`drawer-ov ${open ? "show" : ""}`} onClick={stang} />
       <div ref={panelRef} className={`drawer wl-drawer ${open ? "show" : ""}`} role="dialog" aria-modal="true" aria-label="Mina favoriter" aria-hidden={!open} inert={!open}>
         <div className="drawer-head">
-          <strong className="fav-rubrik">
+          <strong className="panel-rubrik">
             Mina favoriter
-            {count > 0 ? <span className="fav-antal" aria-label={`${count} st`}>{count}</span> : null}
+            {count > 0 ? <span className="panel-antal" aria-label={`${count} st`}>{count}</span> : null}
           </strong>
           <button className="panel-kryss" onClick={stang} aria-label="Stäng"><Kryss /></button>
         </div>

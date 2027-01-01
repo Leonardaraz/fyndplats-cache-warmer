@@ -111,8 +111,8 @@ export default function Kopvillkor() {
       <section className="om-fakta" aria-label="Köpvillkoren i siffror">
         <div className="container om-fakta-grid">
           <a className="om-fakta-kort" href="#leverans">
-            <b>3–6</b>
-            <span>Arbetsdagar i normal leveranstid</span>
+            <b>3–6<small> arbetsdagar</small></b>
+            <span>Normal leveranstid</span>
           </a>
           <a className="om-fakta-kort" href="#leverans">
             <b>0 kr</b>

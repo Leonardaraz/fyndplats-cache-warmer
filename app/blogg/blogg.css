@@ -130,7 +130,6 @@
 .blogg2 .bi-text .faq{gap:0;margin:8px 0 0;border-top:1px solid var(--line)}
 .blogg2 .bi-text .faq details{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
 .blogg2 .bi-text .faq summary{padding:18px 2px;font-size:18px;line-height:1.35;color:var(--ink)}
-.blogg2 .bi-text .faq summary::after{flex:none;width:20px;text-align:center;color:var(--brand)}
 .blogg2 .bi-text .faq .ans{padding:0 34px 20px 2px}
 .blogg2 .bi-text .faq .ans>:last-child{margin-bottom:0}
 .blogg2 .bi-text .faq summary:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}

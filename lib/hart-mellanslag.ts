@@ -4,7 +4,7 @@
 // Bara utseendet: texten görs om där den ritas. Den som går till Google, till ett mejl eller
 // sparas ska stå som den är skriven. En hel sida: hartNod i lib/hart-nod.ts.
 
-const ENHET = "kr|km/h|mm/s|cm|mm|km|m²|m³|m|kg|g|dl|cl|ml|liter|lux|lumen|kWh|Wh|kW|W|V|Ah|A|MHz|Hz|K|Nm|bar|hk|tum|ton|°C|°|%";
+const ENHET = "kr|km/h|mm/s|cm|mm|km|m²|m³|m|kg|g|dl|cl|ml|liter|lux|lumen|kWh|Wh|kW|W|V|Ah|A|MHz|Hz|K|Nm|bar|hk|tum|ton|°C|°|%|st|personer|minuter|timmar|dagar|arbetsdagar|veckor|månader|år";
 /** "1000 kr" i en mall bredvid "1 000 kr" i en annan: på sidan står beloppet på ett sätt. */
 const HOPSKRIVET = /(^|[^\d.,:\u00a0 ]|[^\d][ \u00a0])(\d{1,3})(\d{3}) kr(?![\wåäöÅÄÖ])/g;
 const TUSENTAL = /(\d) (?=\d{3}(?![\wåäöÅÄÖ]))/g;
@@ -18,7 +18,17 @@ const GANGER = /\d[\d.,]*(?: [×x] \d[\d.,]*)+(?: (?:cm|mm|m|tum)(?![\wåäöÅ�
 const LANGSTA_MATT = 20;
 const ORD_FORE_TAL = /(^|[^\wåäöÅÄÖ])(dag|punkt|kl\.?|ø) (?=\d)/gi;
 
-export function hartMellanslag(text: string): string {
+/** "140 x 91 cm" i ett namn bredvid "140 × 91 cm" i ett annat. Bara ett x som står fritt mellan
+ *  två tal: "4x4" är ingen storlek. */
+export const gangertecken = (text: string): string => text.replace(/(\d) x (?=\d)/g, "$1 × ");
+
+/** "e-postadress" och "EU-lager" bröts efter strecket. Tecknet syns inte och förbjuder
+ *  brytningen. Bara de här orden: ett sökord som "LED-belysning" ska stå som det är skrivet. */
+const KORT_FORLED = /(^|[^\wåäöÅÄÖ])([eE]|EU|IP)-(?=[a-zåäö]{3})/g;
+
+export function hartMellanslag(rad: string): string {
+  // Svenska skrivs med kort tankstreck. En del varutexter har ett långt.
+  const text = gangertecken(rad.replaceAll(" — ", " – ").replace(KORT_FORLED, "$1$2-\u2060"));
   if (!/\d/.test(text)) return text;
   return text
     .replace(TELEFON, (n) => n.replaceAll(" ", "\u00a0"))

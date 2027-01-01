@@ -116,7 +116,7 @@ describe("namnet i två delar: vad varan är, och detaljerna i grått under", ()
   });
 
   it('"2-i-1" och "4-pack" bryts inte mitt i', () => {
-    assert.match(las("components", "namn-text.tsx"), /export const NamnText = \(\{ text \}: \{ text: string \}\) =>\s*radDelar\(text\)\.map\(\(del, i\) => \(del\.sort \? <span className=\{del\.sort\} key=\{i\}>\{del\.text\}<\/span> : del\.text\)\);/);
+    assert.match(las("components", "namn-text.tsx"), /export const NamnText = \(\{ text \}: \{ text: string \}\) =>\s*radDelar\(gangertecken\(text\)\)\.map\(\(del, i\) => \(del\.sort \? <span className=\{del\.sort\} key=\{i\}>\{del\.text\}<\/span> : del\.text\)\);/);
     assert.match(css, /(^|\n)\.ihop\{white-space:nowrap\}/);
   });
 

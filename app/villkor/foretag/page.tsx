@@ -64,7 +64,7 @@ export default function ForetagsVillkor() {
 
       <h2>3. Priser</h2>
       <p>
-        3.1 När kontot handlar som företaget visas priserna exklusive moms, märkta med &quot;exkl. moms&quot;. I kassan
+        3.1 När kontot handlar som företaget visas priserna exklusive moms, märkta med ”exkl. moms”. I kassan
         visas priserna inklusive moms (25 %), och det är det beloppet som betalas.
       </p>
       <p>3.2 Köparen får den högsta av två rabatter, aldrig båda:</p>
