@@ -11,8 +11,8 @@ import { EFTERLEDER, MINSTA_FORLED, MINSTA_ORD, MJUKT_BINDESTRECK, mjukaBindestr
 const med = (s: string) => s.replaceAll("|", MJUKT_BINDESTRECK);
 const utan = (s: string) => s.replaceAll(MJUKT_BINDESTRECK, "");
 
-// Alla ord om minst 13 tecken i menyns 168 kategorinamn 2026-11-15, och var
-// fogen ska sitta. De två första bröts mitt i ordet i 960–1440 px.
+// Orden om minst 16 tecken i menyns kategorinamn, och var fogen ska sitta. De två första
+// bröts mitt i ordet i 960–1440 px.
 const MENYNS_LANGA_ORD: Record<string, string> = {
   Trädgårdsanläggning: "Trädgårds|anläggning",
   Verkstadsutrustning: "Verkstads|utrustning",
@@ -27,28 +27,11 @@ const MENYNS_LANGA_ORD: Record<string, string> = {
   Serveringsvagnar: "Serverings|vagnar",
   köksorganisering: "köks|organisering",
   Trädgårdsskötsel: "Trädgårds|skötsel",
-  Garageinredning: "Garage|inredning",
-  Träningskläder: "Tränings|kläder",
-  Trädgårdsdekor: "Trädgårds|dekor",
-  Terrassvärmare: "Terrass|värmare",
-  Boxningssäckar: "Boxnings|säckar",
-  Träningsbänkar: "Tränings|bänkar",
-  Elbilsladdning: "Elbils|laddning",
-  Verktygsvagnar: "Verktygs|vagnar",
-  Badrumsspeglar: "Badrums|speglar",
-  Projektordukar: "Projektor|dukar",
-  Snurrfåtöljer: "Snurr|fåtöljer",
-  verktygslådor: "verktygs|lådor",
-  Kontorsstolar: "Kontors|stolar",
-  Välbefinnande: "Väl|befinnande",
-  Redskapsbodar: "Redskaps|bodar",
-  Hörnskrivbord: "Hörn|skrivbord",
-  Juldekoration: "Jul|dekoration",
-  marsvinsburar: "marsvins|burar",
-  Massagebänkar: "Massage|bänkar",
-  Motionscyklar: "Motions|cyklar",
-  Massagestolar: "Massage|stolar",
 };
+
+// Ord om 13–15 tecken får plats på en egen rad i spalten. Med en fog i dem bröts
+// "Kropp & Välbefinnande" som "Kropp & Väl-" / "befinnande" (granskningen 2027-01-01).
+const FAR_PLATS = ["Garageinredning", "Träningskläder", "Trädgårdsdekor", "Terrassvärmare", "Boxningssäckar", "Träningsbänkar", "Elbilsladdning", "Verktygsvagnar", "Badrumsspeglar", "Projektordukar", "Snurrfåtöljer", "verktygslådor", "Kontorsstolar", "Välbefinnande", "Redskapsbodar", "Hörnskrivbord", "Juldekoration", "marsvinsburar", "Massagebänkar", "Motionscyklar", "Massagestolar"];
 
 test("varje långt ord i menyn får sin fog vid den sista leden", () => {
   for (const [ord, vantat] of Object.entries(MENYNS_LANGA_ORD)) {
@@ -56,10 +39,15 @@ test("varje långt ord i menyn får sin fog vid den sista leden", () => {
   }
 });
 
+test("ett ord som får plats på en rad delas aldrig", () => {
+  for (const ord of FAR_PLATS) assert.equal(mjukaBindestreck(ord), ord);
+  assert.equal(mjukaBindestreck("Kropp & Välbefinnande"), "Kropp & Välbefinnande");
+});
+
 test("hela namn: bara de långa orden ändras, mellanrum och & står kvar", () => {
   assert.equal(mjukaBindestreck("Trädgårdsanläggning & konstgräs"), med("Trädgårds|anläggning & konstgräs"));
   assert.equal(mjukaBindestreck("Mat & vattenskålar"), "Mat & vattenskålar");
-  assert.equal(mjukaBindestreck("Kontorsstolar och Hörnskrivbord"), med("Kontors|stolar och Hörn|skrivbord"));
+  assert.equal(mjukaBindestreck("Öronlappsfåtöljer och Trädgårdsmaskiner"), med("Öronlapps|fåtöljer och Trädgårds|maskiner"));
   assert.equal(mjukaBindestreck(""), "");
 });
 
@@ -74,8 +62,8 @@ test("korta ord, ord utan känd efterled och för kort förled lämnas orörda",
 
 test("den längsta efterleden vinner: skrivbord före bord", () => {
   assert.ok(EFTERLEDER.includes("bord") && EFTERLEDER.includes("skrivbord"));
-  assert.equal(mjukaBindestreck("Hörnskrivbord"), med("Hörn|skrivbord"));
-  assert.equal(mjukaBindestreck("Avlastningsbord"), med("Avlastnings|bord"));
+  assert.equal(mjukaBindestreck("Kontorsskrivbord"), med("Kontors|skrivbord"));
+  assert.equal(mjukaBindestreck("Restaurangbänkbord"), med("Restaurangbänk|bord"));
 });
 
 test("stora bokstäver, och två körningar ger samma sak som en", () => {

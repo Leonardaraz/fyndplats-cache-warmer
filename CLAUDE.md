@@ -5536,8 +5536,10 @@ löst.
 utom produktsidan och kassan: `.om-hero h1` (tio infosidor) och `.pagehero h1`
 (villkorssidorna och köpguiderna) hade sans i 800. Sektionsrubrikerna under en
 överrubrik (`.om-sektion h2`, `.om-slut h2`) följer med, annars bytte sidan
-röst efter första skärmen. Rubriker inne i löptext (`.prose`) och allt i
-köpflödet är kvar i sans.
+röst efter första skärmen. Sedan 2027-01-01 gäller det också h2 i löptext
+(`.prose`, kategoritexten, bloggen): på samma sida stod "Det viktigaste i
+korthet" i ett typsnitt och "1. Säljare" i ett annat. h3 och mindre, panelernas
+rubriker och allt i köpflödet är i sans.
 
 ☠️ Typsnittsfamiljen heter `rubrik` i den beräknade stilen, inte Newsreader
 (`--font-display: "rubrik", "Newsreader Reserv", …`). Ett prov som letar efter
@@ -10571,7 +10573,7 @@ hög på telefonen och klippte texten mitt i ord.
   (`.sidtopp`), omslaget halvvägs ner ur det, innehåll (en rad man öppnar på
   telefonen, en spalt som följer med på datorn, från fyra delar), hopfällda
   frågor, en väg till varorna och fyra inlägg till. All stil står i
-  `app/blogg/blogg.css` under `.blogg2`. Mellanrubrikerna är kvar i sans.
+  `app/blogg/blogg.css` under `.blogg2`. Mellanrubrikerna (h2) är serif sedan 2027-01-01.
 - **Omslagen har formen 40:21.** En Wix-bild klipps i adressen
   (`/v1/crop/…/fill/w_1200,h_630,…`), så att utsnittet är valt och inte råkar
   bli. En bild i `/public` går ut orörd, så den har två mindre versioner:
@@ -10929,3 +10931,46 @@ syskon? Det frågar också om sista raden i varje rutnät är full och om någon
 "utan bild". Ingen fråga löd: ser alla rader i samma lista likadana ut? Ställ den om varje ny lista.
 Dagen efter missades det igen, med tunnare text. `node scripts/lika-rader.cjs 518 "/#meny" <sidor>`
 läser varje lista i en webbläsare och skriver ut raderna som avviker. Kör den på nya listor.
+
+## Den visuella granskningen (Leonard 2027-01-01)
+
+"Gör audit att allt är visuellt perfekt". 55 sidor och 25 öppna lägen i telefon, surfplatta och
+dator, och alla kundmejl. Varje fel nedan syntes för kunden, och de flesta har ett prov i
+`lib/visuellt.test.ts` eller `lib/mejl-utseende.test.ts`.
+
+| Var | Fel | Nu |
+|---|---|---|
+| Bildvisningen på telefonen | "7 / 17" låg på texten "Nyp för att zooma" | räknaren ovanför |
+| Varusidan i 518 px | köpknapp, val och rutor slutade 100 px före kanten | hela bredden |
+| Varusidan på datorn | köpraden 35 px smalare än rutan under | hela bredden |
+| Varusidan | "Kundrecensioner" mittad i 42 px, "Utforska fler avdelningar" till vänster i 30 | till vänster, samma storlek |
+| Kortet | 30-dagarspriset bredvid eller under priset, olika från kort till kort | alltid en egen rad ovanför |
+| Kategorisidan | texten mittad, rubrikerna till vänster, annat typsnitt i h2 | till vänster, två spalter på datorn |
+| Brödsmulan | tre olika avstånd, "kattleksaker" med liten bokstav | ett avstånd, stor bokstav |
+| Överrubrikerna | streck på båda sidor fast texten stod till vänster | ett streck efter, två när den är mittad |
+| Panelerna | två typsnitt i rubriken och tre sorters kryss | en rubrik, ett kryss |
+| Favoriterna | svart "Lägg i varukorgen" | butikens orange, som på varusidan |
+| Köpguiderna | "Kattleksaker 2026" | årtalet räknas ut (`arNu` i `lib/seo/programmatic-templates.ts`) |
+| /sparning och /kontaktaoss | 64 px vitt mellan sista rutan och sidfoten | rakt över |
+| /tack | emojier | butikens ikoner |
+| /villkor/foretag | tabellen utan linjer: "momsRabatt" | `.prose table` |
+| "Läs mer på bloggen" på varusidan | köksöguiden under en smal byrå: namnets första ord räckte, fel guide på ungefär tusen varor | guiden ska länka till varan eller dess kategori, eller ha dess sort i rubriken (`tipsForVara`) |
+| Tal i text | "5 / 000 kr", "212 / cm", "3– / 6 arbetsdagar" på två rader, 554 ställen | hålls ihop |
+
+- ☠️ **En `@media`-regel som står FÖRE grundregeln med samma väljare gäller aldrig.** Fem sådana
+  låg i stilen, och alla fem var rättelser för telefonen som ingen hade sett att de inte tog.
+  `lib/visuellt.test.ts` fäller en ny.
+- **Tal hålls ihop av `lib/hart-mellanslag.ts`.** En infosida skickar det den ritar genom
+  `hartNod` (`lib/hart-nod.ts`), en färdig html-text genom `hartHtml`, och ett varunamn ritas med
+  `<NamnText>`. ☠️ Bara det som ritas: JSON-LD, titlar och det som sparas ska stå som det är
+  skrivet. ☠️ `hartNod` når inte in i en komponent: `Villkorstext` anropas därför, `{Villkorstext(…)}`.
+- **Belopp skrivs "1 000 kr".** Mallarna för prissidorna skriver "1000 kr" (så söker folk, och så
+  står det i titeln), och `hartMellanslag` skriver om det där det ritas.
+- **Panelerna** (meny, korg, favoriter, filter, kategorilista): rubriken är sans 16 px i 700 och
+  krysset `<Kryss />` i en `.panel-kryss`. Aldrig tecknet ✕: telefonen hämtar det ur sitt eget
+  symboltypsnitt.
+- **Mejlens varurader och uppgifter** ritas av `emails/_rader.tsx`, så att alla mejl är lika.
+  Länkarna har `BRAND.cta`: `#E5681F` mot vitt är 3,4:1.
+- **Två prov att köra i en webbläsare** mot en lokal kopia: `node scripts/delade-tal.cjs <sidor>`
+  (tal som bryts, i tio bredder) och `node scripts/rubriker.cjs 518 <sidor>` (rubriker på samma
+  nivå som ser olika ut på samma sida).

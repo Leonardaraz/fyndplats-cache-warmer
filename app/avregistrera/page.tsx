@@ -38,7 +38,7 @@ export default async function Avregistrera({
               <p>
                 Du kommer inte längre att få vårt nyhetsbrev. Ledsen att se dig gå —
                 du är alltid välkommen tillbaka.{" "}
-                <a href="/butik" style={{ color: "var(--orange)", fontWeight: 600 }}>
+                <a href="/butik" style={{ color: "var(--brand)", fontWeight: 600 }}>
                   Fortsätt till butiken →
                 </a>
               </p>
@@ -49,7 +49,7 @@ export default async function Avregistrera({
               <p>
                 Vi kunde inte hantera din avregistrering just nu. Försök igen senare
                 eller mejla{" "}
-                <a href="mailto:info@fyndplats.com" style={{ color: "var(--orange)", fontWeight: 600 }}>
+                <a href="mailto:info@fyndplats.com" style={{ color: "var(--brand)", fontWeight: 600 }}>
                   info@fyndplats.com
                 </a>{" "}
                 så hjälper vi dig.
@@ -60,7 +60,7 @@ export default async function Avregistrera({
               <h1>Länken är ogiltig</h1>
               <p>
                 Avregistreringslänken verkar vara ofullständig eller ha gått ut. Mejla{" "}
-                <a href="mailto:info@fyndplats.com" style={{ color: "var(--orange)", fontWeight: 600 }}>
+                <a href="mailto:info@fyndplats.com" style={{ color: "var(--brand)", fontWeight: 600 }}>
                   info@fyndplats.com
                 </a>{" "}
                 så avregistrerar vi dig manuellt.

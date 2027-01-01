@@ -28,6 +28,8 @@ import { formatPrice } from "../lib/price-range";
 import { arSammaSida, produktLankForRad } from "../lib/kundvagn-lank";
 import { fordelaVantande, nyRadEfterTillagg, vantandeNyckel, type VantandeVara } from "../lib/kundvagn-rad";
 import { PaymentMarks } from "./payment-marks";
+import { NamnText } from "./namn-text";
+import { Kryss } from "./kryss";
 
 const STORES_APP_ID = "215238eb-22a5-4c36-9e7b-e7c08025e04e";
 const HEADLESS_CLIENT_ID = "3d8fdd09-3b3c-475f-aac2-b6bfa9e05153";
@@ -746,7 +748,7 @@ function KorgRad({ vantar, bild, namn, val, pris, antal, lank, tillProdukt, last
     <div className={vantar ? "li li-vantar" : "li"} aria-busy={vantar || undefined}>
       <a className="li-lank" href={lank} onClick={klick} tabIndex={-1} aria-hidden="true"><RadBild src={bild} alt={namn} /></a>
       <div className="li-info">
-        <a className="li-name li-lank" href={lank} onClick={klick}>{namn}</a>
+        <a className="li-name li-lank" href={lank} onClick={klick}><NamnText text={namn} /></a>
         {val ? <div className="li-val">{val}</div> : null}
         <div className="li-meta">{pris}</div>
         <div className="li-qty">
@@ -846,7 +848,7 @@ export function CartDrawer() {
       <div ref={panelRef} className={`drawer ${open ? "show" : ""}`} role="dialog" aria-modal="true" aria-label="Varukorg" aria-hidden={!open} inert={!open}>
         <div className="drawer-head">
           <strong>Varukorg{count > 0 ? ` (${count})` : ""}</strong>
-          <button className="drawer-x" onClick={() => setOpen(false)} aria-label="Stäng">✕</button>
+          <button className="panel-kryss" onClick={() => setOpen(false)} aria-label="Stäng"><Kryss /></button>
         </div>
         {fel && <p className="drawer-fel" role="alert">{fel}</p>}
         {harRader && (

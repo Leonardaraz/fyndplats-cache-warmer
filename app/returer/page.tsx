@@ -5,6 +5,7 @@ import { SKRYMMANDE_RETURKOSTNAD } from "../../lib/retur-frakt";
 import { ELAVFALL_MEJL, ELAVFALL_RUBRIK, ELAVFALL_TEXT } from "../../lib/elavfall";
 import { Ikon, Svg } from "../../components/villkor-ikoner";
 import s from "./returer.module.css";
+import { hartNod } from "../../lib/hart-nod";
 
 // Returer (2026-09-30). Samma designspråk som /omoss: hero, faktarad, korta
 // punkter överst och stegen som kort. Villkoren står ordagrant som förut; de
@@ -31,7 +32,7 @@ const breadcrumbLd = {
 const MEJL = "info@fyndplats.com";
 
 export default function Returer() {
-  return (
+  return hartNod(
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbLd) }} />
 

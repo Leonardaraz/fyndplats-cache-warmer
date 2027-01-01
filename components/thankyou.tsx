@@ -3,6 +3,7 @@ import { useEffect, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import Cookies from "js-cookie";
 import { trackPurchase } from "../lib/analytics";
+import { Ikon, Svg } from "./kundservice-ikoner";
 
 // Post-checkout "tack"-sida. Wix Ecom redirectar hit efter completed checkout
 // (via postFlowUrl satt i cart.tsx). Wix kan appenda ?orderId= eller liknande
@@ -95,21 +96,21 @@ export function ThankYou({ orderNumber, children }: { orderNumber?: string | nul
 
       <div className="tack-next">
         <div className="tack-step done">
-          <div className="tack-step-icon" aria-hidden>✉️</div>
+          <span className="om-ikon"><Svg d={Ikon.mejl} /></span>
           <div className="tack-step-text">
             <strong>Bekräftelse skickad</strong>
             <span>Kolla din inkorg</span>
           </div>
         </div>
         <div className="tack-step">
-          <div className="tack-step-icon" aria-hidden>📦</div>
+          <span className="om-ikon"><Svg d={Ikon.paket} /></span>
           <div className="tack-step-text">
             <strong>Förbereds & skickas</strong>
             <span>Spårningsnummer via mejl</span>
           </div>
         </div>
         <div className="tack-step">
-          <div className="tack-step-icon" aria-hidden>🚚</div>
+          <span className="om-ikon"><Svg d={Ikon.frakt} /></span>
           <div className="tack-step-text">
             <strong>Levereras</strong>
             <span>Följ paketet hela vägen hem</span>

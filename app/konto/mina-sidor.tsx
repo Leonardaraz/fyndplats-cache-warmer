@@ -99,7 +99,7 @@ export function MinaSidorVy({
       {/* En div, inte <header>: globals.css gör varje header klistrad (sidhuvudet). */}
       <div className={s.huvud}>
         <div>
-          <p className={s.ogonbryn}>Mina sidor</p>
+          <div className="eyebrow">Mina sidor</div>
           <h1 className={s.rubrik}>{halsning(skapadOk ? stockholmsDag(medlem.skapad) : null, lage.dag)}</h1>
           <p className={s.vem}>Inloggad som {maskeradEpost(medlem.epost)}</p>
           <HandlarSom namn={foretagNamn} foretagNu={handlarSomForetag} />
@@ -363,7 +363,7 @@ export function MinaSidorSkelett() {
       <div className={s.portal}>
         <div className={s.huvud}>
           <div>
-            <p className={s.ogonbryn}>Mina sidor</p>
+            <div className="eyebrow">Mina sidor</div>
             <span className={`${s.skelett} ${s.skelettRubrik}`} />
             <span className={`${s.skelett} ${s.skelettRad}`} />
           </div>

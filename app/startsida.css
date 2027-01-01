@@ -183,7 +183,8 @@
   .hem2 .sec,.hem2 .homecat-sec{padding:44px 0}
   /* Etiketten och länken delar första raden, rubriken får hela bredden under.
      Bredvid varandra bröts både etiketten och rubriken på två rader. */
-  .hem2 .h2rad{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;row-gap:0;margin-bottom:16px}
+  /* Första raden är länkens 44 px också utan länk: där stod etiketten tätt mot rubriken. */
+  .hem2 .h2rad{display:grid;grid-template-columns:1fr auto;grid-template-rows:minmax(44px,auto) auto;align-items:center;column-gap:12px;row-gap:0;margin-bottom:16px}
   .hem2 .h2rad>div{display:contents}
   .hem2 .h2rad .eyebrow{grid-column:1;grid-row:1;margin-bottom:0}
   .hem2 .h2rad .eyebrow::after{display:none}

@@ -22,7 +22,7 @@ export function OffertVy({ o, nu }: { o: Offert; nu: number }) {
         <div className={s.portal}>
           <div className={s.huvud}>
             <div>
-              <p className={s.ogonbryn}>Offert</p>
+              <div className="eyebrow">Offert</div>
               <h1 className={s.rubrik}>{o.foretagNamn || "Offert"}</h1>
               <p className={s.vem}>
                 Begärd {o.skapad ? DAG.format(new Date(o.skapad)) : "–"} · {offertStatusText(o, nu)}

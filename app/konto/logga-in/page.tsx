@@ -32,7 +32,7 @@ export default async function LoggaIn() {
   return (
     <section className="sec">
       <div className="container-narrow">
-        <h1 className={s.rubrik}>Logga in</h1>
+        <h1 className={`${s.rubrik} ${s.display}`}>Logga in</h1>
         {rad && prov === "ok" ? (
           <div className={s.inloggning}>
             <form action="/api/konto/in" method="post" className={s.formular}>

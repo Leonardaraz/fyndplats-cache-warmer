@@ -35,6 +35,8 @@ import type { MattFoto } from "../lib/foto-matt";
 import { MattSektion } from "./matt-sektion";
 import { PrefetchLink } from "./prefetch-link";
 import type { SlutForslag } from "../lib/slut-forslag";
+import { NamnText } from "./namn-text";
+import { hartHtml, hartMellanslag } from "../lib/hart-mellanslag";
 
 // V1-sajten visade dessa fyra sektioner som expanderbara accordion-flikar
 // under produktbeskrivningen. Migrationen fogade in dem som H2-block i
@@ -892,7 +894,7 @@ export function ProductView({
       <div className="pinfo">
         <div className="pdp-head">
           {/* Raden "Fyndplats" ovanför namnet togs bort 2026-12-06 (Leonard). */}
-          <h1>{name}</h1>
+          <h1><NamnText text={name} /></h1>
           {/* Betyget hör hemma FÖRE köpknappen. Länken hoppar till sektionen
               med själva omdömena, som ligger längre ner på sidan. data-hopp:
               skriptet i layouten gör färden och rättar landningen (Leonard
@@ -935,7 +937,7 @@ export function ProductView({
                     <PrefetchLink className="oos-forslag-rad" href={`/produkt/${f.slug}`} hjaltebild={f.bild} vidKlick={() => trackSlutForslag(f.slug)}>
                       <NextImage className="oos-forslag-bild" src={f.bild} alt="" width={64} height={64} />
                       <span className="oos-forslag-text">
-                        <span className="oos-forslag-namn">{f.namn}</span>
+                        <span className="oos-forslag-namn"><NamnText text={f.namn} /></span>
                         <span className="oos-forslag-pris">{f.pris}</span>
                       </span>
                     </PrefetchLink>
@@ -979,7 +981,7 @@ export function ProductView({
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M5 12.5l4.5 4.5L19 7.5" />
                   </svg>
-                  <span>{f}</span>
+                  <span>{hartMellanslag(f)}</span>
                 </li>
               ))}
             </ul>
@@ -1104,7 +1106,7 @@ export function ProductView({
                 <h2>Om produkten</h2>
                 {descriptionHtml ? (
                   <>
-                    <div className="pdp-desc" dangerouslySetInnerHTML={{ __html: beskrivning.forsta }} />
+                    <div className="pdp-desc" dangerouslySetInnerHTML={{ __html: hartHtml(beskrivning.forsta) }} />
                     {beskrivning.resten && (
                       <>
                         <div
@@ -1112,7 +1114,7 @@ export function ProductView({
                           className="pdp-desc pdp-desc-resten"
                           hidden={!helaBeskrivningen}
                           tabIndex={-1}
-                          dangerouslySetInnerHTML={{ __html: beskrivning.resten }}
+                          dangerouslySetInnerHTML={{ __html: hartHtml(beskrivning.resten) }}
                         />
                         {!helaBeskrivningen && (
                           <button
@@ -1148,7 +1150,7 @@ export function ProductView({
                     )}
                   </>
                 ) : blurb ? (
-                  <p className="pdp-blurb">{blurb}</p>
+                  <p className="pdp-blurb">{hartMellanslag(blurb)}</p>
                 ) : null}
                 {flikar.length > 0 && (
                   <div className="pdp-flikar">
@@ -1158,7 +1160,7 @@ export function ProductView({
                         <div
                           className="pdp-flik-body"
                           dangerouslySetInnerHTML={{
-                            __html: CONTACT_FLIK_RE.test(f.title) ? kontaktFlikLankar(f.contentHtml, kontaktLank) : f.contentHtml,
+                            __html: hartHtml(CONTACT_FLIK_RE.test(f.title) ? kontaktFlikLankar(f.contentHtml, kontaktLank) : f.contentHtml),
                           }}
                         />
                       </details>

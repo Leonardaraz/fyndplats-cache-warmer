@@ -9,7 +9,7 @@ export function renderAbandonedCart1(props: BaseProps): Promise<{ html: string; 
     preheader: 'Vi sparade din kundvagn åt dig.',
     headline: 'Du glömde något i kundvagnen',
     intro:
-      'Hej! Vi märkte att du tittade på några grejer hos oss men hann inte slutföra köpet. Vi har sparat din kundvagn så du kan fortsätta där du slutade.',
+      'Hej! Vi märkte att du tittade på några grejer hos oss men inte hann slutföra köpet. Vi har sparat din kundvagn så du kan fortsätta där du slutade.',
     ctaLabel: 'Slutför ditt köp',
     ctaUrl: props.recoverUrl,
     items: props.items,

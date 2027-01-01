@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { TOTAL_SUMMARY, RETURLAGER } from "../../lib/retur-policy";
 import { SKRYMMANDE_RETURKOSTNAD } from "../../lib/retur-frakt";
 import { ContentPage } from "../../components/content";
+import { hartNod } from "../../lib/hart-nod";
 
 const DESC =
   "Användarvillkor för Fyndplats-appen – tjänsten, beställning och betalning, frakt, returer, ansvar och tillämplig lag.";
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default function AnvandarvillkorApp() {
-  return (
+  return hartNod(
     <ContentPage
       eyebrow="Information · App"
       title="Användarvillkor för Fyndplats-appen"

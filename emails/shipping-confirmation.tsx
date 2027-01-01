@@ -3,8 +3,9 @@
 // Går ordern i flera paket listas alla nummer i samma mejl (`shipments`),
 // se lib/shipping-email-batch.ts.
 
-import { Column, Img, Link, Row, Section, Text } from "@react-email/components";
+import { Link, Section, Text } from "@react-email/components";
 import { BRAND, EmailShell, block, text } from "./_layout";
+import { harBilder, Varurad } from "./_rader";
 
 export interface ShippingItemSummary {
   name: string;
@@ -29,31 +30,6 @@ export interface ShippingConfirmationProps {
   shipments?: ShipmentRef[];
   expectedArrival?: string;
   items: ShippingItemSummary[];
-}
-
-function ProduktRad({ it, bild = 48 }: { it: ShippingItemSummary; bild?: number }) {
-  return (
-    <Row>
-      {it.imageUrl ? (
-        <Column style={{ width: `${bild + 8}px`, verticalAlign: "top" }}>
-          <Img
-            src={it.imageUrl}
-            alt={it.name}
-            width={String(bild)}
-            height={String(bild)}
-            style={{ borderRadius: "8px", border: `1px solid ${BRAND.line}`, objectFit: "cover" }}
-          />
-        </Column>
-      ) : null}
-      <Column>
-        <Text style={{ fontSize: "14px", fontWeight: 700, margin: 0, color: BRAND.ink }}>{it.name}</Text>
-        {it.variant ? (
-          <Text style={{ fontSize: "12px", color: BRAND.muted, margin: "2px 0 0 0" }}>{it.variant}</Text>
-        ) : null}
-        <Text style={{ fontSize: "12px", color: BRAND.muted, margin: "2px 0 0 0" }}>Antal: {it.qty}</Text>
-      </Column>
-    </Row>
-  );
 }
 
 export default function ShippingConfirmationEmail({
@@ -109,7 +85,7 @@ export default function ShippingConfirmationEmail({
               {produkterPerPaket
                 ? s.items!.map((it, j) => (
                     <Section key={j} style={{ margin: "0 0 10px 0" }}>
-                      <ProduktRad it={it} bild={56} />
+                      <Varurad namn={it.name} variant={it.variant} antal={`Antal: ${it.qty}`} bild={it.imageUrl} bildplats={harBilder(s.items!)} />
                     </Section>
                   ))
                 : null}
@@ -147,7 +123,7 @@ export default function ShippingConfirmationEmail({
           <Text style={text.h2}>Innehåll i sändningen</Text>
           {items.map((it, i) => (
             <Section key={i} style={{ borderBottom: `1px solid ${BRAND.line}`, padding: "10px 0" }}>
-              <ProduktRad it={it} />
+              <Varurad namn={it.name} variant={it.variant} antal={`Antal: ${it.qty}`} bild={it.imageUrl} bildplats={harBilder(items)} />
             </Section>
           ))}
         </>
@@ -155,7 +131,7 @@ export default function ShippingConfirmationEmail({
 
       <Text style={{ ...text.muted, marginTop: "20px" }}>
         Spårningen uppdateras automatiskt på{" "}
-        <Link href={`${BRAND.siteUrl}/sparning`} style={{ color: BRAND.orange2 }}>
+        <Link href={`${BRAND.siteUrl}/sparning`} style={{ color: BRAND.cta }}>
           fyndplats.se/sparning
         </Link>
         . Det kan dröja 1–2 dagar innan första skanningen syns.

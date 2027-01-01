@@ -17,11 +17,12 @@ import {
 } from "@react-email/components";
 import type { ReactNode } from "react";
 
-// Brand-tokens speglar app/globals.css: --orange, --orange2, --char, --warm.
+// Brand-tokens speglar app/globals.css. Orange TEXT är alltid `cta` (#C2410C, 5,2:1 mot
+// vitt): den ljusare #E5681F som länkarna hade ger 3,3:1, och syntes bredvid knapparna som
+// en annan orange (granskningen 2027-01-01).
 // Logo serverar vi från egna domänen så mejlklienter inte blockar tracking.
 export const BRAND = {
   orange: "#F47A35",
-  orange2: "#E5681F",
   cta: "#C2410C",
   char: "#222018",
   warm: "#FFF6EF",
@@ -35,7 +36,8 @@ export const BRAND = {
   logoUrl: "https://www.fyndplats.se/email-logo",
   siteUrl: "https://www.fyndplats.se",
   supportEmail: "info@fyndplats.com",
-  supportPhone: "+46 73 663 09 90",
+  // Hårda mellanslag: numret bröts annars mitt i på två rader i en telefon.
+  supportPhone: "+46\u00a073\u00a0663\u00a009\u00a090",
   companyName: "Fyndplats",
   companyAddress: "Bergviksgatan 10, 152 44 Södertälje",
   socials: {
@@ -99,7 +101,7 @@ const baseStyles = {
     margin: "4px 0",
   },
   footerLink: {
-    color: BRAND.orange2,
+    color: BRAND.cta,
     textDecoration: "none" as const,
     fontWeight: 600,
   },
@@ -180,11 +182,12 @@ export const text = {
     lineHeight: "1.25",
   },
   h2: {
-    fontSize: "16px",
+    fontSize: "14px",
     fontWeight: 700,
     color: BRAND.ink,
-    margin: "24px 0 10px 0",
-    letterSpacing: "0.02em",
+    margin: "24px 0 8px 0",
+    lineHeight: "1.4",
+    letterSpacing: "0.03em",
     textTransform: "uppercase" as const,
   },
   body: {

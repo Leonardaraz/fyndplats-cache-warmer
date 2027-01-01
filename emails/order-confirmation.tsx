@@ -4,13 +4,13 @@
 import {
   Column,
   Hr,
-  Img,
   Link,
   Row,
   Section,
   Text,
 } from "@react-email/components";
 import { BRAND, EmailShell, block, formatSEK, text } from "./_layout";
+import { harBilder, Uppgifter, Varurad } from "./_rader";
 import { COMPLAINT_SHORT } from "../lib/retur-policy";
 import { delsummaInklMoms, momsetikett } from "../lib/vat";
 import type { OrderSakerhet } from "../lib/gpsr-order";
@@ -113,56 +113,20 @@ export default function OrderConfirmationEmail({
       </Text>
 
       <Section style={block.card}>
-        <Row>
-          <Column>
-            <Text style={{ ...text.muted, margin: 0 }}>Ordernummer</Text>
-            <Text style={{ fontSize: "16px", fontWeight: 800, margin: "2px 0 0 0", color: BRAND.ink }}>
-              {orderNumber}
-            </Text>
-          </Column>
-          <Column align="right">
-            <Text style={{ ...text.muted, margin: 0 }}>Beställningsdatum</Text>
-            <Text style={{ fontSize: "14px", fontWeight: 600, margin: "2px 0 0 0", color: BRAND.ink }}>
-              {orderDate}
-            </Text>
-          </Column>
-        </Row>
+        <Uppgifter rader={[{ etikett: "Ordernummer", varde: orderNumber }, { etikett: "Beställningsdatum", varde: orderDate }]} />
       </Section>
 
       <Text style={text.h2}>Din beställning</Text>
       {items.map((it, i) => (
         <Section key={i} style={rowStyle}>
-          <Row>
-            {it.imageUrl ? (
-              <Column style={{ width: "64px", verticalAlign: "top" }}>
-                <Img
-                  src={it.imageUrl}
-                  alt={it.name}
-                  width="56"
-                  height="56"
-                  style={{ borderRadius: "8px", border: `1px solid ${BRAND.line}`, objectFit: "cover" }}
-                />
-              </Column>
-            ) : null}
-            <Column>
-              <Text style={{ fontSize: "14px", fontWeight: 700, margin: 0, color: BRAND.ink }}>
-                {it.name}
-              </Text>
-              {it.variant ? (
-                <Text style={{ fontSize: "12px", color: BRAND.muted, margin: "2px 0 0 0" }}>
-                  {it.variant}
-                </Text>
-              ) : null}
-              <Text style={{ fontSize: "12px", color: BRAND.muted, margin: "2px 0 0 0" }}>
-                Antal: {it.qty} · {formatSEK(it.unitPrice, currency)} / st
-              </Text>
-            </Column>
-            <Column align="right" style={{ width: "100px", verticalAlign: "top" }}>
-              <Text style={{ fontSize: "14px", fontWeight: 700, margin: 0, color: BRAND.ink }}>
-                {formatSEK(it.lineTotal, currency)}
-              </Text>
-            </Column>
-          </Row>
+          <Varurad
+            namn={it.name}
+            variant={it.variant}
+            antal={`Antal: ${it.qty} · ${formatSEK(it.unitPrice, currency)} / st`}
+            bild={it.imageUrl}
+            bildplats={harBilder(items)}
+            pris={formatSEK(it.lineTotal, currency)}
+          />
         </Section>
       ))}
 
@@ -187,7 +151,7 @@ export default function OrderConfirmationEmail({
           <Row style={summaryRow}>
             <Column><Text style={{ margin: 0, fontSize: "14px" }}>Rabatt</Text></Column>
             <Column align="right">
-              <Text style={{ margin: 0, fontSize: "14px", color: BRAND.orange2 }}>
+              <Text style={{ margin: 0, fontSize: "14px", color: BRAND.cta }}>
                 −{formatSEK(discount, currency)}
               </Text>
             </Column>
@@ -227,7 +191,7 @@ export default function OrderConfirmationEmail({
 
       <Section style={{ marginTop: "8px" }}>
         <Row>
-          <Column style={{ verticalAlign: "top", paddingRight: "12px" }}>
+          <Column style={{ width: "50%", verticalAlign: "top", paddingRight: "12px" }}>
             <Text style={text.h2}>Leveransadress</Text>
             <Text style={{ fontSize: "14px", margin: 0, lineHeight: "1.5", color: BRAND.ink }}>
               {shippingAddress.fullName ?? ""}
@@ -238,7 +202,7 @@ export default function OrderConfirmationEmail({
               {shippingAddress.country ? <><br />{shippingAddress.country}</> : null}
             </Text>
           </Column>
-          <Column style={{ verticalAlign: "top" }}>
+          <Column style={{ width: "50%", verticalAlign: "top" }}>
             <Text style={text.h2}>Betalning</Text>
             <Text style={{ fontSize: "14px", margin: 0, lineHeight: "1.5", color: BRAND.ink }}>
               {paymentMethod ?? "Betalning bekräftad"}
@@ -265,7 +229,7 @@ export default function OrderConfirmationEmail({
 
       <Text style={{ ...text.muted, marginTop: "20px" }}>
         Har du frågor om din order? Svara på det här mejlet eller kontakta oss på{" "}
-        <Link href={`mailto:${BRAND.supportEmail}`} style={{ color: BRAND.orange2 }}>
+        <Link href={`mailto:${BRAND.supportEmail}`} style={{ color: BRAND.cta }}>
           {BRAND.supportEmail}
         </Link>.
       </Text>
@@ -273,7 +237,7 @@ export default function OrderConfirmationEmail({
         Ångrat dig? Du har totalt 30 dagar på dig att ångra eller returnera: 14 dagars
         lagstadgad ångerrätt, därefter vårt frivilliga öppna köp till och med dag 30.
         Ångra enkelt på{" "}
-        <Link href="https://www.fyndplats.se/angra-kop" style={{ color: BRAND.orange2 }}>
+        <Link href="https://www.fyndplats.se/angra-kop" style={{ color: BRAND.cta }}>
           fyndplats.se/angra-kop
         </Link>
         .

@@ -53,7 +53,7 @@ export default async function Avregistrera({
   return (
     <section className="sec">
       <div className="container-narrow">
-        <p className={s.ogonbryn}>Fyndplats medlem</p>
+        <div className="eyebrow">Fyndplats medlem</div>
         <h1 className={s.rubrik}>{rubrik}</h1>
         <p className={s.ingress}>{text}</p>
         {knapp && m && t ? (

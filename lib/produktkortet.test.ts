@@ -107,16 +107,17 @@ describe("produktkortet är ett vitt kort med mjuk skugga (Leonard 2026-12-30)",
 
 describe("namnet i två delar: vad varan är, och detaljerna i grått under", () => {
   it("kortet skriver delarna i ordning, med skiljetecknet dolt mellan dem", () => {
-    assert.match(kort, /import \{ delaNamn, radDelar \} from "\.\.\/lib\/kort-namn";/);
+    assert.match(kort, /import \{ delaNamn \} from "\.\.\/lib\/kort-namn";/);
+    assert.match(kort, /import \{ NamnText \} from "\.\/namn-text";/);
     assert.match(kort, /const namn = delaNamn\(p\.name\);/);
     // ☠️ Hjärtat läser .pname, och länkens text är det Google läser: delarna och
     // skiljetecknet ska ligga i .pname, i den ordningen och utan något emellan.
-    assert.match(kort, /<div className="pname">\s*<span className="pname-rubrik"><Rader text=\{namn\.rubrik\} \/><\/span>\s*\{namn\.detalj && \(\s*<>\s*<span className="sr-only">\{namn\.skilje\}<\/span>\s*<span className="pname-detalj"><Rader text=\{namn\.detalj\} \/><\/span>\s*<\/>\s*\)\}\s*<\/div>/);
+    assert.match(kort, /<div className="pname">\s*<span className="pname-rubrik"><NamnText text=\{namn\.rubrik\} \/><\/span>\s*\{namn\.detalj && \(\s*<>\s*<span className="sr-only">\{namn\.skilje\}<\/span>\s*<span className="pname-detalj"><NamnText text=\{namn\.detalj\} \/><\/span>\s*<\/>\s*\)\}\s*<\/div>/);
   });
 
   it('"2-i-1" och "4-pack" bryts inte mitt i', () => {
-    assert.match(kort, /const Rader = \(\{ text \}: \{ text: string \}\) => radDelar\(text\)\.map\(\(del, i\) => \(del\.sort \? <span className=\{del\.sort\} key=\{i\}>\{del\.text\}<\/span> : del\.text\)\);/);
-    assert.match(css, /\.prod \.ihop\{white-space:nowrap\}/);
+    assert.match(las("components", "namn-text.tsx"), /export const NamnText = \(\{ text \}: \{ text: string \}\) =>\s*radDelar\(text\)\.map\(\(del, i\) => \(del\.sort \? <span className=\{del\.sort\} key=\{i\}>\{del\.text\}<\/span> : del\.text\)\);/);
+    assert.match(css, /(^|\n)\.ihop\{white-space:nowrap\}/);
   });
 
   // Mätt 2026-12-31 på alla 15 354 namn: inget kapas på en telefon från 360 px
@@ -141,7 +142,7 @@ describe("namnet i två delar: vad varan är, och detaljerna i grått under", ()
 // 4–7 px in i kortets luft. Raden får bryta före beloppet, aldrig mitt i det.
 describe("det tidigare priset ryms i kortet på varje telefon", () => {
   it("raden får bryta, beloppet hålls ihop", () => {
-    assert.match(css, /\.prod \.pprice-old\{white-space:normal\}/);
+    assert.match(css, /\.prod \.pprice-old\{order:-1;white-space:normal\}/);
     assert.match(css, /\.prod \.pprice-old s\{white-space:nowrap\}/);
     assert.ok(css.indexOf(".prod .pprice-old{") > css.indexOf(".pprice-old{font-size:"));
   });
@@ -235,10 +236,14 @@ describe("sidans huvudrubrik är serif på infosidorna och i köpguiderna", () =
     assert.match(css, /\.pagehero h1\{font-family:var\(--font-display\),Georgia,serif;font-size:clamp\(30px,4\.3vw,46px\);font-weight:600;/);
   });
 
-  it("sektionsrubrikerna under överrubrik har samma typsnitt, löptextens rubriker inte", () => {
+  // Löptextens h2 var i brödtextens typsnitt till 2027-01-01. På samma sida stod då "Det
+  // viktigaste i korthet" i ett typsnitt och "1. Säljare" i ett annat.
+  it("sektionsrubrikerna och löptextens h2 har samma typsnitt, h3 är i brödtextens", () => {
     assert.match(css, /\.om-sektion h2\{font-family:var\(--font-display\),Georgia,serif;[^}]*font-weight:600;/);
     assert.match(css, /\.om-slut h2\{font-family:var\(--font-display\),Georgia,serif;[^}]*font-weight:600;/);
-    assert.doesNotMatch(css, /\.prose h2\{[^}]*font-family:var\(--font-display\)/);
+    assert.match(css, /\.prose h2\{font-family:var\(--font-display\),Georgia,serif;[^}]*font-weight:600;/);
+    assert.match(css, /\.kat-intro h2,\.kat-faq h2\{font-family:var\(--font-display\),Georgia,serif;[^}]*font-weight:600;/);
+    assert.doesNotMatch(css, /\.prose h3\{[^}]*font-family/);
   });
 });
 

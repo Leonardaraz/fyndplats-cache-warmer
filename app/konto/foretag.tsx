@@ -412,7 +412,7 @@ function Profilval({ namn, aktiv }: { namn: string; aktiv: "privat" | "foretag" 
 
 function Offerter({ offerter }: { offerter: OffertPaMinaSidor[] }) {
   if (offerter.length === 0) {
-    return <p className={s.liten}>Offert begär du i varukorgen när den har minst 6 exemplar av samma vara eller 20 000 kr exkl. moms.</p>;
+    return <p className={s.liten}>Offert begär du i varukorgen när den har minst 6 exemplar av samma vara eller 20&nbsp;000&nbsp;kr exkl. moms.</p>;
   }
   return (
     <>

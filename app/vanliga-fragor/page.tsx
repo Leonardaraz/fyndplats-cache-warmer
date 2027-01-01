@@ -5,6 +5,7 @@ import { SKRYMMANDE_RETURKOSTNAD } from "../../lib/retur-frakt";
 import { DELIVERY_TIME, DELIVERY_MIN_DAYS, DELIVERY_MAX_DAYS, STANDARD_SHIPPING_KR, FREE_SHIPPING_OVER_KR } from "../../lib/shipping";
 import { jsonLdString } from "../../lib/seo";
 import s from "./vanliga-fragor.module.css";
+import { hartNod } from "../../lib/hart-nod";
 
 // Vanliga frågor (2026-09-30). Samma frågor och svar som förut, ordagrant, men
 // uppdelade i ämnen med en ämnesrad överst och Om oss-sidans formspråk (om-*
@@ -189,7 +190,7 @@ const breadcrumbLd = {
 };
 
 export default function VanligaFragor() {
-  return (
+  return hartNod(
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(faqLd) }} />

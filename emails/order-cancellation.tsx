@@ -2,8 +2,9 @@
 // och informerar om eventuell automatisk återbetalning. För Klarna-orders
 // nämner vi att Klarna-fakturan/återbetalningen sköts automatiskt av Klarna.
 
-import { Column, Link, Row, Section, Text } from "@react-email/components";
+import { Link, Section, Text } from "@react-email/components";
 import { BRAND, EmailShell, block, formatSEK, text } from "./_layout";
+import { Uppgifter } from "./_rader";
 import { REFUND_BANK_TIME } from "../lib/retur-policy";
 
 export interface OrderCancellationProps {
@@ -43,46 +44,15 @@ export default function OrderCancellationEmail({
       </Text>
 
       <Section style={block.card}>
-        <Row>
-          <Column>
-            <Text style={{ ...text.muted, margin: 0 }}>Order</Text>
-            <Text style={{ fontSize: "16px", fontWeight: 800, margin: "2px 0 0 0", color: BRAND.ink }}>
-              {orderNumber}
-            </Text>
-          </Column>
-          {cancellationDate ? (
-            <Column align="right">
-              <Text style={{ ...text.muted, margin: 0 }}>Avbruten</Text>
-              <Text style={{ fontSize: "14px", fontWeight: 600, margin: "2px 0 0 0", color: BRAND.ink }}>
-                {cancellationDate}
-              </Text>
-            </Column>
-          ) : null}
-        </Row>
-        {typeof totalAmount === "number" && totalAmount > 0 ? (
-          <>
-            <Text style={{ ...text.muted, margin: "12px 0 0 0" }}>Belopp</Text>
-            <Text style={{ fontSize: "18px", fontWeight: 700, margin: "2px 0 0 0", color: BRAND.ink }}>
-              {formatSEK(totalAmount, currency)}
-            </Text>
-          </>
-        ) : null}
-        {paymentMethod ? (
-          <>
-            <Text style={{ ...text.muted, margin: "12px 0 0 0" }}>Betalningsmetod</Text>
-            <Text style={{ fontSize: "14px", margin: "2px 0 0 0", color: BRAND.ink }}>
-              {paymentMethod}
-            </Text>
-          </>
-        ) : null}
-        {cancellationReason ? (
-          <>
-            <Text style={{ ...text.muted, margin: "12px 0 0 0" }}>Orsak</Text>
-            <Text style={{ fontSize: "14px", margin: "2px 0 0 0", color: BRAND.ink }}>
-              {cancellationReason}
-            </Text>
-          </>
-        ) : null}
+        <Uppgifter
+          rader={[
+            { etikett: "Order", varde: orderNumber },
+            cancellationDate ? { etikett: "Avbruten", varde: cancellationDate } : null,
+            typeof totalAmount === "number" && totalAmount > 0 ? { etikett: "Belopp", varde: formatSEK(totalAmount, currency) } : null,
+            paymentMethod ? { etikett: "Betalningsmetod", varde: paymentMethod } : null,
+            cancellationReason ? { etikett: "Orsak", varde: cancellationReason } : null,
+          ]}
+        />
       </Section>
 
       {klarna ? (
@@ -108,7 +78,7 @@ export default function OrderCancellationEmail({
 
       <Text style={text.body}>
         Vill du beställa något annat hittar du vårt sortiment på{" "}
-        <Link href={BRAND.siteUrl} style={{ color: BRAND.orange2 }}>
+        <Link href={BRAND.siteUrl} style={{ color: BRAND.cta }}>
           fyndplats.se
         </Link>
         .
@@ -116,7 +86,7 @@ export default function OrderCancellationEmail({
 
       <Text style={{ ...text.muted, marginTop: "16px" }}>
         Har du frågor om avbokningen? Hör av dig till oss på{" "}
-        <Link href={`mailto:${BRAND.supportEmail}`} style={{ color: BRAND.orange2 }}>
+        <Link href={`mailto:${BRAND.supportEmail}`} style={{ color: BRAND.cta }}>
           {BRAND.supportEmail}
         </Link>{" "}
         så hjälper vi dig.

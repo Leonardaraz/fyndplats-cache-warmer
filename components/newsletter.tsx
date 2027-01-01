@@ -42,7 +42,7 @@ export function Newsletter() {
     <section className="sec" style={{ paddingTop: 0 }}>
       <div className="bandwrap">
         <div className="nl">
-          <div className="nl-eyebrow">─ Nyhetsbrev</div>
+          <div className="eyebrow nl-eyebrow">Nyhetsbrev</div>
           <h2>Bli först att fynda nyheterna</h2>
           <p className="nl-sub">Få våra bästa fynd och erbjudanden direkt i inkorgen – varje vecka. Ingen skräppost, avregistrera när du vill.</p>
 

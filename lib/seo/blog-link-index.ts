@@ -30,8 +30,8 @@
 // formen `npm test` kan köra, eftersom node --test laddar TS-filerna direkt utan
 // bundler. Inläsningen och per-request-cachen ligger därför i programmatic.ts.
 
-/** Ett inlägg som länkar till en given sida, med antal länkar dit. */
-export type LinkingPost = { title: string; slug: string; date: string; hits: number };
+/** Ett inlägg som länkar till en given sida, med antal länkar dit och antalet kategorier det länkar till. */
+export type LinkingPost = { title: string; slug: string; date: string; hits: number; kategorier: number };
 
 export type IndexablePost = { title: string; slug: string; date: string; contentHtml: string };
 
@@ -80,9 +80,10 @@ export function buildBlogLinkIndex(posts: IndexablePost[]): Map<string, LinkingP
     for (const path of linkedPathsInHtml(p.contentHtml)) {
       counts.set(path, (counts.get(path) || 0) + 1);
     }
+    const kategorier = [...counts.keys()].filter((v) => v.startsWith("/kategori/")).length;
     for (const [path, hits] of counts) {
       const list = index.get(path) || [];
-      list.push({ title: p.title, slug: p.slug, date: p.date || "", hits });
+      list.push({ title: p.title, slug: p.slug, date: p.date || "", hits, kategorier });
       index.set(path, list);
     }
   }
@@ -90,4 +91,56 @@ export function buildBlogLinkIndex(posts: IndexablePost[]): Map<string, LinkingP
     list.sort((a, b) => b.hits - a.hits || (b.date || "").localeCompare(a.date || ""));
   }
   return index;
+}
+
+// ── "Läs mer på bloggen" på varusidan ──────────────────────────────
+
+/** En guide som länkar till fler kategorier än så är en samling (fyndkalendern har 59). */
+const MAX_KATEGORIER = 4;
+/** Jul och halloween hör bara hemma på varor i avdelningen Jul & Högtider. */
+const HOGTID = /(^|-)(jul|halloween)/;
+/** Ord som beskriver varan i stället för att säga vad den är: "Elektrisk", "Hopfällbar", "Smal". */
+const BESKRIVER = /(?:bart?|bara|iskt?|iska|a[dt]|ade|[ae]nde|igt?|iga|jord[ta]?|ellt?|ella)$/;
+const BESKRIVANDE = new Set(
+  "stor stort stora liten litet smal smalt smala bred brett breda rund runt runda svart svarta smart smarta digital".split(" "),
+);
+
+/** Sorten i varans namn, om namnet börjar med den: "Dieselvärmare 5 kW" → "dieselvärmare". */
+function sortINamnet(namn: string): string {
+  const ord = (namn.trim().split(/\s+/)[0] || "").toLowerCase().replace(/[^a-zåäöé-]/g, "");
+  return ord.length < 5 || BESKRIVER.test(ord) || BESKRIVANDE.has(ord) ? "" : ord;
+}
+
+/** Står ordet i rubriken, som ett helt ord? "köksvagn" finns i "köksvagnar", "mobil" inte i "mobilförbudet". */
+function iRubriken(ord: string, rubrik: string): boolean {
+  return new RegExp(`(^|[^a-zåäöé])${ord}(?:en|et|er|ar|or|na|n|t|r|s)?(?![a-zåäöé])`).test(rubrik.toLowerCase());
+}
+
+/**
+ * Guiderna under "Läs mer på bloggen", i den här ordningen: de som länkar till varan, de som
+ * handlar om varans kategori (den djupaste först) och de som har varans sort i rubriken.
+ *
+ * ☠️ Förut räckte det att namnets första ord fanns någonstans i guidens rubrik eller ingress.
+ * Ungefär tusen varor fick fel guide, till exempel köksöguiden under en smal byrå (2027-01-01).
+ * Hellre inget tips än fel tips.
+ */
+export function tipsForVara(
+  index: Map<string, LinkingPost[]>,
+  inlagg: readonly { title: string; slug: string }[],
+  vara: { slug: string; namn: string; kategorier: readonly string[]; jul: boolean },
+  antal = 2,
+): { title: string; slug: string }[] {
+  const ut = new Map<string, { title: string; slug: string }>();
+  const med = (p: { title: string; slug: string }) => ut.set(p.slug, { title: p.title, slug: p.slug });
+  const passar = (p: { slug: string }) => !ut.has(p.slug) && (vara.jul || !HOGTID.test(p.slug));
+  (index.get(`/produkt/${vara.slug}`) ?? []).forEach(med);
+  for (const kategori of vara.kategorier) {
+    (index.get(`/kategori/${kategori}`) ?? [])
+      .filter((p) => p.kategorier <= MAX_KATEGORIER && passar(p))
+      .sort((a, b) => a.kategorier - b.kategorier || b.hits - a.hits || b.date.localeCompare(a.date))
+      .forEach(med);
+  }
+  const sort = sortINamnet(vara.namn);
+  if (sort) inlagg.filter((p) => passar(p) && iRubriken(sort, p.title)).forEach(med);
+  return [...ut.values()].slice(0, antal);
 }

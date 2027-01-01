@@ -3,6 +3,7 @@ import Link from "next/link";
 import { jsonLdString } from "../../lib/seo";
 import { FREE_SHIPPING_OVER_KR } from "../../lib/shipping";
 import s from "./eu-lager-garanti.module.css";
+import { hartNod } from "../../lib/hart-nod";
 
 // EU-lager & tull (2026-09-30). Samma innehåll som förut, i Om oss-sidans
 // formspråk (om-* i app/globals.css): hero, faktarad, kort med ikoner och
@@ -42,7 +43,7 @@ const Ikon = {
 };
 
 function Svg({ d }: { d: React.ReactNode }) {
-  return (
+  return hartNod(
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       {d}
     </svg>
@@ -121,7 +122,7 @@ const jsonLd = {
 };
 
 export default function EuLagerGaranti() {
-  return (
+  return hartNod(
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
       <div className={s.sida}>

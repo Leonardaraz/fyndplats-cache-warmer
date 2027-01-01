@@ -315,15 +315,6 @@
   display: block;
 }
 
-.ogonbryn {
-  margin: 0 0 6px;
-  font-size: var(--text-xs);
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--brand);
-}
-
 .portal .rubrik {
   font-family: var(--font-display), Georgia, serif;
   font-weight: 600;

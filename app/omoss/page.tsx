@@ -6,6 +6,7 @@ import { getCategoryTree, categoryHero } from "../../lib/category-groups";
 import { tightFillUrl } from "../../lib/wix-image";
 import { productCountLabel, tusental } from "../../lib/rating";
 import { getSocialProof } from "../../lib/social-proof-live";
+import { hartNod } from "../../lib/hart-nod";
 
 // Om oss (2026-09-30). Sidan var löptext och punktlistor i samma mall som
 // villkorssidorna, med en kategorilista som inte längre stämde med menyn
@@ -58,7 +59,7 @@ const Ikon = {
 };
 
 function Svg({ d }: { d: React.ReactNode }) {
-  return (
+  return hartNod(
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       {d}
     </svg>
@@ -149,7 +150,7 @@ export default async function OmOss() {
     isPartOf: { "@id": "https://www.fyndplats.se/#website" },
   };
 
-  return (
+  return hartNod(
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(aboutLd) }} />

@@ -73,17 +73,35 @@ describe("ord som behöver hjälp när namnet bryts", () => {
   });
 
   it("ett ord på sjutton tecken eller fler får avstavas, och bara det ordet", () => {
-    assert.equal(delar("Ultraljudsrengörare 2 liter"), "[avstava:Ultraljudsrengörare]| 2 liter");
+    assert.equal(delar("Ultraljudsrengörare med värme"), "[avstava:Ultraljudsrengörare]| med värme");
     assert.equal(delar("Kraftig högtryckstvättspump för bil"), "Kraftig |[avstava:högtryckstvättspump]| för bil");
     assert.equal(delar("VVS-översvämningsbarriär i stål"), "VVS-|[avstava:översvämningsbarriär]| i stål");
   });
 
+  it("☠️ ett mått bryts inte mellan talet och enheten", () => {
+    // "Tresitssoffa 212 / cm i manchester", "Hörnbäddsoffa 205 / cm" (granskningen 2027-01-01).
+    assert.equal(delar("Tresitssoffa 212 cm i manchester"), "Tresitssoffa |[ihop:212 cm]| i manchester");
+    assert.equal(delar("höj- och sänkbar sits 42–50 cm"), "höj- och sänkbar sits |[ihop:42–50 cm]");
+    assert.equal(delar("rygg i fem lägen, 62,5 cm, bär 220 kg"), "rygg i fem lägen, |[ihop:62,5 cm]|, bär |[ihop:220 kg]");
+    assert.equal(delar("bord 72 × 60 cm"), "bord |[ihop:72 × 60 cm]");
+    assert.equal(delar("Matbord (185 x 90 cm)"), "Matbord (|[ihop:185 x 90 cm]|)");
+    assert.equal(delar("Elgokart 24 V, 13 km/h"), "Elgokart |[ihop:24 V]|, |[ihop:13 km/h]");
+    assert.equal(delar("infraröd laser, 10 000 mm/s, autofokus"), "infraröd laser, |[ihop:10 000 mm/s]|, autofokus");
+    assert.equal(delar("blad på 1/2 och 3/8 tum"), "blad på 1/2 och |[ihop:3/8 tum]");
+    assert.equal(delar("lyfter 2 250 kg"), "lyfter |[ihop:2 250 kg]");
+    assert.equal(delar("Gungställning för 3 med rutschkana"), "Gungställning för 3 med rutschkana");
+  });
+
+  it("ett långt mått får brytas, men inte före enheten", () => {
+    assert.equal(delar("Tyggarderob 103 × 43 × 162,5 cm"), "Tyggarderob 103 × 43 × |[ihop:162,5 cm]");
+  });
+
   it("all annan text är en enda del", () => {
-    for (const t of ["Bäddfåtölj med armstöd i gummiträ", "Manchesterfåtölj med fotpall och vingrygg", "höj- och sänkbar sits 42–50 cm", "Halloween-clown", "CO2-mätare"]) assert.deepEqual(radDelar(t), [{ text: t, sort: "" }], t);
+    for (const t of ["Bäddfåtölj med armstöd i gummiträ", "Manchesterfåtölj med fotpall och vingrygg", "höj- och sänkbar sits", "Halloween-clown", "CO2-mätare"]) assert.deepEqual(radDelar(t), [{ text: t, sort: "" }], t);
   });
 
   it("☠️ delarna är texten, tecken för tecken", () => {
-    for (const t of ["2-i-1", " 2-i-1 ", "a  2-i-1  b", "1-2 3-4 5-6", "Provdocka höjd 130-168 cm", "Diamantkärnborrmaskin", "x-Diamantkärnborrmaskin-y", ""]) assert.equal(radDelar(t).map((d) => d.text).join(""), t, JSON.stringify(t));
+    for (const t of ["2-i-1", " 2-i-1 ", "a  2-i-1  b", "1-2 3-4 5-6", "Provdocka höjd 130-168 cm", "Tyggarderob 103 × 43 × 162,5 cm, vit", "Matbord (185 x 90 cm)", "Diamantkärnborrmaskin", "x-Diamantkärnborrmaskin-y", ""]) assert.equal(radDelar(t).map((d) => d.text).join(""), t, JSON.stringify(t));
   });
 
   // Kortet körs i kundens webbläsare. Safari före 16.4 kan inte lookbehind, och

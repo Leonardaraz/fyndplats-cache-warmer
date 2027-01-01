@@ -1142,22 +1142,6 @@
   margin: 10px 0 0;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .vantan,
-  .vantanRing::before,
-  .vantanBar span,
-  .skelett,
-  .snabbSkelett,
-  .faltOk,
-  .knappSnurr,
-  .etikett,
-  .chevron,
-  [data-lage="nu"] > .stegPrick {
-    animation: none;
-    transition: none;
-  }
-}
-
 /* Knappen står sist i formuläret, aldrig fast mot skärmen: en fast knapp
    flyttar sig när iPhones tangentbord öppnas och stängs, och det var hoppen
    i Wix mobilkassa som var skälet till den här kassan. */
@@ -1828,4 +1812,22 @@
   content: "";
   position: absolute;
   inset: -5px 0;
+}
+
+/* Sist i filen: samma väljare väger lika, och en @media-regel före sin grundregel gäller
+   aldrig. Snurran på knappen och pilen rörde sig trots inställningen. */
+@media (prefers-reduced-motion: reduce) {
+  .vantan,
+  .vantanRing::before,
+  .vantanBar span,
+  .skelett,
+  .snabbSkelett,
+  .faltOk,
+  .knappSnurr,
+  .etikett,
+  .chevron,
+  [data-lage="nu"] > .stegPrick {
+    animation: none;
+    transition: none;
+  }
 }

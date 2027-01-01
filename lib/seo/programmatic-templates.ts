@@ -53,10 +53,16 @@ export function countWords(text: string): number {
   return (text || "").trim().split(/\s+/).filter(Boolean).length;
 }
 
-const YEAR = 2026;
+const AR = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Stockholm", year: "numeric" });
+
+/** Årtalet i titlar och rubriker: årets, i svensk tid. Räknas när texten skrivs, så att
+ *  sidan byter år av sig själv nästa gång den byggs om (2026 stod kvar efter nyår). */
+export function arNu(nu: Date = new Date()): number {
+  return Number(AR.format(nu));
+}
 
 // Versalisera första bokstaven (för rubriker som börjar med en slot).
-function cap(s: string): string {
+export function cap(s: string): string {
   return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
 }
 
@@ -129,36 +135,36 @@ function returnAnswer(seed: number, salt: number): string {
 
 export function kopguideH1(label: string, seed: number): string {
   const v = [
-    `Rekommenderade ${label} ${YEAR} — utvalda och jämförda`,
-    `${cap(label)} ${YEAR}: våra val`,
-    `${cap(label)} ${YEAR} — vår stora jämförelse`,
-    `Vi har jämfört ${label} — här är våra val ${YEAR}`,
-    `${cap(label)}: våra val och mest prisvärt ${YEAR}`,
-    `Rekommenderade ${label} ${YEAR} — våra favoriter rankade`,
-    `${cap(label)} ${YEAR}: så valde vi ut favoriterna`,
+    `Rekommenderade ${label} ${arNu()} — utvalda och jämförda`,
+    `${cap(label)} ${arNu()}: våra val`,
+    `${cap(label)} ${arNu()} — vår stora jämförelse`,
+    `Vi har jämfört ${label} — här är våra val ${arNu()}`,
+    `${cap(label)}: våra val och mest prisvärt ${arNu()}`,
+    `Rekommenderade ${label} ${arNu()} — våra favoriter rankade`,
+    `${cap(label)} ${arNu()}: så valde vi ut favoriterna`,
   ];
   return pick(v, seed);
 }
 
 export function kopguideMetaTitle(label: string, seed: number): string {
   const v = [
-    `Rekommenderade ${label} ${YEAR}`,
-    `${cap(label)} – vår köpguide ${YEAR}`,
-    `${cap(label)} ${YEAR} – jämförelse`,
-    `${cap(label)} ${YEAR}: våra val`,
+    `Rekommenderade ${label} ${arNu()}`,
+    `${cap(label)} – vår köpguide ${arNu()}`,
+    `${cap(label)} ${arNu()} – jämförelse`,
+    `${cap(label)} ${arNu()}: våra val`,
   ];
   return pickTitle(v, seed, 7);
 }
 
 export function kopguideMetaDesc(label: string, count: number, priceRange: string, seed: number): string {
   const v = [
-    `Vi har jämfört ${count} ${label} till bra pris. Se våra val med betyg, pris (${priceRange}) och köpguide — hitta rätt ${YEAR} hos Fyndplats.`,
-    `${cap(label)} ${YEAR}: ${count} noga utvalda fynd jämförda sida vid sida. Pris från ${priceRange}, fri frakt över 499 kr. Hitta ditt val hos Fyndplats.`,
+    `Vi har jämfört ${count} ${label} till bra pris. Se våra val med betyg, pris (${priceRange}) och köpguide — hitta rätt ${arNu()} hos Fyndplats.`,
+    `${cap(label)} ${arNu()}: ${count} noga utvalda fynd jämförda sida vid sida. Pris från ${priceRange}, fri frakt över 499 kr. Hitta ditt val hos Fyndplats.`,
     `Letar du efter ${label}? Vår jämförelse av ${count} modeller (${priceRange}) hjälper dig välja rätt. Vårt val, mest prisvärt och budgetval — allt samlat.`,
-    `${count} ${label} utvalda och rankade ${YEAR}. Pris ${priceRange}, omdömen och köpguide i ett — plus fri frakt över 499 kr. Se urvalet hos Fyndplats.`,
+    `${count} ${label} utvalda och rankade ${arNu()}. Pris ${priceRange}, omdömen och köpguide i ett — plus fri frakt över 499 kr. Se urvalet hos Fyndplats.`,
     // Plural ("Vilka X ska du välja…") — den gamla naiva singulariseringen
     // (label.replace(/r$/,"")) gav trasig svenska ("massagepistole").
-    `Vilka ${label.toLowerCase()} ska du välja ${YEAR}? Vi jämför ${count} favoriter (${priceRange}) med betyg och tips. Allt samlat hos Fyndplats.`,
+    `Vilka ${label.toLowerCase()} ska du välja ${arNu()}? Vi jämför ${count} favoriter (${priceRange}) med betyg och tips. Allt samlat hos Fyndplats.`,
   ];
   return pick(v, seed, 11);
 }
@@ -238,6 +244,34 @@ const WHY: Record<string, string[]> = {
     "Det här är taket i prisspannet, och den mest utrustade av våra val.",
   ],
 };
+// Första meningen. En uppsättning per roll: "är vårt budget-val" är svenska, men samma
+// mall gav "är vårt bra köp" och "till mest för pengarna" (granskningen 2027-01-01).
+const LEAD: Record<string, (namn: string, label: string) => string[]> = {
+  "budget-val": (n, l) => [
+    `${n} är vårt budget-val bland årets ${l}.`,
+    `Vi har utsett ${n} till budget-val.`,
+    `${n} tar hem rollen som budget-val i vår jämförelse.`,
+    `Letar du efter ett budget-val är ${n} vår rekommendation.`,
+  ],
+  "bra köp": (n, l) => [
+    `${n} är ett bra köp bland årets ${l}.`,
+    `Vi tycker att ${n} är ett bra köp.`,
+    `${n} hör till de bra köpen i vår jämförelse.`,
+    `Ett bra köp i vårt urval är ${n}.`,
+  ],
+  "mest för pengarna": (n, l) => [
+    `${n} ger mest för pengarna bland årets ${l}, tycker vi.`,
+    `Mest för pengarna får du med ${n}.`,
+    `${n} är den i vår jämförelse som ger mest för pengarna.`,
+    `Vill du ha mest för pengarna är ${n} vår rekommendation.`,
+  ],
+  "premium-val": (n, l) => [
+    `${n} är vårt premium-val bland årets ${l}.`,
+    `Vi har utsett ${n} till premium-val.`,
+    `${n} tar hem rollen som premium-val i vår jämförelse.`,
+    `Letar du efter ett premium-val är ${n} vår rekommendation.`,
+  ],
+};
 const WHY_FALLBACK = ["Den kom med i urvalet för att den håller vad beskrivningen lovar."];
 
 // Per-produkt-text 80–100 ord. Vävs av produktens egna blurb + roll + pris.
@@ -250,13 +284,7 @@ export function productParagraph(p: {
   seed: number;
 }): string {
   const role = p.role.toLowerCase();
-  const lead = [
-    `${p.name} är vårt ${role} bland årets ${p.label}.`,
-    `Vi har utsett ${p.name} till ${role}.`,
-    `I kategorin ${role} landar vårt val på ${p.name}.`,
-    `${p.name} tar hem rollen som ${role} i vår jämförelse.`,
-    `När det gäller ${role} är ${p.name} vår klara rekommendation.`,
-  ];
+  const lead = (LEAD[role] ?? LEAD["bra köp"])(p.name, p.label);
   // Blurben slutar ofta redan med punkt — att alltid lägga på en till gav
   // "…40,5 centimeter.." på skarpa sidor.
   const raw = p.blurb && p.blurb.length > 20 ? p.blurb.trim() : "En genomtänkt favorit som gör jobbet utan krångel";
@@ -340,9 +368,9 @@ export function priceTierH1(categoryName: string, price: number, seed: number): 
   const v = [
     `${categoryName} under ${price} kr — smarta fynd för dig som vill spara`,
     `Letar du fynd? ${categoryName} under ${price} kr`,
-    `${categoryName} under ${price} kr — prisvärda favoriter ${YEAR}`,
+    `${categoryName} under ${price} kr — prisvärda favoriter ${arNu()}`,
     `Fynda ${categoryName.toLowerCase()} under ${price} kr`,
-    `${categoryName} under ${price} kr — mest för pengarna ${YEAR}`,
+    `${categoryName} under ${price} kr — mest för pengarna ${arNu()}`,
     `${categoryName} till bra pris: allt under ${price} kr`,
   ];
   return pick(v, seed);
@@ -435,7 +463,7 @@ export function interestH1(verb: string, seed: number): string {
     `För dig som ${verb} — handplockade fynd`,
     `För dig som ${verb}: våra favoriter`,
     `Fynd för dig som ${verb}`,
-    `För dig som ${verb} — smarta köp ${YEAR}`,
+    `För dig som ${verb} — smarta köp ${arNu()}`,
     `För dig som ${verb} — utvalt med omsorg`,
     `Handplockat för dig som ${verb}`,
   ];

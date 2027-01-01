@@ -8,6 +8,7 @@ import { giltigtAntal } from "../lib/lista-antal";
 import { grupperaUnderkategorier } from "../lib/meny-grupper";
 import { useHamtatListaAntal } from "./lista-antal";
 import { hamtaMenyBilder, MenyBild, useMenyBilder } from "./use-meny-bilder";
+import { Kryss } from "./kryss";
 
 // Premium "Kategorier ▾"-dropdown:
 //   • Stängd: en enda knapp som visar aktiv kategori eller "Alla kategorier" + antal.
@@ -127,7 +128,7 @@ export function CategoryDropdownClient({ tree, totalProducts, activeSlug, sidans
           <div className="catdrop-panel" id="catdrop-panel" role="dialog" aria-label="Kategorier">
             <div className="catdrop-panel-head">
               <span>Alla kategorier</span>
-              <button type="button" className="catdrop-close" aria-label="Stäng kategorier" onClick={() => setOpen(false)}>✕</button>
+              <button type="button" className="panel-kryss" aria-label="Stäng kategorier" onClick={() => setOpen(false)}><Kryss /></button>
             </div>
             <div className="catdrop-panel-body" ref={bodyRef}>
               <a

@@ -16,6 +16,7 @@ import { TidigarePris } from "./tidigare-pris";
 import { useWishlist } from "./wishlist";
 import { trackAddToCart } from "../lib/analytics";
 import { favoritrader, handling, type FavoritProdukt, type Favoritrad } from "../lib/favoriter";
+import { NamnText } from "./namn-text";
 
 /** Så länge går en borttagning att ångra. */
 const ANGRA_MS = 7000;
@@ -76,7 +77,7 @@ function Rad({ r, vidLank, vidKop, taBort }: { r: Favoritrad; vidLank?: () => vo
           <span className="fav-streck" aria-hidden="true" />
         ) : (
           <a className="fav-namn" href={r.sokvag} onClick={vidLank}>
-            {r.namn}
+            <NamnText text={r.namn} />
           </a>
         )}
         {r.lage === "borta" ? (

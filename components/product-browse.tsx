@@ -70,6 +70,7 @@ import { tightFillUrl } from "../lib/wix-image";
 import { SHIMMER_BLUR } from "../lib/lqip";
 import type { Grannar } from "../lib/product-neighbours";
 import { productCountLabel } from "../lib/rating";
+import { NamnText } from "./namn-text";
 
 /** Miniatyrens ruta i CSS-pixlar. Bilden hämtas i dubbel storlek för skärpa. */
 const THUMB = 52;
@@ -156,7 +157,7 @@ function Lank({
       )}
       <span className="pbrowse-txt">
         <span className="pbrowse-etikett">{forra ? "Föregående" : "Nästa"}</span>
-        <span className="pbrowse-namn">{granne.name}</span>
+        <span className="pbrowse-namn"><NamnText text={granne.name} /></span>
         {/* Korsar länken en avsnittsgräns säger vi vart man går — annars ser
             hoppet från Solskydd till Grillar ut som att fel produkt råkat
             hamna där. EGEN RAD, inte inbakat i etiketten: på mobil radbröt

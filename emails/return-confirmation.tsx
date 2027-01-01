@@ -61,7 +61,7 @@ export default function ReturnConfirmationEmail({
         Det är dagen du anmälde returen som avgör vilken period som gäller, inte dagen
         paketet är tillbaka hos oss. {COMPLAINT_SHORT} Vid
         frågor — svara på det här mejlet eller mejla{" "}
-        <a href={`mailto:${BRAND.supportEmail}`} style={{ color: BRAND.orange2 }}>
+        <a href={`mailto:${BRAND.supportEmail}`} style={{ color: BRAND.cta }}>
           {BRAND.supportEmail}
         </a>
         .

@@ -1,8 +1,9 @@
 // Skickas när Wix `refund_created` triggas. Bekräftar att återbetalning är
 // initierad till kundens ursprungliga betalmetod.
 
-import { Column, Row, Section, Text } from "@react-email/components";
+import { Section, Text } from "@react-email/components";
 import { BRAND, EmailShell, block, formatSEK, text } from "./_layout";
+import { Uppgifter } from "./_rader";
 import { REFUND_BANK_TIME } from "../lib/retur-policy";
 
 export interface RefundConfirmationProps {
@@ -31,36 +32,14 @@ export default function RefundConfirmationEmail({
       </Text>
 
       <Section style={block.card}>
-        <Row>
-          <Column>
-            <Text style={{ ...text.muted, margin: 0 }}>Återbetalat belopp</Text>
-            <Text style={{ fontSize: "22px", fontWeight: 800, margin: "4px 0 0 0", color: BRAND.cta }}>
-              {formatSEK(refundAmount, currency)}
-            </Text>
-          </Column>
-          <Column align="right">
-            <Text style={{ ...text.muted, margin: 0 }}>Order</Text>
-            <Text style={{ fontSize: "14px", fontWeight: 700, margin: "4px 0 0 0", color: BRAND.ink }}>
-              {orderNumber}
-            </Text>
-          </Column>
-        </Row>
-        {refundMethod ? (
-          <>
-            <Text style={{ ...text.muted, margin: "12px 0 0 0" }}>Betalningsmetod</Text>
-            <Text style={{ fontSize: "14px", margin: "2px 0 0 0", color: BRAND.ink }}>
-              {refundMethod}
-            </Text>
-          </>
-        ) : null}
-        {refundReason ? (
-          <>
-            <Text style={{ ...text.muted, margin: "12px 0 0 0" }}>Orsak</Text>
-            <Text style={{ fontSize: "14px", margin: "2px 0 0 0", color: BRAND.ink }}>
-              {refundReason}
-            </Text>
-          </>
-        ) : null}
+        <Uppgifter
+          rader={[
+            { etikett: "Återbetalat belopp", varde: formatSEK(refundAmount, currency), stor: true },
+            { etikett: "Order", varde: orderNumber },
+            refundMethod ? { etikett: "Betalningsmetod", varde: refundMethod } : null,
+            refundReason ? { etikett: "Orsak", varde: refundReason } : null,
+          ]}
+        />
       </Section>
 
       <Text style={text.body}>
@@ -70,7 +49,7 @@ export default function RefundConfirmationEmail({
 
       <Text style={{ ...text.muted, marginTop: "16px" }}>
         Om du inte ser beloppet inom en vecka – hör av dig till oss på{" "}
-        <a href={`mailto:${BRAND.supportEmail}`} style={{ color: BRAND.orange2 }}>
+        <a href={`mailto:${BRAND.supportEmail}`} style={{ color: BRAND.cta }}>
           {BRAND.supportEmail}
         </a>{" "}
         så hjälper vi dig.

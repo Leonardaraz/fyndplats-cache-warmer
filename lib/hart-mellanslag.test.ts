@@ -1,0 +1,94 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createElement as h, Fragment, isValidElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import "./prov-tsx.mjs";
+import { hartHtml, hartMellanslag } from "./hart-mellanslag.ts";
+
+const { hartNod } = await import("./hart-nod.ts");
+
+const synligt = (t: string) => t.replaceAll("\u00a0", "_").replaceAll("\u2060", "|");
+const ren = (t: string) => t.replaceAll("\u00a0", " ").replaceAll("\u2060", "");
+
+test("ett belopp eller ett mått delas inte mellan två rader", () => {
+  const s = (t: string) => synligt(hartMellanslag(t));
+  assert.equal(s("närmare 5 000 kr i frakt"), "närmare 5_000_kr i frakt");
+  assert.equal(s("runt 3 000 K är varmt, 10 000 lux är starkt"), "runt 3_000_K är varmt, 10_000_lux är starkt");
+  assert.equal(s("en bädd på 190 cm och 1 200 000 kr"), "en bädd på 190_cm och 1_200_000_kr");
+  assert.equal(s("upp till 10 000 mm/s, 20 %"), "upp till 10_000_mm/s, 20_%");
+});
+
+test("ett belopp skrivs på ett sätt: 1 000 kr", () => {
+  const s = (t: string) => synligt(hartMellanslag(t));
+  assert.equal(s("Domkrafter & billyftar under 1000 kr"), "Domkrafter & billyftar under 1_000_kr");
+  assert.equal(s("Alla fynd under 500 kr, från 12500 kr"), "Alla fynd under 500_kr, från 12_500_kr");
+  for (const t of ["2026 kröns", "år 2026", "art 1000", "postnummer 15244"]) assert.equal(hartMellanslag(t), t, t);
+});
+
+test("ett mått med gångertecken hålls ihop, och ett långt bryts bara efter tecknet", () => {
+  const s = (t: string) => synligt(hartMellanslag(t));
+  assert.equal(s("bädd 183 × 98 cm och rygg"), "bädd 183_×_98_cm och rygg");
+  assert.equal(s("bord 70 × 50 × 40 cm, vit"), "bord 70_×_50_×_40_cm, vit");
+  assert.equal(s("gravör 1400 x 900 mm"), "gravör 1400_x_900_mm");
+  assert.equal(s("motorn är 148,5 × 117,2 × 100,5 cm"), "motorn är 148,5_× 117,2_× 100,5_cm");
+  assert.equal(s("Ø 17 × 43 cm"), "Ø_17_×_43_cm");
+  assert.equal(s("2 x fler"), "2 x fler");
+});
+
+test("ett intervall delas inte efter tankstrecket", () => {
+  const s = (t: string) => synligt(hartMellanslag(t));
+  assert.equal(s("Leveranstiden är 3–6 arbetsdagar."), "Leveranstiden är 3–|6 arbetsdagar.");
+  assert.equal(s("ungefär 500–5 000 kr inklusive moms"), "ungefär 500–|5_000_kr inklusive moms");
+  assert.equal(s("vardagar 09–17"), "vardagar 09–|17");
+});
+
+test("ordet före en siffra följer med den", () => {
+  const s = (t: string) => synligt(hartMellanslag(t));
+  assert.equal(s("Dag 15–30 gäller egna villkor, se punkt 7"), "Dag_15–|30 gäller egna villkor, se punkt_7");
+  assert.equal(s("fram till kl 19, måndag–fredag kl. 09–17"), "fram till kl_19, måndag–fredag kl._09–|17");
+  assert.equal(s("ring +46 73 663 09 90 vardagar"), "ring +46_73_663_09_90 vardagar");
+});
+
+test("andra mellanslag rörs inte", () => {
+  for (const t of ["räcker för 2 personer", "3 med lock", "från 2 till 4", "den 1 juli 2026", "modell 12 300x", "måndag 5 i", "söndag 3 januari", "måndag–fredag", "EU 2026/382"]) assert.equal(hartMellanslag(t), t, t);
+});
+
+test("☠️ texten är densamma i övrigt", () => {
+  const t = "Måtten är 72 × 60 cm, vikten 12,5 kg och priset 1 299 kr. Leverans 3–6 dagar, dag 15–30.";
+  assert.equal(ren(hartMellanslag(t)), t);
+});
+
+test("html: bara texten ändras, aldrig taggarna", () => {
+  const html = '<p title="5 000 kr">Fri frakt över 499 kr.</p><a href="/a?b=3–6&c=5 000">5 000 kr</a><script>var a = "5 000 kr"</script><style>a{margin:0 3 000 m}</style>';
+  assert.equal(
+    synligt(hartHtml(html)),
+    '<p title="5 000 kr">Fri frakt över 499_kr.</p><a href="/a?b=3–6&c=5 000">5_000_kr</a><script>var a = "5 000 kr"</script><style>a{margin:0 3 000 m}</style>',
+  );
+  assert.equal(hartHtml("5 000 kr"), hartMellanslag("5 000 kr"));
+});
+
+test("en sida: texten i alla element, och inga andra ändringar", () => {
+  const Ruta = ({ text }: { text: string }) => h("i", null, text);
+  const sida = h("main", { className: "x" },
+    h("h2", null, "Frakt"),
+    h("p", { title: "5 000 kr" }, "Fri över ", h("strong", null, "499 kr"), ". Leverans 3–6 dagar."),
+    h("ul", null, ["a 5 kg", "b 6 kg"].map((t, i) => h("li", { key: i }, t))),
+    h(Fragment, null, "7 cm"),
+    h(Ruta, { text: "5 000 kr" }),
+    h("script", { type: "application/ld+json", dangerouslySetInnerHTML: { __html: '{"a":"5 000 kr"}' } }),
+    h("style", null, "a{margin:0 5 cm}"),
+    null, false, 7,
+  );
+  const ut = hartNod(sida); assert.ok(isValidElement(ut));
+  assert.equal(
+    synligt(renderToStaticMarkup(ut)),
+    '<main class="x"><h2>Frakt</h2><p title="5 000 kr">Fri över <strong>499_kr</strong>. Leverans 3–|6 dagar.</p><ul><li>a 5_kg</li><li>b 6_kg</li></ul>7_cm<i>5 000 kr</i>'
+      + '<script type="application/ld+json">{"a":"5 000 kr"}</script><style>a{margin:0 5 cm}</style>7</main>',
+  );
+  assert.equal(ren(renderToStaticMarkup(ut)), renderToStaticMarkup(sida));
+});
+
+test("☠️ ingen lookbehind: Safari före 16.4 kan det inte", async () => {
+  const { readFileSync } = await import("node:fs");
+  for (const f of ["hart-mellanslag.ts", "hart-nod.ts"]) assert.doesNotMatch(readFileSync(new URL(`./${f}`, import.meta.url), "utf8"), /\(\?<[=!]/);
+});

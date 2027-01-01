@@ -33,7 +33,7 @@ export default function NewsletterWelcomeEmail({ unsubscribeUrl }: NewsletterWel
       <Text style={{ ...text.muted, marginTop: "18px" }}>
         Du får det här mejlet för att din adress anmäldes på www.fyndplats.se. Vill du
         inte längre ha vårt nyhetsbrev kan du{" "}
-        <Link href={unsubscribeUrl} style={{ color: BRAND.orange2, fontWeight: 600 }}>
+        <Link href={unsubscribeUrl} style={{ color: BRAND.cta, fontWeight: 600 }}>
           avregistrera dig här
         </Link>{" "}
         när som helst.

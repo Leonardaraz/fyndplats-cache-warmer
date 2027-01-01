@@ -11,8 +11,9 @@
 // manuella return-confirmation.tsx (emails/_retur.tsx), så kunden får samma
 // besked oavsett väg.
 
-import { Column, Img, Row, Section, Text } from "@react-email/components";
+import { Section, Text } from "@react-email/components";
 import { BRAND, EmailShell, block, formatSEK, text } from "./_layout";
+import { Uppgifter, Varurad } from "./_rader";
 import { ReturSkicka, ReturSparning } from "./_retur";
 import type { Returadress } from "../lib/returadress";
 import { SHIPPING_REFUND, REFUND_TIME, AVGIFT_SENTENCE, POSTA_INOM_DAGAR } from "../lib/retur-policy";
@@ -53,26 +54,14 @@ export default function WithdrawalReceiptEmail({
       </Text>
 
       {/* Lagkrav: kvittot bekräftar mottagande, inte godkännande. */}
-      <Section style={{ ...block.card, borderLeft: `4px solid ${BRAND.orange}` }}>
-        <Row>
-          <Column>
-            <Text style={{ ...text.muted, margin: 0 }}>Ärendenummer</Text>
-            <Text style={{ fontSize: "16px", fontWeight: 800, margin: "2px 0 0 0", color: BRAND.ink }}>
-              {caseId}
-            </Text>
-          </Column>
-          <Column align="right">
-            <Text style={{ ...text.muted, margin: 0 }}>Mottaget</Text>
-            <Text style={{ fontSize: "14px", fontWeight: 600, margin: "2px 0 0 0", color: BRAND.ink }}>
-              {receivedAt}
-            </Text>
-          </Column>
-        </Row>
-        {orderNumber ? (
-          <Text style={{ ...text.muted, margin: "10px 0 0 0" }}>
-            Order: <strong style={{ color: BRAND.ink }}>{orderNumber}</strong>
-          </Text>
-        ) : null}
+      <Section style={block.card}>
+        <Uppgifter
+          rader={[
+            { etikett: "Ärendenummer", varde: caseId },
+            orderNumber ? { etikett: "Order", varde: orderNumber } : null,
+            { etikett: "Mottaget", varde: receivedAt },
+          ]}
+        />
       </Section>
 
       <Text style={{ ...text.muted, margin: "0 0 16px 0" }}>
@@ -87,34 +76,13 @@ export default function WithdrawalReceiptEmail({
             key={i}
             style={{ borderBottom: `1px solid ${BRAND.line}`, padding: "10px 0" }}
           >
-            <Row>
-              {it.image ? (
-                <Column style={{ width: "64px", verticalAlign: "top" }}>
-                  <Img
-                    src={it.image}
-                    alt={it.name}
-                    width="52"
-                    height="52"
-                    style={{ borderRadius: "8px", border: `1px solid ${BRAND.line}`, objectFit: "cover" }}
-                  />
-                </Column>
-              ) : null}
-              <Column>
-                <Text style={{ fontSize: "14px", fontWeight: 700, margin: 0, color: BRAND.ink }}>
-                  {it.name}
-                </Text>
-                <Text style={{ fontSize: "12px", color: BRAND.muted, margin: "2px 0 0 0" }}>
-                  Antal: {it.qty}
-                </Text>
-              </Column>
-              {it.lineMinor && it.lineMinor > 0 ? (
-                <Column align="right" style={{ width: "100px", verticalAlign: "top" }}>
-                  <Text style={{ fontSize: "14px", fontWeight: 700, margin: 0, color: BRAND.ink }}>
-                    {formatSEK(it.lineMinor / 100, currency)}
-                  </Text>
-                </Column>
-              ) : null}
-            </Row>
+            <Varurad
+              namn={it.name}
+              antal={`Antal: ${it.qty}`}
+              bild={it.image}
+              bildplats={items.some((v) => Boolean(v.image))}
+              pris={it.lineMinor && it.lineMinor > 0 ? formatSEK(it.lineMinor / 100, currency) : undefined}
+            />
           </Section>
         ))
       ) : (
@@ -166,7 +134,7 @@ export default function WithdrawalReceiptEmail({
         Det är dagen du anmälde returen som avgör vilken period som gäller, inte dagen
         paketet är tillbaka hos oss. Frågor? Svara
         på det här mejlet eller mejla{" "}
-        <a href={`mailto:${BRAND.supportEmail}`} style={{ color: BRAND.orange2 }}>
+        <a href={`mailto:${BRAND.supportEmail}`} style={{ color: BRAND.cta }}>
           {BRAND.supportEmail}
         </a>
         .
