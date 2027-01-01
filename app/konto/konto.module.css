@@ -1436,6 +1436,9 @@
 .offertTabell + .info {
   margin-top: 14px;
 }
+.offertSumma + .liten + .knapp {
+  margin-top: 14px;
+}
 @media (max-width: 560px) {
   .offertTabell th:nth-child(3),
   .offertTabell td:nth-child(3) {

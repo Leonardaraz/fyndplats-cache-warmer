@@ -444,6 +444,8 @@ test("omdömesformuläret ser ut som butikens andra formulär", () => {
 test("offerten: kolumnerna har luft och summorna står under varandra", () => {
   const css = las("app/konto/konto.module.css");
   assert.match(css, /\.offertTabell td:nth-child\(n \+ 2\),\s*\.offertTabell th:nth-child\(n \+ 2\) \{[^}]*padding-left: 16px;/);
+  // "Gäller till och med 14 / januari" på en smal telefon.
+  assert.match(las("app/offert/[id]/offert-vy.tsx"), /\{hartMellanslag\(`Begärd \$\{/);
   assert.match(css, /\.offertTabell td:last-child,\s*\.offertTabell th:last-child \{\s*padding-right: 0;/);
 });
 
