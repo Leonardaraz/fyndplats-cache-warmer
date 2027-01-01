@@ -14,10 +14,18 @@ describe("wrapInKundShell", () => {
     const html = wrapInKundShell("<p>x</p>", "");
     expect(html).toContain("Behöver du hjälp?");
     expect(html).toContain("mailto:info@fyndplats.com");
-    expect(html).toContain("+46 73 663 09 90");
+    // Hårda mellanslag: numret bröts på två rader i en telefon ("+46 73 663" / "09 90").
+    expect(html).toContain("+46&nbsp;73&nbsp;663&nbsp;09&nbsp;90</a>");
     // Numret är en länk på mobilen och bryts aldrig mitt i.
     expect(html).toContain('href="tel:+46736630990"');
     expect(html).not.toMatch(/sync-cron|okända länkar|automatiskt/i);
+  });
+
+  it("länkarna har butikens läsbara orange", () => {
+    // #E5681F mot vitt är 3,4:1, under gränsen 4,5:1 för text. Butikens mejl bytte samma dag.
+    const html = wrapInKundShell("<p>Hej</p>", "");
+    expect(html).not.toMatch(/E5681F/i);
+    expect(html).toMatch(/href="mailto:[^"]+" style="color:#C2410C;/);
   });
 
   it("förhandstexten ligger dold överst och escapas", () => {
@@ -28,6 +36,10 @@ describe("wrapInKundShell", () => {
     expect(html).toContain("Nu &lt;b&gt;finns&lt;/b&gt; den");
   });
 
+  it("sidfoten har samma två rader som i butikens mejl: adressen och webbplatsen", () => {
+    const html = wrapInKundShell("<p>x</p>", "y");
+    expect(html).toMatch(/>Fyndplats · Bergviksgatan 10, 152 44 Södertälje<\/p>\s*<p [^>]*><a href="https:\/\/www\.fyndplats\.se"[^>]*>www\.fyndplats\.se<\/a><\/p>/);
+  });
   it("innehållet hamnar mellan rubriken och sidfoten", () => {
     const html = wrapInKundShell('<p id="innehall">x</p>', "");
     const i = html.indexOf('id="innehall"');
@@ -39,7 +51,7 @@ describe("wrapInKundShell", () => {
 describe("kundSidfotText", () => {
   it("samma uppgifter som HTML-sidfoten", () => {
     expect(kundSidfotText()).toBe(
-      "Behöver du hjälp? Mejla info@fyndplats.com eller ring +46 73 663 09 90.\nFyndplats · www.fyndplats.se",
+      "Behöver du hjälp? Mejla info@fyndplats.com eller ring +46 73 663 09 90.\nFyndplats · Bergviksgatan 10, 152 44 Södertälje\nwww.fyndplats.se",
     );
   });
 });

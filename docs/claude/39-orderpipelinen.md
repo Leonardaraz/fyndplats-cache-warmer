@@ -244,6 +244,13 @@ Fakturan och kvittot anger valutakoden SEK (`VALUTA`, sedan 2026-10-14). En
 företagskunds inköpsorder krävde valutakod på fakturan, och "kr" räknas inte
 som en.
 
+**Så ska de se ut** (den visuella granskningen 2027-01-01, Leonard: "Gör audit
+att allt är visuellt perfekt"). På PDF:en står texten mitt emellan linjerna
+(`LUFT` i `faktura-pdf.ts`). I mejlet har varje vara priset till höger, och ett
+nummer med bindestreck står i en egen ruta: "Bankgiro 999-" stod på en rad och
+"0000" på nästa i en telefon. ☠️ Byt aldrig bindestrecket mot ett hårt: numret
+ska gå att kopiera till banken. Sidfoten har samma två rader som i butikens mejl.
+
 ### Den gamla GitHub-värmaren är borttagen (2026-10-31)
 
 Leonard 2026-10-31, efter en audit av butikens uppvärmning: *"Kör båda"*.

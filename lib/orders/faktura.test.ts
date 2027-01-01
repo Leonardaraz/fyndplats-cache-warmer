@@ -20,7 +20,7 @@ import {
   type Foretagsuppgifter,
 } from "./faktura";
 import { PDFDocument, StandardFonts } from "pdf-lib";
-import { fakturaPdf, huvudLayout, metaRader, radbryt, STORLEK } from "./faktura-pdf";
+import { fakturaPdf, huvudLayout, LUFT, metaRader, radbryt, STORLEK } from "./faktura-pdf";
 import { betalningUrKonfig, korFakturor, type FakturaKorDeps } from "./faktura-kor";
 import { minnesUtskickslogg } from "./faktura-logg";
 
@@ -168,9 +168,21 @@ describe("texterna", () => {
     const r = byggFaktura(order(), NU, { ...BETALNING, betalaTill });
     if (!r.ok) throw new Error(r.fel);
     const m = fakturaMejl(r.faktura);
-    expect(m.html).toContain("Exempelbanken, clearing&nbsp;1234-5, konto&nbsp;123&nbsp;456&nbsp;789-0");
+    // Bindestrecket är också ett ställe där raden får brytas: "Bankgiro 999-" stod på en rad
+    // och "0000" på nästa i en telefon (granskningen 2027-01-01).
+    const ihop = (nr: string) => `<span style="white-space:nowrap;">${nr}</span>`;
+    expect(m.html).toContain(`Exempelbanken, clearing&nbsp;${ihop("1234-5")}, konto&nbsp;${ihop("123&nbsp;456&nbsp;789-0")}`);
+    expect(m.html).toContain(ihop("2026-11-08"));
     // Textversionen är oförändrad.
     expect(m.text).toContain(`Betala till: ${betalaTill}`);
+  });
+  it("varje vara har priset till höger, och etiketterna börjar med stor bokstav", () => {
+    const r = byggFaktura(order(), NU, BETALNING);
+    if (!r.ok) throw new Error(r.fel);
+    for (const m of [fakturaMejl(r.faktura), kvittoMejl(r.faktura, "2026-10-20")]) {
+      expect(m.html).toMatch(/<td style="[^"]*">1 × Uppresningsfåtölj[^<]*<\/td>\s*<td align="right" valign="top" style="[^"]*white-space:nowrap;[^"]*">6\s?559,00\s?kr<\/td>/);
+      expect(m.html).not.toContain(">varav");
+    }
   });
   it("fakturan och kvittot anger valutakoden, inte bara kr", () => {
     const r = byggFaktura(order(), NU, BETALNING);
@@ -816,5 +828,22 @@ describe("kvittot på Mina sidor (kvittoForArkiv)", () => {
   it("en order som inte går ihop ger fel, ingen PDF", () => {
     const trasig = webb({ priceSummary: { ...webb().priceSummary, total: { amount: "1.00" } } });
     expect(kvittoForArkiv(trasig, "kund@exempel.se", null, INGET, NU2, BETALNING)).toMatchObject({ ok: false, skal: "fel" });
+  });
+});
+
+describe("luften på fakturan och kvittot", () => {
+  // Helvetica: versalerna är 0,718 av storleken höga, och g, j och p går 0,207 under raden.
+  const over = (bas: number, storlek: number) => bas - 0.718 * storlek;
+  const under = (bas: number, storlek: number) => bas - 0.207 * storlek;
+
+  it("texten i en rad står mitt emellan linjerna", () => {
+    // 5 punkter över och 13 under (granskningen 2027-01-01).
+    expect(Math.abs(over(LUFT.radOver, 10) - under(LUFT.radUnder, 10))).toBeLessThan(0.5);
+    // Raderna är lika höga som förut, så lika många ryms på en sida.
+    expect(LUFT.radOver + LUFT.radUnder).toBe(27);
+  });
+
+  it("texten i betalningsrutan har lika mycket luft över som under", () => {
+    expect(Math.abs(over(LUFT.rutaRubrik, 12) - under(LUFT.rutaHojd - LUFT.rutaText, 10))).toBeLessThan(1);
   });
 });

@@ -10,14 +10,21 @@ vi.mock("@/lib/store/reviews", async (orig) => {
   const riktig = await orig<typeof import("@/lib/store/reviews")>();
   return {
     ...riktig,
+    // Lagret ger de nyaste först och stannar vid taket, som det riktiga.
     getReviewStore: () => ({
-      listByStatus: async (status: ReviewStatus) => {
+      listByStatus: async (status: ReviewStatus, limit = riktig.MAX_LIST_ALL) => {
         if (kastar) throw kastar;
-        return rader.filter((r) => r.status === status);
+        return nyastForst(rader.filter((r) => r.status === status)).slice(0, limit);
+      },
+      listBySource: async (source: string, limit = riktig.MAX_LIST_ALL) => {
+        if (kastar) throw kastar;
+        return nyastForst(rader.filter((r) => r.source === source)).slice(0, limit);
       },
     }),
   };
 });
+
+const nyastForst = (lista: StoredReview[]) => [...lista].sort((a, z) => (z.date ?? "").localeCompare(a.date ?? ""));
 
 import { GET } from "./route";
 
@@ -80,9 +87,20 @@ describe("egna kundomdömen", () => {
     expect(body.omdomen.map((o: { reviewIdAE: string }) => o.reviewIdAE)).toEqual(["b", "a"]);
   });
 
+  it("☠️ importerade omdömen tränger aldrig ut ett eget", async () => {
+    const { MAX_LIST_ALL } = await import("@/lib/store/reviews");
+    rader = Array.from({ length: MAX_LIST_ALL }, (_, i) => rad({ reviewIdAE: `ae-${i}`, source: undefined, date: "2026-12-30T10:00:00.000Z" }));
+    rader.push(rad({ reviewIdAE: "egen-aldre", date: "2026-09-15T10:00:00.000Z" }));
+    const fel = vi.spyOn(console, "error").mockImplementation(() => {});
+    const body = await (await GET()).json();
+    expect(body.omdomen.map((o: { reviewIdAE: string }) => o.reviewIdAE)).toEqual(["egen-aldre"]);
+    expect(body.kapad).toBe(false);
+    expect(fel).not.toHaveBeenCalled();
+  });
+
   it("☠️ ett tak som slår i syns — loggas och flaggas, kapas inte tyst", async () => {
     const { MAX_LIST_ALL } = await import("@/lib/store/reviews");
-    rader = Array.from({ length: MAX_LIST_ALL }, (_, i) => rad({ reviewIdAE: `ae-${i}`, source: undefined }));
+    rader = Array.from({ length: MAX_LIST_ALL }, (_, i) => rad({ reviewIdAE: `egen-${i}` }));
     const fel = vi.spyOn(console, "error").mockImplementation(() => {});
     const body = await (await GET()).json();
     expect(body.kapad).toBe(true);

@@ -30,7 +30,7 @@
 // strängar med artikelnummerform, och felmeddelandena citerar aldrig träffen.
 
 import { idPerNamn, lasKategoritradet, type KategoriNod } from "@/lib/wix/kategoritrad";
-import { saknadeTypkategorier } from "@/lib/polish/typkategori";
+import { saknadeTypkategorier, saknarUnderkategori } from "@/lib/polish/typkategori";
 import { UPPLOSTA } from "@/lib/polish/typregler";
 import { WIX_MAX_BILDER_PER_PRODUKT } from "../wix/limits";
 import { lasMedKostnad, variantMedKostnad } from "../wix/produkt-kostnad";
@@ -520,6 +520,18 @@ export async function stegKategorier(plan: Skrivplan, wix: WixAnrop, torr: boole
       ok: false,
       rader: [],
       avbrutet: `okänt kategorinamn: ${saknas.join(", ")} — ingenting skrivet`,
+      sammanfattning: "0 skrivna",
+    };
+  }
+  // En vara som bara ligger i avdelningen syns inte på någon underkategorisida.
+  const utan = plan.produkter.filter(
+    (p) => saknarUnderkategori(p.kat, trad) && !p.kat.some((n) => p.katUndantag?.some((u) => u.kat === n)),
+  );
+  if (utan.length) {
+    return {
+      ok: false,
+      rader: [],
+      avbrutet: `bara avdelningen, ingen underkategori: ${utan.map((p) => p.kort).join(", ")} — lägg till en underkategori i kat, eller undanta avdelningen med skäl i katUndantag. Ingenting skrivet`,
       sammanfattning: "0 skrivna",
     };
   }

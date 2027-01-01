@@ -9,6 +9,9 @@ som fortfarande gäller: en länk som redan finns skrivs inte, och en vara som i
 längre är synlig hoppas över och namnges. Avdelningen följer med, som i runda S20:
 varan läggs i den nya kategorins avdelning och tas ur en avdelning där den inte har
 någon kategori kvar.
+
+En annan runda ger sin katalog som tredje argument: där läses varor.json, och planen får
+katalogens namn.
 """
 import json
 import pathlib
@@ -60,14 +63,16 @@ def rakna(lista: list[dict], butik: dict) -> tuple[dict, dict, list[str]]:
 
 def main() -> None:
     butik = json.load(open(sys.argv[1], encoding="utf8"))
-    lista = json.load(open(HAR / "varor.json", encoding="utf8"))
+    runda = pathlib.Path(sys.argv[3]).resolve() if len(sys.argv) > 3 else HAR
+    namn = "kategori-" + runda.name.split("-")[1]
+    lista = json.load(open(runda / "varor.json", encoding="utf8"))
     till, bort, noterat = rakna(lista, butik)
 
     def rader(o: dict[str, list[str]]) -> str:
         return ",\n".join(f"  {json.dumps(k, ensure_ascii=False)}: {json.dumps(sorted(o[k]), separators=(',', ':'))}" for k in sorted(o))
 
     pathlib.Path(sys.argv[2]).write_text(
-        '{\n "namn": "kategori-s21",\n "last": ' + json.dumps(butik["tid"]) + ',\n "skapa": [],\n "till": {\n' + rader(till)
+        '{\n "namn": ' + json.dumps(namn) + ',\n "last": ' + json.dumps(butik["tid"]) + ',\n "skapa": [],\n "till": {\n' + rader(till)
         + '\n },\n "bort": {\n' + rader(bort) + '\n },\n "dolj": [],\n "visa": []\n}\n', encoding="utf8")
     for r in noterat:
         print(r)

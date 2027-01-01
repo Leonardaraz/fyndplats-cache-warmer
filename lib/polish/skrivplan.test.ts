@@ -47,7 +47,7 @@ function produkt(over: Partial<SkrivProdukt> = {}): SkrivProdukt {
       { id: `b379ce_${"0".repeat(32)}~mv2.jpg`, altText: "Testbordet framifrån" },
       { id: `b379ce_${"1".repeat(32)}~mv2.jpg`, altText: "Måttbild: 40 × 30 cm" },
     ],
-    kat: ["Hem & Inredning"],
+    kat: ["Mattor"],
     sku: "FP-testbord-ek",
     variantId: "2b3c4d5e-0000-4000-8000-000000000002",
     textHash: fnv1a64(HTML),
@@ -93,7 +93,8 @@ function fakeWix(
 const KATEGORIER = {
   categories: [
     { id: "kat-hem", name: "Hem & Inredning" },
-    { id: "kat-mobler", name: "Möbler" },
+    { id: "kat-mattor", name: "Mattor", parentCategory: { id: "kat-hem" } },
+    { id: "kat-speglar", name: "Speglar", parentCategory: { id: "kat-hem" } },
   ],
 };
 
@@ -462,6 +463,18 @@ describe("stegKategorier", () => {
     expect(anrop.some((a) => a.sokvag.includes("add-items"))).toBe(false);
   });
 
+  // Fyra ställdon låg bara i Verktyg & Maskiner till 2027-01-01.
+  it("☠️ bara avdelningen stoppar planen, om den inte är undantagen med skäl", async () => {
+    const { wix, anrop } = fakeWix(() => KATEGORIER);
+    const bara = produkt({ kat: ["Hem & Inredning"] });
+    const u = await stegKategorier(plan([bara]), wix, false);
+    expect(u.ok).toBe(false);
+    expect(u.avbrutet).toMatch(/bara avdelningen.*1a2b3c4d.*ingenting skrivet/i);
+    expect(anrop.some((a) => a.sokvag.includes("add-items"))).toBe(false);
+    const undantagen = { ...bara, katUndantag: [{ kat: "Hem & Inredning", skal: "provet: ingen underkategori passar" }] };
+    expect((await stegKategorier(plan([undantagen]), fakeWix(() => KATEGORIER).wix, true)).ok).toBe(true);
+  });
+
   // Runda S20: Verktyg & Hemmafix är upplöst. Wix behåller den som dold, så
   // namnet finns kvar i trädet, och varan hade hamnat i en sida ingen ser.
   it("☠️ en upplöst kategori stoppar planen när den är dold, och säger vart varan ska", async () => {
@@ -483,10 +496,10 @@ describe("stegKategorier", () => {
   });
 
   it("kopplar per kategori med Wix Stores app-id, och ALREADY_EXISTS räknas som kopplad", async () => {
-    const andra = produkt({ kort: "2b3c4d5e", pid: "2b3c4d5e-0000-4000-8000-000000000001", slug: "andra", sku: "FP-andra", kat: ["Hem & Inredning", "Möbler"] });
+    const andra = produkt({ kort: "2b3c4d5e", pid: "2b3c4d5e-0000-4000-8000-000000000001", slug: "andra", sku: "FP-andra", kat: ["Mattor", "Speglar"] });
     const { wix, anrop } = fakeWix((a) => {
       if (a.sokvag.endsWith("/query")) return KATEGORIER;
-      if (a.sokvag.includes("kat-hem")) {
+      if (a.sokvag.includes("kat-mattor")) {
         return {
           results: [
             { itemMetadata: { item: { catalogItemId: produkt().pid }, success: true } },
@@ -500,15 +513,15 @@ describe("stegKategorier", () => {
     const u = await stegKategorier(plan([produkt(), andra]), wix, false);
     expect(u.ok).toBe(true);
     expect(u.sammanfattning).toBe("3 av 3 rader kopplade");
-    const hem = anrop.find((a) => a.sokvag === "/categories/v1/bulk/categories/kat-hem/add-items");
-    expect(hem?.kropp).toEqual({
+    const mattor = anrop.find((a) => a.sokvag === "/categories/v1/bulk/categories/kat-mattor/add-items");
+    expect(mattor?.kropp).toEqual({
       items: [
         { catalogItemId: produkt().pid, appId: WIX_STORES_APP_ID },
         { catalogItemId: andra.pid, appId: WIX_STORES_APP_ID },
       ],
       treeReference: { appNamespace: "@wix/stores" },
     });
-    expect(u.rader.find((r) => r.kort === "2b3c4d5e" && r.kat === "Hem & Inredning")).toMatchObject({ ok: true, redan: true });
+    expect(u.rader.find((r) => r.kort === "2b3c4d5e" && r.kat === "Mattor")).toMatchObject({ ok: true, redan: true });
   });
 
   it("en rad utan utfall är ett fel, inte en tyst framgång", async () => {
@@ -648,7 +661,7 @@ describe("stegVerifiera", () => {
           settings: { keywords: [] },
         },
         media: { itemsInfo: { items: p.media } },
-        directCategoriesInfo: { categories: [{ id: "kat-hem" }, { id: "all-products" }] },
+        directCategoriesInfo: { categories: [{ id: "kat-mattor" }, { id: "all-products" }] },
         variantsInfo: {
           variants: [{ id: p.variantId, sku: p.sku, visible: true, price: { actualPrice: { amount: "819" } } }],
         },
@@ -768,7 +781,7 @@ describe("publiceringsspärren i text- och verifieringssteget (steg 7)", () => {
           settings: { keywords: [] },
         },
         media: { itemsInfo: { items: p.media } },
-        directCategoriesInfo: { categories: [{ id: "kat-hem" }] },
+        directCategoriesInfo: { categories: [{ id: "kat-mattor" }] },
         variantsInfo: { variants: [{ id: p.variantId, sku: p.sku, visible: true }] },
         ...over,
       },

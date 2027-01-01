@@ -83,6 +83,16 @@ Hela rundan är provad åt båda hållen mot en låtsas-Wix med alla 15 354 rikt
 ☠️ Räkna om planen samma natt. Andra chattar publicerar och slår ihop varor varje dag. Fler
 än två procent försvunna varor stoppar körningen.
 
+☠️ **Flytta FÖRE butikens deploy när inga sidor är nya.** Bygget läser varulistan en gång, och
+kategorisidorna, menyn och flödena lever på den kopian tills den är en timme gammal
+(`lib/katalog-alder.ts` i butiken). Den 1 januari 2027 byggdes butiken 02:04 UTC och flytten skrevs
+02:06–02:10. Varusidornas brödsmula stämde direkt. Kategorilistorna bytte först efter en timme,
+och de som då byggdes om på en server med den gamla listan i minnet först ett varv till. Googles
+flöde byggdes om 02:37 ur samma kopia och fick det nya i nästa varv, 04:37. Läst 04:10 och 04:40:
+alla 126 nya platser på kategorisidorna syns, de 54 borttagna är borta, och ingen vara visar sin
+gamla kategori i flödet. Med flytten först hade allt stämt när sidorna kom ut. Ordningen skapa,
+till, [deploy], bort gäller bara när en ny sida behövs.
+
 Rättar du en enstaka vara räcker `kategori-bort.yml` (högst 30 rader).
 
 ## Kategorikollen
@@ -112,6 +122,30 @@ dieselpumpar som bara stod i verkstadsutrustning.
   koll utan att ha räknat vilka kategorier den faktiskt prövar.
 
 Flytten är runda S21 (`tools/polish-assets/runda-s21-fel-hylla`): 129 varor, inga nya sidor.
+Körd 2027-01-01 kl. 03:06–03:10 svensk tid: 189 länkar till, 82 bort, 0 fel. Hela butiken lästes
+före och efter: 129 av 129 ligger rätt, ingen annan vara är ändrad och ingen saknar kategori.
+
+Kollen efteråt: 70 varor. 69 är undantagen ovan och en är ny, en fatpump med handvev som
+publicerades den 30 december under Verkstadsutrustning och borde stå under Pumpar som de fem
+andra. Den kom till efter listan, så den är inte flyttad. **Kör kollen efter varje
+publiceringsrunda**, inte bara efter en flytt.
+
+### ☠️ Fyra varor låg bara i avdelningen, och kollen såg dem inte (2027-01-01)
+
+Fyra linjära ställdon låg i Verktyg & Maskiner utan underkategori. De syntes i avdelningens lista
+men på ingen underkategorisida, och brödsmulan blev två steg. Kollen räknade bara varor vars namn
+pekar ut en kategori, och ingen regel nämnde ställdon. Jag skrev samma natt att ingen vara saknar
+kategori. Det stämde för kategorier, inte för underkategorier.
+
+- **Poleringen stoppar det nu.** 67 av 4 487 varor i planerna har publicerats med bara en
+  avdelning. Kategoristeget skriver ingenting förrän planen har en synlig underkategori, eller
+  avdelningen är undantagen i `katUndantag` med ett skäl (`saknarUnderkategori` i
+  `lib/polish/typkategori.ts`).
+- **Kollen räknar dem.** `utanUnderkategori` i svaret ska vara 0. Det kräver ingen regel per sort,
+  så det fångar också sorter som ingen har tänkt på.
+- Ställdon har fått en egen regel (El & installation).
+
+De fyra och fatpumpen ovan flyttas i `tools/polish-assets/runda-s22-utan-underkategori`.
 
 ☠️ Till runda S20 hade motorn en kopia av butikens brödsmuleregel. Kopian byttes 2026-11-05,
 men butikens PR 860 släpptes aldrig, så kollen mätte i två månader en regel som inte fanns.

@@ -120,7 +120,7 @@ export function byggRestockMejl(input: RestockMejlInput): RestockMejl {
   </tr>`
     : "";
 
-  const html = `<p style="margin:0 0 6px 0;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:${b.orange2};">Tillbaka i lager</p>
+  const html = `<p style="margin:0 0 6px 0;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:${b.cta};">Tillbaka i lager</p>
 <h1 style="margin:0 0 8px 0;font-size:24px;font-weight:800;line-height:1.25;color:${b.ink};">Nu finns den igen!</h1>
 <p style="margin:0 0 14px 0;font-size:15px;line-height:1.55;color:${b.ink};">${e(intro)}</p>
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:${b.warm};border:1px solid ${b.line};border-radius:12px;margin:16px 0;">

@@ -20,7 +20,7 @@ import { escapeHtml } from "./html";
 
 export const KUND_BRAND = {
   orange: "#F47A35",
-  orange2: "#E5681F",
+  /** Text, länkar och knappar. Den ljusa orangen är bara till ytor: som text är den för svag. */
   cta: "#C2410C",
   char: "#222018",
   warm: "#FFF6EF",
@@ -33,6 +33,7 @@ export const KUND_BRAND = {
   siteUrl: "https://www.fyndplats.se",
   supportEmail: "info@fyndplats.com",
   supportPhone: "+46 73 663 09 90",
+  adress: "Bergviksgatan 10, 152 44 Södertälje",
   instagram: "https://www.instagram.com/fyndplats/",
   facebook: "https://www.facebook.com/profile.php?id=100089607278056",
 } as const;
@@ -59,7 +60,7 @@ const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica 
 export function wrapInKundShell(bodyHtml: string, forhandstext: string): string {
   const b = KUND_BRAND;
   const footerText = `margin:4px 0;font-size:13px;line-height:1.5;color:${b.muted};`;
-  const footerLink = `color:${b.orange2};text-decoration:none;font-weight:600;`;
+  const footerLink = `color:${b.cta};text-decoration:none;font-weight:600;`;
   return `<!doctype html>
 <html lang="sv">
 <head>
@@ -91,13 +92,14 @@ export function wrapInKundShell(bodyHtml: string, forhandstext: string): string 
           <tr>
             <td align="center" style="background:#fafafa;padding:28px 28px 32px 28px;border-top:1px solid ${b.line};font-family:${FONT};">
               <p style="${footerText}font-weight:700;color:${b.ink};margin-bottom:8px;">Behöver du hjälp?</p>
-              <p style="${footerText}">Mejla <a href="mailto:${b.supportEmail}" style="${footerLink}">${b.supportEmail}</a> eller ring <a href="tel:${b.supportPhone.replace(/\s+/g, "")}" style="${footerLink}white-space:nowrap;">${b.supportPhone}</a></p>
+              <p style="${footerText}">Mejla <a href="mailto:${b.supportEmail}" style="${footerLink}">${b.supportEmail}</a> eller ring <a href="tel:${b.supportPhone.replace(/\s+/g, "")}" style="${footerLink}white-space:nowrap;">${b.supportPhone.replaceAll(" ", "&nbsp;")}</a></p>
               <p style="margin:12px 0 8px 0;font-size:13px;">
                 <a href="${b.instagram}" style="${footerLink}margin-right:16px;">Instagram</a>
                 <a href="${b.facebook}" style="${footerLink}">Facebook</a>
               </p>
               <hr style="border:0;border-top:1px solid ${b.line};margin:18px 0 14px 0;" />
-              <p style="${footerText}font-size:12px;">Fyndplats · <a href="${b.siteUrl}" style="${footerLink}">www.fyndplats.se</a></p>
+              <p style="${footerText}font-size:12px;">Fyndplats · ${b.adress}</p>
+              <p style="${footerText}font-size:12px;"><a href="${b.siteUrl}" style="${footerLink}">www.fyndplats.se</a></p>
             </td>
           </tr>
         </table>
@@ -113,6 +115,7 @@ export function kundSidfotText(): string {
   const b = KUND_BRAND;
   return [
     `Behöver du hjälp? Mejla ${b.supportEmail} eller ring ${b.supportPhone}.`,
-    "Fyndplats · www.fyndplats.se",
+    `Fyndplats · ${b.adress}`,
+    "www.fyndplats.se",
   ].join("\n");
 }

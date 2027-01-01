@@ -54,20 +54,17 @@ function toPublic(r: StoredReview): CustomerReviewPublic {
 export async function GET() {
   try {
     const store = getReviewStore();
-    const rader: StoredReview[] = [];
-    let kapad = false;
-    for (const status of VISIBLE_STATUSES) {
-      const delar = await store.listByStatus(status);
-      // ☠️ Ett tak ska synas, aldrig kapa tyst (butikens CLAUDE.md). Listan
-      // går nyast först, så egna omdömen — de nyaste — hamnar sist utanför;
-      // men äldre egna rader kan ramla bort när importerna växer förbi taket.
-      if (delar.length >= MAX_LIST_ALL) kapad = true;
-      rader.push(...delar);
-    }
+    // ☠️ BARA KUNDERNAS RADER, filtrerade i lagret (2027-01-01). Förut hämtades de
+    // 5 000 nyaste synliga av ALLA omdömen och kundernas letades upp bland dem. Med
+    // fler importer än så hade de äldre egna fallit ur flödet, och Google läser en
+    // rad som saknas som ett borttaget omdöme.
+    const rader = await store.listBySource("customer");
+    // Ett tak ska synas, aldrig kapa tyst (butikens CLAUDE.md).
+    const kapad = rader.length >= MAX_LIST_ALL;
     if (kapad) {
-      console.error(`[api/review-customer] listByStatus slog i taket (${MAX_LIST_ALL}) — äldre egna omdömen kan saknas. Filtrera på source i frågan.`);
+      console.error(`[api/review-customer] kundernas omdömen slog i taket (${MAX_LIST_ALL}): de äldsta saknas i flödet.`);
     }
-    const egna = rader.filter(isCustomerReview).map(toPublic);
+    const egna = rader.filter((r) => isCustomerReview(r) && VISIBLE_STATUSES.includes(r.status)).map(toPublic);
     // Stabil ordning: nyast först, sedan id. Flödet ska se likadant ut mellan
     // två hämtningar när inget ändrats.
     egna.sort((a, z) => (z.date ?? "").localeCompare(a.date ?? "") || a.reviewIdAE.localeCompare(z.reviewIdAE));

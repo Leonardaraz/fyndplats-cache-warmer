@@ -116,6 +116,12 @@ snippets vill ha betyg från sajtens egna användare. Sätt `=on` först när da
 förstahands (Trustpilot Product Reviews / egna kundrecensioner). Se
 `lib/review-schema.ts` i butiksrepot.
 
+Kundernas egna omdömen går däremot till Google, i butikens flöde `/feed/produktrecensioner.xml`.
+Underlaget är `/api/review-customer`. ☠️ Rutten läser bara `source = "customer"`, filtrerat i
+lagret. Till 2027-01-01 hämtade den de 5 000 nyaste av alla synliga omdömen och letade bland
+dem. Taket slog i, och med fler importer hade kundernas äldre omdömen fallit ur flödet. Alla 28
+var med när det upptäcktes. `route.test.ts` fäller det.
+
 ### Översättningen görs i chatten — DeepL är borttaget (2026-08-19)
 
 Kedjan har **ingen översättningstjänst** längre. `lib/translate/` finns inte;
