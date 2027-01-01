@@ -320,7 +320,9 @@ const VARIATION = 0.6;
  *     inget annat finns,
  *   • två nästan likadana förslag trängs inte.
  * Kan returnera färre än `limit` (anroparen visar blocket först vid två).
- * Med `minstaLikhet` räknas bara varor vars namn är minst så lika.
+ * Med `minstaLikhet` räknas bara varor vars namn är minst så lika. `utom` är
+ * id på varor som inte ska föreslås, fast katalogen har dem i lager
+ * (forslagILager i lib/slut-forslag.ts).
  *
  * Alla platser går till liknande varor, som rubriken lovar. En tvingad sista
  * plats för "något annat ur samma kategorier" prövades och togs bort
@@ -329,7 +331,7 @@ const VARIATION = 0.6;
  * förslagen sämre på tre och bättre på en. Varor som hör ihop, som stolar
  * till ett bord, hör hemma i en egen rad med egen rubrik.
  */
-export function pickRelated(p: Product, all: Product[], limit = 4, minstaLikhet = 0): Product[] {
+export function pickRelated(p: Product, all: Product[], limit = 4, minstaLikhet = 0, utom?: ReadonlySet<string>): Product[] {
   const d = likhetsdata(all);
   const vek = (x: Product) => vektorFor(x, d);
   const djurFor = (x: Product) => d.djur.get(x.slug) ?? djurslag(x.name);
@@ -343,7 +345,7 @@ export function pickRelated(p: Product, all: Product[], limit = 4, minstaLikhet 
   const kandidater: Kandidat[] = [];
   const sedda = new Set<string>([p.slug]);
   for (const x of all) {
-    if (!x.inStock || sedda.has(x.slug)) continue;
+    if (!x.inStock || sedda.has(x.slug) || utom?.has(x.id)) continue;
     sedda.add(x.slug);
     const xs = new Set((x.collectionIds || []).filter((c) => !d.universal.has(c)));
     let affinitet = 0;

@@ -23,12 +23,15 @@ import { attachRatings } from "./review-aggregates";
 import { currentDayMs, orderRecommended, topparPerSortering, type Sortering } from "./sort-products";
 import { universalCollectionIds } from "./related-pick";
 import { produkterIKategorin } from "./bara-i-underkategorin";
-import { slutsaldaIKategorinAv, slutsaldaUtanKategorisidaAv, utanKategorisidaAv } from "./slutsalda-lankar";
+import { arDelPaSidan } from "./feed/djupare-kategori";
+import { slutsaldaIKategorinAv, slutsaldaUtanKategorisidaAv, utanKategorisidaAv, utanUnderkategoriAv } from "./slutsalda-lankar";
+import { categoryIndexable, seoAntalPerKategori } from "./category-threshold";
 import { saleProducts } from "./rea";
 import { listOversikt, type ListOversikt } from "./list-overview";
 import { listaUrl, type ListNyckel } from "./list-key";
 import { specOversikt, type FacettDef, type Nyckel, type SpecFacett } from "./spec-facets";
 import { facetterFor } from "./spec-config";
+import { moderFor } from "./typsidor";
 
 export type { ListNyckel };
 
@@ -77,6 +80,14 @@ export async function ordnaLista(list: Product[], dagMs: number): Promise<Produc
 }
 
 /**
+ * Kategorisidans lista i "Rekommenderat". På sidorna för en sorts vara (pergolor,
+ * gungställningar) märks beslag, dukar och överdrag, så att varan själv kommer först.
+ */
+export async function ordnaKategorin(list: Product[], slug: string, dagMs: number): Promise<Product[]> {
+  return ordnaLista(list.map((p) => (arDelPaSidan(slug, p.name) ? { ...p, sist: true } : p)), dagMs);
+}
+
+/**
  * Hela listan för en nyckel, ordnad — det /api/lista svarar med. null när
  * nyckeln inte motsvarar någon sida.
  */
@@ -88,7 +99,7 @@ export async function listaFor(nyckel: ListNyckel, dagMs: number): Promise<Produ
   const collections = await getCollections();
   const active = collections.find((c) => c.slug === slug);
   if (!active) return null;
-  return ordnaLista(dedupeProducts(kategoriProdukter(active, collections, produkter)), dagMs);
+  return ordnaKategorin(dedupeProducts(kategoriProdukter(active, collections, produkter)), active.slug, dagMs);
 }
 
 /**
@@ -96,7 +107,10 @@ export async function listaFor(nyckel: ListNyckel, dagMs: number): Promise<Produ
  * Tom för listor över hela sortimentet.
  */
 export function specDefsFor(active: Collection, collections: Collection[]): FacettDef[] {
-  const foraldrar: string[] = [];
+  // En typsida (lib/typsidor.ts) ärver sin samling före avdelningen:
+  // Bäddsoffor får soffornas filter, inte hela Möblers.
+  const moder = moderFor(active, collections);
+  const foraldrar: string[] = moder ? [moder.slug] : [];
   let c: Collection | undefined = active;
   for (let i = 0; i < 5 && c?.parentId; i++) {
     c = collections.find((x) => x.id === c!.parentId);
@@ -201,6 +215,18 @@ export function listaForSidan(
  */
 export function utanKategorisida(products: Product[], collections: Collection[]): Product[] {
   return utanKategorisidaAv(products, collections);
+}
+
+/**
+ * Raderna i kategorisidans A–Ö-lista: allt på en underkategori, och på en
+ * avdelning bara det som ingen underkategori listar (lib/slutsalda-lankar.ts).
+ * `listade` är forListings(alla), samma mängder som robots-taggen räknar på.
+ */
+export function utanUnderkategori(rader: Product[], active: Collection, collections: Collection[], listade: Product[], alla: Product[]): Product[] {
+  // De flesta sidor är underkategorier och listar allt: räkna inte hela katalogen för dem.
+  if (active.parentId || rader.length === 0) return rader;
+  const antal = seoAntalPerKategori(listade, alla, collections);
+  return utanUnderkategoriAv(rader, active, collections, (id) => categoryIndexable(antal.get(id) || 0));
 }
 
 /** Kategorins slutsålda produkter, till listan "Slut i lager just nu" (lib/slutsalda-lankar.ts). */

@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   LAGER_BIT_BYTE,
@@ -18,8 +18,9 @@ import {
   sattIhop,
   sparaKopia,
 } from "./flodeslager.ts";
-import { KOMPRIMERADE_FLODEN } from "./prisjakt-svar.ts";
 import { HEMLIGA_FLODEN } from "./hemlig-adress.ts";
+
+const ROT_APP = join(import.meta.dirname, "..", "..", "app");
 
 /**
  * Ett lager som beter sig som Runtime Cache: värdet går genom JSON, en post
@@ -223,7 +224,7 @@ describe("åldern", () => {
 describe("listorna", () => {
   it("bara komprimerade och hemliga flöden sparas: Google, PriceRunner, Pinterest och GoWish, inte produktflödet", () => {
     // PriceRunner- och GoWish-flödet har bara sina hemliga adresser sedan 2026-11-26.
-    for (const fil of LAGRADE_FLODEN) assert.ok((KOMPRIMERADE_FLODEN as readonly string[]).includes(fil) || Object.hasOwn(HEMLIGA_FLODEN, fil), fil);
+    for (const fil of LAGRADE_FLODEN) assert.ok(existsSync(join(ROT_APP, "feed", fil, "route.ts")) || Object.hasOwn(HEMLIGA_FLODEN, fil), fil);
     assert.deepEqual([...LAGRADE_FLODEN], ["google.xml", "pricerunner.xml", "pinterest.xml", "gowish.xml"]);
     for (const fil of LAGRADE_FLODEN) assert.ok(arLagratFlode(fil), fil);
     assert.ok(!arLagratFlode("products.xml"));
@@ -257,9 +258,6 @@ describe("listorna", () => {
       assert.match(rutt, /if \(request\) \{\n    const kopia = await anvandbarKopia\(/, `${fil}: utan anrop byggs flödet alltid`);
       assert.match(rutt, /if \(request && !arTomtFlode\(xml\)\) sparaEfterSvaret\(/, fil);
     }
-    const gz = las("app", "feed", "gz", "[fil]", "route.ts");
-    assert.match(gz, /const kopia = await anvandbarKopia\(fil, request, `\/feed\/gz\/\$\{fil\}`\);/);
-    assert.match(gz, /sparaEfterSvaret\(fil, `\/feed\/gz\/\$\{fil\}`, byggd, xml, gz\);/);
     const hemlig = las("app", "feed", "[fil]", "route.ts");
     assert.match(hemlig, /const kopia = await anvandbarKopia\(PRISJAKT_HEMLIG_KOPIA, request, NAMN\);/);
     assert.match(hemlig, /sparaEfterSvaret\(PRISJAKT_HEMLIG_KOPIA, NAMN, byggd, xml\);/);

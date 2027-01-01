@@ -2,103 +2,100 @@
 title: "Husdjursägarens guide: så håller du hund och katt friska, aktiva och trygga"
 seo_title: "Husdjursguide: frisk & trygg hund och katt"
 slug: husdjursguide-hund-och-katt
-meta_description: "En komplett guide till att sköta om hund och katt – mat, pälsvård, klor, lek och promenader, plus utvalda favoriter hos Fyndplats."
+meta_description: "Ny hund eller katt hemma? Så ordnar du mat, vatten, sovplats, pälsvård och lek, med mått att gå efter och råd för valpen, innekatten och den gamla hunden."
 category: Husdjur
+butikskategori: husdjur
 publish_date: 2026-05-25
-cover: https://static.wixstatic.com/media/b379ce_6ac254af21c547408983b706aa9b184e~mv2.jpeg
-alt: "Husdjursägarens guide: så håller du hund och katt friska, aktiva och trygga"
+updated_date: 2026-12-26
+cover: https://static.wixstatic.com/media/b379ce_0d59b7fda39143d18c0358d550778d64~mv2.jpg/v1/crop/x_0,y_522,w_2000,h_1050/fill/w_1200,h_630,al_c,q_85/file.jpg
+alt: "En röd katt på en husdjurstrappa och en mops på mattan bredvid soffan"
+cover_vara: /produkt/husdjurstrappa-mork-2-steg
+cover_varunamn: "Hopfällbar husdjurstrappa i två steg"
 ---
 
 # Husdjursägarens guide: så håller du hund och katt friska, aktiva och trygga
 
-Ett husdjur ger sällskap, rutiner och massor av glädje – men en trygg och frisk fyrbening kräver också rätt omvårdnad och rätt utrustning. Oavsett om du precis skaffat hund eller katt, eller bara vill ge ditt djur en bättre vardag, går vi här igenom det viktigaste: mat, pälsvård, klor, lek och promenader – med konkreta tips och utvalda favoriter ur vårt sortiment.
+En hund eller katt behöver inte många saker. Den behöver mat i lagom mängd, en egen sovplats, något att göra och någon som märker när den inte mår bra. Här är det viktigaste, för dig som just fått hem en fyrbent vän och för dig som haft en länge.
 
-## Mat och matdags
+> **Kort svar:** Väg maten. Ge djuret en sovplats där det kan ligga utsträckt. Lek en stund varje dag, också med innekatten. Och se till att djuret är märkt och registrerat innan det är 4 månader, för det säger lagen.
 
-Hur djuret äter är nästan lika viktigt som vad det äter. Många hundar och katter sätter i sig maten alldeles för fort, vilket kan ge magbesvär och i värsta fall uppkastningar. En skål som tvingar djuret att äta långsammare löser problemet och gör samtidigt måltiden till en liten hjärngympa.
+## Mat och vatten
 
-- Långsam hundskål med roterande boll – 170,99 kr · Se produkten →
+Många husdjur blir tunga för att skålen fylls på ögonmått. Väg upp dagens mat på morgonen och ta godiset ur samma mängd. Portionen på påsen är ett riktmärke, så känn efter på revbenen: de ska gå att känna, men inte synas.
 
-## Päls och pälsvård
+- **Hunden äter för fort?** Dela upp maten i två eller tre mål, eller strö ut den på en matta så att den får leta.
+- **Stor hund?** Då är en skål på golvet låg. [Matstationen](/produkt/matstation-hund-forvaring-hojdjusterbar) ställs på 16,5, 24 eller 32,5 cm.
+- **Katten dricker lite?** Många katter föredrar rinnande vatten. En [vattenfontän](/produkt/vattenfontan-katt-2-5-liter-rostfritt) på 2,5 liter räcker en katt i flera dagar.
+- **Oregelbundna tider?** En [foderautomat](/produkt/foderautomat-4-liter-wifi-app) ger samma portion vid samma klockslag, också när du är sen hem.
 
-Regelbunden borstning håller pälsen fri från trassel, minskar lossnande hår i hemmet och ger dig en chans att upptäcka fästingar, sår eller knölar tidigt. Korthåriga djur klarar sig med någon gång i veckan, medan långhåriga ofta behöver borstas varje dag under fällningsperioder.
+[![Matstation med två skålar, tyglåda och hylla för foder](https://static.wixstatic.com/media/b379ce_642a6c3684fe427bbfb02020ea3d2be5~mv2.jpg)](/produkt/matstation-hund-forvaring-hojdjusterbar "Matstation i tre höjder →")
+[![Röd katt som ligger bredvid en vattenfontän i rostfritt stål](https://static.wixstatic.com/media/b379ce_4e67ceda6fb94847964760131735a76e~mv2.jpg)](/produkt/vattenfontan-katt-2-5-liter-rostfritt "Vattenfontän 2,5 liter →")
+[![Katt som äter ur en foderautomat i ett ljust rum](https://static.wixstatic.com/media/b379ce_94bb5b2b0a124fa7a142183cffa02850~mv2.jpg)](/produkt/foderautomat-4-liter-wifi-app "Foderautomat 4 liter →")
 
-- Pälsborste för Hund & Katt – Rostfri Underullsborste – 106,99 kr · Se produkten →
-- Pälsborttagningshandske för Husdjur – 120,99 kr · Se produkten →
+## Sovplatsen
 
-## Klor och daglig hygien
+Mät hunden från nosen till svansroten medan den står. Bädden ska vara minst så lång, och gärna 20 cm till för den som sover utsträckt. En hund på 30 kg får plats i [hundbädden på 96 cm](/produkt/hundbadd-96-cm-petrol), som har en sittyta på 80 × 50 cm. Drar det längs golvet är en [hundsoffa](/kategori/hundbaddar-hundsoffor) på ben varmare.
 
-För långa klor är obekväma och kan påverka hur djuret går. Klipp eller fila lite i taget och undvik den känsliga delen med blodkärl (det rosa partiet på ljusa klor). En tyst, elektrisk filare gör många djur lugnare än en klippare – ljudet och vibrationen skrämmer mindre.
+Katten vill se utan att synas. En plats högt upp slår nästan alltid en korg på golvet. [Klöstunnan på 101 cm](/produkt/klostunna-101-cm-steg) har tre hålor att gömma sig i och en bädd överst, för katter upp till 6 kg. Hur du väljer höjd och golvyta står i [guiden till klösträd](/blogg/klostrad-kopguide-2026).
 
-- Elektrisk Klovård för Hund & Katt – Tyst Nagelfil – 187,99 kr · Se produkten →
+[![Golden retriever i en blå hundbädd framför en soffa](https://static.wixstatic.com/media/b379ce_7e1bce8f599f479ca47ccc019acaff35~mv2.jpg)](/produkt/hundbadd-96-cm-petrol "Hundbädd 96 cm →")
+[![Hund som ligger i en grå hundsoffa på träben](https://static.wixstatic.com/media/b379ce_fabc38ec903d46fbb18de8e036bb8118~mv2.jpg)](/produkt/hundsoffa-sammet-102-cm "Hundsoffa 102 cm →")
+[![Katt överst på en klöstunna med tre hålor](https://static.wixstatic.com/media/b379ce_c584166145bb49749ded6d63b6e87754~mv2.jpg)](/produkt/klostunna-101-cm-steg "Klöstunna 101 cm →")
 
-## Lek och aktivering
+## Päls, klor och tänder
 
-Ett uttråkat djur blir lätt stressat eller stökigt. Daglig aktivering är särskilt viktigt för innekatter, som annars saknar utlopp för jaktinstinkten. Variera gärna mellan leksaker djuret kan använda själv och sådant ni gör tillsammans.
+- **Borsta** en korthårig hund eller katt någon gång i veckan, och en långhårig varje dag när den fäller. Då hittar du också fästingar, sår och knölar i tid.
+- **Klipp klorna** lite i taget. I ljusa klor syns pulpan som en rosa kärna, och den ska du inte komma åt. Är klorna mörka tar du bara den yttersta spetsen.
+- **Borsta tänderna** med tandkräm för djur. Vanlig tandkräm ska de inte ha.
+- **Arbeta i rätt höjd.** Ett [trimbord](/produkt/trimbord-hund-hopfallbart-slingor) sparar din rygg och gör att en liten eller medelstor hund står stilla.
 
-### För katten
+## Något att göra varje dag
 
-- Speedy Tail 2.0 – Interaktiv Kattleksak – 107,99 kr · Se produkten →
-- Interaktiv Kattkanon med Färgglada Bollar – 180,99 kr · Se produkten →
+**Hunden** bör komma ut minst var sjätte timme på dagen, och valpar och gamla hundar oftare. Det rådet kommer från Jordbruksverket. Men en promenad är inte allt. Tio minuters letande efter godis kan trötta ut en hund mer än en halvtimme i koppel. Vill du träna mer på gräsmattan har [agilitysetet](/produkt/agilityset-hund-8-delar-tunnel-300-cm) hopphinder, ring, slalom och en tunnel på 300 cm. När det regnar finns [tolv övningar för inomhusbruk](/blogg/aktivera-hunden-inomhus).
 
-### För hunden
+**Innekatten** ska få jaga. Fem minuter med ett spö, några gånger om dagen, räcker långt. Sluta med att katten får fånga bytet, och ge maten direkt efteråt. Då följer leken samma ordning som i naturen: jaga, äta, sova.
 
-- Mjuk Anka-leksak för Hund – Plysch Tuggleksak – 183,99 kr · Se produkten →
+## Ut på resa
 
-## Promenad, koppel och utflykter
+- **I bilen** ska djuret sitta fast, i bur eller sele. Lös hund i kupén är farligt för er alla vid en inbromsning.
+- **Upp i bagageutrymmet:** en [hopfällbar ramp](/produkt/hundramp-bil-fyrfaldig-aluminium-180-cm) på 180 cm skonar leder och din rygg, för hundar upp till 50 kg. Till soffan och sängen finns [hundtrappor och hundramper](/kategori/hundtrappor-hundramper).
+- **Längre dagar:** en [hundvagn](/kategori/hundvagnar) låter en gammal eller nyopererad hund följa med hela vägen.
 
-Rätt utrustning gör promenaden tryggare för er båda. En väl sittande sele fördelar trycket bättre än ett halsband och skonar nacken, och reflexer är ett måste under den mörka delen av året. Glöm inte bajspåsar – och för katter eller smådjur kan en luftig bärväska göra utflykter och vetbesök betydligt lugnare.
+[![Hund som går nerför en ramp från ett bagageutrymme](https://static.wixstatic.com/media/b379ce_e1d8f2ae713b44f7ac978c3986b05feb~mv2.jpg)](/produkt/hundramp-bil-fyrfaldig-aluminium-180-cm "Hundramp för bil, 180 cm →")
+[![Golden retriever som sitter i en grå hundvagn i en park](https://static.wixstatic.com/media/b379ce_a108ac749cdb48bb961c458f63e6a8ed~mv2.jpg)](/produkt/hundvagn-fyra-hjul-lankbroms-natfonster-70-kg "Hundvagn, tål 70 kg →")
+[![Hund som springer slalom i ett agilityset på en gräsmatta](https://static.wixstatic.com/media/b379ce_04f007e2a58a448ba639e27adac638db~mv2.jpg)](/produkt/agilityset-hund-8-delar-tunnel-300-cm "Agilityset, 8 delar →")
 
-- Hundsele med Koppel – Bekväm Västsele – 102,99 kr · Se produkten →
-- Reflekterande Hundkoppel med Stötdämpning – 207,99 kr · Se produkten →
-- Genomskinlig Katt-ryggsäck med Ventilation – 499,99 kr · Se produkten →
+## När djuret blir äldre
 
-## Tänk på hälsa och trygghet
+Stela leder märks ofta först på det djuret slutar göra. Hunden tvekar vid bilen, och katten hoppar inte längre upp i fönstret. En [trappa med två steg](/produkt/husdjurstrappa-mork-2-steg) hjälper katter och små hundar upp till ungefär 7 kg att komma upp i soffan själva. Halkmattor på blanka golv gör stor skillnad för en stor hund. Boka tid hos veterinären om något ändras snabbt.
 
-Utöver rätt prylar finns några saker som lägger grunden för ett långt och friskt djurliv:
+## Det här säger lagen
 
-- Regelbundna vetbesök. Boka kontroll minst en gång om året och håll vaccinationer aktuella.
-- ID-märkning och registrering. Ett chippat och registrerat djur har mycket större chans att hitta hem om det kommer bort.
-- Introducera nytt i lugn takt. Ny utrustning, sele eller bärväska – låt djuret vänja sig stegvis och koppla det till något positivt.
-- Håll koll på vikten. Övervikt är vanligt och påverkar både leder och livslängd. Aktivering och rätt portioner gör stor skillnad.
+- **Märkning:** hundar och katter ska märkas med mikrochip eller tatuering innan de är 4 månader. Undantaget är katter födda före 2008.
+- **Registrering:** du registrerar djuret hos Jordbruksverket, också det innan det är 4 månader. Det gäller även innekatter.
 
-Observera att det här är allmänna råd – vid sjukdom, skada eller oro för djurets hälsa ska du alltid kontakta en veterinär.
+Så gör du står hos Jordbruksverket, för [hundar](https://jordbruksverket.se/djur/hundar-katter-och-smadjur/hundar/mark-och-registrera-hundar) och för [katter](https://jordbruksverket.se/djur/hundar-katter-och-smadjur/katter/marka-och-registrera-katter).
 
-## Allt för husdjuret hos Fyndplats
+Råden här är allmänna. Vid sjukdom, skada eller oro ringer du en veterinär.
 
-Hos oss hittar du noga utvalda produkter för hund, katt och smådjur – från mat och pälsvård till lek och promenad, med leverans i hela Sverige.
-
-Se hela vårt husdjurssortiment här →
-
-## Få fler tips och nyheter
-
-Vill du ha fler guider och våra nyheter först? Prenumerera på Fyndplats nyhetsbrev, så landar tipsen och de senaste favoriterna direkt i din inkorg.
-
-## Utforska mer hos Fyndplats
-
-Allt till din fyrbenta vän finns i [Husdjur](/kategori/husdjur) och [Lek & tillbehör](/kategori/lek-tillbehor-for-husdjur). Läs också [Aktivera hunden inomhus](/blogg/aktivera-hunden-inomhus) och [Presenter till hundälskaren](/blogg/presenter-till-hundalskaren).
-
-
-## Vanliga frågor om husdjur
+## Vanliga frågor
 
 ### Hur ofta ska jag borsta min hund eller katt?
 
-Korthåriga djur klarar sig oftast med en gång i veckan, medan långhåriga kan behöva borstas dagligen – särskilt under fällningsperioder på våren och hösten.
+Korthåriga klarar sig med någon gång i veckan. Långhåriga behöver ofta borstas varje dag när de fäller, på våren och hösten.
 
-### Varför ska katten aktiveras inomhus?
+### Behöver en innekatt leka?
 
-Innekatter saknar naturligt utlopp för sin jaktinstinkt. Daglig lek minskar stress, övervikt och stökigt beteende, och stärker bandet mellan er.
+Ja. En katt som aldrig får jaga blir lätt uttråkad, tung eller stökig. Några korta lekstunder om dagen räcker långt.
 
 ### Sele eller halsband till hunden?
 
-En väl sittande sele fördelar trycket över bröstet och skonar nacken, vilket ofta är bättre särskilt för hundar som drar i kopplet eller har känslig hals.
+En sele som sitter rätt fördelar trycket över bröstet och skonar nacken. Den är oftast bättre för hundar som drar, för små hundar och för den som har känslig hals.
 
-### Levererar ni i hela Sverige?
+### Hur stor ska hundbädden vara?
 
-Ja, vi levererar i hela landet. Leveranstiden ser du på varje produkt.
+Mät från nosen till svansroten medan hunden står. Bädden ska vara minst så lång, och gärna 20 cm till.
 
-## Fler guider från Fyndplats
+### Måste min katt vara märkt?
 
-- Leksaker till barn – så väljer du rätt →
-- Bärbar projektor till hemmabio – köpguide →
-- Välkommen till Fyndplats →
+Ja, om den är född 2008 eller senare. Den ska märkas och registreras hos Jordbruksverket innan den är 4 månader, även om den bara är inne.

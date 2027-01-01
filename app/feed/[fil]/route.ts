@@ -108,7 +108,7 @@ function kanInteByggas(): Response {
  */
 async function harlettFlode(flode: HemligtFlode, namn: string, request: Request): Promise<Response> {
   const kopia = await anvandbarKopia(flode, request, namn);
-  if (kopia) return flodessvarUrKopia(kopia, request, { rubriker: { ...NOINDEX } });
+  if (kopia) return flodessvarUrKopia(kopia, { rubriker: { ...NOINDEX } });
 
   const byggd = Date.now();
   let xml: string;
@@ -136,7 +136,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ fil:
   const kopia = await anvandbarKopia(PRISJAKT_HEMLIG_KOPIA, request, NAMN);
   if (kopia) {
     const alderS = (Date.now() - kopia.byggd) / 1000;
-    return flodessvarUrKopia(kopia, request, {
+    return flodessvarUrKopia(kopia, {
       rubriker: { ...NOINDEX, "Cache-Control": `${kopiansCacheControl(alderS)}, ${VID_FEL}` },
     });
   }
@@ -176,5 +176,5 @@ export async function HEAD(request: Request, { params }: { params: Promise<{ fil
   const adress = hemligAdress(fil);
   if (!adress) return ingenFil();
   console.log(`[flode] HEAD ${adress.namn} (${lasare(request)})`);
-  return huvudsvar({ komprimerat: false, kopia: await anvandbartHuvud(adress.kopia), rubriker: { ...NOINDEX } });
+  return huvudsvar({ kopia: await anvandbartHuvud(adress.kopia), rubriker: { ...NOINDEX } });
 }

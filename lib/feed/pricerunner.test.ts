@@ -101,7 +101,16 @@ describe("pricerunnerItem", () => {
   });
 });
 
+const FILM = "\n      <g:video_link>https://video.wixstatic.com/video/b379ce_a/1080p/mp4/file.mp4</g:video_link>";
+
 describe("tillPricerunner", () => {
+  it("får inte produktfilmen, som bara går till Google", () => {
+    const vara = item({ id: "a", price: "249.00" });
+    const med = vara.replace("\n      <g:availability>", `${FILM}\n      <g:availability>`);
+    assert.ok(med.includes("video_link"));
+    assert.equal(tillPricerunner(feed([med]), S), tillPricerunner(feed([vara]), S));
+  });
+
   it("behåller kanalens rubrik, byter beskrivning och filtrerar varorna", () => {
     const out = tillPricerunner(
       feed([
@@ -156,12 +165,10 @@ describe("☠️ PriceRunner-flödet har bara den hemliga adressen", () => {
   const ROT = join(import.meta.dirname, "..", "..");
   const kod = (rel: string) => readFileSync(join(ROT, rel), "utf8");
 
-  it("den öppna adressen är stängd: ingen rutt, ingen komprimerad tvilling, ingen värmning", () => {
+  it("den öppna adressen är stängd: ingen rutt, och jobbet hämtar den inte", () => {
     assert.equal(existsSync(join(ROT, "app/feed/pricerunner.xml")), false);
-    assert.doesNotMatch(kod("lib/feed/prisjakt-svar.ts"), /KOMPRIMERADE_FLODEN = \[[^\]]*"pricerunner\.xml"/);
-    assert.doesNotMatch(kod("next.config.ts"), /komprimeradeFloden = \[[^\]]*"pricerunner\.xml"/);
+    assert.doesNotMatch(kod("next.config.ts"), /\/feed\/pricerunner\.xml/);
     assert.doesNotMatch(kod("lib/flodesvarmning.ts"), /\/feed\/pricerunner\.xml/);
-    assert.doesNotMatch(kod("lib/feed/byggare.ts"), /pricerunner/);
   });
 
   it("flödet byggs och sparas av jobbet och byggs av den hemliga rutten, med samma byggare", () => {

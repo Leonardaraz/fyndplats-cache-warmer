@@ -178,7 +178,16 @@ describe("prisjaktItem", () => {
   });
 });
 
+const FILM = "\n      <g:video_link>https://video.wixstatic.com/video/b379ce_a/1080p/mp4/file.mp4</g:video_link>";
+
 describe("tillPrisjakt", () => {
+  it("får inte produktfilmen, som bara går till Google", () => {
+    const vara = item({ id: "a1", price: "249.00" });
+    const med = vara.replace("\n      <g:availability>", `${FILM}\n      <g:availability>`);
+    assert.ok(med.includes("video_link"));
+    assert.equal(tillPrisjakt(feed([med]), S), tillPrisjakt(feed([vara]), S));
+  });
+
   it("behåller kanalens rubrik, byter beskrivning och filtrerar varorna", () => {
     const out = tillPrisjakt(
       feed([

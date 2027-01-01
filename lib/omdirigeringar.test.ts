@@ -19,6 +19,7 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import nextConfig from "../next.config.ts";
+import { CATEGORY_SEO } from "./category-seo.ts";
 
 const regler = await nextConfig.redirects!();
 const exakta = (r: { source: string }) => !r.source.includes(":");
@@ -106,4 +107,47 @@ test("inget annat i koden heter som den gamla avdelningen", () => {
   assert.deepEqual(cfg.map((rad) => rad.trim()), [
     `{ source: "/kategori/${GAMLA_VERKTYG}", destination: "/kategori/verktyg-maskiner", permanent: true },`,
   ]);
+});
+
+// SEO-rapporten 2026-12-27 (runda S19): 790 gamla adresser ur Search Console
+// följdes steg för steg. 26 var döda, och 210 gick till hela sortimentet.
+test("döda adresser som någon söker sig till går till en liknande vara eller sida", () => {
+  const mal = new Map(regler.map((r) => [r.source, r.destination]));
+  for (const [fran, till] of [
+    ["/produkt/stor-fagelbur", "/produkt/fagelbur-med-lekplats-hjul"],
+    ["/produkt/fagelbur-med-tillbehor", "/produkt/fagelbur-svart-stal-bricka-matlador-76-cm"],
+    ["/produkt/bollkastare-for-hund", "/produkt/bollkastare-hund-tre-kastlangder-sex-bollar"],
+    ["/product-page/baby-pacifier-chain-silicone-pacifier-storage-clip-food-grade-nipple-holder-sili", "/kategori/baby-smabarn"],
+    ["/post/astronaut-stj%C3%A4rnprojektor-2026-s%C3%A5-f%C3%B6rvandlar-du-barnrummet-till-en-galax", "/blogg/stjarnprojektor-kopguide-2026"],
+    ["/sekrestesspolicy", "/sekretesspolicy"],
+    ["/blogg/hobby-for-vuxen", "/blogg/hobby-for-vuxna"],
+  ]) assert.equal(mal.get(fran), till, fran);
+  // Det vi inte säljer svarar ärligt att det inte finns.
+  for (const s of ["/produkt/honat-hast-slow-feeder-pe-flatat", "/produkt/elektrisk-tandborste-sonisk-usb-5-lagen", "/kategori/klockor-solglasogon", "/kategori/smycken"]) {
+    assert.equal(mal.has(s), false, `${s} ska svara 404`);
+  }
+});
+
+test("en utfasad vara med egen kategori når den i ett steg, från båda sina gamla adresser", () => {
+  const mal = new Map(regler.map((r) => [r.source, r.destination]));
+  for (const [slug, till] of [
+    ["handhallen-kladangare", "/kategori/hushallsapparater"],
+    ["speedy-tail-2-0-olika-interaktiv", "/kategori/lek-tillbehor-for-husdjur"],
+    ["duschmunstycke-hogtryck", "/kategori/badrumsrenovering"],
+    ["tuggskyddad-hamsterbur-med-tillbehor-rymlig", "/kategori/hamsterburar-gnagarburar"],
+    ["bladlos-nackflakt", "/blogg/bladlos-nackflakt-kopguide-2026"],
+  ]) {
+    assert.equal(mal.get(`/produkt/${slug}`), till, slug);
+    assert.equal(mal.get(`/product-page/${slug}`), till, `${slug} från den gamla Wix-adressen`);
+  }
+  // Glas och myggdödare säljer vi inte, så de ligger kvar på hela sortimentet.
+  assert.equal(mal.get("/produkt/4-pack-glas-ribbad-design"), "/alla-produkter");
+  assert.equal(mal.get("/produkt/elektrisk-myggdodare-uv"), "/alla-produkter");
+});
+
+test("varje kategori som en regel pekar på finns", () => {
+  const saknas = regler
+    .map((r) => vag(r.destination))
+    .filter((d) => d.startsWith("/kategori/") && !d.includes(":") && !CATEGORY_SEO[d.slice("/kategori/".length)]);
+  assert.deepEqual([...new Set(saknas)], []);
 });

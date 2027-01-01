@@ -2,7 +2,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
-import { KORTASTE_SOKNING, laddaSokIndex, sokIndexHamtat, type SokTraff as Hit } from "../lib/sok-index";
+import { KORTASTE_SOKNING, laddaSokIndex, narSokbilderna, sokIndexHamtat, type SokTraff as Hit } from "../lib/sok-index";
 import { registreradeKategorier, rentNamn, type SokKategori } from "../lib/sok-kategorier";
 import { harPris, inomPris, prisTal, prisText, tolkaPris } from "../lib/sok-pris";
 import { trackSearch } from "../lib/analytics";
@@ -16,6 +16,7 @@ import { rullaDirekt } from "./use-landa-vid-bilder";
 import { lasSokmarke, medSokmarke, utanSokmarke, type Sokmarke } from "../lib/sok-atervand";
 import { arPil, nastaIRutnat } from "../lib/sok-tangenter";
 import type { Fonster } from "../lib/sidminne";
+import { KategoriBild } from "./kategori-bild";
 
 // Hur många förslag vi visar (sökträffar + tomt-fält-lägets populära). 7, inte
 // 8: på mobil täckte Safaris bottenmeny "Visa alla resultat"-knappen när listan
@@ -286,6 +287,9 @@ export function SearchBox({ onNavigate, helskarm = false, bred = false }: {
   //   • `lamnadMed`: tiden i märket som skrevs när kunden senast lämnade
   //     sökläget för en annan sida. Det märket ska stå kvar när sökläget
   //     stängs av sidbytet; alla andra stängningar tar bort märket.
+  // Bilderna i sökfilen kommer efter raderna (lib/sok-fil.ts): listan ritas om när de är framme.
+  const [, ritaOm] = useState(0);
+  useEffect(() => narSokbilderna(() => ritaOm((n) => n + 1)), []);
   const rankadFor = useRef<string | null>(null);
   const platsAtt = useRef<{ q: string; y: number } | null>(null);
   const aterAdress = useRef<string | null>(null);
@@ -448,14 +452,19 @@ export function SearchBox({ onNavigate, helskarm = false, bred = false }: {
     setForslag(forslagen);
     // De mest relevanta, slutsålda sist (ordningen förklaras i lib/sok-index.ts).
     // Med ett pris i sökningen gallras träffarna före klippet.
-    let svar = m.rankaForslagMedAntal(idx, pris.fraga, antal, harPris(pris) ? (h) => inomPris(pris, prisTal(h.p)) : undefined);
+    //
+    // Två bokstäver visar varorna för sökförslaget (se nedan), och då räknas
+    // bara de: rankningen av själva bokstäverna kastades ändå (2026-12-27).
+    const direkt = m.kortOrd(term) ? m.visaVarorFor(term, forslagen, 0) : null;
+    const forDirekt = direkt ? m.rankaForslagMedAntal(idx, direkt, antal) : null;
+    let svar = forDirekt && forDirekt.totalt > 0 ? forDirekt : m.rankaForslagMedAntal(idx, pris.fraga, antal, harPris(pris) ? (h) => inomPris(pris, prisTal(h.p)) : undefined);
     // ☠️ TVÅ BOKSTÄVER SA "Inga produkter matchade" (Leonard 2026-11-19, "få"
     // och "bi"). Den som skrivit två bokstäver är på väg mot ett ord: listan
     // visar varorna för det första sökförslaget, och säger vilket ord det är.
     // Samma sak när ett längre ord inte gav någon träff men har ett förslag.
     // Regeln står i lib/search.ts (visaVarorFor).
-    let visar = "";
-    const mal = m.visaVarorFor(term, forslagen, svar.totalt);
+    let visar = direkt && svar === forDirekt ? direkt : "";
+    const mal = direkt ? null : m.visaVarorFor(term, forslagen, svar.totalt);
     if (mal) {
       const forMalet = m.rankaForslagMedAntal(idx, mal, antal);
       if (forMalet.totalt > 0) { svar = forMalet; visar = mal; }
@@ -1047,6 +1056,7 @@ export function SearchBox({ onNavigate, helskarm = false, bred = false }: {
         <input
           ref={inputRef}
           name="q"
+          maxLength={120}
           value={q}
           onChange={(e) => onType(e.target.value)}
           onFocus={onFocus}
@@ -1091,7 +1101,7 @@ export function SearchBox({ onNavigate, helskarm = false, bred = false }: {
               <div className="sugg-bred-grupp">
                 <div className="sugg-head">Kategorier</div>
                 {kategorier.map((k) => (
-                  <a key={k.slug} href={`/kategori/${k.slug}`} className={`sugg-bred-rad sugg-bred-kat${pavag === `/kategori/${k.slug}` ? " pavag" : ""}`} onPointerEnter={() => forhamta(`/kategori/${k.slug}`)} onClick={(e) => { e.preventDefault(); goKategori(k.slug); }}><Rutor storlek={16} /><span>{rentNamn(k.name)}</span><span className="sugg-bred-pil" aria-hidden="true">→</span></a>
+                  <a key={k.slug} href={`/kategori/${k.slug}`} className={`sugg-bred-rad sugg-bred-kat${pavag === `/kategori/${k.slug}` ? " pavag" : ""}`} onPointerEnter={() => forhamta(`/kategori/${k.slug}`)} onClick={(e) => { e.preventDefault(); goKategori(k.slug); }}><KategoriBild slug={k.slug} reserv={<Rutor storlek={16} />} /><span>{rentNamn(k.name)}</span><span className="sugg-bred-pil" aria-hidden="true">→</span></a>
                 ))}
               </div>
             )}
@@ -1183,7 +1193,7 @@ export function SearchBox({ onNavigate, helskarm = false, bred = false }: {
               ))}
               {/* Sökläget: kategorierna står här som chips, så att varorna får raderna under. */}
               {rutnat && kategorier.map((k) => (
-                <a key={k.slug} href={`/kategori/${k.slug}`} className={`sugg-chip sugg-chip-kat${pavag === `/kategori/${k.slug}` ? " pavag" : ""}`} onTouchStart={() => forhamta(`/kategori/${k.slug}`)} onClick={(e) => { e.preventDefault(); goKategori(k.slug); }}><Rutor storlek={14} />{rentNamn(k.name)}</a>
+                <a key={k.slug} href={`/kategori/${k.slug}`} className={`sugg-chip sugg-chip-kat${pavag === `/kategori/${k.slug}` ? " pavag" : ""}`} onTouchStart={() => forhamta(`/kategori/${k.slug}`)} onClick={(e) => { e.preventDefault(); goKategori(k.slug); }}><KategoriBild slug={k.slug} reserv={<Rutor storlek={14} />} />{rentNamn(k.name)}</a>
               ))}
             </div>
           )}
@@ -1217,7 +1227,7 @@ export function SearchBox({ onNavigate, helskarm = false, bred = false }: {
               role="option"
               aria-selected={j === active}
             >
-              <span className="sugg-kat-ikon" aria-hidden="true"><Rutor /></span>
+              <KategoriBild slug={k.slug} klass="sugg-img sugg-kat-bild" reserv={<span className="sugg-kat-ikon" aria-hidden="true"><Rutor /></span>} />
               <span className="sugg-name">{rentNamn(k.name)}</span>
               <span className="sugg-kat-pil" aria-hidden="true">→</span>
             </a>

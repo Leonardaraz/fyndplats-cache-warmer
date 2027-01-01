@@ -13,6 +13,8 @@ import {
   produktTagg,
   recensionsTagg,
   gpsrTagg,
+  tipsTagg,
+  andradUrWix,
   produktensTaggar,
   planeraUppdatering,
   behoverSlug,
@@ -135,6 +137,37 @@ test("planen: utan slug töms bara taggarna, och skräp faller bort", () => {
   assert.deepEqual(plan.sokvagar, []);
   assert.equal(plan.ogiltiga, 2);
   assert.deepEqual(plan.taggar, [produktTagg(A), produktTagg(B)]);
+});
+
+// En slutsåld varas sida tipsar om andra varor. Tar en av dem slut måste också
+// den sidan byggas om, annars tipsar den om en slutsåld (Leonard 2026-12-27).
+test("planen: en vara som tagit slut tömmer sidorna som tipsar om den", () => {
+  assert.equal(tipsTagg(A), `tips-${A}`);
+  const plan = planeraUppdatering([
+    { id: A, slug: "torktumlare", tips: true },
+    { id: B, slug: "gungstol" },
+    // Samma vara en gång till, från en annan källa som inte vet.
+    { id: A },
+  ]);
+  assert.deepEqual(plan.taggar, [produktTagg(A), tipsTagg(A), produktTagg(B)]);
+  // En tagg som bara tömmer: tips-taggen hör inte till varans egen sida.
+  assert.equal(produktensTaggar(A).includes(tipsTagg(A)), false);
+});
+
+test("Wix rad: slut eller dold säger till tipsen, i lager gör det inte", () => {
+  const rad = (over: object) => andradUrWix({ id: A, slug: "x", visible: true, updatedDate: "2026-12-27T20:59:46Z", inventory: { availabilityStatus: "IN_STOCK" }, ...over });
+  assert.deepEqual(rad({}), { id: A, slug: "x", vad: "produkt", synlig: true, uppdaterad: "2026-12-27T20:59:46Z" });
+  assert.deepEqual(rad({ inventory: { availabilityStatus: "OUT_OF_STOCK" } }), { id: A, slug: "x", vad: "produkt", synlig: true, uppdaterad: "2026-12-27T20:59:46Z", tips: true });
+  assert.equal(rad({ visible: false })?.tips, true);
+  assert.equal(rad({ inventory: { availabilityStatus: "PARTIALLY_OUT_OF_STOCK" } })?.tips, undefined);
+  assert.equal(rad({ inventory: undefined })?.tips, undefined);
+  assert.equal(andradUrWix({ slug: "utan-id" }), null);
+});
+
+test("cronen läser raderna genom andradUrWix, och ett köp säger till tipsen", () => {
+  const kod = las("lib/produktsidor-uppdatera.ts");
+  assert.match(kod, /const rad = andradUrWix\(p\);\s*if \(rad\) produkter\.push\(rad\);/);
+  assert.match(kod, /return \[\.\.\.ids\]\.map\(\(id\) => \(\{ id, vad: "produkt" as const, tips: true \}\)\);/);
 });
 
 test("planen: bara taggen för det som ändrats — GPSR töms aldrig automatiskt", () => {

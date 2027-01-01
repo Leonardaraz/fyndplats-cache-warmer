@@ -9,6 +9,7 @@ import { CookieSettingsLink } from "./cookie-settings-link";
 import { TillToppenLank } from "./till-toppen-lank";
 import { MobileNav } from "./mobilenav";
 import { MegaNav } from "./meganav";
+import { copyrightAr } from "../lib/copyright";
 import { sidhuvudsdata } from "../lib/sidhuvud-data";
 import { getPosts } from "../lib/blog";
 import { TrustBox } from "./trustpilot";
@@ -206,7 +207,7 @@ export async function SiteFooter() {
           länkarna skiljs åt med luft i stället för prickar. Förut bröts raden mitt
           i och lämnade en ensam prick sist på första raden. */}
       <div className="fbar">
-        <span className="fbar-info">© 2021–2026 Fyndplats · Trygg svensk e-handel</span>
+        <span className="fbar-info" suppressHydrationWarning>© {copyrightAr()} Fyndplats · Trygg svensk e-handel</span>
         <span className="fbar-prick" aria-hidden="true"> · </span>
         <span className="fbar-lankar">
           <a href="/kopvillkor">Köpvillkor</a><span className="fbar-prick" aria-hidden="true"> · </span>

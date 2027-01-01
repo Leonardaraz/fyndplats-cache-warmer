@@ -1,31 +1,30 @@
 // lib/flodesvarmning.ts
 //
-// Håller flödena och sitemapen färska mellan hämtningarna.
+// Håller sitemapen färsk mellan hämtningarna, och provar att flödena går att
+// läsa.
 //
-// VARFÖR DEN FINNS. CDN:en håller ett flöde i en timme och ger sedan det gamla
-// svaret i högst två timmar till medan nästa byggs (FLODE_CACHE i
-// lib/feed/prisjakt-svar.ts). Ett äldre svar är borta, och den som då hämtar
-// får vänta medan flödet byggs: 10 till 75 sekunder uppmätt 2026-11-11.
-// Hämtar vi själva varannan timme finns det alltid ett svar som är högst ett
-// par timmar gammalt, och Google Merchant Center får det direkt.
+// SITEMAPEN hämtas till slut, så att CDN:ens kopia förnyas varannan timme.
 //
-// ☠️ MÄTT 2026-11-15: CDN:EN TAPPAR ÄNDÅ ETT FLÖDE SOM SÄLLAN HÄMTAS. Varje
-// körning fick MISS på Google-, PriceRunner- och Pinterest-flödet, fast förra
-// körningen byggt kopian två timmar tidigare. Google-, PriceRunner- och
-// Pinterest-flödet (och det hemliga Prisjakt-flödet) byggs därför i jobbet och
-// sparas i Runtime Cache (lib/feed/flodeslager.ts), och hämtningen här läser
-// kopiorna och visar vad läsaren får.
+// FLÖDENA provas bara. De är 26–41 MB, och CDN:en behåller inget svar över
+// 10 MB (lib/feed/prisjakt-svar.ts). De som sparas i Runtime Cache
+// (lib/feed/flodeslager.ts) byggs i jobbet, och läsaren får dem därifrån. Här
+// läses bara början: är den inte XML är det ett fel, också när svaret är 200.
+//
+// ☠️ MÄTT 2026-12-31: SÅ GICK FLÖDENA UT I SEX DYGN. Från bytet av Next den 25
+// december kom de fram packade en gång för mycket, och det här jobbet läste dem
+// tolv gånger om dygnet och skrev "200" i loggen. Ett svar utan fel är inget
+// kvitto.
 //
 // LÖVMODUL med flit, så att `node --test` kan ladda den. Prisjakts hemliga
 // adress står inte här och får aldrig göra det (CLAUDE.md).
 
 /** Det som hämtas, i den här ordningen. Sitemapen först: den är minst. */
-export const FLODEN_ATT_HALLA_FARSKA = [
+export const ADRESSER_ATT_HAMTA = [
   "/sitemap.xml",
   "/feed/google.xml",
   "/feed/products.xml",
-  // Jobbet har redan byggt och sparat Google- och Pinterest-flödet
-  // (lib/feed/flodeslager.ts), så de hämtningarna läser kopian.
+  // Jobbet har redan byggt och sparat Google- och Pinterest-flödet, så de
+  // hämtningarna läser kopian. Produktflödet byggs vid varje hämtning.
   "/feed/pinterest.xml",
   // PriceRunner- och GoWish-flödet har bara sina hemliga adresser sedan
   // 2026-11-26 och står inte här: adresserna får aldrig stå i repot. Jobbet
@@ -41,14 +40,19 @@ export type Flodesutfall = {
   /** Svarets ålder i sekunder enligt CDN:en. */
   alderS: number;
   ms: number;
+  /** Sant när svaret börjar som XML. En packad fil utan märkning börjar med byten 1f 8b. */
+  lasbart: boolean;
 };
 
+const XML_BORJAR = "<?xml";
+
 /**
- * Hämtar varje flöde en gång, ett i taget, och läser svaret till slut.
+ * Hämtar varje adress en gång, en i taget.
  *
- * Svaret läses HELT: ett svar som inte finns i CDN:en byggs i den hämtningen,
- * och avbryts den byggs inget. Ett gammalt svar kommer direkt och förnyas i
- * bakgrunden. Slutar när `budgetMs` är förbrukad; resten tas nästa körning.
+ * Sitemapen läses HELT: finns den inte i CDN:en byggs den i den hämtningen, och
+ * avbryts den byggs inget. Ett gammalt svar kommer direkt och förnyas i
+ * bakgrunden. Av ett flöde läses bara början. Slutar när `budgetMs` är
+ * förbrukad; resten tas nästa körning.
  */
 export async function hamtaFloden(
   bas: string,
@@ -61,7 +65,7 @@ export async function hamtaFloden(
   const start = nu();
   const utfall: Flodesutfall[] = [];
   const hoppade: string[] = [];
-  for (const path of FLODEN_ATT_HALLA_FARSKA) {
+  for (const path of ADRESSER_ATT_HAMTA) {
     const kvar = budgetMs - (nu() - start);
     if (kvar <= 5_000) {
       hoppade.push(path);
@@ -74,12 +78,19 @@ export async function hamtaFloden(
         cache: "no-store",
         signal: AbortSignal.timeout(Math.min(perFlodeMs, kvar)),
       });
-      // Läs till slut utan att hålla hela svaret i minnet.
+      // Läs utan att hålla hela svaret i minnet.
       const lasare = res.body?.getReader();
+      const tecken = new TextDecoder();
+      let borjan = "";
       if (lasare) {
         for (;;) {
-          const { done } = await lasare.read();
+          const { done, value } = await lasare.read();
           if (done) break;
+          if (borjan.length < XML_BORJAR.length) borjan += tecken.decode(value, { stream: true });
+          if (path.startsWith("/feed/") && borjan.length >= XML_BORJAR.length) {
+            await lasare.cancel();
+            break;
+          }
         }
       }
       utfall.push({
@@ -88,9 +99,10 @@ export async function hamtaFloden(
         cache: res.headers.get("x-vercel-cache") || "",
         alderS: Number(res.headers.get("age")) || 0,
         ms: nu() - t0,
+        lasbart: borjan.startsWith(XML_BORJAR),
       });
     } catch {
-      utfall.push({ path, status: 0, cache: "fel", alderS: 0, ms: nu() - t0 });
+      utfall.push({ path, status: 0, cache: "fel", alderS: 0, ms: nu() - t0, lasbart: false });
     }
   }
   return { utfall, hoppade };
@@ -98,5 +110,6 @@ export async function hamtaFloden(
 
 /** En rad för loggen: "/feed/google.xml 200 STALE 7586 s (0,4 s)". Inga adresser utöver de fem. */
 export function flodesrad(u: Flodesutfall): string {
-  return `${u.path} ${u.status || "fel"} ${u.cache || "-"} ${u.alderS} s (${(u.ms / 1000).toFixed(1).replace(".", ",")} s)`;
+  const inteXml = u.status === 200 && !u.lasbart ? " INTE XML" : "";
+  return `${u.path} ${u.status || "fel"}${inteXml} ${u.cache || "-"} ${u.alderS} s (${(u.ms / 1000).toFixed(1).replace(".", ",")} s)`;
 }

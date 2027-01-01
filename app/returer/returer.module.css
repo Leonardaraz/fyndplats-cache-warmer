@@ -33,6 +33,8 @@ div.notis p { margin: 0 }
 
 /* Stegen: om-tid, men fem kort i stället för tre. ol.steg slår .om-tid. */
 ol.steg { grid-template-columns: repeat(3, 1fr); counter-reset: none }
+/* Fem steg i tre spalter: det sista fyller raden. */
+@media (min-width: 901px) { ol.steg li:last-child:nth-child(3n+2) { grid-column: span 2 } }
 .steg p + p { margin-top: 10px }
 .steg .liten { font-size: var(--text-xs); color: var(--soft) }
 

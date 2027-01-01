@@ -91,6 +91,8 @@ export type FullPost = Post & {
   category?: string;
   faq?: { q: string; a: string }[];   // satt för lokala inlägg med FAQ-sektion
   products?: { name: string; image: string; url: string }[];   // satt för lokala inlägg med produkt-embeds
+  bildvara?: { url: string; namn: string };   // varan på omslagets foto (lib/local-blog.ts)
+  butikskategori?: string;   // vart rutan sist i inlägget leder (lib/local-blog.ts)
 };
 
 export async function getPost(slug: string): Promise<FullPost | null> {
@@ -112,6 +114,8 @@ export async function getPost(slug: string): Promise<FullPost | null> {
       category: local.category,
       faq: local.faq,
       products: local.products,
+      bildvara: local.bildvara,
+      butikskategori: local.butikskategori,
     };
   }
   if (!wix) return null;

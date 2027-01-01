@@ -8,7 +8,8 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { katalogensSokordning, kopbaraForst, namnForst, nyastForst } from "./sok-ordning.ts";
+import { katalogensSokordning, kopbaraForst, namnForst, nyastForst, ordnadKatalog, popularastForst } from "./sok-ordning.ts";
+import { popularScore } from "./sort-products.ts";
 import { kandidater } from "./sok-kall.ts";
 import { rankaMedForslag, rankaMedInfo } from "./search.ts";
 
@@ -45,6 +46,21 @@ describe("nyastForst", () => {
     assert.ok(las("lib", "sok-kall.ts").includes(regel));
   });
 
+  it("populärast först, sedan nyast (Leonards fråga 2026-12-27)", () => {
+    // Egen försäljning väger tyngst, sedan omdömena. Varor utan någotdera står nyast först, sist.
+    const v = [
+      { id: "ny", createdAt: 9 }, { id: "gammal", createdAt: 1 }, { id: "omdömen", createdAt: 2, rating: { count: 15, exact: 4.9 } },
+      { id: "såld", createdAt: 1, popularity: 5 }, { id: "ett omdöme", createdAt: 8, rating: { count: 1, exact: 5 } },
+    ];
+    assert.deepEqual(popularastForst(v, popularScore).map((x) => x.id), ["såld", "omdömen", "ett omdöme", "ny", "gammal"]);
+    assert.deepEqual(popularastForst([...v].reverse(), popularScore).map((x) => x.id), ["såld", "omdömen", "ett omdöme", "ny", "gammal"]);
+    const ett = katalogensSokordning(v, popularScore);
+    assert.deepEqual(ett.map((x) => x.id), ["såld", "omdömen", "ett omdöme", "ny", "gammal"]);
+    // Räknad en gång per katalog, och den som vill veta om den redan är räknad får den.
+    assert.equal(ordnadKatalog(v), ett);
+    assert.equal(ordnadKatalog([...v]), undefined);
+  });
+
   it("katalogens ordning räknas en gång per katalog", () => {
     const katalog = [{ id: "a", createdAt: 1 }, { id: "b", createdAt: 2 }];
     const ett = katalogensSokordning(katalog);
@@ -56,22 +72,23 @@ describe("nyastForst", () => {
 });
 
 // En liten katalog där många träffar är lika bra, och några är slutsålda.
-type Vara = { id: string; slug: string; name: string; inStock: boolean; createdAt: number; price: string; priceNum: number; img?: string };
+type Vara = { id: string; slug: string; name: string; inStock: boolean; createdAt: number; price: string; priceNum: number; img?: string; popularity?: number };
 const KATALOG: Vara[] = Array.from({ length: 40 }, (_, i) => ({
   id: `id-${String(i).padStart(2, "0")}`,
   slug: `elbil-barn-${i}`,
   name: i % 7 === 0 ? `Elbil för barn modell ${i}` : i % 3 === 0 ? `Trampbil modell ${i}` : `Elbil barn 12V modell ${i}`,
   inStock: i % 5 !== 0,
   createdAt: 1000 + ((i * 37) % 40),
+  ...(i % 4 === 0 ? { popularity: (i % 9) + 1 } : {}),
   price: `${1000 + i} kr`,
   priceNum: 1000 + i,
 }));
 const SOKORD = ["elbil", "elbil barn", "bil", "trampbil", "modell", "el"];
 
 /** Servern (app/sok/page.tsx): katalogen i sökningens ordning, ranka, det köpbara först. */
-const varm = (q: string) => kopbaraForst(rankaMedForslag(katalogensSokordning(KATALOG), (p) => p.name, q).utfall.traffar, (p) => !p.inStock).map((p) => p.slug);
+const varm = (q: string) => kopbaraForst(rankaMedForslag(katalogensSokordning(KATALOG, popularScore), (p) => p.name, q).utfall.traffar, (p) => !p.inStock).map((p) => p.slug);
 /** Indexet (app/api/search-index/route.ts): samma ordning, slutsålda märkta. */
-const INDEX = katalogensSokordning(KATALOG).map((p) => ({ n: p.name, s: p.slug, i: `${p.slug}.jpg`, p: p.price, ...(p.inStock ? {} : { o: 1 as const }) }));
+const INDEX = katalogensSokordning(KATALOG, popularScore).map((p) => ({ n: p.name, s: p.slug, i: `${p.slug}.jpg`, p: p.price, ...(p.inStock ? {} : { o: 1 as const }) }));
 /** Sökrutan (lib/sok-rankning.ts, rankaForslagMedAntal): ranka indexet, det köpbara först, klipp. */
 const rutan = (q: string, antal: number) => {
   const { utfall } = rankaMedForslag(INDEX, (h) => h.n, q);
@@ -83,7 +100,7 @@ const kall = (q: string) => kopbaraForst(rankaMedForslag(kandidater(LISTA, INDEX
 
 describe("☠️ sökrutan, servern och den kalla vägen ger samma varor i samma ordning", () => {
   it("katalogen har lika bra träffar och slutsålda bland de bästa, annars prövar provet ingenting", () => {
-    const u = rankaMedInfo(katalogensSokordning(KATALOG), (p) => p.name, "elbil");
+    const u = rankaMedInfo(katalogensSokordning(KATALOG, popularScore), (p) => p.name, "elbil");
     assert.ok(u.traffar.length > 20);
     assert.ok(u.traffar.slice(0, 12).some((p) => !p.inStock), "en slutsåld bland de tolv mest relevanta");
     // Den gamla regeln (klipp först, sänk sedan) gav en annan lista än sidan.
@@ -201,7 +218,7 @@ describe("de tre vägarna använder regeln", () => {
 
   it("servern rankar katalogen i sökningens ordning och lägger det köpbara först", () => {
     const sida = las("app", "sok", "page.tsx");
-    assert.match(sida, /const all = term \? katalogensSokordning\(await getProducts\(\)\) : \[\];/);
+    assert.match(sida, /const all = term \? await sokkatalog\(await getProducts\(\)\) : \[\];/);
     // Namnens träffar: billigast först när sökningen ber om det, sedan det köpbara först,
     // med varan som heter som sökningen kvar först (namnForst, 2026-11-25).
     assert.match(sida, /const prisordna = billigast && hela === undefined && utfall\.traffar\.length > 1;/);
@@ -217,7 +234,12 @@ describe("de tre vägarna använder regeln", () => {
   });
 
   it("sökindexet står i samma ordning", () => {
-    assert.match(las("app", "api", "search-index", "route.ts"), /const products = katalogensSokordning\(await getProductsFarska\(\)\);[\s\S]{0,900}const index: object\[\] = products\.map\(/);
+    for (const rutt of ["sokfil", "search-index"]) assert.match(las("app", "api", rutt, "route.ts"), /const products = await sokkatalog\(await getProductsFarska\(\)\);\n  const \{ rader, kat, forrad \} = await indexrader\(products\);/);
+    assert.match(las("lib", "sok-indexrader.ts"), /const rader = products\.map\(/);
+    // Betygen läses av samma funktion på båda ställena, och ett fel ger en ordning som inte sparas.
+    const katalog = las("lib", "sok-katalog.ts");
+    assert.match(katalog, /if \(Object\.keys\(betyg\)\.length === 0\) return popularastForst\(katalog, poang\);/);
+    assert.match(katalog, /return katalogensSokordning\(katalog, poang\);/);
   });
 
   it("den kalla vägen lägger det köpbara först med samma funktion", () => {

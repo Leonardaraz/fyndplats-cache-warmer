@@ -31,6 +31,8 @@ const ID_RAD_RE = /(\n([ \t]*)<g:id>([^<]*)<\/g:id>)/;
 const TILLGANG_RE = /<g:availability>([^<]*)<\/g:availability>/;
 const EXTRA_RE = /\n?[ \t]*<g:additional_image_link>([^<]*)<\/g:additional_image_link>/g;
 const IDENT_RE = /\n?[ \t]*<g:identifier_exists>[^<]*<\/g:identifier_exists>/g;
+/** Produktfilmen går bara till Google (lib/feed/google-film.ts). */
+const FILM_RE = /\n?[ \t]*<g:video_link>[^<]*<\/g:video_link>/g;
 const BILD_RE = /<g:image_link>([^<]*)<\/g:image_link>/;
 const WIX_STORLEK_RE = /^(https:\/\/static\.wixstatic\.com\/media\/[^/?#]+)\/v1\/.*$/;
 
@@ -95,7 +97,7 @@ function tillPinterestVara(item: string, gtin: Readonly<Record<string, string>>)
     ut = ut.slice(0, forsta) + rader + ut.slice(forsta);
   }
 
-  ut = ut.replace(IDENT_RE, "");
+  ut = ut.replace(IDENT_RE, "").replace(FILM_RE, "");
 
   const idRad = ID_RAD_RE.exec(ut);
   if (idRad) {

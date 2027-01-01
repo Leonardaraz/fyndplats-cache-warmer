@@ -5,11 +5,10 @@ slug: fyndauktionen-sa-funkar-det
 meta_description: "Fyndauktionen: nya utvalda fynd varje dag där priset sjunker varje timme från kl 07 till 19 – tills någon slår till. Så funkar det."
 category: Nyheter
 publish_date: 2026-07-11
-# 1200×900 med allt innehåll i mittkvadraten: bloggkortens 1:1-beskärning
-# (aspect-ratio:1 + cover) kapade 1200×630-delningsbilden mitt i rubriken.
-# OG-bilden för /fyndauktion-SIDAN är fortsatt og-fyndauktion.jpg (1,91:1).
-cover: /blog-fyndauktion.jpg
-alt: "Fyndauktionen på Fyndplats – priset sjunker varje timme tills någon köper"
+# Ritas ur tools/bloggbild/nyheter.json. Delningsbilden för sidan /fyndauktion är
+# en annan, og-fyndauktion.jpg.
+cover: /blog-fyndauktion-3d.jpg
+alt: "En trappa av staplar som blir lägre för varje timme från klockan 07 till 18, under rubriken Priset sjunker varje timme tills någon köper"
 ---
 
 # Fyndauktionen är här: priset sjunker varje timme – tills någon köper

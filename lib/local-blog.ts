@@ -15,6 +15,11 @@ export type LocalPost = {
   updated?: string;
   cover: string;            // tom om bild saknas
   alt: string;
+  /** Varan på omslagets foto, när den säljs i butiken: "På bilden: …" under bilden. */
+  bildvara?: { url: string; namn: string };
+  /** Kategorin rutan sist i inlägget leder till, när den inte ska räknas ut ur
+      länkarna (huvudkategori i lib/seo/blog-link-index.ts). "alla" = butiken. */
+  butikskategori?: string;
   contentHtml: string;      // renderad markdown → HTML
   contentText: string;      // platt fallback för sökindex etc.
   primaryKeyword?: string;
@@ -71,13 +76,31 @@ function stripQuotes(s: string): string {
 // Minimal markdown → HTML. Stödjer: H2/H3, blockquotes, ul/ol, paragrafer,
 // **bold**, *italic*, [text](url), --- som separator, enkla tabeller och
 // produktbilder (en ensam, eller flera på rad utan tomrad emellan → ett
-// rutnät). Vi droppar H1 eftersom titeln redan renderas via ContentPage.
+// rutnät). Vi droppar H1 eftersom sidan redan ritar titeln.
+//
+// Rubrikerna får ankare, så att innehållsförteckningen (rubriker nedan) kan
+// länka dit. Frågorna under "## Vanliga frågor" blir hopfällda (<details>):
+// texten finns kvar i sidan, vilket Google kräver för FAQPage.
 function escapeHtml(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
+// Det som hör ihop bryts inte: "20–32 cm" delades på tre rader i en smal
+// tabell på telefonen, och ett tankstreck kunde börja en rad (2026-12-26).
+const ENHET = "(?:kvm|m²|m³|mm|cm|km|m|kg|g|kWh|kW|W|V|Ah|liter|l|kr|kronor|år|dagar|minuter|timmar|januari|februari|mars|april|maj|juni|juli|augusti|september|oktober|november|december)(?![\\p{L}\\p{N}])";
+const TAL = "\\d+(?:[ \u00a0]\\d{3})*(?:,\\d+)?";
+const SPANN = new RegExp(`${TAL}–${TAL}(?:[ \u00a0]${ENHET})?`, "gu");
+const TAL_ENHET = new RegExp(`(\\d) (?=${ENHET})`, "gu");
+function halliHop(s: string): string {
+  return s
+    .replace(/ – /g, "\u00a0– ")
+    .replace(/(\d) × (?=\d)/g, "$1\u00a0×\u00a0")
+    .replace(TAL_ENHET, "$1\u00a0")
+    .replace(SPANN, (m) => `<span class="nb">${m}</span>`);
+}
+
 function renderInline(s: string): string {
-  let out = escapeHtml(s);
+  let out = halliHop(escapeHtml(s));
   // Länkar — gör först så att bold/italic inte korrumperar markdown-syntaxen.
   out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, text: string, href: string) => {
     const safeHref = href.replace(/"/g, "&quot;");
@@ -93,25 +116,28 @@ function renderInline(s: string): string {
 //   [![alt](image-url)](product-url "valfri caption")
 // renderas som <figure> med länkad <img> + valfri caption. Används av blogg-
 // inläggen för att länka in produktbilder från Wix CDN.
-// Sänk payloaden: råa Wix-original (ofta flera tusen px) levereras annars i full
-// upplösning i en 640px-ruta. Lägg på en fill-transform (webp) som matchar CSS:ens
-// 1:1 cover-ruta. Icke-wixstatic eller redan transformerade (/v1/) URL:er lämnas orörda.
-function wixThumb(url: string): string {
-  if (/^https?:\/\/static\.wixstatic\.com\/media\//.test(url) && !url.includes("/v1/")) {
-    return url.replace(/\/+$/, "") + "/v1/fill/w_640,h_640,al_c,q_75/img.webp";
-  }
-  return url;
+//
+// En rå Wix-adress är originalet, ofta flera tusen punkter brett. Den hämtas i
+// kvadrat (rutans form) i två bredder, och webbläsaren väljer efter rutan: en
+// ensam bild är 440 px på datorn, en i rad 232 px (app/blogg/blogg.css). Förut
+// fick alla 640 px, för mycket i raderna och för lite ensam på en skarp skärm.
+// Skärpningen (usm) är Wix egen, som i lib/wix-crop.ts. Andra adresser och
+// redan transformerade (/v1/) lämnas som de är.
+const RUTOR = [480, 960];
+function bildkalla(url: string, iRad: boolean): string {
+  if (!/^https?:\/\/static\.wixstatic\.com\/media\//.test(url) || url.includes("/v1/")) return `src="${escapeHtml(url)}"`;
+  const i = (w: number) => `${escapeHtml(url.replace(/\/+$/, ""))}/v1/fill/w_${w},h_${w},al_c,q_75,usm_0.66_1.00_0.01/img.webp`;
+  const sizes = iRad ? "(max-width:600px) 46vw, 232px" : "(max-width:600px) calc(100vw - 32px), 440px";
+  return `src="${i(RUTOR[1])}" srcset="${RUTOR.map((w) => `${i(w)} ${w}w`).join(", ")}" sizes="${sizes}"`;
 }
 
-function renderProductImage(line: string): string | null {
-  const m = line.match(/^\[!\[([^\]]*)\]\(([^)]+)\)\]\(([^\s)]+)(?:\s+"([^"]*)")?\)$/);
-  if (!m) return null;
-  const [, alt, src, href, caption] = m;
-  const safeAlt = escapeHtml(alt);
-  const safeSrc = escapeHtml(wixThumb(src));
+const PRODUKTBILD = /^\[!\[([^\]]*)\]\(([^)]+)\)\]\(([^\s)]+)(?:\s+"([^"]*)")?\)$/;
+
+function renderProductImage(line: string, iRad: boolean): string {
+  const [, alt, src, href, caption] = line.match(PRODUKTBILD)!;
   const safeHref = escapeHtml(href);
-  const cap = caption ? `<figcaption><a href="${safeHref}">${escapeHtml(caption)}</a></figcaption>` : "";
-  return `<figure class="blog-product-img"><a href="${safeHref}"><img src="${safeSrc}" alt="${safeAlt}" loading="lazy" decoding="async" /></a>${cap}</figure>`;
+  const cap = caption ? `<figcaption><a href="${safeHref}">${halliHop(escapeHtml(caption)).replace(/<[^>]+>/g, "").replace(/ →$/, "\u00a0→")}</a></figcaption>` : "";
+  return `<figure class="blog-product-img"><a href="${safeHref}"><img ${bildkalla(src, iRad)} alt="${escapeHtml(alt)}" loading="lazy" decoding="async" /></a>${cap}</figure>`;
 }
 
 // Tabell: rader som börjar med "|", andra raden är avgränsaren (|---|---|).
@@ -127,9 +153,43 @@ function renderTabell(rader: string[]): string {
   return `<div class="blog-tabell"><table><thead><tr>${th}</tr></thead><tbody>${tr}</tbody></table></div>`;
 }
 
+/** Rubrikens ankare: bara a–z, siffror och bindestreck ("Så väljer du" → "sa-valjer-du"). */
+function ankare(rubrik: string): string {
+  return rubrik
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .toLowerCase()
+    .replace(/[åä]/g, "a")
+    .replace(/ö/g, "o")
+    .normalize("NFD")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "") || "del";
+}
+
+/** Mellanrubrikerna i en renderad text, i ordning: innehållsförteckningen. */
+export function rubriker(html: string): { id: string; text: string }[] {
+  return [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map((m) => ({
+    id: m[1],
+    text: m[2].replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&"),
+  }));
+}
+
 export function renderMarkdown(md: string): string {
   const lines = md.split(/\r?\n/);
   const out: string[] = [];
+  const tagna = new Map<string, number>();
+  const eget = (rubrik: string) => {
+    const bas = ankare(rubrik);
+    const n = (tagna.get(bas) || 0) + 1;
+    tagna.set(bas, n);
+    return n === 1 ? bas : `${bas}-${n}`;
+  };
+  // Frågedelen: "nej" utanför den, "dags" efter dess rubrik, "oppen" när en
+  // fråga står öppen och ska stängas före nästa fråga, rubrik eller slutet.
+  let fragor: "nej" | "dags" | "oppen" = "nej";
+  const stangFragor = () => {
+    if (fragor === "oppen") out.push("</div></details>", "</div>");
+    fragor = "nej";
+  };
   let i = 0;
   let paraBuf: string[] = [];
   let bqBuf: string[] = [];
@@ -195,17 +255,12 @@ export function renderMarkdown(md: string): string {
     // Produktbild på egen rad: [![alt](img)](href "caption"). Flera direkt
     // efter varandra (utan tomrad) blir en rad med kort, så en jämförelse av
     // tre modeller inte blir tre helsidesbilder i följd.
-    const prodImg = renderProductImage(trimmed);
-    if (prodImg) {
+    if (PRODUKTBILD.test(trimmed)) {
       flushAll();
-      const rad = [prodImg];
-      while (i + 1 < lines.length) {
-        const nasta = renderProductImage(lines[i + 1].trim());
-        if (!nasta) break;
-        rad.push(nasta);
-        i++;
-      }
-      out.push(rad.length > 1 ? `<div class="blog-produktrad">${rad.join("")}</div>` : prodImg);
+      const rad = [trimmed];
+      while (i + 1 < lines.length && PRODUKTBILD.test(lines[i + 1].trim())) rad.push(lines[++i].trim());
+      const bilder = rad.map((r) => renderProductImage(r, rad.length > 1)).join("");
+      out.push(rad.length > 1 ? `<div class="blog-produktrad">${bilder}</div>` : bilder);
       i++;
       continue;
     }
@@ -222,7 +277,7 @@ export function renderMarkdown(md: string): string {
       continue;
     }
 
-    // H1 droppas — titeln renderas via ContentPage.
+    // H1 droppas — sidan ritar titeln.
     if (/^#\s+/.test(trimmed)) {
       flushAll();
       i++;
@@ -232,7 +287,9 @@ export function renderMarkdown(md: string): string {
     const h2 = trimmed.match(/^##\s+(.*)$/);
     if (h2) {
       flushAll();
-      out.push(`<h2>${renderInline(h2[1])}</h2>`);
+      stangFragor();
+      out.push(`<h2 id="${eget(h2[1])}">${renderInline(h2[1])}</h2>`);
+      if (/vanliga frågor/i.test(h2[1])) fragor = "dags";
       i++;
       continue;
     }
@@ -240,7 +297,13 @@ export function renderMarkdown(md: string): string {
     const h3 = trimmed.match(/^###\s+(.*)$/);
     if (h3) {
       flushAll();
-      out.push(`<h3>${renderInline(h3[1])}</h3>`);
+      if (fragor === "nej") {
+        out.push(`<h3 id="${eget(h3[1])}">${renderInline(h3[1])}</h3>`);
+      } else {
+        out.push(fragor === "oppen" ? "</div></details>" : '<div class="faq">');
+        out.push(`<details id="${eget(h3[1])}"><summary>${renderInline(h3[1])}</summary><div class="ans">`);
+        fragor = "oppen";
+      }
       i++;
       continue;
     }
@@ -283,6 +346,7 @@ export function renderMarkdown(md: string): string {
     i++;
   }
   flushAll();
+  stangFragor();
   return out.join("\n");
 }
 
@@ -429,6 +493,8 @@ async function readAllPosts(): Promise<LocalPost[]> {
       // dolde felet — hjältebilden fick hela rubriken uppläst i stället för en
       // beskrivning av vad som faktiskt syns. (Hittat 2026-08-23.)
       alt: String(data.alt || data.cover_alt || title),
+      butikskategori: data.butikskategori ? String(data.butikskategori) : undefined,
+      bildvara: data.cover_vara && data.cover_varunamn ? { url: String(data.cover_vara), namn: String(data.cover_varunamn) } : undefined,
       contentHtml,
       contentText,
       primaryKeyword: data.primary_keyword ? String(data.primary_keyword) : undefined,

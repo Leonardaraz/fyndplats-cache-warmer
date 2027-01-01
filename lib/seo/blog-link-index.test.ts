@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { linkedPathsInHtml, buildBlogLinkIndex } from "./blog-link-index.ts";
+import { linkedPathsInHtml, buildBlogLinkIndex, huvudkategori } from "./blog-link-index.ts";
 
 const post = (slug: string, contentHtml: string, date = "2026-01-01", title = slug) => ({
   slug,
@@ -102,4 +102,13 @@ test("kategorisidan visar blogglänkarna även när den saknar prissidor", () =>
   const src = readFileSync("app/kategori/[slug]/page.tsx", "utf8");
   const avdelningar = src.slice(src.indexOf('title="Utforska fler avdelningar"'));
   assert.match(avdelningar.slice(0, 200), /blogLinks=\{progLinks\.length > 0 \? undefined : blogLinks\}/);
+});
+
+// Rutan sist i ett inlägg leder till kategorin inlägget handlar om (2026-12-26).
+test("huvudkategorin är den inlägget länkar mest till, och den första vid lika många", () => {
+  const l = (s: string) => `<a href="/kategori/${s}">x</a>`;
+  assert.equal(huvudkategori(l("elkaminer") + l("vaggkaminer") + l("vaggkaminer")), "vaggkaminer");
+  assert.equal(huvudkategori(l("elkaminer") + l("vaggkaminer")), "elkaminer");
+  assert.equal(huvudkategori('<a href="/produkt/a">x</a>'), "");
+  assert.equal(huvudkategori(""), "");
 });

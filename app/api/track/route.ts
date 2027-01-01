@@ -35,6 +35,7 @@ import { liknarGlsNummer, type GlsSparning } from "@/lib/gls-track";
 import { fetchHellmannSparning } from "@/lib/hellmann-source";
 import { hellmannDatumUtanTid, hellmannKollinummer, type HellmannSparning } from "@/lib/hellmann-track";
 import { dagarUtanHandelser } from "@/lib/sparning-vantan";
+import { datumFranAliExpress } from "@/lib/sparning-lage";
 import { sparning } from "@/lib/wix-lager";
 import { dsvLed, sistaLedInfoFor, transportorLankar } from "@/lib/sista-led";
 import { POSTNORD_SE_NYCKEL, postnordForm, registerHosBud, registerWith17Track } from "@/lib/track17";
@@ -328,7 +329,7 @@ function buildAeBody(tn: string, ae: NonNullable<Awaited<ReturnType<typeof fetch
     events: ae.events,
     status: ae.status,
     delivered: ae.status === "Delivered",
-    eta: ae.eta,
+    utanDatum: true,
     ...medSistaLed(tn, transportorForNummer(tn, ae.carrier || "")),
     trackingNumber: tn,
     updatedAt: ae.events[0]?.time || new Date().toISOString(),
@@ -495,7 +496,7 @@ function buildResponse(json: Track17Response, tn: string): { body: unknown; stat
       events: visibleEvents,
       status,
       delivered: status === "Delivered",
-      eta,
+      ...((ti.tracking?.providers ?? []).some((p) => datumFranAliExpress(p.provider?.name)) ? { utanDatum: true } : { eta }),
       ...medSistaLed(accepted.number || tn, transportorForNummer(accepted.number || tn, carrier)),
       trackingNumber: accepted.number || tn,
       updatedAt: latestTime || new Date().toISOString(),
@@ -652,7 +653,7 @@ export async function GET(req: NextRequest) {
   }
 
   // Om 17TRACK inte har riktiga events: fråga AliExpress-källan (cache-warmern
-  // slår upp spårningsnumret → AliExpress-ordern → deras EGNA händelser + ETA).
+  // slår upp spårningsnumret → AliExpress-ordern → deras EGNA händelser).
   // 17TRACK klarar inte alla EU-fraktkedjor ("Carrier cannot be detected" för
   // t.ex. PostNord parcel connect) — AliExpress känner alltid sin egen order.
   if (!hasRealEvents(json)) {

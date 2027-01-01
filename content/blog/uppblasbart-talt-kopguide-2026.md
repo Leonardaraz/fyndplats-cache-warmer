@@ -19,7 +19,7 @@ Ett uppblåsbart tält har luftbalkar i stället för stänger. Du rullar ut det
 
 ## Snabbval – våra favoriter
 
-[![Tre uppblåsbara tält i en studio: ett tält för två till fyra med laddningsbar pump, ett tält med två rum och ett familjetält för sex till åtta](/blog-talt-snabbval.webp)](/kategori/camping-kylboxar "Se fler tält →")
+[![Tre uppblåsbara tält i en studio: ett tält för två till fyra med laddningsbar pump, ett tält med två rum och ett familjetält för sex till åtta](/blog-talt-snabbval.webp)](/kategori/talt "Se fler tält →")
 
 - **Enklast för två till fyra:** [tält med laddningsbar pump](/produkt/uppblasbart-talt-2-4-personer-laddningsbar-pump). Står på cirka 3 minuter och väger 7 kg.
 - **Två rum:** [tält för två till tre](/produkt/uppblasbart-talt) med eget sovrum, vardagsdel och 3 000 mm vattenpelare.
@@ -39,7 +39,7 @@ Ett uppblåsbart tält har luftbalkar i stället för stänger. Du rullar ut det
 
 Stommen är luftbalkar av TPU eller PVC, insydda i tältduken. När de har rätt tryck blir de styva och bär hela tältet. I en vindby ger de efter och reser sig igen, där en stång kan knäckas. Därför finns det heller inga stänger att sortera, tappa bort eller trä i mörkret.
 
-Nackdelen är vikten. Ett uppblåsbart tält väger 6–18 kg och de största ännu mer. Det är ett tält för bilen, campingplatsen och stugan, inte för ryggsäcken.
+Nackdelen är vikten. Ett uppblåsbart tält väger 6–18 kg och de största ännu mer. Det är ett tält för bilen, campingplatsen och stugan, inte för ryggsäcken. Ska du vandra finns lättare [tält med bågar](/kategori/talt). Vill du sova på bilen i stället för bredvid den finns [taktält](/kategori/taktalt).
 
 ## Så väljer du rätt tält i tre steg
 

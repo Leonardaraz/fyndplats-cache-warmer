@@ -2312,26 +2312,33 @@ samma gamla fil. De körs nu vid anrop (`force-dynamic`, `maxDuration` 300).
 produktion 2026-11-11: `/feed/prisjakt.xml` (11,4 MB, strömmat sedan
 2026-10-28) gav MISS tre gånger i rad och byggdes om på 48–70 s varje gång,
 medan bildsitemapen gav MISS och sedan HIT. Dokumentationens 20 MB för
-strömmade svar håller alltså inte. De tre flödena skickas därför
-gzip-komprimerade: 19,1 MB blir 2,5 MB, och det ryms.
+strömmade svar håller alltså inte.
 
-☠️ **CDN:en håller en kopia per Accept-Encoding-sträng.** Mätt på förhandsbygget
-samma natt med `Vary: Accept-Encoding`: "gzip" gav MISS och sedan HIT, men
-"gzip, deflate, br", "gzip, deflate" och "br, gzip" gav alla MISS. Varje läsare
-hade fått sin egen kopia, och den vi värmer hade inte hjälpt Google. Därför har
-varje flöde två adresser (`lib/feed/prisjakt-svar.ts`):
+☠️ **Packa aldrig ett svar själv (2026-12-31).** Mellan 2026-11-11 och 12-31
+skickades flödena gzip-packade med `Content-Encoding: gzip`, från en egen adress
+(`/feed/gz/<fil>`), så att de skulle rymmas i CDN:en. Next 16.4.5 och senare tar
+bort `Content-Encoding` ur en rutts svar men skickar kroppen som den är
+(`FORBIDDEN_HEADERS` i `next/dist/server/send-response.js`, vercel/next.js#101192).
+Från bytet till 16.5.3, som gick ut 2026-12-25, kom varje flöde därför fram utan
+märkning, och CDN:en packade gzip-filen en gång till. Den som packar upp en gång
+fick en gzip-fil i stället för XML.
 
-- **`/feed/<fil>`** är adressen läsarna har. `next.config.ts` skriver om den
-  till `/feed/gz/<fil>` för den som tar emot gzip (`beforeFiles`, före CDN:en).
-  Den som inte gör det får XML:en okomprimerad och strömmad som förut; det
-  svaret behålls inte av CDN:en och byggs vid varje hämtning.
-- **`/feed/gz/<fil>`** (`app/feed/gz/[fil]/route.ts`) svarar alltid med gzip
-  och **utan `Vary`**. Det är den enda kopian i CDN:en, lika för alla. Lägg
-  aldrig `Vary: Accept-Encoding` där: då är uppdelningen tillbaka.
-
-Listan över flöden står på tre ställen (omskrivningen, rutten och jobbet), och
-`lib/feed/prisjakt-svar.test.ts` fäller om de går isär. Över 8 MB komprimerat
-loggas en varning; dit är det ungefär tre gånger dagens katalog.
+- **Google och Prisjakt klarade det.** Merchant Center 31/12: ett pris som ändrats
+  efter den 27 december, en vara från den 28:e och inga kontofel. Prisjakt läste
+  artikelnummer som kom i flödet den 28:e och kopplade omkring 500 varor på dem. Om
+  Meta, Pinterest, PriceRunner och GoWish gjorde det är inte mätt.
+- **Ingen kontroll såg det.** Proven läste Response-objektet, som var rätt; felet
+  ligger i sändaren efter det. Jobbet läste flödena tolv gånger om dygnet och
+  skrev "200". Och en hämtning med `curl --compressed` gav en gzip-fil redan den
+  27 december, men den packades upp för hand i stället för att utredas.
+- **Nu skickas XML:en som den är, strömmad**, och CDN:en packar den åt varje
+  läsare. `/feed/gz/` och omskrivningen i `next.config.ts` är borta. CDN:en håller
+  ingen kopia, men det gjorde den nästan aldrig ändå: läsaren får kopian ur
+  Runtime Cache.
+- **Två spärrar.** `lib/feed/nexts-sandare.test.ts` läser svaren genom Nexts egen
+  sändare, så att en ny Next-version som ändrar det fäller proven före en deploy.
+  `/api/cron/farska-floden` läser början av varje öppet flöde och loggar
+  `INTE XML` som ett fel, också när svaret är 200.
 
 ☠️ **`stale-while-revalidate` är två timmar, inte ett dygn** (`FLODE_CACHE`).
 CDN:en ger det gamla svaret medan nästa byggs, och med ett dygn fick den som
@@ -2339,9 +2346,9 @@ hämtar en gång om dygnet (Google Merchant Center) alltid förra dygnets fil.
 Nu är ett svar aldrig äldre än tre timmar: ett äldre är borta, och hämtningen
 bygger ett nytt (10–75 s uppmätt, långsamt men rätt).
 **`/api/cron/farska-floden`** (varannan timme, `lib/flodesvarmning.ts`) hämtar
-sitemapen och de tre flödena en gång, så att det ska hända sällan. Prisjakts
-hemliga adress står inte i listan och får aldrig göra det.
-☠️ Mätt 2026-11-15: det räcker inte för ett flöde som hämtas en gång om
+sitemapen och början av de tre öppna flödena. Prisjakts hemliga adress står inte
+i listan och får aldrig göra det.
+☠️ Mätt 2026-11-15: CDN:en räcker inte för ett flöde som hämtas en gång om
 dygnet. CDN:en hade tappat kopian före varje körning (MISS fyra gånger av
 fyra på Pinterest-, Google- och PriceRunner-flödet). De flödena och det
 hemliga Prisjakt-flödet sparas därför i Runtime Cache, och alla flödesrutter
@@ -2551,9 +2558,7 @@ Så stängs ett öppet flöde när läsaren har bytt till en hemlig adress:
 produktflöde" i katalogen "Fyndplats" i Pinterest Business (Kataloger →
 Fyndplats → Datakälla; Sverige, svenska, SEK, hämtas var 24:e timme). Flödet
 byggs ur Google-flödet i `lib/feed/pinterest.ts`, som PriceRunner- och
-Prisjakt-flödena, och skickas komprimerat via `/feed/gz/pinterest.xml`. Det står
-näst sist i listorna (omskrivningen, gz-rutten och `/api/cron/farska-floden`),
-före GoWish-flödet (2026-11-25).
+Prisjakt-flödena.
 
 Skillnaderna mot Google-flödet, alla mätta i Pinterests "Testa din datakälla"
 2026-11-15:
@@ -2636,15 +2641,14 @@ PriceRunner och Prisjakt: "borde vi inte fixa dom med?". Mätt samma förmiddag:
 Nu:
 
 - ☠️ **Varje flödesrutt har en egen HEAD som aldrig bygger** (`huvudsvar` i
-  `lib/feed/prisjakt-svar.ts`): de fyra under `/feed/`, `/feed/gz/[fil]`, det
-  öppna Prisjakt-flödet (borttaget 2026-11-26) och de hemliga adresserna, där ett fel filnamn ger 404
-  också på HEAD. Svaret har samma rubriker som GET och `Cache-Control:
-  no-store`, och längd och tid när det finns en sparad kopia. Provet fäller en
-  rutt utan HEAD och en HEAD som bygger.
+  `lib/feed/prisjakt-svar.ts`): de öppna under `/feed/` och de hemliga
+  adresserna, där ett fel filnamn ger 404 också på HEAD. Svaret har samma
+  rubriker som GET och `Cache-Control: no-store`, och tiden när det finns en
+  sparad kopia. Provet fäller en rutt utan HEAD och en HEAD som bygger.
 - **Google-, PriceRunner-, Pinterest- och det hemliga Prisjakt-flödet sparas i
   Vercels Runtime Cache** (`lib/feed/flodeslager.ts`: `LAGRADE_FLODEN` och
-  `PRISJAKT_HEMLIG_KOPIA`). Läsaren får kopian när den är yngre än tre timmar;
-  den okomprimerade adressen packar upp den. Saknas kopian byggs flödet som
+  `PRISJAKT_HEMLIG_KOPIA`). Läsaren får kopian, uppackad, när den är yngre än
+  tre timmar. Saknas kopian byggs flödet som
   förut, och det som byggdes sparas efter svaret (`lib/feed/kopiesvar.ts`).
   Anropad utan anrop bygger en rutt alltid.
 - ☠️ **Jobbet bygger Google-flödet EN gång** och gör PriceRunner-, Pinterest-
@@ -2676,7 +2680,7 @@ Nu:
 - **Nyckeln bär driftsättningen** (`VERCEL_DEPLOYMENT_ID`): efter en deploy
   finns ingen kopia förrän jobbet körts eller någon hämtat flödet, och ingen
   deploy läser en kopia som äldre kod byggde.
-- **Loggen säger vem som hämtar**: `[flode] /feed/gz/pinterest.xml ur kopian,
+- **Loggen säger vem som hämtar**: `[flode] /feed/pinterest.xml ur kopian,
   14 min gammal (gzip, deflate; Pinterestbot/1.0)`. Bara Accept-Encoding och
   robotens namn ur User-Agent (`lasare`). ☠️ Bara de första 512 tecknen av
   User-Agent läses: regexen tar kvadratisk tid mot längden, och en User-Agent
@@ -2684,7 +2688,7 @@ Nu:
 - Mätt på förhandsbygget (Pinterest-flödet, 2026-11-15): HEAD 0,5–0,9 s (förut
   52 s), GET ur kopian 0,9 s med gzip och 2,0 s utan (förut 50–80 s), samma
   byte. Vercel skickar `Accept-Encoding: gzip` till rutten också när läsaren
-  inte skickat någon, och packar själv upp svaret åt en sådan läsare.
+  inte skickat någon. Sedan 2026-12-31 skickas alltid XML:en uppackad.
 - Kostnad: runt 1 600 skrivenheter per körning för de fyra (en enhet är 8 kB,
   och filerna är 2–3 MB som gzip och en tredjedel större som base64), tolv
   gånger om dygnet, och lika många läsenheter för kontrollen. Ungefär tre
@@ -4533,6 +4537,17 @@ periodens slut.
     för småbarn under rubriken "Liknande varor". Mätt på flödets 1 500 slutsålda
     varor: 1 050 får tre, 88 två, 144 en och 218 ingen. Under gränsen blandas
     det: en oljepress fick en stekplatta (0,30).
+  - ☠️ **Förslagen kontrolleras mot lagret när sidan byggs, och sidan byggs om
+    när ett av dem tar slut** (Leonard 2026-12-27: en slutsåld torktumlare
+    tipsade om en annan slutsåld). Sidan ligger i cachen i upp till ett dygn,
+    och katalogen i instansens minne kan vara timmar gammal. `slutsaldaNu`
+    (`lib/lager-nu.ts`) frågar Wix om just förslagen, en slutsåld byts mot
+    nästa i tur, och svaret bär en tagg per förslag (`tipsTagg`). Cronen
+    `uppdatera-andrade` tömmer taggen när varan är slut eller dold, och efter
+    ett köp. Mätt före: 9 av 227 sidor med en ruta tipsade om en slutsåld vara.
+  - Sidorna för varor i lager gör ingen sådan kontroll: "Liknande produkter"
+    där kan ligga efter i upp till ett dygn. En fråga till Wix per sida och
+    dygn för hela sortimentet är inte värd det.
   - ☠️ Raderna ligger utanför elementet med `role="status"`: en skärmläsare ska
     läsa upp beskedet, inte tre länkar.
   - ☠️ Importera aldrig `next/image` som `Image` i `components/productview.tsx`.
@@ -5401,6 +5416,9 @@ märke på verktyget, och det är avgjort sedan 2026-10-28: VEVOR-loggan på
 själva varan får stå.
 
 ## Produktkortet är en bricka, överallt (Leonard 2026-11-18)
+
+> Ersatt 2026-12-30: kortet är ett vitt kort med mjuk skugga. Se "Produktkortet:
+> vitt kort med mjuk skugga" sist i filen. Fyndauktionens kort är som här.
 
 Leonards ord: "visuellt sexig ska det vara", och korten "super sexigt visuellt
 o optimerat". Samma dag fick infosidorna rubriktypsnittet, lådorna ett
@@ -7287,6 +7305,9 @@ träffar, rutan klippte tolv och sänkte sedan de slutsålda bland dem), och den
 kalla vägen rankade i varulistans ordning medan indexet och servern står
 nyast först. Lika bra träffar står i den ordning de kom in.
 
+(Sedan 2026-12-27 är ordningen populärast först och sedan nyast, se "Sökningen
+med dubbelt så många varor". Att det är EN ordning gäller som förut.)
+
 `lib/sok-ordning.ts` är nu den enda regeln: katalogen rankas nyast först
 (`katalogensSokordning`, i sökindexet och på söksidan; `kandidater` följer
 indexets ordning), det köpbara läggs först bland alla träffar (`kopbaraForst`)
@@ -7379,7 +7400,7 @@ telefon.
 
 **Sett men inte ändrat:**
 
-- Lika bra träffar står nyast först. "bilar" börjar därför med ett hundgaller
+- (Ändrat 2026-12-27: populärast först.) Lika bra träffar står nyast först. "bilar" börjar därför med ett hundgaller
   för bilen, som råkar vara nyast. Dyrast först gav rimligare listor i ett
   prov mot indexet, men det är ett val om sortimentet och Leonards att göra.
 - Bildkartan väger 406 kB och hämtas av listsidorna från tredje omgången
@@ -7640,7 +7661,8 @@ flödenas 14 och de tio om tangentbordet är gröna.
   och det går inte att veta.
 - En sökning på flera ord där ett av dem är ett sammansatt ord som inget
   namn har ("svart kontorsmöbler") delas inte. Bara ett ensamt sökord delas.
-- Lika bra träffar står fortfarande nyast först (se avsnittet ovan).
+- Lika bra träffar står fortfarande nyast först (se avsnittet ovan). Ändrat
+  2026-12-27: populärast först.
 
 ## Sökfältets fart: samma svar, en fjärdedel av arbetet (Leonard 2026-11-20)
 
@@ -9197,10 +9219,8 @@ servern. Det byggs alltså inte.
 GoWish bad om butikens Google Shopping-flöde i XML. Leonard: "feeden vi
 skickar ska va som pricerunner att den har med alla ean/gtin nummer".
 `https://www.fyndplats.se/feed/gowish.xml` byggs ur Google-flödet i
-`lib/feed/gowish.ts`, som PriceRunner-, Prisjakt- och Pinterest-flödena, och
-skickas komprimerat via `/feed/gz/gowish.xml`. Det står sist i listorna
-(omskrivningen i `next.config.ts`, `KOMPRIMERADE_FLODEN`, `LAGRADE_FLODEN`,
-`BYGGARE`, värmningen och `/api/cron/farska-floden`).
+`lib/feed/gowish.ts`, som PriceRunner-, Prisjakt- och Pinterest-flödena. Det
+står sist i listorna (`LAGRADE_FLODEN` och `/api/cron/farska-floden`).
 
 Skillnaderna mot Google-flödet:
 
@@ -9253,6 +9273,9 @@ initialer. Nyckeln är nu ett löpnummer, som på `/omdomen`.
 om listan får dubbletter, tomma fält eller ett datum i framtiden.
 
 ## Bildernas skärpa på datorn: filen är exakt så bred som rutan (Leonard 2026-11-25)
+
+> Kortets ruta är 247 px sedan 2026-12-30 (241 på /alla-produkter och /rea), och
+> talen 265, 259 och 424 nedan gäller tiden före. Regeln är densamma.
 
 Leonard: "kolla … om bilder på hemsidan på datorn alltså produktbilder o så om
 de är i sämre upplösning för det ser suddigare ut på dator".
@@ -10558,3 +10581,374 @@ proven laddar direkt kan importera varandra med `.ts`.
 
 Kontrollerat före mergen: 30 svenska sidor ur två lokala byggen, före och efter,
 gav samma text, samma taggar och samma strukturerade data.
+
+## Bloggen: ny lista och nya inlägg (Leonard 2026-12-26)
+
+"Uppdatera bloggsidan. På bilden den ser förjävlig ut." På bilden: ett ljust
+fält med mycket luft, samma mening två gånger, en produktbild på vitt i en tom
+ram och länkar som bara var text ("Se produkten →"). Listan var 26 400 punkter
+hög på telefonen och klippte texten mitt i ord.
+
+- **Listan** (`app/blogg/page.tsx`, `components/blogg-lista.tsx`): det senaste
+  inlägget stort, knappar för ämnen och tolv kort. "Visa alla" fäller ut
+  resten. ☠️ Alla länkar står i sidan från början (`.bk-dold`): listan är den
+  enda länken till många inlägg.
+- **Ämnet** står i `AMNE_FOR` i `lib/blogg-amnen.ts`, inte i inläggets
+  `category`. Ett nytt inlägg får sin rad där, annars fäller testet. Valet står
+  i adressen som ankare (`/blogg#husdjur`), aldrig som parameter: en parameter
+  hade gett Google nio adresser till med samma innehåll. Knapparna är länkar
+  till ankarna: ett tryck innan sidans kod har laddats gjorde annars ingenting.
+- **Inlägget** (`app/blogg/[slug]/page.tsx`): rubriken i studiobandet
+  (`.sidtopp`), omslaget halvvägs ner ur det, innehåll (en rad man öppnar på
+  telefonen, en spalt som följer med på datorn, från fyra delar), hopfällda
+  frågor, en väg till varorna och fyra inlägg till. All stil står i
+  `app/blogg/blogg.css` under `.blogg2`. Mellanrubrikerna är kvar i sans.
+- **Omslagen har formen 40:21.** En Wix-bild klipps i adressen
+  (`/v1/crop/…/fill/w_1200,h_630,…`), så att utsnittet är valt och inte råkar
+  bli. En bild i `/public` går ut orörd, så den har två mindre versioner:
+  kör `python3 tools/bloggbild/sma.py` när ett omslag där byts. Omslag av flera
+  foton ritas med `tools/bloggbild/mosaik.html`. Medlemskapets och auktionens
+  omslag var 4:3 och kapades mitt i korten, så de är ritade på nytt i studion
+  (`tools/bloggbild/nyheter.json`). Testet mäter filen.
+- **Fält i frontmatter:** `cover_vara` och `cover_varunamn` ger raden "På
+  bilden: …" under omslaget, och `butikskategori` väljer vart rutan sist leder
+  ("alla" = butiken). Utan den räknas kategorin ut ur inläggets länkar
+  (`huvudkategori`). Båda är med i kontrollen av döda länkar (`lib/seo-health.ts`).
+- **Inget pris på en vara i texten.** 13 varor stod med fel pris, ett loungeset
+  för 4 439 kr som kostade 4 999. Priserna sätts om varje dag och texten står
+  still. `lib/local-blog-render.test.ts` fäller.
+- **Tre inlägg från maj är omskrivna** (välkommen, leksaker, hund och katt). De
+  kom från Wix med länkar som bara var text, och ett hade leksaksrevolvrar som
+  omslag. Reglerna om märkning och rastning är hämtade hos Jordbruksverket.
+- **Det som hör ihop bryts inte** (`halliHop` i `lib/local-blog.ts`): "20–32 cm",
+  "150 × 180 cm", "26 november" och tankstrecket.
+- Startsidans guidekort använder samma omslag i 4:3. `wixIForm`
+  (`lib/bildformat.ts`) ändrar bara den färdiga bildens form, inte utsnittet.
+- **Två nya guider: växthus och köksö** (Leonard 2026-12-26, `vaxthus-kopguide-2027`
+  och `kokso-kopguide-2027`). Båda leder till kategorier som Google redan visar
+  men långt ner, och kategorisidorna visar guiden tillbaka av sig själva
+  (`lib/seo/blog-link-index.ts`). Mått, vikt och bärighet är hämtade ur varornas
+  egna texter. Bygglovet kommer från Boverket och måtten runt en köksö från en
+  kökstillverkare, med källrad i texten. ☠️ Ändras bygglovsreglerna ska guiden
+  och kategoritexterna `vaxthus` och `tunnelvaxthus` läsas om tillsammans.
+  Vakten är `lib/kopguider-vaxthus-kokso.test.ts`.
+
+## SEO-paketet: 22 nya sidor, lättare avdelningar och bildraden (Leonard 2026-12-27)
+
+Leonard valde punkt 3, 4, 6, 7, 8 och 9 i SEO-rapporten samma dag.
+
+- **22 nya kategorisidor** (parasoller, pergolor, tält, sminkbord, gungstolar …). Varorna,
+  sökningarna, Wix-steget och texternas källor står i motorns
+  `tools/polish-assets/runda-s19-sommar-och-aret-runt/README.md`. ☠️ Kategorierna måste finnas i
+  Wix innan butiken mergas, annars är menyns länkar döda.
+- **Ett huvudord, en titel.** De breda sidorna släppte orden som fick en egen sida.
+  `lib/category-seo.test.ts` fäller om ett ord står i två titlar.
+- **Avdelningarnas A–Ö-lista bär bara varor utan underkategori** (`utanUnderkategoriAv` i
+  `lib/slutsalda-lankar.ts`). Listan var 776 av Trädgårdens 1 241 kB. Räknat på sajtens egna
+  länkar får underkategorierna 2,6 % mer länkvärde och varje vara 6 % mindre. En underkategori
+  som är för liten för Google räknas inte, så att ingen vara blir utan länk.
+- **Googles bildrad provas på 20 kategorisidor** (`BILDRAD_PA_PROV` i `lib/seo/item-list.ts`).
+  Google kräver en vara med bild, namn och adress per rad. ⚠️ För varor i Sverige hänvisar
+  Google till programmet för prisjämförelsetjänster, så det är osäkert om en butik får raden.
+  Har inget synts i Search Console efter åtta veckor töms listan. ☠️ Listornas varor har inget
+  `variantTable`, det finns bara på produktsidan. Högsta priset är `priceToNum`. Första versionen
+  skickade bara lägsta priset och provet var grönt, för det matade in fältet självt.
+- **Bloggens omslag hos Wix visas som WebP i kvalitet 75** (`wixOmslag` i `lib/blogg-amnen.ts`)
+  och hämtas före skripten. ☠️ `preload` höjer inte prioriteten av sig självt; `fetchPriority`
+  måste stå bredvid. Delningsbilden är kvar som JPEG.
+- **Gamla adresser** (`next.config.ts`): sjutton döda går till en liknande vara eller sida, och 51
+  utfasade varor går till sin kategori i ett steg, också från sin äldsta Wix-adress. Det vi inte
+  säljer (hönät, smycken, tandborstar) svarar 404 med flit.
+- **Frågor som underrubriker läses** (`lib/faq-jsonld.ts`): fyra varor hade frågor kunden såg men
+  Google inte fick.
+- **Kattlådan i XXL** nekades av Google Shopping för grafiken på huvudbilden.
+  `lib/feed/flodesbild.ts` skickar en annan av varans bilder i flödet. Butikens bild är orörd.
+- **Varan först, delarna sist** på elva av de nya sidorna, i "Rekommenderat". Pergolor började
+  med beslag och takdukar, för de har flest omdömen. `arDelPaSidan`
+  (`lib/feed/djupare-kategori.ts`) läser namnet, `ordnaKategorin` (`lib/list-pages.ts`) märker
+  varan med `sist`, och märket följer med till webbläsaren. Gamla sidor rörs inte.
+- ☠️ **En ny länk högt upp i en guide kan byta rutan längst ner.** Den leder till kategorin som
+  guiden länkar mest till, och till den första vid lika många. Terrassvärmarguiden skickade
+  kunden till Insynsskydd. Sätt `butikskategori` i guidens huvud när ämnet är givet.
+
+## Produktfilmerna till Google Shopping (Leonard 2026-12-27)
+
+En film på en produktsida kommer inte med i Googles videoresultat: där ska filmen vara sidans
+huvudsak. Noll i rapporten Videoindexering är alltså rätt. Däremot visar Shopping, de fria
+listorna och AI-svaren filmer ur varulistan (`g:video_link`) sedan 2026-06-30. Det är gratis
+och påverkar inte om varan godkänns.
+
+- `lib/feed/google-film.ts` väljer den största mp4-filen som klarar Googles krav: minst 720p och
+  16:9, 9:16 eller 1:1 med två procents marginal. En film utanför kraven skickas inte.
+- **Inga nya anrop till Wix.** Filmen står i listan butiken ändå hämtar (`media.items`, V1) och
+  sparas som `film` på varan, "<fil-id>/<storlek>". Listan kapar inte: alla 3 071 filmer fanns
+  där 2026-12-27, en av dem på plats 48.
+- ☠️ **En vara i flera färger får ingen film i flödet.** Filmen visar en färg, och inte alltid
+  huvudbildens: hörnbäddsoffan i mörkgrått har en film på den beiga. Det gäller 534 varor. Vill
+  man skicka dem också måste någon först skriva vilken färg varje film visar.
+- ☠️ **Filmen går bara till Google.** PriceRunner, Pinterest, GoWish och Prisjakt byggs ur Googles
+  XML, så var och en tar bort raden (`FILM_RE`). Ett nytt flöde måste göra samma sak.
+- Mätt på dagens lista: 2 447 varor och 2 602 av 18 924 rader får film, 109 filmer klarar inte
+  kraven, och filen växer från 6,11 till 6,18 MB komprimerad (gränsen är 10).
+- Kvittot står i Merchant Center, Produkter, "Behöver åtgärdas". Google behöver upp till tre
+  dygn. I oktober 2026 fastnade filmer hos Google själva (Search Engine Roundtable), så ett
+  "Video not processed" behöver inte vara vårt fel.
+
+## Spårningssidan visar inte AliExpress datum (Leonard 2026-12-27)
+
+`/sparning` skrev "Beräknad leverans" med datumet AliExpress har räknat ut, när paketet kom ur
+deras egen källa. Leonard vill inte ha det där. Ett sådant paket får nu ingen rad alls, inte
+heller vår vanliga "3–6 arbetsdagar". Märket, stegen och historiken är som förut.
+
+- `lib/ae-source.ts` läser inte datumet längre, och `/api/track` svarar `utanDatum: true`. Ordet
+  säger inte varför, för svaret är öppet.
+- Samma sak när 17TRACK har paketet hos AliExpress eget fraktbolag, Cainiao
+  (`datumFranAliExpress` i `lib/sparning-lage.ts`).
+- Andra paket är oförändrade: budets datum när det finns, annars vår leveranstid. Det gäller
+  också ett AliExpress-paket som PostNord har räknat ut dagen för.
+
+## Sökningen med dubbelt så många varor (Leonard 2026-12-27)
+
+"Vi har fått många nya produkter sen sist vi optimera sökfältet, är vårt sökfält optimerad för
+dom också." Mätt mot alla 15 382 varor (7 886 vid genomgången i november):
+
+**Träffarna.** Kundernas egna sökord gav rätt varor, men ett tjugotal korta ord gjorde det inte.
+"vas" visade vasstaket, "ris" motionscyklar och "våg" sinusvågsväxelriktare.
+
+- Bokstäver mitt i ett annat ord är ingen träff för ett ord på högst fyra bokstäver
+  (`mittIEttOrd` i `lib/search.ts`). Vilka ord som är delar av sammansättningar läses ur
+  katalogen själv (`byggLeden`), inte ur en lista.
+- Ett kort ord är varan också när det står sist i ett sammansatt ("kattbur" är en bur) eller
+  före bindestrecket ("DJ-bord").
+- Ordets egen kategori går först: "soffa" visar soffor före barnsoffor, "mattor" kategorin
+  Mattor. Barnens och djurens varor kommer efter de andra i samma kategori.
+- 14 178 frågor före och efter: ingen gick från träff till noll.
+
+**Ordningen.** Lika bra träffar stod nyast först, så varje import hamnade överst. Nu står de
+populärast först (egna köp och omdömen, `popularScore`) och sedan nyast (`popularastForst` i
+`lib/sok-ordning.ts`). `lib/sok-katalog.ts` är vägen in för indexet och söksidan.
+
+- ☠️ Går omdömena inte att läsa byggs ordningen utan dem, och då sparas den inte.
+- Den tomma rutans "Populära produkter" är de första raderna i samma lista, så de är nu de
+  populära och inte de nyaste.
+
+**Farten.** Allt här ändrar hur svaret räknas, aldrig svaret: 14 130 frågor och 8 568
+halvskrivna ord gav exakt samma lista.
+
+- Orden slås upp i en vänd ordlista (`ordfilter`, `kandidatNamn`). Varje ord i katalogen prövas
+  en gång per sökning, inte en gång i varje namn.
+- Förberedelsen räknar varje ord en gång och är fem steg, och ordförrådet kommer färdigt från
+  servern.
+- I Chromium med processorn strypt fyra gånger, samma dag och samma dator, förut och nu: rutan
+  öppen med varor 756 och 549 ms, längsta väntan på en tangent 251 och 112 ms, blockerat medan
+  tio ord skrivs 2 561 och 1 364 ms.
+
+**Filen.** Sökrutan hämtar `/api/sokfil` (`lib/sok-fil.ts`) i stället för `/api/search-index`.
+Varje fält står i en egen lista och det som är lika i bildadresserna skrivs en gång. Svaret är
+två rader: allt sökningen behöver, och sist bilderna. Sökningen börjar när den första raden är
+framme.
+
+- ☠️ `/api/search-index` ligger kvar. En flik som öppnades före bytet läser den, och den nya
+  sökrutan faller tillbaka på den när `/api/sokfil` svarar 404 eller har fel form.
+- ☠️ Bilderna fylls på i samma rader efteråt. Den som visar en rad ur indexet måste rita om när
+  de kommit (`narSokbilderna`) eller vänta (`laddaSokIndexMedBilder`), annars står kortet utan bild.
+
+**Orimligt långa sökningar** kapas vid 120 tecken (`kapadFraga`). Ett ord på 5 000 tecken fällde
+motorn, och `/sok` svarade med ett fel.
+
+### En vända till samma kväll: 4 278 av Googles frågor mot butiken
+
+Leonard: "ta en till vända så kolla om du kan hitta fler sökfel". Varje fråga som gav noll, ett
+struket ord eller ett rättat ord lästes, och sedan 220 breda ord ("sängkläder", "lyftredskap").
+Tomma svar: 307 förut, 186 nu. Räknetiden för alla frågorna är oförändrad eller lägre.
+Felstavningarna av de 300 vanligaste varuorden rättas lika ofta som förut (1 460 förut och
+1 461 nu, av 1 484). Av 14 005 frågor byggda ur varunamnen går ingen från träff till noll.
+
+- **Varan går före egenskapen** när ett sökord måste strykas. "portabel massagebänk" visade
+  campingtoaletter och "kontorsstol nätsits" en soffgrupp: det ovanligaste ordet stod kvar.
+  `arAttribut` säger vad som är en egenskap, `varuordet` vad varan är enligt namnet, och ett
+  varuord väger `VARA_FORE` mer. Mer än så får det inte väga: "dvd-vägghylla" ska visa det som
+  är till skivor.
+- **Ett riktigt sammansatt ord rättas inte till ett ovanligt ord som liknar** ("korgvagn" blev
+  "korvvagn"). `hellreSammansatt` väger första ledet mot det rättade ordet.
+  - ☠️ "badrumskåp" och "kökskåp" ÄR felstavningar, fast båda leden är riktiga ord: det är
+    foge-s:et som saknas. Första versionen sänkte rättningen från 98,4 till 97,6 procent.
+- **Ett sammansatt ord som katalogen inte har visar varan det slutar på**, med besked om vilket
+  ord träffarna gäller: "terrassmarkis" visar markiserna (`huvudled`, `medHuvudledet`).
+  - ☠️ Sista ledet ska stå för sig i ett namn och inleda minst fem. Utan det blev
+    "höstinredning" tryckluftsledningar. Vaga led ("maskin", "hållare", "ring") står i
+    `VAGT_HUVUD`, och då gäller första ledet ("blästermaskin").
+  - "cykelhjälm" är fortfarande ett ärligt noll: butiken har ingen hjälm att visa.
+- **Frågeorden tas bort ur sökningen** (`utanFrageord`): "köpa", "bäst i test", "hur mycket
+  väger", årtal. "billiga kökstillbehör" gav noll och "kökstillbehör" 990. Bara frågeord är
+  ingen sökning.
+- **Fler ord för samma vara** i `SYNONYM_GROUPS` och `ENVAGS`. Varje mål är läst i namnen
+  samma kväll.
+- **Varan själv före en vara som bara nämner den.** "bilar" började med ett hundgaller till
+  bilen och "brödrost" med en vattenkokare. När en annan vara inleder namnet går träffen efter
+  (`inledandeOrd`). Vad som är en vara syns på vad som följer: efter "golvlampa" kommer "med",
+  "i" eller ett mått i 96 procent av namnen, efter "oval" i 18. Gränsen är 40 procent.
+  - ☠️ Första versionen tog "första ordet som inte är en egenskap". Då sjönk "Oval soptunna"
+    och "Två köksstolar".
+- **Breda ord ger varorna som hör dit** (`ENVAGS`, `FRASER`). Inget varunamn har dem, så de
+  rättades till närmaste stavning: "bilvård" blev "biljard", "sängkläder" "sängläder", och
+  "städutrustning" visade smedernas städ. "träningsredskap" gav 1 vara och ger 494.
+  - ☠️ De nya orden blir själva mål för rättningen och delningen. "mätutrustning" blev
+    "hästutrustning" och "partytillbehör" "par sytillbehör". `BRETT_SLUT` håller dem utanför.
+- **Bokstäver som råkar stå i ett annat ord:** "jul" gav 169 fyrhjulingar, "elskåp" 22
+  spegelskåp och "hälsa" hålsågarna (`BARARE`, `elSlutarOrdet`, `andraPrickar`). En studsmatta
+  är ingen matta, och "genom dörren" säger var varan sitter (`HUVUDDEL_SLUT`).
+- **Alla kategoriers namn är prövade som sökord** (423 ord), och första varan är läst på vart
+  och ett. Gör om det när nya kategorier kommer till: det är orden kunderna ser i menyn.
+- **Söksidan läser varunamnen en gång per katalog** (`namnenI`), inte vid varje sökning: en
+  vanlig sökning tar 6 till 10 ms på servern i stället för 55 till 110.
+
+Frågelistan checkas inte in. Den hämtas ur Search Console när sökningen ska mätas igen.
+
+**Inte provat:** en riktig telefon. Strypningen gör processorn långsammare men är ingen iPhone.
+
+## Skuggan på datorns meny och sökförslagen är ljusare (Leonards ja 2026-12-30)
+
+De bär `--e-panel` (10 %). Förut bar de `--e4` (40 %), och kanten blev grå mot den vita sidan.
+`--e4` är kvar på de andra rutorna.
+
+## Produktkortet: vitt kort med mjuk skugga (Leonard 2026-12-30)
+
+Leonard valde design nummer 1 av nio ("Kör på nummer!"): vit sida, Apples skugga
+runt varje vara, luft runt fotot, namnet i två delar och "Fri frakt" under
+priset. Alla listor med varor har samma kort, på mobil och dator. Fyndauktionens
+kort är ett eget och är orört.
+
+| Del | Så är den | Var |
+|---|---|---|
+| Skuggan | 8 % i vila, 16 % under pekaren; kortet står still | `--e-kort`, `--e-kort-upp` i `app/globals.css` |
+| Fotot | 10 px luft på var sida i varje bredd, ingen ram | `.prod` och `.prod .pimg` |
+| Namnet | vad varan är i fet stil, detaljerna i grått under | `lib/kort-namn.ts` |
+| Frakten | "Fri frakt" från 500 kr, annars "Fri frakt över 499 kr"; inget på en slutsåld vara | `fraktKort` i `lib/shipping.ts` |
+| Märkena | 4 px in i fotots hörn; "Rea" och "Endast X kvar" under varandra | slutet av märkenas block i `app/globals.css` |
+
+Mätt på alla 15 354 namn: 15 006 går att dela, vid första skiljetecknet eller
+annars vid ordet "med". Inget namn kapas på en telefon från 360 px eller på
+datorn (fem rader till första delen, fyra till detaljerna). Före bytet kapades
+0,7 % på en iPhone och 5,6 % på 360 px. Sidan väger inte mer än förut (103 kB gzip
+mot 106 på /kategori/fatoljer).
+
+Det som är lätt att ha sönder:
+
+- ☠️ **Texten i `.pname` är namnet tecken för tecken**, med skiljetecknet dolt
+  för ögat. Hjärtat läser varans namn därifrån (`components/wishlist.tsx`), och
+  länkens text är det Google läser om varan.
+- ☠️ **Luften på 10 px styr bildens bredd.** 267 − 20 = 247 px, och filen är
+  exakt så bred. `lib/bild-sizes.test.ts` räknar ut det ur stilen och fäller.
+- ☠️ **494 px (247 i 2x) står inte i srcset, med flit.** Då hade varje telefon
+  valt den i stället för 530, som de redan hämtar, och varje kortbild hade fått
+  göras om hos Wix. En Mac får 750 px: 95 % av skärpan, mot 83 % med 530.
+- ☠️ **`KORTBILD_MINSTA_BREDD` ska ligga under kortets fil på datorn.** Med 250,
+  som förut, hade produktsidans stora bild stått tom medan den laddade.
+- ☠️ **Avstavningen sitter på det långa ordet, inte på namnet.** `text-wrap:balance` gör raderna
+  jämna, och med avstavning på hela namnet delades ord som fick plats ("Ultraljudsren-görare").
+  Ordet är en egen ruta (`.avstava`) och delas bara när det är bredare än kortet: 113 ord på en
+  iPhone, 330 på 360 px. Provat på alla 15 354 namn i fyra bredder.
+- ☠️ **Ingen lookbehind i `lib/kort-namn.ts`.** Kortet körs i kundens webbläsare,
+  och Safari före 16.4 hade stannat på hela sidan.
+- Fotot är 20 px smalare än kortet. Med märkena 10 px in gick "Endast 3 kvar" in
+  under hjärtat på varje telefon. På 374 px och smalare står bara "3 kvar".
+
+Provat i en riktig webbläsare i åtta bredder (320–1366 px): inget krockar, inget
+sticker ut, och 40 av 40 namn på startsidan och /kategori/mobler är exakt varans.
+
+Inte gjort: kortet visar inte hur många färger eller storlekar varan finns i.
+
+## Kategorierna i tre nivåer: avdelning, samling och sort (Leonard 2026-12-30)
+
+Leonard: "Dags att göra full audit på vår kategoristruktur … och att alla produkter o deras
+brödsmulor är på rätt kategori", och "Kom ihåg att våra ändringar ska leda till förbättrad seo o
+inte tapp". Runda S20. Reglerna och Wix-steget står i motorns
+`docs/claude/51-kategoristrukturen.md`.
+
+**`lib/typsidor.ts` är källan.** Wix har två nivåer. En SORT (Barstolar) och en SAMLING (Matbord &
+stolar) är båda underkategorier i Wix, och vilken samling en sort hör till står bara här: `MODER`.
+Ingen adress är ändrad. Brödsmulan, bläddringsraden, knapparna på en samling, filtren och
+Google-flödet läser samma lista.
+
+- **Brödsmulan** (`lib/breadcrumb-category.ts`): sorten, sedan en egen underkategori, sist en
+  samling. Mellan två av samma slag går den som varans namn säger, annars den smalaste. Samlingen
+  står emellan när varan ligger i den.
+- **En sort kan höra till flera samlingar** (`moder` och `aven`). En rullpall ligger i Pallar och en
+  ritstol i Kontorsstolar, och båda är Arbetsstolar & sadelstolar. Varans brödsmula visar den
+  samling varan ligger i, och sorten är en knapp på båda sidorna. Med bara en samling hade Pallar
+  gått från 60 länkar till 24. Nu 50, och Kontorsstolar är kvar på 183.
+- **Menyn** (`lib/meny-grupper.ts`): en lista i listan är en samling och dess sorter. Sorterna ritas
+  som smala rader med en mindre bild, och namnet står på samma vänsterkant som samlingens.
+  Rubrikernas ordning är vald så att kolumnerna blir jämnhöga.
+- ☠️ **Varje rad i menyn har en bild** (Leonard 2026-12-31: "Vrf har du inte gett bilder på kategori
+  överallt"). Samma dag hade 115 av 272 rader ingen, med flit: det skulle synas vad som hör till vad.
+  Kunden ser luckor, inte en ordning. Storleken bär ordningen i stället: 46 och 38 px i mobilen, 42 och
+  30 på datorn. Med lika stora bilder blev Möblers panel 740 px hög på 1 366 × 900 och kapades; nu är
+  den 697 och syns hel.
+- **Listan Alla kategorier** på kategorisidan (`components/categorydropdown-client.tsx`) har menyns
+  bilder och menyns ordning. Den hade Wix ordning, och då låg de nya sorterna sist i sin avdelning.
+- **En ny bild i `lib/meny-bild-val.ts` ska gå att tyda i 30 px.** Vita varor på vitt, satser med många
+  små delar och varor som inte visar kategorin försvinner i den storleken. Femton byttes 2026-12-31.
+- **Säsongssidorna** svarar 200 året runt (`medSasong` i `lib/category-filter.ts`). I december hade
+  /kategori/halloweendekoration slutat svara: alla varor var slutsålda, och sidan skickade till
+  /butik fast den låg på plats 9 i Google under hösten. Nu visar den de slutsålda varorna
+  (`components/sasongsslut.tsx`).
+- **Prissidorna**: en ny sort har ingen egen (`harPrissida`). 66 av 88 hade annars fått en sida till
+  med nästan samma varor. De äldre kategoriernas är kvar, för de har klick från Google.
+- **Google-flödet**: `product_type` byts på ungefär 1 000 varor: de som flyttar, och namnbytet på cyklarna.
+  En vara som bara får en egen sort behåller sin samling där (`taxonomyFor`). Googles egen kategori
+  blev exaktare på 1 444 varor. `lib/feed/djupare-kategori.ts` bär reglerna från Verktyg & Hemmafix,
+  som är upplöst.
+
+☠️ **Kategorisidan räknade om alla prissidor vid varje visning.** Listan över giltiga prissidor går
+igenom varje vara för varje kategori och prisgräns, och den räknades en gång per sida: 1,7 av 2,2
+sekunder. Med 88 kategorier till hade den kostnaden blivit dubbelt så hög. `lib/per-katalog.ts`
+räknar sådant en gång per hämtad katalog. Mätt lokalt med 15 354 varor och 298 kategorier:
+kategorisidan 2,2 → 0,5 s, prissidan 2,5 → 0,3 s, produktsidan 0,95 → 0,6 s. 26 sidor jämförda före
+och efter, tecken för tecken i det kunden ser: ingen skillnad. Svaren delas av alla sidor, så ingen
+får ändra i dem, och bara uträkningar som enbart beror på varorna och kategorierna hör dit.
+
+**Provat:** 4 560 prov. Alla 298 kategorisidor lästa i ett lokalt bygge där planen låg som en
+låtsasdel i `lib/products.ts`: 89 nya texter på plats, inga dubbla titlar, inga trasiga länkar.
+Menyn på dator och mobil, brödsmulan på 360, 390 och 1 366 px.
+
+## Granskning av luckor på hela sajten (Leonard 2026-12-31)
+
+"Gör audit att det inte finns andra sånna buggar hur kunde du missa det där", om menyn där bara
+en del av kategorierna hade bild. Varje sidtyp, alla 298 kategorisidor och 72 varusidor lästes i
+518, 820 och 1 366 px. Provet frågar en sak om varje lista: har alla rader samma delar som sina
+syskon? Det frågar också om sista raden i varje rutnät är full och om någon text når skärmkanten.
+
+| Var | Fel | Nu |
+|---|---|---|
+| /butik, "Alla kategorier" | 285 kategorier utan bild | bild på alla, som på prissidorna |
+| "Utforska fler avdelningar" på varu- och kategorisidor | bara namn | bild på alla |
+| Sökfältets, söksidans och felsidans kategorier | ett tecken eller bara namn | kategorins bild |
+| /butik på datorn | halva sista raden tom: 13 avdelningar + 1 ruta i 4 spalter | sista rutan fyller raden |
+| /omoss | två hål i rutnätet (13 i 5 spalter) | samma ruta som på /butik |
+| Sidfoten, alla sidor | kant i kant på surfplatta, 26 px utanför på datorn | i linje med sidan |
+| Felsidan | texten i telefonens kant | sidmarginal |
+| /kopguider | varubilderna kapade upptill och nedtill på telefonen | hela varan |
+| /under-500-kr och /under-1000-kr | "Husdjur 34" som ensam rubrik utan knapp | "Allt i Husdjur" |
+| /for-dig-som/har-katt | sex varor i fyra spalter, fem av dem tunnlar | åtta, först klösträd, kattlåda och kattbo |
+| Startsidans löften och returens fem steg | en ensam ruta på sista raden | fulla rader |
+
+- **Kategorins bild** kommer ur menyns bildkarta (`components/kategori-bild.tsx`). Den hämtas en gång
+  per sidvisning av sidhuvudet, så en ny lista kostar varken en hämtning eller plats i HTML:en.
+- ☠️ **En rad har bild på alla knappar eller ingen.** Raderna där köpguider och prissidor är
+  blandade med kategorier är text (`lib/kategori-slug.ts`).
+- ☠️ **Räkna aldrig rutor för hand.** Den sista rutan på /butik ritades för elva avdelningar. När de
+  blev tretton stod hålet där i sex veckor. Nu räknar stilen (`--s` i `app/butik/butik.css`).
+- ☠️ **`padding: 48px 0 30px` på en klass bredvid `.container` tar bort sidmarginalen.** Skriv
+  `var(--sidkant)`.
+- **Bilderna hämtas senast 1,2 s efter att sidan laddat klart** (`forvarmMenyBilder`). Med 5 s såg den
+  som rullade direkt tomma rutor: webbläsaren blir inte ledig medan man rullar.
+- **Årtalet efter © räknas ut** (`lib/copyright.ts`), i sidfoten och i kassan. "2021–2026" stod
+  inskrivet för hand och hade blivit fel vid tolvslaget. `lib/copyright.test.ts` fäller ett nytt.
+- Fyra grindar i `npm test`: `lib/kategori-bild.test.ts` (varje länk till en kategori har en bild
+  eller ett skrivet undantag), `lib/rutnat-hal.test.ts` (fulla rader för 8 till 20 avdelningar),
+  `lib/sidkant.test.ts` och knappen i `lib/seo/pris-oversikt.test.ts`.
+
+**Varför det missades.** Prov och mått frågade om det som ändrats stämde med planen, och planen sa
+"utan bild". Ingen fråga löd: ser alla rader i samma lista likadana ut? Ställ den om varje ny lista.

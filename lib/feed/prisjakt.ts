@@ -100,6 +100,8 @@ const LABEL_RE = /<g:custom_label_\d>[^<]*<\/g:custom_label_\d>/g;
 const IDENTIFIER_RE = /<g:identifier_exists>[^<]*<\/g:identifier_exists>/g;
 const SIZE_RE = /<g:size>[^<]*<\/g:size>/g;
 const EXTRA_IMAGE_RE = /<g:additional_image_link>[^<]*<\/g:additional_image_link>/g;
+/** Produktfilmen går bara till Google (lib/feed/google-film.ts). */
+const FILM_RE = /<g:video_link>[^<]*<\/g:video_link>/g;
 const EMPTY_DESCRIPTION_RE = /<g:description>\s*<\/g:description>/g;
 const COLOR_RE = /<g:color>([^<]*)<\/g:color>/;
 const BRAND_RE = /<g:brand>[^<]*<\/g:brand>/;
@@ -213,6 +215,7 @@ export function prisjaktItem(item: string, s: PrisjaktShipping, gtin?: string, a
     .replace(IDENTIFIER_RE, "")
     .replace(SIZE_RE, "")
     .replace(EXTRA_IMAGE_RE, "")
+    .replace(FILM_RE, "")
     .replace(EMPTY_DESCRIPTION_RE, "")
     .replace(/<\/item>$/, `${mpnTagg}${gtinTagg}${shipping}</item>`);
 }

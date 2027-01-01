@@ -13,7 +13,7 @@
 import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 import Image from "next/image";
-import { KORTASTE_SOKNING, laddaSokIndex, sokIndexHamtat, type SokTraff } from "../lib/sok-index";
+import { KORTASTE_SOKNING, laddaSokIndexMedBilder, sokIndexHamtat, type SokTraff } from "../lib/sok-index";
 import { rankaForslag } from "../lib/sok-rankning";
 import { KONTAKT_ANKARE, lasKontaktAdress, medValt, produktUrl, type KontaktProdukt } from "../lib/kontakt/kontakt";
 import { tidsgransSignal } from "../lib/tidsgrans-signal";
@@ -164,7 +164,7 @@ export function ProduktValjare({ vald }: { vald: ValdProdukt }) {
     }
     setOppen(true);
     if (!sokIndexHamtat()) setIndexLaddar(true);
-    const idx = await laddaSokIndex();
+    const idx = await laddaSokIndexMedBilder();
     if (senaste.current !== varde) return;
     setIndexLaddar(false);
     setIndexFel(!idx);
@@ -287,7 +287,7 @@ export function ProduktValjare({ vald }: { vald: ValdProdukt }) {
           value={q}
           onChange={(e) => void sok(e.target.value)}
           onFocus={() => {
-            void laddaSokIndex();
+            void laddaSokIndexMedBilder();
             if (q.trim().length >= KORTASTE_SOKNING) setOppen(true);
           }}
           onKeyDown={tangent}

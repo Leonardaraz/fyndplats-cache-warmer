@@ -101,7 +101,16 @@ describe("gowishItem", () => {
   });
 });
 
+const FILM = "\n      <g:video_link>https://video.wixstatic.com/video/b379ce_a/1080p/mp4/file.mp4</g:video_link>";
+
 describe("tillGowish", () => {
+  it("får inte produktfilmen, som bara går till Google", () => {
+    const vara = item({ id: "a" });
+    const med = vara.replace("\n      <g:availability>", `${FILM}\n      <g:availability>`);
+    assert.ok(med.includes("video_link"));
+    assert.equal(tillGowish(feed([med]), S), tillGowish(feed([vara]), S));
+  });
+
   const google = feed([
     item({ id: "a", price: "1719.00", sale: "1539.00", labels: true }),
     item({ id: "b", stock: "out_of_stock" }),
@@ -154,12 +163,10 @@ describe("☠️ GoWish-flödet får EAN-kartan FLODE_GTIN och är inlagt övera
   // läsare (onskeskyen-import) hämtar den hemliga adressen (lib/feed/hemlig-adress.ts),
   // och GoWish skrev "The new feed has been implemented". Flödet byggs bara av
   // den hemliga rutten och jobbet, och sparas så att adressen svarar direkt.
-  it("☠️ den öppna adressen är stängd: ingen rutt, ingen komprimerad tvilling, ingen värmning", () => {
+  it("☠️ den öppna adressen är stängd: ingen rutt, och jobbet hämtar den inte", () => {
     assert.equal(existsSync(join(ROT, "app/feed/gowish.xml")), false);
-    assert.doesNotMatch(kod("lib/feed/prisjakt-svar.ts"), /KOMPRIMERADE_FLODEN = \[[^\]]*"gowish\.xml"/);
-    assert.doesNotMatch(kod("next.config.ts"), /komprimeradeFloden = \[[^\]]*"gowish\.xml"/);
+    assert.doesNotMatch(kod("next.config.ts"), /\/feed\/gowish\.xml/);
     assert.doesNotMatch(kod("lib/flodesvarmning.ts"), /\/feed\/gowish\.xml/);
-    assert.doesNotMatch(kod("lib/feed/byggare.ts"), /gowish/);
   });
 
   it("flödet byggs och sparas av jobbet och byggs av den hemliga rutten, med samma byggare", () => {

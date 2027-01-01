@@ -29,7 +29,7 @@ import {
 } from "@/lib/products";
 import { bildForVariant, type ValBild } from "@/lib/variant-color-image";
 import { uteslutenFranGoogle } from "@/lib/google-uteslutna";
-import { variantOptionXml, variantOptioner } from "@/lib/google-variant-option";
+import { flodesattribut, googleAttr, krockandeGrupper, variantOptionXml, variantOptioner } from "@/lib/google-variant-option";
 import { visaAxelnamn, visaValnamn } from "@/lib/variant-lage";
 
 export const runtime = "nodejs";
@@ -50,6 +50,9 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 300;
 
 import { djupareKategori } from "../../../lib/feed/djupare-kategori";
+import { TYPSIDOR } from "../../../lib/typsidor";
+import { flodesbild } from "../../../lib/feed/flodesbild";
+import { filmrad, varorIFleraFarger } from "../../../lib/feed/google-film";
 import { KAMPANJ_2026_09 } from "../../../lib/kampanj-2026-09";
 import { varumarke } from "../../../lib/varumarke";
 import { arTomtFlode, flodessvar, flodessvarUrKopia, huvudsvar, lasare } from "../../../lib/feed/prisjakt-svar";
@@ -86,7 +89,7 @@ function decodeEntities(s: string): string {
 
 // Kategorislug → Googles produkttaxonomi-ID (audit 2026-08-11: attributet
 // saknades helt, 0/916 items — Google fick gissa kategori själv). BARA säkra,
-// vedertagna toppnivå-/välkända ID:n; blandkategorier (barn-familj, bil-cykel)
+// vedertagna toppnivå-/välkända ID:n; blandkategorier (barn-familj)
 // utelämnas MEDVETET — fel kategori är sämre än ingen (Google gissar då rätt
 // oftare själv). Fullständig taxonomi: google.com/basepages/producttype/taxonomy.txt
 const GOOGLE_CATEGORY_BY_SLUG: Record<string, number> = {
@@ -232,6 +235,30 @@ const GOOGLE_CATEGORY_BY_SLUG: Record<string, number> = {
   // Runda S18 (2026-12-22): samma nod som namnregeln i Växthus & Odling gav dem.
   vaxthus: 693,                     // Home & Garden > Lawn & Garden > Gardening > Greenhouses
   tunnelvaxthus: 693,               // Home & Garden > Lawn & Garden > Gardening > Greenhouses
+  // Runda S19 (2026-12-27), samma kontroll mot taxonomifilen. Reservdelar, dynor,
+  // överdrag och beslag får sin egen nod ur namnet (lib/feed/djupare-kategori.ts).
+  parasoller: 719,                  // Home & Garden > Lawn & Garden > Outdoor Living > Outdoor Umbrellas & Sunshades
+  pergolor: 703,                    // Home & Garden > Lawn & Garden > Outdoor Living > Outdoor Structures > Garden Arches, Trellises, Arbors & Pergolas
+  paviljonger: 716,                 // Home & Garden > Lawn & Garden > Outdoor Living > Outdoor Structures > Canopies & Gazebos
+  partytalt: 716,                   // Home & Garden > Lawn & Garden > Outdoor Living > Outdoor Structures > Canopies & Gazebos
+  markiser: 499907,                 // Home & Garden > Lawn & Garden > Outdoor Living > Awnings
+  insynsskydd: 502973,              // Hardware > Fencing & Barriers > Fence Panels
+  hammockar: 718,                   // Home & Garden > Lawn & Garden > Outdoor Living > Porch Swings
+  "hangmattor-hangstolar": 7197,    // Furniture > Chairs > Hanging Chairs
+  "solsangar-solstolar": 4105,      // Furniture > Outdoor Furniture > Outdoor Seating > Sunloungers
+  studsmattor: 1738,                // Toys & Games > Outdoor Play Equipment > Trampolines
+  gungstallningar: 6271,            // Toys & Games > Outdoor Play Equipment > Swing Sets & Playsets
+  talt: 1022,                       // Sporting Goods > Outdoor Recreation > Camping & Hiking > Tents
+  taktalt: 1022,                    // Sporting Goods > Outdoor Recreation > Camping & Hiking > Tents
+  sminkbord: 6360,                  // Furniture > Cabinets & Storage > Vanities > Bedroom Vanities
+  "avlastningsbord-konsolbord": 1602, // Furniture > Tables > Accent Tables > Sofa Tables
+  kladstallningar: 5714,            // Home & Garden > Household Supplies > Storage & Organization > Clothing & Closet Storage > Closet Organizers & Garment Racks
+  gungstolar: 2002,                 // Furniture > Chairs > Rocking Chairs
+  "brevlador-paketlador": 706,      // Home & Garden > Decor > Mailboxes
+  fargsprutor: 2465,                // Hardware > Tools > Paint Tools > Paint Sprayers
+  "diskhoar-diskbankar": 2757,      // Hardware > Plumbing > Plumbing Fixtures > Sinks > Kitchen & Utility Sinks
+  ismaskiner: 4161,                 // Home & Garden > Kitchen & Dining > Kitchen Appliances > Ice Makers
+  "hundtrappor-hundramper": 6973,   // Animals & Pet Supplies > Pet Supplies > Pet Steps & Ramps
   "skarmtak-entretak": 499907,      // … > Lawn & Garden > Outdoor Living > Awnings
   gnistskydd: 2365,                 // … > Fireplace & Wood Stove Accessories > Fireplace Screens
   elementskydd: 7110,               // … > Household Appliance Accessories > Heating Radiator Accessories
@@ -261,7 +288,6 @@ const GOOGLE_CATEGORY_BY_SLUG: Record<string, number> = {
   "elektronik-tillbehor": 222,       // Electronics
   "dator-gaming": 222,
   mobiltillbehor: 222,
-  "verktyg-hemmafix": 632,           // Hardware
   // Mode
   "mode-accessoarer": 166,           // Apparel & Accessories
   "vaskor-necessarer": 5181,         // Luggage & Bags
@@ -360,24 +386,19 @@ function taxonomyFor(
   const mine = ids.map((id) => byColId.get(id)).filter((c): c is Collection => Boolean(c));
   // Utan samling i Wix: bara namnet kan ge en nod (halloweenfigurerna, varning 157).
   if (mine.length === 0) return { googleCategory: djupareKategori("utan-kategori", product?.name) };
-  const child = mine.find((c) => c.parentId) || mine[0];
+  // En typsida (lib/typsidor.ts) väljs bara när varan inte ligger i någon annan
+  // underkategori: varan behåller sin kategoristig när dess sort får en egen sida.
+  const under = mine.filter((c) => c.parentId);
+  const child = under.find((c) => !Object.hasOwn(TYPSIDOR, c.slug)) || under[0] || mine[0];
+  const typ = under.find((c) => Object.hasOwn(TYPSIDOR, c.slug));
   const parent = child.parentId ? byColId.get(child.parentId) : undefined;
   const productType = parent && parent.id !== child.id ? `${parent.name} > ${child.name}` : child.name;
   const googleCategory =
     djupareKategori(child.slug, product?.name) ??
+    // Namnet gav ingen djupare nod: typsidans är smalare än kartans.
+    (typ ? TYPSIDOR[typ.slug].google : undefined) ??
     GOOGLE_CATEGORY_BY_SLUG[child.slug] ?? (parent ? GOOGLE_CATEGORY_BY_SLUG[parent.slug] : undefined);
   return { productType, googleCategory };
-}
-
-// Google-attribut per optionsnamn. Svenska (katalogens options är översatta
-// vid import) + engelska råformer som säkerhetsnät för äldre produkter.
-function googleAttr(optionName: string): "color" | "size" | "material" | "pattern" | null {
-  const n = optionName.trim().toLowerCase();
-  if (n === "färg" || n === "color" || n === "colour") return "color";
-  if (n === "storlek" || n === "längd" || n === "size" || n === "length") return "size";
-  if (n === "material") return "material";
-  if (n === "mönster" || n === "pattern") return "pattern";
-  return null;
 }
 
 /**
@@ -395,6 +416,21 @@ function prisband(pris: number): string {
 }
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
+/** Variantens val med namn och värde, i sidans ordning. */
+function valen(v: any): { option: string; choice: string }[] {
+  return (v?.optionChoices || [])
+    .map((oc: any) => ({
+      option: oc?.optionChoiceNames?.optionName || "",
+      choice: oc?.optionChoiceNames?.choiceName || "",
+    }))
+    .filter((c: { choice: string }) => c.choice);
+}
+
+/** Variantens färg, eller tom sträng. */
+function fargval(v: any): string {
+  return valen(v).find((c) => googleAttr(c.option) === "color")?.choice ?? "";
+}
+
 function feedItem(
   v: any,
   product: Product | undefined,
@@ -402,6 +438,8 @@ function feedItem(
   taxonomy: { productType?: string; googleCategory?: number },
   valbilder: ReadonlyMap<string, ValBild> | undefined,
   flerVarianter: boolean,
+  fleraFarger: boolean,
+  krock: boolean,
   marke: string,
 ): string | null {
   const pd = v?.productData || {};
@@ -411,12 +449,7 @@ function feedItem(
   if (uteslutenFranGoogle(pd.productId)) return null;
 
   const productName: string = pd.name || product?.name || "";
-  const choices: { option: string; choice: string }[] = (v?.optionChoices || [])
-    .map((oc: any) => ({
-      option: oc?.optionChoiceNames?.optionName || "",
-      choice: oc?.optionChoiceNames?.choiceName || "",
-    }))
-    .filter((c: any) => c.choice);
+  const choices = valen(v);
 
   const suffix = choices.map((c) => c.choice).join(" / ");
   const title = (suffix ? `${productName} - ${suffix}` : productName).slice(0, 150);
@@ -454,7 +487,8 @@ function feedItem(
   // samma bild för olika färger. Bilden tas nu ur valens länkade bilder med
   // samma källor och ordning som produktsidan (valbilder i
   // lib/variant-color-image.ts); saknas en sådan blir det huvudbilden, som förut.
-  const image: string = bildForVariant(v?.optionChoices, valbilder) || v?.media?.image?.url || mainImg;
+  // Nekar Google varans huvudbild går en annan av dess bilder ut (lib/feed/flodesbild.ts).
+  const image: string = flodesbild(slug, gallery) || bildForVariant(v?.optionChoices, valbilder) || v?.media?.image?.url || mainImg;
   if (!image) return null;
 
   // Extra bilder: galleriet exkl. huvudbilden OCH exkl. den valda item-bilden,
@@ -471,6 +505,9 @@ function feedItem(
     .slice(0, 10)
     .map((g) => `\n      <g:additional_image_link>${xmlEscape(g)}</g:additional_image_link>`)
     .join("");
+
+  // Varans film. Den visar bara en färg, så en vara i flera färger får ingen.
+  const film = fleraFarger ? "" : filmrad(product?.film);
 
   // RIKARE beskrivning (audit 2026-08-11): feeden skickade bara seoDescription —
   // metabeskrivningen på ~150 tecken — vilket gav Google nästan inget att matcha
@@ -491,21 +528,14 @@ function feedItem(
   pushDesc(product?.specs);
   const description = (descParts.join(" ") || decodeEntities(productName)).slice(0, 5000);
 
-  // Variant-attribut: Färg→color, Storlek/Längd→size, Material→material,
-  // Mönster→pattern. Custom-options (Modell, Paket …) ligger redan i titeln;
-  // som särskiljande fallback sätts g:size till valnamnen om size saknas
-  // (Google kräver minst ett särskiljande attribut per item_group).
-  const attrs: Record<string, string> = {};
-  const custom: string[] = [];
-  for (const c of choices) {
-    const a = googleAttr(c.option);
-    if (a) { if (!attrs[a]) attrs[a] = c.choice; }
-    else custom.push(c.choice);
-  }
-  if (!attrs.size && custom.length) attrs.size = custom.join(" / ");
+  // Variant-attribut: Färg→color, Storlek/Mått/Längd→size, Material→material,
+  // Mönster→pattern. Andra val (Modell, Förpackning …) ligger redan i titeln, och
+  // hamnar i g:size när storlek saknas eller när två varianter annars hade varit
+  // lika (lib/google-variant-option.ts).
+  const attrs = flodesattribut(choices, krock);
   const attrLines = (["color", "size", "material", "pattern"] as const)
     .filter((a) => attrs[a])
-    .map((a) => `\n      <g:${a}>${xmlEscape(attrs[a])}</g:${a}>`)
+    .map((a) => `\n      <g:${a}>${xmlEscape(attrs[a] ?? "")}</g:${a}>`)
     .join("");
   // Varje axel med sitt eget namn och värde, som på sidan (variant_option), och
   // gruppens gemensamma titel. Bara när produkten har fler än en variant
@@ -534,7 +564,7 @@ function feedItem(
       <g:title>${xmlEscape(title)}</g:title>
       <g:description>${xmlEscape(description)}</g:description>
       <g:link>${xmlEscape(link)}</g:link>
-      <g:image_link>${xmlEscape(image)}</g:image_link>${additional}
+      <g:image_link>${xmlEscape(image)}</g:image_link>${additional}${film}
       <g:availability>${inStock ? "in_stock" : "out_of_stock"}</g:availability>
       <g:price>${regular.toFixed(2)} SEK</g:price>${onSale ? `\n      <g:sale_price>${amount.toFixed(2)} SEK</g:sale_price>` : ""}
       <g:brand>${xmlEscape(marke)}</g:brand>
@@ -546,11 +576,11 @@ function feedItem(
 export async function GET(request?: Request) {
   // ☠️ En läsare utifrån får den sparade kopian (lib/feed/flodeslager.ts) när
   // den är yngre än tre timmar; /api/cron/farska-floden bygger den varannan
-  // timme. Anropad utan anrop (PriceRunner, Pinterest, Prisjakt, gz-rutten)
+  // timme. Anropad utan anrop (PriceRunner, Pinterest, Prisjakt, GoWish)
   // bygger rutten ALLTID.
   if (request) {
     const kopia = await anvandbarKopia("google.xml", request, "/feed/google.xml");
-    if (kopia) return flodessvarUrKopia(kopia, request);
+    if (kopia) return flodessvarUrKopia(kopia);
   }
   const byggd = Date.now();
   // Fyra batchade, cachade källor — inga per-produkt-anrop:
@@ -591,6 +621,8 @@ export async function GET(request?: Request) {
     const pid = v?.productData?.productId || "";
     antalVarianter.set(pid, (antalVarianter.get(pid) ?? 0) + 1);
   }
+  const krockar = krockandeGrupper(variants.map((v) => ({ grupp: v?.productData?.productId || "", val: valen(v) })));
+  const iFleraFarger = varorIFleraFarger(variants.map((v) => ({ produkt: v?.productData?.productId || "", farg: fargval(v) })));
 
   const items: string[] = [];
   const taxonomyCache = new Map<string, { productType?: string; googleCategory?: number }>();
@@ -606,7 +638,7 @@ export async function GET(request?: Request) {
     // 2 836 av 3 393 produkter NOLL extrabilder (2026-09-24): svepet läser bara
     // de 1 200 nyaste produkterna, och drygt hälften av dem är dolda utkast.
     const gallery = galleries.get(pid) || byId.get(pid)?.gallery || [];
-    const line = feedItem(v, byId.get(pid), gallery, taxonomy, valbilderPerProdukt.get(pid), (antalVarianter.get(pid) ?? 0) > 1, varumarke(marken.get(pid)));
+    const line = feedItem(v, byId.get(pid), gallery, taxonomy, valbilderPerProdukt.get(pid), (antalVarianter.get(pid) ?? 0) > 1, iFleraFarger.has(pid), krockar.has(pid), varumarke(marken.get(pid)));
     if (line) items.push(line);
   }
 
@@ -621,7 +653,6 @@ ${items.join("\n")}
 </rss>`;
 
   if (request && !arTomtFlode(xml)) sparaEfterSvaret("google.xml", "/feed/google.xml", byggd, xml);
-  // flodessvar varnar i loggen om det komprimerade svaret närmar sig CDN:ens gräns.
   return flodessvar(xml, request);
 }
 
@@ -629,5 +660,5 @@ ${items.join("\n")}
 // svar utan kropp. Se `huvudsvar` i lib/feed/prisjakt-svar.ts.
 export async function HEAD(request: Request) {
   console.log(`[flode] HEAD /feed/google.xml (${lasare(request)})`);
-  return huvudsvar({ komprimerat: false, kopia: await anvandbartHuvud("google.xml") });
+  return huvudsvar({ kopia: await anvandbartHuvud("google.xml") });
 }

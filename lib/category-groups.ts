@@ -33,7 +33,7 @@ export const MAIN_GROUPS: MainGroup[] = [
     // VEVOR-trädet lade till nya underkategorier här och i flera avdelningar
     // nedan. De är dolda i Wix tills de har produkter, och buildGroupCards hoppar
     // över en underkategori som saknas, så de dyker upp på /butik av sig själva.
-    subs: ["Dekoration & Prydnad", "Konstväxter", "Speglar", "Belysning", "Golvlampor", "Förvaring & Organisering", "Badrumsskåp", "Badrumsspeglar", "Badrum & Hemtextil", "Tvättkorgar", "Tvätt & städ", "Elkaminer", "Värmefläktar", "Gnistskydd", "Elementskydd", "Smart hem & säkerhet", "Projektordukar", "Hushållsapparater", "Hemelektronik & tillbehör", "Mattor", "Kassaskåp"],
+    subs: ["Dekoration & Prydnad", "Konstväxter", "Speglar", "Mattor", "Gardinstänger & gardinskenor", "Belysning", "Taklampor", "Bordslampor", "Golvlampor", "Takfläktar", "Förvaring & Organisering", "Förvaringslådor", "Smyckeskrin & smyckesskåp", "Kassaskåp", "Shoppingvagnar", "Badrumsskåp", "Medicinskåp", "Badrumsspeglar", "Badrum & Hemtextil", "Tvättkorgar", "Torkställningar", "Tvätt & städ", "Elkaminer", "Värmefläktar", "Gnistskydd", "Elementskydd", "Smart hem & säkerhet", "Hemelektronik & tillbehör", "Projektordukar", "Hushållsapparater"],
     heroPicks: ["astronaut-stjarnprojektor"],
   },
   {
@@ -45,13 +45,13 @@ export const MAIN_GROUPS: MainGroup[] = [
     // Inredning också; Möbler är en ingång till, inte en flytt.
     main: "Möbler",
     tag: "Stolar, soffor och bord till hela hemmet",
-    subs: ["Kontorsstolar", "Knästolar", "Gamingstolar", "Fåtöljer", "Soffor & bäddsoffor", "Matbord & stolar", "Skrivbord", "Soffbord & småbord", "Sängar & sovrum", "Garderober & klädställ", "Rumsavdelare", "Bäddfåtöljer", "Uppresningsfåtöljer", "Massagestolar", "TV-bänkar", "Skoskåp & skobänkar", "Sidobord", "Nattduksbord", "Byråer", "Bokhyllor", "Pallar", "Sittpuffar & fotpallar", "Klädhängare & hallmöbler", "Sideboards & vitrinskåp", "Barbord", "Matgrupper", "Klaffbord", "Snurrfåtöljer", "Öronlappsfåtöljer", "Hörnskrivbord", "Kontorstillbehör"],
+    subs: ["Soffor & bäddsoffor", "Bäddsoffor", "Hörnsoffor", "Fåtöljer", "Snurrfåtöljer", "Öronlappsfåtöljer", "Bäddfåtöljer", "Uppresningsfåtöljer", "Gungstolar", "Massagestolar", "Sittpuffar & fotpallar", "Soffbord & småbord", "Sidobord", "TV-bänkar", "Bokhyllor", "Sideboards & vitrinskåp", "Rumsavdelare", "Matbord & stolar", "Matgrupper", "Klaffbord", "Matstolar & köksstolar", "Barstolar", "Barbord", "Pallar", "Bordsben", "Sängar & sovrum", "Nattduksbord", "Sminkbord", "Byråer", "Garderober & klädställ", "Klädställningar", "Sittbänkar & förvaringsbänkar", "Skoskåp & skobänkar", "Skohyllor & skoställ", "Avlastningsbord & konsolbord", "Klädhängare & hallmöbler", "Kontorsstolar", "Gamingstolar", "Knästolar", "Arbetsstolar & sadelstolar", "Skrivbord", "Höj- & sänkbara skrivbord", "Hörnskrivbord", "Hurtsar & arkivskåp", "Whiteboards & anslagstavlor", "Kontorstillbehör"],
     heroPicks: [],
   },
   {
     main: "Kök & Husgeråd",
     tag: "Allt för matlagning och dukning",
-    subs: ["Köksmaskiner & Apparater", "Kyl & frys", "Köksredskap & Tillbehör", "Köksöar & köksvagnar", "Vattenkokare & brödrostar", "Vinställ & vinkylar", "Soptunnor", "Miniugnar & airfryers", "Serveringsvagnar & rullvagnar", "Glass-, is- & dessertmaskiner", "Matförvaring & köksorganisering", "Köttkvarnar & charkuteri"],
+    subs: ["Köksmaskiner & Apparater", "Vattenkokare & brödrostar", "Miniugnar & airfryers", "Pizzaugnar", "Kyl & frys", "Ismaskiner", "Glass-, is- & dessertmaskiner", "Slushmaskiner", "Köttkvarnar & charkuteri", "Köksredskap & Tillbehör", "Köksöar & köksvagnar", "Köksskåp & skafferiskåp", "Matförvaring & köksorganisering", "Serveringsvagnar & rullvagnar", "Vinställ & vinkylar", "Vattenfilter", "Soptunnor"],
     heroPicks: ["magnetisk-knivhallare-akacia-vaggmonterad-knivlist", "4-pack-glas-ribbad-design"],
   },
   {
@@ -60,18 +60,24 @@ export const MAIN_GROUPS: MainGroup[] = [
     // det). Upptäckt i kontrollen efter kategoriflytten 2026-10-01.
     main: "Trädgård & Utemöbler",
     tag: "Utemöbler, växthus, grill och trädgård",
-    subs: ["Utemöbler", "Växthus", "Tunnelväxthus", "Växthus & Odling", "Solskydd & Paviljonger", "Grill & Utekök", "Eldkorgar & eldstäder", "Terrassvärmare & Infravärmare", "Trädgårdsskötsel & Bevattning", "Trädgårdsdekor & Belysning", "Odlingslådor", "Blomställ & växthyllor", "Redskapsbodar & förråd", "Vedställ & vedbodar", "Garagetält", "Skärmtak & entrétak", "Pool & spa", "Trädgårdsmaskiner", "Staket & grindar", "Trädgårdsanläggning & konstgräs"],
+    subs: ["Utemöbler", "Utesoffor & loungegrupper", "Balkongmöbler", "Trädgårdsbänkar", "Solsängar & solstolar", "Hammockar", "Hängmattor & hängstolar", "Dynboxar & förvaringsboxar", "Grill & Utekök", "Kolgrillar", "Eldkorgar & eldstäder", "Terrassvärmare & Infravärmare", "Pool & spa", "Poolpumpar & poolfilter", "Bastu & bastuaggregat", "Parasoller", "Markiser", "Pergolor", "Paviljonger", "Partytält", "Insynsskydd", "Solskydd & Paviljonger", "Skärmtak & entrétak", "Växthus", "Tunnelväxthus", "Växthus & Odling", "Växtlampor & inomhusodling", "Odlingslådor", "Blomlådor & balkonglådor", "Blomställ & växthyllor", "Komposter", "Trädgårdsskötsel & Bevattning", "Slangvindor", "Trädgårdsmaskiner", "Trädgårdsanläggning & konstgräs", "Rabattkanter", "Markduk & ogräsduk", "Staket & grindar", "Hönsnät & stängsel", "Redskapsbodar & förråd", "Garagetält", "Vedställ & vedbodar", "Trädgårdsdekor & Belysning", "Solcellslampor", "Fågelmatare & fladdermusholkar"],
     heroPicks: [],
   },
-  // Bygg & Renovering (VEVOR-trädet 2026-10-31) står här i menyns ordning
-  // (AVDELNINGSORDNING i lib/meny-grupper.ts) när den har produkter och får
-  // sin tagline. Den är dold i Wix och har ingen text än.
+  {
+    // VEVOR-trädet 2026-10-31. Saknades här till 2026-12-27: avdelningen var
+    // dold i Wix när listan skrevs, och ingen fyllde på när varorna kom. /butik
+    // och startsidan visade elva av tretton avdelningar.
+    main: "Bygg & Renovering",
+    tag: "Färg, golv, dörrar, VVS och pumpar",
+    subs: ["VVS & vatten", "Pumpar", "El & installation", "Värme, ventilation & AC", "Badrumsrenovering", "Handfat & tvättställ", "Blandare & kranar", "Duschset & takduschar", "Duschväggar & duschdörrar", "Diskhoar & diskbänkar", "Golv & golvverktyg", "Färg & tapet", "Färgsprutor", "Dörrar & dörrbeslag", "Skjutdörrar & skjutdörrsbeslag", "Kodlås & dörrlås", "Brevlådor & paketlådor", "Beslag & järnvaror", "Byggmaterial & byggverktyg", "Akustikpaneler & väggpaneler", "Trall & räcken", "Ledstänger & trappräcken"],
+    heroPicks: [],
+  },
   {
     main: "Barn & Familj",
     tag: "Genomtänkta favoriter för familjen",
     // Sökordskategorierna 2026-09-24 står här för att /butik ska länka till dem;
     // mega-menyn hämtar dem ur Wix på egen hand.
-    subs: ["Baby & Småbarn", "Leksaker & Spel", "Elbilar för barn", "Sparkcyklar för barn", "Gunghästar & gungdjur", "Leksakskök", "Utelek & Spel", "Sandlådor", "Rutschkanor", "Barnmöbler", "Motorcyklar för barn"],
+    subs: ["Leksaker & Spel", "Leksakskök", "Gunghästar & gungdjur", "Baby & Småbarn", "Elbilar för barn", "Motorcyklar för barn", "Sparkcyklar för barn", "Balanscyklar & trehjulingar", "Barnmöbler", "Barnbord & barnskrivbord", "Barnfåtöljer & barnsoffor", "Leksaksförvaring & barnbokhyllor", "Barngrindar", "Utelek & Spel", "Studsmattor", "Klätterställningar", "Gungställningar", "Rutschkanor", "Lekstugor & lektält", "Hoppborgar", "Sandlådor"],
     heroPicks: ["montessori-musikset-i-tra-5-delars", "babygym-i-tra-stabil-aktivitetsstallning"],
   },
   {
@@ -83,13 +89,13 @@ export const MAIN_GROUPS: MainGroup[] = [
   {
     main: "Husdjur",
     tag: "Det bästa för dina fyrbenta vänner",
-    subs: ["Hundbäddar & hundsoffor", "Hundburar", "Hundkojor", "Hundgrindar", "Valphagar & hundhagar", "Hundvagnar", "Selar, Koppel & Transport", "Klösträd", "Kattlådor", "Katthus", "Kaninburar & marsvinsburar", "Hamsterburar & gnagarburar", "Hönshus & hönsgårdar", "Terrarier", "Mat & Vattenskålar", "Lek & Tillbehör för husdjur", "Pälsvård & Skötsel"],
+    subs: ["Hundbäddar & hundsoffor", "Hundburar", "Hundkojor", "Hundgrindar", "Hundtrappor & hundramper", "Valphagar & hundhagar", "Hundvagnar", "Selar, Koppel & Transport", "Klösträd", "Kattlådor", "Katthus", "Kaninburar & marsvinsburar", "Hamsterburar & gnagarburar", "Hönshus & hönsgårdar", "Fågelburar", "Terrarier", "Mat & Vattenskålar", "Lek & Tillbehör för husdjur", "Kattluckor & hundluckor", "Pälsvård & Skötsel"],
     heroPicks: [],
   },
   {
     main: "Sport & Fritid",
     tag: "Smart utrustning för träning, resa och uteliv",
-    subs: ["Träning & Gym", "Hantlar & hantelset", "Träningsbänkar", "Motionscyklar", "Boxningssäckar", "Träningskläder", "Spel & bordsspel", "Bollsport", "Fotbollsmål", "Friluftsliv & Resa", "Bil & Cykel", "Hobby & musik", "Hantverk & sömnad", "Camping & kylboxar", "Båt & vattensport", "Jakt & fiske"],
+    subs: ["Träning & Gym", "Hemmagym & kraftstationer", "Hantlar & hantelset", "Träningsbänkar", "Motionscyklar", "Roddmaskiner", "Boxningssäckar", "Pilates & yoga", "Viktvästar", "Träningsmattor & gymgolv", "Träningskläder", "Spel & bordsspel", "Biljardbord & spelbord", "Darttavlor", "Bollsport", "Basketkorgar", "Fotbollsmål", "Tält", "Taktält", "Camping & kylboxar", "Kylboxar & bilkylskåp", "Campingstolar & campingbord", "Friluftsliv & Resa", "Båt & vattensport", "Kajak & SUP", "Jakt & fiske", "Cyklar & cykeltillbehör", "Cykelvagnar & cykelkärror", "Cykelställ", "Hobby & musik", "Musikinstrument", "Hantverk & sömnad"],
     heroPicks: ["digital-bagagevag"],
   },
   {
@@ -107,8 +113,8 @@ export const MAIN_GROUPS: MainGroup[] = [
     // VEVOR-trädet 2026-10-31, då bilen, släpet och elbilsladdningen flyttade
     // till Bil & Garage.
     main: "Verktyg & Maskiner",
-    tag: "Verktygsvagnar, verkstad och hemmafix",
-    subs: ["Elverktyg", "Verkstadsmaskiner", "Svetsning", "Kompressorer & tryckluft", "Högtryckstvättar & rengöring", "Verktygstillbehör", "Handverktyg", "Verktyg & Hemmafix", "Verktygsvagnar & verktygslådor", "Lyft & transport", "Stegar & ställningar", "Arbetskläder & skydd"],
+    tag: "Elverktyg, handverktyg och verkstadsmaskiner",
+    subs: ["Elverktyg", "Verkstadsmaskiner", "Svetsning", "Kompressorer & tryckluft", "Högtryckstvättar & rengöring", "Inspektionskameror & endoskop", "Verktygstillbehör", "Handverktyg", "Hylsnyckelsatser & verktygssatser", "Momentnycklar", "Vattenpass & lasrar", "Skruvstäd & städ", "Verktygsvagnar & verktygslådor", "Lyft & transport", "Säckkärror & transportvagnar", "Telfrar & lyftblock", "Lyftbord & pallyftare", "Stegar & ställningar", "Arbetskläder & skydd"],
     heroPicks: [],
   },
   {
@@ -117,11 +123,16 @@ export const MAIN_GROUPS: MainGroup[] = [
     // i Wix tills de har produkter, så taggen nämner bara det som finns i dag.
     main: "Bil & Garage",
     tag: "Domkrafter, takräcken, vinschar och elbilsladdare",
-    subs: ["Domkrafter & billyftar", "Verkstadsutrustning", "Bilverktyg", "Garageinredning", "Bildelar", "Biltillbehör", "Takräcken & lastbärare", "Vinschar", "Flakboxar & pickuptillbehör", "Bil & släp", "Husbil & husvagn", "Dieselvärmare", "Elbilsladdning & solenergi"],
+    subs: ["Domkrafter & billyftar", "Verkstadsutrustning", "Bilverktyg", "Garageinredning", "Arbetsbänkar", "Lagerhyllor & garagehyllor", "Bildelar", "Biltillbehör", "Bilstereo & subwoofers", "Takräcken & lastbärare", "Vinschar", "Flakboxar & pickuptillbehör", "Bensindunkar & bränsletankar", "MC-lyftar & mc-tillbehör", "Bil & släp", "Spännband & lastsäkring", "Husbil & husvagn", "Dieselvärmare", "Elbilsladdning & solenergi", "Elbilsladdare & laddkablar"],
     heroPicks: ["garagedomkraft-2-5-ton-lag-profil"],
   },
-  // Företag & Proffs (VEVOR-trädet 2026-10-31) kommer sist, som i menyn, när den
-  // har produkter och får sin tagline. Den är dold i Wix och har ingen text än.
+  {
+    // Sist, som i menyn. Saknades här till 2026-12-27, se Bygg & Renovering ovan.
+    main: "Företag & Proffs",
+    tag: "Utrustning för storkök, butik, salong och vård",
+    subs: ["Storkök & restaurang", "Butik, evenemang & trafik", "Kabelskydd", "Vård & labb", "Salong & spa"],
+    heroPicks: [],
+  },
 ];
 
 // ── Kategori-hero-bilder (Unsplash) ───────────────────────────────────────
@@ -242,7 +253,6 @@ export const CATEGORY_HERO_IMAGES: Record<string, string> = {
   "Förvaring & Organisering": UNSPLASH("1601330862030-1e08c703ac04"), // flätade förvaringskorgar
   "Hushållsapparater": UNSPLASH("1586208958839-06c17cacdf08"), // ljust kök med apparater
   "Badrum & Hemtextil": UNSPLASH("1616663717839-2fea42e1a1f6"), // mjuka handdukar, badrum
-  "Verktyg & Hemmafix": UNSPLASH("1426927308491-6380b6a9936f"), // organiserad verktygsvägg
   "Kalas & Fest": UNSPLASH("1556125574-d7f27ec36a06"), // festscen med ljusslingor
   // Julkategorierna föll tillbaka på en produktbild: en hög, smal gran som
   // beskars till en inzoomad bit i den breda hero-rutan (Leonard 2026-09-24).
@@ -296,7 +306,7 @@ export const CATEGORY_HERO_IMAGES: Record<string, string> = {
   // handväska mot gul bakgrund (granskning 2026-09-30). Sidan visar i stället
   // en hantel ur sortimentet (KATEGORI_HERO_PRODUKT nedan).
   "Friluftsliv & Resa": UNSPLASH("1501555088652-021faa106b9b"), // vandrare med ryggsäck, berg
-  "Bil & Cykel": UNSPLASH("1541625602330-2277a4c46182"), // cyklister på väg
+  "Cyklar & cykeltillbehör": UNSPLASH("1541625602330-2277a4c46182"), // cyklister på väg
 
   // Trädgård & Utemöbler
   // Grenen skapades i Wix 2026-08-13, efter att den här kartan skrevs, så alla
@@ -362,6 +372,30 @@ export const KATEGORI_HERO_PRODUKT: Record<string, string> = {
   // Runda S18 2026-12-22: varan fristående, utan tillbehören bredvid.
   "vaxthus": "vaxthus-aluminium-skjutdorr-takfonster",
   "tunnelvaxthus": "plastvaxthus-valvt-tak-sex-fonster-295-200",
+  // Runda S19 2026-12-27: sedda i 900 px, en och en. Utan leverantörens logga och
+  // utan delar utlagda bredvid. Samma bild står i menyn (lib/meny-bild-val.ts).
+  "parasoller": "parasoll-265-cm-lutning-vev-himmelsbla-volang",
+  "pergolor": "pergola-skjutbart-tak-gra",
+  "paviljonger": "pop-up-paviljong-solcellslampor-myggnat-brun",
+  "partytalt": "partytalt-hopfallbart-sidovaggar-morkblatt",
+  "hammockar": "hammock-tre-liggbadd-gra",
+  "hangmattor-hangstolar": "hangstol-med-stall-hopfallbar-korg-gra",
+  "solsangar-solstolar": "solsang-hopfallbar-ljusbla-nackkudde",
+  "markiser": "gelenkarmsmarkis-vev-vagg-gra",
+  "insynsskydd": "insynsskydd-odlingslada-lovmonster-svart",
+  "studsmattor": "barntrampolin-justerbart-handtag-hopfallbar-tva-barn",
+  "gungstallningar": "gungstallning-fatgunga-gron",
+  "taktalt": "taktalt-aluminium-10-fonster-led",
+  "talt": "snabbtalt-tva-vuxna-ett-barn-takdel-dubbla-ingangar",
+  "sminkbord": "sminkbord-ekfarg-vridbar-spegel-fyra-lador",
+  "avlastningsbord-konsolbord": "konsolbord-rotting-tva-lador-hylla-mdf",
+  "brevlador-paketlador": "modern-brevlada-morkgra-kuvertfront",
+  "ismaskiner": "portabel-ismaskin-12-kg-per-dygn",
+  "kladstallningar": "rullande-kladstallning-kolstal-sidokrokar-hjul-bromsar",
+  "fargsprutor": "airless-fargspruta-vagn-membranpump-1800-w-22-75-mpa",
+  "diskhoar-diskbankar": "diskho-granitkomposit-84-cm-svart",
+  "gungstolar": "gungstol-gra-teddy-sidoficka-metall",
+  "hundtrappor-hundramper": "hundtrappa-ekfargat-tra-tre-steg-sma-hundar",
   // "bil-garage" stod här 2026-10-31 till 2026-11-25, med en garagedomkraft.
   // Avdelningen har ett stämningsfoto nu (CATEGORY_HERO_IMAGES ovan), och det
   // går före: en rad här för en kategori med foto läses aldrig.

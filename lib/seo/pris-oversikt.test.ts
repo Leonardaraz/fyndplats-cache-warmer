@@ -4,7 +4,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { avdelningFor, byggPrisOversikt, prisLista, underPriset, type HubKategori, type HubProdukt, type PrisOversiktIn } from "./pris-oversikt.ts";
+import { avdelningFor, byggPrisOversikt, gruppensKnappar, prisLista, underPriset, type HubKategori, type HubProdukt, type PrisOversiktIn } from "./pris-oversikt.ts";
 
 type P = HubProdukt & { kat: string };
 
@@ -268,7 +268,7 @@ describe("Visa fler och miniatyrerna är inkopplade", () => {
     const kategori = regex("KATEGORI");
     assert.deepEqual(oversikt.exec("500-1")?.slice(1), ["500", "1"]);
     assert.deepEqual(kategori.exec("1000-hobby-musik-1")?.slice(1), ["1000", "hobby-musik", "1"]);
-    assert.deepEqual(kategori.exec("200-bil-cykel-12")?.slice(1), ["200", "bil-cykel", "12"]);
+    assert.deepEqual(kategori.exec("200-bil-slap-12")?.slice(1), ["200", "bil-slap", "12"]);
     // Översiktens nyckel tas först; den har bara två led och är aldrig en kategori.
     assert.equal(kategori.exec("1000-2"), null);
     for (const fel of ["1000-hobby-musik", "1000--1", "1000-Hobby-1", "1000-hobby_musik-1", "1000-hobby-musik-1&x=1", "x-hobby-1"]) {
@@ -298,6 +298,16 @@ describe("Visa fler och miniatyrerna är inkopplade", () => {
     assert.match(knapp, /if \(lofte\.current\?\.sida === sida\.current\) return lofte\.current\.svar;/);
     assert.match(knapp, /lage === "fel" \? "Kunde inte hämta fler · Försök igen"/);
     assert.match(knapp, /s\.kort\.filter\(\(k\) => !redan\.has\(k\.slug\)\)/);
+  });
+
+  // Husdjur på /under-500-kr: avdelningen har en prissida men ingen av kategorierna,
+  // så rubriken stod ensam på sin rad (2026-12-31).
+  it("en avdelning utan egna kategorier får en knapp till sig själv", () => {
+    const tom = { namn: "Husdjur", href: "/under-500-kr/husdjur", antal: 34, kategorier: [] };
+    assert.deepEqual(gruppensKnappar(tom), [{ href: "/under-500-kr/husdjur", namn: "Allt i Husdjur", antal: 34 }]);
+    const med = { namn: "Möbler", href: "/under-500-kr/mobler", antal: 56, kategorier: [{ href: "/under-500-kr/pallar", namn: "Pallar", antal: 12 }] };
+    assert.equal(gruppensKnappar(med), med.kategorier);
+    assert.match(sida, /\{gruppensKnappar\(g\)\.map\(\(k\) => \(/);
   });
 
   it("varje kategori i registret har miniatyren från menyn, med kategorins slug ur adressen", () => {

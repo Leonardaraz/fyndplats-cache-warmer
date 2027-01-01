@@ -29,6 +29,8 @@
 
 export interface SortableProduct {
   id?: string;
+  /** Del eller tillbehör på den här sidan: efter själva varorna i "Rekommenderat" (arDelPaSidan). */
+  sist?: boolean;
   createdAt?: number;
   popularity?: number;
   onSale?: boolean;
@@ -223,7 +225,8 @@ export interface MixableProduct extends SortableProduct {
 /**
  * "Rekommenderat": poängen ordnar INOM varje kategori, blandningen avgör
  * vilken kategori som kommer härnäst. Grupperna turas om i den ordning de
- * först förekommer — ingen kategori gynnas.
+ * först förekommer — ingen kategori gynnas. Varor märkta `sist` (beslag, dukar,
+ * överdrag på en sida om själva varan) kommer efter de andra.
  */
 export function orderRecommended<T extends MixableProduct>(
   items: readonly T[],
@@ -231,7 +234,8 @@ export function orderRecommended<T extends MixableProduct>(
   nowMs: number,
 ): T[] {
   const sorted = [...items].sort(compareByRecommended(nowMs));
-  return interleaveByGroup(sorted, (p) => groupKeyForMix(p, universal));
+  const blandad = interleaveByGroup(sorted, (p) => groupKeyForMix(p, universal));
+  return blandad.some((p) => p.sist) ? [...blandad.filter((p) => !p.sist), ...blandad.filter((p) => p.sist)] : blandad;
 }
 
 /**

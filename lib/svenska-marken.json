@@ -132,7 +132,7 @@
   "adress": 1
  },
  "app/kategori/[slug]/page.tsx": {
-  "adress": 7
+  "adress": 8
  },
  "app/kontaktaoss/page.tsx": {
   "locale": 1,
@@ -326,12 +326,18 @@
  "lib/blog.ts": {
   "locale": 1
  },
+ "lib/breadcrumb-category.ts": {
+  "locale": 1
+ },
  "lib/cart-shape.ts": {
   "valuta": 1,
   "locale": 1
  },
  "lib/consent.ts": {
   "adress": 1
+ },
+ "lib/copyright.ts": {
+  "locale": 1
  },
  "lib/cron-time.ts": {
   "locale": 2

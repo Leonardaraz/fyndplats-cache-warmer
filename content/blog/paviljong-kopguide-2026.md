@@ -19,7 +19,7 @@ En paviljong ger uteplatsen skugga i juli, tak när festen får en skur och mygg
 
 ## Snabbval – våra favoriter
 
-[![Tre paviljonger i en studio: en pop up med fyra väggar, en paviljong med dubbeltak och myggnät och en med fast metalltak](/blog-paviljong-snabbval.webp)](/kategori/solskydd-paviljonger "Se alla paviljonger →")
+[![Tre paviljonger i en studio: en pop up med fyra väggar, en paviljong med dubbeltak och myggnät och en med fast metalltak](/blog-paviljong-snabbval.webp)](/kategori/paviljonger "Se alla paviljonger →")
 
 - **Festen:** [pop up-tält 3 × 3 meter med fyra väggar](/produkt/popup-talt-3x3-m-fyra-vaggar-justerbar-hojd). Fälls upp utan verktyg, i tre höjder.
 - **Stora kalaset:** [partytält 6 × 3 meter](/produkt/partytalt-6x3-m-sex-vaggar-fyra-fonster) med sex väggar och fyra fönster.
@@ -37,7 +37,7 @@ En paviljong ger uteplatsen skugga i juli, tak när festen får en skur och mygg
 
 ## Paviljong eller partytält – vad är skillnaden?
 
-Orden används om varandra. Ett **partytält** är gjort för festen: du reser det till kalaset, sätter på väggarna om det blåser och packar ner det igen. En **paviljong** är gjord för att stå: grövre stolpar, dubbeltak och ofta gardiner eller myggnät. En **pop up** är ett partytält eller en paviljong med stomme som fälls ut som ett dragspel, utan lösa rör.
+Orden används om varandra. Ett [partytält](/kategori/partytalt) är gjort för festen: du reser det till kalaset, sätter på väggarna om det blåser och packar ner det igen. En [paviljong](/kategori/paviljonger) är gjord för att stå: grövre stolpar, dubbeltak och ofta gardiner eller myggnät. En **pop up** är ett partytält eller en paviljong med stomme som fälls ut som ett dragspel, utan lösa rör.
 
 ## Så väljer du rätt paviljong i tre steg
 

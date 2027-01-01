@@ -176,7 +176,11 @@ export async function buildSeoHealthReport(opts: ReportOptions = {}): Promise<Se
   const helaInlagg = await Promise.all(posts.map((p) => getPost(p.slug)));
   const artiklar = helaInlagg
     .filter((p): p is FullPost => p !== null)
-    .map((p) => ({ slug: p.slug, innehall: p.contentHtml || p.contentText || "" }));
+    // Varan under omslaget och kategorin i rutan sist ligger utanför texten.
+    .map((p) => ({
+      slug: p.slug,
+      innehall: [p.contentHtml || p.contentText, p.bildvara?.url, p.butikskategori && p.butikskategori !== "alla" && `/kategori/${p.butikskategori}`].filter(Boolean).join(" "),
+    }));
   const blogLankar = dodaProduktlankar(artiklar, levandeSlugs);
   // ── döda kategorilänkar i blogginnehållet ──
   // Sitemapen har bara kategorier som finns och har minst fem produkter. En

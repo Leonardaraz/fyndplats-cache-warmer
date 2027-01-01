@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
 import { jsonLdString } from "../../../lib/seo";
-import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ContentPage } from "../../../components/content";
+import { BloggBild } from "../../../components/blogg-bild";
+import { BloggInnehall } from "../../../components/blogg-innehall";
+import { BloggKort } from "../../../components/blogg-kort";
+import { PrefetchLink } from "../../../components/prefetch-link";
 import { getPost, getPosts, fmtDate, absolutCover } from "../../../lib/blog";
-import { ringEfter } from "../../../lib/seo/grannlankar";
-import { getLocalPosts } from "../../../lib/local-blog";
+import { amneFor, bind, lasMinuter, lasVidare, upprepar } from "../../../lib/blogg-amnen";
+import { bloggKort } from "../../../lib/blogg-kort";
+import { getLocalPosts, rubriker } from "../../../lib/local-blog";
+import { getCollections } from "../../../lib/products";
+import { huvudkategori } from "../../../lib/seo/blog-link-index";
+import { DELIVERY_TIME, FREE_SHIPPING_OVER_KR } from "../../../lib/shipping";
+import "../blogg.css";
 
 // Lokala markdown-inlägg statisk-genereras vid build. Wix-inlägg fallback-renderas
 // on-demand (de skapas i Wix-dashboarden, vi kan inte räkna upp dem reliably vid build).
@@ -127,14 +134,23 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
     ],
   };
 
-  // ☠️ Varje inlägg länkar till de två följande i bloggens ordning, runt
-  // hörnet. Utan det hade ett inlägg som ingen annan sida nämner EN intern
-  // länk, den från /blogg (Semrush 2026-11-11, lib/seo/grannlankar.ts).
-  const allaInlagg = await getPosts();
-  const grannar = ringEfter(allaInlagg, allaInlagg.findIndex((x) => x.slug === p.slug), 2);
+  // Fyra inlägg under texten: två ur samma ämne och de två nästa i bloggens
+  // ordning. Varför det är en ring står i lib/blogg-amnen.ts (lasVidare).
+  const fler = bloggKort(lasVidare(await getPosts(), p.slug));
+  const amne = amneFor(p.slug);
+  const html = p.contentHtml || "";
+  const minuter = lasMinuter(p.contentText);
+  // Innehållet visas när texten har minst fyra delar att välja mellan.
+  const delar = rubriker(html);
+  const harInnehall = delar.length >= 4;
+  const ingress = p.excerpt && !upprepar(p.excerpt, html) ? p.excerpt : "";
+  // Vägen till varorna: kategorin inlägget länkar mest till, om inlägget inte
+  // säger något annat. Går den inte att slå upp leder knappen till butiken.
+  const katSlug = p.butikskategori || huvudkategori(html);
+  const kategori = katSlug ? (await getCollections().catch(() => [])).find((c) => c.slug === katSlug) : undefined;
 
   return (
-    <>
+    <div className="blogg2">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbJsonLd) }}
@@ -155,35 +171,81 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
           dangerouslySetInnerHTML={{ __html: jsonLdString(itemListJsonLd) }}
         />
       )}
-      <ContentPage eyebrow={(p.updated ? `Uppdaterad ${fmtDate(p.updated)}` : fmtDate(p.date)) || "Blogg"} title={p.title} lead={p.excerpt || undefined}>
-        {p.cover && (
-          <div style={{ borderRadius: 18, overflow: "hidden", margin: "0 0 28px", border: "1px solid var(--line)" }}>
-            <Image src={p.cover} alt={p.alt || p.title} width={1200} height={630} sizes="(max-width:760px) 100vw, 720px" style={{ width: "100%", height: "auto", display: "block" }} />
-          </div>
-        )}
-        {p.contentHtml ? (
-          // Lokala markdown-inlägg renderar redan trygg HTML (escaped + whitelistad
-          // av vår egen renderer i lib/local-blog.ts). Wix-inlägg går genom paragraf-
-          // splitten nedan eftersom Wix bara ger oss platt text.
-          <div dangerouslySetInnerHTML={{ __html: p.contentHtml }} />
-        ) : (
-          (() => {
-            const paragraphs = (p.contentText || "").split(/\n{1,}/).map((s) => s.trim()).filter(Boolean);
-            return paragraphs.length ? paragraphs.map((para, i) => <p key={i}>{para}</p>) : <p>{p.excerpt}</p>;
-          })()
-        )}
-        {grannar.length > 0 && (
-          <nav aria-label="Fler inlägg" style={{ marginTop: 32 }}>
-            <h2>Fler inlägg</h2>
-            <ul>
-              {grannar.map((g) => (
-                <li key={g.slug}><a href={`/blogg/${g.slug}`}>{g.title}</a></li>
-              ))}
-            </ul>
+      <section className={p.cover ? "sidtopp bi-topp" : "sidtopp bi-topp utan-bild"}>
+        <div className="container bi-bredd">
+          <nav className="crumbs" aria-label="Brödsmulor">
+            {/* Vanlig länk: skyddet mot att introt spelas om (INTRO_EN_GANG i
+                components/site.tsx) körs bara vid en hel sidladdning. */}
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+            <a href="/">Hem</a> <span>/</span> <PrefetchLink href="/blogg">Blogg</PrefetchLink> <span>/</span> <PrefetchLink href={`/blogg#${amne.id}`}>{amne.namn}</PrefetchLink>
           </nav>
+          <h1 className={p.title.length > 56 ? "lang" : undefined}>{bind(p.title)}</h1>
+          {ingress && <p className="bi-ingress">{bind(ingress)}</p>}
+          <p className="bi-meta">
+            {(p.updated || p.date) && (
+              <span>{p.updated ? "Uppdaterad " : ""}<time dateTime={(p.updated || p.date).slice(0, 10)}>{fmtDate(p.updated || p.date)}</time></span>
+            )}
+            {minuter && <span>{minuter} min läsning</span>}
+          </p>
+        </div>
+      </section>
+      <div className="container bi-bredd">
+        {p.cover && (
+          <figure className="bi-omslag">
+            <div className="bi-omslag-bild">
+              <BloggBild cover={p.cover} alt={p.alt || p.title} prio sizes="(max-width:600px) calc(100vw - 32px), (max-width:1092px) calc(100vw - 52px), 1040px" />
+            </div>
+            {p.bildvara && <figcaption>På bilden: <a href={p.bildvara.url}>{p.bildvara.namn}</a></figcaption>}
+          </figure>
         )}
-        <p style={{ marginTop: 28 }}><a href="/blogg" className="blogg-tillbaka">← Tillbaka till bloggen</a></p>
-      </ContentPage>
-    </>
+        <div className={harInnehall ? "bi-yta har-innehall" : "bi-yta"}>
+          {harInnehall && <aside className="bi-spalt"><BloggInnehall delar={delar} /></aside>}
+          <div>
+            {harInnehall && (
+              <details className="bi-innehall">
+                <summary>
+                  Innehåll
+                  <span>
+                    {delar.length} delar
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+                  </span>
+                </summary>
+                <ol>{delar.map((d) => <li key={d.id}><a href={`#${d.id}`}>{d.text}</a></li>)}</ol>
+              </details>
+            )}
+            {html ? (
+              // Lokala markdown-inlägg renderar redan trygg HTML (escaped + whitelistad
+              // av vår egen renderer i lib/local-blog.ts). Wix-inlägg går genom paragraf-
+              // splitten nedan eftersom Wix bara ger oss platt text.
+              <article className="prose bi-text" dangerouslySetInnerHTML={{ __html: html }} />
+            ) : (
+              <article className="prose bi-text">
+                {(p.contentText || p.excerpt || "").split(/\n{1,}/).map((s) => s.trim()).filter(Boolean).map((para, i) => <p key={i}>{para}</p>)}
+              </article>
+            )}
+            <aside className="bi-butik">
+              <div>
+                <h2>{kategori ? kategori.name : "Hitta ditt nästa fynd"}</h2>
+                <p>Fri frakt över {FREE_SHIPPING_OVER_KR} kr, leverans på {DELIVERY_TIME} och 30 dagars öppet köp.</p>
+              </div>
+              <PrefetchLink href={kategori ? `/kategori/${kategori.slug}` : "/butik"}>{kategori ? "Se alla varor" : "Till butiken"}</PrefetchLink>
+            </aside>
+          </div>
+        </div>
+      </div>
+      {fler.length > 0 && (
+        <section className="bi-fler">
+          <div className="container">
+            <div className="bi-fler-topp">
+              <h2>Läs vidare</h2>
+              <PrefetchLink href="/blogg" className="blogg-tillbaka">Alla inlägg</PrefetchLink>
+            </div>
+            <div className="bi-fler-rad">
+              {fler.map((k) => <BloggKort key={k.slug} kort={k} rubrik="h3" ingress={false} sizes="(max-width:980px) min(78vw, 320px), 266px" />)}
+            </div>
+          </div>
+        </section>
+      )}
+    </div>
   );
 }

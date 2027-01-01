@@ -24,7 +24,7 @@
 import { useEffect, useState } from "react";
 import type { ListProduct } from "../lib/products";
 import { markesnamn, matchaKategorier, rankaMedForslag, varanHeterSa, type Kategoridata } from "../lib/search";
-import { laddaSokIndex, sokKategorierHamtade, type SokTraff } from "../lib/sok-index";
+import { laddaSokIndexMedBilder, sokKategorierHamtade, type SokTraff } from "../lib/sok-index";
 import { kandidater, medForsok } from "../lib/sok-kall";
 import { billigastForst, kopbaraForst, namnForst } from "../lib/sok-ordning";
 import { harPris, lagstaPris, tolkaPris, villHaBilligast } from "../lib/sok-pris";
@@ -85,7 +85,8 @@ export function SokKall({ q, kategorier, popularaKategorier }: { q: string; kate
     let klocka: ReturnType<typeof setTimeout> | undefined;
     // Indexet hämtas samtidigt (sökrutan delar hämtningen), men det är listan
     // som krävs: faller indexet visas det som går att köpa.
-    const index = laddaSokIndex().catch(() => null);
+    // Med bilderna: korten ritas en gång, och en slutsåld vara har sin bild bara där.
+    const index = laddaSokIndexMedBilder().catch(() => null);
     // Ett försök: en egen tidsgräns, så att ett som hänger inte äter nästa.
     const hamtaLista = async (): Promise<ListProduct[]> => {
       const denna = new AbortController();

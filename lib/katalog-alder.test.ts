@@ -64,7 +64,8 @@ describe("katalogen i minnet förnyas för flödena", () => {
 
   it("sitemapen, sökindexet och timjobbet börjar med en färsk katalog", () => {
     assert.match(las("lib", "site-urls.ts"), /export async function getSiteUrls\(\)[^{]*\{[\s\S]{0,700}await getProductsFarska\(\);\s*const \[prodEntries/);
-    assert.match(las("app", "api", "search-index", "route.ts"), /const products = katalogensSokordning\(await getProductsFarska\(\)\);/);
+    assert.match(las("app", "api", "search-index", "route.ts"), /const products = await sokkatalog\(await getProductsFarska\(\)\);/);
+    assert.match(las("app", "api", "sokfil", "route.ts"), /const products = await sokkatalog\(await getProductsFarska\(\)\);/);
     assert.match(las("app", "api", "cron", "warm-and-ping", "route.ts"), /await getProductsFarska\(\);\s*const entries = await getProductSitemapEntries\(\);/);
   });
 
@@ -82,20 +83,21 @@ describe("katalogen i minnet förnyas för flödena", () => {
     assert.deepEqual(hittade.sort(), [
       "app/api/cron/warm-and-ping/route.ts",
       "app/api/search-index/route.ts",
+      "app/api/sokfil/route.ts",
       "app/feed/google.xml/route.ts",
       "app/feed/products.xml/route.ts",
     ]);
   });
 });
 
-describe("de stora flödena byggs vid anrop och skickas komprimerade", () => {
+describe("de stora flödena byggs vid anrop och skickas av flodessvar", () => {
   for (const fil of ["google.xml", "products.xml"]) {
     it(`/feed/${fil}`, () => {
       const kalla = las("app", "feed", fil, "route.ts");
       assert.match(kalla, /^export const dynamic = "force-dynamic";$/m);
       assert.match(kalla, /^export const maxDuration = 300;$/m);
       assert.doesNotMatch(kalla, /^export const revalidate\b/m, "route-ISR bygger aldrig om ett så stort svar");
-      assert.match(kalla, /^export async function GET\(request\?: Request\) \{$/m, "utan anropet vet rutten inte om läsaren tar emot gzip");
+      assert.match(kalla, /^export async function GET\(request\?: Request\) \{$/m, "utan anropet vet rutten inte om någon utifrån frågar, och då går ett tomt flöde ut");
       assert.match(kalla, /^  return flodessvar\(xml, request\);$/m);
       assert.doesNotMatch(kalla, /strommatXml|new Response\(/, "svaret byggs bara av flodessvar");
     });

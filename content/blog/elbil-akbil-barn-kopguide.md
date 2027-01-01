@@ -71,7 +71,7 @@ Elfordon på 6 V med stödhjul, tre hjul eller fyra breda hjul, i gångfart. Ing
 
 [![Elfyrhjuling för barn 18–48 månader – 6 V, 2 km/h och litiumbatteri](https://static.wixstatic.com/media/b379ce_ad434e6825c142db8e92ac25c2051b5f~mv2.jpg)](/produkt/elfyrhjuling-barn-18-48-manader-6v-litiumbatteri "Elfyrhjuling, 6 V →")
 [![Eltraktor för barn 1–3 år med avtagbart släp – 7,2 V, framåt och bakåt](https://static.wixstatic.com/media/b379ce_a8fdeb1f2e39469caaba32e8fdc3280b~mv2.jpg)](/produkt/eltraktor-barn-1-3-ar-avtagbart-slap-7-2-v "Traktor med släp, från 1 år →")
-[![Vespa GTS elscooter för barn 6 V — 18–36 månader](https://static.wixstatic.com/media/b379ce_fe895d06a2744e9f91647833acc826d5~mv2.jpg)](/produkt/elscooter-barn-vespa-vit "Vespa GTS med stödhjul →")
+[![Vespa GTS elscooter för barn 6 V – 18–36 månader](https://static.wixstatic.com/media/b379ce_fe895d06a2744e9f91647833acc826d5~mv2.jpg)](/produkt/elscooter-barn-vespa-vit "Vespa GTS med stödhjul →")
 
 [Fyrhjulingen med litiumbatteri](/produkt/elfyrhjuling-barn-18-48-manader-6v-litiumbatteri) går 2 km/h, räcker upp till 60 minuter och laddas på 2–3 timmar. [Traktorn med släp](/produkt/eltraktor-barn-1-3-ar-avtagbart-slap-7-2-v) passar redan från ett år och kör framåt och bakåt med en fotpedal.
 
