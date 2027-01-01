@@ -1952,3 +1952,16 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 - `b9cb4d1d` tvåpack golvställ och åttapack väggställ på samma sida (familjeregeln).
 - `4017788a` samma vara som den publicerade `64c2c279`.
 - `8662140e` bara fyra unika bilder.
+
+## Utkast som hålls efter genomgången 2027-01-01
+
+- `811ce5e1` `12d1ad98` `bb487159` `01743326` utkastet har inga bilder.
+- `dd5e1a66` `50843647` campingluftkonditionering: energimärkningen saknas i källan.
+- `50af0c1a` kommersiell frys: energimärkningen saknas i källan.
+- `96605fb5` `690b4cc8` kommersiella kylar: energimärkningen saknas i källan.
+- `4a20925c` campingstolar: engelsk säljtext inbränd i bilderna, för få rena.
+- `3ab28ca1` `02c34148` elektriska domkrafter: bara fyra användbara bilder.
+- `87cb1547` E-skena: textmärke på huvudbilden.
+- `71aab641` `71676ad7` stolpankare: engelsk text på alla bilder.
+- `2b9f51ec` degblandare: ingen spänning angiven i källan eller på bilderna.
+
