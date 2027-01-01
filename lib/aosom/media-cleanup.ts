@@ -1229,8 +1229,8 @@ export async function liveDeps(): Promise<MediaCleanupDeps> {
       const { wixMediaIdn } = await import("../wix/media-idn");
       const SEDAN = "2020-01-01T00:00:00.000Z";
       const ordrar = [
-        ...await fetchOrders(SEDAN, { includeCancelled: true, strict: true, maxPages: ORDER_SIDTAK }),
-        ...await fetchOrders(SEDAN, { statusar: ["PENDING", "REJECTED"], strict: true, maxPages: ORDER_SIDTAK }),
+        ...await fetchOrders(SEDAN, { includeCancelled: true, strict: true, maxPages: ORDER_SIDTAK, land: "alla" }),
+        ...await fetchOrders(SEDAN, { statusar: ["PENDING", "REJECTED"], strict: true, maxPages: ORDER_SIDTAK, land: "alla" }),
       ];
       // fetchOrders slutar tyst vid sidtaket. Ett tak ska kasta, aldrig kapa.
       if (ordrar.length >= ORDER_SIDTAK * 100) {

@@ -272,3 +272,32 @@ describe("planeraBulkOrder", () => {
     expect(plan.hoppadeOver).toHaveLength(0);
   });
 });
+
+// Landet i beställningen. "SE" när fältet saknades hade skickat en dansk kunds
+// varor till Sverige.
+describe("leveranslandet", () => {
+  const med = (adress: Partial<typeof ADRESS>) => [task({ shippingAddress: { ...ADRESS, ...adress } })];
+  const landIFilen = (tasks: FulfillmentTask[]) => {
+    const { batchar } = planeraBulkOrder(tasks, sku);
+    const rad = byggCsv(batchar[0]).trim().split("\n")[1].split(",");
+    return rad[CSV_KOLUMNER.indexOf("Country")];
+  };
+
+  it("kundens land skickas som det står på ordern", () => {
+    expect(landIFilen(med({ country: "DK", postalCode: "2100", city: "København Ø" }))).toBe("DK");
+    expect(landIFilen(med({ country: "SE" }))).toBe("SE");
+  });
+
+  it("ett saknat land är Sverige bara när postnumret har fem siffror", () => {
+    expect(landIFilen(med({ country: "", postalCode: "111 22" }))).toBe("SE");
+    expect(landIFilen(med({ country: undefined, postalCode: "11122" }))).toBe("SE");
+  });
+
+  it("☠️ annars hålls ordern: ett gissat land skickar varan fel", () => {
+    for (const country of ["", undefined]) {
+      const { ordrar, hoppadeOver } = grupperaPerOrder(med({ country, postalCode: "2100" }), sku);
+      expect(ordrar).toHaveLength(0);
+      expect(hoppadeOver).toEqual([{ taskId: "o1:l1", skal: "landet saknas i leveransadressen" }]);
+    }
+  });
+});

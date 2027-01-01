@@ -461,3 +461,31 @@ butikens `vercel.json`) togs bort samma dag.
 `lib/orders/morgonkoll-mejlar-inte.test.ts` fäller om cronen börjar mejla igen,
 om vakten slutar köra eller om workflowen mejlar utan att `mejla` är ikryssat.
 Ska mejlet tillbaka är det ett beslut av Leonard, inte en lagning.
+
+### Ordrar från flera länder (2026-12-24)
+
+Alla ordrar ligger i samma Wix-sajt och samma nummerserie, oavsett i vilket land
+kunden handlade. Valutan säger vilket: `lib/orders/order-land.ts`. SEK, och en
+order utan valuta, är svensk. En valuta vi inte säljer i är inget land.
+
+☠️ **`fetchOrders` ger bara svenska ordrar om anroparen inte säger `land`.**
+Fakturan, kvittot, lönsamheten och fyndauktionen räknar i kronor och skriver på
+svenska. Bara tre läser alla länder, och `order-land.test.ts` håller listan:
+vakten, återhämtningen och bildskyddet. Webhooken `/api/wix-order` tar också emot
+alla: varan ska beställas oavsett var kunden bor.
+
+**Reserverade pengar.** En dansk order skapas i Wix när kundens pengar är
+reserverade, och de dras när varan har skickats. Hos Wix står den då som
+`NOT_PAID` eller `PENDING`. `harLeveransplikt` (`lib/orders/guard.ts`) räknar den
+som en order att leverera, så att vakten och återhämtningen ser den. En svensk
+order med samma status är fortfarande obetald.
+
+**Aldrig en svensk faktura.** `arFakturaorder`, `arForskottsorder`, `arKassakop`
+och `kvittoForArkiv` svarar nej för andra länders ordrar. Utan det hade
+fakturakörningen gett ett fel per timme, eller hållit inne varorna.
+
+**Landet i beställningen till Aosom** kommer ur orderns adress. Saknas det är
+adressen svensk bara om postnumret har fem siffror. Annars hålls ordern med
+"landet saknas i leveransadressen" i stället för att varan skickas fel.
+
+Butiken har samma regel i sin `lib/order-land.ts` (grenen headless-site).

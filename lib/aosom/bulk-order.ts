@@ -32,7 +32,7 @@
 // `omojliga` och lämnas till en människa.
 
 import type { FulfillmentTask, ShippingAddress } from "../orders/types";
-import { aosomSparrForAdress } from "./postnummer-sparr";
+import { aosomSparrForAdress, normaliseraPostnummer } from "./postnummer-sparr";
 
 /** Guidens tak. Ändra bara om Aosom ändrar sina. */
 export const MAX_ORDRAR = 100;
@@ -122,6 +122,11 @@ export function grupperaPerOrder(
       hoppadeOver.push({ taskId: t.taskId, skal: "ofullständig leveransadress" });
       continue;
     }
+    const land = leveransland(t.shippingAddress);
+    if (!land) {
+      hoppadeOver.push({ taskId: t.taskId, skal: "landet saknas i leveransadressen" });
+      continue;
+    }
     // Hela orderns Aosom-rader går till samma adress, så hela ordern hålls.
     const sparr = aosomSparrForAdress(t.shippingAddress);
     if (sparr) {
@@ -143,7 +148,7 @@ export function grupperaPerOrder(
         orderNumber: t.orderNumber,
         skus: [sku],
         antal: [antal],
-        adress: t.shippingAddress,
+        adress: { ...t.shippingAddress, country: land },
       });
       continue;
     }
@@ -225,6 +230,17 @@ export function delaIBatchar(ordrar: ReadonlyArray<AosomOrderRad>): {
   return { batchar, omojliga };
 }
 
+/**
+ * Landet varan ska till. Ordern bär det nästan alltid. Saknas det är adressen
+ * svensk bara om postnumret har fem siffror.
+ *
+ * ☠️ Aldrig ett gissat land: "SE" som reserv hade skickat en dansk kunds varor
+ * till Sverige. Utan land hålls ordern och syns bland dem som hoppats över.
+ */
+export function leveransland(a: Pick<ShippingAddress, "country" | "postalCode">): string | null {
+  return a.country?.trim() || (normaliseraPostnummer(a.postalCode) ? "SE" : null);
+}
+
 /** Ett CSV-fält: citeras när det innehåller avgränsare, citattecken eller radbrytning. */
 function falt(v: string | undefined): string {
   const s = (v ?? "").replace(/\r?\n/g, " ").trim();
@@ -270,7 +286,7 @@ export function byggCsv(batch: AosomBatch): string {
       falt(a.postalCode),
       falt(a.city),
       falt(a.province),
-      falt(a.country || "SE"),
+      falt(leveransland(a) ?? ""),
       falt(a.phone),
       falt(o.orderNumber),
     ].join(","));

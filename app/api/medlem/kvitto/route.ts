@@ -18,6 +18,7 @@ import { golvAuktoriserad } from "@/lib/medlem/golv";
 import { fetchWixOrderByNumber } from "@/lib/wix/orders";
 import { KVITTO_BETALD, kvittoForArkiv, STANDARD_DAGAR, type FakturaOrder, type Foretagsuppgifter } from "@/lib/orders/faktura";
 import { fakturaPdf } from "@/lib/orders/faktura-pdf";
+import { arSvenskOrder } from "@/lib/orders/order-land";
 import { fakturaDeps } from "@/lib/orders/faktura-deps";
 
 export const runtime = "nodejs";
@@ -45,7 +46,8 @@ export async function POST(req: NextRequest) {
 
   try {
     const o = (await fetchWixOrderByNumber(ordernummer)) as unknown as FakturaOrder | null;
-    if (!o) return svar({ ok: false, skal: "saknas" }, 404);
+    // Mina sidor finns bara i den svenska butiken: en order från ett annat land finns inte här.
+    if (!o || !arSvenskOrder(o)) return svar({ ok: false, skal: "saknas" }, 404);
     const deps = fakturaDeps();
     // Prisbeslutet läses bara för köparens egen betalda order ur kassan.
     const egen = (o.buyerInfo?.email ?? "").trim().toLowerCase() === epost.toLowerCase();

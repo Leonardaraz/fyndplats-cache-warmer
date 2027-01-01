@@ -138,6 +138,50 @@ describe("fetchOrders — strict", () => {
   }
 });
 
+describe("fetchOrders — landet", () => {
+  // Ordrar från flera länder ligger i samma lista hos Wix. Den som inte säger
+  // något får bara de svenska: då kan en ny läsare aldrig råka räkna danska
+  // kronor som svenska eller mejla en dansk kund på svenska.
+  const ordrar = [
+    { id: "sv", currency: "SEK" },
+    { id: "dk", currency: "DKK" },
+    { id: "utan" },
+    { id: "euro", currency: "EUR" },
+  ];
+  const lista = (async () => ({ ok: true, json: async () => ({ orders: ordrar, metadata: {} }) }) as unknown as Response) as unknown as typeof fetch;
+  const idn = async (o?: Parameters<typeof fetchOrders>[1]) =>
+    (await medFetch(lista, () => fetchOrders("2026-12-01T00:00:00.000Z", o))).map((x) => x.id);
+
+  it("☠️ utan val: bara svenska ordrar", async () => {
+    expect(await idn()).toEqual(["sv", "utan"]);
+    expect(await idn({ strict: true, maxPages: 5 })).toEqual(["sv", "utan"]);
+  });
+
+  it("alla: varje order, också den med okänd valuta, så att vakten ser den", async () => {
+    expect(await idn({ land: "alla" })).toEqual(["sv", "dk", "utan", "euro"]);
+  });
+
+  it("ett land i taget", async () => {
+    expect(await idn({ land: "DK" })).toEqual(["dk"]);
+  });
+
+  it("☠️ en sida med bara andra länders ordrar avslutar inte läsningen", async () => {
+    let sida = 0;
+    const tva = (async () => {
+      sida++;
+      return {
+        ok: true,
+        json: async () =>
+          sida === 1
+            ? { orders: [{ id: "dk1", currency: "DKK" }], metadata: { cursors: { next: "m" }, hasNext: true } }
+            : { orders: [{ id: "sv2", currency: "SEK" }], metadata: { hasNext: false } },
+      } as unknown as Response;
+    }) as unknown as typeof fetch;
+    const res = await medFetch(tva, () => fetchOrders("2026-12-01T00:00:00.000Z"));
+    expect(res.map((o) => o.id)).toEqual(["sv2"]);
+  });
+});
+
 describe("fetchOrderKundnamn", () => {
   const GUID = "11111111-2222-4333-8444-555555555555";
   const kontakt = { billingInfo: { contactDetails: { firstName: "Anna", lastName: "Andersson" } } };
