@@ -10968,6 +10968,9 @@ surfplatta och dator (1366 och 1920), och alla kundmejl. Varje fel nedan syntes 
 | Mejlen | länkar i löptext understrukna i tre mejl och inte i tre, "kundvagn" i påminnelsen | understrukna (`text.link`), "varukorg" som i butiken |
 | Mina sidor | svart "Lägg i varukorgen" och "Spåra paketet", ett grått plus som blev ett kryss, gata och postort på samma rad | butikens orange, samma tecken som andra frågor, två rader |
 | Inloggningen på telefonen | rutorna slutade 26 px före valet ovanför | samma kant |
+| Loggan i mejlen och bilden när en länk delas | tunn text, och kubens sida var rosa i delningsbilden | butikens feta logga och rubrikens typsnitt |
+| Grönt ("I lager", "Fri frakt", bockarna) | elva nyanser, tre i varukorgens låda | `--gron`, kassans |
+| Spårningens svar | en gammal korallröd kant, och steget paketet är i såg ut som ett fel | `--brand` |
 | Auktionssidan | en ljusfläck gjorde innehållet 73 px bredare än telefonen | klipps i `.a-stage` |
 
 - ☠️ **En `@media`-regel som står FÖRE grundregeln med samma väljare gäller aldrig.** Fem sådana
@@ -10994,9 +10997,17 @@ surfplatta och dator (1366 och 1920), och alla kundmejl. Varje fel nedan syntes 
   symboltypsnitt.
 - **Mejlens varurader och uppgifter** ritas av `emails/_rader.tsx`, så att alla mejl är lika.
   Länkarna har `BRAND.cta`: `#E5681F` mot vitt är 3,4:1.
-- **Mina sidor går att se utan konto.** Gör en tillfällig sida i `app/` som ritar `MinaSidorVy` med
-  påhittade uppgifter (`nivalage` räknar nivån), fotografera den och ta bort den igen. De inloggade
-  vyerna hade aldrig setts i en granskning förrän 2027-01-01, och fyra av felen ovan låg där.
+- ☠️ **Bildritaren (`next/og`) har bara Geist i vanlig vikt och struntar tyst i `fontWeight`.** Ett
+  typsnitt som inte skickas med finns inte. Delningsbilden och mejlloggan får sina ur
+  `lib/bildtypsnitt.ts`: små ttf-delar med bara de bokstäver bilderna använder
+  (`app/typsnitt/LICENS.md`). Byts en text i en bild måste delen göras om, annars fäller provet.
+- **Grönt är `--gron`, rött är `--sale-fill`, orange text är `--brand`.** `--orange` är för ikoner och
+  ytor: som text är den 2,8:1 mot vitt.
+- **Mina sidor och sidor som behöver uppgifter går att se utan konto och order.** Gör en tillfällig
+  sida i `app/` som ritar vyn med påhittade uppgifter (`MinaSidorVy`, `OffertVy`, `ReviewForm`,
+  `TackOrder`), svara på `/api/track` och `/api/medlem/priser` med Playwrights `route.fulfill`,
+  fotografera och ta bort sidan igen. De vyerna hade aldrig setts i en granskning förrän
+  2027-01-01, och många av felen ovan låg där.
 - **Två prov att köra i en webbläsare** mot en lokal kopia: `node scripts/delade-tal.cjs <sidor>`
   (tal som bryts, i tio bredder) och `node scripts/rubriker.cjs 518 <sidor>` (rubriker på samma
   nivå som ser olika ut på samma sida).
