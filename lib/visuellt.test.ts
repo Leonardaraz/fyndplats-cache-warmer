@@ -24,7 +24,8 @@ function gallerSist(valjare: string, egenskap: string): { varde: string; plats: 
 test("☠️ bildvisningens räknare ligger inte på texten under den", () => {
   // `.lb-count{bottom:46px}` för telefonen stod FÖRE grundregeln med 22px, och samma
   // väljare längre ner vinner. "7 / 17" låg mitt på "Nyp för att zooma".
-  const regler = gallerSist(".lb-count", "bottom");
+  // På en låg skärm är texten borta, och där står räknaren på 9 px (provet om bildvisningen längre ner).
+  const regler = gallerSist(".lb-count", "bottom").filter((r) => r.varde !== "9px");
   assert.equal(regler.at(-1)?.varde, "46px", `sist i filen gäller ${regler.at(-1)?.varde}`);
 });
 
@@ -401,4 +402,66 @@ test("spårningen och slutsåld har butikens orange och röda", () => {
 test("tre punkter är tecknet …, också i köpraden på telefonen", () => {
   assert.doesNotMatch(las("components/productview.tsx"), /"\.\.\."/);
   assert.match(las("components/productview.tsx"), /added \? "✓" : busy \? "…" : "Lägg i varukorgen"/);
+});
+
+test("måttet i varans namn ser ut som resten av namnet på tacksidan", () => {
+  // ".tack-rad-text span" träffade också namnets hopbundna del: "bär" i fet svart och "270 kg" i liten grå.
+  const css = las("app/globals.css");
+  assert.match(css, /\.tack-rad-text>span\{/);
+  assert.doesNotMatch(css, /\.tack-rad-text span\{/);
+});
+
+test("bildvisningen: pilarna och krysset syns också när bilden når ut till dem", () => {
+  // I en telefon är bilden 92 % bred och pilarna låg halvt bakom den. I liggande läge var krysset vitt på vitt.
+  const css = las("app/globals.css");
+  const i = css.indexOf("@media (max-width:1020px),(max-height:560px){\n  .lb-nav,.lb-close{z-index:2;background:rgba(28,27,24,.6)}");
+  assert.ok(i > css.indexOf("@media(max-width:540px){.lb-nav{"), "regeln ska stå efter grundreglerna");
+  const j = css.indexOf("@media (max-height:560px){\n  .lb-stage{height:calc(100dvh - 88px)}\n  .lb-hint{display:none}\n  .lb-count{bottom:9px}");
+  assert.ok(j > css.indexOf("@media(hover:none) and (pointer:coarse){.lb-count{bottom:46px}}"), "låg skärm: räknaren under bilden");
+});
+
+test("varukorgen på en liggande telefon: hela lådan rullar, så att varorna syns", () => {
+  // Huvudet och foten tog 360 av 390 px, och raden med varan var 30 px hög.
+  const css = las("app/globals.css");
+  const i = css.indexOf("@media (max-height:560px){\n  .drawer{overflow-y:auto}\n  .drawer-head{position:sticky;top:0;z-index:2;background:#fff}\n  .drawer-body{flex:none;overflow:visible}");
+  assert.ok(i > css.indexOf("\n.drawer-body{flex:1;"), "regeln ska stå efter grundregeln");
+});
+
+test("omdömesformuläret ser ut som butikens andra formulär", () => {
+  const form = las("components/review-form.tsx");
+  const css = las("app/globals.css");
+  // Webbläsarens filknapp var grå och stod på telefonens språk ("Choose Files").
+  assert.match(form, /className="rf-valj"/);
+  assert.match(form, /"Välj bilder"/);
+  assert.match(form, /className="btn btn-primary rf-submit"/);
+  // Under 16 px zoomar iPhone in sidan när man trycker i fältet.
+  assert.match(css, /\.rf-textarea,\.rf-input\{[^}]*border:1\.5px solid var\(--line\)[^}]*font-size:var\(--text-base\)/);
+  assert.match(css, /\.rf-textarea:focus,\.rf-input:focus\{outline:none;border-color:var\(--orange\)\}/);
+  // Rubriken var mittad och texten under den till vänster.
+  assert.match(las("app/omdome/[token]/page.tsx"), /<h1>Vad tyckte du\?<\/h1>\s*<p>/);
+});
+
+test("offerten: kolumnerna har luft och summorna står under varandra", () => {
+  const css = las("app/konto/konto.module.css");
+  assert.match(css, /\.offertTabell td:nth-child\(n \+ 2\),\s*\.offertTabell th:nth-child\(n \+ 2\) \{[^}]*padding-left: 16px;/);
+  assert.match(css, /\.offertTabell td:last-child,\s*\.offertTabell th:last-child \{\s*padding-right: 0;/);
+});
+
+test("knapparna sida vid sida har samma form, och fältet med fel får röd kant", () => {
+  // "Börja handla" var en rektangel och "Till Mina sidor" bredvid en lägre pastill.
+  assert.match(las("app/konto/foretag-start.tsx"), /className=\{`btn \$\{i === 0 \? "btn-primary" : "btn-ghost"\} \$\{s\.knapp\}`\}/);
+  assert.match(las("app/konto/konto.module.css"), /\[aria-invalid="true"\][^{]*\{\s*border-color: var\(--sale-fill\);/);
+});
+
+test("köpvägen har butikens ikoner, inga emojier", () => {
+  // En emoji ritas olika på varje telefon, och EU-flaggan blir bokstäverna "EU" i Windows.
+  const emoji = /[\u{1F1E6}-\u{1F1FF}\u{1F300}-\u{1FAFF}]/u;
+  for (const fil of ["components/cart.tsx", "components/productview.tsx"]) {
+    const rader = las(fil).split("\n").filter((r) => emoji.test(r) && !/^\s*(\/\/|\*|\{?\/\*)/.test(r));
+    assert.deepEqual(rader, [], fil);
+  }
+});
+
+test("mejladressen i spårningens besked ser ut som en länk", () => {
+  assert.match(las("app/globals.css"), /\.track-eta a\{color:var\(--brand\);font-weight:600;text-decoration:underline/);
 });

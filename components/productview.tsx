@@ -971,7 +971,10 @@ export function ProductView({
               — en fristående pill här såg övergiven ut. Slut-i-lager-läget bärs
               redan av oos-bannern ovan + köpknappens text. */}
           {buyable && typeof stockQuantity === "number" && stockQuantity > 0 && stockQuantity <= 5 && (
-            <div className="low-stock-warn">🔥 Endast <strong>{stockQuantity}</strong> kvar i lager</div>
+            <div className="low-stock-warn">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3c.6 3.4 5.5 5.6 5.5 10.6a5.5 5.5 0 0 1-11 0c0-2 .9-3.4 2.1-4.6.3 1.6 1 2.4 1.9 2.8C10 8.6 10.4 5.4 12 3z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>
+              <span>Endast <strong>{stockQuantity}</strong> kvar i lager</span>
+            </div>
           )}
           {/* Nyckelfakta: de fyra första punkterna under Egenskaper, ordagrant.
               Finns inga punkter visas ingen ruta. */}

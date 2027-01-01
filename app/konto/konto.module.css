@@ -52,6 +52,9 @@
   border-color: var(--brand);
   box-shadow: var(--e-ring);
 }
+.falt[aria-invalid="true"] {
+  border-color: var(--sale-fill);
+}
 
 .kodfalt {
   font-size: 26px;
@@ -1421,8 +1424,17 @@
 .offertTabell td:nth-child(n + 2),
 .offertTabell th:nth-child(n + 2) {
   text-align: right;
+  padding-left: 16px;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
+}
+/* Sista kolumnen slutar vid samma kant som summorna under. */
+.offertTabell td:last-child,
+.offertTabell th:last-child {
+  padding-right: 0;
+}
+.offertTabell + .info {
+  margin-top: 14px;
 }
 @media (max-width: 560px) {
   .offertTabell th:nth-child(3),
@@ -1707,13 +1719,6 @@
 }
 .klartKnappar .knapp {
   margin-top: 0;
-}
-.klartKnappar .utknapp {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  box-sizing: border-box;
-  text-decoration: none;
 }
 
 /* Högerspalten: företagskortet. */

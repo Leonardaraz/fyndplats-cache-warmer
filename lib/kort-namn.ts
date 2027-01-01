@@ -22,7 +22,7 @@ const iParentes = (fore: string) => fore.lastIndexOf("(") > fore.lastIndexOf(")"
 /** Ett mått: "212 cm", "62–82 cm", "72 × 60 cm", "13 km/h". Bara måttenheter: "3 med"
  *  är inget mått, och enheten ska följas av mellanslag, skiljetecken eller slut. */
 const TAL = "(?:\\d{1,3}(?: \\d{3})+|\\d+(?:[.,/]\\d+)?)";
-const ENHET = "(?:km\\/h|mm\\/s|m\\/s|l\\/min|cm|mm|km|m²|m³|m|kg|g|dl|cl|ml|liter|l|L|kWh|Wh|kW|W|V|Ah|A|MHz|Hz|Nm|bar|PSI|MPa|hk|tum|ton|lm|°C|°|%)";
+const ENHET = "(?:km\\/h|mm\\/s|m\\/s|l\\/min|cm|mm|km|m²|m³|m|kg|g|dl|cl|ml|liter|l|L|kWh|Wh|kW|W|V|Ah|A|MHz|Hz|Nm|bar|PSI|MPa|hk|tum|ton|lm|°C|°|%|st|delar|personer)";
 const MATT = `(?:${TAL}\\s?[×x]\\s?)*${TAL}(?:[–-]${TAL})?\\s${ENHET}`;
 const DELAS = new RegExp(`(^|[\\s(-])(?:(${MATT})(?=[\\s,.;:)–-]|$)|(\\d+-\\S{1,12}|[A-Za-zÅÄÖåäö]{1,3}-[a-zåäö]{2,10}(?=[\\s,.;:)]|$)|[^\\s-]{17,})(?=[\\s,.;:)-]|$))`, "g");
 /** Ett längre mått kan vara bredare än kortet på en smal telefon. */

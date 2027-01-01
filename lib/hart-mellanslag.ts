@@ -4,11 +4,14 @@
 // Bara utseendet: texten görs om där den ritas. Den som går till Google, till ett mejl eller
 // sparas ska stå som den är skriven. En hel sida: hartNod i lib/hart-nod.ts.
 
-const ENHET = "kr|km/h|mm/s|cm|mm|km|m²|m³|m|kg|g|dl|cl|ml|liter|lux|lumen|kWh|Wh|kW|W|V|Ah|A|MHz|Hz|K|Nm|bar|hk|tum|ton|°C|°|%|st|personer|kronor|(?:minuter|timmar|dagar|arbetsdagar|veckor|månader|år)s?";
+const ENHET = "kr|km/h|mm/s|cm|mm|km|m²|m³|m|kg|g|dl|cl|ml|liter|lux|lumen|kWh|Wh|kW|W|V|Ah|A|MHz|Hz|K|Nm|bar|hk|tum|ton|°C|°|%|st|delar|personer|kronor|(?:minuter|timmar|dagar|arbetsdagar|veckor|månader|år)s?";
 /** "1000 kr" i en mall bredvid "1 000 kr" i en annan: på sidan står beloppet på ett sätt. */
 const HOPSKRIVET = /(^|[^\d.,:\u00a0 ]|[^\d][ \u00a0])(\d{1,3})(\d{3}) kr(?![\wåäöÅÄÖ])/g;
 const TUSENTAL = /(\d) (?=\d{3}(?![\wåäöÅÄÖ]))/g;
 const TAL_ENHET = new RegExp(`(\\d) (?=(?:${ENHET})(?![\\wåäöÅÄÖ]))`, "g");
+/** "11 januari" och "mån 11". */
+const DATUM = /(\d) (?=(?:januari|februari|mars|april|maj|juni|juli|augusti|september|oktober|november|december|jan|feb|aug|sept?|okt|nov|dec)(?![\wåäöÅÄÖ]))/g;
+const VECKODAG = /(^|[^\wåäöÅÄÖ])(mån|tis|ons|tors|fre|lör|sön) (?=\d)/gi;
 const TELEFON = /\+46[\d ]+\d/g;
 /** Ett osynligt tecken som förbjuder radbrytning (word joiner). Utan det bryts raden efter
  *  tankstrecket i "3–6". */
@@ -36,6 +39,8 @@ export function hartMellanslag(rad: string): string {
     .replace(HOPSKRIVET, "$1$2 $3 kr")
     .replace(TUSENTAL, "$1\u00a0")
     .replace(TAL_ENHET, "$1\u00a0")
+    .replace(DATUM, "$1\u00a0")
+    .replace(VECKODAG, "$1$2\u00a0")
     .replace(INTERVALL, "$1–\u2060")
     .replace(ORD_FORE_TAL, "$1$2\u00a0");
 }

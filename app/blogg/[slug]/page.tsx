@@ -13,7 +13,7 @@ import { getCollections } from "../../../lib/products";
 import { huvudkategori } from "../../../lib/seo/blog-link-index";
 import { DELIVERY_TIME, FREE_SHIPPING_OVER_KR } from "../../../lib/shipping";
 import "../blogg.css";
-import { hartHtml } from "../../../lib/hart-mellanslag";
+import { hartHtml, hartMellanslag } from "../../../lib/hart-mellanslag";
 
 // Lokala markdown-inlägg statisk-genereras vid build. Wix-inlägg fallback-renderas
 // on-demand (de skapas i Wix-dashboarden, vi kan inte räkna upp dem reliably vid build).
@@ -227,7 +227,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
             <aside className="bi-butik">
               <div>
                 <h2>{kategori ? kategori.name : "Hitta ditt nästa fynd"}</h2>
-                <p>Fri frakt över {FREE_SHIPPING_OVER_KR} kr, leverans på {DELIVERY_TIME} och 30 dagars öppet köp.</p>
+                <p>{hartMellanslag(`Fri frakt över ${FREE_SHIPPING_OVER_KR} kr, leverans på ${DELIVERY_TIME} och 30 dagars öppet köp.`)}</p>
               </div>
               <PrefetchLink href={kategori ? `/kategori/${kategori.slug}` : "/butik"}>{kategori ? "Se alla varor" : "Till butiken"}</PrefetchLink>
             </aside>

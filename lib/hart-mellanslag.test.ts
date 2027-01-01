@@ -50,7 +50,7 @@ test("ordet före en siffra följer med den", () => {
 });
 
 test("andra mellanslag rörs inte", () => {
-  for (const t of ["räcker för 2 vuxna", "3 med lock", "från 2 till 4", "den 1 juli 2026", "modell 12 300x", "måndag 5 i", "söndag 3 januari", "måndag–fredag", "EU 2026/382"]) assert.equal(hartMellanslag(t), t, t);
+  for (const t of ["räcker för 2 vuxna", "3 med lock", "från 2 till 4", "modell 12 300x", "måndag 5 i", "måndag–fredag", "EU 2026/382"]) assert.equal(hartMellanslag(t), t, t);
 });
 
 test("☠️ texten är densamma i övrigt", () => {
@@ -127,4 +127,13 @@ test("e-post, EU-lager och IP-adress bryts inte efter bindestrecket", () => {
   assert.equal(hartMellanslag("E-handel"), "E-\u2060handel");
   assert.equal(hartMellanslag("från EU-lager, din IP-adress"), "från EU-\u2060lager, din IP-\u2060adress");
   for (const t of ["grå-post", "LED-belysning", "TV-bänk", "neu-lager", "EU-"]) assert.equal(hartMellanslag(t), t, "ett sökord får inget osynligt tecken");
+});
+
+test("ett datum delas inte mellan dagen och månaden", () => {
+  assert.equal(synligt(hartMellanslag("Beräknad leverans ons 6 – mån 11 januari")), "Beräknad leverans ons_6 – mån_11_januari");
+  assert.equal(synligt(hartMellanslag("från 3 december till 7 jan")), "från 3_december till 7_jan");
+  assert.equal(synligt(hartMellanslag("den 1 juli 2026, söndag 3 januari")), "den 1_juli 2026, söndag 3_januari");
+  assert.equal(synligt(hartMellanslag("sats med 25 delar")), "sats med 25_delar");
+  // "mars" och "maj" är månader, men "majs" och "marsipan" är det inte.
+  assert.equal(hartMellanslag("2 majskolvar"), "2 majskolvar");
 });

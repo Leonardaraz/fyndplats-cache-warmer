@@ -68,6 +68,7 @@ import { HEYLINK_NYCKEL, klickForKassan } from "../../lib/heylink";
 import { KassaFot, KassaHuvud, Las } from "./kassa-ram";
 import s from "./kassa.module.css";
 import { NamnText } from "../../components/namn-text";
+import { hartMellanslag } from "../../lib/hart-mellanslag";
 
 /**
  * Heylinks klick-id till betalningen, åt GoWish (lib/heylink-s2s.ts): bara med
@@ -1720,8 +1721,8 @@ export function Kassa({
                     <strong>{summa?.fraktnamn || "Spårbar standardleverans"}</strong>
                     <span className={`${s.fraktPris} ${harKorg && fraktOre === 0 ? s.gratis : ""}`}>{harKorg ? (fraktOre === 0 ? "Fri frakt" : kr(fraktOre)) : belopp(null)}</span>
                   </span>
-                  <span className={s.fraktTid}>{levDatum ? `Beräknad leverans ${levDatum}` : DELIVERY_TIME}</span>
-                  <span className={s.fraktTid}>Från EU-lager · spårningslänk via e-post när paketet skickas</span>
+                  <span className={s.fraktTid}>{hartMellanslag(levDatum ? `Beräknad leverans ${levDatum}` : DELIVERY_TIME)}</span>
+                  <span className={s.fraktTid}>{hartMellanslag("Från EU-lager · spårningslänk via e-post när paketet skickas")}</span>
                 </span>
               </div>
               <label className={s.komIhag}>

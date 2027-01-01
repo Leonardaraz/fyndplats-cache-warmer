@@ -81,6 +81,7 @@ describe("ord som behöver hjälp när namnet bryts", () => {
   it("☠️ ett mått bryts inte mellan talet och enheten", () => {
     // "Tresitssoffa 212 / cm i manchester", "Hörnbäddsoffa 205 / cm" (granskningen 2027-01-01).
     assert.equal(delar("Tresitssoffa 212 cm i manchester"), "Tresitssoffa |[ihop:212 cm]| i manchester");
+    assert.equal(delar("Mekanikersats 25 delar med ljud"), "Mekanikersats |[ihop:25 delar]| med ljud");
     assert.equal(delar("höj- och sänkbar sits 42–50 cm"), "höj- och sänkbar sits |[ihop:42–50 cm]");
     assert.equal(delar("rygg i fem lägen, 62,5 cm, bär 220 kg"), "rygg i fem lägen, |[ihop:62,5 cm]|, bär |[ihop:220 kg]");
     assert.equal(delar("bord 72 × 60 cm"), "bord |[ihop:72 × 60 cm]");

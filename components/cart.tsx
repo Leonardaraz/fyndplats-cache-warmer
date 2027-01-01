@@ -856,7 +856,10 @@ export function CartDrawer() {
             {remaining > 0 ? (
               <p>Du är <b>{Math.round(remaining)} kr</b> från fri frakt!</p>
             ) : (
-              <p className="reached">🎉 Du har fri frakt!</p>
+              <p className="reached">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                Du har fri frakt!
+              </p>
             )}
             <div className={`fsbar ${remaining === 0 ? "done" : ""}`}><span style={{ width: `${shipPct}%` }} /></div>
           </div>
@@ -1053,7 +1056,7 @@ export function CartDrawer() {
                 (1 juli 2026) eftersom allt skickas inom EU. Text = single source
                 of truth (lib/shipping.ts); länkar till garanti-sidan. */}
             <p className="drawer-eu">
-              <span aria-hidden="true">🇪🇺</span>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7.8 12 3.4 4 7.8v8.4l8 4.4 8-4.4V7.8zM4 7.8l8 4.4 8-4.4M12 12.2v8.4" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" /></svg>
               <a href="/eu-lager-garanti">{EU_STOCK_NOTE_SHORT}</a>
             </p>
           </div>
