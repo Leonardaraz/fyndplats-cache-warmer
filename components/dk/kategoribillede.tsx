@@ -10,6 +10,7 @@
 import Image from "next/image";
 import { useSyncExternalStore, type ReactNode } from "react";
 import { bildAdress } from "../../lib/dk/billede";
+import { iHold } from "../../lib/dk/i-hold";
 
 type Billeder = Record<string, string>;
 let loefte: Promise<void> | null = null;
@@ -21,7 +22,7 @@ export function hentKategoribilleder(): Promise<void> {
     .then((r) => (r.ok ? (r.json() as Promise<Billeder>) : Promise.reject(new Error(String(r.status)))))
     .then((b) => {
       svar = b;
-      for (const f of lyttere) f();
+      iHold(lyttere, 20, (f) => f());
     })
     // Et nyt forsøg, næste gang nogen åbner menuen.
     .catch(() => {

@@ -26,7 +26,7 @@ export default async function Tilbudsside() {
         <div className="container">
           <Broedkrummer led={[{ navn: "Tilbud" }]} />
           <h1 className="dk-h1">Tilbud lige nu</h1>
-          <p className="dk-led">Prisen før er altid vores laveste i de 30 dage, før den blev sat ned. Efter højst ti dage er den nye pris bare prisen.</p>
+          <p className="dk-led">Prisen før er altid vores laveste i de 30 dage, før den blev sat ned. Vi viser den i højst ti dage.</p>
         </div>
       </section>
       <section className="sec kat-lista dk-katliste">

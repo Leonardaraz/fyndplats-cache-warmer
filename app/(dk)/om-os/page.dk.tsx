@@ -14,6 +14,7 @@ import { afdelingsbillede } from "../../../lib/dk/katalog";
 import { LOVENS_DAGE, returOpsummering } from "../../../lib/dk/retur";
 import { broedkrummer, virksomhed } from "../../../lib/dk/seo";
 import { daNod } from "../../../lib/dk/tekst-nod";
+import { pressFor } from "../../../lib/press";
 
 export const revalidate = 86400;
 export const generateMetadata = tekstMeta("/om-os", "Om os", "Fyndplats sælger møbler, drivhuse, værktøj og udstyr til hjem, have og bil. Læs, hvem der står bag, og hvordan du får fat i os.");
@@ -28,6 +29,8 @@ const Ikon = ({ d }: { d: string }) => (
     </svg>
   </span>
 );
+
+const DATO = new Intl.DateTimeFormat("da-DK", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 export default async function OmOs() {
   const [butik, inst] = await Promise.all([hamtaKatalog(), hamtaInstallningar()]);
@@ -115,6 +118,32 @@ export default async function OmOs() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+      <section className="om-sektion om-press">
+        <div className="container">
+          <div className="om-rubrikrad">
+            <div>
+              <div className="eyebrow">I pressen</div>
+              <h2>Læs om Fyndplats</h2>
+            </div>
+          </div>
+          <ul className="om-press-grid">
+            {pressFor("da").map((p) => (
+              <li key={p.url}>
+                <a className="om-press-kort" href={p.url} target="_blank" rel="noopener">
+                  <span className="om-press-tidning">{p.tidning}</span>
+                  <span className="om-press-rubrik" lang={p.sprak}>
+                    {p.rubrik.replace(/-/g, "-\u2060")}
+                  </span>
+                  <span className="om-press-fot">
+                    <time dateTime={p.datum}>{DATO.format(new Date(p.datum))}</time>
+                    {p.sprak === "sv" && <span>· på svensk</span>}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
       {afdelinger.length > 0 && (

@@ -45,3 +45,10 @@ test("fyra artiklar fyller raden i varje bredd: fyra, två och en i bredd", () =
   const kolumner = [...CSS.matchAll(/\.om-press-grid\{[^}]*grid-template-columns:([^;}]+)/g)].map((m) => m[1].trim());
   assert.deepEqual(kolumner, ["repeat(4,1fr)", "repeat(2,1fr)", "1fr"]);
 });
+
+test("den danska butiken visar samma lista, med den danska artikeln först", () => {
+  const dansk = las("app", "(dk)", "om-os", "page.dk.tsx");
+  assert.match(dansk, /pressFor\("da"\)/);
+  assert.match(dansk, /href=\{p\.url\} target="_blank" rel="noopener"/);
+  assert.match(dansk, /lang=\{p\.sprak\}/);
+});

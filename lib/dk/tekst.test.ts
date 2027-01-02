@@ -1,7 +1,7 @@
 // Varernes tekst og tal, som kunden ser dem (gennemgangen 2027-01-02).
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { daTekst, erKort, maalTegn, rensMaal, rensTekst } from "./tekst.ts";
+import { daTekst, erKort, maalTegn, rensMaal, rensNavn, rensTekst } from "./tekst.ts";
 
 const N = "\u00a0";
 
@@ -37,8 +37,14 @@ describe("amerikanske mål i parentes hører ikke hjemme på en dansk side", () 
     assert.equal(rensMaal("50,8 mm × 6,1 m (2 tommer × 20 fod)"), "50,8 mm × 6,1 m (2 tommer)");
     assert.equal(rensMaal("203 mm (8 tommer)"), "203 mm (8 tommer)");
   });
-  it("og uden et dansk tal foran bliver tallet stående", () => {
-    for (const t of ["6000 lbs", "Ø 42 × 50–64 cm (fod × højde)", "Trækkraft (4500 lbs)"]) assert.equal(rensMaal(t), t);
+  it("og uden et dansk tal ved siden af regnes det om (lib/dk/enheder.ts)", () => {
+    assert.equal(rensMaal("6000 lbs"), "2.722 kg");
+    assert.equal(rensMaal("Trækkraft (4500 lbs)"), "Trækkraft (2.041 kg)");
+    assert.equal(rensMaal("Ø 42 × 50–64 cm (fod × højde)"), "Ø 42 × 50–64 cm (fod × højde)");
+  });
+  it("navnet og størrelserne har de samme tal som teksten", () => {
+    assert.equal(rensNavn("Platformsvogn, 1 140 kg, 122x61 cm"), "Platformsvogn, 1.140 kg, 122 × 61 cm");
+    assert.equal(rensNavn("52 × 34,3 × 7,3 tommer / 1320 × 870 × 185 mm"), "1320 × 870 × 185 mm");
   });
   it("en lang tankestreg bliver kort", () => {
     assert.equal(rensMaal("Ingen — leveres færdig"), "Ingen – leveres færdig");

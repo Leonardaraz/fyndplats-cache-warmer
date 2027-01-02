@@ -91,7 +91,7 @@ export function besked({ rettet, strukket, pris, utenPris, ids }: Partial<Soksva
   return null;
 }
 
-const NAVNEORD = /[a-zæøåäöé0-9]+/gi;
+const NAVNEORD = /(?<![\d.])\d{1,3}(?:\.\d{3})+(?!\d)|[a-zæøåäöé0-9]+/gi;
 /** Namnet i delar, där varannan är ett ord kunden sökte. Bara riktiga träffar: "reb" i skuffegreb är ingen. */
 export function markeret(index: Sokindex, navn: string, q: string): string[] {
   const skrivna = ordI(q).filter((o) => !SMAORD.has(o) && (o.length >= 2 || /\d/.test(o)));
@@ -100,13 +100,13 @@ export function markeret(index: Sokindex, navn: string, q: string): string[] {
   const ut: string[] = [""];
   let slut = 0;
   for (const m of navn.matchAll(NAVNEORD)) {
-    const w = m[0].toLowerCase();
+    const w = m[0].replaceAll(".", "").toLowerCase();
     let fra = -1, til = -1;
     for (const { o, f } of orden) {
       let klass = 0;
       for (const x of f) for (const y of index.former.get(x) ?? []) if (index.ord[y >> 2] === w) klass = Math.max(klass, y & 3);
       const lang = f.filter((x) => w.includes(x)).sort((a, b) => b.length - a.length)[0];
-      if (klass === EGET || w === o) [fra, til] = [0, w.length];
+      if (klass === EGET || w === o) [fra, til] = [0, m[0].length];
       else if (klass === HUVUD && lang) [fra, til] = [w.lastIndexOf(lang), w.lastIndexOf(lang) + lang.length];
       else if (klass === FORLED && lang) [fra, til] = [w.indexOf(lang), w.indexOf(lang) + lang.length];
       else if (o === halvt && enkel(w).startsWith(enkel(o))) [fra, til] = [0, Math.min(w.length, o.length)];

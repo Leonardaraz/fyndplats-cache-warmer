@@ -5,6 +5,7 @@
 // parentes, og et tal, der står alene sidst på linjen med enheden på den næste.
 
 import { hartMellanslag } from "../hart-mellanslag.ts";
+import { metrisk, tommer, tusinder } from "./enheder.ts";
 import type { Varutext } from "./katalog.ts";
 
 const TAL = String.raw`\d+(?:[.,]\d+)?`;
@@ -34,8 +35,11 @@ export function rensMaal(s: string): string {
       .replace(OMREGNET, "$1")
       .replace(FOD, "$1")
       .replace(/(\(\d[\d/]* tommer?) × \d+(?:,\d+)? fod\)/g, "$1)");
-  return ud.replace(/(^|[^\d.,/])(1|\d+\/\d+) tommer\b/g, "$1$2 tomme");
+  return tusinder(metrisk(tommer(ud))).replace(/(^|[^\d.,/])(1|\d+\/\d+) tommer\b/g, "$1$2 tomme");
 }
+
+/** Varens navn og størrelser: samme tal og enheder som i teksten. */
+export const rensNavn = (s: string): string => tusinder(metrisk(tommer(maalTegn(s))));
 
 export function rensTekst(t: Varutext): Varutext {
   const par = (l: [string, string][]) => l.map(([a, b]) => [rensMaal(a), rensMaal(b)] as [string, string]);

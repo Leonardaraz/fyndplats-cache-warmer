@@ -82,7 +82,7 @@ export default async function Konto({ searchParams }: { searchParams: Promise<Re
           </ul>
         )}
         <Niveauer nu={n.niva.namn} />
-        <p>
+        <p className="dk-kontoslet">
           Vil du have din konto slettet, så skriv til os på <Link href="/kundeservice">kundeservice</Link>. Ordrerne skal vi gemme efter bogføringsloven.
         </p>
       </div>

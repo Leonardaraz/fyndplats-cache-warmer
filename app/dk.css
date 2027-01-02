@@ -201,7 +201,10 @@ li.pay.dk-pay-mobilepay.dk-pay-mobilepay{width:auto}
 .dk-knapper{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
 .dk-ordre h2{font-size:var(--text-lg);font-weight:800;margin:26px 0 8px}
 .dk-ordre .drawer-sum{margin-top:18px}
-.dk-ordre-links{padding-top:18px}
+.dk-ordre .dk-ordre-links{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.dk-ordre .callout a,.dk-kontoslet a{color:var(--brand);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.dk-kontoslet{margin-top:18px}
+.dk-logud{margin-left:-4px}
 
 /* Min konto */
 .dk-konto-login{max-width:420px;margin:18px 0 30px;padding:20px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface-1)}
@@ -279,13 +282,20 @@ li.pay.dk-pay-mobilepay.dk-pay-mobilepay{width:auto}
 }
 
 /* Varerne i en guide fylder altid rækken. Er der én tilovers, ligger den ned over hele bredden. */
-.dk-guide .dk-blogvarer>:only-child .prod{flex-direction:row;align-items:center}
+.dk-guide .dk-blogvarer>:only-child .prod{flex-direction:row;align-items:center;gap:18px}
 .dk-guide .dk-blogvarer>:only-child .pimg{flex:0 0 42%;max-width:220px}
 .dk-guide .dk-blogvarer>:only-child .pbody{flex:1;min-width:0}
 @media(max-width:640px){
   .dk-guide .dk-blogvarer{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .dk-guide .dk-blogvarer>:last-child:nth-child(odd){grid-column:1/-1}
-  .dk-guide .dk-blogvarer>:last-child:nth-child(odd) .prod{flex-direction:row;align-items:center}
+  .dk-guide .dk-blogvarer>:last-child:nth-child(odd) .prod{flex-direction:row;align-items:center;gap:14px}
   .dk-guide .dk-blogvarer>:last-child:nth-child(odd) .pimg{flex:0 0 42%}
   .dk-guide .dk-blogvarer>:last-child:nth-child(odd) .pbody{flex:1;min-width:0}
+}
+
+/* Forsiden i en telefon: overskriften er én linje og teksten tre, også før skrifttypen er
+   hentet. Ellers hopper alt nedenunder op, når den kommer (målt 2027-01-02: 0,217). */
+@media(max-width:600px){
+  .hem2 .hero .heroinner h1{font-size:min(46px,calc((100vw - 32px)/8.3));white-space:nowrap}
+  .hem2 .hero .heroinner p{max-width:20.5em}
 }

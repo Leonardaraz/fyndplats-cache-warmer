@@ -10758,6 +10758,29 @@ Kör den lokalt: `NEXT_PUBLIC_LAND=DK DK_DATA=<json-fil> npx next build
 --experimental-build-mode compile` och sedan `next start`. Filen har fälten `varor`,
 `priser`, `kategorier` och `installningar`, som samlingarna.
 
+### Granskningen av det andra landets butik (Leonard 2027-01-02)
+
+"Gå igenom varje sida … kolla att allt är perfekt visuellt och optimerat." Alla sidtyper och
+öppna lägen är ritade i telefon, surfplatta och dator, alla sidor lästa och alla mejl sedda.
+
+- ☠️ **Stilmallen delas.** När en klass tas bort ur `globals.css` kan en del i det andra
+  landets butik tappa sin stil, och inget prov för den svenska butiken märker det.
+  Stängkrysset i korgen blev en grå webbläsarknapp så. `lib/dk/klasser.test.ts` fäller
+  varje klass som används men saknar stil.
+- **Tal och enheter rättas när raden läses**, inte i Wix: `lib/dk/enheder.ts`. Gallon, psi,
+  CFM, lbs och °F blir liter, bar, m³/t, kg och °C, och står det metriska talet bredvid
+  försvinner bara det amerikanska. Tusental skrivs på ett sätt: "2.200 kg", "1400 mm".
+  Tum står kvar där kunden själv säger tum: hjul, skärmar, klingor och rör.
+- Sökningen läser "2.000 kg" och "2000 kg" som samma tal (`lasOrd` i `lib/dk/sok.ts`).
+- Hårda mellanslag läggs på vid ritningen (`lib/dk/tekst-nod.ts`), aldrig i det som går
+  till Google. I mejl utan ordskarvstecknet: äldre mejlprogram visar det som en ruta.
+- Orderns sida säger vad som har hänt med pengarna, också när de är återbetalda
+  (`lib/dk/kasse/ordrebesked.ts`).
+- ☠️ **En rubrik som bryts olika före och efter typsnittet flyttar hela sidan.** Startsidans
+  låg på gränsen mellan en och två rader: CLS 0,217. Den är låst till en rad i telefon.
+- Många bilder på en gång ritas i omgångar (`lib/dk/i-hold.ts`): 335 på samma gång frös en
+  telefon i en halv sekund.
+
 ## Bloggen: ny lista och nya inlägg (Leonard 2026-12-26)
 
 "Uppdatera bloggsidan. På bilden den ser förjävlig ut." På bilden: ett ljust

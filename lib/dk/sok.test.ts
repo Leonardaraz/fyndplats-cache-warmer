@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { byggSokindex, sok, type Sokpost } from "./sok.ts";
+import { byggSokindex, ordI, sok, type Sokpost } from "./sok.ts";
 
 const v = (id: string, namn: string, kategori: string, mer: Partial<Sokpost> = {}): Sokpost => ({ id, namn, kategori, val: [], iLager: true, omtalt: 0, ...mer });
 const index = byggSokindex(
@@ -48,4 +48,11 @@ test("tomt och nonsens ger ingenting", () => {
 
 test("mått går att söka på", () => {
   assert.deepEqual(s("180 cm"), ["2"]);
+});
+test("2.000 kg er samme tal som 2000 kg, i varens navn og i det, kunden skriver", () => {
+  assert.deepEqual(ordI("Donkraft, 2.000 kg"), ["donkraft", "2000", "kg"]);
+  assert.deepEqual(ordI("2.000kg"), ordI("2000 kg"));
+  assert.deepEqual(ordI("1.234.567"), ["1234567"]);
+  // Et decimaltal, en dato og et modelnummer er ikke tusinder.
+  assert.deepEqual(ordI("5.3 l, 1.5 m, 24.12.2026 og 1.2345"), ["5", "3", "l", "1", "5", "m", "24", "12", "2026", "og", "1", "2345"]);
 });

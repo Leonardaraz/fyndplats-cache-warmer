@@ -331,8 +331,11 @@ export function Kasse({ stripeNoegle, stripeKonfig, leveranstid, kontoMejl }: { 
 
   if (rader.length === 0) {
     return (
-      <div className={s.klarYta}>
-        <div className={s.klarKort}>
+      <div className={`${s.innehall} ${s.innehallTom}`}>
+        <div className={s.tom}>
+          <span className={s.tomIkon} aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" d="M6 7h12l-1 13H7L6 7Zm3 0a3 3 0 0 1 6 0" /></svg>
+          </span>
           <h1 className={s.rubrik}>Din kurv er tom</h1>
           <p>Læg noget i kurven først, så kommer du hertil, når du vil betale.</p>
           <Link className={s.tomKnapp} href="/kategorier">

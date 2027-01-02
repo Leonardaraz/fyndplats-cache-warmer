@@ -63,6 +63,7 @@ test("ordet er fremhævet, også i en anden bøjning og sidst i et sammensat ord
   assert.deepEqual(markeret(i, "Stole i træ", "stol"), ["", "Stole", " i træ"]);
   assert.deepEqual(markeret(i, "Højbed i zink", "hoejbed zink"), ["", "Højbed", " i ", "zink", ""]);
   assert.deepEqual(markeret(i, "Højbed i zink", "xyz"), ["Højbed i zink"]);
+  assert.deepEqual(markeret(i, "Donkraft, 2.000 kg", "2000 kg"), ["Donkraft, ", "2.000", " ", "kg", ""], "punktummet i tallet");
   assert.deepEqual(markeret(i, "Skuffegreb og reb", "reb"), ["Skuffegreb og ", "reb", ""], "reb i greb er tilfældigt");
   assert.deepEqual(markeret(i, "Skuffegreb og reb", "greb"), ["Skuffe", "greb", " og reb"]);
   assert.deepEqual(markeret(i, "Skrivebord til kontor", "skriv"), ["", "Skriv", "ebord til kontor"], "halvskrivet");

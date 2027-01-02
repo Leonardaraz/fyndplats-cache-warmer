@@ -9,7 +9,7 @@ import { egneForOrdre } from "../../../lib/dk/anmeldelse-deps";
 import { bildAdress } from "../../../lib/dk/billede";
 import { hamtaInstallningar } from "../../../lib/dk/data";
 import { kassedeps } from "../../../lib/dk/kasse/deps";
-import type { Ordrestatus } from "../../../lib/dk/kasse/flow";
+import { ordrebesked } from "../../../lib/dk/kasse/ordrebesked";
 import { kr } from "../../../lib/dk/pris";
 import { sporingslink } from "../../../lib/dk/sporing";
 import { NamnText } from "../../../components/namn-text";
@@ -18,21 +18,14 @@ import { daNod } from "../../../lib/dk/tekst-nod";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Din ordre", robots: { index: false, follow: false }, referrer: "no-referrer" as const };
 
-const STATUS: Partial<Record<Ordrestatus, [string, string]>> = {
-  reserveret: ["Vi gør din ordre klar", "Beløbet er reserveret. Vi trækker først pengene, når hele ordren er sendt."],
-  trukket: ["Din ordre er sendt", "Vi har trukket pengene."],
-  annulleret: ["Din ordre er annulleret", "Reservationen er ophævet, og der er ikke trukket penge."],
-  udloebet: ["Reservationen er udløbet", "Der er ikke trukket penge. Vi kontakter dig om ordren."],
-};
-
 export default async function Ordreside({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { o: id, k, tak } = await searchParams;
   const [o, inst] = await Promise.all([typeof id === "string" ? kassedeps.hent(id) : null, hamtaInstallningar()]);
-  const status = o && STATUS[o.status];
-  if (!o || !status || o.noegle !== k) notFound();
+  if (!o || o.noegle !== k || !ordrebesked(o, 0)) notFound();
   const wix = o.wixOrdre ? await kassedeps.wixHent(o.wixOrdre).catch(() => null) : null;
   const skrevet = o.status === "trukket" ? await egneForOrdre(o) : new Map();
   const pakker = (wix?.forsendelser ?? []).filter((f) => f.nummer);
+  const besked = ordrebesked(o, pakker.length)!;
   return daNod(
     <section className="dk-side">
       <div className="container dk-smal dk-ordre">
@@ -40,10 +33,13 @@ export default async function Ordreside({ searchParams }: { searchParams: Promis
         {tak && <p className="dk-led">Vi har sendt ordrebekræftelsen til din e-mail. Se i mappen med uønsket post, hvis den ikke er kommet om et par minutter.</p>}
         <div className="callout">
           <p>
-            <strong>{pakker.length && o.status === "reserveret" ? "En del af din ordre er sendt" : status[0]}</strong>
+            <strong>{besked.titel}</strong>
             <br />
-            {status[1]}
+            {besked.tekst}
           </p>
+          {besked.tilbage.map((t) => (
+            <p key={t}>{t}</p>
+          ))}
           <p>
             Ordrenummer: <strong>{o._id}</strong>
           </p>
@@ -110,11 +106,30 @@ export default async function Ordreside({ searchParams }: { searchParams: Promis
           <br />
           {o.kunde.adresse}
           <br />
+          {o.kunde.adresse2 && (
+            <>
+              {o.kunde.adresse2}
+              <br />
+            </>
+          )}
           {o.kunde.postnr} {o.kunde.by}
         </p>
         <div className="prose dk-ordre-links">
           <p>
-            Har du fortrudt? Brug <Link href={`/fortryd-aftale#${o._id}`}>Fortryd aftale</Link>. Er noget skadet, så se <Link href="/reklamation">Reklamation</Link>.
+            {besked.stoppet ? (
+              <>
+                Har du spørgsmål om ordren, så skriv til os på <Link href="/kundeservice">kundeservice</Link>.
+              </>
+            ) : (
+              <>
+                {besked.kanFortryde && (
+                  <>
+                    Har du fortrudt? Brug <Link href={`/fortryd-aftale#${o._id}`}>Fortryd aftale</Link>.{" "}
+                  </>
+                )}
+                Er noget skadet, så se <Link href="/reklamation">Reklamation</Link>.
+              </>
+            )}
           </p>
         </div>
       </div>

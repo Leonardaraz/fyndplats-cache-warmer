@@ -68,7 +68,16 @@ function lasOrd(text: string, slut = Infinity): { ord: string[]; fore: number } 
     const borjan = i;
     while (i < t.length && bokstav(t.charCodeAt(i))) i++;
     while (i < t.length && siffra(t.charCodeAt(i))) i++;
-    if (i > borjan) ord.push(t.slice(borjan, i));
+    if (i > borjan) {
+      let ordet = t.slice(borjan, i);
+      // "2.000 kg" er samme tal som "2000 kg".
+      if (ordet.length <= 3 && siffra(ordet.charCodeAt(0)))
+        while (t[i] === "." && siffra(t.charCodeAt(i + 1)) && siffra(t.charCodeAt(i + 2)) && siffra(t.charCodeAt(i + 3)) && !siffra(t.charCodeAt(i + 4))) {
+          ordet += t.slice(i + 1, i + 4);
+          i += 4;
+        }
+      ord.push(ordet);
+    }
     else {
       const c = t[i++];
       if (c === "×") ord.push("x");

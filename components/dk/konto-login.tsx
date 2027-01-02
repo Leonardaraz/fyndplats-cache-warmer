@@ -106,7 +106,7 @@ export function KontoLogin({ token }: { token?: string }) {
 export function LogUd() {
   const router = useRouter();
   return (
-    <button type="button" className="dk-tekstknap" onClick={() => void send("/api/konto/ud", {}).then(() => router.refresh())}>
+    <button type="button" className="dk-tekstknap dk-logud" onClick={() => void send("/api/konto/ud", {}).then(() => router.refresh())}>
       Log ud
     </button>
   );
