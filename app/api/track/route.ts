@@ -24,8 +24,9 @@
 import { NextResponse, after, type NextRequest } from "next/server";
 import {
   matchPhrase, matchPhraseForStage, NOTISFRASER, statusUtanNotis, svLocation, svCountry, svenskVaggklocka, dedupeEvents, tidForHandelse,
-  rimligTid, rattaPlatser, orderEventsNewestFirst, textUtanFras, loggtext,
+  rimligTid, rattaPlatser, textUtanFras, loggtext,
 } from "@/lib/track-i18n";
+import { orderEventsNewestFirst } from "@/lib/track-ordning";
 import { maskCarrier, transportorAvNummer, transportorForNummer } from "@/lib/carrier-mask";
 import { LEAKY_PATTERN } from "@/lib/ae-track";
 import { fetchAliExpressEvents, fmtEtaSv } from "@/lib/ae-source";

@@ -202,7 +202,7 @@ const TEMPLATES: Record<string, TemplateEntry> = {
   },
   "abandoned-cart-1": {
     label: "Övergiven kundvagn – 1h",
-    subject: "Du glömde något i kundvagnen",
+    subject: "Du glömde något i varukorgen",
     render: async (to) =>
       (await renderAbandonedCart1({
         items: sampleItems.map((i) => ({ name: i.name, quantity: i.qty, imageUrl: i.imageUrl, priceMinor: Math.round(i.unitPrice * 100) })),

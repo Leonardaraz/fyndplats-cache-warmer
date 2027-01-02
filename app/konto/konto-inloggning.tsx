@@ -154,7 +154,7 @@ export function KontoInloggning({
         <form onSubmit={loggaIn} className={s.formular}>
           <p className={s.info}>
             Vi har mejlat en kod till <strong>{epost}</strong>. Skriv in den här, eller tryck på länken i mejlet. Koden
-            gäller i 15 minuter. Hittar du inte mejlet, titta i skräpposten.
+            gäller i 15&nbsp;minuter. Hittar du inte mejlet, titta i skräpposten.
           </p>
           {tjanst ? (
             <a className={s.mejltjanst} href={tjanst.url} target="_blank" rel="noopener noreferrer">

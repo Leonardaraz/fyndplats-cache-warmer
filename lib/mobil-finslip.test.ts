@@ -101,11 +101,13 @@ describe("slutsålda val: texten håller kontrastkravet", () => {
     const soft = /--soft:(#[0-9a-fA-F]{6})/.exec(css)?.[1];
     assert.ok(soft, "--soft hittades inte");
     assert.ok(kontrast(soft, "#ffffff") >= 4.5, `--soft mot vitt: ${kontrast(soft, "#ffffff").toFixed(2)}`);
-    const tagg = /\.varswatch-oos\{[^}]*color:(#[0-9a-fA-F]{6});background:(#[0-9a-fA-F]{6})/.exec(css);
-    assert.ok(tagg, ".varswatch-oos har inte färg och bakgrund i hex");
-    assert.ok(kontrast(tagg[1], tagg[2]) >= 4.5, `Slut-taggen: ${kontrast(tagg[1], tagg[2]).toFixed(2)}`);
-    const kortTagg = /\.varcard-oos\{[^}]*color:(#[0-9a-fA-F]{6})/.exec(css);
-    assert.ok(kortTagg && kontrast(kortTagg[1], "#ffffff") >= 4.5);
+    // Båda har butikens röda (--sale-fill, 2027-01-01), så kontrasten räknas på den.
+    const rod = /--sale-fill:(#[0-9a-fA-F]{6})/.exec(css)?.[1];
+    const tagg = /\.varswatch-oos\{[^}]*color:var\(--sale-fill\);background:(#[0-9a-fA-F]{6})/.exec(css);
+    assert.ok(rod && tagg, ".varswatch-oos har inte butikens röda och en bakgrund i hex");
+    assert.ok(kontrast(rod, tagg[1]) >= 4.5, `Slut-taggen: ${kontrast(rod, tagg[1]).toFixed(2)}`);
+    assert.match(css, /\.varcard-oos\{[^}]*color:var\(--sale-fill\)/);
+    assert.ok(kontrast(rod, "#ffffff") >= 4.5);
   });
 
   it("streckad ram betyder fortfarande bara att kombinationen inte finns", () => {

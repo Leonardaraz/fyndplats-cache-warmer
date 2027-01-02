@@ -4,6 +4,7 @@ import { ContactForm } from "../../components/contactform";
 import { KONTAKT_ANKARE, KONTAKT_RULLA_SKRIPT } from "../../lib/kontakt/kontakt";
 import { Ikon, Svg } from "../../components/kundservice-ikoner";
 import s from "./kontaktaoss.module.css";
+import { hartNod } from "../../lib/hart-nod";
 
 // Kontakta oss (2026-09-30). Samma uppgifter som förut (mejl, telefon, adress,
 // svarstider, formuläret), men i /omoss-formen: kontaktvägarna som kort överst,
@@ -37,7 +38,7 @@ export default function Kontakta() {
     ],
   };
 
-  return (
+  return hartNod(
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbLd) }} />
 
@@ -82,7 +83,7 @@ export default function Kontakta() {
         </div>
       </section>
 
-      <section className={`om-sektion ${s.formSek}`}>
+      <section className={`om-sektion sist-band ${s.formSek}`}>
         <div className={`container ${s.formGrid}`}>
           <div>
             <div className="eyebrow">Formulär</div>

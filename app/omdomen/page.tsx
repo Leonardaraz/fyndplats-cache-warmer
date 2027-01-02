@@ -11,6 +11,7 @@ import { GoogleG } from "../../components/google-g";
 import { TRUSTPILOT_PROFIL_URL } from "../../lib/trustpilot-profil";
 import { FREE_SHIPPING_OVER_KR } from "../../lib/shipping";
 import s from "./omdomen.module.css";
+import { hartNod } from "../../lib/hart-nod";
 
 // Omdömen (2026-09-30). Samma datakällor som förut, i Om oss-sidans formspråk
 // (om-* i app/globals.css): hero med det animerade betyget, faktarad,
@@ -57,7 +58,7 @@ const Ikon = {
 };
 
 function Svg({ d }: { d: React.ReactNode }) {
-  return (
+  return hartNod(
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       {d}
     </svg>
@@ -87,7 +88,7 @@ export default async function Omdomen() {
   // Googles eget när API:t svarar, annars det handavlästa.
   const proof = await getSocialProof();
 
-  return (
+  return hartNod(
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbLd) }} />
       <div className={s.sida}>

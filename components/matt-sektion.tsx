@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { MattUppgifter } from "../lib/spec-facets";
 import type { MattFoto } from "../lib/foto-matt";
 import { ETIKETT, etikettBredd, mattRitning } from "../lib/foto-matt-analys";
+import { hartMellanslag } from "../lib/hart-mellanslag";
 
 // Produktsidans måttsektion (Leonard 2026-12-06): varans egen huvudbild med
 // måttlinjer runt varan, och en tabell med måtten, vikten och materialet ur
@@ -48,7 +49,7 @@ export function MattSektion({ matt, foto }: { matt: MattUppgifter; foto: MattFot
         {matt.rader.map((r) => (
           <div key={r.etikett}>
             <dt>{r.etikett}</dt>
-            <dd>{r.varde}</dd>
+            <dd>{hartMellanslag(r.varde)}</dd>
           </div>
         ))}
       </dl>
@@ -70,7 +71,7 @@ const FIGUR_DATOR = 1.3;
  *  första felet, som förut. */
 const gavUpp = (im: HTMLImageElement) => im.hasAttribute("data-fp-dold") || !im.hasAttribute("data-fp");
 
-function MattBild({ foto, vagrat, lodrat }: { foto: MattFoto; vagrat: string; lodrat: string }) {
+export function MattBild({ foto, vagrat, lodrat }: { foto: MattFoto; vagrat: string; lodrat: string }) {
   const [fotoFel, setFotoFel] = useState(false);
   const bildRef = useRef<HTMLDivElement>(null);
   useEffect(() => {

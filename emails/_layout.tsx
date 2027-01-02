@@ -17,11 +17,12 @@ import {
 } from "@react-email/components";
 import type { ReactNode } from "react";
 
-// Brand-tokens speglar app/globals.css: --orange, --orange2, --char, --warm.
+// Brand-tokens speglar app/globals.css. Orange TEXT är alltid `cta` (#C2410C, 5,2:1 mot
+// vitt): den ljusare #E5681F som länkarna hade ger 3,3:1, och syntes bredvid knapparna som
+// en annan orange (granskningen 2027-01-01).
 // Logo serverar vi från egna domänen så mejlklienter inte blockar tracking.
 export const BRAND = {
   orange: "#F47A35",
-  orange2: "#E5681F",
   cta: "#C2410C",
   char: "#222018",
   warm: "#FFF6EF",
@@ -35,7 +36,8 @@ export const BRAND = {
   logoUrl: "https://www.fyndplats.se/email-logo",
   siteUrl: "https://www.fyndplats.se",
   supportEmail: "info@fyndplats.com",
-  supportPhone: "+46 73 663 09 90",
+  // Hårda mellanslag: numret bröts annars mitt i på två rader i en telefon.
+  supportPhone: "+46\u00a073\u00a0663\u00a009\u00a090",
   companyName: "Fyndplats",
   companyAddress: "Bergviksgatan 10, 152 44 Södertälje",
   socials: {
@@ -99,7 +101,7 @@ const baseStyles = {
     margin: "4px 0",
   },
   footerLink: {
-    color: BRAND.orange2,
+    color: BRAND.cta,
     textDecoration: "none" as const,
     fontWeight: 600,
   },
@@ -126,7 +128,7 @@ export function EmailShell({
               <Img
                 src={BRAND.logoUrl}
                 alt="Fyndplats"
-                width="220"
+                width="189"
                 height="44"
                 style={baseStyles.logo}
               />
@@ -142,7 +144,10 @@ export function EmailShell({
                 <Link href={`mailto:${BRAND.supportEmail}`} style={baseStyles.footerLink}>
                   {BRAND.supportEmail}
                 </Link>
-                {" "}eller ring {BRAND.supportPhone}
+                {" "}eller ring{" "}
+                <Link href={`tel:${BRAND.supportPhone.replace(/\s/g, "")}`} style={{ ...baseStyles.footerLink, whiteSpace: "nowrap" }}>
+                  {BRAND.supportPhone}
+                </Link>
               </Text>
               <Text style={baseStyles.socialRow}>
                 <Link href={BRAND.socials.instagram} style={{ ...baseStyles.footerLink, marginRight: "16px" }}>
@@ -172,6 +177,8 @@ export function EmailShell({
 // Återanvändbara styles för innehållssektioner — exporteras så individuella
 // templates inte behöver duplicera typografi och därmed kan driva ifrån.
 export const text = {
+  /** En länk i löptext. Samma i alla mejl: <a> stryks under av sig själv, <Link> gör det inte. */
+  link: { color: BRAND.cta, textDecoration: "underline" },
   h1: {
     fontSize: "24px",
     fontWeight: 800,
@@ -180,11 +187,12 @@ export const text = {
     lineHeight: "1.25",
   },
   h2: {
-    fontSize: "16px",
+    fontSize: "14px",
     fontWeight: 700,
     color: BRAND.ink,
-    margin: "24px 0 10px 0",
-    letterSpacing: "0.02em",
+    margin: "24px 0 8px 0",
+    lineHeight: "1.4",
+    letterSpacing: "0.03em",
     textTransform: "uppercase" as const,
   },
   body: {

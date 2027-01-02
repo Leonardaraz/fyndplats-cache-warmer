@@ -4,6 +4,7 @@ import { TrackingWidget } from "../../components/tracking";
 import { DELIVERY_TIME, FREE_SHIPPING_OVER_KR } from "../../lib/shipping";
 import { EJ_UTHAMTAT_SVAR } from "../../lib/retur-policy";
 import s from "./sparning.module.css";
+import { hartNod } from "../../lib/hart-nod";
 
 // Spåra paket (2026-09-30). Formuläret (components/tracking.tsx) är oförändrat
 // och står i fokus i heron. Under det förklaras de fem stegen som widgeten
@@ -90,7 +91,7 @@ export default function Sparning() {
     })),
   };
 
-  return (
+  return hartNod(
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(faqLd) }} />
@@ -136,9 +137,9 @@ export default function Sparning() {
               <h2>Frågor om spårning och leverans</h2>
             </div>
           </div>
-          <div className={s.faq}>
+          <div className={`om-fragor ${s.faq}`}>
             {FRAGOR.map((f) => (
-              <details key={f.q} className={s.faqRad}>
+              <details key={f.q}>
                 <summary>{f.q}</summary>
                 <p>{f.a}</p>
               </details>
@@ -148,7 +149,7 @@ export default function Sparning() {
         </div>
       </section>
 
-      <section className={`om-sektion ${s.hjalpSek}`}>
+      <section className={`om-sektion sist-band ${s.hjalpSek}`}>
         <div className="container">
           <div className="om-rubrikrad">
             <div>
@@ -164,7 +165,7 @@ export default function Sparning() {
             <div className="om-kontakt">
               <h3>Vill du ångra köpet?</h3>
               <p>Ångerrätten gäller även innan paketet hunnit fram.</p>
-              <p className="om-not"><a href="/angra-kop">Ångra köp</a> · <a href="/returer">Returer &amp; ångerrätt</a></p>
+              <p><a href="/angra-kop">Ångra köp</a> · <a href="/returer">Returer &amp; ångerrätt</a></p>
             </div>
             <div className="om-kontakt">
               <h3>Kundtjänst</h3>

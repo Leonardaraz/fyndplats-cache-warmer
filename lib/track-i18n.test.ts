@@ -2,9 +2,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  matchPhrase, matchPhraseForStage, AVI_FRAS, MEJL_FRAS, NOTISFRASER, statusUtanNotis, orderEventsNewestFirst, svCountry, svLocation, dedupeEvents,
+  matchPhrase, matchPhraseForStage, AVI_FRAS, MEJL_FRAS, NOTISFRASER, statusUtanNotis, svCountry, svLocation, dedupeEvents,
   landForHandelse, harOrt, svenskVaggklocka, tidForHandelse, rimligTid, rattaPlatser, textUtanFras, loggtext,
 } from "./track-i18n.ts";
+import { orderEventsNewestFirst } from "./track-ordning.ts";
 
 test("svCountry – ISO-2 och engelskt namn → svenska; okänt passerar", () => {
   assert.equal(svCountry("Germany"), "Tyskland");

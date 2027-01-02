@@ -183,7 +183,7 @@
   "adress": 4
  },
  "app/omoss/page.tsx": {
-  "locale": 3,
+  "locale": 4,
   "telefon": 2,
   "adress": 7
  },
@@ -378,6 +378,9 @@
  "lib/handlers/order-conversion-hook.ts": {
   "land": 1
  },
+ "lib/hart-mellanslag.ts": {
+  "telefon": 1
+ },
  "lib/hellmann-source.ts": {
   "adress": 1
  },
@@ -475,6 +478,9 @@
   "locale": 1,
   "adress": 1
  },
+ "lib/press.ts": {
+  "locale": 1
+ },
  "lib/price-history.ts": {
   "locale": 1
  },
@@ -489,6 +495,7 @@
   "adress": 1
  },
  "lib/seo/programmatic-templates.ts": {
+  "locale": 1,
   "adress": 3
  },
  "lib/seo/programmatic.ts": {

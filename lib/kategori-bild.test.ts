@@ -61,6 +61,8 @@ describe("kategoriernas bilder", () => {
     let med = 0;
     for (const fil of [...filer("app"), ...filer("components")]) {
       if (fil.startsWith(join("app", "admin"))) continue;
+      // Den danska butiken har sin egen grind: lib/dk/kategoribillede.test.ts.
+      if (/[\\/](?:\(dk\)|dk)[\\/]|\.dk\.tsx$/.test(fil)) continue;
       for (const { tagg, inne } of kategorilankar(las(fil))) {
         if (BILD.test(inne)) { med++; continue; }
         if ((UNDANTAG[fil] ?? []).some(([r]) => r.test(inne) || r.test(tagg))) continue;

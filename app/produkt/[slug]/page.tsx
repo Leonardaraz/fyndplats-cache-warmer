@@ -32,7 +32,7 @@ import { reviewSchemaMode, shouldEmitReviewSchema } from "../../../lib/review-sc
 import { ProductReviews } from "../../../components/ProductReviews";
 import { PdpReviewsSection } from "../../../components/pdp-reviews-section";
 import { ProgCrossLinks } from "../../../components/programmatic";
-import { blogLinksForPage } from "../../../lib/seo/programmatic";
+import { blogLinksForProduct } from "../../../lib/seo/programmatic";
 import { NAV_EXCLUDED } from "../../../lib/category-groups";
 import { HANDLING_MIN_DAYS, HANDLING_MAX_DAYS, TRANSIT_MIN_DAYS, TRANSIT_MAX_DAYS, fraktKr } from "../../../lib/shipping";
 import { medlemsprisSkript, sidansVarianter } from "../../../lib/medlem/tidig";
@@ -42,6 +42,7 @@ import { flestaHarBild, visaValnamn } from "../../../lib/variant-lage";
 import { valBilder, valBildSkript } from "../../../lib/pdp-val-bild";
 import { hjaltebildKandidater } from "../../../lib/hjaltebild-varm";
 import { HERO_SIZES } from "../../../lib/bild-sizes";
+import { sprakLankar } from "../../../lib/dk/hreflang";
 import "./gowish.css";
 
 // ISR: produktsidan cachas i ETT DYGN, och det är ett säkerhetsnät — inte
@@ -95,7 +96,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: p.seoTitle ? { absolute: p.seoTitle } : p.name,
     description: desc,
-    alternates: { canonical: `https://www.fyndplats.se/produkt/${p.slug}` },
+    alternates: { canonical: `https://www.fyndplats.se/produkt/${p.slug}`, languages: await sprakLankar(`/produkt/${p.slug}`, p.id) },
     // type/locale/siteName måste sättas här: Next ERSÄTTER layoutens openGraph
     // per fält-grupp (ärver inte), så utan dem tappar PDP og:type/locale/site_name.
     openGraph: { type: "website", locale: "sv_SE", siteName: "Fyndplats", title: p.seoTitle || p.name, description: desc, url: `https://www.fyndplats.se/produkt/${p.slug}`, images: p.img ? [p.img] : [] },
@@ -466,16 +467,14 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     .filter((c) => c.parentId === null && !ownTopCats.has(c.id) && c.slug !== "rea")
     .sort((a, b) => a.index - b.index)
     .map((c) => ({ href: `/kategori/${c.slug}`, label: c.name }));
-  // Blogg-länkar för produkten. ÖMSESIDIGA först: en guide som länkar till den
-  // här produktsidan visas här, oavsett om produktnamnet råkar finnas i guidens
-  // rubrik eller meta-beskrivning (vinterförvarings-guiden ägnar ett avsnitt åt
-  // dieselvärmaren men nämner den ingenstans i rubriken — produktsidan länkade
-  // därför tillbaka till fel guide). Kategori + första ordet i namnet är kvar
-  // som påfyllning; äkta-träff-filtrerat, tom lista → inget block.
-  const blogLinks = await blogLinksForPage(
-    `/produkt/${p.slug}`,
-    [primaryCol?.name || "", p.name.split(/\s+/)[0] || ""].filter(Boolean),
-  );
+  // Guiderna som länkar till varan, som handlar om dess kategori eller har dess sort i
+  // rubriken (tipsForVara i lib/seo/blog-link-index.ts). Tom lista → inget block.
+  const blogLinks = await blogLinksForProduct({
+    slug: p.slug,
+    namn: p.name,
+    kategorier: [...new Set([subCol, moderCol, ...ownCats].filter((c) => c && c.parentId !== null).map((c) => c!.slug))],
+    jul: primaryCol?.slug === "jul-hogtider",
+  });
 
   // FAQPage-schema ur beskrivningens "Vanliga frågor"-sektion (modulen kommer
   // från motorn där generatorn bor — se docs/faq-jsonld-handover.md i det

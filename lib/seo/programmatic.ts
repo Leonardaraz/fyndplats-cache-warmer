@@ -27,7 +27,7 @@ import { perKatalog } from "../per-katalog";
 import { formatPrice } from "../price-range";
 import { getPosts, type Post } from "../blog";
 import { getLocalPosts } from "../local-blog";
-import { buildBlogLinkIndex, type LinkingPost } from "./blog-link-index";
+import { buildBlogLinkIndex, type LinkingPost, tipsForVara } from "./blog-link-index";
 import { listsidansItemList } from "./item-list";
 import typesJson from "./programmatic-types.json";
 import interestsJson from "./programmatic-interests.json";
@@ -173,7 +173,7 @@ async function postsLinkingTo(path: string): Promise<LinkingPost[]> {
 }
 
 /**
- * Blogg-länkar för en KONKRET sida (produkt-/kategorisida), med ömsesidighet
+ * Blogg-länkar för en kategorisida (varusidan: blogLinksForProduct), med ömsesidighet
  * först: inlägg som faktiskt LÄNKAR HIT visas före nyckelordsgissningarna.
  *
  * Varför inte bara nyckelord: `relatedPosts` matchar mot inläggets titel +
@@ -210,6 +210,12 @@ export async function blogLinksForPage(
     out.push(l);
   }
   return out;
+}
+
+/** "Läs mer på bloggen" på varusidan. Regeln och skälet står i tipsForVara (blog-link-index.ts). */
+export async function blogLinksForProduct(vara: Parameters<typeof tipsForVara>[2]): Promise<CrossLink[]> {
+  const [index, posts] = await Promise.all([blogLinkIndex(), getPosts()]);
+  return tipsForVara(index, posts, vara).map((t) => ({ href: `/blogg/${t.slug}`, label: t.title }));
 }
 
 const wordCount = (parts: string[]): number => T.countWords(parts.join(" "));

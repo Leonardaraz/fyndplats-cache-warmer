@@ -5,6 +5,7 @@ import { getValidInterestSlugs, resolveInterest } from "../../../lib/seo/program
 import { ProductCard } from "../../../components/productcard";
 import { attachRatings } from "../../../lib/review-aggregates";
 import { ProgSchemas, ProgHero, ProgFaq, ProgCrossLinks } from "../../../components/programmatic";
+import { hartNod } from "../../../lib/hart-nod";
 
 export const revalidate = 3600; // 1h ISR (i takt med sitemapen + start/kategori)
 // dynamicParams=true: resolvern (samma interestCore-guard som sitemap-listan) är
@@ -36,7 +37,7 @@ export default async function ForDigSomPage({ params }: { params: Promise<{ inte
 
   const produkter = await attachRatings(view.products);
 
-  return (
+  return hartNod(
     <>
       <ProgSchemas schemas={view.schemas} />
 

@@ -4,6 +4,7 @@ import { jsonLdString } from "../../lib/seo";
 import { TOTAL_SUMMARY, TOTAL_SHORT, TRIGGER, STATUTORY, VOLUNTARY, COMMON, COMPLAINT, COMPLAINT_SHORT, REFUND_TIME } from "../../lib/retur-policy";
 import { Ikon, Svg } from "../../components/villkor-ikoner";
 import s from "./angra-kop.module.css";
+import { hartNod } from "../../lib/hart-nod";
 
 // Ångra köp (2026-09-30). Samma designspråk som /omoss. Formuläret
 // (components/angra-form.tsx) är oförändrat och ligger kvar i en .prose-ruta,
@@ -39,7 +40,7 @@ const breadcrumbLd = {
 };
 
 export default function AngraKop() {
-  return (
+  return hartNod(
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbLd) }} />
 

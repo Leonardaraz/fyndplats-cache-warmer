@@ -3,6 +3,7 @@ import Link from "next/link";
 import { jsonLdString } from "../../lib/seo";
 import { FREE_SHIPPING_OVER_KR } from "../../lib/shipping";
 import s from "./eu-lager-garanti.module.css";
+import { hartNod } from "../../lib/hart-nod";
 
 // EU-lager & tull (2026-09-30). Samma innehåll som förut, i Om oss-sidans
 // formspråk (om-* i app/globals.css): hero, faktarad, kort med ikoner och
@@ -42,7 +43,7 @@ const Ikon = {
 };
 
 function Svg({ d }: { d: React.ReactNode }) {
-  return (
+  return hartNod(
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       {d}
     </svg>
@@ -121,7 +122,7 @@ const jsonLd = {
 };
 
 export default function EuLagerGaranti() {
-  return (
+  return hartNod(
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
       <div className={s.sida}>
@@ -175,7 +176,7 @@ export default function EuLagerGaranti() {
               <h2>Vad ändrades den 1 juli 2026?</h2>
             </div>
             <div className={s.text}>
-              <p>Den 1 juli 2026 avskaffades EU:s <strong>&quot;de minimis&quot;-undantag</strong>, som tidigare gjorde paket värda under 150 euro tullfria vid import till EU. I stället gäller nu en <strong>fast tull på 3 euro per vara</strong> (för paket värda upp till 150 euro) som skickas <strong>in i EU utifrån</strong>, enligt övergångsregeln i rådets förordning (EU) 2026/382. Sedan den 1 november 2026 tillkommer en <strong>hanteringsavgift på 2 euro per vara</strong>, och transportörer lägger ofta på en egen <strong>förtullningsavgift</strong> för paket utifrån EU.</p>
+              <p>Den 1 juli 2026 avskaffades EU:s <strong>”de minimis”-undantag</strong>, som tidigare gjorde paket värda under 150 euro tullfria vid import till EU. I stället gäller nu en <strong>fast tull på 3 euro per vara</strong> (för paket värda upp till 150 euro) som skickas <strong>in i EU utifrån</strong>, enligt övergångsregeln i rådets förordning (EU) 2026/382. Sedan den 1 november 2026 tillkommer en <strong>hanteringsavgift på 2 euro per vara</strong>, och transportörer lägger ofta på en egen <strong>förtullningsavgift</strong> för paket utifrån EU.</p>
               <p>De nya avgifterna gäller alltså bara varor som skickas <strong>in i EU utifrån</strong>. Varor som redan finns i lager <strong>inom EU</strong> berörs inte.</p>
             </div>
           </div>
@@ -220,7 +221,7 @@ export default function EuLagerGaranti() {
               <div className="om-lofte">
                 <span className="om-ikon"><Svg d={Ikon.moms} /></span>
                 <h3>Moms</h3>
-                <p><strong>Momsen (25 %) ingår alltid</strong> i priset du ser och påverkas inte av garantin. Den tas ut på all försäljning till konsument i Sverige, oavsett varifrån varan skickas – den &quot;pratas&quot; aldrig bort.</p>
+                <p><strong>Momsen (25 %) ingår alltid</strong> i priset du ser och påverkas inte av garantin. Den tas ut på all försäljning till konsument i Sverige, oavsett varifrån varan skickas – den ”pratas” aldrig bort.</p>
               </div>
               <div className="om-lofte">
                 <span className="om-ikon"><Svg d={Ikon.frakt} /></span>

@@ -18,8 +18,9 @@
 // och hela adressen stod i rubriken (i versaler) och i ämnet. Levererat och på
 // väg ser ut som förut.
 
-import { Column, Img, Link, Row, Section, Text } from "@react-email/components";
+import { Link, Section, Text } from "@react-email/components";
 import { BRAND, EmailShell, block, text } from "./_layout";
+import { harBilder, Varurad } from "./_rader";
 import type { OrderLineItem } from "./order-confirmation";
 import { lankensTransportor } from "../lib/avi-ko";
 import { arUpsNummer } from "../lib/sista-led";
@@ -247,9 +248,10 @@ export default function DeliveryNotificationEmail({
 
   return (
     <EmailShell preview={forhandstext}>
-      <Text style={text.h1}>Hej {firstName}!</Text>
-      <Text style={text.h2}>{headline}</Text>
-      <Text style={text.body}>{body}</Text>
+      {/* Rubriken är beskedet, som i de andra mejlen. Förut stod "Hej Anna!" störst och
+          "Ditt paket kan hämtas" under i små versaler. */}
+      <Text style={text.h1}>{headline}</Text>
+      <Text style={text.body}>Hej {firstName}! {body}</Text>
 
       {/* Ordersammanfattning. Saknades tidigare helt: kunden fick "ditt paket
           har levererats" utan att mejlet sa VILKET paket — förvirrande om man
@@ -267,32 +269,9 @@ export default function DeliveryNotificationEmail({
           </Text>
 
           {(items ?? []).map((it, i) => (
-            <Row key={i} style={{ marginTop: "14px" }}>
-              {it.imageUrl ? (
-                <Column style={{ width: "64px", verticalAlign: "top" }}>
-                  <Img
-                    src={it.imageUrl}
-                    alt={it.name}
-                    width="56"
-                    height="56"
-                    style={{ borderRadius: "8px", border: `1px solid ${BRAND.line}`, objectFit: "cover" }}
-                  />
-                </Column>
-              ) : null}
-              <Column style={{ verticalAlign: "top" }}>
-                <Text style={{ fontSize: "14px", fontWeight: 700, margin: 0, color: BRAND.ink }}>
-                  {it.name}
-                </Text>
-                {it.variant ? (
-                  <Text style={{ fontSize: "12px", color: BRAND.muted, margin: "2px 0 0 0" }}>
-                    {it.variant}
-                  </Text>
-                ) : null}
-                <Text style={{ fontSize: "12px", color: BRAND.muted, margin: "2px 0 0 0" }}>
-                  Antal: {it.qty}
-                </Text>
-              </Column>
-            </Row>
+            <Section key={i} style={{ marginTop: "14px" }}>
+              <Varurad namn={it.name} variant={it.variant} antal={`Antal: ${it.qty}`} bild={it.imageUrl} bildplats={harBilder(items ?? [])} />
+            </Section>
           ))}
         </Section>
       ) : null}
@@ -303,7 +282,7 @@ export default function DeliveryNotificationEmail({
         <Section style={block.card}>
           {pickupCode ? (
             <>
-              <Text style={{ ...text.muted, margin: 0 }}>Hämtkod</Text>
+              <Text style={{ ...text.muted, margin: 0, textAlign: "center" }}>Hämtkod</Text>
               <Text
                 style={{
                   fontSize: "36px",
@@ -401,7 +380,7 @@ export default function DeliveryNotificationEmail({
       ) : null}
 
       <Text style={{ ...text.muted, marginTop: "20px" }}>
-        Behöver du hjälp? Svara på det här mejlet så hör vi av oss inom 24 timmar.
+        Svara på det här mejlet om något är fel, så hör vi av oss inom 24 timmar.
       </Text>
     </EmailShell>
   );

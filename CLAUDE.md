@@ -2603,6 +2603,14 @@ Pinterest. Mätt på Pinterest-flödet 2026-11-15: varor med noll till två niv�
 - Ett nytt id läses ur taxonomifilen (taxonomy-with-ids.en-US.txt), inte ur
   minnet. Provet fäller samma id med två olika namn, och noder grundare än tre
   nivåer utom de få löv som saknar djupare noder.
+- **Ingen vara ska stå på översta nivån** (2027-01-01). 812 av 15 462 varor stod
+  på "Home & Garden", "Hardware" eller liknande, mest i kategorier som blandar
+  allt (Butik, evenemang & trafik, Byggmaterial, Kontorstillbehör). Google avråder
+  från det, och vår nod går före deras egen gissning. 246 regler, en per sort, tog
+  ner dem till 23: kläder, vapentillbehör och guldvaskning. Räkna om efter en stor
+  publiceringsrunda: samma uträkning som `taxonomyFor` på alla synliga varor.
+- Att låna noden ur varans andra underkategorier provades och valdes bort: en
+  presenning blev målarverktyg och en skylthållare storkök.
 
 **Kontot**, gjort i webbläsaren 2026-11-15 efter Leonards ja:
 
@@ -5528,8 +5536,10 @@ löst.
 utom produktsidan och kassan: `.om-hero h1` (tio infosidor) och `.pagehero h1`
 (villkorssidorna och köpguiderna) hade sans i 800. Sektionsrubrikerna under en
 överrubrik (`.om-sektion h2`, `.om-slut h2`) följer med, annars bytte sidan
-röst efter första skärmen. Rubriker inne i löptext (`.prose`) och allt i
-köpflödet är kvar i sans.
+röst efter första skärmen. Sedan 2027-01-01 gäller det också h2 i löptext
+(`.prose`, kategoritexten, bloggen): på samma sida stod "Det viktigaste i
+korthet" i ett typsnitt och "1. Säljare" i ett annat. h3 och mindre, panelernas
+rubriker och allt i köpflödet är i sans.
 
 ☠️ Typsnittsfamiljen heter `rubrik` i den beräknade stilen, inte Newsreader
 (`--font-display: "rubrik", "Newsreader Reserv", …`). Ett prov som letar efter
@@ -6547,6 +6557,23 @@ produktsidan, söket, auktionen och kontot föll alla, med felet i
   Apple Pay-knappen visas. Ingen betalknapp trycktes.
 - Förhandsbyggen ligger bakom Vercels skydd, så en riktig telefon når en
   rättelse först på www efter mergen. Före mergen: härma felet i Chromium.
+
+### ☠️ En bakåtblick i ett mönster stoppade spårningssidan (2026-12-05 till 2027-01)
+
+`(?<!…)` och `(?<=…)` är ett syntaxfel i Safari före 16.4, och hela filen faller
+när den läses. `lib/track-i18n.ts` fick en den 5 december. Spårningssidan i
+webbläsaren använde en enda funktion därifrån, sorteringen av händelserna, och
+fick hela frastabellen på köpet. Sidan syntes, men "Spåra paket" gjorde
+ingenting (härmat i Chromium 2027-01-02).
+
+- Sorteringen ligger i en egen fil, `lib/track-ordning.ts`. Frastabellen
+  stannar på servern.
+- `lib/tidsgrans-signal.test.ts` går importerna från varje fil med
+  `"use client"`, och från arbetare som startas med `new Worker`, och fäller på
+  en bakåtblick och på funktioner som kom med Safari 16 eller senare. Två
+  undantag står med skäl i provet.
+- **Så härmas det:** svara med en trasig fil för varje klientfil som har en
+  bakåtblick (Playwright `route` på `/_next/static/**`), och använd sidan.
 
 ### Safari före 15 kan inte `aspect-ratio`: listorna stod utan bilder
 
@@ -10582,6 +10609,244 @@ proven laddar direkt kan importera varandra med `.ts`.
 Kontrollerat före mergen: 30 svenska sidor ur två lokala byggen, före och efter,
 gav samma text, samma taggar och samma strukturerade data.
 
+## Ett annat lands butik: filerna `.dk.tsx` och `.dk.ts` (2026-12-24)
+
+Bygget med `NEXT_PUBLIC_LAND=DK` innehåller **bara** filer som slutar på `.dk.tsx`
+och `.dk.ts` (`pageExtensions` i `lib/dk/bygge.ts`). Ingen svensk sida, rutt,
+webhook, omdirigering eller proxy finns i det, och inget av det danska finns i
+det svenska bygget. Allt nytt är alltså stängt tills någon lägger dit en fil.
+
+- Sidorna och rutterna: `app/(dk)/`, `app/layout.dk.tsx`, `app/not-found.dk.tsx`.
+- Komponenterna: `components/dk/`. De använder samma klasser ur `globals.css`, så
+  butikerna ser likadana ut. Egna regler står i `app/dk.css`.
+- Logiken: `lib/dk/`, rena moduler med prov bredvid. Mejlen: `emails/dk/mejl.tsx`.
+- Data: egna Wix-samlingar bara för admin (`lib/dk/samlingar.ts`). Motorn skriver
+  pris och lager, butiken läser. `lib/dk/data.ts` är enda vägen in.
+
+☠️ **Det som inte ska tas bort:**
+
+1. **Tre lägen** (`lib/dk/lage.ts`), raden `default` i inställningssamlingen:
+   `stangd` (noindex överallt), `visning` (öppen för Google, ingenting går att
+   köpa) och `oppen`. Saknas raden är butiken stängd. Korgen och kassan läser
+   läget färskt (`farskaInstallningar`), aldrig ur den sparade kopian.
+2. **Summan räknas av servern** ur prislistan i samma stund som kunden betalar.
+   Korgen bär bara vara, variant och antal. Skiljer summan sig från den kunden såg
+   skapas ingenting.
+3. **Pengarna reserveras vid köpet och dras en gång**, när varje vara i ordern har
+   ett spårningsnummer (`lib/dk/kasse/flow.ts`). Avbryts ordern i Wix före det
+   släpps reservationen. Fem dagar utan nummer ger ett larm.
+4. **Det som bara får hända en gång tar ett krav**: en rad med fast id som bara en
+   kan skapa (`krav` i `deps.ts`). Kundens retur, Stripes webhook och jobbet kör
+   samma funktioner, ofta samtidigt.
+5. **Ordern läggs i Wix obetald och utan mejl från Wix.** `Create Order` tar fem
+   anrop i timmen: en nekad order väntar i kön, och kunden har redan sin
+   bekräftelse. Svarar Wix inte alls letas ordern upp innan den läggs igen.
+6. **Orderbekräftelsen är avtalet**: betingelserna och ångerblanketten följer med som
+   pdf. Ändras `components/dk/vilkaarstekst.tsx`, ändra också `VILKAAR_DATO`.
+
+7. **Utan säljarens postadress i `lib/land.ts` är butiken stängd**, vad raden än
+   säger. Adressen måste stå på sidan, i villkoren och i orderbekräftelsen. Den är
+   ifylld sedan 2026-12-25, så nu är det bara läget i Wix som håller butiken stängd.
+8. **Inloggningen i läget stängd** (`proxy.las.ts`, `lib/dk/las.ts`). Den är med i
+   bygget bara när `BUTIK_LOSEN` är satt i Vercel, minst tio tecken. Valfritt namn och
+   det lösenordet släpper in. Utan variabeln visar en stängd butik ingenting alls.
+   Ta bort variabeln när butiken har öppnat: då försvinner spärren ur bygget, och
+   ingen sida behöver gå genom den. Stripes webhook och jobben släpps alltid förbi.
+9. **hreflang** (`lib/dk/hreflang.ts`, `hreflang-karta.ts`): varusidorna och
+   startsidan länkar till samma sida i den andra butiken, åt båda hållen och bara i
+   läget `oppen`. Den svenska varusidan läser bara varans egna två rader, aldrig hela
+   listan (punkt 15). På startsidan ritas länken i sidan och inte med
+   `generateMetadata`, som flyttade hela sidhuvudet.
+10. **Min konto** (`/konto`, `lib/dk/konto.ts`) är inloggning med en kod eller en länk i
+    ett mejl, med samma koder, spärrar och kaka som i Sverige (`lib/medlem/`). Svaret är
+    detsamma om adressen är känd eller inte, och länken loggar inte in förrän kunden
+    trycker: annars förbrukar ett mejlprogram som hämtar länken den. Nyckeln är
+    `MEDLEM_JWT_SECRET`, annars `CRON_SECRET`, minst sexton tecken. Kortare: stängt.
+11. ☠️ **Medlemspriset går aldrig under golvet** (`lib/dk/medlemspris.ts`), och golvet når
+    aldrig webbläsaren: det säger vad varan kostar oss. Nivån räknas ur orderraderna vid
+    varje besök (`lib/dk/niveau.ts`), och korgen och kassan räknar priset på servern.
+    Varusidan är densamma för alla och hämtar medlemspriset efteråt.
+12. ☠️ **Ett tidigare pris visas bara när dansk lag tillåter det** (`lib/dk/tilbud.ts`):
+    det lägsta under de 30 dagarna före sänkningen, i högst tio dagar, och aldrig förrän
+    butiken har varit öppen i 30 dagar. Öppningsdagen är `aabnet` i inställningsraden.
+    Utan den visas inget tidigare pris alls. Vi skriver aldrig ut ett slutdatum: priset
+    följer leverantören och kan bli kvar. Medlemsrabatten läggs inte på ett sänkt pris.
+13. ☠️ **Betyget är tillverkarens eget** (`karakter` på varuraden, skrivet av motorn). Aldrig
+    ett snitt av recensionerna i `FyndplatsImportedReviews`: importen tar bort dem under
+    tre stjärnor, och danska riktlinjer förbjuder att välja ut omdömen efter om de är bra
+    eller dåliga. Texterna i `FyndplatsDkOmtaler` ska av samma skäl vara alla vi har för
+    varan, också de dåliga. Bara de som inte handlar om varan (leveransen, fakturan, en
+    annan vara) utelämnas. Sidan säger att det är så.
+14. **Tilbud** (`/tilbud`) länkas och visas för Google först när minst fem varor har ett
+    tidigare pris enligt punkt 12.
+15. ☠️ **Ingen sparad läsning med märken, eller med kortare tid än ett dygn**
+    (`lib/dk/spejl.ts`, bevakas av `spejl.test.ts`). Varje sida läser katalogen, och Next för
+    över läsningens tid och märken till sidan. Med 60 sekunder på inställningen blev varje
+    sida en minut gammal, och ETT ändrat pris byggde om alla sidor, också villkoren (uppmätt
+    i ett riktigt bygge 2026-12-25). Nu ligger raderna i instansens minne: allt läses en
+    gång, sedan bara det som ändrats. Sidorna ligger ett dygn, och `dk-friske` bygger om just
+    de sidor som visar en ändrad rad (`lib/dk/friske.ts`). `--experimental-build-mode compile`
+    visar inte felet: mät `cache-control` och `x-nextjs-cache` i ett helt bygge.
+16. ☠️ **Dagens fund** (`lib/dk/fund.ts`): motorn väljer varorna och skriver dagens hela
+    prisstege i en rad per vara. Priset räknas ur klockan, lika för sidan, korgen och kassan,
+    och kassan håller det en halvtimme längre än sidan. Priserna längre fram når aldrig
+    webbläsaren. Det överstrukna priset är startpriset, som ska ha varit det lägsta i 30 dagar.
+
+17. ☠️ **Ingen reklam utan ett bekräftat ja** (`lib/dk/nyhedsbrev.ts`, markedsføringsloven
+    § 10). Kunden kryssar i själv, får ett mejl och trycker på en knapp. Raden i
+    `FyndplatsDkNyhedsbrev` är beviset: texten, stället och tiderna, kvar i två år efter
+    avanmälan. `samtykke()` är den enda vägen till att skicka reklam. Svaret är detsamma
+    oavsett om adressen redan är anmäld. Själva nyhetsbreven skickas inte av koden.
+18. ☠️ **Påminnelsen om en kvarlämnad varukorg är reklam** (`lib/dk/kurvhusk.ts`) och går
+    bara till den som är anmäld: ett kryss i kassan följt av att kunden går räknas inte som
+    ett samtycke (Forbrugerombudsmandens vejledning om spamforbuddet). Kassan skickar
+    adressen när kunden lämnar fältet, och servern sparar ingenting om den inte är anmäld.
+    Ett mejl efter en timme, högst ett på tre dygn, aldrig efter ett dygn eller ett köp.
+19. ☠️ **Två butiker kan dela Stripe-konto** (Leonard 2026-12-25). Betalningarna hålls isär
+    på `metadata.kalla`: webhooken, jobben, återbetalningarna och tvisterna rör bara sina
+    egna. Betalsätten hålls isär med `STRIPE_PMC` ("pmc_…", en egen uppsättning i Stripe):
+    utan den gäller kontots standard i båda kassorna, och då syns MobilePay i den svenska
+    när det slås på för den danska. Ett konto hör till ett bolag, så två säljare kräver två
+    konton (docs.stripe.com/get-started/account/multiple-accounts).
+20. ☠️ **Kundens bank kan stoppa en återbetalning i efterhand**, upp till 30 dagar senare
+    (docs.stripe.com/refunds). Stripe lägger då tillbaka beloppet, och speglingen ser en
+    skillnad mot Wix igen. Jobbet gör inget nytt försök (`forsigtigt` i
+    `lib/dk/kasse/spejl.ts`): kunden kan redan ha fått pengarna på ett annat sätt. I stället
+    läser det kontots återbetalningar 50 dagar bakåt och larmar en gång för varje som
+    stoppats, och för varje som väntat i mer än tre dagar (`tilbagebetalingslarm`). Den som
+    väntar saknar oftast täckning på Stripe-kontot.
+21. **Kassan går att prova mot Stripes riktiga testläge utan nycklar.** `stripe sandbox create`
+    i Stripes kommandoverktyg, utan inloggning, ger ett tillfälligt testkonto i sju dagar.
+    Det är amerikanskt: kort i danska kronor, bankens kontroll, reservation, dragning,
+    avbrott, återbetalning och webhooken går att prova (gjort 2026-12-25), men varken
+    MobilePay eller Klarna. `stripe listen` skickar webhooken till en lokal server.
+22. **Kassan minns kunden** (`lib/dk/kasse/minde.ts`). MobilePay och Klarna lämnar sidan,
+    så det kunden skrev ligger i fliken (`fp-kasse`) tills ordern är klar: den som avbryter
+    slipper skriva om allt. Kommer sidan ur webbläsarens minne (`pageshow`) släpper knappen,
+    och är ordern redan betald går kunden till den. Kryssar kunden själv i rutan sparas
+    uppgifterna i webbläsaren till nästa köp (`fp-oplysninger`), annars tas de bort. Är
+    kunden inloggad fylls kontots adress i. Det som sparas står på `/cookies`.
+
+23. ☠️ **Bolagets namn måste vara registrerat innan butiken öppnar** (`namnRegistrerat` i
+    `lib/land.ts`, prövas i `saljarenKlar`, `lib/dk/lage.ts`). Så länge fältet är `false`
+    är butiken `stangd`, vad raden i Wix än säger: ett aktiebolag får inte uppträda under
+    ett namn som inte är registrerat (aktiebolagslagen 28 kap. 5 §). Namnet, numren och
+    adressen står bara i `lib/land.ts`; sidorna, mejlen, bilagorna och den strukturerade
+    datan läser dem. `momsnrILandet` är platsen för landets eget momsnummer: när den är
+    ifylld visas det i stället för det svenska.
+24. **Varor med el eller batterier säger var de lämnas när de är utslitna**
+    (`lib/dk/elaffald.ts`, fältet `el` på varuraden). Danska elektronikaffalds-
+    bekendtgørelsen § 52 räknar upp fem saker som ska stå där varan säljs, och provet
+    kontrollerar dem. En återförsäljare i Danmark måste inte ta emot kundens gamla vara
+    (§ 24 stk. 6), så det lovar texten inte, till skillnad från i Sverige.
+25. **Bläddringen** (`lib/dk/nabo.ts`) följer kategorisidans ordning och hoppar över det som
+    är slutsålt. `/kategorier` och `/om-os` använder klasserna från `/butik` och `/omoss`.
+    Antal skrivs med `lib/dk/antal.ts`, så att det står "1 vare" och "2.052 varer".
+26. **Sökningen görs i webbläsaren, i en egen tråd** (`components/dk/soege-arbejder.ts`).
+    Den hämtar `/api/soegefil` (`lib/dk/soegefil.ts`) när någon rör sökrutan, bygger
+    registret och svarar på varje tangent, så skrivandet väntar aldrig på den. Servern
+    svarar med samma kod (`lib/dk/soegesvar.ts`) på `/soeg` och i reserven `/api/soeg`, och
+    ett prov kräver samma svar från båda. Reglerna står i `lib/dk/sok.ts`, var och en med
+    ett prov. ☠️ En ny regel mäts mot en hel varulista före och efter
+    (`tools/sok-matning/dk-matning.mjs`): den som ser rätt ut i tre exempel kan vara fel i
+    det fjärde.
+27. **Varje lista med kategorier har kategorins bild** (`components/dk/kategoribillede.tsx`,
+    2026-12-31): menyn, `/kategorier`, "Find efter behov", sökfältet, `/soeg` och felsidan.
+    Bilderna hämtas på ett ställe (`/api/menu`), en gång per sidvisning, och ligger inte i
+    HTML:en. `lib/dk/kategoribillede.test.ts` fäller en ny lista utan bilder.
+    ☠️ **Den första varan är sällan en bra bild i 30 px**: "Pavilloner" visade en takplåt och
+    "Sminkeborde" en stol. Valen står i `lib/dk/menubilleder.ts`: avdelningarnas egna, våra
+    egna, sedan de svenska (`lib/meny-bild-val.ts`), och först därefter den första varan.
+28. **Inga hål** (`lib/dk/huller.test.ts`): startsidan visar fyra guider, inte tre, `/om-os`
+    visar alla avdelningar med en sista ruta som fyller raden, och sidfoten har den svenska
+    butikens platser på telefonen och tre spalter på surfplattan. ☠️ MobilePay är bredare än
+    de andra betalmärkena, så raden är 352 px här mot 325 i Sverige. Därför mäter märkena
+    själva sin plats (`.dk-maerker` i `app/dk.css`), i stället för skärmens bredd: spalten på
+    varusidan är smal också på en surfplatta. Räkna om gränserna när ett märke läggs till.
+
+Språket vaktas av `lib/dk/sprog.test.ts`: varje text i koden som en kund kan se
+läses, och en svensk bokstav eller ett vanligt svenskt ord fäller provet. Loggar,
+kommentarer och larmen till oss är svenska.
+
+Jobben är tre, `dk-kasse`, `dk-friske` och `dk-besked`, i `app/(dk)/api/cron/`. De står i samma
+`vercel.json` som de svenska och svarar 404 i det svenska projektet.
+
+Kör den lokalt: `NEXT_PUBLIC_LAND=DK DK_DATA=<json-fil> npx next build
+--experimental-build-mode compile` och sedan `next start`. Filen har fälten `varor`,
+`priser`, `kategorier` och `installningar`, som samlingarna.
+
+### Granskningen av det andra landets butik (Leonard 2027-01-02)
+
+"Gå igenom varje sida … kolla att allt är perfekt visuellt och optimerat." Alla sidtyper och
+öppna lägen är ritade i telefon, surfplatta och dator, alla sidor lästa och alla mejl sedda.
+
+- ☠️ **Stilmallen delas.** När en klass tas bort ur `globals.css` kan en del i det andra
+  landets butik tappa sin stil, och inget prov för den svenska butiken märker det.
+  Stängkrysset i korgen blev en grå webbläsarknapp så. `lib/dk/klasser.test.ts` fäller
+  varje klass som används men saknar stil.
+- **Tal och enheter rättas när raden läses**, inte i Wix: `lib/dk/enheder.ts`. Gallon, psi,
+  CFM, lbs och °F blir liter, bar, m³/t, kg och °C, och står det metriska talet bredvid
+  försvinner bara det amerikanska. Tusental skrivs på ett sätt: "2.200 kg", "1400 mm".
+  Tum står kvar där kunden själv säger tum: hjul, skärmar, klingor och rör.
+- Sökningen läser "2.000 kg" och "2000 kg" som samma tal (`lasOrd` i `lib/dk/sok.ts`).
+- Hårda mellanslag läggs på vid ritningen (`lib/dk/tekst-nod.ts`), aldrig i det som går
+  till Google. I mejl utan ordskarvstecknet: äldre mejlprogram visar det som en ruta.
+- Orderns sida säger vad som har hänt med pengarna, också när de är återbetalda
+  (`lib/dk/kasse/ordrebesked.ts`).
+- ☠️ **En rubrik som bryts olika före och efter typsnittet flyttar hela sidan.** Startsidans
+  låg på gränsen mellan en och två rader: CLS 0,217. Den är låst till en rad i telefon.
+- Många bilder på en gång ritas i omgångar (`lib/dk/i-hold.ts`): 335 på samma gång frös en
+  telefon i en halv sekund.
+- Bilderna på varusidan går att svepa, på sidan och i helskärm, och helskärmen säger vilken
+  bild det är (`lib/dk/svep.ts`). Ett drag uppåt rullar sidan, och är bilden inzoomad
+  flyttar fingret bilden.
+- Varan och kategorin leder till guiden om dem (`guiderOm` i `lib/dk/blog.ts`): bara guider
+  som själva länkar till kategorin, den med kategorin som huvudämne först. En avdelning
+  samlar sina kategoriers guider. Ny guide, ny länk: inget att fylla i.
+- ☠️ **Flödena är 25–30 MB och skickades i ett stycke.** Hos Vercel kommer ett svar över
+  4,5 MB bara fram om det strömmas. Rutten strömmar och sparar kopian i tre timmar, som den
+  andra butikens (`lib/feed/prisjakt-svar.ts`, `kopiesvar.ts`), och sidkartan strömmas också.
+  Saknas en enstaka vara när flödet byggs hoppas den över. Saknas fler än en procent skickas
+  inget: läsaren behåller hellre det förra.
+- Ett tomt val på en variant behåller sin plats, annars blir storleken till färgen.
+
+☠️ **Jämför med den svenska butiken sida vid sida, både utseendet och beteendet.** Granskad för
+sig såg allt rätt ut. Bredvid varandra syntes att sidhuvudet inte gled undan, att varusidan
+landade överst i stället för på bilden, att bakåt tappade filter och plats, och att hjärtat,
+korgen, kassan och prisfiltret var annorlunda. Gå också igenom varje ☠️ i den här filen mot det
+andra landets kod: en lärdom som bara finns i de svenska delarna gäller inte där.
+
+- **Beteendet delas, det kopieras inte:** `components/huvud-gom.tsx`,
+  `components/use-landa-vid-bilder.ts`, `lib/sidminne.ts` (listans plats och filter, via
+  `lib/dk/listelage.ts`), `lib/sidbyte.ts`, `lib/ankare-hopp.ts` och `lib/ios-forskjutning.ts`.
+  Ett skript i `app/layout.tsx` som ska gälla överallt läggs i en egen modul och i båda ramarna.
+- **Utseendet delas med samma klasser:** `.pdp-head`, `.buy-rad`, `.fav-knapp`, `.wl-heart`,
+  `.varswatches`, `.varcards`, `.panel-kryss`, `.gr-ruta`, `.drawer-trygg` och kassans
+  `.fortroende`. En ny klass i `app/dk.css` är bara för det som inte finns i Sverige.
+- **Informationssidorna, kontot och tacksidan** har också den svenska butikens klasser: hjälp-
+  och villkorssidorna ramen `Side` i `components/dk/side.tsx` (`.om-hero`, `.om-fakta`),
+  kundservice `app/kundtjanst/kundtjanst.module.css`, kontot `app/konto/konto.module.css` med
+  samma medlemskort, och sidan efter köpet `.tack-…`. Talen kommer ur inställningarna.
+- ☠️ **Räkna inte rader, titta.** Betalmärkena i korgen mättes till "en rad", och bilden visade
+  att de var klippta.
+- **Prisjämförelsernas flöden har bara hemliga adresser** (`lib/feed/hemlig-adress.ts`).
+  Koderna `PRICERUNNER_FLODE_KOD` och `GOWISH_FLODE_KOD` (minst 32 bokstäver och siffror)
+  läggs in i landets eget projekt när butiken öppnar. Utan dem finns flödena inte.
+- ☠️ **robots.txt stänger bara `/api/konto/` och `/api/kasse/`.** Google hämtar inte en
+  varulista som är stängd där. Den faller aldrig: svarar Wix inte gäller den öppna, och sidkartan
+  och flödena säger 503 med `Retry-After`.
+- **Googles varulista säger vad som skiljer varianterna åt** (`lib/google-variant-option.ts`,
+  som i Sverige). Ett val som heter något annat än färg och storlek blir storleken. Googles egen
+  kategori skickas inte: då väljer Google den själv, och en grov från oss hade gått före.
+- ☠️ **Flödet läser bara fälten i `hamtaHelaVaror`** (`lib/dk/data.ts`). Filmen stod inte där, så
+  den kom aldrig med fast proven på `flode` var gröna. Läs flödet genom adressen.
+- ☠️ **Regexar som tittar bakåt får inte nå webbläsaren** (Safari före 16.4 stannar).
+  `lib/dk/rens.ts` är bara för servern, `lib/dk/tekst.ts` för båda.
+- Faller den första läsningen ges samma fel i fem sekunder (`lib/dk/spejl.ts`). Sidans huvud och
+  sidan frågar var för sig, och kunden väntade 24 sekunder på felsidan.
+- Kundens egna initialer visas inte när de liknar något påhittat (Q, W, X, Y, Z eller två i
+  bokstavsordning). Då står det "Køber", aldrig andra bokstäver.
+
 ## Bloggen: ny lista och nya inlägg (Leonard 2026-12-26)
 
 "Uppdatera bloggsidan. På bilden den ser förjävlig ut." På bilden: ett ljust
@@ -10602,7 +10867,7 @@ hög på telefonen och klippte texten mitt i ord.
   (`.sidtopp`), omslaget halvvägs ner ur det, innehåll (en rad man öppnar på
   telefonen, en spalt som följer med på datorn, från fyra delar), hopfällda
   frågor, en väg till varorna och fyra inlägg till. All stil står i
-  `app/blogg/blogg.css` under `.blogg2`. Mellanrubrikerna är kvar i sans.
+  `app/blogg/blogg.css` under `.blogg2`. Mellanrubrikerna (h2) är serif sedan 2027-01-01.
 - **Omslagen har formen 40:21.** En Wix-bild klipps i adressen
   (`/v1/crop/…/fill/w_1200,h_630,…`), så att utsnittet är valt och inte råkar
   bli. En bild i `/public` går ut orörd, så den har två mindre versioner:
@@ -10624,6 +10889,9 @@ hög på telefonen och klippte texten mitt i ord.
   "150 × 180 cm", "26 november" och tankstrecket.
 - Startsidans guidekort använder samma omslag i 4:3. `wixIForm`
   (`lib/bildformat.ts`) ändrar bara den färdiga bildens form, inte utsnittet.
+- Ett annat lands butik ritar sina guider med samma delar: `BloggLista` tar emot
+  sina ord (`ord`), korten bär sin adress (`url`), och ämne och utsnitt per
+  guide står i `GUIDER` i `lib/dk/blog.ts`.
 - **Två nya guider: växthus och köksö** (Leonard 2026-12-26, `vaxthus-kopguide-2027`
   och `kokso-kopguide-2027`). Båda leder till kategorier som Google redan visar
   men långt ner, och kategorisidorna visar guiden tillbaka av sig själva
@@ -10878,17 +11146,23 @@ Google-flödet läser samma lista.
   ritstol i Kontorsstolar, och båda är Arbetsstolar & sadelstolar. Varans brödsmula visar den
   samling varan ligger i, och sorten är en knapp på båda sidorna. Med bara en samling hade Pallar
   gått från 60 länkar till 24. Nu 50, och Kontorsstolar är kvar på 183.
-- **Menyn** (`lib/meny-grupper.ts`): en lista i listan är en samling och dess sorter. Sorterna ritas
-  som smala rader med en mindre bild, och namnet står på samma vänsterkant som samlingens.
-  Rubrikernas ordning är vald så att kolumnerna blir jämnhöga.
+- **Menyn** (`lib/meny-grupper.ts`): en lista i listan är en samling och dess sorter, och sorterna
+  står direkt under sin samling. Rubrikernas ordning är vald så att kolumnerna blir jämnhöga.
 - ☠️ **Varje rad i menyn har en bild** (Leonard 2026-12-31: "Vrf har du inte gett bilder på kategori
   överallt"). Samma dag hade 115 av 272 rader ingen, med flit: det skulle synas vad som hör till vad.
-  Kunden ser luckor, inte en ordning. Storleken bär ordningen i stället: 46 och 38 px i mobilen, 42 och
-  30 på datorn. Med lika stora bilder blev Möblers panel 740 px hög på 1 366 × 900 och kapades; nu är
-  den 697 och syns hel.
+  Kunden ser luckor, inte en ordning.
+- ☠️ **Alla rader i menyn ser likadana ut** (Leonard 2027-01-01, med en bild på mobilmenyn: "Äre bara
+  jag är har några av dom inte samma text typsnitt som dom andra"). När sorterna fick bild dagen före
+  fick storleken bära ordningen i stället: tunnare och gråare text och mindre bild på 115 av 272 rader.
+  Det lästes också som ett fel. Nu samma text och samma bild på varje rad: 46 px i mobilen, 34 på datorn
+  och 36 (44 i mobilen) i listan på kategorisidan. 34 och inte 42, för Möbler har 46 rader: panelen är
+  682 px hög på 1 366 × 900 och syns hel. Provet i `lib/meny-grupper.test.ts` fäller en egen stil för
+  vissa rader.
+- ☠️ **Hovringsfärg på en listrad gäller bara med mus** (`@media(hover:hover)`). På en telefon stannar
+  hovringen där fingret tryckte, så en rad blev orange bland de andra när menyns nästa steg gled in.
 - **Listan Alla kategorier** på kategorisidan (`components/categorydropdown-client.tsx`) har menyns
   bilder och menyns ordning. Den hade Wix ordning, och då låg de nya sorterna sist i sin avdelning.
-- **En ny bild i `lib/meny-bild-val.ts` ska gå att tyda i 30 px.** Vita varor på vitt, satser med många
+- **En ny bild i `lib/meny-bild-val.ts` ska gå att tyda i 34 px.** Vita varor på vitt, satser med många
   små delar och varor som inte visar kategorin försvinner i den storleken. Femton byttes 2026-12-31.
 - **Säsongssidorna** svarar 200 året runt (`medSasong` i `lib/category-filter.ts`). I december hade
   /kategori/halloweendekoration slutat svara: alla varor var slutsålda, och sidan skickade till
@@ -10952,3 +11226,99 @@ syskon? Det frågar också om sista raden i varje rutnät är full och om någon
 
 **Varför det missades.** Prov och mått frågade om det som ändrats stämde med planen, och planen sa
 "utan bild". Ingen fråga löd: ser alla rader i samma lista likadana ut? Ställ den om varje ny lista.
+Dagen efter missades det igen, med tunnare text. `node scripts/lika-rader.cjs 518 "/#meny" <sidor>`
+läser varje lista i en webbläsare och skriver ut raderna som avviker. Kör den på nya listor.
+
+## Den visuella granskningen (Leonard 2027-01-01)
+
+"Gör audit att allt är visuellt perfekt". 59 sidor och 27 öppna lägen i telefon (360, 390 och 518),
+surfplatta och dator (1366 och 1920), och alla kundmejl. Varje fel nedan syntes för kunden, och de flesta har ett prov i
+`lib/visuellt.test.ts` eller `lib/mejl-utseende.test.ts`.
+
+| Var | Fel | Nu |
+|---|---|---|
+| Bildvisningen på telefonen | "7 / 17" låg på texten "Nyp för att zooma" | räknaren ovanför |
+| Varusidan i 518 px | köpknapp, val och rutor slutade 100 px före kanten | hela bredden |
+| Varusidan på datorn | köpraden 35 px smalare än rutan under | hela bredden |
+| Varusidan | "Kundrecensioner" mittad i 42 px, "Utforska fler avdelningar" till vänster i 30 | till vänster, samma storlek |
+| Kortet | 30-dagarspriset bredvid eller under priset, olika från kort till kort | alltid en egen rad ovanför |
+| Kategorisidan | texten mittad, rubrikerna till vänster, annat typsnitt i h2 | till vänster, två spalter på datorn |
+| Brödsmulan | tre olika avstånd, "kattleksaker" med liten bokstav | ett avstånd, stor bokstav |
+| Överrubrikerna | streck på båda sidor fast texten stod till vänster | ett streck efter, två när den är mittad |
+| Panelerna | två typsnitt i rubriken och tre sorters kryss | en rubrik, ett kryss |
+| Favoriterna | svart "Lägg i varukorgen" | butikens orange, som på varusidan |
+| Köpguiderna | "Kattleksaker 2026" | årtalet räknas ut (`arNu` i `lib/seo/programmatic-templates.ts`) |
+| /sparning och /kontaktaoss | 64 px vitt mellan sista rutan och sidfoten | rakt över |
+| /tack | emojier | butikens ikoner |
+| /villkor/foretag | tabellen utan linjer: "momsRabatt" | `.prose table` |
+| "Läs mer på bloggen" på varusidan | köksöguiden under en smal byrå: namnets första ord räckte, fel guide på ungefär tusen varor | guiden ska länka till varan eller dess kategori, eller ha dess sort i rubriken (`tipsForVara`) |
+| Tal i text | "5 / 000 kr", "212 / cm", "3– / 6 arbetsdagar" på två rader, 554 ställen | hålls ihop |
+| Mått i varunamn | 1 410 varor med bokstaven x ("140 x 91 cm") bredvid 3 239 med "×" | "×" där namnet ritas |
+| Tankstreck och citattecken | "—" på retursidorna, i guiderna och mejlen, "–" på resten; “soffa” och "soffa" | – och ”soffa” |
+| Frågorna som fälls ut | en öppen visade "×", "–" eller "−", och spårningens låg utan kort | "−", i samma kort överallt |
+| Flikarna på varusidan | frågan lika långt från sitt svar som från svaret före | frågan vid sitt svar (`lib/flik-rubriker.ts`) |
+| Köpguiderna på telefonen | fem orange balkar under varandra i jämförelsen, 160 px luft över frågorna och 16 under | knappen till höger, samma luft |
+| Kategorilistan | avdelningen i rubriktypsnittet, underkategorierna i det andra | ett typsnitt |
+| Varukorgen | "Varukorg (1)" bredvid "Mina favoriter" med talet i en bricka | samma bricka (`.panel-antal`) |
+| Formulären | webbläsarens ruta täckte "Bevaka", och felen hade sex olika röda | egen text under fältet, en färg |
+| Kontaktformuläret på datorn | fälten slutade 116 px från kortets kant, 26 på andra sidan | fyller kortet |
+| Mejlen | länkar i löptext understrukna i tre mejl och inte i tre, "kundvagn" i påminnelsen | understrukna (`text.link`), "varukorg" som i butiken |
+| Mina sidor | svart "Lägg i varukorgen" och "Spåra paketet", ett grått plus som blev ett kryss, gata och postort på samma rad | butikens orange, samma tecken som andra frågor, två rader |
+| Inloggningen på telefonen | rutorna slutade 26 px före valet ovanför | samma kant |
+| Loggan i mejlen och bilden när en länk delas | tunn text, och kubens sida var rosa i delningsbilden | butikens feta logga och rubrikens typsnitt |
+| Grönt ("I lager", "Fri frakt", bockarna) | elva nyanser, tre i varukorgens låda | `--gron`, kassans |
+| Spårningens svar | en gammal korallröd kant, och steget paketet är i såg ut som ett fel | `--brand` |
+| Bildvisningen på telefonen | pilarna halvt bakom bilden, krysset vitt på vitt i liggande läge | mörka rundlar ovanpå bilden |
+| Varukorgen på en liggande telefon | huvudet och foten tog hela höjden, varan fick 30 px | hela lådan rullar |
+| Tacksidan | "270 kg" i varans namn i liten grå text | som resten av namnet |
+| Omdömesformuläret | webbläsarens grå "Choose Files", egna fält och en egen knapp | butikens knapp och fält |
+| Offerten | "Antal" och "Summa exkl. moms" ihop, summorna på olika kant | luft, en kant |
+| Köpvägen | 🎉, 🔥 och EU-flaggan, som blir bokstäverna "EU" i Windows | butikens ikoner |
+| Auktionssidan | en ljusfläck gjorde innehållet 73 px bredare än telefonen | klipps i `.a-stage` |
+
+- ☠️ **En `@media`-regel som står FÖRE grundregeln med samma väljare gäller aldrig.** Fem sådana
+  låg i stilen, och alla fem var rättelser för telefonen som ingen hade sett att de inte tog.
+  `lib/visuellt.test.ts` fäller en ny.
+- **Tal hålls ihop av `lib/hart-mellanslag.ts`.** En infosida skickar det den ritar genom
+  `hartNod` (`lib/hart-nod.ts`), en färdig html-text genom `hartHtml`, och ett varunamn ritas med
+  `<NamnText>`. ☠️ Bara det som ritas: JSON-LD, titlar och det som sparas ska stå som det är
+  skrivet. ☠️ `hartNod` når inte in i en komponent: `Villkorstext` anropas därför, `{Villkorstext(…)}`.
+- **Belopp skrivs "1 000 kr".** Mallarna för prissidorna skriver "1000 kr" (så söker folk, och så
+  står det i titeln), och `hartMellanslag` skriver om det där det ritas.
+- **Namnet ändras aldrig i Wix eller i flödena.** `gangertecken` byter x mot × bara där namnet
+  ritas: i `<NamnText>`, i sökförslagen och i texterna. "4x4" rörs inte.
+- **Tankstrecket är kort (–) och citattecknen svenska (”…”) i all text kunden läser.** Provet läser
+  app, components och emails och fäller "—", “ och `&quot;`. Panelen och loggarna är undantagna.
+- **Ett kort förled hålls ihop med sitt ord:** "e-post", "EU-lager" och "IP-adress" i text, "X-rygg"
+  och "LED-list" i varunamn. ☠️ I text bara de tre: tecknet är osynligt men finns i ordet, och ett
+  sökord som "LED-belysning" ska stå som det är skrivet.
+- **Ett formulär säger själv vad som fattas.** `noValidate` på formuläret, texten under fältet i
+  `.cform-fel` och markören i fältet. Webbläsarens ruta följer telefonens språk och lägger sig över
+  knappen.
+- **Panelerna** (meny, korg, favoriter, filter, kategorilista): rubriken är sans 16 px i 700 och
+  krysset `<Kryss />` i en `.panel-kryss`. Aldrig tecknet ✕: telefonen hämtar det ur sitt eget
+  symboltypsnitt.
+- **Mejlens varurader och uppgifter** ritas av `emails/_rader.tsx`, så att alla mejl är lika.
+  Länkarna har `BRAND.cta`: `#E5681F` mot vitt är 3,4:1.
+- ☠️ **Bildritaren (`next/og`) har bara Geist i vanlig vikt och struntar tyst i `fontWeight`.** Ett
+  typsnitt som inte skickas med finns inte. Delningsbilden och mejlloggan får sina ur
+  `lib/bildtypsnitt.ts`: små ttf-delar med bara de bokstäver bilderna använder
+  (`app/typsnitt/LICENS.md`). Byts en text i en bild måste delen göras om, annars fäller provet.
+- **Grönt är `--gron`, rött är `--sale-fill`, orange text är `--brand`.** `--orange` är för ikoner och
+  ytor: som text är den 2,8:1 mot vitt.
+- **Mina sidor och sidor som behöver uppgifter går att se utan konto och order.** Gör en tillfällig
+  sida i `app/` som ritar vyn med påhittade uppgifter (`MinaSidorVy`, `OffertVy`, `ReviewForm`,
+  `TackOrder`), svara på `/api/track` och `/api/medlem/priser` med Playwrights `route.fulfill`,
+  fotografera och ta bort sidan igen. De vyerna hade aldrig setts i en granskning förrän
+  2027-01-01, och många av felen ovan låg där.
+- ☠️ **En väljare som `.rad span` träffar också namnets delar.** `<NamnText>` lägger måttet i en egen
+  `<span class="ihop">`. Skriv `.rad>span`. Det var så "270 kg" blev grått på tacksidan, samma dag
+  som namnet började ritas med `<NamnText>` där.
+- **Prova telefonen på sidan (844 × 390).** Paneler med fast huvud och fot, och bilder med knappar
+  ovanpå, går sönder där först. Regeln för en låg skärm är `@media (max-height:560px)`.
+- ☠️ **Ett helsidesfoto ljuger om Stripes ramar i kassan.** Playwright gör fönstret högre, och
+  kortfältet ritas 90 px brett. Ta vanliga skärmbilder av kassan, och kör den lokalt med Stripes
+  testnyckel: utan nyckel ritas bara reserven mot Wix betalsida.
+- **Två prov att köra i en webbläsare** mot en lokal kopia: `node scripts/delade-tal.cjs <sidor>`
+  (tal som bryts, i tio bredder) och `node scripts/rubriker.cjs 518 <sidor>` (rubriker på samma
+  nivå som ser olika ut på samma sida).

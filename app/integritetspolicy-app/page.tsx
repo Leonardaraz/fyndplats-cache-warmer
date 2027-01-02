@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ContentPage } from "../../components/content";
+import { hartNod } from "../../lib/hart-nod";
 
 const DESC =
   "Så samlar Fyndplats-appen in, använder och skyddar dina personuppgifter – GDPR, App Tracking Transparency och dina rättigheter.";
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default function IntegritetspolicyApp() {
-  return (
+  return hartNod(
     <ContentPage
       eyebrow="Integritet · App"
       title="Integritetspolicy för Fyndplats-appen"

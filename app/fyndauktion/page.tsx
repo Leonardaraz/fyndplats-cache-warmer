@@ -19,6 +19,7 @@ import { auktionsbeskrivning } from "../../lib/auction-beskrivning";
 import { tightFillUrl } from "../../lib/wix-image";
 import { aktivFilm } from "../../lib/fyndfilm";
 import styles from "./fyndauktion.module.css";
+import { hartNod } from "../../lib/hart-nod";
 
 // Auktionssidan behöver kort ISR-fönster: priserna stegar (cron på timmen) och
 // nedräkningen på klienten triggar refresh vid steggränsen. 30 s: vid timslaget
@@ -147,7 +148,7 @@ export default async function Fyndauktion() {
   const { nu, film } = filmNu();
   if (film) preconnect("https://video.wixstatic.com");
 
-  return (
+  return hartNod(
     <>
       <AuctionStage startAt={startAt}>
         {/* STUDION (Leonard 2026-11-26): rubriken, filmen, stubinen och dagens

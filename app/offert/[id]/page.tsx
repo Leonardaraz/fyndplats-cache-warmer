@@ -35,7 +35,7 @@ export default async function OffertSida({ params }: { params: Promise<{ id: str
     return (
       <section className="sec">
         <div className="container-narrow">
-          <p className={s.ogonbryn}>Offert</p>
+          <div className="eyebrow">Offert</div>
           <h1 className={s.rubrik}>Logga in för att se offerten</h1>
           <p className={s.ingress}>Logga in med samma e-postadress som när du begärde offerten.</p>
           <p>

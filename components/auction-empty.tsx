@@ -15,6 +15,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import styles from "../app/fyndauktion/fyndauktion.module.css";
 import { nastaStartMs, nedrakning, startDagText, tomtLage, type TomtLage } from "./auction-next-start";
+import { hartMellanslag } from "../lib/hart-mellanslag";
 
 const TEXT: Record<TomtLage, { chip: string; rubrik: string; brod: string }> = {
   fore: {
@@ -101,7 +102,7 @@ export function AuctionEmpty({
           {text.chip}
         </span>
         <h2 className={styles.emptyTitle}>{text.rubrik}</h2>
-        <p className={styles.emptyText}>{text.brod}</p>
+        <p className={styles.emptyText}>{hartMellanslag(text.brod)}</p>
         <div className={styles.actions}>
           <a className={styles.btnPrimary} href="#nyhetsbrev" onClick={tillNyhetsbrevet}>
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

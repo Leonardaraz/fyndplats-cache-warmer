@@ -18,7 +18,7 @@ import { knappensRuta } from "../lib/upp-knapp";
 // (<summary>) passerar under den och kommer tillbaka när raden har passerat.
 // Bevakningens ruta är knappens egen ruta (lib/upp-knapp.ts): på en bred skärm
 // når raderna aldrig dit, och då händer ingenting.
-export function BackToTop() {
+export function BackToTop({ etikett = "Till toppen av sidan" }: { etikett?: string }) {
   const [show, setShow] = useState(false);
   const [vidFot, setVidFot] = useState(false);
   const [overRad, setOverRad] = useState(false);
@@ -91,7 +91,7 @@ export function BackToTop() {
       ref={knapp}
       type="button"
       className={`backtotop${show ? " show" : ""}${vidFot ? " vid-fot" : ""}${overRad ? " over-rad" : ""}`}
-      aria-label="Till toppen av sidan"
+      aria-label={etikett}
       tabIndex={show ? 0 : -1}
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
     >

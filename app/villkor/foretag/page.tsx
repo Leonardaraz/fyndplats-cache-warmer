@@ -16,6 +16,7 @@ import { VILLKOR_FORETAG_VERSION } from "@/lib/medlem/foretag";
 import { AVGIFT_PROCENT, POSTA_INOM_DAGAR } from "@/lib/retur-policy";
 import { PAKET_MAX_KG, PAKET_MAX_SIDA_CM, SKRYMMANDE_SPANN } from "@/lib/retur-frakt";
 import { FORSKOTT_DAGAR } from "@/lib/medlem/varukorg";
+import { hartNod } from "@/lib/hart-nod";
 
 export const metadata: Metadata = {
   title: "Villkor för företagskonto",
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
 };
 
 export default function ForetagsVillkor() {
-  return (
+  return hartNod(
     <ContentPage
       eyebrow="Företagskonto"
       title="Villkor för företagskonto"
@@ -63,7 +64,7 @@ export default function ForetagsVillkor() {
 
       <h2>3. Priser</h2>
       <p>
-        3.1 När kontot handlar som företaget visas priserna exklusive moms, märkta med &quot;exkl. moms&quot;. I kassan
+        3.1 När kontot handlar som företaget visas priserna exklusive moms, märkta med ”exkl. moms”. I kassan
         visas priserna inklusive moms (25 %), och det är det beloppet som betalas.
       </p>
       <p>3.2 Köparen får den högsta av två rabatter, aldrig båda:</p>

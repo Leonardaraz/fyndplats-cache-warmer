@@ -28,6 +28,8 @@ import { formatPrice } from "../lib/price-range";
 import { arSammaSida, produktLankForRad } from "../lib/kundvagn-lank";
 import { fordelaVantande, nyRadEfterTillagg, vantandeNyckel, type VantandeVara } from "../lib/kundvagn-rad";
 import { PaymentMarks } from "./payment-marks";
+import { NamnText } from "./namn-text";
+import { Kryss } from "./kryss";
 
 const STORES_APP_ID = "215238eb-22a5-4c36-9e7b-e7c08025e04e";
 const HEADLESS_CLIENT_ID = "3d8fdd09-3b3c-475f-aac2-b6bfa9e05153";
@@ -746,7 +748,7 @@ function KorgRad({ vantar, bild, namn, val, pris, antal, lank, tillProdukt, last
     <div className={vantar ? "li li-vantar" : "li"} aria-busy={vantar || undefined}>
       <a className="li-lank" href={lank} onClick={klick} tabIndex={-1} aria-hidden="true"><RadBild src={bild} alt={namn} /></a>
       <div className="li-info">
-        <a className="li-name li-lank" href={lank} onClick={klick}>{namn}</a>
+        <a className="li-name li-lank" href={lank} onClick={klick}><NamnText text={namn} /></a>
         {val ? <div className="li-val">{val}</div> : null}
         <div className="li-meta">{pris}</div>
         <div className="li-qty">
@@ -845,8 +847,8 @@ export function CartDrawer() {
       <div className={`drawer-ov ${open ? "show" : ""}`} onClick={() => setOpen(false)} />
       <div ref={panelRef} className={`drawer ${open ? "show" : ""}`} role="dialog" aria-modal="true" aria-label="Varukorg" aria-hidden={!open} inert={!open}>
         <div className="drawer-head">
-          <strong>Varukorg{count > 0 ? ` (${count})` : ""}</strong>
-          <button className="drawer-x" onClick={() => setOpen(false)} aria-label="Stäng">✕</button>
+          <strong className="panel-rubrik">Varukorg {count > 0 ? <span className="panel-antal" aria-label={`${count} st`}>{count}</span> : null}</strong>
+          <button className="panel-kryss" onClick={() => setOpen(false)} aria-label="Stäng"><Kryss /></button>
         </div>
         {fel && <p className="drawer-fel" role="alert">{fel}</p>}
         {harRader && (
@@ -854,7 +856,10 @@ export function CartDrawer() {
             {remaining > 0 ? (
               <p>Du är <b>{Math.round(remaining)} kr</b> från fri frakt!</p>
             ) : (
-              <p className="reached">🎉 Du har fri frakt!</p>
+              <p className="reached">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                Du har fri frakt!
+              </p>
             )}
             <div className={`fsbar ${remaining === 0 ? "done" : ""}`}><span style={{ width: `${shipPct}%` }} /></div>
           </div>
@@ -962,7 +967,7 @@ export function CartDrawer() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   {r.img ? <img className="cart-reco-img" src={tightFillUrl(r.img, 160, 160)} alt={r.name} width={48} height={48} decoding="async" /> : <span className="cart-reco-img" />}
                   <span className="cart-reco-info">
-                    <span className="cart-reco-name">{r.name}</span>
+                    <span className="cart-reco-name"><NamnText text={r.name} /></span>
                     <span className="cart-reco-price">{r.price}</span>
                   </span>
                   <span className="cart-reco-arr" aria-hidden="true">→</span>
@@ -1051,7 +1056,7 @@ export function CartDrawer() {
                 (1 juli 2026) eftersom allt skickas inom EU. Text = single source
                 of truth (lib/shipping.ts); länkar till garanti-sidan. */}
             <p className="drawer-eu">
-              <span aria-hidden="true">🇪🇺</span>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7.8 12 3.4 4 7.8v8.4l8 4.4 8-4.4V7.8zM4 7.8l8 4.4 8-4.4M12 12.2v8.4" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" /></svg>
               <a href="/eu-lager-garanti">{EU_STOCK_NOTE_SHORT}</a>
             </p>
           </div>

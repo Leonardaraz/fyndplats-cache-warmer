@@ -7,8 +7,8 @@
 // det som gör att sex timmar inte betyder sex timmar gammalt pris:
 //   · Wix: alla produkter vars updatedDate flyttats — synkens pris och lager,
 //     fyndauktionens prissteg, Leonards ändringar i Wix, polering, sammanslagning
-//     och synlighet. Allt som rör produkten i Wix flyttar fältet (lagret
-//     verifierat mot Wix 2026-09-30).
+//     och synlighet. Lagret flyttar fältet bara när varan tar slut eller kommer
+//     tillbaka; ändras antalet kvar säger motorn till själv (2026-12-25).
 //   · Köp: produkterna i nya ordrar (lagret efter köpet).
 //   · Motorn: produkter vars recensioner ändrats (motorns /api/review-andringar).
 // Varje träff får sin cachepost och sin sida tömda, och sidan värms efteråt så

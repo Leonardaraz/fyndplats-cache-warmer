@@ -7,11 +7,8 @@ import { Stars } from "./stars";
 import { reviewCountLabel } from "../lib/rating";
 import { formatPrice } from "../lib/price-range";
 import { TidigarePris } from "./tidigare-pris";
-import { delaNamn, radDelar } from "../lib/kort-namn";
+import { KortNamn } from "./kort-namn";
 import { fraktKort } from "../lib/shipping";
-
-/** Namnets text: "2-i-1" står på en rad, och bara ett ord som är bredare än kortet avstavas. */
-const Rader = ({ text }: { text: string }) => radDelar(text).map((del, i) => (del.sort ? <span className={del.sort} key={i}>{del.text}</span> : del.text));
 
 /** `priority` = kortet ligger sannolikt ovanför vikningen. Sätter eager +
  *  fetchPriority=high + preload på huvudbilden. Listsidorna sätter den på de
@@ -33,8 +30,6 @@ export function ProductCard({ p, priority = false, href, tvaKolumner = false, bi
   // hela gallery[] för 787 produkter kostade 364 kB i klient-payloaden. Övriga
   // ytor skickar fortfarande hela Product, och då plockas den ut här som förut.
   const altImg = p.altImg ?? p.gallery?.find((g) => g !== p.img);
-  // Vad varan är, och detaljerna i grått under (lib/kort-namn.ts).
-  const namn = delaNamn(p.name);
   // Kortets lägsta pris avgör, så "Fri frakt" stämmer för varje val på sidan.
   const frakt = fraktKort(p.hasRange ? p.priceFromNum : p.priceNum);
   const lowStock = p.inStock && typeof p.stockQuantity === "number" && p.stockQuantity > 0 && p.stockQuantity <= 5;
@@ -75,18 +70,7 @@ export function ProductCard({ p, priority = false, href, tvaKolumner = false, bi
           : <KortBildfonster naraForst={bildFonster} slug={p.slug} img={p.img} altImg={altImg} name={p.name} priority={priority} createdAt={p.createdAt} tvaKolumner={tvaKolumner} direkt={bildDirekt} />)}
       </div>
       <div className="pbody">
-        {/* ☠️ .pname ska läsas som varans namn, tecken för tecken: hjärtat
-            hämtar namnet härifrån (components/wishlist.tsx) och länkens text är
-            det Google läser. Därför ligger skiljetecknet kvar, dolt för ögat. */}
-        <div className="pname">
-          <span className="pname-rubrik"><Rader text={namn.rubrik} /></span>
-          {namn.detalj && (
-            <>
-              <span className="sr-only">{namn.skilje}</span>
-              <span className="pname-detalj"><Rader text={namn.detalj} /></span>
-            </>
-          )}
-        </div>
+        <KortNamn namn={p.name} />
         {/* Betyget sitter mellan namn och pris: kunden ser vad andra tyckt i
             samma ögonkast som priset, i stället för först efter ett klick in på
             produktsidan.

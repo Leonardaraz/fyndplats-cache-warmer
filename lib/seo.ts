@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 const SITE = "https://www.fyndplats.se";
 
-const DEFAULT_OG_ALT = "Fyndplats — Noga utvalda fynd till smarta priser";
+const DEFAULT_OG_ALT = "Fyndplats – Noga utvalda fynd till smarta priser";
 
 // Page-specific metadata incl. its own Open Graph (so social shares show the page's
 // own title/description, not the inherited homepage OG).

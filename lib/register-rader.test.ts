@@ -95,7 +95,7 @@ describe("sidan: en rad per avdelning, alla länkar kvar", () => {
     assert.ok(ruta > -1 && ruta < lista && lista < lapp);
   });
 
-  it("registret har fortfarande inga bilder", () => {
+  it("registrets bilder hämtas i webbläsaren och ligger inte i sidans HTML", () => {
     assert.doesNotMatch(register, /<Image|<img/);
   });
 });

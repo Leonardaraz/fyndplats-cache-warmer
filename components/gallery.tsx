@@ -13,6 +13,7 @@ import { kanZooma, zoomSkala } from "../lib/zoom-bild";
 import { langdTal, langdText, valjKalla, type ProduktVideo } from "../lib/produkt-video";
 import { HERO_SIZES, TILE_SIZES } from "../lib/bild-sizes";
 import { lasSidan } from "../lib/las-sidan";
+import { Kryss } from "./kryss";
 
 // LCP-fix (Leonards rapport: hjältebilden låg blank 1–2 s). Huvudbilden gick
 // tidigare via Vercels bildoptimerare (/_next/image), som KALLSTARTAR per ny
@@ -925,7 +926,7 @@ export function Gallery({
             }}
           />
           <button type="button" className="gvideo-stang" onClick={(e) => stangTillRutan(e.detail === 0)} aria-label="Stäng videon och visa bilderna">
-            ✕
+            <Kryss storlek={18} />
           </button>
         </div>
       )}
@@ -998,7 +999,7 @@ export function Gallery({
           så document.body finns alltid — ingen SSR-/hydrerings-risk. */}
       {lightbox && createPortal(
         <div className="lightbox" onClick={() => setLightbox(false)} role="dialog" aria-modal="true" aria-label={alt}>
-          <button className="lb-close" onClick={() => setLightbox(false)} aria-label="Stäng">✕</button>
+          <button className="lb-close" onClick={() => setLightbox(false)} aria-label="Stäng"><Kryss /></button>
           {imgs.length > 1 && (
             <button className="lb-nav lb-prev" onClick={(e) => { e.stopPropagation(); go(-1); }} aria-label="Föregående bild">‹</button>
           )}

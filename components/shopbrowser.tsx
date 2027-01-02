@@ -33,6 +33,7 @@ import { prefersDataSaving } from "../lib/gallery-preload";
 import { rullaDirekt } from "./use-landa-vid-bilder";
 import { glomListlage, komMedHistoriken, laddadesOm, lasListlage, sparaListlage, type Fonster, type Listlage } from "../lib/sidminne";
 import { borjarMedBilder, slugUrLank } from "../lib/bildfonster";
+import { Kryss } from "./kryss";
 
 // Hur många kort vi renderar initialt + per "Visa fler"-klick. Re-audit
 // (2026-05-31): /alla-produkter renderade alla 207 produkter (≈411 <img>) på en
@@ -1094,9 +1095,7 @@ function ShopBrowserVy({ products, defaultSort, dayMs: dayMsProp, lista, facette
           {/* Mobil: rubrik och stängknapp överst i lagret. Döljs på dator. */}
           <div className="panel-huvud">
             <span className="panel-titel">Filter</span>
-            <button type="button" ref={stangRef} className="panel-stang" data-tidigt="stang" onClick={() => setOpen(false)} aria-label="Stäng filter">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-            </button>
+            <button type="button" ref={stangRef} className="panel-kryss" data-tidigt="stang" onClick={() => setOpen(false)} aria-label="Stäng filter"><Kryss /></button>
           </div>
           {bounds && (
             <div className="filter-group">
@@ -1200,7 +1199,7 @@ function ShopBrowserVy({ products, defaultSort, dayMs: dayMsProp, lista, facette
           )}
 
           <div className="filter-group filter-group-tight">
-            <span className="filter-label">Tillgänglighet</span>
+            <span className="filter-label">Visa bara</span>
             <div className="filter-toggles">
               {/* "I lager" visas bara när listan FAKTISKT innehåller något
                   slutsålt att filtrera bort. På kategori-/butikssidorna göms

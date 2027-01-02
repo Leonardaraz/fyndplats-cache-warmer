@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { pageMeta } from "../../../lib/seo";
 import { getValidTypeSlugs, resolveKopguide } from "../../../lib/seo/programmatic";
+import { cap } from "../../../lib/seo/programmatic-templates";
 import { ProgSchemas, ProgHero, ComparisonTable, ProductSection, ProgFaq, ProgCrossLinks } from "../../../components/programmatic";
+import { hartNod } from "../../../lib/hart-nod";
 
 export const revalidate = 3600; // 1h ISR (i takt med sitemapen + start/kategori)
 // dynamicParams=true: resolvern (samma typeCore-guard som sitemap-listan) är ENDA
@@ -32,7 +34,7 @@ export default async function KopguidePage({ params }: { params: Promise<{ type:
   // därför 307 (redirect), inte 308: tillståndet är uttryckligen temporärt.
   if (!view) redirect("/butik");
 
-  return (
+  return hartNod(
     <>
       <ProgSchemas schemas={view.schemas} />
 
@@ -41,7 +43,7 @@ export default async function KopguidePage({ params }: { params: Promise<{ type:
         crumbs={[
           { href: "/", label: "Hem" },
           { href: "/butik", label: "Butik" },
-          { label: view.label },
+          { label: cap(view.label) },
         ]}
         h1={view.h1}
         intro={view.intro}

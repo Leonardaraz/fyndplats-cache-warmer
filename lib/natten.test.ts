@@ -483,7 +483,9 @@ describe("studiobandet på listsidorna", () => {
     assert.match(butik, /\.butik2 h1\{[^}]*color:var\(--natt-ljus\)/);
     assert.match(butik, /\.butik2 \.b2-ingress\{[^}]*color:var\(--natt-dampad\)\}/);
     // De programmatiska sidornas brödsmulor: ledet har full styrka, bara avdelaren är svag.
-    assert.match(utan, /\.prog-hero \.crumbs>span\{opacity:1\}/);
+    // Varje led låg i en egen span, och avdelarens halva styrka träffade hela ledet. Nu är
+    // leden platta (components/programmatic.tsx), och regeln behövs inte.
+    assert.doesNotMatch(utan, /\.prog-hero \.crumbs ?>? ?span/);
   });
 
   it("ingressen klarar 4,5:1 mot natten", () => {

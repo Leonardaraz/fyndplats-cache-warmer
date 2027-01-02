@@ -24,6 +24,7 @@ import { attachRatings } from "../lib/review-aggregates";
 import { ProgSchemas } from "./programmatic";
 import { PrisFler } from "./pris-fler";
 import { PrisKategoriBild } from "./pris-kategoribild";
+import { hartNod } from "../lib/hart-nod";
 
 export async function priceHubMetadata(price: number): Promise<Metadata> {
   const view = await resolvePriceHub(price);
@@ -53,7 +54,7 @@ export async function PriceHubPage({ price }: { price: number }) {
     { href: "/butik", label: "Alla avdelningar" },
   ];
 
-  return (
+  return hartNod(
     <div className="butik2 pris2">
       <ProgSchemas schemas={view.schemas} />
 

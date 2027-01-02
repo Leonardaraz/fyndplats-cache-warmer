@@ -260,10 +260,12 @@ export const ALLA_RADER_TAK = 500_000;
 /**
  * ALLA rader som matchar, med markör till slutet. Filter och sortering skickas
  * bara i första anropet. Kastar hellre än kapar: en halv lista ser ut som en hel.
+ * `falt` begränsar svaret till de fälten (och `_id`), och skickas med på varje sida
+ * (uppmätt i motorn 2026-10-29, lib/db/wix-data-klient.ts).
  */
 export async function allaRader(
   kollektion: string,
-  q: { filter?: Rad; sort?: Sortering; sidstorlek?: number; tak?: number } = {},
+  q: { filter?: Rad; sort?: Sortering; sidstorlek?: number; tak?: number; falt?: readonly string[] } = {},
 ): Promise<Rad[]> {
   const sid = Math.min(Math.max(1, q.sidstorlek ?? 1000), 1000);
   const tak = q.tak ?? ALLA_RADER_TAK;
@@ -275,6 +277,7 @@ export async function allaRader(
     const query: Rad = markor
       ? { cursorPaging: { limit: sid, cursor: markor } }
       : { filter: q.filter ?? {}, sort: q.sort ?? [], cursorPaging: { limit: sid } };
+    if (q.falt?.length) query.fields = [...q.falt];
     const s: Svar<{ dataItems?: { data?: Rad }[]; pagingMetadata?: { cursors?: { next?: string | null } } }> = await anropa(
       "query",
       kollektion,

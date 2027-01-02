@@ -52,7 +52,7 @@ export const REA_META_DESC =
  * punkt 14 finns.
  */
 export const REA_INTRO = [
-  "Här samlar vi allt som är nedsatt hos oss just nu. Listan fylls automatiskt: så fort ett pris sänks dyker varan upp här, och när rean tar slut försvinner den igen. Du behöver alltså inte leta igenom sortimentet för att hitta fynden — de står redan samlade på den här sidan.",
+  "Här samlar vi allt som är nedsatt hos oss just nu. Listan fylls automatiskt: så fort ett pris sänks dyker varan upp här, och när rean tar slut försvinner den igen. Du behöver alltså inte leta igenom sortimentet för att hitta fynden – de står redan samlade på den här sidan.",
   "Samma villkor gäller som på allt annat hos oss: fri frakt över 499 kr, 30 dagars öppet köp och trygg betalning med Klarna. Ett nedsatt pris betyder inte sämre köpvillkor.",
 ];
 

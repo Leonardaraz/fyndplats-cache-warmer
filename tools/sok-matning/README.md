@@ -94,6 +94,17 @@ parametervärde som blivit en läsning ur `arguments`) syns inte i
 `tangenter.ts`. `lib/sok-minifierat.test.ts` håller de fall som hittats, och
 `fart.cjs` är måttet som gäller.
 
+## Den danska sökningen
+
+En egen motor (`lib/dk/sok.ts`) med eget mått:
+
+```
+node --experimental-strip-types tools/sok-matning/dk-matning.mjs <varulista.json> 20
+```
+
+Varulistan checkas inte in. Första måttet är hur många av de sex första varorna som är ur
+kategorin när man söker på dess namn och sökord, andra att varje vara hittas på sitt eget namn.
+
 ## Vad verktygen inte ser
 
 - Ordningen bland likvärdiga träffar är katalogens, och den byts när

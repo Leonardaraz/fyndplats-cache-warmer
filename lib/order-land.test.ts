@@ -45,6 +45,7 @@ const LASARE: Record<string, { sparr: RegExp } | { alla: string }> = {
   "app/api/admin/resend-order-confirmation/route.ts": { sparr: /await fetchWixOrder\(/ },
   "app/api/wix-webhook/route.ts": { sparr: /!arVarOrder\(/ },
   "lib/dashboard.ts": { sparr: /if \(arKop\(o\)\)/ },
+  "lib/dk/kasse/deps.ts": { alla: "skapar och läser bara sina egna ordrar, och laesWixOrdre nekar allt utom danska kronor" },
   "lib/gls-source.ts": { alla: "läser bara postnumret till GLS egen sökning, för ett paket kunden själv har slagit upp" },
   "lib/kassa/wix-kassa.ts": { sparr: /arVarOrder\(/ },
   "lib/medlem/medlemspris.ts": { alla: "skapar och avbryter bara sina egna ordrar" },

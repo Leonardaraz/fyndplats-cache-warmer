@@ -157,13 +157,13 @@ test("trasigt eller otillgängligt lager ger inget läge och inget fel", () => {
 });
 
 test("sidhuvudets skript sätter båda signalerna", () => {
-  const src = readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8");
+  const src = readFileSync(new URL("./sidbyte.ts", import.meta.url), "utf8");
   assert.match(src, /window\.__fpKlick=\{p:u\.pathname,t:Date\.now\(\)\}/);
   assert.match(src, /addEventListener\('popstate',function\(\)\{window\.__fpTrav=Date\.now\(\)/);
 });
 
 test("sidhuvudets skript noterar adressen steget landade på och varje ny post i historiken", () => {
-  const src = readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8");
+  const src = readFileSync(new URL("./sidbyte.ts", import.meta.url), "utf8");
   assert.match(src, /window\.__fpTrav=Date\.now\(\);window\.__fpTravTill=location\.pathname\+location\.search;lugn\(\);av\(\)\}\);/);
   assert.match(src, /try\{var ps=history\.pushState;history\.pushState=function\(\)\{window\.__fpNy=Date\.now\(\);return ps\.apply\(this,arguments\)\}\}catch\(f\)\{\}/);
   assert.match(src, /"window\.__fpStart=location\.pathname\+location\.search\}\)\(\)";/);
@@ -176,7 +176,7 @@ test("☠️ bakåt och omladdning ställer platsen direkt: glidet är avstängt
   // Mätt i Chromium 2026-11-20 (audit/loggan-spar.cjs): efter loggan och bakåt
   // gled webbläsaren från sidans topp mot platsen den mindes (y 38, 63, 134 …),
   // listan hoppade till 8 600 mitt i glidet, och sidan stannade på 8 649–8 709.
-  const src = readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8");
+  const src = readFileSync(new URL("./sidbyte.ts", import.meta.url), "utf8");
   const lugn = /"(function lugn\(\)\{[^"]+\})" \+/.exec(src)?.[1];
   const start = /"(try\{var nv=performance\.getEntriesByType\('navigation'\)\[0\];[^"]+\}catch\(f\)\{\})" \+/.exec(src)?.[1];
   assert.ok(lugn && start, "delarna hittades inte");
@@ -207,7 +207,7 @@ test("☠️ bakåt och omladdning ställer platsen direkt: glidet är avstängt
 });
 
 test("skriptet i sidhuvudet: pushState går fram som förut och lämnar en tidsstämpel", () => {
-  const src = readFileSync(new URL("../app/layout.tsx", import.meta.url), "utf8");
+  const src = readFileSync(new URL("./sidbyte.ts", import.meta.url), "utf8");
   const bit = /"(try\{var ps=history\.pushState;[^"]+?\}catch\(f\)\{\})" \+/.exec(src)?.[1];
   assert.ok(bit, "pushState-delen hittades inte");
   const anrop: unknown[][] = [];
