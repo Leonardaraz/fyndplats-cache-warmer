@@ -50,7 +50,7 @@ export type SokData = {
   kall?: boolean;
 };
 
-const citat = (ord: string[]) => ord.map((o) => `“${o}”`).join(" och ");
+const citat = (ord: string[]) => ord.map((o) => `”${o}”`).join(" och ");
 
 function Kategorier({ lista, etikett }: { lista: SokKategori[]; etikett: string }) {
   if (lista.length === 0) return null;
@@ -111,7 +111,7 @@ export function SokVy({ q, data }: { q: string; data: SokData | "laddar" | "fel"
         <div className="container">
           <div className="sechead">
             <div className="eyebrow">Sök</div>
-            <h1>{term ? `Sökresultat för “${q}”` : "Sök i butiken"}</h1>
+            <h1>{term ? `Sökresultat för ”${q}”` : "Sök i butiken"}</h1>
             <p aria-live="polite">{rad}</p>
           </div>
         </div>
@@ -134,7 +134,7 @@ export function SokVy({ q, data }: { q: string; data: SokData | "laddar" | "fel"
               <Kategorier lista={klar.kategorier} etikett="Kategorier" />
               {klar.visar && (
                 <p className="sok-besked">
-                  Du skrev “{term}”. Här är träffarna för <b>“{klar.visar}”</b>.
+                  Du skrev ”{term}”. Här är träffarna för <b>”{klar.visar}”</b>.
                 </p>
               )}
               {/* VARAN HETER ANNORLUNDA HÄR (2026-11-25). Kunden sökte på det namn
@@ -143,7 +143,7 @@ export function SokVy({ q, data }: { q: string; data: SokData | "laddar" | "fel"
               {klar.namn !== undefined && klar.namn > 0 && (
                 <p className="sok-besked">
                   {klar.traffar.length === 1
-                    ? <>Den här varan heter <b>“{term}”</b> hos prisjämförelsesajterna.</>
+                    ? <>Den här varan heter <b>”{term}”</b> hos prisjämförelsesajterna.</>
                     : klar.namn === 1
                       ? <><b>Den första varan</b> heter så hos prisjämförelsesajterna. Under den står träffarna som ligger närmast din sökning.</>
                       : <><b>De {klar.namn} första varorna</b> heter så hos prisjämförelsesajterna. Under dem står träffarna som ligger närmast din sökning.</>}
@@ -153,12 +153,12 @@ export function SokVy({ q, data }: { q: string; data: SokData | "laddar" | "fel"
                   namn börjar med märket, och ingen vara heter så här. */}
               {klar.marke && (
                 <p className="sok-besked">
-                  De här varorna säljs som <b>{klar.marke}</b> hos prisjämförelsesajterna. Hos oss heter de något annat: skriv vad varan är, till exempel “fåtölj”, så hittar du den.
+                  De här varorna säljs som <b>{klar.marke}</b> hos prisjämförelsesajterna. Hos oss heter de något annat: skriv vad varan är, till exempel ”fåtölj”, så hittar du den.
                 </p>
               )}
               {klar.liknande && !klar.visar && (
                 <p className="sok-besked">
-                  Ingen vara heter “{term}”. Här är de som ligger närmast i stavning.
+                  Ingen vara heter ”{term}”. Här är de som ligger närmast i stavning.
                 </p>
               )}
               {klar.strukna.length > 0 && (
@@ -216,8 +216,8 @@ export function SokVy({ q, data }: { q: string; data: SokData | "laddar" | "fel"
             <div className="sok-tom">
               <p className="sok-tom-text">
                 {klar.kategorier.length > 0
-                  ? <>Ingen vara har “{q}” i namnet, men det finns en kategori som passar.</>
-                  : <>Vi hittade inget på “{q}”. Prova ett kortare ord, en annan stavning eller varans typ, till exempel “fåtölj” i stället för ett märke.</>}
+                  ? <>Ingen vara har ”{q}” i namnet, men det finns en kategori som passar.</>
+                  : <>Vi hittade inget på ”{q}”. Prova ett kortare ord, en annan stavning eller varans typ, till exempel ”fåtölj” i stället för ett märke.</>}
               </p>
               <Kategorier lista={klar.kategorier} etikett="Titta i" />
               <div className="nf-actions">

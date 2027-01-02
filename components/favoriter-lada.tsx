@@ -21,6 +21,7 @@ import { Favoritrader, useFavoritrader } from "./favoriter-rader";
 import { useKontolank } from "./konto-lank";
 import { usePanelFokus } from "./use-panel-fokus";
 import { HjartIkon, useWishlist } from "./wishlist";
+import { Kryss } from "./kryss";
 
 /** Lite längre än lådans glidning (0,3 s), så att raderna står kvar tills den är ute. */
 const UTGLIDNING_MS = 400;
@@ -54,11 +55,11 @@ export function WishlistDrawer() {
       <div className={`drawer-ov ${open ? "show" : ""}`} onClick={stang} />
       <div ref={panelRef} className={`drawer wl-drawer ${open ? "show" : ""}`} role="dialog" aria-modal="true" aria-label="Mina favoriter" aria-hidden={!open} inert={!open}>
         <div className="drawer-head">
-          <strong className="fav-rubrik">
+          <strong className="panel-rubrik">
             Mina favoriter
-            {count > 0 ? <span className="fav-antal" aria-label={`${count} st`}>{count}</span> : null}
+            {count > 0 ? <span className="panel-antal" aria-label={`${count} st`}>{count}</span> : null}
           </strong>
-          <button className="drawer-x" onClick={stang} aria-label="Stäng">✕</button>
+          <button className="panel-kryss" onClick={stang} aria-label="Stäng"><Kryss /></button>
         </div>
         <div className="drawer-body">
           {count === 0 ? (

@@ -42,7 +42,7 @@ export function OffertKassaKnapp({ id, klass }: { id: string; klass: string }) {
         {upptagen ? "Öppnar kassan …" : "Till kassan →"}
       </button>
       {fel && (
-        <p role="alert" style={{ color: "#8a1c10", marginTop: 10 }}>
+        <p className="cform-fel" role="alert" style={{ marginTop: 10 }}>
           {fel}
         </p>
       )}

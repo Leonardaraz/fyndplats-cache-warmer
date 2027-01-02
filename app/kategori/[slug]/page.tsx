@@ -15,6 +15,7 @@ import { pageMeta } from "../../../lib/seo";
 import { MOSAIC_DENYLIST, categoryHero, KATEGORI_HERO_PRODUKT } from "../../../lib/category-groups";
 import { categoryContent } from "../../../lib/category-content";
 import { categorySeo, kategoriBeskrivning } from "../../../lib/category-seo";
+import { hartMellanslag } from "../../../lib/hart-mellanslag";
 import { getBlurDataURL } from "../../../lib/lqip";
 import { categoryProgrammaticLinks, blogLinksForPage } from "../../../lib/seo/programmatic";
 import { ProgCrossLinks } from "../../../components/programmatic";
@@ -289,8 +290,9 @@ export default async function Kategori({ params }: { params: Promise<{ slug: str
                   ? "Fynd till nedsatt pris just nu."
                   : active.slug === "populara"
                     ? "Våra mest populära fynd just nu."
-                    : kategoriBeskrivning(active.slug) ||
-                      `Noga utvalda fynd inom ${kategoriIMening(active.name)}.`}
+                    : hartMellanslag(
+                        kategoriBeskrivning(active.slug) || `Noga utvalda fynd inom ${kategoriIMening(active.name)}.`,
+                      )}
               </p>
             </div>
             {heroImg && (
@@ -358,7 +360,7 @@ export default async function Kategori({ params }: { params: Promise<{ slug: str
             <div className="kat-intro">
               <h2>Om {kategoriIMening(active.name)}</h2>
               {editorial.intro.map((para, i) => (
-                <p key={i}>{para}</p>
+                <p key={i}>{hartMellanslag(para)}</p>
               ))}
             </div>
             {editorial.faq.length > 0 && (
@@ -367,8 +369,8 @@ export default async function Kategori({ params }: { params: Promise<{ slug: str
                 <dl>
                   {editorial.faq.map((f, i) => (
                     <div className="kat-faq-item" key={i}>
-                      <dt>{f.q}</dt>
-                      <dd>{f.a}</dd>
+                      <dt>{hartMellanslag(f.q)}</dt>
+                      <dd>{hartMellanslag(f.a)}</dd>
                     </div>
                   ))}
                 </dl>

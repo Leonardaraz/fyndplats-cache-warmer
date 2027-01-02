@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ContentPage } from "../../components/content";
+import { hartNod } from "../../lib/hart-nod";
 
 export const metadata: Metadata = {
   title: "Våra butikspolicyer",
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function Butikspolicyer() {
-  return (
+  return hartNod(
     <ContentPage
       eyebrow="Information"
       title="Våra butikspolicyer"

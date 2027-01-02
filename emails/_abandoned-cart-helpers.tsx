@@ -21,7 +21,6 @@
 import {
   Column,
   Hr,
-  Img,
   Link,
   Row,
   Section,
@@ -30,6 +29,7 @@ import {
 import { render } from "@react-email/render";
 
 import { BRAND, EmailShell, block, text } from "./_layout";
+import { Varurad } from "./_rader";
 
 export type EmailItem = { name: string; quantity: number; imageUrl?: string | null; priceMinor: number };
 
@@ -85,7 +85,7 @@ function AbandonedCartBody(opts: LayoutOpts) {
 
       {opts.banner ? (
         <Section style={block.card}>
-          <Text style={{ ...text.body, fontWeight: 700, color: BRAND.orange2, margin: "0 0 4px 0" }}>
+          <Text style={{ ...text.body, fontWeight: 700, color: BRAND.cta, margin: "0 0 4px 0" }}>
             {opts.banner.title}
           </Text>
           <Text style={{ ...text.body, margin: 0 }}>{opts.banner.body}</Text>
@@ -111,42 +111,20 @@ function AbandonedCartBody(opts: LayoutOpts) {
         </Section>
       ) : null}
 
-      <Text style={text.h2}>Din kundvagn</Text>
+      <Text style={text.h2}>Din varukorg</Text>
       {opts.items.map((it, i) => (
         <Section key={i} style={rowStyle}>
-          <Row>
-            <Column style={{ width: "64px", verticalAlign: "top" }}>
-              {it.imageUrl ? (
-                <Img
-                  src={it.imageUrl}
-                  alt={it.name}
-                  width="56"
-                  height="56"
-                  style={{ borderRadius: "8px", border: `1px solid ${BRAND.line}`, objectFit: "cover" }}
-                />
-              ) : (
-                <div style={{ width: "56px", height: "56px", borderRadius: "8px", background: BRAND.warm, border: `1px solid ${BRAND.line}` }} />
-              )}
-            </Column>
-            <Column style={{ verticalAlign: "top", paddingLeft: "12px" }}>
-              <Text style={{ fontSize: "14px", fontWeight: 700, margin: 0, color: BRAND.ink }}>
-                {it.name}
-              </Text>
-              <Text style={{ fontSize: "12px", color: BRAND.muted, margin: "2px 0 0 0" }}>
-                Antal: {it.quantity}
-              </Text>
-            </Column>
-            <Column align="right" style={{ width: "100px", verticalAlign: "top" }}>
-              <Text style={{ fontSize: "14px", fontWeight: 700, margin: 0, color: BRAND.ink }}>
-                {formatMoney(it.priceMinor * it.quantity, opts.currency)}
-              </Text>
-            </Column>
-          </Row>
+          <Varurad
+            namn={it.name}
+            antal={`Antal: ${it.quantity}`}
+            bild={it.imageUrl}
+            bildplats
+            pris={formatMoney(it.priceMinor * it.quantity, opts.currency)}
+          />
         </Section>
       ))}
 
       <Section style={{ marginTop: "12px" }}>
-        <Hr style={{ borderColor: BRAND.line, margin: "10px 0" }} />
         <Row style={{ padding: "4px 0" }}>
           <Column>
             <Text style={{ margin: 0, fontSize: "14px", fontWeight: 700, color: BRAND.ink }}>Summa</Text>
@@ -210,7 +188,7 @@ ${opts.ctaLabel}: ${opts.ctaUrl}
 
 ${opts.closing ?? ""}
 ${opts.unsubscribeUrl ? `\nAvregistrera dig: ${opts.unsubscribeUrl}\n` : ""}
-— Fyndplats · ${BRAND.companyName}, ${BRAND.companyAddress}`;
+– Fyndplats · ${BRAND.companyName}, ${BRAND.companyAddress}`;
 
   return { html, text: textBody };
 }

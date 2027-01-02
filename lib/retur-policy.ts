@@ -152,12 +152,12 @@ export type Period = {
 export const STATUTORY: Period = {
   label: "Lagstadgad ångerrätt",
   range: "Dag 1–14",
-  lead: "Du har enligt lag 14 dagars ångerrätt när du handlar online. Fristen räknas från den dag du, eller någon du utsett, tog emot varan. Det är ditt meddelande till oss som ska ske inom de 14 dagarna — varan får du sedan skicka tillbaka inom ytterligare 14 dagar.",
+  lead: "Du har enligt lag 14 dagars ångerrätt när du handlar online. Fristen räknas från den dag du, eller någon du utsett, tog emot varan. Det är ditt meddelande till oss som ska ske inom de 14 dagarna – varan får du sedan skicka tillbaka inom ytterligare 14 dagar.",
   points: [
     "Under ångerfristen har du rätt att undersöka produktens egenskaper och funktion på motsvarande sätt som du skulle kunna göra i en fysisk butik.",
     "Har produkten hanterats mer än vad som är nödvändigt för att fastställa dess egenskaper och funktion kan ett skäligt värdeminskningsavdrag göras på återbetalningen.",
     "Vi rekommenderar att originalförpackningen sparas och används vid retur när det är möjligt.",
-    "Ångerrätten gäller även innan paketet hunnit fram — du kan ångra dig så snart ordern är lagd.",
+    "Ångerrätten gäller även innan paketet hunnit fram – du kan ångra dig så snart ordern är lagd.",
     "Ångrar du hela köpet återbetalar vi även vad du betalat för vår billigaste standardleverans. Har du valt ett dyrare leveranssätt återbetalas inte merkostnaden.",
     "Vissa varor är undantagna ångerrätt enligt lag, till exempel förseglade hygienartiklar där förseglingen brutits, och specialtillverkade produkter.",
   ],
@@ -172,10 +172,10 @@ export const VOLUNTARY: Period = {
     "För öppet köp under dag 15–30 ska produkten vara oanvänd, komplett och i säljbart skick.",
     "Originalförpackningen ska finnas kvar när den utgör en del av produkten eller behövs för säker retur.",
     "Anmäl returen skriftligt med ditt ordernummer innan du skickar tillbaka, via vår ångerfunktion eller på info@fyndplats.com.",
-    "Skicka spårbart och meddela oss spårningsnumret — vi behöver det för att anmäla returen till returlagret och för att kunna behandla återbetalningen.",
+    "Skicka spårbart och meddela oss spårningsnumret – vi behöver det för att anmäla returen till returlagret och för att kunna behandla återbetalningen.",
     "Under dag 15–30 står du för risken för returpaketet tills det är framme hos returlagret. Skicka spårbart, och försäkra paketet om varan är dyr.",
     "Under dag 15–30 återbetalas produktens pris. Vad du betalat för frakten till dig återbetalas inte, till skillnad från under den lagstadgade ångerfristen.",
-    "Posta returen inom 7 dagar från att du fått returadressen. Under den lagstadgade ångerfristen har du 14 dagar på dig — den fristen rör vi inte — men det frivilliga öppna köpet förutsätter att varan kommer tillbaka medan den fortfarande är säljbar.",
+    "Posta returen inom 7 dagar från att du fått returadressen. Under den lagstadgade ångerfristen har du 14 dagar på dig – den fristen rör vi inte – men det frivilliga öppna köpet förutsätter att varan kommer tillbaka medan den fortfarande är säljbar.",
     "På returer under dag 15–30 drar vi en bearbetningsavgift på 10 % av vad du betalat för produkten. Avgiften gäller aldrig under den lagstadgade ångerfristen dag 1–14.",
     "Är produkten ofullständig eller inte längre i säljbart skick kan vi behöva göra ett avdrag på återbetalningen.",
   ],
@@ -261,7 +261,7 @@ export const EJ_UTHAMTAT_AVGIFT_KR = 199;
 
 /** Gäller båda perioderna. */
 export const COMMON: string[] = [
-  `Returfrakten betalas av dig som kund. ${RETURLAGER} Du bokar själv hos valfri transportör som tar emot varans storlek och vikt — vi rekommenderar spårbar leverans så du har bevis på avsändning.`,
+  `Returfrakten betalas av dig som kund. ${RETURLAGER} Du bokar själv hos valfri transportör som tar emot varans storlek och vikt – vi rekommenderar spårbar leverans så du har bevis på avsändning.`,
   RETURADRESS_NAR,
   "Är varan trasig eller felaktig är det en reklamation, inte en ångran. Då står Fyndplats för returkostnaden.",
   "Vid fel eller transportskada: mejla oss först med ordernummer och foton, och vänta med att skicka tillbaka tills vi hört av oss. Då slipper du lägga ut för en frakt i onödan, och vi kan ofta lösa det snabbare på annat sätt.",
@@ -298,19 +298,19 @@ export const COMMON: string[] = [
  */
 export const COMPLAINT = {
   label: "Reklamation vid fel på varan",
-  lead: "Är varan trasig, felaktig eller inte som utlovat är det en reklamation — inte en ångran. Reklamationsrätten är en egen rättighet och har ingenting med 30-dagarsfristen att göra: den gäller långt efter att ångerrätten och det öppna köpet har löpt ut.",
+  lead: "Är varan trasig, felaktig eller inte som utlovat är det en reklamation – inte en ångran. Reklamationsrätten är en egen rättighet och har ingenting med 30-dagarsfristen att göra: den gäller långt efter att ångerrätten och det öppna köpet har löpt ut.",
   points: [
     "Du har enligt konsumentköplagen (2022:260) tre års reklamationsrätt på fel som fanns vid leveransen.",
     "Fel som visar sig inom de första två åren antas ha funnits redan vid leveransen, om inte annat kan visas.",
     "Reklamera inom skälig tid efter att du upptäckt felet. Ett meddelande inom två månader räknas alltid som i rätt tid.",
-    "Vid godkänd reklamation står Fyndplats för returkostnaden — den betalar du aldrig själv.",
+    "Vid godkänd reklamation står Fyndplats för returkostnaden – den betalar du aldrig själv.",
     "Mejla info@fyndplats.com med ordernummer, en beskrivning av felet och foton. Skicka inte tillbaka varan innan vi bett dig om det, så slipper du lägga ut för en frakt i onödan.",
   ],
 };
 
 /** Kort variant där en hel lista inte får plats — mejl, FAQ-svar, korta villkor. */
 export const COMPLAINT_SHORT =
-  "Är varan trasig eller felaktig är det en reklamation, inte en ångran. Då har du tre års reklamationsrätt enligt konsumentköplagen — oberoende av 30-dagarsfristen — och Fyndplats står för returkostnaden.";
+  "Är varan trasig eller felaktig är det en reklamation, inte en ångran. Då har du tre års reklamationsrätt enligt konsumentköplagen – oberoende av 30-dagarsfristen – och Fyndplats står för returkostnaden.";
 
 /** En rad per period, för den visuella uppdelningen sidorna visar. */
 export const TIMELINE: { range: string; label: string }[] = [

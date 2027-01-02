@@ -175,7 +175,7 @@ export default function AngraForm() {
             <path d="M20 6 9 17l-5-5" />
           </svg>
         </div>
-        <h2>Tack — vi har tagit emot din ångeranmälan</h2>
+        <h2>Tack – vi har tagit emot din ångeranmälan</h2>
         {caseId && (
           <p className="angra-case">
             Ärendenummer: <strong>{caseId}</strong>
@@ -184,7 +184,7 @@ export default function AngraForm() {
         <p>
           Ett <strong>mottagningskvitto</strong> är på väg till <strong>{doneEmail}</strong> med
           nästa steg. Returadressen står i kvittot, eller så mejlar vi den till dig inom 1
-          arbetsdag. Kvittot bekräftar att vi tagit emot din ångran — vi behandlar ärendet och
+          arbetsdag. Kvittot bekräftar att vi tagit emot din ångran – vi behandlar ärendet och
           återkommer.
         </p>
         <p className="angra-muted">
@@ -257,7 +257,7 @@ export default function AngraForm() {
         {lookup === "notfound" && (
           <div className="angra-notice">
             <p>
-              Vi hittade ingen order med de uppgifterna. Dubbelkolla ordernumret och e-posten —
+              Vi hittade ingen order med de uppgifterna. Dubbelkolla ordernumret och e-posten –
               eller fortsätt ändå och skriv in vad du vill ångra.
             </p>
             <button type="button" className="btn btn-ghost angra-ghost" onClick={enableManual}>
@@ -353,7 +353,7 @@ export default function AngraForm() {
       {/* Reklamation pekas vidare — då står Fyndplats för returfrakten */}
       <div className="angra-reklam">
         <strong>Är varan trasig eller felaktig?</strong> Då är det en{" "}
-        <a href="/returer">reklamation</a>, inte en ångran — och då står{" "}
+        <a href="/returer">reklamation</a>, inte en ångran – och då står{" "}
         <strong>Fyndplats för returfrakten</strong>. Mejla{" "}
         <a href="mailto:info@fyndplats.com">info@fyndplats.com</a> med foto på felet, så löser vi det.
         Reklamationsrätten gäller i <strong>tre år</strong> och är fristående från de 30 dagarna.

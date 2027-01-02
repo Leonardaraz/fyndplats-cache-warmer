@@ -57,7 +57,7 @@ export function RestockForm({ productId }: { productId: string }) {
   }
 
   return (
-    <form className="restock-box" onSubmit={onSubmit}>
+    <form className="restock-box" onSubmit={onSubmit} noValidate>
       <label className="restock-label" htmlFor="restock-email">
         Meddela mig när varan är tillbaka i lager
       </label>
@@ -69,7 +69,7 @@ export function RestockForm({ productId }: { productId: string }) {
           autoComplete="email"
           placeholder="din@epost.se"
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={(e) => { setEmail(e.target.value); if (state === "error") setState("idle"); }}
           disabled={state === "loading"}
           required
           className="restock-input"

@@ -57,12 +57,12 @@ export default async function OmdomeSida({ params }: { params: Promise<{ token: 
         <div className="sechead">
           <div className="eyebrow">Tack för ditt köp</div>
           <h1>Vad tyckte du?</h1>
+          <p>
+            Ditt omdöme hjälper nästa kund att välja rätt. Vi läser alla innan de publiceras,
+            och visar bara dina initialer – aldrig hela namnet.
+            {props?.orderNumber ? <> Order&nbsp;{props.orderNumber}.</> : null}
+          </p>
         </div>
-        <p style={{ color: "var(--soft)", marginTop: -8 }}>
-          Ditt omdöme hjälper nästa kund att välja rätt. Vi läser alla innan de publiceras,
-          och visar bara dina initialer – aldrig hela namnet.
-          {props?.orderNumber ? <> Order {props.orderNumber}.</> : null}
-        </p>
 
         <ReviewForm token={token} varor={varor} />
       </div>

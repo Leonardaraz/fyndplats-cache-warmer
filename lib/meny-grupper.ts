@@ -25,7 +25,7 @@
 //
 // Ren modul utan importer, så node --test kör den direkt.
 
-/** `under`: sort → samlingen den ritas under, som en smal rad. */
+/** `under`: sort → samlingen den står direkt under. Bara ordningen: raderna ser likadana ut. */
 export type MenyGrupp = { rubrik: string; slugs: string[]; under: Record<string, string> };
 
 // ── Avdelningarnas ordning ──────────────────────────────────────────────────
@@ -155,44 +155,40 @@ export const MENY_GRUPPER: Record<string, MenyGrupp[]> = {
  * kommer med exakt en gång. De som inte står i MENY_GRUPPER hamnar sist under
  * "Mer" (eller utan rubrik, om avdelningen inte har några grupper alls).
  *
- * `smala`: sorterna som ritas som en smal rad under sin samling, med en lite
- * mindre bild. Saknas samlingen i menyn (inga varor just nu) får sorten en
- * vanlig rad, så att den inte ser ut att höra till raden ovanför.
- *
- * ☠️ Varje rad har en bild. Till 2026-12-31 ritades sorterna utan, för att
- * visa vad som hör till vad, och Leonard läste luckorna som bilder som saknas.
+ * ☠️ Alla rader ser likadana ut: samma text och samma bild. Sorterna under en
+ * samling ritades först utan bild (till 2026-12-31) och sedan tunnare och gråare
+ * med mindre bild (till 2027-01-01), för att visa vad som hör till vad. Leonard
+ * läste båda som fel. Ordningen säger det: sorten står direkt under sin samling.
  */
 export function grupperaUnderkategorier<T extends { slug: string }>(
   avdelning: string,
   subs: readonly T[],
-): { rubrik: string | null; subs: T[]; smala: ReadonlySet<string> }[] {
+): { rubrik: string | null; subs: T[] }[] {
   const grupper = MENY_GRUPPER[avdelning];
-  const inga: ReadonlySet<string> = new Set();
-  if (!grupper) return subs.length ? [{ rubrik: null, subs: [...subs], smala: inga }] : [];
+  if (!grupper) return subs.length ? [{ rubrik: null, subs: [...subs] }] : [];
   const bySlug = new Map(subs.map((s) => [s.slug, s]));
   const anvanda = new Set<string>();
-  const ut: { rubrik: string | null; subs: T[]; smala: ReadonlySet<string> }[] = [];
+  const ut: { rubrik: string | null; subs: T[] }[] = [];
   for (const g of grupper) {
     const i = g.slugs.map((s) => bySlug.get(s)).filter((s): s is T => !!s && !anvanda.has(s.slug));
     for (const s of i) anvanda.add(s.slug);
-    if (i.length) ut.push({ rubrik: g.rubrik, subs: i, smala: new Set(i.map((s) => s.slug).filter((s) => bySlug.has(g.under[s]))) });
+    if (i.length) ut.push({ rubrik: g.rubrik, subs: i });
   }
   const rest = subs.filter((s) => !anvanda.has(s.slug));
-  if (rest.length) ut.push({ rubrik: "Mer", subs: rest, smala: inga });
+  if (rest.length) ut.push({ rubrik: "Mer", subs: rest });
   return ut;
 }
 
-/** Så många vanliga rader (49 px) ryms i en spalt i datorns meny innan gruppen får delas. */
-const SPALTENS_RADER = 9;
+/** Så många rader (39 px) ryms i en spalt i datorns meny innan gruppen får delas. */
+const SPALTENS_RADER = 11;
 
 /**
  * Är gruppen högre än en spalt i datorns meny? Bara då får den löpa vidare i
  * nästa ("bred" i components/meganav.tsx): annars hamnar en sort ensam överst i
- * en egen spalt, skild från sin samling. En smal rad är 33 px, alltså två
- * tredjedelar av en vanlig.
+ * en egen spalt, skild från sin samling.
  */
-export function hogreAnEnSpalt(g: { subs: readonly unknown[]; smala: ReadonlySet<string> }): boolean {
-  return g.subs.length - g.smala.size / 3 > SPALTENS_RADER;
+export function hogreAnEnSpalt(g: { subs: readonly unknown[] }): boolean {
+  return g.subs.length > SPALTENS_RADER;
 }
 
 // ── Säsongsavdelningar ──────────────────────────────────────────────────────

@@ -332,7 +332,7 @@
 .soldPrice em {
   font-style: normal;
   font-weight: 700;
-  color: #1B7A3D;
+  color: var(--gron);
 }
 
 /* ── Så fungerar det ───────────────────────────────────────────── */

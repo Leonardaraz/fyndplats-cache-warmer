@@ -9,7 +9,7 @@
 // bryts just där, skärmläsare läser ordet som vanligt, och overflow-wrap står
 // kvar som reserv för ord utan känd fog.
 //
-// HUR. Bara ord om minst 13 tecken. Fogen läggs före ordets sista led, ur
+// HUR. Bara ord om minst 16 tecken. Fogen läggs före ordets sista led, ur
 // listan EFTERLEDER (den längsta som passar), och bara om förleden har minst
 // tre tecken. En fog per ord. Ett ord som redan har ett mjukt bindestreck
 // lämnas orört, så att funktionen kan köras två gånger.
@@ -20,8 +20,9 @@
 /** Det mjuka bindestrecket. Syns bara där raden bryts. */
 export const MJUKT_BINDESTRECK = "\u00AD";
 
-/** Kortare ord än så får plats i menyns spalt och lämnas orörda. */
-export const MINSTA_ORD = 13;
+/** Kortare ord än så får plats på en egen rad i menyns spalt och lämnas orörda. Gränsen var
+ *  13 till 2027-01-01, och då bröts "Kropp & Välbefinnande" som "Kropp & Väl-" / "befinnande". */
+export const MINSTA_ORD = 16;
 
 /** Förleden ska ha minst så många tecken, så att ingen rad börjar eller slutar med två bokstäver. */
 export const MINSTA_FORLED = 3;

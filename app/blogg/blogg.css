@@ -130,7 +130,6 @@
 .blogg2 .bi-text .faq{gap:0;margin:8px 0 0;border-top:1px solid var(--line)}
 .blogg2 .bi-text .faq details{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
 .blogg2 .bi-text .faq summary{padding:18px 2px;font-size:18px;line-height:1.35;color:var(--ink)}
-.blogg2 .bi-text .faq summary::after{flex:none;width:20px;text-align:center;color:var(--brand)}
 .blogg2 .bi-text .faq .ans{padding:0 34px 20px 2px}
 .blogg2 .bi-text .faq .ans>:last-child{margin-bottom:0}
 .blogg2 .bi-text .faq summary:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}
@@ -163,7 +162,7 @@
 /* ── Inlägget: vägen till varorna, och fler inlägg ───────────────── */
 .blogg2 .bi-butik{display:flex;align-items:center;justify-content:space-between;gap:28px;margin:52px 0 0;padding:28px 30px;border-radius:22px;color:var(--natt-ljus);
   background:var(--natt-korn),radial-gradient(90% 120% at 88% 0%,rgba(var(--studio-ljus),.16),rgba(var(--studio-ljus),0) 62%),var(--natt)}
-.blogg2 .bi-butik h2{margin:0;font-family:var(--font-display),Georgia,serif;font-size:27px;font-weight:600;line-height:1.15;letter-spacing:-.018em;color:var(--natt-ljus)}
+.blogg2 .bi-butik h2{margin:0;font-family:var(--font-display),Georgia,serif;font-size:28px;font-weight:600;line-height:1.15;letter-spacing:-.018em;color:var(--natt-ljus)}
 .blogg2 .bi-butik p{margin:8px 0 0;font-size:15px;line-height:1.5;color:var(--natt-dampad)}
 .blogg2 .bi-butik a{flex:none;display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border-radius:999px;background:#fff;color:var(--ink);font-size:var(--text-base);font-weight:700;text-decoration:none;transition:transform .2s}
 @media(hover:hover){.blogg2 .bi-butik a:hover{transform:translateY(-2px)}}
@@ -202,7 +201,8 @@ main:has(.bi-fler)+footer{margin-top:0}
   .blogg2 .bi-yta{margin-top:26px}
   .blogg2 .bi-text p,.blogg2 .bi-text li{font-size:17px;line-height:1.66}
   .blogg2 .bi-text p{margin-bottom:17px}
-  .blogg2 .bi-text h2{margin:42px 0 13px;font-size:25px}
+  .blogg2 .bi-text h2{margin:42px 0 13px;font-size:26px}
+  .blogg2 .bi-butik h2{font-size:26px}
   .blogg2 .bi-text h3{margin:28px 0 8px;font-size:19px}
   .blogg2 .bi-text blockquote{padding:18px;margin:24px 0}
   .blogg2 .bi-text .faq summary{font-size:17px}

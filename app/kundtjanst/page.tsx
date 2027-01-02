@@ -4,6 +4,7 @@ import { DELIVERY_MIN_DAYS, DELIVERY_MAX_DAYS, DELIVERY_TIME, EU_STOCK_NOTE_SHOR
 import { TOTAL_SHORT } from "../../lib/retur-policy";
 import { Ikon, Svg } from "../../components/kundservice-ikoner";
 import s from "./kundtjanst.module.css";
+import { hartNod } from "../../lib/hart-nod";
 
 // Kundtjänst (2026-09-30). Tidigare tre kort, en punktlista och en länklista i
 // ContentPage-mallen. Nu en servicehubb i samma form som /omoss: de vanligaste
@@ -86,7 +87,7 @@ export default function Kundtjanst() {
     ],
   };
 
-  return (
+  return hartNod(
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbLd) }} />
 

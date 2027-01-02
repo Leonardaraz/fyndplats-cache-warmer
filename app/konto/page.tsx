@@ -145,7 +145,7 @@ export default async function Konto({ searchParams }: { searchParams: Promise<So
         <div className={`container ${s.ram}`}>
           <div className={s.inloggYta}>
             <div>
-              <p className={s.ogonbryn}>Fyndplats medlem</p>
+              <div className="eyebrow">Fyndplats medlem</div>
               <h1 className={`${s.rubrik} ${s.display}`}>Mina sidor</h1>
               <p className={s.ingress}>
                 Medlemskontot öppnar snart. Då ser du din nivå, dina köp och dina paket på ett ställe. Frågor om en order
@@ -272,7 +272,7 @@ async function Inloggning({ sp, medSession = false }: { sp: Sok; medSession?: bo
         <div className={s.inloggYta}>
           <div>
             {foretagsvagOppen ? <Kontotyp aktiv="privat" /> : null}
-            <p className={s.ogonbryn}>Fyndplats medlem</p>
+            <div className="eyebrow">Fyndplats medlem</div>
             <h1 className={`${s.rubrik} ${s.display}`}>
               {ett(sp.fran) === "tack" ? "Skapa konto – köpet räknas" : "Bli medlem eller logga in"}
             </h1>

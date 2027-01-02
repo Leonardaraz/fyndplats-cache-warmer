@@ -136,7 +136,7 @@ export function SparadeKorgar({ korgar: franServern, kanSpara }: { korgar: Spara
               <div className={s.orderKnappar}>
                 <button
                   type="button"
-                  className={s.knappMork}
+                  className={s.knappFylld}
                   onClick={() => lagg(k.id)}
                   disabled={arbetar !== null || busy}
                   aria-busy={arbetar === k.id}
@@ -184,7 +184,7 @@ export function SparadeKorgar({ korgar: franServern, kanSpara }: { korgar: Spara
               placeholder="Till exempel Kontoret"
               autoComplete="off"
             />
-            <button type="submit" className={s.knappMork} disabled={sparar || busy} aria-busy={sparar}>
+            <button type="submit" className={s.knappFylld} disabled={sparar || busy} aria-busy={sparar}>
               {sparar ? "Sparar …" : "Spara"}
             </button>
           </div>

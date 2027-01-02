@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { hartMellanslag } from "../lib/hart-mellanslag";
 
 // Nyhetsbrevs-block med ÄKTA e-postfält + GDPR-samtycke. Postar till
 // /api/newsletter-signup som (1) sparar prenumeranten och (2) skickar ett
@@ -31,7 +32,7 @@ export function Newsletter() {
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) throw new Error(data.error || "fel");
       setState("done");
-      setMsg(data.already ? "Du är redan med på listan — välkommen tillbaka!" : "Tack! Kolla din inkorg för en bekräftelse.");
+      setMsg(data.already ? "Du är redan med på listan – välkommen tillbaka!" : "Tack! Kolla din inkorg för en bekräftelse.");
     } catch {
       setState("error");
       setMsg("Något gick fel. Försök igen om en stund.");
@@ -42,7 +43,7 @@ export function Newsletter() {
     <section className="sec" style={{ paddingTop: 0 }}>
       <div className="bandwrap">
         <div className="nl">
-          <div className="nl-eyebrow">─ Nyhetsbrev</div>
+          <div className="eyebrow nl-eyebrow">Nyhetsbrev</div>
           <h2>Bli först att fynda nyheterna</h2>
           <p className="nl-sub">Få våra bästa fynd och erbjudanden direkt i inkorgen – varje vecka. Ingen skräppost, avregistrera när du vill.</p>
 
@@ -77,7 +78,7 @@ export function Newsletter() {
                   checked={consent}
                   onChange={(e) => { setConsent(e.target.checked); if (state === "error") setState("idle"); }}
                 />
-                <span>Jag godkänner att Fyndplats sparar min e-postadress för marknadsföring (kan avregistreras när som helst).</span>
+                <span>{hartMellanslag("Jag godkänner att Fyndplats sparar min e-postadress för marknadsföring (kan avregistreras när som helst).")}</span>
               </label>
               {state === "error" && <p className="nl-err" role="alert">{msg}</p>}
             </form>

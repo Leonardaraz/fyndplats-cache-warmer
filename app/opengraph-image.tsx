@@ -1,6 +1,8 @@
 import { ImageResponse } from "next/og";
+import { BildKub } from "@/components/bildlogga";
+import { GEIST_500, GEIST_800, NEWSREADER_600, NEWSREADER_KURSIV_500 } from "@/lib/bildtypsnitt";
 
-export const alt = "Fyndplats — Noga utvalda fynd till smarta priser";
+export const alt = "Fyndplats – Noga utvalda fynd till smarta priser";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -18,7 +20,7 @@ export default function Image() {
           flexDirection: "column",
           background: "linear-gradient(135deg, #FFF8F2 0%, #FFFFFF 60%, #FFEDDE 100%)",
           padding: "80px 100px",
-          fontFamily: "sans-serif",
+          fontFamily: "Geist",
           position: "relative",
         }}
       >
@@ -34,17 +36,13 @@ export default function Image() {
           }}
         />
         <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
-          <svg width="96" height="96" viewBox="0 0 24 24">
-            <polygon points="12,2.4 21.6,7.5 12,12.6 2.4,7.5" fill="#FFB078" />
-            <polygon points="2.4,7.5 12,12.6 12,21.6 2.4,16.5" fill="#F84848" />
-            <polygon points="21.6,7.5 12,12.6 12,21.6 21.6,16.5" fill={ORANGE} />
-          </svg>
+          <BildKub storlek={96} />
           <div
             style={{
               fontSize: 72,
               fontWeight: 800,
               color: "#1A1A1A",
-              letterSpacing: -2,
+              letterSpacing: "-0.02em",
               display: "flex",
             }}
           >
@@ -55,17 +53,18 @@ export default function Image() {
         <div
           style={{
             marginTop: 70,
-            fontSize: 88,
-            fontWeight: 800,
+            fontFamily: "Newsreader",
+            fontSize: 100,
+            fontWeight: 600,
             color: "#1A1A1A",
-            lineHeight: 1.05,
-            letterSpacing: -3,
+            lineHeight: 1,
+            letterSpacing: "-0.026em",
             display: "flex",
             flexDirection: "column",
           }}
         >
           <div style={{ display: "flex" }}>Noga utvalda fynd,</div>
-          <div style={{ display: "flex", color: ORANGE_DARK, fontStyle: "italic" }}>tryggt köp.</div>
+          <div style={{ display: "flex", color: ORANGE_DARK, fontStyle: "italic", fontWeight: 500 }}>tryggt köp.</div>
         </div>
 
         <div
@@ -85,11 +84,19 @@ export default function Image() {
             <span style={{ width: 12, height: 12, background: ORANGE_DARK, borderRadius: 6, display: "flex" }} /> Klarna, kort & Apple Pay
           </span>
           <span style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <span style={{ width: 12, height: 12, background: ORANGE_DARK, borderRadius: 6, display: "flex" }} /> Fri frakt över 499 kr
+            <span style={{ width: 12, height: 12, background: ORANGE_DARK, borderRadius: 6, display: "flex" }} /> Fri frakt över 499&nbsp;kr
           </span>
         </div>
       </div>
     ),
-    { ...size }
+    {
+      ...size,
+      fonts: [
+        { name: "Geist", data: GEIST_500.data(), weight: 500, style: "normal" },
+        { name: "Geist", data: GEIST_800.data(), weight: 800, style: "normal" },
+        { name: "Newsreader", data: NEWSREADER_600.data(), weight: 600, style: "normal" },
+        { name: "Newsreader", data: NEWSREADER_KURSIV_500.data(), weight: 500, style: "italic" },
+      ],
+    },
   );
 }

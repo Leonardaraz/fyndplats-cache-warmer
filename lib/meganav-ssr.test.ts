@@ -30,7 +30,7 @@ test("en panel per avdelning renderas alltid, dold tills den hovras", () => {
   // varje underkategori exakt en gång (lib/meny-grupper.test.ts), och länken
   // renderas för varje underkategori i varje grupp, utan villkor.
   assert.match(src, /\{grupperaUnderkategorier\(m\.slug, m\.subs\)\.map\(\(g\) => \(/);
-  assert.match(src, /\{g\.subs\.map\(\(s\) => \(\s*<a key=\{s\.id\} className=\{g\.smala\.has\(s\.slug\) \? "meganav-sub typ" : "meganav-sub"\} href=\{`\/kategori\/\$\{s\.slug\}`\}/);
+  assert.match(src, /\{g\.subs\.map\(\(s\) => \(\s*<a key=\{s\.id\} className="meganav-sub" href=\{`\/kategori\/\$\{s\.slug\}`\}/);
 });
 
 test("panelen är inte villkorligt renderad", () => {

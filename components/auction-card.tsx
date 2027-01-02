@@ -21,6 +21,7 @@ import { AuctionOdometer } from "./auction-odometer";
 import { fmtLeft } from "../lib/auction-day";
 import { useAuctionClock } from "./use-auction-clock";
 import { TidigarePris } from "./tidigare-pris";
+import { NamnText } from "./namn-text";
 
 export function AuctionCard({ a }: { a: LiveAuctionView }) {
   // phase är aldrig null: före mount kommer den från serverns klocka, så SSR
@@ -54,7 +55,7 @@ export function AuctionCard({ a }: { a: LiveAuctionView }) {
         {a.img2 && <KortAndraBild src={tightFillUrl(a.img2, 600, 600)} sizes="(max-width:540px) 100vw, (max-width:900px) 50vw, 20vw" />}
       </div>
       <div className="pbody">
-        <div className="pname">{a.name}</div>
+        <div className="pname"><NamnText text={a.name} /></div>
         <div className="auction-price-row">
           <AuctionOdometer value={a.priceNum} className="auction-price" />
           {dropped && <TidigarePris kort belopp={`${a.listPrice.toLocaleString("sv-SE")} kr`} className="auction-old" />}
