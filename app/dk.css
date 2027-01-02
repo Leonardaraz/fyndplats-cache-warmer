@@ -299,3 +299,6 @@ li.pay.dk-pay-mobilepay.dk-pay-mobilepay{width:auto}
   .hem2 .hero .heroinner h1{font-size:min(46px,calc((100vw - 32px)/8.3));white-space:nowrap}
   .hem2 .hero .heroinner p{max-width:20.5em}
 }
+
+/* "Gennemstrømningsvandvarmer" er bredere end en smal telefon. */
+.buybox-head h1,.pdp h1,.kat-hero-text h1,.dk-h1{overflow-wrap:break-word;hyphens:auto}
