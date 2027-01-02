@@ -43,6 +43,20 @@ export function prisgraenser(kort: Kort[]): { min: number; max: number; trin: nu
   return { min: Math.floor(lavest / jaemn) * jaemn, max: Math.ceil(hojest / jaemn) * jaemn, trin };
 }
 
+/** "2.000 kr." er to tusind. Et tomt felt er ingen grænse (null), og skrald ændrer intet (undefined). */
+export function laesBeloeb(s: string): number | null | undefined {
+  if (!s.trim()) return null;
+  const tal = /\d[\d. ]*(?:,\d+)?/.exec(s)?.[0];
+  return tal ? Math.round(Number(tal.replace(/[. ]/g, "").replace(",", "."))) : undefined;
+}
+
+/** Prisen fra og til. Yderpunkterne er ingen grænse, og den laveste er altid et trin under den højeste. */
+export function medGraenser({ farver, mat, lager }: Valg, g: { min: number; max: number; trin: number }, lav: number, hoj: number): Valg {
+  const fra = Math.max(g.min, Math.min(lav, g.max - g.trin));
+  const til = Math.min(g.max, Math.max(hoj, fra + g.trin));
+  return { ...(fra > g.min ? { lav: fra } : {}), ...(til < g.max ? { hoj: til } : {}), farver, mat, lager };
+}
+
 const SOEJLER = 18;
 export interface Facetter {
   farver: [string, number][];

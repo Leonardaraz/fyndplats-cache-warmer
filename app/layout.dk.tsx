@@ -20,8 +20,12 @@ import { visasForGoogle } from "../lib/dk/katalog";
 import { tillatelser } from "../lib/dk/lage";
 import { menyAv } from "../lib/dk/menu";
 import { robots } from "../lib/dk/seo";
+import { RENS_ADRESSE_SKRIPT } from "../lib/dk/rens-adresse";
 import { tilbud } from "../lib/dk/tilbud";
+import { ANKARE_HOPP_SKRIPT } from "../lib/ankare-hopp";
 import { IOS_FOKUSZOOM_SKRIPT } from "../lib/ios-fokuszoom";
+import { IOS_FORSKJUTNING_SKRIPT } from "../lib/ios-forskjutning";
+import { SIDBYTE_SKRIPT } from "../lib/sidbyte";
 import { WIX_BILD_IGEN_SKRIPT } from "../lib/wix-bild-igen";
 
 const geist = Geist({ variable: "--font-sans", subsets: ["latin"] });
@@ -66,8 +70,14 @@ export default async function Rod({ children }: { children: React.ReactNode }) {
         <link rel="preconnect" href="https://static.wixstatic.com" />
       </head>
       <body>
+        {/* Samma skript som i app/layout.tsx, där skälen står. De körs innan React har startat. */}
+        <script dangerouslySetInnerHTML={{ __html: RENS_ADRESSE_SKRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: IOS_FOKUSZOOM_SKRIPT }} />
+        <div className="sidbyte" aria-hidden="true" />
+        <script dangerouslySetInnerHTML={{ __html: SIDBYTE_SKRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: IOS_FORSKJUTNING_SKRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: WIX_BILD_IGEN_SKRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: ANKARE_HOPP_SKRIPT }} />
         <a className="hoppa" href="#indhold">
           Gå til indholdet
         </a>
@@ -82,7 +92,7 @@ export default async function Rod({ children }: { children: React.ReactNode }) {
             {children}
           </main>
           <Sidefod traad={traad} tilbud={visasForGoogle(tilbud(butik.kort.values()))} fund={fund.length > 0} />
-          {kop && <KurvSkuffe />}
+          {kop && <KurvSkuffe leveranstid={installningar.leveranstid} returdage={installningar.returdage} />}
           <BackToTop etikett="Til toppen af siden" />
         </KurvProvider>
         )}

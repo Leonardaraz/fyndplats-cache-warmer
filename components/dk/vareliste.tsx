@@ -7,10 +7,13 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import { facetter, filtrer, INGEN, sorter, valgte, type Facetter, type Orden, type Valg } from "../../lib/dk/filter";
 import type { Kort } from "../../lib/dk/katalog";
 import { Kryss } from "../kryss";
+import { useListelage } from "./brug-listelage";
 import { Filterpanel } from "./filterpanel";
 import { Varekort } from "./varekort";
 
 const PER_SIDE = 48;
+/** Hele lister, der er hentet i fanen: på vej tilbage står listen der før det første billede. */
+const HENTET = new Map<string, Kort[]>();
 const SORTERING: Record<Orden, string> = { anbefalet: "Anbefalet", billigst: "Laveste pris", dyrest: "Højeste pris" };
 const varer = (n: number) => (n === 1 ? "vare" : "varer");
 
@@ -29,6 +32,7 @@ export function Vareliste({ kort: foerste, total = foerste.length, grund, hent }
     paaVej.current ??= fetch(hent)
       .then((r) => (r.ok ? (r.json() as Promise<Kort[]>) : Promise.reject(new Error(String(r.status)))))
       .then((l) => {
+        HENTET.set(hent, l);
         setKort(l);
         setFejl(false);
       })
@@ -49,6 +53,18 @@ export function Vareliste({ kort: foerste, total = foerste.length, grund, hent }
     setAntal(PER_SIDE);
   };
   const flere = antal < lista.length || (!hele && aktive.length === 0);
+  const gemSted = useListelage(
+    { antal, valg, orden },
+    (n) => antal >= n && (hele || fejl || (aktive.length === 0 && orden === "anbefalet" && n <= kort.length)),
+    (l) => {
+      const gemt = hent && HENTET.get(hent);
+      if (gemt) setKort(gemt);
+      else if (l.antal > foerste.length || l.orden !== "anbefalet" || valgte(l.valg).length > 0) void hentHele();
+      setValg(l.valg);
+      setOrden(l.orden);
+      setAntal(l.antal);
+    },
+  );
   return (
     <>
       <div className={`shopbar${aaben ? " open" : ""}${aktive.length ? " har-filter" : ""}`}>
@@ -93,7 +109,7 @@ export function Vareliste({ kort: foerste, total = foerste.length, grund, hent }
         </div>
       )}
       {lista.length > 0 ? (
-        <div className="prodgrid listgrid shoplista">
+        <div className="prodgrid listgrid shoplista" onClickCapture={gemSted}>
           {lista.slice(0, antal).map((k, i) => (
             <Varekort key={k.id} k={k} forst={i < 2} />
           ))}

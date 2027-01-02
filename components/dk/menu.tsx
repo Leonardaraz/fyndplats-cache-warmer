@@ -137,7 +137,7 @@ export function Mobilmenu({ traad }: { traad: Menyavdelning[] }) {
           <div className="mm-steg" inert={valgt !== null}>
             <div className="mm-head">
               <strong>Menu</strong>
-              <button type="button" className="mm-ikonknapp" onClick={luk} aria-label="Luk menuen">
+              <button type="button" className="panel-kryss" onClick={luk} aria-label="Luk menuen">
                 <Kryss />
               </button>
             </div>
@@ -181,7 +181,7 @@ export function Mobilmenu({ traad }: { traad: Menyavdelning[] }) {
                     <Pil tilbage />
                   </button>
                   <strong className="mm-head-titel">{afdeling.navn}</strong>
-                  <button type="button" className="mm-ikonknapp" onClick={luk} aria-label="Luk menuen">
+                  <button type="button" className="panel-kryss" onClick={luk} aria-label="Luk menuen">
                     <Kryss />
                   </button>
                 </div>

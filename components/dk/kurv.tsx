@@ -11,6 +11,7 @@ import { kr } from "../../lib/dk/pris";
 import { maal } from "../../lib/dk/maaling";
 import { lasSidan } from "../../lib/las-sidan";
 import { usePanelFokus } from "../use-panel-fokus";
+import { Kurvtryghed, type Tryghed } from "./kurvtryghed";
 import { Passer } from "./passer";
 import { Kryss } from "../kryss";
 import { NamnText } from "../namn-text";
@@ -252,7 +253,7 @@ export function Kurvsum({ raknad }: { raknad: Raknad }) {
   );
 }
 
-export function KurvSkuffe() {
+export function KurvSkuffe(tryghed: Tryghed) {
   const { aaben, setAaben, raknad, rader, henter, fejl } = useKurv();
   const skuffe = useRef<HTMLDivElement>(null);
   usePanelFokus(aaben, skuffe, () => setAaben(false));
@@ -263,7 +264,9 @@ export function KurvSkuffe() {
       <div className={`drawer-ov${aaben ? " show" : ""}`} onClick={() => setAaben(false)} />
       <div ref={skuffe} className={`drawer${aaben ? " show" : ""}`} role="dialog" aria-modal="true" aria-label="Kurv" inert={!aaben}>
         <div className="drawer-head">
-          <strong>Din kurv</strong>
+          <strong className="panel-rubrik">
+            Din kurv {raknad && raknad.antal > 0 && <span className="panel-antal" aria-label={`${raknad.antal} stk.`}>{raknad.antal}</span>}
+          </strong>
           <button type="button" className="panel-kryss" onClick={() => setAaben(false)} aria-label="Luk kurven">
             <Kryss />
           </button>
@@ -300,6 +303,7 @@ export function KurvSkuffe() {
             <Link className="buy" href="/kasse" onClick={() => setAaben(false)}>
               Til kassen
             </Link>
+            <Kurvtryghed {...tryghed} />
           </div>
         )}
       </div>

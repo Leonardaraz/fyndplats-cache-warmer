@@ -122,9 +122,9 @@ export async function hamtaVara(id: string): Promise<Vararad | null> {
   return tillVara(rad);
 }
 
-/** Hela rader för flödena, som behöver alla bilder. Sparas inte: flödet sparas i stället. */
+/** Hela rader för flödena, som behöver alla bilder och filmen. Sparas inte: flödet sparas i stället. */
 export async function hamtaHelaVaror(): Promise<Map<string, Vararad>> {
-  const rader = lokalFil ? ((await lasFil()).varor ?? []) : await iDelar(K_DK.varor, LISTFALT.map((f) => (f === "kortbilder" ? "bilder" : f)));
+  const rader = lokalFil ? ((await lasFil()).varor ?? []) : await iDelar(K_DK.varor, [...LISTFALT.map((f) => (f === "kortbilder" ? "bilder" : f)), "video"]);
   return new Map(rader.flatMap((r) => tillVara(r) ?? []).map((v) => [v._id, v] as const));
 }
 

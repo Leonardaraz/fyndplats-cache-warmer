@@ -24,7 +24,7 @@ export default async function Side() {
   return (
     <div className={s.sida}>
       <Kassehoved trin />
-      <Kasse stripeNoegle={process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY?.trim() || null} stripeKonfig={betalkonfig(process.env.STRIPE_PMC)} leveranstid={inst.leveranstid} kontoMejl={konto?.email ?? null} />
+      <Kasse stripeNoegle={process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY?.trim() || null} stripeKonfig={betalkonfig(process.env.STRIPE_PMC)} leveranstid={inst.leveranstid} returdage={inst.returdage} kontoMejl={konto?.email ?? null} />
       <Kassefod mejl={mejl} telefon={telefon} navn={namn} />
     </div>
   );

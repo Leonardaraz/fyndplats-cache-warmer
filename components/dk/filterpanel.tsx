@@ -3,13 +3,50 @@
 // svenska panelen, så att de ser likadana ut: ett lager på mobil, en spalt på dator.
 
 import { useEffect, useRef, useState } from "react";
-import { FARVER, type Facetter, type Valg } from "../../lib/dk/filter";
+import { FARVER, laesBeloeb, medGraenser, type Facetter, type Valg } from "../../lib/dk/filter";
 import { kr } from "../../lib/dk/pris";
 import { lasSidan } from "../../lib/las-sidan";
 import { Kryss } from "../kryss";
 
 const FARVER_FOERST = 8;
 const stort = (s: string) => s[0].toUpperCase() + s.slice(1);
+
+/** Skriv grænsen i stedet for at trække. Den gælder, når feltet forlades, eller med Enter. */
+function Graensefelt({ navn, vaerdi, ledetekst, saet }: { navn: string; vaerdi: number | null; ledetekst: number; saet: (n: number | null) => void }) {
+  // Kladden lever kun, mens feltet har fokus. Ellers vises grænsen.
+  const [kladde, setKladde] = useState<string | null>(null);
+  const tekst = kladde ?? vaerdi?.toLocaleString("da-DK") ?? "";
+  const faerdig = () => {
+    if (kladde === null) return;
+    setKladde(null);
+    const n = laesBeloeb(kladde);
+    if (n !== undefined) saet(n);
+  };
+  return (
+    <label className="gr-ruta">
+      <span className="gr-etikett">{navn}</span>
+      <span className="gr-varde">
+        <input
+          type="text"
+          inputMode="decimal"
+          autoComplete="off"
+          className="gr-input"
+          value={tekst}
+          placeholder={ledetekst.toLocaleString("da-DK")}
+          aria-label={`${navn} pris i kroner`}
+          onFocus={(e) => {
+            setKladde(tekst);
+            e.currentTarget.select();
+          }}
+          onChange={(e) => setKladde(e.target.value)}
+          onBlur={faerdig}
+          onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
+        />
+        <span className="gr-enhet">kr.</span>
+      </span>
+    </label>
+  );
+}
 
 function Prisfilter({ f, valg, saet }: { f: Facetter; valg: Valg; saet: (v: Valg) => void }) {
   const g = f.pris;
@@ -21,7 +58,7 @@ function Prisfilter({ f, valg, saet }: { f: Facetter; valg: Valg; saet: (v: Valg
   const pct = (n: number) => ((n - g.min) / (g.max - g.min)) * 100;
   const faerdig = () => {
     if (!drag) return;
-    saet({ farver: valg.farver, mat: valg.mat, lager: valg.lager, ...(drag[0] > g.min ? { lav: drag[0] } : {}), ...(drag[1] < g.max ? { hoj: drag[1] } : {}) });
+    saet(medGraenser(valg, g, ...drag));
     setDrag(null);
   };
   const faelles = { min: g.min, max: g.max, step: g.trin, onPointerUp: faerdig, onKeyUp: faerdig, onBlur: faerdig };
@@ -43,9 +80,10 @@ function Prisfilter({ f, valg, saet }: { f: Facetter; valg: Valg; saet: (v: Valg
         <input type="range" {...faelles} className="pr-input pr-lo" value={lav} onChange={(e) => setDrag([Math.min(Number(e.target.value), hoj - g.trin), hoj])} aria-label="Laveste pris" aria-valuetext={kr(lav)} />
         <input type="range" {...faelles} className="pr-input pr-hi" value={hoj} onChange={(e) => setDrag([lav, Math.max(Number(e.target.value), lav + g.trin)])} aria-label="Højeste pris" aria-valuetext={kr(hoj)} />
       </div>
-      <div className="dk-prisgraenser">
-        <span>{kr(lav)}</span>
-        <span>{kr(hoj)}</span>
+      <div className="gr-rad">
+        <Graensefelt navn="Min" vaerdi={lav > g.min ? lav : null} ledetekst={g.min} saet={(n) => saet(medGraenser(valg, g, n ?? g.min, hoj))} />
+        <span className="gr-streck" aria-hidden="true">–</span>
+        <Graensefelt navn="Maks" vaerdi={hoj < g.max ? hoj : null} ledetekst={g.max} saet={(n) => saet(medGraenser(valg, g, lav, n ?? g.max))} />
       </div>
     </div>
   );

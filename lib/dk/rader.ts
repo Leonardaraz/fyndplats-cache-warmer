@@ -3,9 +3,10 @@
 // ☠️ Raderna skrivs av motorn, av skript och ibland för hand i Wix. En rad med ett fel
 // i får aldrig fälla en sida: den blir ingen vara, och resten av butiken är hel.
 
+import { tillBild } from "./billedrad.ts";
 import { tilFilm } from "./film.ts";
-import type { Bild, Kategorirad, Prisrad, Val, Vararad, Variant, Varutext } from "./katalog.ts";
-import { rensMaal, rensNavn, rensTekst } from "./tekst.ts";
+import type { Kategorirad, Prisrad, Val, Vararad, Variant, Varutext } from "./katalog.ts";
+import { rensMaal, rensNavn, rensTekst } from "./rens.ts";
 import type { Prispunkt } from "./tilbud.ts";
 
 type Rad = Record<string, unknown>;
@@ -40,10 +41,6 @@ function tillText(v: unknown): Varutext {
   };
 }
 
-export const tillBild = (v: unknown): Bild[] => {
-  const b = rad(v);
-  return text(b.id) && typeof b.b === "number" && typeof b.h === "number" ? [{ id: text(b.id), b: b.b, h: b.h, ...(text(b.alt) ? { alt: text(b.alt) } : {}) }] : [];
-};
 const tillVariant = (v: unknown): Variant[] => {
   const x = rad(v);
   const bild = heltal(x.bild);

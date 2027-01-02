@@ -3,11 +3,12 @@ import Link from "next/link";
 import { useEffect } from "react";
 import { laesKurvlink } from "../../lib/dk/kurvlink";
 import { Kurvikon, Kurvrader, Kurvsum, useKurv } from "./kurv";
+import { Kurvtryghed, type Tryghed } from "./kurvtryghed";
 import { Passer } from "./passer";
 import { RetligGaranti } from "./retlig-garanti";
 import { Tomt } from "./tomt";
 
-export function Kurvside() {
+export function Kurvside(tryghed: Tryghed) {
   const { rader, raknad, fejl, opdater, saet } = useKurv();
   // Linket i påmindelsen lægger varerne tilbage. Det, der allerede ligger der, bliver.
   useEffect(() => {
@@ -42,6 +43,7 @@ export function Kurvside() {
                   Til kassen
                 </Link>
               )}
+              <Kurvtryghed {...tryghed} />
               <RetligGaranti />
             </div>
             <Passer raknad={raknad} />

@@ -21,6 +21,7 @@ import { returfragtIKassen } from "../../lib/dk/returfragt";
 import { maal } from "../../lib/dk/maaling";
 import { Mark } from "../mark";
 import { Betalingsmaerker } from "./betalingsmaerker";
+import { Kassetryghed, Laas } from "./kassetryghed";
 import { useKurv } from "./kurv";
 import { RetligGaranti } from "./retlig-garanti";
 import { NamnText } from "../namn-text";
@@ -54,7 +55,10 @@ export function Kassehoved({ trin = false }: { trin?: boolean }) {
             </li>
           </ol>
         )}
-        <span className={s.huvudSaker}>Sikker betaling</span>
+        <span className={s.huvudSaker}>
+          <Laas />
+          Sikker betaling
+        </span>
       </div>
     </div>
   );
@@ -156,7 +160,7 @@ const hentStripe = (noegle: string) => {
 };
 
 /** `kontoMejl`: den inloggade kundens adress. Köpet ska räknas på kontot, så den går före en sparad. */
-export function Kasse({ stripeNoegle, stripeKonfig, leveranstid, kontoMejl }: { stripeNoegle: string | null; stripeKonfig: string | null; leveranstid: string; kontoMejl: string | null }) {
+export function Kasse({ stripeNoegle, stripeKonfig, leveranstid, returdage, kontoMejl }: { stripeNoegle: string | null; stripeKonfig: string | null; leveranstid: string; returdage: number; kontoMejl: string | null }) {
   const { rader, raknad, fejl: kurvfejl, opdater } = useKurv();
   const [kunde, setKunde] = useState<Kunde>(TOM);
   const [fejl, setFejl] = useState<Fejl>({});
@@ -429,6 +433,10 @@ export function Kasse({ stripeNoegle, stripeKonfig, leveranstid, kontoMejl }: { 
               <span className={s.nr}>3</span>
               Betaling
             </h2>
+            <p className={s.betalUnder}>
+              <Laas bredde={12} />
+              Alle betalinger er krypteret.
+            </p>
             <div className={s.betalfalt} data-lage={felt}>
               {felt === "laddar" && (
                 <div className={s.betalfaltLaddar} aria-hidden="true">
@@ -462,7 +470,10 @@ export function Kasse({ stripeNoegle, stripeKonfig, leveranstid, kontoMejl }: { 
                   Vent et øjeblik …
                 </>
               ) : (
-                `Betal ${kr(sum / 100)}`
+                <>
+                  <Laas bredde={16} />
+                  Betal {kr(sum / 100)}
+                </>
               )}
             </button>
             <p className={s.villkor}>
@@ -480,6 +491,7 @@ export function Kasse({ stripeNoegle, stripeKonfig, leveranstid, kontoMejl }: { 
         </form>
         <aside className={s.sida2} aria-label="Din ordre">
           {raknad && <Oversigt raknad={raknad} leveranstid={leveranstid} />}
+          <Kassetryghed leveranstid={leveranstid} returdage={returdage} />
           <RetligGaranti />
           <div className={s.betalMarken}>
             <Betalingsmaerker />
@@ -487,6 +499,9 @@ export function Kasse({ stripeNoegle, stripeKonfig, leveranstid, kontoMejl }: { 
         </aside>
       </div>
       <div className="dk-kasse-mobil">
+        <div className={s.fortroendeMobil}>
+          <Kassetryghed leveranstid={leveranstid} returdage={returdage} />
+        </div>
         <RetligGaranti />
       </div>
     </div>

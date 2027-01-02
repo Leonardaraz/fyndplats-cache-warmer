@@ -4,9 +4,11 @@
 // ☠️ I läget stängd säger inget av det något om butiken. I läget visning syns sidorna,
 // men ingenting erbjuds till försäljning: flödena och hreflang väntar tills den öppnar.
 
+import { filmForGoogle, filmrad } from "../feed/google-film.ts";
+import { flodesattribut, krockandeGrupper, variantOptioner, variantOptionXml } from "../google-variant-option.ts";
 import { bildIStorlek } from "./billede.ts";
 import { absolut, bolag, DK } from "./butik.ts";
-import { MINST_FOR_GOOGLE, variantPris, visasForGoogle, type Katalog } from "./katalog.ts";
+import { MINST_FOR_GOOGLE, variantPris, visasForGoogle, type Katalog, type Vararad, type Variant } from "./katalog.ts";
 import { tillatelser, type Installningar, type Lage } from "./lage.ts";
 import { graenser, stiAf } from "./prissider.ts";
 import { returOpsummering } from "./retur.ts";
@@ -57,9 +59,22 @@ export function sidkort(...a: Parameters<typeof sider>): string {
 }
 
 export type Flodesnavn = "google" | "pricerunner" | "gowish";
-const AXLER: Record<string, string> = { farve: "color", mål: "size", størrelse: "size", længde: "size", materiale: "material" };
+/** Googles navn på valgene. Et andet valg (antal, tykkelse) bliver størrelsen, som i den svenske liste. */
+const AXLER: Record<string, string> = { farve: "color", mål: "size", størrelse: "size", længde: "size", materiale: "material", mønster: "pattern" };
+/** Google tager film på 6–240 sekunder. 0: længden er ukendt. */
+const filmLaengde = (sek: number): boolean => sek === 0 || (sek >= 6 && sek <= 240);
 
-/** Google Shoppings format. PriceRunner och GoWish läser samma, men bara varor i lager. */
+/** Varens film i den største udgave, Google tager. Filmen viser kun én farve, så en vare i flere farver sendes uden. */
+function filmTilGoogle(v: Vararad): string {
+  if (!v.film || !filmLaengde(v.film.sek) || v.val.some((a) => /farve/i.test(a.namn) && a.varden.length > 1)) return "";
+  return filmrad(filmForGoogle([{ video: { files: v.film.filer.map((f) => ({ url: f.url, width: f.b, height: f.h })) } }]));
+}
+
+/**
+ * Google Shoppings format. PriceRunner och GoWish läser samma, men bara varor i lager.
+ * Googles egen kategori (google_product_category) sendes ikke: så vælger Google den selv ud fra
+ * navnet, og en grov kategori fra os ville gå forud for det valg.
+ */
 export function flode(b: Butik, lage: Lage, navn: Flodesnavn): string | null {
   if (lage !== "oppen") return null;
   const poster: string[] = [];
@@ -72,6 +87,11 @@ export function flode(b: Butik, lage: Lage, navn: Flodesnavn): string | null {
     if (!v) continue;
     const kategori = b.kategorier.get(v.kategori);
     const afdeling = kategori?.avdelning ? b.kategorier.get(kategori.avdelning) : undefined;
+    const flereVarianter = v.varianter.length > 1;
+    const valg = (x: Variant, navngiv: (s: string) => string) => v.val.map((a, i) => ({ option: navngiv(a.namn), choice: x.val[i] ?? "" })).filter((y) => y.choice);
+    const tilGoogle = (namn: string) => AXLER[namn.toLowerCase()] ?? namn;
+    const ens = krockandeGrupper(v.varianter.map((x) => ({ grupp: v._id, val: valg(x, tilGoogle) }))).size > 0;
+    const film = navn === "google" ? filmTilGoogle(v) : "";
     for (const x of v.varianter) {
       const { pris, lager, foer } = variantPris(b.priser.get(v._id), x.id);
       if (pris === null || (navn !== "google" && lager === 0)) continue;
@@ -81,7 +101,7 @@ export function flode(b: Butik, lage: Lage, navn: Flodesnavn): string | null {
         ["id", x.id],
         ["title", [v.namn, ...x.val].filter(Boolean).join(", ").slice(0, 150)],
         ["description", v.beskrivning],
-        ["link", absolut(`/produkt/${v.adress}${v.varianter.length > 1 ? `?variant=${x.id}` : ""}`)],
+        ["link", absolut(`/produkt/${v.adress}${flereVarianter ? `?variant=${x.id}` : ""}`)],
         ["image_link", bildIStorlek(billede, 1200)],
         ...flere.map((y): [string, string] => ["additional_image_link", bildIStorlek(y, 1200)]),
         ...(foer && navn === "google"
@@ -92,12 +112,13 @@ export function flode(b: Butik, lage: Lage, navn: Flodesnavn): string | null {
         ["brand", "Fyndplats"],
         ["identifier_exists", "no"],
         ["product_type", [afdeling?.namn, kategori?.namn].filter(Boolean).join(" > ")],
-        ...(v.varianter.length > 1 ? ([["item_group_id", v._id]] as [string, string][]) : []),
-        ...v.val.flatMap((a, i): [string, string][] => (AXLER[a.namn.toLowerCase()] && x.val[i] ? [[AXLER[a.namn.toLowerCase()], x.val[i]]] : [])),
+        ...(flereVarianter ? ([["item_group_id", v._id]] as [string, string][]) : []),
+        ...Object.entries(flodesattribut(valg(x, tilGoogle), ens)),
         ...(v.paket?.kg ? ([["shipping_weight", `${v.paket.kg} kg`]] as [string, string][]) : []),
       ];
+      const egne = navn === "google" ? variantOptionXml(v.namn, variantOptioner(valg(x, (s) => s)), flereVarianter, xml) + film : "";
       poster.push(
-        `<item>\n${felter.map(([k, t]) => `  <g:${k}>${xml(t)}</g:${k}>`).join("\n")}\n  <g:shipping>\n    <g:country>${DK.kod}</g:country>\n    <g:price>0.00 ${DK.valuta}</g:price>\n  </g:shipping>\n</item>`,
+        `<item>\n${felter.map(([k, t]) => `  <g:${k}>${xml(t)}</g:${k}>`).join("\n")}${egne}\n  <g:shipping>\n    <g:country>${DK.kod}</g:country>\n    <g:price>0.00 ${DK.valuta}</g:price>\n  </g:shipping>\n</item>`,
       );
     }
   }

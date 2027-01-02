@@ -48,18 +48,31 @@ function saet(id: string) {
 }
 
 const HJERTE = "M12 20.3l-1.4-1.3C5.6 14.5 3 12.1 3 8.9 3 6.4 5 4.5 7.4 4.5c1.6 0 3.2.8 4.6 2.5 1.4-1.7 3-2.5 4.6-2.5C19 4.5 21 6.4 21 8.9c0 3.2-2.6 5.6-7.6 10.1z";
-const Ikon = ({ fyldt }: { fyldt: boolean }) => (
-  <svg viewBox="0 0 24 24" width="22" height="22" fill={fyldt ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
+const Ikon = ({ fyldt, bredde = 20 }: { fyldt: boolean; bredde?: number }) => (
+  <svg viewBox="0 0 24 24" width={bredde} height={bredde} fill={fyldt ? "currentColor" : "none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d={HJERTE} />
   </svg>
 );
 
+/** Samme hjerte som i den svenske butik (`.wl-heart` og `.fav-knapp` i globals.css). Det slår et slag, når det lige er tændt. */
 export function Hjerte({ id, navn, stor = false }: { id: string; navn: string; stor?: boolean }) {
   const gemt = useFavoritter().includes(id);
+  const [lige, setLige] = useState(false);
   return (
-    <button type="button" className={stor ? "dk-hjerte dk-hjerte-stor" : "dk-hjerte"} aria-pressed={gemt} aria-label={`Gem ${navn} som favorit`} onClick={() => saet(id)}>
-      <Ikon fyldt={gemt} />
-      {stor && <span>{gemt ? "Gemt" : "Gem"}</span>}
+    <button
+      type="button"
+      className={`${stor ? "fav-knapp fav-knapp-text" : "wl-heart"}${gemt ? " on" : ""}`}
+      data-nyss={lige ? "" : undefined}
+      aria-pressed={gemt}
+      aria-label={`Gem ${navn} som favorit`}
+      onClick={() => {
+        setLige(!gemt);
+        saet(id);
+      }}
+      onAnimationEnd={() => setLige(false)}
+    >
+      <Ikon fyldt={gemt} bredde={stor ? 22 : 20} />
+      {stor && <span className="fav-text" aria-hidden="true">Gem</span>}
     </button>
   );
 }

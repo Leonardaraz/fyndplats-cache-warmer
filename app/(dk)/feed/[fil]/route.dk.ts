@@ -27,7 +27,7 @@ async function aaben(fil: string): Promise<Aaben | null> {
   if ((!hemligt && fil !== "google.xml") || (await hamtaInstallningar()).lage !== "oppen") return null;
   return hemligt
     ? { navn: hemligt === "gowish.xml" ? "gowish" : "pricerunner", kopi: hemligt, logg: HEMLIGA_FLODEN[hemligt].namn }
-    : { navn: "google", kopi: fil, logg: "Google-flödet" };
+    : { navn: "google", kopi: fil, logg: "/feed/google.xml" };
 }
 
 const findesIkke = () => new Response("Not found", { status: 404, headers: { ...rubriker, "Cache-Control": "no-store" } });

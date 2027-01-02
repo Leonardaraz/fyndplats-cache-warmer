@@ -7,7 +7,7 @@
 // kan komme ud på siden.
 
 import type { Bild } from "./katalog.ts";
-import { tillBild } from "./rader.ts";
+import { tillBild } from "./billedrad.ts";
 
 export interface Omtale {
   navn: string;

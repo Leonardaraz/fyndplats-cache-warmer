@@ -20,11 +20,14 @@ import { useFilm } from "./film";
 import { Foerpris } from "./foerpris";
 import { GivBesked } from "./giv-besked";
 import { Fundur } from "./fundur";
+import { useKnapSes } from "./knap-ses";
 import { useKurv } from "./kurv";
 import { RetligGaranti } from "./retlig-garanti";
 import { Kryss } from "../kryss";
 import { NamnText } from "../namn-text";
+import { useLandaVidBilder } from "../use-landa-vid-bilder";
 import { daTekst } from "../../lib/dk/tekst";
+import { LANDA_SKRIPT } from "../../lib/sidminne";
 
 export interface Visningsvare {
   id: string;
@@ -161,13 +164,16 @@ const Ikon = ({ d }: { d: string }) => (
   </svg>
 );
 
+/** Korte navne er knapper ved siden af hinanden, lange er en liste. Samme grænse som i den svenske butik. */
+const somKort = (akse: Val): boolean => akse.varden.some((v) => v.namn.length > 14);
+
 export function Varevisning({ vare, omt, noegle, kop, oppnar, leveranstid, returdage, returfragt, oenske }: Props) {
   const lager = (id: string) => vare.priser[vare.varianter.findIndex((v) => v.id === id)]?.lager ?? 0;
   const [variant, setVariant] = useState(() => startVariant(vare.varianter, lager));
-  const [antal, setAntal] = useState(1);
   const { laeg } = useKurv();
-  const knap = useRef<HTMLDivElement>(null);
-  const [knapSes, setKnapSes] = useState(true);
+  const knap = useRef<HTMLButtonElement>(null);
+  const knapSes = useKnapSes(knap);
+  useLandaVidBilder();
 
   // En länk från Google eller ett flöde kan peka ut varianten: ?variant=<id>.
   useEffect(() => {
@@ -176,14 +182,6 @@ export function Varevisning({ vare, omt, noegle, kop, oppnar, leveranstid, retur
     // eslint-disable-next-line react-hooks/set-state-in-effect -- adressen finns bara i webbläsaren
     if (v) setVariant(v);
   }, [vare.varianter]);
-
-  // Köpraden längst ner på mobilen visas när den vanliga knappen är utanför skärmen.
-  useEffect(() => {
-    if (!knap.current) return;
-    const o = new IntersectionObserver(([e]) => setKnapSes(e.isIntersecting));
-    o.observe(knap.current);
-    return () => o.disconnect();
-  }, []);
 
   // Er kunden logget ind, hentes medlemsprisen bagefter: siden er den samme for alle.
   const [medlem, setMedlem] = useState<{ priser: Record<string, number>; niveau?: string }>({ priser: {} });
@@ -204,47 +202,54 @@ export function Varevisning({ vare, omt, noegle, kop, oppnar, leveranstid, retur
   const koebbar = kop && pris !== null && hogst > 0;
   const synlige = billederFor(vare.bilder.length, vare.val, variant.val);
   const flerePriser = new Set(vare.priser.map((p) => p.pris)).size > 1;
-  const koeb = () => laeg(vare.id, variant.id, Math.min(antal, hogst));
+  // Altid én. Antallet ændres i kurven, som i den svenske butik.
+  const koeb = () => laeg(vare.id, variant.id, 1);
 
   return (
     <div className="pdp">
       <Galleri navn={vare.navn} bilder={vare.bilder} film={vare.film} synlige={synlige} start={variant.bild !== undefined && synlige.includes(variant.bild) ? variant.bild : synlige[0]} />
       <div className="pinfo">
-        <h1><NamnText text={vare.navn} /></h1>
-        {omt && (
-          <a className="dk-omt-link" href="#omtaler">
-            <Stjerner snit={omt.snit} /> {snitTekst(omt.snit)} af 5 · {omt.antal.toLocaleString("da-DK")} {omt.antal === 1 ? "bedømmelse" : "bedømmelser"}
-          </a>
-        )}
-        {pris !== null && (
-          <p className="pdp-price">
-            {kr(pris)} <small className="dk-moms">inkl. moms og levering</small>
-          </p>
-        )}
-        {foer && <Foerpris foer={foer} />}
-        {vare.fund && (
-          <p className="dk-fund">
-            <Link href="/dagens-fund" prefetch={false}>
-              Dagens fund
-            </Link>{" "}
-            <Fundur {...vare.fund} />
-          </p>
-        )}
-        {pris !== null && minPris !== undefined && (
-          <p className="dk-medlemspris">
-            Din medlemspris: <strong>{kr(minPris)}</strong> <span>Niveau {medlem.niveau}</span>
-          </p>
-        )}
-        {noegle.length > 0 && (
-          <ul className="pdp-nyckel">
-            {noegle.map((p) => (
-              <li key={p}>
-                <Ikon d="M5 12.5l4.5 4.5L19 7.5" />
-                {daTekst(p)}
-              </li>
-            ))}
-          </ul>
-        )}
+        <div className="pdp-head">
+          <h1><NamnText text={vare.navn} /></h1>
+          {omt && (
+            <a className="pdp-rating" href="#omtaler" data-hopp="">
+              <Stjerner snit={omt.snit} />
+              <strong>{snitTekst(omt.snit)}</strong> <span className="sr-only">af 5 stjerner, </span>
+              <span className="pdp-rating-dot" aria-hidden="true">·</span>
+              <span className="pdp-rating-count">{omt.antal.toLocaleString("da-DK")} {omt.antal === 1 ? "bedømmelse" : "bedømmelser"}</span>
+              <span className="pdp-rating-arrow" aria-hidden="true">→</span>
+            </a>
+          )}
+          {pris !== null && (
+            <p className="pdp-price">
+              {kr(pris)} <small className="dk-moms">inkl. moms og levering</small>
+            </p>
+          )}
+          {foer && <Foerpris foer={foer} />}
+          {vare.fund && (
+            <p className="dk-fund">
+              <Link href="/dagens-fund" prefetch={false}>
+                Dagens fund
+              </Link>{" "}
+              <Fundur {...vare.fund} />
+            </p>
+          )}
+          {pris !== null && minPris !== undefined && (
+            <p className="dk-medlemspris">
+              Din medlemspris: <strong>{kr(minPris)}</strong> <span>Niveau {medlem.niveau}</span>
+            </p>
+          )}
+          {noegle.length > 0 && (
+            <ul className="pdp-nyckel">
+              {noegle.map((p) => (
+                <li key={p}>
+                  <Ikon d="M5 12.5l4.5 4.5L19 7.5" />
+                  {daTekst(p)}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
         {vare.val.length > 0 && (
           <div className="pdp-variants">
             {vare.val.map((akse, i) => (
@@ -252,25 +257,42 @@ export function Varevisning({ vare, omt, noegle, kop, oppnar, leveranstid, retur
                 <div className="varhead">
                   <span className="varhead-key">{akse.namn}</span>
                   <strong className="varhead-val"><NamnText text={variant.val[i] ?? ""} /></strong>
+                  {akse.varden.length >= 3 && <span className="varcount">{akse.varden.length} valg</span>}
                 </div>
-                <div className="varcards">
+                <div className={somKort(akse) ? "varcards" : "varswatches"}>
                   {akse.varden.map((v) => {
                     const status = vaerdiStatus(vare.varianter, variant.val, i, v.namn, lager);
                     const til = findVariant(vare.varianter, variant.val, i, v.namn);
                     const billede = v.bilder?.length ? vare.bilder[v.bilder[0]] : undefined;
                     const p = til ? vare.priser[vare.varianter.indexOf(til)]?.pris : null;
+                    const valgt = variant.val[i] === v.namn;
+                    if (!somKort(akse))
+                      return (
+                        <button
+                          key={v.namn}
+                          type="button"
+                          className={`varswatch ${billede ? "image" : "text"}${valgt ? " active" : ""}${!til ? " na" : status === "ok" ? "" : " oos"}`}
+                          aria-pressed={valgt}
+                          disabled={!til}
+                          onClick={() => til && setVariant(til)}
+                        >
+                          {billede && (
+                            <span className="varswatch-thumb">
+                              <Image src={bildAdress(billede)} alt="" width={44} height={44} sizes="44px" />
+                            </span>
+                          )}
+                          <span className="varswatch-name">{v.namn}</span>
+                          {status === "udsolgt" && <span className="varswatch-oos">Udsolgt</span>}
+                        </button>
+                      );
                     return (
                       <button
                         key={v.namn}
                         type="button"
-                        className={`varcard${billede ? " has-media" : ""}${variant.val[i] === v.namn ? " active" : ""}${status === "ok" ? "" : " oos"}`}
-                        aria-pressed={variant.val[i] === v.namn}
+                        className={`varcard${billede ? " has-media" : ""}${valgt ? " active" : ""}${status === "ok" ? "" : " oos"}`}
+                        aria-pressed={valgt}
                         disabled={!til}
-                        onClick={() => {
-                          if (!til) return;
-                          setVariant(til);
-                          setAntal(1);
-                        }}
+                        onClick={() => til && setVariant(til)}
                       >
                         {billede ? (
                           <span className="varcard-thumb">
@@ -292,65 +314,44 @@ export function Varevisning({ vare, omt, noegle, kop, oppnar, leveranstid, retur
             ))}
           </div>
         )}
-        <div className="buybox pdp-actions" ref={knap}>
-          {!kop ? (
-            <p className="dk-aabner">Åbner {oppnar}</p>
-          ) : koebbar ? (
-            <>
-              <div className="pdp-qty">
-                <span className="pdp-qty-label" id="antal">
-                  Antal
-                </span>
-                <div className="dk-antal" role="group" aria-labelledby="antal">
-                  <button type="button" disabled={antal <= 1} onClick={() => setAntal(antal - 1)} aria-label="Én færre">
-                    −
-                  </button>
-                  <span aria-live="polite">{Math.min(antal, hogst)}</span>
-                  <button type="button" disabled={antal >= hogst} onClick={() => setAntal(antal + 1)} aria-label="Én mere">
-                    +
-                  </button>
-                </div>
-              </div>
-              <button type="button" className="buy dk-buy" onClick={koeb}>
-                Læg i kurv
+        <div className="buybox pdp-actions">
+          <div className="buy-rad">
+            {kop ? (
+              <button type="button" className="buy" ref={knap} disabled={!koebbar} onClick={koeb}>
+                {koebbar ? "Læg i kurv" : "Udsolgt"}
               </button>
-              <div className="delivery-callout">
-                <svg className="delivery-callout-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M3 6.5h11v9H3zM14 9.5h3.6L21 13v2.5h-7z" />
-                  <circle cx="7.5" cy="17.5" r="1.8" />
-                  <circle cx="17" cy="17.5" r="1.8" />
-                </svg>
-                <span className="delivery-callout-text">
-                  <span>
-                    <span className="delivery-callout-stock">✓ På lager</span>
-                    {paaLager <= 5 ? ` · kun ${paaLager} tilbage` : ""}
-                  </span>
-                  <strong>{daTekst(`Levering på ${leveranstid}`)}</strong>
-                </span>
-              </div>
-            </>
-          ) : (
-            <>
-              <button type="button" className="buy dk-buy" disabled>
-                Udsolgt
-              </button>
-              <GivBesked v={vare.id} t={variant?.id ?? null} />
-            </>
-          )}
-          <div className="dk-gem">
+            ) : (
+              <p className="dk-aabner">Åbner {oppnar}</p>
+            )}
             <Hjerte id={vare.id} navn={vare.navn} stor />
-            {kop && koebbar && (
-              <a className="dk-oenske" href={oenske} target="_blank" rel="noopener noreferrer nofollow">
-                <svg viewBox="0 0 26 16" width="26" height="16" aria-hidden="true">
+            {koebbar && (
+              <a className="gowish-ikon" href={oenske} target="_blank" rel="noopener noreferrer nofollow" aria-label="Tilføj til GoWish (åbner i en ny fane)">
+                <svg viewBox="0 0 26 16" width="28" height="17" aria-hidden="true">
                   <path
                     fill="currentColor"
                     d="M21.6 6.26c-.6 0-1.2.06-1.75.28.16-.4.24-.83.23-1.25a3.27 3.27 0 0 0-3.23-3.28c-1.06 0-2.05.53-2.66 1.41C14.07 2.01 11.92 0 9.5 0 4.73 0 3.88 5.1 4.73 6.54 3.13 6.12 0 7.24 0 10.71c0 2.46 2.38 4.06 4.42 4.49 2.15.44 12.43.98 17.17 0C23.39 14.83 26 13.67 26 10.73c0-2.45-2.24-4.48-4.4-4.47z"
                   />
                 </svg>
-                Tilføj til GoWish
               </a>
             )}
           </div>
+          {koebbar && (
+            <div className="delivery-callout">
+              <svg className="delivery-callout-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M3 6.5h11v9H3zM14 9.5h3.6L21 13v2.5h-7z" />
+                <circle cx="7.5" cy="17.5" r="1.8" />
+                <circle cx="17" cy="17.5" r="1.8" />
+              </svg>
+              <span className="delivery-callout-text">
+                <span>
+                  <span className="delivery-callout-stock">✓ På lager</span>
+                  {paaLager <= 5 ? ` · kun ${paaLager} tilbage` : ""}
+                </span>
+                <strong>{daTekst(`Levering på ${leveranstid}`)}</strong>
+              </span>
+            </div>
+          )}
+          {kop && !koebbar && <GivBesked v={vare.id} t={variant?.id ?? null} />}
           <div className="pdp-trust">
             <span>
               <Ikon d="M4 12v8h16v-8M2.5 7.5h19V12h-19zM12 7.5V20M12 7.5S10.5 3 8 3.6 8 7.5 12 7.5zM12 7.5S13.5 3 16 3.6 16 7.5 12 7.5z" />
@@ -379,6 +380,8 @@ export function Varevisning({ vare, omt, noegle, kop, oppnar, leveranstid, retur
           </div>
         </div>
       )}
+      {/* Den, der kommer fra Google, lander ved billederne (lib/sidminne.ts). */}
+      <script dangerouslySetInnerHTML={{ __html: LANDA_SKRIPT }} />
     </div>
   );
 }

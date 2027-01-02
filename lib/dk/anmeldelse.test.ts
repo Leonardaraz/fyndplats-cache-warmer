@@ -75,3 +75,10 @@ test("karakteren er samlet af producentens og vores egne", () => {
   assert.deepEqual(samletKarakter(undefined, [{ stjerner: 2 }, { stjerner: 3 }]), { antal: 2, snit: 2.5 });
   assert.deepEqual(samletKarakter({ antal: 8, snit: 5 }, [{ stjerner: 1 }, { stjerner: 1 }]), { antal: 10, snit: 4.2 });
 });
+
+test("☠️ initialer, der ligner opdigtede, bliver til Køber (Leonard 2026-10-30)", () => {
+  assert.equal(initialerAf("Mette", "Hansen"), "M.H.");
+  assert.equal(initialerAf("Åse", "Berg"), "Å.B.");
+  assert.equal(initialerAf("Bo", "Andersen"), "B.A.", "baglæns er i orden");
+  for (const [f, e] of [["Anna", "Berg"], ["Lars", "Møller"], ["William", "Juhl"], ["Yrsa", "Dam"], ["Karl", "Zacho"], ["Øjvind", "Ågård"]]) assert.equal(initialerAf(f, e), "Køber", `${f} ${e}`);
+});

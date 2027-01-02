@@ -47,3 +47,10 @@ test("☠️ uden svar fra Wix: robots.txt svarer alligevel, sidekortet og flød
   const get = rute.slice(rute.indexOf("export async function GET"));
   assert.ok(get.indexOf("try {") < get.indexOf("aaben("), "også læsningen af læget");
 });
+
+test("☠️ flødet læser alle billeder og filmen: et felt, der ikke er på listen, kommer aldrig med", () => {
+  const data = readFileSync(new URL("./data.ts", import.meta.url), "utf8");
+  const felter = /export async function hamtaHelaVaror[\s\S]*?\n}/.exec(data)?.[0] ?? "";
+  assert.match(felter, /"kortbilder" \? "bilder"/);
+  assert.match(felter, /"video"/);
+});

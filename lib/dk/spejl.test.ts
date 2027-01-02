@@ -100,12 +100,26 @@ test("Wix svarar inte: de gamla raderna gäller och märks, och nästa försök 
   assert.equal(x.s.laest.at(-1), "siden 9");
 });
 
-test("Wix svarar inte första gången: felet går vidare, och nästa fråga försöker igen", async () => {
-  const x = samling([[{ _id: "a" }, 0]]);
+test("Wix svarar inte första gången: felet går vidare, och nästa läsning väntar en liten stund", async () => {
+  const x = samling([[{ _id: "a", pris: 1 }, 0]]);
   x.s.fejl = true;
-  await assert.rejects(x.hent(), /Wix svarar inte/);
+  await assert.rejects(x.hent(), /svarar inte/);
+  // Läsningen har redan försökt fyra gånger i tolv sekunder. Sidans huvud och sidan själv frågar
+  // var för sig, och utan pausen väntade kunden 24 sekunder på felsidan.
+  await assert.rejects(x.hent(), /svarar inte/);
+  assert.deepEqual(x.s.laest, ["alt"], "samma fel, ingen ny läsning");
   x.s.fejl = false;
+  x.s.nu += 6_000;
   assert.equal((await x.hent()).rader.size, 1);
+  assert.deepEqual(x.s.laest, ["alt", "alt"]);
+});
+
+test("frisk väntar aldrig på pausen", async () => {
+  const x = samling([[{ _id: "a", pris: 1 }, 0]]);
+  x.s.fejl = true;
+  await assert.rejects(x.hent());
+  x.s.fejl = false;
+  assert.equal((await x.hent(true)).rader.size, 1);
 });
 
 test("☠️ ingen läsning i den danska butiken har ett märke eller kortare tid än ett dygn", () => {

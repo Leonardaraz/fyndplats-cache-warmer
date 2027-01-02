@@ -1,7 +1,8 @@
 // Varernes tekst og tal, som kunden ser dem (gennemgangen 2027-01-02).
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { daTekst, erKort, maalTegn, rensMaal, rensNavn, rensTekst } from "./tekst.ts";
+import { maalTegn, rensMaal, rensNavn, rensTekst } from "./rens.ts";
+import { daTekst, erKort } from "./tekst.ts";
 
 const N = "\u00a0";
 

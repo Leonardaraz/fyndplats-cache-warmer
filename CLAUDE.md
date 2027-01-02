@@ -10810,6 +10810,39 @@ Kör den lokalt: `NEXT_PUBLIC_LAND=DK DK_DATA=<json-fil> npx next build
   inget: läsaren behåller hellre det förra.
 - Ett tomt val på en variant behåller sin plats, annars blir storleken till färgen.
 
+☠️ **Jämför med den svenska butiken sida vid sida, både utseendet och beteendet.** Granskad för
+sig såg allt rätt ut. Bredvid varandra syntes att sidhuvudet inte gled undan, att varusidan
+landade överst i stället för på bilden, att bakåt tappade filter och plats, och att hjärtat,
+korgen, kassan och prisfiltret var annorlunda. Gå också igenom varje ☠️ i den här filen mot det
+andra landets kod: en lärdom som bara finns i de svenska delarna gäller inte där.
+
+- **Beteendet delas, det kopieras inte:** `components/huvud-gom.tsx`,
+  `components/use-landa-vid-bilder.ts`, `lib/sidminne.ts` (listans plats och filter, via
+  `lib/dk/listelage.ts`), `lib/sidbyte.ts`, `lib/ankare-hopp.ts` och `lib/ios-forskjutning.ts`.
+  Ett skript i `app/layout.tsx` som ska gälla överallt läggs i en egen modul och i båda ramarna.
+- **Utseendet delas med samma klasser:** `.pdp-head`, `.buy-rad`, `.fav-knapp`, `.wl-heart`,
+  `.varswatches`, `.varcards`, `.panel-kryss`, `.gr-ruta`, `.drawer-trygg` och kassans
+  `.fortroende`. En ny klass i `app/dk.css` är bara för det som inte finns i Sverige.
+- ☠️ **Räkna inte rader, titta.** Betalmärkena i korgen mättes till "en rad", och bilden visade
+  att de var klippta.
+- **Prisjämförelsernas flöden har bara hemliga adresser** (`lib/feed/hemlig-adress.ts`).
+  Koderna `PRICERUNNER_FLODE_KOD` och `GOWISH_FLODE_KOD` (minst 32 bokstäver och siffror)
+  läggs in i landets eget projekt när butiken öppnar. Utan dem finns flödena inte.
+- ☠️ **robots.txt stänger bara `/api/konto/` och `/api/kasse/`.** Google hämtar inte en
+  varulista som är stängd där. Den faller aldrig: svarar Wix inte gäller den öppna, och sidkartan
+  och flödena säger 503 med `Retry-After`.
+- **Googles varulista säger vad som skiljer varianterna åt** (`lib/google-variant-option.ts`,
+  som i Sverige). Ett val som heter något annat än färg och storlek blir storleken. Googles egen
+  kategori skickas inte: då väljer Google den själv, och en grov från oss hade gått före.
+- ☠️ **Flödet läser bara fälten i `hamtaHelaVaror`** (`lib/dk/data.ts`). Filmen stod inte där, så
+  den kom aldrig med fast proven på `flode` var gröna. Läs flödet genom adressen.
+- ☠️ **Regexar som tittar bakåt får inte nå webbläsaren** (Safari före 16.4 stannar).
+  `lib/dk/rens.ts` är bara för servern, `lib/dk/tekst.ts` för båda.
+- Faller den första läsningen ges samma fel i fem sekunder (`lib/dk/spejl.ts`). Sidans huvud och
+  sidan frågar var för sig, och kunden väntade 24 sekunder på felsidan.
+- Kundens egna initialer visas inte när de liknar något påhittat (Q, W, X, Y, Z eller två i
+  bokstavsordning). Då står det "Køber", aldrig andra bokstäver.
+
 ## Bloggen: ny lista och nya inlägg (Leonard 2026-12-26)
 
 "Uppdatera bloggsidan. På bilden den ser förjävlig ut." På bilden: ett ljust

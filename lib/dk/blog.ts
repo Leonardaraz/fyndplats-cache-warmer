@@ -4,7 +4,7 @@
 
 import { bind, lasVidare } from "../blogg-amnen.ts";
 import { bildAdress } from "./billede.ts";
-import { tillBild } from "./rader.ts";
+import { tillBild } from "./billedrad.ts";
 import type { Bild } from "./katalog.ts";
 
 export interface Indlaeg {

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { antalPer, facetter, filtrer, INGEN, prisgraenser, sorter, valgte } from "./filter.ts";
+import { antalPer, facetter, filtrer, INGEN, prisgraenser, sorter, valgte, laesBeloeb, medGraenser } from "./filter.ts";
 import type { Kort } from "./katalog.ts";
 
 const kort = (id: string, pris: number, over: Partial<Kort> = {}): Kort => ({ id, adress: id, namn: id, kategori: "borde", pris, fran: false, iLager: true, ...over });
@@ -58,4 +58,20 @@ test("facetterna: allt i listan finns kvar som val, med antalet efter de andra f
   assert.deepEqual(g.farver, [["hvid", 2], ["sort", 1]]);
   assert.deepEqual(facetter(alla, { ...INGEN, hoj: 150 }).farver, [["sort", 1], ["hvid", 0]]);
   assert.equal(facetter([], INGEN).pris, null);
+});
+
+test("prisen kan skrives, som man skriver den i Danmark", () => {
+  for (const [tekst, tal] of [["2000", 2000], ["2.000", 2000], ["2 000 kr.", 2000], ["1.299,50", 1300], ["kr. 500,-", 500]] as const) assert.equal(laesBeloeb(tekst), tal, tekst);
+  for (const tom of ["", "  "]) assert.equal(laesBeloeb(tom), null, "et tomt felt er ingen grænse");
+  for (const skrald of ["abc", "kr.", "-"]) assert.equal(laesBeloeb(skrald), undefined, "skrald ændrer intet");
+});
+
+test("grænserne holder sig inden for listen og krydser aldrig hinanden", () => {
+  const g = { min: 0, max: 5000, trin: 50 };
+  const v = { ...INGEN, farver: ["sort"] };
+  assert.deepEqual(medGraenser(v, g, 500, 2000), { ...v, lav: 500, hoj: 2000 });
+  assert.deepEqual(medGraenser({ ...v, lav: 1, hoj: 2 }, g, 0, 5000), v, "yderpunkterne er ingen grænse");
+  assert.deepEqual(medGraenser(v, g, 9000, 5000), { ...v, lav: 4950 }, "mindst højere end det dyreste");
+  assert.deepEqual(medGraenser(v, g, 1000, 200), { ...v, lav: 1000, hoj: 1050 });
+  assert.deepEqual(medGraenser(v, g, -5, 99999), v);
 });

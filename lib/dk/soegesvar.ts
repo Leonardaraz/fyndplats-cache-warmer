@@ -91,7 +91,8 @@ export function besked({ rettet, strukket, pris, utenPris, ids }: Partial<Soksva
   return null;
 }
 
-const NAVNEORD = /(?<![\d.])\d{1,3}(?:\.\d{3})+(?!\d)|[a-zæøåäöé0-9]+/gi;
+/** "2.000" er ét ord. ☠️ Uden bagudblik: filen læses også af Safari før 16.4. */
+const NAVNEORD = /\d{1,3}(?:\.\d{3})+(?!\d)|[a-zæøåäöé0-9]+/gi;
 /** Namnet i delar, där varannan är ett ord kunden sökte. Bara riktiga träffar: "reb" i skuffegreb är ingen. */
 export function markeret(index: Sokindex, navn: string, q: string): string[] {
   const skrivna = ordI(q).filter((o) => !SMAORD.has(o) && (o.length >= 2 || /\d/.test(o)));

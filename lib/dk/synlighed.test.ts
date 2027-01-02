@@ -114,3 +114,46 @@ test("en variant uden værdi for et valg får hverken et tomt led i titlen eller
 test("☠️ robots.txt fejler aldrig: uden svar fra Wix gælder den åbne, og lukkede sider siger selv noindex", () => {
   assert.equal(robotsTxt(null), robotsTxt("oppen"));
 });
+
+// ── Det, der skiller varianterne, og filmen ───────────────────────────
+const post = (x: string, id: string) => x.split("<item>").find((p) => p.includes(`<g:id>${id}</g:id>`)) ?? "";
+const felt = (x: string, navn: string) => [...x.matchAll(new RegExp(`<g:${navn}>([^<]*)</g:${navn}>`, "g"))].map((m) => m[1]);
+const med = (over: Partial<Vararad>) => byggKatalog([vara("1", over)], new Map([["1", pris]]), [kat("borde", { avdelning: null, namn: "Borde" })]);
+const valg = (...akser: [string, ...string[]][]) => akser.map(([namn, ...v]) => ({ namn, varden: v.map((n) => ({ namn: n })) }));
+
+test("☠️ Google får at vide, hvad der skiller varianterne, også når valget ikke hedder farve eller størrelse", () => {
+  const antal = flode(med({ val: valg(["Antal", "21 dele", "36 dele"]), varianter: [{ id: "1-1", val: ["21 dele"] }, { id: "1-2", val: ["36 dele"] }] }), "oppen", "google")!;
+  assert.deepEqual(felt(post(antal, "1-1"), "size"), ["21 dele"]);
+  assert.deepEqual(felt(post(antal, "1-2"), "size"), ["36 dele"]);
+  const moenster = flode(med({ val: valg(["Mønster", "Ensfarvet", "Blomster"]), varianter: [{ id: "1-1", val: ["Ensfarvet"] }, { id: "1-2", val: ["Blomster"] }] }), "oppen", "google")!;
+  assert.deepEqual([felt(post(moenster, "1-1"), "pattern"), felt(post(moenster, "1-1"), "size")], [["Ensfarvet"], []]);
+  const begge = flode(med({ val: valg(["Farve", "Sort", "Hvid"], ["Antal", "4 stk.", "8 stk."]), varianter: [{ id: "1-1", val: ["Sort", "4 stk."] }, { id: "1-2", val: ["Hvid", "8 stk."] }] }), "oppen", "google")!;
+  assert.deepEqual([felt(post(begge, "1-2"), "color"), felt(post(begge, "1-2"), "size")], [["Hvid"], ["8 stk."]]);
+});
+
+test("☠️ to varianter i samme gruppe har aldrig ens felter", () => {
+  const x = flode(med({ val: valg(["Størrelse", "4×4 cm"], ["Antal", "4 stk.", "8 stk."]), varianter: [{ id: "1-1", val: ["4×4 cm", "4 stk."] }, { id: "1-2", val: ["4×4 cm", "8 stk."] }] }), "oppen", "google")!;
+  assert.deepEqual(felt(post(x, "1-1"), "size"), ["4×4 cm / 4 stk."]);
+  assert.deepEqual(felt(post(x, "1-2"), "size"), ["4×4 cm / 8 stk."]);
+});
+
+test("gruppen har en fælles titel og valgene med deres eget navn, men kun hos Google og kun med flere varianter", () => {
+  const x = flode(k, "oppen", "google")!;
+  assert.deepEqual(felt(post(x, "1-1"), "item_group_title"), ["Bord &amp; stol 1"]);
+  assert.match(post(x, "1-1"), /<g:variant_option>\s*<g:name>Farve<\/g:name>\s*<g:value>Sort<\/g:value>\s*<\/g:variant_option>/);
+  const en = flode(med({ val: valg(["Farve", "Sort"]), varianter: [{ id: "1-1", val: ["Sort"] }] }), "oppen", "google")!;
+  assert.deepEqual([felt(en, "item_group_title"), felt(en, "item_group_id"), /variant_option/.test(en)], [[], [], false]);
+  assert.deepEqual(felt(en, "color"), ["Sort"], "farven står der stadig");
+  assert.equal(/variant_option|item_group_title|video_link/.test(flode(k, "oppen", "pricerunner")!), false);
+});
+
+test("filmen følger med til Google i den største udgave, Google tager, og kun når varen har én farve", () => {
+  const fil = (p: number, b: number, h: number) => ({ url: `https://video.wixstatic.com/video/x_film/${p}p/mp4/file.mp4`, b, h });
+  const film = { id: "x_film", b: 1920, h: 1080, sek: 18, filer: [fil(480, 854, 480), fil(720, 1280, 720), fil(1080, 1920, 1080)] };
+  const en = { val: valg(["Farve", "Sort"]), varianter: [{ id: "1-1", val: ["Sort"] }] };
+  assert.deepEqual(felt(flode(med({ ...en, film }), "oppen", "google")!, "video_link"), [fil(1080, 1, 1).url]);
+  assert.deepEqual(felt(flode(med({ film }), "oppen", "google")!, "video_link"), [], "filmen viser kun den ene farve");
+  assert.deepEqual(felt(flode(med({ ...en, film: { ...film, filer: [fil(480, 854, 480)] } }), "oppen", "google")!, "video_link"), [], "for lille til Google");
+  for (const sek of [5, 241]) assert.deepEqual(felt(flode(med({ ...en, film: { ...film, sek } }), "oppen", "google")!, "video_link"), [], `${sek} sekunder`);
+  assert.deepEqual(felt(flode(med({ ...en, film }), "oppen", "gowish")!, "video_link"), []);
+});

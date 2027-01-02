@@ -30,6 +30,9 @@ const OVERLAPP = 2 * MIN;
 const HELT = 360 * MIN;
 /** Så länge väntar nästa försök när Wix inte svarade. */
 const PAUS = 30_000;
+/** Så länge ges samma fel när den allra första läsningen föll. Den har då redan försökt i tolv
+ *  sekunder, och sidans huvud och sidan själv frågar var för sig: utan det väntade kunden dubbelt. */
+const EFTER_FEL = 5_000;
 
 export function spejl(kalla: Kalla, { friskMs, nu = Date.now }: { friskMs: number; nu?: () => number }): (frisk?: boolean) => Promise<Spegelbild> {
   let bild: Spegelbild | null = null;
@@ -37,6 +40,7 @@ export function spejl(kalla: Kalla, { friskMs, nu = Date.now }: { friskMs: numbe
   let senast = 0;
   let nasta = 0;
   let igang: Promise<void> | null = null;
+  let fel: { e: unknown; till: number } | null = null;
 
   async function las(): Promise<void> {
     const start = nu();
@@ -53,13 +57,17 @@ export function spejl(kalla: Kalla, { friskMs, nu = Date.now }: { friskMs: numbe
       senast = start;
       nasta = start + friskMs;
     } catch (e) {
-      if (!bild) throw e;
+      if (!bild) {
+        fel = { e, till: nu() + EFTER_FEL };
+        throw e;
+      }
       bild = { ...bild, gammel: true };
       nasta = start + PAUS;
     }
   }
 
   return async (frisk = false) => {
+    if (!frisk && !bild && fel && nu() < fel.till) throw fel.e;
     if (frisk || !bild || nu() >= nasta) await (igang ??= las().finally(() => (igang = null)));
     return bild!;
   };

@@ -24,6 +24,8 @@ import { BRUGSANVISNING, hamtaProducent } from "../../../../lib/dk/sikkerhed";
 import { spoergLink } from "../../../../lib/dk/spoerg";
 import { mattFoto } from "../../../../lib/foto-matt";
 import { kortLivslangd } from "../../../../lib/kort-livslangd";
+// GoWish-ikonen i købsraden ser ud som i den svenske butik.
+import "../../../produkt/[slug]/gowish.css";
 import { erKort } from "../../../../lib/dk/tekst";
 import { daNod } from "../../../../lib/dk/tekst-nod";
 

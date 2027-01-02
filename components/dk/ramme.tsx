@@ -5,6 +5,7 @@ import Link from "next/link";
 import { mobilnavn } from "../../lib/dk/betalsaet";
 import { adresselinje, bolag } from "../../lib/dk/butik";
 import type { Menyavdelning } from "../../lib/dk/menu";
+import { HuvudGom } from "../huvud-gom";
 import { Mark } from "../mark";
 import { TillToppenLank } from "../till-toppen-lank";
 import { Betalingsmaerker } from "./betalingsmaerker";
@@ -31,6 +32,9 @@ export function Sidehoved({ traad, kop, oppnar }: { traad: Menyavdelning[]; kop:
           </span>
         </div>
       </aside>
+      {/* Telefonens sidhuvud följer fingret, som i Sverige (components/huvud-gom.tsx). */}
+      <HuvudGom />
+      <div className="huvudspar">
       <header className="sidhuvud">
         <div className="container hrow">
           <Link className="brand" href="/">
@@ -59,6 +63,7 @@ export function Sidehoved({ traad, kop, oppnar }: { traad: Menyavdelning[]; kop:
           <Hovedmenu traad={traad} />
         </div>
       </header>
+      </div>
     </>
   );
 }

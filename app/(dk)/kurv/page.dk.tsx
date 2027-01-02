@@ -14,12 +14,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Side() {
-  if (!tillatelser((await farskaInstallningar()).lage).kop) notFound();
+  const inst = await farskaInstallningar();
+  if (!tillatelser(inst.lage).kop) notFound();
   return (
     <section className="dk-side">
       <div className="container dk-smal">
         <Broedkrummer led={[{ navn: "Kurv" }]} />
-        <Kurvside />
+        <Kurvside leveranstid={inst.leveranstid} returdage={inst.returdage} />
       </div>
     </section>
   );

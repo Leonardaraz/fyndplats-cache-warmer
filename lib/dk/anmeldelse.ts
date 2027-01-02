@@ -42,9 +42,16 @@ export function provAnmeldelse(x: unknown): { ok: true; stjerner: number; tekst:
   return { ok: true, stjerner, tekst };
 }
 
+const ALFABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ";
+/**
+ * Kundens initialer. ☠️ Q, W, X, Y og Z og to bogstaver i alfabetisk rækkefølge ligner noget
+ * opdigtet (Leonards regel 2026-10-30). Så står der "Køber": de rigtige byttes aldrig til andre.
+ */
 export function initialerAf(fornavn: string, efternavn: string): string {
   const bogstaver = [fornavn, efternavn].flatMap((n) => /\p{L}/u.exec(n)?.[0].toLocaleUpperCase("da") ?? []);
-  return bogstaver.map((b) => `${b}.`).join("") || "Køber";
+  const [a, b] = bogstaver.map((x) => ALFABET.indexOf(x));
+  if (bogstaver.some((x) => "QWXYZ".includes(x)) || (a >= 0 && b === a + 1)) return "Køber";
+  return bogstaver.map((x) => `${x}.`).join("") || "Køber";
 }
 
 export async function modtagAnmeldelse(d: Anmeldelsesdeps, x: unknown): Promise<{ ok: true } | { ok: false; kode: "ordre" } | { ok: false; kode: "tekst"; fejl: string }> {
