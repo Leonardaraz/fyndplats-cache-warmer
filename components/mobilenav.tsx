@@ -15,6 +15,7 @@ import { useMenyAntal } from "./use-meny-antal";
 import { forvarmMenyBilder, hamtaMenyBilder, MenyBild, useMenyBilder } from "./use-meny-bilder";
 import { usePanelFokus } from "./use-panel-fokus";
 import { PersonIkon, useKontolank } from "./konto-lank";
+import { Kryss } from "./kryss";
 
 // Mobilmenyn i två steg, som IKEA:s (Leonards skärmbilder 2026-11-15): först
 // avdelningarna med en produktbild var, och ett tryck på en avdelning för in
@@ -43,14 +44,6 @@ function Pil({ vanster = false }: { vanster?: boolean }) {
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d={vanster ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function Kryss() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
     </svg>
   );
 }
@@ -167,7 +160,7 @@ export function MobileNav({ tree = [], hasBlog = false, hasSale = false }: { tre
           <div className="mm-steg" ref={forstaRef} inert={vald !== null}>
             <div className="mm-head">
               <strong>Meny</strong>
-              <button type="button" className="mm-ikonknapp" onClick={closeMenu} aria-label="Stäng"><Kryss /></button>
+              <button type="button" className="panel-kryss" onClick={closeMenu} aria-label="Stäng"><Kryss /></button>
             </div>
             <SearchBox onNavigate={closeMenu} />
             <div className="mm-scroll">
@@ -241,7 +234,7 @@ export function MobileNav({ tree = [], hasBlog = false, hasSale = false }: { tre
                 <div className="mm-head mm-head-2">
                   <button type="button" ref={tillbakaRef} className="mm-ikonknapp" onClick={tillbaka} aria-label="Tillbaka till alla kategorier"><Pil vanster /></button>
                   <strong className="mm-head-titel">{avd.name}</strong>
-                  <button type="button" className="mm-ikonknapp" onClick={closeMenu} aria-label="Stäng"><Kryss /></button>
+                  <button type="button" className="panel-kryss" onClick={closeMenu} aria-label="Stäng"><Kryss /></button>
                 </div>
                 <div className="mm-scroll" ref={steg2Ref}>
                   {/* Avdelningens miljöfoto som banderoll; saknas fotot står avdelningens
@@ -264,7 +257,7 @@ export function MobileNav({ tree = [], hasBlog = false, hasSale = false }: { tre
                     <div key={g.rubrik ?? "alla"} className="mm-grupp">
                       {g.rubrik && <p className="mm-grupp-rubrik">{g.rubrik}</p>}
                       {g.subs.map((s) => (
-                        <a key={s.id} className={g.smala.has(s.slug) ? "mm-sub typ" : "mm-sub"} href={`/kategori/${s.slug}`} onClick={closeMenu}>
+                        <a key={s.id} className="mm-sub" href={`/kategori/${s.slug}`} onClick={closeMenu}>
                           <MenyBild src={bilder?.bilder[s.slug]} />
                           <span className="mm-sub-namn">{mjukaBindestreck(s.name)}</span>
                           {antal?.[s.slug] !== undefined && <span className="mm-sub-count">{antal[s.slug]}</span>}

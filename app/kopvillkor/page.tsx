@@ -5,6 +5,7 @@ import { jsonLdString } from "../../lib/seo";
 import { Ikon, Svg } from "../../components/villkor-ikoner";
 import { VILLKOR_DATUM, Villkorstext } from "./villkorstext";
 import s from "./kopvillkor.module.css";
+import { hartNod } from "../../lib/hart-nod";
 
 // Köpvillkor (2026-09-30). Samma designspråk som /omoss: hero, faktarad och
 // det viktigaste i korthet överst, sedan villkoren med en innehållsförteckning.
@@ -89,7 +90,7 @@ const KORTHET: { rubrik: string; text: React.ReactNode; punkt: string }[] = [
 ];
 
 export default function Kopvillkor() {
-  return (
+  return hartNod(
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbLd) }} />
 
@@ -110,8 +111,8 @@ export default function Kopvillkor() {
       <section className="om-fakta" aria-label="Köpvillkoren i siffror">
         <div className="container om-fakta-grid">
           <a className="om-fakta-kort" href="#leverans">
-            <b>3–6</b>
-            <span>Arbetsdagar i normal leveranstid</span>
+            <b>3–6<small> arbetsdagar</small></b>
+            <span>Normal leveranstid</span>
           </a>
           <a className="om-fakta-kort" href="#leverans">
             <b>0 kr</b>
@@ -143,7 +144,7 @@ export default function Kopvillkor() {
                 <span className={s.bock}><Svg d={Ikon.bock} /></span>
                 <div>
                   <h3>{k.rubrik}</h3>
-                  <p>{k.text} <a href={`#${k.punkt}`}>Se punkt {INNEHALL.findIndex((i) => i.id === k.punkt) + 1}</a></p>
+                  <p>{k.text} <a className="ihop" href={`#${k.punkt}`}>Se punkt {INNEHALL.findIndex((i) => i.id === k.punkt) + 1}</a></p>
                 </div>
               </li>
             ))}
@@ -163,7 +164,8 @@ export default function Kopvillkor() {
           </nav>
 
           <article className={`prose ${s.brodtext}`}>
-            <Villkorstext ankare={s.anker} />
+            {/* Anropad, inte ritad som komponent: hartNod når bara sidans egna element. */}
+            {Villkorstext({ ankare: s.anker })}
 
             <h2 id="angerblankett" className={s.anker}>Ångerblankett</h2>
             <p>Du kan ångra köpet direkt på sidan <a href="/angra-kop">Ångra köp</a>. Vill du hellre använda en blankett finns den här, som <a href="/angerblankett.pdf">pdf att skriva ut</a> och i din orderbekräftelse.</p>

@@ -152,7 +152,7 @@ describe("varukorgens låda på mobilen", () => {
   it("har korta datum och tätare rader, så att förslagen under varan syns", () => {
     const korg = las("components/cart.tsx");
     assert.match(korg, /leveransIntervall\(new Date\(\), DELIVERY_MIN_DAYS, DELIVERY_MAX_DAYS, "short"\)/);
-    assert.match(css, /@media\(max-width:600px\)\{\s*\.drawer-head\{padding:6px 10px 6px var\(--sidkant\)\}\s*\.freeship\{padding:10px var\(--sidkant\)\}/);
+    assert.match(css, /@media\(max-width:600px\)\{\s*\.drawer-head\{padding:6px var\(--sidkant\)\}\s*\.freeship\{padding:10px var\(--sidkant\)\}/);
   });
 
   it("betalmärkena ryms på en rad på en 360 punkter bred telefon", () => {

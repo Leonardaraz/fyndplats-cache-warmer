@@ -10,6 +10,10 @@ section.hero {
   margin: 0 auto;
   text-align: center;
 }
+/* Mittad: överrubriken har streck på båda sidor (app/globals.css, .eyebrow). */
+.heroText :global(.eyebrow)::before {
+  display: block;
+}
 .heroText p {
   margin-left: auto;
   margin-right: auto;
@@ -78,46 +82,9 @@ section.faqSek {
   padding-top: 0;
 }
 
-/* Frågorna om spårning: hopfällbara rader. Svaren ligger i HTML:en från
-   början (details), så de räknas av sökmotorerna även när raden är stängd. */
+/* Frågorna om spårning, i samma form som på de andra infosidorna (.om-fragor). */
 .faq {
   max-width: 820px;
-  border-top: 1px solid var(--line);
-}
-.faqRad {
-  border-bottom: 1px solid var(--line);
-}
-.faqRad summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 52px;
-  padding: 14px 2px;
-  cursor: pointer;
-  list-style: none;
-  font-weight: 600;
-  color: var(--ink);
-}
-.faqRad summary::-webkit-details-marker {
-  display: none;
-}
-.faqRad summary::after {
-  content: "+";
-  flex: none;
-  font-size: var(--text-lg);
-  font-weight: 400;
-  color: var(--brand);
-  transition: transform 0.2s ease;
-}
-.faqRad[open] summary::after {
-  transform: rotate(45deg);
-}
-.faq .faqRad p {
-  margin: 0 0 16px;
-  max-width: 68ch;
-  color: var(--soft);
-  line-height: 1.6;
 }
 /* Två klasser: .om-sektion p (klass + element) vinner annars över en ensam
    klass, och raden hamnar tätt mot strecket i brödtextens storlek. */

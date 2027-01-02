@@ -74,7 +74,7 @@
 .butik2 .b2-avd-namn{font-family:var(--font-display),Georgia,serif;font-size:var(--text-lg);font-weight:600;letter-spacing:-.012em;
   line-height:1.2;color:var(--ink);transition:color .2s}
 .butik2 .b2-avd-antal{font-size:var(--text-xs);font-weight:600;color:var(--soft);white-space:nowrap}
-.butik2 .b2-avd-tag{display:block;padding:5px 2px 0;font-size:var(--text-sm);line-height:1.45;color:var(--soft)}
+.butik2 .b2-avd-tag{display:block;padding:5px 2px 0;font-size:var(--text-sm);line-height:1.45;color:var(--soft);text-wrap:balance}
 @media(hover:hover){
   .butik2 .b2-avd:hover .b2-avd-bild img{transform:scale(1.05)}
   .butik2 .b2-avd:hover .b2-avd-namn{color:var(--brand)}
@@ -242,7 +242,8 @@
   .butik2 .b2-genvagar::-webkit-scrollbar{display:none}
   .butik2 .sec{padding:44px 0}
   /* Etiketten och länken delar första raden, rubriken får hela bredden under. */
-  .butik2 .h2rad{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;row-gap:0;margin-bottom:16px}
+  /* Första raden är länkens 44 px också utan länk: där stod etiketten tätt mot rubriken. */
+  .butik2 .h2rad{display:grid;grid-template-columns:1fr auto;grid-template-rows:minmax(44px,auto) auto;align-items:center;column-gap:12px;row-gap:0;margin-bottom:16px}
   .butik2 .h2rad>div{display:contents}
   .butik2 .h2rad .eyebrow{grid-column:1;grid-row:1;margin-bottom:0}
   .butik2 .h2rad .eyebrow::after{display:none}

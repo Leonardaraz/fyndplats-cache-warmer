@@ -283,7 +283,7 @@ test("vyerna säger att första varan är den kunden sökte", () => {
   const vy = las("components", "sok-vy.tsx");
   assert.match(vy, /\{klar\.namn !== undefined && klar\.namn > 0 && \(/);
   assert.match(vy, /<b>Den första varan<\/b> heter så hos prisjämförelsesajterna\./);
-  assert.match(vy, /Den här varan heter <b>“\{term\}”<\/b> hos prisjämförelsesajterna\./);
+  assert.match(vy, /Den här varan heter <b>”\{term\}”<\/b> hos prisjämförelsesajterna\./);
   const ruta = las("components", "searchbox.tsx");
   // Märket står på de första korten, och Slutsåld går före det i rutnätet.
   assert.match(ruta, /setNamnFor\(!visar && svar\.namn \? \{ q: val, antal: svar\.namn \} : null\);/);

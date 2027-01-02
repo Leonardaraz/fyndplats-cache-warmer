@@ -6,7 +6,7 @@
 //   1. Verifies the Vercel cron secret header (defence in depth, Vercel signs but also
 //      sets `x-vercel-cron`).
 //   2. Loads up to 25 carts where status='pending' and next_step_at <= NOW().
-//   3. Processes each one: sends the reminder ("Du glömde något i kundvagnen")
+//   3. Processes each one: sends the reminder ("Du glömde något i varukorgen")
 //      and closes the cart. Since 2026-12-01 that is the only email; a cart left
 //      on step 2 or 3 from before is closed without one (lib/abandoned-cart.ts).
 //

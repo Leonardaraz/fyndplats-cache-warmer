@@ -21,6 +21,7 @@ import { AuctionOdometer } from "./auction-odometer";
 import { fmtLeft } from "../lib/auction-day";
 import { useAuctionClock } from "./use-auction-clock";
 import { TidigarePris } from "./tidigare-pris";
+import { NamnText } from "./namn-text";
 
 export function AuctionHeroCard({ a }: { a: LiveAuctionView }) {
   // phase är aldrig null: före mount kommer den från serverns klocka, så
@@ -63,7 +64,7 @@ export function AuctionHeroCard({ a }: { a: LiveAuctionView }) {
           {/* Före start står "Startar kl 07" redan i tidraden. */}
           {ended ? "Stängt för idag" : "Dagens hetaste fynd"}
         </div>
-        <div className="a-hc-name">{a.name}</div>
+        <div className="a-hc-name"><NamnText text={a.name} /></div>
         <div className="a-hc-price-row">
           <AuctionOdometer value={a.priceNum} className="a-hc-price" />
           {dropped && <TidigarePris kort belopp={`${a.listPrice.toLocaleString("sv-SE")} kr`} className="a-hc-old" />}

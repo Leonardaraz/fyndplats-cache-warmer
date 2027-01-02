@@ -17,6 +17,7 @@ import { KORTASTE_SOKNING, laddaSokIndexMedBilder, sokIndexHamtat, type SokTraff
 import { rankaForslag } from "../lib/sok-rankning";
 import { KONTAKT_ANKARE, lasKontaktAdress, medValt, produktUrl, type KontaktProdukt } from "../lib/kontakt/kontakt";
 import { tidsgransSignal } from "../lib/tidsgrans-signal";
+import { NamnText } from "./namn-text";
 
 /** Så många träffar visas. Färre än sidhuvudets sju: formuläret står ofta långt ner på skärmen. */
 const ANTAL_TRAFFAR = 6;
@@ -210,7 +211,7 @@ export function ProduktValjare({ vald }: { vald: ValdProdukt }) {
           </span>
           <span className="kprod-info">
             <a className="kprod-namn" href={sokvag} target="_blank" rel="noopener">
-              {produkt.namn}
+              <NamnText text={produkt.namn} />
             </a>
             <span className="kprod-pris">
               {pris}
@@ -301,7 +302,7 @@ export function ProduktValjare({ vald }: { vald: ValdProdukt }) {
                 Sökningen fungerar inte just nu. Skriv produktens namn i meddelandet i stället.
               </li>
             ) : traffar.length === 0 ? (
-              <li className="sugg-empty" role="presentation">Inga produkter matchade “{q.trim()}”.</li>
+              <li className="sugg-empty" role="presentation">Inga produkter matchade ”{q.trim()}”.</li>
             ) : (
               traffar.map((h, i) => (
                 <li

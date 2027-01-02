@@ -16,9 +16,10 @@
   box-shadow: var(--e3);
 }
 .heroKort h2 {
-  font-size: var(--text-lg);
-  font-weight: 750;
-  letter-spacing: -.01em;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: var(--text-xl);
+  font-weight: 600;
+  letter-spacing: -.015em;
   margin: 16px 0 10px;
 }
 .heroKort p {

@@ -17,6 +17,7 @@ import { FREE_SHIPPING_OVER_KR, STANDARD_SHIPPING_KR } from "../../lib/shipping"
 import { radenFallsUt, storstForst } from "../../lib/register-rader";
 import "./butik.css";
 import { KategoriBild } from "../../components/kategori-bild";
+import { hartNod } from "../../lib/hart-nod";
 
 export const metadata = pageMeta(
   "Butik – utforska hela vårt sortiment",
@@ -98,7 +99,7 @@ export default async function Butik() {
     })),
   };
 
-  return (
+  return hartNod(
     <div className="butik2">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(collectionPageLd) }} />

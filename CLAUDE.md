@@ -2603,6 +2603,14 @@ Pinterest. Mätt på Pinterest-flödet 2026-11-15: varor med noll till två niv�
 - Ett nytt id läses ur taxonomifilen (taxonomy-with-ids.en-US.txt), inte ur
   minnet. Provet fäller samma id med två olika namn, och noder grundare än tre
   nivåer utom de få löv som saknar djupare noder.
+- **Ingen vara ska stå på översta nivån** (2027-01-01). 812 av 15 462 varor stod
+  på "Home & Garden", "Hardware" eller liknande, mest i kategorier som blandar
+  allt (Butik, evenemang & trafik, Byggmaterial, Kontorstillbehör). Google avråder
+  från det, och vår nod går före deras egen gissning. 246 regler, en per sort, tog
+  ner dem till 23: kläder, vapentillbehör och guldvaskning. Räkna om efter en stor
+  publiceringsrunda: samma uträkning som `taxonomyFor` på alla synliga varor.
+- Att låna noden ur varans andra underkategorier provades och valdes bort: en
+  presenning blev målarverktyg och en skylthållare storkök.
 
 **Kontot**, gjort i webbläsaren 2026-11-15 efter Leonards ja:
 
@@ -5528,8 +5536,10 @@ löst.
 utom produktsidan och kassan: `.om-hero h1` (tio infosidor) och `.pagehero h1`
 (villkorssidorna och köpguiderna) hade sans i 800. Sektionsrubrikerna under en
 överrubrik (`.om-sektion h2`, `.om-slut h2`) följer med, annars bytte sidan
-röst efter första skärmen. Rubriker inne i löptext (`.prose`) och allt i
-köpflödet är kvar i sans.
+röst efter första skärmen. Sedan 2027-01-01 gäller det också h2 i löptext
+(`.prose`, kategoritexten, bloggen): på samma sida stod "Det viktigaste i
+korthet" i ett typsnitt och "1. Säljare" i ett annat. h3 och mindre, panelernas
+rubriker och allt i köpflödet är i sans.
 
 ☠️ Typsnittsfamiljen heter `rubrik` i den beräknade stilen, inte Newsreader
 (`--font-display: "rubrik", "Newsreader Reserv", …`). Ett prov som letar efter
@@ -10768,7 +10778,7 @@ hög på telefonen och klippte texten mitt i ord.
   (`.sidtopp`), omslaget halvvägs ner ur det, innehåll (en rad man öppnar på
   telefonen, en spalt som följer med på datorn, från fyra delar), hopfällda
   frågor, en väg till varorna och fyra inlägg till. All stil står i
-  `app/blogg/blogg.css` under `.blogg2`. Mellanrubrikerna är kvar i sans.
+  `app/blogg/blogg.css` under `.blogg2`. Mellanrubrikerna (h2) är serif sedan 2027-01-01.
 - **Omslagen har formen 40:21.** En Wix-bild klipps i adressen
   (`/v1/crop/…/fill/w_1200,h_630,…`), så att utsnittet är valt och inte råkar
   bli. En bild i `/public` går ut orörd, så den har två mindre versioner:
@@ -11047,17 +11057,23 @@ Google-flödet läser samma lista.
   ritstol i Kontorsstolar, och båda är Arbetsstolar & sadelstolar. Varans brödsmula visar den
   samling varan ligger i, och sorten är en knapp på båda sidorna. Med bara en samling hade Pallar
   gått från 60 länkar till 24. Nu 50, och Kontorsstolar är kvar på 183.
-- **Menyn** (`lib/meny-grupper.ts`): en lista i listan är en samling och dess sorter. Sorterna ritas
-  som smala rader med en mindre bild, och namnet står på samma vänsterkant som samlingens.
-  Rubrikernas ordning är vald så att kolumnerna blir jämnhöga.
+- **Menyn** (`lib/meny-grupper.ts`): en lista i listan är en samling och dess sorter, och sorterna
+  står direkt under sin samling. Rubrikernas ordning är vald så att kolumnerna blir jämnhöga.
 - ☠️ **Varje rad i menyn har en bild** (Leonard 2026-12-31: "Vrf har du inte gett bilder på kategori
   överallt"). Samma dag hade 115 av 272 rader ingen, med flit: det skulle synas vad som hör till vad.
-  Kunden ser luckor, inte en ordning. Storleken bär ordningen i stället: 46 och 38 px i mobilen, 42 och
-  30 på datorn. Med lika stora bilder blev Möblers panel 740 px hög på 1 366 × 900 och kapades; nu är
-  den 697 och syns hel.
+  Kunden ser luckor, inte en ordning.
+- ☠️ **Alla rader i menyn ser likadana ut** (Leonard 2027-01-01, med en bild på mobilmenyn: "Äre bara
+  jag är har några av dom inte samma text typsnitt som dom andra"). När sorterna fick bild dagen före
+  fick storleken bära ordningen i stället: tunnare och gråare text och mindre bild på 115 av 272 rader.
+  Det lästes också som ett fel. Nu samma text och samma bild på varje rad: 46 px i mobilen, 34 på datorn
+  och 36 (44 i mobilen) i listan på kategorisidan. 34 och inte 42, för Möbler har 46 rader: panelen är
+  682 px hög på 1 366 × 900 och syns hel. Provet i `lib/meny-grupper.test.ts` fäller en egen stil för
+  vissa rader.
+- ☠️ **Hovringsfärg på en listrad gäller bara med mus** (`@media(hover:hover)`). På en telefon stannar
+  hovringen där fingret tryckte, så en rad blev orange bland de andra när menyns nästa steg gled in.
 - **Listan Alla kategorier** på kategorisidan (`components/categorydropdown-client.tsx`) har menyns
   bilder och menyns ordning. Den hade Wix ordning, och då låg de nya sorterna sist i sin avdelning.
-- **En ny bild i `lib/meny-bild-val.ts` ska gå att tyda i 30 px.** Vita varor på vitt, satser med många
+- **En ny bild i `lib/meny-bild-val.ts` ska gå att tyda i 34 px.** Vita varor på vitt, satser med många
   små delar och varor som inte visar kategorin försvinner i den storleken. Femton byttes 2026-12-31.
 - **Säsongssidorna** svarar 200 året runt (`medSasong` i `lib/category-filter.ts`). I december hade
   /kategori/halloweendekoration slutat svara: alla varor var slutsålda, och sidan skickade till
@@ -11121,3 +11137,99 @@ syskon? Det frågar också om sista raden i varje rutnät är full och om någon
 
 **Varför det missades.** Prov och mått frågade om det som ändrats stämde med planen, och planen sa
 "utan bild". Ingen fråga löd: ser alla rader i samma lista likadana ut? Ställ den om varje ny lista.
+Dagen efter missades det igen, med tunnare text. `node scripts/lika-rader.cjs 518 "/#meny" <sidor>`
+läser varje lista i en webbläsare och skriver ut raderna som avviker. Kör den på nya listor.
+
+## Den visuella granskningen (Leonard 2027-01-01)
+
+"Gör audit att allt är visuellt perfekt". 59 sidor och 27 öppna lägen i telefon (360, 390 och 518),
+surfplatta och dator (1366 och 1920), och alla kundmejl. Varje fel nedan syntes för kunden, och de flesta har ett prov i
+`lib/visuellt.test.ts` eller `lib/mejl-utseende.test.ts`.
+
+| Var | Fel | Nu |
+|---|---|---|
+| Bildvisningen på telefonen | "7 / 17" låg på texten "Nyp för att zooma" | räknaren ovanför |
+| Varusidan i 518 px | köpknapp, val och rutor slutade 100 px före kanten | hela bredden |
+| Varusidan på datorn | köpraden 35 px smalare än rutan under | hela bredden |
+| Varusidan | "Kundrecensioner" mittad i 42 px, "Utforska fler avdelningar" till vänster i 30 | till vänster, samma storlek |
+| Kortet | 30-dagarspriset bredvid eller under priset, olika från kort till kort | alltid en egen rad ovanför |
+| Kategorisidan | texten mittad, rubrikerna till vänster, annat typsnitt i h2 | till vänster, två spalter på datorn |
+| Brödsmulan | tre olika avstånd, "kattleksaker" med liten bokstav | ett avstånd, stor bokstav |
+| Överrubrikerna | streck på båda sidor fast texten stod till vänster | ett streck efter, två när den är mittad |
+| Panelerna | två typsnitt i rubriken och tre sorters kryss | en rubrik, ett kryss |
+| Favoriterna | svart "Lägg i varukorgen" | butikens orange, som på varusidan |
+| Köpguiderna | "Kattleksaker 2026" | årtalet räknas ut (`arNu` i `lib/seo/programmatic-templates.ts`) |
+| /sparning och /kontaktaoss | 64 px vitt mellan sista rutan och sidfoten | rakt över |
+| /tack | emojier | butikens ikoner |
+| /villkor/foretag | tabellen utan linjer: "momsRabatt" | `.prose table` |
+| "Läs mer på bloggen" på varusidan | köksöguiden under en smal byrå: namnets första ord räckte, fel guide på ungefär tusen varor | guiden ska länka till varan eller dess kategori, eller ha dess sort i rubriken (`tipsForVara`) |
+| Tal i text | "5 / 000 kr", "212 / cm", "3– / 6 arbetsdagar" på två rader, 554 ställen | hålls ihop |
+| Mått i varunamn | 1 410 varor med bokstaven x ("140 x 91 cm") bredvid 3 239 med "×" | "×" där namnet ritas |
+| Tankstreck och citattecken | "—" på retursidorna, i guiderna och mejlen, "–" på resten; “soffa” och "soffa" | – och ”soffa” |
+| Frågorna som fälls ut | en öppen visade "×", "–" eller "−", och spårningens låg utan kort | "−", i samma kort överallt |
+| Flikarna på varusidan | frågan lika långt från sitt svar som från svaret före | frågan vid sitt svar (`lib/flik-rubriker.ts`) |
+| Köpguiderna på telefonen | fem orange balkar under varandra i jämförelsen, 160 px luft över frågorna och 16 under | knappen till höger, samma luft |
+| Kategorilistan | avdelningen i rubriktypsnittet, underkategorierna i det andra | ett typsnitt |
+| Varukorgen | "Varukorg (1)" bredvid "Mina favoriter" med talet i en bricka | samma bricka (`.panel-antal`) |
+| Formulären | webbläsarens ruta täckte "Bevaka", och felen hade sex olika röda | egen text under fältet, en färg |
+| Kontaktformuläret på datorn | fälten slutade 116 px från kortets kant, 26 på andra sidan | fyller kortet |
+| Mejlen | länkar i löptext understrukna i tre mejl och inte i tre, "kundvagn" i påminnelsen | understrukna (`text.link`), "varukorg" som i butiken |
+| Mina sidor | svart "Lägg i varukorgen" och "Spåra paketet", ett grått plus som blev ett kryss, gata och postort på samma rad | butikens orange, samma tecken som andra frågor, två rader |
+| Inloggningen på telefonen | rutorna slutade 26 px före valet ovanför | samma kant |
+| Loggan i mejlen och bilden när en länk delas | tunn text, och kubens sida var rosa i delningsbilden | butikens feta logga och rubrikens typsnitt |
+| Grönt ("I lager", "Fri frakt", bockarna) | elva nyanser, tre i varukorgens låda | `--gron`, kassans |
+| Spårningens svar | en gammal korallröd kant, och steget paketet är i såg ut som ett fel | `--brand` |
+| Bildvisningen på telefonen | pilarna halvt bakom bilden, krysset vitt på vitt i liggande läge | mörka rundlar ovanpå bilden |
+| Varukorgen på en liggande telefon | huvudet och foten tog hela höjden, varan fick 30 px | hela lådan rullar |
+| Tacksidan | "270 kg" i varans namn i liten grå text | som resten av namnet |
+| Omdömesformuläret | webbläsarens grå "Choose Files", egna fält och en egen knapp | butikens knapp och fält |
+| Offerten | "Antal" och "Summa exkl. moms" ihop, summorna på olika kant | luft, en kant |
+| Köpvägen | 🎉, 🔥 och EU-flaggan, som blir bokstäverna "EU" i Windows | butikens ikoner |
+| Auktionssidan | en ljusfläck gjorde innehållet 73 px bredare än telefonen | klipps i `.a-stage` |
+
+- ☠️ **En `@media`-regel som står FÖRE grundregeln med samma väljare gäller aldrig.** Fem sådana
+  låg i stilen, och alla fem var rättelser för telefonen som ingen hade sett att de inte tog.
+  `lib/visuellt.test.ts` fäller en ny.
+- **Tal hålls ihop av `lib/hart-mellanslag.ts`.** En infosida skickar det den ritar genom
+  `hartNod` (`lib/hart-nod.ts`), en färdig html-text genom `hartHtml`, och ett varunamn ritas med
+  `<NamnText>`. ☠️ Bara det som ritas: JSON-LD, titlar och det som sparas ska stå som det är
+  skrivet. ☠️ `hartNod` når inte in i en komponent: `Villkorstext` anropas därför, `{Villkorstext(…)}`.
+- **Belopp skrivs "1 000 kr".** Mallarna för prissidorna skriver "1000 kr" (så söker folk, och så
+  står det i titeln), och `hartMellanslag` skriver om det där det ritas.
+- **Namnet ändras aldrig i Wix eller i flödena.** `gangertecken` byter x mot × bara där namnet
+  ritas: i `<NamnText>`, i sökförslagen och i texterna. "4x4" rörs inte.
+- **Tankstrecket är kort (–) och citattecknen svenska (”…”) i all text kunden läser.** Provet läser
+  app, components och emails och fäller "—", “ och `&quot;`. Panelen och loggarna är undantagna.
+- **Ett kort förled hålls ihop med sitt ord:** "e-post", "EU-lager" och "IP-adress" i text, "X-rygg"
+  och "LED-list" i varunamn. ☠️ I text bara de tre: tecknet är osynligt men finns i ordet, och ett
+  sökord som "LED-belysning" ska stå som det är skrivet.
+- **Ett formulär säger själv vad som fattas.** `noValidate` på formuläret, texten under fältet i
+  `.cform-fel` och markören i fältet. Webbläsarens ruta följer telefonens språk och lägger sig över
+  knappen.
+- **Panelerna** (meny, korg, favoriter, filter, kategorilista): rubriken är sans 16 px i 700 och
+  krysset `<Kryss />` i en `.panel-kryss`. Aldrig tecknet ✕: telefonen hämtar det ur sitt eget
+  symboltypsnitt.
+- **Mejlens varurader och uppgifter** ritas av `emails/_rader.tsx`, så att alla mejl är lika.
+  Länkarna har `BRAND.cta`: `#E5681F` mot vitt är 3,4:1.
+- ☠️ **Bildritaren (`next/og`) har bara Geist i vanlig vikt och struntar tyst i `fontWeight`.** Ett
+  typsnitt som inte skickas med finns inte. Delningsbilden och mejlloggan får sina ur
+  `lib/bildtypsnitt.ts`: små ttf-delar med bara de bokstäver bilderna använder
+  (`app/typsnitt/LICENS.md`). Byts en text i en bild måste delen göras om, annars fäller provet.
+- **Grönt är `--gron`, rött är `--sale-fill`, orange text är `--brand`.** `--orange` är för ikoner och
+  ytor: som text är den 2,8:1 mot vitt.
+- **Mina sidor och sidor som behöver uppgifter går att se utan konto och order.** Gör en tillfällig
+  sida i `app/` som ritar vyn med påhittade uppgifter (`MinaSidorVy`, `OffertVy`, `ReviewForm`,
+  `TackOrder`), svara på `/api/track` och `/api/medlem/priser` med Playwrights `route.fulfill`,
+  fotografera och ta bort sidan igen. De vyerna hade aldrig setts i en granskning förrän
+  2027-01-01, och många av felen ovan låg där.
+- ☠️ **En väljare som `.rad span` träffar också namnets delar.** `<NamnText>` lägger måttet i en egen
+  `<span class="ihop">`. Skriv `.rad>span`. Det var så "270 kg" blev grått på tacksidan, samma dag
+  som namnet började ritas med `<NamnText>` där.
+- **Prova telefonen på sidan (844 × 390).** Paneler med fast huvud och fot, och bilder med knappar
+  ovanpå, går sönder där först. Regeln för en låg skärm är `@media (max-height:560px)`.
+- ☠️ **Ett helsidesfoto ljuger om Stripes ramar i kassan.** Playwright gör fönstret högre, och
+  kortfältet ritas 90 px brett. Ta vanliga skärmbilder av kassan, och kör den lokalt med Stripes
+  testnyckel: utan nyckel ritas bara reserven mot Wix betalsida.
+- **Två prov att köra i en webbläsare** mot en lokal kopia: `node scripts/delade-tal.cjs <sidor>`
+  (tal som bryts, i tio bredder) och `node scripts/rubriker.cjs 518 <sidor>` (rubriker på samma
+  nivå som ser olika ut på samma sida).

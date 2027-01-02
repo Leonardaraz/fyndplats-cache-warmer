@@ -22,7 +22,8 @@ const { angerblankettPdf, byggVillkorsbilagor, kopvillkorPdf } = await import(".
 const { renderToStaticMarkup } = await import("react-dom/server");
 
 const las = (...delar: string[]) => readFileSync(join(import.meta.dirname, "..", ...delar), "utf8");
-const tatt = (s: string) => s.replace(/\s+/g, "");
+/** Utan mellanrum, och utan det osynliga tecken som håller ihop "3–6" på sidan (lib/hart-mellanslag.ts). */
+const tatt = (s: string) => s.replace(/[\s\u2060]+/g, "");
 
 /** Det som ritats i pdf:en, i ordning. Standardtypsnitten skrivs som WinAnsi i hex. */
 function ritat(pdf: Uint8Array) {

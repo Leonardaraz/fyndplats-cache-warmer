@@ -8,6 +8,7 @@
 // ligger i server-HTML:en.
 import { productCountLabel } from "../lib/rating";
 import { indexGrupper, indexHtml } from "../lib/product-index-html";
+import { hartHtml } from "../lib/hart-mellanslag";
 
 export function ProductIndex({
   products,
@@ -34,7 +35,7 @@ export function ProductIndex({
       </summary>
       {/* Som färdig HTML-sträng, inte som JSX — annars ligger listan en gång
           till, dubbelt så stor, i sidans React-data. Se lib/product-index-html.ts. */}
-      <div className="prodindex-body" dangerouslySetInnerHTML={{ __html: indexHtml(groups) }} />
+      <div className="prodindex-body" dangerouslySetInnerHTML={{ __html: hartHtml(indexHtml(groups)) }} />
     </details>
   );
 }

@@ -171,8 +171,8 @@ describe("köpguiderna: en rad med alla inlägg, lika lätt som förut", () => {
 describe("hjälten", () => {
   it("rubriken bär samma ord i samma ordning som förut", () => {
     const h1 = sida.slice(sida.indexOf("<h1>"), sida.indexOf("</h1>"));
-    assert.equal(h1.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim(), "Fyndplats — Noga utvalda fynd, tryggt köp");
-    assert.match(h1, /<span className="h1-marke">Fyndplats —<\/span>/);
+    assert.equal(h1.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim(), "Fyndplats – Noga utvalda fynd, tryggt köp");
+    assert.match(h1, /<span className="h1-marke">Fyndplats<span className="sr-only"> –<\/span><\/span>/);
     assert.match(h1, /<em>tryggt köp<\/em>/);
   });
 

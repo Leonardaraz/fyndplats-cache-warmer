@@ -9,6 +9,7 @@
 import { useState } from "react";
 import { validateCustomerReview, FELTEXT } from "../lib/customer-review";
 import { IMAGE_FELTEXT, MAX_IMAGES, validateUpload } from "../lib/review-image";
+import { NamnText } from "./namn-text";
 
 interface Vara {
   productId: string;
@@ -190,7 +191,7 @@ function ProduktBlock({ token, vara }: { token: string; vara: Vara }) {
               ? "En av dina bilder kunde inte laddas upp och kom inte med."
               : `${läge.utelamnade} av dina bilder kunde inte laddas upp och kom inte med.`}{" "}
             Texten och betyget är sparade. Vill du försöka igen med bilderna kan du fylla i
-            formuläret en gång till — ditt omdöme uppdateras då i stället för att dubbleras.
+            formuläret en gång till – ditt omdöme uppdateras då i stället för att dubbleras.
           </p>
         ) : null}
       </div>
@@ -205,7 +206,7 @@ function ProduktBlock({ token, vara }: { token: string; vara: Vara }) {
           <img className="rf-img" src={vara.imageUrl} alt="" />
         ) : null}
         <div>
-          <div className="rf-name">{vara.name}</div>
+          <div className="rf-name"><NamnText text={vara.name} /></div>
           {vara.variant ? <div className="rf-variant">{vara.variant}</div> : null}
         </div>
       </div>
@@ -231,23 +232,26 @@ function ProduktBlock({ token, vara }: { token: string; vara: Vara }) {
           (frivilligt – upp till {MAX_IMAGES} st, visa gärna varan i verkligheten)
         </span>
       </label>
-      <input
-        id={`bild-${vara.productId}`}
-        className="rf-input"
-        type="file"
-        multiple
-        accept="image/jpeg,image/png,image/webp"
-        onChange={(e) => {
-          // Kapar vid taket i stället för att avvisa: har kunden markerat fem
-          // bilder är det bättre att ta de tre första än att be hen börja om.
-          const valda = Array.from(e.target.files ?? []).slice(0, MAX_IMAGES);
-          setFiler(valda);
-          setForhandsvisningar((tidigare) => {
-            for (const u of tidigare) URL.revokeObjectURL(u);
-            return valda.map((f) => URL.createObjectURL(f));
-          });
-        }}
-      />
+      <label className="rf-valj">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8h3l1.6-2.5h6.8L17 8h3v11H4zM12 16.5a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" /></svg>
+        {filer.length > 0 ? "Byt bilder" : "Välj bilder"}
+        <input
+          id={`bild-${vara.productId}`}
+          type="file"
+          multiple
+          accept="image/jpeg,image/png,image/webp"
+          onChange={(e) => {
+            // Kapar vid taket i stället för att avvisa: har kunden markerat fem
+            // bilder är det bättre att ta de tre första än att be hen börja om.
+            const valda = Array.from(e.target.files ?? []).slice(0, MAX_IMAGES);
+            setFiler(valda);
+            setForhandsvisningar((tidigare) => {
+              for (const u of tidigare) URL.revokeObjectURL(u);
+              return valda.map((f) => URL.createObjectURL(f));
+            });
+          }}
+        />
+      </label>
       {forhandsvisningar.length > 0 ? (
         <div className="rf-preview">
           {forhandsvisningar.map((url, i) => (
@@ -285,7 +289,7 @@ function ProduktBlock({ token, vara }: { token: string; vara: Vara }) {
         </p>
       ) : null}
 
-      <button className="rf-submit" type="submit" disabled={läge.typ === "skickar"}>
+      <button className="btn btn-primary rf-submit" type="submit" disabled={läge.typ === "skickar"}>
         {/* Räknaren finns för att tre bilder på mobildata tar tiotals sekunder.
             Utan den ser en stum knapp ut som att sidan hängt sig, och kunden
             laddar om mitt i uppladdningen. */}

@@ -5,6 +5,7 @@
 // kvällens mörka ember-läge (components/auction-stage.tsx).
 
 import styles from "../app/fyndauktion/fyndauktion.module.css";
+import { hartMellanslag } from "../lib/hart-mellanslag";
 
 const Ikon = ({ children }: { children: React.ReactNode }) => (
   <span className={styles.stepIcon} aria-hidden="true">
@@ -74,7 +75,7 @@ export function AuctionSteps() {
                 {s.nar}
               </div>
               <h3 className={styles.stepTitle}>{s.rubrik}</h3>
-              <p className={styles.stepText}>{s.text}</p>
+              <p className={styles.stepText}>{hartMellanslag(s.text)}</p>
             </div>
           </li>
         ))}

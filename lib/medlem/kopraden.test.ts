@@ -75,6 +75,6 @@ describe("köpraden visar rutans pris", () => {
     assert.match(sida, /<div className="sticky-buy-price">\{medlemsVisat \? medlemsVisat\.belopp : displayPrice\}<\/div>/);
     assert.match(sida, /\$\{medlemsVisat\.etikett\} · \$\{variantLabel \? fmtDim\(variantLabel\) : name\}/);
     // Utan medlemspris: varans namn och valet, som förut.
-    assert.match(sida, /: variantLabel\s+\? `\$\{name\} · \$\{fmtDim\(variantLabel\)\}`\s+: name\}/);
+    assert.match(sida, /: variantLabel\s+\? `\$\{name\} · \$\{fmtDim\(variantLabel\)\}`\s+: name\)\}/);
   });
 });

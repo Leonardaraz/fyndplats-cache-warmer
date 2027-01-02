@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { linkedPathsInHtml, buildBlogLinkIndex, huvudkategori } from "./blog-link-index.ts";
+import { linkedPathsInHtml, buildBlogLinkIndex, huvudkategori, tipsForVara } from "./blog-link-index.ts";
 
 const post = (slug: string, contentHtml: string, date = "2026-01-01", title = slug) => ({
   slug,
@@ -111,4 +111,44 @@ test("huvudkategorin är den inlägget länkar mest till, och den första vid li
   assert.equal(huvudkategori(l("elkaminer") + l("vaggkaminer")), "elkaminer");
   assert.equal(huvudkategori('<a href="/produkt/a">x</a>'), "");
   assert.equal(huvudkategori(""), "");
+});
+
+// "Läs mer på bloggen" på varusidan (2027-01-01). Tipset vilade på varunamnets första ord:
+// "Smal vit byrå" fick köksöguiden ("smal köksvagn"), "Elektrisk korvfyllare" fick "Nytt för
+// garaget" och "Runt soffbord" massagepistolerna. Ungefär tusen varor hade fel guide.
+const kat = (...s: string[]) => s.map((k) => `<a href="/kategori/${k}">x</a>`).join("");
+const BLOGG = [
+  { title: "Köksö 2027 – köpguide till köksöar på hjul och smala köksvagnar", slug: "kokso", date: "2026-12-26", contentHtml: kat("koksoar-koksvagnar", "matbord-stolar") },
+  { title: "Växthus 2027 – köpguide till växthus i polykarbonat", slug: "vaxthus", date: "2026-12-26", contentHtml: kat("vaxthus") + '<a href="/produkt/mitt-vaxthus">x</a>' },
+  { title: "Dieselvärmare – så väljer du rätt", slug: "dieselvarmare", date: "2026-09-01", contentHtml: kat("dieselvarmare") },
+  { title: "Fyndkalendern 2027 – årets datum", slug: "fyndkalendern-2027", date: "2026-12-20", contentHtml: kat("vaxthus", "koksoar-koksvagnar", "a", "b", "c", "d") },
+  { title: "Halloweendekoration 2026 – köpguide", slug: "halloweendekoration-kopguide", date: "2026-09-20", contentHtml: kat("dekoration-prydnad") },
+  { title: "Mobilförbudet är den lätta delen", slug: "mobilforbudet", date: "2026-08-01", contentHtml: kat("leksaker") },
+];
+const tips = (vara: Partial<{ slug: string; namn: string; kategorier: string[]; jul: boolean }>) =>
+  tipsForVara(buildBlogLinkIndex(BLOGG), BLOGG, { slug: "x", namn: "", kategorier: [], jul: false, ...vara }).map((t) => t.slug);
+
+test("☠️ ett beskrivande ord i namnet ger inget tips", () => {
+  for (const namn of ["Smal vit byrå med runda knoppar", "Elektrisk korvfyllare 12 liter", "Runt soffbord 2-pack", "Två väggmonterade sängbord", "Mobil arbetsbänk", "12 hyllkonsoler"])
+    assert.deepEqual(tips({ namn, kategorier: ["byraer"] }), [], namn);
+});
+
+test("guiden som handlar om varans kategori föreslås, den djupaste först", () => {
+  assert.deepEqual(tips({ namn: "Rullvagn i trä", kategorier: ["koksoar-koksvagnar", "kok-husgerad"] }), ["kokso"]);
+  // En guide som länkar till många kategorier handlar inte om någon av dem.
+  assert.deepEqual(tips({ namn: "Foliehus", kategorier: ["vaxthus"] }), ["vaxthus"]);
+});
+
+test("en guide som länkar till varan själv kommer först", () => {
+  assert.deepEqual(tips({ slug: "mitt-vaxthus", namn: "Dieselvärmare", kategorier: ["matbord-stolar"] }), ["vaxthus", "kokso"]);
+});
+
+test("varans sort i guidens rubrik räcker, också böjd", () => {
+  assert.deepEqual(tips({ namn: "Dieselvärmare 5 kW", kategorier: ["bil-slap"] }), ["dieselvarmare"]);
+  assert.deepEqual(tips({ namn: "Köksvagn 53 cm", kategorier: ["vinstall"] }), ["kokso"]);
+});
+
+test("jul och halloween föreslås bara på varor i den avdelningen", () => {
+  assert.deepEqual(tips({ namn: "Väggdekoration", kategorier: ["dekoration-prydnad"] }), []);
+  assert.deepEqual(tips({ namn: "Pumpa", kategorier: ["dekoration-prydnad"], jul: true }), ["halloweendekoration-kopguide"]);
 });

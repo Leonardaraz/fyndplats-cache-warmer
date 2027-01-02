@@ -37,7 +37,7 @@ test("☠️ ingen rabattkod skapas längre, bara återkallas", () => {
 
 test("påminnelsen går en timme efter korgen, och vagnen är klar efter den", () => {
   assert.match(flode, /export const PAMINNELSE_EFTER_MS = 1 \* ONE_HOUR_MS;/);
-  assert.match(flode, /const subject = 'Du glömde något i kundvagnen';/);
+  assert.match(flode, /const subject = 'Du glömde något i varukorgen';/);
   assert.match(flode, /const result = await sendStep1\(cart\);\s+await sattStatus\(cart\.id, 'done'\);\s+return result;/);
   // Inget nästa steg schemaläggs.
   assert.doesNotMatch(flode, /sattNastaSteg|nextStep: 2|nextStep: 3/);

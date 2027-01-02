@@ -5,6 +5,7 @@ import { SKRYMMANDE_RETURKOSTNAD } from "../../lib/retur-frakt";
 import { ELAVFALL_MEJL, ELAVFALL_RUBRIK, ELAVFALL_TEXT } from "../../lib/elavfall";
 import { Ikon, Svg } from "../../components/villkor-ikoner";
 import s from "./returer.module.css";
+import { hartNod } from "../../lib/hart-nod";
 
 // Returer (2026-09-30). Samma designspråk som /omoss: hero, faktarad, korta
 // punkter överst och stegen som kort. Villkoren står ordagrant som förut; de
@@ -31,7 +32,7 @@ const breadcrumbLd = {
 const MEJL = "info@fyndplats.com";
 
 export default function Returer() {
-  return (
+  return hartNod(
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbLd) }} />
 
@@ -144,12 +145,12 @@ export default function Returer() {
             <li>
               <span className="om-tid-nar">Steg 2</span>
               <h3>Packa produkten säkert</h3>
-              <p>Använd originalförpackningen när det går — den skyddar varan bäst på vägen tillbaka. Lägg med en lapp med ditt ordernummer och namn så vi kan koppla returen rätt.</p>
+              <p>Använd originalförpackningen när det går – den skyddar varan bäst på vägen tillbaka. Lägg med en lapp med ditt ordernummer och namn så vi kan koppla returen rätt.</p>
             </li>
             <li>
               <span className="om-tid-nar">Steg 3</span>
               <h3>Skicka tillbaka paketet</h3>
-              <p>{RETURADRESS_NAR} <strong>Returfrakten betalas av kunden</strong> och blir en utrikesfrakt — du bokar själv hos valfri transportör som tar emot varans storlek och vikt. Vi rekommenderar <strong>spårbar leverans</strong> så du har bevis på avsändning.</p>
+              <p>{RETURADRESS_NAR} <strong>Returfrakten betalas av kunden</strong> och blir en utrikesfrakt – du bokar själv hos valfri transportör som tar emot varans storlek och vikt. Vi rekommenderar <strong>spårbar leverans</strong> så du har bevis på avsändning.</p>
               <p className={s.liten}>{SKRYMMANDE_RETURKOSTNAD}</p>
             </li>
             <li>
@@ -214,7 +215,7 @@ export default function Returer() {
       <section className="om-slut">
         <div className={`container om-slut-inner ${s.slut}`}>
           <h2>Frågor om en retur?</h2>
-          <p>Mejla <a href="mailto:info@fyndplats.com">info@fyndplats.com</a> — vi svarar normalt inom 24 timmar på vardagar.</p>
+          <p>Mejla <a href="mailto:info@fyndplats.com">info@fyndplats.com</a> – vi svarar normalt inom 24 timmar på vardagar.</p>
           <div className="om-cta">
             <a className="btn btn-primary" href="/angra-kop">Ångra köp</a>
             <a className="btn om-btn-ljus" href="/kopvillkor">Köpvillkor</a>

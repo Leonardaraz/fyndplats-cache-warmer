@@ -389,5 +389,5 @@ test("sökrutan: panelen slutar ovanför tangentbordet, och bokstaven ritas för
   assert.match(ruta, /await new Promise<void>\(\(klar\) => setTimeout\(klar, 0\)\);\s+if \(senaste\.current !== val\) return;/);
   // Krysset är 44 px att träffa, och fotens knapp högre på pekskärm.
   assert.match(css, /\.search-rensa::after\{content:"";position:absolute;inset:-8px\}/);
-  assert.match(css, /@media \(pointer:coarse\)\{[^}]*\}\.sugg-all\{padding-top:14px;padding-bottom:14px\}\}/);
+  assert.match(css, /@media \(pointer:coarse\)\{\.sugg-all\{padding-top:14px;padding-bottom:14px\}\}/);
 });

@@ -36,7 +36,13 @@
 .villkor p.utlosare { margin: 0; max-width: 70ch }
 .perioder { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px }
 .kort { padding: 26px 24px; border: 1px solid var(--line); border-radius: var(--r-md); background: #fff }
-.period { border-top: 3px solid var(--orange) }
+/* Samma streck som på stegen (.om-tid li i app/globals.css). En tjock överkant böjde sig
+   runt hörnen, så att två sorters kort stod på samma sida. */
+.period { position: relative }
+.period::before {
+  content: ""; position: absolute; left: 24px; right: 24px; top: 0; height: 3px;
+  border-radius: 0 0 3px 3px; background: var(--brand); opacity: .85;
+}
 .range {
   display: inline-block; font-size: var(--text-xs); font-weight: 800; letter-spacing: .14em;
   text-transform: uppercase; color: var(--brand); margin-bottom: 8px;

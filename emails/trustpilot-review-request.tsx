@@ -42,7 +42,7 @@ export default function TrustpilotReviewRequestEmail({
 }: TrustpilotReviewRequestProps) {
   const greeting = firstName ? `Hej ${firstName}!` : "Hej!";
   const productLine = productName
-    ? `Vi hoppas att du är nöjd med din ${productName}.`
+    ? `Vi hoppas att du är nöjd med ditt köp av ${productName}.`
     : "Vi hoppas att du är nöjd med ditt köp.";
 
   return (

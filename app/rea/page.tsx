@@ -10,6 +10,7 @@ import { iRean, reanLede, reaPagar, rejaltForst } from "../../lib/mellandagsrea"
 import { aktivtTema, TEMA_PROV } from "../../lib/sasongstema";
 import { ReaSkylt, ReaSno } from "../../components/rea-skylt";
 import { REA_TITLE, REA_H1, REA_INTRO, REA_META_DESC, reaLede, saleProducts } from "../../lib/rea";
+import { hartNod } from "../../lib/hart-nod";
 
 // ISR 1 h — samma takt som /alla-produkter, /kategori och sitemapen. Rean byts
 // inte oftare än katalogen i övrigt, och sidan får inte vara dynamisk: den
@@ -59,7 +60,7 @@ export default async function Rea() {
     numberOfItems: list.length,
   };
 
-  return (
+  return hartNod(
     <div className={rean ? "har-rea" : undefined}>
     <div className="alla-prod">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(breadcrumbLd) }} />
@@ -106,7 +107,7 @@ export default async function Rea() {
           ) : (
             <div className="prog-intro">
               <p>
-                Just nu har vi inga nedsatta varor. Kika in igen om några dagar — eller
+                Just nu har vi inga nedsatta varor. Kika in igen om några dagar – eller
                 bläddra i <a href="/alla-produkter">hela sortimentet</a> under tiden.
               </p>
             </div>

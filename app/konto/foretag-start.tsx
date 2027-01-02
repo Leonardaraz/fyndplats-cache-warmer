@@ -217,7 +217,7 @@ export function ForetagStart({ inloggad, fel }: { inloggad: boolean; fel?: strin
           </p>
           <div className={s.klartKnappar}>
             {slut.knappar.map((k, i) => (
-              <Link prefetch={false} key={k.href + k.text} href={k.href} className={i === 0 ? `btn btn-primary ${s.knapp}` : s.utknapp}>
+              <Link prefetch={false} key={k.href + k.text} href={k.href} className={`btn ${i === 0 ? "btn-primary" : "btn-ghost"} ${s.knapp}`}>
                 {k.text}
               </Link>
             ))}

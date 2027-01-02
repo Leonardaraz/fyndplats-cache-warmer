@@ -52,11 +52,13 @@ export default function GlobalError({
               style={{
                 padding: "12px 22px",
                 borderRadius: 999,
-                border: "none",
+                border: "1px solid #C2410C",
                 background: "#C2410C",
                 color: "#fff",
+                fontFamily: "inherit",
                 fontWeight: 600,
                 fontSize: 15,
+                lineHeight: 1.4,
                 cursor: "pointer",
               }}
             >
@@ -69,8 +71,10 @@ export default function GlobalError({
                 borderRadius: 999,
                 border: "1px solid #e7e5e4",
                 color: "#1c1917",
+                fontFamily: "inherit",
                 fontWeight: 600,
                 fontSize: 15,
+                lineHeight: 1.4,
                 textDecoration: "none",
               }}
             >

@@ -17,6 +17,7 @@ import { attachRatings } from "../lib/review-aggregates";
 import { kategoriIMening } from "../lib/kategori-i-mening";
 import { ProgSchemas, ProgHero, ProgCrossLinks } from "./programmatic";
 import { PrisFler } from "./pris-fler";
+import { hartNod } from "../lib/hart-nod";
 
 export async function priceTierStaticParams(price: number): Promise<{ category: string }[]> {
   const params = await getValidPriceTierParams();
@@ -57,7 +58,7 @@ export async function PriceTierPage({ price, category }: { price: number; catego
   const helaListan = await resolvePriceTierList(price, category);
   const flerKvar = Math.max(0, (helaListan?.length ?? 0) - produkter.length);
 
-  return (
+  return hartNod(
     <>
       <ProgSchemas schemas={view.schemas} />
 

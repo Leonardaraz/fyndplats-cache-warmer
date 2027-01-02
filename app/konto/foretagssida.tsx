@@ -14,7 +14,7 @@ export function Foretagssida({ inne, fel }: { inne: boolean; fel?: string | null
         <div className={`${s.inloggYta} ${s.foretagYta}`}>
           <div>
             {inne ? null : <Kontotyp aktiv="foretag" />}
-            <p className={s.ogonbryn}>Fyndplats företag</p>
+            <div className="eyebrow">Fyndplats företag</div>
             <h1 className={`${s.rubrik} ${s.display}`}>Skapa företagskonto</h1>
             <p className={s.ingress}>
               Handla till företaget med priser exklusive moms och rabatt som växer med ordern. Det tar ett par minuter, och bolag

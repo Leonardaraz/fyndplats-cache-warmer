@@ -17,6 +17,7 @@ import { lasSokmarke, medSokmarke, utanSokmarke, type Sokmarke } from "../lib/so
 import { arPil, nastaIRutnat } from "../lib/sok-tangenter";
 import type { Fonster } from "../lib/sidminne";
 import { KategoriBild } from "./kategori-bild";
+import { gangertecken } from "../lib/hart-mellanslag";
 
 // Hur många förslag vi visar (sökträffar + tomt-fält-lägets populära). 7, inte
 // 8: på mobil täckte Safaris bottenmeny "Visa alla resultat"-knappen när listan
@@ -943,19 +944,19 @@ export function SearchBox({ onNavigate, helskarm = false, bred = false }: {
       return null;
     }
     // Antalet står med när det finns fler träffar än listan visar.
-    if (showing.length > 0) return alla(totalt > showing.length ? <>Visa alla {totalt} resultat för “{term}” →</> : <>Visa alla resultat för “{term}” →</>);
+    if (showing.length > 0) return alla(totalt > showing.length ? <>Visa alla {totalt} resultat för ”{term}” →</> : <>Visa alla resultat för ”{term}” →</>);
     if (soker) return <div className="sugg-empty">Söker…</div>;
     // Inga varor i namnet, men en kategori ovanför: säg det utan att låta som en återvändsgränd.
-    if (!laddar && !indexFel && kategorier.length > 0) return <div className="sugg-empty">Inga varor har “{term}” i namnet. Titta i kategorin ovan.</div>;
-    if (laddar) return <><div className="sugg-empty">Söker…</div>{alla(<>Visa alla resultat för “{term}” →</>)}</>;
+    if (!laddar && !indexFel && kategorier.length > 0) return <div className="sugg-empty">Inga varor har ”{term}” i namnet. Titta i kategorin ovan.</div>;
+    if (laddar) return <><div className="sugg-empty">Söker…</div>{alla(<>Visa alla resultat för ”{term}” →</>)}</>;
     if (indexFel) {
-      return <><div className="sugg-empty">Förslagen kunde inte laddas just nu.</div>{alla(<>Sök efter “{term}” i hela butiken →</>)}</>;
+      return <><div className="sugg-empty">Förslagen kunde inte laddas just nu.</div>{alla(<>Sök efter ”{term}” i hela butiken →</>)}</>;
     }
     // Utan träff: säg vad som gick att göra i stället, och visa vägarna vidare.
     return (
       <div className="sugg-empty">
-        {harPris(pris) ? <>Inga produkter {prisText(pris)} matchade “{pris.fraga}”.</> : <>Inga produkter matchade “{term}”.</>}
-        <span className="sugg-tips">{harPris(pris) ? "Sök utan priset för att se alla." : "Prova ett kortare ord eller varans typ, till exempel “fåtölj”."}</span>
+        {harPris(pris) ? <>Inga produkter {prisText(pris)} matchade ”{pris.fraga}”.</> : <>Inga produkter matchade ”{term}”.</>}
+        <span className="sugg-tips">{harPris(pris) ? "Sök utan priset för att se alla." : "Prova ett kortare ord eller varans typ, till exempel ”fåtölj”."}</span>
         <span className="sugg-vagar">
           <a href="/butik">Se alla kategorier</a>
           <a href="/kontaktaoss">Fråga oss om varan</a>
@@ -982,7 +983,8 @@ export function SearchBox({ onNavigate, helskarm = false, bred = false }: {
     if (i < 0) return <>{f.slice(0, start)}<b>{f.slice(start)}</b></>;
     return <>{f.slice(0, start)}{i > start && <b>{f.slice(start, i)}</b>}{f.slice(i, i + sistaOrdet.length)}<b>{f.slice(i + sistaOrdet.length)}</b></>;
   };
-  const highlight = (name: string) => {
+  const highlight = (rakt: string) => {
+    const name = gangertecken(rakt);
     if (!ordRe) return name;
     const delar = motor && markOrd.length > 0 ? motor.markeraTraffar(name, markOrd) : name.split(ordRe);
     if (delar.length === 1) return name;
@@ -994,7 +996,7 @@ export function SearchBox({ onNavigate, helskarm = false, bred = false }: {
   // ☠️ Märkets rubrik är kortare i sökläget: där delar den rad med "Visa alla",
   // och den långa kapades till "Säljs som Homcom hos prisjä…" på en telefon
   // (mätt på förhandsbygget 2026-11-26, 393 px).
-  const varuRubrik = visar ? `Visar “${visar}”` : marke ? (rutnat ? `Säljs som ${marke}` : `Säljs som ${marke} hos prisjämförelsesajterna`) : liknande ? "Närmast i stavning" : harPris(pris) ? `Varor ${prisText(pris)}` : "Varor";
+  const varuRubrik = visar ? `Visar ”${visar}”` : marke ? (rutnat ? `Säljs som ${marke}` : `Säljs som ${marke} hos prisjämförelsesajterna`) : liknande ? "Närmast i stavning" : harPris(pris) ? `Varor ${prisText(pris)}` : "Varor";
 
   // Vad en skärmläsare får höra när listan ändras: antalet, och vilket ord
   // det gäller när det inte är det som står i rutan.

@@ -191,7 +191,7 @@ describe("Om produkten: första stycket syns, resten bakom Läs mer", () => {
     assert.match(vy, /<h2>Om produkten<\/h2>/);
     assert.doesNotMatch(vy, /<h2>Beskrivning<\/h2>/);
     assert.match(vy, /hidden=\{!helaBeskrivningen\}/);
-    assert.match(vy, /dangerouslySetInnerHTML=\{\{ __html: beskrivning\.resten \}\}/);
+    assert.match(vy, /dangerouslySetInnerHTML=\{\{ __html: hartHtml\(beskrivning\.resten\) \}\}/);
     assert.match(vy, /aria-controls="pdp-om-resten"/);
     // Måtten står före beskrivningen.
     assert.ok(vy.indexOf("<MattSektion") > -1 && vy.indexOf("<MattSektion") < vy.indexOf("<h2>Om produkten</h2>"));
@@ -310,7 +310,7 @@ describe("produktsidans övriga ändringar", () => {
   });
 
   it("☠️ hela namnet finns kvar i rubriken, JSON-LD och brödsmulan", () => {
-    assert.match(vy, /<h1>\{name\}<\/h1>/);
+    assert.match(vy, /<h1><NamnText text=\{name\} \/><\/h1>/);
     const sida = las("app", "produkt", "[slug]", "page.tsx");
     assert.match(sida, /name: p\.name,/);
     assert.match(sida, /position: breadcrumbItems\.length \+ 1, name: p\.name/);
