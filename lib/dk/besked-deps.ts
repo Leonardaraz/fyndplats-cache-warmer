@@ -14,7 +14,7 @@ export function beskeddeps(): Beskeddeps {
       const { varor, priser } = await butik;
       const vara = varor.get(v);
       const variant = vara?.varianter.find((x) => x.id === t) ?? (vara?.varianter.length === 1 ? vara.varianter[0] : undefined);
-      return vara && variant ? { navn: vara.namn, adresse: vara.adress, valg: variant.val.join(", "), lager: variantPris(priser.get(v), variant.id).lager } : null;
+      return vara && variant ? { navn: vara.namn, adresse: vara.adress, valg: variant.val.filter(Boolean).join(", "), lager: variantPris(priser.get(v), variant.id).lager } : null;
     },
     gem: async (r) => spara(K_DK.ventende, r._id, { ...r }),
     alle: async () => (await allaRader(K_DK.ventende)) as unknown as Venter[],

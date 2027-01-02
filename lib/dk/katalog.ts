@@ -317,7 +317,7 @@ export function raknaKurv(begaran: unknown, k: Pick<Katalog, "varor" | "priser">
       t: r.t,
       namn: vara.namn,
       adress: vara.adress,
-      val: variant.val,
+      val: variant.val.filter(Boolean),
       ...(bild ? { bild } : {}),
       prisOre: pris === null ? 0 : oreAv(pris),
       ...(medlem !== null && normal !== null ? { foerOre: oreAv(normal) } : {}),

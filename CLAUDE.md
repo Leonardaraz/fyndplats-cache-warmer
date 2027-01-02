@@ -10786,6 +10786,12 @@ Kör den lokalt: `NEXT_PUBLIC_LAND=DK DK_DATA=<json-fil> npx next build
 - Varan och kategorin leder till guiden om dem (`guiderOm` i `lib/dk/blog.ts`): bara guider
   som själva länkar till kategorin, den med kategorin som huvudämne först. En avdelning
   samlar sina kategoriers guider. Ny guide, ny länk: inget att fylla i.
+- ☠️ **Flödena är 25–30 MB och skickades i ett stycke.** Hos Vercel kommer ett svar över
+  4,5 MB bara fram om det strömmas. Rutten strömmar och sparar kopian i tre timmar, som den
+  andra butikens (`lib/feed/prisjakt-svar.ts`, `kopiesvar.ts`), och sidkartan strömmas också.
+  Saknas en enstaka vara när flödet byggs hoppas den över. Saknas fler än en procent skickas
+  inget: läsaren behåller hellre det förra.
+- Ett tomt val på en variant behåller sin plats, annars blir storleken till färgen.
 
 ## Bloggen: ny lista och nya inlägg (Leonard 2026-12-26)
 

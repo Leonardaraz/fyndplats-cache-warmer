@@ -47,7 +47,9 @@ export const tillBild = (v: unknown): Bild[] => {
 const tillVariant = (v: unknown): Variant[] => {
   const x = rad(v);
   const bild = heltal(x.bild);
-  return text(x.id) ? [{ id: text(x.id), val: texter(x.val).map(rensNavn), ...(bild !== undefined ? { bild } : {}) }] : [];
+  // Et tomt valg beholder sin plads: ellers bliver størrelsen til farven.
+  const val = lista(x.val).map(text);
+  return text(x.id) ? [{ id: text(x.id), val: val.some(Boolean) ? val.map(rensNavn) : [], ...(bild !== undefined ? { bild } : {}) }] : [];
 };
 const tillVal = (v: unknown): Val[] => {
   const x = rad(v);

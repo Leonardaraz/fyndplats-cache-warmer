@@ -138,8 +138,8 @@ export function vareSchema(v: Vararad, p: Prisrad | undefined, s: { lage: Lage; 
     hasVariant: v.varianter.map((x) => ({
       "@type": "Product",
       sku: x.id,
-      name: `${v.namn}, ${x.val.join(", ")}`,
-      description: `${v.beskrivning} ${v.val.map((a, i) => `${a.namn}: ${x.val[i] ?? ""}`).join(", ")}.`,
+      name: [v.namn, ...x.val].filter(Boolean).join(", "),
+      description: [v.beskrivning, v.val.flatMap((a, i) => (x.val[i] ? [`${a.namn}: ${x.val[i]}`] : [])).join(", ")].filter(Boolean).join(" ").replace(/([^.!?])$/, "$1."),
       ...Object.fromEntries(v.val.flatMap((a, i) => (egenskab(a.namn) && x.val[i] ? [[egenskab(a.namn), x.val[i]]] : []))),
       image: bildIStorlek(v.bilder[x.bild ?? 0] ?? v.bilder[0], 1200),
       // Siden vælger varianten ud fra ?variant=, samme adresse som i flødet.

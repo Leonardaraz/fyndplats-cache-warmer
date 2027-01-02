@@ -80,3 +80,26 @@ test("llms.txt berättar vad butiken är, på danska", () => {
   assert.ok(t.includes("[Borde](https://www.fyndplats.dk/kategori/borde)"));
   assert.equal(/[äö]/.test(t), false);
 });
+
+test("☠️ en vare, der mangler, mens flødet bygges, vælter ikke hele flødet, men et halvt flød sendes aldrig", () => {
+  const [id, v] = [...k.varor][0];
+  const kort = k.kort.get(id)!;
+  const mange = (antal: number, mangler: number) => ({
+    ...k,
+    kort: new Map(Array.from({ length: antal }, (_, i) => [`v${i}`, { ...kort, id: `v${i}` }] as const)),
+    varor: new Map(Array.from({ length: antal - mangler }, (_, i) => [`v${i}`, { ...v, _id: `v${i}` }] as const)),
+    priser: new Map(Array.from({ length: antal }, (_, i) => [`v${i}`, k.priser.get(id)!] as const)),
+  });
+  const raekker = (x: string) => new Set([...x.matchAll(/<g:item_group_id>([^<]+)</g)].map((m) => m[1])).size || (x.match(/<item>/g) ?? []).length;
+  const hel = raekker(flode(mange(400, 0), "oppen", "google")!);
+  assert.ok(raekker(flode(mange(400, 2), "oppen", "google")!) < hel, "to færre");
+  assert.throws(() => flode(mange(400, 300), "oppen", "google"), /mangler 300 af 400/, "Google beholder hellere det forrige flød");
+});
+
+test("en variant uden værdi for et valg får hverken et tomt led i titlen eller et tomt felt", () => {
+  const [id, v] = [...k.varor][0];
+  const tom = { ...k, varor: new Map(k.varor).set(id, { ...v, val: [{ namn: "Farve", varden: [{ namn: "Sort" }] }, { namn: "Størrelse", varden: [{ namn: "80 cm" }] }], varianter: v.varianter.map((x) => ({ ...x, val: [""] })) }) };
+  const x = flode(tom, "oppen", "google")!;
+  assert.ok(x.includes(`<g:title>${v.namn.replace("&", "&amp;")}</g:title>`));
+  assert.doesNotMatch(x, /<g:(?:color|size)><\/g|undefined/);
+});

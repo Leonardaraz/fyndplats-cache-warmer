@@ -94,3 +94,12 @@ test("hreflang på den danska sidan: bara när butiken är öppen", () => {
     languages: { "sv-SE": "https://www.fyndplats.se/produkt/bord-se-1", "da-DK": "https://www.fyndplats.dk/produkt/bord-1" },
   });
 });
+
+test("en variant uden navngivet valg får hverken et tomt led eller en tom egenskab", () => {
+  const s = vareSchema({ ...vara, val: [{ namn: "Farve", varden: [{ namn: "Sort" }] }, { namn: "Størrelse", varden: [{ namn: "40 cm" }] }], varianter: [{ id: "a", val: ["", "40 cm"] }, { id: "b", val: [] }] }, pris, { lage: "oppen", returdage: 30 }) as Record<string, unknown>;
+  const [a, b] = s.hasVariant as Record<string, unknown>[];
+  assert.equal(a.name, `${vara.namn}, 40 cm`);
+  assert.equal(a.description, `${vara.beskrivning} Størrelse: 40 cm.`);
+  assert.equal(b.name, vara.namn);
+  assert.equal(b.description, vara.beskrivning);
+});

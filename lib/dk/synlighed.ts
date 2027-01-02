@@ -57,8 +57,13 @@ const AXLER: Record<string, string> = { farve: "color", mål: "size", størrelse
 export function flode(b: Butik, lage: Lage, navn: Flodesnavn): string | null {
   if (lage !== "oppen") return null;
   const poster: string[] = [];
+  // Kortene og varernes rækker læses hver for sig, så en vare, der kommer til eller fjernes
+  // imens, kan mangle. Et halvt flød sendes aldrig: så hellere en fejl, for Google beholder det forrige.
+  const mangler = [...b.kort.keys()].filter((id) => !b.varor.has(id)).length;
+  if (mangler > 3 && mangler > b.kort.size * 0.01) throw new Error(`Flødet mangler ${mangler} af ${b.kort.size} varer.`);
   for (const kort of b.kort.values()) {
-    const v = b.varor.get(kort.id)!;
+    const v = b.varor.get(kort.id);
+    if (!v) continue;
     const kategori = b.kategorier.get(v.kategori);
     const afdeling = kategori?.avdelning ? b.kategorier.get(kategori.avdelning) : undefined;
     for (const x of v.varianter) {
@@ -68,7 +73,7 @@ export function flode(b: Butik, lage: Lage, navn: Flodesnavn): string | null {
       const flere = v.bilder.filter((y) => y.id !== billede.id).slice(0, 8);
       const felter: [string, string][] = [
         ["id", x.id],
-        ["title", [v.namn, ...x.val].join(", ").slice(0, 150)],
+        ["title", [v.namn, ...x.val].filter(Boolean).join(", ").slice(0, 150)],
         ["description", v.beskrivning],
         ["link", absolut(`/produkt/${v.adress}${v.varianter.length > 1 ? `?variant=${x.id}` : ""}`)],
         ["image_link", bildIStorlek(billede, 1200)],
@@ -82,7 +87,7 @@ export function flode(b: Butik, lage: Lage, navn: Flodesnavn): string | null {
         ["identifier_exists", "no"],
         ["product_type", [afdeling?.namn, kategori?.namn].filter(Boolean).join(" > ")],
         ...(v.varianter.length > 1 ? ([["item_group_id", v._id]] as [string, string][]) : []),
-        ...v.val.flatMap((a, i): [string, string][] => (AXLER[a.namn.toLowerCase()] ? [[AXLER[a.namn.toLowerCase()], x.val[i]]] : [])),
+        ...v.val.flatMap((a, i): [string, string][] => (AXLER[a.namn.toLowerCase()] && x.val[i] ? [[AXLER[a.namn.toLowerCase()], x.val[i]]] : [])),
         ...(v.paket?.kg ? ([["shipping_weight", `${v.paket.kg} kg`]] as [string, string][]) : []),
       ];
       poster.push(

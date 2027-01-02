@@ -69,3 +69,10 @@ test("kategorins egen bild följer med, och en trasig bild gör inget", () => {
   assert.equal(tillKategori({ ...k, bild: { id: "a.jpg" } })!.bild, undefined);
   assert.equal(tillKategori(k)!.bild, undefined);
 });
+
+test("et tomt valg beholder sin plads, så størrelsen ikke bliver til farven", () => {
+  const med = (val: unknown) => tillVara({ ...hel, varianter: [{ id: "v1", val }] })?.varianter[0].val;
+  assert.deepEqual(med(["", "205 cm"]), ["", "205 cm"]);
+  assert.deepEqual(med([""]), [], "ingen valg er ingen valg");
+  assert.deepEqual(med(undefined), []);
+});
