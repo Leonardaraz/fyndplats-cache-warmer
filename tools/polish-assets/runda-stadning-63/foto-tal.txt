@@ -1,0 +1,4 @@
+# <kort> <tal> <vad som lästes av eller räknades>
+5191b883 324 bredden 3240 mm omräknad till cm, som i sidans tidigare namn
+84fc14d3 259,5 längsta sidan 2595 mm omräknad till cm
+84fc14d3 260 valets namn, 259,5 cm avrundat
