@@ -1965,3 +1965,9 @@ Verktygsvagnarna #854 och #856 (mergade till `main` 2026-11-02 av en annan sessi
 - `71aab641` `71676ad7` stolpankare: engelsk text på alla bilder.
 - `2b9f51ec` degblandare: ingen spänning angiven i källan eller på bilderna.
 
+
+## Utkast som hålls efter genomgången 2027-01-02
+
+- `b49c58fa` tjocklekshyvel: AI-märkta säljbilder, bara tre rena.
+- `ba735be1` `c64a3622` slushmaskiner: ingen spänning angiven i källan eller på bilderna.
+- `c80f1c74` `f5a07662` `11a61abe` utkasten har inga bilder.
