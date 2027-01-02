@@ -6558,6 +6558,23 @@ produktsidan, söket, auktionen och kontot föll alla, med felet i
 - Förhandsbyggen ligger bakom Vercels skydd, så en riktig telefon når en
   rättelse först på www efter mergen. Före mergen: härma felet i Chromium.
 
+### ☠️ En bakåtblick i ett mönster stoppade spårningssidan (2026-12-05 till 2027-01)
+
+`(?<!…)` och `(?<=…)` är ett syntaxfel i Safari före 16.4, och hela filen faller
+när den läses. `lib/track-i18n.ts` fick en den 5 december. Spårningssidan i
+webbläsaren använde en enda funktion därifrån, sorteringen av händelserna, och
+fick hela frastabellen på köpet. Sidan syntes, men "Spåra paket" gjorde
+ingenting (härmat i Chromium 2027-01-02).
+
+- Sorteringen ligger i en egen fil, `lib/track-ordning.ts`. Frastabellen
+  stannar på servern.
+- `lib/tidsgrans-signal.test.ts` går importerna från varje fil med
+  `"use client"`, och från arbetare som startas med `new Worker`, och fäller på
+  en bakåtblick och på funktioner som kom med Safari 16 eller senare. Två
+  undantag står med skäl i provet.
+- **Så härmas det:** svara med en trasig fil för varje klientfil som har en
+  bakåtblick (Playwright `route` på `/_next/static/**`), och använd sidan.
+
 ### Safari före 15 kan inte `aspect-ratio`: listorna stod utan bilder
 
 Samma prov på iPhone 12 med iOS 14.7 visade nästa fel. Produktkortens platta

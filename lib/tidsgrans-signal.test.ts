@@ -41,6 +41,8 @@ function importer(fil: string, t: string): string[] {
   for (const m of kod.matchAll(/(?:^|\n)\s*(?:import|export)\s+(type\s+)?[^;"']*?from\s+["']([^"']+)["']/g)) if (!m[1]) spec.push(m[2]);
   for (const m of kod.matchAll(/(?:^|\n)\s*import\s+["']([^"']+)["']/g)) spec.push(m[1]);
   for (const m of kod.matchAll(/import\(\s*["']([^"']+)["']\s*\)/g)) spec.push(m[1]);
+  // En arbetare (new Worker) laddas som en egen fil i webbläsaren.
+  for (const m of kod.matchAll(/new URL\(\s*["']([^"']+)["']\s*,\s*import\.meta\.url/g)) spec.push(m[1]);
   const ut: string[] = [];
   for (const s of spec) {
     const bas = s.startsWith("@/") ? join(ROT, s.slice(2)) : s.startsWith(".") ? resolve(dirname(fil), s) : null;
@@ -108,8 +110,40 @@ describe("tidsgransSignal", () => {
   });
 });
 
+const { filer, starter } = klientnabara();
+
+// ☠️ En bakåtblick i ett mönster är ett syntaxfel i Safari före 16.4, och hela filen faller när
+// den läses. Den 5 december 2026 kom en in i lib/track-i18n.ts, som spårningssidan läste en enda
+// funktion ur: sidan syntes, men "Spåra paket" gjorde ingenting i en äldre iPhone (härmat i
+// Chromium 2027-01-02). Funktionerna nedan är yngre än den äldsta Safari som butiken provas i,
+// och Next fyller inte i dem.
+const UNDANTAG: Record<string, string> = {
+  "lib/spec-facets.ts": "står i en sträng och byggs bara i en motor som kan det (lib/spec-facets.test.ts)",
+  "lib/variant-bilder.ts": "används bara av serverns funktioner, och byggaren tar bort den ur klientens fil (mätt i bygget 2027-01-02)",
+};
+describe("kod som kan hamna i webbläsaren går att läsa i äldre Safari", () => {
+  const FOR_NYTT: [string, RegExp][] = [
+    ["bakåtblick, Safari 16.4", /\(\?<[!=]/],
+    ["groupBy, Safari 17.4", /\b(?:Object|Map)\.groupBy\(/],
+    ["Promise.withResolvers, Safari 17.4", /Promise\.withResolvers\(/],
+    ["Array.fromAsync, Safari 16.4", /Array\.fromAsync\(/],
+    ["toSorted, toReversed och toSpliced, Safari 16", /\.(?:toSorted|toReversed|toSpliced)\(/],
+    ["AbortSignal.any, Safari 17.4", /AbortSignal\.any\(/],
+  ];
+
+  it("undantagen finns kvar och behövs", () => {
+    for (const f of Object.keys(UNDANTAG)) assert.match(utanKommentarer(readFileSync(join(ROT, f), "utf8")), /\(\?<[!=]/, `${f} har ingen bakåtblick längre: ta bort undantaget`);
+  });
+
+  for (const [namn, monster] of FOR_NYTT) {
+    it(`ingen sådan fil har ${namn}`, () => {
+      const syndare = [...filer].filter((f) => monster.test(utanKommentarer(readFileSync(f, "utf8")))).map((f) => relative(ROT, f)).filter((f) => !UNDANTAG[f]).sort();
+      assert.deepEqual(syndare, [], `skriv om, eller flytta till en fil som bara servern läser: ${syndare.join(", ")}`);
+    });
+  }
+});
+
 describe("kod som kan hamna i webbläsaren anropar inte AbortSignal.timeout själv", () => {
-  const { filer, starter } = klientnabara();
   const egen = join(ROT, "lib", "tidsgrans-signal.ts");
 
   it("provet ser klientkoden: många startfiler, och de kända filerna är med", () => {
