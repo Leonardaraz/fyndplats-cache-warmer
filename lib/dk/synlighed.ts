@@ -15,10 +15,16 @@ import { tilbud } from "./tilbud.ts";
 type Butik = Pick<Katalog, "varor" | "priser" | "kort" | "kategorier" | "avdelningar" | "listor">;
 
 export const INFOSIDER = ["/kundeservice", "/levering", "/returnering", "/reklamation", "/fortryd-aftale", "/om-os", "/handelsbetingelser", "/privatlivspolitik", "/cookies"];
-const IKKE_FOR_ROBOTTER = ["/kasse", "/kurv", "/favoritter", "/ordre", "/soeg", "/api/", "/feed/"];
+/**
+ * Kun det, en robot aldrig behøver. ☠️ Luk aldrig /feed/: så henter Google Shopping ikke
+ * varelisten. Og aldrig hele /api/: listerne ligger der. Kurven, kassen, søgningen og de andre
+ * sider, der ikke må vises, siger det selv (noindex), og det ser robotten kun, når den må læse siden.
+ */
+const IKKE_FOR_ROBOTTER = ["/api/konto/", "/api/kasse/"];
 
-export function robotsTxt(lage: Lage): string {
-  if (!tillatelser(lage).google) return "User-agent: *\nDisallow: /\n";
+/** `null`: Wix svarede ikke. Så gælder den åbne: siderne i en lukket butik siger selv noindex. */
+export function robotsTxt(lage: Lage | null): string {
+  if (lage && !tillatelser(lage).google) return "User-agent: *\nDisallow: /\n";
   return ["User-agent: *", ...IKKE_FOR_ROBOTTER.map((s) => `Disallow: ${s}`), "", `Sitemap: ${absolut("/sitemap.xml")}`, ""].join("\n");
 }
 

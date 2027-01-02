@@ -27,9 +27,16 @@ test("öppen och visning: kartan har varorna med pris, inga tunna kategorier och
   assert.equal(x.includes("bord-2"), false, "utan pris");
   assert.equal(x.includes("/kategori/borde"), false, "färre än fem köpbara varor");
   assert.equal(/kasse|kurv|ordre|soeg/.test(x), false);
-  const r = robotsTxt("oppen");
-  for (const sti of ["/kasse", "/kurv", "/ordre", "/soeg", "/api/", "/feed/"]) assert.ok(r.includes(`Disallow: ${sti}`), sti);
-  assert.ok(r.includes("Sitemap: https://www.fyndplats.dk/sitemap.xml"));
+  assert.ok(robotsTxt("oppen").includes("Sitemap: https://www.fyndplats.dk/sitemap.xml"));
+});
+
+test("☠️ robots.txt: flødet til Google, listerne og sider med noindex kan læses", () => {
+  const lukket = robotsTxt("oppen").split("\n").filter((l) => l.startsWith("Disallow: ")).map((l) => l.slice(10));
+  const maa = (sti: string) => !lukket.some((l) => sti.startsWith(l));
+  // Merchant Center henter ikke flødet, når robots.txt lukker adressen. En side med noindex
+  // skal kunne læses, ellers ser robotten aldrig, at den ikke må vises.
+  for (const sti of ["/", "/produkt/bord-1", "/feed/google.xml", "/api/liste/borde", "/api/menu", "/soeg?q=bord", "/kurv", "/kasse", "/ordre", "/favoritter", "/konto"]) assert.equal(maa(sti), true, sti);
+  for (const sti of ["/api/konto/pris?v=1", "/api/kasse/status"]) assert.equal(maa(sti), false, sti);
 });
 
 test("kartan har guiderne, men kun når butikken må ses", () => {
@@ -102,4 +109,8 @@ test("en variant uden værdi for et valg får hverken et tomt led i titlen eller
   const x = flode(tom, "oppen", "google")!;
   assert.ok(x.includes(`<g:title>${v.namn.replace("&", "&amp;")}</g:title>`));
   assert.doesNotMatch(x, /<g:(?:color|size)><\/g|undefined/);
+});
+
+test("☠️ robots.txt fejler aldrig: uden svar fra Wix gælder den åbne, og lukkede sider siger selv noindex", () => {
+  assert.equal(robotsTxt(null), robotsTxt("oppen"));
 });
