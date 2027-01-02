@@ -1,0 +1,16 @@
+# Tal som är AVLÄSTA ELLER RÄKNADE PÅ PRODUKTFOTOT, inte skrivna i källtexten.
+# Form: <kort> <tal> <vad som lästes av eller räknades>
+bd7df415 1 antal basketbollar på produktbilden
+bd7df415 10 antal havsbollar på produktbilden
+bb9837d3 390 bredd på måttbilden
+bb9837d3 260 skålens diameter på måttbilden
+bb9837d3 420 höjd på måttbilden
+bb9837d3 4 antal skruvar på delbilden
+3a910015 6096 nätets bredd på bild
+3a910015 3048 nätets höjd på bild
+51bab75c 230 spänning på pumpens etikett
+51bab75c 50 frekvens på pumpens etikett
+51bab75c 295 längd på måttbilden
+51bab75c 125 bredd på måttbilden
+51bab75c 225 höjd på måttbilden
+51bab75c 10,44 satsens nettovikt på bild

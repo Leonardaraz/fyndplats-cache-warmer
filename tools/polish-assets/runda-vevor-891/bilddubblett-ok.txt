@@ -1,0 +1,2 @@
+# kort pos1 pos2 skäl (kvitterar ett par som gate-bilddubblett.py flaggar som misstänkt men som visar något olika)
+3a910015 1 11 huvudbilden har en infälld bild och lösa detaljer av hjul och markspett
