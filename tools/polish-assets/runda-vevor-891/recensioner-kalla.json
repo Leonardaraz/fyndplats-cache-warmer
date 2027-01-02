@@ -1,0 +1,97 @@
+{
+  "bd7df415": {
+    "productId": "bd7df415-88c8-414b-b0b4-608d626e1a43",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "df4bace7": {
+    "productId": "df4bace7-fcf5-4065-a9dd-48e2ce54ea3f",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "14d95df9": {
+    "productId": "14d95df9-53b2-4449-98eb-595897398fcf",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-7bd9vj",
+        "betyg": 5,
+        "datum": "2026-12-09",
+        "foton": 0,
+        "text": "Sehr geehrte Damen und Herren, ich habe bei Ihnen einen Milchseparator gekauft, bin aber mit dem Produkt sehr unzufrieden. Das Gerät trennt den Rahm nicht richtig von der Milch. Ich habe es bereits mehrmals versucht, aber der Rahm verbleibt in der Milch. Könnten Sie mir bitte mitteilen, ob auf das Gerät eine Garantie besteht und wie wir eine Rückgabe oder einen Umtausch abwickeln können? Mit freundlichen Grüßen"
+      }
+    ]
+  },
+  "bb9837d3": {
+    "productId": "bb9837d3-4247-4867-bb20-60a7d1d61fba",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": [
+      {
+        "id": "gen-szcac6",
+        "betyg": 5,
+        "datum": "2026-11-29",
+        "foton": 0,
+        "text": "The machine works very well, and as intended. Just remember to screw the adjustmentscrew all the way in(with a screwdriver, not the tools that is included), then TWO turns out."
+      },
+      {
+        "id": "gen-1d17bzt",
+        "betyg": 5,
+        "datum": "2026-10-02",
+        "foton": 0,
+        "text": "I love this machine! It is easy to use and works well with goat's milk."
+      }
+    ]
+  },
+  "3a910015": {
+    "productId": "3a910015-15d8-4767-818e-7f520484af82",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "51bab75c": {
+    "productId": "51bab75c-aaa3-477d-a548-549b029102cd",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "b4c14536": {
+    "productId": "b4c14536-e90b-4d9d-8191-020890731872",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  },
+  "1c094a45": {
+    "productId": "1c094a45-7a0f-4ac7-8b7d-09cbe5932fee",
+    "synliga": 0,
+    "dolda": 0,
+    "kundVantar": 0,
+    "annanArtikel": 0,
+    "okandArtikel": 0,
+    "attBesluta": []
+  }
+}
