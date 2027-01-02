@@ -1,0 +1,44 @@
+{
+ "runda": "runda-stadning-62",
+ "produkter": [
+  {
+   "kort": "5191b883",
+   "pid": "5191b883-865f-48db-aa1b-a4239647efb9",
+   "namn": "Rumsavdelare på hjul, bred skärmvägg i tyg, 324 cm",
+   "slug": "rumsavdelare-hjul-svart-bred",
+   "html": "<p>En bred skärmvägg på hjul som delar av rummet på en stund. Välj mellan svart, beige och grå.</p><h2>Bred och hög</h2><p>Skärmen är 3240 mm bred och 2500 mm hög och stänger av insynen.</p><h2>Flytta och lås</h2><p>Svängbara hjul med broms gör att skärmen rullas dit du vill ha den och står kvar.</p><h2>Stadig ram</h2><p>Ramen i kolstål har stödfötter och klarar daglig användning.</p><h2>Egenskaper</h2><ul><li><p>3240 mm bred, 2500 mm hög</p></li><li><p>Tyg i svart, beige eller grå</p></li><li><p>Svängbara hjul med broms</p></li><li><p>Ram i kolstål</p></li><li><p>Kopplingar medföljer</p></li><li><p>Tyget går att dra undan</p></li><li><p>För hem och kontor</p></li></ul><h2>Tekniska specifikationer</h2><ul><li><p><span style=\"font-weight: 700\">Mått:</span> 3240 x 360 x 2500 mm</p></li><li><p><span style=\"font-weight: 700\">Material:</span> Ram i kolstål och tyg</p></li><li><p><span style=\"font-weight: 700\">Vikt:</span> 7,95 kg</p></li><li><p><span style=\"font-weight: 700\">Färg:</span> Svart, beige eller grå</p></li></ul><h2>Användning och skötsel</h2><p>Dammsug tyget försiktigt och torka av ramen då och då.</p><h2>Vanliga frågor</h2><p><span style=\"font-weight: 700\">Var passar den?</span></p><p>I studion, hemmakontoret, sovrummet eller ett delat rum.</p><p><span style=\"font-weight: 700\">Fästs den i väggen?</span></p><p>Den står fritt på egna hjul och fötter.</p><p><span style=\"font-weight: 700\">Hur står den kvar?</span></p><p>Lås bromsarna på hjulen.</p><p><span style=\"font-weight: 700\">Går den att dra undan?</span></p><p>Ja, tyget skjuts ihop längs ena sidan.</p>",
+   "seoTitel": "Rumsavdelare på hjul, 324 cm bred | Fyndplats",
+   "seoBesk": "Bred rumsavdelare i tyg på kolstålsram med låsbara hjul, i svart, beige eller grå. Delar av hemmakontor, sovrum eller studio och står fritt.",
+   "media": [
+    {
+     "id": "b379ce_5d408b9b35c541c4946c4ef30a710d09~mv2.jpg",
+     "altText": "Bred svart rumsavdelare på hjul"
+    },
+    {
+     "id": "b379ce_558b156809634dd5bb407307eedffda0~mv2.jpg",
+     "altText": "Skärmen sedd snett framifrån"
+    },
+    {
+     "id": "b379ce_5f90202c3da34de5bb819acfc6aba6c5~mv2.jpg",
+     "altText": "Skärmen från sidan"
+    },
+    {
+     "id": "b379ce_26c35683ee294686acddf5b52e6b0a49~mv2.jpg",
+     "altText": "Skärmen med vikt tyg"
+    },
+    {
+     "id": "b379ce_739b1df6a05a43f094260bdbb74d4de5~mv2.jpg",
+     "altText": "Ramen med tyget draget åt sidan"
+    }
+   ],
+   "kat": [
+    "Möbler",
+    "Rumsavdelare"
+   ],
+   "sku": "FP-rumsavdelare-svart",
+   "variantId": "c64652fe-1986-4491-bd32-0b34bba81feb",
+   "textHash": "865f235f25c089e1",
+   "textTecken": 1588
+  }
+ ]
+}
