@@ -14,6 +14,7 @@ import { returKort } from "../../../lib/dk/retur";
 import { sideMeta } from "../../../lib/dk/seo";
 import { tilbud } from "../../../lib/dk/tilbud";
 import { radenFallsUt, storstForst } from "../../../lib/register-rader";
+import { daNod } from "../../../lib/dk/tekst-nod";
 
 export const revalidate = 86400;
 
@@ -37,7 +38,7 @@ export default async function Kategorier() {
     ...(temaer.length ? [{ href: "#behov", tekst: "Find efter behov" }] : []),
     { href: "/blog", tekst: "Guider og gode råd" },
   ];
-  return (
+  return daNod(
     <div className="butik2">
       <section className="b2-hjalte">
         <div className="container">

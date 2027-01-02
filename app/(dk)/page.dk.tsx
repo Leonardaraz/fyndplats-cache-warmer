@@ -18,6 +18,7 @@ import { returKort } from "../../lib/dk/retur";
 import { tillatelser } from "../../lib/dk/lage";
 import { sideMeta, virksomhed } from "../../lib/dk/seo";
 import { tilbud } from "../../lib/dk/tilbud";
+import { daNod } from "../../lib/dk/tekst-nod";
 
 export const revalidate = 86400;
 
@@ -54,7 +55,7 @@ export default async function Forside() {
   const afdelinger = butik.avdelningar.filter((a) => (butik.listor.get(a._id)?.length ?? 0) > 0);
   const mosaik = startsidansVaror(butik, inst.startsida, afdelinger.flatMap((a) => fraAfdeling(a._id, 1)), 4);
   const iMosaikken = new Set(mosaik.map((m) => m.id));
-  return (
+  return daNod(
     <div className="hem2">
       <Schema data={virksomhed()} />
       <section className="hero">
@@ -122,7 +123,7 @@ export default async function Forside() {
           <div className="h2rad">
             <h2>Find det, du mangler</h2>
             <Link className="h2lank" href="/kategorier" prefetch={false}>
-              Alle kategorier <span aria-hidden="true">→</span>
+              Se alle<span className="sr-only"> kategorier</span> <span aria-hidden="true">→</span>
             </Link>
           </div>
           <div className="katrad">

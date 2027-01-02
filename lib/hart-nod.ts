@@ -20,14 +20,16 @@ function slaIhop(barn: ReactNode[]): ReactNode[] {
   return ut;
 }
 
-export function hartNod(nod: ReactNode): ReactNode {
-  if (typeof nod === "string") return hartMellanslag(nod);
-  if (Array.isArray(nod)) return slaIhop(nod).map(hartNod);
+/** `gor` är ett annat lands regler (lib/dk/tekst.ts). */
+export function hartNod(nod: ReactNode, gor: (text: string) => string = hartMellanslag): ReactNode {
+  const ner = (n: ReactNode) => hartNod(n, gor);
+  if (typeof nod === "string") return gor(nod);
+  if (Array.isArray(nod)) return slaIhop(nod).map(ner);
   if (!isValidElement(nod)) return nod;
   const el = nod as ReactElement<{ children?: ReactNode }>;
   if (typeof el.type === "string" && ORORDA.has(el.type)) return el;
   const barn = el.props.children;
   if (barn === undefined || barn === null || typeof barn === "function") return el;
   // Fasta barn skickas vart och ett, så att React inte tror att de är en lista utan nycklar.
-  return Array.isArray(barn) ? cloneElement(el, undefined, ...slaIhop(barn).map(hartNod)) : cloneElement(el, undefined, hartNod(barn));
+  return Array.isArray(barn) ? cloneElement(el, undefined, ...slaIhop(barn).map(ner)) : cloneElement(el, undefined, ner(barn));
 }

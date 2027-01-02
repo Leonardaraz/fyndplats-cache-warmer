@@ -6,7 +6,8 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 import { facetter, filtrer, INGEN, sorter, valgte, type Facetter, type Orden, type Valg } from "../../lib/dk/filter";
 import type { Kort } from "../../lib/dk/katalog";
-import { Filterpanel, Kryds } from "./filterpanel";
+import { Kryss } from "../kryss";
+import { Filterpanel } from "./filterpanel";
 import { Varekort } from "./varekort";
 
 const PER_SIDE = 48;
@@ -83,7 +84,7 @@ export function Vareliste({ kort: foerste, total = foerste.length, grund, hent }
             <button key={a.id} type="button" className="aktiv-chip" onClick={() => saet(a.uden)} aria-label={`Fjern ${a.tekst}`}>
               {a.farve && <span className="farg-prick" style={{ background: a.farve }} aria-hidden="true" />}
               {a.tekst}
-              <Kryds str={12} />
+              <Kryss storlek={12} />
             </button>
           ))}
           <button type="button" className="aktiv-rensa" onClick={() => saet(INGEN)}>

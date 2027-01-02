@@ -8,6 +8,8 @@ import { bildAdress } from "../../lib/dk/billede";
 import type { Kort } from "../../lib/dk/katalog";
 import { provSpoergsmaal, vareAf, type Spoergefejl } from "../../lib/dk/spoerg";
 import { Felt } from "./felt";
+import { Kryss } from "../kryss";
+import { NamnText } from "../namn-text";
 
 const FELTER = [
   { navn: "navn", etiket: "Navn", auto: "name" },
@@ -91,10 +93,10 @@ export function Spoerg({ mejl }: { mejl: string }) {
           {kort.bild && <Image src={bildAdress(kort.bild)} alt="" width={56} height={56} sizes="56px" />}
           <p>
             <span>Spørgsmålet gælder</span>
-            <a href={`/produkt/${vare}`}>{kort.namn}</a>
+            <a href={`/produkt/${vare}`}><NamnText text={kort.namn} /></a>
           </p>
           <button type="button" onClick={() => setFjernet(vare)} aria-label={`Fjern ${kort.namn} fra spørgsmålet`}>
-            ✕
+            <Kryss storlek={18} />
           </button>
         </div>
       )}

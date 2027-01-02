@@ -23,6 +23,12 @@ test("☠️ canonical pekar alltid på den danska adressen", () => {
   assert.equal((m.openGraph as { url: string }).url, "https://www.fyndplats.dk/kategori/borde");
 });
 
+test("en lång titel står utan butikens namn, som annars kapas av Google", () => {
+  const titel = (t: string) => sideMeta({ sti: "/produkt/x", titel: t, beskrivelse: "B", lage: "oppen" }).title;
+  assert.equal(titel("Sengebord med skuffe, 40 cm"), "Sengebord med skuffe, 40 cm", "layouten lägger till namnet");
+  assert.deepEqual(titel("Loungesæt med sofa og chaiselong, cremehvid polyrattan"), { absolute: "Loungesæt med sofa og chaiselong, cremehvid polyrattan" });
+});
+
 test("varan: pris per variant i danska kronor när butiken säljer", () => {
   const s = vareSchema(vara, pris, { lage: "oppen", returdage: 30 }) as Record<string, unknown>;
   assert.equal(s["@type"], "ProductGroup");
@@ -31,6 +37,32 @@ test("varan: pris per variant i danska kronor när butiken säljer", () => {
     ["Sengebord med skuffe, Sort", "199.00", "DKK", "https://schema.org/InStock"],
     ["Sengebord med skuffe, Hvid", "249.00", "DKK", "https://schema.org/OutOfStock"],
   ]);
+});
+
+test("varje variant är en egen vara för Google: egen adress, egen beskrivning, färg och storlek", () => {
+  const s = vareSchema(vara, pris, { lage: "oppen", returdage: 30, leveranstid: "3–6 hverdage" }) as Record<string, unknown>;
+  assert.deepEqual(s.variesBy, ["https://schema.org/color"], "bara det Google känner, som hela adresser");
+  const v = s.hasVariant as Record<string, unknown>[];
+  assert.deepEqual(v.map((x) => x.color), ["Sort", "Hvid"]);
+  assert.deepEqual(v.map((x) => x.description), ["Et bord. Farve: Sort.", "Et bord. Farve: Hvid."]);
+  // Sidan förväljer varianten ur ?variant=, samma adress som i flödet.
+  assert.deepEqual(v.map((x) => (x.offers as { url: string }).url), ["a", "b"].map((id) => `https://www.fyndplats.dk/produkt/sengebord?variant=${id}`));
+  const antal = { ...vara, val: [{ namn: "Størrelse", varden: [{ namn: "40 cm" }] }, { namn: "Antal", varden: [{ namn: "2 stk." }] }], varianter: [{ id: "a", val: ["40 cm", "2 stk."] }] };
+  const g = vareSchema(antal, pris, { lage: "oppen", returdage: 30 }) as Record<string, unknown>;
+  assert.deepEqual(g.variesBy, ["https://schema.org/size"], "antal är ingen egenskap hos Google, det står i namnet");
+  assert.equal((g.hasVariant as { size: string }[])[0].size, "40 cm");
+});
+
+test("leveranstiden står i erbjudandet, delad i packning och transport som i Sverige", () => {
+  const tid = (leveranstid?: string) => {
+    const s = vareSchema({ ...vara, val: [], varianter: [{ id: "a", val: [] }] }, pris, { lage: "oppen", returdage: 30, leveranstid }) as { offers: { shippingDetails: { deliveryTime?: Record<string, { minValue: number; maxValue: number; unitCode: string }> } } };
+    return s.offers.shippingDetails.deliveryTime;
+  };
+  const t = tid("3–6 hverdage")!;
+  assert.deepEqual([t.handlingTime.minValue, t.handlingTime.maxValue, t.transitTime.minValue, t.transitTime.maxValue], [1, 2, 2, 4]);
+  assert.equal(t.handlingTime.unitCode, "DAY");
+  assert.equal(tid("snart"), undefined, "en text utan två tal ger ingen gissning");
+  assert.equal(tid(), undefined);
 });
 
 test("☠️ visning: inget erbjudande i den strukturerade datan", () => {

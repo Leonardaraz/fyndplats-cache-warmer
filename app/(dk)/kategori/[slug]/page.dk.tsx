@@ -12,6 +12,7 @@ import { visasForGoogle } from "../../../../lib/dk/katalog";
 import { kategoribilleder } from "../../../../lib/dk/menu";
 import { graenser } from "../../../../lib/dk/prissider";
 import { sideMeta, sporgsmaalSchema } from "../../../../lib/dk/seo";
+import { daNod } from "../../../../lib/dk/tekst-nod";
 
 export const revalidate = 86400;
 export const generateStaticParams = () => [];
@@ -43,10 +44,13 @@ export default async function Kategoriside({ params }: Props) {
   const gren = butik.avdelningar.find((a) => a._id === (kategori.avdelning ?? kategori._id));
   // En temasida viser de kategorier, den samler. Ellers er det søskende i samme afdeling.
   const beslaegtede = kategori.samler?.flatMap((id) => butik.kategorier.get(id) ?? []) ?? gren?.kategorier ?? [];
-  const naboer = beslaegtede.filter((k) => k._id !== kategori._id && (butik.listor.get(k._id)?.length ?? 0) > 0);
+  // Afdelingens kategorier står efter slags, så de nærmeste i rækken er dem, der ligner mest:
+  // rækken begynder efter den, kunden ser på, og går rundt.
+  const plads = beslaegtede.findIndex((k) => k._id === kategori._id) + 1;
+  const naboer = [...beslaegtede.slice(plads), ...beslaegtede.slice(0, plads)].filter((k) => k._id !== kategori._id && (butik.listor.get(k._id)?.length ?? 0) > 0);
   const billede = kategori.bild ?? kort.find((k) => k.bild2)?.bild2 ?? kort[0]?.bild;
   const fragor = kategori.text?.fragor ?? [];
-  return (
+  return daNod(
     <>
       <section className="kat-hero">
         <div className="container">

@@ -13,6 +13,7 @@ import { hamtaInstallningar, hamtaKatalog } from "../../../lib/dk/data";
 import { afdelingsbillede } from "../../../lib/dk/katalog";
 import { LOVENS_DAGE, returOpsummering } from "../../../lib/dk/retur";
 import { broedkrummer, virksomhed } from "../../../lib/dk/seo";
+import { daNod } from "../../../lib/dk/tekst-nod";
 
 export const revalidate = 86400;
 export const generateMetadata = tekstMeta("/om-os", "Om os", "Fyndplats sælger møbler, drivhuse, værktøj og udstyr til hjem, have og bil. Læs, hvem der står bag, og hvordan du får fat i os.");
@@ -48,7 +49,7 @@ export default async function OmOs() {
     ["Har I en fysisk butik?", "Nej, vi er kun på nettet. Vores adresse i Sverige er ikke et lager, og du kan ikke hente eller aflevere varer der."],
     ["Leverer I til hele Danmark?", "Ja, undtagen til Bornholm, Grønland og Færøerne. Kassen siger til, før du betaler."],
   ];
-  return (
+  return daNod(
     <>
       <Schema data={virksomhed()} />
       <Schema data={broedkrummer([{ navn: "Om os" }])} />

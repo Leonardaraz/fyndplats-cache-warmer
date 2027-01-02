@@ -2,9 +2,10 @@
 import Link from "next/link";
 import { useEffect } from "react";
 import { laesKurvlink } from "../../lib/dk/kurvlink";
-import { Kurvrader, Kurvsum, useKurv } from "./kurv";
+import { Kurvikon, Kurvrader, Kurvsum, useKurv } from "./kurv";
 import { Passer } from "./passer";
 import { RetligGaranti } from "./retlig-garanti";
+import { Tomt } from "./tomt";
 
 export function Kurvside() {
   const { rader, raknad, fejl, opdater, saet } = useKurv();
@@ -27,14 +28,9 @@ export function Kurvside() {
         </p>
       )}
       {rader.length === 0 ? (
-        <>
-          <p>Din kurv er tom.</p>
-          <p>
-            <Link className="btn btn-primary" href="/">
-              Find varer
-            </Link>
-          </p>
-        </>
+        <Tomt ikon={<Kurvikon />} titel="Din kurv er tom">
+          Det, du lægger i kurven, ligger her, også næste gang du kommer.
+        </Tomt>
       ) : (
         raknad && (
           <>

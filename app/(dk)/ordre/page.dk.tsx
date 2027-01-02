@@ -12,6 +12,8 @@ import { kassedeps } from "../../../lib/dk/kasse/deps";
 import type { Ordrestatus } from "../../../lib/dk/kasse/flow";
 import { kr } from "../../../lib/dk/pris";
 import { sporingslink } from "../../../lib/dk/sporing";
+import { NamnText } from "../../../components/namn-text";
+import { daNod } from "../../../lib/dk/tekst-nod";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Din ordre", robots: { index: false, follow: false }, referrer: "no-referrer" as const };
@@ -31,7 +33,7 @@ export default async function Ordreside({ searchParams }: { searchParams: Promis
   const wix = o.wixOrdre ? await kassedeps.wixHent(o.wixOrdre).catch(() => null) : null;
   const skrevet = o.status === "trukket" ? await egneForOrdre(o) : new Map();
   const pakker = (wix?.forsendelser ?? []).filter((f) => f.nummer);
-  return (
+  return daNod(
     <section className="dk-side">
       <div className="container dk-smal dk-ordre">
         <h1 className="dk-h1">{tak ? `Tak for din ordre, ${o.kunde.fornavn}!` : `Ordre ${o._id}`}</h1>
@@ -61,7 +63,7 @@ export default async function Ordreside({ searchParams }: { searchParams: Promis
               {l.billede ? <Image className="li-img" src={bildAdress({ id: l.billede })} alt="" width={56} height={56} sizes="56px" /> : <span className="li-img" />}
               <div className="li-info">
                 <Link className="li-name li-lank" href={`/produkt/${l.adresse}`} prefetch={false}>
-                  {l.navn}
+                  <NamnText text={l.navn} />
                 </Link>
                 {l.val.length > 0 && <div className="li-val">{l.val.join(", ")}</div>}
                 <div className="li-meta">
@@ -95,7 +97,7 @@ export default async function Ordreside({ searchParams }: { searchParams: Promis
             <div className="dk-omtalevalg">
               {[...new Map(o.linjer.map((l) => [l.v, l] as const)).values()].map((l) => (
                 <div key={l.v}>
-                  {o.linjer.length > 1 && <p>{l.navn}</p>}
+                  {o.linjer.length > 1 && <p><NamnText text={l.navn} /></p>}
                   <SkrivOmtale o={o._id} k={o.noegle} v={l.v} navn={l.navn} forrige={skrevet.get(l.v)} />
                 </div>
               ))}

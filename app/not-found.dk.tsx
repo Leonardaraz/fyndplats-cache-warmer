@@ -2,13 +2,14 @@ import Link from "next/link";
 import { Kategoribillede } from "../components/dk/kategoribillede";
 import { hamtaKatalog } from "../lib/dk/data";
 import { menyAv } from "../lib/dk/menu";
+import { daNod } from "../lib/dk/tekst-nod";
 
 export const metadata = { title: "Siden findes ikke" };
 
 /** Afdelingerne kommer fra samme katalog som sidehovedet, som allerede er læst. */
 export default async function Ikkefundet() {
   const afdelinger = menyAv(await hamtaKatalog());
-  return (
+  return daNod(
     <div className="container nf-wrap">
       <div className="nf">
         <div className="nf-num">404</div>

@@ -15,12 +15,18 @@ import { BEKRAEFT_DAGE, type Tilmelding } from "../../lib/dk/nyhedsbrev";
 import { kr } from "../../lib/dk/pris";
 import { LOVENS_DAGE, returOpsummering } from "../../lib/dk/retur";
 import { sporingslink } from "../../lib/dk/sporing";
+import { daTekst } from "../../lib/dk/tekst";
+import { hartNod } from "../../lib/hart-nod";
 import { block, BRAND, text } from "../_layout";
 
 const smaa = { fontSize: "13px", color: BRAND.muted, lineHeight: "1.5", margin: "4px 0" };
 const link = { color: BRAND.cta, fontWeight: 600 };
 const belob = (ore: number) => kr(ore / 100);
 const ordreside = (o: Pick<Ordre, "_id" | "noegle">) => absolut(`/ordre?o=${o._id}&k=${o.noegle}`);
+
+/** Hårde mellemrum som på siden, men uden det usynlige tegn: ældre mailprogrammer viser det som en firkant. */
+const hel = (t: string) => daTekst(t).replaceAll("\u2060", "");
+const Hel = ({ children }: { children: string }) => <span style={{ whiteSpace: "nowrap" }}>{hel(children)}</span>;
 
 const nyhedsside = (handling: "bekraeft" | "afmeld", id: string) => absolut(`/nyhedsbrev?${handling}=${id}`);
 
@@ -35,10 +41,10 @@ function Skal({ forhaand, afmeld, children }: { forhaand: string; afmeld?: strin
         <Container style={{ padding: "20px 12px" }}>
           <Section style={{ maxWidth: "600px", margin: "0 auto", background: "#ffffff", borderRadius: "16px", overflow: "hidden" }}>
             <Section style={{ background: BRAND.char, padding: "20px 28px", textAlign: "center" }}>
-              <Img src={absolut("/email-logo")} alt="Fyndplats" width="220" height="44" style={{ display: "block", margin: "0 auto", border: 0 }} />
+              <Img src={absolut("/email-logo")} alt="Fyndplats" width="189" height="44" style={{ display: "block", margin: "0 auto", border: 0 }} />
             </Section>
             <div style={{ height: "6px", background: BRAND.orange }} />
-            <Section style={{ padding: "32px 28px 8px 28px" }}>{children}</Section>
+            <Section style={{ padding: "32px 28px 8px 28px" }}>{hartNod(children, hel)}</Section>
             <Section style={{ background: "#fafafa", padding: "28px", textAlign: "center", borderTop: `1px solid ${BRAND.line}` }}>
               <Text style={{ ...smaa, fontWeight: 700, color: BRAND.ink }}>Har du brug for hjælp?</Text>
               <Text style={smaa}>
@@ -46,12 +52,12 @@ function Skal({ forhaand, afmeld, children }: { forhaand: string; afmeld?: strin
                 <Link href={`mailto:${b.mejl}`} style={link}>
                   {b.mejl}
                 </Link>{" "}
-                eller ring {b.telefon}
+                eller ring <Hel>{b.telefon}</Hel>
               </Text>
               <Hr style={{ borderColor: BRAND.line, margin: "18px 0 14px 0" }} />
               <Text style={{ ...smaa, fontSize: "12px" }}>
                 {b.namn}
-                {adresselinje() ? ` · ${adresselinje()}` : ""} · {b.registrering} · {b.moms}
+                {adresselinje() ? ` · ${adresselinje()}` : ""} · <Hel>{b.registrering}</Hel> · <Hel>{b.moms}</Hel>
               </Text>
               <Text style={{ ...smaa, fontSize: "12px" }}>
                 <Link href={absolut("/")} style={link}>
@@ -109,10 +115,11 @@ function Linjer({ o }: { o: Pick<Ordre, "linjer"> }) {
               </Column>
             )}
             <Column style={{ verticalAlign: "top" }}>
-              <Text style={{ fontSize: "14px", fontWeight: 700, margin: 0 }}>{l.navn}</Text>
+              <Text style={{ fontSize: "14px", fontWeight: 700, lineHeight: "1.4", margin: 0 }}>{hel(l.navn)}</Text>
               {l.val.length > 0 && <Text style={{ ...smaa, fontSize: "12px", margin: "2px 0 0 0" }}>{l.val.join(", ")}</Text>}
               <Text style={{ ...smaa, fontSize: "12px", margin: "2px 0 0 0" }}>
-                Antal: {l.antal} · {belob(l.prisOre)} pr. stk.
+                Antal: {l.antal}
+                {l.antal > 1 && <> · <Hel>{`${belob(l.prisOre)} pr. stk.`}</Hel></>}
               </Text>
             </Column>
             <Column align="right" style={{ width: "100px", verticalAlign: "top" }}>
@@ -183,7 +190,7 @@ export function Ordrebekraeftelse({ o, dato }: { o: Ordre; dato: string }) {
         </Link>{" "}
         på siden, skriv til os, eller brug den vedhæftede formular. Du skal sende varen tilbage senest {LOVENS_DAGE} dage efter, at du har fortrudt, og du betaler selv returfragten til vores returlager i EU.
       </Text>
-      <Text style={{ ...text.body, fontSize: "14px" }}>Du har 2 års reklamationsret efter købeloven. Handelsbetingelserne og fortrydelsesformularen er vedhæftet. Gem e-mailen: den er din kvittering og dit købsbevis.</Text>
+      <Text style={{ ...text.body, fontSize: "14px" }}>Du har 2 års reklamationsret efter købeloven. Handelsbetingelserne og fortrydelsesformularen er vedhæftet. Gem denne mail. Den er din kvittering og dit købsbevis.</Text>
       <Link href="https://europa.eu/youreurope/garantier">
         <Img src={absolut("/dk/retlig-garanti.jpg")} width="544" alt="Retlig garanti på mindst to år for varer, der sælges i Den Europæiske Union. Læs mere på europa.eu/youreurope/garantier." style={{ width: "100%", maxWidth: "544px", height: "auto", border: `1px solid ${BRAND.line}`, borderRadius: "10px", margin: "12px 0 24px" }} />
       </Link>
@@ -259,7 +266,7 @@ export function Annulleret({ o }: { o: Ordre }) {
     <Skal forhaand={`Din ordre ${o._id} er annulleret. Der er ikke trukket penge.`}>
       <Text style={text.h1}>Din ordre er annulleret</Text>
       <Text style={text.body}>
-        Hej {o.kunde.fornavn}. Din ordre {o._id} er annulleret, og vi har ophævet reservationen på {belob(o.sumOre)}. Der er ikke trukket penge. Det kan tage nogle dage, før reservationen forsvinder hos din bank.
+        Hej {o.kunde.fornavn}. Din ordre {o._id} er annulleret, og reservationen på {belob(o.sumOre)} er ophævet. Der er ikke trukket penge. Det kan tage nogle dage, før reservationen forsvinder hos din bank.
       </Text>
       <Text style={text.h2}>Ordren</Text>
       <Linjer o={o} />
@@ -273,7 +280,7 @@ export function Tilbagebetaling({ o, ore }: { o: Ordre; ore: number }) {
     <Skal forhaand={`Vi har betalt ${belob(ore)} tilbage for ordre ${o._id}.`}>
       <Text style={text.h1}>Vi har betalt {belob(ore)} tilbage</Text>
       <Text style={text.body}>
-        Hej {o.kunde.fornavn}. Beløbet gælder din ordre {o._id} og går tilbage samme vej, som du betalte{o.metode ? ` (${o.metode})` : ""}. Der går normalt 5–10 hverdage, før du kan se det på din konto.
+        Hej {o.kunde.fornavn}. Beløbet gælder din ordre {o._id} og går tilbage samme vej, som du betalte{o.metode ? ` (${o.metode})` : ""}. Der går normalt <Hel>5–10 hverdage</Hel>, før du kan se det på din konto.
       </Text>
       <Knap href={ordreside(o)}>Se din ordre</Knap>
     </Skal>

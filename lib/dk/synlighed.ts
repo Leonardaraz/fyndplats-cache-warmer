@@ -62,7 +62,7 @@ export function flode(b: Butik, lage: Lage, navn: Flodesnavn): string | null {
     const kategori = b.kategorier.get(v.kategori);
     const afdeling = kategori?.avdelning ? b.kategorier.get(kategori.avdelning) : undefined;
     for (const x of v.varianter) {
-      const { pris, lager } = variantPris(b.priser.get(v._id), x.id);
+      const { pris, lager, foer } = variantPris(b.priser.get(v._id), x.id);
       if (pris === null || (navn !== "google" && lager === 0)) continue;
       const billede = v.bilder[x.bild ?? 0] ?? v.bilder[0];
       const flere = v.bilder.filter((y) => y.id !== billede.id).slice(0, 8);
@@ -73,7 +73,9 @@ export function flode(b: Butik, lage: Lage, navn: Flodesnavn): string | null {
         ["link", absolut(`/produkt/${v.adress}${v.varianter.length > 1 ? `?variant=${x.id}` : ""}`)],
         ["image_link", bildIStorlek(billede, 1200)],
         ...flere.map((y): [string, string] => ["additional_image_link", bildIStorlek(y, 1200)]),
-        ["price", `${pris.toFixed(2)} ${DK.valuta}`],
+        ...(foer && navn === "google"
+          ? ([["price", `${foer.toFixed(2)} ${DK.valuta}`], ["sale_price", `${pris.toFixed(2)} ${DK.valuta}`]] as [string, string][])
+          : ([["price", `${pris.toFixed(2)} ${DK.valuta}`]] as [string, string][])),
         ["availability", lager > 0 ? "in_stock" : "out_of_stock"],
         ["condition", "new"],
         ["brand", "Fyndplats"],

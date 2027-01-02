@@ -21,6 +21,9 @@ import { GivBesked } from "./giv-besked";
 import { Fundur } from "./fundur";
 import { useKurv } from "./kurv";
 import { RetligGaranti } from "./retlig-garanti";
+import { Kryss } from "../kryss";
+import { NamnText } from "../namn-text";
+import { daTekst } from "../../lib/dk/tekst";
 
 export interface Visningsvare {
   id: string;
@@ -110,7 +113,7 @@ function Galleri({ navn, bilder, film, synlige, start }: { navn: string; bilder:
         }}
       >
         <button type="button" className="dk-dialog-luk" onClick={() => zoom.current?.close()} aria-label="Luk">
-          ✕
+          <Kryss storlek={18} />
         </button>
         <Image src={bildAdress(b)} alt={alt} width={b.b} height={b.h} sizes="100vw" loading="lazy" />
         {synlige.length > 1 && (
@@ -183,7 +186,7 @@ export function Varevisning({ vare, omt, noegle, kop, oppnar, leveranstid, retur
     <div className="pdp">
       <Galleri navn={vare.navn} bilder={vare.bilder} film={vare.film} synlige={synlige} start={variant.bild !== undefined && synlige.includes(variant.bild) ? variant.bild : synlige[0]} />
       <div className="pinfo">
-        <h1>{vare.navn}</h1>
+        <h1><NamnText text={vare.navn} /></h1>
         {omt && (
           <a className="dk-omt-link" href="#omtaler">
             <Stjerner snit={omt.snit} /> {snitTekst(omt.snit)} af 5 · {omt.antal.toLocaleString("da-DK")} {omt.antal === 1 ? "bedømmelse" : "bedømmelser"}
@@ -213,7 +216,7 @@ export function Varevisning({ vare, omt, noegle, kop, oppnar, leveranstid, retur
             {noegle.map((p) => (
               <li key={p}>
                 <Ikon d="M5 12.5l4.5 4.5L19 7.5" />
-                {p}
+                {daTekst(p)}
               </li>
             ))}
           </ul>
@@ -224,7 +227,7 @@ export function Varevisning({ vare, omt, noegle, kop, oppnar, leveranstid, retur
               <div className="pdp-axis" key={akse.namn} role="group" aria-label={akse.namn}>
                 <div className="varhead">
                   <span className="varhead-key">{akse.namn}</span>
-                  <strong className="varhead-val">{variant.val[i]}</strong>
+                  <strong className="varhead-val"><NamnText text={variant.val[i] ?? ""} /></strong>
                 </div>
                 <div className="varcards">
                   {akse.varden.map((v) => {
@@ -253,7 +256,7 @@ export function Varevisning({ vare, omt, noegle, kop, oppnar, leveranstid, retur
                           <span className="varcard-radio" aria-hidden="true" />
                         )}
                         <span className="varcard-main">
-                          <span className="varcard-label">{v.namn}</span>
+                          <span className="varcard-label"><NamnText text={v.namn} /></span>
                           {status === "udsolgt" && <span className="varcard-oos">Udsolgt</span>}
                         </span>
                         {flerePriser && p ? <span className="varcard-price">{kr(p)}</span> : null}
@@ -298,7 +301,7 @@ export function Varevisning({ vare, omt, noegle, kop, oppnar, leveranstid, retur
                     <span className="delivery-callout-stock">✓ På lager</span>
                     {paaLager <= 5 ? ` · kun ${paaLager} tilbage` : ""}
                   </span>
-                  <strong>Levering på {leveranstid}</strong>
+                  <strong>{daTekst(`Levering på ${leveranstid}`)}</strong>
                 </span>
               </div>
             </>
@@ -334,7 +337,7 @@ export function Varevisning({ vare, omt, noegle, kop, oppnar, leveranstid, retur
               <a href="/returnering">{returKort(returdage)}</a>
             </span>
           </div>
-          {returfragt && <p className="dk-returfragt">{returfragt}</p>}
+          {returfragt && <p className="dk-returfragt">{daTekst(returfragt)}</p>}
           <RetligGaranti />
           <Betalingsmaerker />
         </div>

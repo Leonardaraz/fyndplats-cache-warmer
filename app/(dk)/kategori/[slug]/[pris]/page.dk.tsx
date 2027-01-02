@@ -8,6 +8,7 @@ import { hamtaInstallningar, hamtaKatalog } from "../../../../../lib/dk/data";
 import { facetter, INGEN } from "../../../../../lib/dk/filter";
 import { graenseAf, graenser, midtI, prissideTekst, stiAf, under } from "../../../../../lib/dk/prissider";
 import { sideMeta } from "../../../../../lib/dk/seo";
+import { daNod } from "../../../../../lib/dk/tekst-nod";
 
 export const revalidate = 86400;
 export const generateStaticParams = () => [];
@@ -38,7 +39,7 @@ export default async function Prisside(props: Props) {
   if (!x) notFound();
   const { butik, kategori, graense, gyldige, kort, tekst } = x;
   const afdeling = kategori.avdelning ? butik.kategorier.get(kategori.avdelning) : undefined;
-  return (
+  return daNod(
     <>
       <section className="sidtopp">
         <div className="container">

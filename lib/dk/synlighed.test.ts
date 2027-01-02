@@ -61,6 +61,15 @@ test("Google-flödet: en rad per variant i danska kronor, med fri frakt och skyd
   assert.ok(x.includes("<g:image_link>https://static.wixstatic.com/media/b.jpg"), "variantens egen bild");
 });
 
+test("en nedsat vare har førprisen som pris og den nye som tilbudspris, og kun hos Google", () => {
+  const nedsat = { ...k, priser: new Map([...k.priser].map(([id, p]) => [id, { ...p, varianter: p.varianter.map((v, i) => (i === 0 ? { ...v, foer: 259 } : v)) }] as const)) };
+  const x = flode(nedsat, "oppen", "google")!;
+  assert.ok(x.includes("<g:price>259.00 DKK</g:price>\n  <g:sale_price>199.00 DKK</g:sale_price>"));
+  assert.equal((x.match(/<g:sale_price>/g) ?? []).length, 1);
+  assert.equal(flode(nedsat, "oppen", "pricerunner")!.includes("sale_price"), false, "de andre viser prisen, kunden betaler");
+  assert.ok(flode(nedsat, "oppen", "pricerunner")!.includes("<g:price>199.00 DKK</g:price>"));
+});
+
 test("jämförelsesajterna får bara varor i lager", () => {
   assert.equal((flode(k, "oppen", "pricerunner")!.match(/<item>/g) ?? []).length, 1);
 });

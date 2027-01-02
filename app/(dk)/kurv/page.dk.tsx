@@ -4,6 +4,7 @@ import { Kurvside } from "../../../components/dk/kurvside";
 import { farskaInstallningar, hamtaInstallningar } from "../../../lib/dk/data";
 import { tillatelser } from "../../../lib/dk/lage";
 import { sideMeta } from "../../../lib/dk/seo";
+import { Broedkrummer } from "../../../components/dk/broedkrummer";
 
 export const dynamic = "force-dynamic";
 
@@ -15,8 +16,9 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Side() {
   if (!tillatelser((await farskaInstallningar()).lage).kop) notFound();
   return (
-    <section className="sec">
+    <section className="dk-side">
       <div className="container dk-smal">
+        <Broedkrummer led={[{ navn: "Kurv" }]} />
         <Kurvside />
       </div>
     </section>

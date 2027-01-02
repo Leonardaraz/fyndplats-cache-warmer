@@ -7,6 +7,8 @@ import { minKonto, session } from "../../../lib/dk/konto-deps";
 import { REGLER_DK } from "../../../lib/dk/niveau";
 import { kr } from "../../../lib/dk/pris";
 import { dagTillDatum } from "../../../lib/medlem/niva";
+import { daNod } from "../../../lib/dk/tekst-nod";
+import { Broedkrummer } from "../../../components/dk/broedkrummer";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Min konto", robots: { index: false, follow: true }, referrer: "no-referrer" as const };
@@ -24,9 +26,10 @@ const dato = (iso: string) => new Intl.DateTimeFormat("da-DK", { dateStyle: "lon
 export default async function Konto({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const [s, { t }] = await Promise.all([session(), searchParams]);
   if (!s)
-    return (
+    return daNod(
       <section className="dk-side">
         <div className="container dk-smal">
+          <Broedkrummer led={[{ navn: "Min konto" }]} />
           <h1 className="dk-h1">Min konto</h1>
           <p className="dk-led">Se dine ordrer, følg pakken, og få medlemspris, når du har handlet for 1.500 kr. på et år. Det er gratis.</p>
           <KontoLogin token={typeof t === "string" ? t : undefined} />
@@ -35,9 +38,10 @@ export default async function Konto({ searchParams }: { searchParams: Promise<Re
       </section>
     );
   const { ordrer, niveau: n } = await minKonto(s.email);
-  return (
+  return daNod(
     <section className="dk-side">
       <div className="container dk-smal dk-konto">
+        <Broedkrummer led={[{ navn: "Min konto" }]} />
         <h1 className="dk-h1">Min konto</h1>
         <p>
           Du er logget ind som <strong>{s.email}</strong>. <LogUd />
@@ -87,7 +91,7 @@ export default async function Konto({ searchParams }: { searchParams: Promise<Re
 }
 
 function Niveauer({ nu }: { nu?: string }) {
-  return (
+  return daNod(
     <>
       <h2>Sådan virker medlemskabet</h2>
       <p>Alle, der logger ind, er medlem. Vi lægger sammen, hvad du har betalt for varer de sidste 365 dage, og niveauet følger med af sig selv. Penge, du får tilbage, tæller ikke med.</p>

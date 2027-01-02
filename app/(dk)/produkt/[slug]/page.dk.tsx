@@ -22,6 +22,8 @@ import { BRUGSANVISNING, hamtaProducent } from "../../../../lib/dk/sikkerhed";
 import { spoergLink } from "../../../../lib/dk/spoerg";
 import { mattFoto } from "../../../../lib/foto-matt";
 import { kortLivslangd } from "../../../../lib/kort-livslangd";
+import { erKort } from "../../../../lib/dk/tekst";
+import { daNod } from "../../../../lib/dk/tekst-nod";
 
 export const revalidate = 86400;
 export const generateStaticParams = () => [];
@@ -67,7 +69,7 @@ export default async function Vareside({ params }: Props) {
     ...(kategori ? [{ navn: kategori.namn, sti: `/kategori/${kategori._id}` }] : []),
     { navn: vare.namn },
   ];
-  return (
+  return daNod(
     <div className="container dk-vareside">
       <Broedkrummer led={led} klasse="crumbs crumbs-pdp" />
       {kategori && <NaboRaekke naboer={naboer(butik.listor.get(vare.kategori) ?? [], vare._id)} hylde={{ navn: kategori.namn, adresse: kategori._id }} />}
@@ -102,12 +104,16 @@ export default async function Vareside({ params }: Props) {
           <h2>Om varen</h2>
           <div className="pdp-desc">
             <p>{tekst.intro}</p>
-            {tekst.stycken?.map(([overskrift, afsnit]) => (
-              <div key={overskrift}>
-                <h3>{overskrift}</h3>
-                <p>{afsnit}</p>
+            {tekst.stycken && (
+              <div className={erKort(tekst.stycken) ? "dk-fordele" : undefined}>
+                {tekst.stycken.map(([overskrift, afsnit]) => (
+                  <div key={overskrift}>
+                    <h3>{overskrift}</h3>
+                    <p>{afsnit}</p>
+                  </div>
+                ))}
               </div>
-            ))}
+            )}
             {tekst.punkter.length > 4 && (
               <ul>
                 {tekst.punkter.map((p) => (

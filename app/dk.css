@@ -27,11 +27,13 @@
   .fbar-prick{display:none}
   .fbar-lankar{display:flex;flex-wrap:wrap;justify-content:center;column-gap:20px}
 }
+/* "Til toppen" stod alene på en ny linje på telefonen: de fire links har plads på én. */
+@media(max-width:480px){.fbar-lankar{column-gap:13px;justify-content:space-between}}
 .dk-pay-mobilepay{width:auto;padding:0 8px;font:700 11.5px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#4763EE;letter-spacing:-.2px}
 .dk-kort-bild,.dk-kort .pimg-alt{object-fit:contain!important;background:#fff}
 .dk-kurvrader{list-style:none;margin:0;padding:0}
 .dk-kurvbesked{margin-top:4px;font-size:var(--text-xs);font-weight:700;color:#9B1C1C}
-.li-x{background:none;border:0;padding:10px 2px;font:inherit;font-size:var(--text-xs);color:var(--soft);text-decoration:underline;cursor:pointer}
+.li-x{background:none;border:0;font:inherit;font-size:var(--text-xs);color:var(--soft);text-decoration:underline;cursor:pointer}
 .dk-smal{max-width:760px}
 .dk-knap{margin-top:20px}
 .dk-h1{font-family:var(--font-display),Georgia,serif;font-size:clamp(28px,3.8vw,42px);font-weight:600;letter-spacing:-.018em;margin-bottom:18px}
@@ -63,8 +65,19 @@
 .dk-zoom .dk-dialog-luk{position:fixed;top:14px;right:14px;float:none;margin:0}
 .dk-zoom-pil{position:fixed;top:50%;width:48px;height:48px;margin-top:-24px;border:0;border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 1px 4px rgba(0,0,0,.25);font-size:26px;line-height:1;cursor:pointer}
 .dk-zoom-pil.forrige{left:14px}.dk-zoom-pil.naeste{right:14px}
+/* Prissidens navn står i rubrikken lige under: på telefonen blev krummerne til to linjer. */
+@media(max-width:700px){.sidtopp .dk-krumme:nth-of-type(n+3):last-child{display:none}}
 .crumbs .dk-krumme,.butik-crumbs .dk-krumme{display:contents;opacity:1}
 .dk-raekke{padding:44px 0}
+/* Uden overlinje står rubrikken og "Se alle" på samme linje, også på telefonen. Linket har
+   sin plads på første linje, og rubrikken stod under det på den næste. */
+@media(max-width:880px){
+  .hem2 .h2rad>h2:first-child{grid-column:1;grid-row:1}
+}
+@media(max-width:640px){
+  .hem2 .sec.dk-raekke{padding:24px 0}
+  .hem2 .sec.dk-temaer,.hem2 .sec.dk-blog{padding:30px 0}
+}
 .dk-kattekst{max-width:760px;margin-top:56px}
 .dk-kattekst h2{font-family:var(--font-display),Georgia,serif;font-size:clamp(22px,2.6vw,28px);font-weight:600;margin:26px 0 8px}
 .dk-kattekst p{line-height:1.7;color:#4a443d;margin-bottom:12px}
@@ -94,6 +107,8 @@
 .dk-besked-rad{display:flex;flex-wrap:wrap;gap:8px}
 .dk-besked-rad input{flex:1 1 200px;min-width:0;min-height:48px;padding:0 14px;border:1px solid #8d8176;border-radius:var(--r-md);background:#fff;font-size:16px}
 .dk-besked-info{margin:8px 0 0;font-size:var(--text-sm);color:var(--soft)}
+.dk-felt-fejl{margin:8px 0 0;font-size:var(--text-sm);font-weight:600;line-height:1.45;color:var(--sale-fill)}
+:is(.dk-besked-rad,.dk-konto-login) input[aria-invalid=true]{border-color:var(--sale-fill)}
 .dk-kort{position:relative;min-width:0;display:flex}
 .dk-kort>.prod{flex:1;min-width:0}
 .dk-hjerte{position:absolute;top:8px;right:8px;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);cursor:pointer}
@@ -130,7 +145,7 @@
   .prodgrid.dk-guider{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
   .dk-guider .dk-blog-kort{display:none}
 }
-.dk-guide .dk-blogvarer{margin:28px 0;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.dk-guide .dk-blogvarer{margin:28px 0;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .dk-guide .dk-blogvarer a{color:inherit;font-weight:inherit;text-decoration:none}
 .dk-guide .dk-blogvarer p{margin:0;font-size:inherit;line-height:inherit;color:inherit}
 .dk-kattekster{padding-bottom:64px}
@@ -149,7 +164,7 @@
   .dk-vareside .pdp{padding:4px 0 24px}
   .dk-vareside .gallery{margin-bottom:18px}
   .dk-vareside .pinfo .pdp-nyckel{margin-bottom:18px}
-  .dk-vareside .gtiles{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*var(--sidkant));padding:0 var(--sidkant)}
+  .dk-vareside .gtiles{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*var(--sidkant));padding:4px var(--sidkant);scroll-padding-inline:var(--sidkant)}
   .dk-vareside .gtiles::-webkit-scrollbar{display:none}
   .dk-vareside .gtile{flex:0 0 31%}
   .dk-vareside .buybox,.dk-vareside .pdp-variants{max-width:none}
@@ -158,6 +173,8 @@
 .dk-side{padding:8px 0 72px}
 .dk-side .dk-h1{margin-top:18px}
 .dk-led{font-size:var(--text-lg);line-height:1.6;color:#4a443d;margin-bottom:26px}
+.dk-side .prose{padding-top:6px}
+.dk-side .prose>:first-child,.dk-side .prose>script:first-child+*{margin-top:0}
 .dk-side .prose h2{scroll-margin-top:var(--ankare)}
 .dk-side .prose ol,.dk-side .prose ul{padding-left:22px}
 .dk-side .prose .paymarks,.dk-side .prose .pdp-flikar ul{padding-left:0}
@@ -189,6 +206,8 @@ li.pay.dk-pay-mobilepay.dk-pay-mobilepay{width:auto}
 /* Min konto */
 .dk-konto-login{max-width:420px;margin:18px 0 30px;padding:20px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface-1)}
 .dk-konto-login label{display:block;margin-bottom:8px;font-weight:700}
+.dk-konto-login p+label{margin-top:16px}
+.dk-konto-login .dk-tekstknap{display:block;margin:10px auto 0;text-wrap:balance}
 .dk-konto-login input{width:100%;min-height:48px;padding:0 14px;border:1px solid #8d8176;border-radius:var(--r-md);background:#fff;font-size:16px}
 .dk-konto-login .btn{justify-content:center;width:100%;margin-top:12px;text-align:center}
 .dk-tekstknap{min-height:44px;padding:0 4px;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
@@ -233,3 +252,40 @@ li.pay.dk-pay-mobilepay.dk-pay-mobilepay{width:auto}
 .dk-nyhed .nl-consent input{width:24px;height:24px;margin-top:0}
 .dk-nyhed .nl-err{font-size:var(--text-sm)}
 .nl-done .dk-nyhed-note{color:var(--natt-dampad);font-size:var(--text-sm);font-weight:400}
+
+/* En tom side: hvad der mangler, og vejen videre (components/dk/tomt.tsx). */
+.dk-tomt-side{padding:44px 20px 48px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface-1)}
+.dk-tomt-side .lada-tom-ikon{background:#fff}
+.dk-tomt-side p{max-width:38ch;text-wrap:balance}
+
+/* "Om varen", når hvert afsnit er en enkelt kort sætning: tre korte rækker i stedet for tre
+   rubrikker med fire ord under. */
+.pdp-desc .dk-fordele{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin-top:18px}
+.pdp-desc .dk-fordele>div{padding:14px 0;border-top:1px solid var(--line)}
+.pdp-desc .dk-fordele h3{margin:0 0 2px;font-size:var(--text-base);line-height:1.4}
+.pdp-desc .dk-fordele p{margin:0;line-height:1.5}
+@media(max-width:760px){
+  .pdp-desc .dk-fordele{grid-template-columns:1fr;margin-top:12px}
+  .pdp-desc .dk-fordele>div{padding:10px 0}
+}
+
+/* Søgningens kategorier på telefonen: én række at trække i. Otte stod under hinanden og
+   fyldte en hel skærm før den første vare. */
+@media(max-width:640px){
+  .dk-soeg .dk-kategorirad{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-inline:calc(-1*var(--sidkant));padding-inline:var(--sidkant)}
+  .dk-soeg .dk-kategorirad::-webkit-scrollbar{display:none}
+  .dk-soeg .dk-kategorirad>a{flex:0 0 auto}
+  .dk-soeg .dk-kategorirad .sok-kategorier-etikett{display:none}
+}
+
+/* Varerne i en guide fylder altid rækken. Er der én tilovers, ligger den ned over hele bredden. */
+.dk-guide .dk-blogvarer>:only-child .prod{flex-direction:row;align-items:center}
+.dk-guide .dk-blogvarer>:only-child .pimg{flex:0 0 42%;max-width:220px}
+.dk-guide .dk-blogvarer>:only-child .pbody{flex:1;min-width:0}
+@media(max-width:640px){
+  .dk-guide .dk-blogvarer{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .dk-guide .dk-blogvarer>:last-child:nth-child(odd){grid-column:1/-1}
+  .dk-guide .dk-blogvarer>:last-child:nth-child(odd) .prod{flex-direction:row;align-items:center}
+  .dk-guide .dk-blogvarer>:last-child:nth-child(odd) .pimg{flex:0 0 42%}
+  .dk-guide .dk-blogvarer>:last-child:nth-child(odd) .pbody{flex:1;min-width:0}
+}

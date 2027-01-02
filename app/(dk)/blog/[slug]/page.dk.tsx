@@ -11,6 +11,7 @@ import { hamtaBlog, hamtaIndlaeg, hamtaInstallningar, hamtaKatalog } from "../..
 import { returKort } from "../../../../lib/dk/retur";
 import { artikelSchema, broedkrummer, sideMeta, sporgsmaalSchema } from "../../../../lib/dk/seo";
 import "../../../blogg/blogg.css";
+import { daNod } from "../../../../lib/dk/tekst-nod";
 
 export const revalidate = 86400;
 export const generateStaticParams = () => [];
@@ -32,7 +33,7 @@ export default async function Indlaegside({ params }: Props) {
   // Vejen til varerne: den kategori, guiden henviser mest til, når den har varer.
   const id = hovedkategori(p.tekst);
   const kategori = butik.listor.get(id)?.length ? butik.kategorier.get(id) : undefined;
-  return (
+  return daNod(
     <div className="blogg2">
       <Schema data={artikelSchema(p)} />
       <Schema data={broedkrummer([{ navn: "Guider", sti: "/blog" }, { navn: p.titel }])} />

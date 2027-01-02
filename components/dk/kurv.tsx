@@ -12,6 +12,8 @@ import { maal } from "../../lib/dk/maaling";
 import { lasSidan } from "../../lib/las-sidan";
 import { usePanelFokus } from "../use-panel-fokus";
 import { Passer } from "./passer";
+import { Kryss } from "../kryss";
+import { NamnText } from "../namn-text";
 
 const NYCKEL = "fp-kurv";
 const TOM: Korgrad[] = [];
@@ -145,15 +147,19 @@ export function KurvProvider({ kop, children }: { kop: boolean; children: React.
   return <Sammanhang.Provider value={varde}>{children}</Sammanhang.Provider>;
 }
 
+export const Kurvikon = () => (
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <circle cx="9" cy="20" r="1.4" />
+    <circle cx="18" cy="20" r="1.4" />
+    <path d="M2.5 3h2.6l2.5 12.2a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2L21 7.2H6" />
+  </svg>
+);
+
 export function KurvKnap() {
   const { antal, setAaben } = useKurv();
   return (
     <button type="button" className="cartbtn" onClick={() => setAaben(true)} aria-label={antal ? `Åbn kurven, ${antal} ${antal === 1 ? "vare" : "varer"}` : "Åbn kurven"}>
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <circle cx="9" cy="20" r="1.4" />
-        <circle cx="18" cy="20" r="1.4" />
-        <path d="M2.5 3h2.6l2.5 12.2a1.6 1.6 0 0 0 1.6 1.3h8.4a1.6 1.6 0 0 0 1.6-1.2L21 7.2H6" />
-      </svg>
+      <Kurvikon />
       {antal > 0 && <span className="cartcount">{antal}</span>}
     </button>
   );
@@ -181,10 +187,10 @@ export function Kurvrader({ raknad, laast = false }: { raknad: Raknad; laast?: b
             <div className="li-info">
               {r.adress && !laast ? (
                 <Link className="li-name li-lank" href={`/produkt/${r.adress}`} onClick={() => setAaben(false)}>
-                  {navn}
+                  <NamnText text={navn} />
                 </Link>
               ) : (
-                <span className="li-name">{navn}</span>
+                <span className="li-name"><NamnText text={navn} /></span>
               )}
               {r.val.length > 0 && <div className="li-val">{r.val.join(", ")}</div>}
               {r.prisOre > 0 && (
@@ -258,8 +264,8 @@ export function KurvSkuffe() {
       <div ref={skuffe} className={`drawer${aaben ? " show" : ""}`} role="dialog" aria-modal="true" aria-label="Kurv" inert={!aaben}>
         <div className="drawer-head">
           <strong>Din kurv</strong>
-          <button type="button" className="drawer-x" onClick={() => setAaben(false)} aria-label="Luk kurven">
-            ✕
+          <button type="button" className="panel-kryss" onClick={() => setAaben(false)} aria-label="Luk kurven">
+            <Kryss />
           </button>
         </div>
         {fejl && (
@@ -269,7 +275,16 @@ export function KurvSkuffe() {
         )}
         <div className="drawer-body" aria-busy={henter}>
           {tom ? (
-            <p className="empty">Din kurv er tom.</p>
+            <div className="lada-tom">
+              <span className="lada-tom-ikon" aria-hidden="true">
+                <Kurvikon />
+              </span>
+              <strong className="lada-tom-rubrik">Din kurv er tom</strong>
+              <p>Det, du lægger i kurven, ligger her.</p>
+              <Link className="lada-tom-knapp" href="/kategorier" onClick={() => setAaben(false)}>
+                Find varer
+              </Link>
+            </div>
           ) : raknad ? (
             <>
               <Kurvrader raknad={raknad} />

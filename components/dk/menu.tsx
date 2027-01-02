@@ -12,6 +12,7 @@ import { lasSidan } from "../../lib/las-sidan";
 import { usePanelFokus } from "../use-panel-fokus";
 import { forvarmKategoribilleder, hentKategoribilleder, useKategoribilleder } from "./kategoribillede";
 import { Soegefelt } from "./soegefelt";
+import { Kryss } from "../kryss";
 
 function Menubillede({ id, klasse = "mn-bild", px = 56 }: { id?: string; klasse?: string; px?: number }) {
   return (
@@ -24,11 +25,6 @@ function Menubillede({ id, klasse = "mn-bild", px = 56 }: { id?: string; klasse?
 const Pil = ({ tilbage = false }: { tilbage?: boolean }) => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
     <path d={tilbage ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-const Kryds = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
   </svg>
 );
 
@@ -142,7 +138,7 @@ export function Mobilmenu({ traad }: { traad: Menyavdelning[] }) {
             <div className="mm-head">
               <strong>Menu</strong>
               <button type="button" className="mm-ikonknapp" onClick={luk} aria-label="Luk menuen">
-                <Kryds />
+                <Kryss />
               </button>
             </div>
             <Soegefelt vedValg={luk} />
@@ -186,7 +182,7 @@ export function Mobilmenu({ traad }: { traad: Menyavdelning[] }) {
                   </button>
                   <strong className="mm-head-titel">{afdeling.navn}</strong>
                   <button type="button" className="mm-ikonknapp" onClick={luk} aria-label="Luk menuen">
-                    <Kryds />
+                    <Kryss />
                   </button>
                 </div>
                 <div className="mm-scroll">

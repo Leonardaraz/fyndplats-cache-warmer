@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Broedkrummer } from "../../../components/dk/broedkrummer";
 import { Vareliste } from "../../../components/dk/vareliste";
 import { hamtaInstallningar, hamtaKatalog } from "../../../lib/dk/data";
 import { visasForGoogle } from "../../../lib/dk/katalog";
 import { sideMeta } from "../../../lib/dk/seo";
 import { tilbud } from "../../../lib/dk/tilbud";
+import { Tomt } from "../../../components/dk/tomt";
+import { daNod } from "../../../lib/dk/tekst-nod";
 
 export const revalidate = 86400;
 /** Flere har ingen brug for på én side, og siden skal være let. */
@@ -19,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Tilbudsside() {
   const lista = tilbud((await hamtaKatalog()).kort.values()).slice(0, FLEST);
-  return (
+  return daNod(
     <>
       <section className="sidtopp">
         <div className="container">
@@ -33,9 +34,16 @@ export default async function Tilbudsside() {
           {lista.length ? (
             <Vareliste kort={lista} />
           ) : (
-            <p>
-              Lige nu er ingen varer sat ned. <Link href="/">Se hele udvalget</Link>
-            </p>
+            <Tomt
+              ikon={
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M3 12V4h8l9.5 9.5-8 8zM7.5 8.5h.01" />
+                </svg>
+              }
+              titel="Lige nu er ingen varer sat ned"
+            >
+              Priserne på alle varer er med moms og levering.
+            </Tomt>
           )}
         </div>
       </section>

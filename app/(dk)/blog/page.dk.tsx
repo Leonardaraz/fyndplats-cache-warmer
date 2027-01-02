@@ -5,6 +5,7 @@ import { blogkort, emnerMedAntal, LISTEORD } from "../../../lib/dk/blog";
 import { hamtaBlog, hamtaInstallningar } from "../../../lib/dk/data";
 import { sideMeta } from "../../../lib/dk/seo";
 import "../../blogg/blogg.css";
+import { daNod } from "../../../lib/dk/tekst-nod";
 
 export const revalidate = 86400;
 
@@ -15,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Blog() {
   const indlaeg = await hamtaBlog();
-  return (
+  return daNod(
     <div className="blogg2">
       <section className="sidtopp">
         <div className="container">

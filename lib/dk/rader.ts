@@ -5,6 +5,7 @@
 
 import { tilFilm } from "./film.ts";
 import type { Bild, Kategorirad, Prisrad, Val, Vararad, Variant, Varutext } from "./katalog.ts";
+import { maalTegn, rensTekst } from "./tekst.ts";
 import type { Prispunkt } from "./tilbud.ts";
 
 type Rad = Record<string, unknown>;
@@ -46,14 +47,14 @@ export const tillBild = (v: unknown): Bild[] => {
 const tillVariant = (v: unknown): Variant[] => {
   const x = rad(v);
   const bild = heltal(x.bild);
-  return text(x.id) ? [{ id: text(x.id), val: texter(x.val), ...(bild !== undefined ? { bild } : {}) }] : [];
+  return text(x.id) ? [{ id: text(x.id), val: texter(x.val).map(maalTegn), ...(bild !== undefined ? { bild } : {}) }] : [];
 };
 const tillVal = (v: unknown): Val[] => {
   const x = rad(v);
   const varden = lista(x.varden).flatMap((w) => {
     const y = rad(w);
     const bilder = lista(y.bilder).flatMap((n) => heltal(n) ?? []);
-    return text(y.namn) ? [{ namn: text(y.namn), ...(bilder.length ? { bilder } : {}) }] : [];
+    return text(y.namn) ? [{ namn: maalTegn(text(y.namn)), ...(bilder.length ? { bilder } : {}) }] : [];
   });
   return text(x.namn) && varden.length ? [{ namn: text(x.namn), varden }] : [];
 };
@@ -80,7 +81,7 @@ export function tillVara(r: Rad | null | undefined): Vararad | null {
     ordning: typeof x.ordning === "number" ? x.ordning : 0,
     titel: text(x.titel) || text(x.namn),
     beskrivning: text(x.beskrivning),
-    text: tillText(x.text),
+    text: rensTekst(tillText(x.text)),
     val: lista(x.val).flatMap(tillVal),
     varianter,
     bilder,

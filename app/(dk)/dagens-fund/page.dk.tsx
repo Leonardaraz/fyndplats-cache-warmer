@@ -8,6 +8,8 @@ import { hamtaDagensFund, hamtaFund, hamtaInstallningar } from "../../../lib/dk/
 import { MINST_FOR_GOOGLE } from "../../../lib/dk/katalog";
 import { kr } from "../../../lib/dk/pris";
 import { sideMeta } from "../../../lib/dk/seo";
+import { NamnText } from "../../../components/namn-text";
+import { daNod } from "../../../lib/dk/tekst-nod";
 
 /** Jobbet bygger siden om efter hvert fald. Fem minutter er nettet, hvis det udebliver. */
 export const revalidate = 300;
@@ -21,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function DagensFund() {
   const { aktive, solgte, nogen } = await hamtaDagensFund();
   if (!nogen) notFound();
-  return (
+  return daNod(
     <>
       <section className="sidtopp">
         <div className="container">
@@ -69,7 +71,7 @@ export default async function DagensFund() {
               {solgte.map(({ kort, pris }) => (
                 <li key={kort.id}>
                   <Link href={`/produkt/${kort.adress}`} prefetch={false}>
-                    {kort.namn}
+                    <NamnText text={kort.namn} />
                   </Link>
                   , solgt for {kr(pris)}
                 </li>

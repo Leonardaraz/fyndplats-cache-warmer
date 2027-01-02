@@ -7,7 +7,8 @@ export const generateMetadata = tekstMeta("/handelsbetingelser", "Handelsbetinge
 export default async function Handelsbetingelser() {
   return (
     <Side titel="Handelsbetingelser" led="Betingelserne gælder, når du som forbruger handler på fyndplats.dk.">
-      <Vilkaarstekst inst={await hamtaInstallningar()} />
+      {/* Kaldt som funktion: så kan rammen holde tal og enheder sammen i teksten (lib/dk/tekst-nod.ts). */}
+      {Vilkaarstekst({ inst: await hamtaInstallningar() })}
     </Side>
   );
 }

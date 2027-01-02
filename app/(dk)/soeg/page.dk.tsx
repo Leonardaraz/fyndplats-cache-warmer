@@ -6,6 +6,7 @@ import { hamtaInstallningar, hamtaKatalog } from "../../../lib/dk/data";
 import { sideMeta } from "../../../lib/dk/seo";
 import { kategoriSlug } from "../../../lib/kategori-slug";
 import { soegeside, soegKategorier } from "../../../lib/dk/soegesvar";
+import { daNod } from "../../../lib/dk/tekst-nod";
 
 type Props = { searchParams: Promise<{ q?: string | string[] }> };
 const laes = async (p: Props["searchParams"]) => {
@@ -22,14 +23,14 @@ export default async function Soegeside({ searchParams }: Props) {
   const [q, butik] = await Promise.all([laes(searchParams), hamtaKatalog()]);
   const { varer, iAlt, besked } = soegeside(butik, q);
   const kategorier = q ? soegKategorier(butik.index, `${q} `, 8) : [];
-  return (
+  return daNod(
     <section className="sec dk-soeg">
       <div className="container">
         <div className="sechead">
           <h1>{q ? `Resultater for ”${q}”` : "Søg"}</h1>
         </div>
         {kategorier.length > 0 && (
-          <div className="sok-kategorier">
+          <div className="sok-kategorier dk-kategorirad">
             <span className="sok-kategorier-etikett">Kategorier</span>
             {kategorier.map((k) => (
               <Link key={k.href} href={k.href} prefetch={false}>

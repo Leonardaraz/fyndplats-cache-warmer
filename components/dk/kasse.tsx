@@ -23,6 +23,7 @@ import { Mark } from "../mark";
 import { Betalingsmaerker } from "./betalingsmaerker";
 import { useKurv } from "./kurv";
 import { RetligGaranti } from "./retlig-garanti";
+import { NamnText } from "../namn-text";
 
 const NY_FANE = { target: "_blank", rel: "noopener" } as const;
 const faerdigSti = (f: Pick<Forsoeg, "ordre" | "noegle">) => `/kasse/faerdig?o=${encodeURIComponent(f.ordre)}&k=${encodeURIComponent(f.noegle)}`;
@@ -102,7 +103,7 @@ function Oversigt({ raknad, leveranstid }: { raknad: Raknad; leveranstid: string
               <span className={s.antal}>{r.antal}</span>
             </div>
             <div className={s.radText}>
-              <span className={s.radNamn}>{r.namn || "Vare"}</span>
+              <span className={s.radNamn}><NamnText text={r.namn || "Vare"} /></span>
               {r.val.length > 0 && <span className={s.radVariant}>{r.val.join(", ")}</span>}
               {r.foerOre && <span className="dk-medlemsmaerke">Medlemspris, ellers {kr(r.foerOre / 100)}</span>}
               {r.status === "udsolgt" && <span className="dk-kurvbesked">Udsolgt</span>}
@@ -333,9 +334,10 @@ export function Kasse({ stripeNoegle, stripeKonfig, leveranstid, kontoMejl }: { 
       <div className={s.klarYta}>
         <div className={s.klarKort}>
           <h1 className={s.rubrik}>Din kurv er tom</h1>
-          <p>
-            <Link href="/">Find varer</Link>
-          </p>
+          <p>Læg noget i kurven først, så kommer du hertil, når du vil betale.</p>
+          <Link className={s.tomKnapp} href="/kategorier">
+            Find varer
+          </Link>
         </div>
       </div>
     );

@@ -11,6 +11,7 @@ import { bildAdress, bildIStorlek } from "../../lib/dk/billede";
 import { laengdeOrd, type Film } from "../../lib/dk/film";
 import { prefersDataSaving } from "../../lib/gallery-preload";
 import { langdText, valjKalla } from "../../lib/produkt-video";
+import { Kryss } from "../kryss";
 
 export function useFilm(film: Film | undefined, navn: string) {
   const el = useRef<HTMLVideoElement>(null);
@@ -88,7 +89,7 @@ export function useFilm(film: Film | undefined, navn: string) {
         }}
       />
       <button type="button" className="gvideo-stang" onClick={(e) => luk(e.detail === 0)} aria-label="Luk videoen og vis billederne">
-        ✕
+        <Kryss storlek={18} />
       </button>
     </div>
   );

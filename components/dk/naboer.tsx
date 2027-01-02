@@ -1,11 +1,13 @@
 // "Forrige" og "Næste" øverst på varens side. Samme klasser som i Sverige
-// (components/product-browse.tsx).
+// (components/product-browse.tsx). Kun det, varen er: mål og farve blev skåret over ("80 cm,…").
 
 import Image from "next/image";
 import Link from "next/link";
 import { bildAdress } from "../../lib/dk/billede";
 import type { Kort } from "../../lib/dk/katalog";
 import type { Naboer } from "../../lib/dk/nabo";
+import { delaNamn } from "../../lib/kort-namn";
+import { NamnText } from "../namn-text";
 
 const BILLEDE = 52;
 type Vej = "forra" | "nasta";
@@ -39,7 +41,7 @@ function Nabo({ vare, vej }: { vare: Kort; vej: Vej }) {
       )}
       <span className="pbrowse-txt">
         <span className="pbrowse-etikett">{vej === "forra" ? "Forrige" : "Næste"}</span>
-        <span className="pbrowse-namn">{vare.namn}</span>
+        <span className="pbrowse-namn"><NamnText text={delaNamn(vare.namn).rubrik} /></span>
       </span>
     </Link>
   );

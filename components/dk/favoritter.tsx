@@ -5,6 +5,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { laes, NOEGLE, skift } from "../../lib/dk/favoritter";
 import type { Kort } from "../../lib/dk/katalog";
 import { Varekort } from "./varekort";
+import { Tomt } from "./tomt";
 
 const TOM: string[] = [];
 const lyttere = new Set<() => void>();
@@ -94,9 +95,9 @@ export function Favoritliste() {
   }, [noegle]);
   if (id.length === 0)
     return (
-      <p className="dk-led">
-        Du har ingen favoritter endnu. Tryk på hjertet ved en vare, så ligger den her. <Link href="/">Se varerne</Link>
-      </p>
+      <Tomt ikon={<Ikon fyldt={false} />} titel="Du har ingen favoritter endnu">
+        Tryk på hjertet ved en vare, så ligger den her.
+      </Tomt>
     );
   if (fejl) return <p role="alert">Vi kunne ikke hente dine favoritter. Prøv igen om lidt.</p>;
   const vises = (kort ?? []).filter((k) => id.includes(k.id));

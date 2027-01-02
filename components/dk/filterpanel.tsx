@@ -6,14 +6,10 @@ import { useEffect, useRef, useState } from "react";
 import { FARVER, type Facetter, type Valg } from "../../lib/dk/filter";
 import { kr } from "../../lib/dk/pris";
 import { lasSidan } from "../../lib/las-sidan";
+import { Kryss } from "../kryss";
 
 const FARVER_FOERST = 8;
 const stort = (s: string) => s[0].toUpperCase() + s.slice(1);
-const Kryds = ({ str = 20 }: { str?: number }) => (
-  <svg width={str} height={str} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-    <path d="M6 6l12 12M18 6L6 18" />
-  </svg>
-);
 
 function Prisfilter({ f, valg, saet }: { f: Facetter; valg: Valg; saet: (v: Valg) => void }) {
   const g = f.pris;
@@ -77,8 +73,8 @@ export function Filterpanel({ f, valg, saet, antal, aaben, luk }: { f: Facetter;
     <div className="shopbar-panel" role="region" aria-label="Filter">
       <div className="panel-huvud">
         <span className="panel-titel">Filter</span>
-        <button type="button" ref={stang} className="panel-stang" onClick={luk} aria-label="Luk filter">
-          <Kryds />
+        <button type="button" ref={stang} className="panel-kryss" onClick={luk} aria-label="Luk filter">
+          <Kryss />
         </button>
       </div>
       <Prisfilter f={f} valg={valg} saet={saet} />
@@ -143,5 +139,3 @@ export function Filterpanel({ f, valg, saet, antal, aaben, luk }: { f: Facetter;
     </div>
   );
 }
-
-export { Kryds };

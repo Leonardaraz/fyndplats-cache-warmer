@@ -4,6 +4,7 @@
 // riktlinjer 2026, avsnitt 2.3). Bilden är kommissionens egen fil och får inte ändras.
 
 import { useRef } from "react";
+import { Kryss } from "../kryss";
 
 const TEKST =
   "Retlig garanti på mindst to år for varer, der sælges i Den Europæiske Union. Forbrugere kan gøre deres rettigheder gældende, hvis varer ikke svarer til beskrivelsen eller ikke fungerer efter hensigten. " +
@@ -23,7 +24,7 @@ export function RetligGaranti({ klasse = "dk-garanti" }: { klasse?: string }) {
       </button>
       <dialog ref={dialog} className="dk-dialog" aria-label="Retlig garanti" onClick={(e) => e.target === e.currentTarget && dialog.current?.close()}>
         <button type="button" className="dk-dialog-luk" onClick={() => dialog.current?.close()} aria-label="Luk">
-          ✕
+          <Kryss storlek={18} />
         </button>
         {/* eslint-disable-next-line @next/next/no-img-element -- kommissionens fil ska visas oförändrad */}
         <img src="/dk/retlig-garanti.svg" alt={TEKST} width={595} height={842} loading="lazy" />

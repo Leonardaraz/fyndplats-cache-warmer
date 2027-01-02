@@ -138,7 +138,7 @@ export function Vilkaarstekst({ inst, rod = "" }: { inst: Pick<Installningar, "l
       <h2 id="lov">11. Lovvalg</h2>
       <p>Køb foretaget af forbrugere i Danmark er omfattet af dansk ret, og en sag kan anlægges ved en dansk domstol.</p>
       <h2 id="aendringer">12. Ændringer</h2>
-      <p>De betingelser, der gjaldt, da du bestilte, gælder for din ordre. Betingelserne er senest ændret den {VILKAAR_DATO}</p>
+      <p>De betingelser, der gjaldt, da du bestilte, gælder for din ordre. Betingelserne er senest ændret den {VILKAAR_DATO}.</p>
     </>
   );
 }

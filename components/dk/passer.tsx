@@ -7,6 +7,7 @@ import { bildAdress } from "../../lib/dk/billede";
 import type { Kort, Raknad } from "../../lib/dk/katalog";
 import { kr } from "../../lib/dk/pris";
 import { useKurv } from "./kurv";
+import { NamnText } from "../namn-text";
 
 export function Passer({ raknad }: { raknad: Raknad }) {
   const { setAaben } = useKurv();
@@ -31,7 +32,7 @@ export function Passer({ raknad }: { raknad: Raknad }) {
         <Link className="cart-reco" key={k.id} href={`/produkt/${k.adress}`} prefetch={false} onClick={() => setAaben(false)}>
           {k.bild ? <Image className="cart-reco-img" src={bildAdress(k.bild)} alt="" width={48} height={48} sizes="48px" /> : <span className="cart-reco-img" />}
           <span className="cart-reco-info">
-            <span className="cart-reco-name">{k.namn}</span>
+            <span className="cart-reco-name"><NamnText text={k.namn} /></span>
             <span className="cart-reco-price">
               {k.fran ? "Fra " : ""}
               {kr(k.pris)}
