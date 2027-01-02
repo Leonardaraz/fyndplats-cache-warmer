@@ -10783,6 +10783,9 @@ Kör den lokalt: `NEXT_PUBLIC_LAND=DK DK_DATA=<json-fil> npx next build
 - Bilderna på varusidan går att svepa, på sidan och i helskärm, och helskärmen säger vilken
   bild det är (`lib/dk/svep.ts`). Ett drag uppåt rullar sidan, och är bilden inzoomad
   flyttar fingret bilden.
+- Varan och kategorin leder till guiden om dem (`guiderOm` i `lib/dk/blog.ts`): bara guider
+  som själva länkar till kategorin, den med kategorin som huvudämne först. En avdelning
+  samlar sina kategoriers guider. Ny guide, ny länk: inget att fylla i.
 
 ## Bloggen: ny lista och nya inlägg (Leonard 2026-12-26)
 

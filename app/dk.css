@@ -304,3 +304,14 @@ li.pay.dk-pay-mobilepay.dk-pay-mobilepay{width:auto}
 
 /* "Gennemstrømningsvandvarmer" er bredere end en smal telefon. */
 .buybox-head h1,.pdp h1,.kat-hero-text h1,.dk-h1{overflow-wrap:break-word;hyphens:auto}
+
+/* Vejen fra varen og kategorien til guiden om den. */
+.dk-guidelinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:24px 0}
+.dk-kattekster .dk-guidelinks{margin:24px 0 34px}
+.dk-guidelinks a{display:flex;align-items:center;gap:14px;min-height:88px;max-width:560px;padding:12px 16px 12px 12px;border:1px solid var(--line);border-radius:var(--r-md);background:#fff;transition:border-color .15s}
+.dk-guidelinks a:hover{border-color:var(--brand)}
+.dk-guidelinks img{flex:0 0 64px;width:64px;height:64px;border-radius:10px;object-fit:cover}
+.dk-guidelinks-tekst{flex:1;min-width:0}
+.dk-guidelinks-slags{display:block;color:var(--brand);font-size:var(--text-xs);font-weight:700}
+.dk-guidelinks-navn{display:block;font-size:var(--text-sm);font-weight:700;line-height:1.35;text-wrap:balance}
+.dk-guidelinks-pil{color:var(--brand)}

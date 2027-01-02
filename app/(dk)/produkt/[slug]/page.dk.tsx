@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Broedkrummer, Schema } from "../../../../components/dk/broedkrummer";
+import { Guidelinks } from "../../../../components/dk/guidelinks";
 import { Omtaler } from "../../../../components/dk/omtaler";
 import { Varekort } from "../../../../components/dk/varekort";
 import { Varevisning } from "../../../../components/dk/varevisning";
 import { NaboRaekke } from "../../../../components/dk/naboer";
 import { MattBild } from "../../../../components/matt-sektion";
 import { bildAdress } from "../../../../lib/dk/billede";
-import { hamtaFund, hamtaInstallningar, hamtaKatalog, hamtaOmtaler, hamtaVara } from "../../../../lib/dk/data";
+import { guiderOm } from "../../../../lib/dk/blog";
+import { hamtaGuider, hamtaFund, hamtaInstallningar, hamtaKatalog, hamtaOmtaler, hamtaVara } from "../../../../lib/dk/data";
 import { ELAFFALD, ELAFFALD_TITEL } from "../../../../lib/dk/elaffald";
 import { medFund, trinNu, type Fund } from "../../../../lib/dk/fund";
 import { variantPris } from "../../../../lib/dk/katalog";
@@ -59,7 +61,7 @@ export default async function Vareside({ params }: Props) {
   const { butik, inst, vare, pris } = x;
   const tekst = vare.text;
   const maal = kanTegnes(vare.namn, vare.val.map((v) => v.namn)) ? skitse(vare.text.mal) : null;
-  const [producent, omtaler, maalfoto] = await Promise.all([hamtaProducent(vare._id), hamtaOmtaler(vare._id), maal && mattFoto("", bildAdress(vare.bilder[0]), maal)]);
+  const [producent, omtaler, maalfoto, guider] = await Promise.all([hamtaProducent(vare._id), hamtaOmtaler(vare._id), maal && mattFoto("", bildAdress(vare.bilder[0]), maal), hamtaGuider()]);
   const kategori = butik.kategorier.get(vare.kategori);
   const afdeling = kategori?.avdelning ? butik.kategorier.get(kategori.avdelning) : undefined;
   const { kop } = tillatelser(inst.lage);
@@ -208,6 +210,7 @@ export default async function Vareside({ params }: Props) {
             </details>
           </div>
         </section>
+        <Guidelinks guider={guiderOm(guider, [vare.kategori], vare.adress)} />
         {tekst.fragor.length > 0 && <Schema data={sporgsmaalSchema(tekst.fragor)} />}
       </div>
       {x.kort?.omt && <Omtaler omtaler={omtaler} sum={x.kort.omt} />}

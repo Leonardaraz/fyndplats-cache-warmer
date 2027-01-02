@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { blogkort, blokke, EMNER, emneFor, emnerMedAntal, GUIDER, hovedkategori, indeni, laesMere, omslag, sporgsmaal, tillIndlaeg } from "./blog.ts";
+import { blogkort, blokke, EMNER, emneFor, emnerMedAntal, GUIDER, guiderOm, hovedkategori, indeni, laesMere, omslag, sporgsmaal, tillIndlaeg } from "./blog.ts";
 
 test("teksten bliver til blokke: overskrifter, afsnit, lister, tabeller og varer", () => {
   assert.deepEqual(blokke("Første afsnit\nfortsætter.\n\n## En overskrift\n\n- a\n- b\n\n1. et\n2. to\n\n| Mål | Pris |\n| 80 cm | 100 kr. |\n\n{{bord-80-cm, stol-sort}}"), [
@@ -76,4 +76,20 @@ test("fire guider mere: to i samme emne og de to næste, og alle får links ind"
     for (const m of mere) ind.set(m.slug, (ind.get(m.slug) ?? 0) + 1);
   }
   for (const p of alle) assert.ok((ind.get(p.slug) ?? 0) >= 2, p.slug);
+});
+
+test("en side, der sælger, viser guiderne om sin kategori, og kun dem", () => {
+  const g = (slug: string, tekst: string, dato = "2026-12-01") => guide(slug, { tekst, dato })!;
+  const alle = [
+    g("drivhus-fundament", "Se [drivhuse](/kategori/drivhuse) og [drivhuse](/kategori/drivhuse).\n\n{{drivhus-6-m2}}"),
+    g("byggetilladelse", "Se [skure](/kategori/skure), [skure](/kategori/skure) og [drivhuse](/kategori/drivhuse)."),
+    g("hoens-i-haven", "Se [hønsehuse](/kategori/hoensehuse)."),
+  ];
+  const slugs = (...a: Parameters<typeof guiderOm> extends [unknown, ...infer R] ? R : never) => guiderOm(alle, ...a).map((p) => p.slug);
+  assert.deepEqual(slugs(["drivhuse"]), ["drivhus-fundament", "byggetilladelse"], "den med kategorien som hovedemne først");
+  assert.deepEqual(slugs(["skure"]), ["byggetilladelse"]);
+  assert.deepEqual(slugs(["sofaer"]), [], "ingen guide er bedre end en, der handler om noget andet");
+  assert.deepEqual(slugs(["skure"], "drivhus-6-m2"), ["drivhus-fundament", "byggetilladelse"], "den, der nævner varen, står først");
+  assert.equal(slugs(["drivhuse", "skure", "hoensehuse"]).length, 2, "en afdeling samler sine kategoriers guider");
+  assert.equal(slugs(["drivhuse", "skure", "hoensehuse"], undefined, 3).length, 3);
 });

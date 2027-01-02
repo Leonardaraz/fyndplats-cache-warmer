@@ -155,5 +155,23 @@ export function hovedkategori(t: string): string {
   return [...antal].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "";
 }
 
+/**
+ * Guiderne om det, siden sælger: den, der nævner varen, først, så den med kategorien som
+ * hovedemne. En guide, der ikke selv henviser til kategorien, handler om noget andet.
+ */
+export function guiderOm(alle: readonly Indlaeg[], kategorier: readonly string[], vare?: string, hoejst = 2): Indlaeg[] {
+  const point = ({ tekst: t }: Indlaeg): number => {
+    const links = [...t.matchAll(/\]\(\/kategori\/([a-z0-9-]+)\)/g)].filter((m) => kategorier.includes(m[1])).length;
+    const naevnt = vare !== undefined && blokke(t).some((b) => b.slags === "varer" && b.adresser.includes(vare));
+    return links + (naevnt ? 100 : 0) + (links && kategorier.includes(hovedkategori(t)) ? 10 : 0);
+  };
+  return alle
+    .map((p) => ({ p, n: point(p) }))
+    .filter((x) => x.n > 0)
+    .sort((x, y) => y.n - x.n)
+    .slice(0, hoejst)
+    .map((x) => x.p);
+}
+
 /** To i samme emne og de to næste, i en ring, så hver guide får links ind. */
 export const laesMere = (alle: readonly Indlaeg[], slug: string): Indlaeg[] => lasVidare(alle, slug, 4, (s) => emneFor(s).id);

@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Broedkrummer, Schema } from "../../../../components/dk/broedkrummer";
+import { Guidelinks } from "../../../../components/dk/guidelinks";
 import { Prislinks } from "../../../../components/dk/prislinks";
 import { Underkategorier } from "../../../../components/dk/underkategorier";
 import { Vareliste } from "../../../../components/dk/vareliste";
 import { bildAdress } from "../../../../lib/dk/billede";
-import { hamtaInstallningar, hamtaKatalog } from "../../../../lib/dk/data";
+import { guiderOm } from "../../../../lib/dk/blog";
+import { hamtaGuider, hamtaInstallningar, hamtaKatalog } from "../../../../lib/dk/data";
 import { facetter, INGEN } from "../../../../lib/dk/filter";
 import { visasForGoogle } from "../../../../lib/dk/katalog";
 import { kategoribilleder } from "../../../../lib/dk/menu";
@@ -50,6 +52,7 @@ export default async function Kategoriside({ params }: Props) {
   const naboer = [...beslaegtede.slice(plads), ...beslaegtede.slice(0, plads)].filter((k) => k._id !== kategori._id && (butik.listor.get(k._id)?.length ?? 0) > 0);
   const billede = kategori.bild ?? kort.find((k) => k.bild2)?.bild2 ?? kort[0]?.bild;
   const fragor = kategori.text?.fragor ?? [];
+  const guider = guiderOm(await hamtaGuider(), afdeling ? [kategori._id] : [kategori._id, ...beslaegtede.map((k) => k._id)], undefined, afdeling ? 2 : 3);
   return daNod(
     <>
       <section className="kat-hero">
@@ -83,6 +86,7 @@ export default async function Kategoriside({ params }: Props) {
       </section>
       <section className="dk-kattekster">
         <div className="container">
+          <Guidelinks guider={guider} />
           {(kategori.text?.stycken?.length ?? 0) > 0 && (
             <div className="dk-kattekst">
               {kategori.text!.stycken!.map(([overskrift, afsnit]) => (

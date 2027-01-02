@@ -31,7 +31,7 @@ import { utanSpar } from "./utan-spar";
  *  korgen och flödena. */
 const LISTFALT = ["_id", "namn", "adress", "svenskAdress", "aktiv", "kategori", "ordning", "titel", "beskrivning", "val", "varianter", "kortbilder", "paket", "farver", "mat", "karakter"];
 const PRISFALT = ["_id", "varianter", "pris", "saljbar", "skal"];
-const BLOGFALT = ["_id", "titel", "overskrift", "beskrivelse", "dato", "billede"];
+const BLOGFALT = ["_id", "titel", "overskrift", "beskrivelse", "dato", "billede", "tekst"];
 /** Så gammal får serverns kopia vara. Jobbet som förnyar sidorna ser varje ändring två gånger
  *  med en kvart emellan, så en sida som byggs på en för gammal kopia rättas nästa gång. */
 const LISTOR_MS = 300_000;
@@ -128,8 +128,10 @@ export async function hamtaHelaVaror(): Promise<Map<string, Vararad>> {
   return new Map(rader.flatMap((r) => tillVara(r) ?? []).map((v) => [v._id, v] as const));
 }
 
-/** Indlæggene, nyeste først, uden brødteksten. Et indlæg med en dato længere fremme venter. */
-export async function hamtaBlog(): Promise<Indlaeg[]> {
+/** Indlæggene, nyeste først, uden brødteksten: listen skal ikke bære den med til browseren. */
+export const hamtaBlog = async (): Promise<Indlaeg[]> => (await hamtaGuider()).map((p) => ({ ...p, tekst: "" }));
+/** Med brødteksten, til guiderOm. Et indlæg med en dato længere fremme venter. */
+export async function hamtaGuider(): Promise<Indlaeg[]> {
   const rader = await raderna("blog");
   const idag = new Date().toISOString().slice(0, 10);
   return rader.flatMap((r) => tillIndlaeg(r) ?? []).filter((p) => p.dato <= idag).sort((a, b) => (a.dato < b.dato ? 1 : a.dato > b.dato ? -1 : a.slug.localeCompare(b.slug)));
