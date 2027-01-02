@@ -7,6 +7,7 @@ import { tightFillUrl } from "../../lib/wix-image";
 import { productCountLabel, tusental } from "../../lib/rating";
 import { getSocialProof } from "../../lib/social-proof-live";
 import { hartNod } from "../../lib/hart-nod";
+import { pressFor, pressLd } from "../../lib/press";
 
 // Om oss (2026-09-30). Sidan var löptext och punktlistor i samma mall som
 // villkorssidorna, med en kategorilista som inte längre stämde med menyn
@@ -46,6 +47,8 @@ function avrundatProductCountLabel(n: number): string {
   // (lib/plural-global.test.ts) inte tar den för en obojd räknare.
   return n < 100 ? productCountLabel(n) : avrundatAntal(n) + " produkter";
 }
+
+const DATUM = new Intl.DateTimeFormat("sv-SE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 const HERO_BILD = categoryHero("Hem & Inredning");
 
@@ -146,7 +149,7 @@ export default async function OmOss() {
     url: "https://www.fyndplats.se/omoss",
     description: BESKRIVNING,
     inLanguage: "sv-SE",
-    about: { "@id": "https://www.fyndplats.se/#organization" },
+    about: { "@type": "Organization", "@id": "https://www.fyndplats.se/#organization", name: "Fyndplats", subjectOf: pressLd() },
     isPartOf: { "@id": "https://www.fyndplats.se/#website" },
   };
 
@@ -255,6 +258,31 @@ export default async function OmOss() {
               <p>Nya fynd varje dag, där priset sjunker varje timme tills någon köper. <a href="/fyndauktion">Se dagens fynd</a></p>
             </li>
           </ol>
+        </div>
+      </section>
+
+      <section className="om-sektion om-press">
+        <div className="container">
+          <div className="om-rubrikrad">
+            <div>
+              <div className="eyebrow">I pressen</div>
+              <h2>Läs om Fyndplats</h2>
+            </div>
+          </div>
+          <ul className="om-press-grid">
+            {pressFor("sv").map((a) => (
+              <li key={a.url}>
+                <a className="om-press-kort" href={a.url} target="_blank" rel="noopener">
+                  <span className="om-press-tidning">{a.tidning}</span>
+                  <span className="om-press-rubrik" lang={a.sprak}>{a.rubrik.replace(/-/g, "-\u2060")}</span>
+                  <span className="om-press-fot">
+                    <time dateTime={a.datum}>{DATUM.format(new Date(a.datum))}</time>
+                    {a.sprak === "da" && <span>· på danska</span>}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

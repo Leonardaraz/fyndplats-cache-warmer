@@ -4847,6 +4847,19 @@ a.om-fakta-kort:hover b,a.om-fakta-kort:focus-visible b{color:var(--brand)}
 @media(max-width:900px){.om-tid{grid-template-columns:1fr}.om-fragor-grid{grid-template-columns:1fr;gap:20px}}
 .om-tid-sek{border-top:1px solid var(--line);padding-top:64px}
 
+/* Om oss: artiklarna i tidningarna. Fyra, två och en i bredd, så raden är full i varje bredd. */
+.om-press{border-top:1px solid var(--line);padding-top:64px}
+.om-press-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.om-press-grid li{display:flex}
+.om-press-kort{flex:1;display:flex;flex-direction:column;gap:10px;padding:24px 22px;border:1px solid var(--line);border-radius:var(--r-md);background:#fff;color:inherit;text-decoration:none;box-shadow:var(--e1);transition:transform .2s ease,box-shadow .2s ease}
+.om-press-kort:hover,.om-press-kort:focus-visible{transform:translateY(-3px);box-shadow:var(--e3)}
+.om-press-tidning{font-size:var(--text-sm);font-weight:750;color:var(--brand)}
+.om-press-rubrik{flex:1;font-family:var(--font-display),Georgia,serif;font-size:var(--text-lg);font-weight:600;letter-spacing:-.012em;line-height:1.3;text-wrap:pretty}
+.om-press-fot{display:flex;flex-wrap:wrap;gap:2px 5px;font-size:var(--text-sm);color:var(--soft)}
+@media(max-width:1000px){.om-press-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.om-press-grid{grid-template-columns:1fr;gap:12px}.om-press-kort{padding:18px}}
+@media(prefers-reduced-motion:reduce){.om-press-kort{transition:none}.om-press-kort:hover{transform:none}}
+
 /* Laddningslinjen vid sidbyte (app/layout.tsx). Växer snabbt till 70 % och
    kryper sedan, så den aldrig står still och aldrig "blir klar" före sidan. */
 .sidbyte{position:fixed;top:0;left:0;right:0;height:3px;z-index:2000;pointer-events:none;transform-origin:0 50%;transform:scaleX(0);opacity:0;background:linear-gradient(90deg,var(--brand),#FB923C);box-shadow:0 0 8px rgba(194,65,12,.45)}
