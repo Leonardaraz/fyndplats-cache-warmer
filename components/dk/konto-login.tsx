@@ -3,6 +3,7 @@
 // og kunden trykker selv: ellers ville et mailprogram, der henter linket, bruge det op.
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import stil from "../../app/konto/konto.module.css";
 
 const FEJL: Record<string, string> = {
   mejl: "Skriv din e-mailadresse, for eksempel navn@mail.dk.",
@@ -106,7 +107,7 @@ export function KontoLogin({ token }: { token?: string }) {
 export function LogUd() {
   const router = useRouter();
   return (
-    <button type="button" className="dk-tekstknap dk-logud" onClick={() => void send("/api/konto/ud", {}).then(() => router.refresh())}>
+    <button type="button" className={stil.utknapp} onClick={() => void send("/api/konto/ud", {}).then(() => router.refresh())}>
       Log ud
     </button>
   );

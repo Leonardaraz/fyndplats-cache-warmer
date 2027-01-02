@@ -10823,6 +10823,10 @@ andra landets kod: en lärdom som bara finns i de svenska delarna gäller inte d
 - **Utseendet delas med samma klasser:** `.pdp-head`, `.buy-rad`, `.fav-knapp`, `.wl-heart`,
   `.varswatches`, `.varcards`, `.panel-kryss`, `.gr-ruta`, `.drawer-trygg` och kassans
   `.fortroende`. En ny klass i `app/dk.css` är bara för det som inte finns i Sverige.
+- **Informationssidorna, kontot och tacksidan** har också den svenska butikens klasser: hjälp-
+  och villkorssidorna ramen `Side` i `components/dk/side.tsx` (`.om-hero`, `.om-fakta`),
+  kundservice `app/kundtjanst/kundtjanst.module.css`, kontot `app/konto/konto.module.css` med
+  samma medlemskort, och sidan efter köpet `.tack-…`. Talen kommer ur inställningarna.
 - ☠️ **Räkna inte rader, titta.** Betalmärkena i korgen mättes till "en rad", och bilden visade
   att de var klippta.
 - **Prisjämförelsernas flöden har bara hemliga adresser** (`lib/feed/hemlig-adress.ts`).

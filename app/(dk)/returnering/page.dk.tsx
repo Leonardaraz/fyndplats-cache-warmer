@@ -12,13 +12,19 @@ export default async function Returnering() {
   const { returdage } = await hamtaInstallningar();
   const { mejl } = bolag();
   return (
-    <Side titel="Fortrydelse og returnering" led={returOpsummering(returdage)}>
-      <p>
-        <Link className="btn btn-primary" href="/fortryd-aftale">
-          Fortryd aftale
-        </Link>
-      </p>
-      <h2>Sådan gør du</h2>
+    <Side
+      maerke="Kundeservice"
+      titel="Fortrydelse og returnering"
+      led={returOpsummering(returdage)}
+      knapper={[["Fortryd aftale", "/fortryd-aftale"], ["Sådan gør du", "#saadan"]]}
+      fakta={[
+        { tal: `${returdage} dage`, tekst: "Til at fortryde eller returnere" },
+        { tal: `Dag 1–${LOVENS_DAGE}`, tekst: "Lovens fortrydelsesret" },
+        harReturret(returdage) ? { tal: `Dag ${LOVENS_DAGE + 1}–${returdage}`, tekst: "Vores frivillige returret" } : { tal: "0 kr.", tekst: "Returfragt, når varen er skadet eller forkert" },
+        { tal: `${LOVENS_DAGE} dage`, tekst: "Vores frist for at betale dig tilbage" },
+      ]}
+    >
+      <h2 id="saadan">Sådan gør du</h2>
       <ol>
         <li>
           Meddel os, at du fortryder, med funktionen <Link href="/fortryd-aftale">Fortryd aftale</Link> eller på <a href={`mailto:${mejl}`}>{mejl}</a>. Du skal ikke give en grund.

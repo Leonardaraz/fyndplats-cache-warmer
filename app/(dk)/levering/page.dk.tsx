@@ -6,7 +6,18 @@ export const generateMetadata = tekstMeta("/levering", "Levering", "Levering hos
 export default async function Levering() {
   const { leveranstid } = await hamtaInstallningar();
   return (
-    <Side titel="Levering" led="Leveringen er gratis på alle varer. Prisen ved varen er den, du betaler.">
+    <Side
+      maerke="Levering"
+      titel="Gratis levering på alle varer"
+      led="Prisen ved varen er den, du betaler. Når varen er sendt, får du en e-mail, så du kan følge pakken."
+      knapper={[["Se dine ordrer", "/konto"], ["Skriv til os", "/kundeservice#skriv"]]}
+      fakta={[
+        { tal: "0 kr.", tekst: "Levering, også på store varer" },
+        { tal: leveranstid, tekst: "Normal leveringstid" },
+        { tal: "EU", tekst: "Sendt fra et lager i EU, uden told" },
+        { tal: "1–2 hverdage", tekst: "Så hurtigt svarer vi normalt" },
+      ]}
+    >
       <h2>Hvor lang tid tager det?</h2>
       <p>Normalt {leveranstid} fra ordrebekræftelsen. Når varen er sendt, får du en e-mail med et nummer, så du kan følge pakken. Bestiller du flere varer, kan de komme hver for sig.</p>
       <h2>Hvor leverer I?</h2>

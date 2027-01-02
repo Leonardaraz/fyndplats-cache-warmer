@@ -9,8 +9,10 @@ export const generateMetadata = tekstMeta("/fortryd-aftale", "Fortryd aftale", "
 export default async function FortrydAftale() {
   const { returdage } = await hamtaInstallningar();
   return (
-    <Side titel="Fortryd aftale" led="Skriv dine oplysninger, og bekræft bagefter. Du skal ikke give en grund, og du får straks en kvittering på e-mail.">
-      <Fortryd mejl={bolag().mejl} />
+    <Side maerke="Fortrydelsesret" titel="Fortryd aftale" led="Skriv dine oplysninger, og bekræft bagefter. Du skal ikke give en grund, og du får straks en kvittering på e-mail.">
+      <div className="dk-formkort">
+        <Fortryd mejl={bolag().mejl} />
+      </div>
       <h2>Godt at vide</h2>
       <p>{returOpsummering(returdage)} Du kan også fortryde, før varen er kommet. Så annullerer vi ordren, og du skal ikke sende noget.</p>
       <p>

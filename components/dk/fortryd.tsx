@@ -11,7 +11,7 @@ const FELTER: { navn: keyof Felter; etiket: string; auto?: string; type?: string
   { navn: "navn", etiket: "Navn", auto: "name" },
   { navn: "mejl", etiket: "E-mail, som kvitteringen sendes til", auto: "email", type: "email" },
   { navn: "ordre", etiket: "Ordrenummer, for eksempel DK7K3QFP" },
-  { navn: "varer", etiket: "Hvilke varer? (valgfrit, ellers hele ordren)" },
+  { navn: "varer", etiket: "Varer (valgfrit, ellers alle)" },
 ];
 
 export function Fortryd({ mejl }: { mejl: string }) {

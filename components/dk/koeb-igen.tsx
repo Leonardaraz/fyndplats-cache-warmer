@@ -3,11 +3,11 @@
 import type { Korgrad } from "../../lib/dk/katalog";
 import { useKurv } from "./kurv";
 
-export function KoebIgen({ linjer, navn }: { linjer: Korgrad[]; navn?: string }) {
+export function KoebIgen({ linjer, navn, klasse = "btn btn-ghost" }: { linjer: Korgrad[]; navn?: string; klasse?: string }) {
   const { kop, laeg } = useKurv();
   if (!kop) return null;
   return (
-    <button type="button" className="btn btn-ghost" aria-label={navn ? `Køb varerne i ordre ${navn} igen` : undefined} onClick={() => linjer.forEach((l) => laeg(l.v, l.t, l.n))}>
+    <button type="button" className={klasse} aria-label={navn ? `Køb igen: ordre ${navn}` : undefined} onClick={() => linjer.forEach((l) => laeg(l.v, l.t, l.n))}>
       Køb igen
     </button>
   );

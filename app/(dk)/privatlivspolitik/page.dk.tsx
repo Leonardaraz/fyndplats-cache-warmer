@@ -8,7 +8,7 @@ export const generateMetadata = tekstMeta("/privatlivspolitik", "Privatlivspolit
 export default function Privatlivspolitik() {
   const b = bolag();
   return (
-    <Side titel="Privatlivspolitik" led="Vi bruger kun dine oplysninger til at gennemføre dit køb, hjælpe dig bagefter og følge loven. Vi sælger dem aldrig, og vi sender ikke reklame, uden at du har bedt om det.">
+    <Side maerke="Dine oplysninger" titel="Privatlivspolitik" led="Vi bruger kun dine oplysninger til at gennemføre dit køb, hjælpe dig bagefter og følge loven. Vi sælger dem aldrig, og vi sender ikke reklame, uden at du har bedt om det.">
       <h2>Hvem har ansvaret?</h2>
       <p>
         {b.namn}, {adresselinje() ?? "[adressen mangler]"}, {b.registrering}, er dataansvarlig for dine oplysninger på fyndplats.dk. Skriv til <a href={`mailto:${b.mejl}`}>{b.mejl}</a>, hvis du har spørgsmål.

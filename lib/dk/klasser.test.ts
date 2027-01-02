@@ -17,7 +17,7 @@ const KENDT = new Set([...css.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)].map((m) => m[1
 
 /** Navne, der kun er til at finde elementet med, og som ikke har noget udseende. */
 const UDEN_STIL = new Set([
-  "b2-sub-namn", "dk-blog", "dk-favoritknap", "dk-fundkort", "dk-gemmig", "wrap", "dk-konto", "dk-kontoknap", "dk-nyhedsektion", "dk-omtale-tak", "dk-omtaler", "dk-temaer",
+  "b2-sub-namn", "dk-blog", "dk-favoritknap", "dk-fundkort", "dk-gemmig", "wrap", "dk-kontoknap", "dk-nyhedsektion", "dk-omtale-tak", "dk-omtaler", "dk-temaer",
   "farg-grupp", "farg-namn", "mm-steg-2", "om-hero-text", "om-loften", "pdp-matt", "pdp-om", "shoplista", "spec-val",
 ]);
 

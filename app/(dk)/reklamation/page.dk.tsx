@@ -6,7 +6,18 @@ export const generateMetadata = tekstMeta("/reklamation", "Reklamation", "Du har
 export default function Reklamation() {
   const { mejl } = bolag();
   return (
-    <Side titel="Reklamation" led="Du har 2 års reklamationsret efter købeloven. Er der en fejl ved varen, hjælper vi dig, og en berettiget reklamation koster dig ingenting.">
+    <Side
+      maerke="Kundeservice"
+      titel="Reklamation"
+      led="Du har 2 års reklamationsret efter købeloven. Er der en fejl ved varen, hjælper vi dig, og en berettiget reklamation koster dig ingenting."
+      knapper={[["Skriv til os", "/kundeservice#skriv"], ["Det har du ret til", "#rettigheder"]]}
+      fakta={[
+        { tal: "2 år", tekst: "Reklamationsret efter købeloven" },
+        { tal: "0 kr.", tekst: "Koster en berettiget reklamation" },
+        { tal: "2 måneder", tekst: "Så længe er det altid i tide at skrive" },
+        { tal: "1–2 hverdage", tekst: "Så hurtigt svarer vi normalt" },
+      ]}
+    >
       <h2>Sådan gør du</h2>
       <ol>
         <li>
@@ -15,7 +26,7 @@ export default function Reklamation() {
         <li>Vent med at sende varen, til du har hørt fra os. Ofte kan vi sende en reservedel, så du slipper for at sende noget.</li>
         <li>Vi svarer normalt inden for 1–2 hverdage og fortæller, hvad der skal ske.</li>
       </ol>
-      <h2>Hvad har jeg ret til?</h2>
+      <h2 id="rettigheder">Hvad har jeg ret til?</h2>
       <p>Er fejlen der, da du fik varen, kan du efter omstændighederne få den repareret, få en ny, få et afslag i prisen eller få pengene tilbage. En fejl, der viser sig det første år, regnes normalt for at have været der fra starten.</p>
       <p>Skriv til os inden for rimelig tid, efter at du har opdaget fejlen. Skriver du inden for 2 måneder, er det altid i tide.</p>
       <p>Fejl, der kommer af almindeligt slid eller forkert brug, er ikke dækket.</p>

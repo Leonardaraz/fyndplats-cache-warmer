@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { KoebIgen } from "../../../components/dk/koeb-igen";
+import { Tak } from "../../../components/dk/tak";
 import { SkrivOmtale } from "../../../components/dk/skriv-omtale";
 import { egneForOrdre } from "../../../lib/dk/anmeldelse-deps";
 import { bildAdress } from "../../../lib/dk/billede";
@@ -26,6 +27,7 @@ export default async function Ordreside({ searchParams }: { searchParams: Promis
   const skrevet = o.status === "trukket" ? await egneForOrdre(o) : new Map();
   const pakker = (wix?.forsendelser ?? []).filter((f) => f.nummer);
   const besked = ordrebesked(o, pakker.length)!;
+  if (tak && o.status === "reserveret") return daNod(Tak({ o, leveranstid: o.leveranstid || inst.leveranstid, titel: besked.titel, tekst: besked.tekst }));
   return daNod(
     <section className="dk-side">
       <div className="container dk-smal dk-ordre">

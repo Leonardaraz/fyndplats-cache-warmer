@@ -4,7 +4,7 @@ export const generateMetadata = tekstMeta("/cookies", "Cookies", "Fyndplats brug
 
 export default function Cookies() {
   return (
-    <Side titel="Cookies" led="Vi bruger ingen cookies til reklame eller statistik. Derfor får du heller ikke en boks, du skal klikke væk.">
+    <Side maerke="Dine oplysninger" titel="Cookies" led="Vi bruger ingen cookies til reklame eller statistik. Derfor får du heller ikke en boks, du skal klikke væk.">
       <h2>Det gemmer vi i din browser</h2>
       <ul>
         <li>
