@@ -65,6 +65,8 @@
 .dk-zoom .dk-dialog-luk{position:fixed;top:14px;right:14px;float:none;margin:0}
 .dk-zoom-pil{position:fixed;top:50%;width:48px;height:48px;margin-top:-24px;border:0;border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 1px 4px rgba(0,0,0,.25);font-size:26px;line-height:1;cursor:pointer}
 .dk-zoom-pil.forrige{left:14px}.dk-zoom-pil.naeste{right:14px}
+.dk-zoom-nr{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:6px 14px;border-radius:var(--r-pill);background:rgba(20,18,15,.72);color:#fff;font-size:var(--text-sm);font-weight:600;font-variant-numeric:tabular-nums}
+.gmain,.dk-zoom{touch-action:pan-y pinch-zoom}
 /* Prissidens navn står i rubrikken lige under: på telefonen blev krummerne til to linjer. */
 @media(max-width:700px){.sidtopp .dk-krumme:nth-of-type(n+3):last-child{display:none}}
 .crumbs .dk-krumme,.butik-crumbs .dk-krumme{display:contents;opacity:1}

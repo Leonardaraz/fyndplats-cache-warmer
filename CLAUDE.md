@@ -10780,6 +10780,9 @@ Kör den lokalt: `NEXT_PUBLIC_LAND=DK DK_DATA=<json-fil> npx next build
   låg på gränsen mellan en och två rader: CLS 0,217. Den är låst till en rad i telefon.
 - Många bilder på en gång ritas i omgångar (`lib/dk/i-hold.ts`): 335 på samma gång frös en
   telefon i en halv sekund.
+- Bilderna på varusidan går att svepa, på sidan och i helskärm, och helskärmen säger vilken
+  bild det är (`lib/dk/svep.ts`). Ett drag uppåt rullar sidan, och är bilden inzoomad
+  flyttar fingret bilden.
 
 ## Bloggen: ny lista och nya inlägg (Leonard 2026-12-26)
 

@@ -4,13 +4,14 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState, type TouchEvent } from "react";
 import { bildAdress, bildtekst } from "../../lib/dk/billede";
 import type { Film } from "../../lib/dk/film";
 import { HOGST_PER_RAD, type Bild, type Val, type Variant } from "../../lib/dk/katalog";
 import { snitTekst } from "../../lib/dk/omtaler";
 import { kr } from "../../lib/dk/pris";
 import { returKort } from "../../lib/dk/retur";
+import { svepRetning, type Punkt } from "../../lib/dk/svep";
 import { billederFor, findVariant, startVariant, vaerdiStatus } from "../../lib/dk/variant";
 import { Stjerner } from "./stjerner";
 import { Betalingsmaerker } from "./betalingsmaerker";
@@ -67,11 +68,30 @@ function Galleri({ navn, bilder, film, synlige, start }: { navn: string; bilder:
   const plads = Math.max(0, synlige.indexOf(valgt));
   const aktuel = synlige[plads];
   const gaa = (d: number) => setValgt(synlige[(plads + d + synlige.length) % synlige.length]);
+  // Et svep bladrer, på siden og i fuld størrelse. Er billedet zoomet ind, flytter fingeren billedet.
+  const fra = useRef<Punkt | null>(null);
+  const svept = useRef(false);
+  const svep = {
+    onTouchStart: (e: TouchEvent) => {
+      svept.current = false;
+      const zoomet = (window.visualViewport?.scale ?? 1) > 1.05;
+      fra.current = e.touches.length === 1 && !zoomet ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+    },
+    onTouchEnd: (e: TouchEvent) => {
+      const start = fra.current;
+      fra.current = null;
+      if (!start || synlige.length < 2) return;
+      const retning = svepRetning(start, { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY });
+      if (!retning) return;
+      svept.current = true;
+      gaa(retning);
+    },
+  };
   const b = bilder[aktuel];
   const alt = bildtekst(navn, plads, synlige.length, b.alt);
   return (
     <div className="gallery">
-      <button type="button" className="gmain" inert={spiller || undefined} onClick={() => zoom.current?.showModal()} aria-label="Vis billedet i fuld størrelse">
+      <button type="button" className="gmain" inert={spiller || undefined} {...svep} onClick={() => !svept.current && zoom.current?.showModal()} aria-label="Vis billedet i fuld størrelse">
         <Image key={b.id} src={bildAdress(b)} alt={alt} width={b.b} height={b.h} sizes={HOVED} priority={plads === 0} />
         <span className="gmain-zoom" aria-hidden="true" />
         {synlige.length > 1 && <span className="gmain-rakn" data-text={`${plads + 1} / ${synlige.length}`} aria-hidden="true" />}
@@ -106,7 +126,8 @@ function Galleri({ navn, bilder, film, synlige, start }: { navn: string; bilder:
         ref={zoom}
         className="dk-zoom"
         aria-label={`Billeder af ${navn}`}
-        onClick={(e) => e.target === e.currentTarget && zoom.current?.close()}
+        {...svep}
+        onClick={(e) => e.target === e.currentTarget && !svept.current && zoom.current?.close()}
         onKeyDown={(e) => {
           if (e.key === "ArrowRight") gaa(1);
           if (e.key === "ArrowLeft") gaa(-1);
@@ -124,6 +145,9 @@ function Galleri({ navn, bilder, film, synlige, start }: { navn: string; bilder:
             <button type="button" className="dk-zoom-pil naeste" onClick={() => gaa(1)} aria-label="Næste billede">
               ›
             </button>
+            <span className="dk-zoom-nr" aria-live="polite">
+              {plads + 1} / {synlige.length}
+            </span>
           </>
         )}
       </dialog>
